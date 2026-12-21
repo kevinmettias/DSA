@@ -16,6 +16,10 @@ group under the concept's variations, each named for the order it keeps.
 
 ## [Candidate dominance](../Concepts/CandidateDominance.md)
 
+### Adjacent node splice
+
+- [Insert Greatest Common Divisors in Linked List](https://leetcode.com/problems/insert-greatest-common-divisors-in-linked-list/) · [study page](../Problems/insert-greatest-common-divisors-in-linked-list.md)
+
 ### Budgeted greedy selection
 
 - [Longest Binary Subsequence Less Than or Equal to K](https://leetcode.com/problems/longest-binary-subsequence-less-than-or-equal-to-k/) · [study page](../Problems/longest-binary-subsequence-less-than-or-equal-to-k.md)
@@ -47,6 +51,10 @@ group under the concept's variations, each named for the order it keeps.
 ### Hash membership probe
 
 - [Contains Duplicate](https://leetcode.com/problems/contains-duplicate/) · [study page](../Problems/contains-duplicate.md)
+- [Linked List Components](https://leetcode.com/problems/linked-list-components/) · [study page](../Problems/linked-list-components.md)
+- [Missing Number](https://leetcode.com/problems/missing-number/) · [study page](../Problems/missing-number.md)
+- [N-Repeated Element in Size 2N Array](https://leetcode.com/problems/n-repeated-element-in-size-2n-array/) · [study page](../Problems/n-repeated-element-in-size-2n-array.md)
+- [Single Number](https://leetcode.com/problems/single-number/) · [study page](../Problems/single-number.md)
 - [Two Sum](https://leetcode.com/problems/two-sum/) · [study page](../Problems/two-sum.md)
 
 ### Histogram span
@@ -75,6 +83,14 @@ group under the concept's variations, each named for the order it keeps.
 
 - [Minimum Number of Arrows to Burst Balloons](https://leetcode.com/problems/minimum-number-of-arrows-to-burst-balloons/) · [study page](../Problems/minimum-number-of-arrows-to-burst-balloons.md)
 - [Non-overlapping Intervals](https://leetcode.com/problems/non-overlapping-intervals/) · [study page](../Problems/non-overlapping-intervals.md)
+
+### Length-aligned walk
+
+- [Intersection of Two Linked Lists](https://leetcode.com/problems/intersection-of-two-linked-lists/) · [study page](../Problems/intersection-of-two-linked-lists.md)
+
+### Local-extremum index scan
+
+- [Find the Minimum and Maximum Number of Nodes Between Critical Points](https://leetcode.com/problems/find-the-minimum-and-maximum-number-of-nodes-between-critical-points/) · [study page](../Problems/find-the-minimum-and-maximum-number-of-nodes-between-critical-points.md)
 
 ### Mirror-pointer scan
 
@@ -122,6 +138,10 @@ group under the concept's variations, each named for the order it keeps.
 - [Majority Element](https://leetcode.com/problems/majority-element/) · [study page](../Problems/majority-element.md)
 - [Majority Element II](https://leetcode.com/problems/majority-element-ii/) · [study page](../Problems/majority-element-ii.md)
 
+### Paired-end sum scan
+
+- [Maximum Twin Sum of a Linked List](https://leetcode.com/problems/maximum-twin-sum-of-a-linked-list/) · [study page](../Problems/maximum-twin-sum-of-a-linked-list.md)
+
 ### Paired extrema
 
 - [Continuous Subarrays](https://leetcode.com/problems/continuous-subarrays/) · [study page](../Problems/continuous-subarrays.md)
@@ -137,6 +157,7 @@ group under the concept's variations, each named for the order it keeps.
 
 - [Delete Node in a Linked List](https://leetcode.com/problems/delete-node-in-a-linked-list/) · [study page](../Problems/delete-node-in-a-linked-list.md)
 - [Delete Nodes From Linked List Present in Array](https://leetcode.com/problems/delete-nodes-from-linked-list-present-in-array/) · [study page](../Problems/delete-nodes-from-linked-list-present-in-array.md)
+- [Merge In Between Linked Lists](https://leetcode.com/problems/merge-in-between-linked-lists/) · [study page](../Problems/merge-in-between-linked-lists.md)
 - [Remove Duplicates from Sorted List](https://leetcode.com/problems/remove-duplicates-from-sorted-list/) · [study page](../Problems/remove-duplicates-from-sorted-list.md)
 - [Remove Duplicates from Sorted List II](https://leetcode.com/problems/remove-duplicates-from-sorted-list-ii/) · [study page](../Problems/remove-duplicates-from-sorted-list-ii.md)
 - [Remove Linked List Elements](https://leetcode.com/problems/remove-linked-list-elements/) · [study page](../Problems/remove-linked-list-elements.md)
@@ -158,9 +179,21 @@ group under the concept's variations, each named for the order it keeps.
 - [Odd Even Linked List](https://leetcode.com/problems/odd-even-linked-list/) · [study page](../Problems/odd-even-linked-list.md)
 - [Partition List](https://leetcode.com/problems/partition-list/) · [study page](../Problems/partition-list.md)
 
+### Segment sum relink
+
+- [Merge Nodes in Between Zeros](https://leetcode.com/problems/merge-nodes-in-between-zeros/) · [study page](../Problems/merge-nodes-in-between-zeros.md)
+
+### Sorted adjacent gap scan
+
+- [Maximum Gap](https://leetcode.com/problems/maximum-gap/) · [study page](../Problems/maximum-gap.md)
+
 ### Sorted difference greedy
 
 - [Two City Scheduling](https://leetcode.com/problems/two-city-scheduling/) · [study page](../Problems/two-city-scheduling.md)
+
+### Sorted extreme pairing
+
+- [Maximum Product Difference Between Two Pairs](https://leetcode.com/problems/maximum-product-difference-between-two-pairs/) · [study page](../Problems/maximum-product-difference-between-two-pairs.md)
 
 ### Sorted half interleave
 

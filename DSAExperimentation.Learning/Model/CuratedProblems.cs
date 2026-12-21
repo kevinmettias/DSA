@@ -920,6 +920,18 @@ using DSAExperimentation.LeetCode.Solutions.SwappingNodesInALinkedList;
 using DSAExperimentation.LeetCode.Solutions.DeleteNodesFromLinkedListPresentInArray;
 using DSAExperimentation.LeetCode.Solutions.SplitLinkedListInParts;
 using DSAExperimentation.LeetCode.Solutions.QueryKthSmallestTrimmedNumber;
+using DSAExperimentation.LeetCode.Solutions.InsertGreatestCommonDivisorsInLinkedList;
+using DSAExperimentation.LeetCode.Solutions.IntersectionOfTwoLinkedLists;
+using DSAExperimentation.LeetCode.Solutions.LinkedListComponents;
+using DSAExperimentation.LeetCode.Solutions.MaximumTwinSumOfALinkedList;
+using DSAExperimentation.LeetCode.Solutions.MergeInBetweenLinkedLists;
+using DSAExperimentation.LeetCode.Solutions.MergeNodesInBetweenZeros;
+using DSAExperimentation.LeetCode.Solutions.MissingNumber;
+using DSAExperimentation.LeetCode.Solutions.MaximumGap;
+using DSAExperimentation.LeetCode.Solutions.SingleNumber;
+using DSAExperimentation.LeetCode.Solutions.NRepeatedElementInSize2NArray;
+using DSAExperimentation.LeetCode.Solutions.MaximumProductDifferenceBetweenTwoPairs;
+using DSAExperimentation.LeetCode.Solutions.FindTheMinimumAndMaximumNumberOfNodesBetweenCriticalPoints;
 
 namespace DSAExperimentation.Learning.Model;
 
@@ -1855,5 +1867,17 @@ internal static class CuratedProblems
         typeof(DeleteNodesFromLinkedListPresentInArraySolution),
         typeof(SplitLinkedListInPartsSolution),
         typeof(QueryKthSmallestTrimmedNumberSolution),
+        typeof(InsertGreatestCommonDivisorsInLinkedListSolution),
+        typeof(IntersectionOfTwoLinkedListsSolution),
+        typeof(LinkedListComponentsSolution),
+        typeof(MaximumTwinSumOfALinkedListSolution),
+        typeof(MergeInBetweenLinkedListsSolution),
+        typeof(MergeNodesInBetweenZerosSolution),
+        typeof(MissingNumberSolution),
+        typeof(MaximumGapSolution),
+        typeof(SingleNumberSolution),
+        typeof(NRepeatedElementInSize2NArraySolution),
+        typeof(MaximumProductDifferenceBetweenTwoPairsSolution),
+        typeof(FindTheMinimumAndMaximumNumberOfNodesBetweenCriticalPointsSolution),
     ];
 }

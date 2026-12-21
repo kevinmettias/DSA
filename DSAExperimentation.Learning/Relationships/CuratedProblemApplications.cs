@@ -920,6 +920,18 @@ using DSAExperimentation.LeetCode.Solutions.SwappingNodesInALinkedList;
 using DSAExperimentation.LeetCode.Solutions.DeleteNodesFromLinkedListPresentInArray;
 using DSAExperimentation.LeetCode.Solutions.SplitLinkedListInParts;
 using DSAExperimentation.LeetCode.Solutions.QueryKthSmallestTrimmedNumber;
+using DSAExperimentation.LeetCode.Solutions.InsertGreatestCommonDivisorsInLinkedList;
+using DSAExperimentation.LeetCode.Solutions.IntersectionOfTwoLinkedLists;
+using DSAExperimentation.LeetCode.Solutions.LinkedListComponents;
+using DSAExperimentation.LeetCode.Solutions.MaximumTwinSumOfALinkedList;
+using DSAExperimentation.LeetCode.Solutions.MergeInBetweenLinkedLists;
+using DSAExperimentation.LeetCode.Solutions.MergeNodesInBetweenZeros;
+using DSAExperimentation.LeetCode.Solutions.MissingNumber;
+using DSAExperimentation.LeetCode.Solutions.MaximumGap;
+using DSAExperimentation.LeetCode.Solutions.SingleNumber;
+using DSAExperimentation.LeetCode.Solutions.NRepeatedElementInSize2NArray;
+using DSAExperimentation.LeetCode.Solutions.MaximumProductDifferenceBetweenTwoPairs;
+using DSAExperimentation.LeetCode.Solutions.FindTheMinimumAndMaximumNumberOfNodesBetweenCriticalPoints;
 using DSAExperimentation.Learning.Concepts;
 using DSAExperimentation.Learning.Model;
 
@@ -3122,6 +3134,30 @@ internal static class CuratedProblemApplications
         "DSAExperimentation.LeetCode.Solutions/SplitLinkedListInParts/SplitLinkedListInPartsSolution.cs";
     private const string TrimmedQuerySource =
         "DSAExperimentation.LeetCode.Solutions/QueryKthSmallestTrimmedNumber/QueryKthSmallestTrimmedNumberSolution.cs";
+    private const string InsertGcdListSource =
+        "DSAExperimentation.LeetCode.Solutions/InsertGreatestCommonDivisorsInLinkedList/InsertGreatestCommonDivisorsInLinkedListSolution.cs";
+    private const string IntersectListsSource =
+        "DSAExperimentation.LeetCode.Solutions/IntersectionOfTwoLinkedLists/IntersectionOfTwoLinkedListsSolution.cs";
+    private const string ListComponentsSource =
+        "DSAExperimentation.LeetCode.Solutions/LinkedListComponents/LinkedListComponentsSolution.cs";
+    private const string TwinSumSource =
+        "DSAExperimentation.LeetCode.Solutions/MaximumTwinSumOfALinkedList/MaximumTwinSumOfALinkedListSolution.cs";
+    private const string MergeInBetweenSource =
+        "DSAExperimentation.LeetCode.Solutions/MergeInBetweenLinkedLists/MergeInBetweenLinkedListsSolution.cs";
+    private const string MergeZerosSource =
+        "DSAExperimentation.LeetCode.Solutions/MergeNodesInBetweenZeros/MergeNodesInBetweenZerosSolution.cs";
+    private const string MissingNumberSource =
+        "DSAExperimentation.LeetCode.Solutions/MissingNumber/MissingNumberSolution.cs";
+    private const string MaximumGapSource =
+        "DSAExperimentation.LeetCode.Solutions/MaximumGap/MaximumGapSolution.cs";
+    private const string SingleNumberSource =
+        "DSAExperimentation.LeetCode.Solutions/SingleNumber/SingleNumberSolution.cs";
+    private const string RepeatedElementSource =
+        "DSAExperimentation.LeetCode.Solutions/NRepeatedElementInSize2NArray/NRepeatedElementInSize2NArraySolution.cs";
+    private const string ProductDifferenceSource =
+        "DSAExperimentation.LeetCode.Solutions/MaximumProductDifferenceBetweenTwoPairs/MaximumProductDifferenceBetweenTwoPairsSolution.cs";
+    private const string CriticalPointsSource =
+        "DSAExperimentation.LeetCode.Solutions/FindTheMinimumAndMaximumNumberOfNodesBetweenCriticalPoints/FindTheMinimumAndMaximumNumberOfNodesBetweenCriticalPointsSolution.cs";
 
     internal static IReadOnlyList<Relationship> All { get; } =
     [
@@ -8139,6 +8175,78 @@ internal static class CuratedProblemApplications
             typeof(CandidateDominance),
             CandidateDominance.TrimmedSuffixRanking,
             TrimmedQuerySource),
+        Relationship.ReducesTo(
+            (typeof(InsertGreatestCommonDivisorsInLinkedListSolution),
+                nameof(InsertGreatestCommonDivisorsInLinkedListSolution.InsertGreatestCommonDivisorsByNodeSplice)),
+            typeof(CandidateDominance),
+            CandidateDominance.AdjacentNodeSplice,
+            InsertGcdListSource),
+        Relationship.ReducesTo(
+            (typeof(IntersectionOfTwoLinkedListsSolution),
+                nameof(IntersectionOfTwoLinkedListsSolution.GetIntersectionNodeByTwoPointerWalk)),
+            typeof(CandidateDominance),
+            CandidateDominance.LengthAlignedWalk,
+            IntersectListsSource),
+        Relationship.ReducesTo(
+            (typeof(LinkedListComponentsSolution),
+                nameof(LinkedListComponentsSolution.CountComponentsBySetMembership)),
+            typeof(CandidateDominance),
+            CandidateDominance.HashMembershipProbe,
+            ListComponentsSource),
+        Relationship.ReducesTo(
+            (typeof(MaximumTwinSumOfALinkedListSolution),
+                nameof(MaximumTwinSumOfALinkedListSolution.PairSumByArrayIndexTwoPointer)),
+            typeof(CandidateDominance),
+            CandidateDominance.PairedEndSumScan,
+            TwinSumSource),
+        Relationship.ReducesTo(
+            (typeof(MergeInBetweenLinkedListsSolution),
+                nameof(MergeInBetweenLinkedListsSolution.MergeInBetweenByPointerSplice)),
+            typeof(CandidateDominance),
+            CandidateDominance.PointerRelinkCompaction,
+            MergeInBetweenSource),
+        Relationship.ReducesTo(
+            (typeof(MergeNodesInBetweenZerosSolution),
+                nameof(MergeNodesInBetweenZerosSolution.MergeNodesBySinglePassSum)),
+            typeof(CandidateDominance),
+            CandidateDominance.SegmentSumRelink,
+            MergeZerosSource),
+        Relationship.ReducesTo(
+            (typeof(MissingNumberSolution),
+                nameof(MissingNumberSolution.FindMissingNumberBySetMembership)),
+            typeof(CandidateDominance),
+            CandidateDominance.HashMembershipProbe,
+            MissingNumberSource),
+        Relationship.ReducesTo(
+            (typeof(MaximumGapSolution),
+                nameof(MaximumGapSolution.MaximumGapByMergeSort)),
+            typeof(CandidateDominance),
+            CandidateDominance.SortedAdjacentGapScan,
+            MaximumGapSource),
+        Relationship.ReducesTo(
+            (typeof(SingleNumberSolution),
+                nameof(SingleNumberSolution.FindUniqueBySetToggling)),
+            typeof(CandidateDominance),
+            CandidateDominance.HashMembershipProbe,
+            SingleNumberSource),
+        Relationship.ReducesTo(
+            (typeof(NRepeatedElementInSize2NArraySolution),
+                nameof(NRepeatedElementInSize2NArraySolution.FindRepeatedByTrackingSet)),
+            typeof(CandidateDominance),
+            CandidateDominance.HashMembershipProbe,
+            RepeatedElementSource),
+        Relationship.ReducesTo(
+            (typeof(MaximumProductDifferenceBetweenTwoPairsSolution),
+                nameof(MaximumProductDifferenceBetweenTwoPairsSolution.MaxProductDifferenceByMergeSortExtremes)),
+            typeof(CandidateDominance),
+            CandidateDominance.SortedExtremePairing,
+            ProductDifferenceSource),
+        Relationship.ReducesTo(
+            (typeof(FindTheMinimumAndMaximumNumberOfNodesBetweenCriticalPointsSolution),
+                nameof(FindTheMinimumAndMaximumNumberOfNodesBetweenCriticalPointsSolution.NodesBetweenCriticalPointsBySinglePassScan)),
+            typeof(CandidateDominance),
+            CandidateDominance.LocalExtremumIndexScan,
+            CriticalPointsSource),
     ];
 
     private static Relationship Memoized(

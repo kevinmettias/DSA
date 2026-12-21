@@ -401,4 +401,53 @@ internal sealed record CandidateDominance : Concept
         Title = "Trimmed suffix ranking",
         Change = "indices are ordered by comparing fixed-length trimmed suffixes of their number strings, and the k-th ranked index is returned",
     };
+
+    public static Variation AdjacentNodeSplice { get; } = new()
+    {
+        Concept = typeof(CandidateDominance),
+        Title = "Adjacent node splice",
+        Change = "a walk over adjacent node pairs splices a computed node between them while preserving the original chain",
+    };
+
+    public static Variation LengthAlignedWalk { get; } = new()
+    {
+        Concept = typeof(CandidateDominance),
+        Title = "Length-aligned walk",
+        Change = "list lengths are aligned by advancing the longer head, then two pointers advance in lockstep until they meet",
+    };
+
+    public static Variation PairedEndSumScan { get; } = new()
+    {
+        Concept = typeof(CandidateDominance),
+        Title = "Paired-end sum scan",
+        Change = "the list is materialized or drained from both ends so mirror positions are paired and their twin sums maximized",
+    };
+
+    public static Variation SegmentSumRelink { get; } = new()
+    {
+        Concept = typeof(CandidateDominance),
+        Title = "Segment sum relink",
+        Change = "a pointer walk sums each run between delimiter nodes and relinks a single summed node in its place",
+    };
+
+    public static Variation SortedAdjacentGapScan { get; } = new()
+    {
+        Concept = typeof(CandidateDominance),
+        Title = "Sorted adjacent gap scan",
+        Change = "values are sorted and consecutive entries are scanned for the largest gap between neighbours",
+    };
+
+    public static Variation SortedExtremePairing { get; } = new()
+    {
+        Concept = typeof(CandidateDominance),
+        Title = "Sorted extreme pairing",
+        Change = "values are sorted and the two largest and two smallest entries are paired to maximize the product difference",
+    };
+
+    public static Variation LocalExtremumIndexScan { get; } = new()
+    {
+        Concept = typeof(CandidateDominance),
+        Title = "Local-extremum index scan",
+        Change = "a single list walk compares each node with its neighbours, recording positions of local extrema and the gap between consecutive ones",
+    };
 }

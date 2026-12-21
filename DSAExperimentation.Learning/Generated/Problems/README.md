@@ -142,17 +142,21 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Delivering Boxes from Storage to Ports](delivering-boxes-from-storage-to-ports.md) — Minimize trips delivering boxes in order with capacity limits
 - [Final Prices With a Special Discount in a Shop](final-prices-with-a-special-discount-in-a-shop.md) — Apply each item's first later at-most price discount
 - [Find Maximum Non-decreasing Array Length](find-maximum-non-decreasing-array-length.md) — Maximize the number of non-decreasing-sum blocks obtained by merging subarrays
+- [Find the Minimum and Maximum Number of Nodes Between Critical Points](find-the-minimum-and-maximum-number-of-nodes-between-critical-points.md) — Find the smallest and largest distances between consecutive critical points in a linked list
 - [Find the Most Competitive Subsequence](find-the-most-competitive-subsequence.md) — Find the lexicographically smallest subsequence of fixed length
 - [Find the Number of Subarrays Where Boundary Elements Are Maximum](find-the-number-of-subarrays-where-boundary-elements-are-maximum.md) — Count subarrays whose first and last elements both equal the subarray maximum
 - [Find the Number of Ways to Place People I](find-the-number-of-ways-to-place-people-i.md) — Count ordered point pairs forming an empty upper-left/lower-right rectangle
 - [Find the Number of Ways to Place People II](find-the-number-of-ways-to-place-people-ii.md) — Count empty upper-left/lower-right rectangles among ordered points
 - [H-Index](h-index.md) — Find the largest h such that at least h papers have at least h citations
 - [Height Checker](height-checker.md) — Count how many students stand at a height different from the sorted non-decreasing order
+- [Insert Greatest Common Divisors in Linked List](insert-greatest-common-divisors-in-linked-list.md) — Insert the greatest common divisor of every adjacent node pair between the pair
 - [Insertion Sort List](insertion-sort-list.md) — Sort a singly linked list using insertion sort by relinking nodes in place
+- [Intersection of Two Linked Lists](intersection-of-two-linked-lists.md) — Find the node at which two singly linked lists intersect
 - [Jump Game VI](jump-game-vi.md) — Maximize the score of a jump path with bounded jump length
 - [Largest Rectangle in Histogram](largest-rectangle-in-histogram.md) — Find the largest rectangle area under a histogram
 - [Lexicographically Maximum MEX Array](lexicographically-maximum-mex-array.md) — Partition an array into prefixes whose sequence of MEX values is lexicographically maximum
 - [Lexicographically Smallest String After Deleting Duplicate Characters](lexicographically-smallest-string-after-deleting-duplicate-characters.md) — Lexicographically smallest string after deleting duplicate occurrences
+- [Linked List Components](linked-list-components.md) — Count contiguous components of a linked list whose values all appear in a given set
 - [Longest Binary Subsequence Less Than or Equal to K](longest-binary-subsequence-less-than-or-equal-to-k.md) — Find the longest subsequence of a binary string whose binary value is at most k
 - [Longest Continuous Subarray With Absolute Diff Less Than or Equal to Limit](longest-continuous-subarray-with-absolute-diff-less-than-or-equal-to-limit.md) — Find the longest contiguous subarray whose spread stays within the limit
 - [Majority Element](majority-element.md) — Find the element appearing more than half the time in an array
@@ -165,16 +169,21 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Maximum Balanced Shipments](maximum-balanced-shipments.md) — Find the maximum number of balanced shipments in a weight array
 - [Maximum Binary Tree](maximum-binary-tree.md) — Construct the maximum binary tree from distinct node values
 - [Maximum Elegance of a K-Length Subsequence](maximum-elegance-of-a-k-length-subsequence.md) — Maximize profit sum plus the square of distinct category count over k-item subsequences
+- [Maximum Gap](maximum-gap.md) — Find the maximum difference between two successive values in sorted order
 - [Maximum Ice Cream Bars](maximum-ice-cream-bars.md) — Maximize the number of ice cream bars bought within a coin budget
 - [Maximum Number of Coins You Can Get](maximum-number-of-coins-you-can-get.md) — Maximize the coins you collect when three piles are taken per round with Alice taking the largest and Bob the smallest
 - [Maximum Number of Groups With Increasing Length](maximum-number-of-groups-with-increasing-length.md) — Find the maximum number of groups of strictly increasing sizes from per-index usage limits
 - [Maximum Number of Robots Within Budget](maximum-number-of-robots-within-budget.md) — Find the longest contiguous robot run within budget
+- [Maximum Product Difference Between Two Pairs](maximum-product-difference-between-two-pairs.md) — Maximize (a × b) - (c × d) over four distinct indices
 - [Maximum Score of a Good Subarray](maximum-score-of-a-good-subarray.md) — Maximize min(nums[l..r]) times length over subarrays containing a fixed index
 - [Maximum Subarray Min-Product](maximum-subarray-min-product.md) — Maximize the subarray minimum times subarray sum
 - [Maximum Sum of M Non-Overlapping Subarrays I](maximum-sum-of-m-non-overlapping-subarrays-i.md) — Maximize total sum of up to m disjoint subarrays of bounded lengths
 - [Maximum Sum of M Non-Overlapping Subarrays II](maximum-sum-of-m-non-overlapping-subarrays-ii.md) — Maximize sum of up to m disjoint bounded-length subarrays at large scale
+- [Maximum Twin Sum of a Linked List](maximum-twin-sum-of-a-linked-list.md) — Find the maximum sum of the i-th node from the start and the i-th node from the end
 - [Maximum Width Ramp](maximum-width-ramp.md) — Find the maximum width ramp where nums[i] <= nums[j]
 - [Maximum and Minimum Sums of at Most Size K Subarrays](maximum-and-minimum-sums-of-at-most-size-k-subarrays.md) — Sum subarray maximums and minimums for all subarrays up to length k
+- [Merge In Between Linked Lists](merge-in-between-linked-lists.md) — Remove a range of nodes from one linked list and splice a second list in its place
+- [Merge Nodes in Between Zeros](merge-nodes-in-between-zeros.md) — Merge consecutive non-zero runs between zero separators into single summed nodes
 - [Merge Two Sorted Lists](merge-two-sorted-lists.md) — Merge two sorted singly linked lists into one sorted list reusing existing nodes
 - [Middle of the Linked List](middle-of-the-linked-list.md) — Find the middle node of a singly linked list
 - [Minimum Cost Tree From Leaf Values](minimum-cost-tree-from-leaf-values.md) — Minimize the internal-node product cost of a binary tree from leaf values
@@ -182,7 +191,9 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Minimum Number of Arrows to Burst Balloons](minimum-number-of-arrows-to-burst-balloons.md) — Find the fewest arrow points needed to burst every interval
 - [Minimum Number of Moves to Seat Everyone](minimum-number-of-moves-to-seat-everyone.md) — Minimize total movement to seat every student in a distinct seat
 - [Minimum Operations to Convert All Elements to Zero](minimum-operations-to-convert-all-elements-to-zero.md) — Find the fewest subarray-minimum zeroing operations needed to clear the array
+- [Missing Number](missing-number.md) — Find the single missing number in a permutation of 0..n
 - [Move Zeroes](move-zeroes.md) — Move all zeroes to the end while preserving the order of non-zero elements
+- [N-Repeated Element in Size 2N Array](n-repeated-element-in-size-2n-array.md) — Find the value repeated n times in an array of 2n elements containing n other distinct values
 - [Next Greater Element I](next-greater-element-i.md) — Find the next greater value to the right for each query value
 - [Next Greater Element II](next-greater-element-ii.md) — Find each element's next greater element in a circular array
 - [Next Greater Element IV](next-greater-element-iv.md) — Find each element's second greater element
@@ -215,6 +226,7 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Robot Collisions](robot-collisions.md) — Report the surviving healths after all collisions between right-moving and left-moving robots
 - [Rotate List](rotate-list.md) — Rotate a linked list to the right by k positions
 - [Shortest Subarray with Sum at Least K](shortest-subarray-with-sum-at-least-k.md) — Find the shortest subarray reaching the target sum even with negative elements
+- [Single Number](single-number.md) — Find the one value that appears once while every other value appears twice
 - [Sliding Window Maximum](sliding-window-maximum.md) — Report the maximum of every fixed-size window in one pass
 - [Smallest K-Length Subsequence With Occurrences of a Letter](smallest-k-length-subsequence-with-occurrences-of-a-letter.md) — Find the lexicographically smallest subsequence of fixed length containing at least a required count of one letter
 - [Sort Colors](sort-colors.md) — Sort an array of 0s, 1s, and 2s in place in one pass
@@ -1272,6 +1284,7 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Find the Largest Palindrome Divisible by K](find-the-largest-palindrome-divisible-by-k.md) (`find-the-largest-palindrome-divisible-by-k`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Find the Length of the Longest Common Prefix](find-the-length-of-the-longest-common-prefix.md) (`find-the-length-of-the-longest-common-prefix`) · takes [Prefix key index](../Concepts/PrefixKeyIndex.md) / Packed slots
 - [Find the Longest Valid Obstacle Course at Each Position](find-the-longest-valid-obstacle-course-at-each-position.md) (`find-the-longest-valid-obstacle-course-at-each-position`) · takes [Monotone boundary search](../Concepts/MonotoneBoundarySearch.md) / Explicit sorted sequence
+- [Find the Minimum and Maximum Number of Nodes Between Critical Points](find-the-minimum-and-maximum-number-of-nodes-between-critical-points.md) (`find-the-minimum-and-maximum-number-of-nodes-between-critical-points`) · takes [Candidate dominance](../Concepts/CandidateDominance.md) / Local-extremum index scan
 - [Find the Minimum Cost Array Permutation](find-the-minimum-cost-array-permutation.md) (`find-the-minimum-cost-array-permutation`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Find the Most Competitive Subsequence](find-the-most-competitive-subsequence.md) (`find-the-most-competitive-subsequence`) · takes [Candidate dominance](../Concepts/CandidateDominance.md) / Monotone selection
 - [Find the N-th Value After K Seconds](find-the-n-th-value-after-k-seconds.md) (`find-the-n-th-value-after-k-seconds`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Rolling window
@@ -1332,11 +1345,13 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Increasing Order Search Tree](increasing-order-search-tree.md) (`increasing-order-search-tree`) · takes [Binary-tree fold](../Concepts/BinaryTreeFold.md) / BST ordered rewrite
 - [Incremental Even-Weighted Cycle Queries](incremental-even-weighted-cycle-queries.md) (`incremental-even-weighted-cycle-queries`) · takes [Equivalence partition](../Concepts/PartitionMaintenance.md) / Dense identities
 - [Incremental Memory Leak](incremental-memory-leak.md) (`incremental-memory-leak`) · takes [Priority queue](../Concepts/PriorityQueue.md) / Greedy extraction
+- [Insert Greatest Common Divisors in Linked List](insert-greatest-common-divisors-in-linked-list.md) (`insert-greatest-common-divisors-in-linked-list`) · takes [Candidate dominance](../Concepts/CandidateDominance.md) / Adjacent node splice
 - [Insert Interval](insert-interval.md) (`insert-interval`) · takes [Ordered set](../Concepts/OrderedSet.md) / Nearest value
 - [Insert into a Binary Search Tree](insert-into-a-binary-search-tree.md) (`insert-into-a-binary-search-tree`) · takes [Binary-tree fold](../Concepts/BinaryTreeFold.md) / BST ordered rewrite
 - [Insertion Sort List](insertion-sort-list.md) (`insertion-sort-list`) · takes [Candidate dominance](../Concepts/CandidateDominance.md) / Sorted pointer insertion
 - [Integer Replacement](integer-replacement.md) (`integer-replacement`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Interleaving String](interleaving-string.md) (`interleaving-string`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
+- [Intersection of Two Linked Lists](intersection-of-two-linked-lists.md) (`intersection-of-two-linked-lists`) · takes [Candidate dominance](../Concepts/CandidateDominance.md) / Length-aligned walk
 - [Inverse Coin Change](inverse-coin-change.md) (`inverse-coin-change`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Invert Binary Tree](invert-binary-tree.md) (`invert-binary-tree`) · takes [Binary-tree fold](../Concepts/BinaryTreeFold.md) / Shape rewrite
 - [IPO](ipo.md) (`ipo`) · takes [Priority queue](../Concepts/PriorityQueue.md) / Greedy extraction
@@ -1380,6 +1395,7 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Lexicographically Smallest Generated String](lexicographically-smallest-generated-string.md) (`lexicographically-smallest-generated-string`) · takes [Suffix text index](../Concepts/SuffixTextIndex.md) / Z-function prefix match
 - [Lexicographically Smallest String After Deleting Duplicate Characters](lexicographically-smallest-string-after-deleting-duplicate-characters.md) (`lexicographically-smallest-string-after-deleting-duplicate-characters`) · takes [Candidate dominance](../Concepts/CandidateDominance.md) / Monotone selection
 - [LFU Cache](lfu-cache.md) (`lfu-cache`) · takes [Ordered set](../Concepts/OrderedSet.md) / Eviction order
+- [Linked List Components](linked-list-components.md) (`linked-list-components`) · takes [Candidate dominance](../Concepts/CandidateDominance.md) / Hash membership probe
 - [Linked List Cycle](linked-list-cycle.md) (`linked-list-cycle`) · takes [Frontier exploration](../Concepts/FrontierExploration.md) / Pointer cycle detection
 - [Linked List Cycle II](linked-list-cycle-ii.md) (`linked-list-cycle-ii`) · takes [Frontier exploration](../Concepts/FrontierExploration.md) / Pointer cycle detection
 - [Linked List in Binary Tree](linked-list-in-binary-tree.md) (`linked-list-in-binary-tree`) · takes [Binary-tree fold](../Concepts/BinaryTreeFold.md) / Root-path summary
@@ -1458,6 +1474,7 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Maximum Elegance of a K-Length Subsequence](maximum-elegance-of-a-k-length-subsequence.md) (`maximum-elegance-of-a-k-length-subsequence`) · takes [Candidate dominance](../Concepts/CandidateDominance.md) / Sorted swap selection
 - [Maximum Employees to Be Invited to a Meeting](maximum-employees-to-be-invited-to-a-meeting.md) (`maximum-employees-to-be-invited-to-a-meeting`) · takes [Strongly connected components](../Concepts/MutualReachabilityComponents.md) / Tarjan pass
 - [Maximum Frequency Stack](maximum-frequency-stack.md) (`maximum-frequency-stack`) · takes [Priority queue](../Concepts/PriorityQueue.md) / Bucketed priorities
+- [Maximum Gap](maximum-gap.md) (`maximum-gap`) · takes [Candidate dominance](../Concepts/CandidateDominance.md) / Sorted adjacent gap scan
 - [Maximum Genetic Difference Query](maximum-genetic-difference-query.md) (`maximum-genetic-difference-query`) · takes [Prefix key index](../Concepts/PrefixKeyIndex.md) / Fixed depth bit key
 - [Maximum Good Subtree Score](maximum-good-subtree-score.md) (`maximum-good-subtree-score`) · takes [Tree fold](../Concepts/TreeFold.md) / Digit-disjoint subtree score
 - [Maximum Ice Cream Bars](maximum-ice-cream-bars.md) (`maximum-ice-cream-bars`) · takes [Candidate dominance](../Concepts/CandidateDominance.md) / Budgeted greedy selection
@@ -1478,6 +1495,7 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Maximum Partition Factor](maximum-partition-factor.md) (`maximum-partition-factor`) · takes [Monotone boundary search](../Concepts/MonotoneBoundarySearch.md) / Computed feasibility
 - [Maximum Points Activated with One Addition](maximum-points-activated-with-one-addition.md) (`maximum-points-activated-with-one-addition`) · takes [Equivalence partition](../Concepts/PartitionMaintenance.md) / Keyed identities
 - [Maximum Points After Collecting Coins From All Nodes](maximum-points-after-collecting-coins-from-all-nodes.md) (`maximum-points-after-collecting-coins-from-all-nodes`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
+- [Maximum Product Difference Between Two Pairs](maximum-product-difference-between-two-pairs.md) (`maximum-product-difference-between-two-pairs`) · takes [Candidate dominance](../Concepts/CandidateDominance.md) / Sorted extreme pairing
 - [Maximum Product of the Length of Two Palindromic Subsequences](maximum-product-of-the-length-of-two-palindromic-subsequences.md) (`maximum-product-of-the-length-of-two-palindromic-subsequences`) · takes [Backtracking search](../Concepts/BacktrackingSearch.md) / Every solution
 - [Maximum Product of the Length of Two Palindromic Substrings](maximum-product-of-the-length-of-two-palindromic-substrings.md) (`maximum-product-of-the-length-of-two-palindromic-substrings`) · takes [Suffix text index](../Concepts/SuffixTextIndex.md) / Palindrome radii
 - [Maximum Product of Word Lengths](maximum-product-of-word-lengths.md) (`maximum-product-of-word-lengths`) · takes [Suffix text index](../Concepts/SuffixTextIndex.md) / Letter-set mask index
@@ -1505,14 +1523,17 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Maximum Sum Queries](maximum-sum-queries.md) (`maximum-sum-queries`) · takes [Range aggregation](../Concepts/RangeAggregation.md) / Hierarchical halving
 - [Maximum Total Beauty of the Gardens](maximum-total-beauty-of-the-gardens.md) (`maximum-total-beauty-of-the-gardens`) · takes [Monotone boundary search](../Concepts/MonotoneBoundarySearch.md) / Computed feasibility
 - [Maximum Total Subarray Value II](maximum-total-subarray-value-ii.md) (`maximum-total-subarray-value-ii`) · takes [Priority queue](../Concepts/PriorityQueue.md) / Greedy extraction
+- [Maximum Twin Sum of a Linked List](maximum-twin-sum-of-a-linked-list.md) (`maximum-twin-sum-of-a-linked-list`) · takes [Candidate dominance](../Concepts/CandidateDominance.md) / Paired-end sum scan
 - [Maximum Width Ramp](maximum-width-ramp.md) (`maximum-width-ramp`) · takes [Candidate dominance](../Concepts/CandidateDominance.md) / Next-greater resolution
 - [Maximum XOR of Two Numbers in an Array](maximum-xor-of-two-numbers-in-an-array.md) (`maximum-xor-of-two-numbers-in-an-array`) · takes [Prefix key index](../Concepts/PrefixKeyIndex.md) / Fixed depth bit key
 - [Maximum XOR With an Element From Array](maximum-xor-with-an-element-from-array.md) (`maximum-xor-with-an-element-from-array`) · takes [Prefix key index](../Concepts/PrefixKeyIndex.md) / Fixed depth bit key
 - [Median of Two Sorted Arrays](median-of-two-sorted-arrays.md) (`median-of-two-sorted-arrays`) · takes [Monotone boundary search](../Concepts/MonotoneBoundarySearch.md) / Explicit sorted sequence
 - [Meeting Rooms III](meeting-rooms-iii.md) (`meeting-rooms-iii`) · takes [Priority queue](../Concepts/PriorityQueue.md) / Greedy extraction
 - [Merge BSTs to Create Single BST](merge-bsts-to-create-single-bst.md) (`merge-bsts-to-create-single-bst`) · takes [Binary-tree fold](../Concepts/BinaryTreeFold.md) / Leaf-merge union
+- [Merge In Between Linked Lists](merge-in-between-linked-lists.md) (`merge-in-between-linked-lists`) · takes [Candidate dominance](../Concepts/CandidateDominance.md) / Pointer relink compaction
 - [Merge Intervals](merge-intervals.md) (`merge-intervals`) · takes [Ordered set](../Concepts/OrderedSet.md) / Nearest value
 - [Merge k Sorted Lists](merge-k-sorted-lists.md) (`merge-k-sorted-lists`) · takes [Priority queue](../Concepts/PriorityQueue.md) / Merged streams
+- [Merge Nodes in Between Zeros](merge-nodes-in-between-zeros.md) (`merge-nodes-in-between-zeros`) · takes [Candidate dominance](../Concepts/CandidateDominance.md) / Segment sum relink
 - [Merge Two Sorted Lists](merge-two-sorted-lists.md) (`merge-two-sorted-lists`) · takes [Candidate dominance](../Concepts/CandidateDominance.md) / Sorted merge selection
 - [Middle of the Linked List](middle-of-the-linked-list.md) (`middle-of-the-linked-list`) · takes [Candidate dominance](../Concepts/CandidateDominance.md) / Fast-slow midpoint
 - [Min Cost Climbing Stairs](min-cost-climbing-stairs.md) (`min-cost-climbing-stairs`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
@@ -1606,6 +1627,7 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Minimum Weighted Subgraph With the Required Paths](minimum-weighted-subgraph-with-the-required-paths.md) (`minimum-weighted-subgraph-with-the-required-paths`) · takes [Shortest-path relaxation](../Concepts/ShortestPathRelaxation.md) / Priority relaxation
 - [Minimum Window Substring](minimum-window-substring.md) (`minimum-window-substring`) · takes [Sliding-window maintenance](../Concepts/SlidingWindowMaintenance.md) / Shortest window
 - [Minimum XOR Sum of Two Arrays](minimum-xor-sum-of-two-arrays.md) (`minimum-xor-sum-of-two-arrays`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
+- [Missing Number](missing-number.md) (`missing-number`) · takes [Candidate dominance](../Concepts/CandidateDominance.md) / Hash membership probe
 - [Modify Graph Edge Weights](modify-graph-edge-weights.md) (`modify-graph-edge-weights`) · takes [Shortest-path relaxation](../Concepts/ShortestPathRelaxation.md) / Priority relaxation
 - [Most Common Word](most-common-word.md) (`most-common-word`) · takes [Suffix text index](../Concepts/SuffixTextIndex.md) / Token frequency scan
 - [Most Frequent IDs](most-frequent-ids.md) (`most-frequent-ids`) · takes [Priority queue](../Concepts/PriorityQueue.md) / Lazy removal
@@ -1616,6 +1638,7 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [My Calendar III](my-calendar-iii.md) (`my-calendar-iii`) · takes [Prefix difference](../Concepts/PrefixDifference.md) / Event-sweep delta totals
 - [N-Queens](n-queens.md) (`n-queens`) · takes [Backtracking search](../Concepts/BacktrackingSearch.md) / Every solution; [Exact cover search](../Concepts/ExactCoverSearch.md) / Every cover
 - [N-Queens II](n-queens-ii.md) (`n-queens-ii`) · takes [Backtracking search](../Concepts/BacktrackingSearch.md) / Every solution; [Exact cover search](../Concepts/ExactCoverSearch.md) / Every cover
+- [N-Repeated Element in Size 2N Array](n-repeated-element-in-size-2n-array.md) (`n-repeated-element-in-size-2n-array`) · takes [Candidate dominance](../Concepts/CandidateDominance.md) / Hash membership probe
 - [N-th Tribonacci Number](n-th-tribonacci-number.md) (`n-th-tribonacci-number`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Network Delay Time](network-delay-time.md) (`network-delay-time`) · takes [Frontier exploration](../Concepts/FrontierExploration.md) / Priority order
 - [Network Recovery Pathways](network-recovery-pathways.md) (`network-recovery-pathways`) · takes [Shortest-path relaxation](../Concepts/ShortestPathRelaxation.md) / Priority relaxation
@@ -1812,6 +1835,7 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Shortest Subarray with Sum at Least K](shortest-subarray-with-sum-at-least-k.md) (`shortest-subarray-with-sum-at-least-k`) · takes [Candidate dominance](../Concepts/CandidateDominance.md) / Window minimum
 - [Shortest Uncommon Substring in an Array](shortest-uncommon-substring-in-an-array.md) (`shortest-uncommon-substring-in-an-array`) · takes [Prefix key index](../Concepts/PrefixKeyIndex.md) / Packed slots
 - [Similar String Groups](similar-string-groups.md) (`similar-string-groups`) · takes [Equivalence partition](../Concepts/PartitionMaintenance.md) / Dense identities
+- [Single Number](single-number.md) (`single-number`) · takes [Candidate dominance](../Concepts/CandidateDominance.md) / Hash membership probe
 - [Sliding Puzzle](sliding-puzzle.md) (`sliding-puzzle`) · takes [Frontier exploration](../Concepts/FrontierExploration.md) / Level order
 - [Sliding Window Maximum](sliding-window-maximum.md) (`sliding-window-maximum`) · takes [Candidate dominance](../Concepts/CandidateDominance.md) / Window maximum
 - [Sliding Window Median](sliding-window-median.md) (`sliding-window-median`) · takes [Priority queue](../Concepts/PriorityQueue.md) / Lazy removal

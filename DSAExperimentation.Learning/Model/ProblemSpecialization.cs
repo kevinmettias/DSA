@@ -932,6 +932,18 @@ using DSAExperimentation.LeetCode.Solutions.SwappingNodesInALinkedList;
 using DSAExperimentation.LeetCode.Solutions.DeleteNodesFromLinkedListPresentInArray;
 using DSAExperimentation.LeetCode.Solutions.SplitLinkedListInParts;
 using DSAExperimentation.LeetCode.Solutions.QueryKthSmallestTrimmedNumber;
+using DSAExperimentation.LeetCode.Solutions.InsertGreatestCommonDivisorsInLinkedList;
+using DSAExperimentation.LeetCode.Solutions.IntersectionOfTwoLinkedLists;
+using DSAExperimentation.LeetCode.Solutions.LinkedListComponents;
+using DSAExperimentation.LeetCode.Solutions.MaximumTwinSumOfALinkedList;
+using DSAExperimentation.LeetCode.Solutions.MergeInBetweenLinkedLists;
+using DSAExperimentation.LeetCode.Solutions.MergeNodesInBetweenZeros;
+using DSAExperimentation.LeetCode.Solutions.MissingNumber;
+using DSAExperimentation.LeetCode.Solutions.MaximumGap;
+using DSAExperimentation.LeetCode.Solutions.SingleNumber;
+using DSAExperimentation.LeetCode.Solutions.NRepeatedElementInSize2NArray;
+using DSAExperimentation.LeetCode.Solutions.MaximumProductDifferenceBetweenTwoPairs;
+using DSAExperimentation.LeetCode.Solutions.FindTheMinimumAndMaximumNumberOfNodesBetweenCriticalPoints;
 
 namespace DSAExperimentation.Learning.Model;
 
@@ -7281,6 +7293,90 @@ internal static class ProblemSpecializations
             "O(q × n log n × trim) time, O(n + q) space",
             "Trimming to the same length turns numerical order into lexicographic suffix order, and a stable sort preserves original-index tie order, so position k reads off directly.",
             "Selection-scanning rank times per query is O(q × k × n); grouping queries by trim could reuse sorts at the cost of additional bookkeeping."),
+        CandidateDominanceEntry(
+            typeof(InsertGreatestCommonDivisorsInLinkedListSolution),
+            "Walk adjacent nodes and splice a newly allocated gcd node between each original pair",
+            "Insert the greatest common divisor of every adjacent node pair between the pair",
+            "O(n log V) time for gcd computations, O(n) space for inserted nodes",
+            "Adjacent values are available as the walk advances, so the gcd of the pair can be computed and its node spliced between them without disturbing later links.",
+            "Rebuilding a value array and reallocating the whole list works but allocates all nodes twice; a separate pass computing gcds first does identical work."),
+        CandidateDominanceEntry(
+            typeof(IntersectionOfTwoLinkedListsSolution),
+            "Advance the longer list by its excess length, then move both pointers in lockstep until they reference the same node",
+            "Find the node at which two singly linked lists intersect",
+            "O(n + m) time, O(1) space",
+            "After equalizing the remaining lengths, advancing both pointers identically makes them meet at the first shared node, if one exists.",
+            "Hashing visited nodes finds the intersection in O(n + m) space; marking nodes mutates shared input."),
+        CandidateDominanceEntry(
+            typeof(LinkedListComponentsSolution),
+            "Place component values in a hash set, walk the list, and count a component whenever a node is in the set but its predecessor is not",
+            "Count contiguous components of a linked list whose values all appear in a given set",
+            "O(n + m) expected time, O(m) space",
+            "A set gives constant-time membership, and a component starts exactly at an included node whose predecessor is excluded, so a single walk counts them.",
+            "Scanning the value array for each node is O(nm); materializing values and scanning from the set side changes nothing asymptotically."),
+        CandidateDominanceEntry(
+            typeof(MaximumTwinSumOfALinkedListSolution),
+            "Materialize values into an indexable array or drain both ends of a deque, pair position i with position n-1-i, and return the largest pair sum",
+            "Find the maximum sum of the i-th node from the start and the i-th node from the end",
+            "O(n) time, O(n) space",
+            "Twin positions are mirror indices from opposite ends, so random access or two-ended draining makes every twin pair directly accessible in one pass.",
+            "Reversing the second half in place could reduce extra space to O(1) at the cost of more pointer rewiring and a more intricate walk."),
+        CandidateDominanceEntry(
+            typeof(MergeInBetweenLinkedListsSolution),
+            "Walk to the node before removeStart, continue to removeEnd and link its successor into place, then attach the inserted list tail to that successor",
+            "Remove a range of nodes from one linked list and splice a second list in its place",
+            "O(n + m) time, O(1) space",
+            "The insertion position is defined by two fixed indices, so pointer walks locate both boundary nodes and a constant number of link rewires performs the splice.",
+            "Materializing either list into arrays and rebuilding allocates O(n + m) extra space; concatenating values and filtering is harder to reason about."),
+        CandidateDominanceEntry(
+            typeof(MergeNodesInBetweenZerosSolution),
+            "Walk the list accumulating values until a zero boundary, then link a node holding the accumulated sum and reset the accumulator",
+            "Merge consecutive non-zero runs between zero separators into single summed nodes",
+            "O(n) time, O(1) extra space beyond reused nodes",
+            "Zero nodes delimit each segment, so one pass keeps a running sum and relinks the previous output node to the newly summed node at each boundary.",
+            "Buffering all segment sums into a value list first uses O(n) extra space; sorting or prefix sums add unnecessary machinery."),
+        CandidateDominanceEntry(
+            typeof(MissingNumberSolution),
+            "Insert all array values into a hash set, then probe n+1 candidate values from 0 through n and return the first absent one",
+            "Find the single missing number in a permutation of 0..n",
+            "O(n) expected time, O(n) space",
+            "Storing the present values in a set turns membership into expected constant time, so scanning the bounded range identifies the one gap.",
+            "Sorting gives O(n log n) time and O(1) extra space after sorting, while the arithmetic sum formula gives O(n) time and O(1) space."),
+        CandidateDominanceEntry(
+            typeof(MaximumGapSolution),
+            "Sort the values and scan consecutive entries to find the largest difference between neighbours",
+            "Find the maximum difference between two successive values in sorted order",
+            "O(n log n) time, O(n) space with merge sort",
+            "Once sorted, every candidate gap is between adjacent entries, so a single linear scan compares them and keeps the largest.",
+            "Bucketing values by value range achieves O(n) expected time but requires careful bucket sizing and empty-bucket handling."),
+        CandidateDominanceEntry(
+            typeof(SingleNumberSolution),
+            "Toggle each value in a hash set so pairs cancel and only the unique value remains in the set",
+            "Find the one value that appears once while every other value appears twice",
+            "O(n) expected time, O(n) space",
+            "Toggling membership removes a value on its second appearance, so the element left in the set after the scan is the singleton.",
+            "XOR folding achieves O(n) time and O(1) space; sorting to group equal adjacent values is O(n log n)."),
+        CandidateDominanceEntry(
+            typeof(NRepeatedElementInSize2NArraySolution),
+            "Insert values into a tracking set as they are scanned and return the first value already present",
+            "Find the value repeated n times in an array of 2n elements containing n other distinct values",
+            "O(n) expected time, O(n) space",
+            "With one value repeated n times, scanning until the first set collision finds it, and the pigeonhole bound guarantees a collision occurs quickly.",
+            "Pairwise comparison is O(n^2); a frequency map counts all values at the same asymptotic cost but does more work than stopping at the first duplicate."),
+        CandidateDominanceEntry(
+            typeof(MaximumProductDifferenceBetweenTwoPairsSolution),
+            "Sort the values and pair the two largest entries for the minuend product with the two smallest entries for the subtrahend product",
+            "Maximize (a × b) - (c × d) over four distinct indices",
+            "O(n log n) time, O(n) space for merge sort",
+            "For non-negative values, the largest pair product uses the two largest values and the smallest pair product uses the two smallest, making the optimum directly readable from sorted extremes.",
+            "Scanning all quadruples is O(n^4); tracking the two largest and two smallest values in one pass achieves O(n) time."),
+        CandidateDominanceEntry(
+            typeof(FindTheMinimumAndMaximumNumberOfNodesBetweenCriticalPointsSolution),
+            "Walk the list keeping the previous, current, and next values, record indices where the current value is a local minimum or maximum, and derive the minimum gap and span between recorded indices",
+            "Find the smallest and largest distances between consecutive critical points in a linked list",
+            "O(n) time, O(1) extra space beyond the input",
+            "A critical point is exactly a node strictly above both neighbours or strictly below both, so a three-node sliding view detects each one and tracks first, previous, and minimum index gaps in one pass.",
+            "Materializing all critical indices into an array uses O(n) extra space; comparing non-adjacent nodes would not detect the required local extrema."),
         BoundaryEntry(
             typeof(HouseRobberIVSolution),
             "Binary search the smallest capability cap for which a greedy left-to-right scan can choose at least requiredHouseCount non-adjacent affordable houses",

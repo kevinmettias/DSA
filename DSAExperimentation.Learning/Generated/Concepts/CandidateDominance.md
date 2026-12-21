@@ -165,6 +165,12 @@ strategies whose code reaches it, or both.
 
 ## Problems
 
+### Adjacent node splice
+
+- **[Insert Greatest Common Divisors in Linked List](../Problems/insert-greatest-common-divisors-in-linked-list.md)** (`insert-greatest-common-divisors-in-linked-list`)
+  - constraints: The number of nodes in the list is in the range [1, 5000].; 1 <= Node.val <= 1000
+  - `InsertGreatestCommonDivisorsByNodeSplice` [no role] — judged 114, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 ### Budgeted greedy selection
 
 - **[Longest Binary Subsequence Less Than or Equal to K](../Problems/longest-binary-subsequence-less-than-or-equal-to-k.md)** (`longest-binary-subsequence-less-than-or-equal-to-k`)
@@ -222,6 +228,22 @@ strategies whose code reaches it, or both.
 - **[Contains Duplicate](../Problems/contains-duplicate.md)** (`contains-duplicate`)
   - constraints: 1 <= nums.length <= 10^5; -10^9 <= nums[i] <= 10^9
   - `HasDuplicateBySetProbe` [no role] — judged 81, differential 0, execution only 0, not applicable 0, skipped 3, failed 0
+
+- **[Linked List Components](../Problems/linked-list-components.md)** (`linked-list-components`)
+  - constraints: The number of nodes in the linked list is n.; 1 <= n <= 10^4; 0 <= Node.val < n; All the values Node.val are unique.; 1 <= nums.length <= n; 0 <= nums[i] < n; All the values of nums are unique.
+  - `CountComponentsBySetMembership` [no role] — judged 106, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Missing Number](../Problems/missing-number.md)** (`missing-number`)
+  - constraints: n == nums.length; 1 <= n <= 10^4; 0 <= nums[i] <= n; All the numbers of nums are unique.
+  - `FindMissingNumberBySetMembership` [no role] — judged 40, differential 0, execution only 0, not applicable 0, skipped 7, failed 0
+
+- **[N-Repeated Element in Size 2N Array](../Problems/n-repeated-element-in-size-2n-array.md)** (`n-repeated-element-in-size-2n-array`)
+  - constraints: 2 <= n <= 5000; nums.length == 2 * n; 0 <= nums[i] <= 10^4; nums contains n + 1 unique elements and one of them is repeated exactly n times.
+  - `FindRepeatedByTrackingSet` [no role] — judged 4, differential 0, execution only 0, not applicable 0, skipped 88, failed 0
+
+- **[Single Number](../Problems/single-number.md)** (`single-number`)
+  - constraints: 1 <= nums.length <= 3 * 10^4; -3 * 10^4 <= nums[i] <= 3 * 10^4; Each element in the array appears twice except for one element which appears only once.
+  - `FindUniqueBySetToggling` [no role] — judged 69, differential 0, execution only 0, not applicable 0, skipped 39, failed 0
 
 - **[Two Sum](../Problems/two-sum.md)** (`two-sum`)
   - constraints: 2 <= nums.length <= 10^4; -10^9 <= nums[i] <= 10^9; -10^9 <= target <= 10^9; Only one valid answer exists.
@@ -304,6 +326,18 @@ strategies whose code reaches it, or both.
 - **[Non-overlapping Intervals](../Problems/non-overlapping-intervals.md)** (`non-overlapping-intervals`)
   - constraints: 1 <= intervals.length <= 10^5; intervals[i].length == 2; -5 * 10^4 <= starti < endi <= 5 * 10^4
   - `EraseOverlapIntervalsBySortThenGreedy` [no role] — judged 104, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+### Length-aligned walk
+
+- **[Intersection of Two Linked Lists](../Problems/intersection-of-two-linked-lists.md)** (`intersection-of-two-linked-lists`)
+  - constraints: The number of nodes of listA is in the m.; The number of nodes of listB is in the n.; 1 <= m, n <= 3 * 10^4; 1 <= Node.val <= 10^5; 0 <= skipA <= m; 0 <= skipB <= n; intersectVal is 0 if listA and listB do not intersect.; intersectVal == listA[skipA] == listB[skipB] if listA and listB intersect.
+  - `GetIntersectionNodeByTwoPointerWalk` [no role] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+### Local-extremum index scan
+
+- **[Find the Minimum and Maximum Number of Nodes Between Critical Points](../Problems/find-the-minimum-and-maximum-number-of-nodes-between-critical-points.md)** (`find-the-minimum-and-maximum-number-of-nodes-between-critical-points`)
+  - constraints: The number of nodes in the list is in the range [2, 10^5].; 1 <= Node.val <= 10^5
+  - `NodesBetweenCriticalPointsBySinglePassScan` [no role] — judged 115, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Mirror-pointer scan
 
@@ -457,6 +491,12 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= nums.length <= 10^5; 1 <= nums[i] <= 10^9; 0 <= limit <= 10^9
   - `LongestSubarrayByMonotonicDeques` [no role] — judged 174, differential 0, execution only 0, not applicable 0, skipped 6, failed 0
 
+### Paired-end sum scan
+
+- **[Maximum Twin Sum of a Linked List](../Problems/maximum-twin-sum-of-a-linked-list.md)** (`maximum-twin-sum-of-a-linked-list`)
+  - constraints: The number of nodes in the list is an even integer in the range [2, 10^5].; 1 <= Node.val <= 10^5
+  - `PairSumByArrayIndexTwoPointer` [no role] — judged 80, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 ### Pointer chunk split
 
 - **[Split Linked List in Parts](../Problems/split-linked-list-in-parts.md)** (`split-linked-list-in-parts`)
@@ -472,6 +512,10 @@ strategies whose code reaches it, or both.
 - **[Delete Nodes From Linked List Present in Array](../Problems/delete-nodes-from-linked-list-present-in-array.md)** (`delete-nodes-from-linked-list-present-in-array`)
   - constraints: 1 <= nums.length <= 10^5; 1 <= nums[i] <= 10^5; All elements in nums are unique.; The number of nodes in the given list is in the range [1, 10^5].; 1 <= Node.val <= 10^5; The input is generated such that there is at least one node in the linked list that has a value not present in nums.
   - `ModifiedListBySetFilter` [no role] — judged 87, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Merge In Between Linked Lists](../Problems/merge-in-between-linked-lists.md)** (`merge-in-between-linked-lists`)
+  - constraints: 3 <= list1.length <= 10^4; 1 <= a <= b < list1.length - 1; 1 <= list2.length <= 10^4
+  - `MergeInBetweenByPointerSplice` [no role] — judged 97, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Remove Duplicates from Sorted List](../Problems/remove-duplicates-from-sorted-list.md)** (`remove-duplicates-from-sorted-list`)
   - constraints: The number of nodes in the list is in the range [0, 300].; -100 <= Node.val <= 100; The list is guaranteed to be sorted in ascending order.
@@ -523,11 +567,29 @@ strategies whose code reaches it, or both.
   - constraints: The number of nodes in the list is in the range [0, 200].; -100 <= Node.val <= 100; -200 <= x <= 200
   - `PartitionByPointerSplice` [no role] — judged 98, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+### Segment sum relink
+
+- **[Merge Nodes in Between Zeros](../Problems/merge-nodes-in-between-zeros.md)** (`merge-nodes-in-between-zeros`)
+  - constraints: The number of nodes in the list is in the range [3, 2 * 10^5].; 0 <= Node.val <= 1000; There are no two consecutive nodes with Node.val == 0.; The beginning and end of the linked list have Node.val == 0.
+  - `MergeNodesBySinglePassSum` [no role] — judged 93, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+### Sorted adjacent gap scan
+
+- **[Maximum Gap](../Problems/maximum-gap.md)** (`maximum-gap`)
+  - constraints: 1 <= nums.length <= 10^5; 0 <= nums[i] <= 10^9
+  - `MaximumGapByMergeSort` [no role] — judged 109, differential 0, execution only 0, not applicable 0, skipped 4, failed 0
+
 ### Sorted difference greedy
 
 - **[Two City Scheduling](../Problems/two-city-scheduling.md)** (`two-city-scheduling`)
   - constraints: 2 * n == costs.length; 2 <= costs.length <= 100; costs.length is even.; 1 <= aCosti, bCosti <= 1000
   - `TwoCityCostMinimumByMergeSortGreedy` [no role] — judged 68, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+### Sorted extreme pairing
+
+- **[Maximum Product Difference Between Two Pairs](../Problems/maximum-product-difference-between-two-pairs.md)** (`maximum-product-difference-between-two-pairs`)
+  - constraints: 4 <= nums.length <= 10^4; 1 <= nums[i] <= 10^4
+  - `MaxProductDifferenceByMergeSortExtremes` [no role] — judged 90, differential 0, execution only 0, not applicable 0, skipped 3, failed 0
 
 ### Sorted half interleave
 
