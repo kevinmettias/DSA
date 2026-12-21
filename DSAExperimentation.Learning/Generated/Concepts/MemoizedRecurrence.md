@@ -735,6 +735,10 @@ strategies whose code reaches it, or both.
   - constraints: 0 <= k <= 10^9
   - `WaysByMemoizedRecurrence` [no role] — judged 78, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
 
+- **[Find Sum of Array Product of Magical Sequences](../Problems/find-sum-of-array-product-of-magical-sequences.md)** (`find-sum-of-array-product-of-magical-sequences`)
+  - constraints: 1 <= k <= m <= 30; 1 <= nums.length <= 50; 1 <= nums[i] <= 10^8
+  - `SumOfProductsByCarryDigitDp` [no role] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 - **[Find the Largest Palindrome Divisible by K](../Problems/find-the-largest-palindrome-divisible-by-k.md)** (`find-the-largest-palindrome-divisible-by-k`)
   - constraints: 1 <= n <= 10^5; 1 <= k <= 9
   - `LargestPalindromeByDigitDpMemo` [no role] — judged 49, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
@@ -754,6 +758,10 @@ strategies whose code reaches it, or both.
 - **[Find the Shortest Superstring](../Problems/find-the-shortest-superstring.md)** (`find-the-shortest-superstring`)
   - constraints: 1 <= words.length <= 12; 1 <= words[i].length <= 20; words[i] consists of lowercase English letters.; All the strings of words are unique.
   - `ShortestSuperstringByMemoizedBitmask` [no role] — judged 88, differential 0, execution only 0, not applicable 0, skipped 4, failed 0
+
+- **[Find the Sum of Subsequence Powers](../Problems/find-the-sum-of-subsequence-powers.md)** (`find-the-sum-of-subsequence-powers`)
+  - constraints: 2 <= n == nums.length <= 50; -10^8 <= nums[i] <= 10^8; 2 <= k <= n
+  - `SumOfPowersByThresholdCounting` [no role] — judged 114, differential 0, execution only 0, not applicable 0, skipped 5, failed 0
 
 - **[Guess Number Higher or Lower II](../Problems/guess-number-higher-or-lower-ii.md)** (`guess-number-higher-or-lower-ii`)
   - constraints: 1 <= n <= 200
@@ -811,6 +819,10 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= n <= 14; n - 1 <= edges.length <= n * (n - 1) / 2; edges[i] == [ui, vi]; 0 <= ui, vi <= n - 1; ui != vi; label.length == n; label consists of lowercase English letters.; There are no duplicate edges.
   - `LongestPalindromeByBitmaskMemo` [no role] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+- **[Make Array Non-decreasing](../Problems/make-array-non-decreasing.md)** (`make-array-non-decreasing`)
+  - constraints: 1 <= nums.length <= 2 * 10^5; 1 <= nums[i] <= 2 * 10^5
+  - `MaxSizeByPrefixDynamicProgramming` [no role] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 - **[Maximize Grid Happiness](../Problems/maximize-grid-happiness.md)** (`maximize-grid-happiness`)
   - constraints: 1 <= m, n <= 5; 0 <= introvertsCount, extrovertsCount <= min(m * n, 6)
   - `GetMaxGridHappinessByMemoizedProfileDp` [no role] — judged 102, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
@@ -838,6 +850,10 @@ strategies whose code reaches it, or both.
 - **[Maximum Number of Groups Getting Fresh Donuts](../Problems/maximum-number-of-groups-getting-fresh-donuts.md)** (`maximum-number-of-groups-getting-fresh-donuts`)
   - constraints: 1 <= batchSize <= 9; 1 <= groups.length <= 30; 1 <= groups[i] <= 10^9
   - `MaxHappyGroupsByMemoizedRecurrence` [no role] — judged 28, differential 0, execution only 0, not applicable 0, skipped 92, failed 0
+
+- **[Maximum Number of Moves to Kill All Pawns](../Problems/maximum-number-of-moves-to-kill-all-pawns.md)** (`maximum-number-of-moves-to-kill-all-pawns`)
+  - constraints: 0 <= kx, ky <= 49; 1 <= positions.length <= 15; positions[i].length == 2; 0 <= positions[i][0], positions[i][1] <= 49; All positions[i] are unique.; The input is generated such that positions[i] != [kx, ky] for all 0 <= i < positions.length.
+  - `MaxMovesByReduceGraphMinimax` [no role] — judged 4, differential 0, execution only 0, not applicable 0, skipped 93, failed 0
 
 - **[Maximum Number of Operations With the Same Score II](../Problems/maximum-number-of-operations-with-the-same-score-ii.md)** (`maximum-number-of-operations-with-the-same-score-ii`)
   - constraints: 2 <= nums.length <= 2000; 1 <= nums[i] <= 1000
@@ -1074,6 +1090,10 @@ strategies whose code reaches it, or both.
 - **[Target Sum](../Problems/target-sum.md)** (`target-sum`)
   - constraints: 1 <= nums.length <= 20; 0 <= nums[i] <= 1000; 0 <= sum(nums[i]) <= 1000; -1000 <= target <= 1000
   - `WaysByMemoizedRecursion` [no role] — judged 71, differential 0, execution only 0, not applicable 0, skipped 6, failed 0
+
+- **[The Earliest and Latest Rounds Where Players Compete](../Problems/the-earliest-and-latest-rounds-where-players-compete.md)** (`the-earliest-and-latest-rounds-where-players-compete`)
+  - constraints: 2 <= n <= 28; 1 <= firstPlayer < secondPlayer <= n
+  - `EarliestAndLatestByMemoizedRecurrence` [no role] — judged 87, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[The Number of Good Subsets](../Problems/the-number-of-good-subsets.md)** (`the-number-of-good-subsets`)
   - constraints: 1 <= nums.length <= 10^5; 1 <= nums[i] <= 30

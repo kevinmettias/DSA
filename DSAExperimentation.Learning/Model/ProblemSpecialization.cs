@@ -196,6 +196,12 @@ using DSAExperimentation.LeetCode.Solutions.MaximumNumberOfOperationsWithTheSame
 using DSAExperimentation.LeetCode.Solutions.NimGame;
 using DSAExperimentation.LeetCode.Solutions.SelectCellsInGridWithMaximumScore;
 using DSAExperimentation.LeetCode.Solutions.SumGame;
+using DSAExperimentation.LeetCode.Solutions.FindSumOfArrayProductOfMagicalSequences;
+using DSAExperimentation.LeetCode.Solutions.FindTheSumOfSubsequencePowers;
+using DSAExperimentation.LeetCode.Solutions.MakeArrayNonDecreasing;
+using DSAExperimentation.LeetCode.Solutions.MaximumNumberOfMovesToKillAllPawns;
+using DSAExperimentation.LeetCode.Solutions.NumberOfWaysToReorderArrayToGetSameBST;
+using DSAExperimentation.LeetCode.Solutions.TheEarliestAndLatestRoundsWherePlayersCompete;
 
 namespace DSAExperimentation.Learning.Model;
 
@@ -1215,6 +1221,31 @@ internal static class ProblemSpecializations
             typeof(SumGameSolution),
             "aliceWins(state) = on Alice's turn any digit fill wins; on Bob's turn all digit fills still win",
             "Value alternating fills of question marks until the two half sums compare"),
+        MemoizedEntry(
+            typeof(FindSumOfArrayProductOfMagicalSequencesSolution),
+            "sweep(bit, slotsLeft, setBitsNeeded, carry) = sum over slot-count splits at this bit whose column matches the target parity",
+            "Sum products of sequences whose summed powers of two have the required pop count"),
+        MemoizedEntry(
+            typeof(FindTheSumOfSubsequencePowersSolution),
+            "chains(last, remaining, threshold) = number of k-element subsequences whose adjacent gaps all clear the threshold",
+            "Sum subsequence powers by counting gap-threshold chains and weighting runs"),
+        MemoizedEntry(
+            typeof(MakeArrayNonDecreasingSolution),
+            "best(prefixEnd) = best count and final block maximum over every split point whose block maximum does not drop below the prefix maximum",
+            "Maximize reachable blocks after collapsing subarrays to their maxima"),
+        MemoizedEntry(
+            typeof(MaximumNumberOfMovesToKillAllPawnsSolution),
+            "moves(mask, last) = alternating max and min over remaining pawns of knight distance plus the next state",
+            "Value a knight-and-pawns capture game under minimax"),
+        TreeFoldEntry(
+            typeof(NumberOfWaysToReorderArrayToGetSameBSTSolution),
+            "subtree (size, ways) pairs children by the binomial interleaving C(sizeL + sizeR, sizeL) times both child ways",
+            "Count insertion orders rebuilding the same binary search tree, excluding the original",
+            "O(n log n) build plus O(n) fold and bounded memoized binomial states"),
+        MemoizedEntry(
+            typeof(TheEarliestAndLatestRoundsWherePlayersCompeteSolution),
+            "rounds(roundSize, low, high) = earliest and latest meeting rounds over every elimination choice for the other players",
+            "Find earliest and latest rounds two tracked bracket players can meet"),
     ];
 
     internal static ProblemSpecialization? Of(Type solutionType) =>

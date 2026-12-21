@@ -202,7 +202,8 @@ public sealed partial class SliceWalkTests
                 ("count-ways-to-build-rooms-in-an-ant-colony", TreeFold.SubtreeOrderingCount),
                 ("maximum-depth-of-binary-tree", TreeFold.HeightMeasure),
                 ("minimum-depth-of-binary-tree", TreeFold.LevelOrderFirstLeaf),
-                ("diameter-of-binary-tree", TreeFold.DiameterMeasure)),
+                ("diameter-of-binary-tree", TreeFold.DiameterMeasure),
+                ("number-of-ways-to-reorder-array-to-get-same-bst", TreeFold.SubtreeOrderingCount)),
             ApplicationLinesOf(typeof(TreeFold)));
         Assert.Equal(
             LinesOf(
@@ -289,6 +290,7 @@ public sealed partial class SliceWalkTests
         var curatedFoldSlugs = FoldSlugs
             .Append("house-robber-iii")
             .Append("count-ways-to-build-rooms-in-an-ant-colony")
+            .Append("number-of-ways-to-reorder-array-to-get-same-bst")
             .Order(StringComparer.Ordinal)
             .ToList();
         var curatedSlugs = CuratedProblems.All

@@ -170,6 +170,12 @@ using DSAExperimentation.LeetCode.Solutions.MaximumNumberOfOperationsWithTheSame
 using DSAExperimentation.LeetCode.Solutions.NimGame;
 using DSAExperimentation.LeetCode.Solutions.SelectCellsInGridWithMaximumScore;
 using DSAExperimentation.LeetCode.Solutions.SumGame;
+using DSAExperimentation.LeetCode.Solutions.FindSumOfArrayProductOfMagicalSequences;
+using DSAExperimentation.LeetCode.Solutions.FindTheSumOfSubsequencePowers;
+using DSAExperimentation.LeetCode.Solutions.MakeArrayNonDecreasing;
+using DSAExperimentation.LeetCode.Solutions.MaximumNumberOfMovesToKillAllPawns;
+using DSAExperimentation.LeetCode.Solutions.NumberOfWaysToReorderArrayToGetSameBST;
+using DSAExperimentation.LeetCode.Solutions.TheEarliestAndLatestRoundsWherePlayersCompete;
 using DSAExperimentation.LeetCode.Solutions.IPO;
 using DSAExperimentation.LeetCode.Solutions.KClosestPointsToOrigin;
 using DSAExperimentation.LeetCode.Solutions.KthLargestElement;
@@ -710,6 +716,24 @@ internal static class CuratedProblemApplications
 
     private const string SumGameSource =
         "DSAExperimentation.LeetCode.Solutions/SumGame/SumGameSolution.cs";
+
+    private const string MagicalSequencesSource =
+        "DSAExperimentation.LeetCode.Solutions/FindSumOfArrayProductOfMagicalSequences/FindSumOfArrayProductOfMagicalSequencesSolution.cs";
+
+    private const string SubsequencePowersSource =
+        "DSAExperimentation.LeetCode.Solutions/FindTheSumOfSubsequencePowers/FindTheSumOfSubsequencePowersSolution.cs";
+
+    private const string MakeArrayNonDecreasingSource =
+        "DSAExperimentation.LeetCode.Solutions/MakeArrayNonDecreasing/MakeArrayNonDecreasingSolution.cs";
+
+    private const string KillAllPawnsSource =
+        "DSAExperimentation.LeetCode.Solutions/MaximumNumberOfMovesToKillAllPawns/MaximumNumberOfMovesToKillAllPawnsSolution.cs";
+
+    private const string ReorderArraySameBSTSource =
+        "DSAExperimentation.LeetCode.Solutions/NumberOfWaysToReorderArrayToGetSameBST/NumberOfWaysToReorderArrayToGetSameBSTSolution.cs";
+
+    private const string EarliestLatestRoundsSource =
+        "DSAExperimentation.LeetCode.Solutions/TheEarliestAndLatestRoundsWherePlayersCompete/TheEarliestAndLatestRoundsWherePlayersCompeteSolution.cs";
 
     private const string HouseRobberIISource =
         "DSAExperimentation.LeetCode.Solutions/HouseRobberII/HouseRobberIISolution.cs";
@@ -1629,6 +1653,37 @@ internal static class CuratedProblemApplications
             (typeof(SumGameSolution), nameof(SumGameSolution.CanAliceWinByMemoizedRecursion)),
             MemoizedRecurrence.DictionaryStates,
             SumGameSource),
+        Memoized(
+            (typeof(FindSumOfArrayProductOfMagicalSequencesSolution),
+                nameof(FindSumOfArrayProductOfMagicalSequencesSolution.SumOfProductsByCarryDigitDp)),
+            MemoizedRecurrence.DictionaryStates,
+            MagicalSequencesSource),
+        Memoized(
+            (typeof(FindTheSumOfSubsequencePowersSolution),
+                nameof(FindTheSumOfSubsequencePowersSolution.SumOfPowersByThresholdCounting)),
+            MemoizedRecurrence.DictionaryStates,
+            SubsequencePowersSource),
+        Memoized(
+            (typeof(MakeArrayNonDecreasingSolution),
+                nameof(MakeArrayNonDecreasingSolution.MaxSizeByPrefixDynamicProgramming)),
+            MemoizedRecurrence.DictionaryStates,
+            MakeArrayNonDecreasingSource),
+        Memoized(
+            (typeof(MaximumNumberOfMovesToKillAllPawnsSolution),
+                nameof(MaximumNumberOfMovesToKillAllPawnsSolution.MaxMovesByReduceGraphMinimax)),
+            MemoizedRecurrence.DictionaryStates,
+            KillAllPawnsSource),
+        Relationship.ReducesTo(
+            (typeof(NumberOfWaysToReorderArrayToGetSameBSTSolution),
+                nameof(NumberOfWaysToReorderArrayToGetSameBSTSolution.CountWaysByTreeFold)),
+            typeof(TreeFold),
+            TreeFold.SubtreeOrderingCount,
+            ReorderArraySameBSTSource),
+        Memoized(
+            (typeof(TheEarliestAndLatestRoundsWherePlayersCompeteSolution),
+                nameof(TheEarliestAndLatestRoundsWherePlayersCompeteSolution.EarliestAndLatestByMemoizedRecurrence)),
+            MemoizedRecurrence.DictionaryStates,
+            EarliestLatestRoundsSource),
 
         Relationship.ReducesTo(
             (typeof(ReplaceWordsSolution), nameof(ReplaceWordsSolution.ReplaceByTrieWalk)),

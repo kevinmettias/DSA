@@ -170,6 +170,12 @@ using DSAExperimentation.LeetCode.Solutions.MaximumNumberOfOperationsWithTheSame
 using DSAExperimentation.LeetCode.Solutions.NimGame;
 using DSAExperimentation.LeetCode.Solutions.SelectCellsInGridWithMaximumScore;
 using DSAExperimentation.LeetCode.Solutions.SumGame;
+using DSAExperimentation.LeetCode.Solutions.FindSumOfArrayProductOfMagicalSequences;
+using DSAExperimentation.LeetCode.Solutions.FindTheSumOfSubsequencePowers;
+using DSAExperimentation.LeetCode.Solutions.MakeArrayNonDecreasing;
+using DSAExperimentation.LeetCode.Solutions.MaximumNumberOfMovesToKillAllPawns;
+using DSAExperimentation.LeetCode.Solutions.NumberOfWaysToReorderArrayToGetSameBST;
+using DSAExperimentation.LeetCode.Solutions.TheEarliestAndLatestRoundsWherePlayersCompete;
 using DSAExperimentation.LeetCode.Solutions.IPO;
 using DSAExperimentation.LeetCode.Solutions.KClosestPointsToOrigin;
 using DSAExperimentation.LeetCode.Solutions.KthLargestElement;
@@ -383,5 +389,11 @@ internal static class CuratedProblems
         typeof(NimGameSolution),
         typeof(SelectCellsInGridWithMaximumScoreSolution),
         typeof(SumGameSolution),
+        typeof(FindSumOfArrayProductOfMagicalSequencesSolution),
+        typeof(FindTheSumOfSubsequencePowersSolution),
+        typeof(MakeArrayNonDecreasingSolution),
+        typeof(MaximumNumberOfMovesToKillAllPawnsSolution),
+        typeof(NumberOfWaysToReorderArrayToGetSameBSTSolution),
+        typeof(TheEarliestAndLatestRoundsWherePlayersCompeteSolution),
     ];
 }

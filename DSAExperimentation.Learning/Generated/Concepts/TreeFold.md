@@ -422,6 +422,10 @@ strategies whose code reaches it, or both.
   - constraints: n == prevRoom.length; 2 <= n <= 10^5; prevRoom[0] == -1; 0 <= prevRoom[i] < n for all 1 <= i < n; Every room is reachable from room 0 once all the rooms are built.
   - `WaysToBuildOrderByPrecomputedFactorials` [no role] — judged 88, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
 
+- **[Number of Ways to Reorder Array to Get Same BST](../Problems/number-of-ways-to-reorder-array-to-get-same-bst.md)** (`number-of-ways-to-reorder-array-to-get-same-bst`)
+  - constraints: 1 <= nums.length <= 1000; 1 <= nums[i] <= nums.length; All integers in nums are distinct.
+  - `CountWaysByTreeFold` [no role] — judged 26, differential 0, execution only 0, not applicable 0, skipped 47, failed 0
+
 ## Proposed applications
 
 - none

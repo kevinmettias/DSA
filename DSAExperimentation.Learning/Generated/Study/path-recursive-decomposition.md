@@ -39,6 +39,7 @@ problem is met twice from a recursion written by hand and a call into the librar
 ### Subtree ordering count
 
 - [Count Ways to Build Rooms in an Ant Colony](https://leetcode.com/problems/count-ways-to-build-rooms-in-an-ant-colony/) · [study page](../Problems/count-ways-to-build-rooms-in-an-ant-colony.md)
+- [Number of Ways to Reorder Array to Get Same BST](https://leetcode.com/problems/number-of-ways-to-reorder-array-to-get-same-bst/) · [study page](../Problems/number-of-ways-to-reorder-array-to-get-same-bst.md)
 
 ## [Binary-tree fold](../Concepts/BinaryTreeFold.md)
 
