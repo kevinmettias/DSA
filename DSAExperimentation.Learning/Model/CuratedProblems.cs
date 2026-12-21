@@ -356,6 +356,18 @@ using DSAExperimentation.LeetCode.Solutions.MeetingRoomsIII;
 using DSAExperimentation.LeetCode.Solutions.MinimumPairRemovalToSortArrayII;
 using DSAExperimentation.LeetCode.Solutions.KthLargestElementInAStream;
 using DSAExperimentation.LeetCode.Solutions.TopKFrequentWords;
+using DSAExperimentation.LeetCode.Solutions.SwimInRisingWater;
+using DSAExperimentation.LeetCode.Solutions.TrappingRainWaterII;
+using DSAExperimentation.LeetCode.Solutions.MinimumTimeToVisitACellInAGrid;
+using DSAExperimentation.LeetCode.Solutions.MinimumCostToMakeAtLeastOneValidPathInAGrid;
+using DSAExperimentation.LeetCode.Solutions.FindBuildingWhereAliceAndBobCanMeet;
+using DSAExperimentation.LeetCode.Solutions.DigitOperationsToMakeTwoIntegersEqual;
+using DSAExperimentation.LeetCode.Solutions.MinimizeDeviationInArray;
+using DSAExperimentation.LeetCode.Solutions.MinimumIntervalToIncludeEachQuery;
+using DSAExperimentation.LeetCode.Solutions.PowerGridMaintenance;
+using DSAExperimentation.LeetCode.Solutions.MaximumTotalSubarrayValueII;
+using DSAExperimentation.LeetCode.Solutions.FindKthLargestXorCoordinateValue;
+using DSAExperimentation.LeetCode.Solutions.FindTheKthLargestIntegerInTheArray;
 using DSAExperimentation.LeetCode.Solutions.IPO;
 using DSAExperimentation.LeetCode.Solutions.KClosestPointsToOrigin;
 using DSAExperimentation.LeetCode.Solutions.KthLargestElement;
@@ -755,5 +767,17 @@ internal static class CuratedProblems
         typeof(MinimumPairRemovalToSortArrayIISolution),
         typeof(KthLargestElementInAStreamSolution),
         typeof(TopKFrequentWordsSolution),
+        typeof(SwimInRisingWaterSolution),
+        typeof(TrappingRainWaterIISolution),
+        typeof(MinimumTimeToVisitACellInAGridSolution),
+        typeof(MinimumCostToMakeAtLeastOneValidPathInAGridSolution),
+        typeof(FindBuildingWhereAliceAndBobCanMeetSolution),
+        typeof(DigitOperationsToMakeTwoIntegersEqualSolution),
+        typeof(MinimizeDeviationInArraySolution),
+        typeof(MinimumIntervalToIncludeEachQuerySolution),
+        typeof(PowerGridMaintenanceSolution),
+        typeof(MaximumTotalSubarrayValueIISolution),
+        typeof(FindKthLargestXorCoordinateValueSolution),
+        typeof(FindTheKthLargestIntegerInTheArraySolution),
     ];
 }

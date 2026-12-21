@@ -22,6 +22,7 @@ each named for the identities its elements carry.
 - [Checking Existence of Edge Length Limited Paths](https://leetcode.com/problems/checking-existence-of-edge-length-limited-paths/) · [study page](../Problems/checking-existence-of-edge-length-limited-paths.md)
 - [Find if Path Exists in Graph](https://leetcode.com/problems/find-if-path-exists-in-graph/) · [study page](../Problems/find-if-path-exists-in-graph.md)
 - [Number of Provinces](https://leetcode.com/problems/number-of-provinces/) · [study page](../Problems/number-of-provinces.md)
+- [Power Grid Maintenance](https://leetcode.com/problems/power-grid-maintenance/) · [study page](../Problems/power-grid-maintenance.md)
 - [Redundant Connection](https://leetcode.com/problems/redundant-connection/) · [study page](../Problems/redundant-connection.md)
 - [Redundant Connection II](https://leetcode.com/problems/redundant-connection-ii/) · [study page](../Problems/redundant-connection-ii.md)
 - [Regions Cut By Slashes](https://leetcode.com/problems/regions-cut-by-slashes/) · [study page](../Problems/regions-cut-by-slashes.md)

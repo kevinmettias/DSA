@@ -382,6 +382,18 @@ using DSAExperimentation.LeetCode.Solutions.MeetingRoomsIII;
 using DSAExperimentation.LeetCode.Solutions.MinimumPairRemovalToSortArrayII;
 using DSAExperimentation.LeetCode.Solutions.KthLargestElementInAStream;
 using DSAExperimentation.LeetCode.Solutions.TopKFrequentWords;
+using DSAExperimentation.LeetCode.Solutions.SwimInRisingWater;
+using DSAExperimentation.LeetCode.Solutions.TrappingRainWaterII;
+using DSAExperimentation.LeetCode.Solutions.MinimumTimeToVisitACellInAGrid;
+using DSAExperimentation.LeetCode.Solutions.MinimumCostToMakeAtLeastOneValidPathInAGrid;
+using DSAExperimentation.LeetCode.Solutions.FindBuildingWhereAliceAndBobCanMeet;
+using DSAExperimentation.LeetCode.Solutions.DigitOperationsToMakeTwoIntegersEqual;
+using DSAExperimentation.LeetCode.Solutions.MinimizeDeviationInArray;
+using DSAExperimentation.LeetCode.Solutions.MinimumIntervalToIncludeEachQuery;
+using DSAExperimentation.LeetCode.Solutions.PowerGridMaintenance;
+using DSAExperimentation.LeetCode.Solutions.MaximumTotalSubarrayValueII;
+using DSAExperimentation.LeetCode.Solutions.FindKthLargestXorCoordinateValue;
+using DSAExperimentation.LeetCode.Solutions.FindTheKthLargestIntegerInTheArray;
 
 namespace DSAExperimentation.Learning.Model;
 
@@ -2797,6 +2809,90 @@ internal static class ProblemSpecializations
             "O(total characters + distinct · log k + k log k) time, O(distinct + k) space",
             "A size-k heap keeps only the k best words, and its reversed tie-break order makes the evicted root the correct worst survivor.",
             "Full sort is O(d log d) simpler when d is small; counting buckets give O(n + d) frequency grouping but still sort tie-groups lexicographically."),
+        ShortestPathEntry(
+            typeof(SwimInRisingWaterSolution),
+            "time(next) = min(time(next), max(time(current), elevation[next]))",
+            "Find the earliest time the lowest swim path reaches the far corner",
+            "O(n log n) time, O(n) space",
+            "Water rises uniformly, so the first arrival at a cell is its minimax bottleneck elevation path cost and a priority frontier settles cells in non-decreasing time.",
+            "Binary search over candidate times with BFS per probe is O(n log V) and simpler to reason about; plain BFS ignores varying elevations."),
+        FrontierEntry(
+            typeof(TrappingRainWaterIISolution),
+            "Water level at each cell is the minimax boundary height along paths to the edge",
+            "Compute the total water trapped in a 2D elevation map",
+            "O(rows × cols × log(rows × cols)) time, O(rows × cols) space",
+            "Water can only escape through the lowest encountered boundary wall, so expanding cells in non-decreasing water level fixes every cell's final level on first visit.",
+            "Bellman-Ford-shaped relaxation sweeps also converge to the fixed point but repeat over grids; per-cell independent flood simulation is far slower."),
+        ShortestPathEntry(
+            typeof(MinimumTimeToVisitACellInAGridSolution),
+            "arrival(next) = min(arrival(next), adjusted time waiting by parity bounces)",
+            "Find the minimum time to reach the destination with time-gated grid cells",
+            "O(rows × cols × log(rows × cols)) time, O(rows × cols) space",
+            "Edge costs are time-dependent but never decrease arrival, so the earliest unsettled cell is final and waiting is computed locally on relaxation.",
+            "Repeated relaxation passes handle the time dependence without a heap but can revisit cells many times; plain BFS cannot express wait costs."),
+        ShortestPathEntry(
+            typeof(MinimumCostToMakeAtLeastOneValidPathInAGridSolution),
+            "cost(next) = min(cost(next), cost(current) + mismatch of edge direction)",
+            "Find the minimum direction changes needed to follow a path through a grid",
+            "O(rows × cols × log(rows × cols)) time, O(rows × cols) space",
+            "Every grid edge costs zero or one direction change, so Dijkstra settles each cell once at its least changes and a heap frontier orders the zero and one costs.",
+            "0-1 BFS with a deque achieves O(rows × cols) by replacing the heap; repeated relaxation sweeps are slower."),
+        HeapEntry(
+            typeof(FindBuildingWhereAliceAndBobCanMeetSolution),
+            "Min-heap of unanswered queries keyed by the height they need beaten, popped as a sweep encounters taller buildings",
+            "Answer meeting-building queries where movement requires strictly increasing heights",
+            "O((n + q) log q) time, O(n + q) space",
+            "Every query reduces to the first later index whose height beats a threshold, and sweeping indices in order lets a min-heap release all thresholds the current building clears.",
+            "Per-query forward scan is O(nq); a segment tree over heights answers each query in O(log n) without sorting queries offline."),
+        ShortestPathEntry(
+            typeof(DigitOperationsToMakeTwoIntegersEqualSolution),
+            "Dijkstra over numbers whose digit positions and values are editable weighted moves",
+            "Transform one integer into another with minimum digit-operation cost",
+            "O(numberStates × log numberStates) time, O(numberStates) space",
+            "Digit operations form a non-negative weighted state graph, and settling states from least cost finds the cheapest transformation once.",
+            "Brute-force Dijkstra over all integers has a larger reachable graph; A* with a digit-difference heuristic can contract the search but needs an admissible estimate."),
+        HeapEntry(
+            typeof(MinimizeDeviationInArraySolution),
+            "Max-heap of current values; halve the maximum whenever it is even until the range shrinks",
+            "Minimize the difference between maximum and minimum after allowed double and halve operations",
+            "O(n log n × log V) time, O(n) space",
+            "Only even values can shrink, so repeatedly lowering the current maximum from a max-heap never increases the minimum and explores the tightest reachable upper bound.",
+            "Linear rescans of the maximum are O(n^2 log V); sorting once does not maintain the changing maximum without a heap."),
+        HeapEntry(
+            typeof(MinimumIntervalToIncludeEachQuerySolution),
+            "Min-heap of open intervals ordered by size, discarding roots whose right endpoint has passed",
+            "Find the smallest interval covering each query point",
+            "O((n + q) log n) time, O(n + q) space",
+            "Sweeping queries in increasing order admits intervals once and keeps the smallest covering interval at the heap root while stale expired intervals fall away lazily.",
+            "Per-query scan over all intervals is O(nq); a segment tree over query coordinates updates interval ranges in O((n + q) log q)."),
+        EquivalencePartitionEntry(
+            typeof(PowerGridMaintenanceSolution),
+            "Union connections into grids, then per grid a min-heap of station ids with lazy deletion of offline stations",
+            "Support power-grid connectivity grouping and per-grid smallest operational station queries",
+            "O((n + q) α(n) + (n + q) log n) time, O(n + q) space",
+            "Connectivity changes never split once connections are unioned, and offline stations are removed permanently so a per-grid lazy min-heap answers smallest operational queries without eager deletes.",
+            "A sorted set per grid deletes offline stations eagerly but needs per-grid ordered storage; rebuilding each grid's sorted list per query is quadratic."),
+        HeapEntry(
+            typeof(MaximumTotalSubarrayValueIISolution),
+            "Max-heap seeded with each left endpoint's full suffix subarray; pop top value and push the shorter subarray",
+            "Pick the k subarrays with maximum max-minus-min value allowing overlaps",
+            "O((n + k) log n) time, O(n + k) space",
+            "For fixed left endpoint, subarray value is monotone as the right endpoint grows, so a max-heap over frontier candidates pops values in descending order without enumerating all O(n^2) subarrays.",
+            "Brute force enumerating all subarrays and sorting is O(n^2 log n); binary searching the k-th value with counting could avoid the heap but needs another range structure."),
+        HeapEntry(
+            typeof(FindKthLargestXorCoordinateValueSolution),
+            "Size-k min-heap over coordinate XOR values, evicting its root when fuller than k",
+            "Return the k-th largest XOR coordinate value in a matrix",
+            "O(rows × cols × log k) time, O(k) space",
+            "Only the k largest XOR values are needed, so streaming every coordinate through a bounded min-heap keeps the k-th largest at its root without storing all cells.",
+            "Computing all values and sorting is O(rows × cols × log(rows × cols)) time and linear memory; quickselect on the values is expected linear time but still stores them all."),
+        HeapEntry(
+            typeof(FindTheKthLargestIntegerInTheArraySolution),
+            "Size-k min-heap comparing decimal strings without numeric conversion, evicting the smallest root",
+            "Return the k-th largest integer represented as a string",
+            "O(n × digits × log k) time, O(k × digits) space",
+            "Only k largest strings survive, and a bounded min-heap evicts the smallest by numeric-string comparison rather than storing and sorting every input.",
+            "Sorting all strings is O(n log n × digits) and simpler; quickselect needs a random-access array and numeric comparison but achieves expected linear time."),
     ];
 
     internal static ProblemSpecialization? Of(Type solutionType) =>

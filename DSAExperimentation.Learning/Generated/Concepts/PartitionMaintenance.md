@@ -348,6 +348,10 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= n <= 200; n == isConnected.length; n == isConnected[i].length; isConnected[i][j] is 1 or 0.; isConnected[i][i] == 1; isConnected[i][j] == isConnected[j][i]
   - `CountProvincesByDisjointSetUnionFind` [no role] — judged 57, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+- **[Power Grid Maintenance](../Problems/power-grid-maintenance.md)** (`power-grid-maintenance`)
+  - constraints: none stated
+  - `MaintenanceResultsByUnionFindHeap` [no role] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 - **[Redundant Connection](../Problems/redundant-connection.md)** (`redundant-connection`)
   - constraints: n == edges.length; 3 <= n <= 1000; edges[i].length == 2; 1 <= ai < bi <= edges.length; ai != bi; There are no repeated edges.; The given graph is connected.
   - `FindRedundantEdgeByDisjointSet` [no role] — judged 76, differential 0, execution only 0, not applicable 0, skipped 0, failed 0

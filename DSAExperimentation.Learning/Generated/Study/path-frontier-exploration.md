@@ -57,11 +57,14 @@ it keeps.
 
 - [Cheapest Flights Within K Stops](https://leetcode.com/problems/cheapest-flights-within-k-stops/) · [study page](../Problems/cheapest-flights-within-k-stops.md)
 - [Network Delay Time](https://leetcode.com/problems/network-delay-time/) · [study page](../Problems/network-delay-time.md)
+- [Trapping Rain Water II](https://leetcode.com/problems/trapping-rain-water-ii/) · [study page](../Problems/trapping-rain-water-ii.md)
 
 ## [Priority queue](../Concepts/PriorityQueue.md)
 
 ### Bounded selection
 
+- [Find Kth Largest XOR Coordinate Value](https://leetcode.com/problems/find-kth-largest-xor-coordinate-value/) · [study page](../Problems/find-kth-largest-xor-coordinate-value.md)
+- [Find the Kth Largest Integer in the Array](https://leetcode.com/problems/find-the-kth-largest-integer-in-the-array/) · [study page](../Problems/find-the-kth-largest-integer-in-the-array.md)
 - [K Closest Points to Origin](https://leetcode.com/problems/k-closest-points-to-origin/) · [study page](../Problems/k-closest-points-to-origin.md)
 - [Kth Largest Element in a Stream](https://leetcode.com/problems/kth-largest-element-in-a-stream/) · [study page](../Problems/kth-largest-element-in-a-stream.md)
 - [Kth Largest Element in an Array](https://leetcode.com/problems/kth-largest-element-in-an-array/) · [study page](../Problems/kth-largest-element-in-an-array.md)
@@ -74,9 +77,12 @@ it keeps.
 
 ### Greedy extraction
 
+- [Find Building Where Alice and Bob Can Meet](https://leetcode.com/problems/find-building-where-alice-and-bob-can-meet/) · [study page](../Problems/find-building-where-alice-and-bob-can-meet.md)
 - [IPO](https://leetcode.com/problems/ipo/) · [study page](../Problems/ipo.md)
 - [Last Stone Weight](https://leetcode.com/problems/last-stone-weight/) · [study page](../Problems/last-stone-weight.md)
+- [Maximum Total Subarray Value II](https://leetcode.com/problems/maximum-total-subarray-value-ii/) · [study page](../Problems/maximum-total-subarray-value-ii.md)
 - [Meeting Rooms III](https://leetcode.com/problems/meeting-rooms-iii/) · [study page](../Problems/meeting-rooms-iii.md)
+- [Minimize Deviation in Array](https://leetcode.com/problems/minimize-deviation-in-array/) · [study page](../Problems/minimize-deviation-in-array.md)
 - [Sort Characters By Frequency](https://leetcode.com/problems/sort-characters-by-frequency/) · [study page](../Problems/sort-characters-by-frequency.md)
 
 ### Keyed priorities
@@ -89,8 +95,10 @@ it keeps.
 - [Design Task Manager](https://leetcode.com/problems/design-task-manager/) · [study page](../Problems/design-task-manager.md)
 - [Design a Food Rating System](https://leetcode.com/problems/design-a-food-rating-system/) · [study page](../Problems/design-a-food-rating-system.md)
 - [Design a Number Container System](https://leetcode.com/problems/design-a-number-container-system/) · [study page](../Problems/design-a-number-container-system.md)
+- [Minimum Interval to Include Each Query](https://leetcode.com/problems/minimum-interval-to-include-each-query/) · [study page](../Problems/minimum-interval-to-include-each-query.md)
 - [Minimum Pair Removal to Sort Array II](https://leetcode.com/problems/minimum-pair-removal-to-sort-array-ii/) · [study page](../Problems/minimum-pair-removal-to-sort-array-ii.md)
 - [Most Frequent IDs](https://leetcode.com/problems/most-frequent-ids/) · [study page](../Problems/most-frequent-ids.md)
+- [Power Grid Maintenance](https://leetcode.com/problems/power-grid-maintenance/) · [study page](../Problems/power-grid-maintenance.md)
 - [Sliding Window Median](https://leetcode.com/problems/sliding-window-median/) · [study page](../Problems/sliding-window-median.md)
 - [Stock Price Fluctuation ](https://leetcode.com/problems/stock-price-fluctuation/) · [study page](../Problems/stock-price-fluctuation.md)
 - [The Skyline Problem](https://leetcode.com/problems/the-skyline-problem/) · [study page](../Problems/the-skyline-problem.md)
@@ -114,6 +122,7 @@ it keeps.
 ### Priority relaxation
 
 - [Design Graph With Shortest Path Calculator](https://leetcode.com/problems/design-graph-with-shortest-path-calculator/) · [study page](../Problems/design-graph-with-shortest-path-calculator.md)
+- [Digit Operations to Make Two Integers Equal](https://leetcode.com/problems/digit-operations-to-make-two-integers-equal/) · [study page](../Problems/digit-operations-to-make-two-integers-equal.md)
 - [Find Edges in Shortest Paths](https://leetcode.com/problems/find-edges-in-shortest-paths/) · [study page](../Problems/find-edges-in-shortest-paths.md)
 - [Find Minimum Time to Reach Last Room I](https://leetcode.com/problems/find-minimum-time-to-reach-last-room-i/) · [study page](../Problems/find-minimum-time-to-reach-last-room-i.md)
 - [Find Minimum Time to Reach Last Room II](https://leetcode.com/problems/find-minimum-time-to-reach-last-room-ii/) · [study page](../Problems/find-minimum-time-to-reach-last-room-ii.md)
@@ -123,11 +132,13 @@ it keeps.
 - [Minimum Cost Path with Edge Reversals](https://leetcode.com/problems/minimum-cost-path-with-edge-reversals/) · [study page](../Problems/minimum-cost-path-with-edge-reversals.md)
 - [Minimum Cost of a Path With Special Roads](https://leetcode.com/problems/minimum-cost-of-a-path-with-special-roads/) · [study page](../Problems/minimum-cost-of-a-path-with-special-roads.md)
 - [Minimum Cost to Buy Apples II](https://leetcode.com/problems/minimum-cost-to-buy-apples-ii/) · [study page](../Problems/minimum-cost-to-buy-apples-ii.md)
+- [Minimum Cost to Make at Least One Valid Path in a Grid](https://leetcode.com/problems/minimum-cost-to-make-at-least-one-valid-path-in-a-grid/) · [study page](../Problems/minimum-cost-to-make-at-least-one-valid-path-in-a-grid.md)
 - [Minimum Cost to Reach Destination in Time](https://leetcode.com/problems/minimum-cost-to-reach-destination-in-time/) · [study page](../Problems/minimum-cost-to-reach-destination-in-time.md)
 - [Minimum Obstacle Removal to Reach Corner](https://leetcode.com/problems/minimum-obstacle-removal-to-reach-corner/) · [study page](../Problems/minimum-obstacle-removal-to-reach-corner.md)
 - [Minimum Time to Reach Destination in Directed Graph](https://leetcode.com/problems/minimum-time-to-reach-destination-in-directed-graph/) · [study page](../Problems/minimum-time-to-reach-destination-in-directed-graph.md)
 - [Minimum Time to Reach Target With Limited Power](https://leetcode.com/problems/minimum-time-to-reach-target-with-limited-power/) · [study page](../Problems/minimum-time-to-reach-target-with-limited-power.md)
 - [Minimum Time to Visit Disappearing Nodes](https://leetcode.com/problems/minimum-time-to-visit-disappearing-nodes/) · [study page](../Problems/minimum-time-to-visit-disappearing-nodes.md)
+- [Minimum Time to Visit a Cell In a Grid](https://leetcode.com/problems/minimum-time-to-visit-a-cell-in-a-grid/) · [study page](../Problems/minimum-time-to-visit-a-cell-in-a-grid.md)
 - [Minimum Weighted Subgraph With the Required Paths](https://leetcode.com/problems/minimum-weighted-subgraph-with-the-required-paths/) · [study page](../Problems/minimum-weighted-subgraph-with-the-required-paths.md)
 - [Modify Graph Edge Weights](https://leetcode.com/problems/modify-graph-edge-weights/) · [study page](../Problems/modify-graph-edge-weights.md)
 - [Network Recovery Pathways](https://leetcode.com/problems/network-recovery-pathways/) · [study page](../Problems/network-recovery-pathways.md)
@@ -137,6 +148,7 @@ it keeps.
 - [Path with Maximum Probability](https://leetcode.com/problems/path-with-maximum-probability/) · [study page](../Problems/path-with-maximum-probability.md)
 - [Reachable Nodes In Subdivided Graph](https://leetcode.com/problems/reachable-nodes-in-subdivided-graph/) · [study page](../Problems/reachable-nodes-in-subdivided-graph.md)
 - [Shortest Path With At Most K Consecutive Identical Characters](https://leetcode.com/problems/shortest-path-with-at-most-k-consecutive-identical-characters/) · [study page](../Problems/shortest-path-with-at-most-k-consecutive-identical-characters.md)
+- [Swim in Rising Water](https://leetcode.com/problems/swim-in-rising-water/) · [study page](../Problems/swim-in-rising-water.md)
 
 ## Practice
 

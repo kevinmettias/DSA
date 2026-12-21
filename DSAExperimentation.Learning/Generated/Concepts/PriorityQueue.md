@@ -227,6 +227,14 @@ strategies whose code reaches it, or both.
 
 ### Bounded selection
 
+- **[Find Kth Largest XOR Coordinate Value](../Problems/find-kth-largest-xor-coordinate-value.md)** (`find-kth-largest-xor-coordinate-value`)
+  - constraints: m == matrix.length; n == matrix[i].length; 1 <= m, n <= 1000; 0 <= matrix[i][j] <= 10^6; 1 <= k <= m * n
+  - `KthLargestValueBySizeKHeap` [no role] — judged 85, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
+
+- **[Find the Kth Largest Integer in the Array](../Problems/find-the-kth-largest-integer-in-the-array.md)** (`find-the-kth-largest-integer-in-the-array`)
+  - constraints: 1 <= k <= nums.length <= 10^4; 1 <= nums[i].length <= 100; nums[i] consists of only digits.; nums[i] will not have any leading zeros.
+  - `KthLargestNumberBySizeKMinHeap` [no role] — judged 113, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 - **[K Closest Points to Origin](../Problems/k-closest-points-to-origin.md)** (`k-closest-points-to-origin`)
   - constraints: 1 <= k <= points.length <= 10^4; -10^4 <= xi, yi <= 10^4
   - `KClosestBySizeKMaxHeap` [no role] — judged 67, differential 0, execution only 0, not applicable 0, skipped 28, failed 0
@@ -255,6 +263,10 @@ strategies whose code reaches it, or both.
 
 ### Greedy extraction
 
+- **[Find Building Where Alice and Bob Can Meet](../Problems/find-building-where-alice-and-bob-can-meet.md)** (`find-building-where-alice-and-bob-can-meet`)
+  - constraints: 1 <= heights.length <= 5 * 10^4; 1 <= heights[i] <= 10^9; 1 <= queries.length <= 5 * 10^4; queries[i] = [ai, bi]; 0 <= ai, bi <= heights.length - 1
+  - `FindMeetingBuildingsByOfflineHeapSweep` [no role] — judged 110, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 - **[IPO](../Problems/ipo.md)** (`ipo`)
   - constraints: 1 <= k <= 10^5; 0 <= w <= 10^9; n == profits.length; n == capital.length; 1 <= n <= 10^5; 0 <= profits[i] <= 10^4; 0 <= capital[i] <= 10^9
   - `FindMaximizedCapitalByTwoHeapGreedy` [no role] — judged 129, differential 0, execution only 0, not applicable 0, skipped 2, failed 0
@@ -263,9 +275,17 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= stones.length <= 30; 1 <= stones[i] <= 1000
   - `LastStoneWeightByMaxHeap` [no role] — judged 91, differential 0, execution only 0, not applicable 0, skipped 18, failed 0
 
+- **[Maximum Total Subarray Value II](../Problems/maximum-total-subarray-value-ii.md)** (`maximum-total-subarray-value-ii`)
+  - constraints: 1 <= n == nums.length <= 5 * 10^​​​​​​​4; 0 <= nums[i] <= 10^9; 1 <= k <= min(10^5, n * (n + 1) / 2)
+  - `MaxTotalValueBySegmentTreeHeap` [no role] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 - **[Meeting Rooms III](../Problems/meeting-rooms-iii.md)** (`meeting-rooms-iii`)
   - constraints: 1 <= n <= 100; 1 <= meetings.length <= 10^5; meetings[i].length == 2; 0 <= starti < endi <= 5 * 10^5; All the values of starti are unique.
   - `MostBookedByTwoHeapPool` [no role] — judged 72, differential 0, execution only 0, not applicable 0, skipped 19, failed 0
+
+- **[Minimize Deviation in Array](../Problems/minimize-deviation-in-array.md)** (`minimize-deviation-in-array`)
+  - constraints: n == nums.length; 2 <= n <= 5 * 10^4; 1 <= nums[i] <= 10^9
+  - `MinimumDeviationByMaxHeap` [no role] — judged 93, differential 0, execution only 0, not applicable 0, skipped 5, failed 0
 
 - **[Sort Characters By Frequency](../Problems/sort-characters-by-frequency.md)** (`sort-characters-by-frequency`)
   - constraints: 1 <= s.length <= 5 * 10^5; s consists of uppercase and lowercase English letters and digits.
@@ -289,6 +309,10 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= index, number <= 10^9; At most 10^5 calls will be made in total to change and find.
   - `CreateByLazyDeletionHeap` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+- **[Minimum Interval to Include Each Query](../Problems/minimum-interval-to-include-each-query.md)** (`minimum-interval-to-include-each-query`)
+  - constraints: 1 <= intervals.length <= 10^5; 1 <= queries.length <= 10^5; intervals[i].length == 2; 1 <= lefti <= righti <= 10^7; 1 <= queries[j] <= 10^7
+  - `MinIntervalsByHeapSweep` [no role] — judged 102, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
+
 - **[Minimum Pair Removal to Sort Array II](../Problems/minimum-pair-removal-to-sort-array-ii.md)** (`minimum-pair-removal-to-sort-array-ii`)
   - constraints: 1 <= nums.length <= 10^5; -10^9 <= nums[i] <= 10^9
   - `MinOperationsByLazyHeap` [no role] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
@@ -296,6 +320,10 @@ strategies whose code reaches it, or both.
 - **[Most Frequent IDs](../Problems/most-frequent-ids.md)** (`most-frequent-ids`)
   - constraints: 1 <= nums.length == freq.length <= 10^5; 1 <= nums[i] <= 10^5; -10^5 <= freq[i] <= 10^5; freq[i] != 0; The input is generated such that the occurrences of an ID will not be negative in any step.
   - `MostFrequentCountsByLazyHeap` [no role] — judged 44, differential 0, execution only 0, not applicable 0, skipped 57, failed 0
+
+- **[Power Grid Maintenance](../Problems/power-grid-maintenance.md)** (`power-grid-maintenance`)
+  - constraints: none stated
+  - `MaintenanceResultsByUnionFindHeap` [no role] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Sliding Window Median](../Problems/sliding-window-median.md)** (`sliding-window-median`)
   - constraints: 1 <= k <= nums.length <= 10^5; -2^31 <= nums[i] <= 2^31 - 1

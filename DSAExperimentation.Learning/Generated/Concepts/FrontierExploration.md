@@ -376,6 +376,10 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= k <= n <= 100; 1 <= times.length <= 6000; times[i].length == 3; 1 <= ui, vi <= n; ui != vi; 0 <= wi <= 100; All the pairs (ui, vi) are unique. (i.e., no multiple edges.)
   - `MinutesToReachAllByDijkstra` [no role] — judged 100, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+- **[Trapping Rain Water II](../Problems/trapping-rain-water-ii.md)** (`trapping-rain-water-ii`)
+  - constraints: m == heightMap.length; n == heightMap[i].length; 1 <= m, n <= 200; 0 <= heightMap[i][j] <= 2 * 10^4
+  - `TrapRainWaterByHeapFloodFill` [no role] — judged 78, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 ## Proposed applications
 
 - none

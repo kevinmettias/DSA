@@ -357,6 +357,10 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= n <= 100; 0 <= edges.length <= n * (n - 1); edges[i].length == edge.length == 3; 0 <= fromi, toi, from, to, node1, node2 <= n - 1; 1 <= edgeCosti, edgeCost <= 10^6; There are no repeated edges and no self-loops in the graph at any point.; At most 100 calls will be made for addEdge.; At most 100 calls will be made for shortestPath.
   - `CreateByHeapDijkstra` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+- **[Digit Operations to Make Two Integers Equal](../Problems/digit-operations-to-make-two-integers-equal.md)** (`digit-operations-to-make-two-integers-equal`)
+  - constraints: 1 <= n, m < 10^4; n and m consist of the same number of digits.
+  - `MinOperationsByDijkstraOverDigitGraph` [no role] — judged 111, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 - **[Find Edges in Shortest Paths](../Problems/find-edges-in-shortest-paths.md)** (`find-edges-in-shortest-paths`)
   - constraints: 2 <= n <= 5 * 10^4; m == edges.length; 1 <= m <= min(5 * 10^4, n * (n - 1) / 2); 0 <= ai, bi < n; ai != bi; 1 <= wi <= 10^5; There are no repeated edges.
   - `AnswerByShortestPathDijkstra` [no role] — judged 67, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
@@ -393,6 +397,10 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= n <= 1000; prices.length == n; 1 <= prices[i] <= 10^9; 0 <= roads.length <= min(n × (n - 1) / 2, 2000); roads[i] = [ui, vi, costi, taxi]; 0 <= ui, vi <= n - 1; ui != vi; 1 <= costi <= 10^9; ​​​​​​​1 <= tax​​​​​​​i <= 100​​​​​​​; There are no repeated edges.
   - `MinCostsByReduceGraph` [no role] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+- **[Minimum Cost to Make at Least One Valid Path in a Grid](../Problems/minimum-cost-to-make-at-least-one-valid-path-in-a-grid.md)** (`minimum-cost-to-make-at-least-one-valid-path-in-a-grid`)
+  - constraints: m == grid.length; n == grid[i].length; 1 <= m, n <= 100; 1 <= grid[i][j] <= 4
+  - `MinCostByHeapDijkstra` [no role] — judged 87, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 - **[Minimum Cost to Reach Destination in Time](../Problems/minimum-cost-to-reach-destination-in-time.md)** (`minimum-cost-to-reach-destination-in-time`)
   - constraints: 1 <= maxTime <= 1000; n == passingFees.length; 2 <= n <= 1000; n - 1 <= edges.length <= 1000; 0 <= xi, yi <= n - 1; 1 <= timei <= 1000; 1 <= passingFees[j] <= 1000; The graph may contain multiple edges between two nodes.; The graph does not contain self loops.
   - `MinCostByStateExpandedDijkstra` [no role] — judged 98, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
@@ -412,6 +420,10 @@ strategies whose code reaches it, or both.
 - **[Minimum Time to Visit Disappearing Nodes](../Problems/minimum-time-to-visit-disappearing-nodes.md)** (`minimum-time-to-visit-disappearing-nodes`)
   - constraints: 1 <= n <= 5 * 10^4; 0 <= edges.length <= 10^5; edges[i] == [ui, vi, lengthi]; 0 <= ui, vi <= n - 1; 1 <= lengthi <= 10^5; disappear.length == n; 1 <= disappear[i] <= 10^5
   - `MinimumTimesByPriorityHeap` [no role] — judged 103, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Minimum Time to Visit a Cell In a Grid](../Problems/minimum-time-to-visit-a-cell-in-a-grid.md)** (`minimum-time-to-visit-a-cell-in-a-grid`)
+  - constraints: m == grid.length; n == grid[i].length; 2 <= m, n <= 1000; 4 <= m * n <= 10^5; 0 <= grid[i][j] <= 10^5; grid[0][0] == 0
+  - `MinimumTimeByHeap` [no role] — judged 111, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
 
 - **[Minimum Weighted Subgraph With the Required Paths](../Problems/minimum-weighted-subgraph-with-the-required-paths.md)** (`minimum-weighted-subgraph-with-the-required-paths`)
   - constraints: 3 <= n <= 10^5; 0 <= edges.length <= 10^5; edges[i].length == 3; 0 <= fromi, toi, src1, src2, dest <= n - 1; fromi != toi; src1, src2, and dest are pairwise distinct.; 1 <= weight[i] <= 10^5
@@ -448,6 +460,10 @@ strategies whose code reaches it, or both.
 - **[Shortest Path With At Most K Consecutive Identical Characters](../Problems/shortest-path-with-at-most-k-consecutive-identical-characters.md)** (`shortest-path-with-at-most-k-consecutive-identical-characters`)
   - constraints: 1 <= n == labels.length <= 5 * 10^4; 0 <= edges.length <= 5 * 10^4; edges[i] == [ui, vi, wi]; 0 <= ui, vi <= n - 1; ui != vi; 1 <= wi <= 10^4; labels consists of lowercase English letters; 1 <= k <= 50
   - `MinimumPathWeightByReduceGraph` [no role] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Swim in Rising Water](../Problems/swim-in-rising-water.md)** (`swim-in-rising-water`)
+  - constraints: n == grid.length; n == grid[i].length; 1 <= n <= 50; 0 <= grid[i][j] < n^2; Each value grid[i][j] is unique.
+  - `MinTimeByHeapDijkstra` [no role] — judged 22, differential 0, execution only 0, not applicable 0, skipped 11, failed 0
 
 ## Proposed applications
 

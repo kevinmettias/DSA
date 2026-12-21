@@ -356,6 +356,18 @@ using DSAExperimentation.LeetCode.Solutions.MeetingRoomsIII;
 using DSAExperimentation.LeetCode.Solutions.MinimumPairRemovalToSortArrayII;
 using DSAExperimentation.LeetCode.Solutions.KthLargestElementInAStream;
 using DSAExperimentation.LeetCode.Solutions.TopKFrequentWords;
+using DSAExperimentation.LeetCode.Solutions.SwimInRisingWater;
+using DSAExperimentation.LeetCode.Solutions.TrappingRainWaterII;
+using DSAExperimentation.LeetCode.Solutions.MinimumTimeToVisitACellInAGrid;
+using DSAExperimentation.LeetCode.Solutions.MinimumCostToMakeAtLeastOneValidPathInAGrid;
+using DSAExperimentation.LeetCode.Solutions.FindBuildingWhereAliceAndBobCanMeet;
+using DSAExperimentation.LeetCode.Solutions.DigitOperationsToMakeTwoIntegersEqual;
+using DSAExperimentation.LeetCode.Solutions.MinimizeDeviationInArray;
+using DSAExperimentation.LeetCode.Solutions.MinimumIntervalToIncludeEachQuery;
+using DSAExperimentation.LeetCode.Solutions.PowerGridMaintenance;
+using DSAExperimentation.LeetCode.Solutions.MaximumTotalSubarrayValueII;
+using DSAExperimentation.LeetCode.Solutions.FindKthLargestXorCoordinateValue;
+using DSAExperimentation.LeetCode.Solutions.FindTheKthLargestIntegerInTheArray;
 using DSAExperimentation.LeetCode.Solutions.IPO;
 using DSAExperimentation.LeetCode.Solutions.KClosestPointsToOrigin;
 using DSAExperimentation.LeetCode.Solutions.KthLargestElement;
@@ -1472,6 +1484,30 @@ internal static class CuratedProblemApplications
         "DSAExperimentation.LeetCode.Solutions/KthLargestElementInAStream/KthLargestElementInAStreamSolution.cs";
     private const string TopKFrequentWordsSource =
         "DSAExperimentation.LeetCode.Solutions/TopKFrequentWords/TopKFrequentWordsSolution.cs";
+    private const string SwimInRisingWaterSource =
+        "DSAExperimentation.LeetCode.Solutions/SwimInRisingWater/SwimInRisingWaterSolution.cs";
+    private const string TrappingRainWaterIISource =
+        "DSAExperimentation.LeetCode.Solutions/TrappingRainWaterII/TrappingRainWaterIISolution.cs";
+    private const string VisitCellInGridSource =
+        "DSAExperimentation.LeetCode.Solutions/MinimumTimeToVisitACellInAGrid/MinimumTimeToVisitACellInAGridSolution.cs";
+    private const string ValidPathInGridSource =
+        "DSAExperimentation.LeetCode.Solutions/MinimumCostToMakeAtLeastOneValidPathInAGrid/MinimumCostToMakeAtLeastOneValidPathInAGridSolution.cs";
+    private const string MeetingBuildingsSource =
+        "DSAExperimentation.LeetCode.Solutions/FindBuildingWhereAliceAndBobCanMeet/FindBuildingWhereAliceAndBobCanMeetSolution.cs";
+    private const string DigitOperationsSource =
+        "DSAExperimentation.LeetCode.Solutions/DigitOperationsToMakeTwoIntegersEqual/DigitOperationsToMakeTwoIntegersEqualSolution.cs";
+    private const string MinDeviationSource =
+        "DSAExperimentation.LeetCode.Solutions/MinimizeDeviationInArray/MinimizeDeviationInArraySolution.cs";
+    private const string MinIntervalQuerySource =
+        "DSAExperimentation.LeetCode.Solutions/MinimumIntervalToIncludeEachQuery/MinimumIntervalToIncludeEachQuerySolution.cs";
+    private const string PowerGridSource =
+        "DSAExperimentation.LeetCode.Solutions/PowerGridMaintenance/PowerGridMaintenanceSolution.cs";
+    private const string MaxTotalSubarrayIISource =
+        "DSAExperimentation.LeetCode.Solutions/MaximumTotalSubarrayValueII/MaximumTotalSubarrayValueIISolution.cs";
+    private const string KthLargestXorSource =
+        "DSAExperimentation.LeetCode.Solutions/FindKthLargestXorCoordinateValue/FindKthLargestXorCoordinateValueSolution.cs";
+    private const string KthLargestNumberSource =
+        "DSAExperimentation.LeetCode.Solutions/FindTheKthLargestIntegerInTheArray/FindTheKthLargestIntegerInTheArraySolution.cs";
 
     internal static IReadOnlyList<Relationship> All { get; } =
     [
@@ -3439,6 +3475,71 @@ internal static class CuratedProblemApplications
             typeof(PriorityQueue),
             PriorityQueue.BoundedSelection,
             TopKFrequentWordsSource),
+
+        ShortestPath(
+            (typeof(SwimInRisingWaterSolution), nameof(SwimInRisingWaterSolution.MinTimeByHeapDijkstra)),
+            SwimInRisingWaterSource),
+        Relationship.ReducesTo(
+            (typeof(TrappingRainWaterIISolution), nameof(TrappingRainWaterIISolution.TrapRainWaterByHeapFloodFill)),
+            typeof(FrontierExploration),
+            FrontierExploration.PriorityOrder,
+            TrappingRainWaterIISource),
+        ShortestPath(
+            (typeof(MinimumTimeToVisitACellInAGridSolution),
+                nameof(MinimumTimeToVisitACellInAGridSolution.MinimumTimeByHeap)),
+            VisitCellInGridSource),
+        ShortestPath(
+            (typeof(MinimumCostToMakeAtLeastOneValidPathInAGridSolution),
+                nameof(MinimumCostToMakeAtLeastOneValidPathInAGridSolution.MinCostByHeapDijkstra)),
+            ValidPathInGridSource),
+        Relationship.ReducesTo(
+            (typeof(FindBuildingWhereAliceAndBobCanMeetSolution),
+                nameof(FindBuildingWhereAliceAndBobCanMeetSolution.FindMeetingBuildingsByOfflineHeapSweep)),
+            typeof(PriorityQueue),
+            PriorityQueue.GreedyExtraction,
+            MeetingBuildingsSource),
+        ShortestPath(
+            (typeof(DigitOperationsToMakeTwoIntegersEqualSolution),
+                nameof(DigitOperationsToMakeTwoIntegersEqualSolution.MinOperationsByDijkstraOverDigitGraph)),
+            DigitOperationsSource),
+        Relationship.ReducesTo(
+            (typeof(MinimizeDeviationInArraySolution), nameof(MinimizeDeviationInArraySolution.MinimumDeviationByMaxHeap)),
+            typeof(PriorityQueue),
+            PriorityQueue.GreedyExtraction,
+            MinDeviationSource),
+        Relationship.ReducesTo(
+            (typeof(MinimumIntervalToIncludeEachQuerySolution),
+                nameof(MinimumIntervalToIncludeEachQuerySolution.MinIntervalsByHeapSweep)),
+            typeof(PriorityQueue),
+            PriorityQueue.LazyRemoval,
+            MinIntervalQuerySource),
+        Relationship.ReducesTo(
+            (typeof(PowerGridMaintenanceSolution), nameof(PowerGridMaintenanceSolution.MaintenanceResultsByUnionFindHeap)),
+            typeof(PriorityQueue),
+            PriorityQueue.LazyRemoval,
+            PowerGridSource),
+        Partition(
+            (typeof(PowerGridMaintenanceSolution), nameof(PowerGridMaintenanceSolution.MaintenanceResultsByUnionFindHeap)),
+            PartitionMaintenance.DenseIdentities,
+            PowerGridSource),
+        Relationship.ReducesTo(
+            (typeof(MaximumTotalSubarrayValueIISolution),
+                nameof(MaximumTotalSubarrayValueIISolution.MaxTotalValueBySegmentTreeHeap)),
+            typeof(PriorityQueue),
+            PriorityQueue.GreedyExtraction,
+            MaxTotalSubarrayIISource),
+        Relationship.ReducesTo(
+            (typeof(FindKthLargestXorCoordinateValueSolution),
+                nameof(FindKthLargestXorCoordinateValueSolution.KthLargestValueBySizeKHeap)),
+            typeof(PriorityQueue),
+            PriorityQueue.BoundedSelection,
+            KthLargestXorSource),
+        Relationship.ReducesTo(
+            (typeof(FindTheKthLargestIntegerInTheArraySolution),
+                nameof(FindTheKthLargestIntegerInTheArraySolution.KthLargestNumberBySizeKMinHeap)),
+            typeof(PriorityQueue),
+            PriorityQueue.BoundedSelection,
+            KthLargestNumberSource),
     ];
 
     private static Relationship Memoized(

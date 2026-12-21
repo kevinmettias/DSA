@@ -176,6 +176,7 @@ with frontier exploration, as the architecture's overlapping families intend.
 ### Priority relaxation
 
 - [Design Graph With Shortest Path Calculator](https://leetcode.com/problems/design-graph-with-shortest-path-calculator/) · [study page](../Problems/design-graph-with-shortest-path-calculator.md)
+- [Digit Operations to Make Two Integers Equal](https://leetcode.com/problems/digit-operations-to-make-two-integers-equal/) · [study page](../Problems/digit-operations-to-make-two-integers-equal.md)
 - [Find Edges in Shortest Paths](https://leetcode.com/problems/find-edges-in-shortest-paths/) · [study page](../Problems/find-edges-in-shortest-paths.md)
 - [Find Minimum Time to Reach Last Room I](https://leetcode.com/problems/find-minimum-time-to-reach-last-room-i/) · [study page](../Problems/find-minimum-time-to-reach-last-room-i.md)
 - [Find Minimum Time to Reach Last Room II](https://leetcode.com/problems/find-minimum-time-to-reach-last-room-ii/) · [study page](../Problems/find-minimum-time-to-reach-last-room-ii.md)
@@ -185,11 +186,13 @@ with frontier exploration, as the architecture's overlapping families intend.
 - [Minimum Cost Path with Edge Reversals](https://leetcode.com/problems/minimum-cost-path-with-edge-reversals/) · [study page](../Problems/minimum-cost-path-with-edge-reversals.md)
 - [Minimum Cost of a Path With Special Roads](https://leetcode.com/problems/minimum-cost-of-a-path-with-special-roads/) · [study page](../Problems/minimum-cost-of-a-path-with-special-roads.md)
 - [Minimum Cost to Buy Apples II](https://leetcode.com/problems/minimum-cost-to-buy-apples-ii/) · [study page](../Problems/minimum-cost-to-buy-apples-ii.md)
+- [Minimum Cost to Make at Least One Valid Path in a Grid](https://leetcode.com/problems/minimum-cost-to-make-at-least-one-valid-path-in-a-grid/) · [study page](../Problems/minimum-cost-to-make-at-least-one-valid-path-in-a-grid.md)
 - [Minimum Cost to Reach Destination in Time](https://leetcode.com/problems/minimum-cost-to-reach-destination-in-time/) · [study page](../Problems/minimum-cost-to-reach-destination-in-time.md)
 - [Minimum Obstacle Removal to Reach Corner](https://leetcode.com/problems/minimum-obstacle-removal-to-reach-corner/) · [study page](../Problems/minimum-obstacle-removal-to-reach-corner.md)
 - [Minimum Time to Reach Destination in Directed Graph](https://leetcode.com/problems/minimum-time-to-reach-destination-in-directed-graph/) · [study page](../Problems/minimum-time-to-reach-destination-in-directed-graph.md)
 - [Minimum Time to Reach Target With Limited Power](https://leetcode.com/problems/minimum-time-to-reach-target-with-limited-power/) · [study page](../Problems/minimum-time-to-reach-target-with-limited-power.md)
 - [Minimum Time to Visit Disappearing Nodes](https://leetcode.com/problems/minimum-time-to-visit-disappearing-nodes/) · [study page](../Problems/minimum-time-to-visit-disappearing-nodes.md)
+- [Minimum Time to Visit a Cell In a Grid](https://leetcode.com/problems/minimum-time-to-visit-a-cell-in-a-grid/) · [study page](../Problems/minimum-time-to-visit-a-cell-in-a-grid.md)
 - [Minimum Weighted Subgraph With the Required Paths](https://leetcode.com/problems/minimum-weighted-subgraph-with-the-required-paths/) · [study page](../Problems/minimum-weighted-subgraph-with-the-required-paths.md)
 - [Modify Graph Edge Weights](https://leetcode.com/problems/modify-graph-edge-weights/) · [study page](../Problems/modify-graph-edge-weights.md)
 - [Network Recovery Pathways](https://leetcode.com/problems/network-recovery-pathways/) · [study page](../Problems/network-recovery-pathways.md)
@@ -199,6 +202,7 @@ with frontier exploration, as the architecture's overlapping families intend.
 - [Path with Maximum Probability](https://leetcode.com/problems/path-with-maximum-probability/) · [study page](../Problems/path-with-maximum-probability.md)
 - [Reachable Nodes In Subdivided Graph](https://leetcode.com/problems/reachable-nodes-in-subdivided-graph/) · [study page](../Problems/reachable-nodes-in-subdivided-graph.md)
 - [Shortest Path With At Most K Consecutive Identical Characters](https://leetcode.com/problems/shortest-path-with-at-most-k-consecutive-identical-characters/) · [study page](../Problems/shortest-path-with-at-most-k-consecutive-identical-characters.md)
+- [Swim in Rising Water](https://leetcode.com/problems/swim-in-rising-water/) · [study page](../Problems/swim-in-rising-water.md)
 
 ## [Bounded optimization](../Concepts/BoundedOptimization.md)
 
