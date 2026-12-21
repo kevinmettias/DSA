@@ -454,6 +454,18 @@ using DSAExperimentation.LeetCode.Solutions.FindTheCountOfGoodIntegers;
 using DSAExperimentation.LeetCode.Solutions.SumOfAllSubsetXORTotals;
 using DSAExperimentation.LeetCode.Solutions.CountTheNumberOfComputerUnlockingPermutations;
 using DSAExperimentation.LeetCode.Solutions.NumberOfValidMoveCombinationsOnChessboard;
+using DSAExperimentation.LeetCode.Solutions.DailyTemperatures;
+using DSAExperimentation.LeetCode.Solutions.NextGreaterElementI;
+using DSAExperimentation.LeetCode.Solutions.NextGreaterElementII;
+using DSAExperimentation.LeetCode.Solutions.OnlineStockSpan;
+using DSAExperimentation.LeetCode.Solutions.FinalPricesWithASpecialDiscountInAShop;
+using DSAExperimentation.LeetCode.Solutions.NumberOfVisiblePeopleInAQueue;
+using DSAExperimentation.LeetCode.Solutions.LargestRectangleInHistogram;
+using DSAExperimentation.LeetCode.Solutions.SumOfSubarrayMinimums;
+using DSAExperimentation.LeetCode.Solutions.SumOfSubarrayRanges;
+using DSAExperimentation.LeetCode.Solutions.RemoveKDigits;
+using DSAExperimentation.LeetCode.Solutions.RemoveDuplicateLetters;
+using DSAExperimentation.LeetCode.Solutions.FindTheMostCompetitiveSubsequence;
 
 namespace DSAExperimentation.Learning.Model;
 
@@ -3373,6 +3385,126 @@ internal static class ProblemSpecializations
             "O(move choices^pieces × time) worst case with pruning, O(pieces) working state",
             "Each piece's move is an independent destination choice, and collision checks prune combinations as soon as trajectories meet.",
             "Cartesian product of all destinations then filtering is exhaustive; independent trajectory DP would need pair collision constraints."),
+        CandidateDominanceEntry(
+            typeof(DailyTemperaturesSolution),
+            "Monotone decreasing stack of unresolved day indices; a warmer day pops each cooler resident and records the distance",
+            "Return days to wait for a warmer temperature",
+            "O(n) time, O(n) space",
+            "A day already dominated by a later warmer day can never answer a future position, so popping the stack resolves each day's nearest warmer day once.",
+            "Forward rescan per day is O(n^2); sorting days by temperature with a balanced search is O(n log n).",
+            "Monotone stack of unresolved indices with strictly decreasing temperatures",
+            "Push each day after popping all strictly cooler unresolved indices and writing their distances",
+            "Per-day forward rescan, ordered set of future indices by temperature"),
+        CandidateDominanceEntry(
+            typeof(NextGreaterElementISolution),
+            "Monotone decreasing stack over nums2 maps each popped value to the next larger value",
+            "Find the next greater value to the right for each query value",
+            "O(n + m) time, O(n) space",
+            "Any smaller value still waiting for a greater element is resolved the moment a larger value arrives, so one dominance stack answers all lookups at once.",
+            "Per-query rescan of nums2 is O(nm); sorting values with segment trees is O(n log n).",
+            "Monotone decreasing stack of waiting values with a value-to-answer map",
+            "Pop all smaller residents and record the arriving value as their next greater answer",
+            "Per-query scan to the right of each target value"),
+        CandidateDominanceEntry(
+            typeof(NextGreaterElementIISolution),
+            "Monotone decreasing stack sweeps the doubled circular array, recording the first greater value within one wrap",
+            "Find each element's next greater element in a circular array",
+            "O(n) time, O(n) space",
+            "Scanning two copies lets every circular successor lie to the right of its original position while the stack closes each element at its first greater arrival.",
+            "Scanning forward with wrap per index is O(n^2); sorting values and using a next-index segment tree is O(n log n).",
+            "Monotone decreasing stack of unresolved indices over two passes",
+            "Pop smaller residents on each pass and record the current index's value",
+            "Per-index circular forward rescan"),
+        CandidateDominanceEntry(
+            typeof(OnlineStockSpanSolution),
+            "Monotone decreasing stack of (price, accumulated span) absorbs all dominated prior days and sums their spans",
+            "Report the number of consecutive days at or below each new price",
+            "O(n) amortized time, O(n) space",
+            "A previous price no larger than the new price can never block a future span query, so it is absorbed with its span into the new entry.",
+            "Backward scan per day is O(n^2); a Fenwick tree over compressed prices gives O(n log n).",
+            "Monotone decreasing stack of (price, span) pairs",
+            "Pop dominated prices and accumulate their spans before pushing today's entry",
+            "Per-day backward scan, Fenwick tree over prices"),
+        CandidateDominanceEntry(
+            typeof(FinalPricesWithASpecialDiscountInAShopSolution),
+            "Monotone increasing stack waits for the first later price no greater than each resident and applies it as discount",
+            "Apply each item's first later at-most price discount",
+            "O(n) time, O(n) space",
+            "A later price that does not exceed a waiting item resolves that item's discount immediately and is dominated for items behind it once equal acceptance is handled.",
+            "Forward scan per item is O(n^2); a segment tree for next smaller-or-equal is O(n log n).",
+            "Monotone increasing stack of unresolved item indices",
+            "Pop every resident with price at least the arriving price and subtract the discount",
+            "Per-item forward rescan for the first not-greater price"),
+        CandidateDominanceEntry(
+            typeof(NumberOfVisiblePeopleInAQueueSolution),
+            "Monotone decreasing stack counts every popped shorter person plus one blocking taller-or-equal person per resident",
+            "Count how many people each person can see to the right",
+            "O(n) time, O(n) space",
+            "When a taller or equal person arrives, every strictly shorter waiting person behind is hidden from all earlier people, so the stack pops and counts visibility as it goes.",
+            "Comparing all pairs is O(n^2); range maximum queries with binary search are O(n log n).",
+            "Monotone decreasing stack of unresolved visible heights",
+            "Pop shorter residents counting each, then add one for the blocking resident or the incoming taller person",
+            "All-pairs visibility check, per-person range maximum scan"),
+        CandidateDominanceEntry(
+            typeof(LargestRectangleInHistogramSolution),
+            "Monotone increasing stack of bar indices; each smaller arriving bar closes the maximal span of every popped taller bar",
+            "Find the largest rectangle area under a histogram",
+            "O(n) time, O(n) space",
+            "A bar's maximal rectangle is bounded by its nearest smaller bars on both sides, and the moment a smaller bar pops it both boundaries are known.",
+            "Brute force over every interval is O(n^2); divide and conquer around the minimum is O(n log n).",
+            "Monotone increasing stack of bar indices with sentinel bounds",
+            "Pop taller bars when a smaller bar arrives and evaluate height times current span width",
+            "Enumerating all intervals, per-bar left and right boundary scans"),
+        CandidateDominanceEntry(
+            typeof(SumOfSubarrayMinimumsSolution),
+            "Monotone increasing stack computes each element's previous and next strictly smaller boundaries to count subarrays where it is minimum",
+            "Sum the minimum of every subarray modulo a prime",
+            "O(n) time, O(n) space",
+            "An element is the minimum of exactly the subarrays spanning within its nearest smaller boundaries, and a monotone stack finds both boundaries in one pass.",
+            "Enumerating subarrays with a running minimum is O(n^2); divide and conquer over the minimum is O(n log n).",
+            "Monotone increasing stack of indices with left-boundary distances",
+            "Pop greater-or-equal residents when a smaller arrives and multiply span widths by the element value",
+            "Subarray enumeration, per-index boundary rescan"),
+        CandidateDominanceEntry(
+            typeof(SumOfSubarrayRangesSolution),
+            "Run the boundary-span dominance sweep twice, once for minimums and once for maximums, and subtract the totals",
+            "Sum max minus min over every subarray",
+            "O(n) time, O(n) space",
+            "The range sum splits into sums of subarray maximums and minimums, each computed by the same nearest-boundary span argument on a monotone stack.",
+            "Enumerating subarrays with running min and max is O(n^2); divide and conquer is O(n log n).",
+            "Two monotone stacks, increasing for minimum spans and decreasing for maximum spans",
+            "Sweep once per direction computing contribution counts for each element",
+            "Subarray enumeration, per-index boundary scans"),
+        CandidateDominanceEntry(
+            typeof(RemoveKDigitsSolution),
+            "Monotone increasing digit stack pops larger preceding digits while removals remain, then trims trailing digits",
+            "Remove k digits to form the smallest possible number",
+            "O(n) time, O(n) space",
+            "A preceding digit larger than a later available digit can only worsen the number when a removal is still available, so the stack pops it immediately.",
+            "Repeatedly removing the first descent is O(kn); enumerating all subsequences is exponential.",
+            "Monotone increasing stack of kept digits plus remaining removal budget",
+            "Pop the stack while top is larger than the arriving digit and removals remain, then trim the tail",
+            "Repeated descent removal scans, subsequence enumeration"),
+        CandidateDominanceEntry(
+            typeof(RemoveDuplicateLettersSolution),
+            "Monotone stack of chosen letters pops larger tops when the letter appears again later and keeps one occurrence of each",
+            "Build the lexicographically smallest subsequence containing every distinct letter once",
+            "O(n) time, O(n) space",
+            "A larger chosen letter can be replaced by a later smaller one whenever another copy remains, which a monotone stack with remaining-count checks executes greedily.",
+            "Recursive split on the smallest achievable letter also solves it but scans substrings repeatedly; enumerating subsequences is exponential.",
+            "Monotone stack of chosen letters with remaining occurrence counts and a presence set",
+            "Pop larger tops when the letter still occurs later, then push unseen letters",
+            "Recursive substring splitting, subsequence enumeration"),
+        CandidateDominanceEntry(
+            typeof(FindTheMostCompetitiveSubsequenceSolution),
+            "Monotone increasing stack pops larger tops while enough elements remain to fill the requested length",
+            "Find the lexicographically smallest subsequence of fixed length",
+            "O(n) time, O(k) space",
+            "Dropping a larger earlier element for a smaller later one is always beneficial when enough elements remain to complete the subsequence, which the stack enforces.",
+            "Repeated removal scans are O(kn); enumerating all length-k subsequences is exponential.",
+            "Monotone increasing stack capped by remaining-elements feasibility",
+            "Pop while top is larger than arriving value and stack size plus remaining elements still reaches the target",
+            "Repeated removal passes, subsequence enumeration"),
     ];
 
     internal static ProblemSpecialization? Of(Type solutionType) =>

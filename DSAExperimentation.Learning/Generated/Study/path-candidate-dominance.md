@@ -16,6 +16,27 @@ group under the concept's variations, each named for the order it keeps.
 
 ## [Candidate dominance](../Concepts/CandidateDominance.md)
 
+### Histogram span
+
+- [Largest Rectangle in Histogram](https://leetcode.com/problems/largest-rectangle-in-histogram/) · [study page](../Problems/largest-rectangle-in-histogram.md)
+- [Sum of Subarray Minimums](https://leetcode.com/problems/sum-of-subarray-minimums/) · [study page](../Problems/sum-of-subarray-minimums.md)
+- [Sum of Subarray Ranges](https://leetcode.com/problems/sum-of-subarray-ranges/) · [study page](../Problems/sum-of-subarray-ranges.md)
+
+### Monotone selection
+
+- [Find the Most Competitive Subsequence](https://leetcode.com/problems/find-the-most-competitive-subsequence/) · [study page](../Problems/find-the-most-competitive-subsequence.md)
+- [Remove Duplicate Letters](https://leetcode.com/problems/remove-duplicate-letters/) · [study page](../Problems/remove-duplicate-letters.md)
+- [Remove K Digits](https://leetcode.com/problems/remove-k-digits/) · [study page](../Problems/remove-k-digits.md)
+
+### Next-greater resolution
+
+- [Daily Temperatures](https://leetcode.com/problems/daily-temperatures/) · [study page](../Problems/daily-temperatures.md)
+- [Final Prices With a Special Discount in a Shop](https://leetcode.com/problems/final-prices-with-a-special-discount-in-a-shop/) · [study page](../Problems/final-prices-with-a-special-discount-in-a-shop.md)
+- [Next Greater Element I](https://leetcode.com/problems/next-greater-element-i/) · [study page](../Problems/next-greater-element-i.md)
+- [Next Greater Element II](https://leetcode.com/problems/next-greater-element-ii/) · [study page](../Problems/next-greater-element-ii.md)
+- [Number of Visible People in a Queue](https://leetcode.com/problems/number-of-visible-people-in-a-queue/) · [study page](../Problems/number-of-visible-people-in-a-queue.md)
+- [Online Stock Span](https://leetcode.com/problems/online-stock-span/) · [study page](../Problems/online-stock-span.md)
+
 ### Paired extrema
 
 - [Continuous Subarrays](https://leetcode.com/problems/continuous-subarrays/) · [study page](../Problems/continuous-subarrays.md)

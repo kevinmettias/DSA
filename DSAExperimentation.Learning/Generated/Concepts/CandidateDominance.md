@@ -165,6 +165,60 @@ strategies whose code reaches it, or both.
 
 ## Problems
 
+### Histogram span
+
+- **[Largest Rectangle in Histogram](../Problems/largest-rectangle-in-histogram.md)** (`largest-rectangle-in-histogram`)
+  - constraints: 1 <= heights.length <= 10^5; 0 <= heights[i] <= 10^4
+  - `LargestRectangleAreaByMonotonicStack` [no role] — judged 96, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Sum of Subarray Minimums](../Problems/sum-of-subarray-minimums.md)** (`sum-of-subarray-minimums`)
+  - constraints: 1 <= arr.length <= 3 * 10^4; 1 <= arr[i] <= 3 * 10^4
+  - `SumSubarrayMinsByMonotonicStack` [no role] — judged 83, differential 2, execution only 0, not applicable 0, skipped 7, failed 0
+
+- **[Sum of Subarray Ranges](../Problems/sum-of-subarray-ranges.md)** (`sum-of-subarray-ranges`)
+  - constraints: 1 <= nums.length <= 1000; -10^9 <= nums[i] <= 10^9
+  - `SubarrayRangesByMonotonicStack` [no role] — judged 113, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+### Monotone selection
+
+- **[Find the Most Competitive Subsequence](../Problems/find-the-most-competitive-subsequence.md)** (`find-the-most-competitive-subsequence`)
+  - constraints: 1 <= nums.length <= 10^5; 0 <= nums[i] <= 10^9; 1 <= k <= nums.length
+  - `MostCompetitiveByMonotonicStack` [no role] — judged 106, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Remove Duplicate Letters](../Problems/remove-duplicate-letters.md)** (`remove-duplicate-letters`)
+  - constraints: 1 <= s.length <= 10^4; s consists of lowercase English letters.
+  - `SmallestSubsequenceByStackAndSet` [no role] — judged 99, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Remove K Digits](../Problems/remove-k-digits.md)** (`remove-k-digits`)
+  - constraints: 1 <= k <= num.length <= 10^5; num consists of only digits.; num does not have any leading zeros except for the zero itself.
+  - `RemoveByMonotonicStackSweep` [no role] — judged 107, differential 0, execution only 0, not applicable 0, skipped 4, failed 0
+
+### Next-greater resolution
+
+- **[Daily Temperatures](../Problems/daily-temperatures.md)** (`daily-temperatures`)
+  - constraints: 1 <= temperatures.length <= 10^5; 30 <= temperatures[i] <= 100
+  - `WaitDaysByMonotonicStackSweep` [no role] — judged 75, differential 0, execution only 0, not applicable 0, skipped 32, failed 0
+
+- **[Final Prices With a Special Discount in a Shop](../Problems/final-prices-with-a-special-discount-in-a-shop.md)** (`final-prices-with-a-special-discount-in-a-shop`)
+  - constraints: 1 <= prices.length <= 500; 1 <= prices[i] <= 1000
+  - `FinalPricesByMonotonicStack` [no role] — judged 107, differential 0, execution only 0, not applicable 0, skipped 7, failed 0
+
+- **[Next Greater Element I](../Problems/next-greater-element-i.md)** (`next-greater-element-i`)
+  - constraints: 1 <= nums1.length <= nums2.length <= 1000; 0 <= nums1[i], nums2[i] <= 10^4; All integers in nums1 and nums2 are unique.; All the integers of nums1 also appear in nums2.
+  - `NextGreaterElementByMonotonicStackSweep` [no role] — judged 118, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Next Greater Element II](../Problems/next-greater-element-ii.md)** (`next-greater-element-ii`)
+  - constraints: 1 <= nums.length <= 10^4; -10^9 <= nums[i] <= 10^9
+  - `NextGreaterElementsByMonotonicStack` [no role] — judged 122, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Number of Visible People in a Queue](../Problems/number-of-visible-people-in-a-queue.md)** (`number-of-visible-people-in-a-queue`)
+  - constraints: n == heights.length; 1 <= n <= 10^5; 1 <= heights[i] <= 10^5; All the values of heights are unique.
+  - `CountVisibleByMonotonicStackSweep` [no role] — judged 89, differential 0, execution only 0, not applicable 0, skipped 26, failed 0
+
+- **[Online Stock Span](../Problems/online-stock-span.md)** (`online-stock-span`)
+  - constraints: 1 <= price <= 10^5; At most 10^4 calls will be made to next.
+  - `CreateByMonotonicStack` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 ### Paired extrema
 
 - **[Continuous Subarrays](../Problems/continuous-subarrays.md)** (`continuous-subarrays`)

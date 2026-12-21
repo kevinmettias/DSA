@@ -428,6 +428,18 @@ using DSAExperimentation.LeetCode.Solutions.FindTheCountOfGoodIntegers;
 using DSAExperimentation.LeetCode.Solutions.SumOfAllSubsetXORTotals;
 using DSAExperimentation.LeetCode.Solutions.CountTheNumberOfComputerUnlockingPermutations;
 using DSAExperimentation.LeetCode.Solutions.NumberOfValidMoveCombinationsOnChessboard;
+using DSAExperimentation.LeetCode.Solutions.DailyTemperatures;
+using DSAExperimentation.LeetCode.Solutions.NextGreaterElementI;
+using DSAExperimentation.LeetCode.Solutions.NextGreaterElementII;
+using DSAExperimentation.LeetCode.Solutions.OnlineStockSpan;
+using DSAExperimentation.LeetCode.Solutions.FinalPricesWithASpecialDiscountInAShop;
+using DSAExperimentation.LeetCode.Solutions.NumberOfVisiblePeopleInAQueue;
+using DSAExperimentation.LeetCode.Solutions.LargestRectangleInHistogram;
+using DSAExperimentation.LeetCode.Solutions.SumOfSubarrayMinimums;
+using DSAExperimentation.LeetCode.Solutions.SumOfSubarrayRanges;
+using DSAExperimentation.LeetCode.Solutions.RemoveKDigits;
+using DSAExperimentation.LeetCode.Solutions.RemoveDuplicateLetters;
+using DSAExperimentation.LeetCode.Solutions.FindTheMostCompetitiveSubsequence;
 using DSAExperimentation.LeetCode.Solutions.IPO;
 using DSAExperimentation.LeetCode.Solutions.KClosestPointsToOrigin;
 using DSAExperimentation.LeetCode.Solutions.KthLargestElement;
@@ -1688,6 +1700,30 @@ internal static class CuratedProblemApplications
         "DSAExperimentation.LeetCode.Solutions/CountTheNumberOfComputerUnlockingPermutations/CountTheNumberOfComputerUnlockingPermutationsSolution.cs";
     private const string ChessboardMovesSource =
         "DSAExperimentation.LeetCode.Solutions/NumberOfValidMoveCombinationsOnChessboard/NumberOfValidMoveCombinationsOnChessboardSolution.cs";
+    private const string DailyTemperaturesSource =
+        "DSAExperimentation.LeetCode.Solutions/DailyTemperatures/DailyTemperaturesSolution.cs";
+    private const string NextGreaterISource =
+        "DSAExperimentation.LeetCode.Solutions/NextGreaterElementI/NextGreaterElementISolution.cs";
+    private const string NextGreaterIISource =
+        "DSAExperimentation.LeetCode.Solutions/NextGreaterElementII/NextGreaterElementIISolution.cs";
+    private const string StockSpanSource =
+        "DSAExperimentation.LeetCode.Solutions/OnlineStockSpan/OnlineStockSpanSolution.cs";
+    private const string FinalPricesSource =
+        "DSAExperimentation.LeetCode.Solutions/FinalPricesWithASpecialDiscountInAShop/FinalPricesWithASpecialDiscountInAShopSolution.cs";
+    private const string VisiblePeopleSource =
+        "DSAExperimentation.LeetCode.Solutions/NumberOfVisiblePeopleInAQueue/NumberOfVisiblePeopleInAQueueSolution.cs";
+    private const string LargestRectangleSource =
+        "DSAExperimentation.LeetCode.Solutions/LargestRectangleInHistogram/LargestRectangleInHistogramSolution.cs";
+    private const string SubarrayMinimumsSource =
+        "DSAExperimentation.LeetCode.Solutions/SumOfSubarrayMinimums/SumOfSubarrayMinimumsSolution.cs";
+    private const string SubarrayRangesSource =
+        "DSAExperimentation.LeetCode.Solutions/SumOfSubarrayRanges/SumOfSubarrayRangesSolution.cs";
+    private const string RemoveKDigitsSource =
+        "DSAExperimentation.LeetCode.Solutions/RemoveKDigits/RemoveKDigitsSolution.cs";
+    private const string RemoveDuplicateLettersSource =
+        "DSAExperimentation.LeetCode.Solutions/RemoveDuplicateLetters/RemoveDuplicateLettersSolution.cs";
+    private const string CompetitiveSubsequenceSource =
+        "DSAExperimentation.LeetCode.Solutions/FindTheMostCompetitiveSubsequence/FindTheMostCompetitiveSubsequenceSolution.cs";
 
     internal static IReadOnlyList<Relationship> All { get; } =
     [
@@ -4020,6 +4056,72 @@ internal static class CuratedProblemApplications
             (typeof(NumberOfValidMoveCombinationsOnChessboardSolution),
                 nameof(NumberOfValidMoveCombinationsOnChessboardSolution.CountCombinationsByPrunedBacktracking)),
             ChessboardMovesSource),
+        Relationship.ReducesTo(
+            (typeof(DailyTemperaturesSolution), nameof(DailyTemperaturesSolution.WaitDaysByMonotonicStackSweep)),
+            typeof(CandidateDominance),
+            CandidateDominance.NextGreaterResolution,
+            DailyTemperaturesSource),
+        Relationship.ReducesTo(
+            (typeof(NextGreaterElementISolution),
+                nameof(NextGreaterElementISolution.NextGreaterElementByMonotonicStackSweep)),
+            typeof(CandidateDominance),
+            CandidateDominance.NextGreaterResolution,
+            NextGreaterISource),
+        Relationship.ReducesTo(
+            (typeof(NextGreaterElementIISolution), nameof(NextGreaterElementIISolution.NextGreaterElementsByMonotonicStack)),
+            typeof(CandidateDominance),
+            CandidateDominance.NextGreaterResolution,
+            NextGreaterIISource),
+        Relationship.ReducesTo(
+            (typeof(OnlineStockSpanSolution), nameof(OnlineStockSpanSolution.CreateByMonotonicStack)),
+            typeof(CandidateDominance),
+            CandidateDominance.NextGreaterResolution,
+            StockSpanSource),
+        Relationship.ReducesTo(
+            (typeof(FinalPricesWithASpecialDiscountInAShopSolution),
+                nameof(FinalPricesWithASpecialDiscountInAShopSolution.FinalPricesByMonotonicStack)),
+            typeof(CandidateDominance),
+            CandidateDominance.NextGreaterResolution,
+            FinalPricesSource),
+        Relationship.ReducesTo(
+            (typeof(NumberOfVisiblePeopleInAQueueSolution),
+                nameof(NumberOfVisiblePeopleInAQueueSolution.CountVisibleByMonotonicStackSweep)),
+            typeof(CandidateDominance),
+            CandidateDominance.NextGreaterResolution,
+            VisiblePeopleSource),
+        Relationship.ReducesTo(
+            (typeof(LargestRectangleInHistogramSolution),
+                nameof(LargestRectangleInHistogramSolution.LargestRectangleAreaByMonotonicStack)),
+            typeof(CandidateDominance),
+            CandidateDominance.HistogramSpan,
+            LargestRectangleSource),
+        Relationship.ReducesTo(
+            (typeof(SumOfSubarrayMinimumsSolution), nameof(SumOfSubarrayMinimumsSolution.SumSubarrayMinsByMonotonicStack)),
+            typeof(CandidateDominance),
+            CandidateDominance.HistogramSpan,
+            SubarrayMinimumsSource),
+        Relationship.ReducesTo(
+            (typeof(SumOfSubarrayRangesSolution), nameof(SumOfSubarrayRangesSolution.SubarrayRangesByMonotonicStack)),
+            typeof(CandidateDominance),
+            CandidateDominance.HistogramSpan,
+            SubarrayRangesSource),
+        Relationship.ReducesTo(
+            (typeof(RemoveKDigitsSolution), nameof(RemoveKDigitsSolution.RemoveByMonotonicStackSweep)),
+            typeof(CandidateDominance),
+            CandidateDominance.MonotoneSelection,
+            RemoveKDigitsSource),
+        Relationship.ReducesTo(
+            (typeof(RemoveDuplicateLettersSolution),
+                nameof(RemoveDuplicateLettersSolution.SmallestSubsequenceByStackAndSet)),
+            typeof(CandidateDominance),
+            CandidateDominance.MonotoneSelection,
+            RemoveDuplicateLettersSource),
+        Relationship.ReducesTo(
+            (typeof(FindTheMostCompetitiveSubsequenceSolution),
+                nameof(FindTheMostCompetitiveSubsequenceSolution.MostCompetitiveByMonotonicStack)),
+            typeof(CandidateDominance),
+            CandidateDominance.MonotoneSelection,
+            CompetitiveSubsequenceSource),
     ];
 
     private static Relationship Memoized(

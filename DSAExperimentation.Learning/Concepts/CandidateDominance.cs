@@ -40,4 +40,31 @@ internal sealed record CandidateDominance : Concept
         Title = "Paired extrema",
         Change = "both a maximum and a minimum front are kept together, so a window is bounded by the distance between its extrema",
     };
+
+    // The arriving key resolves every resident it dominates, so each popped resident reads the
+    // arriving position as its nearest greater (or smaller) element instead of waiting in a window.
+    public static Variation NextGreaterResolution { get; } = new()
+    {
+        Concept = typeof(CandidateDominance),
+        Title = "Next-greater resolution",
+        Change = "an arriving key dominates and resolves every resident no larger, so each popped resident receives the arriving position as its nearest dominating element",
+    };
+
+    // A resident popped by a smaller arriving key has both its nearest smaller boundaries at the
+    // moment of the pop, so the span it governs is closed once and contributes its range quantity.
+    public static Variation HistogramSpan { get; } = new()
+    {
+        Concept = typeof(CandidateDominance),
+        Title = "Histogram span",
+        Change = "a smaller arriving key closes the span of every popped resident between its previous and next smaller boundaries",
+    };
+
+    // A monotone stack prunes dominated candidates from the top while removals or remaining counts
+    // still permit, keeping the lexicographically best subsequence prefix.
+    public static Variation MonotoneSelection { get; } = new()
+    {
+        Concept = typeof(CandidateDominance),
+        Title = "Monotone selection",
+        Change = "the stack keeps chosen candidates in monotone order, popping dominated tops whenever the budget or remaining supply allows",
+    };
 }

@@ -428,6 +428,18 @@ using DSAExperimentation.LeetCode.Solutions.FindTheCountOfGoodIntegers;
 using DSAExperimentation.LeetCode.Solutions.SumOfAllSubsetXORTotals;
 using DSAExperimentation.LeetCode.Solutions.CountTheNumberOfComputerUnlockingPermutations;
 using DSAExperimentation.LeetCode.Solutions.NumberOfValidMoveCombinationsOnChessboard;
+using DSAExperimentation.LeetCode.Solutions.DailyTemperatures;
+using DSAExperimentation.LeetCode.Solutions.NextGreaterElementI;
+using DSAExperimentation.LeetCode.Solutions.NextGreaterElementII;
+using DSAExperimentation.LeetCode.Solutions.OnlineStockSpan;
+using DSAExperimentation.LeetCode.Solutions.FinalPricesWithASpecialDiscountInAShop;
+using DSAExperimentation.LeetCode.Solutions.NumberOfVisiblePeopleInAQueue;
+using DSAExperimentation.LeetCode.Solutions.LargestRectangleInHistogram;
+using DSAExperimentation.LeetCode.Solutions.SumOfSubarrayMinimums;
+using DSAExperimentation.LeetCode.Solutions.SumOfSubarrayRanges;
+using DSAExperimentation.LeetCode.Solutions.RemoveKDigits;
+using DSAExperimentation.LeetCode.Solutions.RemoveDuplicateLetters;
+using DSAExperimentation.LeetCode.Solutions.FindTheMostCompetitiveSubsequence;
 using DSAExperimentation.LeetCode.Solutions.IPO;
 using DSAExperimentation.LeetCode.Solutions.KClosestPointsToOrigin;
 using DSAExperimentation.LeetCode.Solutions.KthLargestElement;
@@ -899,5 +911,17 @@ internal static class CuratedProblems
         typeof(SumOfAllSubsetXORTotalsSolution),
         typeof(CountTheNumberOfComputerUnlockingPermutationsSolution),
         typeof(NumberOfValidMoveCombinationsOnChessboardSolution),
+        typeof(DailyTemperaturesSolution),
+        typeof(NextGreaterElementISolution),
+        typeof(NextGreaterElementIISolution),
+        typeof(OnlineStockSpanSolution),
+        typeof(FinalPricesWithASpecialDiscountInAShopSolution),
+        typeof(NumberOfVisiblePeopleInAQueueSolution),
+        typeof(LargestRectangleInHistogramSolution),
+        typeof(SumOfSubarrayMinimumsSolution),
+        typeof(SumOfSubarrayRangesSolution),
+        typeof(RemoveKDigitsSolution),
+        typeof(RemoveDuplicateLettersSolution),
+        typeof(FindTheMostCompetitiveSubsequenceSolution),
     ];
 }
