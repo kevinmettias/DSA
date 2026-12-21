@@ -189,6 +189,12 @@ strategies whose code reaches it, or both.
   - constraints: rec1.length == 4; rec2.length == 4; -10^9 <= rec1[i], rec2[i] <= 10^9; rec1 and rec2 represent a valid rectangle with a non-zero area.
   - `IsOverlappingByClosedFormAxisIntervals` [no role] — judged 97, differential 0, execution only 0, not applicable 0, skipped 3, failed 0
 
+### Blacklist remap sampling
+
+- **[Random Pick with Blacklist](../Problems/random-pick-with-blacklist.md)** (`random-pick-with-blacklist`)
+  - constraints: 1 <= n <= 10^9; 0 <= blacklist.length <= min(10^5, n - 1); 0 <= blacklist[i] < n; All the values of blacklist are unique.; At most 2 * 10^4 calls will be made to pick.
+  - `CreateBySetHashMapRemap` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 ### Bounded split counting
 
 - **[Distribute Candies Among Children I](../Problems/distribute-candies-among-children-i.md)** (`distribute-candies-among-children-i`)
@@ -218,6 +224,12 @@ strategies whose code reaches it, or both.
 - **[Maximum Number of Groups With Increasing Length](../Problems/maximum-number-of-groups-with-increasing-length.md)** (`maximum-number-of-groups-with-increasing-length`)
   - constraints: 1 <= usageLimits.length <= 10^5; 1 <= usageLimits[i] <= 10^9
   - `MaxIncreasingGroupsByMergeSort` [no role] — judged 64, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+### Candidate-circle dart sweep
+
+- **[Maximum Number of Darts Inside of a Circular Dartboard](../Problems/maximum-number-of-darts-inside-of-a-circular-dartboard.md)** (`maximum-number-of-darts-inside-of-a-circular-dartboard`)
+  - constraints: 1 <= darts.length <= 100; darts[i].length == 2; -10^4 <= xi, yi <= 10^4; All the darts are unique; 1 <= r <= 5000
+  - `MaxDartsByDynamicArrayCandidates` [no role] — judged 119, differential 0, execution only 0, not applicable 0, skipped 4, failed 0
 
 ### Capped service sum
 
@@ -336,6 +348,12 @@ strategies whose code reaches it, or both.
 - **[Diagonal Traverse](../Problems/diagonal-traverse.md)** (`diagonal-traverse`)
   - constraints: m == mat.length; n == mat[i].length; 1 <= m, n <= 10^4; 1 <= m * n <= 10^4; -10^5 <= mat[i][j] <= 10^5
   - `FindDiagonalOrderByDirectionToggle` [no role] — judged 62, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+### Diagonal-group area scan
+
+- **[Minimum Area Rectangle II](../Problems/minimum-area-rectangle-ii.md)** (`minimum-area-rectangle-ii`)
+  - constraints: 1 <= points.length <= 50; points[i].length == 2; 0 <= xi, yi <= 4 * 10^4; All the given points are unique.
+  - `MinAreaFreeRectByDiagonalGrouping` [no role] — judged 100, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Diagonal-pair area scan
 
@@ -510,6 +528,12 @@ strategies whose code reaches it, or both.
 - **[Design Spreadsheet](../Problems/design-spreadsheet.md)** (`design-spreadsheet`)
   - constraints: 1 <= rows <= 10^3; 0 <= value <= 10^5; The formula is always in the format "=X+Y", where X and Y are either valid cell references or non-negative integers with values less than or equal to 10^5.; Each cell reference consists of a capital letter from 'A' to 'Z' followed by a row number between 1 and rows.; At most 10^4 calls will be made in total to setCell, resetCell, and getValue.
   - `CreateByDictionary` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+### Growing-stride spiral walk
+
+- **[Spiral Matrix III](../Problems/spiral-matrix-iii.md)** (`spiral-matrix-iii`)
+  - constraints: 1 <= rows, cols <= 100; 0 <= rStart < rows; 0 <= cStart < cols
+  - `SpiralWalkByGrowingStride` [no role] — judged 74, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Hash membership probe
 
@@ -713,6 +737,12 @@ strategies whose code reaches it, or both.
   - constraints: The number of nodes in the list is in the range [2, 10^5].; 1 <= Node.val <= 10^5
   - `NodesBetweenCriticalPointsBySinglePassScan` [no role] — judged 115, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+### Manhattan-transform pairing
+
+- **[Minimize Manhattan Distances](../Problems/minimize-manhattan-distances.md)** (`minimize-manhattan-distances`)
+  - constraints: 3 <= points.length <= 10^5; points[i].length == 2; 1 <= points[i][0], points[i][1] <= 10^8
+  - `MinDistanceByManhattanTransform` [no role] — judged 149, differential 0, execution only 0, not applicable 0, skipped 3, failed 0
+
 ### Mirror-pointer scan
 
 - **[Palindrome Linked List](../Problems/palindrome-linked-list.md)** (`palindrome-linked-list`)
@@ -888,6 +918,12 @@ strategies whose code reaches it, or both.
 - **[Maximum Twin Sum of a Linked List](../Problems/maximum-twin-sum-of-a-linked-list.md)** (`maximum-twin-sum-of-a-linked-list`)
   - constraints: The number of nodes in the list is an even integer in the range [2, 10^5].; 1 <= Node.val <= 10^5
   - `PairSumByArrayIndexTwoPointer` [no role] — judged 80, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+### Pairwise Manhattan sum
+
+- **[Manhattan Distances of All Arrangements of Pieces](../Problems/manhattan-distances-of-all-arrangements-of-pieces.md)** (`manhattan-distances-of-all-arrangements-of-pieces`)
+  - constraints: 1 <= m, n <= 10^5; 2 <= m * n <= 10^5; 2 <= k <= m * n
+  - `SumByPairwiseDistanceFormula` [no role] — judged 89, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Palindrome-prime search
 
@@ -1101,6 +1137,12 @@ strategies whose code reaches it, or both.
   - constraints: m == matrix.length; n == matrix[0].length; 1 <= m, n <= 200; -2^31 <= matrix[i][j] <= 2^31 - 1
   - `SetZeroesByRowColumnSets` [no role] — judged 2, differential 100, execution only 0, not applicable 0, skipped 0, failed 0
 
+### Row-column right-triangle tally
+
+- **[Right Triangles](../Problems/right-triangles.md)** (`right-triangles`)
+  - constraints: 1 <= grid.length <= 1000; 1 <= grid[i].length <= 1000; 0 <= grid[i][j] <= 1
+  - `CountByTalliedRowsAndColumns` [no role] — judged 67, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 ### Row-major reshape
 
 - **[Reshape the Matrix](../Problems/reshape-the-matrix.md)** (`reshape-the-matrix`)
@@ -1203,6 +1245,12 @@ strategies whose code reaches it, or both.
   - constraints: The number of nodes in both lists is in the range [0, 50].; -100 <= Node.val <= 100; Both list1 and list2 are sorted in non-decreasing order.
   - `MergeByDummyHeadSplice` [no role] — judged 104, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+### Sorted pair-square scan
+
+- **[Find the Largest Area of Square Inside Two Rectangles](../Problems/find-the-largest-area-of-square-inside-two-rectangles.md)** (`find-the-largest-area-of-square-inside-two-rectangles`)
+  - constraints: n == bottomLeft.length == topRight.length; 2 <= n <= 10^3; bottomLeft[i].length == topRight[i].length == 2; 1 <= bottomLeft[i][0], bottomLeft[i][1] <= 10^7; 1 <= topRight[i][0], topRight[i][1] <= 10^7; bottomLeft[i][0] < topRight[i][0]; bottomLeft[i][1] < topRight[i][1]
+  - `LargestSquareAreaBySortedPrunedPairs` [no role] — judged 102, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 ### Sorted pairing greedy
 
 - **[Assign Cookies](../Problems/assign-cookies.md)** (`assign-cookies`)
@@ -1293,6 +1341,10 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= n <= 20
   - `GenerateMatrixByBoundaryShrinking` [no role] — judged 20, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+- **[Spiral Matrix IV](../Problems/spiral-matrix-iv.md)** (`spiral-matrix-iv`)
+  - constraints: 1 <= m, n <= 10^5; 1 <= m * n <= 10^5; The number of nodes in the list is in the range [1, m * n].; 0 <= Node.val <= 1000
+  - `SpiralMatrixByBoundaryShrink` [no role] — judged 99, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 ### Split-reverse-interleave
 
 - **[Reorder List](../Problems/reorder-list.md)** (`reorder-list`)
@@ -1340,6 +1392,12 @@ strategies whose code reaches it, or both.
 - **[Lexicographically Maximum MEX Array](../Problems/lexicographically-maximum-mex-array.md)** (`lexicographically-maximum-mex-array`)
   - constraints: 1 <= nums.length <= 10^5; 0 <= nums[i] <= 10^5
   - `MexArrayByFrequencyPointer` [no role] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+### Swap-remove grid flip
+
+- **[Random Flip Matrix](../Problems/random-flip-matrix.md)** (`random-flip-matrix`)
+  - constraints: 1 <= m, n <= 10^4; There will be at least one free cell for each call to flip.; At most 1000 calls will be made to flip and reset.
+  - `CreateByHashMapSwapRemove` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Swap-remove randomized set
 
@@ -1408,6 +1466,12 @@ strategies whose code reaches it, or both.
 - **[Angles of a Triangle](../Problems/angles-of-a-triangle.md)** (`angles-of-a-triangle`)
   - constraints: sides.length == 3; 1 <= sides[i] <= 1000
   - `InternalAnglesByLawOfCosines` [no role] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+### Triangle spread extremum
+
+- **[Find Maximum Area of a Triangle](../Problems/find-maximum-area-of-a-triangle.md)** (`find-maximum-area-of-a-triangle`)
+  - constraints: 1 <= n == coords.length <= 10^5; 1 <= coords[i][0], coords[i][1] <= 10^6; All coords[i] are unique.
+  - `MaxAreaBySpreadHashMap` [no role] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Trimmed suffix ranking
 
@@ -1494,6 +1558,12 @@ strategies whose code reaches it, or both.
 - **[Shortest Subarray with Sum at Least K](../Problems/shortest-subarray-with-sum-at-least-k.md)** (`shortest-subarray-with-sum-at-least-k`)
   - constraints: 1 <= nums.length <= 10^5; -10^5 <= nums[i] <= 10^5; 1 <= k <= 10^9
   - `ShortestSubarrayByMonotonicDeque` [no role] — judged 112, differential 0, execution only 0, not applicable 0, skipped 3, failed 0
+
+### XOR-basis partition maximum
+
+- **[Partition Array for Maximum XOR and AND](../Problems/partition-array-for-maximum-xor-and-and.md)** (`partition-array-for-maximum-xor-and-and`)
+  - constraints: 1 <= nums.length <= 19; 1 <= nums[i] <= 10^9
+  - `MaxPartitionValueBySubsetXorBasis` [no role] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Proposed applications
 

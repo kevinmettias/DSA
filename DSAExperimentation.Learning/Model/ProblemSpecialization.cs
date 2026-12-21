@@ -1088,6 +1088,18 @@ using DSAExperimentation.LeetCode.Solutions.NumberOfDigitOne;
 using DSAExperimentation.LeetCode.Solutions.PathSum;
 using DSAExperimentation.LeetCode.Solutions.PrimePalindrome;
 using DSAExperimentation.LeetCode.Solutions.ReachingPoints;
+using DSAExperimentation.LeetCode.Solutions.FindMaximumAreaOfATriangle;
+using DSAExperimentation.LeetCode.Solutions.FindTheLargestAreaOfSquareInsideTwoRectangles;
+using DSAExperimentation.LeetCode.Solutions.ManhattanDistancesOfAllArrangementsOfPieces;
+using DSAExperimentation.LeetCode.Solutions.MaximumNumberOfDartsInsideOfACircularDartboard;
+using DSAExperimentation.LeetCode.Solutions.MinimizeManhattanDistances;
+using DSAExperimentation.LeetCode.Solutions.MinimumAreaRectangleII;
+using DSAExperimentation.LeetCode.Solutions.PartitionArrayForMaximumXorAndAnd;
+using DSAExperimentation.LeetCode.Solutions.RandomFlipMatrix;
+using DSAExperimentation.LeetCode.Solutions.RandomPickWithBlacklist;
+using DSAExperimentation.LeetCode.Solutions.RightTriangles;
+using DSAExperimentation.LeetCode.Solutions.SpiralMatrixIII;
+using DSAExperimentation.LeetCode.Solutions.SpiralMatrixIV;
 
 namespace DSAExperimentation.Learning.Model;
 
@@ -8533,6 +8545,90 @@ internal static class ProblemSpecializations
             "O(tx + ty) subtractive or logarithmic modulo reduction time, O(1) space",
             "Forward moves only add one coordinate to the other, so reversing by subtracting the smaller target coordinate identifies the unique predecessor at each step.",
             "Forward exploration has exponentially many paths; modulo reduction leaps over repeated subtractions and remains exact with the bounding guard."),
+        CandidateDominanceEntry(
+            typeof(FindMaximumAreaOfATriangleSolution),
+            "Enumerate triples of points to compute cross-product areas, or use row and column coordinate extremes to bound base and height products",
+            "Find the maximum area of a triangle formed by three given points",
+            "O(n^3) time brute force or O(n) with coordinate spread maps, O(n) space",
+            "Any triangle's area is half the cross product of two edge vectors, and among points grouped by coordinate the extremal spreads maximize base times height.",
+            "Convex hull reduction discards interior points but still examines hull triples; rotating calipers improve large hulls."),
+        CandidateDominanceEntry(
+            typeof(FindTheLargestAreaOfSquareInsideTwoRectanglesSolution),
+            "Compare each pair of axis-aligned rectangles, compute the overlap width and height, and take the smaller dimension as the largest square side for that pair",
+            "Find the largest axis-aligned square inside the overlap of two or more rectangles",
+            "O(n^2) time, O(1) extra space",
+            "A square inside two overlapping rectangles is bounded by the smaller of the overlap's width and height, so checking all pairs yields the maximum side.",
+            "Sweeping events could reduce large cases below quadratic; taking min(width, height) is the key geometric reduction."),
+        CandidateDominanceEntry(
+            typeof(ManhattanDistancesOfAllArrangementsOfPiecesSolution),
+            "Sum the horizontal and vertical coordinate differences over all pairs of cells by closed-form formulas weighted by the number of arrangements",
+            "Sum Manhattan distances between all pairs of pieces across all arrangements on a grid",
+            "O(1) time, O(1) space",
+            "Each coordinate's contribution factors into pairwise distance sums over grid lines, so closed-form counting avoids enumerating arrangements or pairs.",
+            "Brute-force arrangements enumerate combinatorially many placements; simulating each arrangement is impossible for large boards."),
+        CandidateDominanceEntry(
+            typeof(MaximumNumberOfDartsInsideOfACircularDartboardSolution),
+            "Generate candidate circles through each pair of darts at the given radius and count darts inside each candidate circle, keeping the maximum",
+            "Find the maximum number of darts that can be covered by a circle of a given radius",
+            "O(n^3) time, O(n) candidate space",
+            "An optimal circle can be shifted until two darts lie on its boundary, so enumerating all pair-derived candidate centers covers an optimal placement.",
+            "Random or grid sampling risks missing the optimum; angular sweep over each dart can improve the worst-case complexity."),
+        CandidateDominanceEntry(
+            typeof(MinimizeManhattanDistancesSolution),
+            "Transform points to u = x + y and v = x - y where Manhattan distance becomes the max of coordinate differences, then sweep sorted coordinates to find the closest pair",
+            "Find the minimum Manhattan distance between any two given points",
+            "O(n log n) time, O(n) space",
+            "Under the u-v transform Manhattan distance equals max(|du|, |dv|), and a sorted sweep over one coordinate with an active window finds the minimum pair quickly.",
+            "Comparing all pairs is O(n^2) and simple for small inputs; divide-and-conquer achieves O(n log n) with a different split."),
+        CandidateDominanceEntry(
+            typeof(MinimumAreaRectangleIISolution),
+            "Group point pairs by shared midpoint and squared diagonal length, then combine orthogonal diagonals within each group to compute rectangle areas",
+            "Find the minimum area of any rectangle formed by four given points, including rotated rectangles",
+            "O(n^2 + groups × pairs) time, O(n^2) space for diagonal groups",
+            "A parallelogram or rectangle's diagonals share a midpoint and, for rectangles, equal lengths; grouping by those invariants restricts combinations to genuine rectangles.",
+            "Enumerating all quadruples is O(n^4); checking perpendicularity from diagonal vectors replaces the rectangle condition cheaply."),
+        CandidateDominanceEntry(
+            typeof(PartitionArrayForMaximumXorAndAndSolution),
+            "Combine the XOR linear basis of all values with their sum structure to bound and compute the maximum partition value",
+            "Partition the array into two non-empty subsets maximizing the sum of their XOR values",
+            "O(n log V) time with bit basis, O(1) space",
+            "Partitioning into two subsets splits each bit's contribution; the linear XOR basis captures the maximum achievable XOR, and the remaining bits determine the optimum.",
+            "Enumerating all partitions is 2^n; subset-sum over XOR values is exponential in bit width."),
+        CandidateDominanceEntry(
+            typeof(RandomFlipMatrixSolution),
+            "Maintain unchosen cell indices in a dense array and swap-remove a uniformly chosen index on each flip, mapping it back to row and column",
+            "Implement random selection of an unchosen cell in an m×n matrix and resetting all cells to unchosen",
+            "O(1) expected time per flip, O(rows × cols) space",
+            "Swap-remove keeps unchosen cells dense so uniform index sampling selects each remaining cell with equal probability in constant expected time.",
+            "Rejection sampling retries repeated flips and degrades as few cells remain; linear scans over all cells are O(rows × cols) per flip."),
+        CandidateDominanceEntry(
+            typeof(RandomPickWithBlacklistSolution),
+            "Map blacklisted values that collide with the allowed prefix to free values above it, sampling uniformly over the reduced range, or reject blacklisted draws",
+            "Implement uniform random selection of an integer in a range excluding a blacklist",
+            "O(1) expected time per pick, O(blacklist) space",
+            "The allowed values count is range size minus blacklist size, and remapping blacklisted low values to free high values turns selection into a uniform draw from that reduced prefix.",
+            "Rejection sampling wastes draws when blacklist density is high; maintaining a fully shuffled array uses O(range) space."),
+        CandidateDominanceEntry(
+            typeof(RightTrianglesSolution),
+            "Tally ones per row and column, then for each occupied cell add (rowOnes - 1) × (colOnes - 1) right triangles with that cell at the corner",
+            "Count right triangles formed by three ones in a binary grid",
+            "O(rows × cols) time, O(rows + cols) space",
+            "Every right triangle's right angle lies at a one-cell whose two legs run along its row and column to other ones, so the row and column tallies count all choices directly.",
+            "Scanning pairs of row and column cells for every corner is O(rows × cols × (rows + cols)); triple enumeration is far slower."),
+        CandidateDominanceEntry(
+            typeof(SpiralMatrixIIISolution),
+            "Walk outward from the starting cell with horizontal and vertical strides of growing length, emitting cells that fall inside the grid bounds",
+            "Return the coordinates visited by a clockwise spiral walk starting at a cell and covering an entire grid",
+            "O(rows × cols) time, O(1) extra space besides output",
+            "A spiral walk consists of alternating east, south, west, and north segments whose lengths grow every two turns, so simulating strides visits each in-bounds cell once.",
+            "Tracking visited cells in a set uses O(rows × cols) extra space; direct stride arithmetic avoids the set."),
+        CandidateDominanceEntry(
+            typeof(SpiralMatrixIVSolution),
+            "Fill a generated matrix in spiral order by shrinking top, bottom, left, and right boundaries while walking a linked list of values",
+            "Fill an m×n matrix with linked-list values in spiral order, using -1 for remaining cells",
+            "O(rows × cols + list length) time, O(rows × cols) space",
+            "Spiral filling follows the same shrinking-boundary order as spiral traversal, so advancing the list pointer while filling boundary cells visits every required position once.",
+            "Tracking visited cells or direction vectors adds state; boundary shrinking directly limits each side's fill range."),
         BoundaryEntry(
             typeof(HouseRobberIVSolution),
             "Binary search the smallest capability cap for which a greedy left-to-right scan can choose at least requiredHouseCount non-adjacent affordable houses",

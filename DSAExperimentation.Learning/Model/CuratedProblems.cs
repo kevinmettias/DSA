@@ -1076,6 +1076,18 @@ using DSAExperimentation.LeetCode.Solutions.NumberOfDigitOne;
 using DSAExperimentation.LeetCode.Solutions.PathSum;
 using DSAExperimentation.LeetCode.Solutions.PrimePalindrome;
 using DSAExperimentation.LeetCode.Solutions.ReachingPoints;
+using DSAExperimentation.LeetCode.Solutions.FindMaximumAreaOfATriangle;
+using DSAExperimentation.LeetCode.Solutions.FindTheLargestAreaOfSquareInsideTwoRectangles;
+using DSAExperimentation.LeetCode.Solutions.ManhattanDistancesOfAllArrangementsOfPieces;
+using DSAExperimentation.LeetCode.Solutions.MaximumNumberOfDartsInsideOfACircularDartboard;
+using DSAExperimentation.LeetCode.Solutions.MinimizeManhattanDistances;
+using DSAExperimentation.LeetCode.Solutions.MinimumAreaRectangleII;
+using DSAExperimentation.LeetCode.Solutions.PartitionArrayForMaximumXorAndAnd;
+using DSAExperimentation.LeetCode.Solutions.RandomFlipMatrix;
+using DSAExperimentation.LeetCode.Solutions.RandomPickWithBlacklist;
+using DSAExperimentation.LeetCode.Solutions.RightTriangles;
+using DSAExperimentation.LeetCode.Solutions.SpiralMatrixIII;
+using DSAExperimentation.LeetCode.Solutions.SpiralMatrixIV;
 
 namespace DSAExperimentation.Learning.Model;
 
@@ -2167,5 +2179,17 @@ internal static class CuratedProblems
         typeof(PathSumSolution),
         typeof(PrimePalindromeSolution),
         typeof(ReachingPointsSolution),
+        typeof(FindMaximumAreaOfATriangleSolution),
+        typeof(FindTheLargestAreaOfSquareInsideTwoRectanglesSolution),
+        typeof(ManhattanDistancesOfAllArrangementsOfPiecesSolution),
+        typeof(MaximumNumberOfDartsInsideOfACircularDartboardSolution),
+        typeof(MinimizeManhattanDistancesSolution),
+        typeof(MinimumAreaRectangleIISolution),
+        typeof(PartitionArrayForMaximumXorAndAndSolution),
+        typeof(RandomFlipMatrixSolution),
+        typeof(RandomPickWithBlacklistSolution),
+        typeof(RightTrianglesSolution),
+        typeof(SpiralMatrixIIISolution),
+        typeof(SpiralMatrixIVSolution),
     ];
 }

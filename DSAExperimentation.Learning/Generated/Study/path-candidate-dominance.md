@@ -32,6 +32,10 @@ group under the concept's variations, each named for the order it keeps.
 
 - [Rectangle Overlap](https://leetcode.com/problems/rectangle-overlap/) · [study page](../Problems/rectangle-overlap.md)
 
+### Blacklist remap sampling
+
+- [Random Pick with Blacklist](https://leetcode.com/problems/random-pick-with-blacklist/) · [study page](../Problems/random-pick-with-blacklist.md)
+
 ### Bounded split counting
 
 - [Distribute Candies Among Children I](https://leetcode.com/problems/distribute-candies-among-children-i/) · [study page](../Problems/distribute-candies-among-children-i.md)
@@ -46,6 +50,10 @@ group under the concept's variations, each named for the order it keeps.
 - [Longest Binary Subsequence Less Than or Equal to K](https://leetcode.com/problems/longest-binary-subsequence-less-than-or-equal-to-k/) · [study page](../Problems/longest-binary-subsequence-less-than-or-equal-to-k.md)
 - [Maximum Ice Cream Bars](https://leetcode.com/problems/maximum-ice-cream-bars/) · [study page](../Problems/maximum-ice-cream-bars.md)
 - [Maximum Number of Groups With Increasing Length](https://leetcode.com/problems/maximum-number-of-groups-with-increasing-length/) · [study page](../Problems/maximum-number-of-groups-with-increasing-length.md)
+
+### Candidate-circle dart sweep
+
+- [Maximum Number of Darts Inside of a Circular Dartboard](https://leetcode.com/problems/maximum-number-of-darts-inside-of-a-circular-dartboard/) · [study page](../Problems/maximum-number-of-darts-inside-of-a-circular-dartboard.md)
 
 ### Capped service sum
 
@@ -119,6 +127,10 @@ group under the concept's variations, each named for the order it keeps.
 ### Deque reveal order
 
 - [Reveal Cards In Increasing Order](https://leetcode.com/problems/reveal-cards-in-increasing-order/) · [study page](../Problems/reveal-cards-in-increasing-order.md)
+
+### Diagonal-group area scan
+
+- [Minimum Area Rectangle II](https://leetcode.com/problems/minimum-area-rectangle-ii/) · [study page](../Problems/minimum-area-rectangle-ii.md)
 
 ### Diagonal-pair area scan
 
@@ -230,6 +242,10 @@ group under the concept's variations, each named for the order it keeps.
 
 - [Length of Longest V-Shaped Diagonal Segment](https://leetcode.com/problems/length-of-longest-v-shaped-diagonal-segment/) · [study page](../Problems/length-of-longest-v-shaped-diagonal-segment.md)
 
+### Growing-stride spiral walk
+
+- [Spiral Matrix III](https://leetcode.com/problems/spiral-matrix-iii/) · [study page](../Problems/spiral-matrix-iii.md)
+
 ### Hash membership probe
 
 - [Contains Duplicate](https://leetcode.com/problems/contains-duplicate/) · [study page](../Problems/contains-duplicate.md)
@@ -328,6 +344,10 @@ group under the concept's variations, each named for the order it keeps.
 
 - [Find the Minimum and Maximum Number of Nodes Between Critical Points](https://leetcode.com/problems/find-the-minimum-and-maximum-number-of-nodes-between-critical-points/) · [study page](../Problems/find-the-minimum-and-maximum-number-of-nodes-between-critical-points.md)
 
+### Manhattan-transform pairing
+
+- [Minimize Manhattan Distances](https://leetcode.com/problems/minimize-manhattan-distances/) · [study page](../Problems/minimize-manhattan-distances.md)
+
 ### Mirror-pointer scan
 
 - [Palindrome Linked List](https://leetcode.com/problems/palindrome-linked-list/) · [study page](../Problems/palindrome-linked-list.md)
@@ -396,6 +416,10 @@ group under the concept's variations, each named for the order it keeps.
 - [Count Partitions With Max-Min Difference at Most K](https://leetcode.com/problems/count-partitions-with-max-min-difference-at-most-k/) · [study page](../Problems/count-partitions-with-max-min-difference-at-most-k.md)
 - [Count Prime-Gap Balanced Subarrays](https://leetcode.com/problems/count-prime-gap-balanced-subarrays/) · [study page](../Problems/count-prime-gap-balanced-subarrays.md)
 - [Longest Continuous Subarray With Absolute Diff Less Than or Equal to Limit](https://leetcode.com/problems/longest-continuous-subarray-with-absolute-diff-less-than-or-equal-to-limit/) · [study page](../Problems/longest-continuous-subarray-with-absolute-diff-less-than-or-equal-to-limit.md)
+
+### Pairwise Manhattan sum
+
+- [Manhattan Distances of All Arrangements of Pieces](https://leetcode.com/problems/manhattan-distances-of-all-arrangements-of-pieces/) · [study page](../Problems/manhattan-distances-of-all-arrangements-of-pieces.md)
 
 ### Palindrome-prime search
 
@@ -516,6 +540,10 @@ group under the concept's variations, each named for the order it keeps.
 
 - [Set Matrix Zeroes](https://leetcode.com/problems/set-matrix-zeroes/) · [study page](../Problems/set-matrix-zeroes.md)
 
+### Row-column right-triangle tally
+
+- [Right Triangles](https://leetcode.com/problems/right-triangles/) · [study page](../Problems/right-triangles.md)
+
 ### Row extremum sum
 
 - [Delete Greatest Value in Each Row](https://leetcode.com/problems/delete-greatest-value-in-each-row/) · [study page](../Problems/delete-greatest-value-in-each-row.md)
@@ -588,6 +616,10 @@ group under the concept's variations, each named for the order it keeps.
 
 - [Merge Two Sorted Lists](https://leetcode.com/problems/merge-two-sorted-lists/) · [study page](../Problems/merge-two-sorted-lists.md)
 
+### Sorted pair-square scan
+
+- [Find the Largest Area of Square Inside Two Rectangles](https://leetcode.com/problems/find-the-largest-area-of-square-inside-two-rectangles/) · [study page](../Problems/find-the-largest-area-of-square-inside-two-rectangles.md)
+
 ### Sorted pairing greedy
 
 - [Assign Cookies](https://leetcode.com/problems/assign-cookies/) · [study page](../Problems/assign-cookies.md)
@@ -637,6 +669,7 @@ group under the concept's variations, each named for the order it keeps.
 
 - [Spiral Matrix](https://leetcode.com/problems/spiral-matrix/) · [study page](../Problems/spiral-matrix.md)
 - [Spiral Matrix II](https://leetcode.com/problems/spiral-matrix-ii/) · [study page](../Problems/spiral-matrix-ii.md)
+- [Spiral Matrix IV](https://leetcode.com/problems/spiral-matrix-iv/) · [study page](../Problems/spiral-matrix-iv.md)
 
 ### Split-reverse-interleave
 
@@ -664,6 +697,10 @@ group under the concept's variations, each named for the order it keeps.
 ### Suffix extremum cut
 
 - [Lexicographically Maximum MEX Array](https://leetcode.com/problems/lexicographically-maximum-mex-array/) · [study page](../Problems/lexicographically-maximum-mex-array.md)
+
+### Swap-remove grid flip
+
+- [Random Flip Matrix](https://leetcode.com/problems/random-flip-matrix/) · [study page](../Problems/random-flip-matrix.md)
 
 ### Swap-remove randomized set
 
@@ -701,6 +738,10 @@ group under the concept's variations, each named for the order it keeps.
 ### Triangle angle computation
 
 - [Angles of a Triangle](https://leetcode.com/problems/angles-of-a-triangle/) · [study page](../Problems/angles-of-a-triangle.md)
+
+### Triangle spread extremum
+
+- [Find Maximum Area of a Triangle](https://leetcode.com/problems/find-maximum-area-of-a-triangle/) · [study page](../Problems/find-maximum-area-of-a-triangle.md)
 
 ### Trimmed suffix ranking
 
@@ -745,6 +786,10 @@ group under the concept's variations, each named for the order it keeps.
 - [Delivering Boxes from Storage to Ports](https://leetcode.com/problems/delivering-boxes-from-storage-to-ports/) · [study page](../Problems/delivering-boxes-from-storage-to-ports.md)
 - [Maximum Subarray Min-Product](https://leetcode.com/problems/maximum-subarray-min-product/) · [study page](../Problems/maximum-subarray-min-product.md)
 - [Shortest Subarray with Sum at Least K](https://leetcode.com/problems/shortest-subarray-with-sum-at-least-k/) · [study page](../Problems/shortest-subarray-with-sum-at-least-k.md)
+
+### XOR-basis partition maximum
+
+- [Partition Array for Maximum XOR and AND](https://leetcode.com/problems/partition-array-for-maximum-xor-and-and/) · [study page](../Problems/partition-array-for-maximum-xor-and-and.md)
 
 ## Practice
 

@@ -1213,4 +1213,81 @@ internal sealed record CandidateDominance : Concept
         Title = "Reverse-subtraction reachability",
         Change = "the target coordinates are reduced backward by subtracting the smaller from the larger until reaching the start pair or overshooting",
     };
+
+    public static Variation TriangleSpreadExtremum { get; } = new()
+    {
+        Concept = typeof(CandidateDominance),
+        Title = "Triangle spread extremum",
+        Change = "coordinate extremes by row or column bound the base and height, and their product gives the maximum triangle area",
+    };
+
+    public static Variation SortedPairSquareScan { get; } = new()
+    {
+        Concept = typeof(CandidateDominance),
+        Title = "Sorted pair-square scan",
+        Change = "rectangle pairs are sorted and pruned to intersect, taking the smaller side of each overlapping pair as the largest square side",
+    };
+
+    public static Variation PairwiseManhattanSum { get; } = new()
+    {
+        Concept = typeof(CandidateDominance),
+        Title = "Pairwise Manhattan sum",
+        Change = "coordinate differences are summed over all position pairs by closed-form row and column contributions",
+    };
+
+    public static Variation CandidateCircleDartSweep { get; } = new()
+    {
+        Concept = typeof(CandidateDominance),
+        Title = "Candidate-circle dart sweep",
+        Change = "candidate dartboards are placed through pairs of darts and each candidate's contained darts are counted to keep the maximum",
+    };
+
+    public static Variation ManhattanTransformPairing { get; } = new()
+    {
+        Concept = typeof(CandidateDominance),
+        Title = "Manhattan-transform pairing",
+        Change = "points are transformed into u and v coordinates where Manhattan distance becomes a maximum, and sorted sweeps find the closest pair",
+    };
+
+    public static Variation DiagonalGroupAreaScan { get; } = new()
+    {
+        Concept = typeof(CandidateDominance),
+        Title = "Diagonal-group area scan",
+        Change = "point pairs are grouped by shared midpoint and diagonal length, and orthogonal diagonals form rectangles whose minimum area is tracked",
+    };
+
+    public static Variation XorBasisMaxPartition { get; } = new()
+    {
+        Concept = typeof(CandidateDominance),
+        Title = "XOR-basis partition maximum",
+        Change = "the linear XOR basis over the array values and their sum determine the maximum partition value",
+    };
+
+    public static Variation SwapRemoveGridFlip { get; } = new()
+    {
+        Concept = typeof(CandidateDominance),
+        Title = "Swap-remove grid flip",
+        Change = "unchosen cells are tracked in an index array with swap-remove so each random flip chooses a uniform remaining cell",
+    };
+
+    public static Variation BlacklistRemapSampling { get; } = new()
+    {
+        Concept = typeof(CandidateDominance),
+        Title = "Blacklist remap sampling",
+        Change = "blacklisted values are remapped above the allowed prefix so uniform draws from the reduced range avoid them, or rejection retries bad draws",
+    };
+
+    public static Variation RowColumnRightTriangleTally { get; } = new()
+    {
+        Concept = typeof(CandidateDominance),
+        Title = "Row-column right-triangle tally",
+        Change = "row and column one-counts are tallied so each cell contributes (rowOnes - 1) × (colOnes - 1) right triangles with that cell at the corner",
+    };
+
+    public static Variation GrowingStrideSpiralWalk { get; } = new()
+    {
+        Concept = typeof(CandidateDominance),
+        Title = "Growing-stride spiral walk",
+        Change = "a walk moves in alternating horizontal and vertical strides of increasing length, emitting visited cells within the grid bounds",
+    };
 }

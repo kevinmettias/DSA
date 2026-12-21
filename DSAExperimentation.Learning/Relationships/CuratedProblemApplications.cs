@@ -1076,6 +1076,18 @@ using DSAExperimentation.LeetCode.Solutions.NumberOfDigitOne;
 using DSAExperimentation.LeetCode.Solutions.PathSum;
 using DSAExperimentation.LeetCode.Solutions.PrimePalindrome;
 using DSAExperimentation.LeetCode.Solutions.ReachingPoints;
+using DSAExperimentation.LeetCode.Solutions.FindMaximumAreaOfATriangle;
+using DSAExperimentation.LeetCode.Solutions.FindTheLargestAreaOfSquareInsideTwoRectangles;
+using DSAExperimentation.LeetCode.Solutions.ManhattanDistancesOfAllArrangementsOfPieces;
+using DSAExperimentation.LeetCode.Solutions.MaximumNumberOfDartsInsideOfACircularDartboard;
+using DSAExperimentation.LeetCode.Solutions.MinimizeManhattanDistances;
+using DSAExperimentation.LeetCode.Solutions.MinimumAreaRectangleII;
+using DSAExperimentation.LeetCode.Solutions.PartitionArrayForMaximumXorAndAnd;
+using DSAExperimentation.LeetCode.Solutions.RandomFlipMatrix;
+using DSAExperimentation.LeetCode.Solutions.RandomPickWithBlacklist;
+using DSAExperimentation.LeetCode.Solutions.RightTriangles;
+using DSAExperimentation.LeetCode.Solutions.SpiralMatrixIII;
+using DSAExperimentation.LeetCode.Solutions.SpiralMatrixIV;
 using DSAExperimentation.Learning.Concepts;
 using DSAExperimentation.Learning.Model;
 
@@ -3590,6 +3602,30 @@ internal static class CuratedProblemApplications
         "DSAExperimentation.LeetCode.Solutions/PrimePalindrome/PrimePalindromeSolution.cs";
     private const string ReachingPointsSource =
         "DSAExperimentation.LeetCode.Solutions/ReachingPoints/ReachingPointsSolution.cs";
+    private const string MaxTriangleAreaSource =
+        "DSAExperimentation.LeetCode.Solutions/FindMaximumAreaOfATriangle/FindMaximumAreaOfATriangleSolution.cs";
+    private const string SquareInRectanglesSource =
+        "DSAExperimentation.LeetCode.Solutions/FindTheLargestAreaOfSquareInsideTwoRectangles/FindTheLargestAreaOfSquareInsideTwoRectanglesSolution.cs";
+    private const string ArrangementManhattanSource =
+        "DSAExperimentation.LeetCode.Solutions/ManhattanDistancesOfAllArrangementsOfPieces/ManhattanDistancesOfAllArrangementsOfPiecesSolution.cs";
+    private const string DartsCircleSource =
+        "DSAExperimentation.LeetCode.Solutions/MaximumNumberOfDartsInsideOfACircularDartboard/MaximumNumberOfDartsInsideOfACircularDartboardSolution.cs";
+    private const string MinManhattanSource =
+        "DSAExperimentation.LeetCode.Solutions/MinimizeManhattanDistances/MinimizeManhattanDistancesSolution.cs";
+    private const string MinAreaRectIISource =
+        "DSAExperimentation.LeetCode.Solutions/MinimumAreaRectangleII/MinimumAreaRectangleIISolution.cs";
+    private const string PartitionXorSource =
+        "DSAExperimentation.LeetCode.Solutions/PartitionArrayForMaximumXorAndAnd/PartitionArrayForMaximumXorAndAndSolution.cs";
+    private const string RandomFlipMatrixSource =
+        "DSAExperimentation.LeetCode.Solutions/RandomFlipMatrix/RandomFlipMatrixSolution.cs";
+    private const string RandomBlacklistSource =
+        "DSAExperimentation.LeetCode.Solutions/RandomPickWithBlacklist/RandomPickWithBlacklistSolution.cs";
+    private const string RightTrianglesSource =
+        "DSAExperimentation.LeetCode.Solutions/RightTriangles/RightTrianglesSolution.cs";
+    private const string SpiralWalkSource =
+        "DSAExperimentation.LeetCode.Solutions/SpiralMatrixIII/SpiralMatrixIIISolution.cs";
+    private const string SpiralFillSource =
+        "DSAExperimentation.LeetCode.Solutions/SpiralMatrixIV/SpiralMatrixIVSolution.cs";
 
     internal static IReadOnlyList<Relationship> All { get; } =
     [
@@ -9491,6 +9527,78 @@ internal static class CuratedProblemApplications
             typeof(CandidateDominance),
             CandidateDominance.ReverseSubtractionReachability,
             ReachingPointsSource),
+        Relationship.ReducesTo(
+            (typeof(FindMaximumAreaOfATriangleSolution),
+                nameof(FindMaximumAreaOfATriangleSolution.MaxAreaBySpreadHashMap)),
+            typeof(CandidateDominance),
+            CandidateDominance.TriangleSpreadExtremum,
+            MaxTriangleAreaSource),
+        Relationship.ReducesTo(
+            (typeof(FindTheLargestAreaOfSquareInsideTwoRectanglesSolution),
+                nameof(FindTheLargestAreaOfSquareInsideTwoRectanglesSolution.LargestSquareAreaBySortedPrunedPairs)),
+            typeof(CandidateDominance),
+            CandidateDominance.SortedPairSquareScan,
+            SquareInRectanglesSource),
+        Relationship.ReducesTo(
+            (typeof(ManhattanDistancesOfAllArrangementsOfPiecesSolution),
+                nameof(ManhattanDistancesOfAllArrangementsOfPiecesSolution.SumByPairwiseDistanceFormula)),
+            typeof(CandidateDominance),
+            CandidateDominance.PairwiseManhattanSum,
+            ArrangementManhattanSource),
+        Relationship.ReducesTo(
+            (typeof(MaximumNumberOfDartsInsideOfACircularDartboardSolution),
+                nameof(MaximumNumberOfDartsInsideOfACircularDartboardSolution.MaxDartsByDynamicArrayCandidates)),
+            typeof(CandidateDominance),
+            CandidateDominance.CandidateCircleDartSweep,
+            DartsCircleSource),
+        Relationship.ReducesTo(
+            (typeof(MinimizeManhattanDistancesSolution),
+                nameof(MinimizeManhattanDistancesSolution.MinDistanceByManhattanTransform)),
+            typeof(CandidateDominance),
+            CandidateDominance.ManhattanTransformPairing,
+            MinManhattanSource),
+        Relationship.ReducesTo(
+            (typeof(MinimumAreaRectangleIISolution),
+                nameof(MinimumAreaRectangleIISolution.MinAreaFreeRectByDiagonalGrouping)),
+            typeof(CandidateDominance),
+            CandidateDominance.DiagonalGroupAreaScan,
+            MinAreaRectIISource),
+        Relationship.ReducesTo(
+            (typeof(PartitionArrayForMaximumXorAndAndSolution),
+                nameof(PartitionArrayForMaximumXorAndAndSolution.MaxPartitionValueBySubsetXorBasis)),
+            typeof(CandidateDominance),
+            CandidateDominance.XorBasisMaxPartition,
+            PartitionXorSource),
+        Relationship.ReducesTo(
+            (typeof(RandomFlipMatrixSolution),
+                nameof(RandomFlipMatrixSolution.CreateByHashMapSwapRemove)),
+            typeof(CandidateDominance),
+            CandidateDominance.SwapRemoveGridFlip,
+            RandomFlipMatrixSource),
+        Relationship.ReducesTo(
+            (typeof(RandomPickWithBlacklistSolution),
+                nameof(RandomPickWithBlacklistSolution.CreateBySetHashMapRemap)),
+            typeof(CandidateDominance),
+            CandidateDominance.BlacklistRemapSampling,
+            RandomBlacklistSource),
+        Relationship.ReducesTo(
+            (typeof(RightTrianglesSolution),
+                nameof(RightTrianglesSolution.CountByTalliedRowsAndColumns)),
+            typeof(CandidateDominance),
+            CandidateDominance.RowColumnRightTriangleTally,
+            RightTrianglesSource),
+        Relationship.ReducesTo(
+            (typeof(SpiralMatrixIIISolution),
+                nameof(SpiralMatrixIIISolution.SpiralWalkByGrowingStride)),
+            typeof(CandidateDominance),
+            CandidateDominance.GrowingStrideSpiralWalk,
+            SpiralWalkSource),
+        Relationship.ReducesTo(
+            (typeof(SpiralMatrixIVSolution),
+                nameof(SpiralMatrixIVSolution.SpiralMatrixByBoundaryShrink)),
+            typeof(CandidateDominance),
+            CandidateDominance.SpiralBoundaryWalk,
+            SpiralFillSource),
     ];
 
     private static Relationship Memoized(
