@@ -301,6 +301,10 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= n <= 10^5; 1 <= seatNumber <= n; For each call to reserve, it is guaranteed that there will be at least one unreserved seat.; For each call to unreserve, it is guaranteed that seatNumber will be reserved.; At most 10^5 calls in total will be made to reserve and unreserve.
   - `CreateBySmallestFreeAllocator` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+- **[Smallest Number in Infinite Set](../Problems/smallest-number-in-infinite-set.md)** (`smallest-number-in-infinite-set`)
+  - constraints: 1 <= num <= 1000; At most 1000 calls will be made in total to popSmallest and addBack.
+  - `CreateBySmallestFreeAllocator` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 - **[Sort Characters By Frequency](../Problems/sort-characters-by-frequency.md)** (`sort-characters-by-frequency`)
   - constraints: 1 <= s.length <= 5 * 10^5; s consists of uppercase and lowercase English letters and digits.
   - `FrequencySortByHashMapHeap` [no role] — judged 53, differential 0, execution only 0, not applicable 0, skipped 1, failed 0

@@ -248,6 +248,12 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= capacity <= 3000; 0 <= key <= 10^4; 0 <= value <= 10^5; At most 2 * 10^5 calls will be made to get and put.
   - `CreateByLruCachePrimitive` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+### Indexed capacity scan
+
+- **[Fruits Into Baskets II](../Problems/fruits-into-baskets-ii.md)** (`fruits-into-baskets-ii`)
+  - constraints: n == fruits.length == baskets.length; 1 <= n <= 100; 1 <= fruits[i], baskets[i] <= 1000
+  - `CountUnplacedByBruteForce` [no role] — judged 98, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 ### Nearest value
 
 - **[Closest Nodes Queries in a Binary Search Tree](../Problems/closest-nodes-queries-in-a-binary-search-tree.md)** (`closest-nodes-queries-in-a-binary-search-tree`)

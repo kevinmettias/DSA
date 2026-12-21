@@ -824,6 +824,18 @@ using DSAExperimentation.LeetCode.Solutions.FindTheScoreDifferenceInAGame;
 using DSAExperimentation.LeetCode.Solutions.RemoveOutermostParentheses;
 using DSAExperimentation.LeetCode.Solutions.HouseRobberIV;
 using DSAExperimentation.LeetCode.Solutions.MakingALargeIsland;
+using DSAExperimentation.LeetCode.Solutions.DivideTwoIntegers;
+using DSAExperimentation.LeetCode.Solutions.CountElementsWithAtLeastKGreaterValues;
+using DSAExperimentation.LeetCode.Solutions.FindInMountainArray;
+using DSAExperimentation.LeetCode.Solutions.HowManyNumbersAreSmallerThanTheCurrentNumber;
+using DSAExperimentation.LeetCode.Solutions.MaximizeTheDistanceBetweenPointsOnASquare;
+using DSAExperimentation.LeetCode.Solutions.SumOfEvenNumbersAfterQueries;
+using DSAExperimentation.LeetCode.Solutions.SumOfKDigitNumbersInARange;
+using DSAExperimentation.LeetCode.Solutions.SubsequencesWithAUniqueMiddleModeI;
+using DSAExperimentation.LeetCode.Solutions.SmallestNumberInInfiniteSet;
+using DSAExperimentation.LeetCode.Solutions.WiggleSortII;
+using DSAExperimentation.LeetCode.Solutions.FruitsIntoBasketsII;
+using DSAExperimentation.LeetCode.Solutions.MaximumProductOfWordLengths;
 
 namespace DSAExperimentation.Learning.Model;
 
@@ -6426,6 +6438,90 @@ internal static class ProblemSpecializations
             "O(rows × cols) time, O(rows × cols) space",
             "Labeling each island once turns the answer into scanning water cells and combining the distinct island ids orthogonally adjacent to each cell, so every island is traversed once instead of once per candidate cell.",
             "Flipping each water cell and running a fresh flood fill is O((rows × cols)^2) in the worst case; union-find over land cells could merge components but must handle the same neighbor deduplication."),
+        BoundaryEntry(
+            typeof(DivideTwoIntegersSolution),
+            "Binary search the quotient in [0, |dividend|] for the last candidate whose product with |divisor| stays within |dividend|, then reapply the sign",
+            "Divide two integers toward zero without using multiplication, division, or modulo",
+            "O(log |dividend|) time, O(1) space",
+            "The predicate divisor * quotient <= dividend is true for every candidate up to the true quotient and false beyond it, so the last true candidate is the truncated quotient.",
+            "Repeated subtraction is O(quotient); exponential doubling of the divisor reduces probes to O(log quotient) but uses bit shifts instead of the monotone search."),
+        BoundaryEntry(
+            typeof(CountElementsWithAtLeastKGreaterValuesSolution),
+            "Sort a copy of nums and use an upper-bound search for each element to find the first index strictly greater than it, counting the suffix length",
+            "Count elements that have at least k other elements strictly greater than them",
+            "O(n log n) time, O(n) space",
+            "Once sorted, every index beyond an element's upper-bound position holds a strictly greater value, so the distance to the end is exactly its count of greater elements.",
+            "Comparing every pair is O(n^2); sorting once and scanning runs of equal values computes all counts in O(n log n) without a per-element bisection."),
+        BoundaryEntry(
+            typeof(FindInMountainArraySolution),
+            "Bisect the climbing predicate to locate the peak, then binary search the ascending slope first and the descending slope with a reversed order",
+            "Find the smallest index of a target in a strictly rising then falling array",
+            "O(log n) time, O(1) space",
+            "The rising-then-falling shape is unimodal, so neighbor comparison locates the peak and leaves two monotone slopes each searched by binary search.",
+            "A linear scan is O(n); searching the descending slope first would return a larger index when the target appears on both sides."),
+        BoundaryEntry(
+            typeof(HowManyNumbersAreSmallerThanTheCurrentNumberSolution),
+            "Sort a copy of nums and use a lower-bound search for each value to find how many sorted entries precede it",
+            "For each element report how many elements in the array are strictly smaller",
+            "O(n log n) time, O(n) space",
+            "In sorted order the lower-bound position of a value equals exactly the number of entries strictly smaller than it, so one bisection per original element answers the query.",
+            "Pairwise comparisons are O(n^2); sorting indices by value and sweeping counts equal runs in O(n log n) without repeated bisections."),
+        BoundaryEntry(
+            typeof(MaximizeTheDistanceBetweenPointsOnASquareSolution),
+            "Binary search the minimum circular gap on sorted perimeter offsets, greedily hopping to the next point at least gap away for every possible starting point",
+            "Choose k points on a square boundary maximizing their minimum pairwise Manhattan distance",
+            "O(n log n × k log n) time, O(n) space",
+            "For gaps at most side, perimeter distance equals Manhattan distance, and feasibility is monotone in the gap, so binary search with a greedy hop check finds the largest feasible gap.",
+            "Testing all subsets of k points is combinatorial; a linear forward hop instead of lower-bound search per hop gives the same feasibility at higher cost."),
+        RangeAggregationEntry(
+            typeof(SumOfEvenNumbersAfterQueriesSolution),
+            "Maintain the sum of even entries as a running total; each point update subtracts the old value if even and adds the new value if even",
+            "Report the sum of even array entries after each point addition query",
+            "O(n + q) time, O(n) space",
+            "Only the updated index can change parity, so repairing the total by removing its old contribution and adding its new contribution keeps the even sum exact in O(1) per query.",
+            "Rescanning the array after every query is O(nq); a Fenwick tree over parities costs O(log n) but is unnecessary for a whole-array aggregate."),
+        BacktrackingEntry(
+            typeof(SumOfKDigitNumbersInARangeSolution),
+            "Recursively choose each digit from low to high for all k positions, accumulating each completed number modulo the modulus",
+            "Sum all k-digit numbers whose digits are chosen independently from [low, high] modulo 1e9+7",
+            "O((high - low + 1)^k) time, O(k) recursion depth",
+            "Every valid k-digit number is one path of digit choices of length k, so exhaustive recursive enumeration visits each combination and sums its value.",
+            "Factoring the sum by position gives a closed form using a repunit and modular exponentiation in O(log k) time."),
+        BacktrackingEntry(
+            typeof(SubsequencesWithAUniqueMiddleModeISolution),
+            "Enumerate all length-5 index combinations with nested ascending loops and check for each whether the middle value is the unique mode",
+            "Count length-5 subsequences whose middle element is the sole mode",
+            "O(n^5) time, O(1) extra space",
+            "The choice space is exactly all five-index subsets in increasing order, so nested enumeration tests every subsequence directly for the unique-middle-mode condition.",
+            "Sweeping the middle index with running frequency sums and squared counts reduces the count to O(n^2) via closed-form combinatorics."),
+        HeapEntry(
+            typeof(SmallestNumberInInfiniteSetSolution),
+            "Represent never-issued integers by a counter and store released numbers in a min-heap with presence flags; allocation pops the heap root if any, else increments the counter",
+            "Support repeatedly removing the smallest positive integer and adding a removed number back",
+            "O(log n) time per operation, O(n) space",
+            "Every released number is below the counter, so the min-heap's root or the fresh counter value is always the next smallest, and the flag array rejects duplicate releases.",
+            "A linear scan of a list of added-back numbers finds the minimum in O(n) per pop and checks membership in O(n)."),
+        CandidateDominanceEntry(
+            typeof(WiggleSortIISolution),
+            "Sort a copy, then place the reversed lower half at even indices and the reversed upper half at odd indices to satisfy alternating strict inequalities",
+            "Rearrange an array in place so adjacent elements alternate strictly less and greater",
+            "O(n log n) time, O(n) space",
+            "Sorting splits the values so the larger half sits at every peak index and the smaller half at every valley, and reversing within halves prevents equal values from meeting across boundaries.",
+            "A median-partition quickselect places halves in O(n) average time; a single sorted pass without reversing halves can violate strictness on duplicates."),
+        OrderedSetEntry(
+            typeof(FruitsIntoBasketsIISolution),
+            "Scan baskets in index order for each fruit and claim the leftmost unused basket whose capacity fits, counting fruits that find no slot",
+            "Count fruits that cannot be placed into the leftmost sufficient basket capacity",
+            "O(n × m) time, O(m) space",
+            "The index ordering of slots fixes the first-fit rule, and because n <= 100 a direct scan in index order matches the problem's intended placement without any ordered-tree structure.",
+            "A segment tree over basket capacities locates the first sufficient unused basket in O(log n) per fruit; sorting baskets alone loses the leftmost-index rule."),
+        SuffixIndexEntry(
+            typeof(MaximumProductOfWordLengthsSolution),
+            "Collapse each word into a 26-bit letter-presence mask stored in a hash table keeping the longest length per mask, then test mask pairs for disjointness with one bitwise AND",
+            "Find the maximum product of lengths of two words sharing no letter",
+            "O(total characters + distinctMasks^2) time, O(distinctMasks) space",
+            "Two words share a letter exactly when their presence masks have a set bit in common, so a single bitwise AND tests disjointness and duplicate masks can keep only their longest word.",
+            "Comparing every character pair is O(n^2 × length^2); enumerating submasks of complements could reduce the pair scan at exponential cost in alphabet bits."),
         BoundaryEntry(
             typeof(HouseRobberIVSolution),
             "Binary search the smallest capability cap for which a greedy left-to-right scan can choose at least requiredHouseCount non-adjacent affordable houses",

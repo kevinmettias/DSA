@@ -401,6 +401,12 @@ strategies whose code reaches it, or both.
   - constraints: 2 * n == costs.length; 2 <= costs.length <= 100; costs.length is even.; 1 <= aCosti, bCosti <= 1000
   - `TwoCityCostMinimumByMergeSortGreedy` [no role] — judged 68, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+### Sorted half interleave
+
+- **[Wiggle Sort II](../Problems/wiggle-sort-ii.md)** (`wiggle-sort-ii`)
+  - constraints: 1 <= nums.length <= 5 * 10^4; 0 <= nums[i] <= 5000; It is guaranteed that there will be an answer for the given input nums.
+  - `WiggleSortByMergeSort` [no role] — judged 2, differential 0, execution only 105, not applicable 0, skipped 4, failed 0
+
 ### Sorted pairing greedy
 
 - **[Assign Cookies](../Problems/assign-cookies.md)** (`assign-cookies`)

@@ -265,6 +265,12 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= s.length <= 10^4; s consists of only lowercase English letters.; 1 <= k <= 10^5
   - `LongestByDivideAndConquer` [no role] — judged 108, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
 
+### Letter-set mask index
+
+- **[Maximum Product of Word Lengths](../Problems/maximum-product-of-word-lengths.md)** (`maximum-product-of-word-lengths`)
+  - constraints: 2 <= words.length <= 1000; 1 <= words[i].length <= 1000; words[i] consists only of lowercase English letters.
+  - `MaxProductByBitmaskHashMap` [no role] — judged 67, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 ### Palindrome greedy swaps
 
 - **[Minimum Number of Moves to Make Palindrome](../Problems/minimum-number-of-moves-to-make-palindrome.md)** (`minimum-number-of-moves-to-make-palindrome`)

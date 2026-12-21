@@ -70,6 +70,15 @@ internal sealed record OrderedSet : Concept
         Change = "items arrive in priority order carrying the rank they must occupy among earlier items, so inserting at that rank yields the final ordering",
     };
 
+    // Slots sit in a fixed index order; each arriving item claims the first unused slot whose
+    // capacity meets its requirement, or is reported unplaceable.
+    public static Variation IndexedCapacityScan { get; } = new()
+    {
+        Concept = typeof(OrderedSet),
+        Title = "Indexed capacity scan",
+        Change = "slots remain in index order and each arriving item claims the first unused slot whose capacity satisfies it",
+    };
+
     // Keys are ordered by a priority tuple and removing the minimum ordered key evicts the
     // least-recently or least-frequently used entry.
     public static Variation EvictionOrder { get; } = new()

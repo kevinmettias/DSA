@@ -452,6 +452,16 @@ strategies whose code reaches it, or both.
   - constraints: m == board.length; n = board[i].length; 1 <= m, n <= 6; 1 <= word.length <= 15; board and word consists of only lowercase and uppercase English letters.
   - `CanTraceWordByBacktrack` [no role] — judged 14, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+### Nested combination enumeration
+
+- **[Subsequences with a Unique Middle Mode I](../Problems/subsequences-with-a-unique-middle-mode-i.md)** (`subsequences-with-a-unique-middle-mode-i`)
+  - constraints: 5 <= nums.length <= 1000; -10^9 <= nums[i] <= 10^9
+  - `CountMiddleModeSubsequencesByBruteForce` [no role] — judged 44, differential 0, execution only 0, not applicable 0, skipped 89, failed 0
+
+- **[Sum of K-Digit Numbers in a Range](../Problems/sum-of-k-digit-numbers-in-a-range.md)** (`sum-of-k-digit-numbers-in-a-range`)
+  - constraints: 0 <= l <= r <= 9; 1 <= k <= 10^9
+  - `SumOfKDigitNumbersByBruteForceEnumeration` [no role] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 ### Submask enumeration
 
 - **[Maximum Score with Co-Prime Element](../Problems/maximum-score-with-co-prime-element.md)** (`maximum-score-with-co-prime-element`)

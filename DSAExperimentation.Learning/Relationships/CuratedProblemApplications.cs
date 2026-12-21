@@ -812,6 +812,18 @@ using DSAExperimentation.LeetCode.Solutions.FindTheScoreDifferenceInAGame;
 using DSAExperimentation.LeetCode.Solutions.RemoveOutermostParentheses;
 using DSAExperimentation.LeetCode.Solutions.HouseRobberIV;
 using DSAExperimentation.LeetCode.Solutions.MakingALargeIsland;
+using DSAExperimentation.LeetCode.Solutions.DivideTwoIntegers;
+using DSAExperimentation.LeetCode.Solutions.CountElementsWithAtLeastKGreaterValues;
+using DSAExperimentation.LeetCode.Solutions.FindInMountainArray;
+using DSAExperimentation.LeetCode.Solutions.HowManyNumbersAreSmallerThanTheCurrentNumber;
+using DSAExperimentation.LeetCode.Solutions.MaximizeTheDistanceBetweenPointsOnASquare;
+using DSAExperimentation.LeetCode.Solutions.SumOfEvenNumbersAfterQueries;
+using DSAExperimentation.LeetCode.Solutions.SumOfKDigitNumbersInARange;
+using DSAExperimentation.LeetCode.Solutions.SubsequencesWithAUniqueMiddleModeI;
+using DSAExperimentation.LeetCode.Solutions.SmallestNumberInInfiniteSet;
+using DSAExperimentation.LeetCode.Solutions.WiggleSortII;
+using DSAExperimentation.LeetCode.Solutions.FruitsIntoBasketsII;
+using DSAExperimentation.LeetCode.Solutions.MaximumProductOfWordLengths;
 using DSAExperimentation.Learning.Concepts;
 using DSAExperimentation.Learning.Model;
 
@@ -2798,6 +2810,30 @@ internal static class CuratedProblemApplications
         "DSAExperimentation.LeetCode.Solutions/HouseRobberIV/HouseRobberIVSolution.cs";
     private const string MakingALargeIslandSource =
         "DSAExperimentation.LeetCode.Solutions/MakingALargeIsland/MakingALargeIslandSolution.cs";
+    private const string DivideTwoSource =
+        "DSAExperimentation.LeetCode.Solutions/DivideTwoIntegers/DivideTwoIntegersSolution.cs";
+    private const string CountGreaterValuesSource =
+        "DSAExperimentation.LeetCode.Solutions/CountElementsWithAtLeastKGreaterValues/CountElementsWithAtLeastKGreaterValuesSolution.cs";
+    private const string MountainSearchSource =
+        "DSAExperimentation.LeetCode.Solutions/FindInMountainArray/FindInMountainArraySolution.cs";
+    private const string SmallerThanCurrentSource =
+        "DSAExperimentation.LeetCode.Solutions/HowManyNumbersAreSmallerThanTheCurrentNumber/HowManyNumbersAreSmallerThanTheCurrentNumberSolution.cs";
+    private const string SquareDistanceSource =
+        "DSAExperimentation.LeetCode.Solutions/MaximizeTheDistanceBetweenPointsOnASquare/MaximizeTheDistanceBetweenPointsOnASquareSolution.cs";
+    private const string SumEvenQueriesSource =
+        "DSAExperimentation.LeetCode.Solutions/SumOfEvenNumbersAfterQueries/SumOfEvenNumbersAfterQueriesSolution.cs";
+    private const string SumKDigitSource =
+        "DSAExperimentation.LeetCode.Solutions/SumOfKDigitNumbersInARange/SumOfKDigitNumbersInARangeSolution.cs";
+    private const string UniqueMiddleModeSource =
+        "DSAExperimentation.LeetCode.Solutions/SubsequencesWithAUniqueMiddleModeI/SubsequencesWithAUniqueMiddleModeISolution.cs";
+    private const string InfiniteSetSource =
+        "DSAExperimentation.LeetCode.Solutions/SmallestNumberInInfiniteSet/SmallestNumberInInfiniteSetSolution.cs";
+    private const string WiggleSortSource =
+        "DSAExperimentation.LeetCode.Solutions/WiggleSortII/WiggleSortIISolution.cs";
+    private const string FruitsBasketsIISource =
+        "DSAExperimentation.LeetCode.Solutions/FruitsIntoBasketsII/FruitsIntoBasketsIISolution.cs";
+    private const string MaxProductWordsSource =
+        "DSAExperimentation.LeetCode.Solutions/MaximumProductOfWordLengths/MaximumProductOfWordLengthsSolution.cs";
 
     internal static IReadOnlyList<Relationship> All { get; } =
     [
@@ -7211,6 +7247,77 @@ internal static class CuratedProblemApplications
             typeof(FrontierExploration),
             FrontierExploration.DepthOrder,
             MakingALargeIslandSource),
+        Relationship.ReducesTo(
+            (typeof(DivideTwoIntegersSolution),
+                nameof(DivideTwoIntegersSolution.DivideByBinarySearchProduct)),
+            typeof(MonotoneBoundarySearch),
+            MonotoneBoundarySearch.ImplicitNumericRange,
+            DivideTwoSource),
+        Relationship.ReducesTo(
+            (typeof(CountElementsWithAtLeastKGreaterValuesSolution),
+                nameof(CountElementsWithAtLeastKGreaterValuesSolution.CountQualifiedBySortedUpperBound)),
+            typeof(MonotoneBoundarySearch),
+            MonotoneBoundarySearch.ExplicitSortedSequence,
+            CountGreaterValuesSource),
+        Relationship.ReducesTo(
+            (typeof(FindInMountainArraySolution),
+                nameof(FindInMountainArraySolution.FindIndexByPeakBisection)),
+            typeof(MonotoneBoundarySearch),
+            MonotoneBoundarySearch.UnimodalSlope,
+            MountainSearchSource),
+        Relationship.ReducesTo(
+            (typeof(HowManyNumbersAreSmallerThanTheCurrentNumberSolution),
+                nameof(HowManyNumbersAreSmallerThanTheCurrentNumberSolution.SmallerNumbersThanCurrentBySortAndLowerBound)),
+            typeof(MonotoneBoundarySearch),
+            MonotoneBoundarySearch.ExplicitSortedSequence,
+            SmallerThanCurrentSource),
+        Relationship.ReducesTo(
+            (typeof(MaximizeTheDistanceBetweenPointsOnASquareSolution),
+                nameof(MaximizeTheDistanceBetweenPointsOnASquareSolution.MaxDistanceBySortedGreedy)),
+            typeof(MonotoneBoundarySearch),
+            MonotoneBoundarySearch.ComputedFeasibility,
+            SquareDistanceSource),
+        Relationship.ReducesTo(
+            (typeof(SumOfEvenNumbersAfterQueriesSolution),
+                nameof(SumOfEvenNumbersAfterQueriesSolution.SumEvenAfterQueriesByRunningEvenSum)),
+            typeof(RangeAggregation),
+            RangeAggregation.IncrementalAggregateRepair,
+            SumEvenQueriesSource),
+        Relationship.ReducesTo(
+            (typeof(SumOfKDigitNumbersInARangeSolution),
+                nameof(SumOfKDigitNumbersInARangeSolution.SumOfKDigitNumbersByBruteForceEnumeration)),
+            typeof(BacktrackingSearch),
+            BacktrackingSearch.NestedCombinationEnumeration,
+            SumKDigitSource),
+        Relationship.ReducesTo(
+            (typeof(SubsequencesWithAUniqueMiddleModeISolution),
+                nameof(SubsequencesWithAUniqueMiddleModeISolution.CountMiddleModeSubsequencesByBruteForce)),
+            typeof(BacktrackingSearch),
+            BacktrackingSearch.NestedCombinationEnumeration,
+            UniqueMiddleModeSource),
+        Relationship.ReducesTo(
+            (typeof(SmallestNumberInInfiniteSetSolution),
+                nameof(SmallestNumberInInfiniteSetSolution.CreateBySmallestFreeAllocator)),
+            typeof(PriorityQueue),
+            PriorityQueue.GreedyExtraction,
+            InfiniteSetSource),
+        Relationship.ReducesTo(
+            (typeof(WiggleSortIISolution), nameof(WiggleSortIISolution.WiggleSortByMergeSort)),
+            typeof(CandidateDominance),
+            CandidateDominance.SortedHalfInterleave,
+            WiggleSortSource),
+        Relationship.ReducesTo(
+            (typeof(FruitsIntoBasketsIISolution),
+                nameof(FruitsIntoBasketsIISolution.CountUnplacedByBruteForce)),
+            typeof(OrderedSet),
+            OrderedSet.IndexedCapacityScan,
+            FruitsBasketsIISource),
+        Relationship.ReducesTo(
+            (typeof(MaximumProductOfWordLengthsSolution),
+                nameof(MaximumProductOfWordLengthsSolution.MaxProductByBitmaskHashMap)),
+            typeof(SuffixTextIndex),
+            SuffixTextIndex.LetterSetMaskIndex,
+            MaxProductWordsSource),
     ];
 
     private static Relationship Memoized(

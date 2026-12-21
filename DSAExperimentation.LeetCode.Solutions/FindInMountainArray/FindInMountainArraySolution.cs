@@ -40,6 +40,7 @@ internal static class FindInMountainArraySolution
     }
 
     // Bisect to the peak, then two BinarySearch.Find passes - one per slope.
+    [StrategyRoles(StrategyRole.Composed)]
     public static int FindIndexByPeakBisection(int[] mountain, int target)
     {
         var peakIndex = FindPeakIndex(mountain);

@@ -139,4 +139,13 @@ internal sealed record SuffixTextIndex : Concept
         Title = "Palindrome half mirror",
         Change = "halved letter counts build the ascending left half, one odd letter sits at the center, and mirroring the half supplies the right side",
     };
+
+    // Every word collapses to a 26-bit letter-presence mask stored in a hash table with its
+    // longest length, so disjoint pairs are found by one bitwise AND over mask keys.
+    public static Variation LetterSetMaskIndex { get; } = new()
+    {
+        Concept = typeof(SuffixTextIndex),
+        Title = "Letter-set mask index",
+        Change = "words collapse into 26-bit letter-presence masks in a hash table keeping the longest word per mask, and disjoint pairs are tested by bitwise AND",
+    };
 }

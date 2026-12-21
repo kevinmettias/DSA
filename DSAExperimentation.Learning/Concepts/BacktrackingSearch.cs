@@ -57,4 +57,13 @@ internal sealed record BacktrackingSearch : Concept
         Title = "Submask enumeration",
         Change = "every subset of a fixed small mask is visited once by the descending identity (subset - 1) & mask instead of a recursive choose-and-unchoose walk",
     };
+
+    // Fixed-size combinations are enumerated by nested ascending-index loops (or recursive
+    // digit choices), examining each candidate selection exactly once.
+    public static Variation NestedCombinationEnumeration { get; } = new()
+    {
+        Concept = typeof(BacktrackingSearch),
+        Title = "Nested combination enumeration",
+        Change = "fixed-size combinations or digit strings are enumerated directly by nested choices in ascending order, visiting every candidate selection once",
+    };
 }

@@ -150,6 +150,7 @@ it keeps.
 - [Meeting Rooms III](https://leetcode.com/problems/meeting-rooms-iii/) · [study page](../Problems/meeting-rooms-iii.md)
 - [Minimize Deviation in Array](https://leetcode.com/problems/minimize-deviation-in-array/) · [study page](../Problems/minimize-deviation-in-array.md)
 - [Seat Reservation Manager](https://leetcode.com/problems/seat-reservation-manager/) · [study page](../Problems/seat-reservation-manager.md)
+- [Smallest Number in Infinite Set](https://leetcode.com/problems/smallest-number-in-infinite-set/) · [study page](../Problems/smallest-number-in-infinite-set.md)
 - [Sort Characters By Frequency](https://leetcode.com/problems/sort-characters-by-frequency/) · [study page](../Problems/sort-characters-by-frequency.md)
 
 ### Keyed priorities

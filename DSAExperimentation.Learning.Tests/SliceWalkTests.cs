@@ -166,7 +166,12 @@ public sealed partial class SliceWalkTests
                 ("guess-number-higher-or-lower", MonotoneBoundarySearch.ImplicitNumericRange),
                 ("search-a-2d-matrix-ii", MonotoneBoundarySearch.MonotoneMatrixStaircase),
                 ("find-positive-integer-solution-for-a-given-equation", MonotoneBoundarySearch.MonotoneMatrixStaircase),
-                ("house-robber-iv", MonotoneBoundarySearch.ComputedFeasibility)),
+                ("house-robber-iv", MonotoneBoundarySearch.ComputedFeasibility),
+                ("divide-two-integers", MonotoneBoundarySearch.ImplicitNumericRange),
+                ("count-elements-with-at-least-k-greater-values", MonotoneBoundarySearch.ExplicitSortedSequence),
+                ("find-in-mountain-array", MonotoneBoundarySearch.UnimodalSlope),
+                ("how-many-numbers-are-smaller-than-the-current-number", MonotoneBoundarySearch.ExplicitSortedSequence),
+                ("maximize-the-distance-between-points-on-a-square", MonotoneBoundarySearch.ComputedFeasibility)),
             ApplicationLinesOf(concept));
 
         AssertPageApplicationsAgreeWithTheCuration(concept);
@@ -563,6 +568,12 @@ public sealed partial class SliceWalkTests
                 .Append("search-a-2d-matrix-ii")
                 .Append("find-positive-integer-solution-for-a-given-equation")
                 .Append("house-robber-iv")
+                .Append("divide-two-integers")
+                .Append("count-elements-with-at-least-k-greater-values")
+                .Append("find-in-mountain-array")
+                .Append("how-many-numbers-are-smaller-than-the-current-number")
+                .Append("maximize-the-distance-between-points-on-a-square")
+                .Append("fruits-into-baskets-ii")
                 .Order(StringComparer.Ordinal)
                 .ToList(),
             SlugsIn(StudyPages.BlindPagePath(ConceptFamily.BoundaryMaintenance)));

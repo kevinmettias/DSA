@@ -469,6 +469,12 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= nums.length <= 3 * 10^4; -100 <= nums[i] <= 100; 0 <= index < nums.length; -100 <= val <= 100; 0 <= left <= right < nums.length; At most 3 * 10^4 calls will be made to update and sumRange.
   - `CreateBySegmentTreeQuery` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+### Incremental aggregate repair
+
+- **[Sum of Even Numbers After Queries](../Problems/sum-of-even-numbers-after-queries.md)** (`sum-of-even-numbers-after-queries`)
+  - constraints: 1 <= nums.length <= 10^4; -10^4 <= nums[i] <= 10^4; 1 <= queries.length <= 10^4; -10^4 <= vali <= 10^4; 0 <= indexi < nums.length
+  - `SumEvenAfterQueriesByRunningEvenSum` [no role] — judged 80, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 ### Low-bit blocks
 
 - **[Alternating Groups III](../Problems/alternating-groups-iii.md)** (`alternating-groups-iii`)

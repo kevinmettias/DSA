@@ -38,6 +38,7 @@ internal static class MaximizeTheDistanceBetweenPointsOnASquareSolution
     public static int MaxDistanceByLinearScan(int side, ArraySequence<long> positions, int selectionCount) =>
         LargestFeasibleGap(side, new LinearScanGapFeasibility(positions, side, selectionCount));
 
+    [StrategyRoles(StrategyRole.Composed)]
     public static int MaxDistanceBySortedGreedy(int side, int[][] points, int selectionCount)
     {
         var positions = ToSortedPerimeterPositions(side, points);
@@ -48,6 +49,7 @@ internal static class MaximizeTheDistanceBetweenPointsOnASquareSolution
     // The composed arm: the same binary search on the answer, but each hop to
     // "the next point at least `gap` away" is this repo's own
     // BinarySearch.LowerBound over the sorted offsets instead of a linear scan.
+    [StrategyRoles(StrategyRole.Composed)]
     public static int MaxDistanceBySortedGreedy(int side, ArraySequence<long> positions, int selectionCount) =>
         LargestFeasibleGap(side, new BinarySearchGapFeasibility(positions, side, selectionCount));
 

@@ -87,4 +87,13 @@ internal sealed record RangeAggregation : Concept
         Title = "Stack prefix aggregate",
         Change = "each stack frame stores the aggregate of the prefix up to its depth, so push combines into the running aggregate and pop restores the previous frame's result",
     };
+
+    // A running aggregate over the sequence is repaired in O(1) when one point changes, by
+    // removing the old contribution of that index and adding its new contribution.
+    public static Variation IncrementalAggregateRepair { get; } = new()
+    {
+        Concept = typeof(RangeAggregation),
+        Title = "Incremental aggregate repair",
+        Change = "a running aggregate is repaired when one point changes by subtracting the changed index's old contribution and adding its new one",
+    };
 }

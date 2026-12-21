@@ -37,6 +37,7 @@ the rule or the sweep it names.
 - [Longest Common Prefix](https://leetcode.com/problems/longest-common-prefix/) · [study page](../Problems/longest-common-prefix.md)
 - [Longest Common Subpath](https://leetcode.com/problems/longest-common-subpath/) · [study page](../Problems/longest-common-subpath.md)
 - [Maximize Spanning Tree Stability with Upgrades](https://leetcode.com/problems/maximize-spanning-tree-stability-with-upgrades/) · [study page](../Problems/maximize-spanning-tree-stability-with-upgrades.md)
+- [Maximize the Distance Between Points on a Square](https://leetcode.com/problems/maximize-the-distance-between-points-on-a-square/) · [study page](../Problems/maximize-the-distance-between-points-on-a-square.md)
 - [Maximize the Minimum Powered City](https://leetcode.com/problems/maximize-the-minimum-powered-city/) · [study page](../Problems/maximize-the-minimum-powered-city.md)
 - [Maximum Number of Tasks You Can Assign](https://leetcode.com/problems/maximum-number-of-tasks-you-can-assign/) · [study page](../Problems/maximum-number-of-tasks-you-can-assign.md)
 - [Maximum Partition Factor](https://leetcode.com/problems/maximum-partition-factor/) · [study page](../Problems/maximum-partition-factor.md)
@@ -49,11 +50,13 @@ the rule or the sweep it names.
 
 ### Explicit sorted sequence
 
+- [Count Elements With at Least K Greater Values](https://leetcode.com/problems/count-elements-with-at-least-k-greater-values/) · [study page](../Problems/count-elements-with-at-least-k-greater-values.md)
 - [Count Number of Rectangles Containing Each Point](https://leetcode.com/problems/count-number-of-rectangles-containing-each-point/) · [study page](../Problems/count-number-of-rectangles-containing-each-point.md)
 - [Find First and Last Position of Element in Sorted Array](https://leetcode.com/problems/find-first-and-last-position-of-element-in-sorted-array/) · [study page](../Problems/find-first-and-last-position-of-element-in-sorted-array.md)
 - [Find Minimum in Rotated Sorted Array](https://leetcode.com/problems/find-minimum-in-rotated-sorted-array/) · [study page](../Problems/find-minimum-in-rotated-sorted-array.md)
 - [Find Minimum in Rotated Sorted Array II](https://leetcode.com/problems/find-minimum-in-rotated-sorted-array-ii/) · [study page](../Problems/find-minimum-in-rotated-sorted-array-ii.md)
 - [Find the Longest Valid Obstacle Course at Each Position](https://leetcode.com/problems/find-the-longest-valid-obstacle-course-at-each-position/) · [study page](../Problems/find-the-longest-valid-obstacle-course-at-each-position.md)
+- [How Many Numbers Are Smaller Than the Current Number](https://leetcode.com/problems/how-many-numbers-are-smaller-than-the-current-number/) · [study page](../Problems/how-many-numbers-are-smaller-than-the-current-number.md)
 - [Longest Increasing Subsequence](https://leetcode.com/problems/longest-increasing-subsequence/) · [study page](../Problems/longest-increasing-subsequence.md)
 - [Median of Two Sorted Arrays](https://leetcode.com/problems/median-of-two-sorted-arrays/) · [study page](../Problems/median-of-two-sorted-arrays.md)
 - [Minimum Absolute Sum Difference](https://leetcode.com/problems/minimum-absolute-sum-difference/) · [study page](../Problems/minimum-absolute-sum-difference.md)
@@ -78,6 +81,7 @@ the rule or the sweep it names.
 
 ### Implicit numeric range
 
+- [Divide Two Integers](https://leetcode.com/problems/divide-two-integers/) · [study page](../Problems/divide-two-integers.md)
 - [First Bad Version](https://leetcode.com/problems/first-bad-version/) · [study page](../Problems/first-bad-version.md)
 - [Guess Number Higher or Lower](https://leetcode.com/problems/guess-number-higher-or-lower/) · [study page](../Problems/guess-number-higher-or-lower.md)
 - [Sqrt(x)](https://leetcode.com/problems/sqrtx/) · [study page](../Problems/sqrtx.md)
@@ -89,6 +93,7 @@ the rule or the sweep it names.
 
 ### Unimodal slope
 
+- [Find in Mountain Array](https://leetcode.com/problems/find-in-mountain-array/) · [study page](../Problems/find-in-mountain-array.md)
 - [Peak Index in a Mountain Array](https://leetcode.com/problems/peak-index-in-a-mountain-array/) · [study page](../Problems/peak-index-in-a-mountain-array.md)
 
 ## [Ordered set](../Concepts/OrderedSet.md)
@@ -101,6 +106,10 @@ the rule or the sweep it names.
 
 - [LFU Cache](https://leetcode.com/problems/lfu-cache/) · [study page](../Problems/lfu-cache.md)
 - [LRU Cache](https://leetcode.com/problems/lru-cache/) · [study page](../Problems/lru-cache.md)
+
+### Indexed capacity scan
+
+- [Fruits Into Baskets II](https://leetcode.com/problems/fruits-into-baskets-ii/) · [study page](../Problems/fruits-into-baskets-ii.md)
 
 ### Nearest value
 

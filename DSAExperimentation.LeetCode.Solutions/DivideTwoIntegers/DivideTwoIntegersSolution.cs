@@ -30,6 +30,7 @@ internal static class DivideTwoIntegersSolution
 
     // Divides by taking the absolute values, searching the quotient by binary search,
     // then re-applying the sign the two operands disagreed on.
+    [StrategyRoles(StrategyRole.Composed)]
     public static int DivideByBinarySearchProduct(int dividend, int divisor)
     {
         if (dividend == int.MinValue && divisor == -1)

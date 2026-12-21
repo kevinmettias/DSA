@@ -812,6 +812,18 @@ using DSAExperimentation.LeetCode.Solutions.FindTheScoreDifferenceInAGame;
 using DSAExperimentation.LeetCode.Solutions.RemoveOutermostParentheses;
 using DSAExperimentation.LeetCode.Solutions.HouseRobberIV;
 using DSAExperimentation.LeetCode.Solutions.MakingALargeIsland;
+using DSAExperimentation.LeetCode.Solutions.DivideTwoIntegers;
+using DSAExperimentation.LeetCode.Solutions.CountElementsWithAtLeastKGreaterValues;
+using DSAExperimentation.LeetCode.Solutions.FindInMountainArray;
+using DSAExperimentation.LeetCode.Solutions.HowManyNumbersAreSmallerThanTheCurrentNumber;
+using DSAExperimentation.LeetCode.Solutions.MaximizeTheDistanceBetweenPointsOnASquare;
+using DSAExperimentation.LeetCode.Solutions.SumOfEvenNumbersAfterQueries;
+using DSAExperimentation.LeetCode.Solutions.SumOfKDigitNumbersInARange;
+using DSAExperimentation.LeetCode.Solutions.SubsequencesWithAUniqueMiddleModeI;
+using DSAExperimentation.LeetCode.Solutions.SmallestNumberInInfiniteSet;
+using DSAExperimentation.LeetCode.Solutions.WiggleSortII;
+using DSAExperimentation.LeetCode.Solutions.FruitsIntoBasketsII;
+using DSAExperimentation.LeetCode.Solutions.MaximumProductOfWordLengths;
 
 namespace DSAExperimentation.Learning.Model;
 
@@ -1639,5 +1651,17 @@ internal static class CuratedProblems
         typeof(RemoveOutermostParenthesesSolution),
         typeof(HouseRobberIVSolution),
         typeof(MakingALargeIslandSolution),
+        typeof(DivideTwoIntegersSolution),
+        typeof(CountElementsWithAtLeastKGreaterValuesSolution),
+        typeof(FindInMountainArraySolution),
+        typeof(HowManyNumbersAreSmallerThanTheCurrentNumberSolution),
+        typeof(MaximizeTheDistanceBetweenPointsOnASquareSolution),
+        typeof(SumOfEvenNumbersAfterQueriesSolution),
+        typeof(SumOfKDigitNumbersInARangeSolution),
+        typeof(SubsequencesWithAUniqueMiddleModeISolution),
+        typeof(SmallestNumberInInfiniteSetSolution),
+        typeof(WiggleSortIISolution),
+        typeof(FruitsIntoBasketsIISolution),
+        typeof(MaximumProductOfWordLengthsSolution),
     ];
 }

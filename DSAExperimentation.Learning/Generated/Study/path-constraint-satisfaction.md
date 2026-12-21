@@ -73,6 +73,11 @@ it uses.
 - [Validate Stack Sequences](https://leetcode.com/problems/validate-stack-sequences/) · [study page](../Problems/validate-stack-sequences.md)
 - [Word Search](https://leetcode.com/problems/word-search/) · [study page](../Problems/word-search.md)
 
+### Nested combination enumeration
+
+- [Subsequences with a Unique Middle Mode I](https://leetcode.com/problems/subsequences-with-a-unique-middle-mode-i/) · [study page](../Problems/subsequences-with-a-unique-middle-mode-i.md)
+- [Sum of K-Digit Numbers in a Range](https://leetcode.com/problems/sum-of-k-digit-numbers-in-a-range/) · [study page](../Problems/sum-of-k-digit-numbers-in-a-range.md)
+
 ### Submask enumeration
 
 - [Maximum Score with Co-Prime Element](https://leetcode.com/problems/maximum-score-with-co-prime-element/) · [study page](../Problems/maximum-score-with-co-prime-element.md)

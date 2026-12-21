@@ -60,6 +60,10 @@ the partials it stores.
 - [Peaks in Array II](https://leetcode.com/problems/peaks-in-array-ii/) · [study page](../Problems/peaks-in-array-ii.md)
 - [Range Sum Query - Mutable](https://leetcode.com/problems/range-sum-query-mutable/) · [study page](../Problems/range-sum-query-mutable.md)
 
+### Incremental aggregate repair
+
+- [Sum of Even Numbers After Queries](https://leetcode.com/problems/sum-of-even-numbers-after-queries/) · [study page](../Problems/sum-of-even-numbers-after-queries.md)
+
 ### Low-bit blocks
 
 - [Alternating Groups III](https://leetcode.com/problems/alternating-groups-iii/) · [study page](../Problems/alternating-groups-iii.md)

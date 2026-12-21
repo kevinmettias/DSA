@@ -100,6 +100,10 @@ group under the concept's variations, each named for the order it keeps.
 
 - [Two City Scheduling](https://leetcode.com/problems/two-city-scheduling/) · [study page](../Problems/two-city-scheduling.md)
 
+### Sorted half interleave
+
+- [Wiggle Sort II](https://leetcode.com/problems/wiggle-sort-ii/) · [study page](../Problems/wiggle-sort-ii.md)
+
 ### Sorted pairing greedy
 
 - [Assign Cookies](https://leetcode.com/problems/assign-cookies/) · [study page](../Problems/assign-cookies.md)

@@ -76,6 +76,10 @@ structure it uses.
 
 - none
 
+### Letter-set mask index
+
+- [Maximum Product of Word Lengths](https://leetcode.com/problems/maximum-product-of-word-lengths/) · [study page](../Problems/maximum-product-of-word-lengths.md)
+
 ### Minimal automaton
 
 - none

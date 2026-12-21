@@ -175,4 +175,13 @@ internal sealed record CandidateDominance : Concept
         Title = "Symmetric boundary spans",
         Change = "two monotonic sweeps find the nearest blocking boundary on each side with asymmetric ties, and the product of distances counts each index's owned subarrays",
     };
+
+    // Sorting arranges the values, after which filling alternating positions from the reversed
+    // lower and upper halves guarantees the required wiggle inequalities.
+    public static Variation SortedHalfInterleave { get; } = new()
+    {
+        Concept = typeof(CandidateDominance),
+        Title = "Sorted half interleave",
+        Change = "after sorting, filling alternating positions from the reversed lower and upper halves guarantees every wiggle inequality",
+    };
 }

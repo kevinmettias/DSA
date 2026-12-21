@@ -372,6 +372,10 @@ strategies whose code reaches it, or both.
   - constraints: 2 <= n <= 10^5; 1 <= edges.length <= 10^5; edges[i] = [ui, vi, si, musti]; 0 <= ui, vi < n; ui != vi; 1 <= si <= 10^5; musti is either 0 or 1.; 0 <= k <= n; There are no duplicate edges.
   - `MaxStabilityByDisjointSet` [Composed] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+- **[Maximize the Distance Between Points on a Square](../Problems/maximize-the-distance-between-points-on-a-square.md)** (`maximize-the-distance-between-points-on-a-square`)
+  - constraints: 1 <= side <= 10^9; 4 <= points.length <= min(4 * side, 15 * 10^3); points[i] == [xi, yi]; The input is generated such that: points[i] lies on the boundary of the square.; All points[i] are unique.
+  - `MaxDistanceBySortedGreedy` [Composed] — judged 36, differential 0, execution only 0, not applicable 0, skipped 30, failed 0
+
 - **[Maximize the Minimum Powered City](../Problems/maximize-the-minimum-powered-city.md)** (`maximize-the-minimum-powered-city`)
   - constraints: n == stations.length; 1 <= n <= 10^5; 0 <= stations[i] <= 10^5; 0 <= r <= n - 1; 0 <= k <= 10^9
   - `MaxPowerByPredicateSearch` [Reference] — judged 114, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
@@ -410,6 +414,10 @@ strategies whose code reaches it, or both.
 
 ### Explicit sorted sequence
 
+- **[Count Elements With at Least K Greater Values](../Problems/count-elements-with-at-least-k-greater-values.md)** (`count-elements-with-at-least-k-greater-values`)
+  - constraints: 1 <= n == nums.length <= 10^5; 1 <= nums[i] <= 10^9; 0 <= k < n
+  - `CountQualifiedBySortedUpperBound` [Composed] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 - **[Count Number of Rectangles Containing Each Point](../Problems/count-number-of-rectangles-containing-each-point.md)** (`count-number-of-rectangles-containing-each-point`)
   - constraints: 1 <= rectangles.length, points.length <= 5 * 10^4; rectangles[i].length == points[j].length == 2; 1 <= li, xj <= 10^9; 1 <= hi, yj <= 100; All the rectangles are unique.; All the points are unique.
   - `CountRectanglesByGroupedLowerBound` [Composed] — judged 61, differential 0, execution only 0, not applicable 0, skipped 3, failed 0
@@ -430,6 +438,10 @@ strategies whose code reaches it, or both.
 - **[Find the Longest Valid Obstacle Course at Each Position](../Problems/find-the-longest-valid-obstacle-course-at-each-position.md)** (`find-the-longest-valid-obstacle-course-at-each-position`)
   - constraints: n == obstacles.length; 1 <= n <= 10^5; 1 <= obstacles[i] <= 10^7
   - `LongestObstacleCourseByPatienceSorting` [Composed] — judged 126, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[How Many Numbers Are Smaller Than the Current Number](../Problems/how-many-numbers-are-smaller-than-the-current-number.md)** (`how-many-numbers-are-smaller-than-the-current-number`)
+  - constraints: 2 <= nums.length <= 500; 0 <= nums[i] <= 100
+  - `SmallerNumbersThanCurrentBySortAndLowerBound` [Composed] — judged 101, differential 0, execution only 0, not applicable 0, skipped 2, failed 0
 
 - **[Longest Increasing Subsequence](../Problems/longest-increasing-subsequence.md)** (`longest-increasing-subsequence`)
   - constraints: 1 <= nums.length <= 2500; -10^4 <= nums[i] <= 10^4
@@ -518,6 +530,10 @@ strategies whose code reaches it, or both.
 
 ### Implicit numeric range
 
+- **[Divide Two Integers](../Problems/divide-two-integers.md)** (`divide-two-integers`)
+  - constraints: -2^31 <= dividend, divisor <= 2^31 - 1; divisor != 0
+  - `DivideByBinarySearchProduct` [Composed] — judged 134, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 - **[First Bad Version](../Problems/first-bad-version.md)** (`first-bad-version`)
   - constraints: 1 <= bad <= n <= 2^31 - 1
   - `FirstBadVersionByLinearScan` [Reference] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
@@ -543,6 +559,10 @@ strategies whose code reaches it, or both.
   - `HasTargetByStaircaseSearch` [Interview] — judged 84, differential 0, execution only 0, not applicable 0, skipped 9, failed 0
 
 ### Unimodal slope
+
+- **[Find in Mountain Array](../Problems/find-in-mountain-array.md)** (`find-in-mountain-array`)
+  - constraints: 3 <= mountainArr.length() <= 10^4; 0 <= target <= 10^9; 0 <= mountainArr.get(index) <= 10^9
+  - `FindIndexByPeakBisection` [Composed] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Peak Index in a Mountain Array](../Problems/peak-index-in-a-mountain-array.md)** (`peak-index-in-a-mountain-array`)
   - constraints: 3 <= arr.length <= 10^5; 0 <= arr[i] <= 10^6; arr is guaranteed to be a mountain array.
