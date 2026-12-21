@@ -416,6 +416,18 @@ using DSAExperimentation.LeetCode.Solutions.MyCalendarI;
 using DSAExperimentation.LeetCode.Solutions.MyCalendarII;
 using DSAExperimentation.LeetCode.Solutions.InsertInterval;
 using DSAExperimentation.LeetCode.Solutions.MergeIntervals;
+using DSAExperimentation.LeetCode.Solutions.MaximumScoreWordsFormedByLetters;
+using DSAExperimentation.LeetCode.Solutions.UniqueThreeDigitEvenNumbers;
+using DSAExperimentation.LeetCode.Solutions.MinimumMovesToSpreadStonesOverGrid;
+using DSAExperimentation.LeetCode.Solutions.PermutationSequence;
+using DSAExperimentation.LeetCode.Solutions.ProbabilityOfATwoBoxesHavingTheSameNumberOfDistinctBalls;
+using DSAExperimentation.LeetCode.Solutions.MaximumProductOfTheLengthOfTwoPalindromicSubsequences;
+using DSAExperimentation.LeetCode.Solutions.SmallestPalindromicRearrangementII;
+using DSAExperimentation.LeetCode.Solutions.IteratorForCombination;
+using DSAExperimentation.LeetCode.Solutions.FindTheCountOfGoodIntegers;
+using DSAExperimentation.LeetCode.Solutions.SumOfAllSubsetXORTotals;
+using DSAExperimentation.LeetCode.Solutions.CountTheNumberOfComputerUnlockingPermutations;
+using DSAExperimentation.LeetCode.Solutions.NumberOfValidMoveCombinationsOnChessboard;
 using DSAExperimentation.LeetCode.Solutions.IPO;
 using DSAExperimentation.LeetCode.Solutions.KClosestPointsToOrigin;
 using DSAExperimentation.LeetCode.Solutions.KthLargestElement;
@@ -1652,6 +1664,30 @@ internal static class CuratedProblemApplications
         "DSAExperimentation.LeetCode.Solutions/InsertInterval/InsertIntervalSolution.cs";
     private const string MergeIntervalsSource =
         "DSAExperimentation.LeetCode.Solutions/MergeIntervals/MergeIntervalsSolution.cs";
+    private const string MaxScoreWordsSource =
+        "DSAExperimentation.LeetCode.Solutions/MaximumScoreWordsFormedByLetters/MaximumScoreWordsFormedByLettersSolution.cs";
+    private const string UniqueThreeDigitSource =
+        "DSAExperimentation.LeetCode.Solutions/UniqueThreeDigitEvenNumbers/UniqueThreeDigitEvenNumbersSolution.cs";
+    private const string SpreadStonesSource =
+        "DSAExperimentation.LeetCode.Solutions/MinimumMovesToSpreadStonesOverGrid/MinimumMovesToSpreadStonesOverGridSolution.cs";
+    private const string PermutationSequenceSource =
+        "DSAExperimentation.LeetCode.Solutions/PermutationSequence/PermutationSequenceSolution.cs";
+    private const string TwoBoxesProbabilitySource =
+        "DSAExperimentation.LeetCode.Solutions/ProbabilityOfATwoBoxesHavingTheSameNumberOfDistinctBalls/ProbabilityOfATwoBoxesHavingTheSameNumberOfDistinctBallsSolution.cs";
+    private const string PalindromeSubsequenceProductSource =
+        "DSAExperimentation.LeetCode.Solutions/MaximumProductOfTheLengthOfTwoPalindromicSubsequences/MaximumProductOfTheLengthOfTwoPalindromicSubsequencesSolution.cs";
+    private const string SmallestPalindromeIIISource =
+        "DSAExperimentation.LeetCode.Solutions/SmallestPalindromicRearrangementII/SmallestPalindromicRearrangementIISolution.cs";
+    private const string CombinationIteratorSource =
+        "DSAExperimentation.LeetCode.Solutions/IteratorForCombination/IteratorForCombinationSolution.cs";
+    private const string GoodIntegersSource =
+        "DSAExperimentation.LeetCode.Solutions/FindTheCountOfGoodIntegers/FindTheCountOfGoodIntegersSolution.cs";
+    private const string SubsetXorSource =
+        "DSAExperimentation.LeetCode.Solutions/SumOfAllSubsetXORTotals/SumOfAllSubsetXORTotalsSolution.cs";
+    private const string UnlockPermutationsSource =
+        "DSAExperimentation.LeetCode.Solutions/CountTheNumberOfComputerUnlockingPermutations/CountTheNumberOfComputerUnlockingPermutationsSolution.cs";
+    private const string ChessboardMovesSource =
+        "DSAExperimentation.LeetCode.Solutions/NumberOfValidMoveCombinationsOnChessboard/NumberOfValidMoveCombinationsOnChessboardSolution.cs";
 
     internal static IReadOnlyList<Relationship> All { get; } =
     [
@@ -3936,6 +3972,54 @@ internal static class CuratedProblemApplications
             typeof(OrderedSet),
             OrderedSet.NearestValue,
             MergeIntervalsSource),
+        EverySolution(
+            (typeof(MaximumScoreWordsFormedByLettersSolution),
+                nameof(MaximumScoreWordsFormedByLettersSolution.MaxScoreWordsByBacktrackSearch)),
+            MaxScoreWordsSource),
+        EverySolution(
+            (typeof(UniqueThreeDigitEvenNumbersSolution),
+                nameof(UniqueThreeDigitEvenNumbersSolution.CountByBacktracking)),
+            UniqueThreeDigitSource),
+        EverySolution(
+            (typeof(MinimumMovesToSpreadStonesOverGridSolution),
+                nameof(MinimumMovesToSpreadStonesOverGridSolution.MinimumMovesByBacktrackPermutation)),
+            SpreadStonesSource),
+        Relationship.ReducesTo(
+            (typeof(PermutationSequenceSolution),
+                nameof(PermutationSequenceSolution.GetPermutationByBacktrackEnumeration)),
+            typeof(BacktrackingSearch),
+            BacktrackingSearch.FirstSolution,
+            PermutationSequenceSource),
+        EverySolution(
+            (typeof(ProbabilityOfATwoBoxesHavingTheSameNumberOfDistinctBallsSolution),
+                nameof(ProbabilityOfATwoBoxesHavingTheSameNumberOfDistinctBallsSolution.GetProbabilityByBacktracking)),
+            TwoBoxesProbabilitySource),
+        EverySolution(
+            (typeof(MaximumProductOfTheLengthOfTwoPalindromicSubsequencesSolution),
+                nameof(MaximumProductOfTheLengthOfTwoPalindromicSubsequencesSolution.MaxProductByBacktrack)),
+            PalindromeSubsequenceProductSource),
+        EverySolution(
+            (typeof(SmallestPalindromicRearrangementIISolution),
+                nameof(SmallestPalindromicRearrangementIISolution.RearrangeByBacktrackingRank)),
+            SmallestPalindromeIIISource),
+        EverySolution(
+            (typeof(IteratorForCombinationSolution), nameof(IteratorForCombinationSolution.CreateByBacktrackEngine)),
+            CombinationIteratorSource),
+        EverySolution(
+            (typeof(FindTheCountOfGoodIntegersSolution),
+                nameof(FindTheCountOfGoodIntegersSolution.CountByBacktrackEnumeration)),
+            GoodIntegersSource),
+        EverySolution(
+            (typeof(SumOfAllSubsetXORTotalsSolution), nameof(SumOfAllSubsetXORTotalsSolution.SubsetXorSumByBacktracking)),
+            SubsetXorSource),
+        EverySolution(
+            (typeof(CountTheNumberOfComputerUnlockingPermutationsSolution),
+                nameof(CountTheNumberOfComputerUnlockingPermutationsSolution.CountUnlockingPermutationsByBacktracking)),
+            UnlockPermutationsSource),
+        EverySolution(
+            (typeof(NumberOfValidMoveCombinationsOnChessboardSolution),
+                nameof(NumberOfValidMoveCombinationsOnChessboardSolution.CountCombinationsByPrunedBacktracking)),
+            ChessboardMovesSource),
     ];
 
     private static Relationship Memoized(

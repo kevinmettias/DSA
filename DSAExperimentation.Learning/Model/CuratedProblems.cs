@@ -416,6 +416,18 @@ using DSAExperimentation.LeetCode.Solutions.MyCalendarI;
 using DSAExperimentation.LeetCode.Solutions.MyCalendarII;
 using DSAExperimentation.LeetCode.Solutions.InsertInterval;
 using DSAExperimentation.LeetCode.Solutions.MergeIntervals;
+using DSAExperimentation.LeetCode.Solutions.MaximumScoreWordsFormedByLetters;
+using DSAExperimentation.LeetCode.Solutions.UniqueThreeDigitEvenNumbers;
+using DSAExperimentation.LeetCode.Solutions.MinimumMovesToSpreadStonesOverGrid;
+using DSAExperimentation.LeetCode.Solutions.PermutationSequence;
+using DSAExperimentation.LeetCode.Solutions.ProbabilityOfATwoBoxesHavingTheSameNumberOfDistinctBalls;
+using DSAExperimentation.LeetCode.Solutions.MaximumProductOfTheLengthOfTwoPalindromicSubsequences;
+using DSAExperimentation.LeetCode.Solutions.SmallestPalindromicRearrangementII;
+using DSAExperimentation.LeetCode.Solutions.IteratorForCombination;
+using DSAExperimentation.LeetCode.Solutions.FindTheCountOfGoodIntegers;
+using DSAExperimentation.LeetCode.Solutions.SumOfAllSubsetXORTotals;
+using DSAExperimentation.LeetCode.Solutions.CountTheNumberOfComputerUnlockingPermutations;
+using DSAExperimentation.LeetCode.Solutions.NumberOfValidMoveCombinationsOnChessboard;
 using DSAExperimentation.LeetCode.Solutions.IPO;
 using DSAExperimentation.LeetCode.Solutions.KClosestPointsToOrigin;
 using DSAExperimentation.LeetCode.Solutions.KthLargestElement;
@@ -875,5 +887,17 @@ internal static class CuratedProblems
         typeof(MyCalendarIISolution),
         typeof(InsertIntervalSolution),
         typeof(MergeIntervalsSolution),
+        typeof(MaximumScoreWordsFormedByLettersSolution),
+        typeof(UniqueThreeDigitEvenNumbersSolution),
+        typeof(MinimumMovesToSpreadStonesOverGridSolution),
+        typeof(PermutationSequenceSolution),
+        typeof(ProbabilityOfATwoBoxesHavingTheSameNumberOfDistinctBallsSolution),
+        typeof(MaximumProductOfTheLengthOfTwoPalindromicSubsequencesSolution),
+        typeof(SmallestPalindromicRearrangementIISolution),
+        typeof(IteratorForCombinationSolution),
+        typeof(FindTheCountOfGoodIntegersSolution),
+        typeof(SumOfAllSubsetXORTotalsSolution),
+        typeof(CountTheNumberOfComputerUnlockingPermutationsSolution),
+        typeof(NumberOfValidMoveCombinationsOnChessboardSolution),
     ];
 }

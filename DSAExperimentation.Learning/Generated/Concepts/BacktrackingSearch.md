@@ -282,6 +282,10 @@ strategies whose code reaches it, or both.
   - constraints: 2 <= k <= 9; 1 <= n <= 60
   - `CombinationsByBacktrackEngine` [no role] — judged 57, differential 0, execution only 0, not applicable 0, skipped 5, failed 0
 
+- **[Count the Number of Computer Unlocking Permutations](../Problems/count-the-number-of-computer-unlocking-permutations.md)** (`count-the-number-of-computer-unlocking-permutations`)
+  - constraints: 2 <= complexity.length <= 10^5; 1 <= complexity[i] <= 10^9
+  - `CountUnlockingPermutationsByBacktracking` [no role] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 - **[Expression Add Operators](../Problems/expression-add-operators.md)** (`expression-add-operators`)
   - constraints: 1 <= num.length <= 10; num consists of only digits.; -2^31 <= target <= 2^31 - 1
   - `AddOperatorsByBacktracking` [no role] — judged 66, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
@@ -290,13 +294,33 @@ strategies whose code reaches it, or both.
   - constraints: 2 <= cookies.length <= 8; 1 <= cookies[i] <= 10^5; 2 <= k <= cookies.length
   - `DistributeCookiesByBacktrackSearch` [no role] — judged 90, differential 0, execution only 0, not applicable 0, skipped 7, failed 0
 
+- **[Find the Count of Good Integers](../Problems/find-the-count-of-good-integers.md)** (`find-the-count-of-good-integers`)
+  - constraints: 1 <= n <= 10; 1 <= k <= 9
+  - `CountByBacktrackEnumeration` [no role] — judged 56, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 - **[Generate Parentheses](../Problems/generate-parentheses.md)** (`generate-parentheses`)
   - constraints: 1 <= n <= 8
   - `GenerateByBacktracking` [no role] — judged 8, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+- **[Iterator for Combination](../Problems/iterator-for-combination.md)** (`iterator-for-combination`)
+  - constraints: 1 <= combinationLength <= characters.length <= 15; All the characters of characters are unique.; At most 10^4 calls will be made to next and hasNext.; It is guaranteed that all calls of the function next are valid.
+  - `CreateByBacktrackEngine` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 - **[Letter Combinations of a Phone Number](../Problems/letter-combinations-of-a-phone-number.md)** (`letter-combinations-of-a-phone-number`)
   - constraints: 1 <= digits.length <= 4; digits[i] is a digit in the range ['2', '9'].
   - `LetterCombinationsByBacktracking` [no role] — judged 75, differential 0, execution only 0, not applicable 0, skipped 4, failed 0
+
+- **[Maximum Product of the Length of Two Palindromic Subsequences](../Problems/maximum-product-of-the-length-of-two-palindromic-subsequences.md)** (`maximum-product-of-the-length-of-two-palindromic-subsequences`)
+  - constraints: 2 <= s.length <= 12; s consists of lowercase English letters only.
+  - `MaxProductByBacktrack` [no role] — judged 61, differential 0, execution only 0, not applicable 0, skipped 20, failed 0
+
+- **[Maximum Score Words Formed by Letters](../Problems/maximum-score-words-formed-by-letters.md)** (`maximum-score-words-formed-by-letters`)
+  - constraints: 1 <= words.length <= 14; 1 <= words[i].length <= 15; 1 <= letters.length <= 100; letters[i].length == 1; score.length == 26; 0 <= score[i] <= 10; words[i], letters[i] contains only lower case English letters.
+  - `MaxScoreWordsByBacktrackSearch` [no role] — judged 59, differential 0, execution only 0, not applicable 0, skipped 17, failed 0
+
+- **[Minimum Moves to Spread Stones Over Grid](../Problems/minimum-moves-to-spread-stones-over-grid.md)** (`minimum-moves-to-spread-stones-over-grid`)
+  - constraints: grid.length == grid[i].length == 3; 0 <= grid[i][j] <= 9; Sum of grid is equal to 9.
+  - `MinimumMovesByBacktrackPermutation` [no role] — judged 26, differential 0, execution only 0, not applicable 0, skipped 13, failed 0
 
 - **[N-Queens](../Problems/n-queens.md)** (`n-queens`)
   - constraints: 1 <= n <= 9
@@ -305,6 +329,10 @@ strategies whose code reaches it, or both.
 - **[N-Queens II](../Problems/n-queens-ii.md)** (`n-queens-ii`)
   - constraints: 1 <= n <= 9
   - `TotalNQueensByBacktrackSearch` [no role] — judged 9, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Number of Valid Move Combinations On Chessboard](../Problems/number-of-valid-move-combinations-on-chessboard.md)** (`number-of-valid-move-combinations-on-chessboard`)
+  - constraints: n == pieces.length; n == positions.length; 1 <= n <= 4; pieces only contains the strings "rook", "queen", and "bishop".; There will be at most one queen on the chessboard.; 1 <= ri, ci <= 8; Each positions[i] is distinct.
+  - `CountCombinationsByPrunedBacktracking` [no role] — judged 99, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
 
 - **[Palindrome Partitioning](../Problems/palindrome-partitioning.md)** (`palindrome-partitioning`)
   - constraints: 1 <= s.length <= 16; s contains only lowercase English letters.
@@ -322,6 +350,14 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= nums.length <= 8; -10 <= nums[i] <= 10
   - `PermuteUniqueByBacktracking` [no role] — judged 67, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
 
+- **[Probability of a Two Boxes Having The Same Number of Distinct Balls](../Problems/probability-of-a-two-boxes-having-the-same-number-of-distinct-balls.md)** (`probability-of-a-two-boxes-having-the-same-number-of-distinct-balls`)
+  - constraints: 1 <= balls.length <= 8; 1 <= balls[i] <= 6; sum(balls) is even.
+  - `GetProbabilityByBacktracking` [no role] — judged 54, differential 0, execution only 0, not applicable 0, skipped 26, failed 0
+
+- **[Smallest Palindromic Rearrangement II](../Problems/smallest-palindromic-rearrangement-ii.md)** (`smallest-palindromic-rearrangement-ii`)
+  - constraints: 1 <= s.length <= 10^4; s consists of lowercase English letters.; s is guaranteed to be palindromic.; 1 <= k <= 10^6
+  - `RearrangeByBacktrackingRank` [no role] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 - **[Subsets](../Problems/subsets.md)** (`subsets`)
   - constraints: 1 <= nums.length <= 10; -10 <= nums[i] <= 10; All the numbers of nums are unique.
   - `FindAllSubsetsByBacktrack` [no role] — judged 60, differential 0, execution only 0, not applicable 0, skipped 26, failed 0
@@ -330,9 +366,17 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= nums.length <= 10; -10 <= nums[i] <= 10
   - `FindAllSubsetsByBacktrackSkipDuplicates` [no role] — judged 93, differential 0, execution only 0, not applicable 0, skipped 5, failed 0
 
+- **[Sum of All Subset XOR Totals](../Problems/sum-of-all-subset-xor-totals.md)** (`sum-of-all-subset-xor-totals`)
+  - constraints: 1 <= nums.length <= 12; 1 <= nums[i] <= 20
+  - `SubsetXorSumByBacktracking` [no role] — judged 33, differential 0, execution only 0, not applicable 0, skipped 51, failed 0
+
 - **[The Number of Beautiful Subsets](../Problems/the-number-of-beautiful-subsets.md)** (`the-number-of-beautiful-subsets`)
   - constraints: 1 <= nums.length <= 18; 1 <= nums[i], k <= 1000
   - `CountBeautifulSubsetsByPrunedBacktracking` [no role] — judged 53, differential 0, execution only 0, not applicable 0, skipped 7, failed 0
+
+- **[Unique 3-Digit Even Numbers](../Problems/unique-3-digit-even-numbers.md)** (`unique-3-digit-even-numbers`)
+  - constraints: 3 <= digits.length <= 10; 0 <= digits[i] <= 9
+  - `CountByBacktracking` [no role] — judged 85, differential 0, execution only 0, not applicable 0, skipped 24, failed 0
 
 - **[Unique Paths III](../Problems/unique-paths-iii.md)** (`unique-paths-iii`)
   - constraints: m == grid.length; n == grid[i].length; 1 <= m, n <= 20; 1 <= m * n <= 20; -1 <= grid[i][j] <= 2; There is exactly one starting cell and one ending cell.
@@ -351,6 +395,10 @@ strategies whose code reaches it, or both.
 - **[Partition to K Equal Sum Subsets](../Problems/partition-to-k-equal-sum-subsets.md)** (`partition-to-k-equal-sum-subsets`)
   - constraints: 1 <= k <= nums.length <= 16; 1 <= nums[i] <= 10^4; The frequency of each element is in the range [1, 4].
   - `CanPartitionKSubsetsByGenericBacktrack` [no role] — judged 8, differential 0, execution only 0, not applicable 0, skipped 78, failed 0
+
+- **[Permutation Sequence](../Problems/permutation-sequence.md)** (`permutation-sequence`)
+  - constraints: 1 <= n <= 9; 1 <= k <= n!
+  - `GetPermutationByBacktrackEnumeration` [no role] — judged 56, differential 0, execution only 0, not applicable 0, skipped 2, failed 0
 
 - **[Word Search](../Problems/word-search.md)** (`word-search`)
   - constraints: m == board.length; n = board[i].length; 1 <= m, n <= 6; 1 <= word.length <= 15; board and word consists of only lowercase and uppercase English letters.

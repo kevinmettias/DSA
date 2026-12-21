@@ -442,6 +442,18 @@ using DSAExperimentation.LeetCode.Solutions.MyCalendarI;
 using DSAExperimentation.LeetCode.Solutions.MyCalendarII;
 using DSAExperimentation.LeetCode.Solutions.InsertInterval;
 using DSAExperimentation.LeetCode.Solutions.MergeIntervals;
+using DSAExperimentation.LeetCode.Solutions.MaximumScoreWordsFormedByLetters;
+using DSAExperimentation.LeetCode.Solutions.UniqueThreeDigitEvenNumbers;
+using DSAExperimentation.LeetCode.Solutions.MinimumMovesToSpreadStonesOverGrid;
+using DSAExperimentation.LeetCode.Solutions.PermutationSequence;
+using DSAExperimentation.LeetCode.Solutions.ProbabilityOfATwoBoxesHavingTheSameNumberOfDistinctBalls;
+using DSAExperimentation.LeetCode.Solutions.MaximumProductOfTheLengthOfTwoPalindromicSubsequences;
+using DSAExperimentation.LeetCode.Solutions.SmallestPalindromicRearrangementII;
+using DSAExperimentation.LeetCode.Solutions.IteratorForCombination;
+using DSAExperimentation.LeetCode.Solutions.FindTheCountOfGoodIntegers;
+using DSAExperimentation.LeetCode.Solutions.SumOfAllSubsetXORTotals;
+using DSAExperimentation.LeetCode.Solutions.CountTheNumberOfComputerUnlockingPermutations;
+using DSAExperimentation.LeetCode.Solutions.NumberOfValidMoveCombinationsOnChessboard;
 
 namespace DSAExperimentation.Learning.Model;
 
@@ -3277,6 +3289,90 @@ internal static class ProblemSpecializations
             "O(n log n) time, O(n) space",
             "Overlap merging is transitive across sorted intervals, and an ordered interval set maintains merged adjacency incrementally as each interval arrives.",
             "Sorting once then a linear merge is O(n log n) with less constant overhead; pairwise comparison is O(n^2)."),
+        BacktrackingEntry(
+            typeof(MaximumScoreWordsFormedByLettersSolution),
+            "Include or skip each word while decrementing available letters and adding word scores",
+            "Choose the highest-scoring subset of words spellable from the letter pool",
+            "O(2^words × word length + letter count) time, O(26) working state",
+            "Each word is an independent include/skip decision, and the letter pool is a small mutable resource restored on backtrack.",
+            "Plain recursion over word subsets duplicates the same tree; enumerating all 2^n subsets iteratively is possible but still O(2^n)."),
+        BacktrackingEntry(
+            typeof(UniqueThreeDigitEvenNumbersSolution),
+            "Choose three distinct digit indices with no leading zero and an even last digit, counting distinct resulting numbers",
+            "Count unique three-digit even numbers formable from digits",
+            "O(positions^3) time, O(1) extra space with a result set or proof of distinctness",
+            "A three-position choice tree over distinct indices enumerates each valid number directly, and pruning leading zero and odd last digits cuts dead branches early.",
+            "Iterating all index triples with duplicate filtering also works and is O(n^3); generating all permutations is O(n!)."),
+        BacktrackingEntry(
+            typeof(MinimumMovesToSpreadStonesOverGridSolution),
+            "Assign each surplus stone to a distinct empty cell, counting Manhattan distances, with branch-and-bound pruning",
+            "Minimize total stone moves so every grid cell holds one stone",
+            "O(extras! × extra cells) worst case with pruning, O(extra cells) state",
+            "Spread moves are independent assignments between surplus stones and empty cells, so trying each assignment and keeping the minimum explores all feasible matchings.",
+            "Bitmask DP over assignments is exponential but avoids repeated partial sums; the Hungarian assignment algorithm is a polynomial alternative."),
+        BacktrackingEntry(
+            typeof(PermutationSequenceSolution),
+            "Choose unused digits in lexicographic order, stopping once the ranked permutation is reached",
+            "Return the k-th permutation of digits one through n",
+            "O(n! × n) worst case time, O(n) working state",
+            "A lexicographic choose-recurse-unchoose walk visits permutations in rank order, so counting down to the requested rank requires no ordering structure.",
+            "Factoradic unranking computes the k-th permutation in O(n^2) directly; full permutation generation sorts everything unnecessarily."),
+        BacktrackingEntry(
+            typeof(ProbabilityOfATwoBoxesHavingTheSameNumberOfDistinctBallsSolution),
+            "Distribute each color's balls between boxes with combinatorial weight, tracking distinct color counts per box",
+            "Compute the probability that two equal boxes hold the same number of distinct colors",
+            "O(colors × balls distribution) time, O(colors) working state",
+            "The distribution space is a per-color choice tree, and the probability is the weighted count of leaves where distinct-color counts match.",
+            "Memoizing on (color index, remaining balls, distinct counts) reduces repeated states; direct multinomial enumeration is even larger."),
+        BacktrackingEntry(
+            typeof(MaximumProductOfTheLengthOfTwoPalindromicSubsequencesSolution),
+            "Assign each character to group one, group two, or neither while both partial subsequences remain palindromic candidates",
+            "Maximize the product of lengths of two disjoint palindromic subsequences",
+            "O(3^n × n) worst case time, O(n) working state",
+            "Each character is a three-way choice among the two subsequences or skipping, and palindrome checking prunes partial assignments early.",
+            "Bitmask enumeration of all pairs is 3^n too; dynamic programming over pair endpoints is polynomial but requires different state."),
+        BacktrackingEntry(
+            typeof(SmallestPalindromicRearrangementIISolution),
+            "Build the palindrome's left half letter by letter in lexicographic order, ranking each branch by multinomial counts",
+            "Return the k-th lexicographically smallest palindromic rearrangement",
+            "O(26 × halfLength × alphabet) time with combinatorial pruning, O(26) state",
+            "Every palindrome is determined by its left half, and branch counts let backtracking skip whole lexicographic blocks instead of enumerating them.",
+            "Generating all rearrangements and sorting is O(count × length); factorial counting without pruning still traverses the full tree."),
+        BacktrackingEntry(
+            typeof(IteratorForCombinationSolution),
+            "Backtrack engine chooses increasing character indices to materialize combinations in lexicographic order",
+            "Create an iterator over all length-k combinations of a string",
+            "O(C(n, k) × k) time, O(C(n, k) × k) space",
+            "Combinations in lexicographic order are a depth-limited choose-index tree, which the backtracking engine emits directly in order.",
+            "Bitmask enumeration then sorting is O(2^n) and needs ordering; an incremental next-combination generator uses O(k) extra space."),
+        BacktrackingEntry(
+            typeof(FindTheCountOfGoodIntegersSolution),
+            "Enumerate palindromic digit halves under no-leading-zero rule and collect distinct digit multisets that satisfy divisibility",
+            "Count numbers whose digit reordering can form a multiple of k",
+            "O(10^(half digits) × digits) time, O(distinct digit multisets) space",
+            "Goodness depends on the digit multiset rather than order, so choosing half digits and testing the resulting multiset covers every candidate once.",
+            "Iterating all n-digit numbers is far larger; digit DP counts distinct multisets with divisibility state but needs careful deduplication."),
+        BacktrackingEntry(
+            typeof(SumOfAllSubsetXORTotalsSolution),
+            "Include or exclude each number while carrying the running XOR, adding it at every subset leaf",
+            "Sum the XOR total of every subset of the array",
+            "O(2^n) time, O(n) recursion state",
+            "Every subset is a binary include/exclude path, and carrying the XOR incrementally makes each leaf O(1).",
+            "Bitmask enumeration recomputes subset XORs in O(2^n × n); the closed-form per-bit contribution is O(n) but relies on algebraic insight."),
+        BacktrackingEntry(
+            typeof(CountTheNumberOfComputerUnlockingPermutationsSolution),
+            "Enumerate legal unlock orders by choosing any currently unlockable computer and counting complete orders",
+            "Count permutations in which each computer unlocks after a strictly simpler unlocked predecessor",
+            "O(n! × n) worst case time, O(n) working state",
+            "The unlocking rule is a precondition checked per choice, so a choose-explore-unchoose tree counts exactly the legal permutations.",
+            "A closed-form factorial product counts valid orders in O(n log n); brute-force permutation generation enumerates all n! orders."),
+        BacktrackingEntry(
+            typeof(NumberOfValidMoveCombinationsOnChessboardSolution),
+            "Assign each piece a destination along its directional ray, simulating simultaneous moves second by second to prune collisions",
+            "Count valid simultaneous move combinations on a chessboard",
+            "O(move choices^pieces × time) worst case with pruning, O(pieces) working state",
+            "Each piece's move is an independent destination choice, and collision checks prune combinations as soon as trajectories meet.",
+            "Cartesian product of all destinations then filtering is exhaustive; independent trajectory DP would need pair collision constraints."),
     ];
 
     internal static ProblemSpecialization? Of(Type solutionType) =>
