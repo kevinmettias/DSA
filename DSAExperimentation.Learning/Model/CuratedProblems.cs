@@ -13,7 +13,19 @@ using DSAExperimentation.LeetCode.Solutions.DistinctSubsequences;
 using DSAExperimentation.LeetCode.Solutions.EditDistance;
 using DSAExperimentation.LeetCode.Solutions.ExtraCharactersInAString;
 using DSAExperimentation.LeetCode.Solutions.FibonacciNumber;
+using DSAExperimentation.LeetCode.Solutions.HouseRobber;
 using DSAExperimentation.LeetCode.Solutions.HouseRobberII;
+using DSAExperimentation.LeetCode.Solutions.InterleavingString;
+using DSAExperimentation.LeetCode.Solutions.LastStoneWeightII;
+using DSAExperimentation.LeetCode.Solutions.LongestCommonSubsequence;
+using DSAExperimentation.LeetCode.Solutions.MinCostClimbingStairs;
+using DSAExperimentation.LeetCode.Solutions.NthTribonacciNumber;
+using DSAExperimentation.LeetCode.Solutions.PartitionEqualSubsetSum;
+using DSAExperimentation.LeetCode.Solutions.PredictTheWinner;
+using DSAExperimentation.LeetCode.Solutions.StoneGameII;
+using DSAExperimentation.LeetCode.Solutions.UniqueBinarySearchTrees;
+using DSAExperimentation.LeetCode.Solutions.UniquePaths;
+using DSAExperimentation.LeetCode.Solutions.WildcardMatching;
 using DSAExperimentation.LeetCode.Solutions.IPO;
 using DSAExperimentation.LeetCode.Solutions.KClosestPointsToOrigin;
 using DSAExperimentation.LeetCode.Solutions.KthLargestElement;
@@ -71,5 +83,17 @@ internal static class CuratedProblems
         typeof(LastStoneWeightSolution),
         typeof(SortCharactersByFrequencySolution),
         typeof(IPOSolution),
+        typeof(HouseRobberSolution),
+        typeof(MinCostClimbingStairsSolution),
+        typeof(UniquePathsSolution),
+        typeof(UniqueBinarySearchTreesSolution),
+        typeof(LongestCommonSubsequenceSolution),
+        typeof(NthTribonacciNumberSolution),
+        typeof(PartitionEqualSubsetSumSolution),
+        typeof(PredictTheWinnerSolution),
+        typeof(InterleavingStringSolution),
+        typeof(WildcardMatchingSolution),
+        typeof(StoneGameIISolution),
+        typeof(LastStoneWeightIISolution),
     ];
 }

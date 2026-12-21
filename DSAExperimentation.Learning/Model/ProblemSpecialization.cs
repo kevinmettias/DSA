@@ -15,7 +15,19 @@ using DSAExperimentation.LeetCode.Solutions.DistinctSubsequences;
 using DSAExperimentation.LeetCode.Solutions.EditDistance;
 using DSAExperimentation.LeetCode.Solutions.ExtraCharactersInAString;
 using DSAExperimentation.LeetCode.Solutions.FibonacciNumber;
+using DSAExperimentation.LeetCode.Solutions.HouseRobber;
 using DSAExperimentation.LeetCode.Solutions.HouseRobberII;
+using DSAExperimentation.LeetCode.Solutions.InterleavingString;
+using DSAExperimentation.LeetCode.Solutions.LastStoneWeightII;
+using DSAExperimentation.LeetCode.Solutions.LongestCommonSubsequence;
+using DSAExperimentation.LeetCode.Solutions.MinCostClimbingStairs;
+using DSAExperimentation.LeetCode.Solutions.NthTribonacciNumber;
+using DSAExperimentation.LeetCode.Solutions.PartitionEqualSubsetSum;
+using DSAExperimentation.LeetCode.Solutions.PredictTheWinner;
+using DSAExperimentation.LeetCode.Solutions.StoneGameII;
+using DSAExperimentation.LeetCode.Solutions.UniqueBinarySearchTrees;
+using DSAExperimentation.LeetCode.Solutions.UniquePaths;
+using DSAExperimentation.LeetCode.Solutions.WildcardMatching;
 using DSAExperimentation.LeetCode.Solutions.HouseRobberIII;
 using DSAExperimentation.LeetCode.Solutions.HouseRobberV;
 using DSAExperimentation.LeetCode.Solutions.CountingWordsWithAGivenPrefix;
@@ -191,6 +203,54 @@ internal static class ProblemSpecializations
             typeof(WordBreakSolution),
             "segmentable(start) = any dictionary word prefix with segmentable(remainder)",
             "Decide whether a string splits into dictionary words"),
+        MemoizedEntry(
+            typeof(HouseRobberSolution),
+            "rob(house) = max(rob(house + 1), value(house) + rob(house + 2))",
+            "Skip or rob each house, jumping two on a take"),
+        MemoizedEntry(
+            typeof(MinCostClimbingStairsSolution),
+            "cost(step) = cost(step) + min(cost(step + 1), cost(step + 2))",
+            "Minimize paid cost from a virtual start before step zero"),
+        MemoizedEntry(
+            typeof(UniquePathsSolution),
+            "paths(cell) = paths(cell below) + paths(cell right)",
+            "Count monotone grid paths rather than optimize a value"),
+        MemoizedEntry(
+            typeof(UniqueBinarySearchTreesSolution),
+            "trees(nodes) = sum over left sizes of trees(left) × trees(right)",
+            "Count all binary-search-tree shapes instead of building one result"),
+        MemoizedEntry(
+            typeof(LongestCommonSubsequenceSolution),
+            "lcs(i, j) = match ? 1 + lcs(i + 1, j + 1) : max(lcs(i + 1, j), lcs(i, j + 1))",
+            "Compare two strings by suffix pairs and keep the longer skip"),
+        MemoizedEntry(
+            typeof(NthTribonacciNumberSolution),
+            "tribonacci(n) = tribonacci(n - 1) + tribonacci(n - 2) + tribonacci(n - 3)",
+            "Sum three prior terms with seeds zero, one, one"),
+        MemoizedEntry(
+            typeof(PartitionEqualSubsetSumSolution),
+            "reachable(index, remaining) = take next or skip next until remaining is zero",
+            "Decide whether a 0/1 subset reaches half the total"),
+        MemoizedEntry(
+            typeof(PredictTheWinnerSolution),
+            "scoreDiff(left, right) = max(nums[left] - scoreDiff(left + 1, right), nums[right] - scoreDiff(left, right - 1))",
+            "Value a zero-sum pick-from-ends game and test for a non-negative difference"),
+        MemoizedEntry(
+            typeof(InterleavingStringSolution),
+            "interleaves(i, j) = matching first[i] and advancing i OR matching second[j] and advancing j",
+            "Decide whether two strings interleave into a third"),
+        MemoizedEntry(
+            typeof(WildcardMatchingSolution),
+            "match(i, j) = literal or '?' consumes one, '*' skips or consumes one text character",
+            "Match text against a wildcard pattern that may branch on '*'"),
+        MemoizedEntry(
+            typeof(StoneGameIISolution),
+            "best(index, window) = max over X in [1, 2 × window] of suffixSum[index] - best(index + X, max(window, X))",
+            "Widen the window with the take and value optimal play from suffixes"),
+        MemoizedEntry(
+            typeof(LastStoneWeightIISolution),
+            "closest(index, capacity) = max(skip, stone + take if stone <= capacity)",
+            "Maximize a subset sum no larger than half the total"),
         TrieEntry(
             typeof(CountingWordsWithAGivenPrefixSolution),
             "count words whose trie path has the requested prefix",

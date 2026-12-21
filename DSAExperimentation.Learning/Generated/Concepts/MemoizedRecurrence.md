@@ -631,6 +631,10 @@ strategies whose code reaches it, or both.
   - constraints: 0 <= n <= 30
   - `FibByMemoizedTopDown` [no role] — judged 17, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+- **[House Robber](../Problems/house-robber.md)** (`house-robber`)
+  - constraints: 1 <= nums.length <= 100; 0 <= nums[i] <= 400
+  - `RobByMemoizedRecursion` [no role] — judged 107, differential 0, execution only 0, not applicable 0, skipped 6, failed 0
+
 - **[House Robber II](../Problems/house-robber-ii.md)** (`house-robber-ii`)
   - constraints: 1 <= nums.length <= 100; 0 <= nums[i] <= 1000
   - `RobByMemoizedRecursion` [no role] — judged 121, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
@@ -639,9 +643,53 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= n == nums.length == colors.length <= 10^5; 1 <= nums[i], colors[i] <= 10^5
   - `MaxAmountByMemoization` [no role] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+- **[Interleaving String](../Problems/interleaving-string.md)** (`interleaving-string`)
+  - constraints: 0 <= s1.length, s2.length <= 100; 0 <= s3.length <= 200; s1, s2, and s3 consist of lowercase English letters.
+  - `IsInterleaveByMemoizedRecursion` [no role] — judged 132, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Last Stone Weight II](../Problems/last-stone-weight-ii.md)** (`last-stone-weight-ii`)
+  - constraints: 1 <= stones.length <= 30; 1 <= stones[i] <= 100
+  - `MinWeightByMemoizer` [no role] — judged 81, differential 0, execution only 0, not applicable 0, skipped 12, failed 0
+
+- **[Longest Common Subsequence](../Problems/longest-common-subsequence.md)** (`longest-common-subsequence`)
+  - constraints: 1 <= text1.length, text2.length <= 1000; text1 and text2 consist of only lowercase English characters.
+  - `LengthByMemoizedSuffixPairDp` [no role] — judged 141, differential 0, execution only 0, not applicable 0, skipped 5, failed 0
+
+- **[Min Cost Climbing Stairs](../Problems/min-cost-climbing-stairs.md)** (`min-cost-climbing-stairs`)
+  - constraints: 2 <= cost.length <= 1000; 0 <= cost[i] <= 999
+  - `MinCostByMemoizedRecurrence` [no role] — judged 95, differential 0, execution only 0, not applicable 0, skipped 5, failed 0
+
+- **[N-th Tribonacci Number](../Problems/n-th-tribonacci-number.md)** (`n-th-tribonacci-number`)
+  - constraints: 0 <= n <= 37; The answer is guaranteed to fit within a 32-bit integer, ie. answer <= 2^31 - 1.
+  - `TribonacciByMemoizedTopDown` [no role] — judged 18, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Partition Equal Subset Sum](../Problems/partition-equal-subset-sum.md)** (`partition-equal-subset-sum`)
+  - constraints: 1 <= nums.length <= 200; 1 <= nums[i] <= 100
+  - `CanPartitionByMemoization` [no role] — judged 58, differential 0, execution only 0, not applicable 0, skipped 17, failed 0
+
+- **[Predict the Winner](../Problems/predict-the-winner.md)** (`predict-the-winner`)
+  - constraints: 1 <= nums.length <= 20; 0 <= nums[i] <= 10^7
+  - `CanWinByMemoizedRecursion` [no role] — judged 101, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Stone Game II](../Problems/stone-game-ii.md)** (`stone-game-ii`)
+  - constraints: 1 <= piles.length <= 100; 1 <= piles[i] <= 10^4
+  - `MaxStonesByMemoizedRecursion` [no role] — judged 91, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
+
 - **[Target Sum](../Problems/target-sum.md)** (`target-sum`)
   - constraints: 1 <= nums.length <= 20; 0 <= nums[i] <= 1000; 0 <= sum(nums[i]) <= 1000; -1000 <= target <= 1000
   - `WaysByMemoizedRecursion` [no role] — judged 71, differential 0, execution only 0, not applicable 0, skipped 6, failed 0
+
+- **[Unique Binary Search Trees](../Problems/unique-binary-search-trees.md)** (`unique-binary-search-trees`)
+  - constraints: 1 <= n <= 19
+  - `CountTreesByMemoizedCatalan` [no role] — judged 14, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Unique Paths](../Problems/unique-paths.md)** (`unique-paths`)
+  - constraints: 1 <= m, n <= 100
+  - `CountPathsByMemoizedRecurrence` [no role] — judged 24, differential 0, execution only 0, not applicable 0, skipped 31, failed 0
+
+- **[Wildcard Matching](../Problems/wildcard-matching.md)** (`wildcard-matching`)
+  - constraints: 0 <= s.length, p.length <= 2000; s contains only lowercase English letters.; p contains only lowercase English letters, '?' or '*'.
+  - `IsMatchByMemoizedDp` [no role] — judged 209, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Word Break](../Problems/word-break.md)** (`word-break`)
   - constraints: 1 <= s.length <= 300; 1 <= wordDict.length <= 1000; 1 <= wordDict[i].length <= 20; s and wordDict[i] consist of only lowercase English letters.; All the strings of wordDict are unique.

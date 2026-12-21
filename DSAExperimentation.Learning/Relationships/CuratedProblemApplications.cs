@@ -13,7 +13,19 @@ using DSAExperimentation.LeetCode.Solutions.DistinctSubsequences;
 using DSAExperimentation.LeetCode.Solutions.EditDistance;
 using DSAExperimentation.LeetCode.Solutions.ExtraCharactersInAString;
 using DSAExperimentation.LeetCode.Solutions.FibonacciNumber;
+using DSAExperimentation.LeetCode.Solutions.HouseRobber;
 using DSAExperimentation.LeetCode.Solutions.HouseRobberII;
+using DSAExperimentation.LeetCode.Solutions.InterleavingString;
+using DSAExperimentation.LeetCode.Solutions.LastStoneWeightII;
+using DSAExperimentation.LeetCode.Solutions.LongestCommonSubsequence;
+using DSAExperimentation.LeetCode.Solutions.MinCostClimbingStairs;
+using DSAExperimentation.LeetCode.Solutions.NthTribonacciNumber;
+using DSAExperimentation.LeetCode.Solutions.PartitionEqualSubsetSum;
+using DSAExperimentation.LeetCode.Solutions.PredictTheWinner;
+using DSAExperimentation.LeetCode.Solutions.StoneGameII;
+using DSAExperimentation.LeetCode.Solutions.UniqueBinarySearchTrees;
+using DSAExperimentation.LeetCode.Solutions.UniquePaths;
+using DSAExperimentation.LeetCode.Solutions.WildcardMatching;
 using DSAExperimentation.LeetCode.Solutions.IPO;
 using DSAExperimentation.LeetCode.Solutions.KClosestPointsToOrigin;
 using DSAExperimentation.LeetCode.Solutions.KthLargestElement;
@@ -86,6 +98,42 @@ internal static class CuratedProblemApplications
 
     private const string FibonacciNumberSource =
         "DSAExperimentation.LeetCode.Solutions/FibonacciNumber/FibonacciNumberSolution.cs";
+
+    private const string HouseRobberSource =
+        "DSAExperimentation.LeetCode.Solutions/HouseRobber/HouseRobberSolution.cs";
+
+    private const string MinCostClimbingStairsSource =
+        "DSAExperimentation.LeetCode.Solutions/MinCostClimbingStairs/MinCostClimbingStairsSolution.cs";
+
+    private const string UniquePathsSource =
+        "DSAExperimentation.LeetCode.Solutions/UniquePaths/UniquePathsSolution.cs";
+
+    private const string UniqueBinarySearchTreesSource =
+        "DSAExperimentation.LeetCode.Solutions/UniqueBinarySearchTrees/UniqueBinarySearchTreesSolution.cs";
+
+    private const string LongestCommonSubsequenceSource =
+        "DSAExperimentation.LeetCode.Solutions/LongestCommonSubsequence/LongestCommonSubsequenceSolution.cs";
+
+    private const string NthTribonacciNumberSource =
+        "DSAExperimentation.LeetCode.Solutions/NthTribonacciNumber/NthTribonacciNumberSolution.cs";
+
+    private const string PartitionEqualSubsetSumSource =
+        "DSAExperimentation.LeetCode.Solutions/PartitionEqualSubsetSum/PartitionEqualSubsetSumSolution.cs";
+
+    private const string PredictTheWinnerSource =
+        "DSAExperimentation.LeetCode.Solutions/PredictTheWinner/PredictTheWinnerSolution.cs";
+
+    private const string InterleavingStringSource =
+        "DSAExperimentation.LeetCode.Solutions/InterleavingString/InterleavingStringSolution.cs";
+
+    private const string WildcardMatchingSource =
+        "DSAExperimentation.LeetCode.Solutions/WildcardMatching/WildcardMatchingSolution.cs";
+
+    private const string StoneGameIISource =
+        "DSAExperimentation.LeetCode.Solutions/StoneGameII/StoneGameIISolution.cs";
+
+    private const string LastStoneWeightIISource =
+        "DSAExperimentation.LeetCode.Solutions/LastStoneWeightII/LastStoneWeightIISolution.cs";
 
     private const string HouseRobberIISource =
         "DSAExperimentation.LeetCode.Solutions/HouseRobberII/HouseRobberIISolution.cs";
@@ -248,6 +296,55 @@ internal static class CuratedProblemApplications
             (typeof(TargetSumSolution), nameof(TargetSumSolution.WaysByMemoizedRecursion)),
             MemoizedRecurrence.DictionaryStates,
             TargetSumSource),
+        Memoized(
+            (typeof(HouseRobberSolution), nameof(HouseRobberSolution.RobByMemoizedRecursion)),
+            MemoizedRecurrence.DictionaryStates,
+            HouseRobberSource),
+        Memoized(
+            (typeof(MinCostClimbingStairsSolution), nameof(MinCostClimbingStairsSolution.MinCostByMemoizedRecurrence)),
+            MemoizedRecurrence.DictionaryStates,
+            MinCostClimbingStairsSource),
+        Memoized(
+            (typeof(UniquePathsSolution), nameof(UniquePathsSolution.CountPathsByMemoizedRecurrence)),
+            MemoizedRecurrence.DictionaryStates,
+            UniquePathsSource),
+        Memoized(
+            (typeof(UniqueBinarySearchTreesSolution), nameof(UniqueBinarySearchTreesSolution.CountTreesByMemoizedCatalan)),
+            MemoizedRecurrence.DictionaryStates,
+            UniqueBinarySearchTreesSource),
+        Memoized(
+            (typeof(LongestCommonSubsequenceSolution),
+                nameof(LongestCommonSubsequenceSolution.LengthByMemoizedSuffixPairDp)),
+            MemoizedRecurrence.DictionaryStates,
+            LongestCommonSubsequenceSource),
+        Memoized(
+            (typeof(NthTribonacciNumberSolution), nameof(NthTribonacciNumberSolution.TribonacciByMemoizedTopDown)),
+            MemoizedRecurrence.DictionaryStates,
+            NthTribonacciNumberSource),
+        Memoized(
+            (typeof(PartitionEqualSubsetSumSolution), nameof(PartitionEqualSubsetSumSolution.CanPartitionByMemoization)),
+            MemoizedRecurrence.DictionaryStates,
+            PartitionEqualSubsetSumSource),
+        Memoized(
+            (typeof(PredictTheWinnerSolution), nameof(PredictTheWinnerSolution.CanWinByMemoizedRecursion)),
+            MemoizedRecurrence.DictionaryStates,
+            PredictTheWinnerSource),
+        Memoized(
+            (typeof(InterleavingStringSolution), nameof(InterleavingStringSolution.IsInterleaveByMemoizedRecursion)),
+            MemoizedRecurrence.DictionaryStates,
+            InterleavingStringSource),
+        Memoized(
+            (typeof(WildcardMatchingSolution), nameof(WildcardMatchingSolution.IsMatchByMemoizedDp)),
+            MemoizedRecurrence.DictionaryStates,
+            WildcardMatchingSource),
+        Memoized(
+            (typeof(StoneGameIISolution), nameof(StoneGameIISolution.MaxStonesByMemoizedRecursion)),
+            MemoizedRecurrence.DictionaryStates,
+            StoneGameIISource),
+        Memoized(
+            (typeof(LastStoneWeightIISolution), nameof(LastStoneWeightIISolution.MinWeightByMemoizer)),
+            MemoizedRecurrence.DictionaryStates,
+            LastStoneWeightIISource),
 
         Relationship.ReducesTo(
             (typeof(ReplaceWordsSolution), nameof(ReplaceWordsSolution.ReplaceByTrieWalk)),
