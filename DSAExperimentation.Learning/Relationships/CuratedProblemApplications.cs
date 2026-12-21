@@ -195,6 +195,8 @@ using DSAExperimentation.LeetCode.Solutions.RemoveMaxNumberOfEdgesToKeepGraphFul
 using DSAExperimentation.LeetCode.Solutions.SatisfiabilityOfEqualityEquations;
 using DSAExperimentation.LeetCode.Solutions.SimilarStringGroups;
 using DSAExperimentation.LeetCode.Solutions.SmallestStringWithSwaps;
+using DSAExperimentation.LeetCode.Solutions.StoneGameIV;
+using DSAExperimentation.LeetCode.Solutions.SudokuSolver;
 using DSAExperimentation.LeetCode.Solutions.IPO;
 using DSAExperimentation.LeetCode.Solutions.KClosestPointsToOrigin;
 using DSAExperimentation.LeetCode.Solutions.KthLargestElement;
@@ -810,6 +812,12 @@ internal static class CuratedProblemApplications
 
     private const string RegionsBySlashesSource =
         "DSAExperimentation.LeetCode.Solutions/RegionsCutBySlashes/RegionsCutBySlashesSolution.cs";
+
+    private const string SudokuSolverSource =
+        "DSAExperimentation.LeetCode.Solutions/SudokuSolver/SudokuSolverSolution.cs";
+
+    private const string StoneGameIVSource =
+        "DSAExperimentation.LeetCode.Solutions/StoneGameIV/StoneGameIVSolution.cs";
 
     private const string HouseRobberIISource =
         "DSAExperimentation.LeetCode.Solutions/HouseRobberII/HouseRobberIISolution.cs";
@@ -1851,6 +1859,72 @@ internal static class CuratedProblemApplications
             (typeof(RegionsCutBySlashesSolution), nameof(RegionsCutBySlashesSolution.CountRegionsByDisjointSetTriangles)),
             PartitionMaintenance.DenseIdentities,
             RegionsBySlashesSource),
+
+        Relationship.ReducesTo(
+            (typeof(SudokuSolverSolution), nameof(SudokuSolverSolution.TrySolveByExactCover)),
+            typeof(ExactCoverSearch),
+            ExactCoverSearch.FirstCover,
+            SudokuSolverSource),
+        Relationship.ReducesTo(
+            (typeof(NQueensSolution), nameof(NQueensSolution.SolveByExactCover)),
+            typeof(ExactCoverSearch),
+            ExactCoverSearch.EveryCover,
+            NQueensSource),
+        Relationship.ReducesTo(
+            (typeof(NQueensIISolution), nameof(NQueensIISolution.TotalNQueensByExactCover)),
+            typeof(ExactCoverSearch),
+            ExactCoverSearch.EveryCover,
+            NQueensIISource),
+        Relationship.ReducesTo(
+            (typeof(StoneGameSolution), nameof(StoneGameSolution.CanAliceWinByNegamax)),
+            typeof(AdversarialSearch),
+            AdversarialSearch.ExhaustiveValue,
+            StoneGameSource),
+        Relationship.ReducesTo(
+            (typeof(StoneGameIISolution), nameof(StoneGameIISolution.MaxStonesByNegamax)),
+            typeof(AdversarialSearch),
+            AdversarialSearch.ExhaustiveValue,
+            StoneGameIISource),
+        Relationship.ReducesTo(
+            (typeof(StoneGameIIISolution), nameof(StoneGameIIISolution.WinnerByNegamax)),
+            typeof(AdversarialSearch),
+            AdversarialSearch.ExhaustiveValue,
+            StoneGameIIISource),
+        Relationship.ReducesTo(
+            (typeof(PredictTheWinnerSolution), nameof(PredictTheWinnerSolution.CanWinByNegamax)),
+            typeof(AdversarialSearch),
+            AdversarialSearch.ExhaustiveValue,
+            PredictTheWinnerSource),
+        Relationship.ReducesTo(
+            (typeof(StoneGameVIISolution), nameof(StoneGameVIISolution.MaxScoreDifferenceByNegamax)),
+            typeof(AdversarialSearch),
+            AdversarialSearch.ExhaustiveValue,
+            StoneGameVIISource),
+        Relationship.ReducesTo(
+            (typeof(StoneGameVIIISolution), nameof(StoneGameVIIISolution.MaxScoreDifferenceByNegamax)),
+            typeof(AdversarialSearch),
+            AdversarialSearch.ExhaustiveValue,
+            StoneGameVIIISource),
+        Relationship.ReducesTo(
+            (typeof(CatAndMouseIISolution), nameof(CatAndMouseIISolution.CanMouseWinByRetrogradeAnalysis)),
+            typeof(RetrogradeAnalysis),
+            RetrogradeAnalysis.SolvedGameOutcome,
+            CatAndMouseIISource),
+        Relationship.ReducesTo(
+            (typeof(DivisorGameSolution), nameof(DivisorGameSolution.CanAliceWinBySpragueGrundy)),
+            typeof(ImpartialGameValue),
+            ImpartialGameValue.GrundyZeroTest,
+            DivisorGameSource),
+        Relationship.ReducesTo(
+            (typeof(NimGameSolution), nameof(NimGameSolution.CanWinBySpragueGrundy)),
+            typeof(ImpartialGameValue),
+            ImpartialGameValue.GrundyZeroTest,
+            NimGameSource),
+        Relationship.ReducesTo(
+            (typeof(StoneGameIVSolution), nameof(StoneGameIVSolution.CanAliceWinBySpragueGrundy)),
+            typeof(ImpartialGameValue),
+            ImpartialGameValue.GrundyZeroTest,
+            StoneGameIVSource),
 
         Relationship.ReducesTo(
             (typeof(ReplaceWordsSolution), nameof(ReplaceWordsSolution.ReplaceByTrieWalk)),

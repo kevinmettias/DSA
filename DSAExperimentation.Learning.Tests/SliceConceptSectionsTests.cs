@@ -13,6 +13,7 @@ public sealed partial class SliceConceptSectionsTests
     public void SliceConcepts_AreTheReductionTargetsAndWhatTheyRefine() =>
         Assert.Equal(
             [
+                "Adversarial search",
                 "Answer search over an integer range",
                 "Backtracking search",
                 "Binary-tree fold",
@@ -21,6 +22,7 @@ public sealed partial class SliceConceptSectionsTests
                 "Exact cover search",
                 "Frontier exploration",
                 "Graph fold",
+                "Impartial game value",
                 "Lower bound over a sorted array",
                 "Memoized recurrence",
                 "Monotone boundary search",
@@ -32,6 +34,7 @@ public sealed partial class SliceConceptSectionsTests
                 "Priority queue",
                 "Range aggregation",
                 "Connected components",
+                "Retrograde analysis",
                 "Shortest-path relaxation",
                 "Sliding-window maintenance",
                 "Suffix text index",

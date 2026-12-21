@@ -425,7 +425,31 @@ strategies whose code reaches it, or both.
 
 ## Problems
 
-- none
+### Exhaustive value
+
+- **[Predict the Winner](../Problems/predict-the-winner.md)** (`predict-the-winner`)
+  - constraints: 1 <= nums.length <= 20; 0 <= nums[i] <= 10^7
+  - `CanWinByNegamax` [no role] — judged 101, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Stone Game](../Problems/stone-game.md)** (`stone-game`)
+  - constraints: 2 <= piles.length <= 500; piles.length is even.; 1 <= piles[i] <= 500; sum(piles[i]) is odd.
+  - `CanAliceWinByNegamax` [no role] — judged 106, differential 0, execution only 0, not applicable 0, skipped 12, failed 0
+
+- **[Stone Game II](../Problems/stone-game-ii.md)** (`stone-game-ii`)
+  - constraints: 1 <= piles.length <= 100; 1 <= piles[i] <= 10^4
+  - `MaxStonesByNegamax` [no role] — judged 91, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
+
+- **[Stone Game III](../Problems/stone-game-iii.md)** (`stone-game-iii`)
+  - constraints: 1 <= stoneValue.length <= 5 * 10^4; -1000 <= stoneValue[i] <= 1000
+  - `WinnerByNegamax` [no role] — judged 95, differential 0, execution only 0, not applicable 0, skipped 2, failed 0
+
+- **[Stone Game VII](../Problems/stone-game-vii.md)** (`stone-game-vii`)
+  - constraints: n == stones.length; 2 <= n <= 1000; 1 <= stones[i] <= 1000
+  - `MaxScoreDifferenceByNegamax` [no role] — judged 93, differential 0, execution only 0, not applicable 0, skipped 13, failed 0
+
+- **[Stone Game VIII](../Problems/stone-game-viii.md)** (`stone-game-viii`)
+  - constraints: n == stones.length; 2 <= n <= 10^5; -10^4 <= stones[i] <= 10^4
+  - `MaxScoreDifferenceByNegamax` [no role] — judged 73, differential 0, execution only 0, not applicable 0, skipped 4, failed 0
 
 ## Proposed applications
 

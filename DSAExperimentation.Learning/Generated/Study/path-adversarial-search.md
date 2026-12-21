@@ -23,7 +23,12 @@ applications group under each concept's variations, named for the search each pa
 
 ### Exhaustive value
 
-- none
+- [Predict the Winner](https://leetcode.com/problems/predict-the-winner/) · [study page](../Problems/predict-the-winner.md)
+- [Stone Game](https://leetcode.com/problems/stone-game/) · [study page](../Problems/stone-game.md)
+- [Stone Game II](https://leetcode.com/problems/stone-game-ii/) · [study page](../Problems/stone-game-ii.md)
+- [Stone Game III](https://leetcode.com/problems/stone-game-iii/) · [study page](../Problems/stone-game-iii.md)
+- [Stone Game VII](https://leetcode.com/problems/stone-game-vii/) · [study page](../Problems/stone-game-vii.md)
+- [Stone Game VIII](https://leetcode.com/problems/stone-game-viii/) · [study page](../Problems/stone-game-viii.md)
 
 ### Window pruning
 
@@ -31,11 +36,17 @@ applications group under each concept's variations, named for the search each pa
 
 ## [Retrograde analysis](../Concepts/RetrogradeAnalysis.md)
 
-- no variations declared
+### Solved game outcome
+
+- [Cat and Mouse II](https://leetcode.com/problems/cat-and-mouse-ii/) · [study page](../Problems/cat-and-mouse-ii.md)
 
 ## [Impartial game value](../Concepts/ImpartialGameValue.md)
 
-- no variations declared
+### Grundy zero test
+
+- [Divisor Game](https://leetcode.com/problems/divisor-game/) · [study page](../Problems/divisor-game.md)
+- [Nim Game](https://leetcode.com/problems/nim-game/) · [study page](../Problems/nim-game.md)
+- [Stone Game IV](https://leetcode.com/problems/stone-game-iv/) · [study page](../Problems/stone-game-iv.md)
 
 ## Practice
 

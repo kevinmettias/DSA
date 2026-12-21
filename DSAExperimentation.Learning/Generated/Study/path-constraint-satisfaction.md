@@ -45,11 +45,12 @@ it uses.
 
 ### Every cover
 
-- none
+- [N-Queens](https://leetcode.com/problems/n-queens/) · [study page](../Problems/n-queens.md)
+- [N-Queens II](https://leetcode.com/problems/n-queens-ii/) · [study page](../Problems/n-queens-ii.md)
 
 ### First cover
 
-- none
+- [Sudoku Solver](https://leetcode.com/problems/sudoku-solver/) · [study page](../Problems/sudoku-solver.md)
 
 ## [Constraint rule](../Concepts/ConstraintRule.md)
 

@@ -221,6 +221,8 @@ using DSAExperimentation.LeetCode.Solutions.RemoveMaxNumberOfEdgesToKeepGraphFul
 using DSAExperimentation.LeetCode.Solutions.SatisfiabilityOfEqualityEquations;
 using DSAExperimentation.LeetCode.Solutions.SimilarStringGroups;
 using DSAExperimentation.LeetCode.Solutions.SmallestStringWithSwaps;
+using DSAExperimentation.LeetCode.Solutions.StoneGameIV;
+using DSAExperimentation.LeetCode.Solutions.SudokuSolver;
 
 namespace DSAExperimentation.Learning.Model;
 
@@ -294,6 +296,10 @@ internal static class ProblemSpecializations
         "Candidate dominance on a sliding window over arrival order";
     private const string EquivalencePartitionChain =
         "Equivalence partition maintenance under unions and connectivity queries";
+    private const string ExactCoverChain =
+        "Exact cover search over constraint columns";
+    private const string AdversarialGameChain =
+        "Exhaustive minimax and Grundy valuation of finite game positions";
 
     private const string ComputationalModel = "Dependency evaluation";
     private const string MathematicalOperation = "Structural fold";
@@ -1402,6 +1408,16 @@ internal static class ProblemSpecializations
             "O(n^2 α(n)) time, O(n^2) space",
             "Each region is a connected component of triangular pieces, and unioning neighbor triangles across every non-cut edge produces exactly those components.",
             "Expanded-grid flood fill on a 3× scaled board also counts regions; the planar Euler formula is another route."),
+        ExactCoverEntry(
+            typeof(SudokuSolverSolution),
+            "Placement rows cover cell, row-digit, column-digit, and box-digit columns, choosing digits for each cell",
+            "Solve a Sudoku board as an exact cover of placement rows against constraints",
+            "O(9^m) worst-case search with sparsest-column choice, O(81) board"),
+        AdversarialEntry(
+            typeof(StoneGameIVSolution),
+            "win(n) = exists square removal leaving a losing position; Grundy = mex of option values",
+            "Decide the square-removal impartial game using Grundy valuation",
+            "O(n√n) time, O(n) space"),
     ];
 
     internal static ProblemSpecialization? Of(Type solutionType) =>
@@ -1572,6 +1588,50 @@ internal static class ProblemSpecializations
             change,
             whyTheStructureFits,
             alternativesAndMismatches);
+
+    private static ProblemSpecialization ExactCoverEntry(
+        Type solutionType,
+        string algebra,
+        string change,
+        string complexity) =>
+        new(
+            solutionType,
+            ExactCoverChain,
+            "Constraint-satisfaction search",
+            "Exact cover selection",
+            "Finite set of choices with overlapping constraint columns",
+            "Primary columns met exactly once, secondary at most once",
+            algebra,
+            "0/1 incidence matrix over rows and columns, dancing links",
+            "Choose the sparsest uncovered primary column and cover and restore rows",
+            "Symmetry breaking, manual backtracking undo bookkeeping, dead-end rechecking",
+            "Algorithm X with cover and uncover sets",
+            complexity,
+            change,
+            "Each cell needs one digit and each row, column, and box needs each digit once, which are exactly primary-column cover constraints; sparsest-column choice prunes dead ends.",
+            "Backtracking over empty cells also solves it; constraint propagation adds human-style deductions.");
+
+    private static ProblemSpecialization AdversarialEntry(
+        Type solutionType,
+        string algebra,
+        string change,
+        string complexity) =>
+        new(
+            solutionType,
+            AdversarialGameChain,
+            "Game-tree evaluation",
+            "Minimax and Grundy valuation",
+            "Finite game with alternating moves",
+            "Terminal positions decided by the rules and no unresolved cycles",
+            algebra,
+            "Game positions and move successors",
+            "Evaluate options bottom-up or from their mex",
+            "Exponential re-evaluation of shared positions, alpha-beta windows, depth-limited search",
+            "Grundy number or win table over positions",
+            complexity,
+            change,
+            "Shared positions repeat across move orders, so valuing each position once by its options' Grundy numbers decides every pile exactly.",
+            "Bottom-up dynamic programming computes the same win table over all counts; unmemoized minimax revisits shared counts exponentially.");
 
     private static ProblemSpecialization SlidingWindowEntry(
         Type solutionType,

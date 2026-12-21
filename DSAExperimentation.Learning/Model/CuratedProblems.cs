@@ -195,6 +195,8 @@ using DSAExperimentation.LeetCode.Solutions.RemoveMaxNumberOfEdgesToKeepGraphFul
 using DSAExperimentation.LeetCode.Solutions.SatisfiabilityOfEqualityEquations;
 using DSAExperimentation.LeetCode.Solutions.SimilarStringGroups;
 using DSAExperimentation.LeetCode.Solutions.SmallestStringWithSwaps;
+using DSAExperimentation.LeetCode.Solutions.StoneGameIV;
+using DSAExperimentation.LeetCode.Solutions.SudokuSolver;
 using DSAExperimentation.LeetCode.Solutions.IPO;
 using DSAExperimentation.LeetCode.Solutions.KClosestPointsToOrigin;
 using DSAExperimentation.LeetCode.Solutions.KthLargestElement;
@@ -433,5 +435,7 @@ internal static class CuratedProblems
         typeof(CheckingExistenceOfEdgeLengthLimitedPathsSolution),
         typeof(RemoveMaxNumberOfEdgesToKeepGraphFullyTraversableSolution),
         typeof(RegionsCutBySlashesSolution),
+        typeof(SudokuSolverSolution),
+        typeof(StoneGameIVSolution),
     ];
 }

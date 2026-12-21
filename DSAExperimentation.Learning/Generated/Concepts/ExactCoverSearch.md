@@ -249,7 +249,21 @@ strategies whose code reaches it, or both.
 
 ## Problems
 
-- none
+### Every cover
+
+- **[N-Queens](../Problems/n-queens.md)** (`n-queens`)
+  - constraints: 1 <= n <= 9
+  - `SolveByExactCover` [no role] — judged 8, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[N-Queens II](../Problems/n-queens-ii.md)** (`n-queens-ii`)
+  - constraints: 1 <= n <= 9
+  - `TotalNQueensByExactCover` [no role] — judged 9, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+### First cover
+
+- **[Sudoku Solver](../Problems/sudoku-solver.md)** (`sudoku-solver`)
+  - constraints: board.length == 9; board[i].length == 9; board[i][j] is a digit or '.'.; It is guaranteed that the input board has only one solution.
+  - `TrySolveByExactCover` [no role] — judged 5, differential 0, execution only 0, not applicable 0, skipped 15, failed 0
 
 ## Proposed applications
 
