@@ -262,6 +262,14 @@ strategies whose code reaches it, or both.
 
 ### Every solution
 
+- **[All Paths From Source to Target](../Problems/all-paths-from-source-to-target.md)** (`all-paths-from-source-to-target`)
+  - constraints: n == graph.length; 2 <= n <= 15; 0 <= graph[i][j] < n; graph[i][j] != i (i.e., there will be no self-loops).; All the elements of graph[i] are unique.; The input graph is guaranteed to be a DAG.
+  - `AllPathsByBacktracking` [no role] — judged 71, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Beautiful Arrangement](../Problems/beautiful-arrangement.md)** (`beautiful-arrangement`)
+  - constraints: 1 <= n <= 15
+  - `CountByPrunedBacktracking` [no role] — judged 15, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 - **[Combination Sum](../Problems/combination-sum.md)** (`combination-sum`)
   - constraints: 1 <= candidates.length <= 30; 2 <= candidates[i] <= 40; All elements of candidates are distinct.; 1 <= target <= 40
   - `FindCombinationsByBacktracking` [no role] — judged 30, differential 0, execution only 0, not applicable 0, skipped 61, failed 0
@@ -273,6 +281,10 @@ strategies whose code reaches it, or both.
 - **[Combination Sum III](../Problems/combination-sum-iii.md)** (`combination-sum-iii`)
   - constraints: 2 <= k <= 9; 1 <= n <= 60
   - `CombinationsByBacktrackEngine` [no role] — judged 57, differential 0, execution only 0, not applicable 0, skipped 5, failed 0
+
+- **[Expression Add Operators](../Problems/expression-add-operators.md)** (`expression-add-operators`)
+  - constraints: 1 <= num.length <= 10; num consists of only digits.; -2^31 <= target <= 2^31 - 1
+  - `AddOperatorsByBacktracking` [no role] — judged 66, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Fair Distribution of Cookies](../Problems/fair-distribution-of-cookies.md)** (`fair-distribution-of-cookies`)
   - constraints: 2 <= cookies.length <= 8; 1 <= cookies[i] <= 10^5; 2 <= k <= cookies.length
@@ -298,6 +310,10 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= s.length <= 16; s contains only lowercase English letters.
   - `PartitionByBacktracking` [no role] — judged 109, differential 0, execution only 0, not applicable 0, skipped 19, failed 0
 
+- **[Path Sum II](../Problems/path-sum-ii.md)** (`path-sum-ii`)
+  - constraints: The number of nodes in the tree is in the range [0, 5000].; -1000 <= Node.val <= 1000; -1000 <= targetSum <= 1000
+  - `FindPathsByRecursiveBacktrack` [no role] — judged 39, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 - **[Permutations](../Problems/permutations.md)** (`permutations`)
   - constraints: 1 <= nums.length <= 6; -10 <= nums[i] <= 10; All the integers of nums are unique.
   - `PermuteByBacktracking` [no role] — judged 44, differential 0, execution only 0, not applicable 0, skipped 15, failed 0
@@ -314,7 +330,23 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= nums.length <= 10; -10 <= nums[i] <= 10
   - `FindAllSubsetsByBacktrackSkipDuplicates` [no role] — judged 93, differential 0, execution only 0, not applicable 0, skipped 5, failed 0
 
+- **[The Number of Beautiful Subsets](../Problems/the-number-of-beautiful-subsets.md)** (`the-number-of-beautiful-subsets`)
+  - constraints: 1 <= nums.length <= 18; 1 <= nums[i], k <= 1000
+  - `CountBeautifulSubsetsByPrunedBacktracking` [no role] — judged 53, differential 0, execution only 0, not applicable 0, skipped 7, failed 0
+
+- **[Unique Paths III](../Problems/unique-paths-iii.md)** (`unique-paths-iii`)
+  - constraints: m == grid.length; n == grid[i].length; 1 <= m, n <= 20; 1 <= m * n <= 20; -1 <= grid[i][j] <= 2; There is exactly one starting cell and one ending cell.
+  - `CountUniquePathsByBacktrackEngine` [no role] — judged 60, differential 0, execution only 0, not applicable 0, skipped 25, failed 0
+
 ### First solution
+
+- **[Cracking the Safe](../Problems/cracking-the-safe.md)** (`cracking-the-safe`)
+  - constraints: 1 <= n <= 4; 1 <= k <= 10; 1 <= k^n <= 4096
+  - `CrackSafeByBacktrackEngine` [no role] — judged 19, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Matchsticks to Square](../Problems/matchsticks-to-square.md)** (`matchsticks-to-square`)
+  - constraints: 1 <= matchsticks.length <= 15; 1 <= matchsticks[i] <= 10^8
+  - `CanMakeSquareByGenericBacktrack` [no role] — judged 74, differential 0, execution only 0, not applicable 0, skipped 3, failed 0
 
 - **[Partition to K Equal Sum Subsets](../Problems/partition-to-k-equal-sum-subsets.md)** (`partition-to-k-equal-sum-subsets`)
   - constraints: 1 <= k <= nums.length <= 16; 1 <= nums[i] <= 10^4; The frequency of each element is in the range [1, 4].

@@ -249,6 +249,14 @@ using DSAExperimentation.LeetCode.Solutions.CountIslandsWithTotalValueDivisibleB
 using DSAExperimentation.LeetCode.Solutions.CountVisitedNodesInADirectedGraph;
 using DSAExperimentation.LeetCode.Solutions.LongestCycleInAGraph;
 using DSAExperimentation.LeetCode.Solutions.MaximumEmployeesToBeInvitedToAMeeting;
+using DSAExperimentation.LeetCode.Solutions.AllPathsFromSourceToTarget;
+using DSAExperimentation.LeetCode.Solutions.BeautifulArrangement;
+using DSAExperimentation.LeetCode.Solutions.CrackingTheSafe;
+using DSAExperimentation.LeetCode.Solutions.ExpressionAddOperators;
+using DSAExperimentation.LeetCode.Solutions.MatchsticksToSquare;
+using DSAExperimentation.LeetCode.Solutions.PathSumII;
+using DSAExperimentation.LeetCode.Solutions.TheNumberOfBeautifulSubsets;
+using DSAExperimentation.LeetCode.Solutions.UniquePathsIII;
 
 namespace DSAExperimentation.Learning.Model;
 
@@ -1632,6 +1640,62 @@ internal static class ProblemSpecializations
             "O(rows × cols) time, O(rows × cols) space",
             "An island is a connected component of positive cells, and offline component labeling lets each component's sum be accumulated once.",
             "Stack flood fill computes the same sums; repeated DFS per cell would revisit components."),
+        BacktrackingEntry(
+            typeof(AllPathsFromSourceToTargetSolution),
+            "Extend the current path from node 0; reaching node n - 1 records one path and stops extending",
+            "Enumerate every path from source to target in a DAG",
+            "O(number of paths × path length) time, O(n) working state",
+            "Every path is a prefix-extension sequence over DAG edges, and because the graph is acyclic no visited set is needed to terminate.",
+            "Depth-first traversal seeded from every neighbor or predecessor reconstruction also works; a global visited set would wrongly forbid legitimate distinct paths sharing nodes."),
+        BacktrackingEntry(
+            typeof(PathSumIISolution),
+            "Carry the running path and remaining target down the tree; record a copy at each leaf hitting zero",
+            "Return every root-to-leaf path summing to the target",
+            "O(n × path length) worst-case output, O(h) working space",
+            "A root-to-leaf path is a choice of child at each level, so choose and unchoose maintain the path and remainder without re-walking prefixes.",
+            "Enumerate all root-to-leaf paths then filter also works; storing prefix sums along each path allows pruning."),
+        BacktrackingEntry(
+            typeof(MatchsticksToSquareSolution),
+            "Assign matchsticks longest-first to four side sums without overshooting the common side length",
+            "Decide whether all matchsticks form a square",
+            "O(4^n) worst-case time, O(n) working state",
+            "The total must divide into four equal sides, and placing each stick in a bucket that stays within side length backtracks until every bucket hits the target.",
+            "Partition DP works for small n; sorting largest-first plus symmetry pruning improves backtracking."),
+        BacktrackingEntry(
+            typeof(BeautifulArrangementSolution),
+            "Place one unused value per 1-based position while value divides position or position divides value",
+            "Count permutations satisfying divisibility at every position",
+            "O(n!) worst-case time, O(n) working state",
+            "The constraint depends only on the current position and chosen value, so checking candidates before placement prunes invalid prefixes immediately.",
+            "Generate all permutations and filter is slower; dynamic programming over subsets also counts."),
+        BacktrackingEntry(
+            typeof(CrackingTheSafeSolution),
+            "Append digits whose new length-n suffix has not been covered until every password is seen",
+            "Construct a de Bruijn sequence covering every length-n base-k password",
+            "O(k^n × n) time, O(k^n) space",
+            "The current suffix determines which next digits create new passwords, so greedy backtracking with a covered-password set finds a Hamiltonian path through password windows.",
+            "An Euler tour on the de Bruijn graph is linear; brute-force enumeration of all strings is exponential."),
+        BacktrackingEntry(
+            typeof(ExpressionAddOperatorsSolution),
+            "Between digits choose an operand length and an operator, carrying current value and last term for multiplication precedence",
+            "Enumerate all operator insertions evaluating to the target",
+            "O(4^n × n) time, O(n) working state",
+            "Each partial expression is built left to right; carrying the last operand allows multiplying into the current term instead of recomputing precedence.",
+            "An expression evaluator over generated token sequences also works; DFS engine traversal uses the same state graph."),
+        BacktrackingEntry(
+            typeof(TheNumberOfBeautifulSubsetsSolution),
+            "Include or exclude each index while maintaining counts and rejecting values k away",
+            "Count non-empty subsets with no pair differing by exactly k",
+            "O(2^n) time, O(n) space",
+            "Conflict checks depend only on values already included, so rejecting a conflicting inclusion in Candidates prunes every bad superset at once.",
+            "Bitmask subset enumeration tests conflicts after generation; grouping residues by mod k allows independent chain DP."),
+        BacktrackingEntry(
+            typeof(UniquePathsIIISolution),
+            "Walk from start to end covering every non-obstacle cell once, marking visited and unmarking on backtrack",
+            "Count Hamiltonian grid paths from start to end",
+            "O(rows × cols × 4^k) time, O(k) space",
+            "Each path is a sequence of adjacent unvisited cells, and choose and unchoose restore the covered set for sibling branches.",
+            "Bitmask state DP over visited cells also counts paths; omitting the visited set would revisit cells repeatedly."),
     ];
 
     internal static ProblemSpecialization? Of(Type solutionType) =>

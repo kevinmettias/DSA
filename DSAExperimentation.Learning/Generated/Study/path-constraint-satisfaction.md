@@ -22,22 +22,30 @@ it uses.
 
 ### Every solution
 
+- [All Paths From Source to Target](https://leetcode.com/problems/all-paths-from-source-to-target/) · [study page](../Problems/all-paths-from-source-to-target.md)
+- [Beautiful Arrangement](https://leetcode.com/problems/beautiful-arrangement/) · [study page](../Problems/beautiful-arrangement.md)
 - [Combination Sum](https://leetcode.com/problems/combination-sum/) · [study page](../Problems/combination-sum.md)
 - [Combination Sum II](https://leetcode.com/problems/combination-sum-ii/) · [study page](../Problems/combination-sum-ii.md)
 - [Combination Sum III](https://leetcode.com/problems/combination-sum-iii/) · [study page](../Problems/combination-sum-iii.md)
+- [Expression Add Operators](https://leetcode.com/problems/expression-add-operators/) · [study page](../Problems/expression-add-operators.md)
 - [Fair Distribution of Cookies](https://leetcode.com/problems/fair-distribution-of-cookies/) · [study page](../Problems/fair-distribution-of-cookies.md)
 - [Generate Parentheses](https://leetcode.com/problems/generate-parentheses/) · [study page](../Problems/generate-parentheses.md)
 - [Letter Combinations of a Phone Number](https://leetcode.com/problems/letter-combinations-of-a-phone-number/) · [study page](../Problems/letter-combinations-of-a-phone-number.md)
 - [N-Queens](https://leetcode.com/problems/n-queens/) · [study page](../Problems/n-queens.md)
 - [N-Queens II](https://leetcode.com/problems/n-queens-ii/) · [study page](../Problems/n-queens-ii.md)
 - [Palindrome Partitioning](https://leetcode.com/problems/palindrome-partitioning/) · [study page](../Problems/palindrome-partitioning.md)
+- [Path Sum II](https://leetcode.com/problems/path-sum-ii/) · [study page](../Problems/path-sum-ii.md)
 - [Permutations](https://leetcode.com/problems/permutations/) · [study page](../Problems/permutations.md)
 - [Permutations II](https://leetcode.com/problems/permutations-ii/) · [study page](../Problems/permutations-ii.md)
 - [Subsets](https://leetcode.com/problems/subsets/) · [study page](../Problems/subsets.md)
 - [Subsets II](https://leetcode.com/problems/subsets-ii/) · [study page](../Problems/subsets-ii.md)
+- [The Number of Beautiful Subsets](https://leetcode.com/problems/the-number-of-beautiful-subsets/) · [study page](../Problems/the-number-of-beautiful-subsets.md)
+- [Unique Paths III](https://leetcode.com/problems/unique-paths-iii/) · [study page](../Problems/unique-paths-iii.md)
 
 ### First solution
 
+- [Cracking the Safe](https://leetcode.com/problems/cracking-the-safe/) · [study page](../Problems/cracking-the-safe.md)
+- [Matchsticks to Square](https://leetcode.com/problems/matchsticks-to-square/) · [study page](../Problems/matchsticks-to-square.md)
 - [Partition to K Equal Sum Subsets](https://leetcode.com/problems/partition-to-k-equal-sum-subsets/) · [study page](../Problems/partition-to-k-equal-sum-subsets.md)
 - [Word Search](https://leetcode.com/problems/word-search/) · [study page](../Problems/word-search.md)
 

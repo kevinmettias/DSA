@@ -223,6 +223,14 @@ using DSAExperimentation.LeetCode.Solutions.CountIslandsWithTotalValueDivisibleB
 using DSAExperimentation.LeetCode.Solutions.CountVisitedNodesInADirectedGraph;
 using DSAExperimentation.LeetCode.Solutions.LongestCycleInAGraph;
 using DSAExperimentation.LeetCode.Solutions.MaximumEmployeesToBeInvitedToAMeeting;
+using DSAExperimentation.LeetCode.Solutions.AllPathsFromSourceToTarget;
+using DSAExperimentation.LeetCode.Solutions.BeautifulArrangement;
+using DSAExperimentation.LeetCode.Solutions.CrackingTheSafe;
+using DSAExperimentation.LeetCode.Solutions.ExpressionAddOperators;
+using DSAExperimentation.LeetCode.Solutions.MatchsticksToSquare;
+using DSAExperimentation.LeetCode.Solutions.PathSumII;
+using DSAExperimentation.LeetCode.Solutions.TheNumberOfBeautifulSubsets;
+using DSAExperimentation.LeetCode.Solutions.UniquePathsIII;
 using DSAExperimentation.LeetCode.Solutions.IPO;
 using DSAExperimentation.LeetCode.Solutions.KClosestPointsToOrigin;
 using DSAExperimentation.LeetCode.Solutions.KthLargestElement;
@@ -489,5 +497,13 @@ internal static class CuratedProblems
         typeof(CountVisitedNodesInADirectedGraphSolution),
         typeof(MaximumEmployeesToBeInvitedToAMeetingSolution),
         typeof(CountIslandsWithTotalValueDivisibleByKSolution),
+        typeof(AllPathsFromSourceToTargetSolution),
+        typeof(PathSumIISolution),
+        typeof(MatchsticksToSquareSolution),
+        typeof(BeautifulArrangementSolution),
+        typeof(CrackingTheSafeSolution),
+        typeof(ExpressionAddOperatorsSolution),
+        typeof(TheNumberOfBeautifulSubsetsSolution),
+        typeof(UniquePathsIIISolution),
     ];
 }

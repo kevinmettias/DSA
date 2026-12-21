@@ -223,6 +223,14 @@ using DSAExperimentation.LeetCode.Solutions.CountIslandsWithTotalValueDivisibleB
 using DSAExperimentation.LeetCode.Solutions.CountVisitedNodesInADirectedGraph;
 using DSAExperimentation.LeetCode.Solutions.LongestCycleInAGraph;
 using DSAExperimentation.LeetCode.Solutions.MaximumEmployeesToBeInvitedToAMeeting;
+using DSAExperimentation.LeetCode.Solutions.AllPathsFromSourceToTarget;
+using DSAExperimentation.LeetCode.Solutions.BeautifulArrangement;
+using DSAExperimentation.LeetCode.Solutions.CrackingTheSafe;
+using DSAExperimentation.LeetCode.Solutions.ExpressionAddOperators;
+using DSAExperimentation.LeetCode.Solutions.MatchsticksToSquare;
+using DSAExperimentation.LeetCode.Solutions.PathSumII;
+using DSAExperimentation.LeetCode.Solutions.TheNumberOfBeautifulSubsets;
+using DSAExperimentation.LeetCode.Solutions.UniquePathsIII;
 using DSAExperimentation.LeetCode.Solutions.IPO;
 using DSAExperimentation.LeetCode.Solutions.KClosestPointsToOrigin;
 using DSAExperimentation.LeetCode.Solutions.KthLargestElement;
@@ -922,6 +930,30 @@ internal static class CuratedProblemApplications
 
     private const string CountIslandsDivisibleKSource =
         "DSAExperimentation.LeetCode.Solutions/CountIslandsWithTotalValueDivisibleByK/CountIslandsWithTotalValueDivisibleByKSolution.cs";
+
+    private const string AllPathsSourceTargetSource =
+        "DSAExperimentation.LeetCode.Solutions/AllPathsFromSourceToTarget/AllPathsFromSourceToTargetSolution.cs";
+
+    private const string PathSumIISource =
+        "DSAExperimentation.LeetCode.Solutions/PathSumII/PathSumIISolution.cs";
+
+    private const string MatchsticksSquareSource =
+        "DSAExperimentation.LeetCode.Solutions/MatchsticksToSquare/MatchsticksToSquareSolution.cs";
+
+    private const string BeautifulArrangementSource =
+        "DSAExperimentation.LeetCode.Solutions/BeautifulArrangement/BeautifulArrangementSolution.cs";
+
+    private const string CrackingSafeSource =
+        "DSAExperimentation.LeetCode.Solutions/CrackingTheSafe/CrackingTheSafeSolution.cs";
+
+    private const string ExpressionAddOperatorsSource =
+        "DSAExperimentation.LeetCode.Solutions/ExpressionAddOperators/ExpressionAddOperatorsSolution.cs";
+
+    private const string BeautifulSubsetsSource =
+        "DSAExperimentation.LeetCode.Solutions/TheNumberOfBeautifulSubsets/TheNumberOfBeautifulSubsetsSolution.cs";
+
+    private const string UniquePathsIIISource =
+        "DSAExperimentation.LeetCode.Solutions/UniquePathsIII/UniquePathsIIISolution.cs";
 
     private const string HouseRobberIISource =
         "DSAExperimentation.LeetCode.Solutions/HouseRobberII/HouseRobberIISolution.cs";
@@ -2166,6 +2198,36 @@ internal static class CuratedProblemApplications
             typeof(ReachabilityComponents),
             ReachabilityComponents.OfflineTraversal,
             NumberOfIslandsSource),
+
+        EverySolution(
+            (typeof(AllPathsFromSourceToTargetSolution), nameof(AllPathsFromSourceToTargetSolution.AllPathsByBacktracking)),
+            AllPathsSourceTargetSource),
+        EverySolution(
+            (typeof(PathSumIISolution), nameof(PathSumIISolution.FindPathsByRecursiveBacktrack)),
+            PathSumIISource),
+        Relationship.ReducesTo(
+            (typeof(MatchsticksToSquareSolution), nameof(MatchsticksToSquareSolution.CanMakeSquareByGenericBacktrack)),
+            typeof(BacktrackingSearch),
+            BacktrackingSearch.FirstSolution,
+            MatchsticksSquareSource),
+        EverySolution(
+            (typeof(BeautifulArrangementSolution), nameof(BeautifulArrangementSolution.CountByPrunedBacktracking)),
+            BeautifulArrangementSource),
+        Relationship.ReducesTo(
+            (typeof(CrackingTheSafeSolution), nameof(CrackingTheSafeSolution.CrackSafeByBacktrackEngine)),
+            typeof(BacktrackingSearch),
+            BacktrackingSearch.FirstSolution,
+            CrackingSafeSource),
+        EverySolution(
+            (typeof(ExpressionAddOperatorsSolution), nameof(ExpressionAddOperatorsSolution.AddOperatorsByBacktracking)),
+            ExpressionAddOperatorsSource),
+        EverySolution(
+            (typeof(TheNumberOfBeautifulSubsetsSolution),
+                nameof(TheNumberOfBeautifulSubsetsSolution.CountBeautifulSubsetsByPrunedBacktracking)),
+            BeautifulSubsetsSource),
+        EverySolution(
+            (typeof(UniquePathsIIISolution), nameof(UniquePathsIIISolution.CountUniquePathsByBacktrackEngine)),
+            UniquePathsIIISource),
 
         Relationship.ReducesTo(
             (typeof(ReplaceWordsSolution), nameof(ReplaceWordsSolution.ReplaceByTrieWalk)),
