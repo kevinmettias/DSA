@@ -43,6 +43,7 @@ the partials it stores.
 - [Longest Balanced Subarray II](https://leetcode.com/problems/longest-balanced-subarray-ii/) · [study page](../Problems/longest-balanced-subarray-ii.md)
 - [Longest Increasing Subsequence II](https://leetcode.com/problems/longest-increasing-subsequence-ii/) · [study page](../Problems/longest-increasing-subsequence-ii.md)
 - [Longest Substring of One Repeating Character](https://leetcode.com/problems/longest-substring-of-one-repeating-character/) · [study page](../Problems/longest-substring-of-one-repeating-character.md)
+- [Maximize Active Section with Trade II](https://leetcode.com/problems/maximize-active-section-with-trade-ii/) · [study page](../Problems/maximize-active-section-with-trade-ii.md)
 - [Maximum Area Rectangle With Point Constraints II](https://leetcode.com/problems/maximum-area-rectangle-with-point-constraints-ii/) · [study page](../Problems/maximum-area-rectangle-with-point-constraints-ii.md)
 - [Maximum Balanced Subsequence Sum](https://leetcode.com/problems/maximum-balanced-subsequence-sum/) · [study page](../Problems/maximum-balanced-subsequence-sum.md)
 - [Maximum Sum Queries](https://leetcode.com/problems/maximum-sum-queries/) · [study page](../Problems/maximum-sum-queries.md)

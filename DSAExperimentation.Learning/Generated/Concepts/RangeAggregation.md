@@ -415,6 +415,10 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= s.length <= 10^5; s consists of lowercase English letters.; k == queryCharacters.length == queryIndices.length; 1 <= k <= 10^5; queryCharacters consists of lowercase English letters.; 0 <= queryIndices[i] < s.length
   - `LongestRepeatingBySegmentTree` [no role] — judged 68, differential 0, execution only 0, not applicable 0, skipped 11, failed 0
 
+- **[Maximize Active Section with Trade II](../Problems/maximize-active-section-with-trade-ii.md)** (`maximize-active-section-with-trade-ii`)
+  - constraints: 1 <= n == s.length <= 10^5; 1 <= queries.length <= 10^5; s[i] is either '0' or '1'.; queries[i] = [li, ri]; 0 <= li <= ri < n
+  - `MaxActiveAfterTradeByRangeMaxIndex` [no role] — judged 43, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 - **[Maximum Area Rectangle With Point Constraints II](../Problems/maximum-area-rectangle-with-point-constraints-ii.md)** (`maximum-area-rectangle-with-point-constraints-ii`)
   - constraints: 1 <= xCoord.length == yCoord.length <= 2 * 10^5; 0 <= xCoord[i], yCoord[i] <= 8 * 10^7; All the given points are unique.
   - `MaxAreaBySweepSegmentTree` [no role] — judged 95, differential 0, execution only 0, not applicable 0, skipped 28, failed 0

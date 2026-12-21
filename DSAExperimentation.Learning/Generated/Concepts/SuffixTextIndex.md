@@ -255,6 +255,16 @@ strategies whose code reaches it, or both.
 
 ## Problems
 
+### Character-split divide and conquer
+
+- **[Longest Nice Substring](../Problems/longest-nice-substring.md)** (`longest-nice-substring`)
+  - constraints: 1 <= s.length <= 100; s consists of uppercase and lowercase English letters.
+  - `FindLongestNiceSubstringByDivideAndConquer` [no role] — judged 122, differential 0, execution only 0, not applicable 0, skipped 30, failed 0
+
+- **[Longest Substring with At Least K Repeating Characters](../Problems/longest-substring-with-at-least-k-repeating-characters.md)** (`longest-substring-with-at-least-k-repeating-characters`)
+  - constraints: 1 <= s.length <= 10^4; s consists of only lowercase English letters.; 1 <= k <= 10^5
+  - `LongestByDivideAndConquer` [no role] — judged 108, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
+
 ### Palindrome radii
 
 - **[Longest Palindromic Substring](../Problems/longest-palindromic-substring.md)** (`longest-palindromic-substring`)
@@ -324,6 +334,12 @@ strategies whose code reaches it, or both.
 - **[Prefix and Suffix Search](../Problems/prefix-and-suffix-search.md)** (`prefix-and-suffix-search`)
   - constraints: 1 <= words.length <= 10^4; 1 <= words[i].length <= 7; 1 <= pref.length, suff.length <= 7; words[i], pref and suff consist of lowercase English letters only.; At most 10^4 calls will be made to the function f.
   - `CreateByPrecomputedHashMap` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+### Replacement pair matching
+
+- **[Match Substring After Replacement](../Problems/match-substring-after-replacement.md)** (`match-substring-after-replacement`)
+  - constraints: 1 <= sub.length <= s.length <= 5000; 0 <= mappings.length <= 1000; mappings[i].length == 2; oldi != newi; s and sub consist of uppercase and lowercase English letters and digits.; oldi and newi are either uppercase or lowercase English letters or digits.
+  - `IsMatchByHashMapLookup` [no role] — judged 79, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Reversed word trie
 

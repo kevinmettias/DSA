@@ -60,6 +60,7 @@ internal static class LastDayWhereYouCanStillCrossSolution
     // already use, asked for the other end. The question is the last day the rule
     // holds, so the rule is stated as crossability itself rather than as "blocked"
     // with the answer recovered one day back.
+    [StrategyRoles(StrategyRole.Composed)]
     public static int LatestDayToCrossByPredicateSearch(int row, int col, int[][] cells)
     {
         var flooding = FloodSchedule.Build(row, col, cells);
@@ -67,6 +68,7 @@ internal static class LastDayWhereYouCanStillCrossSolution
         return LatestDayToCrossByPredicateSearch(flooding);
     }
 
+    [StrategyRoles(StrategyRole.Composed)]
     public static int LatestDayToCrossByPredicateSearch(FloodSchedule flooding) =>
         MonotonePredicateSearch.LastTrue(0, flooding.LastDay, new CrossableOnDay(flooding));
 

@@ -32,6 +32,7 @@ the rule or the sweep it names.
 - [Find Minimum Time to Finish All Jobs](https://leetcode.com/problems/find-minimum-time-to-finish-all-jobs/) · [study page](../Problems/find-minimum-time-to-finish-all-jobs.md)
 - [Koko Eating Bananas](https://leetcode.com/problems/koko-eating-bananas/) · [study page](../Problems/koko-eating-bananas.md)
 - [Kth Smallest Amount With Single Denomination Combination](https://leetcode.com/problems/kth-smallest-amount-with-single-denomination-combination/) · [study page](../Problems/kth-smallest-amount-with-single-denomination-combination.md)
+- [Last Day Where You Can Still Cross](https://leetcode.com/problems/last-day-where-you-can-still-cross/) · [study page](../Problems/last-day-where-you-can-still-cross.md)
 - [Longest Common Prefix](https://leetcode.com/problems/longest-common-prefix/) · [study page](../Problems/longest-common-prefix.md)
 - [Longest Common Subpath](https://leetcode.com/problems/longest-common-subpath/) · [study page](../Problems/longest-common-subpath.md)
 - [Maximize the Minimum Powered City](https://leetcode.com/problems/maximize-the-minimum-powered-city/) · [study page](../Problems/maximize-the-minimum-powered-city.md)
@@ -156,6 +157,7 @@ the rule or the sweep it names.
 
 ### Shortest window
 
+- [Minimum Number of Operations to Make All Array Elements Equal to 1](https://leetcode.com/problems/minimum-number-of-operations-to-make-all-array-elements-equal-to-1/) · [study page](../Problems/minimum-number-of-operations-to-make-all-array-elements-equal-to-1.md)
 - [Minimum Window Substring](https://leetcode.com/problems/minimum-window-substring/) · [study page](../Problems/minimum-window-substring.md)
 
 ## Practice

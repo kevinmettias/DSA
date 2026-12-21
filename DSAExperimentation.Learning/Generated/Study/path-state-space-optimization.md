@@ -31,6 +31,7 @@ with frontier exploration, as the architecture's overlapping families intend.
 - [Count the Number of Ideal Arrays](https://leetcode.com/problems/count-the-number-of-ideal-arrays/) · [study page](../Problems/count-the-number-of-ideal-arrays.md)
 - [Find the Count of Monotonic Pairs I](https://leetcode.com/problems/find-the-count-of-monotonic-pairs-i/) · [study page](../Problems/find-the-count-of-monotonic-pairs-i.md)
 - [Find the Count of Monotonic Pairs II](https://leetcode.com/problems/find-the-count-of-monotonic-pairs-ii/) · [study page](../Problems/find-the-count-of-monotonic-pairs-ii.md)
+- [Maximum and Minimum Sums of at Most Size K Subsequences](https://leetcode.com/problems/maximum-and-minimum-sums-of-at-most-size-k-subsequences/) · [study page](../Problems/maximum-and-minimum-sums-of-at-most-size-k-subsequences.md)
 - [Number of Effective Subsequences](https://leetcode.com/problems/number-of-effective-subsequences/) · [study page](../Problems/number-of-effective-subsequences.md)
 - [Odd Even Jump](https://leetcode.com/problems/odd-even-jump/) · [study page](../Problems/odd-even-jump.md)
 

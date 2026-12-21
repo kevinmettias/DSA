@@ -603,6 +603,10 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= n == nums.length <= 2000; 1 <= nums[i] <= 1000
   - `CountPairsByPrefixSumDP` [no role] — judged 75, differential 0, execution only 0, not applicable 0, skipped 6, failed 0
 
+- **[Maximum and Minimum Sums of at Most Size K Subsequences](../Problems/maximum-and-minimum-sums-of-at-most-size-k-subsequences.md)** (`maximum-and-minimum-sums-of-at-most-size-k-subsequences`)
+  - constraints: 1 <= nums.length <= 10^5; 0 <= nums[i] <= 10^9; 1 <= k <= min(70, nums.length)
+  - `SumByPascalTriangle` [no role] — judged 104, differential 0, execution only 0, not applicable 0, skipped 2, failed 0
+
 - **[Number of Effective Subsequences](../Problems/number-of-effective-subsequences.md)** (`number-of-effective-subsequences`)
   - constraints: 1 <= nums.length <= 10^5; 1 <= nums[i] <= 10^6
   - `CountEffectiveByOrSubsetTransform` [no role] — judged 4, differential 0, execution only 0, not applicable 0, skipped 0, failed 0

@@ -277,6 +277,10 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= k <= 10^5; 0 <= w <= 10^9; n == profits.length; n == capital.length; 1 <= n <= 10^5; 0 <= profits[i] <= 10^4; 0 <= capital[i] <= 10^9
   - `FindMaximizedCapitalByTwoHeapGreedy` [no role] — judged 129, differential 0, execution only 0, not applicable 0, skipped 2, failed 0
 
+- **[Incremental Memory Leak](../Problems/incremental-memory-leak.md)** (`incremental-memory-leak`)
+  - constraints: 0 <= memory1, memory2 <= 2^31 - 1
+  - `MemoryLeakByMaxHeap` [no role] — judged 78, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 - **[Last Stone Weight](../Problems/last-stone-weight.md)** (`last-stone-weight`)
   - constraints: 1 <= stones.length <= 30; 1 <= stones[i] <= 1000
   - `LastStoneWeightByMaxHeap` [no role] — judged 91, differential 0, execution only 0, not applicable 0, skipped 18, failed 0
@@ -334,6 +338,10 @@ strategies whose code reaches it, or both.
 - **[Minimum Interval to Include Each Query](../Problems/minimum-interval-to-include-each-query.md)** (`minimum-interval-to-include-each-query`)
   - constraints: 1 <= intervals.length <= 10^5; 1 <= queries.length <= 10^5; intervals[i].length == 2; 1 <= lefti <= righti <= 10^7; 1 <= queries[j] <= 10^7
   - `MinIntervalsByHeapSweep` [no role] — judged 102, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
+
+- **[Minimum Pair Removal to Sort Array I](../Problems/minimum-pair-removal-to-sort-array-i.md)** (`minimum-pair-removal-to-sort-array-i`)
+  - constraints: 1 <= nums.length <= 50; -1000 <= nums[i] <= 1000
+  - `MinOperationsByLazyPairHeap` [no role] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Minimum Pair Removal to Sort Array II](../Problems/minimum-pair-removal-to-sort-array-ii.md)** (`minimum-pair-removal-to-sort-array-ii`)
   - constraints: 1 <= nums.length <= 10^5; -10^9 <= nums[i] <= 10^9

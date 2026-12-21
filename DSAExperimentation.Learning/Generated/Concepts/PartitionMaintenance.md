@@ -352,6 +352,10 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= nums.length <= 10^5; 1 <= nums[i] <= 10^9; All elements of nums are unique.; 1 <= threshold <= 2 * 10^5
   - `CountComponentsByMultipleUnion` [no role] — judged 83, differential 0, execution only 0, not applicable 0, skipped 5, failed 0
 
+- **[Count Connected Subgraphs with Even Node Sum](../Problems/count-connected-subgraphs-with-even-node-sum.md)** (`count-connected-subgraphs-with-even-node-sum`)
+  - constraints: 1 <= n == nums.length <= 13; nums[i] is 0 or 1.; 0 <= edges.length <= n * (n - 1) / 2; edges[i] = [ui, vi]; 0 <= ui < vi < n; All edges are distinct.
+  - `CountEvenSumSubgraphsByDisjointSet` [no role] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 - **[Count Unreachable Pairs of Nodes in an Undirected Graph](../Problems/count-unreachable-pairs-of-nodes-in-an-undirected-graph.md)** (`count-unreachable-pairs-of-nodes-in-an-undirected-graph`)
   - constraints: 1 <= n <= 10^5; 0 <= edges.length <= 2 * 10^5; edges[i].length == 2; 0 <= ai, bi < n; ai != bi; There are no repeated edges.
   - `CountPairsByDisjointSet` [no role] — judged 55, differential 0, execution only 0, not applicable 0, skipped 0, failed 0

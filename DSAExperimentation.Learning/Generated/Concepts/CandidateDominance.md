@@ -165,6 +165,12 @@ strategies whose code reaches it, or both.
 
 ## Problems
 
+### Chunk merge boundary
+
+- **[Max Chunks To Make Sorted II](../Problems/max-chunks-to-make-sorted-ii.md)** (`max-chunks-to-make-sorted-ii`)
+  - constraints: 1 <= arr.length <= 2000; 0 <= arr[i] <= 10^8
+  - `MaxChunksByMonotonicStackMerge` [no role] — judged 148, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
+
 ### Histogram span
 
 - **[Beautiful Towers I](../Problems/beautiful-towers-i.md)** (`beautiful-towers-i`)
@@ -358,6 +364,10 @@ strategies whose code reaches it, or both.
 - **[Find the Number of Ways to Place People II](../Problems/find-the-number-of-ways-to-place-people-ii.md)** (`find-the-number-of-ways-to-place-people-ii`)
   - constraints: 2 <= n <= 1000; points[i].length == 2; -10^9 <= points[i][0], points[i][1] <= 10^9; All points[i] are distinct.
   - `CountPairsBySortedSweep` [no role] — judged 114, differential 0, execution only 0, not applicable 0, skipped 2, failed 0
+
+- **[Max Chunks To Make Sorted](../Problems/max-chunks-to-make-sorted.md)** (`max-chunks-to-make-sorted`)
+  - constraints: n == arr.length; 1 <= n <= 10; 0 <= arr[i] < n; All the elements of arr are unique.
+  - `MaxChunksByRunningMaxScan` [no role] — judged 127, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Split the Array to Make Coprime Products](../Problems/split-the-array-to-make-coprime-products.md)** (`split-the-array-to-make-coprime-products`)
   - constraints: n == nums.length; 1 <= n <= 10^4; 1 <= nums[i] <= 10^6

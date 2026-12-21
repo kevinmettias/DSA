@@ -678,6 +678,18 @@ using DSAExperimentation.LeetCode.Solutions.DesignRideSharingSystem;
 using DSAExperimentation.LeetCode.Solutions.MaximumPartitionFactor;
 using DSAExperimentation.LeetCode.Solutions.MaximumFrequencyStack;
 using DSAExperimentation.LeetCode.Solutions.RemoveSubFoldersFromTheFilesystem;
+using DSAExperimentation.LeetCode.Solutions.CountConnectedSubgraphsWithEvenNodeSum;
+using DSAExperimentation.LeetCode.Solutions.MinimumPairRemovalToSortArrayI;
+using DSAExperimentation.LeetCode.Solutions.IncrementalMemoryLeak;
+using DSAExperimentation.LeetCode.Solutions.MatchSubstringAfterReplacement;
+using DSAExperimentation.LeetCode.Solutions.LongestNiceSubstring;
+using DSAExperimentation.LeetCode.Solutions.LongestSubstringWithAtLeastKRepeatingCharacters;
+using DSAExperimentation.LeetCode.Solutions.LastDayWhereYouCanStillCross;
+using DSAExperimentation.LeetCode.Solutions.MinimumNumberOfOperationsToMakeAllArrayElementsEqualToOne;
+using DSAExperimentation.LeetCode.Solutions.MaxChunksToMakeSorted;
+using DSAExperimentation.LeetCode.Solutions.MaxChunksToMakeSortedII;
+using DSAExperimentation.LeetCode.Solutions.MaximizeActiveSectionWithTradeII;
+using DSAExperimentation.LeetCode.Solutions.MaximumAndMinimumSumsOfAtMostSizeKSubsequences;
 using DSAExperimentation.LeetCode.Solutions.IPO;
 using DSAExperimentation.LeetCode.Solutions.KClosestPointsToOrigin;
 using DSAExperimentation.LeetCode.Solutions.KthLargestElement;
@@ -1399,5 +1411,17 @@ internal static class CuratedProblems
         typeof(MaximumPartitionFactorSolution),
         typeof(MaximumFrequencyStackSolution),
         typeof(RemoveSubFoldersFromTheFilesystemSolution),
+        typeof(CountConnectedSubgraphsWithEvenNodeSumSolution),
+        typeof(MinimumPairRemovalToSortArrayISolution),
+        typeof(IncrementalMemoryLeakSolution),
+        typeof(MatchSubstringAfterReplacementSolution),
+        typeof(LongestNiceSubstringSolution),
+        typeof(LongestSubstringWithAtLeastKRepeatingCharactersSolution),
+        typeof(LastDayWhereYouCanStillCrossSolution),
+        typeof(MinimumNumberOfOperationsToMakeAllArrayElementsEqualToOneSolution),
+        typeof(MaxChunksToMakeSortedSolution),
+        typeof(MaxChunksToMakeSortedIISolution),
+        typeof(MaximizeActiveSectionWithTradeIISolution),
+        typeof(MaximumAndMinimumSumsOfAtMostSizeKSubsequencesSolution),
     ];
 }

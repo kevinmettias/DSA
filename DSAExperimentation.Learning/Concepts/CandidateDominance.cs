@@ -76,4 +76,13 @@ internal sealed record CandidateDominance : Concept
         Title = "Sweep extreme bound",
         Change = "sorting by one coordinate and maintaining a running extreme of the other decides which candidates stay visible",
     };
+
+    // A monotonic stack of closed chunk maxima merges every chunk whose maximum exceeds an
+    // arriving value, so the final stack size is the number of independently sortable chunks.
+    public static Variation ChunkMergeBoundary { get; } = new()
+    {
+        Concept = typeof(CandidateDominance),
+        Title = "Chunk merge boundary",
+        Change = "a monotonic stack of chunk maxima merges every chunk whose maximum exceeds the arriving value",
+    };
 }

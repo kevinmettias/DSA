@@ -243,6 +243,10 @@ strategies whose code reaches it, or both.
 
 ### Shortest window
 
+- **[Minimum Number of Operations to Make All Array Elements Equal to 1](../Problems/minimum-number-of-operations-to-make-all-array-elements-equal-to-1.md)** (`minimum-number-of-operations-to-make-all-array-elements-equal-to-1`)
+  - constraints: 2 <= nums.length <= 50; 1 <= nums[i] <= 10^6
+  - `MinOperationsByEuclideanGcd` [no role] — judged 149, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 - **[Minimum Window Substring](../Problems/minimum-window-substring.md)** (`minimum-window-substring`)
   - constraints: m == s.length; n == t.length; 1 <= m, n <= 10^5; s and t consist of uppercase and lowercase English letters.
   - `MinWindowBySlidingWindowHashMap` [no role] — judged 80, differential 0, execution only 0, not applicable 0, skipped 0, failed 0

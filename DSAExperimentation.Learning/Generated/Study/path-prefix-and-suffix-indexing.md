@@ -66,6 +66,11 @@ structure it uses.
 
 ## [Suffix text index](../Concepts/SuffixTextIndex.md)
 
+### Character-split divide and conquer
+
+- [Longest Nice Substring](https://leetcode.com/problems/longest-nice-substring/) · [study page](../Problems/longest-nice-substring.md)
+- [Longest Substring with At Least K Repeating Characters](https://leetcode.com/problems/longest-substring-with-at-least-k-repeating-characters/) · [study page](../Problems/longest-substring-with-at-least-k-repeating-characters.md)
+
 ### Compressed suffix trie
 
 - none
@@ -98,6 +103,10 @@ structure it uses.
 ### Prefix-suffix pair index
 
 - [Prefix and Suffix Search](https://leetcode.com/problems/prefix-and-suffix-search/) · [study page](../Problems/prefix-and-suffix-search.md)
+
+### Replacement pair matching
+
+- [Match Substring After Replacement](https://leetcode.com/problems/match-substring-after-replacement/) · [study page](../Problems/match-substring-after-replacement.md)
 
 ### Reversed word trie
 

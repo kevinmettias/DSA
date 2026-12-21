@@ -352,6 +352,10 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= coins.length <= 15; 1 <= coins[i] <= 25; 1 <= k <= 2 * 10^9; coins contains pairwise distinct integers.
   - `KthSmallestAmountByInclusionExclusionSearch` [Reference] — judged 56, differential 0, execution only 0, not applicable 0, skipped 51, failed 0
 
+- **[Last Day Where You Can Still Cross](../Problems/last-day-where-you-can-still-cross.md)** (`last-day-where-you-can-still-cross`)
+  - constraints: 2 <= row, col <= 2 * 10^4; 4 <= row * col <= 2 * 10^4; cells.length == row * col; 1 <= ri <= row; 1 <= ci <= col; All the values of cells are unique.
+  - `LatestDayToCrossByPredicateSearch` [Composed] — judged 35, differential 0, execution only 0, not applicable 0, skipped 19, failed 0
+
 - **[Longest Common Prefix](../Problems/longest-common-prefix.md)** (`longest-common-prefix`)
   - constraints: 1 <= strs.length <= 200; 0 <= strs[i].length <= 200; strs[i] consists of only lowercase English letters if it is non-empty.
   - `PrefixByBinarySearch` [Reference] — judged 148, differential 0, execution only 0, not applicable 0, skipped 0, failed 0

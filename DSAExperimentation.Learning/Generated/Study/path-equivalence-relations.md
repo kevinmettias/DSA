@@ -23,6 +23,7 @@ each named for the identities its elements carry.
 - [Check if the Rectangle Corner Is Reachable](https://leetcode.com/problems/check-if-the-rectangle-corner-is-reachable/) · [study page](../Problems/check-if-the-rectangle-corner-is-reachable.md)
 - [Checking Existence of Edge Length Limited Paths](https://leetcode.com/problems/checking-existence-of-edge-length-limited-paths/) · [study page](../Problems/checking-existence-of-edge-length-limited-paths.md)
 - [Count Connected Components in LCM Graph](https://leetcode.com/problems/count-connected-components-in-lcm-graph/) · [study page](../Problems/count-connected-components-in-lcm-graph.md)
+- [Count Connected Subgraphs with Even Node Sum](https://leetcode.com/problems/count-connected-subgraphs-with-even-node-sum/) · [study page](../Problems/count-connected-subgraphs-with-even-node-sum.md)
 - [Count Unreachable Pairs of Nodes in an Undirected Graph](https://leetcode.com/problems/count-unreachable-pairs-of-nodes-in-an-undirected-graph/) · [study page](../Problems/count-unreachable-pairs-of-nodes-in-an-undirected-graph.md)
 - [Count Valid Paths in a Tree](https://leetcode.com/problems/count-valid-paths-in-a-tree/) · [study page](../Problems/count-valid-paths-in-a-tree.md)
 - [Count the Number of Complete Components](https://leetcode.com/problems/count-the-number-of-complete-components/) · [study page](../Problems/count-the-number-of-complete-components.md)

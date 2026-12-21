@@ -678,6 +678,18 @@ using DSAExperimentation.LeetCode.Solutions.DesignRideSharingSystem;
 using DSAExperimentation.LeetCode.Solutions.MaximumPartitionFactor;
 using DSAExperimentation.LeetCode.Solutions.MaximumFrequencyStack;
 using DSAExperimentation.LeetCode.Solutions.RemoveSubFoldersFromTheFilesystem;
+using DSAExperimentation.LeetCode.Solutions.CountConnectedSubgraphsWithEvenNodeSum;
+using DSAExperimentation.LeetCode.Solutions.MinimumPairRemovalToSortArrayI;
+using DSAExperimentation.LeetCode.Solutions.IncrementalMemoryLeak;
+using DSAExperimentation.LeetCode.Solutions.MatchSubstringAfterReplacement;
+using DSAExperimentation.LeetCode.Solutions.LongestNiceSubstring;
+using DSAExperimentation.LeetCode.Solutions.LongestSubstringWithAtLeastKRepeatingCharacters;
+using DSAExperimentation.LeetCode.Solutions.LastDayWhereYouCanStillCross;
+using DSAExperimentation.LeetCode.Solutions.MinimumNumberOfOperationsToMakeAllArrayElementsEqualToOne;
+using DSAExperimentation.LeetCode.Solutions.MaxChunksToMakeSorted;
+using DSAExperimentation.LeetCode.Solutions.MaxChunksToMakeSortedII;
+using DSAExperimentation.LeetCode.Solutions.MaximizeActiveSectionWithTradeII;
+using DSAExperimentation.LeetCode.Solutions.MaximumAndMinimumSumsOfAtMostSizeKSubsequences;
 using DSAExperimentation.LeetCode.Solutions.IPO;
 using DSAExperimentation.LeetCode.Solutions.KClosestPointsToOrigin;
 using DSAExperimentation.LeetCode.Solutions.KthLargestElement;
@@ -2438,6 +2450,30 @@ internal static class CuratedProblemApplications
         "DSAExperimentation.LeetCode.Solutions/MaximumFrequencyStack/MaximumFrequencyStackSolution.cs";
     private const string RemoveSubFoldersSource =
         "DSAExperimentation.LeetCode.Solutions/RemoveSubFoldersFromTheFilesystem/RemoveSubFoldersFromTheFilesystemSolution.cs";
+    private const string ConnectedSubgraphsEvenSource =
+        "DSAExperimentation.LeetCode.Solutions/CountConnectedSubgraphsWithEvenNodeSum/CountConnectedSubgraphsWithEvenNodeSumSolution.cs";
+    private const string PairRemovalISource =
+        "DSAExperimentation.LeetCode.Solutions/MinimumPairRemovalToSortArrayI/MinimumPairRemovalToSortArrayISolution.cs";
+    private const string MemoryLeakSource =
+        "DSAExperimentation.LeetCode.Solutions/IncrementalMemoryLeak/IncrementalMemoryLeakSolution.cs";
+    private const string ReplacementMatchSource =
+        "DSAExperimentation.LeetCode.Solutions/MatchSubstringAfterReplacement/MatchSubstringAfterReplacementSolution.cs";
+    private const string NiceSubstringSource =
+        "DSAExperimentation.LeetCode.Solutions/LongestNiceSubstring/LongestNiceSubstringSolution.cs";
+    private const string AtLeastKSubstringSource =
+        "DSAExperimentation.LeetCode.Solutions/LongestSubstringWithAtLeastKRepeatingCharacters/LongestSubstringWithAtLeastKRepeatingCharactersSolution.cs";
+    private const string LastDayCrossSource =
+        "DSAExperimentation.LeetCode.Solutions/LastDayWhereYouCanStillCross/LastDayWhereYouCanStillCrossSolution.cs";
+    private const string MakeOnesSource =
+        "DSAExperimentation.LeetCode.Solutions/MinimumNumberOfOperationsToMakeAllArrayElementsEqualToOne/MinimumNumberOfOperationsToMakeAllArrayElementsEqualToOneSolution.cs";
+    private const string MaxChunksISource =
+        "DSAExperimentation.LeetCode.Solutions/MaxChunksToMakeSorted/MaxChunksToMakeSortedSolution.cs";
+    private const string MaxChunksIISource =
+        "DSAExperimentation.LeetCode.Solutions/MaxChunksToMakeSortedII/MaxChunksToMakeSortedIISolution.cs";
+    private const string ActiveSectionSource =
+        "DSAExperimentation.LeetCode.Solutions/MaximizeActiveSectionWithTradeII/MaximizeActiveSectionWithTradeIISolution.cs";
+    private const string MaxMinSubseqSumsSource =
+        "DSAExperimentation.LeetCode.Solutions/MaximumAndMinimumSumsOfAtMostSizeKSubsequences/MaximumAndMinimumSumsOfAtMostSizeKSubsequencesSolution.cs";
 
     internal static IReadOnlyList<Relationship> All { get; } =
     [
@@ -6172,6 +6208,74 @@ internal static class CuratedProblemApplications
             typeof(PrefixKeyIndex),
             PrefixKeyIndex.SortedPathKeys,
             RemoveSubFoldersSource),
+        Partition(
+            (typeof(CountConnectedSubgraphsWithEvenNodeSumSolution),
+                nameof(CountConnectedSubgraphsWithEvenNodeSumSolution.CountEvenSumSubgraphsByDisjointSet)),
+            PartitionMaintenance.DenseIdentities,
+            ConnectedSubgraphsEvenSource),
+        Relationship.ReducesTo(
+            (typeof(MinimumPairRemovalToSortArrayISolution),
+                nameof(MinimumPairRemovalToSortArrayISolution.MinOperationsByLazyPairHeap)),
+            typeof(PriorityQueue),
+            PriorityQueue.LazyRemoval,
+            PairRemovalISource),
+        Relationship.ReducesTo(
+            (typeof(IncrementalMemoryLeakSolution), nameof(IncrementalMemoryLeakSolution.MemoryLeakByMaxHeap)),
+            typeof(PriorityQueue),
+            PriorityQueue.GreedyExtraction,
+            MemoryLeakSource),
+        Relationship.ReducesTo(
+            (typeof(MatchSubstringAfterReplacementSolution),
+                nameof(MatchSubstringAfterReplacementSolution.IsMatchByHashMapLookup)),
+            typeof(SuffixTextIndex),
+            SuffixTextIndex.ReplacementPairMatching,
+            ReplacementMatchSource),
+        Relationship.ReducesTo(
+            (typeof(LongestNiceSubstringSolution),
+                nameof(LongestNiceSubstringSolution.FindLongestNiceSubstringByDivideAndConquer)),
+            typeof(SuffixTextIndex),
+            SuffixTextIndex.CharacterSplitDivideConquer,
+            NiceSubstringSource),
+        Relationship.ReducesTo(
+            (typeof(LongestSubstringWithAtLeastKRepeatingCharactersSolution),
+                nameof(LongestSubstringWithAtLeastKRepeatingCharactersSolution.LongestByDivideAndConquer)),
+            typeof(SuffixTextIndex),
+            SuffixTextIndex.CharacterSplitDivideConquer,
+            AtLeastKSubstringSource),
+        Relationship.ReducesTo(
+            (typeof(LastDayWhereYouCanStillCrossSolution),
+                nameof(LastDayWhereYouCanStillCrossSolution.LatestDayToCrossByPredicateSearch)),
+            typeof(MonotoneBoundarySearch),
+            MonotoneBoundarySearch.ComputedFeasibility,
+            LastDayCrossSource),
+        Relationship.ReducesTo(
+            (typeof(MinimumNumberOfOperationsToMakeAllArrayElementsEqualToOneSolution),
+                nameof(MinimumNumberOfOperationsToMakeAllArrayElementsEqualToOneSolution.MinOperationsByEuclideanGcd)),
+            typeof(SlidingWindowMaintenance),
+            SlidingWindowMaintenance.ShortestWindow,
+            MakeOnesSource),
+        Relationship.ReducesTo(
+            (typeof(MaxChunksToMakeSortedSolution), nameof(MaxChunksToMakeSortedSolution.MaxChunksByRunningMaxScan)),
+            typeof(CandidateDominance),
+            CandidateDominance.SweepExtremeBound,
+            MaxChunksISource),
+        Relationship.ReducesTo(
+            (typeof(MaxChunksToMakeSortedIISolution),
+                nameof(MaxChunksToMakeSortedIISolution.MaxChunksByMonotonicStackMerge)),
+            typeof(CandidateDominance),
+            CandidateDominance.ChunkMergeBoundary,
+            MaxChunksIISource),
+        Relationship.ReducesTo(
+            (typeof(MaximizeActiveSectionWithTradeIISolution),
+                nameof(MaximizeActiveSectionWithTradeIISolution.MaxActiveAfterTradeByRangeMaxIndex)),
+            typeof(RangeAggregation),
+            RangeAggregation.HierarchicalHalving,
+            ActiveSectionSource),
+        Memoized(
+            (typeof(MaximumAndMinimumSumsOfAtMostSizeKSubsequencesSolution),
+                nameof(MaximumAndMinimumSumsOfAtMostSizeKSubsequencesSolution.SumByPascalTriangle)),
+            MemoizedRecurrence.DenseStates,
+            MaxMinSubseqSumsSource),
     ];
 
     private static Relationship Memoized(

@@ -94,4 +94,22 @@ internal sealed record SuffixTextIndex : Concept
         Title = "Prefix-suffix pair index",
         Change = "every prefix and suffix combination of each word is precomputed into a hash key mapping to the largest matching word index",
     };
+
+    // Matching allows each pattern position to match a source letter either literally or through
+    // a replacement-pair relation, checked by a hash lookup per position.
+    public static Variation ReplacementPairMatching { get; } = new()
+    {
+        Concept = typeof(SuffixTextIndex),
+        Title = "Replacement pair matching",
+        Change = "each pattern position matches a source character directly or through an allowed replacement pair checked by hash lookup",
+    };
+
+    // Any character whose count in a range is insufficient cannot appear in a valid substring, so
+    // the range splits around every occurrence of such a character and recurses on both sides.
+    public static Variation CharacterSplitDivideConquer { get; } = new()
+    {
+        Concept = typeof(SuffixTextIndex),
+        Title = "Character-split divide and conquer",
+        Change = "a character whose count cannot satisfy the property splits the range at its occurrences and both sides recurse",
+    };
 }

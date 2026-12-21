@@ -704,6 +704,18 @@ using DSAExperimentation.LeetCode.Solutions.DesignRideSharingSystem;
 using DSAExperimentation.LeetCode.Solutions.MaximumPartitionFactor;
 using DSAExperimentation.LeetCode.Solutions.MaximumFrequencyStack;
 using DSAExperimentation.LeetCode.Solutions.RemoveSubFoldersFromTheFilesystem;
+using DSAExperimentation.LeetCode.Solutions.CountConnectedSubgraphsWithEvenNodeSum;
+using DSAExperimentation.LeetCode.Solutions.MinimumPairRemovalToSortArrayI;
+using DSAExperimentation.LeetCode.Solutions.IncrementalMemoryLeak;
+using DSAExperimentation.LeetCode.Solutions.MatchSubstringAfterReplacement;
+using DSAExperimentation.LeetCode.Solutions.LongestNiceSubstring;
+using DSAExperimentation.LeetCode.Solutions.LongestSubstringWithAtLeastKRepeatingCharacters;
+using DSAExperimentation.LeetCode.Solutions.LastDayWhereYouCanStillCross;
+using DSAExperimentation.LeetCode.Solutions.MinimumNumberOfOperationsToMakeAllArrayElementsEqualToOne;
+using DSAExperimentation.LeetCode.Solutions.MaxChunksToMakeSorted;
+using DSAExperimentation.LeetCode.Solutions.MaxChunksToMakeSortedII;
+using DSAExperimentation.LeetCode.Solutions.MaximizeActiveSectionWithTradeII;
+using DSAExperimentation.LeetCode.Solutions.MaximumAndMinimumSumsOfAtMostSizeKSubsequences;
 
 namespace DSAExperimentation.Learning.Model;
 
@@ -5426,6 +5438,87 @@ internal static class ProblemSpecializations
             "Lexicographically sorted path key array",
             "Scan sorted keys comparing each against the last kept ancestor prefix",
             "Pairwise path containment scan, per-path traversal of a folder trie"),
+        EquivalencePartitionEntry(
+            typeof(CountConnectedSubgraphsWithEvenNodeSumSolution),
+            "For each non-empty subset mask, union edges whose endpoints both lie in the mask and check every kept node shares one root",
+            "Count connected induced subgraphs with even node sum",
+            "O(2^n × (n + e) α(n)) time, O(n) space per mask",
+            "With n at most 13, enumerating all subsets and unioning induced edges tests connectivity per mask; even sum is checked concurrently.",
+            "BFS per mask is O(2^n × (n + e)); dynamic programming over partitions could reduce enumeration but adds subset transitions."),
+        HeapEntry(
+            typeof(MinimumPairRemovalToSortArrayISolution),
+            "Min-heap of adjacent pair sums with lazy stale-entry validation; merging a pair updates only its two neighbors",
+            "Repeatedly merge the adjacent pair with smallest sum until sorted",
+            "O(n log n) time, O(n) space",
+            "Only local neighbors change after a merge, so lazy heap validation finds the next smallest live adjacent pair without rescanning the array.",
+            "Brute-force scanning all adjacent pairs per merge is O(n^2); a doubly linked list plus heap is the same structure with explicit node handles."),
+        HeapEntry(
+            typeof(IncrementalMemoryLeakSolution),
+            "Max-heap of the two remaining memory sticks; each second the larger stick pays i and is reinserted",
+            "Find when two growing memory sticks crash simulating incremental allocation",
+            "O(crashSecond log 2) time, O(1) space",
+            "Each round asks only for the stick with the most memory remaining, which a two-element max-heap answers from its root.",
+            "Comparing two ints directly is O(1) per round; a full simulation allocation queue is unnecessary for two sticks."),
+        SuffixIndexEntry(
+            typeof(MatchSubstringAfterReplacementSolution),
+            "Store allowed character replacement pairs in a hash set, then linear-scan pattern windows testing direct or paired equality",
+            "Decide whether a pattern matches a substring with allowed character replacements",
+            "O(n × m) time, O(allowed pairs) space",
+            "A pattern position matches a source character when equal or present as an allowed pair, so constant-time pair membership checks decide each alignment.",
+            "Preprocessing replacement masks per source character can reduce constant factors; KMP cannot directly handle nontransitive matching without automaton expansion."),
+        SuffixIndexEntry(
+            typeof(LongestNiceSubstringSolution),
+            "Divide and conquer: split the range at every character lacking either case, recurse both halves, return the longest nice one",
+            "Find the longest substring containing both uppercase and lowercase of every letter",
+            "O(n × alphabet) expected time, O(n) space",
+            "Any character without both cases in the current range cannot appear in a nice substring inside it, so splitting around such characters safely isolates valid ranges.",
+            "Brute force over every substring is O(n^3); sliding-window with letter-case counts can avoid recursion but must handle multiple case constraints."),
+        SuffixIndexEntry(
+            typeof(LongestSubstringWithAtLeastKRepeatingCharactersSolution),
+            "Divide and conquer: any character with fewer than k occurrences in the range splits it at every occurrence",
+            "Find the longest substring where every character occurs at least k times",
+            "O(n × alphabet) expected time, O(n) space",
+            "A character below k occurrences in the current range cannot appear in any valid substring within it, so splitting on that character reduces the problem.",
+            "Brute force over all substrings tracking counts is O(n^2); enumerating at most 26 distinct-character windows gives a sliding-window alternative."),
+        BoundaryEntry(
+            typeof(LastDayWhereYouCanStillCrossSolution),
+            "Binary search the last day where the grid remains crossable top to bottom, probing with connectivity reduction",
+            "Find the last day a grid can still be crossed after daily flooding",
+            "O(rows × cols × log(rows × cols)) time, O(rows × cols) space",
+            "Crossability is monotone in the day, so last-true binary search needs only logarithmic connectivity probes, each a flood over land cells.",
+            "Processing floods backward with union-find until top and bottom connect gives near-linear time; manual bisection is the baseline arm."),
+        SlidingWindowEntry(
+            typeof(MinimumNumberOfOperationsToMakeAllArrayElementsEqualToOneSolution),
+            "Shortest contiguous window whose gcd is 1 via gcd feasibility shrinking; collapse it then spread the one",
+            "Find the fewest gcd-neighbor operations to make all array elements one",
+            "O(n × log(maxValue) × length) time, O(1) space",
+            "Once any subarray gcd reaches 1 it can be collapsed into a 1, and the shortest such window minimizes the operation count.",
+            "Precomputing sparse-table gcds with binary search finds the shortest window in O(n log n); checking every window directly is O(n^2)."),
+        CandidateDominanceEntry(
+            typeof(MaxChunksToMakeSortedSolution),
+            "Running maximum plus index: a chunk closes whenever prefix maximum equals the index",
+            "Find the maximum number of chunks to sort a permutation independently",
+            "O(n) time, O(1) space",
+            "For a permutation, prefix maximum equal to its index means the prefix contains exactly 0..index and can be cut as a complete sorted chunk.",
+            "Rescanning every prefix maximum from scratch is O(n^2); sorting positions and checking reach gives O(n log n)."),
+        CandidateDominanceEntry(
+            typeof(MaxChunksToMakeSortedIISolution),
+            "Monotonic stack stores each chunk's maximum; a smaller arriving value merges all chunks whose maximum exceeds it",
+            "Find the maximum number of sortable chunks when values may repeat",
+            "O(n) time, O(n) space",
+            "With duplicates, chunk boundaries depend on values; a monotonic stack merges any chunks whose maxima exceed the arriving value, leaving the final chunk count.",
+            "Rescanning suffix minima per boundary is O(n^2); sorting and prefix maxima computes chunk counts in O(n log n)."),
+        RangeAggregationEntry(
+            typeof(MaximizeActiveSectionWithTradeIISolution),
+            "Precompute run-length arrays with range maximum indexes so each query finds the best one-runs and zero-runs pair quickly",
+            "Find the maximum active section after one trade within each queried substring",
+            "O((n + q) log n) time, O(n) space",
+            "The best trade decomposes into prefix/suffix cumulative arrays plus range maxima over buy/sell runs, which segment tree range queries answer per interval.",
+            "Per-query run scans are O(nq); precomputing prefix maxima and segment trees reduces each query to logarithmic range lookups."),
+        MemoizedEntry(
+            typeof(MaximumAndMinimumSumsOfAtMostSizeKSubsequencesSolution),
+            "Row-sum binomial table T[i] = sum over j <= k-1 of C(i,j) weighted by sorted element contributions",
+            "Sum maximum and minimum values over all subsequences of size at most k"),
     ];
 
     internal static ProblemSpecialization? Of(Type solutionType) =>
