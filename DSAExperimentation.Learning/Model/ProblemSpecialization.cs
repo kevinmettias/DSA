@@ -562,6 +562,18 @@ using DSAExperimentation.LeetCode.Solutions.FindModeInBinarySearchTree;
 using DSAExperimentation.LeetCode.Solutions.FindElementsInAContaminatedBinaryTree;
 using DSAExperimentation.LeetCode.Solutions.ConvertSortedArrayToBinarySearchTree;
 using DSAExperimentation.LeetCode.Solutions.ConstructBinaryTreeFromPreorderAndInorderTraversal;
+using DSAExperimentation.LeetCode.Solutions.CheckIfThereIsAValidPathInAGrid;
+using DSAExperimentation.LeetCode.Solutions.JumpGameII;
+using DSAExperimentation.LeetCode.Solutions.JumpGameIII;
+using DSAExperimentation.LeetCode.Solutions.JumpGameIV;
+using DSAExperimentation.LeetCode.Solutions.KthSmallestInLexicographicalOrder;
+using DSAExperimentation.LeetCode.Solutions.LexicographicalNumbers;
+using DSAExperimentation.LeetCode.Solutions.MaximumNumberOfFishInAGrid;
+using DSAExperimentation.LeetCode.Solutions.MaximumNumberOfPointsFromGridQueries;
+using DSAExperimentation.LeetCode.Solutions.MinimumNumberOfDaysToDisconnectIsland;
+using DSAExperimentation.LeetCode.Solutions.MinimumOneBitOperationsToMakeIntegersZero;
+using DSAExperimentation.LeetCode.Solutions.MinimumScoreOfAPathBetweenTwoCities;
+using DSAExperimentation.LeetCode.Solutions.ContainVirus;
 
 namespace DSAExperimentation.Learning.Model;
 
@@ -4318,6 +4330,90 @@ internal static class ProblemSpecializations
             "O(n) time with an index map, O(n) space",
             "Preorder fixes each subtree's root first and inorder divides keys around that root, so the two segment splits reconstruct both subtrees recursively.",
             "Scanning inorder linearly per recursive call is O(n^2); stack-based reconstruction without recursion also works in O(n)."),
+        FrontierEntry(
+            typeof(CheckIfThereIsAValidPathInAGridSolution),
+            "DFS follows open street connections matching each cell's allowed directions",
+            "Decide whether a path connects the top-left and bottom-right cells of a street grid",
+            "O(rows × cols) time, O(rows × cols) space",
+            "Each cell exposes a fixed pair of directions, so traversing only mutually open edges explores the reachable component once from the start.",
+            "BFS with a queue level finds the same reachability; unioning adjacent open cells answers connectivity without recursion."),
+        FrontierEntry(
+            typeof(JumpGameIISolution),
+            "BFS layers by jump count: each layer expands all indices reachable within the current jump budget",
+            "Find the minimum number of jumps to reach the last index",
+            "O(n) time, O(1) space with greedy frontier bound",
+            "Every index reachable in one more jump forms the next layer, so breadth-first expansion layer by layer gives the minimum jump count.",
+            "A greedy two-pointer tracks the farthest reach per layer with constant space; repeated relaxation over all edges is slower."),
+        FrontierEntry(
+            typeof(JumpGameIIISolution),
+            "DFS over jump targets i ± arr[i] stopping when a zero is reached or all reachable indices are visited",
+            "Decide whether a start index can reach any index with value zero by jumps",
+            "O(n) time, O(n) space",
+            "At most two successors leave each index, and a visited set prevents revisits, so one flood explores the reachable component.",
+            "A stack or queue walk performs the same exploration iteratively; memoized recursion avoids the visited array overhead."),
+        FrontierEntry(
+            typeof(JumpGameIVSolution),
+            "Multi-edge BFS over index jumps plus value-group shortcut edges, pruning a value group after first expansion",
+            "Find the minimum jumps to reach the last index when equal values share edges",
+            "O(n) time, O(n) space",
+            "All edges have unit cost, so BFS gives minimum jumps, and expanding each value group once keeps total work linear.",
+            "A plain BFS that revisits each equal-value group per node could be quadratic; Dijkstra is unnecessary because edges are unweighted."),
+        FrontierEntry(
+            typeof(KthSmallestInLexicographicalOrderSolution),
+            "Depth-first preorder over the implicit base-10 prefix tree skips whole subtrees by size counts",
+            "Find the k-th smallest number in lexicographical order from one to n",
+            "O(log n × digits) time, O(digits) space",
+            "Lexicographic order is exactly pre-order of the decimal trie, and subtree size counts skip entire prefix blocks without enumerating them.",
+            "Generating and sorting all numbers is O(n log n); iterative preorder traversal visits O(k) numbers."),
+        FrontierEntry(
+            typeof(LexicographicalNumbersSolution),
+            "Depth-first traversal of the implicit base-10 digit tree emits numbers in lexicographical order",
+            "List numbers from one to n in lexicographical order",
+            "O(n) time, O(n) output space",
+            "Each number's children are its ten prefixed extensions, so recursive pre-order visits every number once in lexicographic order.",
+            "Sorting string representations is O(n log n × digits); the digit-tree DFS skips materializing strings."),
+        FrontierEntry(
+            typeof(MaximumNumberOfFishInAGridSolution),
+            "Flood fill each water component and sum its fish, returning the maximum component sum",
+            "Find the maximum fish collectable from one connected water component",
+            "O(rows × cols) time, O(rows × cols) space",
+            "Movement is confined to 4-connected water cells, so each component's total fish is independent and one flood per component finds the maximum.",
+            "Union-find could aggregate component sums offline; repeating a flood per starting cell is O((rows × cols)^2)."),
+        FrontierEntry(
+            typeof(MaximumNumberOfPointsFromGridQueriesSolution),
+            "Priority queue frontier expands cells in increasing value order while answering queries up to each threshold",
+            "Find the number of cells reachable below a threshold for each grid query",
+            "O(rows × cols × log(rows × cols) + q log q) time, O(rows × cols + q) space",
+            "A cell becomes reachable only after every lower-valued barrier on a path is opened, so a min-heap frontier processes cells in exactly the threshold order queries ask.",
+            "Per-query flood fill is O(q × rows × cols); offline union-find sorting cells by value also answers thresholds in near-linear time."),
+        FrontierEntry(
+            typeof(MinimumNumberOfDaysToDisconnectIslandSolution),
+            "DFS counts connected land components; zero or multiple components need no removal, else test articulation cells for two-component splits",
+            "Find the minimum days to disconnect an island grid",
+            "O((rows × cols)^2) worst case time, O(rows × cols) space",
+            "Disconnecting a single connected island needs at most two removals, and articulation-point checks determine whether one removal already splits the land.",
+            "Tarjan low-link articulation detection finds cut vertices in linear time; per-cell flood tests are simpler for small grids."),
+        FrontierEntry(
+            typeof(MinimumOneBitOperationsToMakeIntegersZeroSolution),
+            "Breadth-first search over bit-operation transitions finds the shortest path to zero",
+            "Find the minimum bit operations to reduce a number to zero",
+            "O(2^bits) states time, O(2^bits) space worst case, or O(bits) closed form",
+            "The bit operations define an implicit unweighted graph of non-negative integers, so BFS finds the shortest sequence to zero.",
+            "The inverse Gray code formula computes the same distance in O(bits) directly; bidirectional BFS reduces explored states."),
+        EquivalencePartitionEntry(
+            typeof(MinimumScoreOfAPathBetweenTwoCitiesSolution),
+            "Union all roads into city components, then take the minimum edge weight inside city one's component",
+            "Find the minimum road score on a path between two cities allowing revisits",
+            "O((v + e) α(v)) time, O(v) space",
+            "A path may detour along any road inside the source component, so the answer is the smallest edge weight in that connected component.",
+            "Flood fill the component and track its minimum edge weight directly; recomputing connectivity per query is quadratic."),
+        FrontierEntry(
+            typeof(ContainVirusSolution),
+            "Per round, label infected regions by flood fill, score their threatened neighbours, wall the most threatening region, and spread the rest",
+            "Find the minimum walls needed to contain a spreading virus",
+            "O(rounds × rows × cols) time, O(rows × cols) space",
+            "Each round's regions are disjoint connected components, so independent flood fills identify threats and simultaneously spread to the remaining unblocked regions.",
+            "Naive recursive flood variants repeat region discovery without sharing visited marks; union-find per round is possible but reinitialization dominates."),
     ];
 
     internal static ProblemSpecialization? Of(Type solutionType) =>

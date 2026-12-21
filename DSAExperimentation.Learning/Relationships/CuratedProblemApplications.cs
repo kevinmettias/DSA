@@ -536,6 +536,18 @@ using DSAExperimentation.LeetCode.Solutions.FindModeInBinarySearchTree;
 using DSAExperimentation.LeetCode.Solutions.FindElementsInAContaminatedBinaryTree;
 using DSAExperimentation.LeetCode.Solutions.ConvertSortedArrayToBinarySearchTree;
 using DSAExperimentation.LeetCode.Solutions.ConstructBinaryTreeFromPreorderAndInorderTraversal;
+using DSAExperimentation.LeetCode.Solutions.CheckIfThereIsAValidPathInAGrid;
+using DSAExperimentation.LeetCode.Solutions.JumpGameII;
+using DSAExperimentation.LeetCode.Solutions.JumpGameIII;
+using DSAExperimentation.LeetCode.Solutions.JumpGameIV;
+using DSAExperimentation.LeetCode.Solutions.KthSmallestInLexicographicalOrder;
+using DSAExperimentation.LeetCode.Solutions.LexicographicalNumbers;
+using DSAExperimentation.LeetCode.Solutions.MaximumNumberOfFishInAGrid;
+using DSAExperimentation.LeetCode.Solutions.MaximumNumberOfPointsFromGridQueries;
+using DSAExperimentation.LeetCode.Solutions.MinimumNumberOfDaysToDisconnectIsland;
+using DSAExperimentation.LeetCode.Solutions.MinimumOneBitOperationsToMakeIntegersZero;
+using DSAExperimentation.LeetCode.Solutions.MinimumScoreOfAPathBetweenTwoCities;
+using DSAExperimentation.LeetCode.Solutions.ContainVirus;
 using DSAExperimentation.LeetCode.Solutions.IPO;
 using DSAExperimentation.LeetCode.Solutions.KClosestPointsToOrigin;
 using DSAExperimentation.LeetCode.Solutions.KthLargestElement;
@@ -2012,6 +2024,30 @@ internal static class CuratedProblemApplications
         "DSAExperimentation.LeetCode.Solutions/ConvertSortedArrayToBinarySearchTree/ConvertSortedArrayToBinarySearchTreeSolution.cs";
     private const string PreorderInorderSource =
         "DSAExperimentation.LeetCode.Solutions/ConstructBinaryTreeFromPreorderAndInorderTraversal/ConstructBinaryTreeFromPreorderAndInorderTraversalSolution.cs";
+    private const string ValidPathGridSource =
+        "DSAExperimentation.LeetCode.Solutions/CheckIfThereIsAValidPathInAGrid/CheckIfThereIsAValidPathInAGridSolution.cs";
+    private const string JumpGameIISource =
+        "DSAExperimentation.LeetCode.Solutions/JumpGameII/JumpGameIISolution.cs";
+    private const string JumpGameIIISource =
+        "DSAExperimentation.LeetCode.Solutions/JumpGameIII/JumpGameIIISolution.cs";
+    private const string JumpGameIVSource =
+        "DSAExperimentation.LeetCode.Solutions/JumpGameIV/JumpGameIVSolution.cs";
+    private const string KthLexicographicalSource =
+        "DSAExperimentation.LeetCode.Solutions/KthSmallestInLexicographicalOrder/KthSmallestInLexicographicalOrderSolution.cs";
+    private const string LexicalNumbersSource =
+        "DSAExperimentation.LeetCode.Solutions/LexicographicalNumbers/LexicographicalNumbersSolution.cs";
+    private const string MaxFishGridSource =
+        "DSAExperimentation.LeetCode.Solutions/MaximumNumberOfFishInAGrid/MaximumNumberOfFishInAGridSolution.cs";
+    private const string GridQueryPointsSource =
+        "DSAExperimentation.LeetCode.Solutions/MaximumNumberOfPointsFromGridQueries/MaximumNumberOfPointsFromGridQueriesSolution.cs";
+    private const string DisconnectIslandSource =
+        "DSAExperimentation.LeetCode.Solutions/MinimumNumberOfDaysToDisconnectIsland/MinimumNumberOfDaysToDisconnectIslandSolution.cs";
+    private const string BitOpsZeroSource =
+        "DSAExperimentation.LeetCode.Solutions/MinimumOneBitOperationsToMakeIntegersZero/MinimumOneBitOperationsToMakeIntegersZeroSolution.cs";
+    private const string PathMinScoreSource =
+        "DSAExperimentation.LeetCode.Solutions/MinimumScoreOfAPathBetweenTwoCities/MinimumScoreOfAPathBetweenTwoCitiesSolution.cs";
+    private const string ContainVirusSource =
+        "DSAExperimentation.LeetCode.Solutions/ContainVirus/ContainVirusSolution.cs";
 
     internal static IReadOnlyList<Relationship> All { get; } =
     [
@@ -4967,6 +5003,74 @@ internal static class CuratedProblemApplications
             typeof(BinaryTreeFold),
             BinaryTreeFold.TraversalReconstruction,
             PreorderInorderSource),
+        Relationship.ReducesTo(
+            (typeof(CheckIfThereIsAValidPathInAGridSolution),
+                nameof(CheckIfThereIsAValidPathInAGridSolution.HasValidPathByDepthFirstTraverse)),
+            typeof(FrontierExploration),
+            FrontierExploration.DepthOrder,
+            ValidPathGridSource),
+        Relationship.ReducesTo(
+            (typeof(JumpGameIISolution), nameof(JumpGameIISolution.MinJumpsByBreadthFirstDistances)),
+            typeof(FrontierExploration),
+            FrontierExploration.LevelOrder,
+            JumpGameIISource),
+        Relationship.ReducesTo(
+            (typeof(JumpGameIIISolution), nameof(JumpGameIIISolution.CanReachByDepthFirstSearch)),
+            typeof(FrontierExploration),
+            FrontierExploration.DepthOrder,
+            JumpGameIIISource),
+        Relationship.ReducesTo(
+            (typeof(JumpGameIVSolution), nameof(JumpGameIVSolution.MinJumpsByBfsWithGroupPruning)),
+            typeof(FrontierExploration),
+            FrontierExploration.LevelOrder,
+            JumpGameIVSource),
+        Relationship.ReducesTo(
+            (typeof(KthSmallestInLexicographicalOrderSolution),
+                nameof(KthSmallestInLexicographicalOrderSolution.FindKthNumberByDepthFirstTraversal)),
+            typeof(FrontierExploration),
+            FrontierExploration.DepthOrder,
+            KthLexicographicalSource),
+        Relationship.ReducesTo(
+            (typeof(LexicographicalNumbersSolution),
+                nameof(LexicographicalNumbersSolution.LexicalOrderByDepthFirstDigitTree)),
+            typeof(FrontierExploration),
+            FrontierExploration.DepthOrder,
+            LexicalNumbersSource),
+        Relationship.ReducesTo(
+            (typeof(MaximumNumberOfFishInAGridSolution),
+                nameof(MaximumNumberOfFishInAGridSolution.MaxFishByDepthFirstSearch)),
+            typeof(FrontierExploration),
+            FrontierExploration.DepthOrder,
+            MaxFishGridSource),
+        Relationship.ReducesTo(
+            (typeof(MaximumNumberOfPointsFromGridQueriesSolution),
+                nameof(MaximumNumberOfPointsFromGridQueriesSolution.MaxPointsByMinHeapFrontier)),
+            typeof(FrontierExploration),
+            FrontierExploration.PriorityOrder,
+            GridQueryPointsSource),
+        Relationship.ReducesTo(
+            (typeof(MinimumNumberOfDaysToDisconnectIslandSolution),
+                nameof(MinimumNumberOfDaysToDisconnectIslandSolution.MinDaysByDepthFirstSearch)),
+            typeof(FrontierExploration),
+            FrontierExploration.DepthOrder,
+            DisconnectIslandSource),
+        Relationship.ReducesTo(
+            (typeof(MinimumOneBitOperationsToMakeIntegersZeroSolution),
+                nameof(MinimumOneBitOperationsToMakeIntegersZeroSolution.MinimumOneBitOperationsByBreadthFirstSearch)),
+            typeof(FrontierExploration),
+            FrontierExploration.LevelOrder,
+            BitOpsZeroSource),
+        Partition(
+            (typeof(MinimumScoreOfAPathBetweenTwoCitiesSolution),
+                nameof(MinimumScoreOfAPathBetweenTwoCitiesSolution.MinScoreByDisjointSet)),
+            PartitionMaintenance.DenseIdentities,
+            PathMinScoreSource),
+        Relationship.ReducesTo(
+            (typeof(ContainVirusSolution),
+                nameof(ContainVirusSolution.MinimumWallsByDepthFirstSearchTraversal)),
+            typeof(FrontierExploration),
+            FrontierExploration.DepthOrder,
+            ContainVirusSource),
     ];
 
     private static Relationship Memoized(

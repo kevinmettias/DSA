@@ -404,6 +404,10 @@ strategies whose code reaches it, or both.
   - constraints: 2 <= n <= 10^5; 0 <= edges.length <= 10^5; edges[i].length == 3; 0 <= ui, vi <= n - 1; ui != vi; 0 <= wi <= 10^5; 1 <= query.length <= 10^5; query[i].length == 2; 0 <= si, ti <= n - 1; si != ti
   - `MinimumCostByUnionFind` [no role] — judged 95, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+- **[Minimum Score of a Path Between Two Cities](../Problems/minimum-score-of-a-path-between-two-cities.md)** (`minimum-score-of-a-path-between-two-cities`)
+  - constraints: 2 <= n <= 10^5; 1 <= roads.length <= 10^5; roads[i].length == 3; 1 <= ai, bi <= n; ai != bi; 1 <= distancei <= 10^4; There are no repeated edges.; There is at least one path between 1 and n.
+  - `MinScoreByDisjointSet` [no role] — judged 65, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 - **[Minimum Time for K Connected Components](../Problems/minimum-time-for-k-connected-components.md)** (`minimum-time-for-k-connected-components`)
   - constraints: 1 <= n <= 10^5; 0 <= edges.length <= 10^5; edges[i] = [ui, vi, timei]; 0 <= ui, vi < n; ui != vi; 1 <= timei <= 10^9; 1 <= k <= n; There are no duplicate edges.
   - `MinTimeByDescendingUnionFind` [no role] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0

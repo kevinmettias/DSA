@@ -23,7 +23,9 @@ it keeps.
 
 ### Depth order
 
+- [Check if There is a Valid Path in a Grid](https://leetcode.com/problems/check-if-there-is-a-valid-path-in-a-grid/) · [study page](../Problems/check-if-there-is-a-valid-path-in-a-grid.md)
 - [Clone Graph](https://leetcode.com/problems/clone-graph/) · [study page](../Problems/clone-graph.md)
+- [Contain Virus](https://leetcode.com/problems/contain-virus/) · [study page](../Problems/contain-virus.md)
 - [Count Sub Islands](https://leetcode.com/problems/count-sub-islands/) · [study page](../Problems/count-sub-islands.md)
 - [Course Schedule](https://leetcode.com/problems/course-schedule/) · [study page](../Problems/course-schedule.md)
 - [Critical Connections in a Network](https://leetcode.com/problems/critical-connections-in-a-network/) · [study page](../Problems/critical-connections-in-a-network.md)
@@ -31,7 +33,12 @@ it keeps.
 - [Evaluate Division](https://leetcode.com/problems/evaluate-division/) · [study page](../Problems/evaluate-division.md)
 - [Find Eventual Safe States](https://leetcode.com/problems/find-eventual-safe-states/) · [study page](../Problems/find-eventual-safe-states.md)
 - [Is Graph Bipartite?](https://leetcode.com/problems/is-graph-bipartite/) · [study page](../Problems/is-graph-bipartite.md)
+- [Jump Game III](https://leetcode.com/problems/jump-game-iii/) · [study page](../Problems/jump-game-iii.md)
+- [K-th Smallest in Lexicographical Order](https://leetcode.com/problems/k-th-smallest-in-lexicographical-order/) · [study page](../Problems/k-th-smallest-in-lexicographical-order.md)
+- [Lexicographical Numbers](https://leetcode.com/problems/lexicographical-numbers/) · [study page](../Problems/lexicographical-numbers.md)
 - [Max Area of Island](https://leetcode.com/problems/max-area-of-island/) · [study page](../Problems/max-area-of-island.md)
+- [Maximum Number of Fish in a Grid](https://leetcode.com/problems/maximum-number-of-fish-in-a-grid/) · [study page](../Problems/maximum-number-of-fish-in-a-grid.md)
+- [Minimum Number of Days to Disconnect Island](https://leetcode.com/problems/minimum-number-of-days-to-disconnect-island/) · [study page](../Problems/minimum-number-of-days-to-disconnect-island.md)
 - [Number of Closed Islands](https://leetcode.com/problems/number-of-closed-islands/) · [study page](../Problems/number-of-closed-islands.md)
 - [Number of Enclaves](https://leetcode.com/problems/number-of-enclaves/) · [study page](../Problems/number-of-enclaves.md)
 - [Possible Bipartition](https://leetcode.com/problems/possible-bipartition/) · [study page](../Problems/possible-bipartition.md)
@@ -49,10 +56,13 @@ it keeps.
 - [Course Schedule IV](https://leetcode.com/problems/course-schedule-iv/) · [study page](../Problems/course-schedule-iv.md)
 - [Find All Possible Recipes from Given Supplies](https://leetcode.com/problems/find-all-possible-recipes-from-given-supplies/) · [study page](../Problems/find-all-possible-recipes-from-given-supplies.md)
 - [Frequencies of Shortest Supersequences](https://leetcode.com/problems/frequencies-of-shortest-supersequences/) · [study page](../Problems/frequencies-of-shortest-supersequences.md)
+- [Jump Game II](https://leetcode.com/problems/jump-game-ii/) · [study page](../Problems/jump-game-ii.md)
+- [Jump Game IV](https://leetcode.com/problems/jump-game-iv/) · [study page](../Problems/jump-game-iv.md)
 - [Largest Color Value in a Directed Graph](https://leetcode.com/problems/largest-color-value-in-a-directed-graph/) · [study page](../Problems/largest-color-value-in-a-directed-graph.md)
 - [Loud and Rich](https://leetcode.com/problems/loud-and-rich/) · [study page](../Problems/loud-and-rich.md)
 - [Minimum Genetic Mutation](https://leetcode.com/problems/minimum-genetic-mutation/) · [study page](../Problems/minimum-genetic-mutation.md)
 - [Minimum Height Trees](https://leetcode.com/problems/minimum-height-trees/) · [study page](../Problems/minimum-height-trees.md)
+- [Minimum One Bit Operations to Make Integers Zero](https://leetcode.com/problems/minimum-one-bit-operations-to-make-integers-zero/) · [study page](../Problems/minimum-one-bit-operations-to-make-integers-zero.md)
 - [Number of Islands](https://leetcode.com/problems/number-of-islands/) · [study page](../Problems/number-of-islands.md)
 - [Open the Lock](https://leetcode.com/problems/open-the-lock/) · [study page](../Problems/open-the-lock.md)
 - [Pacific Atlantic Water Flow](https://leetcode.com/problems/pacific-atlantic-water-flow/) · [study page](../Problems/pacific-atlantic-water-flow.md)
@@ -70,6 +80,7 @@ it keeps.
 ### Priority order
 
 - [Cheapest Flights Within K Stops](https://leetcode.com/problems/cheapest-flights-within-k-stops/) · [study page](../Problems/cheapest-flights-within-k-stops.md)
+- [Maximum Number of Points From Grid Queries](https://leetcode.com/problems/maximum-number-of-points-from-grid-queries/) · [study page](../Problems/maximum-number-of-points-from-grid-queries.md)
 - [Network Delay Time](https://leetcode.com/problems/network-delay-time/) · [study page](../Problems/network-delay-time.md)
 - [Trapping Rain Water II](https://leetcode.com/problems/trapping-rain-water-ii/) · [study page](../Problems/trapping-rain-water-ii.md)
 

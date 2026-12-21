@@ -260,9 +260,17 @@ strategies whose code reaches it, or both.
 
 ### Depth order
 
+- **[Check if There is a Valid Path in a Grid](../Problems/check-if-there-is-a-valid-path-in-a-grid.md)** (`check-if-there-is-a-valid-path-in-a-grid`)
+  - constraints: m == grid.length; n == grid[i].length; 1 <= m, n <= 300; 1 <= grid[i][j] <= 6
+  - `HasValidPathByDepthFirstTraverse` [no role] — judged 77, differential 3, execution only 0, not applicable 0, skipped 0, failed 0
+
 - **[Clone Graph](../Problems/clone-graph.md)** (`clone-graph`)
   - constraints: The number of nodes in the graph is in the range [0, 100].; 1 <= Node.val <= 100; Node.val is unique for each node.; There are no repeated edges and no self-loops in the graph.; The Graph is connected and all nodes can be visited starting from the given node.
   - `CloneByHashMapDfs` [no role] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Contain Virus](../Problems/contain-virus.md)** (`contain-virus`)
+  - constraints: m == isInfected.length; n == isInfected[i].length; 1 <= m, n <= 50; isInfected[i][j] is either 0 or 1.; There is always a contiguous viral region throughout the described process that will infect strictly more uncontaminated squares in the next round.
+  - `MinimumWallsByDepthFirstSearchTraversal` [no role] — judged 58, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Count Sub Islands](../Problems/count-sub-islands.md)** (`count-sub-islands`)
   - constraints: m == grid1.length == grid2.length; n == grid1[i].length == grid2[i].length; 1 <= m, n <= 500; grid1[i][j] and grid2[i][j] are either 0 or 1.
@@ -292,9 +300,29 @@ strategies whose code reaches it, or both.
   - constraints: graph.length == n; 1 <= n <= 100; 0 <= graph[u].length < n; 0 <= graph[u][i] <= n - 1; graph[u] does not contain u.; All the values of graph[u] are unique.; If graph[u] contains v, then graph[v] contains u.
   - `IsBipartiteByColorArrayDfs` [no role] — judged 63, differential 0, execution only 0, not applicable 0, skipped 40, failed 0
 
+- **[Jump Game III](../Problems/jump-game-iii.md)** (`jump-game-iii`)
+  - constraints: 1 <= arr.length <= 5 * 10^4; 0 <= arr[i] < arr.length; 0 <= start < arr.length
+  - `CanReachByDepthFirstSearch` [no role] — judged 111, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[K-th Smallest in Lexicographical Order](../Problems/k-th-smallest-in-lexicographical-order.md)** (`k-th-smallest-in-lexicographical-order`)
+  - constraints: 1 <= k <= n <= 10^9
+  - `FindKthNumberByDepthFirstTraversal` [no role] — judged 20, differential 0, execution only 0, not applicable 0, skipped 74, failed 0
+
+- **[Lexicographical Numbers](../Problems/lexicographical-numbers.md)** (`lexicographical-numbers`)
+  - constraints: 1 <= n <= 5 * 10^4
+  - `LexicalOrderByDepthFirstDigitTree` [no role] — judged 37, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 - **[Max Area of Island](../Problems/max-area-of-island.md)** (`max-area-of-island`)
   - constraints: m == grid.length; n == grid[i].length; 1 <= m, n <= 50; grid[i][j] is either 0 or 1.
   - `MaxAreaByDepthFirstSearch` [no role] — judged 59, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Maximum Number of Fish in a Grid](../Problems/maximum-number-of-fish-in-a-grid.md)** (`maximum-number-of-fish-in-a-grid`)
+  - constraints: m == grid.length; n == grid[i].length; 1 <= m, n <= 10; 0 <= grid[i][j] <= 10
+  - `MaxFishByDepthFirstSearch` [no role] — judged 98, differential 0, execution only 0, not applicable 0, skipped 7, failed 0
+
+- **[Minimum Number of Days to Disconnect Island](../Problems/minimum-number-of-days-to-disconnect-island.md)** (`minimum-number-of-days-to-disconnect-island`)
+  - constraints: m == grid.length; n == grid[i].length; 1 <= m, n <= 30; grid[i][j] is either 0 or 1.
+  - `MinDaysByDepthFirstSearch` [no role] — judged 73, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Number of Closed Islands](../Problems/number-of-closed-islands.md)** (`number-of-closed-islands`)
   - constraints: 1 <= grid.length, grid[0].length <= 100; 0 <= grid[i][j] <=1
@@ -354,6 +382,14 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= words.length <= 256; words[i].length == 2; All strings in words will altogether be composed of no more than 16 unique lowercase letters.; All strings in words are unique.
   - `SupersequenceFrequenciesByTopologicalSort` [no role] — judged 107, differential 0, execution only 0, not applicable 0, skipped 19, failed 0
 
+- **[Jump Game II](../Problems/jump-game-ii.md)** (`jump-game-ii`)
+  - constraints: 1 <= nums.length <= 10^4; 0 <= nums[i] <= 1000; It's guaranteed that you can reach nums[n - 1].
+  - `MinJumpsByBreadthFirstDistances` [no role] — judged 35, differential 0, execution only 0, not applicable 0, skipped 8, failed 0
+
+- **[Jump Game IV](../Problems/jump-game-iv.md)** (`jump-game-iv`)
+  - constraints: 1 <= arr.length <= 5 * 10^4; -10^8 <= arr[i] <= 10^8
+  - `MinJumpsByBfsWithGroupPruning` [no role] — judged 59, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 - **[Largest Color Value in a Directed Graph](../Problems/largest-color-value-in-a-directed-graph.md)** (`largest-color-value-in-a-directed-graph`)
   - constraints: n == colors.length; m == edges.length; 1 <= n <= 10^5; 0 <= m <= 10^5; colors consists of lowercase English letters.; 0 <= aj, bj < n
   - `LargestPathValueByKahnsTopologicalSort` [no role] — judged 84, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
@@ -369,6 +405,10 @@ strategies whose code reaches it, or both.
 - **[Minimum Height Trees](../Problems/minimum-height-trees.md)** (`minimum-height-trees`)
   - constraints: 1 <= n <= 2 * 10^4; edges.length == n - 1; 0 <= ai, bi < n; ai != bi; All the pairs (ai, bi) are distinct.; The given input is guaranteed to be a tree and there will be no repeated edges.
   - `FindRootsByLeafPeeling` [no role] — judged 61, differential 0, execution only 0, not applicable 0, skipped 4, failed 0
+
+- **[Minimum One Bit Operations to Make Integers Zero](../Problems/minimum-one-bit-operations-to-make-integers-zero.md)** (`minimum-one-bit-operations-to-make-integers-zero`)
+  - constraints: 0 <= n <= 10^9
+  - `MinimumOneBitOperationsByBreadthFirstSearch` [no role] — judged 45, differential 0, execution only 0, not applicable 0, skipped 26, failed 0
 
 - **[Number of Islands](../Problems/number-of-islands.md)** (`number-of-islands`)
   - constraints: m == grid.length; n == grid[i].length; 1 <= m, n <= 300; grid[i][j] is '0' or '1'.
@@ -427,6 +467,10 @@ strategies whose code reaches it, or both.
 - **[Cheapest Flights Within K Stops](../Problems/cheapest-flights-within-k-stops.md)** (`cheapest-flights-within-k-stops`)
   - constraints: 2 <= n <= 100; 0 <= flights.length <= (n * (n - 1) / 2); flights[i].length == 3; 0 <= fromi, toi < n; fromi != toi; 1 <= pricei <= 10^4; There will not be any multiple flights between two cities.; 0 <= src, dst, k < n; src != dst
   - `FindCheapestPriceByDijkstraOverStopLayers` [no role] — judged 94, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Maximum Number of Points From Grid Queries](../Problems/maximum-number-of-points-from-grid-queries.md)** (`maximum-number-of-points-from-grid-queries`)
+  - constraints: m == grid.length; n == grid[i].length; 2 <= m, n <= 1000; 4 <= m * n <= 10^5; k == queries.length; 1 <= k <= 10^4; 1 <= grid[i][j], queries[i] <= 10^6
+  - `MaxPointsByMinHeapFrontier` [no role] — judged 97, differential 0, execution only 0, not applicable 0, skipped 6, failed 0
 
 - **[Network Delay Time](../Problems/network-delay-time.md)** (`network-delay-time`)
   - constraints: 1 <= k <= n <= 100; 1 <= times.length <= 6000; times[i].length == 3; 1 <= ui, vi <= n; ui != vi; 0 <= wi <= 100; All the pairs (ui, vi) are unique. (i.e., no multiple edges.)

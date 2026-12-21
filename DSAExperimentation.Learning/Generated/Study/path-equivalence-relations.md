@@ -36,6 +36,7 @@ each named for the identities its elements carry.
 - [Minimize Malware Spread](https://leetcode.com/problems/minimize-malware-spread/) · [study page](../Problems/minimize-malware-spread.md)
 - [Minimize Malware Spread II](https://leetcode.com/problems/minimize-malware-spread-ii/) · [study page](../Problems/minimize-malware-spread-ii.md)
 - [Minimum Cost Walk in Weighted Graph](https://leetcode.com/problems/minimum-cost-walk-in-weighted-graph/) · [study page](../Problems/minimum-cost-walk-in-weighted-graph.md)
+- [Minimum Score of a Path Between Two Cities](https://leetcode.com/problems/minimum-score-of-a-path-between-two-cities/) · [study page](../Problems/minimum-score-of-a-path-between-two-cities.md)
 - [Minimum Time for K Connected Components](https://leetcode.com/problems/minimum-time-for-k-connected-components/) · [study page](../Problems/minimum-time-for-k-connected-components.md)
 - [Number of Good Paths](https://leetcode.com/problems/number-of-good-paths/) · [study page](../Problems/number-of-good-paths.md)
 - [Number of Operations to Make Network Connected](https://leetcode.com/problems/number-of-operations-to-make-network-connected/) · [study page](../Problems/number-of-operations-to-make-network-connected.md)

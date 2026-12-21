@@ -536,6 +536,18 @@ using DSAExperimentation.LeetCode.Solutions.FindModeInBinarySearchTree;
 using DSAExperimentation.LeetCode.Solutions.FindElementsInAContaminatedBinaryTree;
 using DSAExperimentation.LeetCode.Solutions.ConvertSortedArrayToBinarySearchTree;
 using DSAExperimentation.LeetCode.Solutions.ConstructBinaryTreeFromPreorderAndInorderTraversal;
+using DSAExperimentation.LeetCode.Solutions.CheckIfThereIsAValidPathInAGrid;
+using DSAExperimentation.LeetCode.Solutions.JumpGameII;
+using DSAExperimentation.LeetCode.Solutions.JumpGameIII;
+using DSAExperimentation.LeetCode.Solutions.JumpGameIV;
+using DSAExperimentation.LeetCode.Solutions.KthSmallestInLexicographicalOrder;
+using DSAExperimentation.LeetCode.Solutions.LexicographicalNumbers;
+using DSAExperimentation.LeetCode.Solutions.MaximumNumberOfFishInAGrid;
+using DSAExperimentation.LeetCode.Solutions.MaximumNumberOfPointsFromGridQueries;
+using DSAExperimentation.LeetCode.Solutions.MinimumNumberOfDaysToDisconnectIsland;
+using DSAExperimentation.LeetCode.Solutions.MinimumOneBitOperationsToMakeIntegersZero;
+using DSAExperimentation.LeetCode.Solutions.MinimumScoreOfAPathBetweenTwoCities;
+using DSAExperimentation.LeetCode.Solutions.ContainVirus;
 using DSAExperimentation.LeetCode.Solutions.IPO;
 using DSAExperimentation.LeetCode.Solutions.KClosestPointsToOrigin;
 using DSAExperimentation.LeetCode.Solutions.KthLargestElement;
@@ -1115,5 +1127,17 @@ internal static class CuratedProblems
         typeof(FindElementsInAContaminatedBinaryTreeSolution),
         typeof(ConvertSortedArrayToBinarySearchTreeSolution),
         typeof(ConstructBinaryTreeFromPreorderAndInorderTraversalSolution),
+        typeof(CheckIfThereIsAValidPathInAGridSolution),
+        typeof(JumpGameIISolution),
+        typeof(JumpGameIIISolution),
+        typeof(JumpGameIVSolution),
+        typeof(KthSmallestInLexicographicalOrderSolution),
+        typeof(LexicographicalNumbersSolution),
+        typeof(MaximumNumberOfFishInAGridSolution),
+        typeof(MaximumNumberOfPointsFromGridQueriesSolution),
+        typeof(MinimumNumberOfDaysToDisconnectIslandSolution),
+        typeof(MinimumOneBitOperationsToMakeIntegersZeroSolution),
+        typeof(MinimumScoreOfAPathBetweenTwoCitiesSolution),
+        typeof(ContainVirusSolution),
     ];
 }
