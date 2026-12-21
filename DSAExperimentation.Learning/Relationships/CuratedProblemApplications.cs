@@ -158,6 +158,18 @@ using DSAExperimentation.LeetCode.Solutions.MinimumPartitionScore;
 using DSAExperimentation.LeetCode.Solutions.MinimumPossibleMaximumWaitingTime;
 using DSAExperimentation.LeetCode.Solutions.MinimumSumOfValuesByDividingArray;
 using DSAExperimentation.LeetCode.Solutions.PartitionToKEqualSumSubsets;
+using DSAExperimentation.LeetCode.Solutions.AirplaneSeatAssignmentProbability;
+using DSAExperimentation.LeetCode.Solutions.ChalkboardXorGame;
+using DSAExperimentation.LeetCode.Solutions.ConcatenatedDivisibility;
+using DSAExperimentation.LeetCode.Solutions.CountingBits;
+using DSAExperimentation.LeetCode.Solutions.FinalElementAfterSubarrayDeletions;
+using DSAExperimentation.LeetCode.Solutions.InverseCoinChange;
+using DSAExperimentation.LeetCode.Solutions.KthSmallestInstructions;
+using DSAExperimentation.LeetCode.Solutions.MaximizeNumberOfNiceDivisors;
+using DSAExperimentation.LeetCode.Solutions.MaximumNumberOfOperationsWithTheSameScoreII;
+using DSAExperimentation.LeetCode.Solutions.NimGame;
+using DSAExperimentation.LeetCode.Solutions.SelectCellsInGridWithMaximumScore;
+using DSAExperimentation.LeetCode.Solutions.SumGame;
 using DSAExperimentation.LeetCode.Solutions.IPO;
 using DSAExperimentation.LeetCode.Solutions.KClosestPointsToOrigin;
 using DSAExperimentation.LeetCode.Solutions.KthLargestElement;
@@ -662,6 +674,42 @@ internal static class CuratedProblemApplications
 
     private const string AntColonyRoomsSource =
         "DSAExperimentation.LeetCode.Solutions/CountWaysToBuildRoomsInAnAntColony/CountWaysToBuildRoomsInAnAntColonySolution.cs";
+
+    private const string AirplaneSeatSource =
+        "DSAExperimentation.LeetCode.Solutions/AirplaneSeatAssignmentProbability/AirplaneSeatAssignmentProbabilitySolution.cs";
+
+    private const string ChalkboardXorSource =
+        "DSAExperimentation.LeetCode.Solutions/ChalkboardXorGame/ChalkboardXorGameSolution.cs";
+
+    private const string ConcatenatedDivisibilitySource =
+        "DSAExperimentation.LeetCode.Solutions/ConcatenatedDivisibility/ConcatenatedDivisibilitySolution.cs";
+
+    private const string CountingBitsSource =
+        "DSAExperimentation.LeetCode.Solutions/CountingBits/CountingBitsSolution.cs";
+
+    private const string FinalElementSource =
+        "DSAExperimentation.LeetCode.Solutions/FinalElementAfterSubarrayDeletions/FinalElementAfterSubarrayDeletionsSolution.cs";
+
+    private const string InverseCoinChangeSource =
+        "DSAExperimentation.LeetCode.Solutions/InverseCoinChange/InverseCoinChangeSolution.cs";
+
+    private const string KthSmallestInstructionsSource =
+        "DSAExperimentation.LeetCode.Solutions/KthSmallestInstructions/KthSmallestInstructionsSolution.cs";
+
+    private const string NiceDivisorsSource =
+        "DSAExperimentation.LeetCode.Solutions/MaximizeNumberOfNiceDivisors/MaximizeNumberOfNiceDivisorsSolution.cs";
+
+    private const string SameScoreOperationsSource =
+        "DSAExperimentation.LeetCode.Solutions/MaximumNumberOfOperationsWithTheSameScoreII/MaximumNumberOfOperationsWithTheSameScoreIISolution.cs";
+
+    private const string NimGameSource =
+        "DSAExperimentation.LeetCode.Solutions/NimGame/NimGameSolution.cs";
+
+    private const string SelectCellsGridSource =
+        "DSAExperimentation.LeetCode.Solutions/SelectCellsInGridWithMaximumScore/SelectCellsInGridWithMaximumScoreSolution.cs";
+
+    private const string SumGameSource =
+        "DSAExperimentation.LeetCode.Solutions/SumGame/SumGameSolution.cs";
 
     private const string HouseRobberIISource =
         "DSAExperimentation.LeetCode.Solutions/HouseRobberII/HouseRobberIISolution.cs";
@@ -1526,6 +1574,61 @@ internal static class CuratedProblemApplications
             typeof(TreeFold),
             TreeFold.SubtreeOrderingCount,
             AntColonyRoomsSource),
+
+        Memoized(
+            (typeof(AirplaneSeatAssignmentProbabilitySolution),
+                nameof(AirplaneSeatAssignmentProbabilitySolution.NthPersonGetsNthSeatByMemoizedRecursion)),
+            MemoizedRecurrence.DictionaryStates,
+            AirplaneSeatSource),
+        Memoized(
+            (typeof(ChalkboardXorGameSolution), nameof(ChalkboardXorGameSolution.CanAliceWinByMemoizedRecursion)),
+            MemoizedRecurrence.DictionaryStates,
+            ChalkboardXorSource),
+        Memoized(
+            (typeof(ConcatenatedDivisibilitySolution),
+                nameof(ConcatenatedDivisibilitySolution.SmallestPermutationByBitmaskMemo)),
+            MemoizedRecurrence.DictionaryStates,
+            ConcatenatedDivisibilitySource),
+        Memoized(
+            (typeof(CountingBitsSolution), nameof(CountingBitsSolution.CountBitsByMemoizedRecurrence)),
+            MemoizedRecurrence.DictionaryStates,
+            CountingBitsSource),
+        Memoized(
+            (typeof(FinalElementAfterSubarrayDeletionsSolution),
+                nameof(FinalElementAfterSubarrayDeletionsSolution.FinalElementByMemoizedMinimax)),
+            MemoizedRecurrence.DictionaryStates,
+            FinalElementSource),
+        Memoized(
+            (typeof(InverseCoinChangeSolution), nameof(InverseCoinChangeSolution.FindDenominationsByMemoizedRecurrence)),
+            MemoizedRecurrence.DictionaryStates,
+            InverseCoinChangeSource),
+        Memoized(
+            (typeof(KthSmallestInstructionsSolution), nameof(KthSmallestInstructionsSolution.KthSmallestPathByMemoizedGreedy)),
+            MemoizedRecurrence.DictionaryStates,
+            KthSmallestInstructionsSource),
+        Memoized(
+            (typeof(MaximizeNumberOfNiceDivisorsSolution),
+                nameof(MaximizeNumberOfNiceDivisorsSolution.MaxNiceDivisorsByMemoizedRecurrence)),
+            MemoizedRecurrence.DictionaryStates,
+            NiceDivisorsSource),
+        Memoized(
+            (typeof(MaximumNumberOfOperationsWithTheSameScoreIISolution),
+                nameof(MaximumNumberOfOperationsWithTheSameScoreIISolution.MaxOperationsByMemoizedTwoPointer)),
+            MemoizedRecurrence.DictionaryStates,
+            SameScoreOperationsSource),
+        Memoized(
+            (typeof(NimGameSolution), nameof(NimGameSolution.CanWinByMemoizedRecursion)),
+            MemoizedRecurrence.DictionaryStates,
+            NimGameSource),
+        Memoized(
+            (typeof(SelectCellsInGridWithMaximumScoreSolution),
+                nameof(SelectCellsInGridWithMaximumScoreSolution.MaxScoreByBitmaskMemoization)),
+            MemoizedRecurrence.DictionaryStates,
+            SelectCellsGridSource),
+        Memoized(
+            (typeof(SumGameSolution), nameof(SumGameSolution.CanAliceWinByMemoizedRecursion)),
+            MemoizedRecurrence.DictionaryStates,
+            SumGameSource),
 
         Relationship.ReducesTo(
             (typeof(ReplaceWordsSolution), nameof(ReplaceWordsSolution.ReplaceByTrieWalk)),

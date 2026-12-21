@@ -158,6 +158,18 @@ using DSAExperimentation.LeetCode.Solutions.MinimumPartitionScore;
 using DSAExperimentation.LeetCode.Solutions.MinimumPossibleMaximumWaitingTime;
 using DSAExperimentation.LeetCode.Solutions.MinimumSumOfValuesByDividingArray;
 using DSAExperimentation.LeetCode.Solutions.PartitionToKEqualSumSubsets;
+using DSAExperimentation.LeetCode.Solutions.AirplaneSeatAssignmentProbability;
+using DSAExperimentation.LeetCode.Solutions.ChalkboardXorGame;
+using DSAExperimentation.LeetCode.Solutions.ConcatenatedDivisibility;
+using DSAExperimentation.LeetCode.Solutions.CountingBits;
+using DSAExperimentation.LeetCode.Solutions.FinalElementAfterSubarrayDeletions;
+using DSAExperimentation.LeetCode.Solutions.InverseCoinChange;
+using DSAExperimentation.LeetCode.Solutions.KthSmallestInstructions;
+using DSAExperimentation.LeetCode.Solutions.MaximizeNumberOfNiceDivisors;
+using DSAExperimentation.LeetCode.Solutions.MaximumNumberOfOperationsWithTheSameScoreII;
+using DSAExperimentation.LeetCode.Solutions.NimGame;
+using DSAExperimentation.LeetCode.Solutions.SelectCellsInGridWithMaximumScore;
+using DSAExperimentation.LeetCode.Solutions.SumGame;
 using DSAExperimentation.LeetCode.Solutions.IPO;
 using DSAExperimentation.LeetCode.Solutions.KClosestPointsToOrigin;
 using DSAExperimentation.LeetCode.Solutions.KthLargestElement;
@@ -359,5 +371,17 @@ internal static class CuratedProblems
         typeof(FairDistributionOfCookiesSolution),
         typeof(FindMinimumTimeToFinishAllJobsSolution),
         typeof(CountWaysToBuildRoomsInAnAntColonySolution),
+        typeof(AirplaneSeatAssignmentProbabilitySolution),
+        typeof(ChalkboardXorGameSolution),
+        typeof(ConcatenatedDivisibilitySolution),
+        typeof(CountingBitsSolution),
+        typeof(FinalElementAfterSubarrayDeletionsSolution),
+        typeof(InverseCoinChangeSolution),
+        typeof(KthSmallestInstructionsSolution),
+        typeof(MaximizeNumberOfNiceDivisorsSolution),
+        typeof(MaximumNumberOfOperationsWithTheSameScoreIISolution),
+        typeof(NimGameSolution),
+        typeof(SelectCellsInGridWithMaximumScoreSolution),
+        typeof(SumGameSolution),
     ];
 }

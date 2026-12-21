@@ -583,6 +583,10 @@ strategies whose code reaches it, or both.
   - constraints: m == grid.length; n == grid[i].length; 1 <= m, n <= 100; grid[i][j] is either '(' or ')'.
   - `HasValidPathByMemoizedRecursion` [no role] — judged 39, differential 0, execution only 0, not applicable 0, skipped 15, failed 0
 
+- **[Airplane Seat Assignment Probability](../Problems/airplane-seat-assignment-probability.md)** (`airplane-seat-assignment-probability`)
+  - constraints: 1 <= n <= 10^5
+  - `NthPersonGetsNthSeatByMemoizedRecursion` [no role] — judged 16, differential 0, execution only 0, not applicable 0, skipped 16, failed 0
+
 - **[All Possible Full Binary Trees](../Problems/all-possible-full-binary-trees.md)** (`all-possible-full-binary-trees`)
   - constraints: 1 <= n <= 20
   - `AllPossibleFullBinaryTreesByMemoizedNodeCount` [no role] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
@@ -619,6 +623,10 @@ strategies whose code reaches it, or both.
   - constraints: rows == grid.length; cols = grid[i].length; 1 <= rows, cols <= 8; grid[i][j] consist only of characters 'C', 'M', 'F', '.', and '#'.; There is only one of each character 'C', 'M', and 'F' in grid.; 1 <= catJump, mouseJump <= 8
   - `CanMouseWinByMemoizedRecursion` [no role] — judged 2, differential 0, execution only 0, not applicable 0, skipped 55, failed 0
 
+- **[Chalkboard XOR Game](../Problems/chalkboard-xor-game.md)** (`chalkboard-xor-game`)
+  - constraints: 1 <= nums.length <= 1000; 0 <= nums[i] < 2^16
+  - `CanAliceWinByMemoizedRecursion` [Restricted] — judged 46, differential 0, execution only 0, not applicable 1, skipped 60, failed 0 — domain `DSAExperimentation.LeetCode.Solutions.ChalkboardXorGame.ChalkboardXorGameDomain` (1 not applicable)
+
 - **[Cherry Pickup](../Problems/cherry-pickup.md)** (`cherry-pickup`)
   - constraints: n == grid.length; n == grid[i].length; 1 <= n <= 50; grid[i][j] is -1, 0, or 1.; grid[0][0] != -1; grid[n - 1][n - 1] != -1
   - `MaxCherriesByMemoizedRecursion` [no role] — judged 77, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
@@ -642,6 +650,10 @@ strategies whose code reaches it, or both.
 - **[Combination Sum IV](../Problems/combination-sum-iv.md)** (`combination-sum-iv`)
   - constraints: 1 <= nums.length <= 200; 1 <= nums[i] <= 1000; All the elements of nums are unique.; 1 <= target <= 1000
   - `CountCombinationsByMemoizedRecursion` [no role] — judged 71, differential 0, execution only 0, not applicable 0, skipped 42, failed 0
+
+- **[Concatenated Divisibility](../Problems/concatenated-divisibility.md)** (`concatenated-divisibility`)
+  - constraints: 1 <= nums.length <= 13; 1 <= nums[i] <= 10^5; 1 <= k <= 100
+  - `SmallestPermutationByBitmaskMemo` [no role] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Concatenated Words](../Problems/concatenated-words.md)** (`concatenated-words`)
   - constraints: 1 <= words.length <= 10^4; 1 <= words[i].length <= 30; words[i] consists of only lowercase English letters.; All the strings of words are unique.; 1 <= sum(words[i].length) <= 10^5
@@ -670,6 +682,10 @@ strategies whose code reaches it, or both.
 - **[Count the Number of Square-Free Subsets](../Problems/count-the-number-of-square-free-subsets.md)** (`count-the-number-of-square-free-subsets`)
   - constraints: 1 <= nums.length <= 1000; 1 <= nums[i] <= 30
   - `CountByBitmaskMemo` [no role] — judged 55, differential 0, execution only 0, not applicable 0, skipped 46, failed 0
+
+- **[Counting Bits](../Problems/counting-bits.md)** (`counting-bits`)
+  - constraints: 0 <= n <= 10^5
+  - `CountBitsByMemoizedRecurrence` [no role] — judged 33, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Decode Ways](../Problems/decode-ways.md)** (`decode-ways`)
   - constraints: 1 <= s.length <= 100; s contains only digits and may contain leading zero(s).
@@ -702,6 +718,10 @@ strategies whose code reaches it, or both.
 - **[Fibonacci Number](../Problems/fibonacci-number.md)** (`fibonacci-number`)
   - constraints: 0 <= n <= 30
   - `FibByMemoizedTopDown` [no role] — judged 17, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Final Element After Subarray Deletions](../Problems/final-element-after-subarray-deletions.md)** (`final-element-after-subarray-deletions`)
+  - constraints: 1 <= nums.length <= 10^5; 1 <= nums[i] <= 10^5
+  - `FinalElementByMemoizedMinimax` [no role] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Find All Good Strings](../Problems/find-all-good-strings.md)** (`find-all-good-strings`)
   - constraints: s1.length == n; s2.length == n; s1 <= s2; 1 <= n <= 500; 1 <= evil.length <= 50; All strings consist of lowercase English letters.
@@ -759,9 +779,17 @@ strategies whose code reaches it, or both.
   - constraints: 0 <= s1.length, s2.length <= 100; 0 <= s3.length <= 200; s1, s2, and s3 consist of lowercase English letters.
   - `IsInterleaveByMemoizedRecursion` [no role] — judged 132, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+- **[Inverse Coin Change](../Problems/inverse-coin-change.md)** (`inverse-coin-change`)
+  - constraints: 1 <= numWays.length <= 100; 0 <= numWays[i] <= 2 * 10^8
+  - `FindDenominationsByMemoizedRecurrence` [no role] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 - **[Jump Game V](../Problems/jump-game-v.md)** (`jump-game-v`)
   - constraints: 1 <= arr.length <= 1000; 1 <= arr[i] <= 10^5; 1 <= d <= arr.length
   - `MaxIndicesVisitedByMemoizedDfs` [no role] — judged 115, differential 0, execution only 0, not applicable 0, skipped 4, failed 0
+
+- **[Kth Smallest Instructions](../Problems/kth-smallest-instructions.md)** (`kth-smallest-instructions`)
+  - constraints: destination.length == 2; 1 <= row, column <= 15; 1 <= k <= nCr(row + column, row), where nCr(a, b) denotes a choose b​​​​​.
+  - `KthSmallestPathByMemoizedGreedy` [no role] — judged 85, differential 0, execution only 0, not applicable 0, skipped 5, failed 0
 
 - **[Last Stone Weight II](../Problems/last-stone-weight-ii.md)** (`last-stone-weight-ii`)
   - constraints: 1 <= stones.length <= 30; 1 <= stones[i] <= 100
@@ -787,6 +815,10 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= m, n <= 5; 0 <= introvertsCount, extrovertsCount <= min(m * n, 6)
   - `GetMaxGridHappinessByMemoizedProfileDp` [no role] — judged 102, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+- **[Maximize Number of Nice Divisors](../Problems/maximize-number-of-nice-divisors.md)** (`maximize-number-of-nice-divisors`)
+  - constraints: 1 <= primeFactors <= 10^9
+  - `MaxNiceDivisorsByMemoizedRecurrence` [no role] — judged 5, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 - **[Maximize the Number of Partitions After Operations](../Problems/maximize-the-number-of-partitions-after-operations.md)** (`maximize-the-number-of-partitions-after-operations`)
   - constraints: 1 <= s.length <= 10^4; s consists only of lowercase English letters.; 1 <= k <= 26
   - `MaxPartitionsByBitmaskMemo` [no role] — judged 113, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
@@ -806,6 +838,10 @@ strategies whose code reaches it, or both.
 - **[Maximum Number of Groups Getting Fresh Donuts](../Problems/maximum-number-of-groups-getting-fresh-donuts.md)** (`maximum-number-of-groups-getting-fresh-donuts`)
   - constraints: 1 <= batchSize <= 9; 1 <= groups.length <= 30; 1 <= groups[i] <= 10^9
   - `MaxHappyGroupsByMemoizedRecurrence` [no role] — judged 28, differential 0, execution only 0, not applicable 0, skipped 92, failed 0
+
+- **[Maximum Number of Operations With the Same Score II](../Problems/maximum-number-of-operations-with-the-same-score-ii.md)** (`maximum-number-of-operations-with-the-same-score-ii`)
+  - constraints: 2 <= nums.length <= 2000; 1 <= nums[i] <= 1000
+  - `MaxOperationsByMemoizedTwoPointer` [no role] — judged 111, differential 0, execution only 0, not applicable 0, skipped 2, failed 0
 
 - **[Maximum Points After Collecting Coins From All Nodes](../Problems/maximum-points-after-collecting-coins-from-all-nodes.md)** (`maximum-points-after-collecting-coins-from-all-nodes`)
   - constraints: n == coins.length; 2 <= n <= 10^5; 0 <= coins[i] <= 10^4; edges.length == n - 1; 0 <= edges[i][0], edges[i][1] < n; 0 <= k <= 10^4
@@ -887,6 +923,10 @@ strategies whose code reaches it, or both.
   - constraints: 0 <= k <= n <= 10^4; 1 <= maxPts <= 10^4
   - `ProbabilityByMemoizedRecursion` [no role] — judged 63, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+- **[Nim Game](../Problems/nim-game.md)** (`nim-game`)
+  - constraints: 1 <= n <= 2^31 - 1
+  - `CanWinByMemoizedRecursion` [no role] — judged 61, differential 0, execution only 0, not applicable 0, skipped 53, failed 0
+
 - **[Number of Beautiful Integers in the Range](../Problems/number-of-beautiful-integers-in-the-range.md)** (`number-of-beautiful-integers-in-the-range`)
   - constraints: 0 < low <= high <= 10^9; 0 < k <= 20
   - `CountByDigitDpMemo` [no role] — judged 97, differential 0, execution only 0, not applicable 0, skipped 2, failed 0
@@ -963,6 +1003,10 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= boxes.length <= 100; 1 <= boxes[i] <= 100
   - `MaxPointsByMemoizedRecursion` [no role] — judged 122, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+- **[Select Cells in Grid With Maximum Score](../Problems/select-cells-in-grid-with-maximum-score.md)** (`select-cells-in-grid-with-maximum-score`)
+  - constraints: 1 <= grid.length, grid[i].length <= 10; 1 <= grid[i][j] <= 100
+  - `MaxScoreByBitmaskMemoization` [no role] — judged 89, differential 0, execution only 0, not applicable 0, skipped 5, failed 0
+
 - **[Selling Pieces of Wood](../Problems/selling-pieces-of-wood.md)** (`selling-pieces-of-wood`)
   - constraints: 1 <= m, n <= 200; 1 <= prices.length <= 2 * 10^4; prices[i].length == 3; 1 <= hi <= m; 1 <= wi <= n; 1 <= pricei <= 10^6; All the shapes of wood (hi, wi) are pairwise distinct.
   - `SellingWoodByMemoizedRecursion` [no role] — judged 8, differential 0, execution only 0, not applicable 0, skipped 80, failed 0
@@ -1014,6 +1058,10 @@ strategies whose code reaches it, or both.
 - **[Stone Game VIII](../Problems/stone-game-viii.md)** (`stone-game-viii`)
   - constraints: n == stones.length; 2 <= n <= 10^5; -10^4 <= stones[i] <= 10^4
   - `MaxScoreDifferenceByMemoizedRecursion` [no role] — judged 73, differential 0, execution only 0, not applicable 0, skipped 4, failed 0
+
+- **[Sum Game](../Problems/sum-game.md)** (`sum-game`)
+  - constraints: 2 <= num.length <= 10^5; num.length is even.; num consists of only digits and '?'.
+  - `CanAliceWinByMemoizedRecursion` [no role] — judged 168, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Super Egg Drop](../Problems/super-egg-drop.md)** (`super-egg-drop`)
   - constraints: 1 <= k <= 100; 1 <= n <= 10^4

@@ -180,6 +180,18 @@ using DSAExperimentation.LeetCode.Solutions.MaximumStudentsTakingExam;
 using DSAExperimentation.LeetCode.Solutions.MinimumPartitionScore;
 using DSAExperimentation.LeetCode.Solutions.MinimumPossibleMaximumWaitingTime;
 using DSAExperimentation.LeetCode.Solutions.MinimumSumOfValuesByDividingArray;
+using DSAExperimentation.LeetCode.Solutions.AirplaneSeatAssignmentProbability;
+using DSAExperimentation.LeetCode.Solutions.ChalkboardXorGame;
+using DSAExperimentation.LeetCode.Solutions.ConcatenatedDivisibility;
+using DSAExperimentation.LeetCode.Solutions.CountingBits;
+using DSAExperimentation.LeetCode.Solutions.FinalElementAfterSubarrayDeletions;
+using DSAExperimentation.LeetCode.Solutions.InverseCoinChange;
+using DSAExperimentation.LeetCode.Solutions.KthSmallestInstructions;
+using DSAExperimentation.LeetCode.Solutions.MaximizeNumberOfNiceDivisors;
+using DSAExperimentation.LeetCode.Solutions.MaximumNumberOfOperationsWithTheSameScoreII;
+using DSAExperimentation.LeetCode.Solutions.NimGame;
+using DSAExperimentation.LeetCode.Solutions.SelectCellsInGridWithMaximumScore;
+using DSAExperimentation.LeetCode.Solutions.SumGame;
 
 namespace DSAExperimentation.Learning.Model;
 
@@ -1123,6 +1135,54 @@ internal static class ProblemSpecializations
             typeof(MinimumSumOfValuesByDividingArraySolution),
             "sum(index, groupIndex) = min over group ends whose bitwise AND matches andValues[groupIndex] of last element + sum(end + 1, groupIndex + 1)",
             "Partition the array into groups with specified bitwise AND values at minimum last-element sum"),
+        MemoizedEntry(
+            typeof(AirplaneSeatAssignmentProbabilitySolution),
+            "f(n) = (1 + sum over j = 2..n - 1 of f(j)) / n with f(1) = 1",
+            "Compute the last passenger's seat probability from the first passenger's displacement choices"),
+        MemoizedEntry(
+            typeof(ChalkboardXorGameSolution),
+            "win(remainingMask) = immediate win when board XOR is zero, otherwise exists an erased element leaving opponent losing",
+            "Decide the erase-number XOR game by subset minimax"),
+        MemoizedEntry(
+            typeof(ConcatenatedDivisibilitySolution),
+            "suffix(mask, remainder) = smallest feasible suffix ordering whose concatenation carries remainder to zero",
+            "Order numbers so concatenation is divisible by the divisor, lexicographically smallest"),
+        MemoizedEntry(
+            typeof(CountingBitsSolution),
+            "bits(i) = bits(i >> 1) + (i & 1)",
+            "Return every bit count from zero through the maximum"),
+        MemoizedEntry(
+            typeof(FinalElementAfterSubarrayDeletionsSolution),
+            "value(mask, aliceTurn) = max on Alice's turn and min on Bob's over every subarray deletion shorter than survivors",
+            "Value alternating subarray deletions until one element remains"),
+        MemoizedEntry(
+            typeof(InverseCoinChangeSolution),
+            "ways(remaining, coinIndex) = ways(remaining, coinIndex - 1) + ways(remaining - coin, coinIndex)",
+            "Recover a denomination set from its unbounded combination counts"),
+        MemoizedEntry(
+            typeof(KthSmallestInstructionsSolution),
+            "routes(v, h) = routes(v - 1, h) + routes(v, h - 1), comparing rank against routes with an H first",
+            "Construct the rank-th lexicographic route by cached binomial counts"),
+        MemoizedEntry(
+            typeof(MaximizeNumberOfNiceDivisorsSolution),
+            "maxProduct(remaining) = max(remaining, 2 × maxProduct(remaining - 2), 3 × maxProduct(remaining - 3))",
+            "Split the prime-factor budget into exponents maximizing their product"),
+        MemoizedEntry(
+            typeof(MaximumNumberOfOperationsWithTheSameScoreIISolution),
+            "operations(left, right, target) = max over matching first-pair, last-pair, or end-pair removals of 1 + operations(next window)",
+            "Count the most equal-score end deletions after fixing the first score"),
+        MemoizedEntry(
+            typeof(NimGameSolution),
+            "win(stones) = exists removal of 1, 2, or 3 stones leaving a losing pile",
+            "Decide winning positions in the one-to-three stone removal game"),
+        MemoizedEntry(
+            typeof(SelectCellsInGridWithMaximumScoreSolution),
+            "best(valueIndex, rowMask) = max over skipping value or claiming one free row containing it of value + best(next value, mask plus row)",
+            "Select at most one cell per row with globally unique values maximizing score"),
+        MemoizedEntry(
+            typeof(SumGameSolution),
+            "aliceWins(state) = on Alice's turn any digit fill wins; on Bob's turn all digit fills still win",
+            "Value alternating fills of question marks until the two half sums compare"),
     ];
 
     internal static ProblemSpecialization? Of(Type solutionType) =>
