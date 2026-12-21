@@ -14,8 +14,10 @@ public sealed partial class SliceConceptSectionsTests
         Assert.Equal(
             [
                 "Answer search over an integer range",
+                "Backtracking search",
                 "Binary-tree fold",
                 "DAG fold",
+                "Exact cover search",
                 "Graph fold",
                 "Lower bound over a sorted array",
                 "Memoized recurrence",

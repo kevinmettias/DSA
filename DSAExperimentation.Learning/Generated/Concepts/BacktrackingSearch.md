@@ -260,7 +260,61 @@ strategies whose code reaches it, or both.
 
 ## Problems
 
-- none
+### Every solution
+
+- **[Combination Sum](../Problems/combination-sum.md)** (`combination-sum`)
+  - constraints: 1 <= candidates.length <= 30; 2 <= candidates[i] <= 40; All elements of candidates are distinct.; 1 <= target <= 40
+  - `FindCombinationsByBacktracking` [no role] — judged 30, differential 0, execution only 0, not applicable 0, skipped 61, failed 0
+
+- **[Combination Sum II](../Problems/combination-sum-ii.md)** (`combination-sum-ii`)
+  - constraints: 1 <= candidates.length <= 100; 1 <= candidates[i] <= 50; 1 <= target <= 30
+  - `FindCombinationsByBacktracking` [no role] — judged 76, differential 0, execution only 0, not applicable 0, skipped 21, failed 0
+
+- **[Combination Sum III](../Problems/combination-sum-iii.md)** (`combination-sum-iii`)
+  - constraints: 2 <= k <= 9; 1 <= n <= 60
+  - `CombinationsByBacktrackEngine` [no role] — judged 57, differential 0, execution only 0, not applicable 0, skipped 5, failed 0
+
+- **[Generate Parentheses](../Problems/generate-parentheses.md)** (`generate-parentheses`)
+  - constraints: 1 <= n <= 8
+  - `GenerateByBacktracking` [no role] — judged 8, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Letter Combinations of a Phone Number](../Problems/letter-combinations-of-a-phone-number.md)** (`letter-combinations-of-a-phone-number`)
+  - constraints: 1 <= digits.length <= 4; digits[i] is a digit in the range ['2', '9'].
+  - `LetterCombinationsByBacktracking` [no role] — judged 75, differential 0, execution only 0, not applicable 0, skipped 4, failed 0
+
+- **[N-Queens](../Problems/n-queens.md)** (`n-queens`)
+  - constraints: 1 <= n <= 9
+  - `SolveByBacktrackEngine` [no role] — judged 8, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[N-Queens II](../Problems/n-queens-ii.md)** (`n-queens-ii`)
+  - constraints: 1 <= n <= 9
+  - `TotalNQueensByBacktrackSearch` [no role] — judged 9, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Palindrome Partitioning](../Problems/palindrome-partitioning.md)** (`palindrome-partitioning`)
+  - constraints: 1 <= s.length <= 16; s contains only lowercase English letters.
+  - `PartitionByBacktracking` [no role] — judged 109, differential 0, execution only 0, not applicable 0, skipped 19, failed 0
+
+- **[Permutations](../Problems/permutations.md)** (`permutations`)
+  - constraints: 1 <= nums.length <= 6; -10 <= nums[i] <= 10; All the integers of nums are unique.
+  - `PermuteByBacktracking` [no role] — judged 44, differential 0, execution only 0, not applicable 0, skipped 15, failed 0
+
+- **[Permutations II](../Problems/permutations-ii.md)** (`permutations-ii`)
+  - constraints: 1 <= nums.length <= 8; -10 <= nums[i] <= 10
+  - `PermuteUniqueByBacktracking` [no role] — judged 67, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
+
+- **[Subsets](../Problems/subsets.md)** (`subsets`)
+  - constraints: 1 <= nums.length <= 10; -10 <= nums[i] <= 10; All the numbers of nums are unique.
+  - `FindAllSubsetsByBacktrack` [no role] — judged 60, differential 0, execution only 0, not applicable 0, skipped 26, failed 0
+
+- **[Subsets II](../Problems/subsets-ii.md)** (`subsets-ii`)
+  - constraints: 1 <= nums.length <= 10; -10 <= nums[i] <= 10
+  - `FindAllSubsetsByBacktrackSkipDuplicates` [no role] — judged 93, differential 0, execution only 0, not applicable 0, skipped 5, failed 0
+
+### First solution
+
+- **[Word Search](../Problems/word-search.md)** (`word-search`)
+  - constraints: m == board.length; n = board[i].length; 1 <= m, n <= 6; 1 <= word.length <= 15; board and word consists of only lowercase and uppercase English letters.
+  - `CanTraceWordByBacktrack` [no role] — judged 14, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Proposed applications
 

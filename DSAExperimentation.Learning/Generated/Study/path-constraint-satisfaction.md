@@ -22,11 +22,22 @@ it uses.
 
 ### Every solution
 
-- none
+- [Combination Sum](https://leetcode.com/problems/combination-sum/) · [study page](../Problems/combination-sum.md)
+- [Combination Sum II](https://leetcode.com/problems/combination-sum-ii/) · [study page](../Problems/combination-sum-ii.md)
+- [Combination Sum III](https://leetcode.com/problems/combination-sum-iii/) · [study page](../Problems/combination-sum-iii.md)
+- [Generate Parentheses](https://leetcode.com/problems/generate-parentheses/) · [study page](../Problems/generate-parentheses.md)
+- [Letter Combinations of a Phone Number](https://leetcode.com/problems/letter-combinations-of-a-phone-number/) · [study page](../Problems/letter-combinations-of-a-phone-number.md)
+- [N-Queens](https://leetcode.com/problems/n-queens/) · [study page](../Problems/n-queens.md)
+- [N-Queens II](https://leetcode.com/problems/n-queens-ii/) · [study page](../Problems/n-queens-ii.md)
+- [Palindrome Partitioning](https://leetcode.com/problems/palindrome-partitioning/) · [study page](../Problems/palindrome-partitioning.md)
+- [Permutations](https://leetcode.com/problems/permutations/) · [study page](../Problems/permutations.md)
+- [Permutations II](https://leetcode.com/problems/permutations-ii/) · [study page](../Problems/permutations-ii.md)
+- [Subsets](https://leetcode.com/problems/subsets/) · [study page](../Problems/subsets.md)
+- [Subsets II](https://leetcode.com/problems/subsets-ii/) · [study page](../Problems/subsets-ii.md)
 
 ### First solution
 
-- none
+- [Word Search](https://leetcode.com/problems/word-search/) · [study page](../Problems/word-search.md)
 
 ## [Exact cover search](../Concepts/ExactCoverSearch.md)
 

@@ -70,6 +70,19 @@ using DSAExperimentation.LeetCode.Solutions.LongestSubstringWithoutRepeatingChar
 using DSAExperimentation.LeetCode.Solutions.MinimumWindowSubstring;
 using DSAExperimentation.LeetCode.Solutions.PermutationInString;
 using DSAExperimentation.LeetCode.Solutions.SubarrayProductLessThanK;
+using DSAExperimentation.LeetCode.Solutions.CombinationSum;
+using DSAExperimentation.LeetCode.Solutions.CombinationSumII;
+using DSAExperimentation.LeetCode.Solutions.CombinationSumIII;
+using DSAExperimentation.LeetCode.Solutions.GenerateParentheses;
+using DSAExperimentation.LeetCode.Solutions.LetterCombinationsOfAPhoneNumber;
+using DSAExperimentation.LeetCode.Solutions.NQueens;
+using DSAExperimentation.LeetCode.Solutions.NQueensII;
+using DSAExperimentation.LeetCode.Solutions.PalindromePartitioning;
+using DSAExperimentation.LeetCode.Solutions.Permutations;
+using DSAExperimentation.LeetCode.Solutions.PermutationsII;
+using DSAExperimentation.LeetCode.Solutions.Subsets;
+using DSAExperimentation.LeetCode.Solutions.SubsetsII;
+using DSAExperimentation.LeetCode.Solutions.WordSearch;
 
 namespace DSAExperimentation.Learning.Model;
 
@@ -127,6 +140,8 @@ internal static class ProblemSpecializations
         "Monotone boundary search over a predicate-shaped ordered domain";
     private const string SlidingWindowChain =
         "Sliding-window maintenance over contiguous segments";
+    private const string BacktrackingChain =
+        "Backtracking search over partial assignments with undo";
 
     private const string ComputationalModel = "Dependency evaluation";
     private const string MathematicalOperation = "Structural fold";
@@ -471,6 +486,97 @@ internal static class ProblemSpecializations
             "O(n) time, O(1) space",
             "Elements are at least one, so extending never lowers the product and shrinking never raises it; each right edge adds the count of feasible starts in its window.",
             "Extending from each start is O(n^2); logarithm sums risk misclassifying products that equal the limit."),
+        BacktrackingEntry(
+            typeof(PermutationsSolution),
+            "Choose any unused element at each position until every element is placed",
+            "Enumerate every ordering of the distinct elements",
+            "O(n! × n) time, O(n) working state",
+            "Every ordering is a complete sequence of choices, and a prefix can be extended by any unused element, so choose-and-unchoose explores each ordering exactly once.",
+            "Iterating all n! permutations by next-permutation or expanding prefixes level by level also works; a greedy choice without undo cannot revisit a wrong prefix."),
+        BacktrackingEntry(
+            typeof(PermutationsIISolution),
+            "Choose any unused element while skipping equal values at the same depth",
+            "Avoid duplicate orderings when the input contains repeated values",
+            "O(n! × n) worst-case time, O(n) working state",
+            "Repeated values branch identically, so selecting one copy at a depth and skipping the remaining copies removes duplicate orderings at the source.",
+            "Generating all permutations into a set also deduplicates but stores every duplicate; sorting the input makes duplicate copies adjacent for the skip."),
+        BacktrackingEntry(
+            typeof(SubsetsSolution),
+            "For each element choose include or exclude, emitting every partial selection",
+            "Enumerate every subset of the power set",
+            "O(2^n × n) time, O(n) working state",
+            "Every subset is determined by an include-or-exclude choice per element, so binary branching reaches each subset once.",
+            "A bitmask over n positions is the iterative alternative; a greedy pass without undo would leave earlier choices unrecoverable."),
+        BacktrackingEntry(
+            typeof(SubsetsIISolution),
+            "Sort the values and skip equal duplicates at the same depth while choosing",
+            "Enumerate unique subsets when the input repeats values",
+            "O(2^n × n) worst-case time, O(n) working state",
+            "Equal values produce the same subset when swapped, so sorting and skipping repeated choices at one depth prevents duplicate subsets.",
+            "A set of materialized subsets works but pays hashing and storage; the skip is the backtracking-local deduplication."),
+        BacktrackingEntry(
+            typeof(CombinationSumSolution),
+            "Choose candidates from a start index, reusing a candidate while the running sum stays within target",
+            "Enumerate combinations summing to the target with unlimited reuse",
+            "O(number of combinations × n) time, O(target) recursion depth",
+            "Ordered candidates let each combination be built in nondecreasing index order, and keeping the same index on recursion permits unlimited reuse without duplicates.",
+            "Memoized recursion over remaining sum counts the combinations but must materialize lists for enumeration; choosing from index zero each time would duplicate permutations."),
+        BacktrackingEntry(
+            typeof(CombinationSumIISolution),
+            "Choose candidates from the next index, skipping duplicates and pruning when the sum exceeds target",
+            "Enumerate target-sum combinations with each candidate used at most once",
+            "O(number of combinations × n) time, O(n) working state",
+            "Advancing past the chosen index enforces one use per candidate, and skipping equal values at a depth removes identical combinations.",
+            "A frequency map or set of materialized combinations deduplicates afterwards; sorting first makes both pruning and skipping possible."),
+        BacktrackingEntry(
+            typeof(CombinationSumIIISolution),
+            "Choose increasing digits from one to nine until the combination reaches its size and target sum",
+            "Restrict combinations to digits one through nine with a fixed size",
+            "O(C(9, k) × k) time, O(k) working state",
+            "Digits are distinct and ordered, so advancing the start index gives each k-sized sum once, and bounds on remaining digits prune dead prefixes.",
+            "A fixed-size subset scan over 1..9 is the same search; DP counts combinations without listing them."),
+        BacktrackingEntry(
+            typeof(GenerateParenthesesSolution),
+            "Add an opening or closing parenthesis while counts keep every prefix valid",
+            "Generate every balanced parenthesis string of the requested pair count",
+            "O(Catalan(n) × n) time, O(n) working state",
+            "A partial string is legal exactly while opens never exceed n and closes never exceed opens, so those two counts define the legal next choices.",
+            "Closure-number or dynamic-programming constructions also enumerate them; a greedy rule alone misses some balanced strings."),
+        BacktrackingEntry(
+            typeof(LetterCombinationsOfAPhoneNumberSolution),
+            "Map each digit to its letters and extend the prefix one position at a time",
+            "Expand digit-to-letter mappings into every letter combination",
+            "O(4^n × n) time, O(n) working state",
+            "Every digit position independently ranges over its keypad letters, so choosing one letter per position enumerates the product exactly once.",
+            "Iterative breadth expansion level by level stores every prefix; recursion keeps only one prefix per depth."),
+        BacktrackingEntry(
+            typeof(PalindromePartitioningSolution),
+            "Cut the next palindrome prefix and recurse on the remaining suffix",
+            "Enumerate every partition of the text into palindromic substrings",
+            "O(n × 2^n) time, O(n) working state",
+            "Every partition is a sequence of palindrome cuts from left to right, so trying each palindromic prefix covers every partition once.",
+            "A precomputed palindrome table speeds each cut test; a memoized recurrence answers the minimum cut count but must materialize lists for enumeration."),
+        BacktrackingEntry(
+            typeof(NQueensSolution),
+            "Place one queen per row while column and diagonal sets remain free",
+            "Construct every valid full board placement",
+            "O(n!) time, O(n) working state",
+            "Rows are filled in order and legality of a partial board is exactly column and diagonal freedom, so each legal completion corresponds to one solution.",
+            "NQueensII counts the same leaves without building boards; bitmask diagonals are an implementation swap for the three sets."),
+        BacktrackingEntry(
+            typeof(NQueensIISolution),
+            "Place one queen per row while column and diagonal sets remain free and count leaves",
+            "Count valid placements without materializing boards",
+            "O(n!) time, O(n) working state",
+            "The same row-by-row placement tree as NQueens, but only its leaves matter, so the undo state needs no board output.",
+            "An array-only recursion or exact cover also counts the same solutions; selection without undo cannot backtrack an attacked queen."),
+        BacktrackingEntry(
+            typeof(WordSearchSolution),
+            "Walk adjacent unvisited cells while the current letter matches the word",
+            "Decide whether a word traces a path in a grid",
+            "O(rows × columns × 4^length) time, O(length) visited state",
+            "The grid path is a sequence of adjacent cells matching the word; marking a cell visited on entry and unmarking on exit restores the state for every other path.",
+            "Whole-grid dynamic programming is not applicable because the same cell may not be reused in one path; a trie is only needed when searching many words at once."),
     ];
 
     internal static ProblemSpecialization? Of(Type solutionType) =>
@@ -587,6 +693,30 @@ internal static class ProblemSpecializations
             "Extend right and evict from left to restore the window condition",
             "Per-start rescan and rebuild, ordered set when only counts matter",
             "Single pass with a count map and left pointer",
+            complexity,
+            change,
+            whyTheStructureFits,
+            alternativesAndMismatches);
+
+    private static ProblemSpecialization BacktrackingEntry(
+        Type solutionType,
+        string algebra,
+        string change,
+        string complexity,
+        string whyTheStructureFits,
+        string alternativesAndMismatches) =>
+        new(
+            solutionType,
+            BacktrackingChain,
+            "State-space search",
+            "Constraint-satisfying enumeration or decision",
+            "Finite ordered choice space",
+            "Partial assignment extendable one choice at a time",
+            algebra,
+            "Shared mutable partial state with a choice cursor",
+            "Choose, recurse, unchoose",
+            "Per-branch state copies, iterative worklist, duplicate-answer sets",
+            "Recursive backtracking function with push and pop",
             complexity,
             change,
             whyTheStructureFits,

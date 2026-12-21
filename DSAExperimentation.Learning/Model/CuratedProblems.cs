@@ -44,6 +44,19 @@ using DSAExperimentation.LeetCode.Solutions.LongestSubstringWithoutRepeatingChar
 using DSAExperimentation.LeetCode.Solutions.MinimumWindowSubstring;
 using DSAExperimentation.LeetCode.Solutions.PermutationInString;
 using DSAExperimentation.LeetCode.Solutions.SubarrayProductLessThanK;
+using DSAExperimentation.LeetCode.Solutions.CombinationSum;
+using DSAExperimentation.LeetCode.Solutions.CombinationSumII;
+using DSAExperimentation.LeetCode.Solutions.CombinationSumIII;
+using DSAExperimentation.LeetCode.Solutions.GenerateParentheses;
+using DSAExperimentation.LeetCode.Solutions.LetterCombinationsOfAPhoneNumber;
+using DSAExperimentation.LeetCode.Solutions.NQueens;
+using DSAExperimentation.LeetCode.Solutions.NQueensII;
+using DSAExperimentation.LeetCode.Solutions.PalindromePartitioning;
+using DSAExperimentation.LeetCode.Solutions.Permutations;
+using DSAExperimentation.LeetCode.Solutions.PermutationsII;
+using DSAExperimentation.LeetCode.Solutions.Subsets;
+using DSAExperimentation.LeetCode.Solutions.SubsetsII;
+using DSAExperimentation.LeetCode.Solutions.WordSearch;
 using DSAExperimentation.LeetCode.Solutions.IPO;
 using DSAExperimentation.LeetCode.Solutions.KClosestPointsToOrigin;
 using DSAExperimentation.LeetCode.Solutions.KthLargestElement;
@@ -131,5 +144,18 @@ internal static class CuratedProblems
         typeof(FruitIntoBasketsSolution),
         typeof(LongestRepeatingCharacterReplacementSolution),
         typeof(SubarrayProductLessThanKSolution),
+        typeof(PermutationsSolution),
+        typeof(PermutationsIISolution),
+        typeof(SubsetsSolution),
+        typeof(SubsetsIISolution),
+        typeof(CombinationSumSolution),
+        typeof(CombinationSumIISolution),
+        typeof(CombinationSumIIISolution),
+        typeof(GenerateParenthesesSolution),
+        typeof(LetterCombinationsOfAPhoneNumberSolution),
+        typeof(PalindromePartitioningSolution),
+        typeof(NQueensSolution),
+        typeof(NQueensIISolution),
+        typeof(WordSearchSolution),
     ];
 }

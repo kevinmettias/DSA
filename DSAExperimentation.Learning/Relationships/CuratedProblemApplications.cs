@@ -44,6 +44,19 @@ using DSAExperimentation.LeetCode.Solutions.LongestSubstringWithoutRepeatingChar
 using DSAExperimentation.LeetCode.Solutions.MinimumWindowSubstring;
 using DSAExperimentation.LeetCode.Solutions.PermutationInString;
 using DSAExperimentation.LeetCode.Solutions.SubarrayProductLessThanK;
+using DSAExperimentation.LeetCode.Solutions.CombinationSum;
+using DSAExperimentation.LeetCode.Solutions.CombinationSumII;
+using DSAExperimentation.LeetCode.Solutions.CombinationSumIII;
+using DSAExperimentation.LeetCode.Solutions.GenerateParentheses;
+using DSAExperimentation.LeetCode.Solutions.LetterCombinationsOfAPhoneNumber;
+using DSAExperimentation.LeetCode.Solutions.NQueens;
+using DSAExperimentation.LeetCode.Solutions.NQueensII;
+using DSAExperimentation.LeetCode.Solutions.PalindromePartitioning;
+using DSAExperimentation.LeetCode.Solutions.Permutations;
+using DSAExperimentation.LeetCode.Solutions.PermutationsII;
+using DSAExperimentation.LeetCode.Solutions.Subsets;
+using DSAExperimentation.LeetCode.Solutions.SubsetsII;
+using DSAExperimentation.LeetCode.Solutions.WordSearch;
 using DSAExperimentation.LeetCode.Solutions.IPO;
 using DSAExperimentation.LeetCode.Solutions.KClosestPointsToOrigin;
 using DSAExperimentation.LeetCode.Solutions.KthLargestElement;
@@ -206,6 +219,45 @@ internal static class CuratedProblemApplications
 
     private const string SubarrayProductLessThanKSource =
         "DSAExperimentation.LeetCode.Solutions/SubarrayProductLessThanK/SubarrayProductLessThanKSolution.cs";
+
+    private const string PermutationsSource =
+        "DSAExperimentation.LeetCode.Solutions/Permutations/PermutationsSolution.cs";
+
+    private const string PermutationsIISource =
+        "DSAExperimentation.LeetCode.Solutions/PermutationsII/PermutationsIISolution.cs";
+
+    private const string SubsetsSource =
+        "DSAExperimentation.LeetCode.Solutions/Subsets/SubsetsSolution.cs";
+
+    private const string SubsetsIISource =
+        "DSAExperimentation.LeetCode.Solutions/SubsetsII/SubsetsIISolution.cs";
+
+    private const string CombinationSumSource =
+        "DSAExperimentation.LeetCode.Solutions/CombinationSum/CombinationSumSolution.cs";
+
+    private const string CombinationSumIISource =
+        "DSAExperimentation.LeetCode.Solutions/CombinationSumII/CombinationSumIISolution.cs";
+
+    private const string CombinationSumIIISource =
+        "DSAExperimentation.LeetCode.Solutions/CombinationSumIII/CombinationSumIIISolution.cs";
+
+    private const string GenerateParenthesesSource =
+        "DSAExperimentation.LeetCode.Solutions/GenerateParentheses/GenerateParenthesesSolution.cs";
+
+    private const string LetterCombinationsSource =
+        "DSAExperimentation.LeetCode.Solutions/LetterCombinationsOfAPhoneNumber/LetterCombinationsOfAPhoneNumberSolution.cs";
+
+    private const string PalindromePartitioningSource =
+        "DSAExperimentation.LeetCode.Solutions/PalindromePartitioning/PalindromePartitioningSolution.cs";
+
+    private const string NQueensSource =
+        "DSAExperimentation.LeetCode.Solutions/NQueens/NQueensSolution.cs";
+
+    private const string NQueensIISource =
+        "DSAExperimentation.LeetCode.Solutions/NQueensII/NQueensIISolution.cs";
+
+    private const string WordSearchSource =
+        "DSAExperimentation.LeetCode.Solutions/WordSearch/WordSearchSolution.cs";
 
     private const string HouseRobberIISource =
         "DSAExperimentation.LeetCode.Solutions/HouseRobberII/HouseRobberIISolution.cs";
@@ -518,6 +570,49 @@ internal static class CuratedProblemApplications
             SlidingWindowMaintenance.CountingWindows,
             SubarrayProductLessThanKSource),
 
+        EverySolution(
+            (typeof(PermutationsSolution), nameof(PermutationsSolution.PermuteByBacktracking)),
+            PermutationsSource),
+        EverySolution(
+            (typeof(PermutationsIISolution), nameof(PermutationsIISolution.PermuteUniqueByBacktracking)),
+            PermutationsIISource),
+        EverySolution(
+            (typeof(SubsetsSolution), nameof(SubsetsSolution.FindAllSubsetsByBacktrack)),
+            SubsetsSource),
+        EverySolution(
+            (typeof(SubsetsIISolution), nameof(SubsetsIISolution.FindAllSubsetsByBacktrackSkipDuplicates)),
+            SubsetsIISource),
+        EverySolution(
+            (typeof(CombinationSumSolution), nameof(CombinationSumSolution.FindCombinationsByBacktracking)),
+            CombinationSumSource),
+        EverySolution(
+            (typeof(CombinationSumIISolution), nameof(CombinationSumIISolution.FindCombinationsByBacktracking)),
+            CombinationSumIISource),
+        EverySolution(
+            (typeof(CombinationSumIIISolution), nameof(CombinationSumIIISolution.CombinationsByBacktrackEngine)),
+            CombinationSumIIISource),
+        EverySolution(
+            (typeof(GenerateParenthesesSolution), nameof(GenerateParenthesesSolution.GenerateByBacktracking)),
+            GenerateParenthesesSource),
+        EverySolution(
+            (typeof(LetterCombinationsOfAPhoneNumberSolution),
+                nameof(LetterCombinationsOfAPhoneNumberSolution.LetterCombinationsByBacktracking)),
+            LetterCombinationsSource),
+        EverySolution(
+            (typeof(PalindromePartitioningSolution), nameof(PalindromePartitioningSolution.PartitionByBacktracking)),
+            PalindromePartitioningSource),
+        EverySolution(
+            (typeof(NQueensSolution), nameof(NQueensSolution.SolveByBacktrackEngine)),
+            NQueensSource),
+        EverySolution(
+            (typeof(NQueensIISolution), nameof(NQueensIISolution.TotalNQueensByBacktrackSearch)),
+            NQueensIISource),
+        Relationship.ReducesTo(
+            (typeof(WordSearchSolution), nameof(WordSearchSolution.CanTraceWordByBacktrack)),
+            typeof(BacktrackingSearch),
+            BacktrackingSearch.FirstSolution,
+            WordSearchSource),
+
         Relationship.ReducesTo(
             (typeof(ReplaceWordsSolution), nameof(ReplaceWordsSolution.ReplaceByTrieWalk)),
             typeof(PrefixKeyIndex),
@@ -589,4 +684,9 @@ internal static class CuratedProblemApplications
         Variation variation,
         string source) =>
         Relationship.ReducesTo(strategy, typeof(MemoizedRecurrence), variation, source);
+
+    private static Relationship EverySolution(
+        (Type Solution, string Method) strategy,
+        string source) =>
+        Relationship.ReducesTo(strategy, typeof(BacktrackingSearch), BacktrackingSearch.EverySolution, source);
 }
