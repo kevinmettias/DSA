@@ -57,6 +57,14 @@ using DSAExperimentation.LeetCode.Solutions.PermutationsII;
 using DSAExperimentation.LeetCode.Solutions.Subsets;
 using DSAExperimentation.LeetCode.Solutions.SubsetsII;
 using DSAExperimentation.LeetCode.Solutions.WordSearch;
+using DSAExperimentation.LeetCode.Solutions.CheapestFlightsWithinKStops;
+using DSAExperimentation.LeetCode.Solutions.CloneGraph;
+using DSAExperimentation.LeetCode.Solutions.MaxAreaOfIsland;
+using DSAExperimentation.LeetCode.Solutions.NetworkDelayTime;
+using DSAExperimentation.LeetCode.Solutions.NumberOfIslands;
+using DSAExperimentation.LeetCode.Solutions.OpenTheLock;
+using DSAExperimentation.LeetCode.Solutions.RottingOranges;
+using DSAExperimentation.LeetCode.Solutions.WordLadder;
 using DSAExperimentation.LeetCode.Solutions.IPO;
 using DSAExperimentation.LeetCode.Solutions.KClosestPointsToOrigin;
 using DSAExperimentation.LeetCode.Solutions.KthLargestElement;
@@ -258,6 +266,30 @@ internal static class CuratedProblemApplications
 
     private const string WordSearchSource =
         "DSAExperimentation.LeetCode.Solutions/WordSearch/WordSearchSolution.cs";
+
+    private const string NumberOfIslandsSource =
+        "DSAExperimentation.LeetCode.Solutions/NumberOfIslands/NumberOfIslandsSolution.cs";
+
+    private const string RottingOrangesSource =
+        "DSAExperimentation.LeetCode.Solutions/RottingOranges/RottingOrangesSolution.cs";
+
+    private const string WordLadderSource =
+        "DSAExperimentation.LeetCode.Solutions/WordLadder/WordLadderSolution.cs";
+
+    private const string OpenTheLockSource =
+        "DSAExperimentation.LeetCode.Solutions/OpenTheLock/OpenTheLockSolution.cs";
+
+    private const string CloneGraphSource =
+        "DSAExperimentation.LeetCode.Solutions/CloneGraph/CloneGraphSolution.cs";
+
+    private const string MaxAreaOfIslandSource =
+        "DSAExperimentation.LeetCode.Solutions/MaxAreaOfIsland/MaxAreaOfIslandSolution.cs";
+
+    private const string NetworkDelayTimeSource =
+        "DSAExperimentation.LeetCode.Solutions/NetworkDelayTime/NetworkDelayTimeSolution.cs";
+
+    private const string CheapestFlightsSource =
+        "DSAExperimentation.LeetCode.Solutions/CheapestFlightsWithinKStops/CheapestFlightsWithinKStopsSolution.cs";
 
     private const string HouseRobberIISource =
         "DSAExperimentation.LeetCode.Solutions/HouseRobberII/HouseRobberIISolution.cs";
@@ -612,6 +644,48 @@ internal static class CuratedProblemApplications
             typeof(BacktrackingSearch),
             BacktrackingSearch.FirstSolution,
             WordSearchSource),
+
+        Relationship.ReducesTo(
+            (typeof(NumberOfIslandsSolution), nameof(NumberOfIslandsSolution.CountIslandsByBreadthFirstSink)),
+            typeof(FrontierExploration),
+            FrontierExploration.LevelOrder,
+            NumberOfIslandsSource),
+        Relationship.ReducesTo(
+            (typeof(RottingOrangesSolution), nameof(RottingOrangesSolution.OrangesRottingByMultiSourceBfs)),
+            typeof(FrontierExploration),
+            FrontierExploration.LevelOrder,
+            RottingOrangesSource),
+        Relationship.ReducesTo(
+            (typeof(WordLadderSolution), nameof(WordLadderSolution.LadderLengthByMutationQueue)),
+            typeof(FrontierExploration),
+            FrontierExploration.LevelOrder,
+            WordLadderSource),
+        Relationship.ReducesTo(
+            (typeof(OpenTheLockSolution), nameof(OpenTheLockSolution.MinTurnsByMutationQueue)),
+            typeof(FrontierExploration),
+            FrontierExploration.LevelOrder,
+            OpenTheLockSource),
+        Relationship.ReducesTo(
+            (typeof(CloneGraphSolution), nameof(CloneGraphSolution.CloneByHashMapDfs)),
+            typeof(FrontierExploration),
+            FrontierExploration.DepthOrder,
+            CloneGraphSource),
+        Relationship.ReducesTo(
+            (typeof(MaxAreaOfIslandSolution), nameof(MaxAreaOfIslandSolution.MaxAreaByDepthFirstSearch)),
+            typeof(FrontierExploration),
+            FrontierExploration.DepthOrder,
+            MaxAreaOfIslandSource),
+        Relationship.ReducesTo(
+            (typeof(NetworkDelayTimeSolution), nameof(NetworkDelayTimeSolution.MinutesToReachAllByDijkstra)),
+            typeof(FrontierExploration),
+            FrontierExploration.PriorityOrder,
+            NetworkDelayTimeSource),
+        Relationship.ReducesTo(
+            (typeof(CheapestFlightsWithinKStopsSolution),
+                nameof(CheapestFlightsWithinKStopsSolution.FindCheapestPriceByDijkstraOverStopLayers)),
+            typeof(FrontierExploration),
+            FrontierExploration.PriorityOrder,
+            CheapestFlightsSource),
 
         Relationship.ReducesTo(
             (typeof(ReplaceWordsSolution), nameof(ReplaceWordsSolution.ReplaceByTrieWalk)),

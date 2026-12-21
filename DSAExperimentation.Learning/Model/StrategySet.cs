@@ -1,6 +1,7 @@
 using System.Reflection;
 
 using DSAExperimentation.LeetCode;
+using DSAExperimentation.LeetCode.Harness;
 
 namespace DSAExperimentation.Learning.Model;
 
@@ -14,8 +15,8 @@ namespace DSAExperimentation.Learning.Model;
 internal static class StrategySet
 {
     internal static IReadOnlyList<string> NamesIn(Type solutionType) =>
-        StrategyMethodsOf(solutionType)
-            .Select(method => method.Name)
+        CatalogStrategy.Of(solutionType)
+            .Select(strategy => strategy.Name)
             .OrderBy(name => name, StringComparer.Ordinal)
             .ToList();
 

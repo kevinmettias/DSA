@@ -258,7 +258,43 @@ strategies whose code reaches it, or both.
 
 ## Problems
 
-- none
+### Depth order
+
+- **[Clone Graph](../Problems/clone-graph.md)** (`clone-graph`)
+  - constraints: The number of nodes in the graph is in the range [0, 100].; 1 <= Node.val <= 100; Node.val is unique for each node.; There are no repeated edges and no self-loops in the graph.; The Graph is connected and all nodes can be visited starting from the given node.
+  - `CloneByHashMapDfs` [no role] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Max Area of Island](../Problems/max-area-of-island.md)** (`max-area-of-island`)
+  - constraints: m == grid.length; n == grid[i].length; 1 <= m, n <= 50; grid[i][j] is either 0 or 1.
+  - `MaxAreaByDepthFirstSearch` [no role] — judged 59, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+### Level order
+
+- **[Number of Islands](../Problems/number-of-islands.md)** (`number-of-islands`)
+  - constraints: m == grid.length; n == grid[i].length; 1 <= m, n <= 300; grid[i][j] is '0' or '1'.
+  - `CountIslandsByBreadthFirstSink` [no role] — judged 59, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Open the Lock](../Problems/open-the-lock.md)** (`open-the-lock`)
+  - constraints: 1 <= deadends.length <= 500; deadends[i].length == 4; target.length == 4; target will not be in the list deadends.; target and deadends[i] consist of digits only.
+  - `MinTurnsByMutationQueue` [no role] — judged 100, differential 0, execution only 0, not applicable 0, skipped 9, failed 0
+
+- **[Rotting Oranges](../Problems/rotting-oranges.md)** (`rotting-oranges`)
+  - constraints: m == grid.length; n == grid[i].length; 1 <= m, n <= 10; grid[i][j] is 0, 1, or 2.
+  - `OrangesRottingByMultiSourceBfs` [no role] — judged 96, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Word Ladder](../Problems/word-ladder.md)** (`word-ladder`)
+  - constraints: 1 <= beginWord.length <= 10; endWord.length == beginWord.length; 1 <= wordList.length <= 5000; wordList[i].length == beginWord.length; beginWord, endWord, and wordList[i] consist of lowercase English letters.; beginWord != endWord; All the words in wordList are unique.
+  - `LadderLengthByMutationQueue` [no role] — judged 6, differential 0, execution only 0, not applicable 0, skipped 7, failed 0
+
+### Priority order
+
+- **[Cheapest Flights Within K Stops](../Problems/cheapest-flights-within-k-stops.md)** (`cheapest-flights-within-k-stops`)
+  - constraints: 2 <= n <= 100; 0 <= flights.length <= (n * (n - 1) / 2); flights[i].length == 3; 0 <= fromi, toi < n; fromi != toi; 1 <= pricei <= 10^4; There will not be any multiple flights between two cities.; 0 <= src, dst, k < n; src != dst
+  - `FindCheapestPriceByDijkstraOverStopLayers` [no role] — judged 94, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Network Delay Time](../Problems/network-delay-time.md)** (`network-delay-time`)
+  - constraints: 1 <= k <= n <= 100; 1 <= times.length <= 6000; times[i].length == 3; 1 <= ui, vi <= n; ui != vi; 0 <= wi <= 100; All the pairs (ui, vi) are unique. (i.e., no multiple edges.)
+  - `MinutesToReachAllByDijkstra` [no role] — judged 100, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Proposed applications
 

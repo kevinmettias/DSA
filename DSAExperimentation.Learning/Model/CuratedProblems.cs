@@ -57,6 +57,14 @@ using DSAExperimentation.LeetCode.Solutions.PermutationsII;
 using DSAExperimentation.LeetCode.Solutions.Subsets;
 using DSAExperimentation.LeetCode.Solutions.SubsetsII;
 using DSAExperimentation.LeetCode.Solutions.WordSearch;
+using DSAExperimentation.LeetCode.Solutions.CheapestFlightsWithinKStops;
+using DSAExperimentation.LeetCode.Solutions.CloneGraph;
+using DSAExperimentation.LeetCode.Solutions.MaxAreaOfIsland;
+using DSAExperimentation.LeetCode.Solutions.NetworkDelayTime;
+using DSAExperimentation.LeetCode.Solutions.NumberOfIslands;
+using DSAExperimentation.LeetCode.Solutions.OpenTheLock;
+using DSAExperimentation.LeetCode.Solutions.RottingOranges;
+using DSAExperimentation.LeetCode.Solutions.WordLadder;
 using DSAExperimentation.LeetCode.Solutions.IPO;
 using DSAExperimentation.LeetCode.Solutions.KClosestPointsToOrigin;
 using DSAExperimentation.LeetCode.Solutions.KthLargestElement;
@@ -157,5 +165,13 @@ internal static class CuratedProblems
         typeof(NQueensSolution),
         typeof(NQueensIISolution),
         typeof(WordSearchSolution),
+        typeof(NumberOfIslandsSolution),
+        typeof(RottingOrangesSolution),
+        typeof(WordLadderSolution),
+        typeof(OpenTheLockSolution),
+        typeof(CloneGraphSolution),
+        typeof(MaxAreaOfIslandSolution),
+        typeof(NetworkDelayTimeSolution),
+        typeof(CheapestFlightsWithinKStopsSolution),
     ];
 }

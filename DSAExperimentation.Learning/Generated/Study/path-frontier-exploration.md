@@ -23,15 +23,20 @@ it keeps.
 
 ### Depth order
 
-- none
+- [Clone Graph](https://leetcode.com/problems/clone-graph/) · [study page](../Problems/clone-graph.md)
+- [Max Area of Island](https://leetcode.com/problems/max-area-of-island/) · [study page](../Problems/max-area-of-island.md)
 
 ### Level order
 
-- none
+- [Number of Islands](https://leetcode.com/problems/number-of-islands/) · [study page](../Problems/number-of-islands.md)
+- [Open the Lock](https://leetcode.com/problems/open-the-lock/) · [study page](../Problems/open-the-lock.md)
+- [Rotting Oranges](https://leetcode.com/problems/rotting-oranges/) · [study page](../Problems/rotting-oranges.md)
+- [Word Ladder](https://leetcode.com/problems/word-ladder/) · [study page](../Problems/word-ladder.md)
 
 ### Priority order
 
-- none
+- [Cheapest Flights Within K Stops](https://leetcode.com/problems/cheapest-flights-within-k-stops/) · [study page](../Problems/cheapest-flights-within-k-stops.md)
+- [Network Delay Time](https://leetcode.com/problems/network-delay-time/) · [study page](../Problems/network-delay-time.md)
 
 ## [Priority queue](../Concepts/PriorityQueue.md)
 

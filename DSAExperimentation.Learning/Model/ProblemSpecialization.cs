@@ -83,6 +83,14 @@ using DSAExperimentation.LeetCode.Solutions.PermutationsII;
 using DSAExperimentation.LeetCode.Solutions.Subsets;
 using DSAExperimentation.LeetCode.Solutions.SubsetsII;
 using DSAExperimentation.LeetCode.Solutions.WordSearch;
+using DSAExperimentation.LeetCode.Solutions.CheapestFlightsWithinKStops;
+using DSAExperimentation.LeetCode.Solutions.CloneGraph;
+using DSAExperimentation.LeetCode.Solutions.MaxAreaOfIsland;
+using DSAExperimentation.LeetCode.Solutions.NetworkDelayTime;
+using DSAExperimentation.LeetCode.Solutions.NumberOfIslands;
+using DSAExperimentation.LeetCode.Solutions.OpenTheLock;
+using DSAExperimentation.LeetCode.Solutions.RottingOranges;
+using DSAExperimentation.LeetCode.Solutions.WordLadder;
 
 namespace DSAExperimentation.Learning.Model;
 
@@ -142,6 +150,8 @@ internal static class ProblemSpecializations
         "Sliding-window maintenance over contiguous segments";
     private const string BacktrackingChain =
         "Backtracking search over partial assignments with undo";
+    private const string FrontierChain =
+        "Frontier exploration over reachable states with a visited guard";
 
     private const string ComputationalModel = "Dependency evaluation";
     private const string MathematicalOperation = "Structural fold";
@@ -577,6 +587,62 @@ internal static class ProblemSpecializations
             "O(rows × columns × 4^length) time, O(length) visited state",
             "The grid path is a sequence of adjacent cells matching the word; marking a cell visited on entry and unmarking on exit restores the state for every other path.",
             "Whole-grid dynamic programming is not applicable because the same cell may not be reused in one path; a trie is only needed when searching many words at once."),
+        FrontierEntry(
+            typeof(NumberOfIslandsSolution),
+            "Every unclaimed land cell starts a flood over its 4-connected land neighbors",
+            "Count connected land components by flooding each unvisited island",
+            "O(rows × cols) time, O(rows × cols) space",
+            "Connectivity is reachability in the grid graph, and a queue flood reaches each land cell once without recursion depth risk.",
+            "Union-find or a connected-components pass also counts islands; recursive DFS works unless the island is deep."),
+        FrontierEntry(
+            typeof(RottingOrangesSolution),
+            "Multi-source BFS seeded with every rotten cell at minute zero",
+            "Find each fresh cell's time to rot by layer distance from all sources",
+            "O(rows × cols) time, O(rows × cols) space",
+            "All initially rotten cells spread simultaneously, and BFS layers equal elapsed minutes, so one multi-source queue gives each cell its earliest rot minute.",
+            "One BFS per fresh cell also works but repeats the whole grid; a single-source sweep cannot share layers across sources."),
+        FrontierEntry(
+            typeof(WordLadderSolution),
+            "BFS over one-letter mutations in the dictionary, returning word count as depth plus one",
+            "Find the shortest one-letter transformation chain",
+            "O(n × L × alphabet) time, O(n × L) space for n words of length L",
+            "Each valid word differs by one letter edge and every edge costs one, so the first BFS layer reaching endWord is the shortest chain.",
+            "Building the full Hamming graph first then running BFS works but materializes edges; two-ended BFS is an optimization of the same search."),
+        FrontierEntry(
+            typeof(OpenTheLockSolution),
+            "BFS over wheel turns from 0000 while avoiding deadends",
+            "Count minimum wheel turns to the target combination",
+            "O(10^4) time, O(10^4) space",
+            "Every turn is a unit-weight edge in the lock's state graph, so breadth-first levels are turn counts and the target is first reached at the minimum.",
+            "Building the graph and searching with Dijkstra works since the weights are unit; depth-first search cannot guarantee the fewest turns."),
+        FrontierEntry(
+            typeof(CloneGraphSolution),
+            "DFS with a visited-to-clone map so each node is copied once",
+            "Clone all nodes and edges while using the visited map to terminate cycles",
+            "O(V + E) time, O(V) space",
+            "Traversal must reach every node once; the visited map doubles as the original-to-clone memo and breaks cycles.",
+            "BFS with the same map also clones; recursive DFS without the map would revisit cycles forever."),
+        FrontierEntry(
+            typeof(MaxAreaOfIslandSolution),
+            "DFS each unvisited land component and count its reachable cells",
+            "Measure the largest connected island's cell count",
+            "O(rows × cols) time, O(rows × cols) space",
+            "An island is a reachable component under 4-adjacency; one traversal from each unvisited land cell visits each cell once.",
+            "BFS or union-find also measures components; clearing visited cells in place avoids a separate visited set."),
+        FrontierEntry(
+            typeof(NetworkDelayTimeSolution),
+            "Dijkstra relaxation from the source; the answer is the latest settled distance",
+            "Return the maximum shortest-path distance or unreachable when any node is missing",
+            "O((V + E) log V) time, O(V + E) space",
+            "Signal time is directed shortest path under non-negative weights, so settling nodes in increasing distance order finalizes each arrival time.",
+            "Bellman-Ford and Floyd-Warshall give the same distances with slower bounds; unweighted BFS does not apply because edges carry minutes."),
+        FrontierEntry(
+            typeof(CheapestFlightsWithinKStopsSolution),
+            "Dijkstra over a layered (city, edges-used) graph",
+            "Bound the path by maxStops by expanding each city into stop layers",
+            "O((V × K + E × K) log(V × K)) time, O(V × K + E × K) space",
+            "Prices are non-negative and a stop limit is an edge-count budget; encoding edges used into the state makes the standard priority frontier respect it.",
+            "DFS over itineraries with pruning works for small K but is exponential; Bellman-Ford with K rounds is the layered alternative."),
     ];
 
     internal static ProblemSpecialization? Of(Type solutionType) =>
@@ -717,6 +783,30 @@ internal static class ProblemSpecializations
             "Choose, recurse, unchoose",
             "Per-branch state copies, iterative worklist, duplicate-answer sets",
             "Recursive backtracking function with push and pop",
+            complexity,
+            change,
+            whyTheStructureFits,
+            alternativesAndMismatches);
+
+    private static ProblemSpecialization FrontierEntry(
+        Type solutionType,
+        string algebra,
+        string change,
+        string complexity,
+        string whyTheStructureFits,
+        string alternativesAndMismatches) =>
+        new(
+            solutionType,
+            FrontierChain,
+            "Graph search",
+            "Reachability traversal",
+            "States linked by a successor relation",
+            "Each state expanded once behind a visited guard",
+            algebra,
+            "Frontier collection (queue, stack, or priority queue) plus visited set",
+            "Pop the frontier, mark visited, enqueue unvisited successors",
+            "Per-start independent traversal, recursion stack when an explicit frontier is used, re-expansion of settled states",
+            "Explicit stack, queue, or priority queue loop or recursive DFS",
             complexity,
             change,
             whyTheStructureFits,
