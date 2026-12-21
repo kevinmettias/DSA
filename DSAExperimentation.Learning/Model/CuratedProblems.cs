@@ -440,6 +440,18 @@ using DSAExperimentation.LeetCode.Solutions.SumOfSubarrayRanges;
 using DSAExperimentation.LeetCode.Solutions.RemoveKDigits;
 using DSAExperimentation.LeetCode.Solutions.RemoveDuplicateLetters;
 using DSAExperimentation.LeetCode.Solutions.FindTheMostCompetitiveSubsequence;
+using DSAExperimentation.LeetCode.Solutions.NextGreaterNodeInLinkedList;
+using DSAExperimentation.LeetCode.Solutions.StepsToMakeArrayNonDecreasing;
+using DSAExperimentation.LeetCode.Solutions.RemoveNodesFromLinkedList;
+using DSAExperimentation.LeetCode.Solutions.SumOfTotalStrengthOfWizards;
+using DSAExperimentation.LeetCode.Solutions.MinimumOperationsToConvertAllElementsToZero;
+using DSAExperimentation.LeetCode.Solutions.CountSubmatricesWithAllOnes;
+using DSAExperimentation.LeetCode.Solutions.MaximumAndMinimumSumsOfAtMostSizeKSubarrays;
+using DSAExperimentation.LeetCode.Solutions.BeautifulTowersII;
+using DSAExperimentation.LeetCode.Solutions.MinimumCostTreeFromLeafValues;
+using DSAExperimentation.LeetCode.Solutions.LexicographicallySmallestStringAfterDeletingDuplicateCharacters;
+using DSAExperimentation.LeetCode.Solutions.CreateMaximumNumber;
+using DSAExperimentation.LeetCode.Solutions.SmallestKLengthSubsequenceWithOccurrencesOfALetter;
 using DSAExperimentation.LeetCode.Solutions.IPO;
 using DSAExperimentation.LeetCode.Solutions.KClosestPointsToOrigin;
 using DSAExperimentation.LeetCode.Solutions.KthLargestElement;
@@ -923,5 +935,17 @@ internal static class CuratedProblems
         typeof(RemoveKDigitsSolution),
         typeof(RemoveDuplicateLettersSolution),
         typeof(FindTheMostCompetitiveSubsequenceSolution),
+        typeof(NextGreaterNodeInLinkedListSolution),
+        typeof(StepsToMakeArrayNonDecreasingSolution),
+        typeof(RemoveNodesFromLinkedListSolution),
+        typeof(SumOfTotalStrengthOfWizardsSolution),
+        typeof(MinimumOperationsToConvertAllElementsToZeroSolution),
+        typeof(CountSubmatricesWithAllOnesSolution),
+        typeof(MaximumAndMinimumSumsOfAtMostSizeKSubarraysSolution),
+        typeof(BeautifulTowersIISolution),
+        typeof(MinimumCostTreeFromLeafValuesSolution),
+        typeof(LexicographicallySmallestStringAfterDeletingDuplicateCharactersSolution),
+        typeof(CreateMaximumNumberSolution),
+        typeof(SmallestKLengthSubsequenceWithOccurrencesOfALetterSolution),
     ];
 }

@@ -18,15 +18,24 @@ group under the concept's variations, each named for the order it keeps.
 
 ### Histogram span
 
+- [Beautiful Towers II](https://leetcode.com/problems/beautiful-towers-ii/) · [study page](../Problems/beautiful-towers-ii.md)
+- [Count Submatrices With All Ones](https://leetcode.com/problems/count-submatrices-with-all-ones/) · [study page](../Problems/count-submatrices-with-all-ones.md)
 - [Largest Rectangle in Histogram](https://leetcode.com/problems/largest-rectangle-in-histogram/) · [study page](../Problems/largest-rectangle-in-histogram.md)
+- [Maximum and Minimum Sums of at Most Size K Subarrays](https://leetcode.com/problems/maximum-and-minimum-sums-of-at-most-size-k-subarrays/) · [study page](../Problems/maximum-and-minimum-sums-of-at-most-size-k-subarrays.md)
+- [Minimum Cost Tree From Leaf Values](https://leetcode.com/problems/minimum-cost-tree-from-leaf-values/) · [study page](../Problems/minimum-cost-tree-from-leaf-values.md)
+- [Minimum Operations to Convert All Elements to Zero](https://leetcode.com/problems/minimum-operations-to-convert-all-elements-to-zero/) · [study page](../Problems/minimum-operations-to-convert-all-elements-to-zero.md)
 - [Sum of Subarray Minimums](https://leetcode.com/problems/sum-of-subarray-minimums/) · [study page](../Problems/sum-of-subarray-minimums.md)
 - [Sum of Subarray Ranges](https://leetcode.com/problems/sum-of-subarray-ranges/) · [study page](../Problems/sum-of-subarray-ranges.md)
+- [Sum of Total Strength of Wizards](https://leetcode.com/problems/sum-of-total-strength-of-wizards/) · [study page](../Problems/sum-of-total-strength-of-wizards.md)
 
 ### Monotone selection
 
+- [Create Maximum Number](https://leetcode.com/problems/create-maximum-number/) · [study page](../Problems/create-maximum-number.md)
 - [Find the Most Competitive Subsequence](https://leetcode.com/problems/find-the-most-competitive-subsequence/) · [study page](../Problems/find-the-most-competitive-subsequence.md)
+- [Lexicographically Smallest String After Deleting Duplicate Characters](https://leetcode.com/problems/lexicographically-smallest-string-after-deleting-duplicate-characters/) · [study page](../Problems/lexicographically-smallest-string-after-deleting-duplicate-characters.md)
 - [Remove Duplicate Letters](https://leetcode.com/problems/remove-duplicate-letters/) · [study page](../Problems/remove-duplicate-letters.md)
 - [Remove K Digits](https://leetcode.com/problems/remove-k-digits/) · [study page](../Problems/remove-k-digits.md)
+- [Smallest K-Length Subsequence With Occurrences of a Letter](https://leetcode.com/problems/smallest-k-length-subsequence-with-occurrences-of-a-letter/) · [study page](../Problems/smallest-k-length-subsequence-with-occurrences-of-a-letter.md)
 
 ### Next-greater resolution
 
@@ -34,8 +43,11 @@ group under the concept's variations, each named for the order it keeps.
 - [Final Prices With a Special Discount in a Shop](https://leetcode.com/problems/final-prices-with-a-special-discount-in-a-shop/) · [study page](../Problems/final-prices-with-a-special-discount-in-a-shop.md)
 - [Next Greater Element I](https://leetcode.com/problems/next-greater-element-i/) · [study page](../Problems/next-greater-element-i.md)
 - [Next Greater Element II](https://leetcode.com/problems/next-greater-element-ii/) · [study page](../Problems/next-greater-element-ii.md)
+- [Next Greater Node In Linked List](https://leetcode.com/problems/next-greater-node-in-linked-list/) · [study page](../Problems/next-greater-node-in-linked-list.md)
 - [Number of Visible People in a Queue](https://leetcode.com/problems/number-of-visible-people-in-a-queue/) · [study page](../Problems/number-of-visible-people-in-a-queue.md)
 - [Online Stock Span](https://leetcode.com/problems/online-stock-span/) · [study page](../Problems/online-stock-span.md)
+- [Remove Nodes From Linked List](https://leetcode.com/problems/remove-nodes-from-linked-list/) · [study page](../Problems/remove-nodes-from-linked-list.md)
+- [Steps to Make Array Non-decreasing](https://leetcode.com/problems/steps-to-make-array-non-decreasing/) · [study page](../Problems/steps-to-make-array-non-decreasing.md)
 
 ### Paired extrema
 

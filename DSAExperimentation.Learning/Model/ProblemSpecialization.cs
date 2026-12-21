@@ -466,6 +466,18 @@ using DSAExperimentation.LeetCode.Solutions.SumOfSubarrayRanges;
 using DSAExperimentation.LeetCode.Solutions.RemoveKDigits;
 using DSAExperimentation.LeetCode.Solutions.RemoveDuplicateLetters;
 using DSAExperimentation.LeetCode.Solutions.FindTheMostCompetitiveSubsequence;
+using DSAExperimentation.LeetCode.Solutions.NextGreaterNodeInLinkedList;
+using DSAExperimentation.LeetCode.Solutions.StepsToMakeArrayNonDecreasing;
+using DSAExperimentation.LeetCode.Solutions.RemoveNodesFromLinkedList;
+using DSAExperimentation.LeetCode.Solutions.SumOfTotalStrengthOfWizards;
+using DSAExperimentation.LeetCode.Solutions.MinimumOperationsToConvertAllElementsToZero;
+using DSAExperimentation.LeetCode.Solutions.CountSubmatricesWithAllOnes;
+using DSAExperimentation.LeetCode.Solutions.MaximumAndMinimumSumsOfAtMostSizeKSubarrays;
+using DSAExperimentation.LeetCode.Solutions.BeautifulTowersII;
+using DSAExperimentation.LeetCode.Solutions.MinimumCostTreeFromLeafValues;
+using DSAExperimentation.LeetCode.Solutions.LexicographicallySmallestStringAfterDeletingDuplicateCharacters;
+using DSAExperimentation.LeetCode.Solutions.CreateMaximumNumber;
+using DSAExperimentation.LeetCode.Solutions.SmallestKLengthSubsequenceWithOccurrencesOfALetter;
 
 namespace DSAExperimentation.Learning.Model;
 
@@ -3505,6 +3517,126 @@ internal static class ProblemSpecializations
             "Monotone increasing stack capped by remaining-elements feasibility",
             "Pop while top is larger than arriving value and stack size plus remaining elements still reaches the target",
             "Repeated removal passes, subsequence enumeration"),
+        CandidateDominanceEntry(
+            typeof(NextGreaterNodeInLinkedListSolution),
+            "Monotone decreasing stack of node values; each larger arriving value pops all smaller waiting entries as their next greater node",
+            "Return the next greater node value for every node in a linked list",
+            "O(n) time, O(n) space",
+            "A waiting node smaller than a later node is resolved at the first such later arrival, so a dominance stack answers every node's next larger value in one sweep.",
+            "Rescanning the suffix for each node is O(n^2); copying to an array and using a segment tree is O(n log n).",
+            "Monotone decreasing stack of unresolved node values with answer positions",
+            "Pop every smaller resident and write the arriving value as its next greater answer",
+            "Per-node suffix rescan for a larger value"),
+        CandidateDominanceEntry(
+            typeof(StepsToMakeArrayNonDecreasingSolution),
+            "Monotone decreasing stack tracks waiting values and their elapsed removal rounds; a larger value resolves smaller blocked residents",
+            "Count rounds until every element has no greater element immediately to its left",
+            "O(n) time, O(n) space",
+            "Each element waits as many rounds as its nearest blocking greater element chain, which a dominance stack accumulates while popping smaller residents.",
+            "Simulating rounds by rescanning the array is O(n × rounds); a linked list with repeated sweeps is still potentially quadratic.",
+            "Monotone decreasing stack of (value, required rounds) pairs",
+            "Pop smaller residents and take the maximum of their rounds plus one, pushing the accumulated value",
+            "Round-by-round array simulation, repeated adjacent-pair removal"),
+        CandidateDominanceEntry(
+            typeof(RemoveNodesFromLinkedListSolution),
+            "Monotone decreasing stack of kept nodes; any smaller resident is removed when a greater or equal node arrives to its right",
+            "Remove linked-list nodes that have a strictly greater node to their right",
+            "O(n) time, O(n) space",
+            "A node with a later greater node cannot survive, so the monotone decreasing stack pops it as soon as that greater node is reached.",
+            "Forward scan with suffix maxima needs extra storage or two passes; scanning the suffix per node is O(n^2).",
+            "Monotone decreasing stack of surviving node values",
+            "Pop all smaller residents when an arriving value is greater or equal",
+            "Per-node suffix maximum rescan"),
+        CandidateDominanceEntry(
+            typeof(SumOfTotalStrengthOfWizardsSolution),
+            "Monotone increasing stack finds each wizard's previous and next strictly smaller boundaries; prefix sums compute contribution spans",
+            "Sum each subarray's minimum times its total strength",
+            "O(n) time, O(n) space",
+            "Every subarray's minimum is assigned to one element whose maximal span is bounded by nearest smaller neighbours, which a dominance stack finds in one pass.",
+            "Enumerating subarrays is O(n^2); divide and conquer around the minimum is O(n log n).",
+            "Monotone increasing stack of indices with previous-smaller spans and prefix sums",
+            "Pop greater-or-equal residents when a smaller value arrives and compute each element's weighted contribution over its span",
+            "Subarray enumeration with running minimum, per-index boundary rescan"),
+        CandidateDominanceEntry(
+            typeof(MinimumOperationsToConvertAllElementsToZeroSolution),
+            "Monotone increasing stack counts every rise above the previous smaller level as a new operation layer",
+            "Find the fewest subarray-minimum zeroing operations needed to clear the array",
+            "O(n) time, O(n) space",
+            "Operating by layers means each distinct positive height rise over the previous smaller bar starts a new operation, which a monotone stack measures by popping taller levels.",
+            "Divide and conquer on the minimum value is O(n^2) with scans; layer simulation per height is O(n × maxHeight).",
+            "Monotone increasing stack of distinct height levels",
+            "Push when arriving height exceeds stack top and count each increase, popping greater levels when heights fall",
+            "Divide-and-conquer minimum scans, height-layer simulation"),
+        CandidateDominanceEntry(
+            typeof(CountSubmatricesWithAllOnesSolution),
+            "Per-row histogram of consecutive ones plus a monotone increasing stack sums widths of all-one rectangles ending at each cell",
+            "Count all submatrices consisting entirely of ones",
+            "O(rows × cols) time, O(cols) space",
+            "A binary matrix reduces row by row to histograms, and every submatrix bottom-aligned to the current row is a histogram span counted by one dominance stack sweep.",
+            "Per-cell expanding width/height scans are O(rows^2 × cols^2); dynamic programming over ending cells with prefix sums needs per-row width loops.",
+            "Monotone increasing stack over the current row's consecutive-one heights",
+            "Pop taller bars when a shorter height arrives and add height times stack width contributions",
+            "Brute-force top-left/bottom-right enumeration, per-cell upward expansion"),
+        CandidateDominanceEntry(
+            typeof(MaximumAndMinimumSumsOfAtMostSizeKSubarraysSolution),
+            "Monotone stacks compute each element's span as extrema under the maximum-length bound, summing max plus min contributions",
+            "Sum subarray maximums and minimums for all subarrays up to length k",
+            "O(n) time, O(n) space",
+            "Each element contributes as extremum over subarrays bounded by nearest smaller/larger neighbours and by length k, which dominance stacks find with width caps.",
+            "Brute force over all starts and lengths is O(nk); sparse tables with binary search per element are O(n log n).",
+            "Two monotone stacks with span lengths capped by the subarray-size bound",
+            "Run min and max span sweeps and weight each element's contribution by the feasible start times end counts",
+            "Window brute force for every start, per-element boundary scans"),
+        CandidateDominanceEntry(
+            typeof(BeautifulTowersIISolution),
+            "Monotone increasing stack finds each peak's nearest smaller boundaries and saturated height sums on both sides",
+            "Maximize mountain-shaped tower heights under per-position caps",
+            "O(n) time, O(n) space",
+            "For a fixed peak the optimal mountain is capped by the nearest smaller heights on each side, which dominance stacks compute for both directions in linear time.",
+            "Walking outward from each peak is O(n^2); segment trees for range minimum are O(n log n).",
+            "Left and right monotone increasing stacks with suffix-sum contributions",
+            "Pop greater heights when a smaller cap arrives and sum the forced height contribution on each side",
+            "Per-peak outward height walk, range-minimum queries"),
+        CandidateDominanceEntry(
+            typeof(MinimumCostTreeFromLeafValuesSolution),
+            "Monotone decreasing stack pairs each popped leaf with the smaller of its greater neighbors, charging their product",
+            "Minimize the internal-node product cost of a binary tree from leaf values",
+            "O(n) time, O(n) space",
+            "When a smaller leaf is closed between two greater neighbors, the cheapest pairing is with the smaller of the two, which a monotone stack resolves on pop.",
+            "Interval DP over leaf ranges is O(n^3) or O(n^2) with optimizations; greedy sorting with neighbour lookup needs a tree or linked structure.",
+            "Monotone decreasing stack of unresolved leaf values",
+            "Pop a smaller resident when closed by a smaller-or-equal greater neighbor and charge its product with that neighbor",
+            "Interval dynamic programming, repeated minimum-leaf removal scans"),
+        CandidateDominanceEntry(
+            typeof(LexicographicallySmallestStringAfterDeletingDuplicateCharactersSolution),
+            "Monotone stack keeps letters increasing while remaining counts permit popping larger repeated-letter tops",
+            "Lexicographically smallest string after deleting duplicate occurrences",
+            "O(n) time, O(n) space",
+            "A larger kept letter can be replaced by a later smaller one whenever another copy remains, exactly the monotone-stack pop law for lexicographic selection.",
+            "Repeated greedy scans over available letters are O(n × alphabet); enumerating deletion orders is exponential.",
+            "Monotone stack of kept letters with remaining occurrence counts",
+            "Pop larger tops when the arriving letter still occurs later and the top letter is not fixed",
+            "Repeated full-string scans for the next smallest deletable letter"),
+        CandidateDominanceEntry(
+            typeof(CreateMaximumNumberSolution),
+            "Monotone decreasing stack extracts each array's largest subsequence of a requested length, then merges the two subsequences greedily",
+            "Build the maximum number of k digits from two arrays",
+            "O((n + m) × k) time with merge comparisons, O(n + m) space",
+            "For every split, each array's largest subsequence is a monotone-stack pop-unwhile-budget-remains result, and merging two ordered candidates chooses the lexicographically largest first.",
+            "Enumerating all subsequence pairs is exponential; dynamic programming over split points with suffix comparisons is O((n + m)^2).",
+            "Two monotone decreasing stacks with remaining-removal budgets plus a merge cursor",
+            "Extract best subsequence per split and merge by comparing remaining suffix lexicographically",
+            "Enumerating all length splits with brute-force subsequence extraction"),
+        CandidateDominanceEntry(
+            typeof(SmallestKLengthSubsequenceWithOccurrencesOfALetterSolution),
+            "Monotone increasing stack pops larger tops only while length requirements and remaining letter supplies stay feasible",
+            "Find the lexicographically smallest subsequence of fixed length containing at least a required count of one letter",
+            "O(n) time, O(n) space",
+            "Dropping a larger earlier character helps lexicographic order exactly when enough characters and required letters remain to complete the subsequence, which the stack checks on every pop.",
+            "Rescanning windows for the next choice is O(n × k); enumerating subsequences is exponential.",
+            "Monotone increasing stack with suffix supply counts and required-letter feasibility checks",
+            "Pop larger tops while suffix counts still satisfy the length and required-letter constraints",
+            "Window rescan selection, subsequence enumeration"),
     ];
 
     internal static ProblemSpecialization? Of(Type solutionType) =>

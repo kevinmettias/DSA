@@ -167,9 +167,29 @@ strategies whose code reaches it, or both.
 
 ### Histogram span
 
+- **[Beautiful Towers II](../Problems/beautiful-towers-ii.md)** (`beautiful-towers-ii`)
+  - constraints: 1 <= n == maxHeights.length <= 10^5; 1 <= maxHeights[i] <= 10^9
+  - `MaximumSumOfHeightsByMonotonicStack` [no role] — judged 106, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
+
+- **[Count Submatrices With All Ones](../Problems/count-submatrices-with-all-ones.md)** (`count-submatrices-with-all-ones`)
+  - constraints: 1 <= m, n <= 150; mat[i][j] is either 0 or 1.
+  - `CountByMonotonicStackDp` [no role] — judged 90, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 - **[Largest Rectangle in Histogram](../Problems/largest-rectangle-in-histogram.md)** (`largest-rectangle-in-histogram`)
   - constraints: 1 <= heights.length <= 10^5; 0 <= heights[i] <= 10^4
   - `LargestRectangleAreaByMonotonicStack` [no role] — judged 96, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Maximum and Minimum Sums of at Most Size K Subarrays](../Problems/maximum-and-minimum-sums-of-at-most-size-k-subarrays.md)** (`maximum-and-minimum-sums-of-at-most-size-k-subarrays`)
+  - constraints: 1 <= nums.length <= 80000; 1 <= k <= nums.length; -10^6 <= nums[i] <= 10^6
+  - `SumByMonotonicStackContribution` [no role] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Minimum Cost Tree From Leaf Values](../Problems/minimum-cost-tree-from-leaf-values.md)** (`minimum-cost-tree-from-leaf-values`)
+  - constraints: 2 <= arr.length <= 40; 1 <= arr[i] <= 15; It is guaranteed that the answer fits into a 32-bit signed integer (i.e., it is less than 2^31).
+  - `MinimumCostTreeFromLeafValuesByMonotonicStack` [no role] — judged 90, differential 0, execution only 0, not applicable 0, skipped 16, failed 0
+
+- **[Minimum Operations to Convert All Elements to Zero](../Problems/minimum-operations-to-convert-all-elements-to-zero.md)** (`minimum-operations-to-convert-all-elements-to-zero`)
+  - constraints: 1 <= n == nums.length <= 10^5; 0 <= nums[i] <= 10^5
+  - `MinOperationsByMonotonicStack` [no role] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Sum of Subarray Minimums](../Problems/sum-of-subarray-minimums.md)** (`sum-of-subarray-minimums`)
   - constraints: 1 <= arr.length <= 3 * 10^4; 1 <= arr[i] <= 3 * 10^4
@@ -179,11 +199,23 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= nums.length <= 1000; -10^9 <= nums[i] <= 10^9
   - `SubarrayRangesByMonotonicStack` [no role] — judged 113, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+- **[Sum of Total Strength of Wizards](../Problems/sum-of-total-strength-of-wizards.md)** (`sum-of-total-strength-of-wizards`)
+  - constraints: 1 <= strength.length <= 10^5; 1 <= strength[i] <= 10^9
+  - `TotalStrengthByMonotonicStack` [no role] — judged 90, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
+
 ### Monotone selection
+
+- **[Create Maximum Number](../Problems/create-maximum-number.md)** (`create-maximum-number`)
+  - constraints: m == nums1.length; n == nums2.length; 1 <= m, n <= 500; 0 <= nums1[i], nums2[i] <= 9; 1 <= k <= m + n; nums1 and nums2 do not have leading zeros.
+  - `MaxNumberByMonotonicStack` [no role] — judged 115, differential 0, execution only 0, not applicable 0, skipped 4, failed 0
 
 - **[Find the Most Competitive Subsequence](../Problems/find-the-most-competitive-subsequence.md)** (`find-the-most-competitive-subsequence`)
   - constraints: 1 <= nums.length <= 10^5; 0 <= nums[i] <= 10^9; 1 <= k <= nums.length
   - `MostCompetitiveByMonotonicStack` [no role] — judged 106, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Lexicographically Smallest String After Deleting Duplicate Characters](../Problems/lexicographically-smallest-string-after-deleting-duplicate-characters.md)** (`lexicographically-smallest-string-after-deleting-duplicate-characters`)
+  - constraints: 1 <= s.length <= 10^5; s contains lowercase English letters only.
+  - `SmallestStringByMonotonicStack` [no role] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Remove Duplicate Letters](../Problems/remove-duplicate-letters.md)** (`remove-duplicate-letters`)
   - constraints: 1 <= s.length <= 10^4; s consists of lowercase English letters.
@@ -192,6 +224,10 @@ strategies whose code reaches it, or both.
 - **[Remove K Digits](../Problems/remove-k-digits.md)** (`remove-k-digits`)
   - constraints: 1 <= k <= num.length <= 10^5; num consists of only digits.; num does not have any leading zeros except for the zero itself.
   - `RemoveByMonotonicStackSweep` [no role] — judged 107, differential 0, execution only 0, not applicable 0, skipped 4, failed 0
+
+- **[Smallest K-Length Subsequence With Occurrences of a Letter](../Problems/smallest-k-length-subsequence-with-occurrences-of-a-letter.md)** (`smallest-k-length-subsequence-with-occurrences-of-a-letter`)
+  - constraints: 1 <= repetition <= k <= s.length <= 5 * 10^4; s consists of lowercase English letters.; letter is a lowercase English letter, and appears in s at least repetition times.
+  - `SmallestSubsequenceByMonotonicStack` [no role] — judged 43, differential 0, execution only 0, not applicable 0, skipped 2, failed 0
 
 ### Next-greater resolution
 
@@ -211,6 +247,10 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= nums.length <= 10^4; -10^9 <= nums[i] <= 10^9
   - `NextGreaterElementsByMonotonicStack` [no role] — judged 122, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+- **[Next Greater Node In Linked List](../Problems/next-greater-node-in-linked-list.md)** (`next-greater-node-in-linked-list`)
+  - constraints: The number of nodes in the list is n.; 1 <= n <= 10^4; 1 <= Node.val <= 10^9
+  - `NextLargerNodesByMonotonicStackSweep` [no role] — judged 114, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 - **[Number of Visible People in a Queue](../Problems/number-of-visible-people-in-a-queue.md)** (`number-of-visible-people-in-a-queue`)
   - constraints: n == heights.length; 1 <= n <= 10^5; 1 <= heights[i] <= 10^5; All the values of heights are unique.
   - `CountVisibleByMonotonicStackSweep` [no role] — judged 89, differential 0, execution only 0, not applicable 0, skipped 26, failed 0
@@ -218,6 +258,14 @@ strategies whose code reaches it, or both.
 - **[Online Stock Span](../Problems/online-stock-span.md)** (`online-stock-span`)
   - constraints: 1 <= price <= 10^5; At most 10^4 calls will be made to next.
   - `CreateByMonotonicStack` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Remove Nodes From Linked List](../Problems/remove-nodes-from-linked-list.md)** (`remove-nodes-from-linked-list`)
+  - constraints: The number of the nodes in the given list is in the range [1, 10^5].; 1 <= Node.val <= 10^5
+  - `RemoveNodesByMonotonicStack` [no role] — judged 108, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Steps to Make Array Non-decreasing](../Problems/steps-to-make-array-non-decreasing.md)** (`steps-to-make-array-non-decreasing`)
+  - constraints: 1 <= nums.length <= 10^5; 1 <= nums[i] <= 10^9
+  - `TotalStepsByMonotonicStackSweep` [no role] — judged 114, differential 0, execution only 0, not applicable 0, skipped 4, failed 0
 
 ### Paired extrema
 

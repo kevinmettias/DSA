@@ -440,6 +440,18 @@ using DSAExperimentation.LeetCode.Solutions.SumOfSubarrayRanges;
 using DSAExperimentation.LeetCode.Solutions.RemoveKDigits;
 using DSAExperimentation.LeetCode.Solutions.RemoveDuplicateLetters;
 using DSAExperimentation.LeetCode.Solutions.FindTheMostCompetitiveSubsequence;
+using DSAExperimentation.LeetCode.Solutions.NextGreaterNodeInLinkedList;
+using DSAExperimentation.LeetCode.Solutions.StepsToMakeArrayNonDecreasing;
+using DSAExperimentation.LeetCode.Solutions.RemoveNodesFromLinkedList;
+using DSAExperimentation.LeetCode.Solutions.SumOfTotalStrengthOfWizards;
+using DSAExperimentation.LeetCode.Solutions.MinimumOperationsToConvertAllElementsToZero;
+using DSAExperimentation.LeetCode.Solutions.CountSubmatricesWithAllOnes;
+using DSAExperimentation.LeetCode.Solutions.MaximumAndMinimumSumsOfAtMostSizeKSubarrays;
+using DSAExperimentation.LeetCode.Solutions.BeautifulTowersII;
+using DSAExperimentation.LeetCode.Solutions.MinimumCostTreeFromLeafValues;
+using DSAExperimentation.LeetCode.Solutions.LexicographicallySmallestStringAfterDeletingDuplicateCharacters;
+using DSAExperimentation.LeetCode.Solutions.CreateMaximumNumber;
+using DSAExperimentation.LeetCode.Solutions.SmallestKLengthSubsequenceWithOccurrencesOfALetter;
 using DSAExperimentation.LeetCode.Solutions.IPO;
 using DSAExperimentation.LeetCode.Solutions.KClosestPointsToOrigin;
 using DSAExperimentation.LeetCode.Solutions.KthLargestElement;
@@ -1724,6 +1736,30 @@ internal static class CuratedProblemApplications
         "DSAExperimentation.LeetCode.Solutions/RemoveDuplicateLetters/RemoveDuplicateLettersSolution.cs";
     private const string CompetitiveSubsequenceSource =
         "DSAExperimentation.LeetCode.Solutions/FindTheMostCompetitiveSubsequence/FindTheMostCompetitiveSubsequenceSolution.cs";
+    private const string NextGreaterLinkedListSource =
+        "DSAExperimentation.LeetCode.Solutions/NextGreaterNodeInLinkedList/NextGreaterNodeInLinkedListSolution.cs";
+    private const string StepsNonDecreasingSource =
+        "DSAExperimentation.LeetCode.Solutions/StepsToMakeArrayNonDecreasing/StepsToMakeArrayNonDecreasingSolution.cs";
+    private const string RemoveNodesListSource =
+        "DSAExperimentation.LeetCode.Solutions/RemoveNodesFromLinkedList/RemoveNodesFromLinkedListSolution.cs";
+    private const string TotalStrengthSource =
+        "DSAExperimentation.LeetCode.Solutions/SumOfTotalStrengthOfWizards/SumOfTotalStrengthOfWizardsSolution.cs";
+    private const string ZeroOperationsSource =
+        "DSAExperimentation.LeetCode.Solutions/MinimumOperationsToConvertAllElementsToZero/MinimumOperationsToConvertAllElementsToZeroSolution.cs";
+    private const string CountSubmatricesSource =
+        "DSAExperimentation.LeetCode.Solutions/CountSubmatricesWithAllOnes/CountSubmatricesWithAllOnesSolution.cs";
+    private const string MinMaxSumsSource =
+        "DSAExperimentation.LeetCode.Solutions/MaximumAndMinimumSumsOfAtMostSizeKSubarrays/MaximumAndMinimumSumsOfAtMostSizeKSubarraysSolution.cs";
+    private const string TowersIISource =
+        "DSAExperimentation.LeetCode.Solutions/BeautifulTowersII/BeautifulTowersIISolution.cs";
+    private const string MinCostTreeSource =
+        "DSAExperimentation.LeetCode.Solutions/MinimumCostTreeFromLeafValues/MinimumCostTreeFromLeafValuesSolution.cs";
+    private const string DeleteDuplicatesSmallestSource =
+        "DSAExperimentation.LeetCode.Solutions/LexicographicallySmallestStringAfterDeletingDuplicateCharacters/LexicographicallySmallestStringAfterDeletingDuplicateCharactersSolution.cs";
+    private const string CreateMaxNumberSource =
+        "DSAExperimentation.LeetCode.Solutions/CreateMaximumNumber/CreateMaximumNumberSolution.cs";
+    private const string SmallestKSubseqSource =
+        "DSAExperimentation.LeetCode.Solutions/SmallestKLengthSubsequenceWithOccurrencesOfALetter/SmallestKLengthSubsequenceWithOccurrencesOfALetterSolution.cs";
 
     internal static IReadOnlyList<Relationship> All { get; } =
     [
@@ -4122,6 +4158,78 @@ internal static class CuratedProblemApplications
             typeof(CandidateDominance),
             CandidateDominance.MonotoneSelection,
             CompetitiveSubsequenceSource),
+        Relationship.ReducesTo(
+            (typeof(NextGreaterNodeInLinkedListSolution),
+                nameof(NextGreaterNodeInLinkedListSolution.NextLargerNodesByMonotonicStackSweep)),
+            typeof(CandidateDominance),
+            CandidateDominance.NextGreaterResolution,
+            NextGreaterLinkedListSource),
+        Relationship.ReducesTo(
+            (typeof(StepsToMakeArrayNonDecreasingSolution),
+                nameof(StepsToMakeArrayNonDecreasingSolution.TotalStepsByMonotonicStackSweep)),
+            typeof(CandidateDominance),
+            CandidateDominance.NextGreaterResolution,
+            StepsNonDecreasingSource),
+        Relationship.ReducesTo(
+            (typeof(RemoveNodesFromLinkedListSolution),
+                nameof(RemoveNodesFromLinkedListSolution.RemoveNodesByMonotonicStack)),
+            typeof(CandidateDominance),
+            CandidateDominance.NextGreaterResolution,
+            RemoveNodesListSource),
+        Relationship.ReducesTo(
+            (typeof(SumOfTotalStrengthOfWizardsSolution),
+                nameof(SumOfTotalStrengthOfWizardsSolution.TotalStrengthByMonotonicStack)),
+            typeof(CandidateDominance),
+            CandidateDominance.HistogramSpan,
+            TotalStrengthSource),
+        Relationship.ReducesTo(
+            (typeof(MinimumOperationsToConvertAllElementsToZeroSolution),
+                nameof(MinimumOperationsToConvertAllElementsToZeroSolution.MinOperationsByMonotonicStack)),
+            typeof(CandidateDominance),
+            CandidateDominance.HistogramSpan,
+            ZeroOperationsSource),
+        Relationship.ReducesTo(
+            (typeof(CountSubmatricesWithAllOnesSolution),
+                nameof(CountSubmatricesWithAllOnesSolution.CountByMonotonicStackDp)),
+            typeof(CandidateDominance),
+            CandidateDominance.HistogramSpan,
+            CountSubmatricesSource),
+        Relationship.ReducesTo(
+            (typeof(MaximumAndMinimumSumsOfAtMostSizeKSubarraysSolution),
+                nameof(MaximumAndMinimumSumsOfAtMostSizeKSubarraysSolution.SumByMonotonicStackContribution)),
+            typeof(CandidateDominance),
+            CandidateDominance.HistogramSpan,
+            MinMaxSumsSource),
+        Relationship.ReducesTo(
+            (typeof(BeautifulTowersIISolution),
+                nameof(BeautifulTowersIISolution.MaximumSumOfHeightsByMonotonicStack)),
+            typeof(CandidateDominance),
+            CandidateDominance.HistogramSpan,
+            TowersIISource),
+        Relationship.ReducesTo(
+            (typeof(MinimumCostTreeFromLeafValuesSolution),
+                nameof(MinimumCostTreeFromLeafValuesSolution.MinimumCostTreeFromLeafValuesByMonotonicStack)),
+            typeof(CandidateDominance),
+            CandidateDominance.HistogramSpan,
+            MinCostTreeSource),
+        Relationship.ReducesTo(
+            (typeof(LexicographicallySmallestStringAfterDeletingDuplicateCharactersSolution),
+                nameof(LexicographicallySmallestStringAfterDeletingDuplicateCharactersSolution.SmallestStringByMonotonicStack)),
+            typeof(CandidateDominance),
+            CandidateDominance.MonotoneSelection,
+            DeleteDuplicatesSmallestSource),
+        Relationship.ReducesTo(
+            (typeof(CreateMaximumNumberSolution),
+                nameof(CreateMaximumNumberSolution.MaxNumberByMonotonicStack)),
+            typeof(CandidateDominance),
+            CandidateDominance.MonotoneSelection,
+            CreateMaxNumberSource),
+        Relationship.ReducesTo(
+            (typeof(SmallestKLengthSubsequenceWithOccurrencesOfALetterSolution),
+                nameof(SmallestKLengthSubsequenceWithOccurrencesOfALetterSolution.SmallestSubsequenceByMonotonicStack)),
+            typeof(CandidateDominance),
+            CandidateDominance.MonotoneSelection,
+            SmallestKSubseqSource),
     ];
 
     private static Relationship Memoized(
