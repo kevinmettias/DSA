@@ -212,7 +212,7 @@ public sealed partial class ProblemPagesTests
         Assert.Contains(ProblemSpecializations.All, entry => entry.Solution.Name == "CoinChangeSolution"
             && entry.SharedComputation == "Memoized recurrence over a subproblem state graph"
             && entry.MathematicalOperation == "Dynamic programming recurrence"
-            && entry.EvaluationStrategy == "Fill table bottom-up in topological dependency order"
+            && entry.EvaluationStrategy == "Initialize dp[0] = 0, fill amounts ascending taking the minimum over coins, and return dp[amount]"
             && entry.Complexity == "O(states × work per state) time, O(states) DP table");
         Assert.Contains(ProblemSpecializations.All, entry => entry.Solution.Name == "WordSearchIISolution"
             && entry.SharedComputation == "Trie-indexed prefix lookups over string keys"
