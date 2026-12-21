@@ -500,6 +500,18 @@ using DSAExperimentation.LeetCode.Solutions.KthSmallestElementInABST;
 using DSAExperimentation.LeetCode.Solutions.LowestCommonAncestorOfBst;
 using DSAExperimentation.LeetCode.Solutions.BinaryTreeLevelOrderTraversal;
 using DSAExperimentation.LeetCode.Solutions.BinaryTreeRightSideView;
+using DSAExperimentation.LeetCode.Solutions.LongestHappyPrefix;
+using DSAExperimentation.LeetCode.Solutions.RepeatedSubstringPattern;
+using DSAExperimentation.LeetCode.Solutions.RepeatedStringMatch;
+using DSAExperimentation.LeetCode.Solutions.RotateString;
+using DSAExperimentation.LeetCode.Solutions.ShortestPalindrome;
+using DSAExperimentation.LeetCode.Solutions.LongestPalindromicSubstring;
+using DSAExperimentation.LeetCode.Solutions.PalindromicSubstrings;
+using DSAExperimentation.LeetCode.Solutions.MaximumProductOfTheLengthOfTwoPalindromicSubstrings;
+using DSAExperimentation.LeetCode.Solutions.LongestChunkedPalindromeDecomposition;
+using DSAExperimentation.LeetCode.Solutions.DistinctEchoSubstrings;
+using DSAExperimentation.LeetCode.Solutions.MaximumDeletionsOnAString;
+using DSAExperimentation.LeetCode.Solutions.FindTheIndexOfTheFirstOccurrenceInAString;
 using DSAExperimentation.LeetCode.Solutions.IPO;
 using DSAExperimentation.LeetCode.Solutions.KClosestPointsToOrigin;
 using DSAExperimentation.LeetCode.Solutions.KthLargestElement;
@@ -1043,5 +1055,17 @@ internal static class CuratedProblems
         typeof(LowestCommonAncestorOfBstSolution),
         typeof(BinaryTreeLevelOrderTraversalSolution),
         typeof(BinaryTreeRightSideViewSolution),
+        typeof(LongestHappyPrefixSolution),
+        typeof(RepeatedSubstringPatternSolution),
+        typeof(RepeatedStringMatchSolution),
+        typeof(RotateStringSolution),
+        typeof(ShortestPalindromeSolution),
+        typeof(LongestPalindromicSubstringSolution),
+        typeof(PalindromicSubstringsSolution),
+        typeof(MaximumProductOfTheLengthOfTwoPalindromicSubstringsSolution),
+        typeof(LongestChunkedPalindromeDecompositionSolution),
+        typeof(DistinctEchoSubstringsSolution),
+        typeof(MaximumDeletionsOnAStringSolution),
+        typeof(FindTheIndexOfTheFirstOccurrenceInAStringSolution),
     ];
 }

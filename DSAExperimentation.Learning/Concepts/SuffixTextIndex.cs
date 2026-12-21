@@ -49,4 +49,31 @@ internal sealed record SuffixTextIndex : Concept
         Title = "Reversed word trie",
         Change = "strings are stored reversed in a trie, so a suffix query walks its reversed text and reads the deepest matching node",
     };
+
+    // A single pattern's border table indexes the longest proper prefix that is also a suffix at
+    // every position, so matching a text falls back along borders instead of restating comparisons.
+    public static Variation PrefixFunctionBorders { get; } = new()
+    {
+        Concept = typeof(SuffixTextIndex),
+        Title = "Prefix-function borders",
+        Change = "a pattern's prefix-function table records the longest border at every position, so search and periodic queries fall back along borders in linear time",
+    };
+
+    // Equal-length substrings are compared by their polynomial hash over a sliding window instead
+    // of by reading characters, giving constant-time equality checks with negligible collision risk.
+    public static Variation RollingHashEquality { get; } = new()
+    {
+        Concept = typeof(SuffixTextIndex),
+        Title = "Rolling-hash equality",
+        Change = "equal-length substrings compare by polynomial hash values maintained in O(1) as a window slides",
+    };
+
+    // Palindromic spans are stored as radii at every odd and even center, so palindrome extent and
+    // longest-palindrome queries read from the radii instead of expanding per center.
+    public static Variation PalindromeRadii { get; } = new()
+    {
+        Concept = typeof(SuffixTextIndex),
+        Title = "Palindrome radii",
+        Change = "radius arrays at every odd and even center record the maximal palindrome around each, answering extent queries directly",
+    };
 }

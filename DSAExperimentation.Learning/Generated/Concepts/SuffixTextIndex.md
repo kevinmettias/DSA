@@ -255,6 +255,42 @@ strategies whose code reaches it, or both.
 
 ## Problems
 
+### Palindrome radii
+
+- **[Longest Palindromic Substring](../Problems/longest-palindromic-substring.md)** (`longest-palindromic-substring`)
+  - constraints: 1 <= s.length <= 1000; s consist of only digits and English letters.
+  - `FindLongestPalindromeByManacher` [no role] — judged 124, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Maximum Product of the Length of Two Palindromic Substrings](../Problems/maximum-product-of-the-length-of-two-palindromic-substrings.md)** (`maximum-product-of-the-length-of-two-palindromic-substrings`)
+  - constraints: 2 <= s.length <= 10^5; s consists of lowercase English letters.
+  - `MaxProductByManacherRadii` [no role] — judged 173, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Palindromic Substrings](../Problems/palindromic-substrings.md)** (`palindromic-substrings`)
+  - constraints: 1 <= s.length <= 1000; s consists of lowercase English letters.
+  - `CountSubstringsByManacher` [no role] — judged 139, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
+
+### Prefix-function borders
+
+- **[Longest Happy Prefix](../Problems/longest-happy-prefix.md)** (`longest-happy-prefix`)
+  - constraints: 1 <= s.length <= 10^5; s contains only lowercase English letters.
+  - `LongestPrefixByPrefixFunction` [no role] — judged 162, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Repeated String Match](../Problems/repeated-string-match.md)** (`repeated-string-match`)
+  - constraints: 1 <= a.length, b.length <= 10^4; a and b consist of lowercase English letters.
+  - `MinRepeatsByPrefixFunctionSearch` [no role] — judged 143, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
+
+- **[Repeated Substring Pattern](../Problems/repeated-substring-pattern.md)** (`repeated-substring-pattern`)
+  - constraints: 1 <= s.length <= 10^4; s consists of lowercase English letters.
+  - `HasRepeatedSubstringPatternByKmpFailureFunction` [no role] — judged 87, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Rotate String](../Problems/rotate-string.md)** (`rotate-string`)
+  - constraints: 1 <= s.length, goal.length <= 100; s and goal consist of lowercase English letters.
+  - `CanRotateByPrefixFunction` [no role] — judged 113, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Shortest Palindrome](../Problems/shortest-palindrome.md)** (`shortest-palindrome`)
+  - constraints: 0 <= s.length <= 5 * 10^4; s consists of lowercase English letters only.
+  - `BuildShortestPalindromeByKmpFailureFunction` [no role] — judged 157, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 ### Reversed word trie
 
 - **[Longest Common Suffix Queries](../Problems/longest-common-suffix-queries.md)** (`longest-common-suffix-queries`)
@@ -268,6 +304,24 @@ strategies whose code reaches it, or both.
 - **[Stream of Characters](../Problems/stream-of-characters.md)** (`stream-of-characters`)
   - constraints: 1 <= words.length <= 2000; 1 <= words[i].length <= 200; words[i] consists of lowercase English letters.; letter is a lowercase English letter.; At most 4 * 10^4 calls will be made to query.
   - `CreateByReversedTrie` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+### Rolling-hash equality
+
+- **[Distinct Echo Substrings](../Problems/distinct-echo-substrings.md)** (`distinct-echo-substrings`)
+  - constraints: 1 <= text.length <= 2000; text has only lowercase English letters.
+  - `CountDistinctEchoesByRollingHashScreen` [no role] — judged 97, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
+
+- **[Find the Index of the First Occurrence in a String](../Problems/find-the-index-of-the-first-occurrence-in-a-string.md)** (`find-the-index-of-the-first-occurrence-in-a-string`)
+  - constraints: 1 <= haystack.length, needle.length <= 10^4; haystack and needle consist of only lowercase English characters.
+  - `IndexOfByRollingHash` [no role] — judged 139, differential 0, execution only 0, not applicable 0, skipped 5, failed 0
+
+- **[Longest Chunked Palindrome Decomposition](../Problems/longest-chunked-palindrome-decomposition.md)** (`longest-chunked-palindrome-decomposition`)
+  - constraints: 1 <= text.length <= 1000; text consists only of lowercase English characters.
+  - `LongestDecompositionByRollingHash` [no role] — judged 181, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Maximum Deletions on a String](../Problems/maximum-deletions-on-a-string.md)** (`maximum-deletions-on-a-string`)
+  - constraints: 1 <= s.length <= 4000; s consists only of lowercase English letters.
+  - `MaxOperationsByRollingHashScreen` [no role] — judged 103, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Sorted suffixes
 

@@ -526,6 +526,18 @@ using DSAExperimentation.LeetCode.Solutions.KthSmallestElementInABST;
 using DSAExperimentation.LeetCode.Solutions.LowestCommonAncestorOfBst;
 using DSAExperimentation.LeetCode.Solutions.BinaryTreeLevelOrderTraversal;
 using DSAExperimentation.LeetCode.Solutions.BinaryTreeRightSideView;
+using DSAExperimentation.LeetCode.Solutions.LongestHappyPrefix;
+using DSAExperimentation.LeetCode.Solutions.RepeatedSubstringPattern;
+using DSAExperimentation.LeetCode.Solutions.RepeatedStringMatch;
+using DSAExperimentation.LeetCode.Solutions.RotateString;
+using DSAExperimentation.LeetCode.Solutions.ShortestPalindrome;
+using DSAExperimentation.LeetCode.Solutions.LongestPalindromicSubstring;
+using DSAExperimentation.LeetCode.Solutions.PalindromicSubstrings;
+using DSAExperimentation.LeetCode.Solutions.MaximumProductOfTheLengthOfTwoPalindromicSubstrings;
+using DSAExperimentation.LeetCode.Solutions.LongestChunkedPalindromeDecomposition;
+using DSAExperimentation.LeetCode.Solutions.DistinctEchoSubstrings;
+using DSAExperimentation.LeetCode.Solutions.MaximumDeletionsOnAString;
+using DSAExperimentation.LeetCode.Solutions.FindTheIndexOfTheFirstOccurrenceInAString;
 
 namespace DSAExperimentation.Learning.Model;
 
@@ -4024,8 +4036,92 @@ internal static class ProblemSpecializations
             "Level-grouped traversal takes the last value of each level, or right-first DFS takes the first node seen at each depth",
             "Return the rightmost node value at every depth of a binary tree",
             "O(n) time, O(w) or O(h) space",
-            "The right side view projects each level to its rightmost node, which either level-order grouping or right-first depth traversal reports.",
+            "The right side view projects each level to its rightmost node, which either level-order grouping or right-first DFS reports.",
             "A BFS level scan gives O(w) space; right-first DFS records the first visit per depth with O(h) stack."),
+        SuffixIndexEntry(
+            typeof(LongestHappyPrefixSolution),
+            "Prefix function's final value gives the longest proper prefix equal to a suffix",
+            "Return the longest prefix of a string that is also a suffix",
+            "O(n) time, O(n) space",
+            "The prefix function at the last position is precisely the longest open border of the whole string, so one linear pass answers the query.",
+            "Trying every border length is O(n^2); rolling hash can compare prefix and suffix in O(1) per length tested with O(log n) binary search."),
+        SuffixIndexEntry(
+            typeof(RepeatedSubstringPatternSolution),
+            "A string is periodic iff its length minus the final prefix-function value divides the length",
+            "Decide whether a string is constructed by repeating a substring",
+            "O(n) time, O(n) space",
+            "The smallest period is n minus the longest border, and the string is a repetition exactly when that period divides n.",
+            "Trying each divisor compares substrings repeatedly in O(n log n) or O(n^2); Z-function yields the same period test."),
+        SuffixIndexEntry(
+            typeof(RepeatedStringMatchSolution),
+            "Build repeated copies until the pattern's length is covered, then run KMP prefix-function search",
+            "Find the minimum repeats of a string needed to contain a target pattern",
+            "O(n + m) time, O(n + m) space",
+            "A minimal repeat count never exceeds ceil(target / unit) + 1, so a bounded number of copies plus linear pattern search decides the minimum.",
+            "Increasing the repeat count and calling substring search is simple but may repeat scans; hashing can test containment faster per probe."),
+        SuffixIndexEntry(
+            typeof(RotateStringSolution),
+            "Search goal inside doubled source with KMP prefix-function matching",
+            "Decide whether one string is a rotation of another",
+            "O(n) time, O(n) space",
+            "Every rotation of source is a length-n substring of source + source, so one linear pattern search checks all rotations.",
+            "Trying every rotation with direct comparison is O(n^2); rolling hash can compare rotation slices in O(n) with O(1) per shift."),
+        SuffixIndexEntry(
+            typeof(ShortestPalindromeSolution),
+            "Run the prefix function on text + '#' + reverse(text); the final value gives the longest palindromic prefix to mirror",
+            "Prepend the fewest characters to make a string a palindrome",
+            "O(n) time, O(n) space",
+            "Shortest completion must mirror the suffix behind the longest palindromic prefix, and KMP's border table finds that prefix in linear time.",
+            "Checking every prefix palindrome is O(n^2); Manacher radii find the longest palindromic prefix in O(n) as well."),
+        SuffixIndexEntry(
+            typeof(LongestPalindromicSubstringSolution),
+            "Manacher odd/even radius arrays find the largest palindrome span around every center",
+            "Return the longest palindromic substring",
+            "O(n) time, O(n) space",
+            "Manacher radii encode the maximal palindrome at every center in one pass, so the longest substring is the maximum radius span.",
+            "Expanding around every center is O(n^2) worst case; suffix/rolling-hash binary search is O(n log n) or expected O(n)."),
+        SuffixIndexEntry(
+            typeof(PalindromicSubstringsSolution),
+            "Sum odd and even Manacher radii contributions to count all palindromic substrings",
+            "Count all palindromic substrings",
+            "O(n) time, O(n) space",
+            "Each center contributes one palindrome per radius value, so summing the Manacher radius arrays counts every occurrence once.",
+            "Expanding around each center is O(n^2) worst case; hashing with binary search per center is O(n log n)."),
+        SuffixIndexEntry(
+            typeof(MaximumProductOfTheLengthOfTwoPalindromicSubstringsSolution),
+            "Manacher radii compute best prefix and suffix palindromes for every split, maximizing the product",
+            "Maximize the product of lengths of two non-overlapping odd palindromic substrings",
+            "O(n) time, O(n) space",
+            "Every pair is separated by a split, so combining best palindrome ending at or before the split with best starting at or after gives the optimum.",
+            "Expanding every center and checking pairs is O(n^2); hashing-based binary search per center is O(n log n)."),
+        SuffixIndexEntry(
+            typeof(LongestChunkedPalindromeDecompositionSolution),
+            "Rolling hashes compare prefix and suffix chunks as the left edge advances to detect chunk boundaries",
+            "Split a string into the maximum number of mirrored chunks",
+            "O(n) expected time, O(n) space",
+            "The greedy longest-prefix/suffix equal chunk pair is optimal, and rolling hashes test candidate chunk equality in constant time.",
+            "Directly comparing candidate chunks is O(n^2); rebuilding reversed strings is simpler but slower."),
+        SuffixIndexEntry(
+            typeof(DistinctEchoSubstringsSolution),
+            "Rolling hash values screen equal halves per start and length, with a set counting distinct echo substrings",
+            "Count distinct substrings of the form XX",
+            "O(n^2) time, O(n^2) space worst case with hashing; O(n^2 log n) sorting alternatives",
+            "An echo substring is exactly a pair of equal adjacent halves, which rolling hashes check in O(1) per candidate start and half-length.",
+            "Comparing substrings directly is O(n^3); suffix array LCP queries also test halves in O(1) after O(n log n) build."),
+        SuffixIndexEntry(
+            typeof(MaximumDeletionsOnAStringSolution),
+            "DP over suffix positions uses rolling hash to find the longest repeated prefix block for each split",
+            "Maximize deletion operations on a string where each deletes a repeated prefix block",
+            "O(n^2) time, O(n) space",
+            "Every operation matches two adjacent equal chunks, and rolling hash makes each chunk equality check O(1) while DP memoizes the suffix best.",
+            "Comparing chunks directly is O(n^3); suffix array with LCP could compare equal lengths in O(1) after preprocessing."),
+        SuffixIndexEntry(
+            typeof(FindTheIndexOfTheFirstOccurrenceInAStringSolution),
+            "Rolling hash of the needle is compared against each haystack window of matching length",
+            "Find the first index where a pattern occurs in a text",
+            "O(n + m) expected time, O(1) extra space",
+            "A fixed-width window over the haystack is compared to the needle's hash in O(1), returning the first matching position after verification.",
+            "KMP prefix-function search is deterministic O(n + m); direct substring comparison at every index is O(nm) worst case."),
     ];
 
     internal static ProblemSpecialization? Of(Type solutionType) =>

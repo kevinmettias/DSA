@@ -66,11 +66,32 @@ structure it uses.
 
 - none
 
+### Palindrome radii
+
+- [Longest Palindromic Substring](https://leetcode.com/problems/longest-palindromic-substring/) · [study page](../Problems/longest-palindromic-substring.md)
+- [Maximum Product of the Length of Two Palindromic Substrings](https://leetcode.com/problems/maximum-product-of-the-length-of-two-palindromic-substrings/) · [study page](../Problems/maximum-product-of-the-length-of-two-palindromic-substrings.md)
+- [Palindromic Substrings](https://leetcode.com/problems/palindromic-substrings/) · [study page](../Problems/palindromic-substrings.md)
+
+### Prefix-function borders
+
+- [Longest Happy Prefix](https://leetcode.com/problems/longest-happy-prefix/) · [study page](../Problems/longest-happy-prefix.md)
+- [Repeated String Match](https://leetcode.com/problems/repeated-string-match/) · [study page](../Problems/repeated-string-match.md)
+- [Repeated Substring Pattern](https://leetcode.com/problems/repeated-substring-pattern/) · [study page](../Problems/repeated-substring-pattern.md)
+- [Rotate String](https://leetcode.com/problems/rotate-string/) · [study page](../Problems/rotate-string.md)
+- [Shortest Palindrome](https://leetcode.com/problems/shortest-palindrome/) · [study page](../Problems/shortest-palindrome.md)
+
 ### Reversed word trie
 
 - [Longest Common Suffix Queries](https://leetcode.com/problems/longest-common-suffix-queries/) · [study page](../Problems/longest-common-suffix-queries.md)
 - [Short Encoding of Words](https://leetcode.com/problems/short-encoding-of-words/) · [study page](../Problems/short-encoding-of-words.md)
 - [Stream of Characters](https://leetcode.com/problems/stream-of-characters/) · [study page](../Problems/stream-of-characters.md)
+
+### Rolling-hash equality
+
+- [Distinct Echo Substrings](https://leetcode.com/problems/distinct-echo-substrings/) · [study page](../Problems/distinct-echo-substrings.md)
+- [Find the Index of the First Occurrence in a String](https://leetcode.com/problems/find-the-index-of-the-first-occurrence-in-a-string/) · [study page](../Problems/find-the-index-of-the-first-occurrence-in-a-string.md)
+- [Longest Chunked Palindrome Decomposition](https://leetcode.com/problems/longest-chunked-palindrome-decomposition/) · [study page](../Problems/longest-chunked-palindrome-decomposition.md)
+- [Maximum Deletions on a String](https://leetcode.com/problems/maximum-deletions-on-a-string/) · [study page](../Problems/maximum-deletions-on-a-string.md)
 
 ### Sorted suffixes
 

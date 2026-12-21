@@ -500,6 +500,18 @@ using DSAExperimentation.LeetCode.Solutions.KthSmallestElementInABST;
 using DSAExperimentation.LeetCode.Solutions.LowestCommonAncestorOfBst;
 using DSAExperimentation.LeetCode.Solutions.BinaryTreeLevelOrderTraversal;
 using DSAExperimentation.LeetCode.Solutions.BinaryTreeRightSideView;
+using DSAExperimentation.LeetCode.Solutions.LongestHappyPrefix;
+using DSAExperimentation.LeetCode.Solutions.RepeatedSubstringPattern;
+using DSAExperimentation.LeetCode.Solutions.RepeatedStringMatch;
+using DSAExperimentation.LeetCode.Solutions.RotateString;
+using DSAExperimentation.LeetCode.Solutions.ShortestPalindrome;
+using DSAExperimentation.LeetCode.Solutions.LongestPalindromicSubstring;
+using DSAExperimentation.LeetCode.Solutions.PalindromicSubstrings;
+using DSAExperimentation.LeetCode.Solutions.MaximumProductOfTheLengthOfTwoPalindromicSubstrings;
+using DSAExperimentation.LeetCode.Solutions.LongestChunkedPalindromeDecomposition;
+using DSAExperimentation.LeetCode.Solutions.DistinctEchoSubstrings;
+using DSAExperimentation.LeetCode.Solutions.MaximumDeletionsOnAString;
+using DSAExperimentation.LeetCode.Solutions.FindTheIndexOfTheFirstOccurrenceInAString;
 using DSAExperimentation.LeetCode.Solutions.IPO;
 using DSAExperimentation.LeetCode.Solutions.KClosestPointsToOrigin;
 using DSAExperimentation.LeetCode.Solutions.KthLargestElement;
@@ -1904,6 +1916,30 @@ internal static class CuratedProblemApplications
         "DSAExperimentation.LeetCode.Solutions/BinaryTreeLevelOrderTraversal/BinaryTreeLevelOrderTraversalSolution.cs";
     private const string RightSideViewSource =
         "DSAExperimentation.LeetCode.Solutions/BinaryTreeRightSideView/BinaryTreeRightSideViewSolution.cs";
+    private const string HappyPrefixSource =
+        "DSAExperimentation.LeetCode.Solutions/LongestHappyPrefix/LongestHappyPrefixSolution.cs";
+    private const string RepeatedPatternSource =
+        "DSAExperimentation.LeetCode.Solutions/RepeatedSubstringPattern/RepeatedSubstringPatternSolution.cs";
+    private const string RepeatedStringMatchSource =
+        "DSAExperimentation.LeetCode.Solutions/RepeatedStringMatch/RepeatedStringMatchSolution.cs";
+    private const string RotateStringSource =
+        "DSAExperimentation.LeetCode.Solutions/RotateString/RotateStringSolution.cs";
+    private const string ShortestPalindromeSource =
+        "DSAExperimentation.LeetCode.Solutions/ShortestPalindrome/ShortestPalindromeSolution.cs";
+    private const string LongestPalindromicSource =
+        "DSAExperimentation.LeetCode.Solutions/LongestPalindromicSubstring/LongestPalindromicSubstringSolution.cs";
+    private const string PalindromicSubstringsSource =
+        "DSAExperimentation.LeetCode.Solutions/PalindromicSubstrings/PalindromicSubstringsSolution.cs";
+    private const string PalindromeProductSource =
+        "DSAExperimentation.LeetCode.Solutions/MaximumProductOfTheLengthOfTwoPalindromicSubstrings/MaximumProductOfTheLengthOfTwoPalindromicSubstringsSolution.cs";
+    private const string ChunkedPalindromeSource =
+        "DSAExperimentation.LeetCode.Solutions/LongestChunkedPalindromeDecomposition/LongestChunkedPalindromeDecompositionSolution.cs";
+    private const string EchoSubstringsSource =
+        "DSAExperimentation.LeetCode.Solutions/DistinctEchoSubstrings/DistinctEchoSubstringsSolution.cs";
+    private const string MaxDeletionsSource =
+        "DSAExperimentation.LeetCode.Solutions/MaximumDeletionsOnAString/MaximumDeletionsOnAStringSolution.cs";
+    private const string IndexOfStringSource =
+        "DSAExperimentation.LeetCode.Solutions/FindTheIndexOfTheFirstOccurrenceInAString/FindTheIndexOfTheFirstOccurrenceInAStringSolution.cs";
 
     internal static IReadOnlyList<Relationship> All { get; } =
     [
@@ -4653,6 +4689,75 @@ internal static class CuratedProblemApplications
             typeof(BinaryTreeFold),
             BinaryTreeFold.LevelProjection,
             RightSideViewSource),
+        Relationship.ReducesTo(
+            (typeof(LongestHappyPrefixSolution), nameof(LongestHappyPrefixSolution.LongestPrefixByPrefixFunction)),
+            typeof(SuffixTextIndex),
+            SuffixTextIndex.PrefixFunctionBorders,
+            HappyPrefixSource),
+        Relationship.ReducesTo(
+            (typeof(RepeatedSubstringPatternSolution),
+                nameof(RepeatedSubstringPatternSolution.HasRepeatedSubstringPatternByKmpFailureFunction)),
+            typeof(SuffixTextIndex),
+            SuffixTextIndex.PrefixFunctionBorders,
+            RepeatedPatternSource),
+        Relationship.ReducesTo(
+            (typeof(RepeatedStringMatchSolution),
+                nameof(RepeatedStringMatchSolution.MinRepeatsByPrefixFunctionSearch)),
+            typeof(SuffixTextIndex),
+            SuffixTextIndex.PrefixFunctionBorders,
+            RepeatedStringMatchSource),
+        Relationship.ReducesTo(
+            (typeof(RotateStringSolution), nameof(RotateStringSolution.CanRotateByPrefixFunction)),
+            typeof(SuffixTextIndex),
+            SuffixTextIndex.PrefixFunctionBorders,
+            RotateStringSource),
+        Relationship.ReducesTo(
+            (typeof(ShortestPalindromeSolution),
+                nameof(ShortestPalindromeSolution.BuildShortestPalindromeByKmpFailureFunction)),
+            typeof(SuffixTextIndex),
+            SuffixTextIndex.PrefixFunctionBorders,
+            ShortestPalindromeSource),
+        Relationship.ReducesTo(
+            (typeof(LongestPalindromicSubstringSolution),
+                nameof(LongestPalindromicSubstringSolution.FindLongestPalindromeByManacher)),
+            typeof(SuffixTextIndex),
+            SuffixTextIndex.PalindromeRadii,
+            LongestPalindromicSource),
+        Relationship.ReducesTo(
+            (typeof(PalindromicSubstringsSolution), nameof(PalindromicSubstringsSolution.CountSubstringsByManacher)),
+            typeof(SuffixTextIndex),
+            SuffixTextIndex.PalindromeRadii,
+            PalindromicSubstringsSource),
+        Relationship.ReducesTo(
+            (typeof(MaximumProductOfTheLengthOfTwoPalindromicSubstringsSolution),
+                nameof(MaximumProductOfTheLengthOfTwoPalindromicSubstringsSolution.MaxProductByManacherRadii)),
+            typeof(SuffixTextIndex),
+            SuffixTextIndex.PalindromeRadii,
+            PalindromeProductSource),
+        Relationship.ReducesTo(
+            (typeof(LongestChunkedPalindromeDecompositionSolution),
+                nameof(LongestChunkedPalindromeDecompositionSolution.LongestDecompositionByRollingHash)),
+            typeof(SuffixTextIndex),
+            SuffixTextIndex.RollingHashEquality,
+            ChunkedPalindromeSource),
+        Relationship.ReducesTo(
+            (typeof(DistinctEchoSubstringsSolution),
+                nameof(DistinctEchoSubstringsSolution.CountDistinctEchoesByRollingHashScreen)),
+            typeof(SuffixTextIndex),
+            SuffixTextIndex.RollingHashEquality,
+            EchoSubstringsSource),
+        Relationship.ReducesTo(
+            (typeof(MaximumDeletionsOnAStringSolution),
+                nameof(MaximumDeletionsOnAStringSolution.MaxOperationsByRollingHashScreen)),
+            typeof(SuffixTextIndex),
+            SuffixTextIndex.RollingHashEquality,
+            MaxDeletionsSource),
+        Relationship.ReducesTo(
+            (typeof(FindTheIndexOfTheFirstOccurrenceInAStringSolution),
+                nameof(FindTheIndexOfTheFirstOccurrenceInAStringSolution.IndexOfByRollingHash)),
+            typeof(SuffixTextIndex),
+            SuffixTextIndex.RollingHashEquality,
+            IndexOfStringSource),
     ];
 
     private static Relationship Memoized(
