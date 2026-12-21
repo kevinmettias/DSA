@@ -9005,13 +9005,43 @@ internal static class ProblemSpecializations
     private static ProblemSpecialization SortedGreedyEntry(
         Type solutionType,
         string algebra,
+        string change) =>
+        SortedGreedyEntry(
+            solutionType: solutionType,
+            algebra: algebra,
+            change: change,
+            complexity: "O(n log n) time, O(n) space",
+            whyTheStructureFits: "An exchange argument makes the sorted order optimal for the sequence of greedy acceptances.",
+            alternativesAndMismatches: "Backtracking or dynamic programming over subsets explores exponentially many choices; unsorted scans miss the greedy order.");
+
+    private static ProblemSpecialization SortedGreedyEntry(
+        Type solutionType,
+        string algebra,
         string change,
-        string complexity = "O(n log n) time, O(n) space",
-        string whyTheStructureFits = "An exchange argument makes the sorted order optimal for the sequence of greedy acceptances.",
-        string alternativesAndMismatches = "Backtracking or dynamic programming over subsets explores exponentially many choices; unsorted scans miss the greedy order.",
-        string representation = "Sorted candidate array with running budget, pairing, interval, or difference state",
-        string evaluationStrategy = "Sort candidates by weight, value, endpoint, or cost difference, then greedily accept those satisfying the remaining constraint",
-        string eliminatedMachinery = "Subset search or backtracking, budget or compatibility dynamic programming") =>
+        string complexity,
+        string whyTheStructureFits,
+        string alternativesAndMismatches) =>
+        SortedGreedyEntry(
+            solutionType: solutionType,
+            algebra: algebra,
+            change: change,
+            complexity: complexity,
+            whyTheStructureFits: whyTheStructureFits,
+            alternativesAndMismatches: alternativesAndMismatches,
+            representation: "Sorted candidate array with running budget, pairing, interval, or difference state",
+            evaluationStrategy: "Sort candidates by weight, value, endpoint, or cost difference, then greedily accept those satisfying the remaining constraint",
+            eliminatedMachinery: "Subset search or backtracking, budget or compatibility dynamic programming");
+
+    private static ProblemSpecialization SortedGreedyEntry(
+        Type solutionType,
+        string algebra,
+        string change,
+        string complexity,
+        string whyTheStructureFits,
+        string alternativesAndMismatches,
+        string representation,
+        string evaluationStrategy,
+        string eliminatedMachinery) =>
         new(
             solutionType,
             SortedGreedyChain,
@@ -9032,13 +9062,43 @@ internal static class ProblemSpecializations
     private static ProblemSpecialization PairCancellationEntry(
         Type solutionType,
         string algebra,
+        string change) =>
+        PairCancellationEntry(
+            solutionType: solutionType,
+            algebra: algebra,
+            change: change,
+            complexity: "O(n) time, O(1) space for one candidate or O(n) space for counters",
+            whyTheStructureFits: "Opposing candidates cancel pairwise, so a value exceeding the survival threshold leaves a positive final balance.",
+            alternativesAndMismatches: "Sorting or counting all frequencies costs O(n log n) or O(n) space; Boyer-Moore cannot verify arbitrary exact thresholds without a second pass.");
+
+    private static ProblemSpecialization PairCancellationEntry(
+        Type solutionType,
+        string algebra,
         string change,
-        string complexity = "O(n) time, O(1) space for one candidate or O(n) space for counters",
-        string whyTheStructureFits = "Opposing candidates cancel pairwise, so a value exceeding the survival threshold leaves a positive final balance.",
-        string alternativesAndMismatches = "Sorting or counting all frequencies costs O(n log n) or O(n) space; Boyer-Moore cannot verify arbitrary exact thresholds without a second pass.",
-        string representation = "Running candidate and balance counters (or bounded candidate counters)",
-        string evaluationStrategy = "Scan values incrementing or cancelling the running candidate balance",
-        string eliminatedMachinery = "Frequency hash map over all values, sorting by equality") =>
+        string complexity,
+        string whyTheStructureFits,
+        string alternativesAndMismatches) =>
+        PairCancellationEntry(
+            solutionType: solutionType,
+            algebra: algebra,
+            change: change,
+            complexity: complexity,
+            whyTheStructureFits: whyTheStructureFits,
+            alternativesAndMismatches: alternativesAndMismatches,
+            representation: "Running candidate and balance counters (or bounded candidate counters)",
+            evaluationStrategy: "Scan values incrementing or cancelling the running candidate balance",
+            eliminatedMachinery: "Frequency hash map over all values, sorting by equality");
+
+    private static ProblemSpecialization PairCancellationEntry(
+        Type solutionType,
+        string algebra,
+        string change,
+        string complexity,
+        string whyTheStructureFits,
+        string alternativesAndMismatches,
+        string representation,
+        string evaluationStrategy,
+        string eliminatedMachinery) =>
         new(
             solutionType,
             PairCancellationChain,
@@ -9059,13 +9119,43 @@ internal static class ProblemSpecializations
     private static ProblemSpecialization StackCollisionEntry(
         Type solutionType,
         string algebra,
+        string change) =>
+        StackCollisionEntry(
+            solutionType: solutionType,
+            algebra: algebra,
+            change: change,
+            complexity: "O(n log n) or O(n) time, O(n) space",
+            whyTheStructureFits: "Only the nearest opposing mover on the stack can collide with the arriving mover, so resolving against the top is exact.",
+            alternativesAndMismatches: "Physical time-step simulation or repeated passes cost more; a queue cannot expose the nearest surviving mover on the same side.");
+
+    private static ProblemSpecialization StackCollisionEntry(
+        Type solutionType,
+        string algebra,
         string change,
-        string complexity = "O(n log n) or O(n) time, O(n) space",
-        string whyTheStructureFits = "Only the nearest opposing mover on the stack can collide with the arriving mover, so resolving against the top is exact.",
-        string alternativesAndMismatches = "Physical time-step simulation or repeated passes cost more; a queue cannot expose the nearest surviving mover on the same side.",
-        string representation = "Stack of surviving movers with direction and size",
-        string evaluationStrategy = "Process movers in order, resolving collisions against the stack top",
-        string eliminatedMachinery = "Time-step physical simulation, repeated collision passes") =>
+        string complexity,
+        string whyTheStructureFits,
+        string alternativesAndMismatches) =>
+        StackCollisionEntry(
+            solutionType: solutionType,
+            algebra: algebra,
+            change: change,
+            complexity: complexity,
+            whyTheStructureFits: whyTheStructureFits,
+            alternativesAndMismatches: alternativesAndMismatches,
+            representation: "Stack of surviving movers with direction and size",
+            evaluationStrategy: "Process movers in order, resolving collisions against the stack top",
+            eliminatedMachinery: "Time-step physical simulation, repeated collision passes");
+
+    private static ProblemSpecialization StackCollisionEntry(
+        Type solutionType,
+        string algebra,
+        string change,
+        string complexity,
+        string whyTheStructureFits,
+        string alternativesAndMismatches,
+        string representation,
+        string evaluationStrategy,
+        string eliminatedMachinery) =>
         new(
             solutionType,
             StackCollisionChain,
@@ -9086,13 +9176,43 @@ internal static class ProblemSpecializations
     private static ProblemSpecialization SortedTwoPointerEntry(
         Type solutionType,
         string algebra,
+        string change) =>
+        SortedTwoPointerEntry(
+            solutionType: solutionType,
+            algebra: algebra,
+            change: change,
+            complexity: "O(n^2) time, O(1) or O(n) extra space depending on enumeration",
+            whyTheStructureFits: "Sorted order makes pair or triple sums monotone in the two pointers, so moving inward covers all candidates without duplicate combinations.",
+            alternativesAndMismatches: "Nested enumeration over all pairs/triples is O(n^3); a hash map gives expected O(n^2) but needs O(n) space and duplicate accounting.");
+
+    private static ProblemSpecialization SortedTwoPointerEntry(
+        Type solutionType,
+        string algebra,
         string change,
-        string complexity = "O(n^2) time, O(1) or O(n) extra space depending on enumeration",
-        string whyTheStructureFits = "Sorted order makes pair or triple sums monotone in the two pointers, so moving inward covers all candidates without duplicate combinations.",
-        string alternativesAndMismatches = "Nested enumeration over all pairs/triples is O(n^3); a hash map gives expected O(n^2) but needs O(n) space and duplicate accounting.",
-        string representation = "Sorted array with left and right pointer indices and optional fixed anchor",
-        string evaluationStrategy = "Move left/right pointers inward based on comparison of sum to target and record qualifying combinations",
-        string eliminatedMachinery = "Brute-force nested candidate enumeration, hash set if sorted order is available") =>
+        string complexity,
+        string whyTheStructureFits,
+        string alternativesAndMismatches) =>
+        SortedTwoPointerEntry(
+            solutionType: solutionType,
+            algebra: algebra,
+            change: change,
+            complexity: complexity,
+            whyTheStructureFits: whyTheStructureFits,
+            alternativesAndMismatches: alternativesAndMismatches,
+            representation: "Sorted array with left and right pointer indices and optional fixed anchor",
+            evaluationStrategy: "Move left/right pointers inward based on comparison of sum to target and record qualifying combinations",
+            eliminatedMachinery: "Brute-force nested candidate enumeration, hash set if sorted order is available");
+
+    private static ProblemSpecialization SortedTwoPointerEntry(
+        Type solutionType,
+        string algebra,
+        string change,
+        string complexity,
+        string whyTheStructureFits,
+        string alternativesAndMismatches,
+        string representation,
+        string evaluationStrategy,
+        string eliminatedMachinery) =>
         new(
             solutionType,
             SortedTwoPointerChain,
@@ -9113,13 +9233,43 @@ internal static class ProblemSpecializations
     private static ProblemSpecialization SuffixExtremumCutEntry(
         Type solutionType,
         string algebra,
+        string change) =>
+        SuffixExtremumCutEntry(
+            solutionType: solutionType,
+            algebra: algebra,
+            change: change,
+            complexity: "O(n) time, O(n) space",
+            whyTheStructureFits: "The suffix extremum is monotone as the scan advances, so greedily cutting the shortest prefix that attains it maximizes the lexicographic result.",
+            alternativesAndMismatches: "Sorting the whole sequence loses order or budget constraints; dynamic programming over cut positions costs quadratic time.");
+
+    private static ProblemSpecialization SuffixExtremumCutEntry(
+        Type solutionType,
+        string algebra,
         string change,
-        string complexity = "O(n) time, O(n) space",
-        string whyTheStructureFits = "The suffix extremum is monotone as the scan advances, so greedily cutting the shortest prefix that attains it maximizes the lexicographic result.",
-        string alternativesAndMismatches = "Sorting the whole sequence loses order or budget constraints; dynamic programming over cut positions costs quadratic time.",
-        string representation = "Suffix extremum cursor and growing output sequence",
-        string evaluationStrategy = "At each step choose the extremal suffix element within the remaining budget and advance the scan",
-        string eliminatedMachinery = "Sorting whole sequence, dynamic programming over choices") =>
+        string complexity,
+        string whyTheStructureFits,
+        string alternativesAndMismatches) =>
+        SuffixExtremumCutEntry(
+            solutionType: solutionType,
+            algebra: algebra,
+            change: change,
+            complexity: complexity,
+            whyTheStructureFits: whyTheStructureFits,
+            alternativesAndMismatches: alternativesAndMismatches,
+            representation: "Suffix extremum cursor and growing output sequence",
+            evaluationStrategy: "At each step choose the extremal suffix element within the remaining budget and advance the scan",
+            eliminatedMachinery: "Sorting whole sequence, dynamic programming over choices");
+
+    private static ProblemSpecialization SuffixExtremumCutEntry(
+        Type solutionType,
+        string algebra,
+        string change,
+        string complexity,
+        string whyTheStructureFits,
+        string alternativesAndMismatches,
+        string representation,
+        string evaluationStrategy,
+        string eliminatedMachinery) =>
         new(
             solutionType,
             SuffixExtremumCutChain,
@@ -9140,13 +9290,43 @@ internal static class ProblemSpecializations
     private static ProblemSpecialization TwoLargestBoundEntry(
         Type solutionType,
         string algebra,
+        string change) =>
+        TwoLargestBoundEntry(
+            solutionType: solutionType,
+            algebra: algebra,
+            change: change,
+            complexity: "O(n) time, O(1) or O(n) space",
+            whyTheStructureFits: "Valid subarrays are bounded by the maximum blocking left bound, and removal gain is max minus second-max, so keeping the two largest bounds suffices.",
+            alternativesAndMismatches: "Checking every conflicting pair or rescanning for each removal costs quadratic or worse; a segment tree adds log factors.");
+
+    private static ProblemSpecialization TwoLargestBoundEntry(
+        Type solutionType,
+        string algebra,
         string change,
-        string complexity = "O(n) time, O(1) or O(n) space",
-        string whyTheStructureFits = "Valid subarrays are bounded by the maximum blocking left bound, and removal gain is max minus second-max, so keeping the two largest bounds suffices.",
-        string alternativesAndMismatches = "Checking every conflicting pair or rescanning for each removal costs quadratic or worse; a segment tree adds log factors.",
-        string representation = "Right endpoint cursor with the two largest blocking left bounds and owners",
-        string evaluationStrategy = "Extend the right endpoint, update the two largest blocking bounds, and accumulate valid counts and removal gains",
-        string eliminatedMachinery = "Per-removal recomputation, quadratic conflicting-pair scan") =>
+        string complexity,
+        string whyTheStructureFits,
+        string alternativesAndMismatches) =>
+        TwoLargestBoundEntry(
+            solutionType: solutionType,
+            algebra: algebra,
+            change: change,
+            complexity: complexity,
+            whyTheStructureFits: whyTheStructureFits,
+            alternativesAndMismatches: alternativesAndMismatches,
+            representation: "Right endpoint cursor with the two largest blocking left bounds and owners",
+            evaluationStrategy: "Extend the right endpoint, update the two largest blocking bounds, and accumulate valid counts and removal gains",
+            eliminatedMachinery: "Per-removal recomputation, quadratic conflicting-pair scan");
+
+    private static ProblemSpecialization TwoLargestBoundEntry(
+        Type solutionType,
+        string algebra,
+        string change,
+        string complexity,
+        string whyTheStructureFits,
+        string alternativesAndMismatches,
+        string representation,
+        string evaluationStrategy,
+        string eliminatedMachinery) =>
         new(
             solutionType,
             TwoLargestBoundChain,
@@ -9167,10 +9347,22 @@ internal static class ProblemSpecializations
     private static ProblemSpecialization BottomUpDpEntry(
         Type solutionType,
         string algebra,
+        string change) =>
+        BottomUpDpEntry(
+            solutionType: solutionType,
+            algebra: algebra,
+            change: change,
+            representation: "Dense or rolling DP table indexed by subproblem state dimensions",
+            evaluationStrategy: "Fill table bottom-up in topological dependency order",
+            eliminatedMachinery: "Top-down memo cache, repeated subproblem evaluation, recursion stack");
+
+    private static ProblemSpecialization BottomUpDpEntry(
+        Type solutionType,
+        string algebra,
         string change,
-        string representation = "Dense or rolling DP table indexed by subproblem state dimensions",
-        string evaluationStrategy = "Fill table bottom-up in topological dependency order",
-        string eliminatedMachinery = "Top-down memo cache, repeated subproblem evaluation, recursion stack") =>
+        string representation,
+        string evaluationStrategy,
+        string eliminatedMachinery) =>
         new(
             solutionType,
             MemoizedRecurrenceOnStateSpace,
@@ -9189,10 +9381,22 @@ internal static class ProblemSpecializations
     private static ProblemSpecialization RollingDpEntry(
         Type solutionType,
         string algebra,
+        string change) =>
+        RollingDpEntry(
+            solutionType: solutionType,
+            algebra: algebra,
+            change: change,
+            representation: "Fixed-size rolling array or last-window state",
+            evaluationStrategy: "Fill states bottom-up while discarding states outside the window",
+            eliminatedMachinery: "Full state table, top-down memo cache, recursion stack");
+
+    private static ProblemSpecialization RollingDpEntry(
+        Type solutionType,
+        string algebra,
         string change,
-        string representation = "Fixed-size rolling array or last-window state",
-        string evaluationStrategy = "Fill states bottom-up while discarding states outside the window",
-        string eliminatedMachinery = "Full state table, top-down memo cache, recursion stack") =>
+        string representation,
+        string evaluationStrategy,
+        string eliminatedMachinery) =>
         new(
             solutionType,
             MemoizedRecurrenceOnStateSpace,
@@ -9211,10 +9415,22 @@ internal static class ProblemSpecializations
     private static ProblemSpecialization ExponentiationEntry(
         Type solutionType,
         string algebra,
+        string change) =>
+        ExponentiationEntry(
+            solutionType: solutionType,
+            algebra: algebra,
+            change: change,
+            representation: "Exponent bits or digit chunks, squared base, and result accumulator",
+            evaluationStrategy: "Square the base while scanning exponent bits or fold decimal digits with per-digit powers",
+            eliminatedMachinery: "Linear repeated multiplication, recursive power call stack");
+
+    private static ProblemSpecialization ExponentiationEntry(
+        Type solutionType,
+        string algebra,
         string change,
-        string representation = "Exponent bits or digit chunks, squared base, and result accumulator",
-        string evaluationStrategy = "Square the base while scanning exponent bits or fold decimal digits with per-digit powers",
-        string eliminatedMachinery = "Linear repeated multiplication, recursive power call stack") =>
+        string representation,
+        string evaluationStrategy,
+        string eliminatedMachinery) =>
         new(
             solutionType,
             ExponentiationChain,
@@ -9233,10 +9449,22 @@ internal static class ProblemSpecializations
     private static ProblemSpecialization HalvingRunShrinkEntry(
         Type solutionType,
         string algebra,
+        string change) =>
+        HalvingRunShrinkEntry(
+            solutionType: solutionType,
+            algebra: algebra,
+            change: change,
+            representation: "Remaining length, step size, head offset, and parity flag",
+            evaluationStrategy: "Loop while length exceeds one, doubling step and conditionally shifting head",
+            eliminatedMachinery: "Materializing and deleting the array each pass");
+
+    private static ProblemSpecialization HalvingRunShrinkEntry(
+        Type solutionType,
+        string algebra,
         string change,
-        string representation = "Remaining length, step size, head offset, and parity flag",
-        string evaluationStrategy = "Loop while length exceeds one, doubling step and conditionally shifting head",
-        string eliminatedMachinery = "Materializing and deleting the array each pass") =>
+        string representation,
+        string evaluationStrategy,
+        string eliminatedMachinery) =>
         new(
             solutionType,
             HalvingRunShrinkChain,
@@ -9255,10 +9483,22 @@ internal static class ProblemSpecializations
     private static ProblemSpecialization CombinatorialCountingEntry(
         Type solutionType,
         string algebra,
+        string change) =>
+        CombinatorialCountingEntry(
+            solutionType: solutionType,
+            algebra: algebra,
+            change: change,
+            representation: "Factorial/inverse-factorial tables, sieve factors, Pascal rows, or binomial coefficients",
+            evaluationStrategy: "Precompute small tables or factorizations then combine counts modulo the modulus",
+            eliminatedMachinery: "Enumerating arrangements, recursive state search, materialized permutations");
+
+    private static ProblemSpecialization CombinatorialCountingEntry(
+        Type solutionType,
+        string algebra,
         string change,
-        string representation = "Factorial/inverse-factorial tables, sieve factors, Pascal rows, or binomial coefficients",
-        string evaluationStrategy = "Precompute small tables or factorizations then combine counts modulo the modulus",
-        string eliminatedMachinery = "Enumerating arrangements, recursive state search, materialized permutations") =>
+        string representation,
+        string evaluationStrategy,
+        string eliminatedMachinery) =>
         new(
             solutionType,
             CombinatorialCountingChain,
@@ -9277,13 +9517,43 @@ internal static class ProblemSpecializations
     private static ProblemSpecialization TrieEntry(
         Type solutionType,
         string algebra,
+        string change) =>
+        TrieEntry(
+            solutionType: solutionType,
+            algebra: algebra,
+            change: change,
+            complexity: null,
+            whyTheStructureFits: null,
+            alternativesAndMismatches: null);
+
+    private static ProblemSpecialization TrieEntry(
+        Type solutionType,
+        string algebra,
         string change,
-        string? complexity = null,
-        string? whyTheStructureFits = null,
-        string? alternativesAndMismatches = null,
-        string? representation = null,
-        string? evaluationStrategy = null,
-        string? eliminatedMachinery = null) =>
+        string? complexity,
+        string? whyTheStructureFits,
+        string? alternativesAndMismatches) =>
+        TrieEntry(
+            solutionType: solutionType,
+            algebra: algebra,
+            change: change,
+            complexity: complexity,
+            whyTheStructureFits: whyTheStructureFits,
+            alternativesAndMismatches: alternativesAndMismatches,
+            representation: null,
+            evaluationStrategy: null,
+            eliminatedMachinery: null);
+
+    private static ProblemSpecialization TrieEntry(
+        Type solutionType,
+        string algebra,
+        string change,
+        string? complexity,
+        string? whyTheStructureFits,
+        string? alternativesAndMismatches,
+        string? representation,
+        string? evaluationStrategy,
+        string? eliminatedMachinery) =>
         new(
             solutionType,
             PrefixKeyIndexChain,
@@ -9329,9 +9599,22 @@ internal static class ProblemSpecializations
         Type solutionType,
         string algebra,
         string change,
+        string complexity) =>
+        BoundaryEntry(
+            solutionType: solutionType,
+            algebra: algebra,
+            change: change,
+            complexity: complexity,
+            whyTheStructureFits: null,
+            alternativesAndMismatches: null);
+
+    private static ProblemSpecialization BoundaryEntry(
+        Type solutionType,
+        string algebra,
+        string change,
         string complexity,
-        string? whyTheStructureFits = null,
-        string? alternativesAndMismatches = null) =>
+        string? whyTheStructureFits,
+        string? alternativesAndMismatches) =>
         new(
             solutionType,
             MonotoneBoundaryChain,
@@ -9377,10 +9660,28 @@ internal static class ProblemSpecializations
         string change,
         string complexity,
         string whyTheStructureFits,
+        string alternativesAndMismatches) =>
+        CandidateDominanceEntry(
+            solutionType: solutionType,
+            algebra: algebra,
+            change: change,
+            complexity: complexity,
+            whyTheStructureFits: whyTheStructureFits,
+            alternativesAndMismatches: alternativesAndMismatches,
+            representation: "Deque of (position, key) candidates in monotone key order",
+            evaluationStrategy: "Push by popping dominated candidates from the back and evict expired indices from the front",
+            eliminatedMachinery: "Per-window rescan, binary heap with lazy expiry, balanced tree");
+
+    private static ProblemSpecialization CandidateDominanceEntry(
+        Type solutionType,
+        string algebra,
+        string change,
+        string complexity,
+        string whyTheStructureFits,
         string alternativesAndMismatches,
-        string representation = "Deque of (position, key) candidates in monotone key order",
-        string evaluationStrategy = "Push by popping dominated candidates from the back and evict expired indices from the front",
-        string eliminatedMachinery = "Per-window rescan, binary heap with lazy expiry, balanced tree") =>
+        string representation,
+        string evaluationStrategy,
+        string eliminatedMachinery) =>
         new(
             solutionType,
             CandidateDominanceChain,
@@ -9401,13 +9702,43 @@ internal static class ProblemSpecializations
     private static ProblemSpecialization CandidateStackEntry(
         Type solutionType,
         string algebra,
+        string change) =>
+        CandidateStackEntry(
+            solutionType: solutionType,
+            algebra: algebra,
+            change: change,
+            complexity: "O(n log n) time, O(n) space",
+            whyTheStructureFits: "A monotone stack resolves each candidate's bounded dominance span in one pass.",
+            alternativesAndMismatches: "Nested scans or balanced trees cost more; sorting without a stack loses the dominance order.");
+
+    private static ProblemSpecialization CandidateStackEntry(
+        Type solutionType,
+        string algebra,
         string change,
-        string complexity = "O(n log n) time, O(n) space",
-        string whyTheStructureFits = "A monotone stack resolves each candidate's bounded dominance span in one pass.",
-        string alternativesAndMismatches = "Nested scans or balanced trees cost more; sorting without a stack loses the dominance order.",
-        string representation = "Monotonic stack of (position, key) residents ordered by dominance",
-        string evaluationStrategy = "Push by popping dominated residents from the top and resolving each popped resident",
-        string eliminatedMachinery = "Per-candidate outward rescan, balanced tree, binary heap") =>
+        string complexity,
+        string whyTheStructureFits,
+        string alternativesAndMismatches) =>
+        CandidateStackEntry(
+            solutionType: solutionType,
+            algebra: algebra,
+            change: change,
+            complexity: complexity,
+            whyTheStructureFits: whyTheStructureFits,
+            alternativesAndMismatches: alternativesAndMismatches,
+            representation: "Monotonic stack of (position, key) residents ordered by dominance",
+            evaluationStrategy: "Push by popping dominated residents from the top and resolving each popped resident",
+            eliminatedMachinery: "Per-candidate outward rescan, balanced tree, binary heap");
+
+    private static ProblemSpecialization CandidateStackEntry(
+        Type solutionType,
+        string algebra,
+        string change,
+        string complexity,
+        string whyTheStructureFits,
+        string alternativesAndMismatches,
+        string representation,
+        string evaluationStrategy,
+        string eliminatedMachinery) =>
         new(
             solutionType,
             CandidateStackChain,
@@ -9431,10 +9762,28 @@ internal static class ProblemSpecializations
         string change,
         string complexity,
         string whyTheStructureFits,
+        string alternativesAndMismatches) =>
+        LinkedListEntry(
+            solutionType: solutionType,
+            algebra: algebra,
+            change: change,
+            complexity: complexity,
+            whyTheStructureFits: whyTheStructureFits,
+            alternativesAndMismatches: alternativesAndMismatches,
+            representation: "Linked nodes with traversal cursors, materialized values, or a source-to-clone map",
+            evaluationStrategy: "One or more directional walks reading values, rewiring links, or pairing mirrored nodes",
+            eliminatedMachinery: "Random indexing, array rebuilding, node reallocation");
+
+    private static ProblemSpecialization LinkedListEntry(
+        Type solutionType,
+        string algebra,
+        string change,
+        string complexity,
+        string whyTheStructureFits,
         string alternativesAndMismatches,
-        string representation = "Linked nodes with traversal cursors, materialized values, or a source-to-clone map",
-        string evaluationStrategy = "One or more directional walks reading values, rewiring links, or pairing mirrored nodes",
-        string eliminatedMachinery = "Random indexing, array rebuilding, node reallocation") =>
+        string representation,
+        string evaluationStrategy,
+        string eliminatedMachinery) =>
         new(
             solutionType,
             LinkedListChain,
@@ -9458,10 +9807,28 @@ internal static class ProblemSpecializations
         string change,
         string complexity,
         string whyTheStructureFits,
+        string alternativesAndMismatches) =>
+        CollectionLookupEntry(
+            solutionType: solutionType,
+            algebra: algebra,
+            change: change,
+            complexity: complexity,
+            whyTheStructureFits: whyTheStructureFits,
+            alternativesAndMismatches: alternativesAndMismatches,
+            representation: "Hash set or frequency map keyed by values, coordinates, or records",
+            evaluationStrategy: "Preprocess or scan input probing and updating keyed entries, then reading members, counts, grouped output, or queries",
+            eliminatedMachinery: "Pairwise comparison, repeated scans, balanced-tree operations");
+
+    private static ProblemSpecialization CollectionLookupEntry(
+        Type solutionType,
+        string algebra,
+        string change,
+        string complexity,
+        string whyTheStructureFits,
         string alternativesAndMismatches,
-        string representation = "Hash set or frequency map keyed by values, coordinates, or records",
-        string evaluationStrategy = "Preprocess or scan input probing and updating keyed entries, then reading members, counts, grouped output, or queries",
-        string eliminatedMachinery = "Pairwise comparison, repeated scans, balanced-tree operations") =>
+        string representation,
+        string evaluationStrategy,
+        string eliminatedMachinery) =>
         new(
             solutionType,
             CollectionLookupChain,
@@ -9482,13 +9849,43 @@ internal static class ProblemSpecializations
     private static ProblemSpecialization SortingEntry(
         Type solutionType,
         string algebra,
+        string change) =>
+        SortingEntry(
+            solutionType: solutionType,
+            algebra: algebra,
+            change: change,
+            complexity: "O(n log n) time, O(n) space",
+            whyTheStructureFits: "Sorting places candidates in monotone order so one ordered scan answers the query.",
+            alternativesAndMismatches: "Repeated selection scans or unsorted pairwise comparisons cost more; a heap trades a full sort for incremental extraction.");
+
+    private static ProblemSpecialization SortingEntry(
+        Type solutionType,
+        string algebra,
         string change,
-        string complexity = "O(n log n) time, O(n) space",
-        string whyTheStructureFits = "Sorting places candidates in monotone order so one ordered scan answers the query.",
-        string alternativesAndMismatches = "Repeated selection scans or unsorted pairwise comparisons cost more; a heap trades a full sort for incremental extraction.",
-        string representation = "Sorted array, list, or index ordering",
-        string evaluationStrategy = "Sort once, then scan adjacent entries, positions, or ranks",
-        string eliminatedMachinery = "Repeated selection passes, unsorted rescans, pairwise comparisons") =>
+        string complexity,
+        string whyTheStructureFits,
+        string alternativesAndMismatches) =>
+        SortingEntry(
+            solutionType: solutionType,
+            algebra: algebra,
+            change: change,
+            complexity: complexity,
+            whyTheStructureFits: whyTheStructureFits,
+            alternativesAndMismatches: alternativesAndMismatches,
+            representation: "Sorted array, list, or index ordering",
+            evaluationStrategy: "Sort once, then scan adjacent entries, positions, or ranks",
+            eliminatedMachinery: "Repeated selection passes, unsorted rescans, pairwise comparisons");
+
+    private static ProblemSpecialization SortingEntry(
+        Type solutionType,
+        string algebra,
+        string change,
+        string complexity,
+        string whyTheStructureFits,
+        string alternativesAndMismatches,
+        string representation,
+        string evaluationStrategy,
+        string eliminatedMachinery) =>
         new(
             solutionType,
             SortingChain,
@@ -9512,10 +9909,28 @@ internal static class ProblemSpecializations
         string change,
         string complexity,
         string whyTheStructureFits,
+        string alternativesAndMismatches) =>
+        MatrixGridEntry(
+            solutionType: solutionType,
+            algebra: algebra,
+            change: change,
+            complexity: complexity,
+            whyTheStructureFits: whyTheStructureFits,
+            alternativesAndMismatches: alternativesAndMismatches,
+            representation: "2D array with row-column indices, boundary pointers, direction vectors, position map, neighbor offsets, or directional state table",
+            evaluationStrategy: "Nested loops, boundary shrinking, spiral or stride walks, index remapping, directional ray or path walks, row-column tally scans, neighbor-state updates, or row-wise sorting and scanning",
+            eliminatedMachinery: "Graph search queues, visited sets, repeated full-grid rescans where direct indexing suffices");
+
+    private static ProblemSpecialization MatrixGridEntry(
+        Type solutionType,
+        string algebra,
+        string change,
+        string complexity,
+        string whyTheStructureFits,
         string alternativesAndMismatches,
-        string representation = "2D array with row-column indices, boundary pointers, direction vectors, position map, neighbor offsets, or directional state table",
-        string evaluationStrategy = "Nested loops, boundary shrinking, spiral or stride walks, index remapping, directional ray or path walks, row-column tally scans, neighbor-state updates, or row-wise sorting and scanning",
-        string eliminatedMachinery = "Graph search queues, visited sets, repeated full-grid rescans where direct indexing suffices") =>
+        string representation,
+        string evaluationStrategy,
+        string eliminatedMachinery) =>
         new(
             solutionType,
             MatrixGridChain,
@@ -9539,10 +9954,28 @@ internal static class ProblemSpecializations
         string change,
         string complexity,
         string whyTheStructureFits,
+        string alternativesAndMismatches) =>
+        GeometryEntry(
+            solutionType: solutionType,
+            algebra: algebra,
+            change: change,
+            complexity: complexity,
+            whyTheStructureFits: whyTheStructureFits,
+            alternativesAndMismatches: alternativesAndMismatches,
+            representation: "Coordinate tuples, vectors, squared distances, intervals, or shape bounds",
+            evaluationStrategy: "Pair/triple enumeration, cross products, interval overlap, sorted sweeps, or closed-form area, distance, and count formulas",
+            eliminatedMachinery: "Floating-point geometry, grid-cell simulation, general polygon clipping");
+
+    private static ProblemSpecialization GeometryEntry(
+        Type solutionType,
+        string algebra,
+        string change,
+        string complexity,
+        string whyTheStructureFits,
         string alternativesAndMismatches,
-        string representation = "Coordinate tuples, vectors, squared distances, intervals, or shape bounds",
-        string evaluationStrategy = "Pair/triple enumeration, cross products, interval overlap, sorted sweeps, or closed-form area, distance, and count formulas",
-        string eliminatedMachinery = "Floating-point geometry, grid-cell simulation, general polygon clipping") =>
+        string representation,
+        string evaluationStrategy,
+        string eliminatedMachinery) =>
         new(
             solutionType,
             GeometryChain,
@@ -9566,10 +9999,28 @@ internal static class ProblemSpecializations
         string change,
         string complexity,
         string whyTheStructureFits,
+        string alternativesAndMismatches) =>
+        DataStructureEntry(
+            solutionType: solutionType,
+            algebra: algebra,
+            change: change,
+            complexity: complexity,
+            whyTheStructureFits: whyTheStructureFits,
+            alternativesAndMismatches: alternativesAndMismatches,
+            representation: "Backing ring buffer, array, list, stack/queue pair, hash set/map, deque, or cursor state",
+            evaluationStrategy: "Initialize stored state, then apply each command to the backing structure",
+            eliminatedMachinery: "Rebuilding state from scratch per operation, nested linear scans where indexed access suffices");
+
+    private static ProblemSpecialization DataStructureEntry(
+        Type solutionType,
+        string algebra,
+        string change,
+        string complexity,
+        string whyTheStructureFits,
         string alternativesAndMismatches,
-        string representation = "Backing ring buffer, array, list, stack/queue pair, hash set/map, deque, or cursor state",
-        string evaluationStrategy = "Initialize stored state, then apply each command to the backing structure",
-        string eliminatedMachinery = "Rebuilding state from scratch per operation, nested linear scans where indexed access suffices") =>
+        string representation,
+        string evaluationStrategy,
+        string eliminatedMachinery) =>
         new(
             solutionType,
             DataStructureChain,
@@ -9590,13 +10041,43 @@ internal static class ProblemSpecializations
     private static ProblemSpecialization SimulationEntry(
         Type solutionType,
         string algebra,
+        string change) =>
+        SimulationEntry(
+            solutionType: solutionType,
+            algebra: algebra,
+            change: change,
+            complexity: "O(input or steps × per-step work) time, O(state) space",
+            whyTheStructureFits: "Each step's state depends only on the current state and incoming input, so direct simulation is exact.",
+            alternativesAndMismatches: "Global recomputation or recursive search explores redundant states; a closed-form shortcut exists only for special regimes.");
+
+    private static ProblemSpecialization SimulationEntry(
+        Type solutionType,
+        string algebra,
         string change,
-        string complexity = "O(input or steps × per-step work) time, O(state) space",
-        string whyTheStructureFits = "Each step's state depends only on the current state and incoming input, so direct simulation is exact.",
-        string alternativesAndMismatches = "Global recomputation or recursive search explores redundant states; a closed-form shortcut exists only for special regimes.",
-        string representation = "Mutable state variables, counters, queues, stacks, schedules, or color arrays",
-        string evaluationStrategy = "Process inputs or commands in order updating state and recording requested results",
-        string eliminatedMachinery = "Backtracking search, global recomputation, closed-form shortcuts where simulation is needed") =>
+        string complexity,
+        string whyTheStructureFits,
+        string alternativesAndMismatches) =>
+        SimulationEntry(
+            solutionType: solutionType,
+            algebra: algebra,
+            change: change,
+            complexity: complexity,
+            whyTheStructureFits: whyTheStructureFits,
+            alternativesAndMismatches: alternativesAndMismatches,
+            representation: "Mutable state variables, counters, queues, stacks, schedules, or color arrays",
+            evaluationStrategy: "Process inputs or commands in order updating state and recording requested results",
+            eliminatedMachinery: "Backtracking search, global recomputation, closed-form shortcuts where simulation is needed");
+
+    private static ProblemSpecialization SimulationEntry(
+        Type solutionType,
+        string algebra,
+        string change,
+        string complexity,
+        string whyTheStructureFits,
+        string alternativesAndMismatches,
+        string representation,
+        string evaluationStrategy,
+        string eliminatedMachinery) =>
         new(
             solutionType,
             SimulationChain,
@@ -9617,13 +10098,43 @@ internal static class ProblemSpecializations
     private static ProblemSpecialization IntegerArithmeticEntry(
         Type solutionType,
         string algebra,
+        string change) =>
+        IntegerArithmeticEntry(
+            solutionType: solutionType,
+            algebra: algebra,
+            change: change,
+            complexity: "O(input size + sieve or table build) time, O(sieve or table) space",
+            whyTheStructureFits: "Bounded integer structure permits direct divisibility, factorization, bit, or counting computation.",
+            alternativesAndMismatches: "Materializing graphs or floating-point approximations cost more; brute-force enumeration is exponential in general.");
+
+    private static ProblemSpecialization IntegerArithmeticEntry(
+        Type solutionType,
+        string algebra,
         string change,
-        string complexity = "O(input size + sieve or table build) time, O(sieve or table) space",
-        string whyTheStructureFits = "Bounded integer structure permits direct divisibility, factorization, bit, or counting computation.",
-        string alternativesAndMismatches = "Materializing graphs or floating-point approximations cost more; brute-force enumeration is exponential in general.",
-        string representation = "Integers, digit strings or arrays, quotient/remainder digits, bits, divisor candidates, sieve flags, or modular accumulators",
-        string evaluationStrategy = "Bounded loops, digit/carry scans, chunk decomposition, Euclid/divisibility tests, bit scans, or direct formulas",
-        string eliminatedMachinery = "Materialized graphs, floating-point approximation, exponential state space") =>
+        string complexity,
+        string whyTheStructureFits,
+        string alternativesAndMismatches) =>
+        IntegerArithmeticEntry(
+            solutionType: solutionType,
+            algebra: algebra,
+            change: change,
+            complexity: complexity,
+            whyTheStructureFits: whyTheStructureFits,
+            alternativesAndMismatches: alternativesAndMismatches,
+            representation: "Integers, digit strings or arrays, quotient/remainder digits, bits, divisor candidates, sieve flags, or modular accumulators",
+            evaluationStrategy: "Bounded loops, digit/carry scans, chunk decomposition, Euclid/divisibility tests, bit scans, or direct formulas",
+            eliminatedMachinery: "Materialized graphs, floating-point approximation, exponential state space");
+
+    private static ProblemSpecialization IntegerArithmeticEntry(
+        Type solutionType,
+        string algebra,
+        string change,
+        string complexity,
+        string whyTheStructureFits,
+        string alternativesAndMismatches,
+        string representation,
+        string evaluationStrategy,
+        string eliminatedMachinery) =>
         new(
             solutionType,
             IntegerArithmeticChain,
@@ -9647,10 +10158,28 @@ internal static class ProblemSpecializations
         string change,
         string complexity,
         string whyTheStructureFits,
+        string alternativesAndMismatches) =>
+        StringScanEntry(
+            solutionType: solutionType,
+            algebra: algebra,
+            change: change,
+            complexity: complexity,
+            whyTheStructureFits: whyTheStructureFits,
+            alternativesAndMismatches: alternativesAndMismatches,
+            representation: "String or character array with index cursors, wildcard markers, mapping tables, or a token list",
+            evaluationStrategy: "Single or two-pointer character scan, greedy matching, stack replay, buckets, or split-transform-join",
+            eliminatedMachinery: "Suffix index or trie, regular-expression engine, repeated substring materialization");
+
+    private static ProblemSpecialization StringScanEntry(
+        Type solutionType,
+        string algebra,
+        string change,
+        string complexity,
+        string whyTheStructureFits,
         string alternativesAndMismatches,
-        string representation = "String or character array with index cursors, wildcard markers, mapping tables, or a token list",
-        string evaluationStrategy = "Single or two-pointer character scan, greedy matching, stack replay, buckets, or split-transform-join",
-        string eliminatedMachinery = "Suffix index or trie, regular-expression engine, repeated substring materialization") =>
+        string representation,
+        string evaluationStrategy,
+        string eliminatedMachinery) =>
         new(
             solutionType,
             StringScanChain,
@@ -9674,10 +10203,28 @@ internal static class ProblemSpecializations
         string change,
         string complexity,
         string whyTheStructureFits,
+        string alternativesAndMismatches) =>
+        TreeTraversalEntry(
+            solutionType: solutionType,
+            algebra: algebra,
+            change: change,
+            complexity: complexity,
+            whyTheStructureFits: whyTheStructureFits,
+            alternativesAndMismatches: alternativesAndMismatches,
+            representation: "Linked binary-tree nodes with a recursive stack or root-to-node path tracking",
+            evaluationStrategy: "Depth-first traversal carrying the remaining sum or root-to-node path",
+            eliminatedMachinery: "General graph cycle guards, memoization, repeated subtree rescans");
+
+    private static ProblemSpecialization TreeTraversalEntry(
+        Type solutionType,
+        string algebra,
+        string change,
+        string complexity,
+        string whyTheStructureFits,
         string alternativesAndMismatches,
-        string representation = "Linked binary-tree nodes with a recursive stack or root-to-node path tracking",
-        string evaluationStrategy = "Depth-first traversal carrying the remaining sum or root-to-node path",
-        string eliminatedMachinery = "General graph cycle guards, memoization, repeated subtree rescans") =>
+        string representation,
+        string evaluationStrategy,
+        string eliminatedMachinery) =>
         new(
             solutionType,
             TreeTraversalChain,
@@ -9701,10 +10248,28 @@ internal static class ProblemSpecializations
         string change,
         string complexity,
         string whyTheStructureFits,
+        string alternativesAndMismatches) =>
+        RandomizedEntry(
+            solutionType: solutionType,
+            algebra: algebra,
+            change: change,
+            complexity: complexity,
+            whyTheStructureFits: whyTheStructureFits,
+            alternativesAndMismatches: alternativesAndMismatches,
+            representation: "Random source with candidate array, reservoir, deque, rejection loop, or remapped range",
+            evaluationStrategy: "Expected constant-time selection, swap-shuffle, or rejection retry",
+            eliminatedMachinery: "Biased deterministic ordering, enumerating all outcomes");
+
+    private static ProblemSpecialization RandomizedEntry(
+        Type solutionType,
+        string algebra,
+        string change,
+        string complexity,
+        string whyTheStructureFits,
         string alternativesAndMismatches,
-        string representation = "Random source with candidate array, reservoir, deque, rejection loop, or remapped range",
-        string evaluationStrategy = "Expected constant-time selection, swap-shuffle, or rejection retry",
-        string eliminatedMachinery = "Biased deterministic ordering, enumerating all outcomes") =>
+        string representation,
+        string evaluationStrategy,
+        string eliminatedMachinery) =>
         new(
             solutionType,
             RandomizedChain,
@@ -9725,13 +10290,43 @@ internal static class ProblemSpecializations
     private static ProblemSpecialization LinearScanEntry(
         Type solutionType,
         string algebra,
+        string change) =>
+        LinearScanEntry(
+            solutionType: solutionType,
+            algebra: algebra,
+            change: change,
+            complexity: "O(n) time, O(1) extra space",
+            whyTheStructureFits: "A single forward pass with bounded running state captures every needed optimum or transition.",
+            alternativesAndMismatches: "Nested loops or sorting cost more; a segment tree adds overhead when updates are absent.");
+
+    private static ProblemSpecialization LinearScanEntry(
+        Type solutionType,
+        string algebra,
         string change,
-        string complexity = "O(n) time, O(1) extra space",
-        string whyTheStructureFits = "A single forward pass with bounded running state captures every needed optimum or transition.",
-        string alternativesAndMismatches = "Nested loops or sorting cost more; a segment tree adds overhead when updates are absent.",
-        string representation = "Input array with scalar running state, read/write or partition cursors, or transformed-index buffer",
-        string evaluationStrategy = "One or two forward passes updating running state or writing output",
-        string eliminatedMachinery = "Nested loops, materialized intermediate arrays, sorting") =>
+        string complexity,
+        string whyTheStructureFits,
+        string alternativesAndMismatches) =>
+        LinearScanEntry(
+            solutionType: solutionType,
+            algebra: algebra,
+            change: change,
+            complexity: complexity,
+            whyTheStructureFits: whyTheStructureFits,
+            alternativesAndMismatches: alternativesAndMismatches,
+            representation: "Input array with scalar running state, read/write or partition cursors, or transformed-index buffer",
+            evaluationStrategy: "One or two forward passes updating running state or writing output",
+            eliminatedMachinery: "Nested loops, materialized intermediate arrays, sorting");
+
+    private static ProblemSpecialization LinearScanEntry(
+        Type solutionType,
+        string algebra,
+        string change,
+        string complexity,
+        string whyTheStructureFits,
+        string alternativesAndMismatches,
+        string representation,
+        string evaluationStrategy,
+        string eliminatedMachinery) =>
         new(
             solutionType,
             LinearScanChain,
@@ -9755,10 +10350,28 @@ internal static class ProblemSpecializations
         string change,
         string complexity,
         string whyTheStructureFits,
+        string alternativesAndMismatches) =>
+        OrderedSearchEntry(
+            solutionType: solutionType,
+            algebra: algebra,
+            change: change,
+            complexity: complexity,
+            whyTheStructureFits: whyTheStructureFits,
+            alternativesAndMismatches: alternativesAndMismatches,
+            representation: "Low/high index bounds over a sorted array or integer range",
+            evaluationStrategy: "Repeated midpoint comparison halving the interval",
+            eliminatedMachinery: "Linear scan, precomputed lookup tables");
+
+    private static ProblemSpecialization OrderedSearchEntry(
+        Type solutionType,
+        string algebra,
+        string change,
+        string complexity,
+        string whyTheStructureFits,
         string alternativesAndMismatches,
-        string representation = "Low/high index bounds over a sorted array or integer range",
-        string evaluationStrategy = "Repeated midpoint comparison halving the interval",
-        string eliminatedMachinery = "Linear scan, precomputed lookup tables") =>
+        string representation,
+        string evaluationStrategy,
+        string eliminatedMachinery) =>
         new(
             solutionType,
             OrderedSearchChain,
@@ -9782,10 +10395,28 @@ internal static class ProblemSpecializations
         string change,
         string complexity,
         string whyTheStructureFits,
+        string alternativesAndMismatches) =>
+        PrefixScanEntry(
+            solutionType: solutionType,
+            algebra: algebra,
+            change: change,
+            complexity: complexity,
+            whyTheStructureFits: whyTheStructureFits,
+            alternativesAndMismatches: alternativesAndMismatches,
+            representation: "Running total or balance, prefix-sum or difference array, or map of previously seen prefix states",
+            evaluationStrategy: "One or two directional scans updating running state and checking boundaries or recorded states",
+            eliminatedMachinery: "Per-range rescan, repeated recomputation of overlapping totals or balances");
+
+    private static ProblemSpecialization PrefixScanEntry(
+        Type solutionType,
+        string algebra,
+        string change,
+        string complexity,
+        string whyTheStructureFits,
         string alternativesAndMismatches,
-        string representation = "Running total or balance, prefix-sum or difference array, or map of previously seen prefix states",
-        string evaluationStrategy = "One or two directional scans updating running state and checking boundaries or recorded states",
-        string eliminatedMachinery = "Per-range rescan, repeated recomputation of overlapping totals or balances") =>
+        string representation,
+        string evaluationStrategy,
+        string eliminatedMachinery) =>
         new(
             solutionType,
             PrefixScanChain,
@@ -9877,9 +10508,22 @@ internal static class ProblemSpecializations
         Type solutionType,
         string algebra,
         string change,
+        string complexity) =>
+        AdversarialEntry(
+            solutionType: solutionType,
+            algebra: algebra,
+            change: change,
+            complexity: complexity,
+            whyTheStructureFits: null,
+            alternativesAndMismatches: null);
+
+    private static ProblemSpecialization AdversarialEntry(
+        Type solutionType,
+        string algebra,
+        string change,
         string complexity,
-        string? whyTheStructureFits = null,
-        string? alternativesAndMismatches = null) =>
+        string? whyTheStructureFits,
+        string? alternativesAndMismatches) =>
         new(
             solutionType,
             AdversarialGameChain,
@@ -9927,10 +10571,28 @@ internal static class ProblemSpecializations
         string change,
         string complexity,
         string whyTheStructureFits,
+        string alternativesAndMismatches) =>
+        StringPatternEntry(
+            solutionType: solutionType,
+            algebra: algebra,
+            change: change,
+            complexity: complexity,
+            whyTheStructureFits: whyTheStructureFits,
+            alternativesAndMismatches: alternativesAndMismatches,
+            representation: "Prefix-function, Z-array, rolling-hash table, or palindrome radius array",
+            evaluationStrategy: "Preprocess the string once, then answer matches, borders, or palindrome queries from the computed function",
+            eliminatedMachinery: "Repeated substring scanning, quadratic palindrome expansion, full suffix array when a linear arm suffices");
+
+    private static ProblemSpecialization StringPatternEntry(
+        Type solutionType,
+        string algebra,
+        string change,
+        string complexity,
+        string whyTheStructureFits,
         string alternativesAndMismatches,
-        string representation = "Prefix-function, Z-array, rolling-hash table, or palindrome radius array",
-        string evaluationStrategy = "Preprocess the string once, then answer matches, borders, or palindrome queries from the computed function",
-        string eliminatedMachinery = "Repeated substring scanning, quadratic palindrome expansion, full suffix array when a linear arm suffices") =>
+        string representation,
+        string evaluationStrategy,
+        string eliminatedMachinery) =>
         new(
             solutionType,
             StringPatternChain,
