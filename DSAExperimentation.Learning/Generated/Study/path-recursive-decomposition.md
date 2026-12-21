@@ -36,6 +36,10 @@ problem is met twice from a recursion written by hand and a call into the librar
 
 - [Minimum Depth of Binary Tree](https://leetcode.com/problems/minimum-depth-of-binary-tree/) · [study page](../Problems/minimum-depth-of-binary-tree.md)
 
+### Subtree ordering count
+
+- [Count Ways to Build Rooms in an Ant Colony](https://leetcode.com/problems/count-ways-to-build-rooms-in-an-ant-colony/) · [study page](../Problems/count-ways-to-build-rooms-in-an-ant-colony.md)
+
 ## [Binary-tree fold](../Concepts/BinaryTreeFold.md)
 
 ### Balanced verdict

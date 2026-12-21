@@ -579,6 +579,10 @@ strategies whose code reaches it, or both.
 
 ### Dictionary states
 
+- **[ Check if There Is a Valid Parentheses String Path](../Problems/check-if-there-is-a-valid-parentheses-string-path.md)** (`check-if-there-is-a-valid-parentheses-string-path`)
+  - constraints: m == grid.length; n == grid[i].length; 1 <= m, n <= 100; grid[i][j] is either '(' or ')'.
+  - `HasValidPathByMemoizedRecursion` [no role] — judged 39, differential 0, execution only 0, not applicable 0, skipped 15, failed 0
+
 - **[All Possible Full Binary Trees](../Problems/all-possible-full-binary-trees.md)** (`all-possible-full-binary-trees`)
   - constraints: 1 <= n <= 20
   - `AllPossibleFullBinaryTreesByMemoizedNodeCount` [no role] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
@@ -610,6 +614,10 @@ strategies whose code reaches it, or both.
 - **[Can I Win](../Problems/can-i-win.md)** (`can-i-win`)
   - constraints: 1 <= maxChoosableInteger <= 20; 0 <= desiredTotal <= 300
   - `CanWinByMemoizedRecursion` [no role] — judged 39, differential 0, execution only 0, not applicable 0, skipped 36, failed 0
+
+- **[Cat and Mouse II](../Problems/cat-and-mouse-ii.md)** (`cat-and-mouse-ii`)
+  - constraints: rows == grid.length; cols = grid[i].length; 1 <= rows, cols <= 8; grid[i][j] consist only of characters 'C', 'M', 'F', '.', and '#'.; There is only one of each character 'C', 'M', and 'F' in grid.; 1 <= catJump, mouseJump <= 8
+  - `CanMouseWinByMemoizedRecursion` [no role] — judged 2, differential 0, execution only 0, not applicable 0, skipped 55, failed 0
 
 - **[Cherry Pickup](../Problems/cherry-pickup.md)** (`cherry-pickup`)
   - constraints: n == grid.length; n == grid[i].length; 1 <= n <= 50; grid[i][j] is -1, 0, or 1.; grid[0][0] != -1; grid[n - 1][n - 1] != -1
@@ -707,6 +715,10 @@ strategies whose code reaches it, or both.
   - constraints: 0 <= k <= 10^9
   - `WaysByMemoizedRecurrence` [no role] — judged 78, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
 
+- **[Find the Largest Palindrome Divisible by K](../Problems/find-the-largest-palindrome-divisible-by-k.md)** (`find-the-largest-palindrome-divisible-by-k`)
+  - constraints: 1 <= n <= 10^5; 1 <= k <= 9
+  - `LargestPalindromeByDigitDpMemo` [no role] — judged 49, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 - **[Find the Minimum Cost Array Permutation](../Problems/find-the-minimum-cost-array-permutation.md)** (`find-the-minimum-cost-array-permutation`)
   - constraints: 2 <= n == nums.length <= 14; nums is a permutation of [0, 1, 2, ..., n - 1].
   - `FindPermutationByBitmaskMemoization` [no role] — judged 8, differential 0, execution only 0, not applicable 0, skipped 103, failed 0
@@ -771,6 +783,10 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= n <= 14; n - 1 <= edges.length <= n * (n - 1) / 2; edges[i] == [ui, vi]; 0 <= ui, vi <= n - 1; ui != vi; label.length == n; label consists of lowercase English letters.; There are no duplicate edges.
   - `LongestPalindromeByBitmaskMemo` [no role] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+- **[Maximize Grid Happiness](../Problems/maximize-grid-happiness.md)** (`maximize-grid-happiness`)
+  - constraints: 1 <= m, n <= 5; 0 <= introvertsCount, extrovertsCount <= min(m * n, 6)
+  - `GetMaxGridHappinessByMemoizedProfileDp` [no role] — judged 102, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 - **[Maximize the Number of Partitions After Operations](../Problems/maximize-the-number-of-partitions-after-operations.md)** (`maximize-the-number-of-partitions-after-operations`)
   - constraints: 1 <= s.length <= 10^4; s consists only of lowercase English letters.; 1 <= k <= 26
   - `MaxPartitionsByBitmaskMemo` [no role] — judged 113, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
@@ -798,6 +814,10 @@ strategies whose code reaches it, or both.
 - **[Maximum Profit from Valid Topological Order in DAG](../Problems/maximum-profit-from-valid-topological-order-in-dag.md)** (`maximum-profit-from-valid-topological-order-in-dag`)
   - constraints: 1 <= n == score.length <= 22; 1 <= score[i] <= 10^5; 0 <= edges.length <= n * (n - 1) / 2; edges[i] == [ui, vi] denotes a directed edge from ui to vi.; 0 <= ui, vi < n; ui != vi; The input graph is guaranteed to be a DAG.; There are no duplicate edges.
   - `MaxProfitByBitmaskMemoization` [no role] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Maximum Students Taking Exam](../Problems/maximum-students-taking-exam.md)** (`maximum-students-taking-exam`)
+  - constraints: seats contains only characters '.' and'#'.; m == seats.length; n == seats[i].length; 1 <= m <= 8; 1 <= n <= 8
+  - `MaxStudentsByMemoizedBitmask` [no role] — judged 61, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Min Cost Climbing Stairs](../Problems/min-cost-climbing-stairs.md)** (`min-cost-climbing-stairs`)
   - constraints: 2 <= cost.length <= 1000; 0 <= cost[i] <= 999
@@ -831,9 +851,21 @@ strategies whose code reaches it, or both.
   - constraints: n == tasks.length; 1 <= n <= 14; 1 <= tasks[i] <= 10; max(tasks[i]) <= sessionTime <= 15
   - `MinSessionsByMemoizedBitmaskDp` [no role] — judged 95, differential 0, execution only 0, not applicable 0, skipped 16, failed 0
 
+- **[Minimum Partition Score](../Problems/minimum-partition-score.md)** (`minimum-partition-score`)
+  - constraints: 1 <= nums.length <= 1000; 1 <= nums[i] <= 10^4; 1 <= k <= nums.length
+  - `MinPartitionScoreByMemoizedPartition` [no role] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Minimum Possible Maximum Waiting Time](../Problems/minimum-possible-maximum-waiting-time.md)** (`minimum-possible-maximum-waiting-time`)
+  - constraints: 1 <= demand.length <= 50; 1 <= demand[i] <= 20; fuel.length == 2; 1 <= fuel[i] <= 50
+  - `MinWaitByMemoizedSearch` [no role] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 - **[Minimum Score Triangulation of Polygon](../Problems/minimum-score-triangulation-of-polygon.md)** (`minimum-score-triangulation-of-polygon`)
   - constraints: n == values.length; 3 <= n <= 50; 1 <= values[i] <= 100
   - `MinScoreTriangulationByMemoizedRecursion` [no role] — judged 93, differential 0, execution only 0, not applicable 0, skipped 14, failed 0
+
+- **[Minimum Sum of Values by Dividing Array](../Problems/minimum-sum-of-values-by-dividing-array.md)** (`minimum-sum-of-values-by-dividing-array`)
+  - constraints: 1 <= n == nums.length <= 10^4; 1 <= m == andValues.length <= min(n, 10); 1 <= nums[i] < 10^5; 0 <= andValues[j] < 10^5
+  - `MinimumValueSumByMemoizedPartition` [no role] — judged 143, differential 0, execution only 0, not applicable 0, skipped 20, failed 0
 
 - **[Minimum Swaps To Make Sequences Increasing](../Problems/minimum-swaps-to-make-sequences-increasing.md)** (`minimum-swaps-to-make-sequences-increasing`)
   - constraints: 2 <= nums1.length <= 10^5; nums2.length == nums1.length; 0 <= nums1[i], nums2[i] <= 2 * 10^5

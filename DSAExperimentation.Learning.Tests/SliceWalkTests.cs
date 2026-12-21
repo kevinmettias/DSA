@@ -118,6 +118,7 @@ public sealed partial class SliceWalkTests
             LinesOf(
                 ("search-insert-position", MonotoneBoundarySearch.ExplicitSortedSequence),
                 ("find-first-and-last-position-of-element-in-sorted-array", MonotoneBoundarySearch.ExplicitSortedSequence),
+                ("find-minimum-time-to-finish-all-jobs", MonotoneBoundarySearch.ComputedFeasibility),
                 ("sqrtx", MonotoneBoundarySearch.ImplicitNumericRange),
                 ("first-bad-version", MonotoneBoundarySearch.ImplicitNumericRange),
                 ("koko-eating-bananas", MonotoneBoundarySearch.ComputedFeasibility),
@@ -198,6 +199,7 @@ public sealed partial class SliceWalkTests
 
         Assert.Equal(
             LinesOf(
+                ("count-ways-to-build-rooms-in-an-ant-colony", TreeFold.SubtreeOrderingCount),
                 ("maximum-depth-of-binary-tree", TreeFold.HeightMeasure),
                 ("minimum-depth-of-binary-tree", TreeFold.LevelOrderFirstLeaf),
                 ("diameter-of-binary-tree", TreeFold.DiameterMeasure)),
@@ -284,7 +286,11 @@ public sealed partial class SliceWalkTests
             page => Assert.Contains(pairs, pair => pair.List == page.RelativePath));
         Assert.NotEmpty(EntryLines(ContentOf(StudyPages.AllBlindPagePath)));
 
-        var curatedFoldSlugs = FoldSlugs.Append("house-robber-iii").Order(StringComparer.Ordinal).ToList();
+        var curatedFoldSlugs = FoldSlugs
+            .Append("house-robber-iii")
+            .Append("count-ways-to-build-rooms-in-an-ant-colony")
+            .Order(StringComparer.Ordinal)
+            .ToList();
         var curatedSlugs = CuratedProblems.All
             .Select(SlugOfProblem)
             .Distinct(StringComparer.Ordinal)
@@ -292,7 +298,11 @@ public sealed partial class SliceWalkTests
             .ToList();
 
         Assert.Equal(
-            MonotoneSlugs.Concat(SlidingWindowSlugs).Append("finding-mk-average").Order(StringComparer.Ordinal).ToList(),
+            MonotoneSlugs.Concat(SlidingWindowSlugs)
+                .Append("finding-mk-average")
+                .Append("find-minimum-time-to-finish-all-jobs")
+                .Order(StringComparer.Ordinal)
+                .ToList(),
             SlugsIn(StudyPages.BlindPagePath(ConceptFamily.BoundaryMaintenance)));
         Assert.Equal(curatedFoldSlugs, SlugsIn(StudyPages.BlindPagePath(ConceptFamily.RecursiveDecomposition)));
         Assert.Empty(SlugsIn(StudyPages.BlindPagePath(ConceptFamily.DependencyEvaluation)));

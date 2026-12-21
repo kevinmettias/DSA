@@ -146,6 +146,18 @@ using DSAExperimentation.LeetCode.Solutions.MinimumNumberOfWorkSessionsToFinishT
 using DSAExperimentation.LeetCode.Solutions.NumberOfSetsOfKNonOverlappingLineSegments;
 using DSAExperimentation.LeetCode.Solutions.PalindromePartitioningIV;
 using DSAExperimentation.LeetCode.Solutions.SmallestSufficientTeam;
+using DSAExperimentation.LeetCode.Solutions.CatAndMouseII;
+using DSAExperimentation.LeetCode.Solutions.CheckIfThereIsAValidParenthesesStringPath;
+using DSAExperimentation.LeetCode.Solutions.CountWaysToBuildRoomsInAnAntColony;
+using DSAExperimentation.LeetCode.Solutions.FairDistributionOfCookies;
+using DSAExperimentation.LeetCode.Solutions.FindMinimumTimeToFinishAllJobs;
+using DSAExperimentation.LeetCode.Solutions.FindTheLargestPalindromeDivisibleByK;
+using DSAExperimentation.LeetCode.Solutions.MaximizeGridHappiness;
+using DSAExperimentation.LeetCode.Solutions.MaximumStudentsTakingExam;
+using DSAExperimentation.LeetCode.Solutions.MinimumPartitionScore;
+using DSAExperimentation.LeetCode.Solutions.MinimumPossibleMaximumWaitingTime;
+using DSAExperimentation.LeetCode.Solutions.MinimumSumOfValuesByDividingArray;
+using DSAExperimentation.LeetCode.Solutions.PartitionToKEqualSumSubsets;
 using DSAExperimentation.LeetCode.Solutions.IPO;
 using DSAExperimentation.LeetCode.Solutions.KClosestPointsToOrigin;
 using DSAExperimentation.LeetCode.Solutions.KthLargestElement;
@@ -335,5 +347,17 @@ internal static class CuratedProblems
         typeof(NumberOfSetsOfKNonOverlappingLineSegmentsSolution),
         typeof(PalindromePartitioningIVSolution),
         typeof(SmallestSufficientTeamSolution),
+        typeof(CatAndMouseIISolution),
+        typeof(CheckIfThereIsAValidParenthesesStringPathSolution),
+        typeof(FindTheLargestPalindromeDivisibleByKSolution),
+        typeof(MaximizeGridHappinessSolution),
+        typeof(MaximumStudentsTakingExamSolution),
+        typeof(MinimumPartitionScoreSolution),
+        typeof(MinimumPossibleMaximumWaitingTimeSolution),
+        typeof(MinimumSumOfValuesByDividingArraySolution),
+        typeof(PartitionToKEqualSumSubsetsSolution),
+        typeof(FairDistributionOfCookiesSolution),
+        typeof(FindMinimumTimeToFinishAllJobsSolution),
+        typeof(CountWaysToBuildRoomsInAnAntColonySolution),
     ];
 }

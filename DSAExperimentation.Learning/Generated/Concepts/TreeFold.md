@@ -416,6 +416,12 @@ strategies whose code reaches it, or both.
   - constraints: The number of nodes in the tree is in the range [0, 10^5].; -1000 <= Node.val <= 1000
   - `MinDepthByBreadthFirstReduce` [Composed] — judged 95, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+### Subtree ordering count
+
+- **[Count Ways to Build Rooms in an Ant Colony](../Problems/count-ways-to-build-rooms-in-an-ant-colony.md)** (`count-ways-to-build-rooms-in-an-ant-colony`)
+  - constraints: n == prevRoom.length; 2 <= n <= 10^5; prevRoom[0] == -1; 0 <= prevRoom[i] < n for all 1 <= i < n; Every room is reachable from room 0 once all the rooms are built.
+  - `WaysToBuildOrderByPrecomputedFactorials` [no role] — judged 88, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
+
 ## Proposed applications
 
 - none

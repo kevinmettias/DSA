@@ -339,6 +339,10 @@ strategies whose code reaches it, or both.
   - `ShipWithinDaysByManualBisection` [Interview] — judged 73, differential 0, execution only 0, not applicable 0, skipped 5, failed 0
   - `ShipWithinDaysByPredicateSearch` [Composed] — judged 73, differential 0, execution only 0, not applicable 0, skipped 5, failed 0
 
+- **[Find Minimum Time to Finish All Jobs](../Problems/find-minimum-time-to-finish-all-jobs.md)** (`find-minimum-time-to-finish-all-jobs`)
+  - constraints: 1 <= k <= jobs.length <= 12; 1 <= jobs[i] <= 10^7
+  - `MinimumTimeByFeasibilityBinarySearch` [Composed] — judged 100, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
+
 - **[Koko Eating Bananas](../Problems/koko-eating-bananas.md)** (`koko-eating-bananas`)
   - constraints: 1 <= piles.length <= 10^4; piles.length <= h <= 10^9; 1 <= piles[i] <= 10^9
   - `MinEatingSpeedByManualBisection` [Interview] — judged 95, differential 0, execution only 0, not applicable 0, skipped 20, failed 0

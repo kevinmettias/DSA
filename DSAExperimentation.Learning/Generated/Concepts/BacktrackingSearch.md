@@ -274,6 +274,10 @@ strategies whose code reaches it, or both.
   - constraints: 2 <= k <= 9; 1 <= n <= 60
   - `CombinationsByBacktrackEngine` [no role] — judged 57, differential 0, execution only 0, not applicable 0, skipped 5, failed 0
 
+- **[Fair Distribution of Cookies](../Problems/fair-distribution-of-cookies.md)** (`fair-distribution-of-cookies`)
+  - constraints: 2 <= cookies.length <= 8; 1 <= cookies[i] <= 10^5; 2 <= k <= cookies.length
+  - `DistributeCookiesByBacktrackSearch` [no role] — judged 90, differential 0, execution only 0, not applicable 0, skipped 7, failed 0
+
 - **[Generate Parentheses](../Problems/generate-parentheses.md)** (`generate-parentheses`)
   - constraints: 1 <= n <= 8
   - `GenerateByBacktracking` [no role] — judged 8, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
@@ -311,6 +315,10 @@ strategies whose code reaches it, or both.
   - `FindAllSubsetsByBacktrackSkipDuplicates` [no role] — judged 93, differential 0, execution only 0, not applicable 0, skipped 5, failed 0
 
 ### First solution
+
+- **[Partition to K Equal Sum Subsets](../Problems/partition-to-k-equal-sum-subsets.md)** (`partition-to-k-equal-sum-subsets`)
+  - constraints: 1 <= k <= nums.length <= 16; 1 <= nums[i] <= 10^4; The frequency of each element is in the range [1, 4].
+  - `CanPartitionKSubsetsByGenericBacktrack` [no role] — judged 8, differential 0, execution only 0, not applicable 0, skipped 78, failed 0
 
 - **[Word Search](../Problems/word-search.md)** (`word-search`)
   - constraints: m == board.length; n = board[i].length; 1 <= m, n <= 6; 1 <= word.length <= 15; board and word consists of only lowercase and uppercase English letters.

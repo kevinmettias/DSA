@@ -69,4 +69,13 @@ internal sealed record TreeFold : Concept
         Title = "Level-order first leaf",
         Change = "the walk is breadth-first and ends at the first leaf, so no level below that leaf is visited",
     };
+
+    // Each node returns its subtree size and its number of valid build orders, interleaving
+    // child subtrees by the multinomial coefficient (size - 1)! / (s1! × s2! × ...).
+    public static Variation SubtreeOrderingCount { get; } = new()
+    {
+        Concept = typeof(TreeFold),
+        Title = "Subtree ordering count",
+        Change = "each node returns its subtree size and its number of valid build orders, interleaving child subtrees by a multinomial coefficient",
+    };
 }

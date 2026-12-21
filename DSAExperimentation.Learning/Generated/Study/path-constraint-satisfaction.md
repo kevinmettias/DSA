@@ -25,6 +25,7 @@ it uses.
 - [Combination Sum](https://leetcode.com/problems/combination-sum/) · [study page](../Problems/combination-sum.md)
 - [Combination Sum II](https://leetcode.com/problems/combination-sum-ii/) · [study page](../Problems/combination-sum-ii.md)
 - [Combination Sum III](https://leetcode.com/problems/combination-sum-iii/) · [study page](../Problems/combination-sum-iii.md)
+- [Fair Distribution of Cookies](https://leetcode.com/problems/fair-distribution-of-cookies/) · [study page](../Problems/fair-distribution-of-cookies.md)
 - [Generate Parentheses](https://leetcode.com/problems/generate-parentheses/) · [study page](../Problems/generate-parentheses.md)
 - [Letter Combinations of a Phone Number](https://leetcode.com/problems/letter-combinations-of-a-phone-number/) · [study page](../Problems/letter-combinations-of-a-phone-number.md)
 - [N-Queens](https://leetcode.com/problems/n-queens/) · [study page](../Problems/n-queens.md)
@@ -37,6 +38,7 @@ it uses.
 
 ### First solution
 
+- [Partition to K Equal Sum Subsets](https://leetcode.com/problems/partition-to-k-equal-sum-subsets/) · [study page](../Problems/partition-to-k-equal-sum-subsets.md)
 - [Word Search](https://leetcode.com/problems/word-search/) · [study page](../Problems/word-search.md)
 
 ## [Exact cover search](../Concepts/ExactCoverSearch.md)

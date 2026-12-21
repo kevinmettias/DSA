@@ -29,6 +29,7 @@ the rule or the sweep it names.
 ### Computed feasibility
 
 - [Capacity To Ship Packages Within D Days](https://leetcode.com/problems/capacity-to-ship-packages-within-d-days/) · [study page](../Problems/capacity-to-ship-packages-within-d-days.md)
+- [Find Minimum Time to Finish All Jobs](https://leetcode.com/problems/find-minimum-time-to-finish-all-jobs/) · [study page](../Problems/find-minimum-time-to-finish-all-jobs.md)
 - [Koko Eating Bananas](https://leetcode.com/problems/koko-eating-bananas/) · [study page](../Problems/koko-eating-bananas.md)
 
 ### Explicit sorted sequence

@@ -172,6 +172,14 @@ using DSAExperimentation.LeetCode.Solutions.MinimumNumberOfWorkSessionsToFinishT
 using DSAExperimentation.LeetCode.Solutions.NumberOfSetsOfKNonOverlappingLineSegments;
 using DSAExperimentation.LeetCode.Solutions.PalindromePartitioningIV;
 using DSAExperimentation.LeetCode.Solutions.SmallestSufficientTeam;
+using DSAExperimentation.LeetCode.Solutions.CatAndMouseII;
+using DSAExperimentation.LeetCode.Solutions.CheckIfThereIsAValidParenthesesStringPath;
+using DSAExperimentation.LeetCode.Solutions.FindTheLargestPalindromeDivisibleByK;
+using DSAExperimentation.LeetCode.Solutions.MaximizeGridHappiness;
+using DSAExperimentation.LeetCode.Solutions.MaximumStudentsTakingExam;
+using DSAExperimentation.LeetCode.Solutions.MinimumPartitionScore;
+using DSAExperimentation.LeetCode.Solutions.MinimumPossibleMaximumWaitingTime;
+using DSAExperimentation.LeetCode.Solutions.MinimumSumOfValuesByDividingArray;
 
 namespace DSAExperimentation.Learning.Model;
 
@@ -1083,6 +1091,38 @@ internal static class ProblemSpecializations
             typeof(SmallestSufficientTeamSolution),
             "team(missing) = min over people covering the lowest missing skill of that person plus team(missing minus their skills)",
             "Cover all required skills with the fewest people"),
+        MemoizedEntry(
+            typeof(CatAndMouseIISolution),
+            "mouseWins(mouse, cat, turn) = mouse has any winning move on its turn and survives every cat move on cat's turn",
+            "Value a two-player grid chase under optimal play"),
+        MemoizedEntry(
+            typeof(CheckIfThereIsAValidParenthesesStringPathSolution),
+            "valid(row, col, balance) = right or down step keeps balance non-negative and ends at zero",
+            "Decide whether a monotone grid path spells a balanced parenthesis string"),
+        MemoizedEntry(
+            typeof(FindTheLargestPalindromeDivisibleByKSolution),
+            "feasible(position, neededResidue) = some digit keeps the mirror-weighted residue reachable to zero",
+            "Construct the lexicographically largest palindrome divisible by k"),
+        MemoizedEntry(
+            typeof(MaximizeGridHappinessSolution),
+            "best(pos, profileMask, introverts, extroverts) = max over empty, introvert, and extrovert placements with neighbor deltas",
+            "Select grid occupants maximizing happiness with neighbor interactions"),
+        MemoizedEntry(
+            typeof(MaximumStudentsTakingExamSolution),
+            "best(row, prevMask) = max over legal seat masks of their popcount plus best(row + 1, mask)",
+            "Seat the most students without horizontal or diagonal copying"),
+        MemoizedEntry(
+            typeof(MinimumPartitionScoreSolution),
+            "score(index, groupsUsed) = min over valid group ends of triangular group sum + score(end, groupsUsed + 1)",
+            "Minimize the summed triangular score of contiguous groups"),
+        MemoizedEntry(
+            typeof(MinimumPossibleMaximumWaitingTimeSolution),
+            "outcome(index, consumed0, gap0, gap1) = best dispenser assignment maximizing served cars then minimizing maximum wait",
+            "Assign cars to two fuel-limited dispensers while minimizing maximum waiting time"),
+        MemoizedEntry(
+            typeof(MinimumSumOfValuesByDividingArraySolution),
+            "sum(index, groupIndex) = min over group ends whose bitwise AND matches andValues[groupIndex] of last element + sum(end + 1, groupIndex + 1)",
+            "Partition the array into groups with specified bitwise AND values at minimum last-element sum"),
     ];
 
     internal static ProblemSpecialization? Of(Type solutionType) =>

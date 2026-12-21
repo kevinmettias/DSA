@@ -34,6 +34,7 @@ internal static class FindMinimumTimeToFinishAllJobsSolution
     // the same sum. Binary search collapses a linear scan over every candidate limit
     // down to O(log(sum)) feasibility checks, each itself pruned far below k^n by
     // Backtrack's Choose/Unchoose.
+    [StrategyRoles(StrategyRole.Composed)]
     public static int MinimumTimeByFeasibilityBinarySearch(int[] jobs, int workerCount)
     {
         var sorted = (int[])jobs.Clone();

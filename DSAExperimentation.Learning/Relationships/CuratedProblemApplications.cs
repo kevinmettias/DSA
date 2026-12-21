@@ -146,6 +146,18 @@ using DSAExperimentation.LeetCode.Solutions.MinimumNumberOfWorkSessionsToFinishT
 using DSAExperimentation.LeetCode.Solutions.NumberOfSetsOfKNonOverlappingLineSegments;
 using DSAExperimentation.LeetCode.Solutions.PalindromePartitioningIV;
 using DSAExperimentation.LeetCode.Solutions.SmallestSufficientTeam;
+using DSAExperimentation.LeetCode.Solutions.CatAndMouseII;
+using DSAExperimentation.LeetCode.Solutions.CheckIfThereIsAValidParenthesesStringPath;
+using DSAExperimentation.LeetCode.Solutions.CountWaysToBuildRoomsInAnAntColony;
+using DSAExperimentation.LeetCode.Solutions.FairDistributionOfCookies;
+using DSAExperimentation.LeetCode.Solutions.FindMinimumTimeToFinishAllJobs;
+using DSAExperimentation.LeetCode.Solutions.FindTheLargestPalindromeDivisibleByK;
+using DSAExperimentation.LeetCode.Solutions.MaximizeGridHappiness;
+using DSAExperimentation.LeetCode.Solutions.MaximumStudentsTakingExam;
+using DSAExperimentation.LeetCode.Solutions.MinimumPartitionScore;
+using DSAExperimentation.LeetCode.Solutions.MinimumPossibleMaximumWaitingTime;
+using DSAExperimentation.LeetCode.Solutions.MinimumSumOfValuesByDividingArray;
+using DSAExperimentation.LeetCode.Solutions.PartitionToKEqualSumSubsets;
 using DSAExperimentation.LeetCode.Solutions.IPO;
 using DSAExperimentation.LeetCode.Solutions.KClosestPointsToOrigin;
 using DSAExperimentation.LeetCode.Solutions.KthLargestElement;
@@ -614,6 +626,42 @@ internal static class CuratedProblemApplications
 
     private const string SmallestSufficientTeamSource =
         "DSAExperimentation.LeetCode.Solutions/SmallestSufficientTeam/SmallestSufficientTeamSolution.cs";
+
+    private const string CatAndMouseIISource =
+        "DSAExperimentation.LeetCode.Solutions/CatAndMouseII/CatAndMouseIISolution.cs";
+
+    private const string ValidParenthesesPathSource =
+        "DSAExperimentation.LeetCode.Solutions/CheckIfThereIsAValidParenthesesStringPath/CheckIfThereIsAValidParenthesesStringPathSolution.cs";
+
+    private const string LargestPalindromeDivisibleByKSource =
+        "DSAExperimentation.LeetCode.Solutions/FindTheLargestPalindromeDivisibleByK/FindTheLargestPalindromeDivisibleByKSolution.cs";
+
+    private const string MaximizeGridHappinessSource =
+        "DSAExperimentation.LeetCode.Solutions/MaximizeGridHappiness/MaximizeGridHappinessSolution.cs";
+
+    private const string MaximumStudentsExamSource =
+        "DSAExperimentation.LeetCode.Solutions/MaximumStudentsTakingExam/MaximumStudentsTakingExamSolution.cs";
+
+    private const string MinimumPartitionScoreSource =
+        "DSAExperimentation.LeetCode.Solutions/MinimumPartitionScore/MinimumPartitionScoreSolution.cs";
+
+    private const string MinimumWaitingTimeSource =
+        "DSAExperimentation.LeetCode.Solutions/MinimumPossibleMaximumWaitingTime/MinimumPossibleMaximumWaitingTimeSolution.cs";
+
+    private const string MinimumSumDividingArraySource =
+        "DSAExperimentation.LeetCode.Solutions/MinimumSumOfValuesByDividingArray/MinimumSumOfValuesByDividingArraySolution.cs";
+
+    private const string PartitionKEqualSumSubsetsSource =
+        "DSAExperimentation.LeetCode.Solutions/PartitionToKEqualSumSubsets/PartitionToKEqualSumSubsetsSolution.cs";
+
+    private const string FairDistributionCookiesSource =
+        "DSAExperimentation.LeetCode.Solutions/FairDistributionOfCookies/FairDistributionOfCookiesSolution.cs";
+
+    private const string MinTimeFinishAllJobsSource =
+        "DSAExperimentation.LeetCode.Solutions/FindMinimumTimeToFinishAllJobs/FindMinimumTimeToFinishAllJobsSolution.cs";
+
+    private const string AntColonyRoomsSource =
+        "DSAExperimentation.LeetCode.Solutions/CountWaysToBuildRoomsInAnAntColony/CountWaysToBuildRoomsInAnAntColonySolution.cs";
 
     private const string HouseRobberIISource =
         "DSAExperimentation.LeetCode.Solutions/HouseRobberII/HouseRobberIISolution.cs";
@@ -1419,6 +1467,65 @@ internal static class CuratedProblemApplications
             (typeof(SmallestSufficientTeamSolution), nameof(SmallestSufficientTeamSolution.SmallestTeamByMemoizedBitmask)),
             MemoizedRecurrence.DictionaryStates,
             SmallestSufficientTeamSource),
+        Memoized(
+            (typeof(CatAndMouseIISolution), nameof(CatAndMouseIISolution.CanMouseWinByMemoizedRecursion)),
+            MemoizedRecurrence.DictionaryStates,
+            CatAndMouseIISource),
+        Memoized(
+            (typeof(CheckIfThereIsAValidParenthesesStringPathSolution),
+                nameof(CheckIfThereIsAValidParenthesesStringPathSolution.HasValidPathByMemoizedRecursion)),
+            MemoizedRecurrence.DictionaryStates,
+            ValidParenthesesPathSource),
+        Memoized(
+            (typeof(FindTheLargestPalindromeDivisibleByKSolution),
+                nameof(FindTheLargestPalindromeDivisibleByKSolution.LargestPalindromeByDigitDpMemo)),
+            MemoizedRecurrence.DictionaryStates,
+            LargestPalindromeDivisibleByKSource),
+        Memoized(
+            (typeof(MaximizeGridHappinessSolution), nameof(MaximizeGridHappinessSolution.GetMaxGridHappinessByMemoizedProfileDp)),
+            MemoizedRecurrence.DictionaryStates,
+            MaximizeGridHappinessSource),
+        Memoized(
+            (typeof(MaximumStudentsTakingExamSolution), nameof(MaximumStudentsTakingExamSolution.MaxStudentsByMemoizedBitmask)),
+            MemoizedRecurrence.DictionaryStates,
+            MaximumStudentsExamSource),
+        Memoized(
+            (typeof(MinimumPartitionScoreSolution), nameof(MinimumPartitionScoreSolution.MinPartitionScoreByMemoizedPartition)),
+            MemoizedRecurrence.DictionaryStates,
+            MinimumPartitionScoreSource),
+        Memoized(
+            (typeof(MinimumPossibleMaximumWaitingTimeSolution),
+                nameof(MinimumPossibleMaximumWaitingTimeSolution.MinWaitByMemoizedSearch)),
+            MemoizedRecurrence.DictionaryStates,
+            MinimumWaitingTimeSource),
+        Memoized(
+            (typeof(MinimumSumOfValuesByDividingArraySolution),
+                nameof(MinimumSumOfValuesByDividingArraySolution.MinimumValueSumByMemoizedPartition)),
+            MemoizedRecurrence.DictionaryStates,
+            MinimumSumDividingArraySource),
+        Relationship.ReducesTo(
+            (typeof(PartitionToKEqualSumSubsetsSolution),
+                nameof(PartitionToKEqualSumSubsetsSolution.CanPartitionKSubsetsByGenericBacktrack)),
+            typeof(BacktrackingSearch),
+            BacktrackingSearch.FirstSolution,
+            PartitionKEqualSumSubsetsSource),
+        Relationship.ReducesTo(
+            (typeof(FairDistributionOfCookiesSolution), nameof(FairDistributionOfCookiesSolution.DistributeCookiesByBacktrackSearch)),
+            typeof(BacktrackingSearch),
+            BacktrackingSearch.EverySolution,
+            FairDistributionCookiesSource),
+        Relationship.ReducesTo(
+            (typeof(FindMinimumTimeToFinishAllJobsSolution),
+                nameof(FindMinimumTimeToFinishAllJobsSolution.MinimumTimeByFeasibilityBinarySearch)),
+            typeof(MonotoneBoundarySearch),
+            MonotoneBoundarySearch.ComputedFeasibility,
+            MinTimeFinishAllJobsSource),
+        Relationship.ReducesTo(
+            (typeof(CountWaysToBuildRoomsInAnAntColonySolution),
+                nameof(CountWaysToBuildRoomsInAnAntColonySolution.WaysToBuildOrderByPrecomputedFactorials)),
+            typeof(TreeFold),
+            TreeFold.SubtreeOrderingCount,
+            AntColonyRoomsSource),
 
         Relationship.ReducesTo(
             (typeof(ReplaceWordsSolution), nameof(ReplaceWordsSolution.ReplaceByTrieWalk)),
