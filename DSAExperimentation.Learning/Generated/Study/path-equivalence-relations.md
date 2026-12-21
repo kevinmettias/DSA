@@ -24,6 +24,7 @@ each named for the identities its elements carry.
 - [Checking Existence of Edge Length Limited Paths](https://leetcode.com/problems/checking-existence-of-edge-length-limited-paths/) · [study page](../Problems/checking-existence-of-edge-length-limited-paths.md)
 - [Count Connected Components in LCM Graph](https://leetcode.com/problems/count-connected-components-in-lcm-graph/) · [study page](../Problems/count-connected-components-in-lcm-graph.md)
 - [Count Unreachable Pairs of Nodes in an Undirected Graph](https://leetcode.com/problems/count-unreachable-pairs-of-nodes-in-an-undirected-graph/) · [study page](../Problems/count-unreachable-pairs-of-nodes-in-an-undirected-graph.md)
+- [Count Valid Paths in a Tree](https://leetcode.com/problems/count-valid-paths-in-a-tree/) · [study page](../Problems/count-valid-paths-in-a-tree.md)
 - [Count the Number of Complete Components](https://leetcode.com/problems/count-the-number-of-complete-components/) · [study page](../Problems/count-the-number-of-complete-components.md)
 - [Couples Holding Hands](https://leetcode.com/problems/couples-holding-hands/) · [study page](../Problems/couples-holding-hands.md)
 - [Find Critical and Pseudo-Critical Edges in Minimum Spanning Tree](https://leetcode.com/problems/find-critical-and-pseudo-critical-edges-in-minimum-spanning-tree/) · [study page](../Problems/find-critical-and-pseudo-critical-edges-in-minimum-spanning-tree.md)

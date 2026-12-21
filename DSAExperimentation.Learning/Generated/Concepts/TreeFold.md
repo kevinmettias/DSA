@@ -416,6 +416,12 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= n == vals.length <= 500; 1 <= vals[i] <= 10^9; par.length == n; par[0] == -1; 0 <= par[i] < n for i in [1, n - 1]; The input is generated such that the parent array par represents a valid tree.
   - `GoodSubtreeScoreSumByBitmaskTreeFold` [no role] — judged 4, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+### Heap-parent index walk
+
+- **[Cycle Length Queries in a Tree](../Problems/cycle-length-queries-in-a-tree.md)** (`cycle-length-queries-in-a-tree`)
+  - constraints: 2 <= n <= 30; m == queries.length; 1 <= m <= 10^5; queries[i].length == 2; 1 <= ai, bi <= 2^n - 1; ai != bi
+  - `CycleLengthQueriesByParentIndexWalk` [no role] — judged 67, differential 0, execution only 0, not applicable 0, skipped 2, failed 0
+
 ### Height measure
 
 - **[Maximum Depth of Binary Tree](../Problems/maximum-depth-of-binary-tree.md)** (`maximum-depth-of-binary-tree`)
@@ -433,6 +439,18 @@ strategies whose code reaches it, or both.
 - **[Minimum Depth of Binary Tree](../Problems/minimum-depth-of-binary-tree.md)** (`minimum-depth-of-binary-tree`)
   - constraints: The number of nodes in the tree is in the range [0, 10^5].; -1000 <= Node.val <= 1000
   - `MinDepthByBreadthFirstReduce` [Composed] — judged 95, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+### Root-path XOR projection
+
+- **[Kth Smallest Path XOR Sum](../Problems/kth-smallest-path-xor-sum.md)** (`kth-smallest-path-xor-sum`)
+  - constraints: 1 <= n == vals.length <= 5 * 10^4; 0 <= vals[i] <= 10^5; par.length == n; par[0] == -1; 0 <= par[i] < n for i in [1, n - 1]; 1 <= queries.length <= 5 * 10^4; queries[j] == [uj, kj]; 0 <= uj < n; 1 <= kj <= n; The input is generated such that the parent array par represents a valid tree.
+  - `KthSmallestXorSumByEulerTourCache` [no role] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+### Subtree missing value
+
+- **[Smallest Missing Genetic Value in Each Subtree](../Problems/smallest-missing-genetic-value-in-each-subtree.md)** (`smallest-missing-genetic-value-in-each-subtree`)
+  - constraints: n == parents.length == nums.length; 2 <= n <= 10^5; 0 <= parents[i] <= n - 1 for i != 0; parents[0] == -1; parents represents a valid tree.; 1 <= nums[i] <= 10^5; Each nums[i] is distinct.
+  - `SmallestMissingValuesByAncestorChain` [no role] — judged 33, differential 0, execution only 0, not applicable 0, skipped 5, failed 0
 
 ### Subtree ordering count
 

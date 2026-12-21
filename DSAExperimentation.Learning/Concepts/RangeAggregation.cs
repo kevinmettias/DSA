@@ -60,4 +60,13 @@ internal sealed record RangeAggregation : Concept
         Title = "Overlapping power blocks",
         Change = "every power-of-two block is stored once, and an idempotent monoid lets two overlapping blocks cover any range",
     };
+
+    // For all subarrays ending at each position, an idempotent bitwise aggregate changes only at
+    // most once per bit, so only the distinct aggregate values and their start counts are kept.
+    public static Variation CompressedAggregateRuns { get; } = new()
+    {
+        Concept = typeof(RangeAggregation),
+        Title = "Compressed aggregate runs",
+        Change = "subarrays ending at each position carry only their distinct idempotent aggregate values, with run counts of starts, because each extra element can change at most one bit",
+    };
 }

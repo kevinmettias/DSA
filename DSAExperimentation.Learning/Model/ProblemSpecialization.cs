@@ -668,6 +668,18 @@ using DSAExperimentation.LeetCode.Solutions.TwoSumIVInputIsABST;
 using DSAExperimentation.LeetCode.Solutions.CountTheRepetitions;
 using DSAExperimentation.LeetCode.Solutions.MinimumNumberOfOperationsToMakeStringSorted;
 using DSAExperimentation.LeetCode.Solutions.MinimumPossibleIntegerAfterAtMostKAdjacentSwapsOnDigits;
+using DSAExperimentation.LeetCode.Solutions.NumberOfSubarraysWithANDValueOfK;
+using DSAExperimentation.LeetCode.Solutions.FindSubarrayWithBitwiseORClosestToK;
+using DSAExperimentation.LeetCode.Solutions.CountGoodSubarrays;
+using DSAExperimentation.LeetCode.Solutions.FindValueOfMysteriousFunctionClosestToTarget;
+using DSAExperimentation.LeetCode.Solutions.ProductOfArrayExceptSelf;
+using DSAExperimentation.LeetCode.Solutions.LongestConsecutiveSequence;
+using DSAExperimentation.LeetCode.Solutions.CountValidPathsInATree;
+using DSAExperimentation.LeetCode.Solutions.ReplaceNonCoprimeNumbersInArray;
+using DSAExperimentation.LeetCode.Solutions.CountSubtreesWithMaxDistanceBetweenCities;
+using DSAExperimentation.LeetCode.Solutions.KthSmallestPathXORSum;
+using DSAExperimentation.LeetCode.Solutions.CycleLengthQueriesInATree;
+using DSAExperimentation.LeetCode.Solutions.SmallestMissingGeneticValueInEachSubtree;
 
 namespace DSAExperimentation.Learning.Model;
 
@@ -5127,6 +5139,91 @@ internal static class ProblemSpecializations
             "O(n log n) time, O(n) space",
             "Moving a digit left by p positions costs p swaps, and the Fenwick tree over live positions tells each candidate digit's current distance to the front.",
             "Repeatedly extracting minimum within k via list removal is O(nk); segment tree over positions stores the same live counts."),
+        RangeAggregationEntry(
+            typeof(NumberOfSubarraysWithANDValueOfKSolution),
+            "Distinct AND values of subarrays ending at each position collapse to at most 30 entries with counts",
+            "Count subarrays whose bitwise AND equals a target",
+            "O(n × bits) time, O(bits) space",
+            "Extending a subarray by one element can only clear bits, so at most one new AND value per bit survives, bounding the distinct-ending list to O(bits).",
+            "Brute-force extension from every start is O(n^2); sparse tables for range AND with binary search per start are O(n log n)."),
+        RangeAggregationEntry(
+            typeof(FindSubarrayWithBitwiseORClosestToKSolution),
+            "Distinct OR values of subarrays ending at each position are maintained with counts to find the closest to target",
+            "Find the subarray OR value closest to a target",
+            "O(n × bits) time, O(bits) space",
+            "OR only gains bits as a window grows, so for each right end the distinct subarray-OR values are a short chain satisfying at most O(bits) distinct entries.",
+            "Brute force over all starts is O(n^2); sparse table with binary search does O(n log n) with more memory."),
+        RangeAggregationEntry(
+            typeof(CountGoodSubarraysSolution),
+            "Running OR run-length encodings track each OR value's range of starting indices to count matches with max elements",
+            "Count subarrays where the OR of the subarray equals its maximum element",
+            "O(n × bits) time, O(bits) space",
+            "For a fixed right end, subarray OR takes at most O(bits) distinct values over contiguous start intervals, so each run can be tested against its range maximum.",
+            "Enumerating all subarrays with running OR and max is O(n^2); per-start extension with a segment tree is worse."),
+        RangeAggregationEntry(
+            typeof(FindValueOfMysteriousFunctionClosestToTargetSolution),
+            "Distinct AND values of subarrays ending at each position are tracked to minimize distance to target",
+            "Find the subarray bitwise AND closest to a target value",
+            "O(n × bits) time, O(bits) space",
+            "Bitwise AND only loses bits as a subarray grows, so ending-position distinct AND values stay O(bits) and are checked against target each step.",
+            "Brute force over every subarray is O(n^2); sparse table range AND with binary search per start is O(n log n)."),
+        PrefixEntry(
+            typeof(ProductOfArrayExceptSelfSolution),
+            "Prefix products before each index and suffix products after it multiply to every other element without division",
+            "Compute the product of all elements except the current index",
+            "Prefix product and suffix product arrays",
+            "O(n) time, O(n) space, or O(1) output space with a running suffix",
+            "Each result is a prefix product times a suffix product, and avoiding division makes the pass safe when zeros occur.",
+            "Computing total product and dividing fails on zeros; recomputing each product from scratch is O(n^2)."),
+        OrderedSetEntry(
+            typeof(LongestConsecutiveSequenceSolution),
+            "Sort values and scan once for maximal runs where each value is its predecessor plus one",
+            "Find the length of the longest consecutive integer sequence",
+            "O(n log n) time, O(n) space",
+            "In sorted order consecutive integers are adjacent positions, so maximal unit-difference runs are counted in a single scan skipping duplicates.",
+            "A hash set expands each run only from its start for expected O(n) time; a sorted set insertion yields the same ordered scan with more overhead."),
+        EquivalencePartitionEntry(
+            typeof(CountValidPathsInATreeSolution),
+            "Union all non-prime nodes into blobs, then for each prime node count valid paths combining blob sizes across incident edges",
+            "Count tree paths containing exactly one prime-labeled node",
+            "O(n α(n)) time, O(n) space",
+            "Removing prime nodes leaves non-prime components as disjoint-set blobs, and a path with exactly one prime consists of two blob branches meeting at that prime node.",
+            "BFS per node pair checks primality along every path in O(n^3); a tree DP with prime/non-prime branch counts also runs in O(n)."),
+        CandidateDominanceEntry(
+            typeof(ReplaceNonCoprimeNumbersInArraySolution),
+            "Stack of finalized numbers; each new number merges with the top while their gcd exceeds one by replacing both with their LCM",
+            "Replace adjacent non-coprime numbers by their LCM until every adjacent pair is coprime",
+            "O(n log(maxValue)) amortized time, O(n) space",
+            "A merge can only create a new conflict with the previous finalized element, so a monotone stack cascades merges backward without rescanning the prefix.",
+            "Repeatedly scanning the whole list from the front restarts after every merge, O(n^2); recursive divide-and-conquer merging also works."),
+        FrontierEntry(
+            typeof(CountSubtreesWithMaxDistanceBetweenCitiesSolution),
+            "For each node subset mask, BFS confined to the subset finds connectivity and diameter by two BFS passes",
+            "Count connected induced subtrees by diameter when node counts are small",
+            "O(2^n × (n + e)) time, O(2^n) space",
+            "Every connected induced subset of a tree is itself a tree, so two confined BFS passes give its diameter and count it in the diameter bucket.",
+            "All-pairs BFS per subset is O(2^n × n × (n + e)); tree dynamic programming could avoid subset enumeration at larger n."),
+        TreeVariationEntry(
+            typeof(KthSmallestPathXORSumSolution),
+            "Preorder traversal computes each node's root-path XOR once; subtree intervals cache distinct XOR values sorted for k-th queries",
+            "Report the k-th smallest distinct root-to-node path XOR within a queried subtree",
+            "O((n + q) log n) time, O(n) space",
+            "A node's subtree is a contiguous preorder interval, and its path XOR inherits from the parent by one XOR operation, so cached sorted intervals answer queries.",
+            "Per-query fresh walks recompute subtree XORs repeatedly; merging sets small-to-large during DFS also answers sorted distinct queries."),
+        TreeVariationEntry(
+            typeof(CycleLengthQueriesInATreeSolution),
+            "Lift two heap-indexed node ids by halving until they meet; edge distance plus one gives the added-edge cycle length",
+            "Compute cycle lengths formed by adding one edge to a complete binary tree",
+            "O(log n) per query, O(1) space",
+            "Heap-indexed complete-tree ancestors are found by integer halving, so the lowest common ancestor and distance need no materialized tree.",
+            "Building parent pointers and walking them is O(n) memory; binary lifting tables answer queries in O(log log n) but require preprocessing."),
+        TreeVariationEntry(
+            typeof(SmallestMissingGeneticValueInEachSubtreeSolution),
+            "Locate value 1's subtree boundary and walk ancestor chains tracking covered values to fill each node's smallest missing value",
+            "Find the smallest missing genetic value in every subtree",
+            "O(n log n) time, O(n) space",
+            "A node's subtree cannot miss a value below 1; values become present only along ancestors of their unique location, so only ancestor chain walks matter.",
+            "Flooding each subtree into a set per node is O(n^2) worst case; DSU-on-tree small-to-large merging computes all mex values in O(n log n)."),
     ];
 
     internal static ProblemSpecialization? Of(Type solutionType) =>

@@ -105,4 +105,31 @@ internal sealed record TreeFold : Concept
         Title = "Bottom-up parity toggles",
         Change = "each node returns whether its subtree leaves a parent-facing toggle requirement and which child edges were chosen",
     };
+
+    // A root-to-node XOR is accumulated once in a preorder pass, and subtree queries read the
+    // distinct XOR values of the contiguous preorder interval below each node.
+    public static Variation RootPathXorProjection { get; } = new()
+    {
+        Concept = typeof(TreeFold),
+        Title = "Root-path XOR projection",
+        Change = "each node inherits its parent's root-path XOR combined with its own value, and subtree queries read the distinct XOR values under the node",
+    };
+
+    // Node ids encode a complete binary tree by heap indexing, so ancestors and LCA are found by
+    // halving ids rather than materializing parent links.
+    public static Variation HeapParentIndexWalk { get; } = new()
+    {
+        Concept = typeof(TreeFold),
+        Title = "Heap-parent index walk",
+        Change = "a complete tree is implicit in heap-indexed ids, so distances between nodes follow from repeatedly halving ids toward their lowest common ancestor",
+    };
+
+    // Each subtree reports the smallest missing value from its set, computed along the ancestor chain
+    // that carries value 1's presence boundary.
+    public static Variation SubtreeMissingValue { get; } = new()
+    {
+        Concept = typeof(TreeFold),
+        Title = "Subtree missing value",
+        Change = "each subtree's smallest missing value is found by walking the ancestor chain where the first missing value's location changes",
+    };
 }

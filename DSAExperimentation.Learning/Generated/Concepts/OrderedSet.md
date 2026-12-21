@@ -232,6 +232,12 @@ strategies whose code reaches it, or both.
 
 ## Problems
 
+### Consecutive runs
+
+- **[Longest Consecutive Sequence](../Problems/longest-consecutive-sequence.md)** (`longest-consecutive-sequence`)
+  - constraints: 0 <= nums.length <= 10^5; -10^9 <= nums[i] <= 10^9
+  - `LongestConsecutiveBySortedScan` [no role] — judged 121, differential 0, execution only 0, not applicable 0, skipped 12, failed 0
+
 ### Nearest value
 
 - **[Closest Nodes Queries in a Binary Search Tree](../Problems/closest-nodes-queries-in-a-binary-search-tree.md)** (`closest-nodes-queries-in-a-binary-search-tree`)

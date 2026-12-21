@@ -236,7 +236,10 @@ public sealed partial class SliceWalkTests
                 ("number-of-ways-to-reorder-array-to-get-same-bst", TreeFold.SubtreeOrderingCount),
                 ("longest-path-with-different-adjacent-characters", TreeFold.LabelFilteredDiameter),
                 ("maximum-good-subtree-score", TreeFold.DigitDisjointSubtreeScore),
-                ("minimum-edge-toggles-on-a-tree", TreeFold.BottomUpParityToggles)),
+                ("minimum-edge-toggles-on-a-tree", TreeFold.BottomUpParityToggles),
+                ("kth-smallest-path-xor-sum", TreeFold.RootPathXorProjection),
+                ("cycle-length-queries-in-a-tree", TreeFold.HeapParentIndexWalk),
+                ("smallest-missing-genetic-value-in-each-subtree", TreeFold.SubtreeMissingValue)),
             ApplicationLinesOf(typeof(TreeFold)));
         Assert.Equal(
             LinesOf(
@@ -409,6 +412,9 @@ public sealed partial class SliceWalkTests
             .Append("increasing-order-search-tree")
             .Append("linked-list-in-binary-tree")
             .Append("two-sum-iv-input-is-a-bst")
+            .Append("kth-smallest-path-xor-sum")
+            .Append("cycle-length-queries-in-a-tree")
+            .Append("smallest-missing-genetic-value-in-each-subtree")
             .Order(StringComparer.Ordinal)
             .ToList();
         var curatedSlugs = CuratedProblems.All
@@ -479,6 +485,7 @@ public sealed partial class SliceWalkTests
                 .Append("find-substring-with-given-hash-value")
                 .Append("count-subarrays-with-cost-less-than-or-equal-to-k")
                 .Append("number-of-recent-calls")
+                .Append("longest-consecutive-sequence")
                 .Order(StringComparer.Ordinal)
                 .ToList(),
             SlugsIn(StudyPages.BlindPagePath(ConceptFamily.BoundaryMaintenance)));

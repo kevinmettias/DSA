@@ -57,6 +57,7 @@ it keeps.
 - [Build a Matrix With Conditions](https://leetcode.com/problems/build-a-matrix-with-conditions/) · [study page](../Problems/build-a-matrix-with-conditions.md)
 - [Collect Coins in a Tree](https://leetcode.com/problems/collect-coins-in-a-tree/) · [study page](../Problems/collect-coins-in-a-tree.md)
 - [Complete Binary Tree Inserter](https://leetcode.com/problems/complete-binary-tree-inserter/) · [study page](../Problems/complete-binary-tree-inserter.md)
+- [Count Subtrees With Max Distance Between Cities](https://leetcode.com/problems/count-subtrees-with-max-distance-between-cities/) · [study page](../Problems/count-subtrees-with-max-distance-between-cities.md)
 - [Course Schedule II](https://leetcode.com/problems/course-schedule-ii/) · [study page](../Problems/course-schedule-ii.md)
 - [Course Schedule IV](https://leetcode.com/problems/course-schedule-iv/) · [study page](../Problems/course-schedule-iv.md)
 - [Divide Nodes Into the Maximum Number of Groups](https://leetcode.com/problems/divide-nodes-into-the-maximum-number-of-groups/) · [study page](../Problems/divide-nodes-into-the-maximum-number-of-groups.md)

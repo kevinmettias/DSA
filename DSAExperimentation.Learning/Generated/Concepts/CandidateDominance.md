@@ -245,6 +245,10 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= k <= num.length <= 10^5; num consists of only digits.; num does not have any leading zeros except for the zero itself.
   - `RemoveByMonotonicStackSweep` [no role] — judged 107, differential 0, execution only 0, not applicable 0, skipped 4, failed 0
 
+- **[Replace Non-Coprime Numbers in Array](../Problems/replace-non-coprime-numbers-in-array.md)** (`replace-non-coprime-numbers-in-array`)
+  - constraints: 1 <= nums.length <= 10^5; 1 <= nums[i] <= 10^5; The test cases are generated such that the values in the final array are less than or equal to 10^8.
+  - `ReplaceByStackCascade` [no role] — judged 112, differential 0, execution only 0, not applicable 0, skipped 16, failed 0
+
 - **[Smallest K-Length Subsequence With Occurrences of a Letter](../Problems/smallest-k-length-subsequence-with-occurrences-of-a-letter.md)** (`smallest-k-length-subsequence-with-occurrences-of-a-letter`)
   - constraints: 1 <= repetition <= k <= s.length <= 5 * 10^4; s consists of lowercase English letters.; letter is a lowercase English letter, and appears in s at least repetition times.
   - `SmallestSubsequenceByMonotonicStack` [no role] — judged 43, differential 0, execution only 0, not applicable 0, skipped 2, failed 0

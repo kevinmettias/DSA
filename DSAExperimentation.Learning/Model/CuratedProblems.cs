@@ -642,6 +642,18 @@ using DSAExperimentation.LeetCode.Solutions.TwoSumIVInputIsABST;
 using DSAExperimentation.LeetCode.Solutions.CountTheRepetitions;
 using DSAExperimentation.LeetCode.Solutions.MinimumNumberOfOperationsToMakeStringSorted;
 using DSAExperimentation.LeetCode.Solutions.MinimumPossibleIntegerAfterAtMostKAdjacentSwapsOnDigits;
+using DSAExperimentation.LeetCode.Solutions.NumberOfSubarraysWithANDValueOfK;
+using DSAExperimentation.LeetCode.Solutions.FindSubarrayWithBitwiseORClosestToK;
+using DSAExperimentation.LeetCode.Solutions.CountGoodSubarrays;
+using DSAExperimentation.LeetCode.Solutions.FindValueOfMysteriousFunctionClosestToTarget;
+using DSAExperimentation.LeetCode.Solutions.ProductOfArrayExceptSelf;
+using DSAExperimentation.LeetCode.Solutions.LongestConsecutiveSequence;
+using DSAExperimentation.LeetCode.Solutions.CountValidPathsInATree;
+using DSAExperimentation.LeetCode.Solutions.ReplaceNonCoprimeNumbersInArray;
+using DSAExperimentation.LeetCode.Solutions.CountSubtreesWithMaxDistanceBetweenCities;
+using DSAExperimentation.LeetCode.Solutions.KthSmallestPathXORSum;
+using DSAExperimentation.LeetCode.Solutions.CycleLengthQueriesInATree;
+using DSAExperimentation.LeetCode.Solutions.SmallestMissingGeneticValueInEachSubtree;
 using DSAExperimentation.LeetCode.Solutions.IPO;
 using DSAExperimentation.LeetCode.Solutions.KClosestPointsToOrigin;
 using DSAExperimentation.LeetCode.Solutions.KthLargestElement;
@@ -1327,5 +1339,17 @@ internal static class CuratedProblems
         typeof(CountTheRepetitionsSolution),
         typeof(MinimumNumberOfOperationsToMakeStringSortedSolution),
         typeof(MinimumPossibleIntegerAfterAtMostKAdjacentSwapsOnDigitsSolution),
+        typeof(NumberOfSubarraysWithANDValueOfKSolution),
+        typeof(FindSubarrayWithBitwiseORClosestToKSolution),
+        typeof(CountGoodSubarraysSolution),
+        typeof(FindValueOfMysteriousFunctionClosestToTargetSolution),
+        typeof(ProductOfArrayExceptSelfSolution),
+        typeof(LongestConsecutiveSequenceSolution),
+        typeof(CountValidPathsInATreeSolution),
+        typeof(ReplaceNonCoprimeNumbersInArraySolution),
+        typeof(CountSubtreesWithMaxDistanceBetweenCitiesSolution),
+        typeof(KthSmallestPathXORSumSolution),
+        typeof(CycleLengthQueriesInATreeSolution),
+        typeof(SmallestMissingGeneticValueInEachSubtreeSolution),
     ];
 }

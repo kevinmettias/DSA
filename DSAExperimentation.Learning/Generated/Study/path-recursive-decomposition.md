@@ -36,6 +36,10 @@ problem is met twice from a recursion written by hand and a call into the librar
 
 - [Maximum Good Subtree Score](https://leetcode.com/problems/maximum-good-subtree-score/) · [study page](../Problems/maximum-good-subtree-score.md)
 
+### Heap-parent index walk
+
+- [Cycle Length Queries in a Tree](https://leetcode.com/problems/cycle-length-queries-in-a-tree/) · [study page](../Problems/cycle-length-queries-in-a-tree.md)
+
 ### Height measure
 
 - [Maximum Depth of Binary Tree](https://leetcode.com/problems/maximum-depth-of-binary-tree/) · [study page](../Problems/maximum-depth-of-binary-tree.md)
@@ -47,6 +51,14 @@ problem is met twice from a recursion written by hand and a call into the librar
 ### Level-order first leaf
 
 - [Minimum Depth of Binary Tree](https://leetcode.com/problems/minimum-depth-of-binary-tree/) · [study page](../Problems/minimum-depth-of-binary-tree.md)
+
+### Root-path XOR projection
+
+- [Kth Smallest Path XOR Sum](https://leetcode.com/problems/kth-smallest-path-xor-sum/) · [study page](../Problems/kth-smallest-path-xor-sum.md)
+
+### Subtree missing value
+
+- [Smallest Missing Genetic Value in Each Subtree](https://leetcode.com/problems/smallest-missing-genetic-value-in-each-subtree/) · [study page](../Problems/smallest-missing-genetic-value-in-each-subtree.md)
 
 ### Subtree ordering count
 

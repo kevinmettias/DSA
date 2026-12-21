@@ -77,6 +77,10 @@ the rule or the sweep it names.
 
 ## [Ordered set](../Concepts/OrderedSet.md)
 
+### Consecutive runs
+
+- [Longest Consecutive Sequence](https://leetcode.com/problems/longest-consecutive-sequence/) · [study page](../Problems/longest-consecutive-sequence.md)
+
 ### Nearest value
 
 - [Closest Nodes Queries in a Binary Search Tree](https://leetcode.com/problems/closest-nodes-queries-in-a-binary-search-tree/) · [study page](../Problems/closest-nodes-queries-in-a-binary-search-tree.md)

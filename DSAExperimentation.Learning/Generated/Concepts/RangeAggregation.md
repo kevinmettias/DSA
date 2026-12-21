@@ -343,6 +343,24 @@ strategies whose code reaches it, or both.
 
 ## Problems
 
+### Compressed aggregate runs
+
+- **[Count Good Subarrays](../Problems/count-good-subarrays.md)** (`count-good-subarrays`)
+  - constraints: 1 <= nums.length <= 10^5; 0 <= nums[i] <= 10^9
+  - `CountGoodSubarraysByRunningOrGroups` [no role] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Find Subarray With Bitwise OR Closest to K](../Problems/find-subarray-with-bitwise-or-closest-to-k.md)** (`find-subarray-with-bitwise-or-closest-to-k`)
+  - constraints: 1 <= nums.length <= 10^5; 1 <= nums[i] <= 10^9; 1 <= k <= 10^9
+  - `MinimumDifferenceByOrCompression` [no role] — judged 112, differential 0, execution only 0, not applicable 0, skipped 9, failed 0
+
+- **[Find a Value of a Mysterious Function Closest to Target](../Problems/find-a-value-of-a-mysterious-function-closest-to-target.md)** (`find-a-value-of-a-mysterious-function-closest-to-target`)
+  - constraints: 1 <= arr.length <= 10^5; 1 <= arr[i] <= 10^6; 0 <= target <= 10^7
+  - `ClosestToTargetByDistinctAndValues` [no role] — judged 102, differential 0, execution only 0, not applicable 0, skipped 13, failed 0
+
+- **[Number of Subarrays With AND Value of K](../Problems/number-of-subarrays-with-and-value-of-k.md)** (`number-of-subarrays-with-and-value-of-k`)
+  - constraints: 1 <= nums.length <= 10^5; 0 <= nums[i], k <= 10^9
+  - `CountByAndValueCompression` [no role] — judged 118, differential 0, execution only 0, not applicable 0, skipped 2, failed 0
+
 ### Hierarchical halving
 
 - **[Block Placement Queries](../Problems/block-placement-queries.md)** (`block-placement-queries`)

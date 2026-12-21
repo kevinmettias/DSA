@@ -356,6 +356,10 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= n <= 10^5; 0 <= edges.length <= 2 * 10^5; edges[i].length == 2; 0 <= ai, bi < n; ai != bi; There are no repeated edges.
   - `CountPairsByDisjointSet` [no role] — judged 55, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+- **[Count Valid Paths in a Tree](../Problems/count-valid-paths-in-a-tree.md)** (`count-valid-paths-in-a-tree`)
+  - constraints: 1 <= n <= 10^5; edges.length == n - 1; edges[i].length == 2; 1 <= ui, vi <= n; The input is generated such that edges represent a valid tree.
+  - `CountValidPathsByDisjointSetBlobs` [no role] — judged 33, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
+
 - **[Count the Number of Complete Components](../Problems/count-the-number-of-complete-components.md)** (`count-the-number-of-complete-components`)
   - constraints: 1 <= n <= 50; 0 <= edges.length <= n * (n - 1) / 2; edges[i].length == 2; 0 <= ai, bi <= n - 1; ai != bi; There are no repeated edges.
   - `CountCompleteComponentsByDisjointSetTally` [no role] — judged 57, differential 0, execution only 0, not applicable 0, skipped 12, failed 0

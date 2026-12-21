@@ -21,6 +21,13 @@ the partials it stores.
 
 ## [Range aggregation](../Concepts/RangeAggregation.md)
 
+### Compressed aggregate runs
+
+- [Count Good Subarrays](https://leetcode.com/problems/count-good-subarrays/) · [study page](../Problems/count-good-subarrays.md)
+- [Find Subarray With Bitwise OR Closest to K](https://leetcode.com/problems/find-subarray-with-bitwise-or-closest-to-k/) · [study page](../Problems/find-subarray-with-bitwise-or-closest-to-k.md)
+- [Find a Value of a Mysterious Function Closest to Target](https://leetcode.com/problems/find-a-value-of-a-mysterious-function-closest-to-target/) · [study page](../Problems/find-a-value-of-a-mysterious-function-closest-to-target.md)
+- [Number of Subarrays With AND Value of K](https://leetcode.com/problems/number-of-subarrays-with-and-value-of-k/) · [study page](../Problems/number-of-subarrays-with-and-value-of-k.md)
+
 ### Hierarchical halving
 
 - [Block Placement Queries](https://leetcode.com/problems/block-placement-queries/) · [study page](../Problems/block-placement-queries.md)
@@ -89,6 +96,7 @@ the partials it stores.
 
 - [Continuous Subarray Sum](https://leetcode.com/problems/continuous-subarray-sum/) · [study page](../Problems/continuous-subarray-sum.md)
 - [Longest Well-Performing Interval](https://leetcode.com/problems/longest-well-performing-interval/) · [study page](../Problems/longest-well-performing-interval.md)
+- [Product of Array Except Self](https://leetcode.com/problems/product-of-array-except-self/) · [study page](../Problems/product-of-array-except-self.md)
 - [Range Sum Query - Immutable](https://leetcode.com/problems/range-sum-query-immutable/) · [study page](../Problems/range-sum-query-immutable.md)
 - [Range Sum Query 2D - Immutable](https://leetcode.com/problems/range-sum-query-2d-immutable/) · [study page](../Problems/range-sum-query-2d-immutable.md)
 - [Sorted GCD Pair Queries](https://leetcode.com/problems/sorted-gcd-pair-queries/) · [study page](../Problems/sorted-gcd-pair-queries.md)

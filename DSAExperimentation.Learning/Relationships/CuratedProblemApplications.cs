@@ -642,6 +642,18 @@ using DSAExperimentation.LeetCode.Solutions.TwoSumIVInputIsABST;
 using DSAExperimentation.LeetCode.Solutions.CountTheRepetitions;
 using DSAExperimentation.LeetCode.Solutions.MinimumNumberOfOperationsToMakeStringSorted;
 using DSAExperimentation.LeetCode.Solutions.MinimumPossibleIntegerAfterAtMostKAdjacentSwapsOnDigits;
+using DSAExperimentation.LeetCode.Solutions.NumberOfSubarraysWithANDValueOfK;
+using DSAExperimentation.LeetCode.Solutions.FindSubarrayWithBitwiseORClosestToK;
+using DSAExperimentation.LeetCode.Solutions.CountGoodSubarrays;
+using DSAExperimentation.LeetCode.Solutions.FindValueOfMysteriousFunctionClosestToTarget;
+using DSAExperimentation.LeetCode.Solutions.ProductOfArrayExceptSelf;
+using DSAExperimentation.LeetCode.Solutions.LongestConsecutiveSequence;
+using DSAExperimentation.LeetCode.Solutions.CountValidPathsInATree;
+using DSAExperimentation.LeetCode.Solutions.ReplaceNonCoprimeNumbersInArray;
+using DSAExperimentation.LeetCode.Solutions.CountSubtreesWithMaxDistanceBetweenCities;
+using DSAExperimentation.LeetCode.Solutions.KthSmallestPathXORSum;
+using DSAExperimentation.LeetCode.Solutions.CycleLengthQueriesInATree;
+using DSAExperimentation.LeetCode.Solutions.SmallestMissingGeneticValueInEachSubtree;
 using DSAExperimentation.LeetCode.Solutions.IPO;
 using DSAExperimentation.LeetCode.Solutions.KClosestPointsToOrigin;
 using DSAExperimentation.LeetCode.Solutions.KthLargestElement;
@@ -2330,6 +2342,30 @@ internal static class CuratedProblemApplications
         "DSAExperimentation.LeetCode.Solutions/MinimumNumberOfOperationsToMakeStringSorted/MinimumNumberOfOperationsToMakeStringSortedSolution.cs";
     private const string MinIntegerSwapsSource =
         "DSAExperimentation.LeetCode.Solutions/MinimumPossibleIntegerAfterAtMostKAdjacentSwapsOnDigits/MinimumPossibleIntegerAfterAtMostKAdjacentSwapsOnDigitsSolution.cs";
+    private const string AndSubarraysSource =
+        "DSAExperimentation.LeetCode.Solutions/NumberOfSubarraysWithANDValueOfK/NumberOfSubarraysWithANDValueOfKSolution.cs";
+    private const string OrClosestSource =
+        "DSAExperimentation.LeetCode.Solutions/FindSubarrayWithBitwiseORClosestToK/FindSubarrayWithBitwiseORClosestToKSolution.cs";
+    private const string GoodSubarraysSource =
+        "DSAExperimentation.LeetCode.Solutions/CountGoodSubarrays/CountGoodSubarraysSolution.cs";
+    private const string MysteriousFunctionSource =
+        "DSAExperimentation.LeetCode.Solutions/FindValueOfMysteriousFunctionClosestToTarget/FindValueOfMysteriousFunctionClosestToTargetSolution.cs";
+    private const string ProductExceptSelfSource =
+        "DSAExperimentation.LeetCode.Solutions/ProductOfArrayExceptSelf/ProductOfArrayExceptSelfSolution.cs";
+    private const string ConsecutiveSequenceSource =
+        "DSAExperimentation.LeetCode.Solutions/LongestConsecutiveSequence/LongestConsecutiveSequenceSolution.cs";
+    private const string ValidPathsTreeSource =
+        "DSAExperimentation.LeetCode.Solutions/CountValidPathsInATree/CountValidPathsInATreeSolution.cs";
+    private const string NonCoprimeSource =
+        "DSAExperimentation.LeetCode.Solutions/ReplaceNonCoprimeNumbersInArray/ReplaceNonCoprimeNumbersInArraySolution.cs";
+    private const string SubtreesMaxDistanceSource =
+        "DSAExperimentation.LeetCode.Solutions/CountSubtreesWithMaxDistanceBetweenCities/CountSubtreesWithMaxDistanceBetweenCitiesSolution.cs";
+    private const string KthPathXorSource =
+        "DSAExperimentation.LeetCode.Solutions/KthSmallestPathXORSum/KthSmallestPathXORSumSolution.cs";
+    private const string CycleLengthTreeSource =
+        "DSAExperimentation.LeetCode.Solutions/CycleLengthQueriesInATree/CycleLengthQueriesInATreeSolution.cs";
+    private const string SubtreeMexSource =
+        "DSAExperimentation.LeetCode.Solutions/SmallestMissingGeneticValueInEachSubtree/SmallestMissingGeneticValueInEachSubtreeSolution.cs";
 
     internal static IReadOnlyList<Relationship> All { get; } =
     [
@@ -5860,6 +5896,76 @@ internal static class CuratedProblemApplications
             typeof(RangeAggregation),
             RangeAggregation.LowBitBlocks,
             MinIntegerSwapsSource),
+        Relationship.ReducesTo(
+            (typeof(NumberOfSubarraysWithANDValueOfKSolution),
+                nameof(NumberOfSubarraysWithANDValueOfKSolution.CountByAndValueCompression)),
+            typeof(RangeAggregation),
+            RangeAggregation.CompressedAggregateRuns,
+            AndSubarraysSource),
+        Relationship.ReducesTo(
+            (typeof(FindSubarrayWithBitwiseORClosestToKSolution),
+                nameof(FindSubarrayWithBitwiseORClosestToKSolution.MinimumDifferenceByOrCompression)),
+            typeof(RangeAggregation),
+            RangeAggregation.CompressedAggregateRuns,
+            OrClosestSource),
+        Relationship.ReducesTo(
+            (typeof(CountGoodSubarraysSolution), nameof(CountGoodSubarraysSolution.CountGoodSubarraysByRunningOrGroups)),
+            typeof(RangeAggregation),
+            RangeAggregation.CompressedAggregateRuns,
+            GoodSubarraysSource),
+        Relationship.ReducesTo(
+            (typeof(FindValueOfMysteriousFunctionClosestToTargetSolution),
+                nameof(FindValueOfMysteriousFunctionClosestToTargetSolution.ClosestToTargetByDistinctAndValues)),
+            typeof(RangeAggregation),
+            RangeAggregation.CompressedAggregateRuns,
+            MysteriousFunctionSource),
+        Relationship.ReducesTo(
+            (typeof(ProductOfArrayExceptSelfSolution),
+                nameof(ProductOfArrayExceptSelfSolution.ProductExceptSelfByPrefixSuffixPass)),
+            typeof(PrefixDifference),
+            PrefixDifference.PrefixTotals,
+            ProductExceptSelfSource),
+        Relationship.ReducesTo(
+            (typeof(LongestConsecutiveSequenceSolution),
+                nameof(LongestConsecutiveSequenceSolution.LongestConsecutiveBySortedScan)),
+            typeof(OrderedSet),
+            OrderedSet.ConsecutiveRuns,
+            ConsecutiveSequenceSource),
+        Partition(
+            (typeof(CountValidPathsInATreeSolution),
+                nameof(CountValidPathsInATreeSolution.CountValidPathsByDisjointSetBlobs)),
+            PartitionMaintenance.DenseIdentities,
+            ValidPathsTreeSource),
+        Relationship.ReducesTo(
+            (typeof(ReplaceNonCoprimeNumbersInArraySolution),
+                nameof(ReplaceNonCoprimeNumbersInArraySolution.ReplaceByStackCascade)),
+            typeof(CandidateDominance),
+            CandidateDominance.MonotoneSelection,
+            NonCoprimeSource),
+        Relationship.ReducesTo(
+            (typeof(CountSubtreesWithMaxDistanceBetweenCitiesSolution),
+                nameof(CountSubtreesWithMaxDistanceBetweenCitiesSolution.CountSubtreesByDoubleBfs)),
+            typeof(FrontierExploration),
+            FrontierExploration.LevelOrder,
+            SubtreesMaxDistanceSource),
+        Relationship.ReducesTo(
+            (typeof(KthSmallestPathXORSumSolution),
+                nameof(KthSmallestPathXORSumSolution.KthSmallestXorSumByEulerTourCache)),
+            typeof(TreeFold),
+            TreeFold.RootPathXorProjection,
+            KthPathXorSource),
+        Relationship.ReducesTo(
+            (typeof(CycleLengthQueriesInATreeSolution),
+                nameof(CycleLengthQueriesInATreeSolution.CycleLengthQueriesByParentIndexWalk)),
+            typeof(TreeFold),
+            TreeFold.HeapParentIndexWalk,
+            CycleLengthTreeSource),
+        Relationship.ReducesTo(
+            (typeof(SmallestMissingGeneticValueInEachSubtreeSolution),
+                nameof(SmallestMissingGeneticValueInEachSubtreeSolution.SmallestMissingValuesByAncestorChain)),
+            typeof(TreeFold),
+            TreeFold.SubtreeMissingValue,
+            SubtreeMexSource),
     ];
 
     private static Relationship Memoized(

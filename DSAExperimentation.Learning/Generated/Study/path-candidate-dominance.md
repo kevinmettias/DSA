@@ -40,6 +40,7 @@ group under the concept's variations, each named for the order it keeps.
 - [Lexicographically Smallest String After Deleting Duplicate Characters](https://leetcode.com/problems/lexicographically-smallest-string-after-deleting-duplicate-characters/) · [study page](../Problems/lexicographically-smallest-string-after-deleting-duplicate-characters.md)
 - [Remove Duplicate Letters](https://leetcode.com/problems/remove-duplicate-letters/) · [study page](../Problems/remove-duplicate-letters.md)
 - [Remove K Digits](https://leetcode.com/problems/remove-k-digits/) · [study page](../Problems/remove-k-digits.md)
+- [Replace Non-Coprime Numbers in Array](https://leetcode.com/problems/replace-non-coprime-numbers-in-array/) · [study page](../Problems/replace-non-coprime-numbers-in-array.md)
 - [Smallest K-Length Subsequence With Occurrences of a Letter](https://leetcode.com/problems/smallest-k-length-subsequence-with-occurrences-of-a-letter/) · [study page](../Problems/smallest-k-length-subsequence-with-occurrences-of-a-letter.md)
 
 ### Next-greater resolution

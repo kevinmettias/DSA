@@ -386,6 +386,10 @@ strategies whose code reaches it, or both.
   - constraints: The number of nodes in the tree will be in the range [1, 1000].; 0 <= Node.val <= 5000; root is a complete binary tree.; 0 <= val <= 5000; At most 10^4 calls will be made to insert and get_root.
   - `CreateByIncompleteQueue` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+- **[Count Subtrees With Max Distance Between Cities](../Problems/count-subtrees-with-max-distance-between-cities.md)** (`count-subtrees-with-max-distance-between-cities`)
+  - constraints: 2 <= n <= 15; edges.length == n-1; edges[i].length == 2; 1 <= ui, vi <= n; All pairs (ui, vi) are distinct.
+  - `CountSubtreesByDoubleBfs` [no role] — judged 45, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 - **[Course Schedule II](../Problems/course-schedule-ii.md)** (`course-schedule-ii`)
   - constraints: 1 <= numCourses <= 2000; 0 <= prerequisites.length <= numCourses * (numCourses - 1); prerequisites[i].length == 2; 0 <= ai, bi < numCourses; ai != bi; All the pairs [ai, bi] are distinct.
   - `FindOrderByKahnsTopologicalSort` [no role] — judged 91, differential 0, execution only 0, not applicable 0, skipped 0, failed 0

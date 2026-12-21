@@ -43,6 +43,15 @@ internal sealed record OrderedSet : Concept
         Change = "the set answers the member nearest a query value by one ordered descent while members arrive incrementally",
     };
 
+    // The sorted order is scanned once so consecutive-value runs are maximal stretches where each
+    // value is its predecessor plus one.
+    public static Variation ConsecutiveRuns { get; } = new()
+    {
+        Concept = typeof(OrderedSet),
+        Title = "Consecutive runs",
+        Change = "scanning the ordered values once finds maximal runs where each value is its predecessor plus one",
+    };
+
     // The static record (program S, S16): once the set stops changing it can be laid out as a sorted array and
     // searched by bisection, which drops the tree's nodes, links and rebalancing. The closest-nodes experiment
     // is the evidence: it flattens a search tree to its sorted order once and bisects it per query, against a
