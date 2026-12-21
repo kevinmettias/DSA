@@ -5309,10 +5309,13 @@ internal static class ProblemSpecializations
             typeof(MaximumStrictlyIncreasingCellsInAMatrixSolution),
             "best(cell) = 1 + max best among strictly smaller cells in the same row or column over sorted value batches",
             "Find the longest strictly increasing path in a matrix moving between rows and columns"),
-        MemoizedEntry(
+        BottomUpDpEntry(
             typeof(FrogJumpSolution),
-            "canReach(index, step) = reachable from previous index with last jump step - 1, step, or step + 1",
-            "Decide whether the frog can cross the river using valid jump lengths"),
+            algebra: "canReach(index, step) = reachable from previous index with last jump step - 1, step, or step + 1",
+            change: "Decide whether the frog can cross the river using valid jump lengths",
+            representation: "Per-stone HashMap sets of reachable jump lengths populated in position order",
+            evaluationStrategy: "Seed stone zero with jump zero, then sweep stones forward marking each stone + jump ± 1 reachable by an existing jump",
+            eliminatedMachinery: "Recursive branching over jump choices and repeated search for the same stone-and-jump state"),
         FrontierEntry(
             typeof(RaceCarSolution),
             algebra: "BFS over (position, speed) states expanding accelerate, reverse, and brake commands",
@@ -5352,10 +5355,13 @@ internal static class ProblemSpecializations
             typeof(OddEvenJumpSolution),
             "canReach[i][parity] = reachable from any valid next index through jump parity alternation",
             "Count starting indices from which odd and even jumps can reach the last index"),
-        MemoizedEntry(
+        BottomUpDpEntry(
             typeof(ConstructStringWithMinimumCostSolution),
-            "dp(position) = min over dictionary words ending at position of cost[word] + dp(start - word length)",
-            "Minimize the total cost of appending words to construct a target string"),
+            algebra: "dp[i] = minimum cost to build the target prefix of length i, relaxed by matching dictionary words from AhoCorasick",
+            change: "Minimize the total cost of appending words to construct a target string",
+            representation: "Array dp over target prefix lengths with AhoCorasick match list",
+            evaluationStrategy: "Initialize dp[0] = 0, scan matching words by start position, and relax dp[end] = min(dp[end], dp[start] + cost)",
+            eliminatedMachinery: "Recursive suffix search over word appends; brute-force substring comparison at every position"),
         BottomUpDpEntry(
             typeof(FindTheCountOfMonotonicPairsISolution),
             "ways(value) = prefix sum of valid previous arr1 values respecting arr1 + arr2 bounds",

@@ -228,6 +228,24 @@ public sealed partial class ProblemPagesTests
     }
 
     [Fact]
+    public void Specializations_ForBottomUpMemoizedProblems_DoNotClaimTopDownMemoization()
+    {
+        var byName = ProblemSpecializations.All.ToDictionary(entry => entry.Solution.Name, StringComparer.Ordinal);
+
+        var frogJump = byName["FrogJumpSolution"];
+        Assert.Equal("Iterative table-filling dynamic programming", frogJump.InterviewImplementation);
+        Assert.Equal("Per-stone HashMap sets of reachable jump lengths populated in position order", frogJump.Representation);
+        Assert.Equal("Seed stone zero with jump zero, then sweep stones forward marking each stone + jump ± 1 reachable by an existing jump", frogJump.EvaluationStrategy);
+        Assert.Equal("Recursive branching over jump choices and repeated search for the same stone-and-jump state", frogJump.EliminatedMachinery);
+
+        var constructString = byName["ConstructStringWithMinimumCostSolution"];
+        Assert.Equal("Iterative table-filling dynamic programming", constructString.InterviewImplementation);
+        Assert.Equal("Array dp over target prefix lengths with AhoCorasick match list", constructString.Representation);
+        Assert.Equal("Initialize dp[0] = 0, scan matching words by start position, and relax dp[end] = min(dp[end], dp[start] + cost)", constructString.EvaluationStrategy);
+        Assert.Equal("Recursive suffix search over word appends; brute-force substring comparison at every position", constructString.EliminatedMachinery);
+    }
+
+    [Fact]
     public void ProblemSpecializations_ModelTheFoldMemoizedTrieAndHeapSeries()
     {
         Assert.Equal(1105, ProblemSpecializations.All.Count);
