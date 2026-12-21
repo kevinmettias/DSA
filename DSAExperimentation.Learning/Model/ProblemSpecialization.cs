@@ -1040,6 +1040,18 @@ using DSAExperimentation.LeetCode.Solutions.MinimumAreaRectangle;
 using DSAExperimentation.LeetCode.Solutions.PerfectRectangle;
 using DSAExperimentation.LeetCode.Solutions.MinimumCutsToDivideACircle;
 using DSAExperimentation.LeetCode.Solutions.TrafficSignalColor;
+using DSAExperimentation.LeetCode.Solutions.DesignCircularQueue;
+using DSAExperimentation.LeetCode.Solutions.DesignCircularDeque;
+using DSAExperimentation.LeetCode.Solutions.DesignFrontMiddleBackQueue;
+using DSAExperimentation.LeetCode.Solutions.DesignHashSet;
+using DSAExperimentation.LeetCode.Solutions.DesignHashMap;
+using DSAExperimentation.LeetCode.Solutions.DesignLinkedList;
+using DSAExperimentation.LeetCode.Solutions.DesignAStackWithIncrementOperation;
+using DSAExperimentation.LeetCode.Solutions.DesignATextEditor;
+using DSAExperimentation.LeetCode.Solutions.DesignBitset;
+using DSAExperimentation.LeetCode.Solutions.DesignBrowserHistory;
+using DSAExperimentation.LeetCode.Solutions.DesignMemoryAllocator;
+using DSAExperimentation.LeetCode.Solutions.DetectSquares;
 
 namespace DSAExperimentation.Learning.Model;
 
@@ -8155,6 +8167,90 @@ internal static class ProblemSpecializations
             "O(1) time, O(1) space",
             "Signal colors repeat with a fixed period, so modular reduction places any timer within one cycle and two range comparisons classify the color.",
             "Scanning minute by minute is O(timer); interval trees are overkill for a single periodic cycle."),
+        CandidateDominanceEntry(
+            typeof(DesignCircularQueueSolution),
+            "Maintain a fixed-capacity ring buffer with head, tail, and count for enqueue, dequeue, front, and rear operations",
+            "Implement a circular queue with fixed capacity supporting enqueue, dequeue, front, rear, and emptiness queries",
+            "O(1) time per operation, O(capacity) space",
+            "A ring buffer wraps its indices modulo capacity, so both ends are reachable in constant time and the count distinguishes full from empty.",
+            "A bounded queue delegates wrap-around to a standard collection with simpler code but identical asymptotic cost."),
+        CandidateDominanceEntry(
+            typeof(DesignCircularDequeSolution),
+            "Store values in a fixed-capacity ring buffer where head and tail move in opposite directions for insertions and removals at either end",
+            "Implement a fixed-capacity double-ended queue supporting insert and delete at both ends",
+            "O(1) time per operation, O(capacity) space",
+            "Modular index arithmetic lets both ends insert and remove in constant time while count tracks occupancy against the capacity.",
+            "A bounded deque collection handles growth and wrap-around internally; an array with shifting is O(capacity) per front operation."),
+        CandidateDominanceEntry(
+            typeof(DesignFrontMiddleBackQueueSolution),
+            "Maintain two deques split around the sequence midpoint, rebalancing sizes after each insertion or removal",
+            "Implement a queue supporting insertion and removal at the front, middle, and back",
+            "O(1) amortized time per operation, O(n) space",
+            "Keeping the left and right deques within one element of each other makes the middle reachable directly at one deque's end, so every operation touches a constant number of ends.",
+            "A single list inserting into the middle shifts O(n) elements; a linked list with a middle pointer avoids shifts but requires careful rebalancing."),
+        CandidateDominanceEntry(
+            typeof(DesignHashSetSolution),
+            "Store keys in a list scanned linearly or in a hash-set backing store, implementing add, remove, and contains over the same keyed interface",
+            "Implement a set with add, remove, and contains operations",
+            "O(n) linear scan or O(1) expected per operation, O(n) space",
+            "Both implementations expose the same membership contract; scanning a list is direct while a hash set trades simpler reasoning for constant-time probing.",
+            "A balanced tree provides O(log n) worst-case operations; a boolean array works only for bounded integer keys."),
+        CandidateDominanceEntry(
+            typeof(DesignHashMapSolution),
+            "Store key-value pairs in a linear-scan list or a hash-map backing store, implementing put, get, and remove with value replacement and default zero",
+            "Implement a map with put, get, and remove operations",
+            "O(n) linear scan or O(1) expected per operation, O(n) space",
+            "Key lookup either walks the stored pairs or hashes directly to a bucket, and both preserve the same map contract including replacement.",
+            "A balanced search tree gives O(log n) worst case; open addressing implements the map without a library hash container."),
+        CandidateDominanceEntry(
+            typeof(DesignLinkedListSolution),
+            "Store elements in a singly linked chain or an array list, implementing indexed get, insertion, deletion, and append",
+            "Implement a linked list supporting get, add at head, add at tail, add at index, and delete at index",
+            "O(n) indexed operations and O(1) end operations for linked nodes; O(n) shifts for the array list, O(n) space",
+            "A linked chain reaches ends in constant time and walks nodes for indices, while an array list gives direct indexing but shifts on insertion.",
+            "A doubly linked list with a tail pointer makes tail operations O(1) without traversal; a balanced sequence tree supports O(log n) indexing."),
+        CandidateDominanceEntry(
+            typeof(DesignAStackWithIncrementOperationSolution),
+            "Keep a bounded stack in an array; push appends, pop removes the top, and increment adds to the bottom k entries via an indexed or drained pass",
+            "Implement a bounded stack supporting push, pop, and incrementing the bottom k elements",
+            "O(1) push and pop, O(k) or O(1) lazy increment, O(maxSize) space",
+            "A stack's bottom k elements are a prefix of its backing array, so incrementing them is a range addition over that prefix and lazy difference tracking can defer it to pops.",
+            "Propagating increments on every pop with a lazy array is O(1) amortized; directly looping over k is simpler for small stacks."),
+        CandidateDominanceEntry(
+            typeof(DesignATextEditorSolution),
+            "Represent the text in a list or sequence with a cursor position, implementing insertion and deletion relative to the cursor and cursor movement",
+            "Implement a text editor supporting character insertion, deletion, cursor left and right, and deleting the last characters before the cursor",
+            "O(1) to O(length) per operation depending on backing structure, O(length) space",
+            "All operations are defined relative to a cursor index, so maintaining the cursor alongside the text buffer lets each command act locally or by list operations.",
+            "A rope or balanced sequence tree supports all operations in O(log n); a simple list is adequate for small edit scripts."),
+        CandidateDominanceEntry(
+            typeof(DesignBitsetSolution),
+            "Store bits in an array and either update all bits eagerly on flip or track a lazy flipped flag interpreted by every query",
+            "Implement a fixed-size bitset supporting set, clear, flip, flip at index, bit at index, and count of set bits",
+            "O(1) per index operation, O(size) for eager flip or O(1) lazy flip, O(size) space",
+            "A lazy flip flag makes global flip constant time by toggling interpretation, while eager flipping touches every element once per flip.",
+            "A packed bit word array reduces memory and lets flip-all use bitwise complement; a sorted set of set bits is slower per operation."),
+        CandidateDominanceEntry(
+            typeof(DesignBrowserHistorySolution),
+            "Keep a back stack of visited pages and a forward stack of closed pages so visit clears forward history, back pops to forward, and forward pops to back",
+            "Implement browser history navigation with visit, back, and forward operations",
+            "O(1) amortized time per operation, O(total visits) space",
+            "Navigation moves pages between the back and forward stacks, so each operation touches stack tops while visit truncates the forward stack.",
+            "A single list with an index pointer supports the same operations and handles truncation by dropping trailing entries."),
+        CandidateDominanceEntry(
+            typeof(DesignMemoryAllocatorSolution),
+            "Maintain a memory array tracking occupied blocks by id and allocate the leftmost contiguous free segment of the requested size, freeing by id scan",
+            "Implement a memory allocator supporting allocate of contiguous blocks by size and freeing by block id",
+            "O(n) per allocation or free scan, O(n) space for memory units",
+            "A linear array directly models contiguous memory, so scanning for a run of free units finds the leftmost fitting block and stored start positions support freeing.",
+            "A segment tree or interval map finds free runs in O(log n) but adds significant structural complexity."),
+        CandidateDominanceEntry(
+            typeof(DetectSquaresSolution),
+            "Count points in a coordinate frequency map, and on count queries enumerate each stored point as a diagonal corner to count matching squares with set lookups",
+            "Count how many axis-aligned squares can be formed from a dynamic multiset of points",
+            "O(n) expected time per count query, O(n) space",
+            "Every square through a stored point has that point as one corner, and fixing the opposite corner determines the other two coordinates, which a frequency map checks in constant expected time.",
+            "Scanning all pairs of points per query is O(n^2); grouping points by x reduces the diagonal candidates but needs additional indexing."),
         BoundaryEntry(
             typeof(HouseRobberIVSolution),
             "Binary search the smallest capability cap for which a greedy left-to-right scan can choose at least requiredHouseCount non-adjacent affordable houses",

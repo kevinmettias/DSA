@@ -149,6 +149,18 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Delete Nodes From Linked List Present in Array](delete-nodes-from-linked-list-present-in-array.md) — Remove every node whose value appears in a given array
 - [Delete the Middle Node of a Linked List](delete-the-middle-node-of-a-linked-list.md) — Delete the middle node of a linked list in one pass
 - [Delivering Boxes from Storage to Ports](delivering-boxes-from-storage-to-ports.md) — Minimize trips delivering boxes in order with capacity limits
+- [Design Bitset](design-bitset.md) — Implement a fixed-size bitset supporting set, clear, flip, flip at index, bit at index, and count of set bits
+- [Design Browser History](design-browser-history.md) — Implement browser history navigation with visit, back, and forward operations
+- [Design Circular Deque](design-circular-deque.md) — Implement a fixed-capacity double-ended queue supporting insert and delete at both ends
+- [Design Circular Queue](design-circular-queue.md) — Implement a circular queue with fixed capacity supporting enqueue, dequeue, front, rear, and emptiness queries
+- [Design Front Middle Back Queue](design-front-middle-back-queue.md) — Implement a queue supporting insertion and removal at the front, middle, and back
+- [Design HashMap](design-hashmap.md) — Implement a map with put, get, and remove operations
+- [Design HashSet](design-hashset.md) — Implement a set with add, remove, and contains operations
+- [Design Linked List](design-linked-list.md) — Implement a linked list supporting get, add at head, add at tail, add at index, and delete at index
+- [Design Memory Allocator](design-memory-allocator.md) — Implement a memory allocator supporting allocate of contiguous blocks by size and freeing by block id
+- [Design a Stack With Increment Operation](design-a-stack-with-increment-operation.md) — Implement a bounded stack supporting push, pop, and incrementing the bottom k elements
+- [Design a Text Editor](design-a-text-editor.md) — Implement a text editor supporting character insertion, deletion, cursor left and right, and deleting the last characters before the cursor
+- [Detect Squares](detect-squares.md) — Count how many axis-aligned squares can be formed from a dynamic multiset of points
 - [Diagonal Traverse](diagonal-traverse.md) — Return matrix elements in diagonal zigzag order
 - [Display Table of Food Orders in a Restaurant](display-table-of-food-orders-in-a-restaurant.md) — Format restaurant orders as a table with food items as columns and tables as rows
 - [Distinct Prime Factors of Product of Array](distinct-prime-factors-of-product-of-array.md) — Count the distinct prime factors of the product of all array elements
@@ -1309,18 +1321,30 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Delivering Boxes from Storage to Ports](delivering-boxes-from-storage-to-ports.md) (`delivering-boxes-from-storage-to-ports`) · takes [Candidate dominance](../Concepts/CandidateDominance.md) / Window minimum
 - [Design a Food Rating System](design-a-food-rating-system.md) (`design-a-food-rating-system`) · takes [Priority queue](../Concepts/PriorityQueue.md) / Lazy removal
 - [Design a Number Container System](design-a-number-container-system.md) (`design-a-number-container-system`) · takes [Priority queue](../Concepts/PriorityQueue.md) / Lazy removal
+- [Design a Stack With Increment Operation](design-a-stack-with-increment-operation.md) (`design-a-stack-with-increment-operation`) · takes [Candidate dominance](../Concepts/CandidateDominance.md) / Stack prefix-increment operations
+- [Design a Text Editor](design-a-text-editor.md) (`design-a-text-editor`) · takes [Candidate dominance](../Concepts/CandidateDominance.md) / Text-cursor edit operations
 - [Design Add and Search Words Data Structure](design-add-and-search-words-data-structure.md) (`design-add-and-search-words-data-structure`) · takes [Prefix key index](../Concepts/PrefixKeyIndex.md) / Packed slots
 - [Design an Ordered Stream](design-an-ordered-stream.md) (`design-an-ordered-stream`) · takes [Ordered set](../Concepts/OrderedSet.md) / Consecutive prefix frontier
 - [Design Auction System](design-auction-system.md) (`design-auction-system`) · takes [Priority queue](../Concepts/PriorityQueue.md) / Lazy removal
 - [Design Authentication Manager](design-authentication-manager.md) (`design-authentication-manager`) · takes [Priority queue](../Concepts/PriorityQueue.md) / Lazy removal
+- [Design Bitset](design-bitset.md) (`design-bitset`) · takes [Candidate dominance](../Concepts/CandidateDominance.md) / Lazy-flip bitset operations
+- [Design Browser History](design-browser-history.md) (`design-browser-history`) · takes [Candidate dominance](../Concepts/CandidateDominance.md) / History stack navigation
+- [Design Circular Deque](design-circular-deque.md) (`design-circular-deque`) · takes [Candidate dominance](../Concepts/CandidateDominance.md) / Ring-buffer deque operations
+- [Design Circular Queue](design-circular-queue.md) (`design-circular-queue`) · takes [Candidate dominance](../Concepts/CandidateDominance.md) / Ring-buffer queue operations
 - [Design Event Manager](design-event-manager.md) (`design-event-manager`) · takes [Priority queue](../Concepts/PriorityQueue.md) / Lazy removal
+- [Design Front Middle Back Queue](design-front-middle-back-queue.md) (`design-front-middle-back-queue`) · takes [Candidate dominance](../Concepts/CandidateDominance.md) / Two-deque middle operations
 - [Design Graph With Shortest Path Calculator](design-graph-with-shortest-path-calculator.md) (`design-graph-with-shortest-path-calculator`) · takes [Shortest-path relaxation](../Concepts/ShortestPathRelaxation.md) / Priority relaxation
+- [Design HashMap](design-hashmap.md) (`design-hashmap`) · takes [Candidate dominance](../Concepts/CandidateDominance.md) / Key-value backing store
+- [Design HashSet](design-hashset.md) (`design-hashset`) · takes [Candidate dominance](../Concepts/CandidateDominance.md) / Key-set backing store
+- [Design Linked List](design-linked-list.md) (`design-linked-list`) · takes [Candidate dominance](../Concepts/CandidateDominance.md) / Dynamic sequence backing store
+- [Design Memory Allocator](design-memory-allocator.md) (`design-memory-allocator`) · takes [Candidate dominance](../Concepts/CandidateDominance.md) / Contiguous-block allocation
 - [Design Movie Rental System](design-movie-rental-system.md) (`design-movie-rental-system`) · takes [Ordered set](../Concepts/OrderedSet.md) / Rolling extremes
 - [Design Ride Sharing System](design-ride-sharing-system.md) (`design-ride-sharing-system`) · takes [Priority queue](../Concepts/PriorityQueue.md) / Lazy removal
 - [Design Skiplist](design-skiplist.md) (`design-skiplist`) · takes [Ordered set](../Concepts/OrderedSet.md) / Order statistics
 - [Design Task Manager](design-task-manager.md) (`design-task-manager`) · takes [Priority queue](../Concepts/PriorityQueue.md) / Lazy removal
 - [Design Twitter](design-twitter.md) (`design-twitter`) · takes [Priority queue](../Concepts/PriorityQueue.md) / Merged streams
 - [Detect Cycles in 2D Grid](detect-cycles-in-2d-grid.md) (`detect-cycles-in-2d-grid`) · takes [Frontier exploration](../Concepts/FrontierExploration.md) / Depth order
+- [Detect Squares](detect-squares.md) (`detect-squares`) · takes [Candidate dominance](../Concepts/CandidateDominance.md) / Point-frequency lookup
 - [Detonate the Maximum Bombs](detonate-the-maximum-bombs.md) (`detonate-the-maximum-bombs`) · takes [Frontier exploration](../Concepts/FrontierExploration.md) / Depth order
 - [Diagonal Traverse](diagonal-traverse.md) (`diagonal-traverse`) · takes [Candidate dominance](../Concepts/CandidateDominance.md) / Diagonal zigzag traversal
 - [Diameter of Binary Tree](diameter-of-binary-tree.md) (`diameter-of-binary-tree`) · takes [Binary-tree fold](../Concepts/BinaryTreeFold.md) / Diameter measure; [Tree fold](../Concepts/TreeFold.md) / Diameter measure

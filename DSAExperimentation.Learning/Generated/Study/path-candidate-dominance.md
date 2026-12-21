@@ -67,6 +67,10 @@ group under the concept's variations, each named for the order it keeps.
 
 - [Cyclically Rotating a Grid](https://leetcode.com/problems/cyclically-rotating-a-grid/) · [study page](../Problems/cyclically-rotating-a-grid.md)
 
+### Contiguous-block allocation
+
+- [Design Memory Allocator](https://leetcode.com/problems/design-memory-allocator/) · [study page](../Problems/design-memory-allocator.md)
+
 ### Cooldown map scan
 
 - [Task Scheduler II](https://leetcode.com/problems/task-scheduler-ii/) · [study page](../Problems/task-scheduler-ii.md)
@@ -135,6 +139,10 @@ group under the concept's variations, each named for the order it keeps.
 
 - [Four Divisors](https://leetcode.com/problems/four-divisors/) · [study page](../Problems/four-divisors.md)
 - [Three Divisors](https://leetcode.com/problems/three-divisors/) · [study page](../Problems/three-divisors.md)
+
+### Dynamic sequence backing store
+
+- [Design Linked List](https://leetcode.com/problems/design-linked-list/) · [study page](../Problems/design-linked-list.md)
 
 ### Exponential coverage check
 
@@ -211,6 +219,10 @@ group under the concept's variations, each named for the order it keeps.
 - [Sum of Total Strength of Wizards](https://leetcode.com/problems/sum-of-total-strength-of-wizards/) · [study page](../Problems/sum-of-total-strength-of-wizards.md)
 - [Trapping Rain Water](https://leetcode.com/problems/trapping-rain-water/) · [study page](../Problems/trapping-rain-water.md)
 
+### History stack navigation
+
+- [Design Browser History](https://leetcode.com/problems/design-browser-history/) · [study page](../Problems/design-browser-history.md)
+
 ### Inclusion-exclusion area
 
 - [Rectangle Area](https://leetcode.com/problems/rectangle-area/) · [study page](../Problems/rectangle-area.md)
@@ -228,6 +240,14 @@ group under the concept's variations, each named for the order it keeps.
 - [Minimum Number of Arrows to Burst Balloons](https://leetcode.com/problems/minimum-number-of-arrows-to-burst-balloons/) · [study page](../Problems/minimum-number-of-arrows-to-burst-balloons.md)
 - [Non-overlapping Intervals](https://leetcode.com/problems/non-overlapping-intervals/) · [study page](../Problems/non-overlapping-intervals.md)
 
+### Key-set backing store
+
+- [Design HashSet](https://leetcode.com/problems/design-hashset/) · [study page](../Problems/design-hashset.md)
+
+### Key-value backing store
+
+- [Design HashMap](https://leetcode.com/problems/design-hashmap/) · [study page](../Problems/design-hashmap.md)
+
 ### Keyed sum merge
 
 - [Merge Similar Items](https://leetcode.com/problems/merge-similar-items/) · [study page](../Problems/merge-similar-items.md)
@@ -235,6 +255,10 @@ group under the concept's variations, each named for the order it keeps.
 ### Keyed table aggregation
 
 - [Display Table of Food Orders in a Restaurant](https://leetcode.com/problems/display-table-of-food-orders-in-a-restaurant/) · [study page](../Problems/display-table-of-food-orders-in-a-restaurant.md)
+
+### Lazy-flip bitset operations
+
+- [Design Bitset](https://leetcode.com/problems/design-bitset/) · [study page](../Problems/design-bitset.md)
 
 ### Length-aligned walk
 
@@ -313,6 +337,10 @@ group under the concept's variations, each named for the order it keeps.
 - [Count Prime-Gap Balanced Subarrays](https://leetcode.com/problems/count-prime-gap-balanced-subarrays/) · [study page](../Problems/count-prime-gap-balanced-subarrays.md)
 - [Longest Continuous Subarray With Absolute Diff Less Than or Equal to Limit](https://leetcode.com/problems/longest-continuous-subarray-with-absolute-diff-less-than-or-equal-to-limit/) · [study page](../Problems/longest-continuous-subarray-with-absolute-diff-less-than-or-equal-to-limit.md)
 
+### Point-frequency lookup
+
+- [Detect Squares](https://leetcode.com/problems/detect-squares/) · [study page](../Problems/detect-squares.md)
+
 ### Pointer chunk split
 
 - [Split Linked List in Parts](https://leetcode.com/problems/split-linked-list-in-parts/) · [study page](../Problems/split-linked-list-in-parts.md)
@@ -367,6 +395,14 @@ group under the concept's variations, each named for the order it keeps.
 ### Reverse stamp elimination
 
 - [Stamping The Sequence](https://leetcode.com/problems/stamping-the-sequence/) · [study page](../Problems/stamping-the-sequence.md)
+
+### Ring-buffer deque operations
+
+- [Design Circular Deque](https://leetcode.com/problems/design-circular-deque/) · [study page](../Problems/design-circular-deque.md)
+
+### Ring-buffer queue operations
+
+- [Design Circular Queue](https://leetcode.com/problems/design-circular-queue/) · [study page](../Problems/design-circular-queue.md)
 
 ### Row-column count scan
 
@@ -497,6 +533,10 @@ group under the concept's variations, each named for the order it keeps.
 - [Asteroid Collision](https://leetcode.com/problems/asteroid-collision/) · [study page](../Problems/asteroid-collision.md)
 - [Robot Collisions](https://leetcode.com/problems/robot-collisions/) · [study page](../Problems/robot-collisions.md)
 
+### Stack prefix-increment operations
+
+- [Design a Stack With Increment Operation](https://leetcode.com/problems/design-a-stack-with-increment-operation/) · [study page](../Problems/design-a-stack-with-increment-operation.md)
+
 ### Stack score replay
 
 - [Baseball Game](https://leetcode.com/problems/baseball-game/) · [study page](../Problems/baseball-game.md)
@@ -517,6 +557,10 @@ group under the concept's variations, each named for the order it keeps.
 ### Symmetric boundary spans
 
 - [Apply Operations to Maximize Score](https://leetcode.com/problems/apply-operations-to-maximize-score/) · [study page](../Problems/apply-operations-to-maximize-score.md)
+
+### Text-cursor edit operations
+
+- [Design a Text Editor](https://leetcode.com/problems/design-a-text-editor/) · [study page](../Problems/design-a-text-editor.md)
 
 ### Three-way partition
 
@@ -541,6 +585,10 @@ group under the concept's variations, each named for the order it keeps.
 ### Triplet coordinate cap
 
 - [Merge Triplets to Form Target Triplet](https://leetcode.com/problems/merge-triplets-to-form-target-triplet/) · [study page](../Problems/merge-triplets-to-form-target-triplet.md)
+
+### Two-deque middle operations
+
+- [Design Front Middle Back Queue](https://leetcode.com/problems/design-front-middle-back-queue/) · [study page](../Problems/design-front-middle-back-queue.md)
 
 ### Two-largest bound gain
 

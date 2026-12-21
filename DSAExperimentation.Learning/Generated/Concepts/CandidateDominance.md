@@ -249,6 +249,12 @@ strategies whose code reaches it, or both.
   - constraints: m == grid.length; n == grid[i].length; 2 <= m, n <= 50; Both m and n are even integers.; 1 <= grid[i][j] <=^ 5000; 1 <= k <= 10^9
   - `RotateGridByDequeRings` [no role] — judged 51, differential 0, execution only 0, not applicable 0, skipped 4, failed 0
 
+### Contiguous-block allocation
+
+- **[Design Memory Allocator](../Problems/design-memory-allocator.md)** (`design-memory-allocator`)
+  - constraints: 1 <= n, size, mID <= 1000; At most 1000 calls will be made to allocate and freeMemory.
+  - `CreateByArrayScan` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 ### Cooldown map scan
 
 - **[Task Scheduler II](../Problems/task-scheduler-ii.md)** (`task-scheduler-ii`)
@@ -364,6 +370,12 @@ strategies whose code reaches it, or both.
 - **[Three Divisors](../Problems/three-divisors.md)** (`three-divisors`)
   - constraints: 1 <= n <= 10^4
   - `IsThreeByFullRangeScan` [no role] — judged 78, differential 0, execution only 0, not applicable 0, skipped 66, failed 0
+
+### Dynamic sequence backing store
+
+- **[Design Linked List](../Problems/design-linked-list.md)** (`design-linked-list`)
+  - constraints: 0 <= index, val <= 1000; Please do not use the built-in LinkedList library.; At most 2000 calls will be made to get, addAtHead, addAtTail, addAtIndex and deleteAtIndex.
+  - `CreateBySinglyLinkedListChain` [no role] — judged 0, differential 1, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Exponential coverage check
 
@@ -535,6 +547,12 @@ strategies whose code reaches it, or both.
   - constraints: n == height.length; 1 <= n <= 2 * 10^4; 0 <= height[i] <= 10^5
   - `TrapByMonotonicStack` [no role] — judged 128, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+### History stack navigation
+
+- **[Design Browser History](../Problems/design-browser-history.md)** (`design-browser-history`)
+  - constraints: 1 <= homepage.length <= 20; 1 <= url.length <= 20; 1 <= steps <= 100; homepage and url consist of '.' or lower case English letters.; At most 5000 calls will be made to visit, back, and forward.
+  - `CreateByDynamicArrayBacked` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 ### Inclusion-exclusion area
 
 - **[Rectangle Area](../Problems/rectangle-area.md)** (`rectangle-area`)
@@ -563,6 +581,18 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= intervals.length <= 10^5; intervals[i].length == 2; -5 * 10^4 <= starti < endi <= 5 * 10^4
   - `EraseOverlapIntervalsBySortThenGreedy` [no role] — judged 104, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+### Key-set backing store
+
+- **[Design HashSet](../Problems/design-hashset.md)** (`design-hashset`)
+  - constraints: 0 <= key <= 10^6; At most 10^4 calls will be made to add, remove, and contains.
+  - `CreateBySetBacked` [no role] — judged 0, differential 1, execution only 0, not applicable 0, skipped 0, failed 0
+
+### Key-value backing store
+
+- **[Design HashMap](../Problems/design-hashmap.md)** (`design-hashmap`)
+  - constraints: 0 <= key, value <= 10^6; At most 10^4 calls will be made to put, get, and remove.
+  - `CreateByHashMapBacked` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 ### Keyed sum merge
 
 - **[Merge Similar Items](../Problems/merge-similar-items.md)** (`merge-similar-items`)
@@ -574,6 +604,12 @@ strategies whose code reaches it, or both.
 - **[Display Table of Food Orders in a Restaurant](../Problems/display-table-of-food-orders-in-a-restaurant.md)** (`display-table-of-food-orders-in-a-restaurant`)
   - constraints: 1 <= orders.length <= 5 * 10^4; orders[i].length == 3; 1 <= customerNamei.length, foodItemi.length <= 20; customerNamei and foodItemi consist of lowercase and uppercase English letters and the space character.; tableNumberi is a valid integer between 1 and 500.
   - `DisplayTableByGroupedHashMap` [no role] — judged 53, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+### Lazy-flip bitset operations
+
+- **[Design Bitset](../Problems/design-bitset.md)** (`design-bitset`)
+  - constraints: 1 <= size <= 10^5; 0 <= idx <= size - 1; At most 10^5 calls will be made in total to fix, unfix, flip, all, one, count, and toString.; At least one call will be made to all, one, count, or toString.; At most 5 calls will be made to toString.
+  - `CreateByLazyFlag` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Length-aligned walk
 
@@ -763,6 +799,12 @@ strategies whose code reaches it, or both.
   - constraints: The number of nodes in the list is an even integer in the range [2, 10^5].; 1 <= Node.val <= 10^5
   - `PairSumByArrayIndexTwoPointer` [no role] — judged 80, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+### Point-frequency lookup
+
+- **[Detect Squares](../Problems/detect-squares.md)** (`detect-squares`)
+  - constraints: point.length == 2; 0 <= x, y <= 1000; At most 3000 calls in total will be made to add and count.
+  - `CreateByHashMapGroupedByX` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 ### Pointer chunk split
 
 - **[Split Linked List in Parts](../Problems/split-linked-list-in-parts.md)** (`split-linked-list-in-parts`)
@@ -872,6 +914,18 @@ strategies whose code reaches it, or both.
 - **[Stamping The Sequence](../Problems/stamping-the-sequence.md)** (`stamping-the-sequence`)
   - constraints: 1 <= stamp.length <= target.length <= 1000; stamp and target consist of lowercase English letters.
   - `MovesToStampByStackReverse` [no role] — judged 88, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+### Ring-buffer deque operations
+
+- **[Design Circular Deque](../Problems/design-circular-deque.md)** (`design-circular-deque`)
+  - constraints: 1 <= k <= 1000; 0 <= value <= 1000; At most 2000 calls will be made to insertFront, insertLast, deleteFront, deleteLast, getFront, getRear, isEmpty, isFull.
+  - `CreateByArrayBacked` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+### Ring-buffer queue operations
+
+- **[Design Circular Queue](../Problems/design-circular-queue.md)** (`design-circular-queue`)
+  - constraints: 1 <= k <= 1000; 0 <= value <= 1000; At most 3000 calls will be made to enQueue, deQueue, Front, Rear, isEmpty, and isFull.
+  - `CreateByArrayBacked` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Row extremum sum
 
@@ -1089,6 +1143,12 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= positions.length == healths.length == directions.length == n <= 10^5; 1 <= positions[i], healths[i] <= 10^9; directions[i] == 'L' or directions[i] == 'R'; All values in positions are distinct
   - `SurvivorHealthsByStackSimulation` [no role] — judged 132, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+### Stack prefix-increment operations
+
+- **[Design a Stack With Increment Operation](../Problems/design-a-stack-with-increment-operation.md)** (`design-a-stack-with-increment-operation`)
+  - constraints: 1 <= maxSize, x, k <= 1000; 0 <= val <= 100; At most 1000 calls will be made to each method of increment, push and pop each separately.
+  - `CreateByIndexedList` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 ### Stack score replay
 
 - **[Baseball Game](../Problems/baseball-game.md)** (`baseball-game`)
@@ -1133,6 +1193,12 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= nums.length == n <= 10^5; 1 <= nums[i] <= 10^5; 1 <= k <= min(n * (n + 1) / 2, 10^9)
   - `MaximumScoreByStackBoundaryScan` [no role] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+### Text-cursor edit operations
+
+- **[Design a Text Editor](../Problems/design-a-text-editor.md)** (`design-a-text-editor`)
+  - constraints: 1 <= text.length, k <= 40; text consists of lowercase English letters.; At most 2 * 10^4 calls in total will be made to addText, deleteText, cursorLeft and cursorRight.
+  - `CreateByListBacked` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 ### Three-way partition
 
 - **[Sort Colors](../Problems/sort-colors.md)** (`sort-colors`)
@@ -1168,6 +1234,12 @@ strategies whose code reaches it, or both.
 - **[Merge Triplets to Form Target Triplet](../Problems/merge-triplets-to-form-target-triplet.md)** (`merge-triplets-to-form-target-triplet`)
   - constraints: 1 <= triplets.length <= 10^5; triplets[i].length == target.length == 3; 1 <= ai, bi, ci, x, y, z <= 1000
   - `CanFormTargetBySetTrackedLinearScan` [no role] — judged 119, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+### Two-deque middle operations
+
+- **[Design Front Middle Back Queue](../Problems/design-front-middle-back-queue.md)** (`design-front-middle-back-queue`)
+  - constraints: 1 <= val <= 10^9; At most 1000 calls will be made to pushFront, pushMiddle, pushBack, popFront, popMiddle, and popBack.
+  - `CreateByTwoDeques` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Two-largest bound gain
 

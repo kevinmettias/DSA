@@ -891,4 +891,88 @@ internal sealed record CandidateDominance : Concept
         Title = "Timed-cycle lookup",
         Change = "a periodic timer maps to a signal color by reducing within the repeating cycle and testing range boundaries",
     };
+
+    public static Variation RingBufferQueueOperations { get; } = new()
+    {
+        Concept = typeof(CandidateDominance),
+        Title = "Ring-buffer queue operations",
+        Change = "a fixed-capacity ring buffer tracks head, tail, and count so enqueue, dequeue, front, and rear operate in constant time",
+    };
+
+    public static Variation RingBufferDequeOperations { get; } = new()
+    {
+        Concept = typeof(CandidateDominance),
+        Title = "Ring-buffer deque operations",
+        Change = "a fixed-capacity ring buffer supports insertion and removal at both ends by advancing head and tail in opposite directions",
+    };
+
+    public static Variation TwoDequeMiddleOperations { get; } = new()
+    {
+        Concept = typeof(CandidateDominance),
+        Title = "Two-deque middle operations",
+        Change = "two deques split the sequence around its midpoint so front, middle, and back insertions and removals stay near constant time",
+    };
+
+    public static Variation KeySetBackingStore { get; } = new()
+    {
+        Concept = typeof(CandidateDominance),
+        Title = "Key-set backing store",
+        Change = "presence is tracked in a compact keyed backing store with add, remove, and contains probing the stored keys",
+    };
+
+    public static Variation KeyValueMapBackingStore { get; } = new()
+    {
+        Concept = typeof(CandidateDominance),
+        Title = "Key-value backing store",
+        Change = "keys map to values in a backing store with put, get, and remove operations replacing or erasing entries",
+    };
+
+    public static Variation DynamicSequenceBackingStore { get; } = new()
+    {
+        Concept = typeof(CandidateDominance),
+        Title = "Dynamic sequence backing store",
+        Change = "a growable sequence supports indexed get, add, and insert and remove operations while maintaining element order",
+    };
+
+    public static Variation StackPrefixIncrementOperations { get; } = new()
+    {
+        Concept = typeof(CandidateDominance),
+        Title = "Stack prefix-increment operations",
+        Change = "a bounded stack supports push, pop, and incrementing the bottom k elements, draining or indexing a backing array to apply increments",
+    };
+
+    public static Variation TextCursorEditOperations { get; } = new()
+    {
+        Concept = typeof(CandidateDominance),
+        Title = "Text-cursor edit operations",
+        Change = "a text buffer with a cursor supports insert, delete, and cursor movement by list or sequence operations around the cursor position",
+    };
+
+    public static Variation LazyFlipBitsetOperations { get; } = new()
+    {
+        Concept = typeof(CandidateDominance),
+        Title = "Lazy-flip bitset operations",
+        Change = "a fixed bitset supports set, clear, flip, and count operations, tracking an eager or lazy flip flag over stored bits",
+    };
+
+    public static Variation HistoryStackNavigation { get; } = new()
+    {
+        Concept = typeof(CandidateDominance),
+        Title = "History stack navigation",
+        Change = "browser history maintains a back stack and forward stack so visit, back, and forward move between visited pages",
+    };
+
+    public static Variation ContiguousBlockAllocation { get; } = new()
+    {
+        Concept = typeof(CandidateDominance),
+        Title = "Contiguous-block allocation",
+        Change = "a linear memory array allocates the leftmost contiguous block of a requested size and frees blocks by id",
+    };
+
+    public static Variation PointFrequencyLookup { get; } = new()
+    {
+        Concept = typeof(CandidateDominance),
+        Title = "Point-frequency lookup",
+        Change = "points are counted by coordinates and queries enumerate square side lengths to count matching point quadruples",
+    };
 }

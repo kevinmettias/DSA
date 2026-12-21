@@ -1028,6 +1028,18 @@ using DSAExperimentation.LeetCode.Solutions.MinimumAreaRectangle;
 using DSAExperimentation.LeetCode.Solutions.PerfectRectangle;
 using DSAExperimentation.LeetCode.Solutions.MinimumCutsToDivideACircle;
 using DSAExperimentation.LeetCode.Solutions.TrafficSignalColor;
+using DSAExperimentation.LeetCode.Solutions.DesignCircularQueue;
+using DSAExperimentation.LeetCode.Solutions.DesignCircularDeque;
+using DSAExperimentation.LeetCode.Solutions.DesignFrontMiddleBackQueue;
+using DSAExperimentation.LeetCode.Solutions.DesignHashSet;
+using DSAExperimentation.LeetCode.Solutions.DesignHashMap;
+using DSAExperimentation.LeetCode.Solutions.DesignLinkedList;
+using DSAExperimentation.LeetCode.Solutions.DesignAStackWithIncrementOperation;
+using DSAExperimentation.LeetCode.Solutions.DesignATextEditor;
+using DSAExperimentation.LeetCode.Solutions.DesignBitset;
+using DSAExperimentation.LeetCode.Solutions.DesignBrowserHistory;
+using DSAExperimentation.LeetCode.Solutions.DesignMemoryAllocator;
+using DSAExperimentation.LeetCode.Solutions.DetectSquares;
 
 namespace DSAExperimentation.Learning.Model;
 
@@ -2071,5 +2083,17 @@ internal static class CuratedProblems
         typeof(PerfectRectangleSolution),
         typeof(MinimumCutsToDivideACircleSolution),
         typeof(TrafficSignalColorSolution),
+        typeof(DesignCircularQueueSolution),
+        typeof(DesignCircularDequeSolution),
+        typeof(DesignFrontMiddleBackQueueSolution),
+        typeof(DesignHashSetSolution),
+        typeof(DesignHashMapSolution),
+        typeof(DesignLinkedListSolution),
+        typeof(DesignAStackWithIncrementOperationSolution),
+        typeof(DesignATextEditorSolution),
+        typeof(DesignBitsetSolution),
+        typeof(DesignBrowserHistorySolution),
+        typeof(DesignMemoryAllocatorSolution),
+        typeof(DetectSquaresSolution),
     ];
 }

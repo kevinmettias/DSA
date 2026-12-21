@@ -1028,6 +1028,18 @@ using DSAExperimentation.LeetCode.Solutions.MinimumAreaRectangle;
 using DSAExperimentation.LeetCode.Solutions.PerfectRectangle;
 using DSAExperimentation.LeetCode.Solutions.MinimumCutsToDivideACircle;
 using DSAExperimentation.LeetCode.Solutions.TrafficSignalColor;
+using DSAExperimentation.LeetCode.Solutions.DesignCircularQueue;
+using DSAExperimentation.LeetCode.Solutions.DesignCircularDeque;
+using DSAExperimentation.LeetCode.Solutions.DesignFrontMiddleBackQueue;
+using DSAExperimentation.LeetCode.Solutions.DesignHashSet;
+using DSAExperimentation.LeetCode.Solutions.DesignHashMap;
+using DSAExperimentation.LeetCode.Solutions.DesignLinkedList;
+using DSAExperimentation.LeetCode.Solutions.DesignAStackWithIncrementOperation;
+using DSAExperimentation.LeetCode.Solutions.DesignATextEditor;
+using DSAExperimentation.LeetCode.Solutions.DesignBitset;
+using DSAExperimentation.LeetCode.Solutions.DesignBrowserHistory;
+using DSAExperimentation.LeetCode.Solutions.DesignMemoryAllocator;
+using DSAExperimentation.LeetCode.Solutions.DetectSquares;
 using DSAExperimentation.Learning.Concepts;
 using DSAExperimentation.Learning.Model;
 
@@ -3446,6 +3458,30 @@ internal static class CuratedProblemApplications
         "DSAExperimentation.LeetCode.Solutions/MinimumCutsToDivideACircle/MinimumCutsToDivideACircleSolution.cs";
     private const string TrafficSignalSource =
         "DSAExperimentation.LeetCode.Solutions/TrafficSignalColor/TrafficSignalColorSolution.cs";
+    private const string CircularQueueSource =
+        "DSAExperimentation.LeetCode.Solutions/DesignCircularQueue/DesignCircularQueueSolution.cs";
+    private const string CircularDequeSource =
+        "DSAExperimentation.LeetCode.Solutions/DesignCircularDeque/DesignCircularDequeSolution.cs";
+    private const string FrontMiddleBackSource =
+        "DSAExperimentation.LeetCode.Solutions/DesignFrontMiddleBackQueue/DesignFrontMiddleBackQueueSolution.cs";
+    private const string HashDesignSetSource =
+        "DSAExperimentation.LeetCode.Solutions/DesignHashSet/DesignHashSetSolution.cs";
+    private const string HashDesignMapSource =
+        "DSAExperimentation.LeetCode.Solutions/DesignHashMap/DesignHashMapSolution.cs";
+    private const string LinkedListDesignSource =
+        "DSAExperimentation.LeetCode.Solutions/DesignLinkedList/DesignLinkedListSolution.cs";
+    private const string StackIncrementSource =
+        "DSAExperimentation.LeetCode.Solutions/DesignAStackWithIncrementOperation/DesignAStackWithIncrementOperationSolution.cs";
+    private const string TextEditorSource =
+        "DSAExperimentation.LeetCode.Solutions/DesignATextEditor/DesignATextEditorSolution.cs";
+    private const string BitsetDesignSource =
+        "DSAExperimentation.LeetCode.Solutions/DesignBitset/DesignBitsetSolution.cs";
+    private const string BrowserHistorySource =
+        "DSAExperimentation.LeetCode.Solutions/DesignBrowserHistory/DesignBrowserHistorySolution.cs";
+    private const string MemoryAllocatorSource =
+        "DSAExperimentation.LeetCode.Solutions/DesignMemoryAllocator/DesignMemoryAllocatorSolution.cs";
+    private const string DetectSquaresSource =
+        "DSAExperimentation.LeetCode.Solutions/DetectSquares/DetectSquaresSolution.cs";
 
     internal static IReadOnlyList<Relationship> All { get; } =
     [
@@ -9077,6 +9113,70 @@ internal static class CuratedProblemApplications
             typeof(CandidateDominance),
             CandidateDominance.TimedCycleLookup,
             TrafficSignalSource),
+        Relationship.ReducesTo(
+            (typeof(DesignCircularQueueSolution), nameof(DesignCircularQueueSolution.CreateByArrayBacked)),
+            typeof(CandidateDominance),
+            CandidateDominance.RingBufferQueueOperations,
+            CircularQueueSource),
+        Relationship.ReducesTo(
+            (typeof(DesignCircularDequeSolution), nameof(DesignCircularDequeSolution.CreateByArrayBacked)),
+            typeof(CandidateDominance),
+            CandidateDominance.RingBufferDequeOperations,
+            CircularDequeSource),
+        Relationship.ReducesTo(
+            (typeof(DesignFrontMiddleBackQueueSolution),
+                nameof(DesignFrontMiddleBackQueueSolution.CreateByTwoDeques)),
+            typeof(CandidateDominance),
+            CandidateDominance.TwoDequeMiddleOperations,
+            FrontMiddleBackSource),
+        Relationship.ReducesTo(
+            (typeof(DesignHashSetSolution), nameof(DesignHashSetSolution.CreateBySetBacked)),
+            typeof(CandidateDominance),
+            CandidateDominance.KeySetBackingStore,
+            HashDesignSetSource),
+        Relationship.ReducesTo(
+            (typeof(DesignHashMapSolution), nameof(DesignHashMapSolution.CreateByHashMapBacked)),
+            typeof(CandidateDominance),
+            CandidateDominance.KeyValueMapBackingStore,
+            HashDesignMapSource),
+        Relationship.ReducesTo(
+            (typeof(DesignLinkedListSolution), nameof(DesignLinkedListSolution.CreateBySinglyLinkedListChain)),
+            typeof(CandidateDominance),
+            CandidateDominance.DynamicSequenceBackingStore,
+            LinkedListDesignSource),
+        Relationship.ReducesTo(
+            (typeof(DesignAStackWithIncrementOperationSolution),
+                nameof(DesignAStackWithIncrementOperationSolution.CreateByIndexedList)),
+            typeof(CandidateDominance),
+            CandidateDominance.StackPrefixIncrementOperations,
+            StackIncrementSource),
+        Relationship.ReducesTo(
+            (typeof(DesignATextEditorSolution), nameof(DesignATextEditorSolution.CreateByListBacked)),
+            typeof(CandidateDominance),
+            CandidateDominance.TextCursorEditOperations,
+            TextEditorSource),
+        Relationship.ReducesTo(
+            (typeof(DesignBitsetSolution), nameof(DesignBitsetSolution.CreateByLazyFlag)),
+            typeof(CandidateDominance),
+            CandidateDominance.LazyFlipBitsetOperations,
+            BitsetDesignSource),
+        Relationship.ReducesTo(
+            (typeof(DesignBrowserHistorySolution),
+                nameof(DesignBrowserHistorySolution.CreateByDynamicArrayBacked)),
+            typeof(CandidateDominance),
+            CandidateDominance.HistoryStackNavigation,
+            BrowserHistorySource),
+        Relationship.ReducesTo(
+            (typeof(DesignMemoryAllocatorSolution),
+                nameof(DesignMemoryAllocatorSolution.CreateByArrayScan)),
+            typeof(CandidateDominance),
+            CandidateDominance.ContiguousBlockAllocation,
+            MemoryAllocatorSource),
+        Relationship.ReducesTo(
+            (typeof(DetectSquaresSolution), nameof(DetectSquaresSolution.CreateByHashMapGroupedByX)),
+            typeof(CandidateDominance),
+            CandidateDominance.PointFrequencyLookup,
+            DetectSquaresSource),
     ];
 
     private static Relationship Memoized(
