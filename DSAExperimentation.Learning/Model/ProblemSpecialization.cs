@@ -1028,6 +1028,18 @@ using DSAExperimentation.LeetCode.Solutions.LargestTriangleArea;
 using DSAExperimentation.LeetCode.Solutions.MinimumMovesToCaptureTheQueen;
 using DSAExperimentation.LeetCode.Solutions.MirrorReflection;
 using DSAExperimentation.LeetCode.Solutions.PoorPigs;
+using DSAExperimentation.LeetCode.Solutions.CheckIfItIsAGoodArray;
+using DSAExperimentation.LeetCode.Solutions.RobotReturnToOrigin;
+using DSAExperimentation.LeetCode.Solutions.WalkingRobotSimulation;
+using DSAExperimentation.LeetCode.Solutions.WalkingRobotSimulationII;
+using DSAExperimentation.LeetCode.Solutions.QueensThatCanAttackTheKing;
+using DSAExperimentation.LeetCode.Solutions.ProjectionAreaOf3DShapes;
+using DSAExperimentation.LeetCode.Solutions.SurfaceAreaOf3DShapes;
+using DSAExperimentation.LeetCode.Solutions.MaxPointsOnALine;
+using DSAExperimentation.LeetCode.Solutions.MinimumAreaRectangle;
+using DSAExperimentation.LeetCode.Solutions.PerfectRectangle;
+using DSAExperimentation.LeetCode.Solutions.MinimumCutsToDivideACircle;
+using DSAExperimentation.LeetCode.Solutions.TrafficSignalColor;
 
 namespace DSAExperimentation.Learning.Model;
 
@@ -8058,6 +8070,91 @@ internal static class ProblemSpecializations
             "O(log buckets) time, O(1) space",
             "Each pig survives or dies with a number of possible death times equal to rounds plus one, so k pigs distinguish (rounds + 1)^k outcomes and the first sufficient k is minimal.",
             "Linear recomputation multiplies repeatedly up to the bucket count; binary search over pig counts is equivalent but does extra comparisons."),
+        PrefixEntry(
+            typeof(CheckIfItIsAGoodArraySolution),
+            "Fold the Euclidean greatest common divisor over every array value and check whether the final gcd equals one",
+            "Decide whether the array is a good array whose elements combine to one via integer linear combinations",
+            "Array values with running gcd accumulator",
+            "O(n log V) time, O(1) space",
+            "By Bézout's identity the gcd of all values is the smallest positive integer expressible as an integer linear combination, so the array is good exactly when that gcd is one.",
+            "Subtraction-based gcd repeats more iterations for uneven values; factoring or searching combinations is unnecessary."),
+        CandidateDominanceEntry(
+            typeof(RobotReturnToOriginSolution),
+            "Track horizontal and vertical displacement while reading moves, then check whether both coordinates returned to zero",
+            "Decide whether a robot executing the move string returns to the origin",
+            "O(n) time, O(1) space",
+            "Each move changes exactly one coordinate by one, so the final position is the sum of displacements and origin return means both sums vanish.",
+            "Counting each direction in a hash map is O(n) with more overhead; simulating coordinates directly is the same work with less allocation."),
+        CandidateDominanceEntry(
+            typeof(WalkingRobotSimulationSolution),
+            "Simulate commands with a facing direction vector, stepping unit cells and stopping before obstacles found in a hash set while tracking maximum squared distance",
+            "Compute the maximum squared distance reached by a walking robot with obstacles",
+            "O(commands × step + obstacles) expected time, O(obstacles) space",
+            "Unit steps between obstacles can be checked against a set in constant expected time, and each turn rotates the direction vector by a quarter turn.",
+            "Scanning the obstacle list per step is O(obstacles × steps); interval queries per row and column could skip obstacles but add ordering structures."),
+        CandidateDominanceEntry(
+            typeof(WalkingRobotSimulationIISolution),
+            "Maintain the robot's position and facing direction step by step on the perimeter, or map its position to a perimeter index using the formula",
+            "Simulate a robot moving along the perimeter of a grid and report its position and direction",
+            "O(1) time per command, O(1) space",
+            "The perimeter is a cycle of boundary cells, so advancing, turning around, or rotating in place can be simulated directly or mapped to a cyclic path index.",
+            "Recomputing the perimeter list on every command is unnecessary; the step simulation is already constant time."),
+        CandidateDominanceEntry(
+            typeof(QueensThatCanAttackTheKingSolution),
+            "From the king's square walk outward along the eight queen directions, and if the first occupied square encountered holds a queen include it and stop that ray",
+            "Find all queens that can directly attack a king on a chessboard",
+            "O(8 × board size + queens) expected time, O(queens) space",
+            "Every attacking queen must be the nearest piece along one of the eight rays from the king, so set lookup along each direction finds all attackers without considering blocked queens.",
+            "Scanning every queen and testing line of sight without blocking costs O(queens × board); sorting queens per direction is more work than ray walking."),
+        CandidateDominanceEntry(
+            typeof(ProjectionAreaOf3DShapesSolution),
+            "Sum all non-zero cell heights for the top projection, add row maxima for the front projection and column maxima for the side projection",
+            "Compute the total area of all three orthogonal projections of a stacked-cube shape",
+            "O(rows × cols) time, O(1) extra space",
+            "Each nonzero column contributes one top face, while the front and side projections are exactly the maxima of each row and each column.",
+            "Three separate passes recompute maxima; one combined pass reaches the same totals with fewer scans."),
+        CandidateDominanceEntry(
+            typeof(SurfaceAreaOf3DShapesSolution),
+            "For each cell add exposed faces from its height and its neighbours' heights, either by bounds checks or using a padded border of zeros",
+            "Compute the total surface area of a shape built from unit cubes on a grid",
+            "O(rows × cols) time, O(rows × cols) or O(1) extra space",
+            "Each column contributes top and bottom faces plus the difference between its height and each neighbour's height for every side, and a zero border removes boundary checks.",
+            "Enumerating all cubes and checking six faces is O(total cubes); height-difference accumulation visits only cells."),
+        CandidateDominanceEntry(
+            typeof(MaxPointsOnALineSolution),
+            "For each anchor point tally reduced slope keys to every other point in a hash map, and keep the maximum line count",
+            "Find the maximum number of points lying on one straight line",
+            "O(n^2) expected time, O(n) space",
+            "Points collinear with an anchor share the same reduced direction vector, so the largest frequency over anchors is the maximum collinear count.",
+            "Checking every point against every line defined by two others is O(n^3); cross-product comparisons without slope maps also multiply work."),
+        CandidateDominanceEntry(
+            typeof(MinimumAreaRectangleSolution),
+            "Group points by x-coordinate, test every pair sharing x in order of increasing gap, and look up whether the remaining two corners exist",
+            "Find the minimum-area axis-aligned rectangle formed by four of the given points",
+            "O(n^2) expected time, O(n) space",
+            "Two points with equal x-coordinates define a possible vertical side, and a set of points checks whether the opposite side exists at a smaller x offset.",
+            "Checking all quadruples is O(n^4); sorting points by x lets the scan stop at the first area found."),
+        CandidateDominanceEntry(
+            typeof(PerfectRectangleSolution),
+            "Sum rectangle areas and require them to equal the bounding box area, while toggling corners in a set so only the four outer corners remain",
+            "Decide whether given axis-aligned rectangles tile a perfect rectangle without overlap or gaps",
+            "O(n) expected time, O(n) space",
+            "Non-overlapping full coverage forces total area equality with the bounding box, and corner parity cancellation leaves exactly the four outer corners.",
+            "Pairwise overlap checking is O(n^2) and does not detect gaps; sweep-line area computation is more complex."),
+        CandidateDominanceEntry(
+            typeof(MinimumCutsToDivideACircleSolution),
+            "For even slice counts halve the count plus one, while for odd slice counts the minimum cuts equal the number of slices",
+            "Find the minimum number of straight cuts needed to divide a circle into a given number of slices",
+            "O(1) time, O(1) space",
+            "Each straight cut can increase the number of pieces by at most two when it crosses an existing cut through the center, and parity determines whether the final pair can come from one diameter cut.",
+            "Simulating cuts one at a time agrees with the formula but obscures the parity argument; searching over cut geometries is unnecessary."),
+        CandidateDominanceEntry(
+            typeof(TrafficSignalColorSolution),
+            "Reduce the timer modulo the cycle length and compare against the green and yellow duration boundaries",
+            "Return the traffic signal color shown at a given timer value",
+            "O(1) time, O(1) space",
+            "Signal colors repeat with a fixed period, so modular reduction places any timer within one cycle and two range comparisons classify the color.",
+            "Scanning minute by minute is O(timer); interval trees are overkill for a single periodic cycle."),
         BoundaryEntry(
             typeof(HouseRobberIVSolution),
             "Binary search the smallest capability cap for which a greedy left-to-right scan can choose at least requiredHouseCount non-adjacent affordable houses",

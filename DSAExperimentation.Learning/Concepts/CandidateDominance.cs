@@ -835,4 +835,60 @@ internal sealed record CandidateDominance : Concept
         Title = "Exponential coverage check",
         Change = "each round multiplies the test capacity by the number of outcomes per pig, and the smallest count covering all buckets is found",
     };
+
+    public static Variation DirectionalQueenReach { get; } = new()
+    {
+        Concept = typeof(CandidateDominance),
+        Title = "Directional queen reach",
+        Change = "eight ray directions radiate from the king, and the first queen encountered on each ray is the only attacker along that direction",
+    };
+
+    public static Variation OrthogonalProjectionSum { get; } = new()
+    {
+        Concept = typeof(CandidateDominance),
+        Title = "Orthogonal projection sum",
+        Change = "grid heights are summed as top projections while row maxima and column maxima give the two side projections",
+    };
+
+    public static Variation ExposedSurfaceAccumulation { get; } = new()
+    {
+        Concept = typeof(CandidateDominance),
+        Title = "Exposed-surface accumulation",
+        Change = "each cell contributes exposed top and bottom faces plus side faces determined by the height difference with its neighbours",
+    };
+
+    public static Variation SlopeFrequencyScan { get; } = new()
+    {
+        Concept = typeof(CandidateDominance),
+        Title = "Slope-frequency scan",
+        Change = "for each anchor point reduced slope keys are tallied in a map, and the largest collinear count is the maximum anchor frequency",
+    };
+
+    public static Variation DiagonalPairAreaScan { get; } = new()
+    {
+        Concept = typeof(CandidateDominance),
+        Title = "Diagonal-pair area scan",
+        Change = "pairs of points sharing an x-coordinate suggest rectangle diagonals, and a lookup confirms the other two corners to minimize area",
+    };
+
+    public static Variation RectangleCoverageValidation { get; } = new()
+    {
+        Concept = typeof(CandidateDominance),
+        Title = "Rectangle-coverage validation",
+        Change = "rectangle areas sum to the bounding rectangle's area and corner parity toggling must leave only the four outer corners",
+    };
+
+    public static Variation CyclicCutSymmetryCount { get; } = new()
+    {
+        Concept = typeof(CandidateDominance),
+        Title = "Cyclic-cut symmetry count",
+        Change = "cuts across a circular cake are counted with even-slice symmetry halving the number of distinct symmetric divisions",
+    };
+
+    public static Variation TimedCycleLookup { get; } = new()
+    {
+        Concept = typeof(CandidateDominance),
+        Title = "Timed-cycle lookup",
+        Change = "a periodic timer maps to a signal color by reducing within the repeating cycle and testing range boundaries",
+    };
 }

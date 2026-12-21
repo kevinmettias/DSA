@@ -445,6 +445,10 @@ strategies whose code reaches it, or both.
 
 ### Running GCD accumulation
 
+- **[Check If It Is a Good Array](../Problems/check-if-it-is-a-good-array.md)** (`check-if-it-is-a-good-array`)
+  - constraints: 1 <= nums.length <= 10^5; 1 <= nums[i] <= 10^9
+  - `IsGoodArrayByEuclideanGcd` [no role] — judged 122, differential 0, execution only 0, not applicable 0, skipped 9, failed 0
+
 - **[Find Greatest Common Divisor of Array](../Problems/find-greatest-common-divisor-of-array.md)** (`find-greatest-common-divisor-of-array`)
   - constraints: 2 <= nums.length <= 1000; 1 <= nums[i] <= 1000
   - `FindGcdByEuclidean` [no role] — judged 96, differential 0, execution only 0, not applicable 0, skipped 18, failed 0

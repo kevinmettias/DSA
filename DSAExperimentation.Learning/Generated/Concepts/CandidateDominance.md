@@ -277,6 +277,12 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= arr1.length, arr2.length <= 1000; 0 <= arr1[i], arr2[i] <= 1000; All the elements of arr2 are distinct.; Each arr2[i] is in arr1.
   - `RelativeSortByHashMapMergeSort` [no role] — judged 127, differential 0, execution only 0, not applicable 0, skipped 2, failed 0
 
+### Cyclic-cut symmetry count
+
+- **[Minimum Cuts to Divide a Circle](../Problems/minimum-cuts-to-divide-a-circle.md)** (`minimum-cuts-to-divide-a-circle`)
+  - constraints: 1 <= n <= 100
+  - `NumberOfCutsByClosedFormParity` [no role] — judged 44, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 ### Deque reveal order
 
 - **[Reveal Cards In Increasing Order](../Problems/reveal-cards-in-increasing-order.md)** (`reveal-cards-in-increasing-order`)
@@ -288,6 +294,12 @@ strategies whose code reaches it, or both.
 - **[Diagonal Traverse](../Problems/diagonal-traverse.md)** (`diagonal-traverse`)
   - constraints: m == mat.length; n == mat[i].length; 1 <= m, n <= 10^4; 1 <= m * n <= 10^4; -10^5 <= mat[i][j] <= 10^5
   - `FindDiagonalOrderByDirectionToggle` [no role] — judged 62, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+### Diagonal-pair area scan
+
+- **[Minimum Area Rectangle](../Problems/minimum-area-rectangle.md)** (`minimum-area-rectangle`)
+  - constraints: 1 <= points.length <= 500; points[i].length == 2; 0 <= xi, yi <= 4 * 10^4; All the given points are unique.
+  - `MinAreaRectBySetLookup` [no role] — judged 80, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
 
 ### Digit triple enumeration
 
@@ -306,6 +318,24 @@ strategies whose code reaches it, or both.
 - **[Robot Bounded In Circle](../Problems/robot-bounded-in-circle.md)** (`robot-bounded-in-circle`)
   - constraints: 1 <= instructions.length <= 100; instructions[i] is 'G', 'L' or, 'R'.
   - `IsRobotBoundedByDirectionSwitch` [no role] — judged 140, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Robot Return to Origin](../Problems/robot-return-to-origin.md)** (`robot-return-to-origin`)
+  - constraints: 1 <= moves.length <= 2 * 10^4; moves only contains the characters 'U', 'D', 'L' and 'R'.
+  - `IsAtOriginBySwitch` [no role] — judged 112, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Walking Robot Simulation](../Problems/walking-robot-simulation.md)** (`walking-robot-simulation`)
+  - constraints: 1 <= commands.length <= 10^4; commands[i] is either -2, -1, or an integer in the range [1, 9].; 0 <= obstacles.length <= 10^4; -3 * 10^4 <= xi, yi <= 3 * 10^4; The answer is guaranteed to be less than 2^31.
+  - `MaxDistanceSquaredByObstacleSet` [no role] — judged 112, differential 3, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Walking Robot Simulation II](../Problems/walking-robot-simulation-ii.md)** (`walking-robot-simulation-ii`)
+  - constraints: 2 <= width, height <= 100; 1 <= num <= 10^5; At most 10^4 calls in total will be made to step, getPos, and getDir.
+  - `CreateByStepSimulation` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+### Directional queen reach
+
+- **[Queens That Can Attack the King](../Problems/queens-that-can-attack-the-king.md)** (`queens-that-can-attack-the-king`)
+  - constraints: 1 <= queens.length < 64; queens[i].length == king.length == 2; 0 <= xQueeni, yQueeni, xKing, yKing < 8; All the given positions are unique.
+  - `QueensAttackTheKingBySetLookup` [no role] — judged 102, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Distance-signature check
 
@@ -340,6 +370,12 @@ strategies whose code reaches it, or both.
 - **[Poor Pigs](../Problems/poor-pigs.md)** (`poor-pigs`)
   - constraints: 1 <= buckets <= 1000; 1 <= minutesToDie <= minutesToTest <= 100
   - `MinPigsByBinarySearch` [no role] — judged 91, differential 0, execution only 0, not applicable 0, skipped 8, failed 0
+
+### Exposed-surface accumulation
+
+- **[Surface Area of 3D Shapes](../Problems/surface-area-of-3d-shapes.md)** (`surface-area-of-3d-shapes`)
+  - constraints: n == grid.length == grid[i].length; 1 <= n <= 50; 0 <= grid[i][j] <= 50
+  - `SurfaceAreaByPaddedBorder` [no role] — judged 73, differential 0, execution only 0, not applicable 0, skipped 5, failed 0
 
 ### Factor enumeration
 
@@ -687,6 +723,12 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= nums.length <= 10^5; 1 <= nums[i] <= 10^9
   - `TotalStepsByMonotonicStackSweep` [no role] — judged 114, differential 0, execution only 0, not applicable 0, skipped 4, failed 0
 
+### Orthogonal projection sum
+
+- **[Projection Area of 3D Shapes](../Problems/projection-area-of-3d-shapes.md)** (`projection-area-of-3d-shapes`)
+  - constraints: n == grid.length == grid[i].length; 1 <= n <= 50; 0 <= grid[i][j] <= 50
+  - `ProjectionAreaBySingleCombinedPass` [no role] — judged 69, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 ### Pair cancellation
 
 - **[Majority Element](../Problems/majority-element.md)** (`majority-element`)
@@ -803,6 +845,12 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= nums.length <= 10^4; -10^5 <= nums[i] <= 10^5
   - `FindUnsortedSubarrayByMergeSortScan` [no role] — judged 154, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+### Rectangle-coverage validation
+
+- **[Perfect Rectangle](../Problems/perfect-rectangle.md)** (`perfect-rectangle`)
+  - constraints: 1 <= rectangles.length <= 2 * 10^4; rectangles[i].length == 4; -10^5 <= xi < ai <= 10^5; -10^5 <= yi < bi <= 10^5
+  - `IsRectangleCoverByCornerToggle` [no role] — judged 88, differential 0, execution only 0, not applicable 0, skipped 9, failed 0
+
 ### Reflection divisibility check
 
 - **[Mirror Reflection](../Problems/mirror-reflection.md)** (`mirror-reflection`)
@@ -890,6 +938,12 @@ strategies whose code reaches it, or both.
 - **[Count Primes](../Problems/count-primes.md)** (`count-primes`)
   - constraints: 0 <= n <= 5 * 10^6
   - `CountPrimesBySieveOfEratosthenes` [no role] — judged 17, differential 3, execution only 0, not applicable 0, skipped 13, failed 0
+
+### Slope-frequency scan
+
+- **[Max Points on a Line](../Problems/max-points-on-a-line.md)** (`max-points-on-a-line`)
+  - constraints: 1 <= points.length <= 300; points[i].length == 2; -10^4 <= xi, yi <= 10^4; All the points are unique.
+  - `MaxPointsBySlopeGrouping` [no role] — judged 97, differential 0, execution only 0, not applicable 0, skipped 9, failed 0
 
 ### Sorted adjacent gap scan
 
@@ -1084,6 +1138,12 @@ strategies whose code reaches it, or both.
 - **[Sort Colors](../Problems/sort-colors.md)** (`sort-colors`)
   - constraints: n == nums.length; 1 <= n <= 300; nums[i] is either 0, 1, or 2.
   - `SortByDutchFlagPartition` [no role] — judged 2, differential 126, execution only 0, not applicable 0, skipped 0, failed 0
+
+### Timed-cycle lookup
+
+- **[Traffic Signal Color](../Problems/traffic-signal-color.md)** (`traffic-signal-color`)
+  - constraints: 0 <= timer <= 1000
+  - `ColorByRangeCheck` [no role] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Triangle angle computation
 

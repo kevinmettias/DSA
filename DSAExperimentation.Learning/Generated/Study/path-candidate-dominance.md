@@ -84,9 +84,17 @@ group under the concept's variations, each named for the order it keeps.
 
 - [Relative Sort Array](https://leetcode.com/problems/relative-sort-array/) · [study page](../Problems/relative-sort-array.md)
 
+### Cyclic-cut symmetry count
+
+- [Minimum Cuts to Divide a Circle](https://leetcode.com/problems/minimum-cuts-to-divide-a-circle/) · [study page](../Problems/minimum-cuts-to-divide-a-circle.md)
+
 ### Deque reveal order
 
 - [Reveal Cards In Increasing Order](https://leetcode.com/problems/reveal-cards-in-increasing-order/) · [study page](../Problems/reveal-cards-in-increasing-order.md)
+
+### Diagonal-pair area scan
+
+- [Minimum Area Rectangle](https://leetcode.com/problems/minimum-area-rectangle/) · [study page](../Problems/minimum-area-rectangle.md)
 
 ### Diagonal zigzag traversal
 
@@ -103,6 +111,13 @@ group under the concept's variations, each named for the order it keeps.
 ### Direction-vector simulation
 
 - [Robot Bounded In Circle](https://leetcode.com/problems/robot-bounded-in-circle/) · [study page](../Problems/robot-bounded-in-circle.md)
+- [Robot Return to Origin](https://leetcode.com/problems/robot-return-to-origin/) · [study page](../Problems/robot-return-to-origin.md)
+- [Walking Robot Simulation](https://leetcode.com/problems/walking-robot-simulation/) · [study page](../Problems/walking-robot-simulation.md)
+- [Walking Robot Simulation II](https://leetcode.com/problems/walking-robot-simulation-ii/) · [study page](../Problems/walking-robot-simulation-ii.md)
+
+### Directional queen reach
+
+- [Queens That Can Attack the King](https://leetcode.com/problems/queens-that-can-attack-the-king/) · [study page](../Problems/queens-that-can-attack-the-king.md)
 
 ### Distance-signature check
 
@@ -124,6 +139,10 @@ group under the concept's variations, each named for the order it keeps.
 ### Exponential coverage check
 
 - [Poor Pigs](https://leetcode.com/problems/poor-pigs/) · [study page](../Problems/poor-pigs.md)
+
+### Exposed-surface accumulation
+
+- [Surface Area of 3D Shapes](https://leetcode.com/problems/surface-area-of-3d-shapes/) · [study page](../Problems/surface-area-of-3d-shapes.md)
 
 ### Factor enumeration
 
@@ -274,6 +293,10 @@ group under the concept's variations, each named for the order it keeps.
 - [Remove Nodes From Linked List](https://leetcode.com/problems/remove-nodes-from-linked-list/) · [study page](../Problems/remove-nodes-from-linked-list.md)
 - [Steps to Make Array Non-decreasing](https://leetcode.com/problems/steps-to-make-array-non-decreasing/) · [study page](../Problems/steps-to-make-array-non-decreasing.md)
 
+### Orthogonal projection sum
+
+- [Projection Area of 3D Shapes](https://leetcode.com/problems/projection-area-of-3d-shapes/) · [study page](../Problems/projection-area-of-3d-shapes.md)
+
 ### Pair cancellation
 
 - [Majority Element](https://leetcode.com/problems/majority-element/) · [study page](../Problems/majority-element.md)
@@ -327,6 +350,10 @@ group under the concept's variations, each named for the order it keeps.
 ### Prefix-suffix extremum scan
 
 - [Shortest Unsorted Continuous Subarray](https://leetcode.com/problems/shortest-unsorted-continuous-subarray/) · [study page](../Problems/shortest-unsorted-continuous-subarray.md)
+
+### Rectangle-coverage validation
+
+- [Perfect Rectangle](https://leetcode.com/problems/perfect-rectangle/) · [study page](../Problems/perfect-rectangle.md)
 
 ### Reflection divisibility check
 
@@ -384,6 +411,10 @@ group under the concept's variations, each named for the order it keeps.
 ### Sieve marking scan
 
 - [Count Primes](https://leetcode.com/problems/count-primes/) · [study page](../Problems/count-primes.md)
+
+### Slope-frequency scan
+
+- [Max Points on a Line](https://leetcode.com/problems/max-points-on-a-line/) · [study page](../Problems/max-points-on-a-line.md)
 
 ### Sorted adjacent gap scan
 
@@ -490,6 +521,10 @@ group under the concept's variations, each named for the order it keeps.
 ### Three-way partition
 
 - [Sort Colors](https://leetcode.com/problems/sort-colors/) · [study page](../Problems/sort-colors.md)
+
+### Timed-cycle lookup
+
+- [Traffic Signal Color](https://leetcode.com/problems/traffic-signal-color/) · [study page](../Problems/traffic-signal-color.md)
 
 ### Triangle angle computation
 

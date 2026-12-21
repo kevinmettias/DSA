@@ -1016,6 +1016,18 @@ using DSAExperimentation.LeetCode.Solutions.LargestTriangleArea;
 using DSAExperimentation.LeetCode.Solutions.MinimumMovesToCaptureTheQueen;
 using DSAExperimentation.LeetCode.Solutions.MirrorReflection;
 using DSAExperimentation.LeetCode.Solutions.PoorPigs;
+using DSAExperimentation.LeetCode.Solutions.CheckIfItIsAGoodArray;
+using DSAExperimentation.LeetCode.Solutions.RobotReturnToOrigin;
+using DSAExperimentation.LeetCode.Solutions.WalkingRobotSimulation;
+using DSAExperimentation.LeetCode.Solutions.WalkingRobotSimulationII;
+using DSAExperimentation.LeetCode.Solutions.QueensThatCanAttackTheKing;
+using DSAExperimentation.LeetCode.Solutions.ProjectionAreaOf3DShapes;
+using DSAExperimentation.LeetCode.Solutions.SurfaceAreaOf3DShapes;
+using DSAExperimentation.LeetCode.Solutions.MaxPointsOnALine;
+using DSAExperimentation.LeetCode.Solutions.MinimumAreaRectangle;
+using DSAExperimentation.LeetCode.Solutions.PerfectRectangle;
+using DSAExperimentation.LeetCode.Solutions.MinimumCutsToDivideACircle;
+using DSAExperimentation.LeetCode.Solutions.TrafficSignalColor;
 using DSAExperimentation.Learning.Concepts;
 using DSAExperimentation.Learning.Model;
 
@@ -3410,6 +3422,30 @@ internal static class CuratedProblemApplications
         "DSAExperimentation.LeetCode.Solutions/MirrorReflection/MirrorReflectionSolution.cs";
     private const string PoorPigsSource =
         "DSAExperimentation.LeetCode.Solutions/PoorPigs/PoorPigsSolution.cs";
+    private const string GoodArraySource =
+        "DSAExperimentation.LeetCode.Solutions/CheckIfItIsAGoodArray/CheckIfItIsAGoodArraySolution.cs";
+    private const string RobotOriginSource =
+        "DSAExperimentation.LeetCode.Solutions/RobotReturnToOrigin/RobotReturnToOriginSolution.cs";
+    private const string WalkingRobotSource =
+        "DSAExperimentation.LeetCode.Solutions/WalkingRobotSimulation/WalkingRobotSimulationSolution.cs";
+    private const string WalkingRobotIISource =
+        "DSAExperimentation.LeetCode.Solutions/WalkingRobotSimulationII/WalkingRobotSimulationIISolution.cs";
+    private const string QueenAttackSource =
+        "DSAExperimentation.LeetCode.Solutions/QueensThatCanAttackTheKing/QueensThatCanAttackTheKingSolution.cs";
+    private const string ProjectionAreaSource =
+        "DSAExperimentation.LeetCode.Solutions/ProjectionAreaOf3DShapes/ProjectionAreaOf3DShapesSolution.cs";
+    private const string SurfaceAreaSource =
+        "DSAExperimentation.LeetCode.Solutions/SurfaceAreaOf3DShapes/SurfaceAreaOf3DShapesSolution.cs";
+    private const string MaxPointsLineSource =
+        "DSAExperimentation.LeetCode.Solutions/MaxPointsOnALine/MaxPointsOnALineSolution.cs";
+    private const string MinAreaRectangleSource =
+        "DSAExperimentation.LeetCode.Solutions/MinimumAreaRectangle/MinimumAreaRectangleSolution.cs";
+    private const string PerfectRectangleSource =
+        "DSAExperimentation.LeetCode.Solutions/PerfectRectangle/PerfectRectangleSolution.cs";
+    private const string MinCutsCircleSource =
+        "DSAExperimentation.LeetCode.Solutions/MinimumCutsToDivideACircle/MinimumCutsToDivideACircleSolution.cs";
+    private const string TrafficSignalSource =
+        "DSAExperimentation.LeetCode.Solutions/TrafficSignalColor/TrafficSignalColorSolution.cs";
 
     internal static IReadOnlyList<Relationship> All { get; } =
     [
@@ -8972,6 +9008,75 @@ internal static class CuratedProblemApplications
             typeof(CandidateDominance),
             CandidateDominance.ExponentialCoverageCheck,
             PoorPigsSource),
+        Relationship.ReducesTo(
+            (typeof(CheckIfItIsAGoodArraySolution),
+                nameof(CheckIfItIsAGoodArraySolution.IsGoodArrayByEuclideanGcd)),
+            typeof(PrefixDifference),
+            PrefixDifference.RunningGcdAccumulation,
+            GoodArraySource),
+        Relationship.ReducesTo(
+            (typeof(RobotReturnToOriginSolution), nameof(RobotReturnToOriginSolution.IsAtOriginBySwitch)),
+            typeof(CandidateDominance),
+            CandidateDominance.DirectionVectorSimulation,
+            RobotOriginSource),
+        Relationship.ReducesTo(
+            (typeof(WalkingRobotSimulationSolution),
+                nameof(WalkingRobotSimulationSolution.MaxDistanceSquaredByObstacleSet)),
+            typeof(CandidateDominance),
+            CandidateDominance.DirectionVectorSimulation,
+            WalkingRobotSource),
+        Relationship.ReducesTo(
+            (typeof(WalkingRobotSimulationIISolution),
+                nameof(WalkingRobotSimulationIISolution.CreateByStepSimulation)),
+            typeof(CandidateDominance),
+            CandidateDominance.DirectionVectorSimulation,
+            WalkingRobotIISource),
+        Relationship.ReducesTo(
+            (typeof(QueensThatCanAttackTheKingSolution),
+                nameof(QueensThatCanAttackTheKingSolution.QueensAttackTheKingBySetLookup)),
+            typeof(CandidateDominance),
+            CandidateDominance.DirectionalQueenReach,
+            QueenAttackSource),
+        Relationship.ReducesTo(
+            (typeof(ProjectionAreaOf3DShapesSolution),
+                nameof(ProjectionAreaOf3DShapesSolution.ProjectionAreaBySingleCombinedPass)),
+            typeof(CandidateDominance),
+            CandidateDominance.OrthogonalProjectionSum,
+            ProjectionAreaSource),
+        Relationship.ReducesTo(
+            (typeof(SurfaceAreaOf3DShapesSolution),
+                nameof(SurfaceAreaOf3DShapesSolution.SurfaceAreaByPaddedBorder)),
+            typeof(CandidateDominance),
+            CandidateDominance.ExposedSurfaceAccumulation,
+            SurfaceAreaSource),
+        Relationship.ReducesTo(
+            (typeof(MaxPointsOnALineSolution), nameof(MaxPointsOnALineSolution.MaxPointsBySlopeGrouping)),
+            typeof(CandidateDominance),
+            CandidateDominance.SlopeFrequencyScan,
+            MaxPointsLineSource),
+        Relationship.ReducesTo(
+            (typeof(MinimumAreaRectangleSolution), nameof(MinimumAreaRectangleSolution.MinAreaRectBySetLookup)),
+            typeof(CandidateDominance),
+            CandidateDominance.DiagonalPairAreaScan,
+            MinAreaRectangleSource),
+        Relationship.ReducesTo(
+            (typeof(PerfectRectangleSolution),
+                nameof(PerfectRectangleSolution.IsRectangleCoverByCornerToggle)),
+            typeof(CandidateDominance),
+            CandidateDominance.RectangleCoverageValidation,
+            PerfectRectangleSource),
+        Relationship.ReducesTo(
+            (typeof(MinimumCutsToDivideACircleSolution),
+                nameof(MinimumCutsToDivideACircleSolution.NumberOfCutsByClosedFormParity)),
+            typeof(CandidateDominance),
+            CandidateDominance.CyclicCutSymmetryCount,
+            MinCutsCircleSource),
+        Relationship.ReducesTo(
+            (typeof(TrafficSignalColorSolution),
+                nameof(TrafficSignalColorSolution.ColorByRangeCheck)),
+            typeof(CandidateDominance),
+            CandidateDominance.TimedCycleLookup,
+            TrafficSignalSource),
     ];
 
     private static Relationship Memoized(

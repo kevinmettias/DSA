@@ -1016,6 +1016,18 @@ using DSAExperimentation.LeetCode.Solutions.LargestTriangleArea;
 using DSAExperimentation.LeetCode.Solutions.MinimumMovesToCaptureTheQueen;
 using DSAExperimentation.LeetCode.Solutions.MirrorReflection;
 using DSAExperimentation.LeetCode.Solutions.PoorPigs;
+using DSAExperimentation.LeetCode.Solutions.CheckIfItIsAGoodArray;
+using DSAExperimentation.LeetCode.Solutions.RobotReturnToOrigin;
+using DSAExperimentation.LeetCode.Solutions.WalkingRobotSimulation;
+using DSAExperimentation.LeetCode.Solutions.WalkingRobotSimulationII;
+using DSAExperimentation.LeetCode.Solutions.QueensThatCanAttackTheKing;
+using DSAExperimentation.LeetCode.Solutions.ProjectionAreaOf3DShapes;
+using DSAExperimentation.LeetCode.Solutions.SurfaceAreaOf3DShapes;
+using DSAExperimentation.LeetCode.Solutions.MaxPointsOnALine;
+using DSAExperimentation.LeetCode.Solutions.MinimumAreaRectangle;
+using DSAExperimentation.LeetCode.Solutions.PerfectRectangle;
+using DSAExperimentation.LeetCode.Solutions.MinimumCutsToDivideACircle;
+using DSAExperimentation.LeetCode.Solutions.TrafficSignalColor;
 
 namespace DSAExperimentation.Learning.Model;
 
@@ -2047,5 +2059,17 @@ internal static class CuratedProblems
         typeof(MinimumMovesToCaptureTheQueenSolution),
         typeof(MirrorReflectionSolution),
         typeof(PoorPigsSolution),
+        typeof(CheckIfItIsAGoodArraySolution),
+        typeof(RobotReturnToOriginSolution),
+        typeof(WalkingRobotSimulationSolution),
+        typeof(WalkingRobotSimulationIISolution),
+        typeof(QueensThatCanAttackTheKingSolution),
+        typeof(ProjectionAreaOf3DShapesSolution),
+        typeof(SurfaceAreaOf3DShapesSolution),
+        typeof(MaxPointsOnALineSolution),
+        typeof(MinimumAreaRectangleSolution),
+        typeof(PerfectRectangleSolution),
+        typeof(MinimumCutsToDivideACircleSolution),
+        typeof(TrafficSignalColorSolution),
     ];
 }

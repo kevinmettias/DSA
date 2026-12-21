@@ -247,6 +247,7 @@ the partials it stores.
 
 ### Running GCD accumulation
 
+- [Check If It Is a Good Array](https://leetcode.com/problems/check-if-it-is-a-good-array/) · [study page](../Problems/check-if-it-is-a-good-array.md)
 - [Find Greatest Common Divisor of Array](https://leetcode.com/problems/find-greatest-common-divisor-of-array/) · [study page](../Problems/find-greatest-common-divisor-of-array.md)
 
 ### Surplus-reset scan
