@@ -63,15 +63,22 @@ the rule or the sweep it names.
 
 ### Counting windows
 
-- none
+- [Subarray Product Less Than K](https://leetcode.com/problems/subarray-product-less-than-k/) · [study page](../Problems/subarray-product-less-than-k.md)
+
+### Fixed-size window
+
+- [Find All Anagrams in a String](https://leetcode.com/problems/find-all-anagrams-in-a-string/) · [study page](../Problems/find-all-anagrams-in-a-string.md)
+- [Permutation in String](https://leetcode.com/problems/permutation-in-string/) · [study page](../Problems/permutation-in-string.md)
 
 ### Longest window
 
-- none
+- [Fruit Into Baskets](https://leetcode.com/problems/fruit-into-baskets/) · [study page](../Problems/fruit-into-baskets.md)
+- [Longest Repeating Character Replacement](https://leetcode.com/problems/longest-repeating-character-replacement/) · [study page](../Problems/longest-repeating-character-replacement.md)
+- [Longest Substring Without Repeating Characters](https://leetcode.com/problems/longest-substring-without-repeating-characters/) · [study page](../Problems/longest-substring-without-repeating-characters.md)
 
 ### Shortest window
 
-- none
+- [Minimum Window Substring](https://leetcode.com/problems/minimum-window-substring/) · [study page](../Problems/minimum-window-substring.md)
 
 ## Practice
 

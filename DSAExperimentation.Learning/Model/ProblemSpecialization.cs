@@ -63,6 +63,13 @@ using DSAExperimentation.LeetCode.Solutions.SumOfPrefixScoresOfStrings;
 using DSAExperimentation.LeetCode.Solutions.TargetSum;
 using DSAExperimentation.LeetCode.Solutions.WordBreak;
 using DSAExperimentation.LeetCode.Solutions.WordSearchII;
+using DSAExperimentation.LeetCode.Solutions.FindAllAnagramsInAString;
+using DSAExperimentation.LeetCode.Solutions.FruitIntoBaskets;
+using DSAExperimentation.LeetCode.Solutions.LongestRepeatingCharacterReplacement;
+using DSAExperimentation.LeetCode.Solutions.LongestSubstringWithoutRepeatingCharacters;
+using DSAExperimentation.LeetCode.Solutions.MinimumWindowSubstring;
+using DSAExperimentation.LeetCode.Solutions.PermutationInString;
+using DSAExperimentation.LeetCode.Solutions.SubarrayProductLessThanK;
 
 namespace DSAExperimentation.Learning.Model;
 
@@ -118,6 +125,8 @@ internal static class ProblemSpecializations
         "Priority-ordered extraction over a dynamic candidate set";
     private const string MonotoneBoundaryChain =
         "Monotone boundary search over a predicate-shaped ordered domain";
+    private const string SlidingWindowChain =
+        "Sliding-window maintenance over contiguous segments";
 
     private const string ComputationalModel = "Dependency evaluation";
     private const string MathematicalOperation = "Structural fold";
@@ -413,6 +422,55 @@ internal static class ProblemSpecializations
             "Smallest largest subarray sum achievable with at most k contiguous parts",
             "Search a sum range whose feasibility test greedily counts segments",
             "O(n log sum(nums)) time, O(1) space"),
+        SlidingWindowEntry(
+            typeof(LongestSubstringWithoutRepeatingCharactersSolution),
+            "Window has no repeated character; shrink past the last occurrence on a repeat",
+            "Find the longest substring whose characters are all distinct",
+            "O(n) time, O(alphabet) space",
+            "A repeat can only invalidate windows that begin at or before the previous occurrence, so the left edge jumps straight past it while every character enters and leaves once.",
+            "Re-scanning from each start is O(n^2); a set that shrinks one character at a time keeps the same linear pass without the last-seen jump."),
+        SlidingWindowEntry(
+            typeof(MinimumWindowSubstringSolution),
+            "Window covers every required character count; shrink while covered and keep the shortest",
+            "Find the shortest substring containing all required characters",
+            "O(n + m) time, O(alphabet) space",
+            "Coverage grows as the right edge advances and shrinks as the left advances, so once covered, the smallest covering window ending at right is found by shrinking as far as coverage allows.",
+            "Restarting a count from every start is O(n^2); the same counts in an ordered structure would add ordering the cover test never asks for."),
+        SlidingWindowEntry(
+            typeof(PermutationInStringSolution),
+            "Fixed-length window frequency counts equal the pattern's counts",
+            "Detect whether any fixed-length window is a permutation of the pattern",
+            "O(n + m) time, O(alphabet) space",
+            "Only windows of the pattern's length can match, so the window slides one position at a time while its frequency counts are updated at both edges.",
+            "Rebuilding a frequency map per window is O(nm); sorting each window is O(n m log m)."),
+        SlidingWindowEntry(
+            typeof(FindAllAnagramsInAStringSolution),
+            "Fixed-length window frequency counts equal the pattern's counts",
+            "Report every start whose fixed-length window is an anagram of the pattern",
+            "O(n + m) time, O(alphabet) space",
+            "Every anagram of the pattern has its length and exact frequency counts, so one window slid across the text checks each candidate in constant amortized work.",
+            "Rebuilding and comparing counts per start is O(nm); sorting each window is slower still."),
+        SlidingWindowEntry(
+            typeof(FruitIntoBasketsSolution),
+            "Window holds at most two distinct values; shrink while a third appears",
+            "Find the longest contiguous run with at most two distinct values",
+            "O(n) time, O(distinct values) space",
+            "Feasibility is monotone under shrinking: removing from the left can only reduce the number of distinct values, so the left edge advances until feasibility returns.",
+            "Extending from each start is O(n^2); an ordered set is unnecessary because only the number of distinct values matters."),
+        SlidingWindowEntry(
+            typeof(LongestRepeatingCharacterReplacementSolution),
+            "Window length minus its most frequent count is at most the replacement budget",
+            "Find the longest substring repairable to one repeated character",
+            "O(n) time, O(alphabet) space",
+            "The number of replacements needed is the window length minus the highest character count; the left edge only advances while that excess exceeds the budget.",
+            "Re-scanning from each start is O(n^2); the 26-letter table and the hash map are two representations of the same maintained counts."),
+        SlidingWindowEntry(
+            typeof(SubarrayProductLessThanKSolution),
+            "Window product is less than the limit; shrink while it is at or above",
+            "Count every contiguous subarray whose product is below the limit",
+            "O(n) time, O(1) space",
+            "Elements are at least one, so extending never lowers the product and shrinking never raises it; each right edge adds the count of feasible starts in its window.",
+            "Extending from each start is O(n^2); logarithm sums risk misclassifying products that equal the limit."),
     ];
 
     internal static ProblemSpecialization? Of(Type solutionType) =>
@@ -509,4 +567,28 @@ internal static class ProblemSpecializations
             "Hand-written midpoint binary search loop",
             complexity,
             change);
+
+    private static ProblemSpecialization SlidingWindowEntry(
+        Type solutionType,
+        string algebra,
+        string change,
+        string complexity,
+        string whyTheStructureFits,
+        string alternativesAndMismatches) =>
+        new(
+            solutionType,
+            SlidingWindowChain,
+            "Incremental sweep",
+            "Contiguous-window aggregation",
+            "Contiguous segment of a sequence",
+            "Both edges advance only forward",
+            algebra,
+            "Two indices with a maintained frequency or aggregate state",
+            "Extend right and evict from left to restore the window condition",
+            "Per-start rescan and rebuild, ordered set when only counts matter",
+            "Single pass with a count map and left pointer",
+            complexity,
+            change,
+            whyTheStructureFits,
+            alternativesAndMismatches);
 }

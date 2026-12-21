@@ -40,4 +40,13 @@ internal sealed record SlidingWindowMaintenance : Concept
         Title = "Counting windows",
         Change = "each right adds the run of feasible lefts before it, counting every feasible window once",
     };
+
+    // The window's length is fixed in advance: each step admits the entering element, reads the
+    // window's condition, and evicts the element leaving at the same edge distance.
+    public static Variation FixedSizeWindow { get; } = new()
+    {
+        Concept = typeof(SlidingWindowMaintenance),
+        Title = "Fixed-size window",
+        Change = "the window's length is fixed in advance, so each step admits one element and evicts the one a window-length behind",
+    };
 }

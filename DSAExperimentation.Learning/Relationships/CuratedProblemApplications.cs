@@ -37,6 +37,13 @@ using DSAExperimentation.LeetCode.Solutions.SoupServings;
 using DSAExperimentation.LeetCode.Solutions.StickersToSpellWord;
 using DSAExperimentation.LeetCode.Solutions.StoneGameIII;
 using DSAExperimentation.LeetCode.Solutions.WordBreakII;
+using DSAExperimentation.LeetCode.Solutions.FindAllAnagramsInAString;
+using DSAExperimentation.LeetCode.Solutions.FruitIntoBaskets;
+using DSAExperimentation.LeetCode.Solutions.LongestRepeatingCharacterReplacement;
+using DSAExperimentation.LeetCode.Solutions.LongestSubstringWithoutRepeatingCharacters;
+using DSAExperimentation.LeetCode.Solutions.MinimumWindowSubstring;
+using DSAExperimentation.LeetCode.Solutions.PermutationInString;
+using DSAExperimentation.LeetCode.Solutions.SubarrayProductLessThanK;
 using DSAExperimentation.LeetCode.Solutions.IPO;
 using DSAExperimentation.LeetCode.Solutions.KClosestPointsToOrigin;
 using DSAExperimentation.LeetCode.Solutions.KthLargestElement;
@@ -178,6 +185,27 @@ internal static class CuratedProblemApplications
 
     private const string JumpGameVSource =
         "DSAExperimentation.LeetCode.Solutions/JumpGameV/JumpGameVSolution.cs";
+
+    private const string LongestSubstringSource =
+        "DSAExperimentation.LeetCode.Solutions/LongestSubstringWithoutRepeatingCharacters/LongestSubstringWithoutRepeatingCharactersSolution.cs";
+
+    private const string MinimumWindowSubstringSource =
+        "DSAExperimentation.LeetCode.Solutions/MinimumWindowSubstring/MinimumWindowSubstringSolution.cs";
+
+    private const string PermutationInStringSource =
+        "DSAExperimentation.LeetCode.Solutions/PermutationInString/PermutationInStringSolution.cs";
+
+    private const string FindAllAnagramsSource =
+        "DSAExperimentation.LeetCode.Solutions/FindAllAnagramsInAString/FindAllAnagramsInAStringSolution.cs";
+
+    private const string FruitIntoBasketsSource =
+        "DSAExperimentation.LeetCode.Solutions/FruitIntoBaskets/FruitIntoBasketsSolution.cs";
+
+    private const string LongestRepeatingCharacterReplacementSource =
+        "DSAExperimentation.LeetCode.Solutions/LongestRepeatingCharacterReplacement/LongestRepeatingCharacterReplacementSolution.cs";
+
+    private const string SubarrayProductLessThanKSource =
+        "DSAExperimentation.LeetCode.Solutions/SubarrayProductLessThanK/SubarrayProductLessThanKSolution.cs";
 
     private const string HouseRobberIISource =
         "DSAExperimentation.LeetCode.Solutions/HouseRobberII/HouseRobberIISolution.cs";
@@ -441,6 +469,54 @@ internal static class CuratedProblemApplications
             (typeof(JumpGameVSolution), nameof(JumpGameVSolution.MaxIndicesVisitedByMemoizedDfs)),
             MemoizedRecurrence.DictionaryStates,
             JumpGameVSource),
+
+        Relationship.ReducesTo(
+            (typeof(LongestSubstringWithoutRepeatingCharactersSolution),
+                nameof(LongestSubstringWithoutRepeatingCharactersSolution.FindLengthBySlidingWindowHashMap)),
+            typeof(SlidingWindowMaintenance),
+            SlidingWindowMaintenance.LongestWindow,
+            LongestSubstringSource),
+        Relationship.ReducesTo(
+            (typeof(MinimumWindowSubstringSolution),
+                nameof(MinimumWindowSubstringSolution.MinWindowBySlidingWindowHashMap)),
+            typeof(SlidingWindowMaintenance),
+            SlidingWindowMaintenance.ShortestWindow,
+            MinimumWindowSubstringSource),
+        Relationship.ReducesTo(
+            (typeof(PermutationInStringSolution),
+                nameof(PermutationInStringSolution.HasPermutationBySlidingWindow)),
+            typeof(SlidingWindowMaintenance),
+            SlidingWindowMaintenance.FixedSizeWindow,
+            PermutationInStringSource),
+        Relationship.ReducesTo(
+            (typeof(FindAllAnagramsInAStringSolution),
+                nameof(FindAllAnagramsInAStringSolution.FindAnagramIndicesBySlidingWindow)),
+            typeof(SlidingWindowMaintenance),
+            SlidingWindowMaintenance.FixedSizeWindow,
+            FindAllAnagramsSource),
+        Relationship.ReducesTo(
+            (typeof(FruitIntoBasketsSolution), nameof(FruitIntoBasketsSolution.TotalFruitBySlidingWindow)),
+            typeof(SlidingWindowMaintenance),
+            SlidingWindowMaintenance.LongestWindow,
+            FruitIntoBasketsSource),
+        Relationship.ReducesTo(
+            (typeof(LongestRepeatingCharacterReplacementSolution),
+                nameof(LongestRepeatingCharacterReplacementSolution.LongestRunBySlidingWindowHashMap)),
+            typeof(SlidingWindowMaintenance),
+            SlidingWindowMaintenance.LongestWindow,
+            LongestRepeatingCharacterReplacementSource),
+        Relationship.ReducesTo(
+            (typeof(LongestRepeatingCharacterReplacementSolution),
+                nameof(LongestRepeatingCharacterReplacementSolution.LongestRunBySlidingWindowLetterCounts)),
+            typeof(SlidingWindowMaintenance),
+            SlidingWindowMaintenance.LongestWindow,
+            LongestRepeatingCharacterReplacementSource),
+        Relationship.ReducesTo(
+            (typeof(SubarrayProductLessThanKSolution),
+                nameof(SubarrayProductLessThanKSolution.CountSubarraysWithProductLessThanKBySlidingWindow)),
+            typeof(SlidingWindowMaintenance),
+            SlidingWindowMaintenance.CountingWindows,
+            SubarrayProductLessThanKSource),
 
         Relationship.ReducesTo(
             (typeof(ReplaceWordsSolution), nameof(ReplaceWordsSolution.ReplaceByTrieWalk)),

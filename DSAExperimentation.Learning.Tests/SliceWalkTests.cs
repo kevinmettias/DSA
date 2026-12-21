@@ -58,6 +58,17 @@ public sealed partial class SliceWalkTests
         "sqrtx",
     ];
 
+    private static IReadOnlyList<string> SlidingWindowSlugs { get; } =
+    [
+        "find-all-anagrams-in-a-string",
+        "fruit-into-baskets",
+        "longest-repeating-character-replacement",
+        "longest-substring-without-repeating-characters",
+        "minimum-window-substring",
+        "permutation-in-string",
+        "subarray-product-less-than-k",
+    ];
+
     private static IReadOnlyList<string> FoldSlugs { get; } =
     [
         "balanced-binary-tree",
@@ -280,7 +291,9 @@ public sealed partial class SliceWalkTests
             .Order(StringComparer.Ordinal)
             .ToList();
 
-        Assert.Equal(MonotoneSlugs, SlugsIn(StudyPages.BlindPagePath(ConceptFamily.BoundaryMaintenance)));
+        Assert.Equal(
+            MonotoneSlugs.Concat(SlidingWindowSlugs).Order(StringComparer.Ordinal).ToList(),
+            SlugsIn(StudyPages.BlindPagePath(ConceptFamily.BoundaryMaintenance)));
         Assert.Equal(curatedFoldSlugs, SlugsIn(StudyPages.BlindPagePath(ConceptFamily.RecursiveDecomposition)));
         Assert.Empty(SlugsIn(StudyPages.BlindPagePath(ConceptFamily.DependencyEvaluation)));
         Assert.Equal(curatedSlugs, SlugsIn(StudyPages.AllBlindPagePath));

@@ -37,6 +37,13 @@ using DSAExperimentation.LeetCode.Solutions.SoupServings;
 using DSAExperimentation.LeetCode.Solutions.StickersToSpellWord;
 using DSAExperimentation.LeetCode.Solutions.StoneGameIII;
 using DSAExperimentation.LeetCode.Solutions.WordBreakII;
+using DSAExperimentation.LeetCode.Solutions.FindAllAnagramsInAString;
+using DSAExperimentation.LeetCode.Solutions.FruitIntoBaskets;
+using DSAExperimentation.LeetCode.Solutions.LongestRepeatingCharacterReplacement;
+using DSAExperimentation.LeetCode.Solutions.LongestSubstringWithoutRepeatingCharacters;
+using DSAExperimentation.LeetCode.Solutions.MinimumWindowSubstring;
+using DSAExperimentation.LeetCode.Solutions.PermutationInString;
+using DSAExperimentation.LeetCode.Solutions.SubarrayProductLessThanK;
 using DSAExperimentation.LeetCode.Solutions.IPO;
 using DSAExperimentation.LeetCode.Solutions.KClosestPointsToOrigin;
 using DSAExperimentation.LeetCode.Solutions.KthLargestElement;
@@ -117,5 +124,12 @@ internal static class CuratedProblems
         typeof(New21GameSolution),
         typeof(StoneGameIIISolution),
         typeof(JumpGameVSolution),
+        typeof(LongestSubstringWithoutRepeatingCharactersSolution),
+        typeof(MinimumWindowSubstringSolution),
+        typeof(PermutationInStringSolution),
+        typeof(FindAllAnagramsInAStringSolution),
+        typeof(FruitIntoBasketsSolution),
+        typeof(LongestRepeatingCharacterReplacementSolution),
+        typeof(SubarrayProductLessThanKSolution),
     ];
 }

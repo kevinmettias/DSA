@@ -154,7 +154,42 @@ strategies whose code reaches it, or both.
 
 ## Problems
 
-- none
+### Counting windows
+
+- **[Subarray Product Less Than K](../Problems/subarray-product-less-than-k.md)** (`subarray-product-less-than-k`)
+  - constraints: 1 <= nums.length <= 3 * 10^4; 1 <= nums[i] <= 1000; 0 <= k <= 10^6
+  - `CountSubarraysWithProductLessThanKBySlidingWindow` [no role] — judged 112, differential 0, execution only 0, not applicable 0, skipped 7, failed 0
+
+### Fixed-size window
+
+- **[Find All Anagrams in a String](../Problems/find-all-anagrams-in-a-string.md)** (`find-all-anagrams-in-a-string`)
+  - constraints: 1 <= s.length, p.length <= 3 * 10^4; s and p consist of lowercase English letters.
+  - `FindAnagramIndicesBySlidingWindow` [no role] — judged 102, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Permutation in String](../Problems/permutation-in-string.md)** (`permutation-in-string`)
+  - constraints: 1 <= s1.length, s2.length <= 10^4; s1 and s2 consist of lowercase English letters.
+  - `HasPermutationBySlidingWindow` [no role] — judged 95, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+### Longest window
+
+- **[Fruit Into Baskets](../Problems/fruit-into-baskets.md)** (`fruit-into-baskets`)
+  - constraints: 1 <= fruits.length <= 10^5; 0 <= fruits[i] < fruits.length
+  - `TotalFruitBySlidingWindow` [no role] — judged 97, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Longest Repeating Character Replacement](../Problems/longest-repeating-character-replacement.md)** (`longest-repeating-character-replacement`)
+  - constraints: 1 <= s.length <= 10^5; s consists of only uppercase English letters.; 0 <= k <= s.length
+  - `LongestRunBySlidingWindowHashMap` [no role] — judged 104, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
+  - `LongestRunBySlidingWindowLetterCounts` [no role] — judged 104, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
+
+- **[Longest Substring Without Repeating Characters](../Problems/longest-substring-without-repeating-characters.md)** (`longest-substring-without-repeating-characters`)
+  - constraints: 0 <= s.length <= 10^5; s consists of English letters, digits, symbols and spaces.
+  - `FindLengthBySlidingWindowHashMap` [no role] — judged 36, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+### Shortest window
+
+- **[Minimum Window Substring](../Problems/minimum-window-substring.md)** (`minimum-window-substring`)
+  - constraints: m == s.length; n == t.length; 1 <= m, n <= 10^5; s and t consist of uppercase and lowercase English letters.
+  - `MinWindowBySlidingWindowHashMap` [no role] — judged 80, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Proposed applications
 

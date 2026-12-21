@@ -22,6 +22,7 @@ public sealed partial class SliceConceptSectionsTests
                 "Monotone boundary search",
                 "Prefix key index",
                 "Priority queue",
+                "Sliding-window maintenance",
                 "Suffix text index",
                 "Tree fold",
             ],
