@@ -255,6 +255,12 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= words.length <= 500; 1 <= words[i].length <= 10; words[i] consists of lowercase English letters.; k is in the range [1, The number of unique words[i]]
   - `TopKFrequentByMinHeap` [no role] — judged 90, differential 0, execution only 0, not applicable 0, skipped 2, failed 0
 
+### Bucketed priorities
+
+- **[Maximum Frequency Stack](../Problems/maximum-frequency-stack.md)** (`maximum-frequency-stack`)
+  - constraints: 0 <= val <= 10^9; At most 2 * 10^4 calls will be made to push and pop.; It is guaranteed that there will be at least one element in the stack before calling pop.
+  - `CreateByHashMapAndStack` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 ### Delayed re-entry
 
 - **[Task Scheduler](../Problems/task-scheduler.md)** (`task-scheduler`)
@@ -308,6 +314,10 @@ strategies whose code reaches it, or both.
 - **[Design Event Manager](../Problems/design-event-manager.md)** (`design-event-manager`)
   - constraints: 1 <= events.length <= 10^5; events[i] = [eventId, priority]; 1 <= eventId <= 10^9; 1 <= priority <= 10^9; All the values of eventId in events are unique.; 1 <= newPriority <= 10^9; For every call to updatePriority, eventId refers to an active event.; At most 10^5 calls in total will be made to updatePriority and pollHighest.
   - `CreateByLazyDeletionHeap` [no role] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Design Ride Sharing System](../Problems/design-ride-sharing-system.md)** (`design-ride-sharing-system`)
+  - constraints: 1 <= riderId, driverId <= 1000; Each riderId is unique among riders and is added at most once.; Each driverId is unique among drivers and is added at most once.; At most 1000 calls will be made in total to addRider​​​​​​​, addDriver, matchDriverWithRider, and cancelRider.
+  - `CreateByLazyDeletionQueue` [no role] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Design Task Manager](../Problems/design-task-manager.md)** (`design-task-manager`)
   - constraints: 1 <= tasks.length <= 10^5; 0 <= userId <= 10^5; 0 <= taskId <= 10^5; 0 <= priority <= 10^9; 0 <= newPriority <= 10^9; At most 2 * 10^5 calls will be made in total to add, edit, rmv, and execTop methods.; The input is generated such that taskId will be valid.

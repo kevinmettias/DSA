@@ -52,6 +52,15 @@ internal sealed record OrderedSet : Concept
         Change = "scanning the ordered values once finds maximal runs where each value is its predecessor plus one",
     };
 
+    // Keys are ordered by a priority tuple and removing the minimum ordered key evicts the
+    // least-recently or least-frequently used entry.
+    public static Variation EvictionOrder { get; } = new()
+    {
+        Concept = typeof(OrderedSet),
+        Title = "Eviction order",
+        Change = "keys are kept in a priority order where removing the minimum ordered key evicts the cache entry",
+    };
+
     // The static record (program S, S16): once the set stops changing it can be laid out as a sorted array and
     // searched by bisection, which drops the tree's nodes, links and rebalancing. The closest-nodes experiment
     // is the evidence: it flattens a search tree to its sorted order once and bisects it per query, against a

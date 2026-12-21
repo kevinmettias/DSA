@@ -66,12 +66,14 @@ it keeps.
 - [Frequencies of Shortest Supersequences](https://leetcode.com/problems/frequencies-of-shortest-supersequences/) · [study page](../Problems/frequencies-of-shortest-supersequences.md)
 - [Jump Game II](https://leetcode.com/problems/jump-game-ii/) · [study page](../Problems/jump-game-ii.md)
 - [Jump Game IV](https://leetcode.com/problems/jump-game-iv/) · [study page](../Problems/jump-game-iv.md)
+- [Jump Game VII](https://leetcode.com/problems/jump-game-vii/) · [study page](../Problems/jump-game-vii.md)
 - [Largest Color Value in a Directed Graph](https://leetcode.com/problems/largest-color-value-in-a-directed-graph/) · [study page](../Problems/largest-color-value-in-a-directed-graph.md)
 - [Loud and Rich](https://leetcode.com/problems/loud-and-rich/) · [study page](../Problems/loud-and-rich.md)
 - [Minimum Genetic Mutation](https://leetcode.com/problems/minimum-genetic-mutation/) · [study page](../Problems/minimum-genetic-mutation.md)
 - [Minimum Height Trees](https://leetcode.com/problems/minimum-height-trees/) · [study page](../Problems/minimum-height-trees.md)
 - [Minimum Moves to Reach Target in Grid](https://leetcode.com/problems/minimum-moves-to-reach-target-in-grid/) · [study page](../Problems/minimum-moves-to-reach-target-in-grid.md)
 - [Minimum One Bit Operations to Make Integers Zero](https://leetcode.com/problems/minimum-one-bit-operations-to-make-integers-zero/) · [study page](../Problems/minimum-one-bit-operations-to-make-integers-zero.md)
+- [Minimum Operations to Equalize Binary String](https://leetcode.com/problems/minimum-operations-to-equalize-binary-string/) · [study page](../Problems/minimum-operations-to-equalize-binary-string.md)
 - [Minimum Reverse Operations](https://leetcode.com/problems/minimum-reverse-operations/) · [study page](../Problems/minimum-reverse-operations.md)
 - [Number of Islands](https://leetcode.com/problems/number-of-islands/) · [study page](../Problems/number-of-islands.md)
 - [Open the Lock](https://leetcode.com/problems/open-the-lock/) · [study page](../Problems/open-the-lock.md)
@@ -110,6 +112,10 @@ it keeps.
 - [Top K Frequent Elements](https://leetcode.com/problems/top-k-frequent-elements/) · [study page](../Problems/top-k-frequent-elements.md)
 - [Top K Frequent Words](https://leetcode.com/problems/top-k-frequent-words/) · [study page](../Problems/top-k-frequent-words.md)
 
+### Bucketed priorities
+
+- [Maximum Frequency Stack](https://leetcode.com/problems/maximum-frequency-stack/) · [study page](../Problems/maximum-frequency-stack.md)
+
 ### Delayed re-entry
 
 - [Task Scheduler](https://leetcode.com/problems/task-scheduler/) · [study page](../Problems/task-scheduler.md)
@@ -134,6 +140,7 @@ it keeps.
 - [Design Auction System](https://leetcode.com/problems/design-auction-system/) · [study page](../Problems/design-auction-system.md)
 - [Design Authentication Manager](https://leetcode.com/problems/design-authentication-manager/) · [study page](../Problems/design-authentication-manager.md)
 - [Design Event Manager](https://leetcode.com/problems/design-event-manager/) · [study page](../Problems/design-event-manager.md)
+- [Design Ride Sharing System](https://leetcode.com/problems/design-ride-sharing-system/) · [study page](../Problems/design-ride-sharing-system.md)
 - [Design Task Manager](https://leetcode.com/problems/design-task-manager/) · [study page](../Problems/design-task-manager.md)
 - [Design a Food Rating System](https://leetcode.com/problems/design-a-food-rating-system/) · [study page](../Problems/design-a-food-rating-system.md)
 - [Design a Number Container System](https://leetcode.com/problems/design-a-number-container-system/) · [study page](../Problems/design-a-number-container-system.md)

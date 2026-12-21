@@ -72,7 +72,16 @@ internal sealed record PrefixKeyIndex : Concept
     public static Variation FixedDepthBitKey { get; } = new()
     {
         Concept = typeof(PrefixKeyIndex),
-        Title = "Fixed-depth bit key",
+        Title = "Fixed depth bit key",
         Change = "each node indexes two bit children over a fixed 32-bit key with no payload, so every lookup walks a constant-depth binary path",
+    };
+
+    // Keys are sorted lexicographically once, so every prefix query becomes a contiguous range
+    // boundary checked by adjacent comparisons rather than a trie descent.
+    public static Variation SortedPathKeys { get; } = new()
+    {
+        Concept = typeof(PrefixKeyIndex),
+        Title = "Sorted path keys",
+        Change = "keys are sorted lexicographically once, so every prefix query is a contiguous range boundary check instead of a trie descent",
     };
 }

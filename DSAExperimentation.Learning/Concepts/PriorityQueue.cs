@@ -73,6 +73,15 @@ internal sealed record PriorityQueue : Concept
         Change = "a released item is held out on cooldown and re-enters the queue once eligible, so each step takes the best item currently available",
     };
 
+    // Priorities are small integer frequencies kept in one bucket per priority, so the extreme
+    // bucket is read directly from the maintained maximum frequency.
+    public static Variation BucketedPriorities { get; } = new()
+    {
+        Concept = typeof(PriorityQueue),
+        Title = "Bucketed priorities",
+        Change = "priorities are small integer frequencies kept in one bucket per priority, so the extreme priority is read from the maintained maximum frequency",
+    };
+
     // The binary heap record (program S, S15): arity bound to two, the child and parent positions computed by
     // shifts, and the maintenance written for that shape. The heap-sift experiment is the evidence: it
     // measures the dedicated heap's sift against the general top-down walk over the same binary array.

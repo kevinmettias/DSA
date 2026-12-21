@@ -422,6 +422,10 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= arr.length <= 5 * 10^4; -10^8 <= arr[i] <= 10^8
   - `MinJumpsByBfsWithGroupPruning` [no role] — judged 59, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+- **[Jump Game VII](../Problems/jump-game-vii.md)** (`jump-game-vii`)
+  - constraints: 2 <= s.length <= 10^5; s[i] is either '0' or '1'.; s[0] == '0'; 1 <= minJump <= maxJump < s.length
+  - `CanReachByVisitedTrackingTraversal` [no role] — judged 49, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 - **[Largest Color Value in a Directed Graph](../Problems/largest-color-value-in-a-directed-graph.md)** (`largest-color-value-in-a-directed-graph`)
   - constraints: n == colors.length; m == edges.length; 1 <= n <= 10^5; 0 <= m <= 10^5; colors consists of lowercase English letters.; 0 <= aj, bj < n
   - `LargestPathValueByKahnsTopologicalSort` [no role] — judged 84, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
@@ -445,6 +449,10 @@ strategies whose code reaches it, or both.
 - **[Minimum One Bit Operations to Make Integers Zero](../Problems/minimum-one-bit-operations-to-make-integers-zero.md)** (`minimum-one-bit-operations-to-make-integers-zero`)
   - constraints: 0 <= n <= 10^9
   - `MinimumOneBitOperationsByBreadthFirstSearch` [no role] — judged 45, differential 0, execution only 0, not applicable 0, skipped 26, failed 0
+
+- **[Minimum Operations to Equalize Binary String](../Problems/minimum-operations-to-equalize-binary-string.md)** (`minimum-operations-to-equalize-binary-string`)
+  - constraints: 1 <= s.length <= 10^​​​​​​​5; s[i] is either '0' or '1'.; 1 <= k <= s.length
+  - `MinOperationsByMutationQueue` [no role] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Minimum Reverse Operations](../Problems/minimum-reverse-operations.md)** (`minimum-reverse-operations`)
   - constraints: 1 <= n <= 10^5; 0 <= p <= n - 1; 0 <= banned.length <= n - 1; 0 <= banned[i] <= n - 1; 1 <= k <= n; banned[i] != p; all values in banned are unique

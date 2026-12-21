@@ -666,6 +666,18 @@ using DSAExperimentation.LeetCode.Solutions.CountWaysToMakeArrayWithProduct;
 using DSAExperimentation.LeetCode.Solutions.CountNumberOfBalancedPermutations;
 using DSAExperimentation.LeetCode.Solutions.FindTheNumberOfWaysToPlacePeopleI;
 using DSAExperimentation.LeetCode.Solutions.FindTheNumberOfWaysToPlacePeopleII;
+using DSAExperimentation.LeetCode.Solutions.JumpGameVII;
+using DSAExperimentation.LeetCode.Solutions.MinimumOperationsToEqualizeBinaryString;
+using DSAExperimentation.LeetCode.Solutions.CountTheNumberOfGoodPartitions;
+using DSAExperimentation.LeetCode.Solutions.SplitTheArrayToMakeCoprimeProducts;
+using DSAExperimentation.LeetCode.Solutions.LRUCache;
+using DSAExperimentation.LeetCode.Solutions.LFUCache;
+using DSAExperimentation.LeetCode.Solutions.ExamRoom;
+using DSAExperimentation.LeetCode.Solutions.AllOneDataStructure;
+using DSAExperimentation.LeetCode.Solutions.DesignRideSharingSystem;
+using DSAExperimentation.LeetCode.Solutions.MaximumPartitionFactor;
+using DSAExperimentation.LeetCode.Solutions.MaximumFrequencyStack;
+using DSAExperimentation.LeetCode.Solutions.RemoveSubFoldersFromTheFilesystem;
 using DSAExperimentation.LeetCode.Solutions.IPO;
 using DSAExperimentation.LeetCode.Solutions.KClosestPointsToOrigin;
 using DSAExperimentation.LeetCode.Solutions.KthLargestElement;
@@ -2402,6 +2414,30 @@ internal static class CuratedProblemApplications
         "DSAExperimentation.LeetCode.Solutions/FindTheNumberOfWaysToPlacePeopleI/FindTheNumberOfWaysToPlacePeopleISolution.cs";
     private const string PlacePeopleIISource =
         "DSAExperimentation.LeetCode.Solutions/FindTheNumberOfWaysToPlacePeopleII/FindTheNumberOfWaysToPlacePeopleIISolution.cs";
+    private const string JumpGameVIISource =
+        "DSAExperimentation.LeetCode.Solutions/JumpGameVII/JumpGameVIISolution.cs";
+    private const string EqualizeBinarySource =
+        "DSAExperimentation.LeetCode.Solutions/MinimumOperationsToEqualizeBinaryString/MinimumOperationsToEqualizeBinaryStringSolution.cs";
+    private const string GoodPartitionsSource =
+        "DSAExperimentation.LeetCode.Solutions/CountTheNumberOfGoodPartitions/CountTheNumberOfGoodPartitionsSolution.cs";
+    private const string CoprimeSplitSource =
+        "DSAExperimentation.LeetCode.Solutions/SplitTheArrayToMakeCoprimeProducts/SplitTheArrayToMakeCoprimeProductsSolution.cs";
+    private const string LruCacheSource =
+        "DSAExperimentation.LeetCode.Solutions/LRUCache/LRUCacheSolution.cs";
+    private const string LfuCacheSource =
+        "DSAExperimentation.LeetCode.Solutions/LFUCache/LFUCacheSolution.cs";
+    private const string ExamRoomSource =
+        "DSAExperimentation.LeetCode.Solutions/ExamRoom/ExamRoomSolution.cs";
+    private const string AllOneSource =
+        "DSAExperimentation.LeetCode.Solutions/AllOneDataStructure/AllOneDataStructureSolution.cs";
+    private const string RideSharingSource =
+        "DSAExperimentation.LeetCode.Solutions/DesignRideSharingSystem/DesignRideSharingSystemSolution.cs";
+    private const string PartitionFactorSource =
+        "DSAExperimentation.LeetCode.Solutions/MaximumPartitionFactor/MaximumPartitionFactorSolution.cs";
+    private const string FrequencyStackSource =
+        "DSAExperimentation.LeetCode.Solutions/MaximumFrequencyStack/MaximumFrequencyStackSolution.cs";
+    private const string RemoveSubFoldersSource =
+        "DSAExperimentation.LeetCode.Solutions/RemoveSubFoldersFromTheFilesystem/RemoveSubFoldersFromTheFilesystemSolution.cs";
 
     internal static IReadOnlyList<Relationship> All { get; } =
     [
@@ -6071,6 +6107,71 @@ internal static class CuratedProblemApplications
             typeof(CandidateDominance),
             CandidateDominance.SweepExtremeBound,
             PlacePeopleIISource),
+        Relationship.ReducesTo(
+            (typeof(JumpGameVIISolution), nameof(JumpGameVIISolution.CanReachByVisitedTrackingTraversal)),
+            typeof(FrontierExploration),
+            FrontierExploration.LevelOrder,
+            JumpGameVIISource),
+        Relationship.ReducesTo(
+            (typeof(MinimumOperationsToEqualizeBinaryStringSolution),
+                nameof(MinimumOperationsToEqualizeBinaryStringSolution.MinOperationsByMutationQueue)),
+            typeof(FrontierExploration),
+            FrontierExploration.LevelOrder,
+            EqualizeBinarySource),
+        Relationship.ReducesTo(
+            (typeof(CountTheNumberOfGoodPartitionsSolution),
+                nameof(CountTheNumberOfGoodPartitionsSolution.CountGoodPartitionsByLastOccurrenceMerge)),
+            typeof(CandidateDominance),
+            CandidateDominance.SweepExtremeBound,
+            GoodPartitionsSource),
+        Relationship.ReducesTo(
+            (typeof(SplitTheArrayToMakeCoprimeProductsSolution),
+                nameof(SplitTheArrayToMakeCoprimeProductsSolution.FindValidSplitByPrimeLastOccurrence)),
+            typeof(CandidateDominance),
+            CandidateDominance.SweepExtremeBound,
+            CoprimeSplitSource),
+        Relationship.ReducesTo(
+            (typeof(LRUCacheSolution), nameof(LRUCacheSolution.CreateByLruCachePrimitive)),
+            typeof(OrderedSet),
+            OrderedSet.EvictionOrder,
+            LruCacheSource),
+        Relationship.ReducesTo(
+            (typeof(LFUCacheSolution), nameof(LFUCacheSolution.CreateByLfuCachePrimitive)),
+            typeof(OrderedSet),
+            OrderedSet.EvictionOrder,
+            LfuCacheSource),
+        Relationship.ReducesTo(
+            (typeof(ExamRoomSolution), nameof(ExamRoomSolution.CreateByBinarySearchDynamicArray)),
+            typeof(OrderedSet),
+            OrderedSet.NearestValue,
+            ExamRoomSource),
+        Relationship.ReducesTo(
+            (typeof(AllOneDataStructureSolution), nameof(AllOneDataStructureSolution.CreateByBucketedLinkedList)),
+            typeof(OrderedSet),
+            OrderedSet.RollingExtremes,
+            AllOneSource),
+        Relationship.ReducesTo(
+            (typeof(DesignRideSharingSystemSolution), nameof(DesignRideSharingSystemSolution.CreateByLazyDeletionQueue)),
+            typeof(PriorityQueue),
+            PriorityQueue.LazyRemoval,
+            RideSharingSource),
+        Relationship.ReducesTo(
+            (typeof(MaximumPartitionFactorSolution),
+                nameof(MaximumPartitionFactorSolution.MaxPartitionFactorByBinarySearchBipartiteCheck)),
+            typeof(MonotoneBoundarySearch),
+            MonotoneBoundarySearch.ComputedFeasibility,
+            PartitionFactorSource),
+        Relationship.ReducesTo(
+            (typeof(MaximumFrequencyStackSolution), nameof(MaximumFrequencyStackSolution.CreateByHashMapAndStack)),
+            typeof(PriorityQueue),
+            PriorityQueue.BucketedPriorities,
+            FrequencyStackSource),
+        Relationship.ReducesTo(
+            (typeof(RemoveSubFoldersFromTheFilesystemSolution),
+                nameof(RemoveSubFoldersFromTheFilesystemSolution.RemoveSubfoldersByMergeSortThenScan)),
+            typeof(PrefixKeyIndex),
+            PrefixKeyIndex.SortedPathKeys,
+            RemoveSubFoldersSource),
     ];
 
     private static Relationship Memoized(

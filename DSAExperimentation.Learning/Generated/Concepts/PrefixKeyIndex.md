@@ -274,7 +274,7 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= words.length <= 2000; 1 <= words[i].length <= 200; words[i] consists of lowercase English letters.; letter is a lowercase English letter.; At most 4 * 10^4 calls will be made to query.
   - `CreateByReversedTrie` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
-### Fixed-depth bit key
+### Fixed depth bit key
 
 - **[Count Pairs With XOR in a Range](../Problems/count-pairs-with-xor-in-a-range.md)** (`count-pairs-with-xor-in-a-range`)
   - constraints: 1 <= nums.length <= 2 * 10^4; 1 <= nums[i] <= 2 * 10^4; 1 <= low <= high <= 2 * 10^4
@@ -384,6 +384,12 @@ strategies whose code reaches it, or both.
 - **[Words Within Two Edits of Dictionary](../Problems/words-within-two-edits-of-dictionary.md)** (`words-within-two-edits-of-dictionary`)
   - constraints: 1 <= queries.length, dictionary.length <= 100; n == queries[i].length == dictionary[j].length; 1 <= n <= 100; All queries[i] and dictionary[j] are composed of lowercase English letters.
   - `FindMatchingQueriesByEditBudgetTrie` [no role] — judged 73, differential 0, execution only 0, not applicable 0, skipped 41, failed 0
+
+### Sorted path keys
+
+- **[Remove Sub-Folders from the Filesystem](../Problems/remove-sub-folders-from-the-filesystem.md)** (`remove-sub-folders-from-the-filesystem`)
+  - constraints: 1 <= folder.length <= 4 * 10^4; 2 <= folder[i].length <= 100; folder[i] contains only lowercase letters and '/'.; folder[i] always starts with the character '/'.; Each folder name is unique.
+  - `RemoveSubfoldersByMergeSortThenScan` [no role] — judged 92, differential 0, execution only 0, not applicable 0, skipped 2, failed 0
 
 ## Proposed applications
 

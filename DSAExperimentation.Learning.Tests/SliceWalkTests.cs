@@ -153,7 +153,8 @@ public sealed partial class SliceWalkTests
                 ("longest-common-subpath", MonotoneBoundarySearch.ComputedFeasibility),
                 ("shortest-subarray-to-be-removed-to-make-array-sorted", MonotoneBoundarySearch.ExplicitSortedSequence),
                 ("maximum-total-beauty-of-the-gardens", MonotoneBoundarySearch.ComputedFeasibility),
-                ("online-majority-element-in-subarray", MonotoneBoundarySearch.ExplicitSortedSequence)),
+                ("online-majority-element-in-subarray", MonotoneBoundarySearch.ExplicitSortedSequence),
+                ("maximum-partition-factor", MonotoneBoundarySearch.ComputedFeasibility)),
             ApplicationLinesOf(concept));
 
         AssertPageApplicationsAgreeWithTheCuration(concept);
@@ -494,6 +495,11 @@ public sealed partial class SliceWalkTests
                 .Append("longest-consecutive-sequence")
                 .Append("minimum-operations-to-equalize-subarrays")
                 .Append("shortest-distance-after-road-addition-queries-ii")
+                .Append("maximum-partition-factor")
+                .Append("lru-cache")
+                .Append("lfu-cache")
+                .Append("exam-room")
+                .Append("all-oone-data-structure")
                 .Order(StringComparer.Ordinal)
                 .ToList(),
             SlugsIn(StudyPages.BlindPagePath(ConceptFamily.BoundaryMaintenance)));

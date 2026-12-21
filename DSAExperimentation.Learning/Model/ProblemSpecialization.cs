@@ -692,6 +692,18 @@ using DSAExperimentation.LeetCode.Solutions.CountWaysToMakeArrayWithProduct;
 using DSAExperimentation.LeetCode.Solutions.CountNumberOfBalancedPermutations;
 using DSAExperimentation.LeetCode.Solutions.FindTheNumberOfWaysToPlacePeopleI;
 using DSAExperimentation.LeetCode.Solutions.FindTheNumberOfWaysToPlacePeopleII;
+using DSAExperimentation.LeetCode.Solutions.JumpGameVII;
+using DSAExperimentation.LeetCode.Solutions.MinimumOperationsToEqualizeBinaryString;
+using DSAExperimentation.LeetCode.Solutions.CountTheNumberOfGoodPartitions;
+using DSAExperimentation.LeetCode.Solutions.SplitTheArrayToMakeCoprimeProducts;
+using DSAExperimentation.LeetCode.Solutions.LRUCache;
+using DSAExperimentation.LeetCode.Solutions.LFUCache;
+using DSAExperimentation.LeetCode.Solutions.ExamRoom;
+using DSAExperimentation.LeetCode.Solutions.AllOneDataStructure;
+using DSAExperimentation.LeetCode.Solutions.DesignRideSharingSystem;
+using DSAExperimentation.LeetCode.Solutions.MaximumPartitionFactor;
+using DSAExperimentation.LeetCode.Solutions.MaximumFrequencyStack;
+using DSAExperimentation.LeetCode.Solutions.RemoveSubFoldersFromTheFilesystem;
 
 namespace DSAExperimentation.Learning.Model;
 
@@ -5321,6 +5333,99 @@ internal static class ProblemSpecializations
             "Sorted point sequence with running maximum y bound",
             "Scan from each point, increment count on visible points and raise maxY",
             "Per-pair scan over all intermediate points"),
+        FrontierEntry(
+            typeof(JumpGameVIISolution),
+            "BFS over reachable zero positions with a prefix of visited indices skipped in each jump window",
+            "Decide whether the last index is reachable by min/max length jumps on allowed zero positions",
+            "O(n) time, O(n) space",
+            "Every jump lands on a zero within a range of indices, so tracking visited positions and skipping already-seen ranges visits each index once.",
+            "Unmemoized recursion re-explores overlapping windows exponentially; a prefix-sum zero count with binary search also tracks reachability in O(n log n)."),
+        FrontierEntry(
+            typeof(MinimumOperationsToEqualizeBinaryStringSolution),
+            "BFS over zero-count states: each operation changes zero count by flipping some ones and zeros within flipCount bounds",
+            "Find minimum operations to flip exactly k bits and reach an all-ones binary string",
+            "O(n) states time, O(n) space",
+            "The string state relevant to the target is just its number of zeros, and each legal operation transitions zero counts within a bounded range, so BFS finds minimum flips.",
+            "Explicit graph reduction builds the same zero-count graph; DP over zero counts with interval transitions gives the same shortest path without a queue."),
+        CandidateDominanceEntry(
+            typeof(CountTheNumberOfGoodPartitionsSolution),
+            "Scan array tracking running maximum last occurrence; indices where running max equals current index force cut positions",
+            "Count partitions where every value stays within one contiguous segment",
+            "O(n) time, O(n) space",
+            "A cut is legal only after every value seen so far has its last occurrence behind it, so the running maximum last occurrence identifies all forced boundary positions.",
+            "Enumerating all 2^(n-1) cut subsets is exponential; interval merging computes the same forced boundaries.",
+            "Precomputed last-occurrence map with running maximum bound",
+            "Advance index updating maxLastOccurrence and count forced closes where maxLastOccurrence equals index",
+            "Brute-force subset enumeration of cut positions"),
+        CandidateDominanceEntry(
+            typeof(SplitTheArrayToMakeCoprimeProductsSolution),
+            "Track each prime's last occurrence and running maximum; split where the furthest last prime occurrence is left of the cut",
+            "Find the earliest split whose two side products share no common prime factor",
+            "O(n log(maxValue)) time, O(n) space",
+            "The two sides share a factor exactly when some prime occurs on both sides, so a running maximum of last occurrences tells precisely where no prime crosses the cut.",
+            "BigInteger prefix/suffix products with gcd per split are costly and overflow scale; factorizing every element is necessary for the prime boundary view.",
+            "Prime last-occurrence map with running maximum boundary",
+            "Factor each number, update last occurrences, and stop at the first index where running max last occurrence is at most current index",
+            "Multiplying prefixes and suffixes then taking GCD at every split"),
+        OrderedSetEntry(
+            typeof(LRUCacheSolution),
+            "Hash map stores entries in a recency-ordered set; get/put move entries to most recent and overflow evicts the minimum ordered key",
+            "Implement a fixed-capacity LRU cache with O(1) get and put",
+            "O(1) time per operation, O(capacity) space",
+            "Eviction always removes the least-recently used key, which an ordered set keyed by last-use timestamp reads as its minimum in O(1).",
+            "A plain dictionary with linear scan for the oldest key is O(capacity) per eviction; a doubly linked list plus map is another O(1) implementation."),
+        OrderedSetEntry(
+            typeof(LFUCacheSolution),
+            "Ordered set keys entries by (frequency, last-use) so minimum-frequency least-recent entries evict first",
+            "Implement a fixed-capacity LFU cache with tie-breaking by least recent use",
+            "O(log capacity) per operation, O(capacity) space",
+            "The eviction victim is the minimum under the total order of frequency then recency, which an ordered set exposes at its front.",
+            "Frequency buckets with doubly linked lists give O(1) operations; a dictionary linear scan is O(capacity) per eviction."),
+        OrderedSetEntry(
+            typeof(ExamRoomSolution),
+            "Dynamic sorted occupied-seat array finds the largest gap between neighbors for seat placement",
+            "Assign seats to maximize distance from the nearest occupied seat",
+            "O(n) insertion/search or O(log n) with balanced structure, O(n) space",
+            "The best seat always lies at the midpoint of the largest gap between consecutive occupied seats, so ordered neighbor queries identify the target gap.",
+            "A max-heap of gaps with lazy invalidation gives O(log n) per seat; rescanning all seats per call is O(n^2)."),
+        OrderedSetEntry(
+            typeof(AllOneDataStructureSolution),
+            "Bucketed doubly linked list tracks keys at each count so min and max count buckets are at the ends",
+            "Support increment/decrement key counts and O(1) min/max key lookup",
+            "O(1) per operation, O(distinct keys) space",
+            "Both extreme keys live in the first and last count buckets, which a maintained ordered bucket list reads directly without scanning keys.",
+            "A dictionary scan over all keys per min/max query is O(n); an ordered set of (count, key) pairs gives O(log n) operations."),
+        HeapEntry(
+            typeof(DesignRideSharingSystemSolution),
+            "Lazy-deletion queues of waiting riders and available drivers skip cancelled entries at their heads",
+            "Support adding, cancelling, and greedily matching riders with drivers",
+            "O(1) amortized per operation, O(n) space",
+            "Cancellation marks entries stale instead of removing from the middle, and matching only ever consumes queue heads, so stale entries are discarded lazily.",
+            "Direct list removal on cancel is O(n); a set-based queue can remove cancelled entries eagerly at O(log n)."),
+        BoundaryEntry(
+            typeof(MaximumPartitionFactorSolution),
+            "Binary search the maximum factor where the graph of pairs closer than the factor is bipartite",
+            "Maximize the minimum same-group pairwise Manhattan distance in a two-way partition",
+            "O(log D × (n^2 + n α(n))) time, O(n^2) space",
+            "A candidate factor is feasible iff pairs closer than it can be 2-colored without conflict, and feasibility is monotone in the factor.",
+            "Linear scan over all candidate distances repeats bipartite checks; DSU with parity checks bipartiteness per probe."),
+        HeapEntry(
+            typeof(MaximumFrequencyStackSolution),
+            "Hash map counts values and per-frequency stacks hold values in push order; pop takes the top of the highest non-empty frequency stack",
+            "Support push and pop-max-frequency with recency tie-breaking",
+            "O(1) time per operation, O(n) space",
+            "Frequencies only increase on push, so a max-frequency counter and one stack per frequency yield the most frequent most-recent value from a single bucket.",
+            "A max-heap keyed by frequency and recency gives O(log n) per operation; rescanning all values on pop is O(n)."),
+        TrieEntry(
+            typeof(RemoveSubFoldersFromTheFilesystemSolution),
+            "Sort folder paths lexicographically; a path is a subfolder exactly when it extends the last kept path with a slash",
+            "Remove every folder path that is a descendant of another listed folder",
+            "O(n log n × path length) time, O(n) space",
+            "Sorting keys places every descendant immediately after its ancestor and before any non-descendant, so a single adjacent prefix check filters subfolders.",
+            "Building a folder trie gives linear insertion and traversal but O(total path length) nodes; checking every pair is O(n^2).",
+            "Lexicographically sorted path key array",
+            "Scan sorted keys comparing each against the last kept ancestor prefix",
+            "Pairwise path containment scan, per-path traversal of a folder trie"),
     ];
 
     internal static ProblemSpecialization? Of(Type solutionType) =>
@@ -5364,7 +5469,10 @@ internal static class ProblemSpecializations
         string change,
         string? complexity = null,
         string? whyTheStructureFits = null,
-        string? alternativesAndMismatches = null) =>
+        string? alternativesAndMismatches = null,
+        string? representation = null,
+        string? evaluationStrategy = null,
+        string? eliminatedMachinery = null) =>
         new(
             solutionType,
             PrefixKeyIndexChain,
@@ -5373,9 +5481,9 @@ internal static class ProblemSpecializations
             "Finite alphabet",
             "One letter per edge",
             algebra,
-            "Trie nodes with letter-indexed child stores",
-            "Walk the key or pattern down the trie",
-            "Repeated string prefix scans",
+            representation ?? "Trie nodes with letter-indexed child stores",
+            evaluationStrategy ?? "Walk the key or pattern down the trie",
+            eliminatedMachinery ?? "Repeated string prefix scans",
             "Direct trie insertion and lookup",
             complexity ?? "O(total key length) build, O(pattern length) lookup",
             change,

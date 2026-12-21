@@ -666,6 +666,18 @@ using DSAExperimentation.LeetCode.Solutions.CountWaysToMakeArrayWithProduct;
 using DSAExperimentation.LeetCode.Solutions.CountNumberOfBalancedPermutations;
 using DSAExperimentation.LeetCode.Solutions.FindTheNumberOfWaysToPlacePeopleI;
 using DSAExperimentation.LeetCode.Solutions.FindTheNumberOfWaysToPlacePeopleII;
+using DSAExperimentation.LeetCode.Solutions.JumpGameVII;
+using DSAExperimentation.LeetCode.Solutions.MinimumOperationsToEqualizeBinaryString;
+using DSAExperimentation.LeetCode.Solutions.CountTheNumberOfGoodPartitions;
+using DSAExperimentation.LeetCode.Solutions.SplitTheArrayToMakeCoprimeProducts;
+using DSAExperimentation.LeetCode.Solutions.LRUCache;
+using DSAExperimentation.LeetCode.Solutions.LFUCache;
+using DSAExperimentation.LeetCode.Solutions.ExamRoom;
+using DSAExperimentation.LeetCode.Solutions.AllOneDataStructure;
+using DSAExperimentation.LeetCode.Solutions.DesignRideSharingSystem;
+using DSAExperimentation.LeetCode.Solutions.MaximumPartitionFactor;
+using DSAExperimentation.LeetCode.Solutions.MaximumFrequencyStack;
+using DSAExperimentation.LeetCode.Solutions.RemoveSubFoldersFromTheFilesystem;
 using DSAExperimentation.LeetCode.Solutions.IPO;
 using DSAExperimentation.LeetCode.Solutions.KClosestPointsToOrigin;
 using DSAExperimentation.LeetCode.Solutions.KthLargestElement;
@@ -1375,5 +1387,17 @@ internal static class CuratedProblems
         typeof(CountNumberOfBalancedPermutationsSolution),
         typeof(FindTheNumberOfWaysToPlacePeopleISolution),
         typeof(FindTheNumberOfWaysToPlacePeopleIISolution),
+        typeof(JumpGameVIISolution),
+        typeof(MinimumOperationsToEqualizeBinaryStringSolution),
+        typeof(CountTheNumberOfGoodPartitionsSolution),
+        typeof(SplitTheArrayToMakeCoprimeProductsSolution),
+        typeof(LRUCacheSolution),
+        typeof(LFUCacheSolution),
+        typeof(ExamRoomSolution),
+        typeof(AllOneDataStructureSolution),
+        typeof(DesignRideSharingSystemSolution),
+        typeof(MaximumPartitionFactorSolution),
+        typeof(MaximumFrequencyStackSolution),
+        typeof(RemoveSubFoldersFromTheFilesystemSolution),
     ];
 }

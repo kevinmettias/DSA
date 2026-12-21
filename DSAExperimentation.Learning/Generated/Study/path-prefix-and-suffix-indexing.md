@@ -25,7 +25,7 @@ structure it uses.
 - [Implement Trie (Prefix Tree)](https://leetcode.com/problems/implement-trie-prefix-tree/) · [study page](../Problems/implement-trie-prefix-tree.md)
 - [Stream of Characters](https://leetcode.com/problems/stream-of-characters/) · [study page](../Problems/stream-of-characters.md)
 
-### Fixed-depth bit key
+### Fixed depth bit key
 
 - [Count Pairs With XOR in a Range](https://leetcode.com/problems/count-pairs-with-xor-in-a-range/) · [study page](../Problems/count-pairs-with-xor-in-a-range.md)
 - [Maximum Genetic Difference Query](https://leetcode.com/problems/maximum-genetic-difference-query/) · [study page](../Problems/maximum-genetic-difference-query.md)
@@ -59,6 +59,10 @@ structure it uses.
 - [Word Break II](https://leetcode.com/problems/word-break-ii/) · [study page](../Problems/word-break-ii.md)
 - [Word Search II](https://leetcode.com/problems/word-search-ii/) · [study page](../Problems/word-search-ii.md)
 - [Words Within Two Edits of Dictionary](https://leetcode.com/problems/words-within-two-edits-of-dictionary/) · [study page](../Problems/words-within-two-edits-of-dictionary.md)
+
+### Sorted path keys
+
+- [Remove Sub-Folders from the Filesystem](https://leetcode.com/problems/remove-sub-folders-from-the-filesystem/) · [study page](../Problems/remove-sub-folders-from-the-filesystem.md)
 
 ## [Suffix text index](../Concepts/SuffixTextIndex.md)
 

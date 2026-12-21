@@ -368,6 +368,10 @@ strategies whose code reaches it, or both.
   - constraints: n == tasks.length; m == workers.length; 1 <= n, m <= 5 * 10^4; 0 <= pills <= m; 0 <= tasks[i], workers[j], strength <= 10^9
   - `MaxTaskAssignmentByPredicateSearch` [Reference] — judged 119, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+- **[Maximum Partition Factor](../Problems/maximum-partition-factor.md)** (`maximum-partition-factor`)
+  - constraints: 2 <= points.length <= 500; points[i] = [xi, yi]; -10^8 <= xi, yi <= 10^8
+  - `MaxPartitionFactorByBinarySearchBipartiteCheck` [Composed] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 - **[Maximum Total Beauty of the Gardens](../Problems/maximum-total-beauty-of-the-gardens.md)** (`maximum-total-beauty-of-the-gardens`)
   - constraints: 1 <= flowers.length <= 10^5; 1 <= flowers[i], target <= 10^5; 1 <= newFlowers <= 10^10; 1 <= full, partial <= 10^5
   - `MaximumBeautyBySortAndBinarySearch` [Reference] — judged 106, differential 0, execution only 0, not applicable 0, skipped 7, failed 0

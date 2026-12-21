@@ -238,6 +238,16 @@ strategies whose code reaches it, or both.
   - constraints: 0 <= nums.length <= 10^5; -10^9 <= nums[i] <= 10^9
   - `LongestConsecutiveBySortedScan` [no role] — judged 121, differential 0, execution only 0, not applicable 0, skipped 12, failed 0
 
+### Eviction order
+
+- **[LFU Cache](../Problems/lfu-cache.md)** (`lfu-cache`)
+  - constraints: 1 <= capacity <= 10^4; 0 <= key <= 10^5; 0 <= value <= 10^9; At most 2 * 10^5 calls will be made to get and put.
+  - `CreateByLfuCachePrimitive` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[LRU Cache](../Problems/lru-cache.md)** (`lru-cache`)
+  - constraints: 1 <= capacity <= 3000; 0 <= key <= 10^4; 0 <= value <= 10^5; At most 2 * 10^5 calls will be made to get and put.
+  - `CreateByLruCachePrimitive` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 ### Nearest value
 
 - **[Closest Nodes Queries in a Binary Search Tree](../Problems/closest-nodes-queries-in-a-binary-search-tree.md)** (`closest-nodes-queries-in-a-binary-search-tree`)
@@ -251,6 +261,10 @@ strategies whose code reaches it, or both.
 - **[Data Stream as Disjoint Intervals](../Problems/data-stream-as-disjoint-intervals.md)** (`data-stream-as-disjoint-intervals`)
   - constraints: 0 <= value <= 10^4; At most 3 * 10^4 calls will be made to addNum and getIntervals.; At most 10^2 calls will be made to getIntervals.
   - `CreateByIntervalSetMerge` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Exam Room](../Problems/exam-room.md)** (`exam-room`)
+  - constraints: 1 <= n <= 10^9; It is guaranteed that there is a student sitting at seat p.; At most 10^4 calls will be made to seat and leave.
+  - `CreateByBinarySearchDynamicArray` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Find Servers That Handled Most Number of Requests](../Problems/find-servers-that-handled-most-number-of-requests.md)** (`find-servers-that-handled-most-number-of-requests`)
   - constraints: 1 <= k <= 10^5; 1 <= arrival.length, load.length <= 10^5; arrival.length == load.length; 1 <= arrival[i], load[i] <= 10^9; arrival is strictly increasing.
@@ -307,6 +321,10 @@ strategies whose code reaches it, or both.
   - `MinOperationsByMergeSortTree` [no role] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Rolling extremes
+
+- **[All O`one Data Structure](../Problems/all-oone-data-structure.md)** (`all-oone-data-structure`)
+  - constraints: 1 <= key.length <= 10; key consists of lowercase English letters.; It is guaranteed that for each call to dec, key is existing in the data structure.; At most 5 * 10^4 calls will be made to inc, dec, getMaxKey, and getMinKey.
+  - `CreateByBucketedLinkedList` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Design Movie Rental System](../Problems/design-movie-rental-system.md)** (`design-movie-rental-system`)
   - constraints: 1 <= n <= 3 * 10^5; 1 <= entries.length <= 10^5; 0 <= shopi < n; 1 <= moviei, pricei <= 10^4; Each shop carries at most one copy of a movie moviei.; At most 10^5 calls in total will be made to search, rent, drop and report.

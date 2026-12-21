@@ -36,6 +36,7 @@ the rule or the sweep it names.
 - [Longest Common Subpath](https://leetcode.com/problems/longest-common-subpath/) · [study page](../Problems/longest-common-subpath.md)
 - [Maximize the Minimum Powered City](https://leetcode.com/problems/maximize-the-minimum-powered-city/) · [study page](../Problems/maximize-the-minimum-powered-city.md)
 - [Maximum Number of Tasks You Can Assign](https://leetcode.com/problems/maximum-number-of-tasks-you-can-assign/) · [study page](../Problems/maximum-number-of-tasks-you-can-assign.md)
+- [Maximum Partition Factor](https://leetcode.com/problems/maximum-partition-factor/) · [study page](../Problems/maximum-partition-factor.md)
 - [Maximum Total Beauty of the Gardens](https://leetcode.com/problems/maximum-total-beauty-of-the-gardens/) · [study page](../Problems/maximum-total-beauty-of-the-gardens.md)
 - [Minimize the Maximum of Two Arrays](https://leetcode.com/problems/minimize-the-maximum-of-two-arrays/) · [study page](../Problems/minimize-the-maximum-of-two-arrays.md)
 - [Nth Magical Number](https://leetcode.com/problems/nth-magical-number/) · [study page](../Problems/nth-magical-number.md)
@@ -81,11 +82,17 @@ the rule or the sweep it names.
 
 - [Longest Consecutive Sequence](https://leetcode.com/problems/longest-consecutive-sequence/) · [study page](../Problems/longest-consecutive-sequence.md)
 
+### Eviction order
+
+- [LFU Cache](https://leetcode.com/problems/lfu-cache/) · [study page](../Problems/lfu-cache.md)
+- [LRU Cache](https://leetcode.com/problems/lru-cache/) · [study page](../Problems/lru-cache.md)
+
 ### Nearest value
 
 - [Closest Nodes Queries in a Binary Search Tree](https://leetcode.com/problems/closest-nodes-queries-in-a-binary-search-tree/) · [study page](../Problems/closest-nodes-queries-in-a-binary-search-tree.md)
 - [Count Integers in Intervals](https://leetcode.com/problems/count-integers-in-intervals/) · [study page](../Problems/count-integers-in-intervals.md)
 - [Data Stream as Disjoint Intervals](https://leetcode.com/problems/data-stream-as-disjoint-intervals/) · [study page](../Problems/data-stream-as-disjoint-intervals.md)
+- [Exam Room](https://leetcode.com/problems/exam-room/) · [study page](../Problems/exam-room.md)
 - [Find Servers That Handled Most Number of Requests](https://leetcode.com/problems/find-servers-that-handled-most-number-of-requests/) · [study page](../Problems/find-servers-that-handled-most-number-of-requests.md)
 - [Implement Router](https://leetcode.com/problems/implement-router/) · [study page](../Problems/implement-router.md)
 - [Insert Interval](https://leetcode.com/problems/insert-interval/) · [study page](../Problems/insert-interval.md)
@@ -105,6 +112,7 @@ the rule or the sweep it names.
 
 ### Rolling extremes
 
+- [All O`one Data Structure](https://leetcode.com/problems/all-oone-data-structure/) · [study page](../Problems/all-oone-data-structure.md)
 - [Design Movie Rental System](https://leetcode.com/problems/design-movie-rental-system/) · [study page](../Problems/design-movie-rental-system.md)
 
 ## [Lower bound over a sorted array](../Concepts/LowerBoundSearch.md)

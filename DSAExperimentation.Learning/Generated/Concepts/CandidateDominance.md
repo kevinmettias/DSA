@@ -347,6 +347,10 @@ strategies whose code reaches it, or both.
 
 ### Sweep extreme bound
 
+- **[Count the Number of Good Partitions](../Problems/count-the-number-of-good-partitions.md)** (`count-the-number-of-good-partitions`)
+  - constraints: 1 <= nums.length <= 10^5; 1 <= nums[i] <= 10^9
+  - `CountGoodPartitionsByLastOccurrenceMerge` [no role] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 - **[Find the Number of Ways to Place People I](../Problems/find-the-number-of-ways-to-place-people-i.md)** (`find-the-number-of-ways-to-place-people-i`)
   - constraints: 2 <= n <= 50; points[i].length == 2; 0 <= points[i][0], points[i][1] <= 50; All points[i] are distinct.
   - `CountPairsBySortedSweep` [no role] — judged 105, differential 0, execution only 0, not applicable 0, skipped 6, failed 0
@@ -354,6 +358,10 @@ strategies whose code reaches it, or both.
 - **[Find the Number of Ways to Place People II](../Problems/find-the-number-of-ways-to-place-people-ii.md)** (`find-the-number-of-ways-to-place-people-ii`)
   - constraints: 2 <= n <= 1000; points[i].length == 2; -10^9 <= points[i][0], points[i][1] <= 10^9; All points[i] are distinct.
   - `CountPairsBySortedSweep` [no role] — judged 114, differential 0, execution only 0, not applicable 0, skipped 2, failed 0
+
+- **[Split the Array to Make Coprime Products](../Problems/split-the-array-to-make-coprime-products.md)** (`split-the-array-to-make-coprime-products`)
+  - constraints: n == nums.length; 1 <= n <= 10^4; 1 <= nums[i] <= 10^6
+  - `FindValidSplitByPrimeLastOccurrence` [no role] — judged 101, differential 0, execution only 0, not applicable 0, skipped 3, failed 0
 
 ### Window maximum
 

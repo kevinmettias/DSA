@@ -73,8 +73,10 @@ group under the concept's variations, each named for the order it keeps.
 
 ### Sweep extreme bound
 
+- [Count the Number of Good Partitions](https://leetcode.com/problems/count-the-number-of-good-partitions/) · [study page](../Problems/count-the-number-of-good-partitions.md)
 - [Find the Number of Ways to Place People I](https://leetcode.com/problems/find-the-number-of-ways-to-place-people-i/) · [study page](../Problems/find-the-number-of-ways-to-place-people-i.md)
 - [Find the Number of Ways to Place People II](https://leetcode.com/problems/find-the-number-of-ways-to-place-people-ii/) · [study page](../Problems/find-the-number-of-ways-to-place-people-ii.md)
+- [Split the Array to Make Coprime Products](https://leetcode.com/problems/split-the-array-to-make-coprime-products/) · [study page](../Problems/split-the-array-to-make-coprime-products.md)
 
 ### Window maximum
 
