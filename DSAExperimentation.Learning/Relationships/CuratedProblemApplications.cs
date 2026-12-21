@@ -1,10 +1,22 @@
+using DSAExperimentation.LeetCode.Solutions.AllPossibleFullBinaryTrees;
 using DSAExperimentation.LeetCode.Solutions.BestTimeToBuyAndSellStockIII;
+using DSAExperimentation.LeetCode.Solutions.CherryPickup;
 using DSAExperimentation.LeetCode.Solutions.ClimbingStairs;
+using DSAExperimentation.LeetCode.Solutions.ClimbingStairsII;
 using DSAExperimentation.LeetCode.Solutions.CoinChange;
+using DSAExperimentation.LeetCode.Solutions.CoinChangeII;
+using DSAExperimentation.LeetCode.Solutions.CombinationSumIV;
 using DSAExperimentation.LeetCode.Solutions.CountingWordsWithAGivenPrefix;
+using DSAExperimentation.LeetCode.Solutions.DecodeWays;
 using DSAExperimentation.LeetCode.Solutions.DesignAddAndSearchWordsDataStructure;
+using DSAExperimentation.LeetCode.Solutions.DistinctSubsequences;
+using DSAExperimentation.LeetCode.Solutions.EditDistance;
 using DSAExperimentation.LeetCode.Solutions.ExtraCharactersInAString;
+using DSAExperimentation.LeetCode.Solutions.FibonacciNumber;
+using DSAExperimentation.LeetCode.Solutions.HouseRobberII;
 using DSAExperimentation.LeetCode.Solutions.HouseRobberIII;
+using DSAExperimentation.LeetCode.Solutions.HouseRobberV;
+using DSAExperimentation.LeetCode.Solutions.TargetSum;
 using DSAExperimentation.Learning.Concepts;
 using DSAExperimentation.Learning.Model;
 
@@ -36,6 +48,42 @@ internal static class CuratedProblemApplications
 
     private const string HouseRobberIIISource =
         "DSAExperimentation.LeetCode.Solutions/HouseRobberIII/HouseRobberIIISolution.cs";
+
+    private const string AllPossibleFullBinaryTreesSource =
+        "DSAExperimentation.LeetCode.Solutions/AllPossibleFullBinaryTrees/AllPossibleFullBinaryTreesSolution.cs";
+
+    private const string CherryPickupSource =
+        "DSAExperimentation.LeetCode.Solutions/CherryPickup/CherryPickupSolution.cs";
+
+    private const string ClimbingStairsIISource =
+        "DSAExperimentation.LeetCode.Solutions/ClimbingStairsII/ClimbingStairsIISolution.cs";
+
+    private const string CoinChangeIISource =
+        "DSAExperimentation.LeetCode.Solutions/CoinChangeII/CoinChangeIISolution.cs";
+
+    private const string CombinationSumIVSource =
+        "DSAExperimentation.LeetCode.Solutions/CombinationSumIV/CombinationSumIVSolution.cs";
+
+    private const string DecodeWaysSource =
+        "DSAExperimentation.LeetCode.Solutions/DecodeWays/DecodeWaysSolution.cs";
+
+    private const string DistinctSubsequencesSource =
+        "DSAExperimentation.LeetCode.Solutions/DistinctSubsequences/DistinctSubsequencesSolution.cs";
+
+    private const string EditDistanceSource =
+        "DSAExperimentation.LeetCode.Solutions/EditDistance/EditDistanceSolution.cs";
+
+    private const string FibonacciNumberSource =
+        "DSAExperimentation.LeetCode.Solutions/FibonacciNumber/FibonacciNumberSolution.cs";
+
+    private const string HouseRobberIISource =
+        "DSAExperimentation.LeetCode.Solutions/HouseRobberII/HouseRobberIISolution.cs";
+
+    private const string HouseRobberVSource =
+        "DSAExperimentation.LeetCode.Solutions/HouseRobberV/HouseRobberVSolution.cs";
+
+    private const string TargetSumSource =
+        "DSAExperimentation.LeetCode.Solutions/TargetSum/TargetSumSolution.cs";
 
     internal static IReadOnlyList<Relationship> All { get; } =
     [
@@ -105,5 +153,62 @@ internal static class CuratedProblemApplications
             typeof(BinaryTreeFold),
             BinaryTreeFold.IncludeExcludeOptimum,
             HouseRobberIIISource),
+
+        Memoized(
+            (typeof(AllPossibleFullBinaryTreesSolution),
+                nameof(AllPossibleFullBinaryTreesSolution.AllPossibleFullBinaryTreesByMemoizedNodeCount)),
+            MemoizedRecurrence.DictionaryStates,
+            AllPossibleFullBinaryTreesSource),
+        Memoized(
+            (typeof(CherryPickupSolution), nameof(CherryPickupSolution.MaxCherriesByMemoizedRecursion)),
+            MemoizedRecurrence.DictionaryStates,
+            CherryPickupSource),
+        Memoized(
+            (typeof(ClimbingStairsIISolution), nameof(ClimbingStairsIISolution.MinCostByMemoizedRecurrence)),
+            MemoizedRecurrence.DictionaryStates,
+            ClimbingStairsIISource),
+        Memoized(
+            (typeof(CoinChangeIISolution), nameof(CoinChangeIISolution.CountCombinationsByMemoizedTopDown)),
+            MemoizedRecurrence.DictionaryStates,
+            CoinChangeIISource),
+        Memoized(
+            (typeof(CombinationSumIVSolution), nameof(CombinationSumIVSolution.CountCombinationsByMemoizedRecursion)),
+            MemoizedRecurrence.DictionaryStates,
+            CombinationSumIVSource),
+        Memoized(
+            (typeof(DecodeWaysSolution), nameof(DecodeWaysSolution.CountDecodingsByMemoization)),
+            MemoizedRecurrence.DictionaryStates,
+            DecodeWaysSource),
+        Memoized(
+            (typeof(DistinctSubsequencesSolution),
+                nameof(DistinctSubsequencesSolution.CountDistinctSubsequencesByMemoizedRecursion)),
+            MemoizedRecurrence.DictionaryStates,
+            DistinctSubsequencesSource),
+        Memoized(
+            (typeof(EditDistanceSolution), nameof(EditDistanceSolution.MinDistanceByMemoizedRecurrence)),
+            MemoizedRecurrence.DictionaryStates,
+            EditDistanceSource),
+        Memoized(
+            (typeof(FibonacciNumberSolution), nameof(FibonacciNumberSolution.FibByMemoizedTopDown)),
+            MemoizedRecurrence.DictionaryStates,
+            FibonacciNumberSource),
+        Memoized(
+            (typeof(HouseRobberIISolution), nameof(HouseRobberIISolution.RobByMemoizedRecursion)),
+            MemoizedRecurrence.DictionaryStates,
+            HouseRobberIISource),
+        Memoized(
+            (typeof(HouseRobberVSolution), nameof(HouseRobberVSolution.MaxAmountByMemoization)),
+            MemoizedRecurrence.DictionaryStates,
+            HouseRobberVSource),
+        Memoized(
+            (typeof(TargetSumSolution), nameof(TargetSumSolution.WaysByMemoizedRecursion)),
+            MemoizedRecurrence.DictionaryStates,
+            TargetSumSource),
     ];
+
+    private static Relationship Memoized(
+        (Type Solution, string Method) strategy,
+        Variation variation,
+        string source) =>
+        Relationship.ReducesTo(strategy, typeof(MemoizedRecurrence), variation, source);
 }

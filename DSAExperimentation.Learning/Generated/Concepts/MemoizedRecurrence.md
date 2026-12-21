@@ -579,21 +579,69 @@ strategies whose code reaches it, or both.
 
 ### Dictionary states
 
+- **[All Possible Full Binary Trees](../Problems/all-possible-full-binary-trees.md)** (`all-possible-full-binary-trees`)
+  - constraints: 1 <= n <= 20
+  - `AllPossibleFullBinaryTreesByMemoizedNodeCount` [no role] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 - **[Best Time to Buy and Sell Stock III](../Problems/best-time-to-buy-and-sell-stock-iii.md)** (`best-time-to-buy-and-sell-stock-iii`)
   - constraints: 1 <= prices.length <= 10^5; 0 <= prices[i] <= 10^5
   - `MaxProfitByTransactionMemoization` [Composed] — judged 112, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Cherry Pickup](../Problems/cherry-pickup.md)** (`cherry-pickup`)
+  - constraints: n == grid.length; n == grid[i].length; 1 <= n <= 50; grid[i][j] is -1, 0, or 1.; grid[0][0] != -1; grid[n - 1][n - 1] != -1
+  - `MaxCherriesByMemoizedRecursion` [no role] — judged 77, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Climbing Stairs](../Problems/climbing-stairs.md)** (`climbing-stairs`)
   - constraints: 1 <= n <= 45
   - `CountWaysByMemoizedRecurrence` [Composed] — judged 16, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+- **[Climbing Stairs II](../Problems/climbing-stairs-ii.md)** (`climbing-stairs-ii`)
+  - constraints: 1 <= n == costs.length <= 10^5​​​​​​​; 1 <= costs[i] <= 10^4
+  - `MinCostByMemoizedRecurrence` [no role] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 - **[Coin Change](../Problems/coin-change.md)** (`coin-change`)
   - constraints: 1 <= coins.length <= 12; 1 <= coins[i] <= 2^31 - 1; 0 <= amount <= 10^4
   - `FewestCoinsByMemoization` [Composed] — judged 5, differential 0, execution only 0, not applicable 0, skipped 120, failed 0
 
+- **[Coin Change II](../Problems/coin-change-ii.md)** (`coin-change-ii`)
+  - constraints: 1 <= coins.length <= 300; 1 <= coins[i] <= 5000; All the values of coins are unique.; 0 <= amount <= 5000
+  - `CountCombinationsByMemoizedTopDown` [no role] — judged 71, differential 0, execution only 0, not applicable 0, skipped 53, failed 0
+
+- **[Combination Sum IV](../Problems/combination-sum-iv.md)** (`combination-sum-iv`)
+  - constraints: 1 <= nums.length <= 200; 1 <= nums[i] <= 1000; All the elements of nums are unique.; 1 <= target <= 1000
+  - `CountCombinationsByMemoizedRecursion` [no role] — judged 71, differential 0, execution only 0, not applicable 0, skipped 42, failed 0
+
+- **[Decode Ways](../Problems/decode-ways.md)** (`decode-ways`)
+  - constraints: 1 <= s.length <= 100; s contains only digits and may contain leading zero(s).
+  - `CountDecodingsByMemoization` [no role] — judged 140, differential 0, execution only 0, not applicable 0, skipped 36, failed 0
+
+- **[Distinct Subsequences](../Problems/distinct-subsequences.md)** (`distinct-subsequences`)
+  - constraints: 1 <= s.length, t.length <= 1000; s and t consist of English letters.
+  - `CountDistinctSubsequencesByMemoizedRecursion` [no role] — judged 97, differential 0, execution only 0, not applicable 0, skipped 4, failed 0
+
+- **[Edit Distance](../Problems/edit-distance.md)** (`edit-distance`)
+  - constraints: 0 <= word1.length, word2.length <= 500; word1 and word2 consist of lowercase English letters.
+  - `MinDistanceByMemoizedRecurrence` [no role] — judged 132, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 - **[Extra Characters in a String](../Problems/extra-characters-in-a-string.md)** (`extra-characters-in-a-string`)
   - constraints: 1 <= s.length <= 50; 1 <= dictionary.length <= 50; 1 <= dictionary[i].length <= 50; dictionary[i] and s consists of only lowercase English letters; dictionary contains distinct words
   - `MinExtraCharsByTriePrunedScan` [Composed] — judged 95, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
+
+- **[Fibonacci Number](../Problems/fibonacci-number.md)** (`fibonacci-number`)
+  - constraints: 0 <= n <= 30
+  - `FibByMemoizedTopDown` [no role] — judged 17, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[House Robber II](../Problems/house-robber-ii.md)** (`house-robber-ii`)
+  - constraints: 1 <= nums.length <= 100; 0 <= nums[i] <= 1000
+  - `RobByMemoizedRecursion` [no role] — judged 121, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[House Robber V](../Problems/house-robber-v.md)** (`house-robber-v`)
+  - constraints: 1 <= n == nums.length == colors.length <= 10^5; 1 <= nums[i], colors[i] <= 10^5
+  - `MaxAmountByMemoization` [no role] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Target Sum](../Problems/target-sum.md)** (`target-sum`)
+  - constraints: 1 <= nums.length <= 20; 0 <= nums[i] <= 1000; 0 <= sum(nums[i]) <= 1000; -1000 <= target <= 1000
+  - `WaysByMemoizedRecursion` [no role] — judged 71, differential 0, execution only 0, not applicable 0, skipped 6, failed 0
 
 ### Rolling window
 
