@@ -255,11 +255,23 @@ strategies whose code reaches it, or both.
 
 ## Problems
 
+### Backspace replay comparison
+
+- **[Backspace String Compare](../Problems/backspace-string-compare.md)** (`backspace-string-compare`)
+  - constraints: 1 <= s.length, t.length <= 200; s and t only contain lowercase letters and '#' characters.
+  - `IsTypedTextEqualByStackReplay` [no role] — judged 92, differential 0, execution only 0, not applicable 0, skipped 17, failed 0
+
 ### Bijective character mapping
 
 - **[Isomorphic Strings](../Problems/isomorphic-strings.md)** (`isomorphic-strings`)
   - constraints: 1 <= s.length <= 5 * 10^4; t.length == s.length; s and t consist of any valid ascii character.
   - `IsIsomorphicByHashMap` [no role] — judged 91, differential 3, execution only 0, not applicable 0, skipped 37, failed 0
+
+### Camel-case subsequence match
+
+- **[Camelcase Matching](../Problems/camelcase-matching.md)** (`camelcase-matching`)
+  - constraints: 1 <= pattern.length, queries.length <= 100; 1 <= queries[i].length <= 100; queries[i] and pattern consist of English letters.
+  - `CamelMatchByTwoPointerScan` [no role] — judged 103, differential 0, execution only 0, not applicable 0, skipped 11, failed 0
 
 ### Character-count signature
 
@@ -285,6 +297,12 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= s.length <= 10^4; s consists of only lowercase English letters.; 1 <= k <= 10^5
   - `LongestByDivideAndConquer` [no role] — judged 108, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
 
+### Column digit product
+
+- **[Multiply Strings](../Problems/multiply-strings.md)** (`multiply-strings`)
+  - constraints: 1 <= num1.length, num2.length <= 200; num1 and num2 consist of digits only.; Both num1 and num2 do not contain any leading zero, except the number 0 itself.
+  - `MultiplyByColumnSums` [no role] — judged 71, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 ### Composite key-set validation
 
 - **[Valid Sudoku](../Problems/valid-sudoku.md)** (`valid-sudoku`)
@@ -296,6 +314,12 @@ strategies whose code reaches it, or both.
 - **[Maximum Product of Word Lengths](../Problems/maximum-product-of-word-lengths.md)** (`maximum-product-of-word-lengths`)
   - constraints: 2 <= words.length <= 1000; 1 <= words[i].length <= 1000; words[i] consists only of lowercase English letters.
   - `MaxProductByBitmaskHashMap` [no role] — judged 67, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+### Linear expression parse
+
+- **[Solve the Equation](../Problems/solve-the-equation.md)** (`solve-the-equation`)
+  - constraints: 3 <= equation.length <= 1000; equation has exactly one '='.; equation consists of integers with an absolute value in the range [0, 100] without any leading zeros, and the variable 'x'.; The input is generated that if there is a single solution, it will be an integer.
+  - `SolveBySpanParse` [no role] — judged 197, differential 0, execution only 0, not applicable 0, skipped 56, failed 0
 
 ### Mapped word frequency index
 
@@ -472,6 +496,12 @@ strategies whose code reaches it, or both.
 - **[Most Common Word](../Problems/most-common-word.md)** (`most-common-word`)
   - constraints: 1 <= paragraph.length <= 1000; paragraph consists of English letters, space ' ', or one of the symbols: "!?',;.".; 0 <= banned.length <= 100; 1 <= banned[i].length <= 10; banned[i] consists of only lowercase English letters.
   - `MostCommonByHashMapTally` [no role] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+### Vertical column read
+
+- **[Print Words Vertically](../Problems/print-words-vertically.md)** (`print-words-vertically`)
+  - constraints: 1 <= s.length <= 200; s contains only upper case English letters.; It's guaranteed that there is only one space between 2 words.
+  - `PrintVerticallyByDynamicArrayColumns` [no role] — judged 140, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Z-function prefix match
 

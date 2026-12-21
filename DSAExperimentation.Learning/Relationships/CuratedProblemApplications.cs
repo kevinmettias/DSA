@@ -932,6 +932,18 @@ using DSAExperimentation.LeetCode.Solutions.SingleNumber;
 using DSAExperimentation.LeetCode.Solutions.NRepeatedElementInSize2NArray;
 using DSAExperimentation.LeetCode.Solutions.MaximumProductDifferenceBetweenTwoPairs;
 using DSAExperimentation.LeetCode.Solutions.FindTheMinimumAndMaximumNumberOfNodesBetweenCriticalPoints;
+using DSAExperimentation.LeetCode.Solutions.BestTimeToBuyAndSellStock;
+using DSAExperimentation.LeetCode.Solutions.ShortestUnsortedContinuousSubarray;
+using DSAExperimentation.LeetCode.Solutions.CamelcaseMatching;
+using DSAExperimentation.LeetCode.Solutions.MultiplyStrings;
+using DSAExperimentation.LeetCode.Solutions.SimplifiedFractions;
+using DSAExperimentation.LeetCode.Solutions.PrintWordsVertically;
+using DSAExperimentation.LeetCode.Solutions.SortingTheSentence;
+using DSAExperimentation.LeetCode.Solutions.SolveTheEquation;
+using DSAExperimentation.LeetCode.Solutions.CountPrimes;
+using DSAExperimentation.LeetCode.Solutions.MergeSimilarItems;
+using DSAExperimentation.LeetCode.Solutions.MaximumPrimeDifference;
+using DSAExperimentation.LeetCode.Solutions.BackspaceStringCompare;
 using DSAExperimentation.Learning.Concepts;
 using DSAExperimentation.Learning.Model;
 
@@ -3158,6 +3170,30 @@ internal static class CuratedProblemApplications
         "DSAExperimentation.LeetCode.Solutions/MaximumProductDifferenceBetweenTwoPairs/MaximumProductDifferenceBetweenTwoPairsSolution.cs";
     private const string CriticalPointsSource =
         "DSAExperimentation.LeetCode.Solutions/FindTheMinimumAndMaximumNumberOfNodesBetweenCriticalPoints/FindTheMinimumAndMaximumNumberOfNodesBetweenCriticalPointsSolution.cs";
+    private const string StockProfitSource =
+        "DSAExperimentation.LeetCode.Solutions/BestTimeToBuyAndSellStock/BestTimeToBuyAndSellStockSolution.cs";
+    private const string ShortestUnsortedSource =
+        "DSAExperimentation.LeetCode.Solutions/ShortestUnsortedContinuousSubarray/ShortestUnsortedContinuousSubarraySolution.cs";
+    private const string CamelcaseSource =
+        "DSAExperimentation.LeetCode.Solutions/CamelcaseMatching/CamelcaseMatchingSolution.cs";
+    private const string MultiplyStringsSource =
+        "DSAExperimentation.LeetCode.Solutions/MultiplyStrings/MultiplyStringsSolution.cs";
+    private const string SimplifiedFractionsSource =
+        "DSAExperimentation.LeetCode.Solutions/SimplifiedFractions/SimplifiedFractionsSolution.cs";
+    private const string VerticalWordsSource =
+        "DSAExperimentation.LeetCode.Solutions/PrintWordsVertically/PrintWordsVerticallySolution.cs";
+    private const string SentenceSortSource =
+        "DSAExperimentation.LeetCode.Solutions/SortingTheSentence/SortingTheSentenceSolution.cs";
+    private const string SolveEquationSource =
+        "DSAExperimentation.LeetCode.Solutions/SolveTheEquation/SolveTheEquationSolution.cs";
+    private const string CountPrimesSource =
+        "DSAExperimentation.LeetCode.Solutions/CountPrimes/CountPrimesSolution.cs";
+    private const string MergeSimilarSource =
+        "DSAExperimentation.LeetCode.Solutions/MergeSimilarItems/MergeSimilarItemsSolution.cs";
+    private const string PrimeDifferenceSource =
+        "DSAExperimentation.LeetCode.Solutions/MaximumPrimeDifference/MaximumPrimeDifferenceSolution.cs";
+    private const string BackspaceSource =
+        "DSAExperimentation.LeetCode.Solutions/BackspaceStringCompare/BackspaceStringCompareSolution.cs";
 
     internal static IReadOnlyList<Relationship> All { get; } =
     [
@@ -8247,6 +8283,78 @@ internal static class CuratedProblemApplications
             typeof(CandidateDominance),
             CandidateDominance.LocalExtremumIndexScan,
             CriticalPointsSource),
+        Relationship.ReducesTo(
+            (typeof(BestTimeToBuyAndSellStockSolution),
+                nameof(BestTimeToBuyAndSellStockSolution.MaxProfitByOnePassMinTracking)),
+            typeof(CandidateDominance),
+            CandidateDominance.RunningMinimumGain,
+            StockProfitSource),
+        Relationship.ReducesTo(
+            (typeof(ShortestUnsortedContinuousSubarraySolution),
+                nameof(ShortestUnsortedContinuousSubarraySolution.FindUnsortedSubarrayByMergeSortScan)),
+            typeof(CandidateDominance),
+            CandidateDominance.PrefixSuffixExtremumScan,
+            ShortestUnsortedSource),
+        Relationship.ReducesTo(
+            (typeof(CamelcaseMatchingSolution),
+                nameof(CamelcaseMatchingSolution.CamelMatchByTwoPointerScan)),
+            typeof(SuffixTextIndex),
+            SuffixTextIndex.CamelCaseSubsequenceMatch,
+            CamelcaseSource),
+        Relationship.ReducesTo(
+            (typeof(MultiplyStringsSolution),
+                nameof(MultiplyStringsSolution.MultiplyByColumnSums)),
+            typeof(SuffixTextIndex),
+            SuffixTextIndex.ColumnDigitProduct,
+            MultiplyStringsSource),
+        Relationship.ReducesTo(
+            (typeof(SimplifiedFractionsSolution),
+                nameof(SimplifiedFractionsSolution.ListFractionsByEuclideanGcd)),
+            typeof(CandidateDominance),
+            CandidateDominance.CoprimePairEnumeration,
+            SimplifiedFractionsSource),
+        Relationship.ReducesTo(
+            (typeof(PrintWordsVerticallySolution),
+                nameof(PrintWordsVerticallySolution.PrintVerticallyByDynamicArrayColumns)),
+            typeof(SuffixTextIndex),
+            SuffixTextIndex.VerticalColumnRead,
+            VerticalWordsSource),
+        Relationship.ReducesTo(
+            (typeof(SortingTheSentenceSolution),
+                nameof(SortingTheSentenceSolution.SortSentenceByPositionScan)),
+            typeof(CandidateDominance),
+            CandidateDominance.PositionSuffixOrdering,
+            SentenceSortSource),
+        Relationship.ReducesTo(
+            (typeof(SolveTheEquationSolution),
+                nameof(SolveTheEquationSolution.SolveBySpanParse)),
+            typeof(SuffixTextIndex),
+            SuffixTextIndex.LinearExpressionParse,
+            SolveEquationSource),
+        Relationship.ReducesTo(
+            (typeof(CountPrimesSolution),
+                nameof(CountPrimesSolution.CountPrimesBySieveOfEratosthenes)),
+            typeof(CandidateDominance),
+            CandidateDominance.SieveMarkingScan,
+            CountPrimesSource),
+        Relationship.ReducesTo(
+            (typeof(MergeSimilarItemsSolution),
+                nameof(MergeSimilarItemsSolution.MergeByHashMapAndMergeSort)),
+            typeof(CandidateDominance),
+            CandidateDominance.KeyedSumMerge,
+            MergeSimilarSource),
+        Relationship.ReducesTo(
+            (typeof(MaximumPrimeDifferenceSolution),
+                nameof(MaximumPrimeDifferenceSolution.MaxDistanceByEndpointScanWithSieve)),
+            typeof(CandidateDominance),
+            CandidateDominance.FirstLastPredicateSpan,
+            PrimeDifferenceSource),
+        Relationship.ReducesTo(
+            (typeof(BackspaceStringCompareSolution),
+                nameof(BackspaceStringCompareSolution.IsTypedTextEqualByStackReplay)),
+            typeof(SuffixTextIndex),
+            SuffixTextIndex.BackspaceReplayComparison,
+            BackspaceSource),
     ];
 
     private static Relationship Memoized(

@@ -191,6 +191,12 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= arr.length <= 2000; 0 <= arr[i] <= 10^8
   - `MaxChunksByMonotonicStackMerge` [no role] — judged 148, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
 
+### Coprime pair enumeration
+
+- **[Simplified Fractions](../Problems/simplified-fractions.md)** (`simplified-fractions`)
+  - constraints: 1 <= n <= 100
+  - `ListFractionsByEuclideanGcd` [no role] — judged 22, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 ### Custom-order ranking
 
 - **[Relative Sort Array](../Problems/relative-sort-array.md)** (`relative-sort-array`)
@@ -206,6 +212,12 @@ strategies whose code reaches it, or both.
 - **[Middle of the Linked List](../Problems/middle-of-the-linked-list.md)** (`middle-of-the-linked-list`)
   - constraints: The number of nodes in the list is in the range [1, 100].; 1 <= Node.val <= 100
   - `MiddleNodeBySlowFastTwoPointer` [no role] — judged 72, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+### First-last predicate span
+
+- **[Maximum Prime Difference](../Problems/maximum-prime-difference.md)** (`maximum-prime-difference`)
+  - constraints: 1 <= nums.length <= 3 * 10^5; 1 <= nums[i] <= 100; The input is generated such that the number of prime numbers in the nums is at least one.
+  - `MaxDistanceByEndpointScanWithSieve` [no role] — judged 37, differential 0, execution only 0, not applicable 0, skipped 16, failed 0
 
 ### Flatten-sort-rebuild
 
@@ -326,6 +338,12 @@ strategies whose code reaches it, or both.
 - **[Non-overlapping Intervals](../Problems/non-overlapping-intervals.md)** (`non-overlapping-intervals`)
   - constraints: 1 <= intervals.length <= 10^5; intervals[i].length == 2; -5 * 10^4 <= starti < endi <= 5 * 10^4
   - `EraseOverlapIntervalsBySortThenGreedy` [no role] — judged 104, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+### Keyed sum merge
+
+- **[Merge Similar Items](../Problems/merge-similar-items.md)** (`merge-similar-items`)
+  - constraints: 1 <= items1.length, items2.length <= 1000; items1[i].length == items2[i].length == 2; 1 <= valuei, weighti <= 1000; Each valuei in items1 is unique.; Each valuei in items2 is unique.
+  - `MergeByHashMapAndMergeSort` [no role] — judged 96, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Length-aligned walk
 
@@ -567,11 +585,35 @@ strategies whose code reaches it, or both.
   - constraints: The number of nodes in the list is in the range [0, 200].; -100 <= Node.val <= 100; -200 <= x <= 200
   - `PartitionByPointerSplice` [no role] — judged 98, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+### Position-suffix ordering
+
+- **[Sorting the Sentence](../Problems/sorting-the-sentence.md)** (`sorting-the-sentence`)
+  - constraints: 2 <= s.length <= 200; s consists of lowercase and uppercase English letters, spaces, and digits from 1 to 9.; The number of words in s is between 1 and 9.; The words in s are separated by a single space.; s contains no leading or trailing spaces.
+  - `SortSentenceByPositionScan` [no role] — judged 65, differential 0, execution only 0, not applicable 0, skipped 5, failed 0
+
+### Prefix-suffix extremum scan
+
+- **[Shortest Unsorted Continuous Subarray](../Problems/shortest-unsorted-continuous-subarray.md)** (`shortest-unsorted-continuous-subarray`)
+  - constraints: 1 <= nums.length <= 10^4; -10^5 <= nums[i] <= 10^5
+  - `FindUnsortedSubarrayByMergeSortScan` [no role] — judged 154, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+### Running minimum gain
+
+- **[Best Time to Buy and Sell Stock](../Problems/best-time-to-buy-and-sell-stock.md)** (`best-time-to-buy-and-sell-stock`)
+  - constraints: 1 <= prices.length <= 10^5; 0 <= prices[i] <= 10^4
+  - `MaxProfitByOnePassMinTracking` [no role] — judged 95, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 ### Segment sum relink
 
 - **[Merge Nodes in Between Zeros](../Problems/merge-nodes-in-between-zeros.md)** (`merge-nodes-in-between-zeros`)
   - constraints: The number of nodes in the list is in the range [3, 2 * 10^5].; 0 <= Node.val <= 1000; There are no two consecutive nodes with Node.val == 0.; The beginning and end of the linked list have Node.val == 0.
   - `MergeNodesBySinglePassSum` [no role] — judged 93, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+### Sieve marking scan
+
+- **[Count Primes](../Problems/count-primes.md)** (`count-primes`)
+  - constraints: 0 <= n <= 5 * 10^6
+  - `CountPrimesBySieveOfEratosthenes` [no role] — judged 17, differential 3, execution only 0, not applicable 0, skipped 13, failed 0
 
 ### Sorted adjacent gap scan
 

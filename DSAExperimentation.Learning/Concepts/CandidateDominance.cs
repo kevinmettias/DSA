@@ -450,4 +450,53 @@ internal sealed record CandidateDominance : Concept
         Title = "Local-extremum index scan",
         Change = "a single list walk compares each node with its neighbours, recording positions of local extrema and the gap between consecutive ones",
     };
+
+    public static Variation RunningMinimumGain { get; } = new()
+    {
+        Concept = typeof(CandidateDominance),
+        Title = "Running minimum gain",
+        Change = "a scan tracks the smallest earlier value and the best later gain over it in one pass",
+    };
+
+    public static Variation PrefixSuffixExtremumScan { get; } = new()
+    {
+        Concept = typeof(CandidateDominance),
+        Title = "Prefix-suffix extremum scan",
+        Change = "left prefix maxima and right suffix minima identify the boundaries of the out-of-order window",
+    };
+
+    public static Variation CoprimePairEnumeration { get; } = new()
+    {
+        Concept = typeof(CandidateDominance),
+        Title = "Coprime pair enumeration",
+        Change = "pairs of bounded values are enumerated and kept when their greatest common divisor is one",
+    };
+
+    public static Variation PositionSuffixOrdering { get; } = new()
+    {
+        Concept = typeof(CandidateDominance),
+        Title = "Position-suffix ordering",
+        Change = "tokens carrying a trailing position digit are placed directly at the index that digit names",
+    };
+
+    public static Variation SieveMarkingScan { get; } = new()
+    {
+        Concept = typeof(CandidateDominance),
+        Title = "Sieve marking scan",
+        Change = "once a prime candidate is found, its multiples are marked composite so later candidates skip marked entries",
+    };
+
+    public static Variation KeyedSumMerge { get; } = new()
+    {
+        Concept = typeof(CandidateDominance),
+        Title = "Keyed sum merge",
+        Change = "records sharing a key are accumulated into a map and emitted in sorted key order",
+    };
+
+    public static Variation FirstLastPredicateSpan { get; } = new()
+    {
+        Concept = typeof(CandidateDominance),
+        Title = "First-last predicate span",
+        Change = "a scan records the first and last positions satisfying a predicate and returns the span between them",
+    };
 }

@@ -211,4 +211,39 @@ internal sealed record SuffixTextIndex : Concept
         Title = "Multinomial frequency signature",
         Change = "a word's character frequencies determine its distinct-permutation count n! / product(count!), multiplied across words modulo the modulus",
     };
+
+    public static Variation CamelCaseSubsequenceMatch { get; } = new()
+    {
+        Concept = typeof(SuffixTextIndex),
+        Title = "Camel-case subsequence match",
+        Change = "a pattern is matched as a subsequence of a query while every uppercase query letter must be consumed by the pattern",
+    };
+
+    public static Variation ColumnDigitProduct { get; } = new()
+    {
+        Concept = typeof(SuffixTextIndex),
+        Title = "Column digit product",
+        Change = "decimal digits of two number strings are multiplied column by column and the carries are propagated into the result string",
+    };
+
+    public static Variation VerticalColumnRead { get; } = new()
+    {
+        Concept = typeof(SuffixTextIndex),
+        Title = "Vertical column read",
+        Change = "words are read column by column for each character index, trimming trailing spaces from every column",
+    };
+
+    public static Variation LinearExpressionParse { get; } = new()
+    {
+        Concept = typeof(SuffixTextIndex),
+        Title = "Linear expression parse",
+        Change = "an equation string is parsed into left and right coefficient and constant totals, solving the one linear equation they form",
+    };
+
+    public static Variation BackspaceReplayComparison { get; } = new()
+    {
+        Concept = typeof(SuffixTextIndex),
+        Title = "Backspace replay comparison",
+        Change = "each text is replayed through a stack that pops on a backspace character, and the resulting stacks are compared for equality",
+    };
 }

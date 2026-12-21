@@ -944,6 +944,18 @@ using DSAExperimentation.LeetCode.Solutions.SingleNumber;
 using DSAExperimentation.LeetCode.Solutions.NRepeatedElementInSize2NArray;
 using DSAExperimentation.LeetCode.Solutions.MaximumProductDifferenceBetweenTwoPairs;
 using DSAExperimentation.LeetCode.Solutions.FindTheMinimumAndMaximumNumberOfNodesBetweenCriticalPoints;
+using DSAExperimentation.LeetCode.Solutions.BestTimeToBuyAndSellStock;
+using DSAExperimentation.LeetCode.Solutions.ShortestUnsortedContinuousSubarray;
+using DSAExperimentation.LeetCode.Solutions.CamelcaseMatching;
+using DSAExperimentation.LeetCode.Solutions.MultiplyStrings;
+using DSAExperimentation.LeetCode.Solutions.SimplifiedFractions;
+using DSAExperimentation.LeetCode.Solutions.PrintWordsVertically;
+using DSAExperimentation.LeetCode.Solutions.SortingTheSentence;
+using DSAExperimentation.LeetCode.Solutions.SolveTheEquation;
+using DSAExperimentation.LeetCode.Solutions.CountPrimes;
+using DSAExperimentation.LeetCode.Solutions.MergeSimilarItems;
+using DSAExperimentation.LeetCode.Solutions.MaximumPrimeDifference;
+using DSAExperimentation.LeetCode.Solutions.BackspaceStringCompare;
 
 namespace DSAExperimentation.Learning.Model;
 
@@ -7377,6 +7389,90 @@ internal static class ProblemSpecializations
             "O(n) time, O(1) extra space beyond the input",
             "A critical point is exactly a node strictly above both neighbours or strictly below both, so a three-node sliding view detects each one and tracks first, previous, and minimum index gaps in one pass.",
             "Materializing all critical indices into an array uses O(n) extra space; comparing non-adjacent nodes would not detect the required local extrema."),
+        CandidateDominanceEntry(
+            typeof(BestTimeToBuyAndSellStockSolution),
+            "Scan prices once keeping the lowest price seen so far and the best price difference over that minimum",
+            "Find the maximum profit from one buy followed by one later sell",
+            "O(n) time, O(1) space",
+            "Any optimal transaction has a buy point, and the best sell for that point is the current price minus the lowest price before it, so tracking the running minimum examines every candidate.",
+            "Brute-force pair comparison is O(n^2); dynamic programming on holding and cash states is equivalent but carries extra arrays."),
+        CandidateDominanceEntry(
+            typeof(ShortestUnsortedContinuousSubarraySolution),
+            "Scan from the left tracking the running maximum to find the first position below it, scan from the right tracking the running minimum to find the first position above it, and return the span between them",
+            "Find the shortest subarray whose sorting makes the whole array sorted",
+            "O(n log n) time with merge sort scan, O(n) space",
+            "Any element out of order must be preceded by a larger value and followed by a smaller value, so prefix maxima and suffix minima bound the minimum window that must be sorted.",
+            "Sorting a copy and comparing positions gives the same boundaries in O(n log n); identifying inversions pairwise is O(n^2)."),
+        SuffixIndexEntry(
+            typeof(CamelcaseMatchingSolution),
+            "Walk the query with a pattern pointer: matching lowercase letters must align, uppercase query letters must be consumed by the pattern, and no unmatched uppercase may remain",
+            "Determine for each query whether the pattern matches it after inserting lowercase letters",
+            "O(total query length) time, O(1) extra space per query",
+            "Uppercase letters cannot be inserted, so they must appear in the pattern in order, while lowercase letters can be skipped or matched greedily by a two-pointer scan.",
+            "A regex engine matches all queries after compiling the pattern but adds engine overhead and less direct reasoning."),
+        SuffixIndexEntry(
+            typeof(MultiplyStringsSolution),
+            "Multiply decimal strings digit by digit into a result array whose positions accumulate column sums, then propagate carries right to left",
+            "Multiply two non-negative integers represented as decimal strings",
+            "O(m × n) time, O(m + n) space",
+            "Column-wise schoolbook multiplication keeps positional weights explicit and the result array absorbs partial products before a single carry pass converts digits to valid form.",
+            "Converting to integers overflows at large lengths; Karatsuba splitting improves asymptotics at the cost of substantially more code."),
+        CandidateDominanceEntry(
+            typeof(SimplifiedFractionsSolution),
+            "Enumerate every numerator strictly below each denominator up to the limit, include only pairs whose greatest common divisor is one, and format them",
+            "List all fractions between zero and one with denominator at most n in lowest terms",
+            "O(n^2 log n) time from pairwise gcd checks, O(output) space",
+            "Enumerating bounded numerator-denominator pairs and filtering by gcd one directly produces every reduced fraction exactly once.",
+            "Farey sequence generation produces the same list in O(output) time; sieving smallest prime factors reduces gcd cost."),
+        SuffixIndexEntry(
+            typeof(PrintWordsVerticallySolution),
+            "For each character column index up to the longest word, append each word's character at that index or a space, then trim trailing spaces from the column",
+            "Print words vertically one character column at a time with trailing spaces removed",
+            "O(total characters + rows × longest word) time, O(output) space",
+            "Columns align by character index, so iterating columns over the word list materializes each row and trailing blanks are discarded at the end.",
+            "Collecting mutable character buffers per row reduces repeated string concatenation but adds more bookkeeping."),
+        CandidateDominanceEntry(
+            typeof(SortingTheSentenceSolution),
+            "Scan each token, read its trailing position digit, and place the word at that index in a result array before joining in order",
+            "Reorder a sentence whose words end in their one-based position digits",
+            "O(total characters) time, O(words) space",
+            "Each word openly supplies its final index, so direct indexed placement avoids comparison sorting and then joining reproduces the sentence.",
+            "Sorting tokens by their trailing digit is O(n log n) and extracts digits anyway; repeated insertion shifts would be quadratic."),
+        SuffixIndexEntry(
+            typeof(SolveTheEquationSolution),
+            "Parse the equation string into coefficient and constant totals for the left and right sides, then solve the resulting linear equation and format the result",
+            "Solve a linear equation in x given as a string and return its solution or no solution",
+            "O(length) time, O(1) extra space",
+            "A linear expression reduces to a coefficient times x plus a constant, so accumulating both sides while parsing collapses the equation to a single division check.",
+            "Regex-based parsing is simpler to write but allocates intermediate matches and can obscure sign handling."),
+        CandidateDominanceEntry(
+            typeof(CountPrimesSolution),
+            "Allocate a boolean compositeness array up to n and mark multiples of every prime candidate as composite, counting unmarked candidates",
+            "Count the number of primes strictly less than n",
+            "O(n log log n) time, O(n) space",
+            "Once a candidate is known prime, every larger multiple is known composite and can be marked once, so later candidates need not re-test those multiples.",
+            "Trial division checks each candidate up to its square root in O(n sqrt n) time; segmented sieves reduce memory for large n."),
+        CandidateDominanceEntry(
+            typeof(MergeSimilarItemsSolution),
+            "Accumulate weights by item value in a hash map across both lists, then emit the distinct values in ascending order",
+            "Merge two item lists, summing weights for shared values in increasing value order",
+            "O((n + m) log(n + m)) time, O(n + m) space",
+            "A map folds duplicate keys in constant expected time per item, and sorting the distinct keys produces the required output order.",
+            "Sorting both lists and merging by value is O((n + m) log(n + m)) with lower constant factors and no hash table."),
+        CandidateDominanceEntry(
+            typeof(MaximumPrimeDifferenceSolution),
+            "Sieve primes up to the maximum value, find the first and last prime indices in the array, and return their index difference",
+            "Find the maximum index distance between two prime values in the array",
+            "O(maxValue log log maxValue + n) time, O(maxValue + n) space",
+            "The farthest pair of prime positions always uses the leftmost and rightmost prime values, so a sieve plus two endpoint scans finds the span directly.",
+            "Testing each value for primality by trial division is slower; sorting index-prime pairs adds unnecessary ordering."),
+        SuffixIndexEntry(
+            typeof(BackspaceStringCompareSolution),
+            "Replay each string through a stack, pushing ordinary characters and popping on '#', then compare the final stacks",
+            "Decide whether two strings with backspace characters produce equal typed text",
+            "O(n + m) time, O(n + m) space",
+            "Backspace deletes the most recent surviving character, which is exactly stack pop semantics, so the final stacks are the typed texts.",
+            "Scanning from the right with backspace counters achieves O(1) extra space at the cost of more index bookkeeping."),
         BoundaryEntry(
             typeof(HouseRobberIVSolution),
             "Binary search the smallest capability cap for which a greedy left-to-right scan can choose at least requiredHouseCount non-adjacent affordable houses",

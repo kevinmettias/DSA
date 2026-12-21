@@ -67,9 +67,17 @@ structure it uses.
 
 ## [Suffix text index](../Concepts/SuffixTextIndex.md)
 
+### Backspace replay comparison
+
+- [Backspace String Compare](https://leetcode.com/problems/backspace-string-compare/) · [study page](../Problems/backspace-string-compare.md)
+
 ### Bijective character mapping
 
 - [Isomorphic Strings](https://leetcode.com/problems/isomorphic-strings/) · [study page](../Problems/isomorphic-strings.md)
+
+### Camel-case subsequence match
+
+- [Camelcase Matching](https://leetcode.com/problems/camelcase-matching/) · [study page](../Problems/camelcase-matching.md)
 
 ### Character-count signature
 
@@ -82,6 +90,10 @@ structure it uses.
 - [Longest Nice Substring](https://leetcode.com/problems/longest-nice-substring/) · [study page](../Problems/longest-nice-substring.md)
 - [Longest Substring with At Least K Repeating Characters](https://leetcode.com/problems/longest-substring-with-at-least-k-repeating-characters/) · [study page](../Problems/longest-substring-with-at-least-k-repeating-characters.md)
 
+### Column digit product
+
+- [Multiply Strings](https://leetcode.com/problems/multiply-strings/) · [study page](../Problems/multiply-strings.md)
+
 ### Composite key-set validation
 
 - [Valid Sudoku](https://leetcode.com/problems/valid-sudoku/) · [study page](../Problems/valid-sudoku.md)
@@ -93,6 +105,10 @@ structure it uses.
 ### Letter-set mask index
 
 - [Maximum Product of Word Lengths](https://leetcode.com/problems/maximum-product-of-word-lengths/) · [study page](../Problems/maximum-product-of-word-lengths.md)
+
+### Linear expression parse
+
+- [Solve the Equation](https://leetcode.com/problems/solve-the-equation/) · [study page](../Problems/solve-the-equation.md)
 
 ### Mapped word frequency index
 
@@ -176,6 +192,10 @@ structure it uses.
 ### Token frequency scan
 
 - [Most Common Word](https://leetcode.com/problems/most-common-word/) · [study page](../Problems/most-common-word.md)
+
+### Vertical column read
+
+- [Print Words Vertically](https://leetcode.com/problems/print-words-vertically/) · [study page](../Problems/print-words-vertically.md)
 
 ### Z-function prefix match
 

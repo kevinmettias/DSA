@@ -30,6 +30,10 @@ group under the concept's variations, each named for the order it keeps.
 
 - [Max Chunks To Make Sorted II](https://leetcode.com/problems/max-chunks-to-make-sorted-ii/) · [study page](../Problems/max-chunks-to-make-sorted-ii.md)
 
+### Coprime pair enumeration
+
+- [Simplified Fractions](https://leetcode.com/problems/simplified-fractions/) · [study page](../Problems/simplified-fractions.md)
+
 ### Custom-order ranking
 
 - [Relative Sort Array](https://leetcode.com/problems/relative-sort-array/) · [study page](../Problems/relative-sort-array.md)
@@ -38,6 +42,10 @@ group under the concept's variations, each named for the order it keeps.
 
 - [Delete the Middle Node of a Linked List](https://leetcode.com/problems/delete-the-middle-node-of-a-linked-list/) · [study page](../Problems/delete-the-middle-node-of-a-linked-list.md)
 - [Middle of the Linked List](https://leetcode.com/problems/middle-of-the-linked-list/) · [study page](../Problems/middle-of-the-linked-list.md)
+
+### First-last predicate span
+
+- [Maximum Prime Difference](https://leetcode.com/problems/maximum-prime-difference/) · [study page](../Problems/maximum-prime-difference.md)
 
 ### Flatten-sort-rebuild
 
@@ -83,6 +91,10 @@ group under the concept's variations, each named for the order it keeps.
 
 - [Minimum Number of Arrows to Burst Balloons](https://leetcode.com/problems/minimum-number-of-arrows-to-burst-balloons/) · [study page](../Problems/minimum-number-of-arrows-to-burst-balloons.md)
 - [Non-overlapping Intervals](https://leetcode.com/problems/non-overlapping-intervals/) · [study page](../Problems/non-overlapping-intervals.md)
+
+### Keyed sum merge
+
+- [Merge Similar Items](https://leetcode.com/problems/merge-similar-items/) · [study page](../Problems/merge-similar-items.md)
 
 ### Length-aligned walk
 
@@ -179,9 +191,25 @@ group under the concept's variations, each named for the order it keeps.
 - [Odd Even Linked List](https://leetcode.com/problems/odd-even-linked-list/) · [study page](../Problems/odd-even-linked-list.md)
 - [Partition List](https://leetcode.com/problems/partition-list/) · [study page](../Problems/partition-list.md)
 
+### Position-suffix ordering
+
+- [Sorting the Sentence](https://leetcode.com/problems/sorting-the-sentence/) · [study page](../Problems/sorting-the-sentence.md)
+
+### Prefix-suffix extremum scan
+
+- [Shortest Unsorted Continuous Subarray](https://leetcode.com/problems/shortest-unsorted-continuous-subarray/) · [study page](../Problems/shortest-unsorted-continuous-subarray.md)
+
+### Running minimum gain
+
+- [Best Time to Buy and Sell Stock](https://leetcode.com/problems/best-time-to-buy-and-sell-stock/) · [study page](../Problems/best-time-to-buy-and-sell-stock.md)
+
 ### Segment sum relink
 
 - [Merge Nodes in Between Zeros](https://leetcode.com/problems/merge-nodes-in-between-zeros/) · [study page](../Problems/merge-nodes-in-between-zeros.md)
+
+### Sieve marking scan
+
+- [Count Primes](https://leetcode.com/problems/count-primes/) · [study page](../Problems/count-primes.md)
 
 ### Sorted adjacent gap scan
 

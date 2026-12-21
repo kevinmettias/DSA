@@ -932,6 +932,18 @@ using DSAExperimentation.LeetCode.Solutions.SingleNumber;
 using DSAExperimentation.LeetCode.Solutions.NRepeatedElementInSize2NArray;
 using DSAExperimentation.LeetCode.Solutions.MaximumProductDifferenceBetweenTwoPairs;
 using DSAExperimentation.LeetCode.Solutions.FindTheMinimumAndMaximumNumberOfNodesBetweenCriticalPoints;
+using DSAExperimentation.LeetCode.Solutions.BestTimeToBuyAndSellStock;
+using DSAExperimentation.LeetCode.Solutions.ShortestUnsortedContinuousSubarray;
+using DSAExperimentation.LeetCode.Solutions.CamelcaseMatching;
+using DSAExperimentation.LeetCode.Solutions.MultiplyStrings;
+using DSAExperimentation.LeetCode.Solutions.SimplifiedFractions;
+using DSAExperimentation.LeetCode.Solutions.PrintWordsVertically;
+using DSAExperimentation.LeetCode.Solutions.SortingTheSentence;
+using DSAExperimentation.LeetCode.Solutions.SolveTheEquation;
+using DSAExperimentation.LeetCode.Solutions.CountPrimes;
+using DSAExperimentation.LeetCode.Solutions.MergeSimilarItems;
+using DSAExperimentation.LeetCode.Solutions.MaximumPrimeDifference;
+using DSAExperimentation.LeetCode.Solutions.BackspaceStringCompare;
 
 namespace DSAExperimentation.Learning.Model;
 
@@ -1879,5 +1891,17 @@ internal static class CuratedProblems
         typeof(NRepeatedElementInSize2NArraySolution),
         typeof(MaximumProductDifferenceBetweenTwoPairsSolution),
         typeof(FindTheMinimumAndMaximumNumberOfNodesBetweenCriticalPointsSolution),
+        typeof(BestTimeToBuyAndSellStockSolution),
+        typeof(ShortestUnsortedContinuousSubarraySolution),
+        typeof(CamelcaseMatchingSolution),
+        typeof(MultiplyStringsSolution),
+        typeof(SimplifiedFractionsSolution),
+        typeof(PrintWordsVerticallySolution),
+        typeof(SortingTheSentenceSolution),
+        typeof(SolveTheEquationSolution),
+        typeof(CountPrimesSolution),
+        typeof(MergeSimilarItemsSolution),
+        typeof(MaximumPrimeDifferenceSolution),
+        typeof(BackspaceStringCompareSolution),
     ];
 }
