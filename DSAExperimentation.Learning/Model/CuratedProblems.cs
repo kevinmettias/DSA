@@ -290,6 +290,16 @@ using DSAExperimentation.LeetCode.Solutions.MaximumBalancedSubsequenceSum;
 using DSAExperimentation.LeetCode.Solutions.MaximumSumQueries;
 using DSAExperimentation.LeetCode.Solutions.MinimumCostToPartitionABinaryString;
 using DSAExperimentation.LeetCode.Solutions.MinimumDeletionsToMakeAlternatingSubstring;
+using DSAExperimentation.LeetCode.Solutions.CountGoodTripletsInAnArray;
+using DSAExperimentation.LeetCode.Solutions.CountIncreasingQuadruplets;
+using DSAExperimentation.LeetCode.Solutions.CountPrimeGapBalancedSubarrays;
+using DSAExperimentation.LeetCode.Solutions.DeliveringBoxesFromStorageToPorts;
+using DSAExperimentation.LeetCode.Solutions.MaximumAreaRectangleWithPointConstraintsII;
+using DSAExperimentation.LeetCode.Solutions.MaximumNumberOfRobotsWithinBudget;
+using DSAExperimentation.LeetCode.Solutions.MaximumSubarrayMinProduct;
+using DSAExperimentation.LeetCode.Solutions.MinimumInversionCountInSubarraysOfFixedLength;
+using DSAExperimentation.LeetCode.Solutions.NumberOfLongestIncreasingSubsequence;
+using DSAExperimentation.LeetCode.Solutions.SubarraysDistinctElementSumOfSquaresII;
 using DSAExperimentation.LeetCode.Solutions.IPO;
 using DSAExperimentation.LeetCode.Solutions.KClosestPointsToOrigin;
 using DSAExperimentation.LeetCode.Solutions.KthLargestElement;
@@ -623,5 +633,15 @@ internal static class CuratedProblems
         typeof(MaximumSumQueriesSolution),
         typeof(MinimumCostToPartitionABinaryStringSolution),
         typeof(MinimumDeletionsToMakeAlternatingSubstringSolution),
+        typeof(CountGoodTripletsInAnArraySolution),
+        typeof(CountIncreasingQuadrupletsSolution),
+        typeof(MinimumInversionCountInSubarraysOfFixedLengthSolution),
+        typeof(SubarraysDistinctElementSumOfSquaresIISolution),
+        typeof(NumberOfLongestIncreasingSubsequenceSolution),
+        typeof(MaximumAreaRectangleWithPointConstraintsIISolution),
+        typeof(DeliveringBoxesFromStorageToPortsSolution),
+        typeof(MaximumNumberOfRobotsWithinBudgetSolution),
+        typeof(CountPrimeGapBalancedSubarraysSolution),
+        typeof(MaximumSubarrayMinProductSolution),
     ];
 }

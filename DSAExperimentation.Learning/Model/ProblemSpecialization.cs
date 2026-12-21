@@ -316,6 +316,16 @@ using DSAExperimentation.LeetCode.Solutions.MaximumBalancedSubsequenceSum;
 using DSAExperimentation.LeetCode.Solutions.MaximumSumQueries;
 using DSAExperimentation.LeetCode.Solutions.MinimumCostToPartitionABinaryString;
 using DSAExperimentation.LeetCode.Solutions.MinimumDeletionsToMakeAlternatingSubstring;
+using DSAExperimentation.LeetCode.Solutions.CountGoodTripletsInAnArray;
+using DSAExperimentation.LeetCode.Solutions.CountIncreasingQuadruplets;
+using DSAExperimentation.LeetCode.Solutions.CountPrimeGapBalancedSubarrays;
+using DSAExperimentation.LeetCode.Solutions.DeliveringBoxesFromStorageToPorts;
+using DSAExperimentation.LeetCode.Solutions.MaximumAreaRectangleWithPointConstraintsII;
+using DSAExperimentation.LeetCode.Solutions.MaximumNumberOfRobotsWithinBudget;
+using DSAExperimentation.LeetCode.Solutions.MaximumSubarrayMinProduct;
+using DSAExperimentation.LeetCode.Solutions.MinimumInversionCountInSubarraysOfFixedLength;
+using DSAExperimentation.LeetCode.Solutions.NumberOfLongestIncreasingSubsequence;
+using DSAExperimentation.LeetCode.Solutions.SubarraysDistinctElementSumOfSquaresII;
 
 namespace DSAExperimentation.Learning.Model;
 
@@ -2239,6 +2249,106 @@ internal static class ProblemSpecializations
             "Fenwick tree of adjacent-equality flags",
             "Toggle affected edge flags on a flip and query the edge range sum",
             "Direct rescan of each queried substring"),
+        RangeQueryEntry(
+            typeof(CountGoodTripletsInAnArraySolution),
+            "Fenwick sweep over positions in one order counts common prefix/suffix elements around each candidate middle",
+            "Count triples whose relative order is increasing in both permutations",
+            "O(n log n) time, O(n) space",
+            "Relabeling one permutation by positions in the other turns the triple condition into index value inequalities counted by Fenwick prefix queries.",
+            "Pairwise scan over triples is O(n^2); merge-sort based counting can also count such triples.",
+            "Fenwick tree over ranks in the second permutation",
+            "Sweep positions and query prefix counts before and after each element",
+            "Brute-force triple enumeration"),
+        RangeQueryEntry(
+            typeof(CountIncreasingQuadrupletsSolution),
+            "Fenwick sweep counts increasing triples around each candidate middle pair",
+            "Count increasing quadruplets of values in an array",
+            "O(n log n) time, O(n) space",
+            "Fixing the two middle elements splits the count into smaller-left values times larger-right values, each maintained by Fenwick prefix/suffix counts.",
+            "Brute-force quadruple enumeration is O(n^4); dynamic pair counting with a Fenwick tree also avoids fixing all quadruples.",
+            "Fenwick tree over compressed values",
+            "Sweep middle indices, query left/right counts and update the tree",
+            "Nested loops enumerating all quadruples"),
+        RangeQueryEntry(
+            typeof(MinimumInversionCountInSubarraysOfFixedLengthSolution),
+            "Sliding window Fenwick tree maintains inversion contribution as one element enters and one leaves",
+            "Find the fixed-length subarray with the fewest inversions",
+            "O(n log n) time, O(n) space",
+            "Removing the leftmost element and adding the rightmost updates inversion count by Fenwick prefix/suffix counts in O(log n) each.",
+            "Recomputing inversions per window is O(n k log k); merge-sort per window is also slower.",
+            "Fenwick tree over compressed values in the window",
+            "Update inversion count on remove/add and query rank counts",
+            "Recomputing each window inversion count independently"),
+        RangeQueryEntry(
+            typeof(SubarraysDistinctElementSumOfSquaresIISolution),
+            "Range Fenwick tree stores last-occurrence contributions so the distinct-element square sum per ending is a prefix query",
+            "Sum squares of distinct element counts over all subarrays",
+            "O(n log n) time, O(n) space",
+            "Replacing the previous occurrence's weight with a range update lets each subarray ending obtain its distinct-count sum by one range query.",
+            "Brute-force enumeration is O(n^2); an ordered set of last occurrences with a segment tree also works.",
+            "Range-update Fenwick tree over subarray start positions",
+            "Apply range add updates at each occurrence and query total weighted sum",
+            "Enumerating all subarrays and distinct sets"),
+        RangeQueryEntry(
+            typeof(NumberOfLongestIncreasingSubsequenceSolution),
+            "Segment tree over values stores (best length, count) summaries and queries the prefix below each value",
+            "Count the number of longest strictly increasing subsequences",
+            "O(n log n) time, O(n) space",
+            "A monotone merge of (length, count) pairs lets the tree combine subsequence lengths and counts across value ranges.",
+            "Pairwise dynamic programming is O(n^2); a Fenwick tree with a pair monoid also answers O(n log n).",
+            "Segment tree over compressed values storing (length, count)",
+            "Query prefix maximum length/count, then update the leaf summary",
+            "Scanning all prior states per element"),
+        RangeQueryEntry(
+            typeof(MaximumAreaRectangleWithPointConstraintsIISolution),
+            "Sweep x columns with a segment tree over compressed y storing the latest x for points at or above each y",
+            "Find the largest empty axis-aligned rectangle whose corners are given points",
+            "O(n log n) time, O(n) space",
+            "For adjacent points in a column, a range maximum over [y1, y2] reports whether any point intrudes between the candidate rectangle's vertical edges.",
+            "Quadruple point scans are O(n^5); a sweep without a range-max index degrades quadratically.",
+            "Segment tree over compressed y coordinates storing latest x",
+            "Point update per column and range-maximum query between adjacent y points",
+            "Scanning all points between candidate corners per rectangle"),
+        CandidateDominanceEntry(
+            typeof(DeliveringBoxesFromStorageToPortsSolution),
+            "DP trips over boxes; monotonic minimum deque over dp[j] - switches(j+1) inside the box and weight window",
+            "Minimize trips delivering boxes in order with capacity limits",
+            "O(n) time, O(n) space",
+            "The trip cost separates into a window prefix term plus the minimum of dp[j] - port switches, and the two-pointer window's left edge only advances.",
+            "Rescanning the window per box is O(n × maxBoxes); a heap over carry-over values is another O(n log n) approach.",
+            "Monotonic minimum deque over eligible trip starts",
+            "Advance left by box and weight limits, push new carry-over, read front",
+            "Rescanning the valid start window per trip end"),
+        CandidateDominanceEntry(
+            typeof(MaximumNumberOfRobotsWithinBudgetSolution),
+            "Two-pointer window with running cost sum and monotonic maximum deque over charge times",
+            "Find the longest contiguous robot run within budget",
+            "O(n) time, O(n) space",
+            "The run cost is window maximum plus length times sum of running costs, so a monotonic max deque and a running sum test each window in O(1).",
+            "Extending every left edge is O(n^2); a sparse table for range maximum with binary search is O(n log n).",
+            "Monotonic maximum deque plus running cost sum",
+            "Push charge time, shrink left until budget holds, track best length",
+            "Rescanning charge and cost sums from every left edge"),
+        CandidateDominanceEntry(
+            typeof(CountPrimeGapBalancedSubarraysSolution),
+            "Collapse to prime subsequence; paired min/max deque tracks prime value range while prefix gaps count boundary choices",
+            "Count subarrays with at least two primes whose largest-smallest gap fits the limit",
+            "O(n log log(maxValue) + n) time, O(n) space",
+            "Non-primes only widen left/right boundary choices, so only primes matter; paired extrema deques keep the prime range inside the window.",
+            "Extending from every left edge is O(n^2); a sparse table over prime values also gives range max/min.",
+            "MinMaxWindow over compact prime subsequence plus gap prefix sums",
+            "Advance prime window under gap limit and sum boundary-choice weights",
+            "Per-left extension scanning every prime pair"),
+        CandidateDominanceEntry(
+            typeof(MaximumSubarrayMinProductSolution),
+            "Monotonic stack finds previous and next strictly smaller elements; the span times prefix sum gives the min-product",
+            "Maximize the subarray minimum times subarray sum",
+            "O(n) time, O(n) space",
+            "For each element as the minimum, its maximal span is bounded by nearest smaller neighbors, which a dominance stack finds in one pass.",
+            "Brute-force over all subarrays is O(n^2); divide and conquer over the minimum is O(n log n).",
+            "Monotonic increasing stack of indices with prefix sums",
+            "Pop dominated values to find nearest smaller bounds and evaluate width times sum",
+            "Enumerating every subarray's minimum and sum"),
     ];
 
     internal static ProblemSpecialization? Of(Type solutionType) =>
@@ -2368,7 +2478,10 @@ internal static class ProblemSpecializations
         string change,
         string complexity,
         string whyTheStructureFits,
-        string alternativesAndMismatches) =>
+        string alternativesAndMismatches,
+        string representation = "Deque of (position, key) candidates in monotone key order",
+        string evaluationStrategy = "Push by popping dominated candidates from the back and evict expired indices from the front",
+        string eliminatedMachinery = "Per-window rescan, binary heap with lazy expiry, balanced tree") =>
         new(
             solutionType,
             CandidateDominanceChain,
@@ -2377,9 +2490,9 @@ internal static class ProblemSpecializations
             "Candidates arrive in a fixed order with expiry as the window advances",
             "A newer candidate that is at least as extreme dominates older ones",
             algebra,
-            "Deque of (position, key) candidates in monotone key order",
-            "Push by popping dominated candidates from the back and evict expired indices from the front",
-            "Per-window rescan, binary heap with lazy expiry, balanced tree",
+            representation,
+            evaluationStrategy,
+            eliminatedMachinery,
             "Single-pass monotonic deque",
             complexity,
             change,

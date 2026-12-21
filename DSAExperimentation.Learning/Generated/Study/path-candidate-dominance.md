@@ -20,6 +20,7 @@ group under the concept's variations, each named for the order it keeps.
 
 - [Continuous Subarrays](https://leetcode.com/problems/continuous-subarrays/) · [study page](../Problems/continuous-subarrays.md)
 - [Count Partitions With Max-Min Difference at Most K](https://leetcode.com/problems/count-partitions-with-max-min-difference-at-most-k/) · [study page](../Problems/count-partitions-with-max-min-difference-at-most-k.md)
+- [Count Prime-Gap Balanced Subarrays](https://leetcode.com/problems/count-prime-gap-balanced-subarrays/) · [study page](../Problems/count-prime-gap-balanced-subarrays.md)
 - [Longest Continuous Subarray With Absolute Diff Less Than or Equal to Limit](https://leetcode.com/problems/longest-continuous-subarray-with-absolute-diff-less-than-or-equal-to-limit/) · [study page](../Problems/longest-continuous-subarray-with-absolute-diff-less-than-or-equal-to-limit.md)
 
 ### Window maximum
@@ -27,10 +28,13 @@ group under the concept's variations, each named for the order it keeps.
 - [Constrained Subsequence Sum](https://leetcode.com/problems/constrained-subsequence-sum/) · [study page](../Problems/constrained-subsequence-sum.md)
 - [Jump Game VI](https://leetcode.com/problems/jump-game-vi/) · [study page](../Problems/jump-game-vi.md)
 - [Max Value of Equation](https://leetcode.com/problems/max-value-of-equation/) · [study page](../Problems/max-value-of-equation.md)
+- [Maximum Number of Robots Within Budget](https://leetcode.com/problems/maximum-number-of-robots-within-budget/) · [study page](../Problems/maximum-number-of-robots-within-budget.md)
 - [Sliding Window Maximum](https://leetcode.com/problems/sliding-window-maximum/) · [study page](../Problems/sliding-window-maximum.md)
 
 ### Window minimum
 
+- [Delivering Boxes from Storage to Ports](https://leetcode.com/problems/delivering-boxes-from-storage-to-ports/) · [study page](../Problems/delivering-boxes-from-storage-to-ports.md)
+- [Maximum Subarray Min-Product](https://leetcode.com/problems/maximum-subarray-min-product/) · [study page](../Problems/maximum-subarray-min-product.md)
 - [Shortest Subarray with Sum at Least K](https://leetcode.com/problems/shortest-subarray-with-sum-at-least-k/) · [study page](../Problems/shortest-subarray-with-sum-at-least-k.md)
 
 ## Practice

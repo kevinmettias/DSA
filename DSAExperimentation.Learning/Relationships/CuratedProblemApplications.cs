@@ -290,6 +290,16 @@ using DSAExperimentation.LeetCode.Solutions.MaximumBalancedSubsequenceSum;
 using DSAExperimentation.LeetCode.Solutions.MaximumSumQueries;
 using DSAExperimentation.LeetCode.Solutions.MinimumCostToPartitionABinaryString;
 using DSAExperimentation.LeetCode.Solutions.MinimumDeletionsToMakeAlternatingSubstring;
+using DSAExperimentation.LeetCode.Solutions.CountGoodTripletsInAnArray;
+using DSAExperimentation.LeetCode.Solutions.CountIncreasingQuadruplets;
+using DSAExperimentation.LeetCode.Solutions.CountPrimeGapBalancedSubarrays;
+using DSAExperimentation.LeetCode.Solutions.DeliveringBoxesFromStorageToPorts;
+using DSAExperimentation.LeetCode.Solutions.MaximumAreaRectangleWithPointConstraintsII;
+using DSAExperimentation.LeetCode.Solutions.MaximumNumberOfRobotsWithinBudget;
+using DSAExperimentation.LeetCode.Solutions.MaximumSubarrayMinProduct;
+using DSAExperimentation.LeetCode.Solutions.MinimumInversionCountInSubarraysOfFixedLength;
+using DSAExperimentation.LeetCode.Solutions.NumberOfLongestIncreasingSubsequence;
+using DSAExperimentation.LeetCode.Solutions.SubarraysDistinctElementSumOfSquaresII;
 using DSAExperimentation.LeetCode.Solutions.IPO;
 using DSAExperimentation.LeetCode.Solutions.KClosestPointsToOrigin;
 using DSAExperimentation.LeetCode.Solutions.KthLargestElement;
@@ -1190,6 +1200,36 @@ internal static class CuratedProblemApplications
 
     private const string MinDeletionsAlternatingSource =
         "DSAExperimentation.LeetCode.Solutions/MinimumDeletionsToMakeAlternatingSubstring/MinimumDeletionsToMakeAlternatingSubstringSolution.cs";
+
+    private const string CountGoodTripletsSource =
+        "DSAExperimentation.LeetCode.Solutions/CountGoodTripletsInAnArray/CountGoodTripletsInAnArraySolution.cs";
+
+    private const string CountIncreasingQuadSource =
+        "DSAExperimentation.LeetCode.Solutions/CountIncreasingQuadruplets/CountIncreasingQuadrupletsSolution.cs";
+
+    private const string MinInversionWindowSource =
+        "DSAExperimentation.LeetCode.Solutions/MinimumInversionCountInSubarraysOfFixedLength/MinimumInversionCountInSubarraysOfFixedLengthSolution.cs";
+
+    private const string DistinctSumSquaresIISource =
+        "DSAExperimentation.LeetCode.Solutions/SubarraysDistinctElementSumOfSquaresII/SubarraysDistinctElementSumOfSquaresIISolution.cs";
+
+    private const string NumLisSource =
+        "DSAExperimentation.LeetCode.Solutions/NumberOfLongestIncreasingSubsequence/NumberOfLongestIncreasingSubsequenceSolution.cs";
+
+    private const string MaxAreaRectPointsSource =
+        "DSAExperimentation.LeetCode.Solutions/MaximumAreaRectangleWithPointConstraintsII/MaximumAreaRectangleWithPointConstraintsIISolution.cs";
+
+    private const string DeliveringBoxesSource =
+        "DSAExperimentation.LeetCode.Solutions/DeliveringBoxesFromStorageToPorts/DeliveringBoxesFromStorageToPortsSolution.cs";
+
+    private const string MaxRobotsBudgetSource =
+        "DSAExperimentation.LeetCode.Solutions/MaximumNumberOfRobotsWithinBudget/MaximumNumberOfRobotsWithinBudgetSolution.cs";
+
+    private const string PrimeGapSubarraysSource =
+        "DSAExperimentation.LeetCode.Solutions/CountPrimeGapBalancedSubarrays/CountPrimeGapBalancedSubarraysSolution.cs";
+
+    private const string MaxSubarrayMinProductSource =
+        "DSAExperimentation.LeetCode.Solutions/MaximumSubarrayMinProduct/MaximumSubarrayMinProductSolution.cs";
 
     private const string HouseRobberIISource =
         "DSAExperimentation.LeetCode.Solutions/HouseRobberII/HouseRobberIISolution.cs";
@@ -2791,6 +2831,62 @@ internal static class CuratedProblemApplications
             typeof(RangeAggregation),
             RangeAggregation.LowBitBlocks,
             MinDeletionsAlternatingSource),
+        Relationship.ReducesTo(
+            (typeof(CountGoodTripletsInAnArraySolution), nameof(CountGoodTripletsInAnArraySolution.CountGoodTripletsByFenwickTreeSweep)),
+            typeof(RangeAggregation),
+            RangeAggregation.LowBitBlocks,
+            CountGoodTripletsSource),
+        Relationship.ReducesTo(
+            (typeof(CountIncreasingQuadrupletsSolution), nameof(CountIncreasingQuadrupletsSolution.CountQuadrupletsByFenwickTreeSweep)),
+            typeof(RangeAggregation),
+            RangeAggregation.LowBitBlocks,
+            CountIncreasingQuadSource),
+        Relationship.ReducesTo(
+            (typeof(MinimumInversionCountInSubarraysOfFixedLengthSolution),
+                nameof(MinimumInversionCountInSubarraysOfFixedLengthSolution.MinInversionCountBySlidingWindowFenwick)),
+            typeof(RangeAggregation),
+            RangeAggregation.LowBitBlocks,
+            MinInversionWindowSource),
+        Relationship.ReducesTo(
+            (typeof(SubarraysDistinctElementSumOfSquaresIISolution),
+                nameof(SubarraysDistinctElementSumOfSquaresIISolution.SumOfSquaresByRangeFenwickTree)),
+            typeof(RangeAggregation),
+            RangeAggregation.LowBitBlocks,
+            DistinctSumSquaresIISource),
+        Relationship.ReducesTo(
+            (typeof(NumberOfLongestIncreasingSubsequenceSolution),
+                nameof(NumberOfLongestIncreasingSubsequenceSolution.FindNumberOfLisBySegmentTree)),
+            typeof(RangeAggregation),
+            RangeAggregation.HierarchicalHalving,
+            NumLisSource),
+        Relationship.ReducesTo(
+            (typeof(MaximumAreaRectangleWithPointConstraintsIISolution),
+                nameof(MaximumAreaRectangleWithPointConstraintsIISolution.MaxAreaBySweepSegmentTree)),
+            typeof(RangeAggregation),
+            RangeAggregation.HierarchicalHalving,
+            MaxAreaRectPointsSource),
+        Relationship.ReducesTo(
+            (typeof(DeliveringBoxesFromStorageToPortsSolution),
+                nameof(DeliveringBoxesFromStorageToPortsSolution.MinTripsByMonotonicDeque)),
+            typeof(CandidateDominance),
+            CandidateDominance.WindowMinimum,
+            DeliveringBoxesSource),
+        Relationship.ReducesTo(
+            (typeof(MaximumNumberOfRobotsWithinBudgetSolution),
+                nameof(MaximumNumberOfRobotsWithinBudgetSolution.MaximumRobotsByMonotonicDeque)),
+            typeof(CandidateDominance),
+            CandidateDominance.WindowMaximum,
+            MaxRobotsBudgetSource),
+        Relationship.ReducesTo(
+            (typeof(CountPrimeGapBalancedSubarraysSolution), nameof(CountPrimeGapBalancedSubarraysSolution.CountByPrimeWindowDeque)),
+            typeof(CandidateDominance),
+            CandidateDominance.PairedExtrema,
+            PrimeGapSubarraysSource),
+        Relationship.ReducesTo(
+            (typeof(MaximumSubarrayMinProductSolution), nameof(MaximumSubarrayMinProductSolution.MaxSumMinProductByMonotonicStack)),
+            typeof(CandidateDominance),
+            CandidateDominance.WindowMinimum,
+            MaxSubarrayMinProductSource),
 
         Relationship.ReducesTo(
             (typeof(ReplaceWordsSolution), nameof(ReplaceWordsSolution.ReplaceByTrieWalk)),

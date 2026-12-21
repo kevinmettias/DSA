@@ -48,9 +48,13 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Constrained Subsequence Sum](constrained-subsequence-sum.md) — Maximize a subsequence sum with bounded gaps between chosen indices
 - [Continuous Subarrays](continuous-subarrays.md) — Count contiguous subarrays whose spread is at most two
 - [Count Partitions With Max-Min Difference at Most K](count-partitions-with-max-min-difference-at-most-k.md) — Count partitions whose every segment spread stays at most k
+- [Count Prime-Gap Balanced Subarrays](count-prime-gap-balanced-subarrays.md) — Count subarrays with at least two primes whose largest-smallest gap fits the limit
+- [Delivering Boxes from Storage to Ports](delivering-boxes-from-storage-to-ports.md) — Minimize trips delivering boxes in order with capacity limits
 - [Jump Game VI](jump-game-vi.md) — Maximize the score of a jump path with bounded jump length
 - [Longest Continuous Subarray With Absolute Diff Less Than or Equal to Limit](longest-continuous-subarray-with-absolute-diff-less-than-or-equal-to-limit.md) — Find the longest contiguous subarray whose spread stays within the limit
 - [Max Value of Equation](max-value-of-equation.md) — Maximize y_i + y_j + |x_i - x_j| over bounded x-distance pairs
+- [Maximum Number of Robots Within Budget](maximum-number-of-robots-within-budget.md) — Find the longest contiguous robot run within budget
+- [Maximum Subarray Min-Product](maximum-subarray-min-product.md) — Maximize the subarray minimum times subarray sum
 - [Shortest Subarray with Sum at Least K](shortest-subarray-with-sum-at-least-k.md) — Find the shortest subarray reaching the target sum even with negative elements
 - [Sliding Window Maximum](sliding-window-maximum.md) — Report the maximum of every fixed-size window in one pass
 
@@ -307,6 +311,8 @@ Each shared computation is stated once; every problem under it changes one aspec
 ### Range aggregation over dynamically updated sequences
 
 - [Block Placement Queries](block-placement-queries.md) — Answer block-placement feasibility queries under obstacle insertions
+- [Count Good Triplets in an Array](count-good-triplets-in-an-array.md) — Count triples whose relative order is increasing in both permutations
+- [Count Increasing Quadruplets](count-increasing-quadruplets.md) — Count increasing quadruplets of values in an array
 - [Count Subarrays With Even Odd Ratio II](count-subarrays-with-even-odd-ratio-ii.md) — Count subarrays whose weighted odd-to-even ratio matches the target
 - [Count Subarrays With Majority Element II](count-subarrays-with-majority-element-ii.md) — Count subarrays where the target value is a strict majority
 - [Count of Range Sum](count-of-range-sum.md) — Count subarrays whose sum lies between lower and upper bounds
@@ -322,14 +328,18 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Longest Balanced Subarray II](longest-balanced-subarray-ii.md) — Find the longest subarray with equal counts of distinct even and odd values
 - [Longest Increasing Subsequence II](longest-increasing-subsequence-ii.md) — Find the longest increasing subsequence where adjacent values differ by at most maxGap
 - [Longest Substring of One Repeating Character](longest-substring-of-one-repeating-character.md) — Report the longest repeating-character substring after each point update
+- [Maximum Area Rectangle With Point Constraints II](maximum-area-rectangle-with-point-constraints-ii.md) — Find the largest empty axis-aligned rectangle whose corners are given points
 - [Maximum Balanced Subsequence Sum](maximum-balanced-subsequence-sum.md) — Maximize the sum of a balanced subsequence under the index-shifted value constraint
 - [Maximum Sum Queries](maximum-sum-queries.md) — Answer maximum nums1[j] + nums2[j] over points meeting both thresholds
 - [Maximum Sum of Subsequence With Non-adjacent Elements](maximum-sum-of-subsequence-with-non-adjacent-elements.md) — Answer maximum non-adjacent subsequence sums under point updates
 - [Minimum Cost to Partition a Binary String](minimum-cost-to-partition-a-binary-string.md) — Minimize the recursive encoding cost of partitioning a binary string into equal halves
 - [Minimum Deletions to Make Alternating Substring](minimum-deletions-to-make-alternating-substring.md) — Answer minimum deletions for alternating substrings under character flips
+- [Minimum Inversion Count in Subarrays of Fixed Length](minimum-inversion-count-in-subarrays-of-fixed-length.md) — Find the fixed-length subarray with the fewest inversions
+- [Number of Longest Increasing Subsequence](number-of-longest-increasing-subsequence.md) — Count the number of longest strictly increasing subsequences
 - [Peaks in Array](peaks-in-array.md) — Count peaks in subarrays under point updates
 - [Range Sum Query - Mutable](range-sum-query-mutable.md) — Support point updates and range sums from one segment tree
 - [Reverse Pairs](reverse-pairs.md) — Count pairs i < j with nums[i] > 2 × nums[j]
+- [Subarrays Distinct Element Sum of Squares II](subarrays-distinct-element-sum-of-squares-ii.md) — Sum squares of distinct element counts over all subarrays
 
 ### Rooted-tree structural fold over unique-ancestry nodes
 
@@ -424,11 +434,14 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Continuous Subarrays](continuous-subarrays.md) (`continuous-subarrays`) · takes [Candidate dominance](../Concepts/CandidateDominance.md) / Paired extrema
 - [Count All Possible Routes](count-all-possible-routes.md) (`count-all-possible-routes`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Count All Valid Pickup and Delivery Options](count-all-valid-pickup-and-delivery-options.md) (`count-all-valid-pickup-and-delivery-options`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
+- [Count Good Triplets in an Array](count-good-triplets-in-an-array.md) (`count-good-triplets-in-an-array`) · takes [Range aggregation](../Concepts/RangeAggregation.md) / Low-bit blocks
+- [Count Increasing Quadruplets](count-increasing-quadruplets.md) (`count-increasing-quadruplets`) · takes [Range aggregation](../Concepts/RangeAggregation.md) / Low-bit blocks
 - [Count Islands With Total Value Divisible by K](count-islands-with-total-value-divisible-by-k.md) (`count-islands-with-total-value-divisible-by-k`) · takes [Connected components](../Concepts/ReachabilityComponents.md) / Offline traversal
 - [Count No-Zero Pairs That Sum to N](count-no-zero-pairs-that-sum-to-n.md) (`count-no-zero-pairs-that-sum-to-n`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Count of Range Sum](count-of-range-sum.md) (`count-of-range-sum`) · takes [Range aggregation](../Concepts/RangeAggregation.md) / Low-bit blocks
 - [Count of Smaller Numbers After Self](count-of-smaller-numbers-after-self.md) (`count-of-smaller-numbers-after-self`) · takes [Range aggregation](../Concepts/RangeAggregation.md) / Low-bit blocks
 - [Count Partitions With Max-Min Difference at Most K](count-partitions-with-max-min-difference-at-most-k.md) (`count-partitions-with-max-min-difference-at-most-k`) · takes [Candidate dominance](../Concepts/CandidateDominance.md) / Paired extrema
+- [Count Prime-Gap Balanced Subarrays](count-prime-gap-balanced-subarrays.md) (`count-prime-gap-balanced-subarrays`) · takes [Candidate dominance](../Concepts/CandidateDominance.md) / Paired extrema
 - [Count Sequences to K](count-sequences-to-k.md) (`count-sequences-to-k`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Count Sorted Vowel Strings](count-sorted-vowel-strings.md) (`count-sorted-vowel-strings`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Count Subarrays With Even Odd Ratio II](count-subarrays-with-even-odd-ratio-ii.md) (`count-subarrays-with-even-odd-ratio-ii`) · takes [Range aggregation](../Concepts/RangeAggregation.md) / Low-bit blocks
@@ -442,6 +455,7 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Create Sorted Array through Instructions](create-sorted-array-through-instructions.md) (`create-sorted-array-through-instructions`) · takes [Range aggregation](../Concepts/RangeAggregation.md) / Low-bit blocks
 - [Decode Ways](decode-ways.md) (`decode-ways`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Decode Ways II](decode-ways-ii.md) (`decode-ways-ii`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
+- [Delivering Boxes from Storage to Ports](delivering-boxes-from-storage-to-ports.md) (`delivering-boxes-from-storage-to-ports`) · takes [Candidate dominance](../Concepts/CandidateDominance.md) / Window minimum
 - [Design Add and Search Words Data Structure](design-add-and-search-words-data-structure.md) (`design-add-and-search-words-data-structure`) · takes [Prefix key index](../Concepts/PrefixKeyIndex.md) / Packed slots
 - [Design Graph With Shortest Path Calculator](design-graph-with-shortest-path-calculator.md) (`design-graph-with-shortest-path-calculator`) · takes [Shortest-path relaxation](../Concepts/ShortestPathRelaxation.md) / Priority relaxation
 - [Diameter of Binary Tree](diameter-of-binary-tree.md) (`diameter-of-binary-tree`) · takes [Binary-tree fold](../Concepts/BinaryTreeFold.md) / Diameter measure; [Tree fold](../Concepts/TreeFold.md) / Diameter measure
@@ -534,6 +548,7 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Maximize the Minimum Powered City](maximize-the-minimum-powered-city.md) (`maximize-the-minimum-powered-city`) · takes [Monotone boundary search](../Concepts/MonotoneBoundarySearch.md) / Computed feasibility
 - [Maximize the Number of Partitions After Operations](maximize-the-number-of-partitions-after-operations.md) (`maximize-the-number-of-partitions-after-operations`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Maximum AND Sum of Array](maximum-and-sum-of-array.md) (`maximum-and-sum-of-array`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
+- [Maximum Area Rectangle With Point Constraints II](maximum-area-rectangle-with-point-constraints-ii.md) (`maximum-area-rectangle-with-point-constraints-ii`) · takes [Range aggregation](../Concepts/RangeAggregation.md) / Hierarchical halving
 - [Maximum Balanced Subsequence Sum](maximum-balanced-subsequence-sum.md) (`maximum-balanced-subsequence-sum`) · takes [Range aggregation](../Concepts/RangeAggregation.md) / Hierarchical halving
 - [Maximum Compatibility Score Sum](maximum-compatibility-score-sum.md) (`maximum-compatibility-score-sum`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Maximum Depth of Binary Tree](maximum-depth-of-binary-tree.md) (`maximum-depth-of-binary-tree`) · takes [Binary-tree fold](../Concepts/BinaryTreeFold.md) / Height measure; [Tree fold](../Concepts/TreeFold.md) / Height measure
@@ -543,10 +558,12 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Maximum Number of Groups Getting Fresh Donuts](maximum-number-of-groups-getting-fresh-donuts.md) (`maximum-number-of-groups-getting-fresh-donuts`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Maximum Number of Moves to Kill All Pawns](maximum-number-of-moves-to-kill-all-pawns.md) (`maximum-number-of-moves-to-kill-all-pawns`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Maximum Number of Operations With the Same Score II](maximum-number-of-operations-with-the-same-score-ii.md) (`maximum-number-of-operations-with-the-same-score-ii`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
+- [Maximum Number of Robots Within Budget](maximum-number-of-robots-within-budget.md) (`maximum-number-of-robots-within-budget`) · takes [Candidate dominance](../Concepts/CandidateDominance.md) / Window maximum
 - [Maximum Number of Tasks You Can Assign](maximum-number-of-tasks-you-can-assign.md) (`maximum-number-of-tasks-you-can-assign`) · takes [Monotone boundary search](../Concepts/MonotoneBoundarySearch.md) / Computed feasibility
 - [Maximum Points After Collecting Coins From All Nodes](maximum-points-after-collecting-coins-from-all-nodes.md) (`maximum-points-after-collecting-coins-from-all-nodes`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Maximum Profit from Valid Topological Order in DAG](maximum-profit-from-valid-topological-order-in-dag.md) (`maximum-profit-from-valid-topological-order-in-dag`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Maximum Students Taking Exam](maximum-students-taking-exam.md) (`maximum-students-taking-exam`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
+- [Maximum Subarray Min-Product](maximum-subarray-min-product.md) (`maximum-subarray-min-product`) · takes [Candidate dominance](../Concepts/CandidateDominance.md) / Window minimum
 - [Maximum Sum BST in Binary Tree](maximum-sum-bst-in-binary-tree.md) (`maximum-sum-bst-in-binary-tree`) · takes [Binary-tree fold](../Concepts/BinaryTreeFold.md) / BST subtree extremum
 - [Maximum Sum of Subsequence With Non-adjacent Elements](maximum-sum-of-subsequence-with-non-adjacent-elements.md) (`maximum-sum-of-subsequence-with-non-adjacent-elements`) · takes [Range aggregation](../Concepts/RangeAggregation.md) / Hierarchical halving
 - [Maximum Sum Queries](maximum-sum-queries.md) (`maximum-sum-queries`) · takes [Range aggregation](../Concepts/RangeAggregation.md) / Hierarchical halving
@@ -568,6 +585,7 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Minimum Edge Toggles on a Tree](minimum-edge-toggles-on-a-tree.md) (`minimum-edge-toggles-on-a-tree`) · takes [Tree fold](../Concepts/TreeFold.md) / Bottom-up parity toggles
 - [Minimum Incompatibility](minimum-incompatibility.md) (`minimum-incompatibility`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Minimum Increments for Target Multiples in an Array](minimum-increments-for-target-multiples-in-an-array.md) (`minimum-increments-for-target-multiples-in-an-array`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
+- [Minimum Inversion Count in Subarrays of Fixed Length](minimum-inversion-count-in-subarrays-of-fixed-length.md) (`minimum-inversion-count-in-subarrays-of-fixed-length`) · takes [Range aggregation](../Concepts/RangeAggregation.md) / Low-bit blocks
 - [Minimum Number of Days to Eat N Oranges](minimum-number-of-days-to-eat-n-oranges.md) (`minimum-number-of-days-to-eat-n-oranges`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Minimum Number of Operations to Make X and Y Equal](minimum-number-of-operations-to-make-x-and-y-equal.md) (`minimum-number-of-operations-to-make-x-and-y-equal`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Minimum Number of Work Sessions to Finish the Tasks](minimum-number-of-work-sessions-to-finish-the-tasks.md) (`minimum-number-of-work-sessions-to-finish-the-tasks`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
@@ -595,6 +613,7 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Number of Flowers in Full Bloom](number-of-flowers-in-full-bloom.md) (`number-of-flowers-in-full-bloom`) · takes [Monotone boundary search](../Concepts/MonotoneBoundarySearch.md) / Explicit sorted sequence
 - [Number of Increasing Paths in a Grid](number-of-increasing-paths-in-a-grid.md) (`number-of-increasing-paths-in-a-grid`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Number of Islands](number-of-islands.md) (`number-of-islands`) · takes [Connected components](../Concepts/ReachabilityComponents.md) / Offline traversal; [Frontier exploration](../Concepts/FrontierExploration.md) / Level order
+- [Number of Longest Increasing Subsequence](number-of-longest-increasing-subsequence.md) (`number-of-longest-increasing-subsequence`) · takes [Range aggregation](../Concepts/RangeAggregation.md) / Hierarchical halving
 - [Number of Music Playlists](number-of-music-playlists.md) (`number-of-music-playlists`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Number of Provinces](number-of-provinces.md) (`number-of-provinces`) · takes [Equivalence partition](../Concepts/PartitionMaintenance.md) / Dense identities
 - [Number of Sets of K Non-Overlapping Line Segments](number-of-sets-of-k-non-overlapping-line-segments.md) (`number-of-sets-of-k-non-overlapping-line-segments`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
@@ -676,6 +695,7 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Stone Game VIII](stone-game-viii.md) (`stone-game-viii`) · takes [Adversarial search](../Concepts/AdversarialSearch.md) / Exhaustive value; [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Stream of Characters](stream-of-characters.md) (`stream-of-characters`) · takes [Prefix key index](../Concepts/PrefixKeyIndex.md) / Dense slots; [Suffix text index](../Concepts/SuffixTextIndex.md) / Reversed word trie
 - [Subarray Product Less Than K](subarray-product-less-than-k.md) (`subarray-product-less-than-k`) · takes [Sliding-window maintenance](../Concepts/SlidingWindowMaintenance.md) / Counting windows
+- [Subarrays Distinct Element Sum of Squares II](subarrays-distinct-element-sum-of-squares-ii.md) (`subarrays-distinct-element-sum-of-squares-ii`) · takes [Range aggregation](../Concepts/RangeAggregation.md) / Low-bit blocks
 - [Subsets](subsets.md) (`subsets`) · takes [Backtracking search](../Concepts/BacktrackingSearch.md) / Every solution
 - [Subsets II](subsets-ii.md) (`subsets-ii`) · takes [Backtracking search](../Concepts/BacktrackingSearch.md) / Every solution
 - [Sudoku Solver](sudoku-solver.md) (`sudoku-solver`) · takes [Exact cover search](../Concepts/ExactCoverSearch.md) / First cover

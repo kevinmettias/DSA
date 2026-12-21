@@ -175,6 +175,10 @@ strategies whose code reaches it, or both.
   - constraints: 2 <= nums.length <= 5 * 10^4; 1 <= nums[i] <= 10^9; 0 <= k <= 10^9
   - `CountPartitionsBySlidingWindowDeque` [no role] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+- **[Count Prime-Gap Balanced Subarrays](../Problems/count-prime-gap-balanced-subarrays.md)** (`count-prime-gap-balanced-subarrays`)
+  - constraints: 1 <= nums.length <= 5 * 10^4; 1 <= nums[i] <= 5 * 10^4; 0 <= k <= 5 * 10^4
+  - `CountByPrimeWindowDeque` [no role] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 - **[Longest Continuous Subarray With Absolute Diff Less Than or Equal to Limit](../Problems/longest-continuous-subarray-with-absolute-diff-less-than-or-equal-to-limit.md)** (`longest-continuous-subarray-with-absolute-diff-less-than-or-equal-to-limit`)
   - constraints: 1 <= nums.length <= 10^5; 1 <= nums[i] <= 10^9; 0 <= limit <= 10^9
   - `LongestSubarrayByMonotonicDeques` [no role] — judged 174, differential 0, execution only 0, not applicable 0, skipped 6, failed 0
@@ -193,11 +197,23 @@ strategies whose code reaches it, or both.
   - constraints: 2 <= points.length <= 10^5; points[i].length == 2; -10^8 <= xi, yi <= 10^8; 0 <= k <= 2 * 10^8; xi < xj for all 1 <= i < j <= points.length; xi form a strictly increasing sequence.
   - `FindMaxValueOfEquationByMonotonicDeque` [no role] — judged 105, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
 
+- **[Maximum Number of Robots Within Budget](../Problems/maximum-number-of-robots-within-budget.md)** (`maximum-number-of-robots-within-budget`)
+  - constraints: chargeTimes.length == runningCosts.length == n; 1 <= n <= 5 * 10^4; 1 <= chargeTimes[i], runningCosts[i] <= 10^5; 1 <= budget <= 10^15
+  - `MaximumRobotsByMonotonicDeque` [no role] — judged 104, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
+
 - **[Sliding Window Maximum](../Problems/sliding-window-maximum.md)** (`sliding-window-maximum`)
   - constraints: 1 <= nums.length <= 10^5; -10^4 <= nums[i] <= 10^4; 1 <= k <= nums.length
   - `MaxSlidingWindowByMonotonicDeque` [no role] — judged 102, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Window minimum
+
+- **[Delivering Boxes from Storage to Ports](../Problems/delivering-boxes-from-storage-to-ports.md)** (`delivering-boxes-from-storage-to-ports`)
+  - constraints: 1 <= boxes.length <= 10^5; 1 <= portsCount, maxBoxes, maxWeight <= 10^5; 1 <= ports​​i <= portsCount; 1 <= weightsi <= maxWeight
+  - `MinTripsByMonotonicDeque` [no role] — judged 75, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
+
+- **[Maximum Subarray Min-Product](../Problems/maximum-subarray-min-product.md)** (`maximum-subarray-min-product`)
+  - constraints: 1 <= nums.length <= 10^5; 1 <= nums[i] <= 10^7
+  - `MaxSumMinProductByMonotonicStack` [no role] — judged 93, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Shortest Subarray with Sum at Least K](../Problems/shortest-subarray-with-sum-at-least-k.md)** (`shortest-subarray-with-sum-at-least-k`)
   - constraints: 1 <= nums.length <= 10^5; -10^5 <= nums[i] <= 10^5; 1 <= k <= 10^9

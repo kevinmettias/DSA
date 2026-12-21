@@ -385,6 +385,10 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= s.length <= 10^5; s consists of lowercase English letters.; k == queryCharacters.length == queryIndices.length; 1 <= k <= 10^5; queryCharacters consists of lowercase English letters.; 0 <= queryIndices[i] < s.length
   - `LongestRepeatingBySegmentTree` [no role] — judged 68, differential 0, execution only 0, not applicable 0, skipped 11, failed 0
 
+- **[Maximum Area Rectangle With Point Constraints II](../Problems/maximum-area-rectangle-with-point-constraints-ii.md)** (`maximum-area-rectangle-with-point-constraints-ii`)
+  - constraints: 1 <= xCoord.length == yCoord.length <= 2 * 10^5; 0 <= xCoord[i], yCoord[i] <= 8 * 10^7; All the given points are unique.
+  - `MaxAreaBySweepSegmentTree` [no role] — judged 95, differential 0, execution only 0, not applicable 0, skipped 28, failed 0
+
 - **[Maximum Balanced Subsequence Sum](../Problems/maximum-balanced-subsequence-sum.md)** (`maximum-balanced-subsequence-sum`)
   - constraints: 1 <= nums.length <= 10^5; -10^9 <= nums[i] <= 10^9
   - `MaxBalancedSumBySegmentTree` [no role] — judged 148, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
@@ -397,11 +401,23 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= nums.length <= 5 * 10^4; -10^5 <= nums[i] <= 10^5; 1 <= queries.length <= 5 * 10^4; queries[i] == [posi, xi]; 0 <= posi <= nums.length - 1; -10^5 <= xi <= 10^5
   - `MaximumSumBySegmentTreeMerge` [no role] — judged 84, differential 0, execution only 0, not applicable 0, skipped 2, failed 0
 
+- **[Number of Longest Increasing Subsequence](../Problems/number-of-longest-increasing-subsequence.md)** (`number-of-longest-increasing-subsequence`)
+  - constraints: 1 <= nums.length <= 2000; -10^6 <= nums[i] <= 10^6; The answer is guaranteed to fit inside a 32-bit integer.
+  - `FindNumberOfLisBySegmentTree` [no role] — judged 102, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 - **[Range Sum Query - Mutable](../Problems/range-sum-query-mutable.md)** (`range-sum-query-mutable`)
   - constraints: 1 <= nums.length <= 3 * 10^4; -100 <= nums[i] <= 100; 0 <= index < nums.length; -100 <= val <= 100; 0 <= left <= right < nums.length; At most 3 * 10^4 calls will be made to update and sumRange.
   - `CreateBySegmentTreeQuery` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Low-bit blocks
+
+- **[Count Good Triplets in an Array](../Problems/count-good-triplets-in-an-array.md)** (`count-good-triplets-in-an-array`)
+  - constraints: n == nums1.length == nums2.length; 3 <= n <= 10^5; 0 <= nums1[i], nums2[i] <= n - 1; nums1 and nums2 are permutations of [0, 1, ..., n - 1].
+  - `CountGoodTripletsByFenwickTreeSweep` [no role] — judged 96, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Count Increasing Quadruplets](../Problems/count-increasing-quadruplets.md)** (`count-increasing-quadruplets`)
+  - constraints: 4 <= nums.length <= 4000; 1 <= nums[i] <= nums.length; All the integers of nums are unique. nums is a permutation.
+  - `CountQuadrupletsByFenwickTreeSweep` [no role] — judged 79, differential 0, execution only 0, not applicable 0, skipped 6, failed 0
 
 - **[Count Subarrays With Even Odd Ratio II](../Problems/count-subarrays-with-even-odd-ratio-ii.md)** (`count-subarrays-with-even-odd-ratio-ii`)
   - constraints: 1 <= nums.length <= 10^5; 1 <= nums[i] <= 10^9; 1 <= a, b <= 10^9​​​​​​​
@@ -439,6 +455,10 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= n == s.length <= 10^5; s[i] is either 'A' or 'B'.; 1 <= q == queries.length <= 10^5; queries[i].length == 2 or 3 queries[i] == [1, j] or,; queries[i] == [2, l, r]; 0 <= j <= n - 1; 0 <= l <= r <= n - 1
   - `AnswerQueriesByFenwickAdjacency` [no role] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+- **[Minimum Inversion Count in Subarrays of Fixed Length](../Problems/minimum-inversion-count-in-subarrays-of-fixed-length.md)** (`minimum-inversion-count-in-subarrays-of-fixed-length`)
+  - constraints: 1 <= n == nums.length <= 10^5; 1 <= nums[i] <= 10^9; 1 <= k <= n
+  - `MinInversionCountBySlidingWindowFenwick` [no role] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 - **[Peaks in Array](../Problems/peaks-in-array.md)** (`peaks-in-array`)
   - constraints: 3 <= nums.length <= 10^5; 1 <= nums[i] <= 10^5; 1 <= queries.length <= 10^5; queries[i][0] == 1 or queries[i][0] == 2; For all i that: queries[i][0] == 1: 0 <= queries[i][1] <= queries[i][2] <= nums.length - 1; queries[i][0] == 2: 0 <= queries[i][1] <= nums.length - 1, 1 <= queries[i][2] <= 10^5
   - `CountPeaksByFenwickTree` [no role] — judged 86, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
@@ -454,6 +474,10 @@ strategies whose code reaches it, or both.
 - **[Reverse Pairs](../Problems/reverse-pairs.md)** (`reverse-pairs`)
   - constraints: 1 <= nums.length <= 5 * 10^4; -2^31 <= nums[i] <= 2^31 - 1
   - `CountByFenwickTreeSweep` [no role] — judged 113, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Subarrays Distinct Element Sum of Squares II](../Problems/subarrays-distinct-element-sum-of-squares-ii.md)** (`subarrays-distinct-element-sum-of-squares-ii`)
+  - constraints: 1 <= nums.length <= 10^5; 1 <= nums[i] <= 10^5
+  - `SumOfSquaresByRangeFenwickTree` [no role] — judged 101, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Proposed applications
 

@@ -33,13 +33,17 @@ the partials it stores.
 - [Longest Balanced Subarray II](https://leetcode.com/problems/longest-balanced-subarray-ii/) · [study page](../Problems/longest-balanced-subarray-ii.md)
 - [Longest Increasing Subsequence II](https://leetcode.com/problems/longest-increasing-subsequence-ii/) · [study page](../Problems/longest-increasing-subsequence-ii.md)
 - [Longest Substring of One Repeating Character](https://leetcode.com/problems/longest-substring-of-one-repeating-character/) · [study page](../Problems/longest-substring-of-one-repeating-character.md)
+- [Maximum Area Rectangle With Point Constraints II](https://leetcode.com/problems/maximum-area-rectangle-with-point-constraints-ii/) · [study page](../Problems/maximum-area-rectangle-with-point-constraints-ii.md)
 - [Maximum Balanced Subsequence Sum](https://leetcode.com/problems/maximum-balanced-subsequence-sum/) · [study page](../Problems/maximum-balanced-subsequence-sum.md)
 - [Maximum Sum Queries](https://leetcode.com/problems/maximum-sum-queries/) · [study page](../Problems/maximum-sum-queries.md)
 - [Maximum Sum of Subsequence With Non-adjacent Elements](https://leetcode.com/problems/maximum-sum-of-subsequence-with-non-adjacent-elements/) · [study page](../Problems/maximum-sum-of-subsequence-with-non-adjacent-elements.md)
+- [Number of Longest Increasing Subsequence](https://leetcode.com/problems/number-of-longest-increasing-subsequence/) · [study page](../Problems/number-of-longest-increasing-subsequence.md)
 - [Range Sum Query - Mutable](https://leetcode.com/problems/range-sum-query-mutable/) · [study page](../Problems/range-sum-query-mutable.md)
 
 ### Low-bit blocks
 
+- [Count Good Triplets in an Array](https://leetcode.com/problems/count-good-triplets-in-an-array/) · [study page](../Problems/count-good-triplets-in-an-array.md)
+- [Count Increasing Quadruplets](https://leetcode.com/problems/count-increasing-quadruplets/) · [study page](../Problems/count-increasing-quadruplets.md)
 - [Count Subarrays With Even Odd Ratio II](https://leetcode.com/problems/count-subarrays-with-even-odd-ratio-ii/) · [study page](../Problems/count-subarrays-with-even-odd-ratio-ii.md)
 - [Count Subarrays With Majority Element II](https://leetcode.com/problems/count-subarrays-with-majority-element-ii/) · [study page](../Problems/count-subarrays-with-majority-element-ii.md)
 - [Count of Range Sum](https://leetcode.com/problems/count-of-range-sum/) · [study page](../Problems/count-of-range-sum.md)
@@ -49,10 +53,12 @@ the partials it stores.
 - [Finding MK Average](https://leetcode.com/problems/finding-mk-average/) · [study page](../Problems/finding-mk-average.md)
 - [Minimum Cost to Partition a Binary String](https://leetcode.com/problems/minimum-cost-to-partition-a-binary-string/) · [study page](../Problems/minimum-cost-to-partition-a-binary-string.md)
 - [Minimum Deletions to Make Alternating Substring](https://leetcode.com/problems/minimum-deletions-to-make-alternating-substring/) · [study page](../Problems/minimum-deletions-to-make-alternating-substring.md)
+- [Minimum Inversion Count in Subarrays of Fixed Length](https://leetcode.com/problems/minimum-inversion-count-in-subarrays-of-fixed-length/) · [study page](../Problems/minimum-inversion-count-in-subarrays-of-fixed-length.md)
 - [Peaks in Array](https://leetcode.com/problems/peaks-in-array/) · [study page](../Problems/peaks-in-array.md)
 - [Range Sum Query - Immutable](https://leetcode.com/problems/range-sum-query-immutable/) · [study page](../Problems/range-sum-query-immutable.md)
 - [Range Sum Query 2D - Immutable](https://leetcode.com/problems/range-sum-query-2d-immutable/) · [study page](../Problems/range-sum-query-2d-immutable.md)
 - [Reverse Pairs](https://leetcode.com/problems/reverse-pairs/) · [study page](../Problems/reverse-pairs.md)
+- [Subarrays Distinct Element Sum of Squares II](https://leetcode.com/problems/subarrays-distinct-element-sum-of-squares-ii/) · [study page](../Problems/subarrays-distinct-element-sum-of-squares-ii.md)
 
 ### Overlapping power blocks
 
