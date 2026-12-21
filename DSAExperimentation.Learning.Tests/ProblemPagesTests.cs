@@ -117,6 +117,21 @@ public sealed partial class ProblemPagesTests
     }
 
     [Fact]
+    public void Specializations_ForTabulationAndExponentiation_UseTheirActualChains()
+    {
+        var byName = ProblemSpecializations.All.ToDictionary(entry => entry.Solution.Name, StringComparer.Ordinal);
+
+        Assert.Equal("Iterative table-filling dynamic programming", byName["CoinChangeSolution"].InterviewImplementation);
+        Assert.Equal("Iterative rolling-array dynamic programming", byName["ClimbingStairsSolution"].InterviewImplementation);
+        Assert.Equal("Modular combinatorial counting and factorial identities", byName["PrimeArrangementsSolution"].SharedComputation);
+        Assert.Equal("Modular combinatorial counting and factorial identities", byName["CountTheNumberOfArraysWithKMatchingAdjacentElementsSolution"].SharedComputation);
+        Assert.Equal("Modular combinatorial counting and factorial identities", byName["DirectionAssignmentsWithExactlyKVisiblePeopleSolution"].SharedComputation);
+        Assert.Equal("Exponentiation by squaring and exponent decomposition", byName["PowXnSolution"].SharedComputation);
+        Assert.Equal("Halving-run elimination recurrence", byName["EliminationGameSolution"].SharedComputation);
+        Assert.Equal("Factorial/binomial combinatorics with modular arithmetic", byName["PrimeArrangementsSolution"].InterviewImplementation);
+    }
+
+    [Fact]
     public void ProblemSpecializations_ModelTheFoldMemoizedTrieAndHeapSeries()
     {
         Assert.Equal(1105, ProblemSpecializations.All.Count);
@@ -124,8 +139,9 @@ public sealed partial class ProblemPagesTests
             && entry.Algebra == "Include/exclude optimal values");
         Assert.Contains(ProblemSpecializations.All, entry => entry.Solution.Name == "CoinChangeSolution"
             && entry.SharedComputation == "Memoized recurrence over a subproblem state graph"
-            && entry.MathematicalOperation == "Memoized recurrence"
-            && entry.Complexity == "O(states × work per state) time, O(states) memo");
+            && entry.MathematicalOperation == "Dynamic programming recurrence"
+            && entry.EvaluationStrategy == "Fill table bottom-up in topological dependency order"
+            && entry.Complexity == "O(states × work per state) time, O(states) DP table");
         Assert.Contains(ProblemSpecializations.All, entry => entry.Solution.Name == "WordSearchIISolution"
             && entry.SharedComputation == "Trie-indexed prefix lookups over string keys"
             && entry.MathematicalOperation == "Trie path lookup");
@@ -142,7 +158,7 @@ public sealed partial class ProblemPagesTests
             37,
             ProblemSpecializations.All.Count(entry => entry.SharedComputation == "Priority-ordered extraction over a dynamic candidate set"));
         Assert.Equal(
-            174,
+            149,
             ProblemSpecializations.All.Count(entry => entry.SharedComputation == "Memoized recurrence over a subproblem state graph"));
         Assert.Equal(
             56,

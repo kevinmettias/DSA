@@ -1222,6 +1222,12 @@ internal static class ProblemSpecializations
         "Nested window scanning with running state";
     private const string PrefixScanChain =
         "Running prefix-state accumulation and difference scanning";
+    private const string ExponentiationChain =
+        "Exponentiation by squaring and exponent decomposition";
+    private const string HalvingRunShrinkChain =
+        "Halving-run elimination recurrence";
+    private const string CombinatorialCountingChain =
+        "Modular combinatorial counting and factorial identities";
 
     private const string ComputationalModel = "Dependency evaluation";
     private const string MathematicalOperation = "Structural fold";
@@ -1259,11 +1265,11 @@ internal static class ProblemSpecializations
             typeof(HouseRobberIIISolution),
             "Include/exclude optimal values",
             "Return include/exclude optimal values"),
-        MemoizedEntry(
+        RollingDpEntry(
             typeof(ClimbingStairsSolution),
             "ways(step) = ways(step - 1) + ways(step - 2)",
             "Count paths with base one at zero and one"),
-        MemoizedEntry(
+        BottomUpDpEntry(
             typeof(CoinChangeSolution),
             "fewest(amount) = 1 + min over coins <= amount of fewest(amount - coin)",
             "Minimize coin count to zero"),
@@ -2260,7 +2266,7 @@ internal static class ProblemSpecializations
             typeof(FindSumOfArrayProductOfMagicalSequencesSolution),
             "sweep(bit, slotsLeft, setBitsNeeded, carry) = sum over slot-count splits at this bit whose column matches the target parity",
             "Sum products of sequences whose summed powers of two have the required pop count"),
-        MemoizedEntry(
+        SortingEntry(
             typeof(FindTheSumOfSubsequencePowersSolution),
             "chains(last, remaining, threshold) = number of k-element subsequences whose adjacent gaps all clear the threshold",
             "Sum subsequence powers by counting gap-threshold chains and weighting runs"),
@@ -5089,7 +5095,7 @@ internal static class ProblemSpecializations
             "O(states log states) time, O(states) space",
             "Every legal crossing or return moves to a new transported-mask-and-side state with non-negative time cost, so Dijkstra settles the minimum schedule.",
             "Brute-force permutation scheduling is exponential; dynamic programming over subsets with the same transitions is equivalent but needs explicit state order."),
-        MemoizedEntry(
+        RollingDpEntry(
             typeof(MinimumTimeToMakeArraySumAtMostXSolution),
             "knapsack(time): zeroing selected indices at chosen times optimizes total reduction with rolling DP over sorted growth rates",
             "Find the earliest time to reduce array sum to a target by zeroing one element per second"),
@@ -5279,7 +5285,7 @@ internal static class ProblemSpecializations
             "O(n!) worst-case time, O(n) working state",
             "A valid arrangement is built by choose-recurse-unchoose over unused indices, with the square-sum test filtering every extension.",
             "Generating all permutations and filtering is O(n! × n); bitmask DP over visited subsets counts the same arrangements in O(2^n × n^2)."),
-        MemoizedEntry(
+        CandidateStackEntry(
             typeof(OddEvenJumpSolution),
             "canReach[i][parity] = reachable from any valid next index through jump parity alternation",
             "Count starting indices from which odd and even jumps can reach the last index"),
@@ -5287,11 +5293,11 @@ internal static class ProblemSpecializations
             typeof(ConstructStringWithMinimumCostSolution),
             "dp(position) = min over dictionary words ending at position of cost[word] + dp(start - word length)",
             "Minimize the total cost of appending words to construct a target string"),
-        MemoizedEntry(
+        BottomUpDpEntry(
             typeof(FindTheCountOfMonotonicPairsISolution),
             "ways(value) = prefix sum of valid previous arr1 values respecting arr1 + arr2 bounds",
             "Count monotonic non-negative array pairs with bounded sums"),
-        MemoizedEntry(
+        BottomUpDpEntry(
             typeof(FindTheCountOfMonotonicPairsIISolution),
             "ways(value) accumulates prefix sums of prior states for bounded arr1 + arr2 constraints",
             "Count monotonic array pairs modulo at scale"),
@@ -5491,11 +5497,11 @@ internal static class ProblemSpecializations
             "O(n × m) worst-case time, O(h + m) space",
             "A matching downward path is a top-down walk consuming one list node per tree edge, so trying each tree node as a start and recursing into children checks every path.",
             "KMP over a serialized tree and list can match in O(n + m) after preprocessing; returning a next-prefix length from each node avoids restarting."),
-        MemoizedEntry(
+        CombinatorialCountingEntry(
             typeof(CountKReducibleNumbersLessThanNSolution),
             "digitDP(position, ones, steps) counts valid binary numbers below the bound that reach 1 within maxSteps",
             "Count positive integers below n that reduce to one in at most k popcount steps"),
-        MemoizedEntry(
+        IntegerArithmeticEntry(
             typeof(CountTheNumberOfIdealArraysSolution),
             "ways(value, remaining) counts divisor chains extending each starting value up to the array length",
             "Count arrays where every element divides the next using divisor-chain DP"),
@@ -5513,7 +5519,7 @@ internal static class ProblemSpecializations
             "O(n + m) time, O(n + m) space",
             "Encoding adjacent differences turns the subarray-pattern condition into exact sequence matching, whose Z-array reports occurrences directly.",
             "Per-start comparison is O(nm); KMP prefix-function search achieves the same linear time with less space."),
-        MemoizedEntry(
+        BottomUpDpEntry(
             typeof(NumberOfEffectiveSubsequencesSolution),
             "subsetOR[mask] sums subsequence weights grouped by bitwise OR value via a subset transform over masks",
             "Count effective subsequences based on their bitwise OR value distribution"),
@@ -5524,11 +5530,11 @@ internal static class ProblemSpecializations
             "O(2^(n/2) × n) time, O(2^(n/2)) space",
             "Balanced partitions split values evenly, and meet-in-the-middle enumerates each half's subset sums rather than all 2^n assignments.",
             "Full subset enumeration is 2^n; dynamic programming over sums is pseudo-polynomial in total sum."),
-        MemoizedEntry(
+        LinearScanEntry(
             typeof(MaximumProductSubarraySolution),
             "MaxEnding = max(x, MaxEnding × x, MinEnding × x); MinEnding tracks the negative extreme",
             "Find the maximum product of a contiguous subarray"),
-        MemoizedEntry(
+        LinearScanEntry(
             typeof(MaximumSumCircularSubarraySolution),
             "Kadane's rolling maximum on the full array and on the array minus its minimum subarray handles wrap-around",
             "Find the maximum circular subarray sum"),
@@ -5587,7 +5593,7 @@ internal static class ProblemSpecializations
             "O(n) time, O(n) space",
             "Any pair can be split into a seen value and its complement, so one traversal with a hash set tests every node's needed partner.",
             "In-order traversal plus two pointers uses O(h) stack and O(n) time with no extra set if flattened; nested pair scan is O(n^2)."),
-        MemoizedEntry(
+        SimulationEntry(
             typeof(CountTheRepetitionsSolution),
             "Scan repeated s1 characters tracking match position in s2 and cycle-detect (s2 index, s1 repetition) pairs",
             "Count maximum repetitions of s2 in s1 repeated n1 times"),
@@ -5753,11 +5759,11 @@ internal static class ProblemSpecializations
             "O(total nodes × h) time, O(total nodes) space",
             "Each tree to merge must match a unique leaf of another tree, so a root-value map locates target leaves and a final BST validation checks the union.",
             "Scanning all trees for matching leaves per root is quadratic; linear scan merging is simpler for tiny collections."),
-        MemoizedEntry(
+        IntegerArithmeticEntry(
             typeof(CountWaysToMakeArrayWithProductSolution),
             "Prime factorization exponents e for each prime split across n array slots, multiplied via stars-and-bars C(e + n - 1, n - 1)",
             "Count arrays with a given product by distributing prime exponents"),
-        MemoizedEntry(
+        BottomUpDpEntry(
             typeof(CountNumberOfBalancedPermutationsSolution),
             "Digit-count DP over even/odd positions tracks remaining digit counts and current half sum difference",
             "Count permutations whose even-index digit sum equals the odd-index digit sum"),
@@ -5954,7 +5960,7 @@ internal static class ProblemSpecializations
             "O((n + q) log n) time, O(n) space",
             "The best trade decomposes into prefix/suffix cumulative arrays plus range maxima over buy/sell runs, which segment tree range queries answer per interval.",
             "Per-query run scans are O(nq); precomputing prefix maxima and segment trees reduces each query to logarithmic range lookups."),
-        MemoizedEntry(
+        CombinatorialCountingEntry(
             typeof(MaximumAndMinimumSumsOfAtMostSizeKSubsequencesSolution),
             "Row-sum binomial table T[i] = sum over j <= k-1 of C(i,j) weighted by sorted element contributions",
             "Sum maximum and minimum values over all subsequences of size at most k"),
@@ -6049,7 +6055,7 @@ internal static class ProblemSpecializations
             "Multiplication is invertible for non-zero entries, so two prefix product totals give any suffix window product in constant time, while a zero resets the history to avoid division by zero.",
             "Multiplying the last k values on every query is O(k); a segment tree supports updates and range products in O(log n) but carries unnecessary machinery when only appends occur.",
             "Dynamic array of running prefix products reset after each zero, dividing the current prefix by the one k positions earlier"),
-        MemoizedEntry(
+        BottomUpDpEntry(
             typeof(LongestValidParenthesesSolution),
             "dp[i] = dp[i-1] + 2 + dp[open-1] when the matching open parenthesis closes at open = i - dp[i-1] - 1",
             "Compute the longest well-formed parenthesis substring by filling dp left to right"),
@@ -6286,7 +6292,7 @@ internal static class ProblemSpecializations
             "O(n^m) time, O(m) recursion depth",
             "Every valid selection is a path choosing one value from each row, so exhaustive backtracking visits all selections and counts those whose accumulated gcd reaches one.",
             "The composed DP groups states by running gcd value, reducing the state space to at most 150 divisors and eliminating exponential recomputation across rows."),
-        MemoizedEntry(
+        RollingDpEntry(
             typeof(ValidParenthesisStringSolution),
             "Reachable open-parenthesis counts after each character form the state set; each symbol transitions +1, -1, or unchanged, and the answer is whether zero remains reachable",
             "Decide whether wildcards can be substituted to make the parenthesis string valid"),
@@ -6298,7 +6304,7 @@ internal static class ProblemSpecializations
             "Two nodes share a running sum exactly when the nodes between them sum to zero, so rewriting each node's next pointer to the last equal-prefix node's successor deletes every zero-sum run in one pass.",
             "Re-summing forward from every start node is O(n^2); copying values into an array handles the same prefix-shift but must rebuild the list.",
             "HashMap of running prefix sums to last visited nodes"),
-        MemoizedEntry(
+        CombinatorialCountingEntry(
             typeof(NumberOfIntegersWithPopcountDepthEqualToKISolution),
             "depth[v] = 1 + depth[popcount(v)] filled bottom-up for small v, combined with binary digit-DP counts of numbers by popcount up to the bound",
             "Count integers up to a bound whose popcount-depth equals a target depth"),
@@ -6354,7 +6360,7 @@ internal static class ProblemSpecializations
             "O(log n) time, O(1) space",
             "The guess oracle gives an ordered comparison against the hidden pick, so each probe eliminates half of the still-possible numeric range.",
             "Linear scanning uses O(n) probes; ternary search is unnecessary for a monotone comparison oracle."),
-        MemoizedEntry(
+        LinearScanEntry(
             typeof(MaximumSubarraySolution),
             "running = max(nums[i], running + nums[i]); best = max(best, running)",
             "Find the maximum sum of a non-empty contiguous subarray using Kadane's rolling recurrence"),
@@ -6395,7 +6401,7 @@ internal static class ProblemSpecializations
             "The balance is a running deficit between opens and the two closes each requires, and every deficit or leftover open forces a locally minimal insertion.",
             "Enumerating insertion positions is exponential; a stack of unmatched open positions gives the same count with extra storage.",
             "Running counts of open parentheses and pending close requirements"),
-        MemoizedEntry(
+        CombinatorialCountingEntry(
             typeof(CountValidSequencesSolution),
             "Build factorial and inverse-factorial tables bottom-up, then subtract the all-odd stars-and-bars choose count from the total choose count modulo the modulus",
             "Count positive integer sequences summing to n with even product by tabulated binomial coefficients"),
@@ -6448,7 +6454,7 @@ internal static class ProblemSpecializations
             "O(n) time, O(n) space",
             "Postfix order lists children before their operator, so a stack holds already-evaluated subtree values and each operator reduces the two most recent subtrees into one.",
             "Converting to infix and parsing with precedence is more machinery; recursive evaluation requires random access to subexpressions."),
-        MemoizedEntry(
+        RollingDpEntry(
             typeof(CheckIfAParenthesesStringCanBeValidSolution),
             "Track the set of reachable open-parenthesis counts after each position, applying locked characters literally and flexible characters either way",
             "Decide whether unlocked positions can be assigned brackets to make the string valid"),
@@ -6841,7 +6847,7 @@ internal static class ProblemSpecializations
             "O(total characters + distinctMasks^2) time, O(distinctMasks) space",
             "Two words share a letter exactly when their presence masks have a set bit in common, so a single bitwise AND tests disjointness and duplicate masks can keep only their longest word.",
             "Comparing every character pair is O(n^2 × length^2); enumerating submasks of complements could reduce the pair scan at exponential cost in alphabet bits."),
-        MemoizedEntry(
+        SimulationEntry(
             typeof(CheckIfDigitsAreEqualInStringAfterOperationsISolution),
             "Each reduction row is dp'[i] = (dp[i] + dp[i + 1]) % 10, computed in place from the previous row until one digit remains, then compare the two endpoints",
             "Decide whether the first and last digits of a string agree after adjacent-sum reductions"),
@@ -6883,7 +6889,7 @@ internal static class ProblemSpecializations
             "Sorted array with converging pointers and run-length multiplicity",
             "Fix each first index, sweep pointer pairs to the target, and add combination counts when endpoints repeat",
             "Cubic index-triple enumeration modulo the modulus"),
-        MemoizedEntry(
+        RollingDpEntry(
             typeof(CreateGridWithExactlyKPathsISolution),
             "For candidate open rectangles, compute monotone path counts by rolling a 1D dp row left to right until a rectangle matches the target, then attach a one-path corridor",
             "Construct a grid with exactly k monotone paths from top-left to bottom-right"),
@@ -6935,11 +6941,11 @@ internal static class ProblemSpecializations
             "O(total visited indices) time, O(1) extra space",
             "Each query modifies an independent arithmetic progression of indices, so applying the multiplicative update directly in-place visits exactly the affected positions without any range data structure.",
             "For small strides Part II's sqrt-decomposition buckets difference arrays; a segment tree cannot represent arbitrary arithmetic-progression index sets cleanly."),
-        MemoizedEntry(
+        SimulationEntry(
             typeof(FindTriangularSumOfAnArraySolution),
             "Repeatedly replace nums[i] with (nums[i] + nums[i + 1]) % 10 for the shrinking live prefix of the row, in place, until one element remains",
             "Compute the final element of the triangular adjacent-sum reduction"),
-        MemoizedEntry(
+        SimulationEntry(
             typeof(FindTheNthValueAfterKSecondsSolution),
             "Start every entry at 1 and for each second update values[i] = values[i] + values[i - 1] left to right, so each second is one running prefix sum",
             "Compute the last array value after k seconds of left-to-right prefix-sum updates"),
@@ -7018,11 +7024,11 @@ internal static class ProblemSpecializations
             "O(n + m) time, O(n) space",
             "In a DAG every vertex is reachable from some zero-indegree source, and a zero-indegree vertex cannot be reached from any other, so the source set is unique and minimal.",
             "Rescanning the edge list for each vertex is O(nm); repeated searches from candidate roots would be far slower than one indegree marking pass."),
-        MemoizedEntry(
+        ExponentiationEntry(
             typeof(PowXnSolution),
             "While the exponent is positive, multiply the result by the current base on a set low bit, square the base, and halve the exponent",
             "Raise a double base to an integer power by exponentiation by squaring"),
-        MemoizedEntry(
+        ExponentiationEntry(
             typeof(SuperPowSolution),
             "Fold each exponent digit using result = result^10 * base^digit mod 1337, computing each small power by repeated squaring",
             "Compute base raised to an arbitrarily long digit-by-digit exponent modulo 1337"),
@@ -7068,11 +7074,11 @@ internal static class ProblemSpecializations
             "O(n + m) time, O(1) extra space",
             "Each step takes the globally smallest remaining head, preserving sorted order, and the leftover suffix is already sorted so it splices on whole.",
             "Recursive selection does the same work with O(n + m) call stack; allocating new nodes copies values unnecessarily."),
-        MemoizedEntry(
+        HalvingRunShrinkEntry(
             typeof(EliminationGameSolution),
             "Track the surviving arithmetic progression by head, step, and remaining count; each pass halves remaining, doubles step, and shifts head when the pass starts from the left or leaves an odd count",
             "Find the last surviving number after alternating passes remove every other number"),
-        MemoizedEntry(
+        HalvingRunShrinkEntry(
             typeof(LastRemainingIntegerAfterAlternatingDeletionOperationsSolution),
             "Represent the surviving run by head, step, and remaining count; each pass halves the run, doubles the step, and only a right-to-left pass on an even count shifts the head",
             "Find the last remaining integer after alternating left/right every-second deletions"),
@@ -7146,7 +7152,7 @@ internal static class ProblemSpecializations
             "O(n) time, O(1) space",
             "Three bounded value classes partition the array into three contiguous regions, and one scan with boundary pointers places every value in its region without comparison sorting.",
             "General sorting is O(n log n); counting values and overwriting is two passes but also linear."),
-        MemoizedEntry(
+        ExponentiationEntry(
             typeof(CountGoodNumbersSolution),
             "Split positions into ceil(n/2) even-index slots with 5 choices and floor(n/2) odd-index slots with 4 choices, multiplying powers computed by squaring modulo 1e9+7",
             "Count good digit strings where even positions have 5 choices and odd positions have 4 choices"),
@@ -7431,15 +7437,15 @@ internal static class ProblemSpecializations
             "O(q × m) time, O(m + q) space",
             "Every query after moving the value to front shifts exactly the prefix before its old index by one, so simulating the list reproduces the reported positions.",
             "A Fenwick tree over positions with free slots reduces each move-to-front to O(log(m + q)); list shifts are quadratic when queries are many."),
-        MemoizedEntry(
+        ExponentiationEntry(
             typeof(CountCollisionsOfMonkeysOnAPolygonSolution),
             "Each monkey chooses one of two directions, giving 2^n assignments, minus the 2 assignments where all move the same way, modulo 1e9+7",
             "Count direction assignments on an n-vertex polygon where at least one collision occurs"),
-        MemoizedEntry(
+        ExponentiationEntry(
             typeof(MinimumNonZeroProductOfTheArrayElementsSolution),
             "Pair elements to sum to 2^p - 1, collapsing the minimum product to (2^p - 2)^(2^(p-1) - 1) × (2^p - 1) modulo 1e9+7",
             "Minimize the product of array elements after bit-swapping pairs with fixed sum"),
-        MemoizedEntry(
+        CombinatorialCountingEntry(
             typeof(PrimeArrangementsSolution),
             "Count primes up to n, then multiply primeCount! and (n - primeCount)! by an ascending factorial loop modulo 1e9+7",
             "Count permutations of 1..n in which every prime sits at a prime index"),
@@ -7838,7 +7844,7 @@ internal static class ProblemSpecializations
             "O(target length^2) time for output copies, O(output) space",
             "The screen advances by exactly these two operations, so recording each prefix while growing to the target reproduces the full sequence in order.",
             "A buffer that mutates in place reduces allocations but must still copy each prefix into the result; BFS over generated strings is unnecessary."),
-        MemoizedEntry(
+        BottomUpDpEntry(
             typeof(NumberOfStringsWhichCanBeRearrangedToContainSubstringSolution),
             "Dynamic programming over capped counts of the required letters counts strings of each length, advancing the state table one character at a time",
             "Count strings of length n that can be rearranged to contain a fixed target substring"),
@@ -8504,11 +8510,11 @@ internal static class ProblemSpecializations
             "O(sum of circle areas) time, O(lattice points) space",
             "A lattice point lies inside a circle exactly when its squared distance to the center is at most radius squared, and bounding boxes restrict enumeration to relevant rows and columns.",
             "Testing every lattice point in the global bounding box repeats work across circles; per-circle sets deduplicate overlap efficiently."),
-        MemoizedEntry(
+        CombinatorialCountingEntry(
             typeof(CountTheNumberOfArraysWithKMatchingAdjacentElementsSolution),
             "Dynamic programming or modular combinatorics counts arrays by choosing the first value, selecting which adjacent pairs match, and multiplying choices for the remaining positions",
             "Count arrays whose adjacent equal pairs exactly match a required count modulo 1e9+7"),
-        MemoizedEntry(
+        CombinatorialCountingEntry(
             typeof(DirectionAssignmentsWithExactlyKVisiblePeopleSolution),
             "Pascal-style dynamic programming combines visible counts from the left and right of a fixed position using binomial identities",
             "Count direction assignments where exactly k people are visible from one end given a person at a fixed position"),
@@ -8752,6 +8758,116 @@ internal static class ProblemSpecializations
             "O(states × work per state) time, O(states) memo",
             change);
 
+    private static ProblemSpecialization BottomUpDpEntry(
+        Type solutionType,
+        string algebra,
+        string change,
+        string representation = "Dense or rolling DP table indexed by subproblem state dimensions",
+        string evaluationStrategy = "Fill table bottom-up in topological dependency order",
+        string eliminatedMachinery = "Top-down memo cache, repeated subproblem evaluation, recursion stack") =>
+        new(
+            solutionType,
+            MemoizedRecurrenceOnStateSpace,
+            ComputationalModel,
+            "Dynamic programming recurrence",
+            "Well-founded dependency DAG",
+            "Finite ordered subproblem state space",
+            algebra,
+            representation,
+            evaluationStrategy,
+            eliminatedMachinery,
+            "Iterative table-filling dynamic programming",
+            "O(states × work per state) time, O(states) DP table",
+            change);
+
+    private static ProblemSpecialization RollingDpEntry(
+        Type solutionType,
+        string algebra,
+        string change,
+        string representation = "Fixed-size rolling array or last-window state",
+        string evaluationStrategy = "Fill states bottom-up while discarding states outside the window",
+        string eliminatedMachinery = "Full state table, top-down memo cache, recursion stack") =>
+        new(
+            solutionType,
+            MemoizedRecurrenceOnStateSpace,
+            ComputationalModel,
+            "Rolling-window dynamic programming recurrence",
+            "Well-founded dependency DAG",
+            "Each state depends only on a bounded previous window",
+            algebra,
+            representation,
+            evaluationStrategy,
+            eliminatedMachinery,
+            "Iterative rolling-array dynamic programming",
+            "O(states × work per state) time, O(window) memory",
+            change);
+
+    private static ProblemSpecialization ExponentiationEntry(
+        Type solutionType,
+        string algebra,
+        string change,
+        string representation = "Exponent bits or digit chunks, squared base, and result accumulator",
+        string evaluationStrategy = "Square the base while scanning exponent bits or fold decimal digits with per-digit powers",
+        string eliminatedMachinery = "Linear repeated multiplication, recursive power call stack") =>
+        new(
+            solutionType,
+            ExponentiationChain,
+            "Arithmetic power evaluation",
+            "Evaluate a power by repeated squaring or digit-Horner folding",
+            "Bounded numeric base, exponent, and optional modulus",
+            "Exponent represented in binary bits or decimal digit chunks",
+            algebra,
+            representation,
+            evaluationStrategy,
+            eliminatedMachinery,
+            "Iterative exponentiation loop",
+            "O(log exponent) multiplications, O(1) space",
+            change);
+
+    private static ProblemSpecialization HalvingRunShrinkEntry(
+        Type solutionType,
+        string algebra,
+        string change,
+        string representation = "Remaining length, step size, head offset, and parity flag",
+        string evaluationStrategy = "Loop while length exceeds one, doubling step and conditionally shifting head",
+        string eliminatedMachinery = "Materializing and deleting the array each pass") =>
+        new(
+            solutionType,
+            HalvingRunShrinkChain,
+            "Arithmetic reduction",
+            "Track surviving run length, step, and head across halving passes",
+            "Ordered run of consecutive integers under alternating deletion",
+            "Each pass halves remaining length and doubles the deletion step",
+            algebra,
+            representation,
+            evaluationStrategy,
+            eliminatedMachinery,
+            "Direct arithmetic loop over elimination passes",
+            "O(log n) time, O(1) space",
+            change);
+
+    private static ProblemSpecialization CombinatorialCountingEntry(
+        Type solutionType,
+        string algebra,
+        string change,
+        string representation = "Factorial/inverse-factorial tables, sieve factors, Pascal rows, or binomial coefficients",
+        string evaluationStrategy = "Precompute small tables or factorizations then combine counts modulo the modulus",
+        string eliminatedMachinery = "Enumerating arrangements, recursive state search, materialized permutations") =>
+        new(
+            solutionType,
+            CombinatorialCountingChain,
+            "Closed-form combinatorial enumeration",
+            "Count arrangements, assignments, or divisors using factorials, binomials, Pascal identities, or prime products",
+            "Bounded size or count parameters modulo a modulus",
+            "Counts follow from combinatorial identities rather than state-space search",
+            algebra,
+            representation,
+            evaluationStrategy,
+            eliminatedMachinery,
+            "Factorial/binomial combinatorics with modular arithmetic",
+            "O(input size + table build) time, O(table or sieve) space",
+            change);
+
     private static ProblemSpecialization TrieEntry(
         Type solutionType,
         string algebra,
@@ -8880,9 +8996,9 @@ internal static class ProblemSpecializations
         Type solutionType,
         string algebra,
         string change,
-        string complexity,
-        string whyTheStructureFits,
-        string alternativesAndMismatches,
+        string complexity = "O(n log n) time, O(n) space",
+        string whyTheStructureFits = "A monotone stack resolves each candidate's bounded dominance span in one pass.",
+        string alternativesAndMismatches = "Nested scans or balanced trees cost more; sorting without a stack loses the dominance order.",
         string representation = "Monotonic stack of (position, key) residents ordered by dominance",
         string evaluationStrategy = "Push by popping dominated residents from the top and resolving each popped resident",
         string eliminatedMachinery = "Per-candidate outward rescan, balanced tree, binary heap") =>
@@ -8961,9 +9077,9 @@ internal static class ProblemSpecializations
         Type solutionType,
         string algebra,
         string change,
-        string complexity,
-        string whyTheStructureFits,
-        string alternativesAndMismatches,
+        string complexity = "O(n log n) time, O(n) space",
+        string whyTheStructureFits = "Sorting places candidates in monotone order so one ordered scan answers the query.",
+        string alternativesAndMismatches = "Repeated selection scans or unsorted pairwise comparisons cost more; a heap trades a full sort for incremental extraction.",
         string representation = "Sorted array, list, or index ordering",
         string evaluationStrategy = "Sort once, then scan adjacent entries, positions, or ranks",
         string eliminatedMachinery = "Repeated selection passes, unsorted rescans, pairwise comparisons") =>
@@ -9069,9 +9185,9 @@ internal static class ProblemSpecializations
         Type solutionType,
         string algebra,
         string change,
-        string complexity,
-        string whyTheStructureFits,
-        string alternativesAndMismatches,
+        string complexity = "O(input or steps × per-step work) time, O(state) space",
+        string whyTheStructureFits = "Each step's state depends only on the current state and incoming input, so direct simulation is exact.",
+        string alternativesAndMismatches = "Global recomputation or recursive search explores redundant states; a closed-form shortcut exists only for special regimes.",
         string representation = "Mutable state variables, counters, queues, stacks, schedules, or color arrays",
         string evaluationStrategy = "Process inputs or commands in order updating state and recording requested results",
         string eliminatedMachinery = "Backtracking search, global recomputation, closed-form shortcuts where simulation is needed") =>
@@ -9096,9 +9212,9 @@ internal static class ProblemSpecializations
         Type solutionType,
         string algebra,
         string change,
-        string complexity,
-        string whyTheStructureFits,
-        string alternativesAndMismatches,
+        string complexity = "O(input size + sieve or table build) time, O(sieve or table) space",
+        string whyTheStructureFits = "Bounded integer structure permits direct divisibility, factorization, bit, or counting computation.",
+        string alternativesAndMismatches = "Materializing graphs or floating-point approximations cost more; brute-force enumeration is exponential in general.",
         string representation = "Integers, digit strings or arrays, quotient/remainder digits, bits, divisor candidates, sieve flags, or modular accumulators",
         string evaluationStrategy = "Bounded loops, digit/carry scans, chunk decomposition, Euclid/divisibility tests, bit scans, or direct formulas",
         string eliminatedMachinery = "Materialized graphs, floating-point approximation, exponential state space") =>
@@ -9204,9 +9320,9 @@ internal static class ProblemSpecializations
         Type solutionType,
         string algebra,
         string change,
-        string complexity,
-        string whyTheStructureFits,
-        string alternativesAndMismatches,
+        string complexity = "O(n) time, O(1) extra space",
+        string whyTheStructureFits = "A single forward pass with bounded running state captures every needed optimum or transition.",
+        string alternativesAndMismatches = "Nested loops or sorting cost more; a segment tree adds overhead when updates are absent.",
         string representation = "Input array with scalar running state, read/write or partition cursors, or transformed-index buffer",
         string evaluationStrategy = "One or two forward passes updating running state or writing output",
         string eliminatedMachinery = "Nested loops, materialized intermediate arrays, sorting") =>

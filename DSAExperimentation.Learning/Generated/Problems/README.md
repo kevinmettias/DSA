@@ -130,6 +130,8 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Convert Binary Number in a Linked List to Integer](convert-binary-number-in-a-linked-list-to-integer.md) — Convert a linked list of binary digits into its decimal value
 - [Count Anagrams](count-anagrams.md) — Count anagrams of every word in a sentence concatenated together
 - [Count Primes](count-primes.md) — Count the number of primes strictly less than n
+- [Count Ways to Make Array With Product](count-ways-to-make-array-with-product.md) — Count arrays with a given product by distributing prime exponents
+- [Count the Number of Ideal Arrays](count-the-number-of-ideal-arrays.md) — Count arrays where every element divides the next using divisor-chain DP
 - [Distribute Candies Among Children I](distribute-candies-among-children-i.md) — Count ways to distribute candies among three children with each child receiving at most a limit
 - [Distribute Candies Among Children II](distribute-candies-among-children-ii.md) — Count ways to distribute candies among three children with each child receiving at most a limit
 - [Double a Number Represented as a Linked List](double-a-number-represented-as-a-linked-list.md) — Double a number represented as a most-significant-first linked list of digits
@@ -326,6 +328,14 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Stone Game VI](stone-game-vi.md) — Determine the winner of a stone-taking game where each stone has different value to each player
 - [Vowels Game in a String](vowels-game-in-a-string.md) — Decide whether Alice can force a win in the vowel-removal string game
 
+### Exponentiation by squaring and exponent decomposition
+
+- [Count Collisions of Monkeys on a Polygon](count-collisions-of-monkeys-on-a-polygon.md) — Count direction assignments on an n-vertex polygon where at least one collision occurs
+- [Count Good Numbers](count-good-numbers.md) — Count good digit strings where even positions have 5 choices and odd positions have 4 choices
+- [Minimum Non-Zero Product of the Array Elements](minimum-non-zero-product-of-the-array-elements.md) — Minimize the product of array elements after bit-swapping pairs with fixed sum
+- [Pow(x, n)](powx-n.md) — Raise a double base to an integer power by exponentiation by squaring
+- [Super Pow](super-pow.md) — Compute base raised to an arbitrarily long digit-by-digit exponent modulo 1337
+
 ### Frontier exploration over reachable states with a visited guard
 
 - [01 Matrix](01-matrix.md) — Set each cell to its distance to the nearest zero
@@ -451,6 +461,11 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Longest Cycle in a Graph](longest-cycle-in-a-graph.md) — Find the longest cycle in a graph where every node has at most one outgoing edge
 - [Maximum Employees to Be Invited to a Meeting](maximum-employees-to-be-invited-to-a-meeting.md) — Maximize employees seated around a table under favorite-neighbor constraints
 
+### Halving-run elimination recurrence
+
+- [Elimination Game](elimination-game.md) — Find the last surviving number after alternating passes remove every other number
+- [Last Remaining Integer After Alternating Deletion Operations](last-remaining-integer-after-alternating-deletion-operations.md) — Find the last remaining integer after alternating left/right every-second deletions
+
 ### Hash-backed membership and frequency lookup
 
 - [Contains Duplicate](contains-duplicate.md) — Decide whether any value appears more than once in an array
@@ -555,7 +570,6 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Can I Win](can-i-win.md) — Decide whether the first player can force reaching a total without reusing numbers
 - [Cat and Mouse II](cat-and-mouse-ii.md) — Value a two-player grid chase under optimal play
 - [Chalkboard XOR Game](chalkboard-xor-game.md) — Decide the erase-number XOR game by subset minimax
-- [Check If Digits Are Equal in String After Operations I](check-if-digits-are-equal-in-string-after-operations-i.md) — Decide whether the first and last digits of a string agree after adjacent-sum reductions
 - [Check if a Parentheses String Can Be Valid](check-if-a-parentheses-string-can-be-valid.md) — Decide whether unlocked positions can be assigned brackets to make the string valid
 - [Cherry Pickup](cherry-pickup.md) — Maximize two walkers' cherries toward the origin
 - [Climbing Stairs](climbing-stairs.md) — Count paths with base one at zero and one
@@ -568,29 +582,19 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Construct String with Minimum Cost](construct-string-with-minimum-cost.md) — Minimize the total cost of appending words to construct a target string
 - [Count All Possible Routes](count-all-possible-routes.md) — Count walks from start to finish that never exhaust fuel
 - [Count All Valid Pickup and Delivery Options](count-all-valid-pickup-and-delivery-options.md) — Count pickup-delivery sequences where each pickup precedes its delivery
-- [Count Collisions of Monkeys on a Polygon](count-collisions-of-monkeys-on-a-polygon.md) — Count direction assignments on an n-vertex polygon where at least one collision occurs
-- [Count Good Numbers](count-good-numbers.md) — Count good digit strings where even positions have 5 choices and odd positions have 4 choices
-- [Count K-Reducible Numbers Less Than N](count-k-reducible-numbers-less-than-n.md) — Count positive integers below n that reduce to one in at most k popcount steps
 - [Count No-Zero Pairs That Sum to N](count-no-zero-pairs-that-sum-to-n.md) — Count ordered no-zero-digit pairs summing to a target by digit DP
 - [Count Number of Balanced Permutations](count-number-of-balanced-permutations.md) — Count permutations whose even-index digit sum equals the odd-index digit sum
 - [Count Sequences to K](count-sequences-to-k.md) — Count multiply, divide, or skip choices reaching a rational target exactly
 - [Count Sorted Vowel Strings](count-sorted-vowel-strings.md) — Count non-decreasing vowel strings without materializing them
-- [Count The Repetitions](count-the-repetitions.md) — Count maximum repetitions of s2 in s1 repeated n1 times
-- [Count Valid Sequences](count-valid-sequences.md) — Count positive integer sequences summing to n with even product by tabulated binomial coefficients
-- [Count Ways to Make Array With Product](count-ways-to-make-array-with-product.md) — Count arrays with a given product by distributing prime exponents
-- [Count the Number of Arrays with K Matching Adjacent Elements](count-the-number-of-arrays-with-k-matching-adjacent-elements.md) — Count arrays whose adjacent equal pairs exactly match a required count modulo 1e9+7
-- [Count the Number of Ideal Arrays](count-the-number-of-ideal-arrays.md) — Count arrays where every element divides the next using divisor-chain DP
 - [Count the Number of Square-Free Subsets](count-the-number-of-square-free-subsets.md) — Count square-free subsets over values 2..30 by prime-mask inclusion
 - [Counting Bits](counting-bits.md) — Return every bit count from zero through the maximum
 - [Create Grid With Exactly K Paths I](create-grid-with-exactly-k-paths-i.md) — Construct a grid with exactly k monotone paths from top-left to bottom-right
 - [Decode Ways](decode-ways.md) — Count decodings of a digit string
 - [Decode Ways II](decode-ways-ii.md) — Expand '*' into its single and pair digit choices
 - [Different Ways to Add Parentheses](different-ways-to-add-parentheses.md) — Enumerate every parenthesization's value
-- [Direction Assignments with Exactly K Visible People](direction-assignments-with-exactly-k-visible-people.md) — Count direction assignments where exactly k people are visible from one end given a person at a fixed position
 - [Distinct Subsequences](distinct-subsequences.md) — Count distinct subsequence embeddings
 - [Divisor Game](divisor-game.md) — Decide a divisor-subtraction impartial game
 - [Edit Distance](edit-distance.md) — Minimize edit operations between prefixes
-- [Elimination Game](elimination-game.md) — Find the last surviving number after alternating passes remove every other number
 - [Extra Characters in a String](extra-characters-in-a-string.md) — Minimize leftover characters from each start
 - [Fibonacci Number](fibonacci-number.md) — Return a Fibonacci number
 - [Final Element After Subarray Deletions](final-element-after-subarray-deletions.md) — Value alternating subarray deletions until one element remains
@@ -598,16 +602,13 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Find Nth Smallest Integer With K One Bits](find-nth-smallest-integer-with-k-one-bits.md) — Construct the requested k-one-bit integer by binomial unranking
 - [Find Number of Ways to Reach the K-th Stair](find-number-of-ways-to-reach-the-k-th-stair.md) — Count operation sequences that land on the target stair
 - [Find Sum of Array Product of Magical Sequences](find-sum-of-array-product-of-magical-sequences.md) — Sum products of sequences whose summed powers of two have the required pop count
-- [Find Triangular Sum of an Array](find-triangular-sum-of-an-array.md) — Compute the final element of the triangular adjacent-sum reduction
 - [Find the Count of Monotonic Pairs I](find-the-count-of-monotonic-pairs-i.md) — Count monotonic non-negative array pairs with bounded sums
 - [Find the Count of Monotonic Pairs II](find-the-count-of-monotonic-pairs-ii.md) — Count monotonic array pairs modulo at scale
 - [Find the Largest Palindrome Divisible by K](find-the-largest-palindrome-divisible-by-k.md) — Construct the lexicographically largest palindrome divisible by k
 - [Find the Minimum Cost Array Permutation](find-the-minimum-cost-array-permutation.md) — Find the minimum-cost cyclic permutation as a bitmask TSP
-- [Find the N-th Value After K Seconds](find-the-n-th-value-after-k-seconds.md) — Compute the last array value after k seconds of left-to-right prefix-sum updates
 - [Find the Number of Possible Ways for an Event](find-the-number-of-possible-ways-for-an-event.md) — Count performer-to-stage assignments and score choices by non-empty stage count
 - [Find the Number of Subsequences With Equal GCD](find-the-number-of-subsequences-with-equal-gcd.md) — Count ordered disjoint subsequence pairs whose GCDs are equal
 - [Find the Shortest Superstring](find-the-shortest-superstring.md) — Order words to maximize overlap and assemble the shortest superstring
-- [Find the Sum of Subsequence Powers](find-the-sum-of-subsequence-powers.md) — Sum subsequence powers by counting gap-threshold chains and weighting runs
 - [Frog Jump](frog-jump.md) — Decide whether the frog can cross the river using valid jump lengths
 - [Guess Number Higher or Lower II](guess-number-higher-or-lower-ii.md) — Minimize the worst-case cost of guessing a hidden number
 - [House Robber](house-robber.md) — Skip or rob each house, jumping two on a take
@@ -618,7 +619,6 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Inverse Coin Change](inverse-coin-change.md) — Recover a denomination set from its unbounded combination counts
 - [Jump Game V](jump-game-v.md) — Take the longest path through the jump relation bounded by maxJumpDistance
 - [Kth Smallest Instructions](kth-smallest-instructions.md) — Construct the rank-th lexicographic route by cached binomial counts
-- [Last Remaining Integer After Alternating Deletion Operations](last-remaining-integer-after-alternating-deletion-operations.md) — Find the last remaining integer after alternating left/right every-second deletions
 - [Last Stone Weight II](last-stone-weight-ii.md) — Maximize a subset sum no larger than half the total
 - [Least Operators to Express Number](least-operators-to-express-number.md) — Minimize expression operators as a base-digit round-down or round-up choice
 - [Longest Common Subsequence](longest-common-subsequence.md) — Compare two strings by suffix pairs and keep the longer skip
@@ -636,19 +636,14 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Maximum Number of Moves to Kill All Pawns](maximum-number-of-moves-to-kill-all-pawns.md) — Value a knight-and-pawns capture game under minimax
 - [Maximum Number of Operations With the Same Score II](maximum-number-of-operations-with-the-same-score-ii.md) — Count the most equal-score end deletions after fixing the first score
 - [Maximum Points After Collecting Coins From All Nodes](maximum-points-after-collecting-coins-from-all-nodes.md) — Choose at each tree node whether to collect normally or halve coins
-- [Maximum Product Subarray](maximum-product-subarray.md) — Find the maximum product of a contiguous subarray
 - [Maximum Profit from Valid Topological Order in DAG](maximum-profit-from-valid-topological-order-in-dag.md) — Choose a topological order maximizing score × position
 - [Maximum Strictly Increasing Cells in a Matrix](maximum-strictly-increasing-cells-in-a-matrix.md) — Find the longest strictly increasing path in a matrix moving between rows and columns
 - [Maximum Students Taking Exam](maximum-students-taking-exam.md) — Seat the most students without horizontal or diagonal copying
-- [Maximum Subarray](maximum-subarray.md) — Find the maximum sum of a non-empty contiguous subarray using Kadane's rolling recurrence
-- [Maximum Sum Circular Subarray](maximum-sum-circular-subarray.md) — Find the maximum circular subarray sum
-- [Maximum and Minimum Sums of at Most Size K Subsequences](maximum-and-minimum-sums-of-at-most-size-k-subsequences.md) — Sum maximum and minimum values over all subsequences of size at most k
 - [Min Cost Climbing Stairs](min-cost-climbing-stairs.md) — Minimize paid cost from a virtual start before step zero
 - [Minimum Cost to Connect Two Groups of Points](minimum-cost-to-connect-two-groups-of-points.md) — Connect two point groups with cheapest cross edges leaving each point covered
 - [Minimum Cost to Divide Array Into Subarrays](minimum-cost-to-divide-array-into-subarrays.md) — Minimize partition cost after collapsing segment index into a suffix-cost start term
 - [Minimum Incompatibility](minimum-incompatibility.md) — Minimize total incompatibility over equal-sized distinct-value groups
 - [Minimum Increments for Target Multiples in an Array](minimum-increments-for-target-multiples-in-an-array.md) — Cover every target multiple by minimum total increments of nums elements
-- [Minimum Non-Zero Product of the Array Elements](minimum-non-zero-product-of-the-array-elements.md) — Minimize the product of array elements after bit-swapping pairs with fixed sum
 - [Minimum Number of Days to Eat N Oranges](minimum-number-of-days-to-eat-n-oranges.md) — Minimize days spent eating remainders before halving or thirding
 - [Minimum Number of Operations to Make X and Y Equal](minimum-number-of-operations-to-make-x-and-y-equal.md) — Minimize operations reducing x toward y by ±1 and divisions by 5 or 11
 - [Minimum Number of Work Sessions to Finish the Tasks](minimum-number-of-work-sessions-to-finish-the-tasks.md) — Pack tasks into the fewest sessions of bounded total duration
@@ -667,7 +662,6 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Number of Distinct Roll Sequences](number-of-distinct-roll-sequences.md) — Count length-n die rolls respecting coprime and spacing rules
 - [Number of Effective Subsequences](number-of-effective-subsequences.md) — Count effective subsequences based on their bitwise OR value distribution
 - [Number of Increasing Paths in a Grid](number-of-increasing-paths-in-a-grid.md) — Count all strictly increasing paths summed over starting cells
-- [Number of Integers With Popcount-Depth Equal to K I](number-of-integers-with-popcount-depth-equal-to-k-i.md) — Count integers up to a bound whose popcount-depth equals a target depth
 - [Number of Music Playlists](number-of-music-playlists.md) — Count playlists that use every song and respect the replay gap
 - [Number of Sets of K Non-Overlapping Line Segments](number-of-sets-of-k-non-overlapping-line-segments.md) — Count non-overlapping segment sets through stars-and-bars binomial selection
 - [Number of Strings Which Can Be Rearranged to Contain Substring](number-of-strings-which-can-be-rearranged-to-contain-substring.md) — Count strings of length n that can be rearranged to contain a fixed target substring
@@ -676,16 +670,13 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Number of Ways to Reach a Position After Exactly k Steps](number-of-ways-to-reach-a-position-after-exactly-k-steps.md) — Count left and right step orders reaching the target after exactly k steps
 - [Number of Ways to Rearrange Sticks With K Sticks Visible](number-of-ways-to-rearrange-sticks-with-k-sticks-visible.md) — Count arrangements of distinct sticks leaving exactly k visible
 - [Number of Ways to Wear Different Hats to Each Other](number-of-ways-to-wear-different-hats-to-each-other.md) — Assign distinct liked hats to every person
-- [Odd Even Jump](odd-even-jump.md) — Count starting indices from which odd and even jumps can reach the last index
 - [Painting a Grid With Three Different Colors](painting-a-grid-with-three-different-colors.md) — Count valid colorings column by column over generated row patterns
 - [Palindrome Partitioning II](palindrome-partitioning-ii.md) — Minimize palindrome pieces to cover the string, then subtract one for cuts
 - [Palindrome Partitioning III](palindrome-partitioning-iii.md) — Minimize character changes so exactly k palindrome pieces cover the text
 - [Palindrome Partitioning IV](palindrome-partitioning-iv.md) — Decide whether the string splits into exactly three palindromes
 - [Parallel Courses II](parallel-courses-ii.md) — Schedule courses in semesters limited by prerequisites and per-semester cap
 - [Partition Equal Subset Sum](partition-equal-subset-sum.md) — Decide whether a 0/1 subset reaches half the total
-- [Pow(x, n)](powx-n.md) — Raise a double base to an integer power by exponentiation by squaring
 - [Predict the Winner](predict-the-winner.md) — Value a zero-sum pick-from-ends game and test for a non-negative difference
-- [Prime Arrangements](prime-arrangements.md) — Count permutations of 1..n in which every prime sits at a prime index
 - [Regular Expression Matching](regular-expression-matching.md) — Match text against '.', and '*' repeating the preceding token
 - [Remove Boxes](remove-boxes.md) — Score box removals by group size squared with carried extra boxes
 - [Select Cells in Grid With Maximum Score](select-cells-in-grid-with-maximum-score.md) — Select at most one cell per row with globally unique values maximizing score
@@ -704,7 +695,6 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Stone Game VIII](stone-game-viii.md) — Collapse prefix-merge turns to strictly increasing boundaries
 - [Sum Game](sum-game.md) — Value alternating fills of question marks until the two half sums compare
 - [Super Egg Drop](super-egg-drop.md) — Minimize worst-case egg drops to find the critical floor
-- [Super Pow](super-pow.md) — Compute base raised to an arbitrarily long digit-by-digit exponent modulo 1337
 - [Tallest Billboard](tallest-billboard.md) — Balance rods into two equal-height piles
 - [Target Sum](target-sum.md) — Count sign assignments reaching target
 - [The Earliest and Latest Rounds Where Players Compete](the-earliest-and-latest-rounds-where-players-compete.md) — Find earliest and latest rounds two tracked bracket players can meet
@@ -717,6 +707,16 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Wildcard Matching](wildcard-matching.md) — Match text against a wildcard pattern that may branch on '*'
 - [Word Break](word-break.md) — Decide whether a string splits into dictionary words
 - [Word Break II](word-break-ii.md) — Enumerate all segmentations instead of deciding whether one exists
+
+### Modular combinatorial counting and factorial identities
+
+- [Count K-Reducible Numbers Less Than N](count-k-reducible-numbers-less-than-n.md) — Count positive integers below n that reduce to one in at most k popcount steps
+- [Count Valid Sequences](count-valid-sequences.md) — Count positive integer sequences summing to n with even product by tabulated binomial coefficients
+- [Count the Number of Arrays with K Matching Adjacent Elements](count-the-number-of-arrays-with-k-matching-adjacent-elements.md) — Count arrays whose adjacent equal pairs exactly match a required count modulo 1e9+7
+- [Direction Assignments with Exactly K Visible People](direction-assignments-with-exactly-k-visible-people.md) — Count direction assignments where exactly k people are visible from one end given a person at a fixed position
+- [Maximum and Minimum Sums of at Most Size K Subsequences](maximum-and-minimum-sums-of-at-most-size-k-subsequences.md) — Sum maximum and minimum values over all subsequences of size at most k
+- [Number of Integers With Popcount-Depth Equal to K I](number-of-integers-with-popcount-depth-equal-to-k-i.md) — Count integers up to a bound whose popcount-depth equals a target depth
+- [Prime Arrangements](prime-arrangements.md) — Count permutations of 1..n in which every prime sits at a prime index
 
 ### Monotone boundary search over a predicate-shaped ordered domain
 
@@ -792,6 +792,7 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Maximum Score of a Good Subarray](maximum-score-of-a-good-subarray.md) — Maximize min(nums[l..r]) times length over subarrays containing a fixed index
 - [Maximum Width Ramp](maximum-width-ramp.md) — Find the maximum width ramp where nums[i] <= nums[j]
 - [Next Greater Element IV](next-greater-element-iv.md) — Find each element's second greater element
+- [Odd Even Jump](odd-even-jump.md) — Count starting indices from which odd and even jumps can reach the last index
 - [Replace Non-Coprime Numbers in Array](replace-non-coprime-numbers-in-array.md) — Replace adjacent non-coprime numbers by their LCM until every adjacent pair is coprime
 
 ### Nested window scanning with running state
@@ -1019,7 +1020,11 @@ Each shared computation is stated once; every problem under it changes one aspec
 ### Sequential state-machine simulation
 
 - [Baseball Game](baseball-game.md) — Compute the baseball game score from a sequence of operations
+- [Check If Digits Are Equal in String After Operations I](check-if-digits-are-equal-in-string-after-operations-i.md) — Decide whether the first and last digits of a string agree after adjacent-sum reductions
+- [Count The Repetitions](count-the-repetitions.md) — Count maximum repetitions of s2 in s1 repeated n1 times
 - [Dota2 Senate](dota2-senate.md) — Predict which party wins the Dota2 Senate voting game
+- [Find Triangular Sum of an Array](find-triangular-sum-of-an-array.md) — Compute the final element of the triangular adjacent-sum reduction
+- [Find the N-th Value After K Seconds](find-the-n-th-value-after-k-seconds.md) — Compute the last array value after k seconds of left-to-right prefix-sum updates
 - [Flower Planting With No Adjacent](flower-planting-with-no-adjacent.md) — Assign one of four flower types to each garden so adjacent gardens have different colors
 - [Number of Students Unable to Eat Lunch](number-of-students-unable-to-eat-lunch.md) — Count students unable to eat when preferences are served in sandwich-stack order
 - [Reveal Cards In Increasing Order](reveal-cards-in-increasing-order.md) — Arrange a deck so revealing the top card and moving the next card to the bottom yields increasing order
@@ -1074,6 +1079,9 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Best Time to Buy and Sell Stock II](best-time-to-buy-and-sell-stock-ii.md) — Maximize stock profit with unlimited transactions under a single-share holding limit
 - [Elevator Requests I](elevator-requests-i.md) — Compute total time for an elevator serving floor requests in order
 - [Max Chunks To Make Sorted](max-chunks-to-make-sorted.md) — Find the maximum number of chunks to sort a permutation independently
+- [Maximum Product Subarray](maximum-product-subarray.md) — Find the maximum product of a contiguous subarray
+- [Maximum Subarray](maximum-subarray.md) — Find the maximum sum of a non-empty contiguous subarray using Kadane's rolling recurrence
+- [Maximum Sum Circular Subarray](maximum-sum-circular-subarray.md) — Find the maximum circular subarray sum
 - [Merge Triplets to Form Target Triplet](merge-triplets-to-form-target-triplet.md) — Decide whether some subset of triplets can be merged coordinate-wise to equal the target
 - [Move Zeroes](move-zeroes.md) — Move all zeroes to the end while preserving the order of non-zero elements
 - [Remove Duplicates from Sorted Array](remove-duplicates-from-sorted-array.md) — Remove duplicates from a sorted array in place and return the new length
@@ -1115,6 +1123,7 @@ Each shared computation is stated once; every problem under it changes one aspec
 ### Sorting and ordered traversal over a finite sequence
 
 - [Array Partition](array-partition.md) — Maximize the sum of pair minimums after splitting 2n numbers into n pairs
+- [Find the Sum of Subsequence Powers](find-the-sum-of-subsequence-powers.md) — Sum subsequence powers by counting gap-threshold chains and weighting runs
 - [H-Index](h-index.md) — Find the largest h such that at least h papers have at least h citations
 - [Height Checker](height-checker.md) — Count how many students stand at a height different from the sorted non-decreasing order
 - [Maximum Gap](maximum-gap.md) — Find the maximum difference between two successive values in sorted order
