@@ -267,6 +267,17 @@ using DSAExperimentation.LeetCode.Solutions.RandomPointInNonOverlappingRectangle
 using DSAExperimentation.LeetCode.Solutions.RangeFrequencyQueries;
 using DSAExperimentation.LeetCode.Solutions.ShortestSubarrayToBeRemovedToMakeArraySorted;
 using DSAExperimentation.LeetCode.Solutions.SmallestUniqueSubarray;
+using DSAExperimentation.LeetCode.Solutions.CountOfRangeSum;
+using DSAExperimentation.LeetCode.Solutions.CountOfSmallerNumbersAfterSelf;
+using DSAExperimentation.LeetCode.Solutions.CreateSortedArrayThroughInstructions;
+using DSAExperimentation.LeetCode.Solutions.FallingSquares;
+using DSAExperimentation.LeetCode.Solutions.FancySequence;
+using DSAExperimentation.LeetCode.Solutions.HandlingSumQueriesAfterUpdate;
+using DSAExperimentation.LeetCode.Solutions.LongestIncreasingSubsequenceII;
+using DSAExperimentation.LeetCode.Solutions.LongestSubstringOfOneRepeatingCharacter;
+using DSAExperimentation.LeetCode.Solutions.MaximumSumOfSubsequenceWithNonAdjacentElements;
+using DSAExperimentation.LeetCode.Solutions.PeaksInArray;
+using DSAExperimentation.LeetCode.Solutions.ReversePairs;
 using DSAExperimentation.LeetCode.Solutions.IPO;
 using DSAExperimentation.LeetCode.Solutions.KClosestPointsToOrigin;
 using DSAExperimentation.LeetCode.Solutions.KthLargestElement;
@@ -577,5 +588,16 @@ internal static class CuratedProblems
         typeof(MaximumTotalBeautyOfTheGardensSolution),
         typeof(OnlineMajorityElementInSubarraySolution),
         typeof(FindServersThatHandledMostNumberOfRequestsSolution),
+        typeof(CountOfRangeSumSolution),
+        typeof(CountOfSmallerNumbersAfterSelfSolution),
+        typeof(CreateSortedArrayThroughInstructionsSolution),
+        typeof(FallingSquaresSolution),
+        typeof(FancySequenceSolution),
+        typeof(HandlingSumQueriesAfterUpdateSolution),
+        typeof(LongestIncreasingSubsequenceIISolution),
+        typeof(LongestSubstringOfOneRepeatingCharacterSolution),
+        typeof(MaximumSumOfSubsequenceWithNonAdjacentElementsSolution),
+        typeof(PeaksInArraySolution),
+        typeof(ReversePairsSolution),
     ];
 }

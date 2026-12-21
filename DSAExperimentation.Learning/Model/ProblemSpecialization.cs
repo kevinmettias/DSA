@@ -293,6 +293,17 @@ using DSAExperimentation.LeetCode.Solutions.RandomPointInNonOverlappingRectangle
 using DSAExperimentation.LeetCode.Solutions.RangeFrequencyQueries;
 using DSAExperimentation.LeetCode.Solutions.ShortestSubarrayToBeRemovedToMakeArraySorted;
 using DSAExperimentation.LeetCode.Solutions.SmallestUniqueSubarray;
+using DSAExperimentation.LeetCode.Solutions.CountOfRangeSum;
+using DSAExperimentation.LeetCode.Solutions.CountOfSmallerNumbersAfterSelf;
+using DSAExperimentation.LeetCode.Solutions.CreateSortedArrayThroughInstructions;
+using DSAExperimentation.LeetCode.Solutions.FallingSquares;
+using DSAExperimentation.LeetCode.Solutions.FancySequence;
+using DSAExperimentation.LeetCode.Solutions.HandlingSumQueriesAfterUpdate;
+using DSAExperimentation.LeetCode.Solutions.LongestIncreasingSubsequenceII;
+using DSAExperimentation.LeetCode.Solutions.LongestSubstringOfOneRepeatingCharacter;
+using DSAExperimentation.LeetCode.Solutions.MaximumSumOfSubsequenceWithNonAdjacentElements;
+using DSAExperimentation.LeetCode.Solutions.PeaksInArray;
+using DSAExperimentation.LeetCode.Solutions.ReversePairs;
 
 namespace DSAExperimentation.Learning.Model;
 
@@ -1986,6 +1997,116 @@ internal static class ProblemSpecializations
             "O(n) build, O(log n) per candidate check, O(n) space",
             "A majority candidate must have a dense occurrence list, and its exact count in a range is the difference of two lower bounds.",
             "A segment tree of Boyer-Moore candidates plus position lists also answers queries; scanning the range is O(n) per query."),
+        RangeQueryEntry(
+            typeof(CountOfRangeSumSolution),
+            "Coordinate-compressed prefix sums; for each prefix, query the Fenwick counts in [prefix - upper, prefix - lower]",
+            "Count subarrays whose sum lies between lower and upper bounds",
+            "O(n log n) time, O(n) space",
+            "Prefix sums turn a subarray sum into a difference, and the Fenwick tree counts earlier prefixes whose difference falls in the target interval.",
+            "Merge-sort counting on prefix sums also runs in O(n log n); the pairwise scan is O(n^2).",
+            "Fenwick tree over compressed prefix ranks",
+            "Query prefix counts at two bounds and update the current prefix",
+            "Per-start linear scan of sums, repeated sorting per query"),
+        RangeQueryEntry(
+            typeof(CountOfSmallerNumbersAfterSelfSolution),
+            "Sweep right-to-left; Fenwick prefix counts over compressed values give each element's smaller successors",
+            "Count how many later elements are smaller for every index",
+            "O(n log n) time, O(n) space",
+            "Values are compressed to ranks, and the Fenwick tree holds the counts of already-seen values so a prefix query returns smaller successors.",
+            "Merge-sort inversion counting also gives the answer; comparing every later element is O(n^2).",
+            "Fenwick tree over compressed value ranks",
+            "Query prefix count below rank and update the current rank",
+            "Pairwise suffix scan, explicit sorted list insertion shifts"),
+        RangeQueryEntry(
+            typeof(CreateSortedArrayThroughInstructionsSolution),
+            "Fenwick counts of placed values; each insertion costs min(count below, count above)",
+            "Compute the total insertion cost of building a sorted array from instructions",
+            "O(n log n) time, O(n) space",
+            "At each instruction the number of insertions before or after it equals the count of smaller or greater values already placed, both Fenwick prefix queries.",
+            "Pairwise scan is O(n^2); merge-sort count could also count inversions and non-inversions.",
+            "Fenwick tree over compressed instruction values",
+            "Query counts below and above the rank, then update the rank",
+            "Per-instruction linear scan over placed values"),
+        RangeQueryEntry(
+            typeof(PeaksInArraySolution),
+            "Fenwick tree marks peak indices; each range query counts marked peaks inside the range",
+            "Count peaks in subarrays under point updates",
+            "O((n + q) log n) time, O(n) space",
+            "Whether index i is a peak depends only on its two neighbors, so updating one value changes at most two peak markers in the Fenwick tree.",
+            "A segment tree storing peak counts also works; brute-force scanning each query is O(nq).",
+            "Fenwick tree of peak markers",
+            "Update local peak markers and query the range count",
+            "Brute-force rescan of the range per query, rebuilding peak flags"),
+        RangeQueryEntry(
+            typeof(ReversePairsSolution),
+            "Sweep left-to-right; Fenwick counts of compressed values count earlier elements greater than 2 × current",
+            "Count pairs i < j with nums[i] > 2 × nums[j]",
+            "O(n log n) time, O(n) space",
+            "After compressing values and their doubles, the number of larger earlier elements is a suffix count in the Fenwick tree.",
+            "Merge sort counts reverse pairs in O(n log n); checking every pair is O(n^2).",
+            "Fenwick tree over compressed values and doubles",
+            "Query the count above the doubled current value, then update the current rank",
+            "Pairwise scan, per-element rescans of earlier values"),
+        RangeQueryEntry(
+            typeof(FallingSquaresSolution),
+            "Lazy segment tree over compressed x endpoints answers the maximum height under each square and range-updates the new top",
+            "Report the maximum stack height after each falling square",
+            "O(n log n) time, O(n) space",
+            "A square's landing height is the maximum existing height across its x interval; a lazy range-assign segment tree supplies that query and update.",
+            "Coordinate sweep with an interval map also works; scanning every previous square per fall is O(n^2).",
+            "Lazy segment tree over compressed x coordinates",
+            "Query the range maximum, assign the new height over the interval",
+            "Rescan every earlier square per fall, explicit height array update"),
+        RangeQueryEntry(
+            typeof(FancySequenceSolution),
+            "Lazy segment tree stores array sums under affine mul-add transforms and supports point append updates",
+            "Support append, global affine update, and total sum queries",
+            "O(log n) per operation, O(n) space",
+            "Global multiply and add compose as one affine transform over nodes, so lazy propagation updates sums in constant work per node while appends stay point updates.",
+            "Rescanning the array per query is O(n); a vector of lazy factors without a tree cannot answer sums cheaply.",
+            "Lazy affine segment tree over append positions",
+            "Compose lazy affine tags and push them before queries and appends",
+            "Array rescan after each operation, per-element transform application"),
+        RangeQueryEntry(
+            typeof(HandlingSumQueriesAfterUpdateSolution),
+            "Lazy segment tree over nums1 tracks ones; each prefix flip swaps covered count with segment length minus count",
+            "Handle prefix flips of a binary array and sum queries over a second array",
+            "O((n + q) log n) time, O(n) space",
+            "A flip changes every covered bit to its complement, so the segment's ones count becomes its length minus the old count, which is a lazy range operation.",
+            "Bit-wise simulation with rescans is O(nq); a Fenwick tree cannot flip whole ranges lazily without extra bookkeeping.",
+            "Lazy segment tree storing ones counts",
+            "Flip covered segments by complementing ones and toggling lazy flags; query sum",
+            "Per-query array rescan and explicit flip loop"),
+        RangeQueryEntry(
+            typeof(LongestIncreasingSubsequenceIISolution),
+            "Segment tree over compressed values stores the best subsequence length ending at each value; query the max within the value gap window",
+            "Find the longest increasing subsequence where adjacent values differ by at most maxGap",
+            "O(n log n) time, O(n) space",
+            "Each dp state asks for the largest earlier dp value whose rank lies in the allowed value window, which a range-max segment tree answers in O(log n).",
+            "Pairwise DP over earlier indices is O(n^2); a balanced ordered map over values also gives O(n log n).",
+            "Segment tree over compressed value ranks",
+            "Query max over the allowed value interval, then update the current rank",
+            "Rescanning all prior dp states per element"),
+        RangeQueryEntry(
+            typeof(LongestSubstringOfOneRepeatingCharacterSolution),
+            "Segment tree stores per-letter prefix, suffix, and best run lengths so a point update recomputes the root's best",
+            "Report the longest repeating-character substring after each point update",
+            "O((n + q) log n) time, O(n) space",
+            "A character change touches one leaf; merging child summaries along the path updates the longest run in O(log n).",
+            "Rescanning the whole string per query is O(nq); run-length lists plus an ordered set of run ends also work.",
+            "Segment tree of per-letter run summaries",
+            "Update one leaf and merge run summaries up to the root",
+            "Linear rescan of the string per query"),
+        RangeQueryEntry(
+            typeof(MaximumSumOfSubsequenceWithNonAdjacentElementsSolution),
+            "Segment tree stores boundary-choice DP tables; a point update recombines the path to the root",
+            "Answer maximum non-adjacent subsequence sums under point updates",
+            "O((n + q) log n) time, O(n) space",
+            "The non-adjacency constraint is local between adjacent positions, so each segment summary stores whether its endpoints are chosen and merges by combining compatible boundaries.",
+            "Recomputing DP over the whole array per query is O(nq); a segment tree merge is the dynamic form of the linear recurrence.",
+            "Segment tree of 2×2 endpoint DP summaries",
+            "Update a leaf and merge adjacent segment summaries to the root",
+            "Recompute the linear DP after every update"),
     ];
 
     internal static ProblemSpecialization? Of(Type solutionType) =>
@@ -2340,6 +2461,33 @@ internal static class ProblemSpecializations
             "Insert eligible values as they arrive and descend to the nearest leaf candidate",
             "Per-query linear scan of eligible values, repeated sorting",
             "Ordered set insert plus predecessor or successor search",
+            complexity,
+            change,
+            whyTheStructureFits,
+            alternativesAndMismatches);
+
+    private static ProblemSpecialization RangeQueryEntry(
+        Type solutionType,
+        string algebra,
+        string change,
+        string complexity,
+        string whyTheStructureFits,
+        string alternativesAndMismatches,
+        string representation,
+        string evaluationStrategy,
+        string eliminatedMachinery) =>
+        new(
+            solutionType,
+            RangeAggregationChain,
+            "Precomputed partial aggregation",
+            "Range aggregation over a monoid",
+            "Sequence with point updates and range queries",
+            "Associative combine preserving index order",
+            algebra,
+            representation,
+            evaluationStrategy,
+            eliminatedMachinery,
+            "Fenwick tree or segment tree built once",
             complexity,
             change,
             whyTheStructureFits,

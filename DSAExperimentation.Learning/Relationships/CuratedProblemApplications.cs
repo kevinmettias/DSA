@@ -267,6 +267,17 @@ using DSAExperimentation.LeetCode.Solutions.RandomPointInNonOverlappingRectangle
 using DSAExperimentation.LeetCode.Solutions.RangeFrequencyQueries;
 using DSAExperimentation.LeetCode.Solutions.ShortestSubarrayToBeRemovedToMakeArraySorted;
 using DSAExperimentation.LeetCode.Solutions.SmallestUniqueSubarray;
+using DSAExperimentation.LeetCode.Solutions.CountOfRangeSum;
+using DSAExperimentation.LeetCode.Solutions.CountOfSmallerNumbersAfterSelf;
+using DSAExperimentation.LeetCode.Solutions.CreateSortedArrayThroughInstructions;
+using DSAExperimentation.LeetCode.Solutions.FallingSquares;
+using DSAExperimentation.LeetCode.Solutions.FancySequence;
+using DSAExperimentation.LeetCode.Solutions.HandlingSumQueriesAfterUpdate;
+using DSAExperimentation.LeetCode.Solutions.LongestIncreasingSubsequenceII;
+using DSAExperimentation.LeetCode.Solutions.LongestSubstringOfOneRepeatingCharacter;
+using DSAExperimentation.LeetCode.Solutions.MaximumSumOfSubsequenceWithNonAdjacentElements;
+using DSAExperimentation.LeetCode.Solutions.PeaksInArray;
+using DSAExperimentation.LeetCode.Solutions.ReversePairs;
 using DSAExperimentation.LeetCode.Solutions.IPO;
 using DSAExperimentation.LeetCode.Solutions.KClosestPointsToOrigin;
 using DSAExperimentation.LeetCode.Solutions.KthLargestElement;
@@ -1098,6 +1109,39 @@ internal static class CuratedProblemApplications
 
     private const string BusiestServersSource =
         "DSAExperimentation.LeetCode.Solutions/FindServersThatHandledMostNumberOfRequests/FindServersThatHandledMostNumberOfRequestsSolution.cs";
+
+    private const string CountOfRangeSumSource =
+        "DSAExperimentation.LeetCode.Solutions/CountOfRangeSum/CountOfRangeSumSolution.cs";
+
+    private const string CountSmallerAfterSelfSource =
+        "DSAExperimentation.LeetCode.Solutions/CountOfSmallerNumbersAfterSelf/CountOfSmallerNumbersAfterSelfSolution.cs";
+
+    private const string CreateSortedInstructionsSource =
+        "DSAExperimentation.LeetCode.Solutions/CreateSortedArrayThroughInstructions/CreateSortedArrayThroughInstructionsSolution.cs";
+
+    private const string FallingSquaresSource =
+        "DSAExperimentation.LeetCode.Solutions/FallingSquares/FallingSquaresSolution.cs";
+
+    private const string FancySequenceSource =
+        "DSAExperimentation.LeetCode.Solutions/FancySequence/FancySequenceSolution.cs";
+
+    private const string HandlingSumQueriesSource =
+        "DSAExperimentation.LeetCode.Solutions/HandlingSumQueriesAfterUpdate/HandlingSumQueriesAfterUpdateSolution.cs";
+
+    private const string LisIISource =
+        "DSAExperimentation.LeetCode.Solutions/LongestIncreasingSubsequenceII/LongestIncreasingSubsequenceIISolution.cs";
+
+    private const string LongestRepeatingCharSource =
+        "DSAExperimentation.LeetCode.Solutions/LongestSubstringOfOneRepeatingCharacter/LongestSubstringOfOneRepeatingCharacterSolution.cs";
+
+    private const string MaxSumNonAdjacentSource =
+        "DSAExperimentation.LeetCode.Solutions/MaximumSumOfSubsequenceWithNonAdjacentElements/MaximumSumOfSubsequenceWithNonAdjacentElementsSolution.cs";
+
+    private const string PeaksInArraySource =
+        "DSAExperimentation.LeetCode.Solutions/PeaksInArray/PeaksInArraySolution.cs";
+
+    private const string ReversePairsSource =
+        "DSAExperimentation.LeetCode.Solutions/ReversePairs/ReversePairsSolution.cs";
 
     private const string HouseRobberIISource =
         "DSAExperimentation.LeetCode.Solutions/HouseRobberII/HouseRobberIISolution.cs";
@@ -2571,6 +2615,66 @@ internal static class CuratedProblemApplications
             typeof(OrderedSet),
             OrderedSet.NearestValue,
             BusiestServersSource),
+
+        Relationship.ReducesTo(
+            (typeof(CountOfRangeSumSolution), nameof(CountOfRangeSumSolution.CountByFenwickSweep)),
+            typeof(RangeAggregation),
+            RangeAggregation.LowBitBlocks,
+            CountOfRangeSumSource),
+        Relationship.ReducesTo(
+            (typeof(CountOfSmallerNumbersAfterSelfSolution), nameof(CountOfSmallerNumbersAfterSelfSolution.CountSmallerByFenwickTreeSweep)),
+            typeof(RangeAggregation),
+            RangeAggregation.LowBitBlocks,
+            CountSmallerAfterSelfSource),
+        Relationship.ReducesTo(
+            (typeof(CreateSortedArrayThroughInstructionsSolution),
+                nameof(CreateSortedArrayThroughInstructionsSolution.CreateSortedArrayByFenwickTreeSweep)),
+            typeof(RangeAggregation),
+            RangeAggregation.LowBitBlocks,
+            CreateSortedInstructionsSource),
+        Relationship.ReducesTo(
+            (typeof(PeaksInArraySolution), nameof(PeaksInArraySolution.CountPeaksByFenwickTree)),
+            typeof(RangeAggregation),
+            RangeAggregation.LowBitBlocks,
+            PeaksInArraySource),
+        Relationship.ReducesTo(
+            (typeof(ReversePairsSolution), nameof(ReversePairsSolution.CountByFenwickTreeSweep)),
+            typeof(RangeAggregation),
+            RangeAggregation.LowBitBlocks,
+            ReversePairsSource),
+        Relationship.ReducesTo(
+            (typeof(FallingSquaresSolution), nameof(FallingSquaresSolution.HeightsByLazySegmentTree)),
+            typeof(RangeAggregation),
+            RangeAggregation.HierarchicalHalving,
+            FallingSquaresSource),
+        Relationship.ReducesTo(
+            (typeof(FancySequenceSolution), nameof(FancySequenceSolution.CreateByLazySegmentTreeAffine)),
+            typeof(RangeAggregation),
+            RangeAggregation.HierarchicalHalving,
+            FancySequenceSource),
+        Relationship.ReducesTo(
+            (typeof(HandlingSumQueriesAfterUpdateSolution), nameof(HandlingSumQueriesAfterUpdateSolution.HandleQueryByLazySegmentTree)),
+            typeof(RangeAggregation),
+            RangeAggregation.HierarchicalHalving,
+            HandlingSumQueriesSource),
+        Relationship.ReducesTo(
+            (typeof(LongestIncreasingSubsequenceIISolution),
+                nameof(LongestIncreasingSubsequenceIISolution.LengthOfLisBySegmentTreeValueWindow)),
+            typeof(RangeAggregation),
+            RangeAggregation.HierarchicalHalving,
+            LisIISource),
+        Relationship.ReducesTo(
+            (typeof(LongestSubstringOfOneRepeatingCharacterSolution),
+                nameof(LongestSubstringOfOneRepeatingCharacterSolution.LongestRepeatingBySegmentTree)),
+            typeof(RangeAggregation),
+            RangeAggregation.HierarchicalHalving,
+            LongestRepeatingCharSource),
+        Relationship.ReducesTo(
+            (typeof(MaximumSumOfSubsequenceWithNonAdjacentElementsSolution),
+                nameof(MaximumSumOfSubsequenceWithNonAdjacentElementsSolution.MaximumSumBySegmentTreeMerge)),
+            typeof(RangeAggregation),
+            RangeAggregation.HierarchicalHalving,
+            MaxSumNonAdjacentSource),
 
         Relationship.ReducesTo(
             (typeof(ReplaceWordsSolution), nameof(ReplaceWordsSolution.ReplaceByTrieWalk)),

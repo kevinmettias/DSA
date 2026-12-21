@@ -23,13 +23,24 @@ the partials it stores.
 
 ### Hierarchical halving
 
+- [Falling Squares](https://leetcode.com/problems/falling-squares/) · [study page](../Problems/falling-squares.md)
+- [Fancy Sequence](https://leetcode.com/problems/fancy-sequence/) · [study page](../Problems/fancy-sequence.md)
+- [Handling Sum Queries After Update](https://leetcode.com/problems/handling-sum-queries-after-update/) · [study page](../Problems/handling-sum-queries-after-update.md)
+- [Longest Increasing Subsequence II](https://leetcode.com/problems/longest-increasing-subsequence-ii/) · [study page](../Problems/longest-increasing-subsequence-ii.md)
+- [Longest Substring of One Repeating Character](https://leetcode.com/problems/longest-substring-of-one-repeating-character/) · [study page](../Problems/longest-substring-of-one-repeating-character.md)
+- [Maximum Sum of Subsequence With Non-adjacent Elements](https://leetcode.com/problems/maximum-sum-of-subsequence-with-non-adjacent-elements/) · [study page](../Problems/maximum-sum-of-subsequence-with-non-adjacent-elements.md)
 - [Range Sum Query - Mutable](https://leetcode.com/problems/range-sum-query-mutable/) · [study page](../Problems/range-sum-query-mutable.md)
 
 ### Low-bit blocks
 
+- [Count of Range Sum](https://leetcode.com/problems/count-of-range-sum/) · [study page](../Problems/count-of-range-sum.md)
+- [Count of Smaller Numbers After Self](https://leetcode.com/problems/count-of-smaller-numbers-after-self/) · [study page](../Problems/count-of-smaller-numbers-after-self.md)
+- [Create Sorted Array through Instructions](https://leetcode.com/problems/create-sorted-array-through-instructions/) · [study page](../Problems/create-sorted-array-through-instructions.md)
 - [Finding MK Average](https://leetcode.com/problems/finding-mk-average/) · [study page](../Problems/finding-mk-average.md)
+- [Peaks in Array](https://leetcode.com/problems/peaks-in-array/) · [study page](../Problems/peaks-in-array.md)
 - [Range Sum Query - Immutable](https://leetcode.com/problems/range-sum-query-immutable/) · [study page](../Problems/range-sum-query-immutable.md)
 - [Range Sum Query 2D - Immutable](https://leetcode.com/problems/range-sum-query-2d-immutable/) · [study page](../Problems/range-sum-query-2d-immutable.md)
+- [Reverse Pairs](https://leetcode.com/problems/reverse-pairs/) · [study page](../Problems/reverse-pairs.md)
 
 ### Overlapping power blocks
 
