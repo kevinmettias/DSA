@@ -341,9 +341,30 @@ Workload dimensions: `Query` (SubstringIndexQuery): HasSubstring, CountOccurrenc
 Measured rows: no rows in baseline.tsv.
 Architecture evidence: no section names this class.
 
-## Baseline-only benchmark classes
+## Unmeasured specialization evidence
 
-Benchmark classes measured in baseline.tsv that no specialization record names.
+Evidence classes named by specialization records with no row in baseline.tsv (captured 2026-10-03): [ClimbingStairsBenchmarks](#climbingstairsbenchmarks), [ClosestNodesQueriesInABinarySearchTreeBenchmarks](#closestnodesqueriesinabinarysearchtreebenchmarks), [EditDistanceBenchmarks](#editdistancebenchmarks), [KokoEatingBananasBenchmarks](#kokoeatingbananasbenchmarks), [LongestCycleInAGraphBenchmarks](#longestcycleinagraphbenchmarks), [NimGameBenchmarks](#nimgamebenchmarks), [RangeSumQueryImmutableBenchmarks](#rangesumqueryimmutablebenchmarks), [RangeSumQueryMutableBenchmarks](#rangesumquerymutablebenchmarks), [SearchInsertPositionBenchmarks](#searchinsertpositionbenchmarks), [StoneGameIIIBenchmarks](#stonegameiiibenchmarks), [SudokuSolverBenchmarks](#sudokusolverbenchmarks), [BinaryTreeFoldFormBenchmarks](#binarytreefoldformbenchmarks), [HeapSiftBenchmarks](#heapsiftbenchmarks), [RetrogradeAnalysisBenchmarks](#retrogradeanalysisbenchmarks), [SkewedFoldTierBenchmarks](#skewedfoldtierbenchmarks), [SubstringIndexBenchmarks](#substringindexbenchmarks).
+
+## Experiment evidence without specialization records
+
+Benchmark classes declared by experiment families or measured in baseline.tsv that no
+specialization record names; their declared arms and architecture observations remain
+navigable here.
+
+### ArrayTreeWalkBenchmarks
+
+Evidence class: `DSAExperimentation.Benchmarks.StrategySwaps.ArrayTreeWalkBenchmarks`
+
+Declared experiment families:
+- `DSAExperimentation.Experiments.Families.Traversal.ArrayTreeWalkConfigurations` — benchmark `ArrayTreeWalkBenchmarks`
+  - `ClassNodes`: Dedicated, FullySpecialized, Admitted; baseline
+  - `ArrayIndices`: General, Closed, Admitted
+
+Benchmark arms: `ClassNodes` (baseline), `ArrayIndices`.
+Workload dimensions: `NodeCount` (Int32): 1000, 100000.
+Measured rows: no rows in baseline.tsv.
+Architecture evidence:
+- [21.23 Generated-code inspection of the right-to-left readings and the representation matrix (2026-12-19)](../../../ARCHITECTURE-EVIDENCE.md#2123-generated-code-inspection-of-the-right-to-left-readings-and-the-representation-matrix-2026-12-19)
 
 ### BalancedTreeFoldBenchmarks
 
@@ -364,6 +385,944 @@ Measured rows:
 Architecture evidence:
 - [21.23 Generated-code inspection of the right-to-left readings and the representation matrix (2026-12-19)](../../../ARCHITECTURE-EVIDENCE.md#2123-generated-code-inspection-of-the-right-to-left-readings-and-the-representation-matrix-2026-12-19)
 
+### BinaryTreeRepresentationBenchmarks
+
+Evidence class: `DSAExperimentation.Benchmarks.StrategySwaps.BinaryTreeRepresentationBenchmarks`
+
+Declared experiment families:
+- `DSAExperimentation.Experiments.Families.Trees.BinaryTreeRepresentationConfigurations` — benchmark `BinaryTreeRepresentationBenchmarks`
+  - `GraphTierOverGraphForm`: General, Closed, Admitted
+  - `GraphTierOverDagForm`: General, Closed, Admitted
+  - `GraphTierOverTreeForm`: General, Closed, Admitted
+  - `GraphTierOverTreeFormTrackedGuard`: General, Closed, Admitted
+  - `GraphTierOverDedicatedTree`: General, Closed, Admitted
+  - `DagTierOverDagForm`: General, Closed, Admitted
+  - `DagTierOverTreeForm`: General, Closed, Admitted
+  - `DagTierOverDedicatedTree`: General, Closed, Admitted
+  - `TreeTierOverTreeForm`: General, Closed, Admitted
+  - `TreeTierOverDedicatedTree`: Dedicated, FullySpecialized, Admitted; baseline
+  - `BinaryTierOverFormSlots`: General, Closed, Admitted
+  - `BinaryTierOverDedicatedSlots`: General, Closed, Admitted
+
+Benchmark arms: `GraphTierOverGraphForm`, `GraphTierOverDagForm`, `GraphTierOverTreeForm`, `GraphTierOverTreeFormTrackedGuard`, `GraphTierOverDedicatedTree`, `DagTierOverDagForm`, `DagTierOverTreeForm`, `DagTierOverDedicatedTree`, `TreeTierOverTreeForm`, `TreeTierOverDedicatedTree` (baseline), `BinaryTierOverFormSlots`, `BinaryTierOverDedicatedSlots`.
+Workload dimensions: `Shape` (BinaryTreeShape): Balanced, Skewed; `NodeCount` (Int32): 500, 1000.
+Measured rows: no rows in baseline.tsv.
+Architecture evidence:
+- [21.23 Generated-code inspection of the right-to-left readings and the representation matrix (2026-12-19)](../../../ARCHITECTURE-EVIDENCE.md#2123-generated-code-inspection-of-the-right-to-left-readings-and-the-representation-matrix-2026-12-19)
+
+### BitboardGameBenchmarks
+
+Evidence class: `DSAExperimentation.Benchmarks.StrategySwaps.BitboardGameBenchmarks`
+
+Declared experiment families:
+- `DSAExperimentation.Experiments.Families.GameSearch.BitboardGameConfigurations` — benchmark `BitboardGameBenchmarks`
+  - `SetMasks`: Dedicated, FullySpecialized, Admitted; baseline
+  - `Shifts`: General, Closed, Admitted
+
+Benchmark arms: `SetMasks` (baseline), `Shifts`.
+Workload dimensions: `Depth` (Int32): 2, 4; `Opening` (Int32): 0, 1.
+Measured rows: no rows in baseline.tsv.
+Architecture evidence: no section names this class.
+
+### BoundedDequeImplementationBenchmarks
+
+Evidence class: `DSAExperimentation.Benchmarks.StrategySwaps.BoundedDequeImplementationBenchmarks`
+
+Declared experiment families:
+- `DSAExperimentation.Experiments.Families.Sequences.BoundedDequeConfigurations` — benchmark `BoundedDequeImplementationBenchmarks`
+  - `FixedArray`: General, Closed, Verified; baseline
+  - `CappedCircular`: General, Closed, Verified
+  - `CappedTwoStacks`: General, Closed, Verified
+  - `CappedBlocks`: General, Closed, Verified
+  - `CappedLinked`: General, Closed, Verified
+  - `CappedShifting`: ProblemMinimal, ProblemMinimal, Verified
+
+Benchmark arms: `FixedArray` (baseline), `CappedCircular`, `CappedTwoStacks`, `CappedBlocks`, `CappedLinked`, `CappedShifting`.
+Workload dimensions: `Width` (Int32): 8, 1024.
+Measured rows: no rows in baseline.tsv.
+Architecture evidence: no section names this class.
+
+### BoundedQueueImplementationBenchmarks
+
+Evidence class: `DSAExperimentation.Benchmarks.StrategySwaps.BoundedQueueImplementationBenchmarks`
+
+Declared experiment families:
+- `DSAExperimentation.Experiments.Families.Sequences.BoundedQueueConfigurations` — benchmark `BoundedQueueImplementationBenchmarks`
+  - `FixedArray`: General, Closed, Verified; baseline
+  - `FixedArrayDeque`: General, Closed, Verified
+  - `CappedCircular`: General, Closed, Verified
+  - `CappedLinked`: General, Closed, Verified
+  - `CappedTwoStacks`: Dedicated, FullySpecialized, Verified
+
+Benchmark arms: `FixedArray` (baseline), `FixedArrayDeque`, `CappedCircular`, `CappedLinked`, `CappedTwoStacks`.
+Workload dimensions: `Window` (Int32): 8, 1024.
+Measured rows: no rows in baseline.tsv.
+Architecture evidence: no section names this class.
+
+### BufferCapacityBenchmarks
+
+Evidence class: `DSAExperimentation.Benchmarks.StrategySwaps.BufferCapacityBenchmarks`
+
+Declared experiment families:
+- `DSAExperimentation.Experiments.Families.Sequences.BufferCapacityConfigurations` — benchmark `BufferCapacityBenchmarks`
+  - `Unbounded`: Dedicated, FullySpecialized, Admitted; baseline
+  - `Bounded`: General, Closed, Admitted
+
+Benchmark arms: `Unbounded` (baseline), `Bounded`.
+Workload dimensions: `OperationCount` (Int32): 1000, 100000.
+Measured rows: no rows in baseline.tsv.
+Architecture evidence: no section names this class.
+
+### CommonPrefixImplementationBenchmarks
+
+Evidence class: `DSAExperimentation.Benchmarks.StrategySwaps.CommonPrefixImplementationBenchmarks`
+
+Declared experiment families:
+- `DSAExperimentation.Experiments.Families.SubstringIndexes.CommonPrefixConfigurations` — benchmark `CommonPrefixImplementationBenchmarks`, second benchmark `CommonPrefixUseBenchmarks`
+  - `SuffixArrayOverSegmentTree`: General, Closed, Measured; measured run 31 (Established; ExecutionTime, AllocatedBytes); baseline
+  - `SuffixArrayOverBottomUpTree`: General, Closed, Measured; measured run 31 (Established; ExecutionTime, AllocatedBytes)
+  - `SuffixArrayOverSparseTable`: General, Closed, Measured; measured run 31 (Established; ExecutionTime, AllocatedBytes)
+  - `Hashed`: General, Closed, Measured; measured run 31 (Established; ExecutionTime, AllocatedBytes)
+  - `Direct`: ProblemMinimal, ProblemMinimal, Measured; measured run 31 (Established; ExecutionTime, AllocatedBytes)
+
+Benchmark arms: `SuffixArrayOverSegmentTree` (baseline), `SuffixArrayOverBottomUpTree`, `SuffixArrayOverSparseTable`, `Hashed`, `Direct`.
+Workload dimensions: `Shape` (TextShape): Random, Periodic; `Length` (Int32): 1000, 10000.
+Measured rows: no rows in baseline.tsv.
+Architecture evidence: no section names this class.
+
+### CommonPrefixUseBenchmarks
+
+Evidence class: `DSAExperimentation.Benchmarks.StrategySwaps.CommonPrefixUseBenchmarks`
+
+Declared experiment families:
+- `DSAExperimentation.Experiments.Families.SubstringIndexes.CommonPrefixConfigurations` — benchmark `CommonPrefixImplementationBenchmarks`, second benchmark `CommonPrefixUseBenchmarks`
+  - `SuffixArrayOverSegmentTree`: General, Closed, Measured; measured run 31 (Established; ExecutionTime, AllocatedBytes); baseline
+  - `SuffixArrayOverBottomUpTree`: General, Closed, Measured; measured run 31 (Established; ExecutionTime, AllocatedBytes)
+  - `SuffixArrayOverSparseTable`: General, Closed, Measured; measured run 31 (Established; ExecutionTime, AllocatedBytes)
+  - `Hashed`: General, Closed, Measured; measured run 31 (Established; ExecutionTime, AllocatedBytes)
+  - `Direct`: ProblemMinimal, ProblemMinimal, Measured; measured run 31 (Established; ExecutionTime, AllocatedBytes)
+
+Benchmark arms: `SuffixArrayOverSegmentTree` (baseline), `SuffixArrayOverBottomUpTree`, `SuffixArrayOverSparseTable`, `Hashed`, `Direct`.
+Workload dimensions: `Shape` (TextShape): Random, Periodic; `Length` (Int32): 1000, 10000.
+Measured rows: no rows in baseline.tsv.
+Architecture evidence: no section names this class.
+
+### ConnectFourSearchBenchmarks
+
+Evidence class: `DSAExperimentation.Benchmarks.StrategySwaps.ConnectFourSearchBenchmarks`
+
+Declared experiment families:
+- `DSAExperimentation.Experiments.Families.GameSearch.ConnectFourSearchConfigurations` — benchmark `ConnectFourSearchBenchmarks`
+  - `PlainNegamax`: General, Closed, Admitted; baseline
+  - `AlphaBetaLeftToRight`: General, Closed, Admitted
+  - `AlphaBetaCentreFirst`: General, Closed, Admitted
+  - `DeepeningWithTable`: General, Closed, Admitted
+
+Benchmark arms: `PlainNegamax` (baseline), `AlphaBetaLeftToRight`, `AlphaBetaCentreFirst`, `DeepeningWithTable`.
+Workload dimensions: `Depth` (Int32): 4, 6; `Opening` (Int32): 0, 1, 2, 3.
+Measured rows: no rows in baseline.tsv.
+Architecture evidence: no section names this class.
+
+### ContiguousAllocatorBenchmarks
+
+Evidence class: `DSAExperimentation.Benchmarks.StrategySwaps.ContiguousAllocatorBenchmarks`
+
+Declared experiment families:
+- `DSAExperimentation.Experiments.Families.Allocation.ContiguousAllocatorConfigurations` — benchmark `ContiguousAllocatorBenchmarks`
+  - `FirstFit`: Dedicated, FullySpecialized, Verified; baseline
+  - `CellScan`: ProblemMinimal, ProblemMinimal, Verified
+  - `BestFit`: Dedicated, FullySpecialized, Verified
+  - `SizeIndexedInTreap`: General, Closed, Verified
+  - `SizeIndexedInSortedArray`: General, Closed, Verified
+
+Benchmark arms: `FirstFit` (baseline), `CellScan`, `BestFit`, `SizeIndexedInTreap`, `SizeIndexedInSortedArray`.
+Workload dimensions: `Capacity` (Int32): 1024, 16384; `Shape` (RunLengthShape): SmallRuns, MixedRuns.
+Measured rows: no rows in baseline.tsv.
+Architecture evidence: no section names this class.
+
+### CursorSequenceImplementationBenchmarks
+
+Evidence class: `DSAExperimentation.Benchmarks.StrategySwaps.CursorSequenceImplementationBenchmarks`
+
+Declared experiment families:
+- `DSAExperimentation.Experiments.Families.Sequences.CursorSequenceConfigurations` — benchmark `CursorSequenceImplementationBenchmarks`
+  - `TwoStacks`: Dedicated, FullySpecialized, Verified; baseline
+  - `Indexed`: ProblemMinimal, ProblemMinimal, Verified
+  - `GapBuffer`: Dedicated, FullySpecialized, Verified
+
+Benchmark arms: `TwoStacks` (baseline), `Indexed`, `GapBuffer`.
+Workload dimensions: `Steps` (Int32): 1000, 100000.
+Measured rows: no rows in baseline.tsv.
+Architecture evidence: no section names this class.
+
+### DeadlineQueueImplementationBenchmarks
+
+Evidence class: `DSAExperimentation.Benchmarks.StrategySwaps.DeadlineQueueImplementationBenchmarks`
+
+Declared experiment families:
+- `DSAExperimentation.Experiments.Families.Timed.DeadlineQueueConfigurations` — benchmark `DeadlineQueueImplementationBenchmarks`
+  - `BinaryHeapFixed`: Dedicated, FullySpecialized, Measured; measured run 31 (Established; ExecutionTime, AllocatedBytes); baseline
+  - `BinaryHeapEntries`: General, Closed, Measured; measured run 31 (Established; ExecutionTime, AllocatedBytes)
+  - `PairingHeapEntries`: General, Closed, Measured; measured run 31 (Established; ExecutionTime, AllocatedBytes)
+  - `SkewHeapEntries`: General, Closed, Measured; measured run 31 (Established; ExecutionTime, AllocatedBytes)
+  - `BinomialHeapEntries`: General, Closed, Measured; measured run 31 (Established; ExecutionTime, AllocatedBytes)
+  - `Buckets`: Dedicated, FullySpecialized, Measured; measured run 31 (Established; ExecutionTime, AllocatedBytes)
+  - `ScannedList`: ProblemMinimal, ProblemMinimal, Measured; measured run 31 (Established; ExecutionTime, AllocatedBytes)
+
+Benchmark arms: `BinaryHeapFixed` (baseline), `BinaryHeapEntries`, `PairingHeapEntries`, `SkewHeapEntries`, `BinomialHeapEntries`, `Buckets`, `ScannedList`.
+Workload dimensions: `Horizon` (Int32): 16, 1024.
+Measured rows: no rows in baseline.tsv.
+Architecture evidence: no section names this class.
+
+### DecreaseKeyFrontierBenchmarks
+
+Evidence class: `DSAExperimentation.Benchmarks.StrategySwaps.DecreaseKeyFrontierBenchmarks`
+
+Declared experiment families:
+- `DSAExperimentation.Experiments.Families.PriorityQueues.DecreaseKeyFrontierConfigurations` — benchmark `DecreaseKeyFrontierBenchmarks`
+  - `BinaryIndexedHeap`: Dedicated, FullySpecialized, Admitted; baseline
+  - `TreeHeapBinary`: General, Closed, Admitted
+  - `TreeHeapFourAry`: General, Closed, Admitted
+  - `TreeHeapSixteenAry`: General, Closed, Admitted
+  - `Scan`: ProblemMinimal, ProblemMinimal, Admitted
+
+Benchmark arms: `BinaryIndexedHeap` (baseline), `TreeHeapBinary`, `TreeHeapFourAry`, `TreeHeapSixteenAry`, `Scan`.
+Workload dimensions: `EdgesPerVertex` (Int32): 4, 256.
+Measured rows: no rows in baseline.tsv.
+Architecture evidence: no section names this class.
+
+### DequeImplementationBenchmarks
+
+Evidence class: `DSAExperimentation.Benchmarks.StrategySwaps.DequeImplementationBenchmarks`
+
+Declared experiment families:
+- `DSAExperimentation.Experiments.Families.Sequences.DequeConfigurations` — benchmark `DequeImplementationBenchmarks`
+  - `Circular`: Dedicated, FullySpecialized, Verified; baseline
+  - `Linked`: Dedicated, FullySpecialized, Verified
+  - `TwoStacks`: General, Closed, Verified
+  - `Blocks`: General, Closed, Verified
+  - `Shifting`: ProblemMinimal, ProblemMinimal, Verified
+  - `StackTriple`: General, Closed, Verified
+  - `StackTripleOverLinkedStacks`: General, Closed, Verified; not benchmarked
+  - `StackTripleOverDequeStacks`: General, Closed, Verified; not benchmarked
+
+Benchmark arms: `Circular` (baseline), `Linked`, `TwoStacks`, `Blocks`, `Shifting`, `StackTriple`.
+Workload dimensions: `Steps` (Int32): 1000, 100000.
+Measured rows: no rows in baseline.tsv.
+Architecture evidence: no section names this class.
+
+### DisjointSetsBenchmarks
+
+Evidence class: `DSAExperimentation.Benchmarks.StrategySwaps.DisjointSetsBenchmarks`
+
+Declared experiment families:
+- `DSAExperimentation.Experiments.Families.Partitions.DisjointSetsConfigurations` — benchmark `DisjointSetsBenchmarks`
+  - `DirectOverDisjointSet`: Dedicated, FullySpecialized, Admitted; baseline
+  - `Reachability`: General, Closed, Verified
+  - `ForestByRankFullyCompressed`: Dedicated, FullySpecialized, Verified
+  - `ForestBySizeHalved`: General, Closed, Verified
+  - `ForestBySizeFullyCompressed`: General, Closed, Verified
+  - `ForestByRankUncompressed`: General, Closed, Verified
+  - `ForestNaiveUncompressed`: ProblemMinimal, ProblemMinimal, Verified
+  - `SignedSizes`: Dedicated, FullySpecialized, Verified
+  - `QuickFindLabels`: ProblemMinimal, ProblemMinimal, Verified
+  - `Dedicated`: Dedicated, FullySpecialized, Verified
+
+Benchmark arms: `DirectOverDisjointSet` (baseline), `Reachability`, `ForestByRankFullyCompressed`, `ForestBySizeHalved`, `ForestBySizeFullyCompressed`, `ForestByRankUncompressed`, `ForestNaiveUncompressed`, `SignedSizes`, `QuickFindLabels`, `ThroughTheContract`.
+Workload dimensions: `Script` (UnionScript): RandomPairs, Chain; `Count` (Int32): 1000, 4000.
+Measured rows: no rows in baseline.tsv.
+Architecture evidence: no section names this class.
+
+### ExpiringSetImplementationBenchmarks
+
+Evidence class: `DSAExperimentation.Benchmarks.StrategySwaps.ExpiringSetImplementationBenchmarks`
+
+Declared experiment families:
+- `DSAExperimentation.Experiments.Families.Timed.ExpiringSetConfigurations` — benchmark `ExpiringSetImplementationBenchmarks`
+  - `Dedicated`: Dedicated, FullySpecialized, Verified; baseline
+  - `DeadlineCacheLives`: Dedicated, FullySpecialized, Verified
+  - `LivesInDeadlineHeap`: General, Closed, Verified
+  - `LivesInBuckets`: General, Closed, Verified
+  - `LivesInPairingDeadlines`: General, Closed, Verified; not benchmarked
+  - `LivesInScannedDeadlines`: General, Closed, Verified
+  - `LivesInAvlTree`: General, Closed, Verified
+  - `LivesInSkipList`: General, Closed, Verified
+  - `ScannedList`: ProblemMinimal, ProblemMinimal, Verified
+
+Benchmark arms: `Dedicated` (baseline), `DeadlineCacheLives`, `LivesInDeadlineHeap`, `LivesInBuckets`, `LivesInScannedDeadlines`, `LivesInAvlTree`, `LivesInSkipList`, `ScannedList`.
+Workload dimensions: `TimeToLive` (Int32): 8, 1024.
+Measured rows: no rows in baseline.tsv.
+Architecture evidence: no section names this class.
+
+### GenerationalArenaBenchmarks
+
+Evidence class: `DSAExperimentation.Benchmarks.StrategySwaps.GenerationalArenaBenchmarks`
+
+Declared experiment families:
+- `DSAExperimentation.Experiments.Families.Arenas.GenerationalArenaConfigurations` — benchmark `GenerationalArenaBenchmarks`
+  - `SmallestFreeSlots`: General, Closed, Measured; measured run 34 (Established; ExecutionTime, AllocatedBytes); baseline
+  - `QueueSlots`: General, Closed, Measured; measured run 34 (Established; ExecutionTime, AllocatedBytes)
+  - `ScannedSlots`: General, Closed, Measured; measured run 34 (Established; ExecutionTime, AllocatedBytes)
+  - `RetiringSmallestFreeSlots`: General, Closed, Measured; measured run 34 (Established; ExecutionTime, AllocatedBytes)
+  - `FreeListSlots`: General, Closed, Measured; measured run 34 (Established; ExecutionTime, AllocatedBytes)
+  - `Dense`: General, Closed, Measured; measured run 34 (Established; ExecutionTime, AllocatedBytes)
+  - `FreeList`: Dedicated, FullySpecialized, Measured; measured run 34 (Established; ExecutionTime, AllocatedBytes)
+  - `PermanentHandles`: General, Closed, Verified; not benchmarked
+
+Benchmark arms: `SmallestFreeSlots` (baseline), `QueueSlots`, `ScannedSlots`, `RetiringSmallestFreeSlots`, `FreeListSlots`, `Dense`, `FreeList`.
+Workload dimensions: `Population` (Int32): 64, 16384.
+Measured rows: no rows in baseline.tsv.
+Architecture evidence: no section names this class.
+
+### GomokuSearchBenchmarks
+
+Evidence class: `DSAExperimentation.Benchmarks.StrategySwaps.GomokuSearchBenchmarks`
+
+Declared experiment families:
+- `DSAExperimentation.Experiments.Families.GameSearch.GomokuSearchConfigurations` — benchmark `GomokuSearchBenchmarks`
+  - `IsWonByAlphaBeta`: General, Closed, Admitted; baseline
+  - `IsWonByContinuousFours`: ProblemMinimal, ProblemMinimal, Admitted
+
+Benchmark arms: `IsWonByAlphaBeta` (baseline), `IsWonByContinuousFours`.
+Workload dimensions: `Position` (Int32): 0, 1.
+Measured rows: no rows in baseline.tsv.
+Architecture evidence: no section names this class.
+
+### GraphRepresentationBenchmarks
+
+Evidence class: `DSAExperimentation.Benchmarks.StrategySwaps.GraphRepresentationBenchmarks`
+
+Declared experiment families:
+- `DSAExperimentation.Experiments.Families.Graphs.UnweightedRepresentationConfigurations` — benchmark `GraphRepresentationBenchmarks`, second benchmark `GraphWalkBenchmarks`
+  - `Nodes`: General, Closed, Measured; measured run 30 (Established; ExecutionTime, AllocatedBytes)
+  - `ArraysPerVertex`: General, Closed, Measured; measured run 30 (Established; ExecutionTime, AllocatedBytes); baseline
+  - `Compressed`: General, Closed, Measured; measured run 30 (Established; ExecutionTime, AllocatedBytes)
+  - `SortedEdges`: General, Closed, Measured; measured run 30 (Established; ExecutionTime, AllocatedBytes)
+  - `BitMatrix`: General, Closed, Measured; measured run 30 (Established; ExecutionTime, AllocatedBytes)
+
+Benchmark arms: `Nodes`, `ArraysPerVertex` (baseline), `Compressed`, `SortedEdges`, `BitMatrix`.
+Workload dimensions: `Vertices` (Int32): 1000, 10000.
+Measured rows: no rows in baseline.tsv.
+Architecture evidence: no section names this class.
+
+### GraphWalkBenchmarks
+
+Evidence class: `DSAExperimentation.Benchmarks.StrategySwaps.GraphWalkBenchmarks`
+
+Declared experiment families:
+- `DSAExperimentation.Experiments.Families.Graphs.UnweightedRepresentationConfigurations` — benchmark `GraphRepresentationBenchmarks`, second benchmark `GraphWalkBenchmarks`
+  - `Nodes`: General, Closed, Measured; measured run 30 (Established; ExecutionTime, AllocatedBytes)
+  - `ArraysPerVertex`: General, Closed, Measured; measured run 30 (Established; ExecutionTime, AllocatedBytes); baseline
+  - `Compressed`: General, Closed, Measured; measured run 30 (Established; ExecutionTime, AllocatedBytes)
+  - `SortedEdges`: General, Closed, Measured; measured run 30 (Established; ExecutionTime, AllocatedBytes)
+  - `BitMatrix`: General, Closed, Measured; measured run 30 (Established; ExecutionTime, AllocatedBytes)
+
+Benchmark arms: `Nodes`, `ArraysPerVertex` (baseline), `Compressed`, `SortedEdges`, `BitMatrix`.
+Workload dimensions: `Vertices` (Int32): 1000, 10000.
+Measured rows: no rows in baseline.tsv.
+Architecture evidence:
+- [21.19 What the structures hold (retained size, 2026-12-10)](../../../ARCHITECTURE-EVIDENCE.md#2119-what-the-structures-hold-retained-size-2026-12-10)
+- [21.23 Generated-code inspection of the right-to-left readings and the representation matrix (2026-12-19)](../../../ARCHITECTURE-EVIDENCE.md#2123-generated-code-inspection-of-the-right-to-left-readings-and-the-representation-matrix-2026-12-19)
+
+### GridShortestPathBenchmarks
+
+Evidence class: `DSAExperimentation.Benchmarks.StrategySwaps.GridShortestPathBenchmarks`
+
+Declared experiment families:
+- `DSAExperimentation.Experiments.Families.Graphs.GridShortestPathConfigurations` — benchmark `GridShortestPathBenchmarks`
+  - `ReferenceNode`: General, Closed, Admitted; baseline
+  - `ValueVertex`: General, Closed, Admitted
+
+Benchmark arms: `ReferenceNode` (baseline), `ValueVertex`.
+Workload dimensions: `Size` (Int32): 8, 32.
+Measured rows: no rows in baseline.tsv.
+Architecture evidence: no section names this class.
+
+### HammingMutationSearchBenchmarks
+
+Evidence class: `DSAExperimentation.Benchmarks.StrategySwaps.HammingMutationSearchBenchmarks`
+
+Declared experiment families:
+- `DSAExperimentation.Experiments.Families.Graphs.HammingMutationSearchConfigurations` — benchmark `HammingMutationSearchBenchmarks`
+  - `ReferenceSearch`: General, Closed, Admitted; baseline
+  - `ValueVertex`: General, Closed, Admitted
+
+Benchmark arms: `ReferenceSearch` (baseline), `ValueVertex`.
+Workload dimensions: `WordCount` (Int32): 200, 2000.
+Measured rows: no rows in baseline.tsv.
+Architecture evidence: no section names this class.
+
+### HammingValueDistanceBenchmarks
+
+Evidence class: `DSAExperimentation.Benchmarks.StrategySwaps.HammingValueDistanceBenchmarks`
+
+Declared experiment families:
+- `DSAExperimentation.Experiments.Families.Graphs.HammingValueDistanceConfigurations` — benchmark `HammingValueDistanceBenchmarks`
+  - `ReferenceNode`: General, Closed, Admitted; baseline
+  - `ValueVertex`: General, Closed, Admitted
+
+Benchmark arms: `ReferenceNode` (baseline), `ValueVertex`.
+Workload dimensions: `WordCount` (Int32): 200, 2000.
+Measured rows: no rows in baseline.tsv.
+Architecture evidence: no section names this class.
+
+### IntervalOverlapImplementationBenchmarks
+
+Evidence class: `DSAExperimentation.Benchmarks.StrategySwaps.IntervalOverlapImplementationBenchmarks`
+
+Declared experiment families:
+- `DSAExperimentation.Experiments.Families.Intervals.IntervalOverlapConfigurations` — benchmark `IntervalOverlapImplementationBenchmarks`, second benchmark `IntervalOverlapUseBenchmarks`
+  - `Merged`: Dedicated, FullySpecialized, Measured; measured run 32 (Established; ExecutionTime, AllocatedBytes); baseline
+  - `Tree`: General, Closed, Measured; measured run 32 (Established; ExecutionTime, AllocatedBytes)
+  - `CoverageInRangeFenwick`: General, Closed, Measured; measured run 32 (Established; ExecutionTime, AllocatedBytes)
+  - `CoverageInSumRangeFenwick`: Dedicated, FullySpecialized, Measured; measured run 32 (Established; ExecutionTime, AllocatedBytes)
+  - `CoverageInLazySegment`: Dedicated, FullySpecialized, Measured; measured run 32 (Established; ExecutionTime, AllocatedBytes)
+  - `CoverageInDifferenceTrees`: General, Closed, Measured; measured run 32 (Established; ExecutionTime, AllocatedBytes)
+  - `CoverageInArray`: ProblemMinimal, ProblemMinimal, Verified; not benchmarked
+  - `Listed`: ProblemMinimal, ProblemMinimal, Measured; measured run 32 (Established; ExecutionTime, AllocatedBytes)
+
+Benchmark arms: `Merged` (baseline), `Tree`, `CoverageInRangeFenwick`, `CoverageInSumRangeFenwick`, `CoverageInLazySegment`, `CoverageInDifferenceTrees`, `Listed`.
+Workload dimensions: `Bookings` (Int32): 1000, 10000.
+Measured rows: no rows in baseline.tsv.
+Architecture evidence: no section names this class.
+
+### IntervalOverlapUseBenchmarks
+
+Evidence class: `DSAExperimentation.Benchmarks.StrategySwaps.IntervalOverlapUseBenchmarks`
+
+Declared experiment families:
+- `DSAExperimentation.Experiments.Families.Intervals.IntervalOverlapConfigurations` — benchmark `IntervalOverlapImplementationBenchmarks`, second benchmark `IntervalOverlapUseBenchmarks`
+  - `Merged`: Dedicated, FullySpecialized, Measured; measured run 32 (Established; ExecutionTime, AllocatedBytes); baseline
+  - `Tree`: General, Closed, Measured; measured run 32 (Established; ExecutionTime, AllocatedBytes)
+  - `CoverageInRangeFenwick`: General, Closed, Measured; measured run 32 (Established; ExecutionTime, AllocatedBytes)
+  - `CoverageInSumRangeFenwick`: Dedicated, FullySpecialized, Measured; measured run 32 (Established; ExecutionTime, AllocatedBytes)
+  - `CoverageInLazySegment`: Dedicated, FullySpecialized, Measured; measured run 32 (Established; ExecutionTime, AllocatedBytes)
+  - `CoverageInDifferenceTrees`: General, Closed, Measured; measured run 32 (Established; ExecutionTime, AllocatedBytes)
+  - `CoverageInArray`: ProblemMinimal, ProblemMinimal, Verified; not benchmarked
+  - `Listed`: ProblemMinimal, ProblemMinimal, Measured; measured run 32 (Established; ExecutionTime, AllocatedBytes)
+
+Benchmark arms: `Merged` (baseline), `Tree`, `CoverageInRangeFenwick`, `CoverageInSumRangeFenwick`, `CoverageInLazySegment`, `CoverageInDifferenceTrees`, `Listed`.
+Workload dimensions: `Bookings` (Int32): 1000, 10000.
+Measured rows: no rows in baseline.tsv.
+Architecture evidence:
+- [21.22 The open rows in a third session (run 36, 2026-12-15)](../../../ARCHITECTURE-EVIDENCE.md#2122-the-open-rows-in-a-third-session-run-36-2026-12-15)
+
+### KeyedDisjointSetsBenchmarks
+
+Evidence class: `DSAExperimentation.Benchmarks.StrategySwaps.KeyedDisjointSetsBenchmarks`
+
+Declared experiment families:
+- `DSAExperimentation.Experiments.Families.Partitions.KeyedDisjointSetsConfigurations` — benchmark `KeyedDisjointSetsBenchmarks`
+  - `Composed`: ProblemMinimal, ProblemMinimal, Verified; baseline
+  - `IndexedReachability`: General, Closed, Verified; not benchmarked
+  - `IndexedQuickFind`: General, Closed, Verified; not benchmarked
+  - `IndexedForest`: General, Closed, Verified
+  - `IndexedDisjointSet`: Dedicated, FullySpecialized, Verified
+  - `IndexedChainedDisjointSet`: General, Closed, Admitted
+  - `IndexedHashQuickFind`: General, Closed, Admitted
+  - `IndexedSortedForest`: General, Closed, Admitted
+  - `ParentMap`: Dedicated, FullySpecialized, Verified
+  - `MemberLists`: Dedicated, FullySpecialized, Verified
+
+Benchmark arms: `Composed` (baseline), `IndexedForest`, `IndexedDisjointSet`, `IndexedChainedDisjointSet`, `IndexedQuickFind`, `IndexedSortedForest`, `ParentMap`, `MemberLists`.
+Workload dimensions: `Script` (UnionScript): RandomPairs, Chain; `Count` (Int32): 1000, 4000.
+Measured rows: no rows in baseline.tsv.
+Architecture evidence: no section names this class.
+
+### KruskalPartitionBenchmarks
+
+Evidence class: `DSAExperimentation.Benchmarks.StrategySwaps.KruskalPartitionBenchmarks`
+
+Declared experiment families:
+- `DSAExperimentation.Experiments.Families.Partitions.KruskalPartitionConfigurations` — benchmark `KruskalPartitionBenchmarks`
+  - `StandardDisjointSet`: Dedicated, FullySpecialized, Admitted; baseline
+  - `ForestBySizeHalved`: General, Closed, Admitted
+  - `ForestNaiveUncompressed`: ProblemMinimal, ProblemMinimal, Admitted
+  - `SignedSizes`: Dedicated, FullySpecialized, Admitted
+  - `QuickFindLabels`: ProblemMinimal, ProblemMinimal, Admitted
+  - `Reachability`: General, Closed, Admitted
+
+Benchmark arms: `StandardDisjointSet` (baseline), `ForestBySizeHalved`, `ForestNaiveUncompressed`, `SignedSizes`, `QuickFindLabels`, `Reachability`.
+Workload dimensions: `VertexCount` (Int32): 500, 2000.
+Measured rows: no rows in baseline.tsv.
+Architecture evidence: no section names this class.
+
+### LabeledTransitionTreeBenchmarks
+
+Evidence class: `DSAExperimentation.Benchmarks.StrategySwaps.LabeledTransitionTreeBenchmarks`
+
+Declared experiment families:
+- `DSAExperimentation.Experiments.Families.Graphs.LabeledTransitionTreeConfigurations` — benchmark `LabeledTransitionTreeBenchmarks`
+  - `GeneralTransitionTree`: General, Closed, Admitted; baseline
+  - `PrefixTrie`: General, Closed, Admitted
+
+Benchmark arms: `GeneralTransitionTree` (baseline), `PrefixTrie`.
+Workload dimensions: `Words` (Int32): 100, 1000.
+Measured rows: no rows in baseline.tsv.
+Architecture evidence: no section names this class.
+
+### LfuCacheImplementationBenchmarks
+
+Evidence class: `DSAExperimentation.Benchmarks.StrategySwaps.LfuCacheImplementationBenchmarks`
+
+Declared experiment families:
+- `DSAExperimentation.Experiments.Families.Caches.LfuCacheConfigurations` — benchmark `LfuCacheImplementationBenchmarks`
+  - `Dedicated`: Dedicated, FullySpecialized, Measured; measured run 34 (Established; ExecutionTime, AllocatedBytes); baseline
+  - `BucketPolicy`: General, Closed, Measured; measured run 34 (Established; ExecutionTime, AllocatedBytes)
+  - `RanksInAvlTree`: General, Closed, Measured; measured run 34 (Established; ExecutionTime, AllocatedBytes)
+  - `RanksInSkipList`: General, Closed, Measured; measured run 34 (Established; ExecutionTime, AllocatedBytes)
+  - `ScannedArrays`: ProblemMinimal, ProblemMinimal, Measured; measured run 34 (Established; ExecutionTime, AllocatedBytes)
+
+Benchmark arms: `Dedicated` (baseline), `BucketPolicy`, `RanksInAvlTree`, `RanksInSkipList`, `ScannedArrays`.
+Workload dimensions: `Capacity` (Int32): 16, 1024.
+Measured rows: no rows in baseline.tsv.
+Architecture evidence:
+- [21.24 Generated-code inspection of the right-to-left construction arms, the window storages and the composed caches (2026-12-19)](../../../ARCHITECTURE-EVIDENCE.md#2124-generated-code-inspection-of-the-right-to-left-construction-arms-the-window-storages-and-the-composed-caches-2026-12-19)
+
+### LowestCommonAncestorBenchmarks
+
+Evidence class: `DSAExperimentation.Benchmarks.StrategySwaps.LowestCommonAncestorBenchmarks`
+
+Declared experiment families:
+- `DSAExperimentation.Experiments.Families.Ancestry.LowestCommonAncestorConfigurations` — benchmark `LowestCommonAncestorBenchmarks`, second benchmark `LowestCommonAncestorUseBenchmarks`
+  - `TourOverSparseTable`: General, Closed, Measured; measured run 32 (Established; ExecutionTime, AllocatedBytes)
+  - `TourOverBottomUpSegmentTree`: General, Closed, Measured; measured run 32 (Established; ExecutionTime, AllocatedBytes)
+  - `TourOverRecursiveSegmentTree`: General, Closed, Measured; measured run 32 (Established; ExecutionTime, AllocatedBytes)
+  - `PreOrderSegmentTree`: Dedicated, FullySpecialized, Measured; measured run 32 (Established; ExecutionTime, AllocatedBytes); baseline
+  - `JumpPointers`: General, Closed, Measured; measured run 32 (Established; ExecutionTime, AllocatedBytes)
+  - `Climbing`: ProblemMinimal, ProblemMinimal, Measured; measured run 32 (Established; ExecutionTime, AllocatedBytes)
+
+Benchmark arms: `TourOverSparseTable`, `TourOverBottomUpSegmentTree`, `TourOverRecursiveSegmentTree`, `PreOrderSegmentTree` (baseline), `JumpPointers`, `Climbing`.
+Workload dimensions: `Shape` (RootedTreeShape): Random, Chain; `Nodes` (Int32): 1000, 10000.
+Measured rows: no rows in baseline.tsv.
+Architecture evidence: no section names this class.
+
+### LowestCommonAncestorUseBenchmarks
+
+Evidence class: `DSAExperimentation.Benchmarks.StrategySwaps.LowestCommonAncestorUseBenchmarks`
+
+Declared experiment families:
+- `DSAExperimentation.Experiments.Families.Ancestry.LowestCommonAncestorConfigurations` — benchmark `LowestCommonAncestorBenchmarks`, second benchmark `LowestCommonAncestorUseBenchmarks`
+  - `TourOverSparseTable`: General, Closed, Measured; measured run 32 (Established; ExecutionTime, AllocatedBytes)
+  - `TourOverBottomUpSegmentTree`: General, Closed, Measured; measured run 32 (Established; ExecutionTime, AllocatedBytes)
+  - `TourOverRecursiveSegmentTree`: General, Closed, Measured; measured run 32 (Established; ExecutionTime, AllocatedBytes)
+  - `PreOrderSegmentTree`: Dedicated, FullySpecialized, Measured; measured run 32 (Established; ExecutionTime, AllocatedBytes); baseline
+  - `JumpPointers`: General, Closed, Measured; measured run 32 (Established; ExecutionTime, AllocatedBytes)
+  - `Climbing`: ProblemMinimal, ProblemMinimal, Measured; measured run 32 (Established; ExecutionTime, AllocatedBytes)
+
+Benchmark arms: `TourOverSparseTable`, `TourOverBottomUpSegmentTree`, `TourOverRecursiveSegmentTree`, `PreOrderSegmentTree` (baseline), `JumpPointers`, `Climbing`.
+Workload dimensions: `Shape` (RootedTreeShape): Random, Chain; `Nodes` (Int32): 1000, 10000.
+Measured rows: no rows in baseline.tsv.
+Architecture evidence: no section names this class.
+
+### LruCacheImplementationBenchmarks
+
+Evidence class: `DSAExperimentation.Benchmarks.StrategySwaps.LruCacheImplementationBenchmarks`
+
+Declared experiment families:
+- `DSAExperimentation.Experiments.Families.Caches.LruCacheConfigurations` — benchmark `LruCacheImplementationBenchmarks`
+  - `Dedicated`: Dedicated, FullySpecialized, Measured; measured run 30 (Established; ExecutionTime, AllocatedBytes); baseline
+  - `LinkedPolicy`: General, Closed, Measured; measured run 30 (Established; ExecutionTime, AllocatedBytes)
+  - `StampsInAvlTree`: General, Closed, Measured; measured run 30 (Established; ExecutionTime, AllocatedBytes)
+  - `StampsInTreap`: General, Closed, Measured; measured run 30 (Established; ExecutionTime, AllocatedBytes)
+  - `StampsInSkipList`: General, Closed, Measured; measured run 30 (Established; ExecutionTime, AllocatedBytes)
+  - `ScannedArrays`: ProblemMinimal, ProblemMinimal, Measured; measured run 30 (Established; ExecutionTime, AllocatedBytes)
+
+Benchmark arms: `Dedicated` (baseline), `LinkedPolicy`, `StampsInAvlTree`, `StampsInTreap`, `StampsInSkipList`, `ScannedArrays`.
+Workload dimensions: `Capacity` (Int32): 16, 1024.
+Measured rows: no rows in baseline.tsv.
+Architecture evidence:
+- [21.24 Generated-code inspection of the right-to-left construction arms, the window storages and the composed caches (2026-12-19)](../../../ARCHITECTURE-EVIDENCE.md#2124-generated-code-inspection-of-the-right-to-left-construction-arms-the-window-storages-and-the-composed-caches-2026-12-19)
+
+### MaxXorSetInsertBenchmarks
+
+Evidence class: `DSAExperimentation.Benchmarks.StrategySwaps.MaxXorSetInsertBenchmarks`
+
+Declared experiment families:
+- `DSAExperimentation.Experiments.Families.Tries.MaxXorSetConfigurations` — benchmark `MaxXorSetInsertBenchmarks`, second benchmark `MaxXorSetQueryBenchmarks`
+  - `TwoFields`: Dedicated, FullySpecialized, Verified; baseline
+  - `IndexedSlots`: Dedicated, FullySpecialized, Verified
+  - `Scanned`: ProblemMinimal, ProblemMinimal, Verified
+  - `Sorted`: General, Closed, Verified
+
+Benchmark arms: `TwoFields` (baseline), `IndexedSlots`, `Scanned`, `Sorted`.
+Workload dimensions: `ValueCount` (Int32): 50, 50000.
+Measured rows: no rows in baseline.tsv.
+Architecture evidence: no section names this class.
+
+### MaxXorSetQueryBenchmarks
+
+Evidence class: `DSAExperimentation.Benchmarks.StrategySwaps.MaxXorSetQueryBenchmarks`
+
+Declared experiment families:
+- `DSAExperimentation.Experiments.Families.Tries.MaxXorSetConfigurations` — benchmark `MaxXorSetInsertBenchmarks`, second benchmark `MaxXorSetQueryBenchmarks`
+  - `TwoFields`: Dedicated, FullySpecialized, Verified; baseline
+  - `IndexedSlots`: Dedicated, FullySpecialized, Verified
+  - `Scanned`: ProblemMinimal, ProblemMinimal, Verified
+  - `Sorted`: General, Closed, Verified
+
+Benchmark arms: `TwoFields` (baseline), `IndexedSlots`, `Scanned`, `Sorted`.
+Workload dimensions: `ValueCount` (Int32): 50, 50000.
+Measured rows: no rows in baseline.tsv.
+Architecture evidence: no section names this class.
+
+### MeldImplementationBenchmarks
+
+Evidence class: `DSAExperimentation.Benchmarks.StrategySwaps.MeldImplementationBenchmarks`
+
+Declared experiment families:
+- `DSAExperimentation.Experiments.Families.PriorityQueues.MeldImplementationConfigurations` — benchmark `MeldImplementationBenchmarks`
+  - `Pairing`: Dedicated, FullySpecialized, Measured; measured run 31 (Established; ExecutionTime, AllocatedBytes); baseline
+  - `Leftist`: Dedicated, FullySpecialized, Measured; measured run 31 (Established; ExecutionTime, AllocatedBytes)
+  - `Skew`: Dedicated, FullySpecialized, Measured; measured run 31 (Established; ExecutionTime, AllocatedBytes)
+  - `Randomized`: Dedicated, FullySpecialized, Measured; measured run 31 (Established; ExecutionTime, AllocatedBytes)
+  - `Binomial`: Dedicated, FullySpecialized, Measured; measured run 31 (Established; ExecutionTime, AllocatedBytes)
+  - `ArrayHeapMovingElements`: General, Closed, Measured; measured run 31 (Established; ExecutionTime, AllocatedBytes)
+  - `PairingHeapMovingElements`: General, Closed, Measured; measured run 31 (Established; ExecutionTime, AllocatedBytes)
+  - `ScannedList`: ProblemMinimal, ProblemMinimal, Measured; measured run 31 (Established; ExecutionTime, AllocatedBytes)
+
+Benchmark arms: `Pairing` (baseline), `Leftist`, `Skew`, `Randomized`, `Binomial`, `ArrayHeapMovingElements`, `PairingHeapMovingElements`, `ScannedList`.
+Workload dimensions: `Runs` (Int32): 16, 512; `Work` (MeldWork): Melded, Merged.
+Measured rows: no rows in baseline.tsv.
+Architecture evidence: no section names this class.
+
+### MergeSortSequenceBenchmarks
+
+Evidence class: `DSAExperimentation.Benchmarks.StrategySwaps.MergeSortSequenceBenchmarks`
+
+Declared experiment families:
+- `DSAExperimentation.Experiments.Families.Sequences.MergeSortSequenceConfigurations` — benchmark `MergeSortSequenceBenchmarks`
+  - `ArrayDirect`: Dedicated, FullySpecialized, Admitted; baseline
+  - `ArraySequence`: Dedicated, FullySpecialized, Admitted
+  - `DynamicArraySequence`: Dedicated, FullySpecialized, Admitted
+  - `ListSequence`: General, Closed, Admitted
+  - `SegmentedSequence`: ProblemMinimal, ProblemMinimal, Admitted
+
+Benchmark arms: `ArrayDirect` (baseline), `ArraySequence`, `DynamicArraySequence`, `ListSequence`, `SegmentedSequence`.
+Workload dimensions: `Length` (Int32): 1000, 100000.
+Measured rows: no rows in baseline.tsv.
+Architecture evidence: no section names this class.
+
+### MultiPatternImplementationBenchmarks
+
+Evidence class: `DSAExperimentation.Benchmarks.StrategySwaps.MultiPatternImplementationBenchmarks`
+
+Declared experiment families:
+- `DSAExperimentation.Experiments.Families.PatternSets.MultiPatternMatcherConfigurations` — benchmark `MultiPatternImplementationBenchmarks`, second benchmark `MultiPatternUseBenchmarks`
+  - `Automaton`: General, Closed, Measured; measured run 31 (Established; ExecutionTime, AllocatedBytes); baseline
+  - `PerPatternPrefixFunction`: General, Closed, Measured; measured run 31 (Established; ExecutionTime, AllocatedBytes)
+  - `PerPatternZFunction`: General, Closed, Measured; measured run 31 (Established; ExecutionTime, AllocatedBytes)
+  - `PerPatternRollingHash`: General, Closed, Measured; measured run 31 (Established; ExecutionTime, AllocatedBytes)
+  - `LengthBuckets`: General, Closed, Measured; measured run 31 (Established; ExecutionTime, AllocatedBytes)
+  - `Naive`: ProblemMinimal, ProblemMinimal, Measured; measured run 31 (Established; ExecutionTime, AllocatedBytes)
+
+Benchmark arms: `Automaton` (baseline), `PerPatternPrefixFunction`, `PerPatternZFunction`, `PerPatternRollingHash`, `LengthBuckets`, `Naive`.
+Workload dimensions: `PatternCount` (Int32): 10, 1000.
+Measured rows: no rows in baseline.tsv.
+Architecture evidence: no section names this class.
+
+### MultiPatternUseBenchmarks
+
+Evidence class: `DSAExperimentation.Benchmarks.StrategySwaps.MultiPatternUseBenchmarks`
+
+Declared experiment families:
+- `DSAExperimentation.Experiments.Families.PatternSets.MultiPatternMatcherConfigurations` — benchmark `MultiPatternImplementationBenchmarks`, second benchmark `MultiPatternUseBenchmarks`
+  - `Automaton`: General, Closed, Measured; measured run 31 (Established; ExecutionTime, AllocatedBytes); baseline
+  - `PerPatternPrefixFunction`: General, Closed, Measured; measured run 31 (Established; ExecutionTime, AllocatedBytes)
+  - `PerPatternZFunction`: General, Closed, Measured; measured run 31 (Established; ExecutionTime, AllocatedBytes)
+  - `PerPatternRollingHash`: General, Closed, Measured; measured run 31 (Established; ExecutionTime, AllocatedBytes)
+  - `LengthBuckets`: General, Closed, Measured; measured run 31 (Established; ExecutionTime, AllocatedBytes)
+  - `Naive`: ProblemMinimal, ProblemMinimal, Measured; measured run 31 (Established; ExecutionTime, AllocatedBytes)
+
+Benchmark arms: `Automaton` (baseline), `PerPatternPrefixFunction`, `PerPatternZFunction`, `PerPatternRollingHash`, `LengthBuckets`, `Naive`.
+Workload dimensions: `PatternCount` (Int32): 10, 1000.
+Measured rows: no rows in baseline.tsv.
+Architecture evidence: no section names this class.
+
+### OrderStatisticImplementationBenchmarks
+
+Evidence class: `DSAExperimentation.Benchmarks.StrategySwaps.OrderStatisticImplementationBenchmarks`
+
+Declared experiment families:
+- `DSAExperimentation.Experiments.Families.OrderedSets.OrderStatisticSetConfigurations` — benchmark `OrderStatisticImplementationBenchmarks`
+  - `Treap`: Dedicated, FullySpecialized, Verified; baseline
+  - `SortedArray`: General, Closed, Verified
+  - `FenwickCounts`: General, Closed, Verified
+  - `ComposedTreap`: General, Closed, Verified
+  - `ComposedAvl`: General, Closed, Verified
+  - `ComposedUnbalanced`: General, Closed, Verified
+  - `LeftLeaningRedBlack`: Dedicated, FullySpecialized, Verified
+
+Benchmark arms: `Treap` (baseline), `SortedArray`, `FenwickCounts`, `ComposedTreap`, `ComposedAvl`, `ComposedUnbalanced`, `LeftLeaningRedBlack`.
+Workload dimensions: `Count` (Int32): 1000, 20000.
+Measured rows: no rows in baseline.tsv.
+Architecture evidence: no section names this class.
+
+### OrderedSetImplementationBenchmarks
+
+Evidence class: `DSAExperimentation.Benchmarks.StrategySwaps.OrderedSetImplementationBenchmarks`
+
+Declared experiment families:
+- `DSAExperimentation.Experiments.Families.OrderedSets.OrderedSetConfigurations` — benchmark `OrderedSetImplementationBenchmarks`
+  - `AvlTree`: Dedicated, FullySpecialized, Verified; baseline
+  - `AvlTreeStructComparer`: General, Closed, Verified
+  - `UnbalancedTree`: ProblemMinimal, ProblemMinimal, Verified
+  - `Treap`: Dedicated, FullySpecialized, Verified
+  - `SkipList`: Dedicated, FullySpecialized, Verified
+  - `SortedArray`: ProblemMinimal, ProblemMinimal, Verified
+  - `LeftLeaningRedBlackTree`: Dedicated, FullySpecialized, Verified; not benchmarked
+  - `OrderStatisticTreap`: Dedicated, FullySpecialized, Verified; not benchmarked
+  - `ComposedUnbalancedTree`: General, Closed, Verified
+  - `ComposedUnbalancedSized`: General, Closed, Verified; not benchmarked
+  - `ComposedAvlTree`: General, Closed, Verified
+  - `ComposedAvlSized`: General, Closed, Verified; not benchmarked
+  - `ComposedTreap`: General, Closed, Verified
+  - `ComposedTreapSized`: General, Closed, Verified; not benchmarked
+
+Benchmark arms: `AvlTree` (baseline), `AvlTreeStructComparer`, `UnbalancedTree`, `Treap`, `SkipList`, `SortedArray`, `ComposedUnbalancedTree`, `ComposedAvlTree`, `ComposedTreap`.
+Workload dimensions: `Order` (InsertionOrder): Random, Ascending; `Operations` (Int32): 1000, 10000.
+Measured rows: no rows in baseline.tsv.
+Architecture evidence:
+- [21.23 Generated-code inspection of the right-to-left readings and the representation matrix (2026-12-19)](../../../ARCHITECTURE-EVIDENCE.md#2123-generated-code-inspection-of-the-right-to-left-readings-and-the-representation-matrix-2026-12-19)
+
+### ParetoFrontierImplementationBenchmarks
+
+Evidence class: `DSAExperimentation.Benchmarks.StrategySwaps.ParetoFrontierImplementationBenchmarks`
+
+Declared experiment families:
+- `DSAExperimentation.Experiments.Families.Frontiers.ParetoFrontierConfigurations` — benchmark `ParetoFrontierImplementationBenchmarks`
+  - `ScannedList`: ProblemMinimal, ProblemMinimal, Verified; baseline
+  - `Staircase`: Dedicated, FullySpecialized, Verified
+
+Benchmark arms: `ScannedList` (baseline), `Staircase`.
+Workload dimensions: `Shape` (SkylineShape): Independent, AntiCorrelated; `Points` (Int32): 1000, 10000.
+Measured rows: no rows in baseline.tsv.
+Architecture evidence: no section names this class.
+
+### PointAddImplementationBenchmarks
+
+Evidence class: `DSAExperimentation.Benchmarks.StrategySwaps.PointAddImplementationBenchmarks`
+
+Declared experiment families:
+- `DSAExperimentation.Experiments.Families.RangeQueries.PointAddRangeQueryConfigurations` — benchmark `PointAddImplementationBenchmarks`
+  - `Fenwick`: Dedicated, FullySpecialized, Admitted; baseline
+  - `SumFenwick`: Dedicated, FullySpecialized, Admitted
+  - `AccumulatingSegmentTree`: General, Closed, Admitted
+  - `AccumulatingSumSegmentTree`: General, Closed, Admitted
+  - `AccumulatingBottomUp`: General, Closed, Admitted
+  - `SqrtBlocks`: ProblemMinimal, ProblemMinimal, Admitted
+  - `PlainArray`: ProblemMinimal, ProblemMinimal, Admitted
+
+Benchmark arms: `Fenwick` (baseline), `SumFenwick`, `AccumulatingSegmentTree`, `AccumulatingSumSegmentTree`, `AccumulatingBottomUp`, `SqrtBlocks`, `PlainArray`.
+Workload dimensions: `Length` (Int32): 1000, 16000.
+Measured rows: no rows in baseline.tsv.
+Architecture evidence: no section names this class.
+
+### PointAddRectangleQueryBenchmarks
+
+Evidence class: `DSAExperimentation.Benchmarks.StrategySwaps.PointAddRectangleQueryBenchmarks`
+
+Declared experiment families:
+- `DSAExperimentation.Experiments.Families.RangeQueries.PointAddRectangleQueryConfigurations` — benchmark `PointAddRectangleQueryBenchmarks`
+  - `MatrixFenwick`: General, Closed, Admitted; baseline
+  - `RowFenwick`: General, Closed, Admitted
+  - `RowsOfFenwickTrees`: General, Closed, Admitted
+  - `RowsOfSumFenwickTrees`: General, Closed, Admitted
+  - `RowsOfSqrtBlocks`: General, Closed, Admitted
+  - `RowsOfAccumulatingSumSegmentTrees`: General, Closed, Admitted
+  - `Scan`: ProblemMinimal, ProblemMinimal, Admitted
+
+Benchmark arms: `MatrixFenwick` (baseline), `RowFenwick`, `RowsOfFenwickTrees`, `RowsOfSumFenwickTrees`, `RowsOfSqrtBlocks`, `RowsOfAccumulatingSumSegmentTrees`, `Scan`.
+Workload dimensions: `Side` (Int32): 64, 256.
+Measured rows: no rows in baseline.tsv.
+Architecture evidence: no section names this class.
+
+### PredecessorImplementationBenchmarks
+
+Evidence class: `DSAExperimentation.Benchmarks.StrategySwaps.PredecessorImplementationBenchmarks`
+
+Declared experiment families:
+- `DSAExperimentation.Experiments.Families.Graphs.PredecessorsConfigurations` — benchmark `PredecessorImplementationBenchmarks`, second benchmark `PredecessorUseBenchmarks`
+  - `Reversed`: Dedicated, FullySpecialized, Measured; measured run 31 (Established; ExecutionTime, AllocatedBytes); baseline
+  - `Compressed`: General, Closed, Measured; measured run 31 (Established; ExecutionTime, AllocatedBytes)
+  - `Symmetric`: General, Closed, Measured; measured run 31 (Established; ExecutionTime, AllocatedBytes)
+  - `Scanned`: ProblemMinimal, ProblemMinimal, Measured; measured run 31 (Established; ExecutionTime, AllocatedBytes)
+
+Benchmark arms: `Reversed` (baseline), `Compressed`, `Symmetric`, `Scanned`.
+Workload dimensions: `VertexCount` (Int32): 1000, 4000.
+Measured rows: no rows in baseline.tsv.
+Architecture evidence: no section names this class.
+
+### PredecessorUseBenchmarks
+
+Evidence class: `DSAExperimentation.Benchmarks.StrategySwaps.PredecessorUseBenchmarks`
+
+Declared experiment families:
+- `DSAExperimentation.Experiments.Families.Graphs.PredecessorsConfigurations` — benchmark `PredecessorImplementationBenchmarks`, second benchmark `PredecessorUseBenchmarks`
+  - `Reversed`: Dedicated, FullySpecialized, Measured; measured run 31 (Established; ExecutionTime, AllocatedBytes); baseline
+  - `Compressed`: General, Closed, Measured; measured run 31 (Established; ExecutionTime, AllocatedBytes)
+  - `Symmetric`: General, Closed, Measured; measured run 31 (Established; ExecutionTime, AllocatedBytes)
+  - `Scanned`: ProblemMinimal, ProblemMinimal, Measured; measured run 31 (Established; ExecutionTime, AllocatedBytes)
+
+Benchmark arms: `Reversed` (baseline), `Compressed`, `Symmetric`, `Scanned`.
+Workload dimensions: `VertexCount` (Int32): 1000, 4000.
+Measured rows: no rows in baseline.tsv.
+Architecture evidence: no section names this class.
+
+### PrefixAccumulationBenchmarks
+
+Evidence class: `DSAExperimentation.Benchmarks.StrategySwaps.PrefixAccumulationBenchmarks`
+
+Declared experiment families:
+- `DSAExperimentation.Experiments.Families.RangeQueries.PrefixAccumulationConfigurations` — benchmark `PrefixAccumulationBenchmarks`
+  - `Scan`: ProblemMinimal, ProblemMinimal, Verified; baseline
+  - `PrefixSums`: Dedicated, FullySpecialized, Verified
+  - `Fenwick`: General, Closed, Verified
+  - `SumFenwick`: Dedicated, FullySpecialized, Verified
+
+Benchmark arms: `Scan` (baseline), `PrefixSums`, `Fenwick`, `SumFenwick`.
+Workload dimensions: `Length` (Int32): 1000, 16000.
+Measured rows: no rows in baseline.tsv.
+Architecture evidence: no section names this class.
+
+### PrefixMapImplementationBenchmarks
+
+Evidence class: `DSAExperimentation.Benchmarks.StrategySwaps.PrefixMapImplementationBenchmarks`
+
+Declared experiment families:
+- `DSAExperimentation.Experiments.Families.Tries.PrefixMapConfigurations` — benchmark `PrefixMapImplementationBenchmarks`
+  - `TrieOverDenseSlots`: General, Closed, Verified; baseline
+  - `TrieOverPackedSlots`: General, Closed, Verified
+  - `TrieOverHashedChildren`: General, Closed, Verified
+  - `EdgeMap`: General, Closed, Verified
+  - `RadixTrie`: General, Closed, Verified
+  - `SortedArray`: ProblemMinimal, ProblemMinimal, Verified
+  - `PrefixClosure`: General, Closed, Verified
+
+Benchmark arms: `TrieOverDenseSlots` (baseline), `TrieOverPackedSlots`, `TrieOverHashedChildren`, `EdgeMap`, `RadixTrie`, `SortedArray`, `PrefixClosure`.
+Workload dimensions: `Words` (Int32): 1000, 10000.
+Measured rows: no rows in baseline.tsv.
+Architecture evidence: no section names this class.
+
+### PropertyMapImplementationBenchmarks
+
+Evidence class: `DSAExperimentation.Benchmarks.StrategySwaps.PropertyMapImplementationBenchmarks`
+
+Declared experiment families:
+- `DSAExperimentation.Experiments.Families.Properties.PropertyMapConfigurations` — benchmark `PropertyMapImplementationBenchmarks`
+  - `ChainedHashMap`: General, Closed, Verified; baseline
+  - `Dictionary`: General, Closed, Verified
+  - `OpenAddressing`: General, Closed, Verified
+  - `DirectAddressing`: General, Closed, Verified
+  - `SortedArray`: General, Closed, Verified
+  - `Association`: ProblemMinimal, ProblemMinimal, Verified
+
+Benchmark arms: `ChainedHashMap` (baseline), `Dictionary`, `OpenAddressing`, `DirectAddressing`, `SortedArray`, `Association`.
+Workload dimensions: `Steps` (Int32): 16, 256, 4096.
+Measured rows: no rows in baseline.tsv.
+Architecture evidence: no section names this class.
+
+### QueueImplementationBenchmarks
+
+Evidence class: `DSAExperimentation.Benchmarks.StrategySwaps.QueueImplementationBenchmarks`
+
+Declared experiment families:
+- `DSAExperimentation.Experiments.Families.Sequences.QueueConfigurations` — benchmark `QueueImplementationBenchmarks`
+  - `DirectOverQueue`: Dedicated, FullySpecialized, Verified; baseline
+  - `DequeAsQueueOverCircular`: General, Closed, Verified
+  - `DequeAsQueueOverLinked`: General, Closed, Verified
+  - `DequeAsQueueOverTwoStacks`: General, Closed, Verified
+  - `DequeAsQueueOverBlocks`: General, Closed, Verified
+  - `DequeAsQueueOverShifting`: ProblemMinimal, ProblemMinimal, Verified
+  - `StackPairOverArrayStacks`: General, Closed, Verified
+  - `StackPairOverLinkedStacks`: General, Closed, Verified
+  - `Circular`: Dedicated, FullySpecialized, Verified
+  - `Linked`: Dedicated, FullySpecialized, Verified
+  - `DequeAsQueueOverStackTriple`: General, Closed, Verified; not benchmarked
+
+Benchmark arms: `DirectOverQueue` (baseline), `DequeAsQueueOverCircular`, `DequeAsQueueOverLinked`, `DequeAsQueueOverTwoStacks`, `DequeAsQueueOverBlocks`, `DequeAsQueueOverShifting`, `StackPairOverArrayStacks`, `StackPairOverLinkedStacks`, `Circular`, `Linked`.
+Workload dimensions: `Steps` (Int32): 1000, 100000.
+Measured rows: no rows in baseline.tsv.
+Architecture evidence: no section names this class.
+
+### RangeAddImplementationBenchmarks
+
+Evidence class: `DSAExperimentation.Benchmarks.StrategySwaps.RangeAddImplementationBenchmarks`
+
+Declared experiment families:
+- `DSAExperimentation.Experiments.Families.RangeQueries.RangeAddRangeQueryConfigurations` — benchmark `RangeAddImplementationBenchmarks`
+  - `RangeFenwick`: Dedicated, FullySpecialized, Verified; baseline
+  - `LazySegment`: Dedicated, FullySpecialized, Verified
+  - `DifferencesInFenwickTrees`: General, Closed, Verified
+  - `DifferencesInSumFenwickTrees`: General, Closed, Verified
+  - `DifferencesInSqrtBlocks`: General, Closed, Verified
+  - `SumRangeFenwick`: Dedicated, FullySpecialized, Verified
+  - `PlainArray`: ProblemMinimal, ProblemMinimal, Verified
+
+Benchmark arms: `RangeFenwick` (baseline), `LazySegment`, `DifferencesInFenwickTrees`, `DifferencesInSumFenwickTrees`, `DifferencesInSqrtBlocks`, `SumRangeFenwick`, `PlainArray`.
+Workload dimensions: `Length` (Int32): 1000, 16000.
+Measured rows: no rows in baseline.tsv.
+Architecture evidence: no section names this class.
+
+### RateLimitPolicyBenchmarks
+
+Evidence class: `DSAExperimentation.Benchmarks.StrategySwaps.RateLimitPolicyBenchmarks`
+
+Declared experiment families:
+- `DSAExperimentation.Experiments.Families.Timed.RateLimitPolicyConfigurations` — benchmark `RateLimitPolicyBenchmarks`
+  - `Bucket`: Dedicated, FullySpecialized, Measured; measured run 30 (Established; ExecutionTime, AllocatedBytes); baseline
+  - `Gcra`: Dedicated, FullySpecialized, Measured; measured run 30 (Established; ExecutionTime, AllocatedBytes)
+  - `SlidingWindow`: General, Closed, Measured; measured run 30 (Established; ExecutionTime, AllocatedBytes)
+
+Benchmark arms: `TokenBucket` (baseline), `Gcra`, `SlidingWindow`.
+Workload dimensions: `Limit` (Int32): 16, 64; `Window` (Int32): 256, 4096.
+Measured rows: no rows in baseline.tsv.
+Architecture evidence: no section names this class.
+
+### RectangleQueryImplementationBenchmarks
+
+Evidence class: `DSAExperimentation.Benchmarks.StrategySwaps.RectangleQueryImplementationBenchmarks`
+
+Declared experiment families:
+- `DSAExperimentation.Experiments.Families.RangeQueries.RectangleQueryConfigurations` — benchmark `RectangleQueryImplementationBenchmarks`, second benchmark `RectangleQueryUseBenchmarks`
+  - `MatrixPrefix`: Dedicated, FullySpecialized, Measured; measured run 31 (Established; ExecutionTime, AllocatedBytes); baseline
+  - `RowPrefix`: General, Closed, Measured; measured run 31 (Established; ExecutionTime, AllocatedBytes)
+  - `RowsOfPrefixSums`: General, Closed, Measured; measured run 31 (Established; ExecutionTime, AllocatedBytes)
+  - `RowFenwick`: General, Closed, Measured; measured run 31 (Established; ExecutionTime, AllocatedBytes)
+  - `RowsOfFenwickTrees`: General, Closed, Measured; measured run 31 (Established; ExecutionTime, AllocatedBytes)
+  - `RowsOfSumFenwickTrees`: General, Closed, Measured; measured run 31 (Established; ExecutionTime, AllocatedBytes)
+  - `RowsOfSqrtBlocks`: General, Closed, Measured; measured run 31 (Established; ExecutionTime, AllocatedBytes)
+  - `RowsOfAccumulatingSumSegmentTrees`: General, Closed, Verified; not benchmarked
+  - `MatrixFenwick`: General, Closed, Measured; measured run 31 (Established; ExecutionTime, AllocatedBytes)
+  - `Scan`: ProblemMinimal, ProblemMinimal, Measured; measured run 31 (Established; ExecutionTime, AllocatedBytes)
+
+Benchmark arms: `MatrixPrefix` (baseline), `RowPrefix`, `RowsOfPrefixSums`, `RowFenwick`, `RowsOfFenwickTrees`, `RowsOfSumFenwickTrees`, `RowsOfSqrtBlocks`, `MatrixFenwick`, `Scan`.
+Workload dimensions: `Side` (Int32): 64, 256; `Radius` (Int32): 1, 16.
+Measured rows: no rows in baseline.tsv.
+Architecture evidence: no section names this class.
+
+### RectangleQueryUseBenchmarks
+
+Evidence class: `DSAExperimentation.Benchmarks.StrategySwaps.RectangleQueryUseBenchmarks`
+
+Declared experiment families:
+- `DSAExperimentation.Experiments.Families.RangeQueries.RectangleQueryConfigurations` — benchmark `RectangleQueryImplementationBenchmarks`, second benchmark `RectangleQueryUseBenchmarks`
+  - `MatrixPrefix`: Dedicated, FullySpecialized, Measured; measured run 31 (Established; ExecutionTime, AllocatedBytes); baseline
+  - `RowPrefix`: General, Closed, Measured; measured run 31 (Established; ExecutionTime, AllocatedBytes)
+  - `RowsOfPrefixSums`: General, Closed, Measured; measured run 31 (Established; ExecutionTime, AllocatedBytes)
+  - `RowFenwick`: General, Closed, Measured; measured run 31 (Established; ExecutionTime, AllocatedBytes)
+  - `RowsOfFenwickTrees`: General, Closed, Measured; measured run 31 (Established; ExecutionTime, AllocatedBytes)
+  - `RowsOfSumFenwickTrees`: General, Closed, Measured; measured run 31 (Established; ExecutionTime, AllocatedBytes)
+  - `RowsOfSqrtBlocks`: General, Closed, Measured; measured run 31 (Established; ExecutionTime, AllocatedBytes)
+  - `RowsOfAccumulatingSumSegmentTrees`: General, Closed, Verified; not benchmarked
+  - `MatrixFenwick`: General, Closed, Measured; measured run 31 (Established; ExecutionTime, AllocatedBytes)
+  - `Scan`: ProblemMinimal, ProblemMinimal, Measured; measured run 31 (Established; ExecutionTime, AllocatedBytes)
+
+Benchmark arms: `MatrixPrefix` (baseline), `RowPrefix`, `RowsOfPrefixSums`, `RowFenwick`, `RowsOfFenwickTrees`, `RowsOfSumFenwickTrees`, `RowsOfSqrtBlocks`, `MatrixFenwick`, `Scan`.
+Workload dimensions: `Side` (Int32): 64, 256; `Radius` (Int32): 1, 16.
+Measured rows: no rows in baseline.tsv.
+Architecture evidence: no section names this class.
+
 ### ReduceOrderBenchmarks
 
 Evidence class: `DSAExperimentation.Benchmarks.StrategySwaps.ReduceOrderBenchmarks`
@@ -381,6 +1340,64 @@ Measured rows:
 - `DSAExperimentation.Benchmarks.StrategySwaps.ReduceOrderBenchmarks.DepthFirst` (NodeCount: 10000) — mean 605338.151 ns, allocated 942083 bytes
 - `DSAExperimentation.Benchmarks.StrategySwaps.ReduceOrderBenchmarks.DepthFirst` (NodeCount: 200000) — mean 12158743.304 ns, allocated 17537620 bytes
 Architecture evidence: no section names this class.
+
+### RightToLeftBinaryTreeConstructionBenchmarks
+
+Evidence class: `DSAExperimentation.Benchmarks.StrategySwaps.RightToLeftBinaryTreeConstructionBenchmarks`
+
+Declared experiment families:
+- `DSAExperimentation.Experiments.Families.Trees.RightToLeftBinaryTreeConstructionConfigurations` — benchmark `RightToLeftBinaryTreeConstructionBenchmarks`
+  - `Dedicated`: Dedicated, FullySpecialized, Admitted; baseline
+  - `BoundedTree`: General, Closed, Admitted
+  - `PositionalDagConfigured`: General, Closed, Admitted
+  - `PositionalGraphConfigured`: General, Closed, Admitted
+  - `SlotTreeOverForm`: General, Closed, Admitted
+  - `SlotTreeOverLinkedNodes`: General, Closed, Admitted
+
+Benchmark arms: `Dedicated` (baseline), `BoundedTree`, `PositionalDagConfigured`, `PositionalGraphConfigured`, `SlotTreeOverForm`, `SlotTreeOverLinkedNodes`.
+Workload dimensions: `Shape` (BinaryTreeShape): Balanced, Skewed; `NodeCount` (Int32): 1000, 100000.
+Measured rows: no rows in baseline.tsv.
+Architecture evidence:
+- [21.24 Generated-code inspection of the right-to-left construction arms, the window storages and the composed caches (2026-12-19)](../../../ARCHITECTURE-EVIDENCE.md#2124-generated-code-inspection-of-the-right-to-left-construction-arms-the-window-storages-and-the-composed-caches-2026-12-19)
+
+### RightToLeftBinaryTreeReverseInOrderBenchmarks
+
+Evidence class: `DSAExperimentation.Benchmarks.StrategySwaps.RightToLeftBinaryTreeReverseInOrderBenchmarks`
+
+Declared experiment families:
+- `DSAExperimentation.Experiments.Families.Trees.RightToLeftBinaryTreeReadingsConfigurations` — benchmark `RightToLeftBinaryTreeRightSideBenchmarks`, second benchmark `RightToLeftBinaryTreeReverseInOrderBenchmarks`
+  - `HandWrittenOverArrays`: ProblemMinimal, ProblemMinimal, Admitted; baseline
+  - `Dedicated`: Dedicated, FullySpecialized, Admitted
+  - `BoundedTreeConfigured`: General, Closed, Admitted
+  - `PositionalDagConfigured`: General, Closed, Admitted
+  - `PositionalGraphConfigured`: General, Closed, Admitted
+  - `SlotTreeOverForm`: General, Closed, Admitted
+  - `SlotTreeOverLinkedNodes`: General, Closed, Admitted
+
+Benchmark arms: `HandWrittenOverArrays` (baseline), `Dedicated`, `BoundedTreeConfigured`, `PositionalDagConfigured`, `PositionalGraphConfigured`, `SlotTreeOverForm`, `SlotTreeOverLinkedNodes`.
+Workload dimensions: `Shape` (BinaryTreeShape): Balanced, Skewed; `NodeCount` (Int32): 1000, 100000.
+Measured rows: no rows in baseline.tsv.
+Architecture evidence: no section names this class.
+
+### RightToLeftBinaryTreeRightSideBenchmarks
+
+Evidence class: `DSAExperimentation.Benchmarks.StrategySwaps.RightToLeftBinaryTreeRightSideBenchmarks`
+
+Declared experiment families:
+- `DSAExperimentation.Experiments.Families.Trees.RightToLeftBinaryTreeReadingsConfigurations` — benchmark `RightToLeftBinaryTreeRightSideBenchmarks`, second benchmark `RightToLeftBinaryTreeReverseInOrderBenchmarks`
+  - `HandWrittenOverArrays`: ProblemMinimal, ProblemMinimal, Admitted; baseline
+  - `Dedicated`: Dedicated, FullySpecialized, Admitted
+  - `BoundedTreeConfigured`: General, Closed, Admitted
+  - `PositionalDagConfigured`: General, Closed, Admitted
+  - `PositionalGraphConfigured`: General, Closed, Admitted
+  - `SlotTreeOverForm`: General, Closed, Admitted
+  - `SlotTreeOverLinkedNodes`: General, Closed, Admitted
+
+Benchmark arms: `HandWrittenOverArrays` (baseline), `Dedicated`, `BoundedTreeConfigured`, `PositionalDagConfigured`, `PositionalGraphConfigured`, `SlotTreeOverForm`, `SlotTreeOverLinkedNodes`.
+Workload dimensions: `Shape` (BinaryTreeShape): Balanced, Skewed; `NodeCount` (Int32): 1000, 100000.
+Measured rows: no rows in baseline.tsv.
+Architecture evidence:
+- [21.23 Generated-code inspection of the right-to-left readings and the representation matrix (2026-12-19)](../../../ARCHITECTURE-EVIDENCE.md#2123-generated-code-inspection-of-the-right-to-left-readings-and-the-representation-matrix-2026-12-19)
 
 ### SkewedTreeFoldBenchmarks
 
@@ -400,6 +1417,127 @@ Measured rows:
 - `DSAExperimentation.Benchmarks.StrategySwaps.SkewedTreeFoldBenchmarks.Recursive` (NodeCount: 3000) — mean 40022.861 ns, allocated 95992 bytes
 Architecture evidence: no section names this class.
 
+### SlidingWindowLimiterBenchmarks
+
+Evidence class: `DSAExperimentation.Benchmarks.StrategySwaps.SlidingWindowLimiterBenchmarks`
+
+Declared experiment families:
+- `DSAExperimentation.Experiments.Families.Timed.SlidingWindowLimiterConfigurations` — benchmark `SlidingWindowLimiterBenchmarks`
+  - `Ring`: Dedicated, FullySpecialized, Measured; measured run 30 (Established; ExecutionTime, AllocatedBytes); baseline
+  - `RunningTotalRing`: General, Closed, Measured; measured run 30 (Established; ExecutionTime, AllocatedBytes)
+  - `LogInFixedArray`: General, Closed, Measured; measured run 30 (Established; ExecutionTime, AllocatedBytes)
+  - `LogInBoundedDeque`: General, Closed, Measured; measured run 30 (Established; ExecutionTime, AllocatedBytes)
+  - `LogInCappedLinkedQueue`: General, Closed, Measured; measured run 30 (Established; ExecutionTime, AllocatedBytes)
+
+Benchmark arms: `Ring` (baseline), `RunningTotalRing`, `LogInFixedArray`, `LogInBoundedDeque`, `LogInCappedLinkedQueue`.
+Workload dimensions: `Shape` (LimiterShape): ShortWindowLargeLimit, LongWindowSmallLimit.
+Measured rows: no rows in baseline.tsv.
+Architecture evidence: no section names this class.
+
+### SmallestFreeAllocatorBenchmarks
+
+Evidence class: `DSAExperimentation.Benchmarks.StrategySwaps.SmallestFreeAllocatorBenchmarks`
+
+Declared experiment families:
+- `DSAExperimentation.Experiments.Families.Allocation.SmallestFreeAllocatorConfigurations` — benchmark `SmallestFreeAllocatorBenchmarks`
+  - `Dedicated`: Dedicated, FullySpecialized, Measured; measured run 36 (Established; ExecutionTime, AllocatedBytes); baseline
+  - `Bounded`: Dedicated, FullySpecialized, Measured; measured run 36 (Established; ExecutionTime, AllocatedBytes)
+  - `QueueInHeap`: General, Closed, Measured; measured run 36 (Established; ExecutionTime, AllocatedBytes)
+  - `QueueInIntHeap`: General, Closed, Measured; measured run 36 (Established; ExecutionTime, AllocatedBytes)
+  - `QueueInPairingHeap`: General, Closed, Measured; measured run 36 (Established; ExecutionTime, AllocatedBytes)
+  - `QueueInSkewHeap`: General, Closed, Verified; not benchmarked
+  - `QueueInBinomialHeap`: General, Closed, Verified; not benchmarked
+  - `QueueInLeftistHeap`: General, Closed, Verified; not benchmarked
+  - `OrderedInAvlTree`: General, Closed, Measured; measured run 36 (Established; ExecutionTime, AllocatedBytes)
+  - `OrderedInTreap`: General, Closed, Verified; not benchmarked
+  - `OrderedInSkipList`: General, Closed, Verified; not benchmarked
+  - `OrderedInSortedArray`: General, Closed, Measured; measured run 36 (Established; ExecutionTime, AllocatedBytes)
+  - `OrderedInSearchTree`: General, Closed, Verified; not benchmarked
+  - `Scan`: ProblemMinimal, ProblemMinimal, Measured; measured run 36 (Established; ExecutionTime, AllocatedBytes)
+
+Benchmark arms: `Dedicated` (baseline), `Bounded`, `QueueInHeap`, `QueueInIntHeap`, `QueueInPairingHeap`, `OrderedInAvlTree`, `OrderedInSortedArray`, `Scan`.
+Workload dimensions: `Held` (Int32): 32, 2048; `Shape` (AllocationShape): SingleHole, HalfReleased.
+Measured rows: no rows in baseline.tsv.
+Architecture evidence:
+- [21.22 The open rows in a third session (run 36, 2026-12-15)](../../../ARCHITECTURE-EVIDENCE.md#2122-the-open-rows-in-a-third-session-run-36-2026-12-15)
+
+### SpatialCountImplementationBenchmarks
+
+Evidence class: `DSAExperimentation.Benchmarks.StrategySwaps.SpatialCountImplementationBenchmarks`
+
+Declared experiment families:
+- `DSAExperimentation.Experiments.Families.Spatial.PointRectangleCountsConfigurations` — benchmark `SpatialCountImplementationBenchmarks`, second benchmark `SpatialCountUseBenchmarks`
+  - `KdTree`: Dedicated, FullySpecialized, Measured; measured run 31 (Established; ExecutionTime, AllocatedBytes); baseline
+  - `Buckets`: General, Closed, Measured; measured run 31 (Established; ExecutionTime, AllocatedBytes)
+  - `CountsInMatrixFenwick`: General, Closed, Measured; measured run 31 (Established; ExecutionTime, AllocatedBytes)
+  - `CountsInRowFenwick`: General, Closed, Measured; measured run 31 (Established; ExecutionTime, AllocatedBytes)
+  - `CountsInSumFenwickRows`: General, Closed, Measured; measured run 31 (Established; ExecutionTime, AllocatedBytes)
+  - `CountsInSqrtBlockRows`: General, Closed, Measured; measured run 31 (Established; ExecutionTime, AllocatedBytes)
+  - `CountsInScan`: ProblemMinimal, ProblemMinimal, Verified; not benchmarked
+  - `Listed`: ProblemMinimal, ProblemMinimal, Measured; measured run 31 (Established; ExecutionTime, AllocatedBytes)
+
+Benchmark arms: `KdTree` (baseline), `Buckets`, `CountsInMatrixFenwick`, `CountsInRowFenwick`, `CountsInSumFenwickRows`, `CountsInSqrtBlockRows`, `Listed`.
+Workload dimensions: `Points` (Int32): 1000, 16000.
+Measured rows: no rows in baseline.tsv.
+Architecture evidence: no section names this class.
+
+### SpatialCountUseBenchmarks
+
+Evidence class: `DSAExperimentation.Benchmarks.StrategySwaps.SpatialCountUseBenchmarks`
+
+Declared experiment families:
+- `DSAExperimentation.Experiments.Families.Spatial.PointRectangleCountsConfigurations` — benchmark `SpatialCountImplementationBenchmarks`, second benchmark `SpatialCountUseBenchmarks`
+  - `KdTree`: Dedicated, FullySpecialized, Measured; measured run 31 (Established; ExecutionTime, AllocatedBytes); baseline
+  - `Buckets`: General, Closed, Measured; measured run 31 (Established; ExecutionTime, AllocatedBytes)
+  - `CountsInMatrixFenwick`: General, Closed, Measured; measured run 31 (Established; ExecutionTime, AllocatedBytes)
+  - `CountsInRowFenwick`: General, Closed, Measured; measured run 31 (Established; ExecutionTime, AllocatedBytes)
+  - `CountsInSumFenwickRows`: General, Closed, Measured; measured run 31 (Established; ExecutionTime, AllocatedBytes)
+  - `CountsInSqrtBlockRows`: General, Closed, Measured; measured run 31 (Established; ExecutionTime, AllocatedBytes)
+  - `CountsInScan`: ProblemMinimal, ProblemMinimal, Verified; not benchmarked
+  - `Listed`: ProblemMinimal, ProblemMinimal, Measured; measured run 31 (Established; ExecutionTime, AllocatedBytes)
+
+Benchmark arms: `KdTree` (baseline), `Buckets`, `CountsInMatrixFenwick`, `CountsInRowFenwick`, `CountsInSumFenwickRows`, `CountsInSqrtBlockRows`, `Listed`.
+Workload dimensions: `Points` (Int32): 1000, 16000.
+Measured rows: no rows in baseline.tsv.
+Architecture evidence: no section names this class.
+
+### StackImplementationBenchmarks
+
+Evidence class: `DSAExperimentation.Benchmarks.StrategySwaps.StackImplementationBenchmarks`
+
+Declared experiment families:
+- `DSAExperimentation.Experiments.Families.Sequences.StackConfigurations` — benchmark `StackImplementationBenchmarks`
+  - `DirectOverStack`: Dedicated, FullySpecialized, Verified; baseline
+  - `DequeAsStackOverCircular`: General, Closed, Verified
+  - `DequeAsStackOverLinked`: General, Closed, Verified
+  - `DequeAsStackOverTwoStacks`: General, Closed, Verified
+  - `DequeAsStackOverBlocks`: General, Closed, Verified
+  - `DequeAsStackOverShifting`: ProblemMinimal, ProblemMinimal, Verified
+  - `Array`: Dedicated, FullySpecialized, Verified
+  - `Linked`: Dedicated, FullySpecialized, Verified
+  - `Bounded`: General, Closed, Verified
+  - `DequeAsStackOverStackTriple`: General, Closed, Verified; not benchmarked
+
+Benchmark arms: `DirectOverStack` (baseline), `DequeAsStackOverCircular`, `DequeAsStackOverLinked`, `DequeAsStackOverTwoStacks`, `DequeAsStackOverBlocks`, `DequeAsStackOverShifting`, `Array`, `Linked`, `Bounded`.
+Workload dimensions: `Steps` (Int32): 1000, 100000.
+Measured rows: no rows in baseline.tsv.
+Architecture evidence: no section names this class.
+
+### StateSpaceWalkBenchmarks
+
+Evidence class: `DSAExperimentation.Benchmarks.StrategySwaps.StateSpaceWalkBenchmarks`
+
+Declared experiment families:
+- `DSAExperimentation.Experiments.Families.Graphs.StateSpaceWalkConfigurations` — benchmark `StateSpaceWalkBenchmarks`
+  - `ReferenceMap`: General, Closed, Admitted; baseline
+  - `ValueMap`: General, Closed, Admitted
+  - `ReferenceSearch`: General, Closed, Admitted
+  - `ValueSearch`: General, Closed, Admitted
+
+Benchmark arms: `ReferenceMap` (baseline), `ValueMap`, `ReferenceSearch`, `ValueSearch`.
+Measured rows: no rows in baseline.tsv.
+Architecture evidence: no section names this class.
+
 ### VisitGuardBenchmarks
 
 Evidence class: `DSAExperimentation.Benchmarks.StrategySwaps.VisitGuardBenchmarks`
@@ -416,6 +1554,61 @@ Measured rows:
 - `DSAExperimentation.Benchmarks.StrategySwaps.VisitGuardBenchmarks.Tracked` (NodeCount: 200000) — mean 19567237.292 ns, allocated 30064110 bytes
 - `DSAExperimentation.Benchmarks.StrategySwaps.VisitGuardBenchmarks.Unguarded` (NodeCount: 10000) — mean 441346.732 ns, allocated 942134 bytes
 - `DSAExperimentation.Benchmarks.StrategySwaps.VisitGuardBenchmarks.Unguarded` (NodeCount: 200000) — mean 14240825.521 ns, allocated 17537412 bytes
+Architecture evidence: no section names this class.
+
+### WeightedRepresentationBenchmarks
+
+Evidence class: `DSAExperimentation.Benchmarks.StrategySwaps.WeightedRepresentationBenchmarks`
+
+Declared experiment families:
+- `DSAExperimentation.Experiments.Families.Graphs.WeightedRepresentationConfigurations` — benchmark `WeightedRepresentationBenchmarks`
+  - `KruskalOverAdjacencyArray`: General, Closed, Admitted; baseline
+  - `KruskalOverCompressed`: General, Closed, Admitted
+  - `PrimOverAdjacencyArray`: General, Closed, Admitted
+  - `PrimOverCompressed`: General, Closed, Admitted
+
+Benchmark arms: `KruskalOverAdjacencyArray` (baseline), `KruskalOverCompressed`, `PrimOverAdjacencyArray`, `PrimOverCompressed`.
+Workload dimensions: `VertexCount` (Int32): 1000, 50000.
+Measured rows: no rows in baseline.tsv.
+Architecture evidence: no section names this class.
+
+### WindowAggregateImplementationBenchmarks
+
+Evidence class: `DSAExperimentation.Benchmarks.StrategySwaps.WindowAggregateImplementationBenchmarks`
+
+Declared experiment families:
+- `DSAExperimentation.Experiments.Families.Windows.WindowAggregateConfigurations` — benchmark `WindowAggregateImplementationBenchmarks`
+  - `Monotonic`: Dedicated, FullySpecialized, Measured; measured run 35 (Established; ExecutionTime, AllocatedBytes); baseline
+  - `TwoStacks`: General, Closed, Measured; measured run 35 (Established; ExecutionTime, AllocatedBytes)
+  - `HeapLazy`: General, Closed, Measured; measured run 35 (Established; ExecutionTime, AllocatedBytes)
+  - `Scanned`: ProblemMinimal, ProblemMinimal, Measured; measured run 35 (Established; ExecutionTime, AllocatedBytes)
+  - `MonotonicOverBoundedDeque`: General, Closed, Measured; measured run 35 (Established; ExecutionTime, AllocatedBytes)
+  - `MonotonicOverCappedCircular`: General, Closed, Measured; measured run 35 (Established; ExecutionTime, AllocatedBytes)
+  - `MonotonicOverCappedLinked`: General, Closed, Measured; measured run 35 (Established; ExecutionTime, AllocatedBytes)
+  - `MonotonicOverCappedStackTriple`: General, Closed, Measured; measured run 35 (Established; ExecutionTime, AllocatedBytes)
+
+Benchmark arms: `Monotonic` (baseline), `TwoStacks`, `HeapLazy`, `Scanned`, `MonotonicOverBoundedDeque`, `MonotonicOverCappedCircular`, `MonotonicOverCappedLinked`, `MonotonicOverCappedStackTriple`.
+Workload dimensions: `Width` (Int32): 8, 1024.
+Measured rows: no rows in baseline.tsv.
+Architecture evidence:
+- [21.20 Where a bound lives, and the open rows read again (runs 33 and 34, 2026-12-10)](../../../ARCHITECTURE-EVIDENCE.md#2120-where-a-bound-lives-and-the-open-rows-read-again-runs-33-and-34-2026-12-10)
+- [21.21 The window over stacks, and what one call reaches (run 35 and the first peak readings, 2026-12-14)](../../../ARCHITECTURE-EVIDENCE.md#2121-the-window-over-stacks-and-what-one-call-reaches-run-35-and-the-first-peak-readings-2026-12-14)
+- [21.24 Generated-code inspection of the right-to-left construction arms, the window storages and the composed caches (2026-12-19)](../../../ARCHITECTURE-EVIDENCE.md#2124-generated-code-inspection-of-the-right-to-left-construction-arms-the-window-storages-and-the-composed-caches-2026-12-19)
+
+### XorMultisetBenchmarks
+
+Evidence class: `DSAExperimentation.Benchmarks.StrategySwaps.XorMultisetBenchmarks`
+
+Declared experiment families:
+- `DSAExperimentation.Experiments.Families.Tries.XorMultisetConfigurations` — benchmark `XorMultisetBenchmarks`
+  - `PooledArrays`: Dedicated, FullySpecialized, Verified; baseline
+  - `LinkedNodes`: Dedicated, FullySpecialized, Verified
+  - `ScannedList`: ProblemMinimal, ProblemMinimal, Verified
+  - `SortedArray`: General, Closed, Verified
+
+Benchmark arms: `PooledArrays` (baseline), `LinkedNodes`, `ScannedList`, `SortedArray`.
+Workload dimensions: `ValueCount` (Int32): 500, 20000.
+Measured rows: no rows in baseline.tsv.
 Architecture evidence: no section names this class.
 
 ## Declared measured configurations

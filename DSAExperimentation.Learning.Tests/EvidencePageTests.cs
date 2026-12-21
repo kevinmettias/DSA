@@ -39,6 +39,19 @@ public sealed class EvidencePageTests
     }
 
     [Fact]
+    public void Reports_IncludeDeclaredMatrixBenchmarksWithTheirArchitectureEvidence()
+    {
+        var report = EvidenceModel.Reports(Baseline.Value)
+            .Single(candidate => candidate.ShortName == "BinaryTreeRepresentationBenchmarks");
+
+        Assert.Empty(report.Records);
+        Assert.Equal("BinaryTreeRepresentationConfigurations", Assert.Single(report.Families).Name);
+        Assert.Contains(report.Configurations, configuration => configuration.Name == "GraphTierOverGraphForm");
+        Assert.Empty(report.BaselineRows);
+        Assert.Contains(report.ArchitectureSections, section => section.Heading.StartsWith("21.23", StringComparison.Ordinal));
+    }
+
+    [Fact]
     public void Render_ShowsConditionsAndNavigatesFromSpecializationToExperimentConditions()
     {
         var content = EvidencePage.Render();

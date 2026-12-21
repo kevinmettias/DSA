@@ -71,6 +71,17 @@ internal static partial class EvidenceModel
             }
         }
 
+        foreach (var family in families)
+        {
+            foreach (var benchmarkName in new[] { family.Benchmark, family.SecondBenchmark }.Where(name => name is not null))
+            {
+                if (BenchmarkTypeNamed(benchmarkName!) is { } benchmarkType)
+                {
+                    typesByFullName[benchmarkType.FullName ?? benchmarkType.Name] = benchmarkType;
+                }
+            }
+        }
+
         return
         [
             .. typesByFullName.Values
@@ -228,6 +239,9 @@ internal static partial class EvidenceModel
     }
 
     private static Assembly BenchmarkAssembly => typeof(LibraryReach).Assembly;
+
+    private static Type? BenchmarkTypeNamed(string name) =>
+        BenchmarkAssembly.GetTypes().FirstOrDefault(type => string.Equals(type.Name, name, StringComparison.Ordinal));
 
     internal static IReadOnlyList<ArchitectureEvidenceSection> ArchitectureSections => ArchitectureSectionsCache.Value;
 }

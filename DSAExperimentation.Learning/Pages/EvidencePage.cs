@@ -69,12 +69,31 @@ internal static class EvidencePage
             AppendReport(text, report);
         }
 
+        var unmeasured = reports
+            .Where(report => report.Records.Count > 0 && report.BaselineRows.Count == 0)
+            .ToList();
+
+        if (unmeasured.Count > 0)
+        {
+            text.Append("## Unmeasured specialization evidence").Append(LearningConstants.LineFeed).Append(LearningConstants.LineFeed);
+            text.Append("Evidence classes named by specialization records with no row in baseline.tsv (captured ")
+                .Append(baseline.Captured.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture))
+                .Append("): ")
+                .Append(string.Join(", ", unmeasured.Select(report => $"[{report.ShortName}](#{AnchorOf(report)})")))
+                .Append('.')
+                .Append(LearningConstants.LineFeed).Append(LearningConstants.LineFeed);
+        }
+
         var baselineOnly = reports.Where(report => report.Records.Count == 0).ToList();
 
         if (baselineOnly.Count > 0)
         {
-            text.Append("## Baseline-only benchmark classes").Append(LearningConstants.LineFeed).Append(LearningConstants.LineFeed);
-            text.Append("Benchmark classes measured in baseline.tsv that no specialization record names.")
+            text.Append("## Experiment evidence without specialization records").Append(LearningConstants.LineFeed).Append(LearningConstants.LineFeed);
+            text.Append("Benchmark classes declared by experiment families or measured in baseline.tsv that no")
+                .Append(LearningConstants.LineFeed);
+            text.Append("specialization record names; their declared arms and architecture observations remain")
+                .Append(LearningConstants.LineFeed);
+            text.Append("navigable here.")
                 .Append(LearningConstants.LineFeed).Append(LearningConstants.LineFeed);
 
             foreach (var report in baselineOnly)
