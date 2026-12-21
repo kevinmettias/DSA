@@ -304,6 +304,18 @@ using DSAExperimentation.LeetCode.Solutions.LongestSubstringOfOneRepeatingCharac
 using DSAExperimentation.LeetCode.Solutions.MaximumSumOfSubsequenceWithNonAdjacentElements;
 using DSAExperimentation.LeetCode.Solutions.PeaksInArray;
 using DSAExperimentation.LeetCode.Solutions.ReversePairs;
+using DSAExperimentation.LeetCode.Solutions.BlockPlacementQueries;
+using DSAExperimentation.LeetCode.Solutions.CountSubarraysWithEvenOddRatioII;
+using DSAExperimentation.LeetCode.Solutions.CountSubarraysWithMajorityElementII;
+using DSAExperimentation.LeetCode.Solutions.DistributeElementsIntoTwoArraysII;
+using DSAExperimentation.LeetCode.Solutions.FindXValueOfArrayII;
+using DSAExperimentation.LeetCode.Solutions.FruitsIntoBasketsIII;
+using DSAExperimentation.LeetCode.Solutions.GoodSubsequenceQueries;
+using DSAExperimentation.LeetCode.Solutions.LongestBalancedSubarrayII;
+using DSAExperimentation.LeetCode.Solutions.MaximumBalancedSubsequenceSum;
+using DSAExperimentation.LeetCode.Solutions.MaximumSumQueries;
+using DSAExperimentation.LeetCode.Solutions.MinimumCostToPartitionABinaryString;
+using DSAExperimentation.LeetCode.Solutions.MinimumDeletionsToMakeAlternatingSubstring;
 
 namespace DSAExperimentation.Learning.Model;
 
@@ -2107,6 +2119,126 @@ internal static class ProblemSpecializations
             "Segment tree of 2×2 endpoint DP summaries",
             "Update a leaf and merge adjacent segment summaries to the root",
             "Recompute the linear DP after every update"),
+        RangeQueryEntry(
+            typeof(BlockPlacementQueriesSolution),
+            "Segment tree over obstacle positions stores the longest obstacle-free gap; adding an obstacle updates gap splits in O(log n)",
+            "Answer block-placement feasibility queries under obstacle insertions",
+            "O((n + q) log n) time, O(n) space",
+            "Each query asks whether any gap before x reaches a size, which a segment tree of merged longest gaps answers from a range summary.",
+            "A sorted obstacle list with linear gap scan is O(n) per insertion or query; an ordered set of gaps also works.",
+            "Segment tree of gap boundaries and maximum free length",
+            "Point update on obstacle insertion, range summary query for fit",
+            "Linear scan over obstacles per query, sorted list insertion shifts"),
+        RangeQueryEntry(
+            typeof(CountSubarraysWithEvenOddRatioIISolution),
+            "Weighted prefix parity counts; Fenwick tree counts earlier prefix balances within the target ratio",
+            "Count subarrays whose weighted odd-to-even ratio matches the target",
+            "O(n log n) time, O(n) space",
+            "The ratio condition becomes a comparison between prefix scores, which a Fenwick prefix-count sweep counts in O(log n) per position.",
+            "Pairwise enumeration is O(n^2); coordinate-compressed sorting with two pointers can also count.",
+            "Fenwick tree over compressed prefix-balance values",
+            "Query compatible prefix counts and update the current balance",
+            "Brute-force pair scan over all subarrays"),
+        RangeQueryEntry(
+            typeof(CountSubarraysWithMajorityElementIISolution),
+            "Transform values to +1/-1 for target membership and count prefix pairs with positive difference via Fenwick tree",
+            "Count subarrays where the target value is a strict majority",
+            "O(n log n) time, O(n) space",
+            "A subarray has target majority exactly when its transformed sum is positive, which reduces to counting prefix pairs satisfying an inequality.",
+            "Brute-force enumeration is O(n^2); a merge-sort prefix count also works in O(n log n).",
+            "Fenwick tree over compressed prefix scores",
+            "Query earlier prefix scores below the current score and insert the current score",
+            "Scanning every subarray and tallying target frequency"),
+        RangeQueryEntry(
+            typeof(DistributeElementsIntoTwoArraysIISolution),
+            "Fenwick tree over values tracks counts in each array, using prefix counts to choose the array with the larger winning element",
+            "Distribute elements into two arrays by comparing the last element with the greater values in the other array",
+            "O(n log n) time, O(n) space",
+            "The rule compares each last element against the count of greater elements in the opposite array, which Fenwick prefix/suffix counts answer in O(log n).",
+            "Brute-force scans of both arrays per element are O(n^2); segment trees over values give the same logarithmic queries.",
+            "Two Fenwick trees over compressed values",
+            "Query greater-element counts in both trees and update the chosen array",
+            "Per-element linear scan of both arrays"),
+        RangeQueryEntry(
+            typeof(FindXValueOfArrayIISolution),
+            "Segment tree nodes summarize prefix products modulo modulus with counts, merging by scaling the right prefix distribution",
+            "Count suffix-start prefix products equal to a query residue under point updates",
+            "O((n + q) log n × modulus) time, O(n × modulus) space",
+            "The prefix-product distribution of a concatenation is a scaled merge of left and right distributions, which makes range queries composable in a segment tree.",
+            "Recomputing the suffix product scan per query is O(n); a block decomposition trades update and query costs.",
+            "Segment tree of modulo-product histograms",
+            "Point update and range histogram merge under point updates and queries",
+            "Rescanning the suffix product per query"),
+        RangeQueryEntry(
+            typeof(FruitsIntoBasketsIIISolution),
+            "Segment tree over baskets stores maximum remaining capacity; each fruit query searches the first basket with capacity at least its size",
+            "Place each fruit into the leftmost basket large enough to hold it",
+            "O((n + q) log n) time, O(n) space",
+            "With basket capacities as leaves, a range-max segment tree finds the leftmost leaf meeting a threshold in O(log n) and updates its capacity.",
+            "Scanning baskets from the left per fruit is O(nm); an ordered multiset of capacities can also find a fit.",
+            "Segment tree of maximum basket capacities",
+            "Search leftmost leaf at or above threshold, then decrement and update it",
+            "Linear scan of baskets from the left per fruit"),
+        RangeQueryEntry(
+            typeof(GoodSubsequenceQueriesSolution),
+            "Two segment trees maintain gcd of modulus-divided elements and count of divisible elements; updates and queries recompute the answer",
+            "Count queries after which a proper non-empty subsequence has gcd exactly modulus",
+            "O((n + q) log n) time, O(n) space",
+            "The full set of multiples of modulus uniquely minimizes the gcd, so the tree's range gcd and count decide whether a proper witness exists.",
+            "Rescanning the whole array per query is O(nq); maintaining gcd via sparse table is static and needs update handling.",
+            "Two segment trees for gcd and divisible counts",
+            "Point update and range gcd/count query per update",
+            "Per-query full array rescan"),
+        RangeQueryEntry(
+            typeof(LongestBalancedSubarrayIISolution),
+            "Segment tree over prefix balances stores range add and minimum/maximum; find the leftmost earlier balance equal to the current one",
+            "Find the longest subarray with equal counts of distinct even and odd values",
+            "O(n log n) time, O(n) space",
+            "Activating the last occurrence of each value shifts a suffix of prefix balances by one, so a range-add segment tree tracks balances and a boundary search finds the matching earliest prefix.",
+            "O(n^2) start-by-start scanning is too slow at large n; a hash map of balances without the range-add tree cannot update suffix balances cheaply.",
+            "Segment tree with range add and min/max over prefix balances",
+            "Range-add on last-occurrence changes and search first matching balance",
+            "Resetting hash sets at every start index"),
+        RangeQueryEntry(
+            typeof(MaximumBalancedSubsequenceSumSolution),
+            "Transform values to nums[i] - i; segment tree over compressed transformed values maintains the best subsequence sum ending at each",
+            "Maximize the sum of a balanced subsequence under the index-shifted value constraint",
+            "O(n log n) time, O(n) space",
+            "The balance condition becomes non-decreasing shifted values, so each element only needs the maximum prior dp at shifted values no greater than its own.",
+            "Dynamic programming scanning all earlier states is O(n^2); a Fenwick tree over shifted value ranks also answers the prefix maximum.",
+            "Segment tree over compressed shifted values",
+            "Query maximum dp below the shifted rank, then update the champion at that rank",
+            "Scanning all previous dp states per element"),
+        RangeQueryEntry(
+            typeof(MaximumSumQueriesSolution),
+            "Sweep queries by decreasing minimum nums1 and insert eligible points into a segment tree keyed by compressed nums2, storing maximum sum",
+            "Answer maximum nums1[j] + nums2[j] over points meeting both thresholds",
+            "O((n + q) log n) time, O(n + q) space",
+            "Sorting by nums1 threshold turns eligibility into incremental insertions, and the nums2 threshold becomes a suffix maximum query in the value-indexed tree.",
+            "Rescanning all points per query is O(nq); an offline sweep with a Fenwick prefix maximum is another option.",
+            "Segment tree over compressed nums2 ranks",
+            "Sweep queries, insert newly eligible sums, query suffix maximum",
+            "Brute-force rescan of all points per query"),
+        RangeQueryEntry(
+            typeof(MinimumCostToPartitionABinaryStringSolution),
+            "Fenwick tree of ones counts supplies each recursive equal-halves segment's sensitive count in O(log n)",
+            "Minimize the recursive encoding cost of partitioning a binary string into equal halves",
+            "O(n log n) time, O(n) space",
+            "The recursion is a balanced divide tree whose only repeated query is the range count of '1' characters, which a Fenwick tree answers once the string is indexed.",
+            "Scanning each segment linearly totals O(n log n) but with larger constant work; prefix sums answer O(1) per count without updates.",
+            "Fenwick tree of sensitive-position counts",
+            "Range count per recursive segment, then choose encode versus flat cost",
+            "Rescanning each segment for sensitive characters"),
+        RangeQueryEntry(
+            typeof(MinimumDeletionsToMakeAlternatingSubstringSolution),
+            "Fenwick tree marks adjacent equal-pair edges; range query sums them and a flip updates at most two neighbors",
+            "Answer minimum deletions for alternating substrings under character flips",
+            "O((n + q) log n) time, O(n) space",
+            "Every equal adjacent pair needs one deletion, and flipping a character changes only its two incident pair flags, so the answer is a dynamic range sum.",
+            "Scanning the query range per call is O(nq); a segment tree over adjacent equality flags also answers in O(log n).",
+            "Fenwick tree of adjacent-equality flags",
+            "Toggle affected edge flags on a flip and query the edge range sum",
+            "Direct rescan of each queried substring"),
     ];
 
     internal static ProblemSpecialization? Of(Type solutionType) =>

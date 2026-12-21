@@ -278,6 +278,18 @@ using DSAExperimentation.LeetCode.Solutions.LongestSubstringOfOneRepeatingCharac
 using DSAExperimentation.LeetCode.Solutions.MaximumSumOfSubsequenceWithNonAdjacentElements;
 using DSAExperimentation.LeetCode.Solutions.PeaksInArray;
 using DSAExperimentation.LeetCode.Solutions.ReversePairs;
+using DSAExperimentation.LeetCode.Solutions.BlockPlacementQueries;
+using DSAExperimentation.LeetCode.Solutions.CountSubarraysWithEvenOddRatioII;
+using DSAExperimentation.LeetCode.Solutions.CountSubarraysWithMajorityElementII;
+using DSAExperimentation.LeetCode.Solutions.DistributeElementsIntoTwoArraysII;
+using DSAExperimentation.LeetCode.Solutions.FindXValueOfArrayII;
+using DSAExperimentation.LeetCode.Solutions.FruitsIntoBasketsIII;
+using DSAExperimentation.LeetCode.Solutions.GoodSubsequenceQueries;
+using DSAExperimentation.LeetCode.Solutions.LongestBalancedSubarrayII;
+using DSAExperimentation.LeetCode.Solutions.MaximumBalancedSubsequenceSum;
+using DSAExperimentation.LeetCode.Solutions.MaximumSumQueries;
+using DSAExperimentation.LeetCode.Solutions.MinimumCostToPartitionABinaryString;
+using DSAExperimentation.LeetCode.Solutions.MinimumDeletionsToMakeAlternatingSubstring;
 using DSAExperimentation.LeetCode.Solutions.IPO;
 using DSAExperimentation.LeetCode.Solutions.KClosestPointsToOrigin;
 using DSAExperimentation.LeetCode.Solutions.KthLargestElement;
@@ -599,5 +611,17 @@ internal static class CuratedProblems
         typeof(MaximumSumOfSubsequenceWithNonAdjacentElementsSolution),
         typeof(PeaksInArraySolution),
         typeof(ReversePairsSolution),
+        typeof(BlockPlacementQueriesSolution),
+        typeof(CountSubarraysWithEvenOddRatioIISolution),
+        typeof(CountSubarraysWithMajorityElementIISolution),
+        typeof(DistributeElementsIntoTwoArraysIISolution),
+        typeof(FindXValueOfArrayIISolution),
+        typeof(FruitsIntoBasketsIIISolution),
+        typeof(GoodSubsequenceQueriesSolution),
+        typeof(LongestBalancedSubarrayIISolution),
+        typeof(MaximumBalancedSubsequenceSumSolution),
+        typeof(MaximumSumQueriesSolution),
+        typeof(MinimumCostToPartitionABinaryStringSolution),
+        typeof(MinimumDeletionsToMakeAlternatingSubstringSolution),
     ];
 }
