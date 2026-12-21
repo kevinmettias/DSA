@@ -165,6 +165,16 @@ strategies whose code reaches it, or both.
 
 ## Problems
 
+### Budgeted greedy selection
+
+- **[Longest Binary Subsequence Less Than or Equal to K](../Problems/longest-binary-subsequence-less-than-or-equal-to-k.md)** (`longest-binary-subsequence-less-than-or-equal-to-k`)
+  - constraints: 1 <= s.length <= 1000; s[i] is either '0' or '1'.; 1 <= k <= 10^9
+  - `LongestSubsequenceByGreedyScan` [no role] — judged 92, differential 0, execution only 0, not applicable 0, skipped 9, failed 0
+
+- **[Maximum Number of Groups With Increasing Length](../Problems/maximum-number-of-groups-with-increasing-length.md)** (`maximum-number-of-groups-with-increasing-length`)
+  - constraints: 1 <= usageLimits.length <= 10^5; 1 <= usageLimits[i] <= 10^9
+  - `MaxIncreasingGroupsByMergeSort` [no role] — judged 64, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 ### Chunk merge boundary
 
 - **[Max Chunks To Make Sorted II](../Problems/max-chunks-to-make-sorted-ii.md)** (`max-chunks-to-make-sorted-ii`)
@@ -356,6 +366,12 @@ strategies whose code reaches it, or both.
 - **[Longest Continuous Subarray With Absolute Diff Less Than or Equal to Limit](../Problems/longest-continuous-subarray-with-absolute-diff-less-than-or-equal-to-limit.md)** (`longest-continuous-subarray-with-absolute-diff-less-than-or-equal-to-limit`)
   - constraints: 1 <= nums.length <= 10^5; 1 <= nums[i] <= 10^9; 0 <= limit <= 10^9
   - `LongestSubarrayByMonotonicDeques` [no role] — judged 174, differential 0, execution only 0, not applicable 0, skipped 6, failed 0
+
+### Sorted swap selection
+
+- **[Maximum Elegance of a K-Length Subsequence](../Problems/maximum-elegance-of-a-k-length-subsequence.md)** (`maximum-elegance-of-a-k-length-subsequence`)
+  - constraints: 1 <= items.length == n <= 10^5; items[i].length == 2; items[i][0] == profiti; items[i][1] == categoryi; 1 <= profiti <= 10^9; 1 <= categoryi <= n; 1 <= k <= n
+  - `MaximumEleganceByRepoPrimitives` [no role] — judged 111, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Sweep extreme bound
 

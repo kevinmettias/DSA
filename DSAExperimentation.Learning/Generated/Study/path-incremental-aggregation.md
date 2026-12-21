@@ -94,6 +94,10 @@ the partials it stores.
 
 ## [Prefix difference](../Concepts/PrefixDifference.md)
 
+### Event-sweep delta totals
+
+- [My Calendar III](https://leetcode.com/problems/my-calendar-iii/) · [study page](../Problems/my-calendar-iii.md)
+
 ### Prefix totals
 
 - [Continuous Subarray Sum](https://leetcode.com/problems/continuous-subarray-sum/) · [study page](../Problems/continuous-subarray-sum.md)

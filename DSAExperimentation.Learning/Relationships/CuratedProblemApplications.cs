@@ -716,6 +716,18 @@ using DSAExperimentation.LeetCode.Solutions.PermutationsIV;
 using DSAExperimentation.LeetCode.Solutions.NumberOfPossibleSetsOfClosingBranches;
 using DSAExperimentation.LeetCode.Solutions.MinimumNumberOfMovesToMakePalindrome;
 using DSAExperimentation.LeetCode.Solutions.ProductOfTheLastKNumbers;
+using DSAExperimentation.LeetCode.Solutions.LongestValidParentheses;
+using DSAExperimentation.LeetCode.Solutions.CountTheNumberOfInfectionSequences;
+using DSAExperimentation.LeetCode.Solutions.MaximumMedianSumOfSubsequencesOfSizeThree;
+using DSAExperimentation.LeetCode.Solutions.CountKSubsequencesOfAStringWithMaximumBeauty;
+using DSAExperimentation.LeetCode.Solutions.SmallestPalindromicRearrangementI;
+using DSAExperimentation.LeetCode.Solutions.RemoveColoredPiecesIfBothNeighborsAreTheSameColor;
+using DSAExperimentation.LeetCode.Solutions.MaximumEleganceOfAKLengthSubsequence;
+using DSAExperimentation.LeetCode.Solutions.MaximumNumberOfGroupsWithIncreasingLength;
+using DSAExperimentation.LeetCode.Solutions.LongestBinarySubsequenceLessThanOrEqualToK;
+using DSAExperimentation.LeetCode.Solutions.FindTheKthCharacterInStringGameII;
+using DSAExperimentation.LeetCode.Solutions.KthSymbolInGrammar;
+using DSAExperimentation.LeetCode.Solutions.MyCalendarIII;
 using DSAExperimentation.Learning.Concepts;
 using DSAExperimentation.Learning.Model;
 
@@ -2510,6 +2522,30 @@ internal static class CuratedProblemApplications
         "DSAExperimentation.LeetCode.Solutions/MinimumNumberOfMovesToMakePalindrome/MinimumNumberOfMovesToMakePalindromeSolution.cs";
     private const string ProductLastKSource =
         "DSAExperimentation.LeetCode.Solutions/ProductOfTheLastKNumbers/ProductOfTheLastKNumbersSolution.cs";
+    private const string LongestValidParensSource =
+        "DSAExperimentation.LeetCode.Solutions/LongestValidParentheses/LongestValidParenthesesSolution.cs";
+    private const string InfectionSequencesSource =
+        "DSAExperimentation.LeetCode.Solutions/CountTheNumberOfInfectionSequences/CountTheNumberOfInfectionSequencesSolution.cs";
+    private const string MaximumMedianSumSource =
+        "DSAExperimentation.LeetCode.Solutions/MaximumMedianSumOfSubsequencesOfSizeThree/MaximumMedianSumOfSubsequencesOfSizeThreeSolution.cs";
+    private const string CountKBeautySource =
+        "DSAExperimentation.LeetCode.Solutions/CountKSubsequencesOfAStringWithMaximumBeauty/CountKSubsequencesOfAStringWithMaximumBeautySolution.cs";
+    private const string SmallestPalRearrangeSource =
+        "DSAExperimentation.LeetCode.Solutions/SmallestPalindromicRearrangementI/SmallestPalindromicRearrangementISolution.cs";
+    private const string RemoveColoredSource =
+        "DSAExperimentation.LeetCode.Solutions/RemoveColoredPiecesIfBothNeighborsAreTheSameColor/RemoveColoredPiecesIfBothNeighborsAreTheSameColorSolution.cs";
+    private const string EleganceSource =
+        "DSAExperimentation.LeetCode.Solutions/MaximumEleganceOfAKLengthSubsequence/MaximumEleganceOfAKLengthSubsequenceSolution.cs";
+    private const string IncreasingGroupsSource =
+        "DSAExperimentation.LeetCode.Solutions/MaximumNumberOfGroupsWithIncreasingLength/MaximumNumberOfGroupsWithIncreasingLengthSolution.cs";
+    private const string LongestBinarySubseqSource =
+        "DSAExperimentation.LeetCode.Solutions/LongestBinarySubsequenceLessThanOrEqualToK/LongestBinarySubsequenceLessThanOrEqualToKSolution.cs";
+    private const string KthCharacterIISource =
+        "DSAExperimentation.LeetCode.Solutions/FindTheKthCharacterInStringGameII/FindTheKthCharacterInStringGameIISolution.cs";
+    private const string KthGrammarSource =
+        "DSAExperimentation.LeetCode.Solutions/KthSymbolInGrammar/KthSymbolInGrammarSolution.cs";
+    private const string MyCalendarIIISource =
+        "DSAExperimentation.LeetCode.Solutions/MyCalendarIII/MyCalendarIIISolution.cs";
 
     internal static IReadOnlyList<Relationship> All { get; } =
     [
@@ -6380,6 +6416,70 @@ internal static class CuratedProblemApplications
             typeof(PrefixDifference),
             PrefixDifference.PrefixTotals,
             ProductLastKSource),
+        Memoized(
+            (typeof(LongestValidParenthesesSolution),
+                nameof(LongestValidParenthesesSolution.LengthByDynamicProgrammingArray)),
+            MemoizedRecurrence.AscendingTabulation,
+            LongestValidParensSource),
+        EverySolution(
+            (typeof(CountTheNumberOfInfectionSequencesSolution),
+                nameof(CountTheNumberOfInfectionSequencesSolution.CountSequencesByBruteForceSimulation)),
+            InfectionSequencesSource),
+        EverySolution(
+            (typeof(MaximumMedianSumOfSubsequencesOfSizeThreeSolution),
+                nameof(MaximumMedianSumOfSubsequencesOfSizeThreeSolution.MaximumMedianSumByBruteForce)),
+            MaximumMedianSumSource),
+        EverySolution(
+            (typeof(CountKSubsequencesOfAStringWithMaximumBeautySolution),
+                nameof(CountKSubsequencesOfAStringWithMaximumBeautySolution.CountByBruteForceCombinations)),
+            CountKBeautySource),
+        Relationship.ReducesTo(
+            (typeof(SmallestPalindromicRearrangementISolution),
+                nameof(SmallestPalindromicRearrangementISolution.RearrangeByCharArrayReverse)),
+            typeof(SuffixTextIndex),
+            SuffixTextIndex.PalindromeHalfMirror,
+            SmallestPalRearrangeSource),
+        Relationship.ReducesTo(
+            (typeof(RemoveColoredPiecesIfBothNeighborsAreTheSameColorSolution),
+                nameof(RemoveColoredPiecesIfBothNeighborsAreTheSameColorSolution.CanAliceWinByRunLengthCounting)),
+            typeof(AdversarialSearch),
+            AdversarialSearch.MoveBudgetComparison,
+            RemoveColoredSource),
+        Relationship.ReducesTo(
+            (typeof(MaximumEleganceOfAKLengthSubsequenceSolution),
+                nameof(MaximumEleganceOfAKLengthSubsequenceSolution.MaximumEleganceByRepoPrimitives)),
+            typeof(CandidateDominance),
+            CandidateDominance.SortedSwapSelection,
+            EleganceSource),
+        Relationship.ReducesTo(
+            (typeof(MaximumNumberOfGroupsWithIncreasingLengthSolution),
+                nameof(MaximumNumberOfGroupsWithIncreasingLengthSolution.MaxIncreasingGroupsByMergeSort)),
+            typeof(CandidateDominance),
+            CandidateDominance.BudgetedGreedySelection,
+            IncreasingGroupsSource),
+        Relationship.ReducesTo(
+            (typeof(LongestBinarySubsequenceLessThanOrEqualToKSolution),
+                nameof(LongestBinarySubsequenceLessThanOrEqualToKSolution.LongestSubsequenceByGreedyScan)),
+            typeof(CandidateDominance),
+            CandidateDominance.BudgetedGreedySelection,
+            LongestBinarySubseqSource),
+        Relationship.ReducesTo(
+            (typeof(FindTheKthCharacterInStringGameIISolution),
+                nameof(FindTheKthCharacterInStringGameIISolution.KthCharacterByBackwardTrace)),
+            typeof(TreeFold),
+            TreeFold.ImplicitDoublingTrace,
+            KthCharacterIISource),
+        Relationship.ReducesTo(
+            (typeof(KthSymbolInGrammarSolution),
+                nameof(KthSymbolInGrammarSolution.KthGrammarByRecursiveHalving)),
+            typeof(TreeFold),
+            TreeFold.ImplicitDoublingTrace,
+            KthGrammarSource),
+        Relationship.ReducesTo(
+            (typeof(MyCalendarIIISolution), nameof(MyCalendarIIISolution.CreateByHashMapMergeSortSweep)),
+            typeof(PrefixDifference),
+            PrefixDifference.EventSweepDeltaTotals,
+            MyCalendarIIISource),
     ];
 
     private static Relationship Memoized(

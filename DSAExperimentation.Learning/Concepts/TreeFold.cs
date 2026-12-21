@@ -150,4 +150,13 @@ internal sealed record TreeFold : Concept
         Title = "Binary-lifting ancestor",
         Change = "each node stores its 2^j-th ancestor in a jump table, so k-th ancestor queries follow O(log k) jumps",
     };
+
+    // Repeated doubling defines an implicit full binary tree, and a leaf position is traced
+    // backward through its ancestors, accumulating the bit flips along that single root path.
+    public static Variation ImplicitDoublingTrace { get; } = new()
+    {
+        Concept = typeof(TreeFold),
+        Title = "Implicit doubling trace",
+        Change = "repeated doubling defines an implicit binary expansion tree, so a position's character is read by walking its single ancestor path backward and accumulating flips",
+    };
 }

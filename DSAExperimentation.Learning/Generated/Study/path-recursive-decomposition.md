@@ -52,6 +52,11 @@ problem is met twice from a recursion written by hand and a call into the librar
 
 - [Maximum Depth of Binary Tree](https://leetcode.com/problems/maximum-depth-of-binary-tree/) · [study page](../Problems/maximum-depth-of-binary-tree.md)
 
+### Implicit doubling trace
+
+- [Find the K-th Character in String Game II](https://leetcode.com/problems/find-the-k-th-character-in-string-game-ii/) · [study page](../Problems/find-the-k-th-character-in-string-game-ii.md)
+- [K-th Symbol in Grammar](https://leetcode.com/problems/k-th-symbol-in-grammar/) · [study page](../Problems/k-th-symbol-in-grammar.md)
+
 ### Label-filtered diameter
 
 - [Longest Path With Different Adjacent Characters](https://leetcode.com/problems/longest-path-with-different-adjacent-characters/) · [study page](../Problems/longest-path-with-different-adjacent-characters.md)

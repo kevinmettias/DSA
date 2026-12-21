@@ -14,7 +14,9 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Combination Sum](combination-sum.md) — Enumerate combinations summing to the target with unlimited reuse
 - [Combination Sum II](combination-sum-ii.md) — Enumerate target-sum combinations with each candidate used at most once
 - [Combination Sum III](combination-sum-iii.md) — Restrict combinations to digits one through nine with a fixed size
+- [Count K-Subsequences of a String With Maximum Beauty](count-k-subsequences-of-a-string-with-maximum-beauty.md) — Count index-subsequences of length k with pairwise distinct characters and maximum beauty
 - [Count the Number of Computer Unlocking Permutations](count-the-number-of-computer-unlocking-permutations.md) — Count permutations in which each computer unlocks after a strictly simpler unlocked predecessor
+- [Count the Number of Infection Sequences](count-the-number-of-infection-sequences.md) — Count the distinct orders in which remaining children can become infected from the initial sick set
 - [Cracking the Safe](cracking-the-safe.md) — Construct a de Bruijn sequence covering every length-n base-k password
 - [Distribute Repeating Integers](distribute-repeating-integers.md) — Decide whether multiset values can cover all customer quantities
 - [Expression Add Operators](expression-add-operators.md) — Enumerate all operator insertions evaluating to the target
@@ -24,6 +26,7 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Iterator for Combination](iterator-for-combination.md) — Create an iterator over all length-k combinations of a string
 - [Letter Combinations of a Phone Number](letter-combinations-of-a-phone-number.md) — Expand digit-to-letter mappings into every letter combination
 - [Matchsticks to Square](matchsticks-to-square.md) — Decide whether all matchsticks form a square
+- [Maximum Median Sum of Subsequences of Size 3](maximum-median-sum-of-subsequences-of-size-3.md) — Maximize the sum of medians collected by repeatedly removing triples from the array
 - [Maximum Product of the Length of Two Palindromic Subsequences](maximum-product-of-the-length-of-two-palindromic-subsequences.md) — Maximize the product of lengths of two disjoint palindromic subsequences
 - [Maximum Score Words Formed by Letters](maximum-score-words-formed-by-letters.md) — Choose the highest-scoring subset of words spellable from the letter pool
 - [Minimum Moves to Spread Stones Over Grid](minimum-moves-to-spread-stones-over-grid.md) — Minimize total stone moves so every grid cell holds one stone
@@ -126,6 +129,7 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Jump Game VI](jump-game-vi.md) — Maximize the score of a jump path with bounded jump length
 - [Largest Rectangle in Histogram](largest-rectangle-in-histogram.md) — Find the largest rectangle area under a histogram
 - [Lexicographically Smallest String After Deleting Duplicate Characters](lexicographically-smallest-string-after-deleting-duplicate-characters.md) — Lexicographically smallest string after deleting duplicate occurrences
+- [Longest Binary Subsequence Less Than or Equal to K](longest-binary-subsequence-less-than-or-equal-to-k.md) — Find the longest subsequence of a binary string whose binary value is at most k
 - [Longest Continuous Subarray With Absolute Diff Less Than or Equal to Limit](longest-continuous-subarray-with-absolute-diff-less-than-or-equal-to-limit.md) — Find the longest contiguous subarray whose spread stays within the limit
 - [Max Chunks To Make Sorted](max-chunks-to-make-sorted.md) — Find the maximum number of chunks to sort a permutation independently
 - [Max Chunks To Make Sorted II](max-chunks-to-make-sorted-ii.md) — Find the maximum number of sortable chunks when values may repeat
@@ -133,6 +137,8 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Maximal Rectangle](maximal-rectangle.md) — Find the largest all-ones rectangle in a binary matrix
 - [Maximum Balanced Shipments](maximum-balanced-shipments.md) — Find the maximum number of balanced shipments in a weight array
 - [Maximum Binary Tree](maximum-binary-tree.md) — Construct the maximum binary tree from distinct node values
+- [Maximum Elegance of a K-Length Subsequence](maximum-elegance-of-a-k-length-subsequence.md) — Maximize profit sum plus the square of distinct category count over k-item subsequences
+- [Maximum Number of Groups With Increasing Length](maximum-number-of-groups-with-increasing-length.md) — Find the maximum number of groups of strictly increasing sizes from per-index usage limits
 - [Maximum Number of Robots Within Budget](maximum-number-of-robots-within-budget.md) — Find the longest contiguous robot run within budget
 - [Maximum Score of a Good Subarray](maximum-score-of-a-good-subarray.md) — Maximize min(nums[l..r]) times length over subarrays containing a fixed index
 - [Maximum Subarray Min-Product](maximum-subarray-min-product.md) — Maximize the subarray minimum times subarray sum
@@ -224,6 +230,7 @@ Each shared computation is stated once; every problem under it changes one aspec
 
 ### Exhaustive minimax and Grundy valuation of finite game positions
 
+- [Remove Colored Pieces if Both Neighbors are the Same Color](remove-colored-pieces-if-both-neighbors-are-the-same-color.md) — Decide whether the first player wins by removing interior pieces of runs of their own color
 - [Stone Game IV](stone-game-iv.md) — Decide the square-removal impartial game using Grundy valuation
 - [Stone Game IX](stone-game-ix.md) — Decide whether the first player can force a win in Stone Game IX
 - [Vowels Game in a String](vowels-game-in-a-string.md) — Decide whether Alice can force a win in the vowel-removal string game
@@ -379,6 +386,7 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Longest Common Subsequence](longest-common-subsequence.md) — Compare two strings by suffix pairs and keep the longer skip
 - [Longest Increasing Path in a Matrix](longest-increasing-path-in-a-matrix.md) — Maximize strictly increasing path length over grid cells
 - [Longest Palindromic Path in Graph](longest-palindromic-path-in-graph.md) — Find the longest palindromic simple path by center expansion
+- [Longest Valid Parentheses](longest-valid-parentheses.md) — Compute the longest well-formed parenthesis substring by filling dp left to right
 - [Make Array Non-decreasing](make-array-non-decreasing.md) — Maximize reachable blocks after collapsing subarrays to their maxima
 - [Maximize Grid Happiness](maximize-grid-happiness.md) — Select grid occupants maximizing happiness with neighbor interactions
 - [Maximize Number of Nice Divisors](maximize-number-of-nice-divisors.md) — Split the prime-factor budget into exponents maximizing their product
@@ -542,6 +550,7 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Continuous Subarray Sum](continuous-subarray-sum.md) — Decide whether a subarray of length at least two sums to a multiple of a divisor
 - [Longest Well-Performing Interval](longest-well-performing-interval.md) — Find the longest interval with more working days than non-working days
 - [Minimum Operations to Make Array Equal to Target](minimum-operations-to-make-array-equal-to-target.md) — Minimize ±1 subarray operations to turn one array into another
+- [My Calendar III](my-calendar-iii.md) — Support bookings and report the maximum number of simultaneously overlapping intervals after each booking
 - [Product of Array Except Self](product-of-array-except-self.md) — Compute the product of all elements except the current index
 - [Product of the Last K Numbers](product-of-the-last-k-numbers.md) — Support appending numbers and querying the product of the last k elements
 - [Range Sum Query - Immutable](range-sum-query-immutable.md) — Answer repeated immutable range sums from one prefix array
@@ -652,6 +661,8 @@ Each shared computation is stated once; every problem under it changes one aspec
 
 - [Count Ways to Build Rooms in an Ant Colony](count-ways-to-build-rooms-in-an-ant-colony.md) — Count valid topological build orders of a room tree modulo 1e9+7
 - [Cycle Length Queries in a Tree](cycle-length-queries-in-a-tree.md) — Compute cycle lengths formed by adding one edge to a complete binary tree
+- [Find the K-th Character in String Game II](find-the-k-th-character-in-string-game-ii.md) — Find the k-th character after repeated unchanged or alphabet-shifted doublings
+- [K-th Symbol in Grammar](k-th-symbol-in-grammar.md) — Find the symbol at a position in the n-th grammar row generated by replacing 0 with 01 and 1 with 10
 - [Kth Ancestor of a Tree Node](kth-ancestor-of-a-tree-node.md) — Answer repeated k-th ancestor queries on a rooted tree
 - [Kth Smallest Path XOR Sum](kth-smallest-path-xor-sum.md) — Report the k-th smallest distinct root-to-node path XOR within a queried subtree
 - [Longest Path With Different Adjacent Characters](longest-path-with-different-adjacent-characters.md) — Find the longest tree path whose adjacent labels differ
@@ -765,6 +776,7 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Short Encoding of Words](short-encoding-of-words.md) — Find words not a proper suffix of another to minimize encoded length
 - [Shortest Matching Substring](shortest-matching-substring.md) — Find the shortest substring matching a pattern with two star wildcards
 - [Shortest Palindrome](shortest-palindrome.md) — Prepend the fewest characters to make a string a palindrome
+- [Smallest Palindromic Rearrangement I](smallest-palindromic-rearrangement-i.md) — Find the lexicographically smallest palindromic rearrangement of a palindrome
 - [String Matching in an Array](string-matching-in-an-array.md) — Find every word that is a substring of another word in the array
 - [Substring Matching Pattern](substring-matching-pattern.md) — Decide whether a pattern with one wildcard star matches a substring
 - [Sum of Scores of Built Strings](sum-of-scores-of-built-strings.md) — Sum the prefix-match scores of all suffixes against the original string
@@ -886,6 +898,7 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Count Integers in Intervals](count-integers-in-intervals.md) (`count-integers-in-intervals`) · takes [Ordered set](../Concepts/OrderedSet.md) / Nearest value
 - [Count Islands With Total Value Divisible by K](count-islands-with-total-value-divisible-by-k.md) (`count-islands-with-total-value-divisible-by-k`) · takes [Connected components](../Concepts/ReachabilityComponents.md) / Offline traversal
 - [Count K-Reducible Numbers Less Than N](count-k-reducible-numbers-less-than-n.md) (`count-k-reducible-numbers-less-than-n`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dense states
+- [Count K-Subsequences of a String With Maximum Beauty](count-k-subsequences-of-a-string-with-maximum-beauty.md) (`count-k-subsequences-of-a-string-with-maximum-beauty`) · takes [Backtracking search](../Concepts/BacktrackingSearch.md) / Every solution
 - [Count No-Zero Pairs That Sum to N](count-no-zero-pairs-that-sum-to-n.md) (`count-no-zero-pairs-that-sum-to-n`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Count Non-Decreasing Subarrays After K Operations](count-non-decreasing-subarrays-after-k-operations.md) (`count-non-decreasing-subarrays-after-k-operations`) · takes [Sliding-window maintenance](../Concepts/SlidingWindowMaintenance.md) / Counting windows
 - [Count Number of Balanced Permutations](count-number-of-balanced-permutations.md) (`count-number-of-balanced-permutations`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dense states
@@ -909,6 +922,7 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Count the Number of Computer Unlocking Permutations](count-the-number-of-computer-unlocking-permutations.md) (`count-the-number-of-computer-unlocking-permutations`) · takes [Backtracking search](../Concepts/BacktrackingSearch.md) / Every solution
 - [Count the Number of Good Partitions](count-the-number-of-good-partitions.md) (`count-the-number-of-good-partitions`) · takes [Candidate dominance](../Concepts/CandidateDominance.md) / Sweep extreme bound
 - [Count the Number of Ideal Arrays](count-the-number-of-ideal-arrays.md) (`count-the-number-of-ideal-arrays`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dense states
+- [Count the Number of Infection Sequences](count-the-number-of-infection-sequences.md) (`count-the-number-of-infection-sequences`) · takes [Backtracking search](../Concepts/BacktrackingSearch.md) / Every solution
 - [Count the Number of Square-Free Subsets](count-the-number-of-square-free-subsets.md) (`count-the-number-of-square-free-subsets`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Count The Repetitions](count-the-repetitions.md) (`count-the-repetitions`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Count Unreachable Pairs of Nodes in an Undirected Graph](count-unreachable-pairs-of-nodes-in-an-undirected-graph.md) (`count-unreachable-pairs-of-nodes-in-an-undirected-graph`) · takes [Equivalence partition](../Concepts/PartitionMaintenance.md) / Dense identities
@@ -1003,6 +1017,7 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Find the Count of Monotonic Pairs I](find-the-count-of-monotonic-pairs-i.md) (`find-the-count-of-monotonic-pairs-i`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dense states
 - [Find the Count of Monotonic Pairs II](find-the-count-of-monotonic-pairs-ii.md) (`find-the-count-of-monotonic-pairs-ii`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dense states
 - [Find the Index of the First Occurrence in a String](find-the-index-of-the-first-occurrence-in-a-string.md) (`find-the-index-of-the-first-occurrence-in-a-string`) · takes [Suffix text index](../Concepts/SuffixTextIndex.md) / Rolling-hash equality
+- [Find the K-th Character in String Game II](find-the-k-th-character-in-string-game-ii.md) (`find-the-k-th-character-in-string-game-ii`) · takes [Tree fold](../Concepts/TreeFold.md) / Implicit doubling trace
 - [Find the Kth Largest Integer in the Array](find-the-kth-largest-integer-in-the-array.md) (`find-the-kth-largest-integer-in-the-array`) · takes [Priority queue](../Concepts/PriorityQueue.md) / Bounded selection
 - [Find the Largest Palindrome Divisible by K](find-the-largest-palindrome-divisible-by-k.md) (`find-the-largest-palindrome-divisible-by-k`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Find the Length of the Longest Common Prefix](find-the-length-of-the-longest-common-prefix.md) (`find-the-length-of-the-longest-common-prefix`) · takes [Prefix key index](../Concepts/PrefixKeyIndex.md) / Packed slots
@@ -1064,6 +1079,7 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Jump Game VII](jump-game-vii.md) (`jump-game-vii`) · takes [Frontier exploration](../Concepts/FrontierExploration.md) / Level order
 - [K Closest Points to Origin](k-closest-points-to-origin.md) (`k-closest-points-to-origin`) · takes [Priority queue](../Concepts/PriorityQueue.md) / Bounded selection
 - [K-th Smallest in Lexicographical Order](k-th-smallest-in-lexicographical-order.md) (`k-th-smallest-in-lexicographical-order`) · takes [Frontier exploration](../Concepts/FrontierExploration.md) / Depth order
+- [K-th Symbol in Grammar](k-th-symbol-in-grammar.md) (`k-th-symbol-in-grammar`) · takes [Tree fold](../Concepts/TreeFold.md) / Implicit doubling trace
 - [Koko Eating Bananas](koko-eating-bananas.md) (`koko-eating-bananas`) · takes [Monotone boundary search](../Concepts/MonotoneBoundarySearch.md) / Computed feasibility
 - [Kth Ancestor of a Tree Node](kth-ancestor-of-a-tree-node.md) (`kth-ancestor-of-a-tree-node`) · takes [Tree fold](../Concepts/TreeFold.md) / Binary-lifting ancestor
 - [Kth Largest Element in a Stream](kth-largest-element-in-a-stream.md) (`kth-largest-element-in-a-stream`) · takes [Priority queue](../Concepts/PriorityQueue.md) / Bounded selection
@@ -1089,6 +1105,7 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [LFU Cache](lfu-cache.md) (`lfu-cache`) · takes [Ordered set](../Concepts/OrderedSet.md) / Eviction order
 - [Linked List in Binary Tree](linked-list-in-binary-tree.md) (`linked-list-in-binary-tree`) · takes [Binary-tree fold](../Concepts/BinaryTreeFold.md) / Root-path summary
 - [Longest Balanced Subarray II](longest-balanced-subarray-ii.md) (`longest-balanced-subarray-ii`) · takes [Range aggregation](../Concepts/RangeAggregation.md) / Hierarchical halving
+- [Longest Binary Subsequence Less Than or Equal to K](longest-binary-subsequence-less-than-or-equal-to-k.md) (`longest-binary-subsequence-less-than-or-equal-to-k`) · takes [Candidate dominance](../Concepts/CandidateDominance.md) / Budgeted greedy selection
 - [Longest Chunked Palindrome Decomposition](longest-chunked-palindrome-decomposition.md) (`longest-chunked-palindrome-decomposition`) · takes [Suffix text index](../Concepts/SuffixTextIndex.md) / Rolling-hash equality
 - [Longest Common Prefix](longest-common-prefix.md) (`longest-common-prefix`) · takes [Monotone boundary search](../Concepts/MonotoneBoundarySearch.md) / Computed feasibility
 - [Longest Common Prefix of K Strings After Removal](longest-common-prefix-of-k-strings-after-removal.md) (`longest-common-prefix-of-k-strings-after-removal`) · takes [Prefix key index](../Concepts/PrefixKeyIndex.md) / Packed slots
@@ -1111,6 +1128,7 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Longest Substring of One Repeating Character](longest-substring-of-one-repeating-character.md) (`longest-substring-of-one-repeating-character`) · takes [Range aggregation](../Concepts/RangeAggregation.md) / Hierarchical halving
 - [Longest Substring with At Least K Repeating Characters](longest-substring-with-at-least-k-repeating-characters.md) (`longest-substring-with-at-least-k-repeating-characters`) · takes [Suffix text index](../Concepts/SuffixTextIndex.md) / Character-split divide and conquer
 - [Longest Substring Without Repeating Characters](longest-substring-without-repeating-characters.md) (`longest-substring-without-repeating-characters`) · takes [Sliding-window maintenance](../Concepts/SlidingWindowMaintenance.md) / Longest window
+- [Longest Valid Parentheses](longest-valid-parentheses.md) (`longest-valid-parentheses`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Ascending tabulation
 - [Longest Well-Performing Interval](longest-well-performing-interval.md) (`longest-well-performing-interval`) · takes [Prefix difference](../Concepts/PrefixDifference.md) / Prefix totals
 - [Longest Word in Dictionary](longest-word-in-dictionary.md) (`longest-word-in-dictionary`) · takes [Prefix key index](../Concepts/PrefixKeyIndex.md) / Packed slots
 - [Loud and Rich](loud-and-rich.md) (`loud-and-rich`) · takes [Frontier exploration](../Concepts/FrontierExploration.md) / Level order
@@ -1145,13 +1163,16 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Maximum Compatibility Score Sum](maximum-compatibility-score-sum.md) (`maximum-compatibility-score-sum`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Maximum Deletions on a String](maximum-deletions-on-a-string.md) (`maximum-deletions-on-a-string`) · takes [Suffix text index](../Concepts/SuffixTextIndex.md) / Rolling-hash equality
 - [Maximum Depth of Binary Tree](maximum-depth-of-binary-tree.md) (`maximum-depth-of-binary-tree`) · takes [Binary-tree fold](../Concepts/BinaryTreeFold.md) / Height measure; [Tree fold](../Concepts/TreeFold.md) / Height measure
+- [Maximum Elegance of a K-Length Subsequence](maximum-elegance-of-a-k-length-subsequence.md) (`maximum-elegance-of-a-k-length-subsequence`) · takes [Candidate dominance](../Concepts/CandidateDominance.md) / Sorted swap selection
 - [Maximum Employees to Be Invited to a Meeting](maximum-employees-to-be-invited-to-a-meeting.md) (`maximum-employees-to-be-invited-to-a-meeting`) · takes [Strongly connected components](../Concepts/MutualReachabilityComponents.md) / Tarjan pass
 - [Maximum Frequency Stack](maximum-frequency-stack.md) (`maximum-frequency-stack`) · takes [Priority queue](../Concepts/PriorityQueue.md) / Bucketed priorities
 - [Maximum Genetic Difference Query](maximum-genetic-difference-query.md) (`maximum-genetic-difference-query`) · takes [Prefix key index](../Concepts/PrefixKeyIndex.md) / Fixed depth bit key
 - [Maximum Good Subtree Score](maximum-good-subtree-score.md) (`maximum-good-subtree-score`) · takes [Tree fold](../Concepts/TreeFold.md) / Digit-disjoint subtree score
 - [Maximum Length of Repeated Subarray](maximum-length-of-repeated-subarray.md) (`maximum-length-of-repeated-subarray`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
+- [Maximum Median Sum of Subsequences of Size 3](maximum-median-sum-of-subsequences-of-size-3.md) (`maximum-median-sum-of-subsequences-of-size-3`) · takes [Backtracking search](../Concepts/BacktrackingSearch.md) / Every solution
 - [Maximum Number of Fish in a Grid](maximum-number-of-fish-in-a-grid.md) (`maximum-number-of-fish-in-a-grid`) · takes [Frontier exploration](../Concepts/FrontierExploration.md) / Depth order
 - [Maximum Number of Groups Getting Fresh Donuts](maximum-number-of-groups-getting-fresh-donuts.md) (`maximum-number-of-groups-getting-fresh-donuts`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
+- [Maximum Number of Groups With Increasing Length](maximum-number-of-groups-with-increasing-length.md) (`maximum-number-of-groups-with-increasing-length`) · takes [Candidate dominance](../Concepts/CandidateDominance.md) / Budgeted greedy selection
 - [Maximum Number of Moves to Kill All Pawns](maximum-number-of-moves-to-kill-all-pawns.md) (`maximum-number-of-moves-to-kill-all-pawns`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Maximum Number of Operations With the Same Score II](maximum-number-of-operations-with-the-same-score-ii.md) (`maximum-number-of-operations-with-the-same-score-ii`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Maximum Number of Points From Grid Queries](maximum-number-of-points-from-grid-queries.md) (`maximum-number-of-points-from-grid-queries`) · takes [Frontier exploration](../Concepts/FrontierExploration.md) / Priority order
@@ -1278,6 +1299,7 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Most Stones Removed with Same Row or Column](most-stones-removed-with-same-row-or-column.md) (`most-stones-removed-with-same-row-or-column`) · takes [Equivalence partition](../Concepts/PartitionMaintenance.md) / Keyed identities
 - [My Calendar I](my-calendar-i.md) (`my-calendar-i`) · takes [Ordered set](../Concepts/OrderedSet.md) / Nearest value
 - [My Calendar II](my-calendar-ii.md) (`my-calendar-ii`) · takes [Ordered set](../Concepts/OrderedSet.md) / Nearest value
+- [My Calendar III](my-calendar-iii.md) (`my-calendar-iii`) · takes [Prefix difference](../Concepts/PrefixDifference.md) / Event-sweep delta totals
 - [N-Queens](n-queens.md) (`n-queens`) · takes [Backtracking search](../Concepts/BacktrackingSearch.md) / Every solution; [Exact cover search](../Concepts/ExactCoverSearch.md) / Every cover
 - [N-Queens II](n-queens-ii.md) (`n-queens-ii`) · takes [Backtracking search](../Concepts/BacktrackingSearch.md) / Every solution; [Exact cover search](../Concepts/ExactCoverSearch.md) / Every cover
 - [N-th Tribonacci Number](n-th-tribonacci-number.md) (`n-th-tribonacci-number`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
@@ -1394,6 +1416,7 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Regions Cut By Slashes](regions-cut-by-slashes.md) (`regions-cut-by-slashes`) · takes [Equivalence partition](../Concepts/PartitionMaintenance.md) / Dense identities
 - [Regular Expression Matching](regular-expression-matching.md) (`regular-expression-matching`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Remove Boxes](remove-boxes.md) (`remove-boxes`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
+- [Remove Colored Pieces if Both Neighbors are the Same Color](remove-colored-pieces-if-both-neighbors-are-the-same-color.md) (`remove-colored-pieces-if-both-neighbors-are-the-same-color`) · takes [Adversarial search](../Concepts/AdversarialSearch.md) / Move-budget comparison
 - [Remove Duplicate Letters](remove-duplicate-letters.md) (`remove-duplicate-letters`) · takes [Candidate dominance](../Concepts/CandidateDominance.md) / Monotone selection
 - [Remove Invalid Parentheses](remove-invalid-parentheses.md) (`remove-invalid-parentheses`) · takes [Frontier exploration](../Concepts/FrontierExploration.md) / Level order
 - [Remove K Digits](remove-k-digits.md) (`remove-k-digits`) · takes [Candidate dominance](../Concepts/CandidateDominance.md) / Monotone selection
@@ -1441,6 +1464,7 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Sliding Window Median](sliding-window-median.md) (`sliding-window-median`) · takes [Priority queue](../Concepts/PriorityQueue.md) / Lazy removal
 - [Smallest K-Length Subsequence With Occurrences of a Letter](smallest-k-length-subsequence-with-occurrences-of-a-letter.md) (`smallest-k-length-subsequence-with-occurrences-of-a-letter`) · takes [Candidate dominance](../Concepts/CandidateDominance.md) / Monotone selection
 - [Smallest Missing Genetic Value in Each Subtree](smallest-missing-genetic-value-in-each-subtree.md) (`smallest-missing-genetic-value-in-each-subtree`) · takes [Tree fold](../Concepts/TreeFold.md) / Subtree missing value
+- [Smallest Palindromic Rearrangement I](smallest-palindromic-rearrangement-i.md) (`smallest-palindromic-rearrangement-i`) · takes [Suffix text index](../Concepts/SuffixTextIndex.md) / Palindrome half mirror
 - [Smallest Palindromic Rearrangement II](smallest-palindromic-rearrangement-ii.md) (`smallest-palindromic-rearrangement-ii`) · takes [Backtracking search](../Concepts/BacktrackingSearch.md) / Every solution
 - [Smallest String With Swaps](smallest-string-with-swaps.md) (`smallest-string-with-swaps`) · takes [Equivalence partition](../Concepts/PartitionMaintenance.md) / Dense identities
 - [Smallest Subtree with all the Deepest Nodes](smallest-subtree-with-all-the-deepest-nodes.md) (`smallest-subtree-with-all-the-deepest-nodes`) · takes [Binary-tree fold](../Concepts/BinaryTreeFold.md) / Deepest leaves subtree

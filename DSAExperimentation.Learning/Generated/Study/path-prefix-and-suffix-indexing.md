@@ -83,6 +83,10 @@ structure it uses.
 
 - [Minimum Number of Moves to Make Palindrome](https://leetcode.com/problems/minimum-number-of-moves-to-make-palindrome/) · [study page](../Problems/minimum-number-of-moves-to-make-palindrome.md)
 
+### Palindrome half mirror
+
+- [Smallest Palindromic Rearrangement I](https://leetcode.com/problems/smallest-palindromic-rearrangement-i/) · [study page](../Problems/smallest-palindromic-rearrangement-i.md)
+
 ### Palindrome radii
 
 - [Longest Palindromic Substring](https://leetcode.com/problems/longest-palindromic-substring/) · [study page](../Problems/longest-palindromic-substring.md)

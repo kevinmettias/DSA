@@ -244,7 +244,9 @@ public sealed partial class SliceWalkTests
                 ("cycle-length-queries-in-a-tree", TreeFold.HeapParentIndexWalk),
                 ("smallest-missing-genetic-value-in-each-subtree", TreeFold.SubtreeMissingValue),
                 ("number-of-ways-to-reconstruct-a-tree", TreeFold.AncestorRelationValidation),
-                ("kth-ancestor-of-a-tree-node", TreeFold.BinaryLiftingAncestor)),
+                ("kth-ancestor-of-a-tree-node", TreeFold.BinaryLiftingAncestor),
+                ("find-the-k-th-character-in-string-game-ii", TreeFold.ImplicitDoublingTrace),
+                ("k-th-symbol-in-grammar", TreeFold.ImplicitDoublingTrace)),
             ApplicationLinesOf(typeof(TreeFold)));
         Assert.Equal(
             LinesOf(
@@ -424,6 +426,8 @@ public sealed partial class SliceWalkTests
             .Append("number-of-ways-to-reconstruct-a-tree")
             .Append("kth-ancestor-of-a-tree-node")
             .Append("merge-bsts-to-create-single-bst")
+            .Append("find-the-k-th-character-in-string-game-ii")
+            .Append("k-th-symbol-in-grammar")
             .Order(StringComparer.Ordinal)
             .ToList();
         var curatedSlugs = CuratedProblems.All

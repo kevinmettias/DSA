@@ -130,4 +130,13 @@ internal sealed record SuffixTextIndex : Concept
         Title = "Palindrome greedy swaps",
         Change = "outer characters are matched against the nearest equal occurrence from the opposite end, charging each adjacent swap as it walks inward",
     };
+
+    // Letter counts yield half of each letter in ascending order as the left half, one odd
+    // letter as the center, and the reversed left half as the mirrored right half.
+    public static Variation PalindromeHalfMirror { get; } = new()
+    {
+        Concept = typeof(SuffixTextIndex),
+        Title = "Palindrome half mirror",
+        Change = "halved letter counts build the ascending left half, one odd letter sits at the center, and mirroring the half supplies the right side",
+    };
 }

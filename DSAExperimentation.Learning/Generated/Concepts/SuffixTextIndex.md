@@ -271,6 +271,12 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= s.length <= 2000; s consists only of lowercase English letters.; s can be converted to a palindrome using a finite number of moves.
   - `MinMovesByIndexedSequenceSwap` [no role] — judged 67, differential 0, execution only 0, not applicable 0, skipped 38, failed 0
 
+### Palindrome half mirror
+
+- **[Smallest Palindromic Rearrangement I](../Problems/smallest-palindromic-rearrangement-i.md)** (`smallest-palindromic-rearrangement-i`)
+  - constraints: 1 <= s.length <= 10^5; s consists of lowercase English letters.; s is guaranteed to be palindromic.
+  - `RearrangeByCharArrayReverse` [no role] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 ### Palindrome radii
 
 - **[Longest Palindromic Substring](../Problems/longest-palindromic-substring.md)** (`longest-palindromic-substring`)

@@ -282,9 +282,17 @@ strategies whose code reaches it, or both.
   - constraints: 2 <= k <= 9; 1 <= n <= 60
   - `CombinationsByBacktrackEngine` [no role] — judged 57, differential 0, execution only 0, not applicable 0, skipped 5, failed 0
 
+- **[Count K-Subsequences of a String With Maximum Beauty](../Problems/count-k-subsequences-of-a-string-with-maximum-beauty.md)** (`count-k-subsequences-of-a-string-with-maximum-beauty`)
+  - constraints: 1 <= s.length <= 2 * 10^5; 1 <= k <= s.length; s consists only of lowercase English letters.
+  - `CountByBruteForceCombinations` [no role] — judged 4, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 - **[Count the Number of Computer Unlocking Permutations](../Problems/count-the-number-of-computer-unlocking-permutations.md)** (`count-the-number-of-computer-unlocking-permutations`)
   - constraints: 2 <= complexity.length <= 10^5; 1 <= complexity[i] <= 10^9
   - `CountUnlockingPermutationsByBacktracking` [no role] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Count the Number of Infection Sequences](../Problems/count-the-number-of-infection-sequences.md)** (`count-the-number-of-infection-sequences`)
+  - constraints: 2 <= n <= 10^5; 1 <= sick.length <= n - 1; 0 <= sick[i] <= n - 1; sick is sorted in increasing order.
+  - `CountSequencesByBruteForceSimulation` [no role] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Expression Add Operators](../Problems/expression-add-operators.md)** (`expression-add-operators`)
   - constraints: 1 <= num.length <= 10; num consists of only digits.; -2^31 <= target <= 2^31 - 1
@@ -309,6 +317,10 @@ strategies whose code reaches it, or both.
 - **[Letter Combinations of a Phone Number](../Problems/letter-combinations-of-a-phone-number.md)** (`letter-combinations-of-a-phone-number`)
   - constraints: 1 <= digits.length <= 4; digits[i] is a digit in the range ['2', '9'].
   - `LetterCombinationsByBacktracking` [no role] — judged 75, differential 0, execution only 0, not applicable 0, skipped 4, failed 0
+
+- **[Maximum Median Sum of Subsequences of Size 3](../Problems/maximum-median-sum-of-subsequences-of-size-3.md)** (`maximum-median-sum-of-subsequences-of-size-3`)
+  - constraints: 1 <= nums.length <= 5 * 10^5; nums.length % 3 == 0; 1 <= nums[i] <= 10^9
+  - `MaximumMedianSumByBruteForce` [no role] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Maximum Product of the Length of Two Palindromic Subsequences](../Problems/maximum-product-of-the-length-of-two-palindromic-subsequences.md)** (`maximum-product-of-the-length-of-two-palindromic-subsequences`)
   - constraints: 2 <= s.length <= 12; s consists of lowercase English letters only.

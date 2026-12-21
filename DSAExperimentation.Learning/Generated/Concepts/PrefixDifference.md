@@ -213,6 +213,12 @@ strategies whose code reaches it, or both.
 
 ## Problems
 
+### Event-sweep delta totals
+
+- **[My Calendar III](../Problems/my-calendar-iii.md)** (`my-calendar-iii`)
+  - constraints: 0 <= startTime < endTime <= 10^9; At most 400 calls will be made to book.
+  - `CreateByHashMapMergeSortSweep` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 ### Prefix totals
 
 - **[Continuous Subarray Sum](../Problems/continuous-subarray-sum.md)** (`continuous-subarray-sum`)

@@ -459,6 +459,12 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= s.length <= 10^5; s consists only of lowercase English letters.
   - `CanAliceWinByGameSearch` [no role] — judged 82, differential 0, execution only 0, not applicable 0, skipped 39, failed 0
 
+### Move-budget comparison
+
+- **[Remove Colored Pieces if Both Neighbors are the Same Color](../Problems/remove-colored-pieces-if-both-neighbors-are-the-same-color.md)** (`remove-colored-pieces-if-both-neighbors-are-the-same-color`)
+  - constraints: 1 <= colors.length <= 10^5; colors consists of only the letters 'A' and 'B'
+  - `CanAliceWinByRunLengthCounting` [no role] — judged 182, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 ## Proposed applications
 
 - none

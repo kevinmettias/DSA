@@ -716,6 +716,18 @@ using DSAExperimentation.LeetCode.Solutions.PermutationsIV;
 using DSAExperimentation.LeetCode.Solutions.NumberOfPossibleSetsOfClosingBranches;
 using DSAExperimentation.LeetCode.Solutions.MinimumNumberOfMovesToMakePalindrome;
 using DSAExperimentation.LeetCode.Solutions.ProductOfTheLastKNumbers;
+using DSAExperimentation.LeetCode.Solutions.LongestValidParentheses;
+using DSAExperimentation.LeetCode.Solutions.CountTheNumberOfInfectionSequences;
+using DSAExperimentation.LeetCode.Solutions.MaximumMedianSumOfSubsequencesOfSizeThree;
+using DSAExperimentation.LeetCode.Solutions.CountKSubsequencesOfAStringWithMaximumBeauty;
+using DSAExperimentation.LeetCode.Solutions.SmallestPalindromicRearrangementI;
+using DSAExperimentation.LeetCode.Solutions.RemoveColoredPiecesIfBothNeighborsAreTheSameColor;
+using DSAExperimentation.LeetCode.Solutions.MaximumEleganceOfAKLengthSubsequence;
+using DSAExperimentation.LeetCode.Solutions.MaximumNumberOfGroupsWithIncreasingLength;
+using DSAExperimentation.LeetCode.Solutions.LongestBinarySubsequenceLessThanOrEqualToK;
+using DSAExperimentation.LeetCode.Solutions.FindTheKthCharacterInStringGameII;
+using DSAExperimentation.LeetCode.Solutions.KthSymbolInGrammar;
+using DSAExperimentation.LeetCode.Solutions.MyCalendarIII;
 
 namespace DSAExperimentation.Learning.Model;
 
@@ -1447,5 +1459,17 @@ internal static class CuratedProblems
         typeof(NumberOfPossibleSetsOfClosingBranchesSolution),
         typeof(MinimumNumberOfMovesToMakePalindromeSolution),
         typeof(ProductOfTheLastKNumbersSolution),
+        typeof(LongestValidParenthesesSolution),
+        typeof(CountTheNumberOfInfectionSequencesSolution),
+        typeof(MaximumMedianSumOfSubsequencesOfSizeThreeSolution),
+        typeof(CountKSubsequencesOfAStringWithMaximumBeautySolution),
+        typeof(SmallestPalindromicRearrangementISolution),
+        typeof(RemoveColoredPiecesIfBothNeighborsAreTheSameColorSolution),
+        typeof(MaximumEleganceOfAKLengthSubsequenceSolution),
+        typeof(MaximumNumberOfGroupsWithIncreasingLengthSolution),
+        typeof(LongestBinarySubsequenceLessThanOrEqualToKSolution),
+        typeof(FindTheKthCharacterInStringGameIISolution),
+        typeof(KthSymbolInGrammarSolution),
+        typeof(MyCalendarIIISolution),
     ];
 }

@@ -32,6 +32,10 @@ applications group under each concept's variations, named for the search each pa
 - [Stone Game VIII](https://leetcode.com/problems/stone-game-viii/) · [study page](../Problems/stone-game-viii.md)
 - [Vowels Game in a String](https://leetcode.com/problems/vowels-game-in-a-string/) · [study page](../Problems/vowels-game-in-a-string.md)
 
+### Move-budget comparison
+
+- [Remove Colored Pieces if Both Neighbors are the Same Color](https://leetcode.com/problems/remove-colored-pieces-if-both-neighbors-are-the-same-color/) · [study page](../Problems/remove-colored-pieces-if-both-neighbors-are-the-same-color.md)
+
 ### Window pruning
 
 - none

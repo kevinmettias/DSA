@@ -94,4 +94,22 @@ internal sealed record CandidateDominance : Concept
         Title = "Interval boundary sweep",
         Change = "each element reaches to its last occurrence and the furthest end seen so far closes a partition boundary where it meets the scan index",
     };
+
+    // Candidates are sorted by value, the best prefix is selected, and a later candidate from
+    // an unrepresented category swaps in for the weakest duplicate only when the objective improves.
+    public static Variation SortedSwapSelection { get; } = new()
+    {
+        Concept = typeof(CandidateDominance),
+        Title = "Sorted swap selection",
+        Change = "after sorting by value the best prefix is kept, and later unrepresented candidates swap out the weakest duplicate when the combined objective improves",
+    };
+
+    // Arriving candidates accumulate into a running capacity pool, and each candidate is accepted
+    // when its required weight fits the pool, spending that weight and carrying the rest forward.
+    public static Variation BudgetedGreedySelection { get; } = new()
+    {
+        Concept = typeof(CandidateDominance),
+        Title = "Budgeted greedy selection",
+        Change = "candidates accumulate into a running capacity pool and each is accepted when its cost fits, spending that cost and carrying the surplus forward",
+    };
 }

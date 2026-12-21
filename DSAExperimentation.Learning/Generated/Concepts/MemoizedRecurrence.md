@@ -577,6 +577,10 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= coins.length <= 12; 1 <= coins[i] <= 2^31 - 1; 0 <= amount <= 10^4
   - `FewestCoinsByTabulation` [Reference] — judged 116, differential 0, execution only 0, not applicable 0, skipped 9, failed 0
 
+- **[Longest Valid Parentheses](../Problems/longest-valid-parentheses.md)** (`longest-valid-parentheses`)
+  - constraints: 0 <= s.length <= 3 * 10^4; s[i] is '(', or ')'.
+  - `LengthByDynamicProgrammingArray` [no role] — judged 133, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 ### Dense states
 
 - **[Count K-Reducible Numbers Less Than N](../Problems/count-k-reducible-numbers-less-than-n.md)** (`count-k-reducible-numbers-less-than-n`)

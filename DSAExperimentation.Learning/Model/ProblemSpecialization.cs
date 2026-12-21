@@ -728,6 +728,18 @@ using DSAExperimentation.LeetCode.Solutions.PermutationsIV;
 using DSAExperimentation.LeetCode.Solutions.NumberOfPossibleSetsOfClosingBranches;
 using DSAExperimentation.LeetCode.Solutions.MinimumNumberOfMovesToMakePalindrome;
 using DSAExperimentation.LeetCode.Solutions.ProductOfTheLastKNumbers;
+using DSAExperimentation.LeetCode.Solutions.LongestValidParentheses;
+using DSAExperimentation.LeetCode.Solutions.CountTheNumberOfInfectionSequences;
+using DSAExperimentation.LeetCode.Solutions.MaximumMedianSumOfSubsequencesOfSizeThree;
+using DSAExperimentation.LeetCode.Solutions.CountKSubsequencesOfAStringWithMaximumBeauty;
+using DSAExperimentation.LeetCode.Solutions.SmallestPalindromicRearrangementI;
+using DSAExperimentation.LeetCode.Solutions.RemoveColoredPiecesIfBothNeighborsAreTheSameColor;
+using DSAExperimentation.LeetCode.Solutions.MaximumEleganceOfAKLengthSubsequence;
+using DSAExperimentation.LeetCode.Solutions.MaximumNumberOfGroupsWithIncreasingLength;
+using DSAExperimentation.LeetCode.Solutions.LongestBinarySubsequenceLessThanOrEqualToK;
+using DSAExperimentation.LeetCode.Solutions.FindTheKthCharacterInStringGameII;
+using DSAExperimentation.LeetCode.Solutions.KthSymbolInGrammar;
+using DSAExperimentation.LeetCode.Solutions.MyCalendarIII;
 
 namespace DSAExperimentation.Learning.Model;
 
@@ -5622,6 +5634,97 @@ internal static class ProblemSpecializations
             "O(1) time per operation, O(n) space",
             "Multiplication is invertible for non-zero entries, so two prefix product totals give any suffix window product in constant time, while a zero resets the history to avoid division by zero.",
             "Multiplying the last k values on every query is O(k); a segment tree supports updates and range products in O(log n) but carries unnecessary machinery when only appends occur."),
+        MemoizedEntry(
+            typeof(LongestValidParenthesesSolution),
+            "dp[i] = dp[i-1] + 2 + dp[open-1] when the matching open parenthesis closes at open = i - dp[i-1] - 1",
+            "Compute the longest well-formed parenthesis substring by filling dp left to right"),
+        BacktrackingEntry(
+            typeof(CountTheNumberOfInfectionSequencesSolution),
+            "Extend the infected set by choosing any frontier child, recurse, and undo to count every legal infection order",
+            "Count the distinct orders in which remaining children can become infected from the initial sick set",
+            "O(number of valid sequences) time, O(n) space",
+            "Each infection order is a partial assignment grown one frontier child at a time, so choose-recurse-unchoose enumerates every sequence exactly once.",
+            "The combinatorial run-length formula counts the same orders in O(n) using factorials and powers of two; explicit backtracking is exponential and only serves as the baseline."),
+        BacktrackingEntry(
+            typeof(MaximumMedianSumOfSubsequencesOfSizeThreeSolution),
+            "Choose triples of unused indices, score their median, recurse on the remaining elements, then unchoose and keep the best",
+            "Maximize the sum of medians collected by repeatedly removing triples from the array",
+            "O(n! / (3!^(n/3) (n/3)!)) time, O(n) space",
+            "Every partition into triples is a sequence of partial triple choices with undo, so exhaustive backtracking explores the complete choice space and returns the exact best sum.",
+            "Sorting and summing every other element from the one-third mark solves it in O(n log n); enumerating triple partitions is only a correctness baseline."),
+        BacktrackingEntry(
+            typeof(CountKSubsequencesOfAStringWithMaximumBeautySolution),
+            "Choose increasing distinct character indices of size k, score summed frequency, track best beauty and count, then unchoose",
+            "Count index-subsequences of length k with pairwise distinct characters and maximum beauty",
+            "O(C(distinct, k)) time, O(k) space",
+            "A size-k subset of distinct characters is built one choice at a time with choose-recurse-unchoose, so every candidate set is visited once and the maximizing sets are counted.",
+            "Sorting frequencies descending and multiplying grouped combinations solves it in O(n log n) without exploring every subset."),
+        SuffixIndexEntry(
+            typeof(SmallestPalindromicRearrangementISolution),
+            "Count letters, build the ascending left half from halved counts, place the odd letter at the center, and mirror the left half for the right side",
+            "Find the lexicographically smallest palindromic rearrangement of a palindrome",
+            "O(n + alphabet) time, O(n) space",
+            "Every palindromic permutation is determined by its left half and an optional middle odd letter; taking the smallest available letters for the half gives the lexicographically smallest whole.",
+            "Trying permutations of the input is factorial; a priority queue of letters adds unnecessary structure when the alphabet is fixed and counts can be scanned in order."),
+        AdversarialEntry(
+            typeof(RemoveColoredPiecesIfBothNeighborsAreTheSameColorSolution),
+            "Count each color's removable interior run positions and return whether Alice's move budget exceeds Bob's",
+            "Decide whether the first player wins by removing interior pieces of runs of their own color",
+            "O(n) time, O(1) space",
+            "A move only removes an interior piece of a same-color run and never affects the other player's moves, so each run of length L contributes exactly max(L - 2, 0) independent moves and the larger budget wins.",
+            "Simulating the game move by move on a list is O(n^2); minimax over the shared state space is unnecessary once independence of the two move budgets is observed."),
+        CandidateDominanceEntry(
+            typeof(MaximumEleganceOfAKLengthSubsequenceSolution),
+            "Sort items by profit descending, take the top k, store duplicate-category profits in a stack, and swap in later new-category items for the smallest duplicate while tracking best elegance",
+            "Maximize profit sum plus the square of distinct category count over k-item subsequences",
+            "O(n log n) time, O(n) space",
+            "The top k profits maximize the linear part; any improvement in distinct categories must swap in a later new category for the least profit already duplicated, and sorted order makes the most recently stacked duplicate the smallest.",
+            "Exhaustive selection of k items is combinatorial; a heap of taken profits can also supply the smallest duplicate but a stack suffices because profits arrive in descending order.",
+            "Sorted profit array plus seen-category set and LIFO stack of duplicate profits",
+            "Take the first k items, then scan the rest and swap each new category in for the top duplicate while maximizing total plus distinct-count squared",
+            "Recomputing all k-subset elegance values, sorting the selected set per swap candidate"),
+        CandidateDominanceEntry(
+            typeof(MaximumNumberOfGroupsWithIncreasingLengthSolution),
+            "Sort usage limits ascending, accumulate available uses, and form the next group of size neededSize whenever the pool can pay it",
+            "Find the maximum number of groups of strictly increasing sizes from per-index usage limits",
+            "O(n log n) time, O(n) space",
+            "Low-capacity limits are best spent on early small groups while large-capacity indices carry over; after sorting, a single running pool decides greedily when the next group's cost is affordable.",
+            "Backtracking over all group assignments is exponential; sorting dominates and an insertion sort baseline gives the same greedy sweep at O(n^2).",
+            "Sorted limits plus running capacity pool and next required group size",
+            "Add each limit to the pool, and when the pool reaches the required size accept the group, spend its size, and increment the requirement",
+            "Enumerating group assignments, unmatched unsorted limits"),
+        CandidateDominanceEntry(
+            typeof(LongestBinarySubsequenceLessThanOrEqualToKSolution),
+            "Scan bits right to left; accept every zero for free and accept a one while its power-of-two weight still fits the budget",
+            "Find the longest subsequence of a binary string whose binary value is at most k",
+            "O(n) time, O(1) space",
+            "Reading right to left assigns each one its exact positional weight; zeros add length with no value, and a one is worth taking whenever its weight fits the remaining budget because later more significant ones cost more.",
+            "Enumerating all 2^n subsequences checks every selection but is exponential; a left-to-right scan must know how many trailing characters will follow before pricing a one.",
+            "Single right-to-left scan with running value, budget, and positional power",
+            "Consider each bit in reverse order: take zeros unconditionally and ones while value plus the bit weight stays within maxValue",
+            "Subset mask enumeration and full value recomputation per subsequence"),
+        TreeVariationEntry(
+            typeof(FindTheKthCharacterInStringGameIISolution),
+            "Track the length each doubling operation produces, then fold the target position backward through the implicit expansion tree summing the shifts from rounds whose second half was taken",
+            "Find the k-th character after repeated unchanged or alphabet-shifted doublings",
+            "O(n) time, O(n) space",
+            "Each operation appends a copy of the current word, so the character at any final position descends along one path through the implicit binary expansion tree; folding the position backward through the recorded lengths yields the seed plus accumulated shifts.",
+            "Materializing the word doubles its length each round and becomes infeasible; forward construction of only the needed prefix still tracks exponential length if operations are many."),
+        TreeVariationEntry(
+            typeof(KthSymbolInGrammarSolution),
+            "Recursively halve the symbol index to its parent in the previous row and flip the parent symbol exactly when the index sits in the second half of its expansion",
+            "Find the symbol at a position in the n-th grammar row generated by replacing 0 with 01 and 1 with 10",
+            "O(n) time, O(n) recursion depth",
+            "Each row doubles every parent symbol into two complementary children, so the position's ancestry is one root path in the implicit expansion tree and each second-half choice flips the inherited bit.",
+            "Building every row materializes 2^(n-1) symbols; an iterative loop over the halved index computes the same parity in O(n) time and O(1) space."),
+        PrefixEntry(
+            typeof(MyCalendarIIISolution),
+            "Store +1 at each interval start and -1 at its end, then sort event coordinates and take the maximum running prefix sum",
+            "Support bookings and report the maximum number of simultaneously overlapping intervals after each booking",
+            "Hash map of coordinate deltas sorted and prefix-summed on each query",
+            "O(q log q) time per booking for q distinct event points, O(q) space",
+            "Overlap count at any coordinate is the prefix sum of start and end deltas in sorted coordinate order, so its high-water mark is the maximum simultaneous overlap.",
+            "Rescanning every recorded start against every booking is O(q^2) per call; an ordered map with lazy max aggregation updates in O(log q) when available."),
     ];
 
     internal static ProblemSpecialization? Of(Type solutionType) =>

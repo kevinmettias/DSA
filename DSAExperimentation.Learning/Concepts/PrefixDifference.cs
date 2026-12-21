@@ -20,4 +20,13 @@ internal sealed record PrefixDifference : Concept
         Title = "Prefix totals",
         Change = "one running total per position is stored once, so every range is the upper total with the lower total inverted out of it",
     };
+
+    // Start and end events are sorted by coordinate and folded into a running prefix sum
+    // whose high-water mark is the maximum simultaneous overlap.
+    public static Variation EventSweepDeltaTotals { get; } = new()
+    {
+        Concept = typeof(PrefixDifference),
+        Title = "Event-sweep delta totals",
+        Change = "sorted coordinate events are accumulated as a running prefix sum whose high-water mark is the maximum simultaneous overlap",
+    };
 }

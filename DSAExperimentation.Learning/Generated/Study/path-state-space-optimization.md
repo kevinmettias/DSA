@@ -22,6 +22,7 @@ with frontier exploration, as the architecture's overlapping families intend.
 ### Ascending tabulation
 
 - [Coin Change](https://leetcode.com/problems/coin-change/) · [study page](../Problems/coin-change.md)
+- [Longest Valid Parentheses](https://leetcode.com/problems/longest-valid-parentheses/) · [study page](../Problems/longest-valid-parentheses.md)
 
 ### Dense states
 

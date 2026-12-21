@@ -77,4 +77,13 @@ internal sealed record AdversarialSearch : Concept
         Title = "Window pruning",
         Change = "a value's window prunes every remaining move whose result cannot change the answer",
     };
+
+    // Each player's moves are independent of the other's pieces, so counting how many moves
+    // each player can ever make decides the winner when the starting player runs out first.
+    public static Variation MoveBudgetComparison { get; } = new()
+    {
+        Concept = typeof(AdversarialSearch),
+        Title = "Move-budget comparison",
+        Change = "each player's possible moves depend only on their own pieces, so comparing the two move budgets decides the alternating game",
+    };
 }
