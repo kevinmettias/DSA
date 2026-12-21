@@ -128,6 +128,7 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Closest Divisors](closest-divisors.md) — Find the two integers whose product is closest to num+1 or num+2
 - [Closest Prime Numbers in Range](closest-prime-numbers-in-range.md) — Find the two closest primes in a given interval
 - [Convert Binary Number in a Linked List to Integer](convert-binary-number-in-a-linked-list-to-integer.md) — Convert a linked list of binary digits into its decimal value
+- [Count Anagrams](count-anagrams.md) — Count anagrams of every word in a sentence concatenated together
 - [Count Primes](count-primes.md) — Count the number of primes strictly less than n
 - [Distribute Candies Among Children I](distribute-candies-among-children-i.md) — Count ways to distribute candies among three children with each child receiving at most a limit
 - [Distribute Candies Among Children II](distribute-candies-among-children-ii.md) — Count ways to distribute candies among three children with each child receiving at most a limit
@@ -135,9 +136,12 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Find Greatest Common Divisor of Array](find-greatest-common-divisor-of-array.md) — Find the greatest common divisor of the smallest and largest values in an array
 - [Finding 3-Digit Even Numbers](finding-3-digit-even-numbers.md) — Find all three-digit even numbers that can be formed from the given digits
 - [Four Divisors](four-divisors.md) — Sum the values that have exactly four positive divisors
+- [Integer to English Words](integer-to-english-words.md) — Convert a non-negative integer into its English words representation
 - [Maximum Prime Difference](maximum-prime-difference.md) — Find the maximum index distance between two prime values in the array
+- [Maximum Product of Word Lengths](maximum-product-of-word-lengths.md) — Find the maximum product of lengths of two words sharing no letter
 - [Minimum Cuts to Divide a Circle](minimum-cuts-to-divide-a-circle.md) — Find the minimum number of straight cuts needed to divide a circle into a given number of slices
 - [Mirror Reflection](mirror-reflection.md) — Determine which of the three receptors a laser beam reaches in a mirrored square room
+- [Multiply Strings](multiply-strings.md) — Multiply two non-negative integers represented as decimal strings
 - [Number of 1 Bits](number-of-1-bits.md) — Count the number of set bits in an unsigned integer's binary representation
 - [Number of Common Factors](number-of-common-factors.md) — Count positive integers dividing both given numbers
 - [Number of Digit One](number-of-digit-one.md) — Count the total number of digit one occurrences in all numbers from 1 to n
@@ -233,6 +237,19 @@ Each shared computation is stated once; every problem under it changes one aspec
 ### Character-sequence scanning and parsing
 
 - [Ambiguous Coordinates](ambiguous-coordinates.md) — Return all possible coordinate representations formed by splitting and parenthesizing wrapped digits
+- [Backspace String Compare](backspace-string-compare.md) — Decide whether two strings with backspace characters produce equal typed text
+- [Camelcase Matching](camelcase-matching.md) — Determine for each query whether the pattern matches it after inserting lowercase letters
+- [Complex Number Multiplication](complex-number-multiplication.md) — Multiply two complex numbers represented as strings and return the product as a string
+- [Faulty Keyboard](faulty-keyboard.md) — Compute the final string produced by a keyboard whose reversal key reverses everything typed so far
+- [Find the Sequence of Strings Appeared on the Screen](find-the-sequence-of-strings-appeared-on-the-screen.md) — Return every string shown on a screen that appends 'a' and increments its last character to reach a target
+- [Isomorphic Strings](isomorphic-strings.md) — Decide whether two strings are isomorphic under a one-to-one character mapping
+- [Longest Nice Substring](longest-nice-substring.md) — Find the longest substring containing both uppercase and lowercase of every letter
+- [Longest Substring with At Least K Repeating Characters](longest-substring-with-at-least-k-repeating-characters.md) — Find the longest substring where every character occurs at least k times
+- [Match Substring After Replacement](match-substring-after-replacement.md) — Decide whether a pattern matches a substring with allowed character replacements
+- [Minimum Number of Moves to Make Palindrome](minimum-number-of-moves-to-make-palindrome.md) — Find the minimum adjacent swaps to turn a string into a palindrome
+- [Number of Matching Subsequences](number-of-matching-subsequences.md) — Count how many candidate words are subsequences of a searched text
+- [Print Words Vertically](print-words-vertically.md) — Print words vertically one character column at a time with trailing spaces removed
+- [Solve the Equation](solve-the-equation.md) — Solve a linear equation in x given as a string and return its solution or no solution
 - [Sorting the Sentence](sorting-the-sentence.md) — Reorder a sentence whose words end in their one-based position digits
 - [Stamping The Sequence](stamping-the-sequence.md) — Find the sequence of stamp placements that builds a target string from an empty string
 - [Valid Palindrome](valid-palindrome.md) — Decide whether a string reads the same forwards and backwards ignoring non-alphanumeric characters and case
@@ -440,14 +457,58 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Delete Nodes From Linked List Present in Array](delete-nodes-from-linked-list-present-in-array.md) — Remove every node whose value appears in a given array
 - [Display Table of Food Orders in a Restaurant](display-table-of-food-orders-in-a-restaurant.md) — Format restaurant orders as a table with food items as columns and tables as rows
 - [Distinct Prime Factors of Product of Array](distinct-prime-factors-of-product-of-array.md) — Count the distinct prime factors of the product of all array elements
+- [First Unique Character in a String](first-unique-character-in-a-string.md) — Find the first non-repeating character's index in a string
+- [Group Anagrams](group-anagrams.md) — Group anagrams together from a list of words
+- [K Divisible Elements Subarrays](k-divisible-elements-subarrays.md) — Count distinct subarrays containing at most k elements divisible by a divisor
 - [Linked List Components](linked-list-components.md) — Count contiguous components of a linked list whose values all appear in a given set
 - [Merge Similar Items](merge-similar-items.md) — Merge two item lists, summing weights for shared values in increasing value order
 - [Missing Number](missing-number.md) — Find the single missing number in a permutation of 0..n
+- [Most Common Word](most-common-word.md) — Find the most frequent non-banned word in a paragraph
 - [N-Repeated Element in Size 2N Array](n-repeated-element-in-size-2n-array.md) — Find the value repeated n times in an array of 2n elements containing n other distinct values
+- [Prefix and Suffix Search](prefix-and-suffix-search.md) — Answer maximum-index word queries matching a given prefix and suffix
 - [Single Number](single-number.md) — Find the one value that appears once while every other value appears twice
 - [Single Number III](single-number-iii.md) — Find the two values appearing once while every other value appears twice
+- [Smallest Palindromic Rearrangement I](smallest-palindromic-rearrangement-i.md) — Find the lexicographically smallest palindromic rearrangement of a palindrome
 - [Two Sum](two-sum.md) — Find two indices whose values sum to a target
+- [Valid Anagram](valid-anagram.md) — Decide whether two strings are anagrams of each other
+- [Valid Sudoku](valid-sudoku.md) — Decide whether a Sudoku board has no duplicate digit in any row, column, or box
 - [X of a Kind in a Deck of Cards](x-of-a-kind-in-a-deck-of-cards.md) — Decide whether a deck can be partitioned into groups of equal size greater than one
+
+### Linear-time string matching and prefix/palindrome indexing
+
+- [Check if DFS Strings Are Palindromes](check-if-dfs-strings-are-palindromes.md) — Decide for each tree node whether its root-to-node characters form a palindrome
+- [Count Cells in Overlapping Horizontal and Vertical Substrings](count-cells-in-overlapping-horizontal-and-vertical-substrings.md) — Count cells covered by a pattern both horizontally and vertically
+- [Count Prefix and Suffix Pairs I](count-prefix-and-suffix-pairs-i.md) — Count index pairs where one word is both prefix and suffix of a later word
+- [Distinct Echo Substrings](distinct-echo-substrings.md) — Count distinct substrings of the form XX
+- [Find Beautiful Indices in the Given Array I](find-beautiful-indices-in-the-given-array-i.md) — Find indices in one string matching a pattern within distance of another's matches
+- [Find Beautiful Indices in the Given Array II](find-beautiful-indices-in-the-given-array-ii.md) — Find indices matching a pattern within distance of occurrences of another pattern
+- [Find the Index of the First Occurrence in a String](find-the-index-of-the-first-occurrence-in-a-string.md) — Find the first index where a pattern occurs in a text
+- [Find the Occurrence of First Almost Equal Substring](find-the-occurrence-of-first-almost-equal-substring.md) — Find the first substring equal to a pattern after at most one character replacement
+- [Form Array by Concatenating Subarrays of Another Array](form-array-by-concatenating-subarrays-of-another-array.md) — Decide whether groups can be concatenated in order to form nums
+- [Greatest Common Divisor of Strings](greatest-common-divisor-of-strings.md) — Find the longest string that divides two strings by repetition
+- [Lexicographically Smallest Generated String](lexicographically-smallest-generated-string.md) — Construct the lexicographically smallest string satisfying prefix and template constraints
+- [Longest Chunked Palindrome Decomposition](longest-chunked-palindrome-decomposition.md) — Split a string into the maximum number of mirrored chunks
+- [Longest Happy Prefix](longest-happy-prefix.md) — Return the longest prefix of a string that is also a suffix
+- [Longest Palindromic Substring](longest-palindromic-substring.md) — Return the longest palindromic substring
+- [Maximum Deletions on a String](maximum-deletions-on-a-string.md) — Maximize deletion operations on a string where each deletes a repeated prefix block
+- [Maximum Product of the Length of Two Palindromic Substrings](maximum-product-of-the-length-of-two-palindromic-substrings.md) — Maximize the product of lengths of two non-overlapping odd palindromic substrings
+- [Maximum Repeating Substring](maximum-repeating-substring.md) — Find the largest repeat count of a word occurring as a substring
+- [Minimum Number of Valid Strings to Form Target I](minimum-number-of-valid-strings-to-form-target-i.md) — Find the minimum number of valid words whose concatenation forms the target
+- [Minimum Number of Valid Strings to Form Target II](minimum-number-of-valid-strings-to-form-target-ii.md) — Find the minimum valid words concatenating to the target at larger scale
+- [Minimum Time to Revert Word to Initial State I](minimum-time-to-revert-word-to-initial-state-i.md) — Find the minimum seconds to revert a word to its initial state under chunk edits
+- [Minimum Time to Revert Word to Initial State II](minimum-time-to-revert-word-to-initial-state-ii.md) — Find the minimum seconds to revert a word to its initial state with per-second chunk typing
+- [Number of Subarrays That Match a Pattern I](number-of-subarrays-that-match-a-pattern-i.md) — Count subarrays whose adjacent comparisons match a pattern
+- [Number of Subarrays That Match a Pattern II](number-of-subarrays-that-match-a-pattern-ii.md) — Count subarrays whose adjacent comparisons match a pattern at scale
+- [Palindromic Substrings](palindromic-substrings.md) — Count all palindromic substrings
+- [Repeated String Match](repeated-string-match.md) — Find the minimum repeats of a string needed to contain a target pattern
+- [Repeated Substring Pattern](repeated-substring-pattern.md) — Decide whether a string is constructed by repeating a substring
+- [Rotate String](rotate-string.md) — Decide whether one string is a rotation of another
+- [Shortest Matching Substring](shortest-matching-substring.md) — Find the shortest substring matching a pattern with two star wildcards
+- [Shortest Palindrome](shortest-palindrome.md) — Prepend the fewest characters to make a string a palindrome
+- [String Matching in an Array](string-matching-in-an-array.md) — Find every word that is a substring of another word in the array
+- [String Transformation](string-transformation.md) — Count the rotation positions of a string that spell a target, then apply the closed-form walk count
+- [Substring Matching Pattern](substring-matching-pattern.md) — Decide whether a pattern with one wildcard star matches a substring
+- [Sum of Scores of Built Strings](sum-of-scores-of-built-strings.md) — Sum the prefix-match scores of all suffixes against the original string
 
 ### Linked-list traversal and pointer manipulation
 
@@ -1087,6 +1148,7 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Design an ATM Machine](design-an-atm-machine.md) — Implement an ATM that processes deposit and withdrawal requests against banknote counts
 - [Detect Squares](detect-squares.md) — Count how many axis-aligned squares can be formed from a dynamic multiset of points
 - [Encode and Decode TinyURL](encode-and-decode-tinyurl.md) — Encode a long URL into a short URL and decode it back
+- [Encrypt and Decrypt Strings](encrypt-and-decrypt-strings.md) — Support encrypting words and counting dictionary words that could decrypt to a ciphertext
 - [Frequency Tracker](frequency-tracker.md) — Implement a tracker supporting adding a number and querying whether any number has a given frequency
 - [Implement Queue using Stacks](implement-queue-using-stacks.md) — Implement a FIFO queue using only stack operations
 - [Implement Stack using Queues](implement-stack-using-queues.md) — Implement a LIFO stack using only queue operations
@@ -1100,70 +1162,11 @@ Each shared computation is stated once; every problem under it changes one aspec
 
 ### Suffix indexing over one text or a collection of words
 
-- [Backspace String Compare](backspace-string-compare.md) — Decide whether two strings with backspace characters produce equal typed text
-- [Camelcase Matching](camelcase-matching.md) — Determine for each query whether the pattern matches it after inserting lowercase letters
-- [Check if DFS Strings Are Palindromes](check-if-dfs-strings-are-palindromes.md) — Decide for each tree node whether its root-to-node characters form a palindrome
-- [Complex Number Multiplication](complex-number-multiplication.md) — Multiply two complex numbers represented as strings and return the product as a string
-- [Count Anagrams](count-anagrams.md) — Count anagrams of every word in a sentence concatenated together
-- [Count Cells in Overlapping Horizontal and Vertical Substrings](count-cells-in-overlapping-horizontal-and-vertical-substrings.md) — Count cells covered by a pattern both horizontally and vertically
-- [Count Prefix and Suffix Pairs I](count-prefix-and-suffix-pairs-i.md) — Count index pairs where one word is both prefix and suffix of a later word
-- [Distinct Echo Substrings](distinct-echo-substrings.md) — Count distinct substrings of the form XX
-- [Encrypt and Decrypt Strings](encrypt-and-decrypt-strings.md) — Support encrypting words and counting dictionary words that could decrypt to a ciphertext
-- [Faulty Keyboard](faulty-keyboard.md) — Compute the final string produced by a keyboard whose reversal key reverses everything typed so far
-- [Find Beautiful Indices in the Given Array I](find-beautiful-indices-in-the-given-array-i.md) — Find indices in one string matching a pattern within distance of another's matches
-- [Find Beautiful Indices in the Given Array II](find-beautiful-indices-in-the-given-array-ii.md) — Find indices matching a pattern within distance of occurrences of another pattern
-- [Find the Index of the First Occurrence in a String](find-the-index-of-the-first-occurrence-in-a-string.md) — Find the first index where a pattern occurs in a text
-- [Find the Occurrence of First Almost Equal Substring](find-the-occurrence-of-first-almost-equal-substring.md) — Find the first substring equal to a pattern after at most one character replacement
-- [Find the Sequence of Strings Appeared on the Screen](find-the-sequence-of-strings-appeared-on-the-screen.md) — Return every string shown on a screen that appends 'a' and increments its last character to reach a target
-- [First Unique Character in a String](first-unique-character-in-a-string.md) — Find the first non-repeating character's index in a string
-- [Form Array by Concatenating Subarrays of Another Array](form-array-by-concatenating-subarrays-of-another-array.md) — Decide whether groups can be concatenated in order to form nums
-- [Greatest Common Divisor of Strings](greatest-common-divisor-of-strings.md) — Find the longest string that divides two strings by repetition
-- [Group Anagrams](group-anagrams.md) — Group anagrams together from a list of words
-- [Integer to English Words](integer-to-english-words.md) — Convert a non-negative integer into its English words representation
-- [Isomorphic Strings](isomorphic-strings.md) — Decide whether two strings are isomorphic under a one-to-one character mapping
-- [K Divisible Elements Subarrays](k-divisible-elements-subarrays.md) — Count distinct subarrays containing at most k elements divisible by a divisor
 - [Last Substring in Lexicographical Order](last-substring-in-lexicographical-order.md) — Return the maximal suffix read from the final suffix-array entry
-- [Lexicographically Smallest Generated String](lexicographically-smallest-generated-string.md) — Construct the lexicographically smallest string satisfying prefix and template constraints
-- [Longest Chunked Palindrome Decomposition](longest-chunked-palindrome-decomposition.md) — Split a string into the maximum number of mirrored chunks
 - [Longest Common Suffix Queries](longest-common-suffix-queries.md) — Answer longest-common-suffix queries through a reversed-word trie
 - [Longest Duplicate Substring](longest-duplicate-substring.md) — Find the longest repeated substring from the suffix array's longest repeat
-- [Longest Happy Prefix](longest-happy-prefix.md) — Return the longest prefix of a string that is also a suffix
-- [Longest Nice Substring](longest-nice-substring.md) — Find the longest substring containing both uppercase and lowercase of every letter
-- [Longest Palindromic Substring](longest-palindromic-substring.md) — Return the longest palindromic substring
-- [Longest Substring with At Least K Repeating Characters](longest-substring-with-at-least-k-repeating-characters.md) — Find the longest substring where every character occurs at least k times
-- [Match Substring After Replacement](match-substring-after-replacement.md) — Decide whether a pattern matches a substring with allowed character replacements
-- [Maximum Deletions on a String](maximum-deletions-on-a-string.md) — Maximize deletion operations on a string where each deletes a repeated prefix block
-- [Maximum Product of Word Lengths](maximum-product-of-word-lengths.md) — Find the maximum product of lengths of two words sharing no letter
-- [Maximum Product of the Length of Two Palindromic Substrings](maximum-product-of-the-length-of-two-palindromic-substrings.md) — Maximize the product of lengths of two non-overlapping odd palindromic substrings
-- [Maximum Repeating Substring](maximum-repeating-substring.md) — Find the largest repeat count of a word occurring as a substring
-- [Minimum Number of Moves to Make Palindrome](minimum-number-of-moves-to-make-palindrome.md) — Find the minimum adjacent swaps to turn a string into a palindrome
-- [Minimum Number of Valid Strings to Form Target I](minimum-number-of-valid-strings-to-form-target-i.md) — Find the minimum number of valid words whose concatenation forms the target
-- [Minimum Number of Valid Strings to Form Target II](minimum-number-of-valid-strings-to-form-target-ii.md) — Find the minimum valid words concatenating to the target at larger scale
-- [Minimum Time to Revert Word to Initial State I](minimum-time-to-revert-word-to-initial-state-i.md) — Find the minimum seconds to revert a word to its initial state under chunk edits
-- [Minimum Time to Revert Word to Initial State II](minimum-time-to-revert-word-to-initial-state-ii.md) — Find the minimum seconds to revert a word to its initial state with per-second chunk typing
-- [Most Common Word](most-common-word.md) — Find the most frequent non-banned word in a paragraph
-- [Multiply Strings](multiply-strings.md) — Multiply two non-negative integers represented as decimal strings
-- [Number of Matching Subsequences](number-of-matching-subsequences.md) — Count how many candidate words are subsequences of a searched text
-- [Number of Subarrays That Match a Pattern I](number-of-subarrays-that-match-a-pattern-i.md) — Count subarrays whose adjacent comparisons match a pattern
-- [Number of Subarrays That Match a Pattern II](number-of-subarrays-that-match-a-pattern-ii.md) — Count subarrays whose adjacent comparisons match a pattern at scale
 - [Orderly Queue](orderly-queue.md) — Return the smallest rotation by suffix ordering of the doubled text
-- [Palindromic Substrings](palindromic-substrings.md) — Count all palindromic substrings
-- [Prefix and Suffix Search](prefix-and-suffix-search.md) — Answer maximum-index word queries matching a given prefix and suffix
-- [Print Words Vertically](print-words-vertically.md) — Print words vertically one character column at a time with trailing spaces removed
-- [Repeated String Match](repeated-string-match.md) — Find the minimum repeats of a string needed to contain a target pattern
-- [Repeated Substring Pattern](repeated-substring-pattern.md) — Decide whether a string is constructed by repeating a substring
-- [Rotate String](rotate-string.md) — Decide whether one string is a rotation of another
 - [Short Encoding of Words](short-encoding-of-words.md) — Find words not a proper suffix of another to minimize encoded length
-- [Shortest Matching Substring](shortest-matching-substring.md) — Find the shortest substring matching a pattern with two star wildcards
-- [Shortest Palindrome](shortest-palindrome.md) — Prepend the fewest characters to make a string a palindrome
-- [Smallest Palindromic Rearrangement I](smallest-palindromic-rearrangement-i.md) — Find the lexicographically smallest palindromic rearrangement of a palindrome
-- [Solve the Equation](solve-the-equation.md) — Solve a linear equation in x given as a string and return its solution or no solution
-- [String Matching in an Array](string-matching-in-an-array.md) — Find every word that is a substring of another word in the array
-- [String Transformation](string-transformation.md) — Count the rotation positions of a string that spell a target, then apply the closed-form walk count
-- [Substring Matching Pattern](substring-matching-pattern.md) — Decide whether a pattern with one wildcard star matches a substring
-- [Sum of Scores of Built Strings](sum-of-scores-of-built-strings.md) — Sum the prefix-match scores of all suffixes against the original string
-- [Valid Anagram](valid-anagram.md) — Decide whether two strings are anagrams of each other
-- [Valid Sudoku](valid-sudoku.md) — Decide whether a Sudoku board has no duplicate digit in any row, column, or box
 
 ### Trie-indexed prefix lookups over string keys
 

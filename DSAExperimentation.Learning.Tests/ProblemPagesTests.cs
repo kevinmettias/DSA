@@ -100,6 +100,22 @@ public sealed partial class ProblemPagesTests
     }
 
     [Fact]
+    public void Specializations_ForSuffixProblems_UseTheirActualStringChains()
+    {
+        var byName = ProblemSpecializations.All.ToDictionary(entry => entry.Solution.Name, StringComparer.Ordinal);
+
+        Assert.Equal("Hash-backed membership and frequency lookup", byName["GroupAnagramsSolution"].SharedComputation);
+        Assert.Equal("Hash-backed membership and frequency lookup", byName["ValidSudokuSolution"].SharedComputation);
+        Assert.Equal("Bounded integer arithmetic and enumeration", byName["MultiplyStringsSolution"].SharedComputation);
+        Assert.Equal("Bounded integer arithmetic and enumeration", byName["CountAnagramsSolution"].SharedComputation);
+        Assert.Equal("Character-sequence scanning and parsing", byName["SolveTheEquationSolution"].SharedComputation);
+        Assert.Equal("Character-sequence scanning and parsing", byName["BackspaceStringCompareSolution"].SharedComputation);
+        Assert.Equal("Linear-time string matching and prefix/palindrome indexing", byName["LongestHappyPrefixSolution"].SharedComputation);
+        Assert.Equal("Linear-time string matching and prefix/palindrome indexing", byName["PalindromicSubstringsSolution"].SharedComputation);
+        Assert.Equal("Suffix indexing over one text or a collection of words", byName["LongestDuplicateSubstringSolution"].SharedComputation);
+    }
+
+    [Fact]
     public void ProblemSpecializations_ModelTheFoldMemoizedTrieAndHeapSeries()
     {
         Assert.Equal(1105, ProblemSpecializations.All.Count);

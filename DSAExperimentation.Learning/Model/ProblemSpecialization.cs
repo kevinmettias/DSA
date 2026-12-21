@@ -1186,6 +1186,8 @@ internal static class ProblemSpecializations
         "Shortest-path relaxation over a non-negative weighted state graph";
     private const string SuffixIndexChain =
         "Suffix indexing over one text or a collection of words";
+    private const string StringPatternChain =
+        "Linear-time string matching and prefix/palindrome indexing";
     private const string ComponentDecompositionChain =
         "Graph component decomposition over reachability equivalence classes";
     private const string OrderedSetQueryChain =
@@ -4635,133 +4637,133 @@ internal static class ProblemSpecializations
             "O(n) time, O(w) or O(h) space",
             "The right side view projects each level to its rightmost node, which either level-order grouping or right-first DFS reports.",
             "A BFS level scan gives O(w) space; right-first DFS records the first visit per depth with O(h) stack."),
-        SuffixIndexEntry(
+        StringPatternEntry(
             typeof(LongestHappyPrefixSolution),
             "Prefix function's final value gives the longest proper prefix equal to a suffix",
             "Return the longest prefix of a string that is also a suffix",
             "O(n) time, O(n) space",
             "The prefix function at the last position is precisely the longest open border of the whole string, so one linear pass answers the query.",
             "Trying every border length is O(n^2); rolling hash can compare prefix and suffix in O(1) per length tested with O(log n) binary search."),
-        SuffixIndexEntry(
+        StringPatternEntry(
             typeof(RepeatedSubstringPatternSolution),
             "A string is periodic iff its length minus the final prefix-function value divides the length",
             "Decide whether a string is constructed by repeating a substring",
             "O(n) time, O(n) space",
             "The smallest period is n minus the longest border, and the string is a repetition exactly when that period divides n.",
             "Trying each divisor compares substrings repeatedly in O(n log n) or O(n^2); Z-function yields the same period test."),
-        SuffixIndexEntry(
+        StringPatternEntry(
             typeof(RepeatedStringMatchSolution),
             "Build repeated copies until the pattern's length is covered, then run KMP prefix-function search",
             "Find the minimum repeats of a string needed to contain a target pattern",
             "O(n + m) time, O(n + m) space",
             "A minimal repeat count never exceeds ceil(target / unit) + 1, so a bounded number of copies plus linear pattern search decides the minimum.",
             "Increasing the repeat count and calling substring search is simple but may repeat scans; hashing can test containment faster per probe."),
-        SuffixIndexEntry(
+        StringPatternEntry(
             typeof(RotateStringSolution),
             "Search goal inside doubled source with KMP prefix-function matching",
             "Decide whether one string is a rotation of another",
             "O(n) time, O(n) space",
             "Every rotation of source is a length-n substring of source + source, so one linear pattern search checks all rotations.",
             "Trying every rotation with direct comparison is O(n^2); rolling hash can compare rotation slices in O(n) with O(1) per shift."),
-        SuffixIndexEntry(
+        StringPatternEntry(
             typeof(ShortestPalindromeSolution),
             "Run the prefix function on text + '#' + reverse(text); the final value gives the longest palindromic prefix to mirror",
             "Prepend the fewest characters to make a string a palindrome",
             "O(n) time, O(n) space",
             "Shortest completion must mirror the suffix behind the longest palindromic prefix, and KMP's border table finds that prefix in linear time.",
             "Checking every prefix palindrome is O(n^2); Manacher radii find the longest palindromic prefix in O(n) as well."),
-        SuffixIndexEntry(
+        StringPatternEntry(
             typeof(LongestPalindromicSubstringSolution),
             "Manacher odd/even radius arrays find the largest palindrome span around every center",
             "Return the longest palindromic substring",
             "O(n) time, O(n) space",
             "Manacher radii encode the maximal palindrome at every center in one pass, so the longest substring is the maximum radius span.",
             "Expanding around every center is O(n^2) worst case; suffix/rolling-hash binary search is O(n log n) or expected O(n)."),
-        SuffixIndexEntry(
+        StringPatternEntry(
             typeof(PalindromicSubstringsSolution),
             "Sum odd and even Manacher radii contributions to count all palindromic substrings",
             "Count all palindromic substrings",
             "O(n) time, O(n) space",
             "Each center contributes one palindrome per radius value, so summing the Manacher radius arrays counts every occurrence once.",
             "Expanding around each center is O(n^2) worst case; hashing with binary search per center is O(n log n)."),
-        SuffixIndexEntry(
+        StringPatternEntry(
             typeof(MaximumProductOfTheLengthOfTwoPalindromicSubstringsSolution),
             "Manacher radii compute best prefix and suffix palindromes for every split, maximizing the product",
             "Maximize the product of lengths of two non-overlapping odd palindromic substrings",
             "O(n) time, O(n) space",
             "Every pair is separated by a split, so combining best palindrome ending at or before the split with best starting at or after gives the optimum.",
             "Expanding every center and checking pairs is O(n^2); hashing-based binary search per center is O(n log n)."),
-        SuffixIndexEntry(
+        StringPatternEntry(
             typeof(LongestChunkedPalindromeDecompositionSolution),
             "Rolling hashes compare prefix and suffix chunks as the left edge advances to detect chunk boundaries",
             "Split a string into the maximum number of mirrored chunks",
             "O(n) expected time, O(n) space",
             "The greedy longest-prefix/suffix equal chunk pair is optimal, and rolling hashes test candidate chunk equality in constant time.",
             "Directly comparing candidate chunks is O(n^2); rebuilding reversed strings is simpler but slower."),
-        SuffixIndexEntry(
+        StringPatternEntry(
             typeof(DistinctEchoSubstringsSolution),
             "Rolling hash values screen equal halves per start and length, with a set counting distinct echo substrings",
             "Count distinct substrings of the form XX",
             "O(n^2) time, O(n^2) space worst case with hashing; O(n^2 log n) sorting alternatives",
             "An echo substring is exactly a pair of equal adjacent halves, which rolling hashes check in O(1) per candidate start and half-length.",
             "Comparing substrings directly is O(n^3); suffix array LCP queries also test halves in O(1) after O(n log n) build."),
-        SuffixIndexEntry(
+        StringPatternEntry(
             typeof(MaximumDeletionsOnAStringSolution),
             "DP over suffix positions uses rolling hash to find the longest repeated prefix block for each split",
             "Maximize deletion operations on a string where each deletes a repeated prefix block",
             "O(n^2) time, O(n) space",
             "Every operation matches two adjacent equal chunks, and rolling hash makes each chunk equality check O(1) while DP memoizes the suffix best.",
             "Comparing chunks directly is O(n^3); suffix array with LCP could compare equal lengths in O(1) after preprocessing."),
-        SuffixIndexEntry(
+        StringPatternEntry(
             typeof(FindTheIndexOfTheFirstOccurrenceInAStringSolution),
             "Rolling hash of the needle is compared against each haystack window of matching length",
             "Find the first index where a pattern occurs in a text",
             "O(n + m) expected time, O(1) extra space",
             "A fixed-width window over the haystack is compared to the needle's hash in O(1), returning the first matching position after verification.",
             "KMP prefix-function search is deterministic O(n + m); direct substring comparison at every index is O(nm) worst case."),
-        SuffixIndexEntry(
+        StringPatternEntry(
             typeof(StringMatchingInAnArraySolution),
             "For each candidate word search every other word with KMP prefix-function matching",
             "Find every word that is a substring of another word in the array",
             "O(n^2 × maxLength) worst-case time with linear KMP searches, O(total length) space",
             "Containment is a pattern search inside each other string, and KMP makes each directed pair check linear in combined lengths.",
             "Naive substring comparison is O(n^2 × L^2); building a generalized suffix automaton answers all containment pairs in one build."),
-        SuffixIndexEntry(
+        StringPatternEntry(
             typeof(ShortestMatchingSubstringSolution),
             "KMP finds occurrences of each literal segment; binary search over match positions minimizes the window span",
             "Find the shortest substring matching a pattern with two star wildcards",
             "O((n + m) log n) time, O(n) space",
             "The two stars split the pattern into prefix, middle, and suffix literals; occurrence lists let binary search locate the tightest ordered triple.",
             "Brute-force substring and index-of checks over all starts is O(n^2); rolling hash can locate occurrences faster with collision risk."),
-        SuffixIndexEntry(
+        StringPatternEntry(
             typeof(SubstringMatchingPatternSolution),
             "KMP locates the prefix and suffix literal parts around the star, then a linear scan tests ordering",
             "Decide whether a pattern with one wildcard star matches a substring",
             "O(n + m) time, O(n) space",
             "The wildcard can absorb any gap, so a match exists exactly when a prefix occurrence starts before a suffix occurrence ends.",
             "Brute force over split positions is O(n^2); splitting on the star and calling substring search is simpler but allocates."),
-        SuffixIndexEntry(
+        StringPatternEntry(
             typeof(MaximumRepeatingSubstringSolution),
             "Grow repeated copies of the word and search the sequence with KMP prefix-function matching",
             "Find the largest repeat count of a word occurring as a substring",
             "O(n × answer) worst-case time, O(n) space",
             "Each repetition count is a linear pattern search for the growing word, and the first failure bounds the maximum.",
             "Binary search with rolling hash tests repeat counts in O(log n) probes; direct string contains is simpler but uses built-in scans."),
-        SuffixIndexEntry(
+        StringPatternEntry(
             typeof(FindBeautifulIndicesInTheGivenArrayISolution),
             "KMP finds all occurrences of both patterns, then two-pointer bounds check index distances",
             "Find indices in one string matching a pattern within distance of another's matches",
             "O(n + m + k) time, O(k) space",
             "Both pattern occurrence lists are sorted by index, so a two-pointer sweep checks the distance constraint without extra sorting.",
             "For each match scanning all other matches is O(k^2); rolling hash adds probabilistic equality but same occurrence lists."),
-        SuffixIndexEntry(
+        StringPatternEntry(
             typeof(FindTheOccurrenceOfFirstAlmostEqualSubstringSolution),
             "Z-function over pattern + separator + text gives prefix match lengths, with one mismatch allowed",
             "Find the first substring equal to a pattern after at most one character replacement",
             "O(n + m) time, O(n + m) space",
             "Allowing one mismatch means the match length plus one skips the mismatched character, which Z-values allow testing at every start in O(1).",
             "Brute force compares each start character-wise in O(nm); rolling hash with binary search also tests mismatches in O(n log m)."),
-        SuffixIndexEntry(
+        StringPatternEntry(
             typeof(LexicographicallySmallestGeneratedStringSolution),
             "The Z-function verifies that every required prefix constraint is satisfied at each chosen position",
             "Construct the lexicographically smallest string satisfying prefix and template constraints",
@@ -5091,28 +5093,28 @@ internal static class ProblemSpecializations
             typeof(MinimumTimeToMakeArraySumAtMostXSolution),
             "knapsack(time): zeroing selected indices at chosen times optimizes total reduction with rolling DP over sorted growth rates",
             "Find the earliest time to reduce array sum to a target by zeroing one element per second"),
-        SuffixIndexEntry(
+        StringPatternEntry(
             typeof(MinimumTimeToRevertWordToInitialStateISolution),
             "Z-function over word + '#' + word counts matching status prefixes to skip chunks in one second",
             "Find the minimum seconds to revert a word to its initial state under chunk edits",
             "O(n + m) time, O(n + m) space",
             "Each chunk can be applied simultaneously only where all status positions agree, which Z-function prefix matches test in O(1) per start.",
             "Brute-force simulation per second compares characters repeatedly; prefix-function hashing yields the same match lengths."),
-        SuffixIndexEntry(
+        StringPatternEntry(
             typeof(MinimumTimeToRevertWordToInitialStateIISolution),
             "Z-function over word + '#' + word tracks typed prefix match lengths for chunk updates per second",
             "Find the minimum seconds to revert a word to its initial state with per-second chunk typing",
             "O(n log n) or O(n) time depending on chunk match preprocessing, O(n) space",
             "The typed status is a prefix of the word, so Z-values measure how much of each chunk already matches when deleting or retyping.",
             "Scanning characters per second is O(n^2); rolling hash with binary search matches the same chunk boundaries."),
-        SuffixIndexEntry(
+        StringPatternEntry(
             typeof(MinimumNumberOfValidStringsToFormTargetISolution),
             "Compute the longest prefix of target matched by any valid word at each position with Z-function, then DP over matches",
             "Find the minimum number of valid words whose concatenation forms the target",
             "O(total word length + target length × alphabet) time, O(target length) space",
             "The Z-array over each word plus target gives the longest cover at every target position, reducing the concatenation problem to a shortest path DP.",
             "Brute-force substring matching from every position is O(n × words × length); rolling hash with binary search gives the same match lengths."),
-        SuffixIndexEntry(
+        StringPatternEntry(
             typeof(MinimumNumberOfValidStringsToFormTargetIISolution),
             "Z-function across valid words measures the longest matching prefix at every target position for the interval-cover DP",
             "Find the minimum valid words concatenating to the target at larger scale",
@@ -5497,14 +5499,14 @@ internal static class ProblemSpecializations
             typeof(CountTheNumberOfIdealArraysSolution),
             "ways(value, remaining) counts divisor chains extending each starting value up to the array length",
             "Count arrays where every element divides the next using divisor-chain DP"),
-        SuffixIndexEntry(
+        StringPatternEntry(
             typeof(NumberOfSubarraysThatMatchAPatternISolution),
             "Encode adjacent comparisons as -1/0/1 symbols and run KMP prefix-function search for the pattern sequence",
             "Count subarrays whose adjacent comparisons match a pattern",
             "O(n + m) time, O(m) space",
             "A subarray matches the pattern exactly when its adjacent comparison sequence equals the pattern, so KMP counts matches in one linear scan.",
             "Comparing each window's comparisons is O(nm); rolling hash of the comparison sequence gives expected linear search."),
-        SuffixIndexEntry(
+        StringPatternEntry(
             typeof(NumberOfSubarraysThatMatchAPatternIISolution),
             "Z-function over the comparison-symbol sequence and pattern counts every exact pattern occurrence in one linear pass",
             "Count subarrays whose adjacent comparisons match a pattern at scale",
@@ -5530,35 +5532,35 @@ internal static class ProblemSpecializations
             typeof(MaximumSumCircularSubarraySolution),
             "Kadane's rolling maximum on the full array and on the array minus its minimum subarray handles wrap-around",
             "Find the maximum circular subarray sum"),
-        SuffixIndexEntry(
+        StringPatternEntry(
             typeof(SumOfScoresOfBuiltStringsSolution),
             "Sum of Z-values over the string equals the total score of all built suffix strings",
             "Sum the prefix-match scores of all suffixes against the original string",
             "O(n) time, O(n) space",
             "Each suffix's score is the longest prefix it shares with the original string, exactly the Z-value at that position.",
             "Sorting suffixes and comparing adjacent LCPs is O(n log n); comparing each suffix character by character is O(n^2)."),
-        SuffixIndexEntry(
+        StringPatternEntry(
             typeof(FindBeautifulIndicesInTheGivenArrayIISolution),
             "Z-function locates all pattern occurrences in the two strings, then a two-pointer sweep enforces the index distance",
             "Find indices matching a pattern within distance of occurrences of another pattern",
             "O(n + m + k) time, O(n + m) space",
             "Z-values over pattern + separator + text produce sorted occurrence lists in linear time, and two pointers check bounds.",
             "KMP gives linear occurrences too; brute-force substring checks are O(nm)."),
-        SuffixIndexEntry(
+        StringPatternEntry(
             typeof(CountCellsInOverlappingHorizontalAndVerticalSubstringsSolution),
             "Z-function marks matches along flattened rows and columns, then a grid scan counts cells covered in both",
             "Count cells covered by a pattern both horizontally and vertically",
             "O(rows × cols + m) time, O(rows × cols) space",
             "Flattening rows and columns turns horizontal and vertical pattern searches into linear string matching, and prefix-difference markers identify overlapping cells.",
             "Per-cell direct pattern comparison is O(rows × cols × m); rolling hash makes each window comparison O(1) with collision risk."),
-        SuffixIndexEntry(
+        StringPatternEntry(
             typeof(FormArrayByConcatenatingSubarraysOfAnotherArraySolution),
             "Run KMP prefix-function search for each group in sequence over nums to test concatenation",
             "Decide whether groups can be concatenated in order to form nums",
             "O(n + total group length) time, O(total group length) space",
             "The condition is sequential exact matching of each group inside nums without overlap, which KMP finds greedily at the earliest offset.",
             "Per-group linear scans across nums can exceed O(nm); rolling hash locates occurrences faster per group."),
-        SuffixIndexEntry(
+        StringPatternEntry(
             typeof(CheckIfDfsStringsArePalindromesSolution),
             "Euler-tour rolling hashes compare root-to-node paths against reversed path hashes to detect palindromic DFS strings",
             "Decide for each tree node whether its root-to-node characters form a palindrome",
@@ -5714,7 +5716,7 @@ internal static class ProblemSpecializations
             "O((n + q) log q) time, O(q) space",
             "Queries add nested or disjoint shortcuts; a predecessor/successor interval lookup determines whether a new shortcut is already covered or reduces the chain distance once.",
             "Recomputing BFS on the shortcut graph per query is O(nq); a Fenwick over active shortcuts gives logarithmic range counts."),
-        SuffixIndexEntry(
+        CollectionLookupEntry(
             typeof(PrefixAndSuffixSearchSolution),
             "Precompute every prefix-suffix pair key of each word into a hash map storing the largest matching index",
             "Answer maximum-index word queries matching a given prefix and suffix",
@@ -5884,21 +5886,21 @@ internal static class ProblemSpecializations
             "O(crashSecond log 2) time, O(1) space",
             "Each round asks only for the stick with the most memory remaining, which a two-element max-heap answers from its root.",
             "Comparing two ints directly is O(1) per round; a full simulation allocation queue is unnecessary for two sticks."),
-        SuffixIndexEntry(
+        StringScanEntry(
             typeof(MatchSubstringAfterReplacementSolution),
             "Store allowed character replacement pairs in a hash set, then linear-scan pattern windows testing direct or paired equality",
             "Decide whether a pattern matches a substring with allowed character replacements",
             "O(n × m) time, O(allowed pairs) space",
             "A pattern position matches a source character when equal or present as an allowed pair, so constant-time pair membership checks decide each alignment.",
             "Preprocessing replacement masks per source character can reduce constant factors; KMP cannot directly handle nontransitive matching without automaton expansion."),
-        SuffixIndexEntry(
+        StringScanEntry(
             typeof(LongestNiceSubstringSolution),
             "Divide and conquer: split the range at every character lacking either case, recurse both halves, return the longest nice one",
             "Find the longest substring containing both uppercase and lowercase of every letter",
             "O(n × alphabet) expected time, O(n) space",
             "Any character without both cases in the current range cannot appear in a nice substring inside it, so splitting around such characters safely isolates valid ranges.",
             "Brute force over every substring is O(n^3); sliding-window with letter-case counts can avoid recursion but must handle multiple case constraints."),
-        SuffixIndexEntry(
+        StringScanEntry(
             typeof(LongestSubstringWithAtLeastKRepeatingCharactersSolution),
             "Divide and conquer: any character with fewer than k occurrences in the range splits it at every occurrence",
             "Find the longest substring where every character occurs at least k times",
@@ -5999,21 +6001,21 @@ internal static class ProblemSpecializations
             "O(2^b × b²) time, O(b²) space for b branches",
             "With at most 10 branches, subset enumeration is small, and each candidate's restricted routing feasibility is answered by the all-pairs distance matrix after removing closed vertices.",
             "Running a fresh shortest-path search for every closed set repeats work exponentially; precomputing the distance matrix reduces each check to matrix filtering and Floyd-Warshall refinement."),
-        SuffixIndexEntry(
+        StringPatternEntry(
             typeof(GreatestCommonDivisorOfStringsSolution),
             "Compute the prefix-function failure table on str1 + str2; its last entry yields the shortest period, which must divide both lengths",
             "Find the longest string that divides two strings by repetition",
             "O(n + m) time, O(n + m) space",
             "A common divisor exists exactly when the concatenation is periodic, and the prefix function's last border gives the shortest period directly without building the swapped concatenation.",
             "Concatenation equality str1 + str2 == str2 + str1 is simpler but materializes two extra strings; it checks the same algebraic condition in O(n + m)."),
-        SuffixIndexEntry(
+        StringScanEntry(
             typeof(NumberOfMatchingSubsequencesSolution),
             "Keep each candidate word in a queue keyed by its next needed character while one pass over the text advances all waiting words",
             "Count how many candidate words are subsequences of a searched text",
             "O(text length + total word length) expected time, O(total word length) space",
             "A word is a subsequence when each successive character it waits on appears later in the text, so bucketing words by their next needed character lets one scan advance every word in step.",
             "Running a two-pointer scan of the text for each word is O(words × text length); waiting buckets avoid restarting the text scan per word."),
-        SuffixIndexEntry(
+        StringScanEntry(
             typeof(MinimumNumberOfMovesToMakePalindromeSolution),
             "Match the left character with the nearest equal character from the right, counting adjacent swaps as it walks inward",
             "Find the minimum adjacent swaps to turn a string into a palindrome",
@@ -6060,7 +6062,7 @@ internal static class ProblemSpecializations
             "O(C(distinct, k)) time, O(k) space",
             "A size-k subset of distinct characters is built one choice at a time with choose-recurse-unchoose, so every candidate set is visited once and the maximizing sets are counted.",
             "Sorting frequencies descending and multiplying grouped combinations solves it in O(n log n) without exploring every subset."),
-        SuffixIndexEntry(
+        CollectionLookupEntry(
             typeof(SmallestPalindromicRearrangementISolution),
             "Count letters, build the ascending left half from halved counts, place the odd letter at the center, and mirror the left half for the right side",
             "Find the lexicographically smallest palindromic rearrangement of a palindrome",
@@ -6621,7 +6623,7 @@ internal static class ProblemSpecializations
             "O(rows × cols) time, O(rows × cols) space",
             "On an unobstructed grid every edge changes Manhattan distance by one, so BFS layers from the center are exactly increasing Manhattan distance.",
             "Computing |r-rCenter|+|c-cCenter| per cell and sorting is O(n log n); bucket-sorting by distance is O(n)."),
-        SuffixIndexEntry(
+        StringPatternEntry(
             typeof(StringTransformationSolution),
             "Build the Z-array over the pattern followed by each rotation window of source + source[..^1] to count matching rotation positions in linear time",
             "Count the rotation positions of a string that spell a target, then apply the closed-form walk count",
@@ -6820,7 +6822,7 @@ internal static class ProblemSpecializations
             "O(n × m) time, O(m) space",
             "The index ordering of slots fixes the first-fit rule, and because n <= 100 a direct scan in index order matches the problem's intended placement without any ordered-tree structure.",
             "A segment tree over basket capacities locates the first sufficient unused basket in O(log n) per fruit; sorting baskets alone loses the leftmost-index rule."),
-        SuffixIndexEntry(
+        IntegerArithmeticEntry(
             typeof(MaximumProductOfWordLengthsSolution),
             "Collapse each word into a 26-bit letter-presence mask stored in a hash table keeping the longest length per mask, then test mask pairs for disjointness with one bitwise AND",
             "Find the maximum product of lengths of two words sharing no letter",
@@ -6883,7 +6885,7 @@ internal static class ProblemSpecializations
             "Frequency array with monotone MEX pointer over suffix cuts",
             "Maintain suffix MEX and window frequency counts, advancing only forward when a cut closes",
             "Fresh hash-set MEX rescan for every candidate cut"),
-        SuffixIndexEntry(
+        DataStructureEntry(
             typeof(EncryptAndDecryptStringsSolution),
             "Encrypt every dictionary word through the key mapping once and tally encrypted words in a frequency table, so decrypt is one lookup",
             "Support encrypting words and counting dictionary words that could decrypt to a ciphertext",
@@ -7030,7 +7032,7 @@ internal static class ProblemSpecializations
             "O(maxValue log maxValue) time, O(maxValue) space",
             "Adding more multiples can only lower the gcd, so if all multiples of g fold to g then g is achievable, and if they do not no subset can reach it either.",
             "Scanning the whole array for each candidate is O(maxValue × n); a membership set over values lets the divisor step visit only its multiples."),
-        SuffixIndexEntry(
+        CollectionLookupEntry(
             typeof(KDivisibleElementsSubarraysSolution),
             "Extend each start while the count of divisible elements stays within bound, serialize every subarray into a signature string, and dedupe signatures in a set",
             "Count distinct subarrays containing at most k elements divisible by a divisor",
@@ -7287,21 +7289,21 @@ internal static class ProblemSpecializations
             "O(n) time, O(n) space",
             "Doubling requires a carry from right to left, so reversing the most-significant-first list onto a stack and prepending result nodes produces the doubled list in one pass per direction.",
             "Converting to a big integer and unpacking is quadratic on limb growth; a reversed in-place input could avoid the stack only by mutating the list."),
-        SuffixIndexEntry(
+        CollectionLookupEntry(
             typeof(GroupAnagramsSolution),
             "Reduce each word to its character-frequency signature string and bucket words sharing the same signature in a hash map",
             "Group anagrams together from a list of words",
             "O(total characters) expected time, O(total characters) space",
             "Anagrams have identical character counts, so bucketing by a canonical frequency signature groups exactly the anagram classes without pairwise comparisons.",
             "Sorting each word's letters creates the same canonical key at O(n log n) per word; pairwise anagram checks are quadratic."),
-        SuffixIndexEntry(
+        CollectionLookupEntry(
             typeof(ValidAnagramSolution),
             "Count each character's occurrences in a frequency map for the source, decrement for the target, and reject on any missing or leftover count",
             "Decide whether two strings are anagrams of each other",
             "O(n) expected time, O(alphabet) space",
             "Two strings are anagrams exactly when their character multisets match, so adjusting one count table across both strings decides equality.",
             "Sorting both strings and comparing is O(n log n); brute-force searching for each character is O(n^2)."),
-        SuffixIndexEntry(
+        CollectionLookupEntry(
             typeof(FirstUniqueCharacterInAStringSolution),
             "First pass counts every character in a frequency map; second pass scans left to right and returns the first index with count one",
             "Find the first non-repeating character's index in a string",
@@ -7329,14 +7331,14 @@ internal static class ProblemSpecializations
             "O(n) time, O(board size) space",
             "Only the row, column, and diagonals touched by a move change, so maintaining a tally per line detects a completed line in O(1) per move.",
             "Rescanning the whole board for a winner after every move is O(n^2); minimax is unnecessary because the move sequence is already given."),
-        SuffixIndexEntry(
+        StringScanEntry(
             typeof(IsomorphicStringsSolution),
             "Walk both strings together maintaining a forward source-to-target map and a backward target-to-source map, rejecting any inconsistent mapping",
             "Decide whether two strings are isomorphic under a one-to-one character mapping",
             "O(n) expected time, O(alphabet) space",
             "Isomorphism requires every source character to map consistently and no two source characters to collapse onto one target character, which forward and backward maps enforce simultaneously.",
             "Sorting position pairs is O(n log n); a single direction map cannot catch two source letters mapping to the same target."),
-        SuffixIndexEntry(
+        CollectionLookupEntry(
             typeof(MostCommonWordSolution),
             "Tokenize the paragraph into lower-case words, skip banned words, tally surviving word counts in a hash map, and track the running maximum",
             "Find the most frequent non-banned word in a paragraph",
@@ -7400,7 +7402,7 @@ internal static class ProblemSpecializations
             "O(area) time per update, O(1) time per point query, O(rows × cols) space",
             "Queries are bounded to small grids, so scanning the rectangle's cells directly applies each overwrite and leaves point reads as a single indexed access.",
             "A 2D difference or lazy tag structure could defer updates but complicates point reads; row-level lazy tags reduce writes for wide rectangles."),
-        SuffixIndexEntry(
+        CollectionLookupEntry(
             typeof(ValidSudokuSolution),
             "For each filled cell insert three composite string keys into a set (row, column, box with digit); a duplicate insertion means a conflict",
             "Decide whether a Sudoku board has no duplicate digit in any row, column, or box",
@@ -7426,14 +7428,14 @@ internal static class ProblemSpecializations
             typeof(PrimeArrangementsSolution),
             "Count primes up to n, then multiply primeCount! and (n - primeCount)! by an ascending factorial loop modulo 1e9+7",
             "Count permutations of 1..n in which every prime sits at a prime index"),
-        SuffixIndexEntry(
+        IntegerArithmeticEntry(
             typeof(CountAnagramsSolution),
             "For each word count character frequencies and compute its multinomial permutation count n! / product(count!), multiplying across words modulo 1e9+7",
             "Count anagrams of every word in a sentence concatenated together",
             "O(total characters + max word length) time, O(alphabet + max word length) space",
             "Words split independently, and within a word each distinct permutation corresponds to dividing its factorial by repeated-letter factorials, so a modular factorial table answers every word.",
             "Enumerating all permutations and deduplicating is factorial time; recomputing each word's factorial without a shared table repeats work."),
-        SuffixIndexEntry(
+        StringPatternEntry(
             typeof(CountPrefixAndSuffixPairsISolution),
             "Build a rolling hash for each word; for each pair, compare the shorter word's prefix and suffix hash with the longer word's corresponding hash slices",
             "Count index pairs where one word is both prefix and suffix of a later word",
@@ -7588,14 +7590,14 @@ internal static class ProblemSpecializations
             "O(n log n) time with merge sort scan, O(n) space",
             "Any element out of order must be preceded by a larger value and followed by a smaller value, so prefix maxima and suffix minima bound the minimum window that must be sorted.",
             "Sorting a copy and comparing positions gives the same boundaries in O(n log n); identifying inversions pairwise is O(n^2)."),
-        SuffixIndexEntry(
+        StringScanEntry(
             typeof(CamelcaseMatchingSolution),
             "Walk the query with a pattern pointer: matching lowercase letters must align, uppercase query letters must be consumed by the pattern, and no unmatched uppercase may remain",
             "Determine for each query whether the pattern matches it after inserting lowercase letters",
             "O(total query length) time, O(1) extra space per query",
             "Uppercase letters cannot be inserted, so they must appear in the pattern in order, while lowercase letters can be skipped or matched greedily by a two-pointer scan.",
             "A regex engine matches all queries after compiling the pattern but adds engine overhead and less direct reasoning."),
-        SuffixIndexEntry(
+        IntegerArithmeticEntry(
             typeof(MultiplyStringsSolution),
             "Multiply decimal strings digit by digit into a result array whose positions accumulate column sums, then propagate carries right to left",
             "Multiply two non-negative integers represented as decimal strings",
@@ -7609,7 +7611,7 @@ internal static class ProblemSpecializations
             "O(n^2 log n) time from pairwise gcd checks, O(output) space",
             "Enumerating bounded numerator-denominator pairs and filtering by gcd one directly produces every reduced fraction exactly once.",
             "Farey sequence generation produces the same list in O(output) time; sieving smallest prime factors reduces gcd cost."),
-        SuffixIndexEntry(
+        StringScanEntry(
             typeof(PrintWordsVerticallySolution),
             "For each character column index up to the longest word, append each word's character at that index or a space, then trim trailing spaces from the column",
             "Print words vertically one character column at a time with trailing spaces removed",
@@ -7623,7 +7625,7 @@ internal static class ProblemSpecializations
             "O(total characters) time, O(words) space",
             "Each word openly supplies its final index, so direct indexed placement avoids comparison sorting and then joining reproduces the sentence.",
             "Sorting tokens by their trailing digit is O(n log n) and extracts digits anyway; repeated insertion shifts would be quadratic."),
-        SuffixIndexEntry(
+        StringScanEntry(
             typeof(SolveTheEquationSolution),
             "Parse the equation string into coefficient and constant totals for the left and right sides, then solve the resulting linear equation and format the result",
             "Solve a linear equation in x given as a string and return its solution or no solution",
@@ -7651,7 +7653,7 @@ internal static class ProblemSpecializations
             "O(maxValue log log maxValue + n) time, O(maxValue + n) space",
             "The farthest pair of prime positions always uses the leftmost and rightmost prime values, so a sieve plus two endpoint scans finds the span directly.",
             "Testing each value for primality by trial division is slower; sorting index-prime pairs adds unnecessary ordering."),
-        SuffixIndexEntry(
+        StringScanEntry(
             typeof(BackspaceStringCompareSolution),
             "Replay each string through a stack, pushing ordinary characters and popping on '#', then compare the final stacks",
             "Decide whether two strings with backspace characters produce equal typed text",
@@ -7793,28 +7795,28 @@ internal static class ProblemSpecializations
             "O(rows × cols × max(rows, cols)) time, O(distinct primes) space",
             "Each starting cell generates at most four directional path numbers, and a frequency map tallies distinct primes so the highest frequency above ten is selected.",
             "Checking each number by trial division is slower; a sieve up to the largest formable number answers primality in constant time but needs memory."),
-        SuffixIndexEntry(
+        IntegerArithmeticEntry(
             typeof(IntegerToEnglishWordsSolution),
             "Decompose the number into billion, million, thousand, and unit chunks, render each chunk recursively using short-scale words, and join non-zero chunks",
             "Convert a non-negative integer into its English words representation",
             "O(log n) chunks with constant-size word tables, O(log n) output space",
             "English short-scale names repeat every three digits, so splitting by thousands and recursively rendering each under-1000 chunk covers the whole range.",
             "Precomputed lookup tables for every chunk value reduce repeated recursion but add substantial setup; string prepending is less efficient than composing parts."),
-        SuffixIndexEntry(
+        StringScanEntry(
             typeof(ComplexNumberMultiplicationSolution),
             "Parse the real and imaginary coefficients from both strings, apply (a + bi)(c + di), and format the resulting complex number",
             "Multiply two complex numbers represented as strings and return the product as a string",
             "O(length of input) time, O(length of input) space",
             "The complex product formula (ac - bd) + (ad + bc)i applies directly once the two integer pairs are parsed from their string forms.",
             "A full expression parser handles more general input; regular expressions extract the parts cleanly but allocate match objects."),
-        SuffixIndexEntry(
+        StringScanEntry(
             typeof(FaultyKeyboardSolution),
             "Build the typed text as a deque or string, appending ordinary keys and reversing the accumulated text whenever the reversal key arrives",
             "Compute the final string produced by a keyboard whose reversal key reverses everything typed so far",
             "O(k) time, O(k) space",
             "Reversal before further typing affects only the prefix already built, so applying each reversal to the current result or maintaining both ends yields the final string.",
             "Reversing the string explicitly on every special key is O(k^2) in the worst case; a deque achieves linear time with constant per-key work."),
-        SuffixIndexEntry(
+        StringScanEntry(
             typeof(FindTheSequenceOfStringsAppearedOnTheScreenSolution),
             "Build the target string character by character, recording each intermediate prefix while appending 'a' or incrementing the last character",
             "Return every string shown on a screen that appends 'a' and increments its last character to reach a target",
@@ -8921,7 +8923,7 @@ internal static class ProblemSpecializations
         string whyTheStructureFits,
         string alternativesAndMismatches,
         string representation = "Hash set or frequency map keyed by values, coordinates, or records",
-        string evaluationStrategy = "Single pass probing and updating keyed entries, then reading counts, members, or grouped output in key order",
+        string evaluationStrategy = "Preprocess or scan input probing and updating keyed entries, then reading members, counts, grouped output, or queries",
         string eliminatedMachinery = "Pairwise comparison, repeated scans, balanced-tree operations") =>
         new(
             solutionType,
@@ -9083,13 +9085,13 @@ internal static class ProblemSpecializations
         string whyTheStructureFits,
         string alternativesAndMismatches,
         string representation = "Integers, digit strings or arrays, quotient/remainder digits, bits, divisor candidates, sieve flags, or modular accumulators",
-        string evaluationStrategy = "Bounded loops, digit/carry scans, Euclid/divisibility tests, bit scans, or direct formulas",
+        string evaluationStrategy = "Bounded loops, digit/carry scans, chunk decomposition, Euclid/divisibility tests, bit scans, or direct formulas",
         string eliminatedMachinery = "Materialized graphs, floating-point approximation, exponential state space") =>
         new(
             solutionType,
             IntegerArithmeticChain,
             "Direct numeric computation",
-            "Divisibility, primality, digit, bit, carry, modular, or counting computation",
+            "Divisibility, primality, digit, bit, carry, chunk, modular, or counting computation",
             "Bounded integers, digit strings, bit patterns, or small numeric ranges",
             "Bounded loops, digit/carry scans, gcd/divisibility tests, bit operations, or closed-form counts",
             algebra,
@@ -9109,8 +9111,8 @@ internal static class ProblemSpecializations
         string complexity,
         string whyTheStructureFits,
         string alternativesAndMismatches,
-        string representation = "String or character array with index cursors, wildcard markers, or a token list",
-        string evaluationStrategy = "Single or two-pointer character scan, greedy matching, or split-transform-join",
+        string representation = "String or character array with index cursors, wildcard markers, mapping tables, or a token list",
+        string evaluationStrategy = "Single or two-pointer character scan, greedy matching, stack replay, buckets, or split-transform-join",
         string eliminatedMachinery = "Suffix index or trie, regular-expression engine, repeated substring materialization") =>
         new(
             solutionType,
@@ -9377,6 +9379,33 @@ internal static class ProblemSpecializations
             "Pop the least tentative cost, settle it, relax outgoing edges",
             "Repeated relaxation passes after settlement, exhaustive path enumeration, per-query recomputation",
             "Dijkstra with a heap and settled set",
+            complexity,
+            change,
+            whyTheStructureFits,
+            alternativesAndMismatches);
+
+    private static ProblemSpecialization StringPatternEntry(
+        Type solutionType,
+        string algebra,
+        string change,
+        string complexity,
+        string whyTheStructureFits,
+        string alternativesAndMismatches,
+        string representation = "Prefix-function, Z-array, rolling-hash table, or palindrome radius array",
+        string evaluationStrategy = "Preprocess the string once, then answer matches, borders, or palindrome queries from the computed function",
+        string eliminatedMachinery = "Repeated substring scanning, quadratic palindrome expansion, full suffix array when a linear arm suffices") =>
+        new(
+            solutionType,
+            StringPatternChain,
+            "Linear preprocessing of a finite text",
+            "Prefix-function, Z-array, rolling-hash, or palindrome-radius matching",
+            "Finite text or collection of words over a small alphabet",
+            "Queries ask for occurrences, borders, periodic matches, or palindrome spans",
+            algebra,
+            representation,
+            evaluationStrategy,
+            eliminatedMachinery,
+            "KMP, Z-function, rolling hash, or Manacher scan",
             complexity,
             change,
             whyTheStructureFits,
