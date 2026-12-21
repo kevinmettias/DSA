@@ -1,9 +1,26 @@
+using DSAExperimentation.LeetCode.Solutions.AllPossibleFullBinaryTrees;
 using DSAExperimentation.LeetCode.Solutions.BalancedBinaryTree;
+using DSAExperimentation.LeetCode.Solutions.BestTimeToBuyAndSellStockIII;
 using DSAExperimentation.LeetCode.Solutions.BinaryTreeMaximumPathSum;
+using DSAExperimentation.LeetCode.Solutions.CherryPickup;
+using DSAExperimentation.LeetCode.Solutions.ClimbingStairs;
+using DSAExperimentation.LeetCode.Solutions.ClimbingStairsII;
+using DSAExperimentation.LeetCode.Solutions.CoinChange;
+using DSAExperimentation.LeetCode.Solutions.CoinChangeII;
+using DSAExperimentation.LeetCode.Solutions.CombinationSumIV;
+using DSAExperimentation.LeetCode.Solutions.DecodeWays;
 using DSAExperimentation.LeetCode.Solutions.DiameterOfBinaryTree;
+using DSAExperimentation.LeetCode.Solutions.DistinctSubsequences;
+using DSAExperimentation.LeetCode.Solutions.EditDistance;
+using DSAExperimentation.LeetCode.Solutions.ExtraCharactersInAString;
+using DSAExperimentation.LeetCode.Solutions.FibonacciNumber;
+using DSAExperimentation.LeetCode.Solutions.HouseRobberII;
 using DSAExperimentation.LeetCode.Solutions.HouseRobberIII;
+using DSAExperimentation.LeetCode.Solutions.HouseRobberV;
 using DSAExperimentation.LeetCode.Solutions.MaximumDepthOfBinaryTree;
 using DSAExperimentation.LeetCode.Solutions.MinimumDepthOfBinaryTree;
+using DSAExperimentation.LeetCode.Solutions.TargetSum;
+using DSAExperimentation.LeetCode.Solutions.WordBreak;
 
 namespace DSAExperimentation.Learning.Model;
 
@@ -49,6 +66,8 @@ internal static class ProblemSpecializations
 {
     private const string BinaryTreeFoldOnLinkedNodes =
         "Binary-tree structural fold over linked binary nodes";
+    private const string MemoizedRecurrenceOnStateSpace =
+        "Memoized recurrence over a subproblem state graph";
 
     private const string ComputationalModel = "Dependency evaluation";
     private const string MathematicalOperation = "Structural fold";
@@ -86,6 +105,74 @@ internal static class ProblemSpecializations
             typeof(HouseRobberIIISolution),
             "Include/exclude optimal values",
             "Return include/exclude optimal values"),
+        MemoizedEntry(
+            typeof(ClimbingStairsSolution),
+            "ways(step) = ways(step - 1) + ways(step - 2)",
+            "Count paths with base one at zero and one"),
+        MemoizedEntry(
+            typeof(CoinChangeSolution),
+            "fewest(amount) = 1 + min over coins <= amount of fewest(amount - coin)",
+            "Minimize coin count to zero"),
+        MemoizedEntry(
+            typeof(BestTimeToBuyAndSellStockIIISolution),
+            "profit(day, holding, transactionsLeft) = max of skip, buy and sell",
+            "Cap completed transactions at two"),
+        MemoizedEntry(
+            typeof(ExtraCharactersInAStringSolution),
+            "leftover(start) = min(1 + leftover(start + 1), leftover(end) for words starting at start)",
+            "Minimize leftover characters from each start"),
+        MemoizedEntry(
+            typeof(AllPossibleFullBinaryTreesSolution),
+            "trees(nodes) = combine every split of the remaining nodes into left and right",
+            "Enumerate all full binary trees per node count"),
+        MemoizedEntry(
+            typeof(CherryPickupSolution),
+            "cherries(row, leftColumn, rightColumn) = cell value plus best next row pair",
+            "Maximize two walkers' cherries toward the origin"),
+        MemoizedEntry(
+            typeof(ClimbingStairsIISolution),
+            "minCost(step) = cost(step) + min(minCost(step - 1), minCost(step - 2))",
+            "Minimize paid cost to climb"),
+        MemoizedEntry(
+            typeof(CoinChangeIISolution),
+            "combinations(amount, coinIndex) = without this coin + with this coin",
+            "Count order-independent coin combinations"),
+        MemoizedEntry(
+            typeof(CombinationSumIVSolution),
+            "combinations(target) = sum over nums <= target of combinations(target - num)",
+            "Count ordered combinations reaching target"),
+        MemoizedEntry(
+            typeof(DecodeWaysSolution),
+            "decodings(position) = one-digit term + valid two-digit term",
+            "Count decodings of a digit string"),
+        MemoizedEntry(
+            typeof(DistinctSubsequencesSolution),
+            "ways(source, target) = matching-letter terms plus skip source",
+            "Count distinct subsequence embeddings"),
+        MemoizedEntry(
+            typeof(EditDistanceSolution),
+            "distance(i, j) = min of delete, insert and replace over prefixes",
+            "Minimize edit operations between prefixes"),
+        MemoizedEntry(
+            typeof(FibonacciNumberSolution),
+            "fib(n) = fib(n - 1) + fib(n - 2)",
+            "Return a Fibonacci number"),
+        MemoizedEntry(
+            typeof(HouseRobberIISolution),
+            "rob(ring) = max of two linear ranges excluding one endpoint",
+            "Handle circular adjacency by two linear passes"),
+        MemoizedEntry(
+            typeof(HouseRobberVSolution),
+            "maxAmount(index, previousColor) = max over a different colour from previous",
+            "Avoid taking equal-coloured adjacent houses"),
+        MemoizedEntry(
+            typeof(TargetSumSolution),
+            "ways(index, sum) = ways(next, sum + value) + ways(next, sum - value)",
+            "Count sign assignments reaching target"),
+        MemoizedEntry(
+            typeof(WordBreakSolution),
+            "segmentable(start) = any dictionary word prefix with segmentable(remainder)",
+            "Decide whether a string splits into dictionary words"),
     ];
 
     internal static ProblemSpecialization? Of(Type solutionType) =>
@@ -105,5 +192,21 @@ internal static class ProblemSpecializations
             EliminatedMachinery,
             InterviewImplementation,
             Complexity,
+            change);
+
+    private static ProblemSpecialization MemoizedEntry(Type solutionType, string algebra, string change) =>
+        new(
+            solutionType,
+            MemoizedRecurrenceOnStateSpace,
+            ComputationalModel,
+            "Memoized recurrence",
+            "Well-founded dependency DAG",
+            "Finite subproblem state space",
+            algebra,
+            "Caller state keys and memo cache",
+            "Top-down memoized recursion",
+            "Repeated subproblem evaluation",
+            "Memoized recursive function",
+            "O(states × work per state) time, O(states) memo",
             change);
 }
