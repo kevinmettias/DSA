@@ -94,6 +94,10 @@ the partials it stores.
 
 ## [Prefix difference](../Concepts/PrefixDifference.md)
 
+### Adjacent difference scan
+
+- [Minimum Number of Increments on Subarrays to Form a Target Array](https://leetcode.com/problems/minimum-number-of-increments-on-subarrays-to-form-a-target-array/) · [study page](../Problems/minimum-number-of-increments-on-subarrays-to-form-a-target-array.md)
+
 ### Event-sweep delta totals
 
 - [My Calendar III](https://leetcode.com/problems/my-calendar-iii/) · [study page](../Problems/my-calendar-iii.md)

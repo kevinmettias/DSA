@@ -24,6 +24,7 @@ it uses.
 
 - [All Paths From Source to Target](https://leetcode.com/problems/all-paths-from-source-to-target/) · [study page](../Problems/all-paths-from-source-to-target.md)
 - [Beautiful Arrangement](https://leetcode.com/problems/beautiful-arrangement/) · [study page](../Problems/beautiful-arrangement.md)
+- [Closest Subsequence Sum](https://leetcode.com/problems/closest-subsequence-sum/) · [study page](../Problems/closest-subsequence-sum.md)
 - [Combination Sum](https://leetcode.com/problems/combination-sum/) · [study page](../Problems/combination-sum.md)
 - [Combination Sum II](https://leetcode.com/problems/combination-sum-ii/) · [study page](../Problems/combination-sum-ii.md)
 - [Combination Sum III](https://leetcode.com/problems/combination-sum-iii/) · [study page](../Problems/combination-sum-iii.md)
@@ -68,6 +69,10 @@ it uses.
 - [Partition to K Equal Sum Subsets](https://leetcode.com/problems/partition-to-k-equal-sum-subsets/) · [study page](../Problems/partition-to-k-equal-sum-subsets.md)
 - [Permutation Sequence](https://leetcode.com/problems/permutation-sequence/) · [study page](../Problems/permutation-sequence.md)
 - [Word Search](https://leetcode.com/problems/word-search/) · [study page](../Problems/word-search.md)
+
+### Submask enumeration
+
+- [Number of Valid Words for Each Puzzle](https://leetcode.com/problems/number-of-valid-words-for-each-puzzle/) · [study page](../Problems/number-of-valid-words-for-each-puzzle.md)
 
 ## [Exact cover search](../Concepts/ExactCoverSearch.md)
 

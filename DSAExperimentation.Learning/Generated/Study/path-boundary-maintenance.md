@@ -35,6 +35,7 @@ the rule or the sweep it names.
 - [Last Day Where You Can Still Cross](https://leetcode.com/problems/last-day-where-you-can-still-cross/) · [study page](../Problems/last-day-where-you-can-still-cross.md)
 - [Longest Common Prefix](https://leetcode.com/problems/longest-common-prefix/) · [study page](../Problems/longest-common-prefix.md)
 - [Longest Common Subpath](https://leetcode.com/problems/longest-common-subpath/) · [study page](../Problems/longest-common-subpath.md)
+- [Maximize Spanning Tree Stability with Upgrades](https://leetcode.com/problems/maximize-spanning-tree-stability-with-upgrades/) · [study page](../Problems/maximize-spanning-tree-stability-with-upgrades.md)
 - [Maximize the Minimum Powered City](https://leetcode.com/problems/maximize-the-minimum-powered-city/) · [study page](../Problems/maximize-the-minimum-powered-city.md)
 - [Maximum Number of Tasks You Can Assign](https://leetcode.com/problems/maximum-number-of-tasks-you-can-assign/) · [study page](../Problems/maximum-number-of-tasks-you-can-assign.md)
 - [Maximum Partition Factor](https://leetcode.com/problems/maximum-partition-factor/) · [study page](../Problems/maximum-partition-factor.md)
@@ -47,7 +48,9 @@ the rule or the sweep it names.
 
 ### Explicit sorted sequence
 
+- [Count Number of Rectangles Containing Each Point](https://leetcode.com/problems/count-number-of-rectangles-containing-each-point/) · [study page](../Problems/count-number-of-rectangles-containing-each-point.md)
 - [Find First and Last Position of Element in Sorted Array](https://leetcode.com/problems/find-first-and-last-position-of-element-in-sorted-array/) · [study page](../Problems/find-first-and-last-position-of-element-in-sorted-array.md)
+- [Find the Longest Valid Obstacle Course at Each Position](https://leetcode.com/problems/find-the-longest-valid-obstacle-course-at-each-position/) · [study page](../Problems/find-the-longest-valid-obstacle-course-at-each-position.md)
 - [Longest Increasing Subsequence](https://leetcode.com/problems/longest-increasing-subsequence/) · [study page](../Problems/longest-increasing-subsequence.md)
 - [Median of Two Sorted Arrays](https://leetcode.com/problems/median-of-two-sorted-arrays/) · [study page](../Problems/median-of-two-sorted-arrays.md)
 - [Minimum Absolute Sum Difference](https://leetcode.com/problems/minimum-absolute-sum-difference/) · [study page](../Problems/minimum-absolute-sum-difference.md)
@@ -92,6 +95,7 @@ the rule or the sweep it names.
 ### Nearest value
 
 - [Closest Nodes Queries in a Binary Search Tree](https://leetcode.com/problems/closest-nodes-queries-in-a-binary-search-tree/) · [study page](../Problems/closest-nodes-queries-in-a-binary-search-tree.md)
+- [Closest Room](https://leetcode.com/problems/closest-room/) · [study page](../Problems/closest-room.md)
 - [Count Integers in Intervals](https://leetcode.com/problems/count-integers-in-intervals/) · [study page](../Problems/count-integers-in-intervals.md)
 - [Data Stream as Disjoint Intervals](https://leetcode.com/problems/data-stream-as-disjoint-intervals/) · [study page](../Problems/data-stream-as-disjoint-intervals.md)
 - [Exam Room](https://leetcode.com/problems/exam-room/) · [study page](../Problems/exam-room.md)
@@ -108,10 +112,16 @@ the rule or the sweep it names.
 
 ### Order statistics
 
+- [Count Subarrays With Even Odd Ratio I](https://leetcode.com/problems/count-subarrays-with-even-odd-ratio-i/) · [study page](../Problems/count-subarrays-with-even-odd-ratio-i.md)
+- [Count Subarrays With Majority Element I](https://leetcode.com/problems/count-subarrays-with-majority-element-i/) · [study page](../Problems/count-subarrays-with-majority-element-i.md)
 - [Design Skiplist](https://leetcode.com/problems/design-skiplist/) · [study page](../Problems/design-skiplist.md)
 - [Finding MK Average](https://leetcode.com/problems/finding-mk-average/) · [study page](../Problems/finding-mk-average.md)
 - [Minimum Operations to Equalize Subarrays](https://leetcode.com/problems/minimum-operations-to-equalize-subarrays/) · [study page](../Problems/minimum-operations-to-equalize-subarrays.md)
 - [Permutations IV](https://leetcode.com/problems/permutations-iv/) · [study page](../Problems/permutations-iv.md)
+
+### Ordered run consumption
+
+- [Hand of Straights](https://leetcode.com/problems/hand-of-straights/) · [study page](../Problems/hand-of-straights.md)
 
 ### Rolling extremes
 

@@ -364,6 +364,10 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= n <= 10^5; m == paths.length; 2 <= m <= 10^5; sum(paths[i].length) <= 10^5; 0 <= paths[i][j] < n; The same city is not listed multiple times consecutively in paths[i].
   - `LongestCommonSubpathByRollingHash` [Reference] — judged 55, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+- **[Maximize Spanning Tree Stability with Upgrades](../Problems/maximize-spanning-tree-stability-with-upgrades.md)** (`maximize-spanning-tree-stability-with-upgrades`)
+  - constraints: 2 <= n <= 10^5; 1 <= edges.length <= 10^5; edges[i] = [ui, vi, si, musti]; 0 <= ui, vi < n; ui != vi; 1 <= si <= 10^5; musti is either 0 or 1.; 0 <= k <= n; There are no duplicate edges.
+  - `MaxStabilityByDisjointSet` [Composed] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 - **[Maximize the Minimum Powered City](../Problems/maximize-the-minimum-powered-city.md)** (`maximize-the-minimum-powered-city`)
   - constraints: n == stations.length; 1 <= n <= 10^5; 0 <= stations[i] <= 10^5; 0 <= r <= n - 1; 0 <= k <= 10^9
   - `MaxPowerByPredicateSearch` [Reference] — judged 114, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
@@ -402,10 +406,18 @@ strategies whose code reaches it, or both.
 
 ### Explicit sorted sequence
 
+- **[Count Number of Rectangles Containing Each Point](../Problems/count-number-of-rectangles-containing-each-point.md)** (`count-number-of-rectangles-containing-each-point`)
+  - constraints: 1 <= rectangles.length, points.length <= 5 * 10^4; rectangles[i].length == points[j].length == 2; 1 <= li, xj <= 10^9; 1 <= hi, yj <= 100; All the rectangles are unique.; All the points are unique.
+  - `CountRectanglesByGroupedLowerBound` [Composed] — judged 61, differential 0, execution only 0, not applicable 0, skipped 3, failed 0
+
 - **[Find First and Last Position of Element in Sorted Array](../Problems/find-first-and-last-position-of-element-in-sorted-array.md)** (`find-first-and-last-position-of-element-in-sorted-array`)
   - constraints: 0 <= nums.length <= 10^5; -10^9 <= nums[i] <= 10^9; nums is a non-decreasing array.; -10^9 <= target <= 10^9
   - `SearchRangeByBinarySearchBounds` [Composed] — judged 130, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
   - `SearchRangeByLinearScan` [Reference] — judged 130, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Find the Longest Valid Obstacle Course at Each Position](../Problems/find-the-longest-valid-obstacle-course-at-each-position.md)** (`find-the-longest-valid-obstacle-course-at-each-position`)
+  - constraints: n == obstacles.length; 1 <= n <= 10^5; 1 <= obstacles[i] <= 10^7
+  - `LongestObstacleCourseByPatienceSorting` [Composed] — judged 126, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Longest Increasing Subsequence](../Problems/longest-increasing-subsequence.md)** (`longest-increasing-subsequence`)
   - constraints: 1 <= nums.length <= 2500; -10^4 <= nums[i] <= 10^4

@@ -48,4 +48,13 @@ internal sealed record BacktrackingSearch : Concept
         Title = "Every solution",
         Change = "every path is explored and each solution reported, which is the counting and enumeration shape",
     };
+
+    // Every subset of a fixed small mask is visited once by descending the submask identity
+    // (subset - 1) & mask, so each choice of included elements is examined exactly once.
+    public static Variation SubmaskEnumeration { get; } = new()
+    {
+        Concept = typeof(BacktrackingSearch),
+        Title = "Submask enumeration",
+        Change = "every subset of a fixed small mask is visited once by the descending identity (subset - 1) & mask instead of a recursive choose-and-unchoose walk",
+    };
 }

@@ -156,7 +156,10 @@ public sealed partial class SliceWalkTests
                 ("online-majority-element-in-subarray", MonotoneBoundarySearch.ExplicitSortedSequence),
                 ("maximum-partition-factor", MonotoneBoundarySearch.ComputedFeasibility),
                 ("last-day-where-you-can-still-cross", MonotoneBoundarySearch.ComputedFeasibility),
-                ("minimize-the-maximum-edge-weight-of-graph", MonotoneBoundarySearch.ComputedFeasibility)),
+                ("minimize-the-maximum-edge-weight-of-graph", MonotoneBoundarySearch.ComputedFeasibility),
+                ("find-the-longest-valid-obstacle-course-at-each-position", MonotoneBoundarySearch.ExplicitSortedSequence),
+                ("count-number-of-rectangles-containing-each-point", MonotoneBoundarySearch.ExplicitSortedSequence),
+                ("maximize-spanning-tree-stability-with-upgrades", MonotoneBoundarySearch.ComputedFeasibility)),
             ApplicationLinesOf(concept));
 
         AssertPageApplicationsAgreeWithTheCuration(concept);
@@ -246,7 +249,9 @@ public sealed partial class SliceWalkTests
                 ("number-of-ways-to-reconstruct-a-tree", TreeFold.AncestorRelationValidation),
                 ("kth-ancestor-of-a-tree-node", TreeFold.BinaryLiftingAncestor),
                 ("find-the-k-th-character-in-string-game-ii", TreeFold.ImplicitDoublingTrace),
-                ("k-th-symbol-in-grammar", TreeFold.ImplicitDoublingTrace)),
+                ("k-th-symbol-in-grammar", TreeFold.ImplicitDoublingTrace),
+                ("find-kth-bit-in-nth-binary-string", TreeFold.ImplicitMirrorBisection),
+                ("find-the-k-th-character-in-string-game-i", TreeFold.ImplicitDoublingTrace)),
             ApplicationLinesOf(typeof(TreeFold)));
         Assert.Equal(
             LinesOf(
@@ -428,6 +433,8 @@ public sealed partial class SliceWalkTests
             .Append("merge-bsts-to-create-single-bst")
             .Append("find-the-k-th-character-in-string-game-ii")
             .Append("k-th-symbol-in-grammar")
+            .Append("find-kth-bit-in-nth-binary-string")
+            .Append("find-the-k-th-character-in-string-game-i")
             .Order(StringComparer.Ordinal)
             .ToList();
         var curatedSlugs = CuratedProblems.All
@@ -510,6 +517,13 @@ public sealed partial class SliceWalkTests
                 .Append("minimum-number-of-operations-to-make-all-array-elements-equal-to-1")
                 .Append("minimize-the-maximum-edge-weight-of-graph")
                 .Append("permutations-iv")
+                .Append("find-the-longest-valid-obstacle-course-at-each-position")
+                .Append("count-number-of-rectangles-containing-each-point")
+                .Append("maximize-spanning-tree-stability-with-upgrades")
+                .Append("closest-room")
+                .Append("count-subarrays-with-even-odd-ratio-i")
+                .Append("count-subarrays-with-majority-element-i")
+                .Append("hand-of-straights")
                 .Order(StringComparer.Ordinal)
                 .ToList(),
             SlugsIn(StudyPages.BlindPagePath(ConceptFamily.BoundaryMaintenance)));

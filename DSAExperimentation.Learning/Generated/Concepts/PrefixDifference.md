@@ -213,6 +213,12 @@ strategies whose code reaches it, or both.
 
 ## Problems
 
+### Adjacent difference scan
+
+- **[Minimum Number of Increments on Subarrays to Form a Target Array](../Problems/minimum-number-of-increments-on-subarrays-to-form-a-target-array.md)** (`minimum-number-of-increments-on-subarrays-to-form-a-target-array`)
+  - constraints: 1 <= target.length <= 10^5; 1 <= target[i] <= 10^5; ​​​​​​​The input is generated such that the answer fits inside a 32 bit integer.
+  - `MinNumberOperationsByRisingDiffScan` [no role] — judged 98, differential 0, execution only 0, not applicable 0, skipped 4, failed 0
+
 ### Event-sweep delta totals
 
 - **[My Calendar III](../Problems/my-calendar-iii.md)** (`my-calendar-iii`)

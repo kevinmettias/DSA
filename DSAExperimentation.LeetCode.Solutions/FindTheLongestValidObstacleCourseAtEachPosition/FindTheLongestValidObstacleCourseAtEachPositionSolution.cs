@@ -42,6 +42,7 @@ internal static class FindTheLongestValidObstacleCourseAtEachPositionSolution
     // doubles as that index's answer for free: it is exactly how many tails are already
     // no taller than this obstacle, i.e. the longest non-decreasing run ending here.
     // O(n log n).
+    [StrategyRoles(StrategyRole.Composed)]
     public static int[] LongestObstacleCourseByPatienceSorting(int[] obstacles)
     {
         var tails = new DynamicArray<int>();

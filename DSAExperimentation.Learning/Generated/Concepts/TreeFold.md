@@ -442,6 +442,10 @@ strategies whose code reaches it, or both.
 
 ### Implicit doubling trace
 
+- **[Find the K-th Character in String Game I](../Problems/find-the-k-th-character-in-string-game-i.md)** (`find-the-k-th-character-in-string-game-i`)
+  - constraints: 1 <= k <= 500
+  - `KthCharacterByBitCount` [no role] — judged 37, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 - **[Find the K-th Character in String Game II](../Problems/find-the-k-th-character-in-string-game-ii.md)** (`find-the-k-th-character-in-string-game-ii`)
   - constraints: 1 <= k <= 10^14; 1 <= operations.length <= 100; operations[i] is either 0 or 1.; The input is generated such that word has at least k characters after all operations.
   - `KthCharacterByBackwardTrace` [no role] — judged 45, differential 0, execution only 0, not applicable 0, skipped 2, failed 0
@@ -449,6 +453,12 @@ strategies whose code reaches it, or both.
 - **[K-th Symbol in Grammar](../Problems/k-th-symbol-in-grammar.md)** (`k-th-symbol-in-grammar`)
   - constraints: 1 <= n <= 30; 1 <= k <= 2^n - 1
   - `KthGrammarByRecursiveHalving` [no role] — judged 50, differential 0, execution only 0, not applicable 0, skipped 36, failed 0
+
+### Implicit mirror bisection
+
+- **[Find Kth Bit in Nth Binary String](../Problems/find-kth-bit-in-nth-binary-string.md)** (`find-kth-bit-in-nth-binary-string`)
+  - constraints: 1 <= n <= 20; 1 <= k <= 2^n - 1
+  - `FindKthBitByRecursiveBisection` [no role] — judged 70, differential 0, execution only 0, not applicable 0, skipped 15, failed 0
 
 ### Label-filtered diameter
 

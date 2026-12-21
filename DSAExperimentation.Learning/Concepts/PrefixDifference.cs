@@ -29,4 +29,13 @@ internal sealed record PrefixDifference : Concept
         Title = "Event-sweep delta totals",
         Change = "sorted coordinate events are accumulated as a running prefix sum whose high-water mark is the maximum simultaneous overlap",
     };
+
+    // Positive rises between consecutive entries, with an implicit leading zero, count the
+    // independent subarray increments needed to build the target array layer by layer.
+    public static Variation AdjacentDifferenceScan { get; } = new()
+    {
+        Concept = typeof(PrefixDifference),
+        Title = "Adjacent difference scan",
+        Change = "positive rises between consecutive entries, measured from an implicit leading zero, count the subarray increments that must start at each boundary",
+    };
 }

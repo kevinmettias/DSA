@@ -254,6 +254,10 @@ strategies whose code reaches it, or both.
   - constraints: The number of nodes in the tree is in the range [2, 10^5].; 1 <= Node.val <= 10^6; n == queries.length; 1 <= n <= 10^5; 1 <= queries[i] <= 10^6
   - `ClosestNodesByInOrderBinarySearch` [no role] — judged 28, differential 0, execution only 0, not applicable 0, skipped 36, failed 0
 
+- **[Closest Room](../Problems/closest-room.md)** (`closest-room`)
+  - constraints: n == rooms.length; 1 <= n <= 10^5; k == queries.length; 1 <= k <= 10^4; 1 <= roomIdi, preferredj <= 10^7; 1 <= sizei, minSizej <= 10^7
+  - `FindClosestRoomsBySortedSweep` [no role] — judged 211, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 - **[Count Integers in Intervals](../Problems/count-integers-in-intervals.md)** (`count-integers-in-intervals`)
   - constraints: 1 <= left <= right <= 10^9; At most 10^5 calls in total will be made to add and count.; At least one call will be made to count.
   - `CreateByIntervalSetMerge` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
@@ -308,6 +312,14 @@ strategies whose code reaches it, or both.
 
 ### Order statistics
 
+- **[Count Subarrays With Even Odd Ratio I](../Problems/count-subarrays-with-even-odd-ratio-i.md)** (`count-subarrays-with-even-odd-ratio-i`)
+  - constraints: 1 <= nums.length <= 1000; 1 <= nums[i] <= 1000; 1 <= a, b <= 1000
+  - `CountByFenwickPrefixSweep` [no role] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Count Subarrays With Majority Element I](../Problems/count-subarrays-with-majority-element-i.md)** (`count-subarrays-with-majority-element-i`)
+  - constraints: 1 <= nums.length <= 1000; 1 <= nums[i] <= 10^​​​​​​​9; 1 <= target <= 10^9
+  - `CountByFenwickPrefixSum` [no role] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 - **[Design Skiplist](../Problems/design-skiplist.md)** (`design-skiplist`)
   - constraints: 0 <= num, target <= 2 * 10^4; At most 5 * 10^4 calls will be made to search, add, and erase.
   - `CreateByFenwickFrequencies` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
@@ -323,6 +335,12 @@ strategies whose code reaches it, or both.
 - **[Permutations IV](../Problems/permutations-iv.md)** (`permutations-iv`)
   - constraints: 1 <= n <= 100; 1 <= k <= 10^15
   - `KthPermutationByFenwickOrderStatistics` [no role] — judged 95, differential 0, execution only 0, not applicable 0, skipped 2, failed 0
+
+### Ordered run consumption
+
+- **[Hand of Straights](../Problems/hand-of-straights.md)** (`hand-of-straights`)
+  - constraints: 1 <= hand.length <= 10^4; 0 <= hand[i] <= 10^9; 1 <= groupSize <= hand.length
+  - `IsNStraightHandByHashMapMergeSort` [no role] — judged 81, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Rolling extremes
 

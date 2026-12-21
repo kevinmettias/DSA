@@ -728,6 +728,18 @@ using DSAExperimentation.LeetCode.Solutions.LongestBinarySubsequenceLessThanOrEq
 using DSAExperimentation.LeetCode.Solutions.FindTheKthCharacterInStringGameII;
 using DSAExperimentation.LeetCode.Solutions.KthSymbolInGrammar;
 using DSAExperimentation.LeetCode.Solutions.MyCalendarIII;
+using DSAExperimentation.LeetCode.Solutions.FindTheLongestValidObstacleCourseAtEachPosition;
+using DSAExperimentation.LeetCode.Solutions.CountNumberOfRectanglesContainingEachPoint;
+using DSAExperimentation.LeetCode.Solutions.MaximizeSpanningTreeStabilityWithUpgrades;
+using DSAExperimentation.LeetCode.Solutions.FindKthBitInNthBinaryString;
+using DSAExperimentation.LeetCode.Solutions.FindTheKthCharacterInStringGameI;
+using DSAExperimentation.LeetCode.Solutions.MinimumNumberOfIncrementsOnSubarraysToFormTargetArray;
+using DSAExperimentation.LeetCode.Solutions.ClosestRoom;
+using DSAExperimentation.LeetCode.Solutions.ClosestSubsequenceSum;
+using DSAExperimentation.LeetCode.Solutions.CountSubarraysWithEvenOddRatioI;
+using DSAExperimentation.LeetCode.Solutions.CountSubarraysWithMajorityElementI;
+using DSAExperimentation.LeetCode.Solutions.NumberOfValidWordsForEachPuzzle;
+using DSAExperimentation.LeetCode.Solutions.HandOfStraights;
 using DSAExperimentation.Learning.Concepts;
 using DSAExperimentation.Learning.Model;
 
@@ -2546,6 +2558,30 @@ internal static class CuratedProblemApplications
         "DSAExperimentation.LeetCode.Solutions/KthSymbolInGrammar/KthSymbolInGrammarSolution.cs";
     private const string MyCalendarIIISource =
         "DSAExperimentation.LeetCode.Solutions/MyCalendarIII/MyCalendarIIISolution.cs";
+    private const string ObstacleCourseSource =
+        "DSAExperimentation.LeetCode.Solutions/FindTheLongestValidObstacleCourseAtEachPosition/FindTheLongestValidObstacleCourseAtEachPositionSolution.cs";
+    private const string RectanglesContainingSource =
+        "DSAExperimentation.LeetCode.Solutions/CountNumberOfRectanglesContainingEachPoint/CountNumberOfRectanglesContainingEachPointSolution.cs";
+    private const string SpanningStabilitySource =
+        "DSAExperimentation.LeetCode.Solutions/MaximizeSpanningTreeStabilityWithUpgrades/MaximizeSpanningTreeStabilityWithUpgradesSolution.cs";
+    private const string KthBitStringSource =
+        "DSAExperimentation.LeetCode.Solutions/FindKthBitInNthBinaryString/FindKthBitInNthBinaryStringSolution.cs";
+    private const string KthCharacterISource =
+        "DSAExperimentation.LeetCode.Solutions/FindTheKthCharacterInStringGameI/FindTheKthCharacterInStringGameISolution.cs";
+    private const string MinSubarrayIncrementsSource =
+        "DSAExperimentation.LeetCode.Solutions/MinimumNumberOfIncrementsOnSubarraysToFormTargetArray/MinimumNumberOfIncrementsOnSubarraysToFormTargetArraySolution.cs";
+    private const string ClosestRoomSource =
+        "DSAExperimentation.LeetCode.Solutions/ClosestRoom/ClosestRoomSolution.cs";
+    private const string ClosestSubsequenceSource =
+        "DSAExperimentation.LeetCode.Solutions/ClosestSubsequenceSum/ClosestSubsequenceSumSolution.cs";
+    private const string EvenOddRatioISource =
+        "DSAExperimentation.LeetCode.Solutions/CountSubarraysWithEvenOddRatioI/CountSubarraysWithEvenOddRatioISolution.cs";
+    private const string MajorityElementISource =
+        "DSAExperimentation.LeetCode.Solutions/CountSubarraysWithMajorityElementI/CountSubarraysWithMajorityElementISolution.cs";
+    private const string ValidWordsPuzzleSource =
+        "DSAExperimentation.LeetCode.Solutions/NumberOfValidWordsForEachPuzzle/NumberOfValidWordsForEachPuzzleSolution.cs";
+    private const string HandOfStraightsSource =
+        "DSAExperimentation.LeetCode.Solutions/HandOfStraights/HandOfStraightsSolution.cs";
 
     internal static IReadOnlyList<Relationship> All { get; } =
     [
@@ -6480,6 +6516,75 @@ internal static class CuratedProblemApplications
             typeof(PrefixDifference),
             PrefixDifference.EventSweepDeltaTotals,
             MyCalendarIIISource),
+        Relationship.ReducesTo(
+            (typeof(FindTheLongestValidObstacleCourseAtEachPositionSolution),
+                nameof(FindTheLongestValidObstacleCourseAtEachPositionSolution.LongestObstacleCourseByPatienceSorting)),
+            typeof(MonotoneBoundarySearch),
+            MonotoneBoundarySearch.ExplicitSortedSequence,
+            ObstacleCourseSource),
+        Relationship.ReducesTo(
+            (typeof(CountNumberOfRectanglesContainingEachPointSolution),
+                nameof(CountNumberOfRectanglesContainingEachPointSolution.CountRectanglesByGroupedLowerBound)),
+            typeof(MonotoneBoundarySearch),
+            MonotoneBoundarySearch.ExplicitSortedSequence,
+            RectanglesContainingSource),
+        Relationship.ReducesTo(
+            (typeof(MaximizeSpanningTreeStabilityWithUpgradesSolution),
+                nameof(MaximizeSpanningTreeStabilityWithUpgradesSolution.MaxStabilityByDisjointSet)),
+            typeof(MonotoneBoundarySearch),
+            MonotoneBoundarySearch.ComputedFeasibility,
+            SpanningStabilitySource),
+        Relationship.ReducesTo(
+            (typeof(FindKthBitInNthBinaryStringSolution),
+                nameof(FindKthBitInNthBinaryStringSolution.FindKthBitByRecursiveBisection)),
+            typeof(TreeFold),
+            TreeFold.ImplicitMirrorBisection,
+            KthBitStringSource),
+        Relationship.ReducesTo(
+            (typeof(FindTheKthCharacterInStringGameISolution),
+                nameof(FindTheKthCharacterInStringGameISolution.KthCharacterByBitCount)),
+            typeof(TreeFold),
+            TreeFold.ImplicitDoublingTrace,
+            KthCharacterISource),
+        Relationship.ReducesTo(
+            (typeof(MinimumNumberOfIncrementsOnSubarraysToFormTargetArraySolution),
+                nameof(MinimumNumberOfIncrementsOnSubarraysToFormTargetArraySolution.MinNumberOperationsByRisingDiffScan)),
+            typeof(PrefixDifference),
+            PrefixDifference.AdjacentDifferenceScan,
+            MinSubarrayIncrementsSource),
+        Relationship.ReducesTo(
+            (typeof(ClosestRoomSolution), nameof(ClosestRoomSolution.FindClosestRoomsBySortedSweep)),
+            typeof(OrderedSet),
+            OrderedSet.NearestValue,
+            ClosestRoomSource),
+        EverySolution(
+            (typeof(ClosestSubsequenceSumSolution),
+                nameof(ClosestSubsequenceSumSolution.MinAbsoluteDifferenceByMeetInTheMiddle)),
+            ClosestSubsequenceSource),
+        Relationship.ReducesTo(
+            (typeof(CountSubarraysWithEvenOddRatioISolution),
+                nameof(CountSubarraysWithEvenOddRatioISolution.CountByFenwickPrefixSweep)),
+            typeof(OrderedSet),
+            OrderedSet.OrderStatistics,
+            EvenOddRatioISource),
+        Relationship.ReducesTo(
+            (typeof(CountSubarraysWithMajorityElementISolution),
+                nameof(CountSubarraysWithMajorityElementISolution.CountByFenwickPrefixSum)),
+            typeof(OrderedSet),
+            OrderedSet.OrderStatistics,
+            MajorityElementISource),
+        Relationship.ReducesTo(
+            (typeof(NumberOfValidWordsForEachPuzzleSolution),
+                nameof(NumberOfValidWordsForEachPuzzleSolution.CountValidWordsByMaskSubsetEnumeration)),
+            typeof(BacktrackingSearch),
+            BacktrackingSearch.SubmaskEnumeration,
+            ValidWordsPuzzleSource),
+        Relationship.ReducesTo(
+            (typeof(HandOfStraightsSolution),
+                nameof(HandOfStraightsSolution.IsNStraightHandByHashMapMergeSort)),
+            typeof(OrderedSet),
+            OrderedSet.OrderedRunConsumption,
+            HandOfStraightsSource),
     ];
 
     private static Relationship Memoized(

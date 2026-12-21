@@ -52,6 +52,15 @@ internal sealed record OrderedSet : Concept
         Change = "scanning the ordered values once finds maximal runs where each value is its predecessor plus one",
     };
 
+    // Counts are keyed by ordered value and consumed in ascending order: each value with copies
+    // remaining starts a run of consecutive values of the required length, decrementing each step.
+    public static Variation OrderedRunConsumption { get; } = new()
+    {
+        Concept = typeof(OrderedSet),
+        Title = "Ordered run consumption",
+        Change = "ordered value counts are consumed in ascending order, with each remaining value starting a run of the required consecutive length",
+    };
+
     // Keys are ordered by a priority tuple and removing the minimum ordered key evicts the
     // least-recently or least-frequently used entry.
     public static Variation EvictionOrder { get; } = new()

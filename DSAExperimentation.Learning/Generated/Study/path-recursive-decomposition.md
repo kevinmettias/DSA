@@ -54,8 +54,13 @@ problem is met twice from a recursion written by hand and a call into the librar
 
 ### Implicit doubling trace
 
+- [Find the K-th Character in String Game I](https://leetcode.com/problems/find-the-k-th-character-in-string-game-i/) · [study page](../Problems/find-the-k-th-character-in-string-game-i.md)
 - [Find the K-th Character in String Game II](https://leetcode.com/problems/find-the-k-th-character-in-string-game-ii/) · [study page](../Problems/find-the-k-th-character-in-string-game-ii.md)
 - [K-th Symbol in Grammar](https://leetcode.com/problems/k-th-symbol-in-grammar/) · [study page](../Problems/k-th-symbol-in-grammar.md)
+
+### Implicit mirror bisection
+
+- [Find Kth Bit in Nth Binary String](https://leetcode.com/problems/find-kth-bit-in-nth-binary-string/) · [study page](../Problems/find-kth-bit-in-nth-binary-string.md)
 
 ### Label-filtered diameter
 

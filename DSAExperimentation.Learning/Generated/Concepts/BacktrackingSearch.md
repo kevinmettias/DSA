@@ -270,6 +270,10 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= n <= 15
   - `CountByPrunedBacktracking` [no role] — judged 15, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+- **[Closest Subsequence Sum](../Problems/closest-subsequence-sum.md)** (`closest-subsequence-sum`)
+  - constraints: 1 <= nums.length <= 40; -10^7 <= nums[i] <= 10^7; -10^9 <= goal <= 10^9
+  - `MinAbsoluteDifferenceByMeetInTheMiddle` [no role] — judged 31, differential 0, execution only 0, not applicable 0, skipped 67, failed 0
+
 - **[Combination Sum](../Problems/combination-sum.md)** (`combination-sum`)
   - constraints: 1 <= candidates.length <= 30; 2 <= candidates[i] <= 40; All elements of candidates are distinct.; 1 <= target <= 40
   - `FindCombinationsByBacktracking` [no role] — judged 30, differential 0, execution only 0, not applicable 0, skipped 61, failed 0
@@ -435,6 +439,12 @@ strategies whose code reaches it, or both.
 - **[Word Search](../Problems/word-search.md)** (`word-search`)
   - constraints: m == board.length; n = board[i].length; 1 <= m, n <= 6; 1 <= word.length <= 15; board and word consists of only lowercase and uppercase English letters.
   - `CanTraceWordByBacktrack` [no role] — judged 14, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+### Submask enumeration
+
+- **[Number of Valid Words for Each Puzzle](../Problems/number-of-valid-words-for-each-puzzle.md)** (`number-of-valid-words-for-each-puzzle`)
+  - constraints: 1 <= words.length <= 10^5; 4 <= words[i].length <= 50; 1 <= puzzles.length <= 10^4; puzzles[i].length == 7; words[i] and puzzles[i] consist of lowercase English letters.; Each puzzles[i] does not contain repeated characters.
+  - `CountValidWordsByMaskSubsetEnumeration` [no role] — judged 38, differential 0, execution only 0, not applicable 0, skipped 30, failed 0
 
 ## Proposed applications
 

@@ -728,6 +728,18 @@ using DSAExperimentation.LeetCode.Solutions.LongestBinarySubsequenceLessThanOrEq
 using DSAExperimentation.LeetCode.Solutions.FindTheKthCharacterInStringGameII;
 using DSAExperimentation.LeetCode.Solutions.KthSymbolInGrammar;
 using DSAExperimentation.LeetCode.Solutions.MyCalendarIII;
+using DSAExperimentation.LeetCode.Solutions.FindTheLongestValidObstacleCourseAtEachPosition;
+using DSAExperimentation.LeetCode.Solutions.CountNumberOfRectanglesContainingEachPoint;
+using DSAExperimentation.LeetCode.Solutions.MaximizeSpanningTreeStabilityWithUpgrades;
+using DSAExperimentation.LeetCode.Solutions.FindKthBitInNthBinaryString;
+using DSAExperimentation.LeetCode.Solutions.FindTheKthCharacterInStringGameI;
+using DSAExperimentation.LeetCode.Solutions.MinimumNumberOfIncrementsOnSubarraysToFormTargetArray;
+using DSAExperimentation.LeetCode.Solutions.ClosestRoom;
+using DSAExperimentation.LeetCode.Solutions.ClosestSubsequenceSum;
+using DSAExperimentation.LeetCode.Solutions.CountSubarraysWithEvenOddRatioI;
+using DSAExperimentation.LeetCode.Solutions.CountSubarraysWithMajorityElementI;
+using DSAExperimentation.LeetCode.Solutions.NumberOfValidWordsForEachPuzzle;
+using DSAExperimentation.LeetCode.Solutions.HandOfStraights;
 
 namespace DSAExperimentation.Learning.Model;
 
@@ -1471,5 +1483,17 @@ internal static class CuratedProblems
         typeof(FindTheKthCharacterInStringGameIISolution),
         typeof(KthSymbolInGrammarSolution),
         typeof(MyCalendarIIISolution),
+        typeof(FindTheLongestValidObstacleCourseAtEachPositionSolution),
+        typeof(CountNumberOfRectanglesContainingEachPointSolution),
+        typeof(MaximizeSpanningTreeStabilityWithUpgradesSolution),
+        typeof(FindKthBitInNthBinaryStringSolution),
+        typeof(FindTheKthCharacterInStringGameISolution),
+        typeof(MinimumNumberOfIncrementsOnSubarraysToFormTargetArraySolution),
+        typeof(ClosestRoomSolution),
+        typeof(ClosestSubsequenceSumSolution),
+        typeof(CountSubarraysWithEvenOddRatioISolution),
+        typeof(CountSubarraysWithMajorityElementISolution),
+        typeof(NumberOfValidWordsForEachPuzzleSolution),
+        typeof(HandOfStraightsSolution),
     ];
 }

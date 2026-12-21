@@ -740,6 +740,18 @@ using DSAExperimentation.LeetCode.Solutions.LongestBinarySubsequenceLessThanOrEq
 using DSAExperimentation.LeetCode.Solutions.FindTheKthCharacterInStringGameII;
 using DSAExperimentation.LeetCode.Solutions.KthSymbolInGrammar;
 using DSAExperimentation.LeetCode.Solutions.MyCalendarIII;
+using DSAExperimentation.LeetCode.Solutions.FindTheLongestValidObstacleCourseAtEachPosition;
+using DSAExperimentation.LeetCode.Solutions.CountNumberOfRectanglesContainingEachPoint;
+using DSAExperimentation.LeetCode.Solutions.MaximizeSpanningTreeStabilityWithUpgrades;
+using DSAExperimentation.LeetCode.Solutions.FindKthBitInNthBinaryString;
+using DSAExperimentation.LeetCode.Solutions.FindTheKthCharacterInStringGameI;
+using DSAExperimentation.LeetCode.Solutions.MinimumNumberOfIncrementsOnSubarraysToFormTargetArray;
+using DSAExperimentation.LeetCode.Solutions.ClosestRoom;
+using DSAExperimentation.LeetCode.Solutions.ClosestSubsequenceSum;
+using DSAExperimentation.LeetCode.Solutions.CountSubarraysWithEvenOddRatioI;
+using DSAExperimentation.LeetCode.Solutions.CountSubarraysWithMajorityElementI;
+using DSAExperimentation.LeetCode.Solutions.NumberOfValidWordsForEachPuzzle;
+using DSAExperimentation.LeetCode.Solutions.HandOfStraights;
 
 namespace DSAExperimentation.Learning.Model;
 
@@ -5725,6 +5737,91 @@ internal static class ProblemSpecializations
             "O(q log q) time per booking for q distinct event points, O(q) space",
             "Overlap count at any coordinate is the prefix sum of start and end deltas in sorted coordinate order, so its high-water mark is the maximum simultaneous overlap.",
             "Rescanning every recorded start against every booking is O(q^2) per call; an ordered map with lazy max aggregation updates in O(log q) when available."),
+        BoundaryEntry(
+            typeof(FindTheLongestValidObstacleCourseAtEachPositionSolution),
+            "Maintain a tails array and insert each obstacle at its upper-bound index; the index plus one is the longest non-decreasing course ending there",
+            "Report the longest non-decreasing obstacle course ending at each position",
+            "O(n log n) time, O(n) space",
+            "The tails array stays sorted and its upper-bound insertion position is exactly the number of previous tails no taller than the current obstacle, so each binary-search probe reveals the longest valid run ending at that index.",
+            "Quadratic dynamic programming compares every earlier obstacle and takes the maximum; with distinct heights lower bound would replace upper bound, but non-decreasing runs require upper bound."),
+        BoundaryEntry(
+            typeof(CountNumberOfRectanglesContainingEachPointSolution),
+            "Group rectangle lengths by height, sort each group and the distinct heights, then bisect both axes for every point",
+            "Count how many rectangles contain each query point",
+            "O((n + q) log n) time, O(n) space",
+            "A point is covered exactly by rectangles whose height and length both meet its coordinates, so a lower-bound search on sorted height groups and another within each group counts qualifying rectangles without scanning the whole set.",
+            "Checking every rectangle per point is O(nq); a two-dimensional dominance structure such as a Fenwick tree over compressed heights gives the same counts in O((n + q) log n)."),
+        BoundaryEntry(
+            typeof(MaximizeSpanningTreeStabilityWithUpgradesSolution),
+            "Binary search the stability threshold and test feasibility with a Kruskal-style union sweep over free and upgrade-eligible edges",
+            "Maximize the minimum edge strength of a spanning tree under a limited upgrade budget",
+            "O((n + m) log W × α(n)) time, O(n + m) space",
+            "A stability threshold is feasible monotonically as it decreases, so binary search on the answer reduces the problem to connectivity checks that union every free edge and spend upgrades on eligible edges that still join components.",
+            "Trying every candidate threshold separately repeats the connectivity sweep; a single maximum spanning tree ignores the upgrade budget and cannot distinguish which optional edges need upgrading."),
+        TreeVariationEntry(
+            typeof(FindKthBitInNthBinaryStringSolution),
+            "At each row the middle position is 1, a position left of middle recurses unchanged into the previous row, and a right position mirrors inward and flips the inherited bit",
+            "Find the bit at a given position in the n-th binary string built by append-1-and-inverted-reverse",
+            "O(n) time, O(n) recursion depth",
+            "Each row surrounds the previous one with a separator and its inverted reverse, so any position descends one parent link per row and the flip flag along that path yields the bit.",
+            "Materializing the whole string doubles its length each row; an iterative loop over the mirror condition computes the same parity with constant extra space."),
+        TreeVariationEntry(
+            typeof(FindTheKthCharacterInStringGameISolution),
+            "Each round appends a shifted copy, so position p is reached through the rounds where p's binary representation has a set bit and its character is popcount(p) shifts past the seed",
+            "Find the k-th character after repeated shifted-copy doubling of a one-letter word",
+            "O(1) time, O(1) space",
+            "The doubling construction defines an implicit binary tree whose root-path bit choices determine how many times the seed character wraps around the alphabet; only the number of right-half choices matters.",
+            "Simulating the word grows exponentially with the number of rounds but is acceptable for the small bound; tracing the position through recorded round lengths avoids string construction at every size."),
+        PrefixEntry(
+            typeof(MinimumNumberOfIncrementsOnSubarraysToFormTargetArraySolution),
+            "Every subarray increment starts at a boundary where the target rises above the previous value, so the answer is the sum of positive adjacent differences",
+            "Compute the minimum number of subarray increments needed to build a target array from zeros",
+            "Running previous-level scan of adjacent differences",
+            "O(n) time, O(1) space",
+            "Layers of the target can be painted as horizontal subarray strokes; each unit of positive rise above the previous element must begin a new stroke, while falls merely end existing strokes early.",
+            "Simulating every layer and extending strokes one pass at a time costs O(n × max(target)); a stack-based skyline sweep also computes the same total but carries unnecessary structure."),
+        OrderedSetEntry(
+            typeof(ClosestRoomSolution),
+            "Sort rooms and queries by size descending, admit each newly eligible room id into sorted order, and answer nearest-id queries from the floor and ceiling neighbors",
+            "For each query find the eligible room whose id is closest to the preferred id",
+            "O((rooms + queries) log(rooms + queries)) time, O(rooms + queries) space",
+            "Once eligible rooms are inserted in id order, the closest id to a preferred value is always its predecessor or successor, so two ordered neighbors answer each query.",
+            "Scanning every room per query is O(rooms × queries); a balanced ordered set gives the same sweep with dynamic predecessor and successor queries."),
+        BacktrackingEntry(
+            typeof(ClosestSubsequenceSumSolution),
+            "Enumerate every subset sum of each half by a take-or-skip choose/unchoose walk, then pair each left sum with the closest right sum by binary search",
+            "Find the subsequence sum closest to a goal",
+            "O(2^(n/2) log 2^(n/2)) time, O(2^(n/2)) space",
+            "Split the array in half and enumerate each half's subset sums by backtracking; sorting one half turns the closest partner for each sum of the other half into a lower-bound lookup.",
+            "Enumerating all 2^n subset masks of the whole array is exponential in n; splitting halves reduces the exponent to n/2 without losing completeness."),
+        OrderedSetEntry(
+            typeof(CountSubarraysWithEvenOddRatioISolution),
+            "Map odd elements to +ratioNumerator and even elements to -ratioDenominator, then use a Fenwick tree over compressed prefix sums to count earlier prefixes no greater than the current one",
+            "Count subarrays whose even-to-odd ratio satisfies the given bound",
+            "O(n log n) time, O(n) space",
+            "The ratio inequality rearranges to a weighted subarray sum condition, so valid subarrays correspond to ordered pairs of prefix sums where the earlier prefix is no greater than the later one, which a Fenwick rank query counts.",
+            "Checking every subarray is O(n^2); a merge-sort inversion count computes the same ordered prefix pairs in O(n log n) without coordinate compression."),
+        OrderedSetEntry(
+            typeof(CountSubarraysWithMajorityElementISolution),
+            "Map elements equal to the target to +1 and all others to -1; count earlier prefix sums strictly smaller than the current one with a Fenwick tree",
+            "Count subarrays whose majority element is the given target",
+            "O(n log n) time, O(n) space",
+            "A subarray has the target as a strict majority exactly when its +1/-1 mapped sum is positive, which means the later prefix sum exceeds the earlier one; Fenwick prefix ranks count all such earlier prefixes.",
+            "Brute force over every start and end is O(n^2); a balanced order-statistics tree or merge-sort count computes the same increasing prefix pairs in O(n log n)."),
+        BacktrackingEntry(
+            typeof(NumberOfValidWordsForEachPuzzleSolution),
+            "Group words by their 26-bit letter mask, then for each puzzle enumerate all submasks of its mask that keep the first letter and sum matching word counts",
+            "Count valid words for each puzzle where a valid word uses only puzzle letters and contains the puzzle's first letter",
+            "O(total word length + puzzles × 2^7) time, O(distinct word masks + puzzles) space",
+            "A valid word's letter set is a subset of the puzzle's letters containing the first letter, so enumerating every submask of the puzzle's 7-bit mask visits exactly the possible valid word masks once.",
+            "Testing every word against every puzzle is O(words × puzzles); iterating over all puzzle words per query is reduced to constant-sized submask enumeration."),
+        OrderedSetEntry(
+            typeof(HandOfStraightsSolution),
+            "Tally card counts, walk values in ascending order, and start a consecutive run of groupSize from every value with copies remaining",
+            "Decide whether a hand can be split into groups of equal size with consecutive values",
+            "O(n log n) time, O(distinct values) space",
+            "In ascending order a value with copies remaining can only be the smallest unused card of its group, so greedily consuming the next groupSize consecutive values either succeeds or proves no partition exists.",
+            "Backtracking over all group assignments is combinatorial; a map with ordered iteration avoids the explicit sorted copy but still consumes the same runs."),
     ];
 
     internal static ProblemSpecialization? Of(Type solutionType) =>

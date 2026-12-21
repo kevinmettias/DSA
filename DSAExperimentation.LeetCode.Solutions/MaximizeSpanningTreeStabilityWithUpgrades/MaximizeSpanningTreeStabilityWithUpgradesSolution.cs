@@ -175,12 +175,14 @@ internal static class MaximizeSpanningTreeStabilityWithUpgradesSolution
     // union-by-rank) fronting the identical binary search - LC's vertices are
     // already the dense [0, n) ids this repo's DisjointSet expects, the same
     // direct-use shape WalkCostComponents documents for LC 3108.
+    [StrategyRoles(StrategyRole.Composed)]
     public static int MaxStabilityByDisjointSet(int nodeCount, int[][] edges, int upgrades)
     {
         var graph = StabilityGraph.Build(nodeCount, edges);
         return MaxStabilityByDisjointSet(graph, upgrades);
     }
 
+    [StrategyRoles(StrategyRole.Composed)]
     public static int MaxStabilityByDisjointSet(StabilityGraph graph, int upgrades) =>
         MaxStabilityByBinarySearch(graph, upgrades, DisjointSetCycleCheck, DisjointSetFeasibility);
 

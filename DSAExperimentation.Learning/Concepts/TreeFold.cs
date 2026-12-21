@@ -159,4 +159,13 @@ internal sealed record TreeFold : Concept
         Title = "Implicit doubling trace",
         Change = "repeated doubling defines an implicit binary expansion tree, so a position's character is read by walking its single ancestor path backward and accumulating flips",
     };
+
+    // Each row surrounds the previous row with a middle separator and its inverted reverse,
+    // so a position follows one ancestor path while carrying whether the result is inverted.
+    public static Variation ImplicitMirrorBisection { get; } = new()
+    {
+        Concept = typeof(TreeFold),
+        Title = "Implicit mirror bisection",
+        Change = "successive rows surround the previous row with a middle bit and its inverted reverse, so a position follows one ancestor path while tracking an inversion flag",
+    };
 }
