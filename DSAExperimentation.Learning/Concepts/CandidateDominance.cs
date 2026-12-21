@@ -555,4 +555,81 @@ internal sealed record CandidateDominance : Concept
         Title = "Reverse stamp elimination",
         Change = "matching stamp placements are removed from the target in reverse order, clearing positions until only wildcards remain",
     };
+
+    public static Variation RowMajorReshape { get; } = new()
+    {
+        Concept = typeof(CandidateDominance),
+        Title = "Row-major reshape",
+        Change = "cells are read in row-major order and written into a target shape by dividing the linear index into quotient and remainder",
+    };
+
+    public static Variation DimensionSwapTraversal { get; } = new()
+    {
+        Concept = typeof(CandidateDominance),
+        Title = "Dimension-swap traversal",
+        Change = "source cells at row and column coordinates are written to the swapped coordinate in a new matrix",
+    };
+
+    public static Variation FlattenTransformRebuild { get; } = new()
+    {
+        Concept = typeof(CandidateDominance),
+        Title = "Flatten-transform-rebuild",
+        Change = "the square matrix is flattened, reversed along its row order, and rebuilt so each row's reversal realizes a quarter-turn",
+    };
+
+    public static Variation RowColumnMarkerScan { get; } = new()
+    {
+        Concept = typeof(CandidateDominance),
+        Title = "Row-column marker scan",
+        Change = "zero positions are collected first, then their entire rows and columns are cleared while preserving the marking information outside the marked cells",
+    };
+
+    public static Variation SpiralBoundaryWalk { get; } = new()
+    {
+        Concept = typeof(CandidateDominance),
+        Title = "Spiral boundary walk",
+        Change = "top, bottom, left, and right boundaries shrink inward as cells are read or written along each side in turn",
+    };
+
+    public static Variation DiagonalZigzagTraversal { get; } = new()
+    {
+        Concept = typeof(CandidateDominance),
+        Title = "Diagonal zigzag traversal",
+        Change = "diagonals are visited in alternating up-right and down-left directions, toggling direction after each diagonal",
+    };
+
+    public static Variation RowMajorRotation { get; } = new()
+    {
+        Concept = typeof(CandidateDominance),
+        Title = "Row-major rotation",
+        Change = "the flattened grid is rotated by modular index arithmetic and mapped back into rows and columns",
+    };
+
+    public static Variation ConcentricRingRotation { get; } = new()
+    {
+        Concept = typeof(CandidateDominance),
+        Title = "Concentric-ring rotation",
+        Change = "each concentric ring of cells is extracted, rotated by its ring-specific step count, and written back in place",
+    };
+
+    public static Variation RowMirrorInversion { get; } = new()
+    {
+        Concept = typeof(CandidateDominance),
+        Title = "Row-mirror inversion",
+        Change = "each row is reversed while every bit is inverted, swapping its two ends as pointers close inward",
+    };
+
+    public static Variation NeighborhoodStateUpdate { get; } = new()
+    {
+        Concept = typeof(CandidateDominance),
+        Title = "Neighbourhood state update",
+        Change = "each cell's live neighbour count decides its next state, recorded in a snapshot or marker so in-place updates do not corrupt later reads",
+    };
+
+    public static Variation RowZigzagSkipTraversal { get; } = new()
+    {
+        Concept = typeof(CandidateDominance),
+        Title = "Row-zigzag skip traversal",
+        Change = "rows are visited in alternating directions while skipping every other cell within each row",
+    };
 }

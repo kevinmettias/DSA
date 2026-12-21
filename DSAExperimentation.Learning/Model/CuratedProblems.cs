@@ -968,6 +968,18 @@ using DSAExperimentation.LeetCode.Solutions.FaultyKeyboard;
 using DSAExperimentation.LeetCode.Solutions.FindTheSequenceOfStringsAppearedOnTheScreen;
 using DSAExperimentation.LeetCode.Solutions.NumberOfStringsWhichCanBeRearrangedToContainSubstring;
 using DSAExperimentation.LeetCode.Solutions.StampingTheSequence;
+using DSAExperimentation.LeetCode.Solutions.ReshapeTheMatrix;
+using DSAExperimentation.LeetCode.Solutions.TransposeMatrix;
+using DSAExperimentation.LeetCode.Solutions.RotateImage;
+using DSAExperimentation.LeetCode.Solutions.SetMatrixZeroes;
+using DSAExperimentation.LeetCode.Solutions.SpiralMatrix;
+using DSAExperimentation.LeetCode.Solutions.SpiralMatrixII;
+using DSAExperimentation.LeetCode.Solutions.DiagonalTraverse;
+using DSAExperimentation.LeetCode.Solutions.Shift2DGrid;
+using DSAExperimentation.LeetCode.Solutions.CyclicallyRotatingAGrid;
+using DSAExperimentation.LeetCode.Solutions.FlippingAnImage;
+using DSAExperimentation.LeetCode.Solutions.GameOfLife;
+using DSAExperimentation.LeetCode.Solutions.ZigzagGridTraversalWithSkip;
 
 namespace DSAExperimentation.Learning.Model;
 
@@ -1951,5 +1963,17 @@ internal static class CuratedProblems
         typeof(FindTheSequenceOfStringsAppearedOnTheScreenSolution),
         typeof(NumberOfStringsWhichCanBeRearrangedToContainSubstringSolution),
         typeof(StampingTheSequenceSolution),
+        typeof(ReshapeTheMatrixSolution),
+        typeof(TransposeMatrixSolution),
+        typeof(RotateImageSolution),
+        typeof(SetMatrixZeroesSolution),
+        typeof(SpiralMatrixSolution),
+        typeof(SpiralMatrixIISolution),
+        typeof(DiagonalTraverseSolution),
+        typeof(Shift2DGridSolution),
+        typeof(CyclicallyRotatingAGridSolution),
+        typeof(FlippingAnImageSolution),
+        typeof(GameOfLifeSolution),
+        typeof(ZigzagGridTraversalWithSkipSolution),
     ];
 }

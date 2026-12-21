@@ -968,6 +968,18 @@ using DSAExperimentation.LeetCode.Solutions.FaultyKeyboard;
 using DSAExperimentation.LeetCode.Solutions.FindTheSequenceOfStringsAppearedOnTheScreen;
 using DSAExperimentation.LeetCode.Solutions.NumberOfStringsWhichCanBeRearrangedToContainSubstring;
 using DSAExperimentation.LeetCode.Solutions.StampingTheSequence;
+using DSAExperimentation.LeetCode.Solutions.ReshapeTheMatrix;
+using DSAExperimentation.LeetCode.Solutions.TransposeMatrix;
+using DSAExperimentation.LeetCode.Solutions.RotateImage;
+using DSAExperimentation.LeetCode.Solutions.SetMatrixZeroes;
+using DSAExperimentation.LeetCode.Solutions.SpiralMatrix;
+using DSAExperimentation.LeetCode.Solutions.SpiralMatrixII;
+using DSAExperimentation.LeetCode.Solutions.DiagonalTraverse;
+using DSAExperimentation.LeetCode.Solutions.Shift2DGrid;
+using DSAExperimentation.LeetCode.Solutions.CyclicallyRotatingAGrid;
+using DSAExperimentation.LeetCode.Solutions.FlippingAnImage;
+using DSAExperimentation.LeetCode.Solutions.GameOfLife;
+using DSAExperimentation.LeetCode.Solutions.ZigzagGridTraversalWithSkip;
 using DSAExperimentation.Learning.Concepts;
 using DSAExperimentation.Learning.Model;
 
@@ -3266,6 +3278,30 @@ internal static class CuratedProblemApplications
         "DSAExperimentation.LeetCode.Solutions/NumberOfStringsWhichCanBeRearrangedToContainSubstring/NumberOfStringsWhichCanBeRearrangedToContainSubstringSolution.cs";
     private const string StampingSource =
         "DSAExperimentation.LeetCode.Solutions/StampingTheSequence/StampingTheSequenceSolution.cs";
+    private const string ReshapeSource =
+        "DSAExperimentation.LeetCode.Solutions/ReshapeTheMatrix/ReshapeTheMatrixSolution.cs";
+    private const string TransposeSource =
+        "DSAExperimentation.LeetCode.Solutions/TransposeMatrix/TransposeMatrixSolution.cs";
+    private const string RotateImageSource =
+        "DSAExperimentation.LeetCode.Solutions/RotateImage/RotateImageSolution.cs";
+    private const string SetMatrixZerosSource =
+        "DSAExperimentation.LeetCode.Solutions/SetMatrixZeroes/SetMatrixZeroesSolution.cs";
+    private const string SpiralMatrixSource =
+        "DSAExperimentation.LeetCode.Solutions/SpiralMatrix/SpiralMatrixSolution.cs";
+    private const string SpiralMatrixIISource =
+        "DSAExperimentation.LeetCode.Solutions/SpiralMatrixII/SpiralMatrixIISolution.cs";
+    private const string DiagonalTraverseSource =
+        "DSAExperimentation.LeetCode.Solutions/DiagonalTraverse/DiagonalTraverseSolution.cs";
+    private const string ShiftGridSource =
+        "DSAExperimentation.LeetCode.Solutions/Shift2DGrid/Shift2DGridSolution.cs";
+    private const string CyclicGridSource =
+        "DSAExperimentation.LeetCode.Solutions/CyclicallyRotatingAGrid/CyclicallyRotatingAGridSolution.cs";
+    private const string FlippingImageSource =
+        "DSAExperimentation.LeetCode.Solutions/FlippingAnImage/FlippingAnImageSolution.cs";
+    private const string GameOfLifeSource =
+        "DSAExperimentation.LeetCode.Solutions/GameOfLife/GameOfLifeSolution.cs";
+    private const string ZigzagGridSource =
+        "DSAExperimentation.LeetCode.Solutions/ZigzagGridTraversalWithSkip/ZigzagGridTraversalWithSkipSolution.cs";
 
     internal static IReadOnlyList<Relationship> All { get; } =
     [
@@ -8559,6 +8595,73 @@ internal static class CuratedProblemApplications
             typeof(CandidateDominance),
             CandidateDominance.ReverseStampElimination,
             StampingSource),
+        Relationship.ReducesTo(
+            (typeof(ReshapeTheMatrixSolution),
+                nameof(ReshapeTheMatrixSolution.ReshapeByLinearIndexDivMod)),
+            typeof(CandidateDominance),
+            CandidateDominance.RowMajorReshape,
+            ReshapeSource),
+        Relationship.ReducesTo(
+            (typeof(TransposeMatrixSolution), nameof(TransposeMatrixSolution.TransposeByIndexSwap)),
+            typeof(CandidateDominance),
+            CandidateDominance.DimensionSwapTraversal,
+            TransposeSource),
+        Relationship.ReducesTo(
+            (typeof(RotateImageSolution), nameof(RotateImageSolution.RotateByArrayReverse)),
+            typeof(CandidateDominance),
+            CandidateDominance.FlattenTransformRebuild,
+            RotateImageSource),
+        Relationship.ReducesTo(
+            (typeof(SetMatrixZeroesSolution), nameof(SetMatrixZeroesSolution.SetZeroesByRowColumnSets)),
+            typeof(CandidateDominance),
+            CandidateDominance.RowColumnMarkerScan,
+            SetMatrixZerosSource),
+        Relationship.ReducesTo(
+            (typeof(SpiralMatrixSolution),
+                nameof(SpiralMatrixSolution.SpiralOrderByBoundaryPointerShrink)),
+            typeof(CandidateDominance),
+            CandidateDominance.SpiralBoundaryWalk,
+            SpiralMatrixSource),
+        Relationship.ReducesTo(
+            (typeof(SpiralMatrixIISolution),
+                nameof(SpiralMatrixIISolution.GenerateMatrixByBoundaryShrinking)),
+            typeof(CandidateDominance),
+            CandidateDominance.SpiralBoundaryWalk,
+            SpiralMatrixIISource),
+        Relationship.ReducesTo(
+            (typeof(DiagonalTraverseSolution),
+                nameof(DiagonalTraverseSolution.FindDiagonalOrderByDirectionToggle)),
+            typeof(CandidateDominance),
+            CandidateDominance.DiagonalZigzagTraversal,
+            DiagonalTraverseSource),
+        Relationship.ReducesTo(
+            (typeof(Shift2DGridSolution), nameof(Shift2DGridSolution.ShiftGridByIndexArithmetic)),
+            typeof(CandidateDominance),
+            CandidateDominance.RowMajorRotation,
+            ShiftGridSource),
+        Relationship.ReducesTo(
+            (typeof(CyclicallyRotatingAGridSolution),
+                nameof(CyclicallyRotatingAGridSolution.RotateGridByDequeRings)),
+            typeof(CandidateDominance),
+            CandidateDominance.ConcentricRingRotation,
+            CyclicGridSource),
+        Relationship.ReducesTo(
+            (typeof(FlippingAnImageSolution),
+                nameof(FlippingAnImageSolution.FlipAndInvertImageByTwoPointerReverse)),
+            typeof(CandidateDominance),
+            CandidateDominance.RowMirrorInversion,
+            FlippingImageSource),
+        Relationship.ReducesTo(
+            (typeof(GameOfLifeSolution), nameof(GameOfLifeSolution.AdvanceByFullBoardCopy)),
+            typeof(CandidateDominance),
+            CandidateDominance.NeighborhoodStateUpdate,
+            GameOfLifeSource),
+        Relationship.ReducesTo(
+            (typeof(ZigzagGridTraversalWithSkipSolution),
+                nameof(ZigzagGridTraversalWithSkipSolution.TraverseByIndexFormula)),
+            typeof(CandidateDominance),
+            CandidateDominance.RowZigzagSkipTraversal,
+            ZigzagGridSource),
     ];
 
     private static Relationship Memoized(

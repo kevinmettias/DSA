@@ -980,6 +980,18 @@ using DSAExperimentation.LeetCode.Solutions.FaultyKeyboard;
 using DSAExperimentation.LeetCode.Solutions.FindTheSequenceOfStringsAppearedOnTheScreen;
 using DSAExperimentation.LeetCode.Solutions.NumberOfStringsWhichCanBeRearrangedToContainSubstring;
 using DSAExperimentation.LeetCode.Solutions.StampingTheSequence;
+using DSAExperimentation.LeetCode.Solutions.ReshapeTheMatrix;
+using DSAExperimentation.LeetCode.Solutions.TransposeMatrix;
+using DSAExperimentation.LeetCode.Solutions.RotateImage;
+using DSAExperimentation.LeetCode.Solutions.SetMatrixZeroes;
+using DSAExperimentation.LeetCode.Solutions.SpiralMatrix;
+using DSAExperimentation.LeetCode.Solutions.SpiralMatrixII;
+using DSAExperimentation.LeetCode.Solutions.DiagonalTraverse;
+using DSAExperimentation.LeetCode.Solutions.Shift2DGrid;
+using DSAExperimentation.LeetCode.Solutions.CyclicallyRotatingAGrid;
+using DSAExperimentation.LeetCode.Solutions.FlippingAnImage;
+using DSAExperimentation.LeetCode.Solutions.GameOfLife;
+using DSAExperimentation.LeetCode.Solutions.ZigzagGridTraversalWithSkip;
 
 namespace DSAExperimentation.Learning.Model;
 
@@ -7671,6 +7683,90 @@ internal static class ProblemSpecializations
             "O(n × m) time, O(n) space",
             "Working backward from the target, any placement that matches all its known characters and clears at least one can be removed safely; clearing all positions proves a valid reverse order exists.",
             "Forward search over placements explores exponentially many partial strings; greedy leftmost matching misses some valid orders without the wildcard reversal."),
+        CandidateDominanceEntry(
+            typeof(ReshapeTheMatrixSolution),
+            "Map each source cell's row-major linear index into target row and column coordinates by quotient and remainder",
+            "Reshape a matrix into new dimensions preserving row-major order",
+            "O(rows × cols) time, O(rows × cols) space for output",
+            "Row-major flattening is a bijection between source and target coordinates, so index division directly places each cell in the reshaped matrix.",
+            "Walking a cursor across target cells avoids repeated division but tracks two coordinate pairs; returning the input when dimensions mismatch is required by the contract."),
+        CandidateDominanceEntry(
+            typeof(TransposeMatrixSolution),
+            "Allocate a new matrix with swapped dimensions and copy each source cell into the destination coordinate with row and column exchanged",
+            "Transpose a rectangular matrix",
+            "O(rows × cols) time, O(rows × cols) space",
+            "Transposition swaps row and column of every coordinate, so one nested traversal writes each cell to its unique transposed position.",
+            "In-place transposition of a square matrix avoids allocation but requires cycle swapping; cache-blocked traversal improves locality for large matrices."),
+        CandidateDominanceEntry(
+            typeof(RotateImageSolution),
+            "Flatten the square matrix in row order, reverse the flattened sequence, and rebuild rows so each element lands at its rotated coordinate",
+            "Rotate an n×n matrix 90 degrees clockwise in place",
+            "O(n^2) time, O(n^2) stack or array space",
+            "Reversing the row-major sequence maps (r, c) to its rotated position after rebuilding, turning rotation into a single reverse operation.",
+            "Layered four-way swapping rotates in place using O(1) extra space; a separate rotated matrix uses extra space but is simpler to index."),
+        CandidateDominanceEntry(
+            typeof(SetMatrixZeroesSolution),
+            "Scan rows and columns recording which indices contain a zero, then clear every cell whose row or column is marked",
+            "Set entire rows and columns to zero whenever a cell is zero",
+            "O(rows × cols) time, O(rows + cols) space",
+            "Collecting marked rows and columns before mutating separates detection from clearing, so newly zeroed cells cannot trigger extra rows.",
+            "Using the first row and column as markers reduces extra space to O(1) with bookkeeping for their own zero state; a full copy also works."),
+        CandidateDominanceEntry(
+            typeof(SpiralMatrixSolution),
+            "Maintain top, bottom, left, and right boundaries, traverse each side in order, and shrink the exhausted boundary inward",
+            "Return the elements of a matrix in spiral order",
+            "O(rows × cols) time, O(1) extra space excluding output",
+            "Spiral traversal follows the matrix perimeter and then recurses into the inner rectangle, which boundary shrinking expresses directly without direction-state tracking.",
+            "Tracking direction vectors and visited cells uses O(rows × cols) space; boundary pointers avoid the visited grid and terminate cleanly."),
+        CandidateDominanceEntry(
+            typeof(SpiralMatrixIISolution),
+            "Walk the four shrinking boundaries of an n×n matrix and write sequential numbers along each side",
+            "Generate an n×n matrix filled with 1 to n² in spiral order",
+            "O(n^2) time, O(n^2) space for the matrix",
+            "The same perimeter-shrinking order that reads a spiral places consecutive values in the spiral positions, leaving no empty cells once boundaries cross.",
+            "Simulating with a direction vector and boundary checks requires less coordinate arithmetic but tracks direction state."),
+        CandidateDominanceEntry(
+            typeof(DiagonalTraverseSolution),
+            "Visit each diagonal in alternation: odd diagonals upward-right and even diagonals downward-left, moving to the next diagonal at each boundary",
+            "Return matrix elements in diagonal zigzag order",
+            "O(rows × cols) time, O(1) extra space excluding output",
+            "Diagonals are indexed by row plus column, and alternating traversal direction realizes the required zigzag without sorting coordinates.",
+            "Grouping elements by diagonal into lists allocates extra structures; direct direction toggling visits each cell once."),
+        CandidateDominanceEntry(
+            typeof(Shift2DGridSolution),
+            "Compute each cell's rotated position from its row-major index plus the shift modulo total cells, and place it in a new grid",
+            "Shift a 2D grid right by k positions with row wraparound",
+            "O(rows × cols) time, O(rows × cols) space",
+            "A right shift in row-major order is a cyclic rotation of the flattened index sequence, so modular arithmetic gives every destination coordinate in one pass.",
+            "Deque rotation performs the same rotation in place along the flattened order but modifies a copied sequence; repeated row shifts are O(k × cols)."),
+        CandidateDominanceEntry(
+            typeof(CyclicallyRotatingAGridSolution),
+            "For each concentric ring, rotate its perimeter cells by the ring's step count and write the rotated values back to the corresponding positions",
+            "Rotate each concentric ring of a grid by the specified number of steps",
+            "O(rows × cols) time, O(rows × cols) space for the result",
+            "Rings are independent cycles of cells, so rotating each ring by its own step count and writing values back applies exactly the required per-ring shift.",
+            "Simulating one step at a time with queues is O(rows × cols + steps); deque-based ring extraction handles larger step counts directly."),
+        CandidateDominanceEntry(
+            typeof(FlippingAnImageSolution),
+            "For each row, move two pointers from both ends, swap the paired values, and invert each bit",
+            "Horizontally flip a binary image and invert every bit",
+            "O(rows × cols) time, O(rows × cols) space or in place per row",
+            "Reversal and inversion commute per cell, so swapping paired ends while complementing bits combines both operations in one inward pass per row.",
+            "Reversing and then scanning to invert does the work in two passes; materializing a new image uses extra space."),
+        CandidateDominanceEntry(
+            typeof(GameOfLifeSolution),
+            "For each cell count live neighbours in the eight surrounding positions and write the next state using a snapshot or encoded markers to avoid reading updated cells",
+            "Compute the next state of Conway's Game of Life board in place",
+            "O(rows × cols) time, O(rows × cols) extra space for a snapshot or O(1) encoded markers",
+            "Each cell's next state depends only on its eight neighbours' current states, so isolating current values from writes prevents corruption.",
+            "A full board copy is straightforward; encoding old and new states into extra bit values allows in-place update with more intricate decoding."),
+        CandidateDominanceEntry(
+            typeof(ZigzagGridTraversalWithSkipSolution),
+            "Visit rows alternately left-to-right and right-to-left, skipping every second cell along each row's direction",
+            "Return grid values in alternating row directions skipping every other cell",
+            "O(rows × cols) time, O(rows × cols) space for output",
+            "Alternating row direction and stepping by two through each row visits exactly the requested cells, so a single nested loop produces the order.",
+            "Generating all cells then filtering skips visits twice; index arithmetic avoids a direction-state machine."),
         BoundaryEntry(
             typeof(HouseRobberIVSolution),
             "Binary search the smallest capability cap for which a greedy left-to-right scan can choose at least requiredHouseCount non-adjacent affordable houses",

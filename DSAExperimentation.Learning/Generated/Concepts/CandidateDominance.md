@@ -221,6 +221,12 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= a, b <= 1000
   - `CountCommonFactorsByDivisorEnumeration` [no role] — judged 99, differential 0, execution only 0, not applicable 0, skipped 8, failed 0
 
+### Concentric-ring rotation
+
+- **[Cyclically Rotating a Grid](../Problems/cyclically-rotating-a-grid.md)** (`cyclically-rotating-a-grid`)
+  - constraints: m == grid.length; n == grid[i].length; 2 <= m, n <= 50; Both m and n are even integers.; 1 <= grid[i][j] <=^ 5000; 1 <= k <= 10^9
+  - `RotateGridByDequeRings` [no role] — judged 51, differential 0, execution only 0, not applicable 0, skipped 4, failed 0
+
 ### Coprime pair enumeration
 
 - **[Simplified Fractions](../Problems/simplified-fractions.md)** (`simplified-fractions`)
@@ -232,6 +238,18 @@ strategies whose code reaches it, or both.
 - **[Relative Sort Array](../Problems/relative-sort-array.md)** (`relative-sort-array`)
   - constraints: 1 <= arr1.length, arr2.length <= 1000; 0 <= arr1[i], arr2[i] <= 1000; All the elements of arr2 are distinct.; Each arr2[i] is in arr1.
   - `RelativeSortByHashMapMergeSort` [no role] — judged 127, differential 0, execution only 0, not applicable 0, skipped 2, failed 0
+
+### Diagonal zigzag traversal
+
+- **[Diagonal Traverse](../Problems/diagonal-traverse.md)** (`diagonal-traverse`)
+  - constraints: m == mat.length; n == mat[i].length; 1 <= m, n <= 10^4; 1 <= m * n <= 10^4; -10^5 <= mat[i][j] <= 10^5
+  - `FindDiagonalOrderByDirectionToggle` [no role] — judged 62, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+### Dimension-swap traversal
+
+- **[Transpose Matrix](../Problems/transpose-matrix.md)** (`transpose-matrix`)
+  - constraints: m == matrix.length; n == matrix[i].length; 1 <= m, n <= 1000; 1 <= m * n <= 10^5; -10^9 <= matrix[i][j] <= 10^9
+  - `TransposeByIndexSwap` [no role] — judged 64, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Divisor pair enumeration
 
@@ -260,6 +278,12 @@ strategies whose code reaches it, or both.
 - **[Sort List](../Problems/sort-list.md)** (`sort-list`)
   - constraints: The number of nodes in the list is in the range [0, 5 * 10^4].; -10^5 <= Node.val <= 10^5
   - `SortByMergeSortOverSequence` [no role] — judged 101, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+### Flatten-transform-rebuild
+
+- **[Rotate Image](../Problems/rotate-image.md)** (`rotate-image`)
+  - constraints: n == matrix.length == matrix[i].length; 1 <= n <= 20; -1000 <= matrix[i][j] <= 1000
+  - `RotateByArrayReverse` [no role] — judged 2, differential 38, execution only 0, not applicable 0, skipped 1, failed 0
 
 ### Gap-window pointers
 
@@ -457,6 +481,12 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= m <= 10^3; 1 <= queries.length <= m; 1 <= queries[i] <= m
   - `AnswerQueriesByDynamicArrayMoveToFront` [no role] — judged 90, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+### Neighbourhood state update
+
+- **[Game of Life](../Problems/game-of-life.md)** (`game-of-life`)
+  - constraints: m == board.length; n == board[i].length; 1 <= m, n <= 25; board[i][j] is 0 or 1.
+  - `AdvanceByFullBoardCopy` [no role] — judged 2, differential 74, execution only 0, not applicable 0, skipped 0, failed 0
+
 ### Next-greater resolution
 
 - **[132 Pattern](../Problems/132-pattern.md)** (`132-pattern`)
@@ -653,6 +683,36 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= stamp.length <= target.length <= 1000; stamp and target consist of lowercase English letters.
   - `MovesToStampByStackReverse` [no role] — judged 88, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+### Row-column marker scan
+
+- **[Set Matrix Zeroes](../Problems/set-matrix-zeroes.md)** (`set-matrix-zeroes`)
+  - constraints: m == matrix.length; n == matrix[0].length; 1 <= m, n <= 200; -2^31 <= matrix[i][j] <= 2^31 - 1
+  - `SetZeroesByRowColumnSets` [no role] — judged 2, differential 100, execution only 0, not applicable 0, skipped 0, failed 0
+
+### Row-major reshape
+
+- **[Reshape the Matrix](../Problems/reshape-the-matrix.md)** (`reshape-the-matrix`)
+  - constraints: m == mat.length; n == mat[i].length; 1 <= m, n <= 100; -1000 <= mat[i][j] <= 1000; 1 <= r, c <= 300
+  - `ReshapeByLinearIndexDivMod` [no role] — judged 93, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+### Row-major rotation
+
+- **[Shift 2D Grid](../Problems/shift-2d-grid.md)** (`shift-2d-grid`)
+  - constraints: m == grid.length; n == grid[i].length; 1 <= m <= 50; 1 <= n <= 50; -1000 <= grid[i][j] <= 1000; 0 <= k <= 100
+  - `ShiftGridByIndexArithmetic` [no role] — judged 80, differential 0, execution only 0, not applicable 0, skipped 4, failed 0
+
+### Row-mirror inversion
+
+- **[Flipping an Image](../Problems/flipping-an-image.md)** (`flipping-an-image`)
+  - constraints: n == image.length; n == image[i].length; 1 <= n <= 20; images[i][j] is either 0 or 1.
+  - `FlipAndInvertImageByTwoPointerReverse` [no role] — judged 53, differential 0, execution only 0, not applicable 0, skipped 8, failed 0
+
+### Row-zigzag skip traversal
+
+- **[Zigzag Grid Traversal With Skip](../Problems/zigzag-grid-traversal-with-skip.md)** (`zigzag-grid-traversal-with-skip`)
+  - constraints: 2 <= n == grid.length <= 50; 2 <= m == grid[i].length <= 50; 1 <= grid[i][j] <= 2500
+  - `TraverseByIndexFormula` [no role] — judged 64, differential 0, execution only 0, not applicable 0, skipped 4, failed 0
+
 ### Running minimum gain
 
 - **[Best Time to Buy and Sell Stock](../Problems/best-time-to-buy-and-sell-stock.md)** (`best-time-to-buy-and-sell-stock`)
@@ -768,6 +828,16 @@ strategies whose code reaches it, or both.
 - **[3Sum With Multiplicity](../Problems/3sum-with-multiplicity.md)** (`3sum-with-multiplicity`)
   - constraints: 3 <= arr.length <= 3000; 0 <= arr[i] <= 100; 0 <= target <= 300
   - `CountTripletsByMergeSortTwoPointers` [no role] — judged 84, differential 0, execution only 0, not applicable 0, skipped 2, failed 0
+
+### Spiral boundary walk
+
+- **[Spiral Matrix](../Problems/spiral-matrix.md)** (`spiral-matrix`)
+  - constraints: m == matrix.length; n == matrix[i].length; 1 <= m, n <= 10; -100 <= matrix[i][j] <= 100
+  - `SpiralOrderByBoundaryPointerShrink` [no role] — judged 52, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
+
+- **[Spiral Matrix II](../Problems/spiral-matrix-ii.md)** (`spiral-matrix-ii`)
+  - constraints: 1 <= n <= 20
+  - `GenerateMatrixByBoundaryShrinking` [no role] — judged 20, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Split-reverse-interleave
 

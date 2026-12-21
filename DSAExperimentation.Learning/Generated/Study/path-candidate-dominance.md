@@ -50,6 +50,10 @@ group under the concept's variations, each named for the order it keeps.
 
 - [Number of Common Factors](https://leetcode.com/problems/number-of-common-factors/) · [study page](../Problems/number-of-common-factors.md)
 
+### Concentric-ring rotation
+
+- [Cyclically Rotating a Grid](https://leetcode.com/problems/cyclically-rotating-a-grid/) · [study page](../Problems/cyclically-rotating-a-grid.md)
+
 ### Coprime pair enumeration
 
 - [Simplified Fractions](https://leetcode.com/problems/simplified-fractions/) · [study page](../Problems/simplified-fractions.md)
@@ -57,6 +61,14 @@ group under the concept's variations, each named for the order it keeps.
 ### Custom-order ranking
 
 - [Relative Sort Array](https://leetcode.com/problems/relative-sort-array/) · [study page](../Problems/relative-sort-array.md)
+
+### Diagonal zigzag traversal
+
+- [Diagonal Traverse](https://leetcode.com/problems/diagonal-traverse/) · [study page](../Problems/diagonal-traverse.md)
+
+### Dimension-swap traversal
+
+- [Transpose Matrix](https://leetcode.com/problems/transpose-matrix/) · [study page](../Problems/transpose-matrix.md)
 
 ### Divisor pair enumeration
 
@@ -74,6 +86,10 @@ group under the concept's variations, each named for the order it keeps.
 ### Flatten-sort-rebuild
 
 - [Sort List](https://leetcode.com/problems/sort-list/) · [study page](../Problems/sort-list.md)
+
+### Flatten-transform-rebuild
+
+- [Rotate Image](https://leetcode.com/problems/rotate-image/) · [study page](../Problems/rotate-image.md)
 
 ### Gap-window pointers
 
@@ -154,6 +170,10 @@ group under the concept's variations, each named for the order it keeps.
 
 - [Queries on a Permutation With Key](https://leetcode.com/problems/queries-on-a-permutation-with-key/) · [study page](../Problems/queries-on-a-permutation-with-key.md)
 
+### Neighbourhood state update
+
+- [Game of Life](https://leetcode.com/problems/game-of-life/) · [study page](../Problems/game-of-life.md)
+
 ### Next-greater resolution
 
 - [132 Pattern](https://leetcode.com/problems/132-pattern/) · [study page](../Problems/132-pattern.md)
@@ -233,6 +253,26 @@ group under the concept's variations, each named for the order it keeps.
 
 - [Stamping The Sequence](https://leetcode.com/problems/stamping-the-sequence/) · [study page](../Problems/stamping-the-sequence.md)
 
+### Row-column marker scan
+
+- [Set Matrix Zeroes](https://leetcode.com/problems/set-matrix-zeroes/) · [study page](../Problems/set-matrix-zeroes.md)
+
+### Row-major reshape
+
+- [Reshape the Matrix](https://leetcode.com/problems/reshape-the-matrix/) · [study page](../Problems/reshape-the-matrix.md)
+
+### Row-major rotation
+
+- [Shift 2D Grid](https://leetcode.com/problems/shift-2d-grid/) · [study page](../Problems/shift-2d-grid.md)
+
+### Row-mirror inversion
+
+- [Flipping an Image](https://leetcode.com/problems/flipping-an-image/) · [study page](../Problems/flipping-an-image.md)
+
+### Row-zigzag skip traversal
+
+- [Zigzag Grid Traversal With Skip](https://leetcode.com/problems/zigzag-grid-traversal-with-skip/) · [study page](../Problems/zigzag-grid-traversal-with-skip.md)
+
 ### Running minimum gain
 
 - [Best Time to Buy and Sell Stock](https://leetcode.com/problems/best-time-to-buy-and-sell-stock/) · [study page](../Problems/best-time-to-buy-and-sell-stock.md)
@@ -301,6 +341,11 @@ group under the concept's variations, each named for the order it keeps.
 - [3Sum](https://leetcode.com/problems/3sum/) · [study page](../Problems/3sum.md)
 - [3Sum Closest](https://leetcode.com/problems/3sum-closest/) · [study page](../Problems/3sum-closest.md)
 - [3Sum With Multiplicity](https://leetcode.com/problems/3sum-with-multiplicity/) · [study page](../Problems/3sum-with-multiplicity.md)
+
+### Spiral boundary walk
+
+- [Spiral Matrix](https://leetcode.com/problems/spiral-matrix/) · [study page](../Problems/spiral-matrix.md)
+- [Spiral Matrix II](https://leetcode.com/problems/spiral-matrix-ii/) · [study page](../Problems/spiral-matrix-ii.md)
 
 ### Split-reverse-interleave
 
