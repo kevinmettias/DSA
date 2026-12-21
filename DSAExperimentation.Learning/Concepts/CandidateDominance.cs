@@ -374,4 +374,31 @@ internal sealed record CandidateDominance : Concept
         Title = "Move-to-front list",
         Change = "each query reports its value's current list index and then moves that value to the front, shifting intervening positions",
     };
+
+    // Points sorted by x are scanned in consecutive triples; a segment closes exactly when
+    // the cross-multiplied slope between consecutive pairs changes.
+    public static Variation SortedSlopeRunCount { get; } = new()
+    {
+        Concept = typeof(CandidateDominance),
+        Title = "Sorted slope-run count",
+        Change = "points sorted by x are scanned in triples and a new segment starts whenever cross-multiplied consecutive slopes differ",
+    };
+
+    // A length pass fixes the base part size and remainder, then a pointer walk cuts the list
+    // at computed boundaries so leading parts carry one extra node.
+    public static Variation PointerChunkSplit { get; } = new()
+    {
+        Concept = typeof(CandidateDominance),
+        Title = "Pointer chunk split",
+        Change = "a length pass derives part sizes and a pointer walk cuts the list at computed boundaries, giving leading parts the remainder nodes",
+    };
+
+    // Query indices are order-ranked by comparing fixed-length trimmed digit suffixes, and
+    // the requested rank selects the original index.
+    public static Variation TrimmedSuffixRanking { get; } = new()
+    {
+        Concept = typeof(CandidateDominance),
+        Title = "Trimmed suffix ranking",
+        Change = "indices are ordered by comparing fixed-length trimmed suffixes of their number strings, and the k-th ranked index is returned",
+    };
 }

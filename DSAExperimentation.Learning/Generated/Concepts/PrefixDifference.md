@@ -263,6 +263,10 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= n <= 100; 1 <= requests.length <= 100; 0 <= requests[i] <= n - 1
   - `TotalTimeByInlineAbsoluteDifference` [no role] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+- **[Minimum Time Visiting All Points](../Problems/minimum-time-visiting-all-points.md)** (`minimum-time-visiting-all-points`)
+  - constraints: points.length == n; 1 <= n <= 100; points[i].length == 2; -1000 <= points[i][0], points[i][1] <= 1000
+  - `MinTimeByInlineChebyshev` [no role] — judged 119, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 ### Depth-layer projection
 
 - **[Remove Outermost Parentheses](../Problems/remove-outermost-parentheses.md)** (`remove-outermost-parentheses`)

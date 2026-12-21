@@ -193,6 +193,10 @@ strategies whose code reaches it, or both.
 
 ### Fast-slow midpoint
 
+- **[Delete the Middle Node of a Linked List](../Problems/delete-the-middle-node-of-a-linked-list.md)** (`delete-the-middle-node-of-a-linked-list`)
+  - constraints: The number of nodes in the list is in the range [1, 10^5].; 1 <= Node.val <= 10^5
+  - `DeleteMiddleBySlowFastPointers` [no role] — judged 58, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 - **[Middle of the Linked List](../Problems/middle-of-the-linked-list.md)** (`middle-of-the-linked-list`)
   - constraints: The number of nodes in the list is in the range [1, 100].; 1 <= Node.val <= 100
   - `MiddleNodeBySlowFastTwoPointer` [no role] — judged 72, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
@@ -208,6 +212,10 @@ strategies whose code reaches it, or both.
 - **[Remove Nth Node From End of List](../Problems/remove-nth-node-from-end-of-list.md)** (`remove-nth-node-from-end-of-list`)
   - constraints: The number of nodes in the list is sz.; 1 <= sz <= 30; 0 <= Node.val <= 100; 1 <= n <= sz
   - `RemoveByTwoRunner` [no role] — judged 79, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Swapping Nodes in a Linked List](../Problems/swapping-nodes-in-a-linked-list.md)** (`swapping-nodes-in-a-linked-list`)
+  - constraints: The number of nodes in the list is n.; 1 <= k <= n <= 10^5; 0 <= Node.val <= 100
+  - `SwapNodesByTwoPointerWalk` [no role] — judged 96, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Hash membership probe
 
@@ -449,11 +457,21 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= nums.length <= 10^5; 1 <= nums[i] <= 10^9; 0 <= limit <= 10^9
   - `LongestSubarrayByMonotonicDeques` [no role] — judged 174, differential 0, execution only 0, not applicable 0, skipped 6, failed 0
 
+### Pointer chunk split
+
+- **[Split Linked List in Parts](../Problems/split-linked-list-in-parts.md)** (`split-linked-list-in-parts`)
+  - constraints: The number of nodes in the list is in the range [0, 1000].; 0 <= Node.val <= 1000; 1 <= k <= 50
+  - `SplitListToPartsByInPlaceRewire` [no role] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 ### Pointer relink compaction
 
 - **[Delete Node in a Linked List](../Problems/delete-node-in-a-linked-list.md)** (`delete-node-in-a-linked-list`)
   - constraints: The number of the nodes in the given list is in the range [2, 1000].; -1000 <= Node.val <= 1000; The value of each node in the list is unique.; The node to be deleted is in the list and is not a tail node.
   - `DeleteByNextValueCopy` [no role] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Delete Nodes From Linked List Present in Array](../Problems/delete-nodes-from-linked-list-present-in-array.md)** (`delete-nodes-from-linked-list-present-in-array`)
+  - constraints: 1 <= nums.length <= 10^5; 1 <= nums[i] <= 10^5; All elements in nums are unique.; The number of nodes in the given list is in the range [1, 10^5].; 1 <= Node.val <= 10^5; The input is generated such that there is at least one node in the linked list that has a value not present in nums.
+  - `ModifiedListBySetFilter` [no role] — judged 87, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Remove Duplicates from Sorted List](../Problems/remove-duplicates-from-sorted-list.md)** (`remove-duplicates-from-sorted-list`)
   - constraints: The number of nodes in the list is in the range [0, 300].; -100 <= Node.val <= 100; The list is guaranteed to be sorted in ascending order.
@@ -548,6 +566,12 @@ strategies whose code reaches it, or both.
 - **[Height Checker](../Problems/height-checker.md)** (`height-checker`)
   - constraints: 1 <= heights.length <= 100; 1 <= heights[i] <= 100
   - `CountMismatchesByMergeSort` [no role] — judged 108, differential 0, execution only 0, not applicable 0, skipped 4, failed 0
+
+### Sorted slope-run count
+
+- **[Minimum Lines to Represent a Line Chart](../Problems/minimum-lines-to-represent-a-line-chart.md)** (`minimum-lines-to-represent-a-line-chart`)
+  - constraints: 1 <= stockPrices.length <= 10^5; stockPrices[i].length == 2; 1 <= dayi, pricei <= 10^9; All dayi are distinct.
+  - `MinimumLinesByMergeSortIntegerSlope` [no role] — judged 106, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Sorted stride selection
 
@@ -658,6 +682,12 @@ strategies whose code reaches it, or both.
 - **[Sort Colors](../Problems/sort-colors.md)** (`sort-colors`)
   - constraints: n == nums.length; 1 <= n <= 300; nums[i] is either 0, 1, or 2.
   - `SortByDutchFlagPartition` [no role] — judged 2, differential 126, execution only 0, not applicable 0, skipped 0, failed 0
+
+### Trimmed suffix ranking
+
+- **[Query Kth Smallest Trimmed Number](../Problems/query-kth-smallest-trimmed-number.md)** (`query-kth-smallest-trimmed-number`)
+  - constraints: 1 <= nums.length <= 100; 1 <= nums[i].length <= 100; nums[i] consists of only digits.; All nums[i].length are equal.; 1 <= queries.length <= 100; queries[i].length == 2; 1 <= ki <= nums.length; 1 <= trimi <= nums[i].length
+  - `AnswerQueriesByMergeSort` [no role] — judged 86, differential 0, execution only 0, not applicable 0, skipped 8, failed 0
 
 ### Two-largest bound gain
 

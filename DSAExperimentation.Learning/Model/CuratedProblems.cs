@@ -908,6 +908,18 @@ using DSAExperimentation.LeetCode.Solutions.SortList;
 using DSAExperimentation.LeetCode.Solutions.SubrectangleQueries;
 using DSAExperimentation.LeetCode.Solutions.ValidSudoku;
 using DSAExperimentation.LeetCode.Solutions.QueriesOnAPermutationWithKey;
+using DSAExperimentation.LeetCode.Solutions.CountCollisionsOfMonkeysOnAPolygon;
+using DSAExperimentation.LeetCode.Solutions.MinimumNonZeroProductOfTheArrayElements;
+using DSAExperimentation.LeetCode.Solutions.PrimeArrangements;
+using DSAExperimentation.LeetCode.Solutions.CountAnagrams;
+using DSAExperimentation.LeetCode.Solutions.CountPrefixAndSuffixPairsI;
+using DSAExperimentation.LeetCode.Solutions.MinimumTimeVisitingAllPoints;
+using DSAExperimentation.LeetCode.Solutions.MinimumLinesToRepresentALineChart;
+using DSAExperimentation.LeetCode.Solutions.DeleteTheMiddleNodeOfALinkedList;
+using DSAExperimentation.LeetCode.Solutions.SwappingNodesInALinkedList;
+using DSAExperimentation.LeetCode.Solutions.DeleteNodesFromLinkedListPresentInArray;
+using DSAExperimentation.LeetCode.Solutions.SplitLinkedListInParts;
+using DSAExperimentation.LeetCode.Solutions.QueryKthSmallestTrimmedNumber;
 
 namespace DSAExperimentation.Learning.Model;
 
@@ -1831,5 +1843,17 @@ internal static class CuratedProblems
         typeof(SubrectangleQueriesSolution),
         typeof(ValidSudokuSolution),
         typeof(QueriesOnAPermutationWithKeySolution),
+        typeof(CountCollisionsOfMonkeysOnAPolygonSolution),
+        typeof(MinimumNonZeroProductOfTheArrayElementsSolution),
+        typeof(PrimeArrangementsSolution),
+        typeof(CountAnagramsSolution),
+        typeof(CountPrefixAndSuffixPairsISolution),
+        typeof(MinimumTimeVisitingAllPointsSolution),
+        typeof(MinimumLinesToRepresentALineChartSolution),
+        typeof(DeleteTheMiddleNodeOfALinkedListSolution),
+        typeof(SwappingNodesInALinkedListSolution),
+        typeof(DeleteNodesFromLinkedListPresentInArraySolution),
+        typeof(SplitLinkedListInPartsSolution),
+        typeof(QueryKthSmallestTrimmedNumberSolution),
     ];
 }

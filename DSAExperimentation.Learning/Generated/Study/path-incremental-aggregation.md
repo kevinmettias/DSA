@@ -154,6 +154,7 @@ the partials it stores.
 ### Consecutive-distance accumulation
 
 - [Elevator Requests I](https://leetcode.com/problems/elevator-requests-i/) · [study page](../Problems/elevator-requests-i.md)
+- [Minimum Time Visiting All Points](https://leetcode.com/problems/minimum-time-visiting-all-points/) · [study page](../Problems/minimum-time-visiting-all-points.md)
 
 ### Depth-layer projection
 

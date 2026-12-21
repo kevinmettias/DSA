@@ -589,6 +589,10 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= n <= 10^15; 0 <= k <= 5
   - `PopcountDepthByPopcountCombinatorics` [no role] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+- **[Prime Arrangements](../Problems/prime-arrangements.md)** (`prime-arrangements`)
+  - constraints: 1 <= n <= 100
+  - `CountPrimeArrangementsBySieveOfEratosthenes` [no role] — judged 27, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 ### Dense states
 
 - **[Count K-Reducible Numbers Less Than N](../Problems/count-k-reducible-numbers-less-than-n.md)** (`count-k-reducible-numbers-less-than-n`)
@@ -1201,9 +1205,17 @@ strategies whose code reaches it, or both.
 
 ### Exponentiation by squaring
 
+- **[Count Collisions of Monkeys on a Polygon](../Problems/count-collisions-of-monkeys-on-a-polygon.md)** (`count-collisions-of-monkeys-on-a-polygon`)
+  - constraints: 3 <= n <= 10^9
+  - `NumberOfWaysByExponentiationBySquaring` [no role] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 - **[Count Good Numbers](../Problems/count-good-numbers.md)** (`count-good-numbers`)
   - constraints: 1 <= n <= 10^15
   - `CountGoodNumbersByExponentiationBySquaring` [no role] — judged 29, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Minimum Non-Zero Product of the Array Elements](../Problems/minimum-non-zero-product-of-the-array-elements.md)** (`minimum-non-zero-product-of-the-array-elements`)
+  - constraints: 1 <= p <= 60
+  - `MinNonZeroProductBySquaring` [no role] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Pow(x, n)](../Problems/powx-n.md)** (`powx-n`)
   - constraints: -100.0 < x < 100.0; -2^31 <= n <= 2^31-1; n is an integer.; Either x is not zero or n > 0.; -10^4 <= x^n <= 10^4

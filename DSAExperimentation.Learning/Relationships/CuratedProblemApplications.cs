@@ -908,6 +908,18 @@ using DSAExperimentation.LeetCode.Solutions.SortList;
 using DSAExperimentation.LeetCode.Solutions.SubrectangleQueries;
 using DSAExperimentation.LeetCode.Solutions.ValidSudoku;
 using DSAExperimentation.LeetCode.Solutions.QueriesOnAPermutationWithKey;
+using DSAExperimentation.LeetCode.Solutions.CountCollisionsOfMonkeysOnAPolygon;
+using DSAExperimentation.LeetCode.Solutions.MinimumNonZeroProductOfTheArrayElements;
+using DSAExperimentation.LeetCode.Solutions.PrimeArrangements;
+using DSAExperimentation.LeetCode.Solutions.CountAnagrams;
+using DSAExperimentation.LeetCode.Solutions.CountPrefixAndSuffixPairsI;
+using DSAExperimentation.LeetCode.Solutions.MinimumTimeVisitingAllPoints;
+using DSAExperimentation.LeetCode.Solutions.MinimumLinesToRepresentALineChart;
+using DSAExperimentation.LeetCode.Solutions.DeleteTheMiddleNodeOfALinkedList;
+using DSAExperimentation.LeetCode.Solutions.SwappingNodesInALinkedList;
+using DSAExperimentation.LeetCode.Solutions.DeleteNodesFromLinkedListPresentInArray;
+using DSAExperimentation.LeetCode.Solutions.SplitLinkedListInParts;
+using DSAExperimentation.LeetCode.Solutions.QueryKthSmallestTrimmedNumber;
 using DSAExperimentation.Learning.Concepts;
 using DSAExperimentation.Learning.Model;
 
@@ -3086,6 +3098,30 @@ internal static class CuratedProblemApplications
         "DSAExperimentation.LeetCode.Solutions/ValidSudoku/ValidSudokuSolution.cs";
     private const string QueriesPermutationSource =
         "DSAExperimentation.LeetCode.Solutions/QueriesOnAPermutationWithKey/QueriesOnAPermutationWithKeySolution.cs";
+    private const string MonkeysPolygonSource =
+        "DSAExperimentation.LeetCode.Solutions/CountCollisionsOfMonkeysOnAPolygon/CountCollisionsOfMonkeysOnAPolygonSolution.cs";
+    private const string MinNonZeroProductSource =
+        "DSAExperimentation.LeetCode.Solutions/MinimumNonZeroProductOfTheArrayElements/MinimumNonZeroProductOfTheArrayElementsSolution.cs";
+    private const string PrimeArrangementsSource =
+        "DSAExperimentation.LeetCode.Solutions/PrimeArrangements/PrimeArrangementsSolution.cs";
+    private const string CountAnagramsSource =
+        "DSAExperimentation.LeetCode.Solutions/CountAnagrams/CountAnagramsSolution.cs";
+    private const string PrefixSuffixPairsSource =
+        "DSAExperimentation.LeetCode.Solutions/CountPrefixAndSuffixPairsI/CountPrefixAndSuffixPairsISolution.cs";
+    private const string VisitAllPointsSource =
+        "DSAExperimentation.LeetCode.Solutions/MinimumTimeVisitingAllPoints/MinimumTimeVisitingAllPointsSolution.cs";
+    private const string LineChartSource =
+        "DSAExperimentation.LeetCode.Solutions/MinimumLinesToRepresentALineChart/MinimumLinesToRepresentALineChartSolution.cs";
+    private const string DeleteMiddleSource =
+        "DSAExperimentation.LeetCode.Solutions/DeleteTheMiddleNodeOfALinkedList/DeleteTheMiddleNodeOfALinkedListSolution.cs";
+    private const string SwapLinkedNodesSource =
+        "DSAExperimentation.LeetCode.Solutions/SwappingNodesInALinkedList/SwappingNodesInALinkedListSolution.cs";
+    private const string DeletePresentNodesSource =
+        "DSAExperimentation.LeetCode.Solutions/DeleteNodesFromLinkedListPresentInArray/DeleteNodesFromLinkedListPresentInArraySolution.cs";
+    private const string SplitPartsSource =
+        "DSAExperimentation.LeetCode.Solutions/SplitLinkedListInParts/SplitLinkedListInPartsSolution.cs";
+    private const string TrimmedQuerySource =
+        "DSAExperimentation.LeetCode.Solutions/QueryKthSmallestTrimmedNumber/QueryKthSmallestTrimmedNumberSolution.cs";
 
     internal static IReadOnlyList<Relationship> All { get; } =
     [
@@ -8035,6 +8071,74 @@ internal static class CuratedProblemApplications
             typeof(CandidateDominance),
             CandidateDominance.MoveToFrontList,
             QueriesPermutationSource),
+        Memoized(
+            (typeof(CountCollisionsOfMonkeysOnAPolygonSolution),
+                nameof(CountCollisionsOfMonkeysOnAPolygonSolution.NumberOfWaysByExponentiationBySquaring)),
+            MemoizedRecurrence.ExponentiationBySquaring,
+            MonkeysPolygonSource),
+        Memoized(
+            (typeof(MinimumNonZeroProductOfTheArrayElementsSolution),
+                nameof(MinimumNonZeroProductOfTheArrayElementsSolution.MinNonZeroProductBySquaring)),
+            MemoizedRecurrence.ExponentiationBySquaring,
+            MinNonZeroProductSource),
+        Memoized(
+            (typeof(PrimeArrangementsSolution),
+                nameof(PrimeArrangementsSolution.CountPrimeArrangementsBySieveOfEratosthenes)),
+            MemoizedRecurrence.AscendingTabulation,
+            PrimeArrangementsSource),
+        Relationship.ReducesTo(
+            (typeof(CountAnagramsSolution), nameof(CountAnagramsSolution.CountAnagramsByModularFactorial)),
+            typeof(SuffixTextIndex),
+            SuffixTextIndex.MultinomialFrequencySignature,
+            CountAnagramsSource),
+        Relationship.ReducesTo(
+            (typeof(CountPrefixAndSuffixPairsISolution),
+                nameof(CountPrefixAndSuffixPairsISolution.CountPairsByRollingHash)),
+            typeof(SuffixTextIndex),
+            SuffixTextIndex.RollingHashEquality,
+            PrefixSuffixPairsSource),
+        Relationship.ReducesTo(
+            (typeof(MinimumTimeVisitingAllPointsSolution),
+                nameof(MinimumTimeVisitingAllPointsSolution.MinTimeByInlineChebyshev)),
+            typeof(PrefixDifference),
+            PrefixDifference.ConsecutiveDistanceAccumulation,
+            VisitAllPointsSource),
+        Relationship.ReducesTo(
+            (typeof(MinimumLinesToRepresentALineChartSolution),
+                nameof(MinimumLinesToRepresentALineChartSolution.MinimumLinesByMergeSortIntegerSlope)),
+            typeof(CandidateDominance),
+            CandidateDominance.SortedSlopeRunCount,
+            LineChartSource),
+        Relationship.ReducesTo(
+            (typeof(DeleteTheMiddleNodeOfALinkedListSolution),
+                nameof(DeleteTheMiddleNodeOfALinkedListSolution.DeleteMiddleBySlowFastPointers)),
+            typeof(CandidateDominance),
+            CandidateDominance.FastSlowMidpoint,
+            DeleteMiddleSource),
+        Relationship.ReducesTo(
+            (typeof(SwappingNodesInALinkedListSolution),
+                nameof(SwappingNodesInALinkedListSolution.SwapNodesByTwoPointerWalk)),
+            typeof(CandidateDominance),
+            CandidateDominance.GapWindowPointers,
+            SwapLinkedNodesSource),
+        Relationship.ReducesTo(
+            (typeof(DeleteNodesFromLinkedListPresentInArraySolution),
+                nameof(DeleteNodesFromLinkedListPresentInArraySolution.ModifiedListBySetFilter)),
+            typeof(CandidateDominance),
+            CandidateDominance.PointerRelinkCompaction,
+            DeletePresentNodesSource),
+        Relationship.ReducesTo(
+            (typeof(SplitLinkedListInPartsSolution),
+                nameof(SplitLinkedListInPartsSolution.SplitListToPartsByInPlaceRewire)),
+            typeof(CandidateDominance),
+            CandidateDominance.PointerChunkSplit,
+            SplitPartsSource),
+        Relationship.ReducesTo(
+            (typeof(QueryKthSmallestTrimmedNumberSolution),
+                nameof(QueryKthSmallestTrimmedNumberSolution.AnswerQueriesByMergeSort)),
+            typeof(CandidateDominance),
+            CandidateDominance.TrimmedSuffixRanking,
+            TrimmedQuerySource),
     ];
 
     private static Relationship Memoized(

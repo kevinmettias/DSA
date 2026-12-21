@@ -920,6 +920,18 @@ using DSAExperimentation.LeetCode.Solutions.SortList;
 using DSAExperimentation.LeetCode.Solutions.SubrectangleQueries;
 using DSAExperimentation.LeetCode.Solutions.ValidSudoku;
 using DSAExperimentation.LeetCode.Solutions.QueriesOnAPermutationWithKey;
+using DSAExperimentation.LeetCode.Solutions.CountCollisionsOfMonkeysOnAPolygon;
+using DSAExperimentation.LeetCode.Solutions.MinimumNonZeroProductOfTheArrayElements;
+using DSAExperimentation.LeetCode.Solutions.PrimeArrangements;
+using DSAExperimentation.LeetCode.Solutions.CountAnagrams;
+using DSAExperimentation.LeetCode.Solutions.CountPrefixAndSuffixPairsI;
+using DSAExperimentation.LeetCode.Solutions.MinimumTimeVisitingAllPoints;
+using DSAExperimentation.LeetCode.Solutions.MinimumLinesToRepresentALineChart;
+using DSAExperimentation.LeetCode.Solutions.DeleteTheMiddleNodeOfALinkedList;
+using DSAExperimentation.LeetCode.Solutions.SwappingNodesInALinkedList;
+using DSAExperimentation.LeetCode.Solutions.DeleteNodesFromLinkedListPresentInArray;
+using DSAExperimentation.LeetCode.Solutions.SplitLinkedListInParts;
+using DSAExperimentation.LeetCode.Solutions.QueryKthSmallestTrimmedNumber;
 
 namespace DSAExperimentation.Learning.Model;
 
@@ -7193,6 +7205,82 @@ internal static class ProblemSpecializations
             "O(q × m) time, O(m + q) space",
             "Every query after moving the value to front shifts exactly the prefix before its old index by one, so simulating the list reproduces the reported positions.",
             "A Fenwick tree over positions with free slots reduces each move-to-front to O(log(m + q)); list shifts are quadratic when queries are many."),
+        MemoizedEntry(
+            typeof(CountCollisionsOfMonkeysOnAPolygonSolution),
+            "Each monkey chooses one of two directions, giving 2^n assignments, minus the 2 assignments where all move the same way, modulo 1e9+7",
+            "Count direction assignments on an n-vertex polygon where at least one collision occurs"),
+        MemoizedEntry(
+            typeof(MinimumNonZeroProductOfTheArrayElementsSolution),
+            "Pair elements to sum to 2^p - 1, collapsing the minimum product to (2^p - 2)^(2^(p-1) - 1) × (2^p - 1) modulo 1e9+7",
+            "Minimize the product of array elements after bit-swapping pairs with fixed sum"),
+        MemoizedEntry(
+            typeof(PrimeArrangementsSolution),
+            "Count primes up to n, then multiply primeCount! and (n - primeCount)! by an ascending factorial loop modulo 1e9+7",
+            "Count permutations of 1..n in which every prime sits at a prime index"),
+        SuffixIndexEntry(
+            typeof(CountAnagramsSolution),
+            "For each word count character frequencies and compute its multinomial permutation count n! / product(count!), multiplying across words modulo 1e9+7",
+            "Count anagrams of every word in a sentence concatenated together",
+            "O(total characters + max word length) time, O(alphabet + max word length) space",
+            "Words split independently, and within a word each distinct permutation corresponds to dividing its factorial by repeated-letter factorials, so a modular factorial table answers every word.",
+            "Enumerating all permutations and deduplicating is factorial time; recomputing each word's factorial without a shared table repeats work."),
+        SuffixIndexEntry(
+            typeof(CountPrefixAndSuffixPairsISolution),
+            "Build a rolling hash for each word; for each pair, compare the shorter word's prefix and suffix hash with the longer word's corresponding hash slices",
+            "Count index pairs where one word is both prefix and suffix of a later word",
+            "O(n^2) pair checks with O(1) hash comparisons, O(total characters) space",
+            "Polynomial rolling hashes make substring equality constant time, so testing both prefix and suffix reduces each candidate pair to two hash comparisons.",
+            "Comparing characters for each pair costs O(n^2 × length); a trie of prefixes and suffixes can answer queries in O(total characters)."),
+        PrefixEntry(
+            typeof(MinimumTimeVisitingAllPointsSolution),
+            "Sum the Chebyshev distance max(|dx|, |dy|) between consecutive points, since diagonal movement costs the same one second per step",
+            "Find the minimum seconds to visit a sequence of grid points in order",
+            "Running previous-point coordinate pair with Chebyshev accumulator",
+            "O(n) time, O(1) space",
+            "Each move may travel diagonally or orthogonally for one second, so the fastest travel between two points is the larger coordinate difference.",
+            "Manhattan distance ignores diagonal moves; grid BFS repeat visits points already passed."),
+        CandidateDominanceEntry(
+            typeof(MinimumLinesToRepresentALineChartSolution),
+            "Sort points by day and scan consecutive triples; start a new line segment whenever the cross-multiplied slopes of adjacent pairs differ",
+            "Find the fewest straight line segments connecting stock-price points in day order",
+            "O(n log n) time, O(n) space",
+            "After sorting by x, a straight segment continues exactly while consecutive slopes stay equal, and cross multiplication tests equality without floating-point error.",
+            "Comparing floating-point slopes introduces precision loss; O(n^2) segment grouping repeats slope computations."),
+        CandidateDominanceEntry(
+            typeof(DeleteTheMiddleNodeOfALinkedListSolution),
+            "Advance slow one node and fast two nodes with a trailing previous pointer; when fast reaches the end slow is the middle, so bypass it",
+            "Delete the middle node of a linked list in one pass",
+            "O(n) time, O(1) space",
+            "Relative speed two places the slow pointer on the middle node as fast finishes, and a trailing pointer allows immediate relinking past it.",
+            "Counting the length and rebuilding the list takes two passes and allocates new nodes; materializing values uses O(n) space."),
+        CandidateDominanceEntry(
+            typeof(SwappingNodesInALinkedListSolution),
+            "Walk to the k-th node from the front, then move a runner from there to the tail while another pointer starts at the head, placing it at the k-th node from the end and swap values",
+            "Swap the values of the k-th node from the start and k-th node from the end of a linked list",
+            "O(n) time, O(1) space",
+            "Starting the second pointer at the head while the runner covers the distance from the k-th node to the tail leaves the second pointer exactly k nodes from the end.",
+            "Materializing values into an array makes indexing direct but uses O(n) extra space; reversing the list twice is unnecessary."),
+        CandidateDominanceEntry(
+            typeof(DeleteNodesFromLinkedListPresentInArraySolution),
+            "Place banned values in a hash set, then walk the list behind a dummy head linking only nodes whose values are absent from the set",
+            "Remove every node whose value appears in a given array",
+            "O(n + m) expected time, O(m) space",
+            "A set answers membership in expected constant time, so one dummy-headed pass relinks surviving nodes in order while skipping banned values.",
+            "Scanning the array for each node is O(nm); rebuilding a new list from filtered values allocates additionally."),
+        CandidateDominanceEntry(
+            typeof(SplitLinkedListInPartsSolution),
+            "Count length to derive base part size and remainder, then walk the list cutting the next Next pointer after each part's computed length",
+            "Split a linked list into k consecutive parts as evenly sized as possible",
+            "O(n + k) time, O(k) space for result array",
+            "Distributing the remainder to the first parts fixes every boundary index, so a single pointer walk cuts each part by rewiring its last node's link.",
+            "Materializing values into an array and allocating fresh nodes for each part uses O(n) extra space."),
+        CandidateDominanceEntry(
+            typeof(QueryKthSmallestTrimmedNumberSolution),
+            "For each query, sort an index array by comparing equal-length trimmed digit suffixes with stable merge sort, then read the k-th index",
+            "Answer queries asking for the original index of the k-th smallest number after trimming to a suffix length",
+            "O(q × n log n × trim) time, O(n + q) space",
+            "Trimming to the same length turns numerical order into lexicographic suffix order, and a stable sort preserves original-index tie order, so position k reads off directly.",
+            "Selection-scanning rank times per query is O(q × k × n); grouping queries by trim could reuse sorts at the cost of additional bookkeeping."),
         BoundaryEntry(
             typeof(HouseRobberIVSolution),
             "Binary search the smallest capability cap for which a greedy left-to-right scan can choose at least requiredHouseCount non-adjacent affordable houses",

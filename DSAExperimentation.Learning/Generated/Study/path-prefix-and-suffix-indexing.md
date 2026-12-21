@@ -102,6 +102,10 @@ structure it uses.
 
 - none
 
+### Multinomial frequency signature
+
+- [Count Anagrams](https://leetcode.com/problems/count-anagrams/) · [study page](../Problems/count-anagrams.md)
+
 ### Palindrome greedy swaps
 
 - [Minimum Number of Moves to Make Palindrome](https://leetcode.com/problems/minimum-number-of-moves-to-make-palindrome/) · [study page](../Problems/minimum-number-of-moves-to-make-palindrome.md)
@@ -149,6 +153,7 @@ structure it uses.
 ### Rolling-hash equality
 
 - [Check if DFS Strings Are Palindromes](https://leetcode.com/problems/check-if-dfs-strings-are-palindromes/) · [study page](../Problems/check-if-dfs-strings-are-palindromes.md)
+- [Count Prefix and Suffix Pairs I](https://leetcode.com/problems/count-prefix-and-suffix-pairs-i/) · [study page](../Problems/count-prefix-and-suffix-pairs-i.md)
 - [Distinct Echo Substrings](https://leetcode.com/problems/distinct-echo-substrings/) · [study page](../Problems/distinct-echo-substrings.md)
 - [Find the Index of the First Occurrence in a String](https://leetcode.com/problems/find-the-index-of-the-first-occurrence-in-a-string/) · [study page](../Problems/find-the-index-of-the-first-occurrence-in-a-string.md)
 - [Longest Chunked Palindrome Decomposition](https://leetcode.com/problems/longest-chunked-palindrome-decomposition/) · [study page](../Problems/longest-chunked-palindrome-decomposition.md)

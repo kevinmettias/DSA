@@ -303,6 +303,12 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= keys.length == values.length <= 26; values[i].length == 2; 1 <= dictionary.length <= 100; 1 <= dictionary[i].length <= 100; All keys[i] and dictionary[i] are unique.; 1 <= word1.length <= 2000; 2 <= word2.length <= 200; All word1[i] appear in keys.; word2.length is even.; keys, values[i], dictionary[i], word1, and word2 only contain lowercase English letters.; At most 200 calls will be made to encrypt and decrypt in total.
   - `CreateByPrecomputedFrequency` [no role] — judged 0, differential 1, execution only 0, not applicable 0, skipped 0, failed 0
 
+### Multinomial frequency signature
+
+- **[Count Anagrams](../Problems/count-anagrams.md)** (`count-anagrams`)
+  - constraints: 1 <= s.length <= 10^5; s consists of lowercase English letters and spaces ' '.; There is single space between consecutive words.
+  - `CountAnagramsByModularFactorial` [no role] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 ### Palindrome greedy swaps
 
 - **[Minimum Number of Moves to Make Palindrome](../Problems/minimum-number-of-moves-to-make-palindrome.md)** (`minimum-number-of-moves-to-make-palindrome`)
@@ -414,6 +420,10 @@ strategies whose code reaches it, or both.
 - **[Check if DFS Strings Are Palindromes](../Problems/check-if-dfs-strings-are-palindromes.md)** (`check-if-dfs-strings-are-palindromes`)
   - constraints: n == parent.length == s.length; 1 <= n <= 10^5; 0 <= parent[i] <= n - 1 for all i >= 1.; parent[0] == -1; parent represents a valid tree.; s consists only of lowercase English letters.
   - `GetPalindromeFlagsByEulerTourRollingHash` [no role] — judged 14, differential 0, execution only 0, not applicable 0, skipped 25, failed 0
+
+- **[Count Prefix and Suffix Pairs I](../Problems/count-prefix-and-suffix-pairs-i.md)** (`count-prefix-and-suffix-pairs-i`)
+  - constraints: 1 <= words.length <= 50; 1 <= words[i].length <= 10; words[i] consists only of lowercase English letters.
+  - `CountPairsByRollingHash` [no role] — judged 85, differential 0, execution only 0, not applicable 0, skipped 33, failed 0
 
 - **[Distinct Echo Substrings](../Problems/distinct-echo-substrings.md)** (`distinct-echo-substrings`)
   - constraints: 1 <= text.length <= 2000; text has only lowercase English letters.

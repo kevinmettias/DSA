@@ -25,6 +25,7 @@ with frontier exploration, as the architecture's overlapping families intend.
 - [Count Valid Sequences](https://leetcode.com/problems/count-valid-sequences/) · [study page](../Problems/count-valid-sequences.md)
 - [Longest Valid Parentheses](https://leetcode.com/problems/longest-valid-parentheses/) · [study page](../Problems/longest-valid-parentheses.md)
 - [Number of Integers With Popcount-Depth Equal to K I](https://leetcode.com/problems/number-of-integers-with-popcount-depth-equal-to-k-i/) · [study page](../Problems/number-of-integers-with-popcount-depth-equal-to-k-i.md)
+- [Prime Arrangements](https://leetcode.com/problems/prime-arrangements/) · [study page](../Problems/prime-arrangements.md)
 
 ### Dense states
 
@@ -188,7 +189,9 @@ with frontier exploration, as the architecture's overlapping families intend.
 
 ### Exponentiation by squaring
 
+- [Count Collisions of Monkeys on a Polygon](https://leetcode.com/problems/count-collisions-of-monkeys-on-a-polygon/) · [study page](../Problems/count-collisions-of-monkeys-on-a-polygon.md)
 - [Count Good Numbers](https://leetcode.com/problems/count-good-numbers/) · [study page](../Problems/count-good-numbers.md)
+- [Minimum Non-Zero Product of the Array Elements](https://leetcode.com/problems/minimum-non-zero-product-of-the-array-elements/) · [study page](../Problems/minimum-non-zero-product-of-the-array-elements.md)
 - [Pow(x, n)](https://leetcode.com/problems/powx-n/) · [study page](../Problems/powx-n.md)
 
 ### Halving-run shrink

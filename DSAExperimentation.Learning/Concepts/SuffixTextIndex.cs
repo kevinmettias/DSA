@@ -202,4 +202,13 @@ internal sealed record SuffixTextIndex : Concept
         Title = "Composite key-set validation",
         Change = "each item contributes composite string keys to one set, and a duplicate key reveals a constraint violation",
     };
+
+    // Each word's character frequencies determine its multinomial permutation count
+    // n! / product(count!), multiplied across words modulo the modulus.
+    public static Variation MultinomialFrequencySignature { get; } = new()
+    {
+        Concept = typeof(SuffixTextIndex),
+        Title = "Multinomial frequency signature",
+        Change = "a word's character frequencies determine its distinct-permutation count n! / product(count!), multiplied across words modulo the modulus",
+    };
 }
