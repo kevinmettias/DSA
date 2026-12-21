@@ -418,13 +418,25 @@ Each shared computation is stated once; every problem under it changes one aspec
 
 ### Trie-indexed prefix lookups over string keys
 
+- [Count Pairs With XOR in a Range](count-pairs-with-xor-in-a-range.md) — Count pairs whose XOR lies in a numeric range
+- [Count Prefix and Suffix Pairs II](count-prefix-and-suffix-pairs-ii.md) — Count earlier words that are both prefix and suffix of the current word
 - [Counting Words With a Given Prefix](counting-words-with-a-given-prefix.md) — Count matches over each inserted word
 - [Design Add and Search Words Data Structure](design-add-and-search-words-data-structure.md) — Support '.' wildcard search over a trie
+- [Find the Length of the Longest Common Prefix](find-the-length-of-the-longest-common-prefix.md) — Find the deepest shared digit prefix across two arrays
+- [Implement Magic Dictionary](implement-magic-dictionary.md) — Accept one substituted letter during dictionary membership
+- [Implement Trie (Prefix Tree)](implement-trie-prefix-tree.md) — Implement the trie surface itself across array, packed, dense and hashed child stores
+- [Longest Common Prefix of K Strings After Removal](longest-common-prefix-of-k-strings-after-removal.md) — Find the longest prefix shared by k words after each removal
 - [Longest Word in Dictionary](longest-word-in-dictionary.md) — Pick the longest word built one letter at a time
+- [Map Sum Pairs](map-sum-pairs.md) — Sum values of every key under a prefix node
+- [Maximum Strong Pair XOR II](maximum-strong-pair-xor-ii.md) — Maximize XOR over pairs satisfying the strong-pair bound at large scale
+- [Maximum XOR With an Element From Array](maximum-xor-with-an-element-from-array.md) — Answer each XOR query over elements bounded by a limit
+- [Maximum XOR of Two Numbers in an Array](maximum-xor-of-two-numbers-in-an-array.md) — Find the maximum XOR partner for each number in a bit trie
+- [Palindrome Pairs](palindrome-pairs.md) — Find every ordered pair whose concatenation is a palindrome
 - [Replace Words](replace-words.md) — Replace each word by its trie root
 - [Stream of Characters](stream-of-characters.md) — Query the newest letter against reversed words
 - [Sum of Prefix Scores of Strings](sum-of-prefix-scores-of-strings.md) — Sum prefix scores by counting visits per node
 - [Word Search II](word-search-ii.md) — Carry a trie through grid backtracking
+- [Words Within Two Edits of Dictionary](words-within-two-edits-of-dictionary.md) — Return queries within two substitutions of any dictionary word
 
 ## Problems
 
@@ -473,7 +485,9 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Count No-Zero Pairs That Sum to N](count-no-zero-pairs-that-sum-to-n.md) (`count-no-zero-pairs-that-sum-to-n`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Count of Range Sum](count-of-range-sum.md) (`count-of-range-sum`) · takes [Range aggregation](../Concepts/RangeAggregation.md) / Low-bit blocks
 - [Count of Smaller Numbers After Self](count-of-smaller-numbers-after-self.md) (`count-of-smaller-numbers-after-self`) · takes [Range aggregation](../Concepts/RangeAggregation.md) / Low-bit blocks
+- [Count Pairs With XOR in a Range](count-pairs-with-xor-in-a-range.md) (`count-pairs-with-xor-in-a-range`) · takes [Prefix key index](../Concepts/PrefixKeyIndex.md) / Fixed-depth bit key
 - [Count Partitions With Max-Min Difference at Most K](count-partitions-with-max-min-difference-at-most-k.md) (`count-partitions-with-max-min-difference-at-most-k`) · takes [Candidate dominance](../Concepts/CandidateDominance.md) / Paired extrema
+- [Count Prefix and Suffix Pairs II](count-prefix-and-suffix-pairs-ii.md) (`count-prefix-and-suffix-pairs-ii`) · takes [Prefix key index](../Concepts/PrefixKeyIndex.md) / Packed slots
 - [Count Prime-Gap Balanced Subarrays](count-prime-gap-balanced-subarrays.md) (`count-prime-gap-balanced-subarrays`) · takes [Candidate dominance](../Concepts/CandidateDominance.md) / Paired extrema
 - [Count Sequences to K](count-sequences-to-k.md) (`count-sequences-to-k`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Count Sorted Vowel Strings](count-sorted-vowel-strings.md) (`count-sorted-vowel-strings`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
@@ -525,6 +539,7 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Find Sum of Array Product of Magical Sequences](find-sum-of-array-product-of-magical-sequences.md) (`find-sum-of-array-product-of-magical-sequences`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Find the City With the Smallest Number of Neighbors at a Threshold Distance](find-the-city-with-the-smallest-number-of-neighbors-at-a-threshold-distance.md) (`find-the-city-with-the-smallest-number-of-neighbors-at-a-threshold-distance`) · takes [Shortest-path relaxation](../Concepts/ShortestPathRelaxation.md) / Priority relaxation
 - [Find the Largest Palindrome Divisible by K](find-the-largest-palindrome-divisible-by-k.md) (`find-the-largest-palindrome-divisible-by-k`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
+- [Find the Length of the Longest Common Prefix](find-the-length-of-the-longest-common-prefix.md) (`find-the-length-of-the-longest-common-prefix`) · takes [Prefix key index](../Concepts/PrefixKeyIndex.md) / Packed slots
 - [Find the Minimum Cost Array Permutation](find-the-minimum-cost-array-permutation.md) (`find-the-minimum-cost-array-permutation`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Find the Number of Possible Ways for an Event](find-the-number-of-possible-ways-for-an-event.md) (`find-the-number-of-possible-ways-for-an-event`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Find the Number of Subsequences With Equal GCD](find-the-number-of-subsequences-with-equal-gcd.md) (`find-the-number-of-subsequences-with-equal-gcd`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
@@ -544,6 +559,8 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [House Robber II](house-robber-ii.md) (`house-robber-ii`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [House Robber III](house-robber-iii.md) (`house-robber-iii`) · takes [Binary-tree fold](../Concepts/BinaryTreeFold.md) / Include/exclude optimum
 - [House Robber V](house-robber-v.md) (`house-robber-v`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
+- [Implement Magic Dictionary](implement-magic-dictionary.md) (`implement-magic-dictionary`) · takes [Prefix key index](../Concepts/PrefixKeyIndex.md) / Packed slots
+- [Implement Trie (Prefix Tree)](implement-trie-prefix-tree.md) (`implement-trie-prefix-tree`) · takes [Prefix key index](../Concepts/PrefixKeyIndex.md) / Dense slots; [Prefix key index](../Concepts/PrefixKeyIndex.md) / Hashed children; [Prefix key index](../Concepts/PrefixKeyIndex.md) / Packed slots
 - [Integer Replacement](integer-replacement.md) (`integer-replacement`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Interleaving String](interleaving-string.md) (`interleaving-string`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Inverse Coin Change](inverse-coin-change.md) (`inverse-coin-change`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
@@ -563,6 +580,7 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Letter Combinations of a Phone Number](letter-combinations-of-a-phone-number.md) (`letter-combinations-of-a-phone-number`) · takes [Backtracking search](../Concepts/BacktrackingSearch.md) / Every solution
 - [Longest Balanced Subarray II](longest-balanced-subarray-ii.md) (`longest-balanced-subarray-ii`) · takes [Range aggregation](../Concepts/RangeAggregation.md) / Hierarchical halving
 - [Longest Common Prefix](longest-common-prefix.md) (`longest-common-prefix`) · takes [Monotone boundary search](../Concepts/MonotoneBoundarySearch.md) / Computed feasibility
+- [Longest Common Prefix of K Strings After Removal](longest-common-prefix-of-k-strings-after-removal.md) (`longest-common-prefix-of-k-strings-after-removal`) · takes [Prefix key index](../Concepts/PrefixKeyIndex.md) / Packed slots
 - [Longest Common Subpath](longest-common-subpath.md) (`longest-common-subpath`) · takes [Monotone boundary search](../Concepts/MonotoneBoundarySearch.md) / Computed feasibility
 - [Longest Common Subsequence](longest-common-subsequence.md) (`longest-common-subsequence`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Longest Common Suffix Queries](longest-common-suffix-queries.md) (`longest-common-suffix-queries`) · takes [Suffix text index](../Concepts/SuffixTextIndex.md) / Reversed word trie
@@ -579,6 +597,7 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Longest Substring Without Repeating Characters](longest-substring-without-repeating-characters.md) (`longest-substring-without-repeating-characters`) · takes [Sliding-window maintenance](../Concepts/SlidingWindowMaintenance.md) / Longest window
 - [Longest Word in Dictionary](longest-word-in-dictionary.md) (`longest-word-in-dictionary`) · takes [Prefix key index](../Concepts/PrefixKeyIndex.md) / Packed slots
 - [Make Array Non-decreasing](make-array-non-decreasing.md) (`make-array-non-decreasing`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
+- [Map Sum Pairs](map-sum-pairs.md) (`map-sum-pairs`) · takes [Prefix key index](../Concepts/PrefixKeyIndex.md) / Packed slots
 - [Matchsticks to Square](matchsticks-to-square.md) (`matchsticks-to-square`) · takes [Backtracking search](../Concepts/BacktrackingSearch.md) / First solution
 - [Max Area of Island](max-area-of-island.md) (`max-area-of-island`) · takes [Frontier exploration](../Concepts/FrontierExploration.md) / Depth order
 - [Max Value of Equation](max-value-of-equation.md) (`max-value-of-equation`) · takes [Candidate dominance](../Concepts/CandidateDominance.md) / Window maximum
@@ -601,12 +620,15 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Maximum Number of Tasks You Can Assign](maximum-number-of-tasks-you-can-assign.md) (`maximum-number-of-tasks-you-can-assign`) · takes [Monotone boundary search](../Concepts/MonotoneBoundarySearch.md) / Computed feasibility
 - [Maximum Points After Collecting Coins From All Nodes](maximum-points-after-collecting-coins-from-all-nodes.md) (`maximum-points-after-collecting-coins-from-all-nodes`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Maximum Profit from Valid Topological Order in DAG](maximum-profit-from-valid-topological-order-in-dag.md) (`maximum-profit-from-valid-topological-order-in-dag`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
+- [Maximum Strong Pair XOR II](maximum-strong-pair-xor-ii.md) (`maximum-strong-pair-xor-ii`) · takes [Prefix key index](../Concepts/PrefixKeyIndex.md) / Fixed-depth bit key
 - [Maximum Students Taking Exam](maximum-students-taking-exam.md) (`maximum-students-taking-exam`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Maximum Subarray Min-Product](maximum-subarray-min-product.md) (`maximum-subarray-min-product`) · takes [Candidate dominance](../Concepts/CandidateDominance.md) / Window minimum
 - [Maximum Sum BST in Binary Tree](maximum-sum-bst-in-binary-tree.md) (`maximum-sum-bst-in-binary-tree`) · takes [Binary-tree fold](../Concepts/BinaryTreeFold.md) / BST subtree extremum
 - [Maximum Sum of Subsequence With Non-adjacent Elements](maximum-sum-of-subsequence-with-non-adjacent-elements.md) (`maximum-sum-of-subsequence-with-non-adjacent-elements`) · takes [Range aggregation](../Concepts/RangeAggregation.md) / Hierarchical halving
 - [Maximum Sum Queries](maximum-sum-queries.md) (`maximum-sum-queries`) · takes [Range aggregation](../Concepts/RangeAggregation.md) / Hierarchical halving
 - [Maximum Total Beauty of the Gardens](maximum-total-beauty-of-the-gardens.md) (`maximum-total-beauty-of-the-gardens`) · takes [Monotone boundary search](../Concepts/MonotoneBoundarySearch.md) / Computed feasibility
+- [Maximum XOR of Two Numbers in an Array](maximum-xor-of-two-numbers-in-an-array.md) (`maximum-xor-of-two-numbers-in-an-array`) · takes [Prefix key index](../Concepts/PrefixKeyIndex.md) / Fixed-depth bit key
+- [Maximum XOR With an Element From Array](maximum-xor-with-an-element-from-array.md) (`maximum-xor-with-an-element-from-array`) · takes [Prefix key index](../Concepts/PrefixKeyIndex.md) / Fixed-depth bit key
 - [Median of Two Sorted Arrays](median-of-two-sorted-arrays.md) (`median-of-two-sorted-arrays`) · takes [Monotone boundary search](../Concepts/MonotoneBoundarySearch.md) / Explicit sorted sequence
 - [Merge k Sorted Lists](merge-k-sorted-lists.md) (`merge-k-sorted-lists`) · takes [Priority queue](../Concepts/PriorityQueue.md) / Merged streams
 - [Min Cost Climbing Stairs](min-cost-climbing-stairs.md) (`min-cost-climbing-stairs`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
@@ -681,6 +703,7 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Orderly Queue](orderly-queue.md) (`orderly-queue`) · takes [Suffix text index](../Concepts/SuffixTextIndex.md) / Sorted suffixes
 - [Pacific Atlantic Water Flow](pacific-atlantic-water-flow.md) (`pacific-atlantic-water-flow`) · takes [Frontier exploration](../Concepts/FrontierExploration.md) / Level order
 - [Painting a Grid With Three Different Colors](painting-a-grid-with-three-different-colors.md) (`painting-a-grid-with-three-different-colors`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
+- [Palindrome Pairs](palindrome-pairs.md) (`palindrome-pairs`) · takes [Prefix key index](../Concepts/PrefixKeyIndex.md) / Packed slots
 - [Palindrome Partitioning](palindrome-partitioning.md) (`palindrome-partitioning`) · takes [Backtracking search](../Concepts/BacktrackingSearch.md) / Every solution
 - [Palindrome Partitioning II](palindrome-partitioning-ii.md) (`palindrome-partitioning-ii`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Palindrome Partitioning III](palindrome-partitioning-iii.md) (`palindrome-partitioning-iii`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
@@ -788,6 +811,7 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Word Ladder II](word-ladder-ii.md) (`word-ladder-ii`) · takes [Frontier exploration](../Concepts/FrontierExploration.md) / Level order
 - [Word Search](word-search.md) (`word-search`) · takes [Backtracking search](../Concepts/BacktrackingSearch.md) / First solution
 - [Word Search II](word-search-ii.md) (`word-search-ii`) · takes [Prefix key index](../Concepts/PrefixKeyIndex.md) / Packed slots
+- [Words Within Two Edits of Dictionary](words-within-two-edits-of-dictionary.md) (`words-within-two-edits-of-dictionary`) · takes [Prefix key index](../Concepts/PrefixKeyIndex.md) / Packed slots
 ## Proposed applications
 
 - [Find Minimum Time to Finish All Jobs](https://leetcode.com/problems/find-minimum-time-to-finish-all-jobs/) (`find-minimum-time-to-finish-all-jobs`) — not implemented; could apply [Bounded optimization](../Concepts/BoundedOptimization.md)

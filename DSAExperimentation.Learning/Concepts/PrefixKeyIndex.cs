@@ -65,4 +65,14 @@ internal sealed record PrefixKeyIndex : Concept
         Title = "Hashed children",
         Change = "each node keys its children by any character in a hash map, so the alphabet is unbounded and the children have no order",
     };
+
+    // A fixed-depth bit key in a binary trie: every key walks the same 32 bit levels, so a
+    // node needs only two child slots and no payload, and the trie answers xor-complement
+    // queries by preferring the opposite bit at each level.
+    public static Variation FixedDepthBitKey { get; } = new()
+    {
+        Concept = typeof(PrefixKeyIndex),
+        Title = "Fixed-depth bit key",
+        Change = "each node indexes two bit children over a fixed 32-bit key with no payload, so every lookup walks a constant-depth binary path",
+    };
 }

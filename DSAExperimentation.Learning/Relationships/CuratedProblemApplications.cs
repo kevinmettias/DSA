@@ -332,6 +332,18 @@ using DSAExperimentation.LeetCode.Solutions.ShortestPathWithAtMostKConsecutiveId
 using DSAExperimentation.LeetCode.Solutions.MinimumInversionCountInSubarraysOfFixedLength;
 using DSAExperimentation.LeetCode.Solutions.NumberOfLongestIncreasingSubsequence;
 using DSAExperimentation.LeetCode.Solutions.SubarraysDistinctElementSumOfSquaresII;
+using DSAExperimentation.LeetCode.Solutions.ImplementTrie;
+using DSAExperimentation.LeetCode.Solutions.ImplementMagicDictionary;
+using DSAExperimentation.LeetCode.Solutions.MapSumPairs;
+using DSAExperimentation.LeetCode.Solutions.MaximumXOROfTwoNumbersInAnArray;
+using DSAExperimentation.LeetCode.Solutions.MaximumXORWithAnElementFromArray;
+using DSAExperimentation.LeetCode.Solutions.PalindromePairs;
+using DSAExperimentation.LeetCode.Solutions.FindTheLengthOfTheLongestCommonPrefix;
+using DSAExperimentation.LeetCode.Solutions.LongestCommonPrefixOfKStringsAfterRemoval;
+using DSAExperimentation.LeetCode.Solutions.CountPrefixAndSuffixPairsII;
+using DSAExperimentation.LeetCode.Solutions.WordsWithinTwoEditsOfDictionary;
+using DSAExperimentation.LeetCode.Solutions.CountPairsWithXorInARange;
+using DSAExperimentation.LeetCode.Solutions.MaximumStrongPairXORII;
 using DSAExperimentation.LeetCode.Solutions.IPO;
 using DSAExperimentation.LeetCode.Solutions.KClosestPointsToOrigin;
 using DSAExperimentation.LeetCode.Solutions.KthLargestElement;
@@ -1400,6 +1412,30 @@ internal static class CuratedProblemApplications
 
     private const string IPOSource =
         "DSAExperimentation.LeetCode.Solutions/IPO/IPOSolution.cs";
+    private const string ImplementTrieSource =
+        "DSAExperimentation.LeetCode.Solutions/ImplementTrie/ImplementTrieSolution.cs";
+    private const string ImplementMagicDictionarySource =
+        "DSAExperimentation.LeetCode.Solutions/ImplementMagicDictionary/ImplementMagicDictionarySolution.cs";
+    private const string MapSumPairsSource =
+        "DSAExperimentation.LeetCode.Solutions/MapSumPairs/MapSumPairsSolution.cs";
+    private const string MaximumXorSource =
+        "DSAExperimentation.LeetCode.Solutions/MaximumXOROfTwoNumbersInAnArray/MaximumXOROfTwoNumbersInAnArraySolution.cs";
+    private const string MaximumXorWithLimitSource =
+        "DSAExperimentation.LeetCode.Solutions/MaximumXORWithAnElementFromArray/MaximumXORWithAnElementFromArraySolution.cs";
+    private const string PalindromePairsSource =
+        "DSAExperimentation.LeetCode.Solutions/PalindromePairs/PalindromePairsSolution.cs";
+    private const string LongestCommonPrefixLengthSource =
+        "DSAExperimentation.LeetCode.Solutions/FindTheLengthOfTheLongestCommonPrefix/FindTheLengthOfTheLongestCommonPrefixSolution.cs";
+    private const string LongestCommonPrefixKSource =
+        "DSAExperimentation.LeetCode.Solutions/LongestCommonPrefixOfKStringsAfterRemoval/LongestCommonPrefixOfKStringsAfterRemovalSolution.cs";
+    private const string PrefixAndSuffixPairsIISource =
+        "DSAExperimentation.LeetCode.Solutions/CountPrefixAndSuffixPairsII/CountPrefixAndSuffixPairsIISolution.cs";
+    private const string TwoEditsSource =
+        "DSAExperimentation.LeetCode.Solutions/WordsWithinTwoEditsOfDictionary/WordsWithinTwoEditsOfDictionarySolution.cs";
+    private const string XorInRangeSource =
+        "DSAExperimentation.LeetCode.Solutions/CountPairsWithXorInARange/CountPairsWithXorInARangeSolution.cs";
+    private const string StrongPairXorIISource =
+        "DSAExperimentation.LeetCode.Solutions/MaximumStrongPairXORII/MaximumStrongPairXORIISolution.cs";
 
     internal static IReadOnlyList<Relationship> All { get; } =
     [
@@ -3226,6 +3262,80 @@ internal static class CuratedProblemApplications
             typeof(PriorityQueue),
             PriorityQueue.GreedyExtraction,
             IPOSource),
+
+        PrefixKey(
+            (typeof(ImplementTrieSolution), nameof(ImplementTrieSolution.CreateByArrayNodes)),
+            PrefixKeyIndex.DenseSlots,
+            ImplementTrieSource),
+        PrefixKey(
+            (typeof(ImplementTrieSolution), nameof(ImplementTrieSolution.CreateByPackedSlots)),
+            PrefixKeyIndex.PackedSlots,
+            ImplementTrieSource),
+        PrefixKey(
+            (typeof(ImplementTrieSolution), nameof(ImplementTrieSolution.CreateByDenseSlots)),
+            PrefixKeyIndex.DenseSlots,
+            ImplementTrieSource),
+        PrefixKey(
+            (typeof(ImplementTrieSolution), nameof(ImplementTrieSolution.CreateByHashedChildren)),
+            PrefixKeyIndex.HashedChildren,
+            ImplementTrieSource),
+        PrefixKey(
+            (typeof(ImplementMagicDictionarySolution), nameof(ImplementMagicDictionarySolution.CreateByTrieSearch)),
+            PrefixKeyIndex.PackedSlots,
+            ImplementMagicDictionarySource),
+        PrefixKey(
+            (typeof(MapSumPairsSolution), nameof(MapSumPairsSolution.CreateByTrieFold)),
+            PrefixKeyIndex.PackedSlots,
+            MapSumPairsSource),
+        PrefixKey(
+            (typeof(MaximumXOROfTwoNumbersInAnArraySolution),
+                nameof(MaximumXOROfTwoNumbersInAnArraySolution.FindMaximumXorByBitTrie)),
+            PrefixKeyIndex.FixedDepthBitKey,
+            MaximumXorSource),
+        PrefixKey(
+            (typeof(MaximumXORWithAnElementFromArraySolution),
+                nameof(MaximumXORWithAnElementFromArraySolution.MaximizeXorByOfflineBitTrieSweep)),
+            PrefixKeyIndex.FixedDepthBitKey,
+            MaximumXorWithLimitSource),
+        PrefixKey(
+            (typeof(PalindromePairsSolution), nameof(PalindromePairsSolution.FindPairsByReversedWordTrie)),
+            PrefixKeyIndex.PackedSlots,
+            PalindromePairsSource),
+        PrefixKey(
+            (typeof(FindTheLengthOfTheLongestCommonPrefixSolution),
+                nameof(FindTheLengthOfTheLongestCommonPrefixSolution.LongestPrefixLengthByTrie)),
+            PrefixKeyIndex.PackedSlots,
+            LongestCommonPrefixLengthSource),
+        PrefixKey(
+            (typeof(LongestCommonPrefixOfKStringsAfterRemovalSolution),
+                nameof(LongestCommonPrefixOfKStringsAfterRemovalSolution.AnswerByReduceTrie)),
+            PrefixKeyIndex.PackedSlots,
+            LongestCommonPrefixKSource),
+        PrefixKey(
+            (typeof(CountPrefixAndSuffixPairsIISolution),
+                nameof(CountPrefixAndSuffixPairsIISolution.CountPairsByLowercaseTrie)),
+            PrefixKeyIndex.PackedSlots,
+            PrefixAndSuffixPairsIISource),
+        PrefixKey(
+            (typeof(WordsWithinTwoEditsOfDictionarySolution),
+                nameof(WordsWithinTwoEditsOfDictionarySolution.FindMatchingQueriesByEditBudgetTrie)),
+            PrefixKeyIndex.PackedSlots,
+            TwoEditsSource),
+        PrefixKey(
+            (typeof(CountPairsWithXorInARangeSolution),
+                nameof(CountPairsWithXorInARangeSolution.CountPairsByBitTrieRangeCount)),
+            PrefixKeyIndex.FixedDepthBitKey,
+            XorInRangeSource),
+        PrefixKey(
+            (typeof(MaximumStrongPairXORIISolution),
+                nameof(MaximumStrongPairXORIISolution.MaximumStrongPairXorByBitTrieBuckets)),
+            PrefixKeyIndex.FixedDepthBitKey,
+            StrongPairXorIISource),
+        PrefixKey(
+            (typeof(MaximumStrongPairXORIISolution),
+                nameof(MaximumStrongPairXORIISolution.MaximumStrongPairXorBySlidingWindow)),
+            PrefixKeyIndex.FixedDepthBitKey,
+            StrongPairXorIISource),
     ];
 
     private static Relationship Memoized(
@@ -3249,4 +3359,10 @@ internal static class CuratedProblemApplications
         (Type Solution, string Method) strategy,
         string source) =>
         Relationship.ReducesTo(strategy, typeof(ShortestPathRelaxation), ShortestPathRelaxation.PriorityRelaxation, source);
+
+    private static Relationship PrefixKey(
+        (Type Solution, string Method) strategy,
+        Variation variation,
+        string source) =>
+        Relationship.ReducesTo(strategy, typeof(PrefixKeyIndex), variation, source);
 }

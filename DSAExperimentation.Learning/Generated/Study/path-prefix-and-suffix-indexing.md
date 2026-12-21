@@ -22,23 +22,39 @@ structure it uses.
 ### Dense slots
 
 - [Concatenated Words](https://leetcode.com/problems/concatenated-words/) · [study page](../Problems/concatenated-words.md)
+- [Implement Trie (Prefix Tree)](https://leetcode.com/problems/implement-trie-prefix-tree/) · [study page](../Problems/implement-trie-prefix-tree.md)
 - [Stream of Characters](https://leetcode.com/problems/stream-of-characters/) · [study page](../Problems/stream-of-characters.md)
+
+### Fixed-depth bit key
+
+- [Count Pairs With XOR in a Range](https://leetcode.com/problems/count-pairs-with-xor-in-a-range/) · [study page](../Problems/count-pairs-with-xor-in-a-range.md)
+- [Maximum Strong Pair XOR II](https://leetcode.com/problems/maximum-strong-pair-xor-ii/) · [study page](../Problems/maximum-strong-pair-xor-ii.md)
+- [Maximum XOR With an Element From Array](https://leetcode.com/problems/maximum-xor-with-an-element-from-array/) · [study page](../Problems/maximum-xor-with-an-element-from-array.md)
+- [Maximum XOR of Two Numbers in an Array](https://leetcode.com/problems/maximum-xor-of-two-numbers-in-an-array/) · [study page](../Problems/maximum-xor-of-two-numbers-in-an-array.md)
 
 ### Hashed children
 
-- none
+- [Implement Trie (Prefix Tree)](https://leetcode.com/problems/implement-trie-prefix-tree/) · [study page](../Problems/implement-trie-prefix-tree.md)
 
 ### Packed slots
 
+- [Count Prefix and Suffix Pairs II](https://leetcode.com/problems/count-prefix-and-suffix-pairs-ii/) · [study page](../Problems/count-prefix-and-suffix-pairs-ii.md)
 - [Counting Words With a Given Prefix](https://leetcode.com/problems/counting-words-with-a-given-prefix/) · [study page](../Problems/counting-words-with-a-given-prefix.md)
 - [Design Add and Search Words Data Structure](https://leetcode.com/problems/design-add-and-search-words-data-structure/) · [study page](../Problems/design-add-and-search-words-data-structure.md)
 - [Extra Characters in a String](https://leetcode.com/problems/extra-characters-in-a-string/) · [study page](../Problems/extra-characters-in-a-string.md)
+- [Find the Length of the Longest Common Prefix](https://leetcode.com/problems/find-the-length-of-the-longest-common-prefix/) · [study page](../Problems/find-the-length-of-the-longest-common-prefix.md)
+- [Implement Magic Dictionary](https://leetcode.com/problems/implement-magic-dictionary/) · [study page](../Problems/implement-magic-dictionary.md)
+- [Implement Trie (Prefix Tree)](https://leetcode.com/problems/implement-trie-prefix-tree/) · [study page](../Problems/implement-trie-prefix-tree.md)
+- [Longest Common Prefix of K Strings After Removal](https://leetcode.com/problems/longest-common-prefix-of-k-strings-after-removal/) · [study page](../Problems/longest-common-prefix-of-k-strings-after-removal.md)
 - [Longest Word in Dictionary](https://leetcode.com/problems/longest-word-in-dictionary/) · [study page](../Problems/longest-word-in-dictionary.md)
+- [Map Sum Pairs](https://leetcode.com/problems/map-sum-pairs/) · [study page](../Problems/map-sum-pairs.md)
+- [Palindrome Pairs](https://leetcode.com/problems/palindrome-pairs/) · [study page](../Problems/palindrome-pairs.md)
 - [Replace Words](https://leetcode.com/problems/replace-words/) · [study page](../Problems/replace-words.md)
 - [Sum of Prefix Scores of Strings](https://leetcode.com/problems/sum-of-prefix-scores-of-strings/) · [study page](../Problems/sum-of-prefix-scores-of-strings.md)
 - [Word Break](https://leetcode.com/problems/word-break/) · [study page](../Problems/word-break.md)
 - [Word Break II](https://leetcode.com/problems/word-break-ii/) · [study page](../Problems/word-break-ii.md)
 - [Word Search II](https://leetcode.com/problems/word-search-ii/) · [study page](../Problems/word-search-ii.md)
+- [Words Within Two Edits of Dictionary](https://leetcode.com/problems/words-within-two-edits-of-dictionary/) · [study page](../Problems/words-within-two-edits-of-dictionary.md)
 
 ## [Suffix text index](../Concepts/SuffixTextIndex.md)
 

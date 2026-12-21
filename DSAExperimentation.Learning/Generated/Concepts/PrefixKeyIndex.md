@@ -265,11 +265,45 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= words.length <= 10^4; 1 <= words[i].length <= 30; words[i] consists of only lowercase English letters.; All the strings of words are unique.; 1 <= sum(words[i].length) <= 10^5
   - `FindAllByTriePrunedMemo` [no role] — judged 94, differential 0, execution only 0, not applicable 0, skipped 2, failed 0
 
+- **[Implement Trie (Prefix Tree)](../Problems/implement-trie-prefix-tree.md)** (`implement-trie-prefix-tree`)
+  - constraints: 1 <= word.length, prefix.length <= 2000; word and prefix consist only of lowercase English letters.; At most 3 * 10^4 calls in total will be made to insert, search, and startsWith.
+  - `CreateByArrayNodes` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `CreateByDenseSlots` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 - **[Stream of Characters](../Problems/stream-of-characters.md)** (`stream-of-characters`)
   - constraints: 1 <= words.length <= 2000; 1 <= words[i].length <= 200; words[i] consists of lowercase English letters.; letter is a lowercase English letter.; At most 4 * 10^4 calls will be made to query.
   - `CreateByReversedTrie` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+### Fixed-depth bit key
+
+- **[Count Pairs With XOR in a Range](../Problems/count-pairs-with-xor-in-a-range.md)** (`count-pairs-with-xor-in-a-range`)
+  - constraints: 1 <= nums.length <= 2 * 10^4; 1 <= nums[i] <= 2 * 10^4; 1 <= low <= high <= 2 * 10^4
+  - `CountPairsByBitTrieRangeCount` [no role] — judged 75, differential 0, execution only 0, not applicable 0, skipped 25, failed 0
+
+- **[Maximum Strong Pair XOR II](../Problems/maximum-strong-pair-xor-ii.md)** (`maximum-strong-pair-xor-ii`)
+  - constraints: 1 <= nums.length <= 5 * 10^4; 1 <= nums[i] <= 2^20 - 1
+  - `MaximumStrongPairXorByBitTrieBuckets` [no role] — judged 111, differential 0, execution only 0, not applicable 0, skipped 14, failed 0
+  - `MaximumStrongPairXorBySlidingWindow` [no role] — judged 111, differential 0, execution only 0, not applicable 0, skipped 14, failed 0
+
+- **[Maximum XOR With an Element From Array](../Problems/maximum-xor-with-an-element-from-array.md)** (`maximum-xor-with-an-element-from-array`)
+  - constraints: 1 <= nums.length, queries.length <= 10^5; queries[i].length == 2; 0 <= nums[j], xi, mi <= 10^9
+  - `MaximizeXorByOfflineBitTrieSweep` [no role] — judged 79, differential 0, execution only 0, not applicable 0, skipped 3, failed 0
+
+- **[Maximum XOR of Two Numbers in an Array](../Problems/maximum-xor-of-two-numbers-in-an-array.md)** (`maximum-xor-of-two-numbers-in-an-array`)
+  - constraints: 1 <= nums.length <= 2 * 10^5; 0 <= nums[i] <= 2^31 - 1
+  - `FindMaximumXorByBitTrie` [no role] — judged 93, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+### Hashed children
+
+- **[Implement Trie (Prefix Tree)](../Problems/implement-trie-prefix-tree.md)** (`implement-trie-prefix-tree`)
+  - constraints: 1 <= word.length, prefix.length <= 2000; word and prefix consist only of lowercase English letters.; At most 3 * 10^4 calls in total will be made to insert, search, and startsWith.
+  - `CreateByHashedChildren` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 ### Packed slots
+
+- **[Count Prefix and Suffix Pairs II](../Problems/count-prefix-and-suffix-pairs-ii.md)** (`count-prefix-and-suffix-pairs-ii`)
+  - constraints: 1 <= words.length <= 10^5; 1 <= words[i].length <= 10^5; words[i] consists only of lowercase English letters.; The sum of the lengths of all words[i] does not exceed 5 * 10^5.
+  - `CountPairsByLowercaseTrie` [no role] — judged 69, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Counting Words With a Given Prefix](../Problems/counting-words-with-a-given-prefix.md)** (`counting-words-with-a-given-prefix`)
   - constraints: 1 <= words.length <= 100; 1 <= words[i].length, pref.length <= 100; words[i] and pref consist of lowercase English letters.
@@ -283,9 +317,33 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= s.length <= 50; 1 <= dictionary.length <= 50; 1 <= dictionary[i].length <= 50; dictionary[i] and s consists of only lowercase English letters; dictionary contains distinct words
   - `MinExtraCharsByTriePrunedScan` [Composed] — judged 95, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
 
+- **[Find the Length of the Longest Common Prefix](../Problems/find-the-length-of-the-longest-common-prefix.md)** (`find-the-length-of-the-longest-common-prefix`)
+  - constraints: 1 <= arr1.length, arr2.length <= 5 * 10^4; 1 <= arr1[i], arr2[i] <= 10^8
+  - `LongestPrefixLengthByTrie` [no role] — judged 65, differential 0, execution only 0, not applicable 0, skipped 28, failed 0
+
+- **[Implement Magic Dictionary](../Problems/implement-magic-dictionary.md)** (`implement-magic-dictionary`)
+  - constraints: 1 <= dictionary.length <= 100; 1 <= dictionary[i].length <= 100; dictionary[i] consists of only lower-case English letters.; All the strings in dictionary are distinct.; 1 <= searchWord.length <= 100; searchWord consists of only lower-case English letters.; buildDict will be called only once before search.; At most 100 calls will be made to search.
+  - `CreateByTrieSearch` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Implement Trie (Prefix Tree)](../Problems/implement-trie-prefix-tree.md)** (`implement-trie-prefix-tree`)
+  - constraints: 1 <= word.length, prefix.length <= 2000; word and prefix consist only of lowercase English letters.; At most 3 * 10^4 calls in total will be made to insert, search, and startsWith.
+  - `CreateByPackedSlots` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Longest Common Prefix of K Strings After Removal](../Problems/longest-common-prefix-of-k-strings-after-removal.md)** (`longest-common-prefix-of-k-strings-after-removal`)
+  - constraints: 1 <= k <= words.length <= 10^5; 1 <= words[i].length <= 10^4; words[i] consists of lowercase English letters.; The sum of words[i].length is smaller than or equal 10^5.
+  - `AnswerByReduceTrie` [no role] — judged 190, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
+
 - **[Longest Word in Dictionary](../Problems/longest-word-in-dictionary.md)** (`longest-word-in-dictionary`)
   - constraints: 1 <= words.length <= 1000; 1 <= words[i].length <= 30; words[i] consists of lowercase English letters.
   - `LongestWordByLowercaseTrieWalk` [no role] — judged 113, differential 0, execution only 0, not applicable 0, skipped 2, failed 0
+
+- **[Map Sum Pairs](../Problems/map-sum-pairs.md)** (`map-sum-pairs`)
+  - constraints: 1 <= key.length, prefix.length <= 50; key and prefix consist of only lowercase English letters.; 1 <= val <= 1000; At most 50 calls will be made to insert and sum.
+  - `CreateByTrieFold` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Palindrome Pairs](../Problems/palindrome-pairs.md)** (`palindrome-pairs`)
+  - constraints: 1 <= words.length <= 5000; 0 <= words[i].length <= 300; words[i] consists of lowercase English letters.
+  - `FindPairsByReversedWordTrie` [no role] — judged 76, differential 0, execution only 0, not applicable 0, skipped 14, failed 0
 
 - **[Replace Words](../Problems/replace-words.md)** (`replace-words`)
   - constraints: 1 <= dictionary.length <= 1000; 1 <= dictionary[i].length <= 100; dictionary[i] consists of only lower-case letters.; 1 <= sentence.length <= 10^6; sentence consists of only lower-case letters and spaces.; The number of words in sentence is in the range [1, 1000]; The length of each word in sentence is in the range [1, 1000]; Every two consecutive words in sentence will be separated by exactly one space.; sentence does not have leading or trailing spaces.
@@ -306,6 +364,10 @@ strategies whose code reaches it, or both.
 - **[Word Search II](../Problems/word-search-ii.md)** (`word-search-ii`)
   - constraints: m == board.length; n == board[i].length; 1 <= m, n <= 12; board[i][j] is a lowercase English letter.; 1 <= words.length <= 3 * 10^4; 1 <= words[i].length <= 10; words[i] consists of lowercase English letters.; All the strings of words are unique.
   - `FindWordsByTrieBacktrack` [no role] — judged 70, differential 0, execution only 0, not applicable 0, skipped 10, failed 0
+
+- **[Words Within Two Edits of Dictionary](../Problems/words-within-two-edits-of-dictionary.md)** (`words-within-two-edits-of-dictionary`)
+  - constraints: 1 <= queries.length, dictionary.length <= 100; n == queries[i].length == dictionary[j].length; 1 <= n <= 100; All queries[i] and dictionary[j] are composed of lowercase English letters.
+  - `FindMatchingQueriesByEditBudgetTrie` [no role] — judged 73, differential 0, execution only 0, not applicable 0, skipped 41, failed 0
 
 ## Proposed applications
 

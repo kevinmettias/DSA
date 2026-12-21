@@ -358,6 +358,18 @@ using DSAExperimentation.LeetCode.Solutions.ShortestPathWithAtMostKConsecutiveId
 using DSAExperimentation.LeetCode.Solutions.MinimumInversionCountInSubarraysOfFixedLength;
 using DSAExperimentation.LeetCode.Solutions.NumberOfLongestIncreasingSubsequence;
 using DSAExperimentation.LeetCode.Solutions.SubarraysDistinctElementSumOfSquaresII;
+using DSAExperimentation.LeetCode.Solutions.ImplementTrie;
+using DSAExperimentation.LeetCode.Solutions.ImplementMagicDictionary;
+using DSAExperimentation.LeetCode.Solutions.MapSumPairs;
+using DSAExperimentation.LeetCode.Solutions.MaximumXOROfTwoNumbersInAnArray;
+using DSAExperimentation.LeetCode.Solutions.MaximumXORWithAnElementFromArray;
+using DSAExperimentation.LeetCode.Solutions.PalindromePairs;
+using DSAExperimentation.LeetCode.Solutions.FindTheLengthOfTheLongestCommonPrefix;
+using DSAExperimentation.LeetCode.Solutions.LongestCommonPrefixOfKStringsAfterRemoval;
+using DSAExperimentation.LeetCode.Solutions.CountPrefixAndSuffixPairsII;
+using DSAExperimentation.LeetCode.Solutions.WordsWithinTwoEditsOfDictionary;
+using DSAExperimentation.LeetCode.Solutions.CountPairsWithXorInARange;
+using DSAExperimentation.LeetCode.Solutions.MaximumStrongPairXORII;
 
 namespace DSAExperimentation.Learning.Model;
 
@@ -668,6 +680,90 @@ internal static class ProblemSpecializations
             typeof(SumOfPrefixScoresOfStringsSolution),
             "sum of counts along each word's prefix path",
             "Sum prefix scores by counting visits per node"),
+        TrieEntry(
+            typeof(ImplementTrieSolution),
+            "insert, exact lookup and prefix presence on one letter-walked node chain",
+            "Implement the trie surface itself across array, packed, dense and hashed child stores",
+            "O(L) per operation, O(total key length × alphabet) space in dense form, O(distinct prefixes) space in packed or hashed form",
+            "The problem asks for prefix queries, and a trie shares prefixes so lookup, startsWith and insert are the same walk.",
+            "A sorted list answers startsWith in O(log n + k) comparisons and hash sets answer exact lookup but scan every key for prefix matching."),
+        TrieEntry(
+            typeof(ImplementMagicDictionarySolution),
+            "trie DFS with one-substitution budget over children",
+            "Accept one substituted letter during dictionary membership",
+            "O(total dictionary length) build, O(26 × L) worst-case search",
+            "Shared prefixes prune dictionary words that diverge by more than one character, and the substitution budget turns the traversal into a bounded branching walk.",
+            "Brute-force Hamming scan against every dictionary word is simpler but repeats comparisons; hashing wildcard patterns costs space per word."),
+        TrieEntry(
+            typeof(MapSumPairsSolution),
+            "subtree sum of node values below the walked prefix",
+            "Sum values of every key under a prefix node",
+            "O(L) insert and walk, O(subtree) sum",
+            "A prefix query is a subtree query, and a trie fold aggregates every descendant value without rescanning all keys.",
+            "A dictionary scan over every key with StartsWith is simple but quadratic in updates and queries; a per-prefix count map duplicates each key prefix."),
+        TrieEntry(
+            typeof(MaximumXOROfTwoNumbersInAnArraySolution),
+            "greedy opposite-bit walk over a fixed-depth bit trie",
+            "Find the maximum XOR partner for each number in a bit trie",
+            "O(32n) time, O(32n) space",
+            "Maximizing XOR is lexicographic in bits, so at each bit greedily preferring the opposite child is optimal and the fixed-depth bit trie makes each choice O(1).",
+            "Pairwise scan is O(n^2); prefix-set construction per bit is O(32n) with less node structure but does not answer per-element partner queries."),
+        TrieEntry(
+            typeof(MaximumXORWithAnElementFromArraySolution),
+            "offline insert-only bit-trie sweep ordered by query limit",
+            "Answer each XOR query over elements bounded by a limit",
+            "O((n + q) log(n + q) + 32(n + q)) time, O(32n + q) space",
+            "The eligible set grows monotonically with the limit, so sorting grows the insert-only bit trie once and each query is a 32-step greedy walk.",
+            "Per-query linear scan is O(nq); a deletable trie could process queries in input order but insert-only avoids deletions."),
+        TrieEntry(
+            typeof(PalindromePairsSolution),
+            "reversed-word trie plus per-node palindrome lists",
+            "Find every ordered pair whose concatenation is a palindrome",
+            "O(total word length) time and space with Manacher radii",
+            "A palindrome concatenation splits into a reversed-word match on one side and a palindrome remainder on the other, which the reversed trie enumerates along each word walk.",
+            "Hash map complement lookup is O(nk^2) and quadratic brute force is O(n^2k); a trie without palindrome lists would need repeated remainder checks."),
+        TrieEntry(
+            typeof(FindTheLengthOfTheLongestCommonPrefixSolution),
+            "longest trie prefix walk over decimal-digit strings",
+            "Find the deepest shared digit prefix across two arrays",
+            "O((n + m) × D) time, O(nD) space with D ≤ 10",
+            "Common prefixes are shared paths in a digit trie, so each value follows its own digits once instead of comparing against every value.",
+            "All-pairs digit comparison is O(nmD); a hash set of prefixes also works but allocates substring strings."),
+        TrieEntry(
+            typeof(LongestCommonPrefixOfKStringsAfterRemovalSolution),
+            "subtree word counts and depth qualification after removing each word path",
+            "Find the longest prefix shared by k words after each removal",
+            "O(total input length) time and space",
+            "Removing one word decrements only the counts on its own root-to-leaf trie path, so one subtree-count reduction plus a per-word path walk answers every removal.",
+            "Recomputing prefix counts per removal is O(n · total length) or worse; sorting neighbors can narrow candidate prefixes but still needs count checks."),
+        TrieEntry(
+            typeof(CountPrefixAndSuffixPairsIISolution),
+            "interleaved prefix-suffix sequence walk over a trie with per-node counts",
+            "Count earlier words that are both prefix and suffix of the current word",
+            "O(total input length) time, O(total distinct interleaved prefixes) space",
+            "Interleaving front and back letters turns the prefix-and-suffix condition into a single trie prefix, so summing counters along the walk counts all matches without pairwise checks.",
+            "Brute-force pairwise checks are O(n^2L); rolling hash makes checks O(1) but still visits O(n^2) pairs."),
+        TrieEntry(
+            typeof(WordsWithinTwoEditsOfDictionarySolution),
+            "trie DFS with two-edit budget per query",
+            "Return queries within two substitutions of any dictionary word",
+            "O(dictionary total length) build, O(26^2 × L) worst-case per query",
+            "Merging dictionary prefixes shares the unchanged part of every comparison, and the edit budget bounds branching to substitutions.",
+            "Scanning dictionary words computes Hamming distance directly but repeats shared-prefix work; wildcard hashing indexes match masks per word at the cost of space."),
+        TrieEntry(
+            typeof(CountPairsWithXorInARangeSolution),
+            "counted bit-trie range count of XORs below a bound",
+            "Count pairs whose XOR lies in a numeric range",
+            "O(32n) time, O(32n) space",
+            "At each bit of the bound, a trie branch wholly determines whether the remaining XOR is below it, so whole subtree counts answer the prefix in 32 steps.",
+            "Pairwise XOR scan is O(n^2); sorted divide-and-conquer bit counting is O(n log V) with more intricate recursion."),
+        TrieEntry(
+            typeof(MaximumStrongPairXORIISolution),
+            "bit-trie buckets for strong pairs within and across adjacent bit ranges",
+            "Maximize XOR over pairs satisfying the strong-pair bound at large scale",
+            "O(n log n + 32n) time, O(n) space",
+            "Sorting and grouping by highest set bit confines every strong pair to one bucket or adjacent buckets, and within each candidate set an insert-only bit trie answers max-XOR greedily.",
+            "Pairwise scan is O(n^2); a sliding window with a deletable counted bit trie avoids bucket splitting but needs removal support."),
         HeapEntry(
             typeof(KthLargestElementSolution),
             "Min-heap of the k largest values, evicting its minimum on overflow",
@@ -2642,7 +2738,13 @@ internal static class ProblemSpecializations
             "O(states × work per state) time, O(states) memo",
             change);
 
-    private static ProblemSpecialization TrieEntry(Type solutionType, string algebra, string change) =>
+    private static ProblemSpecialization TrieEntry(
+        Type solutionType,
+        string algebra,
+        string change,
+        string? complexity = null,
+        string? whyTheStructureFits = null,
+        string? alternativesAndMismatches = null) =>
         new(
             solutionType,
             PrefixKeyIndexChain,
@@ -2655,8 +2757,10 @@ internal static class ProblemSpecializations
             "Walk the key or pattern down the trie",
             "Repeated string prefix scans",
             "Direct trie insertion and lookup",
-            "O(total key length) build, O(pattern length) lookup",
-            change);
+            complexity ?? "O(total key length) build, O(pattern length) lookup",
+            change,
+            whyTheStructureFits,
+            alternativesAndMismatches);
 
     private static ProblemSpecialization HeapEntry(
         Type solutionType,

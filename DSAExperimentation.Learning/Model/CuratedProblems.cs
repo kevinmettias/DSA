@@ -332,6 +332,18 @@ using DSAExperimentation.LeetCode.Solutions.ShortestPathWithAtMostKConsecutiveId
 using DSAExperimentation.LeetCode.Solutions.MinimumInversionCountInSubarraysOfFixedLength;
 using DSAExperimentation.LeetCode.Solutions.NumberOfLongestIncreasingSubsequence;
 using DSAExperimentation.LeetCode.Solutions.SubarraysDistinctElementSumOfSquaresII;
+using DSAExperimentation.LeetCode.Solutions.ImplementTrie;
+using DSAExperimentation.LeetCode.Solutions.ImplementMagicDictionary;
+using DSAExperimentation.LeetCode.Solutions.MapSumPairs;
+using DSAExperimentation.LeetCode.Solutions.MaximumXOROfTwoNumbersInAnArray;
+using DSAExperimentation.LeetCode.Solutions.MaximumXORWithAnElementFromArray;
+using DSAExperimentation.LeetCode.Solutions.PalindromePairs;
+using DSAExperimentation.LeetCode.Solutions.FindTheLengthOfTheLongestCommonPrefix;
+using DSAExperimentation.LeetCode.Solutions.LongestCommonPrefixOfKStringsAfterRemoval;
+using DSAExperimentation.LeetCode.Solutions.CountPrefixAndSuffixPairsII;
+using DSAExperimentation.LeetCode.Solutions.WordsWithinTwoEditsOfDictionary;
+using DSAExperimentation.LeetCode.Solutions.CountPairsWithXorInARange;
+using DSAExperimentation.LeetCode.Solutions.MaximumStrongPairXORII;
 using DSAExperimentation.LeetCode.Solutions.IPO;
 using DSAExperimentation.LeetCode.Solutions.KClosestPointsToOrigin;
 using DSAExperimentation.LeetCode.Solutions.KthLargestElement;
@@ -707,5 +719,17 @@ internal static class CuratedProblems
         typeof(MinimumCostToReachDestinationInTimeSolution),
         typeof(ShortestPathWithAtMostKConsecutiveIdenticalCharactersSolution),
         typeof(MinimumCostPathWithAlternatingDirectionsIIISolution),
+        typeof(ImplementTrieSolution),
+        typeof(ImplementMagicDictionarySolution),
+        typeof(MapSumPairsSolution),
+        typeof(MaximumXOROfTwoNumbersInAnArraySolution),
+        typeof(MaximumXORWithAnElementFromArraySolution),
+        typeof(PalindromePairsSolution),
+        typeof(FindTheLengthOfTheLongestCommonPrefixSolution),
+        typeof(LongestCommonPrefixOfKStringsAfterRemovalSolution),
+        typeof(CountPrefixAndSuffixPairsIISolution),
+        typeof(WordsWithinTwoEditsOfDictionarySolution),
+        typeof(CountPairsWithXorInARangeSolution),
+        typeof(MaximumStrongPairXORIISolution),
     ];
 }
