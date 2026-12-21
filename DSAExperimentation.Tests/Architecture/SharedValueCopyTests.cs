@@ -99,6 +99,10 @@ public sealed partial class SharedValueCopyTests
             "The letter LC 2030's workload must repeat, chosen as 'a', not the alphabet's first letter.",
         ["DSAExperimentation.Benchmarks.ProblemSolutions.WordSearchIIBenchmarks.BoardSize"] =
             "The side of LC 212's letter board in this workload, not a chessboard's.",
+        ["DSAExperimentation.LeetCode.Solutions.NumberOfWaysToReconstructATree.NumberOfWaysToReconstructATreeSolution.NoTree"] =
+            "LC 1719's answer when no tree produces the relation, not a labeled transition tree's root state.",
+        ["DSAExperimentation.LeetCode.Solutions.ReachableNodesWithRestrictions.ReachableNodesWithRestrictionsSolution.Root"] =
+            "LC 2368's node 0, the start of its walk, not a labeled transition tree's root state.",
     };
 
     // The solutions' constants, and those of the benchmark harness that measures them.

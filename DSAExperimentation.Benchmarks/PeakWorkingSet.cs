@@ -54,12 +54,13 @@ internal static class PeakWorkingSet
         return instance;
     }
 
-    // The prepared mark beside the mark once the arm has run one call.
+    // The prepared mark beside the mark once the arm has run one call. A peak cannot fall below the
+    // mark already reached, so a lagging OS reading is floored there rather than reported as a drop.
     private static Reading ReadingOfOneCall(BenchmarkCase benchmarkCase, object instance, long prepared)
     {
         RunArm(benchmarkCase, instance);
 
-        return new(prepared, HighWaterMark());
+        return new(prepared, Math.Max(prepared, HighWaterMark()));
     }
 
     // One call of the arm, handed the case's [Arguments] values in order, and waited for if it returns a task.
