@@ -430,6 +430,18 @@ using DSAExperimentation.LeetCode.Solutions.LoudAndRich;
 using DSAExperimentation.LeetCode.Solutions.FrequenciesOfShortestSupersequences;
 using DSAExperimentation.LeetCode.Solutions.CourseScheduleIV;
 using DSAExperimentation.LeetCode.Solutions.CollectCoinsInATree;
+using DSAExperimentation.LeetCode.Solutions.ClosestNodesQueriesInABinarySearchTree;
+using DSAExperimentation.LeetCode.Solutions.DataStreamAsDisjointIntervals;
+using DSAExperimentation.LeetCode.Solutions.DesignSkiplist;
+using DSAExperimentation.LeetCode.Solutions.DesignMovieRentalSystem;
+using DSAExperimentation.LeetCode.Solutions.RangeModule;
+using DSAExperimentation.LeetCode.Solutions.MaxSumOfRectangleNoLargerThanK;
+using DSAExperimentation.LeetCode.Solutions.ImplementRouter;
+using DSAExperimentation.LeetCode.Solutions.CountIntegersInIntervals;
+using DSAExperimentation.LeetCode.Solutions.MyCalendarI;
+using DSAExperimentation.LeetCode.Solutions.MyCalendarII;
+using DSAExperimentation.LeetCode.Solutions.InsertInterval;
+using DSAExperimentation.LeetCode.Solutions.MergeIntervals;
 
 namespace DSAExperimentation.Learning.Model;
 
@@ -3181,6 +3193,90 @@ internal static class ProblemSpecializations
             "O(v) time, O(v) space",
             "Coinless leaves can never be useful, and the radius-2 free collection lets the outer two layers also drop; queue-based peeling finds all prunable leaves in linear time.",
             "Rescanning all leaves in rounds can be quadratic on a path; computing subtree coin counts by DFS gives the same core tree directly."),
+        OrderedSetEntry(
+            typeof(ClosestNodesQueriesInABinarySearchTreeSolution),
+            "In-order values sorted once; each query binary-searches for the predecessor and successor",
+            "Report the floor and ceiling node values for each query in a BST",
+            "O(n + q log n) time, O(n) space",
+            "Flattening the BST yields a sorted array where predecessor and successor are adjacent lower-bound positions, answerable by bisection.",
+            "Linear scan per query is O(nq); descending the BST separately per query is O(qh) and works directly on the tree."),
+        OrderedSetEntry(
+            typeof(DataStreamAsDisjointIntervalsSolution),
+            "Interval set finds predecessor and successor intervals adjacent to each added number and merges them",
+            "Maintain a stream of numbers summarized as disjoint integer intervals",
+            "O(log n) per add amortized, O(n) space",
+            "A new number only affects intervals touching its left or right neighbor, so predecessor and successor lookups in an ordered interval set decide the merge locally.",
+            "Rebuilding all intervals from scratch per call is O(n log n); a sorted list insertion is O(n) per add."),
+        OrderedSetEntry(
+            typeof(DesignSkiplistSolution),
+            "Fenwick frequencies over compressed values answer order-statistic predecessor and successor queries for add, search, and erase",
+            "Implement a skiplist multiset API using ordered rank queries",
+            "O(log V) per operation, O(V) space",
+            "The operations need membership and ordered rank, which a Fenwick frequency tree supplies over compressed integer keys without probabilistic levels.",
+            "A plain linear scan list is O(n) per operation; a balanced tree or treap also answers rank queries but carries pointer overhead."),
+        OrderedSetEntry(
+            typeof(DesignMovieRentalSystemSolution),
+            "Per-movie ordered trees hold unrented copies by (price, shop) and a global ordered tree holds rented copies by (price, shop, movie)",
+            "Support movie search, rent, drop, and cheapest-rented reports",
+            "O(log m + 5) per query, O(m) space",
+            "Every query asks for the smallest entries in a maintained total order, and ordered trees keep the cheapest prefix available without sorting all entries anew.",
+            "Filtering and sorting a flat list per query is O(m log m); heaps with lazy deletion could track the top five but need update bookkeeping."),
+        OrderedSetEntry(
+            typeof(RangeModuleSolution),
+            "Ordered intervals found by predecessor search are split, merged, or queried for containment",
+            "Track half-open ranges under add, remove, and containment queries",
+            "O(log n + k) per operation, O(n) space",
+            "Operations only touch intervals adjacent to or overlapping the requested range, which an ordered interval set locates in one logarithmic descent.",
+            "Linear scan over all intervals is O(n) per operation; a segment tree over compressed endpoints supports range operations with more code."),
+        OrderedSetEntry(
+            typeof(MaxSumOfRectangleNoLargerThanKSolution),
+            "Prefix sums inserted into an ordered tree; each step asks for the smallest stored prefix at least current minus limit",
+            "Find the largest submatrix sum not exceeding a limit",
+            "O(cols^2 × rows × log rows) time, O(rows) space",
+            "For each compressed row-sum array, the best window ending at the current index is the stored prefix closest to current minus limit, a ceiling query in an ordered set.",
+            "Linear scan over all previous prefix sums is O(rows^2); two-pointer works only when all values are non-negative."),
+        OrderedSetEntry(
+            typeof(ImplementRouterSolution),
+            "Per-destination sorted packet timestamp indexes answer forward-window count queries by binary search",
+            "Implement packet routing with memory limiting, forwarding, and destination-window counts",
+            "O(log packets) per operation, O(memoryLimit) space",
+            "Packets per destination are appended in non-decreasing timestamp order, so removing the oldest and counting within a timestamp window reduce to ordered index bounds.",
+            "Linear scan over buffered packets is O(memoryLimit) per count; a deque alone cannot answer arbitrary start/end timestamp counts without scanning."),
+        OrderedSetEntry(
+            typeof(CountIntegersInIntervalsSolution),
+            "Interval set merges each added range with overlapping or adjacent stored intervals and maintains the union's integer count",
+            "Maintain the number of distinct integers covered by added intervals",
+            "O((n + q) log n) time, O(n) space",
+            "Adding a range only merges overlapping stored intervals, and the maintained union size updates by the merged interval lengths rather than recounting integers.",
+            "A per-integer hash set uses O(range size) space; counting covered integers by rescanning all intervals is O(n) per count."),
+        OrderedSetEntry(
+            typeof(MyCalendarISolution),
+            "Interval set predecessor/successor lookup tests whether a new booking overlaps an accepted interval before inserting",
+            "Book non-overlapping half-open intervals or reject the booking",
+            "O(log n) per booking, O(n) space",
+            "An overlap exists exactly when the predecessor interval extends past the start or the successor starts before the end, which ordered interval search finds immediately.",
+            "Linear scan over accepted intervals is O(n) per booking; an endpoint-sorted list insertion is also O(n) in the worst case."),
+        OrderedSetEntry(
+            typeof(MyCalendarIISolution),
+            "Two interval sets track accepted bookings and the covered intersection ranges to reject triple overlap",
+            "Book events allowing at most double booking",
+            "O(log n) per booking amortized, O(n) space",
+            "A new booking is invalid exactly when it overlaps the set of already double-booked intersection ranges, and overlapping singles contribute new intersections.",
+            "Scanning all intervals and counting overlaps is O(n) per booking; a sweep over events per query recomputes the whole schedule."),
+        OrderedSetEntry(
+            typeof(InsertIntervalSolution),
+            "Interval set merges overlapping intervals during insertion and returns the ordered interval list",
+            "Insert one interval into a sorted non-overlapping interval list, merging overlaps",
+            "O(log n + k) per insertion, O(n) space",
+            "Only intervals overlapping the new one merge; ordered predecessor/successor lookup locates the affected run without scanning unrelated intervals.",
+            "Linear scan and sort-and-merge is O(n log n) from scratch; binary searching the array then rewriting a suffix is also O(n)."),
+        OrderedSetEntry(
+            typeof(MergeIntervalsSolution),
+            "Interval set inserts every interval and merges overlapping neighbors as it goes",
+            "Merge all overlapping intervals into disjoint ranges",
+            "O(n log n) time, O(n) space",
+            "Overlap merging is transitive across sorted intervals, and an ordered interval set maintains merged adjacency incrementally as each interval arrives.",
+            "Sorting once then a linear merge is O(n log n) with less constant overhead; pairwise comparison is O(n^2)."),
     ];
 
     internal static ProblemSpecialization? Of(Type solutionType) =>

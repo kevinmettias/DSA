@@ -377,6 +377,18 @@ public sealed partial class SliceWalkTests
                 .Append("maximum-total-beauty-of-the-gardens")
                 .Append("online-majority-element-in-subarray")
                 .Append("find-servers-that-handled-most-number-of-requests")
+                .Append("closest-nodes-queries-in-a-binary-search-tree")
+                .Append("count-integers-in-intervals")
+                .Append("data-stream-as-disjoint-intervals")
+                .Append("design-movie-rental-system")
+                .Append("design-skiplist")
+                .Append("implement-router")
+                .Append("insert-interval")
+                .Append("max-sum-of-rectangle-no-larger-than-k")
+                .Append("merge-intervals")
+                .Append("my-calendar-i")
+                .Append("my-calendar-ii")
+                .Append("range-module")
                 .Order(StringComparer.Ordinal)
                 .ToList(),
             SlugsIn(StudyPages.BlindPagePath(ConceptFamily.BoundaryMaintenance)));

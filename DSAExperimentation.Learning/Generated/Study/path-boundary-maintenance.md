@@ -79,16 +79,27 @@ the rule or the sweep it names.
 
 ### Nearest value
 
+- [Closest Nodes Queries in a Binary Search Tree](https://leetcode.com/problems/closest-nodes-queries-in-a-binary-search-tree/) · [study page](../Problems/closest-nodes-queries-in-a-binary-search-tree.md)
+- [Count Integers in Intervals](https://leetcode.com/problems/count-integers-in-intervals/) · [study page](../Problems/count-integers-in-intervals.md)
+- [Data Stream as Disjoint Intervals](https://leetcode.com/problems/data-stream-as-disjoint-intervals/) · [study page](../Problems/data-stream-as-disjoint-intervals.md)
 - [Find Servers That Handled Most Number of Requests](https://leetcode.com/problems/find-servers-that-handled-most-number-of-requests/) · [study page](../Problems/find-servers-that-handled-most-number-of-requests.md)
+- [Implement Router](https://leetcode.com/problems/implement-router/) · [study page](../Problems/implement-router.md)
+- [Insert Interval](https://leetcode.com/problems/insert-interval/) · [study page](../Problems/insert-interval.md)
+- [Max Sum of Rectangle No Larger Than K](https://leetcode.com/problems/max-sum-of-rectangle-no-larger-than-k/) · [study page](../Problems/max-sum-of-rectangle-no-larger-than-k.md)
+- [Merge Intervals](https://leetcode.com/problems/merge-intervals/) · [study page](../Problems/merge-intervals.md)
 - [Minimum Absolute Difference Between Elements With Constraint](https://leetcode.com/problems/minimum-absolute-difference-between-elements-with-constraint/) · [study page](../Problems/minimum-absolute-difference-between-elements-with-constraint.md)
+- [My Calendar I](https://leetcode.com/problems/my-calendar-i/) · [study page](../Problems/my-calendar-i.md)
+- [My Calendar II](https://leetcode.com/problems/my-calendar-ii/) · [study page](../Problems/my-calendar-ii.md)
+- [Range Module](https://leetcode.com/problems/range-module/) · [study page](../Problems/range-module.md)
 
 ### Order statistics
 
+- [Design Skiplist](https://leetcode.com/problems/design-skiplist/) · [study page](../Problems/design-skiplist.md)
 - [Finding MK Average](https://leetcode.com/problems/finding-mk-average/) · [study page](../Problems/finding-mk-average.md)
 
 ### Rolling extremes
 
-- none
+- [Design Movie Rental System](https://leetcode.com/problems/design-movie-rental-system/) · [study page](../Problems/design-movie-rental-system.md)
 
 ## [Lower bound over a sorted array](../Concepts/LowerBoundSearch.md)
 

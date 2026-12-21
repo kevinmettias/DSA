@@ -404,6 +404,18 @@ using DSAExperimentation.LeetCode.Solutions.LoudAndRich;
 using DSAExperimentation.LeetCode.Solutions.FrequenciesOfShortestSupersequences;
 using DSAExperimentation.LeetCode.Solutions.CourseScheduleIV;
 using DSAExperimentation.LeetCode.Solutions.CollectCoinsInATree;
+using DSAExperimentation.LeetCode.Solutions.ClosestNodesQueriesInABinarySearchTree;
+using DSAExperimentation.LeetCode.Solutions.DataStreamAsDisjointIntervals;
+using DSAExperimentation.LeetCode.Solutions.DesignSkiplist;
+using DSAExperimentation.LeetCode.Solutions.DesignMovieRentalSystem;
+using DSAExperimentation.LeetCode.Solutions.RangeModule;
+using DSAExperimentation.LeetCode.Solutions.MaxSumOfRectangleNoLargerThanK;
+using DSAExperimentation.LeetCode.Solutions.ImplementRouter;
+using DSAExperimentation.LeetCode.Solutions.CountIntegersInIntervals;
+using DSAExperimentation.LeetCode.Solutions.MyCalendarI;
+using DSAExperimentation.LeetCode.Solutions.MyCalendarII;
+using DSAExperimentation.LeetCode.Solutions.InsertInterval;
+using DSAExperimentation.LeetCode.Solutions.MergeIntervals;
 using DSAExperimentation.LeetCode.Solutions.IPO;
 using DSAExperimentation.LeetCode.Solutions.KClosestPointsToOrigin;
 using DSAExperimentation.LeetCode.Solutions.KthLargestElement;
@@ -1616,6 +1628,30 @@ internal static class CuratedProblemApplications
         "DSAExperimentation.LeetCode.Solutions/CourseScheduleIV/CourseScheduleIVSolution.cs";
     private const string CollectCoinsSource =
         "DSAExperimentation.LeetCode.Solutions/CollectCoinsInATree/CollectCoinsInATreeSolution.cs";
+    private const string ClosestNodesSource =
+        "DSAExperimentation.LeetCode.Solutions/ClosestNodesQueriesInABinarySearchTree/ClosestNodesQueriesInABinarySearchTreeSolution.cs";
+    private const string DisjointIntervalsSource =
+        "DSAExperimentation.LeetCode.Solutions/DataStreamAsDisjointIntervals/DataStreamAsDisjointIntervalsSolution.cs";
+    private const string DesignSkiplistSource =
+        "DSAExperimentation.LeetCode.Solutions/DesignSkiplist/DesignSkiplistSolution.cs";
+    private const string MovieRentalSource =
+        "DSAExperimentation.LeetCode.Solutions/DesignMovieRentalSystem/DesignMovieRentalSystemSolution.cs";
+    private const string RangeModuleSource =
+        "DSAExperimentation.LeetCode.Solutions/RangeModule/RangeModuleSolution.cs";
+    private const string MaxSumRectangleSource =
+        "DSAExperimentation.LeetCode.Solutions/MaxSumOfRectangleNoLargerThanK/MaxSumOfRectangleNoLargerThanKSolution.cs";
+    private const string RouterSource =
+        "DSAExperimentation.LeetCode.Solutions/ImplementRouter/ImplementRouterSolution.cs";
+    private const string CountIntegersSource =
+        "DSAExperimentation.LeetCode.Solutions/CountIntegersInIntervals/CountIntegersInIntervalsSolution.cs";
+    private const string CalendarISource =
+        "DSAExperimentation.LeetCode.Solutions/MyCalendarI/MyCalendarISolution.cs";
+    private const string CalendarIISource =
+        "DSAExperimentation.LeetCode.Solutions/MyCalendarII/MyCalendarIISolution.cs";
+    private const string InsertIntervalSource =
+        "DSAExperimentation.LeetCode.Solutions/InsertInterval/InsertIntervalSolution.cs";
+    private const string MergeIntervalsSource =
+        "DSAExperimentation.LeetCode.Solutions/MergeIntervals/MergeIntervalsSolution.cs";
 
     internal static IReadOnlyList<Relationship> All { get; } =
     [
@@ -3835,6 +3871,71 @@ internal static class CuratedProblemApplications
             typeof(FrontierExploration),
             FrontierExploration.LevelOrder,
             CollectCoinsSource),
+        Relationship.ReducesTo(
+            (typeof(ClosestNodesQueriesInABinarySearchTreeSolution),
+                nameof(ClosestNodesQueriesInABinarySearchTreeSolution.ClosestNodesByInOrderBinarySearch)),
+            typeof(OrderedSet),
+            OrderedSet.NearestValue,
+            ClosestNodesSource),
+        Relationship.ReducesTo(
+            (typeof(DataStreamAsDisjointIntervalsSolution),
+                nameof(DataStreamAsDisjointIntervalsSolution.CreateByIntervalSetMerge)),
+            typeof(OrderedSet),
+            OrderedSet.NearestValue,
+            DisjointIntervalsSource),
+        Relationship.ReducesTo(
+            (typeof(DesignSkiplistSolution), nameof(DesignSkiplistSolution.CreateByFenwickFrequencies)),
+            typeof(OrderedSet),
+            OrderedSet.OrderStatistics,
+            DesignSkiplistSource),
+        Relationship.ReducesTo(
+            (typeof(DesignMovieRentalSystemSolution),
+                nameof(DesignMovieRentalSystemSolution.CreateByBinarySearchTree)),
+            typeof(OrderedSet),
+            OrderedSet.RollingExtremes,
+            MovieRentalSource),
+        Relationship.ReducesTo(
+            (typeof(RangeModuleSolution), nameof(RangeModuleSolution.CreateByIntervalSetBinarySearch)),
+            typeof(OrderedSet),
+            OrderedSet.NearestValue,
+            RangeModuleSource),
+        Relationship.ReducesTo(
+            (typeof(MaxSumOfRectangleNoLargerThanKSolution),
+                nameof(MaxSumOfRectangleNoLargerThanKSolution.MaxSumSubmatrixByBstCeilingScan)),
+            typeof(OrderedSet),
+            OrderedSet.NearestValue,
+            MaxSumRectangleSource),
+        Relationship.ReducesTo(
+            (typeof(ImplementRouterSolution), nameof(ImplementRouterSolution.CreateByBinarySearchIndex)),
+            typeof(OrderedSet),
+            OrderedSet.NearestValue,
+            RouterSource),
+        Relationship.ReducesTo(
+            (typeof(CountIntegersInIntervalsSolution),
+                nameof(CountIntegersInIntervalsSolution.CreateByIntervalSetMerge)),
+            typeof(OrderedSet),
+            OrderedSet.NearestValue,
+            CountIntegersSource),
+        Relationship.ReducesTo(
+            (typeof(MyCalendarISolution), nameof(MyCalendarISolution.CreateByIntervalSet)),
+            typeof(OrderedSet),
+            OrderedSet.NearestValue,
+            CalendarISource),
+        Relationship.ReducesTo(
+            (typeof(MyCalendarIISolution), nameof(MyCalendarIISolution.CreateByTwoIntervalSetScan)),
+            typeof(OrderedSet),
+            OrderedSet.NearestValue,
+            CalendarIISource),
+        Relationship.ReducesTo(
+            (typeof(InsertIntervalSolution), nameof(InsertIntervalSolution.InsertByIntervalSet)),
+            typeof(OrderedSet),
+            OrderedSet.NearestValue,
+            InsertIntervalSource),
+        Relationship.ReducesTo(
+            (typeof(MergeIntervalsSolution), nameof(MergeIntervalsSolution.MergeByIntervalSet)),
+            typeof(OrderedSet),
+            OrderedSet.NearestValue,
+            MergeIntervalsSource),
     ];
 
     private static Relationship Memoized(

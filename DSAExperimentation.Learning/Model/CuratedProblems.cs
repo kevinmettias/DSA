@@ -404,6 +404,18 @@ using DSAExperimentation.LeetCode.Solutions.LoudAndRich;
 using DSAExperimentation.LeetCode.Solutions.FrequenciesOfShortestSupersequences;
 using DSAExperimentation.LeetCode.Solutions.CourseScheduleIV;
 using DSAExperimentation.LeetCode.Solutions.CollectCoinsInATree;
+using DSAExperimentation.LeetCode.Solutions.ClosestNodesQueriesInABinarySearchTree;
+using DSAExperimentation.LeetCode.Solutions.DataStreamAsDisjointIntervals;
+using DSAExperimentation.LeetCode.Solutions.DesignSkiplist;
+using DSAExperimentation.LeetCode.Solutions.DesignMovieRentalSystem;
+using DSAExperimentation.LeetCode.Solutions.RangeModule;
+using DSAExperimentation.LeetCode.Solutions.MaxSumOfRectangleNoLargerThanK;
+using DSAExperimentation.LeetCode.Solutions.ImplementRouter;
+using DSAExperimentation.LeetCode.Solutions.CountIntegersInIntervals;
+using DSAExperimentation.LeetCode.Solutions.MyCalendarI;
+using DSAExperimentation.LeetCode.Solutions.MyCalendarII;
+using DSAExperimentation.LeetCode.Solutions.InsertInterval;
+using DSAExperimentation.LeetCode.Solutions.MergeIntervals;
 using DSAExperimentation.LeetCode.Solutions.IPO;
 using DSAExperimentation.LeetCode.Solutions.KClosestPointsToOrigin;
 using DSAExperimentation.LeetCode.Solutions.KthLargestElement;
@@ -851,5 +863,17 @@ internal static class CuratedProblems
         typeof(FrequenciesOfShortestSupersequencesSolution),
         typeof(CourseScheduleIVSolution),
         typeof(CollectCoinsInATreeSolution),
+        typeof(ClosestNodesQueriesInABinarySearchTreeSolution),
+        typeof(DataStreamAsDisjointIntervalsSolution),
+        typeof(DesignSkiplistSolution),
+        typeof(DesignMovieRentalSystemSolution),
+        typeof(RangeModuleSolution),
+        typeof(MaxSumOfRectangleNoLargerThanKSolution),
+        typeof(ImplementRouterSolution),
+        typeof(CountIntegersInIntervalsSolution),
+        typeof(MyCalendarISolution),
+        typeof(MyCalendarIISolution),
+        typeof(InsertIntervalSolution),
+        typeof(MergeIntervalsSolution),
     ];
 }

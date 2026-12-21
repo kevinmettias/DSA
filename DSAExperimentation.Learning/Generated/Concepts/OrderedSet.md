@@ -234,19 +234,69 @@ strategies whose code reaches it, or both.
 
 ### Nearest value
 
+- **[Closest Nodes Queries in a Binary Search Tree](../Problems/closest-nodes-queries-in-a-binary-search-tree.md)** (`closest-nodes-queries-in-a-binary-search-tree`)
+  - constraints: The number of nodes in the tree is in the range [2, 10^5].; 1 <= Node.val <= 10^6; n == queries.length; 1 <= n <= 10^5; 1 <= queries[i] <= 10^6
+  - `ClosestNodesByInOrderBinarySearch` [no role] — judged 28, differential 0, execution only 0, not applicable 0, skipped 36, failed 0
+
+- **[Count Integers in Intervals](../Problems/count-integers-in-intervals.md)** (`count-integers-in-intervals`)
+  - constraints: 1 <= left <= right <= 10^9; At most 10^5 calls in total will be made to add and count.; At least one call will be made to count.
+  - `CreateByIntervalSetMerge` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Data Stream as Disjoint Intervals](../Problems/data-stream-as-disjoint-intervals.md)** (`data-stream-as-disjoint-intervals`)
+  - constraints: 0 <= value <= 10^4; At most 3 * 10^4 calls will be made to addNum and getIntervals.; At most 10^2 calls will be made to getIntervals.
+  - `CreateByIntervalSetMerge` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 - **[Find Servers That Handled Most Number of Requests](../Problems/find-servers-that-handled-most-number-of-requests.md)** (`find-servers-that-handled-most-number-of-requests`)
   - constraints: 1 <= k <= 10^5; 1 <= arrival.length, load.length <= 10^5; arrival.length == load.length; 1 <= arrival[i], load[i] <= 10^9; arrival is strictly increasing.
   - `BusiestServersByFenwickCeilingAndHeap` [no role] — judged 170, differential 0, execution only 0, not applicable 0, skipped 7, failed 0
+
+- **[Implement Router](../Problems/implement-router.md)** (`implement-router`)
+  - constraints: 2 <= memoryLimit <= 10^5; 1 <= source, destination <= 2 * 10^5; 1 <= timestamp <= 10^9; 1 <= startTime <= endTime <= 10^9; At most 10^5 calls will be made to addPacket, forwardPacket, and getCount methods altogether.; queries for addPacket will be made in non-decreasing order of timestamp.
+  - `CreateByBinarySearchIndex` [no role] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Insert Interval](../Problems/insert-interval.md)** (`insert-interval`)
+  - constraints: 0 <= intervals.length <= 10^4; intervals[i].length == 2; 0 <= starti <= endi <= 10^5; intervals is sorted by starti in ascending order.; newInterval.length == 2; 0 <= start <= end <= 10^5
+  - `InsertByIntervalSet` [no role] — judged 166, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Max Sum of Rectangle No Larger Than K](../Problems/max-sum-of-rectangle-no-larger-than-k.md)** (`max-sum-of-rectangle-no-larger-than-k`)
+  - constraints: m == matrix.length; n == matrix[i].length; 1 <= m, n <= 100; -100 <= matrix[i][j] <= 100; -10^5 <= k <= 10^5
+  - `MaxSumSubmatrixByBstCeilingScan` [no role] — judged 198, differential 0, execution only 0, not applicable 0, skipped 5, failed 0
+
+- **[Merge Intervals](../Problems/merge-intervals.md)** (`merge-intervals`)
+  - constraints: 1 <= intervals.length <= 10^4; intervals[i].length == 2; 0 <= starti <= endi <= 10^4
+  - `MergeByIntervalSet` [no role] — judged 92, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Minimum Absolute Difference Between Elements With Constraint](../Problems/minimum-absolute-difference-between-elements-with-constraint.md)** (`minimum-absolute-difference-between-elements-with-constraint`)
   - constraints: 1 <= nums.length <= 10^5; 1 <= nums[i] <= 10^9; 0 <= x < nums.length
   - `MinAbsoluteDifferenceByBstSlidingWindow` [no role] — judged 191, differential 0, execution only 0, not applicable 0, skipped 7, failed 0
 
+- **[My Calendar I](../Problems/my-calendar-i.md)** (`my-calendar-i`)
+  - constraints: 0 <= start < end <= 10^9; At most 1000 calls will be made to book.
+  - `CreateByIntervalSet` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[My Calendar II](../Problems/my-calendar-ii.md)** (`my-calendar-ii`)
+  - constraints: 0 <= start < end <= 10^9; At most 1000 calls will be made to book.
+  - `CreateByTwoIntervalSetScan` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Range Module](../Problems/range-module.md)** (`range-module`)
+  - constraints: 1 <= left < right <= 10^9; At most 10^4 calls will be made to addRange, queryRange, and removeRange.
+  - `CreateByIntervalSetBinarySearch` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 ### Order statistics
+
+- **[Design Skiplist](../Problems/design-skiplist.md)** (`design-skiplist`)
+  - constraints: 0 <= num, target <= 2 * 10^4; At most 5 * 10^4 calls will be made to search, add, and erase.
+  - `CreateByFenwickFrequencies` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Finding MK Average](../Problems/finding-mk-average.md)** (`finding-mk-average`)
   - constraints: 3 <= m <= 10^5; 1 < k*2 < m; 1 <= num <= 10^5; At most 10^5 calls will be made to addElement and calculateMKAverage.
   - `CreateByFenwickOrderStatistics` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+### Rolling extremes
+
+- **[Design Movie Rental System](../Problems/design-movie-rental-system.md)** (`design-movie-rental-system`)
+  - constraints: 1 <= n <= 3 * 10^5; 1 <= entries.length <= 10^5; 0 <= shopi < n; 1 <= moviei, pricei <= 10^4; Each shop carries at most one copy of a movie moviei.; At most 10^5 calls in total will be made to search, rent, drop and report.
+  - `CreateByBinarySearchTree` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Proposed applications
 
