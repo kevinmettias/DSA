@@ -201,7 +201,7 @@ strategies whose code reaches it, or both.
 
 ## Evidence
 
-- [KokoEatingBananasBenchmarks](../Evidence/README.md#kokoeatingbananasbenchmarks) — no declared experiment family; measured rows: none in baseline.tsv; architecture evidence: none.
+- [KokoEatingBananasBenchmarks](../Evidence/README.md#kokoeatingbananasbenchmarks) — no declared experiment family; benchmark arms: `ManualBinarySearch`, `PredicateSearch`; workload dimensions: `Length`: 200, 5000; measured rows: none in baseline.tsv; architecture evidence: none.
 
 ## Problems
 

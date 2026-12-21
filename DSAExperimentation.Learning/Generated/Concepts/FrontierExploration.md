@@ -254,7 +254,7 @@ strategies whose code reaches it, or both.
 
 ## Evidence
 
-- [ShortestPathHeuristicBenchmarks](../Evidence/README.md#shortestpathheuristicbenchmarks) — declared by `DSAExperimentation.Experiments.Families.Graphs.ShortestPathHeuristicConfigurations`; benchmarked configurations: `Dijkstra`, `AStar`; measured rows: 4 in baseline.tsv; architecture evidence: none.
+- [ShortestPathHeuristicBenchmarks](../Evidence/README.md#shortestpathheuristicbenchmarks) — declared by `DSAExperimentation.Experiments.Families.Graphs.ShortestPathHeuristicConfigurations`; benchmarked configurations: `Dijkstra`, `AStar`; benchmark arms: `Dijkstra`, `AStar`; workload dimensions: `GridSize`: 20, 80; measured rows: 4 in baseline.tsv; architecture evidence: none.
 
 ## Problems
 

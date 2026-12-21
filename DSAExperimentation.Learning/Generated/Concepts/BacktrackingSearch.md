@@ -256,7 +256,7 @@ strategies whose code reaches it, or both.
 
 ## Evidence
 
-- [SudokuSolverBenchmarks](../Evidence/README.md#sudokusolverbenchmarks) — no declared experiment family; measured rows: none in baseline.tsv; architecture evidence: none.
+- [SudokuSolverBenchmarks](../Evidence/README.md#sudokusolverbenchmarks) — no declared experiment family; benchmark arms: `TrySolveBySpecializedRecursion`, `TrySolveByBacktrackEngine`, `TrySolveByExactCover`; measured rows: none in baseline.tsv; architecture evidence: none.
 
 ## Problems
 

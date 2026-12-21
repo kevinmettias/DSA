@@ -244,7 +244,7 @@ strategies whose code reaches it, or both.
 
 ## Evidence
 
-- [FoldTierBenchmarks](../Evidence/README.md#foldtierbenchmarks) — declared by `DSAExperimentation.Experiments.Families.Folding.FoldTierConfigurations`; benchmarked configurations: `TreeTier`, `DagTier`, `GraphTier`; measured rows: 6 in baseline.tsv; architecture evidence: 1 section(s).
+- [FoldTierBenchmarks](../Evidence/README.md#foldtierbenchmarks) — declared by `DSAExperimentation.Experiments.Families.Folding.FoldTierConfigurations`; benchmarked configurations: `TreeTier`, `DagTier`, `GraphTier`; benchmark arms: `TreeTier`, `DagTier`, `GraphTier`; workload dimensions: `NodeCount`: 10000, 200000; measured rows: 6 in baseline.tsv; architecture evidence: 1 section(s).
 
 ## Problems
 

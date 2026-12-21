@@ -212,7 +212,7 @@ strategies whose code reaches it, or both.
 
 ## Evidence
 
-- [HeapSiftBenchmarks](../Evidence/README.md#heapsiftbenchmarks) — declared by `DSAExperimentation.Experiments.Families.PriorityQueues.HeapSiftConfigurations`; benchmarked configurations: `HandWritten`, `GeneralWalk`, `ComposedSwapSift`, `ComposedHoleSift`, `ComposedBottomUpSift`, `ComposedWalkSift`; measured rows: none in baseline.tsv; architecture evidence: 1 section(s).
+- [HeapSiftBenchmarks](../Evidence/README.md#heapsiftbenchmarks) — declared by `DSAExperimentation.Experiments.Families.PriorityQueues.HeapSiftConfigurations`; benchmarked configurations: `HandWritten`, `GeneralWalk`, `ComposedSwapSift`, `ComposedHoleSift`, `ComposedBottomUpSift`, `ComposedWalkSift`; benchmark arms: `HandWritten`, `GeneralWalk`, `ComposedSwapSift`, `ComposedHoleSift`, `ComposedBottomUpSift`, `ComposedWalkSift`; workload dimensions: `ElementCount`: 1000, 10000; measured rows: none in baseline.tsv; architecture evidence: 1 section(s).
 
 ## Problems
 

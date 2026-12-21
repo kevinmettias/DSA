@@ -228,7 +228,7 @@ strategies whose code reaches it, or both.
 
 ## Evidence
 
-- [RetrogradeAnalysisBenchmarks](../Evidence/README.md#retrogradeanalysisbenchmarks) — declared by `DSAExperimentation.Experiments.Families.GameSearch.RetrogradeAnalysisConfigurations`; benchmarked configurations: `HandLaidPredecessors`, `ReversedSuccessors`; measured rows: none in baseline.tsv; architecture evidence: none.
+- [RetrogradeAnalysisBenchmarks](../Evidence/README.md#retrogradeanalysisbenchmarks) — declared by `DSAExperimentation.Experiments.Families.GameSearch.RetrogradeAnalysisConfigurations`; benchmarked configurations: `HandLaidPredecessors`, `ReversedSuccessors`; benchmark arms: `HandLaidPredecessors`, `ReversedSuccessors`; workload dimensions: `LargestPile`: 64, 512; measured rows: none in baseline.tsv; architecture evidence: none.
 
 ## Problems
 

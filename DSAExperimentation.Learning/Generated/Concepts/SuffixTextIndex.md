@@ -251,7 +251,7 @@ strategies whose code reaches it, or both.
 
 ## Evidence
 
-- [SubstringIndexBenchmarks](../Evidence/README.md#substringindexbenchmarks) — declared by `DSAExperimentation.Experiments.Families.SubstringIndexes.SubstringIndexBenchmarkConfigurations`; benchmarked configurations: `SortedSuffixArray`, `CompressedSuffixTree`, `MinimalSuffixAutomaton`, `HashedText`; measured rows: none in baseline.tsv; architecture evidence: none.
+- [SubstringIndexBenchmarks](../Evidence/README.md#substringindexbenchmarks) — declared by `DSAExperimentation.Experiments.Families.SubstringIndexes.SubstringIndexBenchmarkConfigurations`; benchmarked configurations: `SortedSuffixArray`, `CompressedSuffixTree`, `MinimalSuffixAutomaton`, `HashedText`; benchmark arms: `SortedSuffixArray`, `CompressedSuffixTree`, `MinimalSuffixAutomaton`, `HashedText`; workload dimensions: `Query`: HasSubstring, CountOccurrences, FindLongestRepeat, Build; `TextLength`: 1000, 100000; measured rows: none in baseline.tsv; architecture evidence: none.
 
 ## Problems
 

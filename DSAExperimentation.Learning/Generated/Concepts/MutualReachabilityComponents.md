@@ -241,7 +241,7 @@ strategies whose code reaches it, or both.
 
 ## Evidence
 
-- [LongestCycleInAGraphBenchmarks](../Evidence/README.md#longestcycleinagraphbenchmarks) — no declared experiment family; measured rows: none in baseline.tsv; architecture evidence: none.
+- [LongestCycleInAGraphBenchmarks](../Evidence/README.md#longestcycleinagraphbenchmarks) — no declared experiment family; benchmark arms: `PerStartWalk`, `TarjanScc`; workload dimensions: `NodeCount`: 200, 2000; measured rows: none in baseline.tsv; architecture evidence: none.
 
 ## Problems
 

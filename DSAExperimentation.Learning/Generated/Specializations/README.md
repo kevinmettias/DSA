@@ -28,5 +28,6 @@ The record's eleven aspects are prose under its heading on the specialized conce
 - [Tree fold](../Concepts/TreeFold.md) to [Range aggregation](../Concepts/RangeAggregation.md) — composition — `DSAExperimentation.Algorithms.Graphs.Dags.Trees.Folding.TreeFold`, `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.BinaryCutFold` to `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Segment.SegmentTree`2`, `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Segment.SegmentTree`3`; evidence: `DSAExperimentation.Benchmarks.ProblemSolutions.RangeSumQueryMutableBenchmarks`
 
 The representation-by-algorithm matrices: [the specialization matrices](Matrices.md).
+Measurement conditions, declared experiments and architecture observations: [measurement evidence](../Evidence/README.md).
 
 The concept index: [the concept index](../README.md).

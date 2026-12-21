@@ -273,6 +273,19 @@ internal static class ConceptPageRenderer
                 text.Append(" — no declared experiment family");
             }
 
+            if (report.Benchmark is { Arms.Count: > 0 } benchmark)
+            {
+                text.Append("; benchmark arms: ")
+                    .Append(string.Join(", ", benchmark.Arms.Select(arm => $"`{arm.Name}`")));
+
+                if (benchmark.Parameters.Count > 0)
+                {
+                    text.Append("; workload dimensions: ")
+                        .Append(string.Join("; ", benchmark.Parameters.Select(parameter =>
+                            $"`{parameter.Name}`: {string.Join(", ", parameter.Values)}")));
+                }
+            }
+
             text.Append("; measured rows: ")
                 .Append(report.BaselineRows.Count == 0
                     ? "none in baseline.tsv"

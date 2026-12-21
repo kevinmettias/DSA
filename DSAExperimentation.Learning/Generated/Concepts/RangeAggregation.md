@@ -338,8 +338,8 @@ strategies whose code reaches it, or both.
 
 ## Evidence
 
-- [RangeSumQueryImmutableBenchmarks](../Evidence/README.md#rangesumqueryimmutablebenchmarks) — no declared experiment family; measured rows: none in baseline.tsv; architecture evidence: none.
-- [RangeSumQueryMutableBenchmarks](../Evidence/README.md#rangesumquerymutablebenchmarks) — no declared experiment family; measured rows: none in baseline.tsv; architecture evidence: none.
+- [RangeSumQueryImmutableBenchmarks](../Evidence/README.md#rangesumqueryimmutablebenchmarks) — no declared experiment family; benchmark arms: `BruteForceRescan`, `FenwickTreeQuery`, `PrefixSumsQuery`; workload dimensions: `Length`: 200, 5000; measured rows: none in baseline.tsv; architecture evidence: none.
+- [RangeSumQueryMutableBenchmarks](../Evidence/README.md#rangesumquerymutablebenchmarks) — no declared experiment family; benchmark arms: `ArrayRescan`, `SegmentTreeQuery`; workload dimensions: `Length`: 200, 5000; measured rows: none in baseline.tsv; architecture evidence: none.
 
 ## Problems
 

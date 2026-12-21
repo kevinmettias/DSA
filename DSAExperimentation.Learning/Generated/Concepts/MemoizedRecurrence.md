@@ -564,10 +564,10 @@ strategies whose code reaches it, or both.
 
 ## Evidence
 
-- [ClimbingStairsBenchmarks](../Evidence/README.md#climbingstairsbenchmarks) — no declared experiment family; measured rows: none in baseline.tsv; architecture evidence: none.
-- [EditDistanceBenchmarks](../Evidence/README.md#editdistancebenchmarks) — no declared experiment family; measured rows: none in baseline.tsv; architecture evidence: none.
-- [ShortestPathHeuristicBenchmarks](../Evidence/README.md#shortestpathheuristicbenchmarks) — declared by `DSAExperimentation.Experiments.Families.Graphs.ShortestPathHeuristicConfigurations`; benchmarked configurations: `Dijkstra`, `AStar`; measured rows: 4 in baseline.tsv; architecture evidence: none.
-- [StoneGameIIIBenchmarks](../Evidence/README.md#stonegameiiibenchmarks) — no declared experiment family; measured rows: none in baseline.tsv; architecture evidence: none.
+- [ClimbingStairsBenchmarks](../Evidence/README.md#climbingstairsbenchmarks) — no declared experiment family; benchmark arms: `IterativeRollingTotals`, `MemoizedRecurrence`; workload dimensions: `StepCount`: 10, 25, 40; measured rows: none in baseline.tsv; architecture evidence: none.
+- [EditDistanceBenchmarks](../Evidence/README.md#editdistancebenchmarks) — no declared experiment family; benchmark arms: `Tabulation`, `MemoizedRecurrence`; workload dimensions: `Length`: 20, 80; measured rows: none in baseline.tsv; architecture evidence: none.
+- [ShortestPathHeuristicBenchmarks](../Evidence/README.md#shortestpathheuristicbenchmarks) — declared by `DSAExperimentation.Experiments.Families.Graphs.ShortestPathHeuristicConfigurations`; benchmarked configurations: `Dijkstra`, `AStar`; benchmark arms: `Dijkstra`, `AStar`; workload dimensions: `GridSize`: 20, 80; measured rows: 4 in baseline.tsv; architecture evidence: none.
+- [StoneGameIIIBenchmarks](../Evidence/README.md#stonegameiiibenchmarks) — no declared experiment family; benchmark arms: `UnmemoizedRecursion`, `MemoizedRecursion`, `Negamax`; workload dimensions: `PileCount`: 20, 24; measured rows: none in baseline.tsv; architecture evidence: none.
 
 ## Problems
 

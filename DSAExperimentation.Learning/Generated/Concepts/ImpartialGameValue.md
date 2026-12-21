@@ -226,7 +226,7 @@ strategies whose code reaches it, or both.
 
 ## Evidence
 
-- [NimGameBenchmarks](../Evidence/README.md#nimgamebenchmarks) — no declared experiment family; measured rows: none in baseline.tsv; architecture evidence: none.
+- [NimGameBenchmarks](../Evidence/README.md#nimgamebenchmarks) — no declared experiment family; benchmark arms: `CanWinByMemoizedRecursion`, `CanWinByModuloFormula`, `CanWinBySpragueGrundy`; workload dimensions: `Stones`: 21, 1000; measured rows: none in baseline.tsv; architecture evidence: none.
 
 ## Problems
 

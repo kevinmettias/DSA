@@ -419,9 +419,9 @@ strategies whose code reaches it, or both.
 
 ## Evidence
 
-- [NimGameBenchmarks](../Evidence/README.md#nimgamebenchmarks) — no declared experiment family; measured rows: none in baseline.tsv; architecture evidence: none.
-- [RetrogradeAnalysisBenchmarks](../Evidence/README.md#retrogradeanalysisbenchmarks) — declared by `DSAExperimentation.Experiments.Families.GameSearch.RetrogradeAnalysisConfigurations`; benchmarked configurations: `HandLaidPredecessors`, `ReversedSuccessors`; measured rows: none in baseline.tsv; architecture evidence: none.
-- [StoneGameIIIBenchmarks](../Evidence/README.md#stonegameiiibenchmarks) — no declared experiment family; measured rows: none in baseline.tsv; architecture evidence: none.
+- [NimGameBenchmarks](../Evidence/README.md#nimgamebenchmarks) — no declared experiment family; benchmark arms: `CanWinByMemoizedRecursion`, `CanWinByModuloFormula`, `CanWinBySpragueGrundy`; workload dimensions: `Stones`: 21, 1000; measured rows: none in baseline.tsv; architecture evidence: none.
+- [RetrogradeAnalysisBenchmarks](../Evidence/README.md#retrogradeanalysisbenchmarks) — declared by `DSAExperimentation.Experiments.Families.GameSearch.RetrogradeAnalysisConfigurations`; benchmarked configurations: `HandLaidPredecessors`, `ReversedSuccessors`; benchmark arms: `HandLaidPredecessors`, `ReversedSuccessors`; workload dimensions: `LargestPile`: 64, 512; measured rows: none in baseline.tsv; architecture evidence: none.
+- [StoneGameIIIBenchmarks](../Evidence/README.md#stonegameiiibenchmarks) — no declared experiment family; benchmark arms: `UnmemoizedRecursion`, `MemoizedRecursion`, `Negamax`; workload dimensions: `PileCount`: 20, 24; measured rows: none in baseline.tsv; architecture evidence: none.
 
 ## Problems
 

@@ -404,9 +404,9 @@ strategies whose code reaches it, or both.
 
 ## Evidence
 
-- [ClimbingStairsBenchmarks](../Evidence/README.md#climbingstairsbenchmarks) — no declared experiment family; measured rows: none in baseline.tsv; architecture evidence: none.
-- [FoldTierBenchmarks](../Evidence/README.md#foldtierbenchmarks) — declared by `DSAExperimentation.Experiments.Families.Folding.FoldTierConfigurations`; benchmarked configurations: `TreeTier`, `DagTier`, `GraphTier`; measured rows: 6 in baseline.tsv; architecture evidence: 1 section(s).
-- [SkewedFoldTierBenchmarks](../Evidence/README.md#skewedfoldtierbenchmarks) — declared by `DSAExperimentation.Experiments.Families.Folding.FoldTierConfigurations`; benchmarked configurations: `TreeTier`, `DagTier`, `GraphTier`; measured rows: none in baseline.tsv; architecture evidence: none.
+- [ClimbingStairsBenchmarks](../Evidence/README.md#climbingstairsbenchmarks) — no declared experiment family; benchmark arms: `IterativeRollingTotals`, `MemoizedRecurrence`; workload dimensions: `StepCount`: 10, 25, 40; measured rows: none in baseline.tsv; architecture evidence: none.
+- [FoldTierBenchmarks](../Evidence/README.md#foldtierbenchmarks) — declared by `DSAExperimentation.Experiments.Families.Folding.FoldTierConfigurations`; benchmarked configurations: `TreeTier`, `DagTier`, `GraphTier`; benchmark arms: `TreeTier`, `DagTier`, `GraphTier`; workload dimensions: `NodeCount`: 10000, 200000; measured rows: 6 in baseline.tsv; architecture evidence: 1 section(s).
+- [SkewedFoldTierBenchmarks](../Evidence/README.md#skewedfoldtierbenchmarks) — declared by `DSAExperimentation.Experiments.Families.Folding.FoldTierConfigurations`; benchmarked configurations: `TreeTier`, `DagTier`, `GraphTier`; benchmark arms: `TreeTier`, `DagTier`, `GraphTier`; workload dimensions: `NodeCount`: 1000, 3000; measured rows: none in baseline.tsv; architecture evidence: none.
 
 ## Problems
 

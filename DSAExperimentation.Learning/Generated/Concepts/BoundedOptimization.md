@@ -254,7 +254,7 @@ strategies whose code reaches it, or both.
 
 ## Evidence
 
-- [EditDistanceBenchmarks](../Evidence/README.md#editdistancebenchmarks) — no declared experiment family; measured rows: none in baseline.tsv; architecture evidence: none.
+- [EditDistanceBenchmarks](../Evidence/README.md#editdistancebenchmarks) — no declared experiment family; benchmark arms: `Tabulation`, `MemoizedRecurrence`; workload dimensions: `Length`: 20, 80; measured rows: none in baseline.tsv; architecture evidence: none.
 
 ## Problems
 

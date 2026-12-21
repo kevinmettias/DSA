@@ -261,7 +261,7 @@ strategies whose code reaches it, or both.
 
 ## Evidence
 
-- [BinaryTreeFoldFormBenchmarks](../Evidence/README.md#binarytreefoldformbenchmarks) — declared by `DSAExperimentation.Experiments.Families.Folding.BinaryTreeFoldFormConfigurations`; benchmarked configurations: `HandWrittenRecursion`, `MaterializedProjections`, `ProjectedChildViews`, `IncrementalCombination`, `BinaryFoldOverSlots`, `HandFusedProduct`; measured rows: none in baseline.tsv; architecture evidence: none.
+- [BinaryTreeFoldFormBenchmarks](../Evidence/README.md#binarytreefoldformbenchmarks) — declared by `DSAExperimentation.Experiments.Families.Folding.BinaryTreeFoldFormConfigurations`; benchmarked configurations: `HandWrittenRecursion`, `MaterializedProjections`, `ProjectedChildViews`, `IncrementalCombination`, `BinaryFoldOverSlots`, `HandFusedProduct`; benchmark arms: `HandWrittenRecursion`, `MaterializedProjections`, `ProjectedChildViews`, `IncrementalCombination`, `BinaryFoldOverSlots`, `HandFusedProduct`; workload dimensions: `Shape`: Balanced, Skewed; `NodeCount`: 500, 1000; measured rows: none in baseline.tsv; architecture evidence: none.
 
 ## Problems
 

@@ -329,8 +329,8 @@ strategies whose code reaches it, or both.
 
 ## Evidence
 
-- [ConnectedComponentsOrderBenchmarks](../Evidence/README.md#connectedcomponentsorderbenchmarks) — declared by `DSAExperimentation.Experiments.Families.Traversal.ConnectedComponentsOrderConfigurations`; benchmarked configurations: `DepthFirst`, `BreadthFirst`; measured rows: 4 in baseline.tsv; architecture evidence: none.
-- [LongestCycleInAGraphBenchmarks](../Evidence/README.md#longestcycleinagraphbenchmarks) — no declared experiment family; measured rows: none in baseline.tsv; architecture evidence: none.
+- [ConnectedComponentsOrderBenchmarks](../Evidence/README.md#connectedcomponentsorderbenchmarks) — declared by `DSAExperimentation.Experiments.Families.Traversal.ConnectedComponentsOrderConfigurations`; benchmarked configurations: `DepthFirst`, `BreadthFirst`; benchmark arms: `DepthFirst`, `BreadthFirst`; workload dimensions: `Side`: 100, 400; measured rows: 4 in baseline.tsv; architecture evidence: none.
+- [LongestCycleInAGraphBenchmarks](../Evidence/README.md#longestcycleinagraphbenchmarks) — no declared experiment family; benchmark arms: `PerStartWalk`, `TarjanScc`; workload dimensions: `NodeCount`: 200, 2000; measured rows: none in baseline.tsv; architecture evidence: none.
 
 ## Problems
 
