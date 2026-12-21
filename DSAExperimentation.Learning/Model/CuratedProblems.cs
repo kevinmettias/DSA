@@ -219,6 +219,10 @@ using DSAExperimentation.LeetCode.Solutions.MaximumGoodSubtreeScore;
 using DSAExperimentation.LeetCode.Solutions.MaximumSumBSTInBinaryTree;
 using DSAExperimentation.LeetCode.Solutions.MinimumEdgeTogglesOnATree;
 using DSAExperimentation.LeetCode.Solutions.SmallestSubtreeWithAllTheDeepestNodes;
+using DSAExperimentation.LeetCode.Solutions.CountIslandsWithTotalValueDivisibleByK;
+using DSAExperimentation.LeetCode.Solutions.CountVisitedNodesInADirectedGraph;
+using DSAExperimentation.LeetCode.Solutions.LongestCycleInAGraph;
+using DSAExperimentation.LeetCode.Solutions.MaximumEmployeesToBeInvitedToAMeeting;
 using DSAExperimentation.LeetCode.Solutions.IPO;
 using DSAExperimentation.LeetCode.Solutions.KClosestPointsToOrigin;
 using DSAExperimentation.LeetCode.Solutions.KthLargestElement;
@@ -481,5 +485,9 @@ internal static class CuratedProblems
         typeof(MinimumEdgeTogglesOnATreeSolution),
         typeof(SmallestSubtreeWithAllTheDeepestNodesSolution),
         typeof(MaximumSumBSTInBinaryTreeSolution),
+        typeof(LongestCycleInAGraphSolution),
+        typeof(CountVisitedNodesInADirectedGraphSolution),
+        typeof(MaximumEmployeesToBeInvitedToAMeetingSolution),
+        typeof(CountIslandsWithTotalValueDivisibleByKSolution),
     ];
 }

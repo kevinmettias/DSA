@@ -79,6 +79,13 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Rotting Oranges](rotting-oranges.md) — Find each fresh cell's time to rot by layer distance from all sources
 - [Word Ladder](word-ladder.md) — Find the shortest one-letter transformation chain
 
+### Graph component decomposition over reachability equivalence classes
+
+- [Count Islands With Total Value Divisible by K](count-islands-with-total-value-divisible-by-k.md) — Count connected islands whose total value is divisible by k
+- [Count Visited Nodes in a Directed Graph](count-visited-nodes-in-a-directed-graph.md) — Count distinct visited nodes from every start in a functional graph
+- [Longest Cycle in a Graph](longest-cycle-in-a-graph.md) — Find the longest cycle in a graph where every node has at most one outgoing edge
+- [Maximum Employees to Be Invited to a Meeting](maximum-employees-to-be-invited-to-a-meeting.md) — Maximize employees seated around a table under favorite-neighbor constraints
+
 ### Memoized recurrence over a subproblem state graph
 
 - [ Check if There Is a Valid Parentheses String Path](check-if-there-is-a-valid-parentheses-string-path.md) — Decide whether a monotone grid path spells a balanced parenthesis string
@@ -343,10 +350,12 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Continuous Subarrays](continuous-subarrays.md) (`continuous-subarrays`) · takes [Candidate dominance](../Concepts/CandidateDominance.md) / Paired extrema
 - [Count All Possible Routes](count-all-possible-routes.md) (`count-all-possible-routes`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Count All Valid Pickup and Delivery Options](count-all-valid-pickup-and-delivery-options.md) (`count-all-valid-pickup-and-delivery-options`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
+- [Count Islands With Total Value Divisible by K](count-islands-with-total-value-divisible-by-k.md) (`count-islands-with-total-value-divisible-by-k`) · takes [Connected components](../Concepts/ReachabilityComponents.md) / Offline traversal
 - [Count No-Zero Pairs That Sum to N](count-no-zero-pairs-that-sum-to-n.md) (`count-no-zero-pairs-that-sum-to-n`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Count Sequences to K](count-sequences-to-k.md) (`count-sequences-to-k`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Count Sorted Vowel Strings](count-sorted-vowel-strings.md) (`count-sorted-vowel-strings`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Count the Number of Square-Free Subsets](count-the-number-of-square-free-subsets.md) (`count-the-number-of-square-free-subsets`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
+- [Count Visited Nodes in a Directed Graph](count-visited-nodes-in-a-directed-graph.md) (`count-visited-nodes-in-a-directed-graph`) · takes [Strongly connected components](../Concepts/MutualReachabilityComponents.md) / Tarjan pass
 - [Count Ways to Build Rooms in an Ant Colony](count-ways-to-build-rooms-in-an-ant-colony.md) (`count-ways-to-build-rooms-in-an-ant-colony`) · takes [Tree fold](../Concepts/TreeFold.md) / Subtree ordering count
 - [Counting Bits](counting-bits.md) (`counting-bits`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Counting Words With a Given Prefix](counting-words-with-a-given-prefix.md) (`counting-words-with-a-given-prefix`) · takes [Prefix key index](../Concepts/PrefixKeyIndex.md) / Packed slots
@@ -410,6 +419,7 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Longest Common Subsequence](longest-common-subsequence.md) (`longest-common-subsequence`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Longest Common Suffix Queries](longest-common-suffix-queries.md) (`longest-common-suffix-queries`) · takes [Suffix text index](../Concepts/SuffixTextIndex.md) / Reversed word trie
 - [Longest Continuous Subarray With Absolute Diff Less Than or Equal to Limit](longest-continuous-subarray-with-absolute-diff-less-than-or-equal-to-limit.md) (`longest-continuous-subarray-with-absolute-diff-less-than-or-equal-to-limit`) · takes [Candidate dominance](../Concepts/CandidateDominance.md) / Paired extrema
+- [Longest Cycle in a Graph](longest-cycle-in-a-graph.md) (`longest-cycle-in-a-graph`) · takes [Strongly connected components](../Concepts/MutualReachabilityComponents.md) / Tarjan pass
 - [Longest Duplicate Substring](longest-duplicate-substring.md) (`longest-duplicate-substring`) · takes [Suffix text index](../Concepts/SuffixTextIndex.md) / Sorted suffixes
 - [Longest Increasing Path in a Matrix](longest-increasing-path-in-a-matrix.md) (`longest-increasing-path-in-a-matrix`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Longest Palindromic Path in Graph](longest-palindromic-path-in-graph.md) (`longest-palindromic-path-in-graph`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
@@ -426,6 +436,7 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Maximum AND Sum of Array](maximum-and-sum-of-array.md) (`maximum-and-sum-of-array`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Maximum Compatibility Score Sum](maximum-compatibility-score-sum.md) (`maximum-compatibility-score-sum`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Maximum Depth of Binary Tree](maximum-depth-of-binary-tree.md) (`maximum-depth-of-binary-tree`) · takes [Binary-tree fold](../Concepts/BinaryTreeFold.md) / Height measure; [Tree fold](../Concepts/TreeFold.md) / Height measure
+- [Maximum Employees to Be Invited to a Meeting](maximum-employees-to-be-invited-to-a-meeting.md) (`maximum-employees-to-be-invited-to-a-meeting`) · takes [Strongly connected components](../Concepts/MutualReachabilityComponents.md) / Tarjan pass
 - [Maximum Good Subtree Score](maximum-good-subtree-score.md) (`maximum-good-subtree-score`) · takes [Tree fold](../Concepts/TreeFold.md) / Digit-disjoint subtree score
 - [Maximum Length of Repeated Subarray](maximum-length-of-repeated-subarray.md) (`maximum-length-of-repeated-subarray`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Maximum Number of Groups Getting Fresh Donuts](maximum-number-of-groups-getting-fresh-donuts.md) (`maximum-number-of-groups-getting-fresh-donuts`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
@@ -469,7 +480,7 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Number of Beautiful Integers in the Range](number-of-beautiful-integers-in-the-range.md) (`number-of-beautiful-integers-in-the-range`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Number of Distinct Roll Sequences](number-of-distinct-roll-sequences.md) (`number-of-distinct-roll-sequences`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Number of Increasing Paths in a Grid](number-of-increasing-paths-in-a-grid.md) (`number-of-increasing-paths-in-a-grid`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
-- [Number of Islands](number-of-islands.md) (`number-of-islands`) · takes [Frontier exploration](../Concepts/FrontierExploration.md) / Level order
+- [Number of Islands](number-of-islands.md) (`number-of-islands`) · takes [Connected components](../Concepts/ReachabilityComponents.md) / Offline traversal; [Frontier exploration](../Concepts/FrontierExploration.md) / Level order
 - [Number of Music Playlists](number-of-music-playlists.md) (`number-of-music-playlists`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Number of Provinces](number-of-provinces.md) (`number-of-provinces`) · takes [Equivalence partition](../Concepts/PartitionMaintenance.md) / Dense identities
 - [Number of Sets of K Non-Overlapping Line Segments](number-of-sets-of-k-non-overlapping-line-segments.md) (`number-of-sets-of-k-non-overlapping-line-segments`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states

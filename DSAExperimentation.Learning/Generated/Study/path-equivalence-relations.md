@@ -37,11 +37,18 @@ each named for the identities its elements carry.
 
 ## [Connected components](../Concepts/ReachabilityComponents.md)
 
-- no variations declared
+### Offline traversal
+
+- [Count Islands With Total Value Divisible by K](https://leetcode.com/problems/count-islands-with-total-value-divisible-by-k/) · [study page](../Problems/count-islands-with-total-value-divisible-by-k.md)
+- [Number of Islands](https://leetcode.com/problems/number-of-islands/) · [study page](../Problems/number-of-islands.md)
 
 ## [Strongly connected components](../Concepts/MutualReachabilityComponents.md)
 
-- no variations declared
+### Tarjan pass
+
+- [Count Visited Nodes in a Directed Graph](https://leetcode.com/problems/count-visited-nodes-in-a-directed-graph/) · [study page](../Problems/count-visited-nodes-in-a-directed-graph.md)
+- [Longest Cycle in a Graph](https://leetcode.com/problems/longest-cycle-in-a-graph/) · [study page](../Problems/longest-cycle-in-a-graph.md)
+- [Maximum Employees to Be Invited to a Meeting](https://leetcode.com/problems/maximum-employees-to-be-invited-to-a-meeting/) · [study page](../Problems/maximum-employees-to-be-invited-to-a-meeting.md)
 
 ## Practice
 

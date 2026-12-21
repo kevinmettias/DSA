@@ -245,6 +245,10 @@ using DSAExperimentation.LeetCode.Solutions.MaximumGoodSubtreeScore;
 using DSAExperimentation.LeetCode.Solutions.MaximumSumBSTInBinaryTree;
 using DSAExperimentation.LeetCode.Solutions.MinimumEdgeTogglesOnATree;
 using DSAExperimentation.LeetCode.Solutions.SmallestSubtreeWithAllTheDeepestNodes;
+using DSAExperimentation.LeetCode.Solutions.CountIslandsWithTotalValueDivisibleByK;
+using DSAExperimentation.LeetCode.Solutions.CountVisitedNodesInADirectedGraph;
+using DSAExperimentation.LeetCode.Solutions.LongestCycleInAGraph;
+using DSAExperimentation.LeetCode.Solutions.MaximumEmployeesToBeInvitedToAMeeting;
 
 namespace DSAExperimentation.Learning.Model;
 
@@ -326,6 +330,8 @@ internal static class ProblemSpecializations
         "Shortest-path relaxation over a non-negative weighted state graph";
     private const string SuffixIndexChain =
         "Suffix indexing over one text or a collection of words";
+    private const string ComponentDecompositionChain =
+        "Graph component decomposition over reachability equivalence classes";
 
     private const string ComputationalModel = "Dependency evaluation";
     private const string MathematicalOperation = "Structural fold";
@@ -1598,6 +1604,34 @@ internal static class ProblemSpecializations
             "O(n) time, O(h) space",
             "BST validity of a subtree depends only on both children's validity and bounds, so post-order summaries validate and sum every subtree once.",
             "Revalidating each node's subtree independently is O(n^2); an inorder traversal collects values but cannot directly maximize subtree sum."),
+        ComponentEntry(
+            typeof(LongestCycleInAGraphSolution),
+            "Largest strongly connected component with more than one member in a functional graph",
+            "Find the longest cycle in a graph where every node has at most one outgoing edge",
+            "O(n) time, O(n) space",
+            "Each node has one successor, so a strongly connected component is exactly one simple cycle and its size is the cycle length.",
+            "Walking forward from every start is O(n^2); memoized functional-graph coloring is O(n)."),
+        ComponentEntry(
+            typeof(CountVisitedNodesInADirectedGraphSolution),
+            "Cycle components settle their size; reverse BFS propagates 1 + successor answer outward",
+            "Count distinct visited nodes from every start in a functional graph",
+            "O(n) time, O(n) space",
+            "Nodes on a cycle all visit the cycle's size, and every off-cycle node's answer is one more than its successor's, which reverse BFS fills once.",
+            "A walk from every start is O(n^2); functional-graph path compression is another linear alternative."),
+        ComponentEntry(
+            typeof(MaximumEmployeesToBeInvitedToAMeetingSolution),
+            "Take the larger of the longest cycle of length at least three and the sum over mutual pairs of each pair plus its best incoming chains",
+            "Maximize employees seated around a table under favorite-neighbor constraints",
+            "O(n) time, O(n) space",
+            "The seating constraint makes the favorite graph functional, so only one long cycle or multiple mutual pairs with their chains can be seated.",
+            "Manual in-degree peeling plus cycle walking also works; a general cycle search without SCC structure is slower."),
+        ComponentEntry(
+            typeof(CountIslandsWithTotalValueDivisibleByKSolution),
+            "Component value sums from labeled connected components; count components whose total is divisible by divisor",
+            "Count connected islands whose total value is divisible by k",
+            "O(rows × cols) time, O(rows × cols) space",
+            "An island is a connected component of positive cells, and offline component labeling lets each component's sum be accumulated once.",
+            "Stack flood fill computes the same sums; repeated DFS per cell would revisit components."),
     ];
 
     internal static ProblemSpecialization? Of(Type solutionType) =>
@@ -1904,6 +1938,30 @@ internal static class ProblemSpecializations
             "Post-order recursion",
             "Memo table, cycle guard, generic child enumeration",
             "Direct recursive summary function",
+            complexity,
+            change,
+            whyTheStructureFits,
+            alternativesAndMismatches);
+
+    private static ProblemSpecialization ComponentEntry(
+        Type solutionType,
+        string algebra,
+        string change,
+        string complexity,
+        string whyTheStructureFits,
+        string alternativesAndMismatches) =>
+        new(
+            solutionType,
+            ComponentDecompositionChain,
+            "Graph connectivity analysis",
+            "Component decomposition",
+            "Finite directed or undirected graph",
+            "Reachability is an equivalence relation computed offline",
+            algebra,
+            "Adjacency graph with visited set or Tarjan discovery indices and stack",
+            "Multi-root traversal or one Tarjan pass labeling components",
+            "Per-start walks recomputing component structure, pairwise reachability matrix, repeated flood fills",
+            "DFS/BFS components or Tarjan SCC",
             complexity,
             change,
             whyTheStructureFits,

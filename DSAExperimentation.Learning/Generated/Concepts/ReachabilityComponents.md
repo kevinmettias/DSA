@@ -236,7 +236,15 @@ strategies whose code reaches it, or both.
 
 ## Problems
 
-- none
+### Offline traversal
+
+- **[Count Islands With Total Value Divisible by K](../Problems/count-islands-with-total-value-divisible-by-k.md)** (`count-islands-with-total-value-divisible-by-k`)
+  - constraints: m == grid.length; n == grid[i].length; 1 <= m, n <= 1000; 1 <= m * n <= 10^5; 0 <= grid[i][j] <= 10^6; 1 <= k <= 10^6
+  - `CountByConnectedComponents` [no role] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Number of Islands](../Problems/number-of-islands.md)** (`number-of-islands`)
+  - constraints: m == grid.length; n == grid[i].length; 1 <= m, n <= 300; grid[i][j] is '0' or '1'.
+  - `CountIslandsByConnectedComponents` [no role] — judged 59, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Proposed applications
 

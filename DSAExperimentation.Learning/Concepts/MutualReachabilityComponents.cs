@@ -12,4 +12,13 @@ internal sealed record MutualReachabilityComponents : Concept
     public override string Title => "Strongly connected components";
 
     public override IReadOnlyList<ConceptFamily> Families => [ConceptFamily.EquivalenceRelations];
+
+    // One Tarjan pass with discovery indices and low-links collapses mutually reachable
+    // nodes into components of the condensation.
+    public static Variation TarjanPass { get; } = new()
+    {
+        Concept = typeof(MutualReachabilityComponents),
+        Title = "Tarjan pass",
+        Change = "one Tarjan pass with discovery indices and low-links collapses mutually reachable nodes into components",
+    };
 }

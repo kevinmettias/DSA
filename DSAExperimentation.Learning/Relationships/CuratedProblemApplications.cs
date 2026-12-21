@@ -219,6 +219,10 @@ using DSAExperimentation.LeetCode.Solutions.MaximumGoodSubtreeScore;
 using DSAExperimentation.LeetCode.Solutions.MaximumSumBSTInBinaryTree;
 using DSAExperimentation.LeetCode.Solutions.MinimumEdgeTogglesOnATree;
 using DSAExperimentation.LeetCode.Solutions.SmallestSubtreeWithAllTheDeepestNodes;
+using DSAExperimentation.LeetCode.Solutions.CountIslandsWithTotalValueDivisibleByK;
+using DSAExperimentation.LeetCode.Solutions.CountVisitedNodesInADirectedGraph;
+using DSAExperimentation.LeetCode.Solutions.LongestCycleInAGraph;
+using DSAExperimentation.LeetCode.Solutions.MaximumEmployeesToBeInvitedToAMeeting;
 using DSAExperimentation.LeetCode.Solutions.IPO;
 using DSAExperimentation.LeetCode.Solutions.KClosestPointsToOrigin;
 using DSAExperimentation.LeetCode.Solutions.KthLargestElement;
@@ -906,6 +910,18 @@ internal static class CuratedProblemApplications
 
     private const string MaxSumBstSource =
         "DSAExperimentation.LeetCode.Solutions/MaximumSumBSTInBinaryTree/MaximumSumBSTInBinaryTreeSolution.cs";
+
+    private const string LongestCycleSource =
+        "DSAExperimentation.LeetCode.Solutions/LongestCycleInAGraph/LongestCycleInAGraphSolution.cs";
+
+    private const string CountVisitedNodesSource =
+        "DSAExperimentation.LeetCode.Solutions/CountVisitedNodesInADirectedGraph/CountVisitedNodesInADirectedGraphSolution.cs";
+
+    private const string MaxEmployeesMeetingSource =
+        "DSAExperimentation.LeetCode.Solutions/MaximumEmployeesToBeInvitedToAMeeting/MaximumEmployeesToBeInvitedToAMeetingSolution.cs";
+
+    private const string CountIslandsDivisibleKSource =
+        "DSAExperimentation.LeetCode.Solutions/CountIslandsWithTotalValueDivisibleByK/CountIslandsWithTotalValueDivisibleByKSolution.cs";
 
     private const string HouseRobberIISource =
         "DSAExperimentation.LeetCode.Solutions/HouseRobberII/HouseRobberIISolution.cs";
@@ -2121,6 +2137,35 @@ internal static class CuratedProblemApplications
             typeof(BinaryTreeFold),
             BinaryTreeFold.BstSubtreeExtremum,
             MaxSumBstSource),
+
+        Relationship.ReducesTo(
+            (typeof(LongestCycleInAGraphSolution), nameof(LongestCycleInAGraphSolution.LongestCycleByTarjanComponents)),
+            typeof(MutualReachabilityComponents),
+            MutualReachabilityComponents.TarjanPass,
+            LongestCycleSource),
+        Relationship.ReducesTo(
+            (typeof(CountVisitedNodesInADirectedGraphSolution),
+                nameof(CountVisitedNodesInADirectedGraphSolution.CountVisitedNodesBySccAndReverseBfs)),
+            typeof(MutualReachabilityComponents),
+            MutualReachabilityComponents.TarjanPass,
+            CountVisitedNodesSource),
+        Relationship.ReducesTo(
+            (typeof(MaximumEmployeesToBeInvitedToAMeetingSolution),
+                nameof(MaximumEmployeesToBeInvitedToAMeetingSolution.MaximumInvitedByGraphPrimitiveComposition)),
+            typeof(MutualReachabilityComponents),
+            MutualReachabilityComponents.TarjanPass,
+            MaxEmployeesMeetingSource),
+        Relationship.ReducesTo(
+            (typeof(CountIslandsWithTotalValueDivisibleByKSolution),
+                nameof(CountIslandsWithTotalValueDivisibleByKSolution.CountByConnectedComponents)),
+            typeof(ReachabilityComponents),
+            ReachabilityComponents.OfflineTraversal,
+            CountIslandsDivisibleKSource),
+        Relationship.ReducesTo(
+            (typeof(NumberOfIslandsSolution), nameof(NumberOfIslandsSolution.CountIslandsByConnectedComponents)),
+            typeof(ReachabilityComponents),
+            ReachabilityComponents.OfflineTraversal,
+            NumberOfIslandsSource),
 
         Relationship.ReducesTo(
             (typeof(ReplaceWordsSolution), nameof(ReplaceWordsSolution.ReplaceByTrieWalk)),
