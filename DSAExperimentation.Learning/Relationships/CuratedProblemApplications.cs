@@ -548,6 +548,18 @@ using DSAExperimentation.LeetCode.Solutions.MinimumNumberOfDaysToDisconnectIslan
 using DSAExperimentation.LeetCode.Solutions.MinimumOneBitOperationsToMakeIntegersZero;
 using DSAExperimentation.LeetCode.Solutions.MinimumScoreOfAPathBetweenTwoCities;
 using DSAExperimentation.LeetCode.Solutions.ContainVirus;
+using DSAExperimentation.LeetCode.Solutions.CouplesHoldingHands;
+using DSAExperimentation.LeetCode.Solutions.DivideNodesIntoTheMaximumNumberOfGroups;
+using DSAExperimentation.LeetCode.Solutions.GreatestCommonDivisorTraversal;
+using DSAExperimentation.LeetCode.Solutions.IncrementalEvenWeightedCycleQueries;
+using DSAExperimentation.LeetCode.Solutions.MaximizeAlternatingSumUsingSwaps;
+using DSAExperimentation.LeetCode.Solutions.MaximumPointsActivatedWithOneAddition;
+using DSAExperimentation.LeetCode.Solutions.MinimizeMaximumComponentCost;
+using DSAExperimentation.LeetCode.Solutions.PropertiesGraph;
+using DSAExperimentation.LeetCode.Solutions.FindTheStringWithLCP;
+using DSAExperimentation.LeetCode.Solutions.MinCostToConnectAllPoints;
+using DSAExperimentation.LeetCode.Solutions.FindCriticalAndPseudoCriticalEdgesInMinimumSpanningTree;
+using DSAExperimentation.LeetCode.Solutions.ShortestPathVisitingAllNodes;
 using DSAExperimentation.LeetCode.Solutions.IPO;
 using DSAExperimentation.LeetCode.Solutions.KClosestPointsToOrigin;
 using DSAExperimentation.LeetCode.Solutions.KthLargestElement;
@@ -2048,6 +2060,30 @@ internal static class CuratedProblemApplications
         "DSAExperimentation.LeetCode.Solutions/MinimumScoreOfAPathBetweenTwoCities/MinimumScoreOfAPathBetweenTwoCitiesSolution.cs";
     private const string ContainVirusSource =
         "DSAExperimentation.LeetCode.Solutions/ContainVirus/ContainVirusSolution.cs";
+    private const string CouplesHandsSource =
+        "DSAExperimentation.LeetCode.Solutions/CouplesHoldingHands/CouplesHoldingHandsSolution.cs";
+    private const string DivideNodesSource =
+        "DSAExperimentation.LeetCode.Solutions/DivideNodesIntoTheMaximumNumberOfGroups/DivideNodesIntoTheMaximumNumberOfGroupsSolution.cs";
+    private const string GcdTraversalSource =
+        "DSAExperimentation.LeetCode.Solutions/GreatestCommonDivisorTraversal/GreatestCommonDivisorTraversalSolution.cs";
+    private const string IncrementalCycleSource =
+        "DSAExperimentation.LeetCode.Solutions/IncrementalEvenWeightedCycleQueries/IncrementalEvenWeightedCycleQueriesSolution.cs";
+    private const string AlternatingSwapsSource =
+        "DSAExperimentation.LeetCode.Solutions/MaximizeAlternatingSumUsingSwaps/MaximizeAlternatingSumUsingSwapsSolution.cs";
+    private const string MaxActivatedSource =
+        "DSAExperimentation.LeetCode.Solutions/MaximumPointsActivatedWithOneAddition/MaximumPointsActivatedWithOneAdditionSolution.cs";
+    private const string MaxComponentCostSource =
+        "DSAExperimentation.LeetCode.Solutions/MinimizeMaximumComponentCost/MinimizeMaximumComponentCostSolution.cs";
+    private const string PropertiesGraphSource =
+        "DSAExperimentation.LeetCode.Solutions/PropertiesGraph/PropertiesGraphSolution.cs";
+    private const string StringWithLcpSource =
+        "DSAExperimentation.LeetCode.Solutions/FindTheStringWithLCP/FindTheStringWithLCPSolution.cs";
+    private const string ConnectPointsSource =
+        "DSAExperimentation.LeetCode.Solutions/MinCostToConnectAllPoints/MinCostToConnectAllPointsSolution.cs";
+    private const string CriticalEdgesSource =
+        "DSAExperimentation.LeetCode.Solutions/FindCriticalAndPseudoCriticalEdgesInMinimumSpanningTree/FindCriticalAndPseudoCriticalEdgesInMinimumSpanningTreeSolution.cs";
+    private const string VisitAllNodesSource =
+        "DSAExperimentation.LeetCode.Solutions/ShortestPathVisitingAllNodes/ShortestPathVisitingAllNodesSolution.cs";
 
     internal static IReadOnlyList<Relationship> All { get; } =
     [
@@ -5071,6 +5107,65 @@ internal static class CuratedProblemApplications
             typeof(FrontierExploration),
             FrontierExploration.DepthOrder,
             ContainVirusSource),
+        Partition(
+            (typeof(CouplesHoldingHandsSolution), nameof(CouplesHoldingHandsSolution.MinSwapsByDisjointSet)),
+            PartitionMaintenance.DenseIdentities,
+            CouplesHandsSource),
+        Relationship.ReducesTo(
+            (typeof(DivideNodesIntoTheMaximumNumberOfGroupsSolution),
+                nameof(DivideNodesIntoTheMaximumNumberOfGroupsSolution.MagnificentSetsByArrayAdjacencyBfs)),
+            typeof(FrontierExploration),
+            FrontierExploration.LevelOrder,
+            DivideNodesSource),
+        Partition(
+            (typeof(GreatestCommonDivisorTraversalSolution),
+                nameof(GreatestCommonDivisorTraversalSolution.CanTraverseAllPairsByPrimeFactorUnion)),
+            PartitionMaintenance.DenseIdentities,
+            GcdTraversalSource),
+        Partition(
+            (typeof(IncrementalEvenWeightedCycleQueriesSolution),
+                nameof(IncrementalEvenWeightedCycleQueriesSolution.CountAddedEdgesByDisjointSetPrunedBfs)),
+            PartitionMaintenance.DenseIdentities,
+            IncrementalCycleSource),
+        Partition(
+            (typeof(MaximizeAlternatingSumUsingSwapsSolution),
+                nameof(MaximizeAlternatingSumUsingSwapsSolution.MaximumAlternatingSumByDisjointSet)),
+            PartitionMaintenance.DenseIdentities,
+            AlternatingSwapsSource),
+        Partition(
+            (typeof(MaximumPointsActivatedWithOneAdditionSolution),
+                nameof(MaximumPointsActivatedWithOneAdditionSolution.MaxActivatedByKeyedDisjointSet)),
+            PartitionMaintenance.KeyedIdentities,
+            MaxActivatedSource),
+        Partition(
+            (typeof(MinimizeMaximumComponentCostSolution),
+                nameof(MinimizeMaximumComponentCostSolution.MinCostByUnionFind)),
+            PartitionMaintenance.DenseIdentities,
+            MaxComponentCostSource),
+        Partition(
+            (typeof(PropertiesGraphSolution), nameof(PropertiesGraphSolution.NumberOfComponentsByDisjointSet)),
+            PartitionMaintenance.DenseIdentities,
+            PropertiesGraphSource),
+        Partition(
+            (typeof(FindTheStringWithLCPSolution), nameof(FindTheStringWithLCPSolution.ConstructByDisjointSet)),
+            PartitionMaintenance.DenseIdentities,
+            StringWithLcpSource),
+        Partition(
+            (typeof(MinCostToConnectAllPointsSolution),
+                nameof(MinCostToConnectAllPointsSolution.MinCostConnectPointsByKruskalMst)),
+            PartitionMaintenance.DenseIdentities,
+            ConnectPointsSource),
+        Partition(
+            (typeof(FindCriticalAndPseudoCriticalEdgesInMinimumSpanningTreeSolution),
+                nameof(FindCriticalAndPseudoCriticalEdgesInMinimumSpanningTreeSolution.ClassifyEdgesByDisjointSet)),
+            PartitionMaintenance.DenseIdentities,
+            CriticalEdgesSource),
+        Relationship.ReducesTo(
+            (typeof(ShortestPathVisitingAllNodesSolution),
+                nameof(ShortestPathVisitingAllNodesSolution.ShortestPathLengthByMutationQueue)),
+            typeof(FrontierExploration),
+            FrontierExploration.LevelOrder,
+            VisitAllNodesSource),
     ];
 
     private static Relationship Memoized(

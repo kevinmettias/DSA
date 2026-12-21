@@ -574,6 +574,18 @@ using DSAExperimentation.LeetCode.Solutions.MinimumNumberOfDaysToDisconnectIslan
 using DSAExperimentation.LeetCode.Solutions.MinimumOneBitOperationsToMakeIntegersZero;
 using DSAExperimentation.LeetCode.Solutions.MinimumScoreOfAPathBetweenTwoCities;
 using DSAExperimentation.LeetCode.Solutions.ContainVirus;
+using DSAExperimentation.LeetCode.Solutions.CouplesHoldingHands;
+using DSAExperimentation.LeetCode.Solutions.DivideNodesIntoTheMaximumNumberOfGroups;
+using DSAExperimentation.LeetCode.Solutions.GreatestCommonDivisorTraversal;
+using DSAExperimentation.LeetCode.Solutions.IncrementalEvenWeightedCycleQueries;
+using DSAExperimentation.LeetCode.Solutions.MaximizeAlternatingSumUsingSwaps;
+using DSAExperimentation.LeetCode.Solutions.MaximumPointsActivatedWithOneAddition;
+using DSAExperimentation.LeetCode.Solutions.MinimizeMaximumComponentCost;
+using DSAExperimentation.LeetCode.Solutions.PropertiesGraph;
+using DSAExperimentation.LeetCode.Solutions.FindTheStringWithLCP;
+using DSAExperimentation.LeetCode.Solutions.MinCostToConnectAllPoints;
+using DSAExperimentation.LeetCode.Solutions.FindCriticalAndPseudoCriticalEdgesInMinimumSpanningTree;
+using DSAExperimentation.LeetCode.Solutions.ShortestPathVisitingAllNodes;
 
 namespace DSAExperimentation.Learning.Model;
 
@@ -4414,6 +4426,90 @@ internal static class ProblemSpecializations
             "O(rounds × rows × cols) time, O(rows × cols) space",
             "Each round's regions are disjoint connected components, so independent flood fills identify threats and simultaneously spread to the remaining unblocked regions.",
             "Naive recursive flood variants repeat region discovery without sharing visited marks; union-find per round is possible but reinitialization dominates."),
+        EquivalencePartitionEntry(
+            typeof(CouplesHoldingHandsSolution),
+            "Union each current seat pair as a component; swaps needed equal component size minus one summed over couples",
+            "Find the minimum adjacent swaps to seat every couple together",
+            "O(n α(n)) time, O(n) space",
+            "Adjacent swaps can realize any permutation within a chain of misplaced couples, and union-find counts the component excess that each swap reduces by one.",
+            "A greedy left-to-right swap fixes each pair in O(n) with an index map; permutation cycle counting derives the same count."),
+        FrontierEntry(
+            typeof(DivideNodesIntoTheMaximumNumberOfGroupsSolution),
+            "BFS from every node computes bipartite-component distances and sums each component's maximum eccentricity plus one",
+            "Partition a graph into the maximum number of groups with edges between consecutive groups",
+            "O(v × (v + e)) time, O(v + e) space",
+            "Consecutive group labels force a bipartite coloring per component, and the farthest node from any chosen start maximizes that component's group span.",
+            "Multi-source BFS from odd-cycle detection alone decides feasibility; computing distinct distances per component is still needed for each maximum."),
+        EquivalencePartitionEntry(
+            typeof(GreatestCommonDivisorTraversalSolution),
+            "Factor each number and union indices sharing a prime factor; all indices are connected iff one component remains",
+            "Decide whether every pair of indices is connected through GCD-greater-than-one edges",
+            "O(n log(maxValue) × α(n)) time, O(n + maxValue) space",
+            "A shared prime factor is exactly a GCD-greater-than-one edge, so unioning first occurrences of each prime builds the transitive closure.",
+            "Pairwise gcd comparison is O(n^2 log V); prime factoring with a sieve and unioning is near-linear."),
+        EquivalencePartitionEntry(
+            typeof(IncrementalEvenWeightedCycleQueriesSolution),
+            "Disjoint sets prune BFS reachability queries between endpoints that already share an odd-parity-paired component",
+            "Process edges incrementally and count added edges that create even-weight-related connectivity",
+            "O(edges × (v + e)) worst-case time with pruning, O(v + e) space",
+            "Reachability parity between two nodes only matters when their components differ, so union-find marks same-component pairs that need no search.",
+            "Running BFS for every edge checks parity independently in O(edges × (v + e)); parity-state union-find could maintain it incrementally."),
+        EquivalencePartitionEntry(
+            typeof(MaximizeAlternatingSumUsingSwapsSolution),
+            "Union indices connected by allowed swaps, then assign each component's largest values to positive positions and smallest to negative positions",
+            "Maximize an alternating sum using arbitrary swaps within swap-connected components",
+            "O((n + swaps) α(n) + n log n) time, O(n) space",
+            "Swaps generate any permutation within each component, so the assignment maximizing signs is sorting values within each component against sorted sign weights.",
+            "Per-component BFS discovers the same groups; sorting globally ignores component restrictions."),
+        EquivalencePartitionEntry(
+            typeof(MaximumPointsActivatedWithOneAdditionSolution),
+            "Keyed disjoint sets union points sharing x or y coordinates; one added point merges its incident components and activates their sums",
+            "Find the maximum points activated by adding one point",
+            "O(n α(n)) time, O(n) space",
+            "Activation cascades exactly through shared coordinates, which are equivalence classes keyed by x and y values that union-find merges.",
+            "Repeated BFS per candidate point is O(n^2); coordinate compression with dense union-find gives the same components."),
+        EquivalencePartitionEntry(
+            typeof(MinimizeMaximumComponentCostSolution),
+            "Sort edges ascending and union until at most maxComponents remain, tracking the largest edge weight left",
+            "Minimize the maximum edge weight inside components after removing edges",
+            "O(e log e + e α(n)) time, O(n) space",
+            "The minimax value is achieved by Kruskal-style ascending unions keeping the heaviest edge linking across the allowed component count.",
+            "Binary search the threshold and check component counts by union-find; repeated union-find rebuilds cost extra log factor."),
+        EquivalencePartitionEntry(
+            typeof(PropertiesGraphSolution),
+            "Union pairs of property sets whose distinct-value intersection reaches the threshold, then count roots",
+            "Count components in a graph where nodes connect by shared property intersection size",
+            "O(n^2 × properties) time, O(n) space",
+            "The graph's edges define an equivalence relation, so one union pass over qualifying pairs plus root counting yields connected components.",
+            "BFS per component traverses explicit edges after building them; recomputing intersections during traversal repeats comparisons."),
+        EquivalencePartitionEntry(
+            typeof(FindTheStringWithLCPSolution),
+            "Disjoint sets group positions sharing equal characters implied by positive LCP values, then assign letters by component order",
+            "Construct a string matching an LCP matrix or report impossibility",
+            "O(n^2 α(n)) time, O(n^2) space",
+            "lcp[i][j] > 0 forces positions i and j to start with equal characters, so unioning those positions gives character classes.",
+            "Direct left-to-right sweep assigns characters by longest existing prefix; union-find groups equality constraints before assigning labels."),
+        EquivalencePartitionEntry(
+            typeof(MinCostToConnectAllPointsSolution),
+            "Sort all Manhattan-distance edges and union accepted Kruskal edges until one component remains",
+            "Find the minimum total cost to connect all points by Manhattan distance",
+            "O(e log e + e α(n)) time, O(e) space",
+            "Connecting all points at minimum total cost is a minimum spanning tree, and Kruskal's ascending union-greedy algorithm builds one correctly.",
+            "Prim's dense O(v^2) scan avoids materializing all edges; Prim with a heap is O(e log v)."),
+        EquivalencePartitionEntry(
+            typeof(FindCriticalAndPseudoCriticalEdgesInMinimumSpanningTreeSolution),
+            "Sort edges by weight and test each edge with Kruskal: excluding it heavier classifies critical, including it in the MST classifies pseudo-critical",
+            "Classify edges of a weighted graph as critical or pseudo-critical in every MST",
+            "O(e^2 α(v)) time, O(v + e) space",
+            "An edge is critical when excluding it raises MST weight and pseudo-critical when including it preserves MST weight, both answered by Kruskal union checks on each edge.",
+            "BFS connectivity after removing each edge answers criticality but not MST weight changes; per-edge Kruskal directly compares weights."),
+        FrontierEntry(
+            typeof(ShortestPathVisitingAllNodesSolution),
+            "BFS over (node, visited-mask) states reaches all nodes with the minimum walk length",
+            "Find the shortest walk visiting every node in an undirected graph",
+            "O(2^v × v × degree) time, O(2^v × v) space",
+            "A state needs only current node and visited mask, and all transitions cost one edge, so layer-order BFS finds the shortest covering walk.",
+            "Graph primitive reduction builds the same state graph explicitly for a shortest-path engine; DFS with memoization explores the same states recursively."),
     ];
 
     internal static ProblemSpecialization? Of(Type solutionType) =>

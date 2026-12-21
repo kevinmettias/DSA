@@ -130,17 +130,26 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Count Connected Components in LCM Graph](count-connected-components-in-lcm-graph.md) — Count connected components in the LCM graph
 - [Count Unreachable Pairs of Nodes in an Undirected Graph](count-unreachable-pairs-of-nodes-in-an-undirected-graph.md) — Count node pairs with no path between them
 - [Count the Number of Complete Components](count-the-number-of-complete-components.md) — Count connected components that are cliques
+- [Couples Holding Hands](couples-holding-hands.md) — Find the minimum adjacent swaps to seat every couple together
 - [Find All People With Secret](find-all-people-with-secret.md) — Find everyone who learns the secret through timestamped meetings
+- [Find Critical and Pseudo-Critical Edges in Minimum Spanning Tree](find-critical-and-pseudo-critical-edges-in-minimum-spanning-tree.md) — Classify edges of a weighted graph as critical or pseudo-critical in every MST
 - [Find if Path Exists in Graph](find-if-path-exists-in-graph.md) — Answer one connectivity question in an undirected graph
+- [Find the String with LCP](find-the-string-with-lcp.md) — Construct a string matching an LCP matrix or report impossibility
 - [GCD Sort of an Array](gcd-sort-of-an-array.md) — Decide whether repeated gcd-greater-than-one swaps can sort the array
 - [Graph Connectivity With Threshold](graph-connectivity-with-threshold.md) — Answer connectivity queries under shared-divisor edges
+- [Greatest Common Divisor Traversal](greatest-common-divisor-traversal.md) — Decide whether every pair of indices is connected through GCD-greater-than-one edges
+- [Incremental Even-Weighted Cycle Queries](incremental-even-weighted-cycle-queries.md) — Process edges incrementally and count added edges that create even-weight-related connectivity
 - [Largest Component Size by Common Factor](largest-component-size-by-common-factor.md) — Find the largest set of numbers connected by a shared factor
 - [Lexicographically Smallest Equivalent String](lexicographically-smallest-equivalent-string.md) — Rewrite a string using transitive letter equivalences to get the lexicographically smallest result
 - [Make Lexicographically Smallest Array by Swapping Elements](make-lexicographically-smallest-array-by-swapping-elements.md) — Find the lexicographically smallest array reachable by swaps within value limit
+- [Maximize Alternating Sum Using Swaps](maximize-alternating-sum-using-swaps.md) — Maximize an alternating sum using arbitrary swaps within swap-connected components
+- [Maximum Points Activated with One Addition](maximum-points-activated-with-one-addition.md) — Find the maximum points activated by adding one point
 - [Maximum Segment Sum After Removals](maximum-segment-sum-after-removals.md) — Report the maximum remaining segment sum after each removal
+- [Min Cost to Connect All Points](min-cost-to-connect-all-points.md) — Find the minimum total cost to connect all points by Manhattan distance
 - [Minimize Hamming Distance After Swap Operations](minimize-hamming-distance-after-swap-operations.md) — Find the minimum Hamming distance achievable through allowed swap chains
 - [Minimize Malware Spread](minimize-malware-spread.md) — Choose the initially infected node to remove to minimize final malware spread
 - [Minimize Malware Spread II](minimize-malware-spread-ii.md) — Choose one initially infected node to remove when removing it also blocks spread through it
+- [Minimize Maximum Component Cost](minimize-maximum-component-cost.md) — Minimize the maximum edge weight inside components after removing edges
 - [Minimum Cost Walk in Weighted Graph](minimum-cost-walk-in-weighted-graph.md) — Answer minimum walk-cost queries where cost is bitwise AND of traversed edges
 - [Minimum Score of a Path Between Two Cities](minimum-score-of-a-path-between-two-cities.md) — Find the minimum road score on a path between two cities allowing revisits
 - [Minimum Time for K Connected Components](minimum-time-for-k-connected-components.md) — Find the minimum edge-time threshold leaving at least k connected components
@@ -151,6 +160,7 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Path Existence Queries in a Graph I](path-existence-queries-in-a-graph-i.md) — Answer path-existence queries in a graph of adjacent values within a difference limit
 - [Power Grid Maintenance](power-grid-maintenance.md) — Support power-grid connectivity grouping and per-grid smallest operational station queries
 - [Process Restricted Friend Requests](process-restricted-friend-requests.md) — Approve friend requests that do not connect any restricted pair
+- [Properties Graph](properties-graph.md) — Count components in a graph where nodes connect by shared property intersection size
 - [Rank Transform of a Matrix](rank-transform-of-a-matrix.md) — Compute the rank transform of a matrix
 - [Redundant Connection](redundant-connection.md) — Find the edge completing a cycle in a graph that becomes a tree
 - [Redundant Connection II](redundant-connection-ii.md) — Find the redundant directed edge in a rooted-tree-plus-one-edge graph
@@ -187,6 +197,7 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Course Schedule IV](course-schedule-iv.md) — Answer prerequisite reachability queries between course pairs
 - [Critical Connections in a Network](critical-connections-in-a-network.md) — Find all bridge edges in an undirected network
 - [Detect Cycles in 2D Grid](detect-cycles-in-2d-grid.md) — Detect whether a grid contains a cycle of equal adjacent characters
+- [Divide Nodes Into the Maximum Number of Groups](divide-nodes-into-the-maximum-number-of-groups.md) — Partition a graph into the maximum number of groups with edges between consecutive groups
 - [Evaluate Division](evaluate-division.md) — Evaluate variable ratio queries from division equations
 - [Find All Possible Recipes from Given Supplies](find-all-possible-recipes-from-given-supplies.md) — Find every recipe that can eventually be made from supplies
 - [Find Eventual Safe States](find-eventual-safe-states.md) — List all nodes from which no infinite path can loop
@@ -217,6 +228,7 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Reachable Nodes With Restrictions](reachable-nodes-with-restrictions.md) — Count nodes reachable from 0 after restricted nodes are removed
 - [Reconstruct Itinerary](reconstruct-itinerary.md) — Reconstruct the lexical itinerary using every flight ticket exactly once
 - [Rotting Oranges](rotting-oranges.md) — Find each fresh cell's time to rot by layer distance from all sources
+- [Shortest Path Visiting All Nodes](shortest-path-visiting-all-nodes.md) — Find the shortest walk visiting every node in an undirected graph
 - [Shortest Path in Binary Matrix](shortest-path-in-binary-matrix.md) — Find shortest 8-directional path through open grid cells
 - [Sliding Puzzle](sliding-puzzle.md) — Count minimum moves sliding the blank to reach the goal board
 - [Sort Items by Groups Respecting Dependencies](sort-items-by-groups-respecting-dependencies.md) — Order items respecting dependencies and keeping each group contiguous
@@ -736,6 +748,7 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Count Ways to Build Rooms in an Ant Colony](count-ways-to-build-rooms-in-an-ant-colony.md) (`count-ways-to-build-rooms-in-an-ant-colony`) · takes [Tree fold](../Concepts/TreeFold.md) / Subtree ordering count
 - [Counting Bits](counting-bits.md) (`counting-bits`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Counting Words With a Given Prefix](counting-words-with-a-given-prefix.md) (`counting-words-with-a-given-prefix`) · takes [Prefix key index](../Concepts/PrefixKeyIndex.md) / Packed slots
+- [Couples Holding Hands](couples-holding-hands.md) (`couples-holding-hands`) · takes [Equivalence partition](../Concepts/PartitionMaintenance.md) / Dense identities
 - [Course Schedule](course-schedule.md) (`course-schedule`) · takes [Frontier exploration](../Concepts/FrontierExploration.md) / Depth order
 - [Course Schedule II](course-schedule-ii.md) (`course-schedule-ii`) · takes [Frontier exploration](../Concepts/FrontierExploration.md) / Level order
 - [Course Schedule IV](course-schedule-iv.md) (`course-schedule-iv`) · takes [Frontier exploration](../Concepts/FrontierExploration.md) / Level order
@@ -764,6 +777,7 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Distinct Echo Substrings](distinct-echo-substrings.md) (`distinct-echo-substrings`) · takes [Suffix text index](../Concepts/SuffixTextIndex.md) / Rolling-hash equality
 - [Distinct Subsequences](distinct-subsequences.md) (`distinct-subsequences`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Distribute Elements Into Two Arrays II](distribute-elements-into-two-arrays-ii.md) (`distribute-elements-into-two-arrays-ii`) · takes [Range aggregation](../Concepts/RangeAggregation.md) / Low-bit blocks
+- [Divide Nodes Into the Maximum Number of Groups](divide-nodes-into-the-maximum-number-of-groups.md) (`divide-nodes-into-the-maximum-number-of-groups`) · takes [Frontier exploration](../Concepts/FrontierExploration.md) / Level order
 - [Divisor Game](divisor-game.md) (`divisor-game`) · takes [Impartial game value](../Concepts/ImpartialGameValue.md) / Grundy zero test; [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Edit Distance](edit-distance.md) (`edit-distance`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Evaluate Division](evaluate-division.md) (`evaluate-division`) · takes [Frontier exploration](../Concepts/FrontierExploration.md) / Depth order
@@ -782,6 +796,7 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Find Beautiful Indices in the Given Array I](find-beautiful-indices-in-the-given-array-i.md) (`find-beautiful-indices-in-the-given-array-i`) · takes [Suffix text index](../Concepts/SuffixTextIndex.md) / Prefix-function borders
 - [Find Building Where Alice and Bob Can Meet](find-building-where-alice-and-bob-can-meet.md) (`find-building-where-alice-and-bob-can-meet`) · takes [Priority queue](../Concepts/PriorityQueue.md) / Greedy extraction
 - [Find Consecutive Integers from a Data Stream](find-consecutive-integers-from-a-data-stream.md) (`find-consecutive-integers-from-a-data-stream`) · takes [Sliding-window maintenance](../Concepts/SlidingWindowMaintenance.md) / Fixed-size window
+- [Find Critical and Pseudo-Critical Edges in Minimum Spanning Tree](find-critical-and-pseudo-critical-edges-in-minimum-spanning-tree.md) (`find-critical-and-pseudo-critical-edges-in-minimum-spanning-tree`) · takes [Equivalence partition](../Concepts/PartitionMaintenance.md) / Dense identities
 - [Find Edges in Shortest Paths](find-edges-in-shortest-paths.md) (`find-edges-in-shortest-paths`) · takes [Shortest-path relaxation](../Concepts/ShortestPathRelaxation.md) / Priority relaxation
 - [Find Elements in a Contaminated Binary Tree](find-elements-in-a-contaminated-binary-tree.md) (`find-elements-in-a-contaminated-binary-tree`) · takes [Binary-tree fold](../Concepts/BinaryTreeFold.md) / Top-down derivation
 - [Find Eventual Safe States](find-eventual-safe-states.md) (`find-eventual-safe-states`) · takes [Frontier exploration](../Concepts/FrontierExploration.md) / Depth order
@@ -811,6 +826,7 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Find the Occurrence of First Almost Equal Substring](find-the-occurrence-of-first-almost-equal-substring.md) (`find-the-occurrence-of-first-almost-equal-substring`) · takes [Suffix text index](../Concepts/SuffixTextIndex.md) / Z-function prefix match
 - [Find the Safest Path in a Grid](find-the-safest-path-in-a-grid.md) (`find-the-safest-path-in-a-grid`) · takes [Shortest-path relaxation](../Concepts/ShortestPathRelaxation.md) / Priority relaxation
 - [Find the Shortest Superstring](find-the-shortest-superstring.md) (`find-the-shortest-superstring`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
+- [Find the String with LCP](find-the-string-with-lcp.md) (`find-the-string-with-lcp`) · takes [Equivalence partition](../Concepts/PartitionMaintenance.md) / Dense identities
 - [Find the Sum of Subsequence Powers](find-the-sum-of-subsequence-powers.md) (`find-the-sum-of-subsequence-powers`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Find X Value of Array II](find-x-value-of-array-ii.md) (`find-x-value-of-array-ii`) · takes [Range aggregation](../Concepts/RangeAggregation.md) / Hierarchical halving
 - [Finding MK Average](finding-mk-average.md) (`finding-mk-average`) · takes [Ordered set](../Concepts/OrderedSet.md) / Order statistics; [Range aggregation](../Concepts/RangeAggregation.md) / Low-bit blocks
@@ -823,6 +839,7 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Generate Parentheses](generate-parentheses.md) (`generate-parentheses`) · takes [Backtracking search](../Concepts/BacktrackingSearch.md) / Every solution
 - [Good Subsequence Queries](good-subsequence-queries.md) (`good-subsequence-queries`) · takes [Range aggregation](../Concepts/RangeAggregation.md) / Hierarchical halving
 - [Graph Connectivity With Threshold](graph-connectivity-with-threshold.md) (`graph-connectivity-with-threshold`) · takes [Equivalence partition](../Concepts/PartitionMaintenance.md) / Dense identities
+- [Greatest Common Divisor Traversal](greatest-common-divisor-traversal.md) (`greatest-common-divisor-traversal`) · takes [Equivalence partition](../Concepts/PartitionMaintenance.md) / Dense identities
 - [Guess Number Higher or Lower II](guess-number-higher-or-lower-ii.md) (`guess-number-higher-or-lower-ii`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Handling Sum Queries After Update](handling-sum-queries-after-update.md) (`handling-sum-queries-after-update`) · takes [Range aggregation](../Concepts/RangeAggregation.md) / Hierarchical halving
 - [House Robber](house-robber.md) (`house-robber`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
@@ -832,6 +849,7 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Implement Magic Dictionary](implement-magic-dictionary.md) (`implement-magic-dictionary`) · takes [Prefix key index](../Concepts/PrefixKeyIndex.md) / Packed slots
 - [Implement Router](implement-router.md) (`implement-router`) · takes [Ordered set](../Concepts/OrderedSet.md) / Nearest value
 - [Implement Trie (Prefix Tree)](implement-trie-prefix-tree.md) (`implement-trie-prefix-tree`) · takes [Prefix key index](../Concepts/PrefixKeyIndex.md) / Dense slots; [Prefix key index](../Concepts/PrefixKeyIndex.md) / Hashed children; [Prefix key index](../Concepts/PrefixKeyIndex.md) / Packed slots
+- [Incremental Even-Weighted Cycle Queries](incremental-even-weighted-cycle-queries.md) (`incremental-even-weighted-cycle-queries`) · takes [Equivalence partition](../Concepts/PartitionMaintenance.md) / Dense identities
 - [Insert Interval](insert-interval.md) (`insert-interval`) · takes [Ordered set](../Concepts/OrderedSet.md) / Nearest value
 - [Insert into a Binary Search Tree](insert-into-a-binary-search-tree.md) (`insert-into-a-binary-search-tree`) · takes [Binary-tree fold](../Concepts/BinaryTreeFold.md) / BST ordered rewrite
 - [Integer Replacement](integer-replacement.md) (`integer-replacement`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
@@ -900,6 +918,7 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Max Area of Island](max-area-of-island.md) (`max-area-of-island`) · takes [Frontier exploration](../Concepts/FrontierExploration.md) / Depth order
 - [Max Sum of Rectangle No Larger Than K](max-sum-of-rectangle-no-larger-than-k.md) (`max-sum-of-rectangle-no-larger-than-k`) · takes [Ordered set](../Concepts/OrderedSet.md) / Nearest value
 - [Max Value of Equation](max-value-of-equation.md) (`max-value-of-equation`) · takes [Candidate dominance](../Concepts/CandidateDominance.md) / Window maximum
+- [Maximize Alternating Sum Using Swaps](maximize-alternating-sum-using-swaps.md) (`maximize-alternating-sum-using-swaps`) · takes [Equivalence partition](../Concepts/PartitionMaintenance.md) / Dense identities
 - [Maximize Grid Happiness](maximize-grid-happiness.md) (`maximize-grid-happiness`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Maximize Number of Nice Divisors](maximize-number-of-nice-divisors.md) (`maximize-number-of-nice-divisors`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Maximize the Minimum Powered City](maximize-the-minimum-powered-city.md) (`maximize-the-minimum-powered-city`) · takes [Monotone boundary search](../Concepts/MonotoneBoundarySearch.md) / Computed feasibility
@@ -923,6 +942,7 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Maximum Number of Robots Within Budget](maximum-number-of-robots-within-budget.md) (`maximum-number-of-robots-within-budget`) · takes [Candidate dominance](../Concepts/CandidateDominance.md) / Window maximum
 - [Maximum Number of Tasks You Can Assign](maximum-number-of-tasks-you-can-assign.md) (`maximum-number-of-tasks-you-can-assign`) · takes [Monotone boundary search](../Concepts/MonotoneBoundarySearch.md) / Computed feasibility
 - [Maximum Number of Visible Points](maximum-number-of-visible-points.md) (`maximum-number-of-visible-points`) · takes [Sliding-window maintenance](../Concepts/SlidingWindowMaintenance.md) / Longest window
+- [Maximum Points Activated with One Addition](maximum-points-activated-with-one-addition.md) (`maximum-points-activated-with-one-addition`) · takes [Equivalence partition](../Concepts/PartitionMaintenance.md) / Keyed identities
 - [Maximum Points After Collecting Coins From All Nodes](maximum-points-after-collecting-coins-from-all-nodes.md) (`maximum-points-after-collecting-coins-from-all-nodes`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Maximum Product of the Length of Two Palindromic Subsequences](maximum-product-of-the-length-of-two-palindromic-subsequences.md) (`maximum-product-of-the-length-of-two-palindromic-subsequences`) · takes [Backtracking search](../Concepts/BacktrackingSearch.md) / Every solution
 - [Maximum Product of the Length of Two Palindromic Substrings](maximum-product-of-the-length-of-two-palindromic-substrings.md) (`maximum-product-of-the-length-of-two-palindromic-substrings`) · takes [Suffix text index](../Concepts/SuffixTextIndex.md) / Palindrome radii
@@ -950,10 +970,12 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Merge Intervals](merge-intervals.md) (`merge-intervals`) · takes [Ordered set](../Concepts/OrderedSet.md) / Nearest value
 - [Merge k Sorted Lists](merge-k-sorted-lists.md) (`merge-k-sorted-lists`) · takes [Priority queue](../Concepts/PriorityQueue.md) / Merged streams
 - [Min Cost Climbing Stairs](min-cost-climbing-stairs.md) (`min-cost-climbing-stairs`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
+- [Min Cost to Connect All Points](min-cost-to-connect-all-points.md) (`min-cost-to-connect-all-points`) · takes [Equivalence partition](../Concepts/PartitionMaintenance.md) / Dense identities
 - [Minimize Deviation in Array](minimize-deviation-in-array.md) (`minimize-deviation-in-array`) · takes [Priority queue](../Concepts/PriorityQueue.md) / Greedy extraction
 - [Minimize Hamming Distance After Swap Operations](minimize-hamming-distance-after-swap-operations.md) (`minimize-hamming-distance-after-swap-operations`) · takes [Equivalence partition](../Concepts/PartitionMaintenance.md) / Dense identities
 - [Minimize Malware Spread](minimize-malware-spread.md) (`minimize-malware-spread`) · takes [Equivalence partition](../Concepts/PartitionMaintenance.md) / Dense identities
 - [Minimize Malware Spread II](minimize-malware-spread-ii.md) (`minimize-malware-spread-ii`) · takes [Equivalence partition](../Concepts/PartitionMaintenance.md) / Dense identities
+- [Minimize Maximum Component Cost](minimize-maximum-component-cost.md) (`minimize-maximum-component-cost`) · takes [Equivalence partition](../Concepts/PartitionMaintenance.md) / Dense identities
 - [Minimize the Maximum of Two Arrays](minimize-the-maximum-of-two-arrays.md) (`minimize-the-maximum-of-two-arrays`) · takes [Monotone boundary search](../Concepts/MonotoneBoundarySearch.md) / Computed feasibility
 - [Minimum Absolute Difference Between Elements With Constraint](minimum-absolute-difference-between-elements-with-constraint.md) (`minimum-absolute-difference-between-elements-with-constraint`) · takes [Ordered set](../Concepts/OrderedSet.md) / Nearest value
 - [Minimum Absolute Difference in BST](minimum-absolute-difference-in-bst.md) (`minimum-absolute-difference-in-bst`) · takes [Binary-tree fold](../Concepts/BinaryTreeFold.md) / In-order projection
@@ -1085,6 +1107,7 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Predict the Winner](predict-the-winner.md) (`predict-the-winner`) · takes [Adversarial search](../Concepts/AdversarialSearch.md) / Exhaustive value; [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Probability of a Two Boxes Having The Same Number of Distinct Balls](probability-of-a-two-boxes-having-the-same-number-of-distinct-balls.md) (`probability-of-a-two-boxes-having-the-same-number-of-distinct-balls`) · takes [Backtracking search](../Concepts/BacktrackingSearch.md) / Every solution
 - [Process Restricted Friend Requests](process-restricted-friend-requests.md) (`process-restricted-friend-requests`) · takes [Equivalence partition](../Concepts/PartitionMaintenance.md) / Dense identities
+- [Properties Graph](properties-graph.md) (`properties-graph`) · takes [Equivalence partition](../Concepts/PartitionMaintenance.md) / Dense identities
 - [Queries on Number of Points Inside a Circle](queries-on-number-of-points-inside-a-circle.md) (`queries-on-number-of-points-inside-a-circle`) · takes [Monotone boundary search](../Concepts/MonotoneBoundarySearch.md) / Explicit sorted sequence
 - [Random Pick with Weight](random-pick-with-weight.md) (`random-pick-with-weight`) · takes [Monotone boundary search](../Concepts/MonotoneBoundarySearch.md) / Explicit sorted sequence
 - [Random Point in Non-overlapping Rectangles](random-point-in-non-overlapping-rectangles.md) (`random-point-in-non-overlapping-rectangles`) · takes [Monotone boundary search](../Concepts/MonotoneBoundarySearch.md) / Explicit sorted sequence
@@ -1131,6 +1154,7 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Shortest Palindrome](shortest-palindrome.md) (`shortest-palindrome`) · takes [Suffix text index](../Concepts/SuffixTextIndex.md) / Prefix-function borders
 - [Shortest Path in a Weighted Tree](shortest-path-in-a-weighted-tree.md) (`shortest-path-in-a-weighted-tree`) · takes [Range aggregation](../Concepts/RangeAggregation.md) / Low-bit blocks
 - [Shortest Path in Binary Matrix](shortest-path-in-binary-matrix.md) (`shortest-path-in-binary-matrix`) · takes [Frontier exploration](../Concepts/FrontierExploration.md) / Level order
+- [Shortest Path Visiting All Nodes](shortest-path-visiting-all-nodes.md) (`shortest-path-visiting-all-nodes`) · takes [Frontier exploration](../Concepts/FrontierExploration.md) / Level order
 - [Shortest Path With At Most K Consecutive Identical Characters](shortest-path-with-at-most-k-consecutive-identical-characters.md) (`shortest-path-with-at-most-k-consecutive-identical-characters`) · takes [Shortest-path relaxation](../Concepts/ShortestPathRelaxation.md) / Priority relaxation
 - [Shortest Subarray to be Removed to Make Array Sorted](shortest-subarray-to-be-removed-to-make-array-sorted.md) (`shortest-subarray-to-be-removed-to-make-array-sorted`) · takes [Monotone boundary search](../Concepts/MonotoneBoundarySearch.md) / Explicit sorted sequence
 - [Shortest Subarray with Sum at Least K](shortest-subarray-with-sum-at-least-k.md) (`shortest-subarray-with-sum-at-least-k`) · takes [Candidate dominance](../Concepts/CandidateDominance.md) / Window minimum

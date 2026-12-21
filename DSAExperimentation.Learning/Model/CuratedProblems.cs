@@ -548,6 +548,18 @@ using DSAExperimentation.LeetCode.Solutions.MinimumNumberOfDaysToDisconnectIslan
 using DSAExperimentation.LeetCode.Solutions.MinimumOneBitOperationsToMakeIntegersZero;
 using DSAExperimentation.LeetCode.Solutions.MinimumScoreOfAPathBetweenTwoCities;
 using DSAExperimentation.LeetCode.Solutions.ContainVirus;
+using DSAExperimentation.LeetCode.Solutions.CouplesHoldingHands;
+using DSAExperimentation.LeetCode.Solutions.DivideNodesIntoTheMaximumNumberOfGroups;
+using DSAExperimentation.LeetCode.Solutions.GreatestCommonDivisorTraversal;
+using DSAExperimentation.LeetCode.Solutions.IncrementalEvenWeightedCycleQueries;
+using DSAExperimentation.LeetCode.Solutions.MaximizeAlternatingSumUsingSwaps;
+using DSAExperimentation.LeetCode.Solutions.MaximumPointsActivatedWithOneAddition;
+using DSAExperimentation.LeetCode.Solutions.MinimizeMaximumComponentCost;
+using DSAExperimentation.LeetCode.Solutions.PropertiesGraph;
+using DSAExperimentation.LeetCode.Solutions.FindTheStringWithLCP;
+using DSAExperimentation.LeetCode.Solutions.MinCostToConnectAllPoints;
+using DSAExperimentation.LeetCode.Solutions.FindCriticalAndPseudoCriticalEdgesInMinimumSpanningTree;
+using DSAExperimentation.LeetCode.Solutions.ShortestPathVisitingAllNodes;
 using DSAExperimentation.LeetCode.Solutions.IPO;
 using DSAExperimentation.LeetCode.Solutions.KClosestPointsToOrigin;
 using DSAExperimentation.LeetCode.Solutions.KthLargestElement;
@@ -1139,5 +1151,17 @@ internal static class CuratedProblems
         typeof(MinimumOneBitOperationsToMakeIntegersZeroSolution),
         typeof(MinimumScoreOfAPathBetweenTwoCitiesSolution),
         typeof(ContainVirusSolution),
+        typeof(CouplesHoldingHandsSolution),
+        typeof(DivideNodesIntoTheMaximumNumberOfGroupsSolution),
+        typeof(GreatestCommonDivisorTraversalSolution),
+        typeof(IncrementalEvenWeightedCycleQueriesSolution),
+        typeof(MaximizeAlternatingSumUsingSwapsSolution),
+        typeof(MaximumPointsActivatedWithOneAdditionSolution),
+        typeof(MinimizeMaximumComponentCostSolution),
+        typeof(PropertiesGraphSolution),
+        typeof(FindTheStringWithLCPSolution),
+        typeof(MinCostToConnectAllPointsSolution),
+        typeof(FindCriticalAndPseudoCriticalEdgesInMinimumSpanningTreeSolution),
+        typeof(ShortestPathVisitingAllNodesSolution),
     ];
 }

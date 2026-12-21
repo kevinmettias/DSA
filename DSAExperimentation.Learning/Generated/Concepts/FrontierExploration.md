@@ -374,6 +374,10 @@ strategies whose code reaches it, or both.
   - constraints: 2 <= numCourses <= 100; 0 <= prerequisites.length <= (numCourses * (numCourses - 1) / 2); prerequisites[i].length == 2; 0 <= ai, bi <= numCourses - 1; ai != bi; All the pairs [ai, bi] are unique.; The prerequisites graph has no cycles.; 1 <= queries.length <= 10^4; 0 <= ui, vi <= numCourses - 1; ui != vi
   - `CheckIfPrerequisiteByBreadthFirstSearchPerQuery` [no role] — judged 181, differential 3, execution only 0, not applicable 0, skipped 0, failed 0
 
+- **[Divide Nodes Into the Maximum Number of Groups](../Problems/divide-nodes-into-the-maximum-number-of-groups.md)** (`divide-nodes-into-the-maximum-number-of-groups`)
+  - constraints: 1 <= n <= 500; 1 <= edges.length <= 10^4; edges[i].length == 2; 1 <= ai, bi <= n; ai != bi; There is at most one edge between any pair of vertices.
+  - `MagnificentSetsByArrayAdjacencyBfs` [no role] — judged 83, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 - **[Find All Possible Recipes from Given Supplies](../Problems/find-all-possible-recipes-from-given-supplies.md)** (`find-all-possible-recipes-from-given-supplies`)
   - constraints: n == recipes.length == ingredients.length; 1 <= n <= 100; 1 <= ingredients[i].length, supplies.length <= 100; 1 <= recipes[i].length, ingredients[i][j].length, supplies[k].length <= 10; recipes[i], ingredients[i][j], and supplies[k] consist only of lowercase English letters.; All the values of recipes and supplies combined are unique.; Each ingredients[i] does not contain any duplicate values.
   - `FindAllRecipesByKahnsAlgorithm` [no role] — judged 68, differential 0, execution only 0, not applicable 0, skipped 35, failed 0
@@ -429,6 +433,10 @@ strategies whose code reaches it, or both.
 - **[Rotting Oranges](../Problems/rotting-oranges.md)** (`rotting-oranges`)
   - constraints: m == grid.length; n == grid[i].length; 1 <= m, n <= 10; grid[i][j] is 0, 1, or 2.
   - `OrangesRottingByMultiSourceBfs` [no role] — judged 96, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Shortest Path Visiting All Nodes](../Problems/shortest-path-visiting-all-nodes.md)** (`shortest-path-visiting-all-nodes`)
+  - constraints: n == graph.length; 1 <= n <= 12; 0 <= graph[i].length < n; graph[i] does not contain i.; If graph[a] contains b, then graph[b] contains a.; The input graph is always connected.
+  - `ShortestPathLengthByMutationQueue` [no role] — judged 52, differential 0, execution only 0, not applicable 0, skipped 11, failed 0
 
 - **[Shortest Path in Binary Matrix](../Problems/shortest-path-in-binary-matrix.md)** (`shortest-path-in-binary-matrix`)
   - constraints: n == grid.length; n == grid[i].length; 1 <= n <= 100; grid[i][j] is 0 or 1

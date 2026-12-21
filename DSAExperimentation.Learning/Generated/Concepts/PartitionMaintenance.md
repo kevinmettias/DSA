@@ -360,9 +360,21 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= n <= 50; 0 <= edges.length <= n * (n - 1) / 2; edges[i].length == 2; 0 <= ai, bi <= n - 1; ai != bi; There are no repeated edges.
   - `CountCompleteComponentsByDisjointSetTally` [no role] — judged 57, differential 0, execution only 0, not applicable 0, skipped 12, failed 0
 
+- **[Couples Holding Hands](../Problems/couples-holding-hands.md)** (`couples-holding-hands`)
+  - constraints: 2n == row.length; 2 <= n <= 30​​​​​​​; 0 <= row[i] < 2n; All the elements of row are unique.
+  - `MinSwapsByDisjointSet` [no role] — judged 77, differential 0, execution only 0, not applicable 0, skipped 2, failed 0
+
+- **[Find Critical and Pseudo-Critical Edges in Minimum Spanning Tree](../Problems/find-critical-and-pseudo-critical-edges-in-minimum-spanning-tree.md)** (`find-critical-and-pseudo-critical-edges-in-minimum-spanning-tree`)
+  - constraints: 2 <= n <= 100; 1 <= edges.length <= min(200, n * (n - 1) / 2); edges[i].length == 3; 0 <= ai < bi < n; 1 <= weighti <= 1000; All pairs (ai, bi) are distinct.
+  - `ClassifyEdgesByDisjointSet` [no role] — judged 22, differential 0, execution only 0, not applicable 0, skipped 33, failed 0
+
 - **[Find if Path Exists in Graph](../Problems/find-if-path-exists-in-graph.md)** (`find-if-path-exists-in-graph`)
   - constraints: 1 <= n <= 2 * 10^5; 0 <= edges.length <= 2 * 10^5; edges[i].length == 2; 0 <= ui, vi <= n - 1; ui != vi; 0 <= source, destination <= n - 1; There are no duplicate edges.; There are no self edges.
   - `HasPathByDisjointSet` [no role] — judged 6, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Find the String with LCP](../Problems/find-the-string-with-lcp.md)** (`find-the-string-with-lcp`)
+  - constraints: 1 <= n == lcp.length == lcp[i].length <= 1000; 0 <= lcp[i][j] <= n
+  - `ConstructByDisjointSet` [no role] — judged 75, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[GCD Sort of an Array](../Problems/gcd-sort-of-an-array.md)** (`gcd-sort-of-an-array`)
   - constraints: 1 <= nums.length <= 3 * 10^4; 2 <= nums[i] <= 10^5
@@ -371,6 +383,14 @@ strategies whose code reaches it, or both.
 - **[Graph Connectivity With Threshold](../Problems/graph-connectivity-with-threshold.md)** (`graph-connectivity-with-threshold`)
   - constraints: 2 <= n <= 10^4; 0 <= threshold <= n; 1 <= queries.length <= 10^5; queries[i].length == 2; 1 <= ai, bi <= cities; ai != bi
   - `AreConnectedByDisjointSet` [no role] — judged 63, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Greatest Common Divisor Traversal](../Problems/greatest-common-divisor-traversal.md)** (`greatest-common-divisor-traversal`)
+  - constraints: 1 <= nums.length <= 10^5; 1 <= nums[i] <= 10^5
+  - `CanTraverseAllPairsByPrimeFactorUnion` [no role] — judged 126, differential 0, execution only 0, not applicable 0, skipped 5, failed 0
+
+- **[Incremental Even-Weighted Cycle Queries](../Problems/incremental-even-weighted-cycle-queries.md)** (`incremental-even-weighted-cycle-queries`)
+  - constraints: 3 <= n <= 5 * 10^4; 1 <= edges.length <= 5 * 10^4; edges[i] = [ui, vi, wi]; 0 <= ui < vi < n; All edges are distinct.; wi = 0 or wi = 1
+  - `CountAddedEdgesByDisjointSetPrunedBfs` [no role] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Largest Component Size by Common Factor](../Problems/largest-component-size-by-common-factor.md)** (`largest-component-size-by-common-factor`)
   - constraints: 1 <= nums.length <= 2 * 10^4; 1 <= nums[i] <= 10^5; All the values of nums are unique.
@@ -384,9 +404,17 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= nums.length <= 10^5; 1 <= nums[i] <= 10^9; 1 <= limit <= 10^9
   - `LexicographicallySmallestArrayByDisjointSet` [no role] — judged 121, differential 0, execution only 0, not applicable 0, skipped 6, failed 0
 
+- **[Maximize Alternating Sum Using Swaps](../Problems/maximize-alternating-sum-using-swaps.md)** (`maximize-alternating-sum-using-swaps`)
+  - constraints: 2 <= nums.length <= 10^5; 1 <= nums[i] <= 10^9; 0 <= swaps.length <= 10^5; swaps[i] = [pi, qi]; 0 <= pi < qi <= nums.length - 1; [pi, qi] != [pj, qj]
+  - `MaximumAlternatingSumByDisjointSet` [no role] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 - **[Maximum Segment Sum After Removals](../Problems/maximum-segment-sum-after-removals.md)** (`maximum-segment-sum-after-removals`)
   - constraints: n == nums.length == removeQueries.length; 1 <= n <= 10^5; 1 <= nums[i] <= 10^9; 0 <= removeQueries[i] < n; All the values of removeQueries are unique.
   - `MaximumSegmentSumsByReverseTimeDisjointSet` [no role] — judged 80, differential 0, execution only 0, not applicable 0, skipped 3, failed 0
+
+- **[Min Cost to Connect All Points](../Problems/min-cost-to-connect-all-points.md)** (`min-cost-to-connect-all-points`)
+  - constraints: 1 <= points.length <= 1000; -10^6 <= xi, yi <= 10^6; All pairs (xi, yi) are distinct.
+  - `MinCostConnectPointsByKruskalMst` [no role] — judged 103, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Minimize Hamming Distance After Swap Operations](../Problems/minimize-hamming-distance-after-swap-operations.md)** (`minimize-hamming-distance-after-swap-operations`)
   - constraints: n == source.length == target.length; 1 <= n <= 10^5; 1 <= source[i], target[i] <= 10^5; 0 <= allowedSwaps.length <= 10^5; allowedSwaps[i].length == 2; 0 <= ai, bi <= n - 1; ai != bi
@@ -399,6 +427,10 @@ strategies whose code reaches it, or both.
 - **[Minimize Malware Spread II](../Problems/minimize-malware-spread-ii.md)** (`minimize-malware-spread-ii`)
   - constraints: n == graph.length; n == graph[i].length; 2 <= n <= 300; graph[i][j] is 0 or 1.; graph[i][j] == graph[j][i]; graph[i][i] == 1; 1 <= initial.length < n; 0 <= initial[i] <= n - 1; All the integers in initial are unique.
   - `MinMalwareSpreadByCleanComponentDisjointSet` [no role] — judged 75, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Minimize Maximum Component Cost](../Problems/minimize-maximum-component-cost.md)** (`minimize-maximum-component-cost`)
+  - constraints: 1 <= n <= 5 * 10^4; 0 <= edges.length <= 10^5; edges[i].length == 3; 0 <= ui, vi < n; 1 <= wi <= 10^6; 1 <= k <= n; The input graph is connected.
+  - `MinCostByUnionFind` [no role] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Minimum Cost Walk in Weighted Graph](../Problems/minimum-cost-walk-in-weighted-graph.md)** (`minimum-cost-walk-in-weighted-graph`)
   - constraints: 2 <= n <= 10^5; 0 <= edges.length <= 10^5; edges[i].length == 3; 0 <= ui, vi <= n - 1; ui != vi; 0 <= wi <= 10^5; 1 <= query.length <= 10^5; query[i].length == 2; 0 <= si, ti <= n - 1; si != ti
@@ -435,6 +467,10 @@ strategies whose code reaches it, or both.
 - **[Process Restricted Friend Requests](../Problems/process-restricted-friend-requests.md)** (`process-restricted-friend-requests`)
   - constraints: 2 <= n <= 1000; 0 <= restrictions.length <= 1000; restrictions[i].length == 2; 0 <= xi, yi <= n - 1; xi != yi; 1 <= requests.length <= 1000; requests[j].length == 2; 0 <= uj, vj <= n - 1; uj != vj
   - `FriendRequestsByDisjointSet` [no role] — judged 72, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Properties Graph](../Problems/properties-graph.md)** (`properties-graph`)
+  - constraints: 1 <= n == properties.length <= 100; 1 <= m == properties[i].length <= 100; 1 <= properties[i][j] <= 100; 1 <= k <= m
+  - `NumberOfComponentsByDisjointSet` [no role] — judged 91, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
 
 - **[Rank Transform of a Matrix](../Problems/rank-transform-of-a-matrix.md)** (`rank-transform-of-a-matrix`)
   - constraints: m == matrix.length; n == matrix[i].length; 1 <= m, n <= 500; -10^9 <= matrix[row][col] <= 10^9
@@ -481,6 +517,10 @@ strategies whose code reaches it, or both.
 - **[Find All People With Secret](../Problems/find-all-people-with-secret.md)** (`find-all-people-with-secret`)
   - constraints: 2 <= n <= 10^5; 1 <= meetings.length <= 10^5; meetings[i].length == 3; 0 <= xi, yi <= n - 1; xi != yi; 1 <= timei <= 10^5; 1 <= firstPerson <= n - 1
   - `FindAllPeopleByKeyedDisjointSet` [no role] — judged 84, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Maximum Points Activated with One Addition](../Problems/maximum-points-activated-with-one-addition.md)** (`maximum-points-activated-with-one-addition`)
+  - constraints: 1 <= points.length <= 10^5; points[i] = [xi, yi]; -10^9 <= xi, yi <= 10^9; points contains all distinct coordinates.
+  - `MaxActivatedByKeyedDisjointSet` [no role] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Most Stones Removed with Same Row or Column](../Problems/most-stones-removed-with-same-row-or-column.md)** (`most-stones-removed-with-same-row-or-column`)
   - constraints: 1 <= stones.length <= 1000; 0 <= xi, yi <= 10^4; No two stones are at the same coordinate point.
