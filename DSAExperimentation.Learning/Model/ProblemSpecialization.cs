@@ -884,6 +884,18 @@ using DSAExperimentation.LeetCode.Solutions.CountGoodNumbers;
 using DSAExperimentation.LeetCode.Solutions.NumberOfStepsToReduceANumberInBinaryRepresentationToOne;
 using DSAExperimentation.LeetCode.Solutions.CountArrayPairsDivisibleByK;
 using DSAExperimentation.LeetCode.Solutions.FindTheWinnerOfTheCircularGame;
+using DSAExperimentation.LeetCode.Solutions.ReverseLinkedList;
+using DSAExperimentation.LeetCode.Solutions.ReverseLinkedListII;
+using DSAExperimentation.LeetCode.Solutions.SwapNodesInPairs;
+using DSAExperimentation.LeetCode.Solutions.ReverseNodesInKGroup;
+using DSAExperimentation.LeetCode.Solutions.ReverseNodesInEvenLengthGroups;
+using DSAExperimentation.LeetCode.Solutions.PartitionList;
+using DSAExperimentation.LeetCode.Solutions.OddEvenLinkedList;
+using DSAExperimentation.LeetCode.Solutions.ReorderList;
+using DSAExperimentation.LeetCode.Solutions.RemoveNthNodeFromEndOfList;
+using DSAExperimentation.LeetCode.Solutions.MiddleOfTheLinkedList;
+using DSAExperimentation.LeetCode.Solutions.PalindromeLinkedList;
+using DSAExperimentation.LeetCode.Solutions.RotateList;
 
 namespace DSAExperimentation.Learning.Model;
 
@@ -6898,6 +6910,90 @@ internal static class ProblemSpecializations
             "O(n × stepSize) time, O(n) space",
             "Rotating the queue by one per counted friend aligns the next eliminated friend at the front, so dequeuing once eliminates it and resumes counting from the next survivor.",
             "List removal shifts the tail and costs O(n^2); the Josephus recurrence computes the survivor in O(n) without simulating the circle."),
+        CandidateDominanceEntry(
+            typeof(ReverseLinkedListSolution),
+            "Walk previous/current/next pointers, rewiring each current node's Next to the previous node before advancing",
+            "Reverse a singly linked list in place",
+            "O(n) time, O(1) space",
+            "Reversing a list is one linear pointer walk because each node only needs its successor saved before its link points backward.",
+            "Recursion uses O(n) call stack; copying values into an array and rebuilding allocates a second list."),
+        CandidateDominanceEntry(
+            typeof(ReverseLinkedListIISolution),
+            "Use a dummy head to reach the node before position left, then repeatedly move the next node to the front of the reversed segment until position right",
+            "Reverse the segment of a linked list between positions left and right",
+            "O(n) time, O(1) space",
+            "Head insertion within the fixed segment reverses it locally while leaving outside links untouched, requiring only one predecessor node.",
+            "Materializing the list into an array, reversing the slice, and rebuilding is easy but uses O(n) extra space."),
+        CandidateDominanceEntry(
+            typeof(SwapNodesInPairsSolution),
+            "Behind a dummy head, rewire each pair's two nodes and the previous tail to swap them, then advance by two",
+            "Swap every two adjacent nodes of a linked list and return its head",
+            "O(n) time, O(1) space",
+            "Pairs are disjoint, so rewiring three links per pair while advancing the tail visits every node once and needs no array.",
+            "Array round-tripping allocates and copies every value; recursion uses stack frames for each pair."),
+        CandidateDominanceEntry(
+            typeof(ReverseNodesInKGroupSolution),
+            "For each run of k remaining nodes, reverse the group's links in place and connect it to the previous tail, leaving fewer than k trailing nodes unchanged",
+            "Reverse every consecutive group of k nodes in a linked list",
+            "O(n) time, O(1) space",
+            "Each full k-node group can be reverse-wired locally with the preceding tail and the group's former head linking to the next group.",
+            "Copying values into an array and reversing each slice simplifies indexing but allocates O(n) memory."),
+        CandidateDominanceEntry(
+            typeof(ReverseNodesInEvenLengthGroupsSolution),
+            "Walk consecutive groups of lengths 1, 2, 3, ...; count each group's actual nodes and reverse only even-length groups by rewiring pointers",
+            "Reverse every even-length consecutive group in a linked list, where group sizes increase by one",
+            "O(n) time, O(1) extra space",
+            "Each group's true length is the minimum of its declared index and the remaining nodes, and only that length's parity decides whether pointer reversal runs.",
+            "Materializing node values into an array makes group boundaries explicit but uses O(n) space."),
+        CandidateDominanceEntry(
+            typeof(PartitionListSolution),
+            "Thread each visited node onto one of two chains depending on whether its value is below the pivot, then concatenate before-chain to after-chain",
+            "Partition a linked list around a value while preserving relative order on each side",
+            "O(n) time, O(1) space",
+            "A single walk onto two dummy-headed chains preserves order within each side, and splicing the two chains yields the required stable partition.",
+            "Copying into two filtered arrays and rebuilding allocates new nodes and O(n) space."),
+        CandidateDominanceEntry(
+            typeof(OddEvenLinkedListSolution),
+            "Maintain separate odd and even cursors over the original nodes, relinking each parity chain in place, then attach the even chain after the odd tail",
+            "Group nodes at odd indices before nodes at even indices preserving relative order",
+            "O(n) time, O(1) space",
+            "Indices alternate between the two chains as the walk advances, so relinking two cursors separates parity groups without allocation.",
+            "Buffering values into two lists and rebuilding a new list uses O(n) space."),
+        CandidateDominanceEntry(
+            typeof(ReorderListSolution),
+            "Find the midpoint with slow/fast pointers, reverse the second half in place, break the link, and interleave the two halves one node at a time",
+            "Reorder a linked list as first, last, second, second-last, and so on",
+            "O(n) time, O(1) space",
+            "Interleaving the first half forward with the reversed second half naturally yields the alternating end-to-middle order using the existing nodes.",
+            "Collecting nodes in a deque or array makes interleaving trivial but uses O(n) extra space."),
+        CandidateDominanceEntry(
+            typeof(RemoveNthNodeFromEndOfListSolution),
+            "Place a dummy head and advance a lead pointer n+1 steps ahead, then move both pointers together until the lead reaches the end and bypass the trail's next node",
+            "Remove the n-th node from the end of a linked list and return the head",
+            "O(n) time, O(1) space",
+            "Maintaining a fixed gap of n+1 links between lead and trail places the trail exactly one node before the target when the lead reaches null.",
+            "Materializing values into an array lets indexing remove the node directly but uses O(n) space; two full passes are also O(n) but traverse twice."),
+        CandidateDominanceEntry(
+            typeof(MiddleOfTheLinkedListSolution),
+            "Advance a fast pointer two steps for each slow pointer step; when fast reaches the end, slow is at the middle node",
+            "Find the middle node of a singly linked list",
+            "O(n) time, O(1) space",
+            "Relative speed two makes the slow pointer cover half the list exactly when the fast pointer covers all of it.",
+            "Counting the length first and walking half the distance is another O(n) pass; an array copy uses O(n) space."),
+        CandidateDominanceEntry(
+            typeof(PalindromeLinkedListSolution),
+            "Find the midpoint with fast/slow pointers, reverse the second half by pointer rewiring, compare the two halves, then reverse the second half back to restore the list",
+            "Decide whether a singly linked list reads the same forwards and backwards",
+            "O(n) time, O(1) space",
+            "Once the second half is reversed, comparing from the head and the reversed midpoint checks mirrored pairs; restoring the links keeps the input unchanged.",
+            "Pushing all values onto a stack and comparing popped values uses O(n) extra space; copying to an array makes random comparison easy but also uses O(n)."),
+        CandidateDominanceEntry(
+            typeof(RotateListSolution),
+            "Compute the list length and effective rotation k mod n, find the new tail, link the old tail back to the head, and break the new tail's link",
+            "Rotate a linked list to the right by k positions",
+            "O(n) time, O(1) space",
+            "A right rotation is a link from the old tail to the head plus a cut at position n - k, so one length pass and two pointer rewires rotate the list.",
+            "Copying node values into an array makes rotation indexing direct but uses O(n) extra space."),
         BoundaryEntry(
             typeof(HouseRobberIVSolution),
             "Binary search the smallest capability cap for which a greedy left-to-right scan can choose at least requiredHouseCount non-adjacent affordable houses",

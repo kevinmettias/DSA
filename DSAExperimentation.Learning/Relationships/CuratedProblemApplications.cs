@@ -872,6 +872,18 @@ using DSAExperimentation.LeetCode.Solutions.CountGoodNumbers;
 using DSAExperimentation.LeetCode.Solutions.NumberOfStepsToReduceANumberInBinaryRepresentationToOne;
 using DSAExperimentation.LeetCode.Solutions.CountArrayPairsDivisibleByK;
 using DSAExperimentation.LeetCode.Solutions.FindTheWinnerOfTheCircularGame;
+using DSAExperimentation.LeetCode.Solutions.ReverseLinkedList;
+using DSAExperimentation.LeetCode.Solutions.ReverseLinkedListII;
+using DSAExperimentation.LeetCode.Solutions.SwapNodesInPairs;
+using DSAExperimentation.LeetCode.Solutions.ReverseNodesInKGroup;
+using DSAExperimentation.LeetCode.Solutions.ReverseNodesInEvenLengthGroups;
+using DSAExperimentation.LeetCode.Solutions.PartitionList;
+using DSAExperimentation.LeetCode.Solutions.OddEvenLinkedList;
+using DSAExperimentation.LeetCode.Solutions.ReorderList;
+using DSAExperimentation.LeetCode.Solutions.RemoveNthNodeFromEndOfList;
+using DSAExperimentation.LeetCode.Solutions.MiddleOfTheLinkedList;
+using DSAExperimentation.LeetCode.Solutions.PalindromeLinkedList;
+using DSAExperimentation.LeetCode.Solutions.RotateList;
 using DSAExperimentation.Learning.Concepts;
 using DSAExperimentation.Learning.Model;
 
@@ -2978,6 +2990,30 @@ internal static class CuratedProblemApplications
         "DSAExperimentation.LeetCode.Solutions/CountArrayPairsDivisibleByK/CountArrayPairsDivisibleByKSolution.cs";
     private const string WinnerCircularSource =
         "DSAExperimentation.LeetCode.Solutions/FindTheWinnerOfTheCircularGame/FindTheWinnerOfTheCircularGameSolution.cs";
+    private const string ReverseListSource =
+        "DSAExperimentation.LeetCode.Solutions/ReverseLinkedList/ReverseLinkedListSolution.cs";
+    private const string ReverseListIISource =
+        "DSAExperimentation.LeetCode.Solutions/ReverseLinkedListII/ReverseLinkedListIISolution.cs";
+    private const string SwapPairsSource =
+        "DSAExperimentation.LeetCode.Solutions/SwapNodesInPairs/SwapNodesInPairsSolution.cs";
+    private const string ReverseKGroupSource =
+        "DSAExperimentation.LeetCode.Solutions/ReverseNodesInKGroup/ReverseNodesInKGroupSolution.cs";
+    private const string ReverseEvenGroupsSource =
+        "DSAExperimentation.LeetCode.Solutions/ReverseNodesInEvenLengthGroups/ReverseNodesInEvenLengthGroupsSolution.cs";
+    private const string PartitionListSource =
+        "DSAExperimentation.LeetCode.Solutions/PartitionList/PartitionListSolution.cs";
+    private const string OddEvenListSource =
+        "DSAExperimentation.LeetCode.Solutions/OddEvenLinkedList/OddEvenLinkedListSolution.cs";
+    private const string ReorderListSource =
+        "DSAExperimentation.LeetCode.Solutions/ReorderList/ReorderListSolution.cs";
+    private const string RemoveNthSource =
+        "DSAExperimentation.LeetCode.Solutions/RemoveNthNodeFromEndOfList/RemoveNthNodeFromEndOfListSolution.cs";
+    private const string MiddleListSource =
+        "DSAExperimentation.LeetCode.Solutions/MiddleOfTheLinkedList/MiddleOfTheLinkedListSolution.cs";
+    private const string PalindromeListSource =
+        "DSAExperimentation.LeetCode.Solutions/PalindromeLinkedList/PalindromeLinkedListSolution.cs";
+    private const string RotateListSource =
+        "DSAExperimentation.LeetCode.Solutions/RotateList/RotateListSolution.cs";
 
     internal static IReadOnlyList<Relationship> All { get; } =
     [
@@ -7732,6 +7768,73 @@ internal static class CuratedProblemApplications
             typeof(AdversarialSearch),
             AdversarialSearch.CircleCountingElimination,
             WinnerCircularSource),
+        Relationship.ReducesTo(
+            (typeof(ReverseLinkedListSolution), nameof(ReverseLinkedListSolution.ReverseListByIterativeRewire)),
+            typeof(CandidateDominance),
+            CandidateDominance.PointerReversal,
+            ReverseListSource),
+        Relationship.ReducesTo(
+            (typeof(ReverseLinkedListIISolution),
+                nameof(ReverseLinkedListIISolution.ReverseBetweenByHeadInsertion)),
+            typeof(CandidateDominance),
+            CandidateDominance.PointerReversal,
+            ReverseListIISource),
+        Relationship.ReducesTo(
+            (typeof(SwapNodesInPairsSolution), nameof(SwapNodesInPairsSolution.SwapPairsByPointerRewiring)),
+            typeof(CandidateDominance),
+            CandidateDominance.PointerReversal,
+            SwapPairsSource),
+        Relationship.ReducesTo(
+            (typeof(ReverseNodesInKGroupSolution),
+                nameof(ReverseNodesInKGroupSolution.ReverseKGroupByPointerReversal)),
+            typeof(CandidateDominance),
+            CandidateDominance.PointerReversal,
+            ReverseKGroupSource),
+        Relationship.ReducesTo(
+            (typeof(ReverseNodesInEvenLengthGroupsSolution),
+                nameof(ReverseNodesInEvenLengthGroupsSolution.ReverseEvenLengthGroupsByPointerReversal)),
+            typeof(CandidateDominance),
+            CandidateDominance.PointerReversal,
+            ReverseEvenGroupsSource),
+        Relationship.ReducesTo(
+            (typeof(PartitionListSolution), nameof(PartitionListSolution.PartitionByPointerSplice)),
+            typeof(CandidateDominance),
+            CandidateDominance.PointerStableGrouping,
+            PartitionListSource),
+        Relationship.ReducesTo(
+            (typeof(OddEvenLinkedListSolution),
+                nameof(OddEvenLinkedListSolution.GroupOddEvenByInPlaceRewire)),
+            typeof(CandidateDominance),
+            CandidateDominance.PointerStableGrouping,
+            OddEvenListSource),
+        Relationship.ReducesTo(
+            (typeof(ReorderListSolution), nameof(ReorderListSolution.ReorderByReverseAndMergeInPlace)),
+            typeof(CandidateDominance),
+            CandidateDominance.SplitReverseInterleave,
+            ReorderListSource),
+        Relationship.ReducesTo(
+            (typeof(RemoveNthNodeFromEndOfListSolution),
+                nameof(RemoveNthNodeFromEndOfListSolution.RemoveByTwoRunner)),
+            typeof(CandidateDominance),
+            CandidateDominance.GapWindowPointers,
+            RemoveNthSource),
+        Relationship.ReducesTo(
+            (typeof(MiddleOfTheLinkedListSolution),
+                nameof(MiddleOfTheLinkedListSolution.MiddleNodeBySlowFastTwoPointer)),
+            typeof(CandidateDominance),
+            CandidateDominance.FastSlowMidpoint,
+            MiddleListSource),
+        Relationship.ReducesTo(
+            (typeof(PalindromeLinkedListSolution),
+                nameof(PalindromeLinkedListSolution.IsPalindromeByFastSlowReversal)),
+            typeof(CandidateDominance),
+            CandidateDominance.MirrorPointerScan,
+            PalindromeListSource),
+        Relationship.ReducesTo(
+            (typeof(RotateListSolution), nameof(RotateListSolution.RotateRightByPointerRewire)),
+            typeof(CandidateDominance),
+            CandidateDominance.PointerRingRotation,
+            RotateListSource),
     ];
 
     private static Relationship Memoized(

@@ -26,6 +26,14 @@ group under the concept's variations, each named for the order it keeps.
 
 - [Max Chunks To Make Sorted II](https://leetcode.com/problems/max-chunks-to-make-sorted-ii/) · [study page](../Problems/max-chunks-to-make-sorted-ii.md)
 
+### Fast-slow midpoint
+
+- [Middle of the Linked List](https://leetcode.com/problems/middle-of-the-linked-list/) · [study page](../Problems/middle-of-the-linked-list.md)
+
+### Gap-window pointers
+
+- [Remove Nth Node From End of List](https://leetcode.com/problems/remove-nth-node-from-end-of-list/) · [study page](../Problems/remove-nth-node-from-end-of-list.md)
+
 ### Histogram span
 
 - [Beautiful Towers I](https://leetcode.com/problems/beautiful-towers-i/) · [study page](../Problems/beautiful-towers-i.md)
@@ -55,6 +63,7 @@ group under the concept's variations, each named for the order it keeps.
 
 ### Mirror-pointer scan
 
+- [Palindrome Linked List](https://leetcode.com/problems/palindrome-linked-list/) · [study page](../Problems/palindrome-linked-list.md)
 - [Valid Palindrome](https://leetcode.com/problems/valid-palindrome/) · [study page](../Problems/valid-palindrome.md)
 - [Valid Palindrome II](https://leetcode.com/problems/valid-palindrome-ii/) · [study page](../Problems/valid-palindrome-ii.md)
 
@@ -108,6 +117,23 @@ group under the concept's variations, each named for the order it keeps.
 - [Remove Duplicates from Sorted List II](https://leetcode.com/problems/remove-duplicates-from-sorted-list-ii/) · [study page](../Problems/remove-duplicates-from-sorted-list-ii.md)
 - [Remove Linked List Elements](https://leetcode.com/problems/remove-linked-list-elements/) · [study page](../Problems/remove-linked-list-elements.md)
 
+### Pointer reversal
+
+- [Reverse Linked List](https://leetcode.com/problems/reverse-linked-list/) · [study page](../Problems/reverse-linked-list.md)
+- [Reverse Linked List II](https://leetcode.com/problems/reverse-linked-list-ii/) · [study page](../Problems/reverse-linked-list-ii.md)
+- [Reverse Nodes in Even Length Groups](https://leetcode.com/problems/reverse-nodes-in-even-length-groups/) · [study page](../Problems/reverse-nodes-in-even-length-groups.md)
+- [Reverse Nodes in k-Group](https://leetcode.com/problems/reverse-nodes-in-k-group/) · [study page](../Problems/reverse-nodes-in-k-group.md)
+- [Swap Nodes in Pairs](https://leetcode.com/problems/swap-nodes-in-pairs/) · [study page](../Problems/swap-nodes-in-pairs.md)
+
+### Pointer ring rotation
+
+- [Rotate List](https://leetcode.com/problems/rotate-list/) · [study page](../Problems/rotate-list.md)
+
+### Pointer stable grouping
+
+- [Odd Even Linked List](https://leetcode.com/problems/odd-even-linked-list/) · [study page](../Problems/odd-even-linked-list.md)
+- [Partition List](https://leetcode.com/problems/partition-list/) · [study page](../Problems/partition-list.md)
+
 ### Sorted difference greedy
 
 - [Two City Scheduling](https://leetcode.com/problems/two-city-scheduling/) · [study page](../Problems/two-city-scheduling.md)
@@ -139,6 +165,10 @@ group under the concept's variations, each named for the order it keeps.
 - [3Sum](https://leetcode.com/problems/3sum/) · [study page](../Problems/3sum.md)
 - [3Sum Closest](https://leetcode.com/problems/3sum-closest/) · [study page](../Problems/3sum-closest.md)
 - [3Sum With Multiplicity](https://leetcode.com/problems/3sum-with-multiplicity/) · [study page](../Problems/3sum-with-multiplicity.md)
+
+### Split-reverse-interleave
+
+- [Reorder List](https://leetcode.com/problems/reorder-list/) · [study page](../Problems/reorder-list.md)
 
 ### Stable write compaction
 

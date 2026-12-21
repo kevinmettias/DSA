@@ -169,6 +169,7 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Maximum Width Ramp](maximum-width-ramp.md) — Find the maximum width ramp where nums[i] <= nums[j]
 - [Maximum and Minimum Sums of at Most Size K Subarrays](maximum-and-minimum-sums-of-at-most-size-k-subarrays.md) — Sum subarray maximums and minimums for all subarrays up to length k
 - [Merge Two Sorted Lists](merge-two-sorted-lists.md) — Merge two sorted singly linked lists into one sorted list reusing existing nodes
+- [Middle of the Linked List](middle-of-the-linked-list.md) — Find the middle node of a singly linked list
 - [Minimum Cost Tree From Leaf Values](minimum-cost-tree-from-leaf-values.md) — Minimize the internal-node product cost of a binary tree from leaf values
 - [Minimum Number of Arrows to Burst Balloons](minimum-number-of-arrows-to-burst-balloons.md) — Find the fewest arrow points needed to burst every interval
 - [Minimum Number of Moves to Seat Everyone](minimum-number-of-moves-to-seat-everyone.md) — Minimize total movement to seat every student in a distinct seat
@@ -180,8 +181,11 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Next Greater Node In Linked List](next-greater-node-in-linked-list.md) — Return the next greater node value for every node in a linked list
 - [Non-overlapping Intervals](non-overlapping-intervals.md) — Find the minimum number of intervals to remove to make the rest pairwise non-overlapping
 - [Number of Visible People in a Queue](number-of-visible-people-in-a-queue.md) — Count how many people each person can see to the right
+- [Odd Even Linked List](odd-even-linked-list.md) — Group nodes at odd indices before nodes at even indices preserving relative order
 - [Online Stock Span](online-stock-span.md) — Report the number of consecutive days at or below each new price
+- [Palindrome Linked List](palindrome-linked-list.md) — Decide whether a singly linked list reads the same forwards and backwards
 - [Partition Labels](partition-labels.md) — Split a string into the fewest partitions so no letter appears in more than one partition
+- [Partition List](partition-list.md) — Partition a linked list around a value while preserving relative order on each side
 - [Remove Duplicate Letters](remove-duplicate-letters.md) — Build the lexicographically smallest subsequence containing every distinct letter once
 - [Remove Duplicates from Sorted Array](remove-duplicates-from-sorted-array.md) — Remove duplicates from a sorted array in place and return the new length
 - [Remove Duplicates from Sorted Array II](remove-duplicates-from-sorted-array-ii.md) — Remove duplicates from a sorted array so each value occurs at most twice in place
@@ -190,8 +194,15 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Remove K Digits](remove-k-digits.md) — Remove k digits to form the smallest possible number
 - [Remove Linked List Elements](remove-linked-list-elements.md) — Remove all nodes with a given value from a linked list
 - [Remove Nodes From Linked List](remove-nodes-from-linked-list.md) — Remove linked-list nodes that have a strictly greater node to their right
+- [Remove Nth Node From End of List](remove-nth-node-from-end-of-list.md) — Remove the n-th node from the end of a linked list and return the head
+- [Reorder List](reorder-list.md) — Reorder a linked list as first, last, second, second-last, and so on
 - [Replace Non-Coprime Numbers in Array](replace-non-coprime-numbers-in-array.md) — Replace adjacent non-coprime numbers by their LCM until every adjacent pair is coprime
+- [Reverse Linked List](reverse-linked-list.md) — Reverse a singly linked list in place
+- [Reverse Linked List II](reverse-linked-list-ii.md) — Reverse the segment of a linked list between positions left and right
+- [Reverse Nodes in Even Length Groups](reverse-nodes-in-even-length-groups.md) — Reverse every even-length consecutive group in a linked list, where group sizes increase by one
+- [Reverse Nodes in k-Group](reverse-nodes-in-k-group.md) — Reverse every consecutive group of k nodes in a linked list
 - [Robot Collisions](robot-collisions.md) — Report the surviving healths after all collisions between right-moving and left-moving robots
+- [Rotate List](rotate-list.md) — Rotate a linked list to the right by k positions
 - [Shortest Subarray with Sum at Least K](shortest-subarray-with-sum-at-least-k.md) — Find the shortest subarray reaching the target sum even with negative elements
 - [Sliding Window Maximum](sliding-window-maximum.md) — Report the maximum of every fixed-size window in one pass
 - [Smallest K-Length Subsequence With Occurrences of a Letter](smallest-k-length-subsequence-with-occurrences-of-a-letter.md) — Find the lexicographically smallest subsequence of fixed length containing at least a required count of one letter
@@ -202,6 +213,7 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Sum of Subarray Minimums](sum-of-subarray-minimums.md) — Sum the minimum of every subarray modulo a prime
 - [Sum of Subarray Ranges](sum-of-subarray-ranges.md) — Sum max minus min over every subarray
 - [Sum of Total Strength of Wizards](sum-of-total-strength-of-wizards.md) — Sum each subarray's minimum times its total strength
+- [Swap Nodes in Pairs](swap-nodes-in-pairs.md) — Swap every two adjacent nodes of a linked list and return its head
 - [The Number of Weak Characters in the Game](the-number-of-weak-characters-in-the-game.md) — Count characters beaten strictly on both attack and defense by some other character
 - [Trapping Rain Water](trapping-rain-water.md) — Sum the water trapped above every bar between taller bounding walls
 - [Two City Scheduling](two-city-scheduling.md) — Assign exactly half of the people to each of two cities at minimum total cost
@@ -1447,6 +1459,7 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Merge Intervals](merge-intervals.md) (`merge-intervals`) · takes [Ordered set](../Concepts/OrderedSet.md) / Nearest value
 - [Merge k Sorted Lists](merge-k-sorted-lists.md) (`merge-k-sorted-lists`) · takes [Priority queue](../Concepts/PriorityQueue.md) / Merged streams
 - [Merge Two Sorted Lists](merge-two-sorted-lists.md) (`merge-two-sorted-lists`) · takes [Candidate dominance](../Concepts/CandidateDominance.md) / Sorted merge selection
+- [Middle of the Linked List](middle-of-the-linked-list.md) (`middle-of-the-linked-list`) · takes [Candidate dominance](../Concepts/CandidateDominance.md) / Fast-slow midpoint
 - [Min Cost Climbing Stairs](min-cost-climbing-stairs.md) (`min-cost-climbing-stairs`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Min Cost to Connect All Points](min-cost-to-connect-all-points.md) (`min-cost-to-connect-all-points`) · takes [Equivalence partition](../Concepts/PartitionMaintenance.md) / Dense identities
 - [Min Stack](min-stack.md) (`min-stack`) · takes [Range aggregation](../Concepts/RangeAggregation.md) / Stack prefix aggregate
@@ -1596,6 +1609,7 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Number of Ways to Reorder Array to Get Same BST](number-of-ways-to-reorder-array-to-get-same-bst.md) (`number-of-ways-to-reorder-array-to-get-same-bst`) · takes [Tree fold](../Concepts/TreeFold.md) / Subtree ordering count
 - [Number of Ways to Wear Different Hats to Each Other](number-of-ways-to-wear-different-hats-to-each-other.md) (`number-of-ways-to-wear-different-hats-to-each-other`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Odd Even Jump](odd-even-jump.md) (`odd-even-jump`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dense states
+- [Odd Even Linked List](odd-even-linked-list.md) (`odd-even-linked-list`) · takes [Candidate dominance](../Concepts/CandidateDominance.md) / Pointer stable grouping
 - [Online Election](online-election.md) (`online-election`) · takes [Monotone boundary search](../Concepts/MonotoneBoundarySearch.md) / Explicit sorted sequence
 - [Online Majority Element In Subarray](online-majority-element-in-subarray.md) (`online-majority-element-in-subarray`) · takes [Monotone boundary search](../Concepts/MonotoneBoundarySearch.md) / Explicit sorted sequence
 - [Online Stock Span](online-stock-span.md) (`online-stock-span`) · takes [Candidate dominance](../Concepts/CandidateDominance.md) / Next-greater resolution
@@ -1604,6 +1618,7 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Orderly Queue](orderly-queue.md) (`orderly-queue`) · takes [Suffix text index](../Concepts/SuffixTextIndex.md) / Sorted suffixes
 - [Pacific Atlantic Water Flow](pacific-atlantic-water-flow.md) (`pacific-atlantic-water-flow`) · takes [Frontier exploration](../Concepts/FrontierExploration.md) / Level order
 - [Painting a Grid With Three Different Colors](painting-a-grid-with-three-different-colors.md) (`painting-a-grid-with-three-different-colors`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
+- [Palindrome Linked List](palindrome-linked-list.md) (`palindrome-linked-list`) · takes [Candidate dominance](../Concepts/CandidateDominance.md) / Mirror-pointer scan
 - [Palindrome Pairs](palindrome-pairs.md) (`palindrome-pairs`) · takes [Prefix key index](../Concepts/PrefixKeyIndex.md) / Packed slots
 - [Palindrome Partitioning](palindrome-partitioning.md) (`palindrome-partitioning`) · takes [Backtracking search](../Concepts/BacktrackingSearch.md) / Every solution
 - [Palindrome Partitioning II](palindrome-partitioning-ii.md) (`palindrome-partitioning-ii`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
@@ -1619,6 +1634,7 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Partition Array into Two Equal Product Subsets](partition-array-into-two-equal-product-subsets.md) (`partition-array-into-two-equal-product-subsets`) · takes [Backtracking search](../Concepts/BacktrackingSearch.md) / First solution
 - [Partition Equal Subset Sum](partition-equal-subset-sum.md) (`partition-equal-subset-sum`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Partition Labels](partition-labels.md) (`partition-labels`) · takes [Candidate dominance](../Concepts/CandidateDominance.md) / Interval boundary sweep
+- [Partition List](partition-list.md) (`partition-list`) · takes [Candidate dominance](../Concepts/CandidateDominance.md) / Pointer stable grouping
 - [Partition String ](partition-string.md) (`partition-string`) · takes [Sliding-window maintenance](../Concepts/SlidingWindowMaintenance.md) / Seen-segment reset
 - [Partition to K Equal Sum Subsets](partition-to-k-equal-sum-subsets.md) (`partition-to-k-equal-sum-subsets`) · takes [Backtracking search](../Concepts/BacktrackingSearch.md) / First solution
 - [Path Existence Queries in a Graph I](path-existence-queries-in-a-graph-i.md) (`path-existence-queries-in-a-graph-i`) · takes [Equivalence partition](../Concepts/PartitionMaintenance.md) / Dense identities
@@ -1680,17 +1696,24 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Remove Linked List Elements](remove-linked-list-elements.md) (`remove-linked-list-elements`) · takes [Candidate dominance](../Concepts/CandidateDominance.md) / Pointer relink compaction
 - [Remove Max Number of Edges to Keep Graph Fully Traversable](remove-max-number-of-edges-to-keep-graph-fully-traversable.md) (`remove-max-number-of-edges-to-keep-graph-fully-traversable`) · takes [Equivalence partition](../Concepts/PartitionMaintenance.md) / Dense identities
 - [Remove Nodes From Linked List](remove-nodes-from-linked-list.md) (`remove-nodes-from-linked-list`) · takes [Candidate dominance](../Concepts/CandidateDominance.md) / Next-greater resolution
+- [Remove Nth Node From End of List](remove-nth-node-from-end-of-list.md) (`remove-nth-node-from-end-of-list`) · takes [Candidate dominance](../Concepts/CandidateDominance.md) / Gap-window pointers
 - [Remove Outermost Parentheses](remove-outermost-parentheses.md) (`remove-outermost-parentheses`) · takes [Prefix difference](../Concepts/PrefixDifference.md) / Depth-layer projection
 - [Remove Sub-Folders from the Filesystem](remove-sub-folders-from-the-filesystem.md) (`remove-sub-folders-from-the-filesystem`) · takes [Prefix key index](../Concepts/PrefixKeyIndex.md) / Sorted path keys
 - [Remove Zero Sum Consecutive Nodes from Linked List](remove-zero-sum-consecutive-nodes-from-linked-list.md) (`remove-zero-sum-consecutive-nodes-from-linked-list`) · takes [Prefix difference](../Concepts/PrefixDifference.md) / Prefix totals
+- [Reorder List](reorder-list.md) (`reorder-list`) · takes [Candidate dominance](../Concepts/CandidateDominance.md) / Split-reverse-interleave
 - [Repeated DNA Sequences](repeated-dna-sequences.md) (`repeated-dna-sequences`) · takes [Sliding-window maintenance](../Concepts/SlidingWindowMaintenance.md) / Fixed-size window
 - [Repeated String Match](repeated-string-match.md) (`repeated-string-match`) · takes [Suffix text index](../Concepts/SuffixTextIndex.md) / Prefix-function borders
 - [Repeated Substring Pattern](repeated-substring-pattern.md) (`repeated-substring-pattern`) · takes [Suffix text index](../Concepts/SuffixTextIndex.md) / Prefix-function borders
 - [Replace Non-Coprime Numbers in Array](replace-non-coprime-numbers-in-array.md) (`replace-non-coprime-numbers-in-array`) · takes [Candidate dominance](../Concepts/CandidateDominance.md) / Monotone selection
 - [Replace Words](replace-words.md) (`replace-words`) · takes [Prefix key index](../Concepts/PrefixKeyIndex.md) / Packed slots
+- [Reverse Linked List](reverse-linked-list.md) (`reverse-linked-list`) · takes [Candidate dominance](../Concepts/CandidateDominance.md) / Pointer reversal
+- [Reverse Linked List II](reverse-linked-list-ii.md) (`reverse-linked-list-ii`) · takes [Candidate dominance](../Concepts/CandidateDominance.md) / Pointer reversal
+- [Reverse Nodes in Even Length Groups](reverse-nodes-in-even-length-groups.md) (`reverse-nodes-in-even-length-groups`) · takes [Candidate dominance](../Concepts/CandidateDominance.md) / Pointer reversal
+- [Reverse Nodes in k-Group](reverse-nodes-in-k-group.md) (`reverse-nodes-in-k-group`) · takes [Candidate dominance](../Concepts/CandidateDominance.md) / Pointer reversal
 - [Reverse Pairs](reverse-pairs.md) (`reverse-pairs`) · takes [Range aggregation](../Concepts/RangeAggregation.md) / Low-bit blocks
 - [Reverse Substrings Between Each Pair of Parentheses](reverse-substrings-between-each-pair-of-parentheses.md) (`reverse-substrings-between-each-pair-of-parentheses`) · takes [Tree fold](../Concepts/TreeFold.md) / Nested-scope reversal
 - [Robot Collisions](robot-collisions.md) (`robot-collisions`) · takes [Candidate dominance](../Concepts/CandidateDominance.md) / Stack collision resolution
+- [Rotate List](rotate-list.md) (`rotate-list`) · takes [Candidate dominance](../Concepts/CandidateDominance.md) / Pointer ring rotation
 - [Rotate String](rotate-string.md) (`rotate-string`) · takes [Suffix text index](../Concepts/SuffixTextIndex.md) / Prefix-function borders
 - [Rotting Oranges](rotting-oranges.md) (`rotting-oranges`) · takes [Frontier exploration](../Concepts/FrontierExploration.md) / Level order
 - [Russian Doll Envelopes](russian-doll-envelopes.md) (`russian-doll-envelopes`) · takes [Monotone boundary search](../Concepts/MonotoneBoundarySearch.md) / Explicit sorted sequence
@@ -1791,6 +1814,7 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Super Egg Drop](super-egg-drop.md) (`super-egg-drop`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Super Pow](super-pow.md) (`super-pow`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Digit-Horner exponentiation
 - [Surrounded Regions](surrounded-regions.md) (`surrounded-regions`) · takes [Frontier exploration](../Concepts/FrontierExploration.md) / Level order
+- [Swap Nodes in Pairs](swap-nodes-in-pairs.md) (`swap-nodes-in-pairs`) · takes [Candidate dominance](../Concepts/CandidateDominance.md) / Pointer reversal
 - [Swim in Rising Water](swim-in-rising-water.md) (`swim-in-rising-water`) · takes [Shortest-path relaxation](../Concepts/ShortestPathRelaxation.md) / Priority relaxation
 - [Tallest Billboard](tallest-billboard.md) (`tallest-billboard`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Target Sum](target-sum.md) (`target-sum`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states

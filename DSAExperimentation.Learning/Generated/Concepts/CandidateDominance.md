@@ -185,6 +185,18 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= arr.length <= 2000; 0 <= arr[i] <= 10^8
   - `MaxChunksByMonotonicStackMerge` [no role] — judged 148, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
 
+### Fast-slow midpoint
+
+- **[Middle of the Linked List](../Problems/middle-of-the-linked-list.md)** (`middle-of-the-linked-list`)
+  - constraints: The number of nodes in the list is in the range [1, 100].; 1 <= Node.val <= 100
+  - `MiddleNodeBySlowFastTwoPointer` [no role] — judged 72, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+### Gap-window pointers
+
+- **[Remove Nth Node From End of List](../Problems/remove-nth-node-from-end-of-list.md)** (`remove-nth-node-from-end-of-list`)
+  - constraints: The number of nodes in the list is sz.; 1 <= sz <= 30; 0 <= Node.val <= 100; 1 <= n <= sz
+  - `RemoveByTwoRunner` [no role] — judged 79, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 ### Histogram span
 
 - **[Beautiful Towers I](../Problems/beautiful-towers-i.md)** (`beautiful-towers-i`)
@@ -264,6 +276,10 @@ strategies whose code reaches it, or both.
   - `EraseOverlapIntervalsBySortThenGreedy` [no role] — judged 104, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Mirror-pointer scan
+
+- **[Palindrome Linked List](../Problems/palindrome-linked-list.md)** (`palindrome-linked-list`)
+  - constraints: The number of nodes in the list is in the range [1, 10^5].; 0 <= Node.val <= 9
+  - `IsPalindromeByFastSlowReversal` [no role] — judged 91, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Valid Palindrome](../Problems/valid-palindrome.md)** (`valid-palindrome`)
   - constraints: 1 <= s.length <= 2 * 10^5; s consists only of printable ASCII characters.
@@ -423,6 +439,44 @@ strategies whose code reaches it, or both.
   - constraints: The number of nodes in the list is in the range [0, 10^4].; 1 <= Node.val <= 50; 0 <= val <= 50
   - `RemoveElementsByDummyHeadSplice` [no role] — judged 114, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
 
+### Pointer reversal
+
+- **[Reverse Linked List](../Problems/reverse-linked-list.md)** (`reverse-linked-list`)
+  - constraints: The number of nodes in the list is the range [0, 5000].; -5000 <= Node.val <= 5000
+  - `ReverseListByIterativeRewire` [no role] — judged 84, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Reverse Linked List II](../Problems/reverse-linked-list-ii.md)** (`reverse-linked-list-ii`)
+  - constraints: The number of nodes in the list is n.; 1 <= n <= 500; -500 <= Node.val <= 500; 1 <= left <= right <= n
+  - `ReverseBetweenByHeadInsertion` [no role] — judged 99, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Reverse Nodes in Even Length Groups](../Problems/reverse-nodes-in-even-length-groups.md)** (`reverse-nodes-in-even-length-groups`)
+  - constraints: The number of nodes in the list is in the range [1, 10^5].; 0 <= Node.val <= 10^5
+  - `ReverseEvenLengthGroupsByPointerReversal` [no role] — judged 98, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Reverse Nodes in k-Group](../Problems/reverse-nodes-in-k-group.md)** (`reverse-nodes-in-k-group`)
+  - constraints: The number of nodes in the list is n.; 1 <= k <= n <= 5000; 0 <= Node.val <= 1000
+  - `ReverseKGroupByPointerReversal` [no role] — judged 108, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Swap Nodes in Pairs](../Problems/swap-nodes-in-pairs.md)** (`swap-nodes-in-pairs`)
+  - constraints: The number of nodes in the list is in the range [0, 100].; 0 <= Node.val <= 100
+  - `SwapPairsByPointerRewiring` [no role] — judged 84, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+### Pointer ring rotation
+
+- **[Rotate List](../Problems/rotate-list.md)** (`rotate-list`)
+  - constraints: The number of nodes in the list is in the range [0, 500].; -100 <= Node.val <= 100; 0 <= k <= 2 * 10^9
+  - `RotateRightByPointerRewire` [no role] — judged 99, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
+
+### Pointer stable grouping
+
+- **[Odd Even Linked List](../Problems/odd-even-linked-list.md)** (`odd-even-linked-list`)
+  - constraints: The number of nodes in the linked list is in the range [0, 10^4].; -10^6 <= Node.val <= 10^6
+  - `GroupOddEvenByInPlaceRewire` [no role] — judged 86, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Partition List](../Problems/partition-list.md)** (`partition-list`)
+  - constraints: The number of nodes in the list is in the range [0, 200].; -100 <= Node.val <= 100; -200 <= x <= 200
+  - `PartitionByPointerSplice` [no role] — judged 98, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 ### Sorted difference greedy
 
 - **[Two City Scheduling](../Problems/two-city-scheduling.md)** (`two-city-scheduling`)
@@ -480,6 +534,12 @@ strategies whose code reaches it, or both.
 - **[3Sum With Multiplicity](../Problems/3sum-with-multiplicity.md)** (`3sum-with-multiplicity`)
   - constraints: 3 <= arr.length <= 3000; 0 <= arr[i] <= 100; 0 <= target <= 300
   - `CountTripletsByMergeSortTwoPointers` [no role] — judged 84, differential 0, execution only 0, not applicable 0, skipped 2, failed 0
+
+### Split-reverse-interleave
+
+- **[Reorder List](../Problems/reorder-list.md)** (`reorder-list`)
+  - constraints: The number of nodes in the list is in the range [1, 5 * 10^4].; 1 <= Node.val <= 1000
+  - `ReorderByReverseAndMergeInPlace` [no role] — judged 2, differential 0, execution only 65, not applicable 0, skipped 0, failed 0
 
 ### Stable write compaction
 

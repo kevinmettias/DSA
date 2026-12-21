@@ -872,6 +872,18 @@ using DSAExperimentation.LeetCode.Solutions.CountGoodNumbers;
 using DSAExperimentation.LeetCode.Solutions.NumberOfStepsToReduceANumberInBinaryRepresentationToOne;
 using DSAExperimentation.LeetCode.Solutions.CountArrayPairsDivisibleByK;
 using DSAExperimentation.LeetCode.Solutions.FindTheWinnerOfTheCircularGame;
+using DSAExperimentation.LeetCode.Solutions.ReverseLinkedList;
+using DSAExperimentation.LeetCode.Solutions.ReverseLinkedListII;
+using DSAExperimentation.LeetCode.Solutions.SwapNodesInPairs;
+using DSAExperimentation.LeetCode.Solutions.ReverseNodesInKGroup;
+using DSAExperimentation.LeetCode.Solutions.ReverseNodesInEvenLengthGroups;
+using DSAExperimentation.LeetCode.Solutions.PartitionList;
+using DSAExperimentation.LeetCode.Solutions.OddEvenLinkedList;
+using DSAExperimentation.LeetCode.Solutions.ReorderList;
+using DSAExperimentation.LeetCode.Solutions.RemoveNthNodeFromEndOfList;
+using DSAExperimentation.LeetCode.Solutions.MiddleOfTheLinkedList;
+using DSAExperimentation.LeetCode.Solutions.PalindromeLinkedList;
+using DSAExperimentation.LeetCode.Solutions.RotateList;
 
 namespace DSAExperimentation.Learning.Model;
 
@@ -1759,5 +1771,17 @@ internal static class CuratedProblems
         typeof(NumberOfStepsToReduceANumberInBinaryRepresentationToOneSolution),
         typeof(CountArrayPairsDivisibleByKSolution),
         typeof(FindTheWinnerOfTheCircularGameSolution),
+        typeof(ReverseLinkedListSolution),
+        typeof(ReverseLinkedListIISolution),
+        typeof(SwapNodesInPairsSolution),
+        typeof(ReverseNodesInKGroupSolution),
+        typeof(ReverseNodesInEvenLengthGroupsSolution),
+        typeof(PartitionListSolution),
+        typeof(OddEvenLinkedListSolution),
+        typeof(ReorderListSolution),
+        typeof(RemoveNthNodeFromEndOfListSolution),
+        typeof(MiddleOfTheLinkedListSolution),
+        typeof(PalindromeLinkedListSolution),
+        typeof(RotateListSolution),
     ];
 }

@@ -257,4 +257,58 @@ internal sealed record CandidateDominance : Concept
         Title = "Three-way partition",
         Change = "bounded values are partitioned into three contiguous regions in one pass by swapping misplaced extremes inward while a scan cursor advances",
     };
+
+    // Walking a linked list rewires each node's next pointer to its predecessor (or to the
+    // group's new predecessor), reversing one or more segments in place without reallocating.
+    public static Variation PointerReversal { get; } = new()
+    {
+        Concept = typeof(CandidateDominance),
+        Title = "Pointer reversal",
+        Change = "a linked-list walk rewires each node's next pointer toward its predecessor or group head, reversing segments in place",
+    };
+
+    // Nodes are threaded onto separate chains by a predicate while preserving within-group
+    // order, and the chains are concatenated at the end.
+    public static Variation PointerStableGrouping { get; } = new()
+    {
+        Concept = typeof(CandidateDominance),
+        Title = "Pointer stable grouping",
+        Change = "a single walk threads nodes onto separate links by predicate and concatenates the chains, preserving relative order inside each group",
+    };
+
+    // A midpoint split, in-place reversal of the second half, and pairwise interleaving
+    // rewires one list into its alternating end-to-middle order.
+    public static Variation SplitReverseInterleave { get; } = new()
+    {
+        Concept = typeof(CandidateDominance),
+        Title = "Split-reverse-interleave",
+        Change = "the list splits at its midpoint, the second half is reversed in place, and the two halves interleave node by node",
+    };
+
+    // Two pointers separated by a fixed count advance together; when the lead reaches the
+    // end, the trail points at the target index counted from the end.
+    public static Variation GapWindowPointers { get; } = new()
+    {
+        Concept = typeof(CandidateDominance),
+        Title = "Gap-window pointers",
+        Change = "two pointers separated by a fixed gap advance together, so when the leader reaches the end the trailer marks the indexed-from-end node",
+    };
+
+    // Two pointers advance at different speeds so the slower one lands on the list's
+    // midpoint when the faster one reaches the end.
+    public static Variation FastSlowMidpoint { get; } = new()
+    {
+        Concept = typeof(CandidateDominance),
+        Title = "Fast-slow midpoint",
+        Change = "a fast pointer advances two steps for each slow pointer step, leaving the slow pointer at the midpoint when the fast one finishes",
+    };
+
+    // A length walk finds the rotation cut, then two pointer rewires make the tail cyclic
+    // and break the link at the new tail.
+    public static Variation PointerRingRotation { get; } = new()
+    {
+        Concept = typeof(CandidateDominance),
+        Title = "Pointer ring rotation",
+        Change = "the tail links back to the head to form a ring and the new tail's link is broken at the rotation cut",
+    };
 }
