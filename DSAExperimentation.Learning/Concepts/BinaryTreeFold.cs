@@ -131,4 +131,40 @@ internal sealed record BinaryTreeFold : Concept
         Title = "Level projection",
         Change = "each node combines its depth with children's level results, projecting values level by level",
     };
+
+    // An in-order stream of a BST yields sorted values, so adjacent differences, modes, merged arrays,
+    // and cumulative reversals are projected directly from that ordered traversal.
+    public static Variation InOrderProjection { get; } = new()
+    {
+        Concept = typeof(BinaryTreeFold),
+        Title = "In-order projection",
+        Change = "the in-order traversal streams keys in sorted order, projecting differences, frequencies, merged arrays, or cumulative sums",
+    };
+
+    // The fold rewrites the BST's links or values while descending by key comparison, returning the
+    // updated subtree.
+    public static Variation BstOrderedRewrite { get; } = new()
+    {
+        Concept = typeof(BinaryTreeFold),
+        Title = "BST ordered rewrite",
+        Change = "each node compares its key against target bounds and rewrites itself or attaches the updated subtree from one side",
+    };
+
+    // Each node derives its value top-down from its parent's position, so the fold carries a derived
+    // value down both children without inspecting the bottom-up results.
+    public static Variation TopDownDerivation { get; } = new()
+    {
+        Concept = typeof(BinaryTreeFold),
+        Title = "Top-down derivation",
+        Change = "each node computes its value from its parent's derived position and propagates it to both children",
+    };
+
+    // The tree is rebuilt from traversal sequences by splitting around a root in one order and locating
+    // that root in the other, recursing on the two segment halves.
+    public static Variation TraversalReconstruction { get; } = new()
+    {
+        Concept = typeof(BinaryTreeFold),
+        Title = "Traversal reconstruction",
+        Change = "a root chosen from one traversal splits the other into left and right segments, rebuilding both subtrees recursively",
+    };
 }

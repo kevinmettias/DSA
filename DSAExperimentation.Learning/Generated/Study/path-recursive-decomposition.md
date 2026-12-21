@@ -71,7 +71,14 @@ problem is met twice from a recursion written by hand and a call into the librar
 
 - [Kth Smallest Element in a BST](https://leetcode.com/problems/kth-smallest-element-in-a-bst/) · [study page](../Problems/kth-smallest-element-in-a-bst.md)
 - [Lowest Common Ancestor of a Binary Search Tree](https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-search-tree/) · [study page](../Problems/lowest-common-ancestor-of-a-binary-search-tree.md)
+- [Range Sum of BST](https://leetcode.com/problems/range-sum-of-bst/) · [study page](../Problems/range-sum-of-bst.md)
+- [Search in a Binary Search Tree](https://leetcode.com/problems/search-in-a-binary-search-tree/) · [study page](../Problems/search-in-a-binary-search-tree.md)
 - [Validate Binary Search Tree](https://leetcode.com/problems/validate-binary-search-tree/) · [study page](../Problems/validate-binary-search-tree.md)
+
+### BST ordered rewrite
+
+- [Insert into a Binary Search Tree](https://leetcode.com/problems/insert-into-a-binary-search-tree/) · [study page](../Problems/insert-into-a-binary-search-tree.md)
+- [Trim a Binary Search Tree](https://leetcode.com/problems/trim-a-binary-search-tree/) · [study page](../Problems/trim-a-binary-search-tree.md)
 
 ### BST subtree extremum
 
@@ -89,6 +96,13 @@ problem is met twice from a recursion written by hand and a call into the librar
 
 - [Maximum Depth of Binary Tree](https://leetcode.com/problems/maximum-depth-of-binary-tree/) · [study page](../Problems/maximum-depth-of-binary-tree.md)
 
+### In-order projection
+
+- [All Elements in Two Binary Search Trees](https://leetcode.com/problems/all-elements-in-two-binary-search-trees/) · [study page](../Problems/all-elements-in-two-binary-search-trees.md)
+- [Convert BST to Greater Tree](https://leetcode.com/problems/convert-bst-to-greater-tree/) · [study page](../Problems/convert-bst-to-greater-tree.md)
+- [Find Mode in Binary Search Tree](https://leetcode.com/problems/find-mode-in-binary-search-tree/) · [study page](../Problems/find-mode-in-binary-search-tree.md)
+- [Minimum Absolute Difference in BST](https://leetcode.com/problems/minimum-absolute-difference-in-bst/) · [study page](../Problems/minimum-absolute-difference-in-bst.md)
+
 ### Include/exclude optimum
 
 - [House Robber III](https://leetcode.com/problems/house-robber-iii/) · [study page](../Problems/house-robber-iii.md)
@@ -96,6 +110,7 @@ problem is met twice from a recursion written by hand and a call into the librar
 ### Level projection
 
 - [Binary Tree Level Order Traversal](https://leetcode.com/problems/binary-tree-level-order-traversal/) · [study page](../Problems/binary-tree-level-order-traversal.md)
+- [Binary Tree Level Order Traversal II](https://leetcode.com/problems/binary-tree-level-order-traversal-ii/) · [study page](../Problems/binary-tree-level-order-traversal-ii.md)
 - [Binary Tree Right Side View](https://leetcode.com/problems/binary-tree-right-side-view/) · [study page](../Problems/binary-tree-right-side-view.md)
 
 ### Root-path summary
@@ -116,6 +131,15 @@ problem is met twice from a recursion written by hand and a call into the librar
 
 - [Same Tree](https://leetcode.com/problems/same-tree/) · [study page](../Problems/same-tree.md)
 - [Subtree of Another Tree](https://leetcode.com/problems/subtree-of-another-tree/) · [study page](../Problems/subtree-of-another-tree.md)
+
+### Top-down derivation
+
+- [Find Elements in a Contaminated Binary Tree](https://leetcode.com/problems/find-elements-in-a-contaminated-binary-tree/) · [study page](../Problems/find-elements-in-a-contaminated-binary-tree.md)
+
+### Traversal reconstruction
+
+- [Construct Binary Tree from Preorder and Inorder Traversal](https://leetcode.com/problems/construct-binary-tree-from-preorder-and-inorder-traversal/) · [study page](../Problems/construct-binary-tree-from-preorder-and-inorder-traversal.md)
+- [Convert Sorted Array to Binary Search Tree](https://leetcode.com/problems/convert-sorted-array-to-binary-search-tree/) · [study page](../Problems/convert-sorted-array-to-binary-search-tree.md)
 
 ## Practice
 

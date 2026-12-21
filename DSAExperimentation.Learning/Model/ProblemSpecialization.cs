@@ -550,6 +550,18 @@ using DSAExperimentation.LeetCode.Solutions.StoneGameIX;
 using DSAExperimentation.LeetCode.Solutions.VowelsGameInAString;
 using DSAExperimentation.LeetCode.Solutions.ZumaGame;
 using DSAExperimentation.LeetCode.Solutions.MaximumBalancedShipments;
+using DSAExperimentation.LeetCode.Solutions.BinaryTreeLevelOrderTraversalII;
+using DSAExperimentation.LeetCode.Solutions.MinimumAbsoluteDifferenceInBST;
+using DSAExperimentation.LeetCode.Solutions.RangeSumOfBST;
+using DSAExperimentation.LeetCode.Solutions.SearchInABinarySearchTree;
+using DSAExperimentation.LeetCode.Solutions.InsertIntoABinarySearchTree;
+using DSAExperimentation.LeetCode.Solutions.TrimABinarySearchTree;
+using DSAExperimentation.LeetCode.Solutions.ConvertBSTToGreaterTree;
+using DSAExperimentation.LeetCode.Solutions.AllElementsInTwoBinarySearchTrees;
+using DSAExperimentation.LeetCode.Solutions.FindModeInBinarySearchTree;
+using DSAExperimentation.LeetCode.Solutions.FindElementsInAContaminatedBinaryTree;
+using DSAExperimentation.LeetCode.Solutions.ConvertSortedArrayToBinarySearchTree;
+using DSAExperimentation.LeetCode.Solutions.ConstructBinaryTreeFromPreorderAndInorderTraversal;
 
 namespace DSAExperimentation.Learning.Model;
 
@@ -4222,6 +4234,90 @@ internal static class ProblemSpecializations
             "Monotone decreasing stack of unresolved block maxima",
             "Pop dominated blocks when a heavier arriving weight closes each shipment boundary",
             "Per-start partition scan, enumerating all split points"),
+        BinaryTreeVariationEntry(
+            typeof(BinaryTreeLevelOrderTraversalIISolution),
+            "Queue-based bottom-up level traversal reverses the collected level lists",
+            "Return binary tree node values grouped by depth from bottom to top",
+            "O(n) time, O(w) space",
+            "The level grouping is identical to top-down traversal, and the bottom-first ordering is a reversal of the collected level list.",
+            "Depth-first recursion collecting per-level lists also works with O(h) stack; storing only levels then reversing is simplest."),
+        BinaryTreeVariationEntry(
+            typeof(RangeSumOfBSTSolution),
+            "Prune subtrees outside [low, high] using BST ordering while summing values inside the interval",
+            "Sum values of all BST nodes in an inclusive value range",
+            "O(h + k) time, O(h) space",
+            "Node values order entire subtrees, so skipping a subtree whose bound lies entirely below or above the interval avoids visiting irrelevant nodes.",
+            "A full tree scan is O(n); an iterative stack walk avoids recursion but visits the same pruned nodes."),
+        BinaryTreeVariationEntry(
+            typeof(SearchInABinarySearchTreeSolution),
+            "Descend left or right by comparing the target with each node's value",
+            "Find the node with a given value in a binary search tree",
+            "O(h) time, O(1) space",
+            "BST ordering makes each comparison discard one whole subtree, so the search follows a single root-to-node path.",
+            "A linear scan of all nodes is O(n); recursive descent is equivalent but uses the call stack."),
+        BinaryTreeVariationEntry(
+            typeof(InsertIntoABinarySearchTreeSolution),
+            "Descend by key comparison until a null child, then attach the new leaf there",
+            "Insert a value into a binary search tree",
+            "O(h) time, O(h) space",
+            "BST ordering leaves exactly one root-to-null slot where the new key belongs, so modifying that child link on unwind preserves the tree.",
+            "Collecting all values, sorting, and rebuilding is O(n log n) or O(n); an iterative pointer walk is O(h) without recursion."),
+        BinaryTreeVariationEntry(
+            typeof(TrimABinarySearchTreeSolution),
+            "Recursively trim children, replacing a node below low by its right subtree and above high by its left subtree",
+            "Trim a BST so every remaining value lies in [low, high]",
+            "O(n) time, O(h) space",
+            "BST ordering guarantees an out-of-range node's entire offending side can never contain a valid value, so the relevant child subtree replaces it.",
+            "An iterative boundary walk also works; collecting in-range values and rebuilding costs extra O(n) space."),
+        BinaryTreeVariationEntry(
+            typeof(ConvertBSTToGreaterTreeSolution),
+            "Reverse in-order traversal accumulates the sum of greater nodes and adds it to each node's value",
+            "Replace every BST value by the sum of all values greater than or equal to it",
+            "O(n) time, O(h) space",
+            "Reverse in-order visits keys from largest to smallest, so carrying a running sum gives each node exactly the total of keys at least as large.",
+            "An in-order traversal into an array then suffix sums uses O(n) extra space; repeated subtree sums are O(n^2)."),
+        BinaryTreeVariationEntry(
+            typeof(AllElementsInTwoBinarySearchTreesSolution),
+            "In-order traverse both BSTs and merge their sorted value streams",
+            "Return the sorted values of two BSTs combined",
+            "O(n + m) time, O(h1 + h2) space",
+            "In-order traversal of each BST produces a sorted stream, and merging the two streams costs linear time without collecting and sorting.",
+            "Collecting all values and sorting is O((n + m) log(n + m)); pushing into one BST then in-order walking uses more space."),
+        BinaryTreeVariationEntry(
+            typeof(FindModeInBinarySearchTreeSolution),
+            "In-order traversal tracks equal-value streaks and keeps all values achieving the maximum frequency",
+            "Find all modes of a binary search tree",
+            "O(n) time, O(h) space",
+            "Equal keys are contiguous in BST in-order traversal, so streak counting finds the maximum frequency and modes in one pass.",
+            "A hash map frequency count is O(n) time but O(n) extra space; repeated subtree checks are quadratic."),
+        BinaryTreeVariationEntry(
+            typeof(MinimumAbsoluteDifferenceInBSTSolution),
+            "In-order traversal computes the minimum difference between consecutive visited values",
+            "Find the minimum absolute difference between any two keys in a BST",
+            "O(n) time, O(h) space",
+            "In-order traversal visits BST keys in sorted order, so the closest pair must be adjacent in the traversal.",
+            "Collecting values into an array and scanning adjacent pairs uses O(n) extra space; pairwise comparison is O(n^2)."),
+        BinaryTreeVariationEntry(
+            typeof(FindElementsInAContaminatedBinaryTreeSolution),
+            "Top-down traversal derives each child's value as 2x + 1 or 2x + 2 from the parent and stores reached values in a set",
+            "Recover a contaminated binary tree's values and answer membership queries",
+            "O(n) time, O(n) space to recover and O(1) per query",
+            "The recovery rule fixes each node's value solely from its parent's value and side, so a top-down pass reconstructs every node value without ambiguity.",
+            "Checking each query by rescanning the tree derivation is O(nq); the list-scan strategy stores a list and scans it."),
+        BinaryTreeVariationEntry(
+            typeof(ConvertSortedArrayToBinarySearchTreeSolution),
+            "Choose the midpoint as subtree root and recursively build left and right halves",
+            "Convert a sorted array into a height-balanced binary search tree",
+            "O(n) time, O(n) space",
+            "The sorted order places all smaller keys left and larger keys right of any midpoint, so balancing by midpoint splitting yields a valid balanced BST.",
+            "Choosing a non-midpoint root can unbalance the tree; iterative BFS of segments avoids recursion but not the structure."),
+        BinaryTreeVariationEntry(
+            typeof(ConstructBinaryTreeFromPreorderAndInorderTraversalSolution),
+            "Preorder's first value is the root; its inorder index splits into left and right segment sizes for recursion",
+            "Rebuild a binary tree from preorder and inorder traversal sequences",
+            "O(n) time with an index map, O(n) space",
+            "Preorder fixes each subtree's root first and inorder divides keys around that root, so the two segment splits reconstruct both subtrees recursively.",
+            "Scanning inorder linearly per recursive call is O(n^2); stack-based reconstruction without recursion also works in O(n)."),
     ];
 
     internal static ProblemSpecialization? Of(Type solutionType) =>

@@ -257,9 +257,21 @@ public sealed partial class SliceWalkTests
                 ("path-sum-iii", BinaryTreeFold.RootPathSummary),
                 ("kth-smallest-element-in-a-bst", BinaryTreeFold.BstOrderBounds),
                 ("lowest-common-ancestor-of-a-binary-search-tree", BinaryTreeFold.BstOrderBounds),
+                ("range-sum-of-bst", BinaryTreeFold.BstOrderBounds),
+                ("search-in-a-binary-search-tree", BinaryTreeFold.BstOrderBounds),
                 ("validate-binary-search-tree", BinaryTreeFold.BstOrderBounds),
                 ("binary-tree-level-order-traversal", BinaryTreeFold.LevelProjection),
-                ("binary-tree-right-side-view", BinaryTreeFold.LevelProjection)),
+                ("binary-tree-level-order-traversal-ii", BinaryTreeFold.LevelProjection),
+                ("binary-tree-right-side-view", BinaryTreeFold.LevelProjection),
+                ("all-elements-in-two-binary-search-trees", BinaryTreeFold.InOrderProjection),
+                ("convert-bst-to-greater-tree", BinaryTreeFold.InOrderProjection),
+                ("find-mode-in-binary-search-tree", BinaryTreeFold.InOrderProjection),
+                ("minimum-absolute-difference-in-bst", BinaryTreeFold.InOrderProjection),
+                ("insert-into-a-binary-search-tree", BinaryTreeFold.BstOrderedRewrite),
+                ("trim-a-binary-search-tree", BinaryTreeFold.BstOrderedRewrite),
+                ("find-elements-in-a-contaminated-binary-tree", BinaryTreeFold.TopDownDerivation),
+                ("construct-binary-tree-from-preorder-and-inorder-traversal", BinaryTreeFold.TraversalReconstruction),
+                ("convert-sorted-array-to-binary-search-tree", BinaryTreeFold.TraversalReconstruction)),
             ApplicationLinesOf(typeof(BinaryTreeFold)));
         Assert.Empty(Pages.Value[typeof(DagFold)].Applications);
         Assert.Empty(Pages.Value[typeof(GraphFold)].Applications);
@@ -355,6 +367,18 @@ public sealed partial class SliceWalkTests
             .Append("lowest-common-ancestor-of-a-binary-search-tree")
             .Append("binary-tree-level-order-traversal")
             .Append("binary-tree-right-side-view")
+            .Append("binary-tree-level-order-traversal-ii")
+            .Append("minimum-absolute-difference-in-bst")
+            .Append("range-sum-of-bst")
+            .Append("search-in-a-binary-search-tree")
+            .Append("insert-into-a-binary-search-tree")
+            .Append("trim-a-binary-search-tree")
+            .Append("convert-bst-to-greater-tree")
+            .Append("all-elements-in-two-binary-search-trees")
+            .Append("find-mode-in-binary-search-tree")
+            .Append("find-elements-in-a-contaminated-binary-tree")
+            .Append("convert-sorted-array-to-binary-search-tree")
+            .Append("construct-binary-tree-from-preorder-and-inorder-traversal")
             .Order(StringComparer.Ordinal)
             .ToList();
         var curatedSlugs = CuratedProblems.All

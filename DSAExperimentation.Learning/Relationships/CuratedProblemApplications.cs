@@ -524,6 +524,18 @@ using DSAExperimentation.LeetCode.Solutions.StoneGameIX;
 using DSAExperimentation.LeetCode.Solutions.VowelsGameInAString;
 using DSAExperimentation.LeetCode.Solutions.ZumaGame;
 using DSAExperimentation.LeetCode.Solutions.MaximumBalancedShipments;
+using DSAExperimentation.LeetCode.Solutions.BinaryTreeLevelOrderTraversalII;
+using DSAExperimentation.LeetCode.Solutions.MinimumAbsoluteDifferenceInBST;
+using DSAExperimentation.LeetCode.Solutions.RangeSumOfBST;
+using DSAExperimentation.LeetCode.Solutions.SearchInABinarySearchTree;
+using DSAExperimentation.LeetCode.Solutions.InsertIntoABinarySearchTree;
+using DSAExperimentation.LeetCode.Solutions.TrimABinarySearchTree;
+using DSAExperimentation.LeetCode.Solutions.ConvertBSTToGreaterTree;
+using DSAExperimentation.LeetCode.Solutions.AllElementsInTwoBinarySearchTrees;
+using DSAExperimentation.LeetCode.Solutions.FindModeInBinarySearchTree;
+using DSAExperimentation.LeetCode.Solutions.FindElementsInAContaminatedBinaryTree;
+using DSAExperimentation.LeetCode.Solutions.ConvertSortedArrayToBinarySearchTree;
+using DSAExperimentation.LeetCode.Solutions.ConstructBinaryTreeFromPreorderAndInorderTraversal;
 using DSAExperimentation.LeetCode.Solutions.IPO;
 using DSAExperimentation.LeetCode.Solutions.KClosestPointsToOrigin;
 using DSAExperimentation.LeetCode.Solutions.KthLargestElement;
@@ -1976,6 +1988,30 @@ internal static class CuratedProblemApplications
         "DSAExperimentation.LeetCode.Solutions/ZumaGame/ZumaGameSolution.cs";
     private const string BalancedShipmentsSource =
         "DSAExperimentation.LeetCode.Solutions/MaximumBalancedShipments/MaximumBalancedShipmentsSolution.cs";
+    private const string LevelOrderIISource =
+        "DSAExperimentation.LeetCode.Solutions/BinaryTreeLevelOrderTraversalII/BinaryTreeLevelOrderTraversalIISolution.cs";
+    private const string MinAbsDiffBstSource =
+        "DSAExperimentation.LeetCode.Solutions/MinimumAbsoluteDifferenceInBST/MinimumAbsoluteDifferenceInBSTSolution.cs";
+    private const string RangeSumBstSource =
+        "DSAExperimentation.LeetCode.Solutions/RangeSumOfBST/RangeSumOfBSTSolution.cs";
+    private const string SearchBstSource =
+        "DSAExperimentation.LeetCode.Solutions/SearchInABinarySearchTree/SearchInABinarySearchTreeSolution.cs";
+    private const string InsertBstSource =
+        "DSAExperimentation.LeetCode.Solutions/InsertIntoABinarySearchTree/InsertIntoABinarySearchTreeSolution.cs";
+    private const string TrimBstSource =
+        "DSAExperimentation.LeetCode.Solutions/TrimABinarySearchTree/TrimABinarySearchTreeSolution.cs";
+    private const string ConvertBstGreaterSource =
+        "DSAExperimentation.LeetCode.Solutions/ConvertBSTToGreaterTree/ConvertBSTToGreaterTreeSolution.cs";
+    private const string AllElementsBstSource =
+        "DSAExperimentation.LeetCode.Solutions/AllElementsInTwoBinarySearchTrees/AllElementsInTwoBinarySearchTreesSolution.cs";
+    private const string FindModeBstSource =
+        "DSAExperimentation.LeetCode.Solutions/FindModeInBinarySearchTree/FindModeInBinarySearchTreeSolution.cs";
+    private const string ContaminatedTreeSource =
+        "DSAExperimentation.LeetCode.Solutions/FindElementsInAContaminatedBinaryTree/FindElementsInAContaminatedBinaryTreeSolution.cs";
+    private const string SortedArrayToBstSource =
+        "DSAExperimentation.LeetCode.Solutions/ConvertSortedArrayToBinarySearchTree/ConvertSortedArrayToBinarySearchTreeSolution.cs";
+    private const string PreorderInorderSource =
+        "DSAExperimentation.LeetCode.Solutions/ConstructBinaryTreeFromPreorderAndInorderTraversal/ConstructBinaryTreeFromPreorderAndInorderTraversalSolution.cs";
 
     internal static IReadOnlyList<Relationship> All { get; } =
     [
@@ -4863,6 +4899,74 @@ internal static class CuratedProblemApplications
             typeof(CandidateDominance),
             CandidateDominance.NextGreaterResolution,
             BalancedShipmentsSource),
+        Relationship.ReducesTo(
+            (typeof(BinaryTreeLevelOrderTraversalIISolution),
+                nameof(BinaryTreeLevelOrderTraversalIISolution.LevelOrderBottomByQueue)),
+            typeof(BinaryTreeFold),
+            BinaryTreeFold.LevelProjection,
+            LevelOrderIISource),
+        Relationship.ReducesTo(
+            (typeof(RangeSumOfBSTSolution), nameof(RangeSumOfBSTSolution.RangeSumBySearchTreePruning)),
+            typeof(BinaryTreeFold),
+            BinaryTreeFold.BstOrderBounds,
+            RangeSumBstSource),
+        Relationship.ReducesTo(
+            (typeof(SearchInABinarySearchTreeSolution),
+                nameof(SearchInABinarySearchTreeSolution.SearchBstByBstDescent)),
+            typeof(BinaryTreeFold),
+            BinaryTreeFold.BstOrderBounds,
+            SearchBstSource),
+        Relationship.ReducesTo(
+            (typeof(InsertIntoABinarySearchTreeSolution), nameof(InsertIntoABinarySearchTreeSolution.InsertByBstInsert)),
+            typeof(BinaryTreeFold),
+            BinaryTreeFold.BstOrderedRewrite,
+            InsertBstSource),
+        Relationship.ReducesTo(
+            (typeof(TrimABinarySearchTreeSolution), nameof(TrimABinarySearchTreeSolution.TrimByInPlaceMutation)),
+            typeof(BinaryTreeFold),
+            BinaryTreeFold.BstOrderedRewrite,
+            TrimBstSource),
+        Relationship.ReducesTo(
+            (typeof(ConvertBSTToGreaterTreeSolution), nameof(ConvertBSTToGreaterTreeSolution.ConvertByReverseInOrder)),
+            typeof(BinaryTreeFold),
+            BinaryTreeFold.InOrderProjection,
+            ConvertBstGreaterSource),
+        Relationship.ReducesTo(
+            (typeof(AllElementsInTwoBinarySearchTreesSolution),
+                nameof(AllElementsInTwoBinarySearchTreesSolution.GetAllElementsByInOrderMerge)),
+            typeof(BinaryTreeFold),
+            BinaryTreeFold.InOrderProjection,
+            AllElementsBstSource),
+        Relationship.ReducesTo(
+            (typeof(FindModeInBinarySearchTreeSolution),
+                nameof(FindModeInBinarySearchTreeSolution.FindModeByInOrderTraversalStreak)),
+            typeof(BinaryTreeFold),
+            BinaryTreeFold.InOrderProjection,
+            FindModeBstSource),
+        Relationship.ReducesTo(
+            (typeof(MinimumAbsoluteDifferenceInBSTSolution),
+                nameof(MinimumAbsoluteDifferenceInBSTSolution.GetMinimumDifferenceByInOrderHooks)),
+            typeof(BinaryTreeFold),
+            BinaryTreeFold.InOrderProjection,
+            MinAbsDiffBstSource),
+        Relationship.ReducesTo(
+            (typeof(FindElementsInAContaminatedBinaryTreeSolution),
+                nameof(FindElementsInAContaminatedBinaryTreeSolution.CreateByTopDownSet)),
+            typeof(BinaryTreeFold),
+            BinaryTreeFold.TopDownDerivation,
+            ContaminatedTreeSource),
+        Relationship.ReducesTo(
+            (typeof(ConvertSortedArrayToBinarySearchTreeSolution),
+                nameof(ConvertSortedArrayToBinarySearchTreeSolution.BuildByMidpointRecursion)),
+            typeof(BinaryTreeFold),
+            BinaryTreeFold.TraversalReconstruction,
+            SortedArrayToBstSource),
+        Relationship.ReducesTo(
+            (typeof(ConstructBinaryTreeFromPreorderAndInorderTraversalSolution),
+                nameof(ConstructBinaryTreeFromPreorderAndInorderTraversalSolution.BuildByPreorderIndexMap)),
+            typeof(BinaryTreeFold),
+            BinaryTreeFold.TraversalReconstruction,
+            PreorderInorderSource),
     ];
 
     private static Relationship Memoized(

@@ -524,6 +524,18 @@ using DSAExperimentation.LeetCode.Solutions.StoneGameIX;
 using DSAExperimentation.LeetCode.Solutions.VowelsGameInAString;
 using DSAExperimentation.LeetCode.Solutions.ZumaGame;
 using DSAExperimentation.LeetCode.Solutions.MaximumBalancedShipments;
+using DSAExperimentation.LeetCode.Solutions.BinaryTreeLevelOrderTraversalII;
+using DSAExperimentation.LeetCode.Solutions.MinimumAbsoluteDifferenceInBST;
+using DSAExperimentation.LeetCode.Solutions.RangeSumOfBST;
+using DSAExperimentation.LeetCode.Solutions.SearchInABinarySearchTree;
+using DSAExperimentation.LeetCode.Solutions.InsertIntoABinarySearchTree;
+using DSAExperimentation.LeetCode.Solutions.TrimABinarySearchTree;
+using DSAExperimentation.LeetCode.Solutions.ConvertBSTToGreaterTree;
+using DSAExperimentation.LeetCode.Solutions.AllElementsInTwoBinarySearchTrees;
+using DSAExperimentation.LeetCode.Solutions.FindModeInBinarySearchTree;
+using DSAExperimentation.LeetCode.Solutions.FindElementsInAContaminatedBinaryTree;
+using DSAExperimentation.LeetCode.Solutions.ConvertSortedArrayToBinarySearchTree;
+using DSAExperimentation.LeetCode.Solutions.ConstructBinaryTreeFromPreorderAndInorderTraversal;
 using DSAExperimentation.LeetCode.Solutions.IPO;
 using DSAExperimentation.LeetCode.Solutions.KClosestPointsToOrigin;
 using DSAExperimentation.LeetCode.Solutions.KthLargestElement;
@@ -1091,5 +1103,17 @@ internal static class CuratedProblems
         typeof(VowelsGameInAStringSolution),
         typeof(ZumaGameSolution),
         typeof(MaximumBalancedShipmentsSolution),
+        typeof(BinaryTreeLevelOrderTraversalIISolution),
+        typeof(MinimumAbsoluteDifferenceInBSTSolution),
+        typeof(RangeSumOfBSTSolution),
+        typeof(SearchInABinarySearchTreeSolution),
+        typeof(InsertIntoABinarySearchTreeSolution),
+        typeof(TrimABinarySearchTreeSolution),
+        typeof(ConvertBSTToGreaterTreeSolution),
+        typeof(AllElementsInTwoBinarySearchTreesSolution),
+        typeof(FindModeInBinarySearchTreeSolution),
+        typeof(FindElementsInAContaminatedBinaryTreeSolution),
+        typeof(ConvertSortedArrayToBinarySearchTreeSolution),
+        typeof(ConstructBinaryTreeFromPreorderAndInorderTraversalSolution),
     ];
 }

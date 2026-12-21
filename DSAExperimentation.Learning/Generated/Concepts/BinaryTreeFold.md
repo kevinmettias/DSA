@@ -275,9 +275,27 @@ strategies whose code reaches it, or both.
   - constraints: The number of nodes in the tree is in the range [2, 10^5].; -10^9 <= Node.val <= 10^9; All Node.val are unique.; p != q; p and q will exist in the BST.
   - `FindLcaByBstValueComparison` [no role] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+- **[Range Sum of BST](../Problems/range-sum-of-bst.md)** (`range-sum-of-bst`)
+  - constraints: The number of nodes in the tree is in the range [1, 2 * 10^4].; 1 <= Node.val <= 10^5; 1 <= low <= high <= 10^5; All Node.val are unique.
+  - `RangeSumBySearchTreePruning` [no role] — judged 52, differential 0, execution only 0, not applicable 0, skipped 29, failed 0
+
+- **[Search in a Binary Search Tree](../Problems/search-in-a-binary-search-tree.md)** (`search-in-a-binary-search-tree`)
+  - constraints: The number of nodes in the tree is in the range [1, 5000].; 1 <= Node.val <= 10^7; root is a binary search tree.; 1 <= val <= 10^7
+  - `SearchBstByBstDescent` [no role] — judged 39, differential 0, execution only 0, not applicable 0, skipped 9, failed 0
+
 - **[Validate Binary Search Tree](../Problems/validate-binary-search-tree.md)** (`validate-binary-search-tree`)
   - constraints: The number of nodes in the tree is in the range [1, 10^4].; -2^31 <= Node.val <= 2^31 - 1
   - `IsValidByBoundsRecursion` [no role] — judged 95, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+### BST ordered rewrite
+
+- **[Insert into a Binary Search Tree](../Problems/insert-into-a-binary-search-tree.md)** (`insert-into-a-binary-search-tree`)
+  - constraints: The number of nodes in the tree will be in the range [0, 10^4].; -10^8 <= Node.val <= 10^8; All the values Node.val are unique.; -10^8 <= val <= 10^8; It's guaranteed that val does not exist in the original BST.
+  - `InsertByBstInsert` [no role] — judged 58, differential 0, execution only 0, not applicable 0, skipped 32, failed 0
+
+- **[Trim a Binary Search Tree](../Problems/trim-a-binary-search-tree.md)** (`trim-a-binary-search-tree`)
+  - constraints: The number of nodes in the tree is in the range [1, 10^4].; 0 <= Node.val <= 10^4; The value of each node in the tree is unique.; root is guaranteed to be a valid binary search tree.; 0 <= low <= high <= 10^4
+  - `TrimByInPlaceMutation` [no role] — judged 27, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### BST subtree extremum
 
@@ -323,6 +341,24 @@ strategies whose code reaches it, or both.
   - constraints: The number of nodes in the tree is in the range [0, 10^4].; -100 <= Node.val <= 100
   - `MaxDepthByRecursion` [Reference] — judged 100, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+### In-order projection
+
+- **[All Elements in Two Binary Search Trees](../Problems/all-elements-in-two-binary-search-trees.md)** (`all-elements-in-two-binary-search-trees`)
+  - constraints: The number of nodes in each tree is in the range [0, 5000].; -10^5 <= Node.val <= 10^5
+  - `GetAllElementsByInOrderMerge` [no role] — judged 48, differential 0, execution only 0, not applicable 0, skipped 46, failed 0
+
+- **[Convert BST to Greater Tree](../Problems/convert-bst-to-greater-tree.md)** (`convert-bst-to-greater-tree`)
+  - constraints: The number of nodes in the tree is in the range [0, 10^4].; -10^4 <= Node.val <= 10^4; All the values in the tree are unique.; root is guaranteed to be a valid binary search tree.
+  - `ConvertByReverseInOrder` [no role] — judged 97, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Find Mode in Binary Search Tree](../Problems/find-mode-in-binary-search-tree.md)** (`find-mode-in-binary-search-tree`)
+  - constraints: The number of nodes in the tree is in the range [1, 10^4].; -10^5 <= Node.val <= 10^5
+  - `FindModeByInOrderTraversalStreak` [no role] — judged 41, differential 0, execution only 0, not applicable 0, skipped 48, failed 0
+
+- **[Minimum Absolute Difference in BST](../Problems/minimum-absolute-difference-in-bst.md)** (`minimum-absolute-difference-in-bst`)
+  - constraints: The number of nodes in the tree is in the range [2, 10^4].; 0 <= Node.val <= 10^5
+  - `GetMinimumDifferenceByInOrderHooks` [no role] — judged 87, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 ### Include/exclude optimum
 
 - **[House Robber III](../Problems/house-robber-iii.md)** (`house-robber-iii`)
@@ -335,6 +371,10 @@ strategies whose code reaches it, or both.
 - **[Binary Tree Level Order Traversal](../Problems/binary-tree-level-order-traversal.md)** (`binary-tree-level-order-traversal`)
   - constraints: The number of nodes in the tree is in the range [0, 2000].; -1000 <= Node.val <= 1000
   - `LevelOrderByQueueLevels` [no role] — judged 67, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Binary Tree Level Order Traversal II](../Problems/binary-tree-level-order-traversal-ii.md)** (`binary-tree-level-order-traversal-ii`)
+  - constraints: The number of nodes in the tree is in the range [0, 2000].; -1000 <= Node.val <= 1000
+  - `LevelOrderBottomByQueue` [no role] — judged 64, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Binary Tree Right Side View](../Problems/binary-tree-right-side-view.md)** (`binary-tree-right-side-view`)
   - constraints: The number of nodes in the tree is in the range [0, 100].; -100 <= Node.val <= 100
@@ -375,6 +415,22 @@ strategies whose code reaches it, or both.
 - **[Subtree of Another Tree](../Problems/subtree-of-another-tree.md)** (`subtree-of-another-tree`)
   - constraints: The number of nodes in the root tree is in the range [1, 2000].; The number of nodes in the subRoot tree is in the range [1, 1000].; -10^4 <= root.val <= 10^4; -10^4 <= subRoot.val <= 10^4
   - `IsSubtreeByRecursiveCompareAtEveryNode` [no role] — judged 127, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+### Top-down derivation
+
+- **[Find Elements in a Contaminated Binary Tree](../Problems/find-elements-in-a-contaminated-binary-tree.md)** (`find-elements-in-a-contaminated-binary-tree`)
+  - constraints: TreeNode.val == -1; The height of the binary tree is less than or equal to 20; The total number of nodes is between [1, 10^4]; Total calls of find() is between [1, 10^4]; 0 <= target <= 10^6
+  - `CreateByTopDownSet` [no role] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+### Traversal reconstruction
+
+- **[Construct Binary Tree from Preorder and Inorder Traversal](../Problems/construct-binary-tree-from-preorder-and-inorder-traversal.md)** (`construct-binary-tree-from-preorder-and-inorder-traversal`)
+  - constraints: 1 <= preorder.length <= 3000; inorder.length == preorder.length; -3000 <= preorder[i], inorder[i] <= 3000; preorder and inorder consist of unique values.; Each value of inorder also appears in preorder.; preorder is guaranteed to be the preorder traversal of the tree.; inorder is guaranteed to be the inorder traversal of the tree.
+  - `BuildByPreorderIndexMap` [no role] — judged 61, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Convert Sorted Array to Binary Search Tree](../Problems/convert-sorted-array-to-binary-search-tree.md)** (`convert-sorted-array-to-binary-search-tree`)
+  - constraints: 1 <= nums.length <= 10^4; -10^4 <= nums[i] <= 10^4; nums is sorted in a strictly increasing order.
+  - `BuildByMidpointRecursion` [no role] — judged 69, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Proposed applications
 
