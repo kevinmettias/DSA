@@ -113,4 +113,13 @@ internal sealed record AdversarialSearch : Concept
         Title = "Deterministic turn parity",
         Change = "each turn consumes a fixed combination of resources, so the affordable turn count is fixed and its parity decides the winner",
     };
+
+    // Friends stand in a circle while a counting step rotates the queue past counted friends
+    // and removes the landing friend until one survivor remains.
+    public static Variation CircleCountingElimination { get; } = new()
+    {
+        Concept = typeof(AdversarialSearch),
+        Title = "Circle counting elimination",
+        Change = "friends in a circle rotate a queue past counted members and remove the landing friend repeatedly until one survivor remains",
+    };
 }

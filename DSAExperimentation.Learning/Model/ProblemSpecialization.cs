@@ -872,6 +872,18 @@ using DSAExperimentation.LeetCode.Solutions.EliminationGame;
 using DSAExperimentation.LeetCode.Solutions.LastRemainingIntegerAfterAlternatingDeletionOperations;
 using DSAExperimentation.LeetCode.Solutions.CountNumberOfTrapezoidsI;
 using DSAExperimentation.LeetCode.Solutions.CountNumberOfTrapezoidsII;
+using DSAExperimentation.LeetCode.Solutions.MoveZeroes;
+using DSAExperimentation.LeetCode.Solutions.RemoveDuplicatesFromSortedArray;
+using DSAExperimentation.LeetCode.Solutions.RemoveDuplicatesFromSortedArrayII;
+using DSAExperimentation.LeetCode.Solutions.RemoveDuplicatesFromSortedList;
+using DSAExperimentation.LeetCode.Solutions.RemoveDuplicatesFromSortedListII;
+using DSAExperimentation.LeetCode.Solutions.RemoveLinkedListElements;
+using DSAExperimentation.LeetCode.Solutions.DeleteNodeInALinkedList;
+using DSAExperimentation.LeetCode.Solutions.SortColors;
+using DSAExperimentation.LeetCode.Solutions.CountGoodNumbers;
+using DSAExperimentation.LeetCode.Solutions.NumberOfStepsToReduceANumberInBinaryRepresentationToOne;
+using DSAExperimentation.LeetCode.Solutions.CountArrayPairsDivisibleByK;
+using DSAExperimentation.LeetCode.Solutions.FindTheWinnerOfTheCircularGame;
 
 namespace DSAExperimentation.Learning.Model;
 
@@ -6804,6 +6816,88 @@ internal static class ProblemSpecializations
             "O(n^2) expected time, O(n^2) space",
             "A trapezoid's parallel sides are two segments with equal canonical slope on different lines, so maintaining running counts per slope, line, slope-length, and line-length identifies trapezoids and corrects parallelogram double counting.",
             "Testing every four-point subset is O(n^4); brute geometry checks with floating slopes lose exactness, so canonical integer directions are required."),
+        CandidateDominanceEntry(
+            typeof(MoveZeroesSolution),
+            "Advance a write pointer for the next non-zero and swap every non-zero found by the read scan into it, preserving non-zero order",
+            "Move all zeroes to the end while preserving the order of non-zero elements",
+            "O(n) time, O(1) space",
+            "Every non-zero encountered belongs at the next write position, so swapping it forward compacts non-zeros to the front while zeros naturally fill the tail.",
+            "Scanning forward for the next non-zero after each zero is O(n^2) when zeros cluster at the front."),
+        CandidateDominanceEntry(
+            typeof(RemoveDuplicatesFromSortedArraySolution),
+            "Read through the sorted array while writing each value that differs from the previous kept value at the next write cursor",
+            "Remove duplicates from a sorted array in place and return the new length",
+            "O(n) time, O(1) space",
+            "In sorted order equal values are adjacent, so comparing each value with the last kept value decides uniqueness and compacts distinct values into the prefix.",
+            "LINQ Distinct copies a fresh array and overwrites the input; per-element uniqueness rescan is unnecessary once values are sorted."),
+        CandidateDominanceEntry(
+            typeof(RemoveDuplicatesFromSortedArrayIISolution),
+            "Read through the sorted array while writing each value that appears fewer than twice among the kept values, tracking the last two written positions",
+            "Remove duplicates from a sorted array so each value occurs at most twice in place",
+            "O(n) time, O(1) space",
+            "Since equal values are adjacent, a value may be written whenever the position two slots back differs or the write prefix is shorter than two.",
+            "Grouping values and copying at most two back is another linear pass; general sorting followed by filtering adds unnecessary allocations."),
+        CandidateDominanceEntry(
+            typeof(RemoveDuplicatesFromSortedListSolution),
+            "Walk the sorted list comparing each node with its successor; bypass the successor whenever the two values match",
+            "Remove duplicate values from a sorted linked list, keeping one copy of each",
+            "O(n) time, O(1) space",
+            "Equal values are adjacent in a sorted list, so relinking the current node past its equal successor deletes each duplicate in one traversal.",
+            "Extracting values into a filtered array and rebuilding allocates new nodes; repeated full scans are quadratic."),
+        CandidateDominanceEntry(
+            typeof(RemoveDuplicatesFromSortedListIISolution),
+            "Use previous/current pointers; when a run of equal values is detected, skip the entire run by linking previous past it",
+            "Remove all nodes from a sorted linked list whose value occurs more than once",
+            "O(n) time, O(1) space",
+            "Sorted equal values form contiguous runs, so advance one pointer past the run and bypass all of it when the run length exceeds one.",
+            "Grouping values in an array copies the list; deleting duplicates individually would wrongly retain one copy."),
+        CandidateDominanceEntry(
+            typeof(RemoveLinkedListElementsSolution),
+            "Place a dummy head before the list and walk with a previous pointer, bypassing every node whose value matches the target",
+            "Remove all nodes with a given value from a linked list",
+            "O(n) time, O(1) space",
+            "The dummy head makes head deletion identical to interior deletion, so relinking previous past each matching node filters the list in one pass.",
+            "Copying all values into an array and rebuilding a new list uses O(n) extra space."),
+        CandidateDominanceEntry(
+            typeof(DeleteNodeInALinkedListSolution),
+            "Copy the next node's value into the given node and relink past the next node, making the given node indistinguishable from removed",
+            "Delete a named non-tail node in a singly linked list without access to its head",
+            "O(1) time, O(1) space",
+            "Without a predecessor pointer the node's address cannot be unlinked, but shifting its successor's value left and dropping that successor yields the same list contents.",
+            "Traversing from the head is impossible from the given signature; swapping values with a later node is the only in-place option."),
+        CandidateDominanceEntry(
+            typeof(SortColorsSolution),
+            "Maintain low, scan, and high pointers; swap 0s to the low region, 2s to the high region, and let 1s settle in the middle",
+            "Sort an array of 0s, 1s, and 2s in place in one pass",
+            "O(n) time, O(1) space",
+            "Three bounded value classes partition the array into three contiguous regions, and one scan with boundary pointers places every value in its region without comparison sorting.",
+            "General sorting is O(n log n); counting values and overwriting is two passes but also linear."),
+        MemoizedEntry(
+            typeof(CountGoodNumbersSolution),
+            "Split positions into ceil(n/2) even-index slots with 5 choices and floor(n/2) odd-index slots with 4 choices, multiplying powers computed by squaring modulo 1e9+7",
+            "Count good digit strings where even positions have 5 choices and odd positions have 4 choices"),
+        PrefixEntry(
+            typeof(NumberOfStepsToReduceANumberInBinaryRepresentationToOneSolution),
+            "Scan bits right to left with a running carry; each odd bit costs two steps and propagates carry, each even bit costs one halving, plus a final step for leftover carry",
+            "Count steps to reduce a binary string to one by halving evens and adding one to odds",
+            "Running carry bit across the binary digits",
+            "O(n) time, O(1) space",
+            "Every non-leading odd bit forces an increment step and a halving step and carries into the next bit, so one right-to-left carry scan counts all operations without rebuilding the string.",
+            "Simulating each increment with a stack addition and string rebuild takes O(n^2) time; big-integer arithmetic loses the digit-level carry reasoning."),
+        RangeAggregationEntry(
+            typeof(CountArrayPairsDivisibleByKSolution),
+            "Bucket every element by gcd(element, divisor), then pair gcd groups whose product is divisible by the divisor, counting within-group and between-group pairs",
+            "Count index pairs whose product is divisible by a given divisor",
+            "O(n log k + d^2) time, O(d) space for d divisors of k",
+            "Whether a product is divisible by k depends only on each element's gcd with k, so grouping by gcd reduces the O(n^2) pair scan to a handful of group pairs.",
+            "Checking every element pair is O(n^2); a frequency array indexed by gcd values avoids the hash map but still pairs groups."),
+        AdversarialEntry(
+            typeof(FindTheWinnerOfTheCircularGameSolution),
+            "Hold friends in a queue; rotate stepSize-1 counted friends from front to back, discard the front, and repeat until one remains",
+            "Find the last remaining friend in a circular elimination game counting stepSize each round",
+            "O(n × stepSize) time, O(n) space",
+            "Rotating the queue by one per counted friend aligns the next eliminated friend at the front, so dequeuing once eliminates it and resumes counting from the next survivor.",
+            "List removal shifts the tail and costs O(n^2); the Josephus recurrence computes the survivor in O(n) without simulating the circle."),
         BoundaryEntry(
             typeof(HouseRobberIVSolution),
             "Binary search the smallest capability cap for which a greedy left-to-right scan can choose at least requiredHouseCount non-adjacent affordable houses",

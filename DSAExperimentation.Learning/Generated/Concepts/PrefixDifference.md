@@ -245,6 +245,12 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= nums.length <= 100; 0 <= nums[i] <= 100; There is at least one element i where nums[i] == 0.
   - `CountValidSelectionsByPrefixSumBalance` [no role] — judged 115, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
 
+### Binary carry scan
+
+- **[Number of Steps to Reduce a Number in Binary Representation to One](../Problems/number-of-steps-to-reduce-a-number-in-binary-representation-to-one.md)** (`number-of-steps-to-reduce-a-number-in-binary-representation-to-one`)
+  - constraints: 1 <= s.length <= 500; s consists of characters '0' or '1'; s[0] == '1'
+  - `CountStepsByCarryPropagationScan` [no role] — judged 101, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 ### Consecutive-distance accumulation
 
 - **[Elevator Requests I](../Problems/elevator-requests-i.md)** (`elevator-requests-i`)

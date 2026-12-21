@@ -39,6 +39,7 @@ the partials it stores.
 
 ### Group pair-product identity
 
+- [Count Array Pairs Divisible by K](https://leetcode.com/problems/count-array-pairs-divisible-by-k/) · [study page](../Problems/count-array-pairs-divisible-by-k.md)
 - [Count Number of Trapezoids I](https://leetcode.com/problems/count-number-of-trapezoids-i/) · [study page](../Problems/count-number-of-trapezoids-i.md)
 - [Count Number of Trapezoids II](https://leetcode.com/problems/count-number-of-trapezoids-ii/) · [study page](../Problems/count-number-of-trapezoids-ii.md)
 
@@ -137,6 +138,10 @@ the partials it stores.
 ### Balance-split scan
 
 - [Make Array Elements Equal to Zero](https://leetcode.com/problems/make-array-elements-equal-to-zero/) · [study page](../Problems/make-array-elements-equal-to-zero.md)
+
+### Binary carry scan
+
+- [Number of Steps to Reduce a Number in Binary Representation to One](https://leetcode.com/problems/number-of-steps-to-reduce-a-number-in-binary-representation-to-one/) · [study page](../Problems/number-of-steps-to-reduce-a-number-in-binary-representation-to-one.md)
 
 ### Consecutive-distance accumulation
 

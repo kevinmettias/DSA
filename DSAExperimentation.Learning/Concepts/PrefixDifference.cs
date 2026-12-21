@@ -137,4 +137,13 @@ internal sealed record PrefixDifference : Concept
         Title = "Prefix-suffix distinct fold",
         Change = "one pass records running distinct counts over every prefix while a second pass folds distinct suffix counts in to score each split",
     };
+
+    // A right-to-left bit scan propagates carry across runs of ones, counting each digit's
+    // contribution to the total number of halving and increment steps.
+    public static Variation BinaryCarryScan { get; } = new()
+    {
+        Concept = typeof(PrefixDifference),
+        Title = "Binary carry scan",
+        Change = "a right-to-left bit scan carries across runs of ones, accumulating each digit's contribution to the step count",
+    };
 }

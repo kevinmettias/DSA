@@ -21,6 +21,10 @@ applications group under each concept's variations, named for the search each pa
 
 - [Guess the Word](https://leetcode.com/problems/guess-the-word/) · [study page](../Problems/guess-the-word.md)
 
+### Circle counting elimination
+
+- [Find the Winner of the Circular Game](https://leetcode.com/problems/find-the-winner-of-the-circular-game/) · [study page](../Problems/find-the-winner-of-the-circular-game.md)
+
 ### Depth-limited evaluation
 
 - none

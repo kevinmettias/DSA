@@ -405,6 +405,24 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= nums.length <= 10^5; 1 <= nums[i] <= 10^9; 0 <= limit <= 10^9
   - `LongestSubarrayByMonotonicDeques` [no role] — judged 174, differential 0, execution only 0, not applicable 0, skipped 6, failed 0
 
+### Pointer relink compaction
+
+- **[Delete Node in a Linked List](../Problems/delete-node-in-a-linked-list.md)** (`delete-node-in-a-linked-list`)
+  - constraints: The number of the nodes in the given list is in the range [2, 1000].; -1000 <= Node.val <= 1000; The value of each node in the list is unique.; The node to be deleted is in the list and is not a tail node.
+  - `DeleteByNextValueCopy` [no role] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Remove Duplicates from Sorted List](../Problems/remove-duplicates-from-sorted-list.md)** (`remove-duplicates-from-sorted-list`)
+  - constraints: The number of nodes in the list is in the range [0, 300].; -100 <= Node.val <= 100; The list is guaranteed to be sorted in ascending order.
+  - `DeleteDuplicatesByInPlaceScan` [no role] — judged 107, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Remove Duplicates from Sorted List II](../Problems/remove-duplicates-from-sorted-list-ii.md)** (`remove-duplicates-from-sorted-list-ii`)
+  - constraints: The number of nodes in the list is in the range [0, 300].; -100 <= Node.val <= 100; The list is guaranteed to be sorted in ascending order.
+  - `DeleteDuplicatesByTwoPointerScan` [no role] — judged 104, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
+
+- **[Remove Linked List Elements](../Problems/remove-linked-list-elements.md)** (`remove-linked-list-elements`)
+  - constraints: The number of nodes in the list is in the range [0, 10^4].; 1 <= Node.val <= 50; 0 <= val <= 50
+  - `RemoveElementsByDummyHeadSplice` [no role] — judged 114, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
+
 ### Sorted difference greedy
 
 - **[Two City Scheduling](../Problems/two-city-scheduling.md)** (`two-city-scheduling`)
@@ -463,6 +481,20 @@ strategies whose code reaches it, or both.
   - constraints: 3 <= arr.length <= 3000; 0 <= arr[i] <= 100; 0 <= target <= 300
   - `CountTripletsByMergeSortTwoPointers` [no role] — judged 84, differential 0, execution only 0, not applicable 0, skipped 2, failed 0
 
+### Stable write compaction
+
+- **[Move Zeroes](../Problems/move-zeroes.md)** (`move-zeroes`)
+  - constraints: 1 <= nums.length <= 10^4; -2^31 <= nums[i] <= 2^31 - 1
+  - `MoveZeroesToEndByArrayIndexedTwoPointer` [no role] — judged 2, differential 119, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Remove Duplicates from Sorted Array](../Problems/remove-duplicates-from-sorted-array.md)** (`remove-duplicates-from-sorted-array`)
+  - constraints: 1 <= nums.length <= 3 * 10^4; -100 <= nums[i] <= 100; nums is sorted in non-decreasing order.
+  - `RemoveDuplicatesByArrayIndexedSequenceCompact` [no role] — judged 119, differential 2, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Remove Duplicates from Sorted Array II](../Problems/remove-duplicates-from-sorted-array-ii.md)** (`remove-duplicates-from-sorted-array-ii`)
+  - constraints: 1 <= nums.length <= 3 * 10^4; -10^4 <= nums[i] <= 10^4; nums is sorted in non-decreasing order.
+  - `RemoveDuplicatesByArrayIndexedSequenceCompact` [no role] — judged 126, differential 2, execution only 0, not applicable 0, skipped 0, failed 0
+
 ### Stack collision resolution
 
 - **[Asteroid Collision](../Problems/asteroid-collision.md)** (`asteroid-collision`)
@@ -510,6 +542,12 @@ strategies whose code reaches it, or both.
 - **[Apply Operations to Maximize Score](../Problems/apply-operations-to-maximize-score.md)** (`apply-operations-to-maximize-score`)
   - constraints: 1 <= nums.length == n <= 10^5; 1 <= nums[i] <= 10^5; 1 <= k <= min(n * (n + 1) / 2, 10^9)
   - `MaximumScoreByStackBoundaryScan` [no role] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+### Three-way partition
+
+- **[Sort Colors](../Problems/sort-colors.md)** (`sort-colors`)
+  - constraints: n == nums.length; 1 <= n <= 300; nums[i] is either 0, 1, or 2.
+  - `SortByDutchFlagPartition` [no role] — judged 2, differential 126, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Two-largest bound gain
 

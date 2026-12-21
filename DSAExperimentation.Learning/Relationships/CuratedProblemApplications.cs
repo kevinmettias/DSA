@@ -860,6 +860,18 @@ using DSAExperimentation.LeetCode.Solutions.EliminationGame;
 using DSAExperimentation.LeetCode.Solutions.LastRemainingIntegerAfterAlternatingDeletionOperations;
 using DSAExperimentation.LeetCode.Solutions.CountNumberOfTrapezoidsI;
 using DSAExperimentation.LeetCode.Solutions.CountNumberOfTrapezoidsII;
+using DSAExperimentation.LeetCode.Solutions.MoveZeroes;
+using DSAExperimentation.LeetCode.Solutions.RemoveDuplicatesFromSortedArray;
+using DSAExperimentation.LeetCode.Solutions.RemoveDuplicatesFromSortedArrayII;
+using DSAExperimentation.LeetCode.Solutions.RemoveDuplicatesFromSortedList;
+using DSAExperimentation.LeetCode.Solutions.RemoveDuplicatesFromSortedListII;
+using DSAExperimentation.LeetCode.Solutions.RemoveLinkedListElements;
+using DSAExperimentation.LeetCode.Solutions.DeleteNodeInALinkedList;
+using DSAExperimentation.LeetCode.Solutions.SortColors;
+using DSAExperimentation.LeetCode.Solutions.CountGoodNumbers;
+using DSAExperimentation.LeetCode.Solutions.NumberOfStepsToReduceANumberInBinaryRepresentationToOne;
+using DSAExperimentation.LeetCode.Solutions.CountArrayPairsDivisibleByK;
+using DSAExperimentation.LeetCode.Solutions.FindTheWinnerOfTheCircularGame;
 using DSAExperimentation.Learning.Concepts;
 using DSAExperimentation.Learning.Model;
 
@@ -2942,6 +2954,30 @@ internal static class CuratedProblemApplications
         "DSAExperimentation.LeetCode.Solutions/CountNumberOfTrapezoidsI/CountNumberOfTrapezoidsISolution.cs";
     private const string TrapezoidsIISource =
         "DSAExperimentation.LeetCode.Solutions/CountNumberOfTrapezoidsII/CountNumberOfTrapezoidsIISolution.cs";
+    private const string MoveZeroesSource =
+        "DSAExperimentation.LeetCode.Solutions/MoveZeroes/MoveZeroesSolution.cs";
+    private const string RemoveDupSortedArraySource =
+        "DSAExperimentation.LeetCode.Solutions/RemoveDuplicatesFromSortedArray/RemoveDuplicatesFromSortedArraySolution.cs";
+    private const string RemoveDupSortedArrayIISource =
+        "DSAExperimentation.LeetCode.Solutions/RemoveDuplicatesFromSortedArrayII/RemoveDuplicatesFromSortedArrayIISolution.cs";
+    private const string RemoveDupSortedListSource =
+        "DSAExperimentation.LeetCode.Solutions/RemoveDuplicatesFromSortedList/RemoveDuplicatesFromSortedListSolution.cs";
+    private const string RemoveDupSortedListIISource =
+        "DSAExperimentation.LeetCode.Solutions/RemoveDuplicatesFromSortedListII/RemoveDuplicatesFromSortedListIISolution.cs";
+    private const string RemoveListElementsSource =
+        "DSAExperimentation.LeetCode.Solutions/RemoveLinkedListElements/RemoveLinkedListElementsSolution.cs";
+    private const string DeleteNodeSource =
+        "DSAExperimentation.LeetCode.Solutions/DeleteNodeInALinkedList/DeleteNodeInALinkedListSolution.cs";
+    private const string SortColorsSource =
+        "DSAExperimentation.LeetCode.Solutions/SortColors/SortColorsSolution.cs";
+    private const string CountGoodNumbersSource =
+        "DSAExperimentation.LeetCode.Solutions/CountGoodNumbers/CountGoodNumbersSolution.cs";
+    private const string BinaryStepsSource =
+        "DSAExperimentation.LeetCode.Solutions/NumberOfStepsToReduceANumberInBinaryRepresentationToOne/NumberOfStepsToReduceANumberInBinaryRepresentationToOneSolution.cs";
+    private const string ArrayPairsDivisibleSource =
+        "DSAExperimentation.LeetCode.Solutions/CountArrayPairsDivisibleByK/CountArrayPairsDivisibleByKSolution.cs";
+    private const string WinnerCircularSource =
+        "DSAExperimentation.LeetCode.Solutions/FindTheWinnerOfTheCircularGame/FindTheWinnerOfTheCircularGameSolution.cs";
 
     internal static IReadOnlyList<Relationship> All { get; } =
     [
@@ -7627,6 +7663,75 @@ internal static class CuratedProblemApplications
             typeof(RangeAggregation),
             RangeAggregation.GroupPairProductIdentity,
             TrapezoidsIISource),
+        Relationship.ReducesTo(
+            (typeof(MoveZeroesSolution), nameof(MoveZeroesSolution.MoveZeroesToEndByArrayIndexedTwoPointer)),
+            typeof(CandidateDominance),
+            CandidateDominance.StableWriteCompaction,
+            MoveZeroesSource),
+        Relationship.ReducesTo(
+            (typeof(RemoveDuplicatesFromSortedArraySolution),
+                nameof(RemoveDuplicatesFromSortedArraySolution.RemoveDuplicatesByArrayIndexedSequenceCompact)),
+            typeof(CandidateDominance),
+            CandidateDominance.StableWriteCompaction,
+            RemoveDupSortedArraySource),
+        Relationship.ReducesTo(
+            (typeof(RemoveDuplicatesFromSortedArrayIISolution),
+                nameof(RemoveDuplicatesFromSortedArrayIISolution.RemoveDuplicatesByArrayIndexedSequenceCompact)),
+            typeof(CandidateDominance),
+            CandidateDominance.StableWriteCompaction,
+            RemoveDupSortedArrayIISource),
+        Relationship.ReducesTo(
+            (typeof(RemoveDuplicatesFromSortedListSolution),
+                nameof(RemoveDuplicatesFromSortedListSolution.DeleteDuplicatesByInPlaceScan)),
+            typeof(CandidateDominance),
+            CandidateDominance.PointerRelinkCompaction,
+            RemoveDupSortedListSource),
+        Relationship.ReducesTo(
+            (typeof(RemoveDuplicatesFromSortedListIISolution),
+                nameof(RemoveDuplicatesFromSortedListIISolution.DeleteDuplicatesByTwoPointerScan)),
+            typeof(CandidateDominance),
+            CandidateDominance.PointerRelinkCompaction,
+            RemoveDupSortedListIISource),
+        Relationship.ReducesTo(
+            (typeof(RemoveLinkedListElementsSolution),
+                nameof(RemoveLinkedListElementsSolution.RemoveElementsByDummyHeadSplice)),
+            typeof(CandidateDominance),
+            CandidateDominance.PointerRelinkCompaction,
+            RemoveListElementsSource),
+        Relationship.ReducesTo(
+            (typeof(DeleteNodeInALinkedListSolution),
+                nameof(DeleteNodeInALinkedListSolution.DeleteByNextValueCopy)),
+            typeof(CandidateDominance),
+            CandidateDominance.PointerRelinkCompaction,
+            DeleteNodeSource),
+        Relationship.ReducesTo(
+            (typeof(SortColorsSolution), nameof(SortColorsSolution.SortByDutchFlagPartition)),
+            typeof(CandidateDominance),
+            CandidateDominance.ThreeWayPartition,
+            SortColorsSource),
+        Memoized(
+            (typeof(CountGoodNumbersSolution),
+                nameof(CountGoodNumbersSolution.CountGoodNumbersByExponentiationBySquaring)),
+            MemoizedRecurrence.ExponentiationBySquaring,
+            CountGoodNumbersSource),
+        Relationship.ReducesTo(
+            (typeof(NumberOfStepsToReduceANumberInBinaryRepresentationToOneSolution),
+                nameof(NumberOfStepsToReduceANumberInBinaryRepresentationToOneSolution.CountStepsByCarryPropagationScan)),
+            typeof(PrefixDifference),
+            PrefixDifference.BinaryCarryScan,
+            BinaryStepsSource),
+        Relationship.ReducesTo(
+            (typeof(CountArrayPairsDivisibleByKSolution),
+                nameof(CountArrayPairsDivisibleByKSolution.CountPairsByGcdGroups)),
+            typeof(RangeAggregation),
+            RangeAggregation.GroupPairProductIdentity,
+            ArrayPairsDivisibleSource),
+        Relationship.ReducesTo(
+            (typeof(FindTheWinnerOfTheCircularGameSolution),
+                nameof(FindTheWinnerOfTheCircularGameSolution.FindTheWinnerByQueueRotation)),
+            typeof(AdversarialSearch),
+            AdversarialSearch.CircleCountingElimination,
+            WinnerCircularSource),
     ];
 
     private static Relationship Memoized(

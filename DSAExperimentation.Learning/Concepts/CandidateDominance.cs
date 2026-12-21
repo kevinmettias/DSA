@@ -230,4 +230,31 @@ internal sealed record CandidateDominance : Concept
         Title = "Sorted merge selection",
         Change = "two sorted inputs are consumed in order by repeatedly selecting the smaller head for the output and splicing the remaining tail",
     };
+
+    // A read cursor scans every element while a write cursor compacts kept elements into
+    // the prefix in place, preserving their relative order.
+    public static Variation StableWriteCompaction { get; } = new()
+    {
+        Concept = typeof(CandidateDominance),
+        Title = "Stable write compaction",
+        Change = "a read cursor scans every element while a write cursor compacts kept values into the prefix in place, preserving their order",
+    };
+
+    // A single pointer walk relinks references around removed nodes (or copies a successor's
+    // value before bypassing it) without allocating replacement nodes.
+    public static Variation PointerRelinkCompaction { get; } = new()
+    {
+        Concept = typeof(CandidateDominance),
+        Title = "Pointer relink compaction",
+        Change = "a single pointer walk relinks references around removed nodes, or copies a successor's value before bypassing it, without reallocating nodes",
+    };
+
+    // Bounded keys are partitioned into three contiguous regions in one pass by swapping
+    // misplaced extremes inward while a scan cursor advances.
+    public static Variation ThreeWayPartition { get; } = new()
+    {
+        Concept = typeof(CandidateDominance),
+        Title = "Three-way partition",
+        Change = "bounded values are partitioned into three contiguous regions in one pass by swapping misplaced extremes inward while a scan cursor advances",
+    };
 }

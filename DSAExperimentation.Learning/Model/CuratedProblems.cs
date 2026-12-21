@@ -860,6 +860,18 @@ using DSAExperimentation.LeetCode.Solutions.EliminationGame;
 using DSAExperimentation.LeetCode.Solutions.LastRemainingIntegerAfterAlternatingDeletionOperations;
 using DSAExperimentation.LeetCode.Solutions.CountNumberOfTrapezoidsI;
 using DSAExperimentation.LeetCode.Solutions.CountNumberOfTrapezoidsII;
+using DSAExperimentation.LeetCode.Solutions.MoveZeroes;
+using DSAExperimentation.LeetCode.Solutions.RemoveDuplicatesFromSortedArray;
+using DSAExperimentation.LeetCode.Solutions.RemoveDuplicatesFromSortedArrayII;
+using DSAExperimentation.LeetCode.Solutions.RemoveDuplicatesFromSortedList;
+using DSAExperimentation.LeetCode.Solutions.RemoveDuplicatesFromSortedListII;
+using DSAExperimentation.LeetCode.Solutions.RemoveLinkedListElements;
+using DSAExperimentation.LeetCode.Solutions.DeleteNodeInALinkedList;
+using DSAExperimentation.LeetCode.Solutions.SortColors;
+using DSAExperimentation.LeetCode.Solutions.CountGoodNumbers;
+using DSAExperimentation.LeetCode.Solutions.NumberOfStepsToReduceANumberInBinaryRepresentationToOne;
+using DSAExperimentation.LeetCode.Solutions.CountArrayPairsDivisibleByK;
+using DSAExperimentation.LeetCode.Solutions.FindTheWinnerOfTheCircularGame;
 
 namespace DSAExperimentation.Learning.Model;
 
@@ -1735,5 +1747,17 @@ internal static class CuratedProblems
         typeof(LastRemainingIntegerAfterAlternatingDeletionOperationsSolution),
         typeof(CountNumberOfTrapezoidsISolution),
         typeof(CountNumberOfTrapezoidsIISolution),
+        typeof(MoveZeroesSolution),
+        typeof(RemoveDuplicatesFromSortedArraySolution),
+        typeof(RemoveDuplicatesFromSortedArrayIISolution),
+        typeof(RemoveDuplicatesFromSortedListSolution),
+        typeof(RemoveDuplicatesFromSortedListIISolution),
+        typeof(RemoveLinkedListElementsSolution),
+        typeof(DeleteNodeInALinkedListSolution),
+        typeof(SortColorsSolution),
+        typeof(CountGoodNumbersSolution),
+        typeof(NumberOfStepsToReduceANumberInBinaryRepresentationToOneSolution),
+        typeof(CountArrayPairsDivisibleByKSolution),
+        typeof(FindTheWinnerOfTheCircularGameSolution),
     ];
 }

@@ -134,6 +134,7 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Count the Number of Good Partitions](count-the-number-of-good-partitions.md) — Count partitions where every value stays within one contiguous segment
 - [Create Maximum Number](create-maximum-number.md) — Build the maximum number of k digits from two arrays
 - [Daily Temperatures](daily-temperatures.md) — Return days to wait for a warmer temperature
+- [Delete Node in a Linked List](delete-node-in-a-linked-list.md) — Delete a named non-tail node in a singly linked list without access to its head
 - [Delivering Boxes from Storage to Ports](delivering-boxes-from-storage-to-ports.md) — Minimize trips delivering boxes in order with capacity limits
 - [Final Prices With a Special Discount in a Shop](final-prices-with-a-special-discount-in-a-shop.md) — Apply each item's first later at-most price discount
 - [Find Maximum Non-decreasing Array Length](find-maximum-non-decreasing-array-length.md) — Maximize the number of non-decreasing-sum blocks obtained by merging subarrays
@@ -172,6 +173,7 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Minimum Number of Arrows to Burst Balloons](minimum-number-of-arrows-to-burst-balloons.md) — Find the fewest arrow points needed to burst every interval
 - [Minimum Number of Moves to Seat Everyone](minimum-number-of-moves-to-seat-everyone.md) — Minimize total movement to seat every student in a distinct seat
 - [Minimum Operations to Convert All Elements to Zero](minimum-operations-to-convert-all-elements-to-zero.md) — Find the fewest subarray-minimum zeroing operations needed to clear the array
+- [Move Zeroes](move-zeroes.md) — Move all zeroes to the end while preserving the order of non-zero elements
 - [Next Greater Element I](next-greater-element-i.md) — Find the next greater value to the right for each query value
 - [Next Greater Element II](next-greater-element-ii.md) — Find each element's next greater element in a circular array
 - [Next Greater Element IV](next-greater-element-iv.md) — Find each element's second greater element
@@ -181,13 +183,19 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Online Stock Span](online-stock-span.md) — Report the number of consecutive days at or below each new price
 - [Partition Labels](partition-labels.md) — Split a string into the fewest partitions so no letter appears in more than one partition
 - [Remove Duplicate Letters](remove-duplicate-letters.md) — Build the lexicographically smallest subsequence containing every distinct letter once
+- [Remove Duplicates from Sorted Array](remove-duplicates-from-sorted-array.md) — Remove duplicates from a sorted array in place and return the new length
+- [Remove Duplicates from Sorted Array II](remove-duplicates-from-sorted-array-ii.md) — Remove duplicates from a sorted array so each value occurs at most twice in place
+- [Remove Duplicates from Sorted List](remove-duplicates-from-sorted-list.md) — Remove duplicate values from a sorted linked list, keeping one copy of each
+- [Remove Duplicates from Sorted List II](remove-duplicates-from-sorted-list-ii.md) — Remove all nodes from a sorted linked list whose value occurs more than once
 - [Remove K Digits](remove-k-digits.md) — Remove k digits to form the smallest possible number
+- [Remove Linked List Elements](remove-linked-list-elements.md) — Remove all nodes with a given value from a linked list
 - [Remove Nodes From Linked List](remove-nodes-from-linked-list.md) — Remove linked-list nodes that have a strictly greater node to their right
 - [Replace Non-Coprime Numbers in Array](replace-non-coprime-numbers-in-array.md) — Replace adjacent non-coprime numbers by their LCM until every adjacent pair is coprime
 - [Robot Collisions](robot-collisions.md) — Report the surviving healths after all collisions between right-moving and left-moving robots
 - [Shortest Subarray with Sum at Least K](shortest-subarray-with-sum-at-least-k.md) — Find the shortest subarray reaching the target sum even with negative elements
 - [Sliding Window Maximum](sliding-window-maximum.md) — Report the maximum of every fixed-size window in one pass
 - [Smallest K-Length Subsequence With Occurrences of a Letter](smallest-k-length-subsequence-with-occurrences-of-a-letter.md) — Find the lexicographically smallest subsequence of fixed length containing at least a required count of one letter
+- [Sort Colors](sort-colors.md) — Sort an array of 0s, 1s, and 2s in place in one pass
 - [Split the Array to Make Coprime Products](split-the-array-to-make-coprime-products.md) — Find the earliest split whose two side products share no common prime factor
 - [Steps to Make Array Non-decreasing](steps-to-make-array-non-decreasing.md) — Count rounds until every element has no greater element immediately to its left
 - [Subarray With Elements Greater Than Varying Threshold](subarray-with-elements-greater-than-varying-threshold.md) — Find a subarray whose minimum exceeds threshold divided by its length
@@ -261,6 +269,7 @@ Each shared computation is stated once; every problem under it changes one aspec
 
 ### Exhaustive minimax and Grundy valuation of finite game positions
 
+- [Find the Winner of the Circular Game](find-the-winner-of-the-circular-game.md) — Find the last remaining friend in a circular elimination game counting stepSize each round
 - [Find the Winning Player in Coin Game](find-the-winning-player-in-coin-game.md) — Determine which player wins after alternating turns each spending a fixed coin combination
 - [Guess the Word](guess-the-word.md) — Identify a hidden secret word using match-count replies and a limited number of guesses
 - [Remove Colored Pieces if Both Neighbors are the Same Color](remove-colored-pieces-if-both-neighbors-are-the-same-color.md) — Decide whether the first player wins by removing interior pieces of runs of their own color
@@ -390,6 +399,7 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Construct String with Minimum Cost](construct-string-with-minimum-cost.md) — Minimize the total cost of appending words to construct a target string
 - [Count All Possible Routes](count-all-possible-routes.md) — Count walks from start to finish that never exhaust fuel
 - [Count All Valid Pickup and Delivery Options](count-all-valid-pickup-and-delivery-options.md) — Count pickup-delivery sequences where each pickup precedes its delivery
+- [Count Good Numbers](count-good-numbers.md) — Count good digit strings where even positions have 5 choices and odd positions have 4 choices
 - [Count K-Reducible Numbers Less Than N](count-k-reducible-numbers-less-than-n.md) — Count positive integers below n that reduce to one in at most k popcount steps
 - [Count No-Zero Pairs That Sum to N](count-no-zero-pairs-that-sum-to-n.md) — Count ordered no-zero-digit pairs summing to a target by digit DP
 - [Count Number of Balanced Permutations](count-number-of-balanced-permutations.md) — Count permutations whose even-index digit sum equals the odd-index digit sum
@@ -648,6 +658,7 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Minimum Number of Swaps to Make the String Balanced](minimum-number-of-swaps-to-make-the-string-balanced.md) — Find the minimum swaps needed to make a bracket string balanced
 - [Minimum Operations to Make Array Equal to Target](minimum-operations-to-make-array-equal-to-target.md) — Minimize ±1 subarray operations to turn one array into another
 - [My Calendar III](my-calendar-iii.md) — Support bookings and report the maximum number of simultaneously overlapping intervals after each booking
+- [Number of Steps to Reduce a Number in Binary Representation to One](number-of-steps-to-reduce-a-number-in-binary-representation-to-one.md) — Count steps to reduce a binary string to one by halving evens and adding one to odds
 - [Product of Array Except Self](product-of-array-except-self.md) — Compute the product of all elements except the current index
 - [Product of the Last K Numbers](product-of-the-last-k-numbers.md) — Support appending numbers and querying the product of the last k elements
 - [Range Sum Query - Immutable](range-sum-query-immutable.md) — Answer repeated immutable range sums from one prefix array
@@ -705,6 +716,7 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Block Placement Queries](block-placement-queries.md) — Answer block-placement feasibility queries under obstacle insertions
 - [Booking Concert Tickets in Groups](booking-concert-tickets-in-groups.md) — Support group ticket booking across rows with gather and scatter operations
 - [Construct Quad Tree](construct-quad-tree.md) — Build a quadtree from a binary grid by recursively splitting non-uniform regions
+- [Count Array Pairs Divisible by K](count-array-pairs-divisible-by-k.md) — Count index pairs whose product is divisible by a given divisor
 - [Count Good Subarrays](count-good-subarrays.md) — Count subarrays where the OR of the subarray equals its maximum element
 - [Count Good Triplets in an Array](count-good-triplets-in-an-array.md) — Count triples whose relative order is increasing in both permutations
 - [Count Increasing Quadruplets](count-increasing-quadruplets.md) — Count increasing quadruplets of values in an array
@@ -1038,12 +1050,14 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Count All Possible Routes](count-all-possible-routes.md) (`count-all-possible-routes`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Count All Valid Pickup and Delivery Options](count-all-valid-pickup-and-delivery-options.md) (`count-all-valid-pickup-and-delivery-options`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Count Almost Equal Pairs II](count-almost-equal-pairs-ii.md) (`count-almost-equal-pairs-ii`) · takes [Backtracking search](../Concepts/BacktrackingSearch.md) / First solution
+- [Count Array Pairs Divisible by K](count-array-pairs-divisible-by-k.md) (`count-array-pairs-divisible-by-k`) · takes [Range aggregation](../Concepts/RangeAggregation.md) / Group pair-product identity
 - [Count Bowl Subarrays](count-bowl-subarrays.md) (`count-bowl-subarrays`) · takes [Candidate dominance](../Concepts/CandidateDominance.md) / Next-greater resolution
 - [Count Cells in Overlapping Horizontal and Vertical Substrings](count-cells-in-overlapping-horizontal-and-vertical-substrings.md) (`count-cells-in-overlapping-horizontal-and-vertical-substrings`) · takes [Suffix text index](../Concepts/SuffixTextIndex.md) / Z-function prefix match
 - [Count Connected Components in LCM Graph](count-connected-components-in-lcm-graph.md) (`count-connected-components-in-lcm-graph`) · takes [Equivalence partition](../Concepts/PartitionMaintenance.md) / Dense identities
 - [Count Connected Subgraphs with Even Node Sum](count-connected-subgraphs-with-even-node-sum.md) (`count-connected-subgraphs-with-even-node-sum`) · takes [Equivalence partition](../Concepts/PartitionMaintenance.md) / Dense identities
 - [Count Elements With at Least K Greater Values](count-elements-with-at-least-k-greater-values.md) (`count-elements-with-at-least-k-greater-values`) · takes [Monotone boundary search](../Concepts/MonotoneBoundarySearch.md) / Explicit sorted sequence
 - [Count Good Nodes in Binary Tree](count-good-nodes-in-binary-tree.md) (`count-good-nodes-in-binary-tree`) · takes [Binary-tree fold](../Concepts/BinaryTreeFold.md) / Root-path summary
+- [Count Good Numbers](count-good-numbers.md) (`count-good-numbers`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Exponentiation by squaring
 - [Count Good Subarrays](count-good-subarrays.md) (`count-good-subarrays`) · takes [Range aggregation](../Concepts/RangeAggregation.md) / Compressed aggregate runs
 - [Count Good Triplets in an Array](count-good-triplets-in-an-array.md) (`count-good-triplets-in-an-array`) · takes [Range aggregation](../Concepts/RangeAggregation.md) / Low-bit blocks
 - [Count Increasing Quadruplets](count-increasing-quadruplets.md) (`count-increasing-quadruplets`) · takes [Range aggregation](../Concepts/RangeAggregation.md) / Low-bit blocks
@@ -1108,6 +1122,7 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Decode Ways II](decode-ways-ii.md) (`decode-ways-ii`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Delete Duplicate Folders in System](delete-duplicate-folders-in-system.md) (`delete-duplicate-folders-in-system`) · takes [Prefix key index](../Concepts/PrefixKeyIndex.md) / Packed slots
 - [Delete Node in a BST](delete-node-in-a-bst.md) (`delete-node-in-a-bst`) · takes [Binary-tree fold](../Concepts/BinaryTreeFold.md) / BST ordered rewrite
+- [Delete Node in a Linked List](delete-node-in-a-linked-list.md) (`delete-node-in-a-linked-list`) · takes [Candidate dominance](../Concepts/CandidateDominance.md) / Pointer relink compaction
 - [Delivering Boxes from Storage to Ports](delivering-boxes-from-storage-to-ports.md) (`delivering-boxes-from-storage-to-ports`) · takes [Candidate dominance](../Concepts/CandidateDominance.md) / Window minimum
 - [Design a Food Rating System](design-a-food-rating-system.md) (`design-a-food-rating-system`) · takes [Priority queue](../Concepts/PriorityQueue.md) / Lazy removal
 - [Design a Number Container System](design-a-number-container-system.md) (`design-a-number-container-system`) · takes [Priority queue](../Concepts/PriorityQueue.md) / Lazy removal
@@ -1211,6 +1226,7 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Find the Shortest Superstring](find-the-shortest-superstring.md) (`find-the-shortest-superstring`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Find the String with LCP](find-the-string-with-lcp.md) (`find-the-string-with-lcp`) · takes [Equivalence partition](../Concepts/PartitionMaintenance.md) / Dense identities
 - [Find the Sum of Subsequence Powers](find-the-sum-of-subsequence-powers.md) (`find-the-sum-of-subsequence-powers`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
+- [Find the Winner of the Circular Game](find-the-winner-of-the-circular-game.md) (`find-the-winner-of-the-circular-game`) · takes [Adversarial search](../Concepts/AdversarialSearch.md) / Circle counting elimination
 - [Find the Winning Player in Coin Game](find-the-winning-player-in-coin-game.md) (`find-the-winning-player-in-coin-game`) · takes [Adversarial search](../Concepts/AdversarialSearch.md) / Deterministic turn parity
 - [Find Triangular Sum of an Array](find-triangular-sum-of-an-array.md) (`find-triangular-sum-of-an-array`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Rolling window
 - [Find X Value of Array II](find-x-value-of-array-ii.md) (`find-x-value-of-array-ii`) · takes [Range aggregation](../Concepts/RangeAggregation.md) / Hierarchical halving
@@ -1522,6 +1538,7 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Modify Graph Edge Weights](modify-graph-edge-weights.md) (`modify-graph-edge-weights`) · takes [Shortest-path relaxation](../Concepts/ShortestPathRelaxation.md) / Priority relaxation
 - [Most Frequent IDs](most-frequent-ids.md) (`most-frequent-ids`) · takes [Priority queue](../Concepts/PriorityQueue.md) / Lazy removal
 - [Most Stones Removed with Same Row or Column](most-stones-removed-with-same-row-or-column.md) (`most-stones-removed-with-same-row-or-column`) · takes [Equivalence partition](../Concepts/PartitionMaintenance.md) / Keyed identities
+- [Move Zeroes](move-zeroes.md) (`move-zeroes`) · takes [Candidate dominance](../Concepts/CandidateDominance.md) / Stable write compaction
 - [My Calendar I](my-calendar-i.md) (`my-calendar-i`) · takes [Ordered set](../Concepts/OrderedSet.md) / Nearest value
 - [My Calendar II](my-calendar-ii.md) (`my-calendar-ii`) · takes [Ordered set](../Concepts/OrderedSet.md) / Nearest value
 - [My Calendar III](my-calendar-iii.md) (`my-calendar-iii`) · takes [Prefix difference](../Concepts/PrefixDifference.md) / Event-sweep delta totals
@@ -1563,6 +1580,7 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Number of Restricted Paths From First to Last Node](number-of-restricted-paths-from-first-to-last-node.md) (`number-of-restricted-paths-from-first-to-last-node`) · takes [Shortest-path relaxation](../Concepts/ShortestPathRelaxation.md) / Priority relaxation
 - [Number of Sets of K Non-Overlapping Line Segments](number-of-sets-of-k-non-overlapping-line-segments.md) (`number-of-sets-of-k-non-overlapping-line-segments`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Number of Squareful Arrays](number-of-squareful-arrays.md) (`number-of-squareful-arrays`) · takes [Backtracking search](../Concepts/BacktrackingSearch.md) / Every solution
+- [Number of Steps to Reduce a Number in Binary Representation to One](number-of-steps-to-reduce-a-number-in-binary-representation-to-one.md) (`number-of-steps-to-reduce-a-number-in-binary-representation-to-one`) · takes [Prefix difference](../Concepts/PrefixDifference.md) / Binary carry scan
 - [Number of Subarrays That Match a Pattern I](number-of-subarrays-that-match-a-pattern-i.md) (`number-of-subarrays-that-match-a-pattern-i`) · takes [Suffix text index](../Concepts/SuffixTextIndex.md) / Prefix-function borders
 - [Number of Subarrays That Match a Pattern II](number-of-subarrays-that-match-a-pattern-ii.md) (`number-of-subarrays-that-match-a-pattern-ii`) · takes [Suffix text index](../Concepts/SuffixTextIndex.md) / Z-function prefix match
 - [Number of Subarrays With AND Value of K](number-of-subarrays-with-and-value-of-k.md) (`number-of-subarrays-with-and-value-of-k`) · takes [Range aggregation](../Concepts/RangeAggregation.md) / Compressed aggregate runs
@@ -1653,8 +1671,13 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Remove Boxes](remove-boxes.md) (`remove-boxes`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Remove Colored Pieces if Both Neighbors are the Same Color](remove-colored-pieces-if-both-neighbors-are-the-same-color.md) (`remove-colored-pieces-if-both-neighbors-are-the-same-color`) · takes [Adversarial search](../Concepts/AdversarialSearch.md) / Move-budget comparison
 - [Remove Duplicate Letters](remove-duplicate-letters.md) (`remove-duplicate-letters`) · takes [Candidate dominance](../Concepts/CandidateDominance.md) / Monotone selection
+- [Remove Duplicates from Sorted Array](remove-duplicates-from-sorted-array.md) (`remove-duplicates-from-sorted-array`) · takes [Candidate dominance](../Concepts/CandidateDominance.md) / Stable write compaction
+- [Remove Duplicates from Sorted Array II](remove-duplicates-from-sorted-array-ii.md) (`remove-duplicates-from-sorted-array-ii`) · takes [Candidate dominance](../Concepts/CandidateDominance.md) / Stable write compaction
+- [Remove Duplicates from Sorted List](remove-duplicates-from-sorted-list.md) (`remove-duplicates-from-sorted-list`) · takes [Candidate dominance](../Concepts/CandidateDominance.md) / Pointer relink compaction
+- [Remove Duplicates from Sorted List II](remove-duplicates-from-sorted-list-ii.md) (`remove-duplicates-from-sorted-list-ii`) · takes [Candidate dominance](../Concepts/CandidateDominance.md) / Pointer relink compaction
 - [Remove Invalid Parentheses](remove-invalid-parentheses.md) (`remove-invalid-parentheses`) · takes [Frontier exploration](../Concepts/FrontierExploration.md) / Level order
 - [Remove K Digits](remove-k-digits.md) (`remove-k-digits`) · takes [Candidate dominance](../Concepts/CandidateDominance.md) / Monotone selection
+- [Remove Linked List Elements](remove-linked-list-elements.md) (`remove-linked-list-elements`) · takes [Candidate dominance](../Concepts/CandidateDominance.md) / Pointer relink compaction
 - [Remove Max Number of Edges to Keep Graph Fully Traversable](remove-max-number-of-edges-to-keep-graph-fully-traversable.md) (`remove-max-number-of-edges-to-keep-graph-fully-traversable`) · takes [Equivalence partition](../Concepts/PartitionMaintenance.md) / Dense identities
 - [Remove Nodes From Linked List](remove-nodes-from-linked-list.md) (`remove-nodes-from-linked-list`) · takes [Candidate dominance](../Concepts/CandidateDominance.md) / Next-greater resolution
 - [Remove Outermost Parentheses](remove-outermost-parentheses.md) (`remove-outermost-parentheses`) · takes [Prefix difference](../Concepts/PrefixDifference.md) / Depth-layer projection
@@ -1717,6 +1740,7 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Smallest Unique Subarray](smallest-unique-subarray.md) (`smallest-unique-subarray`) · takes [Monotone boundary search](../Concepts/MonotoneBoundarySearch.md) / Computed feasibility
 - [Snapshot Array](snapshot-array.md) (`snapshot-array`) · takes [Monotone boundary search](../Concepts/MonotoneBoundarySearch.md) / Explicit sorted sequence
 - [Sort Characters By Frequency](sort-characters-by-frequency.md) (`sort-characters-by-frequency`) · takes [Priority queue](../Concepts/PriorityQueue.md) / Greedy extraction
+- [Sort Colors](sort-colors.md) (`sort-colors`) · takes [Candidate dominance](../Concepts/CandidateDominance.md) / Three-way partition
 - [Sort Items by Groups Respecting Dependencies](sort-items-by-groups-respecting-dependencies.md) (`sort-items-by-groups-respecting-dependencies`) · takes [Frontier exploration](../Concepts/FrontierExploration.md) / Level order
 - [Sorted GCD Pair Queries](sorted-gcd-pair-queries.md) (`sorted-gcd-pair-queries`) · takes [Prefix difference](../Concepts/PrefixDifference.md) / Prefix totals
 - [Soup Servings](soup-servings.md) (`soup-servings`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states

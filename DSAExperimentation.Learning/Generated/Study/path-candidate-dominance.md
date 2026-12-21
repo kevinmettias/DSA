@@ -101,6 +101,13 @@ group under the concept's variations, each named for the order it keeps.
 - [Count Prime-Gap Balanced Subarrays](https://leetcode.com/problems/count-prime-gap-balanced-subarrays/) · [study page](../Problems/count-prime-gap-balanced-subarrays.md)
 - [Longest Continuous Subarray With Absolute Diff Less Than or Equal to Limit](https://leetcode.com/problems/longest-continuous-subarray-with-absolute-diff-less-than-or-equal-to-limit/) · [study page](../Problems/longest-continuous-subarray-with-absolute-diff-less-than-or-equal-to-limit.md)
 
+### Pointer relink compaction
+
+- [Delete Node in a Linked List](https://leetcode.com/problems/delete-node-in-a-linked-list/) · [study page](../Problems/delete-node-in-a-linked-list.md)
+- [Remove Duplicates from Sorted List](https://leetcode.com/problems/remove-duplicates-from-sorted-list/) · [study page](../Problems/remove-duplicates-from-sorted-list.md)
+- [Remove Duplicates from Sorted List II](https://leetcode.com/problems/remove-duplicates-from-sorted-list-ii/) · [study page](../Problems/remove-duplicates-from-sorted-list-ii.md)
+- [Remove Linked List Elements](https://leetcode.com/problems/remove-linked-list-elements/) · [study page](../Problems/remove-linked-list-elements.md)
+
 ### Sorted difference greedy
 
 - [Two City Scheduling](https://leetcode.com/problems/two-city-scheduling/) · [study page](../Problems/two-city-scheduling.md)
@@ -133,6 +140,12 @@ group under the concept's variations, each named for the order it keeps.
 - [3Sum Closest](https://leetcode.com/problems/3sum-closest/) · [study page](../Problems/3sum-closest.md)
 - [3Sum With Multiplicity](https://leetcode.com/problems/3sum-with-multiplicity/) · [study page](../Problems/3sum-with-multiplicity.md)
 
+### Stable write compaction
+
+- [Move Zeroes](https://leetcode.com/problems/move-zeroes/) · [study page](../Problems/move-zeroes.md)
+- [Remove Duplicates from Sorted Array](https://leetcode.com/problems/remove-duplicates-from-sorted-array/) · [study page](../Problems/remove-duplicates-from-sorted-array.md)
+- [Remove Duplicates from Sorted Array II](https://leetcode.com/problems/remove-duplicates-from-sorted-array-ii/) · [study page](../Problems/remove-duplicates-from-sorted-array-ii.md)
+
 ### Stack collision resolution
 
 - [Asteroid Collision](https://leetcode.com/problems/asteroid-collision/) · [study page](../Problems/asteroid-collision.md)
@@ -154,6 +167,10 @@ group under the concept's variations, each named for the order it keeps.
 ### Symmetric boundary spans
 
 - [Apply Operations to Maximize Score](https://leetcode.com/problems/apply-operations-to-maximize-score/) · [study page](../Problems/apply-operations-to-maximize-score.md)
+
+### Three-way partition
+
+- [Sort Colors](https://leetcode.com/problems/sort-colors/) · [study page](../Problems/sort-colors.md)
 
 ### Two-largest bound gain
 

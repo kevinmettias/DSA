@@ -188,6 +188,7 @@ with frontier exploration, as the architecture's overlapping families intend.
 
 ### Exponentiation by squaring
 
+- [Count Good Numbers](https://leetcode.com/problems/count-good-numbers/) · [study page](../Problems/count-good-numbers.md)
 - [Pow(x, n)](https://leetcode.com/problems/powx-n/) · [study page](../Problems/powx-n.md)
 
 ### Halving-run shrink

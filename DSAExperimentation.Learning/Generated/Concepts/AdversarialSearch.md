@@ -431,6 +431,12 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= words.length <= 100; words[i].length == 6; words[i] consist of lowercase English letters.; All the strings of words are unique.; secret exists in words.; 10 <= allowedGuesses <= 30
   - `FindSecretWordByShrinkingPool` [no role] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+### Circle counting elimination
+
+- **[Find the Winner of the Circular Game](../Problems/find-the-winner-of-the-circular-game.md)** (`find-the-winner-of-the-circular-game`)
+  - constraints: 1 <= k <= n <= 500
+  - `FindTheWinnerByQueueRotation` [no role] — judged 83, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 ### Deterministic turn parity
 
 - **[Find the Winning Player in Coin Game](../Problems/find-the-winning-player-in-coin-game.md)** (`find-the-winning-player-in-coin-game`)

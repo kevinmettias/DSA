@@ -379,6 +379,10 @@ strategies whose code reaches it, or both.
 
 ### Group pair-product identity
 
+- **[Count Array Pairs Divisible by K](../Problems/count-array-pairs-divisible-by-k.md)** (`count-array-pairs-divisible-by-k`)
+  - constraints: 1 <= nums.length <= 10^5; 1 <= nums[i], k <= 10^5
+  - `CountPairsByGcdGroups` [no role] — judged 91, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
+
 - **[Count Number of Trapezoids I](../Problems/count-number-of-trapezoids-i.md)** (`count-number-of-trapezoids-i`)
   - constraints: 4 <= points.length <= 10^5; –10^8 <= xi, yi <= 10^8; All points are pairwise distinct.
   - `CountTrapezoidsByHorizontalPairCounting` [no role] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0

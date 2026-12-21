@@ -1201,6 +1201,10 @@ strategies whose code reaches it, or both.
 
 ### Exponentiation by squaring
 
+- **[Count Good Numbers](../Problems/count-good-numbers.md)** (`count-good-numbers`)
+  - constraints: 1 <= n <= 10^15
+  - `CountGoodNumbersByExponentiationBySquaring` [no role] — judged 29, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 - **[Pow(x, n)](../Problems/powx-n.md)** (`powx-n`)
   - constraints: -100.0 < x < 100.0; -2^31 <= n <= 2^31-1; n is an integer.; Either x is not zero or n > 0.; -10^4 <= x^n <= 10^4
   - `PowByExponentiationBySquaring` [no role] — judged 63, differential 0, execution only 0, not applicable 0, skipped 15, failed 0
