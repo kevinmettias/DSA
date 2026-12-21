@@ -62,6 +62,8 @@ group under the concept's variations, each named for the order it keeps.
 - [Jump Game VI](https://leetcode.com/problems/jump-game-vi/) · [study page](../Problems/jump-game-vi.md)
 - [Max Value of Equation](https://leetcode.com/problems/max-value-of-equation/) · [study page](../Problems/max-value-of-equation.md)
 - [Maximum Number of Robots Within Budget](https://leetcode.com/problems/maximum-number-of-robots-within-budget/) · [study page](../Problems/maximum-number-of-robots-within-budget.md)
+- [Maximum Sum of M Non-Overlapping Subarrays I](https://leetcode.com/problems/maximum-sum-of-m-non-overlapping-subarrays-i/) · [study page](../Problems/maximum-sum-of-m-non-overlapping-subarrays-i.md)
+- [Maximum Sum of M Non-Overlapping Subarrays II](https://leetcode.com/problems/maximum-sum-of-m-non-overlapping-subarrays-ii/) · [study page](../Problems/maximum-sum-of-m-non-overlapping-subarrays-ii.md)
 - [Sliding Window Maximum](https://leetcode.com/problems/sliding-window-maximum/) · [study page](../Problems/sliding-window-maximum.md)
 
 ### Window minimum

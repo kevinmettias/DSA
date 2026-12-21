@@ -476,6 +476,18 @@ using DSAExperimentation.LeetCode.Solutions.MinimumNumberOfCoinsForFruits;
 using DSAExperimentation.LeetCode.Solutions.NumberOfPairsAfterIncrement;
 using DSAExperimentation.LeetCode.Solutions.ShortestPathInAWeightedTree;
 using DSAExperimentation.LeetCode.Solutions.PalindromicPathQueriesInATree;
+using DSAExperimentation.LeetCode.Solutions.BookingConcertTicketsInGroups;
+using DSAExperimentation.LeetCode.Solutions.ConstructQuadTree;
+using DSAExperimentation.LeetCode.Solutions.MakeArrayEmpty;
+using DSAExperimentation.LeetCode.Solutions.MinimumStabilityFactorOfArray;
+using DSAExperimentation.LeetCode.Solutions.NumberOfIntegersWithPopcountDepthEqualToKII;
+using DSAExperimentation.LeetCode.Solutions.StatisticsFromALargeSample;
+using DSAExperimentation.LeetCode.Solutions.SumOfBeautifulSubsequences;
+using DSAExperimentation.LeetCode.Solutions.SortedGcdPairQueries;
+using DSAExperimentation.LeetCode.Solutions.MaximumSumOfMNonOverlappingSubarraysI;
+using DSAExperimentation.LeetCode.Solutions.MaximumSumOfMNonOverlappingSubarraysII;
+using DSAExperimentation.LeetCode.Solutions.AlternatingGroupsIII;
+using DSAExperimentation.LeetCode.Solutions.MaximumSumOfAlternatingSubsequenceWithDistanceAtLeastK;
 using DSAExperimentation.LeetCode.Solutions.IPO;
 using DSAExperimentation.LeetCode.Solutions.KClosestPointsToOrigin;
 using DSAExperimentation.LeetCode.Solutions.KthLargestElement;
@@ -995,5 +1007,17 @@ internal static class CuratedProblems
         typeof(NumberOfPairsAfterIncrementSolution),
         typeof(ShortestPathInAWeightedTreeSolution),
         typeof(PalindromicPathQueriesInATreeSolution),
+        typeof(BookingConcertTicketsInGroupsSolution),
+        typeof(ConstructQuadTreeSolution),
+        typeof(MakeArrayEmptySolution),
+        typeof(MinimumStabilityFactorOfArraySolution),
+        typeof(NumberOfIntegersWithPopcountDepthEqualToKIISolution),
+        typeof(StatisticsFromALargeSampleSolution),
+        typeof(SumOfBeautifulSubsequencesSolution),
+        typeof(SortedGcdPairQueriesSolution),
+        typeof(MaximumSumOfMNonOverlappingSubarraysISolution),
+        typeof(MaximumSumOfMNonOverlappingSubarraysIISolution),
+        typeof(AlternatingGroupsIIISolution),
+        typeof(MaximumSumOfAlternatingSubsequenceWithDistanceAtLeastKSolution),
     ];
 }

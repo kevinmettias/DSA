@@ -303,6 +303,14 @@ strategies whose code reaches it, or both.
   - constraints: chargeTimes.length == runningCosts.length == n; 1 <= n <= 5 * 10^4; 1 <= chargeTimes[i], runningCosts[i] <= 10^5; 1 <= budget <= 10^15
   - `MaximumRobotsByMonotonicDeque` [no role] — judged 104, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
 
+- **[Maximum Sum of M Non-Overlapping Subarrays I](../Problems/maximum-sum-of-m-non-overlapping-subarrays-i.md)** (`maximum-sum-of-m-non-overlapping-subarrays-i`)
+  - constraints: 1 <= n == nums.length <= 1000; -10^9 <= nums[i] <= 10^9​​​​​​​; 1 <= m <= n; 1 <= l <= r <= n
+  - `MaximumSumBySlidingWindowMaximum` [no role] — judged 4, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Maximum Sum of M Non-Overlapping Subarrays II](../Problems/maximum-sum-of-m-non-overlapping-subarrays-ii.md)** (`maximum-sum-of-m-non-overlapping-subarrays-ii`)
+  - constraints: 1 <= n == nums.length <= 10^5; -10^5 <= nums[i] <= 10^5​​​​​​​; 1 <= m <= n; 1 <= l <= r <= n
+  - `MaximumSumByLagrangianRelaxation` [no role] — judged 4, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 - **[Sliding Window Maximum](../Problems/sliding-window-maximum.md)** (`sliding-window-maximum`)
   - constraints: 1 <= nums.length <= 10^5; -10^4 <= nums[i] <= 10^4; 1 <= k <= nums.length
   - `MaxSlidingWindowByMonotonicDeque` [no role] — judged 102, differential 0, execution only 0, not applicable 0, skipped 0, failed 0

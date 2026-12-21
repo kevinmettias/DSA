@@ -502,6 +502,18 @@ using DSAExperimentation.LeetCode.Solutions.MinimumNumberOfCoinsForFruits;
 using DSAExperimentation.LeetCode.Solutions.NumberOfPairsAfterIncrement;
 using DSAExperimentation.LeetCode.Solutions.ShortestPathInAWeightedTree;
 using DSAExperimentation.LeetCode.Solutions.PalindromicPathQueriesInATree;
+using DSAExperimentation.LeetCode.Solutions.BookingConcertTicketsInGroups;
+using DSAExperimentation.LeetCode.Solutions.ConstructQuadTree;
+using DSAExperimentation.LeetCode.Solutions.MakeArrayEmpty;
+using DSAExperimentation.LeetCode.Solutions.MinimumStabilityFactorOfArray;
+using DSAExperimentation.LeetCode.Solutions.NumberOfIntegersWithPopcountDepthEqualToKII;
+using DSAExperimentation.LeetCode.Solutions.StatisticsFromALargeSample;
+using DSAExperimentation.LeetCode.Solutions.SumOfBeautifulSubsequences;
+using DSAExperimentation.LeetCode.Solutions.SortedGcdPairQueries;
+using DSAExperimentation.LeetCode.Solutions.MaximumSumOfMNonOverlappingSubarraysI;
+using DSAExperimentation.LeetCode.Solutions.MaximumSumOfMNonOverlappingSubarraysII;
+using DSAExperimentation.LeetCode.Solutions.AlternatingGroupsIII;
+using DSAExperimentation.LeetCode.Solutions.MaximumSumOfAlternatingSubsequenceWithDistanceAtLeastK;
 
 namespace DSAExperimentation.Learning.Model;
 
@@ -3832,6 +3844,92 @@ internal static class ProblemSpecializations
             "O((n + q) log n) time, O(n log alphabet) space",
             "A path is palindromically reorderable iff at most one character has odd count, which a root-path XOR parity vector plus LCA checks; Fenwick updates maintain node labels over Euler intervals.",
             "Walking each path and counting labels is O(path length) per query; per-character Fenwick trees give the same complexity with simpler constants."),
+        RangeAggregationEntry(
+            typeof(BookingConcertTicketsInGroupsSolution),
+            "Segment tree stores each row's remaining seats and its maximum, descending to find a row satisfying gather or scatter",
+            "Support group ticket booking across rows with gather and scatter operations",
+            "O(log rows) per gather or scatter, O(rows) space",
+            "Booking queries ask whether any row's remaining suffix meets a threshold and then consume capacity, both range aggregate questions a max segment tree answers by descending.",
+            "Scanning all rows per request is O(rows); a Fenwick tree can check ranges but finding the first qualifying row needs segment-tree-style descent."),
+        RangeAggregationEntry(
+            typeof(ConstructQuadTreeSolution),
+            "Row Fenwick trees accumulate quadrant sums so uniform-region tests are O(log cols) before recursive splitting",
+            "Build a quadtree from a binary grid by recursively splitting non-uniform regions",
+            "O(n^2) time to build indexes and recurse, O(n^2) space in worst case",
+            "A quadrant is uniform exactly when its sum is zero or its area; row Fenwick queries make that check fast for the four children at every level.",
+            "Scanning every cell in each region to test uniformity repeats work on large uniform quadrants; 2D prefix sums answer rectangle sums in O(1)."),
+        RangeAggregationEntry(
+            typeof(MakeArrayEmptySolution),
+            "Fenwick tree over sorted order positions counts remaining elements to the left as values are removed in ascending order",
+            "Count operations to empty the array by removing the current minimum or rotating it to the back",
+            "O(n log n) time, O(n) space",
+            "Each minimum's removal cost equals how many remaining elements lie before it in circular order, which a Fenwick prefix count over original positions supplies in O(log n).",
+            "Simulating rotations is quadratic in the worst case; a linked list still needs counting around the ring."),
+        RangeAggregationEntry(
+            typeof(MinimumStabilityFactorOfArraySolution),
+            "Segment tree stores range GCD so longer stable subarrays are found by binary searching the minimal stable length",
+            "Find the longest subarray whose gcd is at least two after changing up to maxC elements",
+            "O(n log n log maxValue) time, O(n) space",
+            "Stability is a range-GCD threshold, and a segment tree makes each candidate window's gcd and replacement count checkable, enabling binary search over stability factor.",
+            "Brute-force scan of every subarray and GCD is O(n^2 log V); sparse tables answer GCD queries in O(1) with O(n log n) memory."),
+        RangeAggregationEntry(
+            typeof(NumberOfIntegersWithPopcountDepthEqualToKIISolution),
+            "One Fenwick tree per popcount-depth bucket maintains counts over array positions under point updates",
+            "Answer mutable range queries counting numbers of a given popcount depth",
+            "O((n + q) log n) time, O(n log depth) space",
+            "Popcount depth depends only on each element's value, so staging positions into per-depth Fenwick trees answers each query as a range count.",
+            "Scanning the queried range per query is O(n); a segment tree per depth is another O(log n) option with more memory per tree."),
+        PrefixEntry(
+            typeof(StatisticsFromALargeSampleSolution),
+            "Cumulative counts over the 256 value buckets let binary search locate min, median, and mode boundaries",
+            "Compute min, max, median, mean, and mode from value frequency counts",
+            "Cumulative count array over value buckets",
+            "O(256 + log 256) time, O(256) space",
+            "The sample is represented as cumulative prefix counts over the fixed value domain, so order statistics are lower bounds over that prefix table.",
+            "Expanding a billion elements to sort is infeasible; scanning buckets works for min/max/mean/mode but does not locate the median without cumulative counts."),
+        RangeAggregationEntry(
+            typeof(SumOfBeautifulSubsequencesSolution),
+            "Divisor sieve computes increasing-subsequence counts over multiples using a Fenwick tree over compressed values, then peels exact GCD counts",
+            "Sum g times the number of increasing subsequences whose GCD is exactly g",
+            "O(maxValue log maxValue × n log n) time, O(n + maxValue) space",
+            "Increasing-subsequence counts over values need prefix sums by value, which a Fenwick tree answers, and divisor inversion isolates exact GCD counts from multiple counts.",
+            "Enumerating all subsets is exponential; computing each divisor's subsequence count by rescanning subsequences is slower."),
+        PrefixEntry(
+            typeof(SortedGcdPairQueriesSolution),
+            "Sieve counts pairs per GCD then cumulative counts over GCD values pin each rank query by lower bound",
+            "Return the rank-th element of all pairwise GCDs sorted ascending",
+            "Sieve cumulative count array over GCD values",
+            "O(maxValue log maxValue + q log maxValue) time, O(maxValue) space",
+            "Pairwise GCDs are not materialized; prefix counts over GCD values turn a rank query into locating the first cumulative count exceeding it.",
+            "Generating and sorting all C(n, 2) GCDs is O(n^2 log n); binary searching the count array avoids touching individual pairs."),
+        CandidateDominanceEntry(
+            typeof(MaximumSumOfMNonOverlappingSubarraysISolution),
+            "DP over subarray count and prefix maximum; a sliding-window maximum deque over candidate starts optimizes the transition",
+            "Maximize total sum of up to m disjoint subarrays of bounded lengths",
+            "O(n × m) time, O(n × m) space",
+            "The DP transition for subarray count j and endpoint i asks for the maximum dp value over a sliding window of valid starts, exactly what candidate dominance maintains.",
+            "Scanning every candidate length is O(n × m × r); Lagrangian relaxation removes the m dimension for Part II."),
+        CandidateDominanceEntry(
+            typeof(MaximumSumOfMNonOverlappingSubarraysIISolution),
+            "Lagrangian per-subarray penalty binary search whose inner DP uses a sliding-window maximum deque over prefix sums",
+            "Maximize sum of up to m disjoint bounded-length subarrays at large scale",
+            "O(n log V log n) time, O(n) space",
+            "Penalizing each chosen subarray removes the count dimension, and each unconstrained DP layer still needs only a sliding-window maximum over feasible starts.",
+            "O(n × m) DP is too slow for large m; a segment tree range maximum yields O(n log n) per penalty evaluation."),
+        RangeAggregationEntry(
+            typeof(AlternatingGroupsIIISolution),
+            "Fenwick tree over run lengths or alternating positions counts and updates alternating groups after each query",
+            "Maintain the number of alternating groups of each length under color updates",
+            "O((n + q) log n) time, O(n) space",
+            "Color updates change only run boundaries adjacent to the position, and Fenwick prefix counts over positions or run lengths answer group-count queries range-wise.",
+            "Recounting alternating groups by scanning the array after every query is O(nq); a balanced tree of runs supports the same updates with ordered splits."),
+        RangeAggregationEntry(
+            typeof(MaximumSumOfAlternatingSubsequenceWithDistanceAtLeastKSolution),
+            "Two segment trees over values store best peak-ending and valley-ending sums for already eligible indices",
+            "Maximize the sum of an alternating subsequence with bounded index distance",
+            "O(n log n) time, O(n) space",
+            "For each index, the best predecessor is the maximum of one role's sums over a value range and an index-distance prefix, which segment trees answer by combining both dimensions.",
+            "Scanning all eligible predecessors is O(n^2); coordinate-compressed Fenwick trees give the same prefix maxima with less code."),
     ];
 
     internal static ProblemSpecialization? Of(Type solutionType) =>

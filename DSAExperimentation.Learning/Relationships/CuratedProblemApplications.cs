@@ -476,6 +476,18 @@ using DSAExperimentation.LeetCode.Solutions.MinimumNumberOfCoinsForFruits;
 using DSAExperimentation.LeetCode.Solutions.NumberOfPairsAfterIncrement;
 using DSAExperimentation.LeetCode.Solutions.ShortestPathInAWeightedTree;
 using DSAExperimentation.LeetCode.Solutions.PalindromicPathQueriesInATree;
+using DSAExperimentation.LeetCode.Solutions.BookingConcertTicketsInGroups;
+using DSAExperimentation.LeetCode.Solutions.ConstructQuadTree;
+using DSAExperimentation.LeetCode.Solutions.MakeArrayEmpty;
+using DSAExperimentation.LeetCode.Solutions.MinimumStabilityFactorOfArray;
+using DSAExperimentation.LeetCode.Solutions.NumberOfIntegersWithPopcountDepthEqualToKII;
+using DSAExperimentation.LeetCode.Solutions.StatisticsFromALargeSample;
+using DSAExperimentation.LeetCode.Solutions.SumOfBeautifulSubsequences;
+using DSAExperimentation.LeetCode.Solutions.SortedGcdPairQueries;
+using DSAExperimentation.LeetCode.Solutions.MaximumSumOfMNonOverlappingSubarraysI;
+using DSAExperimentation.LeetCode.Solutions.MaximumSumOfMNonOverlappingSubarraysII;
+using DSAExperimentation.LeetCode.Solutions.AlternatingGroupsIII;
+using DSAExperimentation.LeetCode.Solutions.MaximumSumOfAlternatingSubsequenceWithDistanceAtLeastK;
 using DSAExperimentation.LeetCode.Solutions.IPO;
 using DSAExperimentation.LeetCode.Solutions.KClosestPointsToOrigin;
 using DSAExperimentation.LeetCode.Solutions.KthLargestElement;
@@ -1832,6 +1844,30 @@ internal static class CuratedProblemApplications
         "DSAExperimentation.LeetCode.Solutions/ShortestPathInAWeightedTree/ShortestPathInAWeightedTreeSolution.cs";
     private const string PalindromicTreeQueriesSource =
         "DSAExperimentation.LeetCode.Solutions/PalindromicPathQueriesInATree/PalindromicPathQueriesInATreeSolution.cs";
+    private const string BookingTicketsSource =
+        "DSAExperimentation.LeetCode.Solutions/BookingConcertTicketsInGroups/BookingConcertTicketsInGroupsSolution.cs";
+    private const string QuadTreeSource =
+        "DSAExperimentation.LeetCode.Solutions/ConstructQuadTree/ConstructQuadTreeSolution.cs";
+    private const string MakeArrayEmptySource =
+        "DSAExperimentation.LeetCode.Solutions/MakeArrayEmpty/MakeArrayEmptySolution.cs";
+    private const string StabilityFactorSource =
+        "DSAExperimentation.LeetCode.Solutions/MinimumStabilityFactorOfArray/MinimumStabilityFactorOfArraySolution.cs";
+    private const string PopcountDepthIISource =
+        "DSAExperimentation.LeetCode.Solutions/NumberOfIntegersWithPopcountDepthEqualToKII/NumberOfIntegersWithPopcountDepthEqualToKIISolution.cs";
+    private const string SampleStatsSource =
+        "DSAExperimentation.LeetCode.Solutions/StatisticsFromALargeSample/StatisticsFromALargeSampleSolution.cs";
+    private const string BeautifulSubsequencesSource =
+        "DSAExperimentation.LeetCode.Solutions/SumOfBeautifulSubsequences/SumOfBeautifulSubsequencesSolution.cs";
+    private const string SortedGcdQueriesSource =
+        "DSAExperimentation.LeetCode.Solutions/SortedGcdPairQueries/SortedGcdPairQueriesSolution.cs";
+    private const string MSubarraysISource =
+        "DSAExperimentation.LeetCode.Solutions/MaximumSumOfMNonOverlappingSubarraysI/MaximumSumOfMNonOverlappingSubarraysISolution.cs";
+    private const string MSubarraysIISource =
+        "DSAExperimentation.LeetCode.Solutions/MaximumSumOfMNonOverlappingSubarraysII/MaximumSumOfMNonOverlappingSubarraysIISolution.cs";
+    private const string AlternatingGroupsIIISource =
+        "DSAExperimentation.LeetCode.Solutions/AlternatingGroupsIII/AlternatingGroupsIIISolution.cs";
+    private const string AlternatingSubsequenceSource =
+        "DSAExperimentation.LeetCode.Solutions/MaximumSumOfAlternatingSubsequenceWithDistanceAtLeastK/MaximumSumOfAlternatingSubsequenceWithDistanceAtLeastKSolution.cs";
 
     internal static IReadOnlyList<Relationship> All { get; } =
     [
@@ -4442,6 +4478,76 @@ internal static class CuratedProblemApplications
             typeof(RangeAggregation),
             RangeAggregation.LowBitBlocks,
             PalindromicTreeQueriesSource),
+        Relationship.ReducesTo(
+            (typeof(BookingConcertTicketsInGroupsSolution),
+                nameof(BookingConcertTicketsInGroupsSolution.CreateBySegmentTreeBinarySearch)),
+            typeof(RangeAggregation),
+            RangeAggregation.HierarchicalHalving,
+            BookingTicketsSource),
+        Relationship.ReducesTo(
+            (typeof(ConstructQuadTreeSolution), nameof(ConstructQuadTreeSolution.BuildByRowFenwickTree)),
+            typeof(RangeAggregation),
+            RangeAggregation.LowBitBlocks,
+            QuadTreeSource),
+        Relationship.ReducesTo(
+            (typeof(MakeArrayEmptySolution), nameof(MakeArrayEmptySolution.CountOperationsByFenwickTree)),
+            typeof(RangeAggregation),
+            RangeAggregation.LowBitBlocks,
+            MakeArrayEmptySource),
+        Relationship.ReducesTo(
+            (typeof(MinimumStabilityFactorOfArraySolution),
+                nameof(MinimumStabilityFactorOfArraySolution.MinStabilityBySegmentTreeGcd)),
+            typeof(RangeAggregation),
+            RangeAggregation.HierarchicalHalving,
+            StabilityFactorSource),
+        Relationship.ReducesTo(
+            (typeof(NumberOfIntegersWithPopcountDepthEqualToKIISolution),
+                nameof(NumberOfIntegersWithPopcountDepthEqualToKIISolution.PopcountDepthByFenwickBuckets)),
+            typeof(RangeAggregation),
+            RangeAggregation.LowBitBlocks,
+            PopcountDepthIISource),
+        Relationship.ReducesTo(
+            (typeof(StatisticsFromALargeSampleSolution),
+                nameof(StatisticsFromALargeSampleSolution.ComputeStatisticsByCumulativeBinarySearch)),
+            typeof(PrefixDifference),
+            PrefixDifference.PrefixTotals,
+            SampleStatsSource),
+        Relationship.ReducesTo(
+            (typeof(SumOfBeautifulSubsequencesSolution),
+                nameof(SumOfBeautifulSubsequencesSolution.SumBeautyByDivisorSieve)),
+            typeof(RangeAggregation),
+            RangeAggregation.LowBitBlocks,
+            BeautifulSubsequencesSource),
+        Relationship.ReducesTo(
+            (typeof(SortedGcdPairQueriesSolution),
+                nameof(SortedGcdPairQueriesSolution.AnswerQueriesByGcdCountingSieve)),
+            typeof(PrefixDifference),
+            PrefixDifference.PrefixTotals,
+            SortedGcdQueriesSource),
+        Relationship.ReducesTo(
+            (typeof(MaximumSumOfMNonOverlappingSubarraysISolution),
+                nameof(MaximumSumOfMNonOverlappingSubarraysISolution.MaximumSumBySlidingWindowMaximum)),
+            typeof(CandidateDominance),
+            CandidateDominance.WindowMaximum,
+            MSubarraysISource),
+        Relationship.ReducesTo(
+            (typeof(MaximumSumOfMNonOverlappingSubarraysIISolution),
+                nameof(MaximumSumOfMNonOverlappingSubarraysIISolution.MaximumSumByLagrangianRelaxation)),
+            typeof(CandidateDominance),
+            CandidateDominance.WindowMaximum,
+            MSubarraysIISource),
+        Relationship.ReducesTo(
+            (typeof(AlternatingGroupsIIISolution),
+                nameof(AlternatingGroupsIIISolution.NumberOfAlternatingGroupsByRunLengthFenwick)),
+            typeof(RangeAggregation),
+            RangeAggregation.LowBitBlocks,
+            AlternatingGroupsIIISource),
+        Relationship.ReducesTo(
+            (typeof(MaximumSumOfAlternatingSubsequenceWithDistanceAtLeastKSolution),
+                nameof(MaximumSumOfAlternatingSubsequenceWithDistanceAtLeastKSolution.MaxAlternatingSumBySegmentTree)),
+            typeof(RangeAggregation),
+            RangeAggregation.HierarchicalHalving,
+            AlternatingSubsequenceSource),
     ];
 
     private static Relationship Memoized(

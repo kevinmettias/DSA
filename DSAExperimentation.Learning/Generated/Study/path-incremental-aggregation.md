@@ -24,6 +24,7 @@ the partials it stores.
 ### Hierarchical halving
 
 - [Block Placement Queries](https://leetcode.com/problems/block-placement-queries/) · [study page](../Problems/block-placement-queries.md)
+- [Booking Concert Tickets in Groups](https://leetcode.com/problems/booking-concert-tickets-in-groups/) · [study page](../Problems/booking-concert-tickets-in-groups.md)
 - [Count Subarrays With Fixed Bounds](https://leetcode.com/problems/count-subarrays-with-fixed-bounds/) · [study page](../Problems/count-subarrays-with-fixed-bounds.md)
 - [Falling Squares](https://leetcode.com/problems/falling-squares/) · [study page](../Problems/falling-squares.md)
 - [Fancy Sequence](https://leetcode.com/problems/fancy-sequence/) · [study page](../Problems/fancy-sequence.md)
@@ -38,13 +39,17 @@ the partials it stores.
 - [Maximum Area Rectangle With Point Constraints II](https://leetcode.com/problems/maximum-area-rectangle-with-point-constraints-ii/) · [study page](../Problems/maximum-area-rectangle-with-point-constraints-ii.md)
 - [Maximum Balanced Subsequence Sum](https://leetcode.com/problems/maximum-balanced-subsequence-sum/) · [study page](../Problems/maximum-balanced-subsequence-sum.md)
 - [Maximum Sum Queries](https://leetcode.com/problems/maximum-sum-queries/) · [study page](../Problems/maximum-sum-queries.md)
+- [Maximum Sum of Alternating Subsequence With Distance at Least K](https://leetcode.com/problems/maximum-sum-of-alternating-subsequence-with-distance-at-least-k/) · [study page](../Problems/maximum-sum-of-alternating-subsequence-with-distance-at-least-k.md)
 - [Maximum Sum of Subsequence With Non-adjacent Elements](https://leetcode.com/problems/maximum-sum-of-subsequence-with-non-adjacent-elements/) · [study page](../Problems/maximum-sum-of-subsequence-with-non-adjacent-elements.md)
 - [Minimum Number of Coins for Fruits](https://leetcode.com/problems/minimum-number-of-coins-for-fruits/) · [study page](../Problems/minimum-number-of-coins-for-fruits.md)
+- [Minimum Stability Factor of Array](https://leetcode.com/problems/minimum-stability-factor-of-array/) · [study page](../Problems/minimum-stability-factor-of-array.md)
 - [Number of Longest Increasing Subsequence](https://leetcode.com/problems/number-of-longest-increasing-subsequence/) · [study page](../Problems/number-of-longest-increasing-subsequence.md)
 - [Range Sum Query - Mutable](https://leetcode.com/problems/range-sum-query-mutable/) · [study page](../Problems/range-sum-query-mutable.md)
 
 ### Low-bit blocks
 
+- [Alternating Groups III](https://leetcode.com/problems/alternating-groups-iii/) · [study page](../Problems/alternating-groups-iii.md)
+- [Construct Quad Tree](https://leetcode.com/problems/construct-quad-tree/) · [study page](../Problems/construct-quad-tree.md)
 - [Count Good Triplets in an Array](https://leetcode.com/problems/count-good-triplets-in-an-array/) · [study page](../Problems/count-good-triplets-in-an-array.md)
 - [Count Increasing Quadruplets](https://leetcode.com/problems/count-increasing-quadruplets/) · [study page](../Problems/count-increasing-quadruplets.md)
 - [Count Number of Teams](https://leetcode.com/problems/count-number-of-teams/) · [study page](../Problems/count-number-of-teams.md)
@@ -55,10 +60,12 @@ the partials it stores.
 - [Create Sorted Array through Instructions](https://leetcode.com/problems/create-sorted-array-through-instructions/) · [study page](../Problems/create-sorted-array-through-instructions.md)
 - [Distribute Elements Into Two Arrays II](https://leetcode.com/problems/distribute-elements-into-two-arrays-ii/) · [study page](../Problems/distribute-elements-into-two-arrays-ii.md)
 - [Finding MK Average](https://leetcode.com/problems/finding-mk-average/) · [study page](../Problems/finding-mk-average.md)
+- [Make Array Empty](https://leetcode.com/problems/make-array-empty/) · [study page](../Problems/make-array-empty.md)
 - [Maximum Subarray Sum After at Most K Swaps](https://leetcode.com/problems/maximum-subarray-sum-after-at-most-k-swaps/) · [study page](../Problems/maximum-subarray-sum-after-at-most-k-swaps.md)
 - [Minimum Cost to Partition a Binary String](https://leetcode.com/problems/minimum-cost-to-partition-a-binary-string/) · [study page](../Problems/minimum-cost-to-partition-a-binary-string.md)
 - [Minimum Deletions to Make Alternating Substring](https://leetcode.com/problems/minimum-deletions-to-make-alternating-substring/) · [study page](../Problems/minimum-deletions-to-make-alternating-substring.md)
 - [Minimum Inversion Count in Subarrays of Fixed Length](https://leetcode.com/problems/minimum-inversion-count-in-subarrays-of-fixed-length/) · [study page](../Problems/minimum-inversion-count-in-subarrays-of-fixed-length.md)
+- [Number of Integers With Popcount-Depth Equal to K II](https://leetcode.com/problems/number-of-integers-with-popcount-depth-equal-to-k-ii/) · [study page](../Problems/number-of-integers-with-popcount-depth-equal-to-k-ii.md)
 - [Number of Pairs After Increment](https://leetcode.com/problems/number-of-pairs-after-increment/) · [study page](../Problems/number-of-pairs-after-increment.md)
 - [Number of Pairs Satisfying Inequality](https://leetcode.com/problems/number-of-pairs-satisfying-inequality/) · [study page](../Problems/number-of-pairs-satisfying-inequality.md)
 - [Palindromic Path Queries in a Tree](https://leetcode.com/problems/palindromic-path-queries-in-a-tree/) · [study page](../Problems/palindromic-path-queries-in-a-tree.md)
@@ -68,6 +75,7 @@ the partials it stores.
 - [Reverse Pairs](https://leetcode.com/problems/reverse-pairs/) · [study page](../Problems/reverse-pairs.md)
 - [Shortest Path in a Weighted Tree](https://leetcode.com/problems/shortest-path-in-a-weighted-tree/) · [study page](../Problems/shortest-path-in-a-weighted-tree.md)
 - [Subarrays Distinct Element Sum of Squares II](https://leetcode.com/problems/subarrays-distinct-element-sum-of-squares-ii/) · [study page](../Problems/subarrays-distinct-element-sum-of-squares-ii.md)
+- [Sum of Beautiful Subsequences](https://leetcode.com/problems/sum-of-beautiful-subsequences/) · [study page](../Problems/sum-of-beautiful-subsequences.md)
 
 ### Overlapping power blocks
 
@@ -81,6 +89,8 @@ the partials it stores.
 - [Longest Well-Performing Interval](https://leetcode.com/problems/longest-well-performing-interval/) · [study page](../Problems/longest-well-performing-interval.md)
 - [Range Sum Query - Immutable](https://leetcode.com/problems/range-sum-query-immutable/) · [study page](../Problems/range-sum-query-immutable.md)
 - [Range Sum Query 2D - Immutable](https://leetcode.com/problems/range-sum-query-2d-immutable/) · [study page](../Problems/range-sum-query-2d-immutable.md)
+- [Sorted GCD Pair Queries](https://leetcode.com/problems/sorted-gcd-pair-queries/) · [study page](../Problems/sorted-gcd-pair-queries.md)
+- [Statistics from a Large Sample](https://leetcode.com/problems/statistics-from-a-large-sample/) · [study page](../Problems/statistics-from-a-large-sample.md)
 - [Subarray Sum Equals K](https://leetcode.com/problems/subarray-sum-equals-k/) · [study page](../Problems/subarray-sum-equals-k.md)
 
 ## Practice

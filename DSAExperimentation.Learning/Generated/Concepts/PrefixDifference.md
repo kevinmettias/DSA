@@ -231,6 +231,14 @@ strategies whose code reaches it, or both.
   - constraints: m == matrix.length; n == matrix[i].length; 1 <= m, n <= 200; -10^4 <= matrix[i][j] <= 10^4; 0 <= row1 <= row2 < m; 0 <= col1 <= col2 < n; At most 10^4 calls will be made to sumRegion.
   - `CreateByPrefixSums` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+- **[Sorted GCD Pair Queries](../Problems/sorted-gcd-pair-queries.md)** (`sorted-gcd-pair-queries`)
+  - constraints: 2 <= n == nums.length <= 10^5; 1 <= nums[i] <= 5 * 10^4; 1 <= queries.length <= 10^5; 0 <= queries[i] < n * (n - 1) / 2
+  - `AnswerQueriesByGcdCountingSieve` [no role] — judged 40, differential 0, execution only 0, not applicable 0, skipped 42, failed 0
+
+- **[Statistics from a Large Sample](../Problems/statistics-from-a-large-sample.md)** (`statistics-from-a-large-sample`)
+  - constraints: count.length == 256; 0 <= count[i] <= 10^9; 1 <= sum(count) <= 10^9; The mode of the sample that count represents is unique.
+  - `ComputeStatisticsByCumulativeBinarySearch` [no role] — judged 9, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 - **[Subarray Sum Equals K](../Problems/subarray-sum-equals-k.md)** (`subarray-sum-equals-k`)
   - constraints: 1 <= nums.length <= 2 * 10^4; -1000 <= nums[i] <= 1000; -10^7 <= k <= 10^7
   - `CountByPrefixSumHashMap` [no role] — judged 90, differential 0, execution only 0, not applicable 0, skipped 2, failed 0
