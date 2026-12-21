@@ -1218,6 +1218,8 @@ internal static class ProblemSpecializations
         "Binary search over a monotone ordered domain";
     private const string NestedWindowScanChain =
         "Nested window scanning with running state";
+    private const string PrefixScanChain =
+        "Running prefix-state accumulation and difference scanning";
 
     private const string ComputationalModel = "Dependency evaluation";
     private const string MathematicalOperation = "Structural fold";
@@ -4376,7 +4378,7 @@ internal static class ProblemSpecializations
             "O(1) amortized time, O(window) space",
             "Requests arrive in strictly increasing time, so the window of valid calls is a suffix of the queue and each timestamp enters and leaves once.",
             "Rescanning the full history on each call is O(n^2) total; a ring buffer saves allocation but not asymptotic work."),
-        PrefixEntry(
+        PrefixScanEntry(
             typeof(SubarraySumEqualsKSolution),
             "prefix[j] - prefix[i] = k, so count earlier prefix sums equal to running prefix minus k",
             "Count subarrays summing to a target value",
@@ -4384,7 +4386,7 @@ internal static class ProblemSpecializations
             "O(n) time, O(n) space",
             "Every subarray sum is a prefix-total difference, and storing how often each previous prefix occurred turns the count into one lookup per index.",
             "Brute force over every start and end is O(n^2); sorting prefix sums loses index order needed for i < j."),
-        PrefixEntry(
+        PrefixScanEntry(
             typeof(LongestWellPerformingIntervalSolution),
             "Day score is +1 above eight hours and -1 otherwise; an interval is positive when its later prefix score exceeds its earlier prefix score",
             "Find the longest interval with more working days than non-working days",
@@ -4392,7 +4394,7 @@ internal static class ProblemSpecializations
             "O(n) time, O(n) space",
             "A positive interval is a pair of prefix scores with the later one strictly greater, and keeping each score's earliest index maximizes length.",
             "Extending every start is O(n^2); a monotonic stack of prefix minima can also answer intervals when looking for the earliest lower score."),
-        PrefixEntry(
+        PrefixScanEntry(
             typeof(ContinuousSubarraySumSolution),
             "prefix sums modulo divisor; two equal remainders at indices at least two apart give a divisible subarray",
             "Decide whether a subarray of length at least two sums to a multiple of a divisor",
@@ -4498,7 +4500,7 @@ internal static class ProblemSpecializations
             "O((n + q) log n) time, O(n log depth) space",
             "Popcount depth depends only on each element's value, so staging positions into per-depth Fenwick trees answers each query as a range count.",
             "Scanning the queried range per query is O(n); a segment tree per depth is another O(log n) option with more memory per tree."),
-        PrefixEntry(
+        PrefixScanEntry(
             typeof(StatisticsFromALargeSampleSolution),
             "Cumulative counts over the 256 value buckets let binary search locate min, median, and mode boundaries",
             "Compute min, max, median, mean, and mode from value frequency counts",
@@ -4513,7 +4515,7 @@ internal static class ProblemSpecializations
             "O(maxValue log maxValue × n log n) time, O(n + maxValue) space",
             "Increasing-subsequence counts over values need prefix sums by value, which a Fenwick tree answers, and divisor inversion isolates exact GCD counts from multiple counts.",
             "Enumerating all subsets is exponential; computing each divisor's subsequence count by rescanning subsequences is slower."),
-        PrefixEntry(
+        PrefixScanEntry(
             typeof(SortedGcdPairQueriesSolution),
             "Sieve counts pairs per GCD then cumulative counts over GCD values pin each rank query by lower bound",
             "Return the rank-th element of all pairwise GCDs sorted ascending",
@@ -4766,7 +4768,7 @@ internal static class ProblemSpecializations
             "O(n × alphabet) time, O(n) space",
             "Each constraint fixes certain positions to match a pattern prefix, and the Z-array checks whether an assembled prefix still satisfies those overlaps.",
             "Comparing each constraint naively takes O(n^2); string hashing with binary search is another overlap-checking alternative."),
-        PrefixEntry(
+        StringScanEntry(
             typeof(VowelsOfAllSubstringsSolution),
             "Each vowel at position i contributes to (i + 1) × (n - i) substrings; prefix vowel counts sum these contributions",
             "Sum the number of vowels over every substring",
@@ -5623,7 +5625,7 @@ internal static class ProblemSpecializations
             "O(n × bits) time, O(bits) space",
             "Bitwise AND only loses bits as a subarray grows, so ending-position distinct AND values stay O(bits) and are checked against target each step.",
             "Brute force over every subarray is O(n^2); sparse table range AND with binary search per start is O(n log n)."),
-        PrefixEntry(
+        PrefixScanEntry(
             typeof(ProductOfArrayExceptSelfSolution),
             "Prefix products before each index and suffix products after it multiply to every other element without division",
             "Compute the product of all elements except the current index",
@@ -5697,7 +5699,7 @@ internal static class ProblemSpecializations
             "O((n + q) log^2 n) time, O(n log n) space",
             "Equalizing to the median minimizes absolute deviation, and merge sort tree range-order queries count values below the median for each queried subarray.",
             "Per-query sorting is O(q × n log n); persistent segment trees over value prefixes answer the same ranks in O(log n) per query."),
-        PrefixEntry(
+        PrefixScanEntry(
             typeof(MinimumOperationsToMakeArrayEqualToTargetSolution),
             "Difference array diff[i] = target[i] - nums[i]; operation count is positive rises summed plus |diff[0]|",
             "Minimize ±1 subarray operations to turn one array into another",
@@ -6025,7 +6027,7 @@ internal static class ProblemSpecializations
             "O(n log n + n log MOD) time, O(n) space",
             "Completion counts depend only on remaining odd and even counts, so at each position dividing the rank picks an ordinal within the parity pool and a Fenwick order-statistic query retrieves that unused value.",
             "Removing from a list per position shifts the tail and is O(n²) overall; factorial ranks with BigInteger avoid saturation but do not remove the selection cost."),
-        PrefixEntry(
+        PrefixScanEntry(
             typeof(ProductOfTheLastKNumbersSolution),
             "Store a running prefix product since the last zero; the last k entries are the newest prefix divided by the prefix k steps earlier",
             "Support appending numbers and querying the product of the last k elements",
@@ -6116,7 +6118,7 @@ internal static class ProblemSpecializations
             "O(n) time, O(n) recursion depth",
             "Each row doubles every parent symbol into two complementary children, so the position's ancestry is one root path in the implicit expansion tree and each second-half choice flips the inherited bit.",
             "Building every row materializes 2^(n-1) symbols; an iterative loop over the halved index computes the same parity in O(n) time and O(1) space."),
-        PrefixEntry(
+        DataStructureEntry(
             typeof(MyCalendarIIISolution),
             "Store +1 at each interval start and -1 at its end, then sort event coordinates and take the maximum running prefix sum",
             "Support bookings and report the maximum number of simultaneously overlapping intervals after each booking",
@@ -6159,7 +6161,7 @@ internal static class ProblemSpecializations
             "O(1) time, O(1) space",
             "The doubling construction defines an implicit binary tree whose root-path bit choices determine how many times the seed character wraps around the alphabet; only the number of right-half choices matters.",
             "Simulating the word grows exponentially with the number of rounds but is acceptable for the small bound; tracing the position through recorded round lengths avoids string construction at every size."),
-        PrefixEntry(
+        PrefixScanEntry(
             typeof(MinimumNumberOfIncrementsOnSubarraysToFormTargetArraySolution),
             "Every subarray increment starts at a boundary where the target rises above the previous value, so the answer is the sum of positive adjacent differences",
             "Compute the minimum number of subarray increments needed to build a target array from zeros",
@@ -6274,7 +6276,7 @@ internal static class ProblemSpecializations
             typeof(ValidParenthesisStringSolution),
             "Reachable open-parenthesis counts after each character form the state set; each symbol transitions +1, -1, or unchanged, and the answer is whether zero remains reachable",
             "Decide whether wildcards can be substituted to make the parenthesis string valid"),
-        PrefixEntry(
+        PrefixScanEntry(
             typeof(RemoveZeroSumConsecutiveNodesFromLinkedListSolution),
             "Record the last node at each running prefix sum, then relink every node to the node after the last occurrence of its prefix sum",
             "Remove every consecutive zero-sum run from a linked list",
@@ -6363,7 +6365,7 @@ internal static class ProblemSpecializations
             "O(output length) time, O(nesting depth + output length) space",
             "Bracketed groups are nested scopes whose child expansion is determined before it is repeated into the enclosing buffer, so opening and closing scopes is a tree fold.",
             "Expanding groups in place repeatedly rescans the string; recursive descent is equivalent and uses the call stack instead of an explicit scope stack."),
-        PrefixEntry(
+        PrefixScanEntry(
             typeof(MinimumNumberOfSwapsToMakeTheStringBalancedSolution),
             "Scan the bracket string tracking running open-minus-close balance and the maximum deficit of unmatched closers; the answer is ceil(deficit / 2)",
             "Find the minimum swaps needed to make a bracket string balanced",
@@ -6371,7 +6373,7 @@ internal static class ProblemSpecializations
             "O(n) time, O(1) space",
             "Each swap can move one surplus '[' ahead of two unmatched ']' positions, so the count of unmatched closers at the deepest deficit determines the number of swaps.",
             "Simulating swaps on a list is O(n^2); a stack matches pairs but carries more structure than a single balance counter."),
-        PrefixEntry(
+        PrefixScanEntry(
             typeof(MinimumInsertionsToBalanceAParenthesesStringSolution),
             "Scan left to right tracking open parentheses and unmatched required closers, counting insertions whenever a ')' arrives without enough available opens",
             "Find the minimum insertions needed to balance a parenthesis string where each '(' requires two consecutive ')'",
@@ -6383,7 +6385,7 @@ internal static class ProblemSpecializations
             typeof(CountValidSequencesSolution),
             "Build factorial and inverse-factorial tables bottom-up, then subtract the all-odd stars-and-bars choose count from the total choose count modulo the modulus",
             "Count positive integer sequences summing to n with even product by tabulated binomial coefficients"),
-        PrefixEntry(
+        PrefixScanEntry(
             typeof(GasStationSolution),
             "Track running surplus gas[i] - cost[i] and total surplus; a negative running surplus moves the candidate start past the deficit and resets the tank",
             "Find the starting station that permits completing a circular route without running out of gas",
@@ -6436,7 +6438,7 @@ internal static class ProblemSpecializations
             typeof(CheckIfAParenthesesStringCanBeValidSolution),
             "Track the set of reachable open-parenthesis counts after each position, applying locked characters literally and flexible characters either way",
             "Decide whether unlocked positions can be assigned brackets to make the string valid"),
-        PrefixEntry(
+        PrefixScanEntry(
             typeof(MinimumAddToMakeParenthesesValidSolution),
             "Scan with a running open count and an unmatched-closer count; a ')' with no open increments the insertion count, and leftover opens add their count",
             "Find the minimum parentheses insertions needed to balance a string",
@@ -6482,7 +6484,7 @@ internal static class ProblemSpecializations
             "O(n^2) time for list insertion or O(n log n) plus insertion, O(n) space",
             "Processing tallest people first means every already-placed person is at least as tall, so the declared k is exactly the rank at which this person belongs.",
             "Inserting at index k in a contiguous list shifts the tail and is O(n^2); an order-statistic tree selecting free positions would make placement O(n log n)."),
-        PrefixEntry(
+        PrefixScanEntry(
             typeof(MaximumNestingDepthOfTheParenthesesSolution),
             "Scan the expression tracking the current open-parenthesis balance and its maximum; parentheses opened but not closed raise depth",
             "Find the maximum nesting depth reached by a valid parenthesis expression",
@@ -6590,7 +6592,7 @@ internal static class ProblemSpecializations
             "O(log n) steps per number transformation, O(1) space",
             "The digit-square sum is a deterministic successor function, so repeated values form a cycle; two pointers at different speeds detect that cycle without storing visited values.",
             "Recording visited values in a hash set needs O(n) space; simulating a fixed bound works only if the cycle set is known."),
-        PrefixEntry(
+        PrefixScanEntry(
             typeof(MakeArrayElementsEqualToZeroSolution),
             "Sweep left to right accumulating prefix mass and compare it with total minus prefix at every zero position to count valid directions",
             "Count zero-index direction choices whose bouncing walk reduces every array element to zero",
@@ -6640,7 +6642,7 @@ internal static class ProblemSpecializations
             "O(n) time, O(1) space",
             "Reachable indices form a contiguous prefix of the array, so the frontier is summarized by its furthest reachable endpoint and one scan suffices.",
             "Marking every reachable index from every reachable position is O(n^2); a stack or queue exploration repeats states the greedy reach avoids."),
-        PrefixEntry(
+        LinearScanEntry(
             typeof(BestTimeToBuyAndSellStockIISolution),
             "Sum every positive difference between consecutive daily prices, since each upward day-to-day move can be captured as its own trade",
             "Maximize stock profit with unlimited transactions under a single-share holding limit",
@@ -6703,7 +6705,7 @@ internal static class ProblemSpecializations
             "O(length of expression × polynomial terms) time, O(polynomial terms) space",
             "Addition, subtraction, multiplication, numbers, and parenthesized subexpressions form an expression tree whose nodes combine already-evaluated child polynomials.",
             "Expanding every parenthesized substring separately repeats parsing and is quadratic; a stack shunting-yard parser can avoid recursion but still builds the same polynomial tree."),
-        PrefixEntry(
+        PrefixScanEntry(
             typeof(MaximumNestingDepthOfTwoValidParenthesesStringsSolution),
             "Assign each parenthesis to group 0 or 1 based on the parity of its nesting depth, so consecutive levels alternate between the two subsequences",
             "Split a valid parenthesis string into two subsequences minimizing the maximum nesting depth",
@@ -6718,7 +6720,7 @@ internal static class ProblemSpecializations
             "O(n) time, O(n) nesting depth",
             "Properly nested brackets form a tree whose closing order is the reverse of opening order, so a LIFO opener stack checks every pair as it closes.",
             "Repeatedly deleting adjacent matching pairs is O(n^2); a counter alone cannot distinguish mismatched bracket types."),
-        PrefixEntry(
+        PrefixScanEntry(
             typeof(FindTheScoreDifferenceInAGameSolution),
             "Track a swap-parity bit toggled by odd points and every sixth game, then add each game's points with the sign implied by that parity",
             "Find the first player's score minus the second's under role swaps triggered by odd points and periodic turns",
@@ -6726,7 +6728,7 @@ internal static class ProblemSpecializations
             "O(n) time, O(1) space",
             "Whoever is active changes only by parity of swaps, so one parity bit decides whether each game's value adds to or subtracts from the first player's lead.",
             "Simulating active player and two running totals gives the same result with an extra array and branch; recomputing swap counts per game is O(n^2)."),
-        PrefixEntry(
+        PrefixScanEntry(
             typeof(RemoveOutermostParenthesesSolution),
             "Track running nesting depth and emit only characters whose depth after the opener or before the closer is positive, dropping each primitive's outer pair",
             "Remove the outermost parentheses from every primitive component of a valid parenthesis string",
@@ -6829,7 +6831,7 @@ internal static class ProblemSpecializations
             typeof(CheckIfDigitsAreEqualInStringAfterOperationsISolution),
             "Each reduction row is dp'[i] = (dp[i] + dp[i + 1]) % 10, computed in place from the previous row until one digit remains, then compare the two endpoints",
             "Decide whether the first and last digits of a string agree after adjacent-sum reductions"),
-        PrefixEntry(
+        LinearScanEntry(
             typeof(ElevatorRequestsISolution),
             "Sum the absolute differences between consecutive request floors, starting from an implicit floor zero, to get total travel time",
             "Compute total time for an elevator serving floor requests in order",
@@ -6931,7 +6933,7 @@ internal static class ProblemSpecializations
             "O(n) expected time, O(distinct values) space",
             "A repeat is nearby exactly when a value's current index differs from its previous occurrence by at most the bound, so remembering only the last index per value suffices.",
             "Comparing every pair is O(n^2); an explicit sliding set of the last k elements evicts entries unnecessarily because the most recent index already decides the gap."),
-        PrefixEntry(
+        PrefixScanEntry(
             typeof(CandySolution),
             "Give every child one candy, then sweep left to right raising rises and right to left raising falls so each position holds the maximum of its two directional requirements",
             "Minimize total candies so children with higher rating than a neighbor get strictly more",
@@ -6984,7 +6986,7 @@ internal static class ProblemSpecializations
             "Bucketed right-endpoint sweep with two largest left bounds",
             "Sweep right endpoints, fold new left endpoints into the top two bounds, add right minus max to the base count and max minus second-max to the gain bucket",
             "Brute-force removal choice with per-subarray pair checking"),
-        PrefixEntry(
+        PrefixScanEntry(
             typeof(MaximizeCountOfDistinctPrimesAfterSplitSolution),
             "Build one forward pass of distinct prime counts per prefix, then fold a backward distinct-prime pass over suffixes to maximize the split sum",
             "After each point update, maximize the sum of distinct primes in the left and right parts of a split",
@@ -7131,7 +7133,7 @@ internal static class ProblemSpecializations
             typeof(CountGoodNumbersSolution),
             "Split positions into ceil(n/2) even-index slots with 5 choices and floor(n/2) odd-index slots with 4 choices, multiplying powers computed by squaring modulo 1e9+7",
             "Count good digit strings where even positions have 5 choices and odd positions have 4 choices"),
-        PrefixEntry(
+        IntegerArithmeticEntry(
             typeof(NumberOfStepsToReduceANumberInBinaryRepresentationToOneSolution),
             "Scan bits right to left with a running carry; each odd bit costs two steps and propagates carry, each even bit costs one halving, plus a final step for leftover carry",
             "Count steps to reduce a binary string to one by halving evens and adding one to odds",
@@ -7237,7 +7239,7 @@ internal static class ProblemSpecializations
             "O(n) time, O(1) space",
             "A right rotation is a link from the old tail to the head plus a cut at position n - k, so one length pass and two pointer rewires rotate the list.",
             "Copying node values into an array makes rotation indexing direct but uses O(n) extra space."),
-        PrefixEntry(
+        IntegerArithmeticEntry(
             typeof(AddBinarySolution),
             "Walk both binary strings from their least significant ends with a running carry, emitting one result bit per column and reversing the buffer at the end",
             "Add two binary strings as digits without converting to a numeric type",
@@ -7245,7 +7247,7 @@ internal static class ProblemSpecializations
             "O(n) time, O(n) space",
             "Column-wise binary addition depends only on the current two bits and the carry, so a right-to-left walk produces the sum without big-integer conversion.",
             "Using a stack instead of reversing a list produces the same order; converting to an integer overflows for long inputs."),
-        PrefixEntry(
+        IntegerArithmeticEntry(
             typeof(AddStringsSolution),
             "Walk both decimal strings from their least significant ends with a running carry, emitting one result digit per column and reversing at the end",
             "Add two decimal digit strings without converting to a numeric type",
@@ -7253,7 +7255,7 @@ internal static class ProblemSpecializations
             "O(n) time, O(n) space",
             "Each decimal column's output digit and carry depend only on the two input digits and the previous carry, so digit-wise traversal avoids arbitrary-precision conversion.",
             "Python-style big integers are unavailable in fixed-width arithmetic for long inputs; a stack yields the same digit order without an explicit reverse."),
-        PrefixEntry(
+        IntegerArithmeticEntry(
             typeof(AddTwoNumbersSolution),
             "Walk both least-significant-first digit lists in step with a running carry, appending a new result node for each column and forwarding the carry",
             "Add two numbers stored as least-significant-first linked-list digits",
@@ -7261,7 +7263,7 @@ internal static class ProblemSpecializations
             "O(n) time, O(n) result space",
             "The linked-list digit order already matches column addition, so one lockstep walk with carry builds the sum without reversing or converting.",
             "Converting to BigInteger and back allocates and is O(n^2) on some runtimes; reversing to most-significant order would add an unnecessary pass."),
-        PrefixEntry(
+        IntegerArithmeticEntry(
             typeof(AddTwoNumbersIISolution),
             "Push each most-significant-first list's digits onto a stack, then pop both stacks in lockstep with a carry and prepend each result node",
             "Add two numbers stored as most-significant-first linked-list digits",
@@ -7269,7 +7271,7 @@ internal static class ProblemSpecializations
             "O(n) time, O(n) space",
             "Adding from least significant digits requires reversing most-significant-first lists, which stacks supply during one traversal.",
             "Converting whole lists to BigInteger is quadratic on growing values; physically reversing the input lists mutates caller data."),
-        PrefixEntry(
+        IntegerArithmeticEntry(
             typeof(PlusOneSolution),
             "Walk digits from the least significant end carrying one; set trailing nines to zero and continue until a digit can be incremented or a new leading one is prepended",
             "Increment a non-negative integer represented as a decimal digit array",
@@ -7277,7 +7279,7 @@ internal static class ProblemSpecializations
             "O(n) time, O(1) extra space excluding a possible leading carry",
             "Incrementing by one changes only a suffix of nines plus the first non-nine digit, so a single right-to-left carry pass suffices.",
             "Converting the digit array to an integer overflows; a stack reverses digits but stores the entire array unnecessarily."),
-        PrefixEntry(
+        IntegerArithmeticEntry(
             typeof(DoubleANumberRepresentedAsALinkedListSolution),
             "Push the list's digits onto a stack, then pop from least significant to most, doubling each with a running carry and prepending resulting nodes",
             "Double a number represented as a most-significant-first linked list of digits",
@@ -7376,7 +7378,7 @@ internal static class ProblemSpecializations
             "O(n log n) time, O(n) space",
             "In sorted order pairing adjacent values minimizes wasted large values, so the smaller element of each pair is every even-indexed sorted entry.",
             "Repeatedly selecting the two smallest unused values is O(n^2); a counting sort over bounded values reaches O(n) with extra buckets."),
-        PrefixEntry(
+        IntegerArithmeticEntry(
             typeof(SumOfTwoIntegersSolution),
             "While a carry remains, XOR the addends for the carry-less sum, shift the bitwise AND carry left by one, and repeat with the new pair",
             "Compute the sum of two integers without using addition or subtraction operators",
@@ -7438,7 +7440,7 @@ internal static class ProblemSpecializations
             "O(n^2) pair checks with O(1) hash comparisons, O(total characters) space",
             "Polynomial rolling hashes make substring equality constant time, so testing both prefix and suffix reduces each candidate pair to two hash comparisons.",
             "Comparing characters for each pair costs O(n^2 × length); a trie of prefixes and suffixes can answer queries in O(total characters)."),
-        PrefixEntry(
+        GeometryEntry(
             typeof(MinimumTimeVisitingAllPointsSolution),
             "Sum the Chebyshev distance max(|dx|, |dy|) between consecutive points, since diagonal movement costs the same one second per step",
             "Find the minimum seconds to visit a sequence of grid points in order",
@@ -7656,7 +7658,7 @@ internal static class ProblemSpecializations
             "O(n + m) time, O(n + m) space",
             "Backspace deletes the most recent surviving character, which is exactly stack pop semantics, so the final stacks are the typed texts.",
             "Scanning from the right with backspace counters achieves O(1) extra space at the cost of more index bookkeeping."),
-        PrefixEntry(
+        IntegerArithmeticEntry(
             typeof(NumberOf1BitsSolution),
             "Count set bits by shifting and masking or clearing the lowest set bit repeatedly",
             "Count the number of set bits in an unsigned integer's binary representation",
@@ -7664,7 +7666,7 @@ internal static class ProblemSpecializations
             "O(word bits) time, O(1) space",
             "Each iteration strips or inspects exactly one bit position, so the count is the number of set bits encountered before the value reaches zero.",
             "Converting to a string allocates and scans characters; a lookup table per byte is faster but needs additional storage."),
-        PrefixEntry(
+        IntegerArithmeticEntry(
             typeof(ReverseBitsSolution),
             "Take the lowest bit of the input, shift the result left, and OR the bit in for each of the 32 positions",
             "Reverse the bits of an unsigned 32-bit integer",
@@ -7672,7 +7674,7 @@ internal static class ProblemSpecializations
             "O(1) time for the fixed width, O(1) space",
             "Consuming input bits from the low end and appending them at the high end exactly reverses their order across the fixed word width.",
             "A precomputed byte-reversal table processes four bytes per call but adds table storage and masking."),
-        PrefixEntry(
+        IntegerArithmeticEntry(
             typeof(PowerOfTwoSolution),
             "Test that the value is positive and that clearing its lowest set bit yields zero",
             "Decide whether an integer is a power of two",
@@ -7680,7 +7682,7 @@ internal static class ProblemSpecializations
             "O(1) time, O(1) space",
             "A positive power of two has exactly one set bit, and value & (value - 1) clears that bit, leaving zero only for such values.",
             "Repeated division by two is O(log value) and terminates early on a remainder; binary search over powers adds indexing overhead."),
-        PrefixEntry(
+        IntegerArithmeticEntry(
             typeof(PowerOfFourSolution),
             "Repeatedly divide the value by four until it no longer divides evenly, then check whether the quotient is one",
             "Decide whether an integer is a power of four",
@@ -7688,7 +7690,7 @@ internal static class ProblemSpecializations
             "O(log value) time, O(1) space",
             "A positive power of four remains divisible by four at every step until it reaches one, while any other value either leaves a remainder or stalls.",
             "A bit-mask check for powers of two with even bit positions is O(1) time; binary search over precomputed powers is O(log log value)."),
-        PrefixEntry(
+        IntegerArithmeticEntry(
             typeof(SingleNumberIISolution),
             "Count the set bits at each of the 32 positions modulo three; positions with residue one belong to the single value",
             "Find the value appearing once while every other value appears three times",
@@ -7703,7 +7705,7 @@ internal static class ProblemSpecializations
             "O(n) expected time, O(n) space",
             "The frequency map separates all values by count, so scanning its entries identifies the two singletons.",
             "XORing all values and isolating a differing bit achieves O(n) time and O(1) space; sorting is O(n log n)."),
-        PrefixEntry(
+        IntegerArithmeticEntry(
             typeof(AddDigitsSolution),
             "Repeatedly sum the decimal digits of the number until a single digit remains",
             "Reduce an integer to its single-digit digital root by repeated digit summation",
@@ -7711,7 +7713,7 @@ internal static class ProblemSpecializations
             "O(log n) iterations over O(log n) digits, O(1) space",
             "Each pass replaces the number with its digit sum, preserving congruence modulo nine and decreasing the magnitude until one digit remains.",
             "The closed-form digital root (n - 1) % 9 + 1 answers directly in O(1) time."),
-        PrefixEntry(
+        IntegerArithmeticEntry(
             typeof(ReverseIntegerSolution),
             "Peel digits from the low end, accumulating result = result × 10 + digit and checking 32-bit overflow before each step",
             "Reverse the decimal digits of a signed 32-bit integer, returning zero on overflow",
@@ -7719,7 +7721,7 @@ internal static class ProblemSpecializations
             "O(log value) time, O(1) space",
             "Appending digits from least significant to most significant builds the reversed number, and pre-multiplication bounds checks detect overflow before committing the digit.",
             "String reversal followed by parsing allocates and handles signs separately; 64-bit accumulation simplifies checks but still needs range clamping."),
-        PrefixEntry(
+        IntegerArithmeticEntry(
             typeof(CheckIfDigitsAreEqualInStringAfterOperationsIISolution),
             "Compare the binomial-weighted projections of the first and last digits after repeated adjacent-sum reductions, computing binomial coefficients modulo small factors",
             "Decide whether a digit string survives repeated adjacent-sum reduction to the same first and last digit",
@@ -7776,7 +7778,7 @@ internal static class ProblemSpecializations
             "O(right log log right) time, O(right) space",
             "A sieve lists the primes in sorted order, so the closest pair must be adjacent in that list and one scan finds the minimum gap.",
             "Trial division per number avoids an array but is slower; only base primes up to the square root of right are needed for a segmented sieve."),
-        PrefixEntry(
+        IntegerArithmeticEntry(
             typeof(PrimeNumberOfSetBitsInBinaryRepresentationSolution),
             "Count the set bits of every integer in the range and test whether that count belongs to a precomputed set of prime populations",
             "Count integers in a range whose binary representation has a prime number of set bits",
@@ -7914,7 +7916,7 @@ internal static class ProblemSpecializations
             "O(rows × cols) time, O(rows × cols) space for output",
             "Alternating row direction and stepping by two through each row visits exactly the requested cells, so a single nested loop produces the order.",
             "Generating all cells then filtering skips visits twice; index arithmetic avoids a direction-state machine."),
-        PrefixEntry(
+        IntegerArithmeticEntry(
             typeof(PowerOfThreeSolution),
             "Repeatedly divide the value by three until it no longer divides evenly, then check whether the quotient is one",
             "Decide whether an integer is a power of three",
@@ -7922,7 +7924,7 @@ internal static class ProblemSpecializations
             "O(log value) time, O(1) space",
             "A positive power of three stays divisible by three at every step until it reaches one, while any non-power stalls or leaves a remainder.",
             "Binary search over precomputed powers answers in O(log log value); logarithms lose precision near large powers."),
-        PrefixEntry(
+        IntegerArithmeticEntry(
             typeof(ConvertBinaryNumberInALinkedListToIntegerSolution),
             "Walk the list once, shifting the accumulated value left by one and OR-ing each node's bit",
             "Convert a linked list of binary digits into its decimal value",
@@ -7930,7 +7932,7 @@ internal static class ProblemSpecializations
             "O(n) time, O(1) space",
             "Reading bits from most significant to least significant and shifting the accumulator before adding each bit is exactly base-two positional evaluation.",
             "Collecting digits into an array and folding afterward uses O(n) extra space; string conversion allocates unnecessarily."),
-        PrefixEntry(
+        IntegerArithmeticEntry(
             typeof(FindGreatestCommonDivisorOfArraySolution),
             "Initialize the running gcd with the smallest and largest values, then fold the Euclid gcd over every array element",
             "Find the greatest common divisor of the smallest and largest values in an array",
@@ -8169,7 +8171,7 @@ internal static class ProblemSpecializations
             "O(log buckets) time, O(1) space",
             "Each pig survives or dies with a number of possible death times equal to rounds plus one, so k pigs distinguish (rounds + 1)^k outcomes and the first sufficient k is minimal.",
             "Linear recomputation multiplies repeatedly up to the bucket count; binary search over pig counts is equivalent but does extra comparisons."),
-        PrefixEntry(
+        IntegerArithmeticEntry(
             typeof(CheckIfItIsAGoodArraySolution),
             "Fold the Euclidean greatest common divisor over every array value and check whether the final gcd equals one",
             "Decide whether the array is a good array whose elements combine to one via integer linear combinations",
@@ -9080,16 +9082,16 @@ internal static class ProblemSpecializations
         string complexity,
         string whyTheStructureFits,
         string alternativesAndMismatches,
-        string representation = "Integers, quotient/remainder digits, bits, divisor candidates, sieve flags, or modular accumulators",
-        string evaluationStrategy = "Bounded loops, Euclid/divisibility tests, bit scans, or direct formulas",
+        string representation = "Integers, digit strings or arrays, quotient/remainder digits, bits, divisor candidates, sieve flags, or modular accumulators",
+        string evaluationStrategy = "Bounded loops, digit/carry scans, Euclid/divisibility tests, bit scans, or direct formulas",
         string eliminatedMachinery = "Materialized graphs, floating-point approximation, exponential state space") =>
         new(
             solutionType,
             IntegerArithmeticChain,
             "Direct numeric computation",
-            "Divisibility, primality, digit, bit, modular, or counting computation",
-            "Bounded integers, digits, bit patterns, or small numeric ranges",
-            "Bounded loops, gcd/divisibility tests, bit operations, or closed-form counts",
+            "Divisibility, primality, digit, bit, carry, modular, or counting computation",
+            "Bounded integers, digit strings, bit patterns, or small numeric ranges",
+            "Bounded loops, digit/carry scans, gcd/divisibility tests, bit operations, or closed-form counts",
             algebra,
             representation,
             evaluationStrategy,
@@ -9230,6 +9232,33 @@ internal static class ProblemSpecializations
             evaluationStrategy,
             eliminatedMachinery,
             "Iterative binary search loop",
+            complexity,
+            change,
+            whyTheStructureFits,
+            alternativesAndMismatches);
+
+    private static ProblemSpecialization PrefixScanEntry(
+        Type solutionType,
+        string algebra,
+        string change,
+        string complexity,
+        string whyTheStructureFits,
+        string alternativesAndMismatches,
+        string representation = "Running total or balance, prefix-sum or difference array, or map of previously seen prefix states",
+        string evaluationStrategy = "One or two directional scans updating running state and checking boundaries or recorded states",
+        string eliminatedMachinery = "Per-range rescan, repeated recomputation of overlapping totals or balances") =>
+        new(
+            solutionType,
+            PrefixScanChain,
+            "Precomputed or running partial aggregation",
+            "Accumulate prefix totals, balances, or differences while scanning",
+            "Static finite sequence of group-valued or balance-changing entries",
+            "State updates are local and recorded prefix states can be matched or compared",
+            algebra,
+            representation,
+            evaluationStrategy,
+            eliminatedMachinery,
+            "Prefix totals or difference accumulation with a linear scan",
             complexity,
             change,
             whyTheStructureFits,

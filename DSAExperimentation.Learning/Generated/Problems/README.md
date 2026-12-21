@@ -117,24 +117,45 @@ Each shared computation is stated once; every problem under it changes one aspec
 
 ### Bounded integer arithmetic and enumeration
 
+- [Add Binary](add-binary.md) — Add two binary strings as digits without converting to a numeric type
+- [Add Digits](add-digits.md) — Reduce an integer to its single-digit digital root by repeated digit summation
+- [Add Strings](add-strings.md) — Add two decimal digit strings without converting to a numeric type
+- [Add Two Numbers](add-two-numbers.md) — Add two numbers stored as least-significant-first linked-list digits
+- [Add Two Numbers II](add-two-numbers-ii.md) — Add two numbers stored as most-significant-first linked-list digits
 - [Calculate Amount Paid in Taxes](calculate-amount-paid-in-taxes.md) — Calculate the total tax paid given progressive tax brackets and an income
+- [Check If Digits Are Equal in String After Operations II](check-if-digits-are-equal-in-string-after-operations-ii.md) — Decide whether a digit string survives repeated adjacent-sum reduction to the same first and last digit
+- [Check If It Is a Good Array](check-if-it-is-a-good-array.md) — Decide whether the array is a good array whose elements combine to one via integer linear combinations
 - [Closest Divisors](closest-divisors.md) — Find the two integers whose product is closest to num+1 or num+2
 - [Closest Prime Numbers in Range](closest-prime-numbers-in-range.md) — Find the two closest primes in a given interval
+- [Convert Binary Number in a Linked List to Integer](convert-binary-number-in-a-linked-list-to-integer.md) — Convert a linked list of binary digits into its decimal value
 - [Count Primes](count-primes.md) — Count the number of primes strictly less than n
 - [Distribute Candies Among Children I](distribute-candies-among-children-i.md) — Count ways to distribute candies among three children with each child receiving at most a limit
 - [Distribute Candies Among Children II](distribute-candies-among-children-ii.md) — Count ways to distribute candies among three children with each child receiving at most a limit
+- [Double a Number Represented as a Linked List](double-a-number-represented-as-a-linked-list.md) — Double a number represented as a most-significant-first linked list of digits
+- [Find Greatest Common Divisor of Array](find-greatest-common-divisor-of-array.md) — Find the greatest common divisor of the smallest and largest values in an array
 - [Finding 3-Digit Even Numbers](finding-3-digit-even-numbers.md) — Find all three-digit even numbers that can be formed from the given digits
 - [Four Divisors](four-divisors.md) — Sum the values that have exactly four positive divisors
 - [Maximum Prime Difference](maximum-prime-difference.md) — Find the maximum index distance between two prime values in the array
 - [Minimum Cuts to Divide a Circle](minimum-cuts-to-divide-a-circle.md) — Find the minimum number of straight cuts needed to divide a circle into a given number of slices
 - [Mirror Reflection](mirror-reflection.md) — Determine which of the three receptors a laser beam reaches in a mirrored square room
+- [Number of 1 Bits](number-of-1-bits.md) — Count the number of set bits in an unsigned integer's binary representation
 - [Number of Common Factors](number-of-common-factors.md) — Count positive integers dividing both given numbers
 - [Number of Digit One](number-of-digit-one.md) — Count the total number of digit one occurrences in all numbers from 1 to n
+- [Number of Steps to Reduce a Number in Binary Representation to One](number-of-steps-to-reduce-a-number-in-binary-representation-to-one.md) — Count steps to reduce a binary string to one by halving evens and adding one to odds
 - [Partition Array for Maximum XOR and AND](partition-array-for-maximum-xor-and-and.md) — Partition the array into two non-empty subsets maximizing the sum of their XOR values
+- [Plus One](plus-one.md) — Increment a non-negative integer represented as a decimal digit array
 - [Poor Pigs](poor-pigs.md) — Find the minimum number of pigs needed to test buckets for poison within a time limit
+- [Power of Four](power-of-four.md) — Decide whether an integer is a power of four
+- [Power of Three](power-of-three.md) — Decide whether an integer is a power of three
+- [Power of Two](power-of-two.md) — Decide whether an integer is a power of two
+- [Prime Number of Set Bits in Binary Representation](prime-number-of-set-bits-in-binary-representation.md) — Count integers in a range whose binary representation has a prime number of set bits
 - [Prime Palindrome](prime-palindrome.md) — Find the smallest prime palindrome greater than or equal to a given number
 - [Reaching Points](reaching-points.md) — Decide whether target coordinates can be reached from start coordinates by summing moves
+- [Reverse Bits](reverse-bits.md) — Reverse the bits of an unsigned 32-bit integer
+- [Reverse Integer](reverse-integer.md) — Reverse the decimal digits of a signed 32-bit integer, returning zero on overflow
 - [Simplified Fractions](simplified-fractions.md) — List all fractions between zero and one with denominator at most n in lowest terms
+- [Single Number II](single-number-ii.md) — Find the value appearing once while every other value appears three times
+- [Sum of Two Integers](sum-of-two-integers.md) — Compute the sum of two integers without using addition or subtraction operators
 - [The kth Factor of n](the-kth-factor-of-n.md) — Return the k-th positive divisor of n in ascending order, or -1 if it does not exist
 - [Three Divisors](three-divisors.md) — Decide whether a positive integer has exactly three positive divisors
 - [Traffic Signal Color](traffic-signal-color.md) — Return the traffic signal color shown at a given timer value
@@ -216,6 +237,7 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Stamping The Sequence](stamping-the-sequence.md) — Find the sequence of stamp placements that builds a target string from an empty string
 - [Valid Palindrome](valid-palindrome.md) — Decide whether a string reads the same forwards and backwards ignoring non-alphanumeric characters and case
 - [Valid Palindrome II](valid-palindrome-ii.md) — Decide whether deleting at most one character makes a string a palindrome
+- [Vowels of All Substrings](vowels-of-all-substrings.md) — Sum the number of vowels over every substring
 
 ### Equivalence partition maintenance under unions and connectivity queries
 
@@ -394,6 +416,7 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Minimum Area Rectangle](minimum-area-rectangle.md) — Find the minimum-area axis-aligned rectangle formed by four of the given points
 - [Minimum Area Rectangle II](minimum-area-rectangle-ii.md) — Find the minimum area of any rectangle formed by four given points, including rotated rectangles
 - [Minimum Moves to Capture The Queen](minimum-moves-to-capture-the-queen.md) — Find the minimum moves for a white rook or bishop to capture a black queen on a chessboard
+- [Minimum Time Visiting All Points](minimum-time-visiting-all-points.md) — Find the minimum seconds to visit a sequence of grid points in order
 - [Perfect Rectangle](perfect-rectangle.md) — Decide whether given axis-aligned rectangles tile a perfect rectangle without overlap or gaps
 - [Queens That Can Attack the King](queens-that-can-attack-the-king.md) — Find all queens that can directly attack a king on a chessboard
 - [Rectangle Area](rectangle-area.md) — Compute the total area covered by two axis-aligned rectangles
@@ -753,55 +776,8 @@ Each shared computation is stated once; every problem under it changes one aspec
 
 ### Prefix-difference range queries over group-valued sequences
 
-- [Add Binary](add-binary.md) — Add two binary strings as digits without converting to a numeric type
-- [Add Digits](add-digits.md) — Reduce an integer to its single-digit digital root by repeated digit summation
-- [Add Strings](add-strings.md) — Add two decimal digit strings without converting to a numeric type
-- [Add Two Numbers](add-two-numbers.md) — Add two numbers stored as least-significant-first linked-list digits
-- [Add Two Numbers II](add-two-numbers-ii.md) — Add two numbers stored as most-significant-first linked-list digits
-- [Best Time to Buy and Sell Stock II](best-time-to-buy-and-sell-stock-ii.md) — Maximize stock profit with unlimited transactions under a single-share holding limit
-- [Candy](candy.md) — Minimize total candies so children with higher rating than a neighbor get strictly more
-- [Check If Digits Are Equal in String After Operations II](check-if-digits-are-equal-in-string-after-operations-ii.md) — Decide whether a digit string survives repeated adjacent-sum reduction to the same first and last digit
-- [Check If It Is a Good Array](check-if-it-is-a-good-array.md) — Decide whether the array is a good array whose elements combine to one via integer linear combinations
-- [Continuous Subarray Sum](continuous-subarray-sum.md) — Decide whether a subarray of length at least two sums to a multiple of a divisor
-- [Convert Binary Number in a Linked List to Integer](convert-binary-number-in-a-linked-list-to-integer.md) — Convert a linked list of binary digits into its decimal value
-- [Double a Number Represented as a Linked List](double-a-number-represented-as-a-linked-list.md) — Double a number represented as a most-significant-first linked list of digits
-- [Elevator Requests I](elevator-requests-i.md) — Compute total time for an elevator serving floor requests in order
-- [Find Greatest Common Divisor of Array](find-greatest-common-divisor-of-array.md) — Find the greatest common divisor of the smallest and largest values in an array
-- [Find the Score Difference in a Game](find-the-score-difference-in-a-game.md) — Find the first player's score minus the second's under role swaps triggered by odd points and periodic turns
-- [Gas Station](gas-station.md) — Find the starting station that permits completing a circular route without running out of gas
-- [Longest Well-Performing Interval](longest-well-performing-interval.md) — Find the longest interval with more working days than non-working days
-- [Make Array Elements Equal to Zero](make-array-elements-equal-to-zero.md) — Count zero-index direction choices whose bouncing walk reduces every array element to zero
-- [Maximize Count of Distinct Primes After Split](maximize-count-of-distinct-primes-after-split.md) — After each point update, maximize the sum of distinct primes in the left and right parts of a split
-- [Maximum Nesting Depth of Two Valid Parentheses Strings](maximum-nesting-depth-of-two-valid-parentheses-strings.md) — Split a valid parenthesis string into two subsequences minimizing the maximum nesting depth
-- [Maximum Nesting Depth of the Parentheses](maximum-nesting-depth-of-the-parentheses.md) — Find the maximum nesting depth reached by a valid parenthesis expression
-- [Minimum Add to Make Parentheses Valid](minimum-add-to-make-parentheses-valid.md) — Find the minimum parentheses insertions needed to balance a string
-- [Minimum Insertions to Balance a Parentheses String](minimum-insertions-to-balance-a-parentheses-string.md) — Find the minimum insertions needed to balance a parenthesis string where each '(' requires two consecutive ')'
-- [Minimum Number of Increments on Subarrays to Form a Target Array](minimum-number-of-increments-on-subarrays-to-form-a-target-array.md) — Compute the minimum number of subarray increments needed to build a target array from zeros
-- [Minimum Number of Swaps to Make the String Balanced](minimum-number-of-swaps-to-make-the-string-balanced.md) — Find the minimum swaps needed to make a bracket string balanced
-- [Minimum Operations to Make Array Equal to Target](minimum-operations-to-make-array-equal-to-target.md) — Minimize ±1 subarray operations to turn one array into another
-- [Minimum Time Visiting All Points](minimum-time-visiting-all-points.md) — Find the minimum seconds to visit a sequence of grid points in order
-- [My Calendar III](my-calendar-iii.md) — Support bookings and report the maximum number of simultaneously overlapping intervals after each booking
-- [Number of 1 Bits](number-of-1-bits.md) — Count the number of set bits in an unsigned integer's binary representation
-- [Number of Steps to Reduce a Number in Binary Representation to One](number-of-steps-to-reduce-a-number-in-binary-representation-to-one.md) — Count steps to reduce a binary string to one by halving evens and adding one to odds
-- [Plus One](plus-one.md) — Increment a non-negative integer represented as a decimal digit array
-- [Power of Four](power-of-four.md) — Decide whether an integer is a power of four
-- [Power of Three](power-of-three.md) — Decide whether an integer is a power of three
-- [Power of Two](power-of-two.md) — Decide whether an integer is a power of two
-- [Prime Number of Set Bits in Binary Representation](prime-number-of-set-bits-in-binary-representation.md) — Count integers in a range whose binary representation has a prime number of set bits
-- [Product of Array Except Self](product-of-array-except-self.md) — Compute the product of all elements except the current index
-- [Product of the Last K Numbers](product-of-the-last-k-numbers.md) — Support appending numbers and querying the product of the last k elements
 - [Range Sum Query - Immutable](range-sum-query-immutable.md) — Answer repeated immutable range sums from one prefix array
 - [Range Sum Query 2D - Immutable](range-sum-query-2d-immutable.md) — Answer repeated immutable rectangle sums from a 2D prefix table
-- [Remove Outermost Parentheses](remove-outermost-parentheses.md) — Remove the outermost parentheses from every primitive component of a valid parenthesis string
-- [Remove Zero Sum Consecutive Nodes from Linked List](remove-zero-sum-consecutive-nodes-from-linked-list.md) — Remove every consecutive zero-sum run from a linked list
-- [Reverse Bits](reverse-bits.md) — Reverse the bits of an unsigned 32-bit integer
-- [Reverse Integer](reverse-integer.md) — Reverse the decimal digits of a signed 32-bit integer, returning zero on overflow
-- [Single Number II](single-number-ii.md) — Find the value appearing once while every other value appears three times
-- [Sorted GCD Pair Queries](sorted-gcd-pair-queries.md) — Return the rank-th element of all pairwise GCDs sorted ascending
-- [Statistics from a Large Sample](statistics-from-a-large-sample.md) — Compute min, max, median, mean, and mode from value frequency counts
-- [Subarray Sum Equals K](subarray-sum-equals-k.md) — Count subarrays summing to a target value
-- [Sum of Two Integers](sum-of-two-integers.md) — Compute the sum of two integers without using addition or subtraction operators
-- [Vowels of All Substrings](vowels-of-all-substrings.md) — Sum the number of vowels over every substring
 
 ### Priority-ordered extraction over a dynamic candidate set
 
@@ -955,6 +931,30 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Special Binary String](special-binary-string.md) — Rearrange a special binary string into its lexicographically largest form
 - [Valid Parentheses](valid-parentheses.md) — Decide whether a bracket string is valid with properly nested and matched pairs
 
+### Running prefix-state accumulation and difference scanning
+
+- [Candy](candy.md) — Minimize total candies so children with higher rating than a neighbor get strictly more
+- [Continuous Subarray Sum](continuous-subarray-sum.md) — Decide whether a subarray of length at least two sums to a multiple of a divisor
+- [Find the Score Difference in a Game](find-the-score-difference-in-a-game.md) — Find the first player's score minus the second's under role swaps triggered by odd points and periodic turns
+- [Gas Station](gas-station.md) — Find the starting station that permits completing a circular route without running out of gas
+- [Longest Well-Performing Interval](longest-well-performing-interval.md) — Find the longest interval with more working days than non-working days
+- [Make Array Elements Equal to Zero](make-array-elements-equal-to-zero.md) — Count zero-index direction choices whose bouncing walk reduces every array element to zero
+- [Maximize Count of Distinct Primes After Split](maximize-count-of-distinct-primes-after-split.md) — After each point update, maximize the sum of distinct primes in the left and right parts of a split
+- [Maximum Nesting Depth of Two Valid Parentheses Strings](maximum-nesting-depth-of-two-valid-parentheses-strings.md) — Split a valid parenthesis string into two subsequences minimizing the maximum nesting depth
+- [Maximum Nesting Depth of the Parentheses](maximum-nesting-depth-of-the-parentheses.md) — Find the maximum nesting depth reached by a valid parenthesis expression
+- [Minimum Add to Make Parentheses Valid](minimum-add-to-make-parentheses-valid.md) — Find the minimum parentheses insertions needed to balance a string
+- [Minimum Insertions to Balance a Parentheses String](minimum-insertions-to-balance-a-parentheses-string.md) — Find the minimum insertions needed to balance a parenthesis string where each '(' requires two consecutive ')'
+- [Minimum Number of Increments on Subarrays to Form a Target Array](minimum-number-of-increments-on-subarrays-to-form-a-target-array.md) — Compute the minimum number of subarray increments needed to build a target array from zeros
+- [Minimum Number of Swaps to Make the String Balanced](minimum-number-of-swaps-to-make-the-string-balanced.md) — Find the minimum swaps needed to make a bracket string balanced
+- [Minimum Operations to Make Array Equal to Target](minimum-operations-to-make-array-equal-to-target.md) — Minimize ±1 subarray operations to turn one array into another
+- [Product of Array Except Self](product-of-array-except-self.md) — Compute the product of all elements except the current index
+- [Product of the Last K Numbers](product-of-the-last-k-numbers.md) — Support appending numbers and querying the product of the last k elements
+- [Remove Outermost Parentheses](remove-outermost-parentheses.md) — Remove the outermost parentheses from every primitive component of a valid parenthesis string
+- [Remove Zero Sum Consecutive Nodes from Linked List](remove-zero-sum-consecutive-nodes-from-linked-list.md) — Remove every consecutive zero-sum run from a linked list
+- [Sorted GCD Pair Queries](sorted-gcd-pair-queries.md) — Return the rank-th element of all pairwise GCDs sorted ascending
+- [Statistics from a Large Sample](statistics-from-a-large-sample.md) — Compute min, max, median, mean, and mode from value frequency counts
+- [Subarray Sum Equals K](subarray-sum-equals-k.md) — Count subarrays summing to a target value
+
 ### Sequential state-machine simulation
 
 - [Baseball Game](baseball-game.md) — Compute the baseball game score from a sequence of operations
@@ -1010,6 +1010,8 @@ Each shared computation is stated once; every problem under it changes one aspec
 ### Single-pass sequence scan with running state
 
 - [Best Time to Buy and Sell Stock](best-time-to-buy-and-sell-stock.md) — Find the maximum profit from one buy followed by one later sell
+- [Best Time to Buy and Sell Stock II](best-time-to-buy-and-sell-stock-ii.md) — Maximize stock profit with unlimited transactions under a single-share holding limit
+- [Elevator Requests I](elevator-requests-i.md) — Compute total time for an elevator serving floor requests in order
 - [Max Chunks To Make Sorted](max-chunks-to-make-sorted.md) — Find the maximum number of chunks to sort a permutation independently
 - [Merge Triplets to Form Target Triplet](merge-triplets-to-form-target-triplet.md) — Decide whether some subset of triplets can be merged coordinate-wise to equal the target
 - [Move Zeroes](move-zeroes.md) — Move all zeroes to the end while preserving the order of non-zero elements
@@ -1090,6 +1092,7 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Implement Stack using Queues](implement-stack-using-queues.md) — Implement a LIFO stack using only queue operations
 - [Insert Delete GetRandom O(1)](insert-delete-getrandom-o1.md) — Implement a set supporting insert, remove, and uniform random element selection in expected constant time
 - [Insert Delete GetRandom O(1) - Duplicates allowed](insert-delete-getrandom-o1-duplicates-allowed.md) — Implement a multiset supporting insert, remove one occurrence, and uniform random element selection
+- [My Calendar III](my-calendar-iii.md) — Support bookings and report the maximum number of simultaneously overlapping intervals after each booking
 - [Peeking Iterator](peeking-iterator.md) — Wrap an iterator to add a peek operation returning the next element without consuming it
 - [Queries on a Permutation With Key](queries-on-a-permutation-with-key.md) — Process queries that report a value's current position and move that value to the front
 - [RLE Iterator](rle-iterator.md) — Implement an iterator over a run-length encoded array supporting consuming n elements and returning the last consumed value

@@ -86,6 +86,20 @@ public sealed partial class ProblemPagesTests
     }
 
     [Fact]
+    public void Specializations_ForPrefixProblems_UseTheirActualAccumulationChains()
+    {
+        var byName = ProblemSpecializations.All.ToDictionary(entry => entry.Solution.Name, StringComparer.Ordinal);
+
+        Assert.Equal("Bounded integer arithmetic and enumeration", byName["PowerOfTwoSolution"].SharedComputation);
+        Assert.Equal("Bounded integer arithmetic and enumeration", byName["NumberOf1BitsSolution"].SharedComputation);
+        Assert.Equal("Bounded integer arithmetic and enumeration", byName["AddBinarySolution"].SharedComputation);
+        Assert.Equal("Running prefix-state accumulation and difference scanning", byName["SubarraySumEqualsKSolution"].SharedComputation);
+        Assert.Equal("Running prefix-state accumulation and difference scanning", byName["MinimumNumberOfSwapsToMakeTheStringBalancedSolution"].SharedComputation);
+        Assert.Equal("Prefix-difference range queries over group-valued sequences", byName["RangeSumQueryImmutableSolution"].SharedComputation);
+        Assert.Equal("Geometric predicate and measurement over coordinates", byName["MinimumTimeVisitingAllPointsSolution"].SharedComputation);
+    }
+
+    [Fact]
     public void ProblemSpecializations_ModelTheFoldMemoizedTrieAndHeapSeries()
     {
         Assert.Equal(1105, ProblemSpecializations.All.Count);
