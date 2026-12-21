@@ -117,6 +117,20 @@ public sealed partial class ProblemPagesTests
     }
 
     [Fact]
+    public void Specializations_ForOtherOrderedAlgorithms_DoNotClaimSlidingWindowDominance()
+    {
+        var byName = ProblemSpecializations.All.ToDictionary(entry => entry.Solution.Name, StringComparer.Ordinal);
+
+        Assert.Equal("Sorted two-pointer convergence over ordered candidates", byName["ThreeSumSolution"].SharedComputation);
+        Assert.Equal("Pair cancellation over candidate values", byName["MajorityElementSolution"].SharedComputation);
+        Assert.Equal("Stack-based collision resolution", byName["AsteroidCollisionSolution"].SharedComputation);
+        Assert.Equal("Sorted greedy selection over candidates", byName["TwoCitySchedulingSolution"].SharedComputation);
+        Assert.Equal("Monotonic-stack span resolution over arrival order", byName["DailyTemperaturesSolution"].SharedComputation);
+        Assert.Equal("Suffix-extremum greedy cutting", byName["LexicographicallyMaximumMEXArraySolution"].SharedComputation);
+        Assert.Equal("Two-largest blocking-bound gain scan", byName["MaximizeSubarraysAfterRemovingOneConflictingPairSolution"].SharedComputation);
+    }
+
+    [Fact]
     public void Specializations_UsingMonotoneDequeDefaults_AreOnlySlidingWindows()
     {
         var dequeRepresentation = "Deque of (position, key) candidates in monotone key order";

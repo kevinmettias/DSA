@@ -1228,6 +1228,18 @@ internal static class ProblemSpecializations
         "Halving-run elimination recurrence";
     private const string CombinatorialCountingChain =
         "Modular combinatorial counting and factorial identities";
+    private const string SortedGreedyChain =
+        "Sorted greedy selection over candidates";
+    private const string PairCancellationChain =
+        "Pair cancellation over candidate values";
+    private const string StackCollisionChain =
+        "Stack-based collision resolution";
+    private const string SortedTwoPointerChain =
+        "Sorted two-pointer convergence over ordered candidates";
+    private const string SuffixExtremumCutChain =
+        "Suffix-extremum greedy cutting";
+    private const string TwoLargestBoundChain =
+        "Two-largest blocking-bound gain scan";
 
     private const string ComputationalModel = "Dependency evaluation";
     private const string MathematicalOperation = "Structural fold";
@@ -4062,7 +4074,7 @@ internal static class ProblemSpecializations
             "O(move choices^pieces × time) worst case with pruning, O(pieces) working state",
             "Each piece's move is an independent destination choice, and collision checks prune combinations as soon as trajectories meet.",
             "Cartesian product of all destinations then filtering is exhaustive; independent trajectory DP would need pair collision constraints."),
-        CandidateDominanceEntry(
+        CandidateStackEntry(
             typeof(DailyTemperaturesSolution),
             "Monotone decreasing stack of unresolved day indices; a warmer day pops each cooler resident and records the distance",
             "Return days to wait for a warmer temperature",
@@ -4072,7 +4084,7 @@ internal static class ProblemSpecializations
             "Monotone stack of unresolved indices with strictly decreasing temperatures",
             "Push each day after popping all strictly cooler unresolved indices and writing their distances",
             "Per-day forward rescan, ordered set of future indices by temperature"),
-        CandidateDominanceEntry(
+        CandidateStackEntry(
             typeof(NextGreaterElementISolution),
             "Monotone decreasing stack over nums2 maps each popped value to the next larger value",
             "Find the next greater value to the right for each query value",
@@ -4082,7 +4094,7 @@ internal static class ProblemSpecializations
             "Monotone decreasing stack of waiting values with a value-to-answer map",
             "Pop all smaller residents and record the arriving value as their next greater answer",
             "Per-query scan to the right of each target value"),
-        CandidateDominanceEntry(
+        CandidateStackEntry(
             typeof(NextGreaterElementIISolution),
             "Monotone decreasing stack sweeps the doubled circular array, recording the first greater value within one wrap",
             "Find each element's next greater element in a circular array",
@@ -4092,7 +4104,7 @@ internal static class ProblemSpecializations
             "Monotone decreasing stack of unresolved indices over two passes",
             "Pop smaller residents on each pass and record the current index's value",
             "Per-index circular forward rescan"),
-        CandidateDominanceEntry(
+        CandidateStackEntry(
             typeof(OnlineStockSpanSolution),
             "Monotone decreasing stack of (price, accumulated span) absorbs all dominated prior days and sums their spans",
             "Report the number of consecutive days at or below each new price",
@@ -4102,7 +4114,7 @@ internal static class ProblemSpecializations
             "Monotone decreasing stack of (price, span) pairs",
             "Pop dominated prices and accumulate their spans before pushing today's entry",
             "Per-day backward scan, Fenwick tree over prices"),
-        CandidateDominanceEntry(
+        CandidateStackEntry(
             typeof(FinalPricesWithASpecialDiscountInAShopSolution),
             "Monotone increasing stack waits for the first later price no greater than each resident and applies it as discount",
             "Apply each item's first later at-most price discount",
@@ -4112,7 +4124,7 @@ internal static class ProblemSpecializations
             "Monotone increasing stack of unresolved item indices",
             "Pop every resident with price at least the arriving price and subtract the discount",
             "Per-item forward rescan for the first not-greater price"),
-        CandidateDominanceEntry(
+        CandidateStackEntry(
             typeof(NumberOfVisiblePeopleInAQueueSolution),
             "Monotone decreasing stack counts every popped shorter person plus one blocking taller-or-equal person per resident",
             "Count how many people each person can see to the right",
@@ -4122,7 +4134,7 @@ internal static class ProblemSpecializations
             "Monotone decreasing stack of unresolved visible heights",
             "Pop shorter residents counting each, then add one for the blocking resident or the incoming taller person",
             "All-pairs visibility check, per-person range maximum scan"),
-        CandidateDominanceEntry(
+        CandidateStackEntry(
             typeof(LargestRectangleInHistogramSolution),
             "Monotone increasing stack of bar indices; each smaller arriving bar closes the maximal span of every popped taller bar",
             "Find the largest rectangle area under a histogram",
@@ -4132,7 +4144,7 @@ internal static class ProblemSpecializations
             "Monotone increasing stack of bar indices with sentinel bounds",
             "Pop taller bars when a smaller bar arrives and evaluate height times current span width",
             "Enumerating all intervals, per-bar left and right boundary scans"),
-        CandidateDominanceEntry(
+        CandidateStackEntry(
             typeof(SumOfSubarrayMinimumsSolution),
             "Monotone increasing stack computes each element's previous and next strictly smaller boundaries to count subarrays where it is minimum",
             "Sum the minimum of every subarray modulo a prime",
@@ -4142,7 +4154,7 @@ internal static class ProblemSpecializations
             "Monotone increasing stack of indices with left-boundary distances",
             "Pop greater-or-equal residents when a smaller arrives and multiply span widths by the element value",
             "Subarray enumeration, per-index boundary rescan"),
-        CandidateDominanceEntry(
+        CandidateStackEntry(
             typeof(SumOfSubarrayRangesSolution),
             "Run the boundary-span dominance sweep twice, once for minimums and once for maximums, and subtract the totals",
             "Sum max minus min over every subarray",
@@ -4152,7 +4164,7 @@ internal static class ProblemSpecializations
             "Two monotone stacks, increasing for minimum spans and decreasing for maximum spans",
             "Sweep once per direction computing contribution counts for each element",
             "Subarray enumeration, per-index boundary scans"),
-        CandidateDominanceEntry(
+        CandidateStackEntry(
             typeof(RemoveKDigitsSolution),
             "Monotone increasing digit stack pops larger preceding digits while removals remain, then trims trailing digits",
             "Remove k digits to form the smallest possible number",
@@ -4162,7 +4174,7 @@ internal static class ProblemSpecializations
             "Monotone increasing stack of kept digits plus remaining removal budget",
             "Pop the stack while top is larger than the arriving digit and removals remain, then trim the tail",
             "Repeated descent removal scans, subsequence enumeration"),
-        CandidateDominanceEntry(
+        CandidateStackEntry(
             typeof(RemoveDuplicateLettersSolution),
             "Monotone stack of chosen letters pops larger tops when the letter appears again later and keeps one occurrence of each",
             "Build the lexicographically smallest subsequence containing every distinct letter once",
@@ -4172,7 +4184,7 @@ internal static class ProblemSpecializations
             "Monotone stack of chosen letters with remaining occurrence counts and a presence set",
             "Pop larger tops when the letter still occurs later, then push unseen letters",
             "Recursive substring splitting, subsequence enumeration"),
-        CandidateDominanceEntry(
+        CandidateStackEntry(
             typeof(FindTheMostCompetitiveSubsequenceSolution),
             "Monotone increasing stack pops larger tops while enough elements remain to fill the requested length",
             "Find the lexicographically smallest subsequence of fixed length",
@@ -4182,7 +4194,7 @@ internal static class ProblemSpecializations
             "Monotone increasing stack capped by remaining-elements feasibility",
             "Pop while top is larger than arriving value and stack size plus remaining elements still reaches the target",
             "Repeated removal passes, subsequence enumeration"),
-        CandidateDominanceEntry(
+        CandidateStackEntry(
             typeof(NextGreaterNodeInLinkedListSolution),
             "Monotone decreasing stack of node values; each larger arriving value pops all smaller waiting entries as their next greater node",
             "Return the next greater node value for every node in a linked list",
@@ -4192,7 +4204,7 @@ internal static class ProblemSpecializations
             "Monotone decreasing stack of unresolved node values with answer positions",
             "Pop every smaller resident and write the arriving value as its next greater answer",
             "Per-node suffix rescan for a larger value"),
-        CandidateDominanceEntry(
+        CandidateStackEntry(
             typeof(StepsToMakeArrayNonDecreasingSolution),
             "Monotone decreasing stack tracks waiting values and their elapsed removal rounds; a larger value resolves smaller blocked residents",
             "Count rounds until every element has no greater element immediately to its left",
@@ -4202,7 +4214,7 @@ internal static class ProblemSpecializations
             "Monotone decreasing stack of (value, required rounds) pairs",
             "Pop smaller residents and take the maximum of their rounds plus one, pushing the accumulated value",
             "Round-by-round array simulation, repeated adjacent-pair removal"),
-        CandidateDominanceEntry(
+        CandidateStackEntry(
             typeof(RemoveNodesFromLinkedListSolution),
             "Monotone decreasing stack of kept nodes; any smaller resident is removed when a greater or equal node arrives to its right",
             "Remove linked-list nodes that have a strictly greater node to their right",
@@ -4212,7 +4224,7 @@ internal static class ProblemSpecializations
             "Monotone decreasing stack of surviving node values",
             "Pop all smaller residents when an arriving value is greater or equal",
             "Per-node suffix maximum rescan"),
-        CandidateDominanceEntry(
+        CandidateStackEntry(
             typeof(SumOfTotalStrengthOfWizardsSolution),
             "Monotone increasing stack finds each wizard's previous and next strictly smaller boundaries; prefix sums compute contribution spans",
             "Sum each subarray's minimum times its total strength",
@@ -4222,7 +4234,7 @@ internal static class ProblemSpecializations
             "Monotone increasing stack of indices with previous-smaller spans and prefix sums",
             "Pop greater-or-equal residents when a smaller value arrives and compute each element's weighted contribution over its span",
             "Subarray enumeration with running minimum, per-index boundary rescan"),
-        CandidateDominanceEntry(
+        CandidateStackEntry(
             typeof(MinimumOperationsToConvertAllElementsToZeroSolution),
             "Monotone increasing stack counts every rise above the previous smaller level as a new operation layer",
             "Find the fewest subarray-minimum zeroing operations needed to clear the array",
@@ -4232,7 +4244,7 @@ internal static class ProblemSpecializations
             "Monotone increasing stack of distinct height levels",
             "Push when arriving height exceeds stack top and count each increase, popping greater levels when heights fall",
             "Divide-and-conquer minimum scans, height-layer simulation"),
-        CandidateDominanceEntry(
+        CandidateStackEntry(
             typeof(CountSubmatricesWithAllOnesSolution),
             "Per-row histogram of consecutive ones plus a monotone increasing stack sums widths of all-one rectangles ending at each cell",
             "Count all submatrices consisting entirely of ones",
@@ -4242,7 +4254,7 @@ internal static class ProblemSpecializations
             "Monotone increasing stack over the current row's consecutive-one heights",
             "Pop taller bars when a shorter height arrives and add height times stack width contributions",
             "Brute-force top-left/bottom-right enumeration, per-cell upward expansion"),
-        CandidateDominanceEntry(
+        CandidateStackEntry(
             typeof(MaximumAndMinimumSumsOfAtMostSizeKSubarraysSolution),
             "Monotone stacks compute each element's span as extrema under the maximum-length bound, summing max plus min contributions",
             "Sum subarray maximums and minimums for all subarrays up to length k",
@@ -4252,7 +4264,7 @@ internal static class ProblemSpecializations
             "Two monotone stacks with span lengths capped by the subarray-size bound",
             "Run min and max span sweeps and weight each element's contribution by the feasible start times end counts",
             "Window brute force for every start, per-element boundary scans"),
-        CandidateDominanceEntry(
+        CandidateStackEntry(
             typeof(BeautifulTowersIISolution),
             "Monotone increasing stack finds each peak's nearest smaller boundaries and saturated height sums on both sides",
             "Maximize mountain-shaped tower heights under per-position caps",
@@ -4262,7 +4274,7 @@ internal static class ProblemSpecializations
             "Left and right monotone increasing stacks with suffix-sum contributions",
             "Pop greater heights when a smaller cap arrives and sum the forced height contribution on each side",
             "Per-peak outward height walk, range-minimum queries"),
-        CandidateDominanceEntry(
+        CandidateStackEntry(
             typeof(MinimumCostTreeFromLeafValuesSolution),
             "Monotone decreasing stack pairs each popped leaf with the smaller of its greater neighbors, charging their product",
             "Minimize the internal-node product cost of a binary tree from leaf values",
@@ -4272,7 +4284,7 @@ internal static class ProblemSpecializations
             "Monotone decreasing stack of unresolved leaf values",
             "Pop a smaller resident when closed by a smaller-or-equal greater neighbor and charge its product with that neighbor",
             "Interval dynamic programming, repeated minimum-leaf removal scans"),
-        CandidateDominanceEntry(
+        CandidateStackEntry(
             typeof(LexicographicallySmallestStringAfterDeletingDuplicateCharactersSolution),
             "Monotone stack keeps letters increasing while remaining counts permit popping larger repeated-letter tops",
             "Lexicographically smallest string after deleting duplicate occurrences",
@@ -4282,7 +4294,7 @@ internal static class ProblemSpecializations
             "Monotone stack of kept letters with remaining occurrence counts",
             "Pop larger tops when the arriving letter still occurs later and the top letter is not fixed",
             "Repeated full-string scans for the next smallest deletable letter"),
-        CandidateDominanceEntry(
+        CandidateStackEntry(
             typeof(CreateMaximumNumberSolution),
             "Monotone decreasing stack extracts each array's largest subsequence of a requested length, then merges the two subsequences greedily",
             "Build the maximum number of k digits from two arrays",
@@ -4292,7 +4304,7 @@ internal static class ProblemSpecializations
             "Two monotone decreasing stacks with remaining-removal budgets plus a merge cursor",
             "Extract best subsequence per split and merge by comparing remaining suffix lexicographically",
             "Enumerating all length splits with brute-force subsequence extraction"),
-        CandidateDominanceEntry(
+        CandidateStackEntry(
             typeof(SmallestKLengthSubsequenceWithOccurrencesOfALetterSolution),
             "Monotone increasing stack pops larger tops only while length requirements and remaining letter supplies stay feasible",
             "Find the lexicographically smallest subsequence of fixed length containing at least a required count of one letter",
@@ -4805,7 +4817,7 @@ internal static class ProblemSpecializations
             "O(states × board length) time, O(states) space",
             "Each insertion transforms the board into a new state reachable in one step, so level-order BFS finds the fewest insertions and deduplicates repeated boards.",
             "DFS with memoization explores the same state graph but cannot stop at the first depth; unmemoized DFS repeats boards reached by different insertion orders."),
-        CandidateDominanceEntry(
+        CandidateStackEntry(
             typeof(MaximumBalancedShipmentsSolution),
             "Previous-greater monotonic stack bounds each segment's largest element so shipment partitions are counted greedily",
             "Find the maximum number of balanced shipments in a weight array",
@@ -5767,7 +5779,7 @@ internal static class ProblemSpecializations
             typeof(CountNumberOfBalancedPermutationsSolution),
             "Digit-count DP over even/odd positions tracks remaining digit counts and current half sum difference",
             "Count permutations whose even-index digit sum equals the odd-index digit sum"),
-        CandidateDominanceEntry(
+        SortingEntry(
             typeof(FindTheNumberOfWaysToPlacePeopleISolution),
             "Sort points by x ascending then y descending; for each Alice scan rightward tracking maxY and count Bob points above maxY below Alice's y",
             "Count ordered point pairs forming an empty upper-left/lower-right rectangle",
@@ -5777,7 +5789,7 @@ internal static class ProblemSpecializations
             "Sorted point sequence with running maximum y bound",
             "For each start point scan later points updating maxY when a visible point is counted",
             "Triple-loop third-point rectangle check"),
-        CandidateDominanceEntry(
+        SortingEntry(
             typeof(FindTheNumberOfWaysToPlacePeopleIISolution),
             "Sort points by x ascending then y descending and scan each start rightward along a monotone running maximum y",
             "Count empty upper-left/lower-right rectangles among ordered points",
@@ -5801,7 +5813,7 @@ internal static class ProblemSpecializations
             "O(n) states time, O(n) space",
             "The string state relevant to the target is just its number of zeros, and each legal operation transitions zero counts within a bounded range, so BFS finds minimum flips.",
             "Explicit graph reduction builds the same zero-count graph; DP over zero counts with interval transitions gives the same shortest path without a queue."),
-        CandidateDominanceEntry(
+        SortingEntry(
             typeof(CountTheNumberOfGoodPartitionsSolution),
             "Scan array tracking running maximum last occurrence; indices where running max equals current index force cut positions",
             "Count partitions where every value stays within one contiguous segment",
@@ -5811,7 +5823,7 @@ internal static class ProblemSpecializations
             "Precomputed last-occurrence map with running maximum bound",
             "Advance index updating maxLastOccurrence and count forced closes where maxLastOccurrence equals index",
             "Brute-force subset enumeration of cut positions"),
-        CandidateDominanceEntry(
+        SortingEntry(
             typeof(SplitTheArrayToMakeCoprimeProductsSolution),
             "Track each prime's last occurrence and running maximum; split where the furthest last prime occurrence is left of the cut",
             "Find the earliest split whose two side products share no common prime factor",
@@ -5978,7 +5990,7 @@ internal static class ProblemSpecializations
             "O(n α(n)) time, O(n) space",
             "The jump rules are reciprocal, so components of the implicit inversion graph are joined across every boundary where prefix maximum exceeds suffix minimum; union-find over n - 1 boundaries recovers them.",
             "Exploring the full inversion graph by BFS from every index is O(n^3) worst case; scanning all O(n^2) inversion pairs is unnecessary once split boundaries are known."),
-        CandidateDominanceEntry(
+        SortingEntry(
             typeof(TheNumberOfWeakCharactersInTheGameSolution),
             "Sort by attack descending with defense ascending on ties, then count characters below the running maximum defense",
             "Count characters beaten strictly on both attack and defense by some other character",
@@ -5988,7 +6000,7 @@ internal static class ProblemSpecializations
             "Sorted array of (attack, defense) pairs with running maximum defense",
             "Sweep sorted characters while maintaining the maximum defense seen among strictly stronger attacks",
             "Per-character dominance scan over all pairs"),
-        CandidateDominanceEntry(
+        LinearScanEntry(
             typeof(PartitionLabelsSolution),
             "Record each letter's last occurrence, then scan while extending the partition end to the furthest last occurrence and close when index reaches end",
             "Split a string into the fewest partitions so no letter appears in more than one partition",
@@ -6094,7 +6106,7 @@ internal static class ProblemSpecializations
             "O(n) time, O(1) space",
             "A move only removes an interior piece of a same-color run and never affects the other player's moves, so each run of length L contributes exactly max(L - 2, 0) independent moves and the larger budget wins.",
             "Simulating the game move by move on a list is O(n^2); minimax over the shared state space is unnecessary once independence of the two move budgets is observed."),
-        CandidateDominanceEntry(
+        SortingEntry(
             typeof(MaximumEleganceOfAKLengthSubsequenceSolution),
             "Sort items by profit descending, take the top k, store duplicate-category profits in a stack, and swap in later new-category items for the smallest duplicate while tracking best elegance",
             "Maximize profit sum plus the square of distinct category count over k-item subsequences",
@@ -6104,7 +6116,7 @@ internal static class ProblemSpecializations
             "Sorted profit array plus seen-category set and LIFO stack of duplicate profits",
             "Take the first k items, then scan the rest and swap each new category in for the top duplicate while maximizing total plus distinct-count squared",
             "Recomputing all k-subset elegance values, sorting the selected set per swap candidate"),
-        CandidateDominanceEntry(
+        SortedGreedyEntry(
             typeof(MaximumNumberOfGroupsWithIncreasingLengthSolution),
             "Sort usage limits ascending, accumulate available uses, and form the next group of size neededSize whenever the pool can pay it",
             "Find the maximum number of groups of strictly increasing sizes from per-index usage limits",
@@ -6114,7 +6126,7 @@ internal static class ProblemSpecializations
             "Sorted limits plus running capacity pool and next required group size",
             "Add each limit to the pool, and when the pool reaches the required size accept the group, spend its size, and increment the requirement",
             "Enumerating group assignments, unmatched unsorted limits"),
-        CandidateDominanceEntry(
+        SortedGreedyEntry(
             typeof(LongestBinarySubsequenceLessThanOrEqualToKSolution),
             "Scan bits right to left; accept every zero for free and accept a one while its power-of-two weight still fits the budget",
             "Find the longest subsequence of a binary string whose binary value is at most k",
@@ -6231,7 +6243,7 @@ internal static class ProblemSpecializations
             "O(n log n) time, O(distinct values) space",
             "In ascending order a value with copies remaining can only be the smallest unused card of its group, so greedily consuming the next groupSize consecutive values either succeeds or proves no partition exists.",
             "Backtracking over all group assignments is combinatorial; a map with ordered iteration avoids the explicit sorted copy but still consumes the same runs."),
-        CandidateDominanceEntry(
+        CandidateStackEntry(
             typeof(TrappingRainWaterSolution),
             "Maintain a decreasing stack of bar indices; when a taller bar arrives, pop each shorter bar and add min(left wall, right wall) minus its height times the span between walls",
             "Sum the water trapped above every bar between taller bounding walls",
@@ -6248,7 +6260,7 @@ internal static class ProblemSpecializations
             "O(n log n) time, O(n) space",
             "Sorting widths ascending with heights descending on ties removes same-width nesting, reducing the answer to the longest strictly increasing height subsequence, whose tails array stays sorted for binary search.",
             "Quadratic dynamic programming compares all prior envelopes; sorting without the descending tie order allows equal-width envelopes to chain illegally."),
-        CandidateDominanceEntry(
+        SortedGreedyEntry(
             typeof(MinimumNumberOfArrowsToBurstBalloonsSolution),
             "Sort intervals by right endpoint and greedily place an arrow at the earliest ending interval's end whenever the next interval starts after the last arrow",
             "Find the fewest arrow points needed to burst every interval",
@@ -6258,7 +6270,7 @@ internal static class ProblemSpecializations
             "Sorted intervals by right endpoint with a single last-arrow position",
             "Walk intervals in end order and fire a new arrow whenever an interval starts past the current arrow position",
             "Repeated linear rescan for the next minimum end"),
-        CandidateDominanceEntry(
+        SortedGreedyEntry(
             typeof(NonOverlappingIntervalsSolution),
             "Sort intervals by right endpoint and keep an interval whenever its start is not before the last kept interval's end",
             "Find the minimum number of intervals to remove to make the rest pairwise non-overlapping",
@@ -6268,7 +6280,7 @@ internal static class ProblemSpecializations
             "Sorted intervals by right endpoint with the last kept end",
             "Scan intervals in end order and keep each interval whose start is at least the previous kept end",
             "Round-by-round minimum-end elimination"),
-        CandidateDominanceEntry(
+        SortedGreedyEntry(
             typeof(MaximumIceCreamBarsSolution),
             "Sort costs ascending and buy each affordable bar in order while the remaining coin budget permits",
             "Maximize the number of ice cream bars bought within a coin budget",
@@ -6308,7 +6320,7 @@ internal static class ProblemSpecializations
             typeof(NumberOfIntegersWithPopcountDepthEqualToKISolution),
             "depth[v] = 1 + depth[popcount(v)] filled bottom-up for small v, combined with binary digit-DP counts of numbers by popcount up to the bound",
             "Count integers up to a bound whose popcount-depth equals a target depth"),
-        CandidateDominanceEntry(
+        SortedGreedyEntry(
             typeof(MaximumNumberOfCoinsYouCanGetSolution),
             "Sort piles ascending and take every second pile from the n-th position onward, since each round pairs your pick with Alice's maximum and Bob's minimum",
             "Maximize the coins you collect when three piles are taken per round with Alice taking the largest and Bob the smallest",
@@ -6413,7 +6425,7 @@ internal static class ProblemSpecializations
             "If the tank goes negative at station i, every station since the last reset has an even smaller reachable surplus and cannot be the start, so resetting the candidate past i turns the route into one linear scan.",
             "Simulating a full lap from every station is O(n^2); prefix surplus minima can also find the start but must handle the circular wrap explicitly.",
             "Running total and candidate-local tank counters"),
-        CandidateDominanceEntry(
+        PairCancellationEntry(
             typeof(MajorityElementSolution),
             "Hold one candidate against a running balance, increment on a match, decrement on a non-match, and replace the candidate when the balance reaches zero",
             "Find the element appearing more than half the time in an array",
@@ -6423,7 +6435,7 @@ internal static class ProblemSpecializations
             "Single candidate plus a cancellation balance",
             "Sweep the array, replacing the candidate when balance zeroes and otherwise matching or cancelling",
             "Frequency hash map, full sort and scan"),
-        CandidateDominanceEntry(
+        PairCancellationEntry(
             typeof(MajorityElementIISolution),
             "Hold two candidates with two balances; a value matching neither lowers both, and surviving candidates are verified in a second pass",
             "Find every element appearing more than one third of the time in an array",
@@ -6487,7 +6499,7 @@ internal static class ProblemSpecializations
             "O(n) time, O(1) space",
             "Once the two pointer speeds meet inside the cycle, equal path distances from the head and the meeting point to the cycle entry make resynchronized single-step advances land exactly on that entry.",
             "A hash set finds the entry in one pass with O(n) space; without the resynchronization walk, the meeting point is not the cycle start."),
-        CandidateDominanceEntry(
+        StackCollisionEntry(
             typeof(AsteroidCollisionSolution),
             "Maintain a stack of surviving right-moving asteroids; each incoming opposite mover pops smaller residents, annihilates equal ones, and is itself destroyed by a larger one",
             "Resolve all collisions between right-moving and left-moving asteroids and report the survivors",
@@ -6526,7 +6538,7 @@ internal static class ProblemSpecializations
             "O(n × nesting depth) time, O(n) space",
             "Parentheses delimit nested character buffers whose contents are reversed when the scope closes and folded into the parent buffer, exactly a bottom-up fold over the nesting tree.",
             "Repeatedly splicing the innermost pair rebuilds the string per pair and is quadratic; a linked list of characters with direction flips gives O(n) at the cost of extra machinery."),
-        CandidateDominanceEntry(
+        SortedGreedyEntry(
             typeof(TwoCitySchedulingSolution),
             "Send everyone to B first, sort people by aCost - bCost ascending, and switch the first half to city A",
             "Assign exactly half of the people to each of two cities at minimum total cost",
@@ -6536,7 +6548,7 @@ internal static class ProblemSpecializations
             "Sorted cost-difference array split at the half-size quota",
             "Sort by extra cost of A over B ascending and sum A costs for the first half, B costs for the rest",
             "Brute-force assignment search, per-city greedy without cost differences"),
-        CandidateDominanceEntry(
+        SortedGreedyEntry(
             typeof(AssignCookiesSolution),
             "Sort greed factors and cookie sizes ascending, then advance both pointers: give each child the smallest cookie that satisfies them",
             "Maximize how many children receive a cookie at least as large as their greed factor",
@@ -6546,7 +6558,7 @@ internal static class ProblemSpecializations
             "Two sorted arrays traversed by greedy child and cookie pointers",
             "Advance the cookie pointer until it satisfies the child, count the match, then advance both",
             "Per-child linear rescan of remaining cookie sizes"),
-        CandidateDominanceEntry(
+        SortedGreedyEntry(
             typeof(MinimumNumberOfMovesToSeatEveryoneSolution),
             "Sort seat positions and student positions independently, then pair them by rank and sum absolute distances",
             "Minimize total movement to seat every student in a distinct seat",
@@ -6556,7 +6568,7 @@ internal static class ProblemSpecializations
             "Two sorted position arrays paired by index",
             "Sort seats and students, then sum the absolute distance for each rank",
             "Nearest-unused assignment search, crossing pairings"),
-        CandidateDominanceEntry(
+        SortedGreedyEntry(
             typeof(BoatsToSavePeopleSolution),
             "Sort weights ascending and pair the heaviest remaining person with the lightest remaining person whenever they fit together, otherwise send the heaviest alone",
             "Find the fewest boats needed when each boat holds at most two people and a weight limit",
@@ -6677,7 +6689,7 @@ internal static class ProblemSpecializations
             "O(n log n) time, O(n) space",
             "A stone's combined value is what the taker gains plus what the opponent loses, so both players agree on the same descending order and optimal play reduces to alternating picks.",
             "Game-tree minimax over subsets is exponential; sorting by either player's own values alone ignores denial of the opponent's gains."),
-        CandidateDominanceEntry(
+        CandidateStackEntry(
             typeof(ApplyOperationsToMaximizeScoreSolution),
             "Compute each index's distinct-prime-factor score, find nearest greater-or-equal left and strictly greater right boundaries with monotonic sweeps, count each index's owned subarrays, and spend operations on values descending",
             "Maximize the product of operationCount chosen subarray prime-score elements modulo 1e9+7",
@@ -6701,7 +6713,7 @@ internal static class ProblemSpecializations
             "O(4^n) time, O(4^n) space",
             "The recursive quadrant definition is a four-child tree fold: each quadrant receives a contiguous value range determined by its area, and leaves hold the assigned values.",
             "Computing each cell's value from its row and column bits yields the same base-4 quadrant digits in O(1) per cell without recursion."),
-        CandidateDominanceEntry(
+        StackCollisionEntry(
             typeof(RobotCollisionsSolution),
             "Sort robots by position and maintain a stack of surviving right-movers; each left-mover collides with the stack top until destroyed, winning, or clearing the stack",
             "Report the surviving healths after all collisions between right-moving and left-moving robots",
@@ -6859,7 +6871,7 @@ internal static class ProblemSpecializations
             "Each hop between consecutive served floors costs one second per floor difference, so total travel time is the sum of absolute consecutive differences.",
             "Simulating floor-by-floor movement is O(total distance); mapping hops to a Manhattan heuristic gives the same absolute difference through a grid abstraction.",
             "Running previous-floor position with absolute-hop accumulator"),
-        CandidateDominanceEntry(
+        SortedTwoPointerEntry(
             typeof(ThreeSumSolution),
             "Sort the array, fix each first element while skipping duplicates, and converge left and right pointers until every zero-sum pair is found",
             "Find all unique triplets in an array that sum to zero",
@@ -6869,7 +6881,7 @@ internal static class ProblemSpecializations
             "Sorted array with left and right pointers per fixed index",
             "For each first index, move left forward when the sum is below zero and right backward when above zero",
             "Cubic triple enumeration with a deduplicating hash set"),
-        CandidateDominanceEntry(
+        SortedTwoPointerEntry(
             typeof(ThreeSumClosestSolution),
             "Sort the array, fix each first element, and converge two pointers while tracking the triplet sum nearest the target",
             "Find the triplet sum closest to a target value",
@@ -6879,7 +6891,7 @@ internal static class ProblemSpecializations
             "Sorted array with converging pointers tracking best distance",
             "Sweep left and right inward based on whether the sum is below or above the target while updating closest",
             "Three nested loops over every triplet"),
-        CandidateDominanceEntry(
+        SortedTwoPointerEntry(
             typeof(ThreeSumWithMultiplicitySolution),
             "Sort the array and for each fixed first index converge left and right pointers, counting multiplicity products for equal pointer values",
             "Count index triples summing to a target modulo 1e9+7",
@@ -6893,7 +6905,7 @@ internal static class ProblemSpecializations
             typeof(CreateGridWithExactlyKPathsISolution),
             "For candidate open rectangles, compute monotone path counts by rolling a 1D dp row left to right until a rectangle matches the target, then attach a one-path corridor",
             "Construct a grid with exactly k monotone paths from top-left to bottom-right"),
-        CandidateDominanceEntry(
+        SuffixExtremumCutEntry(
             typeof(LexicographicallyMaximumMEXArraySolution),
             "Precompute each suffix's MEX with a frequency pointer, then repeatedly cut the shortest prefix reaching the current suffix MEX and continue on the remainder",
             "Partition an array into prefixes whose sequence of MEX values is lexicographically maximum",
@@ -6999,7 +7011,7 @@ internal static class ProblemSpecializations
             "O(1) time, O(1) space",
             "The coin combination per turn is unique and fixed, so the game length depends only on the smaller resource quotient and the alternating winner follows from parity.",
             "Simulating turns one by one is O(turns); game-tree search is unnecessary because neither player makes a choice."),
-        CandidateDominanceEntry(
+        TwoLargestBoundEntry(
             typeof(MaximizeSubarraysAfterRemovingOneConflictingPairSolution),
             "Bucket conflicting pairs by right endpoint, sweep right maintaining the two largest left endpoints, count valid subarrays against the maximum, and accumulate removal gain as max minus second-max",
             "Maximize the number of valid subarrays after removing exactly one conflicting pair",
@@ -8757,6 +8769,168 @@ internal static class ProblemSpecializations
             "Memoized recursive function",
             "O(states × work per state) time, O(states) memo",
             change);
+
+    private static ProblemSpecialization SortedGreedyEntry(
+        Type solutionType,
+        string algebra,
+        string change,
+        string complexity = "O(n log n) time, O(n) space",
+        string whyTheStructureFits = "An exchange argument makes the sorted order optimal for the sequence of greedy acceptances.",
+        string alternativesAndMismatches = "Backtracking or dynamic programming over subsets explores exponentially many choices; unsorted scans miss the greedy order.",
+        string representation = "Sorted candidate array with running budget, pairing, interval, or difference state",
+        string evaluationStrategy = "Sort candidates by weight, value, endpoint, or cost difference, then greedily accept those satisfying the remaining constraint",
+        string eliminatedMachinery = "Subset search or backtracking, budget or compatibility dynamic programming") =>
+        new(
+            solutionType,
+            SortedGreedyChain,
+            "Ordered candidate selection",
+            "Sort then greedily accept under a budget, pairing, or compatibility constraint",
+            "Finite candidates with sortable key and budget or constraint",
+            "Exchange argument makes greedy sorted order optimal",
+            algebra,
+            representation,
+            evaluationStrategy,
+            eliminatedMachinery,
+            "Sort plus greedy scan",
+            complexity,
+            change,
+            whyTheStructureFits,
+            alternativesAndMismatches);
+
+    private static ProblemSpecialization PairCancellationEntry(
+        Type solutionType,
+        string algebra,
+        string change,
+        string complexity = "O(n) time, O(1) space for one candidate or O(n) space for counters",
+        string whyTheStructureFits = "Opposing candidates cancel pairwise, so a value exceeding the survival threshold leaves a positive final balance.",
+        string alternativesAndMismatches = "Sorting or counting all frequencies costs O(n log n) or O(n) space; Boyer-Moore cannot verify arbitrary exact thresholds without a second pass.",
+        string representation = "Running candidate and balance counters (or bounded candidate counters)",
+        string evaluationStrategy = "Scan values incrementing or cancelling the running candidate balance",
+        string eliminatedMachinery = "Frequency hash map over all values, sorting by equality") =>
+        new(
+            solutionType,
+            PairCancellationChain,
+            "Streaming majority elimination",
+            "Cancel opposing candidate pairs to leave residual majority candidates",
+            "Finite sequence with equality comparison",
+            "A candidate survives when it exceeds the cancellation threshold",
+            algebra,
+            representation,
+            evaluationStrategy,
+            eliminatedMachinery,
+            "Boyer-Moore cancellation scan",
+            complexity,
+            change,
+            whyTheStructureFits,
+            alternativesAndMismatches);
+
+    private static ProblemSpecialization StackCollisionEntry(
+        Type solutionType,
+        string algebra,
+        string change,
+        string complexity = "O(n log n) or O(n) time, O(n) space",
+        string whyTheStructureFits = "Only the nearest opposing mover on the stack can collide with the arriving mover, so resolving against the top is exact.",
+        string alternativesAndMismatches = "Physical time-step simulation or repeated passes cost more; a queue cannot expose the nearest surviving mover on the same side.",
+        string representation = "Stack of surviving movers with direction and size",
+        string evaluationStrategy = "Process movers in order, resolving collisions against the stack top",
+        string eliminatedMachinery = "Time-step physical simulation, repeated collision passes") =>
+        new(
+            solutionType,
+            StackCollisionChain,
+            "Stack simulation of opposing movers",
+            "Annihilate, pop, or push colliding movers",
+            "Linear sequence of movers with direction and size",
+            "Only opposing movers collide and survivors keep order",
+            algebra,
+            representation,
+            evaluationStrategy,
+            eliminatedMachinery,
+            "Single-pass stack collision loop",
+            complexity,
+            change,
+            whyTheStructureFits,
+            alternativesAndMismatches);
+
+    private static ProblemSpecialization SortedTwoPointerEntry(
+        Type solutionType,
+        string algebra,
+        string change,
+        string complexity = "O(n^2) time, O(1) or O(n) extra space depending on enumeration",
+        string whyTheStructureFits = "Sorted order makes pair or triple sums monotone in the two pointers, so moving inward covers all candidates without duplicate combinations.",
+        string alternativesAndMismatches = "Nested enumeration over all pairs/triples is O(n^3); a hash map gives expected O(n^2) but needs O(n) space and duplicate accounting.",
+        string representation = "Sorted array with left and right pointer indices and optional fixed anchor",
+        string evaluationStrategy = "Move left/right pointers inward based on comparison of sum to target and record qualifying combinations",
+        string eliminatedMachinery = "Brute-force nested candidate enumeration, hash set if sorted order is available") =>
+        new(
+            solutionType,
+            SortedTwoPointerChain,
+            "Ordered interval narrowing",
+            "Maintain left and right pointers adjusting by pair-sum comparison",
+            "Sorted array with target sum",
+            "Left/right movement rules capture all candidate pairs or triples",
+            algebra,
+            representation,
+            evaluationStrategy,
+            eliminatedMachinery,
+            "Sort and two-pointer inward scan",
+            complexity,
+            change,
+            whyTheStructureFits,
+            alternativesAndMismatches);
+
+    private static ProblemSpecialization SuffixExtremumCutEntry(
+        Type solutionType,
+        string algebra,
+        string change,
+        string complexity = "O(n) time, O(n) space",
+        string whyTheStructureFits = "The suffix extremum is monotone as the scan advances, so greedily cutting the shortest prefix that attains it maximizes the lexicographic result.",
+        string alternativesAndMismatches = "Sorting the whole sequence loses order or budget constraints; dynamic programming over cut positions costs quadratic time.",
+        string representation = "Suffix extremum cursor and growing output sequence",
+        string evaluationStrategy = "At each step choose the extremal suffix element within the remaining budget and advance the scan",
+        string eliminatedMachinery = "Sorting whole sequence, dynamic programming over choices") =>
+        new(
+            solutionType,
+            SuffixExtremumCutChain,
+            "Lexicographic greedy selection",
+            "Choose next element from suffix extremum to maximize lexicographic result",
+            "Finite sequence with lexicographic objective and optional budget",
+            "Greedy suffix extremum choice yields the optimum",
+            algebra,
+            representation,
+            evaluationStrategy,
+            eliminatedMachinery,
+            "Greedy suffix-extremum scan",
+            complexity,
+            change,
+            whyTheStructureFits,
+            alternativesAndMismatches);
+
+    private static ProblemSpecialization TwoLargestBoundEntry(
+        Type solutionType,
+        string algebra,
+        string change,
+        string complexity = "O(n) time, O(1) or O(n) space",
+        string whyTheStructureFits = "Valid subarrays are bounded by the maximum blocking left bound, and removal gain is max minus second-max, so keeping the two largest bounds suffices.",
+        string alternativesAndMismatches = "Checking every conflicting pair or rescanning for each removal costs quadratic or worse; a segment tree adds log factors.",
+        string representation = "Right endpoint cursor with the two largest blocking left bounds and owners",
+        string evaluationStrategy = "Extend the right endpoint, update the two largest blocking bounds, and accumulate valid counts and removal gains",
+        string eliminatedMachinery = "Per-removal recomputation, quadratic conflicting-pair scan") =>
+        new(
+            solutionType,
+            TwoLargestBoundChain,
+            "Right-endpoint sweep with running boundary extremes",
+            "Track two largest blocking left bounds and accumulate subarray or removal gain",
+            "Finite array with blocking boundaries and one-removal choice",
+            "Valid subarrays bounded by max boundary; removal gain by max minus second-max",
+            algebra,
+            representation,
+            evaluationStrategy,
+            eliminatedMachinery,
+            "Single sweep maintaining two largest bounds",
+            complexity,
+            change,
+            whyTheStructureFits,
+            alternativesAndMismatches);
 
     private static ProblemSpecialization BottomUpDpEntry(
         Type solutionType,
