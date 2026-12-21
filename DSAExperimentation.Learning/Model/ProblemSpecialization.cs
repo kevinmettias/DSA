@@ -335,6 +335,14 @@ using DSAExperimentation.LeetCode.Solutions.SlidingPuzzle;
 using DSAExperimentation.LeetCode.Solutions.SurroundedRegions;
 using DSAExperimentation.LeetCode.Solutions.WordLadderII;
 using DSAExperimentation.LeetCode.Solutions.ZeroOneMatrix;
+using DSAExperimentation.LeetCode.Solutions.CountSubIslands;
+using DSAExperimentation.LeetCode.Solutions.DetectCyclesIn2DGrid;
+using DSAExperimentation.LeetCode.Solutions.EvaluateDivision;
+using DSAExperimentation.LeetCode.Solutions.IsGraphBipartite;
+using DSAExperimentation.LeetCode.Solutions.NumberOfClosedIslands;
+using DSAExperimentation.LeetCode.Solutions.PossibleBipartition;
+using DSAExperimentation.LeetCode.Solutions.ReconstructItinerary;
+using DSAExperimentation.LeetCode.Solutions.ValidArrangementOfPairs;
 using DSAExperimentation.LeetCode.Solutions.MinimumInversionCountInSubarraysOfFixedLength;
 using DSAExperimentation.LeetCode.Solutions.NumberOfLongestIncreasingSubsequence;
 using DSAExperimentation.LeetCode.Solutions.SubarraysDistinctElementSumOfSquaresII;
@@ -2445,6 +2453,62 @@ internal static class ProblemSpecializations
             "O(V + E) time, O(V) space",
             "A valid course order exists exactly when the prerequisite graph is acyclic, which DFS coloring detects.",
             "Kahn topological sort also decides in O(V + E); transitive-closure checks are quadratic."),
+        FrontierEntry(
+            typeof(CountSubIslandsSolution),
+            "DFS flood each island of grid2 and check every covered cell is land in grid1",
+            "Count islands of grid2 that are sub-islands of grid1",
+            "O(rows × cols) time, O(rows × cols) space",
+            "An island is a connected component, and it is a sub-island exactly when every cell in its DFS component is land in the other grid.",
+            "BFS flood works the same; checking islands pairwise would repeat work."),
+        FrontierEntry(
+            typeof(DetectCyclesIn2DGridSolution),
+            "Parent-tracked DFS over equal-character neighbors; revisiting a non-parent cell closes a grid cycle",
+            "Detect whether a grid contains a cycle of equal adjacent characters",
+            "O(rows × cols) time, O(rows × cols) space",
+            "A grid cycle is a repeated vertex reached along a different path than the DFS parent edge, which parent tracking detects in one traversal.",
+            "Union-find over grid edges also detects cycles offline; BFS with parent tracking similarly works."),
+        FrontierEntry(
+            typeof(EvaluateDivisionSolution),
+            "Explicit-stack DFS from dividend to divisor along weighted equations, multiplying ratios on the path",
+            "Evaluate variable ratio queries from division equations",
+            "O((V + E) × queries) time, O(V + E) space",
+            "Equations define weighted bidirectional edges in a graph, so a ratio is the product along a path and reachability decides existence.",
+            "Floyd-Warshall over variable pairs answers all queries in O(V^3); union-find with weights handles only consistent multiplicative constraints."),
+        FrontierEntry(
+            typeof(IsGraphBipartiteSolution),
+            "Color graph with two colors by DFS; an edge joining equal colors proves it is not bipartite",
+            "Decide whether an undirected graph is bipartite",
+            "O(V + E) time, O(V) space",
+            "A graph is bipartite exactly when one traversal can alternate two colors across every edge.",
+            "BFS coloring also works in O(V + E); checking every odd cycle directly is exponential."),
+        FrontierEntry(
+            typeof(NumberOfClosedIslandsSolution),
+            "DFS each unvisited land component; a component is closed when no cell touches the border",
+            "Count land islands completely enclosed by water",
+            "O(rows × cols) time, O(rows × cols) space",
+            "An island is closed exactly when its connected component avoids every border cell, which one depth-first flood records.",
+            "Multi-source BFS from the border and counting remaining land also works; per-cell connectivity checks are quadratic."),
+        FrontierEntry(
+            typeof(PossibleBipartitionSolution),
+            "Two-color DFS over dislike edges; a conflict edge with equal colors makes partition impossible",
+            "Decide whether people can be split into two groups with no dislike inside a group",
+            "O(V + E) time, O(V) space",
+            "Dislikes form graph edges, and a two-group split is exactly a proper two-coloring of that graph.",
+            "BFS coloring also answers in O(V + E); union-find with parity can check the constraints."),
+        FrontierEntry(
+            typeof(ReconstructItinerarySolution),
+            "Hierholzer DFS consumes each ticket once, selecting the lexicographically smallest destination first and reversing the trail",
+            "Reconstruct the lexical itinerary using every flight ticket exactly once",
+            "O(E log E) with heap selection, O(E) space",
+            "An Eulerian trail over the ticket graph uses every ticket once, and post-order appending then reversing builds it in lexical order when destinations are picked smallest first.",
+            "Linear scan selection of the smallest destination is O(E × k); a sorted adjacency list with index pointer also gives O(E log E) sorting once."),
+        FrontierEntry(
+            typeof(ValidArrangementOfPairsSolution),
+            "Hierholzer DFS over directed pairs starting from the vertex with one more out-edge than in-edge",
+            "Arrange directed pairs so each pair's end equals the next pair's start",
+            "O(E) time, O(E) space",
+            "A valid arrangement is an Eulerian trail, and choosing the start by degree imbalance then consuming edges in DFS post-order reconstructs one.",
+            "Repeated path concatenation is quadratic; Fleury's algorithm needs bridge checks."),
     ];
 
     internal static ProblemSpecialization? Of(Type solutionType) =>

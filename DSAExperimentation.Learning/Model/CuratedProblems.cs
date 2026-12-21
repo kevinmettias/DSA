@@ -309,6 +309,14 @@ using DSAExperimentation.LeetCode.Solutions.SlidingPuzzle;
 using DSAExperimentation.LeetCode.Solutions.SurroundedRegions;
 using DSAExperimentation.LeetCode.Solutions.WordLadderII;
 using DSAExperimentation.LeetCode.Solutions.ZeroOneMatrix;
+using DSAExperimentation.LeetCode.Solutions.CountSubIslands;
+using DSAExperimentation.LeetCode.Solutions.DetectCyclesIn2DGrid;
+using DSAExperimentation.LeetCode.Solutions.EvaluateDivision;
+using DSAExperimentation.LeetCode.Solutions.IsGraphBipartite;
+using DSAExperimentation.LeetCode.Solutions.NumberOfClosedIslands;
+using DSAExperimentation.LeetCode.Solutions.PossibleBipartition;
+using DSAExperimentation.LeetCode.Solutions.ReconstructItinerary;
+using DSAExperimentation.LeetCode.Solutions.ValidArrangementOfPairs;
 using DSAExperimentation.LeetCode.Solutions.MinimumInversionCountInSubarraysOfFixedLength;
 using DSAExperimentation.LeetCode.Solutions.NumberOfLongestIncreasingSubsequence;
 using DSAExperimentation.LeetCode.Solutions.SubarraysDistinctElementSumOfSquaresII;
@@ -667,5 +675,13 @@ internal static class CuratedProblems
         typeof(ReachableNodesWithRestrictionsSolution),
         typeof(FindEventualSafeStatesSolution),
         typeof(CourseScheduleSolution),
+        typeof(CountSubIslandsSolution),
+        typeof(DetectCyclesIn2DGridSolution),
+        typeof(EvaluateDivisionSolution),
+        typeof(IsGraphBipartiteSolution),
+        typeof(NumberOfClosedIslandsSolution),
+        typeof(PossibleBipartitionSolution),
+        typeof(ReconstructItinerarySolution),
+        typeof(ValidArrangementOfPairsSolution),
     ];
 }

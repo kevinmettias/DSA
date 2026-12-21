@@ -309,6 +309,14 @@ using DSAExperimentation.LeetCode.Solutions.SlidingPuzzle;
 using DSAExperimentation.LeetCode.Solutions.SurroundedRegions;
 using DSAExperimentation.LeetCode.Solutions.WordLadderII;
 using DSAExperimentation.LeetCode.Solutions.ZeroOneMatrix;
+using DSAExperimentation.LeetCode.Solutions.CountSubIslands;
+using DSAExperimentation.LeetCode.Solutions.DetectCyclesIn2DGrid;
+using DSAExperimentation.LeetCode.Solutions.EvaluateDivision;
+using DSAExperimentation.LeetCode.Solutions.IsGraphBipartite;
+using DSAExperimentation.LeetCode.Solutions.NumberOfClosedIslands;
+using DSAExperimentation.LeetCode.Solutions.PossibleBipartition;
+using DSAExperimentation.LeetCode.Solutions.ReconstructItinerary;
+using DSAExperimentation.LeetCode.Solutions.ValidArrangementOfPairs;
 using DSAExperimentation.LeetCode.Solutions.MinimumInversionCountInSubarraysOfFixedLength;
 using DSAExperimentation.LeetCode.Solutions.NumberOfLongestIncreasingSubsequence;
 using DSAExperimentation.LeetCode.Solutions.SubarraysDistinctElementSumOfSquaresII;
@@ -1278,6 +1286,30 @@ internal static class CuratedProblemApplications
 
     private const string CourseScheduleSource =
         "DSAExperimentation.LeetCode.Solutions/CourseSchedule/CourseScheduleSolution.cs";
+
+    private const string CountSubIslandsSource =
+        "DSAExperimentation.LeetCode.Solutions/CountSubIslands/CountSubIslandsSolution.cs";
+
+    private const string DetectCycles2DGridSource =
+        "DSAExperimentation.LeetCode.Solutions/DetectCyclesIn2DGrid/DetectCyclesIn2DGridSolution.cs";
+
+    private const string EvaluateDivisionSource =
+        "DSAExperimentation.LeetCode.Solutions/EvaluateDivision/EvaluateDivisionSolution.cs";
+
+    private const string IsGraphBipartiteSource =
+        "DSAExperimentation.LeetCode.Solutions/IsGraphBipartite/IsGraphBipartiteSolution.cs";
+
+    private const string NumberOfClosedIslandsSource =
+        "DSAExperimentation.LeetCode.Solutions/NumberOfClosedIslands/NumberOfClosedIslandsSolution.cs";
+
+    private const string PossibleBipartitionSource =
+        "DSAExperimentation.LeetCode.Solutions/PossibleBipartition/PossibleBipartitionSolution.cs";
+
+    private const string ReconstructItinerarySource =
+        "DSAExperimentation.LeetCode.Solutions/ReconstructItinerary/ReconstructItinerarySolution.cs";
+
+    private const string ValidArrangementSource =
+        "DSAExperimentation.LeetCode.Solutions/ValidArrangementOfPairs/ValidArrangementOfPairsSolution.cs";
 
     private const string HouseRobberIISource =
         "DSAExperimentation.LeetCode.Solutions/HouseRobberII/HouseRobberIISolution.cs";
@@ -2997,6 +3029,46 @@ internal static class CuratedProblemApplications
             typeof(FrontierExploration),
             FrontierExploration.DepthOrder,
             CourseScheduleSource),
+        Relationship.ReducesTo(
+            (typeof(CountSubIslandsSolution), nameof(CountSubIslandsSolution.CountByDepthFirstSearchTraverse)),
+            typeof(FrontierExploration),
+            FrontierExploration.DepthOrder,
+            CountSubIslandsSource),
+        Relationship.ReducesTo(
+            (typeof(DetectCyclesIn2DGridSolution), nameof(DetectCyclesIn2DGridSolution.HasCycleByParentTrackedDepthFirstSearch)),
+            typeof(FrontierExploration),
+            FrontierExploration.DepthOrder,
+            DetectCycles2DGridSource),
+        Relationship.ReducesTo(
+            (typeof(EvaluateDivisionSolution), nameof(EvaluateDivisionSolution.EvaluateByHashMapStackDfs)),
+            typeof(FrontierExploration),
+            FrontierExploration.DepthOrder,
+            EvaluateDivisionSource),
+        Relationship.ReducesTo(
+            (typeof(IsGraphBipartiteSolution), nameof(IsGraphBipartiteSolution.IsBipartiteByColorArrayDfs)),
+            typeof(FrontierExploration),
+            FrontierExploration.DepthOrder,
+            IsGraphBipartiteSource),
+        Relationship.ReducesTo(
+            (typeof(NumberOfClosedIslandsSolution), nameof(NumberOfClosedIslandsSolution.CountClosedIslandsByDepthFirstSearch)),
+            typeof(FrontierExploration),
+            FrontierExploration.DepthOrder,
+            NumberOfClosedIslandsSource),
+        Relationship.ReducesTo(
+            (typeof(PossibleBipartitionSolution), nameof(PossibleBipartitionSolution.CanBipartitionByColorArrayDfs)),
+            typeof(FrontierExploration),
+            FrontierExploration.DepthOrder,
+            PossibleBipartitionSource),
+        Relationship.ReducesTo(
+            (typeof(ReconstructItinerarySolution), nameof(ReconstructItinerarySolution.FindItineraryByHeapSelection)),
+            typeof(FrontierExploration),
+            FrontierExploration.DepthOrder,
+            ReconstructItinerarySource),
+        Relationship.ReducesTo(
+            (typeof(ValidArrangementOfPairsSolution), nameof(ValidArrangementOfPairsSolution.ValidArrangementByRepoHashMapWithStack)),
+            typeof(FrontierExploration),
+            FrontierExploration.DepthOrder,
+            ValidArrangementSource),
 
         Relationship.ReducesTo(
             (typeof(ReplaceWordsSolution), nameof(ReplaceWordsSolution.ReplaceByTrieWalk)),

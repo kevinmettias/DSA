@@ -24,11 +24,19 @@ it keeps.
 ### Depth order
 
 - [Clone Graph](https://leetcode.com/problems/clone-graph/) · [study page](../Problems/clone-graph.md)
+- [Count Sub Islands](https://leetcode.com/problems/count-sub-islands/) · [study page](../Problems/count-sub-islands.md)
 - [Course Schedule](https://leetcode.com/problems/course-schedule/) · [study page](../Problems/course-schedule.md)
+- [Detect Cycles in 2D Grid](https://leetcode.com/problems/detect-cycles-in-2d-grid/) · [study page](../Problems/detect-cycles-in-2d-grid.md)
+- [Evaluate Division](https://leetcode.com/problems/evaluate-division/) · [study page](../Problems/evaluate-division.md)
 - [Find Eventual Safe States](https://leetcode.com/problems/find-eventual-safe-states/) · [study page](../Problems/find-eventual-safe-states.md)
+- [Is Graph Bipartite?](https://leetcode.com/problems/is-graph-bipartite/) · [study page](../Problems/is-graph-bipartite.md)
 - [Max Area of Island](https://leetcode.com/problems/max-area-of-island/) · [study page](../Problems/max-area-of-island.md)
+- [Number of Closed Islands](https://leetcode.com/problems/number-of-closed-islands/) · [study page](../Problems/number-of-closed-islands.md)
 - [Number of Enclaves](https://leetcode.com/problems/number-of-enclaves/) · [study page](../Problems/number-of-enclaves.md)
+- [Possible Bipartition](https://leetcode.com/problems/possible-bipartition/) · [study page](../Problems/possible-bipartition.md)
 - [Reachable Nodes With Restrictions](https://leetcode.com/problems/reachable-nodes-with-restrictions/) · [study page](../Problems/reachable-nodes-with-restrictions.md)
+- [Reconstruct Itinerary](https://leetcode.com/problems/reconstruct-itinerary/) · [study page](../Problems/reconstruct-itinerary.md)
+- [Valid Arrangement of Pairs](https://leetcode.com/problems/valid-arrangement-of-pairs/) · [study page](../Problems/valid-arrangement-of-pairs.md)
 
 ### Level order
 

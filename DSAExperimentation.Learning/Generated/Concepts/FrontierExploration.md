@@ -264,25 +264,57 @@ strategies whose code reaches it, or both.
   - constraints: The number of nodes in the graph is in the range [0, 100].; 1 <= Node.val <= 100; Node.val is unique for each node.; There are no repeated edges and no self-loops in the graph.; The Graph is connected and all nodes can be visited starting from the given node.
   - `CloneByHashMapDfs` [no role] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+- **[Count Sub Islands](../Problems/count-sub-islands.md)** (`count-sub-islands`)
+  - constraints: m == grid1.length == grid2.length; n == grid1[i].length == grid2[i].length; 1 <= m, n <= 500; grid1[i][j] and grid2[i][j] are either 0 or 1.
+  - `CountByDepthFirstSearchTraverse` [no role] — judged 67, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 - **[Course Schedule](../Problems/course-schedule.md)** (`course-schedule`)
   - constraints: 1 <= numCourses <= 2000; 0 <= prerequisites.length <= 5000; prerequisites[i].length == 2; 0 <= ai, bi < numCourses; All the pairs prerequisites[i] are unique.
   - `CanFinishByDepthFirstColoring` [no role] — judged 79, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Detect Cycles in 2D Grid](../Problems/detect-cycles-in-2d-grid.md)** (`detect-cycles-in-2d-grid`)
+  - constraints: m == grid.length; n == grid[i].length; 1 <= m, n <= 500; grid consists only of lowercase English letters.
+  - `HasCycleByParentTrackedDepthFirstSearch` [no role] — judged 70, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Evaluate Division](../Problems/evaluate-division.md)** (`evaluate-division`)
+  - constraints: 1 <= equations.length <= 20; equations[i].length == 2; 1 <= Ai.length, Bi.length <= 5; values.length == equations.length; 0.0 < values[i] <= 20.0; 1 <= queries.length <= 20; queries[i].length == 2; 1 <= Cj.length, Dj.length <= 5; Ai, Bi, Cj, Dj consist of lower case English letters and digits.
+  - `EvaluateByHashMapStackDfs` [no role] — judged 41, differential 0, execution only 0, not applicable 0, skipped 16, failed 0
 
 - **[Find Eventual Safe States](../Problems/find-eventual-safe-states.md)** (`find-eventual-safe-states`)
   - constraints: n == graph.length; 1 <= n <= 10^4; 0 <= graph[i].length <= n; 0 <= graph[i][j] <= n - 1; graph[i] is sorted in a strictly increasing order.; The graph may contain self-loops.; The number of edges in the graph will be in the range [1, 4 * 10^4].
   - `EventualSafeNodesByDfsThreeColoring` [no role] — judged 67, differential 0, execution only 0, not applicable 0, skipped 14, failed 0
 
+- **[Is Graph Bipartite?](../Problems/is-graph-bipartite.md)** (`is-graph-bipartite`)
+  - constraints: graph.length == n; 1 <= n <= 100; 0 <= graph[u].length < n; 0 <= graph[u][i] <= n - 1; graph[u] does not contain u.; All the values of graph[u] are unique.; If graph[u] contains v, then graph[v] contains u.
+  - `IsBipartiteByColorArrayDfs` [no role] — judged 63, differential 0, execution only 0, not applicable 0, skipped 40, failed 0
+
 - **[Max Area of Island](../Problems/max-area-of-island.md)** (`max-area-of-island`)
   - constraints: m == grid.length; n == grid[i].length; 1 <= m, n <= 50; grid[i][j] is either 0 or 1.
   - `MaxAreaByDepthFirstSearch` [no role] — judged 59, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Number of Closed Islands](../Problems/number-of-closed-islands.md)** (`number-of-closed-islands`)
+  - constraints: 1 <= grid.length, grid[0].length <= 100; 0 <= grid[i][j] <=1
+  - `CountClosedIslandsByDepthFirstSearch` [no role] — judged 63, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Number of Enclaves](../Problems/number-of-enclaves.md)** (`number-of-enclaves`)
   - constraints: m == grid.length; n == grid[i].length; 1 <= m, n <= 500; grid[i][j] is either 0 or 1.
   - `CountEnclavesByDepthFirstSearch` [no role] — judged 67, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+- **[Possible Bipartition](../Problems/possible-bipartition.md)** (`possible-bipartition`)
+  - constraints: 1 <= n <= 2000; 0 <= dislikes.length <= 10^4; dislikes[i].length == 2; 1 <= ai < bi <= n; All the pairs of dislikes are unique.
+  - `CanBipartitionByColorArrayDfs` [no role] — judged 76, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 - **[Reachable Nodes With Restrictions](../Problems/reachable-nodes-with-restrictions.md)** (`reachable-nodes-with-restrictions`)
   - constraints: 2 <= n <= 10^5; edges.length == n - 1; edges[i].length == 2; 0 <= ai, bi < n; ai != bi; edges represents a valid tree.; 1 <= restricted.length < n; 1 <= restricted[i] < n; All the values of restricted are unique.
   - `ReachableNodesByDepthFirstFloodFill` [no role] — judged 61, differential 0, execution only 0, not applicable 0, skipped 10, failed 0
+
+- **[Reconstruct Itinerary](../Problems/reconstruct-itinerary.md)** (`reconstruct-itinerary`)
+  - constraints: 1 <= tickets.length <= 300; tickets[i].length == 2; fromi.length == 3; toi.length == 3; fromi and toi consist of uppercase English letters.; fromi != toi
+  - `FindItineraryByHeapSelection` [no role] — judged 67, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Valid Arrangement of Pairs](../Problems/valid-arrangement-of-pairs.md)** (`valid-arrangement-of-pairs`)
+  - constraints: 1 <= pairs.length <= 10^5; pairs[i].length == 2; 0 <= starti, endi <= 10^9; starti != endi; No two pairs are exactly the same.; There exists a valid arrangement of pairs.
+  - `ValidArrangementByRepoHashMapWithStack` [no role] — judged 66, differential 0, execution only 0, not applicable 0, skipped 11, failed 0
 
 ### Level order
 
