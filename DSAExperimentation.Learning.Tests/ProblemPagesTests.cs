@@ -196,6 +196,11 @@ public sealed partial class ProblemPagesTests
         Assert.Equal("Exponentiation by squaring and exponent decomposition", byName["PowXnSolution"].SharedComputation);
         Assert.Equal("Halving-run elimination recurrence", byName["EliminationGameSolution"].SharedComputation);
         Assert.Equal("Factorial/binomial combinatorics with modular arithmetic", byName["PrimeArrangementsSolution"].InterviewImplementation);
+        Assert.Equal("Prime sieve boolean table and modular factorial accumulator", byName["PrimeArrangementsSolution"].Representation);
+        Assert.Equal("DP table over the 12 capped (l, e, t) letter-count states", byName["NumberOfStringsWhichCanBeRearrangedToContainSubstringSolution"].Representation);
+        Assert.Equal("Iterative rolling-array dynamic programming", byName["ClimbingStairsSolution"].InterviewImplementation);
+        Assert.Equal("Signed long exponent bits with running squared base and double result", byName["PowXnSolution"].Representation);
+        Assert.Equal("Remaining length, step size, head offset, and direction parity flag", byName["EliminationGameSolution"].Representation);
     }
 
     [Fact]

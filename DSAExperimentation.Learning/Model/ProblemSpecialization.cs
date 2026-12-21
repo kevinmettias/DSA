@@ -1280,11 +1280,17 @@ internal static class ProblemSpecializations
         RollingDpEntry(
             typeof(ClimbingStairsSolution),
             "ways(step) = ways(step - 1) + ways(step - 2)",
-            "Count paths with base one at zero and one"),
+            "Count paths with base one at zero and one",
+            "Two-variable rolling totals for the previous two step counts",
+            "Iterate step counts upward updating the last two totals",
+            "Full DP table, memoized recursion"),
         BottomUpDpEntry(
             typeof(CoinChangeSolution),
             "fewest(amount) = 1 + min over coins <= amount of fewest(amount - coin)",
-            "Minimize coin count to zero"),
+            "Minimize coin count to zero",
+            "One-dimensional amount-indexed minimum coin-count table",
+            "Initialize dp[0] = 0, fill amounts ascending taking the minimum over coins, and return dp[amount]",
+            "Top-down memoization recursion, repeated subproblem branches"),
         MemoizedEntry(
             typeof(BestTimeToBuyAndSellStockIIISolution),
             "profit(day, holding, transactionsLeft) = max of skip, buy and sell",
@@ -7060,11 +7066,17 @@ internal static class ProblemSpecializations
         ExponentiationEntry(
             typeof(PowXnSolution),
             "While the exponent is positive, multiply the result by the current base on a set low bit, square the base, and halve the exponent",
-            "Raise a double base to an integer power by exponentiation by squaring"),
+            "Raise a double base to an integer power by exponentiation by squaring",
+            "Signed long exponent bits with running squared base and double result",
+            "Square the base and multiply the result on set exponent bits, handling negative exponents by reciprocal",
+            "Repeated multiplication, recursive power calls"),
         ExponentiationEntry(
             typeof(SuperPowSolution),
             "Fold each exponent digit using result = result^10 * base^digit mod 1337, computing each small power by repeated squaring",
-            "Compute base raised to an arbitrarily long digit-by-digit exponent modulo 1337"),
+            "Compute base raised to an arbitrarily long digit-by-digit exponent modulo 1337",
+            "Decimal exponent digit cursor, base, and modular result accumulator",
+            "Fold exponent digits as result^10 * base^digit mod 1337 using per-digit squaring",
+            "Flattening exponent digits into a huge integer, repeated multiplication"),
         StringScanEntry(
             typeof(ValidPalindromeSolution),
             "Close two pointers from both ends, skipping non-alphanumeric characters, and compare characters case-insensitively until they meet",
@@ -7113,7 +7125,10 @@ internal static class ProblemSpecializations
         HalvingRunShrinkEntry(
             typeof(EliminationGameSolution),
             "Track the surviving arithmetic progression by head, step, and remaining count; each pass halves remaining, doubles step, and shifts head when the pass starts from the left or leaves an odd count",
-            "Find the last surviving number after alternating passes remove every other number"),
+            "Find the last surviving number after alternating passes remove every other number",
+            "Remaining length, step size, head offset, and direction parity flag",
+            "While length exceeds one, halve length, double step, and shift head according to direction/parity",
+            "Materializing and deleting the array each pass"),
         HalvingRunShrinkEntry(
             typeof(LastRemainingIntegerAfterAlternatingDeletionOperationsSolution),
             "Represent the surviving run by head, step, and remaining count; each pass halves the run, doubles the step, and only a right-to-left pass on an even count shifts the head",
@@ -7518,7 +7533,10 @@ internal static class ProblemSpecializations
         CombinatorialCountingEntry(
             typeof(PrimeArrangementsSolution),
             "Count primes up to n, then multiply primeCount! and (n - primeCount)! by an ascending factorial loop modulo 1e9+7",
-            "Count permutations of 1..n in which every prime sits at a prime index"),
+            "Count permutations of 1..n in which every prime sits at a prime index",
+            "Prime sieve boolean table and modular factorial accumulator",
+            "Sieve primes up to n, count prime indices, and multiply primeCount! times (n - primeCount)! modulo 1e9+7",
+            "Enumerating permutations, trial division per candidate"),
         IntegerArithmeticEntry(
             typeof(CountAnagramsSolution),
             "For each word count character frequencies and compute its multinomial permutation count n! / product(count!), multiplying across words modulo 1e9+7",
@@ -7962,7 +7980,10 @@ internal static class ProblemSpecializations
         BottomUpDpEntry(
             typeof(NumberOfStringsWhichCanBeRearrangedToContainSubstringSolution),
             "Dynamic programming over capped counts of the required letters counts strings of each length, advancing the state table one character at a time",
-            "Count strings of length n that can be rearranged to contain a fixed target substring"),
+            "Count strings of length n that can be rearranged to contain a fixed target substring",
+            "DP table over the 12 capped (l, e, t) letter-count states",
+            "Advance the capped-count state table one character at a time for stringLength steps",
+            "Top-down recursion over full strings, enumerating 26^n strings"),
         StringScanEntry(
             typeof(StampingTheSequenceSolution),
             "Reverse the stamping process by repeatedly finding stamp placements matching the current target with wildcards, replacing matches with wildcards, and recording placements in reverse",
@@ -8636,11 +8657,17 @@ internal static class ProblemSpecializations
         CombinatorialCountingEntry(
             typeof(CountTheNumberOfArraysWithKMatchingAdjacentElementsSolution),
             "Dynamic programming or modular combinatorics counts arrays by choosing the first value, selecting which adjacent pairs match, and multiplying choices for the remaining positions",
-            "Count arrays whose adjacent equal pairs exactly match a required count modulo 1e9+7"),
+            "Count arrays whose adjacent equal pairs exactly match a required count modulo 1e9+7",
+            "Modular binomial and factorial tables for positions and value choices",
+            "Choose match positions binomial(n - 1, k), the first value maxValue, and remaining choices (maxValue - 1)^(n - 1 - k)",
+            "Enumerating all arrays, recursive state search"),
         CombinatorialCountingEntry(
             typeof(DirectionAssignmentsWithExactlyKVisiblePeopleSolution),
             "Pascal-style dynamic programming combines visible counts from the left and right of a fixed position using binomial identities",
-            "Count direction assignments where exactly k people are visible from one end given a person at a fixed position"),
+            "Count direction assignments where exactly k people are visible from one end given a person at a fixed position",
+            "Pascal triangle and binomial rows for left and right visibility counts",
+            "Combine left and right visible-person counts by convolution/Vandermonde identity around the fixed position",
+            "Enumerating all 2^n direction assignments"),
         DataStructureEntry(
             typeof(EncodeAndDecodeTinyURLSolution),
             "Assign each long URL a sequential short code stored in a list or hash map, and decode by scanning or looking up the stored mapping",
