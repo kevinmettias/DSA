@@ -78,7 +78,20 @@ it keeps.
 
 ## [Shortest-path relaxation](../Concepts/ShortestPathRelaxation.md)
 
-- no variations declared
+### Priority relaxation
+
+- [Design Graph With Shortest Path Calculator](https://leetcode.com/problems/design-graph-with-shortest-path-calculator/) · [study page](../Problems/design-graph-with-shortest-path-calculator.md)
+- [Find Edges in Shortest Paths](https://leetcode.com/problems/find-edges-in-shortest-paths/) · [study page](../Problems/find-edges-in-shortest-paths.md)
+- [Find Minimum Time to Reach Last Room I](https://leetcode.com/problems/find-minimum-time-to-reach-last-room-i/) · [study page](../Problems/find-minimum-time-to-reach-last-room-i.md)
+- [Find Minimum Time to Reach Last Room II](https://leetcode.com/problems/find-minimum-time-to-reach-last-room-ii/) · [study page](../Problems/find-minimum-time-to-reach-last-room-ii.md)
+- [Find the City With the Smallest Number of Neighbors at a Threshold Distance](https://leetcode.com/problems/find-the-city-with-the-smallest-number-of-neighbors-at-a-threshold-distance/) · [study page](../Problems/find-the-city-with-the-smallest-number-of-neighbors-at-a-threshold-distance.md)
+- [Find the Safest Path in a Grid](https://leetcode.com/problems/find-the-safest-path-in-a-grid/) · [study page](../Problems/find-the-safest-path-in-a-grid.md)
+- [Minimum Cost Path with Edge Reversals](https://leetcode.com/problems/minimum-cost-path-with-edge-reversals/) · [study page](../Problems/minimum-cost-path-with-edge-reversals.md)
+- [Minimum Cost of a Path With Special Roads](https://leetcode.com/problems/minimum-cost-of-a-path-with-special-roads/) · [study page](../Problems/minimum-cost-of-a-path-with-special-roads.md)
+- [Minimum Cost to Buy Apples II](https://leetcode.com/problems/minimum-cost-to-buy-apples-ii/) · [study page](../Problems/minimum-cost-to-buy-apples-ii.md)
+- [Minimum Obstacle Removal to Reach Corner](https://leetcode.com/problems/minimum-obstacle-removal-to-reach-corner/) · [study page](../Problems/minimum-obstacle-removal-to-reach-corner.md)
+- [Minimum Time to Visit Disappearing Nodes](https://leetcode.com/problems/minimum-time-to-visit-disappearing-nodes/) · [study page](../Problems/minimum-time-to-visit-disappearing-nodes.md)
+- [Path With Minimum Effort](https://leetcode.com/problems/path-with-minimum-effort/) · [study page](../Problems/path-with-minimum-effort.md)
 
 ## Practice
 

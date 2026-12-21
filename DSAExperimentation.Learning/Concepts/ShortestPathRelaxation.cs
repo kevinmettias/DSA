@@ -16,4 +16,13 @@ internal sealed record ShortestPathRelaxation : Concept
 
     public override IReadOnlyList<ConceptFamily> Families =>
         [ConceptFamily.FrontierExploration, ConceptFamily.StateSpaceOptimization];
+
+    // Edge extensions never decrease path cost, so the least tentative label popped from the
+    // priority frontier is final and can relax its outgoing edges once.
+    public static Variation PriorityRelaxation { get; } = new()
+    {
+        Concept = typeof(ShortestPathRelaxation),
+        Title = "Priority relaxation",
+        Change = "edge extensions never decrease path cost, so the least tentative label popped from the priority frontier is settled and relaxes its edges",
+    };
 }

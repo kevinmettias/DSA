@@ -223,6 +223,18 @@ using DSAExperimentation.LeetCode.Solutions.SimilarStringGroups;
 using DSAExperimentation.LeetCode.Solutions.SmallestStringWithSwaps;
 using DSAExperimentation.LeetCode.Solutions.StoneGameIV;
 using DSAExperimentation.LeetCode.Solutions.SudokuSolver;
+using DSAExperimentation.LeetCode.Solutions.DesignGraphWithShortestPathCalculator;
+using DSAExperimentation.LeetCode.Solutions.FindEdgesInShortestPaths;
+using DSAExperimentation.LeetCode.Solutions.FindMinimumTimeToReachLastRoomI;
+using DSAExperimentation.LeetCode.Solutions.FindMinimumTimeToReachLastRoomII;
+using DSAExperimentation.LeetCode.Solutions.FindTheCityWithTheSmallestNumberOfNeighborsAtAThresholdDistance;
+using DSAExperimentation.LeetCode.Solutions.FindTheSafestPathInAGrid;
+using DSAExperimentation.LeetCode.Solutions.MinimumCostOfAPathWithSpecialRoads;
+using DSAExperimentation.LeetCode.Solutions.MinimumCostPathWithEdgeReversals;
+using DSAExperimentation.LeetCode.Solutions.MinimumCostToBuyApplesII;
+using DSAExperimentation.LeetCode.Solutions.MinimumObstacleRemovalToReachCorner;
+using DSAExperimentation.LeetCode.Solutions.MinimumTimeToVisitDisappearingNodes;
+using DSAExperimentation.LeetCode.Solutions.PathWithMinimumEffort;
 
 namespace DSAExperimentation.Learning.Model;
 
@@ -300,6 +312,8 @@ internal static class ProblemSpecializations
         "Exact cover search over constraint columns";
     private const string AdversarialGameChain =
         "Exhaustive minimax and Grundy valuation of finite game positions";
+    private const string ShortestPathRelaxationChain =
+        "Shortest-path relaxation over a non-negative weighted state graph";
 
     private const string ComputationalModel = "Dependency evaluation";
     private const string MathematicalOperation = "Structural fold";
@@ -1418,6 +1432,90 @@ internal static class ProblemSpecializations
             "win(n) = exists square removal leaving a losing position; Grundy = mex of option values",
             "Decide the square-removal impartial game using Grundy valuation",
             "O(n√n) time, O(n) space"),
+        ShortestPathEntry(
+            typeof(PathWithMinimumEffortSolution),
+            "effort(next) = min(effort(next), max(effort(current), |height difference|))",
+            "Minimize the maximum height difference along a grid path",
+            "O(rows × cols log(rows × cols)) time, O(rows × cols) space",
+            "The bottleneck cost is non-decreasing along a path, so the cell popped with least effort is settled and never improved by a later path.",
+            "Binary search on effort with flood-fill feasibility also solves it; plain BFS ignores edge heights."),
+        ShortestPathEntry(
+            typeof(MinimumObstacleRemovalToReachCornerSolution),
+            "obstacleCost(next) = min(obstacleCost(next), obstacleCost(current) + obstacleCellCost)",
+            "Find the path removing the fewest obstacle cells",
+            "O(rows × cols log(rows × cols)) time, O(rows × cols) space",
+            "Each step costs zero or one obstacle removal, so Dijkstra or 0-1 BFS settles cells in increasing removal count.",
+            "0-1 BFS with a deque is O(V + E); Bellman-Ford repeats relaxation passes unnecessarily."),
+        ShortestPathEntry(
+            typeof(MinimumCostPathWithEdgeReversalsSolution),
+            "forward edges cost weight and reversed edges cost 2 × weight; relax the cheaper direction",
+            "Find minimum cost in a graph where edges can be traversed forward or reversed at extra cost",
+            "O((V + E) log V) time, O(V + E) space",
+            "Both directions have non-negative cost, so label-setting Dijkstra settles each node's least cost.",
+            "Bellman-Ford also works with more passes; treating reversal as free overestimates."),
+        ShortestPathEntry(
+            typeof(MinimumCostToBuyApplesIISolution),
+            "bestCost(v) = min over reachable shops u of price[u] + shortestDistance(u, v)",
+            "Return each shop's cheapest apple price plus travel distance on a weighted graph",
+            "O((n + m) log n + n log n) time, O(n + m) space",
+            "A multi-source Dijkstra seeded with each shop's price computes price[u] + distance(u, v) for every destination at once.",
+            "Dijkstra from every shop is O(n × (n + m) log n); BFS only works when edges are unit weight."),
+        ShortestPathEntry(
+            typeof(FindMinimumTimeToReachLastRoomISolution),
+            "earliest[next] = min(earliest[next], max(earliest[current], moveTime[next]) + 1)",
+            "Find the earliest arrival time through a time-gated grid",
+            "O(rows × cols log(rows × cols)) time, O(rows × cols) space",
+            "Arrival time is a non-decreasing label, so the earliest-pending cell settles next and relaxes waiting on neighbors.",
+            "Binary search on time with reachability also works; static weighted shortest path ignores time gates."),
+        ShortestPathEntry(
+            typeof(FindMinimumTimeToReachLastRoomIISolution),
+            "earliest[next] = min over parity state of arrival with alternating one-second and two-second step cost",
+            "Alternate move durations while computing earliest arrival in a time-gated grid",
+            "O(rows × cols log(rows × cols)) time, O(rows × cols) space",
+            "Adding the move parity to the state restores a memoryless non-negative graph, so Dijkstra finds the earliest arrival.",
+            "Dynamic programming by early time steps works but costs the time horizon; ignoring parity gives wrong waits."),
+        ShortestPathEntry(
+            typeof(FindTheCityWithTheSmallestNumberOfNeighborsAtAThresholdDistanceSolution),
+            "neighborCount(v) = count of cities within distanceThreshold from v",
+            "Find the city with the fewest reachable neighbors within the threshold",
+            "O(n (n + m) log n) time with per-source Dijkstra, O(n + m) space",
+            "Run Dijkstra from each city and count settled nodes within the threshold; ties resolve toward the largest index.",
+            "Floyd-Warshall is O(n^3) and simpler; repeated BFS ignores edge weights."),
+        ShortestPathEntry(
+            typeof(DesignGraphWithShortestPathCalculatorSolution),
+            "shortestPath from source to target under incremental edge additions; relax edges with Dijkstra per query",
+            "Answer shortest-path queries on a graph that gains edges",
+            "O((n + m) log n) per query, O(n + m) space",
+            "Edge additions never require rebuilding; each query runs Dijkstra over current edges.",
+            "Floyd-Warshall updates in O(n^2) per edge and answers in O(1); caching distances per source helps repeated sources."),
+        ShortestPathEntry(
+            typeof(MinimumCostOfAPathWithSpecialRoadsSolution),
+            "distance between points uses Manhattan distance, relaxed by special road cost",
+            "Find minimum cost using special roads at reduced cost in a grid with Manhattan movement",
+            "O(r^2 log r) time, O(r) space for r special roads",
+            "Only the start, target, and special-road endpoints matter as graph vertices, with Manhattan edges and directed special edges; Dijkstra relaxes over those.",
+            "Grid Dijkstra over every cell is too large; repeated path enumeration is exponential."),
+        ShortestPathEntry(
+            typeof(MinimumTimeToVisitDisappearingNodesSolution),
+            "arrival(next) = min(arrival(next), arrival(current) + weight) while arrival(next) < disappear[next]",
+            "Find earliest arrival times for vertices that disappear after a deadline",
+            "O((V + E) log V) time, O(V + E) space",
+            "Vertices disappearing act as a domain filter on settled arrivals; non-negative weights keep Dijkstra's settlement valid.",
+            "Bellman-Ford repeats passes; BFS ignores weights."),
+        ShortestPathEntry(
+            typeof(FindEdgesInShortestPathsSolution),
+            "forward distances from node 0 and reverse distances to node n-1; an edge is on a shortest path when distF[u] + w + distR[v] equals distF[n-1]",
+            "Identify every edge lying on some shortest path from first to last node",
+            "O((V + E) log V) time, O(V + E) space",
+            "Two Dijkstra passes from both ends give the exact lower bound on each side, and equality tests membership on a shortest path.",
+            "Checking each edge with a fresh Dijkstra is too slow; Bellman-Ford also works with more passes."),
+        ShortestPathEntry(
+            typeof(FindTheSafestPathInAGridSolution),
+            "safest(next) = max(safest(next), min(safest(current), safeness[next]))",
+            "Maximize the minimum cell safeness along a grid path",
+            "O((rows × cols) log(rows × cols)) time, O(rows × cols) space",
+            "Path safeness is a bottleneck that never increases as a path extends, so the pending cell with highest safeness settles next.",
+            "Multi-source BFS computes cell safeness then max-heap Dijkstra; binary search on safeness with BFS also works."),
     ];
 
     internal static ProblemSpecialization? Of(Type solutionType) =>
@@ -1632,6 +1730,30 @@ internal static class ProblemSpecializations
             change,
             "Shared positions repeat across move orders, so valuing each position once by its options' Grundy numbers decides every pile exactly.",
             "Bottom-up dynamic programming computes the same win table over all counts; unmemoized minimax revisits shared counts exponentially.");
+
+    private static ProblemSpecialization ShortestPathEntry(
+        Type solutionType,
+        string algebra,
+        string change,
+        string complexity,
+        string whyTheStructureFits,
+        string alternativesAndMismatches) =>
+        new(
+            solutionType,
+            ShortestPathRelaxationChain,
+            "Label-setting shortest-path search",
+            "Relaxation of path costs",
+            "Directed state graph with well-ordered path costs",
+            "Extending a path never decreases its cost",
+            algebra,
+            "Distance table plus priority frontier",
+            "Pop the least tentative cost, settle it, relax outgoing edges",
+            "Repeated relaxation passes after settlement, exhaustive path enumeration, per-query recomputation",
+            "Dijkstra with a heap and settled set",
+            complexity,
+            change,
+            whyTheStructureFits,
+            alternativesAndMismatches);
 
     private static ProblemSpecialization SlidingWindowEntry(
         Type solutionType,

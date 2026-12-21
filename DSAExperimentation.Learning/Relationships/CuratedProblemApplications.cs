@@ -197,6 +197,18 @@ using DSAExperimentation.LeetCode.Solutions.SimilarStringGroups;
 using DSAExperimentation.LeetCode.Solutions.SmallestStringWithSwaps;
 using DSAExperimentation.LeetCode.Solutions.StoneGameIV;
 using DSAExperimentation.LeetCode.Solutions.SudokuSolver;
+using DSAExperimentation.LeetCode.Solutions.DesignGraphWithShortestPathCalculator;
+using DSAExperimentation.LeetCode.Solutions.FindEdgesInShortestPaths;
+using DSAExperimentation.LeetCode.Solutions.FindMinimumTimeToReachLastRoomI;
+using DSAExperimentation.LeetCode.Solutions.FindMinimumTimeToReachLastRoomII;
+using DSAExperimentation.LeetCode.Solutions.FindTheCityWithTheSmallestNumberOfNeighborsAtAThresholdDistance;
+using DSAExperimentation.LeetCode.Solutions.FindTheSafestPathInAGrid;
+using DSAExperimentation.LeetCode.Solutions.MinimumCostOfAPathWithSpecialRoads;
+using DSAExperimentation.LeetCode.Solutions.MinimumCostPathWithEdgeReversals;
+using DSAExperimentation.LeetCode.Solutions.MinimumCostToBuyApplesII;
+using DSAExperimentation.LeetCode.Solutions.MinimumObstacleRemovalToReachCorner;
+using DSAExperimentation.LeetCode.Solutions.MinimumTimeToVisitDisappearingNodes;
+using DSAExperimentation.LeetCode.Solutions.PathWithMinimumEffort;
 using DSAExperimentation.LeetCode.Solutions.IPO;
 using DSAExperimentation.LeetCode.Solutions.KClosestPointsToOrigin;
 using DSAExperimentation.LeetCode.Solutions.KthLargestElement;
@@ -818,6 +830,42 @@ internal static class CuratedProblemApplications
 
     private const string StoneGameIVSource =
         "DSAExperimentation.LeetCode.Solutions/StoneGameIV/StoneGameIVSolution.cs";
+
+    private const string PathWithMinimumEffortSource =
+        "DSAExperimentation.LeetCode.Solutions/PathWithMinimumEffort/PathWithMinimumEffortSolution.cs";
+
+    private const string MinimumObstacleSource =
+        "DSAExperimentation.LeetCode.Solutions/MinimumObstacleRemovalToReachCorner/MinimumObstacleRemovalToReachCornerSolution.cs";
+
+    private const string EdgeReversalsSource =
+        "DSAExperimentation.LeetCode.Solutions/MinimumCostPathWithEdgeReversals/MinimumCostPathWithEdgeReversalsSolution.cs";
+
+    private const string BuyApplesIISource =
+        "DSAExperimentation.LeetCode.Solutions/MinimumCostToBuyApplesII/MinimumCostToBuyApplesIISolution.cs";
+
+    private const string LastRoomISource =
+        "DSAExperimentation.LeetCode.Solutions/FindMinimumTimeToReachLastRoomI/FindMinimumTimeToReachLastRoomISolution.cs";
+
+    private const string LastRoomIISource =
+        "DSAExperimentation.LeetCode.Solutions/FindMinimumTimeToReachLastRoomII/FindMinimumTimeToReachLastRoomIISolution.cs";
+
+    private const string FindTheCitySource =
+        "DSAExperimentation.LeetCode.Solutions/FindTheCityWithTheSmallestNumberOfNeighborsAtAThresholdDistance/FindTheCityWithTheSmallestNumberOfNeighborsAtAThresholdDistanceSolution.cs";
+
+    private const string GraphShortestPathSource =
+        "DSAExperimentation.LeetCode.Solutions/DesignGraphWithShortestPathCalculator/DesignGraphWithShortestPathCalculatorSolution.cs";
+
+    private const string SpecialRoadsSource =
+        "DSAExperimentation.LeetCode.Solutions/MinimumCostOfAPathWithSpecialRoads/MinimumCostOfAPathWithSpecialRoadsSolution.cs";
+
+    private const string DisappearingNodesSource =
+        "DSAExperimentation.LeetCode.Solutions/MinimumTimeToVisitDisappearingNodes/MinimumTimeToVisitDisappearingNodesSolution.cs";
+
+    private const string FindEdgesShortestPathsSource =
+        "DSAExperimentation.LeetCode.Solutions/FindEdgesInShortestPaths/FindEdgesInShortestPathsSolution.cs";
+
+    private const string SafestPathSource =
+        "DSAExperimentation.LeetCode.Solutions/FindTheSafestPathInAGrid/FindTheSafestPathInAGridSolution.cs";
 
     private const string HouseRobberIISource =
         "DSAExperimentation.LeetCode.Solutions/HouseRobberII/HouseRobberIISolution.cs";
@@ -1926,6 +1974,49 @@ internal static class CuratedProblemApplications
             ImpartialGameValue.GrundyZeroTest,
             StoneGameIVSource),
 
+        ShortestPath(
+            (typeof(PathWithMinimumEffortSolution), nameof(PathWithMinimumEffortSolution.MinimumEffortPathByHeapDijkstra)),
+            PathWithMinimumEffortSource),
+        ShortestPath(
+            (typeof(MinimumObstacleRemovalToReachCornerSolution),
+                nameof(MinimumObstacleRemovalToReachCornerSolution.MinimumObstaclesByWeightedGridDijkstra)),
+            MinimumObstacleSource),
+        ShortestPath(
+            (typeof(MinimumCostPathWithEdgeReversalsSolution),
+                nameof(MinimumCostPathWithEdgeReversalsSolution.MinCostByShortestPathDijkstra)),
+            EdgeReversalsSource),
+        ShortestPath(
+            (typeof(MinimumCostToBuyApplesIISolution), nameof(MinimumCostToBuyApplesIISolution.MinCostsByReduceGraph)),
+            BuyApplesIISource),
+        ShortestPath(
+            (typeof(FindMinimumTimeToReachLastRoomISolution), nameof(FindMinimumTimeToReachLastRoomISolution.MinimumTimeByHeap)),
+            LastRoomISource),
+        ShortestPath(
+            (typeof(FindMinimumTimeToReachLastRoomIISolution), nameof(FindMinimumTimeToReachLastRoomIISolution.MinTimeByHeap)),
+            LastRoomIISource),
+        ShortestPath(
+            (typeof(FindTheCityWithTheSmallestNumberOfNeighborsAtAThresholdDistanceSolution),
+                nameof(FindTheCityWithTheSmallestNumberOfNeighborsAtAThresholdDistanceSolution.FindCityByDijkstraPerSource)),
+            FindTheCitySource),
+        ShortestPath(
+            (typeof(DesignGraphWithShortestPathCalculatorSolution),
+                nameof(DesignGraphWithShortestPathCalculatorSolution.CreateByHeapDijkstra)),
+            GraphShortestPathSource),
+        ShortestPath(
+            (typeof(MinimumCostOfAPathWithSpecialRoadsSolution),
+                nameof(MinimumCostOfAPathWithSpecialRoadsSolution.MinimumCostByHeapDijkstra)),
+            SpecialRoadsSource),
+        ShortestPath(
+            (typeof(MinimumTimeToVisitDisappearingNodesSolution),
+                nameof(MinimumTimeToVisitDisappearingNodesSolution.MinimumTimesByPriorityHeap)),
+            DisappearingNodesSource),
+        ShortestPath(
+            (typeof(FindEdgesInShortestPathsSolution), nameof(FindEdgesInShortestPathsSolution.AnswerByShortestPathDijkstra)),
+            FindEdgesShortestPathsSource),
+        ShortestPath(
+            (typeof(FindTheSafestPathInAGridSolution), nameof(FindTheSafestPathInAGridSolution.MaximumSafenessFactorByHeap)),
+            SafestPathSource),
+
         Relationship.ReducesTo(
             (typeof(ReplaceWordsSolution), nameof(ReplaceWordsSolution.ReplaceByTrieWalk)),
             typeof(PrefixKeyIndex),
@@ -2008,4 +2099,9 @@ internal static class CuratedProblemApplications
         Variation variation,
         string source) =>
         Relationship.ReducesTo(strategy, typeof(PartitionMaintenance), variation, source);
+
+    private static Relationship ShortestPath(
+        (Type Solution, string Method) strategy,
+        string source) =>
+        Relationship.ReducesTo(strategy, typeof(ShortestPathRelaxation), ShortestPathRelaxation.PriorityRelaxation, source);
 }

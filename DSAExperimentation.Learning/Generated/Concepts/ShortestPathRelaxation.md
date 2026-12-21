@@ -351,7 +351,55 @@ strategies whose code reaches it, or both.
 
 ## Problems
 
-- none
+### Priority relaxation
+
+- **[Design Graph With Shortest Path Calculator](../Problems/design-graph-with-shortest-path-calculator.md)** (`design-graph-with-shortest-path-calculator`)
+  - constraints: 1 <= n <= 100; 0 <= edges.length <= n * (n - 1); edges[i].length == edge.length == 3; 0 <= fromi, toi, from, to, node1, node2 <= n - 1; 1 <= edgeCosti, edgeCost <= 10^6; There are no repeated edges and no self-loops in the graph at any point.; At most 100 calls will be made for addEdge.; At most 100 calls will be made for shortestPath.
+  - `CreateByHeapDijkstra` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Find Edges in Shortest Paths](../Problems/find-edges-in-shortest-paths.md)** (`find-edges-in-shortest-paths`)
+  - constraints: 2 <= n <= 5 * 10^4; m == edges.length; 1 <= m <= min(5 * 10^4, n * (n - 1) / 2); 0 <= ai, bi < n; ai != bi; 1 <= wi <= 10^5; There are no repeated edges.
+  - `AnswerByShortestPathDijkstra` [no role] — judged 67, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Find Minimum Time to Reach Last Room I](../Problems/find-minimum-time-to-reach-last-room-i.md)** (`find-minimum-time-to-reach-last-room-i`)
+  - constraints: 2 <= n == moveTime.length <= 50; 2 <= m == moveTime[i].length <= 50; 0 <= moveTime[i][j] <= 10^9
+  - `MinimumTimeByHeap` [no role] — judged 86, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
+
+- **[Find Minimum Time to Reach Last Room II](../Problems/find-minimum-time-to-reach-last-room-ii.md)** (`find-minimum-time-to-reach-last-room-ii`)
+  - constraints: 2 <= n == moveTime.length <= 750; 2 <= m == moveTime[i].length <= 750; 0 <= moveTime[i][j] <= 10^9
+  - `MinTimeByHeap` [no role] — judged 78, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Find the City With the Smallest Number of Neighbors at a Threshold Distance](../Problems/find-the-city-with-the-smallest-number-of-neighbors-at-a-threshold-distance.md)** (`find-the-city-with-the-smallest-number-of-neighbors-at-a-threshold-distance`)
+  - constraints: 2 <= n <= 100; 1 <= edges.length <= n * (n - 1) / 2; edges[i].length == 3; 0 <= fromi < toi < n; 1 <= weighti, distanceThreshold <= 10^4; All pairs (fromi, toi) are distinct.
+  - `FindCityByDijkstraPerSource` [no role] — judged 61, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Find the Safest Path in a Grid](../Problems/find-the-safest-path-in-a-grid.md)** (`find-the-safest-path-in-a-grid`)
+  - constraints: 1 <= grid.length == n <= 400; grid[i].length == n; grid[i][j] is either 0 or 1.; There is at least one thief in the grid.
+  - `MaximumSafenessFactorByHeap` [no role] — judged 66, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Minimum Cost Path with Edge Reversals](../Problems/minimum-cost-path-with-edge-reversals.md)** (`minimum-cost-path-with-edge-reversals`)
+  - constraints: 2 <= n <= 5 * 10^4; 1 <= edges.length <= 10^5; edges[i] = [ui, vi, wi]; 0 <= ui, vi <= n - 1; 1 <= wi <= 1000
+  - `MinCostByShortestPathDijkstra` [no role] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Minimum Cost of a Path With Special Roads](../Problems/minimum-cost-of-a-path-with-special-roads.md)** (`minimum-cost-of-a-path-with-special-roads`)
+  - constraints: start.length == target.length == 2; 1 <= startX <= targetX <= 10^5; 1 <= startY <= targetY <= 10^5; 1 <= specialRoads.length <= 200; specialRoads[i].length == 5; startX <= x1i, x2i <= targetX; startY <= y1i, y2i <= targetY; 1 <= costi <= 10^5
+  - `MinimumCostByHeapDijkstra` [no role] — judged 54, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Minimum Cost to Buy Apples II](../Problems/minimum-cost-to-buy-apples-ii.md)** (`minimum-cost-to-buy-apples-ii`)
+  - constraints: 1 <= n <= 1000; prices.length == n; 1 <= prices[i] <= 10^9; 0 <= roads.length <= min(n × (n - 1) / 2, 2000); roads[i] = [ui, vi, costi, taxi]; 0 <= ui, vi <= n - 1; ui != vi; 1 <= costi <= 10^9; ​​​​​​​1 <= tax​​​​​​​i <= 100​​​​​​​; There are no repeated edges.
+  - `MinCostsByReduceGraph` [no role] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Minimum Obstacle Removal to Reach Corner](../Problems/minimum-obstacle-removal-to-reach-corner.md)** (`minimum-obstacle-removal-to-reach-corner`)
+  - constraints: m == grid.length; n == grid[i].length; 1 <= m, n <= 10^5; 2 <= m * n <= 10^5; grid[i][j] is either 0 or 1.; grid[0][0] == grid[m - 1][n - 1] == 0
+  - `MinimumObstaclesByWeightedGridDijkstra` [no role] — judged 59, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Minimum Time to Visit Disappearing Nodes](../Problems/minimum-time-to-visit-disappearing-nodes.md)** (`minimum-time-to-visit-disappearing-nodes`)
+  - constraints: 1 <= n <= 5 * 10^4; 0 <= edges.length <= 10^5; edges[i] == [ui, vi, lengthi]; 0 <= ui, vi <= n - 1; 1 <= lengthi <= 10^5; disappear.length == n; 1 <= disappear[i] <= 10^5
+  - `MinimumTimesByPriorityHeap` [no role] — judged 103, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Path With Minimum Effort](../Problems/path-with-minimum-effort.md)** (`path-with-minimum-effort`)
+  - constraints: rows == heights.length; columns == heights[i].length; 1 <= rows, columns <= 100; 1 <= heights[i][j] <= 10^6
+  - `MinimumEffortPathByHeapDijkstra` [no role] — judged 68, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
 
 ## Proposed applications
 

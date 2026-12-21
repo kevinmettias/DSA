@@ -197,6 +197,18 @@ using DSAExperimentation.LeetCode.Solutions.SimilarStringGroups;
 using DSAExperimentation.LeetCode.Solutions.SmallestStringWithSwaps;
 using DSAExperimentation.LeetCode.Solutions.StoneGameIV;
 using DSAExperimentation.LeetCode.Solutions.SudokuSolver;
+using DSAExperimentation.LeetCode.Solutions.DesignGraphWithShortestPathCalculator;
+using DSAExperimentation.LeetCode.Solutions.FindEdgesInShortestPaths;
+using DSAExperimentation.LeetCode.Solutions.FindMinimumTimeToReachLastRoomI;
+using DSAExperimentation.LeetCode.Solutions.FindMinimumTimeToReachLastRoomII;
+using DSAExperimentation.LeetCode.Solutions.FindTheCityWithTheSmallestNumberOfNeighborsAtAThresholdDistance;
+using DSAExperimentation.LeetCode.Solutions.FindTheSafestPathInAGrid;
+using DSAExperimentation.LeetCode.Solutions.MinimumCostOfAPathWithSpecialRoads;
+using DSAExperimentation.LeetCode.Solutions.MinimumCostPathWithEdgeReversals;
+using DSAExperimentation.LeetCode.Solutions.MinimumCostToBuyApplesII;
+using DSAExperimentation.LeetCode.Solutions.MinimumObstacleRemovalToReachCorner;
+using DSAExperimentation.LeetCode.Solutions.MinimumTimeToVisitDisappearingNodes;
+using DSAExperimentation.LeetCode.Solutions.PathWithMinimumEffort;
 using DSAExperimentation.LeetCode.Solutions.IPO;
 using DSAExperimentation.LeetCode.Solutions.KClosestPointsToOrigin;
 using DSAExperimentation.LeetCode.Solutions.KthLargestElement;
@@ -437,5 +449,17 @@ internal static class CuratedProblems
         typeof(RegionsCutBySlashesSolution),
         typeof(SudokuSolverSolution),
         typeof(StoneGameIVSolution),
+        typeof(PathWithMinimumEffortSolution),
+        typeof(MinimumObstacleRemovalToReachCornerSolution),
+        typeof(MinimumCostPathWithEdgeReversalsSolution),
+        typeof(MinimumCostToBuyApplesIISolution),
+        typeof(FindMinimumTimeToReachLastRoomISolution),
+        typeof(FindMinimumTimeToReachLastRoomIISolution),
+        typeof(FindTheCityWithTheSmallestNumberOfNeighborsAtAThresholdDistanceSolution),
+        typeof(DesignGraphWithShortestPathCalculatorSolution),
+        typeof(MinimumCostOfAPathWithSpecialRoadsSolution),
+        typeof(MinimumTimeToVisitDisappearingNodesSolution),
+        typeof(FindEdgesInShortestPathsSolution),
+        typeof(FindTheSafestPathInAGridSolution),
     ];
 }
