@@ -392,6 +392,18 @@ using DSAExperimentation.LeetCode.Solutions.CheckIfTheRectangleCornerIsReachable
 using DSAExperimentation.LeetCode.Solutions.FindAllPeopleWithSecret;
 using DSAExperimentation.LeetCode.Solutions.MinimumTimeForKConnectedComponents;
 using DSAExperimentation.LeetCode.Solutions.CriticalConnectionsInANetwork;
+using DSAExperimentation.LeetCode.Solutions.CourseScheduleII;
+using DSAExperimentation.LeetCode.Solutions.FindAllPossibleRecipesFromGivenSupplies;
+using DSAExperimentation.LeetCode.Solutions.AllAncestorsOfANodeInADirectedAcyclicGraph;
+using DSAExperimentation.LeetCode.Solutions.BuildAMatrixWithConditions;
+using DSAExperimentation.LeetCode.Solutions.LargestColorValueInADirectedGraph;
+using DSAExperimentation.LeetCode.Solutions.StrangePrinterII;
+using DSAExperimentation.LeetCode.Solutions.SortItemsByGroupsRespectingDependencies;
+using DSAExperimentation.LeetCode.Solutions.ParallelCoursesIII;
+using DSAExperimentation.LeetCode.Solutions.LoudAndRich;
+using DSAExperimentation.LeetCode.Solutions.FrequenciesOfShortestSupersequences;
+using DSAExperimentation.LeetCode.Solutions.CourseScheduleIV;
+using DSAExperimentation.LeetCode.Solutions.CollectCoinsInATree;
 using DSAExperimentation.LeetCode.Solutions.IPO;
 using DSAExperimentation.LeetCode.Solutions.KClosestPointsToOrigin;
 using DSAExperimentation.LeetCode.Solutions.KthLargestElement;
@@ -827,5 +839,17 @@ internal static class CuratedProblems
         typeof(FindAllPeopleWithSecretSolution),
         typeof(MinimumTimeForKConnectedComponentsSolution),
         typeof(CriticalConnectionsInANetworkSolution),
+        typeof(CourseScheduleIISolution),
+        typeof(FindAllPossibleRecipesFromGivenSuppliesSolution),
+        typeof(AllAncestorsOfANodeInADirectedAcyclicGraphSolution),
+        typeof(BuildAMatrixWithConditionsSolution),
+        typeof(LargestColorValueInADirectedGraphSolution),
+        typeof(StrangePrinterIISolution),
+        typeof(SortItemsByGroupsRespectingDependenciesSolution),
+        typeof(ParallelCoursesIIISolution),
+        typeof(LoudAndRichSolution),
+        typeof(FrequenciesOfShortestSupersequencesSolution),
+        typeof(CourseScheduleIVSolution),
+        typeof(CollectCoinsInATreeSolution),
     ];
 }

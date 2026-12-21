@@ -392,6 +392,18 @@ using DSAExperimentation.LeetCode.Solutions.CheckIfTheRectangleCornerIsReachable
 using DSAExperimentation.LeetCode.Solutions.FindAllPeopleWithSecret;
 using DSAExperimentation.LeetCode.Solutions.MinimumTimeForKConnectedComponents;
 using DSAExperimentation.LeetCode.Solutions.CriticalConnectionsInANetwork;
+using DSAExperimentation.LeetCode.Solutions.CourseScheduleII;
+using DSAExperimentation.LeetCode.Solutions.FindAllPossibleRecipesFromGivenSupplies;
+using DSAExperimentation.LeetCode.Solutions.AllAncestorsOfANodeInADirectedAcyclicGraph;
+using DSAExperimentation.LeetCode.Solutions.BuildAMatrixWithConditions;
+using DSAExperimentation.LeetCode.Solutions.LargestColorValueInADirectedGraph;
+using DSAExperimentation.LeetCode.Solutions.StrangePrinterII;
+using DSAExperimentation.LeetCode.Solutions.SortItemsByGroupsRespectingDependencies;
+using DSAExperimentation.LeetCode.Solutions.ParallelCoursesIII;
+using DSAExperimentation.LeetCode.Solutions.LoudAndRich;
+using DSAExperimentation.LeetCode.Solutions.FrequenciesOfShortestSupersequences;
+using DSAExperimentation.LeetCode.Solutions.CourseScheduleIV;
+using DSAExperimentation.LeetCode.Solutions.CollectCoinsInATree;
 using DSAExperimentation.LeetCode.Solutions.IPO;
 using DSAExperimentation.LeetCode.Solutions.KClosestPointsToOrigin;
 using DSAExperimentation.LeetCode.Solutions.KthLargestElement;
@@ -1580,6 +1592,30 @@ internal static class CuratedProblemApplications
         "DSAExperimentation.LeetCode.Solutions/MinimumTimeForKConnectedComponents/MinimumTimeForKConnectedComponentsSolution.cs";
     private const string CriticalConnectionsSource =
         "DSAExperimentation.LeetCode.Solutions/CriticalConnectionsInANetwork/CriticalConnectionsInANetworkSolution.cs";
+    private const string CourseScheduleIISource =
+        "DSAExperimentation.LeetCode.Solutions/CourseScheduleII/CourseScheduleIISolution.cs";
+    private const string RecipesSource =
+        "DSAExperimentation.LeetCode.Solutions/FindAllPossibleRecipesFromGivenSupplies/FindAllPossibleRecipesFromGivenSuppliesSolution.cs";
+    private const string AncestorsSource =
+        "DSAExperimentation.LeetCode.Solutions/AllAncestorsOfANodeInADirectedAcyclicGraph/AllAncestorsOfANodeInADirectedAcyclicGraphSolution.cs";
+    private const string BuildMatrixSource =
+        "DSAExperimentation.LeetCode.Solutions/BuildAMatrixWithConditions/BuildAMatrixWithConditionsSolution.cs";
+    private const string LargestColorSource =
+        "DSAExperimentation.LeetCode.Solutions/LargestColorValueInADirectedGraph/LargestColorValueInADirectedGraphSolution.cs";
+    private const string StrangePrinterSource =
+        "DSAExperimentation.LeetCode.Solutions/StrangePrinterII/StrangePrinterIISolution.cs";
+    private const string SortItemsSource =
+        "DSAExperimentation.LeetCode.Solutions/SortItemsByGroupsRespectingDependencies/SortItemsByGroupsRespectingDependenciesSolution.cs";
+    private const string ParallelCoursesIIISource =
+        "DSAExperimentation.LeetCode.Solutions/ParallelCoursesIII/ParallelCoursesIIISolution.cs";
+    private const string LoudAndRichSource =
+        "DSAExperimentation.LeetCode.Solutions/LoudAndRich/LoudAndRichSolution.cs";
+    private const string ShortestSupersequenceSource =
+        "DSAExperimentation.LeetCode.Solutions/FrequenciesOfShortestSupersequences/FrequenciesOfShortestSupersequencesSolution.cs";
+    private const string CourseScheduleIVSource =
+        "DSAExperimentation.LeetCode.Solutions/CourseScheduleIV/CourseScheduleIVSolution.cs";
+    private const string CollectCoinsSource =
+        "DSAExperimentation.LeetCode.Solutions/CollectCoinsInATree/CollectCoinsInATreeSolution.cs";
 
     internal static IReadOnlyList<Relationship> All { get; } =
     [
@@ -3732,6 +3768,73 @@ internal static class CuratedProblemApplications
             typeof(FrontierExploration),
             FrontierExploration.DepthOrder,
             CriticalConnectionsSource),
+        Relationship.ReducesTo(
+            (typeof(CourseScheduleIISolution), nameof(CourseScheduleIISolution.FindOrderByKahnsTopologicalSort)),
+            typeof(FrontierExploration),
+            FrontierExploration.LevelOrder,
+            CourseScheduleIISource),
+        Relationship.ReducesTo(
+            (typeof(FindAllPossibleRecipesFromGivenSuppliesSolution),
+                nameof(FindAllPossibleRecipesFromGivenSuppliesSolution.FindAllRecipesByKahnsAlgorithm)),
+            typeof(FrontierExploration),
+            FrontierExploration.LevelOrder,
+            RecipesSource),
+        Relationship.ReducesTo(
+            (typeof(AllAncestorsOfANodeInADirectedAcyclicGraphSolution),
+                nameof(AllAncestorsOfANodeInADirectedAcyclicGraphSolution.GetAncestorsByTopologicalDpPass)),
+            typeof(FrontierExploration),
+            FrontierExploration.LevelOrder,
+            AncestorsSource),
+        Relationship.ReducesTo(
+            (typeof(BuildAMatrixWithConditionsSolution),
+                nameof(BuildAMatrixWithConditionsSolution.BuildMatrixByKahnsTopologicalSort)),
+            typeof(FrontierExploration),
+            FrontierExploration.LevelOrder,
+            BuildMatrixSource),
+        Relationship.ReducesTo(
+            (typeof(LargestColorValueInADirectedGraphSolution),
+                nameof(LargestColorValueInADirectedGraphSolution.LargestPathValueByKahnsTopologicalSort)),
+            typeof(FrontierExploration),
+            FrontierExploration.LevelOrder,
+            LargestColorSource),
+        Relationship.ReducesTo(
+            (typeof(StrangePrinterIISolution), nameof(StrangePrinterIISolution.IsPrintableByKahnsTopologicalSort)),
+            typeof(FrontierExploration),
+            FrontierExploration.LevelOrder,
+            StrangePrinterSource),
+        Relationship.ReducesTo(
+            (typeof(SortItemsByGroupsRespectingDependenciesSolution),
+                nameof(SortItemsByGroupsRespectingDependenciesSolution.SortItemsByKahnsTopologicalSort)),
+            typeof(FrontierExploration),
+            FrontierExploration.LevelOrder,
+            SortItemsSource),
+        Relationship.ReducesTo(
+            (typeof(ParallelCoursesIIISolution), nameof(ParallelCoursesIIISolution.MinimumTimeByKahnsTopologicalSortDp)),
+            typeof(FrontierExploration),
+            FrontierExploration.LevelOrder,
+            ParallelCoursesIIISource),
+        Relationship.ReducesTo(
+            (typeof(LoudAndRichSolution), nameof(LoudAndRichSolution.QuietestByTopologicalDpPass)),
+            typeof(FrontierExploration),
+            FrontierExploration.LevelOrder,
+            LoudAndRichSource),
+        Relationship.ReducesTo(
+            (typeof(FrequenciesOfShortestSupersequencesSolution),
+                nameof(FrequenciesOfShortestSupersequencesSolution.SupersequenceFrequenciesByTopologicalSort)),
+            typeof(FrontierExploration),
+            FrontierExploration.LevelOrder,
+            ShortestSupersequenceSource),
+        Relationship.ReducesTo(
+            (typeof(CourseScheduleIVSolution),
+                nameof(CourseScheduleIVSolution.CheckIfPrerequisiteByBreadthFirstSearchPerQuery)),
+            typeof(FrontierExploration),
+            FrontierExploration.LevelOrder,
+            CourseScheduleIVSource),
+        Relationship.ReducesTo(
+            (typeof(CollectCoinsInATreeSolution), nameof(CollectCoinsInATreeSolution.MinEdgesByLeafQueue)),
+            typeof(FrontierExploration),
+            FrontierExploration.LevelOrder,
+            CollectCoinsSource),
     ];
 
     private static Relationship Memoized(

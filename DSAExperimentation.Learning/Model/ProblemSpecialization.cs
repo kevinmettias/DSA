@@ -418,6 +418,18 @@ using DSAExperimentation.LeetCode.Solutions.CheckIfTheRectangleCornerIsReachable
 using DSAExperimentation.LeetCode.Solutions.FindAllPeopleWithSecret;
 using DSAExperimentation.LeetCode.Solutions.MinimumTimeForKConnectedComponents;
 using DSAExperimentation.LeetCode.Solutions.CriticalConnectionsInANetwork;
+using DSAExperimentation.LeetCode.Solutions.CourseScheduleII;
+using DSAExperimentation.LeetCode.Solutions.FindAllPossibleRecipesFromGivenSupplies;
+using DSAExperimentation.LeetCode.Solutions.AllAncestorsOfANodeInADirectedAcyclicGraph;
+using DSAExperimentation.LeetCode.Solutions.BuildAMatrixWithConditions;
+using DSAExperimentation.LeetCode.Solutions.LargestColorValueInADirectedGraph;
+using DSAExperimentation.LeetCode.Solutions.StrangePrinterII;
+using DSAExperimentation.LeetCode.Solutions.SortItemsByGroupsRespectingDependencies;
+using DSAExperimentation.LeetCode.Solutions.ParallelCoursesIII;
+using DSAExperimentation.LeetCode.Solutions.LoudAndRich;
+using DSAExperimentation.LeetCode.Solutions.FrequenciesOfShortestSupersequences;
+using DSAExperimentation.LeetCode.Solutions.CourseScheduleIV;
+using DSAExperimentation.LeetCode.Solutions.CollectCoinsInATree;
 
 namespace DSAExperimentation.Learning.Model;
 
@@ -3085,6 +3097,90 @@ internal static class ProblemSpecializations
             "O(v + e) time, O(v + e) space",
             "A bridge is characterized by a depth-first child whose low-link value never reaches the parent's discovery time, so one ordered depth-first traversal finds all of them.",
             "Removing each edge and running BFS is O(e(v + e)); union-find cannot express edge removal or bridge detection incrementally."),
+        FrontierEntry(
+            typeof(CourseScheduleIISolution),
+            "Kahn's queue releases courses whose prerequisite in-degree reaches zero, appending them to the order",
+            "Return a course ordering satisfying all prerequisites",
+            "O(v + e) time, O(v + e) space",
+            "Prerequisites form a DAG, and releasing zero-in-degree nodes in queue order emits every node once while detecting cycles via leftover in-degree.",
+            "Repeatedly scanning for a zero-degree course is O(v^2); DFS post-order reversed also gives a topological order but needs recursion or an explicit stack."),
+        FrontierEntry(
+            typeof(FindAllPossibleRecipesFromGivenSuppliesSolution),
+            "Kahn's queue over recipe dependencies seeded with available supplies",
+            "Find every recipe that can eventually be made from supplies",
+            "O(recipes × ingredients) time, O(recipes + ingredients) space",
+            "A recipe becomes makeable exactly when all its unmet ingredients are supplied or previously made, so a queue of newly satisfied ingredients propagates reachability once.",
+            "Fixed-point sweeps repeat passes until nothing changes, O(recipes^2 × ingredients); per-recipe DFS recomputes shared dependencies."),
+        FrontierEntry(
+            typeof(AllAncestorsOfANodeInADirectedAcyclicGraphSolution),
+            "Topological pass propagates ancestor bit sets descendant by descendant as in-degree reaches zero",
+            "List every ancestor of each node in a DAG",
+            "O((v + e) × v / word size) time, O(v^2 / word size) space",
+            "A node's ancestors are the union of its parents' ancestors plus the parents themselves, so a source-to-sink Kahn order evaluates each node after all predecessors.",
+            "A fresh DFS per start node is O(v(v + e)); per-node ancestor lists merged directly use more space than bitsets."),
+        FrontierEntry(
+            typeof(BuildAMatrixWithConditionsSolution),
+            "Run Kahn's topological sort once for row conditions and once for column conditions, then place each value at its row and column positions",
+            "Build a k × k matrix respecting row and column precedence conditions",
+            "O(k + rowEdges + colEdges) time, O(k + rowEdges + colEdges) space",
+            "Row and column constraints are two independent DAGs; each needs one topological ordering to assign distinct positions, and a cycle in either makes the matrix impossible.",
+            "Repeatedly scanning for a free value is O(k^2); trying placements by backtracking is exponential."),
+        FrontierEntry(
+            typeof(LargestColorValueInADirectedGraphSolution),
+            "Kahn's topological order relaxes per-color path counts along each edge once",
+            "Find the largest count of one color along any directed path, or detect a cycle",
+            "O((v + e) × alphabet) time, O(v × alphabet) space",
+            "Acyclic paths are evaluated source-to-sink, and Kahn's leftover in-degree detects the cycle case where counts would be unbounded.",
+            "Repeated relaxation passes converge in at most v rounds but may redo many edges; forbidding cycles by pre-checking adds a pass without changing the DP."),
+        FrontierEntry(
+            typeof(StrangePrinterIISolution),
+            "Build the must-print-before graph from color bounding rectangles and run Kahn's cycle check",
+            "Decide whether a grid can be produced by rectangular color stamps",
+            "O(rows × cols + colors^2) time, O(rows × cols + colors^2) space",
+            "Any color visible inside another color's bounding rectangle must be printed later, so printability is exactly acyclicity of that dependency graph.",
+            "Naive repeated rescanning of printable colors is O(colors × grid); DFS cycle detection also works but Kahn exposes the remaining colors directly."),
+        FrontierEntry(
+            typeof(SortItemsByGroupsRespectingDependenciesSolution),
+            "Topologically sort items with Kahn's algorithm, expand each ungrouped item into its own group, then sort groups and order items within groups",
+            "Order items respecting dependencies and keeping each group contiguous",
+            "O(items + groups + edges) time, O(items + groups + edges) space",
+            "Contiguity turns group order into its own precedence DAG, so two Kahn passes over the item and group graphs produce a valid global order.",
+            "Naive rescan per placement is O(v^2); backtracking over valid items and groups is exponential."),
+        FrontierEntry(
+            typeof(ParallelCoursesIIISolution),
+            "Kahn's topological order computes each course's finish time as its duration plus the max finish time of prerequisites",
+            "Find the minimum months to finish all courses with parallel execution",
+            "O(v + e) time, O(v + e) space",
+            "Each course starts once all prerequisites finish, so its earliest finish is its duration plus the latest prerequisite finish, evaluated in topological order.",
+            "Repeated relaxation passes are O(ve); DFS post-order memoization gives the same critical path but risks deep recursion."),
+        FrontierEntry(
+            typeof(LoudAndRichSolution),
+            "Kahn's topological order richest-first propagates the quietest reachable person down richer-to-poorer edges",
+            "For each person find the least quiet person at least as rich",
+            "O(v + e) time, O(v + e) space",
+            "The richer relation is a DAG, and a person's best answer is the minimum over self and all directly richer neighbors, so a topological pass fills every answer once.",
+            "A DFS walk from each person recomputes shared reachable sets, O(v(v + e)); memoized recursion also works but needs visited handling."),
+        FrontierEntry(
+            typeof(FrequenciesOfShortestSupersequencesSolution),
+            "Kahn's topological sort serves as an acyclicity oracle for subsets of doubled letters",
+            "Report frequency vectors of shortest common supersequences for small precedence graphs",
+            "O(2^letters × (v + e)) time, O(letters + e) space",
+            "A doubled letter breaks cycles in the precedence graph, so enumerating subsets and testing acyclicity by Kahn's algorithm finds the minimum doubled sets.",
+            "DFS cycle checking per subset is equivalent; enumerating supersequence strings directly is exponential in word count and length."),
+        FrontierEntry(
+            typeof(CourseScheduleIVSolution),
+            "Per-query BFS over the prerequisite graph from each queried prerequisite",
+            "Answer prerequisite reachability queries between course pairs",
+            "O(queries × (v + e)) time, O(v + e) space",
+            "Each query asks whether one node reaches another in a DAG, which a bounded breadth-first traversal from the source answers directly without materializing all pairs.",
+            "Computing transitive closure once by Floyd-Warshall answers all queries in O(1) after O(v^3) preprocessing; the per-query BFS wins when queries are sparse."),
+        FrontierEntry(
+            typeof(CollectCoinsInATreeSolution),
+            "Queue-driven leaf trimming peels coinless leaves, then two unconditional layers from the pruned tree, leaving the minimal traversal edges",
+            "Count the edges needed to collect all coins and return to the start in a tree",
+            "O(v) time, O(v) space",
+            "Coinless leaves can never be useful, and the radius-2 free collection lets the outer two layers also drop; queue-based peeling finds all prunable leaves in linear time.",
+            "Rescanning all leaves in rounds can be quadratic on a path; computing subtree coin counts by DFS gives the same core tree directly."),
     ];
 
     internal static ProblemSpecialization? Of(Type solutionType) =>

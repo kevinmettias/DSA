@@ -326,6 +326,42 @@ strategies whose code reaches it, or both.
   - constraints: m == mat.length; n == mat[i].length; 1 <= m, n <= 10^4; 1 <= m * n <= 10^4; mat[i][j] is either 0 or 1.; There is at least one 0 in mat.
   - `UpdateMatrixByMultiSourceBfs` [no role] — judged 67, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+- **[All Ancestors of a Node in a Directed Acyclic Graph](../Problems/all-ancestors-of-a-node-in-a-directed-acyclic-graph.md)** (`all-ancestors-of-a-node-in-a-directed-acyclic-graph`)
+  - constraints: 1 <= n <= 1000; 0 <= edges.length <= min(2000, n * (n - 1) / 2); edges[i].length == 2; 0 <= fromi, toi <= n - 1; fromi != toi; There are no duplicate edges.; The graph is directed and acyclic.
+  - `GetAncestorsByTopologicalDpPass` [no role] — judged 62, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
+
+- **[Build a Matrix With Conditions](../Problems/build-a-matrix-with-conditions.md)** (`build-a-matrix-with-conditions`)
+  - constraints: 2 <= k <= 400; 1 <= rowConditions.length, colConditions.length <= 10^4; rowConditions[i].length == colConditions[i].length == 2; 1 <= abovei, belowi, lefti, righti <= k; abovei != belowi; lefti != righti
+  - `BuildMatrixByKahnsTopologicalSort` [no role] — judged 85, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Collect Coins in a Tree](../Problems/collect-coins-in-a-tree.md)** (`collect-coins-in-a-tree`)
+  - constraints: n == coins.length; 1 <= n <= 3 * 10^4; 0 <= coins[i] <= 1; edges.length == n - 1; edges[i].length == 2; 0 <= ai, bi < n; ai != bi; edges represents a valid tree.
+  - `MinEdgesByLeafQueue` [no role] — judged 56, differential 0, execution only 0, not applicable 0, skipped 9, failed 0
+
+- **[Course Schedule II](../Problems/course-schedule-ii.md)** (`course-schedule-ii`)
+  - constraints: 1 <= numCourses <= 2000; 0 <= prerequisites.length <= numCourses * (numCourses - 1); prerequisites[i].length == 2; 0 <= ai, bi < numCourses; ai != bi; All the pairs [ai, bi] are distinct.
+  - `FindOrderByKahnsTopologicalSort` [no role] — judged 91, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Course Schedule IV](../Problems/course-schedule-iv.md)** (`course-schedule-iv`)
+  - constraints: 2 <= numCourses <= 100; 0 <= prerequisites.length <= (numCourses * (numCourses - 1) / 2); prerequisites[i].length == 2; 0 <= ai, bi <= numCourses - 1; ai != bi; All the pairs [ai, bi] are unique.; The prerequisites graph has no cycles.; 1 <= queries.length <= 10^4; 0 <= ui, vi <= numCourses - 1; ui != vi
+  - `CheckIfPrerequisiteByBreadthFirstSearchPerQuery` [no role] — judged 181, differential 3, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Find All Possible Recipes from Given Supplies](../Problems/find-all-possible-recipes-from-given-supplies.md)** (`find-all-possible-recipes-from-given-supplies`)
+  - constraints: n == recipes.length == ingredients.length; 1 <= n <= 100; 1 <= ingredients[i].length, supplies.length <= 100; 1 <= recipes[i].length, ingredients[i][j].length, supplies[k].length <= 10; recipes[i], ingredients[i][j], and supplies[k] consist only of lowercase English letters.; All the values of recipes and supplies combined are unique.; Each ingredients[i] does not contain any duplicate values.
+  - `FindAllRecipesByKahnsAlgorithm` [no role] — judged 68, differential 0, execution only 0, not applicable 0, skipped 35, failed 0
+
+- **[Frequencies of Shortest Supersequences](../Problems/frequencies-of-shortest-supersequences.md)** (`frequencies-of-shortest-supersequences`)
+  - constraints: 1 <= words.length <= 256; words[i].length == 2; All strings in words will altogether be composed of no more than 16 unique lowercase letters.; All strings in words are unique.
+  - `SupersequenceFrequenciesByTopologicalSort` [no role] — judged 107, differential 0, execution only 0, not applicable 0, skipped 19, failed 0
+
+- **[Largest Color Value in a Directed Graph](../Problems/largest-color-value-in-a-directed-graph.md)** (`largest-color-value-in-a-directed-graph`)
+  - constraints: n == colors.length; m == edges.length; 1 <= n <= 10^5; 0 <= m <= 10^5; colors consists of lowercase English letters.; 0 <= aj, bj < n
+  - `LargestPathValueByKahnsTopologicalSort` [no role] — judged 84, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Loud and Rich](../Problems/loud-and-rich.md)** (`loud-and-rich`)
+  - constraints: n == quiet.length; 1 <= n <= 500; 0 <= quiet[i] < n; All the values of quiet are unique.; 0 <= richer.length <= n * (n - 1) / 2; 0 <= ai, bi < n; ai != bi; All the pairs of richer are unique.; The observations in richer are all logically consistent.
+  - `QuietestByTopologicalDpPass` [no role] — judged 93, differential 0, execution only 0, not applicable 0, skipped 7, failed 0
+
 - **[Minimum Genetic Mutation](../Problems/minimum-genetic-mutation.md)** (`minimum-genetic-mutation`)
   - constraints: 0 <= bank.length <= 10; startGene.length == endGene.length == bank[i].length == 8; startGene, endGene, and bank[i] consist of only the characters ['A', 'C', 'G', 'T'].
   - `MinMutationByReduceGraph` [no role] — judged 58, differential 0, execution only 0, not applicable 0, skipped 23, failed 0
@@ -346,6 +382,10 @@ strategies whose code reaches it, or both.
   - constraints: m == heights.length; n == heights[r].length; 1 <= m, n <= 200; 0 <= heights[r][c] <= 10^5
   - `FindCellsByMultiSourceFloodFill` [no role] — judged 61, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+- **[Parallel Courses III](../Problems/parallel-courses-iii.md)** (`parallel-courses-iii`)
+  - constraints: 1 <= n <= 5 * 10^4; 0 <= relations.length <= min(n * (n - 1) / 2, 5 * 10^4); relations[j].length == 2; 1 <= prevCoursej, nextCoursej <= n; prevCoursej != nextCoursej; All the pairs [prevCoursej, nextCoursej] are unique.; time.length == n; 1 <= time[i] <= 10^4; The given graph is a directed acyclic graph.
+  - `MinimumTimeByKahnsTopologicalSortDp` [no role] — judged 60, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 - **[Rotting Oranges](../Problems/rotting-oranges.md)** (`rotting-oranges`)
   - constraints: m == grid.length; n == grid[i].length; 1 <= m, n <= 10; grid[i][j] is 0, 1, or 2.
   - `OrangesRottingByMultiSourceBfs` [no role] — judged 96, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
@@ -357,6 +397,14 @@ strategies whose code reaches it, or both.
 - **[Sliding Puzzle](../Problems/sliding-puzzle.md)** (`sliding-puzzle`)
   - constraints: board.length == 2; board[i].length == 3; 0 <= board[i][j] <= 5; Each value board[i][j] is unique.
   - `MinMovesByReduceGraph` [no role] — judged 78, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Sort Items by Groups Respecting Dependencies](../Problems/sort-items-by-groups-respecting-dependencies.md)** (`sort-items-by-groups-respecting-dependencies`)
+  - constraints: 1 <= m <= n <= 3 * 10^4; group.length == beforeItems.length == n; -1 <= group[i] <= m - 1; 0 <= beforeItems[i].length <= n - 1; 0 <= beforeItems[i][j] <= n - 1; i != beforeItems[i][j]; beforeItems[i] does not contain duplicates elements.
+  - `SortItemsByKahnsTopologicalSort` [no role] — judged 72, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Strange Printer II](../Problems/strange-printer-ii.md)** (`strange-printer-ii`)
+  - constraints: m == targetGrid.length; n == targetGrid[i].length; 1 <= m, n <= 60; 1 <= targetGrid[row][col] <= 60
+  - `IsPrintableByKahnsTopologicalSort` [no role] — judged 65, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Surrounded Regions](../Problems/surrounded-regions.md)** (`surrounded-regions`)
   - constraints: m == board.length; n == board[i].length; 1 <= m, n <= 200; board[i][j] is 'X' or 'O'.
