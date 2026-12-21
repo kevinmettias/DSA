@@ -598,6 +598,18 @@ using DSAExperimentation.LeetCode.Solutions.MinimumNumberOfValidStringsToFormTar
 using DSAExperimentation.LeetCode.Solutions.CompleteBinaryTreeInserter;
 using DSAExperimentation.LeetCode.Solutions.WaterAndJugProblem;
 using DSAExperimentation.LeetCode.Solutions.OperationsOnTree;
+using DSAExperimentation.LeetCode.Solutions.MaximalRectangle;
+using DSAExperimentation.LeetCode.Solutions.MaximumBinaryTree;
+using DSAExperimentation.LeetCode.Solutions.MaximumScoreOfAGoodSubarray;
+using DSAExperimentation.LeetCode.Solutions.OneThreeTwoPattern;
+using DSAExperimentation.LeetCode.Solutions.FindMaximumNonDecreasingArrayLength;
+using DSAExperimentation.LeetCode.Solutions.FindTheNumberOfSubarraysWhereBoundaryElementsAreMaximum;
+using DSAExperimentation.LeetCode.Solutions.CountBowlSubarrays;
+using DSAExperimentation.LeetCode.Solutions.CarFleet;
+using DSAExperimentation.LeetCode.Solutions.CarFleetII;
+using DSAExperimentation.LeetCode.Solutions.MaximumWidthRamp;
+using DSAExperimentation.LeetCode.Solutions.NextGreaterElementIV;
+using DSAExperimentation.LeetCode.Solutions.SubarrayWithElementsGreaterThanVaryingThreshold;
 
 namespace DSAExperimentation.Learning.Model;
 
@@ -4603,6 +4615,90 @@ internal static class ProblemSpecializations
             "O(subtree size) per upgrade, O(n) space",
             "An upgrade requires no locked descendants and at least one locked ancestor, both answered by tree traversals over parent and child links.",
             "Whole-tree scans per operation are O(n); Euler tour intervals would make descendant checks O(log n) with extra maintenance."),
+        CandidateDominanceEntry(
+            typeof(MaximalRectangleSolution),
+            "Each row's consecutive-one heights feed the largest-rectangle histogram stack; the maximum over rows is the answer",
+            "Find the largest all-ones rectangle in a binary matrix",
+            "O(rows × cols) time, O(cols) space",
+            "A rectangle bottom-aligned to a row is a histogram rectangle of that row's heights, so one histogram-span sweep per row checks all candidates.",
+            "Scanning every row pair and column run is O(rows × cols^2) or worse; enumerating every rectangle explicitly is O(rows^2 × cols^2)."),
+        CandidateDominanceEntry(
+            typeof(MaximumBinaryTreeSolution),
+            "Monotone decreasing stack builds the Cartesian tree while popping smaller roots under the arriving larger value",
+            "Construct the maximum binary tree from distinct node values",
+            "O(n) time, O(n) space",
+            "The maximum Cartesian tree's parent links are exactly the nearest greater elements on both sides, which a dominance stack assigns during one pass.",
+            "Recursive maximum rescans are O(n^2); divide-and-conquer with a sparse maximum table is O(n log n)."),
+        CandidateDominanceEntry(
+            typeof(MaximumScoreOfAGoodSubarraySolution),
+            "Monotone increasing stack finds each element's nearest smaller boundaries; only spans covering the required index contribute",
+            "Maximize min(nums[l..r]) times length over subarrays containing a fixed index",
+            "O(n) time, O(n) space",
+            "For each candidate minimum, its maximal span is fixed by nearest smaller neighbors, and a span containing the required index yields the best length for that minimum.",
+            "Expanding outward from the required index per candidate minimum is O(n^2); brute-force over all intervals is cubic."),
+        CandidateDominanceEntry(
+            typeof(SubarrayWithElementsGreaterThanVaryingThresholdSolution),
+            "Sliding minimum window checks whether a window of length k has minimum exceeding threshold / k",
+            "Find a subarray whose minimum exceeds threshold divided by its length",
+            "O(n) time, O(n) space",
+            "The condition min × length > threshold reduces to checking the longest contiguous span above each minimum, exactly a dominance span query.",
+            "Union-find adding indices in decreasing value order finds spans in O(n log n); brute-force over start and length is O(n^2)."),
+        CandidateDominanceEntry(
+            typeof(OneThreeTwoPatternSolution),
+            "Right-to-left monotone decreasing stack tracks candidate middle values while the prefix minimum acts as the one",
+            "Detect whether an array contains a 132-looking subsequence",
+            "O(n) time, O(n) space",
+            "Scanning right to left, a decreasing stack exposes larger middle candidates when a smaller middle is popped, and the prefix minimum tests the remaining condition.",
+            "Nested loops over triples are O(n^3); fixing the middle and scanning both sides is O(n^2)."),
+        CandidateDominanceEntry(
+            typeof(FindMaximumNonDecreasingArrayLengthSolution),
+            "Monotone stack maintains prefix-block boundaries while binary search locates the best previous non-decreasing block partition",
+            "Maximize the number of non-decreasing-sum blocks obtained by merging subarrays",
+            "O(n log n) time, O(n) space",
+            "The DP recurrence chooses the earliest feasible previous prefix via prefix minima and stack-stored block sums, which the monotone structure narrows for binary search.",
+            "Brute-force DP over all prior block boundaries is O(n^2); checking every partition is exponential."),
+        CandidateDominanceEntry(
+            typeof(FindTheNumberOfSubarraysWhereBoundaryElementsAreMaximumSolution),
+            "Monotone decreasing stack counts runs of equal maximal boundaries between larger elements",
+            "Count subarrays whose first and last elements both equal the subarray maximum",
+            "O(n) time, O(n) space",
+            "A valid subarray cannot cross an element larger than its endpoints, so stacks of unresolved maxima count matching boundary pairs within each dominance block.",
+            "Enumerating endpoints and scanning interiors for the maximum is O(n^3); expanding from every left endpoint is O(n^2)."),
+        CandidateDominanceEntry(
+            typeof(CountBowlSubarraysSolution),
+            "Monotone stack finds for each element the nearest strictly greater neighbors that bound valid bowl endpoints",
+            "Count subarrays whose endpoint minimum exceeds all interior elements",
+            "O(n) time, O(n) space",
+            "A bowl's endpoints must sit adjacent to a greater interior peak; nearest-greater boundaries from a dominance stack determine the valid endpoint count for each peak.",
+            "Pairwise endpoint scan with an interior maximum check is O(n^3); fixing endpoints and extending is O(n^2)."),
+        CandidateDominanceEntry(
+            typeof(CarFleetSolution),
+            "Sort cars nearest the target first and maintain a monotone decreasing stack of fleet arrival times",
+            "Count car fleets reaching a target on a single-lane road",
+            "O(n log n) time, O(n) space",
+            "A car catches the fleet ahead if its arrival time is no later, so a stack of fleet times merges dominated arrival times as cars are processed nearest-first.",
+            "Recomputing the maximum arrival time for each car is O(n^2); simulating collisions in time order needs event handling."),
+        CandidateDominanceEntry(
+            typeof(CarFleetIISolution),
+            "Monotone stack of cars ahead with increasing collision times determines each car's first collision via dominance",
+            "Compute each car's first collision time in single-lane traffic",
+            "O(n) time, O(n) space",
+            "A car ahead that collides earlier or is slower than a nearer candidate is dominated; the stack retains only cars that can be the next collision partner.",
+            "Brute-force scanning ahead per car is O(n^2); event simulation with a heap is O(n log n)."),
+        CandidateDominanceEntry(
+            typeof(MaximumWidthRampSolution),
+            "Monotone decreasing candidate-start stack scanned from the right finds the widest valid ramp",
+            "Find the maximum width ramp where nums[i] <= nums[j]",
+            "O(n) time, O(n) space",
+            "Only prefix minima can start a maximal-width ramp, and scanning from the right pops each start once when a qualifying endpoint appears.",
+            "Pairwise comparison is O(n^2); sorting indices and tracking the smallest index is O(n log n)."),
+        CandidateDominanceEntry(
+            typeof(NextGreaterElementIVSolution),
+            "Two monotone decreasing stacks distribute each arriving greater value to indices awaiting their first and second greater elements",
+            "Find each element's second greater element",
+            "O(n) time, O(n) space",
+            "An index's first greater arrival pops it from the first stack into a holding area ordered for the next value; the second arrival pops it permanently from the second stack.",
+            "Scanning forward for two greater elements per index is O(n^2); sorting with a segment tree is O(n log n)."),
     ];
 
     internal static ProblemSpecialization? Of(Type solutionType) =>

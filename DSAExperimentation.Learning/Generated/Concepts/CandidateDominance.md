@@ -179,6 +179,18 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= heights.length <= 10^5; 0 <= heights[i] <= 10^4
   - `LargestRectangleAreaByMonotonicStack` [no role] — judged 96, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+- **[Maximal Rectangle](../Problems/maximal-rectangle.md)** (`maximal-rectangle`)
+  - constraints: rows == matrix.length; cols == matrix[i].length; 1 <= rows, cols <= 200; matrix[i][j] is '0' or '1'.
+  - `MaximalRectangleAreaByRowHistogramStack` [no role] — judged 65, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Maximum Binary Tree](../Problems/maximum-binary-tree.md)** (`maximum-binary-tree`)
+  - constraints: 1 <= nums.length <= 1000; 0 <= nums[i] <= 1000; All integers in nums are unique.
+  - `ConstructByMonotonicStack` [no role] — judged 113, differential 0, execution only 0, not applicable 0, skipped 5, failed 0
+
+- **[Maximum Score of a Good Subarray](../Problems/maximum-score-of-a-good-subarray.md)** (`maximum-score-of-a-good-subarray`)
+  - constraints: 1 <= nums.length <= 10^5; 1 <= nums[i] <= 2 * 10^4; 0 <= k < nums.length
+  - `MaximumScoreByMonotonicStackBoundaries` [no role] — judged 95, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 - **[Maximum and Minimum Sums of at Most Size K Subarrays](../Problems/maximum-and-minimum-sums-of-at-most-size-k-subarrays.md)** (`maximum-and-minimum-sums-of-at-most-size-k-subarrays`)
   - constraints: 1 <= nums.length <= 80000; 1 <= k <= nums.length; -10^6 <= nums[i] <= 10^6
   - `SumByMonotonicStackContribution` [no role] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
@@ -190,6 +202,10 @@ strategies whose code reaches it, or both.
 - **[Minimum Operations to Convert All Elements to Zero](../Problems/minimum-operations-to-convert-all-elements-to-zero.md)** (`minimum-operations-to-convert-all-elements-to-zero`)
   - constraints: 1 <= n == nums.length <= 10^5; 0 <= nums[i] <= 10^5
   - `MinOperationsByMonotonicStack` [no role] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Subarray With Elements Greater Than Varying Threshold](../Problems/subarray-with-elements-greater-than-varying-threshold.md)** (`subarray-with-elements-greater-than-varying-threshold`)
+  - constraints: 1 <= nums.length <= 10^5; 1 <= nums[i], threshold <= 10^9
+  - `ValidSubarraySizeByWindowMinimumScan` [no role] — judged 104, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
 
 - **[Sum of Subarray Minimums](../Problems/sum-of-subarray-minimums.md)** (`sum-of-subarray-minimums`)
   - constraints: 1 <= arr.length <= 3 * 10^4; 1 <= arr[i] <= 3 * 10^4
@@ -231,6 +247,22 @@ strategies whose code reaches it, or both.
 
 ### Next-greater resolution
 
+- **[132 Pattern](../Problems/132-pattern.md)** (`132-pattern`)
+  - constraints: n == nums.length; 1 <= n <= 2 * 10^5; -10^9 <= nums[i] <= 10^9
+  - `HasPatternByMonotonicStack` [no role] — judged 139, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Car Fleet](../Problems/car-fleet.md)** (`car-fleet`)
+  - constraints: n == position.length == speed.length; 1 <= n <= 10^5; 0 < target <= 10^6; 0 <= position[i] < target; All the values of position are unique.; 0 < speed[i] <= 10^6
+  - `CountFleetsByMonotonicStackSweep` [no role] — judged 121, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
+
+- **[Car Fleet II](../Problems/car-fleet-ii.md)** (`car-fleet-ii`)
+  - constraints: 1 <= cars.length <= 10^5; 1 <= positioni, speedi <= 10^6; positioni < positioni+1
+  - `GetCollisionTimesByMonotonicStack` [no role] — judged 90, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
+
+- **[Count Bowl Subarrays](../Problems/count-bowl-subarrays.md)** (`count-bowl-subarrays`)
+  - constraints: 3 <= nums.length <= 10^5; 1 <= nums[i] <= 10^9; nums consists of distinct elements.
+  - `CountBowlsByMonotonicStack` [no role] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 - **[Daily Temperatures](../Problems/daily-temperatures.md)** (`daily-temperatures`)
   - constraints: 1 <= temperatures.length <= 10^5; 30 <= temperatures[i] <= 100
   - `WaitDaysByMonotonicStackSweep` [no role] — judged 75, differential 0, execution only 0, not applicable 0, skipped 32, failed 0
@@ -239,9 +271,21 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= prices.length <= 500; 1 <= prices[i] <= 1000
   - `FinalPricesByMonotonicStack` [no role] — judged 107, differential 0, execution only 0, not applicable 0, skipped 7, failed 0
 
+- **[Find Maximum Non-decreasing Array Length](../Problems/find-maximum-non-decreasing-array-length.md)** (`find-maximum-non-decreasing-array-length`)
+  - constraints: 1 <= nums.length <= 10^5; 1 <= nums[i] <= 10^5
+  - `FindMaxLengthByMonotonicStackBinarySearch` [no role] — judged 107, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Find the Number of Subarrays Where Boundary Elements Are Maximum](../Problems/find-the-number-of-subarrays-where-boundary-elements-are-maximum.md)** (`find-the-number-of-subarrays-where-boundary-elements-are-maximum`)
+  - constraints: 1 <= nums.length <= 10^5; 1 <= nums[i] <= 10^9
+  - `CountByMonotonicStack` [no role] — judged 107, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 - **[Maximum Balanced Shipments](../Problems/maximum-balanced-shipments.md)** (`maximum-balanced-shipments`)
   - constraints: none stated
   - `MaxBalancedShipmentsByPreviousGreaterStack` [no role] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Maximum Width Ramp](../Problems/maximum-width-ramp.md)** (`maximum-width-ramp`)
+  - constraints: 2 <= nums.length <= 5 * 10^4; 0 <= nums[i] <= 5 * 10^4
+  - `MaxWidthRampByCandidateStack` [no role] — judged 67, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
 
 - **[Next Greater Element I](../Problems/next-greater-element-i.md)** (`next-greater-element-i`)
   - constraints: 1 <= nums1.length <= nums2.length <= 1000; 0 <= nums1[i], nums2[i] <= 10^4; All integers in nums1 and nums2 are unique.; All the integers of nums1 also appear in nums2.
@@ -250,6 +294,10 @@ strategies whose code reaches it, or both.
 - **[Next Greater Element II](../Problems/next-greater-element-ii.md)** (`next-greater-element-ii`)
   - constraints: 1 <= nums.length <= 10^4; -10^9 <= nums[i] <= 10^9
   - `NextGreaterElementsByMonotonicStack` [no role] — judged 122, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Next Greater Element IV](../Problems/next-greater-element-iv.md)** (`next-greater-element-iv`)
+  - constraints: 1 <= nums.length <= 10^5; 0 <= nums[i] <= 10^9
+  - `SecondGreaterElementByTwoMonotonicStacks` [no role] — judged 206, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Next Greater Node In Linked List](../Problems/next-greater-node-in-linked-list.md)** (`next-greater-node-in-linked-list`)
   - constraints: The number of nodes in the list is n.; 1 <= n <= 10^4; 1 <= Node.val <= 10^9

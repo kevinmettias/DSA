@@ -572,6 +572,18 @@ using DSAExperimentation.LeetCode.Solutions.MinimumNumberOfValidStringsToFormTar
 using DSAExperimentation.LeetCode.Solutions.CompleteBinaryTreeInserter;
 using DSAExperimentation.LeetCode.Solutions.WaterAndJugProblem;
 using DSAExperimentation.LeetCode.Solutions.OperationsOnTree;
+using DSAExperimentation.LeetCode.Solutions.MaximalRectangle;
+using DSAExperimentation.LeetCode.Solutions.MaximumBinaryTree;
+using DSAExperimentation.LeetCode.Solutions.MaximumScoreOfAGoodSubarray;
+using DSAExperimentation.LeetCode.Solutions.OneThreeTwoPattern;
+using DSAExperimentation.LeetCode.Solutions.FindMaximumNonDecreasingArrayLength;
+using DSAExperimentation.LeetCode.Solutions.FindTheNumberOfSubarraysWhereBoundaryElementsAreMaximum;
+using DSAExperimentation.LeetCode.Solutions.CountBowlSubarrays;
+using DSAExperimentation.LeetCode.Solutions.CarFleet;
+using DSAExperimentation.LeetCode.Solutions.CarFleetII;
+using DSAExperimentation.LeetCode.Solutions.MaximumWidthRamp;
+using DSAExperimentation.LeetCode.Solutions.NextGreaterElementIV;
+using DSAExperimentation.LeetCode.Solutions.SubarrayWithElementsGreaterThanVaryingThreshold;
 using DSAExperimentation.LeetCode.Solutions.IPO;
 using DSAExperimentation.LeetCode.Solutions.KClosestPointsToOrigin;
 using DSAExperimentation.LeetCode.Solutions.KthLargestElement;
@@ -2120,6 +2132,30 @@ internal static class CuratedProblemApplications
         "DSAExperimentation.LeetCode.Solutions/WaterAndJugProblem/WaterAndJugProblemSolution.cs";
     private const string OperationsOnTreeSource =
         "DSAExperimentation.LeetCode.Solutions/OperationsOnTree/OperationsOnTreeSolution.cs";
+    private const string MaximalRectangleSource =
+        "DSAExperimentation.LeetCode.Solutions/MaximalRectangle/MaximalRectangleSolution.cs";
+    private const string MaxBinaryTreeSource =
+        "DSAExperimentation.LeetCode.Solutions/MaximumBinaryTree/MaximumBinaryTreeSolution.cs";
+    private const string GoodSubarrayScoreSource =
+        "DSAExperimentation.LeetCode.Solutions/MaximumScoreOfAGoodSubarray/MaximumScoreOfAGoodSubarraySolution.cs";
+    private const string OneThreeTwoSource =
+        "DSAExperimentation.LeetCode.Solutions/OneThreeTwoPattern/OneThreeTwoPatternSolution.cs";
+    private const string MaxNonDecreasingLengthSource =
+        "DSAExperimentation.LeetCode.Solutions/FindMaximumNonDecreasingArrayLength/FindMaximumNonDecreasingArrayLengthSolution.cs";
+    private const string BoundaryMaxSubarraysSource =
+        "DSAExperimentation.LeetCode.Solutions/FindTheNumberOfSubarraysWhereBoundaryElementsAreMaximum/FindTheNumberOfSubarraysWhereBoundaryElementsAreMaximumSolution.cs";
+    private const string BowlSubarraysSource =
+        "DSAExperimentation.LeetCode.Solutions/CountBowlSubarrays/CountBowlSubarraysSolution.cs";
+    private const string CarFleetSource =
+        "DSAExperimentation.LeetCode.Solutions/CarFleet/CarFleetSolution.cs";
+    private const string CarFleetIISource =
+        "DSAExperimentation.LeetCode.Solutions/CarFleetII/CarFleetIISolution.cs";
+    private const string WidthRampSource =
+        "DSAExperimentation.LeetCode.Solutions/MaximumWidthRamp/MaximumWidthRampSolution.cs";
+    private const string SecondGreaterSource =
+        "DSAExperimentation.LeetCode.Solutions/NextGreaterElementIV/NextGreaterElementIVSolution.cs";
+    private const string ThresholdSubarraySource =
+        "DSAExperimentation.LeetCode.Solutions/SubarrayWithElementsGreaterThanVaryingThreshold/SubarrayWithElementsGreaterThanVaryingThresholdSolution.cs";
 
     internal static IReadOnlyList<Relationship> All { get; } =
     [
@@ -5266,6 +5302,72 @@ internal static class CuratedProblemApplications
             typeof(FrontierExploration),
             FrontierExploration.DepthOrder,
             OperationsOnTreeSource),
+        Relationship.ReducesTo(
+            (typeof(MaximalRectangleSolution), nameof(MaximalRectangleSolution.MaximalRectangleAreaByRowHistogramStack)),
+            typeof(CandidateDominance),
+            CandidateDominance.HistogramSpan,
+            MaximalRectangleSource),
+        Relationship.ReducesTo(
+            (typeof(MaximumBinaryTreeSolution),
+                nameof(MaximumBinaryTreeSolution.ConstructByMonotonicStack)),
+            typeof(CandidateDominance),
+            CandidateDominance.HistogramSpan,
+            MaxBinaryTreeSource),
+        Relationship.ReducesTo(
+            (typeof(MaximumScoreOfAGoodSubarraySolution),
+                nameof(MaximumScoreOfAGoodSubarraySolution.MaximumScoreByMonotonicStackBoundaries)),
+            typeof(CandidateDominance),
+            CandidateDominance.HistogramSpan,
+            GoodSubarrayScoreSource),
+        Relationship.ReducesTo(
+            (typeof(SubarrayWithElementsGreaterThanVaryingThresholdSolution),
+                nameof(SubarrayWithElementsGreaterThanVaryingThresholdSolution.ValidSubarraySizeByWindowMinimumScan)),
+            typeof(CandidateDominance),
+            CandidateDominance.HistogramSpan,
+            ThresholdSubarraySource),
+        Relationship.ReducesTo(
+            (typeof(OneThreeTwoPatternSolution), nameof(OneThreeTwoPatternSolution.HasPatternByMonotonicStack)),
+            typeof(CandidateDominance),
+            CandidateDominance.NextGreaterResolution,
+            OneThreeTwoSource),
+        Relationship.ReducesTo(
+            (typeof(FindMaximumNonDecreasingArrayLengthSolution),
+                nameof(FindMaximumNonDecreasingArrayLengthSolution.FindMaxLengthByMonotonicStackBinarySearch)),
+            typeof(CandidateDominance),
+            CandidateDominance.NextGreaterResolution,
+            MaxNonDecreasingLengthSource),
+        Relationship.ReducesTo(
+            (typeof(FindTheNumberOfSubarraysWhereBoundaryElementsAreMaximumSolution),
+                nameof(FindTheNumberOfSubarraysWhereBoundaryElementsAreMaximumSolution.CountByMonotonicStack)),
+            typeof(CandidateDominance),
+            CandidateDominance.NextGreaterResolution,
+            BoundaryMaxSubarraysSource),
+        Relationship.ReducesTo(
+            (typeof(CountBowlSubarraysSolution), nameof(CountBowlSubarraysSolution.CountBowlsByMonotonicStack)),
+            typeof(CandidateDominance),
+            CandidateDominance.NextGreaterResolution,
+            BowlSubarraysSource),
+        Relationship.ReducesTo(
+            (typeof(CarFleetSolution), nameof(CarFleetSolution.CountFleetsByMonotonicStackSweep)),
+            typeof(CandidateDominance),
+            CandidateDominance.NextGreaterResolution,
+            CarFleetSource),
+        Relationship.ReducesTo(
+            (typeof(CarFleetIISolution), nameof(CarFleetIISolution.GetCollisionTimesByMonotonicStack)),
+            typeof(CandidateDominance),
+            CandidateDominance.NextGreaterResolution,
+            CarFleetIISource),
+        Relationship.ReducesTo(
+            (typeof(MaximumWidthRampSolution), nameof(MaximumWidthRampSolution.MaxWidthRampByCandidateStack)),
+            typeof(CandidateDominance),
+            CandidateDominance.NextGreaterResolution,
+            WidthRampSource),
+        Relationship.ReducesTo(
+            (typeof(NextGreaterElementIVSolution),
+                nameof(NextGreaterElementIVSolution.SecondGreaterElementByTwoMonotonicStacks)),
+            typeof(CandidateDominance),
+            CandidateDominance.NextGreaterResolution,
+            SecondGreaterSource),
     ];
 
     private static Relationship Memoized(

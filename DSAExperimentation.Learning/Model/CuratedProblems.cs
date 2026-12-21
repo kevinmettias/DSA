@@ -572,6 +572,18 @@ using DSAExperimentation.LeetCode.Solutions.MinimumNumberOfValidStringsToFormTar
 using DSAExperimentation.LeetCode.Solutions.CompleteBinaryTreeInserter;
 using DSAExperimentation.LeetCode.Solutions.WaterAndJugProblem;
 using DSAExperimentation.LeetCode.Solutions.OperationsOnTree;
+using DSAExperimentation.LeetCode.Solutions.MaximalRectangle;
+using DSAExperimentation.LeetCode.Solutions.MaximumBinaryTree;
+using DSAExperimentation.LeetCode.Solutions.MaximumScoreOfAGoodSubarray;
+using DSAExperimentation.LeetCode.Solutions.OneThreeTwoPattern;
+using DSAExperimentation.LeetCode.Solutions.FindMaximumNonDecreasingArrayLength;
+using DSAExperimentation.LeetCode.Solutions.FindTheNumberOfSubarraysWhereBoundaryElementsAreMaximum;
+using DSAExperimentation.LeetCode.Solutions.CountBowlSubarrays;
+using DSAExperimentation.LeetCode.Solutions.CarFleet;
+using DSAExperimentation.LeetCode.Solutions.CarFleetII;
+using DSAExperimentation.LeetCode.Solutions.MaximumWidthRamp;
+using DSAExperimentation.LeetCode.Solutions.NextGreaterElementIV;
+using DSAExperimentation.LeetCode.Solutions.SubarrayWithElementsGreaterThanVaryingThreshold;
 using DSAExperimentation.LeetCode.Solutions.IPO;
 using DSAExperimentation.LeetCode.Solutions.KClosestPointsToOrigin;
 using DSAExperimentation.LeetCode.Solutions.KthLargestElement;
@@ -1187,5 +1199,17 @@ internal static class CuratedProblems
         typeof(CompleteBinaryTreeInserterSolution),
         typeof(WaterAndJugProblemSolution),
         typeof(OperationsOnTreeSolution),
+        typeof(MaximalRectangleSolution),
+        typeof(MaximumBinaryTreeSolution),
+        typeof(MaximumScoreOfAGoodSubarraySolution),
+        typeof(OneThreeTwoPatternSolution),
+        typeof(FindMaximumNonDecreasingArrayLengthSolution),
+        typeof(FindTheNumberOfSubarraysWhereBoundaryElementsAreMaximumSolution),
+        typeof(CountBowlSubarraysSolution),
+        typeof(CarFleetSolution),
+        typeof(CarFleetIISolution),
+        typeof(MaximumWidthRampSolution),
+        typeof(NextGreaterElementIVSolution),
+        typeof(SubarrayWithElementsGreaterThanVaryingThresholdSolution),
     ];
 }
