@@ -17,8 +17,10 @@ test methods are `[Fact]` and `[Theory]` declarations; benchmarks are what Bench
 Textbook code welds algorithms to data structures: Dijkstra takes a `Graph`, and binary search
 takes an `int[]`. This library separates every structure along three independent axes, which
 are written up in [ARCHITECTURE.md](ARCHITECTURE.md) (the rules in force); measurements and
-generated-code inspections are in [ARCHITECTURE-EVIDENCE.md](ARCHITECTURE-EVIDENCE.md), and how the
-rules changed is in [ARCHITECTURE-HISTORY.md](ARCHITECTURE-HISTORY.md). The active work ledger,
+generated-code inspections are in [ARCHITECTURE-EVIDENCE.md](ARCHITECTURE-EVIDENCE.md), how the
+rules changed is in [ARCHITECTURE-HISTORY.md](ARCHITECTURE-HISTORY.md), worked examples are in
+[ARCHITECTURE-EXAMPLES.md](ARCHITECTURE-EXAMPLES.md), and folder/type inventories are in
+[ARCHITECTURE-INVENTORY.md](ARCHITECTURE-INVENTORY.md). The active work ledger,
 owner queue and recorded objectives are in [IMPROVEMENT-WORKLIST.md](IMPROVEMENT-WORKLIST.md); the
 closed phase ledgers and loop-decision history are in
 [IMPROVEMENT-WORKLIST-HISTORY.md](IMPROVEMENT-WORKLIST-HISTORY.md).

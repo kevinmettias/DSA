@@ -1,3 +1,5 @@
+# Architecture
+
 ## 1. Purpose
 
 This document states the rules that decide what a type in this repository is, where its file goes,
@@ -10,8 +12,9 @@ explains.
 This file states the rules in force and keeps every stable section number. The detailed
 measurements, run logs and generated-code inspections are in
 [ARCHITECTURE-EVIDENCE.md](ARCHITECTURE-EVIDENCE.md); how the rules changed and the migration
-decision log are in [ARCHITECTURE-HISTORY.md](ARCHITECTURE-HISTORY.md). The folder and type inventories are in
-[ARCHITECTURE-INVENTORY.md](ARCHITECTURE-INVENTORY.md). Work tracking is outside these companions:
+decision log are in [ARCHITECTURE-HISTORY.md](ARCHITECTURE-HISTORY.md). The folder and type
+inventories are in [ARCHITECTURE-INVENTORY.md](ARCHITECTURE-INVENTORY.md), and the worked examples
+are in [ARCHITECTURE-EXAMPLES.md](ARCHITECTURE-EXAMPLES.md). Work tracking is outside these companions:
 the active ledger, owner queue and recorded objectives are in
 [IMPROVEMENT-WORKLIST.md](IMPROVEMENT-WORKLIST.md), and the closed phase ledgers and loop-decision
 history are in [IMPROVEMENT-WORKLIST-HISTORY.md](IMPROVEMENT-WORKLIST-HISTORY.md). The companions
