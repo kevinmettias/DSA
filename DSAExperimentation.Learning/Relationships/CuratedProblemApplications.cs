@@ -26,6 +26,17 @@ using DSAExperimentation.LeetCode.Solutions.StoneGameII;
 using DSAExperimentation.LeetCode.Solutions.UniqueBinarySearchTrees;
 using DSAExperimentation.LeetCode.Solutions.UniquePaths;
 using DSAExperimentation.LeetCode.Solutions.WildcardMatching;
+using DSAExperimentation.LeetCode.Solutions.IntegerReplacement;
+using DSAExperimentation.LeetCode.Solutions.JumpGameV;
+using DSAExperimentation.LeetCode.Solutions.MinimumNumberOfDaysToEatNOranges;
+using DSAExperimentation.LeetCode.Solutions.New21Game;
+using DSAExperimentation.LeetCode.Solutions.NumberOfMusicPlaylists;
+using DSAExperimentation.LeetCode.Solutions.NumberOfWaysToReachAPositionAfterExactlyKSteps;
+using DSAExperimentation.LeetCode.Solutions.RegularExpressionMatching;
+using DSAExperimentation.LeetCode.Solutions.SoupServings;
+using DSAExperimentation.LeetCode.Solutions.StickersToSpellWord;
+using DSAExperimentation.LeetCode.Solutions.StoneGameIII;
+using DSAExperimentation.LeetCode.Solutions.WordBreakII;
 using DSAExperimentation.LeetCode.Solutions.IPO;
 using DSAExperimentation.LeetCode.Solutions.KClosestPointsToOrigin;
 using DSAExperimentation.LeetCode.Solutions.KthLargestElement;
@@ -134,6 +145,39 @@ internal static class CuratedProblemApplications
 
     private const string LastStoneWeightIISource =
         "DSAExperimentation.LeetCode.Solutions/LastStoneWeightII/LastStoneWeightIISolution.cs";
+
+    private const string RegularExpressionMatchingSource =
+        "DSAExperimentation.LeetCode.Solutions/RegularExpressionMatching/RegularExpressionMatchingSolution.cs";
+
+    private const string WordBreakIISource =
+        "DSAExperimentation.LeetCode.Solutions/WordBreakII/WordBreakIISolution.cs";
+
+    private const string StickersToSpellWordSource =
+        "DSAExperimentation.LeetCode.Solutions/StickersToSpellWord/StickersToSpellWordSolution.cs";
+
+    private const string SoupServingsSource =
+        "DSAExperimentation.LeetCode.Solutions/SoupServings/SoupServingsSolution.cs";
+
+    private const string IntegerReplacementSource =
+        "DSAExperimentation.LeetCode.Solutions/IntegerReplacement/IntegerReplacementSolution.cs";
+
+    private const string MinimumNumberOfDaysToEatNOrangesSource =
+        "DSAExperimentation.LeetCode.Solutions/MinimumNumberOfDaysToEatNOranges/MinimumNumberOfDaysToEatNOrangesSolution.cs";
+
+    private const string NumberOfWaysToReachAPositionSource =
+        "DSAExperimentation.LeetCode.Solutions/NumberOfWaysToReachAPositionAfterExactlyKSteps/NumberOfWaysToReachAPositionAfterExactlyKStepsSolution.cs";
+
+    private const string NumberOfMusicPlaylistsSource =
+        "DSAExperimentation.LeetCode.Solutions/NumberOfMusicPlaylists/NumberOfMusicPlaylistsSolution.cs";
+
+    private const string New21GameSource =
+        "DSAExperimentation.LeetCode.Solutions/New21Game/New21GameSolution.cs";
+
+    private const string StoneGameIIISource =
+        "DSAExperimentation.LeetCode.Solutions/StoneGameIII/StoneGameIIISolution.cs";
+
+    private const string JumpGameVSource =
+        "DSAExperimentation.LeetCode.Solutions/JumpGameV/JumpGameVSolution.cs";
 
     private const string HouseRobberIISource =
         "DSAExperimentation.LeetCode.Solutions/HouseRobberII/HouseRobberIISolution.cs";
@@ -345,6 +389,58 @@ internal static class CuratedProblemApplications
             (typeof(LastStoneWeightIISolution), nameof(LastStoneWeightIISolution.MinWeightByMemoizer)),
             MemoizedRecurrence.DictionaryStates,
             LastStoneWeightIISource),
+        Memoized(
+            (typeof(RegularExpressionMatchingSolution), nameof(RegularExpressionMatchingSolution.IsMatchByMemoization)),
+            MemoizedRecurrence.DictionaryStates,
+            RegularExpressionMatchingSource),
+        Memoized(
+            (typeof(WordBreakIISolution), nameof(WordBreakIISolution.SentencesByTrieMemoized)),
+            MemoizedRecurrence.DictionaryStates,
+            WordBreakIISource),
+        Relationship.ReducesTo(
+            (typeof(WordBreakIISolution), nameof(WordBreakIISolution.SentencesByTrieMemoized)),
+            typeof(PrefixKeyIndex),
+            PrefixKeyIndex.PackedSlots,
+            WordBreakIISource),
+        Memoized(
+            (typeof(StickersToSpellWordSolution), nameof(StickersToSpellWordSolution.MinStickersByMemoizedRecursion)),
+            MemoizedRecurrence.DictionaryStates,
+            StickersToSpellWordSource),
+        Memoized(
+            (typeof(SoupServingsSolution), nameof(SoupServingsSolution.ProbabilityByMemoizedRecursion)),
+            MemoizedRecurrence.DictionaryStates,
+            SoupServingsSource),
+        Memoized(
+            (typeof(IntegerReplacementSolution), nameof(IntegerReplacementSolution.MinStepsByMemoizedRecurrence)),
+            MemoizedRecurrence.DictionaryStates,
+            IntegerReplacementSource),
+        Memoized(
+            (typeof(MinimumNumberOfDaysToEatNOrangesSolution),
+                nameof(MinimumNumberOfDaysToEatNOrangesSolution.MinDaysByMemoizedRecurrence)),
+            MemoizedRecurrence.DictionaryStates,
+            MinimumNumberOfDaysToEatNOrangesSource),
+        Memoized(
+            (typeof(NumberOfWaysToReachAPositionAfterExactlyKStepsSolution),
+                nameof(NumberOfWaysToReachAPositionAfterExactlyKStepsSolution.NumberOfWaysByMemoizedRecursion)),
+            MemoizedRecurrence.DictionaryStates,
+            NumberOfWaysToReachAPositionSource),
+        Memoized(
+            (typeof(NumberOfMusicPlaylistsSolution),
+                nameof(NumberOfMusicPlaylistsSolution.CountMusicPlaylistsByMemoizedRecurrence)),
+            MemoizedRecurrence.DictionaryStates,
+            NumberOfMusicPlaylistsSource),
+        Memoized(
+            (typeof(New21GameSolution), nameof(New21GameSolution.ProbabilityByMemoizedRecursion)),
+            MemoizedRecurrence.DictionaryStates,
+            New21GameSource),
+        Memoized(
+            (typeof(StoneGameIIISolution), nameof(StoneGameIIISolution.WinnerByMemoizedRecursion)),
+            MemoizedRecurrence.DictionaryStates,
+            StoneGameIIISource),
+        Memoized(
+            (typeof(JumpGameVSolution), nameof(JumpGameVSolution.MaxIndicesVisitedByMemoizedDfs)),
+            MemoizedRecurrence.DictionaryStates,
+            JumpGameVSource),
 
         Relationship.ReducesTo(
             (typeof(ReplaceWordsSolution), nameof(ReplaceWordsSolution.ReplaceByTrieWalk)),

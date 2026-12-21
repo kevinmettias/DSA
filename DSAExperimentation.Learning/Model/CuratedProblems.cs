@@ -26,6 +26,17 @@ using DSAExperimentation.LeetCode.Solutions.StoneGameII;
 using DSAExperimentation.LeetCode.Solutions.UniqueBinarySearchTrees;
 using DSAExperimentation.LeetCode.Solutions.UniquePaths;
 using DSAExperimentation.LeetCode.Solutions.WildcardMatching;
+using DSAExperimentation.LeetCode.Solutions.IntegerReplacement;
+using DSAExperimentation.LeetCode.Solutions.JumpGameV;
+using DSAExperimentation.LeetCode.Solutions.MinimumNumberOfDaysToEatNOranges;
+using DSAExperimentation.LeetCode.Solutions.New21Game;
+using DSAExperimentation.LeetCode.Solutions.NumberOfMusicPlaylists;
+using DSAExperimentation.LeetCode.Solutions.NumberOfWaysToReachAPositionAfterExactlyKSteps;
+using DSAExperimentation.LeetCode.Solutions.RegularExpressionMatching;
+using DSAExperimentation.LeetCode.Solutions.SoupServings;
+using DSAExperimentation.LeetCode.Solutions.StickersToSpellWord;
+using DSAExperimentation.LeetCode.Solutions.StoneGameIII;
+using DSAExperimentation.LeetCode.Solutions.WordBreakII;
 using DSAExperimentation.LeetCode.Solutions.IPO;
 using DSAExperimentation.LeetCode.Solutions.KClosestPointsToOrigin;
 using DSAExperimentation.LeetCode.Solutions.KthLargestElement;
@@ -95,5 +106,16 @@ internal static class CuratedProblems
         typeof(WildcardMatchingSolution),
         typeof(StoneGameIISolution),
         typeof(LastStoneWeightIISolution),
+        typeof(RegularExpressionMatchingSolution),
+        typeof(WordBreakIISolution),
+        typeof(StickersToSpellWordSolution),
+        typeof(SoupServingsSolution),
+        typeof(IntegerReplacementSolution),
+        typeof(MinimumNumberOfDaysToEatNOrangesSolution),
+        typeof(NumberOfWaysToReachAPositionAfterExactlyKStepsSolution),
+        typeof(NumberOfMusicPlaylistsSolution),
+        typeof(New21GameSolution),
+        typeof(StoneGameIIISolution),
+        typeof(JumpGameVSolution),
     ];
 }

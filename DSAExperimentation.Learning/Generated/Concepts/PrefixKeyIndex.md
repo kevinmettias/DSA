@@ -295,6 +295,10 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= s.length <= 300; 1 <= wordDict.length <= 1000; 1 <= wordDict[i].length <= 20; s and wordDict[i] consist of only lowercase English letters.; All the strings of wordDict are unique.
   - `CanBreakByTrieMemoized` [no role] — judged 85, differential 0, execution only 0, not applicable 0, skipped 2, failed 0
 
+- **[Word Break II](../Problems/word-break-ii.md)** (`word-break-ii`)
+  - constraints: 1 <= s.length <= 20; 1 <= wordDict.length <= 1000; 1 <= wordDict[i].length <= 10; s and wordDict[i] consist of only lowercase English letters.; All the strings of wordDict are unique.; Input is generated in a way that the length of the answer doesn't exceed 10^5.
+  - `SentencesByTrieMemoized` [no role] — judged 29, differential 0, execution only 0, not applicable 0, skipped 30, failed 0
+
 - **[Word Search II](../Problems/word-search-ii.md)** (`word-search-ii`)
   - constraints: m == board.length; n == board[i].length; 1 <= m, n <= 12; board[i][j] is a lowercase English letter.; 1 <= words.length <= 3 * 10^4; 1 <= words[i].length <= 10; words[i] consists of lowercase English letters.; All the strings of words are unique.
   - `FindWordsByTrieBacktrack` [no role] — judged 70, differential 0, execution only 0, not applicable 0, skipped 10, failed 0

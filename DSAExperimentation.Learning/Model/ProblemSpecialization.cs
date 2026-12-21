@@ -28,6 +28,17 @@ using DSAExperimentation.LeetCode.Solutions.StoneGameII;
 using DSAExperimentation.LeetCode.Solutions.UniqueBinarySearchTrees;
 using DSAExperimentation.LeetCode.Solutions.UniquePaths;
 using DSAExperimentation.LeetCode.Solutions.WildcardMatching;
+using DSAExperimentation.LeetCode.Solutions.IntegerReplacement;
+using DSAExperimentation.LeetCode.Solutions.JumpGameV;
+using DSAExperimentation.LeetCode.Solutions.MinimumNumberOfDaysToEatNOranges;
+using DSAExperimentation.LeetCode.Solutions.New21Game;
+using DSAExperimentation.LeetCode.Solutions.NumberOfMusicPlaylists;
+using DSAExperimentation.LeetCode.Solutions.NumberOfWaysToReachAPositionAfterExactlyKSteps;
+using DSAExperimentation.LeetCode.Solutions.RegularExpressionMatching;
+using DSAExperimentation.LeetCode.Solutions.SoupServings;
+using DSAExperimentation.LeetCode.Solutions.StickersToSpellWord;
+using DSAExperimentation.LeetCode.Solutions.StoneGameIII;
+using DSAExperimentation.LeetCode.Solutions.WordBreakII;
 using DSAExperimentation.LeetCode.Solutions.HouseRobberIII;
 using DSAExperimentation.LeetCode.Solutions.HouseRobberV;
 using DSAExperimentation.LeetCode.Solutions.CountingWordsWithAGivenPrefix;
@@ -251,6 +262,50 @@ internal static class ProblemSpecializations
             typeof(LastStoneWeightIISolution),
             "closest(index, capacity) = max(skip, stone + take if stone <= capacity)",
             "Maximize a subset sum no larger than half the total"),
+        MemoizedEntry(
+            typeof(RegularExpressionMatchingSolution),
+            "match(text, pattern) = a '*' pair skips or repeats, a literal or '.' consumes one of each",
+            "Match text against '.', and '*' repeating the preceding token"),
+        MemoizedEntry(
+            typeof(WordBreakIISolution),
+            "sentences(start) = every dictionary word at start joined with sentences(end)",
+            "Enumerate all segmentations instead of deciding whether one exists"),
+        MemoizedEntry(
+            typeof(StickersToSpellWordSolution),
+            "stickers(state) = 1 + min over stickers covering the first letter of stickers(state minus sticker)",
+            "Minimize covering stickers over the multiset of remaining letters"),
+        MemoizedEntry(
+            typeof(SoupServingsSolution),
+            "probability(a, b) = quarter-weighted sum of the four pours until one or both soups run out",
+            "Average the four equally likely pours to find who runs out first"),
+        MemoizedEntry(
+            typeof(IntegerReplacementSolution),
+            "steps(n) = 0 at one, 1 + steps(n / 2) when even, 1 + min(steps(n - 1), steps(n + 1)) when odd",
+            "Minimize halvings and odd adjustments down to one"),
+        MemoizedEntry(
+            typeof(MinimumNumberOfDaysToEatNOrangesSolution),
+            "days(n) = 1 + min(n % 2 + days(n / 2), n % 3 + days(n / 3))",
+            "Minimize days spent eating remainders before halving or thirding"),
+        MemoizedEntry(
+            typeof(NumberOfWaysToReachAPositionAfterExactlyKStepsSolution),
+            "ways(steps, distance) = ways(steps - 1, |distance - 1|) + ways(steps - 1, distance + 1)",
+            "Count left and right step orders reaching the target after exactly k steps"),
+        MemoizedEntry(
+            typeof(NumberOfMusicPlaylistsSolution),
+            "playlists(length, unique) = new-song term with songCount - unique + 1 plus replay term with unique - replayGap",
+            "Count playlists that use every song and respect the replay gap"),
+        MemoizedEntry(
+            typeof(New21GameSolution),
+            "probability(total) = mean over draws 1..maxPts of probability(total + draw) until stopAt",
+            "Average every draw order's chance of finishing at or below the limit"),
+        MemoizedEntry(
+            typeof(StoneGameIIISolution),
+            "value(index) = max over takes of 1..3 stones of taken sum - value(index + take)",
+            "Value a take-one-to-three game and report the sign's winner"),
+        MemoizedEntry(
+            typeof(JumpGameVSolution),
+            "longest(index) = 1 + max over valid lower jumps of longest(next)",
+            "Take the longest path through the jump relation bounded by maxJumpDistance"),
         TrieEntry(
             typeof(CountingWordsWithAGivenPrefixSolution),
             "count words whose trie path has the requested prefix",

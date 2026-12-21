@@ -643,9 +643,17 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= n == nums.length == colors.length <= 10^5; 1 <= nums[i], colors[i] <= 10^5
   - `MaxAmountByMemoization` [no role] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+- **[Integer Replacement](../Problems/integer-replacement.md)** (`integer-replacement`)
+  - constraints: 1 <= n <= 2^31 - 1
+  - `MinStepsByMemoizedRecurrence` [no role] — judged 37, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 - **[Interleaving String](../Problems/interleaving-string.md)** (`interleaving-string`)
   - constraints: 0 <= s1.length, s2.length <= 100; 0 <= s3.length <= 200; s1, s2, and s3 consist of lowercase English letters.
   - `IsInterleaveByMemoizedRecursion` [no role] — judged 132, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Jump Game V](../Problems/jump-game-v.md)** (`jump-game-v`)
+  - constraints: 1 <= arr.length <= 1000; 1 <= arr[i] <= 10^5; 1 <= d <= arr.length
+  - `MaxIndicesVisitedByMemoizedDfs` [no role] — judged 115, differential 0, execution only 0, not applicable 0, skipped 4, failed 0
 
 - **[Last Stone Weight II](../Problems/last-stone-weight-ii.md)** (`last-stone-weight-ii`)
   - constraints: 1 <= stones.length <= 30; 1 <= stones[i] <= 100
@@ -659,9 +667,25 @@ strategies whose code reaches it, or both.
   - constraints: 2 <= cost.length <= 1000; 0 <= cost[i] <= 999
   - `MinCostByMemoizedRecurrence` [no role] — judged 95, differential 0, execution only 0, not applicable 0, skipped 5, failed 0
 
+- **[Minimum Number of Days to Eat N Oranges](../Problems/minimum-number-of-days-to-eat-n-oranges.md)** (`minimum-number-of-days-to-eat-n-oranges`)
+  - constraints: 1 <= n <= 2 * 10^9
+  - `MinDaysByMemoizedRecurrence` [no role] — judged 232, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
+
 - **[N-th Tribonacci Number](../Problems/n-th-tribonacci-number.md)** (`n-th-tribonacci-number`)
   - constraints: 0 <= n <= 37; The answer is guaranteed to fit within a 32-bit integer, ie. answer <= 2^31 - 1.
   - `TribonacciByMemoizedTopDown` [no role] — judged 18, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[New 21 Game](../Problems/new-21-game.md)** (`new-21-game`)
+  - constraints: 0 <= k <= n <= 10^4; 1 <= maxPts <= 10^4
+  - `ProbabilityByMemoizedRecursion` [no role] — judged 63, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Number of Music Playlists](../Problems/number-of-music-playlists.md)** (`number-of-music-playlists`)
+  - constraints: 0 <= k < n <= goal <= 100
+  - `CountMusicPlaylistsByMemoizedRecurrence` [no role] — judged 88, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Number of Ways to Reach a Position After Exactly k Steps](../Problems/number-of-ways-to-reach-a-position-after-exactly-k-steps.md)** (`number-of-ways-to-reach-a-position-after-exactly-k-steps`)
+  - constraints: 1 <= startPos, endPos, k <= 1000
+  - `NumberOfWaysByMemoizedRecursion` [no role] — judged 21, differential 0, execution only 0, not applicable 0, skipped 18, failed 0
 
 - **[Partition Equal Subset Sum](../Problems/partition-equal-subset-sum.md)** (`partition-equal-subset-sum`)
   - constraints: 1 <= nums.length <= 200; 1 <= nums[i] <= 100
@@ -671,9 +695,25 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= nums.length <= 20; 0 <= nums[i] <= 10^7
   - `CanWinByMemoizedRecursion` [no role] — judged 101, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+- **[Regular Expression Matching](../Problems/regular-expression-matching.md)** (`regular-expression-matching`)
+  - constraints: 1 <= s.length <= 20; 1 <= p.length <= 20; s contains only lowercase English letters.; p contains only lowercase English letters, '.', and '*'.; It is guaranteed for each appearance of the character '*', there will be a previous valid character to match.
+  - `IsMatchByMemoization` [no role] — judged 145, differential 0, execution only 0, not applicable 0, skipped 6, failed 0
+
+- **[Soup Servings](../Problems/soup-servings.md)** (`soup-servings`)
+  - constraints: 0 <= n <= 10^9
+  - `ProbabilityByMemoizedRecursion` [no role] — judged 52, differential 0, execution only 0, not applicable 0, skipped 3, failed 0
+
+- **[Stickers to Spell Word](../Problems/stickers-to-spell-word.md)** (`stickers-to-spell-word`)
+  - constraints: n == stickers.length; 1 <= n <= 50; 1 <= stickers[i].length <= 10; 1 <= target.length <= 15; stickers[i] and target consist of lowercase English letters.
+  - `MinStickersByMemoizedRecursion` [no role] — judged 95, differential 0, execution only 0, not applicable 0, skipped 51, failed 0
+
 - **[Stone Game II](../Problems/stone-game-ii.md)** (`stone-game-ii`)
   - constraints: 1 <= piles.length <= 100; 1 <= piles[i] <= 10^4
   - `MaxStonesByMemoizedRecursion` [no role] — judged 91, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
+
+- **[Stone Game III](../Problems/stone-game-iii.md)** (`stone-game-iii`)
+  - constraints: 1 <= stoneValue.length <= 5 * 10^4; -1000 <= stoneValue[i] <= 1000
+  - `WinnerByMemoizedRecursion` [no role] — judged 95, differential 0, execution only 0, not applicable 0, skipped 2, failed 0
 
 - **[Target Sum](../Problems/target-sum.md)** (`target-sum`)
   - constraints: 1 <= nums.length <= 20; 0 <= nums[i] <= 1000; 0 <= sum(nums[i]) <= 1000; -1000 <= target <= 1000
@@ -694,6 +734,10 @@ strategies whose code reaches it, or both.
 - **[Word Break](../Problems/word-break.md)** (`word-break`)
   - constraints: 1 <= s.length <= 300; 1 <= wordDict.length <= 1000; 1 <= wordDict[i].length <= 20; s and wordDict[i] consist of only lowercase English letters.; All the strings of wordDict are unique.
   - `CanBreakByTrieMemoized` [no role] — judged 85, differential 0, execution only 0, not applicable 0, skipped 2, failed 0
+
+- **[Word Break II](../Problems/word-break-ii.md)** (`word-break-ii`)
+  - constraints: 1 <= s.length <= 20; 1 <= wordDict.length <= 1000; 1 <= wordDict[i].length <= 10; s and wordDict[i] consist of only lowercase English letters.; All the strings of wordDict are unique.; Input is generated in a way that the length of the answer doesn't exceed 10^5.
+  - `SentencesByTrieMemoized` [no role] — judged 29, differential 0, execution only 0, not applicable 0, skipped 30, failed 0
 
 ### Rolling window
 
