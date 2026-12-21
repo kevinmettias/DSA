@@ -329,4 +329,49 @@ internal sealed record CandidateDominance : Concept
         Title = "Sorted pointer insertion",
         Change = "each incoming node is walked along a growing sorted chain to its insertion point and spliced after its predecessor",
     };
+
+    // Each arriving value probes a hash set or map for a previously seen duplicate or
+    // complement before inserting itself as a future partner.
+    public static Variation HashMembershipProbe { get; } = new()
+    {
+        Concept = typeof(CandidateDominance),
+        Title = "Hash membership probe",
+        Change = "each arriving value probes a hash set or map for a seen duplicate or complement before recording itself for later arrivals",
+    };
+
+    // A sorted copy defines the expected rank order; scanning the original alongside it
+    // counts positions whose values disagree with their sorted rank.
+    public static Variation SortedRankComparison { get; } = new()
+    {
+        Concept = typeof(CandidateDominance),
+        Title = "Sorted rank comparison",
+        Change = "a sorted copy gives the expected value at every rank, and a parallel scan counts positions whose original value differs",
+    };
+
+    // Values present in a custom priority list receive its index as sort rank; unranked
+    // values sort after them by natural value order.
+    public static Variation CustomOrderRanking { get; } = new()
+    {
+        Concept = typeof(CandidateDominance),
+        Title = "Custom-order ranking",
+        Change = "values appearing in the custom order receive that index as priority rank, and remaining values sort after all of them by value",
+    };
+
+    // A structure is flattened into a value array, sorted there, and rebuilt into the
+    // output structure, making the sorting step independent of the original nodes.
+    public static Variation FlattenSortRebuild { get; } = new()
+    {
+        Concept = typeof(CandidateDominance),
+        Title = "Flatten-sort-rebuild",
+        Change = "the structure is flattened into a value array, sorted, and rebuilt into the output structure",
+    };
+
+    // Querying an ordered list reports the searched value's current index and moves it to
+    // the front, shifting later positions by one.
+    public static Variation MoveToFrontList { get; } = new()
+    {
+        Concept = typeof(CandidateDominance),
+        Title = "Move-to-front list",
+        Change = "each query reports its value's current list index and then moves that value to the front, shifting intervening positions",
+    };
 }

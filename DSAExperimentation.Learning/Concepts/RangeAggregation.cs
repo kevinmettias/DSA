@@ -123,4 +123,13 @@ internal sealed record RangeAggregation : Concept
         Title = "Group pair-product identity",
         Change = "items are grouped by a shared invariant, each group contributes its pair count, and cross-group pair products come from a running sum and sum of squares",
     };
+
+    // A rectangular range update overwrites every cell inside its bounds directly, while
+    // point queries read back the stored cell value.
+    public static Variation SubrectangleOverwrite { get; } = new()
+    {
+        Concept = typeof(RangeAggregation),
+        Title = "Subrectangle overwrite",
+        Change = "a rectangular range update overwrites every cell inside its bounds, and point queries read the stored cell value",
+    };
 }

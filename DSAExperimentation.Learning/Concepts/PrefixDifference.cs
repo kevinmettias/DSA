@@ -155,4 +155,13 @@ internal sealed record PrefixDifference : Concept
         Title = "Digit carry addition",
         Change = "digits are processed from least significant to most significant with a running carry, emitting result digits and forwarding any remaining carry",
     };
+
+    // Two integers are added by XOR-ing carry-less bits while shifting the bitwise AND
+    // carry left and folding it back in until no carry remains.
+    public static Variation BitwiseCarryLoop { get; } = new()
+    {
+        Concept = typeof(PrefixDifference),
+        Title = "Bitwise carry loop",
+        Change = "bitwise XOR gives the carry-less sum while shifted AND carries are folded back in repeated steps until the carry vanishes",
+    };
 }

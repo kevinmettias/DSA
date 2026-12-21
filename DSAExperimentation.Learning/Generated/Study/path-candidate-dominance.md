@@ -26,13 +26,26 @@ group under the concept's variations, each named for the order it keeps.
 
 - [Max Chunks To Make Sorted II](https://leetcode.com/problems/max-chunks-to-make-sorted-ii/) · [study page](../Problems/max-chunks-to-make-sorted-ii.md)
 
+### Custom-order ranking
+
+- [Relative Sort Array](https://leetcode.com/problems/relative-sort-array/) · [study page](../Problems/relative-sort-array.md)
+
 ### Fast-slow midpoint
 
 - [Middle of the Linked List](https://leetcode.com/problems/middle-of-the-linked-list/) · [study page](../Problems/middle-of-the-linked-list.md)
 
+### Flatten-sort-rebuild
+
+- [Sort List](https://leetcode.com/problems/sort-list/) · [study page](../Problems/sort-list.md)
+
 ### Gap-window pointers
 
 - [Remove Nth Node From End of List](https://leetcode.com/problems/remove-nth-node-from-end-of-list/) · [study page](../Problems/remove-nth-node-from-end-of-list.md)
+
+### Hash membership probe
+
+- [Contains Duplicate](https://leetcode.com/problems/contains-duplicate/) · [study page](../Problems/contains-duplicate.md)
+- [Two Sum](https://leetcode.com/problems/two-sum/) · [study page](../Problems/two-sum.md)
 
 ### Histogram span
 
@@ -76,6 +89,10 @@ group under the concept's variations, each named for the order it keeps.
 - [Remove K Digits](https://leetcode.com/problems/remove-k-digits/) · [study page](../Problems/remove-k-digits.md)
 - [Replace Non-Coprime Numbers in Array](https://leetcode.com/problems/replace-non-coprime-numbers-in-array/) · [study page](../Problems/replace-non-coprime-numbers-in-array.md)
 - [Smallest K-Length Subsequence With Occurrences of a Letter](https://leetcode.com/problems/smallest-k-length-subsequence-with-occurrences-of-a-letter/) · [study page](../Problems/smallest-k-length-subsequence-with-occurrences-of-a-letter.md)
+
+### Move-to-front list
+
+- [Queries on a Permutation With Key](https://leetcode.com/problems/queries-on-a-permutation-with-key/) · [study page](../Problems/queries-on-a-permutation-with-key.md)
 
 ### Next-greater resolution
 
@@ -156,8 +173,13 @@ group under the concept's variations, each named for the order it keeps.
 
 - [Insertion Sort List](https://leetcode.com/problems/insertion-sort-list/) · [study page](../Problems/insertion-sort-list.md)
 
+### Sorted rank comparison
+
+- [Height Checker](https://leetcode.com/problems/height-checker/) · [study page](../Problems/height-checker.md)
+
 ### Sorted stride selection
 
+- [Array Partition](https://leetcode.com/problems/array-partition/) · [study page](../Problems/array-partition.md)
 - [Maximum Number of Coins You Can Get](https://leetcode.com/problems/maximum-number-of-coins-you-can-get/) · [study page](../Problems/maximum-number-of-coins-you-can-get.md)
 
 ### Sorted swap selection

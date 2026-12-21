@@ -896,6 +896,18 @@ using DSAExperimentation.LeetCode.Solutions.FirstUniqueCharacterInAString;
 using DSAExperimentation.LeetCode.Solutions.HIndex;
 using DSAExperimentation.LeetCode.Solutions.InsertionSortList;
 using DSAExperimentation.LeetCode.Solutions.FindWinnerOnATicTacToeGame;
+using DSAExperimentation.LeetCode.Solutions.IsomorphicStrings;
+using DSAExperimentation.LeetCode.Solutions.MostCommonWord;
+using DSAExperimentation.LeetCode.Solutions.TwoSum;
+using DSAExperimentation.LeetCode.Solutions.ContainsDuplicate;
+using DSAExperimentation.LeetCode.Solutions.HeightChecker;
+using DSAExperimentation.LeetCode.Solutions.RelativeSortArray;
+using DSAExperimentation.LeetCode.Solutions.ArrayPartition;
+using DSAExperimentation.LeetCode.Solutions.SumOfTwoIntegers;
+using DSAExperimentation.LeetCode.Solutions.SortList;
+using DSAExperimentation.LeetCode.Solutions.SubrectangleQueries;
+using DSAExperimentation.LeetCode.Solutions.ValidSudoku;
+using DSAExperimentation.LeetCode.Solutions.QueriesOnAPermutationWithKey;
 using DSAExperimentation.Learning.Concepts;
 using DSAExperimentation.Learning.Model;
 
@@ -3050,6 +3062,30 @@ internal static class CuratedProblemApplications
         "DSAExperimentation.LeetCode.Solutions/InsertionSortList/InsertionSortListSolution.cs";
     private const string TicTacToeSource =
         "DSAExperimentation.LeetCode.Solutions/FindWinnerOnATicTacToeGame/FindWinnerOnATicTacToeGameSolution.cs";
+    private const string IsomorphicStringsSource =
+        "DSAExperimentation.LeetCode.Solutions/IsomorphicStrings/IsomorphicStringsSolution.cs";
+    private const string MostCommonWordSource =
+        "DSAExperimentation.LeetCode.Solutions/MostCommonWord/MostCommonWordSolution.cs";
+    private const string TwoSumSource =
+        "DSAExperimentation.LeetCode.Solutions/TwoSum/TwoSumSolution.cs";
+    private const string ContainsDuplicateSource =
+        "DSAExperimentation.LeetCode.Solutions/ContainsDuplicate/ContainsDuplicateSolution.cs";
+    private const string HeightCheckerSource =
+        "DSAExperimentation.LeetCode.Solutions/HeightChecker/HeightCheckerSolution.cs";
+    private const string RelativeSortSource =
+        "DSAExperimentation.LeetCode.Solutions/RelativeSortArray/RelativeSortArraySolution.cs";
+    private const string ArrayPartitionSource =
+        "DSAExperimentation.LeetCode.Solutions/ArrayPartition/ArrayPartitionSolution.cs";
+    private const string SumTwoIntegersSource =
+        "DSAExperimentation.LeetCode.Solutions/SumOfTwoIntegers/SumOfTwoIntegersSolution.cs";
+    private const string SortListSource =
+        "DSAExperimentation.LeetCode.Solutions/SortList/SortListSolution.cs";
+    private const string SubrectangleSource =
+        "DSAExperimentation.LeetCode.Solutions/SubrectangleQueries/SubrectangleQueriesSolution.cs";
+    private const string ValidSudokuSource =
+        "DSAExperimentation.LeetCode.Solutions/ValidSudoku/ValidSudokuSolution.cs";
+    private const string QueriesPermutationSource =
+        "DSAExperimentation.LeetCode.Solutions/QueriesOnAPermutationWithKey/QueriesOnAPermutationWithKeySolution.cs";
 
     internal static IReadOnlyList<Relationship> All { get; } =
     [
@@ -7936,6 +7972,69 @@ internal static class CuratedProblemApplications
             typeof(AdversarialSearch),
             AdversarialSearch.LineTallyReplay,
             TicTacToeSource),
+        Relationship.ReducesTo(
+            (typeof(IsomorphicStringsSolution), nameof(IsomorphicStringsSolution.IsIsomorphicByHashMap)),
+            typeof(SuffixTextIndex),
+            SuffixTextIndex.BijectiveCharacterMapping,
+            IsomorphicStringsSource),
+        Relationship.ReducesTo(
+            (typeof(MostCommonWordSolution),
+                nameof(MostCommonWordSolution.MostCommonByHashMapTally)),
+            typeof(SuffixTextIndex),
+            SuffixTextIndex.TokenFrequencyScan,
+            MostCommonWordSource),
+        Relationship.ReducesTo(
+            (typeof(TwoSumSolution), nameof(TwoSumSolution.TryFindIndicesByHashMap)),
+            typeof(CandidateDominance),
+            CandidateDominance.HashMembershipProbe,
+            TwoSumSource),
+        Relationship.ReducesTo(
+            (typeof(ContainsDuplicateSolution), nameof(ContainsDuplicateSolution.HasDuplicateBySetProbe)),
+            typeof(CandidateDominance),
+            CandidateDominance.HashMembershipProbe,
+            ContainsDuplicateSource),
+        Relationship.ReducesTo(
+            (typeof(HeightCheckerSolution), nameof(HeightCheckerSolution.CountMismatchesByMergeSort)),
+            typeof(CandidateDominance),
+            CandidateDominance.SortedRankComparison,
+            HeightCheckerSource),
+        Relationship.ReducesTo(
+            (typeof(RelativeSortArraySolution), nameof(RelativeSortArraySolution.RelativeSortByHashMapMergeSort)),
+            typeof(CandidateDominance),
+            CandidateDominance.CustomOrderRanking,
+            RelativeSortSource),
+        Relationship.ReducesTo(
+            (typeof(ArrayPartitionSolution), nameof(ArrayPartitionSolution.MaxSumByMergeSort)),
+            typeof(CandidateDominance),
+            CandidateDominance.SortedStrideSelection,
+            ArrayPartitionSource),
+        Relationship.ReducesTo(
+            (typeof(SumOfTwoIntegersSolution), nameof(SumOfTwoIntegersSolution.GetSumByBitwiseCarryLoop)),
+            typeof(PrefixDifference),
+            PrefixDifference.BitwiseCarryLoop,
+            SumTwoIntegersSource),
+        Relationship.ReducesTo(
+            (typeof(SortListSolution), nameof(SortListSolution.SortByMergeSortOverSequence)),
+            typeof(CandidateDominance),
+            CandidateDominance.FlattenSortRebuild,
+            SortListSource),
+        Relationship.ReducesTo(
+            (typeof(SubrectangleQueriesSolution),
+                nameof(SubrectangleQueriesSolution.CreateByDynamicArrayBacked)),
+            typeof(RangeAggregation),
+            RangeAggregation.SubrectangleOverwrite,
+            SubrectangleSource),
+        Relationship.ReducesTo(
+            (typeof(ValidSudokuSolution), nameof(ValidSudokuSolution.IsValidBySetKeys)),
+            typeof(SuffixTextIndex),
+            SuffixTextIndex.CompositeKeySetValidation,
+            ValidSudokuSource),
+        Relationship.ReducesTo(
+            (typeof(QueriesOnAPermutationWithKeySolution),
+                nameof(QueriesOnAPermutationWithKeySolution.AnswerQueriesByDynamicArrayMoveToFront)),
+            typeof(CandidateDominance),
+            CandidateDominance.MoveToFrontList,
+            QueriesPermutationSource),
     ];
 
     private static Relationship Memoized(

@@ -908,6 +908,18 @@ using DSAExperimentation.LeetCode.Solutions.FirstUniqueCharacterInAString;
 using DSAExperimentation.LeetCode.Solutions.HIndex;
 using DSAExperimentation.LeetCode.Solutions.InsertionSortList;
 using DSAExperimentation.LeetCode.Solutions.FindWinnerOnATicTacToeGame;
+using DSAExperimentation.LeetCode.Solutions.IsomorphicStrings;
+using DSAExperimentation.LeetCode.Solutions.MostCommonWord;
+using DSAExperimentation.LeetCode.Solutions.TwoSum;
+using DSAExperimentation.LeetCode.Solutions.ContainsDuplicate;
+using DSAExperimentation.LeetCode.Solutions.HeightChecker;
+using DSAExperimentation.LeetCode.Solutions.RelativeSortArray;
+using DSAExperimentation.LeetCode.Solutions.ArrayPartition;
+using DSAExperimentation.LeetCode.Solutions.SumOfTwoIntegers;
+using DSAExperimentation.LeetCode.Solutions.SortList;
+using DSAExperimentation.LeetCode.Solutions.SubrectangleQueries;
+using DSAExperimentation.LeetCode.Solutions.ValidSudoku;
+using DSAExperimentation.LeetCode.Solutions.QueriesOnAPermutationWithKey;
 
 namespace DSAExperimentation.Learning.Model;
 
@@ -7096,6 +7108,91 @@ internal static class ProblemSpecializations
             "O(n) time, O(board size) space",
             "Only the row, column, and diagonals touched by a move change, so maintaining a tally per line detects a completed line in O(1) per move.",
             "Rescanning the whole board for a winner after every move is O(n^2); minimax is unnecessary because the move sequence is already given."),
+        SuffixIndexEntry(
+            typeof(IsomorphicStringsSolution),
+            "Walk both strings together maintaining a forward source-to-target map and a backward target-to-source map, rejecting any inconsistent mapping",
+            "Decide whether two strings are isomorphic under a one-to-one character mapping",
+            "O(n) expected time, O(alphabet) space",
+            "Isomorphism requires every source character to map consistently and no two source characters to collapse onto one target character, which forward and backward maps enforce simultaneously.",
+            "Sorting position pairs is O(n log n); a single direction map cannot catch two source letters mapping to the same target."),
+        SuffixIndexEntry(
+            typeof(MostCommonWordSolution),
+            "Tokenize the paragraph into lower-case words, skip banned words, tally surviving word counts in a hash map, and track the running maximum",
+            "Find the most frequent non-banned word in a paragraph",
+            "O(total characters) expected time, O(distinct words) space",
+            "Normalizing words and counting them in a frequency map answers frequency queries in expected constant time, while a banned set filters disallowed words during the same pass.",
+            "Sorting all tokens by frequency costs O(n log n); rescanning the token list for each candidate word is quadratic."),
+        CandidateDominanceEntry(
+            typeof(TwoSumSolution),
+            "Scan the array once, probing a hash map for the complement of the current value before inserting current value and index",
+            "Find two indices whose values sum to a target",
+            "O(n) expected time, O(n) space",
+            "Before inserting each candidate, a lookup of target minus current value finds any earlier partner in constant expected time, so every pair is considered once.",
+            "Comparing every pair is O(n^2); sorting values with indices and using two pointers is O(n log n) but loses original order."),
+        CandidateDominanceEntry(
+            typeof(ContainsDuplicateSolution),
+            "Insert each value into a hash set and return true as soon as insertion reports that the value was already present",
+            "Decide whether any value appears more than once in an array",
+            "O(n) expected time, O(n) space",
+            "A duplicate exists exactly when set insertion fails for some arriving value, so a membership probe per element decides uniqueness in one pass.",
+            "Sorting the array and checking adjacent equal values is O(n log n); pairwise comparison is O(n^2)."),
+        CandidateDominanceEntry(
+            typeof(HeightCheckerSolution),
+            "Sort a copy of the heights and count indices where the original array differs from the sorted expectation",
+            "Count how many students stand at a height different from the sorted non-decreasing order",
+            "O(n log n) time, O(n) space",
+            "Sorting gives the unique expected lineup by rank, so a single parallel scan counts every position out of order.",
+            "Insertion sort baseline is O(n^2); counting sort over height frequencies could answer in O(n) for bounded heights."),
+        CandidateDominanceEntry(
+            typeof(RelativeSortArraySolution),
+            "Build a rank table assigning each arr2 value its order index, then sort arr1 by rank with unranked values sorted ascending afterward",
+            "Sort arr1 relative to the order given by arr2 with remaining values ascending",
+            "O(n log n + m) time, O(n + m) space",
+            "Giving ranked values their position in arr2 and unranked values a sentinel rank turns relative ordering into a single comparison sort key.",
+            "Rescanning arr2 for each comparison is O(n log n × m); bucket arrays by value answer in linear time when values are bounded."),
+        CandidateDominanceEntry(
+            typeof(ArrayPartitionSolution),
+            "Sort the array ascending and sum every even-indexed element, which is the minimum of each adjacent sorted pair",
+            "Maximize the sum of pair minimums after splitting 2n numbers into n pairs",
+            "O(n log n) time, O(n) space",
+            "In sorted order pairing adjacent values minimizes wasted large values, so the smaller element of each pair is every even-indexed sorted entry.",
+            "Repeatedly selecting the two smallest unused values is O(n^2); a counting sort over bounded values reaches O(n) with extra buckets."),
+        PrefixEntry(
+            typeof(SumOfTwoIntegersSolution),
+            "While a carry remains, XOR the addends for the carry-less sum, shift the bitwise AND carry left by one, and repeat with the new pair",
+            "Compute the sum of two integers without using addition or subtraction operators",
+            "Two running bit patterns with no carry state beyond the next iteration",
+            "O(log carry chain) time, O(1) space",
+            "Bitwise XOR adds each position without carry and the shifted AND holds exactly the carries to add at the next position, so iterating until no carry remains yields the exact sum.",
+            "A 32-position ripple-carry adder always makes 32 steps; ordinary addition is forbidden, and arithmetic with sign handling would also risk overflow."),
+        CandidateDominanceEntry(
+            typeof(SortListSolution),
+            "Flatten the linked list's values into an array, sort the array, and rebuild a fresh linked list from the sorted values",
+            "Sort a singly linked list in ascending order",
+            "O(n log n) time, O(n) space",
+            "Random-access sorting on a flat value array is simple and fast, and a linear rebuild restores the linked-list structure in sorted order.",
+            "In-place merge sort on linked lists gives O(n log n) with O(log n) recursion but more pointer machinery; insertion sort is O(n^2)."),
+        RangeAggregationEntry(
+            typeof(SubrectangleQueriesSolution),
+            "Store the matrix in a rectangular array and overwrite every cell in the given row and column bounds for each update; point queries read the cell directly",
+            "Support rectangle overwrites and point reads on a mutable matrix",
+            "O(area) time per update, O(1) time per point query, O(rows × cols) space",
+            "Queries are bounded to small grids, so scanning the rectangle's cells directly applies each overwrite and leaves point reads as a single indexed access.",
+            "A 2D difference or lazy tag structure could defer updates but complicates point reads; row-level lazy tags reduce writes for wide rectangles."),
+        SuffixIndexEntry(
+            typeof(ValidSudokuSolution),
+            "For each filled cell insert three composite string keys into a set (row, column, box with digit); a duplicate insertion means a conflict",
+            "Decide whether a Sudoku board has no duplicate digit in any row, column, or box",
+            "O(1) cell count time, O(1) space for the fixed 9×9 board",
+            "Encoding each constraint unit and digit into one key lets a single set enforce all three uniqueness rules through failed insertions.",
+            "Three dense boolean grids are faster and allocation-free; scanning each row, column, and box separately repeats cell visits."),
+        CandidateDominanceEntry(
+            typeof(QueriesOnAPermutationWithKeySolution),
+            "Maintain the permutation in a dynamic sequence, report the linear-scan index of each query value, remove it, and insert it at the front",
+            "Process queries that report a value's current position and move that value to the front",
+            "O(q × m) time, O(m + q) space",
+            "Every query after moving the value to front shifts exactly the prefix before its old index by one, so simulating the list reproduces the reported positions.",
+            "A Fenwick tree over positions with free slots reduces each move-to-front to O(log(m + q)); list shifts are quadratic when queries are many."),
         BoundaryEntry(
             typeof(HouseRobberIVSolution),
             "Binary search the smallest capability cap for which a greedy left-to-right scan can choose at least requiredHouseCount non-adjacent affordable houses",

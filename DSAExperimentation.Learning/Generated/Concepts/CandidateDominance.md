@@ -185,17 +185,39 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= arr.length <= 2000; 0 <= arr[i] <= 10^8
   - `MaxChunksByMonotonicStackMerge` [no role] — judged 148, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
 
+### Custom-order ranking
+
+- **[Relative Sort Array](../Problems/relative-sort-array.md)** (`relative-sort-array`)
+  - constraints: 1 <= arr1.length, arr2.length <= 1000; 0 <= arr1[i], arr2[i] <= 1000; All the elements of arr2 are distinct.; Each arr2[i] is in arr1.
+  - `RelativeSortByHashMapMergeSort` [no role] — judged 127, differential 0, execution only 0, not applicable 0, skipped 2, failed 0
+
 ### Fast-slow midpoint
 
 - **[Middle of the Linked List](../Problems/middle-of-the-linked-list.md)** (`middle-of-the-linked-list`)
   - constraints: The number of nodes in the list is in the range [1, 100].; 1 <= Node.val <= 100
   - `MiddleNodeBySlowFastTwoPointer` [no role] — judged 72, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+### Flatten-sort-rebuild
+
+- **[Sort List](../Problems/sort-list.md)** (`sort-list`)
+  - constraints: The number of nodes in the list is in the range [0, 5 * 10^4].; -10^5 <= Node.val <= 10^5
+  - `SortByMergeSortOverSequence` [no role] — judged 101, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 ### Gap-window pointers
 
 - **[Remove Nth Node From End of List](../Problems/remove-nth-node-from-end-of-list.md)** (`remove-nth-node-from-end-of-list`)
   - constraints: The number of nodes in the list is sz.; 1 <= sz <= 30; 0 <= Node.val <= 100; 1 <= n <= sz
   - `RemoveByTwoRunner` [no role] — judged 79, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+### Hash membership probe
+
+- **[Contains Duplicate](../Problems/contains-duplicate.md)** (`contains-duplicate`)
+  - constraints: 1 <= nums.length <= 10^5; -10^9 <= nums[i] <= 10^9
+  - `HasDuplicateBySetProbe` [no role] — judged 81, differential 0, execution only 0, not applicable 0, skipped 3, failed 0
+
+- **[Two Sum](../Problems/two-sum.md)** (`two-sum`)
+  - constraints: 2 <= nums.length <= 10^4; -10^9 <= nums[i] <= 10^9; -10^9 <= target <= 10^9; Only one valid answer exists.
+  - `TryFindIndicesByHashMap` [no role] — judged 31, differential 0, execution only 0, not applicable 0, skipped 45, failed 0
 
 ### Histogram span
 
@@ -318,6 +340,12 @@ strategies whose code reaches it, or both.
 - **[Smallest K-Length Subsequence With Occurrences of a Letter](../Problems/smallest-k-length-subsequence-with-occurrences-of-a-letter.md)** (`smallest-k-length-subsequence-with-occurrences-of-a-letter`)
   - constraints: 1 <= repetition <= k <= s.length <= 5 * 10^4; s consists of lowercase English letters.; letter is a lowercase English letter, and appears in s at least repetition times.
   - `SmallestSubsequenceByMonotonicStack` [no role] — judged 43, differential 0, execution only 0, not applicable 0, skipped 2, failed 0
+
+### Move-to-front list
+
+- **[Queries on a Permutation With Key](../Problems/queries-on-a-permutation-with-key.md)** (`queries-on-a-permutation-with-key`)
+  - constraints: 1 <= m <= 10^3; 1 <= queries.length <= m; 1 <= queries[i] <= m
+  - `AnswerQueriesByDynamicArrayMoveToFront` [no role] — judged 90, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Next-greater resolution
 
@@ -515,7 +543,17 @@ strategies whose code reaches it, or both.
   - constraints: The number of nodes in the list is in the range [1, 5000].; -5000 <= Node.val <= 5000
   - `SortByDummyHeadInsertion` [no role] — judged 112, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+### Sorted rank comparison
+
+- **[Height Checker](../Problems/height-checker.md)** (`height-checker`)
+  - constraints: 1 <= heights.length <= 100; 1 <= heights[i] <= 100
+  - `CountMismatchesByMergeSort` [no role] — judged 108, differential 0, execution only 0, not applicable 0, skipped 4, failed 0
+
 ### Sorted stride selection
+
+- **[Array Partition](../Problems/array-partition.md)** (`array-partition`)
+  - constraints: 1 <= n <= 10^4; nums.length == 2 * n; -10^4 <= nums[i] <= 10^4
+  - `MaxSumByMergeSort` [no role] — judged 102, differential 0, execution only 0, not applicable 0, skipped 4, failed 0
 
 - **[Maximum Number of Coins You Can Get](../Problems/maximum-number-of-coins-you-can-get.md)** (`maximum-number-of-coins-you-can-get`)
   - constraints: 3 <= piles.length <= 10^5; piles.length % 3 == 0; 1 <= piles[i] <= 10^4

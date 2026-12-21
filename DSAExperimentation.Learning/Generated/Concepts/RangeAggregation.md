@@ -629,6 +629,12 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= n == nums.length <= 10^3; 1 <= nums[i] <= 10^9; 1 <= q == queries.length <= 10^3; queries[i] = [li, ri, ki, vi]; 0 <= li <= ri < n; 1 <= ki <= n; 1 <= vi <= 10^5
   - `XorAfterQueriesByStridedWalk` [no role] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+### Subrectangle overwrite
+
+- **[Subrectangle Queries](../Problems/subrectangle-queries.md)** (`subrectangle-queries`)
+  - constraints: There will be at most 500 operations considering both methods: updateSubrectangle and getValue.; 1 <= rows, cols <= 100; rows == rectangle.length; cols == rectangle[i].length; 0 <= row1 <= row2 < rows; 0 <= col1 <= col2 < cols; 1 <= newValue, rectangle[i][j] <= 10^9; 0 <= row < rows; 0 <= col < cols
+  - `CreateByDynamicArrayBacked` [no role] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 ## Proposed applications
 
 - none

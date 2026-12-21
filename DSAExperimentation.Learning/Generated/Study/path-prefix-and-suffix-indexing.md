@@ -67,6 +67,10 @@ structure it uses.
 
 ## [Suffix text index](../Concepts/SuffixTextIndex.md)
 
+### Bijective character mapping
+
+- [Isomorphic Strings](https://leetcode.com/problems/isomorphic-strings/) · [study page](../Problems/isomorphic-strings.md)
+
 ### Character-count signature
 
 - [First Unique Character in a String](https://leetcode.com/problems/first-unique-character-in-a-string/) · [study page](../Problems/first-unique-character-in-a-string.md)
@@ -77,6 +81,10 @@ structure it uses.
 
 - [Longest Nice Substring](https://leetcode.com/problems/longest-nice-substring/) · [study page](../Problems/longest-nice-substring.md)
 - [Longest Substring with At Least K Repeating Characters](https://leetcode.com/problems/longest-substring-with-at-least-k-repeating-characters/) · [study page](../Problems/longest-substring-with-at-least-k-repeating-characters.md)
+
+### Composite key-set validation
+
+- [Valid Sudoku](https://leetcode.com/problems/valid-sudoku/) · [study page](../Problems/valid-sudoku.md)
 
 ### Compressed suffix trie
 
@@ -159,6 +167,10 @@ structure it uses.
 ### Subsequence waiting buckets
 
 - [Number of Matching Subsequences](https://leetcode.com/problems/number-of-matching-subsequences/) · [study page](../Problems/number-of-matching-subsequences.md)
+
+### Token frequency scan
+
+- [Most Common Word](https://leetcode.com/problems/most-common-word/) · [study page](../Problems/most-common-word.md)
 
 ### Z-function prefix match
 

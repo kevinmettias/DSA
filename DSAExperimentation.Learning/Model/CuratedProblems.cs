@@ -896,6 +896,18 @@ using DSAExperimentation.LeetCode.Solutions.FirstUniqueCharacterInAString;
 using DSAExperimentation.LeetCode.Solutions.HIndex;
 using DSAExperimentation.LeetCode.Solutions.InsertionSortList;
 using DSAExperimentation.LeetCode.Solutions.FindWinnerOnATicTacToeGame;
+using DSAExperimentation.LeetCode.Solutions.IsomorphicStrings;
+using DSAExperimentation.LeetCode.Solutions.MostCommonWord;
+using DSAExperimentation.LeetCode.Solutions.TwoSum;
+using DSAExperimentation.LeetCode.Solutions.ContainsDuplicate;
+using DSAExperimentation.LeetCode.Solutions.HeightChecker;
+using DSAExperimentation.LeetCode.Solutions.RelativeSortArray;
+using DSAExperimentation.LeetCode.Solutions.ArrayPartition;
+using DSAExperimentation.LeetCode.Solutions.SumOfTwoIntegers;
+using DSAExperimentation.LeetCode.Solutions.SortList;
+using DSAExperimentation.LeetCode.Solutions.SubrectangleQueries;
+using DSAExperimentation.LeetCode.Solutions.ValidSudoku;
+using DSAExperimentation.LeetCode.Solutions.QueriesOnAPermutationWithKey;
 
 namespace DSAExperimentation.Learning.Model;
 
@@ -1807,5 +1819,17 @@ internal static class CuratedProblems
         typeof(HIndexSolution),
         typeof(InsertionSortListSolution),
         typeof(FindWinnerOnATicTacToeGameSolution),
+        typeof(IsomorphicStringsSolution),
+        typeof(MostCommonWordSolution),
+        typeof(TwoSumSolution),
+        typeof(ContainsDuplicateSolution),
+        typeof(HeightCheckerSolution),
+        typeof(RelativeSortArraySolution),
+        typeof(ArrayPartitionSolution),
+        typeof(SumOfTwoIntegersSolution),
+        typeof(SortListSolution),
+        typeof(SubrectangleQueriesSolution),
+        typeof(ValidSudokuSolution),
+        typeof(QueriesOnAPermutationWithKeySolution),
     ];
 }

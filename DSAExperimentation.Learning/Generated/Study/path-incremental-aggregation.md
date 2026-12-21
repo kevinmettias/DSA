@@ -119,6 +119,10 @@ the partials it stores.
 
 - [XOR After Range Multiplication Queries I](https://leetcode.com/problems/xor-after-range-multiplication-queries-i/) · [study page](../Problems/xor-after-range-multiplication-queries-i.md)
 
+### Subrectangle overwrite
+
+- [Subrectangle Queries](https://leetcode.com/problems/subrectangle-queries/) · [study page](../Problems/subrectangle-queries.md)
+
 ## [Prefix difference](../Concepts/PrefixDifference.md)
 
 ### Adjacent difference scan
@@ -142,6 +146,10 @@ the partials it stores.
 ### Binary carry scan
 
 - [Number of Steps to Reduce a Number in Binary Representation to One](https://leetcode.com/problems/number-of-steps-to-reduce-a-number-in-binary-representation-to-one/) · [study page](../Problems/number-of-steps-to-reduce-a-number-in-binary-representation-to-one.md)
+
+### Bitwise carry loop
+
+- [Sum of Two Integers](https://leetcode.com/problems/sum-of-two-integers/) · [study page](../Problems/sum-of-two-integers.md)
 
 ### Consecutive-distance accumulation
 

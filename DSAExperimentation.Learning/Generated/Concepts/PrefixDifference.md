@@ -251,6 +251,12 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= s.length <= 500; s consists of characters '0' or '1'; s[0] == '1'
   - `CountStepsByCarryPropagationScan` [no role] — judged 101, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+### Bitwise carry loop
+
+- **[Sum of Two Integers](../Problems/sum-of-two-integers.md)** (`sum-of-two-integers`)
+  - constraints: -1000 <= a, b <= 1000
+  - `GetSumByBitwiseCarryLoop` [no role] — judged 76, differential 0, execution only 0, not applicable 0, skipped 4, failed 0
+
 ### Consecutive-distance accumulation
 
 - **[Elevator Requests I](../Problems/elevator-requests-i.md)** (`elevator-requests-i`)

@@ -175,4 +175,31 @@ internal sealed record SuffixTextIndex : Concept
         Title = "Character-count signature",
         Change = "strings are reduced to character-frequency signatures, so equality, grouping, or first unique position is decided by count signatures",
     };
+
+    // Forward and backward character maps enforce that each source letter maps to exactly
+    // one target letter and no two source letters collapse onto the same target.
+    public static Variation BijectiveCharacterMapping { get; } = new()
+    {
+        Concept = typeof(SuffixTextIndex),
+        Title = "Bijective character mapping",
+        Change = "paired forward and backward maps enforce a one-to-one character correspondence at every position",
+    };
+
+    // The paragraph is tokenized into lower-case words, banned words are skipped, and
+    // surviving words are tallied in a frequency map while tracking the running best.
+    public static Variation TokenFrequencyScan { get; } = new()
+    {
+        Concept = typeof(SuffixTextIndex),
+        Title = "Token frequency scan",
+        Change = "a paragraph tokenizes into lower-case words, banned tokens are skipped, and counts are tallied while updating a running most-frequent word",
+    };
+
+    // Each filled cell contributes composite row, column, and box keys to one set; a
+    // duplicate key reveals a constraint violation.
+    public static Variation CompositeKeySetValidation { get; } = new()
+    {
+        Concept = typeof(SuffixTextIndex),
+        Title = "Composite key-set validation",
+        Change = "each item contributes composite string keys to one set, and a duplicate key reveals a constraint violation",
+    };
 }

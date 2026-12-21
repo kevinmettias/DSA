@@ -255,6 +255,12 @@ strategies whose code reaches it, or both.
 
 ## Problems
 
+### Bijective character mapping
+
+- **[Isomorphic Strings](../Problems/isomorphic-strings.md)** (`isomorphic-strings`)
+  - constraints: 1 <= s.length <= 5 * 10^4; t.length == s.length; s and t consist of any valid ascii character.
+  - `IsIsomorphicByHashMap` [no role] — judged 91, differential 3, execution only 0, not applicable 0, skipped 37, failed 0
+
 ### Character-count signature
 
 - **[First Unique Character in a String](../Problems/first-unique-character-in-a-string.md)** (`first-unique-character-in-a-string`)
@@ -278,6 +284,12 @@ strategies whose code reaches it, or both.
 - **[Longest Substring with At Least K Repeating Characters](../Problems/longest-substring-with-at-least-k-repeating-characters.md)** (`longest-substring-with-at-least-k-repeating-characters`)
   - constraints: 1 <= s.length <= 10^4; s consists of only lowercase English letters.; 1 <= k <= 10^5
   - `LongestByDivideAndConquer` [no role] — judged 108, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
+
+### Composite key-set validation
+
+- **[Valid Sudoku](../Problems/valid-sudoku.md)** (`valid-sudoku`)
+  - constraints: board.length == 9; board[i].length == 9; board[i][j] is a digit 1-9 or '.'.
+  - `IsValidBySetKeys` [no role] — judged 19, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Letter-set mask index
 
@@ -444,6 +456,12 @@ strategies whose code reaches it, or both.
 - **[Number of Matching Subsequences](../Problems/number-of-matching-subsequences.md)** (`number-of-matching-subsequences`)
   - constraints: 1 <= s.length <= 5 * 10^4; 1 <= words.length <= 5000; 1 <= words[i].length <= 50; s and words[i] consist of only lowercase English letters.
   - `CountMatchingSubseqByWaitingBuckets` [no role] — judged 55, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
+
+### Token frequency scan
+
+- **[Most Common Word](../Problems/most-common-word.md)** (`most-common-word`)
+  - constraints: 1 <= paragraph.length <= 1000; paragraph consists of English letters, space ' ', or one of the symbols: "!?',;.".; 0 <= banned.length <= 100; 1 <= banned[i].length <= 10; banned[i] consists of only lowercase English letters.
+  - `MostCommonByHashMapTally` [no role] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Z-function prefix match
 
