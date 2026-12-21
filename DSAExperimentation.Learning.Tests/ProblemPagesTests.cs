@@ -66,15 +66,18 @@ public sealed partial class ProblemPagesTests
     }
 
     [Fact]
-    public void ProblemSpecializations_ModelTheFoldSeriesAndMemoizedRecurrenceSeries()
+    public void ProblemSpecializations_ModelTheFoldMemoizedAndTrieSeries()
     {
-        Assert.Equal(23, ProblemSpecializations.All.Count);
+        Assert.Equal(30, ProblemSpecializations.All.Count);
         Assert.Contains(ProblemSpecializations.All, entry => entry.Solution.Name == "HouseRobberIIISolution"
             && entry.Algebra == "Include/exclude optimal values");
         Assert.Contains(ProblemSpecializations.All, entry => entry.Solution.Name == "CoinChangeSolution"
             && entry.SharedComputation == "Memoized recurrence over a subproblem state graph"
             && entry.MathematicalOperation == "Memoized recurrence"
             && entry.Complexity == "O(states × work per state) time, O(states) memo");
+        Assert.Contains(ProblemSpecializations.All, entry => entry.Solution.Name == "WordSearchIISolution"
+            && entry.SharedComputation == "Trie-indexed prefix lookups over string keys"
+            && entry.MathematicalOperation == "Trie path lookup");
         Assert.Equal(
             6,
             ProblemSpecializations.All.Count(entry => entry.SharedComputation == "Binary-tree structural fold over linked binary nodes"));

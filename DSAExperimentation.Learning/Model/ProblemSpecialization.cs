@@ -9,6 +9,7 @@ using DSAExperimentation.LeetCode.Solutions.CoinChange;
 using DSAExperimentation.LeetCode.Solutions.CoinChangeII;
 using DSAExperimentation.LeetCode.Solutions.CombinationSumIV;
 using DSAExperimentation.LeetCode.Solutions.DecodeWays;
+using DSAExperimentation.LeetCode.Solutions.DesignAddAndSearchWordsDataStructure;
 using DSAExperimentation.LeetCode.Solutions.DiameterOfBinaryTree;
 using DSAExperimentation.LeetCode.Solutions.DistinctSubsequences;
 using DSAExperimentation.LeetCode.Solutions.EditDistance;
@@ -17,10 +18,16 @@ using DSAExperimentation.LeetCode.Solutions.FibonacciNumber;
 using DSAExperimentation.LeetCode.Solutions.HouseRobberII;
 using DSAExperimentation.LeetCode.Solutions.HouseRobberIII;
 using DSAExperimentation.LeetCode.Solutions.HouseRobberV;
+using DSAExperimentation.LeetCode.Solutions.CountingWordsWithAGivenPrefix;
+using DSAExperimentation.LeetCode.Solutions.LongestWordInDictionary;
 using DSAExperimentation.LeetCode.Solutions.MaximumDepthOfBinaryTree;
 using DSAExperimentation.LeetCode.Solutions.MinimumDepthOfBinaryTree;
+using DSAExperimentation.LeetCode.Solutions.ReplaceWords;
+using DSAExperimentation.LeetCode.Solutions.StreamOfCharacters;
+using DSAExperimentation.LeetCode.Solutions.SumOfPrefixScoresOfStrings;
 using DSAExperimentation.LeetCode.Solutions.TargetSum;
 using DSAExperimentation.LeetCode.Solutions.WordBreak;
+using DSAExperimentation.LeetCode.Solutions.WordSearchII;
 
 namespace DSAExperimentation.Learning.Model;
 
@@ -68,6 +75,8 @@ internal static class ProblemSpecializations
         "Binary-tree structural fold over linked binary nodes";
     private const string MemoizedRecurrenceOnStateSpace =
         "Memoized recurrence over a subproblem state graph";
+    private const string PrefixKeyIndexChain =
+        "Trie-indexed prefix lookups over string keys";
 
     private const string ComputationalModel = "Dependency evaluation";
     private const string MathematicalOperation = "Structural fold";
@@ -173,6 +182,34 @@ internal static class ProblemSpecializations
             typeof(WordBreakSolution),
             "segmentable(start) = any dictionary word prefix with segmentable(remainder)",
             "Decide whether a string splits into dictionary words"),
+        TrieEntry(
+            typeof(CountingWordsWithAGivenPrefixSolution),
+            "count words whose trie path has the requested prefix",
+            "Count matches over each inserted word"),
+        TrieEntry(
+            typeof(DesignAddAndSearchWordsDataStructureSolution),
+            "wildcard letter branches over the node's children",
+            "Support '.' wildcard search over a trie"),
+        TrieEntry(
+            typeof(ReplaceWordsSolution),
+            "shortest dictionary root along a sentence word path",
+            "Replace each word by its trie root"),
+        TrieEntry(
+            typeof(WordSearchIISolution),
+            "word ends discovered along board paths",
+            "Carry a trie through grid backtracking"),
+        TrieEntry(
+            typeof(LongestWordInDictionarySolution),
+            "path whose every prefix is itself a word",
+            "Pick the longest word built one letter at a time"),
+        TrieEntry(
+            typeof(StreamOfCharactersSolution),
+            "suffix match while walking the reversed trie",
+            "Query the newest letter against reversed words"),
+        TrieEntry(
+            typeof(SumOfPrefixScoresOfStringsSolution),
+            "sum of counts along each word's prefix path",
+            "Sum prefix scores by counting visits per node"),
     ];
 
     internal static ProblemSpecialization? Of(Type solutionType) =>
@@ -208,5 +245,21 @@ internal static class ProblemSpecializations
             "Repeated subproblem evaluation",
             "Memoized recursive function",
             "O(states × work per state) time, O(states) memo",
+            change);
+
+    private static ProblemSpecialization TrieEntry(Type solutionType, string algebra, string change) =>
+        new(
+            solutionType,
+            PrefixKeyIndexChain,
+            "Prefix-key indexing",
+            "Trie path lookup",
+            "Finite alphabet",
+            "One letter per edge",
+            algebra,
+            "Trie nodes with letter-indexed child stores",
+            "Walk the key or pattern down the trie",
+            "Repeated string prefix scans",
+            "Direct trie insertion and lookup",
+            "O(total key length) build, O(pattern length) lookup",
             change);
 }
