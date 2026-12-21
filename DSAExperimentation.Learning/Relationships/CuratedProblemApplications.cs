@@ -620,6 +620,18 @@ using DSAExperimentation.LeetCode.Solutions.CircularArrayLoop;
 using DSAExperimentation.LeetCode.Solutions.FindASafeWalkThroughAGrid;
 using DSAExperimentation.LeetCode.Solutions.MaximumGeneticDifferenceQuery;
 using DSAExperimentation.LeetCode.Solutions.DeleteDuplicateFoldersInSystem;
+using DSAExperimentation.LeetCode.Solutions.BeautifulTowersI;
+using DSAExperimentation.LeetCode.Solutions.MaximumStrongPairXORI;
+using DSAExperimentation.LeetCode.Solutions.IncreasingOrderSearchTree;
+using DSAExperimentation.LeetCode.Solutions.LinkedListInBinaryTree;
+using DSAExperimentation.LeetCode.Solutions.CountKReducibleNumbersLessThanN;
+using DSAExperimentation.LeetCode.Solutions.CountTheNumberOfIdealArrays;
+using DSAExperimentation.LeetCode.Solutions.NumberOfSubarraysThatMatchAPatternI;
+using DSAExperimentation.LeetCode.Solutions.NumberOfSubarraysThatMatchAPatternII;
+using DSAExperimentation.LeetCode.Solutions.NumberOfEffectiveSubsequences;
+using DSAExperimentation.LeetCode.Solutions.PartitionArrayIntoTwoArraysToMinimizeSumDifference;
+using DSAExperimentation.LeetCode.Solutions.MaximumProductSubarray;
+using DSAExperimentation.LeetCode.Solutions.MaximumSumCircularSubarray;
 using DSAExperimentation.LeetCode.Solutions.IPO;
 using DSAExperimentation.LeetCode.Solutions.KClosestPointsToOrigin;
 using DSAExperimentation.LeetCode.Solutions.KthLargestElement;
@@ -2264,6 +2276,30 @@ internal static class CuratedProblemApplications
         "DSAExperimentation.LeetCode.Solutions/MaximumGeneticDifferenceQuery/MaximumGeneticDifferenceQuerySolution.cs";
     private const string DuplicateFoldersSource =
         "DSAExperimentation.LeetCode.Solutions/DeleteDuplicateFoldersInSystem/DeleteDuplicateFoldersInSystemSolution.cs";
+    private const string TowersISource =
+        "DSAExperimentation.LeetCode.Solutions/BeautifulTowersI/BeautifulTowersISolution.cs";
+    private const string StrongPairXorISource =
+        "DSAExperimentation.LeetCode.Solutions/MaximumStrongPairXORI/MaximumStrongPairXORISolution.cs";
+    private const string IncreasingBstSource =
+        "DSAExperimentation.LeetCode.Solutions/IncreasingOrderSearchTree/IncreasingOrderSearchTreeSolution.cs";
+    private const string LinkedListTreeSource =
+        "DSAExperimentation.LeetCode.Solutions/LinkedListInBinaryTree/LinkedListInBinaryTreeSolution.cs";
+    private const string KReducibleSource =
+        "DSAExperimentation.LeetCode.Solutions/CountKReducibleNumbersLessThanN/CountKReducibleNumbersLessThanNSolution.cs";
+    private const string IdealArraysSource =
+        "DSAExperimentation.LeetCode.Solutions/CountTheNumberOfIdealArrays/CountTheNumberOfIdealArraysSolution.cs";
+    private const string PatternMatchISource =
+        "DSAExperimentation.LeetCode.Solutions/NumberOfSubarraysThatMatchAPatternI/NumberOfSubarraysThatMatchAPatternISolution.cs";
+    private const string PatternMatchIISource =
+        "DSAExperimentation.LeetCode.Solutions/NumberOfSubarraysThatMatchAPatternII/NumberOfSubarraysThatMatchAPatternIISolution.cs";
+    private const string EffectiveSubsequencesSource =
+        "DSAExperimentation.LeetCode.Solutions/NumberOfEffectiveSubsequences/NumberOfEffectiveSubsequencesSolution.cs";
+    private const string PartitionMinDiffSource =
+        "DSAExperimentation.LeetCode.Solutions/PartitionArrayIntoTwoArraysToMinimizeSumDifference/PartitionArrayIntoTwoArraysToMinimizeSumDifferenceSolution.cs";
+    private const string MaxProductSubarraySource =
+        "DSAExperimentation.LeetCode.Solutions/MaximumProductSubarray/MaximumProductSubarraySolution.cs";
+    private const string MaxCircularSubarraySource =
+        "DSAExperimentation.LeetCode.Solutions/MaximumSumCircularSubarray/MaximumSumCircularSubarraySolution.cs";
 
     internal static IReadOnlyList<Relationship> All { get; } =
     [
@@ -5669,6 +5705,72 @@ internal static class CuratedProblemApplications
             typeof(PrefixKeyIndex),
             PrefixKeyIndex.PackedSlots,
             DuplicateFoldersSource),
+        Relationship.ReducesTo(
+            (typeof(BeautifulTowersISolution),
+                nameof(BeautifulTowersISolution.MaximumSumOfHeightsByMonotonicStack)),
+            typeof(CandidateDominance),
+            CandidateDominance.HistogramSpan,
+            TowersISource),
+        Relationship.ReducesTo(
+            (typeof(MaximumStrongPairXORISolution),
+                nameof(MaximumStrongPairXORISolution.MaximumStrongPairXorByBitTrieBuckets)),
+            typeof(PrefixKeyIndex),
+            PrefixKeyIndex.FixedDepthBitKey,
+            StrongPairXorISource),
+        Relationship.ReducesTo(
+            (typeof(IncreasingOrderSearchTreeSolution),
+                nameof(IncreasingOrderSearchTreeSolution.IncreasingBstByInOrderHooks)),
+            typeof(BinaryTreeFold),
+            BinaryTreeFold.BstOrderedRewrite,
+            IncreasingBstSource),
+        Relationship.ReducesTo(
+            (typeof(LinkedListInBinaryTreeSolution),
+                nameof(LinkedListInBinaryTreeSolution.IsSubPathByLinkedNodeWalk)),
+            typeof(BinaryTreeFold),
+            BinaryTreeFold.RootPathSummary,
+            LinkedListTreeSource),
+        Memoized(
+            (typeof(CountKReducibleNumbersLessThanNSolution),
+                nameof(CountKReducibleNumbersLessThanNSolution.CountKReducibleNumbersByPopcountCombinatorics)),
+            MemoizedRecurrence.DenseStates,
+            KReducibleSource),
+        Memoized(
+            (typeof(CountTheNumberOfIdealArraysSolution),
+                nameof(CountTheNumberOfIdealArraysSolution.IdealArraysBySmallestPrimeFactorSieve)),
+            MemoizedRecurrence.DenseStates,
+            IdealArraysSource),
+        Relationship.ReducesTo(
+            (typeof(NumberOfSubarraysThatMatchAPatternISolution),
+                nameof(NumberOfSubarraysThatMatchAPatternISolution.CountMatchesByPrefixFunctionSearch)),
+            typeof(SuffixTextIndex),
+            SuffixTextIndex.PrefixFunctionBorders,
+            PatternMatchISource),
+        Relationship.ReducesTo(
+            (typeof(NumberOfSubarraysThatMatchAPatternIISolution),
+                nameof(NumberOfSubarraysThatMatchAPatternIISolution.CountMatchesByZFunction)),
+            typeof(SuffixTextIndex),
+            SuffixTextIndex.ZFunctionPrefixMatch,
+            PatternMatchIISource),
+        Memoized(
+            (typeof(NumberOfEffectiveSubsequencesSolution),
+                nameof(NumberOfEffectiveSubsequencesSolution.CountEffectiveByOrSubsetTransform)),
+            MemoizedRecurrence.DenseStates,
+            EffectiveSubsequencesSource),
+        Relationship.ReducesTo(
+            (typeof(PartitionArrayIntoTwoArraysToMinimizeSumDifferenceSolution),
+                nameof(PartitionArrayIntoTwoArraysToMinimizeSumDifferenceSolution.MinimumDifferenceByMeetInTheMiddle)),
+            typeof(BacktrackingSearch),
+            BacktrackingSearch.EverySolution,
+            PartitionMinDiffSource),
+        Memoized(
+            (typeof(MaximumProductSubarraySolution), nameof(MaximumProductSubarraySolution.MaxProductByMinMaxScan)),
+            MemoizedRecurrence.RollingWindow,
+            MaxProductSubarraySource),
+        Memoized(
+            (typeof(MaximumSumCircularSubarraySolution),
+                nameof(MaximumSumCircularSubarraySolution.MaxSubarraySumCircularByTwoPassKadane)),
+            MemoizedRecurrence.RollingWindow,
+            MaxCircularSubarraySource),
     ];
 
     private static Relationship Memoized(

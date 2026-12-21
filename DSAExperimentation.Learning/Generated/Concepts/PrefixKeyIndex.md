@@ -284,6 +284,10 @@ strategies whose code reaches it, or both.
   - constraints: 2 <= parents.length <= 10^5; 0 <= parents[i] <= parents.length - 1 for every node i that is not the root.; parents[root] == -1; 1 <= queries.length <= 3 * 10^4; 0 <= nodei <= parents.length - 1; 0 <= vali <= 2 * 10^5
   - `MaxGeneticDifferenceByBitTrieDfs` [no role] — judged 8, differential 0, execution only 0, not applicable 0, skipped 50, failed 0
 
+- **[Maximum Strong Pair XOR I](../Problems/maximum-strong-pair-xor-i.md)** (`maximum-strong-pair-xor-i`)
+  - constraints: 1 <= nums.length <= 50; 1 <= nums[i] <= 100
+  - `MaximumStrongPairXorByBitTrieBuckets` [no role] — judged 67, differential 0, execution only 0, not applicable 0, skipped 56, failed 0
+
 - **[Maximum Strong Pair XOR II](../Problems/maximum-strong-pair-xor-ii.md)** (`maximum-strong-pair-xor-ii`)
   - constraints: 1 <= nums.length <= 5 * 10^4; 1 <= nums[i] <= 2^20 - 1
   - `MaximumStrongPairXorByBitTrieBuckets` [no role] — judged 111, differential 0, execution only 0, not applicable 0, skipped 14, failed 0

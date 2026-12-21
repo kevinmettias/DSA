@@ -283,6 +283,10 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= sequence.length <= 100; 1 <= word.length <= 100; sequence and word contains only lowercase English letters.
   - `MaxRepeatingByPrefixFunctionSearch` [no role] — judged 154, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+- **[Number of Subarrays That Match a Pattern I](../Problems/number-of-subarrays-that-match-a-pattern-i.md)** (`number-of-subarrays-that-match-a-pattern-i`)
+  - constraints: 2 <= n == nums.length <= 100; 1 <= nums[i] <= 10^9; 1 <= m == pattern.length < n; -1 <= pattern[i] <= 1
+  - `CountMatchesByPrefixFunctionSearch` [no role] — judged 106, differential 0, execution only 0, not applicable 0, skipped 3, failed 0
+
 - **[Repeated String Match](../Problems/repeated-string-match.md)** (`repeated-string-match`)
   - constraints: 1 <= a.length, b.length <= 10^4; a and b consist of lowercase English letters.
   - `MinRepeatsByPrefixFunctionSearch` [no role] — judged 143, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
@@ -382,6 +386,10 @@ strategies whose code reaches it, or both.
 - **[Minimum Time to Revert Word to Initial State II](../Problems/minimum-time-to-revert-word-to-initial-state-ii.md)** (`minimum-time-to-revert-word-to-initial-state-ii`)
   - constraints: 1 <= word.length <= 10^6; 1 <= k <= word.length; word consists only of lowercase English letters.
   - `MinTimeByZFunction` [no role] — judged 108, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Number of Subarrays That Match a Pattern II](../Problems/number-of-subarrays-that-match-a-pattern-ii.md)** (`number-of-subarrays-that-match-a-pattern-ii`)
+  - constraints: 2 <= n == nums.length <= 10^6; 1 <= nums[i] <= 10^9; 1 <= m == pattern.length < n; -1 <= pattern[i] <= 1
+  - `CountMatchesByZFunction` [no role] — judged 109, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Proposed applications
 

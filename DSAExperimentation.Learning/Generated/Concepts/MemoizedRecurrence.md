@@ -579,6 +579,14 @@ strategies whose code reaches it, or both.
 
 ### Dense states
 
+- **[Count K-Reducible Numbers Less Than N](../Problems/count-k-reducible-numbers-less-than-n.md)** (`count-k-reducible-numbers-less-than-n`)
+  - constraints: 1 <= s.length <= 800; s has no leading zeros.; s consists only of the characters '0' and '1'.; 1 <= k <= 5
+  - `CountKReducibleNumbersByPopcountCombinatorics` [no role] — judged 37, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Count the Number of Ideal Arrays](../Problems/count-the-number-of-ideal-arrays.md)** (`count-the-number-of-ideal-arrays`)
+  - constraints: 2 <= n <= 10^4; 1 <= maxValue <= 10^4
+  - `IdealArraysBySmallestPrimeFactorSieve` [no role] — judged 80, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 - **[Find the Count of Monotonic Pairs I](../Problems/find-the-count-of-monotonic-pairs-i.md)** (`find-the-count-of-monotonic-pairs-i`)
   - constraints: 1 <= n == nums.length <= 2000; 1 <= nums[i] <= 50
   - `CountPairsByPrefixSumDP` [no role] — judged 95, differential 0, execution only 0, not applicable 0, skipped 8, failed 0
@@ -586,6 +594,10 @@ strategies whose code reaches it, or both.
 - **[Find the Count of Monotonic Pairs II](../Problems/find-the-count-of-monotonic-pairs-ii.md)** (`find-the-count-of-monotonic-pairs-ii`)
   - constraints: 1 <= n == nums.length <= 2000; 1 <= nums[i] <= 1000
   - `CountPairsByPrefixSumDP` [no role] — judged 75, differential 0, execution only 0, not applicable 0, skipped 6, failed 0
+
+- **[Number of Effective Subsequences](../Problems/number-of-effective-subsequences.md)** (`number-of-effective-subsequences`)
+  - constraints: 1 <= nums.length <= 10^5; 1 <= nums[i] <= 10^6
+  - `CountEffectiveByOrSubsetTransform` [no role] — judged 4, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Odd Even Jump](../Problems/odd-even-jump.md)** (`odd-even-jump`)
   - constraints: 1 <= arr.length <= 2 * 10^4; 0 <= arr[i] < 10^5
@@ -1158,6 +1170,14 @@ strategies whose code reaches it, or both.
 - **[Climbing Stairs](../Problems/climbing-stairs.md)** (`climbing-stairs`)
   - constraints: 1 <= n <= 45
   - `CountWaysByIterativeRollingTotals` [Reference] — judged 16, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Maximum Product Subarray](../Problems/maximum-product-subarray.md)** (`maximum-product-subarray`)
+  - constraints: 1 <= nums.length <= 2 * 10^4; -10 <= nums[i] <= 10; The product of any subarray of nums is guaranteed to fit in a 32-bit integer.
+  - `MaxProductByMinMaxScan` [no role] — judged 70, differential 0, execution only 0, not applicable 0, skipped 11, failed 0
+
+- **[Maximum Sum Circular Subarray](../Problems/maximum-sum-circular-subarray.md)** (`maximum-sum-circular-subarray`)
+  - constraints: n == nums.length; 1 <= n <= 3 * 10^4; -3 * 10^4 <= nums[i] <= 3 * 10^4
+  - `MaxSubarraySumCircularByTwoPassKadane` [no role] — judged 116, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Minimum Time to Make Array Sum At Most x](../Problems/minimum-time-to-make-array-sum-at-most-x.md)** (`minimum-time-to-make-array-sum-at-most-x`)
   - constraints: 1 <= nums1.length <= 10^3; 1 <= nums1[i] <= 10^3; 0 <= nums2[i] <= 10^3; nums1.length == nums2.length; 0 <= x <= 10^6

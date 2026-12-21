@@ -646,6 +646,18 @@ using DSAExperimentation.LeetCode.Solutions.CircularArrayLoop;
 using DSAExperimentation.LeetCode.Solutions.FindASafeWalkThroughAGrid;
 using DSAExperimentation.LeetCode.Solutions.MaximumGeneticDifferenceQuery;
 using DSAExperimentation.LeetCode.Solutions.DeleteDuplicateFoldersInSystem;
+using DSAExperimentation.LeetCode.Solutions.BeautifulTowersI;
+using DSAExperimentation.LeetCode.Solutions.MaximumStrongPairXORI;
+using DSAExperimentation.LeetCode.Solutions.IncreasingOrderSearchTree;
+using DSAExperimentation.LeetCode.Solutions.LinkedListInBinaryTree;
+using DSAExperimentation.LeetCode.Solutions.CountKReducibleNumbersLessThanN;
+using DSAExperimentation.LeetCode.Solutions.CountTheNumberOfIdealArrays;
+using DSAExperimentation.LeetCode.Solutions.NumberOfSubarraysThatMatchAPatternI;
+using DSAExperimentation.LeetCode.Solutions.NumberOfSubarraysThatMatchAPatternII;
+using DSAExperimentation.LeetCode.Solutions.NumberOfEffectiveSubsequences;
+using DSAExperimentation.LeetCode.Solutions.PartitionArrayIntoTwoArraysToMinimizeSumDifference;
+using DSAExperimentation.LeetCode.Solutions.MaximumProductSubarray;
+using DSAExperimentation.LeetCode.Solutions.MaximumSumCircularSubarray;
 
 namespace DSAExperimentation.Learning.Model;
 
@@ -4969,6 +4981,75 @@ internal static class ProblemSpecializations
             "O(total path length × alphabet) time, O(total folders) space",
             "Duplicate folder detection compares subtree structure, and a name-keyed trie plus canonical bottom-up signatures groups identical orphaned subtrees once.",
             "Pairwise subtree comparison is O(f^2); hashing serialized subtrees without a trie still needs bottom-up construction."),
+        CandidateDominanceEntry(
+            typeof(BeautifulTowersISolution),
+            "Monotone increasing stack computes nearest smaller ceilings for each possible peak and sums left and right tower heights",
+            "Maximize total heights of a mountain-shaped tower arrangement",
+            "O(n) time, O(n) space",
+            "For each peak the optimal left and right slopes are bounded by the nearest smaller cap, which monotone stacks find in linear time.",
+            "Brute-force outward expansion from every peak is O(n^2); segment trees for range minima are O(n log n)."),
+        TrieEntry(
+            typeof(MaximumStrongPairXORISolution),
+            "Bucket values by highest set bit and run insert-only bit tries over within-bucket and adjacent-bucket strong pairs",
+            "Find the maximum XOR over strong pairs |x - y| <= min(x, y)",
+            "O(n log n + 32n) time, O(n) space",
+            "Sorted bit-buckets confine strong pairs to one bucket or adjacent buckets, where a fixed-depth bit trie answers max-XOR greedily.",
+            "Pairwise scan is O(n^2); a sliding window with a deletable bit trie avoids bucketing but requires removal support."),
+        BinaryTreeVariationEntry(
+            typeof(IncreasingOrderSearchTreeSolution),
+            "In-order traversal relinks each node as the right child of the previous node while clearing its left pointer",
+            "Convert a BST into an increasing-order right-skewed search tree",
+            "O(n) time, O(h) space",
+            "In-order traversal yields keys in ascending order, and relinking nodes in visit order produces the required right chain in place.",
+            "Collecting nodes then building a new chain uses O(n) extra space; recursive relinking uses O(h) stack."),
+        BinaryTreeVariationEntry(
+            typeof(LinkedListInBinaryTreeSolution),
+            "DFS from every tree node advances along matching linked-list values through a downward path",
+            "Decide whether a linked list is a downward path in a binary tree",
+            "O(n × m) worst-case time, O(h + m) space",
+            "A matching downward path is a top-down walk consuming one list node per tree edge, so trying each tree node as a start and recursing into children checks every path.",
+            "KMP over a serialized tree and list can match in O(n + m) after preprocessing; returning a next-prefix length from each node avoids restarting."),
+        MemoizedEntry(
+            typeof(CountKReducibleNumbersLessThanNSolution),
+            "digitDP(position, ones, steps) counts valid binary numbers below the bound that reach 1 within maxSteps",
+            "Count positive integers below n that reduce to one in at most k popcount steps"),
+        MemoizedEntry(
+            typeof(CountTheNumberOfIdealArraysSolution),
+            "ways(value, remaining) counts divisor chains extending each starting value up to the array length",
+            "Count arrays where every element divides the next using divisor-chain DP"),
+        SuffixIndexEntry(
+            typeof(NumberOfSubarraysThatMatchAPatternISolution),
+            "Encode adjacent comparisons as -1/0/1 symbols and run KMP prefix-function search for the pattern sequence",
+            "Count subarrays whose adjacent comparisons match a pattern",
+            "O(n + m) time, O(m) space",
+            "A subarray matches the pattern exactly when its adjacent comparison sequence equals the pattern, so KMP counts matches in one linear scan.",
+            "Comparing each window's comparisons is O(nm); rolling hash of the comparison sequence gives expected linear search."),
+        SuffixIndexEntry(
+            typeof(NumberOfSubarraysThatMatchAPatternIISolution),
+            "Z-function over the comparison-symbol sequence and pattern counts every exact pattern occurrence in one linear pass",
+            "Count subarrays whose adjacent comparisons match a pattern at scale",
+            "O(n + m) time, O(n + m) space",
+            "Encoding adjacent differences turns the subarray-pattern condition into exact sequence matching, whose Z-array reports occurrences directly.",
+            "Per-start comparison is O(nm); KMP prefix-function search achieves the same linear time with less space."),
+        MemoizedEntry(
+            typeof(NumberOfEffectiveSubsequencesSolution),
+            "subsetOR[mask] sums subsequence weights grouped by bitwise OR value via a subset transform over masks",
+            "Count effective subsequences based on their bitwise OR value distribution"),
+        BacktrackingEntry(
+            typeof(PartitionArrayIntoTwoArraysToMinimizeSumDifferenceSolution),
+            "Split the array into two halves, enumerate all subset sums per half, and pair them by binary search to balance the two halves",
+            "Minimize the absolute difference between sums of two equal-size subsets",
+            "O(2^(n/2) × n) time, O(2^(n/2)) space",
+            "Balanced partitions split values evenly, and meet-in-the-middle enumerates each half's subset sums rather than all 2^n assignments.",
+            "Full subset enumeration is 2^n; dynamic programming over sums is pseudo-polynomial in total sum."),
+        MemoizedEntry(
+            typeof(MaximumProductSubarraySolution),
+            "MaxEnding = max(x, MaxEnding × x, MinEnding × x); MinEnding tracks the negative extreme",
+            "Find the maximum product of a contiguous subarray"),
+        MemoizedEntry(
+            typeof(MaximumSumCircularSubarraySolution),
+            "Kadane's rolling maximum on the full array and on the array minus its minimum subarray handles wrap-around",
+            "Find the maximum circular subarray sum"),
     ];
 
     internal static ProblemSpecialization? Of(Type solutionType) =>

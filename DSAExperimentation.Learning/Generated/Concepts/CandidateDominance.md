@@ -167,6 +167,10 @@ strategies whose code reaches it, or both.
 
 ### Histogram span
 
+- **[Beautiful Towers I](../Problems/beautiful-towers-i.md)** (`beautiful-towers-i`)
+  - constraints: 1 <= n == heights.length <= 10^3; 1 <= heights[i] <= 10^9
+  - `MaximumSumOfHeightsByMonotonicStack` [no role] — judged 164, differential 0, execution only 0, not applicable 0, skipped 5, failed 0
+
 - **[Beautiful Towers II](../Problems/beautiful-towers-ii.md)** (`beautiful-towers-ii`)
   - constraints: 1 <= n == maxHeights.length <= 10^5; 1 <= maxHeights[i] <= 10^9
   - `MaximumSumOfHeightsByMonotonicStack` [no role] — judged 106, differential 0, execution only 0, not applicable 0, skipped 1, failed 0

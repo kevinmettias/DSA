@@ -78,6 +78,7 @@ problem is met twice from a recursion written by hand and a call into the librar
 ### BST ordered rewrite
 
 - [Delete Node in a BST](https://leetcode.com/problems/delete-node-in-a-bst/) · [study page](../Problems/delete-node-in-a-bst.md)
+- [Increasing Order Search Tree](https://leetcode.com/problems/increasing-order-search-tree/) · [study page](../Problems/increasing-order-search-tree.md)
 - [Insert into a Binary Search Tree](https://leetcode.com/problems/insert-into-a-binary-search-tree/) · [study page](../Problems/insert-into-a-binary-search-tree.md)
 - [Trim a Binary Search Tree](https://leetcode.com/problems/trim-a-binary-search-tree/) · [study page](../Problems/trim-a-binary-search-tree.md)
 
@@ -121,6 +122,7 @@ problem is met twice from a recursion written by hand and a call into the librar
 ### Root-path summary
 
 - [Count Good Nodes in Binary Tree](https://leetcode.com/problems/count-good-nodes-in-binary-tree/) · [study page](../Problems/count-good-nodes-in-binary-tree.md)
+- [Linked List in Binary Tree](https://leetcode.com/problems/linked-list-in-binary-tree/) · [study page](../Problems/linked-list-in-binary-tree.md)
 - [Path Sum III](https://leetcode.com/problems/path-sum-iii/) · [study page](../Problems/path-sum-iii.md)
 
 ### Serialization round trip

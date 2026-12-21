@@ -342,6 +342,10 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= s.length <= 16; s contains only lowercase English letters.
   - `PartitionByBacktracking` [no role] — judged 109, differential 0, execution only 0, not applicable 0, skipped 19, failed 0
 
+- **[Partition Array Into Two Arrays to Minimize Sum Difference](../Problems/partition-array-into-two-arrays-to-minimize-sum-difference.md)** (`partition-array-into-two-arrays-to-minimize-sum-difference`)
+  - constraints: 1 <= n <= 15; nums.length == 2 * n; -10^7 <= nums[i] <= 10^7
+  - `MinimumDifferenceByMeetInTheMiddle` [no role] — judged 77, differential 0, execution only 0, not applicable 0, skipped 2, failed 0
+
 - **[Path Sum II](../Problems/path-sum-ii.md)** (`path-sum-ii`)
   - constraints: The number of nodes in the tree is in the range [0, 5000].; -1000 <= Node.val <= 1000; -1000 <= targetSum <= 1000
   - `FindPathsByRecursiveBacktrack` [no role] — judged 39, differential 0, execution only 0, not applicable 0, skipped 0, failed 0

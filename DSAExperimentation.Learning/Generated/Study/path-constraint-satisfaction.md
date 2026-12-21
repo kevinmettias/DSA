@@ -42,6 +42,7 @@ it uses.
 - [Number of Squareful Arrays](https://leetcode.com/problems/number-of-squareful-arrays/) · [study page](../Problems/number-of-squareful-arrays.md)
 - [Number of Valid Move Combinations On Chessboard](https://leetcode.com/problems/number-of-valid-move-combinations-on-chessboard/) · [study page](../Problems/number-of-valid-move-combinations-on-chessboard.md)
 - [Palindrome Partitioning](https://leetcode.com/problems/palindrome-partitioning/) · [study page](../Problems/palindrome-partitioning.md)
+- [Partition Array Into Two Arrays to Minimize Sum Difference](https://leetcode.com/problems/partition-array-into-two-arrays-to-minimize-sum-difference/) · [study page](../Problems/partition-array-into-two-arrays-to-minimize-sum-difference.md)
 - [Path Sum II](https://leetcode.com/problems/path-sum-ii/) · [study page](../Problems/path-sum-ii.md)
 - [Permutations](https://leetcode.com/problems/permutations/) · [study page](../Problems/permutations.md)
 - [Permutations II](https://leetcode.com/problems/permutations-ii/) · [study page](../Problems/permutations-ii.md)

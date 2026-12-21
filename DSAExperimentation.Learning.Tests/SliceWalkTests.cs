@@ -254,6 +254,7 @@ public sealed partial class SliceWalkTests
                 ("invert-binary-tree", BinaryTreeFold.ShapeRewrite),
                 ("lowest-common-ancestor-of-a-binary-tree", BinaryTreeFold.BranchingAncestor),
                 ("count-good-nodes-in-binary-tree", BinaryTreeFold.RootPathSummary),
+                ("linked-list-in-binary-tree", BinaryTreeFold.RootPathSummary),
                 ("path-sum-iii", BinaryTreeFold.RootPathSummary),
                 ("kth-smallest-element-in-a-bst", BinaryTreeFold.BstOrderBounds),
                 ("lowest-common-ancestor-of-a-binary-search-tree", BinaryTreeFold.BstOrderBounds),
@@ -272,6 +273,7 @@ public sealed partial class SliceWalkTests
                 ("minimum-absolute-difference-in-bst", BinaryTreeFold.InOrderProjection),
                 ("recover-binary-search-tree", BinaryTreeFold.InOrderProjection),
                 ("delete-node-in-a-bst", BinaryTreeFold.BstOrderedRewrite),
+                ("increasing-order-search-tree", BinaryTreeFold.BstOrderedRewrite),
                 ("insert-into-a-binary-search-tree", BinaryTreeFold.BstOrderedRewrite),
                 ("trim-a-binary-search-tree", BinaryTreeFold.BstOrderedRewrite),
                 ("find-elements-in-a-contaminated-binary-tree", BinaryTreeFold.TopDownDerivation),
@@ -403,6 +405,8 @@ public sealed partial class SliceWalkTests
             .Append("balance-a-binary-search-tree")
             .Append("convert-sorted-list-to-binary-search-tree")
             .Append("binary-search-tree-iterator")
+            .Append("increasing-order-search-tree")
+            .Append("linked-list-in-binary-tree")
             .Order(StringComparer.Ordinal)
             .ToList();
         var curatedSlugs = CuratedProblems.All

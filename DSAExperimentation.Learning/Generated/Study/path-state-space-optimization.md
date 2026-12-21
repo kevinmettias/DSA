@@ -25,8 +25,11 @@ with frontier exploration, as the architecture's overlapping families intend.
 
 ### Dense states
 
+- [Count K-Reducible Numbers Less Than N](https://leetcode.com/problems/count-k-reducible-numbers-less-than-n/) · [study page](../Problems/count-k-reducible-numbers-less-than-n.md)
+- [Count the Number of Ideal Arrays](https://leetcode.com/problems/count-the-number-of-ideal-arrays/) · [study page](../Problems/count-the-number-of-ideal-arrays.md)
 - [Find the Count of Monotonic Pairs I](https://leetcode.com/problems/find-the-count-of-monotonic-pairs-i/) · [study page](../Problems/find-the-count-of-monotonic-pairs-i.md)
 - [Find the Count of Monotonic Pairs II](https://leetcode.com/problems/find-the-count-of-monotonic-pairs-ii/) · [study page](../Problems/find-the-count-of-monotonic-pairs-ii.md)
+- [Number of Effective Subsequences](https://leetcode.com/problems/number-of-effective-subsequences/) · [study page](../Problems/number-of-effective-subsequences.md)
 - [Odd Even Jump](https://leetcode.com/problems/odd-even-jump/) · [study page](../Problems/odd-even-jump.md)
 
 ### Dictionary states
@@ -175,6 +178,8 @@ with frontier exploration, as the architecture's overlapping families intend.
 ### Rolling window
 
 - [Climbing Stairs](https://leetcode.com/problems/climbing-stairs/) · [study page](../Problems/climbing-stairs.md)
+- [Maximum Product Subarray](https://leetcode.com/problems/maximum-product-subarray/) · [study page](../Problems/maximum-product-subarray.md)
+- [Maximum Sum Circular Subarray](https://leetcode.com/problems/maximum-sum-circular-subarray/) · [study page](../Problems/maximum-sum-circular-subarray.md)
 - [Minimum Time to Make Array Sum At Most x](https://leetcode.com/problems/minimum-time-to-make-array-sum-at-most-x/) · [study page](../Problems/minimum-time-to-make-array-sum-at-most-x.md)
 
 ## [Shortest-path relaxation](../Concepts/ShortestPathRelaxation.md)

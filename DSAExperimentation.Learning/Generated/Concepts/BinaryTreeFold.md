@@ -293,6 +293,10 @@ strategies whose code reaches it, or both.
   - constraints: The number of nodes in the tree is in the range [0, 10^4].; -10^5 <= Node.val <= 10^5; Each node has a unique value.; root is a valid binary search tree.; -10^5 <= key <= 10^5
   - `DeleteByBinarySearchTreeDelete` [no role] — judged 59, differential 0, execution only 0, not applicable 0, skipped 77, failed 0
 
+- **[Increasing Order Search Tree](../Problems/increasing-order-search-tree.md)** (`increasing-order-search-tree`)
+  - constraints: The number of nodes in the given tree will be in the range [1, 100].; 0 <= Node.val <= 1000
+  - `IncreasingBstByInOrderHooks` [no role] — judged 75, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 - **[Insert into a Binary Search Tree](../Problems/insert-into-a-binary-search-tree.md)** (`insert-into-a-binary-search-tree`)
   - constraints: The number of nodes in the tree will be in the range [0, 10^4].; -10^8 <= Node.val <= 10^8; All the values Node.val are unique.; -10^8 <= val <= 10^8; It's guaranteed that val does not exist in the original BST.
   - `InsertByBstInsert` [no role] — judged 58, differential 0, execution only 0, not applicable 0, skipped 32, failed 0
@@ -405,6 +409,10 @@ strategies whose code reaches it, or both.
 - **[Count Good Nodes in Binary Tree](../Problems/count-good-nodes-in-binary-tree.md)** (`count-good-nodes-in-binary-tree`)
   - constraints: The number of nodes in the binary tree is in the range [1, 10^5].; Each node's value is between [-10^4, 10^4].
   - `CountGoodNodesByRecursiveDfs` [no role] — judged 83, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Linked List in Binary Tree](../Problems/linked-list-in-binary-tree.md)** (`linked-list-in-binary-tree`)
+  - constraints: The number of nodes in the tree will be in the range [1, 2500].; The number of nodes in the list will be in the range [1, 100].; 1 <= Node.val <= 100 for each node in the linked list and binary tree.
+  - `IsSubPathByLinkedNodeWalk` [no role] — judged 85, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Path Sum III](../Problems/path-sum-iii.md)** (`path-sum-iii`)
   - constraints: The number of nodes in the tree is in the range [0, 1000].; -10^9 <= Node.val <= 10^9; -1000 <= targetSum <= 1000

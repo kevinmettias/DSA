@@ -18,6 +18,7 @@ group under the concept's variations, each named for the order it keeps.
 
 ### Histogram span
 
+- [Beautiful Towers I](https://leetcode.com/problems/beautiful-towers-i/) · [study page](../Problems/beautiful-towers-i.md)
 - [Beautiful Towers II](https://leetcode.com/problems/beautiful-towers-ii/) · [study page](../Problems/beautiful-towers-ii.md)
 - [Count Submatrices With All Ones](https://leetcode.com/problems/count-submatrices-with-all-ones/) · [study page](../Problems/count-submatrices-with-all-ones.md)
 - [Largest Rectangle in Histogram](https://leetcode.com/problems/largest-rectangle-in-histogram/) · [study page](../Problems/largest-rectangle-in-histogram.md)

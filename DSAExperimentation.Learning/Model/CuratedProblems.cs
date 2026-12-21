@@ -620,6 +620,18 @@ using DSAExperimentation.LeetCode.Solutions.CircularArrayLoop;
 using DSAExperimentation.LeetCode.Solutions.FindASafeWalkThroughAGrid;
 using DSAExperimentation.LeetCode.Solutions.MaximumGeneticDifferenceQuery;
 using DSAExperimentation.LeetCode.Solutions.DeleteDuplicateFoldersInSystem;
+using DSAExperimentation.LeetCode.Solutions.BeautifulTowersI;
+using DSAExperimentation.LeetCode.Solutions.MaximumStrongPairXORI;
+using DSAExperimentation.LeetCode.Solutions.IncreasingOrderSearchTree;
+using DSAExperimentation.LeetCode.Solutions.LinkedListInBinaryTree;
+using DSAExperimentation.LeetCode.Solutions.CountKReducibleNumbersLessThanN;
+using DSAExperimentation.LeetCode.Solutions.CountTheNumberOfIdealArrays;
+using DSAExperimentation.LeetCode.Solutions.NumberOfSubarraysThatMatchAPatternI;
+using DSAExperimentation.LeetCode.Solutions.NumberOfSubarraysThatMatchAPatternII;
+using DSAExperimentation.LeetCode.Solutions.NumberOfEffectiveSubsequences;
+using DSAExperimentation.LeetCode.Solutions.PartitionArrayIntoTwoArraysToMinimizeSumDifference;
+using DSAExperimentation.LeetCode.Solutions.MaximumProductSubarray;
+using DSAExperimentation.LeetCode.Solutions.MaximumSumCircularSubarray;
 using DSAExperimentation.LeetCode.Solutions.IPO;
 using DSAExperimentation.LeetCode.Solutions.KClosestPointsToOrigin;
 using DSAExperimentation.LeetCode.Solutions.KthLargestElement;
@@ -1283,5 +1295,17 @@ internal static class CuratedProblems
         typeof(FindASafeWalkThroughAGridSolution),
         typeof(MaximumGeneticDifferenceQuerySolution),
         typeof(DeleteDuplicateFoldersInSystemSolution),
+        typeof(BeautifulTowersISolution),
+        typeof(MaximumStrongPairXORISolution),
+        typeof(IncreasingOrderSearchTreeSolution),
+        typeof(LinkedListInBinaryTreeSolution),
+        typeof(CountKReducibleNumbersLessThanNSolution),
+        typeof(CountTheNumberOfIdealArraysSolution),
+        typeof(NumberOfSubarraysThatMatchAPatternISolution),
+        typeof(NumberOfSubarraysThatMatchAPatternIISolution),
+        typeof(NumberOfEffectiveSubsequencesSolution),
+        typeof(PartitionArrayIntoTwoArraysToMinimizeSumDifferenceSolution),
+        typeof(MaximumProductSubarraySolution),
+        typeof(MaximumSumCircularSubarraySolution),
     ];
 }

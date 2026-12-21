@@ -29,6 +29,7 @@ structure it uses.
 
 - [Count Pairs With XOR in a Range](https://leetcode.com/problems/count-pairs-with-xor-in-a-range/) · [study page](../Problems/count-pairs-with-xor-in-a-range.md)
 - [Maximum Genetic Difference Query](https://leetcode.com/problems/maximum-genetic-difference-query/) · [study page](../Problems/maximum-genetic-difference-query.md)
+- [Maximum Strong Pair XOR I](https://leetcode.com/problems/maximum-strong-pair-xor-i/) · [study page](../Problems/maximum-strong-pair-xor-i.md)
 - [Maximum Strong Pair XOR II](https://leetcode.com/problems/maximum-strong-pair-xor-ii/) · [study page](../Problems/maximum-strong-pair-xor-ii.md)
 - [Maximum XOR With an Element From Array](https://leetcode.com/problems/maximum-xor-with-an-element-from-array/) · [study page](../Problems/maximum-xor-with-an-element-from-array.md)
 - [Maximum XOR of Two Numbers in an Array](https://leetcode.com/problems/maximum-xor-of-two-numbers-in-an-array/) · [study page](../Problems/maximum-xor-of-two-numbers-in-an-array.md)
@@ -79,6 +80,7 @@ structure it uses.
 - [Find Beautiful Indices in the Given Array I](https://leetcode.com/problems/find-beautiful-indices-in-the-given-array-i/) · [study page](../Problems/find-beautiful-indices-in-the-given-array-i.md)
 - [Longest Happy Prefix](https://leetcode.com/problems/longest-happy-prefix/) · [study page](../Problems/longest-happy-prefix.md)
 - [Maximum Repeating Substring](https://leetcode.com/problems/maximum-repeating-substring/) · [study page](../Problems/maximum-repeating-substring.md)
+- [Number of Subarrays That Match a Pattern I](https://leetcode.com/problems/number-of-subarrays-that-match-a-pattern-i/) · [study page](../Problems/number-of-subarrays-that-match-a-pattern-i.md)
 - [Repeated String Match](https://leetcode.com/problems/repeated-string-match/) · [study page](../Problems/repeated-string-match.md)
 - [Repeated Substring Pattern](https://leetcode.com/problems/repeated-substring-pattern/) · [study page](../Problems/repeated-substring-pattern.md)
 - [Rotate String](https://leetcode.com/problems/rotate-string/) · [study page](../Problems/rotate-string.md)
@@ -114,6 +116,7 @@ structure it uses.
 - [Minimum Number of Valid Strings to Form Target II](https://leetcode.com/problems/minimum-number-of-valid-strings-to-form-target-ii/) · [study page](../Problems/minimum-number-of-valid-strings-to-form-target-ii.md)
 - [Minimum Time to Revert Word to Initial State I](https://leetcode.com/problems/minimum-time-to-revert-word-to-initial-state-i/) · [study page](../Problems/minimum-time-to-revert-word-to-initial-state-i.md)
 - [Minimum Time to Revert Word to Initial State II](https://leetcode.com/problems/minimum-time-to-revert-word-to-initial-state-ii/) · [study page](../Problems/minimum-time-to-revert-word-to-initial-state-ii.md)
+- [Number of Subarrays That Match a Pattern II](https://leetcode.com/problems/number-of-subarrays-that-match-a-pattern-ii/) · [study page](../Problems/number-of-subarrays-that-match-a-pattern-ii.md)
 
 ## Practice
 
