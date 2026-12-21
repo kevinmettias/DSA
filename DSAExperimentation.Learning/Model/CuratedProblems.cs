@@ -368,6 +368,18 @@ using DSAExperimentation.LeetCode.Solutions.PowerGridMaintenance;
 using DSAExperimentation.LeetCode.Solutions.MaximumTotalSubarrayValueII;
 using DSAExperimentation.LeetCode.Solutions.FindKthLargestXorCoordinateValue;
 using DSAExperimentation.LeetCode.Solutions.FindTheKthLargestIntegerInTheArray;
+using DSAExperimentation.LeetCode.Solutions.BricksFallingWhenHit;
+using DSAExperimentation.LeetCode.Solutions.CountTheNumberOfCompleteComponents;
+using DSAExperimentation.LeetCode.Solutions.CountUnreachablePairsOfNodesInAnUndirectedGraph;
+using DSAExperimentation.LeetCode.Solutions.GCDSortOfAnArray;
+using DSAExperimentation.LeetCode.Solutions.GraphConnectivityWithThreshold;
+using DSAExperimentation.LeetCode.Solutions.LargestComponentSizeByCommonFactor;
+using DSAExperimentation.LeetCode.Solutions.NumberOfOperationsToMakeNetworkConnected;
+using DSAExperimentation.LeetCode.Solutions.LexicographicallySmallestEquivalentString;
+using DSAExperimentation.LeetCode.Solutions.MakeLexicographicallySmallestArrayBySwappingElements;
+using DSAExperimentation.LeetCode.Solutions.MinimizeHammingDistanceAfterSwapOperations;
+using DSAExperimentation.LeetCode.Solutions.NumberOfGoodPaths;
+using DSAExperimentation.LeetCode.Solutions.ProcessRestrictedFriendRequests;
 using DSAExperimentation.LeetCode.Solutions.IPO;
 using DSAExperimentation.LeetCode.Solutions.KClosestPointsToOrigin;
 using DSAExperimentation.LeetCode.Solutions.KthLargestElement;
@@ -779,5 +791,17 @@ internal static class CuratedProblems
         typeof(MaximumTotalSubarrayValueIISolution),
         typeof(FindKthLargestXorCoordinateValueSolution),
         typeof(FindTheKthLargestIntegerInTheArraySolution),
+        typeof(BricksFallingWhenHitSolution),
+        typeof(CountTheNumberOfCompleteComponentsSolution),
+        typeof(CountUnreachablePairsOfNodesInAnUndirectedGraphSolution),
+        typeof(GCDSortOfAnArraySolution),
+        typeof(GraphConnectivityWithThresholdSolution),
+        typeof(LargestComponentSizeByCommonFactorSolution),
+        typeof(NumberOfOperationsToMakeNetworkConnectedSolution),
+        typeof(LexicographicallySmallestEquivalentStringSolution),
+        typeof(MakeLexicographicallySmallestArrayBySwappingElementsSolution),
+        typeof(MinimizeHammingDistanceAfterSwapOperationsSolution),
+        typeof(NumberOfGoodPathsSolution),
+        typeof(ProcessRestrictedFriendRequestsSolution),
     ];
 }

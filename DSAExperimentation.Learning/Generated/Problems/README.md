@@ -61,11 +61,23 @@ Each shared computation is stated once; every problem under it changes one aspec
 ### Equivalence partition maintenance under unions and connectivity queries
 
 - [Accounts Merge](accounts-merge.md) — Merge accounts whose email sets overlap
+- [Bricks Falling When Hit](bricks-falling-when-hit.md) — Report how many bricks lose roof connectivity after each hit
 - [Checking Existence of Edge Length Limited Paths](checking-existence-of-edge-length-limited-paths.md) — Answer many distance-limited connectivity queries offline
+- [Count Unreachable Pairs of Nodes in an Undirected Graph](count-unreachable-pairs-of-nodes-in-an-undirected-graph.md) — Count node pairs with no path between them
+- [Count the Number of Complete Components](count-the-number-of-complete-components.md) — Count connected components that are cliques
 - [Find if Path Exists in Graph](find-if-path-exists-in-graph.md) — Answer one connectivity question in an undirected graph
+- [GCD Sort of an Array](gcd-sort-of-an-array.md) — Decide whether repeated gcd-greater-than-one swaps can sort the array
+- [Graph Connectivity With Threshold](graph-connectivity-with-threshold.md) — Answer connectivity queries under shared-divisor edges
+- [Largest Component Size by Common Factor](largest-component-size-by-common-factor.md) — Find the largest set of numbers connected by a shared factor
+- [Lexicographically Smallest Equivalent String](lexicographically-smallest-equivalent-string.md) — Rewrite a string using transitive letter equivalences to get the lexicographically smallest result
+- [Make Lexicographically Smallest Array by Swapping Elements](make-lexicographically-smallest-array-by-swapping-elements.md) — Find the lexicographically smallest array reachable by swaps within value limit
+- [Minimize Hamming Distance After Swap Operations](minimize-hamming-distance-after-swap-operations.md) — Find the minimum Hamming distance achievable through allowed swap chains
 - [Most Stones Removed with Same Row or Column](most-stones-removed-with-same-row-or-column.md) — Remove the most stones sharing rows or columns
+- [Number of Good Paths](number-of-good-paths.md) — Count good paths in a tree whose internal nodes do not exceed endpoint values
+- [Number of Operations to Make Network Connected](number-of-operations-to-make-network-connected.md) — Find the minimum cable moves needed to connect all computers
 - [Number of Provinces](number-of-provinces.md) — Count connected components of an undirected graph by merging edges
 - [Power Grid Maintenance](power-grid-maintenance.md) — Support power-grid connectivity grouping and per-grid smallest operational station queries
+- [Process Restricted Friend Requests](process-restricted-friend-requests.md) — Approve friend requests that do not connect any restricted pair
 - [Redundant Connection](redundant-connection.md) — Find the edge completing a cycle in a graph that becomes a tree
 - [Redundant Connection II](redundant-connection-ii.md) — Find the redundant directed edge in a rooted-tree-plus-one-edge graph
 - [Regions Cut By Slashes](regions-cut-by-slashes.md) — Count regions formed by diagonal cuts in a grid
@@ -479,6 +491,7 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Best Time to Buy and Sell Stock with Transaction Fee](best-time-to-buy-and-sell-stock-with-transaction-fee.md) (`best-time-to-buy-and-sell-stock-with-transaction-fee`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Binary Tree Maximum Path Sum](binary-tree-maximum-path-sum.md) (`binary-tree-maximum-path-sum`) · takes [Binary-tree fold](../Concepts/BinaryTreeFold.md) / Bent path extremum
 - [Block Placement Queries](block-placement-queries.md) (`block-placement-queries`) · takes [Range aggregation](../Concepts/RangeAggregation.md) / Hierarchical halving
+- [Bricks Falling When Hit](bricks-falling-when-hit.md) (`bricks-falling-when-hit`) · takes [Equivalence partition](../Concepts/PartitionMaintenance.md) / Dense identities
 - [Burst Balloons](burst-balloons.md) (`burst-balloons`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Can I Win](can-i-win.md) (`can-i-win`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Capacity To Ship Packages Within D Days](capacity-to-ship-packages-within-d-days.md) (`capacity-to-ship-packages-within-d-days`) · takes [Monotone boundary search](../Concepts/MonotoneBoundarySearch.md) / Computed feasibility
@@ -518,7 +531,9 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Count Sub Islands](count-sub-islands.md) (`count-sub-islands`) · takes [Frontier exploration](../Concepts/FrontierExploration.md) / Depth order
 - [Count Subarrays With Even Odd Ratio II](count-subarrays-with-even-odd-ratio-ii.md) (`count-subarrays-with-even-odd-ratio-ii`) · takes [Range aggregation](../Concepts/RangeAggregation.md) / Low-bit blocks
 - [Count Subarrays With Majority Element II](count-subarrays-with-majority-element-ii.md) (`count-subarrays-with-majority-element-ii`) · takes [Range aggregation](../Concepts/RangeAggregation.md) / Low-bit blocks
+- [Count the Number of Complete Components](count-the-number-of-complete-components.md) (`count-the-number-of-complete-components`) · takes [Equivalence partition](../Concepts/PartitionMaintenance.md) / Dense identities
 - [Count the Number of Square-Free Subsets](count-the-number-of-square-free-subsets.md) (`count-the-number-of-square-free-subsets`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
+- [Count Unreachable Pairs of Nodes in an Undirected Graph](count-unreachable-pairs-of-nodes-in-an-undirected-graph.md) (`count-unreachable-pairs-of-nodes-in-an-undirected-graph`) · takes [Equivalence partition](../Concepts/PartitionMaintenance.md) / Dense identities
 - [Count Visited Nodes in a Directed Graph](count-visited-nodes-in-a-directed-graph.md) (`count-visited-nodes-in-a-directed-graph`) · takes [Strongly connected components](../Concepts/MutualReachabilityComponents.md) / Tarjan pass
 - [Count Ways to Build Rooms in an Ant Colony](count-ways-to-build-rooms-in-an-ant-colony.md) (`count-ways-to-build-rooms-in-an-ant-colony`) · takes [Tree fold](../Concepts/TreeFold.md) / Subtree ordering count
 - [Counting Bits](counting-bits.md) (`counting-bits`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
@@ -584,8 +599,10 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [First Bad Version](first-bad-version.md) (`first-bad-version`) · takes [Monotone boundary search](../Concepts/MonotoneBoundarySearch.md) / Implicit numeric range
 - [Fruit Into Baskets](fruit-into-baskets.md) (`fruit-into-baskets`) · takes [Sliding-window maintenance](../Concepts/SlidingWindowMaintenance.md) / Longest window
 - [Fruits Into Baskets III](fruits-into-baskets-iii.md) (`fruits-into-baskets-iii`) · takes [Range aggregation](../Concepts/RangeAggregation.md) / Hierarchical halving
+- [GCD Sort of an Array](gcd-sort-of-an-array.md) (`gcd-sort-of-an-array`) · takes [Equivalence partition](../Concepts/PartitionMaintenance.md) / Dense identities
 - [Generate Parentheses](generate-parentheses.md) (`generate-parentheses`) · takes [Backtracking search](../Concepts/BacktrackingSearch.md) / Every solution
 - [Good Subsequence Queries](good-subsequence-queries.md) (`good-subsequence-queries`) · takes [Range aggregation](../Concepts/RangeAggregation.md) / Hierarchical halving
+- [Graph Connectivity With Threshold](graph-connectivity-with-threshold.md) (`graph-connectivity-with-threshold`) · takes [Equivalence partition](../Concepts/PartitionMaintenance.md) / Dense identities
 - [Guess Number Higher or Lower II](guess-number-higher-or-lower-ii.md) (`guess-number-higher-or-lower-ii`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Handling Sum Queries After Update](handling-sum-queries-after-update.md) (`handling-sum-queries-after-update`) · takes [Range aggregation](../Concepts/RangeAggregation.md) / Hierarchical halving
 - [House Robber](house-robber.md) (`house-robber`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
@@ -607,11 +624,13 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Kth Largest Element in an Array](kth-largest-element-in-an-array.md) (`kth-largest-element-in-an-array`) · takes [Priority queue](../Concepts/PriorityQueue.md) / Bounded selection
 - [Kth Smallest Amount With Single Denomination Combination](kth-smallest-amount-with-single-denomination-combination.md) (`kth-smallest-amount-with-single-denomination-combination`) · takes [Monotone boundary search](../Concepts/MonotoneBoundarySearch.md) / Computed feasibility
 - [Kth Smallest Instructions](kth-smallest-instructions.md) (`kth-smallest-instructions`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
+- [Largest Component Size by Common Factor](largest-component-size-by-common-factor.md) (`largest-component-size-by-common-factor`) · takes [Equivalence partition](../Concepts/PartitionMaintenance.md) / Dense identities
 - [Last Stone Weight](last-stone-weight.md) (`last-stone-weight`) · takes [Priority queue](../Concepts/PriorityQueue.md) / Greedy extraction
 - [Last Stone Weight II](last-stone-weight-ii.md) (`last-stone-weight-ii`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Last Substring in Lexicographical Order](last-substring-in-lexicographical-order.md) (`last-substring-in-lexicographical-order`) · takes [Suffix text index](../Concepts/SuffixTextIndex.md) / Sorted suffixes
 - [Least Operators to Express Number](least-operators-to-express-number.md) (`least-operators-to-express-number`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Letter Combinations of a Phone Number](letter-combinations-of-a-phone-number.md) (`letter-combinations-of-a-phone-number`) · takes [Backtracking search](../Concepts/BacktrackingSearch.md) / Every solution
+- [Lexicographically Smallest Equivalent String](lexicographically-smallest-equivalent-string.md) (`lexicographically-smallest-equivalent-string`) · takes [Equivalence partition](../Concepts/PartitionMaintenance.md) / Dense identities
 - [Longest Balanced Subarray II](longest-balanced-subarray-ii.md) (`longest-balanced-subarray-ii`) · takes [Range aggregation](../Concepts/RangeAggregation.md) / Hierarchical halving
 - [Longest Common Prefix](longest-common-prefix.md) (`longest-common-prefix`) · takes [Monotone boundary search](../Concepts/MonotoneBoundarySearch.md) / Computed feasibility
 - [Longest Common Prefix of K Strings After Removal](longest-common-prefix-of-k-strings-after-removal.md) (`longest-common-prefix-of-k-strings-after-removal`) · takes [Prefix key index](../Concepts/PrefixKeyIndex.md) / Packed slots
@@ -631,6 +650,7 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Longest Substring Without Repeating Characters](longest-substring-without-repeating-characters.md) (`longest-substring-without-repeating-characters`) · takes [Sliding-window maintenance](../Concepts/SlidingWindowMaintenance.md) / Longest window
 - [Longest Word in Dictionary](longest-word-in-dictionary.md) (`longest-word-in-dictionary`) · takes [Prefix key index](../Concepts/PrefixKeyIndex.md) / Packed slots
 - [Make Array Non-decreasing](make-array-non-decreasing.md) (`make-array-non-decreasing`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
+- [Make Lexicographically Smallest Array by Swapping Elements](make-lexicographically-smallest-array-by-swapping-elements.md) (`make-lexicographically-smallest-array-by-swapping-elements`) · takes [Equivalence partition](../Concepts/PartitionMaintenance.md) / Dense identities
 - [Map Sum Pairs](map-sum-pairs.md) (`map-sum-pairs`) · takes [Prefix key index](../Concepts/PrefixKeyIndex.md) / Packed slots
 - [Matchsticks to Square](matchsticks-to-square.md) (`matchsticks-to-square`) · takes [Backtracking search](../Concepts/BacktrackingSearch.md) / First solution
 - [Max Area of Island](max-area-of-island.md) (`max-area-of-island`) · takes [Frontier exploration](../Concepts/FrontierExploration.md) / Depth order
@@ -669,6 +689,7 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Merge k Sorted Lists](merge-k-sorted-lists.md) (`merge-k-sorted-lists`) · takes [Priority queue](../Concepts/PriorityQueue.md) / Merged streams
 - [Min Cost Climbing Stairs](min-cost-climbing-stairs.md) (`min-cost-climbing-stairs`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Minimize Deviation in Array](minimize-deviation-in-array.md) (`minimize-deviation-in-array`) · takes [Priority queue](../Concepts/PriorityQueue.md) / Greedy extraction
+- [Minimize Hamming Distance After Swap Operations](minimize-hamming-distance-after-swap-operations.md) (`minimize-hamming-distance-after-swap-operations`) · takes [Equivalence partition](../Concepts/PartitionMaintenance.md) / Dense identities
 - [Minimize the Maximum of Two Arrays](minimize-the-maximum-of-two-arrays.md) (`minimize-the-maximum-of-two-arrays`) · takes [Monotone boundary search](../Concepts/MonotoneBoundarySearch.md) / Computed feasibility
 - [Minimum Absolute Difference Between Elements With Constraint](minimum-absolute-difference-between-elements-with-constraint.md) (`minimum-absolute-difference-between-elements-with-constraint`) · takes [Ordered set](../Concepts/OrderedSet.md) / Nearest value
 - [Minimum Absolute Sum Difference](minimum-absolute-sum-difference.md) (`minimum-absolute-sum-difference`) · takes [Monotone boundary search](../Concepts/MonotoneBoundarySearch.md) / Explicit sorted sequence
@@ -725,10 +746,12 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Number of Distinct Roll Sequences](number-of-distinct-roll-sequences.md) (`number-of-distinct-roll-sequences`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Number of Enclaves](number-of-enclaves.md) (`number-of-enclaves`) · takes [Frontier exploration](../Concepts/FrontierExploration.md) / Depth order
 - [Number of Flowers in Full Bloom](number-of-flowers-in-full-bloom.md) (`number-of-flowers-in-full-bloom`) · takes [Monotone boundary search](../Concepts/MonotoneBoundarySearch.md) / Explicit sorted sequence
+- [Number of Good Paths](number-of-good-paths.md) (`number-of-good-paths`) · takes [Equivalence partition](../Concepts/PartitionMaintenance.md) / Dense identities
 - [Number of Increasing Paths in a Grid](number-of-increasing-paths-in-a-grid.md) (`number-of-increasing-paths-in-a-grid`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Number of Islands](number-of-islands.md) (`number-of-islands`) · takes [Connected components](../Concepts/ReachabilityComponents.md) / Offline traversal; [Frontier exploration](../Concepts/FrontierExploration.md) / Level order
 - [Number of Longest Increasing Subsequence](number-of-longest-increasing-subsequence.md) (`number-of-longest-increasing-subsequence`) · takes [Range aggregation](../Concepts/RangeAggregation.md) / Hierarchical halving
 - [Number of Music Playlists](number-of-music-playlists.md) (`number-of-music-playlists`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
+- [Number of Operations to Make Network Connected](number-of-operations-to-make-network-connected.md) (`number-of-operations-to-make-network-connected`) · takes [Equivalence partition](../Concepts/PartitionMaintenance.md) / Dense identities
 - [Number of Provinces](number-of-provinces.md) (`number-of-provinces`) · takes [Equivalence partition](../Concepts/PartitionMaintenance.md) / Dense identities
 - [Number of Restricted Paths From First to Last Node](number-of-restricted-paths-from-first-to-last-node.md) (`number-of-restricted-paths-from-first-to-last-node`) · takes [Shortest-path relaxation](../Concepts/ShortestPathRelaxation.md) / Priority relaxation
 - [Number of Sets of K Non-Overlapping Line Segments](number-of-sets-of-k-non-overlapping-line-segments.md) (`number-of-sets-of-k-non-overlapping-line-segments`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
@@ -764,6 +787,7 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Possible Bipartition](possible-bipartition.md) (`possible-bipartition`) · takes [Frontier exploration](../Concepts/FrontierExploration.md) / Depth order
 - [Power Grid Maintenance](power-grid-maintenance.md) (`power-grid-maintenance`) · takes [Equivalence partition](../Concepts/PartitionMaintenance.md) / Dense identities; [Priority queue](../Concepts/PriorityQueue.md) / Lazy removal
 - [Predict the Winner](predict-the-winner.md) (`predict-the-winner`) · takes [Adversarial search](../Concepts/AdversarialSearch.md) / Exhaustive value; [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
+- [Process Restricted Friend Requests](process-restricted-friend-requests.md) (`process-restricted-friend-requests`) · takes [Equivalence partition](../Concepts/PartitionMaintenance.md) / Dense identities
 - [Queries on Number of Points Inside a Circle](queries-on-number-of-points-inside-a-circle.md) (`queries-on-number-of-points-inside-a-circle`) · takes [Monotone boundary search](../Concepts/MonotoneBoundarySearch.md) / Explicit sorted sequence
 - [Random Pick with Weight](random-pick-with-weight.md) (`random-pick-with-weight`) · takes [Monotone boundary search](../Concepts/MonotoneBoundarySearch.md) / Explicit sorted sequence
 - [Random Point in Non-overlapping Rectangles](random-point-in-non-overlapping-rectangles.md) (`random-point-in-non-overlapping-rectangles`) · takes [Monotone boundary search](../Concepts/MonotoneBoundarySearch.md) / Explicit sorted sequence

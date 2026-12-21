@@ -394,6 +394,18 @@ using DSAExperimentation.LeetCode.Solutions.PowerGridMaintenance;
 using DSAExperimentation.LeetCode.Solutions.MaximumTotalSubarrayValueII;
 using DSAExperimentation.LeetCode.Solutions.FindKthLargestXorCoordinateValue;
 using DSAExperimentation.LeetCode.Solutions.FindTheKthLargestIntegerInTheArray;
+using DSAExperimentation.LeetCode.Solutions.BricksFallingWhenHit;
+using DSAExperimentation.LeetCode.Solutions.CountTheNumberOfCompleteComponents;
+using DSAExperimentation.LeetCode.Solutions.CountUnreachablePairsOfNodesInAnUndirectedGraph;
+using DSAExperimentation.LeetCode.Solutions.GCDSortOfAnArray;
+using DSAExperimentation.LeetCode.Solutions.GraphConnectivityWithThreshold;
+using DSAExperimentation.LeetCode.Solutions.LargestComponentSizeByCommonFactor;
+using DSAExperimentation.LeetCode.Solutions.NumberOfOperationsToMakeNetworkConnected;
+using DSAExperimentation.LeetCode.Solutions.LexicographicallySmallestEquivalentString;
+using DSAExperimentation.LeetCode.Solutions.MakeLexicographicallySmallestArrayBySwappingElements;
+using DSAExperimentation.LeetCode.Solutions.MinimizeHammingDistanceAfterSwapOperations;
+using DSAExperimentation.LeetCode.Solutions.NumberOfGoodPaths;
+using DSAExperimentation.LeetCode.Solutions.ProcessRestrictedFriendRequests;
 
 namespace DSAExperimentation.Learning.Model;
 
@@ -2893,6 +2905,90 @@ internal static class ProblemSpecializations
             "O(n × digits × log k) time, O(k × digits) space",
             "Only k largest strings survive, and a bounded min-heap evicts the smallest by numeric-string comparison rather than storing and sorting every input.",
             "Sorting all strings is O(n log n × digits) and simpler; quickselect needs a random-access array and numeric comparison but achieves expected linear time."),
+        EquivalencePartitionEntry(
+            typeof(BricksFallingWhenHitSolution),
+            "Reverse-time unions of restored bricks with neighbors and a virtual roof node; component sizes count newly roof-connected bricks",
+            "Report how many bricks lose roof connectivity after each hit",
+            "O(rows × cols × α(rows × cols)) time, O(rows × cols) space",
+            "Running hits backward only adds bricks, so unions never need splitting and a restored brick's newly joined roof component size gives the bricks rescued by undoing that hit.",
+            "Forward replay counts roof-connected bricks with BFS after every hit, O(hits × rows × cols); forward deletion cannot be represented by union-find."),
+        EquivalencePartitionEntry(
+            typeof(CountTheNumberOfCompleteComponentsSolution),
+            "Union edges into components while tallying component sizes and edge counts; a component is complete when edges equal size × (size - 1) / 2",
+            "Count connected components that are cliques",
+            "O((n + e) α(n)) time, O(n) space",
+            "Connectivity alone is union-find's job, and completeness reduces to comparing each component's edge count with the clique edge count after all unions.",
+            "Adjacency sets plus BFS collect components then examine every pair, quadratic in component size; repeated reachability checks per node pair are slower."),
+        EquivalencePartitionEntry(
+            typeof(CountUnreachablePairsOfNodesInAnUndirectedGraphSolution),
+            "Union edges into components then sum cross-component pairs from each component's size",
+            "Count node pairs with no path between them",
+            "O((n + e) α(n)) time, O(n) space",
+            "Reachability is an equivalence relation, so disconnected pairs are exactly pairs in different components and only component sizes are needed.",
+            "Flood fill yields the same sizes with an adjacency list in O(n + e); counting pairs pairwise would be quadratic, and the partition never splits so final sizes suffice."),
+        EquivalencePartitionEntry(
+            typeof(GCDSortOfAnArraySolution),
+            "Union indices whose values share a prime factor, then check each value against its sorted position's component",
+            "Decide whether repeated gcd-greater-than-one swaps can sort the array",
+            "O(n log(maxValue) × α(n) + n log n) time, O(n + maxValue) space",
+            "Swappable pairs generate equivalence classes of positions, and any permutation within one class is reachable, so sorting is possible exactly when every value and its sorted destination share a class.",
+            "Pairwise gcd union is O(distinctValues^2 log V); checking each desired swap directly ignores transitive swaps through shared factors."),
+        EquivalencePartitionEntry(
+            typeof(GraphConnectivityWithThresholdSolution),
+            "Union each divisor above threshold with all its multiples, then compare query roots",
+            "Answer connectivity queries under shared-divisor edges",
+            "O(n log n × α(n) + q α(n)) time, O(n) space",
+            "Common-divisor edges form components identical to the divisor-multiple unions, so the threshold graph needs only a sieve sweep of unions and O(1) query roots.",
+            "Building all pairwise edges explicitly is O(n^2) memory and time; per-query BFS recomputes connectivity, while divisor stars capture the same components in one sieve pass."),
+        EquivalencePartitionEntry(
+            typeof(LargestComponentSizeByCommonFactorSolution),
+            "Factor each value and union its index with the first index carrying each shared prime factor, then tally largest component size",
+            "Find the largest set of numbers connected by a shared factor",
+            "O(n log(maxValue) × α(n)) time, O(n + maxValue) space",
+            "Shared factors define the equivalence relation, and mapping each factor to its first occurrence unions all values sharing it without comparing value pairs.",
+            "Pairwise gcd union is O(n^2 log V); each prime factor acts as a hub whose first index connects all divisible values, avoiding pairwise comparison."),
+        EquivalencePartitionEntry(
+            typeof(NumberOfOperationsToMakeNetworkConnectedSolution),
+            "Union all cables, count resulting components, and answer componentCount - 1 when enough cables exist",
+            "Find the minimum cable moves needed to connect all computers",
+            "O((n + e) α(n)) time, O(n) space",
+            "Each redundant cable can reconnect two components, so the minimum moves equal the number of connected components minus one once total cables cover the spanning requirement.",
+            "DFS flood fill counts components with an adjacency list in O(n + e); every cable union can only merge components, so the final root count gives the remaining merges."),
+        EquivalencePartitionEntry(
+            typeof(LexicographicallySmallestEquivalentStringSolution),
+            "Union equivalent letters into classes, then rewrite each base character with its class's smallest letter",
+            "Rewrite a string using transitive letter equivalences to get the lexicographically smallest result",
+            "O((|s1| + |baseStr|) α(26)) time, O(1) space",
+            "Equivalence closure of 26 letters is a tiny partition, and each class has one minimum representative, so union-find gives the smallest equivalent letter for every position.",
+            "Adjacency-list BFS over the 26 letters finds the same components; per-character BFS repeats edge exploration, and transitive equivalence is exactly union-find's partition."),
+        EquivalencePartitionEntry(
+            typeof(MakeLexicographicallySmallestArrayBySwappingElementsSolution),
+            "Union indices of sorted-adjacent elements whose values differ by at most limit, then place each group's sorted values on its sorted original positions",
+            "Find the lexicographically smallest array reachable by swaps within value limit",
+            "O(n log n + n α(n)) time, O(n) space",
+            "Swappable chains connect sorted-neighbor values into classes, and within a class any permutation is possible, so sorting each class across its positions is optimal.",
+            "Contiguous-group scanning after sorting avoids union-find by segmenting sorted values directly; adjacent sorted neighbors generate the swap equivalence classes."),
+        EquivalencePartitionEntry(
+            typeof(MinimizeHammingDistanceAfterSwapOperationsSolution),
+            "Union indices connected by allowed swaps, then count per-component source/target value mismatches",
+            "Find the minimum Hamming distance achievable through allowed swap chains",
+            "O((n + swaps) α(n) + n) time, O(n) space",
+            "Any permutation inside an allowed-swap component is reachable, so each component contributes exactly the values in its source multiset missing from its target multiset.",
+            "Adjacency-list BFS discovers components and then iterates frequencies; union-find avoids building adjacency lists, and comparing multisets per class gives the exact mismatch count."),
+        EquivalencePartitionEntry(
+            typeof(NumberOfGoodPathsSolution),
+            "Sort nodes by value and union edges as both endpoints become active, counting equal-valued path endpoints in merged components",
+            "Count good paths in a tree whose internal nodes do not exceed endpoint values",
+            "O(n log n × α(n)) time, O(n) space",
+            "Processing ascending values ensures every already-unioned component holds only nodes within the current value bound, so equal-value nodes become connected exactly when a good path exists.",
+            "Walking every equal-value pair's unique tree path is O(n^2) worst case; edges added in ascending value order let union-find merge only when the path constraint is met."),
+        EquivalencePartitionEntry(
+            typeof(ProcessRestrictedFriendRequestsSolution),
+            "Union accepted requests using disjoint sets while checking restrictions against current component members",
+            "Approve friend requests that do not connect any restricted pair",
+            "O((requests + restrictions × queries) α(n)) worst case, O(n + restrictions) space",
+            "Friend groups are a growing equivalence partition, and each request is accepted exactly when merging the two roots would not place a restricted pair together.",
+            "Rebuilding groups by DFS on the accepted graph per request is O(n + e) per query; requests only merge classes and restrictions forbid future unions, which union-find tracks incrementally."),
     ];
 
     internal static ProblemSpecialization? Of(Type solutionType) =>

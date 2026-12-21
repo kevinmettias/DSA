@@ -19,10 +19,22 @@ each named for the identities its elements carry.
 
 ### Dense identities
 
+- [Bricks Falling When Hit](https://leetcode.com/problems/bricks-falling-when-hit/) · [study page](../Problems/bricks-falling-when-hit.md)
 - [Checking Existence of Edge Length Limited Paths](https://leetcode.com/problems/checking-existence-of-edge-length-limited-paths/) · [study page](../Problems/checking-existence-of-edge-length-limited-paths.md)
+- [Count Unreachable Pairs of Nodes in an Undirected Graph](https://leetcode.com/problems/count-unreachable-pairs-of-nodes-in-an-undirected-graph/) · [study page](../Problems/count-unreachable-pairs-of-nodes-in-an-undirected-graph.md)
+- [Count the Number of Complete Components](https://leetcode.com/problems/count-the-number-of-complete-components/) · [study page](../Problems/count-the-number-of-complete-components.md)
 - [Find if Path Exists in Graph](https://leetcode.com/problems/find-if-path-exists-in-graph/) · [study page](../Problems/find-if-path-exists-in-graph.md)
+- [GCD Sort of an Array](https://leetcode.com/problems/gcd-sort-of-an-array/) · [study page](../Problems/gcd-sort-of-an-array.md)
+- [Graph Connectivity With Threshold](https://leetcode.com/problems/graph-connectivity-with-threshold/) · [study page](../Problems/graph-connectivity-with-threshold.md)
+- [Largest Component Size by Common Factor](https://leetcode.com/problems/largest-component-size-by-common-factor/) · [study page](../Problems/largest-component-size-by-common-factor.md)
+- [Lexicographically Smallest Equivalent String](https://leetcode.com/problems/lexicographically-smallest-equivalent-string/) · [study page](../Problems/lexicographically-smallest-equivalent-string.md)
+- [Make Lexicographically Smallest Array by Swapping Elements](https://leetcode.com/problems/make-lexicographically-smallest-array-by-swapping-elements/) · [study page](../Problems/make-lexicographically-smallest-array-by-swapping-elements.md)
+- [Minimize Hamming Distance After Swap Operations](https://leetcode.com/problems/minimize-hamming-distance-after-swap-operations/) · [study page](../Problems/minimize-hamming-distance-after-swap-operations.md)
+- [Number of Good Paths](https://leetcode.com/problems/number-of-good-paths/) · [study page](../Problems/number-of-good-paths.md)
+- [Number of Operations to Make Network Connected](https://leetcode.com/problems/number-of-operations-to-make-network-connected/) · [study page](../Problems/number-of-operations-to-make-network-connected.md)
 - [Number of Provinces](https://leetcode.com/problems/number-of-provinces/) · [study page](../Problems/number-of-provinces.md)
 - [Power Grid Maintenance](https://leetcode.com/problems/power-grid-maintenance/) · [study page](../Problems/power-grid-maintenance.md)
+- [Process Restricted Friend Requests](https://leetcode.com/problems/process-restricted-friend-requests/) · [study page](../Problems/process-restricted-friend-requests.md)
 - [Redundant Connection](https://leetcode.com/problems/redundant-connection/) · [study page](../Problems/redundant-connection.md)
 - [Redundant Connection II](https://leetcode.com/problems/redundant-connection-ii/) · [study page](../Problems/redundant-connection-ii.md)
 - [Regions Cut By Slashes](https://leetcode.com/problems/regions-cut-by-slashes/) · [study page](../Problems/regions-cut-by-slashes.md)

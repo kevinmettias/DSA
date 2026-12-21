@@ -368,6 +368,18 @@ using DSAExperimentation.LeetCode.Solutions.PowerGridMaintenance;
 using DSAExperimentation.LeetCode.Solutions.MaximumTotalSubarrayValueII;
 using DSAExperimentation.LeetCode.Solutions.FindKthLargestXorCoordinateValue;
 using DSAExperimentation.LeetCode.Solutions.FindTheKthLargestIntegerInTheArray;
+using DSAExperimentation.LeetCode.Solutions.BricksFallingWhenHit;
+using DSAExperimentation.LeetCode.Solutions.CountTheNumberOfCompleteComponents;
+using DSAExperimentation.LeetCode.Solutions.CountUnreachablePairsOfNodesInAnUndirectedGraph;
+using DSAExperimentation.LeetCode.Solutions.GCDSortOfAnArray;
+using DSAExperimentation.LeetCode.Solutions.GraphConnectivityWithThreshold;
+using DSAExperimentation.LeetCode.Solutions.LargestComponentSizeByCommonFactor;
+using DSAExperimentation.LeetCode.Solutions.NumberOfOperationsToMakeNetworkConnected;
+using DSAExperimentation.LeetCode.Solutions.LexicographicallySmallestEquivalentString;
+using DSAExperimentation.LeetCode.Solutions.MakeLexicographicallySmallestArrayBySwappingElements;
+using DSAExperimentation.LeetCode.Solutions.MinimizeHammingDistanceAfterSwapOperations;
+using DSAExperimentation.LeetCode.Solutions.NumberOfGoodPaths;
+using DSAExperimentation.LeetCode.Solutions.ProcessRestrictedFriendRequests;
 using DSAExperimentation.LeetCode.Solutions.IPO;
 using DSAExperimentation.LeetCode.Solutions.KClosestPointsToOrigin;
 using DSAExperimentation.LeetCode.Solutions.KthLargestElement;
@@ -1508,6 +1520,30 @@ internal static class CuratedProblemApplications
         "DSAExperimentation.LeetCode.Solutions/FindKthLargestXorCoordinateValue/FindKthLargestXorCoordinateValueSolution.cs";
     private const string KthLargestNumberSource =
         "DSAExperimentation.LeetCode.Solutions/FindTheKthLargestIntegerInTheArray/FindTheKthLargestIntegerInTheArraySolution.cs";
+    private const string BricksFallingSource =
+        "DSAExperimentation.LeetCode.Solutions/BricksFallingWhenHit/BricksFallingWhenHitSolution.cs";
+    private const string CompleteComponentsSource =
+        "DSAExperimentation.LeetCode.Solutions/CountTheNumberOfCompleteComponents/CountTheNumberOfCompleteComponentsSolution.cs";
+    private const string UnreachablePairsSource =
+        "DSAExperimentation.LeetCode.Solutions/CountUnreachablePairsOfNodesInAnUndirectedGraph/CountUnreachablePairsOfNodesInAnUndirectedGraphSolution.cs";
+    private const string GcdSortSource =
+        "DSAExperimentation.LeetCode.Solutions/GCDSortOfAnArray/GCDSortOfAnArraySolution.cs";
+    private const string ConnectivityThresholdSource =
+        "DSAExperimentation.LeetCode.Solutions/GraphConnectivityWithThreshold/GraphConnectivityWithThresholdSolution.cs";
+    private const string LargestComponentFactorSource =
+        "DSAExperimentation.LeetCode.Solutions/LargestComponentSizeByCommonFactor/LargestComponentSizeByCommonFactorSolution.cs";
+    private const string NetworkConnectedSource =
+        "DSAExperimentation.LeetCode.Solutions/NumberOfOperationsToMakeNetworkConnected/NumberOfOperationsToMakeNetworkConnectedSolution.cs";
+    private const string SmallestEquivalentSource =
+        "DSAExperimentation.LeetCode.Solutions/LexicographicallySmallestEquivalentString/LexicographicallySmallestEquivalentStringSolution.cs";
+    private const string SwappingElementsSource =
+        "DSAExperimentation.LeetCode.Solutions/MakeLexicographicallySmallestArrayBySwappingElements/MakeLexicographicallySmallestArrayBySwappingElementsSolution.cs";
+    private const string HammingSwapSource =
+        "DSAExperimentation.LeetCode.Solutions/MinimizeHammingDistanceAfterSwapOperations/MinimizeHammingDistanceAfterSwapOperationsSolution.cs";
+    private const string GoodPathsSource =
+        "DSAExperimentation.LeetCode.Solutions/NumberOfGoodPaths/NumberOfGoodPathsSolution.cs";
+    private const string RestrictedRequestsSource =
+        "DSAExperimentation.LeetCode.Solutions/ProcessRestrictedFriendRequests/ProcessRestrictedFriendRequestsSolution.cs";
 
     internal static IReadOnlyList<Relationship> All { get; } =
     [
@@ -3540,6 +3576,67 @@ internal static class CuratedProblemApplications
             typeof(PriorityQueue),
             PriorityQueue.BoundedSelection,
             KthLargestNumberSource),
+
+        Partition(
+            (typeof(BricksFallingWhenHitSolution),
+                nameof(BricksFallingWhenHitSolution.HitBricksByReverseTimeDisjointSet)),
+            PartitionMaintenance.DenseIdentities,
+            BricksFallingSource),
+        Partition(
+            (typeof(CountTheNumberOfCompleteComponentsSolution),
+                nameof(CountTheNumberOfCompleteComponentsSolution.CountCompleteComponentsByDisjointSetTally)),
+            PartitionMaintenance.DenseIdentities,
+            CompleteComponentsSource),
+        Partition(
+            (typeof(CountUnreachablePairsOfNodesInAnUndirectedGraphSolution),
+                nameof(CountUnreachablePairsOfNodesInAnUndirectedGraphSolution.CountPairsByDisjointSet)),
+            PartitionMaintenance.DenseIdentities,
+            UnreachablePairsSource),
+        Partition(
+            (typeof(GCDSortOfAnArraySolution),
+                nameof(GCDSortOfAnArraySolution.CanBeSortedByPrimeFactorDisjointSet)),
+            PartitionMaintenance.DenseIdentities,
+            GcdSortSource),
+        Partition(
+            (typeof(GraphConnectivityWithThresholdSolution),
+                nameof(GraphConnectivityWithThresholdSolution.AreConnectedByDisjointSet)),
+            PartitionMaintenance.DenseIdentities,
+            ConnectivityThresholdSource),
+        Partition(
+            (typeof(LargestComponentSizeByCommonFactorSolution),
+                nameof(LargestComponentSizeByCommonFactorSolution.LargestComponentSizeByPrimeFactorUnion)),
+            PartitionMaintenance.DenseIdentities,
+            LargestComponentFactorSource),
+        Partition(
+            (typeof(NumberOfOperationsToMakeNetworkConnectedSolution),
+                nameof(NumberOfOperationsToMakeNetworkConnectedSolution.MakeConnectedByDisjointSet)),
+            PartitionMaintenance.DenseIdentities,
+            NetworkConnectedSource),
+        Partition(
+            (typeof(LexicographicallySmallestEquivalentStringSolution),
+                nameof(LexicographicallySmallestEquivalentStringSolution.SmallestEquivalentStringByDisjointSet)),
+            PartitionMaintenance.DenseIdentities,
+            SmallestEquivalentSource),
+        Partition(
+            (typeof(MakeLexicographicallySmallestArrayBySwappingElementsSolution),
+                nameof(MakeLexicographicallySmallestArrayBySwappingElementsSolution.LexicographicallySmallestArrayByDisjointSet)),
+            PartitionMaintenance.DenseIdentities,
+            SwappingElementsSource),
+        Partition(
+            (typeof(MinimizeHammingDistanceAfterSwapOperationsSolution),
+                nameof(MinimizeHammingDistanceAfterSwapOperationsSolution.MinimumHammingDistanceByDisjointSet)),
+            PartitionMaintenance.DenseIdentities,
+            HammingSwapSource),
+        Partition(
+            (typeof(NumberOfGoodPathsSolution),
+                nameof(NumberOfGoodPathsSolution.CountGoodPathsByDisjointSetSweep)),
+            PartitionMaintenance.DenseIdentities,
+            GoodPathsSource),
+        Partition(
+            (typeof(ProcessRestrictedFriendRequestsSolution),
+                nameof(ProcessRestrictedFriendRequestsSolution.FriendRequestsByDisjointSet)),
+            PartitionMaintenance.DenseIdentities,
+            RestrictedRequestsSource),
     ];
 
     private static Relationship Memoized(

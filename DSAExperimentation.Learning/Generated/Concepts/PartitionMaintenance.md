@@ -336,13 +336,57 @@ strategies whose code reaches it, or both.
 
 ### Dense identities
 
+- **[Bricks Falling When Hit](../Problems/bricks-falling-when-hit.md)** (`bricks-falling-when-hit`)
+  - constraints: m == grid.length; n == grid[i].length; 1 <= m, n <= 200; grid[i][j] is 0 or 1.; 1 <= hits.length <= 4 * 10^4; hits[i].length == 2; 0 <= xi <= m - 1; 0 <= yi <= n - 1; All (xi, yi) are unique.
+  - `HitBricksByReverseTimeDisjointSet` [no role] — judged 155, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 - **[Checking Existence of Edge Length Limited Paths](../Problems/checking-existence-of-edge-length-limited-paths.md)** (`checking-existence-of-edge-length-limited-paths`)
   - constraints: 2 <= n <= 10^5; 1 <= edgeList.length, queries.length <= 10^5; edgeList[i].length == 3; queries[j].length == 3; 0 <= ui, vi, pj, qj <= n - 1; ui != vi; pj != qj; 1 <= disi, limitj <= 10^9; There may be multiple edges between two nodes.
   - `DistanceLimitedPathsExistByOfflineDisjointSet` [no role] — judged 62, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+- **[Count Unreachable Pairs of Nodes in an Undirected Graph](../Problems/count-unreachable-pairs-of-nodes-in-an-undirected-graph.md)** (`count-unreachable-pairs-of-nodes-in-an-undirected-graph`)
+  - constraints: 1 <= n <= 10^5; 0 <= edges.length <= 2 * 10^5; edges[i].length == 2; 0 <= ai, bi < n; ai != bi; There are no repeated edges.
+  - `CountPairsByDisjointSet` [no role] — judged 55, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Count the Number of Complete Components](../Problems/count-the-number-of-complete-components.md)** (`count-the-number-of-complete-components`)
+  - constraints: 1 <= n <= 50; 0 <= edges.length <= n * (n - 1) / 2; edges[i].length == 2; 0 <= ai, bi <= n - 1; ai != bi; There are no repeated edges.
+  - `CountCompleteComponentsByDisjointSetTally` [no role] — judged 57, differential 0, execution only 0, not applicable 0, skipped 12, failed 0
+
 - **[Find if Path Exists in Graph](../Problems/find-if-path-exists-in-graph.md)** (`find-if-path-exists-in-graph`)
   - constraints: 1 <= n <= 2 * 10^5; 0 <= edges.length <= 2 * 10^5; edges[i].length == 2; 0 <= ui, vi <= n - 1; ui != vi; 0 <= source, destination <= n - 1; There are no duplicate edges.; There are no self edges.
   - `HasPathByDisjointSet` [no role] — judged 6, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[GCD Sort of an Array](../Problems/gcd-sort-of-an-array.md)** (`gcd-sort-of-an-array`)
+  - constraints: 1 <= nums.length <= 3 * 10^4; 2 <= nums[i] <= 10^5
+  - `CanBeSortedByPrimeFactorDisjointSet` [no role] — judged 162, differential 1, execution only 0, not applicable 0, skipped 4, failed 0
+
+- **[Graph Connectivity With Threshold](../Problems/graph-connectivity-with-threshold.md)** (`graph-connectivity-with-threshold`)
+  - constraints: 2 <= n <= 10^4; 0 <= threshold <= n; 1 <= queries.length <= 10^5; queries[i].length == 2; 1 <= ai, bi <= cities; ai != bi
+  - `AreConnectedByDisjointSet` [no role] — judged 63, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Largest Component Size by Common Factor](../Problems/largest-component-size-by-common-factor.md)** (`largest-component-size-by-common-factor`)
+  - constraints: 1 <= nums.length <= 2 * 10^4; 1 <= nums[i] <= 10^5; All the values of nums are unique.
+  - `LargestComponentSizeByPrimeFactorUnion` [no role] — judged 92, differential 0, execution only 0, not applicable 0, skipped 2, failed 0
+
+- **[Lexicographically Smallest Equivalent String](../Problems/lexicographically-smallest-equivalent-string.md)** (`lexicographically-smallest-equivalent-string`)
+  - constraints: 1 <= s1.length, s2.length, baseStr <= 1000; s1.length == s2.length; s1, s2, and baseStr consist of lowercase English letters.
+  - `SmallestEquivalentStringByDisjointSet` [no role] — judged 98, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Make Lexicographically Smallest Array by Swapping Elements](../Problems/make-lexicographically-smallest-array-by-swapping-elements.md)** (`make-lexicographically-smallest-array-by-swapping-elements`)
+  - constraints: 1 <= nums.length <= 10^5; 1 <= nums[i] <= 10^9; 1 <= limit <= 10^9
+  - `LexicographicallySmallestArrayByDisjointSet` [no role] — judged 121, differential 0, execution only 0, not applicable 0, skipped 6, failed 0
+
+- **[Minimize Hamming Distance After Swap Operations](../Problems/minimize-hamming-distance-after-swap-operations.md)** (`minimize-hamming-distance-after-swap-operations`)
+  - constraints: n == source.length == target.length; 1 <= n <= 10^5; 1 <= source[i], target[i] <= 10^5; 0 <= allowedSwaps.length <= 10^5; allowedSwaps[i].length == 2; 0 <= ai, bi <= n - 1; ai != bi
+  - `MinimumHammingDistanceByDisjointSet` [no role] — judged 79, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Number of Good Paths](../Problems/number-of-good-paths.md)** (`number-of-good-paths`)
+  - constraints: n == vals.length; 1 <= n <= 3 * 10^4; 0 <= vals[i] <= 10^5; edges.length == n - 1; edges[i].length == 2; 0 <= ai, bi < n; ai != bi; edges represents a valid tree.
+  - `CountGoodPathsByDisjointSetSweep` [no role] — judged 81, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Number of Operations to Make Network Connected](../Problems/number-of-operations-to-make-network-connected.md)** (`number-of-operations-to-make-network-connected`)
+  - constraints: 1 <= n <= 10^5; 1 <= connections.length <= min(n * (n - 1) / 2, 10^5); connections[i].length == 2; 0 <= ai, bi < n; ai != bi; There are no repeated connections.; No two computers are connected by more than one cable.
+  - `MakeConnectedByDisjointSet` [no role] — judged 89, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Number of Provinces](../Problems/number-of-provinces.md)** (`number-of-provinces`)
   - constraints: 1 <= n <= 200; n == isConnected.length; n == isConnected[i].length; isConnected[i][j] is 1 or 0.; isConnected[i][i] == 1; isConnected[i][j] == isConnected[j][i]
@@ -351,6 +395,10 @@ strategies whose code reaches it, or both.
 - **[Power Grid Maintenance](../Problems/power-grid-maintenance.md)** (`power-grid-maintenance`)
   - constraints: none stated
   - `MaintenanceResultsByUnionFindHeap` [no role] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Process Restricted Friend Requests](../Problems/process-restricted-friend-requests.md)** (`process-restricted-friend-requests`)
+  - constraints: 2 <= n <= 1000; 0 <= restrictions.length <= 1000; restrictions[i].length == 2; 0 <= xi, yi <= n - 1; xi != yi; 1 <= requests.length <= 1000; requests[j].length == 2; 0 <= uj, vj <= n - 1; uj != vj
+  - `FriendRequestsByDisjointSet` [no role] — judged 72, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Redundant Connection](../Problems/redundant-connection.md)** (`redundant-connection`)
   - constraints: n == edges.length; 3 <= n <= 1000; edges[i].length == 2; 1 <= ai < bi <= edges.length; ai != bi; There are no repeated edges.; The given graph is connected.
