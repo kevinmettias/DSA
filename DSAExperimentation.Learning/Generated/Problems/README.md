@@ -11,11 +11,13 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Combination Sum](combination-sum.md) — Enumerate combinations summing to the target with unlimited reuse
 - [Combination Sum II](combination-sum-ii.md) — Enumerate target-sum combinations with each candidate used at most once
 - [Combination Sum III](combination-sum-iii.md) — Restrict combinations to digits one through nine with a fixed size
+- [Fair Distribution of Cookies](fair-distribution-of-cookies.md) — Minimize the largest child's total cookie count
 - [Generate Parentheses](generate-parentheses.md) — Generate every balanced parenthesis string of the requested pair count
 - [Letter Combinations of a Phone Number](letter-combinations-of-a-phone-number.md) — Expand digit-to-letter mappings into every letter combination
 - [N-Queens](n-queens.md) — Construct every valid full board placement
 - [N-Queens II](n-queens-ii.md) — Count valid placements without materializing boards
 - [Palindrome Partitioning](palindrome-partitioning.md) — Enumerate every partition of the text into palindromic substrings
+- [Partition to K Equal Sum Subsets](partition-to-k-equal-sum-subsets.md) — Decide whether numbers partition into k equal-sum buckets
 - [Permutations](permutations.md) — Enumerate every ordering of the distinct elements
 - [Permutations II](permutations-ii.md) — Avoid duplicate orderings when the input contains repeated values
 - [Subsets](subsets.md) — Enumerate every subset of the power set
@@ -181,6 +183,7 @@ Each shared computation is stated once; every problem under it changes one aspec
 
 - [Capacity To Ship Packages Within D Days](capacity-to-ship-packages-within-d-days.md) — Search a capacity range whose feasibility test simulates loading in order
 - [Find First and Last Position of Element in Sorted Array](find-first-and-last-position-of-element-in-sorted-array.md) — Run the boundary twice to bracket both ends of a value's range
+- [Find Minimum Time to Finish All Jobs](find-minimum-time-to-finish-all-jobs.md) — Binary-search the answer over feasible assignment limits
 - [First Bad Version](first-bad-version.md) — Search an implicit version range for the first bad release
 - [Koko Eating Bananas](koko-eating-bananas.md) — Search a rate range whose feasibility test sums pile hours
 - [Search Insert Position](search-insert-position.md) — Find the insertion index of a target in a sorted array
@@ -212,6 +215,10 @@ Each shared computation is stated once; every problem under it changes one aspec
 ### Range aggregation over dynamically updated sequences
 
 - [Range Sum Query - Mutable](range-sum-query-mutable.md) — Support point updates and range sums from one segment tree
+
+### Rooted-tree structural fold over unique-ancestry nodes
+
+- [Count Ways to Build Rooms in an Ant Colony](count-ways-to-build-rooms-in-an-ant-colony.md) — Count valid topological build orders of a room tree modulo 1e9+7
 
 ### Sliding-window maintenance over contiguous segments
 

@@ -174,6 +174,10 @@ using DSAExperimentation.LeetCode.Solutions.PalindromePartitioningIV;
 using DSAExperimentation.LeetCode.Solutions.SmallestSufficientTeam;
 using DSAExperimentation.LeetCode.Solutions.CatAndMouseII;
 using DSAExperimentation.LeetCode.Solutions.CheckIfThereIsAValidParenthesesStringPath;
+using DSAExperimentation.LeetCode.Solutions.CountWaysToBuildRoomsInAnAntColony;
+using DSAExperimentation.LeetCode.Solutions.FairDistributionOfCookies;
+using DSAExperimentation.LeetCode.Solutions.FindMinimumTimeToFinishAllJobs;
+using DSAExperimentation.LeetCode.Solutions.PartitionToKEqualSumSubsets;
 using DSAExperimentation.LeetCode.Solutions.FindTheLargestPalindromeDivisibleByK;
 using DSAExperimentation.LeetCode.Solutions.MaximizeGridHappiness;
 using DSAExperimentation.LeetCode.Solutions.MaximumStudentsTakingExam;
@@ -259,6 +263,8 @@ internal static class ProblemSpecializations
         "Range aggregation over dynamically updated sequences";
     private const string OrderStatisticsChain =
         "Order-statistic queries over a maintained multiset";
+    private const string TreeFoldChain =
+        "Rooted-tree structural fold over unique-ancestry nodes";
 
     private const string ComputationalModel = "Dependency evaluation";
     private const string MathematicalOperation = "Structural fold";
@@ -863,6 +869,32 @@ internal static class ProblemSpecializations
             "O(T) time, O(alphabet) space for T schedule ticks",
             "At each tick the most frequent ready task should run first so the long-count task is not stranded; the cooldown queue enforces eligibility.",
             "The idle-slot formula computes the same minimum directly from the maximum frequency and its ties; rescanning all task counts each tick is O(ticks × alphabet)."),
+        BacktrackingEntry(
+            typeof(PartitionToKEqualSumSubsetsSolution),
+            "Assign each number largest-first to a bucket whose running sum stays within the common target",
+            "Decide whether numbers partition into k equal-sum buckets",
+            "O(k^n) worst-case time, O(n + k) working state",
+            "Placing numbers into bucket sums with choose and unchoose explores every assignment that can reach the target, and finishing all placements proves the split.",
+            "Subset-sum DP or a bitmask partition recurrence also works; placing without symmetry pruning repeats equivalent bucket permutations."),
+        BacktrackingEntry(
+            typeof(FairDistributionOfCookiesSolution),
+            "Assign each bag to a child while branch-and-bound prunes buckets that reach the incumbent maximum",
+            "Minimize the largest child's total cookie count",
+            "O(childCount^n) worst-case time, O(n + childCount) working state",
+            "Every assignment is a leaf and the objective is the maximum load, so exhaustive backtracking with pruning finds the minimum.",
+            "Binary search on a maximum load with feasibility backtracking also works; symmetry breaking treats equivalent empty buckets as one choice."),
+        BoundaryEntry(
+            typeof(FindMinimumTimeToFinishAllJobsSolution),
+            "Smallest per-worker time limit for which jobs can be packed into that many workers",
+            "Binary-search the answer over feasible assignment limits",
+            "O(n log(sum(jobs))) time with backtracking feasibility probes, O(workers) working state",
+            "Feasibility is monotone in the candidate limit: any assignment fitting a limit also fits every larger one, so the first feasible limit is the minimum maximum load.",
+            "Enumerating every assignment finds the same optimum in O(k^n); dynamic programming over subsets also solves it for small n."),
+        TreeFoldEntry(
+            typeof(CountWaysToBuildRoomsInAnAntColonySolution),
+            "subtree size and multinomial interleaving count: (size - 1)! / product(childSize!) × product(childWays)",
+            "Count valid topological build orders of a room tree modulo 1e9+7",
+            "O(n) fold work plus O(n) factorial precomputation"),
         MemoizedEntry(
             typeof(BestTimeToBuyAndSellStockVSolution),
             "profit(day, used, position) = max(skip, open and close long or short positions), capped at transactionBudget",
@@ -1264,7 +1296,9 @@ internal static class ProblemSpecializations
         Type solutionType,
         string algebra,
         string change,
-        string complexity) =>
+        string complexity,
+        string? whyTheStructureFits = null,
+        string? alternativesAndMismatches = null) =>
         new(
             solutionType,
             MonotoneBoundaryChain,
@@ -1278,7 +1312,31 @@ internal static class ProblemSpecializations
             "Linear scan of the domain, explicit sequence when predicate is computed, separate feasibility oracle",
             "Hand-written midpoint binary search loop",
             complexity,
-            change);
+            change,
+            whyTheStructureFits,
+            alternativesAndMismatches);
+
+    private static ProblemSpecialization TreeFoldEntry(
+        Type solutionType,
+        string algebra,
+        string change,
+        string complexity) =>
+        new(
+            solutionType,
+            TreeFoldChain,
+            "Dependency evaluation",
+            "Structural fold",
+            "Rooted acyclic tree",
+            "Unique parent path per node",
+            algebra,
+            "Parent-array rooted tree via RootedTreeNode",
+            "Post-order bottom-up fold",
+            "Cycle guard and memo table, recursion stack per room in the hand-written walk",
+            "Recursive post-order tree function with factorials",
+            complexity,
+            change,
+            "Every node's subtree count depends only on its children's counts and subtree sizes, which a unique-ancestry tree supplies without a visited set.",
+            "A DAG fold with memoization also works if cycles are possible; computing binomial interleavings per node without precomputed factorials trades setup for per-node cost.");
 
     private static ProblemSpecialization SlidingWindowEntry(
         Type solutionType,
