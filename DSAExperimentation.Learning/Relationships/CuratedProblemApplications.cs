@@ -824,6 +824,18 @@ using DSAExperimentation.LeetCode.Solutions.SmallestNumberInInfiniteSet;
 using DSAExperimentation.LeetCode.Solutions.WiggleSortII;
 using DSAExperimentation.LeetCode.Solutions.FruitsIntoBasketsII;
 using DSAExperimentation.LeetCode.Solutions.MaximumProductOfWordLengths;
+using DSAExperimentation.LeetCode.Solutions.CheckIfDigitsAreEqualInStringAfterOperationsI;
+using DSAExperimentation.LeetCode.Solutions.ElevatorRequestsI;
+using DSAExperimentation.LeetCode.Solutions.ThreeSum;
+using DSAExperimentation.LeetCode.Solutions.ThreeSumClosest;
+using DSAExperimentation.LeetCode.Solutions.ThreeSumWithMultiplicity;
+using DSAExperimentation.LeetCode.Solutions.CreateGridWithExactlyKPathsI;
+using DSAExperimentation.LeetCode.Solutions.LexicographicallyMaximumMEXArray;
+using DSAExperimentation.LeetCode.Solutions.EncryptAndDecryptStrings;
+using DSAExperimentation.LeetCode.Solutions.LongestBalancedSubarrayI;
+using DSAExperimentation.LeetCode.Solutions.SubarraysDistinctElementSumOfSquaresI;
+using DSAExperimentation.LeetCode.Solutions.MaximizeSubarrayGCDScore;
+using DSAExperimentation.LeetCode.Solutions.XORAfterRangeMultiplicationQueriesI;
 using DSAExperimentation.Learning.Concepts;
 using DSAExperimentation.Learning.Model;
 
@@ -2834,6 +2846,30 @@ internal static class CuratedProblemApplications
         "DSAExperimentation.LeetCode.Solutions/FruitsIntoBasketsII/FruitsIntoBasketsIISolution.cs";
     private const string MaxProductWordsSource =
         "DSAExperimentation.LeetCode.Solutions/MaximumProductOfWordLengths/MaximumProductOfWordLengthsSolution.cs";
+    private const string DigitReductionSource =
+        "DSAExperimentation.LeetCode.Solutions/CheckIfDigitsAreEqualInStringAfterOperationsI/CheckIfDigitsAreEqualInStringAfterOperationsISolution.cs";
+    private const string ElevatorRequestsSource =
+        "DSAExperimentation.LeetCode.Solutions/ElevatorRequestsI/ElevatorRequestsISolution.cs";
+    private const string ThreeSumSource =
+        "DSAExperimentation.LeetCode.Solutions/ThreeSum/ThreeSumSolution.cs";
+    private const string ThreeSumClosestSource =
+        "DSAExperimentation.LeetCode.Solutions/ThreeSumClosest/ThreeSumClosestSolution.cs";
+    private const string ThreeSumMultiplicitySource =
+        "DSAExperimentation.LeetCode.Solutions/ThreeSumWithMultiplicity/ThreeSumWithMultiplicitySolution.cs";
+    private const string CreateGridPathsSource =
+        "DSAExperimentation.LeetCode.Solutions/CreateGridWithExactlyKPathsI/CreateGridWithExactlyKPathsISolution.cs";
+    private const string LexMaxMexSource =
+        "DSAExperimentation.LeetCode.Solutions/LexicographicallyMaximumMEXArray/LexicographicallyMaximumMEXArraySolution.cs";
+    private const string EncryptDecryptSource =
+        "DSAExperimentation.LeetCode.Solutions/EncryptAndDecryptStrings/EncryptAndDecryptStringsSolution.cs";
+    private const string LongestBalancedISource =
+        "DSAExperimentation.LeetCode.Solutions/LongestBalancedSubarrayI/LongestBalancedSubarrayISolution.cs";
+    private const string DistinctElementSumSquaresISource =
+        "DSAExperimentation.LeetCode.Solutions/SubarraysDistinctElementSumOfSquaresI/SubarraysDistinctElementSumOfSquaresISolution.cs";
+    private const string MaxSubarrayGcdSource =
+        "DSAExperimentation.LeetCode.Solutions/MaximizeSubarrayGCDScore/MaximizeSubarrayGCDScoreSolution.cs";
+    private const string XorQueriesISource =
+        "DSAExperimentation.LeetCode.Solutions/XORAfterRangeMultiplicationQueriesI/XORAfterRangeMultiplicationQueriesISolution.cs";
 
     internal static IReadOnlyList<Relationship> All { get; } =
     [
@@ -7318,6 +7354,75 @@ internal static class CuratedProblemApplications
             typeof(SuffixTextIndex),
             SuffixTextIndex.LetterSetMaskIndex,
             MaxProductWordsSource),
+        Memoized(
+            (typeof(CheckIfDigitsAreEqualInStringAfterOperationsISolution),
+                nameof(CheckIfDigitsAreEqualInStringAfterOperationsISolution.IsEqualByAdjacentSumReduction)),
+            MemoizedRecurrence.RollingWindow,
+            DigitReductionSource),
+        Relationship.ReducesTo(
+            (typeof(ElevatorRequestsISolution),
+                nameof(ElevatorRequestsISolution.TotalTimeByInlineAbsoluteDifference)),
+            typeof(PrefixDifference),
+            PrefixDifference.ConsecutiveDistanceAccumulation,
+            ElevatorRequestsSource),
+        Relationship.ReducesTo(
+            (typeof(ThreeSumSolution), nameof(ThreeSumSolution.FindTripletsByMergeSortTwoPointers)),
+            typeof(CandidateDominance),
+            CandidateDominance.SortedTwoPointerConvergence,
+            ThreeSumSource),
+        Relationship.ReducesTo(
+            (typeof(ThreeSumClosestSolution),
+                nameof(ThreeSumClosestSolution.ClosestSumByMergeSortTwoPointers)),
+            typeof(CandidateDominance),
+            CandidateDominance.SortedTwoPointerConvergence,
+            ThreeSumClosestSource),
+        Relationship.ReducesTo(
+            (typeof(ThreeSumWithMultiplicitySolution),
+                nameof(ThreeSumWithMultiplicitySolution.CountTripletsByMergeSortTwoPointers)),
+            typeof(CandidateDominance),
+            CandidateDominance.SortedTwoPointerConvergence,
+            ThreeSumMultiplicitySource),
+        Memoized(
+            (typeof(CreateGridWithExactlyKPathsISolution),
+                nameof(CreateGridWithExactlyKPathsISolution.CreateGridByPathCountDp)),
+            MemoizedRecurrence.RollingWindow,
+            CreateGridPathsSource),
+        Relationship.ReducesTo(
+            (typeof(LexicographicallyMaximumMEXArraySolution),
+                nameof(LexicographicallyMaximumMEXArraySolution.MexArrayByFrequencyPointer)),
+            typeof(CandidateDominance),
+            CandidateDominance.SuffixExtremumCut,
+            LexMaxMexSource),
+        Relationship.ReducesTo(
+            (typeof(EncryptAndDecryptStringsSolution),
+                nameof(EncryptAndDecryptStringsSolution.CreateByPrecomputedFrequency)),
+            typeof(SuffixTextIndex),
+            SuffixTextIndex.MappedWordFrequencyIndex,
+            EncryptDecryptSource),
+        Relationship.ReducesTo(
+            (typeof(LongestBalancedSubarrayISolution),
+                nameof(LongestBalancedSubarrayISolution.FindLongestBalancedLengthByDistinctSetScan)),
+            typeof(SlidingWindowMaintenance),
+            SlidingWindowMaintenance.RepeatedStartExpansion,
+            LongestBalancedISource),
+        Relationship.ReducesTo(
+            (typeof(SubarraysDistinctElementSumOfSquaresISolution),
+                nameof(SubarraysDistinctElementSumOfSquaresISolution.SumOfSquaresByGrowingSet)),
+            typeof(SlidingWindowMaintenance),
+            SlidingWindowMaintenance.RepeatedStartExpansion,
+            DistinctElementSumSquaresISource),
+        Relationship.ReducesTo(
+            (typeof(MaximizeSubarrayGCDScoreSolution),
+                nameof(MaximizeSubarrayGCDScoreSolution.MaxScoreByBottleneckGcdScan)),
+            typeof(SlidingWindowMaintenance),
+            SlidingWindowMaintenance.RepeatedStartExpansion,
+            MaxSubarrayGcdSource),
+        Relationship.ReducesTo(
+            (typeof(XORAfterRangeMultiplicationQueriesISolution),
+                nameof(XORAfterRangeMultiplicationQueriesISolution.XorAfterQueriesByStridedWalk)),
+            typeof(RangeAggregation),
+            RangeAggregation.StridedRangeMultiplication,
+            XorQueriesISource),
     ];
 
     private static Relationship Memoized(

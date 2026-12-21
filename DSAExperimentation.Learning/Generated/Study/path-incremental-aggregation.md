@@ -105,6 +105,10 @@ the partials it stores.
 
 - [Min Stack](https://leetcode.com/problems/min-stack/) · [study page](../Problems/min-stack.md)
 
+### Strided range multiplication
+
+- [XOR After Range Multiplication Queries I](https://leetcode.com/problems/xor-after-range-multiplication-queries-i/) · [study page](../Problems/xor-after-range-multiplication-queries-i.md)
+
 ## [Prefix difference](../Concepts/PrefixDifference.md)
 
 ### Adjacent difference scan
@@ -124,6 +128,10 @@ the partials it stores.
 ### Balance-split scan
 
 - [Make Array Elements Equal to Zero](https://leetcode.com/problems/make-array-elements-equal-to-zero/) · [study page](../Problems/make-array-elements-equal-to-zero.md)
+
+### Consecutive-distance accumulation
+
+- [Elevator Requests I](https://leetcode.com/problems/elevator-requests-i/) · [study page](../Problems/elevator-requests-i.md)
 
 ### Depth-layer projection
 

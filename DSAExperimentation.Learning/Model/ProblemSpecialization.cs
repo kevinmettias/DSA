@@ -836,6 +836,18 @@ using DSAExperimentation.LeetCode.Solutions.SmallestNumberInInfiniteSet;
 using DSAExperimentation.LeetCode.Solutions.WiggleSortII;
 using DSAExperimentation.LeetCode.Solutions.FruitsIntoBasketsII;
 using DSAExperimentation.LeetCode.Solutions.MaximumProductOfWordLengths;
+using DSAExperimentation.LeetCode.Solutions.CheckIfDigitsAreEqualInStringAfterOperationsI;
+using DSAExperimentation.LeetCode.Solutions.ElevatorRequestsI;
+using DSAExperimentation.LeetCode.Solutions.ThreeSum;
+using DSAExperimentation.LeetCode.Solutions.ThreeSumClosest;
+using DSAExperimentation.LeetCode.Solutions.ThreeSumWithMultiplicity;
+using DSAExperimentation.LeetCode.Solutions.CreateGridWithExactlyKPathsI;
+using DSAExperimentation.LeetCode.Solutions.LexicographicallyMaximumMEXArray;
+using DSAExperimentation.LeetCode.Solutions.EncryptAndDecryptStrings;
+using DSAExperimentation.LeetCode.Solutions.LongestBalancedSubarrayI;
+using DSAExperimentation.LeetCode.Solutions.SubarraysDistinctElementSumOfSquaresI;
+using DSAExperimentation.LeetCode.Solutions.MaximizeSubarrayGCDScore;
+using DSAExperimentation.LeetCode.Solutions.XORAfterRangeMultiplicationQueriesI;
 
 namespace DSAExperimentation.Learning.Model;
 
@@ -6522,6 +6534,97 @@ internal static class ProblemSpecializations
             "O(total characters + distinctMasks^2) time, O(distinctMasks) space",
             "Two words share a letter exactly when their presence masks have a set bit in common, so a single bitwise AND tests disjointness and duplicate masks can keep only their longest word.",
             "Comparing every character pair is O(n^2 × length^2); enumerating submasks of complements could reduce the pair scan at exponential cost in alphabet bits."),
+        MemoizedEntry(
+            typeof(CheckIfDigitsAreEqualInStringAfterOperationsISolution),
+            "Each reduction row is dp'[i] = (dp[i] + dp[i + 1]) % 10, computed in place from the previous row until one digit remains, then compare the two endpoints",
+            "Decide whether the first and last digits of a string agree after adjacent-sum reductions"),
+        PrefixEntry(
+            typeof(ElevatorRequestsISolution),
+            "Sum the absolute differences between consecutive request floors, starting from an implicit floor zero, to get total travel time",
+            "Compute total time for an elevator serving floor requests in order",
+            "Running previous-floor position with absolute-hop accumulator",
+            "O(n) time, O(1) space",
+            "Each hop between consecutive served floors costs one second per floor difference, so total travel time is the sum of absolute consecutive differences.",
+            "Simulating floor-by-floor movement is O(total distance); mapping hops to a Manhattan heuristic gives the same absolute difference through a grid abstraction."),
+        CandidateDominanceEntry(
+            typeof(ThreeSumSolution),
+            "Sort the array, fix each first element while skipping duplicates, and converge left and right pointers until every zero-sum pair is found",
+            "Find all unique triplets in an array that sum to zero",
+            "O(n^2) time, O(n) output space",
+            "Once sorted and one element fixed, the pair sum boundary is monotone in the remaining interval, so advancing left on a negative sum and right on a positive sum finds every match once.",
+            "Brute-force triples are O(n^3) and require a set to deduplicate; hash-based two-sum per index avoids sorting but must still deduplicate triples.",
+            "Sorted array with left and right pointers per fixed index",
+            "For each first index, move left forward when the sum is below zero and right backward when above zero",
+            "Cubic triple enumeration with a deduplicating hash set"),
+        CandidateDominanceEntry(
+            typeof(ThreeSumClosestSolution),
+            "Sort the array, fix each first element, and converge two pointers while tracking the triplet sum nearest the target",
+            "Find the triplet sum closest to a target value",
+            "O(n^2) time, O(1) extra space",
+            "After fixing one element, the pair sum changes monotonically as pointers converge, so moving the pointer that improves the sum toward the target visits the best candidate for that first index.",
+            "Cubic brute force checks every triplet; sorting once and binary-searching pairs costs O(n^2 log n).",
+            "Sorted array with converging pointers tracking best distance",
+            "Sweep left and right inward based on whether the sum is below or above the target while updating closest",
+            "Three nested loops over every triplet"),
+        CandidateDominanceEntry(
+            typeof(ThreeSumWithMultiplicitySolution),
+            "Sort the array and for each fixed first index converge left and right pointers, counting multiplicity products for equal pointer values",
+            "Count index triples summing to a target modulo 1e9+7",
+            "O(n^2) time, O(1) extra space",
+            "Sorting turns the pair-sum search into a monotone convergence, and when pointer values repeat their combinatorial multiplicity accounts for every distinct index triple without enumeration.",
+            "Brute-force triple loops are O(n^3); a frequency map plus two-sum counts can be faster per lookup but requires deduplicating ordered pairs.",
+            "Sorted array with converging pointers and run-length multiplicity",
+            "Fix each first index, sweep pointer pairs to the target, and add combination counts when endpoints repeat",
+            "Cubic index-triple enumeration modulo the modulus"),
+        MemoizedEntry(
+            typeof(CreateGridWithExactlyKPathsISolution),
+            "For candidate open rectangles, compute monotone path counts by rolling a 1D dp row left to right until a rectangle matches the target, then attach a one-path corridor",
+            "Construct a grid with exactly k monotone paths from top-left to bottom-right"),
+        CandidateDominanceEntry(
+            typeof(LexicographicallyMaximumMEXArraySolution),
+            "Precompute each suffix's MEX with a frequency pointer, then repeatedly cut the shortest prefix reaching the current suffix MEX and continue on the remainder",
+            "Partition an array into prefixes whose sequence of MEX values is lexicographically maximum",
+            "O(n) time, O(n) space",
+            "The MEX of the remaining suffix is the largest first value any cut can achieve, and taking the shortest prefix reaching it leaves the most elements for later cuts, so each greedy boundary is forced.",
+            "Rescanning suffix and window MEX from scratch per cut is O(n^2); rebuilding frequency tables per cut repeats the same scan.",
+            "Frequency array with monotone MEX pointer over suffix cuts",
+            "Maintain suffix MEX and window frequency counts, advancing only forward when a cut closes",
+            "Fresh hash-set MEX rescan for every candidate cut"),
+        SuffixIndexEntry(
+            typeof(EncryptAndDecryptStringsSolution),
+            "Encrypt every dictionary word through the key mapping once and tally encrypted words in a frequency table, so decrypt is one lookup",
+            "Support encrypting words and counting dictionary words that could decrypt to a ciphertext",
+            "O(total dictionary characters) build, O(1) average decrypt, O(dictionary words) space",
+            "Decryption is many-to-one because values may repeat, so counting dictionary words by their encryption turns each query into hashing the ciphertext and reading its frequency.",
+            "Re-encrypting the entire dictionary on every decrypt is O(dictionary size × word length) per query; a trie of ciphertexts would also work but has larger constants."),
+        SlidingWindowEntry(
+            typeof(LongestBalancedSubarrayISolution),
+            "For each start index extend the right edge while tracking distinct even and odd values in two sets, recording the longest window with equal distinct counts",
+            "Find the longest subarray whose distinct even-value count equals its distinct odd-value count",
+            "O(n^2) time, O(n) space",
+            "The balance depends on distinct values inside the window, so for each left boundary a growing set tracks the two parity tallies and detects equality at every right edge.",
+            "A segment tree over prefix balance differences handles larger bounds in O(n log^2 n); hash prefix differences do not apply because repeated values contribute only once."),
+        SlidingWindowEntry(
+            typeof(SubarraysDistinctElementSumOfSquaresISolution),
+            "For each start index grow the right edge while maintaining the set of distinct elements, adding the square of its size at every subarray",
+            "Sum over all subarrays the square of their number of distinct elements",
+            "O(n^2) time, O(n) space",
+            "Each subarray is extended from its start while a set records whether the new element increases the distinct count, so the squared count accumulates once per subarray.",
+            "An offline last-occurrence Fenwick-tree update computes the same sum in O(n log n) for larger bounds; recomputing distinct counts per subarray is cubic."),
+        SlidingWindowEntry(
+            typeof(MaximizeSubarrayGCDScoreSolution),
+            "For each start index extend the right edge maintaining running gcd, minimum power-of-two exponent, and how many elements share it, scoring the best multiplier at each window",
+            "Maximize length times gcd after doubling up to k elements in a subarray",
+            "O(n^2) time, O(n) space",
+            "Doubling only affects the power-of-two part of a gcd, so the window's achievable gcd is either the running gcd or twice it depending on whether all minimum-exponent elements fit the doubling budget.",
+            "Brute-forcing every subset of doubled elements per subarray is exponential; distinct gcd compression over starts can improve to O(n log value)."),
+        RangeAggregationEntry(
+            typeof(XORAfterRangeMultiplicationQueriesISolution),
+            "Walk each query's arithmetic progression l, l+k, l+2k, ... and multiply every visited index by v modulo 1e9+7, then XOR the final array",
+            "Apply strided range multiplication queries and report the XOR of the final array",
+            "O(total visited indices) time, O(1) extra space",
+            "Each query modifies an independent arithmetic progression of indices, so applying the multiplicative update directly in-place visits exactly the affected positions without any range data structure.",
+            "For small strides Part II's sqrt-decomposition buckets difference arrays; a segment tree cannot represent arbitrary arithmetic-progression index sets cleanly."),
         BoundaryEntry(
             typeof(HouseRobberIVSolution),
             "Binary search the smallest capability cap for which a greedy left-to-right scan can choose at least requiredHouseCount non-adjacent affordable houses",

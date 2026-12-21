@@ -184,4 +184,22 @@ internal sealed record CandidateDominance : Concept
         Title = "Sorted half interleave",
         Change = "after sorting, filling alternating positions from the reversed lower and upper halves guarantees every wiggle inequality",
     };
+
+    // With the array sorted and one element fixed, left and right pointers converge inward:
+    // a sum below target moves left forward and a sum above target moves right backward.
+    public static Variation SortedTwoPointerConvergence { get; } = new()
+    {
+        Concept = typeof(CandidateDominance),
+        Title = "Sorted two-pointer convergence",
+        Change = "after sorting and fixing one index, a left and right pointer converge inward by comparing the pair sum against the target",
+    };
+
+    // The extremum over a suffix is monotone as the scan advances; greedily cutting the shortest
+    // prefix that attains the suffix extremum maximizes the lexicographic result.
+    public static Variation SuffixExtremumCut { get; } = new()
+    {
+        Concept = typeof(CandidateDominance),
+        Title = "Suffix extremum cut",
+        Change = "the extremum of each suffix determines the next greedy cut, taking the shortest prefix that attains it before continuing on the remainder",
+    };
 }

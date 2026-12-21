@@ -574,6 +574,9 @@ public sealed partial class SliceWalkTests
                 .Append("how-many-numbers-are-smaller-than-the-current-number")
                 .Append("maximize-the-distance-between-points-on-a-square")
                 .Append("fruits-into-baskets-ii")
+                .Append("longest-balanced-subarray-i")
+                .Append("subarrays-distinct-element-sum-of-squares-i")
+                .Append("maximize-subarray-gcd-score")
                 .Order(StringComparer.Ordinal)
                 .ToList(),
             SlugsIn(StudyPages.BlindPagePath(ConceptFamily.BoundaryMaintenance)));

@@ -110,4 +110,13 @@ internal sealed record PrefixDifference : Concept
         Title = "Depth-layer projection",
         Change = "characters whose running nesting depth lies beyond the outermost layer are projected into the result, stripping each primitive's outer pair",
     };
+
+    // Summing absolute differences between consecutive entries, with an implicit leading
+    // zero, accumulates total travel distance along a one-dimensional sequence of stops.
+    public static Variation ConsecutiveDistanceAccumulation { get; } = new()
+    {
+        Concept = typeof(PrefixDifference),
+        Title = "Consecutive-distance accumulation",
+        Change = "absolute differences between consecutive entries, measured from an implicit leading zero, are summed to give total distance along the sequence",
+    };
 }

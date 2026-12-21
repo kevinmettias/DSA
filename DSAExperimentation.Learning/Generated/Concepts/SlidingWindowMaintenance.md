@@ -241,6 +241,20 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= t <= 10^9; Each test case will call ping with strictly increasing values of t.; At most 10^4 calls will be made to ping.
   - `CreateBySlidingWindowQueue` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+### Repeated start expansion
+
+- **[Longest Balanced Subarray I](../Problems/longest-balanced-subarray-i.md)** (`longest-balanced-subarray-i`)
+  - constraints: 1 <= nums.length <= 1500; 1 <= nums[i] <= 10^5
+  - `FindLongestBalancedLengthByDistinctSetScan` [no role] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Maximize Subarray GCD Score](../Problems/maximize-subarray-gcd-score.md)** (`maximize-subarray-gcd-score`)
+  - constraints: 1 <= n == nums.length <= 1500; 1 <= nums[i] <= 10^9; 1 <= k <= n
+  - `MaxScoreByBottleneckGcdScan` [no role] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Subarrays Distinct Element Sum of Squares I](../Problems/subarrays-distinct-element-sum-of-squares-i.md)** (`subarrays-distinct-element-sum-of-squares-i`)
+  - constraints: 1 <= nums.length <= 100; 1 <= nums[i] <= 100
+  - `SumOfSquaresByGrowingSet` [no role] — judged 86, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
+
 ### Shortest window
 
 - **[Minimum Number of Operations to Make All Array Elements Equal to 1](../Problems/minimum-number-of-operations-to-make-all-array-elements-equal-to-1.md)** (`minimum-number-of-operations-to-make-all-array-elements-equal-to-1`)

@@ -245,6 +245,12 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= nums.length <= 100; 0 <= nums[i] <= 100; There is at least one element i where nums[i] == 0.
   - `CountValidSelectionsByPrefixSumBalance` [no role] — judged 115, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
 
+### Consecutive-distance accumulation
+
+- **[Elevator Requests I](../Problems/elevator-requests-i.md)** (`elevator-requests-i`)
+  - constraints: 1 <= n <= 100; 1 <= requests.length <= 100; 0 <= requests[i] <= n - 1
+  - `TotalTimeByInlineAbsoluteDifference` [no role] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 ### Depth-layer projection
 
 - **[Remove Outermost Parentheses](../Problems/remove-outermost-parentheses.md)** (`remove-outermost-parentheses`)

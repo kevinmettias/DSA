@@ -80,6 +80,10 @@ structure it uses.
 
 - [Maximum Product of Word Lengths](https://leetcode.com/problems/maximum-product-of-word-lengths/) · [study page](../Problems/maximum-product-of-word-lengths.md)
 
+### Mapped word frequency index
+
+- [Encrypt and Decrypt Strings](https://leetcode.com/problems/encrypt-and-decrypt-strings/) · [study page](../Problems/encrypt-and-decrypt-strings.md)
+
 ### Minimal automaton
 
 - none

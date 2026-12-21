@@ -1195,6 +1195,10 @@ strategies whose code reaches it, or both.
 
 ### Rolling window
 
+- **[Check If Digits Are Equal in String After Operations I](../Problems/check-if-digits-are-equal-in-string-after-operations-i.md)** (`check-if-digits-are-equal-in-string-after-operations-i`)
+  - constraints: 3 <= s.length <= 100; s consists of only digits.
+  - `IsEqualByAdjacentSumReduction` [no role] — judged 126, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
+
 - **[Check if a Parentheses String Can Be Valid](../Problems/check-if-a-parentheses-string-can-be-valid.md)** (`check-if-a-parentheses-string-can-be-valid`)
   - constraints: n == s.length == locked.length; 1 <= n <= 10^5; s[i] is either '(' or ')'.; locked[i] is either '0' or '1'.
   - `CanBeValidByReachableOpenCountDp` [no role] — judged 46, differential 0, execution only 0, not applicable 0, skipped 36, failed 0
@@ -1202,6 +1206,10 @@ strategies whose code reaches it, or both.
 - **[Climbing Stairs](../Problems/climbing-stairs.md)** (`climbing-stairs`)
   - constraints: 1 <= n <= 45
   - `CountWaysByIterativeRollingTotals` [Reference] — judged 16, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Create Grid With Exactly K Paths I](../Problems/create-grid-with-exactly-k-paths-i.md)** (`create-grid-with-exactly-k-paths-i`)
+  - constraints: 1 <= m, n <= 10; 1 <= k <= 4
+  - `CreateGridByPathCountDp` [no role] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Maximum Product Subarray](../Problems/maximum-product-subarray.md)** (`maximum-product-subarray`)
   - constraints: 1 <= nums.length <= 2 * 10^4; -10 <= nums[i] <= 10; The product of any subarray of nums is guaranteed to fit in a 32-bit integer.

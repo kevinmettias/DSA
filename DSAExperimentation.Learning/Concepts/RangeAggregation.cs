@@ -96,4 +96,13 @@ internal sealed record RangeAggregation : Concept
         Title = "Incremental aggregate repair",
         Change = "a running aggregate is repaired when one point changes by subtracting the changed index's old contribution and adding its new one",
     };
+
+    // A query updates every k-th index in a range directly by striding through indices l, l+k,
+    // l+2k, ... and applying its combinable update to each visited position.
+    public static Variation StridedRangeMultiplication { get; } = new()
+    {
+        Concept = typeof(RangeAggregation),
+        Title = "Strided range multiplication",
+        Change = "each query strides through l, l+k, l+2k, ... and applies a multiplicative update directly to every visited index in the arithmetic progression",
+    };
 }

@@ -49,4 +49,13 @@ internal sealed record SlidingWindowMaintenance : Concept
         Title = "Fixed-size window",
         Change = "the window's length is fixed in advance, so each step admits one element and evicts the one a window-length behind",
     };
+
+    // For each start position the right edge expands while maintaining the window's state from
+    // scratch, recording the best qualifying window or accumulating each window's contribution.
+    public static Variation RepeatedStartExpansion { get; } = new()
+    {
+        Concept = typeof(SlidingWindowMaintenance),
+        Title = "Repeated start expansion",
+        Change = "for every start position the right edge expands from scratch while maintaining the window state, recording the best window or summing contributions",
+    };
 }

@@ -118,10 +118,20 @@ group under the concept's variations, each named for the order it keeps.
 
 - [Maximum Elegance of a K-Length Subsequence](https://leetcode.com/problems/maximum-elegance-of-a-k-length-subsequence/) · [study page](../Problems/maximum-elegance-of-a-k-length-subsequence.md)
 
+### Sorted two-pointer convergence
+
+- [3Sum](https://leetcode.com/problems/3sum/) · [study page](../Problems/3sum.md)
+- [3Sum Closest](https://leetcode.com/problems/3sum-closest/) · [study page](../Problems/3sum-closest.md)
+- [3Sum With Multiplicity](https://leetcode.com/problems/3sum-with-multiplicity/) · [study page](../Problems/3sum-with-multiplicity.md)
+
 ### Stack collision resolution
 
 - [Asteroid Collision](https://leetcode.com/problems/asteroid-collision/) · [study page](../Problems/asteroid-collision.md)
 - [Robot Collisions](https://leetcode.com/problems/robot-collisions/) · [study page](../Problems/robot-collisions.md)
+
+### Suffix extremum cut
+
+- [Lexicographically Maximum MEX Array](https://leetcode.com/problems/lexicographically-maximum-mex-array/) · [study page](../Problems/lexicographically-maximum-mex-array.md)
 
 ### Sweep extreme bound
 

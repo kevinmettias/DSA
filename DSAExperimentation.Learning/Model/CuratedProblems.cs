@@ -824,6 +824,18 @@ using DSAExperimentation.LeetCode.Solutions.SmallestNumberInInfiniteSet;
 using DSAExperimentation.LeetCode.Solutions.WiggleSortII;
 using DSAExperimentation.LeetCode.Solutions.FruitsIntoBasketsII;
 using DSAExperimentation.LeetCode.Solutions.MaximumProductOfWordLengths;
+using DSAExperimentation.LeetCode.Solutions.CheckIfDigitsAreEqualInStringAfterOperationsI;
+using DSAExperimentation.LeetCode.Solutions.ElevatorRequestsI;
+using DSAExperimentation.LeetCode.Solutions.ThreeSum;
+using DSAExperimentation.LeetCode.Solutions.ThreeSumClosest;
+using DSAExperimentation.LeetCode.Solutions.ThreeSumWithMultiplicity;
+using DSAExperimentation.LeetCode.Solutions.CreateGridWithExactlyKPathsI;
+using DSAExperimentation.LeetCode.Solutions.LexicographicallyMaximumMEXArray;
+using DSAExperimentation.LeetCode.Solutions.EncryptAndDecryptStrings;
+using DSAExperimentation.LeetCode.Solutions.LongestBalancedSubarrayI;
+using DSAExperimentation.LeetCode.Solutions.SubarraysDistinctElementSumOfSquaresI;
+using DSAExperimentation.LeetCode.Solutions.MaximizeSubarrayGCDScore;
+using DSAExperimentation.LeetCode.Solutions.XORAfterRangeMultiplicationQueriesI;
 
 namespace DSAExperimentation.Learning.Model;
 
@@ -1663,5 +1675,17 @@ internal static class CuratedProblems
         typeof(WiggleSortIISolution),
         typeof(FruitsIntoBasketsIISolution),
         typeof(MaximumProductOfWordLengthsSolution),
+        typeof(CheckIfDigitsAreEqualInStringAfterOperationsISolution),
+        typeof(ElevatorRequestsISolution),
+        typeof(ThreeSumSolution),
+        typeof(ThreeSumClosestSolution),
+        typeof(ThreeSumWithMultiplicitySolution),
+        typeof(CreateGridWithExactlyKPathsISolution),
+        typeof(LexicographicallyMaximumMEXArraySolution),
+        typeof(EncryptAndDecryptStringsSolution),
+        typeof(LongestBalancedSubarrayISolution),
+        typeof(SubarraysDistinctElementSumOfSquaresISolution),
+        typeof(MaximizeSubarrayGCDScoreSolution),
+        typeof(XORAfterRangeMultiplicationQueriesISolution),
     ];
 }

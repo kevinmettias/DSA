@@ -184,8 +184,10 @@ with frontier exploration, as the architecture's overlapping families intend.
 
 ### Rolling window
 
+- [Check If Digits Are Equal in String After Operations I](https://leetcode.com/problems/check-if-digits-are-equal-in-string-after-operations-i/) · [study page](../Problems/check-if-digits-are-equal-in-string-after-operations-i.md)
 - [Check if a Parentheses String Can Be Valid](https://leetcode.com/problems/check-if-a-parentheses-string-can-be-valid/) · [study page](../Problems/check-if-a-parentheses-string-can-be-valid.md)
 - [Climbing Stairs](https://leetcode.com/problems/climbing-stairs/) · [study page](../Problems/climbing-stairs.md)
+- [Create Grid With Exactly K Paths I](https://leetcode.com/problems/create-grid-with-exactly-k-paths-i/) · [study page](../Problems/create-grid-with-exactly-k-paths-i.md)
 - [Maximum Product Subarray](https://leetcode.com/problems/maximum-product-subarray/) · [study page](../Problems/maximum-product-subarray.md)
 - [Maximum Subarray](https://leetcode.com/problems/maximum-subarray/) · [study page](../Problems/maximum-subarray.md)
 - [Maximum Sum Circular Subarray](https://leetcode.com/problems/maximum-sum-circular-subarray/) · [study page](../Problems/maximum-sum-circular-subarray.md)

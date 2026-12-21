@@ -433,6 +433,20 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= items.length == n <= 10^5; items[i].length == 2; items[i][0] == profiti; items[i][1] == categoryi; 1 <= profiti <= 10^9; 1 <= categoryi <= n; 1 <= k <= n
   - `MaximumEleganceByRepoPrimitives` [no role] — judged 111, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+### Sorted two-pointer convergence
+
+- **[3Sum](../Problems/3sum.md)** (`3sum`)
+  - constraints: 3 <= nums.length <= 3000; -10^5 <= nums[i] <= 10^5
+  - `FindTripletsByMergeSortTwoPointers` [no role] — judged 100, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[3Sum Closest](../Problems/3sum-closest.md)** (`3sum-closest`)
+  - constraints: 3 <= nums.length <= 500; -1000 <= nums[i] <= 1000; -10^4 <= target <= 10^4
+  - `ClosestSumByMergeSortTwoPointers` [no role] — judged 92, differential 0, execution only 0, not applicable 0, skipped 3, failed 0
+
+- **[3Sum With Multiplicity](../Problems/3sum-with-multiplicity.md)** (`3sum-with-multiplicity`)
+  - constraints: 3 <= arr.length <= 3000; 0 <= arr[i] <= 100; 0 <= target <= 300
+  - `CountTripletsByMergeSortTwoPointers` [no role] — judged 84, differential 0, execution only 0, not applicable 0, skipped 2, failed 0
+
 ### Stack collision resolution
 
 - **[Asteroid Collision](../Problems/asteroid-collision.md)** (`asteroid-collision`)
@@ -442,6 +456,12 @@ strategies whose code reaches it, or both.
 - **[Robot Collisions](../Problems/robot-collisions.md)** (`robot-collisions`)
   - constraints: 1 <= positions.length == healths.length == directions.length == n <= 10^5; 1 <= positions[i], healths[i] <= 10^9; directions[i] == 'L' or directions[i] == 'R'; All values in positions are distinct
   - `SurvivorHealthsByStackSimulation` [no role] — judged 132, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+### Suffix extremum cut
+
+- **[Lexicographically Maximum MEX Array](../Problems/lexicographically-maximum-mex-array.md)** (`lexicographically-maximum-mex-array`)
+  - constraints: 1 <= nums.length <= 10^5; 0 <= nums[i] <= 10^5
+  - `MexArrayByFrequencyPointer` [no role] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Sweep extreme bound
 

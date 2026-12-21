@@ -190,6 +190,12 @@ the rule or the sweep it names.
 - [Maximum Subarray XOR with Bounded Range](https://leetcode.com/problems/maximum-subarray-xor-with-bounded-range/) · [study page](../Problems/maximum-subarray-xor-with-bounded-range.md)
 - [Number of Recent Calls](https://leetcode.com/problems/number-of-recent-calls/) · [study page](../Problems/number-of-recent-calls.md)
 
+### Repeated start expansion
+
+- [Longest Balanced Subarray I](https://leetcode.com/problems/longest-balanced-subarray-i/) · [study page](../Problems/longest-balanced-subarray-i.md)
+- [Maximize Subarray GCD Score](https://leetcode.com/problems/maximize-subarray-gcd-score/) · [study page](../Problems/maximize-subarray-gcd-score.md)
+- [Subarrays Distinct Element Sum of Squares I](https://leetcode.com/problems/subarrays-distinct-element-sum-of-squares-i/) · [study page](../Problems/subarrays-distinct-element-sum-of-squares-i.md)
+
 ### Shortest window
 
 - [Minimum Number of Operations to Make All Array Elements Equal to 1](https://leetcode.com/problems/minimum-number-of-operations-to-make-all-array-elements-equal-to-1/) · [study page](../Problems/minimum-number-of-operations-to-make-all-array-elements-equal-to-1.md)

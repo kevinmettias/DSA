@@ -271,6 +271,12 @@ strategies whose code reaches it, or both.
   - constraints: 2 <= words.length <= 1000; 1 <= words[i].length <= 1000; words[i] consists only of lowercase English letters.
   - `MaxProductByBitmaskHashMap` [no role] — judged 67, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+### Mapped word frequency index
+
+- **[Encrypt and Decrypt Strings](../Problems/encrypt-and-decrypt-strings.md)** (`encrypt-and-decrypt-strings`)
+  - constraints: 1 <= keys.length == values.length <= 26; values[i].length == 2; 1 <= dictionary.length <= 100; 1 <= dictionary[i].length <= 100; All keys[i] and dictionary[i] are unique.; 1 <= word1.length <= 2000; 2 <= word2.length <= 200; All word1[i] appear in keys.; word2.length is even.; keys, values[i], dictionary[i], word1, and word2 only contain lowercase English letters.; At most 200 calls will be made to encrypt and decrypt in total.
+  - `CreateByPrecomputedFrequency` [no role] — judged 0, differential 1, execution only 0, not applicable 0, skipped 0, failed 0
+
 ### Palindrome greedy swaps
 
 - **[Minimum Number of Moves to Make Palindrome](../Problems/minimum-number-of-moves-to-make-palindrome.md)** (`minimum-number-of-moves-to-make-palindrome`)

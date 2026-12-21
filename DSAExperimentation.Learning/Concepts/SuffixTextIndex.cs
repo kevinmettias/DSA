@@ -148,4 +148,13 @@ internal sealed record SuffixTextIndex : Concept
         Title = "Letter-set mask index",
         Change = "words collapse into 26-bit letter-presence masks in a hash table keeping the longest word per mask, and disjoint pairs are tested by bitwise AND",
     };
+
+    // Dictionary words are transformed through a character mapping and tallied in a hash
+    // table keyed by the transformed word, so match counts are one lookup per query.
+    public static Variation MappedWordFrequencyIndex { get; } = new()
+    {
+        Concept = typeof(SuffixTextIndex),
+        Title = "Mapped word frequency index",
+        Change = "dictionary words are transformed through a character mapping and counted in a frequency table keyed by the transformed word",
+    };
 }
