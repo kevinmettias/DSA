@@ -580,6 +580,7 @@ public sealed partial class SliceWalkTests
                 .Append("contains-duplicate-ii")
                 .Append("longest-uploaded-prefix")
                 .Append("design-an-ordered-stream")
+                .Append("partition-string")
                 .Order(StringComparer.Ordinal)
                 .ToList(),
             SlugsIn(StudyPages.BlindPagePath(ConceptFamily.BoundaryMaintenance)));

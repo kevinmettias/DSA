@@ -848,6 +848,18 @@ using DSAExperimentation.LeetCode.Solutions.FindTheWinningPlayerInCoinGame;
 using DSAExperimentation.LeetCode.Solutions.MaximizeSubarraysAfterRemovingOneConflictingPair;
 using DSAExperimentation.LeetCode.Solutions.MaximizeCountOfDistinctPrimesAfterSplit;
 using DSAExperimentation.LeetCode.Solutions.MinimumNumberOfVerticesToReachAllNodes;
+using DSAExperimentation.LeetCode.Solutions.PowXn;
+using DSAExperimentation.LeetCode.Solutions.SuperPow;
+using DSAExperimentation.LeetCode.Solutions.ValidPalindrome;
+using DSAExperimentation.LeetCode.Solutions.ValidPalindromeII;
+using DSAExperimentation.LeetCode.Solutions.NumberOfDifferentSubsequencesGCDs;
+using DSAExperimentation.LeetCode.Solutions.KDivisibleElementsSubarrays;
+using DSAExperimentation.LeetCode.Solutions.PartitionString;
+using DSAExperimentation.LeetCode.Solutions.MergeTwoSortedLists;
+using DSAExperimentation.LeetCode.Solutions.EliminationGame;
+using DSAExperimentation.LeetCode.Solutions.LastRemainingIntegerAfterAlternatingDeletionOperations;
+using DSAExperimentation.LeetCode.Solutions.CountNumberOfTrapezoidsI;
+using DSAExperimentation.LeetCode.Solutions.CountNumberOfTrapezoidsII;
 
 namespace DSAExperimentation.Learning.Model;
 
@@ -1711,5 +1723,17 @@ internal static class CuratedProblems
         typeof(MaximizeSubarraysAfterRemovingOneConflictingPairSolution),
         typeof(MaximizeCountOfDistinctPrimesAfterSplitSolution),
         typeof(MinimumNumberOfVerticesToReachAllNodesSolution),
+        typeof(PowXnSolution),
+        typeof(SuperPowSolution),
+        typeof(ValidPalindromeSolution),
+        typeof(ValidPalindromeIISolution),
+        typeof(NumberOfDifferentSubsequencesGCDsSolution),
+        typeof(KDivisibleElementsSubarraysSolution),
+        typeof(PartitionStringSolution),
+        typeof(MergeTwoSortedListsSolution),
+        typeof(EliminationGameSolution),
+        typeof(LastRemainingIntegerAfterAlternatingDeletionOperationsSolution),
+        typeof(CountNumberOfTrapezoidsISolution),
+        typeof(CountNumberOfTrapezoidsIISolution),
     ];
 }

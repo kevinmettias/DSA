@@ -146,6 +146,10 @@ structure it uses.
 - [Longest Duplicate Substring](https://leetcode.com/problems/longest-duplicate-substring/) · [study page](../Problems/longest-duplicate-substring.md)
 - [Orderly Queue](https://leetcode.com/problems/orderly-queue/) · [study page](../Problems/orderly-queue.md)
 
+### Subarray signature set
+
+- [K Divisible Elements Subarrays](https://leetcode.com/problems/k-divisible-elements-subarrays/) · [study page](../Problems/k-divisible-elements-subarrays.md)
+
 ### Subsequence waiting buckets
 
 - [Number of Matching Subsequences](https://leetcode.com/problems/number-of-matching-subsequences/) · [study page](../Problems/number-of-matching-subsequences.md)

@@ -182,6 +182,19 @@ with frontier exploration, as the architecture's overlapping families intend.
 - [Word Break](https://leetcode.com/problems/word-break/) · [study page](../Problems/word-break.md)
 - [Word Break II](https://leetcode.com/problems/word-break-ii/) · [study page](../Problems/word-break-ii.md)
 
+### Digit-Horner exponentiation
+
+- [Super Pow](https://leetcode.com/problems/super-pow/) · [study page](../Problems/super-pow.md)
+
+### Exponentiation by squaring
+
+- [Pow(x, n)](https://leetcode.com/problems/powx-n/) · [study page](../Problems/powx-n.md)
+
+### Halving-run shrink
+
+- [Elimination Game](https://leetcode.com/problems/elimination-game/) · [study page](../Problems/elimination-game.md)
+- [Last Remaining Integer After Alternating Deletion Operations](https://leetcode.com/problems/last-remaining-integer-after-alternating-deletion-operations/) · [study page](../Problems/last-remaining-integer-after-alternating-deletion-operations.md)
+
 ### Rolling window
 
 - [Check If Digits Are Equal in String After Operations I](https://leetcode.com/problems/check-if-digits-are-equal-in-string-after-operations-i/) · [study page](../Problems/check-if-digits-are-equal-in-string-after-operations-i.md)

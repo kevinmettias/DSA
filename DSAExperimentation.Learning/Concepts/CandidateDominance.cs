@@ -212,4 +212,22 @@ internal sealed record CandidateDominance : Concept
         Title = "Two-largest bound gain",
         Change = "a right-endpoint sweep keeps the two largest blocking left bounds, counting valid subarrays against the maximum and removal gain against max minus second-max",
     };
+
+    // Two pointers close inward comparing mirrored characters; a mismatch rejects the string
+    // or, with one skip allowed, retries after skipping either pointer.
+    public static Variation MirrorPointerScan { get; } = new()
+    {
+        Concept = typeof(CandidateDominance),
+        Title = "Mirror-pointer scan",
+        Change = "two pointers close inward comparing mirrored characters, optionally retrying after skipping one side at the first mismatch",
+    };
+
+    // Two sorted inputs are merged by repeatedly taking the smaller head into the output
+    // until one input is exhausted and the remainder is spliced on.
+    public static Variation SortedMergeSelection { get; } = new()
+    {
+        Concept = typeof(CandidateDominance),
+        Title = "Sorted merge selection",
+        Change = "two sorted inputs are consumed in order by repeatedly selecting the smaller head for the output and splicing the remaining tail",
+    };
 }

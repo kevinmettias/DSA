@@ -860,6 +860,18 @@ using DSAExperimentation.LeetCode.Solutions.FindTheWinningPlayerInCoinGame;
 using DSAExperimentation.LeetCode.Solutions.MaximizeSubarraysAfterRemovingOneConflictingPair;
 using DSAExperimentation.LeetCode.Solutions.MaximizeCountOfDistinctPrimesAfterSplit;
 using DSAExperimentation.LeetCode.Solutions.MinimumNumberOfVerticesToReachAllNodes;
+using DSAExperimentation.LeetCode.Solutions.PowXn;
+using DSAExperimentation.LeetCode.Solutions.SuperPow;
+using DSAExperimentation.LeetCode.Solutions.ValidPalindrome;
+using DSAExperimentation.LeetCode.Solutions.ValidPalindromeII;
+using DSAExperimentation.LeetCode.Solutions.NumberOfDifferentSubsequencesGCDs;
+using DSAExperimentation.LeetCode.Solutions.KDivisibleElementsSubarrays;
+using DSAExperimentation.LeetCode.Solutions.PartitionString;
+using DSAExperimentation.LeetCode.Solutions.MergeTwoSortedLists;
+using DSAExperimentation.LeetCode.Solutions.EliminationGame;
+using DSAExperimentation.LeetCode.Solutions.LastRemainingIntegerAfterAlternatingDeletionOperations;
+using DSAExperimentation.LeetCode.Solutions.CountNumberOfTrapezoidsI;
+using DSAExperimentation.LeetCode.Solutions.CountNumberOfTrapezoidsII;
 
 namespace DSAExperimentation.Learning.Model;
 
@@ -6720,6 +6732,78 @@ internal static class ProblemSpecializations
             "O(n + m) time, O(n) space",
             "In a DAG every vertex is reachable from some zero-indegree source, and a zero-indegree vertex cannot be reached from any other, so the source set is unique and minimal.",
             "Rescanning the edge list for each vertex is O(nm); repeated searches from candidate roots would be far slower than one indegree marking pass."),
+        MemoizedEntry(
+            typeof(PowXnSolution),
+            "While the exponent is positive, multiply the result by the current base on a set low bit, square the base, and halve the exponent",
+            "Raise a double base to an integer power by exponentiation by squaring"),
+        MemoizedEntry(
+            typeof(SuperPowSolution),
+            "Fold each exponent digit using result = result^10 * base^digit mod 1337, computing each small power by repeated squaring",
+            "Compute base raised to an arbitrarily long digit-by-digit exponent modulo 1337"),
+        CandidateDominanceEntry(
+            typeof(ValidPalindromeSolution),
+            "Close two pointers from both ends, skipping non-alphanumeric characters, and compare characters case-insensitively until they meet",
+            "Decide whether a string reads the same forwards and backwards ignoring non-alphanumeric characters and case",
+            "O(n) time, O(1) space",
+            "A palindrome is exactly a sequence whose mirrored characters match, so two pointers test every mirror pair while skipping ignored characters and using no copied string.",
+            "Building a normalized copy and reversing it uses O(n) extra space but has simpler character filtering."),
+        CandidateDominanceEntry(
+            typeof(ValidPalindromeIISolution),
+            "Close two pointers from both ends until the first mismatch, then retry inward after skipping either the left or the right character",
+            "Decide whether deleting at most one character makes a string a palindrome",
+            "O(n) time, O(1) space",
+            "Only the first mismatched mirrored pair can be repaired by the single deletion, so testing both skip choices checks every possibility without extra passes.",
+            "Trying deletion at every index and rechecking the remnant is O(n^2); a full reversed-copy comparison cannot tell whether one deletion suffices."),
+        RangeAggregationEntry(
+            typeof(NumberOfDifferentSubsequencesGCDsSolution),
+            "For each candidate divisor, fold gcd over every present value that is a multiple of the candidate; if the running gcd reaches the candidate, count it",
+            "Count distinct gcd values achievable by non-empty subsequences of an array",
+            "O(maxValue log maxValue) time, O(maxValue) space",
+            "Adding more multiples can only lower the gcd, so if all multiples of g fold to g then g is achievable, and if they do not no subset can reach it either.",
+            "Scanning the whole array for each candidate is O(maxValue × n); a membership set over values lets the divisor step visit only its multiples."),
+        SuffixIndexEntry(
+            typeof(KDivisibleElementsSubarraysSolution),
+            "Extend each start while the count of divisible elements stays within bound, serialize every subarray into a signature string, and dedupe signatures in a set",
+            "Count distinct subarrays containing at most k elements divisible by a divisor",
+            "O(n^2 × length) expected time, O(distinct subarrays) space",
+            "Every valid subarray ends as soon as the divisible count exceeds the bound, and serializing it to a string lets a set count distinct element sequences directly.",
+            "A trie over subarray elements counts distinct sequences without string signatures but stores the same order in structured nodes."),
+        SlidingWindowEntry(
+            typeof(PartitionStringSolution),
+            "Scan characters into a current segment; whenever the segment has never been recorded before, append it to the result, mark it seen, and reset the segment",
+            "Partition a string into segments, closing each one the first time it has not appeared as a prior segment",
+            "O(n^2) expected time due to segment string building, O(total segments) space",
+            "A segment closes exactly when its full text is new among completed segments, so a growing current segment and a set of seen segments reproduce the partition greedily.",
+            "Scanning all earlier segments for equality is slower than hash-set membership; a trie could avoid rebuilding segment strings incrementally."),
+        CandidateDominanceEntry(
+            typeof(MergeTwoSortedListsSolution),
+            "Walk both sorted lists, splice the smaller head onto the result tail behind a dummy head, and attach whichever list remains at the end",
+            "Merge two sorted singly linked lists into one sorted list reusing existing nodes",
+            "O(n + m) time, O(1) extra space",
+            "Each step takes the globally smallest remaining head, preserving sorted order, and the leftover suffix is already sorted so it splices on whole.",
+            "Recursive selection does the same work with O(n + m) call stack; allocating new nodes copies values unnecessarily."),
+        MemoizedEntry(
+            typeof(EliminationGameSolution),
+            "Track the surviving arithmetic progression by head, step, and remaining count; each pass halves remaining, doubles step, and shifts head when the pass starts from the left or leaves an odd count",
+            "Find the last surviving number after alternating passes remove every other number"),
+        MemoizedEntry(
+            typeof(LastRemainingIntegerAfterAlternatingDeletionOperationsSolution),
+            "Represent the surviving run by head, step, and remaining count; each pass halves the run, doubles the step, and only a right-to-left pass on an even count shifts the head",
+            "Find the last remaining integer after alternating left/right every-second deletions"),
+        RangeAggregationEntry(
+            typeof(CountNumberOfTrapezoidsISolution),
+            "Group points by y-coordinate, count C(count,2) horizontal segments per group, and compute cross-group pair products from (sum^2 - sumSquares)/2 modulo the modulus",
+            "Count horizontal trapezoids formed by four points with two distinct y levels",
+            "O(n) expected time, O(distinct y levels) space",
+            "Each y group contributes C(count,2) possible base segments, and every unordered pair of segments from different groups forms exactly one horizontal trapezoid, counted by the sum and sum-of-squares identity.",
+            "Enumerating every four-point subset is O(n^4); sorting by y instead of hashing is O(n log n)."),
+        RangeAggregationEntry(
+            typeof(CountNumberOfTrapezoidsIISolution),
+            "Group segments between point pairs by reduced slope, count prior segments with the same slope but different line, and subtract half the parallelogram double counts from equal slope-length buckets",
+            "Count trapezoids formed by any four points with one pair of parallel sides",
+            "O(n^2) expected time, O(n^2) space",
+            "A trapezoid's parallel sides are two segments with equal canonical slope on different lines, so maintaining running counts per slope, line, slope-length, and line-length identifies trapezoids and corrects parallelogram double counting.",
+            "Testing every four-point subset is O(n^4); brute geometry checks with floating slopes lose exactness, so canonical integer directions are required."),
         BoundaryEntry(
             typeof(HouseRobberIVSolution),
             "Binary search the smallest capability cap for which a greedy left-to-right scan can choose at least requiredHouseCount non-adjacent affordable houses",

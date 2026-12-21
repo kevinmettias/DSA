@@ -419,6 +419,12 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= k <= s.length <= 1000; s consist of lowercase English letters.
   - `SmallestStringBySuffixArray` [no role] — judged 118, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+### Subarray signature set
+
+- **[K Divisible Elements Subarrays](../Problems/k-divisible-elements-subarrays.md)** (`k-divisible-elements-subarrays`)
+  - constraints: 1 <= nums.length <= 200; 1 <= nums[i], p <= 200; 1 <= k <= nums.length
+  - `CountDistinctBySetDedupe` [no role] — judged 118, differential 0, execution only 0, not applicable 0, skipped 13, failed 0
+
 ### Subsequence waiting buckets
 
 - **[Number of Matching Subsequences](../Problems/number-of-matching-subsequences.md)** (`number-of-matching-subsequences`)

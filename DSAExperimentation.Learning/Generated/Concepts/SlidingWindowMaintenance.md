@@ -261,6 +261,12 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= nums.length <= 100; 1 <= nums[i] <= 100
   - `SumOfSquaresByGrowingSet` [no role] — judged 86, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
 
+### Seen-segment reset
+
+- **[Partition String ](../Problems/partition-string.md)** (`partition-string`)
+  - constraints: 1 <= s.length <= 10^5; s contains only lowercase English letters.
+  - `PartitionBySetScan` [no role] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 ### Shortest window
 
 - **[Minimum Number of Operations to Make All Array Elements Equal to 1](../Problems/minimum-number-of-operations-to-make-all-array-elements-equal-to-1.md)** (`minimum-number-of-operations-to-make-all-array-elements-equal-to-1`)

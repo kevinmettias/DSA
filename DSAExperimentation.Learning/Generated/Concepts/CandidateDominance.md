@@ -263,6 +263,16 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= intervals.length <= 10^5; intervals[i].length == 2; -5 * 10^4 <= starti < endi <= 5 * 10^4
   - `EraseOverlapIntervalsBySortThenGreedy` [no role] — judged 104, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+### Mirror-pointer scan
+
+- **[Valid Palindrome](../Problems/valid-palindrome.md)** (`valid-palindrome`)
+  - constraints: 1 <= s.length <= 2 * 10^5; s consists only of printable ASCII characters.
+  - `IsPalindromeByTwoPointerScan` [no role] — judged 21, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Valid Palindrome II](../Problems/valid-palindrome-ii.md)** (`valid-palindrome-ii`)
+  - constraints: 1 <= s.length <= 10^5; s consists of lowercase English letters.
+  - `IsValidPalindromeByMismatchSkip` [no role] — judged 108, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 ### Monotone selection
 
 - **[Create Maximum Number](../Problems/create-maximum-number.md)** (`create-maximum-number`)
@@ -406,6 +416,12 @@ strategies whose code reaches it, or both.
 - **[Wiggle Sort II](../Problems/wiggle-sort-ii.md)** (`wiggle-sort-ii`)
   - constraints: 1 <= nums.length <= 5 * 10^4; 0 <= nums[i] <= 5000; It is guaranteed that there will be an answer for the given input nums.
   - `WiggleSortByMergeSort` [no role] — judged 2, differential 0, execution only 105, not applicable 0, skipped 4, failed 0
+
+### Sorted merge selection
+
+- **[Merge Two Sorted Lists](../Problems/merge-two-sorted-lists.md)** (`merge-two-sorted-lists`)
+  - constraints: The number of nodes in both lists is in the range [0, 50].; -100 <= Node.val <= 100; Both list1 and list2 are sorted in non-decreasing order.
+  - `MergeByDummyHeadSplice` [no role] — judged 104, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Sorted pairing greedy
 

@@ -111,4 +111,31 @@ internal sealed record MemoizedRecurrence : Concept
         Title = "Rolling window",
         Change = "only the last window of results is kept, so memory is the window's rather than the range's and a read outside it is reported",
     };
+
+    // The exponent is halved while the base is squared, and the result is multiplied by the
+    // current base whenever the low bit is set, giving O(log exponent) recurrence steps.
+    public static Variation ExponentiationBySquaring { get; } = new()
+    {
+        Concept = typeof(MemoizedRecurrence),
+        Title = "Exponentiation by squaring",
+        Change = "the exponent is halved while the base is squared, multiplying the result on each set bit to evaluate a power in logarithmic steps",
+    };
+
+    // Exponent digits are folded left to right via result' = result^10 * base^digit, with
+    // each small power computed by repeated squaring modulo the modulus.
+    public static Variation DigitHornerExponentiation { get; } = new()
+    {
+        Concept = typeof(MemoizedRecurrence),
+        Title = "Digit-Horner exponentiation",
+        Change = "exponent digits fold left to right as result' = result^10 * base^digit modulo the modulus, where each small power uses squaring",
+    };
+
+    // The surviving run stays an arithmetic progression while each pass halves its length,
+    // doubles the step, and conditionally shifts the head, yielding the survivor in O(log n).
+    public static Variation HalvingRunShrink { get; } = new()
+    {
+        Concept = typeof(MemoizedRecurrence),
+        Title = "Halving-run shrink",
+        Change = "each elimination pass halves the surviving run's length and doubles its step while conditionally shifting the head, reducing the process to O(log n) recurrence steps",
+    };
 }

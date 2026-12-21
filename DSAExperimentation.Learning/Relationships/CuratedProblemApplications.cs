@@ -848,6 +848,18 @@ using DSAExperimentation.LeetCode.Solutions.FindTheWinningPlayerInCoinGame;
 using DSAExperimentation.LeetCode.Solutions.MaximizeSubarraysAfterRemovingOneConflictingPair;
 using DSAExperimentation.LeetCode.Solutions.MaximizeCountOfDistinctPrimesAfterSplit;
 using DSAExperimentation.LeetCode.Solutions.MinimumNumberOfVerticesToReachAllNodes;
+using DSAExperimentation.LeetCode.Solutions.PowXn;
+using DSAExperimentation.LeetCode.Solutions.SuperPow;
+using DSAExperimentation.LeetCode.Solutions.ValidPalindrome;
+using DSAExperimentation.LeetCode.Solutions.ValidPalindromeII;
+using DSAExperimentation.LeetCode.Solutions.NumberOfDifferentSubsequencesGCDs;
+using DSAExperimentation.LeetCode.Solutions.KDivisibleElementsSubarrays;
+using DSAExperimentation.LeetCode.Solutions.PartitionString;
+using DSAExperimentation.LeetCode.Solutions.MergeTwoSortedLists;
+using DSAExperimentation.LeetCode.Solutions.EliminationGame;
+using DSAExperimentation.LeetCode.Solutions.LastRemainingIntegerAfterAlternatingDeletionOperations;
+using DSAExperimentation.LeetCode.Solutions.CountNumberOfTrapezoidsI;
+using DSAExperimentation.LeetCode.Solutions.CountNumberOfTrapezoidsII;
 using DSAExperimentation.Learning.Concepts;
 using DSAExperimentation.Learning.Model;
 
@@ -2906,6 +2918,30 @@ internal static class CuratedProblemApplications
         "DSAExperimentation.LeetCode.Solutions/MaximizeCountOfDistinctPrimesAfterSplit/MaximizeCountOfDistinctPrimesAfterSplitSolution.cs";
     private const string MinVerticesSource =
         "DSAExperimentation.LeetCode.Solutions/MinimumNumberOfVerticesToReachAllNodes/MinimumNumberOfVerticesToReachAllNodesSolution.cs";
+    private const string PowXnSource =
+        "DSAExperimentation.LeetCode.Solutions/PowXn/PowXnSolution.cs";
+    private const string SuperPowSource =
+        "DSAExperimentation.LeetCode.Solutions/SuperPow/SuperPowSolution.cs";
+    private const string ValidPalindromeSource =
+        "DSAExperimentation.LeetCode.Solutions/ValidPalindrome/ValidPalindromeSolution.cs";
+    private const string ValidPalindromeIISource =
+        "DSAExperimentation.LeetCode.Solutions/ValidPalindromeII/ValidPalindromeIISolution.cs";
+    private const string SubsequenceGcdSource =
+        "DSAExperimentation.LeetCode.Solutions/NumberOfDifferentSubsequencesGCDs/NumberOfDifferentSubsequencesGCDsSolution.cs";
+    private const string KDivisibleSubarraysSource =
+        "DSAExperimentation.LeetCode.Solutions/KDivisibleElementsSubarrays/KDivisibleElementsSubarraysSolution.cs";
+    private const string PartitionStringSource =
+        "DSAExperimentation.LeetCode.Solutions/PartitionString/PartitionStringSolution.cs";
+    private const string MergeSortedListsSource =
+        "DSAExperimentation.LeetCode.Solutions/MergeTwoSortedLists/MergeTwoSortedListsSolution.cs";
+    private const string EliminationGameSource =
+        "DSAExperimentation.LeetCode.Solutions/EliminationGame/EliminationGameSolution.cs";
+    private const string LastRemainingSource =
+        "DSAExperimentation.LeetCode.Solutions/LastRemainingIntegerAfterAlternatingDeletionOperations/LastRemainingIntegerAfterAlternatingDeletionOperationsSolution.cs";
+    private const string TrapezoidsISource =
+        "DSAExperimentation.LeetCode.Solutions/CountNumberOfTrapezoidsI/CountNumberOfTrapezoidsISolution.cs";
+    private const string TrapezoidsIISource =
+        "DSAExperimentation.LeetCode.Solutions/CountNumberOfTrapezoidsII/CountNumberOfTrapezoidsIISolution.cs";
 
     internal static IReadOnlyList<Relationship> All { get; } =
     [
@@ -7528,6 +7564,69 @@ internal static class CuratedProblemApplications
             typeof(FrontierExploration),
             FrontierExploration.SourceVerticesOfDag,
             MinVerticesSource),
+        Memoized(
+            (typeof(PowXnSolution), nameof(PowXnSolution.PowByExponentiationBySquaring)),
+            MemoizedRecurrence.ExponentiationBySquaring,
+            PowXnSource),
+        Memoized(
+            (typeof(SuperPowSolution), nameof(SuperPowSolution.SuperPowByHornerSquaring)),
+            MemoizedRecurrence.DigitHornerExponentiation,
+            SuperPowSource),
+        Relationship.ReducesTo(
+            (typeof(ValidPalindromeSolution), nameof(ValidPalindromeSolution.IsPalindromeByTwoPointerScan)),
+            typeof(CandidateDominance),
+            CandidateDominance.MirrorPointerScan,
+            ValidPalindromeSource),
+        Relationship.ReducesTo(
+            (typeof(ValidPalindromeIISolution),
+                nameof(ValidPalindromeIISolution.IsValidPalindromeByMismatchSkip)),
+            typeof(CandidateDominance),
+            CandidateDominance.MirrorPointerScan,
+            ValidPalindromeIISource),
+        Relationship.ReducesTo(
+            (typeof(NumberOfDifferentSubsequencesGCDsSolution),
+                nameof(NumberOfDifferentSubsequencesGCDsSolution.CountDifferentSubsequenceGcdsBySetMultiples)),
+            typeof(RangeAggregation),
+            RangeAggregation.DivisorMultipleFold,
+            SubsequenceGcdSource),
+        Relationship.ReducesTo(
+            (typeof(KDivisibleElementsSubarraysSolution),
+                nameof(KDivisibleElementsSubarraysSolution.CountDistinctBySetDedupe)),
+            typeof(SuffixTextIndex),
+            SuffixTextIndex.SubarraySignatureSet,
+            KDivisibleSubarraysSource),
+        Relationship.ReducesTo(
+            (typeof(PartitionStringSolution), nameof(PartitionStringSolution.PartitionBySetScan)),
+            typeof(SlidingWindowMaintenance),
+            SlidingWindowMaintenance.SeenSegmentReset,
+            PartitionStringSource),
+        Relationship.ReducesTo(
+            (typeof(MergeTwoSortedListsSolution),
+                nameof(MergeTwoSortedListsSolution.MergeByDummyHeadSplice)),
+            typeof(CandidateDominance),
+            CandidateDominance.SortedMergeSelection,
+            MergeSortedListsSource),
+        Memoized(
+            (typeof(EliminationGameSolution), nameof(EliminationGameSolution.LastRemainingByHeadStepArithmetic)),
+            MemoizedRecurrence.HalvingRunShrink,
+            EliminationGameSource),
+        Memoized(
+            (typeof(LastRemainingIntegerAfterAlternatingDeletionOperationsSolution),
+                nameof(LastRemainingIntegerAfterAlternatingDeletionOperationsSolution.FindLastRemainingByHeadStepSimulation)),
+            MemoizedRecurrence.HalvingRunShrink,
+            LastRemainingSource),
+        Relationship.ReducesTo(
+            (typeof(CountNumberOfTrapezoidsISolution),
+                nameof(CountNumberOfTrapezoidsISolution.CountTrapezoidsByHorizontalPairCounting)),
+            typeof(RangeAggregation),
+            RangeAggregation.GroupPairProductIdentity,
+            TrapezoidsISource),
+        Relationship.ReducesTo(
+            (typeof(CountNumberOfTrapezoidsIISolution),
+                nameof(CountNumberOfTrapezoidsIISolution.CountTrapezoidsByParallelSegmentCounting)),
+            typeof(RangeAggregation),
+            RangeAggregation.GroupPairProductIdentity,
+            TrapezoidsIISource),
     ];
 
     private static Relationship Memoized(

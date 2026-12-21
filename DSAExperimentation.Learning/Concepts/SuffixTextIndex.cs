@@ -157,4 +157,13 @@ internal sealed record SuffixTextIndex : Concept
         Title = "Mapped word frequency index",
         Change = "dictionary words are transformed through a character mapping and counted in a frequency table keyed by the transformed word",
     };
+
+    // Every eligible subarray is serialized into a signature string and deduplicated in a
+    // set, so the answer is the count of distinct subarray signatures.
+    public static Variation SubarraySignatureSet { get; } = new()
+    {
+        Concept = typeof(SuffixTextIndex),
+        Title = "Subarray signature set",
+        Change = "eligible subarrays are serialized into signature strings and recorded in a set, so distinctness is decided by string membership",
+    };
 }

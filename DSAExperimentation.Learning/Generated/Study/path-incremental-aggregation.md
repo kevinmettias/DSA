@@ -33,6 +33,15 @@ the partials it stores.
 - [Find a Value of a Mysterious Function Closest to Target](https://leetcode.com/problems/find-a-value-of-a-mysterious-function-closest-to-target/) · [study page](../Problems/find-a-value-of-a-mysterious-function-closest-to-target.md)
 - [Number of Subarrays With AND Value of K](https://leetcode.com/problems/number-of-subarrays-with-and-value-of-k/) · [study page](../Problems/number-of-subarrays-with-and-value-of-k.md)
 
+### Divisor-multiple fold
+
+- [Number of Different Subsequences GCDs](https://leetcode.com/problems/number-of-different-subsequences-gcds/) · [study page](../Problems/number-of-different-subsequences-gcds.md)
+
+### Group pair-product identity
+
+- [Count Number of Trapezoids I](https://leetcode.com/problems/count-number-of-trapezoids-i/) · [study page](../Problems/count-number-of-trapezoids-i.md)
+- [Count Number of Trapezoids II](https://leetcode.com/problems/count-number-of-trapezoids-ii/) · [study page](../Problems/count-number-of-trapezoids-ii.md)
+
 ### Hierarchical halving
 
 - [Block Placement Queries](https://leetcode.com/problems/block-placement-queries/) · [study page](../Problems/block-placement-queries.md)

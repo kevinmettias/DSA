@@ -53,6 +53,11 @@ group under the concept's variations, each named for the order it keeps.
 - [Minimum Number of Arrows to Burst Balloons](https://leetcode.com/problems/minimum-number-of-arrows-to-burst-balloons/) · [study page](../Problems/minimum-number-of-arrows-to-burst-balloons.md)
 - [Non-overlapping Intervals](https://leetcode.com/problems/non-overlapping-intervals/) · [study page](../Problems/non-overlapping-intervals.md)
 
+### Mirror-pointer scan
+
+- [Valid Palindrome](https://leetcode.com/problems/valid-palindrome/) · [study page](../Problems/valid-palindrome.md)
+- [Valid Palindrome II](https://leetcode.com/problems/valid-palindrome-ii/) · [study page](../Problems/valid-palindrome-ii.md)
+
 ### Monotone selection
 
 - [Create Maximum Number](https://leetcode.com/problems/create-maximum-number/) · [study page](../Problems/create-maximum-number.md)
@@ -103,6 +108,10 @@ group under the concept's variations, each named for the order it keeps.
 ### Sorted half interleave
 
 - [Wiggle Sort II](https://leetcode.com/problems/wiggle-sort-ii/) · [study page](../Problems/wiggle-sort-ii.md)
+
+### Sorted merge selection
+
+- [Merge Two Sorted Lists](https://leetcode.com/problems/merge-two-sorted-lists/) · [study page](../Problems/merge-two-sorted-lists.md)
 
 ### Sorted pairing greedy
 

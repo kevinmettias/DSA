@@ -105,4 +105,22 @@ internal sealed record RangeAggregation : Concept
         Title = "Strided range multiplication",
         Change = "each query strides through l, l+k, l+2k, ... and applies a multiplicative update directly to every visited index in the arithmetic progression",
     };
+
+    // For each candidate divisor, the running gcd is folded over all present multiples of that
+    // divisor; reaching the candidate exactly marks it as an achievable subsequence gcd.
+    public static Variation DivisorMultipleFold { get; } = new()
+    {
+        Concept = typeof(RangeAggregation),
+        Title = "Divisor-multiple fold",
+        Change = "each candidate divisor folds gcd over the present values that are its multiples, and landing back on the candidate marks it achievable",
+    };
+
+    // Items grouped by an invariant contribute pair counts; cross-group pairs follow from
+    // (sum of pair counts)^2 minus sum of squares, with corrections for degenerate cases.
+    public static Variation GroupPairProductIdentity { get; } = new()
+    {
+        Concept = typeof(RangeAggregation),
+        Title = "Group pair-product identity",
+        Change = "items are grouped by a shared invariant, each group contributes its pair count, and cross-group pair products come from a running sum and sum of squares",
+    };
 }

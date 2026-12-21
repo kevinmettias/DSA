@@ -67,4 +67,13 @@ internal sealed record SlidingWindowMaintenance : Concept
         Title = "Last-occurrence distance",
         Change = "only the most recent index of each value is stored, so a repeat within the allowed index distance establishes the window condition",
     };
+
+    // A segment grows one character at a time; when the accumulated segment has never been
+    // seen as a completed segment before, it closes and the next segment starts fresh.
+    public static Variation SeenSegmentReset { get; } = new()
+    {
+        Concept = typeof(SlidingWindowMaintenance),
+        Title = "Seen-segment reset",
+        Change = "a segment extends character by character until its text has never appeared as a completed segment, then records it and resets the current segment",
+    };
 }

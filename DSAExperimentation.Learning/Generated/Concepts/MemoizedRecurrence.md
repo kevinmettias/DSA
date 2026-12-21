@@ -1193,6 +1193,28 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= s.length <= 20; 1 <= wordDict.length <= 1000; 1 <= wordDict[i].length <= 10; s and wordDict[i] consist of only lowercase English letters.; All the strings of wordDict are unique.; Input is generated in a way that the length of the answer doesn't exceed 10^5.
   - `SentencesByTrieMemoized` [no role] — judged 29, differential 0, execution only 0, not applicable 0, skipped 30, failed 0
 
+### Digit-Horner exponentiation
+
+- **[Super Pow](../Problems/super-pow.md)** (`super-pow`)
+  - constraints: 1 <= a <= 2^31 - 1; 1 <= b.length <= 2000; 0 <= b[i] <= 9; b does not contain leading zeros.
+  - `SuperPowByHornerSquaring` [no role] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+### Exponentiation by squaring
+
+- **[Pow(x, n)](../Problems/powx-n.md)** (`powx-n`)
+  - constraints: -100.0 < x < 100.0; -2^31 <= n <= 2^31-1; n is an integer.; Either x is not zero or n > 0.; -10^4 <= x^n <= 10^4
+  - `PowByExponentiationBySquaring` [no role] — judged 63, differential 0, execution only 0, not applicable 0, skipped 15, failed 0
+
+### Halving-run shrink
+
+- **[Elimination Game](../Problems/elimination-game.md)** (`elimination-game`)
+  - constraints: 1 <= n <= 10^9
+  - `LastRemainingByHeadStepArithmetic` [no role] — judged 77, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
+
+- **[Last Remaining Integer After Alternating Deletion Operations](../Problems/last-remaining-integer-after-alternating-deletion-operations.md)** (`last-remaining-integer-after-alternating-deletion-operations`)
+  - constraints: 1 <= n <= 10^15
+  - `FindLastRemainingByHeadStepSimulation` [no role] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 ### Rolling window
 
 - **[Check If Digits Are Equal in String After Operations I](../Problems/check-if-digits-are-equal-in-string-after-operations-i.md)** (`check-if-digits-are-equal-in-string-after-operations-i`)

@@ -371,6 +371,22 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= nums.length <= 10^5; 0 <= nums[i], k <= 10^9
   - `CountByAndValueCompression` [no role] — judged 118, differential 0, execution only 0, not applicable 0, skipped 2, failed 0
 
+### Divisor-multiple fold
+
+- **[Number of Different Subsequences GCDs](../Problems/number-of-different-subsequences-gcds.md)** (`number-of-different-subsequences-gcds`)
+  - constraints: 1 <= nums.length <= 10^5; 1 <= nums[i] <= 2 * 10^5
+  - `CountDifferentSubsequenceGcdsBySetMultiples` [no role] — judged 97, differential 0, execution only 0, not applicable 0, skipped 3, failed 0
+
+### Group pair-product identity
+
+- **[Count Number of Trapezoids I](../Problems/count-number-of-trapezoids-i.md)** (`count-number-of-trapezoids-i`)
+  - constraints: 4 <= points.length <= 10^5; –10^8 <= xi, yi <= 10^8; All points are pairwise distinct.
+  - `CountTrapezoidsByHorizontalPairCounting` [no role] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Count Number of Trapezoids II](../Problems/count-number-of-trapezoids-ii.md)** (`count-number-of-trapezoids-ii`)
+  - constraints: 4 <= points.length <= 500; –1000 <= xi, yi <= 1000; All points are pairwise distinct.
+  - `CountTrapezoidsByParallelSegmentCounting` [no role] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 ### Hierarchical halving
 
 - **[Block Placement Queries](../Problems/block-placement-queries.md)** (`block-placement-queries`)
