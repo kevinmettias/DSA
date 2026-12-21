@@ -39,6 +39,7 @@ the rule or the sweep it names.
 - [Maximum Number of Tasks You Can Assign](https://leetcode.com/problems/maximum-number-of-tasks-you-can-assign/) · [study page](../Problems/maximum-number-of-tasks-you-can-assign.md)
 - [Maximum Partition Factor](https://leetcode.com/problems/maximum-partition-factor/) · [study page](../Problems/maximum-partition-factor.md)
 - [Maximum Total Beauty of the Gardens](https://leetcode.com/problems/maximum-total-beauty-of-the-gardens/) · [study page](../Problems/maximum-total-beauty-of-the-gardens.md)
+- [Minimize the Maximum Edge Weight of Graph](https://leetcode.com/problems/minimize-the-maximum-edge-weight-of-graph/) · [study page](../Problems/minimize-the-maximum-edge-weight-of-graph.md)
 - [Minimize the Maximum of Two Arrays](https://leetcode.com/problems/minimize-the-maximum-of-two-arrays/) · [study page](../Problems/minimize-the-maximum-of-two-arrays.md)
 - [Nth Magical Number](https://leetcode.com/problems/nth-magical-number/) · [study page](../Problems/nth-magical-number.md)
 - [Smallest Unique Subarray](https://leetcode.com/problems/smallest-unique-subarray/) · [study page](../Problems/smallest-unique-subarray.md)
@@ -110,6 +111,7 @@ the rule or the sweep it names.
 - [Design Skiplist](https://leetcode.com/problems/design-skiplist/) · [study page](../Problems/design-skiplist.md)
 - [Finding MK Average](https://leetcode.com/problems/finding-mk-average/) · [study page](../Problems/finding-mk-average.md)
 - [Minimum Operations to Equalize Subarrays](https://leetcode.com/problems/minimum-operations-to-equalize-subarrays/) · [study page](../Problems/minimum-operations-to-equalize-subarrays.md)
+- [Permutations IV](https://leetcode.com/problems/permutations-iv/) · [study page](../Problems/permutations-iv.md)
 
 ### Rolling extremes
 

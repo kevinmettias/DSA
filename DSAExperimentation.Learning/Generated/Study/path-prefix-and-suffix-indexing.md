@@ -79,6 +79,10 @@ structure it uses.
 
 - none
 
+### Palindrome greedy swaps
+
+- [Minimum Number of Moves to Make Palindrome](https://leetcode.com/problems/minimum-number-of-moves-to-make-palindrome/) · [study page](../Problems/minimum-number-of-moves-to-make-palindrome.md)
+
 ### Palindrome radii
 
 - [Longest Palindromic Substring](https://leetcode.com/problems/longest-palindromic-substring/) · [study page](../Problems/longest-palindromic-substring.md)
@@ -89,6 +93,7 @@ structure it uses.
 
 - [Find Beautiful Indices in the Given Array I](https://leetcode.com/problems/find-beautiful-indices-in-the-given-array-i/) · [study page](../Problems/find-beautiful-indices-in-the-given-array-i.md)
 - [Form Array by Concatenating Subarrays of Another Array](https://leetcode.com/problems/form-array-by-concatenating-subarrays-of-another-array/) · [study page](../Problems/form-array-by-concatenating-subarrays-of-another-array.md)
+- [Greatest Common Divisor of Strings](https://leetcode.com/problems/greatest-common-divisor-of-strings/) · [study page](../Problems/greatest-common-divisor-of-strings.md)
 - [Longest Happy Prefix](https://leetcode.com/problems/longest-happy-prefix/) · [study page](../Problems/longest-happy-prefix.md)
 - [Maximum Repeating Substring](https://leetcode.com/problems/maximum-repeating-substring/) · [study page](../Problems/maximum-repeating-substring.md)
 - [Number of Subarrays That Match a Pattern I](https://leetcode.com/problems/number-of-subarrays-that-match-a-pattern-i/) · [study page](../Problems/number-of-subarrays-that-match-a-pattern-i.md)
@@ -127,6 +132,10 @@ structure it uses.
 - [Last Substring in Lexicographical Order](https://leetcode.com/problems/last-substring-in-lexicographical-order/) · [study page](../Problems/last-substring-in-lexicographical-order.md)
 - [Longest Duplicate Substring](https://leetcode.com/problems/longest-duplicate-substring/) · [study page](../Problems/longest-duplicate-substring.md)
 - [Orderly Queue](https://leetcode.com/problems/orderly-queue/) · [study page](../Problems/orderly-queue.md)
+
+### Subsequence waiting buckets
+
+- [Number of Matching Subsequences](https://leetcode.com/problems/number-of-matching-subsequences/) · [study page](../Problems/number-of-matching-subsequences.md)
 
 ### Z-function prefix match
 

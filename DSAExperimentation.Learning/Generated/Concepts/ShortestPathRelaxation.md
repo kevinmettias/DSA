@@ -361,6 +361,16 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= source.length == target.length <= 1000; source, target consist only of lowercase English characters.; 1 <= cost.length == original.length == changed.length <= 100; 1 <= original[i].length == changed[i].length <= source.length; original[i], changed[i] consist only of lowercase English characters.; original[i] != changed[i]; 1 <= cost[i] <= 10^6
   - `MinimumCostByAllPairsShortestPaths` [no role] — judged 55, differential 0, execution only 0, not applicable 0, skipped 36, failed 0
 
+- **[Number of Possible Sets of Closing Branches](../Problems/number-of-possible-sets-of-closing-branches.md)** (`number-of-possible-sets-of-closing-branches`)
+  - constraints: 1 <= n <= 10; 1 <= maxDistance <= 10^5; 0 <= roads.length <= 1000; roads[i].length == 3; 0 <= ui, vi <= n - 1; ui != vi; 1 <= wi <= 1000; All branches are reachable from each other by traveling some roads.
+  - `CountClosingSetsByAllPairsShortestPaths` [no role] — judged 86, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+### Jump-table hops
+
+- **[Path Existence Queries in a Graph II](../Problems/path-existence-queries-in-a-graph-ii.md)** (`path-existence-queries-in-a-graph-ii`)
+  - constraints: 1 <= n == nums.length <= 10^5; 0 <= nums[i] <= 10^5; 0 <= maxDiff <= 10^5; 1 <= queries.length <= 10^5; queries[i] == [ui, vi]; 0 <= ui, vi < n
+  - `MinDistancesByBinaryLifting` [no role] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 ### Priority relaxation
 
 - **[Design Graph With Shortest Path Calculator](../Problems/design-graph-with-shortest-path-calculator.md)** (`design-graph-with-shortest-path-calculator`)

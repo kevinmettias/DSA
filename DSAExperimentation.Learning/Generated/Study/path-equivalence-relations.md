@@ -35,6 +35,7 @@ each named for the identities its elements carry.
 - [Graph Connectivity With Threshold](https://leetcode.com/problems/graph-connectivity-with-threshold/) · [study page](../Problems/graph-connectivity-with-threshold.md)
 - [Greatest Common Divisor Traversal](https://leetcode.com/problems/greatest-common-divisor-traversal/) · [study page](../Problems/greatest-common-divisor-traversal.md)
 - [Incremental Even-Weighted Cycle Queries](https://leetcode.com/problems/incremental-even-weighted-cycle-queries/) · [study page](../Problems/incremental-even-weighted-cycle-queries.md)
+- [Jump Game IX](https://leetcode.com/problems/jump-game-ix/) · [study page](../Problems/jump-game-ix.md)
 - [Largest Component Size by Common Factor](https://leetcode.com/problems/largest-component-size-by-common-factor/) · [study page](../Problems/largest-component-size-by-common-factor.md)
 - [Lexicographically Smallest Equivalent String](https://leetcode.com/problems/lexicographically-smallest-equivalent-string/) · [study page](../Problems/lexicographically-smallest-equivalent-string.md)
 - [Make Lexicographically Smallest Array by Swapping Elements](https://leetcode.com/problems/make-lexicographically-smallest-array-by-swapping-elements/) · [study page](../Problems/make-lexicographically-smallest-array-by-swapping-elements.md)
@@ -69,6 +70,7 @@ each named for the identities its elements carry.
 
 - [Accounts Merge](https://leetcode.com/problems/accounts-merge/) · [study page](../Problems/accounts-merge.md)
 - [Find All People With Secret](https://leetcode.com/problems/find-all-people-with-secret/) · [study page](../Problems/find-all-people-with-secret.md)
+- [Groups of Strings](https://leetcode.com/problems/groups-of-strings/) · [study page](../Problems/groups-of-strings.md)
 - [Maximum Points Activated with One Addition](https://leetcode.com/problems/maximum-points-activated-with-one-addition/) · [study page](../Problems/maximum-points-activated-with-one-addition.md)
 - [Most Stones Removed with Same Row or Column](https://leetcode.com/problems/most-stones-removed-with-same-row-or-column/) · [study page](../Problems/most-stones-removed-with-same-row-or-column.md)
 

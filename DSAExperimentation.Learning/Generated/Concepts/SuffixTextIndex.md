@@ -265,6 +265,12 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= s.length <= 10^4; s consists of only lowercase English letters.; 1 <= k <= 10^5
   - `LongestByDivideAndConquer` [no role] — judged 108, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
 
+### Palindrome greedy swaps
+
+- **[Minimum Number of Moves to Make Palindrome](../Problems/minimum-number-of-moves-to-make-palindrome.md)** (`minimum-number-of-moves-to-make-palindrome`)
+  - constraints: 1 <= s.length <= 2000; s consists only of lowercase English letters.; s can be converted to a palindrome using a finite number of moves.
+  - `MinMovesByIndexedSequenceSwap` [no role] — judged 67, differential 0, execution only 0, not applicable 0, skipped 38, failed 0
+
 ### Palindrome radii
 
 - **[Longest Palindromic Substring](../Problems/longest-palindromic-substring.md)** (`longest-palindromic-substring`)
@@ -288,6 +294,10 @@ strategies whose code reaches it, or both.
 - **[Form Array by Concatenating Subarrays of Another Array](../Problems/form-array-by-concatenating-subarrays-of-another-array.md)** (`form-array-by-concatenating-subarrays-of-another-array`)
   - constraints: groups.length == n; 1 <= n <= 10^3; 1 <= groups[i].length, sum(groups[i].length) <= 10^3; 1 <= nums.length <= 10^3; -10^7 <= groups[i][j], nums[k] <= 10^7
   - `CanChooseByCharCompressedKmpSearch` [no role] — judged 140, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Greatest Common Divisor of Strings](../Problems/greatest-common-divisor-of-strings.md)** (`greatest-common-divisor-of-strings`)
+  - constraints: 1 <= str1.length, str2.length <= 1000; str1 and str2 consist of English uppercase letters.
+  - `GcdOfStringsByPrefixFunctionPeriod` [no role] — judged 173, differential 0, execution only 0, not applicable 0, skipped 3, failed 0
 
 - **[Longest Happy Prefix](../Problems/longest-happy-prefix.md)** (`longest-happy-prefix`)
   - constraints: 1 <= s.length <= 10^5; s contains only lowercase English letters.
@@ -390,6 +400,12 @@ strategies whose code reaches it, or both.
 - **[Orderly Queue](../Problems/orderly-queue.md)** (`orderly-queue`)
   - constraints: 1 <= k <= s.length <= 1000; s consist of lowercase English letters.
   - `SmallestStringBySuffixArray` [no role] — judged 118, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+### Subsequence waiting buckets
+
+- **[Number of Matching Subsequences](../Problems/number-of-matching-subsequences.md)** (`number-of-matching-subsequences`)
+  - constraints: 1 <= s.length <= 5 * 10^4; 1 <= words.length <= 5000; 1 <= words[i].length <= 50; s and words[i] consist of only lowercase English letters.
+  - `CountMatchingSubseqByWaitingBuckets` [no role] — judged 55, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
 
 ### Z-function prefix match
 

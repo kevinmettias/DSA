@@ -112,4 +112,22 @@ internal sealed record SuffixTextIndex : Concept
         Title = "Character-split divide and conquer",
         Change = "a character whose count cannot satisfy the property splits the range at its occurrences and both sides recurse",
     };
+
+    // Each candidate word waits in a bucket keyed by the next character it needs while one
+    // left-to-right scan of the text advances every word waiting on each character in turn.
+    public static Variation SubsequenceWaitingBuckets { get; } = new()
+    {
+        Concept = typeof(SuffixTextIndex),
+        Title = "Subsequence waiting buckets",
+        Change = "candidate words wait in buckets keyed by their next needed character, so one scan of the text advances every waiting subsequence in step",
+    };
+
+    // The two ends of the string are matched greedily, walking the nearest matching occurrence
+    // from the opposite end inward one adjacent swap at a time.
+    public static Variation PalindromeGreedySwaps { get; } = new()
+    {
+        Concept = typeof(SuffixTextIndex),
+        Title = "Palindrome greedy swaps",
+        Change = "outer characters are matched against the nearest equal occurrence from the opposite end, charging each adjacent swap as it walks inward",
+    };
 }

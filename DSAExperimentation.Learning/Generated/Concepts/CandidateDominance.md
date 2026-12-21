@@ -229,6 +229,12 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= strength.length <= 10^5; 1 <= strength[i] <= 10^9
   - `TotalStrengthByMonotonicStack` [no role] — judged 90, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
 
+### Interval boundary sweep
+
+- **[Partition Labels](../Problems/partition-labels.md)** (`partition-labels`)
+  - constraints: 1 <= s.length <= 500; s consists of lowercase English letters.
+  - `PartitionLabelSizesByHashMapOnePass` [no role] — judged 64, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 ### Monotone selection
 
 - **[Create Maximum Number](../Problems/create-maximum-number.md)** (`create-maximum-number`)
@@ -372,6 +378,10 @@ strategies whose code reaches it, or both.
 - **[Split the Array to Make Coprime Products](../Problems/split-the-array-to-make-coprime-products.md)** (`split-the-array-to-make-coprime-products`)
   - constraints: n == nums.length; 1 <= n <= 10^4; 1 <= nums[i] <= 10^6
   - `FindValidSplitByPrimeLastOccurrence` [no role] — judged 101, differential 0, execution only 0, not applicable 0, skipped 3, failed 0
+
+- **[The Number of Weak Characters in the Game](../Problems/the-number-of-weak-characters-in-the-game.md)** (`the-number-of-weak-characters-in-the-game`)
+  - constraints: 2 <= properties.length <= 10^5; properties[i].length == 2; 1 <= attacki, defensei <= 10^5
+  - `NumberOfWeakCharactersBySortThenScan` [no role] — judged 98, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Window maximum
 

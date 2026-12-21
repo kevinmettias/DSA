@@ -704,6 +704,18 @@ using DSAExperimentation.LeetCode.Solutions.SumOfPrefixScoresOfStrings;
 using DSAExperimentation.LeetCode.Solutions.TargetSum;
 using DSAExperimentation.LeetCode.Solutions.WordBreak;
 using DSAExperimentation.LeetCode.Solutions.WordSearchII;
+using DSAExperimentation.LeetCode.Solutions.GroupsOfStrings;
+using DSAExperimentation.LeetCode.Solutions.TheNumberOfWeakCharactersInTheGame;
+using DSAExperimentation.LeetCode.Solutions.PartitionLabels;
+using DSAExperimentation.LeetCode.Solutions.MinimizeTheMaximumEdgeWeightOfGraph;
+using DSAExperimentation.LeetCode.Solutions.PathExistenceQueriesInAGraphII;
+using DSAExperimentation.LeetCode.Solutions.JumpGameIX;
+using DSAExperimentation.LeetCode.Solutions.GreatestCommonDivisorOfStrings;
+using DSAExperimentation.LeetCode.Solutions.NumberOfMatchingSubsequences;
+using DSAExperimentation.LeetCode.Solutions.PermutationsIV;
+using DSAExperimentation.LeetCode.Solutions.NumberOfPossibleSetsOfClosingBranches;
+using DSAExperimentation.LeetCode.Solutions.MinimumNumberOfMovesToMakePalindrome;
+using DSAExperimentation.LeetCode.Solutions.ProductOfTheLastKNumbers;
 
 namespace DSAExperimentation.Learning.Model;
 
@@ -1423,5 +1435,17 @@ internal static class CuratedProblems
         typeof(MaxChunksToMakeSortedIISolution),
         typeof(MaximizeActiveSectionWithTradeIISolution),
         typeof(MaximumAndMinimumSumsOfAtMostSizeKSubsequencesSolution),
+        typeof(GroupsOfStringsSolution),
+        typeof(TheNumberOfWeakCharactersInTheGameSolution),
+        typeof(PartitionLabelsSolution),
+        typeof(MinimizeTheMaximumEdgeWeightOfGraphSolution),
+        typeof(PathExistenceQueriesInAGraphIISolution),
+        typeof(JumpGameIXSolution),
+        typeof(GreatestCommonDivisorOfStringsSolution),
+        typeof(NumberOfMatchingSubsequencesSolution),
+        typeof(PermutationsIVSolution),
+        typeof(NumberOfPossibleSetsOfClosingBranchesSolution),
+        typeof(MinimumNumberOfMovesToMakePalindromeSolution),
+        typeof(ProductOfTheLastKNumbersSolution),
     ];
 }

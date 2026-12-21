@@ -85,4 +85,13 @@ internal sealed record CandidateDominance : Concept
         Title = "Chunk merge boundary",
         Change = "a monotonic stack of chunk maxima merges every chunk whose maximum exceeds the arriving value",
     };
+
+    // Each element contributes an interval reaching to its last occurrence, and the furthest
+    // interval end seen so far closes every partition boundary where it meets the current index.
+    public static Variation IntervalBoundarySweep { get; } = new()
+    {
+        Concept = typeof(CandidateDominance),
+        Title = "Interval boundary sweep",
+        Change = "each element reaches to its last occurrence and the furthest end seen so far closes a partition boundary where it meets the scan index",
+    };
 }

@@ -704,6 +704,18 @@ using DSAExperimentation.LeetCode.Solutions.SumOfPrefixScoresOfStrings;
 using DSAExperimentation.LeetCode.Solutions.TargetSum;
 using DSAExperimentation.LeetCode.Solutions.WordBreak;
 using DSAExperimentation.LeetCode.Solutions.WordSearchII;
+using DSAExperimentation.LeetCode.Solutions.GroupsOfStrings;
+using DSAExperimentation.LeetCode.Solutions.TheNumberOfWeakCharactersInTheGame;
+using DSAExperimentation.LeetCode.Solutions.PartitionLabels;
+using DSAExperimentation.LeetCode.Solutions.MinimizeTheMaximumEdgeWeightOfGraph;
+using DSAExperimentation.LeetCode.Solutions.PathExistenceQueriesInAGraphII;
+using DSAExperimentation.LeetCode.Solutions.JumpGameIX;
+using DSAExperimentation.LeetCode.Solutions.GreatestCommonDivisorOfStrings;
+using DSAExperimentation.LeetCode.Solutions.NumberOfMatchingSubsequences;
+using DSAExperimentation.LeetCode.Solutions.PermutationsIV;
+using DSAExperimentation.LeetCode.Solutions.NumberOfPossibleSetsOfClosingBranches;
+using DSAExperimentation.LeetCode.Solutions.MinimumNumberOfMovesToMakePalindrome;
+using DSAExperimentation.LeetCode.Solutions.ProductOfTheLastKNumbers;
 using DSAExperimentation.Learning.Concepts;
 using DSAExperimentation.Learning.Model;
 
@@ -2474,6 +2486,30 @@ internal static class CuratedProblemApplications
         "DSAExperimentation.LeetCode.Solutions/MaximizeActiveSectionWithTradeII/MaximizeActiveSectionWithTradeIISolution.cs";
     private const string MaxMinSubseqSumsSource =
         "DSAExperimentation.LeetCode.Solutions/MaximumAndMinimumSumsOfAtMostSizeKSubsequences/MaximumAndMinimumSumsOfAtMostSizeKSubsequencesSolution.cs";
+    private const string GroupsOfStringsSource =
+        "DSAExperimentation.LeetCode.Solutions/GroupsOfStrings/GroupsOfStringsSolution.cs";
+    private const string WeakCharactersSource =
+        "DSAExperimentation.LeetCode.Solutions/TheNumberOfWeakCharactersInTheGame/TheNumberOfWeakCharactersInTheGameSolution.cs";
+    private const string PartitionLabelsSource =
+        "DSAExperimentation.LeetCode.Solutions/PartitionLabels/PartitionLabelsSolution.cs";
+    private const string MinMaxEdgeWeightSource =
+        "DSAExperimentation.LeetCode.Solutions/MinimizeTheMaximumEdgeWeightOfGraph/MinimizeTheMaximumEdgeWeightOfGraphSolution.cs";
+    private const string PathExistenceIISource =
+        "DSAExperimentation.LeetCode.Solutions/PathExistenceQueriesInAGraphII/PathExistenceQueriesInAGraphIISolution.cs";
+    private const string JumpGameIXSource =
+        "DSAExperimentation.LeetCode.Solutions/JumpGameIX/JumpGameIXSolution.cs";
+    private const string GcdStringsSource =
+        "DSAExperimentation.LeetCode.Solutions/GreatestCommonDivisorOfStrings/GreatestCommonDivisorOfStringsSolution.cs";
+    private const string MatchingSubsequencesSource =
+        "DSAExperimentation.LeetCode.Solutions/NumberOfMatchingSubsequences/NumberOfMatchingSubsequencesSolution.cs";
+    private const string PermutationsIVSource =
+        "DSAExperimentation.LeetCode.Solutions/PermutationsIV/PermutationsIVSolution.cs";
+    private const string ClosingBranchesSource =
+        "DSAExperimentation.LeetCode.Solutions/NumberOfPossibleSetsOfClosingBranches/NumberOfPossibleSetsOfClosingBranchesSolution.cs";
+    private const string PalindromeMovesSource =
+        "DSAExperimentation.LeetCode.Solutions/MinimumNumberOfMovesToMakePalindrome/MinimumNumberOfMovesToMakePalindromeSolution.cs";
+    private const string ProductLastKSource =
+        "DSAExperimentation.LeetCode.Solutions/ProductOfTheLastKNumbers/ProductOfTheLastKNumbersSolution.cs";
 
     internal static IReadOnlyList<Relationship> All { get; } =
     [
@@ -6276,6 +6312,74 @@ internal static class CuratedProblemApplications
                 nameof(MaximumAndMinimumSumsOfAtMostSizeKSubsequencesSolution.SumByPascalTriangle)),
             MemoizedRecurrence.DenseStates,
             MaxMinSubseqSumsSource),
+        Partition(
+            (typeof(GroupsOfStringsSolution), nameof(GroupsOfStringsSolution.GroupSizesByHashMapNeighbors)),
+            PartitionMaintenance.KeyedIdentities,
+            GroupsOfStringsSource),
+        Relationship.ReducesTo(
+            (typeof(TheNumberOfWeakCharactersInTheGameSolution),
+                nameof(TheNumberOfWeakCharactersInTheGameSolution.NumberOfWeakCharactersBySortThenScan)),
+            typeof(CandidateDominance),
+            CandidateDominance.SweepExtremeBound,
+            WeakCharactersSource),
+        Relationship.ReducesTo(
+            (typeof(PartitionLabelsSolution),
+                nameof(PartitionLabelsSolution.PartitionLabelSizesByHashMapOnePass)),
+            typeof(CandidateDominance),
+            CandidateDominance.IntervalBoundarySweep,
+            PartitionLabelsSource),
+        Relationship.ReducesTo(
+            (typeof(MinimizeTheMaximumEdgeWeightOfGraphSolution),
+                nameof(MinimizeTheMaximumEdgeWeightOfGraphSolution.MinMaxWeightByReduceGraphBinarySearch)),
+            typeof(MonotoneBoundarySearch),
+            MonotoneBoundarySearch.ComputedFeasibility,
+            MinMaxEdgeWeightSource),
+        Relationship.ReducesTo(
+            (typeof(PathExistenceQueriesInAGraphIISolution),
+                nameof(PathExistenceQueriesInAGraphIISolution.MinDistancesByBinaryLifting)),
+            typeof(ShortestPathRelaxation),
+            ShortestPathRelaxation.JumpTableHops,
+            PathExistenceIISource),
+        Partition(
+            (typeof(JumpGameIXSolution), nameof(JumpGameIXSolution.MaxValuesByAdjacentUnionFind)),
+            PartitionMaintenance.DenseIdentities,
+            JumpGameIXSource),
+        Relationship.ReducesTo(
+            (typeof(GreatestCommonDivisorOfStringsSolution),
+                nameof(GreatestCommonDivisorOfStringsSolution.GcdOfStringsByPrefixFunctionPeriod)),
+            typeof(SuffixTextIndex),
+            SuffixTextIndex.PrefixFunctionBorders,
+            GcdStringsSource),
+        Relationship.ReducesTo(
+            (typeof(NumberOfMatchingSubsequencesSolution),
+                nameof(NumberOfMatchingSubsequencesSolution.CountMatchingSubseqByWaitingBuckets)),
+            typeof(SuffixTextIndex),
+            SuffixTextIndex.SubsequenceWaitingBuckets,
+            MatchingSubsequencesSource),
+        Relationship.ReducesTo(
+            (typeof(PermutationsIVSolution),
+                nameof(PermutationsIVSolution.KthPermutationByFenwickOrderStatistics)),
+            typeof(OrderedSet),
+            OrderedSet.OrderStatistics,
+            PermutationsIVSource),
+        Relationship.ReducesTo(
+            (typeof(NumberOfPossibleSetsOfClosingBranchesSolution),
+                nameof(NumberOfPossibleSetsOfClosingBranchesSolution.CountClosingSetsByAllPairsShortestPaths)),
+            typeof(ShortestPathRelaxation),
+            ShortestPathRelaxation.AllPairsRelaxation,
+            ClosingBranchesSource),
+        Relationship.ReducesTo(
+            (typeof(MinimumNumberOfMovesToMakePalindromeSolution),
+                nameof(MinimumNumberOfMovesToMakePalindromeSolution.MinMovesByIndexedSequenceSwap)),
+            typeof(SuffixTextIndex),
+            SuffixTextIndex.PalindromeGreedySwaps,
+            PalindromeMovesSource),
+        Relationship.ReducesTo(
+            (typeof(ProductOfTheLastKNumbersSolution),
+                nameof(ProductOfTheLastKNumbersSolution.CreateByPrefixProductDivision)),
+            typeof(PrefixDifference),
+            PrefixDifference.PrefixTotals,
+            ProductLastKSource),
     ];
 
     private static Relationship Memoized(

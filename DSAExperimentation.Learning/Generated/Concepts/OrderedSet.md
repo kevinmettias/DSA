@@ -320,6 +320,10 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= n == nums.length <= 4 × 10^4; 1 <= nums[i] <= 10^9​​​​​​​; 1 <= k <= 10^9; 1 <= queries.length <= 4 × 10^4; ^​​​​​​​queries[i] = [li, ri]; 0 <= li <= ri <= n - 1
   - `MinOperationsByMergeSortTree` [no role] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+- **[Permutations IV](../Problems/permutations-iv.md)** (`permutations-iv`)
+  - constraints: 1 <= n <= 100; 1 <= k <= 10^15
+  - `KthPermutationByFenwickOrderStatistics` [no role] — judged 95, differential 0, execution only 0, not applicable 0, skipped 2, failed 0
+
 ### Rolling extremes
 
 - **[All O`one Data Structure](../Problems/all-oone-data-structure.md)** (`all-oone-data-structure`)

@@ -231,6 +231,10 @@ strategies whose code reaches it, or both.
   - constraints: 2 <= nums.length <= 10^5; -30 <= nums[i] <= 30; The input is generated such that answer[i] is guaranteed to fit in a 32-bit integer.
   - `ProductExceptSelfByPrefixSuffixPass` [no role] — judged 55, differential 0, execution only 0, not applicable 0, skipped 36, failed 0
 
+- **[Product of the Last K Numbers](../Problems/product-of-the-last-k-numbers.md)** (`product-of-the-last-k-numbers`)
+  - constraints: 0 <= num <= 100; 1 <= k <= 4 * 10^4; At most 4 * 10^4 calls will be made to add and getProduct.; The product of the stream at any point in time will fit in a 32-bit integer.
+  - `CreateByPrefixProductDivision` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 - **[Range Sum Query - Immutable](../Problems/range-sum-query-immutable.md)** (`range-sum-query-immutable`)
   - constraints: 1 <= nums.length <= 10^4; -10^5 <= nums[i] <= 10^5; 0 <= left <= right < nums.length; At most 10^4 calls will be made to sumRange.
   - `CreateByPrefixSums` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0

@@ -155,7 +155,8 @@ public sealed partial class SliceWalkTests
                 ("maximum-total-beauty-of-the-gardens", MonotoneBoundarySearch.ComputedFeasibility),
                 ("online-majority-element-in-subarray", MonotoneBoundarySearch.ExplicitSortedSequence),
                 ("maximum-partition-factor", MonotoneBoundarySearch.ComputedFeasibility),
-                ("last-day-where-you-can-still-cross", MonotoneBoundarySearch.ComputedFeasibility)),
+                ("last-day-where-you-can-still-cross", MonotoneBoundarySearch.ComputedFeasibility),
+                ("minimize-the-maximum-edge-weight-of-graph", MonotoneBoundarySearch.ComputedFeasibility)),
             ApplicationLinesOf(concept));
 
         AssertPageApplicationsAgreeWithTheCuration(concept);
@@ -503,6 +504,8 @@ public sealed partial class SliceWalkTests
                 .Append("all-oone-data-structure")
                 .Append("last-day-where-you-can-still-cross")
                 .Append("minimum-number-of-operations-to-make-all-array-elements-equal-to-1")
+                .Append("minimize-the-maximum-edge-weight-of-graph")
+                .Append("permutations-iv")
                 .Order(StringComparer.Ordinal)
                 .ToList(),
             SlugsIn(StudyPages.BlindPagePath(ConceptFamily.BoundaryMaintenance)));

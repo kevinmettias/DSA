@@ -174,6 +174,11 @@ it keeps.
 
 - [Minimum Cost to Convert String I](https://leetcode.com/problems/minimum-cost-to-convert-string-i/) · [study page](../Problems/minimum-cost-to-convert-string-i.md)
 - [Minimum Cost to Convert String II](https://leetcode.com/problems/minimum-cost-to-convert-string-ii/) · [study page](../Problems/minimum-cost-to-convert-string-ii.md)
+- [Number of Possible Sets of Closing Branches](https://leetcode.com/problems/number-of-possible-sets-of-closing-branches/) · [study page](../Problems/number-of-possible-sets-of-closing-branches.md)
+
+### Jump-table hops
+
+- [Path Existence Queries in a Graph II](https://leetcode.com/problems/path-existence-queries-in-a-graph-ii/) · [study page](../Problems/path-existence-queries-in-a-graph-ii.md)
 
 ### Priority relaxation
 

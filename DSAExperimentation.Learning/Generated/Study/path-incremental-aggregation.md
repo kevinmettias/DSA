@@ -100,6 +100,7 @@ the partials it stores.
 - [Longest Well-Performing Interval](https://leetcode.com/problems/longest-well-performing-interval/) · [study page](../Problems/longest-well-performing-interval.md)
 - [Minimum Operations to Make Array Equal to Target](https://leetcode.com/problems/minimum-operations-to-make-array-equal-to-target/) · [study page](../Problems/minimum-operations-to-make-array-equal-to-target.md)
 - [Product of Array Except Self](https://leetcode.com/problems/product-of-array-except-self/) · [study page](../Problems/product-of-array-except-self.md)
+- [Product of the Last K Numbers](https://leetcode.com/problems/product-of-the-last-k-numbers/) · [study page](../Problems/product-of-the-last-k-numbers.md)
 - [Range Sum Query - Immutable](https://leetcode.com/problems/range-sum-query-immutable/) · [study page](../Problems/range-sum-query-immutable.md)
 - [Range Sum Query 2D - Immutable](https://leetcode.com/problems/range-sum-query-2d-immutable/) · [study page](../Problems/range-sum-query-2d-immutable.md)
 - [Sorted GCD Pair Queries](https://leetcode.com/problems/sorted-gcd-pair-queries/) · [study page](../Problems/sorted-gcd-pair-queries.md)

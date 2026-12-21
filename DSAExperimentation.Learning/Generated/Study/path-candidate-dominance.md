@@ -37,6 +37,10 @@ group under the concept's variations, each named for the order it keeps.
 - [Sum of Subarray Ranges](https://leetcode.com/problems/sum-of-subarray-ranges/) · [study page](../Problems/sum-of-subarray-ranges.md)
 - [Sum of Total Strength of Wizards](https://leetcode.com/problems/sum-of-total-strength-of-wizards/) · [study page](../Problems/sum-of-total-strength-of-wizards.md)
 
+### Interval boundary sweep
+
+- [Partition Labels](https://leetcode.com/problems/partition-labels/) · [study page](../Problems/partition-labels.md)
+
 ### Monotone selection
 
 - [Create Maximum Number](https://leetcode.com/problems/create-maximum-number/) · [study page](../Problems/create-maximum-number.md)
@@ -82,6 +86,7 @@ group under the concept's variations, each named for the order it keeps.
 - [Find the Number of Ways to Place People II](https://leetcode.com/problems/find-the-number-of-ways-to-place-people-ii/) · [study page](../Problems/find-the-number-of-ways-to-place-people-ii.md)
 - [Max Chunks To Make Sorted](https://leetcode.com/problems/max-chunks-to-make-sorted/) · [study page](../Problems/max-chunks-to-make-sorted.md)
 - [Split the Array to Make Coprime Products](https://leetcode.com/problems/split-the-array-to-make-coprime-products/) · [study page](../Problems/split-the-array-to-make-coprime-products.md)
+- [The Number of Weak Characters in the Game](https://leetcode.com/problems/the-number-of-weak-characters-in-the-game/) · [study page](../Problems/the-number-of-weak-characters-in-the-game.md)
 
 ### Window maximum
 

@@ -34,4 +34,13 @@ internal sealed record ShortestPathRelaxation : Concept
         Title = "All-pairs relaxation",
         Change = "distance matrices are filled by relaxing through every intermediate vertex or running the single-source relaxer from every source",
     };
+
+    // A monotone farthest-reach pointer composes with itself, so a doubling table of
+    // furthest positions after 2^k hops turns each least-hop query into a binary-lifting walk.
+    public static Variation JumpTableHops { get; } = new()
+    {
+        Concept = typeof(ShortestPathRelaxation),
+        Title = "Jump-table hops",
+        Change = "the farthest reachable position after each hop is precomposed in doubling levels, so a least-hop query climbs the table instead of searching the graph",
+    };
 }

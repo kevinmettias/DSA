@@ -400,6 +400,10 @@ strategies whose code reaches it, or both.
   - constraints: 3 <= n <= 5 * 10^4; 1 <= edges.length <= 5 * 10^4; edges[i] = [ui, vi, wi]; 0 <= ui < vi < n; All edges are distinct.; wi = 0 or wi = 1
   - `CountAddedEdgesByDisjointSetPrunedBfs` [no role] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+- **[Jump Game IX](../Problems/jump-game-ix.md)** (`jump-game-ix`)
+  - constraints: 1 <= nums.length <= 10^5; 1 <= nums[i] <= 10^9​​​​​​​
+  - `MaxValuesByAdjacentUnionFind` [no role] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 - **[Largest Component Size by Common Factor](../Problems/largest-component-size-by-common-factor.md)** (`largest-component-size-by-common-factor`)
   - constraints: 1 <= nums.length <= 2 * 10^4; 1 <= nums[i] <= 10^5; All the values of nums are unique.
   - `LargestComponentSizeByPrimeFactorUnion` [no role] — judged 92, differential 0, execution only 0, not applicable 0, skipped 2, failed 0
@@ -525,6 +529,10 @@ strategies whose code reaches it, or both.
 - **[Find All People With Secret](../Problems/find-all-people-with-secret.md)** (`find-all-people-with-secret`)
   - constraints: 2 <= n <= 10^5; 1 <= meetings.length <= 10^5; meetings[i].length == 3; 0 <= xi, yi <= n - 1; xi != yi; 1 <= timei <= 10^5; 1 <= firstPerson <= n - 1
   - `FindAllPeopleByKeyedDisjointSet` [no role] — judged 84, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Groups of Strings](../Problems/groups-of-strings.md)** (`groups-of-strings`)
+  - constraints: 1 <= words.length <= 2 * 10^4; 1 <= words[i].length <= 26; words[i] consists of lowercase English letters only.; No letter occurs more than once in words[i].
+  - `GroupSizesByHashMapNeighbors` [no role] — judged 66, differential 0, execution only 0, not applicable 0, skipped 3, failed 0
 
 - **[Maximum Points Activated with One Addition](../Problems/maximum-points-activated-with-one-addition.md)** (`maximum-points-activated-with-one-addition`)
   - constraints: 1 <= points.length <= 10^5; points[i] = [xi, yi]; -10^9 <= xi, yi <= 10^9; points contains all distinct coordinates.

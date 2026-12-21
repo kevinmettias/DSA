@@ -380,6 +380,10 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= flowers.length <= 10^5; 1 <= flowers[i], target <= 10^5; 1 <= newFlowers <= 10^10; 1 <= full, partial <= 10^5
   - `MaximumBeautyBySortAndBinarySearch` [Reference] — judged 106, differential 0, execution only 0, not applicable 0, skipped 7, failed 0
 
+- **[Minimize the Maximum Edge Weight of Graph](../Problems/minimize-the-maximum-edge-weight-of-graph.md)** (`minimize-the-maximum-edge-weight-of-graph`)
+  - constraints: 2 <= n <= 10^5; 1 <= threshold <= n - 1; 1 <= edges.length <= min(10^5, n * (n - 1) / 2).; edges[i].length == 3; 0 <= Ai, Bi < n; Ai != Bi; 1 <= Wi <= 10^6; There may be multiple edges between a pair of nodes, but they must have unique weights.
+  - `MinMaxWeightByReduceGraphBinarySearch` [Composed] — judged 83, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 - **[Minimize the Maximum of Two Arrays](../Problems/minimize-the-maximum-of-two-arrays.md)** (`minimize-the-maximum-of-two-arrays`)
   - constraints: 2 <= divisor1, divisor2 <= 10^5; 1 <= uniqueCnt1, uniqueCnt2 < 10^9; 2 <= uniqueCnt1 + uniqueCnt2 <= 10^9
   - `MinimizeSetByPredicateSearch` [Reference] — judged 102, differential 0, execution only 0, not applicable 0, skipped 6, failed 0
