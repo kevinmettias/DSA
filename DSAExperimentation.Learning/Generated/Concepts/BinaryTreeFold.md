@@ -259,6 +259,10 @@ strategies whose code reaches it, or both.
 - `DSAExperimentation.Benchmarks.StrategySwaps.BinaryTreeFoldFormBenchmarks.MaterializedProjections` benchmarked against `DSAExperimentation.Benchmarks.StrategySwaps.BinaryTreeFoldFormBenchmarks.HandWrittenRecursion`: no measured row
 - `DSAExperimentation.Benchmarks.StrategySwaps.BinaryTreeFoldFormBenchmarks.ProjectedChildViews` benchmarked against `DSAExperimentation.Benchmarks.StrategySwaps.BinaryTreeFoldFormBenchmarks.HandWrittenRecursion`: no measured row
 
+## Evidence
+
+- [BinaryTreeFoldFormBenchmarks](../Evidence/README.md#binarytreefoldformbenchmarks) — declared by `DSAExperimentation.Experiments.Families.Folding.BinaryTreeFoldFormConfigurations`; benchmarked configurations: `HandWrittenRecursion`, `MaterializedProjections`, `ProjectedChildViews`, `IncrementalCombination`, `BinaryFoldOverSlots`, `HandFusedProduct`; measured rows: none in baseline.tsv; architecture evidence: none.
+
 ## Problems
 
 ### Balanced verdict

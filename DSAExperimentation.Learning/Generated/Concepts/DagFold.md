@@ -402,6 +402,12 @@ strategies whose code reaches it, or both.
 - `DSAExperimentation.Benchmarks.StrategySwaps.SkewedFoldTierBenchmarks.DagTier` benchmarked against `DSAExperimentation.Benchmarks.StrategySwaps.SkewedFoldTierBenchmarks.TreeTier`: no measured row
 - `DSAExperimentation.Benchmarks.StrategySwaps.SkewedFoldTierBenchmarks.GraphTier` benchmarked against `DSAExperimentation.Benchmarks.StrategySwaps.SkewedFoldTierBenchmarks.TreeTier`: no measured row
 
+## Evidence
+
+- [ClimbingStairsBenchmarks](../Evidence/README.md#climbingstairsbenchmarks) — no declared experiment family; measured rows: none in baseline.tsv; architecture evidence: none.
+- [FoldTierBenchmarks](../Evidence/README.md#foldtierbenchmarks) — declared by `DSAExperimentation.Experiments.Families.Folding.FoldTierConfigurations`; benchmarked configurations: `TreeTier`, `DagTier`, `GraphTier`; measured rows: 6 in baseline.tsv; architecture evidence: 1 section(s).
+- [SkewedFoldTierBenchmarks](../Evidence/README.md#skewedfoldtierbenchmarks) — declared by `DSAExperimentation.Experiments.Families.Folding.FoldTierConfigurations`; benchmarked configurations: `TreeTier`, `DagTier`, `GraphTier`; measured rows: none in baseline.tsv; architecture evidence: none.
+
 ## Problems
 
 - none

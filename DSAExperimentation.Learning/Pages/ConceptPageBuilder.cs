@@ -1,4 +1,5 @@
 using DSAExperimentation.LeetCode.Catalog;
+using DSAExperimentation.Learning.Evidence;
 using DSAExperimentation.Learning.Index;
 using DSAExperimentation.Learning.Model;
 
@@ -33,6 +34,7 @@ internal static class ConceptPageBuilder
             Contracts = ContractsOf(conceptType, index),
             Implementations = ImplementationsOf(conceptType, specializations, index),
             Experiments = ExperimentsOf(specializations, index, measurements),
+            Evidence = EvidenceOf(specializations, measurements),
             Applications = ConceptApplications.Of(conceptType),
             Proposed = ProposedOf(conceptType),
         };
@@ -185,6 +187,15 @@ internal static class ConceptPageBuilder
                 .ThenBy(experiment => experiment.Baseline, StringComparer.Ordinal),
         ];
     }
+
+    private static IReadOnlyList<EvidenceClassReport> EvidenceOf(
+        IReadOnlyList<SpecializationView> specializations,
+        BaselineMeasurements measurements) =>
+        [.. specializations
+            .Select(view => view.Record.Evidence)
+            .Distinct()
+            .OrderBy(type => type.Name, StringComparer.Ordinal)
+            .Select(type => EvidenceModel.ReportOf(type, measurements))];
 
     // A benchmark arm's identity is its class's full name and its method, joined by a dot; the
     // containing class is what a specialization record's evidence names.

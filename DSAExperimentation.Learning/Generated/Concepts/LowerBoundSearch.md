@@ -268,6 +268,11 @@ strategies whose code reaches it, or both.
 - `DSAExperimentation.Benchmarks.ProblemSolutions.ClosestNodesQueriesInABinarySearchTreeBenchmarks.InOrderBinarySearch` benchmarked against `DSAExperimentation.Benchmarks.ProblemSolutions.ClosestNodesQueriesInABinarySearchTreeBenchmarks.LinearScanPerQuery`: no measured row
 - `DSAExperimentation.Benchmarks.ProblemSolutions.SearchInsertPositionBenchmarks.BinarySearchLowerBound` benchmarked against `DSAExperimentation.Benchmarks.ProblemSolutions.SearchInsertPositionBenchmarks.LinearScan`: no measured row
 
+## Evidence
+
+- [ClosestNodesQueriesInABinarySearchTreeBenchmarks](../Evidence/README.md#closestnodesqueriesinabinarysearchtreebenchmarks) — no declared experiment family; measured rows: none in baseline.tsv; architecture evidence: none.
+- [SearchInsertPositionBenchmarks](../Evidence/README.md#searchinsertpositionbenchmarks) — no declared experiment family; measured rows: none in baseline.tsv; architecture evidence: none.
+
 ## Problems
 
 - none

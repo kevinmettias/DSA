@@ -224,6 +224,10 @@ strategies whose code reaches it, or both.
 - `DSAExperimentation.Benchmarks.ProblemSolutions.NimGameBenchmarks.CanWinByMemoizedRecursion` benchmarked against `DSAExperimentation.Benchmarks.ProblemSolutions.NimGameBenchmarks.CanWinByModuloFormula`: no measured row
 - `DSAExperimentation.Benchmarks.ProblemSolutions.NimGameBenchmarks.CanWinBySpragueGrundy` benchmarked against `DSAExperimentation.Benchmarks.ProblemSolutions.NimGameBenchmarks.CanWinByModuloFormula`: no measured row
 
+## Evidence
+
+- [NimGameBenchmarks](../Evidence/README.md#nimgamebenchmarks) — no declared experiment family; measured rows: none in baseline.tsv; architecture evidence: none.
+
 ## Problems
 
 - none

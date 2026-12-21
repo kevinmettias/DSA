@@ -210,6 +210,10 @@ strategies whose code reaches it, or both.
 - `DSAExperimentation.Benchmarks.StrategySwaps.HeapSiftBenchmarks.ComposedWalkSift` benchmarked against `DSAExperimentation.Benchmarks.StrategySwaps.HeapSiftBenchmarks.HandWritten`: no measured row
 - `DSAExperimentation.Benchmarks.StrategySwaps.HeapSiftBenchmarks.GeneralWalk` benchmarked against `DSAExperimentation.Benchmarks.StrategySwaps.HeapSiftBenchmarks.HandWritten`: no measured row
 
+## Evidence
+
+- [HeapSiftBenchmarks](../Evidence/README.md#heapsiftbenchmarks) — declared by `DSAExperimentation.Experiments.Families.PriorityQueues.HeapSiftConfigurations`; benchmarked configurations: `HandWritten`, `GeneralWalk`, `ComposedSwapSift`, `ComposedHoleSift`, `ComposedBottomUpSift`, `ComposedWalkSift`; measured rows: none in baseline.tsv; architecture evidence: 1 section(s).
+
 ## Problems
 
 - none

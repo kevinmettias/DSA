@@ -254,6 +254,10 @@ strategies whose code reaches it, or both.
 - `DSAExperimentation.Benchmarks.ProblemSolutions.SudokuSolverBenchmarks.TrySolveByBacktrackEngine` benchmarked against `DSAExperimentation.Benchmarks.ProblemSolutions.SudokuSolverBenchmarks.TrySolveBySpecializedRecursion`: no measured row
 - `DSAExperimentation.Benchmarks.ProblemSolutions.SudokuSolverBenchmarks.TrySolveByExactCover` benchmarked against `DSAExperimentation.Benchmarks.ProblemSolutions.SudokuSolverBenchmarks.TrySolveBySpecializedRecursion`: no measured row
 
+## Evidence
+
+- [SudokuSolverBenchmarks](../Evidence/README.md#sudokusolverbenchmarks) — no declared experiment family; measured rows: none in baseline.tsv; architecture evidence: none.
+
 ## Problems
 
 - none

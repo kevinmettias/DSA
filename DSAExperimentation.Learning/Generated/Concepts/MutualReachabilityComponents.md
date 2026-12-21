@@ -239,6 +239,10 @@ strategies whose code reaches it, or both.
 
 - `DSAExperimentation.Benchmarks.ProblemSolutions.LongestCycleInAGraphBenchmarks.TarjanScc` benchmarked against `DSAExperimentation.Benchmarks.ProblemSolutions.LongestCycleInAGraphBenchmarks.PerStartWalk`: no measured row
 
+## Evidence
+
+- [LongestCycleInAGraphBenchmarks](../Evidence/README.md#longestcycleinagraphbenchmarks) — no declared experiment family; measured rows: none in baseline.tsv; architecture evidence: none.
+
 ## Problems
 
 - none

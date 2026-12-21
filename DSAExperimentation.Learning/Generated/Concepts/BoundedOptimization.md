@@ -252,6 +252,10 @@ strategies whose code reaches it, or both.
 
 - `DSAExperimentation.Benchmarks.ProblemSolutions.EditDistanceBenchmarks.MemoizedRecurrence` benchmarked against `DSAExperimentation.Benchmarks.ProblemSolutions.EditDistanceBenchmarks.Tabulation`: no measured row
 
+## Evidence
+
+- [EditDistanceBenchmarks](../Evidence/README.md#editdistancebenchmarks) — no declared experiment family; measured rows: none in baseline.tsv; architecture evidence: none.
+
 ## Problems
 
 - none

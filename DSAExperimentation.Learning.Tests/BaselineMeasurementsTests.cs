@@ -23,6 +23,37 @@ public sealed partial class BaselineMeasurementsTests
             Assert.Equal(new DateOnly(2026, 10, 3), measurements.Captured);
             Assert.Equal(["A.B.Class.Dag", "A.B.Class.Tree"], measurements.ArmIdentities.Order(StringComparer.Ordinal));
             Assert.Equal("baseline.tsv (2026-10-03)", measurements.Source);
+            Assert.Equal(
+                [
+                    new BaselineMeasurementRow("A.B.Class.Tree", "NodeCount: 10", 1.5, 2),
+                    new BaselineMeasurementRow("A.B.Class.Tree", "NodeCount: 20", 2.5, 3),
+                    new BaselineMeasurementRow("A.B.Class.Dag", "NodeCount: 10", 4.0, 4),
+                ],
+                measurements.Rows);
+        }
+        finally
+        {
+            File.Delete(path);
+        }
+    }
+
+    [Fact]
+    public void Read_KeepsTheConditionsOfTheCommentHeader()
+    {
+        var path = ProbeTableOf(
+            "# host\tDesktop | .NET 10\n"
+            + "# job\t(IterationCount=15)\n"
+            + "# captured\t2026-10-03\n"
+            + "# columns\tname\tmeanNanoseconds\tallocatedBytes\n"
+            + "A.B.Class.Tree\t1.5\t2\n");
+
+        try
+        {
+            var measurements = BaselineMeasurements.Read(path);
+
+            Assert.Equal("Desktop | .NET 10", measurements.Conditions["host"]);
+            Assert.Equal("(IterationCount=15)", measurements.Conditions["job"]);
+            Assert.Equal("name\tmeanNanoseconds\tallocatedBytes", measurements.Conditions["columns"]);
         }
         finally
         {

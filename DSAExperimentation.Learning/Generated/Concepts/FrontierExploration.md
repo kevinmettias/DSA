@@ -252,6 +252,10 @@ strategies whose code reaches it, or both.
 
 - `DSAExperimentation.Benchmarks.StrategySwaps.ShortestPathHeuristicBenchmarks.AStar` benchmarked against `DSAExperimentation.Benchmarks.StrategySwaps.ShortestPathHeuristicBenchmarks.Dijkstra`: measured 2026-10-03 (baseline.tsv)
 
+## Evidence
+
+- [ShortestPathHeuristicBenchmarks](../Evidence/README.md#shortestpathheuristicbenchmarks) — declared by `DSAExperimentation.Experiments.Families.Graphs.ShortestPathHeuristicConfigurations`; benchmarked configurations: `Dijkstra`, `AStar`; measured rows: 4 in baseline.tsv; architecture evidence: none.
+
 ## Problems
 
 - none

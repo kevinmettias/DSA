@@ -390,6 +390,12 @@ strategies whose code reaches it, or both.
 - `DSAExperimentation.Benchmarks.StrategySwaps.SkewedFoldTierBenchmarks.DagTier` benchmarked against `DSAExperimentation.Benchmarks.StrategySwaps.SkewedFoldTierBenchmarks.TreeTier`: no measured row
 - `DSAExperimentation.Benchmarks.StrategySwaps.SkewedFoldTierBenchmarks.GraphTier` benchmarked against `DSAExperimentation.Benchmarks.StrategySwaps.SkewedFoldTierBenchmarks.TreeTier`: no measured row
 
+## Evidence
+
+- [BinaryTreeFoldFormBenchmarks](../Evidence/README.md#binarytreefoldformbenchmarks) — declared by `DSAExperimentation.Experiments.Families.Folding.BinaryTreeFoldFormConfigurations`; benchmarked configurations: `HandWrittenRecursion`, `MaterializedProjections`, `ProjectedChildViews`, `IncrementalCombination`, `BinaryFoldOverSlots`, `HandFusedProduct`; measured rows: none in baseline.tsv; architecture evidence: none.
+- [RangeSumQueryMutableBenchmarks](../Evidence/README.md#rangesumquerymutablebenchmarks) — no declared experiment family; measured rows: none in baseline.tsv; architecture evidence: none.
+- [SkewedFoldTierBenchmarks](../Evidence/README.md#skewedfoldtierbenchmarks) — declared by `DSAExperimentation.Experiments.Families.Folding.FoldTierConfigurations`; benchmarked configurations: `TreeTier`, `DagTier`, `GraphTier`; measured rows: none in baseline.tsv; architecture evidence: none.
+
 ## Problems
 
 ### Diameter measure

@@ -6,7 +6,7 @@ Every curated relationship between concepts, grouped by kind: [the concept graph
 
 Every problem and the concepts it takes: [the problem index](Problems/README.md). Every
 specialization record and the concepts it joins: [the specialization index](Specializations/README.md). The representation-by-algorithm
-matrices: [the specialization matrices](Specializations/Matrices.md). Per-family experiment coverage over
+matrices: [the specialization matrices](Specializations/Matrices.md). Declared experiments, baseline rows and architecture observations: [measurement evidence](Evidence/README.md). Per-family experiment coverage over
 the experiment declarations: [the coverage table](Coverage/README.md). The study modes, paths, practice
 lists, keys and progress: [the study views](Study/README.md).
 

@@ -226,6 +226,10 @@ strategies whose code reaches it, or both.
 
 - `DSAExperimentation.Benchmarks.ProblemSolutions.ClosestNodesQueriesInABinarySearchTreeBenchmarks.InOrderBinarySearch` benchmarked against `DSAExperimentation.Benchmarks.ProblemSolutions.ClosestNodesQueriesInABinarySearchTreeBenchmarks.LinearScanPerQuery`: no measured row
 
+## Evidence
+
+- [ClosestNodesQueriesInABinarySearchTreeBenchmarks](../Evidence/README.md#closestnodesqueriesinabinarysearchtreebenchmarks) — no declared experiment family; measured rows: none in baseline.tsv; architecture evidence: none.
+
 ## Problems
 
 - none

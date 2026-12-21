@@ -1,0 +1,62 @@
+using DSAExperimentation.Learning.Evidence;
+using DSAExperimentation.Learning.Index;
+using DSAExperimentation.Learning.Pages;
+
+namespace DSAExperimentation.Learning.Tests;
+
+// The unified measurement-evidence view (ARCHITECTURE 21.5): declared experiment configurations,
+// baseline.tsv rows and conditions, and architecture evidence sections joined per evidence class.
+public sealed class EvidencePageTests
+{
+    private static readonly Lazy<BaselineMeasurements> Baseline =
+        new(() => BaselineMeasurements.Read(GeneratedIndex.BaselinePathIn(TestRepository.Root())));
+
+    [Fact]
+    public void Reports_JoinDeclaredExperimentsArmsWorkloadsAndMissingMeasurements()
+    {
+        var report = EvidenceModel.Reports(Baseline.Value)
+            .Single(candidate => candidate.ShortName == "BinaryTreeFoldFormBenchmarks");
+
+        Assert.Contains(report.Records, record => record.From.Type.Name == "TreeFold" && record.To.Type.Name == "BinaryTreeFold");
+        Assert.Equal("BinaryTreeFoldFormConfigurations", Assert.Single(report.Families).Name);
+        Assert.Contains(report.Configurations, configuration => configuration.Name == "BinaryFoldOverSlots");
+        Assert.NotNull(report.Benchmark);
+        Assert.Contains(report.Benchmark.Arms, arm => arm.Name == "BinaryFoldOverSlots");
+        Assert.Contains(report.Benchmark.Parameters, parameter => parameter.Name == "NodeCount" && parameter.Values.Contains("1000"));
+        Assert.Empty(report.BaselineRows);
+    }
+
+    [Fact]
+    public void Reports_JoinMeasuredRowsAndArchitectureEvidenceForMeasuredClasses()
+    {
+        var report = EvidenceModel.Reports(Baseline.Value)
+            .Single(candidate => candidate.ShortName == "FoldTierBenchmarks");
+
+        Assert.NotEmpty(report.BaselineRows);
+        Assert.Contains(report.BaselineRows, row => row.Parameters == "NodeCount: 10000");
+        Assert.NotEmpty(report.ArchitectureSections);
+        Assert.Contains(report.ArchitectureSections, section => section.Text.Contains("FoldTierBenchmarks.Evaluate", StringComparison.Ordinal));
+    }
+
+    [Fact]
+    public void Render_ShowsConditionsAndNavigatesFromSpecializationToExperimentConditions()
+    {
+        var content = EvidencePage.Render();
+
+        Assert.Contains("## Baseline table conditions", content, StringComparison.Ordinal);
+        Assert.Contains("- host: `Unknown processor | .NET 10.0.11", content, StringComparison.Ordinal);
+        Assert.Contains("### BinaryTreeFoldFormBenchmarks", content, StringComparison.Ordinal);
+        Assert.Contains("[Tree fold](../Concepts/TreeFold.md) to [Binary-tree fold](../Concepts/BinaryTreeFold.md)", content, StringComparison.Ordinal);
+        Assert.Contains("`BinaryFoldOverSlots`", content, StringComparison.Ordinal);
+        Assert.Contains("`NodeCount` (Int32): 500, 1000", content, StringComparison.Ordinal);
+        Assert.Contains("Measured rows: no rows in baseline.tsv.", content, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void RenderedEvidence_MatchesTheCode()
+    {
+        var expected = EvidencePage.Render(Baseline.Value);
+
+        Assert.Equal(expected, EvidencePage.Render());
+    }
+}

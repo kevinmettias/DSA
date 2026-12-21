@@ -253,6 +253,10 @@ strategies whose code reaches it, or both.
 - `DSAExperimentation.Benchmarks.StrategySwaps.SubstringIndexBenchmarks.HashedText` benchmarked against `DSAExperimentation.Benchmarks.StrategySwaps.SubstringIndexBenchmarks.SortedSuffixArray`: no measured row
 - `DSAExperimentation.Benchmarks.StrategySwaps.SubstringIndexBenchmarks.MinimalSuffixAutomaton` benchmarked against `DSAExperimentation.Benchmarks.StrategySwaps.SubstringIndexBenchmarks.SortedSuffixArray`: no measured row
 
+## Evidence
+
+- [SubstringIndexBenchmarks](../Evidence/README.md#substringindexbenchmarks) — declared by `DSAExperimentation.Experiments.Families.SubstringIndexes.SubstringIndexBenchmarkConfigurations`; benchmarked configurations: `SortedSuffixArray`, `CompressedSuffixTree`, `MinimalSuffixAutomaton`, `HashedText`; measured rows: none in baseline.tsv; architecture evidence: none.
+
 ## Problems
 
 - none

@@ -242,6 +242,10 @@ strategies whose code reaches it, or both.
 - `DSAExperimentation.Benchmarks.StrategySwaps.FoldTierBenchmarks.DagTier` benchmarked against `DSAExperimentation.Benchmarks.StrategySwaps.FoldTierBenchmarks.TreeTier`: measured 2026-10-03 (baseline.tsv)
 - `DSAExperimentation.Benchmarks.StrategySwaps.FoldTierBenchmarks.GraphTier` benchmarked against `DSAExperimentation.Benchmarks.StrategySwaps.FoldTierBenchmarks.TreeTier`: measured 2026-10-03 (baseline.tsv)
 
+## Evidence
+
+- [FoldTierBenchmarks](../Evidence/README.md#foldtierbenchmarks) — declared by `DSAExperimentation.Experiments.Families.Folding.FoldTierConfigurations`; benchmarked configurations: `TreeTier`, `DagTier`, `GraphTier`; measured rows: 6 in baseline.tsv; architecture evidence: 1 section(s).
+
 ## Problems
 
 - none

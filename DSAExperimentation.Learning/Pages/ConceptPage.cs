@@ -1,3 +1,4 @@
+using DSAExperimentation.Learning.Evidence;
 using DSAExperimentation.Learning.Model;
 
 namespace DSAExperimentation.Learning.Pages;
@@ -25,6 +26,8 @@ internal sealed record ConceptPage
     public required IReadOnlyList<ImplementationView> Implementations { get; init; }
 
     public required IReadOnlyList<(string Arm, string Baseline, DateOnly? Measured)> Experiments { get; init; }
+
+    public IReadOnlyList<EvidenceClassReport> Evidence { get; init; } = [];
 
     public required IReadOnlyList<VariationApplications> Applications { get; init; }
 

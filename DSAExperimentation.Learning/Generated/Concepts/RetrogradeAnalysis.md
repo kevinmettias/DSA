@@ -226,6 +226,10 @@ strategies whose code reaches it, or both.
 
 - `DSAExperimentation.Benchmarks.StrategySwaps.RetrogradeAnalysisBenchmarks.ReversedSuccessors` benchmarked against `DSAExperimentation.Benchmarks.StrategySwaps.RetrogradeAnalysisBenchmarks.HandLaidPredecessors`: no measured row
 
+## Evidence
+
+- [RetrogradeAnalysisBenchmarks](../Evidence/README.md#retrogradeanalysisbenchmarks) — declared by `DSAExperimentation.Experiments.Families.GameSearch.RetrogradeAnalysisConfigurations`; benchmarked configurations: `HandLaidPredecessors`, `ReversedSuccessors`; measured rows: none in baseline.tsv; architecture evidence: none.
+
 ## Problems
 
 - none

@@ -60,6 +60,7 @@ internal static class ConceptPages
         pages.Add(new GeneratedPage(RelationshipMap.RelativePath, RelationshipMap.Render()));
         pages.Add(new GeneratedPage(SpecializationIndex.RelativePath, SpecializationIndex.Render()));
         pages.Add(new GeneratedPage(SpecializationMatrixPage.RelativePath, SpecializationMatrixPage.Render()));
+        pages.Add(new GeneratedPage(EvidencePage.RelativePath, EvidencePage.Render(measurements)));
         pages.Add(new GeneratedPage(CoveragePage.RelativePath, CoveragePage.Render()));
 
         return pages;
@@ -81,7 +82,8 @@ internal static class ConceptPages
             .Append(SpecializationIndex.LinkFromGeneratedRoot).Append("). The representation-by-algorithm")
             .Append(LearningConstants.LineFeed);
         text.Append("matrices: [the specialization matrices](").Append(SpecializationMatrixPage.LinkFromGeneratedRoot)
-            .Append("). Per-family experiment coverage over")
+            .Append("). Declared experiments, baseline rows and architecture observations: [measurement evidence](")
+            .Append(EvidencePage.LinkFromGeneratedRoot).Append("). Per-family experiment coverage over")
             .Append(LearningConstants.LineFeed);
         text.Append("the experiment declarations: [the coverage table](").Append(CoveragePage.LinkFromGeneratedRoot)
             .Append("). The study modes, paths, practice")

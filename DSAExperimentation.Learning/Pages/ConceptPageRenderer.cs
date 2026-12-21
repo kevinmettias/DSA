@@ -1,5 +1,6 @@
 using System.Text;
 
+using DSAExperimentation.Learning.Evidence;
 using DSAExperimentation.Learning.Index;
 using DSAExperimentation.Learning.Model;
 
@@ -33,6 +34,7 @@ internal static class ConceptPageRenderer
         AppendContracts(text, page.Contracts);
         AppendImplementations(text, page.Implementations);
         AppendExperiments(text, page.Experiments);
+        AppendEvidence(text, page.Evidence);
         AppendApplications(text, page.Applications);
         AppendProposed(text, page.Proposed, page.Title);
 
@@ -238,6 +240,49 @@ internal static class ConceptPageRenderer
             text.Append(measured is { } date
                 ? $"measured {date:yyyy-MM-dd} (baseline.tsv)"
                 : "no measured row").Append(LearningConstants.LineFeed);
+        }
+
+        text.Append(LearningConstants.LineFeed);
+    }
+
+    private static void AppendEvidence(StringBuilder text, IReadOnlyList<EvidenceClassReport> reports)
+    {
+        if (reports.Count == 0)
+        {
+            return;
+        }
+
+        text.Append("## Evidence").Append(LearningConstants.LineFeed).Append(LearningConstants.LineFeed);
+
+        foreach (var report in reports)
+        {
+            text.Append("- [").Append(report.ShortName).Append("](")
+                .Append(EvidencePage.LinkFromConcepts(report)).Append(")");
+
+            if (report.Families.Count > 0)
+            {
+                text.Append(" — declared by ")
+                    .Append(string.Join(", ", report.Families.Select(family => $"`{family.Declaration}`")))
+                    .Append("; benchmarked configurations: ")
+                    .Append(string.Join(", ", report.Configurations
+                        .Where(configuration => configuration.Benchmarked)
+                        .Select(configuration => $"`{configuration.Name}`")));
+            }
+            else
+            {
+                text.Append(" — no declared experiment family");
+            }
+
+            text.Append("; measured rows: ")
+                .Append(report.BaselineRows.Count == 0
+                    ? "none in baseline.tsv"
+                    : $"{report.BaselineRows.Count} in baseline.tsv")
+                .Append("; architecture evidence: ")
+                .Append(report.ArchitectureSections.Count == 0
+                    ? "none"
+                    : $"{report.ArchitectureSections.Count} section(s)")
+                .Append('.')
+                .Append(LearningConstants.LineFeed);
         }
 
         text.Append(LearningConstants.LineFeed);

@@ -199,6 +199,10 @@ strategies whose code reaches it, or both.
 
 - `DSAExperimentation.Benchmarks.ProblemSolutions.KokoEatingBananasBenchmarks.PredicateSearch` benchmarked against `DSAExperimentation.Benchmarks.ProblemSolutions.KokoEatingBananasBenchmarks.ManualBinarySearch`: no measured row
 
+## Evidence
+
+- [KokoEatingBananasBenchmarks](../Evidence/README.md#kokoeatingbananasbenchmarks) — no declared experiment family; measured rows: none in baseline.tsv; architecture evidence: none.
+
 ## Problems
 
 - none

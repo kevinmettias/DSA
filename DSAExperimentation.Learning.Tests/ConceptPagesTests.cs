@@ -33,11 +33,12 @@ public sealed partial class ConceptPagesTests
     {
         var concepts = ConceptSet.TypesIn(typeof(Concept).Assembly).Count;
 
-        Assert.Equal(concepts + 5, Pages.Value.Count);
+        Assert.Equal(concepts + 6, Pages.Value.Count);
         Assert.Contains(Pages.Value, page => page.RelativePath == ConceptPages.ReadmePath);
         Assert.Contains(Pages.Value, page => page.RelativePath == RelationshipMap.RelativePath);
         Assert.Contains(Pages.Value, page => page.RelativePath == SpecializationIndex.RelativePath);
         Assert.Contains(Pages.Value, page => page.RelativePath == SpecializationMatrixPage.RelativePath);
+        Assert.Contains(Pages.Value, page => page.RelativePath == EvidencePage.RelativePath);
         Assert.Contains(Pages.Value, page => page.RelativePath == CoveragePage.RelativePath);
     }
 

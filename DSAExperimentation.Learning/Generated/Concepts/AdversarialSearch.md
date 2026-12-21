@@ -417,6 +417,12 @@ strategies whose code reaches it, or both.
 - `DSAExperimentation.Benchmarks.ProblemSolutions.StoneGameIIIBenchmarks.Negamax` benchmarked against `DSAExperimentation.Benchmarks.ProblemSolutions.StoneGameIIIBenchmarks.UnmemoizedRecursion`: no measured row
 - `DSAExperimentation.Benchmarks.StrategySwaps.RetrogradeAnalysisBenchmarks.ReversedSuccessors` benchmarked against `DSAExperimentation.Benchmarks.StrategySwaps.RetrogradeAnalysisBenchmarks.HandLaidPredecessors`: no measured row
 
+## Evidence
+
+- [NimGameBenchmarks](../Evidence/README.md#nimgamebenchmarks) — no declared experiment family; measured rows: none in baseline.tsv; architecture evidence: none.
+- [RetrogradeAnalysisBenchmarks](../Evidence/README.md#retrogradeanalysisbenchmarks) — declared by `DSAExperimentation.Experiments.Families.GameSearch.RetrogradeAnalysisConfigurations`; benchmarked configurations: `HandLaidPredecessors`, `ReversedSuccessors`; measured rows: none in baseline.tsv; architecture evidence: none.
+- [StoneGameIIIBenchmarks](../Evidence/README.md#stonegameiiibenchmarks) — no declared experiment family; measured rows: none in baseline.tsv; architecture evidence: none.
+
 ## Problems
 
 - none

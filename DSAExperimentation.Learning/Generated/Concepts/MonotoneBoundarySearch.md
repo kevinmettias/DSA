@@ -318,6 +318,11 @@ strategies whose code reaches it, or both.
 - `DSAExperimentation.Benchmarks.ProblemSolutions.KokoEatingBananasBenchmarks.PredicateSearch` benchmarked against `DSAExperimentation.Benchmarks.ProblemSolutions.KokoEatingBananasBenchmarks.ManualBinarySearch`: no measured row
 - `DSAExperimentation.Benchmarks.ProblemSolutions.SearchInsertPositionBenchmarks.BinarySearchLowerBound` benchmarked against `DSAExperimentation.Benchmarks.ProblemSolutions.SearchInsertPositionBenchmarks.LinearScan`: no measured row
 
+## Evidence
+
+- [KokoEatingBananasBenchmarks](../Evidence/README.md#kokoeatingbananasbenchmarks) — no declared experiment family; measured rows: none in baseline.tsv; architecture evidence: none.
+- [SearchInsertPositionBenchmarks](../Evidence/README.md#searchinsertpositionbenchmarks) — no declared experiment family; measured rows: none in baseline.tsv; architecture evidence: none.
+
 ## Problems
 
 ### Composed feasibility

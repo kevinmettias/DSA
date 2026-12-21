@@ -562,6 +562,13 @@ strategies whose code reaches it, or both.
 - `DSAExperimentation.Benchmarks.ProblemSolutions.StoneGameIIIBenchmarks.Negamax` benchmarked against `DSAExperimentation.Benchmarks.ProblemSolutions.StoneGameIIIBenchmarks.UnmemoizedRecursion`: no measured row
 - `DSAExperimentation.Benchmarks.StrategySwaps.ShortestPathHeuristicBenchmarks.AStar` benchmarked against `DSAExperimentation.Benchmarks.StrategySwaps.ShortestPathHeuristicBenchmarks.Dijkstra`: measured 2026-10-03 (baseline.tsv)
 
+## Evidence
+
+- [ClimbingStairsBenchmarks](../Evidence/README.md#climbingstairsbenchmarks) — no declared experiment family; measured rows: none in baseline.tsv; architecture evidence: none.
+- [EditDistanceBenchmarks](../Evidence/README.md#editdistancebenchmarks) — no declared experiment family; measured rows: none in baseline.tsv; architecture evidence: none.
+- [ShortestPathHeuristicBenchmarks](../Evidence/README.md#shortestpathheuristicbenchmarks) — declared by `DSAExperimentation.Experiments.Families.Graphs.ShortestPathHeuristicConfigurations`; benchmarked configurations: `Dijkstra`, `AStar`; measured rows: 4 in baseline.tsv; architecture evidence: none.
+- [StoneGameIIIBenchmarks](../Evidence/README.md#stonegameiiibenchmarks) — no declared experiment family; measured rows: none in baseline.tsv; architecture evidence: none.
+
 ## Problems
 
 - none

@@ -5,8 +5,9 @@ using DSAExperimentation.Learning.Pages;
 namespace DSAExperimentation.Learning.Tests;
 
 // The generated index's links: every relative link in a generated page must resolve to another
-// generated page, so the navigation P2.76, P2.77 and P2.83 added cannot rot into a dead link when a
-// page is renamed. External problem links and anchors are not the index's to check.
+// generated page or an existing repository document (such as ARCHITECTURE-EVIDENCE.md, which the
+// evidence page links for generated-code observations), so navigation cannot rot into a dead link
+// when a page or document is renamed. External problem links and anchors are not the index's to check.
 public sealed partial class LinkIntegrityTests
 {
     private static readonly Regex Link = new(@"\]\((?<target>[^)\s]+)\)", RegexOptions.Compiled);
@@ -44,9 +45,9 @@ public sealed partial class LinkIntegrityTests
 
                 var resolved = Resolve(root, directory, withoutAnchor);
 
-                if (!paths.Contains(resolved))
+                if (!paths.Contains(resolved) && !RepositoryDocumentExists(root, resolved))
                 {
-                    findings.Add($"{page.RelativePath} links {target}, which is not a generated page.");
+                    findings.Add($"{page.RelativePath} links {target}, which is not a generated page or repository document.");
                 }
             }
         }
@@ -56,6 +57,11 @@ public sealed partial class LinkIntegrityTests
 
     private static string Resolve(string root, string directory, string target) =>
         Normalize(Path.GetRelativePath(root, Path.GetFullPath(Path.Combine(root, directory, target))));
+
+    private static bool RepositoryDocumentExists(string root, string resolved) =>
+        !resolved.StartsWith("..", StringComparison.Ordinal)
+        && resolved.EndsWith(".md", StringComparison.OrdinalIgnoreCase)
+        && File.Exists(Path.Combine(root, resolved));
 
     private static string Normalize(string path) => path.Replace('\\', '/');
 }

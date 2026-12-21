@@ -230,6 +230,10 @@ strategies whose code reaches it, or both.
 
 - `DSAExperimentation.Benchmarks.StrategySwaps.ConnectedComponentsOrderBenchmarks.BreadthFirst` benchmarked against `DSAExperimentation.Benchmarks.StrategySwaps.ConnectedComponentsOrderBenchmarks.DepthFirst`: measured 2026-10-03 (baseline.tsv)
 
+## Evidence
+
+- [ConnectedComponentsOrderBenchmarks](../Evidence/README.md#connectedcomponentsorderbenchmarks) — declared by `DSAExperimentation.Experiments.Families.Traversal.ConnectedComponentsOrderConfigurations`; benchmarked configurations: `DepthFirst`, `BreadthFirst`; measured rows: 4 in baseline.tsv; architecture evidence: none.
+
 ## Problems
 
 - none

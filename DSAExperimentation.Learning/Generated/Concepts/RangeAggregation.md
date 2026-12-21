@@ -336,6 +336,11 @@ strategies whose code reaches it, or both.
 - `DSAExperimentation.Benchmarks.ProblemSolutions.RangeSumQueryImmutableBenchmarks.PrefixSumsQuery` benchmarked against `DSAExperimentation.Benchmarks.ProblemSolutions.RangeSumQueryImmutableBenchmarks.BruteForceRescan`: no measured row
 - `DSAExperimentation.Benchmarks.ProblemSolutions.RangeSumQueryMutableBenchmarks.SegmentTreeQuery` benchmarked against `DSAExperimentation.Benchmarks.ProblemSolutions.RangeSumQueryMutableBenchmarks.ArrayRescan`: no measured row
 
+## Evidence
+
+- [RangeSumQueryImmutableBenchmarks](../Evidence/README.md#rangesumqueryimmutablebenchmarks) — no declared experiment family; measured rows: none in baseline.tsv; architecture evidence: none.
+- [RangeSumQueryMutableBenchmarks](../Evidence/README.md#rangesumquerymutablebenchmarks) — no declared experiment family; measured rows: none in baseline.tsv; architecture evidence: none.
+
 ## Problems
 
 - none
