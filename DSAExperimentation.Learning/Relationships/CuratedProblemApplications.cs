@@ -14,6 +14,11 @@ using DSAExperimentation.LeetCode.Solutions.EditDistance;
 using DSAExperimentation.LeetCode.Solutions.ExtraCharactersInAString;
 using DSAExperimentation.LeetCode.Solutions.FibonacciNumber;
 using DSAExperimentation.LeetCode.Solutions.HouseRobberII;
+using DSAExperimentation.LeetCode.Solutions.IPO;
+using DSAExperimentation.LeetCode.Solutions.KClosestPointsToOrigin;
+using DSAExperimentation.LeetCode.Solutions.KthLargestElement;
+using DSAExperimentation.LeetCode.Solutions.LastStoneWeight;
+using DSAExperimentation.LeetCode.Solutions.SortCharactersByFrequency;
 using DSAExperimentation.LeetCode.Solutions.HouseRobberIII;
 using DSAExperimentation.LeetCode.Solutions.HouseRobberV;
 using DSAExperimentation.LeetCode.Solutions.LongestWordInDictionary;
@@ -108,6 +113,21 @@ internal static class CuratedProblemApplications
 
     private const string SumOfPrefixScoresSource =
         "DSAExperimentation.LeetCode.Solutions/SumOfPrefixScoresOfStrings/SumOfPrefixScoresOfStringsSolution.cs";
+
+    private const string KthLargestElementSource =
+        "DSAExperimentation.LeetCode.Solutions/KthLargestElement/KthLargestElementSolution.cs";
+
+    private const string KClosestPointsSource =
+        "DSAExperimentation.LeetCode.Solutions/KClosestPointsToOrigin/KClosestPointsToOriginSolution.cs";
+
+    private const string LastStoneWeightSource =
+        "DSAExperimentation.LeetCode.Solutions/LastStoneWeight/LastStoneWeightSolution.cs";
+
+    private const string SortCharactersSource =
+        "DSAExperimentation.LeetCode.Solutions/SortCharactersByFrequency/SortCharactersByFrequencySolution.cs";
+
+    private const string IPOSource =
+        "DSAExperimentation.LeetCode.Solutions/IPO/IPOSolution.cs";
 
     internal static IReadOnlyList<Relationship> All { get; } =
     [
@@ -266,6 +286,33 @@ internal static class CuratedProblemApplications
             typeof(PrefixKeyIndex),
             PrefixKeyIndex.PackedSlots,
             SumOfPrefixScoresSource),
+
+        Relationship.ReducesTo(
+            (typeof(KthLargestElementSolution), nameof(KthLargestElementSolution.FindKthLargestBySizeKMinHeap)),
+            typeof(PriorityQueue),
+            PriorityQueue.BoundedSelection,
+            KthLargestElementSource),
+        Relationship.ReducesTo(
+            (typeof(KClosestPointsToOriginSolution), nameof(KClosestPointsToOriginSolution.KClosestBySizeKMaxHeap)),
+            typeof(PriorityQueue),
+            PriorityQueue.BoundedSelection,
+            KClosestPointsSource),
+        Relationship.ReducesTo(
+            (typeof(LastStoneWeightSolution), nameof(LastStoneWeightSolution.LastStoneWeightByMaxHeap)),
+            typeof(PriorityQueue),
+            PriorityQueue.GreedyExtraction,
+            LastStoneWeightSource),
+        Relationship.ReducesTo(
+            (typeof(SortCharactersByFrequencySolution),
+                nameof(SortCharactersByFrequencySolution.FrequencySortByHashMapHeap)),
+            typeof(PriorityQueue),
+            PriorityQueue.GreedyExtraction,
+            SortCharactersSource),
+        Relationship.ReducesTo(
+            (typeof(IPOSolution), nameof(IPOSolution.FindMaximizedCapitalByTwoHeapGreedy)),
+            typeof(PriorityQueue),
+            PriorityQueue.GreedyExtraction,
+            IPOSource),
     ];
 
     private static Relationship Memoized(

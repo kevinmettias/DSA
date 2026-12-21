@@ -225,7 +225,29 @@ strategies whose code reaches it, or both.
 
 ## Problems
 
-- none
+### Bounded selection
+
+- **[K Closest Points to Origin](../Problems/k-closest-points-to-origin.md)** (`k-closest-points-to-origin`)
+  - constraints: 1 <= k <= points.length <= 10^4; -10^4 <= xi, yi <= 10^4
+  - `KClosestBySizeKMaxHeap` [no role] — judged 67, differential 0, execution only 0, not applicable 0, skipped 28, failed 0
+
+- **[Kth Largest Element in an Array](../Problems/kth-largest-element-in-an-array.md)** (`kth-largest-element-in-an-array`)
+  - constraints: 1 <= k <= nums.length <= 10^5; -10^4 <= nums[i] <= 10^4
+  - `FindKthLargestBySizeKMinHeap` [no role] — judged 78, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+### Greedy extraction
+
+- **[IPO](../Problems/ipo.md)** (`ipo`)
+  - constraints: 1 <= k <= 10^5; 0 <= w <= 10^9; n == profits.length; n == capital.length; 1 <= n <= 10^5; 0 <= profits[i] <= 10^4; 0 <= capital[i] <= 10^9
+  - `FindMaximizedCapitalByTwoHeapGreedy` [no role] — judged 129, differential 0, execution only 0, not applicable 0, skipped 2, failed 0
+
+- **[Last Stone Weight](../Problems/last-stone-weight.md)** (`last-stone-weight`)
+  - constraints: 1 <= stones.length <= 30; 1 <= stones[i] <= 1000
+  - `LastStoneWeightByMaxHeap` [no role] — judged 91, differential 0, execution only 0, not applicable 0, skipped 18, failed 0
+
+- **[Sort Characters By Frequency](../Problems/sort-characters-by-frequency.md)** (`sort-characters-by-frequency`)
+  - constraints: 1 <= s.length <= 5 * 10^5; s consists of uppercase and lowercase English letters and digits.
+  - `FrequencySortByHashMapHeap` [no role] — judged 53, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
 
 ## Proposed applications
 

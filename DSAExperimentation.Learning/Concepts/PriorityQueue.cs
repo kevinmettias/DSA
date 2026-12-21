@@ -38,6 +38,14 @@ internal sealed record PriorityQueue : Concept
         Change = "each key is held once and its priority changed in place, so the queue never holds more than the key count",
     };
 
+    // The current extreme is released repeatedly while newly eligible items are inserted, so each greedy step reads the best available.
+    public static Variation GreedyExtraction { get; } = new()
+    {
+        Concept = typeof(PriorityQueue),
+        Title = "Greedy extraction",
+        Change = "the current extreme is released repeatedly while newly eligible items are inserted, so each greedy step reads the best available",
+    };
+
     // The binary heap record (program S, S15): arity bound to two, the child and parent positions computed by
     // shifts, and the maintenance written for that shape. The heap-sift experiment is the evidence: it
     // measures the dedicated heap's sift against the general top-down walk over the same binary array.

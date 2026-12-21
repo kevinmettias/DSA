@@ -14,6 +14,11 @@ using DSAExperimentation.LeetCode.Solutions.EditDistance;
 using DSAExperimentation.LeetCode.Solutions.ExtraCharactersInAString;
 using DSAExperimentation.LeetCode.Solutions.FibonacciNumber;
 using DSAExperimentation.LeetCode.Solutions.HouseRobberII;
+using DSAExperimentation.LeetCode.Solutions.IPO;
+using DSAExperimentation.LeetCode.Solutions.KClosestPointsToOrigin;
+using DSAExperimentation.LeetCode.Solutions.KthLargestElement;
+using DSAExperimentation.LeetCode.Solutions.LastStoneWeight;
+using DSAExperimentation.LeetCode.Solutions.SortCharactersByFrequency;
 using DSAExperimentation.LeetCode.Solutions.HouseRobberIII;
 using DSAExperimentation.LeetCode.Solutions.HouseRobberV;
 using DSAExperimentation.LeetCode.Solutions.LongestWordInDictionary;
@@ -61,5 +66,10 @@ internal static class CuratedProblems
         typeof(LongestWordInDictionarySolution),
         typeof(StreamOfCharactersSolution),
         typeof(SumOfPrefixScoresOfStringsSolution),
+        typeof(KthLargestElementSolution),
+        typeof(KClosestPointsToOriginSolution),
+        typeof(LastStoneWeightSolution),
+        typeof(SortCharactersByFrequencySolution),
+        typeof(IPOSolution),
     ];
 }

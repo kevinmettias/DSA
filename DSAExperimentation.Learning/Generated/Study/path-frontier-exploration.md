@@ -37,7 +37,14 @@ it keeps.
 
 ### Bounded selection
 
-- none
+- [K Closest Points to Origin](https://leetcode.com/problems/k-closest-points-to-origin/) · [study page](../Problems/k-closest-points-to-origin.md)
+- [Kth Largest Element in an Array](https://leetcode.com/problems/kth-largest-element-in-an-array/) · [study page](../Problems/kth-largest-element-in-an-array.md)
+
+### Greedy extraction
+
+- [IPO](https://leetcode.com/problems/ipo/) · [study page](../Problems/ipo.md)
+- [Last Stone Weight](https://leetcode.com/problems/last-stone-weight/) · [study page](../Problems/last-stone-weight.md)
+- [Sort Characters By Frequency](https://leetcode.com/problems/sort-characters-by-frequency/) · [study page](../Problems/sort-characters-by-frequency.md)
 
 ### Keyed priorities
 

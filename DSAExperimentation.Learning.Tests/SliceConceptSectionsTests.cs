@@ -21,6 +21,7 @@ public sealed partial class SliceConceptSectionsTests
                 "Memoized recurrence",
                 "Monotone boundary search",
                 "Prefix key index",
+                "Priority queue",
                 "Suffix text index",
                 "Tree fold",
             ],
