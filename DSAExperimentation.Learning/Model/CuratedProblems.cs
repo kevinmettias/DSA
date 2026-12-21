@@ -1004,6 +1004,18 @@ using DSAExperimentation.LeetCode.Solutions.Finding3DigitEvenNumbers;
 using DSAExperimentation.LeetCode.Solutions.DisplayTableOfFoodOrdersInARestaurant;
 using DSAExperimentation.LeetCode.Solutions.DistributeCandiesAmongChildrenI;
 using DSAExperimentation.LeetCode.Solutions.DistributeCandiesAmongChildrenII;
+using DSAExperimentation.LeetCode.Solutions.CheckIfItIsAStraightLine;
+using DSAExperimentation.LeetCode.Solutions.ValidBoomerang;
+using DSAExperimentation.LeetCode.Solutions.AnglesOfATriangle;
+using DSAExperimentation.LeetCode.Solutions.TypeOfTriangle;
+using DSAExperimentation.LeetCode.Solutions.ValidSquare;
+using DSAExperimentation.LeetCode.Solutions.RectangleOverlap;
+using DSAExperimentation.LeetCode.Solutions.RectangleArea;
+using DSAExperimentation.LeetCode.Solutions.LargestPerimeterTriangle;
+using DSAExperimentation.LeetCode.Solutions.LargestTriangleArea;
+using DSAExperimentation.LeetCode.Solutions.MinimumMovesToCaptureTheQueen;
+using DSAExperimentation.LeetCode.Solutions.MirrorReflection;
+using DSAExperimentation.LeetCode.Solutions.PoorPigs;
 
 namespace DSAExperimentation.Learning.Model;
 
@@ -2023,5 +2035,17 @@ internal static class CuratedProblems
         typeof(DisplayTableOfFoodOrdersInARestaurantSolution),
         typeof(DistributeCandiesAmongChildrenISolution),
         typeof(DistributeCandiesAmongChildrenIISolution),
+        typeof(CheckIfItIsAStraightLineSolution),
+        typeof(ValidBoomerangSolution),
+        typeof(AnglesOfATriangleSolution),
+        typeof(TypeOfTriangleSolution),
+        typeof(ValidSquareSolution),
+        typeof(RectangleOverlapSolution),
+        typeof(RectangleAreaSolution),
+        typeof(LargestPerimeterTriangleSolution),
+        typeof(LargestTriangleAreaSolution),
+        typeof(MinimumMovesToCaptureTheQueenSolution),
+        typeof(MirrorReflectionSolution),
+        typeof(PoorPigsSolution),
     ];
 }

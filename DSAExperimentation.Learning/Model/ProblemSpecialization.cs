@@ -1016,6 +1016,18 @@ using DSAExperimentation.LeetCode.Solutions.Finding3DigitEvenNumbers;
 using DSAExperimentation.LeetCode.Solutions.DisplayTableOfFoodOrdersInARestaurant;
 using DSAExperimentation.LeetCode.Solutions.DistributeCandiesAmongChildrenI;
 using DSAExperimentation.LeetCode.Solutions.DistributeCandiesAmongChildrenII;
+using DSAExperimentation.LeetCode.Solutions.CheckIfItIsAStraightLine;
+using DSAExperimentation.LeetCode.Solutions.ValidBoomerang;
+using DSAExperimentation.LeetCode.Solutions.AnglesOfATriangle;
+using DSAExperimentation.LeetCode.Solutions.TypeOfTriangle;
+using DSAExperimentation.LeetCode.Solutions.ValidSquare;
+using DSAExperimentation.LeetCode.Solutions.RectangleOverlap;
+using DSAExperimentation.LeetCode.Solutions.RectangleArea;
+using DSAExperimentation.LeetCode.Solutions.LargestPerimeterTriangle;
+using DSAExperimentation.LeetCode.Solutions.LargestTriangleArea;
+using DSAExperimentation.LeetCode.Solutions.MinimumMovesToCaptureTheQueen;
+using DSAExperimentation.LeetCode.Solutions.MirrorReflection;
+using DSAExperimentation.LeetCode.Solutions.PoorPigs;
 
 namespace DSAExperimentation.Learning.Model;
 
@@ -7962,6 +7974,90 @@ internal static class ProblemSpecializations
             "O(1) time, O(1) space",
             "Unbounded nonnegative triples summing to n form a stars-and-bars count, and inclusion-exclusion removes triples where a child exceeds the limit.",
             "Nested enumeration is O(limit^2) and too slow for large values; iterative summation over one child is O(n)."),
+        CandidateDominanceEntry(
+            typeof(CheckIfItIsAStraightLineSolution),
+            "Anchor at the first point and compare the cross product of the first direction vector with every other point's vector to zero",
+            "Decide whether all given points lie on one straight line",
+            "O(n) time, O(1) space",
+            "All points lie on a line through the anchor exactly when every offset vector is parallel to the first, which a zero cross product tests without division.",
+            "Comparing floating-point slopes risks precision loss; checking every triple is O(n^3) or O(n^2)."),
+        CandidateDominanceEntry(
+            typeof(ValidBoomerangSolution),
+            "Calculate the cross product of the vectors formed by three points and require it to be non-zero while ensuring the points are distinct",
+            "Decide whether three distinct points form a non-degenerate triangle (a boomerang)",
+            "O(1) time, O(1) space",
+            "Three distinct points are collinear exactly when the cross product of two edge vectors vanishes, so a non-zero product certifies a boomerang.",
+            "Heron's formula via floating-point square roots risks rounding; distance-based checks duplicate the cross-product logic."),
+        CandidateDominanceEntry(
+            typeof(AnglesOfATriangleSolution),
+            "Validate the triangle inequality, then compute each interior angle using the law of cosines from the three side lengths",
+            "Return the interior angles of a triangle from its three side lengths, or an empty array if invalid",
+            "O(1) time, O(1) space",
+            "The law of cosines determines each angle uniquely from the side lengths, and the angle sum identity computes the remaining angle once two are known.",
+            "Computing all three angles independently via acos is equivalent but slightly less numerically stable near degenerate triangles."),
+        CandidateDominanceEntry(
+            typeof(TypeOfTriangleSolution),
+            "Sort the side lengths, validate the triangle inequality, and classify by side equalities as equilateral, isosceles, or scalene",
+            "Classify a triangle from its side lengths or report that it is not a triangle",
+            "O(1) time, O(1) space",
+            "Sorting places the longest side last so one inequality tests triangle validity, and side equalities directly distinguish the three triangle types.",
+            "Checking all three inequalities without sorting adds branches but avoids altering input order."),
+        CandidateDominanceEntry(
+            typeof(ValidSquareSolution),
+            "Compute the six pairwise squared distances between four points and check that four are equal side lengths and two are equal diagonals twice the side",
+            "Decide whether four points are the vertices of a square",
+            "O(1) time, O(1) space",
+            "A square is characterized uniquely by four equal sides and two equal diagonal distances, and squared distances avoid square roots and rounding.",
+            "Rotating and comparing coordinates requires handling ordering; explicit corner angle checks need dot products and more cases."),
+        CandidateDominanceEntry(
+            typeof(RectangleOverlapSolution),
+            "Compare the x-intervals and y-intervals of both axis-aligned rectangles, requiring strict overlap on both axes",
+            "Decide whether two axis-aligned rectangles overlap with positive area",
+            "O(1) time, O(1) space",
+            "Two rectangles share interior area exactly when their projections overlap with positive length on both axes, which two interval comparisons test.",
+            "Scanning every unit cell of one rectangle is O(area) and fails for large coordinates; separating-axis tests need only four comparisons."),
+        CandidateDominanceEntry(
+            typeof(RectangleAreaSolution),
+            "Compute both rectangle areas, compute the overlap rectangle's area from clamped side bounds, and subtract it from the sum",
+            "Compute the total area covered by two axis-aligned rectangles",
+            "O(1) time, O(1) space",
+            "The union area equals the sum of areas minus the intersection area, and the intersection is a rectangle whose bounds come from max-min clamping.",
+            "Grid coverage counting is O(area) and infeasible for large coordinates; coordinate compression works but is overkill."),
+        CandidateDominanceEntry(
+            typeof(LargestPerimeterTriangleSolution),
+            "Sort side lengths descending and test consecutive triples against the triangle inequality, returning the first valid triple's perimeter",
+            "Find the largest perimeter of a triangle that can be formed from the given side lengths",
+            "O(n log n) time, O(n) space for sorting",
+            "In descending order the first consecutive triple satisfying a + b > c has the maximum possible perimeter, since any later triple uses no larger sides.",
+            "Checking all triples is O(n^3); maintaining the largest sides with a heap is O(n log 3) but unnecessary after sorting."),
+        CandidateDominanceEntry(
+            typeof(LargestTriangleAreaSolution),
+            "Enumerate every triple of points and compute the triangle area from the absolute cross product, keeping the maximum",
+            "Find the largest area of a triangle formed by any three given points",
+            "O(n^3) time, O(1) extra space",
+            "Every triangle is determined by three points, so exhaustive triple enumeration evaluates exactly the candidate areas and picks the largest.",
+            "A convex hull reduction avoids interior points but still enumerates triples on the hull; rotating calipers can improve to O(h^2)."),
+        CandidateDominanceEntry(
+            typeof(MinimumMovesToCaptureTheQueenSolution),
+            "Check whether the queen lies directly on the rook's rank or file or the bishop's diagonal with no piece blocking, returning one or two moves",
+            "Find the minimum moves for a white rook or bishop to capture a black queen on a chessboard",
+            "O(1) time, O(1) space",
+            "A capture in one move occurs exactly along an unblocked rook line or bishop diagonal; otherwise two moves always suffice for the rook, and the bishop needs two unless it can never reach the queen's color.",
+            "Enumerating every destination square before checking lines is constant but more verbose; full BFS over board squares is unnecessary."),
+        CandidateDominanceEntry(
+            typeof(MirrorReflectionSolution),
+            "Reduce the room dimensions and ray height by their greatest common divisor, then read the corner from the reduced parities",
+            "Determine which of the three receptors a laser beam reaches in a mirrored square room",
+            "O(log max(room, ray)) time, O(1) space",
+            "Unfolding reflections into a straight line makes the corner hit depend only on the ratio of dimensions after dividing out the common factor, with parity selecting the receptor.",
+            "Simulating reflections until reaching a corner can take many bounces proportional to room size; the gcd reduction answers directly."),
+        CandidateDominanceEntry(
+            typeof(PoorPigsSolution),
+            "Find the smallest pig count whose per-pig test outcomes raised to that count cover the number of buckets within the allowed test rounds",
+            "Find the minimum number of pigs needed to test buckets for poison within a time limit",
+            "O(log buckets) time, O(1) space",
+            "Each pig survives or dies with a number of possible death times equal to rounds plus one, so k pigs distinguish (rounds + 1)^k outcomes and the first sufficient k is minimal.",
+            "Linear recomputation multiplies repeatedly up to the bucket count; binary search over pig counts is equivalent but does extra comparisons."),
         BoundaryEntry(
             typeof(HouseRobberIVSolution),
             "Binary search the smallest capability cap for which a greedy left-to-right scan can choose at least requiredHouseCount non-adjacent affordable houses",

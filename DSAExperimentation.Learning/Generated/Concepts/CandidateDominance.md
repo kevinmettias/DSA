@@ -177,6 +177,12 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= left <= right <= 10^6
   - `ClosestPrimesBySieve` [no role] — judged 95, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+### Axis-interval overlap check
+
+- **[Rectangle Overlap](../Problems/rectangle-overlap.md)** (`rectangle-overlap`)
+  - constraints: rec1.length == 4; rec2.length == 4; -10^9 <= rec1[i], rec2[i] <= 10^9; rec1 and rec2 represent a valid rectangle with a non-zero area.
+  - `IsOverlappingByClosedFormAxisIntervals` [no role] — judged 97, differential 0, execution only 0, not applicable 0, skipped 3, failed 0
+
 ### Bounded split counting
 
 - **[Distribute Candies Among Children I](../Problems/distribute-candies-among-children-i.md)** (`distribute-candies-among-children-i`)
@@ -255,6 +261,16 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= n <= 100
   - `ListFractionsByEuclideanGcd` [no role] — judged 22, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+### Cross-product collinearity check
+
+- **[Check If It Is a Straight Line](../Problems/check-if-it-is-a-straight-line.md)** (`check-if-it-is-a-straight-line`)
+  - constraints: 2 <= coordinates.length <= 1000; coordinates[i].length == 2; -10^4 <= coordinates[i][0], coordinates[i][1] <= 10^4; coordinates contains no duplicate point.
+  - `IsStraightLineByAnchoredCrossProductScan` [no role] — judged 120, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
+
+- **[Valid Boomerang](../Problems/valid-boomerang.md)** (`valid-boomerang`)
+  - constraints: points.length == 3; points[i].length == 2; 0 <= xi, yi <= 100
+  - `IsBoomerangByCrossProduct` [no role] — judged 112, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 ### Custom-order ranking
 
 - **[Relative Sort Array](../Problems/relative-sort-array.md)** (`relative-sort-array`)
@@ -291,6 +307,12 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= instructions.length <= 100; instructions[i] is 'G', 'L' or, 'R'.
   - `IsRobotBoundedByDirectionSwitch` [no role] — judged 140, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+### Distance-signature check
+
+- **[Valid Square](../Problems/valid-square.md)** (`valid-square`)
+  - constraints: p1.length == p2.length == p3.length == p4.length == 2; -10^4 <= xi, yi <= 10^4
+  - `IsValidSquareByMergeSort` [no role] — judged 80, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 ### Divide-conquer merge sort
 
 - **[Sort an Array](../Problems/sort-an-array.md)** (`sort-an-array`)
@@ -312,6 +334,12 @@ strategies whose code reaches it, or both.
 - **[Three Divisors](../Problems/three-divisors.md)** (`three-divisors`)
   - constraints: 1 <= n <= 10^4
   - `IsThreeByFullRangeScan` [no role] — judged 78, differential 0, execution only 0, not applicable 0, skipped 66, failed 0
+
+### Exponential coverage check
+
+- **[Poor Pigs](../Problems/poor-pigs.md)** (`poor-pigs`)
+  - constraints: 1 <= buckets <= 1000; 1 <= minutesToDie <= minutesToTest <= 100
+  - `MinPigsByBinarySearch` [no role] — judged 91, differential 0, execution only 0, not applicable 0, skipped 8, failed 0
 
 ### Factor enumeration
 
@@ -471,6 +499,12 @@ strategies whose code reaches it, or both.
   - constraints: n == height.length; 1 <= n <= 2 * 10^4; 0 <= height[i] <= 10^5
   - `TrapByMonotonicStack` [no role] — judged 128, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+### Inclusion-exclusion area
+
+- **[Rectangle Area](../Problems/rectangle-area.md)** (`rectangle-area`)
+  - constraints: -10^4 <= ax1 <= ax2 <= 10^4; -10^4 <= ay1 <= ay2 <= 10^4; -10^4 <= bx1 <= bx2 <= 10^4; -10^4 <= by1 <= by2 <= 10^4
+  - `TotalAreaByClosedFormOverlap` [no role] — judged 76, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 ### Index transform mapping
 
 - **[Transformed Array](../Problems/transformed-array.md)** (`transformed-array`)
@@ -510,6 +544,12 @@ strategies whose code reaches it, or both.
 - **[Intersection of Two Linked Lists](../Problems/intersection-of-two-linked-lists.md)** (`intersection-of-two-linked-lists`)
   - constraints: The number of nodes of listA is in the m.; The number of nodes of listB is in the n.; 1 <= m, n <= 3 * 10^4; 1 <= Node.val <= 10^5; 0 <= skipA <= m; 0 <= skipB <= n; intersectVal is 0 if listA and listB do not intersect.; intersectVal == listA[skipA] == listB[skipB] if listA and listB intersect.
   - `GetIntersectionNodeByTwoPointerWalk` [no role] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+### Line-of-sight move check
+
+- **[Minimum Moves to Capture The Queen](../Problems/minimum-moves-to-capture-the-queen.md)** (`minimum-moves-to-capture-the-queen`)
+  - constraints: 1 <= a, b, c, d, e, f <= 8; No two pieces are on the same square.
+  - `MinMovesByLineOfSight` [no role] — judged 88, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
 
 ### Local-extremum index scan
 
@@ -763,6 +803,12 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= nums.length <= 10^4; -10^5 <= nums[i] <= 10^5
   - `FindUnsortedSubarrayByMergeSortScan` [no role] — judged 154, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+### Reflection divisibility check
+
+- **[Mirror Reflection](../Problems/mirror-reflection.md)** (`mirror-reflection`)
+  - constraints: 1 <= q <= p <= 1000
+  - `ReceptorByGcdReduction` [no role] — judged 84, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 ### Reservoir sampling pick
 
 - **[Linked List Random Node](../Problems/linked-list-random-node.md)** (`linked-list-random-node`)
@@ -832,6 +878,12 @@ strategies whose code reaches it, or both.
 - **[Merge Nodes in Between Zeros](../Problems/merge-nodes-in-between-zeros.md)** (`merge-nodes-in-between-zeros`)
   - constraints: The number of nodes in the list is in the range [3, 2 * 10^5].; 0 <= Node.val <= 1000; There are no two consecutive nodes with Node.val == 0.; The beginning and end of the linked list have Node.val == 0.
   - `MergeNodesBySinglePassSum` [no role] — judged 93, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+### Side-length classification
+
+- **[Type of Triangle](../Problems/type-of-triangle.md)** (`type-of-triangle`)
+  - constraints: nums.length == 3; 1 <= nums[i] <= 100
+  - `ClassifyByMergeSort` [no role] — judged 73, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
 
 ### Sieve marking scan
 
@@ -922,6 +974,12 @@ strategies whose code reaches it, or both.
 - **[H-Index](../Problems/h-index.md)** (`h-index`)
   - constraints: n == citations.length; 1 <= n <= 5000; 0 <= citations[i] <= 1000
   - `HIndexByMergeSortScan` [no role] — judged 75, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
+
+### Sorted triangle triple scan
+
+- **[Largest Perimeter Triangle](../Problems/largest-perimeter-triangle.md)** (`largest-perimeter-triangle`)
+  - constraints: 3 <= nums.length <= 10^4; 1 <= nums[i] <= 10^6
+  - `LargestPerimeterBySortedScan` [no role] — judged 107, differential 0, execution only 0, not applicable 0, skipped 2, failed 0
 
 ### Sorted two-pointer convergence
 
@@ -1027,11 +1085,23 @@ strategies whose code reaches it, or both.
   - constraints: n == nums.length; 1 <= n <= 300; nums[i] is either 0, 1, or 2.
   - `SortByDutchFlagPartition` [no role] — judged 2, differential 126, execution only 0, not applicable 0, skipped 0, failed 0
 
+### Triangle angle computation
+
+- **[Angles of a Triangle](../Problems/angles-of-a-triangle.md)** (`angles-of-a-triangle`)
+  - constraints: sides.length == 3; 1 <= sides[i] <= 1000
+  - `InternalAnglesByLawOfCosines` [no role] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 ### Trimmed suffix ranking
 
 - **[Query Kth Smallest Trimmed Number](../Problems/query-kth-smallest-trimmed-number.md)** (`query-kth-smallest-trimmed-number`)
   - constraints: 1 <= nums.length <= 100; 1 <= nums[i].length <= 100; nums[i] consists of only digits.; All nums[i].length are equal.; 1 <= queries.length <= 100; queries[i].length == 2; 1 <= ki <= nums.length; 1 <= trimi <= nums[i].length
   - `AnswerQueriesByMergeSort` [no role] — judged 86, differential 0, execution only 0, not applicable 0, skipped 8, failed 0
+
+### Triple coordinate area enumeration
+
+- **[Largest Triangle Area](../Problems/largest-triangle-area.md)** (`largest-triangle-area`)
+  - constraints: 3 <= points.length <= 50; -50 <= xi, yi <= 50; All the given points are unique.
+  - `LargestAreaByAllTriples` [no role] — judged 108, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Triplet coordinate cap
 

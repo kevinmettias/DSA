@@ -68,7 +68,7 @@ public sealed partial class ProblemPagesTests
     [Fact]
     public void ProblemSpecializations_ModelTheFoldMemoizedTrieAndHeapSeries()
     {
-        Assert.Equal(1018, ProblemSpecializations.All.Count);
+        Assert.Equal(1030, ProblemSpecializations.All.Count);
         Assert.Contains(ProblemSpecializations.All, entry => entry.Solution.Name == "HouseRobberIIISolution"
             && entry.Algebra == "Include/exclude optimal values");
         Assert.Contains(ProblemSpecializations.All, entry => entry.Solution.Name == "CoinChangeSolution"

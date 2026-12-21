@@ -1004,6 +1004,18 @@ using DSAExperimentation.LeetCode.Solutions.Finding3DigitEvenNumbers;
 using DSAExperimentation.LeetCode.Solutions.DisplayTableOfFoodOrdersInARestaurant;
 using DSAExperimentation.LeetCode.Solutions.DistributeCandiesAmongChildrenI;
 using DSAExperimentation.LeetCode.Solutions.DistributeCandiesAmongChildrenII;
+using DSAExperimentation.LeetCode.Solutions.CheckIfItIsAStraightLine;
+using DSAExperimentation.LeetCode.Solutions.ValidBoomerang;
+using DSAExperimentation.LeetCode.Solutions.AnglesOfATriangle;
+using DSAExperimentation.LeetCode.Solutions.TypeOfTriangle;
+using DSAExperimentation.LeetCode.Solutions.ValidSquare;
+using DSAExperimentation.LeetCode.Solutions.RectangleOverlap;
+using DSAExperimentation.LeetCode.Solutions.RectangleArea;
+using DSAExperimentation.LeetCode.Solutions.LargestPerimeterTriangle;
+using DSAExperimentation.LeetCode.Solutions.LargestTriangleArea;
+using DSAExperimentation.LeetCode.Solutions.MinimumMovesToCaptureTheQueen;
+using DSAExperimentation.LeetCode.Solutions.MirrorReflection;
+using DSAExperimentation.LeetCode.Solutions.PoorPigs;
 using DSAExperimentation.Learning.Concepts;
 using DSAExperimentation.Learning.Model;
 
@@ -3374,6 +3386,30 @@ internal static class CuratedProblemApplications
         "DSAExperimentation.LeetCode.Solutions/DistributeCandiesAmongChildrenI/DistributeCandiesAmongChildrenISolution.cs";
     private const string CandiesAmongIISource =
         "DSAExperimentation.LeetCode.Solutions/DistributeCandiesAmongChildrenII/DistributeCandiesAmongChildrenIISolution.cs";
+    private const string StraightLineSource =
+        "DSAExperimentation.LeetCode.Solutions/CheckIfItIsAStraightLine/CheckIfItIsAStraightLineSolution.cs";
+    private const string BoomerangSource =
+        "DSAExperimentation.LeetCode.Solutions/ValidBoomerang/ValidBoomerangSolution.cs";
+    private const string TriangleAnglesSource =
+        "DSAExperimentation.LeetCode.Solutions/AnglesOfATriangle/AnglesOfATriangleSolution.cs";
+    private const string TriangleTypeSource =
+        "DSAExperimentation.LeetCode.Solutions/TypeOfTriangle/TypeOfTriangleSolution.cs";
+    private const string ValidSquareSource =
+        "DSAExperimentation.LeetCode.Solutions/ValidSquare/ValidSquareSolution.cs";
+    private const string RectangleOverlapSource =
+        "DSAExperimentation.LeetCode.Solutions/RectangleOverlap/RectangleOverlapSolution.cs";
+    private const string RectangleAreaSource =
+        "DSAExperimentation.LeetCode.Solutions/RectangleArea/RectangleAreaSolution.cs";
+    private const string LargestPerimeterSource =
+        "DSAExperimentation.LeetCode.Solutions/LargestPerimeterTriangle/LargestPerimeterTriangleSolution.cs";
+    private const string LargestTriangleAreaSource =
+        "DSAExperimentation.LeetCode.Solutions/LargestTriangleArea/LargestTriangleAreaSolution.cs";
+    private const string CaptureQueenSource =
+        "DSAExperimentation.LeetCode.Solutions/MinimumMovesToCaptureTheQueen/MinimumMovesToCaptureTheQueenSolution.cs";
+    private const string MirrorReflectionSource =
+        "DSAExperimentation.LeetCode.Solutions/MirrorReflection/MirrorReflectionSolution.cs";
+    private const string PoorPigsSource =
+        "DSAExperimentation.LeetCode.Solutions/PoorPigs/PoorPigsSolution.cs";
 
     internal static IReadOnlyList<Relationship> All { get; } =
     [
@@ -8869,6 +8905,73 @@ internal static class CuratedProblemApplications
             typeof(CandidateDominance),
             CandidateDominance.BoundedSplitCounting,
             CandiesAmongIISource),
+        Relationship.ReducesTo(
+            (typeof(CheckIfItIsAStraightLineSolution),
+                nameof(CheckIfItIsAStraightLineSolution.IsStraightLineByAnchoredCrossProductScan)),
+            typeof(CandidateDominance),
+            CandidateDominance.CrossProductCollinearityCheck,
+            StraightLineSource),
+        Relationship.ReducesTo(
+            (typeof(ValidBoomerangSolution), nameof(ValidBoomerangSolution.IsBoomerangByCrossProduct)),
+            typeof(CandidateDominance),
+            CandidateDominance.CrossProductCollinearityCheck,
+            BoomerangSource),
+        Relationship.ReducesTo(
+            (typeof(AnglesOfATriangleSolution),
+                nameof(AnglesOfATriangleSolution.InternalAnglesByLawOfCosines)),
+            typeof(CandidateDominance),
+            CandidateDominance.TriangleAngleComputation,
+            TriangleAnglesSource),
+        Relationship.ReducesTo(
+            (typeof(TypeOfTriangleSolution), nameof(TypeOfTriangleSolution.ClassifyByMergeSort)),
+            typeof(CandidateDominance),
+            CandidateDominance.SideLengthClassification,
+            TriangleTypeSource),
+        Relationship.ReducesTo(
+            (typeof(ValidSquareSolution), nameof(ValidSquareSolution.IsValidSquareByMergeSort)),
+            typeof(CandidateDominance),
+            CandidateDominance.DistanceSignatureCheck,
+            ValidSquareSource),
+        Relationship.ReducesTo(
+            (typeof(RectangleOverlapSolution),
+                nameof(RectangleOverlapSolution.IsOverlappingByClosedFormAxisIntervals)),
+            typeof(CandidateDominance),
+            CandidateDominance.AxisIntervalOverlapCheck,
+            RectangleOverlapSource),
+        Relationship.ReducesTo(
+            (typeof(RectangleAreaSolution),
+                nameof(RectangleAreaSolution.TotalAreaByClosedFormOverlap)),
+            typeof(CandidateDominance),
+            CandidateDominance.InclusionExclusionArea,
+            RectangleAreaSource),
+        Relationship.ReducesTo(
+            (typeof(LargestPerimeterTriangleSolution),
+                nameof(LargestPerimeterTriangleSolution.LargestPerimeterBySortedScan)),
+            typeof(CandidateDominance),
+            CandidateDominance.SortedTriangleTripleScan,
+            LargestPerimeterSource),
+        Relationship.ReducesTo(
+            (typeof(LargestTriangleAreaSolution),
+                nameof(LargestTriangleAreaSolution.LargestAreaByAllTriples)),
+            typeof(CandidateDominance),
+            CandidateDominance.TripleCoordinateAreaEnumeration,
+            LargestTriangleAreaSource),
+        Relationship.ReducesTo(
+            (typeof(MinimumMovesToCaptureTheQueenSolution),
+                nameof(MinimumMovesToCaptureTheQueenSolution.MinMovesByLineOfSight)),
+            typeof(CandidateDominance),
+            CandidateDominance.LineOfSightMoveCheck,
+            CaptureQueenSource),
+        Relationship.ReducesTo(
+            (typeof(MirrorReflectionSolution), nameof(MirrorReflectionSolution.ReceptorByGcdReduction)),
+            typeof(CandidateDominance),
+            CandidateDominance.ReflectionDivisibilityCheck,
+            MirrorReflectionSource),
+        Relationship.ReducesTo(
+            (typeof(PoorPigsSolution), nameof(PoorPigsSolution.MinPigsByBinarySearch)),
+            typeof(CandidateDominance),
+            CandidateDominance.ExponentialCoverageCheck,
+            PoorPigsSource),
     ];
 
     private static Relationship Memoized(

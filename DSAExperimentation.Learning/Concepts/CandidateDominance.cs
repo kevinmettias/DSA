@@ -758,4 +758,81 @@ internal sealed record CandidateDominance : Concept
         Title = "Bounded split counting",
         Change = "ways to split candies among three children with a per-child cap are counted by enumeration or inclusion-exclusion over the bounded sum",
     };
+
+    public static Variation CrossProductCollinearityCheck { get; } = new()
+    {
+        Concept = typeof(CandidateDominance),
+        Title = "Cross-product collinearity check",
+        Change = "an anchored direction vector's cross product with each remaining point's vector is tested for zero to decide collinearity",
+    };
+
+    public static Variation TriangleAngleComputation { get; } = new()
+    {
+        Concept = typeof(CandidateDominance),
+        Title = "Triangle angle computation",
+        Change = "valid side lengths form a triangle and the law of cosines or supplementary angle identities compute its interior angles",
+    };
+
+    public static Variation SideLengthClassification { get; } = new()
+    {
+        Concept = typeof(CandidateDominance),
+        Title = "Side-length classification",
+        Change = "sorted side lengths are checked for the triangle inequality and equalities to classify the triangle by its angles and sides",
+    };
+
+    public static Variation DistanceSignatureCheck { get; } = new()
+    {
+        Concept = typeof(CandidateDominance),
+        Title = "Distance-signature check",
+        Change = "all pairwise squared distances between four points are compared against the pattern of four equal sides and two equal diagonals",
+    };
+
+    public static Variation AxisIntervalOverlapCheck { get; } = new()
+    {
+        Concept = typeof(CandidateDominance),
+        Title = "Axis-interval overlap check",
+        Change = "each rectangle's projections onto both axes are compared as intervals to decide whether their interiors overlap",
+    };
+
+    public static Variation InclusionExclusionArea { get; } = new()
+    {
+        Concept = typeof(CandidateDominance),
+        Title = "Inclusion-exclusion area",
+        Change = "two rectangle areas are summed and the area of their axis-aligned overlap is subtracted once",
+    };
+
+    public static Variation SortedTriangleTripleScan { get; } = new()
+    {
+        Concept = typeof(CandidateDominance),
+        Title = "Sorted triangle triple scan",
+        Change = "side lengths are sorted descending and consecutive triples are tested against the triangle inequality to find the largest perimeter",
+    };
+
+    public static Variation TripleCoordinateAreaEnumeration { get; } = new()
+    {
+        Concept = typeof(CandidateDominance),
+        Title = "Triple coordinate area enumeration",
+        Change = "point triples are enumerated and their cross-product area is compared to keep the largest triangle area",
+    };
+
+    public static Variation LineOfSightMoveCheck { get; } = new()
+    {
+        Concept = typeof(CandidateDominance),
+        Title = "Line-of-sight move check",
+        Change = "the queen is tested for one-move capture along rook or bishop sight lines, with a single blocking piece checked between them",
+    };
+
+    public static Variation ReflectionDivisibilityCheck { get; } = new()
+    {
+        Concept = typeof(CandidateDominance),
+        Title = "Reflection divisibility check",
+        Change = "the corner reached by the reflected ray is determined by the greatest common divisor of the room dimensions and the reduced parities",
+    };
+
+    public static Variation ExponentialCoverageCheck { get; } = new()
+    {
+        Concept = typeof(CandidateDominance),
+        Title = "Exponential coverage check",
+        Change = "each round multiplies the test capacity by the number of outcomes per pig, and the smallest count covering all buckets is found",
+    };
 }

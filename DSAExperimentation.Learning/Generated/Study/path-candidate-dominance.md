@@ -24,6 +24,10 @@ group under the concept's variations, each named for the order it keeps.
 
 - [Closest Prime Numbers in Range](https://leetcode.com/problems/closest-prime-numbers-in-range/) · [study page](../Problems/closest-prime-numbers-in-range.md)
 
+### Axis-interval overlap check
+
+- [Rectangle Overlap](https://leetcode.com/problems/rectangle-overlap/) · [study page](../Problems/rectangle-overlap.md)
+
 ### Bounded split counting
 
 - [Distribute Candies Among Children I](https://leetcode.com/problems/distribute-candies-among-children-i/) · [study page](../Problems/distribute-candies-among-children-i.md)
@@ -71,6 +75,11 @@ group under the concept's variations, each named for the order it keeps.
 
 - [Simplified Fractions](https://leetcode.com/problems/simplified-fractions/) · [study page](../Problems/simplified-fractions.md)
 
+### Cross-product collinearity check
+
+- [Check If It Is a Straight Line](https://leetcode.com/problems/check-if-it-is-a-straight-line/) · [study page](../Problems/check-if-it-is-a-straight-line.md)
+- [Valid Boomerang](https://leetcode.com/problems/valid-boomerang/) · [study page](../Problems/valid-boomerang.md)
+
 ### Custom-order ranking
 
 - [Relative Sort Array](https://leetcode.com/problems/relative-sort-array/) · [study page](../Problems/relative-sort-array.md)
@@ -95,6 +104,10 @@ group under the concept's variations, each named for the order it keeps.
 
 - [Robot Bounded In Circle](https://leetcode.com/problems/robot-bounded-in-circle/) · [study page](../Problems/robot-bounded-in-circle.md)
 
+### Distance-signature check
+
+- [Valid Square](https://leetcode.com/problems/valid-square/) · [study page](../Problems/valid-square.md)
+
 ### Divide-conquer merge sort
 
 - [Sort an Array](https://leetcode.com/problems/sort-an-array/) · [study page](../Problems/sort-an-array.md)
@@ -107,6 +120,10 @@ group under the concept's variations, each named for the order it keeps.
 
 - [Four Divisors](https://leetcode.com/problems/four-divisors/) · [study page](../Problems/four-divisors.md)
 - [Three Divisors](https://leetcode.com/problems/three-divisors/) · [study page](../Problems/three-divisors.md)
+
+### Exponential coverage check
+
+- [Poor Pigs](https://leetcode.com/problems/poor-pigs/) · [study page](../Problems/poor-pigs.md)
 
 ### Factor enumeration
 
@@ -175,6 +192,10 @@ group under the concept's variations, each named for the order it keeps.
 - [Sum of Total Strength of Wizards](https://leetcode.com/problems/sum-of-total-strength-of-wizards/) · [study page](../Problems/sum-of-total-strength-of-wizards.md)
 - [Trapping Rain Water](https://leetcode.com/problems/trapping-rain-water/) · [study page](../Problems/trapping-rain-water.md)
 
+### Inclusion-exclusion area
+
+- [Rectangle Area](https://leetcode.com/problems/rectangle-area/) · [study page](../Problems/rectangle-area.md)
+
 ### Index transform mapping
 
 - [Transformed Array](https://leetcode.com/problems/transformed-array/) · [study page](../Problems/transformed-array.md)
@@ -199,6 +220,10 @@ group under the concept's variations, each named for the order it keeps.
 ### Length-aligned walk
 
 - [Intersection of Two Linked Lists](https://leetcode.com/problems/intersection-of-two-linked-lists/) · [study page](../Problems/intersection-of-two-linked-lists.md)
+
+### Line-of-sight move check
+
+- [Minimum Moves to Capture The Queen](https://leetcode.com/problems/minimum-moves-to-capture-the-queen/) · [study page](../Problems/minimum-moves-to-capture-the-queen.md)
 
 ### Local-extremum index scan
 
@@ -303,6 +328,10 @@ group under the concept's variations, each named for the order it keeps.
 
 - [Shortest Unsorted Continuous Subarray](https://leetcode.com/problems/shortest-unsorted-continuous-subarray/) · [study page](../Problems/shortest-unsorted-continuous-subarray.md)
 
+### Reflection divisibility check
+
+- [Mirror Reflection](https://leetcode.com/problems/mirror-reflection/) · [study page](../Problems/mirror-reflection.md)
+
 ### Reservoir sampling pick
 
 - [Linked List Random Node](https://leetcode.com/problems/linked-list-random-node/) · [study page](../Problems/linked-list-random-node.md)
@@ -347,6 +376,10 @@ group under the concept's variations, each named for the order it keeps.
 ### Segment sum relink
 
 - [Merge Nodes in Between Zeros](https://leetcode.com/problems/merge-nodes-in-between-zeros/) · [study page](../Problems/merge-nodes-in-between-zeros.md)
+
+### Side-length classification
+
+- [Type of Triangle](https://leetcode.com/problems/type-of-triangle/) · [study page](../Problems/type-of-triangle.md)
 
 ### Sieve marking scan
 
@@ -403,6 +436,10 @@ group under the concept's variations, each named for the order it keeps.
 
 - [H-Index](https://leetcode.com/problems/h-index/) · [study page](../Problems/h-index.md)
 
+### Sorted triangle triple scan
+
+- [Largest Perimeter Triangle](https://leetcode.com/problems/largest-perimeter-triangle/) · [study page](../Problems/largest-perimeter-triangle.md)
+
 ### Sorted two-pointer convergence
 
 - [3Sum](https://leetcode.com/problems/3sum/) · [study page](../Problems/3sum.md)
@@ -454,9 +491,17 @@ group under the concept's variations, each named for the order it keeps.
 
 - [Sort Colors](https://leetcode.com/problems/sort-colors/) · [study page](../Problems/sort-colors.md)
 
+### Triangle angle computation
+
+- [Angles of a Triangle](https://leetcode.com/problems/angles-of-a-triangle/) · [study page](../Problems/angles-of-a-triangle.md)
+
 ### Trimmed suffix ranking
 
 - [Query Kth Smallest Trimmed Number](https://leetcode.com/problems/query-kth-smallest-trimmed-number/) · [study page](../Problems/query-kth-smallest-trimmed-number.md)
+
+### Triple coordinate area enumeration
+
+- [Largest Triangle Area](https://leetcode.com/problems/largest-triangle-area/) · [study page](../Problems/largest-triangle-area.md)
 
 ### Triplet coordinate cap
 
