@@ -67,6 +67,11 @@ internal static class ProblemPages
         AppendList(text, question.Constraints);
         text.Append(LearningConstants.LineFeed);
 
+        if (ProblemSpecializations.Of(solutionType) is { } specialization)
+        {
+            AppendSpecializationChain(text, specialization);
+        }
+
         text.Append("## Strategies").Append(LearningConstants.LineFeed).Append(LearningConstants.LineFeed);
 
         foreach (var reduction in reductions)
@@ -116,6 +121,25 @@ internal static class ProblemPages
         text.Append(LearningConstants.LineFeed);
 
         return text.ToString();
+    }
+
+    private static void AppendSpecializationChain(StringBuilder text, ProblemSpecialization specialization)
+    {
+        var lineFeed = LearningConstants.LineFeed;
+
+        text.Append("## Specialization chain").Append(lineFeed).Append(lineFeed);
+        text.Append("- shared computation: ").Append(specialization.SharedComputation).Append(lineFeed);
+        text.Append("- change from shared computation: ")
+            .Append(specialization.ChangeFromSharedComputation).Append(lineFeed).Append(lineFeed);
+        text.Append("| Level | Value |").Append(lineFeed);
+        text.Append("| --- | --- |").Append(lineFeed);
+
+        foreach (var stage in specialization.Stages)
+        {
+            text.Append("| ").Append(stage.Level).Append(" | ").Append(stage.Value).Append(" |").Append(lineFeed);
+        }
+
+        text.Append(lineFeed);
     }
 
     // A strategy's complexity record (O11): its two bounds and what the time bound ranges over, the

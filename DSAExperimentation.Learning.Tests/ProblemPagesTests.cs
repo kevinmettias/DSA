@@ -52,6 +52,30 @@ public sealed partial class ProblemPagesTests
     }
 
     [Fact]
+    public void AFoldProblemPage_StatesItsSpecializationChain()
+    {
+        var problem = SliceProblems.All.Single(candidate => candidate.Name.Contains("MaximumDepthOfBinaryTree", StringComparison.Ordinal));
+        var page = Pages.Value.Single(candidate => candidate.RelativePath == ProblemPages.RelativePathOf(problem));
+
+        Assert.Contains("## Specialization chain", page.Content, StringComparison.Ordinal);
+        Assert.Contains("- shared computation: Binary-tree structural fold over linked binary nodes", page.Content, StringComparison.Ordinal);
+        Assert.Contains("- change from shared computation: Return height", page.Content, StringComparison.Ordinal);
+        Assert.Contains("| Computational model | Dependency evaluation |", page.Content, StringComparison.Ordinal);
+        Assert.Contains("| Algebra | Maximum child height plus one |", page.Content, StringComparison.Ordinal);
+        Assert.Contains("| Complexity | O(n) time, O(h) auxiliary space |", page.Content, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void ProblemSpecializations_ModelTheFoldSeriesAndTheRobSeriesChange()
+    {
+        Assert.Equal(6, ProblemSpecializations.All.Count);
+        Assert.Contains(ProblemSpecializations.All, entry => entry.Solution.Name == "HouseRobberIIISolution"
+            && entry.Algebra == "Include/exclude optimal values");
+        Assert.All(ProblemSpecializations.All, entry =>
+            Assert.Equal("Binary-tree structural fold over linked binary nodes", entry.SharedComputation));
+    }
+
+    [Fact]
     public void Write_PlacesEachPageUnderItsRelativePath()
     {
         var root = Directory.CreateTempSubdirectory("dsa-problem-pages-").FullName;
