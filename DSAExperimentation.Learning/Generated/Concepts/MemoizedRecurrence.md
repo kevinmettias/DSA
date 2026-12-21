@@ -591,6 +591,10 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= k <= 100; 1 <= prices.length <= 1000; 0 <= prices[i] <= 1000
   - `MaxProfitByTransactionMemoization` [no role] — judged 95, differential 0, execution only 0, not applicable 0, skipped 2, failed 0
 
+- **[Best Time to Buy and Sell Stock V](../Problems/best-time-to-buy-and-sell-stock-v.md)** (`best-time-to-buy-and-sell-stock-v`)
+  - constraints: 2 <= prices.length <= 10^3; 1 <= prices[i] <= 10^9; 1 <= k <= prices.length / 2
+  - `MaxProfitByTransactionMemoization` [no role] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 - **[Best Time to Buy and Sell Stock with Cooldown](../Problems/best-time-to-buy-and-sell-stock-with-cooldown.md)** (`best-time-to-buy-and-sell-stock-with-cooldown`)
   - constraints: 1 <= prices.length <= 5000; 0 <= prices[i] <= 1000
   - `MaxProfitByMemoizedRecursion` [no role] — judged 103, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
@@ -598,6 +602,10 @@ strategies whose code reaches it, or both.
 - **[Burst Balloons](../Problems/burst-balloons.md)** (`burst-balloons`)
   - constraints: n == nums.length; 1 <= n <= 300; 0 <= nums[i] <= 100
   - `MaxCoinsByMemoizedRecursion` [no role] — judged 87, differential 0, execution only 0, not applicable 0, skipped 6, failed 0
+
+- **[Can I Win](../Problems/can-i-win.md)** (`can-i-win`)
+  - constraints: 1 <= maxChoosableInteger <= 20; 0 <= desiredTotal <= 300
+  - `CanWinByMemoizedRecursion` [no role] — judged 39, differential 0, execution only 0, not applicable 0, skipped 36, failed 0
 
 - **[Cherry Pickup](../Problems/cherry-pickup.md)** (`cherry-pickup`)
   - constraints: n == grid.length; n == grid[i].length; 1 <= n <= 50; grid[i][j] is -1, 0, or 1.; grid[0][0] != -1; grid[n - 1][n - 1] != -1
@@ -642,6 +650,10 @@ strategies whose code reaches it, or both.
 - **[Distinct Subsequences](../Problems/distinct-subsequences.md)** (`distinct-subsequences`)
   - constraints: 1 <= s.length, t.length <= 1000; s and t consist of English letters.
   - `CountDistinctSubsequencesByMemoizedRecursion` [no role] — judged 97, differential 0, execution only 0, not applicable 0, skipped 4, failed 0
+
+- **[Divisor Game](../Problems/divisor-game.md)** (`divisor-game`)
+  - constraints: 1 <= n <= 1000
+  - `CanAliceWinByMemoizedRecursion` [no role] — judged 50, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
 
 - **[Edit Distance](../Problems/edit-distance.md)** (`edit-distance`)
   - constraints: 0 <= word1.length, word2.length <= 500; word1 and word2 consist of lowercase English letters.
@@ -695,17 +707,33 @@ strategies whose code reaches it, or both.
   - constraints: m == matrix.length; n == matrix[i].length; 1 <= m, n <= 200; 0 <= matrix[i][j] <= 2^31 - 1
   - `LongestPathByMemoizedRecurrence` [no role] — judged 84, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+- **[Longest Palindromic Path in Graph](../Problems/longest-palindromic-path-in-graph.md)** (`longest-palindromic-path-in-graph`)
+  - constraints: 1 <= n <= 14; n - 1 <= edges.length <= n * (n - 1) / 2; edges[i] == [ui, vi]; 0 <= ui, vi <= n - 1; ui != vi; label.length == n; label consists of lowercase English letters.; There are no duplicate edges.
+  - `LongestPalindromeByBitmaskMemo` [no role] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 - **[Maximum Length of Repeated Subarray](../Problems/maximum-length-of-repeated-subarray.md)** (`maximum-length-of-repeated-subarray`)
   - constraints: 1 <= nums1.length, nums2.length <= 1000; 0 <= nums1[i], nums2[i] <= 100
   - `FindLengthByMemoizedSuffixPairDp` [no role] — judged 105, differential 0, execution only 0, not applicable 0, skipped 2, failed 0
+
+- **[Maximum Points After Collecting Coins From All Nodes](../Problems/maximum-points-after-collecting-coins-from-all-nodes.md)** (`maximum-points-after-collecting-coins-from-all-nodes`)
+  - constraints: n == coins.length; 2 <= n <= 10^5; 0 <= coins[i] <= 10^4; edges.length == n - 1; 0 <= edges[i][0], edges[i][1] < n; 0 <= k <= 10^4
+  - `MaxPointsByMemoizedRecursion` [no role] — judged 50, differential 0, execution only 0, not applicable 0, skipped 5, failed 0
 
 - **[Min Cost Climbing Stairs](../Problems/min-cost-climbing-stairs.md)** (`min-cost-climbing-stairs`)
   - constraints: 2 <= cost.length <= 1000; 0 <= cost[i] <= 999
   - `MinCostByMemoizedRecurrence` [no role] — judged 95, differential 0, execution only 0, not applicable 0, skipped 5, failed 0
 
+- **[Minimum Incompatibility](../Problems/minimum-incompatibility.md)** (`minimum-incompatibility`)
+  - constraints: 1 <= k <= nums.length <= 16; nums.length is divisible by k; 1 <= nums[i] <= nums.length
+  - `MinimumIncompatibilityByMemoizedRecursion` [no role] — judged 18, differential 0, execution only 0, not applicable 0, skipped 73, failed 0
+
 - **[Minimum Number of Days to Eat N Oranges](../Problems/minimum-number-of-days-to-eat-n-oranges.md)** (`minimum-number-of-days-to-eat-n-oranges`)
   - constraints: 1 <= n <= 2 * 10^9
   - `MinDaysByMemoizedRecurrence` [no role] — judged 232, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
+
+- **[Minimum Number of Operations to Make X and Y Equal](../Problems/minimum-number-of-operations-to-make-x-and-y-equal.md)** (`minimum-number-of-operations-to-make-x-and-y-equal`)
+  - constraints: 1 <= x, y <= 10^4
+  - `MinOperationsByMemoizedReduce` [no role] — judged 133, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Minimum Score Triangulation of Polygon](../Problems/minimum-score-triangulation-of-polygon.md)** (`minimum-score-triangulation-of-polygon`)
   - constraints: n == values.length; 3 <= n <= 50; 1 <= values[i] <= 100
@@ -751,6 +779,10 @@ strategies whose code reaches it, or both.
   - constraints: n == stickers.length; 1 <= n <= 50; 1 <= stickers[i].length <= 10; 1 <= target.length <= 15; stickers[i] and target consist of lowercase English letters.
   - `MinStickersByMemoizedRecursion` [no role] — judged 95, differential 0, execution only 0, not applicable 0, skipped 51, failed 0
 
+- **[Stone Game](../Problems/stone-game.md)** (`stone-game`)
+  - constraints: 2 <= piles.length <= 500; piles.length is even.; 1 <= piles[i] <= 500; sum(piles[i]) is odd.
+  - `CanAliceWinByMemoizedRecursion` [no role] — judged 106, differential 0, execution only 0, not applicable 0, skipped 12, failed 0
+
 - **[Stone Game II](../Problems/stone-game-ii.md)** (`stone-game-ii`)
   - constraints: 1 <= piles.length <= 100; 1 <= piles[i] <= 10^4
   - `MaxStonesByMemoizedRecursion` [no role] — judged 91, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
@@ -758,6 +790,22 @@ strategies whose code reaches it, or both.
 - **[Stone Game III](../Problems/stone-game-iii.md)** (`stone-game-iii`)
   - constraints: 1 <= stoneValue.length <= 5 * 10^4; -1000 <= stoneValue[i] <= 1000
   - `WinnerByMemoizedRecursion` [no role] — judged 95, differential 0, execution only 0, not applicable 0, skipped 2, failed 0
+
+- **[Stone Game V](../Problems/stone-game-v.md)** (`stone-game-v`)
+  - constraints: 1 <= stoneValue.length <= 500; 1 <= stoneValue[i] <= 10^6
+  - `MaxScoreByMemoizedRecursion` [no role] — judged 84, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
+
+- **[Stone Game VII](../Problems/stone-game-vii.md)** (`stone-game-vii`)
+  - constraints: n == stones.length; 2 <= n <= 1000; 1 <= stones[i] <= 1000
+  - `MaxScoreDifferenceByMemoizedRecursion` [no role] — judged 93, differential 0, execution only 0, not applicable 0, skipped 13, failed 0
+
+- **[Stone Game VIII](../Problems/stone-game-viii.md)** (`stone-game-viii`)
+  - constraints: n == stones.length; 2 <= n <= 10^5; -10^4 <= stones[i] <= 10^4
+  - `MaxScoreDifferenceByMemoizedRecursion` [no role] — judged 73, differential 0, execution only 0, not applicable 0, skipped 4, failed 0
+
+- **[Tallest Billboard](../Problems/tallest-billboard.md)** (`tallest-billboard`)
+  - constraints: 1 <= rods.length <= 20; 1 <= rods[i] <= 1000; sum(rods[i]) <= 5000
+  - `MaxHeightByMemoizedDiff` [no role] — judged 72, differential 0, execution only 0, not applicable 0, skipped 20, failed 0
 
 - **[Target Sum](../Problems/target-sum.md)** (`target-sum`)
   - constraints: 1 <= nums.length <= 20; 0 <= nums[i] <= 1000; 0 <= sum(nums[i]) <= 1000; -1000 <= target <= 1000

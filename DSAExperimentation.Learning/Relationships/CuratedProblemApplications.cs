@@ -86,6 +86,18 @@ using DSAExperimentation.LeetCode.Solutions.FindMedianFromDataStream;
 using DSAExperimentation.LeetCode.Solutions.MergeKSortedLists;
 using DSAExperimentation.LeetCode.Solutions.TaskScheduler;
 using DSAExperimentation.LeetCode.Solutions.TopKFrequentElements;
+using DSAExperimentation.LeetCode.Solutions.BestTimeToBuyAndSellStockV;
+using DSAExperimentation.LeetCode.Solutions.CanIWin;
+using DSAExperimentation.LeetCode.Solutions.DivisorGame;
+using DSAExperimentation.LeetCode.Solutions.LongestPalindromicPathInGraph;
+using DSAExperimentation.LeetCode.Solutions.MaximumPointsAfterCollectingCoinsFromAllNodes;
+using DSAExperimentation.LeetCode.Solutions.MinimumIncompatibility;
+using DSAExperimentation.LeetCode.Solutions.MinimumNumberOfOperationsToMakeXAndYEqual;
+using DSAExperimentation.LeetCode.Solutions.StoneGame;
+using DSAExperimentation.LeetCode.Solutions.StoneGameV;
+using DSAExperimentation.LeetCode.Solutions.StoneGameVII;
+using DSAExperimentation.LeetCode.Solutions.StoneGameVIII;
+using DSAExperimentation.LeetCode.Solutions.TallestBillboard;
 using DSAExperimentation.LeetCode.Solutions.IPO;
 using DSAExperimentation.LeetCode.Solutions.KClosestPointsToOrigin;
 using DSAExperimentation.LeetCode.Solutions.KthLargestElement;
@@ -374,6 +386,42 @@ internal static class CuratedProblemApplications
 
     private const string TaskSchedulerSource =
         "DSAExperimentation.LeetCode.Solutions/TaskScheduler/TaskSchedulerSolution.cs";
+
+    private const string StockVSource =
+        "DSAExperimentation.LeetCode.Solutions/BestTimeToBuyAndSellStockV/BestTimeToBuyAndSellStockVSolution.cs";
+
+    private const string CanIWinSource =
+        "DSAExperimentation.LeetCode.Solutions/CanIWin/CanIWinSolution.cs";
+
+    private const string DivisorGameSource =
+        "DSAExperimentation.LeetCode.Solutions/DivisorGame/DivisorGameSolution.cs";
+
+    private const string LongestPalindromicPathSource =
+        "DSAExperimentation.LeetCode.Solutions/LongestPalindromicPathInGraph/LongestPalindromicPathInGraphSolution.cs";
+
+    private const string MaxPointsCoinsSource =
+        "DSAExperimentation.LeetCode.Solutions/MaximumPointsAfterCollectingCoinsFromAllNodes/MaximumPointsAfterCollectingCoinsFromAllNodesSolution.cs";
+
+    private const string MinimumIncompatibilitySource =
+        "DSAExperimentation.LeetCode.Solutions/MinimumIncompatibility/MinimumIncompatibilitySolution.cs";
+
+    private const string MinOperationsXYSource =
+        "DSAExperimentation.LeetCode.Solutions/MinimumNumberOfOperationsToMakeXAndYEqual/MinimumNumberOfOperationsToMakeXAndYEqualSolution.cs";
+
+    private const string StoneGameSource =
+        "DSAExperimentation.LeetCode.Solutions/StoneGame/StoneGameSolution.cs";
+
+    private const string StoneGameVSource =
+        "DSAExperimentation.LeetCode.Solutions/StoneGameV/StoneGameVSolution.cs";
+
+    private const string StoneGameVIISource =
+        "DSAExperimentation.LeetCode.Solutions/StoneGameVII/StoneGameVIISolution.cs";
+
+    private const string StoneGameVIIISource =
+        "DSAExperimentation.LeetCode.Solutions/StoneGameVIII/StoneGameVIIISolution.cs";
+
+    private const string TallestBillboardSource =
+        "DSAExperimentation.LeetCode.Solutions/TallestBillboard/TallestBillboardSolution.cs";
 
     private const string HouseRobberIISource =
         "DSAExperimentation.LeetCode.Solutions/HouseRobberII/HouseRobberIISolution.cs";
@@ -892,6 +940,60 @@ internal static class CuratedProblemApplications
             typeof(PriorityQueue),
             PriorityQueue.DelayedReentry,
             TaskSchedulerSource),
+
+        Memoized(
+            (typeof(BestTimeToBuyAndSellStockVSolution),
+                nameof(BestTimeToBuyAndSellStockVSolution.MaxProfitByTransactionMemoization)),
+            MemoizedRecurrence.DictionaryStates,
+            StockVSource),
+        Memoized(
+            (typeof(CanIWinSolution), nameof(CanIWinSolution.CanWinByMemoizedRecursion)),
+            MemoizedRecurrence.DictionaryStates,
+            CanIWinSource),
+        Memoized(
+            (typeof(DivisorGameSolution), nameof(DivisorGameSolution.CanAliceWinByMemoizedRecursion)),
+            MemoizedRecurrence.DictionaryStates,
+            DivisorGameSource),
+        Memoized(
+            (typeof(LongestPalindromicPathInGraphSolution),
+                nameof(LongestPalindromicPathInGraphSolution.LongestPalindromeByBitmaskMemo)),
+            MemoizedRecurrence.DictionaryStates,
+            LongestPalindromicPathSource),
+        Memoized(
+            (typeof(MaximumPointsAfterCollectingCoinsFromAllNodesSolution),
+                nameof(MaximumPointsAfterCollectingCoinsFromAllNodesSolution.MaxPointsByMemoizedRecursion)),
+            MemoizedRecurrence.DictionaryStates,
+            MaxPointsCoinsSource),
+        Memoized(
+            (typeof(MinimumIncompatibilitySolution),
+                nameof(MinimumIncompatibilitySolution.MinimumIncompatibilityByMemoizedRecursion)),
+            MemoizedRecurrence.DictionaryStates,
+            MinimumIncompatibilitySource),
+        Memoized(
+            (typeof(MinimumNumberOfOperationsToMakeXAndYEqualSolution),
+                nameof(MinimumNumberOfOperationsToMakeXAndYEqualSolution.MinOperationsByMemoizedReduce)),
+            MemoizedRecurrence.DictionaryStates,
+            MinOperationsXYSource),
+        Memoized(
+            (typeof(StoneGameSolution), nameof(StoneGameSolution.CanAliceWinByMemoizedRecursion)),
+            MemoizedRecurrence.DictionaryStates,
+            StoneGameSource),
+        Memoized(
+            (typeof(StoneGameVSolution), nameof(StoneGameVSolution.MaxScoreByMemoizedRecursion)),
+            MemoizedRecurrence.DictionaryStates,
+            StoneGameVSource),
+        Memoized(
+            (typeof(StoneGameVIISolution), nameof(StoneGameVIISolution.MaxScoreDifferenceByMemoizedRecursion)),
+            MemoizedRecurrence.DictionaryStates,
+            StoneGameVIISource),
+        Memoized(
+            (typeof(StoneGameVIIISolution), nameof(StoneGameVIIISolution.MaxScoreDifferenceByMemoizedRecursion)),
+            MemoizedRecurrence.DictionaryStates,
+            StoneGameVIIISource),
+        Memoized(
+            (typeof(TallestBillboardSolution), nameof(TallestBillboardSolution.MaxHeightByMemoizedDiff)),
+            MemoizedRecurrence.DictionaryStates,
+            TallestBillboardSource),
 
         Relationship.ReducesTo(
             (typeof(ReplaceWordsSolution), nameof(ReplaceWordsSolution.ReplaceByTrieWalk)),

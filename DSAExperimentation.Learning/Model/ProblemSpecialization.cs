@@ -112,6 +112,18 @@ using DSAExperimentation.LeetCode.Solutions.FindMedianFromDataStream;
 using DSAExperimentation.LeetCode.Solutions.MergeKSortedLists;
 using DSAExperimentation.LeetCode.Solutions.TaskScheduler;
 using DSAExperimentation.LeetCode.Solutions.TopKFrequentElements;
+using DSAExperimentation.LeetCode.Solutions.BestTimeToBuyAndSellStockV;
+using DSAExperimentation.LeetCode.Solutions.CanIWin;
+using DSAExperimentation.LeetCode.Solutions.DivisorGame;
+using DSAExperimentation.LeetCode.Solutions.LongestPalindromicPathInGraph;
+using DSAExperimentation.LeetCode.Solutions.MaximumPointsAfterCollectingCoinsFromAllNodes;
+using DSAExperimentation.LeetCode.Solutions.MinimumIncompatibility;
+using DSAExperimentation.LeetCode.Solutions.MinimumNumberOfOperationsToMakeXAndYEqual;
+using DSAExperimentation.LeetCode.Solutions.StoneGame;
+using DSAExperimentation.LeetCode.Solutions.StoneGameV;
+using DSAExperimentation.LeetCode.Solutions.StoneGameVII;
+using DSAExperimentation.LeetCode.Solutions.StoneGameVIII;
+using DSAExperimentation.LeetCode.Solutions.TallestBillboard;
 
 namespace DSAExperimentation.Learning.Model;
 
@@ -783,6 +795,54 @@ internal static class ProblemSpecializations
             "O(T) time, O(alphabet) space for T schedule ticks",
             "At each tick the most frequent ready task should run first so the long-count task is not stranded; the cooldown queue enforces eligibility.",
             "The idle-slot formula computes the same minimum directly from the maximum frequency and its ties; rescanning all task counts each tick is O(ticks × alphabet)."),
+        MemoizedEntry(
+            typeof(BestTimeToBuyAndSellStockVSolution),
+            "profit(day, used, position) = max(skip, open and close long or short positions), capped at transactionBudget",
+            "Allow short-sale transactions alongside long ones"),
+        MemoizedEntry(
+            typeof(CanIWinSolution),
+            "canWin(usedMask, remaining) = exists unused pick reaching the total or leaving a losing mask",
+            "Decide whether the first player can force reaching a total without reusing numbers"),
+        MemoizedEntry(
+            typeof(DivisorGameSolution),
+            "win(position) = exists proper divisor x with position - x losing",
+            "Decide a divisor-subtraction impartial game"),
+        MemoizedEntry(
+            typeof(LongestPalindromicPathInGraphSolution),
+            "grow a palindrome from its center by same-labelled unused neighbors of both endpoints",
+            "Find the longest palindromic simple path by center expansion"),
+        MemoizedEntry(
+            typeof(MaximumPointsAfterCollectingCoinsFromAllNodesSolution),
+            "points(node, halvings) = max(collect with cost, halve here without cost) plus children's best",
+            "Choose at each tree node whether to collect normally or halve coins"),
+        MemoizedEntry(
+            typeof(MinimumIncompatibilitySolution),
+            "best(remaining) = min over group containing lowest remaining element of group cost + best(remaining minus group)",
+            "Minimize total incompatibility over equal-sized distinct-value groups"),
+        MemoizedEntry(
+            typeof(MinimumNumberOfOperationsToMakeXAndYEqualSolution),
+            "operations(value) = min(value - target, round to multiple of 11 or 5 then divide and recurse)",
+            "Minimize operations reducing x toward y by ±1 and divisions by 5 or 11"),
+        MemoizedEntry(
+            typeof(StoneGameSolution),
+            "scoreDiff(left, right) = max(end value minus opponent's difference on the remaining range)",
+            "Value a zero-sum pick-from-ends game for positive piles"),
+        MemoizedEntry(
+            typeof(StoneGameVSolution),
+            "score(left, right) = max over splits of the smaller side's sum plus the score from that side",
+            "Keep splitting and scoring the smaller-sum half"),
+        MemoizedEntry(
+            typeof(StoneGameVIISolution),
+            "best(left, right) = max(remaining sum after removing an end minus opponent's difference)",
+            "Score the sum remaining after each end removal"),
+        MemoizedEntry(
+            typeof(StoneGameVIIISolution),
+            "best(i) = max(prefix[i] - best(i + 1), best(i + 1))",
+            "Collapse prefix-merge turns to strictly increasing boundaries"),
+        MemoizedEntry(
+            typeof(TallestBillboardSolution),
+            "best(index, diff) = max(skip, add rod to taller pile, add rod to shorter pile)",
+            "Balance rods into two equal-height piles"),
     ];
 
     internal static ProblemSpecialization? Of(Type solutionType) =>

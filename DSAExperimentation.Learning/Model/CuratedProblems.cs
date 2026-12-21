@@ -86,6 +86,18 @@ using DSAExperimentation.LeetCode.Solutions.FindMedianFromDataStream;
 using DSAExperimentation.LeetCode.Solutions.MergeKSortedLists;
 using DSAExperimentation.LeetCode.Solutions.TaskScheduler;
 using DSAExperimentation.LeetCode.Solutions.TopKFrequentElements;
+using DSAExperimentation.LeetCode.Solutions.BestTimeToBuyAndSellStockV;
+using DSAExperimentation.LeetCode.Solutions.CanIWin;
+using DSAExperimentation.LeetCode.Solutions.DivisorGame;
+using DSAExperimentation.LeetCode.Solutions.LongestPalindromicPathInGraph;
+using DSAExperimentation.LeetCode.Solutions.MaximumPointsAfterCollectingCoinsFromAllNodes;
+using DSAExperimentation.LeetCode.Solutions.MinimumIncompatibility;
+using DSAExperimentation.LeetCode.Solutions.MinimumNumberOfOperationsToMakeXAndYEqual;
+using DSAExperimentation.LeetCode.Solutions.StoneGame;
+using DSAExperimentation.LeetCode.Solutions.StoneGameV;
+using DSAExperimentation.LeetCode.Solutions.StoneGameVII;
+using DSAExperimentation.LeetCode.Solutions.StoneGameVIII;
+using DSAExperimentation.LeetCode.Solutions.TallestBillboard;
 using DSAExperimentation.LeetCode.Solutions.IPO;
 using DSAExperimentation.LeetCode.Solutions.KClosestPointsToOrigin;
 using DSAExperimentation.LeetCode.Solutions.KthLargestElement;
@@ -215,5 +227,17 @@ internal static class CuratedProblems
         typeof(MergeKSortedListsSolution),
         typeof(FindMedianFromDataStreamSolution),
         typeof(TaskSchedulerSolution),
+        typeof(BestTimeToBuyAndSellStockVSolution),
+        typeof(CanIWinSolution),
+        typeof(DivisorGameSolution),
+        typeof(LongestPalindromicPathInGraphSolution),
+        typeof(MaximumPointsAfterCollectingCoinsFromAllNodesSolution),
+        typeof(MinimumIncompatibilitySolution),
+        typeof(MinimumNumberOfOperationsToMakeXAndYEqualSolution),
+        typeof(StoneGameSolution),
+        typeof(StoneGameVSolution),
+        typeof(StoneGameVIISolution),
+        typeof(StoneGameVIIISolution),
+        typeof(TallestBillboardSolution),
     ];
 }
