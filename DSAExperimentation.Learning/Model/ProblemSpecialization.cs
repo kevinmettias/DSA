@@ -634,6 +634,18 @@ using DSAExperimentation.LeetCode.Solutions.ConstructBinarySearchTreeFromPreorde
 using DSAExperimentation.LeetCode.Solutions.BalanceABinarySearchTree;
 using DSAExperimentation.LeetCode.Solutions.ConvertSortedListToBinarySearchTree;
 using DSAExperimentation.LeetCode.Solutions.BinarySearchTreeIterator;
+using DSAExperimentation.LeetCode.Solutions.SecondMinimumTimeToReachDestination;
+using DSAExperimentation.LeetCode.Solutions.MinimumNumberOfVisitedCellsInAGrid;
+using DSAExperimentation.LeetCode.Solutions.MinimumMovesToReachTargetInGrid;
+using DSAExperimentation.LeetCode.Solutions.MinimumCostToConvertStringI;
+using DSAExperimentation.LeetCode.Solutions.MinimumCostToConvertStringII;
+using DSAExperimentation.LeetCode.Solutions.MinimumReverseOperations;
+using DSAExperimentation.LeetCode.Solutions.EscapeALargeMaze;
+using DSAExperimentation.LeetCode.Solutions.DetonateTheMaximumBombs;
+using DSAExperimentation.LeetCode.Solutions.CircularArrayLoop;
+using DSAExperimentation.LeetCode.Solutions.FindASafeWalkThroughAGrid;
+using DSAExperimentation.LeetCode.Solutions.MaximumGeneticDifferenceQuery;
+using DSAExperimentation.LeetCode.Solutions.DeleteDuplicateFoldersInSystem;
 
 namespace DSAExperimentation.Learning.Model;
 
@@ -4873,6 +4885,90 @@ internal static class ProblemSpecializations
             "O(1) amortized next, O(h) space",
             "The smallest unvisited node is always the top of the left spine, so lazily descending only when needed streams the in-order traversal.",
             "Collecting all values in-order up front uses O(n) memory; repeated successor searches would take O(h) per next."),
+        FrontierEntry(
+            typeof(SecondMinimumTimeToReachDestinationSolution),
+            "Two distances per node in BFS; queue frontier tracks first and second distinct arrival times with signal-wait adjustment",
+            "Find the second shortest arrival time in a time-dependent traffic network",
+            "O(v + e) time, O(v) space",
+            "All edges take equal time, so the second minimum depends on the second distinct edge count; BFS tracks two shortest path lengths per node and timing parity computes road time.",
+            "Dijkstra with two-distance relaxation also handles equal-looking roads; enumerating all simple paths to find the second length is exponential."),
+        ShortestPathEntry(
+            typeof(MinimumNumberOfVisitedCellsInAGridSolution),
+            "Dijkstra over implicit jump edges from each cell to rightward and downward reachable cells",
+            "Find the fewest visited cells to reach the bottom-right corner of a jump-value grid",
+            "O(rows × cols × log(rows × cols)) time, O(rows × cols) space",
+            "Every jump has unit cost, and the graph is represented by successor ranges; shortest-path relaxation over cells settles the minimum jumps.",
+            "Row and column successor sets prune each cell once, giving O(rows × cols log) without materializing all jump edges; plain BFS with range scans is slower."),
+        FrontierEntry(
+            typeof(MinimumMovesToReachTargetInGridSolution),
+            "BFS forward over bounded (x, y) positions using each move rule, stopping at the target",
+            "Find the minimum moves to reach a target coordinate with doubling-axis moves",
+            "O(target × log target) states, O(target) space",
+            "Each move deterministically advances one coordinate by the current maximum, so breadth-first exploration over bounded positions gives the fewest moves.",
+            "Backward reduction reverses the moves from target to start, usually visiting far fewer positions; DFS cannot guarantee the minimum."),
+        ShortestPathEntry(
+            typeof(MinimumCostToConvertStringISolution),
+            "Precompute all-pairs conversion costs over 26 letters, then sum each position's source-to-target distance",
+            "Find the minimum cost to transform a source string into a target string with character conversion rules",
+            "O(26^3 + n) time, O(26^2) space",
+            "Each position converts independently through transitive character rules, so an all-pairs shortest-path matrix answers every position in O(1).",
+            "Running Dijkstra from each needed source character is faster on sparse alphabets; per-position relaxation without preprocessing is slower."),
+        ShortestPathEntry(
+            typeof(MinimumCostToConvertStringIISolution),
+            "All-pairs shortest conversion costs over distinct substrings, then DP partitions target by matching same-length substrings",
+            "Find the minimum cost to transform strings using substring conversion rules",
+            "O(k^3 + n^2) time, O(k^2 + n) space",
+            "Substring conversions preserve length, so each window's cost comes from an all-pairs distance matrix and DP chooses the best partition.",
+            "Character-level conversion only handles unit strings; trie/Aho matching of conversion rules could speed substring lookups but shares the DP."),
+        FrontierEntry(
+            typeof(MinimumReverseOperationsSolution),
+            "BFS over reachable positions, using parity-ordered unvisited position sets to expand each window reversal range lazily",
+            "Compute minimum reverse operations to reach every reachable position",
+            "O(n log n) time, O(n) space",
+            "Each reversal moves the tracked element within a mirrored interval of allowed positions, so breadth-first layers find shortest operation counts while set skipping avoids rescanning visited positions.",
+            "Materializing the explicit reversal graph per position is quadratic; brute-force scanning all positions per layer is O(n^2)."),
+        FrontierEntry(
+            typeof(EscapeALargeMazeSolution),
+            "Capped BFS exploration in both directions (source and target) on the huge grid, stopping after a bounded number of reachable free cells",
+            "Decide whether a walk can escape a huge grid with sparse blocked cells",
+            "O(blocked^2) explored cells time, O(blocked^2) space",
+            "With only a few hundred blocked cells, either the target is reachable directly or the walker is confined inside a small enclosed region that BFS exhausts quickly.",
+            "Full grid BFS is infeasible on 10^6 squared cells; bidirectional BFS or geometric barrier checks are alternative bounded explorations."),
+        FrontierEntry(
+            typeof(DetonateTheMaximumBombsSolution),
+            "Flood-fill the directed blast-reachability graph from each start bomb, keeping the largest reached component size",
+            "Find the maximum bombs detonated by triggering one bomb",
+            "O(n^2 × (n + e)) time, O(n^2) space",
+            "Blast ranges define a directed graph, and triggering a bomb detonates exactly its reachable set, so a traversal per bomb counts detonations.",
+            "Transitive closure or SCC condensation could share computation across starts; memoized reachability is faster on dense graphs."),
+        FrontierEntry(
+            typeof(CircularArrayLoopSolution),
+            "Walk from each index using a visited-set path marker, stopping on revisit or direction change",
+            "Decide whether a circular array contains a valid directed cycle",
+            "O(n^2) worst-case time, O(n) space",
+            "Every index has one signed jump successor, so following successors with a local visited set detects cycles and direction consistency within one walk.",
+            "Floyd's tortoise-and-hare detects cycles with O(1) extra space; global visited-state coloring computes all cycles in O(n)."),
+        ShortestPathEntry(
+            typeof(FindASafeWalkThroughAGridSolution),
+            "Dijkstra over grid cells weighted by entrance health cost, checking path cost never exhausts health",
+            "Decide whether a path through a cost grid keeps enough health to reach the destination",
+            "O(rows × cols × log(rows × cols)) time, O(rows × cols) space",
+            "Each cell entrance costs zero or one health point, and the minimum accumulated cost path is settled by shortest-path relaxation with start included.",
+            "0-1 BFS solves the same grid in linear time; Bellman-Ford-style value iteration also converges but revisits cells."),
+        TrieEntry(
+            typeof(MaximumGeneticDifferenceQuerySolution),
+            "DFS preserving a bit trie of root-to-current ancestor IDs; each query greedily walks opposite bits for maximum XOR",
+            "Answer maximum XOR queries between a value and IDs on a root-to-node tree path",
+            "O((n + q) × 32) time, O(n × 32) space",
+            "A path query asks for the best XOR partner among ancestor IDs, which the current DFS path's bit trie exposes by greedy opposite-bit descent.",
+            "Per-query ancestor walk checking every ancestor is O(nq); a persistent bit trie per root-to-node path trades DFS mutation for memory."),
+        TrieEntry(
+            typeof(DeleteDuplicateFoldersInSystemSolution),
+            "Build a path trie of folders, compute subtree signatures bottom-up, delete duplicate non-leaf subtrees, and report survivors",
+            "Remove duplicate folder subtrees from filesystem paths",
+            "O(total path length × alphabet) time, O(total folders) space",
+            "Duplicate folder detection compares subtree structure, and a name-keyed trie plus canonical bottom-up signatures groups identical orphaned subtrees once.",
+            "Pairwise subtree comparison is O(f^2); hashing serialized subtrees without a trie still needs bottom-up construction."),
     ];
 
     internal static ProblemSpecialization? Of(Type solutionType) =>

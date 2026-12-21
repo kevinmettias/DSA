@@ -179,6 +179,11 @@ with frontier exploration, as the architecture's overlapping families intend.
 
 ## [Shortest-path relaxation](../Concepts/ShortestPathRelaxation.md)
 
+### All-pairs relaxation
+
+- [Minimum Cost to Convert String I](https://leetcode.com/problems/minimum-cost-to-convert-string-i/) · [study page](../Problems/minimum-cost-to-convert-string-i.md)
+- [Minimum Cost to Convert String II](https://leetcode.com/problems/minimum-cost-to-convert-string-ii/) · [study page](../Problems/minimum-cost-to-convert-string-ii.md)
+
 ### Priority relaxation
 
 - [Design Graph With Shortest Path Calculator](https://leetcode.com/problems/design-graph-with-shortest-path-calculator/) · [study page](../Problems/design-graph-with-shortest-path-calculator.md)
@@ -186,6 +191,7 @@ with frontier exploration, as the architecture's overlapping families intend.
 - [Find Edges in Shortest Paths](https://leetcode.com/problems/find-edges-in-shortest-paths/) · [study page](../Problems/find-edges-in-shortest-paths.md)
 - [Find Minimum Time to Reach Last Room I](https://leetcode.com/problems/find-minimum-time-to-reach-last-room-i/) · [study page](../Problems/find-minimum-time-to-reach-last-room-i.md)
 - [Find Minimum Time to Reach Last Room II](https://leetcode.com/problems/find-minimum-time-to-reach-last-room-ii/) · [study page](../Problems/find-minimum-time-to-reach-last-room-ii.md)
+- [Find a Safe Walk Through a Grid](https://leetcode.com/problems/find-a-safe-walk-through-a-grid/) · [study page](../Problems/find-a-safe-walk-through-a-grid.md)
 - [Find the City With the Smallest Number of Neighbors at a Threshold Distance](https://leetcode.com/problems/find-the-city-with-the-smallest-number-of-neighbors-at-a-threshold-distance/) · [study page](../Problems/find-the-city-with-the-smallest-number-of-neighbors-at-a-threshold-distance.md)
 - [Find the Safest Path in a Grid](https://leetcode.com/problems/find-the-safest-path-in-a-grid/) · [study page](../Problems/find-the-safest-path-in-a-grid.md)
 - [Minimum Cost Path with Alternating Directions III](https://leetcode.com/problems/minimum-cost-path-with-alternating-directions-iii/) · [study page](../Problems/minimum-cost-path-with-alternating-directions-iii.md)
@@ -194,6 +200,7 @@ with frontier exploration, as the architecture's overlapping families intend.
 - [Minimum Cost to Buy Apples II](https://leetcode.com/problems/minimum-cost-to-buy-apples-ii/) · [study page](../Problems/minimum-cost-to-buy-apples-ii.md)
 - [Minimum Cost to Make at Least One Valid Path in a Grid](https://leetcode.com/problems/minimum-cost-to-make-at-least-one-valid-path-in-a-grid/) · [study page](../Problems/minimum-cost-to-make-at-least-one-valid-path-in-a-grid.md)
 - [Minimum Cost to Reach Destination in Time](https://leetcode.com/problems/minimum-cost-to-reach-destination-in-time/) · [study page](../Problems/minimum-cost-to-reach-destination-in-time.md)
+- [Minimum Number of Visited Cells in a Grid](https://leetcode.com/problems/minimum-number-of-visited-cells-in-a-grid/) · [study page](../Problems/minimum-number-of-visited-cells-in-a-grid.md)
 - [Minimum Obstacle Removal to Reach Corner](https://leetcode.com/problems/minimum-obstacle-removal-to-reach-corner/) · [study page](../Problems/minimum-obstacle-removal-to-reach-corner.md)
 - [Minimum Time to Reach Destination in Directed Graph](https://leetcode.com/problems/minimum-time-to-reach-destination-in-directed-graph/) · [study page](../Problems/minimum-time-to-reach-destination-in-directed-graph.md)
 - [Minimum Time to Reach Target With Limited Power](https://leetcode.com/problems/minimum-time-to-reach-target-with-limited-power/) · [study page](../Problems/minimum-time-to-reach-target-with-limited-power.md)

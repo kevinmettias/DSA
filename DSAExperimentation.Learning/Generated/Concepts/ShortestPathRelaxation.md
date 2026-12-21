@@ -351,6 +351,16 @@ strategies whose code reaches it, or both.
 
 ## Problems
 
+### All-pairs relaxation
+
+- **[Minimum Cost to Convert String I](../Problems/minimum-cost-to-convert-string-i.md)** (`minimum-cost-to-convert-string-i`)
+  - constraints: 1 <= source.length == target.length <= 10^5; source, target consist of lowercase English letters.; 1 <= cost.length == original.length == changed.length <= 2000; original[i], changed[i] are lowercase English letters.; 1 <= cost[i] <= 10^6; original[i] != changed[i]
+  - `MinimumCostByAllPairsShortestPaths` [no role] — judged 61, differential 0, execution only 0, not applicable 0, skipped 33, failed 0
+
+- **[Minimum Cost to Convert String II](../Problems/minimum-cost-to-convert-string-ii.md)** (`minimum-cost-to-convert-string-ii`)
+  - constraints: 1 <= source.length == target.length <= 1000; source, target consist only of lowercase English characters.; 1 <= cost.length == original.length == changed.length <= 100; 1 <= original[i].length == changed[i].length <= source.length; original[i], changed[i] consist only of lowercase English characters.; original[i] != changed[i]; 1 <= cost[i] <= 10^6
+  - `MinimumCostByAllPairsShortestPaths` [no role] — judged 55, differential 0, execution only 0, not applicable 0, skipped 36, failed 0
+
 ### Priority relaxation
 
 - **[Design Graph With Shortest Path Calculator](../Problems/design-graph-with-shortest-path-calculator.md)** (`design-graph-with-shortest-path-calculator`)
@@ -372,6 +382,10 @@ strategies whose code reaches it, or both.
 - **[Find Minimum Time to Reach Last Room II](../Problems/find-minimum-time-to-reach-last-room-ii.md)** (`find-minimum-time-to-reach-last-room-ii`)
   - constraints: 2 <= n == moveTime.length <= 750; 2 <= m == moveTime[i].length <= 750; 0 <= moveTime[i][j] <= 10^9
   - `MinTimeByHeap` [no role] — judged 78, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Find a Safe Walk Through a Grid](../Problems/find-a-safe-walk-through-a-grid.md)** (`find-a-safe-walk-through-a-grid`)
+  - constraints: m == grid.length; n == grid[i].length; 1 <= m, n <= 50; 2 <= m * n; 1 <= health <= m + n; grid[i][j] is either 0 or 1.
+  - `IsSafeByWeightedGridDijkstra` [no role] — judged 81, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Find the City With the Smallest Number of Neighbors at a Threshold Distance](../Problems/find-the-city-with-the-smallest-number-of-neighbors-at-a-threshold-distance.md)** (`find-the-city-with-the-smallest-number-of-neighbors-at-a-threshold-distance`)
   - constraints: 2 <= n <= 100; 1 <= edges.length <= n * (n - 1) / 2; edges[i].length == 3; 0 <= fromi < toi < n; 1 <= weighti, distanceThreshold <= 10^4; All pairs (fromi, toi) are distinct.
@@ -404,6 +418,10 @@ strategies whose code reaches it, or both.
 - **[Minimum Cost to Reach Destination in Time](../Problems/minimum-cost-to-reach-destination-in-time.md)** (`minimum-cost-to-reach-destination-in-time`)
   - constraints: 1 <= maxTime <= 1000; n == passingFees.length; 2 <= n <= 1000; n - 1 <= edges.length <= 1000; 0 <= xi, yi <= n - 1; 1 <= timei <= 1000; 1 <= passingFees[j] <= 1000; The graph may contain multiple edges between two nodes.; The graph does not contain self loops.
   - `MinCostByStateExpandedDijkstra` [no role] — judged 98, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Minimum Number of Visited Cells in a Grid](../Problems/minimum-number-of-visited-cells-in-a-grid.md)** (`minimum-number-of-visited-cells-in-a-grid`)
+  - constraints: m == grid.length; n == grid[i].length; 1 <= m, n <= 10^5; 1 <= m * n <= 10^5; 0 <= grid[i][j] < m * n; grid[m - 1][n - 1] == 0
+  - `MinVisitedCellsByReduceGraph` [no role] — judged 101, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Minimum Obstacle Removal to Reach Corner](../Problems/minimum-obstacle-removal-to-reach-corner.md)** (`minimum-obstacle-removal-to-reach-corner`)
   - constraints: m == grid.length; n == grid[i].length; 1 <= m, n <= 10^5; 2 <= m * n <= 10^5; grid[i][j] is either 0 or 1.; grid[0][0] == grid[m - 1][n - 1] == 0

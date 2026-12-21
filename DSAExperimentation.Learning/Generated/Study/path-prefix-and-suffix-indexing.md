@@ -28,6 +28,7 @@ structure it uses.
 ### Fixed-depth bit key
 
 - [Count Pairs With XOR in a Range](https://leetcode.com/problems/count-pairs-with-xor-in-a-range/) · [study page](../Problems/count-pairs-with-xor-in-a-range.md)
+- [Maximum Genetic Difference Query](https://leetcode.com/problems/maximum-genetic-difference-query/) · [study page](../Problems/maximum-genetic-difference-query.md)
 - [Maximum Strong Pair XOR II](https://leetcode.com/problems/maximum-strong-pair-xor-ii/) · [study page](../Problems/maximum-strong-pair-xor-ii.md)
 - [Maximum XOR With an Element From Array](https://leetcode.com/problems/maximum-xor-with-an-element-from-array/) · [study page](../Problems/maximum-xor-with-an-element-from-array.md)
 - [Maximum XOR of Two Numbers in an Array](https://leetcode.com/problems/maximum-xor-of-two-numbers-in-an-array/) · [study page](../Problems/maximum-xor-of-two-numbers-in-an-array.md)
@@ -40,6 +41,7 @@ structure it uses.
 
 - [Count Prefix and Suffix Pairs II](https://leetcode.com/problems/count-prefix-and-suffix-pairs-ii/) · [study page](../Problems/count-prefix-and-suffix-pairs-ii.md)
 - [Counting Words With a Given Prefix](https://leetcode.com/problems/counting-words-with-a-given-prefix/) · [study page](../Problems/counting-words-with-a-given-prefix.md)
+- [Delete Duplicate Folders in System](https://leetcode.com/problems/delete-duplicate-folders-in-system/) · [study page](../Problems/delete-duplicate-folders-in-system.md)
 - [Design Add and Search Words Data Structure](https://leetcode.com/problems/design-add-and-search-words-data-structure/) · [study page](../Problems/design-add-and-search-words-data-structure.md)
 - [Extra Characters in a String](https://leetcode.com/problems/extra-characters-in-a-string/) · [study page](../Problems/extra-characters-in-a-string.md)
 - [Find the Length of the Longest Common Prefix](https://leetcode.com/problems/find-the-length-of-the-longest-common-prefix/) · [study page](../Problems/find-the-length-of-the-longest-common-prefix.md)

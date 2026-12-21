@@ -24,12 +24,14 @@ it keeps.
 ### Depth order
 
 - [Check if There is a Valid Path in a Grid](https://leetcode.com/problems/check-if-there-is-a-valid-path-in-a-grid/) · [study page](../Problems/check-if-there-is-a-valid-path-in-a-grid.md)
+- [Circular Array Loop](https://leetcode.com/problems/circular-array-loop/) · [study page](../Problems/circular-array-loop.md)
 - [Clone Graph](https://leetcode.com/problems/clone-graph/) · [study page](../Problems/clone-graph.md)
 - [Contain Virus](https://leetcode.com/problems/contain-virus/) · [study page](../Problems/contain-virus.md)
 - [Count Sub Islands](https://leetcode.com/problems/count-sub-islands/) · [study page](../Problems/count-sub-islands.md)
 - [Course Schedule](https://leetcode.com/problems/course-schedule/) · [study page](../Problems/course-schedule.md)
 - [Critical Connections in a Network](https://leetcode.com/problems/critical-connections-in-a-network/) · [study page](../Problems/critical-connections-in-a-network.md)
 - [Detect Cycles in 2D Grid](https://leetcode.com/problems/detect-cycles-in-2d-grid/) · [study page](../Problems/detect-cycles-in-2d-grid.md)
+- [Detonate the Maximum Bombs](https://leetcode.com/problems/detonate-the-maximum-bombs/) · [study page](../Problems/detonate-the-maximum-bombs.md)
 - [Evaluate Division](https://leetcode.com/problems/evaluate-division/) · [study page](../Problems/evaluate-division.md)
 - [Find Eventual Safe States](https://leetcode.com/problems/find-eventual-safe-states/) · [study page](../Problems/find-eventual-safe-states.md)
 - [Is Graph Bipartite?](https://leetcode.com/problems/is-graph-bipartite/) · [study page](../Problems/is-graph-bipartite.md)
@@ -58,6 +60,7 @@ it keeps.
 - [Course Schedule II](https://leetcode.com/problems/course-schedule-ii/) · [study page](../Problems/course-schedule-ii.md)
 - [Course Schedule IV](https://leetcode.com/problems/course-schedule-iv/) · [study page](../Problems/course-schedule-iv.md)
 - [Divide Nodes Into the Maximum Number of Groups](https://leetcode.com/problems/divide-nodes-into-the-maximum-number-of-groups/) · [study page](../Problems/divide-nodes-into-the-maximum-number-of-groups.md)
+- [Escape a Large Maze](https://leetcode.com/problems/escape-a-large-maze/) · [study page](../Problems/escape-a-large-maze.md)
 - [Find All Possible Recipes from Given Supplies](https://leetcode.com/problems/find-all-possible-recipes-from-given-supplies/) · [study page](../Problems/find-all-possible-recipes-from-given-supplies.md)
 - [Frequencies of Shortest Supersequences](https://leetcode.com/problems/frequencies-of-shortest-supersequences/) · [study page](../Problems/frequencies-of-shortest-supersequences.md)
 - [Jump Game II](https://leetcode.com/problems/jump-game-ii/) · [study page](../Problems/jump-game-ii.md)
@@ -66,7 +69,9 @@ it keeps.
 - [Loud and Rich](https://leetcode.com/problems/loud-and-rich/) · [study page](../Problems/loud-and-rich.md)
 - [Minimum Genetic Mutation](https://leetcode.com/problems/minimum-genetic-mutation/) · [study page](../Problems/minimum-genetic-mutation.md)
 - [Minimum Height Trees](https://leetcode.com/problems/minimum-height-trees/) · [study page](../Problems/minimum-height-trees.md)
+- [Minimum Moves to Reach Target in Grid](https://leetcode.com/problems/minimum-moves-to-reach-target-in-grid/) · [study page](../Problems/minimum-moves-to-reach-target-in-grid.md)
 - [Minimum One Bit Operations to Make Integers Zero](https://leetcode.com/problems/minimum-one-bit-operations-to-make-integers-zero/) · [study page](../Problems/minimum-one-bit-operations-to-make-integers-zero.md)
+- [Minimum Reverse Operations](https://leetcode.com/problems/minimum-reverse-operations/) · [study page](../Problems/minimum-reverse-operations.md)
 - [Number of Islands](https://leetcode.com/problems/number-of-islands/) · [study page](../Problems/number-of-islands.md)
 - [Open the Lock](https://leetcode.com/problems/open-the-lock/) · [study page](../Problems/open-the-lock.md)
 - [Pacific Atlantic Water Flow](https://leetcode.com/problems/pacific-atlantic-water-flow/) · [study page](../Problems/pacific-atlantic-water-flow.md)
@@ -74,6 +79,7 @@ it keeps.
 - [Race Car](https://leetcode.com/problems/race-car/) · [study page](../Problems/race-car.md)
 - [Remove Invalid Parentheses](https://leetcode.com/problems/remove-invalid-parentheses/) · [study page](../Problems/remove-invalid-parentheses.md)
 - [Rotting Oranges](https://leetcode.com/problems/rotting-oranges/) · [study page](../Problems/rotting-oranges.md)
+- [Second Minimum Time to Reach Destination](https://leetcode.com/problems/second-minimum-time-to-reach-destination/) · [study page](../Problems/second-minimum-time-to-reach-destination.md)
 - [Shortest Path Visiting All Nodes](https://leetcode.com/problems/shortest-path-visiting-all-nodes/) · [study page](../Problems/shortest-path-visiting-all-nodes.md)
 - [Shortest Path in Binary Matrix](https://leetcode.com/problems/shortest-path-in-binary-matrix/) · [study page](../Problems/shortest-path-in-binary-matrix.md)
 - [Sliding Puzzle](https://leetcode.com/problems/sliding-puzzle/) · [study page](../Problems/sliding-puzzle.md)
@@ -154,6 +160,11 @@ it keeps.
 
 ## [Shortest-path relaxation](../Concepts/ShortestPathRelaxation.md)
 
+### All-pairs relaxation
+
+- [Minimum Cost to Convert String I](https://leetcode.com/problems/minimum-cost-to-convert-string-i/) · [study page](../Problems/minimum-cost-to-convert-string-i.md)
+- [Minimum Cost to Convert String II](https://leetcode.com/problems/minimum-cost-to-convert-string-ii/) · [study page](../Problems/minimum-cost-to-convert-string-ii.md)
+
 ### Priority relaxation
 
 - [Design Graph With Shortest Path Calculator](https://leetcode.com/problems/design-graph-with-shortest-path-calculator/) · [study page](../Problems/design-graph-with-shortest-path-calculator.md)
@@ -161,6 +172,7 @@ it keeps.
 - [Find Edges in Shortest Paths](https://leetcode.com/problems/find-edges-in-shortest-paths/) · [study page](../Problems/find-edges-in-shortest-paths.md)
 - [Find Minimum Time to Reach Last Room I](https://leetcode.com/problems/find-minimum-time-to-reach-last-room-i/) · [study page](../Problems/find-minimum-time-to-reach-last-room-i.md)
 - [Find Minimum Time to Reach Last Room II](https://leetcode.com/problems/find-minimum-time-to-reach-last-room-ii/) · [study page](../Problems/find-minimum-time-to-reach-last-room-ii.md)
+- [Find a Safe Walk Through a Grid](https://leetcode.com/problems/find-a-safe-walk-through-a-grid/) · [study page](../Problems/find-a-safe-walk-through-a-grid.md)
 - [Find the City With the Smallest Number of Neighbors at a Threshold Distance](https://leetcode.com/problems/find-the-city-with-the-smallest-number-of-neighbors-at-a-threshold-distance/) · [study page](../Problems/find-the-city-with-the-smallest-number-of-neighbors-at-a-threshold-distance.md)
 - [Find the Safest Path in a Grid](https://leetcode.com/problems/find-the-safest-path-in-a-grid/) · [study page](../Problems/find-the-safest-path-in-a-grid.md)
 - [Minimum Cost Path with Alternating Directions III](https://leetcode.com/problems/minimum-cost-path-with-alternating-directions-iii/) · [study page](../Problems/minimum-cost-path-with-alternating-directions-iii.md)
@@ -169,6 +181,7 @@ it keeps.
 - [Minimum Cost to Buy Apples II](https://leetcode.com/problems/minimum-cost-to-buy-apples-ii/) · [study page](../Problems/minimum-cost-to-buy-apples-ii.md)
 - [Minimum Cost to Make at Least One Valid Path in a Grid](https://leetcode.com/problems/minimum-cost-to-make-at-least-one-valid-path-in-a-grid/) · [study page](../Problems/minimum-cost-to-make-at-least-one-valid-path-in-a-grid.md)
 - [Minimum Cost to Reach Destination in Time](https://leetcode.com/problems/minimum-cost-to-reach-destination-in-time/) · [study page](../Problems/minimum-cost-to-reach-destination-in-time.md)
+- [Minimum Number of Visited Cells in a Grid](https://leetcode.com/problems/minimum-number-of-visited-cells-in-a-grid/) · [study page](../Problems/minimum-number-of-visited-cells-in-a-grid.md)
 - [Minimum Obstacle Removal to Reach Corner](https://leetcode.com/problems/minimum-obstacle-removal-to-reach-corner/) · [study page](../Problems/minimum-obstacle-removal-to-reach-corner.md)
 - [Minimum Time to Reach Destination in Directed Graph](https://leetcode.com/problems/minimum-time-to-reach-destination-in-directed-graph/) · [study page](../Problems/minimum-time-to-reach-destination-in-directed-graph.md)
 - [Minimum Time to Reach Target With Limited Power](https://leetcode.com/problems/minimum-time-to-reach-target-with-limited-power/) · [study page](../Problems/minimum-time-to-reach-target-with-limited-power.md)

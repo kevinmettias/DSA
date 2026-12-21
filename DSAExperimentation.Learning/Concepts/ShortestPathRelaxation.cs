@@ -25,4 +25,13 @@ internal sealed record ShortestPathRelaxation : Concept
         Title = "Priority relaxation",
         Change = "edge extensions never decrease path cost, so the least tentative label popped from the priority frontier is settled and relaxes its edges",
     };
+
+    // Every ordered pair's shortest path is filled at once by relaxing all distances through
+    // intermediate vertices, or by running a single-source engine from every source.
+    public static Variation AllPairsRelaxation { get; } = new()
+    {
+        Concept = typeof(ShortestPathRelaxation),
+        Title = "All-pairs relaxation",
+        Change = "distance matrices are filled by relaxing through every intermediate vertex or running the single-source relaxer from every source",
+    };
 }

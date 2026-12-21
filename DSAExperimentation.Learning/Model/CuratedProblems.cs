@@ -608,6 +608,18 @@ using DSAExperimentation.LeetCode.Solutions.ConstructBinarySearchTreeFromPreorde
 using DSAExperimentation.LeetCode.Solutions.BalanceABinarySearchTree;
 using DSAExperimentation.LeetCode.Solutions.ConvertSortedListToBinarySearchTree;
 using DSAExperimentation.LeetCode.Solutions.BinarySearchTreeIterator;
+using DSAExperimentation.LeetCode.Solutions.SecondMinimumTimeToReachDestination;
+using DSAExperimentation.LeetCode.Solutions.MinimumNumberOfVisitedCellsInAGrid;
+using DSAExperimentation.LeetCode.Solutions.MinimumMovesToReachTargetInGrid;
+using DSAExperimentation.LeetCode.Solutions.MinimumCostToConvertStringI;
+using DSAExperimentation.LeetCode.Solutions.MinimumCostToConvertStringII;
+using DSAExperimentation.LeetCode.Solutions.MinimumReverseOperations;
+using DSAExperimentation.LeetCode.Solutions.EscapeALargeMaze;
+using DSAExperimentation.LeetCode.Solutions.DetonateTheMaximumBombs;
+using DSAExperimentation.LeetCode.Solutions.CircularArrayLoop;
+using DSAExperimentation.LeetCode.Solutions.FindASafeWalkThroughAGrid;
+using DSAExperimentation.LeetCode.Solutions.MaximumGeneticDifferenceQuery;
+using DSAExperimentation.LeetCode.Solutions.DeleteDuplicateFoldersInSystem;
 using DSAExperimentation.LeetCode.Solutions.IPO;
 using DSAExperimentation.LeetCode.Solutions.KClosestPointsToOrigin;
 using DSAExperimentation.LeetCode.Solutions.KthLargestElement;
@@ -1259,5 +1271,17 @@ internal static class CuratedProblems
         typeof(BalanceABinarySearchTreeSolution),
         typeof(ConvertSortedListToBinarySearchTreeSolution),
         typeof(BinarySearchTreeIteratorSolution),
+        typeof(SecondMinimumTimeToReachDestinationSolution),
+        typeof(MinimumNumberOfVisitedCellsInAGridSolution),
+        typeof(MinimumMovesToReachTargetInGridSolution),
+        typeof(MinimumCostToConvertStringISolution),
+        typeof(MinimumCostToConvertStringIISolution),
+        typeof(MinimumReverseOperationsSolution),
+        typeof(EscapeALargeMazeSolution),
+        typeof(DetonateTheMaximumBombsSolution),
+        typeof(CircularArrayLoopSolution),
+        typeof(FindASafeWalkThroughAGridSolution),
+        typeof(MaximumGeneticDifferenceQuerySolution),
+        typeof(DeleteDuplicateFoldersInSystemSolution),
     ];
 }

@@ -264,6 +264,10 @@ strategies whose code reaches it, or both.
   - constraints: m == grid.length; n == grid[i].length; 1 <= m, n <= 300; 1 <= grid[i][j] <= 6
   - `HasValidPathByDepthFirstTraverse` [no role] — judged 77, differential 3, execution only 0, not applicable 0, skipped 0, failed 0
 
+- **[Circular Array Loop](../Problems/circular-array-loop.md)** (`circular-array-loop`)
+  - constraints: 1 <= nums.length <= 5000; -1000 <= nums[i] <= 1000; nums[i] != 0
+  - `HasLoopByHashSetWalk` [no role] — judged 110, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 - **[Clone Graph](../Problems/clone-graph.md)** (`clone-graph`)
   - constraints: The number of nodes in the graph is in the range [0, 100].; 1 <= Node.val <= 100; Node.val is unique for each node.; There are no repeated edges and no self-loops in the graph.; The Graph is connected and all nodes can be visited starting from the given node.
   - `CloneByHashMapDfs` [no role] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
@@ -287,6 +291,10 @@ strategies whose code reaches it, or both.
 - **[Detect Cycles in 2D Grid](../Problems/detect-cycles-in-2d-grid.md)** (`detect-cycles-in-2d-grid`)
   - constraints: m == grid.length; n == grid[i].length; 1 <= m, n <= 500; grid consists only of lowercase English letters.
   - `HasCycleByParentTrackedDepthFirstSearch` [no role] — judged 70, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Detonate the Maximum Bombs](../Problems/detonate-the-maximum-bombs.md)** (`detonate-the-maximum-bombs`)
+  - constraints: 1 <= bombs.length <= 100; bombs[i].length == 3; 1 <= xi, yi, ri <= 10^5
+  - `MaxDetonationsByBlastGraphReduce` [no role] — judged 113, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Evaluate Division](../Problems/evaluate-division.md)** (`evaluate-division`)
   - constraints: 1 <= equations.length <= 20; equations[i].length == 2; 1 <= Ai.length, Bi.length <= 5; values.length == equations.length; 0.0 < values[i] <= 20.0; 1 <= queries.length <= 20; queries[i].length == 2; 1 <= Cj.length, Dj.length <= 5; Ai, Bi, Cj, Dj consist of lower case English letters and digits.
@@ -390,6 +398,10 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= n <= 500; 1 <= edges.length <= 10^4; edges[i].length == 2; 1 <= ai, bi <= n; ai != bi; There is at most one edge between any pair of vertices.
   - `MagnificentSetsByArrayAdjacencyBfs` [no role] — judged 83, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+- **[Escape a Large Maze](../Problems/escape-a-large-maze.md)** (`escape-a-large-maze`)
+  - constraints: 0 <= blocked.length <= 200; blocked[i].length == 2; 0 <= xi, yi < 10^6; source.length == target.length == 2; 0 <= sx, sy, tx, ty < 10^6; source != target; It is guaranteed that source and target are not blocked.
+  - `CanEscapeByCappedBreadthFirstSearch` [no role] — judged 109, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 - **[Find All Possible Recipes from Given Supplies](../Problems/find-all-possible-recipes-from-given-supplies.md)** (`find-all-possible-recipes-from-given-supplies`)
   - constraints: n == recipes.length == ingredients.length; 1 <= n <= 100; 1 <= ingredients[i].length, supplies.length <= 100; 1 <= recipes[i].length, ingredients[i][j].length, supplies[k].length <= 10; recipes[i], ingredients[i][j], and supplies[k] consist only of lowercase English letters.; All the values of recipes and supplies combined are unique.; Each ingredients[i] does not contain any duplicate values.
   - `FindAllRecipesByKahnsAlgorithm` [no role] — judged 68, differential 0, execution only 0, not applicable 0, skipped 35, failed 0
@@ -422,9 +434,17 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= n <= 2 * 10^4; edges.length == n - 1; 0 <= ai, bi < n; ai != bi; All the pairs (ai, bi) are distinct.; The given input is guaranteed to be a tree and there will be no repeated edges.
   - `FindRootsByLeafPeeling` [no role] — judged 61, differential 0, execution only 0, not applicable 0, skipped 4, failed 0
 
+- **[Minimum Moves to Reach Target in Grid](../Problems/minimum-moves-to-reach-target-in-grid.md)** (`minimum-moves-to-reach-target-in-grid`)
+  - constraints: 0 <= sx <= tx <= 10^9; 0 <= sy <= ty <= 10^9
+  - `MinMovesByBoundedForwardBfs` [no role] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 - **[Minimum One Bit Operations to Make Integers Zero](../Problems/minimum-one-bit-operations-to-make-integers-zero.md)** (`minimum-one-bit-operations-to-make-integers-zero`)
   - constraints: 0 <= n <= 10^9
   - `MinimumOneBitOperationsByBreadthFirstSearch` [no role] — judged 45, differential 0, execution only 0, not applicable 0, skipped 26, failed 0
+
+- **[Minimum Reverse Operations](../Problems/minimum-reverse-operations.md)** (`minimum-reverse-operations`)
+  - constraints: 1 <= n <= 10^5; 0 <= p <= n - 1; 0 <= banned.length <= n - 1; 0 <= banned[i] <= n - 1; 1 <= k <= n; banned[i] != p; all values in banned are unique
+  - `MinOperationsByReduceGraph` [no role] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Number of Islands](../Problems/number-of-islands.md)** (`number-of-islands`)
   - constraints: m == grid.length; n == grid[i].length; 1 <= m, n <= 300; grid[i][j] is '0' or '1'.
@@ -453,6 +473,10 @@ strategies whose code reaches it, or both.
 - **[Rotting Oranges](../Problems/rotting-oranges.md)** (`rotting-oranges`)
   - constraints: m == grid.length; n == grid[i].length; 1 <= m, n <= 10; grid[i][j] is 0, 1, or 2.
   - `OrangesRottingByMultiSourceBfs` [no role] — judged 96, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Second Minimum Time to Reach Destination](../Problems/second-minimum-time-to-reach-destination.md)** (`second-minimum-time-to-reach-destination`)
+  - constraints: 2 <= n <= 10^4; n - 1 <= edges.length <= min(2 * 10^4, n * (n - 1) / 2); edges[i].length == 2; 1 <= ui, vi <= n; ui != vi; There are no duplicate edges.; Each vertex can be reached directly or indirectly from every other vertex.; 1 <= time, change <= 10^3
+  - `SecondMinimumTimeByQueueFrontier` [no role] — judged 84, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Shortest Path Visiting All Nodes](../Problems/shortest-path-visiting-all-nodes.md)** (`shortest-path-visiting-all-nodes`)
   - constraints: n == graph.length; 1 <= n <= 12; 0 <= graph[i].length < n; graph[i] does not contain i.; If graph[a] contains b, then graph[b] contains a.; The input graph is always connected.

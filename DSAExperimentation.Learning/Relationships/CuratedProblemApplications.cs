@@ -608,6 +608,18 @@ using DSAExperimentation.LeetCode.Solutions.ConstructBinarySearchTreeFromPreorde
 using DSAExperimentation.LeetCode.Solutions.BalanceABinarySearchTree;
 using DSAExperimentation.LeetCode.Solutions.ConvertSortedListToBinarySearchTree;
 using DSAExperimentation.LeetCode.Solutions.BinarySearchTreeIterator;
+using DSAExperimentation.LeetCode.Solutions.SecondMinimumTimeToReachDestination;
+using DSAExperimentation.LeetCode.Solutions.MinimumNumberOfVisitedCellsInAGrid;
+using DSAExperimentation.LeetCode.Solutions.MinimumMovesToReachTargetInGrid;
+using DSAExperimentation.LeetCode.Solutions.MinimumCostToConvertStringI;
+using DSAExperimentation.LeetCode.Solutions.MinimumCostToConvertStringII;
+using DSAExperimentation.LeetCode.Solutions.MinimumReverseOperations;
+using DSAExperimentation.LeetCode.Solutions.EscapeALargeMaze;
+using DSAExperimentation.LeetCode.Solutions.DetonateTheMaximumBombs;
+using DSAExperimentation.LeetCode.Solutions.CircularArrayLoop;
+using DSAExperimentation.LeetCode.Solutions.FindASafeWalkThroughAGrid;
+using DSAExperimentation.LeetCode.Solutions.MaximumGeneticDifferenceQuery;
+using DSAExperimentation.LeetCode.Solutions.DeleteDuplicateFoldersInSystem;
 using DSAExperimentation.LeetCode.Solutions.IPO;
 using DSAExperimentation.LeetCode.Solutions.KClosestPointsToOrigin;
 using DSAExperimentation.LeetCode.Solutions.KthLargestElement;
@@ -2228,6 +2240,30 @@ internal static class CuratedProblemApplications
         "DSAExperimentation.LeetCode.Solutions/ConvertSortedListToBinarySearchTree/ConvertSortedListToBinarySearchTreeSolution.cs";
     private const string BstIteratorSource =
         "DSAExperimentation.LeetCode.Solutions/BinarySearchTreeIterator/BinarySearchTreeIteratorSolution.cs";
+    private const string SecondMinimumTimeSource =
+        "DSAExperimentation.LeetCode.Solutions/SecondMinimumTimeToReachDestination/SecondMinimumTimeToReachDestinationSolution.cs";
+    private const string VisitedCellsSource =
+        "DSAExperimentation.LeetCode.Solutions/MinimumNumberOfVisitedCellsInAGrid/MinimumNumberOfVisitedCellsInAGridSolution.cs";
+    private const string MovesTargetGridSource =
+        "DSAExperimentation.LeetCode.Solutions/MinimumMovesToReachTargetInGrid/MinimumMovesToReachTargetInGridSolution.cs";
+    private const string ConvertStringISource =
+        "DSAExperimentation.LeetCode.Solutions/MinimumCostToConvertStringI/MinimumCostToConvertStringISolution.cs";
+    private const string ConvertStringIISource =
+        "DSAExperimentation.LeetCode.Solutions/MinimumCostToConvertStringII/MinimumCostToConvertStringIISolution.cs";
+    private const string ReverseOperationsSource =
+        "DSAExperimentation.LeetCode.Solutions/MinimumReverseOperations/MinimumReverseOperationsSolution.cs";
+    private const string LargeMazeSource =
+        "DSAExperimentation.LeetCode.Solutions/EscapeALargeMaze/EscapeALargeMazeSolution.cs";
+    private const string DetonateBombsSource =
+        "DSAExperimentation.LeetCode.Solutions/DetonateTheMaximumBombs/DetonateTheMaximumBombsSolution.cs";
+    private const string CircularLoopSource =
+        "DSAExperimentation.LeetCode.Solutions/CircularArrayLoop/CircularArrayLoopSolution.cs";
+    private const string SafeWalkSource =
+        "DSAExperimentation.LeetCode.Solutions/FindASafeWalkThroughAGrid/FindASafeWalkThroughAGridSolution.cs";
+    private const string GeneticDifferenceSource =
+        "DSAExperimentation.LeetCode.Solutions/MaximumGeneticDifferenceQuery/MaximumGeneticDifferenceQuerySolution.cs";
+    private const string DuplicateFoldersSource =
+        "DSAExperimentation.LeetCode.Solutions/DeleteDuplicateFoldersInSystem/DeleteDuplicateFoldersInSystemSolution.cs";
 
     internal static IReadOnlyList<Relationship> All { get; } =
     [
@@ -5568,6 +5604,71 @@ internal static class CuratedProblemApplications
             typeof(BinaryTreeFold),
             BinaryTreeFold.InOrderProjection,
             BstIteratorSource),
+        Relationship.ReducesTo(
+            (typeof(SecondMinimumTimeToReachDestinationSolution),
+                nameof(SecondMinimumTimeToReachDestinationSolution.SecondMinimumTimeByQueueFrontier)),
+            typeof(FrontierExploration),
+            FrontierExploration.LevelOrder,
+            SecondMinimumTimeSource),
+        ShortestPath(
+            (typeof(MinimumNumberOfVisitedCellsInAGridSolution),
+                nameof(MinimumNumberOfVisitedCellsInAGridSolution.MinVisitedCellsByReduceGraph)),
+            VisitedCellsSource),
+        Relationship.ReducesTo(
+            (typeof(MinimumMovesToReachTargetInGridSolution),
+                nameof(MinimumMovesToReachTargetInGridSolution.MinMovesByBoundedForwardBfs)),
+            typeof(FrontierExploration),
+            FrontierExploration.LevelOrder,
+            MovesTargetGridSource),
+        Relationship.ReducesTo(
+            (typeof(MinimumCostToConvertStringISolution),
+                nameof(MinimumCostToConvertStringISolution.MinimumCostByAllPairsShortestPaths)),
+            typeof(ShortestPathRelaxation),
+            ShortestPathRelaxation.AllPairsRelaxation,
+            ConvertStringISource),
+        Relationship.ReducesTo(
+            (typeof(MinimumCostToConvertStringIISolution),
+                nameof(MinimumCostToConvertStringIISolution.MinimumCostByAllPairsShortestPaths)),
+            typeof(ShortestPathRelaxation),
+            ShortestPathRelaxation.AllPairsRelaxation,
+            ConvertStringIISource),
+        Relationship.ReducesTo(
+            (typeof(MinimumReverseOperationsSolution), nameof(MinimumReverseOperationsSolution.MinOperationsByReduceGraph)),
+            typeof(FrontierExploration),
+            FrontierExploration.LevelOrder,
+            ReverseOperationsSource),
+        Relationship.ReducesTo(
+            (typeof(EscapeALargeMazeSolution),
+                nameof(EscapeALargeMazeSolution.CanEscapeByCappedBreadthFirstSearch)),
+            typeof(FrontierExploration),
+            FrontierExploration.LevelOrder,
+            LargeMazeSource),
+        Relationship.ReducesTo(
+            (typeof(DetonateTheMaximumBombsSolution), nameof(DetonateTheMaximumBombsSolution.MaxDetonationsByBlastGraphReduce)),
+            typeof(FrontierExploration),
+            FrontierExploration.DepthOrder,
+            DetonateBombsSource),
+        Relationship.ReducesTo(
+            (typeof(CircularArrayLoopSolution), nameof(CircularArrayLoopSolution.HasLoopByHashSetWalk)),
+            typeof(FrontierExploration),
+            FrontierExploration.DepthOrder,
+            CircularLoopSource),
+        ShortestPath(
+            (typeof(FindASafeWalkThroughAGridSolution),
+                nameof(FindASafeWalkThroughAGridSolution.IsSafeByWeightedGridDijkstra)),
+            SafeWalkSource),
+        Relationship.ReducesTo(
+            (typeof(MaximumGeneticDifferenceQuerySolution),
+                nameof(MaximumGeneticDifferenceQuerySolution.MaxGeneticDifferenceByBitTrieDfs)),
+            typeof(PrefixKeyIndex),
+            PrefixKeyIndex.FixedDepthBitKey,
+            GeneticDifferenceSource),
+        Relationship.ReducesTo(
+            (typeof(DeleteDuplicateFoldersInSystemSolution),
+                nameof(DeleteDuplicateFoldersInSystemSolution.DeleteDuplicateFoldersBySignatureGrouping)),
+            typeof(PrefixKeyIndex),
+            PrefixKeyIndex.PackedSlots,
+            DuplicateFoldersSource),
     ];
 
     private static Relationship Memoized(

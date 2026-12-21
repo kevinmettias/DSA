@@ -280,6 +280,10 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= nums.length <= 2 * 10^4; 1 <= nums[i] <= 2 * 10^4; 1 <= low <= high <= 2 * 10^4
   - `CountPairsByBitTrieRangeCount` [no role] — judged 75, differential 0, execution only 0, not applicable 0, skipped 25, failed 0
 
+- **[Maximum Genetic Difference Query](../Problems/maximum-genetic-difference-query.md)** (`maximum-genetic-difference-query`)
+  - constraints: 2 <= parents.length <= 10^5; 0 <= parents[i] <= parents.length - 1 for every node i that is not the root.; parents[root] == -1; 1 <= queries.length <= 3 * 10^4; 0 <= nodei <= parents.length - 1; 0 <= vali <= 2 * 10^5
+  - `MaxGeneticDifferenceByBitTrieDfs` [no role] — judged 8, differential 0, execution only 0, not applicable 0, skipped 50, failed 0
+
 - **[Maximum Strong Pair XOR II](../Problems/maximum-strong-pair-xor-ii.md)** (`maximum-strong-pair-xor-ii`)
   - constraints: 1 <= nums.length <= 5 * 10^4; 1 <= nums[i] <= 2^20 - 1
   - `MaximumStrongPairXorByBitTrieBuckets` [no role] — judged 111, differential 0, execution only 0, not applicable 0, skipped 14, failed 0
@@ -308,6 +312,10 @@ strategies whose code reaches it, or both.
 - **[Counting Words With a Given Prefix](../Problems/counting-words-with-a-given-prefix.md)** (`counting-words-with-a-given-prefix`)
   - constraints: 1 <= words.length <= 100; 1 <= words[i].length, pref.length <= 100; words[i] and pref consist of lowercase English letters.
   - `CountWordsWithPrefixByTriePerWord` [Composed] — judged 153, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Delete Duplicate Folders in System](../Problems/delete-duplicate-folders-in-system.md)** (`delete-duplicate-folders-in-system`)
+  - constraints: 1 <= paths.length <= 2 * 10^4; 1 <= paths[i].length <= 500; 1 <= paths[i][j].length <= 10; 1 <= sum(paths[i][j].length) <= 2 * 10^5; path[i][j] consists of lowercase English letters.; No two paths lead to the same folder.; For any folder not at the root level, its parent folder will also be in the input.
+  - `DeleteDuplicateFoldersBySignatureGrouping` [no role] — judged 68, differential 0, execution only 0, not applicable 0, skipped 8, failed 0
 
 - **[Design Add and Search Words Data Structure](../Problems/design-add-and-search-words-data-structure.md)** (`design-add-and-search-words-data-structure`)
   - constraints: 1 <= word.length <= 25; word in addWord consists of lowercase English letters.; word in search consist of '.' or lowercase English letters.; There will be at most 2 dots in word for search queries.; At most 10^4 calls will be made to addWord and search.
