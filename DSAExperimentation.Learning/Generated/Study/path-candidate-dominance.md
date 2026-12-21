@@ -26,9 +26,21 @@ group under the concept's variations, each named for the order it keeps.
 - [Maximum Ice Cream Bars](https://leetcode.com/problems/maximum-ice-cream-bars/) · [study page](../Problems/maximum-ice-cream-bars.md)
 - [Maximum Number of Groups With Increasing Length](https://leetcode.com/problems/maximum-number-of-groups-with-increasing-length/) · [study page](../Problems/maximum-number-of-groups-with-increasing-length.md)
 
+### Capped service sum
+
+- [Time Needed to Buy Tickets](https://leetcode.com/problems/time-needed-to-buy-tickets/) · [study page](../Problems/time-needed-to-buy-tickets.md)
+
 ### Chunk merge boundary
 
 - [Max Chunks To Make Sorted II](https://leetcode.com/problems/max-chunks-to-make-sorted-ii/) · [study page](../Problems/max-chunks-to-make-sorted-ii.md)
+
+### Circular ban queue
+
+- [Dota2 Senate](https://leetcode.com/problems/dota2-senate/) · [study page](../Problems/dota2-senate.md)
+
+### Circular queue simulation
+
+- [Number of Students Unable to Eat Lunch](https://leetcode.com/problems/number-of-students-unable-to-eat-lunch/) · [study page](../Problems/number-of-students-unable-to-eat-lunch.md)
 
 ### Coprime pair enumeration
 
@@ -63,6 +75,7 @@ group under the concept's variations, each named for the order it keeps.
 - [Missing Number](https://leetcode.com/problems/missing-number/) · [study page](../Problems/missing-number.md)
 - [N-Repeated Element in Size 2N Array](https://leetcode.com/problems/n-repeated-element-in-size-2n-array/) · [study page](../Problems/n-repeated-element-in-size-2n-array.md)
 - [Single Number](https://leetcode.com/problems/single-number/) · [study page](../Problems/single-number.md)
+- [Single Number III](https://leetcode.com/problems/single-number-iii/) · [study page](../Problems/single-number-iii.md)
 - [Two Sum](https://leetcode.com/problems/two-sum/) · [study page](../Problems/two-sum.md)
 
 ### Histogram span

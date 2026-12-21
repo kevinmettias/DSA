@@ -185,11 +185,29 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= usageLimits.length <= 10^5; 1 <= usageLimits[i] <= 10^9
   - `MaxIncreasingGroupsByMergeSort` [no role] — judged 64, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+### Capped service sum
+
+- **[Time Needed to Buy Tickets](../Problems/time-needed-to-buy-tickets.md)** (`time-needed-to-buy-tickets`)
+  - constraints: n == tickets.length; 1 <= n <= 100; 1 <= tickets[i] <= 100; 0 <= k < n
+  - `TimeRequiredToBuyByClosedFormSum` [no role] — judged 95, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 ### Chunk merge boundary
 
 - **[Max Chunks To Make Sorted II](../Problems/max-chunks-to-make-sorted-ii.md)** (`max-chunks-to-make-sorted-ii`)
   - constraints: 1 <= arr.length <= 2000; 0 <= arr[i] <= 10^8
   - `MaxChunksByMonotonicStackMerge` [no role] — judged 148, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
+
+### Circular ban queue
+
+- **[Dota2 Senate](../Problems/dota2-senate.md)** (`dota2-senate`)
+  - constraints: n == senate.length; 1 <= n <= 10^4; senate[i] is either 'R' or 'D'.
+  - `PredictPartyVictoryByTwoQueueSimulation` [no role] — judged 177, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+### Circular queue simulation
+
+- **[Number of Students Unable to Eat Lunch](../Problems/number-of-students-unable-to-eat-lunch.md)** (`number-of-students-unable-to-eat-lunch`)
+  - constraints: 1 <= students.length, sandwiches.length <= 100; students.length == sandwiches.length; sandwiches[i] is 0 or 1.; students[i] is 0 or 1.
+  - `CountStudentsByQueueStackSimulation` [no role] — judged 86, differential 0, execution only 0, not applicable 0, skipped 2, failed 0
 
 ### Coprime pair enumeration
 
@@ -256,6 +274,10 @@ strategies whose code reaches it, or both.
 - **[Single Number](../Problems/single-number.md)** (`single-number`)
   - constraints: 1 <= nums.length <= 3 * 10^4; -3 * 10^4 <= nums[i] <= 3 * 10^4; Each element in the array appears twice except for one element which appears only once.
   - `FindUniqueBySetToggling` [no role] — judged 69, differential 0, execution only 0, not applicable 0, skipped 39, failed 0
+
+- **[Single Number III](../Problems/single-number-iii.md)** (`single-number-iii`)
+  - constraints: 2 <= nums.length <= 3 * 10^4; -2^31 <= nums[i] <= 2^31 - 1; Each integer in nums will appear twice, only two integers will appear once.
+  - `FindSingleNumbersByHashMapFrequencyCount` [no role] — judged 60, differential 0, execution only 0, not applicable 0, skipped 37, failed 0
 
 - **[Two Sum](../Problems/two-sum.md)** (`two-sum`)
   - constraints: 2 <= nums.length <= 10^4; -10^9 <= nums[i] <= 10^9; -10^9 <= target <= 10^9; Only one valid answer exists.

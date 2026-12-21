@@ -143,9 +143,33 @@ the partials it stores.
 
 - [Make Array Elements Equal to Zero](https://leetcode.com/problems/make-array-elements-equal-to-zero/) · [study page](../Problems/make-array-elements-equal-to-zero.md)
 
+### Base-division predicate
+
+- [Power of Four](https://leetcode.com/problems/power-of-four/) · [study page](../Problems/power-of-four.md)
+
 ### Binary carry scan
 
 - [Number of Steps to Reduce a Number in Binary Representation to One](https://leetcode.com/problems/number-of-steps-to-reduce-a-number-in-binary-representation-to-one/) · [study page](../Problems/number-of-steps-to-reduce-a-number-in-binary-representation-to-one.md)
+
+### Binomial reduction projection
+
+- [Check If Digits Are Equal in String After Operations II](https://leetcode.com/problems/check-if-digits-are-equal-in-string-after-operations-ii/) · [study page](../Problems/check-if-digits-are-equal-in-string-after-operations-ii.md)
+
+### Bit-mask counting scan
+
+- [Number of 1 Bits](https://leetcode.com/problems/number-of-1-bits/) · [study page](../Problems/number-of-1-bits.md)
+
+### Bit modulo counter
+
+- [Single Number II](https://leetcode.com/problems/single-number-ii/) · [study page](../Problems/single-number-ii.md)
+
+### Bit-pattern power check
+
+- [Power of Two](https://leetcode.com/problems/power-of-two/) · [study page](../Problems/power-of-two.md)
+
+### Bit reversal shift
+
+- [Reverse Bits](https://leetcode.com/problems/reverse-bits/) · [study page](../Problems/reverse-bits.md)
 
 ### Bitwise carry loop
 
@@ -172,6 +196,14 @@ the partials it stores.
 - [Add Two Numbers II](https://leetcode.com/problems/add-two-numbers-ii/) · [study page](../Problems/add-two-numbers-ii.md)
 - [Double a Number Represented as a Linked List](https://leetcode.com/problems/double-a-number-represented-as-a-linked-list/) · [study page](../Problems/double-a-number-represented-as-a-linked-list.md)
 - [Plus One](https://leetcode.com/problems/plus-one/) · [study page](../Problems/plus-one.md)
+
+### Digit reversal accumulation
+
+- [Reverse Integer](https://leetcode.com/problems/reverse-integer/) · [study page](../Problems/reverse-integer.md)
+
+### Digital-root reduction
+
+- [Add Digits](https://leetcode.com/problems/add-digits/) · [study page](../Problems/add-digits.md)
 
 ### Event-sweep delta totals
 

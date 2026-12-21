@@ -944,6 +944,18 @@ using DSAExperimentation.LeetCode.Solutions.CountPrimes;
 using DSAExperimentation.LeetCode.Solutions.MergeSimilarItems;
 using DSAExperimentation.LeetCode.Solutions.MaximumPrimeDifference;
 using DSAExperimentation.LeetCode.Solutions.BackspaceStringCompare;
+using DSAExperimentation.LeetCode.Solutions.NumberOf1Bits;
+using DSAExperimentation.LeetCode.Solutions.ReverseBits;
+using DSAExperimentation.LeetCode.Solutions.PowerOfTwo;
+using DSAExperimentation.LeetCode.Solutions.PowerOfFour;
+using DSAExperimentation.LeetCode.Solutions.SingleNumberII;
+using DSAExperimentation.LeetCode.Solutions.SingleNumberIII;
+using DSAExperimentation.LeetCode.Solutions.AddDigits;
+using DSAExperimentation.LeetCode.Solutions.ReverseInteger;
+using DSAExperimentation.LeetCode.Solutions.CheckIfDigitsAreEqualInStringAfterOperationsII;
+using DSAExperimentation.LeetCode.Solutions.TimeNeededToBuyTickets;
+using DSAExperimentation.LeetCode.Solutions.Dota2Senate;
+using DSAExperimentation.LeetCode.Solutions.NumberOfStudentsUnableToEatLunch;
 using DSAExperimentation.Learning.Concepts;
 using DSAExperimentation.Learning.Model;
 
@@ -3194,6 +3206,30 @@ internal static class CuratedProblemApplications
         "DSAExperimentation.LeetCode.Solutions/MaximumPrimeDifference/MaximumPrimeDifferenceSolution.cs";
     private const string BackspaceSource =
         "DSAExperimentation.LeetCode.Solutions/BackspaceStringCompare/BackspaceStringCompareSolution.cs";
+    private const string Number1BitsSource =
+        "DSAExperimentation.LeetCode.Solutions/NumberOf1Bits/NumberOf1BitsSolution.cs";
+    private const string ReverseBitsSource =
+        "DSAExperimentation.LeetCode.Solutions/ReverseBits/ReverseBitsSolution.cs";
+    private const string PowerOfTwoSource =
+        "DSAExperimentation.LeetCode.Solutions/PowerOfTwo/PowerOfTwoSolution.cs";
+    private const string PowerOfFourSource =
+        "DSAExperimentation.LeetCode.Solutions/PowerOfFour/PowerOfFourSolution.cs";
+    private const string SingleNumberIISource =
+        "DSAExperimentation.LeetCode.Solutions/SingleNumberII/SingleNumberIISolution.cs";
+    private const string SingleNumberIIISource =
+        "DSAExperimentation.LeetCode.Solutions/SingleNumberIII/SingleNumberIIISolution.cs";
+    private const string AddDigitsSource =
+        "DSAExperimentation.LeetCode.Solutions/AddDigits/AddDigitsSolution.cs";
+    private const string ReverseIntegerSource =
+        "DSAExperimentation.LeetCode.Solutions/ReverseInteger/ReverseIntegerSolution.cs";
+    private const string CheckDigitsSource =
+        "DSAExperimentation.LeetCode.Solutions/CheckIfDigitsAreEqualInStringAfterOperationsII/CheckIfDigitsAreEqualInStringAfterOperationsIISolution.cs";
+    private const string BuyTicketsSource =
+        "DSAExperimentation.LeetCode.Solutions/TimeNeededToBuyTickets/TimeNeededToBuyTicketsSolution.cs";
+    private const string DotaSenateSource =
+        "DSAExperimentation.LeetCode.Solutions/Dota2Senate/Dota2SenateSolution.cs";
+    private const string LunchStudentsSource =
+        "DSAExperimentation.LeetCode.Solutions/NumberOfStudentsUnableToEatLunch/NumberOfStudentsUnableToEatLunchSolution.cs";
 
     internal static IReadOnlyList<Relationship> All { get; } =
     [
@@ -8355,6 +8391,70 @@ internal static class CuratedProblemApplications
             typeof(SuffixTextIndex),
             SuffixTextIndex.BackspaceReplayComparison,
             BackspaceSource),
+        Relationship.ReducesTo(
+            (typeof(NumberOf1BitsSolution), nameof(NumberOf1BitsSolution.CountByBitClear)),
+            typeof(PrefixDifference),
+            PrefixDifference.BitMaskCountingScan,
+            Number1BitsSource),
+        Relationship.ReducesTo(
+            (typeof(ReverseBitsSolution), nameof(ReverseBitsSolution.ReverseByBitShift)),
+            typeof(PrefixDifference),
+            PrefixDifference.BitReversalShift,
+            ReverseBitsSource),
+        Relationship.ReducesTo(
+            (typeof(PowerOfTwoSolution), nameof(PowerOfTwoSolution.IsPowerOfTwoByBitTrick)),
+            typeof(PrefixDifference),
+            PrefixDifference.BitPatternPowerCheck,
+            PowerOfTwoSource),
+        Relationship.ReducesTo(
+            (typeof(PowerOfFourSolution), nameof(PowerOfFourSolution.IsPowerOfFourByDivisionLoop)),
+            typeof(PrefixDifference),
+            PrefixDifference.BaseDivisionPredicate,
+            PowerOfFourSource),
+        Relationship.ReducesTo(
+            (typeof(SingleNumberIISolution), nameof(SingleNumberIISolution.FindSingleByBitCountModThree)),
+            typeof(PrefixDifference),
+            PrefixDifference.BitModuloCounter,
+            SingleNumberIISource),
+        Relationship.ReducesTo(
+            (typeof(SingleNumberIIISolution),
+                nameof(SingleNumberIIISolution.FindSingleNumbersByHashMapFrequencyCount)),
+            typeof(CandidateDominance),
+            CandidateDominance.HashMembershipProbe,
+            SingleNumberIIISource),
+        Relationship.ReducesTo(
+            (typeof(AddDigitsSolution), nameof(AddDigitsSolution.AddDigitsByArithmetic)),
+            typeof(PrefixDifference),
+            PrefixDifference.DigitalRootReduction,
+            AddDigitsSource),
+        Relationship.ReducesTo(
+            (typeof(ReverseIntegerSolution), nameof(ReverseIntegerSolution.ReverseByArithmetic)),
+            typeof(PrefixDifference),
+            PrefixDifference.DigitReversalAccumulation,
+            ReverseIntegerSource),
+        Relationship.ReducesTo(
+            (typeof(CheckIfDigitsAreEqualInStringAfterOperationsIISolution),
+                nameof(CheckIfDigitsAreEqualInStringAfterOperationsIISolution.IsEqualByLucasBinomialCoefficients)),
+            typeof(PrefixDifference),
+            PrefixDifference.BinomialReductionProjection,
+            CheckDigitsSource),
+        Relationship.ReducesTo(
+            (typeof(TimeNeededToBuyTicketsSolution),
+                nameof(TimeNeededToBuyTicketsSolution.TimeRequiredToBuyByClosedFormSum)),
+            typeof(CandidateDominance),
+            CandidateDominance.CappedServiceSum,
+            BuyTicketsSource),
+        Relationship.ReducesTo(
+            (typeof(Dota2SenateSolution), nameof(Dota2SenateSolution.PredictPartyVictoryByTwoQueueSimulation)),
+            typeof(CandidateDominance),
+            CandidateDominance.CircularBanQueue,
+            DotaSenateSource),
+        Relationship.ReducesTo(
+            (typeof(NumberOfStudentsUnableToEatLunchSolution),
+                nameof(NumberOfStudentsUnableToEatLunchSolution.CountStudentsByQueueStackSimulation)),
+            typeof(CandidateDominance),
+            CandidateDominance.CircularQueueSimulation,
+            LunchStudentsSource),
     ];
 
     private static Relationship Memoized(

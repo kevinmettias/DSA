@@ -245,11 +245,47 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= nums.length <= 100; 0 <= nums[i] <= 100; There is at least one element i where nums[i] == 0.
   - `CountValidSelectionsByPrefixSumBalance` [no role] — judged 115, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
 
+### Base-division predicate
+
+- **[Power of Four](../Problems/power-of-four.md)** (`power-of-four`)
+  - constraints: -2^31 <= n <= 2^31 - 1
+  - `IsPowerOfFourByDivisionLoop` [no role] — judged 41, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 ### Binary carry scan
 
 - **[Number of Steps to Reduce a Number in Binary Representation to One](../Problems/number-of-steps-to-reduce-a-number-in-binary-representation-to-one.md)** (`number-of-steps-to-reduce-a-number-in-binary-representation-to-one`)
   - constraints: 1 <= s.length <= 500; s consists of characters '0' or '1'; s[0] == '1'
   - `CountStepsByCarryPropagationScan` [no role] — judged 101, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+### Binomial reduction projection
+
+- **[Check If Digits Are Equal in String After Operations II](../Problems/check-if-digits-are-equal-in-string-after-operations-ii.md)** (`check-if-digits-are-equal-in-string-after-operations-ii`)
+  - constraints: 3 <= s.length <= 10^5; s consists of only digits.
+  - `IsEqualByLucasBinomialCoefficients` [no role] — judged 108, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+### Bit modulo counter
+
+- **[Single Number II](../Problems/single-number-ii.md)** (`single-number-ii`)
+  - constraints: 1 <= nums.length <= 3 * 10^4; -2^31 <= nums[i] <= 2^31 - 1; Each element in nums appears exactly three times except for one element which appears once.
+  - `FindSingleByBitCountModThree` [no role] — judged 83, differential 0, execution only 0, not applicable 0, skipped 14, failed 0
+
+### Bit reversal shift
+
+- **[Reverse Bits](../Problems/reverse-bits.md)** (`reverse-bits`)
+  - constraints: 0 <= n <= 2^31 - 2; n is even.
+  - `ReverseByBitShift` [no role] — judged 3, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
+
+### Bit-mask counting scan
+
+- **[Number of 1 Bits](../Problems/number-of-1-bits.md)** (`number-of-1-bits`)
+  - constraints: 1 <= n <= 2^31 - 1
+  - `CountByBitClear` [no role] — judged 127, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
+
+### Bit-pattern power check
+
+- **[Power of Two](../Problems/power-of-two.md)** (`power-of-two`)
+  - constraints: -2^31 <= n <= 2^31 - 1
+  - `IsPowerOfTwoByBitTrick` [no role] — judged 93, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Bitwise carry loop
 
@@ -304,6 +340,18 @@ strategies whose code reaches it, or both.
 - **[Plus One](../Problems/plus-one.md)** (`plus-one`)
   - constraints: 1 <= digits.length <= 100; 0 <= digits[i] <= 9; digits does not contain any leading 0's.
   - `IncrementByArrayWalk` [no role] — judged 77, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+### Digit reversal accumulation
+
+- **[Reverse Integer](../Problems/reverse-integer.md)** (`reverse-integer`)
+  - constraints: -2^31 <= x <= 2^31 - 1
+  - `ReverseByArithmetic` [no role] — judged 51, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+### Digital-root reduction
+
+- **[Add Digits](../Problems/add-digits.md)** (`add-digits`)
+  - constraints: 0 <= num <= 2^31 - 1
+  - `AddDigitsByArithmetic` [no role] — judged 37, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Event-sweep delta totals
 

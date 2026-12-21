@@ -164,4 +164,60 @@ internal sealed record PrefixDifference : Concept
         Title = "Bitwise carry loop",
         Change = "bitwise XOR gives the carry-less sum while shifted AND carries are folded back in repeated steps until the carry vanishes",
     };
+
+    public static Variation BitMaskCountingScan { get; } = new()
+    {
+        Concept = typeof(PrefixDifference),
+        Title = "Bit-mask counting scan",
+        Change = "each bit position is inspected by shift-and-mask or cleared together with its lowest set bit, accumulating the count of set bits",
+    };
+
+    public static Variation BitReversalShift { get; } = new()
+    {
+        Concept = typeof(PrefixDifference),
+        Title = "Bit reversal shift",
+        Change = "bits are consumed from the low end and shifted into a result so their order within the fixed word width is reversed",
+    };
+
+    public static Variation BitPatternPowerCheck { get; } = new()
+    {
+        Concept = typeof(PrefixDifference),
+        Title = "Bit-pattern power check",
+        Change = "a bitwise pattern check decides whether a positive value has exactly one set bit, identifying powers of two",
+    };
+
+    public static Variation BaseDivisionPredicate { get; } = new()
+    {
+        Concept = typeof(PrefixDifference),
+        Title = "Base-division predicate",
+        Change = "repeatedly dividing by the base until a remainder or the value one decides whether the value is a power of that base",
+    };
+
+    public static Variation BitModuloCounter { get; } = new()
+    {
+        Concept = typeof(PrefixDifference),
+        Title = "Bit modulo counter",
+        Change = "each bit position is counted across all values modulo the required multiplicity and its residue reconstructs the unique value",
+    };
+
+    public static Variation DigitalRootReduction { get; } = new()
+    {
+        Concept = typeof(PrefixDifference),
+        Title = "Digital-root reduction",
+        Change = "repeatedly summing decimal digits collapses a number to its single-digit digital root",
+    };
+
+    public static Variation DigitReversalAccumulation { get; } = new()
+    {
+        Concept = typeof(PrefixDifference),
+        Title = "Digit reversal accumulation",
+        Change = "digits are peeled from the low end and accumulated into a reversed result with overflow checks at each step",
+    };
+
+    public static Variation BinomialReductionProjection { get; } = new()
+    {
+        Concept = typeof(PrefixDifference),
+        Title = "Binomial reduction projection",
+        Change = "repeated adjacent sums project the string onto a linear combination of its original digits weighted by binomial coefficients",
+    };
 }

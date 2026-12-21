@@ -956,6 +956,18 @@ using DSAExperimentation.LeetCode.Solutions.CountPrimes;
 using DSAExperimentation.LeetCode.Solutions.MergeSimilarItems;
 using DSAExperimentation.LeetCode.Solutions.MaximumPrimeDifference;
 using DSAExperimentation.LeetCode.Solutions.BackspaceStringCompare;
+using DSAExperimentation.LeetCode.Solutions.NumberOf1Bits;
+using DSAExperimentation.LeetCode.Solutions.ReverseBits;
+using DSAExperimentation.LeetCode.Solutions.PowerOfTwo;
+using DSAExperimentation.LeetCode.Solutions.PowerOfFour;
+using DSAExperimentation.LeetCode.Solutions.SingleNumberII;
+using DSAExperimentation.LeetCode.Solutions.SingleNumberIII;
+using DSAExperimentation.LeetCode.Solutions.AddDigits;
+using DSAExperimentation.LeetCode.Solutions.ReverseInteger;
+using DSAExperimentation.LeetCode.Solutions.CheckIfDigitsAreEqualInStringAfterOperationsII;
+using DSAExperimentation.LeetCode.Solutions.TimeNeededToBuyTickets;
+using DSAExperimentation.LeetCode.Solutions.Dota2Senate;
+using DSAExperimentation.LeetCode.Solutions.NumberOfStudentsUnableToEatLunch;
 
 namespace DSAExperimentation.Learning.Model;
 
@@ -7473,6 +7485,98 @@ internal static class ProblemSpecializations
             "O(n + m) time, O(n + m) space",
             "Backspace deletes the most recent surviving character, which is exactly stack pop semantics, so the final stacks are the typed texts.",
             "Scanning from the right with backspace counters achieves O(1) extra space at the cost of more index bookkeeping."),
+        PrefixEntry(
+            typeof(NumberOf1BitsSolution),
+            "Count set bits by shifting and masking or clearing the lowest set bit repeatedly",
+            "Count the number of set bits in an unsigned integer's binary representation",
+            "Fixed-width bit word with running population count",
+            "O(word bits) time, O(1) space",
+            "Each iteration strips or inspects exactly one bit position, so the count is the number of set bits encountered before the value reaches zero.",
+            "Converting to a string allocates and scans characters; a lookup table per byte is faster but needs additional storage."),
+        PrefixEntry(
+            typeof(ReverseBitsSolution),
+            "Take the lowest bit of the input, shift the result left, and OR the bit in for each of the 32 positions",
+            "Reverse the bits of an unsigned 32-bit integer",
+            "Fixed 32-bit register with shifting result accumulator",
+            "O(1) time for the fixed width, O(1) space",
+            "Consuming input bits from the low end and appending them at the high end exactly reverses their order across the fixed word width.",
+            "A precomputed byte-reversal table processes four bytes per call but adds table storage and masking."),
+        PrefixEntry(
+            typeof(PowerOfTwoSolution),
+            "Test that the value is positive and that clearing its lowest set bit yields zero",
+            "Decide whether an integer is a power of two",
+            "Binary representation with bitwise pattern test",
+            "O(1) time, O(1) space",
+            "A positive power of two has exactly one set bit, and value & (value - 1) clears that bit, leaving zero only for such values.",
+            "Repeated division by two is O(log value) and terminates early on a remainder; binary search over powers adds indexing overhead."),
+        PrefixEntry(
+            typeof(PowerOfFourSolution),
+            "Repeatedly divide the value by four until it no longer divides evenly, then check whether the quotient is one",
+            "Decide whether an integer is a power of four",
+            "Integer division loop over a base-four factor",
+            "O(log value) time, O(1) space",
+            "A positive power of four remains divisible by four at every step until it reaches one, while any other value either leaves a remainder or stalls.",
+            "A bit-mask check for powers of two with even bit positions is O(1) time; binary search over precomputed powers is O(log log value)."),
+        PrefixEntry(
+            typeof(SingleNumberIISolution),
+            "Count the set bits at each of the 32 positions modulo three; positions with residue one belong to the single value",
+            "Find the value appearing once while every other value appears three times",
+            "32 bit-position counters modulo three",
+            "O(32n) time, O(1) space",
+            "Values appearing three times contribute zero modulo three at every bit, so the residue vector reconstructs exactly the bits of the unique value.",
+            "A hash frequency map uses O(n) space; sorting groups equal values in O(n log n)."),
+        CandidateDominanceEntry(
+            typeof(SingleNumberIIISolution),
+            "Count frequencies of every value in a hash map, then emit the two values whose count is one",
+            "Find the two values appearing once while every other value appears twice",
+            "O(n) expected time, O(n) space",
+            "The frequency map separates all values by count, so scanning its entries identifies the two singletons.",
+            "XORing all values and isolating a differing bit achieves O(n) time and O(1) space; sorting is O(n log n)."),
+        PrefixEntry(
+            typeof(AddDigitsSolution),
+            "Repeatedly sum the decimal digits of the number until a single digit remains",
+            "Reduce an integer to its single-digit digital root by repeated digit summation",
+            "Decimal digit extraction with running digit sum",
+            "O(log n) iterations over O(log n) digits, O(1) space",
+            "Each pass replaces the number with its digit sum, preserving congruence modulo nine and decreasing the magnitude until one digit remains.",
+            "The closed-form digital root (n - 1) % 9 + 1 answers directly in O(1) time."),
+        PrefixEntry(
+            typeof(ReverseIntegerSolution),
+            "Peel digits from the low end, accumulating result = result × 10 + digit and checking 32-bit overflow before each step",
+            "Reverse the decimal digits of a signed 32-bit integer, returning zero on overflow",
+            "Decimal digit extraction with bounded accumulator",
+            "O(log value) time, O(1) space",
+            "Appending digits from least significant to most significant builds the reversed number, and pre-multiplication bounds checks detect overflow before committing the digit.",
+            "String reversal followed by parsing allocates and handles signs separately; 64-bit accumulation simplifies checks but still needs range clamping."),
+        PrefixEntry(
+            typeof(CheckIfDigitsAreEqualInStringAfterOperationsIISolution),
+            "Compare the binomial-weighted projections of the first and last digits after repeated adjacent-sum reductions, computing binomial coefficients modulo small factors",
+            "Decide whether a digit string survives repeated adjacent-sum reduction to the same first and last digit",
+            "Binomial coefficient weights modulo composite factors",
+            "O(n log n) time, O(n) space",
+            "After t adjacent-sum steps each surviving digit is a binomial-weighted combination of original digits, so equality depends only on the weighted endpoints rather than materializing every intermediate string.",
+            "Simulating the reductions takes O(n^2) time and O(n) space for the evolving rows; Lucas theorem handles prime moduli but composite moduli require factor decomposition."),
+        CandidateDominanceEntry(
+            typeof(TimeNeededToBuyTicketsSolution),
+            "For each person before the target add min(tickets[i], tickets[target]), add tickets[target] for the target and later people with at least that many remaining, summing in one scan",
+            "Compute the time until the target person has bought all their tickets in a circular queue",
+            "O(n) time, O(1) space",
+            "Everyone before the target in the first round buys up to the target's count, while everyone after buys up to that count only if they have enough tickets still available.",
+            "Simulating each purchase in a queue gives the right answer in O(sum tickets) time; a Fenwick tree over remaining demand is unnecessary for a single target."),
+        CandidateDominanceEntry(
+            typeof(Dota2SenateSolution),
+            "Keep two queues of senator indices by party; repeatedly take the front of each queue, let the smaller index ban the other, and re-enqueue the winner with its index plus n",
+            "Predict which party wins the Dota2 Senate voting game",
+            "O(n) time, O(n) space",
+            "The earlier live senator bans the other party's next voter, and re-enqueueing with index plus n models the circular continuation, so the party with surviving indices wins.",
+            "Rescanning the string each round is O(n^2); a single deque simulation with two pointers avoids re-indexing but needs more bookkeeping."),
+        CandidateDominanceEntry(
+            typeof(NumberOfStudentsUnableToEatLunchSolution),
+            "Rotate each unmatched front student to the back of a queue while matching the current sandwich on the stack front, stopping when no student accepts the front sandwich",
+            "Count students unable to eat when preferences are served in sandwich-stack order",
+            "O(n) time worst case, O(n) space",
+            "Each serving either consumes the sandwich and removes a student or rotates that student once; a full pass with no match proves the front sandwich can never be eaten.",
+            "Counting preferences and comparing counts against the sandwich prefix yields the same answer in O(n) time and O(1) space."),
         BoundaryEntry(
             typeof(HouseRobberIVSolution),
             "Binary search the smallest capability cap for which a greedy left-to-right scan can choose at least requiredHouseCount non-adjacent affordable houses",

@@ -944,6 +944,18 @@ using DSAExperimentation.LeetCode.Solutions.CountPrimes;
 using DSAExperimentation.LeetCode.Solutions.MergeSimilarItems;
 using DSAExperimentation.LeetCode.Solutions.MaximumPrimeDifference;
 using DSAExperimentation.LeetCode.Solutions.BackspaceStringCompare;
+using DSAExperimentation.LeetCode.Solutions.NumberOf1Bits;
+using DSAExperimentation.LeetCode.Solutions.ReverseBits;
+using DSAExperimentation.LeetCode.Solutions.PowerOfTwo;
+using DSAExperimentation.LeetCode.Solutions.PowerOfFour;
+using DSAExperimentation.LeetCode.Solutions.SingleNumberII;
+using DSAExperimentation.LeetCode.Solutions.SingleNumberIII;
+using DSAExperimentation.LeetCode.Solutions.AddDigits;
+using DSAExperimentation.LeetCode.Solutions.ReverseInteger;
+using DSAExperimentation.LeetCode.Solutions.CheckIfDigitsAreEqualInStringAfterOperationsII;
+using DSAExperimentation.LeetCode.Solutions.TimeNeededToBuyTickets;
+using DSAExperimentation.LeetCode.Solutions.Dota2Senate;
+using DSAExperimentation.LeetCode.Solutions.NumberOfStudentsUnableToEatLunch;
 
 namespace DSAExperimentation.Learning.Model;
 
@@ -1903,5 +1915,17 @@ internal static class CuratedProblems
         typeof(MergeSimilarItemsSolution),
         typeof(MaximumPrimeDifferenceSolution),
         typeof(BackspaceStringCompareSolution),
+        typeof(NumberOf1BitsSolution),
+        typeof(ReverseBitsSolution),
+        typeof(PowerOfTwoSolution),
+        typeof(PowerOfFourSolution),
+        typeof(SingleNumberIISolution),
+        typeof(SingleNumberIIISolution),
+        typeof(AddDigitsSolution),
+        typeof(ReverseIntegerSolution),
+        typeof(CheckIfDigitsAreEqualInStringAfterOperationsIISolution),
+        typeof(TimeNeededToBuyTicketsSolution),
+        typeof(Dota2SenateSolution),
+        typeof(NumberOfStudentsUnableToEatLunchSolution),
     ];
 }

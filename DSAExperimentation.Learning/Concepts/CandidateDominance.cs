@@ -499,4 +499,25 @@ internal sealed record CandidateDominance : Concept
         Title = "First-last predicate span",
         Change = "a scan records the first and last positions satisfying a predicate and returns the span between them",
     };
+
+    public static Variation CappedServiceSum { get; } = new()
+    {
+        Concept = typeof(CandidateDominance),
+        Title = "Capped service sum",
+        Change = "each queue member contributes the smaller of its remaining demand and the target member's limit, accumulated in one pass",
+    };
+
+    public static Variation CircularBanQueue { get; } = new()
+    {
+        Concept = typeof(CandidateDominance),
+        Title = "Circular ban queue",
+        Change = "two party queues rotate through the senate, with the earlier index banning the later opponent and re-entering behind it",
+    };
+
+    public static Variation CircularQueueSimulation { get; } = new()
+    {
+        Concept = typeof(CandidateDominance),
+        Title = "Circular queue simulation",
+        Change = "preferences are held in a queue whose front rotates to the back whenever it disagrees with the current stack demand",
+    };
 }
