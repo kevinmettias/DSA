@@ -24,6 +24,11 @@ group under the concept's variations, each named for the order it keeps.
 
 - [Closest Prime Numbers in Range](https://leetcode.com/problems/closest-prime-numbers-in-range/) · [study page](../Problems/closest-prime-numbers-in-range.md)
 
+### Bounded split counting
+
+- [Distribute Candies Among Children I](https://leetcode.com/problems/distribute-candies-among-children-i/) · [study page](../Problems/distribute-candies-among-children-i.md)
+- [Distribute Candies Among Children II](https://leetcode.com/problems/distribute-candies-among-children-ii/) · [study page](../Problems/distribute-candies-among-children-ii.md)
+
 ### Budgeted greedy selection
 
 - [Longest Binary Subsequence Less Than or Equal to K](https://leetcode.com/problems/longest-binary-subsequence-less-than-or-equal-to-k/) · [study page](../Problems/longest-binary-subsequence-less-than-or-equal-to-k.md)
@@ -70,9 +75,17 @@ group under the concept's variations, each named for the order it keeps.
 
 - [Relative Sort Array](https://leetcode.com/problems/relative-sort-array/) · [study page](../Problems/relative-sort-array.md)
 
+### Deque reveal order
+
+- [Reveal Cards In Increasing Order](https://leetcode.com/problems/reveal-cards-in-increasing-order/) · [study page](../Problems/reveal-cards-in-increasing-order.md)
+
 ### Diagonal zigzag traversal
 
 - [Diagonal Traverse](https://leetcode.com/problems/diagonal-traverse/) · [study page](../Problems/diagonal-traverse.md)
+
+### Digit triple enumeration
+
+- [Finding 3-Digit Even Numbers](https://leetcode.com/problems/finding-3-digit-even-numbers/) · [study page](../Problems/finding-3-digit-even-numbers.md)
 
 ### Dimension-swap traversal
 
@@ -81,6 +94,14 @@ group under the concept's variations, each named for the order it keeps.
 ### Direction-vector simulation
 
 - [Robot Bounded In Circle](https://leetcode.com/problems/robot-bounded-in-circle/) · [study page](../Problems/robot-bounded-in-circle.md)
+
+### Divide-conquer merge sort
+
+- [Sort an Array](https://leetcode.com/problems/sort-an-array/) · [study page](../Problems/sort-an-array.md)
+
+### Divisibility rank selection
+
+- [Minimum Deletions to Make Array Divisible](https://leetcode.com/problems/minimum-deletions-to-make-array-divisible/) · [study page](../Problems/minimum-deletions-to-make-array-divisible.md)
 
 ### Divisor pair enumeration
 
@@ -99,6 +120,10 @@ group under the concept's variations, each named for the order it keeps.
 ### First-last predicate span
 
 - [Maximum Prime Difference](https://leetcode.com/problems/maximum-prime-difference/) · [study page](../Problems/maximum-prime-difference.md)
+
+### Fisher-Yates shuffle
+
+- [Shuffle an Array](https://leetcode.com/problems/shuffle-an-array/) · [study page](../Problems/shuffle-an-array.md)
 
 ### Flatten-sort-rebuild
 
@@ -150,6 +175,10 @@ group under the concept's variations, each named for the order it keeps.
 - [Sum of Total Strength of Wizards](https://leetcode.com/problems/sum-of-total-strength-of-wizards/) · [study page](../Problems/sum-of-total-strength-of-wizards.md)
 - [Trapping Rain Water](https://leetcode.com/problems/trapping-rain-water/) · [study page](../Problems/trapping-rain-water.md)
 
+### Index transform mapping
+
+- [Transformed Array](https://leetcode.com/problems/transformed-array/) · [study page](../Problems/transformed-array.md)
+
 ### Interval boundary sweep
 
 - [Partition Labels](https://leetcode.com/problems/partition-labels/) · [study page](../Problems/partition-labels.md)
@@ -162,6 +191,10 @@ group under the concept's variations, each named for the order it keeps.
 ### Keyed sum merge
 
 - [Merge Similar Items](https://leetcode.com/problems/merge-similar-items/) · [study page](../Problems/merge-similar-items.md)
+
+### Keyed table aggregation
+
+- [Display Table of Food Orders in a Restaurant](https://leetcode.com/problems/display-table-of-food-orders-in-a-restaurant/) · [study page](../Problems/display-table-of-food-orders-in-a-restaurant.md)
 
 ### Length-aligned walk
 
@@ -270,6 +303,11 @@ group under the concept's variations, each named for the order it keeps.
 
 - [Shortest Unsorted Continuous Subarray](https://leetcode.com/problems/shortest-unsorted-continuous-subarray/) · [study page](../Problems/shortest-unsorted-continuous-subarray.md)
 
+### Reservoir sampling pick
+
+- [Linked List Random Node](https://leetcode.com/problems/linked-list-random-node/) · [study page](../Problems/linked-list-random-node.md)
+- [Random Pick Index](https://leetcode.com/problems/random-pick-index/) · [study page](../Problems/random-pick-index.md)
+
 ### Reverse stamp elimination
 
 - [Stamping The Sequence](https://leetcode.com/problems/stamping-the-sequence/) · [study page](../Problems/stamping-the-sequence.md)
@@ -281,6 +319,10 @@ group under the concept's variations, each named for the order it keeps.
 ### Row-column marker scan
 
 - [Set Matrix Zeroes](https://leetcode.com/problems/set-matrix-zeroes/) · [study page](../Problems/set-matrix-zeroes.md)
+
+### Row extremum sum
+
+- [Delete Greatest Value in Each Row](https://leetcode.com/problems/delete-greatest-value-in-each-row/) · [study page](../Problems/delete-greatest-value-in-each-row.md)
 
 ### Row-major reshape
 

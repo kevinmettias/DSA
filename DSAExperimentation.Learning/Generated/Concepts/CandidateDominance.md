@@ -177,6 +177,16 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= left <= right <= 10^6
   - `ClosestPrimesBySieve` [no role] — judged 95, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+### Bounded split counting
+
+- **[Distribute Candies Among Children I](../Problems/distribute-candies-among-children-i.md)** (`distribute-candies-among-children-i`)
+  - constraints: 1 <= n <= 50; 1 <= limit <= 50
+  - `CountWaysByInclusionExclusion` [no role] — judged 71, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Distribute Candies Among Children II](../Problems/distribute-candies-among-children-ii.md)** (`distribute-candies-among-children-ii`)
+  - constraints: 1 <= n <= 10^6; 1 <= limit <= 10^6
+  - `CountWaysByInclusionExclusion` [no role] — judged 90, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 ### Budgeted greedy selection
 
 - **[Longest Binary Subsequence Less Than or Equal to K](../Problems/longest-binary-subsequence-less-than-or-equal-to-k.md)** (`longest-binary-subsequence-less-than-or-equal-to-k`)
@@ -251,11 +261,23 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= arr1.length, arr2.length <= 1000; 0 <= arr1[i], arr2[i] <= 1000; All the elements of arr2 are distinct.; Each arr2[i] is in arr1.
   - `RelativeSortByHashMapMergeSort` [no role] — judged 127, differential 0, execution only 0, not applicable 0, skipped 2, failed 0
 
+### Deque reveal order
+
+- **[Reveal Cards In Increasing Order](../Problems/reveal-cards-in-increasing-order.md)** (`reveal-cards-in-increasing-order`)
+  - constraints: 1 <= deck.length <= 1000; 1 <= deck[i] <= 10^6; All the values of deck are unique.
+  - `DeckRevealedIncreasingByQueueRotation` [no role] — judged 74, differential 0, execution only 0, not applicable 0, skipped 3, failed 0
+
 ### Diagonal zigzag traversal
 
 - **[Diagonal Traverse](../Problems/diagonal-traverse.md)** (`diagonal-traverse`)
   - constraints: m == mat.length; n == mat[i].length; 1 <= m, n <= 10^4; 1 <= m * n <= 10^4; -10^5 <= mat[i][j] <= 10^5
   - `FindDiagonalOrderByDirectionToggle` [no role] — judged 62, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+### Digit triple enumeration
+
+- **[Finding 3-Digit Even Numbers](../Problems/finding-3-digit-even-numbers.md)** (`finding-3-digit-even-numbers`)
+  - constraints: 3 <= digits.length <= 100; 0 <= digits[i] <= 9
+  - `FindEvenNumbersBySetDedupe` [no role] — judged 91, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Dimension-swap traversal
 
@@ -268,6 +290,18 @@ strategies whose code reaches it, or both.
 - **[Robot Bounded In Circle](../Problems/robot-bounded-in-circle.md)** (`robot-bounded-in-circle`)
   - constraints: 1 <= instructions.length <= 100; instructions[i] is 'G', 'L' or, 'R'.
   - `IsRobotBoundedByDirectionSwitch` [no role] — judged 140, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+### Divide-conquer merge sort
+
+- **[Sort an Array](../Problems/sort-an-array.md)** (`sort-an-array`)
+  - constraints: 1 <= nums.length <= 5 * 10^4; -5 * 10^4 <= nums[i] <= 5 * 10^4
+  - `SortArrayByMergeSort` [no role] — judged 7, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+### Divisibility rank selection
+
+- **[Minimum Deletions to Make Array Divisible](../Problems/minimum-deletions-to-make-array-divisible.md)** (`minimum-deletions-to-make-array-divisible`)
+  - constraints: 1 <= nums.length, numsDivide.length <= 10^5; 1 <= nums[i], numsDivide[i] <= 10^9
+  - `MinDeletionsByMergeSort` [no role] — judged 153, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Divisor pair enumeration
 
@@ -300,6 +334,12 @@ strategies whose code reaches it, or both.
 - **[Maximum Prime Difference](../Problems/maximum-prime-difference.md)** (`maximum-prime-difference`)
   - constraints: 1 <= nums.length <= 3 * 10^5; 1 <= nums[i] <= 100; The input is generated such that the number of prime numbers in the nums is at least one.
   - `MaxDistanceByEndpointScanWithSieve` [no role] — judged 37, differential 0, execution only 0, not applicable 0, skipped 16, failed 0
+
+### Fisher-Yates shuffle
+
+- **[Shuffle an Array](../Problems/shuffle-an-array.md)** (`shuffle-an-array`)
+  - constraints: 1 <= nums.length <= 50; -10^6 <= nums[i] <= 10^6; All the elements of nums are unique.; At most 10^4 calls in total will be made to reset and shuffle.
+  - `CreateByFisherYatesDynamicArray` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Flatten-sort-rebuild
 
@@ -431,6 +471,12 @@ strategies whose code reaches it, or both.
   - constraints: n == height.length; 1 <= n <= 2 * 10^4; 0 <= height[i] <= 10^5
   - `TrapByMonotonicStack` [no role] — judged 128, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+### Index transform mapping
+
+- **[Transformed Array](../Problems/transformed-array.md)** (`transformed-array`)
+  - constraints: 1 <= nums.length <= 100; -100 <= nums[i] <= 100
+  - `TransformByModuloWalk` [no role] — judged 115, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 ### Interval boundary sweep
 
 - **[Partition Labels](../Problems/partition-labels.md)** (`partition-labels`)
@@ -452,6 +498,12 @@ strategies whose code reaches it, or both.
 - **[Merge Similar Items](../Problems/merge-similar-items.md)** (`merge-similar-items`)
   - constraints: 1 <= items1.length, items2.length <= 1000; items1[i].length == items2[i].length == 2; 1 <= valuei, weighti <= 1000; Each valuei in items1 is unique.; Each valuei in items2 is unique.
   - `MergeByHashMapAndMergeSort` [no role] — judged 96, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+### Keyed table aggregation
+
+- **[Display Table of Food Orders in a Restaurant](../Problems/display-table-of-food-orders-in-a-restaurant.md)** (`display-table-of-food-orders-in-a-restaurant`)
+  - constraints: 1 <= orders.length <= 5 * 10^4; orders[i].length == 3; 1 <= customerNamei.length, foodItemi.length <= 20; customerNamei and foodItemi consist of lowercase and uppercase English letters and the space character.; tableNumberi is a valid integer between 1 and 500.
+  - `DisplayTableByGroupedHashMap` [no role] — judged 53, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Length-aligned walk
 
@@ -711,11 +763,27 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= nums.length <= 10^4; -10^5 <= nums[i] <= 10^5
   - `FindUnsortedSubarrayByMergeSortScan` [no role] — judged 154, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+### Reservoir sampling pick
+
+- **[Linked List Random Node](../Problems/linked-list-random-node.md)** (`linked-list-random-node`)
+  - constraints: The number of nodes in the linked list will be in the range [1, 10^4].; -10^4 <= Node.val <= 10^4; At most 10^4 calls will be made to getRandom.
+  - `CreateByReservoirSampling` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Random Pick Index](../Problems/random-pick-index.md)** (`random-pick-index`)
+  - constraints: 1 <= nums.length <= 2 * 10^4; -2^31 <= nums[i] <= 2^31 - 1; target is an integer from nums.; At most 10^4 calls will be made to pick.
+  - `CreateByReservoirSampling` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 ### Reverse stamp elimination
 
 - **[Stamping The Sequence](../Problems/stamping-the-sequence.md)** (`stamping-the-sequence`)
   - constraints: 1 <= stamp.length <= target.length <= 1000; stamp and target consist of lowercase English letters.
   - `MovesToStampByStackReverse` [no role] — judged 88, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+### Row extremum sum
+
+- **[Delete Greatest Value in Each Row](../Problems/delete-greatest-value-in-each-row.md)** (`delete-greatest-value-in-each-row`)
+  - constraints: m == grid.length; n == grid[i].length; 1 <= m, n <= 50; 1 <= grid[i][j] <= 100
+  - `DeleteGreatestValueByMergeSortColumnMax` [no role] — judged 86, differential 0, execution only 0, not applicable 0, skipped 6, failed 0
 
 ### Row-column count scan
 

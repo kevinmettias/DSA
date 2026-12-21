@@ -688,4 +688,74 @@ internal sealed record CandidateDominance : Concept
         Title = "Direction-vector simulation",
         Change = "instructions move a position along a facing vector that rotates by quarter turns, and the resulting state decides boundedness",
     };
+
+    public static Variation DivideConquerMergeSort { get; } = new()
+    {
+        Concept = typeof(CandidateDominance),
+        Title = "Divide-conquer merge sort",
+        Change = "the array is split in halves, each half is sorted recursively, and the sorted halves are merged in linear time",
+    };
+
+    public static Variation FisherYatesShuffle { get; } = new()
+    {
+        Concept = typeof(CandidateDominance),
+        Title = "Fisher-Yates shuffle",
+        Change = "each position swaps with a uniformly chosen remaining position, producing every permutation with equal probability",
+    };
+
+    public static Variation ReservoirSamplingPick { get; } = new()
+    {
+        Concept = typeof(CandidateDominance),
+        Title = "Reservoir sampling pick",
+        Change = "a single pass keeps a candidate with probability one over the number of qualifying elements seen so far",
+    };
+
+    public static Variation DequeRevealOrder { get; } = new()
+    {
+        Concept = typeof(CandidateDominance),
+        Title = "Deque reveal order",
+        Change = "sorted cards are assigned to positions by simulating the reveal-and-move-to-back process on a deque of indices",
+    };
+
+    public static Variation IndexTransformMapping { get; } = new()
+    {
+        Concept = typeof(CandidateDominance),
+        Title = "Index transform mapping",
+        Change = "each index maps to a transformed index by a step or modulo rule, placing the source value at its destination",
+    };
+
+    public static Variation RowExtremumSum { get; } = new()
+    {
+        Concept = typeof(CandidateDominance),
+        Title = "Row extremum sum",
+        Change = "each row is sorted or scanned so its maximum is selected, and selected row maxima are accumulated",
+    };
+
+    public static Variation DivisibilityRankSelection { get; } = new()
+    {
+        Concept = typeof(CandidateDominance),
+        Title = "Divisibility rank selection",
+        Change = "values are ordered ascending and scanned to find the first prefix whose elements satisfy the divisibility requirement",
+    };
+
+    public static Variation DigitTripleEnumeration { get; } = new()
+    {
+        Concept = typeof(CandidateDominance),
+        Title = "Digit triple enumeration",
+        Change = "three digit positions are chosen from the available digits, deduplicated in a set, and filtered for three-digit even values",
+    };
+
+    public static Variation KeyedTableAggregation { get; } = new()
+    {
+        Concept = typeof(CandidateDominance),
+        Title = "Keyed table aggregation",
+        Change = "orders are grouped into a table keyed by table number and food item, then rows are emitted in numeric key order with per-item counts",
+    };
+
+    public static Variation BoundedSplitCounting { get; } = new()
+    {
+        Concept = typeof(CandidateDominance),
+        Title = "Bounded split counting",
+        Change = "ways to split candies among three children with a per-child cap are counted by enumeration or inclusion-exclusion over the bounded sum",
+    };
 }

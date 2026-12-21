@@ -1004,6 +1004,18 @@ using DSAExperimentation.LeetCode.Solutions.CountServersThatCommunicate;
 using DSAExperimentation.LeetCode.Solutions.TaskSchedulerII;
 using DSAExperimentation.LeetCode.Solutions.MergeTripletsToFormTargetTriplet;
 using DSAExperimentation.LeetCode.Solutions.RobotBoundedInCircle;
+using DSAExperimentation.LeetCode.Solutions.SortAnArray;
+using DSAExperimentation.LeetCode.Solutions.ShuffleAnArray;
+using DSAExperimentation.LeetCode.Solutions.RandomPickIndex;
+using DSAExperimentation.LeetCode.Solutions.LinkedListRandomNode;
+using DSAExperimentation.LeetCode.Solutions.RevealCardsInIncreasingOrder;
+using DSAExperimentation.LeetCode.Solutions.TransformedArray;
+using DSAExperimentation.LeetCode.Solutions.DeleteGreatestValueInEachRow;
+using DSAExperimentation.LeetCode.Solutions.MinimumDeletionsToMakeArrayDivisible;
+using DSAExperimentation.LeetCode.Solutions.Finding3DigitEvenNumbers;
+using DSAExperimentation.LeetCode.Solutions.DisplayTableOfFoodOrdersInARestaurant;
+using DSAExperimentation.LeetCode.Solutions.DistributeCandiesAmongChildrenI;
+using DSAExperimentation.LeetCode.Solutions.DistributeCandiesAmongChildrenII;
 
 namespace DSAExperimentation.Learning.Model;
 
@@ -7866,6 +7878,90 @@ internal static class ProblemSpecializations
             "O(n) time, O(1) space",
             "If one pass returns to the origin or alters the net direction by a nonzero turn, repeated passes form a closed or rotating cycle within bounded distance; otherwise the robot drifts away.",
             "Simulating four passes and checking return to origin trades constant factor for simpler reasoning; coordinate range checks per step require a cycle bound."),
+        CandidateDominanceEntry(
+            typeof(SortAnArraySolution),
+            "Split the array in halves, recursively sort each half, and merge the sorted halves into one ordered array",
+            "Sort an integer array in ascending order",
+            "O(n log n) time, O(n) space for merge buffers",
+            "Merge sort divides the problem into independent halves whose sorted outputs merge in linear time, giving a balanced recursion tree of logarithmic depth.",
+            "Insertion sort is O(n^2) though simple for small inputs; quicksort sorts in place but has quadratic worst case."),
+        CandidateDominanceEntry(
+            typeof(ShuffleAnArraySolution),
+            "For each index from the end downward, swap the value with a uniformly chosen index at or before it to produce a uniform shuffle",
+            "Shuffle an array uniformly at random and restore its original configuration",
+            "O(n) time per shuffle, O(n) space for the working array",
+            "The Fisher-Yates swap chooses each remaining position with equal probability, so every permutation is equally likely without rejection.",
+            "Removing a random element and appending it also yields a uniform shuffle but is O(n^2) with array shifts; sorting by random keys is biased or slower."),
+        CandidateDominanceEntry(
+            typeof(RandomPickIndexSolution),
+            "Scan the array once keeping the target's occurrence at index i with probability one over the count of occurrences seen so far",
+            "Return a uniformly random index of a target value in an array",
+            "O(n) time per pick, O(1) space beyond input",
+            "Reservoir sampling maintains the invariant that each seen occurrence is chosen with equal probability, requiring no precomputed index lists.",
+            "Grouping indices by value into a map allows O(1) pick after O(n) preprocessing; scanning and collecting all indices is O(n) space."),
+        CandidateDominanceEntry(
+            typeof(LinkedListRandomNodeSolution),
+            "Traverse the linked list once, selecting each node into the current pick with probability one over the count of visited nodes",
+            "Return a uniformly random node value from a singly linked list",
+            "O(n) expected time per pick, O(1) extra space",
+            "Reservoir sampling over the nodes guarantees uniform selection with a single traversal and no random-access storage.",
+            "Caching values into a dynamic array gives O(1) expected picks at O(n) space; repeated random traversal probes are less reliable."),
+        CandidateDominanceEntry(
+            typeof(RevealCardsInIncreasingOrderSolution),
+            "Sort the deck and assign values to indices by simulating the reveal-and-move-to-back process on a deque of positions",
+            "Arrange a deck so revealing the top card and moving the next card to the bottom yields increasing order",
+            "O(n log n) time, O(n) space",
+            "The reveal operation rotates the remaining positions predictably, so simulating the index deque while filling sorted values in increasing order inverts the process.",
+            "Trying permutations is factorial; a pointer formula avoids the deque but needs careful boundary handling."),
+        CandidateDominanceEntry(
+            typeof(TransformedArraySolution),
+            "For each index map to the transformed index by stepping cyclically or using modulo arithmetic and copying the value from that source position",
+            "Transform an array by shifting elements according to an index rule",
+            "O(n) time, O(n) space",
+            "The transformation is a fixed permutation of indices, so computing each destination index from modular arithmetic produces the result in one pass.",
+            "Simulating each step sequentially is O(n × steps); in-place cycle permutation uses O(1) space but more bookkeeping."),
+        CandidateDominanceEntry(
+            typeof(DeleteGreatestValueInEachRowSolution),
+            "For each row find the current maximum, sum those row maxima, and remove them; sorting each row ascending makes the column-wise maxima directly readable",
+            "Sum the greatest value removed from each row until the grid is empty",
+            "O(n × m log m) time, O(n × m) space or O(1) after row sorts",
+            "In every round the maximum of each remaining row is removed, and sorting rows aligns each round's selected values in a column so their maxima sum directly.",
+            "Repeatedly scanning each row for its maximum between removals is O(n × m^2); a max heap per row costs extra memory."),
+        CandidateDominanceEntry(
+            typeof(MinimumDeletionsToMakeArrayDivisibleSolution),
+            "Compute the gcd of the divisor array, sort nums, and take the shortest prefix whose every element is divisible by that gcd",
+            "Delete the minimum number of elements so every remaining element is divisible by all divisor values",
+            "O(n log n + m log V) time, O(n) space for the sorted copy",
+            "An element divisible by all divisors must be divisible by their gcd, and because the kept set is a prefix after sorting, the deletion count is the first non-divisible index.",
+            "Filtering all elements and finding the maximum valid prefix without sorting is O(n) but sorting makes the prefix condition explicit."),
+        CandidateDominanceEntry(
+            typeof(Finding3DigitEvenNumbersSolution),
+            "Choose three distinct digit positions whose last digit is even and first digit is non-zero, form the number, deduplicate in a set, and sort the results",
+            "Find all three-digit even numbers that can be formed from the given digits",
+            "O(n^3 + distinct log distinct) time, O(distinct) space",
+            "Enumerating ordered position triples covers every valid arrangement, the leading and trailing constraints filter invalid forms, and a set removes duplicates caused by repeated digits.",
+            "Sorting digits and using a nested loop with early exit improves constants; generating all numbers then filtering adds work."),
+        CandidateDominanceEntry(
+            typeof(DisplayTableOfFoodOrdersInARestaurantSolution),
+            "Group orders by table number and food item in a map, collect the sorted food list, and emit each table row with counts in food order",
+            "Format restaurant orders as a table with food items as columns and tables as rows",
+            "O(orders + tables × items) time, O(tables × items) space for counts",
+            "A keyed map accumulates (table, item) counts in one pass, after which sorted keys define row and column order for the output table.",
+            "Rescanning all orders for every table-item cell is O(orders × tables × items); grouping first avoids repeated scans."),
+        CandidateDominanceEntry(
+            typeof(DistributeCandiesAmongChildrenISolution),
+            "Enumerate first and second child amounts up to the cap and count non-negative third-child remainders also within the cap",
+            "Count ways to distribute candies among three children with each child receiving at most a limit",
+            "O(limit^2) time, O(1) space",
+            "Fixing two children's allocations determines the third, so bounded enumeration counts exactly the valid triples.",
+            "Inclusion-exclusion over bounded compositions counts the same triples in O(1) time; generating functions formalize the same identity."),
+        CandidateDominanceEntry(
+            typeof(DistributeCandiesAmongChildrenIISolution),
+            "Count bounded triples by inclusion-exclusion over the unconstrained composition count, subtracting cases where one or more children exceed the limit",
+            "Count ways to distribute candies among three children with each child receiving at most a limit",
+            "O(1) time, O(1) space",
+            "Unbounded nonnegative triples summing to n form a stars-and-bars count, and inclusion-exclusion removes triples where a child exceeds the limit.",
+            "Nested enumeration is O(limit^2) and too slow for large values; iterative summation over one child is O(n)."),
         BoundaryEntry(
             typeof(HouseRobberIVSolution),
             "Binary search the smallest capability cap for which a greedy left-to-right scan can choose at least requiredHouseCount non-adjacent affordable houses",

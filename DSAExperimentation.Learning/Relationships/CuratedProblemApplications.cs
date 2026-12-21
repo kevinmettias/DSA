@@ -992,6 +992,18 @@ using DSAExperimentation.LeetCode.Solutions.CountServersThatCommunicate;
 using DSAExperimentation.LeetCode.Solutions.TaskSchedulerII;
 using DSAExperimentation.LeetCode.Solutions.MergeTripletsToFormTargetTriplet;
 using DSAExperimentation.LeetCode.Solutions.RobotBoundedInCircle;
+using DSAExperimentation.LeetCode.Solutions.SortAnArray;
+using DSAExperimentation.LeetCode.Solutions.ShuffleAnArray;
+using DSAExperimentation.LeetCode.Solutions.RandomPickIndex;
+using DSAExperimentation.LeetCode.Solutions.LinkedListRandomNode;
+using DSAExperimentation.LeetCode.Solutions.RevealCardsInIncreasingOrder;
+using DSAExperimentation.LeetCode.Solutions.TransformedArray;
+using DSAExperimentation.LeetCode.Solutions.DeleteGreatestValueInEachRow;
+using DSAExperimentation.LeetCode.Solutions.MinimumDeletionsToMakeArrayDivisible;
+using DSAExperimentation.LeetCode.Solutions.Finding3DigitEvenNumbers;
+using DSAExperimentation.LeetCode.Solutions.DisplayTableOfFoodOrdersInARestaurant;
+using DSAExperimentation.LeetCode.Solutions.DistributeCandiesAmongChildrenI;
+using DSAExperimentation.LeetCode.Solutions.DistributeCandiesAmongChildrenII;
 using DSAExperimentation.Learning.Concepts;
 using DSAExperimentation.Learning.Model;
 
@@ -3338,6 +3350,30 @@ internal static class CuratedProblemApplications
         "DSAExperimentation.LeetCode.Solutions/MergeTripletsToFormTargetTriplet/MergeTripletsToFormTargetTripletSolution.cs";
     private const string RobotBoundedSource =
         "DSAExperimentation.LeetCode.Solutions/RobotBoundedInCircle/RobotBoundedInCircleSolution.cs";
+    private const string SortArraySource =
+        "DSAExperimentation.LeetCode.Solutions/SortAnArray/SortAnArraySolution.cs";
+    private const string ShuffleArraySource =
+        "DSAExperimentation.LeetCode.Solutions/ShuffleAnArray/ShuffleAnArraySolution.cs";
+    private const string RandomPickIndexSource =
+        "DSAExperimentation.LeetCode.Solutions/RandomPickIndex/RandomPickIndexSolution.cs";
+    private const string LinkedListRandomSource =
+        "DSAExperimentation.LeetCode.Solutions/LinkedListRandomNode/LinkedListRandomNodeSolution.cs";
+    private const string RevealCardsSource =
+        "DSAExperimentation.LeetCode.Solutions/RevealCardsInIncreasingOrder/RevealCardsInIncreasingOrderSolution.cs";
+    private const string TransformedArraySource =
+        "DSAExperimentation.LeetCode.Solutions/TransformedArray/TransformedArraySolution.cs";
+    private const string DeleteGreatestRowSource =
+        "DSAExperimentation.LeetCode.Solutions/DeleteGreatestValueInEachRow/DeleteGreatestValueInEachRowSolution.cs";
+    private const string MinimumDeletionsDivisibleSource =
+        "DSAExperimentation.LeetCode.Solutions/MinimumDeletionsToMakeArrayDivisible/MinimumDeletionsToMakeArrayDivisibleSolution.cs";
+    private const string ThreeDigitEvenSource =
+        "DSAExperimentation.LeetCode.Solutions/Finding3DigitEvenNumbers/Finding3DigitEvenNumbersSolution.cs";
+    private const string DisplayTableSource =
+        "DSAExperimentation.LeetCode.Solutions/DisplayTableOfFoodOrdersInARestaurant/DisplayTableOfFoodOrdersInARestaurantSolution.cs";
+    private const string CandiesAmongISource =
+        "DSAExperimentation.LeetCode.Solutions/DistributeCandiesAmongChildrenI/DistributeCandiesAmongChildrenISolution.cs";
+    private const string CandiesAmongIISource =
+        "DSAExperimentation.LeetCode.Solutions/DistributeCandiesAmongChildrenII/DistributeCandiesAmongChildrenIISolution.cs";
 
     internal static IReadOnlyList<Relationship> All { get; } =
     [
@@ -8765,6 +8801,74 @@ internal static class CuratedProblemApplications
             typeof(CandidateDominance),
             CandidateDominance.DirectionVectorSimulation,
             RobotBoundedSource),
+        Relationship.ReducesTo(
+            (typeof(SortAnArraySolution), nameof(SortAnArraySolution.SortArrayByMergeSort)),
+            typeof(CandidateDominance),
+            CandidateDominance.DivideConquerMergeSort,
+            SortArraySource),
+        Relationship.ReducesTo(
+            (typeof(ShuffleAnArraySolution), nameof(ShuffleAnArraySolution.CreateByFisherYatesDynamicArray)),
+            typeof(CandidateDominance),
+            CandidateDominance.FisherYatesShuffle,
+            ShuffleArraySource),
+        Relationship.ReducesTo(
+            (typeof(RandomPickIndexSolution), nameof(RandomPickIndexSolution.CreateByReservoirSampling)),
+            typeof(CandidateDominance),
+            CandidateDominance.ReservoirSamplingPick,
+            RandomPickIndexSource),
+        Relationship.ReducesTo(
+            (typeof(LinkedListRandomNodeSolution),
+                nameof(LinkedListRandomNodeSolution.CreateByReservoirSampling)),
+            typeof(CandidateDominance),
+            CandidateDominance.ReservoirSamplingPick,
+            LinkedListRandomSource),
+        Relationship.ReducesTo(
+            (typeof(RevealCardsInIncreasingOrderSolution),
+                nameof(RevealCardsInIncreasingOrderSolution.DeckRevealedIncreasingByQueueRotation)),
+            typeof(CandidateDominance),
+            CandidateDominance.DequeRevealOrder,
+            RevealCardsSource),
+        Relationship.ReducesTo(
+            (typeof(TransformedArraySolution), nameof(TransformedArraySolution.TransformByModuloWalk)),
+            typeof(CandidateDominance),
+            CandidateDominance.IndexTransformMapping,
+            TransformedArraySource),
+        Relationship.ReducesTo(
+            (typeof(DeleteGreatestValueInEachRowSolution),
+                nameof(DeleteGreatestValueInEachRowSolution.DeleteGreatestValueByMergeSortColumnMax)),
+            typeof(CandidateDominance),
+            CandidateDominance.RowExtremumSum,
+            DeleteGreatestRowSource),
+        Relationship.ReducesTo(
+            (typeof(MinimumDeletionsToMakeArrayDivisibleSolution),
+                nameof(MinimumDeletionsToMakeArrayDivisibleSolution.MinDeletionsByMergeSort)),
+            typeof(CandidateDominance),
+            CandidateDominance.DivisibilityRankSelection,
+            MinimumDeletionsDivisibleSource),
+        Relationship.ReducesTo(
+            (typeof(Finding3DigitEvenNumbersSolution),
+                nameof(Finding3DigitEvenNumbersSolution.FindEvenNumbersBySetDedupe)),
+            typeof(CandidateDominance),
+            CandidateDominance.DigitTripleEnumeration,
+            ThreeDigitEvenSource),
+        Relationship.ReducesTo(
+            (typeof(DisplayTableOfFoodOrdersInARestaurantSolution),
+                nameof(DisplayTableOfFoodOrdersInARestaurantSolution.DisplayTableByGroupedHashMap)),
+            typeof(CandidateDominance),
+            CandidateDominance.KeyedTableAggregation,
+            DisplayTableSource),
+        Relationship.ReducesTo(
+            (typeof(DistributeCandiesAmongChildrenISolution),
+                nameof(DistributeCandiesAmongChildrenISolution.CountWaysByInclusionExclusion)),
+            typeof(CandidateDominance),
+            CandidateDominance.BoundedSplitCounting,
+            CandiesAmongISource),
+        Relationship.ReducesTo(
+            (typeof(DistributeCandiesAmongChildrenIISolution),
+                nameof(DistributeCandiesAmongChildrenIISolution.CountWaysByInclusionExclusion)),
+            typeof(CandidateDominance),
+            CandidateDominance.BoundedSplitCounting,
+            CandiesAmongIISource),
     ];
 
     private static Relationship Memoized(

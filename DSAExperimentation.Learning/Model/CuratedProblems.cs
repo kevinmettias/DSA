@@ -992,6 +992,18 @@ using DSAExperimentation.LeetCode.Solutions.CountServersThatCommunicate;
 using DSAExperimentation.LeetCode.Solutions.TaskSchedulerII;
 using DSAExperimentation.LeetCode.Solutions.MergeTripletsToFormTargetTriplet;
 using DSAExperimentation.LeetCode.Solutions.RobotBoundedInCircle;
+using DSAExperimentation.LeetCode.Solutions.SortAnArray;
+using DSAExperimentation.LeetCode.Solutions.ShuffleAnArray;
+using DSAExperimentation.LeetCode.Solutions.RandomPickIndex;
+using DSAExperimentation.LeetCode.Solutions.LinkedListRandomNode;
+using DSAExperimentation.LeetCode.Solutions.RevealCardsInIncreasingOrder;
+using DSAExperimentation.LeetCode.Solutions.TransformedArray;
+using DSAExperimentation.LeetCode.Solutions.DeleteGreatestValueInEachRow;
+using DSAExperimentation.LeetCode.Solutions.MinimumDeletionsToMakeArrayDivisible;
+using DSAExperimentation.LeetCode.Solutions.Finding3DigitEvenNumbers;
+using DSAExperimentation.LeetCode.Solutions.DisplayTableOfFoodOrdersInARestaurant;
+using DSAExperimentation.LeetCode.Solutions.DistributeCandiesAmongChildrenI;
+using DSAExperimentation.LeetCode.Solutions.DistributeCandiesAmongChildrenII;
 
 namespace DSAExperimentation.Learning.Model;
 
@@ -1999,5 +2011,17 @@ internal static class CuratedProblems
         typeof(TaskSchedulerIISolution),
         typeof(MergeTripletsToFormTargetTripletSolution),
         typeof(RobotBoundedInCircleSolution),
+        typeof(SortAnArraySolution),
+        typeof(ShuffleAnArraySolution),
+        typeof(RandomPickIndexSolution),
+        typeof(LinkedListRandomNodeSolution),
+        typeof(RevealCardsInIncreasingOrderSolution),
+        typeof(TransformedArraySolution),
+        typeof(DeleteGreatestValueInEachRowSolution),
+        typeof(MinimumDeletionsToMakeArrayDivisibleSolution),
+        typeof(Finding3DigitEvenNumbersSolution),
+        typeof(DisplayTableOfFoodOrdersInARestaurantSolution),
+        typeof(DistributeCandiesAmongChildrenISolution),
+        typeof(DistributeCandiesAmongChildrenIISolution),
     ];
 }
