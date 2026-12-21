@@ -344,6 +344,18 @@ using DSAExperimentation.LeetCode.Solutions.CountPrefixAndSuffixPairsII;
 using DSAExperimentation.LeetCode.Solutions.WordsWithinTwoEditsOfDictionary;
 using DSAExperimentation.LeetCode.Solutions.CountPairsWithXorInARange;
 using DSAExperimentation.LeetCode.Solutions.MaximumStrongPairXORII;
+using DSAExperimentation.LeetCode.Solutions.DesignTwitter;
+using DSAExperimentation.LeetCode.Solutions.DesignTaskManager;
+using DSAExperimentation.LeetCode.Solutions.DesignEventManager;
+using DSAExperimentation.LeetCode.Solutions.DesignANumberContainerSystem;
+using DSAExperimentation.LeetCode.Solutions.DesignAFoodRatingSystem;
+using DSAExperimentation.LeetCode.Solutions.StockPriceFluctuation;
+using DSAExperimentation.LeetCode.Solutions.MostFrequentIds;
+using DSAExperimentation.LeetCode.Solutions.SequentiallyOrdinalRankTracker;
+using DSAExperimentation.LeetCode.Solutions.MeetingRoomsIII;
+using DSAExperimentation.LeetCode.Solutions.MinimumPairRemovalToSortArrayII;
+using DSAExperimentation.LeetCode.Solutions.KthLargestElementInAStream;
+using DSAExperimentation.LeetCode.Solutions.TopKFrequentWords;
 using DSAExperimentation.LeetCode.Solutions.IPO;
 using DSAExperimentation.LeetCode.Solutions.KClosestPointsToOrigin;
 using DSAExperimentation.LeetCode.Solutions.KthLargestElement;
@@ -731,5 +743,17 @@ internal static class CuratedProblems
         typeof(WordsWithinTwoEditsOfDictionarySolution),
         typeof(CountPairsWithXorInARangeSolution),
         typeof(MaximumStrongPairXORIISolution),
+        typeof(DesignTwitterSolution),
+        typeof(DesignTaskManagerSolution),
+        typeof(DesignEventManagerSolution),
+        typeof(DesignANumberContainerSystemSolution),
+        typeof(DesignAFoodRatingSystemSolution),
+        typeof(StockPriceFluctuationSolution),
+        typeof(MostFrequentIdsSolution),
+        typeof(SequentiallyOrdinalRankTrackerSolution),
+        typeof(MeetingRoomsIIISolution),
+        typeof(MinimumPairRemovalToSortArrayIISolution),
+        typeof(KthLargestElementInAStreamSolution),
+        typeof(TopKFrequentWordsSolution),
     ];
 }

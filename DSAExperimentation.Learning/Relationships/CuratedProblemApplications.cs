@@ -344,6 +344,18 @@ using DSAExperimentation.LeetCode.Solutions.CountPrefixAndSuffixPairsII;
 using DSAExperimentation.LeetCode.Solutions.WordsWithinTwoEditsOfDictionary;
 using DSAExperimentation.LeetCode.Solutions.CountPairsWithXorInARange;
 using DSAExperimentation.LeetCode.Solutions.MaximumStrongPairXORII;
+using DSAExperimentation.LeetCode.Solutions.DesignTwitter;
+using DSAExperimentation.LeetCode.Solutions.DesignTaskManager;
+using DSAExperimentation.LeetCode.Solutions.DesignEventManager;
+using DSAExperimentation.LeetCode.Solutions.DesignANumberContainerSystem;
+using DSAExperimentation.LeetCode.Solutions.DesignAFoodRatingSystem;
+using DSAExperimentation.LeetCode.Solutions.StockPriceFluctuation;
+using DSAExperimentation.LeetCode.Solutions.MostFrequentIds;
+using DSAExperimentation.LeetCode.Solutions.SequentiallyOrdinalRankTracker;
+using DSAExperimentation.LeetCode.Solutions.MeetingRoomsIII;
+using DSAExperimentation.LeetCode.Solutions.MinimumPairRemovalToSortArrayII;
+using DSAExperimentation.LeetCode.Solutions.KthLargestElementInAStream;
+using DSAExperimentation.LeetCode.Solutions.TopKFrequentWords;
 using DSAExperimentation.LeetCode.Solutions.IPO;
 using DSAExperimentation.LeetCode.Solutions.KClosestPointsToOrigin;
 using DSAExperimentation.LeetCode.Solutions.KthLargestElement;
@@ -1436,6 +1448,30 @@ internal static class CuratedProblemApplications
         "DSAExperimentation.LeetCode.Solutions/CountPairsWithXorInARange/CountPairsWithXorInARangeSolution.cs";
     private const string StrongPairXorIISource =
         "DSAExperimentation.LeetCode.Solutions/MaximumStrongPairXORII/MaximumStrongPairXORIISolution.cs";
+    private const string DesignTwitterSource =
+        "DSAExperimentation.LeetCode.Solutions/DesignTwitter/DesignTwitterSolution.cs";
+    private const string DesignTaskManagerSource =
+        "DSAExperimentation.LeetCode.Solutions/DesignTaskManager/DesignTaskManagerSolution.cs";
+    private const string DesignEventManagerSource =
+        "DSAExperimentation.LeetCode.Solutions/DesignEventManager/DesignEventManagerSolution.cs";
+    private const string DesignNumberContainerSource =
+        "DSAExperimentation.LeetCode.Solutions/DesignANumberContainerSystem/DesignANumberContainerSystemSolution.cs";
+    private const string DesignFoodRatingSource =
+        "DSAExperimentation.LeetCode.Solutions/DesignAFoodRatingSystem/DesignAFoodRatingSystemSolution.cs";
+    private const string StockPriceSource =
+        "DSAExperimentation.LeetCode.Solutions/StockPriceFluctuation/StockPriceFluctuationSolution.cs";
+    private const string MostFrequentIdsSource =
+        "DSAExperimentation.LeetCode.Solutions/MostFrequentIds/MostFrequentIdsSolution.cs";
+    private const string RankTrackerSource =
+        "DSAExperimentation.LeetCode.Solutions/SequentiallyOrdinalRankTracker/SequentiallyOrdinalRankTrackerSolution.cs";
+    private const string MeetingRoomsIIISource =
+        "DSAExperimentation.LeetCode.Solutions/MeetingRoomsIII/MeetingRoomsIIISolution.cs";
+    private const string PairRemovalSource =
+        "DSAExperimentation.LeetCode.Solutions/MinimumPairRemovalToSortArrayII/MinimumPairRemovalToSortArrayIISolution.cs";
+    private const string KthLargestStreamSource =
+        "DSAExperimentation.LeetCode.Solutions/KthLargestElementInAStream/KthLargestElementInAStreamSolution.cs";
+    private const string TopKFrequentWordsSource =
+        "DSAExperimentation.LeetCode.Solutions/TopKFrequentWords/TopKFrequentWordsSolution.cs";
 
     internal static IReadOnlyList<Relationship> All { get; } =
     [
@@ -3336,6 +3372,73 @@ internal static class CuratedProblemApplications
                 nameof(MaximumStrongPairXORIISolution.MaximumStrongPairXorBySlidingWindow)),
             PrefixKeyIndex.FixedDepthBitKey,
             StrongPairXorIISource),
+
+        Relationship.ReducesTo(
+            (typeof(DesignTwitterSolution), nameof(DesignTwitterSolution.CreateByHeapKWayMerge)),
+            typeof(PriorityQueue),
+            PriorityQueue.MergedStreams,
+            DesignTwitterSource),
+        Relationship.ReducesTo(
+            (typeof(DesignTaskManagerSolution), nameof(DesignTaskManagerSolution.CreateByLazyDeletionHeap)),
+            typeof(PriorityQueue),
+            PriorityQueue.LazyRemoval,
+            DesignTaskManagerSource),
+        Relationship.ReducesTo(
+            (typeof(DesignEventManagerSolution), nameof(DesignEventManagerSolution.CreateByLazyDeletionHeap)),
+            typeof(PriorityQueue),
+            PriorityQueue.LazyRemoval,
+            DesignEventManagerSource),
+        Relationship.ReducesTo(
+            (typeof(DesignANumberContainerSystemSolution),
+                nameof(DesignANumberContainerSystemSolution.CreateByLazyDeletionHeap)),
+            typeof(PriorityQueue),
+            PriorityQueue.LazyRemoval,
+            DesignNumberContainerSource),
+        Relationship.ReducesTo(
+            (typeof(DesignAFoodRatingSystemSolution),
+                nameof(DesignAFoodRatingSystemSolution.CreateByLazyDeletionHeap)),
+            typeof(PriorityQueue),
+            PriorityQueue.LazyRemoval,
+            DesignFoodRatingSource),
+        Relationship.ReducesTo(
+            (typeof(StockPriceFluctuationSolution),
+                nameof(StockPriceFluctuationSolution.CreateByLazyDeletionTwoHeaps)),
+            typeof(PriorityQueue),
+            PriorityQueue.LazyRemoval,
+            StockPriceSource),
+        Relationship.ReducesTo(
+            (typeof(MostFrequentIdsSolution), nameof(MostFrequentIdsSolution.MostFrequentCountsByLazyHeap)),
+            typeof(PriorityQueue),
+            PriorityQueue.LazyRemoval,
+            MostFrequentIdsSource),
+        Relationship.ReducesTo(
+            (typeof(SequentiallyOrdinalRankTrackerSolution),
+                nameof(SequentiallyOrdinalRankTrackerSolution.CreateByTwoHeaps)),
+            typeof(PriorityQueue),
+            PriorityQueue.TwoSidedBalance,
+            RankTrackerSource),
+        Relationship.ReducesTo(
+            (typeof(MeetingRoomsIIISolution), nameof(MeetingRoomsIIISolution.MostBookedByTwoHeapPool)),
+            typeof(PriorityQueue),
+            PriorityQueue.GreedyExtraction,
+            MeetingRoomsIIISource),
+        Relationship.ReducesTo(
+            (typeof(MinimumPairRemovalToSortArrayIISolution),
+                nameof(MinimumPairRemovalToSortArrayIISolution.MinOperationsByLazyHeap)),
+            typeof(PriorityQueue),
+            PriorityQueue.LazyRemoval,
+            PairRemovalSource),
+        Relationship.ReducesTo(
+            (typeof(KthLargestElementInAStreamSolution),
+                nameof(KthLargestElementInAStreamSolution.CreateBySizeKMinHeap)),
+            typeof(PriorityQueue),
+            PriorityQueue.BoundedSelection,
+            KthLargestStreamSource),
+        Relationship.ReducesTo(
+            (typeof(TopKFrequentWordsSolution), nameof(TopKFrequentWordsSolution.TopKFrequentByMinHeap)),
+            typeof(PriorityQueue),
+            PriorityQueue.BoundedSelection,
+            TopKFrequentWordsSource),
     ];
 
     private static Relationship Memoized(

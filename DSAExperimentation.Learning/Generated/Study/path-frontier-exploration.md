@@ -63,8 +63,10 @@ it keeps.
 ### Bounded selection
 
 - [K Closest Points to Origin](https://leetcode.com/problems/k-closest-points-to-origin/) · [study page](../Problems/k-closest-points-to-origin.md)
+- [Kth Largest Element in a Stream](https://leetcode.com/problems/kth-largest-element-in-a-stream/) · [study page](../Problems/kth-largest-element-in-a-stream.md)
 - [Kth Largest Element in an Array](https://leetcode.com/problems/kth-largest-element-in-an-array/) · [study page](../Problems/kth-largest-element-in-an-array.md)
 - [Top K Frequent Elements](https://leetcode.com/problems/top-k-frequent-elements/) · [study page](../Problems/top-k-frequent-elements.md)
+- [Top K Frequent Words](https://leetcode.com/problems/top-k-frequent-words/) · [study page](../Problems/top-k-frequent-words.md)
 
 ### Delayed re-entry
 
@@ -74,6 +76,7 @@ it keeps.
 
 - [IPO](https://leetcode.com/problems/ipo/) · [study page](../Problems/ipo.md)
 - [Last Stone Weight](https://leetcode.com/problems/last-stone-weight/) · [study page](../Problems/last-stone-weight.md)
+- [Meeting Rooms III](https://leetcode.com/problems/meeting-rooms-iii/) · [study page](../Problems/meeting-rooms-iii.md)
 - [Sort Characters By Frequency](https://leetcode.com/problems/sort-characters-by-frequency/) · [study page](../Problems/sort-characters-by-frequency.md)
 
 ### Keyed priorities
@@ -82,16 +85,25 @@ it keeps.
 
 ### Lazy removal
 
+- [Design Event Manager](https://leetcode.com/problems/design-event-manager/) · [study page](../Problems/design-event-manager.md)
+- [Design Task Manager](https://leetcode.com/problems/design-task-manager/) · [study page](../Problems/design-task-manager.md)
+- [Design a Food Rating System](https://leetcode.com/problems/design-a-food-rating-system/) · [study page](../Problems/design-a-food-rating-system.md)
+- [Design a Number Container System](https://leetcode.com/problems/design-a-number-container-system/) · [study page](../Problems/design-a-number-container-system.md)
+- [Minimum Pair Removal to Sort Array II](https://leetcode.com/problems/minimum-pair-removal-to-sort-array-ii/) · [study page](../Problems/minimum-pair-removal-to-sort-array-ii.md)
+- [Most Frequent IDs](https://leetcode.com/problems/most-frequent-ids/) · [study page](../Problems/most-frequent-ids.md)
 - [Sliding Window Median](https://leetcode.com/problems/sliding-window-median/) · [study page](../Problems/sliding-window-median.md)
+- [Stock Price Fluctuation ](https://leetcode.com/problems/stock-price-fluctuation/) · [study page](../Problems/stock-price-fluctuation.md)
 - [The Skyline Problem](https://leetcode.com/problems/the-skyline-problem/) · [study page](../Problems/the-skyline-problem.md)
 
 ### Merged streams
 
+- [Design Twitter](https://leetcode.com/problems/design-twitter/) · [study page](../Problems/design-twitter.md)
 - [Merge k Sorted Lists](https://leetcode.com/problems/merge-k-sorted-lists/) · [study page](../Problems/merge-k-sorted-lists.md)
 
 ### Two-sided balance
 
 - [Find Median from Data Stream](https://leetcode.com/problems/find-median-from-data-stream/) · [study page](../Problems/find-median-from-data-stream.md)
+- [Sequentially Ordinal Rank Tracker](https://leetcode.com/problems/sequentially-ordinal-rank-tracker/) · [study page](../Problems/sequentially-ordinal-rank-tracker.md)
 
 ## [Binary heap](../Concepts/BinaryHeap.md)
 

@@ -370,6 +370,18 @@ using DSAExperimentation.LeetCode.Solutions.CountPrefixAndSuffixPairsII;
 using DSAExperimentation.LeetCode.Solutions.WordsWithinTwoEditsOfDictionary;
 using DSAExperimentation.LeetCode.Solutions.CountPairsWithXorInARange;
 using DSAExperimentation.LeetCode.Solutions.MaximumStrongPairXORII;
+using DSAExperimentation.LeetCode.Solutions.DesignTwitter;
+using DSAExperimentation.LeetCode.Solutions.DesignTaskManager;
+using DSAExperimentation.LeetCode.Solutions.DesignEventManager;
+using DSAExperimentation.LeetCode.Solutions.DesignANumberContainerSystem;
+using DSAExperimentation.LeetCode.Solutions.DesignAFoodRatingSystem;
+using DSAExperimentation.LeetCode.Solutions.StockPriceFluctuation;
+using DSAExperimentation.LeetCode.Solutions.MostFrequentIds;
+using DSAExperimentation.LeetCode.Solutions.SequentiallyOrdinalRankTracker;
+using DSAExperimentation.LeetCode.Solutions.MeetingRoomsIII;
+using DSAExperimentation.LeetCode.Solutions.MinimumPairRemovalToSortArrayII;
+using DSAExperimentation.LeetCode.Solutions.KthLargestElementInAStream;
+using DSAExperimentation.LeetCode.Solutions.TopKFrequentWords;
 
 namespace DSAExperimentation.Learning.Model;
 
@@ -2701,6 +2713,90 @@ internal static class ProblemSpecializations
             "O((rows × cols) log(rows × cols)) time, O(rows × cols) space",
             "Movement direction alternates by action parity, so adding parity to the state restores a memoryless non-negative weighted graph.",
             "Dynamic programming by time step works but needs a time bound; BFS ignores penalties."),
+        HeapEntry(
+            typeof(DesignTwitterSolution),
+            "Max-heap k-way merge of followed users' latest tweets while draining recent ones",
+            "Merge followed users' tweet streams lazily for the news feed",
+            "O(F + k log F) per feed query, O(U + T) space",
+            "Each user's tweets are already in reverse chronological order, so a max-heap over one head per followed stream yields the newest tweets without gathering and sorting all history.",
+            "Gathering every followed tweet and sorting is simpler but scans all history per query; a single global timeline per follower costs fan-out writes."),
+        HeapEntry(
+            typeof(DesignTaskManagerSolution),
+            "Max-heap over (priority, taskId) entries validated against authoritative task state",
+            "Support add, edit, remove, and execute-highest-priority task",
+            "O(log n) amortized per operation, O(n) space",
+            "ExecTop always needs the maximum priority, and lazy deletion lets updates push fresh entries without arbitrary remove or decrease-key.",
+            "Linear scan is simpler for tiny inputs but O(n) per exec; an indexed heap with decrease-key removes stale entries eagerly but needs position bookkeeping."),
+        HeapEntry(
+            typeof(DesignEventManagerSolution),
+            "Max-heap of (priority, eventId) entries validated against live priorities",
+            "Support priority updates and polling the highest-priority event",
+            "O(log n) amortized update and poll, O(n) space",
+            "Polling consumes only the current maximum, and stale heap entries discard lazily when their live priority no longer matches.",
+            "Linear scan uses O(n) per poll; an ordered map updated in place needs delete and insert per priority change."),
+        HeapEntry(
+            typeof(DesignANumberContainerSystemSolution),
+            "Per-number min-heaps of indices validated against current assignment map",
+            "Support change(index, number) and finding the smallest index holding a number",
+            "O(log n) amortized per change and find, O(changes) space",
+            "Find always asks for the smallest index per number, so one min-heap per number plus a map of current assignments answers with lazy removal of stale indices.",
+            "Scanning the index map is O(n) per find; a sorted set per number deletes eagerly but costs O(log n) moves on change."),
+        HeapEntry(
+            typeof(DesignAFoodRatingSystemSolution),
+            "Per-cuisine max-heaps of (rating, food) validated against live ratings",
+            "Support rating changes and highest-rated food per cuisine",
+            "O(log n) amortized per change and query, O(updates) space",
+            "The queried extreme is per cuisine, so a max-heap per cuisine ordered by rating and name tie-break surfaces the best live food while stale entries are discarded lazily.",
+            "Linear scans over foods are O(n) per query; a sorted set per cuisine removes old entries eagerly but needs lookups to delete them."),
+        HeapEntry(
+            typeof(StockPriceFluctuationSolution),
+            "Max-heap and min-heap of prices validated against the authoritative timestamp map",
+            "Support timestamp price corrections and current minimum, maximum, and latest queries",
+            "O(log n) amortized per update and extreme query, O(updates) space",
+            "Corrections invalidate old extremes, and lazy deletion in two heaps avoids arbitrary removal while the map carries the authoritative price per timestamp.",
+            "Full rescan computes extremes in O(n) per query; a balanced search tree keyed by price deletes eagerly but stores one live entry per timestamp."),
+        HeapEntry(
+            typeof(MostFrequentIdsSolution),
+            "Max-heap of (count, id) entries validated against live frequency counts",
+            "Report the highest per-id count after each add or remove",
+            "O(n log n) amortized time, O(n) space",
+            "Counts change by small deltas and the answer is only the current maximum, so lazy-deleted stale count entries at the heap root are cheaper than eager updates.",
+            "Brute-force rescan is O(n^2); an indexed heap or ordered count buckets updates in place but adds bookkeeping."),
+        HeapEntry(
+            typeof(SequentiallyOrdinalRankTrackerSolution),
+            "Min-heap of the best seen items and max-heap of the rest, rebalanced so each query advances one rank",
+            "Return the i-th best location after each add",
+            "O(log n) per add and query, O(n) space",
+            "Queries advance rank by one each time, so two heaps partitioned around the next-ranked item avoid re-sorting all seen locations.",
+            "Sorting on every get is O(n log n) per query; a balanced order-statistic tree answers arbitrary ranks but needs more machinery than the advancing cursor."),
+        HeapEntry(
+            typeof(MeetingRoomsIIISolution),
+            "Min-heap of free room numbers and min-heap of busy rooms by end time",
+            "Assign each meeting to the lowest-numbered free room or soonest-free room",
+            "O((m + r) log r) time, O(r) space",
+            "The simulation repeatedly needs the lowest free room and the soonest-free busy room, which two min-heaps answer from their roots without scanning every room.",
+            "Linear scan over all rooms is O(mr); two ordered sets support the same queries with slightly more structure."),
+        HeapEntry(
+            typeof(MinimumPairRemovalToSortArrayIISolution),
+            "Linked list of surviving elements plus min-heap of adjacent pair candidates with lazy validation",
+            "Repeatedly merge the adjacent pair with smallest sum until sorted",
+            "O(n log n) time, O(n) space",
+            "Merging changes only local adjacency while the global next merge is the smallest live pair, and a linked list plus lazy-deleted heap handles both without rescanning.",
+            "Brute-force scan and list removal is O(n^2); a balanced tree of pair sums supports updates eagerly but needs node reindexing or handles."),
+        HeapEntry(
+            typeof(KthLargestElementInAStreamSolution),
+            "Min-heap capped at k elements, evicting its root on overflow",
+            "Maintain the k-th largest value across an open stream of inserts",
+            "O(log k) per add, O(k) space",
+            "Only the k largest values matter, so a size-k min-heap keeps the k-th largest at its root and discards the smallest on overflow.",
+            "Sorting on every add is O(n log n) per query; a balanced order-statistic tree gives arbitrary ranks but stores all values."),
+        HeapEntry(
+            typeof(TopKFrequentWordsSolution),
+            "Frequency map plus size-k min-heap ordered by frequency ascending and word descending",
+            "Return the k most frequent words with lexicographic tie-break",
+            "O(total characters + distinct · log k + k log k) time, O(distinct + k) space",
+            "A size-k heap keeps only the k best words, and its reversed tie-break order makes the evicted root the correct worst survivor.",
+            "Full sort is O(d log d) simpler when d is small; counting buckets give O(n + d) frequency grouping but still sort tie-groups lexicographically."),
     ];
 
     internal static ProblemSpecialization? Of(Type solutionType) =>
