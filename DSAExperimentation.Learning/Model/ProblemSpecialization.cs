@@ -514,6 +514,18 @@ using DSAExperimentation.LeetCode.Solutions.MaximumSumOfMNonOverlappingSubarrays
 using DSAExperimentation.LeetCode.Solutions.MaximumSumOfMNonOverlappingSubarraysII;
 using DSAExperimentation.LeetCode.Solutions.AlternatingGroupsIII;
 using DSAExperimentation.LeetCode.Solutions.MaximumSumOfAlternatingSubsequenceWithDistanceAtLeastK;
+using DSAExperimentation.LeetCode.Solutions.SameTree;
+using DSAExperimentation.LeetCode.Solutions.SubtreeOfAnotherTree;
+using DSAExperimentation.LeetCode.Solutions.InvertBinaryTree;
+using DSAExperimentation.LeetCode.Solutions.FlattenBinaryTreeToLinkedList;
+using DSAExperimentation.LeetCode.Solutions.LowestCommonAncestorOfABinaryTree;
+using DSAExperimentation.LeetCode.Solutions.CountGoodNodesInBinaryTree;
+using DSAExperimentation.LeetCode.Solutions.PathSumIII;
+using DSAExperimentation.LeetCode.Solutions.ValidateBinarySearchTree;
+using DSAExperimentation.LeetCode.Solutions.KthSmallestElementInABST;
+using DSAExperimentation.LeetCode.Solutions.LowestCommonAncestorOfBst;
+using DSAExperimentation.LeetCode.Solutions.BinaryTreeLevelOrderTraversal;
+using DSAExperimentation.LeetCode.Solutions.BinaryTreeRightSideView;
 
 namespace DSAExperimentation.Learning.Model;
 
@@ -3930,6 +3942,90 @@ internal static class ProblemSpecializations
             "O(n log n) time, O(n) space",
             "For each index, the best predecessor is the maximum of one role's sums over a value range and an index-distance prefix, which segment trees answer by combining both dimensions.",
             "Scanning all eligible predecessors is O(n^2); coordinate-compressed Fenwick trees give the same prefix maxima with less code."),
+        BinaryTreeVariationEntry(
+            typeof(SameTreeSolution),
+            "Compare corresponding node values and require both left and right subtree verdicts to match",
+            "Decide whether two binary trees have identical structure and values",
+            "O(min(n, m)) time, O(h) space",
+            "Structural equality is conjuctive over matching node values and matching child subtrees, which a two-pointer recursion checks in lockstep.",
+            "An iterative stack compare avoids recursion depth limits; serializing both trees compares strings at higher cost."),
+        BinaryTreeVariationEntry(
+            typeof(SubtreeOfAnotherTreeSolution),
+            "At each node compare the target subtree structurally and recurse into both children until a match is found",
+            "Decide whether one binary tree appears as a subtree of another",
+            "O(n × m) worst-case time, O(h) space",
+            "Every candidate root is a node of the main tree, and structural equality is the binary-tree fold verdict checked at each such root.",
+            "Serializing both trees and searching with KMP is O(n + m); pruning by a hash of subtree shapes can avoid repeated compares."),
+        BinaryTreeVariationEntry(
+            typeof(InvertBinaryTreeSolution),
+            "Recursively invert both child subtrees and swap the links at every node",
+            "Mirror a binary tree by swapping left and right children everywhere",
+            "O(n) time, O(h) space",
+            "The mirrored tree is defined by the same rewrite applied to both children plus a child swap, so post-order recursion rewrites the whole structure once.",
+            "A queue-based BFS swaps pointers level by level in O(n); recursion is simpler and uses the call stack instead of an explicit queue."),
+        BinaryTreeVariationEntry(
+            typeof(FlattenBinaryTreeToLinkedListSolution),
+            "Recursively flatten both children, then splice the flattened right list onto the end of the flattened left list under the node",
+            "Flatten a binary tree into a right-linked list in preorder",
+            "O(n) time, O(h) space",
+            "Flattened subtrees combine by attaching the flattened left list before the flattened right list, a direct structural fold over the node's links.",
+            "A top-down preorder relink using a stack is also O(n); repeatedly finding the next preorder node without links is O(n^2)."),
+        BinaryTreeVariationEntry(
+            typeof(LowestCommonAncestorOfABinaryTreeSolution),
+            "Each node reports whether its subtree contains either target; the first node whose two sides or self cover both is the LCA",
+            "Find the lowest common ancestor of two nodes in a binary tree",
+            "O(n) time, O(h) space",
+            "The lowest node separating both targets is exactly the first bottom-up node whose subtree contains both while neither child contains both.",
+            "Recording parent pointers and walking ancestor paths is O(n) space; marking node identities avoids repeated value comparisons."),
+        BinaryTreeVariationEntry(
+            typeof(CountGoodNodesInBinaryTreeSolution),
+            "Carry the maximum value seen from root down; count a node when its value is at least that maximum",
+            "Count nodes whose entire root path has no larger value",
+            "O(n) time, O(h) space",
+            "Goodness depends only on the path maximum inherited from ancestors, a top-down state threaded through the binary fold.",
+            "An explicit stack or BFS with paired (node, maxSoFar) behaves identically; rescanning each root path is O(nh)."),
+        BinaryTreeVariationEntry(
+            typeof(PathSumIIISolution),
+            "On a DFS from root to leaves, finish and restore prefix sums in a map to count any path with the target sum",
+            "Count downward paths in a tree whose node values sum to the target",
+            "O(n) time, O(h) space",
+            "Every downward path is the difference of two root-to-node prefix sums, so carrying the running prefix-sum frequency map counts matches at each node.",
+            "Double DFS from every node is O(n^2); prefix sums alone with sorting per subtree are slower."),
+        BinaryTreeVariationEntry(
+            typeof(ValidateBinarySearchTreeSolution),
+            "Pass strict lower and upper bounds to each subtree and reject nodes outside them",
+            "Decide whether a binary tree is a valid binary search tree",
+            "O(n) time, O(h) space",
+            "A node's valid interval is narrowed by ancestor bounds, so carrying bounds top-down enforces strict ordering globally.",
+            "An in-order traversal checking strictly increasing values uses O(n) extra list space; bounds recursion uses only the stack."),
+        BinaryTreeVariationEntry(
+            typeof(KthSmallestElementInABSTSolution),
+            "In-order recursive walk of the BST visits keys in ascending order and returns the k-th visited node",
+            "Find the k-th smallest value in a binary search tree",
+            "O(h + k) time, O(h) space",
+            "BST in-order order is sorted, so pruning left subtrees by node counts and descending right finds the k-th key along one path.",
+            "Storing an inorder list uses O(n) space; a threaded or Morris traversal achieves O(1) extra space."),
+        BinaryTreeVariationEntry(
+            typeof(LowestCommonAncestorOfBstSolution),
+            "Compare both target values with the node; if they lie on opposite sides, current node is the LCA, else descend the one matching side",
+            "Find the lowest common ancestor of two values in a binary search tree",
+            "O(h) time, O(1) space",
+            "The BST ordering tells which single subtree can hold both targets, so the first node whose value lies between them is their lowest common ancestor.",
+            "The generic binary-tree ancestor walk also works in O(n) but ignores BST ordering; parent-pointer walks use O(n) space."),
+        BinaryTreeVariationEntry(
+            typeof(BinaryTreeLevelOrderTraversalSolution),
+            "Queue-based level traversal collects each depth's values before expanding the next level",
+            "Return binary tree node values grouped by depth",
+            "O(n) time, O(w) space",
+            "Level grouping is a breadth-first fold over depths, where the queue's frontier size separates one level from the next.",
+            "Depth-first recursion carrying the depth also groups by level with O(h) stack; DFS can append into per-level lists directly."),
+        BinaryTreeVariationEntry(
+            typeof(BinaryTreeRightSideViewSolution),
+            "Level-grouped traversal takes the last value of each level, or right-first DFS takes the first node seen at each depth",
+            "Return the rightmost node value at every depth of a binary tree",
+            "O(n) time, O(w) or O(h) space",
+            "The right side view projects each level to its rightmost node, which either level-order grouping or right-first depth traversal reports.",
+            "A BFS level scan gives O(w) space; right-first DFS records the first visit per depth with O(h) stack."),
     ];
 
     internal static ProblemSpecialization? Of(Type solutionType) =>

@@ -78,4 +78,57 @@ internal sealed record BinaryTreeFold : Concept
         Title = "BST subtree extremum",
         Change = "each node returns whether its subtree is a binary search tree with bounds and sum, and the best valid subtree sum",
     };
+
+    // Both children's reports are compared structurally and by value, returning a boolean match
+    // that propagates up the pair of trees.
+    public static Variation StructuralEquality { get; } = new()
+    {
+        Concept = typeof(BinaryTreeFold),
+        Title = "Structural equality",
+        Change = "each node compares both children's results and its own value for structural equality, returning a boolean verdict",
+    };
+
+    // The fold rewrites the linked structure itself, swapping or splicing children to produce a
+    // transformed tree rather than a value.
+    public static Variation ShapeRewrite { get; } = new()
+    {
+        Concept = typeof(BinaryTreeFold),
+        Title = "Shape rewrite",
+        Change = "each node rewrites its child links before returning the transformed subtree, producing a reshaped tree",
+    };
+
+    // Each node reports which target values lie in its subtree, and the lowest node whose two
+    // sides cover both targets is the branching ancestor.
+    public static Variation BranchingAncestor { get; } = new()
+    {
+        Concept = typeof(BinaryTreeFold),
+        Title = "Branching ancestor",
+        Change = "each node reports which requested targets its subtree contains, and the lowest node whose branches cover both is the ancestor",
+    };
+
+    // A top-down state is threaded from root to leaves while a bottom-up summary collects counts or
+    // sums over complete root-to-leaf paths.
+    public static Variation RootPathSummary { get; } = new()
+    {
+        Concept = typeof(BinaryTreeFold),
+        Title = "Root-path summary",
+        Change = "a root-to-node state is threaded downward while the fold summarizes complete paths at leaves",
+    };
+
+    // Each node returns its subtree's value bounds and order statistic summary, using BST ordering
+    // to prune one side or locate a rank.
+    public static Variation BstOrderBounds { get; } = new()
+    {
+        Concept = typeof(BinaryTreeFold),
+        Title = "BST order bounds",
+        Change = "each node carries its subtree's min/max bounds and order information, pruning one child by BST ordering",
+    };
+
+    // The fold groups node values by depth and projects each level to one value or list.
+    public static Variation LevelProjection { get; } = new()
+    {
+        Concept = typeof(BinaryTreeFold),
+        Title = "Level projection",
+        Change = "each node combines its depth with children's level results, projecting values level by level",
+    };
 }

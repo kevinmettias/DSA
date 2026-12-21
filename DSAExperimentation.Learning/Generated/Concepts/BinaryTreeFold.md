@@ -265,6 +265,20 @@ strategies whose code reaches it, or both.
 
 ## Problems
 
+### BST order bounds
+
+- **[Kth Smallest Element in a BST](../Problems/kth-smallest-element-in-a-bst.md)** (`kth-smallest-element-in-a-bst`)
+  - constraints: The number of nodes in the tree is n.; 1 <= k <= n <= 10^4; 0 <= Node.val <= 10^4
+  - `KthSmallestByRecursiveWalk` [no role] — judged 42, differential 0, execution only 0, not applicable 0, skipped 36, failed 0
+
+- **[Lowest Common Ancestor of a Binary Search Tree](../Problems/lowest-common-ancestor-of-a-binary-search-tree.md)** (`lowest-common-ancestor-of-a-binary-search-tree`)
+  - constraints: The number of nodes in the tree is in the range [2, 10^5].; -10^9 <= Node.val <= 10^9; All Node.val are unique.; p != q; p and q will exist in the BST.
+  - `FindLcaByBstValueComparison` [no role] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Validate Binary Search Tree](../Problems/validate-binary-search-tree.md)** (`validate-binary-search-tree`)
+  - constraints: The number of nodes in the tree is in the range [1, 10^4].; -2^31 <= Node.val <= 2^31 - 1
+  - `IsValidByBoundsRecursion` [no role] — judged 95, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 ### BST subtree extremum
 
 - **[Maximum Sum BST in Binary Tree](../Problems/maximum-sum-bst-in-binary-tree.md)** (`maximum-sum-bst-in-binary-tree`)
@@ -284,6 +298,12 @@ strategies whose code reaches it, or both.
   - constraints: The number of nodes in the tree is in the range [1, 3 * 10^4].; -1000 <= Node.val <= 1000
   - `MaxPathSumByGainRecursion` [Interview] — judged 96, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
   - `MaxPathSumByProductFold` [Composed] — judged 96, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+### Branching ancestor
+
+- **[Lowest Common Ancestor of a Binary Tree](../Problems/lowest-common-ancestor-of-a-binary-tree.md)** (`lowest-common-ancestor-of-a-binary-tree`)
+  - constraints: The number of nodes in the tree is in the range [2, 10^5].; -10^9 <= Node.val <= 10^9; All Node.val are unique.; p != q; p and q will exist in the tree.
+  - `FindLcaByAncestryWalk` [no role] — judged 18, differential 0, execution only 0, not applicable 0, skipped 2, failed 0
 
 ### Deepest leaves subtree
 
@@ -310,11 +330,51 @@ strategies whose code reaches it, or both.
   - `RobByRecursivePair` [Reference] — judged 91, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
   - `RobByTreeFoldAlgebra` [Composed] — judged 91, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+### Level projection
+
+- **[Binary Tree Level Order Traversal](../Problems/binary-tree-level-order-traversal.md)** (`binary-tree-level-order-traversal`)
+  - constraints: The number of nodes in the tree is in the range [0, 2000].; -1000 <= Node.val <= 1000
+  - `LevelOrderByQueueLevels` [no role] — judged 67, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Binary Tree Right Side View](../Problems/binary-tree-right-side-view.md)** (`binary-tree-right-side-view`)
+  - constraints: The number of nodes in the tree is in the range [0, 100].; -100 <= Node.val <= 100
+  - `RightSideViewByLevelGroupedTraversal` [no role] — judged 93, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+### Root-path summary
+
+- **[Count Good Nodes in Binary Tree](../Problems/count-good-nodes-in-binary-tree.md)** (`count-good-nodes-in-binary-tree`)
+  - constraints: The number of nodes in the binary tree is in the range [1, 10^5].; Each node's value is between [-10^4, 10^4].
+  - `CountGoodNodesByRecursiveDfs` [no role] — judged 83, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Path Sum III](../Problems/path-sum-iii.md)** (`path-sum-iii`)
+  - constraints: The number of nodes in the tree is in the range [0, 1000].; -10^9 <= Node.val <= 10^9; -1000 <= targetSum <= 1000
+  - `PathSumByPrefixSumHashMap` [no role] — judged 68, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+### Shape rewrite
+
+- **[Flatten Binary Tree to Linked List](../Problems/flatten-binary-tree-to-linked-list.md)** (`flatten-binary-tree-to-linked-list`)
+  - constraints: The number of nodes in the tree is in the range [0, 2000].; -100 <= Node.val <= 100
+  - `FlattenByRecursiveSplice` [no role] — judged 3, differential 81, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Invert Binary Tree](../Problems/invert-binary-tree.md)** (`invert-binary-tree`)
+  - constraints: The number of nodes in the tree is in the range [0, 100].; -100 <= Node.val <= 100
+  - `InvertByRecursiveSwap` [no role] — judged 70, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 ### Shortest leaf
 
 - **[Minimum Depth of Binary Tree](../Problems/minimum-depth-of-binary-tree.md)** (`minimum-depth-of-binary-tree`)
   - constraints: The number of nodes in the tree is in the range [0, 10^5].; -1000 <= Node.val <= 1000
   - `MinDepthByRecursion` [Interview] — judged 95, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+### Structural equality
+
+- **[Same Tree](../Problems/same-tree.md)** (`same-tree`)
+  - constraints: The number of nodes in both trees is in the range [0, 100].; -10^4 <= Node.val <= 10^4
+  - `IsSameByRecursiveCompare` [no role] — judged 132, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Subtree of Another Tree](../Problems/subtree-of-another-tree.md)** (`subtree-of-another-tree`)
+  - constraints: The number of nodes in the root tree is in the range [1, 2000].; The number of nodes in the subRoot tree is in the range [1, 1000].; -10^4 <= root.val <= 10^4; -10^4 <= subRoot.val <= 10^4
+  - `IsSubtreeByRecursiveCompareAtEveryNode` [no role] — judged 127, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Proposed applications
 

@@ -47,13 +47,25 @@ Each shared computation is stated once; every problem under it changes one aspec
 ### Binary-tree structural fold over linked binary nodes
 
 - [Balanced Binary Tree](balanced-binary-tree.md) — Add a balance predicate
+- [Binary Tree Level Order Traversal](binary-tree-level-order-traversal.md) — Return binary tree node values grouped by depth
 - [Binary Tree Maximum Path Sum](binary-tree-maximum-path-sum.md) — Return weighted gain and best path
+- [Binary Tree Right Side View](binary-tree-right-side-view.md) — Return the rightmost node value at every depth of a binary tree
+- [Count Good Nodes in Binary Tree](count-good-nodes-in-binary-tree.md) — Count nodes whose entire root path has no larger value
 - [Diameter of Binary Tree](diameter-of-binary-tree.md) — Return height and best diameter
+- [Flatten Binary Tree to Linked List](flatten-binary-tree-to-linked-list.md) — Flatten a binary tree into a right-linked list in preorder
 - [House Robber III](house-robber-iii.md) — Return include/exclude optimal values
+- [Invert Binary Tree](invert-binary-tree.md) — Mirror a binary tree by swapping left and right children everywhere
+- [Kth Smallest Element in a BST](kth-smallest-element-in-a-bst.md) — Find the k-th smallest value in a binary search tree
+- [Lowest Common Ancestor of a Binary Search Tree](lowest-common-ancestor-of-a-binary-search-tree.md) — Find the lowest common ancestor of two values in a binary search tree
+- [Lowest Common Ancestor of a Binary Tree](lowest-common-ancestor-of-a-binary-tree.md) — Find the lowest common ancestor of two nodes in a binary tree
 - [Maximum Depth of Binary Tree](maximum-depth-of-binary-tree.md) — Return height
 - [Maximum Sum BST in Binary Tree](maximum-sum-bst-in-binary-tree.md) — Find the maximum-sum subtree that is a binary search tree
 - [Minimum Depth of Binary Tree](minimum-depth-of-binary-tree.md) — Change missing-child semantics and combine operation
+- [Path Sum III](path-sum-iii.md) — Count downward paths in a tree whose node values sum to the target
+- [Same Tree](same-tree.md) — Decide whether two binary trees have identical structure and values
 - [Smallest Subtree with all the Deepest Nodes](smallest-subtree-with-all-the-deepest-nodes.md) — Find the smallest subtree containing every deepest node
+- [Subtree of Another Tree](subtree-of-another-tree.md) — Decide whether one binary tree appears as a subtree of another
+- [Validate Binary Search Tree](validate-binary-search-tree.md) — Decide whether a binary tree is a valid binary search tree
 
 ### Candidate dominance on a sliding window over arrival order
 
@@ -600,7 +612,9 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Best Time to Buy and Sell Stock V](best-time-to-buy-and-sell-stock-v.md) (`best-time-to-buy-and-sell-stock-v`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Best Time to Buy and Sell Stock with Cooldown](best-time-to-buy-and-sell-stock-with-cooldown.md) (`best-time-to-buy-and-sell-stock-with-cooldown`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Best Time to Buy and Sell Stock with Transaction Fee](best-time-to-buy-and-sell-stock-with-transaction-fee.md) (`best-time-to-buy-and-sell-stock-with-transaction-fee`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
+- [Binary Tree Level Order Traversal](binary-tree-level-order-traversal.md) (`binary-tree-level-order-traversal`) · takes [Binary-tree fold](../Concepts/BinaryTreeFold.md) / Level projection
 - [Binary Tree Maximum Path Sum](binary-tree-maximum-path-sum.md) (`binary-tree-maximum-path-sum`) · takes [Binary-tree fold](../Concepts/BinaryTreeFold.md) / Bent path extremum
+- [Binary Tree Right Side View](binary-tree-right-side-view.md) (`binary-tree-right-side-view`) · takes [Binary-tree fold](../Concepts/BinaryTreeFold.md) / Level projection
 - [Block Placement Queries](block-placement-queries.md) (`block-placement-queries`) · takes [Range aggregation](../Concepts/RangeAggregation.md) / Hierarchical halving
 - [Booking Concert Tickets in Groups](booking-concert-tickets-in-groups.md) (`booking-concert-tickets-in-groups`) · takes [Range aggregation](../Concepts/RangeAggregation.md) / Hierarchical halving
 - [Bricks Falling When Hit](bricks-falling-when-hit.md) (`bricks-falling-when-hit`) · takes [Equivalence partition](../Concepts/PartitionMaintenance.md) / Dense identities
@@ -637,6 +651,7 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Count All Possible Routes](count-all-possible-routes.md) (`count-all-possible-routes`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Count All Valid Pickup and Delivery Options](count-all-valid-pickup-and-delivery-options.md) (`count-all-valid-pickup-and-delivery-options`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Count Connected Components in LCM Graph](count-connected-components-in-lcm-graph.md) (`count-connected-components-in-lcm-graph`) · takes [Equivalence partition](../Concepts/PartitionMaintenance.md) / Dense identities
+- [Count Good Nodes in Binary Tree](count-good-nodes-in-binary-tree.md) (`count-good-nodes-in-binary-tree`) · takes [Binary-tree fold](../Concepts/BinaryTreeFold.md) / Root-path summary
 - [Count Good Triplets in an Array](count-good-triplets-in-an-array.md) (`count-good-triplets-in-an-array`) · takes [Range aggregation](../Concepts/RangeAggregation.md) / Low-bit blocks
 - [Count Increasing Quadruplets](count-increasing-quadruplets.md) (`count-increasing-quadruplets`) · takes [Range aggregation](../Concepts/RangeAggregation.md) / Low-bit blocks
 - [Count Integers in Intervals](count-integers-in-intervals.md) (`count-integers-in-intervals`) · takes [Ordered set](../Concepts/OrderedSet.md) / Nearest value
@@ -739,6 +754,7 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Find X Value of Array II](find-x-value-of-array-ii.md) (`find-x-value-of-array-ii`) · takes [Range aggregation](../Concepts/RangeAggregation.md) / Hierarchical halving
 - [Finding MK Average](finding-mk-average.md) (`finding-mk-average`) · takes [Ordered set](../Concepts/OrderedSet.md) / Order statistics; [Range aggregation](../Concepts/RangeAggregation.md) / Low-bit blocks
 - [First Bad Version](first-bad-version.md) (`first-bad-version`) · takes [Monotone boundary search](../Concepts/MonotoneBoundarySearch.md) / Implicit numeric range
+- [Flatten Binary Tree to Linked List](flatten-binary-tree-to-linked-list.md) (`flatten-binary-tree-to-linked-list`) · takes [Binary-tree fold](../Concepts/BinaryTreeFold.md) / Shape rewrite
 - [Frequencies of Shortest Supersequences](frequencies-of-shortest-supersequences.md) (`frequencies-of-shortest-supersequences`) · takes [Frontier exploration](../Concepts/FrontierExploration.md) / Level order
 - [Fruit Into Baskets](fruit-into-baskets.md) (`fruit-into-baskets`) · takes [Sliding-window maintenance](../Concepts/SlidingWindowMaintenance.md) / Longest window
 - [Fruits Into Baskets III](fruits-into-baskets-iii.md) (`fruits-into-baskets-iii`) · takes [Range aggregation](../Concepts/RangeAggregation.md) / Hierarchical halving
@@ -759,6 +775,7 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Integer Replacement](integer-replacement.md) (`integer-replacement`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Interleaving String](interleaving-string.md) (`interleaving-string`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Inverse Coin Change](inverse-coin-change.md) (`inverse-coin-change`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
+- [Invert Binary Tree](invert-binary-tree.md) (`invert-binary-tree`) · takes [Binary-tree fold](../Concepts/BinaryTreeFold.md) / Shape rewrite
 - [IPO](ipo.md) (`ipo`) · takes [Priority queue](../Concepts/PriorityQueue.md) / Greedy extraction
 - [Is Graph Bipartite?](is-graph-bipartite.md) (`is-graph-bipartite`) · takes [Frontier exploration](../Concepts/FrontierExploration.md) / Depth order
 - [Iterator for Combination](iterator-for-combination.md) (`iterator-for-combination`) · takes [Backtracking search](../Concepts/BacktrackingSearch.md) / Every solution
@@ -769,6 +786,7 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Kth Largest Element in a Stream](kth-largest-element-in-a-stream.md) (`kth-largest-element-in-a-stream`) · takes [Priority queue](../Concepts/PriorityQueue.md) / Bounded selection
 - [Kth Largest Element in an Array](kth-largest-element-in-an-array.md) (`kth-largest-element-in-an-array`) · takes [Priority queue](../Concepts/PriorityQueue.md) / Bounded selection
 - [Kth Smallest Amount With Single Denomination Combination](kth-smallest-amount-with-single-denomination-combination.md) (`kth-smallest-amount-with-single-denomination-combination`) · takes [Monotone boundary search](../Concepts/MonotoneBoundarySearch.md) / Computed feasibility
+- [Kth Smallest Element in a BST](kth-smallest-element-in-a-bst.md) (`kth-smallest-element-in-a-bst`) · takes [Binary-tree fold](../Concepts/BinaryTreeFold.md) / BST order bounds
 - [Kth Smallest Instructions](kth-smallest-instructions.md) (`kth-smallest-instructions`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Largest Color Value in a Directed Graph](largest-color-value-in-a-directed-graph.md) (`largest-color-value-in-a-directed-graph`) · takes [Frontier exploration](../Concepts/FrontierExploration.md) / Level order
 - [Largest Component Size by Common Factor](largest-component-size-by-common-factor.md) (`largest-component-size-by-common-factor`) · takes [Equivalence partition](../Concepts/PartitionMaintenance.md) / Dense identities
@@ -801,6 +819,8 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Longest Well-Performing Interval](longest-well-performing-interval.md) (`longest-well-performing-interval`) · takes [Prefix difference](../Concepts/PrefixDifference.md) / Prefix totals
 - [Longest Word in Dictionary](longest-word-in-dictionary.md) (`longest-word-in-dictionary`) · takes [Prefix key index](../Concepts/PrefixKeyIndex.md) / Packed slots
 - [Loud and Rich](loud-and-rich.md) (`loud-and-rich`) · takes [Frontier exploration](../Concepts/FrontierExploration.md) / Level order
+- [Lowest Common Ancestor of a Binary Search Tree](lowest-common-ancestor-of-a-binary-search-tree.md) (`lowest-common-ancestor-of-a-binary-search-tree`) · takes [Binary-tree fold](../Concepts/BinaryTreeFold.md) / BST order bounds
+- [Lowest Common Ancestor of a Binary Tree](lowest-common-ancestor-of-a-binary-tree.md) (`lowest-common-ancestor-of-a-binary-tree`) · takes [Binary-tree fold](../Concepts/BinaryTreeFold.md) / Branching ancestor
 - [Make Array Empty](make-array-empty.md) (`make-array-empty`) · takes [Range aggregation](../Concepts/RangeAggregation.md) / Low-bit blocks
 - [Make Array Non-decreasing](make-array-non-decreasing.md) (`make-array-non-decreasing`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Make Lexicographically Smallest Array by Swapping Elements](make-lexicographically-smallest-array-by-swapping-elements.md) (`make-lexicographically-smallest-array-by-swapping-elements`) · takes [Equivalence partition](../Concepts/PartitionMaintenance.md) / Dense identities
@@ -969,6 +989,7 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Partition to K Equal Sum Subsets](partition-to-k-equal-sum-subsets.md) (`partition-to-k-equal-sum-subsets`) · takes [Backtracking search](../Concepts/BacktrackingSearch.md) / First solution
 - [Path Existence Queries in a Graph I](path-existence-queries-in-a-graph-i.md) (`path-existence-queries-in-a-graph-i`) · takes [Equivalence partition](../Concepts/PartitionMaintenance.md) / Dense identities
 - [Path Sum II](path-sum-ii.md) (`path-sum-ii`) · takes [Backtracking search](../Concepts/BacktrackingSearch.md) / Every solution
+- [Path Sum III](path-sum-iii.md) (`path-sum-iii`) · takes [Binary-tree fold](../Concepts/BinaryTreeFold.md) / Root-path summary
 - [Path with Maximum Probability](path-with-maximum-probability.md) (`path-with-maximum-probability`) · takes [Shortest-path relaxation](../Concepts/ShortestPathRelaxation.md) / Priority relaxation
 - [Path With Minimum Effort](path-with-minimum-effort.md) (`path-with-minimum-effort`) · takes [Shortest-path relaxation](../Concepts/ShortestPathRelaxation.md) / Priority relaxation
 - [Peak Index in a Mountain Array](peak-index-in-a-mountain-array.md) (`peak-index-in-a-mountain-array`) · takes [Monotone boundary search](../Concepts/MonotoneBoundarySearch.md) / Unimodal slope
@@ -1007,6 +1028,7 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Replace Words](replace-words.md) (`replace-words`) · takes [Prefix key index](../Concepts/PrefixKeyIndex.md) / Packed slots
 - [Reverse Pairs](reverse-pairs.md) (`reverse-pairs`) · takes [Range aggregation](../Concepts/RangeAggregation.md) / Low-bit blocks
 - [Rotting Oranges](rotting-oranges.md) (`rotting-oranges`) · takes [Frontier exploration](../Concepts/FrontierExploration.md) / Level order
+- [Same Tree](same-tree.md) (`same-tree`) · takes [Binary-tree fold](../Concepts/BinaryTreeFold.md) / Structural equality
 - [Satisfiability of Equality Equations](satisfiability-of-equality-equations.md) (`satisfiability-of-equality-equations`) · takes [Equivalence partition](../Concepts/PartitionMaintenance.md) / Dense identities
 - [Search a 2D Matrix](search-a-2d-matrix.md) (`search-a-2d-matrix`) · takes [Monotone boundary search](../Concepts/MonotoneBoundarySearch.md) / Explicit sorted sequence
 - [Search in Rotated Sorted Array](search-in-rotated-sorted-array.md) (`search-in-rotated-sorted-array`) · takes [Monotone boundary search](../Concepts/MonotoneBoundarySearch.md) / Explicit sorted sequence
@@ -1060,6 +1082,7 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Subarrays Distinct Element Sum of Squares II](subarrays-distinct-element-sum-of-squares-ii.md) (`subarrays-distinct-element-sum-of-squares-ii`) · takes [Range aggregation](../Concepts/RangeAggregation.md) / Low-bit blocks
 - [Subsets](subsets.md) (`subsets`) · takes [Backtracking search](../Concepts/BacktrackingSearch.md) / Every solution
 - [Subsets II](subsets-ii.md) (`subsets-ii`) · takes [Backtracking search](../Concepts/BacktrackingSearch.md) / Every solution
+- [Subtree of Another Tree](subtree-of-another-tree.md) (`subtree-of-another-tree`) · takes [Binary-tree fold](../Concepts/BinaryTreeFold.md) / Structural equality
 - [Sudoku Solver](sudoku-solver.md) (`sudoku-solver`) · takes [Exact cover search](../Concepts/ExactCoverSearch.md) / First cover
 - [Sum Game](sum-game.md) (`sum-game`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Sum of All Subset XOR Totals](sum-of-all-subset-xor-totals.md) (`sum-of-all-subset-xor-totals`) · takes [Backtracking search](../Concepts/BacktrackingSearch.md) / Every solution
@@ -1091,6 +1114,7 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Unique Paths](unique-paths.md) (`unique-paths`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Unique Paths III](unique-paths-iii.md) (`unique-paths-iii`) · takes [Backtracking search](../Concepts/BacktrackingSearch.md) / Every solution
 - [Valid Arrangement of Pairs](valid-arrangement-of-pairs.md) (`valid-arrangement-of-pairs`) · takes [Frontier exploration](../Concepts/FrontierExploration.md) / Depth order
+- [Validate Binary Search Tree](validate-binary-search-tree.md) (`validate-binary-search-tree`) · takes [Binary-tree fold](../Concepts/BinaryTreeFold.md) / BST order bounds
 - [Validate Binary Tree Nodes](validate-binary-tree-nodes.md) (`validate-binary-tree-nodes`) · takes [Equivalence partition](../Concepts/PartitionMaintenance.md) / Dense identities
 - [Wildcard Matching](wildcard-matching.md) (`wildcard-matching`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Word Break](word-break.md) (`word-break`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states; [Prefix key index](../Concepts/PrefixKeyIndex.md) / Packed slots

@@ -63,6 +63,16 @@ problem is met twice from a recursion written by hand and a call into the librar
 
 - [Binary Tree Maximum Path Sum](https://leetcode.com/problems/binary-tree-maximum-path-sum/) · [study page](../Problems/binary-tree-maximum-path-sum.md)
 
+### Branching ancestor
+
+- [Lowest Common Ancestor of a Binary Tree](https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-tree/) · [study page](../Problems/lowest-common-ancestor-of-a-binary-tree.md)
+
+### BST order bounds
+
+- [Kth Smallest Element in a BST](https://leetcode.com/problems/kth-smallest-element-in-a-bst/) · [study page](../Problems/kth-smallest-element-in-a-bst.md)
+- [Lowest Common Ancestor of a Binary Search Tree](https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-search-tree/) · [study page](../Problems/lowest-common-ancestor-of-a-binary-search-tree.md)
+- [Validate Binary Search Tree](https://leetcode.com/problems/validate-binary-search-tree/) · [study page](../Problems/validate-binary-search-tree.md)
+
 ### BST subtree extremum
 
 - [Maximum Sum BST in Binary Tree](https://leetcode.com/problems/maximum-sum-bst-in-binary-tree/) · [study page](../Problems/maximum-sum-bst-in-binary-tree.md)
@@ -83,9 +93,29 @@ problem is met twice from a recursion written by hand and a call into the librar
 
 - [House Robber III](https://leetcode.com/problems/house-robber-iii/) · [study page](../Problems/house-robber-iii.md)
 
+### Level projection
+
+- [Binary Tree Level Order Traversal](https://leetcode.com/problems/binary-tree-level-order-traversal/) · [study page](../Problems/binary-tree-level-order-traversal.md)
+- [Binary Tree Right Side View](https://leetcode.com/problems/binary-tree-right-side-view/) · [study page](../Problems/binary-tree-right-side-view.md)
+
+### Root-path summary
+
+- [Count Good Nodes in Binary Tree](https://leetcode.com/problems/count-good-nodes-in-binary-tree/) · [study page](../Problems/count-good-nodes-in-binary-tree.md)
+- [Path Sum III](https://leetcode.com/problems/path-sum-iii/) · [study page](../Problems/path-sum-iii.md)
+
+### Shape rewrite
+
+- [Flatten Binary Tree to Linked List](https://leetcode.com/problems/flatten-binary-tree-to-linked-list/) · [study page](../Problems/flatten-binary-tree-to-linked-list.md)
+- [Invert Binary Tree](https://leetcode.com/problems/invert-binary-tree/) · [study page](../Problems/invert-binary-tree.md)
+
 ### Shortest leaf
 
 - [Minimum Depth of Binary Tree](https://leetcode.com/problems/minimum-depth-of-binary-tree/) · [study page](../Problems/minimum-depth-of-binary-tree.md)
+
+### Structural equality
+
+- [Same Tree](https://leetcode.com/problems/same-tree/) · [study page](../Problems/same-tree.md)
+- [Subtree of Another Tree](https://leetcode.com/problems/subtree-of-another-tree/) · [study page](../Problems/subtree-of-another-tree.md)
 
 ## Practice
 

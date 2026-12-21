@@ -488,6 +488,18 @@ using DSAExperimentation.LeetCode.Solutions.MaximumSumOfMNonOverlappingSubarrays
 using DSAExperimentation.LeetCode.Solutions.MaximumSumOfMNonOverlappingSubarraysII;
 using DSAExperimentation.LeetCode.Solutions.AlternatingGroupsIII;
 using DSAExperimentation.LeetCode.Solutions.MaximumSumOfAlternatingSubsequenceWithDistanceAtLeastK;
+using DSAExperimentation.LeetCode.Solutions.SameTree;
+using DSAExperimentation.LeetCode.Solutions.SubtreeOfAnotherTree;
+using DSAExperimentation.LeetCode.Solutions.InvertBinaryTree;
+using DSAExperimentation.LeetCode.Solutions.FlattenBinaryTreeToLinkedList;
+using DSAExperimentation.LeetCode.Solutions.LowestCommonAncestorOfABinaryTree;
+using DSAExperimentation.LeetCode.Solutions.CountGoodNodesInBinaryTree;
+using DSAExperimentation.LeetCode.Solutions.PathSumIII;
+using DSAExperimentation.LeetCode.Solutions.ValidateBinarySearchTree;
+using DSAExperimentation.LeetCode.Solutions.KthSmallestElementInABST;
+using DSAExperimentation.LeetCode.Solutions.LowestCommonAncestorOfBst;
+using DSAExperimentation.LeetCode.Solutions.BinaryTreeLevelOrderTraversal;
+using DSAExperimentation.LeetCode.Solutions.BinaryTreeRightSideView;
 using DSAExperimentation.LeetCode.Solutions.IPO;
 using DSAExperimentation.LeetCode.Solutions.KClosestPointsToOrigin;
 using DSAExperimentation.LeetCode.Solutions.KthLargestElement;
@@ -1019,5 +1031,17 @@ internal static class CuratedProblems
         typeof(MaximumSumOfMNonOverlappingSubarraysIISolution),
         typeof(AlternatingGroupsIIISolution),
         typeof(MaximumSumOfAlternatingSubsequenceWithDistanceAtLeastKSolution),
+        typeof(SameTreeSolution),
+        typeof(SubtreeOfAnotherTreeSolution),
+        typeof(InvertBinaryTreeSolution),
+        typeof(FlattenBinaryTreeToLinkedListSolution),
+        typeof(LowestCommonAncestorOfABinaryTreeSolution),
+        typeof(CountGoodNodesInBinaryTreeSolution),
+        typeof(PathSumIIISolution),
+        typeof(ValidateBinarySearchTreeSolution),
+        typeof(KthSmallestElementInABSTSolution),
+        typeof(LowestCommonAncestorOfBstSolution),
+        typeof(BinaryTreeLevelOrderTraversalSolution),
+        typeof(BinaryTreeRightSideViewSolution),
     ];
 }

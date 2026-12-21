@@ -488,6 +488,18 @@ using DSAExperimentation.LeetCode.Solutions.MaximumSumOfMNonOverlappingSubarrays
 using DSAExperimentation.LeetCode.Solutions.MaximumSumOfMNonOverlappingSubarraysII;
 using DSAExperimentation.LeetCode.Solutions.AlternatingGroupsIII;
 using DSAExperimentation.LeetCode.Solutions.MaximumSumOfAlternatingSubsequenceWithDistanceAtLeastK;
+using DSAExperimentation.LeetCode.Solutions.SameTree;
+using DSAExperimentation.LeetCode.Solutions.SubtreeOfAnotherTree;
+using DSAExperimentation.LeetCode.Solutions.InvertBinaryTree;
+using DSAExperimentation.LeetCode.Solutions.FlattenBinaryTreeToLinkedList;
+using DSAExperimentation.LeetCode.Solutions.LowestCommonAncestorOfABinaryTree;
+using DSAExperimentation.LeetCode.Solutions.CountGoodNodesInBinaryTree;
+using DSAExperimentation.LeetCode.Solutions.PathSumIII;
+using DSAExperimentation.LeetCode.Solutions.ValidateBinarySearchTree;
+using DSAExperimentation.LeetCode.Solutions.KthSmallestElementInABST;
+using DSAExperimentation.LeetCode.Solutions.LowestCommonAncestorOfBst;
+using DSAExperimentation.LeetCode.Solutions.BinaryTreeLevelOrderTraversal;
+using DSAExperimentation.LeetCode.Solutions.BinaryTreeRightSideView;
 using DSAExperimentation.LeetCode.Solutions.IPO;
 using DSAExperimentation.LeetCode.Solutions.KClosestPointsToOrigin;
 using DSAExperimentation.LeetCode.Solutions.KthLargestElement;
@@ -1868,6 +1880,30 @@ internal static class CuratedProblemApplications
         "DSAExperimentation.LeetCode.Solutions/AlternatingGroupsIII/AlternatingGroupsIIISolution.cs";
     private const string AlternatingSubsequenceSource =
         "DSAExperimentation.LeetCode.Solutions/MaximumSumOfAlternatingSubsequenceWithDistanceAtLeastK/MaximumSumOfAlternatingSubsequenceWithDistanceAtLeastKSolution.cs";
+    private const string SameTreeSource =
+        "DSAExperimentation.LeetCode.Solutions/SameTree/SameTreeSolution.cs";
+    private const string SubtreeAnotherSource =
+        "DSAExperimentation.LeetCode.Solutions/SubtreeOfAnotherTree/SubtreeOfAnotherTreeSolution.cs";
+    private const string InvertTreeSource =
+        "DSAExperimentation.LeetCode.Solutions/InvertBinaryTree/InvertBinaryTreeSolution.cs";
+    private const string FlattenTreeSource =
+        "DSAExperimentation.LeetCode.Solutions/FlattenBinaryTreeToLinkedList/FlattenBinaryTreeToLinkedListSolution.cs";
+    private const string LcaBinaryTreeSource =
+        "DSAExperimentation.LeetCode.Solutions/LowestCommonAncestorOfABinaryTree/LowestCommonAncestorOfABinaryTreeSolution.cs";
+    private const string GoodNodesSource =
+        "DSAExperimentation.LeetCode.Solutions/CountGoodNodesInBinaryTree/CountGoodNodesInBinaryTreeSolution.cs";
+    private const string PathSumIIISource =
+        "DSAExperimentation.LeetCode.Solutions/PathSumIII/PathSumIIISolution.cs";
+    private const string ValidateBstSource =
+        "DSAExperimentation.LeetCode.Solutions/ValidateBinarySearchTree/ValidateBinarySearchTreeSolution.cs";
+    private const string KthSmallestBstSource =
+        "DSAExperimentation.LeetCode.Solutions/KthSmallestElementInABST/KthSmallestElementInABSTSolution.cs";
+    private const string LcaBstSource =
+        "DSAExperimentation.LeetCode.Solutions/LowestCommonAncestorOfBst/LowestCommonAncestorOfBstSolution.cs";
+    private const string LevelOrderSource =
+        "DSAExperimentation.LeetCode.Solutions/BinaryTreeLevelOrderTraversal/BinaryTreeLevelOrderTraversalSolution.cs";
+    private const string RightSideViewSource =
+        "DSAExperimentation.LeetCode.Solutions/BinaryTreeRightSideView/BinaryTreeRightSideViewSolution.cs";
 
     internal static IReadOnlyList<Relationship> All { get; } =
     [
@@ -4548,6 +4584,75 @@ internal static class CuratedProblemApplications
             typeof(RangeAggregation),
             RangeAggregation.HierarchicalHalving,
             AlternatingSubsequenceSource),
+        Relationship.ReducesTo(
+            (typeof(SameTreeSolution), nameof(SameTreeSolution.IsSameByRecursiveCompare)),
+            typeof(BinaryTreeFold),
+            BinaryTreeFold.StructuralEquality,
+            SameTreeSource),
+        Relationship.ReducesTo(
+            (typeof(SubtreeOfAnotherTreeSolution),
+                nameof(SubtreeOfAnotherTreeSolution.IsSubtreeByRecursiveCompareAtEveryNode)),
+            typeof(BinaryTreeFold),
+            BinaryTreeFold.StructuralEquality,
+            SubtreeAnotherSource),
+        Relationship.ReducesTo(
+            (typeof(InvertBinaryTreeSolution), nameof(InvertBinaryTreeSolution.InvertByRecursiveSwap)),
+            typeof(BinaryTreeFold),
+            BinaryTreeFold.ShapeRewrite,
+            InvertTreeSource),
+        Relationship.ReducesTo(
+            (typeof(FlattenBinaryTreeToLinkedListSolution),
+                nameof(FlattenBinaryTreeToLinkedListSolution.FlattenByRecursiveSplice)),
+            typeof(BinaryTreeFold),
+            BinaryTreeFold.ShapeRewrite,
+            FlattenTreeSource),
+        Relationship.ReducesTo(
+            (typeof(LowestCommonAncestorOfABinaryTreeSolution),
+                nameof(LowestCommonAncestorOfABinaryTreeSolution.FindLcaByAncestryWalk)),
+            typeof(BinaryTreeFold),
+            BinaryTreeFold.BranchingAncestor,
+            LcaBinaryTreeSource),
+        Relationship.ReducesTo(
+            (typeof(CountGoodNodesInBinaryTreeSolution),
+                nameof(CountGoodNodesInBinaryTreeSolution.CountGoodNodesByRecursiveDfs)),
+            typeof(BinaryTreeFold),
+            BinaryTreeFold.RootPathSummary,
+            GoodNodesSource),
+        Relationship.ReducesTo(
+            (typeof(PathSumIIISolution), nameof(PathSumIIISolution.PathSumByPrefixSumHashMap)),
+            typeof(BinaryTreeFold),
+            BinaryTreeFold.RootPathSummary,
+            PathSumIIISource),
+        Relationship.ReducesTo(
+            (typeof(ValidateBinarySearchTreeSolution),
+                nameof(ValidateBinarySearchTreeSolution.IsValidByBoundsRecursion)),
+            typeof(BinaryTreeFold),
+            BinaryTreeFold.BstOrderBounds,
+            ValidateBstSource),
+        Relationship.ReducesTo(
+            (typeof(KthSmallestElementInABSTSolution),
+                nameof(KthSmallestElementInABSTSolution.KthSmallestByRecursiveWalk)),
+            typeof(BinaryTreeFold),
+            BinaryTreeFold.BstOrderBounds,
+            KthSmallestBstSource),
+        Relationship.ReducesTo(
+            (typeof(LowestCommonAncestorOfBstSolution),
+                nameof(LowestCommonAncestorOfBstSolution.FindLcaByBstValueComparison)),
+            typeof(BinaryTreeFold),
+            BinaryTreeFold.BstOrderBounds,
+            LcaBstSource),
+        Relationship.ReducesTo(
+            (typeof(BinaryTreeLevelOrderTraversalSolution),
+                nameof(BinaryTreeLevelOrderTraversalSolution.LevelOrderByQueueLevels)),
+            typeof(BinaryTreeFold),
+            BinaryTreeFold.LevelProjection,
+            LevelOrderSource),
+        Relationship.ReducesTo(
+            (typeof(BinaryTreeRightSideViewSolution),
+                nameof(BinaryTreeRightSideViewSolution.RightSideViewByLevelGroupedTraversal)),
+            typeof(BinaryTreeFold),
+            BinaryTreeFold.LevelProjection,
+            RightSideViewSource),
     ];
 
     private static Relationship Memoized(

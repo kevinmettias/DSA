@@ -247,7 +247,19 @@ public sealed partial class SliceWalkTests
                 ("diameter-of-binary-tree", BinaryTreeFold.DiameterMeasure),
                 ("house-robber-iii", BinaryTreeFold.IncludeExcludeOptimum),
                 ("smallest-subtree-with-all-the-deepest-nodes", BinaryTreeFold.DeepestLeavesSubtree),
-                ("maximum-sum-bst-in-binary-tree", BinaryTreeFold.BstSubtreeExtremum)),
+                ("maximum-sum-bst-in-binary-tree", BinaryTreeFold.BstSubtreeExtremum),
+                ("same-tree", BinaryTreeFold.StructuralEquality),
+                ("subtree-of-another-tree", BinaryTreeFold.StructuralEquality),
+                ("flatten-binary-tree-to-linked-list", BinaryTreeFold.ShapeRewrite),
+                ("invert-binary-tree", BinaryTreeFold.ShapeRewrite),
+                ("lowest-common-ancestor-of-a-binary-tree", BinaryTreeFold.BranchingAncestor),
+                ("count-good-nodes-in-binary-tree", BinaryTreeFold.RootPathSummary),
+                ("path-sum-iii", BinaryTreeFold.RootPathSummary),
+                ("kth-smallest-element-in-a-bst", BinaryTreeFold.BstOrderBounds),
+                ("lowest-common-ancestor-of-a-binary-search-tree", BinaryTreeFold.BstOrderBounds),
+                ("validate-binary-search-tree", BinaryTreeFold.BstOrderBounds),
+                ("binary-tree-level-order-traversal", BinaryTreeFold.LevelProjection),
+                ("binary-tree-right-side-view", BinaryTreeFold.LevelProjection)),
             ApplicationLinesOf(typeof(BinaryTreeFold)));
         Assert.Empty(Pages.Value[typeof(DagFold)].Applications);
         Assert.Empty(Pages.Value[typeof(GraphFold)].Applications);
@@ -331,6 +343,18 @@ public sealed partial class SliceWalkTests
             .Append("minimum-edge-toggles-on-a-tree")
             .Append("smallest-subtree-with-all-the-deepest-nodes")
             .Append("maximum-sum-bst-in-binary-tree")
+            .Append("same-tree")
+            .Append("subtree-of-another-tree")
+            .Append("invert-binary-tree")
+            .Append("flatten-binary-tree-to-linked-list")
+            .Append("lowest-common-ancestor-of-a-binary-tree")
+            .Append("count-good-nodes-in-binary-tree")
+            .Append("path-sum-iii")
+            .Append("validate-binary-search-tree")
+            .Append("kth-smallest-element-in-a-bst")
+            .Append("lowest-common-ancestor-of-a-binary-search-tree")
+            .Append("binary-tree-level-order-traversal")
+            .Append("binary-tree-right-side-view")
             .Order(StringComparer.Ordinal)
             .ToList();
         var curatedSlugs = CuratedProblems.All
