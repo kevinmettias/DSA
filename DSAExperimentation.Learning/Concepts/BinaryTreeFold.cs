@@ -60,4 +60,22 @@ internal sealed record BinaryTreeFold : Concept
         Title = "Include/exclude optimum",
         Change = "each node returns the best total when it is chosen and when it is not, so adjacent choices stay incompatible",
     };
+
+    // Each node returns its subtree depth and the candidate root containing every deepest
+    // leaf, promoting the current node whenever both children tie.
+    public static Variation DeepestLeavesSubtree { get; } = new()
+    {
+        Concept = typeof(BinaryTreeFold),
+        Title = "Deepest leaves subtree",
+        Change = "each node returns its depth and the candidate root containing all deepest leaves, promoting itself on a depth tie",
+    };
+
+    // Each node returns whether its subtree is a binary search tree with its min, max, and sum,
+    // and the best valid subtree sum seen anywhere beneath it.
+    public static Variation BstSubtreeExtremum { get; } = new()
+    {
+        Concept = typeof(BinaryTreeFold),
+        Title = "BST subtree extremum",
+        Change = "each node returns whether its subtree is a binary search tree with bounds and sum, and the best valid subtree sum",
+    };
 }

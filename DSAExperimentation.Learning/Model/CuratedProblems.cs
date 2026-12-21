@@ -214,6 +214,11 @@ using DSAExperimentation.LeetCode.Solutions.LongestCommonSuffixQueries;
 using DSAExperimentation.LeetCode.Solutions.LongestDuplicateSubstring;
 using DSAExperimentation.LeetCode.Solutions.OrderlyQueue;
 using DSAExperimentation.LeetCode.Solutions.ShortEncodingOfWords;
+using DSAExperimentation.LeetCode.Solutions.LongestPathWithDifferentAdjacentCharacters;
+using DSAExperimentation.LeetCode.Solutions.MaximumGoodSubtreeScore;
+using DSAExperimentation.LeetCode.Solutions.MaximumSumBSTInBinaryTree;
+using DSAExperimentation.LeetCode.Solutions.MinimumEdgeTogglesOnATree;
+using DSAExperimentation.LeetCode.Solutions.SmallestSubtreeWithAllTheDeepestNodes;
 using DSAExperimentation.LeetCode.Solutions.IPO;
 using DSAExperimentation.LeetCode.Solutions.KClosestPointsToOrigin;
 using DSAExperimentation.LeetCode.Solutions.KthLargestElement;
@@ -471,5 +476,10 @@ internal static class CuratedProblems
         typeof(OrderlyQueueSolution),
         typeof(LongestCommonSuffixQueriesSolution),
         typeof(ShortEncodingOfWordsSolution),
+        typeof(LongestPathWithDifferentAdjacentCharactersSolution),
+        typeof(MaximumGoodSubtreeScoreSolution),
+        typeof(MinimumEdgeTogglesOnATreeSolution),
+        typeof(SmallestSubtreeWithAllTheDeepestNodesSolution),
+        typeof(MaximumSumBSTInBinaryTreeSolution),
     ];
 }

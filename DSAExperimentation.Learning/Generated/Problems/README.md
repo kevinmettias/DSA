@@ -31,7 +31,9 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Diameter of Binary Tree](diameter-of-binary-tree.md) — Return height and best diameter
 - [House Robber III](house-robber-iii.md) — Return include/exclude optimal values
 - [Maximum Depth of Binary Tree](maximum-depth-of-binary-tree.md) — Return height
+- [Maximum Sum BST in Binary Tree](maximum-sum-bst-in-binary-tree.md) — Find the maximum-sum subtree that is a binary search tree
 - [Minimum Depth of Binary Tree](minimum-depth-of-binary-tree.md) — Change missing-child semantics and combine operation
+- [Smallest Subtree with all the Deepest Nodes](smallest-subtree-with-all-the-deepest-nodes.md) — Find the smallest subtree containing every deepest node
 
 ### Candidate dominance on a sliding window over arrival order
 
@@ -257,6 +259,9 @@ Each shared computation is stated once; every problem under it changes one aspec
 ### Rooted-tree structural fold over unique-ancestry nodes
 
 - [Count Ways to Build Rooms in an Ant Colony](count-ways-to-build-rooms-in-an-ant-colony.md) — Count valid topological build orders of a room tree modulo 1e9+7
+- [Longest Path With Different Adjacent Characters](longest-path-with-different-adjacent-characters.md) — Find the longest tree path whose adjacent labels differ
+- [Maximum Good Subtree Score](maximum-good-subtree-score.md) — Sum each node's best digit-disjoint subtree subset score
+- [Minimum Edge Toggles on a Tree](minimum-edge-toggles-on-a-tree.md) — Find the minimum toggle set turning start colors into target colors on a tree
 - [Number of Ways to Reorder Array to Get Same BST](number-of-ways-to-reorder-array-to-get-same-bst.md) — Count insertion orders rebuilding the same binary search tree, excluding the original
 
 ### Shortest-path relaxation over a non-negative weighted state graph
@@ -408,6 +413,7 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Longest Duplicate Substring](longest-duplicate-substring.md) (`longest-duplicate-substring`) · takes [Suffix text index](../Concepts/SuffixTextIndex.md) / Sorted suffixes
 - [Longest Increasing Path in a Matrix](longest-increasing-path-in-a-matrix.md) (`longest-increasing-path-in-a-matrix`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Longest Palindromic Path in Graph](longest-palindromic-path-in-graph.md) (`longest-palindromic-path-in-graph`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
+- [Longest Path With Different Adjacent Characters](longest-path-with-different-adjacent-characters.md) (`longest-path-with-different-adjacent-characters`) · takes [Tree fold](../Concepts/TreeFold.md) / Label-filtered diameter
 - [Longest Repeating Character Replacement](longest-repeating-character-replacement.md) (`longest-repeating-character-replacement`) · takes [Sliding-window maintenance](../Concepts/SlidingWindowMaintenance.md) / Longest window
 - [Longest Substring Without Repeating Characters](longest-substring-without-repeating-characters.md) (`longest-substring-without-repeating-characters`) · takes [Sliding-window maintenance](../Concepts/SlidingWindowMaintenance.md) / Longest window
 - [Longest Word in Dictionary](longest-word-in-dictionary.md) (`longest-word-in-dictionary`) · takes [Prefix key index](../Concepts/PrefixKeyIndex.md) / Packed slots
@@ -420,6 +426,7 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Maximum AND Sum of Array](maximum-and-sum-of-array.md) (`maximum-and-sum-of-array`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Maximum Compatibility Score Sum](maximum-compatibility-score-sum.md) (`maximum-compatibility-score-sum`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Maximum Depth of Binary Tree](maximum-depth-of-binary-tree.md) (`maximum-depth-of-binary-tree`) · takes [Binary-tree fold](../Concepts/BinaryTreeFold.md) / Height measure; [Tree fold](../Concepts/TreeFold.md) / Height measure
+- [Maximum Good Subtree Score](maximum-good-subtree-score.md) (`maximum-good-subtree-score`) · takes [Tree fold](../Concepts/TreeFold.md) / Digit-disjoint subtree score
 - [Maximum Length of Repeated Subarray](maximum-length-of-repeated-subarray.md) (`maximum-length-of-repeated-subarray`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Maximum Number of Groups Getting Fresh Donuts](maximum-number-of-groups-getting-fresh-donuts.md) (`maximum-number-of-groups-getting-fresh-donuts`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Maximum Number of Moves to Kill All Pawns](maximum-number-of-moves-to-kill-all-pawns.md) (`maximum-number-of-moves-to-kill-all-pawns`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
@@ -427,6 +434,7 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Maximum Points After Collecting Coins From All Nodes](maximum-points-after-collecting-coins-from-all-nodes.md) (`maximum-points-after-collecting-coins-from-all-nodes`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Maximum Profit from Valid Topological Order in DAG](maximum-profit-from-valid-topological-order-in-dag.md) (`maximum-profit-from-valid-topological-order-in-dag`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Maximum Students Taking Exam](maximum-students-taking-exam.md) (`maximum-students-taking-exam`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
+- [Maximum Sum BST in Binary Tree](maximum-sum-bst-in-binary-tree.md) (`maximum-sum-bst-in-binary-tree`) · takes [Binary-tree fold](../Concepts/BinaryTreeFold.md) / BST subtree extremum
 - [Merge k Sorted Lists](merge-k-sorted-lists.md) (`merge-k-sorted-lists`) · takes [Priority queue](../Concepts/PriorityQueue.md) / Merged streams
 - [Min Cost Climbing Stairs](min-cost-climbing-stairs.md) (`min-cost-climbing-stairs`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Minimum Cost of a Path With Special Roads](minimum-cost-of-a-path-with-special-roads.md) (`minimum-cost-of-a-path-with-special-roads`) · takes [Shortest-path relaxation](../Concepts/ShortestPathRelaxation.md) / Priority relaxation
@@ -435,6 +443,7 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Minimum Cost to Connect Two Groups of Points](minimum-cost-to-connect-two-groups-of-points.md) (`minimum-cost-to-connect-two-groups-of-points`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Minimum Cost to Divide Array Into Subarrays](minimum-cost-to-divide-array-into-subarrays.md) (`minimum-cost-to-divide-array-into-subarrays`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Minimum Depth of Binary Tree](minimum-depth-of-binary-tree.md) (`minimum-depth-of-binary-tree`) · takes [Binary-tree fold](../Concepts/BinaryTreeFold.md) / Shortest leaf; [Tree fold](../Concepts/TreeFold.md) / Level-order first leaf
+- [Minimum Edge Toggles on a Tree](minimum-edge-toggles-on-a-tree.md) (`minimum-edge-toggles-on-a-tree`) · takes [Tree fold](../Concepts/TreeFold.md) / Bottom-up parity toggles
 - [Minimum Incompatibility](minimum-incompatibility.md) (`minimum-incompatibility`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Minimum Increments for Target Multiples in an Array](minimum-increments-for-target-multiples-in-an-array.md) (`minimum-increments-for-target-multiples-in-an-array`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Minimum Number of Days to Eat N Oranges](minimum-number-of-days-to-eat-n-oranges.md) (`minimum-number-of-days-to-eat-n-oranges`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
@@ -506,6 +515,7 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Similar String Groups](similar-string-groups.md) (`similar-string-groups`) · takes [Equivalence partition](../Concepts/PartitionMaintenance.md) / Dense identities
 - [Sliding Window Maximum](sliding-window-maximum.md) (`sliding-window-maximum`) · takes [Candidate dominance](../Concepts/CandidateDominance.md) / Window maximum
 - [Smallest String With Swaps](smallest-string-with-swaps.md) (`smallest-string-with-swaps`) · takes [Equivalence partition](../Concepts/PartitionMaintenance.md) / Dense identities
+- [Smallest Subtree with all the Deepest Nodes](smallest-subtree-with-all-the-deepest-nodes.md) (`smallest-subtree-with-all-the-deepest-nodes`) · takes [Binary-tree fold](../Concepts/BinaryTreeFold.md) / Deepest leaves subtree
 - [Smallest Sufficient Team](smallest-sufficient-team.md) (`smallest-sufficient-team`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Sort Characters By Frequency](sort-characters-by-frequency.md) (`sort-characters-by-frequency`) · takes [Priority queue](../Concepts/PriorityQueue.md) / Greedy extraction
 - [Soup Servings](soup-servings.md) (`soup-servings`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states

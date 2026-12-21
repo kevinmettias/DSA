@@ -214,6 +214,11 @@ using DSAExperimentation.LeetCode.Solutions.LongestCommonSuffixQueries;
 using DSAExperimentation.LeetCode.Solutions.LongestDuplicateSubstring;
 using DSAExperimentation.LeetCode.Solutions.OrderlyQueue;
 using DSAExperimentation.LeetCode.Solutions.ShortEncodingOfWords;
+using DSAExperimentation.LeetCode.Solutions.LongestPathWithDifferentAdjacentCharacters;
+using DSAExperimentation.LeetCode.Solutions.MaximumGoodSubtreeScore;
+using DSAExperimentation.LeetCode.Solutions.MaximumSumBSTInBinaryTree;
+using DSAExperimentation.LeetCode.Solutions.MinimumEdgeTogglesOnATree;
+using DSAExperimentation.LeetCode.Solutions.SmallestSubtreeWithAllTheDeepestNodes;
 using DSAExperimentation.LeetCode.Solutions.IPO;
 using DSAExperimentation.LeetCode.Solutions.KClosestPointsToOrigin;
 using DSAExperimentation.LeetCode.Solutions.KthLargestElement;
@@ -886,6 +891,21 @@ internal static class CuratedProblemApplications
 
     private const string ShortEncodingSource =
         "DSAExperimentation.LeetCode.Solutions/ShortEncodingOfWords/ShortEncodingOfWordsSolution.cs";
+
+    private const string LongestPathDifferentLabelsSource =
+        "DSAExperimentation.LeetCode.Solutions/LongestPathWithDifferentAdjacentCharacters/LongestPathWithDifferentAdjacentCharactersSolution.cs";
+
+    private const string MaxGoodSubtreeScoreSource =
+        "DSAExperimentation.LeetCode.Solutions/MaximumGoodSubtreeScore/MaximumGoodSubtreeScoreSolution.cs";
+
+    private const string MinEdgeTogglesSource =
+        "DSAExperimentation.LeetCode.Solutions/MinimumEdgeTogglesOnATree/MinimumEdgeTogglesOnATreeSolution.cs";
+
+    private const string SmallestDeepestSubtreeSource =
+        "DSAExperimentation.LeetCode.Solutions/SmallestSubtreeWithAllTheDeepestNodes/SmallestSubtreeWithAllTheDeepestNodesSolution.cs";
+
+    private const string MaxSumBstSource =
+        "DSAExperimentation.LeetCode.Solutions/MaximumSumBSTInBinaryTree/MaximumSumBSTInBinaryTreeSolution.cs";
 
     private const string HouseRobberIISource =
         "DSAExperimentation.LeetCode.Solutions/HouseRobberII/HouseRobberIISolution.cs";
@@ -2071,6 +2091,36 @@ internal static class CuratedProblemApplications
             typeof(SuffixTextIndex),
             SuffixTextIndex.ReversedWordTrie,
             StreamOfCharactersSource),
+
+        Relationship.ReducesTo(
+            (typeof(LongestPathWithDifferentAdjacentCharactersSolution),
+                nameof(LongestPathWithDifferentAdjacentCharactersSolution.LongestPathByTreeFold)),
+            typeof(TreeFold),
+            TreeFold.LabelFilteredDiameter,
+            LongestPathDifferentLabelsSource),
+        Relationship.ReducesTo(
+            (typeof(MaximumGoodSubtreeScoreSolution),
+                nameof(MaximumGoodSubtreeScoreSolution.GoodSubtreeScoreSumByBitmaskTreeFold)),
+            typeof(TreeFold),
+            TreeFold.DigitDisjointSubtreeScore,
+            MaxGoodSubtreeScoreSource),
+        Relationship.ReducesTo(
+            (typeof(MinimumEdgeTogglesOnATreeSolution), nameof(MinimumEdgeTogglesOnATreeSolution.MinTogglesByTreeFold)),
+            typeof(TreeFold),
+            TreeFold.BottomUpParityToggles,
+            MinEdgeTogglesSource),
+        Relationship.ReducesTo(
+            (typeof(SmallestSubtreeWithAllTheDeepestNodesSolution),
+                nameof(SmallestSubtreeWithAllTheDeepestNodesSolution.SubtreeWithAllDeepestByTreeFold)),
+            typeof(BinaryTreeFold),
+            BinaryTreeFold.DeepestLeavesSubtree,
+            SmallestDeepestSubtreeSource),
+        Relationship.ReducesTo(
+            (typeof(MaximumSumBSTInBinaryTreeSolution),
+                nameof(MaximumSumBSTInBinaryTreeSolution.MaxSumBSTByBottomUpScan)),
+            typeof(BinaryTreeFold),
+            BinaryTreeFold.BstSubtreeExtremum,
+            MaxSumBstSource),
 
         Relationship.ReducesTo(
             (typeof(ReplaceWordsSolution), nameof(ReplaceWordsSolution.ReplaceByTrieWalk)),

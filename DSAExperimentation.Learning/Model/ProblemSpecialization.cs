@@ -240,6 +240,11 @@ using DSAExperimentation.LeetCode.Solutions.LongestCommonSuffixQueries;
 using DSAExperimentation.LeetCode.Solutions.LongestDuplicateSubstring;
 using DSAExperimentation.LeetCode.Solutions.OrderlyQueue;
 using DSAExperimentation.LeetCode.Solutions.ShortEncodingOfWords;
+using DSAExperimentation.LeetCode.Solutions.LongestPathWithDifferentAdjacentCharacters;
+using DSAExperimentation.LeetCode.Solutions.MaximumGoodSubtreeScore;
+using DSAExperimentation.LeetCode.Solutions.MaximumSumBSTInBinaryTree;
+using DSAExperimentation.LeetCode.Solutions.MinimumEdgeTogglesOnATree;
+using DSAExperimentation.LeetCode.Solutions.SmallestSubtreeWithAllTheDeepestNodes;
 
 namespace DSAExperimentation.Learning.Model;
 
@@ -1558,6 +1563,41 @@ internal static class ProblemSpecializations
             "O(total word length) time, O(total word length) space",
             "A word is a suffix of another exactly when its reversed path is a prefix of the longer reversed word, which makes it an internal trie node rather than a leaf.",
             "Sorting words by length descending and checking suffixes works; pairwise EndsWith is O(n^2 L)."),
+        TreeVariationEntry(
+            typeof(LongestPathWithDifferentAdjacentCharactersSolution),
+            "Each node returns its longest label-valid downward chain and best path, combining children only across edges whose labels differ",
+            "Find the longest tree path whose adjacent labels differ",
+            "O(n) fold work, O(n) space",
+            "A path through a node combines the two best label-valid downward child chains, so a single post-order pass computes the best diameter without revisiting subtrees.",
+            "Enumerating every pair of nodes is O(n^2); restricting a DFS per edge recomputes shared subtree heights."),
+        TreeVariationEntry(
+            typeof(MaximumGoodSubtreeScoreSolution),
+            "Each node returns its best subset sum per digit mask over its subtree; merge child masks with disjoint digit masks and add the node's maximum",
+            "Sum each node's best digit-disjoint subtree subset score",
+            "O(n × 2^10) time, O(n × 2^10) space",
+            "Digit-disjointness is captured by a 10-bit mask, and a subtree's best score per mask composes from its children's masks without enumerating subsets at every ancestor.",
+            "Brute-forcing every node's subtree subsets is exponential per node; a naive per-subtree DP repeats child work at each ancestor."),
+        TreeVariationEntry(
+            typeof(MinimumEdgeTogglesOnATreeSolution),
+            "Each node returns whether its subtree still requires the edge to its parent toggled; if required, record that edge and flip the parent's parity",
+            "Find the minimum toggle set turning start colors into target colors on a tree",
+            "O(n) time, O(n) space",
+            "Leaves force their parent edge, and resolving bottom-up makes every node's requirement forced, so one pass yields the unique minimum toggle set.",
+            "Top-down choices branch; brute-forcing subsets of edges is exponential; a general linear solver ignores the tree structure."),
+        BinaryTreeVariationEntry(
+            typeof(SmallestSubtreeWithAllTheDeepestNodesSolution),
+            "Each node returns subtree depth and the candidate root containing all deepest leaves; on a child depth tie promote the current node",
+            "Find the smallest subtree containing every deepest node",
+            "O(n) time, O(h) space",
+            "Deepest leaves under each child are summarized by the child's depth and candidate root, so bottom-up combination returns the lowest common ancestor of all maximum-depth leaves.",
+            "A two-pass approach computes heights then descends toward tied children; recomputing subtree depths per node is O(n^2)."),
+        BinaryTreeVariationEntry(
+            typeof(MaximumSumBSTInBinaryTreeSolution),
+            "Each node returns whether its subtree is a binary search tree with bounds, sum, and the best valid subtree sum below it",
+            "Find the maximum-sum subtree that is a binary search tree",
+            "O(n) time, O(h) space",
+            "BST validity of a subtree depends only on both children's validity and bounds, so post-order summaries validate and sum every subtree once.",
+            "Revalidating each node's subtree independently is O(n^2); an inorder traversal collects values but cannot directly maximize subtree sum."),
     ];
 
     internal static ProblemSpecialization? Of(Type solutionType) =>
@@ -1816,6 +1856,54 @@ internal static class ProblemSpecializations
             "Walk the query against the index or read the sorted suffix endpoint",
             "Pairwise substring or suffix scanning, repeated substring materialization, sorting suffixes per query",
             "Suffix array construction or reversed trie",
+            complexity,
+            change,
+            whyTheStructureFits,
+            alternativesAndMismatches);
+
+    private static ProblemSpecialization TreeVariationEntry(
+        Type solutionType,
+        string algebra,
+        string change,
+        string complexity,
+        string whyTheStructureFits,
+        string alternativesAndMismatches) =>
+        new(
+            solutionType,
+            TreeFoldChain,
+            "Dependency evaluation",
+            "Structural fold",
+            "Rooted acyclic tree",
+            "Unique parent path per node",
+            algebra,
+            "Parent-array rooted tree via RootedTreeNode",
+            "Post-order bottom-up fold",
+            "Cycle guard and memo table, recursion stack per room in the hand-written walk",
+            "Recursive post-order tree function",
+            complexity,
+            change,
+            whyTheStructureFits,
+            alternativesAndMismatches);
+
+    private static ProblemSpecialization BinaryTreeVariationEntry(
+        Type solutionType,
+        string algebra,
+        string change,
+        string complexity,
+        string whyTheStructureFits,
+        string alternativesAndMismatches) =>
+        new(
+            solutionType,
+            BinaryTreeFoldOnLinkedNodes,
+            "Dependency evaluation",
+            "Structural fold",
+            "Rooted acyclic tree",
+            "Binary arity",
+            algebra,
+            "Linked binary nodes",
+            "Post-order recursion",
+            "Memo table, cycle guard, generic child enumeration",
+            "Direct recursive summary function",
             complexity,
             change,
             whyTheStructureFits,

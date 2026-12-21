@@ -203,7 +203,10 @@ public sealed partial class SliceWalkTests
                 ("maximum-depth-of-binary-tree", TreeFold.HeightMeasure),
                 ("minimum-depth-of-binary-tree", TreeFold.LevelOrderFirstLeaf),
                 ("diameter-of-binary-tree", TreeFold.DiameterMeasure),
-                ("number-of-ways-to-reorder-array-to-get-same-bst", TreeFold.SubtreeOrderingCount)),
+                ("number-of-ways-to-reorder-array-to-get-same-bst", TreeFold.SubtreeOrderingCount),
+                ("longest-path-with-different-adjacent-characters", TreeFold.LabelFilteredDiameter),
+                ("maximum-good-subtree-score", TreeFold.DigitDisjointSubtreeScore),
+                ("minimum-edge-toggles-on-a-tree", TreeFold.BottomUpParityToggles)),
             ApplicationLinesOf(typeof(TreeFold)));
         Assert.Equal(
             LinesOf(
@@ -212,7 +215,9 @@ public sealed partial class SliceWalkTests
                 ("minimum-depth-of-binary-tree", BinaryTreeFold.ShortestLeaf),
                 ("binary-tree-maximum-path-sum", BinaryTreeFold.BentPathExtremum),
                 ("diameter-of-binary-tree", BinaryTreeFold.DiameterMeasure),
-                ("house-robber-iii", BinaryTreeFold.IncludeExcludeOptimum)),
+                ("house-robber-iii", BinaryTreeFold.IncludeExcludeOptimum),
+                ("smallest-subtree-with-all-the-deepest-nodes", BinaryTreeFold.DeepestLeavesSubtree),
+                ("maximum-sum-bst-in-binary-tree", BinaryTreeFold.BstSubtreeExtremum)),
             ApplicationLinesOf(typeof(BinaryTreeFold)));
         Assert.Empty(Pages.Value[typeof(DagFold)].Applications);
         Assert.Empty(Pages.Value[typeof(GraphFold)].Applications);
@@ -291,6 +296,11 @@ public sealed partial class SliceWalkTests
             .Append("house-robber-iii")
             .Append("count-ways-to-build-rooms-in-an-ant-colony")
             .Append("number-of-ways-to-reorder-array-to-get-same-bst")
+            .Append("longest-path-with-different-adjacent-characters")
+            .Append("maximum-good-subtree-score")
+            .Append("minimum-edge-toggles-on-a-tree")
+            .Append("smallest-subtree-with-all-the-deepest-nodes")
+            .Append("maximum-sum-bst-in-binary-tree")
             .Order(StringComparer.Ordinal)
             .ToList();
         var curatedSlugs = CuratedProblems.All

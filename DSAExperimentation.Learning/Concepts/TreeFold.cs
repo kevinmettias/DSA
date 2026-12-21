@@ -78,4 +78,31 @@ internal sealed record TreeFold : Concept
         Title = "Subtree ordering count",
         Change = "each node returns its subtree size and its number of valid build orders, interleaving child subtrees by a multinomial coefficient",
     };
+
+    // Each node returns its longest valid downward chain and the best valid path in its
+    // subtree, counting an edge only when the endpoint labels differ.
+    public static Variation LabelFilteredDiameter { get; } = new()
+    {
+        Concept = typeof(TreeFold),
+        Title = "Label-filtered diameter",
+        Change = "each node returns its longest label-valid downward chain and best path, combining children only across edges whose labels differ",
+    };
+
+    // Each node returns per-digit-mask best subset sums drawn from its subtree, merging
+    // child masks without reusing a decimal digit, and the sum of all subtree maxima.
+    public static Variation DigitDisjointSubtreeScore { get; } = new()
+    {
+        Concept = typeof(TreeFold),
+        Title = "Digit-disjoint subtree score",
+        Change = "each node returns per-digit-mask best subset sums from its subtree and sums every node's maximum across the tree",
+    };
+
+    // Each node returns whether its subtree still needs the edge to its parent toggled and
+    // which child edges were chosen, resolving bottom-up against the root's remaining parity.
+    public static Variation BottomUpParityToggles { get; } = new()
+    {
+        Concept = typeof(TreeFold),
+        Title = "Bottom-up parity toggles",
+        Change = "each node returns whether its subtree leaves a parent-facing toggle requirement and which child edges were chosen",
+    };
 }

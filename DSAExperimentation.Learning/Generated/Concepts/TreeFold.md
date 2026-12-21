@@ -398,17 +398,35 @@ strategies whose code reaches it, or both.
 
 ## Problems
 
+### Bottom-up parity toggles
+
+- **[Minimum Edge Toggles on a Tree](../Problems/minimum-edge-toggles-on-a-tree.md)** (`minimum-edge-toggles-on-a-tree`)
+  - constraints: 2 <= n == start.length == target.length <= 10^5; edges.length == n - 1; edges[i] = [ai, bi]; 0 <= ai, bi < n; start[i] is either '0' or '1'.; target[i] is either '0' or '1'.; The input is generated such that edges represents a valid tree.
+  - `MinTogglesByTreeFold` [no role] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 ### Diameter measure
 
 - **[Diameter of Binary Tree](../Problems/diameter-of-binary-tree.md)** (`diameter-of-binary-tree`)
   - constraints: The number of nodes in the tree is in the range [1, 10^4].; -100 <= Node.val <= 100
   - `DiameterByTreeMetricsFold` [Composed] — judged 93, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+### Digit-disjoint subtree score
+
+- **[Maximum Good Subtree Score](../Problems/maximum-good-subtree-score.md)** (`maximum-good-subtree-score`)
+  - constraints: 1 <= n == vals.length <= 500; 1 <= vals[i] <= 10^9; par.length == n; par[0] == -1; 0 <= par[i] < n for i in [1, n - 1]; The input is generated such that the parent array par represents a valid tree.
+  - `GoodSubtreeScoreSumByBitmaskTreeFold` [no role] — judged 4, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 ### Height measure
 
 - **[Maximum Depth of Binary Tree](../Problems/maximum-depth-of-binary-tree.md)** (`maximum-depth-of-binary-tree`)
   - constraints: The number of nodes in the tree is in the range [0, 10^4].; -100 <= Node.val <= 100
   - `MaxDepthByTreeMetrics` [Composed] — judged 100, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+### Label-filtered diameter
+
+- **[Longest Path With Different Adjacent Characters](../Problems/longest-path-with-different-adjacent-characters.md)** (`longest-path-with-different-adjacent-characters`)
+  - constraints: n == parent.length == s.length; 1 <= n <= 10^5; 0 <= parent[i] <= n - 1 for all i >= 1; parent[0] == -1; parent represents a valid tree.; s consists of only lowercase English letters.
+  - `LongestPathByTreeFold` [no role] — judged 12, differential 0, execution only 0, not applicable 0, skipped 37, failed 0
 
 ### Level-order first leaf
 

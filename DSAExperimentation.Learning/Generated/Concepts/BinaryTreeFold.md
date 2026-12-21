@@ -265,6 +265,12 @@ strategies whose code reaches it, or both.
 
 ## Problems
 
+### BST subtree extremum
+
+- **[Maximum Sum BST in Binary Tree](../Problems/maximum-sum-bst-in-binary-tree.md)** (`maximum-sum-bst-in-binary-tree`)
+  - constraints: The number of nodes in the tree is in the range [1, 4 * 10^4].; -4 * 10^4 <= Node.val <= 4 * 10^4
+  - `MaxSumBSTByBottomUpScan` [no role] — judged 96, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 ### Balanced verdict
 
 - **[Balanced Binary Tree](../Problems/balanced-binary-tree.md)** (`balanced-binary-tree`)
@@ -278,6 +284,12 @@ strategies whose code reaches it, or both.
   - constraints: The number of nodes in the tree is in the range [1, 3 * 10^4].; -1000 <= Node.val <= 1000
   - `MaxPathSumByGainRecursion` [Interview] — judged 96, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
   - `MaxPathSumByProductFold` [Composed] — judged 96, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+### Deepest leaves subtree
+
+- **[Smallest Subtree with all the Deepest Nodes](../Problems/smallest-subtree-with-all-the-deepest-nodes.md)** (`smallest-subtree-with-all-the-deepest-nodes`)
+  - constraints: The number of nodes in the tree will be in the range [1, 500].; 0 <= Node.val <= 500; The values of the nodes in the tree are unique.
+  - `SubtreeWithAllDeepestByTreeFold` [no role] — judged 113, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Diameter measure
 

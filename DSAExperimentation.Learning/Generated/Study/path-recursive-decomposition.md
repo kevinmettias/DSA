@@ -24,13 +24,25 @@ problem is met twice from a recursion written by hand and a call into the librar
 
 ## [Tree fold](../Concepts/TreeFold.md)
 
+### Bottom-up parity toggles
+
+- [Minimum Edge Toggles on a Tree](https://leetcode.com/problems/minimum-edge-toggles-on-a-tree/) · [study page](../Problems/minimum-edge-toggles-on-a-tree.md)
+
 ### Diameter measure
 
 - [Diameter of Binary Tree](https://leetcode.com/problems/diameter-of-binary-tree/) · [study page](../Problems/diameter-of-binary-tree.md)
 
+### Digit-disjoint subtree score
+
+- [Maximum Good Subtree Score](https://leetcode.com/problems/maximum-good-subtree-score/) · [study page](../Problems/maximum-good-subtree-score.md)
+
 ### Height measure
 
 - [Maximum Depth of Binary Tree](https://leetcode.com/problems/maximum-depth-of-binary-tree/) · [study page](../Problems/maximum-depth-of-binary-tree.md)
+
+### Label-filtered diameter
+
+- [Longest Path With Different Adjacent Characters](https://leetcode.com/problems/longest-path-with-different-adjacent-characters/) · [study page](../Problems/longest-path-with-different-adjacent-characters.md)
 
 ### Level-order first leaf
 
@@ -50,6 +62,14 @@ problem is met twice from a recursion written by hand and a call into the librar
 ### Bent path extremum
 
 - [Binary Tree Maximum Path Sum](https://leetcode.com/problems/binary-tree-maximum-path-sum/) · [study page](../Problems/binary-tree-maximum-path-sum.md)
+
+### BST subtree extremum
+
+- [Maximum Sum BST in Binary Tree](https://leetcode.com/problems/maximum-sum-bst-in-binary-tree/) · [study page](../Problems/maximum-sum-bst-in-binary-tree.md)
+
+### Deepest leaves subtree
+
+- [Smallest Subtree with all the Deepest Nodes](https://leetcode.com/problems/smallest-subtree-with-all-the-deepest-nodes/) · [study page](../Problems/smallest-subtree-with-all-the-deepest-nodes.md)
 
 ### Diameter measure
 
