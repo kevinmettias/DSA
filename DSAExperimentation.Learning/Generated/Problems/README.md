@@ -141,21 +141,16 @@ Each shared computation is stated once; every problem under it changes one aspec
 
 ### Candidate dominance on a sliding window over arrival order
 
-- [132 Pattern](132-pattern.md) — Detect whether an array contains a 132-looking subsequence
 - [3Sum](3sum.md) — Find all unique triplets in an array that sum to zero
 - [3Sum Closest](3sum-closest.md) — Find the triplet sum closest to a target value
 - [3Sum With Multiplicity](3sum-with-multiplicity.md) — Count index triples summing to a target modulo 1e9+7
 - [Apply Operations to Maximize Score](apply-operations-to-maximize-score.md) — Maximize the product of operationCount chosen subarray prime-score elements modulo 1e9+7
 - [Assign Cookies](assign-cookies.md) — Maximize how many children receive a cookie at least as large as their greed factor
 - [Asteroid Collision](asteroid-collision.md) — Resolve all collisions between right-moving and left-moving asteroids and report the survivors
-- [Beautiful Towers I](beautiful-towers-i.md) — Maximize total heights of a mountain-shaped tower arrangement
 - [Beautiful Towers II](beautiful-towers-ii.md) — Maximize mountain-shaped tower heights under per-position caps
 - [Boats to Save People](boats-to-save-people.md) — Find the fewest boats needed when each boat holds at most two people and a weight limit
-- [Car Fleet](car-fleet.md) — Count car fleets reaching a target on a single-lane road
-- [Car Fleet II](car-fleet-ii.md) — Compute each car's first collision time in single-lane traffic
 - [Constrained Subsequence Sum](constrained-subsequence-sum.md) — Maximize a subsequence sum with bounded gaps between chosen indices
 - [Continuous Subarrays](continuous-subarrays.md) — Count contiguous subarrays whose spread is at most two
-- [Count Bowl Subarrays](count-bowl-subarrays.md) — Count subarrays whose endpoint minimum exceeds all interior elements
 - [Count Partitions With Max-Min Difference at Most K](count-partitions-with-max-min-difference-at-most-k.md) — Count partitions whose every segment spread stays at most k
 - [Count Prime-Gap Balanced Subarrays](count-prime-gap-balanced-subarrays.md) — Count subarrays with at least two primes whose largest-smallest gap fits the limit
 - [Count Submatrices With All Ones](count-submatrices-with-all-ones.md) — Count all submatrices consisting entirely of ones
@@ -164,9 +159,7 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Daily Temperatures](daily-temperatures.md) — Return days to wait for a warmer temperature
 - [Delivering Boxes from Storage to Ports](delivering-boxes-from-storage-to-ports.md) — Minimize trips delivering boxes in order with capacity limits
 - [Final Prices With a Special Discount in a Shop](final-prices-with-a-special-discount-in-a-shop.md) — Apply each item's first later at-most price discount
-- [Find Maximum Non-decreasing Array Length](find-maximum-non-decreasing-array-length.md) — Maximize the number of non-decreasing-sum blocks obtained by merging subarrays
 - [Find the Most Competitive Subsequence](find-the-most-competitive-subsequence.md) — Find the lexicographically smallest subsequence of fixed length
-- [Find the Number of Subarrays Where Boundary Elements Are Maximum](find-the-number-of-subarrays-where-boundary-elements-are-maximum.md) — Count subarrays whose first and last elements both equal the subarray maximum
 - [Find the Number of Ways to Place People I](find-the-number-of-ways-to-place-people-i.md) — Count ordered point pairs forming an empty upper-left/lower-right rectangle
 - [Find the Number of Ways to Place People II](find-the-number-of-ways-to-place-people-ii.md) — Count empty upper-left/lower-right rectangles among ordered points
 - [Jump Game VI](jump-game-vi.md) — Maximize the score of a jump path with bounded jump length
@@ -177,23 +170,17 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Longest Continuous Subarray With Absolute Diff Less Than or Equal to Limit](longest-continuous-subarray-with-absolute-diff-less-than-or-equal-to-limit.md) — Find the longest contiguous subarray whose spread stays within the limit
 - [Majority Element](majority-element.md) — Find the element appearing more than half the time in an array
 - [Majority Element II](majority-element-ii.md) — Find every element appearing more than one third of the time in an array
-- [Max Chunks To Make Sorted](max-chunks-to-make-sorted.md) — Find the maximum number of chunks to sort a permutation independently
-- [Max Chunks To Make Sorted II](max-chunks-to-make-sorted-ii.md) — Find the maximum number of sortable chunks when values may repeat
 - [Max Value of Equation](max-value-of-equation.md) — Maximize y_i + y_j + |x_i - x_j| over bounded x-distance pairs
-- [Maximal Rectangle](maximal-rectangle.md) — Find the largest all-ones rectangle in a binary matrix
 - [Maximize Subarrays After Removing One Conflicting Pair](maximize-subarrays-after-removing-one-conflicting-pair.md) — Maximize the number of valid subarrays after removing exactly one conflicting pair
 - [Maximum Balanced Shipments](maximum-balanced-shipments.md) — Find the maximum number of balanced shipments in a weight array
-- [Maximum Binary Tree](maximum-binary-tree.md) — Construct the maximum binary tree from distinct node values
 - [Maximum Elegance of a K-Length Subsequence](maximum-elegance-of-a-k-length-subsequence.md) — Maximize profit sum plus the square of distinct category count over k-item subsequences
 - [Maximum Ice Cream Bars](maximum-ice-cream-bars.md) — Maximize the number of ice cream bars bought within a coin budget
 - [Maximum Number of Coins You Can Get](maximum-number-of-coins-you-can-get.md) — Maximize the coins you collect when three piles are taken per round with Alice taking the largest and Bob the smallest
 - [Maximum Number of Groups With Increasing Length](maximum-number-of-groups-with-increasing-length.md) — Find the maximum number of groups of strictly increasing sizes from per-index usage limits
 - [Maximum Number of Robots Within Budget](maximum-number-of-robots-within-budget.md) — Find the longest contiguous robot run within budget
-- [Maximum Score of a Good Subarray](maximum-score-of-a-good-subarray.md) — Maximize min(nums[l..r]) times length over subarrays containing a fixed index
 - [Maximum Subarray Min-Product](maximum-subarray-min-product.md) — Maximize the subarray minimum times subarray sum
 - [Maximum Sum of M Non-Overlapping Subarrays I](maximum-sum-of-m-non-overlapping-subarrays-i.md) — Maximize total sum of up to m disjoint subarrays of bounded lengths
 - [Maximum Sum of M Non-Overlapping Subarrays II](maximum-sum-of-m-non-overlapping-subarrays-ii.md) — Maximize sum of up to m disjoint bounded-length subarrays at large scale
-- [Maximum Width Ramp](maximum-width-ramp.md) — Find the maximum width ramp where nums[i] <= nums[j]
 - [Maximum and Minimum Sums of at Most Size K Subarrays](maximum-and-minimum-sums-of-at-most-size-k-subarrays.md) — Sum subarray maximums and minimums for all subarrays up to length k
 - [Minimum Cost Tree From Leaf Values](minimum-cost-tree-from-leaf-values.md) — Minimize the internal-node product cost of a binary tree from leaf values
 - [Minimum Number of Arrows to Burst Balloons](minimum-number-of-arrows-to-burst-balloons.md) — Find the fewest arrow points needed to burst every interval
@@ -201,7 +188,6 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Minimum Operations to Convert All Elements to Zero](minimum-operations-to-convert-all-elements-to-zero.md) — Find the fewest subarray-minimum zeroing operations needed to clear the array
 - [Next Greater Element I](next-greater-element-i.md) — Find the next greater value to the right for each query value
 - [Next Greater Element II](next-greater-element-ii.md) — Find each element's next greater element in a circular array
-- [Next Greater Element IV](next-greater-element-iv.md) — Find each element's second greater element
 - [Next Greater Node In Linked List](next-greater-node-in-linked-list.md) — Return the next greater node value for every node in a linked list
 - [Non-overlapping Intervals](non-overlapping-intervals.md) — Find the minimum number of intervals to remove to make the rest pairwise non-overlapping
 - [Number of Visible People in a Queue](number-of-visible-people-in-a-queue.md) — Count how many people each person can see to the right
@@ -210,14 +196,12 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Remove Duplicate Letters](remove-duplicate-letters.md) — Build the lexicographically smallest subsequence containing every distinct letter once
 - [Remove K Digits](remove-k-digits.md) — Remove k digits to form the smallest possible number
 - [Remove Nodes From Linked List](remove-nodes-from-linked-list.md) — Remove linked-list nodes that have a strictly greater node to their right
-- [Replace Non-Coprime Numbers in Array](replace-non-coprime-numbers-in-array.md) — Replace adjacent non-coprime numbers by their LCM until every adjacent pair is coprime
 - [Robot Collisions](robot-collisions.md) — Report the surviving healths after all collisions between right-moving and left-moving robots
 - [Shortest Subarray with Sum at Least K](shortest-subarray-with-sum-at-least-k.md) — Find the shortest subarray reaching the target sum even with negative elements
 - [Sliding Window Maximum](sliding-window-maximum.md) — Report the maximum of every fixed-size window in one pass
 - [Smallest K-Length Subsequence With Occurrences of a Letter](smallest-k-length-subsequence-with-occurrences-of-a-letter.md) — Find the lexicographically smallest subsequence of fixed length containing at least a required count of one letter
 - [Split the Array to Make Coprime Products](split-the-array-to-make-coprime-products.md) — Find the earliest split whose two side products share no common prime factor
 - [Steps to Make Array Non-decreasing](steps-to-make-array-non-decreasing.md) — Count rounds until every element has no greater element immediately to its left
-- [Subarray With Elements Greater Than Varying Threshold](subarray-with-elements-greater-than-varying-threshold.md) — Find a subarray whose minimum exceeds threshold divided by its length
 - [Sum of Subarray Minimums](sum-of-subarray-minimums.md) — Sum the minimum of every subarray modulo a prime
 - [Sum of Subarray Ranges](sum-of-subarray-ranges.md) — Sum max minus min over every subarray
 - [Sum of Total Strength of Wizards](sum-of-total-strength-of-wizards.md) — Sum each subarray's minimum times its total strength
@@ -709,6 +693,27 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Two Sum II - Input Array Is Sorted](two-sum-ii-input-array-is-sorted.md) — Find the pair of indices adding to target in a sorted array with binary search
 - [Ugly Number III](ugly-number-iii.md) — Find the n-th positive integer divisible by at least one of three factors
 
+### Monotonic-stack span resolution over arrival order
+
+- [132 Pattern](132-pattern.md) — Detect whether an array contains a 132-looking subsequence
+- [Beautiful Towers I](beautiful-towers-i.md) — Maximize total heights of a mountain-shaped tower arrangement
+- [Car Fleet](car-fleet.md) — Count car fleets reaching a target on a single-lane road
+- [Car Fleet II](car-fleet-ii.md) — Compute each car's first collision time in single-lane traffic
+- [Count Bowl Subarrays](count-bowl-subarrays.md) — Count subarrays whose endpoint minimum exceeds all interior elements
+- [Find Maximum Non-decreasing Array Length](find-maximum-non-decreasing-array-length.md) — Maximize the number of non-decreasing-sum blocks obtained by merging subarrays
+- [Find the Number of Subarrays Where Boundary Elements Are Maximum](find-the-number-of-subarrays-where-boundary-elements-are-maximum.md) — Count subarrays whose first and last elements both equal the subarray maximum
+- [Max Chunks To Make Sorted II](max-chunks-to-make-sorted-ii.md) — Find the maximum number of sortable chunks when values may repeat
+- [Maximal Rectangle](maximal-rectangle.md) — Find the largest all-ones rectangle in a binary matrix
+- [Maximum Binary Tree](maximum-binary-tree.md) — Construct the maximum binary tree from distinct node values
+- [Maximum Score of a Good Subarray](maximum-score-of-a-good-subarray.md) — Maximize min(nums[l..r]) times length over subarrays containing a fixed index
+- [Maximum Width Ramp](maximum-width-ramp.md) — Find the maximum width ramp where nums[i] <= nums[j]
+- [Next Greater Element IV](next-greater-element-iv.md) — Find each element's second greater element
+- [Replace Non-Coprime Numbers in Array](replace-non-coprime-numbers-in-array.md) — Replace adjacent non-coprime numbers by their LCM until every adjacent pair is coprime
+
+### Nested window scanning with running state
+
+- [Subarray With Elements Greater Than Varying Threshold](subarray-with-elements-greater-than-varying-threshold.md) — Find a subarray whose minimum exceeds threshold divided by its length
+
 ### Order-statistic queries over a maintained multiset
 
 - [Finding MK Average](finding-mk-average.md) — Maintain a sliding window's trimmed mean through Fenwick order statistics
@@ -1005,6 +1010,7 @@ Each shared computation is stated once; every problem under it changes one aspec
 ### Single-pass sequence scan with running state
 
 - [Best Time to Buy and Sell Stock](best-time-to-buy-and-sell-stock.md) — Find the maximum profit from one buy followed by one later sell
+- [Max Chunks To Make Sorted](max-chunks-to-make-sorted.md) — Find the maximum number of chunks to sort a permutation independently
 - [Merge Triplets to Form Target Triplet](merge-triplets-to-form-target-triplet.md) — Decide whether some subset of triplets can be merged coordinate-wise to equal the target
 - [Move Zeroes](move-zeroes.md) — Move all zeroes to the end while preserving the order of non-zero elements
 - [Remove Duplicates from Sorted Array](remove-duplicates-from-sorted-array.md) — Remove duplicates from a sorted array in place and return the new length

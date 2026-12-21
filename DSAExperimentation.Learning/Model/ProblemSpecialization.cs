@@ -1174,6 +1174,8 @@ internal static class ProblemSpecializations
         "Rooted-tree structural fold over unique-ancestry nodes";
     private const string CandidateDominanceChain =
         "Candidate dominance on a sliding window over arrival order";
+    private const string CandidateStackChain =
+        "Monotonic-stack span resolution over arrival order";
     private const string EquivalencePartitionChain =
         "Equivalence partition maintenance under unions and connectivity queries";
     private const string ExactCoverChain =
@@ -1214,6 +1216,8 @@ internal static class ProblemSpecializations
         "Single-pass sequence scan with running state";
     private const string OrderedSearchChain =
         "Binary search over a monotone ordered domain";
+    private const string NestedWindowScanChain =
+        "Nested window scanning with running state";
 
     private const string ComputationalModel = "Dependency evaluation";
     private const string MathematicalOperation = "Structural fold";
@@ -5134,84 +5138,87 @@ internal static class ProblemSpecializations
             "O(subtree size) per upgrade, O(n) space",
             "An upgrade requires no locked descendants and at least one locked ancestor, both answered by tree traversals over parent and child links.",
             "Whole-tree scans per operation are O(n); Euler tour intervals would make descendant checks O(log n) with extra maintenance."),
-        CandidateDominanceEntry(
+        CandidateStackEntry(
             typeof(MaximalRectangleSolution),
             "Each row's consecutive-one heights feed the largest-rectangle histogram stack; the maximum over rows is the answer",
             "Find the largest all-ones rectangle in a binary matrix",
             "O(rows × cols) time, O(cols) space",
             "A rectangle bottom-aligned to a row is a histogram rectangle of that row's heights, so one histogram-span sweep per row checks all candidates.",
             "Scanning every row pair and column run is O(rows × cols^2) or worse; enumerating every rectangle explicitly is O(rows^2 × cols^2)."),
-        CandidateDominanceEntry(
+        CandidateStackEntry(
             typeof(MaximumBinaryTreeSolution),
             "Monotone decreasing stack builds the Cartesian tree while popping smaller roots under the arriving larger value",
             "Construct the maximum binary tree from distinct node values",
             "O(n) time, O(n) space",
             "The maximum Cartesian tree's parent links are exactly the nearest greater elements on both sides, which a dominance stack assigns during one pass.",
             "Recursive maximum rescans are O(n^2); divide-and-conquer with a sparse maximum table is O(n log n)."),
-        CandidateDominanceEntry(
+        CandidateStackEntry(
             typeof(MaximumScoreOfAGoodSubarraySolution),
             "Monotone increasing stack finds each element's nearest smaller boundaries; only spans covering the required index contribute",
             "Maximize min(nums[l..r]) times length over subarrays containing a fixed index",
             "O(n) time, O(n) space",
             "For each candidate minimum, its maximal span is fixed by nearest smaller neighbors, and a span containing the required index yields the best length for that minimum.",
             "Expanding outward from the required index per candidate minimum is O(n^2); brute-force over all intervals is cubic."),
-        CandidateDominanceEntry(
+        NestedWindowScanEntry(
             typeof(SubarrayWithElementsGreaterThanVaryingThresholdSolution),
-            "Sliding minimum window checks whether a window of length k has minimum exceeding threshold / k",
+            "Nested window scan carries the running minimum for each start and checks length × minimum > threshold",
             "Find a subarray whose minimum exceeds threshold divided by its length",
-            "O(n) time, O(n) space",
-            "The condition min × length > threshold reduces to checking the longest contiguous span above each minimum, exactly a dominance span query.",
-            "Union-find adding indices in decreasing value order finds spans in O(n log n); brute-force over start and length is O(n^2)."),
-        CandidateDominanceEntry(
+            "O(n^2) time, O(1) space",
+            "Extending each window end while updating its running minimum examines every contiguous subarray and tests the threshold condition directly.",
+            "Union-find adding indices in decreasing value order finds the answer in O(n α(n)); monotone-stack span resolution answers the same query in O(n)."),
+        CandidateStackEntry(
             typeof(OneThreeTwoPatternSolution),
             "Right-to-left monotone decreasing stack tracks candidate middle values while the prefix minimum acts as the one",
             "Detect whether an array contains a 132-looking subsequence",
             "O(n) time, O(n) space",
             "Scanning right to left, a decreasing stack exposes larger middle candidates when a smaller middle is popped, and the prefix minimum tests the remaining condition.",
             "Nested loops over triples are O(n^3); fixing the middle and scanning both sides is O(n^2)."),
-        CandidateDominanceEntry(
+        CandidateStackEntry(
             typeof(FindMaximumNonDecreasingArrayLengthSolution),
             "Monotone stack maintains prefix-block boundaries while binary search locates the best previous non-decreasing block partition",
             "Maximize the number of non-decreasing-sum blocks obtained by merging subarrays",
             "O(n log n) time, O(n) space",
             "The DP recurrence chooses the earliest feasible previous prefix via prefix minima and stack-stored block sums, which the monotone structure narrows for binary search.",
             "Brute-force DP over all prior block boundaries is O(n^2); checking every partition is exponential."),
-        CandidateDominanceEntry(
+        CandidateStackEntry(
             typeof(FindTheNumberOfSubarraysWhereBoundaryElementsAreMaximumSolution),
             "Monotone decreasing stack counts runs of equal maximal boundaries between larger elements",
             "Count subarrays whose first and last elements both equal the subarray maximum",
             "O(n) time, O(n) space",
             "A valid subarray cannot cross an element larger than its endpoints, so stacks of unresolved maxima count matching boundary pairs within each dominance block.",
             "Enumerating endpoints and scanning interiors for the maximum is O(n^3); expanding from every left endpoint is O(n^2)."),
-        CandidateDominanceEntry(
+        CandidateStackEntry(
             typeof(CountBowlSubarraysSolution),
             "Monotone stack finds for each element the nearest strictly greater neighbors that bound valid bowl endpoints",
             "Count subarrays whose endpoint minimum exceeds all interior elements",
             "O(n) time, O(n) space",
             "A bowl's endpoints must sit adjacent to a greater interior peak; nearest-greater boundaries from a dominance stack determine the valid endpoint count for each peak.",
             "Pairwise endpoint scan with an interior maximum check is O(n^3); fixing endpoints and extending is O(n^2)."),
-        CandidateDominanceEntry(
+        CandidateStackEntry(
             typeof(CarFleetSolution),
             "Sort cars nearest the target first and maintain a monotone decreasing stack of fleet arrival times",
             "Count car fleets reaching a target on a single-lane road",
             "O(n log n) time, O(n) space",
             "A car catches the fleet ahead if its arrival time is no later, so a stack of fleet times merges dominated arrival times as cars are processed nearest-first.",
-            "Recomputing the maximum arrival time for each car is O(n^2); simulating collisions in time order needs event handling."),
-        CandidateDominanceEntry(
+            "Recomputing the maximum arrival time for each car is O(n^2); simulating collisions in time order needs event handling.",
+            "Cars sorted nearest-target-first with a monotonic stack of fleet arrival times",
+            "Push each arrival time popping fleet leaders it catches",
+            "Per-car arrival-time recomputation, continuous collision event simulation"),
+        CandidateStackEntry(
             typeof(CarFleetIISolution),
             "Monotone stack of cars ahead with increasing collision times determines each car's first collision via dominance",
             "Compute each car's first collision time in single-lane traffic",
             "O(n) time, O(n) space",
             "A car ahead that collides earlier or is slower than a nearer candidate is dominated; the stack retains only cars that can be the next collision partner.",
             "Brute-force scanning ahead per car is O(n^2); event simulation with a heap is O(n log n)."),
-        CandidateDominanceEntry(
+        CandidateStackEntry(
             typeof(MaximumWidthRampSolution),
             "Monotone decreasing candidate-start stack scanned from the right finds the widest valid ramp",
             "Find the maximum width ramp where nums[i] <= nums[j]",
             "O(n) time, O(n) space",
             "Only prefix minima can start a maximal-width ramp, and scanning from the right pops each start once when a qualifying endpoint appears.",
             "Pairwise comparison is O(n^2); sorting indices and tracking the smallest index is O(n log n)."),
-        CandidateDominanceEntry(
+        CandidateStackEntry(
             typeof(NextGreaterElementIVSolution),
             "Two monotone decreasing stacks distribute each arriving greater value to indices awaiting their first and second greater elements",
             "Find each element's second greater element",
@@ -5452,7 +5459,7 @@ internal static class ProblemSpecializations
             "O(total path length × alphabet) time, O(total folders) space",
             "Duplicate folder detection compares subtree structure, and a name-keyed trie plus canonical bottom-up signatures groups identical orphaned subtrees once.",
             "Pairwise subtree comparison is O(f^2); hashing serialized subtrees without a trie still needs bottom-up construction."),
-        CandidateDominanceEntry(
+        CandidateStackEntry(
             typeof(BeautifulTowersISolution),
             "Monotone increasing stack computes nearest smaller ceilings for each possible peak and sums left and right tower heights",
             "Maximize total heights of a mountain-shaped tower arrangement",
@@ -5638,13 +5645,16 @@ internal static class ProblemSpecializations
             "O(n α(n)) time, O(n) space",
             "Removing prime nodes leaves non-prime components as disjoint-set blobs, and a path with exactly one prime consists of two blob branches meeting at that prime node.",
             "BFS per node pair checks primality along every path in O(n^3); a tree DP with prime/non-prime branch counts also runs in O(n)."),
-        CandidateDominanceEntry(
+        CandidateStackEntry(
             typeof(ReplaceNonCoprimeNumbersInArraySolution),
             "Stack of finalized numbers; each new number merges with the top while their gcd exceeds one by replacing both with their LCM",
             "Replace adjacent non-coprime numbers by their LCM until every adjacent pair is coprime",
             "O(n log(maxValue)) amortized time, O(n) space",
             "A merge can only create a new conflict with the previous finalized element, so a monotone stack cascades merges backward without rescanning the prefix.",
-            "Repeatedly scanning the whole list from the front restarts after every merge, O(n^2); recursive divide-and-conquer merging also works."),
+            "Repeatedly scanning the whole list from the front restarts after every merge, O(n^2); recursive divide-and-conquer merging also works.",
+            "Stack of finalized merged values awaiting an adjacent coprime check",
+            "Push each value, merging with the top by LCM while gcd exceeds one, then push the merged result",
+            "Repeated whole-list rescans from the front, recursive divide-and-conquer merge"),
         FrontierEntry(
             typeof(CountSubtreesWithMaxDistanceBetweenCitiesSolution),
             "For each node subset mask, BFS confined to the subset finds connectivity and diameter by two BFS passes",
@@ -5907,14 +5917,14 @@ internal static class ProblemSpecializations
             "O(n × log(maxValue) × length) time, O(1) space",
             "Once any subarray gcd reaches 1 it can be collapsed into a 1, and the shortest such window minimizes the operation count.",
             "Precomputing sparse-table gcds with binary search finds the shortest window in O(n log n); checking every window directly is O(n^2)."),
-        CandidateDominanceEntry(
+        LinearScanEntry(
             typeof(MaxChunksToMakeSortedSolution),
             "Running maximum plus index: a chunk closes whenever prefix maximum equals the index",
             "Find the maximum number of chunks to sort a permutation independently",
             "O(n) time, O(1) space",
             "For a permutation, prefix maximum equal to its index means the prefix contains exactly 0..index and can be cut as a complete sorted chunk.",
             "Rescanning every prefix maximum from scratch is O(n^2); sorting positions and checking reach gives O(n log n)."),
-        CandidateDominanceEntry(
+        CandidateStackEntry(
             typeof(MaxChunksToMakeSortedIISolution),
             "Monotonic stack stores each chunk's maximum; a smaller arriving value merges all chunks whose maximum exceeds it",
             "Find the maximum number of sortable chunks when values may repeat",
@@ -8847,6 +8857,33 @@ internal static class ProblemSpecializations
             whyTheStructureFits,
             alternativesAndMismatches);
 
+    private static ProblemSpecialization CandidateStackEntry(
+        Type solutionType,
+        string algebra,
+        string change,
+        string complexity,
+        string whyTheStructureFits,
+        string alternativesAndMismatches,
+        string representation = "Monotonic stack of (position, key) residents ordered by dominance",
+        string evaluationStrategy = "Push by popping dominated residents from the top and resolving each popped resident",
+        string eliminatedMachinery = "Per-candidate outward rescan, balanced tree, binary heap") =>
+        new(
+            solutionType,
+            CandidateStackChain,
+            "Monotonic frontier maintenance",
+            "Dominated-candidate eviction and span resolution",
+            "Candidates arrive in a fixed order without sliding-window expiry",
+            "A newer candidate dominates and resolves older residents permanently",
+            algebra,
+            representation,
+            evaluationStrategy,
+            eliminatedMachinery,
+            "Single-pass monotonic stack",
+            complexity,
+            change,
+            whyTheStructureFits,
+            alternativesAndMismatches);
+
     private static ProblemSpecialization LinkedListEntry(
         Type solutionType,
         string algebra,
@@ -9193,6 +9230,30 @@ internal static class ProblemSpecializations
             evaluationStrategy,
             eliminatedMachinery,
             "Iterative binary search loop",
+            complexity,
+            change,
+            whyTheStructureFits,
+            alternativesAndMismatches);
+
+    private static ProblemSpecialization NestedWindowScanEntry(
+        Type solutionType,
+        string algebra,
+        string change,
+        string complexity,
+        string whyTheStructureFits,
+        string alternativesAndMismatches) =>
+        new(
+            solutionType,
+            NestedWindowScanChain,
+            "Direct interval enumeration",
+            "Scan all subarrays maintaining an aggregate over each window",
+            "Finite contiguous sequence",
+            "Small input permits quadratic window rescanning",
+            algebra,
+            "Start and end indices with a running window aggregate",
+            "For each start extend end updating the aggregate and checking the predicate",
+            "Monotone deque, union-find ordering, precomputed tables",
+            "Nested loop over window endpoints",
             complexity,
             change,
             whyTheStructureFits,
