@@ -4015,7 +4015,9 @@ solved unaided and how long it took, whether generality and alternatives were ex
 complexity was predicted, and whether an unfamiliar application transferred a studied concept; the
 progress view states each share per concept and family. Nothing generates or edits the log. The log
 and its progress view are interim (owner, 2026-12-03): phase 1 builds them here, and they move to
-Study Lab with the study order once the index's export exists (§21.8).
+Study Lab with the study order; the connected knowledge model is now exported as
+`DSAExperimentation.Learning/Generated/knowledge-model.json` by the Learning program's `export`
+command (§21.8), so the export exists while the move itself remains Study Lab's.
 
 The workflow they serve, for each family: study the concept and its library implementation; survey
 its problems by variation and the C# implementations of their strategies; reconstruct the family's
@@ -4185,9 +4187,12 @@ visualization belong to Study Lab, the owner's study application; this repositor
 concept index, reductions, specialization records, strategy roles, verification evidence and
 benchmark evidence, versioned with the repository. Its only learner state is phase 1's interim
 practice log and progress view (P1.6), which the owner chose to build here first; they move to
-Study Lab, with the study order, once the export exists. The index will also
-carry the facts those policies read: strategy-specific prerequisites with their strengths, and the
-competency evidence levels a learner record would hold. None of this opens a phase or changes
+Study Lab, with the study order, now that the export exists: the Learning program's `export`
+command writes `DSAExperimentation.Learning/Generated/knowledge-model.json`, a deterministic JSON
+model joining the concept nodes, every relationship edge, every specialization record with its
+implementations, and the declared configuration facts for XVPE Study Lab and KWS. The index will
+still also carry the facts those policies read: strategy-specific prerequisites with their
+strengths, and the competency evidence levels a learner record would hold. None of this opens a phase or changes
 §21.6's order. It is recorded as objectives in IMPROVEMENT-WORKLIST.md and attaches to existing
 phases — the comparison axis and assumptions to phase 5 and phase 1's roles, storage and identity to
 phases 2 and 3, determinism to every contract suite, the additional families to phase 7, and the
@@ -4483,7 +4488,8 @@ The review's priorities 6 and 8 - storage, ownership, locality and bounded works
 the review asked for a consolidation round first, not another sweep. Its priority 7 - specialization records the
 index and Study Lab can read - is phase 5's P5.4: the Learning index now exports each configuration's rung, role,
 status and, when Measured, its run, standing and metric (execution time, allocated bytes, retained bytes or peak
-working set kept distinct, §21.14) into `relationships.tsv`, and generates the per-family coverage table at
+working set kept distinct, §21.14) into `relationships.tsv`, the `export` command writes the same connected model as
+`DSAExperimentation.Learning/Generated/knowledge-model.json`, and generates the per-family coverage table at
 `DSAExperimentation.Learning/Generated/Coverage/README.md` from the declarations, while the table above remains
 the overview of the levels. The configurations of the classes runs 30 to 36 reproduced under §21.5 declare `Measured`,
 naming the run, `Established` standing and the execution-time and allocated-bytes metrics (§21.14): the 96 that a law

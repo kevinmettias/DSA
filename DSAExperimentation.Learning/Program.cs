@@ -1,6 +1,7 @@
 using System.Text;
 
 using DSAExperimentation.Learning;
+using DSAExperimentation.Learning.Export;
 using DSAExperimentation.Learning.Index;
 using DSAExperimentation.Learning.Model;
 using DSAExperimentation.Learning.Pages;
@@ -8,13 +9,15 @@ using DSAExperimentation.Learning.Pages;
 // The learning program (ARCHITECTURE 21.4, 21.7): the concept index's model, and the commands that
 // write the index and the study views. `index` writes the derived relationship file (P1.2); `pages`
 // writes a page for every concept and the families README (P1.5); `study` writes the concept-first
-// paths, the blind practice lists with their keys, and the progress summary (P1.6). An unknown
-// command is refused rather than silently ignored.
+// paths, the blind practice lists with their keys, and the progress summary (P1.6); `export` writes
+// the connected knowledge model JSON for Study Lab and KWS (§21.8). An unknown command is refused
+// rather than silently ignored.
 const int NoCommandExitCode = 2;
 const string IndexCommand = "index";
 const string PagesCommand = "pages";
 const string ProblemsCommand = "problems";
 const string StudyCommand = "study";
+const string ExportCommand = "export";
 
 if (args is [IndexCommand])
 {
@@ -87,6 +90,13 @@ if (args is [StudyCommand])
         Console.WriteLine($"  {page.RelativePath}");
     }
 
+    return 0;
+}
+
+if (args is [ExportCommand])
+{
+    KnowledgeExport.Write(Repository.Root());
+    Console.WriteLine($"Wrote the connected knowledge model to {KnowledgeExport.RelativePath}.");
     return 0;
 }
 
