@@ -227,4 +227,18 @@ internal sealed record PrefixDifference : Concept
         Title = "Bit-count prime lookup",
         Change = "each integer's set-bit count is looked up in a precomputed set of prime populations to decide whether it qualifies",
     };
+
+    public static Variation BinaryDigitAccumulation { get; } = new()
+    {
+        Concept = typeof(PrefixDifference),
+        Title = "Binary digit accumulation",
+        Change = "digits are folded left to right with result = result × 2 + digit, converting a bit sequence into its numeric value",
+    };
+
+    public static Variation RunningGcdAccumulation { get; } = new()
+    {
+        Concept = typeof(PrefixDifference),
+        Title = "Running GCD accumulation",
+        Change = "a running greatest common divisor is combined with each array value until the overall divisor stabilizes",
+    };
 }

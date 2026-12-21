@@ -50,9 +50,17 @@ group under the concept's variations, each named for the order it keeps.
 
 - [Number of Common Factors](https://leetcode.com/problems/number-of-common-factors/) · [study page](../Problems/number-of-common-factors.md)
 
+### Computed-key ranking
+
+- [Sort Integers by The Power Value](https://leetcode.com/problems/sort-integers-by-the-power-value/) · [study page](../Problems/sort-integers-by-the-power-value.md)
+
 ### Concentric-ring rotation
 
 - [Cyclically Rotating a Grid](https://leetcode.com/problems/cyclically-rotating-a-grid/) · [study page](../Problems/cyclically-rotating-a-grid.md)
+
+### Cooldown map scan
+
+- [Task Scheduler II](https://leetcode.com/problems/task-scheduler-ii/) · [study page](../Problems/task-scheduler-ii.md)
 
 ### Coprime pair enumeration
 
@@ -70,9 +78,18 @@ group under the concept's variations, each named for the order it keeps.
 
 - [Transpose Matrix](https://leetcode.com/problems/transpose-matrix/) · [study page](../Problems/transpose-matrix.md)
 
+### Direction-vector simulation
+
+- [Robot Bounded In Circle](https://leetcode.com/problems/robot-bounded-in-circle/) · [study page](../Problems/robot-bounded-in-circle.md)
+
 ### Divisor pair enumeration
 
 - [Four Divisors](https://leetcode.com/problems/four-divisors/) · [study page](../Problems/four-divisors.md)
+- [Three Divisors](https://leetcode.com/problems/three-divisors/) · [study page](../Problems/three-divisors.md)
+
+### Factor enumeration
+
+- [The kth Factor of n](https://leetcode.com/problems/the-kth-factor-of-n/) · [study page](../Problems/the-kth-factor-of-n.md)
 
 ### Fast-slow midpoint
 
@@ -90,6 +107,10 @@ group under the concept's variations, each named for the order it keeps.
 ### Flatten-transform-rebuild
 
 - [Rotate Image](https://leetcode.com/problems/rotate-image/) · [study page](../Problems/rotate-image.md)
+
+### Frequency GCD check
+
+- [X of a Kind in a Deck of Cards](https://leetcode.com/problems/x-of-a-kind-in-a-deck-of-cards/) · [study page](../Problems/x-of-a-kind-in-a-deck-of-cards.md)
 
 ### Gap-window pointers
 
@@ -253,6 +274,10 @@ group under the concept's variations, each named for the order it keeps.
 
 - [Stamping The Sequence](https://leetcode.com/problems/stamping-the-sequence/) · [study page](../Problems/stamping-the-sequence.md)
 
+### Row-column count scan
+
+- [Count Servers that Communicate](https://leetcode.com/problems/count-servers-that-communicate/) · [study page](../Problems/count-servers-that-communicate.md)
+
 ### Row-column marker scan
 
 - [Set Matrix Zeroes](https://leetcode.com/problems/set-matrix-zeroes/) · [study page](../Problems/set-matrix-zeroes.md)
@@ -362,6 +387,10 @@ group under the concept's variations, each named for the order it keeps.
 - [Asteroid Collision](https://leetcode.com/problems/asteroid-collision/) · [study page](../Problems/asteroid-collision.md)
 - [Robot Collisions](https://leetcode.com/problems/robot-collisions/) · [study page](../Problems/robot-collisions.md)
 
+### Stack score replay
+
+- [Baseball Game](https://leetcode.com/problems/baseball-game/) · [study page](../Problems/baseball-game.md)
+
 ### Suffix extremum cut
 
 - [Lexicographically Maximum MEX Array](https://leetcode.com/problems/lexicographically-maximum-mex-array/) · [study page](../Problems/lexicographically-maximum-mex-array.md)
@@ -386,6 +415,10 @@ group under the concept's variations, each named for the order it keeps.
 ### Trimmed suffix ranking
 
 - [Query Kth Smallest Trimmed Number](https://leetcode.com/problems/query-kth-smallest-trimmed-number/) · [study page](../Problems/query-kth-smallest-trimmed-number.md)
+
+### Triplet coordinate cap
+
+- [Merge Triplets to Form Target Triplet](https://leetcode.com/problems/merge-triplets-to-form-target-triplet/) · [study page](../Problems/merge-triplets-to-form-target-triplet.md)
 
 ### Two-largest bound gain
 

@@ -121,6 +121,7 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Array Partition](array-partition.md) — Maximize the sum of pair minimums after splitting 2n numbers into n pairs
 - [Assign Cookies](assign-cookies.md) — Maximize how many children receive a cookie at least as large as their greed factor
 - [Asteroid Collision](asteroid-collision.md) — Resolve all collisions between right-moving and left-moving asteroids and report the survivors
+- [Baseball Game](baseball-game.md) — Compute the baseball game score from a sequence of operations
 - [Beautiful Towers I](beautiful-towers-i.md) — Maximize total heights of a mountain-shaped tower arrangement
 - [Beautiful Towers II](beautiful-towers-ii.md) — Maximize mountain-shaped tower heights under per-position caps
 - [Best Time to Buy and Sell Stock](best-time-to-buy-and-sell-stock.md) — Find the maximum profit from one buy followed by one later sell
@@ -135,6 +136,7 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Count Partitions With Max-Min Difference at Most K](count-partitions-with-max-min-difference-at-most-k.md) — Count partitions whose every segment spread stays at most k
 - [Count Prime-Gap Balanced Subarrays](count-prime-gap-balanced-subarrays.md) — Count subarrays with at least two primes whose largest-smallest gap fits the limit
 - [Count Primes](count-primes.md) — Count the number of primes strictly less than n
+- [Count Servers that Communicate](count-servers-that-communicate.md) — Count servers in a grid that can communicate with at least one other server in their row or column
 - [Count Submatrices With All Ones](count-submatrices-with-all-ones.md) — Count all submatrices consisting entirely of ones
 - [Count the Number of Good Partitions](count-the-number-of-good-partitions.md) — Count partitions where every value stays within one contiguous segment
 - [Create Maximum Number](create-maximum-number.md) — Build the maximum number of k digits from two arrays
@@ -196,6 +198,7 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Merge In Between Linked Lists](merge-in-between-linked-lists.md) — Remove a range of nodes from one linked list and splice a second list in its place
 - [Merge Nodes in Between Zeros](merge-nodes-in-between-zeros.md) — Merge consecutive non-zero runs between zero separators into single summed nodes
 - [Merge Similar Items](merge-similar-items.md) — Merge two item lists, summing weights for shared values in increasing value order
+- [Merge Triplets to Form Target Triplet](merge-triplets-to-form-target-triplet.md) — Decide whether some subset of triplets can be merged coordinate-wise to equal the target
 - [Merge Two Sorted Lists](merge-two-sorted-lists.md) — Merge two sorted singly linked lists into one sorted list reusing existing nodes
 - [Middle of the Linked List](middle-of-the-linked-list.md) — Find the middle node of a singly linked list
 - [Minimum Cost Tree From Leaf Values](minimum-cost-tree-from-leaf-values.md) — Minimize the internal-node product cost of a binary tree from leaf values
@@ -239,6 +242,7 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Reverse Linked List II](reverse-linked-list-ii.md) — Reverse the segment of a linked list between positions left and right
 - [Reverse Nodes in Even Length Groups](reverse-nodes-in-even-length-groups.md) — Reverse every even-length consecutive group in a linked list, where group sizes increase by one
 - [Reverse Nodes in k-Group](reverse-nodes-in-k-group.md) — Reverse every consecutive group of k nodes in a linked list
+- [Robot Bounded In Circle](robot-bounded-in-circle.md) — Decide whether the robot's path stays within a bounded circle
 - [Robot Collisions](robot-collisions.md) — Report the surviving healths after all collisions between right-moving and left-moving robots
 - [Rotate Image](rotate-image.md) — Rotate an n×n matrix 90 degrees clockwise in place
 - [Rotate List](rotate-list.md) — Rotate a linked list to the right by k positions
@@ -252,6 +256,7 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Sliding Window Maximum](sliding-window-maximum.md) — Report the maximum of every fixed-size window in one pass
 - [Smallest K-Length Subsequence With Occurrences of a Letter](smallest-k-length-subsequence-with-occurrences-of-a-letter.md) — Find the lexicographically smallest subsequence of fixed length containing at least a required count of one letter
 - [Sort Colors](sort-colors.md) — Sort an array of 0s, 1s, and 2s in place in one pass
+- [Sort Integers by The Power Value](sort-integers-by-the-power-value.md) — Return the k-th integer in the range ordered by its Collatz power value
 - [Sort List](sort-list.md) — Sort a singly linked list in ascending order
 - [Sorting the Sentence](sorting-the-sentence.md) — Reorder a sentence whose words end in their one-based position digits
 - [Spiral Matrix](spiral-matrix.md) — Return the elements of a matrix in spiral order
@@ -266,7 +271,10 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Sum of Total Strength of Wizards](sum-of-total-strength-of-wizards.md) — Sum each subarray's minimum times its total strength
 - [Swap Nodes in Pairs](swap-nodes-in-pairs.md) — Swap every two adjacent nodes of a linked list and return its head
 - [Swapping Nodes in a Linked List](swapping-nodes-in-a-linked-list.md) — Swap the values of the k-th node from the start and k-th node from the end of a linked list
+- [Task Scheduler II](task-scheduler-ii.md) — Compute the minimum number of days to complete tasks with a minimum spacing between identical tasks
 - [The Number of Weak Characters in the Game](the-number-of-weak-characters-in-the-game.md) — Count characters beaten strictly on both attack and defense by some other character
+- [The kth Factor of n](the-kth-factor-of-n.md) — Return the k-th positive divisor of n in ascending order, or -1 if it does not exist
+- [Three Divisors](three-divisors.md) — Decide whether a positive integer has exactly three positive divisors
 - [Time Needed to Buy Tickets](time-needed-to-buy-tickets.md) — Compute the time until the target person has bought all their tickets in a circular queue
 - [Transpose Matrix](transpose-matrix.md) — Transpose a rectangular matrix
 - [Trapping Rain Water](trapping-rain-water.md) — Sum the water trapped above every bar between taller bounding walls
@@ -275,6 +283,7 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Valid Palindrome](valid-palindrome.md) — Decide whether a string reads the same forwards and backwards ignoring non-alphanumeric characters and case
 - [Valid Palindrome II](valid-palindrome-ii.md) — Decide whether deleting at most one character makes a string a palindrome
 - [Wiggle Sort II](wiggle-sort-ii.md) — Rearrange an array in place so adjacent elements alternate strictly less and greater
+- [X of a Kind in a Deck of Cards](x-of-a-kind-in-a-deck-of-cards.md) — Decide whether a deck can be partitioned into groups of equal size greater than one
 - [Zigzag Grid Traversal With Skip](zigzag-grid-traversal-with-skip.md) — Return grid values in alternating row directions skipping every other cell
 
 ### Equivalence partition maintenance under unions and connectivity queries
@@ -723,8 +732,10 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Candy](candy.md) — Minimize total candies so children with higher rating than a neighbor get strictly more
 - [Check If Digits Are Equal in String After Operations II](check-if-digits-are-equal-in-string-after-operations-ii.md) — Decide whether a digit string survives repeated adjacent-sum reduction to the same first and last digit
 - [Continuous Subarray Sum](continuous-subarray-sum.md) — Decide whether a subarray of length at least two sums to a multiple of a divisor
+- [Convert Binary Number in a Linked List to Integer](convert-binary-number-in-a-linked-list-to-integer.md) — Convert a linked list of binary digits into its decimal value
 - [Double a Number Represented as a Linked List](double-a-number-represented-as-a-linked-list.md) — Double a number represented as a most-significant-first linked list of digits
 - [Elevator Requests I](elevator-requests-i.md) — Compute total time for an elevator serving floor requests in order
+- [Find Greatest Common Divisor of Array](find-greatest-common-divisor-of-array.md) — Find the greatest common divisor of the smallest and largest values in an array
 - [Find the Score Difference in a Game](find-the-score-difference-in-a-game.md) — Find the first player's score minus the second's under role swaps triggered by odd points and periodic turns
 - [Gas Station](gas-station.md) — Find the starting station that permits completing a circular route without running out of gas
 - [Longest Well-Performing Interval](longest-well-performing-interval.md) — Find the longest interval with more working days than non-working days
@@ -743,6 +754,7 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Number of Steps to Reduce a Number in Binary Representation to One](number-of-steps-to-reduce-a-number-in-binary-representation-to-one.md) — Count steps to reduce a binary string to one by halving evens and adding one to odds
 - [Plus One](plus-one.md) — Increment a non-negative integer represented as a decimal digit array
 - [Power of Four](power-of-four.md) — Decide whether an integer is a power of four
+- [Power of Three](power-of-three.md) — Decide whether an integer is a power of three
 - [Power of Two](power-of-two.md) — Decide whether an integer is a power of two
 - [Prime Number of Set Bits in Binary Representation](prime-number-of-set-bits-in-binary-representation.md) — Count integers in a range whose binary representation has a prime number of set bits
 - [Product of Array Except Self](product-of-array-except-self.md) — Compute the product of all elements except the current index
@@ -1087,6 +1099,7 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Backspace String Compare](backspace-string-compare.md) (`backspace-string-compare`) · takes [Suffix text index](../Concepts/SuffixTextIndex.md) / Backspace replay comparison
 - [Balance a Binary Search Tree](balance-a-binary-search-tree.md) (`balance-a-binary-search-tree`) · takes [Binary-tree fold](../Concepts/BinaryTreeFold.md) / Traversal reconstruction
 - [Balanced Binary Tree](balanced-binary-tree.md) (`balanced-binary-tree`) · takes [Binary-tree fold](../Concepts/BinaryTreeFold.md) / Balanced verdict
+- [Baseball Game](baseball-game.md) (`baseball-game`) · takes [Candidate dominance](../Concepts/CandidateDominance.md) / Stack score replay
 - [Basic Calculator](basic-calculator.md) (`basic-calculator`) · takes [Tree fold](../Concepts/TreeFold.md) / Expression-scope fold
 - [Basic Calculator IV](basic-calculator-iv.md) (`basic-calculator-iv`) · takes [Tree fold](../Concepts/TreeFold.md) / Expression-scope fold
 - [Beautiful Arrangement](beautiful-arrangement.md) (`beautiful-arrangement`) · takes [Backtracking search](../Concepts/BacktrackingSearch.md) / Every solution
@@ -1165,6 +1178,7 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Contains Duplicate III](contains-duplicate-iii.md) (`contains-duplicate-iii`) · takes [Sliding-window maintenance](../Concepts/SlidingWindowMaintenance.md) / Fixed-size window
 - [Continuous Subarray Sum](continuous-subarray-sum.md) (`continuous-subarray-sum`) · takes [Prefix difference](../Concepts/PrefixDifference.md) / Prefix totals
 - [Continuous Subarrays](continuous-subarrays.md) (`continuous-subarrays`) · takes [Candidate dominance](../Concepts/CandidateDominance.md) / Paired extrema
+- [Convert Binary Number in a Linked List to Integer](convert-binary-number-in-a-linked-list-to-integer.md) (`convert-binary-number-in-a-linked-list-to-integer`) · takes [Prefix difference](../Concepts/PrefixDifference.md) / Binary digit accumulation
 - [Convert BST to Greater Tree](convert-bst-to-greater-tree.md) (`convert-bst-to-greater-tree`) · takes [Binary-tree fold](../Concepts/BinaryTreeFold.md) / In-order projection
 - [Convert Sorted Array to Binary Search Tree](convert-sorted-array-to-binary-search-tree.md) (`convert-sorted-array-to-binary-search-tree`) · takes [Binary-tree fold](../Concepts/BinaryTreeFold.md) / Traversal reconstruction
 - [Convert Sorted List to Binary Search Tree](convert-sorted-list-to-binary-search-tree.md) (`convert-sorted-list-to-binary-search-tree`) · takes [Binary-tree fold](../Concepts/BinaryTreeFold.md) / Traversal reconstruction
@@ -1204,6 +1218,7 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Count Prime-Gap Balanced Subarrays](count-prime-gap-balanced-subarrays.md) (`count-prime-gap-balanced-subarrays`) · takes [Candidate dominance](../Concepts/CandidateDominance.md) / Paired extrema
 - [Count Primes](count-primes.md) (`count-primes`) · takes [Candidate dominance](../Concepts/CandidateDominance.md) / Sieve marking scan
 - [Count Sequences to K](count-sequences-to-k.md) (`count-sequences-to-k`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
+- [Count Servers that Communicate](count-servers-that-communicate.md) (`count-servers-that-communicate`) · takes [Candidate dominance](../Concepts/CandidateDominance.md) / Row-column count scan
 - [Count Sorted Vowel Strings](count-sorted-vowel-strings.md) (`count-sorted-vowel-strings`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Count Sub Islands](count-sub-islands.md) (`count-sub-islands`) · takes [Frontier exploration](../Concepts/FrontierExploration.md) / Depth order
 - [Count Subarrays With Cost Less Than or Equal to K](count-subarrays-with-cost-less-than-or-equal-to-k.md) (`count-subarrays-with-cost-less-than-or-equal-to-k`) · takes [Sliding-window maintenance](../Concepts/SlidingWindowMaintenance.md) / Counting windows
@@ -1314,6 +1329,7 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Find Elements in a Contaminated Binary Tree](find-elements-in-a-contaminated-binary-tree.md) (`find-elements-in-a-contaminated-binary-tree`) · takes [Binary-tree fold](../Concepts/BinaryTreeFold.md) / Top-down derivation
 - [Find Eventual Safe States](find-eventual-safe-states.md) (`find-eventual-safe-states`) · takes [Frontier exploration](../Concepts/FrontierExploration.md) / Depth order
 - [Find First and Last Position of Element in Sorted Array](find-first-and-last-position-of-element-in-sorted-array.md) (`find-first-and-last-position-of-element-in-sorted-array`) · takes [Monotone boundary search](../Concepts/MonotoneBoundarySearch.md) / Explicit sorted sequence
+- [Find Greatest Common Divisor of Array](find-greatest-common-divisor-of-array.md) (`find-greatest-common-divisor-of-array`) · takes [Prefix difference](../Concepts/PrefixDifference.md) / Running GCD accumulation
 - [Find if Path Exists in Graph](find-if-path-exists-in-graph.md) (`find-if-path-exists-in-graph`) · takes [Equivalence partition](../Concepts/PartitionMaintenance.md) / Dense identities
 - [Find in Mountain Array](find-in-mountain-array.md) (`find-in-mountain-array`) · takes [Monotone boundary search](../Concepts/MonotoneBoundarySearch.md) / Unimodal slope
 - [Find Kth Bit in Nth Binary String](find-kth-bit-in-nth-binary-string.md) (`find-kth-bit-in-nth-binary-string`) · takes [Tree fold](../Concepts/TreeFold.md) / Implicit mirror bisection
@@ -1602,6 +1618,7 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Merge k Sorted Lists](merge-k-sorted-lists.md) (`merge-k-sorted-lists`) · takes [Priority queue](../Concepts/PriorityQueue.md) / Merged streams
 - [Merge Nodes in Between Zeros](merge-nodes-in-between-zeros.md) (`merge-nodes-in-between-zeros`) · takes [Candidate dominance](../Concepts/CandidateDominance.md) / Segment sum relink
 - [Merge Similar Items](merge-similar-items.md) (`merge-similar-items`) · takes [Candidate dominance](../Concepts/CandidateDominance.md) / Keyed sum merge
+- [Merge Triplets to Form Target Triplet](merge-triplets-to-form-target-triplet.md) (`merge-triplets-to-form-target-triplet`) · takes [Candidate dominance](../Concepts/CandidateDominance.md) / Triplet coordinate cap
 - [Merge Two Sorted Lists](merge-two-sorted-lists.md) (`merge-two-sorted-lists`) · takes [Candidate dominance](../Concepts/CandidateDominance.md) / Sorted merge selection
 - [Middle of the Linked List](middle-of-the-linked-list.md) (`middle-of-the-linked-list`) · takes [Candidate dominance](../Concepts/CandidateDominance.md) / Fast-slow midpoint
 - [Min Cost Climbing Stairs](min-cost-climbing-stairs.md) (`min-cost-climbing-stairs`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
@@ -1813,6 +1830,7 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Possible Bipartition](possible-bipartition.md) (`possible-bipartition`) · takes [Frontier exploration](../Concepts/FrontierExploration.md) / Depth order
 - [Power Grid Maintenance](power-grid-maintenance.md) (`power-grid-maintenance`) · takes [Equivalence partition](../Concepts/PartitionMaintenance.md) / Dense identities; [Priority queue](../Concepts/PriorityQueue.md) / Lazy removal
 - [Power of Four](power-of-four.md) (`power-of-four`) · takes [Prefix difference](../Concepts/PrefixDifference.md) / Base-division predicate
+- [Power of Three](power-of-three.md) (`power-of-three`) · takes [Prefix difference](../Concepts/PrefixDifference.md) / Base-division predicate
 - [Power of Two](power-of-two.md) (`power-of-two`) · takes [Prefix difference](../Concepts/PrefixDifference.md) / Bit-pattern power check
 - [Pow(x, n)](powx-n.md) (`powx-n`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Exponentiation by squaring
 - [Predict the Winner](predict-the-winner.md) (`predict-the-winner`) · takes [Adversarial search](../Concepts/AdversarialSearch.md) / Exhaustive value; [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
@@ -1880,6 +1898,7 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Reverse Nodes in k-Group](reverse-nodes-in-k-group.md) (`reverse-nodes-in-k-group`) · takes [Candidate dominance](../Concepts/CandidateDominance.md) / Pointer reversal
 - [Reverse Pairs](reverse-pairs.md) (`reverse-pairs`) · takes [Range aggregation](../Concepts/RangeAggregation.md) / Low-bit blocks
 - [Reverse Substrings Between Each Pair of Parentheses](reverse-substrings-between-each-pair-of-parentheses.md) (`reverse-substrings-between-each-pair-of-parentheses`) · takes [Tree fold](../Concepts/TreeFold.md) / Nested-scope reversal
+- [Robot Bounded In Circle](robot-bounded-in-circle.md) (`robot-bounded-in-circle`) · takes [Candidate dominance](../Concepts/CandidateDominance.md) / Direction-vector simulation
 - [Robot Collisions](robot-collisions.md) (`robot-collisions`) · takes [Candidate dominance](../Concepts/CandidateDominance.md) / Stack collision resolution
 - [Rotate Image](rotate-image.md) (`rotate-image`) · takes [Candidate dominance](../Concepts/CandidateDominance.md) / Flatten-transform-rebuild
 - [Rotate List](rotate-list.md) (`rotate-list`) · takes [Candidate dominance](../Concepts/CandidateDominance.md) / Pointer ring rotation
@@ -1941,6 +1960,7 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Solve the Equation](solve-the-equation.md) (`solve-the-equation`) · takes [Suffix text index](../Concepts/SuffixTextIndex.md) / Linear expression parse
 - [Sort Characters By Frequency](sort-characters-by-frequency.md) (`sort-characters-by-frequency`) · takes [Priority queue](../Concepts/PriorityQueue.md) / Greedy extraction
 - [Sort Colors](sort-colors.md) (`sort-colors`) · takes [Candidate dominance](../Concepts/CandidateDominance.md) / Three-way partition
+- [Sort Integers by The Power Value](sort-integers-by-the-power-value.md) (`sort-integers-by-the-power-value`) · takes [Candidate dominance](../Concepts/CandidateDominance.md) / Computed-key ranking
 - [Sort Items by Groups Respecting Dependencies](sort-items-by-groups-respecting-dependencies.md) (`sort-items-by-groups-respecting-dependencies`) · takes [Frontier exploration](../Concepts/FrontierExploration.md) / Level order
 - [Sort List](sort-list.md) (`sort-list`) · takes [Candidate dominance](../Concepts/CandidateDominance.md) / Flatten-sort-rebuild
 - [Sorted GCD Pair Queries](sorted-gcd-pair-queries.md) (`sorted-gcd-pair-queries`) · takes [Prefix difference](../Concepts/PrefixDifference.md) / Prefix totals
@@ -2005,12 +2025,15 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Tallest Billboard](tallest-billboard.md) (`tallest-billboard`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Target Sum](target-sum.md) (`target-sum`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Task Scheduler](task-scheduler.md) (`task-scheduler`) · takes [Priority queue](../Concepts/PriorityQueue.md) / Delayed re-entry
+- [Task Scheduler II](task-scheduler-ii.md) (`task-scheduler-ii`) · takes [Candidate dominance](../Concepts/CandidateDominance.md) / Cooldown map scan
 - [The Earliest and Latest Rounds Where Players Compete](the-earliest-and-latest-rounds-where-players-compete.md) (`the-earliest-and-latest-rounds-where-players-compete`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
+- [The kth Factor of n](the-kth-factor-of-n.md) (`the-kth-factor-of-n`) · takes [Candidate dominance](../Concepts/CandidateDominance.md) / Factor enumeration
 - [The Number of Beautiful Subsets](the-number-of-beautiful-subsets.md) (`the-number-of-beautiful-subsets`) · takes [Backtracking search](../Concepts/BacktrackingSearch.md) / Every solution
 - [The Number of Good Subsets](the-number-of-good-subsets.md) (`the-number-of-good-subsets`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [The Number of Weak Characters in the Game](the-number-of-weak-characters-in-the-game.md) (`the-number-of-weak-characters-in-the-game`) · takes [Candidate dominance](../Concepts/CandidateDominance.md) / Sweep extreme bound
 - [The Score of Students Solving Math Expression](the-score-of-students-solving-math-expression.md) (`the-score-of-students-solving-math-expression`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [The Skyline Problem](the-skyline-problem.md) (`the-skyline-problem`) · takes [Priority queue](../Concepts/PriorityQueue.md) / Lazy removal
+- [Three Divisors](three-divisors.md) (`three-divisors`) · takes [Candidate dominance](../Concepts/CandidateDominance.md) / Divisor pair enumeration
 - [Threshold Majority Queries](threshold-majority-queries.md) (`threshold-majority-queries`) · takes [Range aggregation](../Concepts/RangeAggregation.md) / Block decomposition
 - [Time Based Key-Value Store](time-based-key-value-store.md) (`time-based-key-value-store`) · takes [Monotone boundary search](../Concepts/MonotoneBoundarySearch.md) / Explicit sorted sequence
 - [Time Needed to Buy Tickets](time-needed-to-buy-tickets.md) (`time-needed-to-buy-tickets`) · takes [Candidate dominance](../Concepts/CandidateDominance.md) / Capped service sum
@@ -2052,6 +2075,7 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Word Search](word-search.md) (`word-search`) · takes [Backtracking search](../Concepts/BacktrackingSearch.md) / First solution
 - [Word Search II](word-search-ii.md) (`word-search-ii`) · takes [Prefix key index](../Concepts/PrefixKeyIndex.md) / Packed slots
 - [Words Within Two Edits of Dictionary](words-within-two-edits-of-dictionary.md) (`words-within-two-edits-of-dictionary`) · takes [Prefix key index](../Concepts/PrefixKeyIndex.md) / Packed slots
+- [X of a Kind in a Deck of Cards](x-of-a-kind-in-a-deck-of-cards.md) (`x-of-a-kind-in-a-deck-of-cards`) · takes [Candidate dominance](../Concepts/CandidateDominance.md) / Frequency GCD check
 - [XOR After Range Multiplication Queries I](xor-after-range-multiplication-queries-i.md) (`xor-after-range-multiplication-queries-i`) · takes [Range aggregation](../Concepts/RangeAggregation.md) / Strided range multiplication
 - [XOR After Range Multiplication Queries II](xor-after-range-multiplication-queries-ii.md) (`xor-after-range-multiplication-queries-ii`) · takes [Range aggregation](../Concepts/RangeAggregation.md) / Block decomposition
 - [Zigzag Grid Traversal With Skip](zigzag-grid-traversal-with-skip.md) (`zigzag-grid-traversal-with-skip`) · takes [Candidate dominance](../Concepts/CandidateDominance.md) / Row-zigzag skip traversal

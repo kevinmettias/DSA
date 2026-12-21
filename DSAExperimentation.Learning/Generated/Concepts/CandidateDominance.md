@@ -221,11 +221,23 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= a, b <= 1000
   - `CountCommonFactorsByDivisorEnumeration` [no role] — judged 99, differential 0, execution only 0, not applicable 0, skipped 8, failed 0
 
+### Computed-key ranking
+
+- **[Sort Integers by The Power Value](../Problems/sort-integers-by-the-power-value.md)** (`sort-integers-by-the-power-value`)
+  - constraints: 1 <= lo <= hi <= 1000; 1 <= k <= hi - lo + 1
+  - `GetKthByMergeSort` [no role] — judged 93, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 ### Concentric-ring rotation
 
 - **[Cyclically Rotating a Grid](../Problems/cyclically-rotating-a-grid.md)** (`cyclically-rotating-a-grid`)
   - constraints: m == grid.length; n == grid[i].length; 2 <= m, n <= 50; Both m and n are even integers.; 1 <= grid[i][j] <=^ 5000; 1 <= k <= 10^9
   - `RotateGridByDequeRings` [no role] — judged 51, differential 0, execution only 0, not applicable 0, skipped 4, failed 0
+
+### Cooldown map scan
+
+- **[Task Scheduler II](../Problems/task-scheduler-ii.md)** (`task-scheduler-ii`)
+  - constraints: 1 <= tasks.length <= 10^5; 1 <= tasks[i] <= 10^9; 1 <= space <= tasks.length
+  - `CountDaysByHashMapOnePass` [no role] — judged 99, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Coprime pair enumeration
 
@@ -251,11 +263,27 @@ strategies whose code reaches it, or both.
   - constraints: m == matrix.length; n == matrix[i].length; 1 <= m, n <= 1000; 1 <= m * n <= 10^5; -10^9 <= matrix[i][j] <= 10^9
   - `TransposeByIndexSwap` [no role] — judged 64, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+### Direction-vector simulation
+
+- **[Robot Bounded In Circle](../Problems/robot-bounded-in-circle.md)** (`robot-bounded-in-circle`)
+  - constraints: 1 <= instructions.length <= 100; instructions[i] is 'G', 'L' or, 'R'.
+  - `IsRobotBoundedByDirectionSwitch` [no role] — judged 140, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 ### Divisor pair enumeration
 
 - **[Four Divisors](../Problems/four-divisors.md)** (`four-divisors`)
   - constraints: 1 <= nums.length <= 10^4; 1 <= nums[i] <= 10^5
   - `SumFourDivisorsByFullRangeScan` [no role] — judged 133, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
+
+- **[Three Divisors](../Problems/three-divisors.md)** (`three-divisors`)
+  - constraints: 1 <= n <= 10^4
+  - `IsThreeByFullRangeScan` [no role] — judged 78, differential 0, execution only 0, not applicable 0, skipped 66, failed 0
+
+### Factor enumeration
+
+- **[The kth Factor of n](../Problems/the-kth-factor-of-n.md)** (`the-kth-factor-of-n`)
+  - constraints: 1 <= k <= n <= 1000
+  - `KthFactorByFullRangeScan` [no role] — judged 81, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Fast-slow midpoint
 
@@ -284,6 +312,12 @@ strategies whose code reaches it, or both.
 - **[Rotate Image](../Problems/rotate-image.md)** (`rotate-image`)
   - constraints: n == matrix.length == matrix[i].length; 1 <= n <= 20; -1000 <= matrix[i][j] <= 1000
   - `RotateByArrayReverse` [no role] — judged 2, differential 38, execution only 0, not applicable 0, skipped 1, failed 0
+
+### Frequency GCD check
+
+- **[X of a Kind in a Deck of Cards](../Problems/x-of-a-kind-in-a-deck-of-cards.md)** (`x-of-a-kind-in-a-deck-of-cards`)
+  - constraints: 1 <= deck.length <= 10^4; 0 <= deck[i] < 10^4
+  - `HasGroupsSizeXByHashMapCount` [no role] — judged 113, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Gap-window pointers
 
@@ -683,6 +717,12 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= stamp.length <= target.length <= 1000; stamp and target consist of lowercase English letters.
   - `MovesToStampByStackReverse` [no role] — judged 88, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+### Row-column count scan
+
+- **[Count Servers that Communicate](../Problems/count-servers-that-communicate.md)** (`count-servers-that-communicate`)
+  - constraints: m == grid.length; n == grid[i].length; 1 <= m <= 250; 1 <= n <= 250; grid[i][j] == 0 or 1
+  - `CountServersByRowAndColumnCounts` [no role] — judged 50, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 ### Row-column marker scan
 
 - **[Set Matrix Zeroes](../Problems/set-matrix-zeroes.md)** (`set-matrix-zeroes`)
@@ -869,6 +909,12 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= positions.length == healths.length == directions.length == n <= 10^5; 1 <= positions[i], healths[i] <= 10^9; directions[i] == 'L' or directions[i] == 'R'; All values in positions are distinct
   - `SurvivorHealthsByStackSimulation` [no role] — judged 132, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+### Stack score replay
+
+- **[Baseball Game](../Problems/baseball-game.md)** (`baseball-game`)
+  - constraints: 1 <= operations.length <= 1000; operations[i] is "C", "D", "+", or a string representing an integer in the range [-3 * 10^4, 3 * 10^4].; For operation "+", there will always be at least two previous scores on the record.; For operations "C" and "D", there will always be at least one previous score on the record.
+  - `CalPointsByStackReplay` [no role] — judged 72, differential 0, execution only 0, not applicable 0, skipped 3, failed 0
+
 ### Suffix extremum cut
 
 - **[Lexicographically Maximum MEX Array](../Problems/lexicographically-maximum-mex-array.md)** (`lexicographically-maximum-mex-array`)
@@ -918,6 +964,12 @@ strategies whose code reaches it, or both.
 - **[Query Kth Smallest Trimmed Number](../Problems/query-kth-smallest-trimmed-number.md)** (`query-kth-smallest-trimmed-number`)
   - constraints: 1 <= nums.length <= 100; 1 <= nums[i].length <= 100; nums[i] consists of only digits.; All nums[i].length are equal.; 1 <= queries.length <= 100; queries[i].length == 2; 1 <= ki <= nums.length; 1 <= trimi <= nums[i].length
   - `AnswerQueriesByMergeSort` [no role] — judged 86, differential 0, execution only 0, not applicable 0, skipped 8, failed 0
+
+### Triplet coordinate cap
+
+- **[Merge Triplets to Form Target Triplet](../Problems/merge-triplets-to-form-target-triplet.md)** (`merge-triplets-to-form-target-triplet`)
+  - constraints: 1 <= triplets.length <= 10^5; triplets[i].length == target.length == 3; 1 <= ai, bi, ci, x, y, z <= 1000
+  - `CanFormTargetBySetTrackedLinearScan` [no role] — judged 119, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Two-largest bound gain
 

@@ -632,4 +632,60 @@ internal sealed record CandidateDominance : Concept
         Title = "Row-zigzag skip traversal",
         Change = "rows are visited in alternating directions while skipping every other cell within each row",
     };
+
+    public static Variation FactorEnumeration { get; } = new()
+    {
+        Concept = typeof(CandidateDominance),
+        Title = "Factor enumeration",
+        Change = "candidates from one upward are tested as divisors and the requested rank-th divisor is returned as a factor",
+    };
+
+    public static Variation FrequencyGcdCheck { get; } = new()
+    {
+        Concept = typeof(CandidateDominance),
+        Title = "Frequency GCD check",
+        Change = "value frequencies are tallied in a map, and the greatest common divisor of all counts decides whether groups of some size can form",
+    };
+
+    public static Variation ComputedKeyRanking { get; } = new()
+    {
+        Concept = typeof(CandidateDominance),
+        Title = "Computed-key ranking",
+        Change = "each candidate value's computed key determines its rank, with ties broken by the value's natural order",
+    };
+
+    public static Variation StackScoreReplay { get; } = new()
+    {
+        Concept = typeof(CandidateDominance),
+        Title = "Stack score replay",
+        Change = "ops are replayed on a stack, combining the top two entries for additions, pushing a doubled top, or popping the top",
+    };
+
+    public static Variation RowColumnCountScan { get; } = new()
+    {
+        Concept = typeof(CandidateDominance),
+        Title = "Row-column count scan",
+        Change = "row and column totals are precomputed so each populated cell is counted only when its row or column contains another populated cell",
+    };
+
+    public static Variation CooldownMapScan { get; } = new()
+    {
+        Concept = typeof(CandidateDominance),
+        Title = "Cooldown map scan",
+        Change = "each task's next allowed day is stored in a map, and the current day advances past its cooldown before scheduling it",
+    };
+
+    public static Variation TripletCoordinateCap { get; } = new()
+    {
+        Concept = typeof(CandidateDominance),
+        Title = "Triplet coordinate cap",
+        Change = "triplets whose coordinates do not exceed the target are scanned, combining coordinates with a running maximum toward the target",
+    };
+
+    public static Variation DirectionVectorSimulation { get; } = new()
+    {
+        Concept = typeof(CandidateDominance),
+        Title = "Direction-vector simulation",
+        Change = "instructions move a position along a facing vector that rotates by quarter turns, and the resulting state decides boundedness",
+    };
 }

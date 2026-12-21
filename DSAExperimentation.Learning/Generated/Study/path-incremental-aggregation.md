@@ -146,10 +146,15 @@ the partials it stores.
 ### Base-division predicate
 
 - [Power of Four](https://leetcode.com/problems/power-of-four/) · [study page](../Problems/power-of-four.md)
+- [Power of Three](https://leetcode.com/problems/power-of-three/) · [study page](../Problems/power-of-three.md)
 
 ### Binary carry scan
 
 - [Number of Steps to Reduce a Number in Binary Representation to One](https://leetcode.com/problems/number-of-steps-to-reduce-a-number-in-binary-representation-to-one/) · [study page](../Problems/number-of-steps-to-reduce-a-number-in-binary-representation-to-one.md)
+
+### Binary digit accumulation
+
+- [Convert Binary Number in a Linked List to Integer](https://leetcode.com/problems/convert-binary-number-in-a-linked-list-to-integer/) · [study page](../Problems/convert-binary-number-in-a-linked-list-to-integer.md)
 
 ### Binomial reduction projection
 
@@ -239,6 +244,10 @@ the partials it stores.
 - [Statistics from a Large Sample](https://leetcode.com/problems/statistics-from-a-large-sample/) · [study page](../Problems/statistics-from-a-large-sample.md)
 - [Subarray Sum Equals K](https://leetcode.com/problems/subarray-sum-equals-k/) · [study page](../Problems/subarray-sum-equals-k.md)
 - [Vowels of All Substrings](https://leetcode.com/problems/vowels-of-all-substrings/) · [study page](../Problems/vowels-of-all-substrings.md)
+
+### Running GCD accumulation
+
+- [Find Greatest Common Divisor of Array](https://leetcode.com/problems/find-greatest-common-divisor-of-array/) · [study page](../Problems/find-greatest-common-divisor-of-array.md)
 
 ### Surplus-reset scan
 

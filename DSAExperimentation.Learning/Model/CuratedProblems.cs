@@ -980,6 +980,18 @@ using DSAExperimentation.LeetCode.Solutions.CyclicallyRotatingAGrid;
 using DSAExperimentation.LeetCode.Solutions.FlippingAnImage;
 using DSAExperimentation.LeetCode.Solutions.GameOfLife;
 using DSAExperimentation.LeetCode.Solutions.ZigzagGridTraversalWithSkip;
+using DSAExperimentation.LeetCode.Solutions.PowerOfThree;
+using DSAExperimentation.LeetCode.Solutions.ConvertBinaryNumberInALinkedListToInteger;
+using DSAExperimentation.LeetCode.Solutions.FindGreatestCommonDivisorOfArray;
+using DSAExperimentation.LeetCode.Solutions.ThreeDivisors;
+using DSAExperimentation.LeetCode.Solutions.TheKthFactorOfN;
+using DSAExperimentation.LeetCode.Solutions.XOfAKindInADeckOfCards;
+using DSAExperimentation.LeetCode.Solutions.SortIntegersByThePowerValue;
+using DSAExperimentation.LeetCode.Solutions.BaseballGame;
+using DSAExperimentation.LeetCode.Solutions.CountServersThatCommunicate;
+using DSAExperimentation.LeetCode.Solutions.TaskSchedulerII;
+using DSAExperimentation.LeetCode.Solutions.MergeTripletsToFormTargetTriplet;
+using DSAExperimentation.LeetCode.Solutions.RobotBoundedInCircle;
 
 namespace DSAExperimentation.Learning.Model;
 
@@ -1975,5 +1987,17 @@ internal static class CuratedProblems
         typeof(FlippingAnImageSolution),
         typeof(GameOfLifeSolution),
         typeof(ZigzagGridTraversalWithSkipSolution),
+        typeof(PowerOfThreeSolution),
+        typeof(ConvertBinaryNumberInALinkedListToIntegerSolution),
+        typeof(FindGreatestCommonDivisorOfArraySolution),
+        typeof(ThreeDivisorsSolution),
+        typeof(TheKthFactorOfNSolution),
+        typeof(XOfAKindInADeckOfCardsSolution),
+        typeof(SortIntegersByThePowerValueSolution),
+        typeof(BaseballGameSolution),
+        typeof(CountServersThatCommunicateSolution),
+        typeof(TaskSchedulerIISolution),
+        typeof(MergeTripletsToFormTargetTripletSolution),
+        typeof(RobotBoundedInCircleSolution),
     ];
 }

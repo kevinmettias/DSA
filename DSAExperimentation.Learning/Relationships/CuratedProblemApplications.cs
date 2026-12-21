@@ -980,6 +980,18 @@ using DSAExperimentation.LeetCode.Solutions.CyclicallyRotatingAGrid;
 using DSAExperimentation.LeetCode.Solutions.FlippingAnImage;
 using DSAExperimentation.LeetCode.Solutions.GameOfLife;
 using DSAExperimentation.LeetCode.Solutions.ZigzagGridTraversalWithSkip;
+using DSAExperimentation.LeetCode.Solutions.PowerOfThree;
+using DSAExperimentation.LeetCode.Solutions.ConvertBinaryNumberInALinkedListToInteger;
+using DSAExperimentation.LeetCode.Solutions.FindGreatestCommonDivisorOfArray;
+using DSAExperimentation.LeetCode.Solutions.ThreeDivisors;
+using DSAExperimentation.LeetCode.Solutions.TheKthFactorOfN;
+using DSAExperimentation.LeetCode.Solutions.XOfAKindInADeckOfCards;
+using DSAExperimentation.LeetCode.Solutions.SortIntegersByThePowerValue;
+using DSAExperimentation.LeetCode.Solutions.BaseballGame;
+using DSAExperimentation.LeetCode.Solutions.CountServersThatCommunicate;
+using DSAExperimentation.LeetCode.Solutions.TaskSchedulerII;
+using DSAExperimentation.LeetCode.Solutions.MergeTripletsToFormTargetTriplet;
+using DSAExperimentation.LeetCode.Solutions.RobotBoundedInCircle;
 using DSAExperimentation.Learning.Concepts;
 using DSAExperimentation.Learning.Model;
 
@@ -3302,6 +3314,30 @@ internal static class CuratedProblemApplications
         "DSAExperimentation.LeetCode.Solutions/GameOfLife/GameOfLifeSolution.cs";
     private const string ZigzagGridSource =
         "DSAExperimentation.LeetCode.Solutions/ZigzagGridTraversalWithSkip/ZigzagGridTraversalWithSkipSolution.cs";
+    private const string PowerOfThreeSource =
+        "DSAExperimentation.LeetCode.Solutions/PowerOfThree/PowerOfThreeSolution.cs";
+    private const string BinaryListDecimalSource =
+        "DSAExperimentation.LeetCode.Solutions/ConvertBinaryNumberInALinkedListToInteger/ConvertBinaryNumberInALinkedListToIntegerSolution.cs";
+    private const string GcdArraySource =
+        "DSAExperimentation.LeetCode.Solutions/FindGreatestCommonDivisorOfArray/FindGreatestCommonDivisorOfArraySolution.cs";
+    private const string ThreeDivisorsSource =
+        "DSAExperimentation.LeetCode.Solutions/ThreeDivisors/ThreeDivisorsSolution.cs";
+    private const string KthFactorSource =
+        "DSAExperimentation.LeetCode.Solutions/TheKthFactorOfN/TheKthFactorOfNSolution.cs";
+    private const string XOfAKindSource =
+        "DSAExperimentation.LeetCode.Solutions/XOfAKindInADeckOfCards/XOfAKindInADeckOfCardsSolution.cs";
+    private const string PowerValueSource =
+        "DSAExperimentation.LeetCode.Solutions/SortIntegersByThePowerValue/SortIntegersByThePowerValueSolution.cs";
+    private const string BaseballSource =
+        "DSAExperimentation.LeetCode.Solutions/BaseballGame/BaseballGameSolution.cs";
+    private const string CountServersSource =
+        "DSAExperimentation.LeetCode.Solutions/CountServersThatCommunicate/CountServersThatCommunicateSolution.cs";
+    private const string TaskSchedulerIISource =
+        "DSAExperimentation.LeetCode.Solutions/TaskSchedulerII/TaskSchedulerIISolution.cs";
+    private const string MergeTripletsSource =
+        "DSAExperimentation.LeetCode.Solutions/MergeTripletsToFormTargetTriplet/MergeTripletsToFormTargetTripletSolution.cs";
+    private const string RobotBoundedSource =
+        "DSAExperimentation.LeetCode.Solutions/RobotBoundedInCircle/RobotBoundedInCircleSolution.cs";
 
     internal static IReadOnlyList<Relationship> All { get; } =
     [
@@ -8662,6 +8698,73 @@ internal static class CuratedProblemApplications
             typeof(CandidateDominance),
             CandidateDominance.RowZigzagSkipTraversal,
             ZigzagGridSource),
+        Relationship.ReducesTo(
+            (typeof(PowerOfThreeSolution), nameof(PowerOfThreeSolution.IsPowerOfThreeByDivisionLoop)),
+            typeof(PrefixDifference),
+            PrefixDifference.BaseDivisionPredicate,
+            PowerOfThreeSource),
+        Relationship.ReducesTo(
+            (typeof(ConvertBinaryNumberInALinkedListToIntegerSolution),
+                nameof(ConvertBinaryNumberInALinkedListToIntegerSolution.GetDecimalValueBySinglePassShift)),
+            typeof(PrefixDifference),
+            PrefixDifference.BinaryDigitAccumulation,
+            BinaryListDecimalSource),
+        Relationship.ReducesTo(
+            (typeof(FindGreatestCommonDivisorOfArraySolution),
+                nameof(FindGreatestCommonDivisorOfArraySolution.FindGcdByEuclidean)),
+            typeof(PrefixDifference),
+            PrefixDifference.RunningGcdAccumulation,
+            GcdArraySource),
+        Relationship.ReducesTo(
+            (typeof(ThreeDivisorsSolution), nameof(ThreeDivisorsSolution.IsThreeByFullRangeScan)),
+            typeof(CandidateDominance),
+            CandidateDominance.DivisorPairEnumeration,
+            ThreeDivisorsSource),
+        Relationship.ReducesTo(
+            (typeof(TheKthFactorOfNSolution), nameof(TheKthFactorOfNSolution.KthFactorByFullRangeScan)),
+            typeof(CandidateDominance),
+            CandidateDominance.FactorEnumeration,
+            KthFactorSource),
+        Relationship.ReducesTo(
+            (typeof(XOfAKindInADeckOfCardsSolution),
+                nameof(XOfAKindInADeckOfCardsSolution.HasGroupsSizeXByHashMapCount)),
+            typeof(CandidateDominance),
+            CandidateDominance.FrequencyGcdCheck,
+            XOfAKindSource),
+        Relationship.ReducesTo(
+            (typeof(SortIntegersByThePowerValueSolution),
+                nameof(SortIntegersByThePowerValueSolution.GetKthByMergeSort)),
+            typeof(CandidateDominance),
+            CandidateDominance.ComputedKeyRanking,
+            PowerValueSource),
+        Relationship.ReducesTo(
+            (typeof(BaseballGameSolution), nameof(BaseballGameSolution.CalPointsByStackReplay)),
+            typeof(CandidateDominance),
+            CandidateDominance.StackScoreReplay,
+            BaseballSource),
+        Relationship.ReducesTo(
+            (typeof(CountServersThatCommunicateSolution),
+                nameof(CountServersThatCommunicateSolution.CountServersByRowAndColumnCounts)),
+            typeof(CandidateDominance),
+            CandidateDominance.RowColumnCountScan,
+            CountServersSource),
+        Relationship.ReducesTo(
+            (typeof(TaskSchedulerIISolution), nameof(TaskSchedulerIISolution.CountDaysByHashMapOnePass)),
+            typeof(CandidateDominance),
+            CandidateDominance.CooldownMapScan,
+            TaskSchedulerIISource),
+        Relationship.ReducesTo(
+            (typeof(MergeTripletsToFormTargetTripletSolution),
+                nameof(MergeTripletsToFormTargetTripletSolution.CanFormTargetBySetTrackedLinearScan)),
+            typeof(CandidateDominance),
+            CandidateDominance.TripletCoordinateCap,
+            MergeTripletsSource),
+        Relationship.ReducesTo(
+            (typeof(RobotBoundedInCircleSolution),
+                nameof(RobotBoundedInCircleSolution.IsRobotBoundedByDirectionSwitch)),
+            typeof(CandidateDominance),
+            CandidateDominance.DirectionVectorSimulation,
+            RobotBoundedSource),
     ];
 
     private static Relationship Memoized(

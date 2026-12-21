@@ -251,11 +251,21 @@ strategies whose code reaches it, or both.
   - constraints: -2^31 <= n <= 2^31 - 1
   - `IsPowerOfFourByDivisionLoop` [no role] — judged 41, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+- **[Power of Three](../Problems/power-of-three.md)** (`power-of-three`)
+  - constraints: -2^31 <= n <= 2^31 - 1
+  - `IsPowerOfThreeByDivisionLoop` [no role] — judged 69, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 ### Binary carry scan
 
 - **[Number of Steps to Reduce a Number in Binary Representation to One](../Problems/number-of-steps-to-reduce-a-number-in-binary-representation-to-one.md)** (`number-of-steps-to-reduce-a-number-in-binary-representation-to-one`)
   - constraints: 1 <= s.length <= 500; s consists of characters '0' or '1'; s[0] == '1'
   - `CountStepsByCarryPropagationScan` [no role] — judged 101, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+### Binary digit accumulation
+
+- **[Convert Binary Number in a Linked List to Integer](../Problems/convert-binary-number-in-a-linked-list-to-integer.md)** (`convert-binary-number-in-a-linked-list-to-integer`)
+  - constraints: The Linked List is not empty.; Number of nodes will not exceed 30.; Each node's value is either 0 or 1.
+  - `GetDecimalValueBySinglePassShift` [no role] — judged 51, differential 0, execution only 0, not applicable 0, skipped 10, failed 0
 
 ### Binomial reduction projection
 
@@ -432,6 +442,12 @@ strategies whose code reaches it, or both.
 - **[Maximize Count of Distinct Primes After Split](../Problems/maximize-count-of-distinct-primes-after-split.md)** (`maximize-count-of-distinct-primes-after-split`)
   - constraints: 2 <= n == nums.length <= 5 * 10^4; 1 <= queries.length <= 5 * 10^4; 1 <= nums[i] <= 10^5; 0 <= queries[i][0] < nums.length; 1 <= queries[i][1] <= 10^5
   - `MaxDistinctPrimeCountsByPrefixSuffixScan` [no role] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+### Running GCD accumulation
+
+- **[Find Greatest Common Divisor of Array](../Problems/find-greatest-common-divisor-of-array.md)** (`find-greatest-common-divisor-of-array`)
+  - constraints: 2 <= nums.length <= 1000; 1 <= nums[i] <= 1000
+  - `FindGcdByEuclidean` [no role] — judged 96, differential 0, execution only 0, not applicable 0, skipped 18, failed 0
 
 ### Surplus-reset scan
 

@@ -992,6 +992,18 @@ using DSAExperimentation.LeetCode.Solutions.CyclicallyRotatingAGrid;
 using DSAExperimentation.LeetCode.Solutions.FlippingAnImage;
 using DSAExperimentation.LeetCode.Solutions.GameOfLife;
 using DSAExperimentation.LeetCode.Solutions.ZigzagGridTraversalWithSkip;
+using DSAExperimentation.LeetCode.Solutions.PowerOfThree;
+using DSAExperimentation.LeetCode.Solutions.ConvertBinaryNumberInALinkedListToInteger;
+using DSAExperimentation.LeetCode.Solutions.FindGreatestCommonDivisorOfArray;
+using DSAExperimentation.LeetCode.Solutions.ThreeDivisors;
+using DSAExperimentation.LeetCode.Solutions.TheKthFactorOfN;
+using DSAExperimentation.LeetCode.Solutions.XOfAKindInADeckOfCards;
+using DSAExperimentation.LeetCode.Solutions.SortIntegersByThePowerValue;
+using DSAExperimentation.LeetCode.Solutions.BaseballGame;
+using DSAExperimentation.LeetCode.Solutions.CountServersThatCommunicate;
+using DSAExperimentation.LeetCode.Solutions.TaskSchedulerII;
+using DSAExperimentation.LeetCode.Solutions.MergeTripletsToFormTargetTriplet;
+using DSAExperimentation.LeetCode.Solutions.RobotBoundedInCircle;
 
 namespace DSAExperimentation.Learning.Model;
 
@@ -7767,6 +7779,93 @@ internal static class ProblemSpecializations
             "O(rows × cols) time, O(rows × cols) space for output",
             "Alternating row direction and stepping by two through each row visits exactly the requested cells, so a single nested loop produces the order.",
             "Generating all cells then filtering skips visits twice; index arithmetic avoids a direction-state machine."),
+        PrefixEntry(
+            typeof(PowerOfThreeSolution),
+            "Repeatedly divide the value by three until it no longer divides evenly, then check whether the quotient is one",
+            "Decide whether an integer is a power of three",
+            "Integer division loop over a base-three factor",
+            "O(log value) time, O(1) space",
+            "A positive power of three stays divisible by three at every step until it reaches one, while any non-power stalls or leaves a remainder.",
+            "Binary search over precomputed powers answers in O(log log value); logarithms lose precision near large powers."),
+        PrefixEntry(
+            typeof(ConvertBinaryNumberInALinkedListToIntegerSolution),
+            "Walk the list once, shifting the accumulated value left by one and OR-ing each node's bit",
+            "Convert a linked list of binary digits into its decimal value",
+            "Linked list nodes with running binary accumulator",
+            "O(n) time, O(1) space",
+            "Reading bits from most significant to least significant and shifting the accumulator before adding each bit is exactly base-two positional evaluation.",
+            "Collecting digits into an array and folding afterward uses O(n) extra space; string conversion allocates unnecessarily."),
+        PrefixEntry(
+            typeof(FindGreatestCommonDivisorOfArraySolution),
+            "Initialize the running gcd with the smallest and largest values, then fold the Euclid gcd over every array element",
+            "Find the greatest common divisor of the smallest and largest values in an array",
+            "Array values with running gcd accumulator",
+            "O(n log V) time, O(1) space",
+            "The gcd of the array's minimum and maximum equals the gcd of all elements, and repeated Euclid reductions converge in logarithmic steps.",
+            "Subtraction-based gcd can take many steps for uneven values; factoring all values is far more work."),
+        CandidateDominanceEntry(
+            typeof(ThreeDivisorsSolution),
+            "Scan candidates up to the square root of the value and count divisor pairs, returning true when exactly three divisors exist",
+            "Decide whether a positive integer has exactly three positive divisors",
+            "O(sqrt(value)) time, O(1) space",
+            "A number has exactly three divisors only when it is the square of a prime, which divisor-pair enumeration confirms by counting one midpoint divisor and one outer pair.",
+            "Testing whether the square root is prime is O(sqrt(value)) with simpler logic; precomputing primes speeds up repeated queries."),
+        CandidateDominanceEntry(
+            typeof(TheKthFactorOfNSolution),
+            "Scan candidate divisors in ascending order, counting divisors of the number and returning the candidate whose count reaches the rank",
+            "Return the k-th positive divisor of n in ascending order, or -1 if it does not exist",
+            "O(n) time, O(1) space",
+            "Candidate multiples of n are generated in ascending order, so the k-th one found is by definition the k-th sorted factor.",
+            "Enumerating factors only up to the square root halves the work and lets symmetric divisors be collected from the other end."),
+        CandidateDominanceEntry(
+            typeof(XOfAKindInADeckOfCardsSolution),
+            "Count card value frequencies in a map, compute the gcd of all counts, and check that this gcd is at least two",
+            "Decide whether a deck can be partitioned into groups of equal size greater than one",
+            "O(n + distinct) expected time, O(distinct) space",
+            "Any common group size must divide every value count, and the greatest such divisor is their gcd, so a gcd of at least two is necessary and sufficient.",
+            "Trying every candidate group size from two upward repeats all checks; sorting the deck groups values without a map."),
+        CandidateDominanceEntry(
+            typeof(SortIntegersByThePowerValueSolution),
+            "Compute each value's power-category steps with a memoized chain, then sort the values by that key with value tie-breaking and return the rank-th",
+            "Return the k-th integer in the range ordered by its Collatz power value",
+            "O(n log n + n log maxValue) time, O(n) space",
+            "Sorting by the computed power key and then by value produces the required ordering, and a memo or shared computation accelerates repeated chains.",
+            "Recomputing each chain independently is slower; a priority queue extracts only the rank-th key in O(n + k log n)."),
+        CandidateDominanceEntry(
+            typeof(BaseballGameSolution),
+            "Replay each operation with a stack: push numbers, combine the top two on '+', double the top on 'D', and pop on 'C', returning the stack sum",
+            "Compute the baseball game score from a sequence of operations",
+            "O(n) time, O(n) space",
+            "The operations always refer to recent valid scores, which stack top access provides in constant time, and the final score is the stack sum.",
+            "A manual array with a cursor uses O(n) space with simpler indexing; recomputing the score after each op is O(n^2)."),
+        CandidateDominanceEntry(
+            typeof(CountServersThatCommunicateSolution),
+            "Count populated cells per row and per column first, then count each populated cell whose row or column total exceeds one",
+            "Count servers in a grid that can communicate with at least one other server in their row or column",
+            "O(rows × cols) time, O(rows + cols) space",
+            "A server communicates exactly when its row or column has another populated cell, which the precomputed counts test in constant time per cell.",
+            "Rescanning each row and column for every server is O(rows × cols × (rows + cols)); a single pass per server with row pointers is also workable."),
+        CandidateDominanceEntry(
+            typeof(TaskSchedulerIISolution),
+            "Track each task's next available day in a map; for each task jump the current day past its cooldown if needed, then increment and reschedule",
+            "Compute the minimum number of days to complete tasks with a minimum spacing between identical tasks",
+            "O(n) expected time, O(distinct tasks) space",
+            "A task can only run once the current day exceeds its stored release day, and jumping directly to the release day avoids simulating idle days.",
+            "Simulating every day with a queue is O(total days); a backward scan computes cooldown contributions without storing next days."),
+        CandidateDominanceEntry(
+            typeof(MergeTripletsToFormTargetTripletSolution),
+            "Scan triplets that do not exceed the target in any coordinate, updating a running maximum coordinate-wise, and accept when the combined maximum equals the target",
+            "Decide whether some subset of triplets can be merged coordinate-wise to equal the target",
+            "O(n) time, O(1) space",
+            "Any triplet with a coordinate above the target can never be used, and among usable triplets taking the coordinate-wise maximum captures the best achievable merged value.",
+            "Enumerating subsets is exponential; checking each coordinate independently ignores that the same subset must satisfy all three."),
+        CandidateDominanceEntry(
+            typeof(RobotBoundedInCircleSolution),
+            "Simulate instructions from the origin with a direction vector, then check whether the robot returns to the origin or faces a non-north direction",
+            "Decide whether the robot's path stays within a bounded circle",
+            "O(n) time, O(1) space",
+            "If one pass returns to the origin or alters the net direction by a nonzero turn, repeated passes form a closed or rotating cycle within bounded distance; otherwise the robot drifts away.",
+            "Simulating four passes and checking return to origin trades constant factor for simpler reasoning; coordinate range checks per step require a cycle bound."),
         BoundaryEntry(
             typeof(HouseRobberIVSolution),
             "Binary search the smallest capability cap for which a greedy left-to-right scan can choose at least requiredHouseCount non-adjacent affordable houses",
