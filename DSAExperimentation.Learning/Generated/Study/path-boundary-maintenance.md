@@ -113,20 +113,32 @@ the rule or the sweep it names.
 
 ### Counting windows
 
+- [Count Non-Decreasing Subarrays After K Operations](https://leetcode.com/problems/count-non-decreasing-subarrays-after-k-operations/) · [study page](../Problems/count-non-decreasing-subarrays-after-k-operations.md)
+- [Count Subarrays With Cost Less Than or Equal to K](https://leetcode.com/problems/count-subarrays-with-cost-less-than-or-equal-to-k/) · [study page](../Problems/count-subarrays-with-cost-less-than-or-equal-to-k.md)
 - [Subarray Product Less Than K](https://leetcode.com/problems/subarray-product-less-than-k/) · [study page](../Problems/subarray-product-less-than-k.md)
 
 ### Fixed-size window
 
 - [Best Time to Buy and Sell Stock using Strategy](https://leetcode.com/problems/best-time-to-buy-and-sell-stock-using-strategy/) · [study page](../Problems/best-time-to-buy-and-sell-stock-using-strategy.md)
+- [Check If a String Contains All Binary Codes of Size K](https://leetcode.com/problems/check-if-a-string-contains-all-binary-codes-of-size-k/) · [study page](../Problems/check-if-a-string-contains-all-binary-codes-of-size-k.md)
+- [Contains Duplicate III](https://leetcode.com/problems/contains-duplicate-iii/) · [study page](../Problems/contains-duplicate-iii.md)
 - [Find All Anagrams in a String](https://leetcode.com/problems/find-all-anagrams-in-a-string/) · [study page](../Problems/find-all-anagrams-in-a-string.md)
 - [Find Consecutive Integers from a Data Stream](https://leetcode.com/problems/find-consecutive-integers-from-a-data-stream/) · [study page](../Problems/find-consecutive-integers-from-a-data-stream.md)
+- [Find Substring With Given Hash Value](https://leetcode.com/problems/find-substring-with-given-hash-value/) · [study page](../Problems/find-substring-with-given-hash-value.md)
+- [Minimum Number of K Consecutive Bit Flips](https://leetcode.com/problems/minimum-number-of-k-consecutive-bit-flips/) · [study page](../Problems/minimum-number-of-k-consecutive-bit-flips.md)
+- [Minimum Operations to Make Binary Array Elements Equal to One I](https://leetcode.com/problems/minimum-operations-to-make-binary-array-elements-equal-to-one-i/) · [study page](../Problems/minimum-operations-to-make-binary-array-elements-equal-to-one-i.md)
+- [Number of People Aware of a Secret](https://leetcode.com/problems/number-of-people-aware-of-a-secret/) · [study page](../Problems/number-of-people-aware-of-a-secret.md)
 - [Permutation in String](https://leetcode.com/problems/permutation-in-string/) · [study page](../Problems/permutation-in-string.md)
+- [Repeated DNA Sequences](https://leetcode.com/problems/repeated-dna-sequences/) · [study page](../Problems/repeated-dna-sequences.md)
 
 ### Longest window
 
 - [Fruit Into Baskets](https://leetcode.com/problems/fruit-into-baskets/) · [study page](../Problems/fruit-into-baskets.md)
 - [Longest Repeating Character Replacement](https://leetcode.com/problems/longest-repeating-character-replacement/) · [study page](../Problems/longest-repeating-character-replacement.md)
 - [Longest Substring Without Repeating Characters](https://leetcode.com/problems/longest-substring-without-repeating-characters/) · [study page](../Problems/longest-substring-without-repeating-characters.md)
+- [Maximum Number of Visible Points](https://leetcode.com/problems/maximum-number-of-visible-points/) · [study page](../Problems/maximum-number-of-visible-points.md)
+- [Maximum Subarray XOR with Bounded Range](https://leetcode.com/problems/maximum-subarray-xor-with-bounded-range/) · [study page](../Problems/maximum-subarray-xor-with-bounded-range.md)
+- [Number of Recent Calls](https://leetcode.com/problems/number-of-recent-calls/) · [study page](../Problems/number-of-recent-calls.md)
 
 ### Shortest window
 

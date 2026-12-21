@@ -507,13 +507,25 @@ Each shared computation is stated once; every problem under it changes one aspec
 ### Sliding-window maintenance over contiguous segments
 
 - [Best Time to Buy and Sell Stock using Strategy](best-time-to-buy-and-sell-stock-using-strategy.md) — Maximize profit from overwriting one fixed-length window with hold-then-sell
+- [Check If a String Contains All Binary Codes of Size K](check-if-a-string-contains-all-binary-codes-of-size-k.md) — Decide whether every k-length binary string appears as a substring
+- [Contains Duplicate III](contains-duplicate-iii.md) — Detect whether two nearby indices hold values within a value difference
+- [Count Non-Decreasing Subarrays After K Operations](count-non-decreasing-subarrays-after-k-operations.md) — Count subarrays that can be made non-decreasing within a k-operation budget
+- [Count Subarrays With Cost Less Than or Equal to K](count-subarrays-with-cost-less-than-or-equal-to-k.md) — Count subarrays whose cost stays within a budget
 - [Find All Anagrams in a String](find-all-anagrams-in-a-string.md) — Report every start whose fixed-length window is an anagram of the pattern
 - [Find Consecutive Integers from a Data Stream](find-consecutive-integers-from-a-data-stream.md) — Answer whether the latest windowSize streamed integers all equal the target
+- [Find Substring With Given Hash Value](find-substring-with-given-hash-value.md) — Decide whether any substring matches a target hash modulo
 - [Fruit Into Baskets](fruit-into-baskets.md) — Find the longest contiguous run with at most two distinct values
 - [Longest Repeating Character Replacement](longest-repeating-character-replacement.md) — Find the longest substring repairable to one repeated character
 - [Longest Substring Without Repeating Characters](longest-substring-without-repeating-characters.md) — Find the longest substring whose characters are all distinct
+- [Maximum Number of Visible Points](maximum-number-of-visible-points.md) — Find the maximum number of points visible from a location within an angle
+- [Maximum Subarray XOR with Bounded Range](maximum-subarray-xor-with-bounded-range.md) — Find the maximum XOR of a subarray whose value spread stays within a limit
+- [Minimum Number of K Consecutive Bit Flips](minimum-number-of-k-consecutive-bit-flips.md) — Find the minimum k-consecutive bit flips to turn a binary array all ones
+- [Minimum Operations to Make Binary Array Elements Equal to One I](minimum-operations-to-make-binary-array-elements-equal-to-one-i.md) — Find the minimum prefix flips to make a binary array all ones
 - [Minimum Window Substring](minimum-window-substring.md) — Find the shortest substring containing all required characters
+- [Number of People Aware of a Secret](number-of-people-aware-of-a-secret.md) — Count how many people know a secret on the final day given delay and forgetting
+- [Number of Recent Calls](number-of-recent-calls.md) — Count recent requests within the last 3000 milliseconds
 - [Permutation in String](permutation-in-string.md) — Detect whether any fixed-length window is a permutation of the pattern
+- [Repeated DNA Sequences](repeated-dna-sequences.md) — Find all ten-letter DNA sequences that occur more than once
 - [Subarray Product Less Than K](subarray-product-less-than-k.md) — Count every contiguous subarray whose product is below the limit
 
 ### Suffix indexing over one text or a collection of words
@@ -573,6 +585,7 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Cat and Mouse II](cat-and-mouse-ii.md) (`cat-and-mouse-ii`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states; [Retrograde analysis](../Concepts/RetrogradeAnalysis.md) / Solved game outcome
 - [Chalkboard XOR Game](chalkboard-xor-game.md) (`chalkboard-xor-game`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Cheapest Flights Within K Stops](cheapest-flights-within-k-stops.md) (`cheapest-flights-within-k-stops`) · takes [Frontier exploration](../Concepts/FrontierExploration.md) / Priority order
+- [Check If a String Contains All Binary Codes of Size K](check-if-a-string-contains-all-binary-codes-of-size-k.md) (`check-if-a-string-contains-all-binary-codes-of-size-k`) · takes [Sliding-window maintenance](../Concepts/SlidingWindowMaintenance.md) / Fixed-size window
 - [Check if the Rectangle Corner Is Reachable](check-if-the-rectangle-corner-is-reachable.md) (`check-if-the-rectangle-corner-is-reachable`) · takes [Equivalence partition](../Concepts/PartitionMaintenance.md) / Dense identities
 - [ Check if There Is a Valid Parentheses String Path](check-if-there-is-a-valid-parentheses-string-path.md) (`check-if-there-is-a-valid-parentheses-string-path`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Checking Existence of Edge Length Limited Paths](checking-existence-of-edge-length-limited-paths.md) (`checking-existence-of-edge-length-limited-paths`) · takes [Equivalence partition](../Concepts/PartitionMaintenance.md) / Dense identities
@@ -591,6 +604,7 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Concatenated Divisibility](concatenated-divisibility.md) (`concatenated-divisibility`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Concatenated Words](concatenated-words.md) (`concatenated-words`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states; [Prefix key index](../Concepts/PrefixKeyIndex.md) / Dense slots
 - [Constrained Subsequence Sum](constrained-subsequence-sum.md) (`constrained-subsequence-sum`) · takes [Candidate dominance](../Concepts/CandidateDominance.md) / Window maximum
+- [Contains Duplicate III](contains-duplicate-iii.md) (`contains-duplicate-iii`) · takes [Sliding-window maintenance](../Concepts/SlidingWindowMaintenance.md) / Fixed-size window
 - [Continuous Subarrays](continuous-subarrays.md) (`continuous-subarrays`) · takes [Candidate dominance](../Concepts/CandidateDominance.md) / Paired extrema
 - [Count All Possible Routes](count-all-possible-routes.md) (`count-all-possible-routes`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Count All Valid Pickup and Delivery Options](count-all-valid-pickup-and-delivery-options.md) (`count-all-valid-pickup-and-delivery-options`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
@@ -600,6 +614,7 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Count Integers in Intervals](count-integers-in-intervals.md) (`count-integers-in-intervals`) · takes [Ordered set](../Concepts/OrderedSet.md) / Nearest value
 - [Count Islands With Total Value Divisible by K](count-islands-with-total-value-divisible-by-k.md) (`count-islands-with-total-value-divisible-by-k`) · takes [Connected components](../Concepts/ReachabilityComponents.md) / Offline traversal
 - [Count No-Zero Pairs That Sum to N](count-no-zero-pairs-that-sum-to-n.md) (`count-no-zero-pairs-that-sum-to-n`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
+- [Count Non-Decreasing Subarrays After K Operations](count-non-decreasing-subarrays-after-k-operations.md) (`count-non-decreasing-subarrays-after-k-operations`) · takes [Sliding-window maintenance](../Concepts/SlidingWindowMaintenance.md) / Counting windows
 - [Count of Range Sum](count-of-range-sum.md) (`count-of-range-sum`) · takes [Range aggregation](../Concepts/RangeAggregation.md) / Low-bit blocks
 - [Count of Smaller Numbers After Self](count-of-smaller-numbers-after-self.md) (`count-of-smaller-numbers-after-self`) · takes [Range aggregation](../Concepts/RangeAggregation.md) / Low-bit blocks
 - [Count Pairs With XOR in a Range](count-pairs-with-xor-in-a-range.md) (`count-pairs-with-xor-in-a-range`) · takes [Prefix key index](../Concepts/PrefixKeyIndex.md) / Fixed-depth bit key
@@ -609,6 +624,7 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Count Sequences to K](count-sequences-to-k.md) (`count-sequences-to-k`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Count Sorted Vowel Strings](count-sorted-vowel-strings.md) (`count-sorted-vowel-strings`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Count Sub Islands](count-sub-islands.md) (`count-sub-islands`) · takes [Frontier exploration](../Concepts/FrontierExploration.md) / Depth order
+- [Count Subarrays With Cost Less Than or Equal to K](count-subarrays-with-cost-less-than-or-equal-to-k.md) (`count-subarrays-with-cost-less-than-or-equal-to-k`) · takes [Sliding-window maintenance](../Concepts/SlidingWindowMaintenance.md) / Counting windows
 - [Count Subarrays With Even Odd Ratio II](count-subarrays-with-even-odd-ratio-ii.md) (`count-subarrays-with-even-odd-ratio-ii`) · takes [Range aggregation](../Concepts/RangeAggregation.md) / Low-bit blocks
 - [Count Subarrays With Majority Element II](count-subarrays-with-majority-element-ii.md) (`count-subarrays-with-majority-element-ii`) · takes [Range aggregation](../Concepts/RangeAggregation.md) / Low-bit blocks
 - [Count Submatrices With All Ones](count-submatrices-with-all-ones.md) (`count-submatrices-with-all-ones`) · takes [Candidate dominance](../Concepts/CandidateDominance.md) / Histogram span
@@ -676,6 +692,7 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Find Nth Smallest Integer With K One Bits](find-nth-smallest-integer-with-k-one-bits.md) (`find-nth-smallest-integer-with-k-one-bits`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Find Number of Ways to Reach the K-th Stair](find-number-of-ways-to-reach-the-k-th-stair.md) (`find-number-of-ways-to-reach-the-k-th-stair`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Find Servers That Handled Most Number of Requests](find-servers-that-handled-most-number-of-requests.md) (`find-servers-that-handled-most-number-of-requests`) · takes [Ordered set](../Concepts/OrderedSet.md) / Nearest value
+- [Find Substring With Given Hash Value](find-substring-with-given-hash-value.md) (`find-substring-with-given-hash-value`) · takes [Sliding-window maintenance](../Concepts/SlidingWindowMaintenance.md) / Fixed-size window
 - [Find Sum of Array Product of Magical Sequences](find-sum-of-array-product-of-magical-sequences.md) (`find-sum-of-array-product-of-magical-sequences`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Find the City With the Smallest Number of Neighbors at a Threshold Distance](find-the-city-with-the-smallest-number-of-neighbors-at-a-threshold-distance.md) (`find-the-city-with-the-smallest-number-of-neighbors-at-a-threshold-distance`) · takes [Shortest-path relaxation](../Concepts/ShortestPathRelaxation.md) / Priority relaxation
 - [Find the Count of Good Integers](find-the-count-of-good-integers.md) (`find-the-count-of-good-integers`) · takes [Backtracking search](../Concepts/BacktrackingSearch.md) / Every solution
@@ -777,6 +794,7 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Maximum Number of Operations With the Same Score II](maximum-number-of-operations-with-the-same-score-ii.md) (`maximum-number-of-operations-with-the-same-score-ii`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Maximum Number of Robots Within Budget](maximum-number-of-robots-within-budget.md) (`maximum-number-of-robots-within-budget`) · takes [Candidate dominance](../Concepts/CandidateDominance.md) / Window maximum
 - [Maximum Number of Tasks You Can Assign](maximum-number-of-tasks-you-can-assign.md) (`maximum-number-of-tasks-you-can-assign`) · takes [Monotone boundary search](../Concepts/MonotoneBoundarySearch.md) / Computed feasibility
+- [Maximum Number of Visible Points](maximum-number-of-visible-points.md) (`maximum-number-of-visible-points`) · takes [Sliding-window maintenance](../Concepts/SlidingWindowMaintenance.md) / Longest window
 - [Maximum Points After Collecting Coins From All Nodes](maximum-points-after-collecting-coins-from-all-nodes.md) (`maximum-points-after-collecting-coins-from-all-nodes`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Maximum Product of the Length of Two Palindromic Subsequences](maximum-product-of-the-length-of-two-palindromic-subsequences.md) (`maximum-product-of-the-length-of-two-palindromic-subsequences`) · takes [Backtracking search](../Concepts/BacktrackingSearch.md) / Every solution
 - [Maximum Profit from Valid Topological Order in DAG](maximum-profit-from-valid-topological-order-in-dag.md) (`maximum-profit-from-valid-topological-order-in-dag`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
@@ -785,6 +803,7 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Maximum Strong Pair XOR II](maximum-strong-pair-xor-ii.md) (`maximum-strong-pair-xor-ii`) · takes [Prefix key index](../Concepts/PrefixKeyIndex.md) / Fixed-depth bit key
 - [Maximum Students Taking Exam](maximum-students-taking-exam.md) (`maximum-students-taking-exam`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Maximum Subarray Min-Product](maximum-subarray-min-product.md) (`maximum-subarray-min-product`) · takes [Candidate dominance](../Concepts/CandidateDominance.md) / Window minimum
+- [Maximum Subarray XOR with Bounded Range](maximum-subarray-xor-with-bounded-range.md) (`maximum-subarray-xor-with-bounded-range`) · takes [Sliding-window maintenance](../Concepts/SlidingWindowMaintenance.md) / Longest window
 - [Maximum Sum BST in Binary Tree](maximum-sum-bst-in-binary-tree.md) (`maximum-sum-bst-in-binary-tree`) · takes [Binary-tree fold](../Concepts/BinaryTreeFold.md) / BST subtree extremum
 - [Maximum Sum of Subsequence With Non-adjacent Elements](maximum-sum-of-subsequence-with-non-adjacent-elements.md) (`maximum-sum-of-subsequence-with-non-adjacent-elements`) · takes [Range aggregation](../Concepts/RangeAggregation.md) / Hierarchical halving
 - [Maximum Sum Queries](maximum-sum-queries.md) (`maximum-sum-queries`) · takes [Range aggregation](../Concepts/RangeAggregation.md) / Hierarchical halving
@@ -826,10 +845,12 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Minimum Inversion Count in Subarrays of Fixed Length](minimum-inversion-count-in-subarrays-of-fixed-length.md) (`minimum-inversion-count-in-subarrays-of-fixed-length`) · takes [Range aggregation](../Concepts/RangeAggregation.md) / Low-bit blocks
 - [Minimum Moves to Spread Stones Over Grid](minimum-moves-to-spread-stones-over-grid.md) (`minimum-moves-to-spread-stones-over-grid`) · takes [Backtracking search](../Concepts/BacktrackingSearch.md) / Every solution
 - [Minimum Number of Days to Eat N Oranges](minimum-number-of-days-to-eat-n-oranges.md) (`minimum-number-of-days-to-eat-n-oranges`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
+- [Minimum Number of K Consecutive Bit Flips](minimum-number-of-k-consecutive-bit-flips.md) (`minimum-number-of-k-consecutive-bit-flips`) · takes [Sliding-window maintenance](../Concepts/SlidingWindowMaintenance.md) / Fixed-size window
 - [Minimum Number of Operations to Make X and Y Equal](minimum-number-of-operations-to-make-x-and-y-equal.md) (`minimum-number-of-operations-to-make-x-and-y-equal`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Minimum Number of Work Sessions to Finish the Tasks](minimum-number-of-work-sessions-to-finish-the-tasks.md) (`minimum-number-of-work-sessions-to-finish-the-tasks`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Minimum Obstacle Removal to Reach Corner](minimum-obstacle-removal-to-reach-corner.md) (`minimum-obstacle-removal-to-reach-corner`) · takes [Shortest-path relaxation](../Concepts/ShortestPathRelaxation.md) / Priority relaxation
 - [Minimum Operations to Convert All Elements to Zero](minimum-operations-to-convert-all-elements-to-zero.md) (`minimum-operations-to-convert-all-elements-to-zero`) · takes [Candidate dominance](../Concepts/CandidateDominance.md) / Histogram span
+- [Minimum Operations to Make Binary Array Elements Equal to One I](minimum-operations-to-make-binary-array-elements-equal-to-one-i.md) (`minimum-operations-to-make-binary-array-elements-equal-to-one-i`) · takes [Sliding-window maintenance](../Concepts/SlidingWindowMaintenance.md) / Fixed-size window
 - [Minimum Pair Removal to Sort Array II](minimum-pair-removal-to-sort-array-ii.md) (`minimum-pair-removal-to-sort-array-ii`) · takes [Priority queue](../Concepts/PriorityQueue.md) / Lazy removal
 - [Minimum Partition Score](minimum-partition-score.md) (`minimum-partition-score`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Minimum Possible Maximum Waiting Time](minimum-possible-maximum-waiting-time.md) (`minimum-possible-maximum-waiting-time`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
@@ -873,7 +894,9 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Number of Longest Increasing Subsequence](number-of-longest-increasing-subsequence.md) (`number-of-longest-increasing-subsequence`) · takes [Range aggregation](../Concepts/RangeAggregation.md) / Hierarchical halving
 - [Number of Music Playlists](number-of-music-playlists.md) (`number-of-music-playlists`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Number of Operations to Make Network Connected](number-of-operations-to-make-network-connected.md) (`number-of-operations-to-make-network-connected`) · takes [Equivalence partition](../Concepts/PartitionMaintenance.md) / Dense identities
+- [Number of People Aware of a Secret](number-of-people-aware-of-a-secret.md) (`number-of-people-aware-of-a-secret`) · takes [Sliding-window maintenance](../Concepts/SlidingWindowMaintenance.md) / Fixed-size window
 - [Number of Provinces](number-of-provinces.md) (`number-of-provinces`) · takes [Equivalence partition](../Concepts/PartitionMaintenance.md) / Dense identities
+- [Number of Recent Calls](number-of-recent-calls.md) (`number-of-recent-calls`) · takes [Sliding-window maintenance](../Concepts/SlidingWindowMaintenance.md) / Longest window
 - [Number of Restricted Paths From First to Last Node](number-of-restricted-paths-from-first-to-last-node.md) (`number-of-restricted-paths-from-first-to-last-node`) · takes [Shortest-path relaxation](../Concepts/ShortestPathRelaxation.md) / Priority relaxation
 - [Number of Sets of K Non-Overlapping Line Segments](number-of-sets-of-k-non-overlapping-line-segments.md) (`number-of-sets-of-k-non-overlapping-line-segments`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Number of Valid Move Combinations On Chessboard](number-of-valid-move-combinations-on-chessboard.md) (`number-of-valid-move-combinations-on-chessboard`) · takes [Backtracking search](../Concepts/BacktrackingSearch.md) / Every solution
@@ -937,6 +960,7 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Remove K Digits](remove-k-digits.md) (`remove-k-digits`) · takes [Candidate dominance](../Concepts/CandidateDominance.md) / Monotone selection
 - [Remove Max Number of Edges to Keep Graph Fully Traversable](remove-max-number-of-edges-to-keep-graph-fully-traversable.md) (`remove-max-number-of-edges-to-keep-graph-fully-traversable`) · takes [Equivalence partition](../Concepts/PartitionMaintenance.md) / Dense identities
 - [Remove Nodes From Linked List](remove-nodes-from-linked-list.md) (`remove-nodes-from-linked-list`) · takes [Candidate dominance](../Concepts/CandidateDominance.md) / Next-greater resolution
+- [Repeated DNA Sequences](repeated-dna-sequences.md) (`repeated-dna-sequences`) · takes [Sliding-window maintenance](../Concepts/SlidingWindowMaintenance.md) / Fixed-size window
 - [Replace Words](replace-words.md) (`replace-words`) · takes [Prefix key index](../Concepts/PrefixKeyIndex.md) / Packed slots
 - [Reverse Pairs](reverse-pairs.md) (`reverse-pairs`) · takes [Range aggregation](../Concepts/RangeAggregation.md) / Low-bit blocks
 - [Rotting Oranges](rotting-oranges.md) (`rotting-oranges`) · takes [Frontier exploration](../Concepts/FrontierExploration.md) / Level order

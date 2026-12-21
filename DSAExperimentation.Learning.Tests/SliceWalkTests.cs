@@ -389,6 +389,18 @@ public sealed partial class SliceWalkTests
                 .Append("my-calendar-i")
                 .Append("my-calendar-ii")
                 .Append("range-module")
+                .Append("contains-duplicate-iii")
+                .Append("maximum-subarray-xor-with-bounded-range")
+                .Append("number-of-people-aware-of-a-secret")
+                .Append("minimum-number-of-k-consecutive-bit-flips")
+                .Append("minimum-operations-to-make-binary-array-elements-equal-to-one-i")
+                .Append("count-non-decreasing-subarrays-after-k-operations")
+                .Append("maximum-number-of-visible-points")
+                .Append("check-if-a-string-contains-all-binary-codes-of-size-k")
+                .Append("repeated-dna-sequences")
+                .Append("find-substring-with-given-hash-value")
+                .Append("count-subarrays-with-cost-less-than-or-equal-to-k")
+                .Append("number-of-recent-calls")
                 .Order(StringComparer.Ordinal)
                 .ToList(),
             SlugsIn(StudyPages.BlindPagePath(ConceptFamily.BoundaryMaintenance)));

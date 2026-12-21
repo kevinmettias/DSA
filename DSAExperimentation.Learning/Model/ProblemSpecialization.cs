@@ -478,6 +478,18 @@ using DSAExperimentation.LeetCode.Solutions.MinimumCostTreeFromLeafValues;
 using DSAExperimentation.LeetCode.Solutions.LexicographicallySmallestStringAfterDeletingDuplicateCharacters;
 using DSAExperimentation.LeetCode.Solutions.CreateMaximumNumber;
 using DSAExperimentation.LeetCode.Solutions.SmallestKLengthSubsequenceWithOccurrencesOfALetter;
+using DSAExperimentation.LeetCode.Solutions.ContainsDuplicateIII;
+using DSAExperimentation.LeetCode.Solutions.MaximumSubarrayXORWithBoundedRange;
+using DSAExperimentation.LeetCode.Solutions.NumberOfPeopleAwareOfASecret;
+using DSAExperimentation.LeetCode.Solutions.MinimumNumberOfKConsecutiveBitFlips;
+using DSAExperimentation.LeetCode.Solutions.MinimumOperationsToMakeBinaryArrayElementsEqualToOneI;
+using DSAExperimentation.LeetCode.Solutions.CountNonDecreasingSubarraysAfterKOperations;
+using DSAExperimentation.LeetCode.Solutions.MaximumNumberOfVisiblePoints;
+using DSAExperimentation.LeetCode.Solutions.CheckIfAStringContainsAllBinaryCodesOfSizeK;
+using DSAExperimentation.LeetCode.Solutions.RepeatedDNASequences;
+using DSAExperimentation.LeetCode.Solutions.FindSubstringWithGivenHashValue;
+using DSAExperimentation.LeetCode.Solutions.CountSubarraysWithCostLessThanOrEqualToK;
+using DSAExperimentation.LeetCode.Solutions.NumberOfRecentCalls;
 
 namespace DSAExperimentation.Learning.Model;
 
@@ -3637,6 +3649,90 @@ internal static class ProblemSpecializations
             "Monotone increasing stack with suffix supply counts and required-letter feasibility checks",
             "Pop larger tops while suffix counts still satisfy the length and required-letter constraints",
             "Window rescan selection, subsequence enumeration"),
+        SlidingWindowEntry(
+            typeof(ContainsDuplicateIIISolution),
+            "Fixed-size index window checks pairwise value differences within the value limit",
+            "Detect whether two nearby indices hold values within a value difference",
+            "O(n × indexDiff) time, O(indexDiff) space with window scan; O(n) with value buckets",
+            "Only the last indexDiff elements can pair with the current index, so evicting one index per step maintains exactly the candidate window.",
+            "Bucketing by valueDiff with map lookups achieves O(n); a balanced multiset per window gives O(n log indexDiff)."),
+        SlidingWindowEntry(
+            typeof(MaximumSubarrayXORWithBoundedRangeSolution),
+            "Window maintains values with spread at most maxSpread and a bit trie for maximum subarray XOR inside it",
+            "Find the maximum XOR of a subarray whose value spread stays within a limit",
+            "O(n × bit width) time, O(window) space",
+            "Adding an element can only grow the spread, so the valid left edge advances monotonically and the window's trie exposes the best XOR partner for the right edge.",
+            "Brute-force extension from every start is O(n^2); a sparse table for range extrema avoids window shrinking but still needs XOR search."),
+        SlidingWindowEntry(
+            typeof(NumberOfPeopleAwareOfASecretSolution),
+            "Fixed-width rolling window sums newly aware people from delay days ago up to the forget cutoff",
+            "Count how many people know a secret on the final day given delay and forgetting",
+            "O(days) time, O(days) space",
+            "A person becomes newly aware from people aware between delay and forget days earlier, so maintaining a rolling window of daily counts computes each day in O(1).",
+            "A Fenwick tree gives range sums in O(log days); full recurrence recomputation is O(days^2)."),
+        SlidingWindowEntry(
+            typeof(MinimumNumberOfKConsecutiveBitFlipsSolution),
+            "Queue tracks active flip intervals so each position's net parity is known within a k-width window",
+            "Find the minimum k-consecutive bit flips to turn a binary array all ones",
+            "O(n) time, O(k) space",
+            "A flip at position i affects exactly the next k positions, and the queue keeps only flips still covering the current index, so greedy left-to-right flips are forced.",
+            "Mutating the array directly for each flip is O(nk); an auxiliary difference array achieves O(n) with a full-length buffer."),
+        SlidingWindowEntry(
+            typeof(MinimumOperationsToMakeBinaryArrayElementsEqualToOneISolution),
+            "Flip-parity window tracks how many active k-length flips cover the current index",
+            "Find the minimum prefix flips to make a binary array all ones",
+            "O(n) time, O(k) space",
+            "At each index the current bit must become one, forcing a flip whenever parity disagrees; a window of active flip starts yields that parity in O(1).",
+            "Simulating each flip across k entries is O(nk); a difference array gives O(n) time with O(n) space."),
+        SlidingWindowEntry(
+            typeof(CountNonDecreasingSubarraysAfterKOperationsSolution),
+            "Window tracks running-maximum cost with a monotonic deque; every right end counts feasible left starts",
+            "Count subarrays that can be made non-decreasing within a k-operation budget",
+            "O(n) time, O(n) space",
+            "Cost(l, r) is monotone in r for fixed l and monotone in l for fixed r, so the left edge only advances while cost exceeds the budget and each right adds the number of valid starts.",
+            "Prefix-max scans from every left are O(n^2); binary searching each left with a sparse table is O(n log n)."),
+        SlidingWindowEntry(
+            typeof(MaximumNumberOfVisiblePointsSolution),
+            "After sorting angles, a two-pointer window counts points within the angular field of view",
+            "Find the maximum number of points visible from a location within an angle",
+            "O(n log n) time, O(n) space",
+            "Sorting directions turns the angular range into a contiguous circular interval, so the longest feasible window covers the most visible points.",
+            "Pairwise angle comparison for every point set is O(n^2); duplicating sorted angles with a two-pointer window keeps the linear pass."),
+        SlidingWindowEntry(
+            typeof(CheckIfAStringContainsAllBinaryCodesOfSizeKSolution),
+            "Sliding bitmask window maintains the last k-bit code and records all seen codes",
+            "Decide whether every k-length binary string appears as a substring",
+            "O(n) time, O(2^k) space",
+            "Every k-length substring is a contiguous window; updating the rolling bitmask in O(1) as the window slides enumerates all codes once.",
+            "Rebuilding each window's substring from scratch is O(nk); hashing substrings with a set is O(n) but allocates strings."),
+        SlidingWindowEntry(
+            typeof(RepeatedDNASequencesSolution),
+            "Fixed ten-character window set records every repeated substring as the window slides",
+            "Find all ten-letter DNA sequences that occur more than once",
+            "O(n) time, O(n / 10) space",
+            "Only substrings of the fixed ten-letter length can repeat, so sliding one character at a time and maintaining a seen set finds repeats directly.",
+            "Rolling two-bit masks update the window hash in O(1); sorting all substrings is O(n log n)."),
+        SlidingWindowEntry(
+            typeof(FindSubstringWithGivenHashValueSolution),
+            "Window recomputes the polynomial hash as one character enters and one leaves",
+            "Decide whether any substring matches a target hash modulo",
+            "O(n) time, O(1) space",
+            "The hash of a fixed-width window updates in O(1) when sliding, avoiding recomputation of the full substring hash at each start.",
+            "Computing each substring hash from scratch is O(n × width); a full rolling-hash table uses O(n) space."),
+        SlidingWindowEntry(
+            typeof(CountSubarraysWithCostLessThanOrEqualToKSolution),
+            "Two-pointer window maintains cost via paired monotonic deques and counts valid left starts per right",
+            "Count subarrays whose cost stays within a budget",
+            "O(n) time, O(n) space",
+            "The cost is monotone under shrinking, so the left edge advances while over budget and each right adds the count of feasible starts.",
+            "Enumerating all subarrays is O(n^2); a segment tree with binary search per left is O(n log n)."),
+        SlidingWindowEntry(
+            typeof(NumberOfRecentCallsSolution),
+            "Queue of call timestamps; pop expired timestamps older than the time window before counting",
+            "Count recent requests within the last 3000 milliseconds",
+            "O(1) amortized time, O(window) space",
+            "Requests arrive in strictly increasing time, so the window of valid calls is a suffix of the queue and each timestamp enters and leaves once.",
+            "Rescanning the full history on each call is O(n^2) total; a ring buffer saves allocation but not asymptotic work."),
     ];
 
     internal static ProblemSpecialization? Of(Type solutionType) =>

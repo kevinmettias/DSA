@@ -452,6 +452,18 @@ using DSAExperimentation.LeetCode.Solutions.MinimumCostTreeFromLeafValues;
 using DSAExperimentation.LeetCode.Solutions.LexicographicallySmallestStringAfterDeletingDuplicateCharacters;
 using DSAExperimentation.LeetCode.Solutions.CreateMaximumNumber;
 using DSAExperimentation.LeetCode.Solutions.SmallestKLengthSubsequenceWithOccurrencesOfALetter;
+using DSAExperimentation.LeetCode.Solutions.ContainsDuplicateIII;
+using DSAExperimentation.LeetCode.Solutions.MaximumSubarrayXORWithBoundedRange;
+using DSAExperimentation.LeetCode.Solutions.NumberOfPeopleAwareOfASecret;
+using DSAExperimentation.LeetCode.Solutions.MinimumNumberOfKConsecutiveBitFlips;
+using DSAExperimentation.LeetCode.Solutions.MinimumOperationsToMakeBinaryArrayElementsEqualToOneI;
+using DSAExperimentation.LeetCode.Solutions.CountNonDecreasingSubarraysAfterKOperations;
+using DSAExperimentation.LeetCode.Solutions.MaximumNumberOfVisiblePoints;
+using DSAExperimentation.LeetCode.Solutions.CheckIfAStringContainsAllBinaryCodesOfSizeK;
+using DSAExperimentation.LeetCode.Solutions.RepeatedDNASequences;
+using DSAExperimentation.LeetCode.Solutions.FindSubstringWithGivenHashValue;
+using DSAExperimentation.LeetCode.Solutions.CountSubarraysWithCostLessThanOrEqualToK;
+using DSAExperimentation.LeetCode.Solutions.NumberOfRecentCalls;
 using DSAExperimentation.LeetCode.Solutions.IPO;
 using DSAExperimentation.LeetCode.Solutions.KClosestPointsToOrigin;
 using DSAExperimentation.LeetCode.Solutions.KthLargestElement;
@@ -1760,6 +1772,30 @@ internal static class CuratedProblemApplications
         "DSAExperimentation.LeetCode.Solutions/CreateMaximumNumber/CreateMaximumNumberSolution.cs";
     private const string SmallestKSubseqSource =
         "DSAExperimentation.LeetCode.Solutions/SmallestKLengthSubsequenceWithOccurrencesOfALetter/SmallestKLengthSubsequenceWithOccurrencesOfALetterSolution.cs";
+    private const string ContainsDuplicateIIISource =
+        "DSAExperimentation.LeetCode.Solutions/ContainsDuplicateIII/ContainsDuplicateIIISolution.cs";
+    private const string BoundedXorSource =
+        "DSAExperimentation.LeetCode.Solutions/MaximumSubarrayXORWithBoundedRange/MaximumSubarrayXORWithBoundedRangeSolution.cs";
+    private const string SecretPeopleSource =
+        "DSAExperimentation.LeetCode.Solutions/NumberOfPeopleAwareOfASecret/NumberOfPeopleAwareOfASecretSolution.cs";
+    private const string KBitFlipsSource =
+        "DSAExperimentation.LeetCode.Solutions/MinimumNumberOfKConsecutiveBitFlips/MinimumNumberOfKConsecutiveBitFlipsSolution.cs";
+    private const string BinaryFlippingSource =
+        "DSAExperimentation.LeetCode.Solutions/MinimumOperationsToMakeBinaryArrayElementsEqualToOneI/MinimumOperationsToMakeBinaryArrayElementsEqualToOneISolution.cs";
+    private const string CountNonDecreasingSource =
+        "DSAExperimentation.LeetCode.Solutions/CountNonDecreasingSubarraysAfterKOperations/CountNonDecreasingSubarraysAfterKOperationsSolution.cs";
+    private const string VisiblePointsSource =
+        "DSAExperimentation.LeetCode.Solutions/MaximumNumberOfVisiblePoints/MaximumNumberOfVisiblePointsSolution.cs";
+    private const string AllBinaryCodesSource =
+        "DSAExperimentation.LeetCode.Solutions/CheckIfAStringContainsAllBinaryCodesOfSizeK/CheckIfAStringContainsAllBinaryCodesOfSizeKSolution.cs";
+    private const string DnaSequencesSource =
+        "DSAExperimentation.LeetCode.Solutions/RepeatedDNASequences/RepeatedDNASequencesSolution.cs";
+    private const string SubstringHashSource =
+        "DSAExperimentation.LeetCode.Solutions/FindSubstringWithGivenHashValue/FindSubstringWithGivenHashValueSolution.cs";
+    private const string CostSubarraysSource =
+        "DSAExperimentation.LeetCode.Solutions/CountSubarraysWithCostLessThanOrEqualToK/CountSubarraysWithCostLessThanOrEqualToKSolution.cs";
+    private const string RecentCallsSource =
+        "DSAExperimentation.LeetCode.Solutions/NumberOfRecentCalls/NumberOfRecentCallsSolution.cs";
 
     internal static IReadOnlyList<Relationship> All { get; } =
     [
@@ -4230,6 +4266,76 @@ internal static class CuratedProblemApplications
             typeof(CandidateDominance),
             CandidateDominance.MonotoneSelection,
             SmallestKSubseqSource),
+        Relationship.ReducesTo(
+            (typeof(ContainsDuplicateIIISolution),
+                nameof(ContainsDuplicateIIISolution.HasNearbyAlmostDuplicateBySlidingWindowBruteForce)),
+            typeof(SlidingWindowMaintenance),
+            SlidingWindowMaintenance.FixedSizeWindow,
+            ContainsDuplicateIIISource),
+        Relationship.ReducesTo(
+            (typeof(MaximumSubarrayXORWithBoundedRangeSolution),
+                nameof(MaximumSubarrayXORWithBoundedRangeSolution.MaxSubarrayXorBySlidingWindowBitTrie)),
+            typeof(SlidingWindowMaintenance),
+            SlidingWindowMaintenance.LongestWindow,
+            BoundedXorSource),
+        Relationship.ReducesTo(
+            (typeof(NumberOfPeopleAwareOfASecretSolution),
+                nameof(NumberOfPeopleAwareOfASecretSolution.PeopleWithSecretBySlidingWindowSum)),
+            typeof(SlidingWindowMaintenance),
+            SlidingWindowMaintenance.FixedSizeWindow,
+            SecretPeopleSource),
+        Relationship.ReducesTo(
+            (typeof(MinimumNumberOfKConsecutiveBitFlipsSolution),
+                nameof(MinimumNumberOfKConsecutiveBitFlipsSolution.MinKBitFlipsByQueueTrackedParity)),
+            typeof(SlidingWindowMaintenance),
+            SlidingWindowMaintenance.FixedSizeWindow,
+            KBitFlipsSource),
+        Relationship.ReducesTo(
+            (typeof(MinimumOperationsToMakeBinaryArrayElementsEqualToOneISolution),
+                nameof(MinimumOperationsToMakeBinaryArrayElementsEqualToOneISolution.MinOperationsByFlipParityWindow)),
+            typeof(SlidingWindowMaintenance),
+            SlidingWindowMaintenance.FixedSizeWindow,
+            BinaryFlippingSource),
+        Relationship.ReducesTo(
+            (typeof(CountNonDecreasingSubarraysAfterKOperationsSolution),
+                nameof(CountNonDecreasingSubarraysAfterKOperationsSolution.CountByMonotonicDequeWindow)),
+            typeof(SlidingWindowMaintenance),
+            SlidingWindowMaintenance.CountingWindows,
+            CountNonDecreasingSource),
+        Relationship.ReducesTo(
+            (typeof(MaximumNumberOfVisiblePointsSolution),
+                nameof(MaximumNumberOfVisiblePointsSolution.VisiblePointsBySortAndSlideWindow)),
+            typeof(SlidingWindowMaintenance),
+            SlidingWindowMaintenance.LongestWindow,
+            VisiblePointsSource),
+        Relationship.ReducesTo(
+            (typeof(CheckIfAStringContainsAllBinaryCodesOfSizeKSolution),
+                nameof(CheckIfAStringContainsAllBinaryCodesOfSizeKSolution.HasAllCodesBySlidingBitmask)),
+            typeof(SlidingWindowMaintenance),
+            SlidingWindowMaintenance.FixedSizeWindow,
+            AllBinaryCodesSource),
+        Relationship.ReducesTo(
+            (typeof(RepeatedDNASequencesSolution), nameof(RepeatedDNASequencesSolution.FindByFixedWindowSet)),
+            typeof(SlidingWindowMaintenance),
+            SlidingWindowMaintenance.FixedSizeWindow,
+            DnaSequencesSource),
+        Relationship.ReducesTo(
+            (typeof(FindSubstringWithGivenHashValueSolution),
+                nameof(FindSubstringWithGivenHashValueSolution.TryFindSubstringByWindowRehash)),
+            typeof(SlidingWindowMaintenance),
+            SlidingWindowMaintenance.FixedSizeWindow,
+            SubstringHashSource),
+        Relationship.ReducesTo(
+            (typeof(CountSubarraysWithCostLessThanOrEqualToKSolution),
+                nameof(CountSubarraysWithCostLessThanOrEqualToKSolution.CountByMonotonicDeques)),
+            typeof(SlidingWindowMaintenance),
+            SlidingWindowMaintenance.CountingWindows,
+            CostSubarraysSource),
+        Relationship.ReducesTo(
+            (typeof(NumberOfRecentCallsSolution), nameof(NumberOfRecentCallsSolution.CreateBySlidingWindowQueue)),
+            typeof(SlidingWindowMaintenance),
+            SlidingWindowMaintenance.LongestWindow,
+            RecentCallsSource),
     ];
 
     private static Relationship Memoized(

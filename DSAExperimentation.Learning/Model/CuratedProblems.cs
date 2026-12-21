@@ -452,6 +452,18 @@ using DSAExperimentation.LeetCode.Solutions.MinimumCostTreeFromLeafValues;
 using DSAExperimentation.LeetCode.Solutions.LexicographicallySmallestStringAfterDeletingDuplicateCharacters;
 using DSAExperimentation.LeetCode.Solutions.CreateMaximumNumber;
 using DSAExperimentation.LeetCode.Solutions.SmallestKLengthSubsequenceWithOccurrencesOfALetter;
+using DSAExperimentation.LeetCode.Solutions.ContainsDuplicateIII;
+using DSAExperimentation.LeetCode.Solutions.MaximumSubarrayXORWithBoundedRange;
+using DSAExperimentation.LeetCode.Solutions.NumberOfPeopleAwareOfASecret;
+using DSAExperimentation.LeetCode.Solutions.MinimumNumberOfKConsecutiveBitFlips;
+using DSAExperimentation.LeetCode.Solutions.MinimumOperationsToMakeBinaryArrayElementsEqualToOneI;
+using DSAExperimentation.LeetCode.Solutions.CountNonDecreasingSubarraysAfterKOperations;
+using DSAExperimentation.LeetCode.Solutions.MaximumNumberOfVisiblePoints;
+using DSAExperimentation.LeetCode.Solutions.CheckIfAStringContainsAllBinaryCodesOfSizeK;
+using DSAExperimentation.LeetCode.Solutions.RepeatedDNASequences;
+using DSAExperimentation.LeetCode.Solutions.FindSubstringWithGivenHashValue;
+using DSAExperimentation.LeetCode.Solutions.CountSubarraysWithCostLessThanOrEqualToK;
+using DSAExperimentation.LeetCode.Solutions.NumberOfRecentCalls;
 using DSAExperimentation.LeetCode.Solutions.IPO;
 using DSAExperimentation.LeetCode.Solutions.KClosestPointsToOrigin;
 using DSAExperimentation.LeetCode.Solutions.KthLargestElement;
@@ -947,5 +959,17 @@ internal static class CuratedProblems
         typeof(LexicographicallySmallestStringAfterDeletingDuplicateCharactersSolution),
         typeof(CreateMaximumNumberSolution),
         typeof(SmallestKLengthSubsequenceWithOccurrencesOfALetterSolution),
+        typeof(ContainsDuplicateIIISolution),
+        typeof(MaximumSubarrayXORWithBoundedRangeSolution),
+        typeof(NumberOfPeopleAwareOfASecretSolution),
+        typeof(MinimumNumberOfKConsecutiveBitFlipsSolution),
+        typeof(MinimumOperationsToMakeBinaryArrayElementsEqualToOneISolution),
+        typeof(CountNonDecreasingSubarraysAfterKOperationsSolution),
+        typeof(MaximumNumberOfVisiblePointsSolution),
+        typeof(CheckIfAStringContainsAllBinaryCodesOfSizeKSolution),
+        typeof(RepeatedDNASequencesSolution),
+        typeof(FindSubstringWithGivenHashValueSolution),
+        typeof(CountSubarraysWithCostLessThanOrEqualToKSolution),
+        typeof(NumberOfRecentCallsSolution),
     ];
 }

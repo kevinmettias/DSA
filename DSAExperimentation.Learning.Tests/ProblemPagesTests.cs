@@ -68,7 +68,7 @@ public sealed partial class ProblemPagesTests
     [Fact]
     public void ProblemSpecializations_ModelTheFoldMemoizedTrieAndHeapSeries()
     {
-        Assert.Equal(480, ProblemSpecializations.All.Count);
+        Assert.Equal(492, ProblemSpecializations.All.Count);
         Assert.Contains(ProblemSpecializations.All, entry => entry.Solution.Name == "HouseRobberIIISolution"
             && entry.Algebra == "Include/exclude optimal values");
         Assert.Contains(ProblemSpecializations.All, entry => entry.Solution.Name == "CoinChangeSolution"
@@ -97,7 +97,7 @@ public sealed partial class ProblemPagesTests
             38,
             ProblemSpecializations.All.Count(entry => entry.SharedComputation == "Monotone boundary search over a predicate-shaped ordered domain"));
         Assert.Equal(
-            9,
+            21,
             ProblemSpecializations.All.Count(entry => entry.SharedComputation == "Sliding-window maintenance over contiguous segments"));
         Assert.Equal(
             35,
