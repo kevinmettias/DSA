@@ -490,6 +490,18 @@ using DSAExperimentation.LeetCode.Solutions.RepeatedDNASequences;
 using DSAExperimentation.LeetCode.Solutions.FindSubstringWithGivenHashValue;
 using DSAExperimentation.LeetCode.Solutions.CountSubarraysWithCostLessThanOrEqualToK;
 using DSAExperimentation.LeetCode.Solutions.NumberOfRecentCalls;
+using DSAExperimentation.LeetCode.Solutions.SubarraySumEqualsK;
+using DSAExperimentation.LeetCode.Solutions.LongestWellPerformingInterval;
+using DSAExperimentation.LeetCode.Solutions.ContinuousSubarraySum;
+using DSAExperimentation.LeetCode.Solutions.MaximumSubarraySumAfterAtMostKSwaps;
+using DSAExperimentation.LeetCode.Solutions.LengthOfTheLongestIncreasingPath;
+using DSAExperimentation.LeetCode.Solutions.CountSubarraysWithFixedBounds;
+using DSAExperimentation.LeetCode.Solutions.CountNumberOfTeams;
+using DSAExperimentation.LeetCode.Solutions.NumberOfPairsSatisfyingInequality;
+using DSAExperimentation.LeetCode.Solutions.MinimumNumberOfCoinsForFruits;
+using DSAExperimentation.LeetCode.Solutions.NumberOfPairsAfterIncrement;
+using DSAExperimentation.LeetCode.Solutions.ShortestPathInAWeightedTree;
+using DSAExperimentation.LeetCode.Solutions.PalindromicPathQueriesInATree;
 
 namespace DSAExperimentation.Learning.Model;
 
@@ -3733,6 +3745,93 @@ internal static class ProblemSpecializations
             "O(1) amortized time, O(window) space",
             "Requests arrive in strictly increasing time, so the window of valid calls is a suffix of the queue and each timestamp enters and leaves once.",
             "Rescanning the full history on each call is O(n^2) total; a ring buffer saves allocation but not asymptotic work."),
+        PrefixEntry(
+            typeof(SubarraySumEqualsKSolution),
+            "prefix[j] - prefix[i] = k, so count earlier prefix sums equal to running prefix minus k",
+            "Count subarrays summing to a target value",
+            "HashMap of prefix sums with occurrence counts",
+            "O(n) time, O(n) space",
+            "Every subarray sum is a prefix-total difference, and storing how often each previous prefix occurred turns the count into one lookup per index.",
+            "Brute force over every start and end is O(n^2); sorting prefix sums loses index order needed for i < j."),
+        PrefixEntry(
+            typeof(LongestWellPerformingIntervalSolution),
+            "Day score is +1 above eight hours and -1 otherwise; an interval is positive when its later prefix score exceeds its earlier prefix score",
+            "Find the longest interval with more working days than non-working days",
+            "HashMap of earliest index for each prefix score",
+            "O(n) time, O(n) space",
+            "A positive interval is a pair of prefix scores with the later one strictly greater, and keeping each score's earliest index maximizes length.",
+            "Extending every start is O(n^2); a monotonic stack of prefix minima can also answer intervals when looking for the earliest lower score."),
+        PrefixEntry(
+            typeof(ContinuousSubarraySumSolution),
+            "prefix sums modulo divisor; two equal remainders at indices at least two apart give a divisible subarray",
+            "Decide whether a subarray of length at least two sums to a multiple of a divisor",
+            "HashMap of earliest index for each prefix remainder",
+            "O(n) time, O(divisor) space",
+            "Equal prefix remainders mean the enclosed sum is divisible by the divisor, and keeping the earliest index checks the length-at-least-two rule.",
+            "Checking every subarray sum is O(n^2); sorting remainder pairs by index loses the earliest valid pair unless tracked."),
+        RangeAggregationEntry(
+            typeof(MaximumSubarraySumAfterAtMostKSwapsSolution),
+            "Prefix totals and Fenwick order statistics choose the best swaps for the maximum subarray sum",
+            "Maximize a subarray sum after at most k arbitrary swaps",
+            "O(n log n) time, O(n) space",
+            "The benefit of each swap is the difference between a desired outside element and a replaceable inside element, which Fenwick prefix counts over compressed values retrieve in order.",
+            "Trying all swap pairs is exponential in k; brute-force enumeration of subarrays and swaps is cubic or worse."),
+        RangeAggregationEntry(
+            typeof(LengthOfTheLongestIncreasingPathSolution),
+            "Segment tree over compressed y-coordinates stores best path ending below each coordinate while sweeping x",
+            "Find the longest coordinate chain passing through a required point",
+            "O(n log n) time, O(n) space",
+            "A strictly increasing path requires both x and y order, so sweeping x and querying the maximum prefix over smaller y gives the longest chain ending at each point.",
+            "Pairwise chain checking is O(n^2); sorting by x with a Fenwick tree gives a similar O(n log n) sweep."),
+        RangeAggregationEntry(
+            typeof(CountSubarraysWithFixedBoundsSolution),
+            "Segment tree range-minimum and range-maximum queries locate the nearest violating bounds while sweeping subarray endpoints",
+            "Count subarrays whose minimum equals minK and maximum equals maxK",
+            "O(n log n) time, O(n) space",
+            "A subarray qualifies when it stays within [minK, maxK] and contains both bounds; segment tree extremum queries track the valid left boundary and last occurrences.",
+            "Rescanning from every start is O(n^2); monotonic deques also give O(n) for the same boundary tracking."),
+        RangeAggregationEntry(
+            typeof(CountNumberOfTeamsSolution),
+            "Two Fenwick sweeps count smaller ratings on the left and right of each middle index",
+            "Count increasing or decreasing index triples",
+            "O(n log n) time, O(n) space",
+            "For each middle index, smaller-left times smaller-right counts increasing triples and larger-left times larger-right counts decreasing ones, all from Fenwick prefix counts.",
+            "Triple loops are O(n^3); an O(n^2) middle scan checks one side directly."),
+        RangeAggregationEntry(
+            typeof(NumberOfPairsSatisfyingInequalitySolution),
+            "Rewrite nums1[i] - nums2[i] <= nums1[j] - nums2[j] + diff and count earlier transformed values with a Fenwick sweep",
+            "Count index pairs satisfying a transformed difference inequality",
+            "O(n log n) time, O(n) space",
+            "The inequality becomes an order relation between transformed values, so a Fenwick tree over compressed values counts eligible earlier indices in logarithmic time.",
+            "Pairwise comparison is O(n^2); sorting and binary searching alone loses the index order."),
+        RangeAggregationEntry(
+            typeof(MinimumNumberOfCoinsForFruitsSolution),
+            "DP over fruit positions uses a segment tree range minimum to query the cheapest prior purchase covering the current fruit",
+            "Minimize the coins needed to buy fruits under free-fruit coverage",
+            "O(n log n) time, O(n) space",
+            "Each purchase covers a contiguous forward range, so dp[i] is a range minimum of earlier dp values plus the price at i, which a segment tree answers in O(log n).",
+            "Brute-force DP scans all covering prior positions in O(n^2); a monotonic deque can optimize only if the ranges are monotone enough."),
+        RangeAggregationEntry(
+            typeof(NumberOfPairsAfterIncrementSolution),
+            "Range-add updates on nums2 are stored in a Fenwick tree and pair counts computed from compressed value blocks",
+            "Answer pair-count queries after range increments to one small array",
+            "O((n + q) log n) time, O(n) space",
+            "Range increments become two Fenwick point updates, and pair counts reduce to prefix rank sums over the compressed value domain.",
+            "Directly updating the array and recounting pairs per query is O(nq); value-block decomposition trades logarithmic factor for simpler bookkeeping."),
+        RangeAggregationEntry(
+            typeof(ShortestPathInAWeightedTreeSolution),
+            "Euler tour maps subtree and path segments onto an array; a Fenwick tree maintains weighted depth sums under edge updates",
+            "Answer weighted-tree path distance queries while edge weights change",
+            "O((n + q) log n) time, O(n) space",
+            "Updating an edge changes the root distance of its whole subtree, which is a contiguous Euler interval; path distances combine two root distances with an LCA.",
+            "Per-query BFS recomputes distances in O(n); heavy-light decomposition handles general path updates but is more machinery."),
+        RangeAggregationEntry(
+            typeof(PalindromicPathQueriesInATreeSolution),
+            "Euler tour visits map root-to-node paths to prefix XOR ranges maintained by a Fenwick tree",
+            "Answer whether tree paths have palindromic label multisets under node updates",
+            "O((n + q) log n) time, O(n log alphabet) space",
+            "A path is palindromically reorderable iff at most one character has odd count, which a root-path XOR parity vector plus LCA checks; Fenwick updates maintain node labels over Euler intervals.",
+            "Walking each path and counting labels is O(path length) per query; per-character Fenwick trees give the same complexity with simpler constants."),
     ];
 
     internal static ProblemSpecialization? Of(Type solutionType) =>

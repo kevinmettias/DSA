@@ -464,6 +464,18 @@ using DSAExperimentation.LeetCode.Solutions.RepeatedDNASequences;
 using DSAExperimentation.LeetCode.Solutions.FindSubstringWithGivenHashValue;
 using DSAExperimentation.LeetCode.Solutions.CountSubarraysWithCostLessThanOrEqualToK;
 using DSAExperimentation.LeetCode.Solutions.NumberOfRecentCalls;
+using DSAExperimentation.LeetCode.Solutions.SubarraySumEqualsK;
+using DSAExperimentation.LeetCode.Solutions.LongestWellPerformingInterval;
+using DSAExperimentation.LeetCode.Solutions.ContinuousSubarraySum;
+using DSAExperimentation.LeetCode.Solutions.MaximumSubarraySumAfterAtMostKSwaps;
+using DSAExperimentation.LeetCode.Solutions.LengthOfTheLongestIncreasingPath;
+using DSAExperimentation.LeetCode.Solutions.CountSubarraysWithFixedBounds;
+using DSAExperimentation.LeetCode.Solutions.CountNumberOfTeams;
+using DSAExperimentation.LeetCode.Solutions.NumberOfPairsSatisfyingInequality;
+using DSAExperimentation.LeetCode.Solutions.MinimumNumberOfCoinsForFruits;
+using DSAExperimentation.LeetCode.Solutions.NumberOfPairsAfterIncrement;
+using DSAExperimentation.LeetCode.Solutions.ShortestPathInAWeightedTree;
+using DSAExperimentation.LeetCode.Solutions.PalindromicPathQueriesInATree;
 using DSAExperimentation.LeetCode.Solutions.IPO;
 using DSAExperimentation.LeetCode.Solutions.KClosestPointsToOrigin;
 using DSAExperimentation.LeetCode.Solutions.KthLargestElement;
@@ -1796,6 +1808,30 @@ internal static class CuratedProblemApplications
         "DSAExperimentation.LeetCode.Solutions/CountSubarraysWithCostLessThanOrEqualToK/CountSubarraysWithCostLessThanOrEqualToKSolution.cs";
     private const string RecentCallsSource =
         "DSAExperimentation.LeetCode.Solutions/NumberOfRecentCalls/NumberOfRecentCallsSolution.cs";
+    private const string SubarraySumKSource =
+        "DSAExperimentation.LeetCode.Solutions/SubarraySumEqualsK/SubarraySumEqualsKSolution.cs";
+    private const string WellPerformingSource =
+        "DSAExperimentation.LeetCode.Solutions/LongestWellPerformingInterval/LongestWellPerformingIntervalSolution.cs";
+    private const string ContinuousSumSource =
+        "DSAExperimentation.LeetCode.Solutions/ContinuousSubarraySum/ContinuousSubarraySumSolution.cs";
+    private const string KSwapsMaxSumSource =
+        "DSAExperimentation.LeetCode.Solutions/MaximumSubarraySumAfterAtMostKSwaps/MaximumSubarraySumAfterAtMostKSwapsSolution.cs";
+    private const string LengthIncreasingPathSource =
+        "DSAExperimentation.LeetCode.Solutions/LengthOfTheLongestIncreasingPath/LengthOfTheLongestIncreasingPathSolution.cs";
+    private const string FixedBoundsSource =
+        "DSAExperimentation.LeetCode.Solutions/CountSubarraysWithFixedBounds/CountSubarraysWithFixedBoundsSolution.cs";
+    private const string CountTeamsSource =
+        "DSAExperimentation.LeetCode.Solutions/CountNumberOfTeams/CountNumberOfTeamsSolution.cs";
+    private const string PairInequalitySource =
+        "DSAExperimentation.LeetCode.Solutions/NumberOfPairsSatisfyingInequality/NumberOfPairsSatisfyingInequalitySolution.cs";
+    private const string FruitCoinsSource =
+        "DSAExperimentation.LeetCode.Solutions/MinimumNumberOfCoinsForFruits/MinimumNumberOfCoinsForFruitsSolution.cs";
+    private const string PairsAfterIncrementSource =
+        "DSAExperimentation.LeetCode.Solutions/NumberOfPairsAfterIncrement/NumberOfPairsAfterIncrementSolution.cs";
+    private const string WeightedTreePathSource =
+        "DSAExperimentation.LeetCode.Solutions/ShortestPathInAWeightedTree/ShortestPathInAWeightedTreeSolution.cs";
+    private const string PalindromicTreeQueriesSource =
+        "DSAExperimentation.LeetCode.Solutions/PalindromicPathQueriesInATree/PalindromicPathQueriesInATreeSolution.cs";
 
     internal static IReadOnlyList<Relationship> All { get; } =
     [
@@ -4336,6 +4372,76 @@ internal static class CuratedProblemApplications
             typeof(SlidingWindowMaintenance),
             SlidingWindowMaintenance.LongestWindow,
             RecentCallsSource),
+        Relationship.ReducesTo(
+            (typeof(SubarraySumEqualsKSolution), nameof(SubarraySumEqualsKSolution.CountByPrefixSumHashMap)),
+            typeof(PrefixDifference),
+            PrefixDifference.PrefixTotals,
+            SubarraySumKSource),
+        Relationship.ReducesTo(
+            (typeof(LongestWellPerformingIntervalSolution),
+                nameof(LongestWellPerformingIntervalSolution.LongestWpiByPrefixScoreMap)),
+            typeof(PrefixDifference),
+            PrefixDifference.PrefixTotals,
+            WellPerformingSource),
+        Relationship.ReducesTo(
+            (typeof(ContinuousSubarraySumSolution),
+                nameof(ContinuousSubarraySumSolution.HasSubarraySumMultipleOfKByHashMapPrefixRemainder)),
+            typeof(PrefixDifference),
+            PrefixDifference.PrefixTotals,
+            ContinuousSumSource),
+        Relationship.ReducesTo(
+            (typeof(MaximumSubarraySumAfterAtMostKSwapsSolution),
+                nameof(MaximumSubarraySumAfterAtMostKSwapsSolution.MaxSumByOrderStatisticsFenwick)),
+            typeof(RangeAggregation),
+            RangeAggregation.LowBitBlocks,
+            KSwapsMaxSumSource),
+        Relationship.ReducesTo(
+            (typeof(LengthOfTheLongestIncreasingPathSolution),
+                nameof(LengthOfTheLongestIncreasingPathSolution.MaxPathLengthBySegmentTree)),
+            typeof(RangeAggregation),
+            RangeAggregation.HierarchicalHalving,
+            LengthIncreasingPathSource),
+        Relationship.ReducesTo(
+            (typeof(CountSubarraysWithFixedBoundsSolution),
+                nameof(CountSubarraysWithFixedBoundsSolution.CountFixedBoundSubarraysBySegmentTreeQueries)),
+            typeof(RangeAggregation),
+            RangeAggregation.HierarchicalHalving,
+            FixedBoundsSource),
+        Relationship.ReducesTo(
+            (typeof(CountNumberOfTeamsSolution), nameof(CountNumberOfTeamsSolution.CountTeamsByFenwickSweeps)),
+            typeof(RangeAggregation),
+            RangeAggregation.LowBitBlocks,
+            CountTeamsSource),
+        Relationship.ReducesTo(
+            (typeof(NumberOfPairsSatisfyingInequalitySolution),
+                nameof(NumberOfPairsSatisfyingInequalitySolution.CountPairsByFenwickTreeSweep)),
+            typeof(RangeAggregation),
+            RangeAggregation.LowBitBlocks,
+            PairInequalitySource),
+        Relationship.ReducesTo(
+            (typeof(MinimumNumberOfCoinsForFruitsSolution),
+                nameof(MinimumNumberOfCoinsForFruitsSolution.MinCoinsBySegmentTreeDp)),
+            typeof(RangeAggregation),
+            RangeAggregation.HierarchicalHalving,
+            FruitCoinsSource),
+        Relationship.ReducesTo(
+            (typeof(NumberOfPairsAfterIncrementSolution),
+                nameof(NumberOfPairsAfterIncrementSolution.CountPairsByRangeFenwickTree)),
+            typeof(RangeAggregation),
+            RangeAggregation.LowBitBlocks,
+            PairsAfterIncrementSource),
+        Relationship.ReducesTo(
+            (typeof(ShortestPathInAWeightedTreeSolution),
+                nameof(ShortestPathInAWeightedTreeSolution.ShortestPathQueriesByEulerFenwick)),
+            typeof(RangeAggregation),
+            RangeAggregation.LowBitBlocks,
+            WeightedTreePathSource),
+        Relationship.ReducesTo(
+            (typeof(PalindromicPathQueriesInATreeSolution),
+                nameof(PalindromicPathQueriesInATreeSolution.GetPalindromePathFlagsByEulerFenwick)),
+            typeof(RangeAggregation),
+            RangeAggregation.LowBitBlocks,
+            PalindromicTreeQueriesSource),
     ];
 
     private static Relationship Memoized(

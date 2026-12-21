@@ -215,6 +215,14 @@ strategies whose code reaches it, or both.
 
 ### Prefix totals
 
+- **[Continuous Subarray Sum](../Problems/continuous-subarray-sum.md)** (`continuous-subarray-sum`)
+  - constraints: 1 <= nums.length <= 10^5; 0 <= nums[i] <= 10^9; 0 <= sum(nums[i]) <= 2^31 - 1; 1 <= k <= 2^31 - 1
+  - `HasSubarraySumMultipleOfKByHashMapPrefixRemainder` [no role] — judged 120, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Longest Well-Performing Interval](../Problems/longest-well-performing-interval.md)** (`longest-well-performing-interval`)
+  - constraints: 1 <= hours.length <= 10^4; 0 <= hours[i] <= 16
+  - `LongestWpiByPrefixScoreMap` [no role] — judged 97, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 - **[Range Sum Query - Immutable](../Problems/range-sum-query-immutable.md)** (`range-sum-query-immutable`)
   - constraints: 1 <= nums.length <= 10^4; -10^5 <= nums[i] <= 10^5; 0 <= left <= right < nums.length; At most 10^4 calls will be made to sumRange.
   - `CreateByPrefixSums` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
@@ -222,6 +230,10 @@ strategies whose code reaches it, or both.
 - **[Range Sum Query 2D - Immutable](../Problems/range-sum-query-2d-immutable.md)** (`range-sum-query-2d-immutable`)
   - constraints: m == matrix.length; n == matrix[i].length; 1 <= m, n <= 200; -10^4 <= matrix[i][j] <= 10^4; 0 <= row1 <= row2 < m; 0 <= col1 <= col2 < n; At most 10^4 calls will be made to sumRegion.
   - `CreateByPrefixSums` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Subarray Sum Equals K](../Problems/subarray-sum-equals-k.md)** (`subarray-sum-equals-k`)
+  - constraints: 1 <= nums.length <= 2 * 10^4; -1000 <= nums[i] <= 1000; -10^7 <= k <= 10^7
+  - `CountByPrefixSumHashMap` [no role] — judged 90, differential 0, execution only 0, not applicable 0, skipped 2, failed 0
 
 ## Proposed applications
 

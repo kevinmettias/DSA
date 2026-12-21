@@ -464,6 +464,18 @@ using DSAExperimentation.LeetCode.Solutions.RepeatedDNASequences;
 using DSAExperimentation.LeetCode.Solutions.FindSubstringWithGivenHashValue;
 using DSAExperimentation.LeetCode.Solutions.CountSubarraysWithCostLessThanOrEqualToK;
 using DSAExperimentation.LeetCode.Solutions.NumberOfRecentCalls;
+using DSAExperimentation.LeetCode.Solutions.SubarraySumEqualsK;
+using DSAExperimentation.LeetCode.Solutions.LongestWellPerformingInterval;
+using DSAExperimentation.LeetCode.Solutions.ContinuousSubarraySum;
+using DSAExperimentation.LeetCode.Solutions.MaximumSubarraySumAfterAtMostKSwaps;
+using DSAExperimentation.LeetCode.Solutions.LengthOfTheLongestIncreasingPath;
+using DSAExperimentation.LeetCode.Solutions.CountSubarraysWithFixedBounds;
+using DSAExperimentation.LeetCode.Solutions.CountNumberOfTeams;
+using DSAExperimentation.LeetCode.Solutions.NumberOfPairsSatisfyingInequality;
+using DSAExperimentation.LeetCode.Solutions.MinimumNumberOfCoinsForFruits;
+using DSAExperimentation.LeetCode.Solutions.NumberOfPairsAfterIncrement;
+using DSAExperimentation.LeetCode.Solutions.ShortestPathInAWeightedTree;
+using DSAExperimentation.LeetCode.Solutions.PalindromicPathQueriesInATree;
 using DSAExperimentation.LeetCode.Solutions.IPO;
 using DSAExperimentation.LeetCode.Solutions.KClosestPointsToOrigin;
 using DSAExperimentation.LeetCode.Solutions.KthLargestElement;
@@ -971,5 +983,17 @@ internal static class CuratedProblems
         typeof(FindSubstringWithGivenHashValueSolution),
         typeof(CountSubarraysWithCostLessThanOrEqualToKSolution),
         typeof(NumberOfRecentCallsSolution),
+        typeof(SubarraySumEqualsKSolution),
+        typeof(LongestWellPerformingIntervalSolution),
+        typeof(ContinuousSubarraySumSolution),
+        typeof(MaximumSubarraySumAfterAtMostKSwapsSolution),
+        typeof(LengthOfTheLongestIncreasingPathSolution),
+        typeof(CountSubarraysWithFixedBoundsSolution),
+        typeof(CountNumberOfTeamsSolution),
+        typeof(NumberOfPairsSatisfyingInequalitySolution),
+        typeof(MinimumNumberOfCoinsForFruitsSolution),
+        typeof(NumberOfPairsAfterIncrementSolution),
+        typeof(ShortestPathInAWeightedTreeSolution),
+        typeof(PalindromicPathQueriesInATreeSolution),
     ];
 }

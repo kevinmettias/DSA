@@ -349,6 +349,10 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= queries.length <= 15 * 10^4; 2 <= queries[i].length <= 3; 1 <= queries[i][0] <= 2; 1 <= x, sz <= min(5 * 10^4, 3 * queries.length); The input is generated such that for queries of type 1, no obstacle exists at distance x when the query is asked.; The input is generated such that there is at least one query of type 2.
   - `CanPlaceBySegmentTreeMerge` [no role] — judged 131, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+- **[Count Subarrays With Fixed Bounds](../Problems/count-subarrays-with-fixed-bounds.md)** (`count-subarrays-with-fixed-bounds`)
+  - constraints: 2 <= nums.length <= 10^5; 1 <= nums[i], minK, maxK <= 10^6
+  - `CountFixedBoundSubarraysBySegmentTreeQueries` [no role] — judged 113, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
+
 - **[Falling Squares](../Problems/falling-squares.md)** (`falling-squares`)
   - constraints: 1 <= positions.length <= 1000; 1 <= lefti <= 10^8; 1 <= sideLengthi <= 10^6
   - `HeightsByLazySegmentTree` [no role] — judged 102, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
@@ -372,6 +376,10 @@ strategies whose code reaches it, or both.
 - **[Handling Sum Queries After Update](../Problems/handling-sum-queries-after-update.md)** (`handling-sum-queries-after-update`)
   - constraints: 1 <= nums1.length,nums2.length <= 10^5; nums1.length = nums2.length; 1 <= queries.length <= 10^5; queries[i].length = 3; 0 <= l <= r <= nums1.length - 1; 0 <= p <= 10^6; 0 <= nums1[i] <= 1; 0 <= nums2[i] <= 10^9
   - `HandleQueryByLazySegmentTree` [no role] — judged 70, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Length of the Longest Increasing Path](../Problems/length-of-the-longest-increasing-path.md)** (`length-of-the-longest-increasing-path`)
+  - constraints: 1 <= n == coordinates.length <= 10^5; coordinates[i].length == 2; 0 <= coordinates[i][0], coordinates[i][1] <= 10^9; All elements in coordinates are distinct.; 0 <= k <= n - 1
+  - `MaxPathLengthBySegmentTree` [no role] — judged 101, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Longest Balanced Subarray II](../Problems/longest-balanced-subarray-ii.md)** (`longest-balanced-subarray-ii`)
   - constraints: 1 <= nums.length <= 10^5; 1 <= nums[i] <= 10^5
@@ -401,6 +409,10 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= nums.length <= 5 * 10^4; -10^5 <= nums[i] <= 10^5; 1 <= queries.length <= 5 * 10^4; queries[i] == [posi, xi]; 0 <= posi <= nums.length - 1; -10^5 <= xi <= 10^5
   - `MaximumSumBySegmentTreeMerge` [no role] — judged 84, differential 0, execution only 0, not applicable 0, skipped 2, failed 0
 
+- **[Minimum Number of Coins for Fruits](../Problems/minimum-number-of-coins-for-fruits.md)** (`minimum-number-of-coins-for-fruits`)
+  - constraints: 1 <= prices.length <= 1000; 1 <= prices[i] <= 10^5
+  - `MinCoinsBySegmentTreeDp` [no role] — judged 107, differential 0, execution only 0, not applicable 0, skipped 9, failed 0
+
 - **[Number of Longest Increasing Subsequence](../Problems/number-of-longest-increasing-subsequence.md)** (`number-of-longest-increasing-subsequence`)
   - constraints: 1 <= nums.length <= 2000; -10^6 <= nums[i] <= 10^6; The answer is guaranteed to fit inside a 32-bit integer.
   - `FindNumberOfLisBySegmentTree` [no role] — judged 102, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
@@ -418,6 +430,10 @@ strategies whose code reaches it, or both.
 - **[Count Increasing Quadruplets](../Problems/count-increasing-quadruplets.md)** (`count-increasing-quadruplets`)
   - constraints: 4 <= nums.length <= 4000; 1 <= nums[i] <= nums.length; All the integers of nums are unique. nums is a permutation.
   - `CountQuadrupletsByFenwickTreeSweep` [no role] — judged 79, differential 0, execution only 0, not applicable 0, skipped 6, failed 0
+
+- **[Count Number of Teams](../Problems/count-number-of-teams.md)** (`count-number-of-teams`)
+  - constraints: n == rating.length; 3 <= n <= 1000; 1 <= rating[i] <= 10^5; All the integers in rating are unique.
+  - `CountTeamsByFenwickSweeps` [no role] — judged 103, differential 0, execution only 0, not applicable 0, skipped 4, failed 0
 
 - **[Count Subarrays With Even Odd Ratio II](../Problems/count-subarrays-with-even-odd-ratio-ii.md)** (`count-subarrays-with-even-odd-ratio-ii`)
   - constraints: 1 <= nums.length <= 10^5; 1 <= nums[i] <= 10^9; 1 <= a, b <= 10^9​​​​​​​
@@ -447,6 +463,10 @@ strategies whose code reaches it, or both.
   - constraints: 3 <= m <= 10^5; 1 < k*2 < m; 1 <= num <= 10^5; At most 10^5 calls will be made to addElement and calculateMKAverage.
   - `CreateByFenwickOrderStatistics` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+- **[Maximum Subarray Sum After at Most K Swaps](../Problems/maximum-subarray-sum-after-at-most-k-swaps.md)** (`maximum-subarray-sum-after-at-most-k-swaps`)
+  - constraints: 1 <= nums.length <= 1500; -10^5 <= nums[i] <= 10^5; 0 <= k <= nums.length
+  - `MaxSumByOrderStatisticsFenwick` [no role] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 - **[Minimum Cost to Partition a Binary String](../Problems/minimum-cost-to-partition-a-binary-string.md)** (`minimum-cost-to-partition-a-binary-string`)
   - constraints: 1 <= s.length <= 10^5; s consists only of '0' and '1'.; 1 <= encCost, flatCost <= 10^5
   - `MinCostByFenwickRangeSum` [no role] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
@@ -458,6 +478,18 @@ strategies whose code reaches it, or both.
 - **[Minimum Inversion Count in Subarrays of Fixed Length](../Problems/minimum-inversion-count-in-subarrays-of-fixed-length.md)** (`minimum-inversion-count-in-subarrays-of-fixed-length`)
   - constraints: 1 <= n == nums.length <= 10^5; 1 <= nums[i] <= 10^9; 1 <= k <= n
   - `MinInversionCountBySlidingWindowFenwick` [no role] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Number of Pairs After Increment](../Problems/number-of-pairs-after-increment.md)** (`number-of-pairs-after-increment`)
+  - constraints: 1 <= nums1.length <= 5; 1 <= nums2.length <= 5 * 10^4; 1 <= nums1[i], nums2[i] <= 10^5; 1 <= queries.length <= 5 * 10^4; queries[i].length == 2 or 4 queries[i] == [1, x, y, val], or; queries[i] == [2, tot]; 0 <= x <= y < nums2.length; 1 <= val <= 10^5; 1 <= tot <= 10^9​​​​​​​
+  - `CountPairsByRangeFenwickTree` [no role] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Number of Pairs Satisfying Inequality](../Problems/number-of-pairs-satisfying-inequality.md)** (`number-of-pairs-satisfying-inequality`)
+  - constraints: n == nums1.length == nums2.length; 2 <= n <= 10^5; -10^4 <= nums1[i], nums2[i] <= 10^4; -10^4 <= diff <= 10^4
+  - `CountPairsByFenwickTreeSweep` [no role] — judged 91, differential 0, execution only 0, not applicable 0, skipped 8, failed 0
+
+- **[Palindromic Path Queries in a Tree](../Problems/palindromic-path-queries-in-a-tree.md)** (`palindromic-path-queries-in-a-tree`)
+  - constraints: 1 <= n == s.length <= 5 * 10^4; edges.length == n - 1; edges[i] = [ui, vi]; 0 <= ui, vi <= n - 1; s consists of lowercase English letters.; The input is generated such that edges represents a valid tree.; 1 <= queries.length <= 5 * 10^4​​​​​​​ queries[i] = "update ui c" or; queries[i] = "query ui vi"; 0 <= ui, vi <= n - 1; c is a lowercase English letter.
+  - `GetPalindromePathFlagsByEulerFenwick` [no role] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Peaks in Array](../Problems/peaks-in-array.md)** (`peaks-in-array`)
   - constraints: 3 <= nums.length <= 10^5; 1 <= nums[i] <= 10^5; 1 <= queries.length <= 10^5; queries[i][0] == 1 or queries[i][0] == 2; For all i that: queries[i][0] == 1: 0 <= queries[i][1] <= queries[i][2] <= nums.length - 1; queries[i][0] == 2: 0 <= queries[i][1] <= nums.length - 1, 1 <= queries[i][2] <= 10^5
@@ -474,6 +506,10 @@ strategies whose code reaches it, or both.
 - **[Reverse Pairs](../Problems/reverse-pairs.md)** (`reverse-pairs`)
   - constraints: 1 <= nums.length <= 5 * 10^4; -2^31 <= nums[i] <= 2^31 - 1
   - `CountByFenwickTreeSweep` [no role] — judged 113, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Shortest Path in a Weighted Tree](../Problems/shortest-path-in-a-weighted-tree.md)** (`shortest-path-in-a-weighted-tree`)
+  - constraints: 1 <= n <= 10^5; edges.length == n - 1; edges[i] == [ui, vi, wi]; 1 <= ui, vi <= n; 1 <= wi <= 10^4; The input is generated such that edges represents a valid tree.; 1 <= queries.length == q <= 10^5; queries[i].length == 2 or 4 queries[i] == [1, u, v, w'] or,; queries[i] == [2, x]; 1 <= u, v, x <= n; (u, v) is always an edge from edges.; 1 <= w' <= 10^4
+  - `ShortestPathQueriesByEulerFenwick` [no role] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Subarrays Distinct Element Sum of Squares II](../Problems/subarrays-distinct-element-sum-of-squares-ii.md)** (`subarrays-distinct-element-sum-of-squares-ii`)
   - constraints: 1 <= nums.length <= 10^5; 1 <= nums[i] <= 10^5
