@@ -69,6 +69,7 @@ internal static class SmallestUniqueSubarraySolution
     // Only a false NEGATIVE is possible (a unique window colliding into someone else's
     // bucket), at RollingHash's own already-documented double-hashing collision
     // probability.
+    [StrategyRoles(StrategyRole.Reference)]
     public static int SmallestUniqueLengthByRollingHash(int[] nums)
     {
         var n = nums.Length;

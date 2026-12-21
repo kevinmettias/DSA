@@ -57,8 +57,10 @@ internal static class LongestCommonSubpathSolution
     // prefix lookup, so the per-window key cost stops depending on L at all - the
     // same asymmetry DistinctEchoSubstrings demonstrates for a single string, here
     // applied across n paths at once.
+    [StrategyRoles(StrategyRole.Reference)]
     public static int LongestCommonSubpathByRollingHash(int cityCount, int[][] paths) => LongestCommonSubpathByRollingHash(paths);
 
+    [StrategyRoles(StrategyRole.Reference)]
     public static int LongestCommonSubpathByRollingHash(int[][] paths)
     {
         var codes = BuildCharCodes(paths);

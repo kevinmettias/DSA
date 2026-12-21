@@ -356,6 +356,10 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= strs.length <= 200; 0 <= strs[i].length <= 200; strs[i] consists of only lowercase English letters if it is non-empty.
   - `PrefixByBinarySearch` [Reference] — judged 148, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+- **[Longest Common Subpath](../Problems/longest-common-subpath.md)** (`longest-common-subpath`)
+  - constraints: 1 <= n <= 10^5; m == paths.length; 2 <= m <= 10^5; sum(paths[i].length) <= 10^5; 0 <= paths[i][j] < n; The same city is not listed multiple times consecutively in paths[i].
+  - `LongestCommonSubpathByRollingHash` [Reference] — judged 55, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 - **[Maximize the Minimum Powered City](../Problems/maximize-the-minimum-powered-city.md)** (`maximize-the-minimum-powered-city`)
   - constraints: n == stations.length; 1 <= n <= 10^5; 0 <= stations[i] <= 10^5; 0 <= r <= n - 1; 0 <= k <= 10^9
   - `MaxPowerByPredicateSearch` [Reference] — judged 114, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
@@ -364,6 +368,10 @@ strategies whose code reaches it, or both.
   - constraints: n == tasks.length; m == workers.length; 1 <= n, m <= 5 * 10^4; 0 <= pills <= m; 0 <= tasks[i], workers[j], strength <= 10^9
   - `MaxTaskAssignmentByPredicateSearch` [Reference] — judged 119, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+- **[Maximum Total Beauty of the Gardens](../Problems/maximum-total-beauty-of-the-gardens.md)** (`maximum-total-beauty-of-the-gardens`)
+  - constraints: 1 <= flowers.length <= 10^5; 1 <= flowers[i], target <= 10^5; 1 <= newFlowers <= 10^10; 1 <= full, partial <= 10^5
+  - `MaximumBeautyBySortAndBinarySearch` [Reference] — judged 106, differential 0, execution only 0, not applicable 0, skipped 7, failed 0
+
 - **[Minimize the Maximum of Two Arrays](../Problems/minimize-the-maximum-of-two-arrays.md)** (`minimize-the-maximum-of-two-arrays`)
   - constraints: 2 <= divisor1, divisor2 <= 10^5; 1 <= uniqueCnt1, uniqueCnt2 < 10^9; 2 <= uniqueCnt1 + uniqueCnt2 <= 10^9
   - `MinimizeSetByPredicateSearch` [Reference] — judged 102, differential 0, execution only 0, not applicable 0, skipped 6, failed 0
@@ -371,6 +379,10 @@ strategies whose code reaches it, or both.
 - **[Nth Magical Number](../Problems/nth-magical-number.md)** (`nth-magical-number`)
   - constraints: 1 <= n <= 10^9; 2 <= a, b <= 4 * 10^4
   - `NthMagicalNumberByBinarySearch` [Reference] — judged 81, differential 0, execution only 0, not applicable 0, skipped 23, failed 0
+
+- **[Smallest Unique Subarray](../Problems/smallest-unique-subarray.md)** (`smallest-unique-subarray`)
+  - constraints: 1 <= nums.length <= 10^5; 1 <= nums[i] <= 10^5
+  - `SmallestUniqueLengthByRollingHash` [Reference] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Ugly Number III](../Problems/ugly-number-iii.md)** (`ugly-number-iii`)
   - constraints: 1 <= n, a, b, c <= 10^9; 1 <= a * b * c <= 10^18; It is guaranteed that the result will be in range [1, 2 * 10^9].
@@ -383,21 +395,49 @@ strategies whose code reaches it, or both.
   - `SearchRangeByBinarySearchBounds` [Composed] — judged 130, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
   - `SearchRangeByLinearScan` [Reference] — judged 130, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+- **[Longest Increasing Subsequence](../Problems/longest-increasing-subsequence.md)** (`longest-increasing-subsequence`)
+  - constraints: 1 <= nums.length <= 2500; -10^4 <= nums[i] <= 10^4
+  - `LengthOfLisByPatienceSortingBinarySearch` [Reference] — judged 128, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
+
 - **[Median of Two Sorted Arrays](../Problems/median-of-two-sorted-arrays.md)** (`median-of-two-sorted-arrays`)
   - constraints: nums1.length == m; nums2.length == n; 0 <= m <= 1000; 0 <= n <= 1000; 1 <= m + n <= 2000; -10^6 <= nums1[i], nums2[i] <= 10^6
   - `FindMedianByBinarySearchPartition` [Reference] — judged 97, differential 0, execution only 0, not applicable 0, skipped 7, failed 0
+
+- **[Minimum Absolute Sum Difference](../Problems/minimum-absolute-sum-difference.md)** (`minimum-absolute-sum-difference`)
+  - constraints: n == nums1.length; n == nums2.length; 1 <= n <= 10^5; 1 <= nums1[i], nums2[i] <= 10^5
+  - `MinAbsoluteSumDiffBySortedBinarySearch` [Reference] — judged 78, differential 0, execution only 0, not applicable 0, skipped 3, failed 0
 
 - **[Minimum Size Subarray Sum](../Problems/minimum-size-subarray-sum.md)** (`minimum-size-subarray-sum`)
   - constraints: 1 <= target <= 10^9; 1 <= nums.length <= 10^5; 1 <= nums[i] <= 10^4
   - `MinLengthByBinarySearchPrefixSum` [Reference] — judged 72, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
 
+- **[Number of Flowers in Full Bloom](../Problems/number-of-flowers-in-full-bloom.md)** (`number-of-flowers-in-full-bloom`)
+  - constraints: 1 <= flowers.length <= 5 * 10^4; flowers[i].length == 2; 1 <= starti <= endi <= 10^9; 1 <= people.length <= 5 * 10^4; 1 <= people[i] <= 10^9
+  - `FullBloomFlowersBySortedBounds` [Reference] — judged 99, differential 0, execution only 0, not applicable 0, skipped 4, failed 0
+
 - **[Online Election](../Problems/online-election.md)** (`online-election`)
   - constraints: 1 <= persons.length <= 5000; times.length == persons.length; 0 <= persons[i] < persons.length; 0 <= times[i] <= 10^9; times is sorted in a strictly increasing order.; times[0] <= t <= 10^9; At most 10^4 calls will be made to q.
   - `CreateByPrecomputedBinarySearch` [Reference] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+- **[Online Majority Element In Subarray](../Problems/online-majority-element-in-subarray.md)** (`online-majority-element-in-subarray`)
+  - constraints: 1 <= arr.length <= 2 * 10^4; 1 <= arr[i] <= 2 * 10^4; 0 <= left <= right < arr.length; threshold <= right - left + 1; 2 * threshold > right - left + 1; At most 10^4 calls will be made to query.
+  - `CreateByPositionIndex` [Reference] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Queries on Number of Points Inside a Circle](../Problems/queries-on-number-of-points-inside-a-circle.md)** (`queries-on-number-of-points-inside-a-circle`)
+  - constraints: 1 <= points.length <= 500; points[i].length == 2; 0 <= x​​​​​​i, y​​​​​​i <= 500; 1 <= queries.length <= 500; queries[j].length == 3; 0 <= xj, yj <= 500; 1 <= rj <= 500; All coordinates are integers.
+  - `CountPointsBySortedXPruning` [Reference] — judged 51, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 - **[Random Pick with Weight](../Problems/random-pick-with-weight.md)** (`random-pick-with-weight`)
   - constraints: 1 <= w.length <= 10^4; 1 <= w[i] <= 10^5; pickIndex will be called at most 10^4 times.
   - `CreateByBinarySearchUpperBound` [Reference] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Random Point in Non-overlapping Rectangles](../Problems/random-point-in-non-overlapping-rectangles.md)** (`random-point-in-non-overlapping-rectangles`)
+  - constraints: 1 <= rects.length <= 100; rects[i].length == 4; -10^9 <= ai < xi <= 10^9; -10^9 <= bi < yi <= 10^9; xi - ai <= 2000; yi - bi <= 2000; All the rectangles do not overlap.; At most 10^4 calls will be made to pick.
+  - `CreateByBinarySearchUpperBound` [Reference] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Range Frequency Queries](../Problems/range-frequency-queries.md)** (`range-frequency-queries`)
+  - constraints: 1 <= arr.length <= 10^5; 1 <= arr[i], value <= 10^4; 0 <= left <= right < arr.length; At most 10^5 calls will be made to query
+  - `CreateByBinarySearchIndex` [Reference] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Search Insert Position](../Problems/search-insert-position.md)** (`search-insert-position`)
   - constraints: 1 <= nums.length <= 10^4; -10^4 <= nums[i] <= 10^4; nums contains distinct values sorted in ascending order.; -10^4 <= target <= 10^4
@@ -419,6 +459,10 @@ strategies whose code reaches it, or both.
 - **[Search in Rotated Sorted Array II](../Problems/search-in-rotated-sorted-array-ii.md)** (`search-in-rotated-sorted-array-ii`)
   - constraints: 1 <= nums.length <= 5000; -10^4 <= nums[i] <= 10^4; nums is guaranteed to be rotated at some pivot.; -10^4 <= target <= 10^4
   - `HasTargetByTrimDuplicatesThenBinarySearch` [Reference] — judged 77, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Shortest Subarray to be Removed to Make Array Sorted](../Problems/shortest-subarray-to-be-removed-to-make-array-sorted.md)** (`shortest-subarray-to-be-removed-to-make-array-sorted`)
+  - constraints: 1 <= arr.length <= 10^5; 0 <= arr[i] <= 10^9
+  - `FindLengthOfShortestSubarrayByBinarySearchStitch` [Reference] — judged 187, differential 3, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Snapshot Array](../Problems/snapshot-array.md)** (`snapshot-array`)
   - constraints: 1 <= length <= 5 * 10^4; 0 <= index < length; 0 <= val <= 10^9; 0 <= snap_id < (the total number of times we call snap()); At most 5 * 10^4 calls will be made to set, snap, and get.

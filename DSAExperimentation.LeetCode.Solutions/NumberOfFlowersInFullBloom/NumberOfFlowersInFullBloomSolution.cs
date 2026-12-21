@@ -52,6 +52,7 @@ internal static class NumberOfFlowersInFullBloomSolution
     // - the same sort-then-bound composition
     // HowManyNumbersAreSmallerThanTheCurrentNumber proves out, applied to two arrays
     // instead of one.
+    [StrategyRoles(StrategyRole.Reference)]
     public static int[] FullBloomFlowersBySortedBounds(int[][] flowers, int[] persons)
     {
         var (starts, ends) = ExtractStartsAndEnds(flowers);

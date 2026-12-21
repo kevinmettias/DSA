@@ -31,6 +31,7 @@ internal static class RangeFrequencyQueriesSolution
 
     // LeetCode's shape: a RangeFreqQuery whose constructor builds the value index
     // once, so every query afterward bisects it.
+    [StrategyRoles(StrategyRole.Reference)]
     public static IRangeFreqQuery CreateByBinarySearchIndex(int[] arr) => new BinarySearchIndexQuery(arr);
 
     // The brute-force strategy's one query.

@@ -75,6 +75,7 @@ internal static class MaximumTotalBeautyOfTheGardensSolution
     // candidate heights to find the tallest one the remaining budget can pay for, and
     // inside each of its probes BinarySearch.LowerBound over the sorted heights to
     // count what sits below that candidate.
+    [StrategyRoles(StrategyRole.Reference)]
     public static long MaximumBeautyBySortAndBinarySearch(
         int[] flowers, long newFlowers, int target, BeautyWeights weights)
     {

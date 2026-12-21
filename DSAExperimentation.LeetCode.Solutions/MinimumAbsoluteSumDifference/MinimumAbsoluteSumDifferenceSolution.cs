@@ -52,6 +52,7 @@ internal static class MinimumAbsoluteSumDifferenceSolution
 
     // The same answer, with the per-index rescan replaced by one sort plus a
     // lower-bound probe per index.
+    [StrategyRoles(StrategyRole.Reference)]
     public static int MinAbsoluteSumDiffBySortedBinarySearch(int[] nums1, int[] nums2)
     {
         var sorted = MergeSort.SortedCopy(nums1);

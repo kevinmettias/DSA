@@ -39,6 +39,7 @@ internal static class RandomPointInNonOverlappingRectanglesSolution
     }
 
     // LeetCode's Solution(rects), finding each pick's rectangle by a binary search.
+    [StrategyRoles(StrategyRole.Reference)]
     public static IRectanglePointPicker CreateByBinarySearchUpperBound(int[][] rects)
     {
         var prefixAreas = BuildPrefixAreas(rects);

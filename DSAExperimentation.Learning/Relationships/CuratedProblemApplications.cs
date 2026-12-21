@@ -255,6 +255,18 @@ using DSAExperimentation.LeetCode.Solutions.SearchSuggestionsSystem;
 using DSAExperimentation.LeetCode.Solutions.SnapshotArray;
 using DSAExperimentation.LeetCode.Solutions.TimeBasedKeyValueStore;
 using DSAExperimentation.LeetCode.Solutions.TwoSumIIInputArrayIsSorted;
+using DSAExperimentation.LeetCode.Solutions.FindServersThatHandledMostNumberOfRequests;
+using DSAExperimentation.LeetCode.Solutions.LongestCommonSubpath;
+using DSAExperimentation.LeetCode.Solutions.LongestIncreasingSubsequence;
+using DSAExperimentation.LeetCode.Solutions.MaximumTotalBeautyOfTheGardens;
+using DSAExperimentation.LeetCode.Solutions.MinimumAbsoluteSumDifference;
+using DSAExperimentation.LeetCode.Solutions.NumberOfFlowersInFullBloom;
+using DSAExperimentation.LeetCode.Solutions.OnlineMajorityElementInSubarray;
+using DSAExperimentation.LeetCode.Solutions.QueriesOnNumberOfPointsInsideACircle;
+using DSAExperimentation.LeetCode.Solutions.RandomPointInNonOverlappingRectangles;
+using DSAExperimentation.LeetCode.Solutions.RangeFrequencyQueries;
+using DSAExperimentation.LeetCode.Solutions.ShortestSubarrayToBeRemovedToMakeArraySorted;
+using DSAExperimentation.LeetCode.Solutions.SmallestUniqueSubarray;
 using DSAExperimentation.LeetCode.Solutions.IPO;
 using DSAExperimentation.LeetCode.Solutions.KClosestPointsToOrigin;
 using DSAExperimentation.LeetCode.Solutions.KthLargestElement;
@@ -1050,6 +1062,42 @@ internal static class CuratedProblemApplications
 
     private const string TwoSumIISource =
         "DSAExperimentation.LeetCode.Solutions/TwoSumIIInputArrayIsSorted/TwoSumIIInputArrayIsSortedSolution.cs";
+
+    private const string RandomPointRectsSource =
+        "DSAExperimentation.LeetCode.Solutions/RandomPointInNonOverlappingRectangles/RandomPointInNonOverlappingRectanglesSolution.cs";
+
+    private const string PointsInCircleSource =
+        "DSAExperimentation.LeetCode.Solutions/QueriesOnNumberOfPointsInsideACircle/QueriesOnNumberOfPointsInsideACircleSolution.cs";
+
+    private const string FlowersFullBloomSource =
+        "DSAExperimentation.LeetCode.Solutions/NumberOfFlowersInFullBloom/NumberOfFlowersInFullBloomSolution.cs";
+
+    private const string MinAbsoluteSumSource =
+        "DSAExperimentation.LeetCode.Solutions/MinimumAbsoluteSumDifference/MinimumAbsoluteSumDifferenceSolution.cs";
+
+    private const string RangeFrequencySource =
+        "DSAExperimentation.LeetCode.Solutions/RangeFrequencyQueries/RangeFrequencyQueriesSolution.cs";
+
+    private const string LisSource =
+        "DSAExperimentation.LeetCode.Solutions/LongestIncreasingSubsequence/LongestIncreasingSubsequenceSolution.cs";
+
+    private const string SmallestUniqueSource =
+        "DSAExperimentation.LeetCode.Solutions/SmallestUniqueSubarray/SmallestUniqueSubarraySolution.cs";
+
+    private const string LongestCommonSubpathSource =
+        "DSAExperimentation.LeetCode.Solutions/LongestCommonSubpath/LongestCommonSubpathSolution.cs";
+
+    private const string ShortestRemovedSortedSource =
+        "DSAExperimentation.LeetCode.Solutions/ShortestSubarrayToBeRemovedToMakeArraySorted/ShortestSubarrayToBeRemovedToMakeArraySortedSolution.cs";
+
+    private const string TotalBeautyGardensSource =
+        "DSAExperimentation.LeetCode.Solutions/MaximumTotalBeautyOfTheGardens/MaximumTotalBeautyOfTheGardensSolution.cs";
+
+    private const string OnlineMajoritySource =
+        "DSAExperimentation.LeetCode.Solutions/OnlineMajorityElementInSubarray/OnlineMajorityElementInSubarraySolution.cs";
+
+    private const string BusiestServersSource =
+        "DSAExperimentation.LeetCode.Solutions/FindServersThatHandledMostNumberOfRequests/FindServersThatHandledMostNumberOfRequestsSolution.cs";
 
     private const string HouseRobberIISource =
         "DSAExperimentation.LeetCode.Solutions/HouseRobberII/HouseRobberIISolution.cs";
@@ -2455,6 +2503,74 @@ internal static class CuratedProblemApplications
             typeof(MonotoneBoundarySearch),
             MonotoneBoundarySearch.ExplicitSortedSequence,
             TwoSumIISource),
+        Relationship.ReducesTo(
+            (typeof(RandomPointInNonOverlappingRectanglesSolution),
+                nameof(RandomPointInNonOverlappingRectanglesSolution.CreateByBinarySearchUpperBound)),
+            typeof(MonotoneBoundarySearch),
+            MonotoneBoundarySearch.ExplicitSortedSequence,
+            RandomPointRectsSource),
+        Relationship.ReducesTo(
+            (typeof(QueriesOnNumberOfPointsInsideACircleSolution),
+                nameof(QueriesOnNumberOfPointsInsideACircleSolution.CountPointsBySortedXPruning)),
+            typeof(MonotoneBoundarySearch),
+            MonotoneBoundarySearch.ExplicitSortedSequence,
+            PointsInCircleSource),
+        Relationship.ReducesTo(
+            (typeof(NumberOfFlowersInFullBloomSolution), nameof(NumberOfFlowersInFullBloomSolution.FullBloomFlowersBySortedBounds)),
+            typeof(MonotoneBoundarySearch),
+            MonotoneBoundarySearch.ExplicitSortedSequence,
+            FlowersFullBloomSource),
+        Relationship.ReducesTo(
+            (typeof(MinimumAbsoluteSumDifferenceSolution),
+                nameof(MinimumAbsoluteSumDifferenceSolution.MinAbsoluteSumDiffBySortedBinarySearch)),
+            typeof(MonotoneBoundarySearch),
+            MonotoneBoundarySearch.ExplicitSortedSequence,
+            MinAbsoluteSumSource),
+        Relationship.ReducesTo(
+            (typeof(RangeFrequencyQueriesSolution), nameof(RangeFrequencyQueriesSolution.CreateByBinarySearchIndex)),
+            typeof(MonotoneBoundarySearch),
+            MonotoneBoundarySearch.ExplicitSortedSequence,
+            RangeFrequencySource),
+        Relationship.ReducesTo(
+            (typeof(LongestIncreasingSubsequenceSolution),
+                nameof(LongestIncreasingSubsequenceSolution.LengthOfLisByPatienceSortingBinarySearch)),
+            typeof(MonotoneBoundarySearch),
+            MonotoneBoundarySearch.ExplicitSortedSequence,
+            LisSource),
+        Relationship.ReducesTo(
+            (typeof(SmallestUniqueSubarraySolution), nameof(SmallestUniqueSubarraySolution.SmallestUniqueLengthByRollingHash)),
+            typeof(MonotoneBoundarySearch),
+            MonotoneBoundarySearch.ComputedFeasibility,
+            SmallestUniqueSource),
+        Relationship.ReducesTo(
+            (typeof(LongestCommonSubpathSolution), nameof(LongestCommonSubpathSolution.LongestCommonSubpathByRollingHash)),
+            typeof(MonotoneBoundarySearch),
+            MonotoneBoundarySearch.ComputedFeasibility,
+            LongestCommonSubpathSource),
+        Relationship.ReducesTo(
+            (typeof(ShortestSubarrayToBeRemovedToMakeArraySortedSolution),
+                nameof(ShortestSubarrayToBeRemovedToMakeArraySortedSolution.FindLengthOfShortestSubarrayByBinarySearchStitch)),
+            typeof(MonotoneBoundarySearch),
+            MonotoneBoundarySearch.ExplicitSortedSequence,
+            ShortestRemovedSortedSource),
+        Relationship.ReducesTo(
+            (typeof(MaximumTotalBeautyOfTheGardensSolution),
+                nameof(MaximumTotalBeautyOfTheGardensSolution.MaximumBeautyBySortAndBinarySearch)),
+            typeof(MonotoneBoundarySearch),
+            MonotoneBoundarySearch.ComputedFeasibility,
+            TotalBeautyGardensSource),
+        Relationship.ReducesTo(
+            (typeof(OnlineMajorityElementInSubarraySolution),
+                nameof(OnlineMajorityElementInSubarraySolution.CreateByPositionIndex)),
+            typeof(MonotoneBoundarySearch),
+            MonotoneBoundarySearch.ExplicitSortedSequence,
+            OnlineMajoritySource),
+        Relationship.ReducesTo(
+            (typeof(FindServersThatHandledMostNumberOfRequestsSolution),
+                nameof(FindServersThatHandledMostNumberOfRequestsSolution.BusiestServersByFenwickCeilingAndHeap)),
+            typeof(OrderedSet),
+            OrderedSet.NearestValue,
+            BusiestServersSource),
 
         Relationship.ReducesTo(
             (typeof(ReplaceWordsSolution), nameof(ReplaceWordsSolution.ReplaceByTrieWalk)),

@@ -72,6 +72,7 @@ internal static class ShortestSubarrayToBeRemovedToMakeArraySortedSolution
     // MinimumSizeSubarraySum and ReversePairs already establish, here applied to the
     // sorted suffix itself rather than a prefix-sum or coordinate-compressed
     // derivation of it.
+    [StrategyRoles(StrategyRole.Reference)]
     public static int FindLengthOfShortestSubarrayByBinarySearchStitch(int[] arr)
     {
         var left = FindSortedPrefixEnd(arr);

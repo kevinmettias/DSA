@@ -33,24 +33,35 @@ the rule or the sweep it names.
 - [Koko Eating Bananas](https://leetcode.com/problems/koko-eating-bananas/) · [study page](../Problems/koko-eating-bananas.md)
 - [Kth Smallest Amount With Single Denomination Combination](https://leetcode.com/problems/kth-smallest-amount-with-single-denomination-combination/) · [study page](../Problems/kth-smallest-amount-with-single-denomination-combination.md)
 - [Longest Common Prefix](https://leetcode.com/problems/longest-common-prefix/) · [study page](../Problems/longest-common-prefix.md)
+- [Longest Common Subpath](https://leetcode.com/problems/longest-common-subpath/) · [study page](../Problems/longest-common-subpath.md)
 - [Maximize the Minimum Powered City](https://leetcode.com/problems/maximize-the-minimum-powered-city/) · [study page](../Problems/maximize-the-minimum-powered-city.md)
 - [Maximum Number of Tasks You Can Assign](https://leetcode.com/problems/maximum-number-of-tasks-you-can-assign/) · [study page](../Problems/maximum-number-of-tasks-you-can-assign.md)
+- [Maximum Total Beauty of the Gardens](https://leetcode.com/problems/maximum-total-beauty-of-the-gardens/) · [study page](../Problems/maximum-total-beauty-of-the-gardens.md)
 - [Minimize the Maximum of Two Arrays](https://leetcode.com/problems/minimize-the-maximum-of-two-arrays/) · [study page](../Problems/minimize-the-maximum-of-two-arrays.md)
 - [Nth Magical Number](https://leetcode.com/problems/nth-magical-number/) · [study page](../Problems/nth-magical-number.md)
+- [Smallest Unique Subarray](https://leetcode.com/problems/smallest-unique-subarray/) · [study page](../Problems/smallest-unique-subarray.md)
 - [Ugly Number III](https://leetcode.com/problems/ugly-number-iii/) · [study page](../Problems/ugly-number-iii.md)
 
 ### Explicit sorted sequence
 
 - [Find First and Last Position of Element in Sorted Array](https://leetcode.com/problems/find-first-and-last-position-of-element-in-sorted-array/) · [study page](../Problems/find-first-and-last-position-of-element-in-sorted-array.md)
+- [Longest Increasing Subsequence](https://leetcode.com/problems/longest-increasing-subsequence/) · [study page](../Problems/longest-increasing-subsequence.md)
 - [Median of Two Sorted Arrays](https://leetcode.com/problems/median-of-two-sorted-arrays/) · [study page](../Problems/median-of-two-sorted-arrays.md)
+- [Minimum Absolute Sum Difference](https://leetcode.com/problems/minimum-absolute-sum-difference/) · [study page](../Problems/minimum-absolute-sum-difference.md)
 - [Minimum Size Subarray Sum](https://leetcode.com/problems/minimum-size-subarray-sum/) · [study page](../Problems/minimum-size-subarray-sum.md)
+- [Number of Flowers in Full Bloom](https://leetcode.com/problems/number-of-flowers-in-full-bloom/) · [study page](../Problems/number-of-flowers-in-full-bloom.md)
 - [Online Election](https://leetcode.com/problems/online-election/) · [study page](../Problems/online-election.md)
+- [Online Majority Element In Subarray](https://leetcode.com/problems/online-majority-element-in-subarray/) · [study page](../Problems/online-majority-element-in-subarray.md)
+- [Queries on Number of Points Inside a Circle](https://leetcode.com/problems/queries-on-number-of-points-inside-a-circle/) · [study page](../Problems/queries-on-number-of-points-inside-a-circle.md)
 - [Random Pick with Weight](https://leetcode.com/problems/random-pick-with-weight/) · [study page](../Problems/random-pick-with-weight.md)
+- [Random Point in Non-overlapping Rectangles](https://leetcode.com/problems/random-point-in-non-overlapping-rectangles/) · [study page](../Problems/random-point-in-non-overlapping-rectangles.md)
+- [Range Frequency Queries](https://leetcode.com/problems/range-frequency-queries/) · [study page](../Problems/range-frequency-queries.md)
 - [Search Insert Position](https://leetcode.com/problems/search-insert-position/) · [study page](../Problems/search-insert-position.md)
 - [Search Suggestions System](https://leetcode.com/problems/search-suggestions-system/) · [study page](../Problems/search-suggestions-system.md)
 - [Search a 2D Matrix](https://leetcode.com/problems/search-a-2d-matrix/) · [study page](../Problems/search-a-2d-matrix.md)
 - [Search in Rotated Sorted Array](https://leetcode.com/problems/search-in-rotated-sorted-array/) · [study page](../Problems/search-in-rotated-sorted-array.md)
 - [Search in Rotated Sorted Array II](https://leetcode.com/problems/search-in-rotated-sorted-array-ii/) · [study page](../Problems/search-in-rotated-sorted-array-ii.md)
+- [Shortest Subarray to be Removed to Make Array Sorted](https://leetcode.com/problems/shortest-subarray-to-be-removed-to-make-array-sorted/) · [study page](../Problems/shortest-subarray-to-be-removed-to-make-array-sorted.md)
 - [Snapshot Array](https://leetcode.com/problems/snapshot-array/) · [study page](../Problems/snapshot-array.md)
 - [Time Based Key-Value Store](https://leetcode.com/problems/time-based-key-value-store/) · [study page](../Problems/time-based-key-value-store.md)
 - [Two Sum II - Input Array Is Sorted](https://leetcode.com/problems/two-sum-ii-input-array-is-sorted/) · [study page](../Problems/two-sum-ii-input-array-is-sorted.md)
@@ -68,6 +79,7 @@ the rule or the sweep it names.
 
 ### Nearest value
 
+- [Find Servers That Handled Most Number of Requests](https://leetcode.com/problems/find-servers-that-handled-most-number-of-requests/) · [study page](../Problems/find-servers-that-handled-most-number-of-requests.md)
 - [Minimum Absolute Difference Between Elements With Constraint](https://leetcode.com/problems/minimum-absolute-difference-between-elements-with-constraint/) · [study page](../Problems/minimum-absolute-difference-between-elements-with-constraint.md)
 
 ### Order statistics

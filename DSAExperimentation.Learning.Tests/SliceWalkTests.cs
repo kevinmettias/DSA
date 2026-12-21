@@ -142,7 +142,18 @@ public sealed partial class SliceWalkTests
                 ("search-suggestions-system", MonotoneBoundarySearch.ExplicitSortedSequence),
                 ("snapshot-array", MonotoneBoundarySearch.ExplicitSortedSequence),
                 ("time-based-key-value-store", MonotoneBoundarySearch.ExplicitSortedSequence),
-                ("two-sum-ii-input-array-is-sorted", MonotoneBoundarySearch.ExplicitSortedSequence)),
+                ("two-sum-ii-input-array-is-sorted", MonotoneBoundarySearch.ExplicitSortedSequence),
+                ("random-point-in-non-overlapping-rectangles", MonotoneBoundarySearch.ExplicitSortedSequence),
+                ("queries-on-number-of-points-inside-a-circle", MonotoneBoundarySearch.ExplicitSortedSequence),
+                ("number-of-flowers-in-full-bloom", MonotoneBoundarySearch.ExplicitSortedSequence),
+                ("minimum-absolute-sum-difference", MonotoneBoundarySearch.ExplicitSortedSequence),
+                ("range-frequency-queries", MonotoneBoundarySearch.ExplicitSortedSequence),
+                ("longest-increasing-subsequence", MonotoneBoundarySearch.ExplicitSortedSequence),
+                ("smallest-unique-subarray", MonotoneBoundarySearch.ComputedFeasibility),
+                ("longest-common-subpath", MonotoneBoundarySearch.ComputedFeasibility),
+                ("shortest-subarray-to-be-removed-to-make-array-sorted", MonotoneBoundarySearch.ExplicitSortedSequence),
+                ("maximum-total-beauty-of-the-gardens", MonotoneBoundarySearch.ComputedFeasibility),
+                ("online-majority-element-in-subarray", MonotoneBoundarySearch.ExplicitSortedSequence)),
             ApplicationLinesOf(concept));
 
         AssertPageApplicationsAgreeWithTheCuration(concept);
@@ -354,6 +365,18 @@ public sealed partial class SliceWalkTests
                 .Append("snapshot-array")
                 .Append("time-based-key-value-store")
                 .Append("two-sum-ii-input-array-is-sorted")
+                .Append("random-point-in-non-overlapping-rectangles")
+                .Append("queries-on-number-of-points-inside-a-circle")
+                .Append("number-of-flowers-in-full-bloom")
+                .Append("minimum-absolute-sum-difference")
+                .Append("range-frequency-queries")
+                .Append("longest-increasing-subsequence")
+                .Append("smallest-unique-subarray")
+                .Append("longest-common-subpath")
+                .Append("shortest-subarray-to-be-removed-to-make-array-sorted")
+                .Append("maximum-total-beauty-of-the-gardens")
+                .Append("online-majority-element-in-subarray")
+                .Append("find-servers-that-handled-most-number-of-requests")
                 .Order(StringComparer.Ordinal)
                 .ToList(),
             SlugsIn(StudyPages.BlindPagePath(ConceptFamily.BoundaryMaintenance)));

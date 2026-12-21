@@ -281,6 +281,18 @@ using DSAExperimentation.LeetCode.Solutions.SearchSuggestionsSystem;
 using DSAExperimentation.LeetCode.Solutions.SnapshotArray;
 using DSAExperimentation.LeetCode.Solutions.TimeBasedKeyValueStore;
 using DSAExperimentation.LeetCode.Solutions.TwoSumIIInputArrayIsSorted;
+using DSAExperimentation.LeetCode.Solutions.FindServersThatHandledMostNumberOfRequests;
+using DSAExperimentation.LeetCode.Solutions.LongestCommonSubpath;
+using DSAExperimentation.LeetCode.Solutions.LongestIncreasingSubsequence;
+using DSAExperimentation.LeetCode.Solutions.MaximumTotalBeautyOfTheGardens;
+using DSAExperimentation.LeetCode.Solutions.MinimumAbsoluteSumDifference;
+using DSAExperimentation.LeetCode.Solutions.NumberOfFlowersInFullBloom;
+using DSAExperimentation.LeetCode.Solutions.OnlineMajorityElementInSubarray;
+using DSAExperimentation.LeetCode.Solutions.QueriesOnNumberOfPointsInsideACircle;
+using DSAExperimentation.LeetCode.Solutions.RandomPointInNonOverlappingRectangles;
+using DSAExperimentation.LeetCode.Solutions.RangeFrequencyQueries;
+using DSAExperimentation.LeetCode.Solutions.ShortestSubarrayToBeRemovedToMakeArraySorted;
+using DSAExperimentation.LeetCode.Solutions.SmallestUniqueSubarray;
 
 namespace DSAExperimentation.Learning.Model;
 
@@ -1890,6 +1902,90 @@ internal static class ProblemSpecializations
             "O(n log n) time, O(1) space",
             "The sorted order makes the complement lookup a boundary search in the suffix after i.",
             "Two-pointer squeeze is O(n); a hash map finds pairs in O(n) but needs O(n) space."),
+        OrderedSetEntry(
+            typeof(FindServersThatHandledMostNumberOfRequestsSolution),
+            "Fenwick availability counts locate the first free server at or after the request index, wrapping to rank 1",
+            "Assign each request to the next available server in ring order",
+            "O((n + m) log m) time, O(m) space for m servers and n requests",
+            "Free server indices form an ordered set; finding the successor of the starting index is a ceiling query over its prefix counts.",
+            "A ring linear scan is O(m) per request; an ordered set or Fenwick tree finds the next free slot in O(log m)."),
+        BoundaryEntry(
+            typeof(RandomPointInNonOverlappingRectanglesSolution),
+            "Prefix areas partition [0, total area); upper-bound a uniform pick to select a rectangle",
+            "Sample a uniform random point from a weighted set of rectangles",
+            "O(n) build, O(log n) per pick, O(n) space",
+            "Each rectangle owns an area-proportional interval in the cumulative-area array, and upper bound locates the picked interval.",
+            "Linear scan over cumulative areas is O(n) per pick; rejection sampling is unbounded for uneven areas."),
+        BoundaryEntry(
+            typeof(QueriesOnNumberOfPointsInsideACircleSolution),
+            "Sort points by x and binary-bound the x-range [qx - r, qx + r] before testing squared distance",
+            "Count points inside each query circle",
+            "O(n log n + q log n + candidates) time, O(n + q) space",
+            "Points outside the x band cannot lie inside the circle, and the sorted x array locates the only candidates by two bounds.",
+            "Scanning every point per query is O(nq); a spatial index also prunes by two dimensions."),
+        BoundaryEntry(
+            typeof(NumberOfFlowersInFullBloomSolution),
+            "Sort flower starts and ends; bloom count at t is starts <= t minus ends < t",
+            "Count flowers blooming at each person's arrival time",
+            "O((n + q) log n) time, O(n) space",
+            "A flower is active at t exactly when it started by t and ended after t, so two sorted-bound searches answer each query.",
+            "A sweep line over sorted event times is O((n + q) log(n + q)); scanning every flower per query is O(nq)."),
+        BoundaryEntry(
+            typeof(MinimumAbsoluteSumDifferenceSolution),
+            "For each nums1[i], lower-bound nums2's sorted copy for a replacement minimizing the absolute difference",
+            "Minimize total absolute differences after changing at most one element of nums1",
+            "O((n + m) log m) time, O(m) space",
+            "The closest replacement value in a sorted array is one of the two values around the lower-bound position.",
+            "Rescanning every replacement is O(nm); sorting both arrays and two-pointer matching is not enough when positions pair rigidly."),
+        BoundaryEntry(
+            typeof(RangeFrequencyQueriesSolution),
+            "Store sorted occurrence positions per value; count in [left, right] by two binary bounds",
+            "Answer value frequency queries over ranges",
+            "O(n log n) build, O(log n) per query, O(n) space",
+            "Each value's occurrence list is sorted, so occurrences inside a range are the difference of two lower-bound positions.",
+            "Scanning the range per query is O(n); prefix counts per value would use O(n × distinct values) space."),
+        BoundaryEntry(
+            typeof(LongestIncreasingSubsequenceSolution),
+            "Maintain tails[length] = smallest tail of an increasing subsequence of that length and lower-bound each new value",
+            "Find the length of the longest strictly increasing subsequence",
+            "O(n log n) time, O(n) space",
+            "The tails array is strictly increasing in length, so lower bound replaces the first tail not smaller than the current value.",
+            "Dynamic programming over pairs is O(n^2); a Fenwick tree over value ranks also finds the length in O(n log n)."),
+        BoundaryEntry(
+            typeof(SmallestUniqueSubarraySolution),
+            "Binary-search the smallest length L for which some length-L window hashes as unique",
+            "Find the shortest subarray occurring exactly once",
+            "O(n log n) expected time, O(n) space",
+            "Uniqueness of a length-L window persists for longer extensions, so feasibility is monotone in L and a rolling-hash window check tests each candidate.",
+            "Suffix array and LCP scan solves it deterministically; checking every length directly is O(n^2)."),
+        BoundaryEntry(
+            typeof(LongestCommonSubpathSolution),
+            "Binary-search the shared length L, intersecting rolling-hash window sets across every path",
+            "Find the longest contiguous run present in every path",
+            "O((total length) log L) expected time, O(total length) space",
+            "If all paths share a subpath of length L, they share every shorter prefix of it, so feasibility is monotone in length.",
+            "A generalized suffix array finds the answer in one pass; materializing window keys costs O(L) per window."),
+        BoundaryEntry(
+            typeof(ShortestSubarrayToBeRemovedToMakeArraySortedSolution),
+            "Lower-bound the sorted suffix for each prefix endpoint and minimize the stitch gap",
+            "Find the shortest removal that leaves a non-decreasing array",
+            "O(n log n) time, O(1) extra space",
+            "The kept prefix and suffix are each sorted, and for each prefix element the earliest compatible suffix element is a lower-bound probe.",
+            "A two-pointer stitch over prefix and suffix is O(n); brute-force removal checks are O(n^2)."),
+        BoundaryEntry(
+            typeof(MaximumTotalBeautyOfTheGardensSolution),
+            "For each split, find the tallest achievable height for the bottom prefix by searching candidate heights and lower-bounding sorted flowers",
+            "Maximize total garden beauty under a planting budget and target cap",
+            "O(n log^2 n) time, O(n) space",
+            "The achievable height for a chosen prefix is monotone in the remaining budget, and counting flowers below a height is a lower bound in sorted order.",
+            "Enumerating candidate heights per split is O(n^2); careful two-pointer per split can reduce one log factor."),
+        BoundaryEntry(
+            typeof(OnlineMajorityElementInSubarraySolution),
+            "Store each value's sorted positions and count occurrences in [left, right] by two binary bounds",
+            "Answer range-majority queries over a fixed array",
+            "O(n) build, O(log n) per candidate check, O(n) space",
+            "A majority candidate must have a dense occurrence list, and its exact count in a range is the difference of two lower bounds.",
+            "A segment tree of Boyer-Moore candidates plus position lists also answers queries; scanning the range is O(n) per query."),
     ];
 
     internal static ProblemSpecialization? Of(Type solutionType) =>

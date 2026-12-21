@@ -45,6 +45,7 @@ internal static class LongestIncreasingSubsequenceSolution
 
     // Patience sorting: "tails" holds the smallest possible tail value for every run
     // length seen so far, so its Length is the answer once every number is placed.
+    [StrategyRoles(StrategyRole.Reference)]
     public static int LengthOfLisByPatienceSortingBinarySearch(int[] nums)
     {
         var tails = new DynamicArray<int>();

@@ -255,6 +255,18 @@ using DSAExperimentation.LeetCode.Solutions.SearchSuggestionsSystem;
 using DSAExperimentation.LeetCode.Solutions.SnapshotArray;
 using DSAExperimentation.LeetCode.Solutions.TimeBasedKeyValueStore;
 using DSAExperimentation.LeetCode.Solutions.TwoSumIIInputArrayIsSorted;
+using DSAExperimentation.LeetCode.Solutions.FindServersThatHandledMostNumberOfRequests;
+using DSAExperimentation.LeetCode.Solutions.LongestCommonSubpath;
+using DSAExperimentation.LeetCode.Solutions.LongestIncreasingSubsequence;
+using DSAExperimentation.LeetCode.Solutions.MaximumTotalBeautyOfTheGardens;
+using DSAExperimentation.LeetCode.Solutions.MinimumAbsoluteSumDifference;
+using DSAExperimentation.LeetCode.Solutions.NumberOfFlowersInFullBloom;
+using DSAExperimentation.LeetCode.Solutions.OnlineMajorityElementInSubarray;
+using DSAExperimentation.LeetCode.Solutions.QueriesOnNumberOfPointsInsideACircle;
+using DSAExperimentation.LeetCode.Solutions.RandomPointInNonOverlappingRectangles;
+using DSAExperimentation.LeetCode.Solutions.RangeFrequencyQueries;
+using DSAExperimentation.LeetCode.Solutions.ShortestSubarrayToBeRemovedToMakeArraySorted;
+using DSAExperimentation.LeetCode.Solutions.SmallestUniqueSubarray;
 using DSAExperimentation.LeetCode.Solutions.IPO;
 using DSAExperimentation.LeetCode.Solutions.KClosestPointsToOrigin;
 using DSAExperimentation.LeetCode.Solutions.KthLargestElement;
@@ -553,5 +565,17 @@ internal static class CuratedProblems
         typeof(SnapshotArraySolution),
         typeof(TimeBasedKeyValueStoreSolution),
         typeof(TwoSumIIInputArrayIsSortedSolution),
+        typeof(RandomPointInNonOverlappingRectanglesSolution),
+        typeof(QueriesOnNumberOfPointsInsideACircleSolution),
+        typeof(NumberOfFlowersInFullBloomSolution),
+        typeof(MinimumAbsoluteSumDifferenceSolution),
+        typeof(RangeFrequencyQueriesSolution),
+        typeof(LongestIncreasingSubsequenceSolution),
+        typeof(SmallestUniqueSubarraySolution),
+        typeof(LongestCommonSubpathSolution),
+        typeof(ShortestSubarrayToBeRemovedToMakeArraySortedSolution),
+        typeof(MaximumTotalBeautyOfTheGardensSolution),
+        typeof(OnlineMajorityElementInSubarraySolution),
+        typeof(FindServersThatHandledMostNumberOfRequestsSolution),
     ];
 }

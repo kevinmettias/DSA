@@ -25,6 +25,7 @@ internal static class OnlineMajorityElementInSubarraySolution
     // scripts run on (ARCHITECTURE 17.13).
     public static IMajorityChecker CreateByRangeTally(int[] arr) => new MajorityCheckerByRangeTally(arr);
 
+    [StrategyRoles(StrategyRole.Reference)]
     public static IMajorityChecker CreateByPositionIndex(int[] arr) => new MajorityCheckerByPositionIndex(arr);
 
     // The shared surface both strategies implement, so the test and benchmark

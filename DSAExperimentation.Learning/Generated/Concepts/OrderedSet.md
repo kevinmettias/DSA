@@ -234,6 +234,10 @@ strategies whose code reaches it, or both.
 
 ### Nearest value
 
+- **[Find Servers That Handled Most Number of Requests](../Problems/find-servers-that-handled-most-number-of-requests.md)** (`find-servers-that-handled-most-number-of-requests`)
+  - constraints: 1 <= k <= 10^5; 1 <= arrival.length, load.length <= 10^5; arrival.length == load.length; 1 <= arrival[i], load[i] <= 10^9; arrival is strictly increasing.
+  - `BusiestServersByFenwickCeilingAndHeap` [no role] — judged 170, differential 0, execution only 0, not applicable 0, skipped 7, failed 0
+
 - **[Minimum Absolute Difference Between Elements With Constraint](../Problems/minimum-absolute-difference-between-elements-with-constraint.md)** (`minimum-absolute-difference-between-elements-with-constraint`)
   - constraints: 1 <= nums.length <= 10^5; 1 <= nums[i] <= 10^9; 0 <= x < nums.length
   - `MinAbsoluteDifferenceByBstSlidingWindow` [no role] — judged 191, differential 0, execution only 0, not applicable 0, skipped 7, failed 0

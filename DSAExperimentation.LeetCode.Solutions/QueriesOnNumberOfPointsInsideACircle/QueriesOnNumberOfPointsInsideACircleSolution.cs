@@ -53,6 +53,7 @@ internal static class QueriesOnNumberOfPointsInsideACircleSolution
     // index range whose x falls in [qx - r, qx + r]. Everything outside that band is
     // already further than r away in x alone, so the (still necessary)
     // squared-distance test only ever runs on candidates.
+    [StrategyRoles(StrategyRole.Reference)]
     public static int[] CountPointsBySortedXPruning(int[][] points, int[][] queries)
     {
         var sortedPoints = points.OrderBy(point => point[XIndex]).ToArray();
