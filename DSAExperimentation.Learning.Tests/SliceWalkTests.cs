@@ -263,15 +263,27 @@ public sealed partial class SliceWalkTests
                 ("binary-tree-level-order-traversal", BinaryTreeFold.LevelProjection),
                 ("binary-tree-level-order-traversal-ii", BinaryTreeFold.LevelProjection),
                 ("binary-tree-right-side-view", BinaryTreeFold.LevelProjection),
+                ("populating-next-right-pointers-in-each-node", BinaryTreeFold.LevelProjection),
+                ("populating-next-right-pointers-in-each-node-ii", BinaryTreeFold.LevelProjection),
                 ("all-elements-in-two-binary-search-trees", BinaryTreeFold.InOrderProjection),
+                ("binary-search-tree-iterator", BinaryTreeFold.InOrderProjection),
                 ("convert-bst-to-greater-tree", BinaryTreeFold.InOrderProjection),
                 ("find-mode-in-binary-search-tree", BinaryTreeFold.InOrderProjection),
                 ("minimum-absolute-difference-in-bst", BinaryTreeFold.InOrderProjection),
+                ("recover-binary-search-tree", BinaryTreeFold.InOrderProjection),
+                ("delete-node-in-a-bst", BinaryTreeFold.BstOrderedRewrite),
                 ("insert-into-a-binary-search-tree", BinaryTreeFold.BstOrderedRewrite),
                 ("trim-a-binary-search-tree", BinaryTreeFold.BstOrderedRewrite),
                 ("find-elements-in-a-contaminated-binary-tree", BinaryTreeFold.TopDownDerivation),
+                ("balance-a-binary-search-tree", BinaryTreeFold.TraversalReconstruction),
+                ("construct-binary-search-tree-from-preorder-traversal", BinaryTreeFold.TraversalReconstruction),
+                ("construct-binary-tree-from-inorder-and-postorder-traversal", BinaryTreeFold.TraversalReconstruction),
                 ("construct-binary-tree-from-preorder-and-inorder-traversal", BinaryTreeFold.TraversalReconstruction),
-                ("convert-sorted-array-to-binary-search-tree", BinaryTreeFold.TraversalReconstruction)),
+                ("construct-binary-tree-from-preorder-and-postorder-traversal", BinaryTreeFold.TraversalReconstruction),
+                ("convert-sorted-array-to-binary-search-tree", BinaryTreeFold.TraversalReconstruction),
+                ("convert-sorted-list-to-binary-search-tree", BinaryTreeFold.TraversalReconstruction),
+                ("serialize-and-deserialize-binary-tree", BinaryTreeFold.SerializationRoundTrip),
+                ("serialize-and-deserialize-bst", BinaryTreeFold.SerializationRoundTrip)),
             ApplicationLinesOf(typeof(BinaryTreeFold)));
         Assert.Empty(Pages.Value[typeof(DagFold)].Applications);
         Assert.Empty(Pages.Value[typeof(GraphFold)].Applications);
@@ -379,6 +391,18 @@ public sealed partial class SliceWalkTests
             .Append("find-elements-in-a-contaminated-binary-tree")
             .Append("convert-sorted-array-to-binary-search-tree")
             .Append("construct-binary-tree-from-preorder-and-inorder-traversal")
+            .Append("populating-next-right-pointers-in-each-node")
+            .Append("populating-next-right-pointers-in-each-node-ii")
+            .Append("serialize-and-deserialize-binary-tree")
+            .Append("serialize-and-deserialize-bst")
+            .Append("delete-node-in-a-bst")
+            .Append("recover-binary-search-tree")
+            .Append("construct-binary-tree-from-inorder-and-postorder-traversal")
+            .Append("construct-binary-tree-from-preorder-and-postorder-traversal")
+            .Append("construct-binary-search-tree-from-preorder-traversal")
+            .Append("balance-a-binary-search-tree")
+            .Append("convert-sorted-list-to-binary-search-tree")
+            .Append("binary-search-tree-iterator")
             .Order(StringComparer.Ordinal)
             .ToList();
         var curatedSlugs = CuratedProblems.All

@@ -622,6 +622,18 @@ using DSAExperimentation.LeetCode.Solutions.OddEvenJump;
 using DSAExperimentation.LeetCode.Solutions.ConstructStringWithMinimumCost;
 using DSAExperimentation.LeetCode.Solutions.FindTheCountOfMonotonicPairsI;
 using DSAExperimentation.LeetCode.Solutions.FindTheCountOfMonotonicPairsII;
+using DSAExperimentation.LeetCode.Solutions.PopulatingNextRightPointersInEachNode;
+using DSAExperimentation.LeetCode.Solutions.PopulatingNextRightPointersInEachNodeII;
+using DSAExperimentation.LeetCode.Solutions.SerializeAndDeserializeBinaryTree;
+using DSAExperimentation.LeetCode.Solutions.SerializeAndDeserializeBST;
+using DSAExperimentation.LeetCode.Solutions.DeleteNodeInABST;
+using DSAExperimentation.LeetCode.Solutions.RecoverBinarySearchTree;
+using DSAExperimentation.LeetCode.Solutions.ConstructBinaryTreeFromInorderAndPostorderTraversal;
+using DSAExperimentation.LeetCode.Solutions.ConstructBinaryTreeFromPreorderAndPostorderTraversal;
+using DSAExperimentation.LeetCode.Solutions.ConstructBinarySearchTreeFromPreorderTraversal;
+using DSAExperimentation.LeetCode.Solutions.BalanceABinarySearchTree;
+using DSAExperimentation.LeetCode.Solutions.ConvertSortedListToBinarySearchTree;
+using DSAExperimentation.LeetCode.Solutions.BinarySearchTreeIterator;
 
 namespace DSAExperimentation.Learning.Model;
 
@@ -4777,6 +4789,90 @@ internal static class ProblemSpecializations
             typeof(FindTheCountOfMonotonicPairsIISolution),
             "ways(value) accumulates prefix sums of prior states for bounded arr1 + arr2 constraints",
             "Count monotonic array pairs modulo at scale"),
+        BinaryTreeVariationEntry(
+            typeof(PopulatingNextRightPointersInEachNodeSolution),
+            "Level-grouped traversal links consecutive nodes on each level to their right neighbor",
+            "Populate next-right pointers in a perfect binary tree",
+            "O(n) time, O(w) space",
+            "All nodes on a level must point to their immediate right neighbor, which level-order grouping tracks with the previous node as each level's values are visited.",
+            "Recursive two-child linking also works for perfect trees; a queue of level boundaries avoids storing whole levels."),
+        BinaryTreeVariationEntry(
+            typeof(PopulatingNextRightPointersInEachNodeIISolution),
+            "Level-grouped traversal links each node to its right neighbor across possibly missing children",
+            "Populate next-right pointers in an arbitrary binary tree",
+            "O(n) time, O(w) space",
+            "General trees have gaps, so tracking the last seen node per level during traversal correctly links right neighbors without assuming full levels.",
+            "Recursive level-pointer construction uses O(h) stack and needs careful child skipping; a queue per level is simpler and linear."),
+        BinaryTreeVariationEntry(
+            typeof(SerializeAndDeserializeBinaryTreeSolution),
+            "Serialize tree in level order with null markers and rebuild by queue from the same stream",
+            "Serialize and deserialize a binary tree to and from a string",
+            "O(n) time, O(n) space",
+            "A level-order stream with explicit null markers deterministically identifies every child slot, so queue-driven deserialization reconstructs the exact tree.",
+            "Preorder with null markers uses recursion for both directions; postorder/inorder pairs avoid null markers only when values are unique."),
+        BinaryTreeVariationEntry(
+            typeof(SerializeAndDeserializeBSTSolution),
+            "Preorder serialization of BST values and upper-bound recursion reconstruct the tree without null markers",
+            "Serialize and deserialize a binary search tree compactly",
+            "O(n) time, O(n) space",
+            "BST ordering replaces null markers: preorder values insert into bounded intervals, so upper-bound recursion knows where each subtree ends.",
+            "Standard binary-tree serialization with null markers also works but uses more space; inserting preorder values one by one is O(nh)."),
+        BinaryTreeVariationEntry(
+            typeof(DeleteNodeInABSTSolution),
+            "BST descent locates the key, then replaces a two-child node with its in-order successor and deletes that successor",
+            "Delete a key from a binary search tree",
+            "O(h) time, O(h) space",
+            "BST ordering confines the key to one root-to-node path, and replacing with the in-order successor preserves both subtree orderings.",
+            "Rebuilding from collected values is O(n log n) or O(n); iterative pointer relinking avoids recursion but follows the same structure."),
+        BinaryTreeVariationEntry(
+            typeof(RecoverBinarySearchTreeSolution),
+            "In-order traversal finds the two misplaced nodes by tracking adjacent descent inversions and swaps their values",
+            "Restore a BST where exactly two nodes were swapped",
+            "O(n) time, O(h) space",
+            "In a valid BST in-order is sorted, so two swapped values appear as one or two adjacent inversions that in-order traversal detects and swaps back.",
+            "Collecting sorted inorder values into an array locates the mismatch in O(n) extra space; recursive traversal uses only O(h) stack."),
+        BinaryTreeVariationEntry(
+            typeof(ConstructBinaryTreeFromInorderAndPostorderTraversalSolution),
+            "Postorder's last value is the root; its inorder index splits both sequences for recursive building",
+            "Rebuild a binary tree from inorder and postorder traversal sequences",
+            "O(n) time with an index map, O(n) space",
+            "Postorder provides each subtree root last and inorder divides left and right segments, so recursive splitting reconstructs the unique tree.",
+            "Linear scan of inorder per call is O(n^2); index map yields O(n) time with O(n) space."),
+        BinaryTreeVariationEntry(
+            typeof(ConstructBinaryTreeFromPreorderAndPostorderTraversalSolution),
+            "Preorder's first value is root; postorder locates the left subtree size to split both sequences",
+            "Rebuild a binary tree from preorder and postorder traversals of unique values",
+            "O(n) time with an index map, O(n) space",
+            "Preorder fixes roots first and postorder marks left-subtree ends, so locating the left root in postorder determines both segment sizes.",
+            "Index map removes repeated scans; linear scans per recursive call are O(n^2)."),
+        BinaryTreeVariationEntry(
+            typeof(ConstructBinarySearchTreeFromPreorderTraversalSolution),
+            "Preorder values form a BST via upper-bound recursion: keys below the parent bound build the left subtree, remaining keys build the right",
+            "Construct a binary search tree from its preorder traversal",
+            "O(n) time, O(h) space",
+            "Preorder of a BST is completely determined by value bounds, so each recursive call consumes keys until the upper bound is exceeded.",
+            "Repeated BST insertion is O(nh); an explicit stack of ancestor bounds also reconstructs in linear time."),
+        BinaryTreeVariationEntry(
+            typeof(BalanceABinarySearchTreeSolution),
+            "Collect BST nodes in-order into a sorted list, then build a height-balanced tree by midpoint recursion",
+            "Balance an arbitrary binary search tree",
+            "O(n) time, O(n) space",
+            "In-order gives sorted keys, and midpoint root selection recursively halves the ranges to guarantee balance.",
+            "Repeatedly extracting k-th smallest via subtree sizes balances in place with O(n log n) time and O(h) space, but is more complex."),
+        BinaryTreeVariationEntry(
+            typeof(ConvertSortedListToBinarySearchTreeSolution),
+            "Find each segment's midpoint node in the sorted linked list and recurse on left and right halves",
+            "Convert a sorted singly linked list into a height-balanced BST",
+            "O(n log n) time with midpoint scans, O(h) space",
+            "Midpoint recursion balances the tree, and linked-list midpoint walks split the sorted sequence without random access.",
+            "Converting to an array allows O(1) midpoint access for O(n) time; in-order simulation builds the tree in O(n) without extra storage."),
+        BinaryTreeVariationEntry(
+            typeof(BinarySearchTreeIteratorSolution),
+            "Maintain a stack of left-spine nodes; next pops one and descends its right child's left spine",
+            "Iterate a BST's values in increasing order with O(h) memory",
+            "O(1) amortized next, O(h) space",
+            "The smallest unvisited node is always the top of the left spine, so lazily descending only when needed streams the in-order traversal.",
+            "Collecting all values in-order up front uses O(n) memory; repeated successor searches would take O(h) per next."),
     ];
 
     internal static ProblemSpecialization? Of(Type solutionType) =>

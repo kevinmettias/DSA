@@ -77,6 +77,7 @@ problem is met twice from a recursion written by hand and a call into the librar
 
 ### BST ordered rewrite
 
+- [Delete Node in a BST](https://leetcode.com/problems/delete-node-in-a-bst/) · [study page](../Problems/delete-node-in-a-bst.md)
 - [Insert into a Binary Search Tree](https://leetcode.com/problems/insert-into-a-binary-search-tree/) · [study page](../Problems/insert-into-a-binary-search-tree.md)
 - [Trim a Binary Search Tree](https://leetcode.com/problems/trim-a-binary-search-tree/) · [study page](../Problems/trim-a-binary-search-tree.md)
 
@@ -99,9 +100,11 @@ problem is met twice from a recursion written by hand and a call into the librar
 ### In-order projection
 
 - [All Elements in Two Binary Search Trees](https://leetcode.com/problems/all-elements-in-two-binary-search-trees/) · [study page](../Problems/all-elements-in-two-binary-search-trees.md)
+- [Binary Search Tree Iterator](https://leetcode.com/problems/binary-search-tree-iterator/) · [study page](../Problems/binary-search-tree-iterator.md)
 - [Convert BST to Greater Tree](https://leetcode.com/problems/convert-bst-to-greater-tree/) · [study page](../Problems/convert-bst-to-greater-tree.md)
 - [Find Mode in Binary Search Tree](https://leetcode.com/problems/find-mode-in-binary-search-tree/) · [study page](../Problems/find-mode-in-binary-search-tree.md)
 - [Minimum Absolute Difference in BST](https://leetcode.com/problems/minimum-absolute-difference-in-bst/) · [study page](../Problems/minimum-absolute-difference-in-bst.md)
+- [Recover Binary Search Tree](https://leetcode.com/problems/recover-binary-search-tree/) · [study page](../Problems/recover-binary-search-tree.md)
 
 ### Include/exclude optimum
 
@@ -112,11 +115,18 @@ problem is met twice from a recursion written by hand and a call into the librar
 - [Binary Tree Level Order Traversal](https://leetcode.com/problems/binary-tree-level-order-traversal/) · [study page](../Problems/binary-tree-level-order-traversal.md)
 - [Binary Tree Level Order Traversal II](https://leetcode.com/problems/binary-tree-level-order-traversal-ii/) · [study page](../Problems/binary-tree-level-order-traversal-ii.md)
 - [Binary Tree Right Side View](https://leetcode.com/problems/binary-tree-right-side-view/) · [study page](../Problems/binary-tree-right-side-view.md)
+- [Populating Next Right Pointers in Each Node](https://leetcode.com/problems/populating-next-right-pointers-in-each-node/) · [study page](../Problems/populating-next-right-pointers-in-each-node.md)
+- [Populating Next Right Pointers in Each Node II](https://leetcode.com/problems/populating-next-right-pointers-in-each-node-ii/) · [study page](../Problems/populating-next-right-pointers-in-each-node-ii.md)
 
 ### Root-path summary
 
 - [Count Good Nodes in Binary Tree](https://leetcode.com/problems/count-good-nodes-in-binary-tree/) · [study page](../Problems/count-good-nodes-in-binary-tree.md)
 - [Path Sum III](https://leetcode.com/problems/path-sum-iii/) · [study page](../Problems/path-sum-iii.md)
+
+### Serialization round trip
+
+- [Serialize and Deserialize BST](https://leetcode.com/problems/serialize-and-deserialize-bst/) · [study page](../Problems/serialize-and-deserialize-bst.md)
+- [Serialize and Deserialize Binary Tree](https://leetcode.com/problems/serialize-and-deserialize-binary-tree/) · [study page](../Problems/serialize-and-deserialize-binary-tree.md)
 
 ### Shape rewrite
 
@@ -138,8 +148,13 @@ problem is met twice from a recursion written by hand and a call into the librar
 
 ### Traversal reconstruction
 
+- [Balance a Binary Search Tree](https://leetcode.com/problems/balance-a-binary-search-tree/) · [study page](../Problems/balance-a-binary-search-tree.md)
+- [Construct Binary Search Tree from Preorder Traversal](https://leetcode.com/problems/construct-binary-search-tree-from-preorder-traversal/) · [study page](../Problems/construct-binary-search-tree-from-preorder-traversal.md)
+- [Construct Binary Tree from Inorder and Postorder Traversal](https://leetcode.com/problems/construct-binary-tree-from-inorder-and-postorder-traversal/) · [study page](../Problems/construct-binary-tree-from-inorder-and-postorder-traversal.md)
 - [Construct Binary Tree from Preorder and Inorder Traversal](https://leetcode.com/problems/construct-binary-tree-from-preorder-and-inorder-traversal/) · [study page](../Problems/construct-binary-tree-from-preorder-and-inorder-traversal.md)
+- [Construct Binary Tree from Preorder and Postorder Traversal](https://leetcode.com/problems/construct-binary-tree-from-preorder-and-postorder-traversal/) · [study page](../Problems/construct-binary-tree-from-preorder-and-postorder-traversal.md)
 - [Convert Sorted Array to Binary Search Tree](https://leetcode.com/problems/convert-sorted-array-to-binary-search-tree/) · [study page](../Problems/convert-sorted-array-to-binary-search-tree.md)
+- [Convert Sorted List to Binary Search Tree](https://leetcode.com/problems/convert-sorted-list-to-binary-search-tree/) · [study page](../Problems/convert-sorted-list-to-binary-search-tree.md)
 
 ## Practice
 

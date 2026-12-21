@@ -167,4 +167,12 @@ internal sealed record BinaryTreeFold : Concept
         Title = "Traversal reconstruction",
         Change = "a root chosen from one traversal splits the other into left and right segments, rebuilding both subtrees recursively",
     };
+
+    // The fold writes a tree into a linear encoding and reconstructs the identical tree from that encoding.
+    public static Variation SerializationRoundTrip { get; } = new()
+    {
+        Concept = typeof(BinaryTreeFold),
+        Title = "Serialization round trip",
+        Change = "a traversal with null markers encodes the tree linearly and the same recursion rebuilds the exact tree from the encoding",
+    };
 }

@@ -289,6 +289,10 @@ strategies whose code reaches it, or both.
 
 ### BST ordered rewrite
 
+- **[Delete Node in a BST](../Problems/delete-node-in-a-bst.md)** (`delete-node-in-a-bst`)
+  - constraints: The number of nodes in the tree is in the range [0, 10^4].; -10^5 <= Node.val <= 10^5; Each node has a unique value.; root is a valid binary search tree.; -10^5 <= key <= 10^5
+  - `DeleteByBinarySearchTreeDelete` [no role] — judged 59, differential 0, execution only 0, not applicable 0, skipped 77, failed 0
+
 - **[Insert into a Binary Search Tree](../Problems/insert-into-a-binary-search-tree.md)** (`insert-into-a-binary-search-tree`)
   - constraints: The number of nodes in the tree will be in the range [0, 10^4].; -10^8 <= Node.val <= 10^8; All the values Node.val are unique.; -10^8 <= val <= 10^8; It's guaranteed that val does not exist in the original BST.
   - `InsertByBstInsert` [no role] — judged 58, differential 0, execution only 0, not applicable 0, skipped 32, failed 0
@@ -347,6 +351,10 @@ strategies whose code reaches it, or both.
   - constraints: The number of nodes in each tree is in the range [0, 5000].; -10^5 <= Node.val <= 10^5
   - `GetAllElementsByInOrderMerge` [no role] — judged 48, differential 0, execution only 0, not applicable 0, skipped 46, failed 0
 
+- **[Binary Search Tree Iterator](../Problems/binary-search-tree-iterator.md)** (`binary-search-tree-iterator`)
+  - constraints: The number of nodes in the tree is in the range [1, 10^5].; 0 <= Node.val <= 10^6; At most 10^5 calls will be made to hasNext, and next.
+  - `CreateByLeftSpineStack` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 - **[Convert BST to Greater Tree](../Problems/convert-bst-to-greater-tree.md)** (`convert-bst-to-greater-tree`)
   - constraints: The number of nodes in the tree is in the range [0, 10^4].; -10^4 <= Node.val <= 10^4; All the values in the tree are unique.; root is guaranteed to be a valid binary search tree.
   - `ConvertByReverseInOrder` [no role] — judged 97, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
@@ -358,6 +366,10 @@ strategies whose code reaches it, or both.
 - **[Minimum Absolute Difference in BST](../Problems/minimum-absolute-difference-in-bst.md)** (`minimum-absolute-difference-in-bst`)
   - constraints: The number of nodes in the tree is in the range [2, 10^4].; 0 <= Node.val <= 10^5
   - `GetMinimumDifferenceByInOrderHooks` [no role] — judged 87, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Recover Binary Search Tree](../Problems/recover-binary-search-tree.md)** (`recover-binary-search-tree`)
+  - constraints: The number of nodes in the tree is in the range [2, 1000].; -2^31 <= Node.val <= 2^31 - 1
+  - `RecoverByInOrderHooks` [no role] — judged 2, differential 63, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Include/exclude optimum
 
@@ -380,6 +392,14 @@ strategies whose code reaches it, or both.
   - constraints: The number of nodes in the tree is in the range [0, 100].; -100 <= Node.val <= 100
   - `RightSideViewByLevelGroupedTraversal` [no role] — judged 93, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+- **[Populating Next Right Pointers in Each Node](../Problems/populating-next-right-pointers-in-each-node.md)** (`populating-next-right-pointers-in-each-node`)
+  - constraints: The number of nodes in the tree is in the range [0, 2^12 - 1].; -1000 <= Node.val <= 1000
+  - `ConnectByLevelGroupedTraversal` [no role] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Populating Next Right Pointers in Each Node II](../Problems/populating-next-right-pointers-in-each-node-ii.md)** (`populating-next-right-pointers-in-each-node-ii`)
+  - constraints: The number of nodes in the tree is in the range [0, 6000].; -100 <= Node.val <= 100
+  - `ConnectByLevelGroupedTraversal` [no role] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 ### Root-path summary
 
 - **[Count Good Nodes in Binary Tree](../Problems/count-good-nodes-in-binary-tree.md)** (`count-good-nodes-in-binary-tree`)
@@ -389,6 +409,16 @@ strategies whose code reaches it, or both.
 - **[Path Sum III](../Problems/path-sum-iii.md)** (`path-sum-iii`)
   - constraints: The number of nodes in the tree is in the range [0, 1000].; -10^9 <= Node.val <= 10^9; -1000 <= targetSum <= 1000
   - `PathSumByPrefixSumHashMap` [no role] — judged 68, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+### Serialization round trip
+
+- **[Serialize and Deserialize BST](../Problems/serialize-and-deserialize-bst.md)** (`serialize-and-deserialize-bst`)
+  - constraints: The number of nodes in the tree is in the range [0, 10^4].; 0 <= Node.val <= 10^4; The input tree is guaranteed to be a binary search tree.
+  - `RoundTripByPreOrderValues` [no role] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Serialize and Deserialize Binary Tree](../Problems/serialize-and-deserialize-binary-tree.md)** (`serialize-and-deserialize-binary-tree`)
+  - constraints: The number of nodes in the tree is in the range [0, 10^4].; -1000 <= Node.val <= 1000
+  - `RoundTripByQueue` [no role] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Shape rewrite
 
@@ -424,13 +454,33 @@ strategies whose code reaches it, or both.
 
 ### Traversal reconstruction
 
+- **[Balance a Binary Search Tree](../Problems/balance-a-binary-search-tree.md)** (`balance-a-binary-search-tree`)
+  - constraints: The number of nodes in the tree is in the range [1, 10^4].; 1 <= Node.val <= 10^5
+  - `BalanceByInOrderTraversal` [no role] — judged 66, differential 2, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Construct Binary Search Tree from Preorder Traversal](../Problems/construct-binary-search-tree-from-preorder-traversal.md)** (`construct-binary-search-tree-from-preorder-traversal`)
+  - constraints: 1 <= preorder.length <= 100; 1 <= preorder[i] <= 1000; All the values of preorder are unique.
+  - `BstFromPreorderByUpperBoundRecursion` [no role] — judged 64, differential 0, execution only 0, not applicable 0, skipped 30, failed 0
+
+- **[Construct Binary Tree from Inorder and Postorder Traversal](../Problems/construct-binary-tree-from-inorder-and-postorder-traversal.md)** (`construct-binary-tree-from-inorder-and-postorder-traversal`)
+  - constraints: 1 <= inorder.length <= 3000; postorder.length == inorder.length; -3000 <= inorder[i], postorder[i] <= 3000; inorder and postorder consist of unique values.; Each value of postorder also appears in inorder.; inorder is guaranteed to be the inorder traversal of the tree.; postorder is guaranteed to be the postorder traversal of the tree.
+  - `BuildByPostorderIndexMap` [no role] — judged 42, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 - **[Construct Binary Tree from Preorder and Inorder Traversal](../Problems/construct-binary-tree-from-preorder-and-inorder-traversal.md)** (`construct-binary-tree-from-preorder-and-inorder-traversal`)
   - constraints: 1 <= preorder.length <= 3000; inorder.length == preorder.length; -3000 <= preorder[i], inorder[i] <= 3000; preorder and inorder consist of unique values.; Each value of inorder also appears in preorder.; preorder is guaranteed to be the preorder traversal of the tree.; inorder is guaranteed to be the inorder traversal of the tree.
   - `BuildByPreorderIndexMap` [no role] — judged 61, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+- **[Construct Binary Tree from Preorder and Postorder Traversal](../Problems/construct-binary-tree-from-preorder-and-postorder-traversal.md)** (`construct-binary-tree-from-preorder-and-postorder-traversal`)
+  - constraints: 1 <= preorder.length <= 30; 1 <= preorder[i] <= preorder.length; All the values of preorder are unique.; postorder.length == preorder.length; 1 <= postorder[i] <= postorder.length; All the values of postorder are unique.; It is guaranteed that preorder and postorder are the preorder traversal and postorder traversal of the same binary tree.
+  - `BuildByPostorderIndexMap` [no role] — judged 29, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 - **[Convert Sorted Array to Binary Search Tree](../Problems/convert-sorted-array-to-binary-search-tree.md)** (`convert-sorted-array-to-binary-search-tree`)
   - constraints: 1 <= nums.length <= 10^4; -10^4 <= nums[i] <= 10^4; nums is sorted in a strictly increasing order.
   - `BuildByMidpointRecursion` [no role] — judged 69, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Convert Sorted List to Binary Search Tree](../Problems/convert-sorted-list-to-binary-search-tree.md)** (`convert-sorted-list-to-binary-search-tree`)
+  - constraints: The number of nodes in head is in the range [0, 2 * 10^4].; -10^5 <= Node.val <= 10^5
+  - `BuildByMidpointRecursion` [no role] — judged 70, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Proposed applications
 

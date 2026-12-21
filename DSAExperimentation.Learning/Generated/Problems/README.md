@@ -51,15 +51,22 @@ Each shared computation is stated once; every problem under it changes one aspec
 ### Binary-tree structural fold over linked binary nodes
 
 - [All Elements in Two Binary Search Trees](all-elements-in-two-binary-search-trees.md) — Return the sorted values of two BSTs combined
+- [Balance a Binary Search Tree](balance-a-binary-search-tree.md) — Balance an arbitrary binary search tree
 - [Balanced Binary Tree](balanced-binary-tree.md) — Add a balance predicate
+- [Binary Search Tree Iterator](binary-search-tree-iterator.md) — Iterate a BST's values in increasing order with O(h) memory
 - [Binary Tree Level Order Traversal](binary-tree-level-order-traversal.md) — Return binary tree node values grouped by depth
 - [Binary Tree Level Order Traversal II](binary-tree-level-order-traversal-ii.md) — Return binary tree node values grouped by depth from bottom to top
 - [Binary Tree Maximum Path Sum](binary-tree-maximum-path-sum.md) — Return weighted gain and best path
 - [Binary Tree Right Side View](binary-tree-right-side-view.md) — Return the rightmost node value at every depth of a binary tree
+- [Construct Binary Search Tree from Preorder Traversal](construct-binary-search-tree-from-preorder-traversal.md) — Construct a binary search tree from its preorder traversal
+- [Construct Binary Tree from Inorder and Postorder Traversal](construct-binary-tree-from-inorder-and-postorder-traversal.md) — Rebuild a binary tree from inorder and postorder traversal sequences
 - [Construct Binary Tree from Preorder and Inorder Traversal](construct-binary-tree-from-preorder-and-inorder-traversal.md) — Rebuild a binary tree from preorder and inorder traversal sequences
+- [Construct Binary Tree from Preorder and Postorder Traversal](construct-binary-tree-from-preorder-and-postorder-traversal.md) — Rebuild a binary tree from preorder and postorder traversals of unique values
 - [Convert BST to Greater Tree](convert-bst-to-greater-tree.md) — Replace every BST value by the sum of all values greater than or equal to it
 - [Convert Sorted Array to Binary Search Tree](convert-sorted-array-to-binary-search-tree.md) — Convert a sorted array into a height-balanced binary search tree
+- [Convert Sorted List to Binary Search Tree](convert-sorted-list-to-binary-search-tree.md) — Convert a sorted singly linked list into a height-balanced BST
 - [Count Good Nodes in Binary Tree](count-good-nodes-in-binary-tree.md) — Count nodes whose entire root path has no larger value
+- [Delete Node in a BST](delete-node-in-a-bst.md) — Delete a key from a binary search tree
 - [Diameter of Binary Tree](diameter-of-binary-tree.md) — Return height and best diameter
 - [Find Elements in a Contaminated Binary Tree](find-elements-in-a-contaminated-binary-tree.md) — Recover a contaminated binary tree's values and answer membership queries
 - [Find Mode in Binary Search Tree](find-mode-in-binary-search-tree.md) — Find all modes of a binary search tree
@@ -75,9 +82,14 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Minimum Absolute Difference in BST](minimum-absolute-difference-in-bst.md) — Find the minimum absolute difference between any two keys in a BST
 - [Minimum Depth of Binary Tree](minimum-depth-of-binary-tree.md) — Change missing-child semantics and combine operation
 - [Path Sum III](path-sum-iii.md) — Count downward paths in a tree whose node values sum to the target
+- [Populating Next Right Pointers in Each Node](populating-next-right-pointers-in-each-node.md) — Populate next-right pointers in a perfect binary tree
+- [Populating Next Right Pointers in Each Node II](populating-next-right-pointers-in-each-node-ii.md) — Populate next-right pointers in an arbitrary binary tree
 - [Range Sum of BST](range-sum-of-bst.md) — Sum values of all BST nodes in an inclusive value range
+- [Recover Binary Search Tree](recover-binary-search-tree.md) — Restore a BST where exactly two nodes were swapped
 - [Same Tree](same-tree.md) — Decide whether two binary trees have identical structure and values
 - [Search in a Binary Search Tree](search-in-a-binary-search-tree.md) — Find the node with a given value in a binary search tree
+- [Serialize and Deserialize BST](serialize-and-deserialize-bst.md) — Serialize and deserialize a binary search tree compactly
+- [Serialize and Deserialize Binary Tree](serialize-and-deserialize-binary-tree.md) — Serialize and deserialize a binary tree to and from a string
 - [Smallest Subtree with all the Deepest Nodes](smallest-subtree-with-all-the-deepest-nodes.md) — Find the smallest subtree containing every deepest node
 - [Subtree of Another Tree](subtree-of-another-tree.md) — Decide whether one binary tree appears as a subtree of another
 - [Trim a Binary Search Tree](trim-a-binary-search-tree.md) — Trim a BST so every remaining value lies in [low, high]
@@ -701,6 +713,7 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [All Paths From Source to Target](all-paths-from-source-to-target.md) (`all-paths-from-source-to-target`) · takes [Backtracking search](../Concepts/BacktrackingSearch.md) / Every solution
 - [All Possible Full Binary Trees](all-possible-full-binary-trees.md) (`all-possible-full-binary-trees`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Alternating Groups III](alternating-groups-iii.md) (`alternating-groups-iii`) · takes [Range aggregation](../Concepts/RangeAggregation.md) / Low-bit blocks
+- [Balance a Binary Search Tree](balance-a-binary-search-tree.md) (`balance-a-binary-search-tree`) · takes [Binary-tree fold](../Concepts/BinaryTreeFold.md) / Traversal reconstruction
 - [Balanced Binary Tree](balanced-binary-tree.md) (`balanced-binary-tree`) · takes [Binary-tree fold](../Concepts/BinaryTreeFold.md) / Balanced verdict
 - [Beautiful Arrangement](beautiful-arrangement.md) (`beautiful-arrangement`) · takes [Backtracking search](../Concepts/BacktrackingSearch.md) / Every solution
 - [Beautiful Array](beautiful-array.md) (`beautiful-array`) · takes [Backtracking search](../Concepts/BacktrackingSearch.md) / First solution
@@ -711,6 +724,7 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Best Time to Buy and Sell Stock V](best-time-to-buy-and-sell-stock-v.md) (`best-time-to-buy-and-sell-stock-v`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Best Time to Buy and Sell Stock with Cooldown](best-time-to-buy-and-sell-stock-with-cooldown.md) (`best-time-to-buy-and-sell-stock-with-cooldown`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Best Time to Buy and Sell Stock with Transaction Fee](best-time-to-buy-and-sell-stock-with-transaction-fee.md) (`best-time-to-buy-and-sell-stock-with-transaction-fee`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
+- [Binary Search Tree Iterator](binary-search-tree-iterator.md) (`binary-search-tree-iterator`) · takes [Binary-tree fold](../Concepts/BinaryTreeFold.md) / In-order projection
 - [Binary Tree Level Order Traversal](binary-tree-level-order-traversal.md) (`binary-tree-level-order-traversal`) · takes [Binary-tree fold](../Concepts/BinaryTreeFold.md) / Level projection
 - [Binary Tree Level Order Traversal II](binary-tree-level-order-traversal-ii.md) (`binary-tree-level-order-traversal-ii`) · takes [Binary-tree fold](../Concepts/BinaryTreeFold.md) / Level projection
 - [Binary Tree Maximum Path Sum](binary-tree-maximum-path-sum.md) (`binary-tree-maximum-path-sum`) · takes [Binary-tree fold](../Concepts/BinaryTreeFold.md) / Bent path extremum
@@ -748,7 +762,10 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Concatenated Divisibility](concatenated-divisibility.md) (`concatenated-divisibility`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Concatenated Words](concatenated-words.md) (`concatenated-words`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states; [Prefix key index](../Concepts/PrefixKeyIndex.md) / Dense slots
 - [Constrained Subsequence Sum](constrained-subsequence-sum.md) (`constrained-subsequence-sum`) · takes [Candidate dominance](../Concepts/CandidateDominance.md) / Window maximum
+- [Construct Binary Search Tree from Preorder Traversal](construct-binary-search-tree-from-preorder-traversal.md) (`construct-binary-search-tree-from-preorder-traversal`) · takes [Binary-tree fold](../Concepts/BinaryTreeFold.md) / Traversal reconstruction
+- [Construct Binary Tree from Inorder and Postorder Traversal](construct-binary-tree-from-inorder-and-postorder-traversal.md) (`construct-binary-tree-from-inorder-and-postorder-traversal`) · takes [Binary-tree fold](../Concepts/BinaryTreeFold.md) / Traversal reconstruction
 - [Construct Binary Tree from Preorder and Inorder Traversal](construct-binary-tree-from-preorder-and-inorder-traversal.md) (`construct-binary-tree-from-preorder-and-inorder-traversal`) · takes [Binary-tree fold](../Concepts/BinaryTreeFold.md) / Traversal reconstruction
+- [Construct Binary Tree from Preorder and Postorder Traversal](construct-binary-tree-from-preorder-and-postorder-traversal.md) (`construct-binary-tree-from-preorder-and-postorder-traversal`) · takes [Binary-tree fold](../Concepts/BinaryTreeFold.md) / Traversal reconstruction
 - [Construct Quad Tree](construct-quad-tree.md) (`construct-quad-tree`) · takes [Range aggregation](../Concepts/RangeAggregation.md) / Low-bit blocks
 - [Construct String with Minimum Cost](construct-string-with-minimum-cost.md) (`construct-string-with-minimum-cost`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Contain Virus](contain-virus.md) (`contain-virus`) · takes [Frontier exploration](../Concepts/FrontierExploration.md) / Depth order
@@ -757,6 +774,7 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Continuous Subarrays](continuous-subarrays.md) (`continuous-subarrays`) · takes [Candidate dominance](../Concepts/CandidateDominance.md) / Paired extrema
 - [Convert BST to Greater Tree](convert-bst-to-greater-tree.md) (`convert-bst-to-greater-tree`) · takes [Binary-tree fold](../Concepts/BinaryTreeFold.md) / In-order projection
 - [Convert Sorted Array to Binary Search Tree](convert-sorted-array-to-binary-search-tree.md) (`convert-sorted-array-to-binary-search-tree`) · takes [Binary-tree fold](../Concepts/BinaryTreeFold.md) / Traversal reconstruction
+- [Convert Sorted List to Binary Search Tree](convert-sorted-list-to-binary-search-tree.md) (`convert-sorted-list-to-binary-search-tree`) · takes [Binary-tree fold](../Concepts/BinaryTreeFold.md) / Traversal reconstruction
 - [Count All Possible Routes](count-all-possible-routes.md) (`count-all-possible-routes`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Count All Valid Pickup and Delivery Options](count-all-valid-pickup-and-delivery-options.md) (`count-all-valid-pickup-and-delivery-options`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Count Bowl Subarrays](count-bowl-subarrays.md) (`count-bowl-subarrays`) · takes [Candidate dominance](../Concepts/CandidateDominance.md) / Next-greater resolution
@@ -803,6 +821,7 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Data Stream as Disjoint Intervals](data-stream-as-disjoint-intervals.md) (`data-stream-as-disjoint-intervals`) · takes [Ordered set](../Concepts/OrderedSet.md) / Nearest value
 - [Decode Ways](decode-ways.md) (`decode-ways`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Decode Ways II](decode-ways-ii.md) (`decode-ways-ii`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
+- [Delete Node in a BST](delete-node-in-a-bst.md) (`delete-node-in-a-bst`) · takes [Binary-tree fold](../Concepts/BinaryTreeFold.md) / BST ordered rewrite
 - [Delivering Boxes from Storage to Ports](delivering-boxes-from-storage-to-ports.md) (`delivering-boxes-from-storage-to-ports`) · takes [Candidate dominance](../Concepts/CandidateDominance.md) / Window minimum
 - [Design a Food Rating System](design-a-food-rating-system.md) (`design-a-food-rating-system`) · takes [Priority queue](../Concepts/PriorityQueue.md) / Lazy removal
 - [Design a Number Container System](design-a-number-container-system.md) (`design-a-number-container-system`) · takes [Priority queue](../Concepts/PriorityQueue.md) / Lazy removal
@@ -1169,6 +1188,8 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Permutation Sequence](permutation-sequence.md) (`permutation-sequence`) · takes [Backtracking search](../Concepts/BacktrackingSearch.md) / First solution
 - [Permutations](permutations.md) (`permutations`) · takes [Backtracking search](../Concepts/BacktrackingSearch.md) / Every solution
 - [Permutations II](permutations-ii.md) (`permutations-ii`) · takes [Backtracking search](../Concepts/BacktrackingSearch.md) / Every solution
+- [Populating Next Right Pointers in Each Node](populating-next-right-pointers-in-each-node.md) (`populating-next-right-pointers-in-each-node`) · takes [Binary-tree fold](../Concepts/BinaryTreeFold.md) / Level projection
+- [Populating Next Right Pointers in Each Node II](populating-next-right-pointers-in-each-node-ii.md) (`populating-next-right-pointers-in-each-node-ii`) · takes [Binary-tree fold](../Concepts/BinaryTreeFold.md) / Level projection
 - [Possible Bipartition](possible-bipartition.md) (`possible-bipartition`) · takes [Frontier exploration](../Concepts/FrontierExploration.md) / Depth order
 - [Power Grid Maintenance](power-grid-maintenance.md) (`power-grid-maintenance`) · takes [Equivalence partition](../Concepts/PartitionMaintenance.md) / Dense identities; [Priority queue](../Concepts/PriorityQueue.md) / Lazy removal
 - [Predict the Winner](predict-the-winner.md) (`predict-the-winner`) · takes [Adversarial search](../Concepts/AdversarialSearch.md) / Exhaustive value; [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
@@ -1189,6 +1210,7 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Reachable Nodes In Subdivided Graph](reachable-nodes-in-subdivided-graph.md) (`reachable-nodes-in-subdivided-graph`) · takes [Shortest-path relaxation](../Concepts/ShortestPathRelaxation.md) / Priority relaxation
 - [Reachable Nodes With Restrictions](reachable-nodes-with-restrictions.md) (`reachable-nodes-with-restrictions`) · takes [Frontier exploration](../Concepts/FrontierExploration.md) / Depth order
 - [Reconstruct Itinerary](reconstruct-itinerary.md) (`reconstruct-itinerary`) · takes [Frontier exploration](../Concepts/FrontierExploration.md) / Depth order
+- [Recover Binary Search Tree](recover-binary-search-tree.md) (`recover-binary-search-tree`) · takes [Binary-tree fold](../Concepts/BinaryTreeFold.md) / In-order projection
 - [Redundant Connection](redundant-connection.md) (`redundant-connection`) · takes [Equivalence partition](../Concepts/PartitionMaintenance.md) / Dense identities
 - [Redundant Connection II](redundant-connection-ii.md) (`redundant-connection-ii`) · takes [Equivalence partition](../Concepts/PartitionMaintenance.md) / Dense identities
 - [Regions Cut By Slashes](regions-cut-by-slashes.md) (`regions-cut-by-slashes`) · takes [Equivalence partition](../Concepts/PartitionMaintenance.md) / Dense identities
@@ -1218,6 +1240,8 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Select Cells in Grid With Maximum Score](select-cells-in-grid-with-maximum-score.md) (`select-cells-in-grid-with-maximum-score`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Selling Pieces of Wood](selling-pieces-of-wood.md) (`selling-pieces-of-wood`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Sequentially Ordinal Rank Tracker](sequentially-ordinal-rank-tracker.md) (`sequentially-ordinal-rank-tracker`) · takes [Priority queue](../Concepts/PriorityQueue.md) / Two-sided balance
+- [Serialize and Deserialize Binary Tree](serialize-and-deserialize-binary-tree.md) (`serialize-and-deserialize-binary-tree`) · takes [Binary-tree fold](../Concepts/BinaryTreeFold.md) / Serialization round trip
+- [Serialize and Deserialize BST](serialize-and-deserialize-bst.md) (`serialize-and-deserialize-bst`) · takes [Binary-tree fold](../Concepts/BinaryTreeFold.md) / Serialization round trip
 - [Shopping Offers](shopping-offers.md) (`shopping-offers`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Short Encoding of Words](short-encoding-of-words.md) (`short-encoding-of-words`) · takes [Suffix text index](../Concepts/SuffixTextIndex.md) / Reversed word trie
 - [Shortest Matching Substring](shortest-matching-substring.md) (`shortest-matching-substring`) · takes [Suffix text index](../Concepts/SuffixTextIndex.md) / Prefix-function borders

@@ -596,6 +596,18 @@ using DSAExperimentation.LeetCode.Solutions.OddEvenJump;
 using DSAExperimentation.LeetCode.Solutions.ConstructStringWithMinimumCost;
 using DSAExperimentation.LeetCode.Solutions.FindTheCountOfMonotonicPairsI;
 using DSAExperimentation.LeetCode.Solutions.FindTheCountOfMonotonicPairsII;
+using DSAExperimentation.LeetCode.Solutions.PopulatingNextRightPointersInEachNode;
+using DSAExperimentation.LeetCode.Solutions.PopulatingNextRightPointersInEachNodeII;
+using DSAExperimentation.LeetCode.Solutions.SerializeAndDeserializeBinaryTree;
+using DSAExperimentation.LeetCode.Solutions.SerializeAndDeserializeBST;
+using DSAExperimentation.LeetCode.Solutions.DeleteNodeInABST;
+using DSAExperimentation.LeetCode.Solutions.RecoverBinarySearchTree;
+using DSAExperimentation.LeetCode.Solutions.ConstructBinaryTreeFromInorderAndPostorderTraversal;
+using DSAExperimentation.LeetCode.Solutions.ConstructBinaryTreeFromPreorderAndPostorderTraversal;
+using DSAExperimentation.LeetCode.Solutions.ConstructBinarySearchTreeFromPreorderTraversal;
+using DSAExperimentation.LeetCode.Solutions.BalanceABinarySearchTree;
+using DSAExperimentation.LeetCode.Solutions.ConvertSortedListToBinarySearchTree;
+using DSAExperimentation.LeetCode.Solutions.BinarySearchTreeIterator;
 using DSAExperimentation.LeetCode.Solutions.IPO;
 using DSAExperimentation.LeetCode.Solutions.KClosestPointsToOrigin;
 using DSAExperimentation.LeetCode.Solutions.KthLargestElement;
@@ -1235,5 +1247,17 @@ internal static class CuratedProblems
         typeof(ConstructStringWithMinimumCostSolution),
         typeof(FindTheCountOfMonotonicPairsISolution),
         typeof(FindTheCountOfMonotonicPairsIISolution),
+        typeof(PopulatingNextRightPointersInEachNodeSolution),
+        typeof(PopulatingNextRightPointersInEachNodeIISolution),
+        typeof(SerializeAndDeserializeBinaryTreeSolution),
+        typeof(SerializeAndDeserializeBSTSolution),
+        typeof(DeleteNodeInABSTSolution),
+        typeof(RecoverBinarySearchTreeSolution),
+        typeof(ConstructBinaryTreeFromInorderAndPostorderTraversalSolution),
+        typeof(ConstructBinaryTreeFromPreorderAndPostorderTraversalSolution),
+        typeof(ConstructBinarySearchTreeFromPreorderTraversalSolution),
+        typeof(BalanceABinarySearchTreeSolution),
+        typeof(ConvertSortedListToBinarySearchTreeSolution),
+        typeof(BinarySearchTreeIteratorSolution),
     ];
 }

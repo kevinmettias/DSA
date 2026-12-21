@@ -596,6 +596,18 @@ using DSAExperimentation.LeetCode.Solutions.OddEvenJump;
 using DSAExperimentation.LeetCode.Solutions.ConstructStringWithMinimumCost;
 using DSAExperimentation.LeetCode.Solutions.FindTheCountOfMonotonicPairsI;
 using DSAExperimentation.LeetCode.Solutions.FindTheCountOfMonotonicPairsII;
+using DSAExperimentation.LeetCode.Solutions.PopulatingNextRightPointersInEachNode;
+using DSAExperimentation.LeetCode.Solutions.PopulatingNextRightPointersInEachNodeII;
+using DSAExperimentation.LeetCode.Solutions.SerializeAndDeserializeBinaryTree;
+using DSAExperimentation.LeetCode.Solutions.SerializeAndDeserializeBST;
+using DSAExperimentation.LeetCode.Solutions.DeleteNodeInABST;
+using DSAExperimentation.LeetCode.Solutions.RecoverBinarySearchTree;
+using DSAExperimentation.LeetCode.Solutions.ConstructBinaryTreeFromInorderAndPostorderTraversal;
+using DSAExperimentation.LeetCode.Solutions.ConstructBinaryTreeFromPreorderAndPostorderTraversal;
+using DSAExperimentation.LeetCode.Solutions.ConstructBinarySearchTreeFromPreorderTraversal;
+using DSAExperimentation.LeetCode.Solutions.BalanceABinarySearchTree;
+using DSAExperimentation.LeetCode.Solutions.ConvertSortedListToBinarySearchTree;
+using DSAExperimentation.LeetCode.Solutions.BinarySearchTreeIterator;
 using DSAExperimentation.LeetCode.Solutions.IPO;
 using DSAExperimentation.LeetCode.Solutions.KClosestPointsToOrigin;
 using DSAExperimentation.LeetCode.Solutions.KthLargestElement;
@@ -2192,6 +2204,30 @@ internal static class CuratedProblemApplications
         "DSAExperimentation.LeetCode.Solutions/FindTheCountOfMonotonicPairsI/FindTheCountOfMonotonicPairsISolution.cs";
     private const string MonotonicPairsIISource =
         "DSAExperimentation.LeetCode.Solutions/FindTheCountOfMonotonicPairsII/FindTheCountOfMonotonicPairsIISolution.cs";
+    private const string PopulateRightISource =
+        "DSAExperimentation.LeetCode.Solutions/PopulatingNextRightPointersInEachNode/PopulatingNextRightPointersInEachNodeSolution.cs";
+    private const string PopulateRightIISource =
+        "DSAExperimentation.LeetCode.Solutions/PopulatingNextRightPointersInEachNodeII/PopulatingNextRightPointersInEachNodeIISolution.cs";
+    private const string SerializeTreeSource =
+        "DSAExperimentation.LeetCode.Solutions/SerializeAndDeserializeBinaryTree/SerializeAndDeserializeBinaryTreeSolution.cs";
+    private const string SerializeBstSource =
+        "DSAExperimentation.LeetCode.Solutions/SerializeAndDeserializeBST/SerializeAndDeserializeBSTSolution.cs";
+    private const string DeleteBstSource =
+        "DSAExperimentation.LeetCode.Solutions/DeleteNodeInABST/DeleteNodeInABSTSolution.cs";
+    private const string RecoverBstSource =
+        "DSAExperimentation.LeetCode.Solutions/RecoverBinarySearchTree/RecoverBinarySearchTreeSolution.cs";
+    private const string InorderPostorderSource =
+        "DSAExperimentation.LeetCode.Solutions/ConstructBinaryTreeFromInorderAndPostorderTraversal/ConstructBinaryTreeFromInorderAndPostorderTraversalSolution.cs";
+    private const string PreorderPostorderSource =
+        "DSAExperimentation.LeetCode.Solutions/ConstructBinaryTreeFromPreorderAndPostorderTraversal/ConstructBinaryTreeFromPreorderAndPostorderTraversalSolution.cs";
+    private const string PreorderBstSource =
+        "DSAExperimentation.LeetCode.Solutions/ConstructBinarySearchTreeFromPreorderTraversal/ConstructBinarySearchTreeFromPreorderTraversalSolution.cs";
+    private const string BalanceBstSource =
+        "DSAExperimentation.LeetCode.Solutions/BalanceABinarySearchTree/BalanceABinarySearchTreeSolution.cs";
+    private const string SortedListToBstSource =
+        "DSAExperimentation.LeetCode.Solutions/ConvertSortedListToBinarySearchTree/ConvertSortedListToBinarySearchTreeSolution.cs";
+    private const string BstIteratorSource =
+        "DSAExperimentation.LeetCode.Solutions/BinarySearchTreeIterator/BinarySearchTreeIteratorSolution.cs";
 
     internal static IReadOnlyList<Relationship> All { get; } =
     [
@@ -5463,6 +5499,75 @@ internal static class CuratedProblemApplications
                 nameof(FindTheCountOfMonotonicPairsIISolution.CountPairsByPrefixSumDP)),
             MemoizedRecurrence.DenseStates,
             MonotonicPairsIISource),
+        Relationship.ReducesTo(
+            (typeof(PopulatingNextRightPointersInEachNodeSolution),
+                nameof(PopulatingNextRightPointersInEachNodeSolution.ConnectByLevelGroupedTraversal)),
+            typeof(BinaryTreeFold),
+            BinaryTreeFold.LevelProjection,
+            PopulateRightISource),
+        Relationship.ReducesTo(
+            (typeof(PopulatingNextRightPointersInEachNodeIISolution),
+                nameof(PopulatingNextRightPointersInEachNodeIISolution.ConnectByLevelGroupedTraversal)),
+            typeof(BinaryTreeFold),
+            BinaryTreeFold.LevelProjection,
+            PopulateRightIISource),
+        Relationship.ReducesTo(
+            (typeof(SerializeAndDeserializeBinaryTreeSolution),
+                nameof(SerializeAndDeserializeBinaryTreeSolution.RoundTripByQueue)),
+            typeof(BinaryTreeFold),
+            BinaryTreeFold.SerializationRoundTrip,
+            SerializeTreeSource),
+        Relationship.ReducesTo(
+            (typeof(SerializeAndDeserializeBSTSolution),
+                nameof(SerializeAndDeserializeBSTSolution.RoundTripByPreOrderValues)),
+            typeof(BinaryTreeFold),
+            BinaryTreeFold.SerializationRoundTrip,
+            SerializeBstSource),
+        Relationship.ReducesTo(
+            (typeof(DeleteNodeInABSTSolution), nameof(DeleteNodeInABSTSolution.DeleteByBinarySearchTreeDelete)),
+            typeof(BinaryTreeFold),
+            BinaryTreeFold.BstOrderedRewrite,
+            DeleteBstSource),
+        Relationship.ReducesTo(
+            (typeof(RecoverBinarySearchTreeSolution), nameof(RecoverBinarySearchTreeSolution.RecoverByInOrderHooks)),
+            typeof(BinaryTreeFold),
+            BinaryTreeFold.InOrderProjection,
+            RecoverBstSource),
+        Relationship.ReducesTo(
+            (typeof(ConstructBinaryTreeFromInorderAndPostorderTraversalSolution),
+                nameof(ConstructBinaryTreeFromInorderAndPostorderTraversalSolution.BuildByPostorderIndexMap)),
+            typeof(BinaryTreeFold),
+            BinaryTreeFold.TraversalReconstruction,
+            InorderPostorderSource),
+        Relationship.ReducesTo(
+            (typeof(ConstructBinaryTreeFromPreorderAndPostorderTraversalSolution),
+                nameof(ConstructBinaryTreeFromPreorderAndPostorderTraversalSolution.BuildByPostorderIndexMap)),
+            typeof(BinaryTreeFold),
+            BinaryTreeFold.TraversalReconstruction,
+            PreorderPostorderSource),
+        Relationship.ReducesTo(
+            (typeof(ConstructBinarySearchTreeFromPreorderTraversalSolution),
+                nameof(ConstructBinarySearchTreeFromPreorderTraversalSolution.BstFromPreorderByUpperBoundRecursion)),
+            typeof(BinaryTreeFold),
+            BinaryTreeFold.TraversalReconstruction,
+            PreorderBstSource),
+        Relationship.ReducesTo(
+            (typeof(BalanceABinarySearchTreeSolution),
+                nameof(BalanceABinarySearchTreeSolution.BalanceByInOrderTraversal)),
+            typeof(BinaryTreeFold),
+            BinaryTreeFold.TraversalReconstruction,
+            BalanceBstSource),
+        Relationship.ReducesTo(
+            (typeof(ConvertSortedListToBinarySearchTreeSolution),
+                nameof(ConvertSortedListToBinarySearchTreeSolution.BuildByMidpointRecursion)),
+            typeof(BinaryTreeFold),
+            BinaryTreeFold.TraversalReconstruction,
+            SortedListToBstSource),
+        Relationship.ReducesTo(
+            (typeof(BinarySearchTreeIteratorSolution), nameof(BinarySearchTreeIteratorSolution.CreateByLeftSpineStack)),
+            typeof(BinaryTreeFold),
+            BinaryTreeFold.InOrderProjection,
+            BstIteratorSource),
     ];
 
     private static Relationship Memoized(
