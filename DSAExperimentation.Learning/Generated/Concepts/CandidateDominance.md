@@ -239,6 +239,10 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= prices.length <= 500; 1 <= prices[i] <= 1000
   - `FinalPricesByMonotonicStack` [no role] — judged 107, differential 0, execution only 0, not applicable 0, skipped 7, failed 0
 
+- **[Maximum Balanced Shipments](../Problems/maximum-balanced-shipments.md)** (`maximum-balanced-shipments`)
+  - constraints: none stated
+  - `MaxBalancedShipmentsByPreviousGreaterStack` [no role] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 - **[Next Greater Element I](../Problems/next-greater-element-i.md)** (`next-greater-element-i`)
   - constraints: 1 <= nums1.length <= nums2.length <= 1000; 0 <= nums1[i], nums2[i] <= 10^4; All integers in nums1 and nums2 are unique.; All the integers of nums1 also appear in nums2.
   - `NextGreaterElementByMonotonicStackSweep` [no role] — judged 118, differential 0, execution only 0, not applicable 0, skipped 0, failed 0

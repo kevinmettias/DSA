@@ -443,6 +443,10 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= stoneValue.length <= 5 * 10^4; -1000 <= stoneValue[i] <= 1000
   - `WinnerByNegamax` [no role] — judged 95, differential 0, execution only 0, not applicable 0, skipped 2, failed 0
 
+- **[Stone Game IX](../Problems/stone-game-ix.md)** (`stone-game-ix`)
+  - constraints: 1 <= stones.length <= 10^5; 1 <= stones[i] <= 10^4
+  - `CanAliceWinByGameTreeMinimax` [no role] — judged 101, differential 0, execution only 0, not applicable 0, skipped 4, failed 0
+
 - **[Stone Game VII](../Problems/stone-game-vii.md)** (`stone-game-vii`)
   - constraints: n == stones.length; 2 <= n <= 1000; 1 <= stones[i] <= 1000
   - `MaxScoreDifferenceByNegamax` [no role] — judged 93, differential 0, execution only 0, not applicable 0, skipped 13, failed 0
@@ -450,6 +454,10 @@ strategies whose code reaches it, or both.
 - **[Stone Game VIII](../Problems/stone-game-viii.md)** (`stone-game-viii`)
   - constraints: n == stones.length; 2 <= n <= 10^5; -10^4 <= stones[i] <= 10^4
   - `MaxScoreDifferenceByNegamax` [no role] — judged 73, differential 0, execution only 0, not applicable 0, skipped 4, failed 0
+
+- **[Vowels Game in a String](../Problems/vowels-game-in-a-string.md)** (`vowels-game-in-a-string`)
+  - constraints: 1 <= s.length <= 10^5; s consists only of lowercase English letters.
+  - `CanAliceWinByGameSearch` [no role] — judged 82, differential 0, execution only 0, not applicable 0, skipped 39, failed 0
 
 ## Proposed applications
 

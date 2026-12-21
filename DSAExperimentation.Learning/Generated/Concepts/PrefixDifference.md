@@ -243,6 +243,10 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= nums.length <= 2 * 10^4; -1000 <= nums[i] <= 1000; -10^7 <= k <= 10^7
   - `CountByPrefixSumHashMap` [no role] — judged 90, differential 0, execution only 0, not applicable 0, skipped 2, failed 0
 
+- **[Vowels of All Substrings](../Problems/vowels-of-all-substrings.md)** (`vowels-of-all-substrings`)
+  - constraints: 1 <= word.length <= 10^5; word consists of lowercase English letters.
+  - `CountVowelsByContributionFormula` [no role] — judged 79, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
+
 ## Proposed applications
 
 - none

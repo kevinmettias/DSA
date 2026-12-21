@@ -512,6 +512,18 @@ using DSAExperimentation.LeetCode.Solutions.LongestChunkedPalindromeDecompositio
 using DSAExperimentation.LeetCode.Solutions.DistinctEchoSubstrings;
 using DSAExperimentation.LeetCode.Solutions.MaximumDeletionsOnAString;
 using DSAExperimentation.LeetCode.Solutions.FindTheIndexOfTheFirstOccurrenceInAString;
+using DSAExperimentation.LeetCode.Solutions.StringMatchingInAnArray;
+using DSAExperimentation.LeetCode.Solutions.ShortestMatchingSubstring;
+using DSAExperimentation.LeetCode.Solutions.SubstringMatchingPattern;
+using DSAExperimentation.LeetCode.Solutions.MaximumRepeatingSubstring;
+using DSAExperimentation.LeetCode.Solutions.FindBeautifulIndicesInTheGivenArrayI;
+using DSAExperimentation.LeetCode.Solutions.FindTheOccurrenceOfFirstAlmostEqualSubstring;
+using DSAExperimentation.LeetCode.Solutions.LexicographicallySmallestGeneratedString;
+using DSAExperimentation.LeetCode.Solutions.VowelsOfAllSubstrings;
+using DSAExperimentation.LeetCode.Solutions.StoneGameIX;
+using DSAExperimentation.LeetCode.Solutions.VowelsGameInAString;
+using DSAExperimentation.LeetCode.Solutions.ZumaGame;
+using DSAExperimentation.LeetCode.Solutions.MaximumBalancedShipments;
 using DSAExperimentation.LeetCode.Solutions.IPO;
 using DSAExperimentation.LeetCode.Solutions.KClosestPointsToOrigin;
 using DSAExperimentation.LeetCode.Solutions.KthLargestElement;
@@ -1940,6 +1952,30 @@ internal static class CuratedProblemApplications
         "DSAExperimentation.LeetCode.Solutions/MaximumDeletionsOnAString/MaximumDeletionsOnAStringSolution.cs";
     private const string IndexOfStringSource =
         "DSAExperimentation.LeetCode.Solutions/FindTheIndexOfTheFirstOccurrenceInAString/FindTheIndexOfTheFirstOccurrenceInAStringSolution.cs";
+    private const string StringMatchingSource =
+        "DSAExperimentation.LeetCode.Solutions/StringMatchingInAnArray/StringMatchingInAnArraySolution.cs";
+    private const string ShortestMatchingSource =
+        "DSAExperimentation.LeetCode.Solutions/ShortestMatchingSubstring/ShortestMatchingSubstringSolution.cs";
+    private const string SubstringPatternSource =
+        "DSAExperimentation.LeetCode.Solutions/SubstringMatchingPattern/SubstringMatchingPatternSolution.cs";
+    private const string MaxRepeatingSource =
+        "DSAExperimentation.LeetCode.Solutions/MaximumRepeatingSubstring/MaximumRepeatingSubstringSolution.cs";
+    private const string BeautifulIndicesSource =
+        "DSAExperimentation.LeetCode.Solutions/FindBeautifulIndicesInTheGivenArrayI/FindBeautifulIndicesInTheGivenArrayISolution.cs";
+    private const string AlmostEqualSource =
+        "DSAExperimentation.LeetCode.Solutions/FindTheOccurrenceOfFirstAlmostEqualSubstring/FindTheOccurrenceOfFirstAlmostEqualSubstringSolution.cs";
+    private const string GeneratedStringSource =
+        "DSAExperimentation.LeetCode.Solutions/LexicographicallySmallestGeneratedString/LexicographicallySmallestGeneratedStringSolution.cs";
+    private const string VowelsSubstringsSource =
+        "DSAExperimentation.LeetCode.Solutions/VowelsOfAllSubstrings/VowelsOfAllSubstringsSolution.cs";
+    private const string StoneGameIXSource =
+        "DSAExperimentation.LeetCode.Solutions/StoneGameIX/StoneGameIXSolution.cs";
+    private const string VowelsGameSource =
+        "DSAExperimentation.LeetCode.Solutions/VowelsGameInAString/VowelsGameInAStringSolution.cs";
+    private const string ZumaGameSource =
+        "DSAExperimentation.LeetCode.Solutions/ZumaGame/ZumaGameSolution.cs";
+    private const string BalancedShipmentsSource =
+        "DSAExperimentation.LeetCode.Solutions/MaximumBalancedShipments/MaximumBalancedShipmentsSolution.cs";
 
     internal static IReadOnlyList<Relationship> All { get; } =
     [
@@ -4758,6 +4794,75 @@ internal static class CuratedProblemApplications
             typeof(SuffixTextIndex),
             SuffixTextIndex.RollingHashEquality,
             IndexOfStringSource),
+        Relationship.ReducesTo(
+            (typeof(StringMatchingInAnArraySolution),
+                nameof(StringMatchingInAnArraySolution.FindContainedWordsByPrefixFunctionSearch)),
+            typeof(SuffixTextIndex),
+            SuffixTextIndex.PrefixFunctionBorders,
+            StringMatchingSource),
+        Relationship.ReducesTo(
+            (typeof(ShortestMatchingSubstringSolution),
+                nameof(ShortestMatchingSubstringSolution.ShortestLengthByKmpBinarySearch)),
+            typeof(SuffixTextIndex),
+            SuffixTextIndex.PrefixFunctionBorders,
+            ShortestMatchingSource),
+        Relationship.ReducesTo(
+            (typeof(SubstringMatchingPatternSolution),
+                nameof(SubstringMatchingPatternSolution.HasMatchByPrefixFunctionSearch)),
+            typeof(SuffixTextIndex),
+            SuffixTextIndex.PrefixFunctionBorders,
+            SubstringPatternSource),
+        Relationship.ReducesTo(
+            (typeof(MaximumRepeatingSubstringSolution),
+                nameof(MaximumRepeatingSubstringSolution.MaxRepeatingByPrefixFunctionSearch)),
+            typeof(SuffixTextIndex),
+            SuffixTextIndex.PrefixFunctionBorders,
+            MaxRepeatingSource),
+        Relationship.ReducesTo(
+            (typeof(FindBeautifulIndicesInTheGivenArrayISolution),
+                nameof(FindBeautifulIndicesInTheGivenArrayISolution.FindBeautifulIndicesByPrefixFunctionSearch)),
+            typeof(SuffixTextIndex),
+            SuffixTextIndex.PrefixFunctionBorders,
+            BeautifulIndicesSource),
+        Relationship.ReducesTo(
+            (typeof(FindTheOccurrenceOfFirstAlmostEqualSubstringSolution),
+                nameof(FindTheOccurrenceOfFirstAlmostEqualSubstringSolution.IndexOfFirstAlmostEqualSubstringByZFunction)),
+            typeof(SuffixTextIndex),
+            SuffixTextIndex.ZFunctionPrefixMatch,
+            AlmostEqualSource),
+        Relationship.ReducesTo(
+            (typeof(LexicographicallySmallestGeneratedStringSolution),
+                nameof(LexicographicallySmallestGeneratedStringSolution.GenerateStringByZFunctionConsistency)),
+            typeof(SuffixTextIndex),
+            SuffixTextIndex.ZFunctionPrefixMatch,
+            GeneratedStringSource),
+        Relationship.ReducesTo(
+            (typeof(VowelsOfAllSubstringsSolution),
+                nameof(VowelsOfAllSubstringsSolution.CountVowelsByContributionFormula)),
+            typeof(PrefixDifference),
+            PrefixDifference.PrefixTotals,
+            VowelsSubstringsSource),
+        Relationship.ReducesTo(
+            (typeof(StoneGameIXSolution), nameof(StoneGameIXSolution.CanAliceWinByGameTreeMinimax)),
+            typeof(AdversarialSearch),
+            AdversarialSearch.ExhaustiveValue,
+            StoneGameIXSource),
+        Relationship.ReducesTo(
+            (typeof(VowelsGameInAStringSolution), nameof(VowelsGameInAStringSolution.CanAliceWinByGameSearch)),
+            typeof(AdversarialSearch),
+            AdversarialSearch.ExhaustiveValue,
+            VowelsGameSource),
+        Relationship.ReducesTo(
+            (typeof(ZumaGameSolution), nameof(ZumaGameSolution.FindMinStepByQueueBfsDedup)),
+            typeof(FrontierExploration),
+            FrontierExploration.LevelOrder,
+            ZumaGameSource),
+        Relationship.ReducesTo(
+            (typeof(MaximumBalancedShipmentsSolution),
+                nameof(MaximumBalancedShipmentsSolution.MaxBalancedShipmentsByPreviousGreaterStack)),
+            typeof(CandidateDominance),
+            CandidateDominance.NextGreaterResolution,
+            BalancedShipmentsSource),
     ];
 
     private static Relationship Memoized(

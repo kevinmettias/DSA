@@ -76,4 +76,13 @@ internal sealed record SuffixTextIndex : Concept
         Title = "Palindrome radii",
         Change = "radius arrays at every odd and even center record the maximal palindrome around each, answering extent queries directly",
     };
+
+    // The Z-array records at every position the longest prefix of the string matching there, so
+    // pattern-prefix occurrences and near-equality checks read matching lengths in O(1).
+    public static Variation ZFunctionPrefixMatch { get; } = new()
+    {
+        Concept = typeof(SuffixTextIndex),
+        Title = "Z-function prefix match",
+        Change = "the Z-array stores the longest prefix match at every position, so occurrence and almost-equal checks read prefix lengths directly",
+    };
 }

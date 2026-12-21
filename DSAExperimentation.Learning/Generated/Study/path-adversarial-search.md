@@ -27,8 +27,10 @@ applications group under each concept's variations, named for the search each pa
 - [Stone Game](https://leetcode.com/problems/stone-game/) · [study page](../Problems/stone-game.md)
 - [Stone Game II](https://leetcode.com/problems/stone-game-ii/) · [study page](../Problems/stone-game-ii.md)
 - [Stone Game III](https://leetcode.com/problems/stone-game-iii/) · [study page](../Problems/stone-game-iii.md)
+- [Stone Game IX](https://leetcode.com/problems/stone-game-ix/) · [study page](../Problems/stone-game-ix.md)
 - [Stone Game VII](https://leetcode.com/problems/stone-game-vii/) · [study page](../Problems/stone-game-vii.md)
 - [Stone Game VIII](https://leetcode.com/problems/stone-game-viii/) · [study page](../Problems/stone-game-viii.md)
+- [Vowels Game in a String](https://leetcode.com/problems/vowels-game-in-a-string/) · [study page](../Problems/vowels-game-in-a-string.md)
 
 ### Window pruning
 

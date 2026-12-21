@@ -512,6 +512,18 @@ using DSAExperimentation.LeetCode.Solutions.LongestChunkedPalindromeDecompositio
 using DSAExperimentation.LeetCode.Solutions.DistinctEchoSubstrings;
 using DSAExperimentation.LeetCode.Solutions.MaximumDeletionsOnAString;
 using DSAExperimentation.LeetCode.Solutions.FindTheIndexOfTheFirstOccurrenceInAString;
+using DSAExperimentation.LeetCode.Solutions.StringMatchingInAnArray;
+using DSAExperimentation.LeetCode.Solutions.ShortestMatchingSubstring;
+using DSAExperimentation.LeetCode.Solutions.SubstringMatchingPattern;
+using DSAExperimentation.LeetCode.Solutions.MaximumRepeatingSubstring;
+using DSAExperimentation.LeetCode.Solutions.FindBeautifulIndicesInTheGivenArrayI;
+using DSAExperimentation.LeetCode.Solutions.FindTheOccurrenceOfFirstAlmostEqualSubstring;
+using DSAExperimentation.LeetCode.Solutions.LexicographicallySmallestGeneratedString;
+using DSAExperimentation.LeetCode.Solutions.VowelsOfAllSubstrings;
+using DSAExperimentation.LeetCode.Solutions.StoneGameIX;
+using DSAExperimentation.LeetCode.Solutions.VowelsGameInAString;
+using DSAExperimentation.LeetCode.Solutions.ZumaGame;
+using DSAExperimentation.LeetCode.Solutions.MaximumBalancedShipments;
 using DSAExperimentation.LeetCode.Solutions.IPO;
 using DSAExperimentation.LeetCode.Solutions.KClosestPointsToOrigin;
 using DSAExperimentation.LeetCode.Solutions.KthLargestElement;
@@ -1067,5 +1079,17 @@ internal static class CuratedProblems
         typeof(DistinctEchoSubstringsSolution),
         typeof(MaximumDeletionsOnAStringSolution),
         typeof(FindTheIndexOfTheFirstOccurrenceInAStringSolution),
+        typeof(StringMatchingInAnArraySolution),
+        typeof(ShortestMatchingSubstringSolution),
+        typeof(SubstringMatchingPatternSolution),
+        typeof(MaximumRepeatingSubstringSolution),
+        typeof(FindBeautifulIndicesInTheGivenArrayISolution),
+        typeof(FindTheOccurrenceOfFirstAlmostEqualSubstringSolution),
+        typeof(LexicographicallySmallestGeneratedStringSolution),
+        typeof(VowelsOfAllSubstringsSolution),
+        typeof(StoneGameIXSolution),
+        typeof(VowelsGameInAStringSolution),
+        typeof(ZumaGameSolution),
+        typeof(MaximumBalancedShipmentsSolution),
     ];
 }

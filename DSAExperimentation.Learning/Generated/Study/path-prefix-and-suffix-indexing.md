@@ -74,11 +74,16 @@ structure it uses.
 
 ### Prefix-function borders
 
+- [Find Beautiful Indices in the Given Array I](https://leetcode.com/problems/find-beautiful-indices-in-the-given-array-i/) · [study page](../Problems/find-beautiful-indices-in-the-given-array-i.md)
 - [Longest Happy Prefix](https://leetcode.com/problems/longest-happy-prefix/) · [study page](../Problems/longest-happy-prefix.md)
+- [Maximum Repeating Substring](https://leetcode.com/problems/maximum-repeating-substring/) · [study page](../Problems/maximum-repeating-substring.md)
 - [Repeated String Match](https://leetcode.com/problems/repeated-string-match/) · [study page](../Problems/repeated-string-match.md)
 - [Repeated Substring Pattern](https://leetcode.com/problems/repeated-substring-pattern/) · [study page](../Problems/repeated-substring-pattern.md)
 - [Rotate String](https://leetcode.com/problems/rotate-string/) · [study page](../Problems/rotate-string.md)
+- [Shortest Matching Substring](https://leetcode.com/problems/shortest-matching-substring/) · [study page](../Problems/shortest-matching-substring.md)
 - [Shortest Palindrome](https://leetcode.com/problems/shortest-palindrome/) · [study page](../Problems/shortest-palindrome.md)
+- [String Matching in an Array](https://leetcode.com/problems/string-matching-in-an-array/) · [study page](../Problems/string-matching-in-an-array.md)
+- [Substring Matching Pattern](https://leetcode.com/problems/substring-matching-pattern/) · [study page](../Problems/substring-matching-pattern.md)
 
 ### Reversed word trie
 
@@ -98,6 +103,11 @@ structure it uses.
 - [Last Substring in Lexicographical Order](https://leetcode.com/problems/last-substring-in-lexicographical-order/) · [study page](../Problems/last-substring-in-lexicographical-order.md)
 - [Longest Duplicate Substring](https://leetcode.com/problems/longest-duplicate-substring/) · [study page](../Problems/longest-duplicate-substring.md)
 - [Orderly Queue](https://leetcode.com/problems/orderly-queue/) · [study page](../Problems/orderly-queue.md)
+
+### Z-function prefix match
+
+- [Find the Occurrence of First Almost Equal Substring](https://leetcode.com/problems/find-the-occurrence-of-first-almost-equal-substring/) · [study page](../Problems/find-the-occurrence-of-first-almost-equal-substring.md)
+- [Lexicographically Smallest Generated String](https://leetcode.com/problems/lexicographically-smallest-generated-string/) · [study page](../Problems/lexicographically-smallest-generated-string.md)
 
 ## Practice
 

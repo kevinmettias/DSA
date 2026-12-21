@@ -92,6 +92,7 @@ the partials it stores.
 - [Sorted GCD Pair Queries](https://leetcode.com/problems/sorted-gcd-pair-queries/) · [study page](../Problems/sorted-gcd-pair-queries.md)
 - [Statistics from a Large Sample](https://leetcode.com/problems/statistics-from-a-large-sample/) · [study page](../Problems/statistics-from-a-large-sample.md)
 - [Subarray Sum Equals K](https://leetcode.com/problems/subarray-sum-equals-k/) · [study page](../Problems/subarray-sum-equals-k.md)
+- [Vowels of All Substrings](https://leetcode.com/problems/vowels-of-all-substrings/) · [study page](../Problems/vowels-of-all-substrings.md)
 
 ## Practice
 

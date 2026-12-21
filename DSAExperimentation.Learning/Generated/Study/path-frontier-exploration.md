@@ -65,6 +65,7 @@ it keeps.
 - [Surrounded Regions](https://leetcode.com/problems/surrounded-regions/) · [study page](../Problems/surrounded-regions.md)
 - [Word Ladder](https://leetcode.com/problems/word-ladder/) · [study page](../Problems/word-ladder.md)
 - [Word Ladder II](https://leetcode.com/problems/word-ladder-ii/) · [study page](../Problems/word-ladder-ii.md)
+- [Zuma Game](https://leetcode.com/problems/zuma-game/) · [study page](../Problems/zuma-game.md)
 
 ### Priority order
 

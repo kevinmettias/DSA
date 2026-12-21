@@ -41,6 +41,7 @@ group under the concept's variations, each named for the order it keeps.
 
 - [Daily Temperatures](https://leetcode.com/problems/daily-temperatures/) · [study page](../Problems/daily-temperatures.md)
 - [Final Prices With a Special Discount in a Shop](https://leetcode.com/problems/final-prices-with-a-special-discount-in-a-shop/) · [study page](../Problems/final-prices-with-a-special-discount-in-a-shop.md)
+- [Maximum Balanced Shipments](https://leetcode.com/problems/maximum-balanced-shipments/) · [study page](../Problems/maximum-balanced-shipments.md)
 - [Next Greater Element I](https://leetcode.com/problems/next-greater-element-i/) · [study page](../Problems/next-greater-element-i.md)
 - [Next Greater Element II](https://leetcode.com/problems/next-greater-element-ii/) · [study page](../Problems/next-greater-element-ii.md)
 - [Next Greater Node In Linked List](https://leetcode.com/problems/next-greater-node-in-linked-list/) · [study page](../Problems/next-greater-node-in-linked-list.md)

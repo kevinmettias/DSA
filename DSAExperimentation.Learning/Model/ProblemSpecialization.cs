@@ -538,6 +538,18 @@ using DSAExperimentation.LeetCode.Solutions.LongestChunkedPalindromeDecompositio
 using DSAExperimentation.LeetCode.Solutions.DistinctEchoSubstrings;
 using DSAExperimentation.LeetCode.Solutions.MaximumDeletionsOnAString;
 using DSAExperimentation.LeetCode.Solutions.FindTheIndexOfTheFirstOccurrenceInAString;
+using DSAExperimentation.LeetCode.Solutions.StringMatchingInAnArray;
+using DSAExperimentation.LeetCode.Solutions.ShortestMatchingSubstring;
+using DSAExperimentation.LeetCode.Solutions.SubstringMatchingPattern;
+using DSAExperimentation.LeetCode.Solutions.MaximumRepeatingSubstring;
+using DSAExperimentation.LeetCode.Solutions.FindBeautifulIndicesInTheGivenArrayI;
+using DSAExperimentation.LeetCode.Solutions.FindTheOccurrenceOfFirstAlmostEqualSubstring;
+using DSAExperimentation.LeetCode.Solutions.LexicographicallySmallestGeneratedString;
+using DSAExperimentation.LeetCode.Solutions.VowelsOfAllSubstrings;
+using DSAExperimentation.LeetCode.Solutions.StoneGameIX;
+using DSAExperimentation.LeetCode.Solutions.VowelsGameInAString;
+using DSAExperimentation.LeetCode.Solutions.ZumaGame;
+using DSAExperimentation.LeetCode.Solutions.MaximumBalancedShipments;
 
 namespace DSAExperimentation.Learning.Model;
 
@@ -4122,6 +4134,94 @@ internal static class ProblemSpecializations
             "O(n + m) expected time, O(1) extra space",
             "A fixed-width window over the haystack is compared to the needle's hash in O(1), returning the first matching position after verification.",
             "KMP prefix-function search is deterministic O(n + m); direct substring comparison at every index is O(nm) worst case."),
+        SuffixIndexEntry(
+            typeof(StringMatchingInAnArraySolution),
+            "For each candidate word search every other word with KMP prefix-function matching",
+            "Find every word that is a substring of another word in the array",
+            "O(n^2 × maxLength) worst-case time with linear KMP searches, O(total length) space",
+            "Containment is a pattern search inside each other string, and KMP makes each directed pair check linear in combined lengths.",
+            "Naive substring comparison is O(n^2 × L^2); building a generalized suffix automaton answers all containment pairs in one build."),
+        SuffixIndexEntry(
+            typeof(ShortestMatchingSubstringSolution),
+            "KMP finds occurrences of each literal segment; binary search over match positions minimizes the window span",
+            "Find the shortest substring matching a pattern with two star wildcards",
+            "O((n + m) log n) time, O(n) space",
+            "The two stars split the pattern into prefix, middle, and suffix literals; occurrence lists let binary search locate the tightest ordered triple.",
+            "Brute-force substring and index-of checks over all starts is O(n^2); rolling hash can locate occurrences faster with collision risk."),
+        SuffixIndexEntry(
+            typeof(SubstringMatchingPatternSolution),
+            "KMP locates the prefix and suffix literal parts around the star, then a linear scan tests ordering",
+            "Decide whether a pattern with one wildcard star matches a substring",
+            "O(n + m) time, O(n) space",
+            "The wildcard can absorb any gap, so a match exists exactly when a prefix occurrence starts before a suffix occurrence ends.",
+            "Brute force over split positions is O(n^2); splitting on the star and calling substring search is simpler but allocates."),
+        SuffixIndexEntry(
+            typeof(MaximumRepeatingSubstringSolution),
+            "Grow repeated copies of the word and search the sequence with KMP prefix-function matching",
+            "Find the largest repeat count of a word occurring as a substring",
+            "O(n × answer) worst-case time, O(n) space",
+            "Each repetition count is a linear pattern search for the growing word, and the first failure bounds the maximum.",
+            "Binary search with rolling hash tests repeat counts in O(log n) probes; direct string contains is simpler but uses built-in scans."),
+        SuffixIndexEntry(
+            typeof(FindBeautifulIndicesInTheGivenArrayISolution),
+            "KMP finds all occurrences of both patterns, then two-pointer bounds check index distances",
+            "Find indices in one string matching a pattern within distance of another's matches",
+            "O(n + m + k) time, O(k) space",
+            "Both pattern occurrence lists are sorted by index, so a two-pointer sweep checks the distance constraint without extra sorting.",
+            "For each match scanning all other matches is O(k^2); rolling hash adds probabilistic equality but same occurrence lists."),
+        SuffixIndexEntry(
+            typeof(FindTheOccurrenceOfFirstAlmostEqualSubstringSolution),
+            "Z-function over pattern + separator + text gives prefix match lengths, with one mismatch allowed",
+            "Find the first substring equal to a pattern after at most one character replacement",
+            "O(n + m) time, O(n + m) space",
+            "Allowing one mismatch means the match length plus one skips the mismatched character, which Z-values allow testing at every start in O(1).",
+            "Brute force compares each start character-wise in O(nm); rolling hash with binary search also tests mismatches in O(n log m)."),
+        SuffixIndexEntry(
+            typeof(LexicographicallySmallestGeneratedStringSolution),
+            "The Z-function verifies that every required prefix constraint is satisfied at each chosen position",
+            "Construct the lexicographically smallest string satisfying prefix and template constraints",
+            "O(n × alphabet) time, O(n) space",
+            "Each constraint fixes certain positions to match a pattern prefix, and the Z-array checks whether an assembled prefix still satisfies those overlaps.",
+            "Comparing each constraint naively takes O(n^2); string hashing with binary search is another overlap-checking alternative."),
+        PrefixEntry(
+            typeof(VowelsOfAllSubstringsSolution),
+            "Each vowel at position i contributes to (i + 1) × (n - i) substrings; prefix vowel counts sum these contributions",
+            "Sum the number of vowels over every substring",
+            "Running vowel-count prefix contributions",
+            "O(n) time, O(1) space",
+            "Vowel occurrences are independent contributions, and prefix counts over positions accumulate each occurrence's span count once.",
+            "Scanning every substring and counting vowels is O(n^2); storing prefix arrays uses O(n) space where running position arithmetic is O(1)."),
+        AdversarialEntry(
+            typeof(StoneGameIXSolution),
+            "Minimax game tree over removal counts mod 3; a player loses immediately when the running sum becomes divisible by 3",
+            "Decide whether the first player can force a win in Stone Game IX",
+            "O(3^totalStones) worst-case time, O(totalStones) memo state",
+            "Three residue counts (mod 3) fully determine the game state, and a small state space lets exhaustive minimax evaluate every branch.",
+            "A closed-form count of residue classes decides the game in O(n); memoizing by (count0, count1, count2, player, sumMod) collapses repeated states."),
+        AdversarialEntry(
+            typeof(VowelsGameInAStringSolution),
+            "Game search enumerates substring removals: Alice removes odd-vowel spans, Bob even-vowel spans, terminal no-move loses",
+            "Decide whether Alice can force a win in the vowel-removal string game",
+            "O(n^3) worst-case search with substring states, O(n^2) states",
+            "Each move removes a contiguous substring satisfying its parity rule, so the state is the remaining text interval and recursion explores all legal removals.",
+            "The game collapses to Alice winning iff the text contains a vowel; enumerating substring states is exact but slower."),
+        FrontierEntry(
+            typeof(ZumaGameSolution),
+            "BFS over board configurations: each layer inserts one hand ball and collapses runs of three or more",
+            "Find the minimum hand balls needed to clear a Zuma board",
+            "O(states × board length) time, O(states) space",
+            "Each insertion transforms the board into a new state reachable in one step, so level-order BFS finds the fewest insertions and deduplicates repeated boards.",
+            "DFS with memoization explores the same state graph but cannot stop at the first depth; unmemoized DFS repeats boards reached by different insertion orders."),
+        CandidateDominanceEntry(
+            typeof(MaximumBalancedShipmentsSolution),
+            "Previous-greater monotonic stack bounds each segment's largest element so shipment partitions are counted greedily",
+            "Find the maximum number of balanced shipments in a weight array",
+            "O(n) time, O(n) space",
+            "A shipment ends when the next heavier element dominates the current block, which a previous-greater stack identifies in one pass.",
+            "Brute-force partition checks are O(n^2) or exponential; sorting indices loses the arrival order that defines blocks.",
+            "Monotone decreasing stack of unresolved block maxima",
+            "Pop dominated blocks when a heavier arriving weight closes each shipment boundary",
+            "Per-start partition scan, enumerating all split points"),
     ];
 
     internal static ProblemSpecialization? Of(Type solutionType) =>
@@ -4330,7 +4430,9 @@ internal static class ProblemSpecializations
         Type solutionType,
         string algebra,
         string change,
-        string complexity) =>
+        string complexity,
+        string? whyTheStructureFits = null,
+        string? alternativesAndMismatches = null) =>
         new(
             solutionType,
             AdversarialGameChain,
@@ -4345,8 +4447,8 @@ internal static class ProblemSpecializations
             "Grundy number or win table over positions",
             complexity,
             change,
-            "Shared positions repeat across move orders, so valuing each position once by its options' Grundy numbers decides every pile exactly.",
-            "Bottom-up dynamic programming computes the same win table over all counts; unmemoized minimax revisits shared counts exponentially.");
+            whyTheStructureFits ?? "Shared positions repeat across move orders, so valuing each position once by its options' Grundy numbers decides every pile exactly.",
+            alternativesAndMismatches ?? "Bottom-up dynamic programming computes the same win table over all counts; unmemoized minimax revisits shared counts exponentially.");
 
     private static ProblemSpecialization ShortestPathEntry(
         Type solutionType,

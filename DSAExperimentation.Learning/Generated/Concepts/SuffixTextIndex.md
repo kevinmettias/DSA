@@ -271,9 +271,17 @@ strategies whose code reaches it, or both.
 
 ### Prefix-function borders
 
+- **[Find Beautiful Indices in the Given Array I](../Problems/find-beautiful-indices-in-the-given-array-i.md)** (`find-beautiful-indices-in-the-given-array-i`)
+  - constraints: 1 <= k <= s.length <= 10^5; 1 <= a.length, b.length <= 10; s, a, and b contain only lowercase English letters.
+  - `FindBeautifulIndicesByPrefixFunctionSearch` [no role] — judged 113, differential 0, execution only 0, not applicable 0, skipped 2, failed 0
+
 - **[Longest Happy Prefix](../Problems/longest-happy-prefix.md)** (`longest-happy-prefix`)
   - constraints: 1 <= s.length <= 10^5; s contains only lowercase English letters.
   - `LongestPrefixByPrefixFunction` [no role] — judged 162, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Maximum Repeating Substring](../Problems/maximum-repeating-substring.md)** (`maximum-repeating-substring`)
+  - constraints: 1 <= sequence.length <= 100; 1 <= word.length <= 100; sequence and word contains only lowercase English letters.
+  - `MaxRepeatingByPrefixFunctionSearch` [no role] — judged 154, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Repeated String Match](../Problems/repeated-string-match.md)** (`repeated-string-match`)
   - constraints: 1 <= a.length, b.length <= 10^4; a and b consist of lowercase English letters.
@@ -287,9 +295,21 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= s.length, goal.length <= 100; s and goal consist of lowercase English letters.
   - `CanRotateByPrefixFunction` [no role] — judged 113, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+- **[Shortest Matching Substring](../Problems/shortest-matching-substring.md)** (`shortest-matching-substring`)
+  - constraints: 1 <= s.length <= 10^5; 2 <= p.length <= 10^5; s contains only lowercase English letters.; p contains only lowercase English letters and exactly two '*'.
+  - `ShortestLengthByKmpBinarySearch` [no role] — judged 52, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
+
 - **[Shortest Palindrome](../Problems/shortest-palindrome.md)** (`shortest-palindrome`)
   - constraints: 0 <= s.length <= 5 * 10^4; s consists of lowercase English letters only.
   - `BuildShortestPalindromeByKmpFailureFunction` [no role] — judged 157, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[String Matching in an Array](../Problems/string-matching-in-an-array.md)** (`string-matching-in-an-array`)
+  - constraints: 1 <= words.length <= 100; 1 <= words[i].length <= 30; words[i] contains only lowercase English letters.; All the strings of words are unique.
+  - `FindContainedWordsByPrefixFunctionSearch` [no role] — judged 93, differential 0, execution only 0, not applicable 0, skipped 4, failed 0
+
+- **[Substring Matching Pattern](../Problems/substring-matching-pattern.md)** (`substring-matching-pattern`)
+  - constraints: 1 <= s.length <= 50; 1 <= p.length <= 50; s contains only lowercase English letters.; p contains only lowercase English letters and exactly one '*'
+  - `HasMatchByPrefixFunctionSearch` [no role] — judged 78, differential 0, execution only 0, not applicable 0, skipped 131, failed 0
 
 ### Reversed word trie
 
@@ -336,6 +356,16 @@ strategies whose code reaches it, or both.
 - **[Orderly Queue](../Problems/orderly-queue.md)** (`orderly-queue`)
   - constraints: 1 <= k <= s.length <= 1000; s consist of lowercase English letters.
   - `SmallestStringBySuffixArray` [no role] — judged 118, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+### Z-function prefix match
+
+- **[Find the Occurrence of First Almost Equal Substring](../Problems/find-the-occurrence-of-first-almost-equal-substring.md)** (`find-the-occurrence-of-first-almost-equal-substring`)
+  - constraints: 1 <= pattern.length < s.length <= 10^5; s and pattern consist only of lowercase English letters.
+  - `IndexOfFirstAlmostEqualSubstringByZFunction` [no role] — judged 134, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Lexicographically Smallest Generated String](../Problems/lexicographically-smallest-generated-string.md)** (`lexicographically-smallest-generated-string`)
+  - constraints: 1 <= n == str1.length <= 10^4; 1 <= m == str2.length <= 500; str1 consists only of 'T' or 'F'.; str2 consists only of lowercase English characters.
+  - `GenerateStringByZFunctionConsistency` [no role] — judged 263, differential 3, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Proposed applications
 

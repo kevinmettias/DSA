@@ -418,6 +418,10 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= beginWord.length <= 5; endWord.length == beginWord.length; 1 <= wordList.length <= 500; wordList[i].length == beginWord.length; beginWord, endWord, and wordList[i] consist of lowercase English letters.; beginWord != endWord; All the words in wordList are unique.; The sum of all shortest transformation sequences does not exceed 10^5.
   - `FindLaddersByLayeredMutation` [no role] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+- **[Zuma Game](../Problems/zuma-game.md)** (`zuma-game`)
+  - constraints: 1 <= board.length <= 16; 1 <= hand.length <= 5; board and hand consist of the characters 'R', 'Y', 'B', 'G', and 'W'.; The initial row of balls on the board will not have any groups of three or more consecutive balls of the same color.
+  - `FindMinStepByQueueBfsDedup` [no role] — judged 3, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
+
 ### Priority order
 
 - **[Cheapest Flights Within K Stops](../Problems/cheapest-flights-within-k-stops.md)** (`cheapest-flights-within-k-stops`)
