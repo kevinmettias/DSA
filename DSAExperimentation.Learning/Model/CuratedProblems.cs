@@ -560,6 +560,18 @@ using DSAExperimentation.LeetCode.Solutions.FindTheStringWithLCP;
 using DSAExperimentation.LeetCode.Solutions.MinCostToConnectAllPoints;
 using DSAExperimentation.LeetCode.Solutions.FindCriticalAndPseudoCriticalEdgesInMinimumSpanningTree;
 using DSAExperimentation.LeetCode.Solutions.ShortestPathVisitingAllNodes;
+using DSAExperimentation.LeetCode.Solutions.DesignAuctionSystem;
+using DSAExperimentation.LeetCode.Solutions.DesignAuthenticationManager;
+using DSAExperimentation.LeetCode.Solutions.SeatReservationManager;
+using DSAExperimentation.LeetCode.Solutions.MinimumTimeToTransportAllIndividuals;
+using DSAExperimentation.LeetCode.Solutions.MinimumTimeToMakeArraySumAtMostX;
+using DSAExperimentation.LeetCode.Solutions.MinimumTimeToRevertWordToInitialStateI;
+using DSAExperimentation.LeetCode.Solutions.MinimumTimeToRevertWordToInitialStateII;
+using DSAExperimentation.LeetCode.Solutions.MinimumNumberOfValidStringsToFormTargetI;
+using DSAExperimentation.LeetCode.Solutions.MinimumNumberOfValidStringsToFormTargetII;
+using DSAExperimentation.LeetCode.Solutions.CompleteBinaryTreeInserter;
+using DSAExperimentation.LeetCode.Solutions.WaterAndJugProblem;
+using DSAExperimentation.LeetCode.Solutions.OperationsOnTree;
 using DSAExperimentation.LeetCode.Solutions.IPO;
 using DSAExperimentation.LeetCode.Solutions.KClosestPointsToOrigin;
 using DSAExperimentation.LeetCode.Solutions.KthLargestElement;
@@ -1163,5 +1175,17 @@ internal static class CuratedProblems
         typeof(MinCostToConnectAllPointsSolution),
         typeof(FindCriticalAndPseudoCriticalEdgesInMinimumSpanningTreeSolution),
         typeof(ShortestPathVisitingAllNodesSolution),
+        typeof(DesignAuctionSystemSolution),
+        typeof(DesignAuthenticationManagerSolution),
+        typeof(SeatReservationManagerSolution),
+        typeof(MinimumTimeToTransportAllIndividualsSolution),
+        typeof(MinimumTimeToMakeArraySumAtMostXSolution),
+        typeof(MinimumTimeToRevertWordToInitialStateISolution),
+        typeof(MinimumTimeToRevertWordToInitialStateIISolution),
+        typeof(MinimumNumberOfValidStringsToFormTargetISolution),
+        typeof(MinimumNumberOfValidStringsToFormTargetIISolution),
+        typeof(CompleteBinaryTreeInserterSolution),
+        typeof(WaterAndJugProblemSolution),
+        typeof(OperationsOnTreeSolution),
     ];
 }

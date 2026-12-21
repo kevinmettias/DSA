@@ -560,6 +560,18 @@ using DSAExperimentation.LeetCode.Solutions.FindTheStringWithLCP;
 using DSAExperimentation.LeetCode.Solutions.MinCostToConnectAllPoints;
 using DSAExperimentation.LeetCode.Solutions.FindCriticalAndPseudoCriticalEdgesInMinimumSpanningTree;
 using DSAExperimentation.LeetCode.Solutions.ShortestPathVisitingAllNodes;
+using DSAExperimentation.LeetCode.Solutions.DesignAuctionSystem;
+using DSAExperimentation.LeetCode.Solutions.DesignAuthenticationManager;
+using DSAExperimentation.LeetCode.Solutions.SeatReservationManager;
+using DSAExperimentation.LeetCode.Solutions.MinimumTimeToTransportAllIndividuals;
+using DSAExperimentation.LeetCode.Solutions.MinimumTimeToMakeArraySumAtMostX;
+using DSAExperimentation.LeetCode.Solutions.MinimumTimeToRevertWordToInitialStateI;
+using DSAExperimentation.LeetCode.Solutions.MinimumTimeToRevertWordToInitialStateII;
+using DSAExperimentation.LeetCode.Solutions.MinimumNumberOfValidStringsToFormTargetI;
+using DSAExperimentation.LeetCode.Solutions.MinimumNumberOfValidStringsToFormTargetII;
+using DSAExperimentation.LeetCode.Solutions.CompleteBinaryTreeInserter;
+using DSAExperimentation.LeetCode.Solutions.WaterAndJugProblem;
+using DSAExperimentation.LeetCode.Solutions.OperationsOnTree;
 using DSAExperimentation.LeetCode.Solutions.IPO;
 using DSAExperimentation.LeetCode.Solutions.KClosestPointsToOrigin;
 using DSAExperimentation.LeetCode.Solutions.KthLargestElement;
@@ -2084,6 +2096,30 @@ internal static class CuratedProblemApplications
         "DSAExperimentation.LeetCode.Solutions/FindCriticalAndPseudoCriticalEdgesInMinimumSpanningTree/FindCriticalAndPseudoCriticalEdgesInMinimumSpanningTreeSolution.cs";
     private const string VisitAllNodesSource =
         "DSAExperimentation.LeetCode.Solutions/ShortestPathVisitingAllNodes/ShortestPathVisitingAllNodesSolution.cs";
+    private const string AuctionDesignSource =
+        "DSAExperimentation.LeetCode.Solutions/DesignAuctionSystem/DesignAuctionSystemSolution.cs";
+    private const string AuthManagerSource =
+        "DSAExperimentation.LeetCode.Solutions/DesignAuthenticationManager/DesignAuthenticationManagerSolution.cs";
+    private const string SeatManagerSource =
+        "DSAExperimentation.LeetCode.Solutions/SeatReservationManager/SeatReservationManagerSolution.cs";
+    private const string TransportAllSource =
+        "DSAExperimentation.LeetCode.Solutions/MinimumTimeToTransportAllIndividuals/MinimumTimeToTransportAllIndividualsSolution.cs";
+    private const string MakeArraySumSource =
+        "DSAExperimentation.LeetCode.Solutions/MinimumTimeToMakeArraySumAtMostX/MinimumTimeToMakeArraySumAtMostXSolution.cs";
+    private const string RevertWordISource =
+        "DSAExperimentation.LeetCode.Solutions/MinimumTimeToRevertWordToInitialStateI/MinimumTimeToRevertWordToInitialStateISolution.cs";
+    private const string RevertWordIISource =
+        "DSAExperimentation.LeetCode.Solutions/MinimumTimeToRevertWordToInitialStateII/MinimumTimeToRevertWordToInitialStateIISolution.cs";
+    private const string ValidStringsISource =
+        "DSAExperimentation.LeetCode.Solutions/MinimumNumberOfValidStringsToFormTargetI/MinimumNumberOfValidStringsToFormTargetISolution.cs";
+    private const string ValidStringsIISource =
+        "DSAExperimentation.LeetCode.Solutions/MinimumNumberOfValidStringsToFormTargetII/MinimumNumberOfValidStringsToFormTargetIISolution.cs";
+    private const string CompleteInserterSource =
+        "DSAExperimentation.LeetCode.Solutions/CompleteBinaryTreeInserter/CompleteBinaryTreeInserterSolution.cs";
+    private const string WaterJugSource =
+        "DSAExperimentation.LeetCode.Solutions/WaterAndJugProblem/WaterAndJugProblemSolution.cs";
+    private const string OperationsOnTreeSource =
+        "DSAExperimentation.LeetCode.Solutions/OperationsOnTree/OperationsOnTreeSolution.cs";
 
     internal static IReadOnlyList<Relationship> All { get; } =
     [
@@ -5166,6 +5202,70 @@ internal static class CuratedProblemApplications
             typeof(FrontierExploration),
             FrontierExploration.LevelOrder,
             VisitAllNodesSource),
+        Relationship.ReducesTo(
+            (typeof(DesignAuctionSystemSolution), nameof(DesignAuctionSystemSolution.CreateByLazyDeletionHeap)),
+            typeof(PriorityQueue),
+            PriorityQueue.LazyRemoval,
+            AuctionDesignSource),
+        Relationship.ReducesTo(
+            (typeof(DesignAuthenticationManagerSolution),
+                nameof(DesignAuthenticationManagerSolution.CreateByExpiringSet)),
+            typeof(PriorityQueue),
+            PriorityQueue.LazyRemoval,
+            AuthManagerSource),
+        Relationship.ReducesTo(
+            (typeof(SeatReservationManagerSolution), nameof(SeatReservationManagerSolution.CreateBySmallestFreeAllocator)),
+            typeof(PriorityQueue),
+            PriorityQueue.GreedyExtraction,
+            SeatManagerSource),
+        ShortestPath(
+            (typeof(MinimumTimeToTransportAllIndividualsSolution),
+                nameof(MinimumTimeToTransportAllIndividualsSolution.MinTimeByDijkstraOverTransportGraph)),
+            TransportAllSource),
+        Memoized(
+            (typeof(MinimumTimeToMakeArraySumAtMostXSolution),
+                nameof(MinimumTimeToMakeArraySumAtMostXSolution.MinimumTimeByRollingKnapsack)),
+            MemoizedRecurrence.RollingWindow,
+            MakeArraySumSource),
+        Relationship.ReducesTo(
+            (typeof(MinimumTimeToRevertWordToInitialStateISolution),
+                nameof(MinimumTimeToRevertWordToInitialStateISolution.MinTimeByZFunction)),
+            typeof(SuffixTextIndex),
+            SuffixTextIndex.ZFunctionPrefixMatch,
+            RevertWordISource),
+        Relationship.ReducesTo(
+            (typeof(MinimumTimeToRevertWordToInitialStateIISolution),
+                nameof(MinimumTimeToRevertWordToInitialStateIISolution.MinTimeByZFunction)),
+            typeof(SuffixTextIndex),
+            SuffixTextIndex.ZFunctionPrefixMatch,
+            RevertWordIISource),
+        Relationship.ReducesTo(
+            (typeof(MinimumNumberOfValidStringsToFormTargetISolution),
+                nameof(MinimumNumberOfValidStringsToFormTargetISolution.MinValidStringsByZFunctionAcrossWords)),
+            typeof(SuffixTextIndex),
+            SuffixTextIndex.ZFunctionPrefixMatch,
+            ValidStringsISource),
+        Relationship.ReducesTo(
+            (typeof(MinimumNumberOfValidStringsToFormTargetIISolution),
+                nameof(MinimumNumberOfValidStringsToFormTargetIISolution.MinValidStringsByZFunctionAcrossWords)),
+            typeof(SuffixTextIndex),
+            SuffixTextIndex.ZFunctionPrefixMatch,
+            ValidStringsIISource),
+        Relationship.ReducesTo(
+            (typeof(CompleteBinaryTreeInserterSolution), nameof(CompleteBinaryTreeInserterSolution.CreateByIncompleteQueue)),
+            typeof(FrontierExploration),
+            FrontierExploration.LevelOrder,
+            CompleteInserterSource),
+        Relationship.ReducesTo(
+            (typeof(WaterAndJugProblemSolution), nameof(WaterAndJugProblemSolution.CanMeasureWaterByDepthFirstSearch)),
+            typeof(FrontierExploration),
+            FrontierExploration.DepthOrder,
+            WaterJugSource),
+        Relationship.ReducesTo(
+            (typeof(OperationsOnTreeSolution), nameof(OperationsOnTreeSolution.CreateBySubtreeDepthFirstSearch)),
+            typeof(FrontierExploration),
+            FrontierExploration.DepthOrder,
+            OperationsOnTreeSource),
     ];
 
     private static Relationship Memoized(

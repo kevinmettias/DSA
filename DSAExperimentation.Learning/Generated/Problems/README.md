@@ -190,6 +190,7 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Check if There is a Valid Path in a Grid](check-if-there-is-a-valid-path-in-a-grid.md) — Decide whether a path connects the top-left and bottom-right cells of a street grid
 - [Clone Graph](clone-graph.md) — Clone all nodes and edges while using the visited map to terminate cycles
 - [Collect Coins in a Tree](collect-coins-in-a-tree.md) — Count the edges needed to collect all coins and return to the start in a tree
+- [Complete Binary Tree Inserter](complete-binary-tree-inserter.md) — Support inserting into a complete binary tree while preserving completeness
 - [Contain Virus](contain-virus.md) — Find the minimum walls needed to contain a spreading virus
 - [Count Sub Islands](count-sub-islands.md) — Count islands of grid2 that are sub-islands of grid1
 - [Course Schedule](course-schedule.md) — Decide whether all courses can be finished without a prerequisite cycle
@@ -222,6 +223,7 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Number of Enclaves](number-of-enclaves.md) — Count land cells that cannot reach the grid border
 - [Number of Islands](number-of-islands.md) — Count connected land components by flooding each unvisited island
 - [Open the Lock](open-the-lock.md) — Count minimum wheel turns to the target combination
+- [Operations on Tree](operations-on-tree.md) — Support lock, unlock, and upgrade operations on a parent-array tree
 - [Pacific Atlantic Water Flow](pacific-atlantic-water-flow.md) — Find cells whose water can flow to both oceans
 - [Parallel Courses III](parallel-courses-iii.md) — Find the minimum months to finish all courses with parallel execution
 - [Possible Bipartition](possible-bipartition.md) — Decide whether people can be split into two groups with no dislike inside a group
@@ -236,6 +238,7 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Surrounded Regions](surrounded-regions.md) — Capture surrounded regions by flood-filling from the border
 - [Trapping Rain Water II](trapping-rain-water-ii.md) — Compute the total water trapped in a 2D elevation map
 - [Valid Arrangement of Pairs](valid-arrangement-of-pairs.md) — Arrange directed pairs so each pair's end equals the next pair's start
+- [Water and Jug Problem](water-and-jug-problem.md) — Decide whether two jugs can measure a target volume
 - [Word Ladder](word-ladder.md) — Find the shortest one-letter transformation chain
 - [Word Ladder II](word-ladder-ii.md) — Enumerate every shortest word-transformation sequence
 - [Zuma Game](zuma-game.md) — Find the minimum hand balls needed to clear a Zuma board
@@ -336,6 +339,7 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Minimum Sum of Values by Dividing Array](minimum-sum-of-values-by-dividing-array.md) — Partition the array into groups with specified bitwise AND values at minimum last-element sum
 - [Minimum Swaps To Make Sequences Increasing](minimum-swaps-to-make-sequences-increasing.md) — Minimize swaps making both arrays strictly increasing
 - [Minimum Time to Break Locks I](minimum-time-to-break-locks-i.md) — Order lock breaking to minimize total time as energy grows
+- [Minimum Time to Make Array Sum At Most x](minimum-time-to-make-array-sum-at-most-x.md) — Find the earliest time to reduce array sum to a target by zeroing one element per second
 - [Minimum XOR Sum of Two Arrays](minimum-xor-sum-of-two-arrays.md) — Match each nums1 value to a distinct nums2 value minimizing XOR sum
 - [N-th Tribonacci Number](n-th-tribonacci-number.md) — Sum three prior terms with seeds zero, one, one
 - [New 21 Game](new-21-game.md) — Average every draw order's chance of finishing at or below the limit
@@ -462,6 +466,8 @@ Each shared computation is stated once; every problem under it changes one aspec
 
 ### Priority-ordered extraction over a dynamic candidate set
 
+- [Design Auction System](design-auction-system.md) — Support adding, updating, removing bids and returning the highest bidder
+- [Design Authentication Manager](design-authentication-manager.md) — Support token generation, renewal, and counting live tokens under a TTL
 - [Design Event Manager](design-event-manager.md) — Support priority updates and polling the highest-priority event
 - [Design Task Manager](design-task-manager.md) — Support add, edit, remove, and execute-highest-priority task
 - [Design Twitter](design-twitter.md) — Merge followed users' tweet streams lazily for the news feed
@@ -483,6 +489,7 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Minimum Interval to Include Each Query](minimum-interval-to-include-each-query.md) — Find the smallest interval covering each query point
 - [Minimum Pair Removal to Sort Array II](minimum-pair-removal-to-sort-array-ii.md) — Repeatedly merge the adjacent pair with smallest sum until sorted
 - [Most Frequent IDs](most-frequent-ids.md) — Report the highest per-id count after each add or remove
+- [Seat Reservation Manager](seat-reservation-manager.md) — Reserve the smallest free seat and release seats back
 - [Sequentially Ordinal Rank Tracker](sequentially-ordinal-rank-tracker.md) — Return the i-th best location after each add
 - [Sliding Window Median](sliding-window-median.md) — Report the median of every fixed-size sliding window
 - [Sort Characters By Frequency](sort-characters-by-frequency.md) — Drain the heap until every distinct character is emitted, not just the top k
@@ -568,6 +575,7 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Minimum Obstacle Removal to Reach Corner](minimum-obstacle-removal-to-reach-corner.md) — Find the path removing the fewest obstacle cells
 - [Minimum Time to Reach Destination in Directed Graph](minimum-time-to-reach-destination-in-directed-graph.md) — Find earliest arrival in a directed graph with edge availability windows
 - [Minimum Time to Reach Target With Limited Power](minimum-time-to-reach-target-with-limited-power.md) — Find the fastest path that never spends more power than available
+- [Minimum Time to Transport All Individuals](minimum-time-to-transport-all-individuals.md) — Find minimum time to transport all individuals across a bridge with a torch
 - [Minimum Time to Visit Disappearing Nodes](minimum-time-to-visit-disappearing-nodes.md) — Find earliest arrival times for vertices that disappear after a deadline
 - [Minimum Time to Visit a Cell In a Grid](minimum-time-to-visit-a-cell-in-a-grid.md) — Find the minimum time to reach the destination with time-gated grid cells
 - [Minimum Weighted Subgraph With the Required Paths](minimum-weighted-subgraph-with-the-required-paths.md) — Find the minimum-weight subgraph connecting two sources to one destination
@@ -621,6 +629,10 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Maximum Deletions on a String](maximum-deletions-on-a-string.md) — Maximize deletion operations on a string where each deletes a repeated prefix block
 - [Maximum Product of the Length of Two Palindromic Substrings](maximum-product-of-the-length-of-two-palindromic-substrings.md) — Maximize the product of lengths of two non-overlapping odd palindromic substrings
 - [Maximum Repeating Substring](maximum-repeating-substring.md) — Find the largest repeat count of a word occurring as a substring
+- [Minimum Number of Valid Strings to Form Target I](minimum-number-of-valid-strings-to-form-target-i.md) — Find the minimum number of valid words whose concatenation forms the target
+- [Minimum Number of Valid Strings to Form Target II](minimum-number-of-valid-strings-to-form-target-ii.md) — Find the minimum valid words concatenating to the target at larger scale
+- [Minimum Time to Revert Word to Initial State I](minimum-time-to-revert-word-to-initial-state-i.md) — Find the minimum seconds to revert a word to its initial state under chunk edits
+- [Minimum Time to Revert Word to Initial State II](minimum-time-to-revert-word-to-initial-state-ii.md) — Find the minimum seconds to revert a word to its initial state with per-second chunk typing
 - [Orderly Queue](orderly-queue.md) — Return the smallest rotation by suffix ordering of the doubled text
 - [Palindromic Substrings](palindromic-substrings.md) — Count all palindromic substrings
 - [Repeated String Match](repeated-string-match.md) — Find the minimum repeats of a string needed to contain a target pattern
@@ -704,6 +716,7 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Combination Sum II](combination-sum-ii.md) (`combination-sum-ii`) · takes [Backtracking search](../Concepts/BacktrackingSearch.md) / Every solution
 - [Combination Sum III](combination-sum-iii.md) (`combination-sum-iii`) · takes [Backtracking search](../Concepts/BacktrackingSearch.md) / Every solution
 - [Combination Sum IV](combination-sum-iv.md) (`combination-sum-iv`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
+- [Complete Binary Tree Inserter](complete-binary-tree-inserter.md) (`complete-binary-tree-inserter`) · takes [Frontier exploration](../Concepts/FrontierExploration.md) / Level order
 - [Concatenated Divisibility](concatenated-divisibility.md) (`concatenated-divisibility`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Concatenated Words](concatenated-words.md) (`concatenated-words`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states; [Prefix key index](../Concepts/PrefixKeyIndex.md) / Dense slots
 - [Constrained Subsequence Sum](constrained-subsequence-sum.md) (`constrained-subsequence-sum`) · takes [Candidate dominance](../Concepts/CandidateDominance.md) / Window maximum
@@ -764,6 +777,8 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Design a Food Rating System](design-a-food-rating-system.md) (`design-a-food-rating-system`) · takes [Priority queue](../Concepts/PriorityQueue.md) / Lazy removal
 - [Design a Number Container System](design-a-number-container-system.md) (`design-a-number-container-system`) · takes [Priority queue](../Concepts/PriorityQueue.md) / Lazy removal
 - [Design Add and Search Words Data Structure](design-add-and-search-words-data-structure.md) (`design-add-and-search-words-data-structure`) · takes [Prefix key index](../Concepts/PrefixKeyIndex.md) / Packed slots
+- [Design Auction System](design-auction-system.md) (`design-auction-system`) · takes [Priority queue](../Concepts/PriorityQueue.md) / Lazy removal
+- [Design Authentication Manager](design-authentication-manager.md) (`design-authentication-manager`) · takes [Priority queue](../Concepts/PriorityQueue.md) / Lazy removal
 - [Design Event Manager](design-event-manager.md) (`design-event-manager`) · takes [Priority queue](../Concepts/PriorityQueue.md) / Lazy removal
 - [Design Graph With Shortest Path Calculator](design-graph-with-shortest-path-calculator.md) (`design-graph-with-shortest-path-calculator`) · takes [Shortest-path relaxation](../Concepts/ShortestPathRelaxation.md) / Priority relaxation
 - [Design Movie Rental System](design-movie-rental-system.md) (`design-movie-rental-system`) · takes [Ordered set](../Concepts/OrderedSet.md) / Rolling extremes
@@ -1006,6 +1021,8 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Minimum Number of Days to Eat N Oranges](minimum-number-of-days-to-eat-n-oranges.md) (`minimum-number-of-days-to-eat-n-oranges`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Minimum Number of K Consecutive Bit Flips](minimum-number-of-k-consecutive-bit-flips.md) (`minimum-number-of-k-consecutive-bit-flips`) · takes [Sliding-window maintenance](../Concepts/SlidingWindowMaintenance.md) / Fixed-size window
 - [Minimum Number of Operations to Make X and Y Equal](minimum-number-of-operations-to-make-x-and-y-equal.md) (`minimum-number-of-operations-to-make-x-and-y-equal`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
+- [Minimum Number of Valid Strings to Form Target I](minimum-number-of-valid-strings-to-form-target-i.md) (`minimum-number-of-valid-strings-to-form-target-i`) · takes [Suffix text index](../Concepts/SuffixTextIndex.md) / Z-function prefix match
+- [Minimum Number of Valid Strings to Form Target II](minimum-number-of-valid-strings-to-form-target-ii.md) (`minimum-number-of-valid-strings-to-form-target-ii`) · takes [Suffix text index](../Concepts/SuffixTextIndex.md) / Z-function prefix match
 - [Minimum Number of Work Sessions to Finish the Tasks](minimum-number-of-work-sessions-to-finish-the-tasks.md) (`minimum-number-of-work-sessions-to-finish-the-tasks`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Minimum Obstacle Removal to Reach Corner](minimum-obstacle-removal-to-reach-corner.md) (`minimum-obstacle-removal-to-reach-corner`) · takes [Shortest-path relaxation](../Concepts/ShortestPathRelaxation.md) / Priority relaxation
 - [Minimum One Bit Operations to Make Integers Zero](minimum-one-bit-operations-to-make-integers-zero.md) (`minimum-one-bit-operations-to-make-integers-zero`) · takes [Frontier exploration](../Concepts/FrontierExploration.md) / Level order
@@ -1022,8 +1039,12 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Minimum Swaps To Make Sequences Increasing](minimum-swaps-to-make-sequences-increasing.md) (`minimum-swaps-to-make-sequences-increasing`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Minimum Time for K Connected Components](minimum-time-for-k-connected-components.md) (`minimum-time-for-k-connected-components`) · takes [Equivalence partition](../Concepts/PartitionMaintenance.md) / Dense identities
 - [Minimum Time to Break Locks I](minimum-time-to-break-locks-i.md) (`minimum-time-to-break-locks-i`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
+- [Minimum Time to Make Array Sum At Most x](minimum-time-to-make-array-sum-at-most-x.md) (`minimum-time-to-make-array-sum-at-most-x`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Rolling window
 - [Minimum Time to Reach Destination in Directed Graph](minimum-time-to-reach-destination-in-directed-graph.md) (`minimum-time-to-reach-destination-in-directed-graph`) · takes [Shortest-path relaxation](../Concepts/ShortestPathRelaxation.md) / Priority relaxation
 - [Minimum Time to Reach Target With Limited Power](minimum-time-to-reach-target-with-limited-power.md) (`minimum-time-to-reach-target-with-limited-power`) · takes [Shortest-path relaxation](../Concepts/ShortestPathRelaxation.md) / Priority relaxation
+- [Minimum Time to Revert Word to Initial State I](minimum-time-to-revert-word-to-initial-state-i.md) (`minimum-time-to-revert-word-to-initial-state-i`) · takes [Suffix text index](../Concepts/SuffixTextIndex.md) / Z-function prefix match
+- [Minimum Time to Revert Word to Initial State II](minimum-time-to-revert-word-to-initial-state-ii.md) (`minimum-time-to-revert-word-to-initial-state-ii`) · takes [Suffix text index](../Concepts/SuffixTextIndex.md) / Z-function prefix match
+- [Minimum Time to Transport All Individuals](minimum-time-to-transport-all-individuals.md) (`minimum-time-to-transport-all-individuals`) · takes [Shortest-path relaxation](../Concepts/ShortestPathRelaxation.md) / Priority relaxation
 - [Minimum Time to Visit a Cell In a Grid](minimum-time-to-visit-a-cell-in-a-grid.md) (`minimum-time-to-visit-a-cell-in-a-grid`) · takes [Shortest-path relaxation](../Concepts/ShortestPathRelaxation.md) / Priority relaxation
 - [Minimum Time to Visit Disappearing Nodes](minimum-time-to-visit-disappearing-nodes.md) (`minimum-time-to-visit-disappearing-nodes`) · takes [Shortest-path relaxation](../Concepts/ShortestPathRelaxation.md) / Priority relaxation
 - [Minimum Weighted Subgraph With the Required Paths](minimum-weighted-subgraph-with-the-required-paths.md) (`minimum-weighted-subgraph-with-the-required-paths`) · takes [Shortest-path relaxation](../Concepts/ShortestPathRelaxation.md) / Priority relaxation
@@ -1077,6 +1098,7 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Online Majority Element In Subarray](online-majority-element-in-subarray.md) (`online-majority-element-in-subarray`) · takes [Monotone boundary search](../Concepts/MonotoneBoundarySearch.md) / Explicit sorted sequence
 - [Online Stock Span](online-stock-span.md) (`online-stock-span`) · takes [Candidate dominance](../Concepts/CandidateDominance.md) / Next-greater resolution
 - [Open the Lock](open-the-lock.md) (`open-the-lock`) · takes [Frontier exploration](../Concepts/FrontierExploration.md) / Level order
+- [Operations on Tree](operations-on-tree.md) (`operations-on-tree`) · takes [Frontier exploration](../Concepts/FrontierExploration.md) / Depth order
 - [Orderly Queue](orderly-queue.md) (`orderly-queue`) · takes [Suffix text index](../Concepts/SuffixTextIndex.md) / Sorted suffixes
 - [Pacific Atlantic Water Flow](pacific-atlantic-water-flow.md) (`pacific-atlantic-water-flow`) · takes [Frontier exploration](../Concepts/FrontierExploration.md) / Level order
 - [Painting a Grid With Three Different Colors](painting-a-grid-with-three-different-colors.md) (`painting-a-grid-with-three-different-colors`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
@@ -1145,6 +1167,7 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Search in Rotated Sorted Array II](search-in-rotated-sorted-array-ii.md) (`search-in-rotated-sorted-array-ii`) · takes [Monotone boundary search](../Concepts/MonotoneBoundarySearch.md) / Explicit sorted sequence
 - [Search Insert Position](search-insert-position.md) (`search-insert-position`) · takes [Monotone boundary search](../Concepts/MonotoneBoundarySearch.md) / Explicit sorted sequence
 - [Search Suggestions System](search-suggestions-system.md) (`search-suggestions-system`) · takes [Monotone boundary search](../Concepts/MonotoneBoundarySearch.md) / Explicit sorted sequence
+- [Seat Reservation Manager](seat-reservation-manager.md) (`seat-reservation-manager`) · takes [Priority queue](../Concepts/PriorityQueue.md) / Greedy extraction
 - [Select Cells in Grid With Maximum Score](select-cells-in-grid-with-maximum-score.md) (`select-cells-in-grid-with-maximum-score`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Selling Pieces of Wood](selling-pieces-of-wood.md) (`selling-pieces-of-wood`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Sequentially Ordinal Rank Tracker](sequentially-ordinal-rank-tracker.md) (`sequentially-ordinal-rank-tracker`) · takes [Priority queue](../Concepts/PriorityQueue.md) / Two-sided balance
@@ -1235,6 +1258,7 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Validate Binary Tree Nodes](validate-binary-tree-nodes.md) (`validate-binary-tree-nodes`) · takes [Equivalence partition](../Concepts/PartitionMaintenance.md) / Dense identities
 - [Vowels Game in a String](vowels-game-in-a-string.md) (`vowels-game-in-a-string`) · takes [Adversarial search](../Concepts/AdversarialSearch.md) / Exhaustive value
 - [Vowels of All Substrings](vowels-of-all-substrings.md) (`vowels-of-all-substrings`) · takes [Prefix difference](../Concepts/PrefixDifference.md) / Prefix totals
+- [Water and Jug Problem](water-and-jug-problem.md) (`water-and-jug-problem`) · takes [Frontier exploration](../Concepts/FrontierExploration.md) / Depth order
 - [Wildcard Matching](wildcard-matching.md) (`wildcard-matching`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Word Break](word-break.md) (`word-break`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states; [Prefix key index](../Concepts/PrefixKeyIndex.md) / Packed slots
 - [Word Break II](word-break-ii.md) (`word-break-ii`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states; [Prefix key index](../Concepts/PrefixKeyIndex.md) / Packed slots

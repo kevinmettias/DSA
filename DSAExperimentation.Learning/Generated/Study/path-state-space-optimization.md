@@ -170,6 +170,7 @@ with frontier exploration, as the architecture's overlapping families intend.
 ### Rolling window
 
 - [Climbing Stairs](https://leetcode.com/problems/climbing-stairs/) · [study page](../Problems/climbing-stairs.md)
+- [Minimum Time to Make Array Sum At Most x](https://leetcode.com/problems/minimum-time-to-make-array-sum-at-most-x/) · [study page](../Problems/minimum-time-to-make-array-sum-at-most-x.md)
 
 ## [Shortest-path relaxation](../Concepts/ShortestPathRelaxation.md)
 
@@ -191,6 +192,7 @@ with frontier exploration, as the architecture's overlapping families intend.
 - [Minimum Obstacle Removal to Reach Corner](https://leetcode.com/problems/minimum-obstacle-removal-to-reach-corner/) · [study page](../Problems/minimum-obstacle-removal-to-reach-corner.md)
 - [Minimum Time to Reach Destination in Directed Graph](https://leetcode.com/problems/minimum-time-to-reach-destination-in-directed-graph/) · [study page](../Problems/minimum-time-to-reach-destination-in-directed-graph.md)
 - [Minimum Time to Reach Target With Limited Power](https://leetcode.com/problems/minimum-time-to-reach-target-with-limited-power/) · [study page](../Problems/minimum-time-to-reach-target-with-limited-power.md)
+- [Minimum Time to Transport All Individuals](https://leetcode.com/problems/minimum-time-to-transport-all-individuals/) · [study page](../Problems/minimum-time-to-transport-all-individuals.md)
 - [Minimum Time to Visit Disappearing Nodes](https://leetcode.com/problems/minimum-time-to-visit-disappearing-nodes/) · [study page](../Problems/minimum-time-to-visit-disappearing-nodes.md)
 - [Minimum Time to Visit a Cell In a Grid](https://leetcode.com/problems/minimum-time-to-visit-a-cell-in-a-grid/) · [study page](../Problems/minimum-time-to-visit-a-cell-in-a-grid.md)
 - [Minimum Weighted Subgraph With the Required Paths](https://leetcode.com/problems/minimum-weighted-subgraph-with-the-required-paths/) · [study page](../Problems/minimum-weighted-subgraph-with-the-required-paths.md)

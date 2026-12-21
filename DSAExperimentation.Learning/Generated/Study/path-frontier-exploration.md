@@ -41,10 +41,12 @@ it keeps.
 - [Minimum Number of Days to Disconnect Island](https://leetcode.com/problems/minimum-number-of-days-to-disconnect-island/) · [study page](../Problems/minimum-number-of-days-to-disconnect-island.md)
 - [Number of Closed Islands](https://leetcode.com/problems/number-of-closed-islands/) · [study page](../Problems/number-of-closed-islands.md)
 - [Number of Enclaves](https://leetcode.com/problems/number-of-enclaves/) · [study page](../Problems/number-of-enclaves.md)
+- [Operations on Tree](https://leetcode.com/problems/operations-on-tree/) · [study page](../Problems/operations-on-tree.md)
 - [Possible Bipartition](https://leetcode.com/problems/possible-bipartition/) · [study page](../Problems/possible-bipartition.md)
 - [Reachable Nodes With Restrictions](https://leetcode.com/problems/reachable-nodes-with-restrictions/) · [study page](../Problems/reachable-nodes-with-restrictions.md)
 - [Reconstruct Itinerary](https://leetcode.com/problems/reconstruct-itinerary/) · [study page](../Problems/reconstruct-itinerary.md)
 - [Valid Arrangement of Pairs](https://leetcode.com/problems/valid-arrangement-of-pairs/) · [study page](../Problems/valid-arrangement-of-pairs.md)
+- [Water and Jug Problem](https://leetcode.com/problems/water-and-jug-problem/) · [study page](../Problems/water-and-jug-problem.md)
 
 ### Level order
 
@@ -52,6 +54,7 @@ it keeps.
 - [All Ancestors of a Node in a Directed Acyclic Graph](https://leetcode.com/problems/all-ancestors-of-a-node-in-a-directed-acyclic-graph/) · [study page](../Problems/all-ancestors-of-a-node-in-a-directed-acyclic-graph.md)
 - [Build a Matrix With Conditions](https://leetcode.com/problems/build-a-matrix-with-conditions/) · [study page](../Problems/build-a-matrix-with-conditions.md)
 - [Collect Coins in a Tree](https://leetcode.com/problems/collect-coins-in-a-tree/) · [study page](../Problems/collect-coins-in-a-tree.md)
+- [Complete Binary Tree Inserter](https://leetcode.com/problems/complete-binary-tree-inserter/) · [study page](../Problems/complete-binary-tree-inserter.md)
 - [Course Schedule II](https://leetcode.com/problems/course-schedule-ii/) · [study page](../Problems/course-schedule-ii.md)
 - [Course Schedule IV](https://leetcode.com/problems/course-schedule-iv/) · [study page](../Problems/course-schedule-iv.md)
 - [Divide Nodes Into the Maximum Number of Groups](https://leetcode.com/problems/divide-nodes-into-the-maximum-number-of-groups/) · [study page](../Problems/divide-nodes-into-the-maximum-number-of-groups.md)
@@ -110,6 +113,7 @@ it keeps.
 - [Maximum Total Subarray Value II](https://leetcode.com/problems/maximum-total-subarray-value-ii/) · [study page](../Problems/maximum-total-subarray-value-ii.md)
 - [Meeting Rooms III](https://leetcode.com/problems/meeting-rooms-iii/) · [study page](../Problems/meeting-rooms-iii.md)
 - [Minimize Deviation in Array](https://leetcode.com/problems/minimize-deviation-in-array/) · [study page](../Problems/minimize-deviation-in-array.md)
+- [Seat Reservation Manager](https://leetcode.com/problems/seat-reservation-manager/) · [study page](../Problems/seat-reservation-manager.md)
 - [Sort Characters By Frequency](https://leetcode.com/problems/sort-characters-by-frequency/) · [study page](../Problems/sort-characters-by-frequency.md)
 
 ### Keyed priorities
@@ -118,6 +122,8 @@ it keeps.
 
 ### Lazy removal
 
+- [Design Auction System](https://leetcode.com/problems/design-auction-system/) · [study page](../Problems/design-auction-system.md)
+- [Design Authentication Manager](https://leetcode.com/problems/design-authentication-manager/) · [study page](../Problems/design-authentication-manager.md)
 - [Design Event Manager](https://leetcode.com/problems/design-event-manager/) · [study page](../Problems/design-event-manager.md)
 - [Design Task Manager](https://leetcode.com/problems/design-task-manager/) · [study page](../Problems/design-task-manager.md)
 - [Design a Food Rating System](https://leetcode.com/problems/design-a-food-rating-system/) · [study page](../Problems/design-a-food-rating-system.md)
@@ -164,6 +170,7 @@ it keeps.
 - [Minimum Obstacle Removal to Reach Corner](https://leetcode.com/problems/minimum-obstacle-removal-to-reach-corner/) · [study page](../Problems/minimum-obstacle-removal-to-reach-corner.md)
 - [Minimum Time to Reach Destination in Directed Graph](https://leetcode.com/problems/minimum-time-to-reach-destination-in-directed-graph/) · [study page](../Problems/minimum-time-to-reach-destination-in-directed-graph.md)
 - [Minimum Time to Reach Target With Limited Power](https://leetcode.com/problems/minimum-time-to-reach-target-with-limited-power/) · [study page](../Problems/minimum-time-to-reach-target-with-limited-power.md)
+- [Minimum Time to Transport All Individuals](https://leetcode.com/problems/minimum-time-to-transport-all-individuals/) · [study page](../Problems/minimum-time-to-transport-all-individuals.md)
 - [Minimum Time to Visit Disappearing Nodes](https://leetcode.com/problems/minimum-time-to-visit-disappearing-nodes/) · [study page](../Problems/minimum-time-to-visit-disappearing-nodes.md)
 - [Minimum Time to Visit a Cell In a Grid](https://leetcode.com/problems/minimum-time-to-visit-a-cell-in-a-grid/) · [study page](../Problems/minimum-time-to-visit-a-cell-in-a-grid.md)
 - [Minimum Weighted Subgraph With the Required Paths](https://leetcode.com/problems/minimum-weighted-subgraph-with-the-required-paths/) · [study page](../Problems/minimum-weighted-subgraph-with-the-required-paths.md)

@@ -417,6 +417,10 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= n <= 1000; 0 <= edges.length <= 1000; edges[i] = [ui, vi, ti]; 0 <= ui, vi <= n - 1; 1 <= ti <= 10^9; 1 <= power <= 1000; cost.length == n; 1 <= cost[i] <= 2000; 0 <= source, target <= n - 1
   - `MinTimeMaxPowerByReduceGraph` [no role] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+- **[Minimum Time to Transport All Individuals](../Problems/minimum-time-to-transport-all-individuals.md)** (`minimum-time-to-transport-all-individuals`)
+  - constraints: 1 <= n == time.length <= 12; 1 <= k <= 5; 1 <= m <= 5; 1 <= time[i] <= 100; m == mul.length; 0.5 <= mul[i] <= 2.0
+  - `MinTimeByDijkstraOverTransportGraph` [no role] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 - **[Minimum Time to Visit Disappearing Nodes](../Problems/minimum-time-to-visit-disappearing-nodes.md)** (`minimum-time-to-visit-disappearing-nodes`)
   - constraints: 1 <= n <= 5 * 10^4; 0 <= edges.length <= 10^5; edges[i] == [ui, vi, lengthi]; 0 <= ui, vi <= n - 1; 1 <= lengthi <= 10^5; disappear.length == n; 1 <= disappear[i] <= 10^5
   - `MinimumTimesByPriorityHeap` [no role] — judged 103, differential 0, execution only 0, not applicable 0, skipped 0, failed 0

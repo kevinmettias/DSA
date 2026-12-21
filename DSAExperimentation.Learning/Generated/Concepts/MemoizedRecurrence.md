@@ -1133,6 +1133,10 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= n <= 45
   - `CountWaysByIterativeRollingTotals` [Reference] — judged 16, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+- **[Minimum Time to Make Array Sum At Most x](../Problems/minimum-time-to-make-array-sum-at-most-x.md)** (`minimum-time-to-make-array-sum-at-most-x`)
+  - constraints: 1 <= nums1.length <= 10^3; 1 <= nums1[i] <= 10^3; 0 <= nums2[i] <= 10^3; nums1.length == nums2.length; 0 <= x <= 10^6
+  - `MinimumTimeByRollingKnapsack` [no role] — judged 107, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 ## Proposed applications
 
 - none

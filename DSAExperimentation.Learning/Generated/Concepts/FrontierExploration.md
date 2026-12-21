@@ -332,6 +332,10 @@ strategies whose code reaches it, or both.
   - constraints: m == grid.length; n == grid[i].length; 1 <= m, n <= 500; grid[i][j] is either 0 or 1.
   - `CountEnclavesByDepthFirstSearch` [no role] — judged 67, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+- **[Operations on Tree](../Problems/operations-on-tree.md)** (`operations-on-tree`)
+  - constraints: n == parent.length; 2 <= n <= 2000; 0 <= parent[i] <= n - 1 for i != 0; parent[0] == -1; 0 <= num <= n - 1; 1 <= user <= 10^4; parent represents a valid tree.; At most 2000 calls in total will be made to lock, unlock, and upgrade.
+  - `CreateBySubtreeDepthFirstSearch` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 - **[Possible Bipartition](../Problems/possible-bipartition.md)** (`possible-bipartition`)
   - constraints: 1 <= n <= 2000; 0 <= dislikes.length <= 10^4; dislikes[i].length == 2; 1 <= ai < bi <= n; All the pairs of dislikes are unique.
   - `CanBipartitionByColorArrayDfs` [no role] — judged 76, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
@@ -347,6 +351,10 @@ strategies whose code reaches it, or both.
 - **[Valid Arrangement of Pairs](../Problems/valid-arrangement-of-pairs.md)** (`valid-arrangement-of-pairs`)
   - constraints: 1 <= pairs.length <= 10^5; pairs[i].length == 2; 0 <= starti, endi <= 10^9; starti != endi; No two pairs are exactly the same.; There exists a valid arrangement of pairs.
   - `ValidArrangementByRepoHashMapWithStack` [no role] — judged 66, differential 0, execution only 0, not applicable 0, skipped 11, failed 0
+
+- **[Water and Jug Problem](../Problems/water-and-jug-problem.md)** (`water-and-jug-problem`)
+  - constraints: 1 <= x, y, target <= 10^3
+  - `CanMeasureWaterByDepthFirstSearch` [no role] — judged 184, differential 1, execution only 0, not applicable 0, skipped 7, failed 0
 
 ### Level order
 
@@ -365,6 +373,10 @@ strategies whose code reaches it, or both.
 - **[Collect Coins in a Tree](../Problems/collect-coins-in-a-tree.md)** (`collect-coins-in-a-tree`)
   - constraints: n == coins.length; 1 <= n <= 3 * 10^4; 0 <= coins[i] <= 1; edges.length == n - 1; edges[i].length == 2; 0 <= ai, bi < n; ai != bi; edges represents a valid tree.
   - `MinEdgesByLeafQueue` [no role] — judged 56, differential 0, execution only 0, not applicable 0, skipped 9, failed 0
+
+- **[Complete Binary Tree Inserter](../Problems/complete-binary-tree-inserter.md)** (`complete-binary-tree-inserter`)
+  - constraints: The number of nodes in the tree will be in the range [1, 1000].; 0 <= Node.val <= 5000; root is a complete binary tree.; 0 <= val <= 5000; At most 10^4 calls will be made to insert and get_root.
+  - `CreateByIncompleteQueue` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Course Schedule II](../Problems/course-schedule-ii.md)** (`course-schedule-ii`)
   - constraints: 1 <= numCourses <= 2000; 0 <= prerequisites.length <= numCourses * (numCourses - 1); prerequisites[i].length == 2; 0 <= ai, bi < numCourses; ai != bi; All the pairs [ai, bi] are distinct.

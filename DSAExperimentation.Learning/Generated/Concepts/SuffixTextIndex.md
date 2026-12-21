@@ -367,6 +367,22 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= n == str1.length <= 10^4; 1 <= m == str2.length <= 500; str1 consists only of 'T' or 'F'.; str2 consists only of lowercase English characters.
   - `GenerateStringByZFunctionConsistency` [no role] — judged 263, differential 3, execution only 0, not applicable 0, skipped 0, failed 0
 
+- **[Minimum Number of Valid Strings to Form Target I](../Problems/minimum-number-of-valid-strings-to-form-target-i.md)** (`minimum-number-of-valid-strings-to-form-target-i`)
+  - constraints: 1 <= words.length <= 100; 1 <= words[i].length <= 5 * 10^3; The input is generated such that sum(words[i].length) <= 10^5.; words[i] consists only of lowercase English letters.; 1 <= target.length <= 5 * 10^3; target consists only of lowercase English letters.
+  - `MinValidStringsByZFunctionAcrossWords` [no role] — judged 143, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Minimum Number of Valid Strings to Form Target II](../Problems/minimum-number-of-valid-strings-to-form-target-ii.md)** (`minimum-number-of-valid-strings-to-form-target-ii`)
+  - constraints: 1 <= words.length <= 100; 1 <= words[i].length <= 5 * 10^4; The input is generated such that sum(words[i].length) <= 10^5.; words[i] consists only of lowercase English letters.; 1 <= target.length <= 5 * 10^4; target consists only of lowercase English letters.
+  - `MinValidStringsByZFunctionAcrossWords` [no role] — judged 166, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Minimum Time to Revert Word to Initial State I](../Problems/minimum-time-to-revert-word-to-initial-state-i.md)** (`minimum-time-to-revert-word-to-initial-state-i`)
+  - constraints: 1 <= word.length <= 50; 1 <= k <= word.length; word consists only of lowercase English letters.
+  - `MinTimeByZFunction` [no role] — judged 108, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Minimum Time to Revert Word to Initial State II](../Problems/minimum-time-to-revert-word-to-initial-state-ii.md)** (`minimum-time-to-revert-word-to-initial-state-ii`)
+  - constraints: 1 <= word.length <= 10^6; 1 <= k <= word.length; word consists only of lowercase English letters.
+  - `MinTimeByZFunction` [no role] — judged 108, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 ## Proposed applications
 
 - none

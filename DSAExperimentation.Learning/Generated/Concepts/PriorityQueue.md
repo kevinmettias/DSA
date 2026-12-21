@@ -287,11 +287,23 @@ strategies whose code reaches it, or both.
   - constraints: n == nums.length; 2 <= n <= 5 * 10^4; 1 <= nums[i] <= 10^9
   - `MinimumDeviationByMaxHeap` [no role] — judged 93, differential 0, execution only 0, not applicable 0, skipped 5, failed 0
 
+- **[Seat Reservation Manager](../Problems/seat-reservation-manager.md)** (`seat-reservation-manager`)
+  - constraints: 1 <= n <= 10^5; 1 <= seatNumber <= n; For each call to reserve, it is guaranteed that there will be at least one unreserved seat.; For each call to unreserve, it is guaranteed that seatNumber will be reserved.; At most 10^5 calls in total will be made to reserve and unreserve.
+  - `CreateBySmallestFreeAllocator` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 - **[Sort Characters By Frequency](../Problems/sort-characters-by-frequency.md)** (`sort-characters-by-frequency`)
   - constraints: 1 <= s.length <= 5 * 10^5; s consists of uppercase and lowercase English letters and digits.
   - `FrequencySortByHashMapHeap` [no role] — judged 53, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
 
 ### Lazy removal
+
+- **[Design Auction System](../Problems/design-auction-system.md)** (`design-auction-system`)
+  - constraints: 1 <= userId, itemId <= 5 * 10^4; 1 <= bidAmount, newAmount <= 10^9; At most 5 * 10^4 total calls to addBid, updateBid, removeBid, and getHighestBidder.; The input is generated such that for updateBid and removeBid, the bid from the given userId for the given itemId will be valid.
+  - `CreateByLazyDeletionHeap` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Design Authentication Manager](../Problems/design-authentication-manager.md)** (`design-authentication-manager`)
+  - constraints: 1 <= timeToLive <= 10^8; 1 <= currentTime <= 10^8; 1 <= tokenId.length <= 5; tokenId consists only of lowercase letters.; All calls to generate will contain unique values of tokenId.; The values of currentTime across all the function calls will be strictly increasing.; At most 2000 calls will be made to all functions combined.
+  - `CreateByExpiringSet` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Design Event Manager](../Problems/design-event-manager.md)** (`design-event-manager`)
   - constraints: 1 <= events.length <= 10^5; events[i] = [eventId, priority]; 1 <= eventId <= 10^9; 1 <= priority <= 10^9; All the values of eventId in events are unique.; 1 <= newPriority <= 10^9; For every call to updatePriority, eventId refers to an active event.; At most 10^5 calls in total will be made to updatePriority and pollHighest.

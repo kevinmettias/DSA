@@ -108,6 +108,10 @@ structure it uses.
 
 - [Find the Occurrence of First Almost Equal Substring](https://leetcode.com/problems/find-the-occurrence-of-first-almost-equal-substring/) · [study page](../Problems/find-the-occurrence-of-first-almost-equal-substring.md)
 - [Lexicographically Smallest Generated String](https://leetcode.com/problems/lexicographically-smallest-generated-string/) · [study page](../Problems/lexicographically-smallest-generated-string.md)
+- [Minimum Number of Valid Strings to Form Target I](https://leetcode.com/problems/minimum-number-of-valid-strings-to-form-target-i/) · [study page](../Problems/minimum-number-of-valid-strings-to-form-target-i.md)
+- [Minimum Number of Valid Strings to Form Target II](https://leetcode.com/problems/minimum-number-of-valid-strings-to-form-target-ii/) · [study page](../Problems/minimum-number-of-valid-strings-to-form-target-ii.md)
+- [Minimum Time to Revert Word to Initial State I](https://leetcode.com/problems/minimum-time-to-revert-word-to-initial-state-i/) · [study page](../Problems/minimum-time-to-revert-word-to-initial-state-i.md)
+- [Minimum Time to Revert Word to Initial State II](https://leetcode.com/problems/minimum-time-to-revert-word-to-initial-state-ii/) · [study page](../Problems/minimum-time-to-revert-word-to-initial-state-ii.md)
 
 ## Practice
 

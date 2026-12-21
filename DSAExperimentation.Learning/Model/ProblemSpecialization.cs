@@ -586,6 +586,18 @@ using DSAExperimentation.LeetCode.Solutions.FindTheStringWithLCP;
 using DSAExperimentation.LeetCode.Solutions.MinCostToConnectAllPoints;
 using DSAExperimentation.LeetCode.Solutions.FindCriticalAndPseudoCriticalEdgesInMinimumSpanningTree;
 using DSAExperimentation.LeetCode.Solutions.ShortestPathVisitingAllNodes;
+using DSAExperimentation.LeetCode.Solutions.DesignAuctionSystem;
+using DSAExperimentation.LeetCode.Solutions.DesignAuthenticationManager;
+using DSAExperimentation.LeetCode.Solutions.SeatReservationManager;
+using DSAExperimentation.LeetCode.Solutions.MinimumTimeToTransportAllIndividuals;
+using DSAExperimentation.LeetCode.Solutions.MinimumTimeToMakeArraySumAtMostX;
+using DSAExperimentation.LeetCode.Solutions.MinimumTimeToRevertWordToInitialStateI;
+using DSAExperimentation.LeetCode.Solutions.MinimumTimeToRevertWordToInitialStateII;
+using DSAExperimentation.LeetCode.Solutions.MinimumNumberOfValidStringsToFormTargetI;
+using DSAExperimentation.LeetCode.Solutions.MinimumNumberOfValidStringsToFormTargetII;
+using DSAExperimentation.LeetCode.Solutions.CompleteBinaryTreeInserter;
+using DSAExperimentation.LeetCode.Solutions.WaterAndJugProblem;
+using DSAExperimentation.LeetCode.Solutions.OperationsOnTree;
 
 namespace DSAExperimentation.Learning.Model;
 
@@ -4510,6 +4522,87 @@ internal static class ProblemSpecializations
             "O(2^v × v × degree) time, O(2^v × v) space",
             "A state needs only current node and visited mask, and all transitions cost one edge, so layer-order BFS finds the shortest covering walk.",
             "Graph primitive reduction builds the same state graph explicitly for a shortest-path engine; DFS with memoization explores the same states recursively."),
+        HeapEntry(
+            typeof(DesignAuctionSystemSolution),
+            "Max-heap of bids per item validated against live bid state; highest bidder reads the validated root",
+            "Support adding, updating, removing bids and returning the highest bidder",
+            "O(log n) amortized per operation, O(n) space",
+            "Highest-bid queries always read the maximum, and lazy deletion discards stale bid entries when updates or removals supersede them.",
+            "Linear scan over live bids is O(n) per query; an indexed heap updates bids in place but needs position tracking."),
+        HeapEntry(
+            typeof(DesignAuthenticationManagerSolution),
+            "Expiring token set ordered by expiry lets expired tokens drop lazily while counts read live members",
+            "Support token generation, renewal, and counting live tokens under a TTL",
+            "O(log n) per operation, O(n) space",
+            "Tokens expire in time order, so an ordered expiry queue discards lapsed tokens before each count or renewal check.",
+            "A flat token list rescans all entries per operation; a hash map alone cannot find expired tokens without checking every one."),
+        HeapEntry(
+            typeof(SeatReservationManagerSolution),
+            "Min-heap of released seat numbers compared against the next never-used seat counter",
+            "Reserve the smallest free seat and release seats back",
+            "O(log n) per reserve or release, O(n) space",
+            "The smallest free seat is either the minimum released seat or the next unused number; a min-heap over released seats answers in O(log n).",
+            "A full sorted set tracks every free seat in O(log n); a segment tree over seat bits supports the same queries."),
+        ShortestPathEntry(
+            typeof(MinimumTimeToTransportAllIndividualsSolution),
+            "Dijkstra over (people transported mask, side) states with crossing and return durations as edge weights",
+            "Find minimum time to transport all individuals across a bridge with a torch",
+            "O(states log states) time, O(states) space",
+            "Every legal crossing or return moves to a new transported-mask-and-side state with non-negative time cost, so Dijkstra settles the minimum schedule.",
+            "Brute-force permutation scheduling is exponential; dynamic programming over subsets with the same transitions is equivalent but needs explicit state order."),
+        MemoizedEntry(
+            typeof(MinimumTimeToMakeArraySumAtMostXSolution),
+            "knapsack(time): zeroing selected indices at chosen times optimizes total reduction with rolling DP over sorted growth rates",
+            "Find the earliest time to reduce array sum to a target by zeroing one element per second"),
+        SuffixIndexEntry(
+            typeof(MinimumTimeToRevertWordToInitialStateISolution),
+            "Z-function over word + '#' + word counts matching status prefixes to skip chunks in one second",
+            "Find the minimum seconds to revert a word to its initial state under chunk edits",
+            "O(n + m) time, O(n + m) space",
+            "Each chunk can be applied simultaneously only where all status positions agree, which Z-function prefix matches test in O(1) per start.",
+            "Brute-force simulation per second compares characters repeatedly; prefix-function hashing yields the same match lengths."),
+        SuffixIndexEntry(
+            typeof(MinimumTimeToRevertWordToInitialStateIISolution),
+            "Z-function over word + '#' + word tracks typed prefix match lengths for chunk updates per second",
+            "Find the minimum seconds to revert a word to its initial state with per-second chunk typing",
+            "O(n log n) or O(n) time depending on chunk match preprocessing, O(n) space",
+            "The typed status is a prefix of the word, so Z-values measure how much of each chunk already matches when deleting or retyping.",
+            "Scanning characters per second is O(n^2); rolling hash with binary search matches the same chunk boundaries."),
+        SuffixIndexEntry(
+            typeof(MinimumNumberOfValidStringsToFormTargetISolution),
+            "Compute the longest prefix of target matched by any valid word at each position with Z-function, then DP over matches",
+            "Find the minimum number of valid words whose concatenation forms the target",
+            "O(total word length + target length × alphabet) time, O(target length) space",
+            "The Z-array over each word plus target gives the longest cover at every target position, reducing the concatenation problem to a shortest path DP.",
+            "Brute-force substring matching from every position is O(n × words × length); rolling hash with binary search gives the same match lengths."),
+        SuffixIndexEntry(
+            typeof(MinimumNumberOfValidStringsToFormTargetIISolution),
+            "Z-function across valid words measures the longest matching prefix at every target position for the interval-cover DP",
+            "Find the minimum valid words concatenating to the target at larger scale",
+            "O(total word length + target length log target length) time, O(target length) space",
+            "Matching prefix lengths define which intervals can be covered from each position, and Z-function computes those lengths simultaneously.",
+            "Per-position brute-force string comparisons are quadratic; hashing with binary search per position is another O(n log n) option."),
+        FrontierEntry(
+            typeof(CompleteBinaryTreeInserterSolution),
+            "Queue of nodes with a free child slot yields the next insertion parent in level order",
+            "Support inserting into a complete binary tree while preserving completeness",
+            "O(1) amortized insert, O(n) space",
+            "A complete tree fills level by level left to right, so the first node missing a child is always the next parent and a queue tracks that order.",
+            "Rescanning the tree level by level per insert is O(n); storing the tree as an array makes parent index arithmetic direct."),
+        FrontierEntry(
+            typeof(WaterAndJugProblemSolution),
+            "DFS over reachable (jugX, jugY) volume states under fill, empty, and pour transitions",
+            "Decide whether two jugs can measure a target volume",
+            "O(jugX × jugY) states time, O(jugX × jugY) space, or O(log) via GCD formula",
+            "Every operation transitions between bounded pair states, so searching the finite state graph decides reachability exactly.",
+            "The GCD condition decides the same reachability arithmetically; BFS gives the same answer with level-off shortest pours."),
+        FrontierEntry(
+            typeof(OperationsOnTreeSolution),
+            "Upgrade checks descendants with a subtree DFS and ancestors with a parent walk, then relocks the subtree",
+            "Support lock, unlock, and upgrade operations on a parent-array tree",
+            "O(subtree size) per upgrade, O(n) space",
+            "An upgrade requires no locked descendants and at least one locked ancestor, both answered by tree traversals over parent and child links.",
+            "Whole-tree scans per operation are O(n); Euler tour intervals would make descendant checks O(log n) with extra maintenance."),
     ];
 
     internal static ProblemSpecialization? Of(Type solutionType) =>
