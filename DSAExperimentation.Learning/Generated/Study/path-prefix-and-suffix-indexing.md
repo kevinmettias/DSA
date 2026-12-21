@@ -50,9 +50,17 @@ structure it uses.
 
 - none
 
+### Reversed word trie
+
+- [Longest Common Suffix Queries](https://leetcode.com/problems/longest-common-suffix-queries/) · [study page](../Problems/longest-common-suffix-queries.md)
+- [Short Encoding of Words](https://leetcode.com/problems/short-encoding-of-words/) · [study page](../Problems/short-encoding-of-words.md)
+- [Stream of Characters](https://leetcode.com/problems/stream-of-characters/) · [study page](../Problems/stream-of-characters.md)
+
 ### Sorted suffixes
 
-- none
+- [Last Substring in Lexicographical Order](https://leetcode.com/problems/last-substring-in-lexicographical-order/) · [study page](../Problems/last-substring-in-lexicographical-order.md)
+- [Longest Duplicate Substring](https://leetcode.com/problems/longest-duplicate-substring/) · [study page](../Problems/longest-duplicate-substring.md)
+- [Orderly Queue](https://leetcode.com/problems/orderly-queue/) · [study page](../Problems/orderly-queue.md)
 
 ## Practice
 

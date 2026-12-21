@@ -209,6 +209,11 @@ using DSAExperimentation.LeetCode.Solutions.MinimumCostToBuyApplesII;
 using DSAExperimentation.LeetCode.Solutions.MinimumObstacleRemovalToReachCorner;
 using DSAExperimentation.LeetCode.Solutions.MinimumTimeToVisitDisappearingNodes;
 using DSAExperimentation.LeetCode.Solutions.PathWithMinimumEffort;
+using DSAExperimentation.LeetCode.Solutions.LastSubstringInLexicographicalOrder;
+using DSAExperimentation.LeetCode.Solutions.LongestCommonSuffixQueries;
+using DSAExperimentation.LeetCode.Solutions.LongestDuplicateSubstring;
+using DSAExperimentation.LeetCode.Solutions.OrderlyQueue;
+using DSAExperimentation.LeetCode.Solutions.ShortEncodingOfWords;
 using DSAExperimentation.LeetCode.Solutions.IPO;
 using DSAExperimentation.LeetCode.Solutions.KClosestPointsToOrigin;
 using DSAExperimentation.LeetCode.Solutions.KthLargestElement;
@@ -866,6 +871,21 @@ internal static class CuratedProblemApplications
 
     private const string SafestPathSource =
         "DSAExperimentation.LeetCode.Solutions/FindTheSafestPathInAGrid/FindTheSafestPathInAGridSolution.cs";
+
+    private const string LongestDuplicateSource =
+        "DSAExperimentation.LeetCode.Solutions/LongestDuplicateSubstring/LongestDuplicateSubstringSolution.cs";
+
+    private const string LastSubstringSource =
+        "DSAExperimentation.LeetCode.Solutions/LastSubstringInLexicographicalOrder/LastSubstringInLexicographicalOrderSolution.cs";
+
+    private const string OrderlyQueueSource =
+        "DSAExperimentation.LeetCode.Solutions/OrderlyQueue/OrderlyQueueSolution.cs";
+
+    private const string LongestCommonSuffixSource =
+        "DSAExperimentation.LeetCode.Solutions/LongestCommonSuffixQueries/LongestCommonSuffixQueriesSolution.cs";
+
+    private const string ShortEncodingSource =
+        "DSAExperimentation.LeetCode.Solutions/ShortEncodingOfWords/ShortEncodingOfWordsSolution.cs";
 
     private const string HouseRobberIISource =
         "DSAExperimentation.LeetCode.Solutions/HouseRobberII/HouseRobberIISolution.cs";
@@ -2016,6 +2036,41 @@ internal static class CuratedProblemApplications
         ShortestPath(
             (typeof(FindTheSafestPathInAGridSolution), nameof(FindTheSafestPathInAGridSolution.MaximumSafenessFactorByHeap)),
             SafestPathSource),
+
+        Relationship.ReducesTo(
+            (typeof(LongestDuplicateSubstringSolution),
+                nameof(LongestDuplicateSubstringSolution.LongestDuplicateSubstringBySuffixArray)),
+            typeof(SuffixTextIndex),
+            SuffixTextIndex.SortedSuffixes,
+            LongestDuplicateSource),
+        Relationship.ReducesTo(
+            (typeof(LastSubstringInLexicographicalOrderSolution),
+                nameof(LastSubstringInLexicographicalOrderSolution.LastSubstringBySuffixArray)),
+            typeof(SuffixTextIndex),
+            SuffixTextIndex.SortedSuffixes,
+            LastSubstringSource),
+        Relationship.ReducesTo(
+            (typeof(OrderlyQueueSolution), nameof(OrderlyQueueSolution.SmallestStringBySuffixArray)),
+            typeof(SuffixTextIndex),
+            SuffixTextIndex.SortedSuffixes,
+            OrderlyQueueSource),
+        Relationship.ReducesTo(
+            (typeof(LongestCommonSuffixQueriesSolution),
+                nameof(LongestCommonSuffixQueriesSolution.FindIndicesByTrie)),
+            typeof(SuffixTextIndex),
+            SuffixTextIndex.ReversedWordTrie,
+            LongestCommonSuffixSource),
+        Relationship.ReducesTo(
+            (typeof(ShortEncodingOfWordsSolution),
+                nameof(ShortEncodingOfWordsSolution.MinimumLengthByReversedTrieLeaves)),
+            typeof(SuffixTextIndex),
+            SuffixTextIndex.ReversedWordTrie,
+            ShortEncodingSource),
+        Relationship.ReducesTo(
+            (typeof(StreamOfCharactersSolution), nameof(StreamOfCharactersSolution.CreateByReversedTrie)),
+            typeof(SuffixTextIndex),
+            SuffixTextIndex.ReversedWordTrie,
+            StreamOfCharactersSource),
 
         Relationship.ReducesTo(
             (typeof(ReplaceWordsSolution), nameof(ReplaceWordsSolution.ReplaceByTrieWalk)),

@@ -209,6 +209,11 @@ using DSAExperimentation.LeetCode.Solutions.MinimumCostToBuyApplesII;
 using DSAExperimentation.LeetCode.Solutions.MinimumObstacleRemovalToReachCorner;
 using DSAExperimentation.LeetCode.Solutions.MinimumTimeToVisitDisappearingNodes;
 using DSAExperimentation.LeetCode.Solutions.PathWithMinimumEffort;
+using DSAExperimentation.LeetCode.Solutions.LastSubstringInLexicographicalOrder;
+using DSAExperimentation.LeetCode.Solutions.LongestCommonSuffixQueries;
+using DSAExperimentation.LeetCode.Solutions.LongestDuplicateSubstring;
+using DSAExperimentation.LeetCode.Solutions.OrderlyQueue;
+using DSAExperimentation.LeetCode.Solutions.ShortEncodingOfWords;
 using DSAExperimentation.LeetCode.Solutions.IPO;
 using DSAExperimentation.LeetCode.Solutions.KClosestPointsToOrigin;
 using DSAExperimentation.LeetCode.Solutions.KthLargestElement;
@@ -461,5 +466,10 @@ internal static class CuratedProblems
         typeof(MinimumTimeToVisitDisappearingNodesSolution),
         typeof(FindEdgesInShortestPathsSolution),
         typeof(FindTheSafestPathInAGridSolution),
+        typeof(LongestDuplicateSubstringSolution),
+        typeof(LastSubstringInLexicographicalOrderSolution),
+        typeof(OrderlyQueueSolution),
+        typeof(LongestCommonSuffixQueriesSolution),
+        typeof(ShortEncodingOfWordsSolution),
     ];
 }

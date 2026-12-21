@@ -235,6 +235,11 @@ using DSAExperimentation.LeetCode.Solutions.MinimumCostToBuyApplesII;
 using DSAExperimentation.LeetCode.Solutions.MinimumObstacleRemovalToReachCorner;
 using DSAExperimentation.LeetCode.Solutions.MinimumTimeToVisitDisappearingNodes;
 using DSAExperimentation.LeetCode.Solutions.PathWithMinimumEffort;
+using DSAExperimentation.LeetCode.Solutions.LastSubstringInLexicographicalOrder;
+using DSAExperimentation.LeetCode.Solutions.LongestCommonSuffixQueries;
+using DSAExperimentation.LeetCode.Solutions.LongestDuplicateSubstring;
+using DSAExperimentation.LeetCode.Solutions.OrderlyQueue;
+using DSAExperimentation.LeetCode.Solutions.ShortEncodingOfWords;
 
 namespace DSAExperimentation.Learning.Model;
 
@@ -314,6 +319,8 @@ internal static class ProblemSpecializations
         "Exhaustive minimax and Grundy valuation of finite game positions";
     private const string ShortestPathRelaxationChain =
         "Shortest-path relaxation over a non-negative weighted state graph";
+    private const string SuffixIndexChain =
+        "Suffix indexing over one text or a collection of words";
 
     private const string ComputationalModel = "Dependency evaluation";
     private const string MathematicalOperation = "Structural fold";
@@ -1516,6 +1523,41 @@ internal static class ProblemSpecializations
             "O((rows × cols) log(rows × cols)) time, O(rows × cols) space",
             "Path safeness is a bottleneck that never increases as a path extends, so the pending cell with highest safeness settles next.",
             "Multi-source BFS computes cell safeness then max-heap Dijkstra; binary search on safeness with BFS also works."),
+        SuffixIndexEntry(
+            typeof(LongestDuplicateSubstringSolution),
+            "Maximum adjacent LCP in sorted suffix order",
+            "Find the longest repeated substring from the suffix array's longest repeat",
+            "O(n log^2 n) build, O(n) scan, O(n) space",
+            "A duplicated substring is a shared prefix of two suffixes, and the largest shared prefix over all pairs is attained by an adjacent pair in sorted order.",
+            "Binary search on length with rolling-hash windows is O(n log n) expected; all suffix pairs is O(n^3)."),
+        SuffixIndexEntry(
+            typeof(LastSubstringInLexicographicalOrderSolution),
+            "Lexicographically largest substring is the last suffix in sorted order",
+            "Return the maximal suffix read from the final suffix-array entry",
+            "O(n log^2 n) time to build the suffix array, O(n) space",
+            "Every substring is a prefix of a suffix, so the largest substring is a whole suffix and the suffix array places it last.",
+            "A two-pointer maximal-suffix scan is O(n); pairwise suffix comparison is O(n^2)."),
+        SuffixIndexEntry(
+            typeof(OrderlyQueueSolution),
+            "Find the first suffix-array entry of text + text whose start is below the text length",
+            "Return the smallest rotation by suffix ordering of the doubled text",
+            "O(n log^2 n) time, O(n) space",
+            "The n rotations are the length-n substrings starting at positions 0..n-1 of the doubled text, so the earliest suffix from those starts is the smallest rotation.",
+            "Booth's algorithm finds it in O(n); materializing every rotation is O(n^2)."),
+        SuffixIndexEntry(
+            typeof(LongestCommonSuffixQueriesSolution),
+            "Walk the reversed query down a trie of reversed container words and read the best word at the deepest matching node",
+            "Answer longest-common-suffix queries through a reversed-word trie",
+            "O(total key length + total query length) time, O(total key length) space",
+            "Suffix sharing becomes shared reversed-prefix paths, so the deepest matching node holds all candidate words sorted by shared suffix length.",
+            "Sorting reversed strings and binary searching gives O(L log n) per query; brute-force scan is O(n × L) per query."),
+        SuffixIndexEntry(
+            typeof(ShortEncodingOfWordsSolution),
+            "Insert every reversed word into a trie; only words ending at leaf nodes need their own terminated entry",
+            "Find words not a proper suffix of another to minimize encoded length",
+            "O(total word length) time, O(total word length) space",
+            "A word is a suffix of another exactly when its reversed path is a prefix of the longer reversed word, which makes it an internal trie node rather than a leaf.",
+            "Sorting words by length descending and checking suffixes works; pairwise EndsWith is O(n^2 L)."),
     ];
 
     internal static ProblemSpecialization? Of(Type solutionType) =>
@@ -1750,6 +1792,30 @@ internal static class ProblemSpecializations
             "Pop the least tentative cost, settle it, relax outgoing edges",
             "Repeated relaxation passes after settlement, exhaustive path enumeration, per-query recomputation",
             "Dijkstra with a heap and settled set",
+            complexity,
+            change,
+            whyTheStructureFits,
+            alternativesAndMismatches);
+
+    private static ProblemSpecialization SuffixIndexEntry(
+        Type solutionType,
+        string algebra,
+        string change,
+        string complexity,
+        string whyTheStructureFits,
+        string alternativesAndMismatches) =>
+        new(
+            solutionType,
+            SuffixIndexChain,
+            "Prefix and suffix indexing",
+            "Suffix lookup or ordering",
+            "Finite strings over a small alphabet",
+            "Query matches a suffix or reversed prefix",
+            algebra,
+            "Sorted suffix array with LCP, or reversed-word trie",
+            "Walk the query against the index or read the sorted suffix endpoint",
+            "Pairwise substring or suffix scanning, repeated substring materialization, sorting suffixes per query",
+            "Suffix array construction or reversed trie",
             complexity,
             change,
             whyTheStructureFits,

@@ -40,4 +40,13 @@ internal sealed record SuffixTextIndex : Concept
         Title = "Minimal automaton",
         Change = "a minimal automaton recognizes exactly the text's substrings, so a pattern is followed transition by transition",
     };
+
+    // The strings are stored reversed in a character trie, so a suffix query walks its own
+    // reversed text downward and reads the best word stored at the deepest matching node.
+    public static Variation ReversedWordTrie { get; } = new()
+    {
+        Concept = typeof(SuffixTextIndex),
+        Title = "Reversed word trie",
+        Change = "strings are stored reversed in a trie, so a suffix query walks its reversed text and reads the deepest matching node",
+    };
 }

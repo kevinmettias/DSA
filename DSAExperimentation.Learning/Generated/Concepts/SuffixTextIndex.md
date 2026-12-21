@@ -255,7 +255,33 @@ strategies whose code reaches it, or both.
 
 ## Problems
 
-- none
+### Reversed word trie
+
+- **[Longest Common Suffix Queries](../Problems/longest-common-suffix-queries.md)** (`longest-common-suffix-queries`)
+  - constraints: 1 <= wordsContainer.length, wordsQuery.length <= 10^4; 1 <= wordsContainer[i].length <= 5 * 10^3; 1 <= wordsQuery[i].length <= 5 * 10^3; wordsContainer[i] consists only of lowercase English letters.; wordsQuery[i] consists only of lowercase English letters.; Sum of wordsContainer[i].length is at most 5 * 10^5.; Sum of wordsQuery[i].length is at most 5 * 10^5.
+  - `FindIndicesByTrie` [no role] — judged 78, differential 0, execution only 0, not applicable 0, skipped 5, failed 0
+
+- **[Short Encoding of Words](../Problems/short-encoding-of-words.md)** (`short-encoding-of-words`)
+  - constraints: 1 <= words.length <= 2000; 1 <= words[i].length <= 7; words[i] consists of only lowercase letters.
+  - `MinimumLengthByReversedTrieLeaves` [no role] — judged 80, differential 0, execution only 0, not applicable 0, skipped 36, failed 0
+
+- **[Stream of Characters](../Problems/stream-of-characters.md)** (`stream-of-characters`)
+  - constraints: 1 <= words.length <= 2000; 1 <= words[i].length <= 200; words[i] consists of lowercase English letters.; letter is a lowercase English letter.; At most 4 * 10^4 calls will be made to query.
+  - `CreateByReversedTrie` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+### Sorted suffixes
+
+- **[Last Substring in Lexicographical Order](../Problems/last-substring-in-lexicographical-order.md)** (`last-substring-in-lexicographical-order`)
+  - constraints: 1 <= s.length <= 4 * 10^5; s contains only lowercase English letters.
+  - `LastSubstringBySuffixArray` [no role] — judged 80, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Longest Duplicate Substring](../Problems/longest-duplicate-substring.md)** (`longest-duplicate-substring`)
+  - constraints: 2 <= s.length <= 3 * 10^4; s consists of lowercase English letters.
+  - `LongestDuplicateSubstringBySuffixArray` [no role] — judged 117, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Orderly Queue](../Problems/orderly-queue.md)** (`orderly-queue`)
+  - constraints: 1 <= k <= s.length <= 1000; s consist of lowercase English letters.
+  - `SmallestStringBySuffixArray` [no role] — judged 118, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Proposed applications
 
