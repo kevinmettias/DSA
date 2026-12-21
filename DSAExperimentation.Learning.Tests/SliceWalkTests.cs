@@ -285,7 +285,8 @@ public sealed partial class SliceWalkTests
                 ("convert-sorted-array-to-binary-search-tree", BinaryTreeFold.TraversalReconstruction),
                 ("convert-sorted-list-to-binary-search-tree", BinaryTreeFold.TraversalReconstruction),
                 ("serialize-and-deserialize-binary-tree", BinaryTreeFold.SerializationRoundTrip),
-                ("serialize-and-deserialize-bst", BinaryTreeFold.SerializationRoundTrip)),
+                ("serialize-and-deserialize-bst", BinaryTreeFold.SerializationRoundTrip),
+                ("two-sum-iv-input-is-a-bst", BinaryTreeFold.ComplementLookup)),
             ApplicationLinesOf(typeof(BinaryTreeFold)));
         Assert.Empty(Pages.Value[typeof(DagFold)].Applications);
         Assert.Empty(Pages.Value[typeof(GraphFold)].Applications);
@@ -407,6 +408,7 @@ public sealed partial class SliceWalkTests
             .Append("binary-search-tree-iterator")
             .Append("increasing-order-search-tree")
             .Append("linked-list-in-binary-tree")
+            .Append("two-sum-iv-input-is-a-bst")
             .Order(StringComparer.Ordinal)
             .ToList();
         var curatedSlugs = CuratedProblems.All

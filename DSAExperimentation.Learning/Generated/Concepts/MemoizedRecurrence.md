@@ -709,6 +709,10 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= n <= 50
   - `CountVowelStringsByMemoizedRecurrence` [no role] — judged 24, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+- **[Count The Repetitions](../Problems/count-the-repetitions.md)** (`count-the-repetitions`)
+  - constraints: 1 <= s1.length, s2.length <= 100; s1 and s2 consist of lowercase English letters.; 1 <= n1, n2 <= 10^6
+  - `GetMaxRepetitionsByHashMapCycleDetection` [no role] — judged 108, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 - **[Count the Number of Square-Free Subsets](../Problems/count-the-number-of-square-free-subsets.md)** (`count-the-number-of-square-free-subsets`)
   - constraints: 1 <= nums.length <= 1000; 1 <= nums[i] <= 30
   - `CountByBitmaskMemo` [no role] — judged 55, differential 0, execution only 0, not applicable 0, skipped 46, failed 0

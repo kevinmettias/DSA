@@ -60,6 +60,7 @@ with frontier exploration, as the architecture's overlapping families intend.
 - [Count No-Zero Pairs That Sum to N](https://leetcode.com/problems/count-no-zero-pairs-that-sum-to-n/) · [study page](../Problems/count-no-zero-pairs-that-sum-to-n.md)
 - [Count Sequences to K](https://leetcode.com/problems/count-sequences-to-k/) · [study page](../Problems/count-sequences-to-k.md)
 - [Count Sorted Vowel Strings](https://leetcode.com/problems/count-sorted-vowel-strings/) · [study page](../Problems/count-sorted-vowel-strings.md)
+- [Count The Repetitions](https://leetcode.com/problems/count-the-repetitions/) · [study page](../Problems/count-the-repetitions.md)
 - [Count the Number of Square-Free Subsets](https://leetcode.com/problems/count-the-number-of-square-free-subsets/) · [study page](../Problems/count-the-number-of-square-free-subsets.md)
 - [Counting Bits](https://leetcode.com/problems/counting-bits/) · [study page](../Problems/counting-bits.md)
 - [Decode Ways](https://leetcode.com/problems/decode-ways/) · [study page](../Problems/decode-ways.md)

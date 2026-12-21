@@ -275,6 +275,10 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= k <= s.length <= 10^5; 1 <= a.length, b.length <= 10; s, a, and b contain only lowercase English letters.
   - `FindBeautifulIndicesByPrefixFunctionSearch` [no role] — judged 113, differential 0, execution only 0, not applicable 0, skipped 2, failed 0
 
+- **[Form Array by Concatenating Subarrays of Another Array](../Problems/form-array-by-concatenating-subarrays-of-another-array.md)** (`form-array-by-concatenating-subarrays-of-another-array`)
+  - constraints: groups.length == n; 1 <= n <= 10^3; 1 <= groups[i].length, sum(groups[i].length) <= 10^3; 1 <= nums.length <= 10^3; -10^7 <= groups[i][j], nums[k] <= 10^7
+  - `CanChooseByCharCompressedKmpSearch` [no role] — judged 140, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 - **[Longest Happy Prefix](../Problems/longest-happy-prefix.md)** (`longest-happy-prefix`)
   - constraints: 1 <= s.length <= 10^5; s contains only lowercase English letters.
   - `LongestPrefixByPrefixFunction` [no role] — judged 162, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
@@ -331,6 +335,10 @@ strategies whose code reaches it, or both.
 
 ### Rolling-hash equality
 
+- **[Check if DFS Strings Are Palindromes](../Problems/check-if-dfs-strings-are-palindromes.md)** (`check-if-dfs-strings-are-palindromes`)
+  - constraints: n == parent.length == s.length; 1 <= n <= 10^5; 0 <= parent[i] <= n - 1 for all i >= 1.; parent[0] == -1; parent represents a valid tree.; s consists only of lowercase English letters.
+  - `GetPalindromeFlagsByEulerTourRollingHash` [no role] — judged 14, differential 0, execution only 0, not applicable 0, skipped 25, failed 0
+
 - **[Distinct Echo Substrings](../Problems/distinct-echo-substrings.md)** (`distinct-echo-substrings`)
   - constraints: 1 <= text.length <= 2000; text has only lowercase English letters.
   - `CountDistinctEchoesByRollingHashScreen` [no role] — judged 97, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
@@ -363,6 +371,14 @@ strategies whose code reaches it, or both.
 
 ### Z-function prefix match
 
+- **[Count Cells in Overlapping Horizontal and Vertical Substrings](../Problems/count-cells-in-overlapping-horizontal-and-vertical-substrings.md)** (`count-cells-in-overlapping-horizontal-and-vertical-substrings`)
+  - constraints: m == grid.length; n == grid[i].length; 1 <= m, n <= 1000; 1 <= m * n <= 10^5; 1 <= pattern.length <= m * n; grid and pattern consist of only lowercase English letters.
+  - `CountCellsByZFunction` [no role] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Find Beautiful Indices in the Given Array II](../Problems/find-beautiful-indices-in-the-given-array-ii.md)** (`find-beautiful-indices-in-the-given-array-ii`)
+  - constraints: 1 <= k <= s.length <= 5 * 10^5; 1 <= a.length, b.length <= 5 * 10^5; s, a, and b contain only lowercase English letters.
+  - `FindBeautifulIndicesByZFunction` [no role] — judged 122, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 - **[Find the Occurrence of First Almost Equal Substring](../Problems/find-the-occurrence-of-first-almost-equal-substring.md)** (`find-the-occurrence-of-first-almost-equal-substring`)
   - constraints: 1 <= pattern.length < s.length <= 10^5; s and pattern consist only of lowercase English letters.
   - `IndexOfFirstAlmostEqualSubstringByZFunction` [no role] — judged 134, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
@@ -390,6 +406,10 @@ strategies whose code reaches it, or both.
 - **[Number of Subarrays That Match a Pattern II](../Problems/number-of-subarrays-that-match-a-pattern-ii.md)** (`number-of-subarrays-that-match-a-pattern-ii`)
   - constraints: 2 <= n == nums.length <= 10^6; 1 <= nums[i] <= 10^9; 1 <= m == pattern.length < n; -1 <= pattern[i] <= 1
   - `CountMatchesByZFunction` [no role] — judged 109, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Sum of Scores of Built Strings](../Problems/sum-of-scores-of-built-strings.md)** (`sum-of-scores-of-built-strings`)
+  - constraints: 1 <= s.length <= 10^5; s consists of lowercase English letters.
+  - `SumScoresByZFunction` [no role] — judged 123, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Proposed applications
 

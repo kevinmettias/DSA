@@ -361,6 +361,10 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= dictionary.length <= 1000; 1 <= dictionary[i].length <= 100; dictionary[i] consists of only lower-case letters.; 1 <= sentence.length <= 10^6; sentence consists of only lower-case letters and spaces.; The number of words in sentence is in the range [1, 1000]; The length of each word in sentence is in the range [1, 1000]; Every two consecutive words in sentence will be separated by exactly one space.; sentence does not have leading or trailing spaces.
   - `ReplaceByTrieWalk` [no role] — judged 184, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+- **[Shortest Uncommon Substring in an Array](../Problems/shortest-uncommon-substring-in-an-array.md)** (`shortest-uncommon-substring-in-an-array`)
+  - constraints: n == arr.length; 2 <= n <= 100; 1 <= arr[i].length <= 20; arr[i] consists only of lowercase English letters.
+  - `FindShortestUncommonSubstringsByAhoCorasick` [no role] — judged 109, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 - **[Sum of Prefix Scores of Strings](../Problems/sum-of-prefix-scores-of-strings.md)** (`sum-of-prefix-scores-of-strings`)
   - constraints: 1 <= words.length <= 1000; 1 <= words[i].length <= 1000; words[i] consists of lowercase English letters.
   - `SumPrefixScoresByPrefixCountingTrie` [no role] — judged 96, differential 0, execution only 0, not applicable 0, skipped 0, failed 0

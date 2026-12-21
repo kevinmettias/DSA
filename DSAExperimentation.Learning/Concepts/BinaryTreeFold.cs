@@ -175,4 +175,12 @@ internal sealed record BinaryTreeFold : Concept
         Title = "Serialization round trip",
         Change = "a traversal with null markers encodes the tree linearly and the same recursion rebuilds the exact tree from the encoding",
     };
+
+    // The traversal carries a set of seen node values and tests each node against the complement of the target.
+    public static Variation ComplementLookup { get; } = new()
+    {
+        Concept = typeof(BinaryTreeFold),
+        Title = "Complement lookup",
+        Change = "each visited node checks whether target minus its value has already been seen while adding its value to the set",
+    };
 }

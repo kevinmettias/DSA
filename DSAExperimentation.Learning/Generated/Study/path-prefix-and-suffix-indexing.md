@@ -53,6 +53,7 @@ structure it uses.
 - [Map Sum Pairs](https://leetcode.com/problems/map-sum-pairs/) · [study page](../Problems/map-sum-pairs.md)
 - [Palindrome Pairs](https://leetcode.com/problems/palindrome-pairs/) · [study page](../Problems/palindrome-pairs.md)
 - [Replace Words](https://leetcode.com/problems/replace-words/) · [study page](../Problems/replace-words.md)
+- [Shortest Uncommon Substring in an Array](https://leetcode.com/problems/shortest-uncommon-substring-in-an-array/) · [study page](../Problems/shortest-uncommon-substring-in-an-array.md)
 - [Sum of Prefix Scores of Strings](https://leetcode.com/problems/sum-of-prefix-scores-of-strings/) · [study page](../Problems/sum-of-prefix-scores-of-strings.md)
 - [Word Break](https://leetcode.com/problems/word-break/) · [study page](../Problems/word-break.md)
 - [Word Break II](https://leetcode.com/problems/word-break-ii/) · [study page](../Problems/word-break-ii.md)
@@ -78,6 +79,7 @@ structure it uses.
 ### Prefix-function borders
 
 - [Find Beautiful Indices in the Given Array I](https://leetcode.com/problems/find-beautiful-indices-in-the-given-array-i/) · [study page](../Problems/find-beautiful-indices-in-the-given-array-i.md)
+- [Form Array by Concatenating Subarrays of Another Array](https://leetcode.com/problems/form-array-by-concatenating-subarrays-of-another-array/) · [study page](../Problems/form-array-by-concatenating-subarrays-of-another-array.md)
 - [Longest Happy Prefix](https://leetcode.com/problems/longest-happy-prefix/) · [study page](../Problems/longest-happy-prefix.md)
 - [Maximum Repeating Substring](https://leetcode.com/problems/maximum-repeating-substring/) · [study page](../Problems/maximum-repeating-substring.md)
 - [Number of Subarrays That Match a Pattern I](https://leetcode.com/problems/number-of-subarrays-that-match-a-pattern-i/) · [study page](../Problems/number-of-subarrays-that-match-a-pattern-i.md)
@@ -97,6 +99,7 @@ structure it uses.
 
 ### Rolling-hash equality
 
+- [Check if DFS Strings Are Palindromes](https://leetcode.com/problems/check-if-dfs-strings-are-palindromes/) · [study page](../Problems/check-if-dfs-strings-are-palindromes.md)
 - [Distinct Echo Substrings](https://leetcode.com/problems/distinct-echo-substrings/) · [study page](../Problems/distinct-echo-substrings.md)
 - [Find the Index of the First Occurrence in a String](https://leetcode.com/problems/find-the-index-of-the-first-occurrence-in-a-string/) · [study page](../Problems/find-the-index-of-the-first-occurrence-in-a-string.md)
 - [Longest Chunked Palindrome Decomposition](https://leetcode.com/problems/longest-chunked-palindrome-decomposition/) · [study page](../Problems/longest-chunked-palindrome-decomposition.md)
@@ -110,6 +113,8 @@ structure it uses.
 
 ### Z-function prefix match
 
+- [Count Cells in Overlapping Horizontal and Vertical Substrings](https://leetcode.com/problems/count-cells-in-overlapping-horizontal-and-vertical-substrings/) · [study page](../Problems/count-cells-in-overlapping-horizontal-and-vertical-substrings.md)
+- [Find Beautiful Indices in the Given Array II](https://leetcode.com/problems/find-beautiful-indices-in-the-given-array-ii/) · [study page](../Problems/find-beautiful-indices-in-the-given-array-ii.md)
 - [Find the Occurrence of First Almost Equal Substring](https://leetcode.com/problems/find-the-occurrence-of-first-almost-equal-substring/) · [study page](../Problems/find-the-occurrence-of-first-almost-equal-substring.md)
 - [Lexicographically Smallest Generated String](https://leetcode.com/problems/lexicographically-smallest-generated-string/) · [study page](../Problems/lexicographically-smallest-generated-string.md)
 - [Minimum Number of Valid Strings to Form Target I](https://leetcode.com/problems/minimum-number-of-valid-strings-to-form-target-i/) · [study page](../Problems/minimum-number-of-valid-strings-to-form-target-i.md)
@@ -117,6 +122,7 @@ structure it uses.
 - [Minimum Time to Revert Word to Initial State I](https://leetcode.com/problems/minimum-time-to-revert-word-to-initial-state-i/) · [study page](../Problems/minimum-time-to-revert-word-to-initial-state-i.md)
 - [Minimum Time to Revert Word to Initial State II](https://leetcode.com/problems/minimum-time-to-revert-word-to-initial-state-ii/) · [study page](../Problems/minimum-time-to-revert-word-to-initial-state-ii.md)
 - [Number of Subarrays That Match a Pattern II](https://leetcode.com/problems/number-of-subarrays-that-match-a-pattern-ii/) · [study page](../Problems/number-of-subarrays-that-match-a-pattern-ii.md)
+- [Sum of Scores of Built Strings](https://leetcode.com/problems/sum-of-scores-of-built-strings/) · [study page](../Problems/sum-of-scores-of-built-strings.md)
 
 ## Practice
 

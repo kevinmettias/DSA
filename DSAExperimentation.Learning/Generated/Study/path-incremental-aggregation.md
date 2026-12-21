@@ -65,6 +65,8 @@ the partials it stores.
 - [Minimum Cost to Partition a Binary String](https://leetcode.com/problems/minimum-cost-to-partition-a-binary-string/) · [study page](../Problems/minimum-cost-to-partition-a-binary-string.md)
 - [Minimum Deletions to Make Alternating Substring](https://leetcode.com/problems/minimum-deletions-to-make-alternating-substring/) · [study page](../Problems/minimum-deletions-to-make-alternating-substring.md)
 - [Minimum Inversion Count in Subarrays of Fixed Length](https://leetcode.com/problems/minimum-inversion-count-in-subarrays-of-fixed-length/) · [study page](../Problems/minimum-inversion-count-in-subarrays-of-fixed-length.md)
+- [Minimum Number of Operations to Make String Sorted](https://leetcode.com/problems/minimum-number-of-operations-to-make-string-sorted/) · [study page](../Problems/minimum-number-of-operations-to-make-string-sorted.md)
+- [Minimum Possible Integer After at Most K Adjacent Swaps On Digits](https://leetcode.com/problems/minimum-possible-integer-after-at-most-k-adjacent-swaps-on-digits/) · [study page](../Problems/minimum-possible-integer-after-at-most-k-adjacent-swaps-on-digits.md)
 - [Number of Integers With Popcount-Depth Equal to K II](https://leetcode.com/problems/number-of-integers-with-popcount-depth-equal-to-k-ii/) · [study page](../Problems/number-of-integers-with-popcount-depth-equal-to-k-ii.md)
 - [Number of Pairs After Increment](https://leetcode.com/problems/number-of-pairs-after-increment/) · [study page](../Problems/number-of-pairs-after-increment.md)
 - [Number of Pairs Satisfying Inequality](https://leetcode.com/problems/number-of-pairs-satisfying-inequality/) · [study page](../Problems/number-of-pairs-satisfying-inequality.md)

@@ -632,6 +632,16 @@ using DSAExperimentation.LeetCode.Solutions.NumberOfEffectiveSubsequences;
 using DSAExperimentation.LeetCode.Solutions.PartitionArrayIntoTwoArraysToMinimizeSumDifference;
 using DSAExperimentation.LeetCode.Solutions.MaximumProductSubarray;
 using DSAExperimentation.LeetCode.Solutions.MaximumSumCircularSubarray;
+using DSAExperimentation.LeetCode.Solutions.SumOfScoresOfBuiltStrings;
+using DSAExperimentation.LeetCode.Solutions.FindBeautifulIndicesInTheGivenArrayII;
+using DSAExperimentation.LeetCode.Solutions.CountCellsInOverlappingHorizontalAndVerticalSubstrings;
+using DSAExperimentation.LeetCode.Solutions.FormArrayByConcatenatingSubarraysOfAnotherArray;
+using DSAExperimentation.LeetCode.Solutions.CheckIfDfsStringsArePalindromes;
+using DSAExperimentation.LeetCode.Solutions.ShortestUncommonSubstringInAnArray;
+using DSAExperimentation.LeetCode.Solutions.TwoSumIVInputIsABST;
+using DSAExperimentation.LeetCode.Solutions.CountTheRepetitions;
+using DSAExperimentation.LeetCode.Solutions.MinimumNumberOfOperationsToMakeStringSorted;
+using DSAExperimentation.LeetCode.Solutions.MinimumPossibleIntegerAfterAtMostKAdjacentSwapsOnDigits;
 using DSAExperimentation.LeetCode.Solutions.IPO;
 using DSAExperimentation.LeetCode.Solutions.KClosestPointsToOrigin;
 using DSAExperimentation.LeetCode.Solutions.KthLargestElement;
@@ -1307,5 +1317,15 @@ internal static class CuratedProblems
         typeof(PartitionArrayIntoTwoArraysToMinimizeSumDifferenceSolution),
         typeof(MaximumProductSubarraySolution),
         typeof(MaximumSumCircularSubarraySolution),
+        typeof(SumOfScoresOfBuiltStringsSolution),
+        typeof(FindBeautifulIndicesInTheGivenArrayIISolution),
+        typeof(CountCellsInOverlappingHorizontalAndVerticalSubstringsSolution),
+        typeof(FormArrayByConcatenatingSubarraysOfAnotherArraySolution),
+        typeof(CheckIfDfsStringsArePalindromesSolution),
+        typeof(ShortestUncommonSubstringInAnArraySolution),
+        typeof(TwoSumIVInputIsABSTSolution),
+        typeof(CountTheRepetitionsSolution),
+        typeof(MinimumNumberOfOperationsToMakeStringSortedSolution),
+        typeof(MinimumPossibleIntegerAfterAtMostKAdjacentSwapsOnDigitsSolution),
     ];
 }

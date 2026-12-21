@@ -331,6 +331,12 @@ strategies whose code reaches it, or both.
   - constraints: The number of nodes in the tree is in the range [2, 10^5].; -10^9 <= Node.val <= 10^9; All Node.val are unique.; p != q; p and q will exist in the tree.
   - `FindLcaByAncestryWalk` [no role] — judged 18, differential 0, execution only 0, not applicable 0, skipped 2, failed 0
 
+### Complement lookup
+
+- **[Two Sum IV - Input is a BST](../Problems/two-sum-iv-input-is-a-bst.md)** (`two-sum-iv-input-is-a-bst`)
+  - constraints: The number of nodes in the tree is in the range [1, 10^4].; -10^4 <= Node.val <= 10^4; root is guaranteed to be a valid binary search tree.; -10^5 <= k <= 10^5
+  - `HasTargetPairByDepthFirstSetLookup` [no role] — judged 89, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 ### Deepest leaves subtree
 
 - **[Smallest Subtree with all the Deepest Nodes](../Problems/smallest-subtree-with-all-the-deepest-nodes.md)** (`smallest-subtree-with-all-the-deepest-nodes`)

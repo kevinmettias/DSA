@@ -658,6 +658,16 @@ using DSAExperimentation.LeetCode.Solutions.NumberOfEffectiveSubsequences;
 using DSAExperimentation.LeetCode.Solutions.PartitionArrayIntoTwoArraysToMinimizeSumDifference;
 using DSAExperimentation.LeetCode.Solutions.MaximumProductSubarray;
 using DSAExperimentation.LeetCode.Solutions.MaximumSumCircularSubarray;
+using DSAExperimentation.LeetCode.Solutions.SumOfScoresOfBuiltStrings;
+using DSAExperimentation.LeetCode.Solutions.FindBeautifulIndicesInTheGivenArrayII;
+using DSAExperimentation.LeetCode.Solutions.CountCellsInOverlappingHorizontalAndVerticalSubstrings;
+using DSAExperimentation.LeetCode.Solutions.FormArrayByConcatenatingSubarraysOfAnotherArray;
+using DSAExperimentation.LeetCode.Solutions.CheckIfDfsStringsArePalindromes;
+using DSAExperimentation.LeetCode.Solutions.ShortestUncommonSubstringInAnArray;
+using DSAExperimentation.LeetCode.Solutions.TwoSumIVInputIsABST;
+using DSAExperimentation.LeetCode.Solutions.CountTheRepetitions;
+using DSAExperimentation.LeetCode.Solutions.MinimumNumberOfOperationsToMakeStringSorted;
+using DSAExperimentation.LeetCode.Solutions.MinimumPossibleIntegerAfterAtMostKAdjacentSwapsOnDigits;
 
 namespace DSAExperimentation.Learning.Model;
 
@@ -5050,6 +5060,73 @@ internal static class ProblemSpecializations
             typeof(MaximumSumCircularSubarraySolution),
             "Kadane's rolling maximum on the full array and on the array minus its minimum subarray handles wrap-around",
             "Find the maximum circular subarray sum"),
+        SuffixIndexEntry(
+            typeof(SumOfScoresOfBuiltStringsSolution),
+            "Sum of Z-values over the string equals the total score of all built suffix strings",
+            "Sum the prefix-match scores of all suffixes against the original string",
+            "O(n) time, O(n) space",
+            "Each suffix's score is the longest prefix it shares with the original string, exactly the Z-value at that position.",
+            "Sorting suffixes and comparing adjacent LCPs is O(n log n); comparing each suffix character by character is O(n^2)."),
+        SuffixIndexEntry(
+            typeof(FindBeautifulIndicesInTheGivenArrayIISolution),
+            "Z-function locates all pattern occurrences in the two strings, then a two-pointer sweep enforces the index distance",
+            "Find indices matching a pattern within distance of occurrences of another pattern",
+            "O(n + m + k) time, O(n + m) space",
+            "Z-values over pattern + separator + text produce sorted occurrence lists in linear time, and two pointers check bounds.",
+            "KMP gives linear occurrences too; brute-force substring checks are O(nm)."),
+        SuffixIndexEntry(
+            typeof(CountCellsInOverlappingHorizontalAndVerticalSubstringsSolution),
+            "Z-function marks matches along flattened rows and columns, then a grid scan counts cells covered in both",
+            "Count cells covered by a pattern both horizontally and vertically",
+            "O(rows × cols + m) time, O(rows × cols) space",
+            "Flattening rows and columns turns horizontal and vertical pattern searches into linear string matching, and prefix-difference markers identify overlapping cells.",
+            "Per-cell direct pattern comparison is O(rows × cols × m); rolling hash makes each window comparison O(1) with collision risk."),
+        SuffixIndexEntry(
+            typeof(FormArrayByConcatenatingSubarraysOfAnotherArraySolution),
+            "Run KMP prefix-function search for each group in sequence over nums to test concatenation",
+            "Decide whether groups can be concatenated in order to form nums",
+            "O(n + total group length) time, O(total group length) space",
+            "The condition is sequential exact matching of each group inside nums without overlap, which KMP finds greedily at the earliest offset.",
+            "Per-group linear scans across nums can exceed O(nm); rolling hash locates occurrences faster per group."),
+        SuffixIndexEntry(
+            typeof(CheckIfDfsStringsArePalindromesSolution),
+            "Euler-tour rolling hashes compare root-to-node paths against reversed path hashes to detect palindromic DFS strings",
+            "Decide for each tree node whether its root-to-node characters form a palindrome",
+            "O((n + q) log n) with hash checks, O(n) space",
+            "A root-to-node path is palindromic iff its forward and reversed rolling hashes agree; tree traversals update hashes incrementally.",
+            "Per-node path walking and character comparison is O(n^2); persistent segment trees with hashes verify paths in O(log n)."),
+        TrieEntry(
+            typeof(ShortestUncommonSubstringInAnArraySolution),
+            "Insert all words into an Aho-Corasick automaton, count occurrences of each substring, and pick the shortest unique one per word",
+            "Find the shortest unique substring for every word in an array",
+            "O(total words length × alphabet) time, O(total words length) space",
+            "The problem asks for a substring occurring only in one word; sharing all words' prefixes in a trie automaton lets one traversal count occurrences per substring.",
+            "Brute force enumerates all substrings and searches each in all words in O(n^2 L^2); suffix array grouping also solves it with more preprocessing."),
+        BinaryTreeVariationEntry(
+            typeof(TwoSumIVInputIsABSTSolution),
+            "DFS every node while storing seen values in a set and checking whether the complement of the current value exists",
+            "Decide whether a BST contains two values summing to a target",
+            "O(n) time, O(n) space",
+            "Any pair can be split into a seen value and its complement, so one traversal with a hash set tests every node's needed partner.",
+            "In-order traversal plus two pointers uses O(h) stack and O(n) time with no extra set if flattened; nested pair scan is O(n^2)."),
+        MemoizedEntry(
+            typeof(CountTheRepetitionsSolution),
+            "Scan repeated s1 characters tracking match position in s2 and cycle-detect (s2 index, s1 repetition) pairs",
+            "Count maximum repetitions of s2 in s1 repeated n1 times"),
+        RangeAggregationEntry(
+            typeof(MinimumNumberOfOperationsToMakeStringSortedSolution),
+            "Fenwick tree over letter counts counts smaller letters to the right for each character to accumulate inversion permutations",
+            "Find the minimum adjacent swaps to sort a string into non-decreasing order",
+            "O(n log alphabet) time, O(alphabet) space",
+            "Each character must cross every smaller character to its right, and a Fenwick tree over letter frequencies counts those inversions in logarithmic time.",
+            "Quadratic bubble simulation is O(n^2); scanning 26 counts per position gives O(26n) without a tree."),
+        RangeAggregationEntry(
+            typeof(MinimumPossibleIntegerAfterAtMostKAdjacentSwapsOnDigitsSolution),
+            "Fenwick tree tracks live digit positions and greedily picks the smallest digit reachable within the remaining swap budget",
+            "Build the smallest integer after at most k adjacent digit swaps",
+            "O(n log n) time, O(n) space",
+            "Moving a digit left by p positions costs p swaps, and the Fenwick tree over live positions tells each candidate digit's current distance to the front.",
+            "Repeatedly extracting minimum within k via list removal is O(nk); segment tree over positions stores the same live counts."),
     ];
 
     internal static ProblemSpecialization? Of(Type solutionType) =>

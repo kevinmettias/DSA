@@ -86,6 +86,10 @@ problem is met twice from a recursion written by hand and a call into the librar
 
 - [Maximum Sum BST in Binary Tree](https://leetcode.com/problems/maximum-sum-bst-in-binary-tree/) · [study page](../Problems/maximum-sum-bst-in-binary-tree.md)
 
+### Complement lookup
+
+- [Two Sum IV - Input is a BST](https://leetcode.com/problems/two-sum-iv-input-is-a-bst/) · [study page](../Problems/two-sum-iv-input-is-a-bst.md)
+
 ### Deepest leaves subtree
 
 - [Smallest Subtree with all the Deepest Nodes](https://leetcode.com/problems/smallest-subtree-with-all-the-deepest-nodes/) · [study page](../Problems/smallest-subtree-with-all-the-deepest-nodes.md)

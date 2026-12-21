@@ -503,6 +503,14 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= n == nums.length <= 10^5; 1 <= nums[i] <= 10^9; 1 <= k <= n
   - `MinInversionCountBySlidingWindowFenwick` [no role] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+- **[Minimum Number of Operations to Make String Sorted](../Problems/minimum-number-of-operations-to-make-string-sorted.md)** (`minimum-number-of-operations-to-make-string-sorted`)
+  - constraints: 1 <= s.length <= 3000; s​​​​​​ consists only of lowercase English letters.
+  - `MakeStringSortedByFenwickSweep` [no role] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Minimum Possible Integer After at Most K Adjacent Swaps On Digits](../Problems/minimum-possible-integer-after-at-most-k-adjacent-swaps-on-digits.md)** (`minimum-possible-integer-after-at-most-k-adjacent-swaps-on-digits`)
+  - constraints: 1 <= num.length <= 3 * 10^4; num consists of only digits and does not contain leading zeros.; 1 <= k <= 10^9
+  - `MinIntegerByFenwickTreeGreedy` [no role] — judged 104, differential 0, execution only 0, not applicable 0, skipped 2, failed 0
+
 - **[Number of Integers With Popcount-Depth Equal to K II](../Problems/number-of-integers-with-popcount-depth-equal-to-k-ii.md)** (`number-of-integers-with-popcount-depth-equal-to-k-ii`)
   - constraints: 1 <= n == nums.length <= 10^5; 1 <= nums[i] <= 10^15; 1 <= queries.length <= 10^5; queries[i].length == 3 or 4 queries[i] == [1, l, r, k] or,; queries[i] == [2, idx, val]; 0 <= l <= r <= n - 1; 0 <= k <= 5; 0 <= idx <= n - 1; 1 <= val <= 10^15
   - `PopcountDepthByFenwickBuckets` [no role] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0

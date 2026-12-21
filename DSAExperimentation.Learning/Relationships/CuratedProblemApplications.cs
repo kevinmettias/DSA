@@ -632,6 +632,16 @@ using DSAExperimentation.LeetCode.Solutions.NumberOfEffectiveSubsequences;
 using DSAExperimentation.LeetCode.Solutions.PartitionArrayIntoTwoArraysToMinimizeSumDifference;
 using DSAExperimentation.LeetCode.Solutions.MaximumProductSubarray;
 using DSAExperimentation.LeetCode.Solutions.MaximumSumCircularSubarray;
+using DSAExperimentation.LeetCode.Solutions.SumOfScoresOfBuiltStrings;
+using DSAExperimentation.LeetCode.Solutions.FindBeautifulIndicesInTheGivenArrayII;
+using DSAExperimentation.LeetCode.Solutions.CountCellsInOverlappingHorizontalAndVerticalSubstrings;
+using DSAExperimentation.LeetCode.Solutions.FormArrayByConcatenatingSubarraysOfAnotherArray;
+using DSAExperimentation.LeetCode.Solutions.CheckIfDfsStringsArePalindromes;
+using DSAExperimentation.LeetCode.Solutions.ShortestUncommonSubstringInAnArray;
+using DSAExperimentation.LeetCode.Solutions.TwoSumIVInputIsABST;
+using DSAExperimentation.LeetCode.Solutions.CountTheRepetitions;
+using DSAExperimentation.LeetCode.Solutions.MinimumNumberOfOperationsToMakeStringSorted;
+using DSAExperimentation.LeetCode.Solutions.MinimumPossibleIntegerAfterAtMostKAdjacentSwapsOnDigits;
 using DSAExperimentation.LeetCode.Solutions.IPO;
 using DSAExperimentation.LeetCode.Solutions.KClosestPointsToOrigin;
 using DSAExperimentation.LeetCode.Solutions.KthLargestElement;
@@ -2300,6 +2310,26 @@ internal static class CuratedProblemApplications
         "DSAExperimentation.LeetCode.Solutions/MaximumProductSubarray/MaximumProductSubarraySolution.cs";
     private const string MaxCircularSubarraySource =
         "DSAExperimentation.LeetCode.Solutions/MaximumSumCircularSubarray/MaximumSumCircularSubarraySolution.cs";
+    private const string BuiltStringScoresSource =
+        "DSAExperimentation.LeetCode.Solutions/SumOfScoresOfBuiltStrings/SumOfScoresOfBuiltStringsSolution.cs";
+    private const string BeautifulIndicesIISource =
+        "DSAExperimentation.LeetCode.Solutions/FindBeautifulIndicesInTheGivenArrayII/FindBeautifulIndicesInTheGivenArrayIISolution.cs";
+    private const string OverlapCellsSource =
+        "DSAExperimentation.LeetCode.Solutions/CountCellsInOverlappingHorizontalAndVerticalSubstrings/CountCellsInOverlappingHorizontalAndVerticalSubstringsSolution.cs";
+    private const string FormArrayKmpSource =
+        "DSAExperimentation.LeetCode.Solutions/FormArrayByConcatenatingSubarraysOfAnotherArray/FormArrayByConcatenatingSubarraysOfAnotherArraySolution.cs";
+    private const string DfsPalindromeSource =
+        "DSAExperimentation.LeetCode.Solutions/CheckIfDfsStringsArePalindromes/CheckIfDfsStringsArePalindromesSolution.cs";
+    private const string ShortestUncommonSource =
+        "DSAExperimentation.LeetCode.Solutions/ShortestUncommonSubstringInAnArray/ShortestUncommonSubstringInAnArraySolution.cs";
+    private const string TwoSumBstSource =
+        "DSAExperimentation.LeetCode.Solutions/TwoSumIVInputIsABST/TwoSumIVInputIsABSTSolution.cs";
+    private const string RepetitionsSource =
+        "DSAExperimentation.LeetCode.Solutions/CountTheRepetitions/CountTheRepetitionsSolution.cs";
+    private const string StringSortedSource =
+        "DSAExperimentation.LeetCode.Solutions/MinimumNumberOfOperationsToMakeStringSorted/MinimumNumberOfOperationsToMakeStringSortedSolution.cs";
+    private const string MinIntegerSwapsSource =
+        "DSAExperimentation.LeetCode.Solutions/MinimumPossibleIntegerAfterAtMostKAdjacentSwapsOnDigits/MinimumPossibleIntegerAfterAtMostKAdjacentSwapsOnDigitsSolution.cs";
 
     internal static IReadOnlyList<Relationship> All { get; } =
     [
@@ -5771,6 +5801,65 @@ internal static class CuratedProblemApplications
                 nameof(MaximumSumCircularSubarraySolution.MaxSubarraySumCircularByTwoPassKadane)),
             MemoizedRecurrence.RollingWindow,
             MaxCircularSubarraySource),
+        Relationship.ReducesTo(
+            (typeof(SumOfScoresOfBuiltStringsSolution),
+                nameof(SumOfScoresOfBuiltStringsSolution.SumScoresByZFunction)),
+            typeof(SuffixTextIndex),
+            SuffixTextIndex.ZFunctionPrefixMatch,
+            BuiltStringScoresSource),
+        Relationship.ReducesTo(
+            (typeof(FindBeautifulIndicesInTheGivenArrayIISolution),
+                nameof(FindBeautifulIndicesInTheGivenArrayIISolution.FindBeautifulIndicesByZFunction)),
+            typeof(SuffixTextIndex),
+            SuffixTextIndex.ZFunctionPrefixMatch,
+            BeautifulIndicesIISource),
+        Relationship.ReducesTo(
+            (typeof(CountCellsInOverlappingHorizontalAndVerticalSubstringsSolution),
+                nameof(CountCellsInOverlappingHorizontalAndVerticalSubstringsSolution.CountCellsByZFunction)),
+            typeof(SuffixTextIndex),
+            SuffixTextIndex.ZFunctionPrefixMatch,
+            OverlapCellsSource),
+        Relationship.ReducesTo(
+            (typeof(FormArrayByConcatenatingSubarraysOfAnotherArraySolution),
+                nameof(FormArrayByConcatenatingSubarraysOfAnotherArraySolution.CanChooseByCharCompressedKmpSearch)),
+            typeof(SuffixTextIndex),
+            SuffixTextIndex.PrefixFunctionBorders,
+            FormArrayKmpSource),
+        Relationship.ReducesTo(
+            (typeof(CheckIfDfsStringsArePalindromesSolution),
+                nameof(CheckIfDfsStringsArePalindromesSolution.GetPalindromeFlagsByEulerTourRollingHash)),
+            typeof(SuffixTextIndex),
+            SuffixTextIndex.RollingHashEquality,
+            DfsPalindromeSource),
+        Relationship.ReducesTo(
+            (typeof(ShortestUncommonSubstringInAnArraySolution),
+                nameof(ShortestUncommonSubstringInAnArraySolution.FindShortestUncommonSubstringsByAhoCorasick)),
+            typeof(PrefixKeyIndex),
+            PrefixKeyIndex.PackedSlots,
+            ShortestUncommonSource),
+        Relationship.ReducesTo(
+            (typeof(TwoSumIVInputIsABSTSolution),
+                nameof(TwoSumIVInputIsABSTSolution.HasTargetPairByDepthFirstSetLookup)),
+            typeof(BinaryTreeFold),
+            BinaryTreeFold.ComplementLookup,
+            TwoSumBstSource),
+        Memoized(
+            (typeof(CountTheRepetitionsSolution),
+                nameof(CountTheRepetitionsSolution.GetMaxRepetitionsByHashMapCycleDetection)),
+            MemoizedRecurrence.DictionaryStates,
+            RepetitionsSource),
+        Relationship.ReducesTo(
+            (typeof(MinimumNumberOfOperationsToMakeStringSortedSolution),
+                nameof(MinimumNumberOfOperationsToMakeStringSortedSolution.MakeStringSortedByFenwickSweep)),
+            typeof(RangeAggregation),
+            RangeAggregation.LowBitBlocks,
+            StringSortedSource),
+        Relationship.ReducesTo(
+            (typeof(MinimumPossibleIntegerAfterAtMostKAdjacentSwapsOnDigitsSolution),
+                nameof(MinimumPossibleIntegerAfterAtMostKAdjacentSwapsOnDigitsSolution.MinIntegerByFenwickTreeGreedy)),
+            typeof(RangeAggregation),
+            RangeAggregation.LowBitBlocks,
+            MinIntegerSwapsSource),
     ];
 
     private static Relationship Memoized(
