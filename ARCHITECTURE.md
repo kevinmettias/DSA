@@ -4565,6 +4565,16 @@ look instructive.
   algorithmic, representational or the compiler's.
 - **A record may carry more than time and allocation** where the question needs it: peak auxiliary
   memory, instructions, code size and JIT time, and the quality metrics §21.8 names.
+- **Measurement evidence is one navigable model.** Declared experiment configurations and their
+  measurement attributes (`MeasuredRun`, `MeasuredStanding`, `MeasuredMetrics`), `baseline.tsv`'s
+  rows and table conditions (captured date, host, job, filter and columns), and architecture-evidence
+  sections join per benchmark evidence class in `EvidenceModel` and
+  `Generated/Evidence/README.md`. Each specialization record links to its evidence class, and a
+  concept page's evidence line names the declared experiment family, arms, workload dimensions and
+  measured-row status, so `BinaryTreeFoldFormBenchmarks` and `BinarySlotFold` remain navigable with
+  their declared experiment and explicit unmeasured status. The deferred before/after equivalence
+  for source-generated benchmark arms and the binary-tree representation matrix timing stay pending
+  in `IMPROVEMENT-WORKLIST.md`.
 - **The Workload column carries both parts of the identity.** For a generated catalog class the
   fingerprint hashes its kept cases' input texts, read through its own `ICatalogBenchmarks`
   implementation; for a hand-written class it is a structural hash of the prepared harness's
