@@ -956,6 +956,18 @@ using DSAExperimentation.LeetCode.Solutions.CheckIfDigitsAreEqualInStringAfterOp
 using DSAExperimentation.LeetCode.Solutions.TimeNeededToBuyTickets;
 using DSAExperimentation.LeetCode.Solutions.Dota2Senate;
 using DSAExperimentation.LeetCode.Solutions.NumberOfStudentsUnableToEatLunch;
+using DSAExperimentation.LeetCode.Solutions.FourDivisors;
+using DSAExperimentation.LeetCode.Solutions.NumberOfCommonFactors;
+using DSAExperimentation.LeetCode.Solutions.DistinctPrimeFactorsOfProductOfArray;
+using DSAExperimentation.LeetCode.Solutions.ClosestPrimeNumbersInRange;
+using DSAExperimentation.LeetCode.Solutions.PrimeNumberOfSetBitsInBinaryRepresentation;
+using DSAExperimentation.LeetCode.Solutions.MostFrequentPrime;
+using DSAExperimentation.LeetCode.Solutions.IntegerToEnglishWords;
+using DSAExperimentation.LeetCode.Solutions.ComplexNumberMultiplication;
+using DSAExperimentation.LeetCode.Solutions.FaultyKeyboard;
+using DSAExperimentation.LeetCode.Solutions.FindTheSequenceOfStringsAppearedOnTheScreen;
+using DSAExperimentation.LeetCode.Solutions.NumberOfStringsWhichCanBeRearrangedToContainSubstring;
+using DSAExperimentation.LeetCode.Solutions.StampingTheSequence;
 
 namespace DSAExperimentation.Learning.Model;
 
@@ -1927,5 +1939,17 @@ internal static class CuratedProblems
         typeof(TimeNeededToBuyTicketsSolution),
         typeof(Dota2SenateSolution),
         typeof(NumberOfStudentsUnableToEatLunchSolution),
+        typeof(FourDivisorsSolution),
+        typeof(NumberOfCommonFactorsSolution),
+        typeof(DistinctPrimeFactorsOfProductOfArraySolution),
+        typeof(ClosestPrimeNumbersInRangeSolution),
+        typeof(PrimeNumberOfSetBitsInBinaryRepresentationSolution),
+        typeof(MostFrequentPrimeSolution),
+        typeof(IntegerToEnglishWordsSolution),
+        typeof(ComplexNumberMultiplicationSolution),
+        typeof(FaultyKeyboardSolution),
+        typeof(FindTheSequenceOfStringsAppearedOnTheScreenSolution),
+        typeof(NumberOfStringsWhichCanBeRearrangedToContainSubstringSolution),
+        typeof(StampingTheSequenceSolution),
     ];
 }

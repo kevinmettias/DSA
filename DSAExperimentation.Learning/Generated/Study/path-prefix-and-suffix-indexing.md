@@ -94,6 +94,10 @@ structure it uses.
 
 - [Multiply Strings](https://leetcode.com/problems/multiply-strings/) · [study page](../Problems/multiply-strings.md)
 
+### Complex-pair product parse
+
+- [Complex Number Multiplication](https://leetcode.com/problems/complex-number-multiplication/) · [study page](../Problems/complex-number-multiplication.md)
+
 ### Composite key-set validation
 
 - [Valid Sudoku](https://leetcode.com/problems/valid-sudoku/) · [study page](../Problems/valid-sudoku.md)
@@ -101,6 +105,10 @@ structure it uses.
 ### Compressed suffix trie
 
 - none
+
+### Incremental target-prefix sequence
+
+- [Find the Sequence of Strings Appeared on the Screen](https://leetcode.com/problems/find-the-sequence-of-strings-appeared-on-the-screen/) · [study page](../Problems/find-the-sequence-of-strings-appeared-on-the-screen.md)
 
 ### Letter-set mask index
 
@@ -160,6 +168,10 @@ structure it uses.
 
 - [Match Substring After Replacement](https://leetcode.com/problems/match-substring-after-replacement/) · [study page](../Problems/match-substring-after-replacement.md)
 
+### Reversed-prefix replay
+
+- [Faulty Keyboard](https://leetcode.com/problems/faulty-keyboard/) · [study page](../Problems/faulty-keyboard.md)
+
 ### Reversed word trie
 
 - [Longest Common Suffix Queries](https://leetcode.com/problems/longest-common-suffix-queries/) · [study page](../Problems/longest-common-suffix-queries.md)
@@ -174,6 +186,10 @@ structure it uses.
 - [Find the Index of the First Occurrence in a String](https://leetcode.com/problems/find-the-index-of-the-first-occurrence-in-a-string/) · [study page](../Problems/find-the-index-of-the-first-occurrence-in-a-string.md)
 - [Longest Chunked Palindrome Decomposition](https://leetcode.com/problems/longest-chunked-palindrome-decomposition/) · [study page](../Problems/longest-chunked-palindrome-decomposition.md)
 - [Maximum Deletions on a String](https://leetcode.com/problems/maximum-deletions-on-a-string/) · [study page](../Problems/maximum-deletions-on-a-string.md)
+
+### Short-scale word composition
+
+- [Integer to English Words](https://leetcode.com/problems/integer-to-english-words/) · [study page](../Problems/integer-to-english-words.md)
 
 ### Sorted suffixes
 

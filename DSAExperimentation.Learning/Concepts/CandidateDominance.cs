@@ -520,4 +520,39 @@ internal sealed record CandidateDominance : Concept
         Title = "Circular queue simulation",
         Change = "preferences are held in a queue whose front rotates to the back whenever it disagrees with the current stack demand",
     };
+
+    public static Variation DivisorPairEnumeration { get; } = new()
+    {
+        Concept = typeof(CandidateDominance),
+        Title = "Divisor pair enumeration",
+        Change = "each value's divisor pairs are enumerated up to its square root to count divisors and add them when the count is four",
+    };
+
+    public static Variation CommonFactorEnumeration { get; } = new()
+    {
+        Concept = typeof(CandidateDominance),
+        Title = "Common-factor enumeration",
+        Change = "candidates dividing the first value are tested against the second value, counting those that divide both",
+    };
+
+    public static Variation AdjacentPrimeGapScan { get; } = new()
+    {
+        Concept = typeof(CandidateDominance),
+        Title = "Adjacent prime gap scan",
+        Change = "primes in the range are listed by a sieve and consecutive pairs are compared to find the smallest gap",
+    };
+
+    public static Variation GridAdjacentNumberFrequency { get; } = new()
+    {
+        Concept = typeof(CandidateDominance),
+        Title = "Grid adjacent number frequency",
+        Change = "each cell starts walks through its four directions accumulating numbers, and prime values are tallied by frequency",
+    };
+
+    public static Variation ReverseStampElimination { get; } = new()
+    {
+        Concept = typeof(CandidateDominance),
+        Title = "Reverse stamp elimination",
+        Change = "matching stamp placements are removed from the target in reverse order, clearing positions until only wildcards remain",
+    };
 }

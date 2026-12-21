@@ -171,6 +171,12 @@ strategies whose code reaches it, or both.
   - constraints: The number of nodes in the list is in the range [1, 5000].; 1 <= Node.val <= 1000
   - `InsertGreatestCommonDivisorsByNodeSplice` [no role] — judged 114, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+### Adjacent prime gap scan
+
+- **[Closest Prime Numbers in Range](../Problems/closest-prime-numbers-in-range.md)** (`closest-prime-numbers-in-range`)
+  - constraints: 1 <= left <= right <= 10^6
+  - `ClosestPrimesBySieve` [no role] — judged 95, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 ### Budgeted greedy selection
 
 - **[Longest Binary Subsequence Less Than or Equal to K](../Problems/longest-binary-subsequence-less-than-or-equal-to-k.md)** (`longest-binary-subsequence-less-than-or-equal-to-k`)
@@ -209,6 +215,12 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= students.length, sandwiches.length <= 100; students.length == sandwiches.length; sandwiches[i] is 0 or 1.; students[i] is 0 or 1.
   - `CountStudentsByQueueStackSimulation` [no role] — judged 86, differential 0, execution only 0, not applicable 0, skipped 2, failed 0
 
+### Common-factor enumeration
+
+- **[Number of Common Factors](../Problems/number-of-common-factors.md)** (`number-of-common-factors`)
+  - constraints: 1 <= a, b <= 1000
+  - `CountCommonFactorsByDivisorEnumeration` [no role] — judged 99, differential 0, execution only 0, not applicable 0, skipped 8, failed 0
+
 ### Coprime pair enumeration
 
 - **[Simplified Fractions](../Problems/simplified-fractions.md)** (`simplified-fractions`)
@@ -220,6 +232,12 @@ strategies whose code reaches it, or both.
 - **[Relative Sort Array](../Problems/relative-sort-array.md)** (`relative-sort-array`)
   - constraints: 1 <= arr1.length, arr2.length <= 1000; 0 <= arr1[i], arr2[i] <= 1000; All the elements of arr2 are distinct.; Each arr2[i] is in arr1.
   - `RelativeSortByHashMapMergeSort` [no role] — judged 127, differential 0, execution only 0, not applicable 0, skipped 2, failed 0
+
+### Divisor pair enumeration
+
+- **[Four Divisors](../Problems/four-divisors.md)** (`four-divisors`)
+  - constraints: 1 <= nums.length <= 10^4; 1 <= nums[i] <= 10^5
+  - `SumFourDivisorsByFullRangeScan` [no role] — judged 133, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
 
 ### Fast-slow midpoint
 
@@ -253,11 +271,21 @@ strategies whose code reaches it, or both.
   - constraints: The number of nodes in the list is n.; 1 <= k <= n <= 10^5; 0 <= Node.val <= 100
   - `SwapNodesByTwoPointerWalk` [no role] — judged 96, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+### Grid adjacent number frequency
+
+- **[Most Frequent Prime](../Problems/most-frequent-prime.md)** (`most-frequent-prime`)
+  - constraints: m == mat.length; n == mat[i].length; 1 <= m, n <= 6; 1 <= mat[i][j] <= 9
+  - `MostFrequentPrimeBySieve` [no role] — judged 54, differential 0, execution only 0, not applicable 0, skipped 27, failed 0
+
 ### Hash membership probe
 
 - **[Contains Duplicate](../Problems/contains-duplicate.md)** (`contains-duplicate`)
   - constraints: 1 <= nums.length <= 10^5; -10^9 <= nums[i] <= 10^9
   - `HasDuplicateBySetProbe` [no role] — judged 81, differential 0, execution only 0, not applicable 0, skipped 3, failed 0
+
+- **[Distinct Prime Factors of Product of Array](../Problems/distinct-prime-factors-of-product-of-array.md)** (`distinct-prime-factors-of-product-of-array`)
+  - constraints: 1 <= nums.length <= 10^4; 2 <= nums[i] <= 1000
+  - `DistinctPrimeFactorsByElementFactorSet` [no role] — judged 81, differential 0, execution only 0, not applicable 0, skipped 32, failed 0
 
 - **[Linked List Components](../Problems/linked-list-components.md)** (`linked-list-components`)
   - constraints: The number of nodes in the linked list is n.; 1 <= n <= 10^4; 0 <= Node.val < n; All the values Node.val are unique.; 1 <= nums.length <= n; 0 <= nums[i] < n; All the values of nums are unique.
@@ -618,6 +646,12 @@ strategies whose code reaches it, or both.
 - **[Shortest Unsorted Continuous Subarray](../Problems/shortest-unsorted-continuous-subarray.md)** (`shortest-unsorted-continuous-subarray`)
   - constraints: 1 <= nums.length <= 10^4; -10^5 <= nums[i] <= 10^5
   - `FindUnsortedSubarrayByMergeSortScan` [no role] — judged 154, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+### Reverse stamp elimination
+
+- **[Stamping The Sequence](../Problems/stamping-the-sequence.md)** (`stamping-the-sequence`)
+  - constraints: 1 <= stamp.length <= target.length <= 1000; stamp and target consist of lowercase English letters.
+  - `MovesToStampByStackReverse` [no role] — judged 88, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Running minimum gain
 

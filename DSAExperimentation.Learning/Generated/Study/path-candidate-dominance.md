@@ -20,6 +20,10 @@ group under the concept's variations, each named for the order it keeps.
 
 - [Insert Greatest Common Divisors in Linked List](https://leetcode.com/problems/insert-greatest-common-divisors-in-linked-list/) · [study page](../Problems/insert-greatest-common-divisors-in-linked-list.md)
 
+### Adjacent prime gap scan
+
+- [Closest Prime Numbers in Range](https://leetcode.com/problems/closest-prime-numbers-in-range/) · [study page](../Problems/closest-prime-numbers-in-range.md)
+
 ### Budgeted greedy selection
 
 - [Longest Binary Subsequence Less Than or Equal to K](https://leetcode.com/problems/longest-binary-subsequence-less-than-or-equal-to-k/) · [study page](../Problems/longest-binary-subsequence-less-than-or-equal-to-k.md)
@@ -42,6 +46,10 @@ group under the concept's variations, each named for the order it keeps.
 
 - [Number of Students Unable to Eat Lunch](https://leetcode.com/problems/number-of-students-unable-to-eat-lunch/) · [study page](../Problems/number-of-students-unable-to-eat-lunch.md)
 
+### Common-factor enumeration
+
+- [Number of Common Factors](https://leetcode.com/problems/number-of-common-factors/) · [study page](../Problems/number-of-common-factors.md)
+
 ### Coprime pair enumeration
 
 - [Simplified Fractions](https://leetcode.com/problems/simplified-fractions/) · [study page](../Problems/simplified-fractions.md)
@@ -49,6 +57,10 @@ group under the concept's variations, each named for the order it keeps.
 ### Custom-order ranking
 
 - [Relative Sort Array](https://leetcode.com/problems/relative-sort-array/) · [study page](../Problems/relative-sort-array.md)
+
+### Divisor pair enumeration
+
+- [Four Divisors](https://leetcode.com/problems/four-divisors/) · [study page](../Problems/four-divisors.md)
 
 ### Fast-slow midpoint
 
@@ -68,9 +80,14 @@ group under the concept's variations, each named for the order it keeps.
 - [Remove Nth Node From End of List](https://leetcode.com/problems/remove-nth-node-from-end-of-list/) · [study page](../Problems/remove-nth-node-from-end-of-list.md)
 - [Swapping Nodes in a Linked List](https://leetcode.com/problems/swapping-nodes-in-a-linked-list/) · [study page](../Problems/swapping-nodes-in-a-linked-list.md)
 
+### Grid adjacent number frequency
+
+- [Most Frequent Prime](https://leetcode.com/problems/most-frequent-prime/) · [study page](../Problems/most-frequent-prime.md)
+
 ### Hash membership probe
 
 - [Contains Duplicate](https://leetcode.com/problems/contains-duplicate/) · [study page](../Problems/contains-duplicate.md)
+- [Distinct Prime Factors of Product of Array](https://leetcode.com/problems/distinct-prime-factors-of-product-of-array/) · [study page](../Problems/distinct-prime-factors-of-product-of-array.md)
 - [Linked List Components](https://leetcode.com/problems/linked-list-components/) · [study page](../Problems/linked-list-components.md)
 - [Missing Number](https://leetcode.com/problems/missing-number/) · [study page](../Problems/missing-number.md)
 - [N-Repeated Element in Size 2N Array](https://leetcode.com/problems/n-repeated-element-in-size-2n-array/) · [study page](../Problems/n-repeated-element-in-size-2n-array.md)
@@ -211,6 +228,10 @@ group under the concept's variations, each named for the order it keeps.
 ### Prefix-suffix extremum scan
 
 - [Shortest Unsorted Continuous Subarray](https://leetcode.com/problems/shortest-unsorted-continuous-subarray/) · [study page](../Problems/shortest-unsorted-continuous-subarray.md)
+
+### Reverse stamp elimination
+
+- [Stamping The Sequence](https://leetcode.com/problems/stamping-the-sequence/) · [study page](../Problems/stamping-the-sequence.md)
 
 ### Running minimum gain
 

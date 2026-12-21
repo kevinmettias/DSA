@@ -956,6 +956,18 @@ using DSAExperimentation.LeetCode.Solutions.CheckIfDigitsAreEqualInStringAfterOp
 using DSAExperimentation.LeetCode.Solutions.TimeNeededToBuyTickets;
 using DSAExperimentation.LeetCode.Solutions.Dota2Senate;
 using DSAExperimentation.LeetCode.Solutions.NumberOfStudentsUnableToEatLunch;
+using DSAExperimentation.LeetCode.Solutions.FourDivisors;
+using DSAExperimentation.LeetCode.Solutions.NumberOfCommonFactors;
+using DSAExperimentation.LeetCode.Solutions.DistinctPrimeFactorsOfProductOfArray;
+using DSAExperimentation.LeetCode.Solutions.ClosestPrimeNumbersInRange;
+using DSAExperimentation.LeetCode.Solutions.PrimeNumberOfSetBitsInBinaryRepresentation;
+using DSAExperimentation.LeetCode.Solutions.MostFrequentPrime;
+using DSAExperimentation.LeetCode.Solutions.IntegerToEnglishWords;
+using DSAExperimentation.LeetCode.Solutions.ComplexNumberMultiplication;
+using DSAExperimentation.LeetCode.Solutions.FaultyKeyboard;
+using DSAExperimentation.LeetCode.Solutions.FindTheSequenceOfStringsAppearedOnTheScreen;
+using DSAExperimentation.LeetCode.Solutions.NumberOfStringsWhichCanBeRearrangedToContainSubstring;
+using DSAExperimentation.LeetCode.Solutions.StampingTheSequence;
 using DSAExperimentation.Learning.Concepts;
 using DSAExperimentation.Learning.Model;
 
@@ -3230,6 +3242,30 @@ internal static class CuratedProblemApplications
         "DSAExperimentation.LeetCode.Solutions/Dota2Senate/Dota2SenateSolution.cs";
     private const string LunchStudentsSource =
         "DSAExperimentation.LeetCode.Solutions/NumberOfStudentsUnableToEatLunch/NumberOfStudentsUnableToEatLunchSolution.cs";
+    private const string FourDivisorsSource =
+        "DSAExperimentation.LeetCode.Solutions/FourDivisors/FourDivisorsSolution.cs";
+    private const string CommonFactorsSource =
+        "DSAExperimentation.LeetCode.Solutions/NumberOfCommonFactors/NumberOfCommonFactorsSolution.cs";
+    private const string DistinctPrimeFactorsSource =
+        "DSAExperimentation.LeetCode.Solutions/DistinctPrimeFactorsOfProductOfArray/DistinctPrimeFactorsOfProductOfArraySolution.cs";
+    private const string ClosestPrimesSource =
+        "DSAExperimentation.LeetCode.Solutions/ClosestPrimeNumbersInRange/ClosestPrimeNumbersInRangeSolution.cs";
+    private const string PrimeSetBitsSource =
+        "DSAExperimentation.LeetCode.Solutions/PrimeNumberOfSetBitsInBinaryRepresentation/PrimeNumberOfSetBitsInBinaryRepresentationSolution.cs";
+    private const string FrequentPrimeSource =
+        "DSAExperimentation.LeetCode.Solutions/MostFrequentPrime/MostFrequentPrimeSolution.cs";
+    private const string EnglishWordsSource =
+        "DSAExperimentation.LeetCode.Solutions/IntegerToEnglishWords/IntegerToEnglishWordsSolution.cs";
+    private const string ComplexMultiplySource =
+        "DSAExperimentation.LeetCode.Solutions/ComplexNumberMultiplication/ComplexNumberMultiplicationSolution.cs";
+    private const string FaultyKeyboardSource =
+        "DSAExperimentation.LeetCode.Solutions/FaultyKeyboard/FaultyKeyboardSolution.cs";
+    private const string ScreenSequenceSource =
+        "DSAExperimentation.LeetCode.Solutions/FindTheSequenceOfStringsAppearedOnTheScreen/FindTheSequenceOfStringsAppearedOnTheScreenSolution.cs";
+    private const string RearrangeableStringsSource =
+        "DSAExperimentation.LeetCode.Solutions/NumberOfStringsWhichCanBeRearrangedToContainSubstring/NumberOfStringsWhichCanBeRearrangedToContainSubstringSolution.cs";
+    private const string StampingSource =
+        "DSAExperimentation.LeetCode.Solutions/StampingTheSequence/StampingTheSequenceSolution.cs";
 
     internal static IReadOnlyList<Relationship> All { get; } =
     [
@@ -8455,6 +8491,74 @@ internal static class CuratedProblemApplications
             typeof(CandidateDominance),
             CandidateDominance.CircularQueueSimulation,
             LunchStudentsSource),
+        Relationship.ReducesTo(
+            (typeof(FourDivisorsSolution), nameof(FourDivisorsSolution.SumFourDivisorsByFullRangeScan)),
+            typeof(CandidateDominance),
+            CandidateDominance.DivisorPairEnumeration,
+            FourDivisorsSource),
+        Relationship.ReducesTo(
+            (typeof(NumberOfCommonFactorsSolution),
+                nameof(NumberOfCommonFactorsSolution.CountCommonFactorsByDivisorEnumeration)),
+            typeof(CandidateDominance),
+            CandidateDominance.CommonFactorEnumeration,
+            CommonFactorsSource),
+        Relationship.ReducesTo(
+            (typeof(DistinctPrimeFactorsOfProductOfArraySolution),
+                nameof(DistinctPrimeFactorsOfProductOfArraySolution.DistinctPrimeFactorsByElementFactorSet)),
+            typeof(CandidateDominance),
+            CandidateDominance.HashMembershipProbe,
+            DistinctPrimeFactorsSource),
+        Relationship.ReducesTo(
+            (typeof(ClosestPrimeNumbersInRangeSolution),
+                nameof(ClosestPrimeNumbersInRangeSolution.ClosestPrimesBySieve)),
+            typeof(CandidateDominance),
+            CandidateDominance.AdjacentPrimeGapScan,
+            ClosestPrimesSource),
+        Relationship.ReducesTo(
+            (typeof(PrimeNumberOfSetBitsInBinaryRepresentationSolution),
+                nameof(PrimeNumberOfSetBitsInBinaryRepresentationSolution.CountPrimeSetBitsByPrecomputedSet)),
+            typeof(PrefixDifference),
+            PrefixDifference.BitCountPrimeLookup,
+            PrimeSetBitsSource),
+        Relationship.ReducesTo(
+            (typeof(MostFrequentPrimeSolution), nameof(MostFrequentPrimeSolution.MostFrequentPrimeBySieve)),
+            typeof(CandidateDominance),
+            CandidateDominance.GridAdjacentNumberFrequency,
+            FrequentPrimeSource),
+        Relationship.ReducesTo(
+            (typeof(IntegerToEnglishWordsSolution),
+                nameof(IntegerToEnglishWordsSolution.NumberToWordsByShortScaleComposer)),
+            typeof(SuffixTextIndex),
+            SuffixTextIndex.ShortScaleWordComposition,
+            EnglishWordsSource),
+        Relationship.ReducesTo(
+            (typeof(ComplexNumberMultiplicationSolution),
+                nameof(ComplexNumberMultiplicationSolution.MultiplyBySpanParse)),
+            typeof(SuffixTextIndex),
+            SuffixTextIndex.ComplexPairProductParse,
+            ComplexMultiplySource),
+        Relationship.ReducesTo(
+            (typeof(FaultyKeyboardSolution), nameof(FaultyKeyboardSolution.FinalStringByDeque)),
+            typeof(SuffixTextIndex),
+            SuffixTextIndex.ReversedPrefixReplay,
+            FaultyKeyboardSource),
+        Relationship.ReducesTo(
+            (typeof(FindTheSequenceOfStringsAppearedOnTheScreenSolution),
+                nameof(FindTheSequenceOfStringsAppearedOnTheScreenSolution.StringSequenceByGrowableBuffer)),
+            typeof(SuffixTextIndex),
+            SuffixTextIndex.IncrementalTargetPrefixSequence,
+            ScreenSequenceSource),
+        Memoized(
+            (typeof(NumberOfStringsWhichCanBeRearrangedToContainSubstringSolution),
+                nameof(NumberOfStringsWhichCanBeRearrangedToContainSubstringSolution.CountRearrangeableStringsByStateDp)),
+            MemoizedRecurrence.AscendingTabulation,
+            RearrangeableStringsSource),
+        Relationship.ReducesTo(
+            (typeof(StampingTheSequenceSolution),
+                nameof(StampingTheSequenceSolution.MovesToStampByStackReverse)),
+            typeof(CandidateDominance),
+            CandidateDominance.ReverseStampElimination,
+            StampingSource),
     ];
 
     private static Relationship Memoized(

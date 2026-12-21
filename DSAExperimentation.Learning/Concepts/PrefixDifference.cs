@@ -220,4 +220,11 @@ internal sealed record PrefixDifference : Concept
         Title = "Binomial reduction projection",
         Change = "repeated adjacent sums project the string onto a linear combination of its original digits weighted by binomial coefficients",
     };
+
+    public static Variation BitCountPrimeLookup { get; } = new()
+    {
+        Concept = typeof(PrefixDifference),
+        Title = "Bit-count prime lookup",
+        Change = "each integer's set-bit count is looked up in a precomputed set of prime populations to decide whether it qualifies",
+    };
 }

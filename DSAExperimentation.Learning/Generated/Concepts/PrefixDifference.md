@@ -275,6 +275,12 @@ strategies whose code reaches it, or both.
   - constraints: 0 <= n <= 2^31 - 2; n is even.
   - `ReverseByBitShift` [no role] — judged 3, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
 
+### Bit-count prime lookup
+
+- **[Prime Number of Set Bits in Binary Representation](../Problems/prime-number-of-set-bits-in-binary-representation.md)** (`prime-number-of-set-bits-in-binary-representation`)
+  - constraints: 1 <= left <= right <= 10^6; 0 <= right - left <= 10^4
+  - `CountPrimeSetBitsByPrecomputedSet` [no role] — judged 79, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 ### Bit-mask counting scan
 
 - **[Number of 1 Bits](../Problems/number-of-1-bits.md)** (`number-of-1-bits`)

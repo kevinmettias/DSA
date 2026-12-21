@@ -589,6 +589,10 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= n <= 10^15; 0 <= k <= 5
   - `PopcountDepthByPopcountCombinatorics` [no role] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+- **[Number of Strings Which Can Be Rearranged to Contain Substring](../Problems/number-of-strings-which-can-be-rearranged-to-contain-substring.md)** (`number-of-strings-which-can-be-rearranged-to-contain-substring`)
+  - constraints: 1 <= n <= 10^5
+  - `CountRearrangeableStringsByStateDp` [no role] — judged 21, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 - **[Prime Arrangements](../Problems/prime-arrangements.md)** (`prime-arrangements`)
   - constraints: 1 <= n <= 100
   - `CountPrimeArrangementsBySieveOfEratosthenes` [no role] — judged 27, differential 0, execution only 0, not applicable 0, skipped 0, failed 0

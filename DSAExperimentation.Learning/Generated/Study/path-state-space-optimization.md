@@ -25,6 +25,7 @@ with frontier exploration, as the architecture's overlapping families intend.
 - [Count Valid Sequences](https://leetcode.com/problems/count-valid-sequences/) · [study page](../Problems/count-valid-sequences.md)
 - [Longest Valid Parentheses](https://leetcode.com/problems/longest-valid-parentheses/) · [study page](../Problems/longest-valid-parentheses.md)
 - [Number of Integers With Popcount-Depth Equal to K I](https://leetcode.com/problems/number-of-integers-with-popcount-depth-equal-to-k-i/) · [study page](../Problems/number-of-integers-with-popcount-depth-equal-to-k-i.md)
+- [Number of Strings Which Can Be Rearranged to Contain Substring](https://leetcode.com/problems/number-of-strings-which-can-be-rearranged-to-contain-substring/) · [study page](../Problems/number-of-strings-which-can-be-rearranged-to-contain-substring.md)
 - [Prime Arrangements](https://leetcode.com/problems/prime-arrangements/) · [study page](../Problems/prime-arrangements.md)
 
 ### Dense states

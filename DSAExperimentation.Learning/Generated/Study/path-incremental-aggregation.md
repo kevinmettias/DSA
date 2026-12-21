@@ -155,6 +155,10 @@ the partials it stores.
 
 - [Check If Digits Are Equal in String After Operations II](https://leetcode.com/problems/check-if-digits-are-equal-in-string-after-operations-ii/) · [study page](../Problems/check-if-digits-are-equal-in-string-after-operations-ii.md)
 
+### Bit-count prime lookup
+
+- [Prime Number of Set Bits in Binary Representation](https://leetcode.com/problems/prime-number-of-set-bits-in-binary-representation/) · [study page](../Problems/prime-number-of-set-bits-in-binary-representation.md)
+
 ### Bit-mask counting scan
 
 - [Number of 1 Bits](https://leetcode.com/problems/number-of-1-bits/) · [study page](../Problems/number-of-1-bits.md)

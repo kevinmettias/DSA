@@ -246,4 +246,32 @@ internal sealed record SuffixTextIndex : Concept
         Title = "Backspace replay comparison",
         Change = "each text is replayed through a stack that pops on a backspace character, and the resulting stacks are compared for equality",
     };
+
+    public static Variation ShortScaleWordComposition { get; } = new()
+    {
+        Concept = typeof(SuffixTextIndex),
+        Title = "Short-scale word composition",
+        Change = "a number is decomposed into short-scale chunks that are recursively rendered as words and joined with scale names",
+    };
+
+    public static Variation ComplexPairProductParse { get; } = new()
+    {
+        Concept = typeof(SuffixTextIndex),
+        Title = "Complex-pair product parse",
+        Change = "two complex number strings are parsed into real and imaginary parts before multiplying and formatting the product",
+    };
+
+    public static Variation ReversedPrefixReplay { get; } = new()
+    {
+        Concept = typeof(SuffixTextIndex),
+        Title = "Reversed-prefix replay",
+        Change = "keystrokes are replayed with each special character reversing the string built so far",
+    };
+
+    public static Variation IncrementalTargetPrefixSequence { get; } = new()
+    {
+        Concept = typeof(SuffixTextIndex),
+        Title = "Incremental target-prefix sequence",
+        Change = "a target string is built one character at a time, appending 'a' and incrementing the last character while recording every intermediate prefix",
+    };
 }

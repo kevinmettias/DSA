@@ -968,6 +968,18 @@ using DSAExperimentation.LeetCode.Solutions.CheckIfDigitsAreEqualInStringAfterOp
 using DSAExperimentation.LeetCode.Solutions.TimeNeededToBuyTickets;
 using DSAExperimentation.LeetCode.Solutions.Dota2Senate;
 using DSAExperimentation.LeetCode.Solutions.NumberOfStudentsUnableToEatLunch;
+using DSAExperimentation.LeetCode.Solutions.FourDivisors;
+using DSAExperimentation.LeetCode.Solutions.NumberOfCommonFactors;
+using DSAExperimentation.LeetCode.Solutions.DistinctPrimeFactorsOfProductOfArray;
+using DSAExperimentation.LeetCode.Solutions.ClosestPrimeNumbersInRange;
+using DSAExperimentation.LeetCode.Solutions.PrimeNumberOfSetBitsInBinaryRepresentation;
+using DSAExperimentation.LeetCode.Solutions.MostFrequentPrime;
+using DSAExperimentation.LeetCode.Solutions.IntegerToEnglishWords;
+using DSAExperimentation.LeetCode.Solutions.ComplexNumberMultiplication;
+using DSAExperimentation.LeetCode.Solutions.FaultyKeyboard;
+using DSAExperimentation.LeetCode.Solutions.FindTheSequenceOfStringsAppearedOnTheScreen;
+using DSAExperimentation.LeetCode.Solutions.NumberOfStringsWhichCanBeRearrangedToContainSubstring;
+using DSAExperimentation.LeetCode.Solutions.StampingTheSequence;
 
 namespace DSAExperimentation.Learning.Model;
 
@@ -7577,6 +7589,88 @@ internal static class ProblemSpecializations
             "O(n) time worst case, O(n) space",
             "Each serving either consumes the sandwich and removes a student or rotates that student once; a full pass with no match proves the front sandwich can never be eaten.",
             "Counting preferences and comparing counts against the sandwich prefix yields the same answer in O(n) time and O(1) space."),
+        CandidateDominanceEntry(
+            typeof(FourDivisorsSolution),
+            "For each value, enumerate divisor pairs up to its square root, count divisors, and add their sum when exactly four divisors exist",
+            "Sum the values that have exactly four positive divisors",
+            "O(n sqrt(maxValue)) time, O(1) extra space",
+            "Every divisor below the square root pairs with a distinct divisor above it, so enumerating pairs up to the root finds all divisors and detects exactly four.",
+            "A global sieve of divisor counts answers all values up to the maximum faster; factoring each value first is another route."),
+        CandidateDominanceEntry(
+            typeof(NumberOfCommonFactorsSolution),
+            "Enumerate candidates dividing the first value up to its square root and count those that also divide the second value",
+            "Count positive integers dividing both given numbers",
+            "O(sqrt(min(a, b))) time, O(1) space",
+            "Any common divisor divides the smaller value, so testing each divisor candidate of that value against the other counts all common factors.",
+            "Computing the greatest common divisor first and counting its divisors narrows candidates; iterating up to the minimum directly is simple."),
+        CandidateDominanceEntry(
+            typeof(DistinctPrimeFactorsOfProductOfArraySolution),
+            "Factor each array element by trial division into a shared set of prime factors and return the set's size",
+            "Count the distinct prime factors of the product of all array elements",
+            "O(n sqrt(maxValue)) time, O(distinct primes) space",
+            "The prime factors of a product are the union of the prime factors of its factors, so a single set accumulates the distinct primes without multiplying large values.",
+            "Multiplying all elements first overflows for large arrays; a sieve of smallest prime factors factors each value faster."),
+        CandidateDominanceEntry(
+            typeof(ClosestPrimeNumbersInRangeSolution),
+            "Sieve all primes in the range, then scan consecutive primes and keep the pair with the smallest gap",
+            "Find the two closest primes in a given interval",
+            "O(right log log right) time, O(right) space",
+            "A sieve lists the primes in sorted order, so the closest pair must be adjacent in that list and one scan finds the minimum gap.",
+            "Trial division per number avoids an array but is slower; only base primes up to the square root of right are needed for a segmented sieve."),
+        PrefixEntry(
+            typeof(PrimeNumberOfSetBitsInBinaryRepresentationSolution),
+            "Count the set bits of every integer in the range and test whether that count belongs to a precomputed set of prime populations",
+            "Count integers in a range whose binary representation has a prime number of set bits",
+            "Precomputed prime set over small bit counts with per-integer population count",
+            "O((right - left) log right) time, O(1) space",
+            "Set-bit counts are bounded by the word width, so a small lookup set decides primality of the population in constant time per integer.",
+            "A per-integer trial-division primality test repeats work; a byte lookup table for populations reduces iteration count."),
+        CandidateDominanceEntry(
+            typeof(MostFrequentPrimeSolution),
+            "From each matrix cell, walk in all four directions building prefixed numbers, tally prime values in a frequency map, and return the most frequent prime above ten",
+            "Find the most frequent prime formed by reading matrix paths in four directions",
+            "O(rows × cols × max(rows, cols)) time, O(distinct primes) space",
+            "Each starting cell generates at most four directional path numbers, and a frequency map tallies distinct primes so the highest frequency above ten is selected.",
+            "Checking each number by trial division is slower; a sieve up to the largest formable number answers primality in constant time but needs memory."),
+        SuffixIndexEntry(
+            typeof(IntegerToEnglishWordsSolution),
+            "Decompose the number into billion, million, thousand, and unit chunks, render each chunk recursively using short-scale words, and join non-zero chunks",
+            "Convert a non-negative integer into its English words representation",
+            "O(log n) chunks with constant-size word tables, O(log n) output space",
+            "English short-scale names repeat every three digits, so splitting by thousands and recursively rendering each under-1000 chunk covers the whole range.",
+            "Precomputed lookup tables for every chunk value reduce repeated recursion but add substantial setup; string prepending is less efficient than composing parts."),
+        SuffixIndexEntry(
+            typeof(ComplexNumberMultiplicationSolution),
+            "Parse the real and imaginary coefficients from both strings, apply (a + bi)(c + di), and format the resulting complex number",
+            "Multiply two complex numbers represented as strings and return the product as a string",
+            "O(length of input) time, O(length of input) space",
+            "The complex product formula (ac - bd) + (ad + bc)i applies directly once the two integer pairs are parsed from their string forms.",
+            "A full expression parser handles more general input; regular expressions extract the parts cleanly but allocate match objects."),
+        SuffixIndexEntry(
+            typeof(FaultyKeyboardSolution),
+            "Build the typed text as a deque or string, appending ordinary keys and reversing the accumulated text whenever the reversal key arrives",
+            "Compute the final string produced by a keyboard whose reversal key reverses everything typed so far",
+            "O(k) time, O(k) space",
+            "Reversal before further typing affects only the prefix already built, so applying each reversal to the current result or maintaining both ends yields the final string.",
+            "Reversing the string explicitly on every special key is O(k^2) in the worst case; a deque achieves linear time with constant per-key work."),
+        SuffixIndexEntry(
+            typeof(FindTheSequenceOfStringsAppearedOnTheScreenSolution),
+            "Build the target string character by character, recording each intermediate prefix while appending 'a' or incrementing the last character",
+            "Return every string shown on a screen that appends 'a' and increments its last character to reach a target",
+            "O(target length^2) time for output copies, O(output) space",
+            "The screen advances by exactly these two operations, so recording each prefix while growing to the target reproduces the full sequence in order.",
+            "A buffer that mutates in place reduces allocations but must still copy each prefix into the result; BFS over generated strings is unnecessary."),
+        MemoizedEntry(
+            typeof(NumberOfStringsWhichCanBeRearrangedToContainSubstringSolution),
+            "Dynamic programming over capped counts of the required letters counts strings of each length, advancing the state table one character at a time",
+            "Count strings of length n that can be rearranged to contain a fixed target substring"),
+        CandidateDominanceEntry(
+            typeof(StampingTheSequenceSolution),
+            "Reverse the stamping process by repeatedly finding stamp placements matching the current target with wildcards, replacing matches with wildcards, and recording placements in reverse",
+            "Find the sequence of stamp placements that builds a target string from an empty string",
+            "O(n × m) time, O(n) space",
+            "Working backward from the target, any placement that matches all its known characters and clears at least one can be removed safely; clearing all positions proves a valid reverse order exists.",
+            "Forward search over placements explores exponentially many partial strings; greedy leftmost matching misses some valid orders without the wildcard reversal."),
         BoundaryEntry(
             typeof(HouseRobberIVSolution),
             "Binary search the smallest capability cap for which a greedy left-to-right scan can choose at least requiredHouseCount non-adjacent affordable houses",

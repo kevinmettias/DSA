@@ -303,11 +303,23 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= num1.length, num2.length <= 200; num1 and num2 consist of digits only.; Both num1 and num2 do not contain any leading zero, except the number 0 itself.
   - `MultiplyByColumnSums` [no role] — judged 71, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+### Complex-pair product parse
+
+- **[Complex Number Multiplication](../Problems/complex-number-multiplication.md)** (`complex-number-multiplication`)
+  - constraints: num1 and num2 are valid complex numbers.
+  - `MultiplyBySpanParse` [no role] — judged 62, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 ### Composite key-set validation
 
 - **[Valid Sudoku](../Problems/valid-sudoku.md)** (`valid-sudoku`)
   - constraints: board.length == 9; board[i].length == 9; board[i][j] is a digit 1-9 or '.'.
   - `IsValidBySetKeys` [no role] — judged 19, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+### Incremental target-prefix sequence
+
+- **[Find the Sequence of Strings Appeared on the Screen](../Problems/find-the-sequence-of-strings-appeared-on-the-screen.md)** (`find-the-sequence-of-strings-appeared-on-the-screen`)
+  - constraints: 1 <= target.length <= 400; target consists only of lowercase English letters.
+  - `StringSequenceByGrowableBuffer` [no role] — judged 41, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Letter-set mask index
 
@@ -439,6 +451,12 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= words.length <= 2000; 1 <= words[i].length <= 200; words[i] consists of lowercase English letters.; letter is a lowercase English letter.; At most 4 * 10^4 calls will be made to query.
   - `CreateByReversedTrie` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+### Reversed-prefix replay
+
+- **[Faulty Keyboard](../Problems/faulty-keyboard.md)** (`faulty-keyboard`)
+  - constraints: 1 <= s.length <= 100; s consists of lowercase English letters.; s[0] != 'i'
+  - `FinalStringByDeque` [no role] — judged 171, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 ### Rolling-hash equality
 
 - **[Check if DFS Strings Are Palindromes](../Problems/check-if-dfs-strings-are-palindromes.md)** (`check-if-dfs-strings-are-palindromes`)
@@ -464,6 +482,12 @@ strategies whose code reaches it, or both.
 - **[Maximum Deletions on a String](../Problems/maximum-deletions-on-a-string.md)** (`maximum-deletions-on-a-string`)
   - constraints: 1 <= s.length <= 4000; s consists only of lowercase English letters.
   - `MaxOperationsByRollingHashScreen` [no role] — judged 103, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+### Short-scale word composition
+
+- **[Integer to English Words](../Problems/integer-to-english-words.md)** (`integer-to-english-words`)
+  - constraints: 0 <= num <= 2^31 - 1
+  - `NumberToWordsByShortScaleComposer` [no role] — judged 70, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Sorted suffixes
 
