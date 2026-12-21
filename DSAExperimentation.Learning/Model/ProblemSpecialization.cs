@@ -406,6 +406,18 @@ using DSAExperimentation.LeetCode.Solutions.MakeLexicographicallySmallestArrayBy
 using DSAExperimentation.LeetCode.Solutions.MinimizeHammingDistanceAfterSwapOperations;
 using DSAExperimentation.LeetCode.Solutions.NumberOfGoodPaths;
 using DSAExperimentation.LeetCode.Solutions.ProcessRestrictedFriendRequests;
+using DSAExperimentation.LeetCode.Solutions.CountConnectedComponentsInLCMGraph;
+using DSAExperimentation.LeetCode.Solutions.MaximumSegmentSumAfterRemovals;
+using DSAExperimentation.LeetCode.Solutions.RankTransformOfAMatrix;
+using DSAExperimentation.LeetCode.Solutions.ValidateBinaryTreeNodes;
+using DSAExperimentation.LeetCode.Solutions.PathExistenceQueriesInAGraphI;
+using DSAExperimentation.LeetCode.Solutions.MinimizeMalwareSpread;
+using DSAExperimentation.LeetCode.Solutions.MinimizeMalwareSpreadII;
+using DSAExperimentation.LeetCode.Solutions.MinimumCostWalkInWeightedGraph;
+using DSAExperimentation.LeetCode.Solutions.CheckIfTheRectangleCornerIsReachable;
+using DSAExperimentation.LeetCode.Solutions.FindAllPeopleWithSecret;
+using DSAExperimentation.LeetCode.Solutions.MinimumTimeForKConnectedComponents;
+using DSAExperimentation.LeetCode.Solutions.CriticalConnectionsInANetwork;
 
 namespace DSAExperimentation.Learning.Model;
 
@@ -2989,6 +3001,90 @@ internal static class ProblemSpecializations
             "O((requests + restrictions × queries) α(n)) worst case, O(n + restrictions) space",
             "Friend groups are a growing equivalence partition, and each request is accepted exactly when merging the two roots would not place a restricted pair together.",
             "Rebuilding groups by DFS on the accepted graph per request is O(n + e) per query; requests only merge classes and restrictions forbid future unions, which union-find tracks incrementally."),
+        EquivalencePartitionEntry(
+            typeof(CountConnectedComponentsInLCMGraphSolution),
+            "Union each value with the first value sharing a divisor whose multiples fit the threshold, then count roots",
+            "Count connected components in the LCM graph",
+            "O(maxValue log maxValue × α(n) + n) time, O(maxValue) space",
+            "LCM <= threshold means the two values share a factor no larger than the threshold relative to the larger value, so unioning multiples of each divisor reconstructs the same components without pairwise checks.",
+            "Pairwise LCM comparison is O(n^2 log V); a sieve of multiples reaches the same unions in near-linear time."),
+        EquivalencePartitionEntry(
+            typeof(MaximumSegmentSumAfterRemovalsSolution),
+            "Reverse removals into insertions; union newly restored index with restored neighbors and track segment sums and global maximum",
+            "Report the maximum remaining segment sum after each removal",
+            "O(n α(n)) time, O(n) space",
+            "Removal splits segments, but replaying backward turns it into insertions that only merge adjacent segments, exactly matching union-find semantics with running segment sums.",
+            "Forward recomputation by rescanning segments after each removal is O(n^2); a balanced interval tree handles splits directly but costs extra complexity."),
+        EquivalencePartitionEntry(
+            typeof(RankTransformOfAMatrixSolution),
+            "Union cells in the same equal-value batch sharing a row or column, then propagate component ranks from previous row and column maxima",
+            "Compute the rank transform of a matrix",
+            "O(rows × cols × log(rows × cols) × α(rows × cols)) time, O(rows × cols) space",
+            "Equal values connected through shared rows or columns must receive one rank, which is the equivalence closure union-find computes per value batch.",
+            "Iterative relaxation over cells converges to the same ranks but may need many passes; per-component DFS after unioning is also possible but requires adjacency lists."),
+        EquivalencePartitionEntry(
+            typeof(ValidateBinaryTreeNodesSolution),
+            "Union each child to its parent, rejecting a child with two parents or an edge closing a cycle, then require one root",
+            "Validate whether left/right child pointers describe one binary tree",
+            "O(n α(n)) time, O(n) space",
+            "A valid binary tree has one root, every other node exactly one parent, and no cycle; edge unions enforce parent uniqueness and cycle rejection while root count checks connectivity.",
+            "Root scan plus reachability traversal checks the same conditions; recomputing connectivity per node is quadratic."),
+        EquivalencePartitionEntry(
+            typeof(PathExistenceQueriesInAGraphISolution),
+            "Union adjacent indices whose value difference is within maxDiff, then compare query roots",
+            "Answer path-existence queries in a graph of adjacent values within a difference limit",
+            "O(n α(n) + q α(n)) time, O(n) space",
+            "Nodes are ordered by value, so a path exists exactly along chains where every adjacent difference fits the limit; unioning those adjacent pairs captures all components.",
+            "Per-query BFS from scratch is O(qn); building the full adjacency graph compares pairs beyond adjacent positions."),
+        EquivalencePartitionEntry(
+            typeof(MinimizeMalwareSpreadSolution),
+            "Union infected and clean nodes into components, then remove the initial infected node whose component contains only it and destroys the most nodes",
+            "Choose the initially infected node to remove to minimize final malware spread",
+            "O(n^2 × α(n)) time, O(n) space",
+            "Spread reaches whole connected components, so a component's infection survives unless it has exactly one initially infected node and that node is removed.",
+            "Per-candidate flood fill recomputes components for each infected node, O(k × n^2); one union pass shares the component analysis across candidates."),
+        EquivalencePartitionEntry(
+            typeof(MinimizeMalwareSpreadIISolution),
+            "Union clean nodes into components, then for each initial infected node count clean components uniquely adjacent to it",
+            "Choose one initially infected node to remove when removing it also blocks spread through it",
+            "O(n^2 × α(n) + initial × n^2) time, O(n) space",
+            "Infected nodes are never traversable, so surviving spread follows clean components; removing an infected node saves only components it alone contacts.",
+            "Simulating the spread from each candidate by BFS redoes component work per candidate; one union pass over clean nodes shares that structure."),
+        EquivalencePartitionEntry(
+            typeof(MinimumCostWalkInWeightedGraphSolution),
+            "Union edges into components while ANDing all edge weights per component; answer queries by component membership and component AND",
+            "Answer minimum walk-cost queries where cost is bitwise AND of traversed edges",
+            "O((v + e + q) α(v)) time, O(v) space",
+            "A walk may repeat vertices and edges freely, so it can traverse every edge in its component and the minimum AND is the AND of all component edges.",
+            "Per-query BFS recomputes components and ANDs, O(q(v + e)); precomputing all-pairs costs is O(v^2) memory."),
+        EquivalencePartitionEntry(
+            typeof(CheckIfTheRectangleCornerIsReachableSolution),
+            "Union overlapping circles and boundary-touching sentinels, then check whether a blocking boundary chain connects the two sides",
+            "Decide whether a path exists from one rectangle corner to the opposite corner avoiding circles",
+            "O(c^2 × α(c)) time, O(c) space",
+            "Circles glue into obstacle components by overlap, and a path is blocked exactly when one component touches both separating boundary groups, which is a connectivity query over unions.",
+            "Flood fill over the overlap graph answers the same reachability but builds an explicit adjacency list; checking circle triples per path is exponential."),
+        EquivalencePartitionEntry(
+            typeof(FindAllPeopleWithSecretSolution),
+            "Fresh keyed disjoint set per timestamp group unions meeting participants, then secret knowledge propagates per component",
+            "Find everyone who learns the secret through timestamped meetings",
+            "O(total meetings × α(people)) time, O(people) space",
+            "Meetings at one instant share secrets transitively within that instant, so the group's participants form temporary equivalence classes and knowing one member means the whole class knows.",
+            "Repeated relaxation over each timestamp group's meetings converges in up to group-size passes; a persistent union-find across timestamps would wrongly allow wrong-order propagation."),
+        EquivalencePartitionEntry(
+            typeof(MinimumTimeForKConnectedComponentsSolution),
+            "Process edges in descending time, union endpoints and track component count, recording the time when count first drops below the requirement",
+            "Find the minimum edge-time threshold leaving at least k connected components",
+            "O(e log e + e α(n)) time, O(n) space",
+            "Removing edges with time <= threshold is monotone, so adding edges back in descending time lets union-find detect exactly when the component count drops below the required count.",
+            "Binary searching candidate times and rebuilding a union-find per probe is O(e log e log e); the single descending union pass avoids repeated builds."),
+        FrontierEntry(
+            typeof(CriticalConnectionsInANetworkSolution),
+            "Low-link depth-first search records discovery times and back-edge reachability; an edge is critical when its subtree cannot reach back above the parent",
+            "Find all bridge edges in an undirected network",
+            "O(v + e) time, O(v + e) space",
+            "A bridge is characterized by a depth-first child whose low-link value never reaches the parent's discovery time, so one ordered depth-first traversal finds all of them.",
+            "Removing each edge and running BFS is O(e(v + e)); union-find cannot express edge removal or bridge detection incrementally."),
     ];
 
     internal static ProblemSpecialization? Of(Type solutionType) =>

@@ -380,6 +380,18 @@ using DSAExperimentation.LeetCode.Solutions.MakeLexicographicallySmallestArrayBy
 using DSAExperimentation.LeetCode.Solutions.MinimizeHammingDistanceAfterSwapOperations;
 using DSAExperimentation.LeetCode.Solutions.NumberOfGoodPaths;
 using DSAExperimentation.LeetCode.Solutions.ProcessRestrictedFriendRequests;
+using DSAExperimentation.LeetCode.Solutions.CountConnectedComponentsInLCMGraph;
+using DSAExperimentation.LeetCode.Solutions.MaximumSegmentSumAfterRemovals;
+using DSAExperimentation.LeetCode.Solutions.RankTransformOfAMatrix;
+using DSAExperimentation.LeetCode.Solutions.ValidateBinaryTreeNodes;
+using DSAExperimentation.LeetCode.Solutions.PathExistenceQueriesInAGraphI;
+using DSAExperimentation.LeetCode.Solutions.MinimizeMalwareSpread;
+using DSAExperimentation.LeetCode.Solutions.MinimizeMalwareSpreadII;
+using DSAExperimentation.LeetCode.Solutions.MinimumCostWalkInWeightedGraph;
+using DSAExperimentation.LeetCode.Solutions.CheckIfTheRectangleCornerIsReachable;
+using DSAExperimentation.LeetCode.Solutions.FindAllPeopleWithSecret;
+using DSAExperimentation.LeetCode.Solutions.MinimumTimeForKConnectedComponents;
+using DSAExperimentation.LeetCode.Solutions.CriticalConnectionsInANetwork;
 using DSAExperimentation.LeetCode.Solutions.IPO;
 using DSAExperimentation.LeetCode.Solutions.KClosestPointsToOrigin;
 using DSAExperimentation.LeetCode.Solutions.KthLargestElement;
@@ -1544,6 +1556,30 @@ internal static class CuratedProblemApplications
         "DSAExperimentation.LeetCode.Solutions/NumberOfGoodPaths/NumberOfGoodPathsSolution.cs";
     private const string RestrictedRequestsSource =
         "DSAExperimentation.LeetCode.Solutions/ProcessRestrictedFriendRequests/ProcessRestrictedFriendRequestsSolution.cs";
+    private const string LcmComponentsSource =
+        "DSAExperimentation.LeetCode.Solutions/CountConnectedComponentsInLCMGraph/CountConnectedComponentsInLCMGraphSolution.cs";
+    private const string SegmentSumsRemovalsSource =
+        "DSAExperimentation.LeetCode.Solutions/MaximumSegmentSumAfterRemovals/MaximumSegmentSumAfterRemovalsSolution.cs";
+    private const string RankTransformSource =
+        "DSAExperimentation.LeetCode.Solutions/RankTransformOfAMatrix/RankTransformOfAMatrixSolution.cs";
+    private const string ValidateTreeSource =
+        "DSAExperimentation.LeetCode.Solutions/ValidateBinaryTreeNodes/ValidateBinaryTreeNodesSolution.cs";
+    private const string PathExistenceSource =
+        "DSAExperimentation.LeetCode.Solutions/PathExistenceQueriesInAGraphI/PathExistenceQueriesInAGraphISolution.cs";
+    private const string MalwareSpreadSource =
+        "DSAExperimentation.LeetCode.Solutions/MinimizeMalwareSpread/MinimizeMalwareSpreadSolution.cs";
+    private const string MalwareSpreadIISource =
+        "DSAExperimentation.LeetCode.Solutions/MinimizeMalwareSpreadII/MinimizeMalwareSpreadIISolution.cs";
+    private const string WalkCostSource =
+        "DSAExperimentation.LeetCode.Solutions/MinimumCostWalkInWeightedGraph/MinimumCostWalkInWeightedGraphSolution.cs";
+    private const string RectangleReachableSource =
+        "DSAExperimentation.LeetCode.Solutions/CheckIfTheRectangleCornerIsReachable/CheckIfTheRectangleCornerIsReachableSolution.cs";
+    private const string PeopleSecretSource =
+        "DSAExperimentation.LeetCode.Solutions/FindAllPeopleWithSecret/FindAllPeopleWithSecretSolution.cs";
+    private const string KConnectedSource =
+        "DSAExperimentation.LeetCode.Solutions/MinimumTimeForKConnectedComponents/MinimumTimeForKConnectedComponentsSolution.cs";
+    private const string CriticalConnectionsSource =
+        "DSAExperimentation.LeetCode.Solutions/CriticalConnectionsInANetwork/CriticalConnectionsInANetworkSolution.cs";
 
     internal static IReadOnlyList<Relationship> All { get; } =
     [
@@ -3637,6 +3673,65 @@ internal static class CuratedProblemApplications
                 nameof(ProcessRestrictedFriendRequestsSolution.FriendRequestsByDisjointSet)),
             PartitionMaintenance.DenseIdentities,
             RestrictedRequestsSource),
+        Partition(
+            (typeof(CountConnectedComponentsInLCMGraphSolution),
+                nameof(CountConnectedComponentsInLCMGraphSolution.CountComponentsByMultipleUnion)),
+            PartitionMaintenance.DenseIdentities,
+            LcmComponentsSource),
+        Partition(
+            (typeof(MaximumSegmentSumAfterRemovalsSolution),
+                nameof(MaximumSegmentSumAfterRemovalsSolution.MaximumSegmentSumsByReverseTimeDisjointSet)),
+            PartitionMaintenance.DenseIdentities,
+            SegmentSumsRemovalsSource),
+        Partition(
+            (typeof(RankTransformOfAMatrixSolution),
+                nameof(RankTransformOfAMatrixSolution.MatrixRankTransformByDisjointSetRanking)),
+            PartitionMaintenance.DenseIdentities,
+            RankTransformSource),
+        Partition(
+            (typeof(ValidateBinaryTreeNodesSolution), nameof(ValidateBinaryTreeNodesSolution.IsValidByDisjointSet)),
+            PartitionMaintenance.DenseIdentities,
+            ValidateTreeSource),
+        Partition(
+            (typeof(PathExistenceQueriesInAGraphISolution),
+                nameof(PathExistenceQueriesInAGraphISolution.PathExistenceQueriesByDisjointSet)),
+            PartitionMaintenance.DenseIdentities,
+            PathExistenceSource),
+        Partition(
+            (typeof(MinimizeMalwareSpreadSolution), nameof(MinimizeMalwareSpreadSolution.MinMalwareSpreadByDisjointSetComponents)),
+            PartitionMaintenance.DenseIdentities,
+            MalwareSpreadSource),
+        Partition(
+            (typeof(MinimizeMalwareSpreadIISolution),
+                nameof(MinimizeMalwareSpreadIISolution.MinMalwareSpreadByCleanComponentDisjointSet)),
+            PartitionMaintenance.DenseIdentities,
+            MalwareSpreadIISource),
+        Partition(
+            (typeof(MinimumCostWalkInWeightedGraphSolution),
+                nameof(MinimumCostWalkInWeightedGraphSolution.MinimumCostByUnionFind)),
+            PartitionMaintenance.DenseIdentities,
+            WalkCostSource),
+        Partition(
+            (typeof(CheckIfTheRectangleCornerIsReachableSolution),
+                nameof(CheckIfTheRectangleCornerIsReachableSolution.IsReachableByDisjointSet)),
+            PartitionMaintenance.DenseIdentities,
+            RectangleReachableSource),
+        Partition(
+            (typeof(FindAllPeopleWithSecretSolution),
+                nameof(FindAllPeopleWithSecretSolution.FindAllPeopleByKeyedDisjointSet)),
+            PartitionMaintenance.KeyedIdentities,
+            PeopleSecretSource),
+        Partition(
+            (typeof(MinimumTimeForKConnectedComponentsSolution),
+                nameof(MinimumTimeForKConnectedComponentsSolution.MinTimeByDescendingUnionFind)),
+            PartitionMaintenance.DenseIdentities,
+            KConnectedSource),
+        Relationship.ReducesTo(
+            (typeof(CriticalConnectionsInANetworkSolution),
+                nameof(CriticalConnectionsInANetworkSolution.CriticalConnectionsByLowLinkSearch)),
+            typeof(FrontierExploration),
+            FrontierExploration.DepthOrder,
+            CriticalConnectionsSource),
     ];
 
     private static Relationship Memoized(

@@ -272,6 +272,10 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= numCourses <= 2000; 0 <= prerequisites.length <= 5000; prerequisites[i].length == 2; 0 <= ai, bi < numCourses; All the pairs prerequisites[i] are unique.
   - `CanFinishByDepthFirstColoring` [no role] — judged 79, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+- **[Critical Connections in a Network](../Problems/critical-connections-in-a-network.md)** (`critical-connections-in-a-network`)
+  - constraints: 2 <= n <= 10^5; n - 1 <= connections.length <= 10^5; 0 <= ai, bi <= n - 1; ai != bi; There are no repeated connections.
+  - `CriticalConnectionsByLowLinkSearch` [no role] — judged 65, differential 0, execution only 0, not applicable 0, skipped 6, failed 0
+
 - **[Detect Cycles in 2D Grid](../Problems/detect-cycles-in-2d-grid.md)** (`detect-cycles-in-2d-grid`)
   - constraints: m == grid.length; n == grid[i].length; 1 <= m, n <= 500; grid consists only of lowercase English letters.
   - `HasCycleByParentTrackedDepthFirstSearch` [no role] — judged 70, differential 0, execution only 0, not applicable 0, skipped 0, failed 0

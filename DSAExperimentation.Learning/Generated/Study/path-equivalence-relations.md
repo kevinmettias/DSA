@@ -20,7 +20,9 @@ each named for the identities its elements carry.
 ### Dense identities
 
 - [Bricks Falling When Hit](https://leetcode.com/problems/bricks-falling-when-hit/) · [study page](../Problems/bricks-falling-when-hit.md)
+- [Check if the Rectangle Corner Is Reachable](https://leetcode.com/problems/check-if-the-rectangle-corner-is-reachable/) · [study page](../Problems/check-if-the-rectangle-corner-is-reachable.md)
 - [Checking Existence of Edge Length Limited Paths](https://leetcode.com/problems/checking-existence-of-edge-length-limited-paths/) · [study page](../Problems/checking-existence-of-edge-length-limited-paths.md)
+- [Count Connected Components in LCM Graph](https://leetcode.com/problems/count-connected-components-in-lcm-graph/) · [study page](../Problems/count-connected-components-in-lcm-graph.md)
 - [Count Unreachable Pairs of Nodes in an Undirected Graph](https://leetcode.com/problems/count-unreachable-pairs-of-nodes-in-an-undirected-graph/) · [study page](../Problems/count-unreachable-pairs-of-nodes-in-an-undirected-graph.md)
 - [Count the Number of Complete Components](https://leetcode.com/problems/count-the-number-of-complete-components/) · [study page](../Problems/count-the-number-of-complete-components.md)
 - [Find if Path Exists in Graph](https://leetcode.com/problems/find-if-path-exists-in-graph/) · [study page](../Problems/find-if-path-exists-in-graph.md)
@@ -29,12 +31,19 @@ each named for the identities its elements carry.
 - [Largest Component Size by Common Factor](https://leetcode.com/problems/largest-component-size-by-common-factor/) · [study page](../Problems/largest-component-size-by-common-factor.md)
 - [Lexicographically Smallest Equivalent String](https://leetcode.com/problems/lexicographically-smallest-equivalent-string/) · [study page](../Problems/lexicographically-smallest-equivalent-string.md)
 - [Make Lexicographically Smallest Array by Swapping Elements](https://leetcode.com/problems/make-lexicographically-smallest-array-by-swapping-elements/) · [study page](../Problems/make-lexicographically-smallest-array-by-swapping-elements.md)
+- [Maximum Segment Sum After Removals](https://leetcode.com/problems/maximum-segment-sum-after-removals/) · [study page](../Problems/maximum-segment-sum-after-removals.md)
 - [Minimize Hamming Distance After Swap Operations](https://leetcode.com/problems/minimize-hamming-distance-after-swap-operations/) · [study page](../Problems/minimize-hamming-distance-after-swap-operations.md)
+- [Minimize Malware Spread](https://leetcode.com/problems/minimize-malware-spread/) · [study page](../Problems/minimize-malware-spread.md)
+- [Minimize Malware Spread II](https://leetcode.com/problems/minimize-malware-spread-ii/) · [study page](../Problems/minimize-malware-spread-ii.md)
+- [Minimum Cost Walk in Weighted Graph](https://leetcode.com/problems/minimum-cost-walk-in-weighted-graph/) · [study page](../Problems/minimum-cost-walk-in-weighted-graph.md)
+- [Minimum Time for K Connected Components](https://leetcode.com/problems/minimum-time-for-k-connected-components/) · [study page](../Problems/minimum-time-for-k-connected-components.md)
 - [Number of Good Paths](https://leetcode.com/problems/number-of-good-paths/) · [study page](../Problems/number-of-good-paths.md)
 - [Number of Operations to Make Network Connected](https://leetcode.com/problems/number-of-operations-to-make-network-connected/) · [study page](../Problems/number-of-operations-to-make-network-connected.md)
 - [Number of Provinces](https://leetcode.com/problems/number-of-provinces/) · [study page](../Problems/number-of-provinces.md)
+- [Path Existence Queries in a Graph I](https://leetcode.com/problems/path-existence-queries-in-a-graph-i/) · [study page](../Problems/path-existence-queries-in-a-graph-i.md)
 - [Power Grid Maintenance](https://leetcode.com/problems/power-grid-maintenance/) · [study page](../Problems/power-grid-maintenance.md)
 - [Process Restricted Friend Requests](https://leetcode.com/problems/process-restricted-friend-requests/) · [study page](../Problems/process-restricted-friend-requests.md)
+- [Rank Transform of a Matrix](https://leetcode.com/problems/rank-transform-of-a-matrix/) · [study page](../Problems/rank-transform-of-a-matrix.md)
 - [Redundant Connection](https://leetcode.com/problems/redundant-connection/) · [study page](../Problems/redundant-connection.md)
 - [Redundant Connection II](https://leetcode.com/problems/redundant-connection-ii/) · [study page](../Problems/redundant-connection-ii.md)
 - [Regions Cut By Slashes](https://leetcode.com/problems/regions-cut-by-slashes/) · [study page](../Problems/regions-cut-by-slashes.md)
@@ -42,10 +51,12 @@ each named for the identities its elements carry.
 - [Satisfiability of Equality Equations](https://leetcode.com/problems/satisfiability-of-equality-equations/) · [study page](../Problems/satisfiability-of-equality-equations.md)
 - [Similar String Groups](https://leetcode.com/problems/similar-string-groups/) · [study page](../Problems/similar-string-groups.md)
 - [Smallest String With Swaps](https://leetcode.com/problems/smallest-string-with-swaps/) · [study page](../Problems/smallest-string-with-swaps.md)
+- [Validate Binary Tree Nodes](https://leetcode.com/problems/validate-binary-tree-nodes/) · [study page](../Problems/validate-binary-tree-nodes.md)
 
 ### Keyed identities
 
 - [Accounts Merge](https://leetcode.com/problems/accounts-merge/) · [study page](../Problems/accounts-merge.md)
+- [Find All People With Secret](https://leetcode.com/problems/find-all-people-with-secret/) · [study page](../Problems/find-all-people-with-secret.md)
 - [Most Stones Removed with Same Row or Column](https://leetcode.com/problems/most-stones-removed-with-same-row-or-column/) · [study page](../Problems/most-stones-removed-with-same-row-or-column.md)
 
 ## [Connected components](../Concepts/ReachabilityComponents.md)

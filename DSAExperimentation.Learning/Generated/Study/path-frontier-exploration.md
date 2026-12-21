@@ -26,6 +26,7 @@ it keeps.
 - [Clone Graph](https://leetcode.com/problems/clone-graph/) · [study page](../Problems/clone-graph.md)
 - [Count Sub Islands](https://leetcode.com/problems/count-sub-islands/) · [study page](../Problems/count-sub-islands.md)
 - [Course Schedule](https://leetcode.com/problems/course-schedule/) · [study page](../Problems/course-schedule.md)
+- [Critical Connections in a Network](https://leetcode.com/problems/critical-connections-in-a-network/) · [study page](../Problems/critical-connections-in-a-network.md)
 - [Detect Cycles in 2D Grid](https://leetcode.com/problems/detect-cycles-in-2d-grid/) · [study page](../Problems/detect-cycles-in-2d-grid.md)
 - [Evaluate Division](https://leetcode.com/problems/evaluate-division/) · [study page](../Problems/evaluate-division.md)
 - [Find Eventual Safe States](https://leetcode.com/problems/find-eventual-safe-states/) · [study page](../Problems/find-eventual-safe-states.md)

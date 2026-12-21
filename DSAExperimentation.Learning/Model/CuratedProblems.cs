@@ -380,6 +380,18 @@ using DSAExperimentation.LeetCode.Solutions.MakeLexicographicallySmallestArrayBy
 using DSAExperimentation.LeetCode.Solutions.MinimizeHammingDistanceAfterSwapOperations;
 using DSAExperimentation.LeetCode.Solutions.NumberOfGoodPaths;
 using DSAExperimentation.LeetCode.Solutions.ProcessRestrictedFriendRequests;
+using DSAExperimentation.LeetCode.Solutions.CountConnectedComponentsInLCMGraph;
+using DSAExperimentation.LeetCode.Solutions.MaximumSegmentSumAfterRemovals;
+using DSAExperimentation.LeetCode.Solutions.RankTransformOfAMatrix;
+using DSAExperimentation.LeetCode.Solutions.ValidateBinaryTreeNodes;
+using DSAExperimentation.LeetCode.Solutions.PathExistenceQueriesInAGraphI;
+using DSAExperimentation.LeetCode.Solutions.MinimizeMalwareSpread;
+using DSAExperimentation.LeetCode.Solutions.MinimizeMalwareSpreadII;
+using DSAExperimentation.LeetCode.Solutions.MinimumCostWalkInWeightedGraph;
+using DSAExperimentation.LeetCode.Solutions.CheckIfTheRectangleCornerIsReachable;
+using DSAExperimentation.LeetCode.Solutions.FindAllPeopleWithSecret;
+using DSAExperimentation.LeetCode.Solutions.MinimumTimeForKConnectedComponents;
+using DSAExperimentation.LeetCode.Solutions.CriticalConnectionsInANetwork;
 using DSAExperimentation.LeetCode.Solutions.IPO;
 using DSAExperimentation.LeetCode.Solutions.KClosestPointsToOrigin;
 using DSAExperimentation.LeetCode.Solutions.KthLargestElement;
@@ -803,5 +815,17 @@ internal static class CuratedProblems
         typeof(MinimizeHammingDistanceAfterSwapOperationsSolution),
         typeof(NumberOfGoodPathsSolution),
         typeof(ProcessRestrictedFriendRequestsSolution),
+        typeof(CountConnectedComponentsInLCMGraphSolution),
+        typeof(MaximumSegmentSumAfterRemovalsSolution),
+        typeof(RankTransformOfAMatrixSolution),
+        typeof(ValidateBinaryTreeNodesSolution),
+        typeof(PathExistenceQueriesInAGraphISolution),
+        typeof(MinimizeMalwareSpreadSolution),
+        typeof(MinimizeMalwareSpreadIISolution),
+        typeof(MinimumCostWalkInWeightedGraphSolution),
+        typeof(CheckIfTheRectangleCornerIsReachableSolution),
+        typeof(FindAllPeopleWithSecretSolution),
+        typeof(MinimumTimeForKConnectedComponentsSolution),
+        typeof(CriticalConnectionsInANetworkSolution),
     ];
 }
