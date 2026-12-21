@@ -130,7 +130,19 @@ internal static class ProblemPages
         text.Append("## Specialization chain").Append(lineFeed).Append(lineFeed);
         text.Append("- shared computation: ").Append(specialization.SharedComputation).Append(lineFeed);
         text.Append("- change from shared computation: ")
-            .Append(specialization.ChangeFromSharedComputation).Append(lineFeed).Append(lineFeed);
+            .Append(specialization.ChangeFromSharedComputation).Append(lineFeed);
+
+        if (specialization.WhyTheStructureFits is { } why)
+        {
+            text.Append("- why the structure fits: ").Append(why).Append(lineFeed);
+        }
+
+        if (specialization.AlternativesAndMismatches is { } alternatives)
+        {
+            text.Append("- alternatives and mismatches: ").Append(alternatives).Append(lineFeed);
+        }
+
+        text.Append(lineFeed);
         text.Append("| Level | Value |").Append(lineFeed);
         text.Append("| --- | --- |").Append(lineFeed);
 

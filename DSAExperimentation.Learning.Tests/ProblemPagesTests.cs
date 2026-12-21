@@ -66,9 +66,9 @@ public sealed partial class ProblemPagesTests
     }
 
     [Fact]
-    public void ProblemSpecializations_ModelTheFoldMemoizedAndTrieSeries()
+    public void ProblemSpecializations_ModelTheFoldMemoizedTrieAndHeapSeries()
     {
-        Assert.Equal(30, ProblemSpecializations.All.Count);
+        Assert.Equal(35, ProblemSpecializations.All.Count);
         Assert.Contains(ProblemSpecializations.All, entry => entry.Solution.Name == "HouseRobberIIISolution"
             && entry.Algebra == "Include/exclude optimal values");
         Assert.Contains(ProblemSpecializations.All, entry => entry.Solution.Name == "CoinChangeSolution"
@@ -78,9 +78,31 @@ public sealed partial class ProblemPagesTests
         Assert.Contains(ProblemSpecializations.All, entry => entry.Solution.Name == "WordSearchIISolution"
             && entry.SharedComputation == "Trie-indexed prefix lookups over string keys"
             && entry.MathematicalOperation == "Trie path lookup");
+        Assert.Contains(ProblemSpecializations.All, entry => entry.Solution.Name == "KthLargestElementSolution"
+            && entry.SharedComputation == "Priority-ordered extraction over a dynamic candidate set"
+            && entry.MathematicalOperation == "Greedy extraction"
+            && entry.Complexity == "O(n log k) time, O(k) space"
+            && entry.WhyTheStructureFits is not null
+            && entry.AlternativesAndMismatches is not null);
         Assert.Equal(
             6,
             ProblemSpecializations.All.Count(entry => entry.SharedComputation == "Binary-tree structural fold over linked binary nodes"));
+        Assert.Equal(
+            5,
+            ProblemSpecializations.All.Count(entry => entry.SharedComputation == "Priority-ordered extraction over a dynamic candidate set"));
+    }
+
+    [Fact]
+    public void AHeapProblemPage_StatesWhyTheStructureFitsAndItsAlternatives()
+    {
+        var page = Pages.Value.Single(candidate => candidate.RelativePath.EndsWith("ipo.md", StringComparison.Ordinal));
+
+        Assert.Contains("## Specialization chain", page.Content, StringComparison.Ordinal);
+        Assert.Contains("- shared computation: Priority-ordered extraction over a dynamic candidate set", page.Content, StringComparison.Ordinal);
+        Assert.Contains("- why the structure fits: Capital only grows, so affordability is monotone", page.Content, StringComparison.Ordinal);
+        Assert.Contains("- alternatives and mismatches: Projects sorted by capital once", page.Content, StringComparison.Ordinal);
+        Assert.Contains("| Representation | Binary heap in an array |", page.Content, StringComparison.Ordinal);
+        Assert.Contains("| Complexity | O((n + k) log n) time, O(n) space |", page.Content, StringComparison.Ordinal);
     }
 
     [Fact]

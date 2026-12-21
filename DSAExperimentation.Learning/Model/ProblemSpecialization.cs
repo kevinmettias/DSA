@@ -19,10 +19,15 @@ using DSAExperimentation.LeetCode.Solutions.HouseRobberII;
 using DSAExperimentation.LeetCode.Solutions.HouseRobberIII;
 using DSAExperimentation.LeetCode.Solutions.HouseRobberV;
 using DSAExperimentation.LeetCode.Solutions.CountingWordsWithAGivenPrefix;
+using DSAExperimentation.LeetCode.Solutions.IPO;
+using DSAExperimentation.LeetCode.Solutions.KClosestPointsToOrigin;
+using DSAExperimentation.LeetCode.Solutions.KthLargestElement;
+using DSAExperimentation.LeetCode.Solutions.LastStoneWeight;
 using DSAExperimentation.LeetCode.Solutions.LongestWordInDictionary;
 using DSAExperimentation.LeetCode.Solutions.MaximumDepthOfBinaryTree;
 using DSAExperimentation.LeetCode.Solutions.MinimumDepthOfBinaryTree;
 using DSAExperimentation.LeetCode.Solutions.ReplaceWords;
+using DSAExperimentation.LeetCode.Solutions.SortCharactersByFrequency;
 using DSAExperimentation.LeetCode.Solutions.StreamOfCharacters;
 using DSAExperimentation.LeetCode.Solutions.SumOfPrefixScoresOfStrings;
 using DSAExperimentation.LeetCode.Solutions.TargetSum;
@@ -52,7 +57,9 @@ internal sealed record ProblemSpecialization(
     string EliminatedMachinery,
     string InterviewImplementation,
     string Complexity,
-    string ChangeFromSharedComputation)
+    string ChangeFromSharedComputation,
+    string? WhyTheStructureFits = null,
+    string? AlternativesAndMismatches = null)
 {
     internal IReadOnlyList<SpecializationStage> Stages =>
     [
@@ -77,6 +84,8 @@ internal static class ProblemSpecializations
         "Memoized recurrence over a subproblem state graph";
     private const string PrefixKeyIndexChain =
         "Trie-indexed prefix lookups over string keys";
+    private const string PriorityOrderedExtractionChain =
+        "Priority-ordered extraction over a dynamic candidate set";
 
     private const string ComputationalModel = "Dependency evaluation";
     private const string MathematicalOperation = "Structural fold";
@@ -210,6 +219,41 @@ internal static class ProblemSpecializations
             typeof(SumOfPrefixScoresOfStringsSolution),
             "sum of counts along each word's prefix path",
             "Sum prefix scores by counting visits per node"),
+        HeapEntry(
+            typeof(KthLargestElementSolution),
+            "Min-heap of the k largest values, evicting its minimum on overflow",
+            "Return the heap's minimum, the k-th largest, instead of draining the order",
+            "O(n log k) time, O(k) space",
+            "Only the k best values are asked for, and a new value can displace just the weakest of those kept; a bounded min-heap exposes that weakest in O(1) and replaces it in O(log k).",
+            "A full sort indexes the k-th directly at O(n log n); quickselect or binary search on the value range selects it without a heap; a FIFO queue of the last k values returns arrival order and can miss the k-th largest."),
+        HeapEntry(
+            typeof(KClosestPointsToOriginSolution),
+            "Max-heap of the k nearest squared distances, evicting its farthest on overflow",
+            "Return the k kept points as a set rather than one value",
+            "O(n log k) time, O(k) space",
+            "Squared distance is a fixed key per point and only the k smallest are wanted; the farthest of the kept k is the only point a new candidate can displace.",
+            "A full sort by squared distance takes the first k at O(n log n); quickselect partitions on distance without ordering the rest; a FIFO queue keeps arrival order rather than proximity and drops the wrong points."),
+        HeapEntry(
+            typeof(LastStoneWeightSolution),
+            "Max-heap of remaining weights; replace the two heaviest by their difference",
+            "Repeatedly pop the two heaviest, then push their difference back",
+            "O(n log n) time, O(n) space",
+            "Each smash consumes the two current maxima after the multiset has changed; a max-heap restores the largest after every replacement without rescanning the set.",
+            "A list kept sorted on every insertion would also work, inserting each difference at O(n) rather than O(log n); a one-time sort does not suffice because a new weight re-enters; a FIFO queue smashes the oldest stones rather than the heaviest."),
+        HeapEntry(
+            typeof(SortCharactersByFrequencySolution),
+            "Frequency per distinct character, popped in descending frequency",
+            "Drain the heap until every distinct character is emitted, not just the top k",
+            "O(n + d log d) time, O(d) space for d distinct characters",
+            "Every character must be emitted in descending frequency; counting turns the text into d freestanding keys whose order a heap or sort can release without touching the text again.",
+            "Sorting the d distinct keys by frequency, or bucket sorting by frequency up to n, gives the same order; selection is not enough because the whole order is required; a FIFO queue emits arrival order, not frequency order."),
+        HeapEntry(
+            typeof(IPOSolution),
+            "Min-heap by required capital unlocks projects into a max-heap by profit",
+            "Unlock newly affordable projects each round and take the most profitable",
+            "O((n + k) log n) time, O(n) space",
+            "Capital only grows, so affordability is monotone: a min-heap by capital reveals each newly affordable project once, and a max-heap by profit picks the best among all affordable projects each round.",
+            "Projects sorted by capital once, with a per-round scan of affordable profits, also work at O(n log n + k n); the per-round best candidate is a selection scan; a FIFO queue takes projects in capital order rather than profit order and leaves capital smaller."),
     ];
 
     internal static ProblemSpecialization? Of(Type solutionType) =>
@@ -262,4 +306,28 @@ internal static class ProblemSpecializations
             "Direct trie insertion and lookup",
             "O(total key length) build, O(pattern length) lookup",
             change);
+
+    private static ProblemSpecialization HeapEntry(
+        Type solutionType,
+        string algebra,
+        string change,
+        string complexity,
+        string whyTheStructureFits,
+        string alternativesAndMismatches) =>
+        new(
+            solutionType,
+            PriorityOrderedExtractionChain,
+            "Extremal selection",
+            "Greedy extraction",
+            "Dynamic candidate set",
+            "Only the current extreme is consumed at each step",
+            algebra,
+            "Binary heap in an array",
+            "Push candidates and pop the current extreme",
+            "Full sort of the candidate set, rescanning for the extreme each step, stable ordering of ties",
+            "Priority queue push and pop",
+            complexity,
+            change,
+            whyTheStructureFits,
+            alternativesAndMismatches);
 }
