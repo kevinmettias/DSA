@@ -121,9 +121,21 @@ the partials it stores.
 
 - [Make Array Elements Equal to Zero](https://leetcode.com/problems/make-array-elements-equal-to-zero/) · [study page](../Problems/make-array-elements-equal-to-zero.md)
 
+### Depth-layer projection
+
+- [Remove Outermost Parentheses](https://leetcode.com/problems/remove-outermost-parentheses/) · [study page](../Problems/remove-outermost-parentheses.md)
+
+### Depth-parity projection
+
+- [Maximum Nesting Depth of Two Valid Parentheses Strings](https://leetcode.com/problems/maximum-nesting-depth-of-two-valid-parentheses-strings/) · [study page](../Problems/maximum-nesting-depth-of-two-valid-parentheses-strings.md)
+
 ### Event-sweep delta totals
 
 - [My Calendar III](https://leetcode.com/problems/my-calendar-iii/) · [study page](../Problems/my-calendar-iii.md)
+
+### Parity-toggle accumulation
+
+- [Find the Score Difference in a Game](https://leetcode.com/problems/find-the-score-difference-in-a-game/) · [study page](../Problems/find-the-score-difference-in-a-game.md)
 
 ### Positive-rise accumulation
 

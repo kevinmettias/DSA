@@ -433,6 +433,10 @@ strategies whose code reaches it, or both.
   - constraints: 2 <= asteroids.length <= 10^4; -1000 <= asteroids[i] <= 1000; asteroids[i] != 0
   - `SimulateByStackPass` [no role] — judged 115, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
 
+- **[Robot Collisions](../Problems/robot-collisions.md)** (`robot-collisions`)
+  - constraints: 1 <= positions.length == healths.length == directions.length == n <= 10^5; 1 <= positions[i], healths[i] <= 10^9; directions[i] == 'L' or directions[i] == 'R'; All values in positions are distinct
+  - `SurvivorHealthsByStackSimulation` [no role] — judged 132, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 ### Sweep extreme bound
 
 - **[Count the Number of Good Partitions](../Problems/count-the-number-of-good-partitions.md)** (`count-the-number-of-good-partitions`)
@@ -458,6 +462,12 @@ strategies whose code reaches it, or both.
 - **[The Number of Weak Characters in the Game](../Problems/the-number-of-weak-characters-in-the-game.md)** (`the-number-of-weak-characters-in-the-game`)
   - constraints: 2 <= properties.length <= 10^5; properties[i].length == 2; 1 <= attacki, defensei <= 10^5
   - `NumberOfWeakCharactersBySortThenScan` [no role] — judged 98, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+### Symmetric boundary spans
+
+- **[Apply Operations to Maximize Score](../Problems/apply-operations-to-maximize-score.md)** (`apply-operations-to-maximize-score`)
+  - constraints: 1 <= nums.length == n <= 10^5; 1 <= nums[i] <= 10^5; 1 <= k <= min(n * (n + 1) / 2, 10^9)
+  - `MaximumScoreByStackBoundaryScan` [no role] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Window maximum
 

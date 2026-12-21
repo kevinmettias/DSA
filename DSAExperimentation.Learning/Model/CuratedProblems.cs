@@ -800,6 +800,18 @@ using DSAExperimentation.LeetCode.Solutions.CountAlmostEqualPairsII;
 using DSAExperimentation.LeetCode.Solutions.JumpGame;
 using DSAExperimentation.LeetCode.Solutions.BestTimeToBuyAndSellStockII;
 using DSAExperimentation.LeetCode.Solutions.StoneGameVI;
+using DSAExperimentation.LeetCode.Solutions.ApplyOperationsToMaximizeScore;
+using DSAExperimentation.LeetCode.Solutions.LogicalOrOfTwoBinaryGridsRepresentedAsQuadTrees;
+using DSAExperimentation.LeetCode.Solutions.FillASpecialGrid;
+using DSAExperimentation.LeetCode.Solutions.RobotCollisions;
+using DSAExperimentation.LeetCode.Solutions.CheckIfPointIsReachable;
+using DSAExperimentation.LeetCode.Solutions.BasicCalculatorIV;
+using DSAExperimentation.LeetCode.Solutions.MaximumNestingDepthOfTwoValidParenthesesStrings;
+using DSAExperimentation.LeetCode.Solutions.ValidParentheses;
+using DSAExperimentation.LeetCode.Solutions.FindTheScoreDifferenceInAGame;
+using DSAExperimentation.LeetCode.Solutions.RemoveOutermostParentheses;
+using DSAExperimentation.LeetCode.Solutions.HouseRobberIV;
+using DSAExperimentation.LeetCode.Solutions.MakingALargeIsland;
 
 namespace DSAExperimentation.Learning.Model;
 
@@ -1615,5 +1627,17 @@ internal static class CuratedProblems
         typeof(JumpGameSolution),
         typeof(BestTimeToBuyAndSellStockIISolution),
         typeof(StoneGameVISolution),
+        typeof(ApplyOperationsToMaximizeScoreSolution),
+        typeof(LogicalOrOfTwoBinaryGridsRepresentedAsQuadTreesSolution),
+        typeof(FillASpecialGridSolution),
+        typeof(RobotCollisionsSolution),
+        typeof(CheckIfPointIsReachableSolution),
+        typeof(BasicCalculatorIVSolution),
+        typeof(MaximumNestingDepthOfTwoValidParenthesesStringsSolution),
+        typeof(ValidParenthesesSolution),
+        typeof(FindTheScoreDifferenceInAGameSolution),
+        typeof(RemoveOutermostParenthesesSolution),
+        typeof(HouseRobberIVSolution),
+        typeof(MakingALargeIslandSolution),
     ];
 }

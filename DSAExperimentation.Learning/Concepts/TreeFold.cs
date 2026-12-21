@@ -231,4 +231,22 @@ internal sealed record TreeFold : Concept
         Title = "Nested-scope reversal",
         Change = "each bracketed substring is a child scope whose buffer is reversed and folded into its enclosing buffer as the closing delimiter is scanned",
     };
+
+    // A square region splits into four quadrants recursively, with each quadrant's result
+    // combined into its parent to merge trees or fill the grid.
+    public static Variation QuadrantRecursion { get; } = new()
+    {
+        Concept = typeof(TreeFold),
+        Title = "Quadrant recursion",
+        Change = "each square region splits into four recursive quadrants, and the four child results are combined or collapsed into the parent",
+    };
+
+    // Nested bracket pairs form an implicit scope tree; a stack of unmatched openers checks
+    // that every closing bracket matches the most recently opened one.
+    public static Variation NestedScopeValidation { get; } = new()
+    {
+        Concept = typeof(TreeFold),
+        Title = "Nested-scope validation",
+        Change = "each closing bracket must match the most recently opened unmatched bracket, so a stack validates the implicit nesting tree in one scan",
+    };
 }

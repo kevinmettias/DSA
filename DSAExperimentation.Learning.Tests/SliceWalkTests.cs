@@ -165,7 +165,8 @@ public sealed partial class SliceWalkTests
                 ("find-minimum-in-rotated-sorted-array-ii", MonotoneBoundarySearch.ExplicitSortedSequence),
                 ("guess-number-higher-or-lower", MonotoneBoundarySearch.ImplicitNumericRange),
                 ("search-a-2d-matrix-ii", MonotoneBoundarySearch.MonotoneMatrixStaircase),
-                ("find-positive-integer-solution-for-a-given-equation", MonotoneBoundarySearch.MonotoneMatrixStaircase)),
+                ("find-positive-integer-solution-for-a-given-equation", MonotoneBoundarySearch.MonotoneMatrixStaircase),
+                ("house-robber-iv", MonotoneBoundarySearch.ComputedFeasibility)),
             ApplicationLinesOf(concept));
 
         AssertPageApplicationsAgreeWithTheCuration(concept);
@@ -265,7 +266,11 @@ public sealed partial class SliceWalkTests
                 ("basic-calculator", TreeFold.ExpressionScopeFold),
                 ("evaluate-reverse-polish-notation", TreeFold.PostfixStackFold),
                 ("parse-lisp-expression", TreeFold.LexicalScopeFold),
-                ("reverse-substrings-between-each-pair-of-parentheses", TreeFold.NestedScopeReversal)),
+                ("reverse-substrings-between-each-pair-of-parentheses", TreeFold.NestedScopeReversal),
+                ("logical-or-of-two-binary-grids-represented-as-quad-trees", TreeFold.QuadrantRecursion),
+                ("fill-a-special-grid", TreeFold.QuadrantRecursion),
+                ("basic-calculator-iv", TreeFold.ExpressionScopeFold),
+                ("valid-parentheses", TreeFold.NestedScopeValidation)),
             ApplicationLinesOf(typeof(TreeFold)));
         Assert.Equal(
             LinesOf(
@@ -457,6 +462,10 @@ public sealed partial class SliceWalkTests
             .Append("evaluate-reverse-polish-notation")
             .Append("parse-lisp-expression")
             .Append("reverse-substrings-between-each-pair-of-parentheses")
+            .Append("logical-or-of-two-binary-grids-represented-as-quad-trees")
+            .Append("fill-a-special-grid")
+            .Append("basic-calculator-iv")
+            .Append("valid-parentheses")
             .Order(StringComparer.Ordinal)
             .ToList();
         var curatedSlugs = CuratedProblems.All
@@ -553,6 +562,7 @@ public sealed partial class SliceWalkTests
                 .Append("queue-reconstruction-by-height")
                 .Append("search-a-2d-matrix-ii")
                 .Append("find-positive-integer-solution-for-a-given-equation")
+                .Append("house-robber-iv")
                 .Order(StringComparer.Ordinal)
                 .ToList(),
             SlugsIn(StudyPages.BlindPagePath(ConceptFamily.BoundaryMaintenance)));

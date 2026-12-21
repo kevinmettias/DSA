@@ -320,6 +320,10 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= n <= 5 * 10^4
   - `LexicalOrderByDepthFirstDigitTree` [no role] — judged 37, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+- **[Making A Large Island](../Problems/making-a-large-island.md)** (`making-a-large-island`)
+  - constraints: n == grid.length; n == grid[i].length; 1 <= n <= 500; grid[i][j] is either 0 or 1.
+  - `LargestIslandByLabeledFloodFill` [no role] — judged 81, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 - **[Max Area of Island](../Problems/max-area-of-island.md)** (`max-area-of-island`)
   - constraints: m == grid.length; n == grid[i].length; 1 <= m, n <= 50; grid[i][j] is either 0 or 1.
   - `MaxAreaByDepthFirstSearch` [no role] — judged 59, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
@@ -383,6 +387,10 @@ strategies whose code reaches it, or both.
 - **[Build a Matrix With Conditions](../Problems/build-a-matrix-with-conditions.md)** (`build-a-matrix-with-conditions`)
   - constraints: 2 <= k <= 400; 1 <= rowConditions.length, colConditions.length <= 10^4; rowConditions[i].length == colConditions[i].length == 2; 1 <= abovei, belowi, lefti, righti <= k; abovei != belowi; lefti != righti
   - `BuildMatrixByKahnsTopologicalSort` [no role] — judged 85, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Check if Point Is Reachable](../Problems/check-if-point-is-reachable.md)** (`check-if-point-is-reachable`)
+  - constraints: 1 <= targetX, targetY <= 10^9
+  - `IsReachableByBruteForceBfs` [no role] — judged 58, differential 0, execution only 0, not applicable 0, skipped 28, failed 0
 
 - **[Collect Coins in a Tree](../Problems/collect-coins-in-a-tree.md)** (`collect-coins-in-a-tree`)
   - constraints: n == coins.length; 1 <= n <= 3 * 10^4; 0 <= coins[i] <= 1; edges.length == n - 1; edges[i].length == 2; 0 <= ai, bi < n; ai != bi; edges represents a valid tree.

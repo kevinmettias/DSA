@@ -30,6 +30,7 @@ the rule or the sweep it names.
 
 - [Capacity To Ship Packages Within D Days](https://leetcode.com/problems/capacity-to-ship-packages-within-d-days/) · [study page](../Problems/capacity-to-ship-packages-within-d-days.md)
 - [Find Minimum Time to Finish All Jobs](https://leetcode.com/problems/find-minimum-time-to-finish-all-jobs/) · [study page](../Problems/find-minimum-time-to-finish-all-jobs.md)
+- [House Robber IV](https://leetcode.com/problems/house-robber-iv/) · [study page](../Problems/house-robber-iv.md)
 - [Koko Eating Bananas](https://leetcode.com/problems/koko-eating-bananas/) · [study page](../Problems/koko-eating-bananas.md)
 - [Kth Smallest Amount With Single Denomination Combination](https://leetcode.com/problems/kth-smallest-amount-with-single-denomination-combination/) · [study page](../Problems/kth-smallest-amount-with-single-denomination-combination.md)
 - [Last Day Where You Can Still Cross](https://leetcode.com/problems/last-day-where-you-can-still-cross/) · [study page](../Problems/last-day-where-you-can-still-cross.md)

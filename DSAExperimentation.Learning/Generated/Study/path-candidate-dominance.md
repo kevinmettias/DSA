@@ -117,6 +117,7 @@ group under the concept's variations, each named for the order it keeps.
 ### Stack collision resolution
 
 - [Asteroid Collision](https://leetcode.com/problems/asteroid-collision/) · [study page](../Problems/asteroid-collision.md)
+- [Robot Collisions](https://leetcode.com/problems/robot-collisions/) · [study page](../Problems/robot-collisions.md)
 
 ### Sweep extreme bound
 
@@ -126,6 +127,10 @@ group under the concept's variations, each named for the order it keeps.
 - [Max Chunks To Make Sorted](https://leetcode.com/problems/max-chunks-to-make-sorted/) · [study page](../Problems/max-chunks-to-make-sorted.md)
 - [Split the Array to Make Coprime Products](https://leetcode.com/problems/split-the-array-to-make-coprime-products/) · [study page](../Problems/split-the-array-to-make-coprime-products.md)
 - [The Number of Weak Characters in the Game](https://leetcode.com/problems/the-number-of-weak-characters-in-the-game/) · [study page](../Problems/the-number-of-weak-characters-in-the-game.md)
+
+### Symmetric boundary spans
+
+- [Apply Operations to Maximize Score](https://leetcode.com/problems/apply-operations-to-maximize-score/) · [study page](../Problems/apply-operations-to-maximize-score.md)
 
 ### Window maximum
 

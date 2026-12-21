@@ -83,4 +83,31 @@ internal sealed record PrefixDifference : Concept
         Title = "Positive-rise accumulation",
         Change = "positive differences between consecutive entries are summed independently, capturing each upward movement as a separate gain",
     };
+
+    // Each character is assigned to one of two groups by the parity of its nesting depth,
+    // halving the maximum depth any single subsequence must carry.
+    public static Variation DepthParityProjection { get; } = new()
+    {
+        Concept = typeof(PrefixDifference),
+        Title = "Depth-parity projection",
+        Change = "characters are projected into two groups according to the parity of their nesting depth, so alternating levels split the maximum depth in half",
+    };
+
+    // A running parity bit toggles sign on each swap, accumulating a signed difference over
+    // the scan without tracking each player separately.
+    public static Variation ParityToggleAccumulation { get; } = new()
+    {
+        Concept = typeof(PrefixDifference),
+        Title = "Parity-toggle accumulation",
+        Change = "a running swap-parity bit decides the sign of each contribution, accumulating one signed total instead of separate player totals",
+    };
+
+    // Characters at depth zero delimit primitive pieces; emitting only characters whose
+    // nested depth is positive strips the outermost layer of every piece.
+    public static Variation DepthLayerProjection { get; } = new()
+    {
+        Concept = typeof(PrefixDifference),
+        Title = "Depth-layer projection",
+        Change = "characters whose running nesting depth lies beyond the outermost layer are projected into the result, stripping each primitive's outer pair",
+    };
 }

@@ -166,4 +166,13 @@ internal sealed record CandidateDominance : Concept
         Title = "Sorted pairing greedy",
         Change = "both sides are sorted and a two-pointer greedy pairs the next compatible extreme, leaving no crossing pair that could improve the objective",
     };
+
+    // Two monotonic sweeps find the nearest blocking index on each side with asymmetric
+    // tie handling, and the span product counts how many subarrays are credited to each index.
+    public static Variation SymmetricBoundarySpans { get; } = new()
+    {
+        Concept = typeof(CandidateDominance),
+        Title = "Symmetric boundary spans",
+        Change = "two monotonic sweeps find the nearest blocking boundary on each side with asymmetric ties, and the product of distances counts each index's owned subarrays",
+    };
 }

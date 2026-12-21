@@ -343,6 +343,10 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= k <= jobs.length <= 12; 1 <= jobs[i] <= 10^7
   - `MinimumTimeByFeasibilityBinarySearch` [Composed] — judged 100, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
 
+- **[House Robber IV](../Problems/house-robber-iv.md)** (`house-robber-iv`)
+  - constraints: 1 <= nums.length <= 10^5; 1 <= nums[i] <= 10^9; 1 <= k <= (nums.length + 1)/2
+  - `MinCapabilityByPredicateSearch` [Composed] — judged 94, differential 0, execution only 0, not applicable 0, skipped 7, failed 0
+
 - **[Koko Eating Bananas](../Problems/koko-eating-bananas.md)** (`koko-eating-bananas`)
   - constraints: 1 <= piles.length <= 10^4; piles.length <= h <= 10^9; 1 <= piles[i] <= 10^9
   - `MinEatingSpeedByManualBisection` [Interview] — judged 95, differential 0, execution only 0, not applicable 0, skipped 20, failed 0

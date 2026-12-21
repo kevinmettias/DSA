@@ -446,6 +446,10 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= s.length <= 3 * 10^5; s consists of digits, '+', '-', '(', ')', and ' '.; s represents a valid expression.; '+' is not used as a unary operation (i.e., "+1" and "+(2 + 3)" is invalid).; '-' could be used as a unary operation (i.e., "-1" and "-(2 + 3)" is valid).; There will be no two consecutive operators in the input.; Every number and running calculation will fit in a signed 32-bit integer.
   - `CalculateByStackScan` [no role] — judged 77, differential 0, execution only 0, not applicable 0, skipped 97, failed 0
 
+- **[Basic Calculator IV](../Problems/basic-calculator-iv.md)** (`basic-calculator-iv`)
+  - constraints: 1 <= expression.length <= 250; expression consists of lowercase English letters, digits, '+', '-', '*', '(', ')', ' '.; expression does not contain any leading or trailing spaces.; All the tokens in expression are separated by a single space.; 0 <= evalvars.length <= 100; 1 <= evalvars[i].length <= 20; evalvars[i] consists of lowercase English letters.; evalints.length == evalvars.length; -100 <= evalints[i] <= 100
+  - `EvaluateByHashMapMergeSort` [no role] — judged 122, differential 0, execution only 0, not applicable 0, skipped 4, failed 0
+
 - **[Parsing A Boolean Expression](../Problems/parsing-a-boolean-expression.md)** (`parsing-a-boolean-expression`)
   - constraints: 1 <= expression.length <= 2 * 10^4; expression[i] is one following characters: '(', ')', '&', '|', '!', 't', 'f', and ','.
   - `IsBoolExprTrueByParserStack` [no role] — judged 104, differential 0, execution only 0, not applicable 0, skipped 26, failed 0
@@ -512,11 +516,27 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= s.length <= 2000; s only contains lower case English characters and parentheses.; It is guaranteed that all parentheses are balanced.
   - `ReverseParenthesesByCharBufferStack` [no role] — judged 63, differential 0, execution only 0, not applicable 0, skipped 30, failed 0
 
+### Nested-scope validation
+
+- **[Valid Parentheses](../Problems/valid-parentheses.md)** (`valid-parentheses`)
+  - constraints: 1 <= s.length <= 10^4; s consists of parentheses only '()[]{}'.
+  - `IsValidByBracketStack` [no role] — judged 147, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
+
 ### Postfix stack fold
 
 - **[Evaluate Reverse Polish Notation](../Problems/evaluate-reverse-polish-notation.md)** (`evaluate-reverse-polish-notation`)
   - constraints: 1 <= tokens.length <= 10^4; tokens[i] is either an operator: "+", "-", "*", or "/", or an integer in the range [-200, 200].
   - `EvaluateByOperandStack` [no role] — judged 80, differential 0, execution only 0, not applicable 0, skipped 16, failed 0
+
+### Quadrant recursion
+
+- **[Fill a Special Grid](../Problems/fill-a-special-grid.md)** (`fill-a-special-grid`)
+  - constraints: 0 <= n <= 10
+  - `SpecialGridByRecursiveQuadrants` [no role] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Logical OR of Two Binary Grids Represented as Quad-Trees](../Problems/logical-or-of-two-binary-grids-represented-as-quad-trees.md)** (`logical-or-of-two-binary-grids-represented-as-quad-trees`)
+  - constraints: quadTree1 and quadTree2 are both valid Quad-Trees each representing a n * n grid.; n == 2^x where 0 <= x <= 9.
+  - `OrByDirectRecursiveMerge` [no role] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Root-path XOR projection
 

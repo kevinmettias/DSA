@@ -55,6 +55,7 @@ problem is met twice from a recursion written by hand and a call into the librar
 ### Expression-scope fold
 
 - [Basic Calculator](https://leetcode.com/problems/basic-calculator/) · [study page](../Problems/basic-calculator.md)
+- [Basic Calculator IV](https://leetcode.com/problems/basic-calculator-iv/) · [study page](../Problems/basic-calculator-iv.md)
 - [Parsing A Boolean Expression](https://leetcode.com/problems/parsing-a-boolean-expression/) · [study page](../Problems/parsing-a-boolean-expression.md)
 
 ### Heap-parent index walk
@@ -95,9 +96,18 @@ problem is met twice from a recursion written by hand and a call into the librar
 
 - [Reverse Substrings Between Each Pair of Parentheses](https://leetcode.com/problems/reverse-substrings-between-each-pair-of-parentheses/) · [study page](../Problems/reverse-substrings-between-each-pair-of-parentheses.md)
 
+### Nested-scope validation
+
+- [Valid Parentheses](https://leetcode.com/problems/valid-parentheses/) · [study page](../Problems/valid-parentheses.md)
+
 ### Postfix stack fold
 
 - [Evaluate Reverse Polish Notation](https://leetcode.com/problems/evaluate-reverse-polish-notation/) · [study page](../Problems/evaluate-reverse-polish-notation.md)
+
+### Quadrant recursion
+
+- [Fill a Special Grid](https://leetcode.com/problems/fill-a-special-grid/) · [study page](../Problems/fill-a-special-grid.md)
+- [Logical OR of Two Binary Grids Represented as Quad-Trees](https://leetcode.com/problems/logical-or-of-two-binary-grids-represented-as-quad-trees/) · [study page](../Problems/logical-or-of-two-binary-grids-represented-as-quad-trees.md)
 
 ### Root-path XOR projection
 

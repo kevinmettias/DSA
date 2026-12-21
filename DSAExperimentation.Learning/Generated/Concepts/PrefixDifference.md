@@ -245,11 +245,29 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= nums.length <= 100; 0 <= nums[i] <= 100; There is at least one element i where nums[i] == 0.
   - `CountValidSelectionsByPrefixSumBalance` [no role] — judged 115, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
 
+### Depth-layer projection
+
+- **[Remove Outermost Parentheses](../Problems/remove-outermost-parentheses.md)** (`remove-outermost-parentheses`)
+  - constraints: 1 <= s.length <= 10^5; s[i] is either '(' or ')'.; s is a valid parentheses string.
+  - `RemoveOuterParenthesesByDepthCounter` [no role] — judged 102, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
+
+### Depth-parity projection
+
+- **[Maximum Nesting Depth of Two Valid Parentheses Strings](../Problems/maximum-nesting-depth-of-two-valid-parentheses-strings.md)** (`maximum-nesting-depth-of-two-valid-parentheses-strings`)
+  - constraints: 1 <= seq.size <= 10000
+  - `MaxDepthAfterSplitByOpenerStack` [no role] — judged 144, differential 0, execution only 0, not applicable 0, skipped 2, failed 0
+
 ### Event-sweep delta totals
 
 - **[My Calendar III](../Problems/my-calendar-iii.md)** (`my-calendar-iii`)
   - constraints: 0 <= startTime < endTime <= 10^9; At most 400 calls will be made to book.
   - `CreateByHashMapMergeSortSweep` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+### Parity-toggle accumulation
+
+- **[Find the Score Difference in a Game](../Problems/find-the-score-difference-in-a-game.md)** (`find-the-score-difference-in-a-game`)
+  - constraints: 1 <= nums.length <= 1000; 1 <= nums[i] <= 1000
+  - `ScoreDifferenceBySwapParity` [no role] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Positive-rise accumulation
 

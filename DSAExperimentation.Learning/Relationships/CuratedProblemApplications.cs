@@ -800,6 +800,18 @@ using DSAExperimentation.LeetCode.Solutions.CountAlmostEqualPairsII;
 using DSAExperimentation.LeetCode.Solutions.JumpGame;
 using DSAExperimentation.LeetCode.Solutions.BestTimeToBuyAndSellStockII;
 using DSAExperimentation.LeetCode.Solutions.StoneGameVI;
+using DSAExperimentation.LeetCode.Solutions.ApplyOperationsToMaximizeScore;
+using DSAExperimentation.LeetCode.Solutions.LogicalOrOfTwoBinaryGridsRepresentedAsQuadTrees;
+using DSAExperimentation.LeetCode.Solutions.FillASpecialGrid;
+using DSAExperimentation.LeetCode.Solutions.RobotCollisions;
+using DSAExperimentation.LeetCode.Solutions.CheckIfPointIsReachable;
+using DSAExperimentation.LeetCode.Solutions.BasicCalculatorIV;
+using DSAExperimentation.LeetCode.Solutions.MaximumNestingDepthOfTwoValidParenthesesStrings;
+using DSAExperimentation.LeetCode.Solutions.ValidParentheses;
+using DSAExperimentation.LeetCode.Solutions.FindTheScoreDifferenceInAGame;
+using DSAExperimentation.LeetCode.Solutions.RemoveOutermostParentheses;
+using DSAExperimentation.LeetCode.Solutions.HouseRobberIV;
+using DSAExperimentation.LeetCode.Solutions.MakingALargeIsland;
 using DSAExperimentation.Learning.Concepts;
 using DSAExperimentation.Learning.Model;
 
@@ -2762,6 +2774,30 @@ internal static class CuratedProblemApplications
         "DSAExperimentation.LeetCode.Solutions/BestTimeToBuyAndSellStockII/BestTimeToBuyAndSellStockIISolution.cs";
     private const string StoneGameVISource =
         "DSAExperimentation.LeetCode.Solutions/StoneGameVI/StoneGameVISolution.cs";
+    private const string ApplyOperationsSource =
+        "DSAExperimentation.LeetCode.Solutions/ApplyOperationsToMaximizeScore/ApplyOperationsToMaximizeScoreSolution.cs";
+    private const string QuadTreeOrSource =
+        "DSAExperimentation.LeetCode.Solutions/LogicalOrOfTwoBinaryGridsRepresentedAsQuadTrees/LogicalOrOfTwoBinaryGridsRepresentedAsQuadTreesSolution.cs";
+    private const string SpecialGridSource =
+        "DSAExperimentation.LeetCode.Solutions/FillASpecialGrid/FillASpecialGridSolution.cs";
+    private const string RobotCollisionsSource =
+        "DSAExperimentation.LeetCode.Solutions/RobotCollisions/RobotCollisionsSolution.cs";
+    private const string PointReachableSource =
+        "DSAExperimentation.LeetCode.Solutions/CheckIfPointIsReachable/CheckIfPointIsReachableSolution.cs";
+    private const string BasicCalculatorIVSource =
+        "DSAExperimentation.LeetCode.Solutions/BasicCalculatorIV/BasicCalculatorIVSolution.cs";
+    private const string DepthSplitSource =
+        "DSAExperimentation.LeetCode.Solutions/MaximumNestingDepthOfTwoValidParenthesesStrings/MaximumNestingDepthOfTwoValidParenthesesStringsSolution.cs";
+    private const string ValidParenthesesSource =
+        "DSAExperimentation.LeetCode.Solutions/ValidParentheses/ValidParenthesesSolution.cs";
+    private const string ScoreDifferenceSource =
+        "DSAExperimentation.LeetCode.Solutions/FindTheScoreDifferenceInAGame/FindTheScoreDifferenceInAGameSolution.cs";
+    private const string RemoveOuterSource =
+        "DSAExperimentation.LeetCode.Solutions/RemoveOutermostParentheses/RemoveOutermostParenthesesSolution.cs";
+    private const string HouseRobberIVSource =
+        "DSAExperimentation.LeetCode.Solutions/HouseRobberIV/HouseRobberIVSolution.cs";
+    private const string MakingALargeIslandSource =
+        "DSAExperimentation.LeetCode.Solutions/MakingALargeIsland/MakingALargeIslandSolution.cs";
 
     internal static IReadOnlyList<Relationship> All { get; } =
     [
@@ -7104,6 +7140,77 @@ internal static class CuratedProblemApplications
             typeof(AdversarialSearch),
             AdversarialSearch.SortedTurnGreedy,
             StoneGameVISource),
+        Relationship.ReducesTo(
+            (typeof(ApplyOperationsToMaximizeScoreSolution),
+                nameof(ApplyOperationsToMaximizeScoreSolution.MaximumScoreByStackBoundaryScan)),
+            typeof(CandidateDominance),
+            CandidateDominance.SymmetricBoundarySpans,
+            ApplyOperationsSource),
+        Relationship.ReducesTo(
+            (typeof(LogicalOrOfTwoBinaryGridsRepresentedAsQuadTreesSolution),
+                nameof(LogicalOrOfTwoBinaryGridsRepresentedAsQuadTreesSolution.OrByDirectRecursiveMerge)),
+            typeof(TreeFold),
+            TreeFold.QuadrantRecursion,
+            QuadTreeOrSource),
+        Relationship.ReducesTo(
+            (typeof(FillASpecialGridSolution),
+                nameof(FillASpecialGridSolution.SpecialGridByRecursiveQuadrants)),
+            typeof(TreeFold),
+            TreeFold.QuadrantRecursion,
+            SpecialGridSource),
+        Relationship.ReducesTo(
+            (typeof(RobotCollisionsSolution),
+                nameof(RobotCollisionsSolution.SurvivorHealthsByStackSimulation)),
+            typeof(CandidateDominance),
+            CandidateDominance.StackCollisionResolution,
+            RobotCollisionsSource),
+        Relationship.ReducesTo(
+            (typeof(CheckIfPointIsReachableSolution),
+                nameof(CheckIfPointIsReachableSolution.IsReachableByBruteForceBfs)),
+            typeof(FrontierExploration),
+            FrontierExploration.LevelOrder,
+            PointReachableSource),
+        Relationship.ReducesTo(
+            (typeof(BasicCalculatorIVSolution),
+                nameof(BasicCalculatorIVSolution.EvaluateByHashMapMergeSort)),
+            typeof(TreeFold),
+            TreeFold.ExpressionScopeFold,
+            BasicCalculatorIVSource),
+        Relationship.ReducesTo(
+            (typeof(MaximumNestingDepthOfTwoValidParenthesesStringsSolution),
+                nameof(MaximumNestingDepthOfTwoValidParenthesesStringsSolution.MaxDepthAfterSplitByOpenerStack)),
+            typeof(PrefixDifference),
+            PrefixDifference.DepthParityProjection,
+            DepthSplitSource),
+        Relationship.ReducesTo(
+            (typeof(ValidParenthesesSolution), nameof(ValidParenthesesSolution.IsValidByBracketStack)),
+            typeof(TreeFold),
+            TreeFold.NestedScopeValidation,
+            ValidParenthesesSource),
+        Relationship.ReducesTo(
+            (typeof(FindTheScoreDifferenceInAGameSolution),
+                nameof(FindTheScoreDifferenceInAGameSolution.ScoreDifferenceBySwapParity)),
+            typeof(PrefixDifference),
+            PrefixDifference.ParityToggleAccumulation,
+            ScoreDifferenceSource),
+        Relationship.ReducesTo(
+            (typeof(RemoveOutermostParenthesesSolution),
+                nameof(RemoveOutermostParenthesesSolution.RemoveOuterParenthesesByDepthCounter)),
+            typeof(PrefixDifference),
+            PrefixDifference.DepthLayerProjection,
+            RemoveOuterSource),
+        Relationship.ReducesTo(
+            (typeof(HouseRobberIVSolution),
+                nameof(HouseRobberIVSolution.MinCapabilityByPredicateSearch)),
+            typeof(MonotoneBoundarySearch),
+            MonotoneBoundarySearch.ComputedFeasibility,
+            HouseRobberIVSource),
+        Relationship.ReducesTo(
+            (typeof(MakingALargeIslandSolution),
+                nameof(MakingALargeIslandSolution.LargestIslandByLabeledFloodFill)),
+            typeof(FrontierExploration),
+            FrontierExploration.DepthOrder,
+            MakingALargeIslandSource),
     ];
 
     private static Relationship Memoized(

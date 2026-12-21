@@ -812,6 +812,18 @@ using DSAExperimentation.LeetCode.Solutions.CountAlmostEqualPairsII;
 using DSAExperimentation.LeetCode.Solutions.JumpGame;
 using DSAExperimentation.LeetCode.Solutions.BestTimeToBuyAndSellStockII;
 using DSAExperimentation.LeetCode.Solutions.StoneGameVI;
+using DSAExperimentation.LeetCode.Solutions.ApplyOperationsToMaximizeScore;
+using DSAExperimentation.LeetCode.Solutions.LogicalOrOfTwoBinaryGridsRepresentedAsQuadTrees;
+using DSAExperimentation.LeetCode.Solutions.FillASpecialGrid;
+using DSAExperimentation.LeetCode.Solutions.RobotCollisions;
+using DSAExperimentation.LeetCode.Solutions.CheckIfPointIsReachable;
+using DSAExperimentation.LeetCode.Solutions.BasicCalculatorIV;
+using DSAExperimentation.LeetCode.Solutions.MaximumNestingDepthOfTwoValidParenthesesStrings;
+using DSAExperimentation.LeetCode.Solutions.ValidParentheses;
+using DSAExperimentation.LeetCode.Solutions.FindTheScoreDifferenceInAGame;
+using DSAExperimentation.LeetCode.Solutions.RemoveOutermostParentheses;
+using DSAExperimentation.LeetCode.Solutions.HouseRobberIV;
+using DSAExperimentation.LeetCode.Solutions.MakingALargeIsland;
 
 namespace DSAExperimentation.Learning.Model;
 
@@ -6328,6 +6340,99 @@ internal static class ProblemSpecializations
             "O(n log n) time, O(n) space",
             "A stone's combined value is what the taker gains plus what the opponent loses, so both players agree on the same descending order and optimal play reduces to alternating picks.",
             "Game-tree minimax over subsets is exponential; sorting by either player's own values alone ignores denial of the opponent's gains."),
+        CandidateDominanceEntry(
+            typeof(ApplyOperationsToMaximizeScoreSolution),
+            "Compute each index's distinct-prime-factor score, find nearest greater-or-equal left and strictly greater right boundaries with monotonic sweeps, count each index's owned subarrays, and spend operations on values descending",
+            "Maximize the product of operationCount chosen subarray prime-score elements modulo 1e9+7",
+            "O(n log n) time, O(n) space",
+            "An index is credited for a subarray exactly when it is the leftmost maximum score, which the asymmetric nearest-boundary spans count; spending operations on largest values first is then optimal.",
+            "Scanning outward from every index for both boundaries is O(n^2) on long score ties; sorting values with a heap or array sort still needs the span counts.",
+            "Monotonic boundary sweeps plus sorted value order",
+            "Sweep the score array to compute left and right blocking boundaries, multiply span distances, and consume operations from largest values down",
+            "Outward boundary scan per index"),
+        TreeVariationEntry(
+            typeof(LogicalOrOfTwoBinaryGridsRepresentedAsQuadTreesSolution),
+            "Recursively merge two quad-tree nodes: a uniform true leaf dominates, a uniform false leaf yields the other tree, otherwise merge all four quadrants and collapse if uniform",
+            "Compute the logical OR of two binary grids represented as quad-trees",
+            "O(nodes in both trees) time, O(merged tree size) space",
+            "Quad-trees are rooted four-ary trees, so combining two grids is a structural fold that recurses on matching quadrants and stops whenever a node is a uniform leaf.",
+            "Materializing both grids and OR-ing cells is O(size^2) regardless of tree sparsity; rebuilding the quad-tree afterwards adds another pass."),
+        TreeVariationEntry(
+            typeof(FillASpecialGridSolution),
+            "Recursively split the square into top-right, bottom-right, bottom-left, and top-left quadrants, passing each the next contiguous block of values",
+            "Fill a 2^n by 2^n grid so quadrants increase clockwise and each is recursively special",
+            "O(4^n) time, O(4^n) space",
+            "The recursive quadrant definition is a four-child tree fold: each quadrant receives a contiguous value range determined by its area, and leaves hold the assigned values.",
+            "Computing each cell's value from its row and column bits yields the same base-4 quadrant digits in O(1) per cell without recursion."),
+        CandidateDominanceEntry(
+            typeof(RobotCollisionsSolution),
+            "Sort robots by position and maintain a stack of surviving right-movers; each left-mover collides with the stack top until destroyed, winning, or clearing the stack",
+            "Report the surviving healths after all collisions between right-moving and left-moving robots",
+            "O(n log n) time, O(n) space",
+            "Only opposing adjacent movers collide, and a right-mover popped by a left-mover is permanently resolved, so sorting by position and resolving with a stack is linear after sorting.",
+            "Rescanning for the next collision after every resolution is O(n^2); a queue loses the nearest-right-mover needed for cascades.",
+            "Stack of surviving right-moving robot indices with sorted position order",
+            "Sweep sorted robots, push right-movers, and pop/resolve opposing left-movers until done",
+            "Repeated full scans for the next adjacent collision"),
+        FrontierEntry(
+            typeof(CheckIfPointIsReachableSolution),
+            "Breadth-first search over reachable lattice points inside the target box, expanding each point into its four forward moves and visiting each state once",
+            "Decide whether a target point is reachable from (1, 1) by doubling or coordinate-addition moves",
+            "O(targetX × targetY) time and space in the worst case",
+            "All coordinates only increase, so the target box is closed under predecessors and a visited-guarded BFS over that box decides reachability exactly.",
+            "The closed form checks whether gcd(targetX, targetY) is a power of two in O(log min) time, since doubling can remove powers of two and the addition moves are the Euclidean step."),
+        TreeVariationEntry(
+            typeof(BasicCalculatorIVSolution),
+            "Parse the expression by recursive descent into a symbolic polynomial, using precedence and parentheses to build each operator's result from its operand subtrees",
+            "Evaluate an arithmetic expression with variables and parentheses into a sorted symbolic polynomial",
+            "O(length of expression × polynomial terms) time, O(polynomial terms) space",
+            "Addition, subtraction, multiplication, numbers, and parenthesized subexpressions form an expression tree whose nodes combine already-evaluated child polynomials.",
+            "Expanding every parenthesized substring separately repeats parsing and is quadratic; a stack shunting-yard parser can avoid recursion but still builds the same polynomial tree."),
+        PrefixEntry(
+            typeof(MaximumNestingDepthOfTwoValidParenthesesStringsSolution),
+            "Assign each parenthesis to group 0 or 1 based on the parity of its nesting depth, so consecutive levels alternate between the two subsequences",
+            "Split a valid parenthesis string into two subsequences minimizing the maximum nesting depth",
+            "Running nesting depth parity over each character",
+            "O(n) time, O(n) result space",
+            "Alternating depth levels between the two groups ensures each subsequence sees at most every other level, halving the original maximum depth.",
+            "An explicit stack gives the same parity through its count but uses O(n) extra space; rescanning prefix depth per character is O(n^2)."),
+        TreeVariationEntry(
+            typeof(ValidParenthesesSolution),
+            "Scan brackets with a stack of unmatched openers; each closer must match the most recent openter or the string is invalid, and the stack must empty at the end",
+            "Decide whether a bracket string is valid with properly nested and matched pairs",
+            "O(n) time, O(n) nesting depth",
+            "Properly nested brackets form a tree whose closing order is the reverse of opening order, so a LIFO opener stack checks every pair as it closes.",
+            "Repeatedly deleting adjacent matching pairs is O(n^2); a counter alone cannot distinguish mismatched bracket types."),
+        PrefixEntry(
+            typeof(FindTheScoreDifferenceInAGameSolution),
+            "Track a swap-parity bit toggled by odd points and every sixth game, then add each game's points with the sign implied by that parity",
+            "Find the first player's score minus the second's under role swaps triggered by odd points and periodic turns",
+            "Running swap-parity bit and signed score accumulator",
+            "O(n) time, O(1) space",
+            "Whoever is active changes only by parity of swaps, so one parity bit decides whether each game's value adds to or subtracts from the first player's lead.",
+            "Simulating active player and two running totals gives the same result with an extra array and branch; recomputing swap counts per game is O(n^2)."),
+        PrefixEntry(
+            typeof(RemoveOutermostParenthesesSolution),
+            "Track running nesting depth and emit only characters whose depth after the opener or before the closer is positive, dropping each primitive's outer pair",
+            "Remove the outermost parentheses from every primitive component of a valid parenthesis string",
+            "Running nesting depth projection filter",
+            "O(n) time, O(n) output space",
+            "A primitive component begins at depth zero and ends when depth returns to zero, so characters strictly inside that range are exactly the ones with positive depth.",
+            "An explicit stack of openers tracks the same depth with O(n) memory; repeatedly finding matching outer pairs is O(n^2)."),
+        FrontierEntry(
+            typeof(MakingALargeIslandSolution),
+            "Label every island's cells with a distinct id and area using a depth-first flood fill, then for each water cell sum the distinct neighboring island areas plus one",
+            "Find the largest connected island obtainable by changing at most one water cell to land",
+            "O(rows × cols) time, O(rows × cols) space",
+            "Labeling each island once turns the answer into scanning water cells and combining the distinct island ids orthogonally adjacent to each cell, so every island is traversed once instead of once per candidate cell.",
+            "Flipping each water cell and running a fresh flood fill is O((rows × cols)^2) in the worst case; union-find over land cells could merge components but must handle the same neighbor deduplication."),
+        BoundaryEntry(
+            typeof(HouseRobberIVSolution),
+            "Binary search the smallest capability cap for which a greedy left-to-right scan can choose at least requiredHouseCount non-adjacent affordable houses",
+            "Minimize the maximum amount taken while robbing at least k non-adjacent houses",
+            "O(n log(maxValue - minValue)) time, O(1) extra space",
+            "Feasibility is monotone in cap because raising cap only adds affordable houses, so the first true cap found by binary search combined with the linear greedy scan is optimal.",
+            "Scanning every cap from minimum to maximum evaluates the same predicate up to a large value range; exponential search on the value exists but binary search over the bounded range is direct."),
     ];
 
     internal static ProblemSpecialization? Of(Type solutionType) =>
