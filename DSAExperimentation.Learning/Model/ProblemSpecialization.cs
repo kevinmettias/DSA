@@ -343,6 +343,18 @@ using DSAExperimentation.LeetCode.Solutions.NumberOfClosedIslands;
 using DSAExperimentation.LeetCode.Solutions.PossibleBipartition;
 using DSAExperimentation.LeetCode.Solutions.ReconstructItinerary;
 using DSAExperimentation.LeetCode.Solutions.ValidArrangementOfPairs;
+using DSAExperimentation.LeetCode.Solutions.MinimumCostPathWithAlternatingDirectionsIII;
+using DSAExperimentation.LeetCode.Solutions.MinimumCostToReachDestinationInTime;
+using DSAExperimentation.LeetCode.Solutions.MinimumTimeToReachDestinationInDirectedGraph;
+using DSAExperimentation.LeetCode.Solutions.MinimumTimeToReachTargetWithLimitedPower;
+using DSAExperimentation.LeetCode.Solutions.MinimumWeightedSubgraphWithTheRequiredPaths;
+using DSAExperimentation.LeetCode.Solutions.ModifyGraphEdgeWeights;
+using DSAExperimentation.LeetCode.Solutions.NetworkRecoveryPathways;
+using DSAExperimentation.LeetCode.Solutions.NumberOfRestrictedPathsFromFirstToLastNode;
+using DSAExperimentation.LeetCode.Solutions.NumberOfWaysToArriveAtDestination;
+using DSAExperimentation.LeetCode.Solutions.PathWithMaximumProbability;
+using DSAExperimentation.LeetCode.Solutions.ReachableNodesInSubdividedGraph;
+using DSAExperimentation.LeetCode.Solutions.ShortestPathWithAtMostKConsecutiveIdenticalCharacters;
 using DSAExperimentation.LeetCode.Solutions.MinimumInversionCountInSubarraysOfFixedLength;
 using DSAExperimentation.LeetCode.Solutions.NumberOfLongestIncreasingSubsequence;
 using DSAExperimentation.LeetCode.Solutions.SubarraysDistinctElementSumOfSquaresII;
@@ -2509,6 +2521,90 @@ internal static class ProblemSpecializations
             "O(E) time, O(E) space",
             "A valid arrangement is an Eulerian trail, and choosing the start by degree imbalance then consuming edges in DFS post-order reconstructs one.",
             "Repeated path concatenation is quadratic; Fleury's algorithm needs bridge checks."),
+        ShortestPathEntry(
+            typeof(PathWithMaximumProbabilitySolution),
+            "maxProbability[next] = max(maxProbability[next], maxProbability[current] × edgeProbability)",
+            "Find the path with maximum traversal probability between two nodes",
+            "O((V + E) log V) time, O(V + E) space",
+            "Edge probabilities lie in [0, 1], so extending a path never increases its probability and the highest-probability pending node settles next.",
+            "Bellman-Ford relaxation also works with more passes; BFS ignores probabilities."),
+        ShortestPathEntry(
+            typeof(ReachableNodesInSubdividedGraphSolution),
+            "Dijkstra over original nodes counts reachable subdivided edge nodes by remaining move budget",
+            "Count how many original and intermediate subdivided nodes are reachable within maxMoves",
+            "O((V + E) log V) time, O(V + E) space",
+            "Subdivided edge interiors are reached from either endpoint according to remaining distance budget, captured by settling original nodes with least moves first.",
+            "Materializing the expanded graph BFS is possible but larger; per-edge direct counting avoids expansion."),
+        ShortestPathEntry(
+            typeof(NetworkRecoveryPathwaysSolution),
+            "Binary-search the minimum-edge score threshold; for each threshold run Dijkstra for minimum total cost among edges meeting it",
+            "Maximize the minimum edge score on a path whose total cost fits the budget",
+            "O(log C × (V + E) log V) time, O(V + E) space",
+            "Threshold feasibility is monotone because raising the threshold removes edges and can only raise the least achievable cost.",
+            "Enumerating distinct thresholds without binary search repeats probes; brute-force path enumeration is exponential."),
+        ShortestPathEntry(
+            typeof(ModifyGraphEdgeWeightsSolution),
+            "Run Dijkstra on assignable edges; each unassigned edge's needed weight comes from source and reverse half-distances",
+            "Assign positive weights to -1 edges so the shortest distance equals target",
+            "O((V + E) log V) time, O(E) space",
+            "Once the other edges have shortest-distance labels, the weight needed on an unassigned edge is target minus its endpoint half-distances, and Dijkstra verifies the result.",
+            "Scanning candidate weights upward re-runs Dijkstra per value; binary search over one weight is also possible."),
+        ShortestPathEntry(
+            typeof(MinimumWeightedSubgraphWithTheRequiredPathsSolution),
+            "Run Dijkstra from source and from destination on the reversed graph; minimize distS[v] + distT[v] over meeting nodes",
+            "Find the minimum-weight subgraph connecting two sources to one destination",
+            "O((V + E) log V) time, O(V + E) space",
+            "A shared destination subgraph is two shortest paths meeting at some vertex, so two distance tables combine to test every meeting point.",
+            "Per-node path enumeration is exponential; Bellman-Ford replaces each Dijkstra with slower passes."),
+        ShortestPathEntry(
+            typeof(NumberOfWaysToArriveAtDestinationSolution),
+            "Dijkstra settles shortest distances; count paths along edges satisfying dist[u] + w == dist[v] in increasing distance order",
+            "Count the number of shortest paths from the start to every node",
+            "O((V + E) log V) time, O(V + E) space",
+            "Shortest-path edges form a DAG ordered by distance, so a Dijkstra sweep can count ways while settling nodes.",
+            "Bellman-Ford plus a DAG pass works; recomputing shortest paths per candidate path is exponential."),
+        ShortestPathEntry(
+            typeof(NumberOfRestrictedPathsFromFirstToLastNodeSolution),
+            "Dijkstra distances from the last node; DAG fold sums restricted path counts in increasing distance order",
+            "Count paths whose edge distances strictly decrease toward the destination",
+            "O((V + E) log V) time, O(V + E) space",
+            "Restricted edges point from greater to smaller distance from the destination, forming a DAG that a Dijkstra ordering can fold.",
+            "Naive DFS over restricted edges is exponential; memoized DFS from the destination also counts."),
+        ShortestPathEntry(
+            typeof(MinimumTimeToReachDestinationInDirectedGraphSolution),
+            "Dijkstra with time-windowed edges; crossing at time t waits until max(t, start) + 1 when within end",
+            "Find earliest arrival in a directed graph with edge availability windows",
+            "O((V + E) log V) time, O(V + E) space",
+            "Arrival times are non-decreasing with waiting, so the least pending arrival settles next and each edge's earliest usable crossing is computed on relaxation.",
+            "Time-expanded BFS is too large when windows are wide; Bellman-Ford repeats relaxation passes."),
+        ShortestPathEntry(
+            typeof(MinimumTimeToReachTargetWithLimitedPowerSolution),
+            "Dijkstra over expanded (node, remaining power) states; pick minimum time then maximum remaining power at target",
+            "Find the fastest path that never spends more power than available",
+            "O((V × P + E × P) log(V × P)) time, O(V × P + E × P) space",
+            "Remaining power is part of the state, which makes edge weights fixed and non-negative so Dijkstra settles each state once.",
+            "Expanding states on the fly with a priority queue is equivalent but larger; DFS enumerates exponential paths."),
+        ShortestPathEntry(
+            typeof(MinimumCostToReachDestinationInTimeSolution),
+            "Dijkstra over expanded (city, elapsed time) states, edge weight equals entering fee of target city",
+            "Find the cheapest route from start to destination within a time budget",
+            "O((V × T + E × T) log(V × T)) time, O(V × T + E × T) space",
+            "Encoding elapsed time in the state turns the dual time and fee constraint into a single non-negative shortest-path objective.",
+            "DFS over routes within budget is exponential; Lagrangian search on time does not guarantee exact fees."),
+        ShortestPathEntry(
+            typeof(ShortestPathWithAtMostKConsecutiveIdenticalCharactersSolution),
+            "Dijkstra over expanded (node, runLength) states, edge weight is fixed and run length extends or resets by label",
+            "Find the shortest path whose node labels never repeat more than k times consecutively",
+            "O((V × K + E × K) log(V × K)) time, O(V × K + E × K) space",
+            "The run length is the only state needed to know whether an edge respects the label cap, so expanding (node, run) gives a fixed-weight Dijkstra graph.",
+            "On-the-fly BFS with state hashing avoids materializing the graph; DFS over paths is exponential."),
+        ShortestPathEntry(
+            typeof(MinimumCostPathWithAlternatingDirectionsIIISolution),
+            "Dijkstra over expanded (row, col, nextParity) states; moves matching parity pay entrance cost, others add penalty",
+            "Find the minimum-cost path in a grid with alternating movement directions",
+            "O((rows × cols) log(rows × cols)) time, O(rows × cols) space",
+            "Movement direction alternates by action parity, so adding parity to the state restores a memoryless non-negative weighted graph.",
+            "Dynamic programming by time step works but needs a time bound; BFS ignores penalties."),
     ];
 
     internal static ProblemSpecialization? Of(Type solutionType) =>

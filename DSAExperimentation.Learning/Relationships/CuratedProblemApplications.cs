@@ -317,6 +317,18 @@ using DSAExperimentation.LeetCode.Solutions.NumberOfClosedIslands;
 using DSAExperimentation.LeetCode.Solutions.PossibleBipartition;
 using DSAExperimentation.LeetCode.Solutions.ReconstructItinerary;
 using DSAExperimentation.LeetCode.Solutions.ValidArrangementOfPairs;
+using DSAExperimentation.LeetCode.Solutions.MinimumCostPathWithAlternatingDirectionsIII;
+using DSAExperimentation.LeetCode.Solutions.MinimumCostToReachDestinationInTime;
+using DSAExperimentation.LeetCode.Solutions.MinimumTimeToReachDestinationInDirectedGraph;
+using DSAExperimentation.LeetCode.Solutions.MinimumTimeToReachTargetWithLimitedPower;
+using DSAExperimentation.LeetCode.Solutions.MinimumWeightedSubgraphWithTheRequiredPaths;
+using DSAExperimentation.LeetCode.Solutions.ModifyGraphEdgeWeights;
+using DSAExperimentation.LeetCode.Solutions.NetworkRecoveryPathways;
+using DSAExperimentation.LeetCode.Solutions.NumberOfRestrictedPathsFromFirstToLastNode;
+using DSAExperimentation.LeetCode.Solutions.NumberOfWaysToArriveAtDestination;
+using DSAExperimentation.LeetCode.Solutions.PathWithMaximumProbability;
+using DSAExperimentation.LeetCode.Solutions.ReachableNodesInSubdividedGraph;
+using DSAExperimentation.LeetCode.Solutions.ShortestPathWithAtMostKConsecutiveIdenticalCharacters;
 using DSAExperimentation.LeetCode.Solutions.MinimumInversionCountInSubarraysOfFixedLength;
 using DSAExperimentation.LeetCode.Solutions.NumberOfLongestIncreasingSubsequence;
 using DSAExperimentation.LeetCode.Solutions.SubarraysDistinctElementSumOfSquaresII;
@@ -1310,6 +1322,42 @@ internal static class CuratedProblemApplications
 
     private const string ValidArrangementSource =
         "DSAExperimentation.LeetCode.Solutions/ValidArrangementOfPairs/ValidArrangementOfPairsSolution.cs";
+
+    private const string MaxProbabilityPathSource =
+        "DSAExperimentation.LeetCode.Solutions/PathWithMaximumProbability/PathWithMaximumProbabilitySolution.cs";
+
+    private const string SubdividedGraphSource =
+        "DSAExperimentation.LeetCode.Solutions/ReachableNodesInSubdividedGraph/ReachableNodesInSubdividedGraphSolution.cs";
+
+    private const string NetworkRecoverySource =
+        "DSAExperimentation.LeetCode.Solutions/NetworkRecoveryPathways/NetworkRecoveryPathwaysSolution.cs";
+
+    private const string ModifyEdgeWeightsSource =
+        "DSAExperimentation.LeetCode.Solutions/ModifyGraphEdgeWeights/ModifyGraphEdgeWeightsSolution.cs";
+
+    private const string MinWeightedSubgraphSource =
+        "DSAExperimentation.LeetCode.Solutions/MinimumWeightedSubgraphWithTheRequiredPaths/MinimumWeightedSubgraphWithTheRequiredPathsSolution.cs";
+
+    private const string WaysToDestinationSource =
+        "DSAExperimentation.LeetCode.Solutions/NumberOfWaysToArriveAtDestination/NumberOfWaysToArriveAtDestinationSolution.cs";
+
+    private const string RestrictedPathsSource =
+        "DSAExperimentation.LeetCode.Solutions/NumberOfRestrictedPathsFromFirstToLastNode/NumberOfRestrictedPathsFromFirstToLastNodeSolution.cs";
+
+    private const string MinTimeDirectedSource =
+        "DSAExperimentation.LeetCode.Solutions/MinimumTimeToReachDestinationInDirectedGraph/MinimumTimeToReachDestinationInDirectedGraphSolution.cs";
+
+    private const string LimitedPowerSource =
+        "DSAExperimentation.LeetCode.Solutions/MinimumTimeToReachTargetWithLimitedPower/MinimumTimeToReachTargetWithLimitedPowerSolution.cs";
+
+    private const string MinCostReachTimeSource =
+        "DSAExperimentation.LeetCode.Solutions/MinimumCostToReachDestinationInTime/MinimumCostToReachDestinationInTimeSolution.cs";
+
+    private const string ConsecutiveRunPathSource =
+        "DSAExperimentation.LeetCode.Solutions/ShortestPathWithAtMostKConsecutiveIdenticalCharacters/ShortestPathWithAtMostKConsecutiveIdenticalCharactersSolution.cs";
+
+    private const string AlternatingDirectionsSource =
+        "DSAExperimentation.LeetCode.Solutions/MinimumCostPathWithAlternatingDirectionsIII/MinimumCostPathWithAlternatingDirectionsIIISolution.cs";
 
     private const string HouseRobberIISource =
         "DSAExperimentation.LeetCode.Solutions/HouseRobberII/HouseRobberIISolution.cs";
@@ -3069,6 +3117,50 @@ internal static class CuratedProblemApplications
             typeof(FrontierExploration),
             FrontierExploration.DepthOrder,
             ValidArrangementSource),
+
+        ShortestPath(
+            (typeof(PathWithMaximumProbabilitySolution), nameof(PathWithMaximumProbabilitySolution.MaxProbabilityByDijkstra)),
+            MaxProbabilityPathSource),
+        ShortestPath(
+            (typeof(ReachableNodesInSubdividedGraphSolution),
+                nameof(ReachableNodesInSubdividedGraphSolution.CountReachableNodesByDijkstra)),
+            SubdividedGraphSource),
+        ShortestPath(
+            (typeof(NetworkRecoveryPathwaysSolution), nameof(NetworkRecoveryPathwaysSolution.FindMaxPathScoreByReduceGraph)),
+            NetworkRecoverySource),
+        ShortestPath(
+            (typeof(ModifyGraphEdgeWeightsSolution), nameof(ModifyGraphEdgeWeightsSolution.ModifyEdgeWeightsByHalfDistanceFormula)),
+            ModifyEdgeWeightsSource),
+        ShortestPath(
+            (typeof(MinimumWeightedSubgraphWithTheRequiredPathsSolution),
+                nameof(MinimumWeightedSubgraphWithTheRequiredPathsSolution.MinimumWeightByReverseGraphDijkstra)),
+            MinWeightedSubgraphSource),
+        ShortestPath(
+            (typeof(NumberOfWaysToArriveAtDestinationSolution), nameof(NumberOfWaysToArriveAtDestinationSolution.CountWaysByDagFold)),
+            WaysToDestinationSource),
+        ShortestPath(
+            (typeof(NumberOfRestrictedPathsFromFirstToLastNodeSolution),
+                nameof(NumberOfRestrictedPathsFromFirstToLastNodeSolution.CountRestrictedPathsByDagFold)),
+            RestrictedPathsSource),
+        ShortestPath(
+            (typeof(MinimumTimeToReachDestinationInDirectedGraphSolution), nameof(MinimumTimeToReachDestinationInDirectedGraphSolution.MinimumTimeByHeap)),
+            MinTimeDirectedSource),
+        ShortestPath(
+            (typeof(MinimumTimeToReachTargetWithLimitedPowerSolution),
+                nameof(MinimumTimeToReachTargetWithLimitedPowerSolution.MinTimeMaxPowerByReduceGraph)),
+            LimitedPowerSource),
+        ShortestPath(
+            (typeof(MinimumCostToReachDestinationInTimeSolution),
+                nameof(MinimumCostToReachDestinationInTimeSolution.MinCostByStateExpandedDijkstra)),
+            MinCostReachTimeSource),
+        ShortestPath(
+            (typeof(ShortestPathWithAtMostKConsecutiveIdenticalCharactersSolution),
+                nameof(ShortestPathWithAtMostKConsecutiveIdenticalCharactersSolution.MinimumPathWeightByReduceGraph)),
+            ConsecutiveRunPathSource),
+        ShortestPath(
+            (typeof(MinimumCostPathWithAlternatingDirectionsIIISolution),
+                nameof(MinimumCostPathWithAlternatingDirectionsIIISolution.MinCostByStateDijkstra)),
+            AlternatingDirectionsSource),
 
         Relationship.ReducesTo(
             (typeof(ReplaceWordsSolution), nameof(ReplaceWordsSolution.ReplaceByTrieWalk)),

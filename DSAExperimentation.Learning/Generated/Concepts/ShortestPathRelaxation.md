@@ -377,6 +377,10 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= grid.length == n <= 400; grid[i].length == n; grid[i][j] is either 0 or 1.; There is at least one thief in the grid.
   - `MaximumSafenessFactorByHeap` [no role] — judged 66, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+- **[Minimum Cost Path with Alternating Directions III](../Problems/minimum-cost-path-with-alternating-directions-iii.md)** (`minimum-cost-path-with-alternating-directions-iii`)
+  - constraints: 1 <= m, n <= 10^5; 2 <= m * n <= 10^5; penalty.length == m; penalty[i].length == n; 0 <= penalty[i][j] <= 10^5
+  - `MinCostByStateDijkstra` [no role] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 - **[Minimum Cost Path with Edge Reversals](../Problems/minimum-cost-path-with-edge-reversals.md)** (`minimum-cost-path-with-edge-reversals`)
   - constraints: 2 <= n <= 5 * 10^4; 1 <= edges.length <= 10^5; edges[i] = [ui, vi, wi]; 0 <= ui, vi <= n - 1; 1 <= wi <= 1000
   - `MinCostByShortestPathDijkstra` [no role] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
@@ -389,17 +393,61 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= n <= 1000; prices.length == n; 1 <= prices[i] <= 10^9; 0 <= roads.length <= min(n × (n - 1) / 2, 2000); roads[i] = [ui, vi, costi, taxi]; 0 <= ui, vi <= n - 1; ui != vi; 1 <= costi <= 10^9; ​​​​​​​1 <= tax​​​​​​​i <= 100​​​​​​​; There are no repeated edges.
   - `MinCostsByReduceGraph` [no role] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+- **[Minimum Cost to Reach Destination in Time](../Problems/minimum-cost-to-reach-destination-in-time.md)** (`minimum-cost-to-reach-destination-in-time`)
+  - constraints: 1 <= maxTime <= 1000; n == passingFees.length; 2 <= n <= 1000; n - 1 <= edges.length <= 1000; 0 <= xi, yi <= n - 1; 1 <= timei <= 1000; 1 <= passingFees[j] <= 1000; The graph may contain multiple edges between two nodes.; The graph does not contain self loops.
+  - `MinCostByStateExpandedDijkstra` [no role] — judged 98, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 - **[Minimum Obstacle Removal to Reach Corner](../Problems/minimum-obstacle-removal-to-reach-corner.md)** (`minimum-obstacle-removal-to-reach-corner`)
   - constraints: m == grid.length; n == grid[i].length; 1 <= m, n <= 10^5; 2 <= m * n <= 10^5; grid[i][j] is either 0 or 1.; grid[0][0] == grid[m - 1][n - 1] == 0
   - `MinimumObstaclesByWeightedGridDijkstra` [no role] — judged 59, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Minimum Time to Reach Destination in Directed Graph](../Problems/minimum-time-to-reach-destination-in-directed-graph.md)** (`minimum-time-to-reach-destination-in-directed-graph`)
+  - constraints: 1 <= n <= 10^5; 0 <= edges.length <= 10^5; edges[i] == [ui, vi, starti, endi]; 0 <= ui, vi <= n - 1; ui != vi; 0 <= starti <= endi <= 10^9
+  - `MinimumTimeByHeap` [no role] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Minimum Time to Reach Target With Limited Power](../Problems/minimum-time-to-reach-target-with-limited-power.md)** (`minimum-time-to-reach-target-with-limited-power`)
+  - constraints: 1 <= n <= 1000; 0 <= edges.length <= 1000; edges[i] = [ui, vi, ti]; 0 <= ui, vi <= n - 1; 1 <= ti <= 10^9; 1 <= power <= 1000; cost.length == n; 1 <= cost[i] <= 2000; 0 <= source, target <= n - 1
+  - `MinTimeMaxPowerByReduceGraph` [no role] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Minimum Time to Visit Disappearing Nodes](../Problems/minimum-time-to-visit-disappearing-nodes.md)** (`minimum-time-to-visit-disappearing-nodes`)
   - constraints: 1 <= n <= 5 * 10^4; 0 <= edges.length <= 10^5; edges[i] == [ui, vi, lengthi]; 0 <= ui, vi <= n - 1; 1 <= lengthi <= 10^5; disappear.length == n; 1 <= disappear[i] <= 10^5
   - `MinimumTimesByPriorityHeap` [no role] — judged 103, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+- **[Minimum Weighted Subgraph With the Required Paths](../Problems/minimum-weighted-subgraph-with-the-required-paths.md)** (`minimum-weighted-subgraph-with-the-required-paths`)
+  - constraints: 3 <= n <= 10^5; 0 <= edges.length <= 10^5; edges[i].length == 3; 0 <= fromi, toi, src1, src2, dest <= n - 1; fromi != toi; src1, src2, and dest are pairwise distinct.; 1 <= weight[i] <= 10^5
+  - `MinimumWeightByReverseGraphDijkstra` [no role] — judged 58, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Modify Graph Edge Weights](../Problems/modify-graph-edge-weights.md)** (`modify-graph-edge-weights`)
+  - constraints: 1 <= n <= 100; 1 <= edges.length <= n * (n - 1) / 2; edges[i].length == 3; 0 <= ai, bi < n; wi = -1 or 1 <= wi <= 10^7; ai != bi; 0 <= source, destination < n; source != destination; 1 <= target <= 10^9; The graph is connected, and there are no self-loops or repeated edges
+  - `ModifyEdgeWeightsByHalfDistanceFormula` [no role] — judged 77, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Network Recovery Pathways](../Problems/network-recovery-pathways.md)** (`network-recovery-pathways`)
+  - constraints: none stated
+  - `FindMaxPathScoreByReduceGraph` [no role] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Number of Restricted Paths From First to Last Node](../Problems/number-of-restricted-paths-from-first-to-last-node.md)** (`number-of-restricted-paths-from-first-to-last-node`)
+  - constraints: 1 <= n <= 2 * 10^4; n - 1 <= edges.length <= 4 * 10^4; edges[i].length == 3; 1 <= ui, vi <= n; ui != vi; 1 <= weighti <= 10^5; There is at most one edge between any two nodes.; There is at least one path between any two nodes.
+  - `CountRestrictedPathsByDagFold` [no role] — judged 45, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Number of Ways to Arrive at Destination](../Problems/number-of-ways-to-arrive-at-destination.md)** (`number-of-ways-to-arrive-at-destination`)
+  - constraints: 1 <= n <= 200; n - 1 <= roads.length <= n * (n - 1) / 2; roads[i].length == 3; 0 <= ui, vi <= n - 1; 1 <= timei <= 10^9; ui != vi; There is at most one road connecting any two intersections.; You can reach any intersection from any other intersection.
+  - `CountWaysByDagFold` [no role] — judged 58, differential 0, execution only 0, not applicable 0, skipped 6, failed 0
+
 - **[Path With Minimum Effort](../Problems/path-with-minimum-effort.md)** (`path-with-minimum-effort`)
   - constraints: rows == heights.length; columns == heights[i].length; 1 <= rows, columns <= 100; 1 <= heights[i][j] <= 10^6
   - `MinimumEffortPathByHeapDijkstra` [no role] — judged 68, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
+
+- **[Path with Maximum Probability](../Problems/path-with-maximum-probability.md)** (`path-with-maximum-probability`)
+  - constraints: 2 <= n <= 10^4; 0 <= start, end < n; start != end; 0 <= a, b < n; a != b; 0 <= succProb.length == edges.length <= 2*10^4; 0 <= succProb[i] <= 1; There is at most one edge between every two nodes.
+  - `MaxProbabilityByDijkstra` [no role] — judged 61, differential 0, execution only 0, not applicable 0, skipped 8, failed 0
+
+- **[Reachable Nodes In Subdivided Graph](../Problems/reachable-nodes-in-subdivided-graph.md)** (`reachable-nodes-in-subdivided-graph`)
+  - constraints: 0 <= edges.length <= min(n * (n - 1) / 2, 10^4); edges[i].length == 3; 0 <= ui < vi < n; There are no multiple edges in the graph.; 0 <= cnti <= 10^4; 0 <= maxMoves <= 10^9; 1 <= n <= 3000
+  - `CountReachableNodesByDijkstra` [no role] — judged 103, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Shortest Path With At Most K Consecutive Identical Characters](../Problems/shortest-path-with-at-most-k-consecutive-identical-characters.md)** (`shortest-path-with-at-most-k-consecutive-identical-characters`)
+  - constraints: 1 <= n == labels.length <= 5 * 10^4; 0 <= edges.length <= 5 * 10^4; edges[i] == [ui, vi, wi]; 0 <= ui, vi <= n - 1; ui != vi; 1 <= wi <= 10^4; labels consists of lowercase English letters; 1 <= k <= 50
+  - `MinimumPathWeightByReduceGraph` [no role] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Proposed applications
 

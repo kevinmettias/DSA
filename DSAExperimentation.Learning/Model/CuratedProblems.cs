@@ -317,6 +317,18 @@ using DSAExperimentation.LeetCode.Solutions.NumberOfClosedIslands;
 using DSAExperimentation.LeetCode.Solutions.PossibleBipartition;
 using DSAExperimentation.LeetCode.Solutions.ReconstructItinerary;
 using DSAExperimentation.LeetCode.Solutions.ValidArrangementOfPairs;
+using DSAExperimentation.LeetCode.Solutions.MinimumCostPathWithAlternatingDirectionsIII;
+using DSAExperimentation.LeetCode.Solutions.MinimumCostToReachDestinationInTime;
+using DSAExperimentation.LeetCode.Solutions.MinimumTimeToReachDestinationInDirectedGraph;
+using DSAExperimentation.LeetCode.Solutions.MinimumTimeToReachTargetWithLimitedPower;
+using DSAExperimentation.LeetCode.Solutions.MinimumWeightedSubgraphWithTheRequiredPaths;
+using DSAExperimentation.LeetCode.Solutions.ModifyGraphEdgeWeights;
+using DSAExperimentation.LeetCode.Solutions.NetworkRecoveryPathways;
+using DSAExperimentation.LeetCode.Solutions.NumberOfRestrictedPathsFromFirstToLastNode;
+using DSAExperimentation.LeetCode.Solutions.NumberOfWaysToArriveAtDestination;
+using DSAExperimentation.LeetCode.Solutions.PathWithMaximumProbability;
+using DSAExperimentation.LeetCode.Solutions.ReachableNodesInSubdividedGraph;
+using DSAExperimentation.LeetCode.Solutions.ShortestPathWithAtMostKConsecutiveIdenticalCharacters;
 using DSAExperimentation.LeetCode.Solutions.MinimumInversionCountInSubarraysOfFixedLength;
 using DSAExperimentation.LeetCode.Solutions.NumberOfLongestIncreasingSubsequence;
 using DSAExperimentation.LeetCode.Solutions.SubarraysDistinctElementSumOfSquaresII;
@@ -683,5 +695,17 @@ internal static class CuratedProblems
         typeof(PossibleBipartitionSolution),
         typeof(ReconstructItinerarySolution),
         typeof(ValidArrangementOfPairsSolution),
+        typeof(PathWithMaximumProbabilitySolution),
+        typeof(ReachableNodesInSubdividedGraphSolution),
+        typeof(NetworkRecoveryPathwaysSolution),
+        typeof(ModifyGraphEdgeWeightsSolution),
+        typeof(MinimumWeightedSubgraphWithTheRequiredPathsSolution),
+        typeof(NumberOfWaysToArriveAtDestinationSolution),
+        typeof(NumberOfRestrictedPathsFromFirstToLastNodeSolution),
+        typeof(MinimumTimeToReachDestinationInDirectedGraphSolution),
+        typeof(MinimumTimeToReachTargetWithLimitedPowerSolution),
+        typeof(MinimumCostToReachDestinationInTimeSolution),
+        typeof(ShortestPathWithAtMostKConsecutiveIdenticalCharactersSolution),
+        typeof(MinimumCostPathWithAlternatingDirectionsIIISolution),
     ];
 }
