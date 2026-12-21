@@ -158295,5 +158295,217 @@
         "DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Segment.SegmentTree\u00603"
       ]
     }
+  ],
+  "invariantAssurances": [
+    {
+      "witness": "BinaryTreeTopology",
+      "contract": "tree topology",
+      "realization": "Trusted",
+      "basis": "BinaryTreeNode\u0027s Left and Right are public and settable; the caller\u0027s precondition (D15)."
+    },
+    {
+      "witness": "RootedTreeTopology",
+      "contract": "tree topology",
+      "realization": "Trusted",
+      "basis": "RootedTreeNode.Children is public and mutable; validation lasts only until the first mutation."
+    },
+    {
+      "witness": "TrieTopology",
+      "contract": "tree topology",
+      "realization": "ConstructionPreserved",
+      "basis": "Nodes are created and attached only by the child store\u0027s walk; mutation takes over the promise."
+    },
+    {
+      "witness": "TrieNodeTopology",
+      "contract": "tree topology",
+      "realization": "ConstructionPreserved",
+      "basis": "The same node store makes every node with one incoming edge; public store mutation is the caller\u0027s."
+    },
+    {
+      "witness": "HeapArraySuccessors",
+      "contract": "tree successors",
+      "realization": "ConstructionPreserved",
+      "basis": "Children 2i\u002B1 and 2i\u002B2 below the captured Count cannot form a cycle or a second parent."
+    },
+    {
+      "witness": "DaryHeapSuccessors",
+      "contract": "tree successors",
+      "realization": "ConstructionPreserved",
+      "basis": "Children d*i\u002B1..d*i\u002Bd below the captured count are index arithmetic."
+    },
+    {
+      "witness": "SegmentTreeSuccessors",
+      "contract": "tree successors",
+      "realization": "ConstructionPreserved",
+      "basis": "Its layout is computed from the leaf count and descended only by the segment split."
+    },
+    {
+      "witness": "FenwickQueryTreeSuccessors",
+      "contract": "tree successors",
+      "realization": "ConstructionPreserved",
+      "basis": "Parent steps strictly decrease; the stopping position is never a vertex."
+    },
+    {
+      "witness": "FenwickUpdateTreeSuccessors",
+      "contract": "tree successors",
+      "realization": "ConstructionPreserved",
+      "basis": "Parent steps strictly increase; positions past the end are the roots."
+    },
+    {
+      "witness": "FenwickQueryTreeParent",
+      "contract": "parent step",
+      "realization": "ConstructionPreserved",
+      "basis": "Monotone index arithmetic makes acyclicity structural."
+    },
+    {
+      "witness": "FenwickUpdateTreeParent",
+      "contract": "parent step",
+      "realization": "ConstructionPreserved",
+      "basis": "Monotone index arithmetic makes acyclicity structural."
+    },
+    {
+      "witness": "HashedTrieSuccessors",
+      "contract": "tree successors",
+      "realization": "ConstructionPreserved",
+      "basis": "Nodes come from the trie\u0027s own child store; each has one incoming edge."
+    },
+    {
+      "witness": "QuadTreeOccurrenceSuccessors",
+      "contract": "tree successors",
+      "realization": "ConstructionPreserved",
+      "basis": "Occurrence identity by path; full-or-none is checked per access."
+    },
+    {
+      "witness": "QuadTreeSuccessors",
+      "contract": "tree successors",
+      "realization": "Trusted",
+      "basis": "Hand-built QuadTreeNode\u0027s full-or-none shape is checked per access, not frozen."
+    },
+    {
+      "witness": "BinaryTreeForm",
+      "contract": "DAG topology",
+      "realization": "Validated",
+      "basis": "Validated and copied once into arrays unreachable through its API."
+    },
+    {
+      "witness": "BinaryTreeFormSuccessors",
+      "contract": "DAG successors",
+      "realization": "Validated",
+      "basis": "Reads the validated, unexposed form arrays."
+    },
+    {
+      "witness": "BinaryTreeFormTreeSuccessors",
+      "contract": "tree successors",
+      "realization": "Validated",
+      "basis": "Reads the validated, unexposed form arrays."
+    },
+    {
+      "witness": "BinaryTreeFormDagSuccessors",
+      "contract": "DAG successors",
+      "realization": "Validated",
+      "basis": "Reads the validated, unexposed form arrays."
+    },
+    {
+      "witness": "ParentArraySuccessors",
+      "contract": "tree successors",
+      "realization": "Validated",
+      "basis": "Validates the array at construction, then builds child tables never exposed for writing."
+    },
+    {
+      "witness": "BoundedTree",
+      "contract": "tree topology",
+      "realization": "Validated",
+      "basis": "Validated at construction over state with no mutation surface."
+    },
+    {
+      "witness": "BoundedTreeSuccessors",
+      "contract": "tree successors",
+      "realization": "Validated",
+      "basis": "Reads the validated bounded tree."
+    },
+    {
+      "witness": "BoundedTreeAsRightToLeftTree",
+      "contract": "tree successors",
+      "realization": "Validated",
+      "basis": "Reads the validated bounded tree in reversed child order."
+    },
+    {
+      "witness": "BoundedTreeAsRightToLeftBinaryTree",
+      "contract": "tree successors",
+      "realization": "Validated",
+      "basis": "Reads the validated binary bounded tree in reversed child order."
+    },
+    {
+      "witness": "RightToLeftBinaryTree",
+      "contract": "tree successors",
+      "realization": "Validated",
+      "basis": "Validated at construction over state with no mutation surface."
+    },
+    {
+      "witness": "PositionalDag",
+      "contract": "DAG topology",
+      "realization": "Validated",
+      "basis": "Validated at construction over state with no mutation surface."
+    },
+    {
+      "witness": "PositionalDagSuccessors",
+      "contract": "DAG successors",
+      "realization": "Validated",
+      "basis": "Reads the validated positional DAG."
+    },
+    {
+      "witness": "PositionalGraphAsRightToLeftBinaryTree",
+      "contract": "tree successors",
+      "realization": "Validated",
+      "basis": "Validated tree check over the graph\u0027s immutable relation."
+    },
+    {
+      "witness": "PositionalDagAsRightToLeftBinaryTree",
+      "contract": "tree successors",
+      "realization": "Validated",
+      "basis": "Validated tree check over the DAG\u0027s validated relation."
+    },
+    {
+      "witness": "StaticTreeSuccessors",
+      "contract": "tree successors",
+      "realization": "Inherited",
+      "basis": "Adds no check; carries the wrapped topology\u0027s realization."
+    },
+    {
+      "witness": "StaticDagSuccessors",
+      "contract": "DAG successors",
+      "realization": "Inherited",
+      "basis": "Adds no check; carries the wrapped topology\u0027s realization."
+    },
+    {
+      "witness": "SlotTreeSuccessors",
+      "contract": "tree successors",
+      "realization": "Inherited",
+      "basis": "Adds no check; carries the slots source\u0027s realization."
+    },
+    {
+      "witness": "SlotTreeAsBinaryTree",
+      "contract": "tree successors",
+      "realization": "Inherited",
+      "basis": "Adds no check; carries the slots source\u0027s realization."
+    },
+    {
+      "witness": "SlotTreeAsRightToLeftBinaryTree",
+      "contract": "tree successors",
+      "realization": "Inherited",
+      "basis": "Adds no check; carries the slots source\u0027s realization."
+    },
+    {
+      "witness": "RestrictedPathSuccessors",
+      "contract": "DAG successors",
+      "realization": "ConstructionPreserved",
+      "basis": "Built frozen after one Dijkstra run; every edge strictly decreases Dist."
+    },
+    {
+      "witness": "WaysSuccessors",
+      "contract": "DAG successors",
+      "realization": "ConstructionPreserved",
+      "basis": "Built frozen after one Dijkstra run; every edge strictly decreases Dist."
+    }
   ]
 }

@@ -53,7 +53,12 @@ internal static class KnowledgeExport
                     SpecializationKindText.Of(record.Kind),
                     record.Evidence.FullName ?? record.Evidence.Name,
                     [.. record.FromImplementations.Select(end => end.Identity)],
-                    [.. record.ToImplementations.Select(end => end.Identity)]))]);
+                    [.. record.ToImplementations.Select(end => end.Identity)]))],
+            InvariantAssurances: [.. InvariantAssuranceCatalog.All.Select(record => new ExportedInvariantAssurance(
+                record.Witness,
+                record.Contract,
+                record.Realization.ToString(),
+                record.Basis))]);
 
         var json = JsonSerializer.Serialize(model, Options).Replace("\r\n", LearningConstants.LineFeed, StringComparison.Ordinal);
         return json + LearningConstants.LineFeed;
@@ -83,7 +88,8 @@ internal static class KnowledgeExport
         int SchemaVersion,
         IReadOnlyList<ExportedConcept> Concepts,
         IReadOnlyList<ExportedRelationship> Relationships,
-        IReadOnlyList<ExportedSpecialization> Specializations);
+        IReadOnlyList<ExportedSpecialization> Specializations,
+        IReadOnlyList<ExportedInvariantAssurance> InvariantAssurances);
 
     private sealed record ExportedConcept(
         string Id,
@@ -104,4 +110,10 @@ internal static class KnowledgeExport
         string Evidence,
         IReadOnlyList<string> FromImplementations,
         IReadOnlyList<string> ToImplementations);
+
+    private sealed record ExportedInvariantAssurance(
+        string Witness,
+        string Contract,
+        string Realization,
+        string Basis);
 }

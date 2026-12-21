@@ -999,7 +999,10 @@ precondition):
 §21.7's table is the authoritative list of the remaining witnesses — `DaryHeapSuccessors`,
 `BoundedTree`, `RightToLeftBinaryTree`, `PositionalDag`, their right-to-left configurations,
 `QuadTreeSuccessors`, `QuadTreeOccurrenceSuccessors`, the parent steps and the adapters — each under
-one of the same three realizations.
+one of the same three realizations. The same distinction is structured metadata in the Learning
+model (`InvariantAssuranceCatalog`), checked by reflection against every concrete tree/DAG witness
+and published as `invariantAssurances` in `knowledge-model.json` (§21.8); adapters record that they
+inherit the realization of what they wrap.
 
 `LruCache`/`LfuCache` sit in `Mechanisms/Caches/` and `Mechanisms/Caches/` beside
 `Mechanisms/Caches/ICache.cs`, which both implement; §17.6b says why they are mechanisms rather than
