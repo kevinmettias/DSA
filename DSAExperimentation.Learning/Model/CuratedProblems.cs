@@ -134,6 +134,18 @@ using DSAExperimentation.LeetCode.Solutions.ParallelCoursesII;
 using DSAExperimentation.LeetCode.Solutions.ShoppingOffers;
 using DSAExperimentation.LeetCode.Solutions.SplitArrayWithSameAverage;
 using DSAExperimentation.LeetCode.Solutions.TheScoreOfStudentsSolvingMathExpression;
+using DSAExperimentation.LeetCode.Solutions.CountAllValidPickupAndDeliveryOptions;
+using DSAExperimentation.LeetCode.Solutions.CountNoZeroPairsThatSumToN;
+using DSAExperimentation.LeetCode.Solutions.FindNthSmallestIntegerWithKOneBits;
+using DSAExperimentation.LeetCode.Solutions.FindTheNumberOfSubsequencesWithEqualGcd;
+using DSAExperimentation.LeetCode.Solutions.MaximizeTheNumberOfPartitionsAfterOperations;
+using DSAExperimentation.LeetCode.Solutions.MaximumAndSumOfArray;
+using DSAExperimentation.LeetCode.Solutions.MaximumProfitFromValidTopologicalOrderInDag;
+using DSAExperimentation.LeetCode.Solutions.MinimumIncrementsForTargetMultiplesInAnArray;
+using DSAExperimentation.LeetCode.Solutions.MinimumNumberOfWorkSessionsToFinishTheTasks;
+using DSAExperimentation.LeetCode.Solutions.NumberOfSetsOfKNonOverlappingLineSegments;
+using DSAExperimentation.LeetCode.Solutions.PalindromePartitioningIV;
+using DSAExperimentation.LeetCode.Solutions.SmallestSufficientTeam;
 using DSAExperimentation.LeetCode.Solutions.IPO;
 using DSAExperimentation.LeetCode.Solutions.KClosestPointsToOrigin;
 using DSAExperimentation.LeetCode.Solutions.KthLargestElement;
@@ -311,5 +323,17 @@ internal static class CuratedProblems
         typeof(ShoppingOffersSolution),
         typeof(SplitArrayWithSameAverageSolution),
         typeof(TheScoreOfStudentsSolvingMathExpressionSolution),
+        typeof(CountAllValidPickupAndDeliveryOptionsSolution),
+        typeof(CountNoZeroPairsThatSumToNSolution),
+        typeof(FindNthSmallestIntegerWithKOneBitsSolution),
+        typeof(FindTheNumberOfSubsequencesWithEqualGcdSolution),
+        typeof(MaximizeTheNumberOfPartitionsAfterOperationsSolution),
+        typeof(MaximumAndSumOfArraySolution),
+        typeof(MaximumProfitFromValidTopologicalOrderInDagSolution),
+        typeof(MinimumIncrementsForTargetMultiplesInAnArraySolution),
+        typeof(MinimumNumberOfWorkSessionsToFinishTheTasksSolution),
+        typeof(NumberOfSetsOfKNonOverlappingLineSegmentsSolution),
+        typeof(PalindromePartitioningIVSolution),
+        typeof(SmallestSufficientTeamSolution),
     ];
 }

@@ -643,6 +643,14 @@ strategies whose code reaches it, or both.
   - constraints: 2 <= locations.length <= 100; 1 <= locations[i] <= 10^9; All integers in locations are distinct.; 0 <= start, finish < locations.length; 1 <= fuel <= 200
   - `CountRoutesByMemoizedRecurrence` [no role] — judged 60, differential 0, execution only 0, not applicable 0, skipped 36, failed 0
 
+- **[Count All Valid Pickup and Delivery Options](../Problems/count-all-valid-pickup-and-delivery-options.md)** (`count-all-valid-pickup-and-delivery-options`)
+  - constraints: 1 <= n <= 500
+  - `CountOrdersByMemoizedRecurrence` [no role] — judged 32, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Count No-Zero Pairs That Sum to N](../Problems/count-no-zero-pairs-that-sum-to-n.md)** (`count-no-zero-pairs-that-sum-to-n`)
+  - constraints: 2 <= n <= 10^15
+  - `CountPairsByMemoizedDigitDp` [no role] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 - **[Count Sequences to K](../Problems/count-sequences-to-k.md)** (`count-sequences-to-k`)
   - constraints: 1 <= nums.length <= 19; 1 <= nums[i] <= 6; 1 <= k <= 10^15
   - `CountSequencesByPrimeExponentMemo` [no role] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
@@ -691,6 +699,10 @@ strategies whose code reaches it, or both.
   - constraints: s1.length == n; s2.length == n; s1 <= s2; 1 <= n <= 500; 1 <= evil.length <= 50; All strings consist of lowercase English letters.
   - `CountGoodStringsByAutomatonDigitDp` [no role] — judged 21, differential 0, execution only 0, not applicable 0, skipped 8, failed 0
 
+- **[Find Nth Smallest Integer With K One Bits](../Problems/find-nth-smallest-integer-with-k-one-bits.md)** (`find-nth-smallest-integer-with-k-one-bits`)
+  - constraints: 1 <= n <= 2^50; 1 <= k <= 50; The answer is strictly less than 2^50.
+  - `NthSmallestByMemoizedBinomialSelection` [no role] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 - **[Find Number of Ways to Reach the K-th Stair](../Problems/find-number-of-ways-to-reach-the-k-th-stair.md)** (`find-number-of-ways-to-reach-the-k-th-stair`)
   - constraints: 0 <= k <= 10^9
   - `WaysByMemoizedRecurrence` [no role] — judged 78, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
@@ -702,6 +714,10 @@ strategies whose code reaches it, or both.
 - **[Find the Number of Possible Ways for an Event](../Problems/find-the-number-of-possible-ways-for-an-event.md)** (`find-the-number-of-possible-ways-for-an-event`)
   - constraints: 1 <= n, x, y <= 1000
   - `NumberOfWaysByStagePartitionMemo` [no role] — judged 91, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Find the Number of Subsequences With Equal GCD](../Problems/find-the-number-of-subsequences-with-equal-gcd.md)** (`find-the-number-of-subsequences-with-equal-gcd`)
+  - constraints: 1 <= nums.length <= 200; 1 <= nums[i] <= 200
+  - `CountPairsByGcdMemoization` [no role] — judged 82, differential 0, execution only 0, not applicable 0, skipped 17, failed 0
 
 - **[Find the Shortest Superstring](../Problems/find-the-shortest-superstring.md)** (`find-the-shortest-superstring`)
   - constraints: 1 <= words.length <= 12; 1 <= words[i].length <= 20; words[i] consists of lowercase English letters.; All the strings of words are unique.
@@ -755,6 +771,14 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= n <= 14; n - 1 <= edges.length <= n * (n - 1) / 2; edges[i] == [ui, vi]; 0 <= ui, vi <= n - 1; ui != vi; label.length == n; label consists of lowercase English letters.; There are no duplicate edges.
   - `LongestPalindromeByBitmaskMemo` [no role] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+- **[Maximize the Number of Partitions After Operations](../Problems/maximize-the-number-of-partitions-after-operations.md)** (`maximize-the-number-of-partitions-after-operations`)
+  - constraints: 1 <= s.length <= 10^4; s consists only of lowercase English letters.; 1 <= k <= 26
+  - `MaxPartitionsByBitmaskMemo` [no role] — judged 113, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Maximum AND Sum of Array](../Problems/maximum-and-sum-of-array.md)** (`maximum-and-sum-of-array`)
+  - constraints: n == nums.length; 1 <= numSlots <= 9; 1 <= n <= 2 * numSlots; 1 <= nums[i] <= 15
+  - `MaximumAndSumByMemoizedBitmask` [no role] — judged 19, differential 0, execution only 0, not applicable 0, skipped 66, failed 0
+
 - **[Maximum Compatibility Score Sum](../Problems/maximum-compatibility-score-sum.md)** (`maximum-compatibility-score-sum`)
   - constraints: m == students.length == mentors.length; n == students[i].length == mentors[j].length; 1 <= m, n <= 8; students[i][k] is either 0 or 1.; mentors[j][k] is either 0 or 1.
   - `MaxCompatibilitySumByMemoizedBitmask` [no role] — judged 68, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
@@ -770,6 +794,10 @@ strategies whose code reaches it, or both.
 - **[Maximum Points After Collecting Coins From All Nodes](../Problems/maximum-points-after-collecting-coins-from-all-nodes.md)** (`maximum-points-after-collecting-coins-from-all-nodes`)
   - constraints: n == coins.length; 2 <= n <= 10^5; 0 <= coins[i] <= 10^4; edges.length == n - 1; 0 <= edges[i][0], edges[i][1] < n; 0 <= k <= 10^4
   - `MaxPointsByMemoizedRecursion` [no role] — judged 50, differential 0, execution only 0, not applicable 0, skipped 5, failed 0
+
+- **[Maximum Profit from Valid Topological Order in DAG](../Problems/maximum-profit-from-valid-topological-order-in-dag.md)** (`maximum-profit-from-valid-topological-order-in-dag`)
+  - constraints: 1 <= n == score.length <= 22; 1 <= score[i] <= 10^5; 0 <= edges.length <= n * (n - 1) / 2; edges[i] == [ui, vi] denotes a directed edge from ui to vi.; 0 <= ui, vi < n; ui != vi; The input graph is guaranteed to be a DAG.; There are no duplicate edges.
+  - `MaxProfitByBitmaskMemoization` [no role] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Min Cost Climbing Stairs](../Problems/min-cost-climbing-stairs.md)** (`min-cost-climbing-stairs`)
   - constraints: 2 <= cost.length <= 1000; 0 <= cost[i] <= 999
@@ -787,6 +815,10 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= k <= nums.length <= 16; nums.length is divisible by k; 1 <= nums[i] <= nums.length
   - `MinimumIncompatibilityByMemoizedRecursion` [no role] — judged 18, differential 0, execution only 0, not applicable 0, skipped 73, failed 0
 
+- **[Minimum Increments for Target Multiples in an Array](../Problems/minimum-increments-for-target-multiples-in-an-array.md)** (`minimum-increments-for-target-multiples-in-an-array`)
+  - constraints: 1 <= nums.length <= 5 * 10^4; 1 <= target.length <= 4; target.length <= nums.length; 1 <= nums[i], target[i] <= 10^4
+  - `MinIncrementsByMemoizedBitmaskDp` [no role] — judged 155, differential 0, execution only 0, not applicable 0, skipped 2, failed 0
+
 - **[Minimum Number of Days to Eat N Oranges](../Problems/minimum-number-of-days-to-eat-n-oranges.md)** (`minimum-number-of-days-to-eat-n-oranges`)
   - constraints: 1 <= n <= 2 * 10^9
   - `MinDaysByMemoizedRecurrence` [no role] — judged 232, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
@@ -794,6 +826,10 @@ strategies whose code reaches it, or both.
 - **[Minimum Number of Operations to Make X and Y Equal](../Problems/minimum-number-of-operations-to-make-x-and-y-equal.md)** (`minimum-number-of-operations-to-make-x-and-y-equal`)
   - constraints: 1 <= x, y <= 10^4
   - `MinOperationsByMemoizedReduce` [no role] — judged 133, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Minimum Number of Work Sessions to Finish the Tasks](../Problems/minimum-number-of-work-sessions-to-finish-the-tasks.md)** (`minimum-number-of-work-sessions-to-finish-the-tasks`)
+  - constraints: n == tasks.length; 1 <= n <= 14; 1 <= tasks[i] <= 10; max(tasks[i]) <= sessionTime <= 15
+  - `MinSessionsByMemoizedBitmaskDp` [no role] — judged 95, differential 0, execution only 0, not applicable 0, skipped 16, failed 0
 
 - **[Minimum Score Triangulation of Polygon](../Problems/minimum-score-triangulation-of-polygon.md)** (`minimum-score-triangulation-of-polygon`)
   - constraints: n == values.length; 3 <= n <= 50; 1 <= values[i] <= 100
@@ -835,6 +871,10 @@ strategies whose code reaches it, or both.
   - constraints: 0 <= k < n <= goal <= 100
   - `CountMusicPlaylistsByMemoizedRecurrence` [no role] — judged 88, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+- **[Number of Sets of K Non-Overlapping Line Segments](../Problems/number-of-sets-of-k-non-overlapping-line-segments.md)** (`number-of-sets-of-k-non-overlapping-line-segments`)
+  - constraints: 2 <= n <= 1000; 1 <= k <= n-1
+  - `NumberOfSetsByMemoizedPascal` [no role] — judged 58, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 - **[Number of Ways of Cutting a Pizza](../Problems/number-of-ways-of-cutting-a-pizza.md)** (`number-of-ways-of-cutting-a-pizza`)
   - constraints: 1 <= rows, cols <= 50; rows == pizza.length; cols == pizza[i].length; 1 <= k <= 10; pizza consists of characters 'A' and '.' only.
   - `CountWaysByMemoizedRecursion` [no role] — judged 70, differential 0, execution only 0, not applicable 0, skipped 2, failed 0
@@ -867,6 +907,10 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= k <= s.length <= 100.; s only contains lowercase English letters.
   - `MinChangesByMemoizedRecurrence` [no role] — judged 89, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+- **[Palindrome Partitioning IV](../Problems/palindrome-partitioning-iv.md)** (`palindrome-partitioning-iv`)
+  - constraints: 3 <= s.length <= 2000; s​​​​​​ consists only of lowercase English letters.
+  - `CanPartitionIntoThreePalindromesByMemoizedRecurrence` [no role] — judged 165, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 - **[Parallel Courses II](../Problems/parallel-courses-ii.md)** (`parallel-courses-ii`)
   - constraints: 1 <= n <= 15; 1 <= k <= n; 0 <= relations.length <= n * (n-1) / 2; relations[i].length == 2; 1 <= prevCoursei, nextCoursei <= n; prevCoursei != nextCoursei; All the pairs [prevCoursei, nextCoursei] are unique.; The given graph is a directed acyclic graph.
   - `MinNumberOfSemestersByMemoizedRecursion` [no role] — judged 92, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
@@ -894,6 +938,10 @@ strategies whose code reaches it, or both.
 - **[Shopping Offers](../Problems/shopping-offers.md)** (`shopping-offers`)
   - constraints: n == price.length == needs.length; 1 <= n <= 6; 0 <= price[i], needs[i] <= 10; 1 <= special.length <= 100; special[i].length == n + 1; 0 <= special[i][j] <= 50; The input is generated that at least one of special[i][j] is non-zero for 0 <= j <= n - 1.
   - `MinCostByMemoizedDfs` [no role] — judged 51, differential 0, execution only 0, not applicable 0, skipped 39, failed 0
+
+- **[Smallest Sufficient Team](../Problems/smallest-sufficient-team.md)** (`smallest-sufficient-team`)
+  - constraints: 1 <= req_skills.length <= 16; 1 <= req_skills[i].length <= 16; req_skills[i] consists of lowercase English letters.; All the strings of req_skills are unique.; 1 <= people.length <= 60; 0 <= people[i].length <= 16; 1 <= people[i][j].length <= 16; people[i][j] consists of lowercase English letters.; All the strings of people[i] are unique.; Every skill in people[i] is a skill in req_skills.; It is guaranteed a sufficient team exists.
+  - `SmallestTeamByMemoizedBitmask` [no role] — judged 64, differential 0, execution only 0, not applicable 0, skipped 8, failed 0
 
 - **[Soup Servings](../Problems/soup-servings.md)** (`soup-servings`)
   - constraints: 0 <= n <= 10^9

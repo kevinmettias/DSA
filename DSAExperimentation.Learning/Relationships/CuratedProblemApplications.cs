@@ -134,6 +134,18 @@ using DSAExperimentation.LeetCode.Solutions.ParallelCoursesII;
 using DSAExperimentation.LeetCode.Solutions.ShoppingOffers;
 using DSAExperimentation.LeetCode.Solutions.SplitArrayWithSameAverage;
 using DSAExperimentation.LeetCode.Solutions.TheScoreOfStudentsSolvingMathExpression;
+using DSAExperimentation.LeetCode.Solutions.CountAllValidPickupAndDeliveryOptions;
+using DSAExperimentation.LeetCode.Solutions.CountNoZeroPairsThatSumToN;
+using DSAExperimentation.LeetCode.Solutions.FindNthSmallestIntegerWithKOneBits;
+using DSAExperimentation.LeetCode.Solutions.FindTheNumberOfSubsequencesWithEqualGcd;
+using DSAExperimentation.LeetCode.Solutions.MaximizeTheNumberOfPartitionsAfterOperations;
+using DSAExperimentation.LeetCode.Solutions.MaximumAndSumOfArray;
+using DSAExperimentation.LeetCode.Solutions.MaximumProfitFromValidTopologicalOrderInDag;
+using DSAExperimentation.LeetCode.Solutions.MinimumIncrementsForTargetMultiplesInAnArray;
+using DSAExperimentation.LeetCode.Solutions.MinimumNumberOfWorkSessionsToFinishTheTasks;
+using DSAExperimentation.LeetCode.Solutions.NumberOfSetsOfKNonOverlappingLineSegments;
+using DSAExperimentation.LeetCode.Solutions.PalindromePartitioningIV;
+using DSAExperimentation.LeetCode.Solutions.SmallestSufficientTeam;
 using DSAExperimentation.LeetCode.Solutions.IPO;
 using DSAExperimentation.LeetCode.Solutions.KClosestPointsToOrigin;
 using DSAExperimentation.LeetCode.Solutions.KthLargestElement;
@@ -566,6 +578,42 @@ internal static class CuratedProblemApplications
 
     private const string ScoreOfStudentsSource =
         "DSAExperimentation.LeetCode.Solutions/TheScoreOfStudentsSolvingMathExpression/TheScoreOfStudentsSolvingMathExpressionSolution.cs";
+
+    private const string PickupDeliverySource =
+        "DSAExperimentation.LeetCode.Solutions/CountAllValidPickupAndDeliveryOptions/CountAllValidPickupAndDeliveryOptionsSolution.cs";
+
+    private const string NoZeroPairsSource =
+        "DSAExperimentation.LeetCode.Solutions/CountNoZeroPairsThatSumToN/CountNoZeroPairsThatSumToNSolution.cs";
+
+    private const string NthSmallestKOneBitsSource =
+        "DSAExperimentation.LeetCode.Solutions/FindNthSmallestIntegerWithKOneBits/FindNthSmallestIntegerWithKOneBitsSolution.cs";
+
+    private const string EqualGcdSubsequencesSource =
+        "DSAExperimentation.LeetCode.Solutions/FindTheNumberOfSubsequencesWithEqualGcd/FindTheNumberOfSubsequencesWithEqualGcdSolution.cs";
+
+    private const string MaximizePartitionsSource =
+        "DSAExperimentation.LeetCode.Solutions/MaximizeTheNumberOfPartitionsAfterOperations/MaximizeTheNumberOfPartitionsAfterOperationsSolution.cs";
+
+    private const string MaximumAndSumSource =
+        "DSAExperimentation.LeetCode.Solutions/MaximumAndSumOfArray/MaximumAndSumOfArraySolution.cs";
+
+    private const string TopologicalProfitSource =
+        "DSAExperimentation.LeetCode.Solutions/MaximumProfitFromValidTopologicalOrderInDag/MaximumProfitFromValidTopologicalOrderInDagSolution.cs";
+
+    private const string TargetMultiplesIncrementsSource =
+        "DSAExperimentation.LeetCode.Solutions/MinimumIncrementsForTargetMultiplesInAnArray/MinimumIncrementsForTargetMultiplesInAnArraySolution.cs";
+
+    private const string WorkSessionsSource =
+        "DSAExperimentation.LeetCode.Solutions/MinimumNumberOfWorkSessionsToFinishTheTasks/MinimumNumberOfWorkSessionsToFinishTheTasksSolution.cs";
+
+    private const string LineSegmentsSetsSource =
+        "DSAExperimentation.LeetCode.Solutions/NumberOfSetsOfKNonOverlappingLineSegments/NumberOfSetsOfKNonOverlappingLineSegmentsSolution.cs";
+
+    private const string PalindromePartitioningIVSource =
+        "DSAExperimentation.LeetCode.Solutions/PalindromePartitioningIV/PalindromePartitioningIVSolution.cs";
+
+    private const string SmallestSufficientTeamSource =
+        "DSAExperimentation.LeetCode.Solutions/SmallestSufficientTeam/SmallestSufficientTeamSolution.cs";
 
     private const string HouseRobberIISource =
         "DSAExperimentation.LeetCode.Solutions/HouseRobberII/HouseRobberIISolution.cs";
@@ -1314,6 +1362,63 @@ internal static class CuratedProblemApplications
                 nameof(TheScoreOfStudentsSolvingMathExpressionSolution.ScoreOfStudentsByMemoizedIntervals)),
             MemoizedRecurrence.DictionaryStates,
             ScoreOfStudentsSource),
+        Memoized(
+            (typeof(CountAllValidPickupAndDeliveryOptionsSolution),
+                nameof(CountAllValidPickupAndDeliveryOptionsSolution.CountOrdersByMemoizedRecurrence)),
+            MemoizedRecurrence.DictionaryStates,
+            PickupDeliverySource),
+        Memoized(
+            (typeof(CountNoZeroPairsThatSumToNSolution), nameof(CountNoZeroPairsThatSumToNSolution.CountPairsByMemoizedDigitDp)),
+            MemoizedRecurrence.DictionaryStates,
+            NoZeroPairsSource),
+        Memoized(
+            (typeof(FindNthSmallestIntegerWithKOneBitsSolution),
+                nameof(FindNthSmallestIntegerWithKOneBitsSolution.NthSmallestByMemoizedBinomialSelection)),
+            MemoizedRecurrence.DictionaryStates,
+            NthSmallestKOneBitsSource),
+        Memoized(
+            (typeof(FindTheNumberOfSubsequencesWithEqualGcdSolution),
+                nameof(FindTheNumberOfSubsequencesWithEqualGcdSolution.CountPairsByGcdMemoization)),
+            MemoizedRecurrence.DictionaryStates,
+            EqualGcdSubsequencesSource),
+        Memoized(
+            (typeof(MaximizeTheNumberOfPartitionsAfterOperationsSolution),
+                nameof(MaximizeTheNumberOfPartitionsAfterOperationsSolution.MaxPartitionsByBitmaskMemo)),
+            MemoizedRecurrence.DictionaryStates,
+            MaximizePartitionsSource),
+        Memoized(
+            (typeof(MaximumAndSumOfArraySolution), nameof(MaximumAndSumOfArraySolution.MaximumAndSumByMemoizedBitmask)),
+            MemoizedRecurrence.DictionaryStates,
+            MaximumAndSumSource),
+        Memoized(
+            (typeof(MaximumProfitFromValidTopologicalOrderInDagSolution),
+                nameof(MaximumProfitFromValidTopologicalOrderInDagSolution.MaxProfitByBitmaskMemoization)),
+            MemoizedRecurrence.DictionaryStates,
+            TopologicalProfitSource),
+        Memoized(
+            (typeof(MinimumIncrementsForTargetMultiplesInAnArraySolution),
+                nameof(MinimumIncrementsForTargetMultiplesInAnArraySolution.MinIncrementsByMemoizedBitmaskDp)),
+            MemoizedRecurrence.DictionaryStates,
+            TargetMultiplesIncrementsSource),
+        Memoized(
+            (typeof(MinimumNumberOfWorkSessionsToFinishTheTasksSolution),
+                nameof(MinimumNumberOfWorkSessionsToFinishTheTasksSolution.MinSessionsByMemoizedBitmaskDp)),
+            MemoizedRecurrence.DictionaryStates,
+            WorkSessionsSource),
+        Memoized(
+            (typeof(NumberOfSetsOfKNonOverlappingLineSegmentsSolution),
+                nameof(NumberOfSetsOfKNonOverlappingLineSegmentsSolution.NumberOfSetsByMemoizedPascal)),
+            MemoizedRecurrence.DictionaryStates,
+            LineSegmentsSetsSource),
+        Memoized(
+            (typeof(PalindromePartitioningIVSolution),
+                nameof(PalindromePartitioningIVSolution.CanPartitionIntoThreePalindromesByMemoizedRecurrence)),
+            MemoizedRecurrence.DictionaryStates,
+            PalindromePartitioningIVSource),
+        Memoized(
+            (typeof(SmallestSufficientTeamSolution), nameof(SmallestSufficientTeamSolution.SmallestTeamByMemoizedBitmask)),
+            MemoizedRecurrence.DictionaryStates,
+            SmallestSufficientTeamSource),
 
         Relationship.ReducesTo(
             (typeof(ReplaceWordsSolution), nameof(ReplaceWordsSolution.ReplaceByTrieWalk)),

@@ -160,6 +160,18 @@ using DSAExperimentation.LeetCode.Solutions.ParallelCoursesII;
 using DSAExperimentation.LeetCode.Solutions.ShoppingOffers;
 using DSAExperimentation.LeetCode.Solutions.SplitArrayWithSameAverage;
 using DSAExperimentation.LeetCode.Solutions.TheScoreOfStudentsSolvingMathExpression;
+using DSAExperimentation.LeetCode.Solutions.CountAllValidPickupAndDeliveryOptions;
+using DSAExperimentation.LeetCode.Solutions.CountNoZeroPairsThatSumToN;
+using DSAExperimentation.LeetCode.Solutions.FindNthSmallestIntegerWithKOneBits;
+using DSAExperimentation.LeetCode.Solutions.FindTheNumberOfSubsequencesWithEqualGcd;
+using DSAExperimentation.LeetCode.Solutions.MaximizeTheNumberOfPartitionsAfterOperations;
+using DSAExperimentation.LeetCode.Solutions.MaximumAndSumOfArray;
+using DSAExperimentation.LeetCode.Solutions.MaximumProfitFromValidTopologicalOrderInDag;
+using DSAExperimentation.LeetCode.Solutions.MinimumIncrementsForTargetMultiplesInAnArray;
+using DSAExperimentation.LeetCode.Solutions.MinimumNumberOfWorkSessionsToFinishTheTasks;
+using DSAExperimentation.LeetCode.Solutions.NumberOfSetsOfKNonOverlappingLineSegments;
+using DSAExperimentation.LeetCode.Solutions.PalindromePartitioningIV;
+using DSAExperimentation.LeetCode.Solutions.SmallestSufficientTeam;
 
 namespace DSAExperimentation.Learning.Model;
 
@@ -1023,6 +1035,54 @@ internal static class ProblemSpecializations
             typeof(TheScoreOfStudentsSolvingMathExpressionSolution),
             "achievable(left, right) = set union over every split of left operator right combinations",
             "Compute every parenthesization's value to grade student answers"),
+        MemoizedEntry(
+            typeof(CountAllValidPickupAndDeliveryOptionsSolution),
+            "orders(n) = orders(n - 1) × n × (2n - 1)",
+            "Count pickup-delivery sequences where each pickup precedes its delivery"),
+        MemoizedEntry(
+            typeof(CountNoZeroPairsThatSumToNSolution),
+            "count(position, carry, aliveA, aliveB) = sum over digit placements matching the target column with carry",
+            "Count ordered no-zero-digit pairs summing to a target by digit DP"),
+        MemoizedEntry(
+            typeof(FindNthSmallestIntegerWithKOneBitsSolution),
+            "C(n, k) = C(n - 1, k - 1) + C(n - 1, k), then unrank the requested subset of k bit positions",
+            "Construct the requested k-one-bit integer by binomial unranking"),
+        MemoizedEntry(
+            typeof(FindTheNumberOfSubsequencesWithEqualGcdSolution),
+            "count(index, gcd1, gcd2) = skip + join first + join second, counting equal non-empty final GCDs",
+            "Count ordered disjoint subsequence pairs whose GCDs are equal"),
+        MemoizedEntry(
+            typeof(MaximizeTheNumberOfPartitionsAfterOperationsSolution),
+            "partitions(position, mask, changeAvailable) = max over keeping or replacing the next letter, starting a new partition past distinctLimit",
+            "Maximize partitions of at most distinctLimit distinct characters with one allowed replacement"),
+        MemoizedEntry(
+            typeof(MaximumAndSumOfArraySolution),
+            "best(slot, usedMask) = max over placing zero, one, or two unused elements in slot of (slot AND value) plus best(slot + 1, newMask)",
+            "Assign elements to numbered slots of capacity two maximizing AND sums"),
+        MemoizedEntry(
+            typeof(MaximumProfitFromValidTopologicalOrderInDagSolution),
+            "profit(mask) = max over placeable nodes of score[node] × (placed + 1) + profit(mask | bit)",
+            "Choose a topological order maximizing score × position"),
+        MemoizedEntry(
+            typeof(MinimumIncrementsForTargetMultiplesInAnArraySolution),
+            "cost(index, covered) = min over skipping or raising nums[index] to a subset LCM covering those targets",
+            "Cover every target multiple by minimum total increments of nums elements"),
+        MemoizedEntry(
+            typeof(MinimumNumberOfWorkSessionsToFinishTheTasksSolution),
+            "sessions(remaining) = 1 + min over feasible subsets of sessions(remaining minus subset)",
+            "Pack tasks into the fewest sessions of bounded total duration"),
+        MemoizedEntry(
+            typeof(NumberOfSetsOfKNonOverlappingLineSegmentsSolution),
+            "C(n, k) = C(n - 1, k - 1) + C(n - 1, k), answering C(pointCount + segmentCount - 1, 2 × segmentCount)",
+            "Count non-overlapping segment sets through stars-and-bars binomial selection"),
+        MemoizedEntry(
+            typeof(PalindromePartitioningIVSolution),
+            "canSplit(position, partitionsLeft) = exists palindromic prefix leaving canSplit(end, partitionsLeft - 1)",
+            "Decide whether the string splits into exactly three palindromes"),
+        MemoizedEntry(
+            typeof(SmallestSufficientTeamSolution),
+            "team(missing) = min over people covering the lowest missing skill of that person plus team(missing minus their skills)",
+            "Cover all required skills with the fewest people"),
     ];
 
     internal static ProblemSpecialization? Of(Type solutionType) =>
