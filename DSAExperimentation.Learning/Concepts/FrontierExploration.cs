@@ -91,4 +91,13 @@ internal sealed record FrontierExploration : Concept
         Title = "Furthest-reach bound",
         Change = "each reachable index extends the furthest reachable position, and the scan succeeds only if the frontier never falls short of the next index",
     };
+
+    // In a directed acyclic graph, vertices with no incoming edges are exactly the minimal
+    // set from which every vertex is reachable, identified by marking all edge targets.
+    public static Variation SourceVerticesOfDag { get; } = new()
+    {
+        Concept = typeof(FrontierExploration),
+        Title = "Source vertices of a DAG",
+        Change = "marking every edge target leaves the zero-indegree vertices, which are exactly the minimal set from which a DAG is fully reachable",
+    };
 }

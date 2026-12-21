@@ -104,4 +104,13 @@ internal sealed record AdversarialSearch : Concept
         Title = "Sorted-turn greedy",
         Change = "items are sorted by the combined value their owner would gain and their opponent would be denied, then claimed alternately in that order",
     };
+
+    // Every turn consumes a fixed resource combination, so the total number of affordable turns
+    // is fixed by the piles and the winner follows from turn parity alone.
+    public static Variation DeterministicTurnParity { get; } = new()
+    {
+        Concept = typeof(AdversarialSearch),
+        Title = "Deterministic turn parity",
+        Change = "each turn consumes a fixed combination of resources, so the affordable turn count is fixed and its parity decides the winner",
+    };
 }

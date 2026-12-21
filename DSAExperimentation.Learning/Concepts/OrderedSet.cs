@@ -79,6 +79,15 @@ internal sealed record OrderedSet : Concept
         Change = "slots remain in index order and each arriving item claims the first unused slot whose capacity satisfies it",
     };
 
+    // Keys arrive out of order in a known sequence; a cursor advances while consecutive keys
+    // remain present, reporting the contiguous prefix or the block it just completed.
+    public static Variation ConsecutivePrefixFrontier { get; } = new()
+    {
+        Concept = typeof(OrderedSet),
+        Title = "Consecutive prefix frontier",
+        Change = "keys arrive out of order while a cursor advances through consecutive present keys, maintaining the contiguous prefix frontier",
+    };
+
     // Keys are ordered by a priority tuple and removing the minimum ordered key evicts the
     // least-recently or least-frequently used entry.
     public static Variation EvictionOrder { get; } = new()

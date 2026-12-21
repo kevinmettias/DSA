@@ -119,4 +119,22 @@ internal sealed record PrefixDifference : Concept
         Title = "Consecutive-distance accumulation",
         Change = "absolute differences between consecutive entries, measured from an implicit leading zero, are summed to give total distance along the sequence",
     };
+
+    // A forward pass enforces constraints from left neighbors and a backward pass enforces
+    // the mirrored right-neighbor constraints, combining the two directional maxima.
+    public static Variation TwoPassSlopeConstraints { get; } = new()
+    {
+        Concept = typeof(PrefixDifference),
+        Title = "Two-pass slope constraints",
+        Change = "a forward pass accumulates rises from left neighbors and a backward pass accumulates falls from right neighbors, with the larger requirement kept at each position",
+    };
+
+    // One left-to-right pass records running distinct counts over prefixes and a right-to-left
+    // pass folds distinct suffix counts into them to evaluate every split point.
+    public static Variation PrefixSuffixDistinctFold { get; } = new()
+    {
+        Concept = typeof(PrefixDifference),
+        Title = "Prefix-suffix distinct fold",
+        Change = "one pass records running distinct counts over every prefix while a second pass folds distinct suffix counts in to score each split",
+    };
 }

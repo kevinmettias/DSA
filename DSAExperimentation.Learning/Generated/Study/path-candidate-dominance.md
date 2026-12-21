@@ -146,6 +146,10 @@ group under the concept's variations, each named for the order it keeps.
 
 - [Apply Operations to Maximize Score](https://leetcode.com/problems/apply-operations-to-maximize-score/) · [study page](../Problems/apply-operations-to-maximize-score.md)
 
+### Two-largest bound gain
+
+- [Maximize Subarrays After Removing One Conflicting Pair](https://leetcode.com/problems/maximize-subarrays-after-removing-one-conflicting-pair/) · [study page](../Problems/maximize-subarrays-after-removing-one-conflicting-pair.md)
+
 ### Window maximum
 
 - [Constrained Subsequence Sum](https://leetcode.com/problems/constrained-subsequence-sum/) · [study page](../Problems/constrained-subsequence-sum.md)

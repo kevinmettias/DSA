@@ -495,6 +495,12 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= nums.length == n <= 10^5; 1 <= nums[i] <= 10^5; 1 <= k <= min(n * (n + 1) / 2, 10^9)
   - `MaximumScoreByStackBoundaryScan` [no role] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+### Two-largest bound gain
+
+- **[Maximize Subarrays After Removing One Conflicting Pair](../Problems/maximize-subarrays-after-removing-one-conflicting-pair.md)** (`maximize-subarrays-after-removing-one-conflicting-pair`)
+  - constraints: 2 <= n <= 10^5; 1 <= conflictingPairs.length <= 2 * n; conflictingPairs[i].length == 2; 1 <= conflictingPairs[i][j] <= n; conflictingPairs[i][0] != conflictingPairs[i][1]
+  - `MaxSubarraysByGroupedBoundSweep` [no role] — judged 70, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 ### Window maximum
 
 - **[Constrained Subsequence Sum](../Problems/constrained-subsequence-sum.md)** (`constrained-subsequence-sum`)

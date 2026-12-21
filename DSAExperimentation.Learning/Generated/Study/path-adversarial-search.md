@@ -25,6 +25,10 @@ applications group under each concept's variations, named for the search each pa
 
 - none
 
+### Deterministic turn parity
+
+- [Find the Winning Player in Coin Game](https://leetcode.com/problems/find-the-winning-player-in-coin-game/) · [study page](../Problems/find-the-winning-player-in-coin-game.md)
+
 ### Exhaustive value
 
 - [Predict the Winner](https://leetcode.com/problems/predict-the-winner/) · [study page](../Problems/predict-the-winner.md)

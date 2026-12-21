@@ -848,6 +848,18 @@ using DSAExperimentation.LeetCode.Solutions.LongestBalancedSubarrayI;
 using DSAExperimentation.LeetCode.Solutions.SubarraysDistinctElementSumOfSquaresI;
 using DSAExperimentation.LeetCode.Solutions.MaximizeSubarrayGCDScore;
 using DSAExperimentation.LeetCode.Solutions.XORAfterRangeMultiplicationQueriesI;
+using DSAExperimentation.LeetCode.Solutions.FindTriangularSumOfAnArray;
+using DSAExperimentation.LeetCode.Solutions.FindTheNthValueAfterKSeconds;
+using DSAExperimentation.LeetCode.Solutions.ContainsDuplicateII;
+using DSAExperimentation.LeetCode.Solutions.Candy;
+using DSAExperimentation.LeetCode.Solutions.FlattenNestedListIterator;
+using DSAExperimentation.LeetCode.Solutions.FlattenAMultilevelDoublyLinkedList;
+using DSAExperimentation.LeetCode.Solutions.LongestUploadedPrefix;
+using DSAExperimentation.LeetCode.Solutions.DesignAnOrderedStream;
+using DSAExperimentation.LeetCode.Solutions.FindTheWinningPlayerInCoinGame;
+using DSAExperimentation.LeetCode.Solutions.MaximizeSubarraysAfterRemovingOneConflictingPair;
+using DSAExperimentation.LeetCode.Solutions.MaximizeCountOfDistinctPrimesAfterSplit;
+using DSAExperimentation.LeetCode.Solutions.MinimumNumberOfVerticesToReachAllNodes;
 
 namespace DSAExperimentation.Learning.Model;
 
@@ -6625,6 +6637,89 @@ internal static class ProblemSpecializations
             "O(total visited indices) time, O(1) extra space",
             "Each query modifies an independent arithmetic progression of indices, so applying the multiplicative update directly in-place visits exactly the affected positions without any range data structure.",
             "For small strides Part II's sqrt-decomposition buckets difference arrays; a segment tree cannot represent arbitrary arithmetic-progression index sets cleanly."),
+        MemoizedEntry(
+            typeof(FindTriangularSumOfAnArraySolution),
+            "Repeatedly replace nums[i] with (nums[i] + nums[i + 1]) % 10 for the shrinking live prefix of the row, in place, until one element remains",
+            "Compute the final element of the triangular adjacent-sum reduction"),
+        MemoizedEntry(
+            typeof(FindTheNthValueAfterKSecondsSolution),
+            "Start every entry at 1 and for each second update values[i] = values[i] + values[i - 1] left to right, so each second is one running prefix sum",
+            "Compute the last array value after k seconds of left-to-right prefix-sum updates"),
+        SlidingWindowEntry(
+            typeof(ContainsDuplicateIISolution),
+            "Store each value's most recent index in a hash map and check the gap the instant a repeat appears within the allowed index distance",
+            "Decide whether any value repeats within a bounded index distance",
+            "O(n) expected time, O(distinct values) space",
+            "A repeat is nearby exactly when a value's current index differs from its previous occurrence by at most the bound, so remembering only the last index per value suffices.",
+            "Comparing every pair is O(n^2); an explicit sliding set of the last k elements evicts entries unnecessarily because the most recent index already decides the gap."),
+        PrefixEntry(
+            typeof(CandySolution),
+            "Give every child one candy, then sweep left to right raising rises and right to left raising falls so each position holds the maximum of its two directional requirements",
+            "Minimize total candies so children with higher rating than a neighbor get strictly more",
+            "Per-position candy count updated by forward and backward slope passes",
+            "O(n) time, O(n) space",
+            "A rating rise only constrains a left-to-right chain and a fall only constrains a right-to-left chain, so each directional pass satisfies its slope independently and taking the maximum satisfies both.",
+            "Repeatedly relaxing violated neighbor constraints is O(n^2) on monotonic ratings; sorting children by rating requires explicit graph constraints."),
+        FrontierEntry(
+            typeof(FlattenNestedListIteratorSolution),
+            "Keep a stack of pending nested-list elements pushed in reverse order; HasNext expands nested lists by pushing their children while Next pops the next integer",
+            "Iterate over a nested list's integers lazily in depth-first order",
+            "O(total elements) time amortized, O(nesting depth + frontier) space",
+            "Nested lists form a tree whose leftmost pending element is at the stack top when children are pushed in reverse, giving depth-first order without flattening the whole structure eagerly.",
+            "Flattening the entire structure into an array up front uses O(n) space and does work for elements the caller may never request."),
+        FrontierEntry(
+            typeof(FlattenAMultilevelDoublyLinkedListSolution),
+            "Traverse the list with an explicit stack; when a node has a child, push its next sibling and descend into the child, splicing nodes flat as each is visited",
+            "Flatten a multilevel doubly linked list in depth-first order in place",
+            "O(n) time, O(nesting depth) space",
+            "Each child list is a nested branch whose continuation is saved on the stack while descending, so splicing at visit time emits the depth-first traversal order.",
+            "Rescanning for the first remaining child and splicing repeatedly is O(n^2); recursion makes the stack implicit but still needs call depth space."),
+        OrderedSetEntry(
+            typeof(LongestUploadedPrefixSolution),
+            "Keep a set of uploaded video numbers and a frontier pointer advancing while the next consecutive number is present after each upload",
+            "Report the longest uploaded prefix 1..k after each out-of-order upload",
+            "O(n) amortized time over the stream, O(n) space",
+            "Membership of the next consecutive key is the only question asked, so the frontier only moves forward and each key is checked once across the stream.",
+            "Rescanning the uploaded flag array from video 1 on every query repeats the walk and is O(n^2) over the stream."),
+        OrderedSetEntry(
+            typeof(DesignAnOrderedStreamSolution),
+            "Store values in fixed keyed slots with a read cursor; each insertion fills its slot and the cursor advances through consecutive filled slots, emitting the completed block",
+            "Emit the largest consecutive block of values starting at the stream cursor after each insertion",
+            "O(streamSize) total time over insertions, O(streamSize) space",
+            "Keys arrive out of order, and a contiguous output block completes exactly when the cursor's slot and following slots are filled, so a single forward cursor emits each element once.",
+            "Scanning all keys up to the stream size on every insert repeats work; sorting buffered entries per query loses input order."),
+        AdversarialEntry(
+            typeof(FindTheWinningPlayerInCoinGameSolution),
+            "Each turn consumes exactly one 75-coin and four 10-coins, so the number of affordable turns is min(75s, 10s / 4) and its parity selects the winner",
+            "Determine which player wins after alternating turns each spending a fixed coin combination",
+            "O(1) time, O(1) space",
+            "The coin combination per turn is unique and fixed, so the game length depends only on the smaller resource quotient and the alternating winner follows from parity.",
+            "Simulating turns one by one is O(turns); game-tree search is unnecessary because neither player makes a choice."),
+        CandidateDominanceEntry(
+            typeof(MaximizeSubarraysAfterRemovingOneConflictingPairSolution),
+            "Bucket conflicting pairs by right endpoint, sweep right maintaining the two largest left endpoints, count valid subarrays against the maximum, and accumulate removal gain as max minus second-max",
+            "Maximize the number of valid subarrays after removing exactly one conflicting pair",
+            "O(n + m) time, O(n + m) space",
+            "For each right endpoint the largest forbidden left bound determines valid starts; the second-largest bound tells exactly how many more starts become valid if the pair holding the maximum is removed.",
+            "Trying each removed pair and scanning every subarray against every remaining pair is O(n^2 m^2); recomputing bounds per removed pair is O(m(n+m)).",
+            "Bucketed right-endpoint sweep with two largest left bounds",
+            "Sweep right endpoints, fold new left endpoints into the top two bounds, add right minus max to the base count and max minus second-max to the gain bucket",
+            "Brute-force removal choice with per-subarray pair checking"),
+        PrefixEntry(
+            typeof(MaximizeCountOfDistinctPrimesAfterSplitSolution),
+            "Build one forward pass of distinct prime counts per prefix, then fold a backward distinct-prime pass over suffixes to maximize the split sum",
+            "After each point update, maximize the sum of distinct primes in the left and right parts of a split",
+            "Prefix and suffix distinct-prime count sweeps",
+            "O(n) time per query, O(n) space",
+            "The value at any split is a prefix distinct-prime count plus the suffix distinct-prime count at the next index, so one pass per direction evaluates every split.",
+            "Rescanning both sides with a fresh set for every candidate split is O(n^2) per query; maintaining incremental segment trees could reduce repeated updates."),
+        FrontierEntry(
+            typeof(MinimumNumberOfVerticesToReachAllNodesSolution),
+            "Mark every edge target as having an incoming edge; the vertices left unmarked have in-degree zero and are exactly the minimal source set",
+            "Find the smallest set of vertices from which every vertex of a DAG is reachable",
+            "O(n + m) time, O(n) space",
+            "In a DAG every vertex is reachable from some zero-indegree source, and a zero-indegree vertex cannot be reached from any other, so the source set is unique and minimal.",
+            "Rescanning the edge list for each vertex is O(nm); repeated searches from candidate roots would be far slower than one indegree marking pass."),
         BoundaryEntry(
             typeof(HouseRobberIVSolution),
             "Binary search the smallest capability cap for which a greedy left-to-right scan can choose at least requiredHouseCount non-adjacent affordable houses",

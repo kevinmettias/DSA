@@ -836,6 +836,18 @@ using DSAExperimentation.LeetCode.Solutions.LongestBalancedSubarrayI;
 using DSAExperimentation.LeetCode.Solutions.SubarraysDistinctElementSumOfSquaresI;
 using DSAExperimentation.LeetCode.Solutions.MaximizeSubarrayGCDScore;
 using DSAExperimentation.LeetCode.Solutions.XORAfterRangeMultiplicationQueriesI;
+using DSAExperimentation.LeetCode.Solutions.FindTriangularSumOfAnArray;
+using DSAExperimentation.LeetCode.Solutions.FindTheNthValueAfterKSeconds;
+using DSAExperimentation.LeetCode.Solutions.ContainsDuplicateII;
+using DSAExperimentation.LeetCode.Solutions.Candy;
+using DSAExperimentation.LeetCode.Solutions.FlattenNestedListIterator;
+using DSAExperimentation.LeetCode.Solutions.FlattenAMultilevelDoublyLinkedList;
+using DSAExperimentation.LeetCode.Solutions.LongestUploadedPrefix;
+using DSAExperimentation.LeetCode.Solutions.DesignAnOrderedStream;
+using DSAExperimentation.LeetCode.Solutions.FindTheWinningPlayerInCoinGame;
+using DSAExperimentation.LeetCode.Solutions.MaximizeSubarraysAfterRemovingOneConflictingPair;
+using DSAExperimentation.LeetCode.Solutions.MaximizeCountOfDistinctPrimesAfterSplit;
+using DSAExperimentation.LeetCode.Solutions.MinimumNumberOfVerticesToReachAllNodes;
 
 namespace DSAExperimentation.Learning.Model;
 
@@ -1687,5 +1699,17 @@ internal static class CuratedProblems
         typeof(SubarraysDistinctElementSumOfSquaresISolution),
         typeof(MaximizeSubarrayGCDScoreSolution),
         typeof(XORAfterRangeMultiplicationQueriesISolution),
+        typeof(FindTriangularSumOfAnArraySolution),
+        typeof(FindTheNthValueAfterKSecondsSolution),
+        typeof(ContainsDuplicateIISolution),
+        typeof(CandySolution),
+        typeof(FlattenNestedListIteratorSolution),
+        typeof(FlattenAMultilevelDoublyLinkedListSolution),
+        typeof(LongestUploadedPrefixSolution),
+        typeof(DesignAnOrderedStreamSolution),
+        typeof(FindTheWinningPlayerInCoinGameSolution),
+        typeof(MaximizeSubarraysAfterRemovingOneConflictingPairSolution),
+        typeof(MaximizeCountOfDistinctPrimesAfterSplitSolution),
+        typeof(MinimumNumberOfVerticesToReachAllNodesSolution),
     ];
 }

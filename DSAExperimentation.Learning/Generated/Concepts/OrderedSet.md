@@ -232,6 +232,16 @@ strategies whose code reaches it, or both.
 
 ## Problems
 
+### Consecutive prefix frontier
+
+- **[Design an Ordered Stream](../Problems/design-an-ordered-stream.md)** (`design-an-ordered-stream`)
+  - constraints: 1 <= n <= 1000; 1 <= id <= n; value.length == 5; value consists only of lowercase letters.; Each call to insert will have a unique id.; Exactly n calls will be made to insert.
+  - `CreateByDynamicArrayBacked` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Longest Uploaded Prefix](../Problems/longest-uploaded-prefix.md)** (`longest-uploaded-prefix`)
+  - constraints: 1 <= n <= 10^5; 1 <= video <= n; All values of video are distinct.; At most 2 * 10^5 calls in total will be made to upload and longest.; At least one call will be made to longest.
+  - `CreateBySetFrontier` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 ### Consecutive runs
 
 - **[Longest Consecutive Sequence](../Problems/longest-consecutive-sequence.md)** (`longest-consecutive-sequence`)

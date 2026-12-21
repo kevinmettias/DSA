@@ -836,6 +836,18 @@ using DSAExperimentation.LeetCode.Solutions.LongestBalancedSubarrayI;
 using DSAExperimentation.LeetCode.Solutions.SubarraysDistinctElementSumOfSquaresI;
 using DSAExperimentation.LeetCode.Solutions.MaximizeSubarrayGCDScore;
 using DSAExperimentation.LeetCode.Solutions.XORAfterRangeMultiplicationQueriesI;
+using DSAExperimentation.LeetCode.Solutions.FindTriangularSumOfAnArray;
+using DSAExperimentation.LeetCode.Solutions.FindTheNthValueAfterKSeconds;
+using DSAExperimentation.LeetCode.Solutions.ContainsDuplicateII;
+using DSAExperimentation.LeetCode.Solutions.Candy;
+using DSAExperimentation.LeetCode.Solutions.FlattenNestedListIterator;
+using DSAExperimentation.LeetCode.Solutions.FlattenAMultilevelDoublyLinkedList;
+using DSAExperimentation.LeetCode.Solutions.LongestUploadedPrefix;
+using DSAExperimentation.LeetCode.Solutions.DesignAnOrderedStream;
+using DSAExperimentation.LeetCode.Solutions.FindTheWinningPlayerInCoinGame;
+using DSAExperimentation.LeetCode.Solutions.MaximizeSubarraysAfterRemovingOneConflictingPair;
+using DSAExperimentation.LeetCode.Solutions.MaximizeCountOfDistinctPrimesAfterSplit;
+using DSAExperimentation.LeetCode.Solutions.MinimumNumberOfVerticesToReachAllNodes;
 using DSAExperimentation.Learning.Concepts;
 using DSAExperimentation.Learning.Model;
 
@@ -2870,6 +2882,30 @@ internal static class CuratedProblemApplications
         "DSAExperimentation.LeetCode.Solutions/MaximizeSubarrayGCDScore/MaximizeSubarrayGCDScoreSolution.cs";
     private const string XorQueriesISource =
         "DSAExperimentation.LeetCode.Solutions/XORAfterRangeMultiplicationQueriesI/XORAfterRangeMultiplicationQueriesISolution.cs";
+    private const string TriangularSumSource =
+        "DSAExperimentation.LeetCode.Solutions/FindTriangularSumOfAnArray/FindTriangularSumOfAnArraySolution.cs";
+    private const string NthValueSource =
+        "DSAExperimentation.LeetCode.Solutions/FindTheNthValueAfterKSeconds/FindTheNthValueAfterKSecondsSolution.cs";
+    private const string ContainsDuplicateIISource =
+        "DSAExperimentation.LeetCode.Solutions/ContainsDuplicateII/ContainsDuplicateIISolution.cs";
+    private const string CandySource =
+        "DSAExperimentation.LeetCode.Solutions/Candy/CandySolution.cs";
+    private const string FlattenNestedSource =
+        "DSAExperimentation.LeetCode.Solutions/FlattenNestedListIterator/FlattenNestedListIteratorSolution.cs";
+    private const string FlattenMultilevelSource =
+        "DSAExperimentation.LeetCode.Solutions/FlattenAMultilevelDoublyLinkedList/FlattenAMultilevelDoublyLinkedListSolution.cs";
+    private const string UploadedPrefixSource =
+        "DSAExperimentation.LeetCode.Solutions/LongestUploadedPrefix/LongestUploadedPrefixSolution.cs";
+    private const string OrderedStreamSource =
+        "DSAExperimentation.LeetCode.Solutions/DesignAnOrderedStream/DesignAnOrderedStreamSolution.cs";
+    private const string WinningCoinPlayerSource =
+        "DSAExperimentation.LeetCode.Solutions/FindTheWinningPlayerInCoinGame/FindTheWinningPlayerInCoinGameSolution.cs";
+    private const string MaxConflictingSubarraysSource =
+        "DSAExperimentation.LeetCode.Solutions/MaximizeSubarraysAfterRemovingOneConflictingPair/MaximizeSubarraysAfterRemovingOneConflictingPairSolution.cs";
+    private const string MaxDistinctPrimesSplitSource =
+        "DSAExperimentation.LeetCode.Solutions/MaximizeCountOfDistinctPrimesAfterSplit/MaximizeCountOfDistinctPrimesAfterSplitSolution.cs";
+    private const string MinVerticesSource =
+        "DSAExperimentation.LeetCode.Solutions/MinimumNumberOfVerticesToReachAllNodes/MinimumNumberOfVerticesToReachAllNodesSolution.cs";
 
     internal static IReadOnlyList<Relationship> All { get; } =
     [
@@ -7423,6 +7459,75 @@ internal static class CuratedProblemApplications
             typeof(RangeAggregation),
             RangeAggregation.StridedRangeMultiplication,
             XorQueriesISource),
+        Memoized(
+            (typeof(FindTriangularSumOfAnArraySolution),
+                nameof(FindTriangularSumOfAnArraySolution.TriangularSumByInPlaceArray)),
+            MemoizedRecurrence.RollingWindow,
+            TriangularSumSource),
+        Memoized(
+            (typeof(FindTheNthValueAfterKSecondsSolution),
+                nameof(FindTheNthValueAfterKSecondsSolution.ValueAfterKSecondsByBruteForce)),
+            MemoizedRecurrence.RollingWindow,
+            NthValueSource),
+        Relationship.ReducesTo(
+            (typeof(ContainsDuplicateIISolution),
+                nameof(ContainsDuplicateIISolution.HasNearbyDuplicateByHashMap)),
+            typeof(SlidingWindowMaintenance),
+            SlidingWindowMaintenance.LastOccurrenceDistance,
+            ContainsDuplicateIISource),
+        Relationship.ReducesTo(
+            (typeof(CandySolution), nameof(CandySolution.MinCandiesByTwoPassSlopeConstraints)),
+            typeof(PrefixDifference),
+            PrefixDifference.TwoPassSlopeConstraints,
+            CandySource),
+        Relationship.ReducesTo(
+            (typeof(FlattenNestedListIteratorSolution),
+                nameof(FlattenNestedListIteratorSolution.FlattenByLazyStack)),
+            typeof(FrontierExploration),
+            FrontierExploration.DepthOrder,
+            FlattenNestedSource),
+        Relationship.ReducesTo(
+            (typeof(FlattenAMultilevelDoublyLinkedListSolution),
+                nameof(FlattenAMultilevelDoublyLinkedListSolution.FlattenByStack)),
+            typeof(FrontierExploration),
+            FrontierExploration.DepthOrder,
+            FlattenMultilevelSource),
+        Relationship.ReducesTo(
+            (typeof(LongestUploadedPrefixSolution),
+                nameof(LongestUploadedPrefixSolution.CreateBySetFrontier)),
+            typeof(OrderedSet),
+            OrderedSet.ConsecutivePrefixFrontier,
+            UploadedPrefixSource),
+        Relationship.ReducesTo(
+            (typeof(DesignAnOrderedStreamSolution),
+                nameof(DesignAnOrderedStreamSolution.CreateByDynamicArrayBacked)),
+            typeof(OrderedSet),
+            OrderedSet.ConsecutivePrefixFrontier,
+            OrderedStreamSource),
+        Relationship.ReducesTo(
+            (typeof(FindTheWinningPlayerInCoinGameSolution),
+                nameof(FindTheWinningPlayerInCoinGameSolution.WinningPlayerByTurnParity)),
+            typeof(AdversarialSearch),
+            AdversarialSearch.DeterministicTurnParity,
+            WinningCoinPlayerSource),
+        Relationship.ReducesTo(
+            (typeof(MaximizeSubarraysAfterRemovingOneConflictingPairSolution),
+                nameof(MaximizeSubarraysAfterRemovingOneConflictingPairSolution.MaxSubarraysByGroupedBoundSweep)),
+            typeof(CandidateDominance),
+            CandidateDominance.TwoLargestBoundGain,
+            MaxConflictingSubarraysSource),
+        Relationship.ReducesTo(
+            (typeof(MaximizeCountOfDistinctPrimesAfterSplitSolution),
+                nameof(MaximizeCountOfDistinctPrimesAfterSplitSolution.MaxDistinctPrimeCountsByPrefixSuffixScan)),
+            typeof(PrefixDifference),
+            PrefixDifference.PrefixSuffixDistinctFold,
+            MaxDistinctPrimesSplitSource),
+        Relationship.ReducesTo(
+            (typeof(MinimumNumberOfVerticesToReachAllNodesSolution),
+                nameof(MinimumNumberOfVerticesToReachAllNodesSolution.FindSmallestSetOfVerticesByInDegreeSet)),
+            typeof(FrontierExploration),
+            FrontierExploration.SourceVerticesOfDag,
+            MinVerticesSource),
     ];
 
     private static Relationship Memoized(

@@ -98,6 +98,11 @@ the rule or the sweep it names.
 
 ## [Ordered set](../Concepts/OrderedSet.md)
 
+### Consecutive prefix frontier
+
+- [Design an Ordered Stream](https://leetcode.com/problems/design-an-ordered-stream/) · [study page](../Problems/design-an-ordered-stream.md)
+- [Longest Uploaded Prefix](https://leetcode.com/problems/longest-uploaded-prefix/) · [study page](../Problems/longest-uploaded-prefix.md)
+
 ### Consecutive runs
 
 - [Longest Consecutive Sequence](https://leetcode.com/problems/longest-consecutive-sequence/) · [study page](../Problems/longest-consecutive-sequence.md)
@@ -180,6 +185,10 @@ the rule or the sweep it names.
 - [Number of People Aware of a Secret](https://leetcode.com/problems/number-of-people-aware-of-a-secret/) · [study page](../Problems/number-of-people-aware-of-a-secret.md)
 - [Permutation in String](https://leetcode.com/problems/permutation-in-string/) · [study page](../Problems/permutation-in-string.md)
 - [Repeated DNA Sequences](https://leetcode.com/problems/repeated-dna-sequences/) · [study page](../Problems/repeated-dna-sequences.md)
+
+### Last-occurrence distance
+
+- [Contains Duplicate II](https://leetcode.com/problems/contains-duplicate-ii/) · [study page](../Problems/contains-duplicate-ii.md)
 
 ### Longest window
 

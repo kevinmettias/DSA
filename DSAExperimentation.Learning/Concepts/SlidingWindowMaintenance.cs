@@ -58,4 +58,13 @@ internal sealed record SlidingWindowMaintenance : Concept
         Title = "Repeated start expansion",
         Change = "for every start position the right edge expands from scratch while maintaining the window state, recording the best window or summing contributions",
     };
+
+    // Each value's most recent index is remembered, so a repeat within the allowed index
+    // distance satisfies the window condition without storing older occurrences.
+    public static Variation LastOccurrenceDistance { get; } = new()
+    {
+        Concept = typeof(SlidingWindowMaintenance),
+        Title = "Last-occurrence distance",
+        Change = "only the most recent index of each value is stored, so a repeat within the allowed index distance establishes the window condition",
+    };
 }

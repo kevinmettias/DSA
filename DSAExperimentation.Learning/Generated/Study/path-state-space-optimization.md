@@ -188,6 +188,8 @@ with frontier exploration, as the architecture's overlapping families intend.
 - [Check if a Parentheses String Can Be Valid](https://leetcode.com/problems/check-if-a-parentheses-string-can-be-valid/) · [study page](../Problems/check-if-a-parentheses-string-can-be-valid.md)
 - [Climbing Stairs](https://leetcode.com/problems/climbing-stairs/) · [study page](../Problems/climbing-stairs.md)
 - [Create Grid With Exactly K Paths I](https://leetcode.com/problems/create-grid-with-exactly-k-paths-i/) · [study page](../Problems/create-grid-with-exactly-k-paths-i.md)
+- [Find Triangular Sum of an Array](https://leetcode.com/problems/find-triangular-sum-of-an-array/) · [study page](../Problems/find-triangular-sum-of-an-array.md)
+- [Find the N-th Value After K Seconds](https://leetcode.com/problems/find-the-n-th-value-after-k-seconds/) · [study page](../Problems/find-the-n-th-value-after-k-seconds.md)
 - [Maximum Product Subarray](https://leetcode.com/problems/maximum-product-subarray/) · [study page](../Problems/maximum-product-subarray.md)
 - [Maximum Subarray](https://leetcode.com/problems/maximum-subarray/) · [study page](../Problems/maximum-subarray.md)
 - [Maximum Sum Circular Subarray](https://leetcode.com/problems/maximum-sum-circular-subarray/) · [study page](../Problems/maximum-sum-circular-subarray.md)

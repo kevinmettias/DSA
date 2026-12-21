@@ -214,6 +214,12 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= s.length <= 10^5; s[i] is either 'A', 'C', 'G', or 'T'.
   - `FindByFixedWindowSet` [no role] — judged 137, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+### Last-occurrence distance
+
+- **[Contains Duplicate II](../Problems/contains-duplicate-ii.md)** (`contains-duplicate-ii`)
+  - constraints: 1 <= nums.length <= 10^5; -10^9 <= nums[i] <= 10^9; 0 <= k <= 10^5
+  - `HasNearbyDuplicateByHashMap` [no role] — judged 94, differential 0, execution only 0, not applicable 0, skipped 3, failed 0
+
 ### Longest window
 
 - **[Fruit Into Baskets](../Problems/fruit-into-baskets.md)** (`fruit-into-baskets`)

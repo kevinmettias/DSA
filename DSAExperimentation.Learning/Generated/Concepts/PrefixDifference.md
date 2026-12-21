@@ -331,11 +331,23 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= word.length <= 10^5; word consists of lowercase English letters.
   - `CountVowelsByContributionFormula` [no role] — judged 79, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
 
+### Prefix-suffix distinct fold
+
+- **[Maximize Count of Distinct Primes After Split](../Problems/maximize-count-of-distinct-primes-after-split.md)** (`maximize-count-of-distinct-primes-after-split`)
+  - constraints: 2 <= n == nums.length <= 5 * 10^4; 1 <= queries.length <= 5 * 10^4; 1 <= nums[i] <= 10^5; 0 <= queries[i][0] < nums.length; 1 <= queries[i][1] <= 10^5
+  - `MaxDistinctPrimeCountsByPrefixSuffixScan` [no role] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 ### Surplus-reset scan
 
 - **[Gas Station](../Problems/gas-station.md)** (`gas-station`)
   - constraints: n == gas.length == cost.length; 1 <= n <= 10^5; 0 <= gas[i], cost[i] <= 10^4; The input is generated such that the answer is unique.
   - `CanCompleteCircuitByGreedyDebtReset` [no role] — judged 42, differential 0, execution only 0, not applicable 0, skipped 52, failed 0
+
+### Two-pass slope constraints
+
+- **[Candy](../Problems/candy.md)** (`candy`)
+  - constraints: 1 <= n == ratings.length <= 5 * 10^4; 0 <= ratings[i] <= 5 * 10^4
+  - `MinCandiesByTwoPassSlopeConstraints` [no role] — judged 107, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Proposed applications
 

@@ -34,6 +34,8 @@ it keeps.
 - [Detonate the Maximum Bombs](https://leetcode.com/problems/detonate-the-maximum-bombs/) · [study page](../Problems/detonate-the-maximum-bombs.md)
 - [Evaluate Division](https://leetcode.com/problems/evaluate-division/) · [study page](../Problems/evaluate-division.md)
 - [Find Eventual Safe States](https://leetcode.com/problems/find-eventual-safe-states/) · [study page](../Problems/find-eventual-safe-states.md)
+- [Flatten Nested List Iterator](https://leetcode.com/problems/flatten-nested-list-iterator/) · [study page](../Problems/flatten-nested-list-iterator.md)
+- [Flatten a Multilevel Doubly Linked List](https://leetcode.com/problems/flatten-a-multilevel-doubly-linked-list/) · [study page](../Problems/flatten-a-multilevel-doubly-linked-list.md)
 - [Is Graph Bipartite?](https://leetcode.com/problems/is-graph-bipartite/) · [study page](../Problems/is-graph-bipartite.md)
 - [Jump Game III](https://leetcode.com/problems/jump-game-iii/) · [study page](../Problems/jump-game-iii.md)
 - [K-th Smallest in Lexicographical Order](https://leetcode.com/problems/k-th-smallest-in-lexicographical-order/) · [study page](../Problems/k-th-smallest-in-lexicographical-order.md)
@@ -115,6 +117,10 @@ it keeps.
 - [Maximum Number of Points From Grid Queries](https://leetcode.com/problems/maximum-number-of-points-from-grid-queries/) · [study page](../Problems/maximum-number-of-points-from-grid-queries.md)
 - [Network Delay Time](https://leetcode.com/problems/network-delay-time/) · [study page](../Problems/network-delay-time.md)
 - [Trapping Rain Water II](https://leetcode.com/problems/trapping-rain-water-ii/) · [study page](../Problems/trapping-rain-water-ii.md)
+
+### Source vertices of a DAG
+
+- [Minimum Number of Vertices to Reach All Nodes](https://leetcode.com/problems/minimum-number-of-vertices-to-reach-all-nodes/) · [study page](../Problems/minimum-number-of-vertices-to-reach-all-nodes.md)
 
 ### State cycle skip
 

@@ -202,4 +202,14 @@ internal sealed record CandidateDominance : Concept
         Title = "Suffix extremum cut",
         Change = "the extremum of each suffix determines the next greedy cut, taking the shortest prefix that attains it before continuing on the remainder",
     };
+
+    // Sweeping a right endpoint maintains the two largest blocking left bounds seen so far;
+    // valid subarrays are counted against the maximum and the gain from removing its owner
+    // accumulates as max minus second-max.
+    public static Variation TwoLargestBoundGain { get; } = new()
+    {
+        Concept = typeof(CandidateDominance),
+        Title = "Two-largest bound gain",
+        Change = "a right-endpoint sweep keeps the two largest blocking left bounds, counting valid subarrays against the maximum and removal gain against max minus second-max",
+    };
 }

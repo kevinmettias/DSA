@@ -577,6 +577,9 @@ public sealed partial class SliceWalkTests
                 .Append("longest-balanced-subarray-i")
                 .Append("subarrays-distinct-element-sum-of-squares-i")
                 .Append("maximize-subarray-gcd-score")
+                .Append("contains-duplicate-ii")
+                .Append("longest-uploaded-prefix")
+                .Append("design-an-ordered-stream")
                 .Order(StringComparer.Ordinal)
                 .ToList(),
             SlugsIn(StudyPages.BlindPagePath(ConceptFamily.BoundaryMaintenance)));

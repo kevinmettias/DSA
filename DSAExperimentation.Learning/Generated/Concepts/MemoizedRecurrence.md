@@ -1211,6 +1211,14 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= m, n <= 10; 1 <= k <= 4
   - `CreateGridByPathCountDp` [no role] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+- **[Find Triangular Sum of an Array](../Problems/find-triangular-sum-of-an-array.md)** (`find-triangular-sum-of-an-array`)
+  - constraints: 1 <= nums.length <= 1000; 0 <= nums[i] <= 9
+  - `TriangularSumByInPlaceArray` [no role] — judged 82, differential 0, execution only 0, not applicable 0, skipped 4, failed 0
+
+- **[Find the N-th Value After K Seconds](../Problems/find-the-n-th-value-after-k-seconds.md)** (`find-the-n-th-value-after-k-seconds`)
+  - constraints: 1 <= n, k <= 1000
+  - `ValueAfterKSecondsByBruteForce` [no role] — judged 63, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 - **[Maximum Product Subarray](../Problems/maximum-product-subarray.md)** (`maximum-product-subarray`)
   - constraints: 1 <= nums.length <= 2 * 10^4; -10 <= nums[i] <= 10; The product of any subarray of nums is guaranteed to fit in a 32-bit integer.
   - `MaxProductByMinMaxScan` [no role] — judged 70, differential 0, execution only 0, not applicable 0, skipped 11, failed 0

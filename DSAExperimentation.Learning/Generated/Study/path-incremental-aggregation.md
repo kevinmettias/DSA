@@ -153,6 +153,10 @@ the partials it stores.
 
 - [Best Time to Buy and Sell Stock II](https://leetcode.com/problems/best-time-to-buy-and-sell-stock-ii/) · [study page](../Problems/best-time-to-buy-and-sell-stock-ii.md)
 
+### Prefix-suffix distinct fold
+
+- [Maximize Count of Distinct Primes After Split](https://leetcode.com/problems/maximize-count-of-distinct-primes-after-split/) · [study page](../Problems/maximize-count-of-distinct-primes-after-split.md)
+
 ### Prefix totals
 
 - [Continuous Subarray Sum](https://leetcode.com/problems/continuous-subarray-sum/) · [study page](../Problems/continuous-subarray-sum.md)
@@ -171,6 +175,10 @@ the partials it stores.
 ### Surplus-reset scan
 
 - [Gas Station](https://leetcode.com/problems/gas-station/) · [study page](../Problems/gas-station.md)
+
+### Two-pass slope constraints
+
+- [Candy](https://leetcode.com/problems/candy/) · [study page](../Problems/candy.md)
 
 ## Practice
 

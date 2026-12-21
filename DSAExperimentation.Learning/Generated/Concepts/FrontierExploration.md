@@ -304,6 +304,14 @@ strategies whose code reaches it, or both.
   - constraints: n == graph.length; 1 <= n <= 10^4; 0 <= graph[i].length <= n; 0 <= graph[i][j] <= n - 1; graph[i] is sorted in a strictly increasing order.; The graph may contain self-loops.; The number of edges in the graph will be in the range [1, 4 * 10^4].
   - `EventualSafeNodesByDfsThreeColoring` [no role] — judged 67, differential 0, execution only 0, not applicable 0, skipped 14, failed 0
 
+- **[Flatten Nested List Iterator](../Problems/flatten-nested-list-iterator.md)** (`flatten-nested-list-iterator`)
+  - constraints: 1 <= nestedList.length <= 500; The values of the integers in the nested list is in the range [-10^6, 10^6].
+  - `FlattenByLazyStack` [no role] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Flatten a Multilevel Doubly Linked List](../Problems/flatten-a-multilevel-doubly-linked-list.md)** (`flatten-a-multilevel-doubly-linked-list`)
+  - constraints: The number of Nodes will not exceed 1000.; 1 <= Node.val <= 10^5
+  - `FlattenByStack` [no role] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 - **[Is Graph Bipartite?](../Problems/is-graph-bipartite.md)** (`is-graph-bipartite`)
   - constraints: graph.length == n; 1 <= n <= 100; 0 <= graph[u].length < n; 0 <= graph[u][i] <= n - 1; graph[u] does not contain u.; All the values of graph[u] are unique.; If graph[u] contains v, then graph[v] contains u.
   - `IsBipartiteByColorArrayDfs` [no role] — judged 63, differential 0, execution only 0, not applicable 0, skipped 40, failed 0
@@ -587,6 +595,12 @@ strategies whose code reaches it, or both.
 - **[Trapping Rain Water II](../Problems/trapping-rain-water-ii.md)** (`trapping-rain-water-ii`)
   - constraints: m == heightMap.length; n == heightMap[i].length; 1 <= m, n <= 200; 0 <= heightMap[i][j] <= 2 * 10^4
   - `TrapRainWaterByHeapFloodFill` [no role] — judged 78, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+### Source vertices of a DAG
+
+- **[Minimum Number of Vertices to Reach All Nodes](../Problems/minimum-number-of-vertices-to-reach-all-nodes.md)** (`minimum-number-of-vertices-to-reach-all-nodes`)
+  - constraints: 2 <= n <= 10^5; 1 <= edges.length <= min(10^5, n * (n - 1) / 2); edges[i].length == 2; 0 <= fromi, toi < n; All pairs (fromi, toi) are distinct.
+  - `FindSmallestSetOfVerticesByInDegreeSet` [no role] — judged 77, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### State cycle skip
 
