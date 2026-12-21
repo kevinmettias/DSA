@@ -19,8 +19,9 @@ takes an `int[]`. This library separates every structure along three independent
 are written up in [ARCHITECTURE.md](ARCHITECTURE.md) (the rules in force); measurements and
 generated-code inspections are in [ARCHITECTURE-EVIDENCE.md](ARCHITECTURE-EVIDENCE.md), how the
 rules changed is in [ARCHITECTURE-HISTORY.md](ARCHITECTURE-HISTORY.md), worked examples are in
-[ARCHITECTURE-EXAMPLES.md](ARCHITECTURE-EXAMPLES.md), and folder/type inventories are in
-[ARCHITECTURE-INVENTORY.md](ARCHITECTURE-INVENTORY.md). The active work ledger,
+[ARCHITECTURE-EXAMPLES.md](ARCHITECTURE-EXAMPLES.md), representation decisions are in
+[ARCHITECTURE-REPRESENTATIONS.md](ARCHITECTURE-REPRESENTATIONS.md), and folder/type inventories are
+in [ARCHITECTURE-INVENTORY.md](ARCHITECTURE-INVENTORY.md). The active work ledger,
 owner queue and recorded objectives are in [IMPROVEMENT-WORKLIST.md](IMPROVEMENT-WORKLIST.md); the
 closed phase ledgers and loop-decision history are in
 [IMPROVEMENT-WORKLIST-HISTORY.md](IMPROVEMENT-WORKLIST-HISTORY.md).
