@@ -1064,6 +1064,18 @@ using DSAExperimentation.LeetCode.Solutions.CountLatticePointsInsideACircle;
 using DSAExperimentation.LeetCode.Solutions.CountTheNumberOfArraysWithKMatchingAdjacentElements;
 using DSAExperimentation.LeetCode.Solutions.DirectionAssignmentsWithExactlyKVisiblePeople;
 using DSAExperimentation.LeetCode.Solutions.EncodeAndDecodeTinyURL;
+using DSAExperimentation.LeetCode.Solutions.ApplyDiscountEveryNOrders;
+using DSAExperimentation.LeetCode.Solutions.ErectTheFence;
+using DSAExperimentation.LeetCode.Solutions.FindPolygonWithTheLargestPerimeter;
+using DSAExperimentation.LeetCode.Solutions.FlowerPlantingWithNoAdjacent;
+using DSAExperimentation.LeetCode.Solutions.GenerateRandomPointInACircle;
+using DSAExperimentation.LeetCode.Solutions.ImplementRand10UsingRand7;
+using DSAExperimentation.LeetCode.Solutions.LengthOfLongestVShapedDiagonalSegment;
+using DSAExperimentation.LeetCode.Solutions.MaximumAreaRectangleWithPointConstraintsI;
+using DSAExperimentation.LeetCode.Solutions.NumberOfDigitOne;
+using DSAExperimentation.LeetCode.Solutions.PathSum;
+using DSAExperimentation.LeetCode.Solutions.PrimePalindrome;
+using DSAExperimentation.LeetCode.Solutions.ReachingPoints;
 using DSAExperimentation.Learning.Concepts;
 using DSAExperimentation.Learning.Model;
 
@@ -3554,6 +3566,30 @@ internal static class CuratedProblemApplications
         "DSAExperimentation.LeetCode.Solutions/DirectionAssignmentsWithExactlyKVisiblePeople/DirectionAssignmentsWithExactlyKVisiblePeopleSolution.cs";
     private const string TinyUrlSource =
         "DSAExperimentation.LeetCode.Solutions/EncodeAndDecodeTinyURL/EncodeAndDecodeTinyURLSolution.cs";
+    private const string CashierDiscountSource =
+        "DSAExperimentation.LeetCode.Solutions/ApplyDiscountEveryNOrders/ApplyDiscountEveryNOrdersSolution.cs";
+    private const string FenceSource =
+        "DSAExperimentation.LeetCode.Solutions/ErectTheFence/ErectTheFenceSolution.cs";
+    private const string PolygonPerimeterSource =
+        "DSAExperimentation.LeetCode.Solutions/FindPolygonWithTheLargestPerimeter/FindPolygonWithTheLargestPerimeterSolution.cs";
+    private const string FlowerGardenSource =
+        "DSAExperimentation.LeetCode.Solutions/FlowerPlantingWithNoAdjacent/FlowerPlantingWithNoAdjacentSolution.cs";
+    private const string RandomCircleSource =
+        "DSAExperimentation.LeetCode.Solutions/GenerateRandomPointInACircle/GenerateRandomPointInACircleSolution.cs";
+    private const string Rand10Source =
+        "DSAExperimentation.LeetCode.Solutions/ImplementRand10UsingRand7/ImplementRand10UsingRand7Solution.cs";
+    private const string VShapedDiagonalSource =
+        "DSAExperimentation.LeetCode.Solutions/LengthOfLongestVShapedDiagonalSegment/LengthOfLongestVShapedDiagonalSegmentSolution.cs";
+    private const string PointRectangleSource =
+        "DSAExperimentation.LeetCode.Solutions/MaximumAreaRectangleWithPointConstraintsI/MaximumAreaRectangleWithPointConstraintsISolution.cs";
+    private const string DigitOneSource =
+        "DSAExperimentation.LeetCode.Solutions/NumberOfDigitOne/NumberOfDigitOneSolution.cs";
+    private const string PathSumSource =
+        "DSAExperimentation.LeetCode.Solutions/PathSum/PathSumSolution.cs";
+    private const string PrimePalindromeSource =
+        "DSAExperimentation.LeetCode.Solutions/PrimePalindrome/PrimePalindromeSolution.cs";
+    private const string ReachingPointsSource =
+        "DSAExperimentation.LeetCode.Solutions/ReachingPoints/ReachingPointsSolution.cs";
 
     internal static IReadOnlyList<Relationship> All { get; } =
     [
@@ -9386,6 +9422,75 @@ internal static class CuratedProblemApplications
             typeof(CandidateDominance),
             CandidateDominance.ShortUrlRegistryLookup,
             TinyUrlSource),
+        Relationship.ReducesTo(
+            (typeof(ApplyDiscountEveryNOrdersSolution),
+                nameof(ApplyDiscountEveryNOrdersSolution.CreateByHashMapLookup)),
+            typeof(CandidateDominance),
+            CandidateDominance.PeriodicDiscountBilling,
+            CashierDiscountSource),
+        Relationship.ReducesTo(
+            (typeof(ErectTheFenceSolution), nameof(ErectTheFenceSolution.OuterTreesByMonotoneChain)),
+            typeof(CandidateDominance),
+            CandidateDominance.ConvexHullMonotoneChain,
+            FenceSource),
+        Relationship.ReducesTo(
+            (typeof(FindPolygonWithTheLargestPerimeterSolution),
+                nameof(FindPolygonWithTheLargestPerimeterSolution.LargestPerimeterBySortedRunningSum)),
+            typeof(CandidateDominance),
+            CandidateDominance.SortedPolygonPerimeterScan,
+            PolygonPerimeterSource),
+        Relationship.ReducesTo(
+            (typeof(FlowerPlantingWithNoAdjacentSolution),
+                nameof(FlowerPlantingWithNoAdjacentSolution.GardenNoAdjByAdjacencyList)),
+            typeof(CandidateDominance),
+            CandidateDominance.PathNeighborColorChoice,
+            FlowerGardenSource),
+        Relationship.ReducesTo(
+            (typeof(GenerateRandomPointInACircleSolution),
+                nameof(GenerateRandomPointInACircleSolution.CreateByRejectionSampling)),
+            typeof(CandidateDominance),
+            CandidateDominance.CircleRejectionSampling,
+            RandomCircleSource),
+        Relationship.ReducesTo(
+            (typeof(ImplementRand10UsingRand7Solution),
+                nameof(ImplementRand10UsingRand7Solution.Rand10ByRejectionSampling)),
+            typeof(CandidateDominance),
+            CandidateDominance.RejectionSamplingUniform,
+            Rand10Source),
+        Relationship.ReducesTo(
+            (typeof(LengthOfLongestVShapedDiagonalSegmentSolution),
+                nameof(LengthOfLongestVShapedDiagonalSegmentSolution.LongestLengthByDirectionalDp)),
+            typeof(CandidateDominance),
+            CandidateDominance.GridValleyRunTracking,
+            VShapedDiagonalSource),
+        Relationship.ReducesTo(
+            (typeof(MaximumAreaRectangleWithPointConstraintsISolution),
+                nameof(MaximumAreaRectangleWithPointConstraintsISolution.MaxAreaByCornerLookup)),
+            typeof(CandidateDominance),
+            CandidateDominance.PointDiagonalRectangleScan,
+            PointRectangleSource),
+        Relationship.ReducesTo(
+            (typeof(NumberOfDigitOneSolution),
+                nameof(NumberOfDigitOneSolution.CountDigitOneByDigitPositionTally)),
+            typeof(CandidateDominance),
+            CandidateDominance.DigitPositionCounting,
+            DigitOneSource),
+        Relationship.ReducesTo(
+            (typeof(PathSumSolution), nameof(PathSumSolution.HasPathSumByRecursion)),
+            typeof(CandidateDominance),
+            CandidateDominance.RootPathSumSearch,
+            PathSumSource),
+        Relationship.ReducesTo(
+            (typeof(PrimePalindromeSolution),
+                nameof(PrimePalindromeSolution.SmallestPrimePalindromeByPalindromeGeneration)),
+            typeof(CandidateDominance),
+            CandidateDominance.PalindromePrimeSearch,
+            PrimePalindromeSource),
+        Relationship.ReducesTo(
+            (typeof(ReachingPointsSolution), nameof(ReachingPointsSolution.IsReachableByModuloReduction)),
+            typeof(CandidateDominance),
+            CandidateDominance.ReverseSubtractionReachability,
+            ReachingPointsSource),
     ];
 
     private static Relationship Memoized(

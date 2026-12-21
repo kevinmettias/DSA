@@ -1064,6 +1064,18 @@ using DSAExperimentation.LeetCode.Solutions.CountLatticePointsInsideACircle;
 using DSAExperimentation.LeetCode.Solutions.CountTheNumberOfArraysWithKMatchingAdjacentElements;
 using DSAExperimentation.LeetCode.Solutions.DirectionAssignmentsWithExactlyKVisiblePeople;
 using DSAExperimentation.LeetCode.Solutions.EncodeAndDecodeTinyURL;
+using DSAExperimentation.LeetCode.Solutions.ApplyDiscountEveryNOrders;
+using DSAExperimentation.LeetCode.Solutions.ErectTheFence;
+using DSAExperimentation.LeetCode.Solutions.FindPolygonWithTheLargestPerimeter;
+using DSAExperimentation.LeetCode.Solutions.FlowerPlantingWithNoAdjacent;
+using DSAExperimentation.LeetCode.Solutions.GenerateRandomPointInACircle;
+using DSAExperimentation.LeetCode.Solutions.ImplementRand10UsingRand7;
+using DSAExperimentation.LeetCode.Solutions.LengthOfLongestVShapedDiagonalSegment;
+using DSAExperimentation.LeetCode.Solutions.MaximumAreaRectangleWithPointConstraintsI;
+using DSAExperimentation.LeetCode.Solutions.NumberOfDigitOne;
+using DSAExperimentation.LeetCode.Solutions.PathSum;
+using DSAExperimentation.LeetCode.Solutions.PrimePalindrome;
+using DSAExperimentation.LeetCode.Solutions.ReachingPoints;
 
 namespace DSAExperimentation.Learning.Model;
 
@@ -2143,5 +2155,17 @@ internal static class CuratedProblems
         typeof(CountTheNumberOfArraysWithKMatchingAdjacentElementsSolution),
         typeof(DirectionAssignmentsWithExactlyKVisiblePeopleSolution),
         typeof(EncodeAndDecodeTinyURLSolution),
+        typeof(ApplyDiscountEveryNOrdersSolution),
+        typeof(ErectTheFenceSolution),
+        typeof(FindPolygonWithTheLargestPerimeterSolution),
+        typeof(FlowerPlantingWithNoAdjacentSolution),
+        typeof(GenerateRandomPointInACircleSolution),
+        typeof(ImplementRand10UsingRand7Solution),
+        typeof(LengthOfLongestVShapedDiagonalSegmentSolution),
+        typeof(MaximumAreaRectangleWithPointConstraintsISolution),
+        typeof(NumberOfDigitOneSolution),
+        typeof(PathSumSolution),
+        typeof(PrimePalindromeSolution),
+        typeof(ReachingPointsSolution),
     ];
 }

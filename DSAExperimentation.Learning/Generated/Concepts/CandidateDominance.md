@@ -231,6 +231,12 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= arr.length <= 2000; 0 <= arr[i] <= 10^8
   - `MaxChunksByMonotonicStackMerge` [no role] — judged 148, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
 
+### Circle rejection sampling
+
+- **[Generate Random Point in a Circle](../Problems/generate-random-point-in-a-circle.md)** (`generate-random-point-in-a-circle`)
+  - constraints: 0 < radius <= 10^8; -10^7 <= x_center, y_center <= 10^7; At most 3 * 10^4 calls will be made to randPoint.
+  - `CreateByRejectionSampling` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 ### Circle-rectangle distance check
 
 - **[Circle and Rectangle Overlapping](../Problems/circle-and-rectangle-overlapping.md)** (`circle-and-rectangle-overlapping`)
@@ -278,6 +284,12 @@ strategies whose code reaches it, or both.
 - **[Design Memory Allocator](../Problems/design-memory-allocator.md)** (`design-memory-allocator`)
   - constraints: 1 <= n, size, mID <= 1000; At most 1000 calls will be made to allocate and freeMemory.
   - `CreateByArrayScan` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+### Convex-hull monotone chain
+
+- **[Erect the Fence](../Problems/erect-the-fence.md)** (`erect-the-fence`)
+  - constraints: 1 <= trees.length <= 3000; trees[i].length == 2; 0 <= xi, yi <= 100; All the given positions are unique.
+  - `OuterTreesByMonotoneChain` [no role] — judged 108, differential 0, execution only 0, not applicable 0, skipped 5, failed 0
 
 ### Cooldown map scan
 
@@ -336,6 +348,12 @@ strategies whose code reaches it, or both.
 - **[Finding 3-Digit Even Numbers](../Problems/finding-3-digit-even-numbers.md)** (`finding-3-digit-even-numbers`)
   - constraints: 3 <= digits.length <= 100; 0 <= digits[i] <= 9
   - `FindEvenNumbersBySetDedupe` [no role] — judged 91, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+### Digit-position counting
+
+- **[Number of Digit One](../Problems/number-of-digit-one.md)** (`number-of-digit-one`)
+  - constraints: 0 <= n <= 10^9
+  - `CountDigitOneByDigitPositionTally` [no role] — judged 67, differential 0, execution only 0, not applicable 0, skipped 7, failed 0
 
 ### Dimension-swap traversal
 
@@ -480,6 +498,12 @@ strategies whose code reaches it, or both.
 - **[Most Frequent Prime](../Problems/most-frequent-prime.md)** (`most-frequent-prime`)
   - constraints: m == mat.length; n == mat[i].length; 1 <= m, n <= 6; 1 <= mat[i][j] <= 9
   - `MostFrequentPrimeBySieve` [no role] — judged 54, differential 0, execution only 0, not applicable 0, skipped 27, failed 0
+
+### Grid valley-run tracking
+
+- **[Length of Longest V-Shaped Diagonal Segment](../Problems/length-of-longest-v-shaped-diagonal-segment.md)** (`length-of-longest-v-shaped-diagonal-segment`)
+  - constraints: n == grid.length; m == grid[i].length; 1 <= n, m <= 500; grid[i][j] is either 0, 1 or 2.
+  - `LongestLengthByDirectionalDp` [no role] — judged 76, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Grid-cell value operations
 
@@ -865,6 +889,12 @@ strategies whose code reaches it, or both.
   - constraints: The number of nodes in the list is an even integer in the range [2, 10^5].; 1 <= Node.val <= 10^5
   - `PairSumByArrayIndexTwoPointer` [no role] — judged 80, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+### Palindrome-prime search
+
+- **[Prime Palindrome](../Problems/prime-palindrome.md)** (`prime-palindrome`)
+  - constraints: 1 <= n <= 10^8
+  - `SmallestPrimePalindromeByPalindromeGeneration` [no role] — judged 44, differential 0, execution only 0, not applicable 0, skipped 7, failed 0
+
 ### Parenthesis-insertion enumeration
 
 - **[Ambiguous Coordinates](../Problems/ambiguous-coordinates.md)** (`ambiguous-coordinates`)
@@ -877,11 +907,29 @@ strategies whose code reaches it, or both.
   - constraints: 0 <= big, medium, small <= 1000; carType is 1, 2, or 3; At most 1000 calls will be made to addCar
   - `CreateByThreeFields` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+### Path-neighbour colour choice
+
+- **[Flower Planting With No Adjacent](../Problems/flower-planting-with-no-adjacent.md)** (`flower-planting-with-no-adjacent`)
+  - constraints: 1 <= n <= 10^4; 0 <= paths.length <= 2 * 10^4; paths[i].length == 2; 1 <= xi, yi <= n; xi != yi; Every garden has at most 3 paths coming into or leaving it.
+  - `GardenNoAdjByAdjacencyList` [no role] — judged 59, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 ### Peeking-iterator buffer
 
 - **[Peeking Iterator](../Problems/peeking-iterator.md)** (`peeking-iterator`)
   - constraints: 1 <= nums.length <= 1000; 1 <= nums[i] <= 1000; All the calls to next and peek are valid.; At most 1000 calls will be made to next, hasNext, and peek.
   - `CreateByIndexTracked` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+### Periodic-discount billing
+
+- **[Apply Discount Every n Orders](../Problems/apply-discount-every-n-orders.md)** (`apply-discount-every-n-orders`)
+  - constraints: 1 <= n <= 10^4; 0 <= discount <= 100; 1 <= products.length <= 200; prices.length == products.length; 1 <= products[i] <= 200; 1 <= prices[i] <= 1000; The elements in products are unique.; 1 <= product.length <= products.length; amount.length == product.length; product[j] exists in products.; 1 <= amount[j] <= 1000; The elements of product are unique.; At most 1000 calls will be made to getBill.; Answers within 10^-5 of the actual value will be accepted.
+  - `CreateByHashMapLookup` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+### Point-diagonal rectangle scan
+
+- **[Maximum Area Rectangle With Point Constraints I](../Problems/maximum-area-rectangle-with-point-constraints-i.md)** (`maximum-area-rectangle-with-point-constraints-i`)
+  - constraints: 1 <= points.length <= 10; points[i].length == 2; 0 <= xi, yi <= 100; All the given points are unique.
+  - `MaxAreaByCornerLookup` [no role] — judged 49, differential 0, execution only 0, not applicable 0, skipped 44, failed 0
 
 ### Point-frequency lookup
 
@@ -983,6 +1031,12 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= q <= p <= 1000
   - `ReceptorByGcdReduction` [no role] — judged 84, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+### Rejection-sampling uniform range
+
+- **[Implement Rand10() Using Rand7()](../Problems/implement-rand10-using-rand7.md)** (`implement-rand10-using-rand7`)
+  - constraints: 1 <= n <= 10^5
+  - `Rand10ByRejectionSampling` [no role] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 ### Reservoir sampling pick
 
 - **[Linked List Random Node](../Problems/linked-list-random-node.md)** (`linked-list-random-node`)
@@ -998,6 +1052,12 @@ strategies whose code reaches it, or both.
 - **[Stamping The Sequence](../Problems/stamping-the-sequence.md)** (`stamping-the-sequence`)
   - constraints: 1 <= stamp.length <= target.length <= 1000; stamp and target consist of lowercase English letters.
   - `MovesToStampByStackReverse` [no role] — judged 88, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+### Reverse-subtraction reachability
+
+- **[Reaching Points](../Problems/reaching-points.md)** (`reaching-points`)
+  - constraints: 1 <= sx, sy, tx, ty <= 10^9
+  - `IsReachableByModuloReduction` [no role] — judged 101, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Ring-buffer deque operations
 
@@ -1016,6 +1076,12 @@ strategies whose code reaches it, or both.
 - **[Available Captures for Rook](../Problems/available-captures-for-rook.md)** (`available-captures-for-rook`)
   - constraints: board.length == 8; board[i].length == 8; board[i][j] is either 'R', '.', 'B', or 'p'; There is exactly one cell with board[i][j] == 'R'
   - `CountRookCapturesByRayWalk` [no role] — judged 55, differential 3, execution only 0, not applicable 0, skipped 0, failed 0
+
+### Root-path sum search
+
+- **[Path Sum](../Problems/path-sum.md)** (`path-sum`)
+  - constraints: The number of nodes in the tree is in the range [0, 5000].; -1000 <= Node.val <= 1000; -1000 <= targetSum <= 1000
+  - `HasPathSumByRecursion` [no role] — judged 75, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Row extremum sum
 
@@ -1156,6 +1222,12 @@ strategies whose code reaches it, or both.
 - **[Insertion Sort List](../Problems/insertion-sort-list.md)** (`insertion-sort-list`)
   - constraints: The number of nodes in the list is in the range [1, 5000].; -5000 <= Node.val <= 5000
   - `SortByDummyHeadInsertion` [no role] — judged 112, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+### Sorted polygon perimeter scan
+
+- **[Find Polygon With the Largest Perimeter](../Problems/find-polygon-with-the-largest-perimeter.md)** (`find-polygon-with-the-largest-perimeter`)
+  - constraints: 3 <= n <= 10^5; 1 <= nums[i] <= 10^9
+  - `LargestPerimeterBySortedRunningSum` [no role] — judged 86, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Sorted rank comparison
 

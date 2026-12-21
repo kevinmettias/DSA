@@ -1076,6 +1076,18 @@ using DSAExperimentation.LeetCode.Solutions.CountLatticePointsInsideACircle;
 using DSAExperimentation.LeetCode.Solutions.CountTheNumberOfArraysWithKMatchingAdjacentElements;
 using DSAExperimentation.LeetCode.Solutions.DirectionAssignmentsWithExactlyKVisiblePeople;
 using DSAExperimentation.LeetCode.Solutions.EncodeAndDecodeTinyURL;
+using DSAExperimentation.LeetCode.Solutions.ApplyDiscountEveryNOrders;
+using DSAExperimentation.LeetCode.Solutions.ErectTheFence;
+using DSAExperimentation.LeetCode.Solutions.FindPolygonWithTheLargestPerimeter;
+using DSAExperimentation.LeetCode.Solutions.FlowerPlantingWithNoAdjacent;
+using DSAExperimentation.LeetCode.Solutions.GenerateRandomPointInACircle;
+using DSAExperimentation.LeetCode.Solutions.ImplementRand10UsingRand7;
+using DSAExperimentation.LeetCode.Solutions.LengthOfLongestVShapedDiagonalSegment;
+using DSAExperimentation.LeetCode.Solutions.MaximumAreaRectangleWithPointConstraintsI;
+using DSAExperimentation.LeetCode.Solutions.NumberOfDigitOne;
+using DSAExperimentation.LeetCode.Solutions.PathSum;
+using DSAExperimentation.LeetCode.Solutions.PrimePalindrome;
+using DSAExperimentation.LeetCode.Solutions.ReachingPoints;
 
 namespace DSAExperimentation.Learning.Model;
 
@@ -8437,6 +8449,90 @@ internal static class ProblemSpecializations
             "O(n) linear scan or O(1) expected per operation with a hash map, O(n) space",
             "A registry mapping short identifiers to long URLs makes encoding and decoding inverse operations, with the map accelerating lookup over linear scanning.",
             "Hashing the URL deterministically avoids storage but risks collisions; randomized identifiers still need a lookup table."),
+        CandidateDominanceEntry(
+            typeof(ApplyDiscountEveryNOrdersSolution),
+            "Look up each item's price in a catalog map or list, sum the bill, and apply the discount percentage whenever the order count is a multiple of n",
+            "Implement a cashier that totals item prices and applies a discount on every n-th customer",
+            "O(items per order) time per bill, O(products) space",
+            "A catalog maps product ids to prices for constant lookup, and a customer counter decides whether the current order receives the discount before summing.",
+            "Scanning the catalog linearly trades lookup speed for simpler code; recomputing discounts per item is unnecessary."),
+        CandidateDominanceEntry(
+            typeof(ErectTheFenceSolution),
+            "Sort points and build lower and upper hulls with a monotone chain, popping while the cross product turns clockwise and deduplicating vertical-edge points",
+            "Return the points lying on the outer boundary of a set of trees",
+            "O(n log n) time, O(n) space",
+            "The convex hull consists of the monotone lower and upper chains, and the turning condition identifies all boundary points including those collinear on an edge.",
+            "Checking every pair of points against all half-planes is O(n^3); gift wrapping is O(nh) and complicated by collinear boundary points."),
+        CandidateDominanceEntry(
+            typeof(FindPolygonWithTheLargestPerimeterSolution),
+            "Sort side lengths ascending, maintain a running sum, and accept the largest prefix whose current side is less than the sum of all earlier sides",
+            "Find the largest perimeter of a non-degenerate polygon that can be built from the given side lengths",
+            "O(n log n) time, O(n) space for sorting",
+            "A sorted prefix can form a polygon exactly when its largest side is strictly smaller than the sum of the remaining sides, and checking each prefix finds the largest valid perimeter.",
+            "Enumerating subsets is exponential; checking only the full set misses that excluding the largest side may form the best polygon."),
+        CandidateDominanceEntry(
+            typeof(FlowerPlantingWithNoAdjacentSolution),
+            "Process gardens in increasing index order and give each garden the first of four colours not used by its already-coloured adjacent gardens",
+            "Assign one of four flower types to each garden so adjacent gardens have different colors",
+            "O(n + edges) time, O(n + edges) space",
+            "A path graph is traversable in index order, and each garden has at most three previously colored neighbours, so one of four colors is always free.",
+            "Adjacency-list construction avoids rescanning paths; backtracking search is exponential though not needed for a path graph."),
+        CandidateDominanceEntry(
+            typeof(GenerateRandomPointInACircleSolution),
+            "Draw uniformly from the enclosing square and reject points outside the circle, or choose an angle uniformly and a radius proportional to its square root",
+            "Generate a uniformly random point inside a circle given its center and radius",
+            "O(1) expected time per point, O(1) space",
+            "Uniform rejection from the bounding square preserves uniformity over the disk, while the polar square-root radius corrects area bias without rejection.",
+            "Choosing the radius uniformly without the square root biases samples toward the center; rejection is simpler but can reject about 21% of draws."),
+        CandidateDominanceEntry(
+            typeof(ImplementRand10UsingRand7Solution),
+            "Generate a number in 1..49 from two independent draws in 1..7 and reject values above 40 before mapping into 1..10",
+            "Implement a uniform random integer in 1..10 using only a uniform 1..7 generator",
+            "O(1) expected calls, O(1) space",
+            "Two draws give 49 equally likely pairs, and rejecting the nine excess pairs leaves 40 equally likely outcomes that map uniformly onto 1..10.",
+            "Recycling rejected values reduces wasted entropy but adds state and is easy to get subtly biased; direct base-7 arithmetic formalizes the mapping."),
+        CandidateDominanceEntry(
+            typeof(LengthOfLongestVShapedDiagonalSegmentSolution),
+            "Walk diagonals with direction-aware dynamic programming, tracking descending and ascending runs to measure the longest valley-shaped segment",
+            "Find the longest diagonal segment shaped like a V in a grid",
+            "O(rows × cols) time, O(rows × cols) space or O(1) rolling rows",
+            "Diagonal segments continue only while values descend then ascend, so storing per-direction lengths at each cell lets one pass combine the two arms of every valley.",
+            "Brute-force walking from every cell is O(rows × cols × min(rows, cols)); forward/backward directional DP is equivalent with extra passes."),
+        CandidateDominanceEntry(
+            typeof(MaximumAreaRectangleWithPointConstraintsISolution),
+            "Enumerate point pairs as rectangle diagonals and look up whether the other two corner points exist, keeping the largest area among valid empty rectangles",
+            "Find the maximum area of an axis-aligned rectangle with corners among the given points",
+            "O(n^2) time and O(n) space with a corner set",
+            "Opposite corners determine the other two coordinates, so a set lookup confirms each candidate rectangle in constant expected time and the maximum area follows.",
+            "Scanning all point quadruples is O(n^4); grouping points by row or column reduces candidates but adds sorting."),
+        CandidateDominanceEntry(
+            typeof(NumberOfDigitOneSolution),
+            "For each decimal position count how many times digit one appears using the higher digits, current digit, and lower remainder with boundary corrections",
+            "Count the total number of digit one occurrences in all numbers from 1 to n",
+            "O(log n) time, O(1) space",
+            "At each position the count of ones depends only on the higher prefix, the current digit, and the lower suffix, so summing closed-form contributions per place gives the total.",
+            "Scanning every number and its digits is O(n log n); digit DP computes the same count with more state machinery."),
+        CandidateDominanceEntry(
+            typeof(PathSumSolution),
+            "Depth-first descend from the root subtracting each node's value from the target and accept a leaf when the remaining target reaches zero",
+            "Decide whether the tree has a root-to-leaf path whose node values sum to a target",
+            "O(n) time, O(h) recursion space",
+            "Every root-to-leaf path is explored exactly once by recursion carrying the remaining sum, and only leaf nodes terminate a valid path.",
+            "Enumerating all root-to-leaf paths into a list uses O(n) extra space; breadth-first search carrying pairs uses O(width) space."),
+        CandidateDominanceEntry(
+            typeof(PrimePalindromeSolution),
+            "Increment candidates from the lower bound, skipping non-palindromes, until a palindrome that is prime is found, or generate palindromes and test primality",
+            "Find the smallest prime palindrome greater than or equal to a given number",
+            "O(answer × sqrt(answer)) for sequential scanning or O(palindromes × sqrt(answer)) with generation",
+            "Only palindromes need primality testing, and checking candidates in increasing order guarantees the first prime palindrome is smallest.",
+            "Generating palindromes skips large runs of non-palindromes; sieve precomputation works only for bounded answers."),
+        CandidateDominanceEntry(
+            typeof(ReachingPointsSolution),
+            "Decrement the target coordinates backward by subtracting the smaller from the larger, or reduce modulo with a guard when the start coordinate bounds the move count",
+            "Decide whether target coordinates can be reached from start coordinates by summing moves",
+            "O(tx + ty) subtractive or logarithmic modulo reduction time, O(1) space",
+            "Forward moves only add one coordinate to the other, so reversing by subtracting the smaller target coordinate identifies the unique predecessor at each step.",
+            "Forward exploration has exponentially many paths; modulo reduction leaps over repeated subtractions and remains exact with the bounding guard."),
         BoundaryEntry(
             typeof(HouseRobberIVSolution),
             "Binary search the smallest capability cap for which a greedy left-to-right scan can choose at least requiredHouseCount non-adjacent affordable houses",

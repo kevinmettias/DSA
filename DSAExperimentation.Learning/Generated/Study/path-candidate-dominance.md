@@ -59,6 +59,10 @@ group under the concept's variations, each named for the order it keeps.
 
 - [Circle and Rectangle Overlapping](https://leetcode.com/problems/circle-and-rectangle-overlapping/) · [study page](../Problems/circle-and-rectangle-overlapping.md)
 
+### Circle rejection sampling
+
+- [Generate Random Point in a Circle](https://leetcode.com/problems/generate-random-point-in-a-circle/) · [study page](../Problems/generate-random-point-in-a-circle.md)
+
 ### Circular ban queue
 
 - [Dota2 Senate](https://leetcode.com/problems/dota2-senate/) · [study page](../Problems/dota2-senate.md)
@@ -86,6 +90,10 @@ group under the concept's variations, each named for the order it keeps.
 ### Contiguous-block allocation
 
 - [Design Memory Allocator](https://leetcode.com/problems/design-memory-allocator/) · [study page](../Problems/design-memory-allocator.md)
+
+### Convex-hull monotone chain
+
+- [Erect the Fence](https://leetcode.com/problems/erect-the-fence/) · [study page](../Problems/erect-the-fence.md)
 
 ### Cooldown map scan
 
@@ -119,6 +127,10 @@ group under the concept's variations, each named for the order it keeps.
 ### Diagonal zigzag traversal
 
 - [Diagonal Traverse](https://leetcode.com/problems/diagonal-traverse/) · [study page](../Problems/diagonal-traverse.md)
+
+### Digit-position counting
+
+- [Number of Digit One](https://leetcode.com/problems/number-of-digit-one/) · [study page](../Problems/number-of-digit-one.md)
 
 ### Digit triple enumeration
 
@@ -213,6 +225,10 @@ group under the concept's variations, each named for the order it keeps.
 ### Grid-cell value operations
 
 - [Design Spreadsheet](https://leetcode.com/problems/design-spreadsheet/) · [study page](../Problems/design-spreadsheet.md)
+
+### Grid valley-run tracking
+
+- [Length of Longest V-Shaped Diagonal Segment](https://leetcode.com/problems/length-of-longest-v-shaped-diagonal-segment/) · [study page](../Problems/length-of-longest-v-shaped-diagonal-segment.md)
 
 ### Hash membership probe
 
@@ -381,6 +397,10 @@ group under the concept's variations, each named for the order it keeps.
 - [Count Prime-Gap Balanced Subarrays](https://leetcode.com/problems/count-prime-gap-balanced-subarrays/) · [study page](../Problems/count-prime-gap-balanced-subarrays.md)
 - [Longest Continuous Subarray With Absolute Diff Less Than or Equal to Limit](https://leetcode.com/problems/longest-continuous-subarray-with-absolute-diff-less-than-or-equal-to-limit/) · [study page](../Problems/longest-continuous-subarray-with-absolute-diff-less-than-or-equal-to-limit.md)
 
+### Palindrome-prime search
+
+- [Prime Palindrome](https://leetcode.com/problems/prime-palindrome/) · [study page](../Problems/prime-palindrome.md)
+
 ### Parenthesis-insertion enumeration
 
 - [Ambiguous Coordinates](https://leetcode.com/problems/ambiguous-coordinates/) · [study page](../Problems/ambiguous-coordinates.md)
@@ -389,9 +409,21 @@ group under the concept's variations, each named for the order it keeps.
 
 - [Design Parking System](https://leetcode.com/problems/design-parking-system/) · [study page](../Problems/design-parking-system.md)
 
+### Path-neighbour colour choice
+
+- [Flower Planting With No Adjacent](https://leetcode.com/problems/flower-planting-with-no-adjacent/) · [study page](../Problems/flower-planting-with-no-adjacent.md)
+
 ### Peeking-iterator buffer
 
 - [Peeking Iterator](https://leetcode.com/problems/peeking-iterator/) · [study page](../Problems/peeking-iterator.md)
+
+### Periodic-discount billing
+
+- [Apply Discount Every n Orders](https://leetcode.com/problems/apply-discount-every-n-orders/) · [study page](../Problems/apply-discount-every-n-orders.md)
+
+### Point-diagonal rectangle scan
+
+- [Maximum Area Rectangle With Point Constraints I](https://leetcode.com/problems/maximum-area-rectangle-with-point-constraints-i/) · [study page](../Problems/maximum-area-rectangle-with-point-constraints-i.md)
 
 ### Point-frequency lookup
 
@@ -443,6 +475,10 @@ group under the concept's variations, each named for the order it keeps.
 
 - [Mirror Reflection](https://leetcode.com/problems/mirror-reflection/) · [study page](../Problems/mirror-reflection.md)
 
+### Rejection-sampling uniform range
+
+- [Implement Rand10() Using Rand7()](https://leetcode.com/problems/implement-rand10-using-rand7/) · [study page](../Problems/implement-rand10-using-rand7.md)
+
 ### Reservoir sampling pick
 
 - [Linked List Random Node](https://leetcode.com/problems/linked-list-random-node/) · [study page](../Problems/linked-list-random-node.md)
@@ -451,6 +487,10 @@ group under the concept's variations, each named for the order it keeps.
 ### Reverse stamp elimination
 
 - [Stamping The Sequence](https://leetcode.com/problems/stamping-the-sequence/) · [study page](../Problems/stamping-the-sequence.md)
+
+### Reverse-subtraction reachability
+
+- [Reaching Points](https://leetcode.com/problems/reaching-points/) · [study page](../Problems/reaching-points.md)
 
 ### Ring-buffer deque operations
 
@@ -463,6 +503,10 @@ group under the concept's variations, each named for the order it keeps.
 ### Rook direction capture scan
 
 - [Available Captures for Rook](https://leetcode.com/problems/available-captures-for-rook/) · [study page](../Problems/available-captures-for-rook.md)
+
+### Root-path sum search
+
+- [Path Sum](https://leetcode.com/problems/path-sum/) · [study page](../Problems/path-sum.md)
 
 ### Row-column count scan
 
@@ -553,6 +597,10 @@ group under the concept's variations, each named for the order it keeps.
 ### Sorted pointer insertion
 
 - [Insertion Sort List](https://leetcode.com/problems/insertion-sort-list/) · [study page](../Problems/insertion-sort-list.md)
+
+### Sorted polygon perimeter scan
+
+- [Find Polygon With the Largest Perimeter](https://leetcode.com/problems/find-polygon-with-the-largest-perimeter/) · [study page](../Problems/find-polygon-with-the-largest-perimeter.md)
 
 ### Sorted rank comparison
 

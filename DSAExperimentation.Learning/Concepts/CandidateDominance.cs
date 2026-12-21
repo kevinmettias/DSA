@@ -1129,4 +1129,88 @@ internal sealed record CandidateDominance : Concept
         Title = "Short-URL registry lookup",
         Change = "long URLs are mapped to generated short identifiers and stored in a list or map that decodes identifiers back to URLs",
     };
+
+    public static Variation PeriodicDiscountBilling { get; } = new()
+    {
+        Concept = typeof(CandidateDominance),
+        Title = "Periodic-discount billing",
+        Change = "each bill adds item prices looked up from a catalog, applying a percentage discount on every n-th order",
+    };
+
+    public static Variation ConvexHullMonotoneChain { get; } = new()
+    {
+        Concept = typeof(CandidateDominance),
+        Title = "Convex-hull monotone chain",
+        Change = "points sorted by coordinates form lower and upper hulls by popping while the cross product turns clockwise",
+    };
+
+    public static Variation SortedPolygonPerimeterScan { get; } = new()
+    {
+        Concept = typeof(CandidateDominance),
+        Title = "Sorted polygon perimeter scan",
+        Change = "side lengths are sorted ascending and a running sum confirms each candidate side against the polygon inequality",
+    };
+
+    public static Variation PathNeighborColorChoice { get; } = new()
+    {
+        Concept = typeof(CandidateDominance),
+        Title = "Path-neighbour colour choice",
+        Change = "gardens on a path graph receive the first colour not used by already-coloured adjacent gardens",
+    };
+
+    public static Variation CircleRejectionSampling { get; } = new()
+    {
+        Concept = typeof(CandidateDominance),
+        Title = "Circle rejection sampling",
+        Change = "points are drawn uniformly from the enclosing square and rejected until one falls inside the circle, or sampled directly by polar angle",
+    };
+
+    public static Variation RejectionSamplingUniform { get; } = new()
+    {
+        Concept = typeof(CandidateDominance),
+        Title = "Rejection-sampling uniform range",
+        Change = "independent uniform draws are mapped into a target range and rejected when they fall in an incomplete rejection region",
+    };
+
+    public static Variation GridValleyRunTracking { get; } = new()
+    {
+        Concept = typeof(CandidateDominance),
+        Title = "Grid valley-run tracking",
+        Change = "diagonal runs are tracked by direction as cells descend then ascend, accumulating a V-shaped segment length",
+    };
+
+    public static Variation PointDiagonalRectangleScan { get; } = new()
+    {
+        Concept = typeof(CandidateDominance),
+        Title = "Point-diagonal rectangle scan",
+        Change = "point pairs are treated as rectangle diagonals and a corner lookup confirms whether the other two corners exist",
+    };
+
+    public static Variation DigitPositionCounting { get; } = new()
+    {
+        Concept = typeof(CandidateDominance),
+        Title = "Digit-position counting",
+        Change = "each decimal place's contribution to the count of digit one is computed from higher and lower parts with boundary corrections",
+    };
+
+    public static Variation RootPathSumSearch { get; } = new()
+    {
+        Concept = typeof(CandidateDominance),
+        Title = "Root-path sum search",
+        Change = "a depth-first walk carries the remaining target sum from the root and accepts a leaf whose path sum reaches zero",
+    };
+
+    public static Variation PalindromePrimeSearch { get; } = new()
+    {
+        Concept = typeof(CandidateDominance),
+        Title = "Palindrome-prime search",
+        Change = "candidates are scanned or generated as palindromes until one is verified prime above the lower bound",
+    };
+
+    public static Variation ReverseSubtractionReachability { get; } = new()
+    {
+        Concept = typeof(CandidateDominance),
+        Title = "Reverse-subtraction reachability",
+        Change = "the target coordinates are reduced backward by subtracting the smaller from the larger until reaching the start pair or overshooting",
+    };
 }
