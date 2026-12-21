@@ -136,6 +136,18 @@ using DSAExperimentation.LeetCode.Solutions.PalindromePartitioningII;
 using DSAExperimentation.LeetCode.Solutions.PalindromePartitioningIII;
 using DSAExperimentation.LeetCode.Solutions.RemoveBoxes;
 using DSAExperimentation.LeetCode.Solutions.SuperEggDrop;
+using DSAExperimentation.LeetCode.Solutions.CountSequencesToK;
+using DSAExperimentation.LeetCode.Solutions.CountTheNumberOfSquareFreeSubsets;
+using DSAExperimentation.LeetCode.Solutions.FindNumberOfWaysToReachTheKthStair;
+using DSAExperimentation.LeetCode.Solutions.FindTheMinimumCostArrayPermutation;
+using DSAExperimentation.LeetCode.Solutions.FindTheNumberOfPossibleWaysForAnEvent;
+using DSAExperimentation.LeetCode.Solutions.MaximumCompatibilityScoreSum;
+using DSAExperimentation.LeetCode.Solutions.MaximumNumberOfGroupsGettingFreshDonuts;
+using DSAExperimentation.LeetCode.Solutions.MinimumCostToConnectTwoGroupsOfPoints;
+using DSAExperimentation.LeetCode.Solutions.MinimumSwapsToMakeSequencesIncreasing;
+using DSAExperimentation.LeetCode.Solutions.MinimumXorSumOfTwoArrays;
+using DSAExperimentation.LeetCode.Solutions.SpecialPermutations;
+using DSAExperimentation.LeetCode.Solutions.TheNumberOfGoodSubsets;
 
 namespace DSAExperimentation.Learning.Model;
 
@@ -903,6 +915,54 @@ internal static class ProblemSpecializations
             typeof(RemoveBoxesSolution),
             "best(left, right, extra) = max(remove right now with extra, clear inner range so an earlier matching box joins)",
             "Score box removals by group size squared with carried extra boxes"),
+        MemoizedEntry(
+            typeof(CountSequencesToKSolution),
+            "count(index, e2, e3, e5) = multiply, divide, or skip nums[index], updating prime exponents toward the target",
+            "Count multiply, divide, or skip choices reaching a rational target exactly"),
+        MemoizedEntry(
+            typeof(CountTheNumberOfSquareFreeSubsetsSolution),
+            "ways(index, mask) = skip value + take value once per occurrence if its prime mask is disjoint",
+            "Count square-free subsets over values 2..30 by prime-mask inclusion"),
+        MemoizedEntry(
+            typeof(FindNumberOfWaysToReachTheKthStairSolution),
+            "ways(stair, jump, canStepDown) = [stair == target] + up move with doubled jump + single down move",
+            "Count operation sequences that land on the target stair"),
+        MemoizedEntry(
+            typeof(FindTheMinimumCostArrayPermutationSolution),
+            "cost(mask, last) = min over unvisited next of |last - nums[next]| + cost(next), closing back to zero",
+            "Find the minimum-cost cyclic permutation as a bitmask TSP"),
+        MemoizedEntry(
+            typeof(FindTheNumberOfPossibleWaysForAnEventSolution),
+            "f(performers, j) = f(performers - 1, j) × j + f(performers - 1, j - 1) × (stageCount - j + 1)",
+            "Count performer-to-stage assignments and score choices by non-empty stage count"),
+        MemoizedEntry(
+            typeof(MaximumCompatibilityScoreSumSolution),
+            "best(student, mask) = max over free mentors of score(student, mentor) + best(student + 1, mask plus mentor)",
+            "Maximize summed student–mentor compatibility over a perfect pairing"),
+        MemoizedEntry(
+            typeof(MaximumNumberOfGroupsGettingFreshDonutsSolution),
+            "best(residue, remainingCounts) = max over serving a remainder group of happy increment + best(next residue)",
+            "Order donut groups to maximize batches landing on a batch boundary"),
+        MemoizedEntry(
+            typeof(MinimumCostToConnectTwoGroupsOfPointsSolution),
+            "cheapest(index, mask) = min over group-2 points j of cost(index, j) + cheapest(index + 1, mask covering j)",
+            "Connect two point groups with cheapest cross edges leaving each point covered"),
+        MemoizedEntry(
+            typeof(MinimumSwapsToMakeSequencesIncreasingSolution),
+            "cost(index, swapped) = min over legal transitions from the previous keep or swap state plus swap cost",
+            "Minimize swaps making both arrays strictly increasing"),
+        MemoizedEntry(
+            typeof(MinimumXorSumOfTwoArraysSolution),
+            "best(index, mask) = min over unclaimed j of nums1[index] XOR nums2[j] + best(index + 1, mask | bit j)",
+            "Match each nums1 value to a distinct nums2 value minimizing XOR sum"),
+        MemoizedEntry(
+            typeof(SpecialPermutationsSolution),
+            "count(remaining, last) = sum over remaining elements that divide or are divided by last of count(remaining minus element, element)",
+            "Count permutations whose every adjacent pair divides one another"),
+        MemoizedEntry(
+            typeof(TheNumberOfGoodSubsetsSolution),
+            "ways(index, usedMask) = skip + take weight times ways if the candidate prime mask is disjoint",
+            "Count non-empty subsets whose product uses distinct primes"),
     ];
 
     internal static ProblemSpecialization? Of(Type solutionType) =>

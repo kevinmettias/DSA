@@ -59,7 +59,9 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Coin Change II](coin-change-ii.md) — Count order-independent coin combinations
 - [Combination Sum IV](combination-sum-iv.md) — Count ordered combinations reaching target
 - [Count All Possible Routes](count-all-possible-routes.md) — Count walks from start to finish that never exhaust fuel
+- [Count Sequences to K](count-sequences-to-k.md) — Count multiply, divide, or skip choices reaching a rational target exactly
 - [Count Sorted Vowel Strings](count-sorted-vowel-strings.md) — Count non-decreasing vowel strings without materializing them
+- [Count the Number of Square-Free Subsets](count-the-number-of-square-free-subsets.md) — Count square-free subsets over values 2..30 by prime-mask inclusion
 - [Decode Ways](decode-ways.md) — Count decodings of a digit string
 - [Decode Ways II](decode-ways-ii.md) — Expand '*' into its single and pair digit choices
 - [Different Ways to Add Parentheses](different-ways-to-add-parentheses.md) — Enumerate every parenthesization's value
@@ -68,6 +70,9 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Edit Distance](edit-distance.md) — Minimize edit operations between prefixes
 - [Extra Characters in a String](extra-characters-in-a-string.md) — Minimize leftover characters from each start
 - [Fibonacci Number](fibonacci-number.md) — Return a Fibonacci number
+- [Find Number of Ways to Reach the K-th Stair](find-number-of-ways-to-reach-the-k-th-stair.md) — Count operation sequences that land on the target stair
+- [Find the Minimum Cost Array Permutation](find-the-minimum-cost-array-permutation.md) — Find the minimum-cost cyclic permutation as a bitmask TSP
+- [Find the Number of Possible Ways for an Event](find-the-number-of-possible-ways-for-an-event.md) — Count performer-to-stage assignments and score choices by non-empty stage count
 - [Find the Shortest Superstring](find-the-shortest-superstring.md) — Order words to maximize overlap and assemble the shortest superstring
 - [Guess Number Higher or Lower II](guess-number-higher-or-lower-ii.md) — Minimize the worst-case cost of guessing a hidden number
 - [House Robber](house-robber.md) — Skip or rob each house, jumping two on a take
@@ -80,13 +85,18 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Longest Common Subsequence](longest-common-subsequence.md) — Compare two strings by suffix pairs and keep the longer skip
 - [Longest Increasing Path in a Matrix](longest-increasing-path-in-a-matrix.md) — Maximize strictly increasing path length over grid cells
 - [Longest Palindromic Path in Graph](longest-palindromic-path-in-graph.md) — Find the longest palindromic simple path by center expansion
+- [Maximum Compatibility Score Sum](maximum-compatibility-score-sum.md) — Maximize summed student–mentor compatibility over a perfect pairing
 - [Maximum Length of Repeated Subarray](maximum-length-of-repeated-subarray.md) — Return the longest contiguous common run instead of a subsequence
+- [Maximum Number of Groups Getting Fresh Donuts](maximum-number-of-groups-getting-fresh-donuts.md) — Order donut groups to maximize batches landing on a batch boundary
 - [Maximum Points After Collecting Coins From All Nodes](maximum-points-after-collecting-coins-from-all-nodes.md) — Choose at each tree node whether to collect normally or halve coins
 - [Min Cost Climbing Stairs](min-cost-climbing-stairs.md) — Minimize paid cost from a virtual start before step zero
+- [Minimum Cost to Connect Two Groups of Points](minimum-cost-to-connect-two-groups-of-points.md) — Connect two point groups with cheapest cross edges leaving each point covered
 - [Minimum Incompatibility](minimum-incompatibility.md) — Minimize total incompatibility over equal-sized distinct-value groups
 - [Minimum Number of Days to Eat N Oranges](minimum-number-of-days-to-eat-n-oranges.md) — Minimize days spent eating remainders before halving or thirding
 - [Minimum Number of Operations to Make X and Y Equal](minimum-number-of-operations-to-make-x-and-y-equal.md) — Minimize operations reducing x toward y by ±1 and divisions by 5 or 11
 - [Minimum Score Triangulation of Polygon](minimum-score-triangulation-of-polygon.md) — Minimize polygon triangulation score
+- [Minimum Swaps To Make Sequences Increasing](minimum-swaps-to-make-sequences-increasing.md) — Minimize swaps making both arrays strictly increasing
+- [Minimum XOR Sum of Two Arrays](minimum-xor-sum-of-two-arrays.md) — Match each nums1 value to a distinct nums2 value minimizing XOR sum
 - [N-th Tribonacci Number](n-th-tribonacci-number.md) — Sum three prior terms with seeds zero, one, one
 - [New 21 Game](new-21-game.md) — Average every draw order's chance of finishing at or below the limit
 - [Number of Distinct Roll Sequences](number-of-distinct-roll-sequences.md) — Count length-n die rolls respecting coprime and spacing rules
@@ -104,6 +114,7 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Remove Boxes](remove-boxes.md) — Score box removals by group size squared with carried extra boxes
 - [Selling Pieces of Wood](selling-pieces-of-wood.md) — Maximize sale value over recursive horizontal and vertical cuts
 - [Soup Servings](soup-servings.md) — Average the four equally likely pours to find who runs out first
+- [Special Permutations](special-permutations.md) — Count permutations whose every adjacent pair divides one another
 - [Stickers to Spell Word](stickers-to-spell-word.md) — Minimize covering stickers over the multiset of remaining letters
 - [Stone Game](stone-game.md) — Value a zero-sum pick-from-ends game for positive piles
 - [Stone Game II](stone-game-ii.md) — Widen the window with the take and value optimal play from suffixes
@@ -114,6 +125,7 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Super Egg Drop](super-egg-drop.md) — Minimize worst-case egg drops to find the critical floor
 - [Tallest Billboard](tallest-billboard.md) — Balance rods into two equal-height piles
 - [Target Sum](target-sum.md) — Count sign assignments reaching target
+- [The Number of Good Subsets](the-number-of-good-subsets.md) — Count non-empty subsets whose product uses distinct primes
 - [Unique Binary Search Trees](unique-binary-search-trees.md) — Count all binary-search-tree shapes instead of building one result
 - [Unique Binary Search Trees II](unique-binary-search-trees-ii.md) — Generate every binary-search-tree shape rather than count them
 - [Unique Paths](unique-paths.md) — Count monotone grid paths rather than optimize a value
@@ -202,7 +214,9 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Combination Sum III](combination-sum-iii.md) (`combination-sum-iii`) · takes [Backtracking search](../Concepts/BacktrackingSearch.md) / Every solution
 - [Combination Sum IV](combination-sum-iv.md) (`combination-sum-iv`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Count All Possible Routes](count-all-possible-routes.md) (`count-all-possible-routes`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
+- [Count Sequences to K](count-sequences-to-k.md) (`count-sequences-to-k`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Count Sorted Vowel Strings](count-sorted-vowel-strings.md) (`count-sorted-vowel-strings`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
+- [Count the Number of Square-Free Subsets](count-the-number-of-square-free-subsets.md) (`count-the-number-of-square-free-subsets`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Counting Words With a Given Prefix](counting-words-with-a-given-prefix.md) (`counting-words-with-a-given-prefix`) · takes [Prefix key index](../Concepts/PrefixKeyIndex.md) / Packed slots
 - [Decode Ways](decode-ways.md) (`decode-ways`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Decode Ways II](decode-ways-ii.md) (`decode-ways-ii`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
@@ -217,6 +231,9 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Find All Anagrams in a String](find-all-anagrams-in-a-string.md) (`find-all-anagrams-in-a-string`) · takes [Sliding-window maintenance](../Concepts/SlidingWindowMaintenance.md) / Fixed-size window
 - [Find First and Last Position of Element in Sorted Array](find-first-and-last-position-of-element-in-sorted-array.md) (`find-first-and-last-position-of-element-in-sorted-array`) · takes [Monotone boundary search](../Concepts/MonotoneBoundarySearch.md) / Explicit sorted sequence
 - [Find Median from Data Stream](find-median-from-data-stream.md) (`find-median-from-data-stream`) · takes [Priority queue](../Concepts/PriorityQueue.md) / Two-sided balance
+- [Find Number of Ways to Reach the K-th Stair](find-number-of-ways-to-reach-the-k-th-stair.md) (`find-number-of-ways-to-reach-the-k-th-stair`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
+- [Find the Minimum Cost Array Permutation](find-the-minimum-cost-array-permutation.md) (`find-the-minimum-cost-array-permutation`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
+- [Find the Number of Possible Ways for an Event](find-the-number-of-possible-ways-for-an-event.md) (`find-the-number-of-possible-ways-for-an-event`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Find the Shortest Superstring](find-the-shortest-superstring.md) (`find-the-shortest-superstring`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Finding MK Average](finding-mk-average.md) (`finding-mk-average`) · takes [Ordered set](../Concepts/OrderedSet.md) / Order statistics; [Range aggregation](../Concepts/RangeAggregation.md) / Low-bit blocks
 - [First Bad Version](first-bad-version.md) (`first-bad-version`) · takes [Monotone boundary search](../Concepts/MonotoneBoundarySearch.md) / Implicit numeric range
@@ -244,17 +261,22 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Longest Substring Without Repeating Characters](longest-substring-without-repeating-characters.md) (`longest-substring-without-repeating-characters`) · takes [Sliding-window maintenance](../Concepts/SlidingWindowMaintenance.md) / Longest window
 - [Longest Word in Dictionary](longest-word-in-dictionary.md) (`longest-word-in-dictionary`) · takes [Prefix key index](../Concepts/PrefixKeyIndex.md) / Packed slots
 - [Max Area of Island](max-area-of-island.md) (`max-area-of-island`) · takes [Frontier exploration](../Concepts/FrontierExploration.md) / Depth order
+- [Maximum Compatibility Score Sum](maximum-compatibility-score-sum.md) (`maximum-compatibility-score-sum`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Maximum Depth of Binary Tree](maximum-depth-of-binary-tree.md) (`maximum-depth-of-binary-tree`) · takes [Binary-tree fold](../Concepts/BinaryTreeFold.md) / Height measure; [Tree fold](../Concepts/TreeFold.md) / Height measure
 - [Maximum Length of Repeated Subarray](maximum-length-of-repeated-subarray.md) (`maximum-length-of-repeated-subarray`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
+- [Maximum Number of Groups Getting Fresh Donuts](maximum-number-of-groups-getting-fresh-donuts.md) (`maximum-number-of-groups-getting-fresh-donuts`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Maximum Points After Collecting Coins From All Nodes](maximum-points-after-collecting-coins-from-all-nodes.md) (`maximum-points-after-collecting-coins-from-all-nodes`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Merge k Sorted Lists](merge-k-sorted-lists.md) (`merge-k-sorted-lists`) · takes [Priority queue](../Concepts/PriorityQueue.md) / Merged streams
 - [Min Cost Climbing Stairs](min-cost-climbing-stairs.md) (`min-cost-climbing-stairs`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
+- [Minimum Cost to Connect Two Groups of Points](minimum-cost-to-connect-two-groups-of-points.md) (`minimum-cost-to-connect-two-groups-of-points`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Minimum Depth of Binary Tree](minimum-depth-of-binary-tree.md) (`minimum-depth-of-binary-tree`) · takes [Binary-tree fold](../Concepts/BinaryTreeFold.md) / Shortest leaf; [Tree fold](../Concepts/TreeFold.md) / Level-order first leaf
 - [Minimum Incompatibility](minimum-incompatibility.md) (`minimum-incompatibility`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Minimum Number of Days to Eat N Oranges](minimum-number-of-days-to-eat-n-oranges.md) (`minimum-number-of-days-to-eat-n-oranges`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Minimum Number of Operations to Make X and Y Equal](minimum-number-of-operations-to-make-x-and-y-equal.md) (`minimum-number-of-operations-to-make-x-and-y-equal`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Minimum Score Triangulation of Polygon](minimum-score-triangulation-of-polygon.md) (`minimum-score-triangulation-of-polygon`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
+- [Minimum Swaps To Make Sequences Increasing](minimum-swaps-to-make-sequences-increasing.md) (`minimum-swaps-to-make-sequences-increasing`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Minimum Window Substring](minimum-window-substring.md) (`minimum-window-substring`) · takes [Sliding-window maintenance](../Concepts/SlidingWindowMaintenance.md) / Shortest window
+- [Minimum XOR Sum of Two Arrays](minimum-xor-sum-of-two-arrays.md) (`minimum-xor-sum-of-two-arrays`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [N-Queens](n-queens.md) (`n-queens`) · takes [Backtracking search](../Concepts/BacktrackingSearch.md) / Every solution
 - [N-Queens II](n-queens-ii.md) (`n-queens-ii`) · takes [Backtracking search](../Concepts/BacktrackingSearch.md) / Every solution
 - [N-th Tribonacci Number](n-th-tribonacci-number.md) (`n-th-tribonacci-number`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
@@ -288,6 +310,7 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Selling Pieces of Wood](selling-pieces-of-wood.md) (`selling-pieces-of-wood`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Sort Characters By Frequency](sort-characters-by-frequency.md) (`sort-characters-by-frequency`) · takes [Priority queue](../Concepts/PriorityQueue.md) / Greedy extraction
 - [Soup Servings](soup-servings.md) (`soup-servings`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
+- [Special Permutations](special-permutations.md) (`special-permutations`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Split Array Largest Sum](split-array-largest-sum.md) (`split-array-largest-sum`) · takes [Monotone boundary search](../Concepts/MonotoneBoundarySearch.md) / Composed feasibility
 - [Sqrt(x)](sqrtx.md) (`sqrtx`) · takes [Monotone boundary search](../Concepts/MonotoneBoundarySearch.md) / Implicit numeric range
 - [Stickers to Spell Word](stickers-to-spell-word.md) (`stickers-to-spell-word`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
@@ -306,6 +329,7 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Tallest Billboard](tallest-billboard.md) (`tallest-billboard`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Target Sum](target-sum.md) (`target-sum`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Task Scheduler](task-scheduler.md) (`task-scheduler`) · takes [Priority queue](../Concepts/PriorityQueue.md) / Delayed re-entry
+- [The Number of Good Subsets](the-number-of-good-subsets.md) (`the-number-of-good-subsets`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [The Skyline Problem](the-skyline-problem.md) (`the-skyline-problem`) · takes [Priority queue](../Concepts/PriorityQueue.md) / Lazy removal
 - [Top K Frequent Elements](top-k-frequent-elements.md) (`top-k-frequent-elements`) · takes [Priority queue](../Concepts/PriorityQueue.md) / Bounded selection
 - [Unique Binary Search Trees](unique-binary-search-trees.md) (`unique-binary-search-trees`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states

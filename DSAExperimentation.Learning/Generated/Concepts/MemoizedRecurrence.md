@@ -639,9 +639,17 @@ strategies whose code reaches it, or both.
   - constraints: 2 <= locations.length <= 100; 1 <= locations[i] <= 10^9; All integers in locations are distinct.; 0 <= start, finish < locations.length; 1 <= fuel <= 200
   - `CountRoutesByMemoizedRecurrence` [no role] — judged 60, differential 0, execution only 0, not applicable 0, skipped 36, failed 0
 
+- **[Count Sequences to K](../Problems/count-sequences-to-k.md)** (`count-sequences-to-k`)
+  - constraints: 1 <= nums.length <= 19; 1 <= nums[i] <= 6; 1 <= k <= 10^15
+  - `CountSequencesByPrimeExponentMemo` [no role] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 - **[Count Sorted Vowel Strings](../Problems/count-sorted-vowel-strings.md)** (`count-sorted-vowel-strings`)
   - constraints: 1 <= n <= 50
   - `CountVowelStringsByMemoizedRecurrence` [no role] — judged 24, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Count the Number of Square-Free Subsets](../Problems/count-the-number-of-square-free-subsets.md)** (`count-the-number-of-square-free-subsets`)
+  - constraints: 1 <= nums.length <= 1000; 1 <= nums[i] <= 30
+  - `CountByBitmaskMemo` [no role] — judged 55, differential 0, execution only 0, not applicable 0, skipped 46, failed 0
 
 - **[Decode Ways](../Problems/decode-ways.md)** (`decode-ways`)
   - constraints: 1 <= s.length <= 100; s contains only digits and may contain leading zero(s).
@@ -674,6 +682,18 @@ strategies whose code reaches it, or both.
 - **[Fibonacci Number](../Problems/fibonacci-number.md)** (`fibonacci-number`)
   - constraints: 0 <= n <= 30
   - `FibByMemoizedTopDown` [no role] — judged 17, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Find Number of Ways to Reach the K-th Stair](../Problems/find-number-of-ways-to-reach-the-k-th-stair.md)** (`find-number-of-ways-to-reach-the-k-th-stair`)
+  - constraints: 0 <= k <= 10^9
+  - `WaysByMemoizedRecurrence` [no role] — judged 78, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
+
+- **[Find the Minimum Cost Array Permutation](../Problems/find-the-minimum-cost-array-permutation.md)** (`find-the-minimum-cost-array-permutation`)
+  - constraints: 2 <= n == nums.length <= 14; nums is a permutation of [0, 1, 2, ..., n - 1].
+  - `FindPermutationByBitmaskMemoization` [no role] — judged 8, differential 0, execution only 0, not applicable 0, skipped 103, failed 0
+
+- **[Find the Number of Possible Ways for an Event](../Problems/find-the-number-of-possible-ways-for-an-event.md)** (`find-the-number-of-possible-ways-for-an-event`)
+  - constraints: 1 <= n, x, y <= 1000
+  - `NumberOfWaysByStagePartitionMemo` [no role] — judged 91, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Find the Shortest Superstring](../Problems/find-the-shortest-superstring.md)** (`find-the-shortest-superstring`)
   - constraints: 1 <= words.length <= 12; 1 <= words[i].length <= 20; words[i] consists of lowercase English letters.; All the strings of words are unique.
@@ -723,9 +743,17 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= n <= 14; n - 1 <= edges.length <= n * (n - 1) / 2; edges[i] == [ui, vi]; 0 <= ui, vi <= n - 1; ui != vi; label.length == n; label consists of lowercase English letters.; There are no duplicate edges.
   - `LongestPalindromeByBitmaskMemo` [no role] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+- **[Maximum Compatibility Score Sum](../Problems/maximum-compatibility-score-sum.md)** (`maximum-compatibility-score-sum`)
+  - constraints: m == students.length == mentors.length; n == students[i].length == mentors[j].length; 1 <= m, n <= 8; students[i][k] is either 0 or 1.; mentors[j][k] is either 0 or 1.
+  - `MaxCompatibilitySumByMemoizedBitmask` [no role] — judged 68, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 - **[Maximum Length of Repeated Subarray](../Problems/maximum-length-of-repeated-subarray.md)** (`maximum-length-of-repeated-subarray`)
   - constraints: 1 <= nums1.length, nums2.length <= 1000; 0 <= nums1[i], nums2[i] <= 100
   - `FindLengthByMemoizedSuffixPairDp` [no role] — judged 105, differential 0, execution only 0, not applicable 0, skipped 2, failed 0
+
+- **[Maximum Number of Groups Getting Fresh Donuts](../Problems/maximum-number-of-groups-getting-fresh-donuts.md)** (`maximum-number-of-groups-getting-fresh-donuts`)
+  - constraints: 1 <= batchSize <= 9; 1 <= groups.length <= 30; 1 <= groups[i] <= 10^9
+  - `MaxHappyGroupsByMemoizedRecurrence` [no role] — judged 28, differential 0, execution only 0, not applicable 0, skipped 92, failed 0
 
 - **[Maximum Points After Collecting Coins From All Nodes](../Problems/maximum-points-after-collecting-coins-from-all-nodes.md)** (`maximum-points-after-collecting-coins-from-all-nodes`)
   - constraints: n == coins.length; 2 <= n <= 10^5; 0 <= coins[i] <= 10^4; edges.length == n - 1; 0 <= edges[i][0], edges[i][1] < n; 0 <= k <= 10^4
@@ -734,6 +762,10 @@ strategies whose code reaches it, or both.
 - **[Min Cost Climbing Stairs](../Problems/min-cost-climbing-stairs.md)** (`min-cost-climbing-stairs`)
   - constraints: 2 <= cost.length <= 1000; 0 <= cost[i] <= 999
   - `MinCostByMemoizedRecurrence` [no role] — judged 95, differential 0, execution only 0, not applicable 0, skipped 5, failed 0
+
+- **[Minimum Cost to Connect Two Groups of Points](../Problems/minimum-cost-to-connect-two-groups-of-points.md)** (`minimum-cost-to-connect-two-groups-of-points`)
+  - constraints: size1 == cost.length; size2 == cost[i].length; 1 <= size1, size2 <= 12; size1 >= size2; 0 <= cost[i][j] <= 100
+  - `ConnectTwoGroupsByMemoizedBitmask` [no role] — judged 8, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Minimum Incompatibility](../Problems/minimum-incompatibility.md)** (`minimum-incompatibility`)
   - constraints: 1 <= k <= nums.length <= 16; nums.length is divisible by k; 1 <= nums[i] <= nums.length
@@ -750,6 +782,14 @@ strategies whose code reaches it, or both.
 - **[Minimum Score Triangulation of Polygon](../Problems/minimum-score-triangulation-of-polygon.md)** (`minimum-score-triangulation-of-polygon`)
   - constraints: n == values.length; 3 <= n <= 50; 1 <= values[i] <= 100
   - `MinScoreTriangulationByMemoizedRecursion` [no role] — judged 93, differential 0, execution only 0, not applicable 0, skipped 14, failed 0
+
+- **[Minimum Swaps To Make Sequences Increasing](../Problems/minimum-swaps-to-make-sequences-increasing.md)** (`minimum-swaps-to-make-sequences-increasing`)
+  - constraints: 2 <= nums1.length <= 10^5; nums2.length == nums1.length; 0 <= nums1[i], nums2[i] <= 2 * 10^5
+  - `MinSwapByMemoizedTwoState` [no role] — judged 29, differential 0, execution only 0, not applicable 0, skipped 74, failed 0
+
+- **[Minimum XOR Sum of Two Arrays](../Problems/minimum-xor-sum-of-two-arrays.md)** (`minimum-xor-sum-of-two-arrays`)
+  - constraints: n == nums1.length; n == nums2.length; 1 <= n <= 14; 0 <= nums1[i], nums2[i] <= 10^7
+  - `MinimumXorSumByMemoizedBitmask` [no role] — judged 90, differential 0, execution only 0, not applicable 0, skipped 2, failed 0
 
 - **[N-th Tribonacci Number](../Problems/n-th-tribonacci-number.md)** (`n-th-tribonacci-number`)
   - constraints: 0 <= n <= 37; The answer is guaranteed to fit within a 32-bit integer, ie. answer <= 2^31 - 1.
@@ -819,6 +859,10 @@ strategies whose code reaches it, or both.
   - constraints: 0 <= n <= 10^9
   - `ProbabilityByMemoizedRecursion` [no role] — judged 52, differential 0, execution only 0, not applicable 0, skipped 3, failed 0
 
+- **[Special Permutations](../Problems/special-permutations.md)** (`special-permutations`)
+  - constraints: 2 <= nums.length <= 14; 1 <= nums[i] <= 10^9
+  - `CountByBitmaskMemo` [no role] — judged 76, differential 0, execution only 0, not applicable 0, skipped 9, failed 0
+
 - **[Stickers to Spell Word](../Problems/stickers-to-spell-word.md)** (`stickers-to-spell-word`)
   - constraints: n == stickers.length; 1 <= n <= 50; 1 <= stickers[i].length <= 10; 1 <= target.length <= 15; stickers[i] and target consist of lowercase English letters.
   - `MinStickersByMemoizedRecursion` [no role] — judged 95, differential 0, execution only 0, not applicable 0, skipped 51, failed 0
@@ -858,6 +902,10 @@ strategies whose code reaches it, or both.
 - **[Target Sum](../Problems/target-sum.md)** (`target-sum`)
   - constraints: 1 <= nums.length <= 20; 0 <= nums[i] <= 1000; 0 <= sum(nums[i]) <= 1000; -1000 <= target <= 1000
   - `WaysByMemoizedRecursion` [no role] — judged 71, differential 0, execution only 0, not applicable 0, skipped 6, failed 0
+
+- **[The Number of Good Subsets](../Problems/the-number-of-good-subsets.md)** (`the-number-of-good-subsets`)
+  - constraints: 1 <= nums.length <= 10^5; 1 <= nums[i] <= 30
+  - `NumberOfGoodSubsetsByMemoizedRecursion` [no role] — judged 85, differential 0, execution only 0, not applicable 0, skipped 16, failed 0
 
 - **[Unique Binary Search Trees](../Problems/unique-binary-search-trees.md)** (`unique-binary-search-trees`)
   - constraints: 1 <= n <= 19

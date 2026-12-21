@@ -110,6 +110,18 @@ using DSAExperimentation.LeetCode.Solutions.PalindromePartitioningII;
 using DSAExperimentation.LeetCode.Solutions.PalindromePartitioningIII;
 using DSAExperimentation.LeetCode.Solutions.RemoveBoxes;
 using DSAExperimentation.LeetCode.Solutions.SuperEggDrop;
+using DSAExperimentation.LeetCode.Solutions.CountSequencesToK;
+using DSAExperimentation.LeetCode.Solutions.CountTheNumberOfSquareFreeSubsets;
+using DSAExperimentation.LeetCode.Solutions.FindNumberOfWaysToReachTheKthStair;
+using DSAExperimentation.LeetCode.Solutions.FindTheMinimumCostArrayPermutation;
+using DSAExperimentation.LeetCode.Solutions.FindTheNumberOfPossibleWaysForAnEvent;
+using DSAExperimentation.LeetCode.Solutions.MaximumCompatibilityScoreSum;
+using DSAExperimentation.LeetCode.Solutions.MaximumNumberOfGroupsGettingFreshDonuts;
+using DSAExperimentation.LeetCode.Solutions.MinimumCostToConnectTwoGroupsOfPoints;
+using DSAExperimentation.LeetCode.Solutions.MinimumSwapsToMakeSequencesIncreasing;
+using DSAExperimentation.LeetCode.Solutions.MinimumXorSumOfTwoArrays;
+using DSAExperimentation.LeetCode.Solutions.SpecialPermutations;
+using DSAExperimentation.LeetCode.Solutions.TheNumberOfGoodSubsets;
 using DSAExperimentation.LeetCode.Solutions.IPO;
 using DSAExperimentation.LeetCode.Solutions.KClosestPointsToOrigin;
 using DSAExperimentation.LeetCode.Solutions.KthLargestElement;
@@ -470,6 +482,42 @@ internal static class CuratedProblemApplications
 
     private const string RemoveBoxesSource =
         "DSAExperimentation.LeetCode.Solutions/RemoveBoxes/RemoveBoxesSolution.cs";
+
+    private const string CountSequencesToKSource =
+        "DSAExperimentation.LeetCode.Solutions/CountSequencesToK/CountSequencesToKSolution.cs";
+
+    private const string SquareFreeSubsetsSource =
+        "DSAExperimentation.LeetCode.Solutions/CountTheNumberOfSquareFreeSubsets/CountTheNumberOfSquareFreeSubsetsSolution.cs";
+
+    private const string KthStairSource =
+        "DSAExperimentation.LeetCode.Solutions/FindNumberOfWaysToReachTheKthStair/FindNumberOfWaysToReachTheKthStairSolution.cs";
+
+    private const string MinimumCostArrayPermutationSource =
+        "DSAExperimentation.LeetCode.Solutions/FindTheMinimumCostArrayPermutation/FindTheMinimumCostArrayPermutationSolution.cs";
+
+    private const string PossibleWaysForEventSource =
+        "DSAExperimentation.LeetCode.Solutions/FindTheNumberOfPossibleWaysForAnEvent/FindTheNumberOfPossibleWaysForAnEventSolution.cs";
+
+    private const string CompatibilityScoreSource =
+        "DSAExperimentation.LeetCode.Solutions/MaximumCompatibilityScoreSum/MaximumCompatibilityScoreSumSolution.cs";
+
+    private const string FreshDonutsSource =
+        "DSAExperimentation.LeetCode.Solutions/MaximumNumberOfGroupsGettingFreshDonuts/MaximumNumberOfGroupsGettingFreshDonutsSolution.cs";
+
+    private const string ConnectTwoGroupsSource =
+        "DSAExperimentation.LeetCode.Solutions/MinimumCostToConnectTwoGroupsOfPoints/MinimumCostToConnectTwoGroupsOfPointsSolution.cs";
+
+    private const string MinimumSwapsSequencesSource =
+        "DSAExperimentation.LeetCode.Solutions/MinimumSwapsToMakeSequencesIncreasing/MinimumSwapsToMakeSequencesIncreasingSolution.cs";
+
+    private const string MinimumXorSumSource =
+        "DSAExperimentation.LeetCode.Solutions/MinimumXorSumOfTwoArrays/MinimumXorSumOfTwoArraysSolution.cs";
+
+    private const string SpecialPermutationsSource =
+        "DSAExperimentation.LeetCode.Solutions/SpecialPermutations/SpecialPermutationsSolution.cs";
+
+    private const string GoodSubsetsSource =
+        "DSAExperimentation.LeetCode.Solutions/TheNumberOfGoodSubsets/TheNumberOfGoodSubsetsSolution.cs";
 
     private const string HouseRobberIISource =
         "DSAExperimentation.LeetCode.Solutions/HouseRobberII/HouseRobberIISolution.cs";
@@ -1100,6 +1148,64 @@ internal static class CuratedProblemApplications
             (typeof(RemoveBoxesSolution), nameof(RemoveBoxesSolution.MaxPointsByMemoizedRecursion)),
             MemoizedRecurrence.DictionaryStates,
             RemoveBoxesSource),
+        Memoized(
+            (typeof(CountSequencesToKSolution), nameof(CountSequencesToKSolution.CountSequencesByPrimeExponentMemo)),
+            MemoizedRecurrence.DictionaryStates,
+            CountSequencesToKSource),
+        Memoized(
+            (typeof(CountTheNumberOfSquareFreeSubsetsSolution),
+                nameof(CountTheNumberOfSquareFreeSubsetsSolution.CountByBitmaskMemo)),
+            MemoizedRecurrence.DictionaryStates,
+            SquareFreeSubsetsSource),
+        Memoized(
+            (typeof(FindNumberOfWaysToReachTheKthStairSolution),
+                nameof(FindNumberOfWaysToReachTheKthStairSolution.WaysByMemoizedRecurrence)),
+            MemoizedRecurrence.DictionaryStates,
+            KthStairSource),
+        Memoized(
+            (typeof(FindTheMinimumCostArrayPermutationSolution),
+                nameof(FindTheMinimumCostArrayPermutationSolution.FindPermutationByBitmaskMemoization)),
+            MemoizedRecurrence.DictionaryStates,
+            MinimumCostArrayPermutationSource),
+        Memoized(
+            (typeof(FindTheNumberOfPossibleWaysForAnEventSolution),
+                nameof(FindTheNumberOfPossibleWaysForAnEventSolution.NumberOfWaysByStagePartitionMemo)),
+            MemoizedRecurrence.DictionaryStates,
+            PossibleWaysForEventSource),
+        Memoized(
+            (typeof(MaximumCompatibilityScoreSumSolution),
+                nameof(MaximumCompatibilityScoreSumSolution.MaxCompatibilitySumByMemoizedBitmask)),
+            MemoizedRecurrence.DictionaryStates,
+            CompatibilityScoreSource),
+        Memoized(
+            (typeof(MaximumNumberOfGroupsGettingFreshDonutsSolution),
+                nameof(MaximumNumberOfGroupsGettingFreshDonutsSolution.MaxHappyGroupsByMemoizedRecurrence)),
+            MemoizedRecurrence.DictionaryStates,
+            FreshDonutsSource),
+        Memoized(
+            (typeof(MinimumCostToConnectTwoGroupsOfPointsSolution),
+                nameof(MinimumCostToConnectTwoGroupsOfPointsSolution.ConnectTwoGroupsByMemoizedBitmask)),
+            MemoizedRecurrence.DictionaryStates,
+            ConnectTwoGroupsSource),
+        Memoized(
+            (typeof(MinimumSwapsToMakeSequencesIncreasingSolution),
+                nameof(MinimumSwapsToMakeSequencesIncreasingSolution.MinSwapByMemoizedTwoState)),
+            MemoizedRecurrence.DictionaryStates,
+            MinimumSwapsSequencesSource),
+        Memoized(
+            (typeof(MinimumXorSumOfTwoArraysSolution),
+                nameof(MinimumXorSumOfTwoArraysSolution.MinimumXorSumByMemoizedBitmask)),
+            MemoizedRecurrence.DictionaryStates,
+            MinimumXorSumSource),
+        Memoized(
+            (typeof(SpecialPermutationsSolution), nameof(SpecialPermutationsSolution.CountByBitmaskMemo)),
+            MemoizedRecurrence.DictionaryStates,
+            SpecialPermutationsSource),
+        Memoized(
+            (typeof(TheNumberOfGoodSubsetsSolution),
+                nameof(TheNumberOfGoodSubsetsSolution.NumberOfGoodSubsetsByMemoizedRecursion)),
+            MemoizedRecurrence.DictionaryStates,
+            GoodSubsetsSource),
 
         Relationship.ReducesTo(
             (typeof(ReplaceWordsSolution), nameof(ReplaceWordsSolution.ReplaceByTrieWalk)),

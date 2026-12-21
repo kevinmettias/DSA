@@ -110,6 +110,18 @@ using DSAExperimentation.LeetCode.Solutions.PalindromePartitioningII;
 using DSAExperimentation.LeetCode.Solutions.PalindromePartitioningIII;
 using DSAExperimentation.LeetCode.Solutions.RemoveBoxes;
 using DSAExperimentation.LeetCode.Solutions.SuperEggDrop;
+using DSAExperimentation.LeetCode.Solutions.CountSequencesToK;
+using DSAExperimentation.LeetCode.Solutions.CountTheNumberOfSquareFreeSubsets;
+using DSAExperimentation.LeetCode.Solutions.FindNumberOfWaysToReachTheKthStair;
+using DSAExperimentation.LeetCode.Solutions.FindTheMinimumCostArrayPermutation;
+using DSAExperimentation.LeetCode.Solutions.FindTheNumberOfPossibleWaysForAnEvent;
+using DSAExperimentation.LeetCode.Solutions.MaximumCompatibilityScoreSum;
+using DSAExperimentation.LeetCode.Solutions.MaximumNumberOfGroupsGettingFreshDonuts;
+using DSAExperimentation.LeetCode.Solutions.MinimumCostToConnectTwoGroupsOfPoints;
+using DSAExperimentation.LeetCode.Solutions.MinimumSwapsToMakeSequencesIncreasing;
+using DSAExperimentation.LeetCode.Solutions.MinimumXorSumOfTwoArrays;
+using DSAExperimentation.LeetCode.Solutions.SpecialPermutations;
+using DSAExperimentation.LeetCode.Solutions.TheNumberOfGoodSubsets;
 using DSAExperimentation.LeetCode.Solutions.IPO;
 using DSAExperimentation.LeetCode.Solutions.KClosestPointsToOrigin;
 using DSAExperimentation.LeetCode.Solutions.KthLargestElement;
@@ -263,5 +275,17 @@ internal static class CuratedProblems
         typeof(PalindromePartitioningIISolution),
         typeof(PalindromePartitioningIIISolution),
         typeof(RemoveBoxesSolution),
+        typeof(CountSequencesToKSolution),
+        typeof(CountTheNumberOfSquareFreeSubsetsSolution),
+        typeof(FindNumberOfWaysToReachTheKthStairSolution),
+        typeof(FindTheMinimumCostArrayPermutationSolution),
+        typeof(FindTheNumberOfPossibleWaysForAnEventSolution),
+        typeof(MaximumCompatibilityScoreSumSolution),
+        typeof(MaximumNumberOfGroupsGettingFreshDonutsSolution),
+        typeof(MinimumCostToConnectTwoGroupsOfPointsSolution),
+        typeof(MinimumSwapsToMakeSequencesIncreasingSolution),
+        typeof(MinimumXorSumOfTwoArraysSolution),
+        typeof(SpecialPermutationsSolution),
+        typeof(TheNumberOfGoodSubsetsSolution),
     ];
 }
