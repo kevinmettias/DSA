@@ -71,6 +71,8 @@ it keeps.
 - [Open the Lock](https://leetcode.com/problems/open-the-lock/) · [study page](../Problems/open-the-lock.md)
 - [Pacific Atlantic Water Flow](https://leetcode.com/problems/pacific-atlantic-water-flow/) · [study page](../Problems/pacific-atlantic-water-flow.md)
 - [Parallel Courses III](https://leetcode.com/problems/parallel-courses-iii/) · [study page](../Problems/parallel-courses-iii.md)
+- [Race Car](https://leetcode.com/problems/race-car/) · [study page](../Problems/race-car.md)
+- [Remove Invalid Parentheses](https://leetcode.com/problems/remove-invalid-parentheses/) · [study page](../Problems/remove-invalid-parentheses.md)
 - [Rotting Oranges](https://leetcode.com/problems/rotting-oranges/) · [study page](../Problems/rotting-oranges.md)
 - [Shortest Path Visiting All Nodes](https://leetcode.com/problems/shortest-path-visiting-all-nodes/) · [study page](../Problems/shortest-path-visiting-all-nodes.md)
 - [Shortest Path in Binary Matrix](https://leetcode.com/problems/shortest-path-in-binary-matrix/) · [study page](../Problems/shortest-path-in-binary-matrix.md)

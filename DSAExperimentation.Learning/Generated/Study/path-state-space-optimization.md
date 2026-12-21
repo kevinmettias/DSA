@@ -25,7 +25,9 @@ with frontier exploration, as the architecture's overlapping families intend.
 
 ### Dense states
 
-- none
+- [Find the Count of Monotonic Pairs I](https://leetcode.com/problems/find-the-count-of-monotonic-pairs-i/) · [study page](../Problems/find-the-count-of-monotonic-pairs-i.md)
+- [Find the Count of Monotonic Pairs II](https://leetcode.com/problems/find-the-count-of-monotonic-pairs-ii/) · [study page](../Problems/find-the-count-of-monotonic-pairs-ii.md)
+- [Odd Even Jump](https://leetcode.com/problems/odd-even-jump/) · [study page](../Problems/odd-even-jump.md)
 
 ### Dictionary states
 
@@ -49,6 +51,7 @@ with frontier exploration, as the architecture's overlapping families intend.
 - [Combination Sum IV](https://leetcode.com/problems/combination-sum-iv/) · [study page](../Problems/combination-sum-iv.md)
 - [Concatenated Divisibility](https://leetcode.com/problems/concatenated-divisibility/) · [study page](../Problems/concatenated-divisibility.md)
 - [Concatenated Words](https://leetcode.com/problems/concatenated-words/) · [study page](../Problems/concatenated-words.md)
+- [Construct String with Minimum Cost](https://leetcode.com/problems/construct-string-with-minimum-cost/) · [study page](../Problems/construct-string-with-minimum-cost.md)
 - [Count All Possible Routes](https://leetcode.com/problems/count-all-possible-routes/) · [study page](../Problems/count-all-possible-routes.md)
 - [Count All Valid Pickup and Delivery Options](https://leetcode.com/problems/count-all-valid-pickup-and-delivery-options/) · [study page](../Problems/count-all-valid-pickup-and-delivery-options.md)
 - [Count No-Zero Pairs That Sum to N](https://leetcode.com/problems/count-no-zero-pairs-that-sum-to-n/) · [study page](../Problems/count-no-zero-pairs-that-sum-to-n.md)
@@ -75,6 +78,7 @@ with frontier exploration, as the architecture's overlapping families intend.
 - [Find the Number of Subsequences With Equal GCD](https://leetcode.com/problems/find-the-number-of-subsequences-with-equal-gcd/) · [study page](../Problems/find-the-number-of-subsequences-with-equal-gcd.md)
 - [Find the Shortest Superstring](https://leetcode.com/problems/find-the-shortest-superstring/) · [study page](../Problems/find-the-shortest-superstring.md)
 - [Find the Sum of Subsequence Powers](https://leetcode.com/problems/find-the-sum-of-subsequence-powers/) · [study page](../Problems/find-the-sum-of-subsequence-powers.md)
+- [Frog Jump](https://leetcode.com/problems/frog-jump/) · [study page](../Problems/frog-jump.md)
 - [Guess Number Higher or Lower II](https://leetcode.com/problems/guess-number-higher-or-lower-ii/) · [study page](../Problems/guess-number-higher-or-lower-ii.md)
 - [House Robber](https://leetcode.com/problems/house-robber/) · [study page](../Problems/house-robber.md)
 - [House Robber II](https://leetcode.com/problems/house-robber-ii/) · [study page](../Problems/house-robber-ii.md)
@@ -101,6 +105,7 @@ with frontier exploration, as the architecture's overlapping families intend.
 - [Maximum Number of Operations With the Same Score II](https://leetcode.com/problems/maximum-number-of-operations-with-the-same-score-ii/) · [study page](../Problems/maximum-number-of-operations-with-the-same-score-ii.md)
 - [Maximum Points After Collecting Coins From All Nodes](https://leetcode.com/problems/maximum-points-after-collecting-coins-from-all-nodes/) · [study page](../Problems/maximum-points-after-collecting-coins-from-all-nodes.md)
 - [Maximum Profit from Valid Topological Order in DAG](https://leetcode.com/problems/maximum-profit-from-valid-topological-order-in-dag/) · [study page](../Problems/maximum-profit-from-valid-topological-order-in-dag.md)
+- [Maximum Strictly Increasing Cells in a Matrix](https://leetcode.com/problems/maximum-strictly-increasing-cells-in-a-matrix/) · [study page](../Problems/maximum-strictly-increasing-cells-in-a-matrix.md)
 - [Maximum Students Taking Exam](https://leetcode.com/problems/maximum-students-taking-exam/) · [study page](../Problems/maximum-students-taking-exam.md)
 - [Min Cost Climbing Stairs](https://leetcode.com/problems/min-cost-climbing-stairs/) · [study page](../Problems/min-cost-climbing-stairs.md)
 - [Minimum Cost to Connect Two Groups of Points](https://leetcode.com/problems/minimum-cost-to-connect-two-groups-of-points/) · [study page](../Problems/minimum-cost-to-connect-two-groups-of-points.md)

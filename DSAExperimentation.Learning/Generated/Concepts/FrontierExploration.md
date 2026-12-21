@@ -442,6 +442,14 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= n <= 5 * 10^4; 0 <= relations.length <= min(n * (n - 1) / 2, 5 * 10^4); relations[j].length == 2; 1 <= prevCoursej, nextCoursej <= n; prevCoursej != nextCoursej; All the pairs [prevCoursej, nextCoursej] are unique.; time.length == n; 1 <= time[i] <= 10^4; The given graph is a directed acyclic graph.
   - `MinimumTimeByKahnsTopologicalSortDp` [no role] — judged 60, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+- **[Race Car](../Problems/race-car.md)** (`race-car`)
+  - constraints: 1 <= target <= 10^4
+  - `MinCommandsByMutationQueue` [no role] — judged 44, differential 0, execution only 0, not applicable 0, skipped 5, failed 0
+
+- **[Remove Invalid Parentheses](../Problems/remove-invalid-parentheses.md)** (`remove-invalid-parentheses`)
+  - constraints: 1 <= s.length <= 25; s consists of lowercase English letters and parentheses '(' and ')'.; There will be at most 20 parentheses in s.
+  - `RemoveByQueueBfs` [no role] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 - **[Rotting Oranges](../Problems/rotting-oranges.md)** (`rotting-oranges`)
   - constraints: m == grid.length; n == grid[i].length; 1 <= m, n <= 10; grid[i][j] is 0, 1, or 2.
   - `OrangesRottingByMultiSourceBfs` [no role] — judged 96, differential 0, execution only 0, not applicable 0, skipped 0, failed 0

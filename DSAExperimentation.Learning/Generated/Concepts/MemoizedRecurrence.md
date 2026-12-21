@@ -577,6 +577,20 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= coins.length <= 12; 1 <= coins[i] <= 2^31 - 1; 0 <= amount <= 10^4
   - `FewestCoinsByTabulation` [Reference] — judged 116, differential 0, execution only 0, not applicable 0, skipped 9, failed 0
 
+### Dense states
+
+- **[Find the Count of Monotonic Pairs I](../Problems/find-the-count-of-monotonic-pairs-i.md)** (`find-the-count-of-monotonic-pairs-i`)
+  - constraints: 1 <= n == nums.length <= 2000; 1 <= nums[i] <= 50
+  - `CountPairsByPrefixSumDP` [no role] — judged 95, differential 0, execution only 0, not applicable 0, skipped 8, failed 0
+
+- **[Find the Count of Monotonic Pairs II](../Problems/find-the-count-of-monotonic-pairs-ii.md)** (`find-the-count-of-monotonic-pairs-ii`)
+  - constraints: 1 <= n == nums.length <= 2000; 1 <= nums[i] <= 1000
+  - `CountPairsByPrefixSumDP` [no role] — judged 75, differential 0, execution only 0, not applicable 0, skipped 6, failed 0
+
+- **[Odd Even Jump](../Problems/odd-even-jump.md)** (`odd-even-jump`)
+  - constraints: 1 <= arr.length <= 2 * 10^4; 0 <= arr[i] < 10^5
+  - `OddEvenJumpsByMergeSortStackSweep` [no role] — judged 199, differential 0, execution only 0, not applicable 0, skipped 5, failed 0
+
 ### Dictionary states
 
 - **[ Check if There Is a Valid Parentheses String Path](../Problems/check-if-there-is-a-valid-parentheses-string-path.md)** (`check-if-there-is-a-valid-parentheses-string-path`)
@@ -658,6 +672,10 @@ strategies whose code reaches it, or both.
 - **[Concatenated Words](../Problems/concatenated-words.md)** (`concatenated-words`)
   - constraints: 1 <= words.length <= 10^4; 1 <= words[i].length <= 30; words[i] consists of only lowercase English letters.; All the strings of words are unique.; 1 <= sum(words[i].length) <= 10^5
   - `FindAllByTriePrunedMemo` [no role] — judged 94, differential 0, execution only 0, not applicable 0, skipped 2, failed 0
+
+- **[Construct String with Minimum Cost](../Problems/construct-string-with-minimum-cost.md)** (`construct-string-with-minimum-cost`)
+  - constraints: 1 <= target.length <= 5 * 10^4; 1 <= words.length == costs.length <= 5 * 10^4; 1 <= words[i].length <= target.length; The total sum of words[i].length is less than or equal to 5 * 10^4.; target and words[i] consist only of lowercase English letters.; 1 <= costs[i] <= 10^4
+  - `MinCostByAhoCorasickDp` [no role] — judged 122, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
 
 - **[Count All Possible Routes](../Problems/count-all-possible-routes.md)** (`count-all-possible-routes`)
   - constraints: 2 <= locations.length <= 100; 1 <= locations[i] <= 10^9; All integers in locations are distinct.; 0 <= start, finish < locations.length; 1 <= fuel <= 200
@@ -763,6 +781,10 @@ strategies whose code reaches it, or both.
   - constraints: 2 <= n == nums.length <= 50; -10^8 <= nums[i] <= 10^8; 2 <= k <= n
   - `SumOfPowersByThresholdCounting` [no role] — judged 114, differential 0, execution only 0, not applicable 0, skipped 5, failed 0
 
+- **[Frog Jump](../Problems/frog-jump.md)** (`frog-jump`)
+  - constraints: 2 <= stones.length <= 2000; 0 <= stones[i] <= 2^31 - 1; stones[0] == 0; stones is sorted in a strictly increasing order.
+  - `CanCrossByHashMapDynamicProgramming` [no role] — judged 82, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 - **[Guess Number Higher or Lower II](../Problems/guess-number-higher-or-lower-ii.md)** (`guess-number-higher-or-lower-ii`)
   - constraints: 1 <= n <= 200
   - `GetMoneyAmountByMemoizedRecursion` [no role] — judged 28, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
@@ -866,6 +888,10 @@ strategies whose code reaches it, or both.
 - **[Maximum Profit from Valid Topological Order in DAG](../Problems/maximum-profit-from-valid-topological-order-in-dag.md)** (`maximum-profit-from-valid-topological-order-in-dag`)
   - constraints: 1 <= n == score.length <= 22; 1 <= score[i] <= 10^5; 0 <= edges.length <= n * (n - 1) / 2; edges[i] == [ui, vi] denotes a directed edge from ui to vi.; 0 <= ui, vi < n; ui != vi; The input graph is guaranteed to be a DAG.; There are no duplicate edges.
   - `MaxProfitByBitmaskMemoization` [no role] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Maximum Strictly Increasing Cells in a Matrix](../Problems/maximum-strictly-increasing-cells-in-a-matrix.md)** (`maximum-strictly-increasing-cells-in-a-matrix`)
+  - constraints: m == mat.length; n == mat[i].length; 1 <= m, n <= 10^5; 1 <= m * n <= 10^5; -10^5 <= mat[i][j] <= 10^5
+  - `MaxIncreasingCellsByMemoizedRowColumnScan` [no role] — judged 102, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Maximum Students Taking Exam](../Problems/maximum-students-taking-exam.md)** (`maximum-students-taking-exam`)
   - constraints: seats contains only characters '.' and'#'.; m == seats.length; n == seats[i].length; 1 <= m <= 8; 1 <= n <= 8

@@ -610,6 +610,18 @@ using DSAExperimentation.LeetCode.Solutions.CarFleetII;
 using DSAExperimentation.LeetCode.Solutions.MaximumWidthRamp;
 using DSAExperimentation.LeetCode.Solutions.NextGreaterElementIV;
 using DSAExperimentation.LeetCode.Solutions.SubarrayWithElementsGreaterThanVaryingThreshold;
+using DSAExperimentation.LeetCode.Solutions.BeautifulArray;
+using DSAExperimentation.LeetCode.Solutions.MaximumStrictlyIncreasingCellsInAMatrix;
+using DSAExperimentation.LeetCode.Solutions.FrogJump;
+using DSAExperimentation.LeetCode.Solutions.RaceCar;
+using DSAExperimentation.LeetCode.Solutions.RemoveInvalidParentheses;
+using DSAExperimentation.LeetCode.Solutions.PartitionArrayIntoTwoEqualProductSubsets;
+using DSAExperimentation.LeetCode.Solutions.DistributeRepeatingIntegers;
+using DSAExperimentation.LeetCode.Solutions.NumberOfSquarefulArrays;
+using DSAExperimentation.LeetCode.Solutions.OddEvenJump;
+using DSAExperimentation.LeetCode.Solutions.ConstructStringWithMinimumCost;
+using DSAExperimentation.LeetCode.Solutions.FindTheCountOfMonotonicPairsI;
+using DSAExperimentation.LeetCode.Solutions.FindTheCountOfMonotonicPairsII;
 
 namespace DSAExperimentation.Learning.Model;
 
@@ -4699,6 +4711,72 @@ internal static class ProblemSpecializations
             "O(n) time, O(n) space",
             "An index's first greater arrival pops it from the first stack into a holding area ordered for the next value; the second arrival pops it permanently from the second stack.",
             "Scanning forward for two greater elements per index is O(n^2); sorting with a segment tree is O(n log n)."),
+        BacktrackingEntry(
+            typeof(BeautifulArraySolution),
+            "Build a beautiful array by choosing each position's value from odd and even orderings while avoiding arithmetic triples",
+            "Construct an array of length n with no three-term arithmetic subsequence",
+            "O(n log n) or O(n) with memoized halves; O(n^2) with pruned backtracking",
+            "The legal candidates at each step are constrained by earlier chosen pairs, so a pruned choose-and-unwind search finds a valid arrangement.",
+            "Memoized divide-and-conquer maps left and right halves to odds and evens in O(n log n); retrying random permutations is heuristic."),
+        MemoizedEntry(
+            typeof(MaximumStrictlyIncreasingCellsInAMatrixSolution),
+            "best(cell) = 1 + max best among strictly smaller cells in the same row or column over sorted value batches",
+            "Find the longest strictly increasing path in a matrix moving between rows and columns"),
+        MemoizedEntry(
+            typeof(FrogJumpSolution),
+            "canReach(index, step) = reachable from previous index with last jump step - 1, step, or step + 1",
+            "Decide whether the frog can cross the river using valid jump lengths"),
+        FrontierEntry(
+            typeof(RaceCarSolution),
+            "BFS over (position, speed) states expanding accelerate, reverse, and brake commands",
+            "Find the minimum commands to reach a target position with a race car",
+            "O(states × log target) time, O(states) space",
+            "Each command deterministically transitions to a new position and speed state, so level-order BFS finds the fewest commands to hit the target.",
+            "Dynamic programming over positions up to target uses fewer states; priority search with heuristics may prune but loses guaranteed optimality without admissibility proof."),
+        FrontierEntry(
+            typeof(RemoveInvalidParenthesesSolution),
+            "Level-order BFS removes one parenthesis at a time, returning all valid strings at the first valid depth",
+            "Remove the minimum number of invalid parentheses",
+            "O(2^n × n) worst case time, O(2^n) space",
+            "Removing fewer parentheses gives shorter strings, so BFS by removal count stops at the minimum removals and deduplicates identical intermediate strings.",
+            "Brute-forcing all subsets keeps the longest valid ones in O(2^n × n); DFS with balance pruning explores less memory."),
+        BacktrackingEntry(
+            typeof(PartitionArrayIntoTwoEqualProductSubsetsSolution),
+            "Assign each number to one of two product groups, pruning when a group's product exceeds the target",
+            "Decide whether two disjoint groups have equal target product",
+            "O(2^n) worst-case time, O(n) working state",
+            "Each element has exactly two group choices, and pruning products above target cuts impossible branches early.",
+            "Bitmask enumeration tries the same assignments without incremental pruning; meet-in-the-middle reduces worst-case subset checks."),
+        BacktrackingEntry(
+            typeof(DistributeRepeatingIntegersSolution),
+            "Assign customers with largest quantities first to remaining value counts; each quantity consumes copies from one value",
+            "Decide whether multiset values can cover all customer quantities",
+            "O(values × customers!) worst case with symmetry pruning, O(customers) working state",
+            "An assignment of quantities to value counts is a choose-and-unchoose search where pruning larger quantities first exposes impossible branches early.",
+            "Bitmask DP over customers and multiset counts avoids repeated states; greedy without search can fail when quantities compete."),
+        BacktrackingEntry(
+            typeof(NumberOfSquarefulArraysSolution),
+            "Arrange numbers position by position, allowing only adjacent pairs whose sum is a perfect square and skipping duplicates",
+            "Count permutations of the array where adjacent sums are perfect squares",
+            "O(n!) worst-case time, O(n) working state",
+            "A valid arrangement is built by choose-recurse-unchoose over unused indices, with the square-sum test filtering every extension.",
+            "Generating all permutations and filtering is O(n! × n); bitmask DP over visited subsets counts the same arrangements in O(2^n × n^2)."),
+        MemoizedEntry(
+            typeof(OddEvenJumpSolution),
+            "canReach[i][parity] = reachable from any valid next index through jump parity alternation",
+            "Count starting indices from which odd and even jumps can reach the last index"),
+        MemoizedEntry(
+            typeof(ConstructStringWithMinimumCostSolution),
+            "dp(position) = min over dictionary words ending at position of cost[word] + dp(start - word length)",
+            "Minimize the total cost of appending words to construct a target string"),
+        MemoizedEntry(
+            typeof(FindTheCountOfMonotonicPairsISolution),
+            "ways(value) = prefix sum of valid previous arr1 values respecting arr1 + arr2 bounds",
+            "Count monotonic non-negative array pairs with bounded sums"),
+        MemoizedEntry(
+            typeof(FindTheCountOfMonotonicPairsIISolution),
+            "ways(value) accumulates prefix sums of prior states for bounded arr1 + arr2 constraints",
+            "Count monotonic array pairs modulo at scale"),
     ];
 
     internal static ProblemSpecialization? Of(Type solutionType) =>

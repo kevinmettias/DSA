@@ -584,6 +584,18 @@ using DSAExperimentation.LeetCode.Solutions.CarFleetII;
 using DSAExperimentation.LeetCode.Solutions.MaximumWidthRamp;
 using DSAExperimentation.LeetCode.Solutions.NextGreaterElementIV;
 using DSAExperimentation.LeetCode.Solutions.SubarrayWithElementsGreaterThanVaryingThreshold;
+using DSAExperimentation.LeetCode.Solutions.BeautifulArray;
+using DSAExperimentation.LeetCode.Solutions.MaximumStrictlyIncreasingCellsInAMatrix;
+using DSAExperimentation.LeetCode.Solutions.FrogJump;
+using DSAExperimentation.LeetCode.Solutions.RaceCar;
+using DSAExperimentation.LeetCode.Solutions.RemoveInvalidParentheses;
+using DSAExperimentation.LeetCode.Solutions.PartitionArrayIntoTwoEqualProductSubsets;
+using DSAExperimentation.LeetCode.Solutions.DistributeRepeatingIntegers;
+using DSAExperimentation.LeetCode.Solutions.NumberOfSquarefulArrays;
+using DSAExperimentation.LeetCode.Solutions.OddEvenJump;
+using DSAExperimentation.LeetCode.Solutions.ConstructStringWithMinimumCost;
+using DSAExperimentation.LeetCode.Solutions.FindTheCountOfMonotonicPairsI;
+using DSAExperimentation.LeetCode.Solutions.FindTheCountOfMonotonicPairsII;
 using DSAExperimentation.LeetCode.Solutions.IPO;
 using DSAExperimentation.LeetCode.Solutions.KClosestPointsToOrigin;
 using DSAExperimentation.LeetCode.Solutions.KthLargestElement;
@@ -2156,6 +2168,30 @@ internal static class CuratedProblemApplications
         "DSAExperimentation.LeetCode.Solutions/NextGreaterElementIV/NextGreaterElementIVSolution.cs";
     private const string ThresholdSubarraySource =
         "DSAExperimentation.LeetCode.Solutions/SubarrayWithElementsGreaterThanVaryingThreshold/SubarrayWithElementsGreaterThanVaryingThresholdSolution.cs";
+    private const string BeautifulArraySource =
+        "DSAExperimentation.LeetCode.Solutions/BeautifulArray/BeautifulArraySolution.cs";
+    private const string IncreasingCellsSource =
+        "DSAExperimentation.LeetCode.Solutions/MaximumStrictlyIncreasingCellsInAMatrix/MaximumStrictlyIncreasingCellsInAMatrixSolution.cs";
+    private const string FrogJumpSource =
+        "DSAExperimentation.LeetCode.Solutions/FrogJump/FrogJumpSolution.cs";
+    private const string RaceCarSource =
+        "DSAExperimentation.LeetCode.Solutions/RaceCar/RaceCarSolution.cs";
+    private const string RemoveInvalidParenthesesSource =
+        "DSAExperimentation.LeetCode.Solutions/RemoveInvalidParentheses/RemoveInvalidParenthesesSolution.cs";
+    private const string EqualProductSource =
+        "DSAExperimentation.LeetCode.Solutions/PartitionArrayIntoTwoEqualProductSubsets/PartitionArrayIntoTwoEqualProductSubsetsSolution.cs";
+    private const string DistributeIntegersSource =
+        "DSAExperimentation.LeetCode.Solutions/DistributeRepeatingIntegers/DistributeRepeatingIntegersSolution.cs";
+    private const string SquarefulArraysSource =
+        "DSAExperimentation.LeetCode.Solutions/NumberOfSquarefulArrays/NumberOfSquarefulArraysSolution.cs";
+    private const string OddEvenJumpSource =
+        "DSAExperimentation.LeetCode.Solutions/OddEvenJump/OddEvenJumpSolution.cs";
+    private const string MinCostStringSource =
+        "DSAExperimentation.LeetCode.Solutions/ConstructStringWithMinimumCost/ConstructStringWithMinimumCostSolution.cs";
+    private const string MonotonicPairsISource =
+        "DSAExperimentation.LeetCode.Solutions/FindTheCountOfMonotonicPairsI/FindTheCountOfMonotonicPairsISolution.cs";
+    private const string MonotonicPairsIISource =
+        "DSAExperimentation.LeetCode.Solutions/FindTheCountOfMonotonicPairsII/FindTheCountOfMonotonicPairsIISolution.cs";
 
     internal static IReadOnlyList<Relationship> All { get; } =
     [
@@ -5368,6 +5404,65 @@ internal static class CuratedProblemApplications
             typeof(CandidateDominance),
             CandidateDominance.NextGreaterResolution,
             SecondGreaterSource),
+        Relationship.ReducesTo(
+            (typeof(BeautifulArraySolution), nameof(BeautifulArraySolution.ConstructByPrunedBacktracking)),
+            typeof(BacktrackingSearch),
+            BacktrackingSearch.FirstSolution,
+            BeautifulArraySource),
+        Memoized(
+            (typeof(MaximumStrictlyIncreasingCellsInAMatrixSolution),
+                nameof(MaximumStrictlyIncreasingCellsInAMatrixSolution.MaxIncreasingCellsByMemoizedRowColumnScan)),
+            MemoizedRecurrence.DictionaryStates,
+            IncreasingCellsSource),
+        Memoized(
+            (typeof(FrogJumpSolution), nameof(FrogJumpSolution.CanCrossByHashMapDynamicProgramming)),
+            MemoizedRecurrence.DictionaryStates,
+            FrogJumpSource),
+        Relationship.ReducesTo(
+            (typeof(RaceCarSolution), nameof(RaceCarSolution.MinCommandsByMutationQueue)),
+            typeof(FrontierExploration),
+            FrontierExploration.LevelOrder,
+            RaceCarSource),
+        Relationship.ReducesTo(
+            (typeof(RemoveInvalidParenthesesSolution), nameof(RemoveInvalidParenthesesSolution.RemoveByQueueBfs)),
+            typeof(FrontierExploration),
+            FrontierExploration.LevelOrder,
+            RemoveInvalidParenthesesSource),
+        Relationship.ReducesTo(
+            (typeof(PartitionArrayIntoTwoEqualProductSubsetsSolution),
+                nameof(PartitionArrayIntoTwoEqualProductSubsetsSolution.CanPartitionEquallyByPrunedBacktracking)),
+            typeof(BacktrackingSearch),
+            BacktrackingSearch.FirstSolution,
+            EqualProductSource),
+        Relationship.ReducesTo(
+            (typeof(DistributeRepeatingIntegersSolution),
+                nameof(DistributeRepeatingIntegersSolution.CanDistributeByGenericBacktrack)),
+            typeof(BacktrackingSearch),
+            BacktrackingSearch.FirstSolution,
+            DistributeIntegersSource),
+        EverySolution(
+            (typeof(NumberOfSquarefulArraysSolution),
+                nameof(NumberOfSquarefulArraysSolution.CountSquarefulPermsByPrunedBacktracking)),
+            SquarefulArraysSource),
+        Memoized(
+            (typeof(OddEvenJumpSolution), nameof(OddEvenJumpSolution.OddEvenJumpsByMergeSortStackSweep)),
+            MemoizedRecurrence.DenseStates,
+            OddEvenJumpSource),
+        Memoized(
+            (typeof(ConstructStringWithMinimumCostSolution),
+                nameof(ConstructStringWithMinimumCostSolution.MinCostByAhoCorasickDp)),
+            MemoizedRecurrence.DictionaryStates,
+            MinCostStringSource),
+        Memoized(
+            (typeof(FindTheCountOfMonotonicPairsISolution),
+                nameof(FindTheCountOfMonotonicPairsISolution.CountPairsByPrefixSumDP)),
+            MemoizedRecurrence.DenseStates,
+            MonotonicPairsISource),
+        Memoized(
+            (typeof(FindTheCountOfMonotonicPairsIISolution),
+                nameof(FindTheCountOfMonotonicPairsIISolution.CountPairsByPrefixSumDP)),
+            MemoizedRecurrence.DenseStates,
+            MonotonicPairsIISource),
     ];
 
     private static Relationship Memoized(

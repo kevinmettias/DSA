@@ -39,6 +39,7 @@ it uses.
 - [Minimum Moves to Spread Stones Over Grid](https://leetcode.com/problems/minimum-moves-to-spread-stones-over-grid/) · [study page](../Problems/minimum-moves-to-spread-stones-over-grid.md)
 - [N-Queens](https://leetcode.com/problems/n-queens/) · [study page](../Problems/n-queens.md)
 - [N-Queens II](https://leetcode.com/problems/n-queens-ii/) · [study page](../Problems/n-queens-ii.md)
+- [Number of Squareful Arrays](https://leetcode.com/problems/number-of-squareful-arrays/) · [study page](../Problems/number-of-squareful-arrays.md)
 - [Number of Valid Move Combinations On Chessboard](https://leetcode.com/problems/number-of-valid-move-combinations-on-chessboard/) · [study page](../Problems/number-of-valid-move-combinations-on-chessboard.md)
 - [Palindrome Partitioning](https://leetcode.com/problems/palindrome-partitioning/) · [study page](../Problems/palindrome-partitioning.md)
 - [Path Sum II](https://leetcode.com/problems/path-sum-ii/) · [study page](../Problems/path-sum-ii.md)
@@ -55,8 +56,11 @@ it uses.
 
 ### First solution
 
+- [Beautiful Array](https://leetcode.com/problems/beautiful-array/) · [study page](../Problems/beautiful-array.md)
 - [Cracking the Safe](https://leetcode.com/problems/cracking-the-safe/) · [study page](../Problems/cracking-the-safe.md)
+- [Distribute Repeating Integers](https://leetcode.com/problems/distribute-repeating-integers/) · [study page](../Problems/distribute-repeating-integers.md)
 - [Matchsticks to Square](https://leetcode.com/problems/matchsticks-to-square/) · [study page](../Problems/matchsticks-to-square.md)
+- [Partition Array into Two Equal Product Subsets](https://leetcode.com/problems/partition-array-into-two-equal-product-subsets/) · [study page](../Problems/partition-array-into-two-equal-product-subsets.md)
 - [Partition to K Equal Sum Subsets](https://leetcode.com/problems/partition-to-k-equal-sum-subsets/) · [study page](../Problems/partition-to-k-equal-sum-subsets.md)
 - [Permutation Sequence](https://leetcode.com/problems/permutation-sequence/) · [study page](../Problems/permutation-sequence.md)
 - [Word Search](https://leetcode.com/problems/word-search/) · [study page](../Problems/word-search.md)

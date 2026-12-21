@@ -584,6 +584,18 @@ using DSAExperimentation.LeetCode.Solutions.CarFleetII;
 using DSAExperimentation.LeetCode.Solutions.MaximumWidthRamp;
 using DSAExperimentation.LeetCode.Solutions.NextGreaterElementIV;
 using DSAExperimentation.LeetCode.Solutions.SubarrayWithElementsGreaterThanVaryingThreshold;
+using DSAExperimentation.LeetCode.Solutions.BeautifulArray;
+using DSAExperimentation.LeetCode.Solutions.MaximumStrictlyIncreasingCellsInAMatrix;
+using DSAExperimentation.LeetCode.Solutions.FrogJump;
+using DSAExperimentation.LeetCode.Solutions.RaceCar;
+using DSAExperimentation.LeetCode.Solutions.RemoveInvalidParentheses;
+using DSAExperimentation.LeetCode.Solutions.PartitionArrayIntoTwoEqualProductSubsets;
+using DSAExperimentation.LeetCode.Solutions.DistributeRepeatingIntegers;
+using DSAExperimentation.LeetCode.Solutions.NumberOfSquarefulArrays;
+using DSAExperimentation.LeetCode.Solutions.OddEvenJump;
+using DSAExperimentation.LeetCode.Solutions.ConstructStringWithMinimumCost;
+using DSAExperimentation.LeetCode.Solutions.FindTheCountOfMonotonicPairsI;
+using DSAExperimentation.LeetCode.Solutions.FindTheCountOfMonotonicPairsII;
 using DSAExperimentation.LeetCode.Solutions.IPO;
 using DSAExperimentation.LeetCode.Solutions.KClosestPointsToOrigin;
 using DSAExperimentation.LeetCode.Solutions.KthLargestElement;
@@ -1211,5 +1223,17 @@ internal static class CuratedProblems
         typeof(MaximumWidthRampSolution),
         typeof(NextGreaterElementIVSolution),
         typeof(SubarrayWithElementsGreaterThanVaryingThresholdSolution),
+        typeof(BeautifulArraySolution),
+        typeof(MaximumStrictlyIncreasingCellsInAMatrixSolution),
+        typeof(FrogJumpSolution),
+        typeof(RaceCarSolution),
+        typeof(RemoveInvalidParenthesesSolution),
+        typeof(PartitionArrayIntoTwoEqualProductSubsetsSolution),
+        typeof(DistributeRepeatingIntegersSolution),
+        typeof(NumberOfSquarefulArraysSolution),
+        typeof(OddEvenJumpSolution),
+        typeof(ConstructStringWithMinimumCostSolution),
+        typeof(FindTheCountOfMonotonicPairsISolution),
+        typeof(FindTheCountOfMonotonicPairsIISolution),
     ];
 }

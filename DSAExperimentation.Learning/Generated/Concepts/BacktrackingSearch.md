@@ -330,6 +330,10 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= n <= 9
   - `TotalNQueensByBacktrackSearch` [no role] — judged 9, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+- **[Number of Squareful Arrays](../Problems/number-of-squareful-arrays.md)** (`number-of-squareful-arrays`)
+  - constraints: 1 <= nums.length <= 12; 0 <= nums[i] <= 10^9
+  - `CountSquarefulPermsByPrunedBacktracking` [no role] — judged 99, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 - **[Number of Valid Move Combinations On Chessboard](../Problems/number-of-valid-move-combinations-on-chessboard.md)** (`number-of-valid-move-combinations-on-chessboard`)
   - constraints: n == pieces.length; n == positions.length; 1 <= n <= 4; pieces only contains the strings "rook", "queen", and "bishop".; There will be at most one queen on the chessboard.; 1 <= ri, ci <= 8; Each positions[i] is distinct.
   - `CountCombinationsByPrunedBacktracking` [no role] — judged 99, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
@@ -384,13 +388,25 @@ strategies whose code reaches it, or both.
 
 ### First solution
 
+- **[Beautiful Array](../Problems/beautiful-array.md)** (`beautiful-array`)
+  - constraints: 1 <= n <= 1000
+  - `ConstructByPrunedBacktracking` [no role] — judged 8, differential 0, execution only 0, not applicable 0, skipped 50, failed 0
+
 - **[Cracking the Safe](../Problems/cracking-the-safe.md)** (`cracking-the-safe`)
   - constraints: 1 <= n <= 4; 1 <= k <= 10; 1 <= k^n <= 4096
   - `CrackSafeByBacktrackEngine` [no role] — judged 19, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+- **[Distribute Repeating Integers](../Problems/distribute-repeating-integers.md)** (`distribute-repeating-integers`)
+  - constraints: n == nums.length; 1 <= n <= 10^5; 1 <= nums[i] <= 1000; m == quantity.length; 1 <= m <= 10; 1 <= quantity[i] <= 10^5; There are at most 50 unique values in nums.
+  - `CanDistributeByGenericBacktrack` [no role] — judged 62, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 - **[Matchsticks to Square](../Problems/matchsticks-to-square.md)** (`matchsticks-to-square`)
   - constraints: 1 <= matchsticks.length <= 15; 1 <= matchsticks[i] <= 10^8
   - `CanMakeSquareByGenericBacktrack` [no role] — judged 74, differential 0, execution only 0, not applicable 0, skipped 3, failed 0
+
+- **[Partition Array into Two Equal Product Subsets](../Problems/partition-array-into-two-equal-product-subsets.md)** (`partition-array-into-two-equal-product-subsets`)
+  - constraints: 3 <= nums.length <= 12; 1 <= target <= 10^15; 1 <= nums[i] <= 100; All elements of nums are distinct.
+  - `CanPartitionEquallyByPrunedBacktracking` [no role] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Partition to K Equal Sum Subsets](../Problems/partition-to-k-equal-sum-subsets.md)** (`partition-to-k-equal-sum-subsets`)
   - constraints: 1 <= k <= nums.length <= 16; 1 <= nums[i] <= 10^4; The frequency of each element is in the range [1, 4].
