@@ -635,6 +635,10 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= nums.length <= 200; 1 <= nums[i] <= 1000; All the elements of nums are unique.; 1 <= target <= 1000
   - `CountCombinationsByMemoizedRecursion` [no role] — judged 71, differential 0, execution only 0, not applicable 0, skipped 42, failed 0
 
+- **[Concatenated Words](../Problems/concatenated-words.md)** (`concatenated-words`)
+  - constraints: 1 <= words.length <= 10^4; 1 <= words[i].length <= 30; words[i] consists of only lowercase English letters.; All the strings of words are unique.; 1 <= sum(words[i].length) <= 10^5
+  - `FindAllByTriePrunedMemo` [no role] — judged 94, differential 0, execution only 0, not applicable 0, skipped 2, failed 0
+
 - **[Count All Possible Routes](../Problems/count-all-possible-routes.md)** (`count-all-possible-routes`)
   - constraints: 2 <= locations.length <= 100; 1 <= locations[i] <= 10^9; All integers in locations are distinct.; 0 <= start, finish < locations.length; 1 <= fuel <= 200
   - `CountRoutesByMemoizedRecurrence` [no role] — judged 60, differential 0, execution only 0, not applicable 0, skipped 36, failed 0
@@ -682,6 +686,10 @@ strategies whose code reaches it, or both.
 - **[Fibonacci Number](../Problems/fibonacci-number.md)** (`fibonacci-number`)
   - constraints: 0 <= n <= 30
   - `FibByMemoizedTopDown` [no role] — judged 17, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Find All Good Strings](../Problems/find-all-good-strings.md)** (`find-all-good-strings`)
+  - constraints: s1.length == n; s2.length == n; s1 <= s2; 1 <= n <= 500; 1 <= evil.length <= 50; All strings consist of lowercase English letters.
+  - `CountGoodStringsByAutomatonDigitDp` [no role] — judged 21, differential 0, execution only 0, not applicable 0, skipped 8, failed 0
 
 - **[Find Number of Ways to Reach the K-th Stair](../Problems/find-number-of-ways-to-reach-the-k-th-stair.md)** (`find-number-of-ways-to-reach-the-k-th-stair`)
   - constraints: 0 <= k <= 10^9
@@ -731,6 +739,10 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= stones.length <= 30; 1 <= stones[i] <= 100
   - `MinWeightByMemoizer` [no role] — judged 81, differential 0, execution only 0, not applicable 0, skipped 12, failed 0
 
+- **[Least Operators to Express Number](../Problems/least-operators-to-express-number.md)** (`least-operators-to-express-number`)
+  - constraints: 2 <= x <= 100; 1 <= target <= 2 * 10^8
+  - `LeastOpsExpressTargetByMemoizedRecursion` [no role] — judged 127, differential 0, execution only 0, not applicable 0, skipped 21, failed 0
+
 - **[Longest Common Subsequence](../Problems/longest-common-subsequence.md)** (`longest-common-subsequence`)
   - constraints: 1 <= text1.length, text2.length <= 1000; text1 and text2 consist of only lowercase English characters.
   - `LengthByMemoizedSuffixPairDp` [no role] — judged 141, differential 0, execution only 0, not applicable 0, skipped 5, failed 0
@@ -767,6 +779,10 @@ strategies whose code reaches it, or both.
   - constraints: size1 == cost.length; size2 == cost[i].length; 1 <= size1, size2 <= 12; size1 >= size2; 0 <= cost[i][j] <= 100
   - `ConnectTwoGroupsByMemoizedBitmask` [no role] — judged 8, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+- **[Minimum Cost to Divide Array Into Subarrays](../Problems/minimum-cost-to-divide-array-into-subarrays.md)** (`minimum-cost-to-divide-array-into-subarrays`)
+  - constraints: 1 <= nums.length <= 1000; cost.length == nums.length; 1 <= nums[i], cost[i] <= 1000; 1 <= k <= 1000
+  - `MinimumCostByMemoizedPartition` [no role] — judged 100, differential 0, execution only 0, not applicable 0, skipped 2, failed 0
+
 - **[Minimum Incompatibility](../Problems/minimum-incompatibility.md)** (`minimum-incompatibility`)
   - constraints: 1 <= k <= nums.length <= 16; nums.length is divisible by k; 1 <= nums[i] <= nums.length
   - `MinimumIncompatibilityByMemoizedRecursion` [no role] — judged 18, differential 0, execution only 0, not applicable 0, skipped 73, failed 0
@@ -787,6 +803,10 @@ strategies whose code reaches it, or both.
   - constraints: 2 <= nums1.length <= 10^5; nums2.length == nums1.length; 0 <= nums1[i], nums2[i] <= 2 * 10^5
   - `MinSwapByMemoizedTwoState` [no role] — judged 29, differential 0, execution only 0, not applicable 0, skipped 74, failed 0
 
+- **[Minimum Time to Break Locks I](../Problems/minimum-time-to-break-locks-i.md)** (`minimum-time-to-break-locks-i`)
+  - constraints: n == strength.length; 1 <= n <= 8; 1 <= k <= 10; 1 <= strength[i] <= 10^6
+  - `FindMinimumTimeByBitmaskMemo` [no role] — judged 135, differential 0, execution only 0, not applicable 0, skipped 9, failed 0
+
 - **[Minimum XOR Sum of Two Arrays](../Problems/minimum-xor-sum-of-two-arrays.md)** (`minimum-xor-sum-of-two-arrays`)
   - constraints: n == nums1.length; n == nums2.length; 1 <= n <= 14; 0 <= nums1[i], nums2[i] <= 10^7
   - `MinimumXorSumByMemoizedBitmask` [no role] — judged 90, differential 0, execution only 0, not applicable 0, skipped 2, failed 0
@@ -799,9 +819,17 @@ strategies whose code reaches it, or both.
   - constraints: 0 <= k <= n <= 10^4; 1 <= maxPts <= 10^4
   - `ProbabilityByMemoizedRecursion` [no role] — judged 63, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+- **[Number of Beautiful Integers in the Range](../Problems/number-of-beautiful-integers-in-the-range.md)** (`number-of-beautiful-integers-in-the-range`)
+  - constraints: 0 < low <= high <= 10^9; 0 < k <= 20
+  - `CountByDigitDpMemo` [no role] — judged 97, differential 0, execution only 0, not applicable 0, skipped 2, failed 0
+
 - **[Number of Distinct Roll Sequences](../Problems/number-of-distinct-roll-sequences.md)** (`number-of-distinct-roll-sequences`)
   - constraints: 1 <= n <= 10^4
   - `DistinctSequencesByMemoizedRecursion` [no role] — judged 9, differential 0, execution only 0, not applicable 0, skipped 12, failed 0
+
+- **[Number of Increasing Paths in a Grid](../Problems/number-of-increasing-paths-in-a-grid.md)** (`number-of-increasing-paths-in-a-grid`)
+  - constraints: m == grid.length; n == grid[i].length; 1 <= m, n <= 1000; 1 <= m * n <= 10^5; 1 <= grid[i][j] <= 10^5
+  - `CountPathsByMemoizedRecurrence` [no role] — judged 81, differential 0, execution only 0, not applicable 0, skipped 7, failed 0
 
 - **[Number of Music Playlists](../Problems/number-of-music-playlists.md)** (`number-of-music-playlists`)
   - constraints: 0 <= k < n <= goal <= 100
@@ -827,6 +855,10 @@ strategies whose code reaches it, or both.
   - constraints: n == hats.length; 1 <= n <= 10; 1 <= hats[i].length <= 40; 1 <= hats[i][j] <= 40; hats[i] contains a list of unique integers.
   - `NumberWaysByMemoizedBitmask` [no role] — judged 45, differential 0, execution only 0, not applicable 0, skipped 29, failed 0
 
+- **[Painting a Grid With Three Different Colors](../Problems/painting-a-grid-with-three-different-colors.md)** (`painting-a-grid-with-three-different-colors`)
+  - constraints: 1 <= m <= 5; 1 <= n <= 1000
+  - `ColorTheGridByColumnPatternDynamicProgramming` [no role] — judged 61, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 - **[Palindrome Partitioning II](../Problems/palindrome-partitioning-ii.md)** (`palindrome-partitioning-ii`)
   - constraints: 1 <= s.length <= 2000; s consists of lowercase English letters only.
   - `MinCutByMemoizedSuffixRecurrence` [no role] — judged 158, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
@@ -834,6 +866,10 @@ strategies whose code reaches it, or both.
 - **[Palindrome Partitioning III](../Problems/palindrome-partitioning-iii.md)** (`palindrome-partitioning-iii`)
   - constraints: 1 <= k <= s.length <= 100.; s only contains lowercase English letters.
   - `MinChangesByMemoizedRecurrence` [no role] — judged 89, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Parallel Courses II](../Problems/parallel-courses-ii.md)** (`parallel-courses-ii`)
+  - constraints: 1 <= n <= 15; 1 <= k <= n; 0 <= relations.length <= n * (n-1) / 2; relations[i].length == 2; 1 <= prevCoursei, nextCoursei <= n; prevCoursei != nextCoursei; All the pairs [prevCoursei, nextCoursei] are unique.; The given graph is a directed acyclic graph.
+  - `MinNumberOfSemestersByMemoizedRecursion` [no role] — judged 92, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Partition Equal Subset Sum](../Problems/partition-equal-subset-sum.md)** (`partition-equal-subset-sum`)
   - constraints: 1 <= nums.length <= 200; 1 <= nums[i] <= 100
@@ -855,6 +891,10 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= m, n <= 200; 1 <= prices.length <= 2 * 10^4; prices[i].length == 3; 1 <= hi <= m; 1 <= wi <= n; 1 <= pricei <= 10^6; All the shapes of wood (hi, wi) are pairwise distinct.
   - `SellingWoodByMemoizedRecursion` [no role] — judged 8, differential 0, execution only 0, not applicable 0, skipped 80, failed 0
 
+- **[Shopping Offers](../Problems/shopping-offers.md)** (`shopping-offers`)
+  - constraints: n == price.length == needs.length; 1 <= n <= 6; 0 <= price[i], needs[i] <= 10; 1 <= special.length <= 100; special[i].length == n + 1; 0 <= special[i][j] <= 50; The input is generated that at least one of special[i][j] is non-zero for 0 <= j <= n - 1.
+  - `MinCostByMemoizedDfs` [no role] — judged 51, differential 0, execution only 0, not applicable 0, skipped 39, failed 0
+
 - **[Soup Servings](../Problems/soup-servings.md)** (`soup-servings`)
   - constraints: 0 <= n <= 10^9
   - `ProbabilityByMemoizedRecursion` [no role] — judged 52, differential 0, execution only 0, not applicable 0, skipped 3, failed 0
@@ -862,6 +902,10 @@ strategies whose code reaches it, or both.
 - **[Special Permutations](../Problems/special-permutations.md)** (`special-permutations`)
   - constraints: 2 <= nums.length <= 14; 1 <= nums[i] <= 10^9
   - `CountByBitmaskMemo` [no role] — judged 76, differential 0, execution only 0, not applicable 0, skipped 9, failed 0
+
+- **[Split Array With Same Average](../Problems/split-array-with-same-average.md)** (`split-array-with-same-average`)
+  - constraints: 1 <= nums.length <= 30; 0 <= nums[i] <= 10^4
+  - `CanSplitByMemoizedSubsetSum` [no role] — judged 87, differential 0, execution only 0, not applicable 0, skipped 5, failed 0
 
 - **[Stickers to Spell Word](../Problems/stickers-to-spell-word.md)** (`stickers-to-spell-word`)
   - constraints: n == stickers.length; 1 <= n <= 50; 1 <= stickers[i].length <= 10; 1 <= target.length <= 15; stickers[i] and target consist of lowercase English letters.
@@ -906,6 +950,10 @@ strategies whose code reaches it, or both.
 - **[The Number of Good Subsets](../Problems/the-number-of-good-subsets.md)** (`the-number-of-good-subsets`)
   - constraints: 1 <= nums.length <= 10^5; 1 <= nums[i] <= 30
   - `NumberOfGoodSubsetsByMemoizedRecursion` [no role] — judged 85, differential 0, execution only 0, not applicable 0, skipped 16, failed 0
+
+- **[The Score of Students Solving Math Expression](../Problems/the-score-of-students-solving-math-expression.md)** (`the-score-of-students-solving-math-expression`)
+  - constraints: 3 <= s.length <= 31; s represents a valid expression that contains only digits 0-9, '+', and '*' only.; All the integer operands in the expression are in the inclusive range [0, 9].; 1 <= The count of all operators ('+' and '*') in the math expression <= 15; Test data are generated such that the correct answer of the expression is in the range of [0, 1000].; Test data are generated such that value never exceeds 10^9 in intermediate steps of multiplication.; n == answers.length; 1 <= n <= 10^4; 0 <= answers[i] <= 1000
+  - `ScoreOfStudentsByMemoizedIntervals` [no role] — judged 105, differential 0, execution only 0, not applicable 0, skipped 4, failed 0
 
 - **[Unique Binary Search Trees](../Problems/unique-binary-search-trees.md)** (`unique-binary-search-trees`)
   - constraints: 1 <= n <= 19

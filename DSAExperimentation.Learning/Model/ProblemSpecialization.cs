@@ -148,6 +148,18 @@ using DSAExperimentation.LeetCode.Solutions.MinimumSwapsToMakeSequencesIncreasin
 using DSAExperimentation.LeetCode.Solutions.MinimumXorSumOfTwoArrays;
 using DSAExperimentation.LeetCode.Solutions.SpecialPermutations;
 using DSAExperimentation.LeetCode.Solutions.TheNumberOfGoodSubsets;
+using DSAExperimentation.LeetCode.Solutions.ConcatenatedWords;
+using DSAExperimentation.LeetCode.Solutions.FindAllGoodStrings;
+using DSAExperimentation.LeetCode.Solutions.LeastOperatorsToExpressNumber;
+using DSAExperimentation.LeetCode.Solutions.MinimumCostToDivideArrayIntoSubarrays;
+using DSAExperimentation.LeetCode.Solutions.MinimumTimeToBreakLocksI;
+using DSAExperimentation.LeetCode.Solutions.NumberOfBeautifulIntegersInTheRange;
+using DSAExperimentation.LeetCode.Solutions.NumberOfIncreasingPathsInAGrid;
+using DSAExperimentation.LeetCode.Solutions.PaintingAGridWithThreeDifferentColors;
+using DSAExperimentation.LeetCode.Solutions.ParallelCoursesII;
+using DSAExperimentation.LeetCode.Solutions.ShoppingOffers;
+using DSAExperimentation.LeetCode.Solutions.SplitArrayWithSameAverage;
+using DSAExperimentation.LeetCode.Solutions.TheScoreOfStudentsSolvingMathExpression;
 
 namespace DSAExperimentation.Learning.Model;
 
@@ -963,6 +975,54 @@ internal static class ProblemSpecializations
             typeof(TheNumberOfGoodSubsetsSolution),
             "ways(index, usedMask) = skip + take weight times ways if the candidate prime mask is disjoint",
             "Count non-empty subsets whose product uses distinct primes"),
+        MemoizedEntry(
+            typeof(ConcatenatedWordsSolution),
+            "segmentable(start) = a dictionary word at start followed by segmentable(end), at least one piece short of the whole word",
+            "Decide which words are concatenations of other words using trie pruning and per-start memo"),
+        MemoizedEntry(
+            typeof(FindAllGoodStringsSolution),
+            "count(position, matched, tightLow, tightHigh) = sum over allowed next letters that keep the KMP automaton short of evil",
+            "Count bounded strings avoiding a forbidden substring with an automaton digit DP"),
+        MemoizedEntry(
+            typeof(LeastOperatorsToExpressNumberSolution),
+            "cost(remaining, level) = min(digit × weight + cost(quotient, level + 1), (base - digit) × weight + cost(quotient + 1, level + 1))",
+            "Minimize expression operators as a base-digit round-down or round-up choice"),
+        MemoizedEntry(
+            typeof(MinimumCostToDivideArrayIntoSubarraysSolution),
+            "cost(index) = min over end of segment cost(index..end) + indexMultiplier × suffixCost[index] + cost(end + 1)",
+            "Minimize partition cost after collapsing segment index into a suffix-cost start term"),
+        MemoizedEntry(
+            typeof(MinimumTimeToBreakLocksISolution),
+            "time(mask) = min over unbroken lock i of ceil(strength[i] / (1 + energyStep × brokenCount)) + time(mask plus i)",
+            "Order lock breaking to minimize total time as energy grows"),
+        MemoizedEntry(
+            typeof(NumberOfBeautifulIntegersInTheRangeSolution),
+            "count(position, tight, started, diff, remainder) sums digits leading to diff 0 and remainder 0 at the end",
+            "Count range integers with equal even and odd digits divisible by divisor"),
+        MemoizedEntry(
+            typeof(NumberOfIncreasingPathsInAGridSolution),
+            "paths(cell) = 1 + sum over strictly greater orthogonal neighbors of paths(neighbor)",
+            "Count all strictly increasing paths summed over starting cells"),
+        MemoizedEntry(
+            typeof(PaintingAGridWithThreeDifferentColorsSolution),
+            "column(c, previousPattern) = sum over compatible next column patterns",
+            "Count valid colorings column by column over generated row patterns"),
+        MemoizedEntry(
+            typeof(ParallelCoursesIISolution),
+            "semesters(completedMask) = 1 + min over ready subsets of at most maxPerSemester of semesters(completedMask | subset)",
+            "Schedule courses in semesters limited by prerequisites and per-semester cap"),
+        MemoizedEntry(
+            typeof(ShoppingOffersSolution),
+            "cost(remaining) = min(direct full-price cost, offer cost + cost(remaining minus offer) over applicable offers)",
+            "Apply bundle offers in any order to minimize cost"),
+        MemoizedEntry(
+            typeof(SplitArrayWithSameAverageSolution),
+            "reachable(index, countNeeded, sumNeeded) = take or skip the element while counts and sums remain",
+            "Decide whether a proper non-empty subset matches the whole-array average"),
+        MemoizedEntry(
+            typeof(TheScoreOfStudentsSolvingMathExpressionSolution),
+            "achievable(left, right) = set union over every split of left operator right combinations",
+            "Compute every parenthesization's value to grade student answers"),
     ];
 
     internal static ProblemSpecialization? Of(Type solutionType) =>

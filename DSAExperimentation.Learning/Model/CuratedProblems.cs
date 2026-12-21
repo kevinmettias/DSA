@@ -122,6 +122,18 @@ using DSAExperimentation.LeetCode.Solutions.MinimumSwapsToMakeSequencesIncreasin
 using DSAExperimentation.LeetCode.Solutions.MinimumXorSumOfTwoArrays;
 using DSAExperimentation.LeetCode.Solutions.SpecialPermutations;
 using DSAExperimentation.LeetCode.Solutions.TheNumberOfGoodSubsets;
+using DSAExperimentation.LeetCode.Solutions.ConcatenatedWords;
+using DSAExperimentation.LeetCode.Solutions.FindAllGoodStrings;
+using DSAExperimentation.LeetCode.Solutions.LeastOperatorsToExpressNumber;
+using DSAExperimentation.LeetCode.Solutions.MinimumCostToDivideArrayIntoSubarrays;
+using DSAExperimentation.LeetCode.Solutions.MinimumTimeToBreakLocksI;
+using DSAExperimentation.LeetCode.Solutions.NumberOfBeautifulIntegersInTheRange;
+using DSAExperimentation.LeetCode.Solutions.NumberOfIncreasingPathsInAGrid;
+using DSAExperimentation.LeetCode.Solutions.PaintingAGridWithThreeDifferentColors;
+using DSAExperimentation.LeetCode.Solutions.ParallelCoursesII;
+using DSAExperimentation.LeetCode.Solutions.ShoppingOffers;
+using DSAExperimentation.LeetCode.Solutions.SplitArrayWithSameAverage;
+using DSAExperimentation.LeetCode.Solutions.TheScoreOfStudentsSolvingMathExpression;
 using DSAExperimentation.LeetCode.Solutions.IPO;
 using DSAExperimentation.LeetCode.Solutions.KClosestPointsToOrigin;
 using DSAExperimentation.LeetCode.Solutions.KthLargestElement;
@@ -287,5 +299,17 @@ internal static class CuratedProblems
         typeof(MinimumXorSumOfTwoArraysSolution),
         typeof(SpecialPermutationsSolution),
         typeof(TheNumberOfGoodSubsetsSolution),
+        typeof(ConcatenatedWordsSolution),
+        typeof(FindAllGoodStringsSolution),
+        typeof(LeastOperatorsToExpressNumberSolution),
+        typeof(MinimumCostToDivideArrayIntoSubarraysSolution),
+        typeof(MinimumTimeToBreakLocksISolution),
+        typeof(NumberOfBeautifulIntegersInTheRangeSolution),
+        typeof(NumberOfIncreasingPathsInAGridSolution),
+        typeof(PaintingAGridWithThreeDifferentColorsSolution),
+        typeof(ParallelCoursesIISolution),
+        typeof(ShoppingOffersSolution),
+        typeof(SplitArrayWithSameAverageSolution),
+        typeof(TheScoreOfStudentsSolvingMathExpressionSolution),
     ];
 }

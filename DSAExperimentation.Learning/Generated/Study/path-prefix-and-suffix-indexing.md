@@ -21,6 +21,7 @@ structure it uses.
 
 ### Dense slots
 
+- [Concatenated Words](https://leetcode.com/problems/concatenated-words/) · [study page](../Problems/concatenated-words.md)
 - [Stream of Characters](https://leetcode.com/problems/stream-of-characters/) · [study page](../Problems/stream-of-characters.md)
 
 ### Hashed children

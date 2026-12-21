@@ -261,6 +261,10 @@ strategies whose code reaches it, or both.
 
 ### Dense slots
 
+- **[Concatenated Words](../Problems/concatenated-words.md)** (`concatenated-words`)
+  - constraints: 1 <= words.length <= 10^4; 1 <= words[i].length <= 30; words[i] consists of only lowercase English letters.; All the strings of words are unique.; 1 <= sum(words[i].length) <= 10^5
+  - `FindAllByTriePrunedMemo` [no role] — judged 94, differential 0, execution only 0, not applicable 0, skipped 2, failed 0
+
 - **[Stream of Characters](../Problems/stream-of-characters.md)** (`stream-of-characters`)
   - constraints: 1 <= words.length <= 2000; 1 <= words[i].length <= 200; words[i] consists of lowercase English letters.; letter is a lowercase English letter.; At most 4 * 10^4 calls will be made to query.
   - `CreateByReversedTrie` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0

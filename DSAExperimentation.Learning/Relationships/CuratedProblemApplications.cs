@@ -122,6 +122,18 @@ using DSAExperimentation.LeetCode.Solutions.MinimumSwapsToMakeSequencesIncreasin
 using DSAExperimentation.LeetCode.Solutions.MinimumXorSumOfTwoArrays;
 using DSAExperimentation.LeetCode.Solutions.SpecialPermutations;
 using DSAExperimentation.LeetCode.Solutions.TheNumberOfGoodSubsets;
+using DSAExperimentation.LeetCode.Solutions.ConcatenatedWords;
+using DSAExperimentation.LeetCode.Solutions.FindAllGoodStrings;
+using DSAExperimentation.LeetCode.Solutions.LeastOperatorsToExpressNumber;
+using DSAExperimentation.LeetCode.Solutions.MinimumCostToDivideArrayIntoSubarrays;
+using DSAExperimentation.LeetCode.Solutions.MinimumTimeToBreakLocksI;
+using DSAExperimentation.LeetCode.Solutions.NumberOfBeautifulIntegersInTheRange;
+using DSAExperimentation.LeetCode.Solutions.NumberOfIncreasingPathsInAGrid;
+using DSAExperimentation.LeetCode.Solutions.PaintingAGridWithThreeDifferentColors;
+using DSAExperimentation.LeetCode.Solutions.ParallelCoursesII;
+using DSAExperimentation.LeetCode.Solutions.ShoppingOffers;
+using DSAExperimentation.LeetCode.Solutions.SplitArrayWithSameAverage;
+using DSAExperimentation.LeetCode.Solutions.TheScoreOfStudentsSolvingMathExpression;
 using DSAExperimentation.LeetCode.Solutions.IPO;
 using DSAExperimentation.LeetCode.Solutions.KClosestPointsToOrigin;
 using DSAExperimentation.LeetCode.Solutions.KthLargestElement;
@@ -518,6 +530,42 @@ internal static class CuratedProblemApplications
 
     private const string GoodSubsetsSource =
         "DSAExperimentation.LeetCode.Solutions/TheNumberOfGoodSubsets/TheNumberOfGoodSubsetsSolution.cs";
+
+    private const string ConcatenatedWordsSource =
+        "DSAExperimentation.LeetCode.Solutions/ConcatenatedWords/ConcatenatedWordsSolution.cs";
+
+    private const string FindAllGoodStringsSource =
+        "DSAExperimentation.LeetCode.Solutions/FindAllGoodStrings/FindAllGoodStringsSolution.cs";
+
+    private const string LeastOperatorsSource =
+        "DSAExperimentation.LeetCode.Solutions/LeastOperatorsToExpressNumber/LeastOperatorsToExpressNumberSolution.cs";
+
+    private const string MinCostDivideSubarraysSource =
+        "DSAExperimentation.LeetCode.Solutions/MinimumCostToDivideArrayIntoSubarrays/MinimumCostToDivideArrayIntoSubarraysSolution.cs";
+
+    private const string MinTimeBreakLocksSource =
+        "DSAExperimentation.LeetCode.Solutions/MinimumTimeToBreakLocksI/MinimumTimeToBreakLocksISolution.cs";
+
+    private const string BeautifulIntegersSource =
+        "DSAExperimentation.LeetCode.Solutions/NumberOfBeautifulIntegersInTheRange/NumberOfBeautifulIntegersInTheRangeSolution.cs";
+
+    private const string IncreasingPathsGridSource =
+        "DSAExperimentation.LeetCode.Solutions/NumberOfIncreasingPathsInAGrid/NumberOfIncreasingPathsInAGridSolution.cs";
+
+    private const string PaintingGridSource =
+        "DSAExperimentation.LeetCode.Solutions/PaintingAGridWithThreeDifferentColors/PaintingAGridWithThreeDifferentColorsSolution.cs";
+
+    private const string ParallelCoursesIISource =
+        "DSAExperimentation.LeetCode.Solutions/ParallelCoursesII/ParallelCoursesIISolution.cs";
+
+    private const string ShoppingOffersSource =
+        "DSAExperimentation.LeetCode.Solutions/ShoppingOffers/ShoppingOffersSolution.cs";
+
+    private const string SplitArraySameAverageSource =
+        "DSAExperimentation.LeetCode.Solutions/SplitArrayWithSameAverage/SplitArrayWithSameAverageSolution.cs";
+
+    private const string ScoreOfStudentsSource =
+        "DSAExperimentation.LeetCode.Solutions/TheScoreOfStudentsSolvingMathExpression/TheScoreOfStudentsSolvingMathExpressionSolution.cs";
 
     private const string HouseRobberIISource =
         "DSAExperimentation.LeetCode.Solutions/HouseRobberII/HouseRobberIISolution.cs";
@@ -1206,6 +1254,66 @@ internal static class CuratedProblemApplications
                 nameof(TheNumberOfGoodSubsetsSolution.NumberOfGoodSubsetsByMemoizedRecursion)),
             MemoizedRecurrence.DictionaryStates,
             GoodSubsetsSource),
+        Memoized(
+            (typeof(ConcatenatedWordsSolution), nameof(ConcatenatedWordsSolution.FindAllByTriePrunedMemo)),
+            MemoizedRecurrence.DictionaryStates,
+            ConcatenatedWordsSource),
+        Relationship.ReducesTo(
+            (typeof(ConcatenatedWordsSolution), nameof(ConcatenatedWordsSolution.FindAllByTriePrunedMemo)),
+            typeof(PrefixKeyIndex),
+            PrefixKeyIndex.DenseSlots,
+            ConcatenatedWordsSource),
+        Memoized(
+            (typeof(FindAllGoodStringsSolution), nameof(FindAllGoodStringsSolution.CountGoodStringsByAutomatonDigitDp)),
+            MemoizedRecurrence.DictionaryStates,
+            FindAllGoodStringsSource),
+        Memoized(
+            (typeof(LeastOperatorsToExpressNumberSolution),
+                nameof(LeastOperatorsToExpressNumberSolution.LeastOpsExpressTargetByMemoizedRecursion)),
+            MemoizedRecurrence.DictionaryStates,
+            LeastOperatorsSource),
+        Memoized(
+            (typeof(MinimumCostToDivideArrayIntoSubarraysSolution),
+                nameof(MinimumCostToDivideArrayIntoSubarraysSolution.MinimumCostByMemoizedPartition)),
+            MemoizedRecurrence.DictionaryStates,
+            MinCostDivideSubarraysSource),
+        Memoized(
+            (typeof(MinimumTimeToBreakLocksISolution), nameof(MinimumTimeToBreakLocksISolution.FindMinimumTimeByBitmaskMemo)),
+            MemoizedRecurrence.DictionaryStates,
+            MinTimeBreakLocksSource),
+        Memoized(
+            (typeof(NumberOfBeautifulIntegersInTheRangeSolution),
+                nameof(NumberOfBeautifulIntegersInTheRangeSolution.CountByDigitDpMemo)),
+            MemoizedRecurrence.DictionaryStates,
+            BeautifulIntegersSource),
+        Memoized(
+            (typeof(NumberOfIncreasingPathsInAGridSolution),
+                nameof(NumberOfIncreasingPathsInAGridSolution.CountPathsByMemoizedRecurrence)),
+            MemoizedRecurrence.DictionaryStates,
+            IncreasingPathsGridSource),
+        Memoized(
+            (typeof(PaintingAGridWithThreeDifferentColorsSolution),
+                nameof(PaintingAGridWithThreeDifferentColorsSolution.ColorTheGridByColumnPatternDynamicProgramming)),
+            MemoizedRecurrence.DictionaryStates,
+            PaintingGridSource),
+        Memoized(
+            (typeof(ParallelCoursesIISolution), nameof(ParallelCoursesIISolution.MinNumberOfSemestersByMemoizedRecursion)),
+            MemoizedRecurrence.DictionaryStates,
+            ParallelCoursesIISource),
+        Memoized(
+            (typeof(ShoppingOffersSolution), nameof(ShoppingOffersSolution.MinCostByMemoizedDfs)),
+            MemoizedRecurrence.DictionaryStates,
+            ShoppingOffersSource),
+        Memoized(
+            (typeof(SplitArrayWithSameAverageSolution),
+                nameof(SplitArrayWithSameAverageSolution.CanSplitByMemoizedSubsetSum)),
+            MemoizedRecurrence.DictionaryStates,
+            SplitArraySameAverageSource),
+        Memoized(
+            (typeof(TheScoreOfStudentsSolvingMathExpressionSolution),
+                nameof(TheScoreOfStudentsSolvingMathExpressionSolution.ScoreOfStudentsByMemoizedIntervals)),
+            MemoizedRecurrence.DictionaryStates,
+            ScoreOfStudentsSource),
 
         Relationship.ReducesTo(
             (typeof(ReplaceWordsSolution), nameof(ReplaceWordsSolution.ReplaceByTrieWalk)),
