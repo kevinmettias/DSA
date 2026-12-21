@@ -46,17 +46,24 @@ Each shared computation is stated once; every problem under it changes one aspec
 
 - [All Possible Full Binary Trees](all-possible-full-binary-trees.md) — Enumerate all full binary trees per node count
 - [Best Time to Buy and Sell Stock III](best-time-to-buy-and-sell-stock-iii.md) — Cap completed transactions at two
+- [Best Time to Buy and Sell Stock IV](best-time-to-buy-and-sell-stock-iv.md) — Cap completed transactions at an arbitrary budget
+- [Best Time to Buy and Sell Stock with Cooldown](best-time-to-buy-and-sell-stock-with-cooldown.md) — Insert a one-day cooldown after each sale
+- [Burst Balloons](burst-balloons.md) — Choose the last balloon burst in each interval rather than the first
 - [Cherry Pickup](cherry-pickup.md) — Maximize two walkers' cherries toward the origin
 - [Climbing Stairs](climbing-stairs.md) — Count paths with base one at zero and one
 - [Climbing Stairs II](climbing-stairs-ii.md) — Minimize paid cost to climb
 - [Coin Change](coin-change.md) — Minimize coin count to zero
 - [Coin Change II](coin-change-ii.md) — Count order-independent coin combinations
 - [Combination Sum IV](combination-sum-iv.md) — Count ordered combinations reaching target
+- [Count Sorted Vowel Strings](count-sorted-vowel-strings.md) — Count non-decreasing vowel strings without materializing them
 - [Decode Ways](decode-ways.md) — Count decodings of a digit string
+- [Decode Ways II](decode-ways-ii.md) — Expand '*' into its single and pair digit choices
+- [Different Ways to Add Parentheses](different-ways-to-add-parentheses.md) — Enumerate every parenthesization's value
 - [Distinct Subsequences](distinct-subsequences.md) — Count distinct subsequence embeddings
 - [Edit Distance](edit-distance.md) — Minimize edit operations between prefixes
 - [Extra Characters in a String](extra-characters-in-a-string.md) — Minimize leftover characters from each start
 - [Fibonacci Number](fibonacci-number.md) — Return a Fibonacci number
+- [Guess Number Higher or Lower II](guess-number-higher-or-lower-ii.md) — Minimize the worst-case cost of guessing a hidden number
 - [House Robber](house-robber.md) — Skip or rob each house, jumping two on a take
 - [House Robber II](house-robber-ii.md) — Handle circular adjacency by two linear passes
 - [House Robber V](house-robber-v.md) — Avoid taking equal-coloured adjacent houses
@@ -65,8 +72,11 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Jump Game V](jump-game-v.md) — Take the longest path through the jump relation bounded by maxJumpDistance
 - [Last Stone Weight II](last-stone-weight-ii.md) — Maximize a subset sum no larger than half the total
 - [Longest Common Subsequence](longest-common-subsequence.md) — Compare two strings by suffix pairs and keep the longer skip
+- [Longest Increasing Path in a Matrix](longest-increasing-path-in-a-matrix.md) — Maximize strictly increasing path length over grid cells
+- [Maximum Length of Repeated Subarray](maximum-length-of-repeated-subarray.md) — Return the longest contiguous common run instead of a subsequence
 - [Min Cost Climbing Stairs](min-cost-climbing-stairs.md) — Minimize paid cost from a virtual start before step zero
 - [Minimum Number of Days to Eat N Oranges](minimum-number-of-days-to-eat-n-oranges.md) — Minimize days spent eating remainders before halving or thirding
+- [Minimum Score Triangulation of Polygon](minimum-score-triangulation-of-polygon.md) — Minimize polygon triangulation score
 - [N-th Tribonacci Number](n-th-tribonacci-number.md) — Sum three prior terms with seeds zero, one, one
 - [New 21 Game](new-21-game.md) — Average every draw order's chance of finishing at or below the limit
 - [Number of Music Playlists](number-of-music-playlists.md) — Count playlists that use every song and respect the replay gap
@@ -74,12 +84,14 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Partition Equal Subset Sum](partition-equal-subset-sum.md) — Decide whether a 0/1 subset reaches half the total
 - [Predict the Winner](predict-the-winner.md) — Value a zero-sum pick-from-ends game and test for a non-negative difference
 - [Regular Expression Matching](regular-expression-matching.md) — Match text against '.', and '*' repeating the preceding token
+- [Selling Pieces of Wood](selling-pieces-of-wood.md) — Maximize sale value over recursive horizontal and vertical cuts
 - [Soup Servings](soup-servings.md) — Average the four equally likely pours to find who runs out first
 - [Stickers to Spell Word](stickers-to-spell-word.md) — Minimize covering stickers over the multiset of remaining letters
 - [Stone Game II](stone-game-ii.md) — Widen the window with the take and value optimal play from suffixes
 - [Stone Game III](stone-game-iii.md) — Value a take-one-to-three game and report the sign's winner
 - [Target Sum](target-sum.md) — Count sign assignments reaching target
 - [Unique Binary Search Trees](unique-binary-search-trees.md) — Count all binary-search-tree shapes instead of building one result
+- [Unique Binary Search Trees II](unique-binary-search-trees-ii.md) — Generate every binary-search-tree shape rather than count them
 - [Unique Paths](unique-paths.md) — Count monotone grid paths rather than optimize a value
 - [Wildcard Matching](wildcard-matching.md) — Match text against a wildcard pattern that may branch on '*'
 - [Word Break](word-break.md) — Decide whether a string splits into dictionary words
@@ -128,7 +140,10 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [All Possible Full Binary Trees](all-possible-full-binary-trees.md) (`all-possible-full-binary-trees`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Balanced Binary Tree](balanced-binary-tree.md) (`balanced-binary-tree`) · takes [Binary-tree fold](../Concepts/BinaryTreeFold.md) / Balanced verdict
 - [Best Time to Buy and Sell Stock III](best-time-to-buy-and-sell-stock-iii.md) (`best-time-to-buy-and-sell-stock-iii`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
+- [Best Time to Buy and Sell Stock IV](best-time-to-buy-and-sell-stock-iv.md) (`best-time-to-buy-and-sell-stock-iv`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
+- [Best Time to Buy and Sell Stock with Cooldown](best-time-to-buy-and-sell-stock-with-cooldown.md) (`best-time-to-buy-and-sell-stock-with-cooldown`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Binary Tree Maximum Path Sum](binary-tree-maximum-path-sum.md) (`binary-tree-maximum-path-sum`) · takes [Binary-tree fold](../Concepts/BinaryTreeFold.md) / Bent path extremum
+- [Burst Balloons](burst-balloons.md) (`burst-balloons`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Capacity To Ship Packages Within D Days](capacity-to-ship-packages-within-d-days.md) (`capacity-to-ship-packages-within-d-days`) · takes [Monotone boundary search](../Concepts/MonotoneBoundarySearch.md) / Computed feasibility
 - [Cheapest Flights Within K Stops](cheapest-flights-within-k-stops.md) (`cheapest-flights-within-k-stops`) · takes [Frontier exploration](../Concepts/FrontierExploration.md) / Priority order
 - [Cherry Pickup](cherry-pickup.md) (`cherry-pickup`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
@@ -141,10 +156,13 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Combination Sum II](combination-sum-ii.md) (`combination-sum-ii`) · takes [Backtracking search](../Concepts/BacktrackingSearch.md) / Every solution
 - [Combination Sum III](combination-sum-iii.md) (`combination-sum-iii`) · takes [Backtracking search](../Concepts/BacktrackingSearch.md) / Every solution
 - [Combination Sum IV](combination-sum-iv.md) (`combination-sum-iv`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
+- [Count Sorted Vowel Strings](count-sorted-vowel-strings.md) (`count-sorted-vowel-strings`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Counting Words With a Given Prefix](counting-words-with-a-given-prefix.md) (`counting-words-with-a-given-prefix`) · takes [Prefix key index](../Concepts/PrefixKeyIndex.md) / Packed slots
 - [Decode Ways](decode-ways.md) (`decode-ways`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
+- [Decode Ways II](decode-ways-ii.md) (`decode-ways-ii`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Design Add and Search Words Data Structure](design-add-and-search-words-data-structure.md) (`design-add-and-search-words-data-structure`) · takes [Prefix key index](../Concepts/PrefixKeyIndex.md) / Packed slots
 - [Diameter of Binary Tree](diameter-of-binary-tree.md) (`diameter-of-binary-tree`) · takes [Binary-tree fold](../Concepts/BinaryTreeFold.md) / Diameter measure; [Tree fold](../Concepts/TreeFold.md) / Diameter measure
+- [Different Ways to Add Parentheses](different-ways-to-add-parentheses.md) (`different-ways-to-add-parentheses`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Distinct Subsequences](distinct-subsequences.md) (`distinct-subsequences`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Edit Distance](edit-distance.md) (`edit-distance`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Extra Characters in a String](extra-characters-in-a-string.md) (`extra-characters-in-a-string`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states; [Prefix key index](../Concepts/PrefixKeyIndex.md) / Packed slots
@@ -154,6 +172,7 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [First Bad Version](first-bad-version.md) (`first-bad-version`) · takes [Monotone boundary search](../Concepts/MonotoneBoundarySearch.md) / Implicit numeric range
 - [Fruit Into Baskets](fruit-into-baskets.md) (`fruit-into-baskets`) · takes [Sliding-window maintenance](../Concepts/SlidingWindowMaintenance.md) / Longest window
 - [Generate Parentheses](generate-parentheses.md) (`generate-parentheses`) · takes [Backtracking search](../Concepts/BacktrackingSearch.md) / Every solution
+- [Guess Number Higher or Lower II](guess-number-higher-or-lower-ii.md) (`guess-number-higher-or-lower-ii`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [House Robber](house-robber.md) (`house-robber`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [House Robber II](house-robber-ii.md) (`house-robber-ii`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [House Robber III](house-robber-iii.md) (`house-robber-iii`) · takes [Binary-tree fold](../Concepts/BinaryTreeFold.md) / Include/exclude optimum
@@ -169,14 +188,17 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Last Stone Weight II](last-stone-weight-ii.md) (`last-stone-weight-ii`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Letter Combinations of a Phone Number](letter-combinations-of-a-phone-number.md) (`letter-combinations-of-a-phone-number`) · takes [Backtracking search](../Concepts/BacktrackingSearch.md) / Every solution
 - [Longest Common Subsequence](longest-common-subsequence.md) (`longest-common-subsequence`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
+- [Longest Increasing Path in a Matrix](longest-increasing-path-in-a-matrix.md) (`longest-increasing-path-in-a-matrix`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Longest Repeating Character Replacement](longest-repeating-character-replacement.md) (`longest-repeating-character-replacement`) · takes [Sliding-window maintenance](../Concepts/SlidingWindowMaintenance.md) / Longest window
 - [Longest Substring Without Repeating Characters](longest-substring-without-repeating-characters.md) (`longest-substring-without-repeating-characters`) · takes [Sliding-window maintenance](../Concepts/SlidingWindowMaintenance.md) / Longest window
 - [Longest Word in Dictionary](longest-word-in-dictionary.md) (`longest-word-in-dictionary`) · takes [Prefix key index](../Concepts/PrefixKeyIndex.md) / Packed slots
 - [Max Area of Island](max-area-of-island.md) (`max-area-of-island`) · takes [Frontier exploration](../Concepts/FrontierExploration.md) / Depth order
 - [Maximum Depth of Binary Tree](maximum-depth-of-binary-tree.md) (`maximum-depth-of-binary-tree`) · takes [Binary-tree fold](../Concepts/BinaryTreeFold.md) / Height measure; [Tree fold](../Concepts/TreeFold.md) / Height measure
+- [Maximum Length of Repeated Subarray](maximum-length-of-repeated-subarray.md) (`maximum-length-of-repeated-subarray`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Min Cost Climbing Stairs](min-cost-climbing-stairs.md) (`min-cost-climbing-stairs`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Minimum Depth of Binary Tree](minimum-depth-of-binary-tree.md) (`minimum-depth-of-binary-tree`) · takes [Binary-tree fold](../Concepts/BinaryTreeFold.md) / Shortest leaf; [Tree fold](../Concepts/TreeFold.md) / Level-order first leaf
 - [Minimum Number of Days to Eat N Oranges](minimum-number-of-days-to-eat-n-oranges.md) (`minimum-number-of-days-to-eat-n-oranges`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
+- [Minimum Score Triangulation of Polygon](minimum-score-triangulation-of-polygon.md) (`minimum-score-triangulation-of-polygon`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Minimum Window Substring](minimum-window-substring.md) (`minimum-window-substring`) · takes [Sliding-window maintenance](../Concepts/SlidingWindowMaintenance.md) / Shortest window
 - [N-Queens](n-queens.md) (`n-queens`) · takes [Backtracking search](../Concepts/BacktrackingSearch.md) / Every solution
 - [N-Queens II](n-queens-ii.md) (`n-queens-ii`) · takes [Backtracking search](../Concepts/BacktrackingSearch.md) / Every solution
@@ -197,6 +219,7 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Replace Words](replace-words.md) (`replace-words`) · takes [Prefix key index](../Concepts/PrefixKeyIndex.md) / Packed slots
 - [Rotting Oranges](rotting-oranges.md) (`rotting-oranges`) · takes [Frontier exploration](../Concepts/FrontierExploration.md) / Level order
 - [Search Insert Position](search-insert-position.md) (`search-insert-position`) · takes [Monotone boundary search](../Concepts/MonotoneBoundarySearch.md) / Explicit sorted sequence
+- [Selling Pieces of Wood](selling-pieces-of-wood.md) (`selling-pieces-of-wood`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Sort Characters By Frequency](sort-characters-by-frequency.md) (`sort-characters-by-frequency`) · takes [Priority queue](../Concepts/PriorityQueue.md) / Greedy extraction
 - [Soup Servings](soup-servings.md) (`soup-servings`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Split Array Largest Sum](split-array-largest-sum.md) (`split-array-largest-sum`) · takes [Monotone boundary search](../Concepts/MonotoneBoundarySearch.md) / Composed feasibility
@@ -211,6 +234,7 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Sum of Prefix Scores of Strings](sum-of-prefix-scores-of-strings.md) (`sum-of-prefix-scores-of-strings`) · takes [Prefix key index](../Concepts/PrefixKeyIndex.md) / Packed slots
 - [Target Sum](target-sum.md) (`target-sum`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Unique Binary Search Trees](unique-binary-search-trees.md) (`unique-binary-search-trees`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
+- [Unique Binary Search Trees II](unique-binary-search-trees-ii.md) (`unique-binary-search-trees-ii`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Unique Paths](unique-paths.md) (`unique-paths`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Wildcard Matching](wildcard-matching.md) (`wildcard-matching`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Word Break](word-break.md) (`word-break`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states; [Prefix key index](../Concepts/PrefixKeyIndex.md) / Packed slots

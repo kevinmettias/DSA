@@ -91,6 +91,18 @@ using DSAExperimentation.LeetCode.Solutions.NumberOfIslands;
 using DSAExperimentation.LeetCode.Solutions.OpenTheLock;
 using DSAExperimentation.LeetCode.Solutions.RottingOranges;
 using DSAExperimentation.LeetCode.Solutions.WordLadder;
+using DSAExperimentation.LeetCode.Solutions.BestTimeToBuyAndSellStockIV;
+using DSAExperimentation.LeetCode.Solutions.BestTimeToBuyAndSellStockWithCooldown;
+using DSAExperimentation.LeetCode.Solutions.BurstBalloons;
+using DSAExperimentation.LeetCode.Solutions.CountSortedVowelStrings;
+using DSAExperimentation.LeetCode.Solutions.DecodeWaysII;
+using DSAExperimentation.LeetCode.Solutions.DifferentWaysToAddParentheses;
+using DSAExperimentation.LeetCode.Solutions.GuessNumberHigherOrLowerII;
+using DSAExperimentation.LeetCode.Solutions.LongestIncreasingPathInAMatrix;
+using DSAExperimentation.LeetCode.Solutions.MaximumLengthOfRepeatedSubarray;
+using DSAExperimentation.LeetCode.Solutions.MinimumScoreTriangulationOfPolygon;
+using DSAExperimentation.LeetCode.Solutions.SellingPiecesOfWood;
+using DSAExperimentation.LeetCode.Solutions.UniqueBinarySearchTreesII;
 
 namespace DSAExperimentation.Learning.Model;
 
@@ -643,6 +655,54 @@ internal static class ProblemSpecializations
             "O((V × K + E × K) log(V × K)) time, O(V × K + E × K) space",
             "Prices are non-negative and a stop limit is an edge-count budget; encoding edges used into the state makes the standard priority frontier respect it.",
             "DFS over itineraries with pruning works for small K but is exponential; Bellman-Ford with K rounds is the layered alternative."),
+        MemoizedEntry(
+            typeof(UniqueBinarySearchTreesIISolution),
+            "trees(range) = every combination of left and right trees around each root in range",
+            "Generate every binary-search-tree shape rather than count them"),
+        MemoizedEntry(
+            typeof(BurstBalloonsSolution),
+            "coins(left, right) = max over last burst k of values[left] × values[k] × values[right] + coins(left, k) + coins(k, right)",
+            "Choose the last balloon burst in each interval rather than the first"),
+        MemoizedEntry(
+            typeof(GuessNumberHigherOrLowerIISolution),
+            "cost(low, high) = min over guess k of k + max(cost(low, k - 1), cost(k + 1, high))",
+            "Minimize the worst-case cost of guessing a hidden number"),
+        MemoizedEntry(
+            typeof(BestTimeToBuyAndSellStockWithCooldownSolution),
+            "profit(day, holding) = max(skip, buy, sell with a two-day cooldown advance)",
+            "Insert a one-day cooldown after each sale"),
+        MemoizedEntry(
+            typeof(BestTimeToBuyAndSellStockIVSolution),
+            "profit(day, holding, done) = max(skip, buy, sell) capped at transactionBudget completed sales",
+            "Cap completed transactions at an arbitrary budget"),
+        MemoizedEntry(
+            typeof(MinimumScoreTriangulationOfPolygonSolution),
+            "score(left, right) = min over apex k of values[left] × values[k] × values[right] + score(left, k) + score(k, right)",
+            "Minimize polygon triangulation score"),
+        MemoizedEntry(
+            typeof(LongestIncreasingPathInAMatrixSolution),
+            "longest(cell) = 1 + max over strictly larger orthogonal neighbors of longest(neighbor)",
+            "Maximize strictly increasing path length over grid cells"),
+        MemoizedEntry(
+            typeof(MaximumLengthOfRepeatedSubarraySolution),
+            "run(i, j) = match ? 1 + run(i + 1, j + 1) : 0, carrying the best seen",
+            "Return the longest contiguous common run instead of a subsequence"),
+        MemoizedEntry(
+            typeof(DecodeWaysIISolution),
+            "decode(index) = single-character ways × decode(index + 1) + pair ways × decode(index + 2) with '*' expanded",
+            "Expand '*' into its single and pair digit choices"),
+        MemoizedEntry(
+            typeof(CountSortedVowelStringsSolution),
+            "count(remaining, start) = sum over vowels from start of count(remaining - 1, vowel)",
+            "Count non-decreasing vowel strings without materializing them"),
+        MemoizedEntry(
+            typeof(DifferentWaysToAddParenthesesSolution),
+            "results(substring) = combine every split's left and right result lists through its operator",
+            "Enumerate every parenthesization's value"),
+        MemoizedEntry(
+            typeof(SellingPiecesOfWoodSolution),
+            "value(piece) = max(listed price, best horizontal or vertical cut sum)",
+            "Maximize sale value over recursive horizontal and vertical cuts"),
     ];
 
     internal static ProblemSpecialization? Of(Type solutionType) =>

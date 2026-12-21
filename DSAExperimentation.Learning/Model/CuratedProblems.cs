@@ -65,6 +65,18 @@ using DSAExperimentation.LeetCode.Solutions.NumberOfIslands;
 using DSAExperimentation.LeetCode.Solutions.OpenTheLock;
 using DSAExperimentation.LeetCode.Solutions.RottingOranges;
 using DSAExperimentation.LeetCode.Solutions.WordLadder;
+using DSAExperimentation.LeetCode.Solutions.BestTimeToBuyAndSellStockIV;
+using DSAExperimentation.LeetCode.Solutions.BestTimeToBuyAndSellStockWithCooldown;
+using DSAExperimentation.LeetCode.Solutions.BurstBalloons;
+using DSAExperimentation.LeetCode.Solutions.CountSortedVowelStrings;
+using DSAExperimentation.LeetCode.Solutions.DecodeWaysII;
+using DSAExperimentation.LeetCode.Solutions.DifferentWaysToAddParentheses;
+using DSAExperimentation.LeetCode.Solutions.GuessNumberHigherOrLowerII;
+using DSAExperimentation.LeetCode.Solutions.LongestIncreasingPathInAMatrix;
+using DSAExperimentation.LeetCode.Solutions.MaximumLengthOfRepeatedSubarray;
+using DSAExperimentation.LeetCode.Solutions.MinimumScoreTriangulationOfPolygon;
+using DSAExperimentation.LeetCode.Solutions.SellingPiecesOfWood;
+using DSAExperimentation.LeetCode.Solutions.UniqueBinarySearchTreesII;
 using DSAExperimentation.LeetCode.Solutions.IPO;
 using DSAExperimentation.LeetCode.Solutions.KClosestPointsToOrigin;
 using DSAExperimentation.LeetCode.Solutions.KthLargestElement;
@@ -173,5 +185,17 @@ internal static class CuratedProblems
         typeof(MaxAreaOfIslandSolution),
         typeof(NetworkDelayTimeSolution),
         typeof(CheapestFlightsWithinKStopsSolution),
+        typeof(UniqueBinarySearchTreesIISolution),
+        typeof(BurstBalloonsSolution),
+        typeof(GuessNumberHigherOrLowerIISolution),
+        typeof(BestTimeToBuyAndSellStockWithCooldownSolution),
+        typeof(BestTimeToBuyAndSellStockIVSolution),
+        typeof(MinimumScoreTriangulationOfPolygonSolution),
+        typeof(LongestIncreasingPathInAMatrixSolution),
+        typeof(MaximumLengthOfRepeatedSubarraySolution),
+        typeof(DecodeWaysIISolution),
+        typeof(CountSortedVowelStringsSolution),
+        typeof(DifferentWaysToAddParenthesesSolution),
+        typeof(SellingPiecesOfWoodSolution),
     ];
 }

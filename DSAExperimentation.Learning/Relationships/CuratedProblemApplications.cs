@@ -65,6 +65,18 @@ using DSAExperimentation.LeetCode.Solutions.NumberOfIslands;
 using DSAExperimentation.LeetCode.Solutions.OpenTheLock;
 using DSAExperimentation.LeetCode.Solutions.RottingOranges;
 using DSAExperimentation.LeetCode.Solutions.WordLadder;
+using DSAExperimentation.LeetCode.Solutions.BestTimeToBuyAndSellStockIV;
+using DSAExperimentation.LeetCode.Solutions.BestTimeToBuyAndSellStockWithCooldown;
+using DSAExperimentation.LeetCode.Solutions.BurstBalloons;
+using DSAExperimentation.LeetCode.Solutions.CountSortedVowelStrings;
+using DSAExperimentation.LeetCode.Solutions.DecodeWaysII;
+using DSAExperimentation.LeetCode.Solutions.DifferentWaysToAddParentheses;
+using DSAExperimentation.LeetCode.Solutions.GuessNumberHigherOrLowerII;
+using DSAExperimentation.LeetCode.Solutions.LongestIncreasingPathInAMatrix;
+using DSAExperimentation.LeetCode.Solutions.MaximumLengthOfRepeatedSubarray;
+using DSAExperimentation.LeetCode.Solutions.MinimumScoreTriangulationOfPolygon;
+using DSAExperimentation.LeetCode.Solutions.SellingPiecesOfWood;
+using DSAExperimentation.LeetCode.Solutions.UniqueBinarySearchTreesII;
 using DSAExperimentation.LeetCode.Solutions.IPO;
 using DSAExperimentation.LeetCode.Solutions.KClosestPointsToOrigin;
 using DSAExperimentation.LeetCode.Solutions.KthLargestElement;
@@ -290,6 +302,42 @@ internal static class CuratedProblemApplications
 
     private const string CheapestFlightsSource =
         "DSAExperimentation.LeetCode.Solutions/CheapestFlightsWithinKStops/CheapestFlightsWithinKStopsSolution.cs";
+
+    private const string UniqueBinarySearchTreesIISource =
+        "DSAExperimentation.LeetCode.Solutions/UniqueBinarySearchTreesII/UniqueBinarySearchTreesIISolution.cs";
+
+    private const string BurstBalloonsSource =
+        "DSAExperimentation.LeetCode.Solutions/BurstBalloons/BurstBalloonsSolution.cs";
+
+    private const string GuessNumberHigherOrLowerIISource =
+        "DSAExperimentation.LeetCode.Solutions/GuessNumberHigherOrLowerII/GuessNumberHigherOrLowerIISolution.cs";
+
+    private const string StockWithCooldownSource =
+        "DSAExperimentation.LeetCode.Solutions/BestTimeToBuyAndSellStockWithCooldown/BestTimeToBuyAndSellStockWithCooldownSolution.cs";
+
+    private const string StockIVSource =
+        "DSAExperimentation.LeetCode.Solutions/BestTimeToBuyAndSellStockIV/BestTimeToBuyAndSellStockIVSolution.cs";
+
+    private const string MinScoreTriangulationSource =
+        "DSAExperimentation.LeetCode.Solutions/MinimumScoreTriangulationOfPolygon/MinimumScoreTriangulationOfPolygonSolution.cs";
+
+    private const string LongestIncreasingPathSource =
+        "DSAExperimentation.LeetCode.Solutions/LongestIncreasingPathInAMatrix/LongestIncreasingPathInAMatrixSolution.cs";
+
+    private const string MaxLengthRepeatedSubarraySource =
+        "DSAExperimentation.LeetCode.Solutions/MaximumLengthOfRepeatedSubarray/MaximumLengthOfRepeatedSubarraySolution.cs";
+
+    private const string DecodeWaysIISource =
+        "DSAExperimentation.LeetCode.Solutions/DecodeWaysII/DecodeWaysIISolution.cs";
+
+    private const string CountSortedVowelStringsSource =
+        "DSAExperimentation.LeetCode.Solutions/CountSortedVowelStrings/CountSortedVowelStringsSolution.cs";
+
+    private const string DifferentWaysToAddParenthesesSource =
+        "DSAExperimentation.LeetCode.Solutions/DifferentWaysToAddParentheses/DifferentWaysToAddParenthesesSolution.cs";
+
+    private const string SellingPiecesOfWoodSource =
+        "DSAExperimentation.LeetCode.Solutions/SellingPiecesOfWood/SellingPiecesOfWoodSolution.cs";
 
     private const string HouseRobberIISource =
         "DSAExperimentation.LeetCode.Solutions/HouseRobberII/HouseRobberIISolution.cs";
@@ -686,6 +734,65 @@ internal static class CuratedProblemApplications
             typeof(FrontierExploration),
             FrontierExploration.PriorityOrder,
             CheapestFlightsSource),
+
+        Memoized(
+            (typeof(UniqueBinarySearchTreesIISolution),
+                nameof(UniqueBinarySearchTreesIISolution.GenerateTreesByMemoizedRange)),
+            MemoizedRecurrence.DictionaryStates,
+            UniqueBinarySearchTreesIISource),
+        Memoized(
+            (typeof(BurstBalloonsSolution), nameof(BurstBalloonsSolution.MaxCoinsByMemoizedRecursion)),
+            MemoizedRecurrence.DictionaryStates,
+            BurstBalloonsSource),
+        Memoized(
+            (typeof(GuessNumberHigherOrLowerIISolution),
+                nameof(GuessNumberHigherOrLowerIISolution.GetMoneyAmountByMemoizedRecursion)),
+            MemoizedRecurrence.DictionaryStates,
+            GuessNumberHigherOrLowerIISource),
+        Memoized(
+            (typeof(BestTimeToBuyAndSellStockWithCooldownSolution),
+                nameof(BestTimeToBuyAndSellStockWithCooldownSolution.MaxProfitByMemoizedRecursion)),
+            MemoizedRecurrence.DictionaryStates,
+            StockWithCooldownSource),
+        Memoized(
+            (typeof(BestTimeToBuyAndSellStockIVSolution),
+                nameof(BestTimeToBuyAndSellStockIVSolution.MaxProfitByTransactionMemoization)),
+            MemoizedRecurrence.DictionaryStates,
+            StockIVSource),
+        Memoized(
+            (typeof(MinimumScoreTriangulationOfPolygonSolution),
+                nameof(MinimumScoreTriangulationOfPolygonSolution.MinScoreTriangulationByMemoizedRecursion)),
+            MemoizedRecurrence.DictionaryStates,
+            MinScoreTriangulationSource),
+        Memoized(
+            (typeof(LongestIncreasingPathInAMatrixSolution),
+                nameof(LongestIncreasingPathInAMatrixSolution.LongestPathByMemoizedRecurrence)),
+            MemoizedRecurrence.DictionaryStates,
+            LongestIncreasingPathSource),
+        Memoized(
+            (typeof(MaximumLengthOfRepeatedSubarraySolution),
+                nameof(MaximumLengthOfRepeatedSubarraySolution.FindLengthByMemoizedSuffixPairDp)),
+            MemoizedRecurrence.DictionaryStates,
+            MaxLengthRepeatedSubarraySource),
+        Memoized(
+            (typeof(DecodeWaysIISolution), nameof(DecodeWaysIISolution.CountDecodingsByMemoization)),
+            MemoizedRecurrence.DictionaryStates,
+            DecodeWaysIISource),
+        Memoized(
+            (typeof(CountSortedVowelStringsSolution),
+                nameof(CountSortedVowelStringsSolution.CountVowelStringsByMemoizedRecurrence)),
+            MemoizedRecurrence.DictionaryStates,
+            CountSortedVowelStringsSource),
+        Memoized(
+            (typeof(DifferentWaysToAddParenthesesSolution),
+                nameof(DifferentWaysToAddParenthesesSolution.DiffWaysToComputeByMemoizedSubstring)),
+            MemoizedRecurrence.DictionaryStates,
+            DifferentWaysToAddParenthesesSource),
+        Memoized(
+            (typeof(SellingPiecesOfWoodSolution),
+                nameof(SellingPiecesOfWoodSolution.SellingWoodByMemoizedRecursion)),
+            MemoizedRecurrence.DictionaryStates,
+            SellingPiecesOfWoodSource),
 
         Relationship.ReducesTo(
             (typeof(ReplaceWordsSolution), nameof(ReplaceWordsSolution.ReplaceByTrieWalk)),

@@ -587,6 +587,18 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= prices.length <= 10^5; 0 <= prices[i] <= 10^5
   - `MaxProfitByTransactionMemoization` [Composed] — judged 112, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+- **[Best Time to Buy and Sell Stock IV](../Problems/best-time-to-buy-and-sell-stock-iv.md)** (`best-time-to-buy-and-sell-stock-iv`)
+  - constraints: 1 <= k <= 100; 1 <= prices.length <= 1000; 0 <= prices[i] <= 1000
+  - `MaxProfitByTransactionMemoization` [no role] — judged 95, differential 0, execution only 0, not applicable 0, skipped 2, failed 0
+
+- **[Best Time to Buy and Sell Stock with Cooldown](../Problems/best-time-to-buy-and-sell-stock-with-cooldown.md)** (`best-time-to-buy-and-sell-stock-with-cooldown`)
+  - constraints: 1 <= prices.length <= 5000; 0 <= prices[i] <= 1000
+  - `MaxProfitByMemoizedRecursion` [no role] — judged 103, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
+
+- **[Burst Balloons](../Problems/burst-balloons.md)** (`burst-balloons`)
+  - constraints: n == nums.length; 1 <= n <= 300; 0 <= nums[i] <= 100
+  - `MaxCoinsByMemoizedRecursion` [no role] — judged 87, differential 0, execution only 0, not applicable 0, skipped 6, failed 0
+
 - **[Cherry Pickup](../Problems/cherry-pickup.md)** (`cherry-pickup`)
   - constraints: n == grid.length; n == grid[i].length; 1 <= n <= 50; grid[i][j] is -1, 0, or 1.; grid[0][0] != -1; grid[n - 1][n - 1] != -1
   - `MaxCherriesByMemoizedRecursion` [no role] — judged 77, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
@@ -611,9 +623,21 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= nums.length <= 200; 1 <= nums[i] <= 1000; All the elements of nums are unique.; 1 <= target <= 1000
   - `CountCombinationsByMemoizedRecursion` [no role] — judged 71, differential 0, execution only 0, not applicable 0, skipped 42, failed 0
 
+- **[Count Sorted Vowel Strings](../Problems/count-sorted-vowel-strings.md)** (`count-sorted-vowel-strings`)
+  - constraints: 1 <= n <= 50
+  - `CountVowelStringsByMemoizedRecurrence` [no role] — judged 24, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 - **[Decode Ways](../Problems/decode-ways.md)** (`decode-ways`)
   - constraints: 1 <= s.length <= 100; s contains only digits and may contain leading zero(s).
   - `CountDecodingsByMemoization` [no role] — judged 140, differential 0, execution only 0, not applicable 0, skipped 36, failed 0
+
+- **[Decode Ways II](../Problems/decode-ways-ii.md)** (`decode-ways-ii`)
+  - constraints: 1 <= s.length <= 10^5; s[i] is a digit or '*'.
+  - `CountDecodingsByMemoization` [no role] — judged 157, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Different Ways to Add Parentheses](../Problems/different-ways-to-add-parentheses.md)** (`different-ways-to-add-parentheses`)
+  - constraints: 1 <= expression.length <= 20; expression consists of digits and the operator '+', '-', and '*'.; All the integer values in the input expression are in the range [0, 99].; The integer values in the input expression do not have a leading '-' or '+' denoting the sign.
+  - `DiffWaysToComputeByMemoizedSubstring` [no role] — judged 181, differential 0, execution only 0, not applicable 0, skipped 8, failed 0
 
 - **[Distinct Subsequences](../Problems/distinct-subsequences.md)** (`distinct-subsequences`)
   - constraints: 1 <= s.length, t.length <= 1000; s and t consist of English letters.
@@ -630,6 +654,10 @@ strategies whose code reaches it, or both.
 - **[Fibonacci Number](../Problems/fibonacci-number.md)** (`fibonacci-number`)
   - constraints: 0 <= n <= 30
   - `FibByMemoizedTopDown` [no role] — judged 17, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Guess Number Higher or Lower II](../Problems/guess-number-higher-or-lower-ii.md)** (`guess-number-higher-or-lower-ii`)
+  - constraints: 1 <= n <= 200
+  - `GetMoneyAmountByMemoizedRecursion` [no role] — judged 28, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[House Robber](../Problems/house-robber.md)** (`house-robber`)
   - constraints: 1 <= nums.length <= 100; 0 <= nums[i] <= 400
@@ -663,6 +691,14 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= text1.length, text2.length <= 1000; text1 and text2 consist of only lowercase English characters.
   - `LengthByMemoizedSuffixPairDp` [no role] — judged 141, differential 0, execution only 0, not applicable 0, skipped 5, failed 0
 
+- **[Longest Increasing Path in a Matrix](../Problems/longest-increasing-path-in-a-matrix.md)** (`longest-increasing-path-in-a-matrix`)
+  - constraints: m == matrix.length; n == matrix[i].length; 1 <= m, n <= 200; 0 <= matrix[i][j] <= 2^31 - 1
+  - `LongestPathByMemoizedRecurrence` [no role] — judged 84, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Maximum Length of Repeated Subarray](../Problems/maximum-length-of-repeated-subarray.md)** (`maximum-length-of-repeated-subarray`)
+  - constraints: 1 <= nums1.length, nums2.length <= 1000; 0 <= nums1[i], nums2[i] <= 100
+  - `FindLengthByMemoizedSuffixPairDp` [no role] — judged 105, differential 0, execution only 0, not applicable 0, skipped 2, failed 0
+
 - **[Min Cost Climbing Stairs](../Problems/min-cost-climbing-stairs.md)** (`min-cost-climbing-stairs`)
   - constraints: 2 <= cost.length <= 1000; 0 <= cost[i] <= 999
   - `MinCostByMemoizedRecurrence` [no role] — judged 95, differential 0, execution only 0, not applicable 0, skipped 5, failed 0
@@ -670,6 +706,10 @@ strategies whose code reaches it, or both.
 - **[Minimum Number of Days to Eat N Oranges](../Problems/minimum-number-of-days-to-eat-n-oranges.md)** (`minimum-number-of-days-to-eat-n-oranges`)
   - constraints: 1 <= n <= 2 * 10^9
   - `MinDaysByMemoizedRecurrence` [no role] — judged 232, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
+
+- **[Minimum Score Triangulation of Polygon](../Problems/minimum-score-triangulation-of-polygon.md)** (`minimum-score-triangulation-of-polygon`)
+  - constraints: n == values.length; 3 <= n <= 50; 1 <= values[i] <= 100
+  - `MinScoreTriangulationByMemoizedRecursion` [no role] — judged 93, differential 0, execution only 0, not applicable 0, skipped 14, failed 0
 
 - **[N-th Tribonacci Number](../Problems/n-th-tribonacci-number.md)** (`n-th-tribonacci-number`)
   - constraints: 0 <= n <= 37; The answer is guaranteed to fit within a 32-bit integer, ie. answer <= 2^31 - 1.
@@ -699,6 +739,10 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= s.length <= 20; 1 <= p.length <= 20; s contains only lowercase English letters.; p contains only lowercase English letters, '.', and '*'.; It is guaranteed for each appearance of the character '*', there will be a previous valid character to match.
   - `IsMatchByMemoization` [no role] — judged 145, differential 0, execution only 0, not applicable 0, skipped 6, failed 0
 
+- **[Selling Pieces of Wood](../Problems/selling-pieces-of-wood.md)** (`selling-pieces-of-wood`)
+  - constraints: 1 <= m, n <= 200; 1 <= prices.length <= 2 * 10^4; prices[i].length == 3; 1 <= hi <= m; 1 <= wi <= n; 1 <= pricei <= 10^6; All the shapes of wood (hi, wi) are pairwise distinct.
+  - `SellingWoodByMemoizedRecursion` [no role] — judged 8, differential 0, execution only 0, not applicable 0, skipped 80, failed 0
+
 - **[Soup Servings](../Problems/soup-servings.md)** (`soup-servings`)
   - constraints: 0 <= n <= 10^9
   - `ProbabilityByMemoizedRecursion` [no role] — judged 52, differential 0, execution only 0, not applicable 0, skipped 3, failed 0
@@ -722,6 +766,10 @@ strategies whose code reaches it, or both.
 - **[Unique Binary Search Trees](../Problems/unique-binary-search-trees.md)** (`unique-binary-search-trees`)
   - constraints: 1 <= n <= 19
   - `CountTreesByMemoizedCatalan` [no role] — judged 14, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Unique Binary Search Trees II](../Problems/unique-binary-search-trees-ii.md)** (`unique-binary-search-trees-ii`)
+  - constraints: 1 <= n <= 8
+  - `GenerateTreesByMemoizedRange` [no role] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Unique Paths](../Problems/unique-paths.md)** (`unique-paths`)
   - constraints: 1 <= m, n <= 100
