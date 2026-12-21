@@ -235,6 +235,16 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= k <= nums.length <= 10^5; -10^4 <= nums[i] <= 10^4
   - `FindKthLargestBySizeKMinHeap` [no role] — judged 78, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+- **[Top K Frequent Elements](../Problems/top-k-frequent-elements.md)** (`top-k-frequent-elements`)
+  - constraints: 1 <= nums.length <= 10^5; -10^4 <= nums[i] <= 10^4; k is in the range [1, the number of unique elements in the array].; It is guaranteed that the answer is unique.
+  - `FindTopKFrequentBySizeKMinHeap` [no role] — judged 20, differential 0, execution only 0, not applicable 0, skipped 15, failed 0
+
+### Delayed re-entry
+
+- **[Task Scheduler](../Problems/task-scheduler.md)** (`task-scheduler`)
+  - constraints: 1 <= tasks.length <= 10^4; tasks[i] is an uppercase English letter.; 0 <= n <= 100
+  - `LeastIntervalByCooldownHeap` [no role] — judged 86, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 ### Greedy extraction
 
 - **[IPO](../Problems/ipo.md)** (`ipo`)
@@ -254,6 +264,18 @@ strategies whose code reaches it, or both.
 - **[The Skyline Problem](../Problems/the-skyline-problem.md)** (`the-skyline-problem`)
   - constraints: 1 <= buildings.length <= 10^4; 0 <= lefti < righti <= 2^31 - 1; 1 <= heighti <= 2^31 - 1; buildings is sorted by lefti in non-decreasing order.
   - `GetSkylineBySweepLineHeap` [no role] — judged 84, differential 0, execution only 0, not applicable 0, skipped 16, failed 0
+
+### Merged streams
+
+- **[Merge k Sorted Lists](../Problems/merge-k-sorted-lists.md)** (`merge-k-sorted-lists`)
+  - constraints: k == lists.length; 0 <= k <= 10^4; 0 <= lists[i].length <= 500; -10^4 <= lists[i][j] <= 10^4; lists[i] is sorted in ascending order.; The sum of lists[i].length will not exceed 10^4.
+  - `MergeListsByHeap` [no role] — judged 4, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+### Two-sided balance
+
+- **[Find Median from Data Stream](../Problems/find-median-from-data-stream.md)** (`find-median-from-data-stream`)
+  - constraints: -10^5 <= num <= 10^5; There will be at least one element in the data structure before calling findMedian.; At most 5 * 10^4 calls will be made to addNum and findMedian.
+  - `CreateByTwoHeaps` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Proposed applications
 

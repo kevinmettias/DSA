@@ -82,6 +82,10 @@ using DSAExperimentation.LeetCode.Solutions.RangeSumQuery2DImmutable;
 using DSAExperimentation.LeetCode.Solutions.RangeSumQueryImmutable;
 using DSAExperimentation.LeetCode.Solutions.RangeSumQueryMutable;
 using DSAExperimentation.LeetCode.Solutions.TheSkylineProblem;
+using DSAExperimentation.LeetCode.Solutions.FindMedianFromDataStream;
+using DSAExperimentation.LeetCode.Solutions.MergeKSortedLists;
+using DSAExperimentation.LeetCode.Solutions.TaskScheduler;
+using DSAExperimentation.LeetCode.Solutions.TopKFrequentElements;
 using DSAExperimentation.LeetCode.Solutions.IPO;
 using DSAExperimentation.LeetCode.Solutions.KClosestPointsToOrigin;
 using DSAExperimentation.LeetCode.Solutions.KthLargestElement;
@@ -207,5 +211,9 @@ internal static class CuratedProblems
         typeof(RangeSumQuery2DImmutableSolution),
         typeof(FindingMKAverageSolution),
         typeof(TheSkylineProblemSolution),
+        typeof(TopKFrequentElementsSolution),
+        typeof(MergeKSortedListsSolution),
+        typeof(FindMedianFromDataStreamSolution),
+        typeof(TaskSchedulerSolution),
     ];
 }

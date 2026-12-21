@@ -44,6 +44,11 @@ it keeps.
 
 - [K Closest Points to Origin](https://leetcode.com/problems/k-closest-points-to-origin/) · [study page](../Problems/k-closest-points-to-origin.md)
 - [Kth Largest Element in an Array](https://leetcode.com/problems/kth-largest-element-in-an-array/) · [study page](../Problems/kth-largest-element-in-an-array.md)
+- [Top K Frequent Elements](https://leetcode.com/problems/top-k-frequent-elements/) · [study page](../Problems/top-k-frequent-elements.md)
+
+### Delayed re-entry
+
+- [Task Scheduler](https://leetcode.com/problems/task-scheduler/) · [study page](../Problems/task-scheduler.md)
 
 ### Greedy extraction
 
@@ -61,7 +66,11 @@ it keeps.
 
 ### Merged streams
 
-- none
+- [Merge k Sorted Lists](https://leetcode.com/problems/merge-k-sorted-lists/) · [study page](../Problems/merge-k-sorted-lists.md)
+
+### Two-sided balance
+
+- [Find Median from Data Stream](https://leetcode.com/problems/find-median-from-data-stream/) · [study page](../Problems/find-median-from-data-stream.md)
 
 ## [Binary heap](../Concepts/BinaryHeap.md)
 

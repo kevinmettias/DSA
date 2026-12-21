@@ -55,6 +55,24 @@ internal sealed record PriorityQueue : Concept
         Change = "removed items stay in the queue marked stale and are discarded only when they reach the root, so the visible extreme is the best live item",
     };
 
+    // Two queues of opposite order partition the elements around their middle, kept balanced in
+    // size so the median is read from their roots.
+    public static Variation TwoSidedBalance { get; } = new()
+    {
+        Concept = typeof(PriorityQueue),
+        Title = "Two-sided balance",
+        Change = "a max-queue of the lower half and a min-queue of the upper half are kept balanced in size, so the median sits between their roots",
+    };
+
+    // A released item is held out on cooldown and re-enters the queue once eligible, so each step
+    // takes the best item currently available.
+    public static Variation DelayedReentry { get; } = new()
+    {
+        Concept = typeof(PriorityQueue),
+        Title = "Delayed re-entry",
+        Change = "a released item is held out on cooldown and re-enters the queue once eligible, so each step takes the best item currently available",
+    };
+
     // The binary heap record (program S, S15): arity bound to two, the child and parent positions computed by
     // shifts, and the maintenance written for that shape. The heap-sift experiment is the evidence: it
     // measures the dedicated heap's sift against the general top-down walk over the same binary array.

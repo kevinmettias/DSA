@@ -82,6 +82,10 @@ using DSAExperimentation.LeetCode.Solutions.RangeSumQuery2DImmutable;
 using DSAExperimentation.LeetCode.Solutions.RangeSumQueryImmutable;
 using DSAExperimentation.LeetCode.Solutions.RangeSumQueryMutable;
 using DSAExperimentation.LeetCode.Solutions.TheSkylineProblem;
+using DSAExperimentation.LeetCode.Solutions.FindMedianFromDataStream;
+using DSAExperimentation.LeetCode.Solutions.MergeKSortedLists;
+using DSAExperimentation.LeetCode.Solutions.TaskScheduler;
+using DSAExperimentation.LeetCode.Solutions.TopKFrequentElements;
 using DSAExperimentation.LeetCode.Solutions.IPO;
 using DSAExperimentation.LeetCode.Solutions.KClosestPointsToOrigin;
 using DSAExperimentation.LeetCode.Solutions.KthLargestElement;
@@ -358,6 +362,18 @@ internal static class CuratedProblemApplications
 
     private const string TheSkylineProblemSource =
         "DSAExperimentation.LeetCode.Solutions/TheSkylineProblem/TheSkylineProblemSolution.cs";
+
+    private const string TopKFrequentElementsSource =
+        "DSAExperimentation.LeetCode.Solutions/TopKFrequentElements/TopKFrequentElementsSolution.cs";
+
+    private const string MergeKSortedListsSource =
+        "DSAExperimentation.LeetCode.Solutions/MergeKSortedLists/MergeKSortedListsSolution.cs";
+
+    private const string FindMedianFromDataStreamSource =
+        "DSAExperimentation.LeetCode.Solutions/FindMedianFromDataStream/FindMedianFromDataStreamSolution.cs";
+
+    private const string TaskSchedulerSource =
+        "DSAExperimentation.LeetCode.Solutions/TaskScheduler/TaskSchedulerSolution.cs";
 
     private const string HouseRobberIISource =
         "DSAExperimentation.LeetCode.Solutions/HouseRobberII/HouseRobberIISolution.cs";
@@ -856,6 +872,26 @@ internal static class CuratedProblemApplications
             typeof(PriorityQueue),
             PriorityQueue.LazyRemoval,
             TheSkylineProblemSource),
+        Relationship.ReducesTo(
+            (typeof(TopKFrequentElementsSolution), nameof(TopKFrequentElementsSolution.FindTopKFrequentBySizeKMinHeap)),
+            typeof(PriorityQueue),
+            PriorityQueue.BoundedSelection,
+            TopKFrequentElementsSource),
+        Relationship.ReducesTo(
+            (typeof(MergeKSortedListsSolution), nameof(MergeKSortedListsSolution.MergeListsByHeap)),
+            typeof(PriorityQueue),
+            PriorityQueue.MergedStreams,
+            MergeKSortedListsSource),
+        Relationship.ReducesTo(
+            (typeof(FindMedianFromDataStreamSolution), nameof(FindMedianFromDataStreamSolution.CreateByTwoHeaps)),
+            typeof(PriorityQueue),
+            PriorityQueue.TwoSidedBalance,
+            FindMedianFromDataStreamSource),
+        Relationship.ReducesTo(
+            (typeof(TaskSchedulerSolution), nameof(TaskSchedulerSolution.LeastIntervalByCooldownHeap)),
+            typeof(PriorityQueue),
+            PriorityQueue.DelayedReentry,
+            TaskSchedulerSource),
 
         Relationship.ReducesTo(
             (typeof(ReplaceWordsSolution), nameof(ReplaceWordsSolution.ReplaceByTrieWalk)),

@@ -108,6 +108,10 @@ using DSAExperimentation.LeetCode.Solutions.RangeSumQuery2DImmutable;
 using DSAExperimentation.LeetCode.Solutions.RangeSumQueryImmutable;
 using DSAExperimentation.LeetCode.Solutions.RangeSumQueryMutable;
 using DSAExperimentation.LeetCode.Solutions.TheSkylineProblem;
+using DSAExperimentation.LeetCode.Solutions.FindMedianFromDataStream;
+using DSAExperimentation.LeetCode.Solutions.MergeKSortedLists;
+using DSAExperimentation.LeetCode.Solutions.TaskScheduler;
+using DSAExperimentation.LeetCode.Solutions.TopKFrequentElements;
 
 namespace DSAExperimentation.Learning.Model;
 
@@ -751,6 +755,34 @@ internal static class ProblemSpecializations
             "O(n log n) time, O(n) space",
             "Only the tallest active building matters at each x, so a max-heap exposes it; buildings ending are marked stale and popped only when they reach the root, avoiding arbitrary removal.",
             "Scanning every building at every critical x is O(n^2); a multiset or balanced tree also gives the maximum under insert and delete with O(log n) removal."),
+        HeapEntry(
+            typeof(TopKFrequentElementsSolution),
+            "Frequency per distinct value; size-k min-heap evicts its least frequent root on overflow",
+            "Return the k most frequent values rather than the k largest values",
+            "O(n + d log k) time, O(d + k) space for d distinct values",
+            "Only the k most frequent of d counted values matter, and the heap holds that boundary while the least frequent held value is the only candidate for eviction.",
+            "Sorting the d frequency pairs is O(d log d) and yields the full order; bucket counting by frequency gives O(n + d) since frequencies are bounded by n; a FIFO queue tracks arrival, not frequency."),
+        HeapEntry(
+            typeof(MergeKSortedListsSolution),
+            "Min-heap of each list's current head; pop the smallest and push its successor",
+            "Merge k streams by releasing one head at a time",
+            "O(n log k) time, O(k) space for n total nodes",
+            "The next output is always the smallest of the k current heads, and only the popped list's head advances, so the frontier never exceeds k nodes.",
+            "Flattening all values and sorting is O(n log n); repeated pairwise merging is O(n log k) with a different constant; a FIFO queue would emit head order, not sorted order."),
+        HeapEntry(
+            typeof(FindMedianFromDataStreamSolution),
+            "Max-heap of the lower half and min-heap of the upper half, rebalanced to differ by at most one",
+            "Read the median from the roots of two balanced halves",
+            "O(log n) add, O(1) find, O(n) space",
+            "The median sits between the largest lower-half value and smallest upper-half value, so balanced heaps expose both roots without sorting the stream.",
+            "Re-sorting a list per query is O(n log n) per query; an ordered multiset with rank queries also works but carries tree nodes."),
+        HeapEntry(
+            typeof(TaskSchedulerSolution),
+            "Max-heap of remaining task counts and a cooldown queue that returns tasks when eligible",
+            "Simulate and minimize distance between equal tasks with a cooldown",
+            "O(T) time, O(alphabet) space for T schedule ticks",
+            "At each tick the most frequent ready task should run first so the long-count task is not stranded; the cooldown queue enforces eligibility.",
+            "The idle-slot formula computes the same minimum directly from the maximum frequency and its ties; rescanning all task counts each tick is O(ticks × alphabet)."),
     ];
 
     internal static ProblemSpecialization? Of(Type solutionType) =>
