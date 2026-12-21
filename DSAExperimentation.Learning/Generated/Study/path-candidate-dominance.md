@@ -24,6 +24,10 @@ group under the concept's variations, each named for the order it keeps.
 
 - [Closest Prime Numbers in Range](https://leetcode.com/problems/closest-prime-numbers-in-range/) · [study page](../Problems/closest-prime-numbers-in-range.md)
 
+### Ancestor-path directions
+
+- [Step-By-Step Directions From a Binary Tree Node to Another](https://leetcode.com/problems/step-by-step-directions-from-a-binary-tree-node-to-another/) · [study page](../Problems/step-by-step-directions-from-a-binary-tree-node-to-another.md)
+
 ### ATM denomination withdrawal
 
 - [Design an ATM Machine](https://leetcode.com/problems/design-an-atm-machine/) · [study page](../Problems/design-an-atm-machine.md)
@@ -714,6 +718,14 @@ group under the concept's variations, each named for the order it keeps.
 - [Max Chunks To Make Sorted](https://leetcode.com/problems/max-chunks-to-make-sorted/) · [study page](../Problems/max-chunks-to-make-sorted.md)
 - [Split the Array to Make Coprime Products](https://leetcode.com/problems/split-the-array-to-make-coprime-products/) · [study page](../Problems/split-the-array-to-make-coprime-products.md)
 - [The Number of Weak Characters in the Game](https://leetcode.com/problems/the-number-of-weak-characters-in-the-game/) · [study page](../Problems/the-number-of-weak-characters-in-the-game.md)
+
+### Sweep-line area bisection
+
+- [Separate Squares II](https://leetcode.com/problems/separate-squares-ii/) · [study page](../Problems/separate-squares-ii.md)
+
+### Sweep-line union area
+
+- [Rectangle Area II](https://leetcode.com/problems/rectangle-area-ii/) · [study page](../Problems/rectangle-area-ii.md)
 
 ### Symmetric boundary spans
 

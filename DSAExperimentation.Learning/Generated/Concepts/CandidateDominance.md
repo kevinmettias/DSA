@@ -183,6 +183,12 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= left <= right <= 10^6
   - `ClosestPrimesBySieve` [no role] — judged 95, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+### Ancestor-path directions
+
+- **[Step-By-Step Directions From a Binary Tree Node to Another](../Problems/step-by-step-directions-from-a-binary-tree-node-to-another.md)** (`step-by-step-directions-from-a-binary-tree-node-to-another`)
+  - constraints: The number of nodes in the tree is n.; 2 <= n <= 10^5; 1 <= Node.val <= n; All the values in the tree are unique.; 1 <= startValue, destValue <= n; startValue != destValue
+  - `GetDirectionsByLowestCommonAncestorPaths` [no role] — judged 73, differential 0, execution only 0, not applicable 0, skipped 11, failed 0
+
 ### Axis-interval overlap check
 
 - **[Rectangle Overlap](../Problems/rectangle-overlap.md)** (`rectangle-overlap`)
@@ -1430,6 +1436,18 @@ strategies whose code reaches it, or both.
 - **[The Number of Weak Characters in the Game](../Problems/the-number-of-weak-characters-in-the-game.md)** (`the-number-of-weak-characters-in-the-game`)
   - constraints: 2 <= properties.length <= 10^5; properties[i].length == 2; 1 <= attacki, defensei <= 10^5
   - `NumberOfWeakCharactersBySortThenScan` [no role] — judged 98, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+### Sweep-line area bisection
+
+- **[Separate Squares II](../Problems/separate-squares-ii.md)** (`separate-squares-ii`)
+  - constraints: 1 <= squares.length <= 5 * 10^4; squares[i] = [xi, yi, li]; squares[i].length == 3; 0 <= xi, yi <= 10^9; 1 <= li <= 10^9; The total area of all the squares will not exceed 10^15.
+  - `MinYByEventSweep` [no role] — judged 92, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+### Sweep-line union area
+
+- **[Rectangle Area II](../Problems/rectangle-area-ii.md)** (`rectangle-area-ii`)
+  - constraints: 1 <= rectangles.length <= 200; rectanges[i].length == 4; 0 <= xi1, yi1, xi2, yi2 <= 10^9; xi1 <= xi2; yi1 <= yi2; All rectangles have non zero area.
+  - `TotalAreaBySweepLine` [no role] — judged 104, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Symmetric boundary spans
 

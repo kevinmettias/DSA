@@ -1088,6 +1088,9 @@ using DSAExperimentation.LeetCode.Solutions.RandomPickWithBlacklist;
 using DSAExperimentation.LeetCode.Solutions.RightTriangles;
 using DSAExperimentation.LeetCode.Solutions.SpiralMatrixIII;
 using DSAExperimentation.LeetCode.Solutions.SpiralMatrixIV;
+using DSAExperimentation.LeetCode.Solutions.RectangleAreaII;
+using DSAExperimentation.LeetCode.Solutions.SeparateSquaresII;
+using DSAExperimentation.LeetCode.Solutions.StepByStepDirectionsFromABinaryTreeNodeToAnother;
 
 namespace DSAExperimentation.Learning.Model;
 
@@ -2191,5 +2194,8 @@ internal static class CuratedProblems
         typeof(RightTrianglesSolution),
         typeof(SpiralMatrixIIISolution),
         typeof(SpiralMatrixIVSolution),
+        typeof(RectangleAreaIISolution),
+        typeof(SeparateSquaresIISolution),
+        typeof(StepByStepDirectionsFromABinaryTreeNodeToAnotherSolution),
     ];
 }

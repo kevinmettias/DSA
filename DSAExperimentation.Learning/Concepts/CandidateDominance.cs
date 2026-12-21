@@ -1290,4 +1290,25 @@ internal sealed record CandidateDominance : Concept
         Title = "Growing-stride spiral walk",
         Change = "a walk moves in alternating horizontal and vertical strides of increasing length, emitting visited cells within the grid bounds",
     };
+
+    public static Variation SweepLineUnionArea { get; } = new()
+    {
+        Concept = typeof(CandidateDominance),
+        Title = "Sweep-line union area",
+        Change = "rectangle edge events are swept by x-coordinate while an active y-interval union measures covered height between consecutive events",
+    };
+
+    public static Variation SweepLineAreaBisection { get; } = new()
+    {
+        Concept = typeof(CandidateDominance),
+        Title = "Sweep-line area bisection",
+        Change = "squares are swept by x to compute covered width as a function of y, and binary search finds the horizontal line halving total area",
+    };
+
+    public static Variation AncestorPathDirections { get; } = new()
+    {
+        Concept = typeof(CandidateDominance),
+        Title = "Ancestor-path directions",
+        Change = "root-to-node paths locate the lowest common ancestor, and directions from start up to it then down to destination form the route",
+    };
 }

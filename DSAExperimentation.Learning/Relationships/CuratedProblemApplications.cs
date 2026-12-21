@@ -1088,6 +1088,9 @@ using DSAExperimentation.LeetCode.Solutions.RandomPickWithBlacklist;
 using DSAExperimentation.LeetCode.Solutions.RightTriangles;
 using DSAExperimentation.LeetCode.Solutions.SpiralMatrixIII;
 using DSAExperimentation.LeetCode.Solutions.SpiralMatrixIV;
+using DSAExperimentation.LeetCode.Solutions.RectangleAreaII;
+using DSAExperimentation.LeetCode.Solutions.SeparateSquaresII;
+using DSAExperimentation.LeetCode.Solutions.StepByStepDirectionsFromABinaryTreeNodeToAnother;
 using DSAExperimentation.Learning.Concepts;
 using DSAExperimentation.Learning.Model;
 
@@ -3626,6 +3629,12 @@ internal static class CuratedProblemApplications
         "DSAExperimentation.LeetCode.Solutions/SpiralMatrixIII/SpiralMatrixIIISolution.cs";
     private const string SpiralFillSource =
         "DSAExperimentation.LeetCode.Solutions/SpiralMatrixIV/SpiralMatrixIVSolution.cs";
+    private const string RectangleAreaIISource =
+        "DSAExperimentation.LeetCode.Solutions/RectangleAreaII/RectangleAreaIISolution.cs";
+    private const string SeparateSquaresSource =
+        "DSAExperimentation.LeetCode.Solutions/SeparateSquaresII/SeparateSquaresIISolution.cs";
+    private const string TreeDirectionsSource =
+        "DSAExperimentation.LeetCode.Solutions/StepByStepDirectionsFromABinaryTreeNodeToAnother/StepByStepDirectionsFromABinaryTreeNodeToAnotherSolution.cs";
 
     internal static IReadOnlyList<Relationship> All { get; } =
     [
@@ -9599,6 +9608,22 @@ internal static class CuratedProblemApplications
             typeof(CandidateDominance),
             CandidateDominance.SpiralBoundaryWalk,
             SpiralFillSource),
+        Relationship.ReducesTo(
+            (typeof(RectangleAreaIISolution), nameof(RectangleAreaIISolution.TotalAreaBySweepLine)),
+            typeof(CandidateDominance),
+            CandidateDominance.SweepLineUnionArea,
+            RectangleAreaIISource),
+        Relationship.ReducesTo(
+            (typeof(SeparateSquaresIISolution), nameof(SeparateSquaresIISolution.MinYByEventSweep)),
+            typeof(CandidateDominance),
+            CandidateDominance.SweepLineAreaBisection,
+            SeparateSquaresSource),
+        Relationship.ReducesTo(
+            (typeof(StepByStepDirectionsFromABinaryTreeNodeToAnotherSolution),
+                nameof(StepByStepDirectionsFromABinaryTreeNodeToAnotherSolution.GetDirectionsByLowestCommonAncestorPaths)),
+            typeof(CandidateDominance),
+            CandidateDominance.AncestorPathDirections,
+            TreeDirectionsSource),
     ];
 
     private static Relationship Memoized(

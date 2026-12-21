@@ -1100,6 +1100,9 @@ using DSAExperimentation.LeetCode.Solutions.RandomPickWithBlacklist;
 using DSAExperimentation.LeetCode.Solutions.RightTriangles;
 using DSAExperimentation.LeetCode.Solutions.SpiralMatrixIII;
 using DSAExperimentation.LeetCode.Solutions.SpiralMatrixIV;
+using DSAExperimentation.LeetCode.Solutions.RectangleAreaII;
+using DSAExperimentation.LeetCode.Solutions.SeparateSquaresII;
+using DSAExperimentation.LeetCode.Solutions.StepByStepDirectionsFromABinaryTreeNodeToAnother;
 
 namespace DSAExperimentation.Learning.Model;
 
@@ -8629,6 +8632,27 @@ internal static class ProblemSpecializations
             "O(rows × cols + list length) time, O(rows × cols) space",
             "Spiral filling follows the same shrinking-boundary order as spiral traversal, so advancing the list pointer while filling boundary cells visits every required position once.",
             "Tracking visited cells or direction vectors adds state; boundary shrinking directly limits each side's fill range."),
+        CandidateDominanceEntry(
+            typeof(RectangleAreaIISolution),
+            "Sweep rectangle x-edge events while maintaining the union length of active y-intervals, or compress coordinates and sum covered cell areas",
+            "Compute the total area covered by a union of axis-aligned rectangles",
+            "O(n log n + n × events) sweep-line time, O(n) space",
+            "Between consecutive x-events the active rectangle set is constant, so its y-union length times the x-slab width contributes exactly the newly covered area.",
+            "Grid painting is O(area) and infeasible for large coordinates; coordinate compression is simpler but potentially quadratic in unique coordinates."),
+        CandidateDominanceEntry(
+            typeof(SeparateSquaresIISolution),
+            "Sweep square events by x to compute the covered horizontal width at any y, then binary search for the y where area above equals area below",
+            "Find the horizontal line that divides the total area of non-overlapping squares into equal halves",
+            "O(n log n log range) time with event sweep and bisection, O(n) space",
+            "The covered width as a function of y is piecewise linear, so prefix area can be evaluated at any y and bisection finds the midpoint.",
+            "Computing prefix areas by direct simulation is too slow; sorting event y-coordinates and integrating piecewise-linear widths avoids bisection but needs careful handling of overlapping intervals."),
+        CandidateDominanceEntry(
+            typeof(StepByStepDirectionsFromABinaryTreeNodeToAnotherSolution),
+            "Find root-to-node paths for start and destination, locate the lowest common ancestor, and output upward steps from start followed by downward directions to destination",
+            "Return the step directions from one tree node to another as a path string",
+            "O(n) time, O(h) space",
+            "The unique tree path between two nodes goes up from the start to their lowest common ancestor and then down to the destination, which root paths expose directly.",
+            "Searching both directions with BFS can revisit subtrees; computing parent pointers from the root finds the ancestor in one traversal."),
         BoundaryEntry(
             typeof(HouseRobberIVSolution),
             "Binary search the smallest capability cap for which a greedy left-to-right scan can choose at least requiredHouseCount non-adjacent affordable houses",

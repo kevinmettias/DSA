@@ -301,6 +301,7 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Random Pick with Blacklist](random-pick-with-blacklist.md) — Implement uniform random selection of an integer in a range excluding a blacklist
 - [Reaching Points](reaching-points.md) — Decide whether target coordinates can be reached from start coordinates by summing moves
 - [Rectangle Area](rectangle-area.md) — Compute the total area covered by two axis-aligned rectangles
+- [Rectangle Area II](rectangle-area-ii.md) — Compute the total area covered by a union of axis-aligned rectangles
 - [Rectangle Overlap](rectangle-overlap.md) — Decide whether two axis-aligned rectangles overlap with positive area
 - [Relative Sort Array](relative-sort-array.md) — Sort arr1 relative to the order given by arr2 with remaining values ascending
 - [Remove Duplicate Letters](remove-duplicate-letters.md) — Build the lexicographically smallest subsequence containing every distinct letter once
@@ -326,6 +327,7 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Robot Return to Origin](robot-return-to-origin.md) — Decide whether a robot executing the move string returns to the origin
 - [Rotate Image](rotate-image.md) — Rotate an n×n matrix 90 degrees clockwise in place
 - [Rotate List](rotate-list.md) — Rotate a linked list to the right by k positions
+- [Separate Squares II](separate-squares-ii.md) — Find the horizontal line that divides the total area of non-overlapping squares into equal halves
 - [Set Matrix Zeroes](set-matrix-zeroes.md) — Set entire rows and columns to zero whenever a cell is zero
 - [Shift 2D Grid](shift-2d-grid.md) — Shift a 2D grid right by k positions with row wraparound
 - [Shortest Subarray with Sum at Least K](shortest-subarray-with-sum-at-least-k.md) — Find the shortest subarray reaching the target sum even with negative elements
@@ -348,6 +350,7 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Split Linked List in Parts](split-linked-list-in-parts.md) — Split a linked list into k consecutive parts as evenly sized as possible
 - [Split the Array to Make Coprime Products](split-the-array-to-make-coprime-products.md) — Find the earliest split whose two side products share no common prime factor
 - [Stamping The Sequence](stamping-the-sequence.md) — Find the sequence of stamp placements that builds a target string from an empty string
+- [Step-By-Step Directions From a Binary Tree Node to Another](step-by-step-directions-from-a-binary-tree-node-to-another.md) — Return the step directions from one tree node to another as a path string
 - [Steps to Make Array Non-decreasing](steps-to-make-array-non-decreasing.md) — Count rounds until every element has no greater element immediately to its left
 - [Subarray With Elements Greater Than Varying Threshold](subarray-with-elements-greater-than-varying-threshold.md) — Find a subarray whose minimum exceeds threshold divided by its length
 - [Sum of Subarray Minimums](sum-of-subarray-minimums.md) — Sum the minimum of every subarray modulo a prime
@@ -2036,6 +2039,7 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Reconstruct Itinerary](reconstruct-itinerary.md) (`reconstruct-itinerary`) · takes [Frontier exploration](../Concepts/FrontierExploration.md) / Depth order
 - [Recover Binary Search Tree](recover-binary-search-tree.md) (`recover-binary-search-tree`) · takes [Binary-tree fold](../Concepts/BinaryTreeFold.md) / In-order projection
 - [Rectangle Area](rectangle-area.md) (`rectangle-area`) · takes [Candidate dominance](../Concepts/CandidateDominance.md) / Inclusion-exclusion area
+- [Rectangle Area II](rectangle-area-ii.md) (`rectangle-area-ii`) · takes [Candidate dominance](../Concepts/CandidateDominance.md) / Sweep-line union area
 - [Rectangle Overlap](rectangle-overlap.md) (`rectangle-overlap`) · takes [Candidate dominance](../Concepts/CandidateDominance.md) / Axis-interval overlap check
 - [Redundant Connection](redundant-connection.md) (`redundant-connection`) · takes [Equivalence partition](../Concepts/PartitionMaintenance.md) / Dense identities
 - [Redundant Connection II](redundant-connection-ii.md) (`redundant-connection-ii`) · takes [Equivalence partition](../Concepts/PartitionMaintenance.md) / Dense identities
@@ -2098,6 +2102,7 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Second Minimum Time to Reach Destination](second-minimum-time-to-reach-destination.md) (`second-minimum-time-to-reach-destination`) · takes [Frontier exploration](../Concepts/FrontierExploration.md) / Level order
 - [Select Cells in Grid With Maximum Score](select-cells-in-grid-with-maximum-score.md) (`select-cells-in-grid-with-maximum-score`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Selling Pieces of Wood](selling-pieces-of-wood.md) (`selling-pieces-of-wood`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
+- [Separate Squares II](separate-squares-ii.md) (`separate-squares-ii`) · takes [Candidate dominance](../Concepts/CandidateDominance.md) / Sweep-line area bisection
 - [Sequentially Ordinal Rank Tracker](sequentially-ordinal-rank-tracker.md) (`sequentially-ordinal-rank-tracker`) · takes [Priority queue](../Concepts/PriorityQueue.md) / Two-sided balance
 - [Serialize and Deserialize Binary Tree](serialize-and-deserialize-binary-tree.md) (`serialize-and-deserialize-binary-tree`) · takes [Binary-tree fold](../Concepts/BinaryTreeFold.md) / Serialization round trip
 - [Serialize and Deserialize BST](serialize-and-deserialize-bst.md) (`serialize-and-deserialize-bst`) · takes [Binary-tree fold](../Concepts/BinaryTreeFold.md) / Serialization round trip
@@ -2160,6 +2165,7 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Sqrt(x)](sqrtx.md) (`sqrtx`) · takes [Monotone boundary search](../Concepts/MonotoneBoundarySearch.md) / Implicit numeric range
 - [Stamping The Sequence](stamping-the-sequence.md) (`stamping-the-sequence`) · takes [Candidate dominance](../Concepts/CandidateDominance.md) / Reverse stamp elimination
 - [Statistics from a Large Sample](statistics-from-a-large-sample.md) (`statistics-from-a-large-sample`) · takes [Prefix difference](../Concepts/PrefixDifference.md) / Prefix totals
+- [Step-By-Step Directions From a Binary Tree Node to Another](step-by-step-directions-from-a-binary-tree-node-to-another.md) (`step-by-step-directions-from-a-binary-tree-node-to-another`) · takes [Candidate dominance](../Concepts/CandidateDominance.md) / Ancestor-path directions
 - [Steps to Make Array Non-decreasing](steps-to-make-array-non-decreasing.md) (`steps-to-make-array-non-decreasing`) · takes [Candidate dominance](../Concepts/CandidateDominance.md) / Next-greater resolution
 - [Stickers to Spell Word](stickers-to-spell-word.md) (`stickers-to-spell-word`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Stock Price Fluctuation ](stock-price-fluctuation.md) (`stock-price-fluctuation`) · takes [Priority queue](../Concepts/PriorityQueue.md) / Lazy removal
