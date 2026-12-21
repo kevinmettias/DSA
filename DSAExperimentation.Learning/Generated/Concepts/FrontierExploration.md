@@ -364,6 +364,12 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= x, y, target <= 10^3
   - `CanMeasureWaterByDepthFirstSearch` [no role] — judged 184, differential 1, execution only 0, not applicable 0, skipped 7, failed 0
 
+### Furthest-reach bound
+
+- **[Jump Game](../Problems/jump-game.md)** (`jump-game`)
+  - constraints: 1 <= nums.length <= 10^4; 0 <= nums[i] <= 10^5
+  - `CanJumpByGreedyFarthestReach` [no role] — judged 66, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 ### Level order
 
 - **[01 Matrix](../Problems/01-matrix.md)** (`01-matrix`)
@@ -434,6 +440,10 @@ strategies whose code reaches it, or both.
   - constraints: n == quiet.length; 1 <= n <= 500; 0 <= quiet[i] < n; All the values of quiet are unique.; 0 <= richer.length <= n * (n - 1) / 2; 0 <= ai, bi < n; ai != bi; All the pairs of richer are unique.; The observations in richer are all logically consistent.
   - `QuietestByTopologicalDpPass` [no role] — judged 93, differential 0, execution only 0, not applicable 0, skipped 7, failed 0
 
+- **[Matrix Cells in Distance Order](../Problems/matrix-cells-in-distance-order.md)** (`matrix-cells-in-distance-order`)
+  - constraints: 1 <= rows, cols <= 100; 0 <= rCenter < rows; 0 <= cCenter < cols
+  - `AllCellsDistOrderByGridBfs` [no role] — judged 73, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 - **[Minimum Genetic Mutation](../Problems/minimum-genetic-mutation.md)** (`minimum-genetic-mutation`)
   - constraints: 0 <= bank.length <= 10; startGene.length == endGene.length == bank[i].length == 8; startGene, endGene, and bank[i] consist of only the characters ['A', 'C', 'G', 'T'].
   - `MinMutationByReduceGraph` [no role] — judged 58, differential 0, execution only 0, not applicable 0, skipped 23, failed 0
@@ -490,6 +500,10 @@ strategies whose code reaches it, or both.
   - constraints: 2 <= n <= 10^4; n - 1 <= edges.length <= min(2 * 10^4, n * (n - 1) / 2); edges[i].length == 2; 1 <= ui, vi <= n; ui != vi; There are no duplicate edges.; Each vertex can be reached directly or indirectly from every other vertex.; 1 <= time, change <= 10^3
   - `SecondMinimumTimeByQueueFrontier` [no role] — judged 84, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+- **[Shortest Distance to Target String in a Circular Array](../Problems/shortest-distance-to-target-string-in-a-circular-array.md)** (`shortest-distance-to-target-string-in-a-circular-array`)
+  - constraints: 1 <= words.length <= 100; 1 <= words[i].length <= 100; words[i] and target consist of only lowercase English letters.; 0 <= startIndex < words.length
+  - `ClosestTargetByReduceGraph` [no role] — judged 247, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 - **[Shortest Path Visiting All Nodes](../Problems/shortest-path-visiting-all-nodes.md)** (`shortest-path-visiting-all-nodes`)
   - constraints: n == graph.length; 1 <= n <= 12; 0 <= graph[i].length < n; graph[i] does not contain i.; If graph[a] contains b, then graph[b] contains a.; The input graph is always connected.
   - `ShortestPathLengthByMutationQueue` [no role] — judged 52, differential 0, execution only 0, not applicable 0, skipped 11, failed 0
@@ -501,6 +515,10 @@ strategies whose code reaches it, or both.
 - **[Sliding Puzzle](../Problems/sliding-puzzle.md)** (`sliding-puzzle`)
   - constraints: board.length == 2; board[i].length == 3; 0 <= board[i][j] <= 5; Each value board[i][j] is unique.
   - `MinMovesByReduceGraph` [no role] — judged 78, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Smallest Integer Divisible by K](../Problems/smallest-integer-divisible-by-k.md)** (`smallest-integer-divisible-by-k`)
+  - constraints: 1 <= k <= 10^5
+  - `SmallestRepunitLengthByReduceGraph` [no role] — judged 70, differential 0, execution only 0, not applicable 0, skipped 20, failed 0
 
 - **[Sort Items by Groups Respecting Dependencies](../Problems/sort-items-by-groups-respecting-dependencies.md)** (`sort-items-by-groups-respecting-dependencies`)
   - constraints: 1 <= m <= n <= 3 * 10^4; group.length == beforeItems.length == n; -1 <= group[i] <= m - 1; 0 <= beforeItems[i].length <= n - 1; 0 <= beforeItems[i][j] <= n - 1; i != beforeItems[i][j]; beforeItems[i] does not contain duplicates elements.
@@ -531,6 +549,10 @@ strategies whose code reaches it, or both.
 - **[Find the Duplicate Number](../Problems/find-the-duplicate-number.md)** (`find-the-duplicate-number`)
   - constraints: 1 <= n <= 10^5; nums.length == n + 1; 1 <= nums[i] <= n; All the integers in nums appear only once except for precisely one integer which appears two or more times.
   - `FindDuplicateByCycleDetection` [no role] — judged 77, differential 0, execution only 0, not applicable 0, skipped 10, failed 0
+
+- **[Happy Number](../Problems/happy-number.md)** (`happy-number`)
+  - constraints: 1 <= n <= 2^31 - 1
+  - `IsHappyByFloydCycleDetection` [no role] — judged 53, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Linked List Cycle](../Problems/linked-list-cycle.md)** (`linked-list-cycle`)
   - constraints: The number of the nodes in the list is in the range [0, 10^4].; -10^5 <= Node.val <= 10^5; pos is -1 or a valid index in the linked-list.

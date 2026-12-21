@@ -65,4 +65,22 @@ internal sealed record PrefixDifference : Concept
         Title = "Balance-depth scan",
         Change = "a running open-minus-close balance tracks current nesting depth, and its high-water mark is the deepest nesting reached",
     };
+
+    // At each candidate position the prefix total so far is compared with the remaining
+    // suffix total, and the split qualities decide whether the position satisfies the rule.
+    public static Variation BalanceSplitScan { get; } = new()
+    {
+        Concept = typeof(PrefixDifference),
+        Title = "Balance-split scan",
+        Change = "a running prefix total is compared with total minus prefix at each candidate position, so the balance of the two sides decides its validity",
+    };
+
+    // Summing only positive consecutive differences accumulates every independent upward
+    // movement between adjacent entries.
+    public static Variation PositiveRiseAccumulation { get; } = new()
+    {
+        Concept = typeof(PrefixDifference),
+        Title = "Positive-rise accumulation",
+        Change = "positive differences between consecutive entries are summed independently, capturing each upward movement as a separate gain",
+    };
 }

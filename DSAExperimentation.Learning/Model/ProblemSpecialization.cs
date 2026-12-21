@@ -800,6 +800,18 @@ using DSAExperimentation.LeetCode.Solutions.SearchA2DMatrixII;
 using DSAExperimentation.LeetCode.Solutions.FindPositiveIntegerSolutionForAGivenEquation;
 using DSAExperimentation.LeetCode.Solutions.MinStack;
 using DSAExperimentation.LeetCode.Solutions.PrisonCellsAfterNDays;
+using DSAExperimentation.LeetCode.Solutions.CheckIfAWordOccursAsAPrefixOfAnyWordInASentence;
+using DSAExperimentation.LeetCode.Solutions.ValidateStackSequences;
+using DSAExperimentation.LeetCode.Solutions.HappyNumber;
+using DSAExperimentation.LeetCode.Solutions.MakeArrayElementsEqualToZero;
+using DSAExperimentation.LeetCode.Solutions.ShortestDistanceToTargetStringInACircularArray;
+using DSAExperimentation.LeetCode.Solutions.SmallestIntegerDivisibleByK;
+using DSAExperimentation.LeetCode.Solutions.MatrixCellsInDistanceOrder;
+using DSAExperimentation.LeetCode.Solutions.StringTransformation;
+using DSAExperimentation.LeetCode.Solutions.CountAlmostEqualPairsII;
+using DSAExperimentation.LeetCode.Solutions.JumpGame;
+using DSAExperimentation.LeetCode.Solutions.BestTimeToBuyAndSellStockII;
+using DSAExperimentation.LeetCode.Solutions.StoneGameVI;
 
 namespace DSAExperimentation.Learning.Model;
 
@@ -6233,6 +6245,89 @@ internal static class ProblemSpecializations
             "O(min(N, stateSpace)) time, O(stateSpace) space",
             "The transition is deterministic on a small finite state space, so some state must repeat; once a cycle is found the remaining steps reduce modulo its period.",
             "Simulating day by day is O(N) and infeasible for large N; cycle detection by pointer speeds cannot skip efficiently without mapping states to days."),
+        TrieEntry(
+            typeof(CheckIfAWordOccursAsAPrefixOfAnyWordInASentenceSolution),
+            "Insert each candidate word into a packed-slot lowercase trie and query whether the prefix exists along a downward walk",
+            "Find the 1-indexed position of the first word in a sentence starting with a search prefix"),
+        BacktrackingEntry(
+            typeof(ValidateStackSequencesSolution),
+            "Treat each push/pop interleaving as a choice; pop when the stack top matches the next expected output, or push the next input and undo on failure",
+            "Decide whether some interleaving of push and pop operations can produce a given output sequence",
+            "O(2^n) worst case time, O(n) recursion depth",
+            "The push/pop schedule is a sequence of binary choices with stack state restored by push/pop undo, so backtracking enumerates every legal schedule and stops at the first success.",
+            "Greedily pushing and draining whenever the top matches is O(n) and never needs undo; the backtracking arm is the exponential baseline."),
+        FrontierEntry(
+            typeof(HappyNumberSolution),
+            "Walk the implicit functional chain number -> digit-square-sum with tortoise and hare pointers; meeting before 1 proves a cycle and an unhappy number",
+            "Decide whether repeatedly replacing a number by its digit-square sum reaches 1",
+            "O(log n) steps per number transformation, O(1) space",
+            "The digit-square sum is a deterministic successor function, so repeated values form a cycle; two pointers at different speeds detect that cycle without storing visited values.",
+            "Recording visited values in a hash set needs O(n) space; simulating a fixed bound works only if the cycle set is known."),
+        PrefixEntry(
+            typeof(MakeArrayElementsEqualToZeroSolution),
+            "Sweep left to right accumulating prefix mass and compare it with total minus prefix at every zero position to count valid directions",
+            "Count zero-index direction choices whose bouncing walk reduces every array element to zero",
+            "Running prefix mass compared against total mass",
+            "O(n) time, O(1) space",
+            "A walk starting at a zero always finishes clearing both sides exactly when the left and right mass are equal or differ by one, so a single prefix sum tests every candidate zero.",
+            "Simulating the walk for every zero position and direction is O(n^2); recomputing left/right sums per zero without a running prefix is also quadratic."),
+        FrontierEntry(
+            typeof(ShortestDistanceToTargetStringInACircularArraySolution),
+            "Model each array index as a node with edges to its two circular neighbors and take the BFS distance from startIndex to the nearest target node",
+            "Find the fewest circular steps from a start index to any index holding the target word",
+            "O(n) time, O(n) space",
+            "The circle is an unweighted graph whose breadth-first distances from the start are exactly the shortest step counts in either direction, including wraparound.",
+            "A linear scan computes min(diff, n - diff) for each matching index in O(n) time and O(1) space; BFS is the general graph shape."),
+        FrontierEntry(
+            typeof(SmallestIntegerDivisibleByKSolution),
+            "Treat remainders modulo k as nodes with edge r -> (r*10 + 1) mod k and find the BFS distance from remainder 1 to remainder 0",
+            "Find the length of the shortest repunit divisible by k, or report none",
+            "O(k) time, O(k) space",
+            "Appending a '1' digit advances the remainder deterministically, so the shortest repunit is the shortest path in the remainder graph and BFS both finds it and proves unreachability.",
+            "Updating a single remainder for k steps is O(k) time and O(1) space because the remainder must repeat; graph BFS materializes the same walk."),
+        FrontierEntry(
+            typeof(MatrixCellsInDistanceOrderSolution),
+            "Run breadth-first distance traversal from the center cell over the open grid so each cell receives its Manhattan layer, then order cells by that distance",
+            "List every matrix cell sorted by Manhattan distance from a center cell",
+            "O(rows × cols) time, O(rows × cols) space",
+            "On an unobstructed grid every edge changes Manhattan distance by one, so BFS layers from the center are exactly increasing Manhattan distance.",
+            "Computing |r-rCenter|+|c-cCenter| per cell and sorting is O(n log n); bucket-sorting by distance is O(n)."),
+        SuffixIndexEntry(
+            typeof(StringTransformationSolution),
+            "Build the Z-array over the pattern followed by each rotation window of source + source[..^1] to count matching rotation positions in linear time",
+            "Count the rotation positions of a string that spell a target, then apply the closed-form walk count",
+            "O(n) time, O(n) space",
+            "Every length-n window of source + source[..^1] is a rotation, and the Z-function reports at every position the longest prefix match with the pattern, so all rotation matches are counted in one linear scan.",
+            "Comparing every rotation character by character is O(n^2); KMP prefix matching also finds the same matches in linear time with a failure table."),
+        BacktrackingEntry(
+            typeof(CountAlmostEqualPairsIISolution),
+            "For each pair, search digit-swap choices up to a budget of two with choose and undo on the two padded digit arrays, stopping at the first match",
+            "Count pairs of numbers that can be made equal using at most two digit swaps total",
+            "O(n^2 × width^2) time, O(width) recursion depth per pair",
+            "The swap budget is tiny, so exploring up to two swap choices per pair with undo visits every reachable rearrangement and stops as soon as the target arrangement appears.",
+            "Materializing every one- and two-swap string per pair is O(width^4); a canonical mask hash of reachable variants could batch pairs."),
+        FrontierEntry(
+            typeof(JumpGameSolution),
+            "Track the furthest index reachable so far while scanning; each reachable index extends the frontier by its jump length, and failure occurs when the next index lies beyond it",
+            "Decide whether index 0 can reach the last index by jumping within the allowed step lengths",
+            "O(n) time, O(1) space",
+            "Reachable indices form a contiguous prefix of the array, so the frontier is summarized by its furthest reachable endpoint and one scan suffices.",
+            "Marking every reachable index from every reachable position is O(n^2); a stack or queue exploration repeats states the greedy reach avoids."),
+        PrefixEntry(
+            typeof(BestTimeToBuyAndSellStockIISolution),
+            "Sum every positive difference between consecutive daily prices, since each upward day-to-day move can be captured as its own trade",
+            "Maximize stock profit with unlimited transactions under a single-share holding limit",
+            "Running previous-price positive difference sum",
+            "O(n) time, O(1) space",
+            "With unlimited transactions, a local decline can be avoided and each ascent contributes exactly its adjacent price increase, so summing positive deltas equals the optimal profit.",
+            "Recursive buy/sell-or-skip enumeration is exponential; dynamic programming over holding/flat states is O(n) but carries unnecessary state."),
+        AdversarialEntry(
+            typeof(StoneGameVISolution),
+            "Sort stones by the combined value aliceValues + bobValues descending, then credit stones to Alice and Bob in alternating turn order and compare scores",
+            "Determine the winner of a stone-taking game where each stone has different value to each player",
+            "O(n log n) time, O(n) space",
+            "A stone's combined value is what the taker gains plus what the opponent loses, so both players agree on the same descending order and optimal play reduces to alternating picks.",
+            "Game-tree minimax over subsets is exponential; sorting by either player's own values alone ignores denial of the opponent's gains."),
     ];
 
     internal static ProblemSpecialization? Of(Type solutionType) =>

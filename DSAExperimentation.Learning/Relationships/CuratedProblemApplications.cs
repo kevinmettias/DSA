@@ -788,6 +788,18 @@ using DSAExperimentation.LeetCode.Solutions.SearchA2DMatrixII;
 using DSAExperimentation.LeetCode.Solutions.FindPositiveIntegerSolutionForAGivenEquation;
 using DSAExperimentation.LeetCode.Solutions.MinStack;
 using DSAExperimentation.LeetCode.Solutions.PrisonCellsAfterNDays;
+using DSAExperimentation.LeetCode.Solutions.CheckIfAWordOccursAsAPrefixOfAnyWordInASentence;
+using DSAExperimentation.LeetCode.Solutions.ValidateStackSequences;
+using DSAExperimentation.LeetCode.Solutions.HappyNumber;
+using DSAExperimentation.LeetCode.Solutions.MakeArrayElementsEqualToZero;
+using DSAExperimentation.LeetCode.Solutions.ShortestDistanceToTargetStringInACircularArray;
+using DSAExperimentation.LeetCode.Solutions.SmallestIntegerDivisibleByK;
+using DSAExperimentation.LeetCode.Solutions.MatrixCellsInDistanceOrder;
+using DSAExperimentation.LeetCode.Solutions.StringTransformation;
+using DSAExperimentation.LeetCode.Solutions.CountAlmostEqualPairsII;
+using DSAExperimentation.LeetCode.Solutions.JumpGame;
+using DSAExperimentation.LeetCode.Solutions.BestTimeToBuyAndSellStockII;
+using DSAExperimentation.LeetCode.Solutions.StoneGameVI;
 using DSAExperimentation.Learning.Concepts;
 using DSAExperimentation.Learning.Model;
 
@@ -2726,6 +2738,30 @@ internal static class CuratedProblemApplications
         "DSAExperimentation.LeetCode.Solutions/MinStack/MinStackSolution.cs";
     private const string PrisonCellsSource =
         "DSAExperimentation.LeetCode.Solutions/PrisonCellsAfterNDays/PrisonCellsAfterNDaysSolution.cs";
+    private const string PrefixWordSource =
+        "DSAExperimentation.LeetCode.Solutions/CheckIfAWordOccursAsAPrefixOfAnyWordInASentence/CheckIfAWordOccursAsAPrefixOfAnyWordInASentenceSolution.cs";
+    private const string ValidateStackSource =
+        "DSAExperimentation.LeetCode.Solutions/ValidateStackSequences/ValidateStackSequencesSolution.cs";
+    private const string HappyNumberSource =
+        "DSAExperimentation.LeetCode.Solutions/HappyNumber/HappyNumberSolution.cs";
+    private const string EqualZeroSource =
+        "DSAExperimentation.LeetCode.Solutions/MakeArrayElementsEqualToZero/MakeArrayElementsEqualToZeroSolution.cs";
+    private const string CircularTargetSource =
+        "DSAExperimentation.LeetCode.Solutions/ShortestDistanceToTargetStringInACircularArray/ShortestDistanceToTargetStringInACircularArraySolution.cs";
+    private const string RepunitSource =
+        "DSAExperimentation.LeetCode.Solutions/SmallestIntegerDivisibleByK/SmallestIntegerDivisibleByKSolution.cs";
+    private const string MatrixCellsSource =
+        "DSAExperimentation.LeetCode.Solutions/MatrixCellsInDistanceOrder/MatrixCellsInDistanceOrderSolution.cs";
+    private const string StringTransformationSource =
+        "DSAExperimentation.LeetCode.Solutions/StringTransformation/StringTransformationSolution.cs";
+    private const string AlmostEqualPairsIISource =
+        "DSAExperimentation.LeetCode.Solutions/CountAlmostEqualPairsII/CountAlmostEqualPairsIISolution.cs";
+    private const string JumpGameSource =
+        "DSAExperimentation.LeetCode.Solutions/JumpGame/JumpGameSolution.cs";
+    private const string StockIISource =
+        "DSAExperimentation.LeetCode.Solutions/BestTimeToBuyAndSellStockII/BestTimeToBuyAndSellStockIISolution.cs";
+    private const string StoneGameVISource =
+        "DSAExperimentation.LeetCode.Solutions/StoneGameVI/StoneGameVISolution.cs";
 
     internal static IReadOnlyList<Relationship> All { get; } =
     [
@@ -6999,6 +7035,75 @@ internal static class CuratedProblemApplications
             typeof(FrontierExploration),
             FrontierExploration.StateCycleSkip,
             PrisonCellsSource),
+        Relationship.ReducesTo(
+            (typeof(CheckIfAWordOccursAsAPrefixOfAnyWordInASentenceSolution),
+                nameof(CheckIfAWordOccursAsAPrefixOfAnyWordInASentenceSolution.IndexOfPrefixWordByTriePerWord)),
+            typeof(PrefixKeyIndex),
+            PrefixKeyIndex.PackedSlots,
+            PrefixWordSource),
+        Relationship.ReducesTo(
+            (typeof(ValidateStackSequencesSolution),
+                nameof(ValidateStackSequencesSolution.IsValidByBacktrackingSearch)),
+            typeof(BacktrackingSearch),
+            BacktrackingSearch.FirstSolution,
+            ValidateStackSource),
+        Relationship.ReducesTo(
+            (typeof(HappyNumberSolution), nameof(HappyNumberSolution.IsHappyByFloydCycleDetection)),
+            typeof(FrontierExploration),
+            FrontierExploration.PointerCycleDetection,
+            HappyNumberSource),
+        Relationship.ReducesTo(
+            (typeof(MakeArrayElementsEqualToZeroSolution),
+                nameof(MakeArrayElementsEqualToZeroSolution.CountValidSelectionsByPrefixSumBalance)),
+            typeof(PrefixDifference),
+            PrefixDifference.BalanceSplitScan,
+            EqualZeroSource),
+        Relationship.ReducesTo(
+            (typeof(ShortestDistanceToTargetStringInACircularArraySolution),
+                nameof(ShortestDistanceToTargetStringInACircularArraySolution.ClosestTargetByReduceGraph)),
+            typeof(FrontierExploration),
+            FrontierExploration.LevelOrder,
+            CircularTargetSource),
+        Relationship.ReducesTo(
+            (typeof(SmallestIntegerDivisibleByKSolution),
+                nameof(SmallestIntegerDivisibleByKSolution.SmallestRepunitLengthByReduceGraph)),
+            typeof(FrontierExploration),
+            FrontierExploration.LevelOrder,
+            RepunitSource),
+        Relationship.ReducesTo(
+            (typeof(MatrixCellsInDistanceOrderSolution),
+                nameof(MatrixCellsInDistanceOrderSolution.AllCellsDistOrderByGridBfs)),
+            typeof(FrontierExploration),
+            FrontierExploration.LevelOrder,
+            MatrixCellsSource),
+        Relationship.ReducesTo(
+            (typeof(StringTransformationSolution),
+                nameof(StringTransformationSolution.NumberOfWaysByZFunction)),
+            typeof(SuffixTextIndex),
+            SuffixTextIndex.ZFunctionPrefixMatch,
+            StringTransformationSource),
+        Relationship.ReducesTo(
+            (typeof(CountAlmostEqualPairsIISolution),
+                nameof(CountAlmostEqualPairsIISolution.CountByBoundedSwapBacktrack)),
+            typeof(BacktrackingSearch),
+            BacktrackingSearch.FirstSolution,
+            AlmostEqualPairsIISource),
+        Relationship.ReducesTo(
+            (typeof(JumpGameSolution), nameof(JumpGameSolution.CanJumpByGreedyFarthestReach)),
+            typeof(FrontierExploration),
+            FrontierExploration.FurthestReachBound,
+            JumpGameSource),
+        Relationship.ReducesTo(
+            (typeof(BestTimeToBuyAndSellStockIISolution),
+                nameof(BestTimeToBuyAndSellStockIISolution.MaxProfitByGreedyAscent)),
+            typeof(PrefixDifference),
+            PrefixDifference.PositiveRiseAccumulation,
+            StockIISource),
+        Relationship.ReducesTo(
+            (typeof(StoneGameVISolution), nameof(StoneGameVISolution.WinnerByMergeSortGreedy)),
+            typeof(AdversarialSearch),
+            AdversarialSearch.SortedTurnGreedy,
+            StoneGameVISource),
     ];
 
     private static Relationship Memoized(

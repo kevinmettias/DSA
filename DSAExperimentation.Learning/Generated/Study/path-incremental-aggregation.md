@@ -117,9 +117,17 @@ the partials it stores.
 
 - [Maximum Nesting Depth of the Parentheses](https://leetcode.com/problems/maximum-nesting-depth-of-the-parentheses/) · [study page](../Problems/maximum-nesting-depth-of-the-parentheses.md)
 
+### Balance-split scan
+
+- [Make Array Elements Equal to Zero](https://leetcode.com/problems/make-array-elements-equal-to-zero/) · [study page](../Problems/make-array-elements-equal-to-zero.md)
+
 ### Event-sweep delta totals
 
 - [My Calendar III](https://leetcode.com/problems/my-calendar-iii/) · [study page](../Problems/my-calendar-iii.md)
+
+### Positive-rise accumulation
+
+- [Best Time to Buy and Sell Stock II](https://leetcode.com/problems/best-time-to-buy-and-sell-stock-ii/) · [study page](../Problems/best-time-to-buy-and-sell-stock-ii.md)
 
 ### Prefix totals
 

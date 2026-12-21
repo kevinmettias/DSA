@@ -416,6 +416,10 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= n <= 1000
   - `ConstructByPrunedBacktracking` [no role] — judged 8, differential 0, execution only 0, not applicable 0, skipped 50, failed 0
 
+- **[Count Almost Equal Pairs II](../Problems/count-almost-equal-pairs-ii.md)** (`count-almost-equal-pairs-ii`)
+  - constraints: 2 <= nums.length <= 5000; 1 <= nums[i] < 10^7
+  - `CountByBoundedSwapBacktrack` [no role] — judged 123, differential 0, execution only 0, not applicable 0, skipped 5, failed 0
+
 - **[Cracking the Safe](../Problems/cracking-the-safe.md)** (`cracking-the-safe`)
   - constraints: 1 <= n <= 4; 1 <= k <= 10; 1 <= k^n <= 4096
   - `CrackSafeByBacktrackEngine` [no role] — judged 19, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
@@ -439,6 +443,10 @@ strategies whose code reaches it, or both.
 - **[Permutation Sequence](../Problems/permutation-sequence.md)** (`permutation-sequence`)
   - constraints: 1 <= n <= 9; 1 <= k <= n!
   - `GetPermutationByBacktrackEnumeration` [no role] — judged 56, differential 0, execution only 0, not applicable 0, skipped 2, failed 0
+
+- **[Validate Stack Sequences](../Problems/validate-stack-sequences.md)** (`validate-stack-sequences`)
+  - constraints: 1 <= pushed.length <= 1000; 0 <= pushed[i] <= 1000; All the elements of pushed are unique.; popped.length == pushed.length; popped is a permutation of pushed.
+  - `IsValidByBacktrackingSearch` [no role] — judged 101, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Word Search](../Problems/word-search.md)** (`word-search`)
   - constraints: m == board.length; n = board[i].length; 1 <= m, n <= 6; 1 <= word.length <= 15; board and word consists of only lowercase and uppercase English letters.

@@ -40,6 +40,10 @@ applications group under each concept's variations, named for the search each pa
 
 - [Remove Colored Pieces if Both Neighbors are the Same Color](https://leetcode.com/problems/remove-colored-pieces-if-both-neighbors-are-the-same-color/) · [study page](../Problems/remove-colored-pieces-if-both-neighbors-are-the-same-color.md)
 
+### Sorted-turn greedy
+
+- [Stone Game VI](https://leetcode.com/problems/stone-game-vi/) · [study page](../Problems/stone-game-vi.md)
+
 ### Window pruning
 
 - none

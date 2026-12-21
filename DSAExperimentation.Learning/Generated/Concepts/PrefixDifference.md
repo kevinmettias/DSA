@@ -239,11 +239,23 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= s.length <= 100; s consists of digits 0-9 and characters '+', '-', '*', '/', '(', and ')'.; It is guaranteed that parentheses expression s is a VPS.
   - `MaxDepthByRunningCounter` [no role] — judged 90, differential 0, execution only 0, not applicable 0, skipped 11, failed 0
 
+### Balance-split scan
+
+- **[Make Array Elements Equal to Zero](../Problems/make-array-elements-equal-to-zero.md)** (`make-array-elements-equal-to-zero`)
+  - constraints: 1 <= nums.length <= 100; 0 <= nums[i] <= 100; There is at least one element i where nums[i] == 0.
+  - `CountValidSelectionsByPrefixSumBalance` [no role] — judged 115, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
+
 ### Event-sweep delta totals
 
 - **[My Calendar III](../Problems/my-calendar-iii.md)** (`my-calendar-iii`)
   - constraints: 0 <= startTime < endTime <= 10^9; At most 400 calls will be made to book.
   - `CreateByHashMapMergeSortSweep` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+### Positive-rise accumulation
+
+- **[Best Time to Buy and Sell Stock II](../Problems/best-time-to-buy-and-sell-stock-ii.md)** (`best-time-to-buy-and-sell-stock-ii`)
+  - constraints: 1 <= prices.length <= 3 * 10^4; 0 <= prices[i] <= 10^4
+  - `MaxProfitByGreedyAscent` [no role] — judged 120, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Prefix totals
 

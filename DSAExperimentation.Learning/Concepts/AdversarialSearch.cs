@@ -95,4 +95,13 @@ internal sealed record AdversarialSearch : Concept
         Title = "Candidate-pool elimination",
         Change = "each query reply eliminates every candidate whose score against the guess differs, shrinking the consistent pool until the hidden state is identified",
     };
+
+    // Items are sorted by their combined value to both players, then claimed alternately;
+    // taking the largest swing first is optimal for both and collapses the game to a scan.
+    public static Variation SortedTurnGreedy { get; } = new()
+    {
+        Concept = typeof(AdversarialSearch),
+        Title = "Sorted-turn greedy",
+        Change = "items are sorted by the combined value their owner would gain and their opponent would be denied, then claimed alternately in that order",
+    };
 }

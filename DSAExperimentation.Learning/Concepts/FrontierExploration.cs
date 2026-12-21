@@ -82,4 +82,13 @@ internal sealed record FrontierExploration : Concept
         Title = "State cycle skip",
         Change = "a deterministic state walk records when each state was first seen, and a repeated state collapses the remaining steps modulo the cycle length",
     };
+
+    // Reachability over a sequence of jump intervals needs only the furthest index reachable
+    // so far, so one scan extends the reachable frontier and stops when a gap is unbridgeable.
+    public static Variation FurthestReachBound { get; } = new()
+    {
+        Concept = typeof(FrontierExploration),
+        Title = "Furthest-reach bound",
+        Change = "each reachable index extends the furthest reachable position, and the scan succeeds only if the frontier never falls short of the next index",
+    };
 }

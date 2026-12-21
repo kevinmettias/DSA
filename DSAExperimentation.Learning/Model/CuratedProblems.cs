@@ -788,6 +788,18 @@ using DSAExperimentation.LeetCode.Solutions.SearchA2DMatrixII;
 using DSAExperimentation.LeetCode.Solutions.FindPositiveIntegerSolutionForAGivenEquation;
 using DSAExperimentation.LeetCode.Solutions.MinStack;
 using DSAExperimentation.LeetCode.Solutions.PrisonCellsAfterNDays;
+using DSAExperimentation.LeetCode.Solutions.CheckIfAWordOccursAsAPrefixOfAnyWordInASentence;
+using DSAExperimentation.LeetCode.Solutions.ValidateStackSequences;
+using DSAExperimentation.LeetCode.Solutions.HappyNumber;
+using DSAExperimentation.LeetCode.Solutions.MakeArrayElementsEqualToZero;
+using DSAExperimentation.LeetCode.Solutions.ShortestDistanceToTargetStringInACircularArray;
+using DSAExperimentation.LeetCode.Solutions.SmallestIntegerDivisibleByK;
+using DSAExperimentation.LeetCode.Solutions.MatrixCellsInDistanceOrder;
+using DSAExperimentation.LeetCode.Solutions.StringTransformation;
+using DSAExperimentation.LeetCode.Solutions.CountAlmostEqualPairsII;
+using DSAExperimentation.LeetCode.Solutions.JumpGame;
+using DSAExperimentation.LeetCode.Solutions.BestTimeToBuyAndSellStockII;
+using DSAExperimentation.LeetCode.Solutions.StoneGameVI;
 
 namespace DSAExperimentation.Learning.Model;
 
@@ -1591,5 +1603,17 @@ internal static class CuratedProblems
         typeof(FindPositiveIntegerSolutionForAGivenEquationSolution),
         typeof(MinStackSolution),
         typeof(PrisonCellsAfterNDaysSolution),
+        typeof(CheckIfAWordOccursAsAPrefixOfAnyWordInASentenceSolution),
+        typeof(ValidateStackSequencesSolution),
+        typeof(HappyNumberSolution),
+        typeof(MakeArrayElementsEqualToZeroSolution),
+        typeof(ShortestDistanceToTargetStringInACircularArraySolution),
+        typeof(SmallestIntegerDivisibleByKSolution),
+        typeof(MatrixCellsInDistanceOrderSolution),
+        typeof(StringTransformationSolution),
+        typeof(CountAlmostEqualPairsIISolution),
+        typeof(JumpGameSolution),
+        typeof(BestTimeToBuyAndSellStockIISolution),
+        typeof(StoneGameVISolution),
     ];
 }

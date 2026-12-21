@@ -309,6 +309,10 @@ strategies whose code reaches it, or both.
 
 ### Packed slots
 
+- **[Check If a Word Occurs As a Prefix of Any Word in a Sentence](../Problems/check-if-a-word-occurs-as-a-prefix-of-any-word-in-a-sentence.md)** (`check-if-a-word-occurs-as-a-prefix-of-any-word-in-a-sentence`)
+  - constraints: 1 <= sentence.length <= 100; 1 <= searchWord.length <= 10; sentence consists of lowercase English letters and spaces.; searchWord consists of lowercase English letters.
+  - `IndexOfPrefixWordByTriePerWord` [no role] — judged 169, differential 0, execution only 0, not applicable 0, skipped 3, failed 0
+
 - **[Count Prefix and Suffix Pairs II](../Problems/count-prefix-and-suffix-pairs-ii.md)** (`count-prefix-and-suffix-pairs-ii`)
   - constraints: 1 <= words.length <= 10^5; 1 <= words[i].length <= 10^5; words[i] consists only of lowercase English letters.; The sum of the lengths of all words[i] does not exceed 5 * 10^5.
   - `CountPairsByLowercaseTrie` [no role] — judged 69, differential 0, execution only 0, not applicable 0, skipped 0, failed 0

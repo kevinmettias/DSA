@@ -40,6 +40,7 @@ structure it uses.
 
 ### Packed slots
 
+- [Check If a Word Occurs As a Prefix of Any Word in a Sentence](https://leetcode.com/problems/check-if-a-word-occurs-as-a-prefix-of-any-word-in-a-sentence/) · [study page](../Problems/check-if-a-word-occurs-as-a-prefix-of-any-word-in-a-sentence.md)
 - [Count Prefix and Suffix Pairs II](https://leetcode.com/problems/count-prefix-and-suffix-pairs-ii/) · [study page](../Problems/count-prefix-and-suffix-pairs-ii.md)
 - [Counting Words With a Given Prefix](https://leetcode.com/problems/counting-words-with-a-given-prefix/) · [study page](../Problems/counting-words-with-a-given-prefix.md)
 - [Delete Duplicate Folders in System](https://leetcode.com/problems/delete-duplicate-folders-in-system/) · [study page](../Problems/delete-duplicate-folders-in-system.md)
@@ -152,6 +153,7 @@ structure it uses.
 - [Minimum Time to Revert Word to Initial State I](https://leetcode.com/problems/minimum-time-to-revert-word-to-initial-state-i/) · [study page](../Problems/minimum-time-to-revert-word-to-initial-state-i.md)
 - [Minimum Time to Revert Word to Initial State II](https://leetcode.com/problems/minimum-time-to-revert-word-to-initial-state-ii/) · [study page](../Problems/minimum-time-to-revert-word-to-initial-state-ii.md)
 - [Number of Subarrays That Match a Pattern II](https://leetcode.com/problems/number-of-subarrays-that-match-a-pattern-ii/) · [study page](../Problems/number-of-subarrays-that-match-a-pattern-ii.md)
+- [String Transformation](https://leetcode.com/problems/string-transformation/) · [study page](../Problems/string-transformation.md)
 - [Sum of Scores of Built Strings](https://leetcode.com/problems/sum-of-scores-of-built-strings/) · [study page](../Problems/sum-of-scores-of-built-strings.md)
 
 ## Practice

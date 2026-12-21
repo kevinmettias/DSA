@@ -50,6 +50,10 @@ it keeps.
 - [Valid Arrangement of Pairs](https://leetcode.com/problems/valid-arrangement-of-pairs/) · [study page](../Problems/valid-arrangement-of-pairs.md)
 - [Water and Jug Problem](https://leetcode.com/problems/water-and-jug-problem/) · [study page](../Problems/water-and-jug-problem.md)
 
+### Furthest-reach bound
+
+- [Jump Game](https://leetcode.com/problems/jump-game/) · [study page](../Problems/jump-game.md)
+
 ### Level order
 
 - [01 Matrix](https://leetcode.com/problems/01-matrix/) · [study page](../Problems/01-matrix.md)
@@ -69,6 +73,7 @@ it keeps.
 - [Jump Game VII](https://leetcode.com/problems/jump-game-vii/) · [study page](../Problems/jump-game-vii.md)
 - [Largest Color Value in a Directed Graph](https://leetcode.com/problems/largest-color-value-in-a-directed-graph/) · [study page](../Problems/largest-color-value-in-a-directed-graph.md)
 - [Loud and Rich](https://leetcode.com/problems/loud-and-rich/) · [study page](../Problems/loud-and-rich.md)
+- [Matrix Cells in Distance Order](https://leetcode.com/problems/matrix-cells-in-distance-order/) · [study page](../Problems/matrix-cells-in-distance-order.md)
 - [Minimum Genetic Mutation](https://leetcode.com/problems/minimum-genetic-mutation/) · [study page](../Problems/minimum-genetic-mutation.md)
 - [Minimum Height Trees](https://leetcode.com/problems/minimum-height-trees/) · [study page](../Problems/minimum-height-trees.md)
 - [Minimum Moves to Reach Target in Grid](https://leetcode.com/problems/minimum-moves-to-reach-target-in-grid/) · [study page](../Problems/minimum-moves-to-reach-target-in-grid.md)
@@ -83,9 +88,11 @@ it keeps.
 - [Remove Invalid Parentheses](https://leetcode.com/problems/remove-invalid-parentheses/) · [study page](../Problems/remove-invalid-parentheses.md)
 - [Rotting Oranges](https://leetcode.com/problems/rotting-oranges/) · [study page](../Problems/rotting-oranges.md)
 - [Second Minimum Time to Reach Destination](https://leetcode.com/problems/second-minimum-time-to-reach-destination/) · [study page](../Problems/second-minimum-time-to-reach-destination.md)
+- [Shortest Distance to Target String in a Circular Array](https://leetcode.com/problems/shortest-distance-to-target-string-in-a-circular-array/) · [study page](../Problems/shortest-distance-to-target-string-in-a-circular-array.md)
 - [Shortest Path Visiting All Nodes](https://leetcode.com/problems/shortest-path-visiting-all-nodes/) · [study page](../Problems/shortest-path-visiting-all-nodes.md)
 - [Shortest Path in Binary Matrix](https://leetcode.com/problems/shortest-path-in-binary-matrix/) · [study page](../Problems/shortest-path-in-binary-matrix.md)
 - [Sliding Puzzle](https://leetcode.com/problems/sliding-puzzle/) · [study page](../Problems/sliding-puzzle.md)
+- [Smallest Integer Divisible by K](https://leetcode.com/problems/smallest-integer-divisible-by-k/) · [study page](../Problems/smallest-integer-divisible-by-k.md)
 - [Sort Items by Groups Respecting Dependencies](https://leetcode.com/problems/sort-items-by-groups-respecting-dependencies/) · [study page](../Problems/sort-items-by-groups-respecting-dependencies.md)
 - [Strange Printer II](https://leetcode.com/problems/strange-printer-ii/) · [study page](../Problems/strange-printer-ii.md)
 - [Surrounded Regions](https://leetcode.com/problems/surrounded-regions/) · [study page](../Problems/surrounded-regions.md)
@@ -96,6 +103,7 @@ it keeps.
 ### Pointer cycle detection
 
 - [Find the Duplicate Number](https://leetcode.com/problems/find-the-duplicate-number/) · [study page](../Problems/find-the-duplicate-number.md)
+- [Happy Number](https://leetcode.com/problems/happy-number/) · [study page](../Problems/happy-number.md)
 - [Linked List Cycle](https://leetcode.com/problems/linked-list-cycle/) · [study page](../Problems/linked-list-cycle.md)
 - [Linked List Cycle II](https://leetcode.com/problems/linked-list-cycle-ii/) · [study page](../Problems/linked-list-cycle-ii.md)
 

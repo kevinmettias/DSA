@@ -451,6 +451,10 @@ strategies whose code reaches it, or both.
   - constraints: 2 <= n == nums.length <= 10^6; 1 <= nums[i] <= 10^9; 1 <= m == pattern.length < n; -1 <= pattern[i] <= 1
   - `CountMatchesByZFunction` [no role] — judged 109, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+- **[String Transformation](../Problems/string-transformation.md)** (`string-transformation`)
+  - constraints: 2 <= s.length <= 5 * 10^5; 1 <= k <= 10^15; s.length == t.length; s and t consist of only lowercase English alphabets.
+  - `NumberOfWaysByZFunction` [no role] — judged 59, differential 0, execution only 0, not applicable 0, skipped 26, failed 0
+
 - **[Sum of Scores of Built Strings](../Problems/sum-of-scores-of-built-strings.md)** (`sum-of-scores-of-built-strings`)
   - constraints: 1 <= s.length <= 10^5; s consists of lowercase English letters.
   - `SumScoresByZFunction` [no role] — judged 123, differential 0, execution only 0, not applicable 0, skipped 0, failed 0

@@ -63,12 +63,14 @@ it uses.
 ### First solution
 
 - [Beautiful Array](https://leetcode.com/problems/beautiful-array/) · [study page](../Problems/beautiful-array.md)
+- [Count Almost Equal Pairs II](https://leetcode.com/problems/count-almost-equal-pairs-ii/) · [study page](../Problems/count-almost-equal-pairs-ii.md)
 - [Cracking the Safe](https://leetcode.com/problems/cracking-the-safe/) · [study page](../Problems/cracking-the-safe.md)
 - [Distribute Repeating Integers](https://leetcode.com/problems/distribute-repeating-integers/) · [study page](../Problems/distribute-repeating-integers.md)
 - [Matchsticks to Square](https://leetcode.com/problems/matchsticks-to-square/) · [study page](../Problems/matchsticks-to-square.md)
 - [Partition Array into Two Equal Product Subsets](https://leetcode.com/problems/partition-array-into-two-equal-product-subsets/) · [study page](../Problems/partition-array-into-two-equal-product-subsets.md)
 - [Partition to K Equal Sum Subsets](https://leetcode.com/problems/partition-to-k-equal-sum-subsets/) · [study page](../Problems/partition-to-k-equal-sum-subsets.md)
 - [Permutation Sequence](https://leetcode.com/problems/permutation-sequence/) · [study page](../Problems/permutation-sequence.md)
+- [Validate Stack Sequences](https://leetcode.com/problems/validate-stack-sequences/) · [study page](../Problems/validate-stack-sequences.md)
 - [Word Search](https://leetcode.com/problems/word-search/) · [study page](../Problems/word-search.md)
 
 ### Submask enumeration

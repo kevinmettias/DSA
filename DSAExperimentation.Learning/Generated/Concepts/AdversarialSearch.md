@@ -471,6 +471,12 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= colors.length <= 10^5; colors consists of only the letters 'A' and 'B'
   - `CanAliceWinByRunLengthCounting` [no role] — judged 182, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+### Sorted-turn greedy
+
+- **[Stone Game VI](../Problems/stone-game-vi.md)** (`stone-game-vi`)
+  - constraints: n == aliceValues.length == bobValues.length; 1 <= n <= 10^5; 1 <= aliceValues[i], bobValues[i] <= 100
+  - `WinnerByMergeSortGreedy` [no role] — judged 96, differential 0, execution only 0, not applicable 0, skipped 3, failed 0
+
 ## Proposed applications
 
 - none
