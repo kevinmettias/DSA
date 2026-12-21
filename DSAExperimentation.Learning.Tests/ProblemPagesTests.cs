@@ -131,6 +131,19 @@ public sealed partial class ProblemPagesTests
     }
 
     [Fact]
+    public void Specializations_UsingPrefixDifferenceChain_AreOnlyImmutableRangeQueries()
+    {
+        var expected = new[] { "RangeSumQuery2DImmutable", "RangeSumQueryImmutable" };
+        var actual = ProblemSpecializations.All
+            .Where(entry => entry.SharedComputation == "Prefix-difference range queries over group-valued sequences")
+            .Select(entry => entry.Solution.Name.Replace("Solution", string.Empty, StringComparison.Ordinal))
+            .OrderBy(name => name, StringComparer.Ordinal)
+            .ToArray();
+
+        Assert.Equal(expected.OrderBy(name => name, StringComparer.Ordinal).ToArray(), actual);
+    }
+
+    [Fact]
     public void Specializations_UsingSuffixIndexDefaults_AreOnlySuffixIndexProblems()
     {
         var suffixRepresentation = "Sorted suffix array with LCP, or reversed-word trie";
