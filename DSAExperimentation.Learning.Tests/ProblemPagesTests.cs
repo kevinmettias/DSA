@@ -91,6 +91,7 @@ public sealed partial class ProblemPagesTests
         var byName = ProblemSpecializations.All.ToDictionary(entry => entry.Solution.Name, StringComparer.Ordinal);
 
         Assert.Equal("Bounded integer arithmetic and enumeration", byName["PowerOfTwoSolution"].SharedComputation);
+        Assert.Equal("Binary representation with bitwise pattern test", byName["PowerOfTwoSolution"].Representation);
         Assert.Equal("Bounded integer arithmetic and enumeration", byName["NumberOf1BitsSolution"].SharedComputation);
         Assert.Equal("Bounded integer arithmetic and enumeration", byName["AddBinarySolution"].SharedComputation);
         Assert.Equal("Running prefix-state accumulation and difference scanning", byName["SubarraySumEqualsKSolution"].SharedComputation);
