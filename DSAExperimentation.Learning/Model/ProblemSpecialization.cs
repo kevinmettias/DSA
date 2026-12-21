@@ -39,6 +39,13 @@ using DSAExperimentation.LeetCode.Solutions.SoupServings;
 using DSAExperimentation.LeetCode.Solutions.StickersToSpellWord;
 using DSAExperimentation.LeetCode.Solutions.StoneGameIII;
 using DSAExperimentation.LeetCode.Solutions.WordBreakII;
+using DSAExperimentation.LeetCode.Solutions.CapacityToShipPackagesWithinDDays;
+using DSAExperimentation.LeetCode.Solutions.FindFirstAndLastPositionOfElementInSortedArray;
+using DSAExperimentation.LeetCode.Solutions.FirstBadVersion;
+using DSAExperimentation.LeetCode.Solutions.KokoEatingBananas;
+using DSAExperimentation.LeetCode.Solutions.SearchInsertPosition;
+using DSAExperimentation.LeetCode.Solutions.SplitArrayLargestSum;
+using DSAExperimentation.LeetCode.Solutions.SqrtX;
 using DSAExperimentation.LeetCode.Solutions.HouseRobberIII;
 using DSAExperimentation.LeetCode.Solutions.HouseRobberV;
 using DSAExperimentation.LeetCode.Solutions.CountingWordsWithAGivenPrefix;
@@ -109,6 +116,8 @@ internal static class ProblemSpecializations
         "Trie-indexed prefix lookups over string keys";
     private const string PriorityOrderedExtractionChain =
         "Priority-ordered extraction over a dynamic candidate set";
+    private const string MonotoneBoundaryChain =
+        "Monotone boundary search over a predicate-shaped ordered domain";
 
     private const string ComputationalModel = "Dependency evaluation";
     private const string MathematicalOperation = "Structural fold";
@@ -369,6 +378,41 @@ internal static class ProblemSpecializations
             "O((n + k) log n) time, O(n) space",
             "Capital only grows, so affordability is monotone: a min-heap by capital reveals each newly affordable project once, and a max-heap by profit picks the best among all affordable projects each round.",
             "Projects sorted by capital once, with a per-round scan of affordable profits, also work at O(n log n + k n); the per-round best candidate is a selection scan; a FIFO queue takes projects in capital order rather than profit order and leaves capital smaller."),
+        BoundaryEntry(
+            typeof(SearchInsertPositionSolution),
+            "First index with nums[i] >= target",
+            "Find the insertion index of a target in a sorted array",
+            "O(log n) time, O(1) space"),
+        BoundaryEntry(
+            typeof(FindFirstAndLastPositionOfElementInSortedArraySolution),
+            "Lower bound of target and lower bound of target + 1 minus one",
+            "Run the boundary twice to bracket both ends of a value's range",
+            "O(log n) time, O(1) space"),
+        BoundaryEntry(
+            typeof(SqrtXSolution),
+            "Largest x with x × x <= n",
+            "Search an implicit integer range for the square-root floor",
+            "O(log n) time, O(1) space"),
+        BoundaryEntry(
+            typeof(FirstBadVersionSolution),
+            "First version where isBadVersion returns true",
+            "Search an implicit version range for the first bad release",
+            "O(log n) time, O(1) space"),
+        BoundaryEntry(
+            typeof(KokoEatingBananasSolution),
+            "Smallest k with total hours at rate k <= h",
+            "Search a rate range whose feasibility test sums pile hours",
+            "O(n log max(piles)) time, O(1) space"),
+        BoundaryEntry(
+            typeof(CapacityToShipPackagesWithinDDaysSolution),
+            "Smallest capacity whose greedy-day count fits within days",
+            "Search a capacity range whose feasibility test simulates loading in order",
+            "O(n log sum(weights)) time, O(1) space"),
+        BoundaryEntry(
+            typeof(SplitArrayLargestSumSolution),
+            "Smallest largest subarray sum achievable with at most k contiguous parts",
+            "Search a sum range whose feasibility test greedily counts segments",
+            "O(n log sum(nums)) time, O(1) space"),
     ];
 
     internal static ProblemSpecialization? Of(Type solutionType) =>
@@ -445,4 +489,24 @@ internal static class ProblemSpecializations
             change,
             whyTheStructureFits,
             alternativesAndMismatches);
+
+    private static ProblemSpecialization BoundaryEntry(
+        Type solutionType,
+        string algebra,
+        string change,
+        string complexity) =>
+        new(
+            solutionType,
+            MonotoneBoundaryChain,
+            "Monotone predicate search",
+            "Boundary search",
+            "Monotone predicate over an ordered domain",
+            "One false-to-true transition",
+            algebra,
+            "Index range with a midpoint probe",
+            "Narrow a guard while lo < hi by probing mid",
+            "Linear scan of the domain, explicit sequence when predicate is computed, separate feasibility oracle",
+            "Hand-written midpoint binary search loop",
+            complexity,
+            change);
 }

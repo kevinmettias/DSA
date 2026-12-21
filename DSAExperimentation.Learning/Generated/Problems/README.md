@@ -58,6 +58,16 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Word Break](word-break.md) — Decide whether a string splits into dictionary words
 - [Word Break II](word-break-ii.md) — Enumerate all segmentations instead of deciding whether one exists
 
+### Monotone boundary search over a predicate-shaped ordered domain
+
+- [Capacity To Ship Packages Within D Days](capacity-to-ship-packages-within-d-days.md) — Search a capacity range whose feasibility test simulates loading in order
+- [Find First and Last Position of Element in Sorted Array](find-first-and-last-position-of-element-in-sorted-array.md) — Run the boundary twice to bracket both ends of a value's range
+- [First Bad Version](first-bad-version.md) — Search an implicit version range for the first bad release
+- [Koko Eating Bananas](koko-eating-bananas.md) — Search a rate range whose feasibility test sums pile hours
+- [Search Insert Position](search-insert-position.md) — Find the insertion index of a target in a sorted array
+- [Split Array Largest Sum](split-array-largest-sum.md) — Search a sum range whose feasibility test greedily counts segments
+- [Sqrt(x)](sqrtx.md) — Search an implicit integer range for the square-root floor
+
 ### Priority-ordered extraction over a dynamic candidate set
 
 - [IPO](ipo.md) — Unlock newly affordable projects each round and take the most profitable
