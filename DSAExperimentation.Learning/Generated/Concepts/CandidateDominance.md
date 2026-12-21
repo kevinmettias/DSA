@@ -165,7 +165,39 @@ strategies whose code reaches it, or both.
 
 ## Problems
 
-- none
+### Paired extrema
+
+- **[Continuous Subarrays](../Problems/continuous-subarrays.md)** (`continuous-subarrays`)
+  - constraints: 1 <= nums.length <= 10^5; 1 <= nums[i] <= 10^9
+  - `CountContinuousSubarraysByMonotonicDeques` [no role] — judged 191, differential 0, execution only 0, not applicable 0, skipped 12, failed 0
+
+- **[Longest Continuous Subarray With Absolute Diff Less Than or Equal to Limit](../Problems/longest-continuous-subarray-with-absolute-diff-less-than-or-equal-to-limit.md)** (`longest-continuous-subarray-with-absolute-diff-less-than-or-equal-to-limit`)
+  - constraints: 1 <= nums.length <= 10^5; 1 <= nums[i] <= 10^9; 0 <= limit <= 10^9
+  - `LongestSubarrayByMonotonicDeques` [no role] — judged 174, differential 0, execution only 0, not applicable 0, skipped 6, failed 0
+
+### Window maximum
+
+- **[Constrained Subsequence Sum](../Problems/constrained-subsequence-sum.md)** (`constrained-subsequence-sum`)
+  - constraints: 1 <= k <= nums.length <= 10^5; -10^4 <= nums[i] <= 10^4
+  - `MaxSumByMonotonicDeque` [no role] — judged 110, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
+
+- **[Jump Game VI](../Problems/jump-game-vi.md)** (`jump-game-vi`)
+  - constraints: 1 <= nums.length, k <= 10^5; -10^4 <= nums[i] <= 10^4
+  - `MaxResultByMonotonicDeque` [no role] — judged 90, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Max Value of Equation](../Problems/max-value-of-equation.md)** (`max-value-of-equation`)
+  - constraints: 2 <= points.length <= 10^5; points[i].length == 2; -10^8 <= xi, yi <= 10^8; 0 <= k <= 2 * 10^8; xi < xj for all 1 <= i < j <= points.length; xi form a strictly increasing sequence.
+  - `FindMaxValueOfEquationByMonotonicDeque` [no role] — judged 105, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
+
+- **[Sliding Window Maximum](../Problems/sliding-window-maximum.md)** (`sliding-window-maximum`)
+  - constraints: 1 <= nums.length <= 10^5; -10^4 <= nums[i] <= 10^4; 1 <= k <= nums.length
+  - `MaxSlidingWindowByMonotonicDeque` [no role] — judged 102, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+### Window minimum
+
+- **[Shortest Subarray with Sum at Least K](../Problems/shortest-subarray-with-sum-at-least-k.md)** (`shortest-subarray-with-sum-at-least-k`)
+  - constraints: 1 <= nums.length <= 10^5; -10^5 <= nums[i] <= 10^5; 1 <= k <= 10^9
+  - `ShortestSubarrayByMonotonicDeque` [no role] — judged 112, differential 0, execution only 0, not applicable 0, skipped 3, failed 0
 
 ## Proposed applications
 

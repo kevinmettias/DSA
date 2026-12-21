@@ -176,6 +176,13 @@ using DSAExperimentation.LeetCode.Solutions.MakeArrayNonDecreasing;
 using DSAExperimentation.LeetCode.Solutions.MaximumNumberOfMovesToKillAllPawns;
 using DSAExperimentation.LeetCode.Solutions.NumberOfWaysToReorderArrayToGetSameBST;
 using DSAExperimentation.LeetCode.Solutions.TheEarliestAndLatestRoundsWherePlayersCompete;
+using DSAExperimentation.LeetCode.Solutions.ConstrainedSubsequenceSum;
+using DSAExperimentation.LeetCode.Solutions.ContinuousSubarrays;
+using DSAExperimentation.LeetCode.Solutions.JumpGameVI;
+using DSAExperimentation.LeetCode.Solutions.LongestContinuousSubarrayWithAbsoluteDiffLessThanOrEqualToLimit;
+using DSAExperimentation.LeetCode.Solutions.MaxValueOfEquation;
+using DSAExperimentation.LeetCode.Solutions.ShortestSubarrayWithSumAtLeastK;
+using DSAExperimentation.LeetCode.Solutions.SlidingWindowMaximum;
 using DSAExperimentation.LeetCode.Solutions.IPO;
 using DSAExperimentation.LeetCode.Solutions.KClosestPointsToOrigin;
 using DSAExperimentation.LeetCode.Solutions.KthLargestElement;
@@ -395,5 +402,12 @@ internal static class CuratedProblems
         typeof(MaximumNumberOfMovesToKillAllPawnsSolution),
         typeof(NumberOfWaysToReorderArrayToGetSameBSTSolution),
         typeof(TheEarliestAndLatestRoundsWherePlayersCompeteSolution),
+        typeof(SlidingWindowMaximumSolution),
+        typeof(ShortestSubarrayWithSumAtLeastKSolution),
+        typeof(MaxValueOfEquationSolution),
+        typeof(ConstrainedSubsequenceSumSolution),
+        typeof(JumpGameVISolution),
+        typeof(LongestContinuousSubarrayWithAbsoluteDiffLessThanOrEqualToLimitSolution),
+        typeof(ContinuousSubarraysSolution),
     ];
 }

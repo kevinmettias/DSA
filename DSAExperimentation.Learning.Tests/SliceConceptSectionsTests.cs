@@ -16,6 +16,7 @@ public sealed partial class SliceConceptSectionsTests
                 "Answer search over an integer range",
                 "Backtracking search",
                 "Binary-tree fold",
+                "Candidate dominance",
                 "DAG fold",
                 "Exact cover search",
                 "Frontier exploration",

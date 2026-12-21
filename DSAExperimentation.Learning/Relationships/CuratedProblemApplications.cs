@@ -176,6 +176,13 @@ using DSAExperimentation.LeetCode.Solutions.MakeArrayNonDecreasing;
 using DSAExperimentation.LeetCode.Solutions.MaximumNumberOfMovesToKillAllPawns;
 using DSAExperimentation.LeetCode.Solutions.NumberOfWaysToReorderArrayToGetSameBST;
 using DSAExperimentation.LeetCode.Solutions.TheEarliestAndLatestRoundsWherePlayersCompete;
+using DSAExperimentation.LeetCode.Solutions.ConstrainedSubsequenceSum;
+using DSAExperimentation.LeetCode.Solutions.ContinuousSubarrays;
+using DSAExperimentation.LeetCode.Solutions.JumpGameVI;
+using DSAExperimentation.LeetCode.Solutions.LongestContinuousSubarrayWithAbsoluteDiffLessThanOrEqualToLimit;
+using DSAExperimentation.LeetCode.Solutions.MaxValueOfEquation;
+using DSAExperimentation.LeetCode.Solutions.ShortestSubarrayWithSumAtLeastK;
+using DSAExperimentation.LeetCode.Solutions.SlidingWindowMaximum;
 using DSAExperimentation.LeetCode.Solutions.IPO;
 using DSAExperimentation.LeetCode.Solutions.KClosestPointsToOrigin;
 using DSAExperimentation.LeetCode.Solutions.KthLargestElement;
@@ -734,6 +741,27 @@ internal static class CuratedProblemApplications
 
     private const string EarliestLatestRoundsSource =
         "DSAExperimentation.LeetCode.Solutions/TheEarliestAndLatestRoundsWherePlayersCompete/TheEarliestAndLatestRoundsWherePlayersCompeteSolution.cs";
+
+    private const string SlidingWindowMaximumSource =
+        "DSAExperimentation.LeetCode.Solutions/SlidingWindowMaximum/SlidingWindowMaximumSolution.cs";
+
+    private const string ShortestSubarraySumKSource =
+        "DSAExperimentation.LeetCode.Solutions/ShortestSubarrayWithSumAtLeastK/ShortestSubarrayWithSumAtLeastKSolution.cs";
+
+    private const string MaxValueOfEquationSource =
+        "DSAExperimentation.LeetCode.Solutions/MaxValueOfEquation/MaxValueOfEquationSolution.cs";
+
+    private const string ConstrainedSubsequenceSumSource =
+        "DSAExperimentation.LeetCode.Solutions/ConstrainedSubsequenceSum/ConstrainedSubsequenceSumSolution.cs";
+
+    private const string JumpGameVISource =
+        "DSAExperimentation.LeetCode.Solutions/JumpGameVI/JumpGameVISolution.cs";
+
+    private const string LongestContinuousSubarraySource =
+        "DSAExperimentation.LeetCode.Solutions/LongestContinuousSubarrayWithAbsoluteDiffLessThanOrEqualToLimit/LongestContinuousSubarrayWithAbsoluteDiffLessThanOrEqualToLimitSolution.cs";
+
+    private const string ContinuousSubarraysSource =
+        "DSAExperimentation.LeetCode.Solutions/ContinuousSubarrays/ContinuousSubarraysSolution.cs";
 
     private const string HouseRobberIISource =
         "DSAExperimentation.LeetCode.Solutions/HouseRobberII/HouseRobberIISolution.cs";
@@ -1684,6 +1712,44 @@ internal static class CuratedProblemApplications
                 nameof(TheEarliestAndLatestRoundsWherePlayersCompeteSolution.EarliestAndLatestByMemoizedRecurrence)),
             MemoizedRecurrence.DictionaryStates,
             EarliestLatestRoundsSource),
+
+        Relationship.ReducesTo(
+            (typeof(SlidingWindowMaximumSolution), nameof(SlidingWindowMaximumSolution.MaxSlidingWindowByMonotonicDeque)),
+            typeof(CandidateDominance),
+            CandidateDominance.WindowMaximum,
+            SlidingWindowMaximumSource),
+        Relationship.ReducesTo(
+            (typeof(ShortestSubarrayWithSumAtLeastKSolution),
+                nameof(ShortestSubarrayWithSumAtLeastKSolution.ShortestSubarrayByMonotonicDeque)),
+            typeof(CandidateDominance),
+            CandidateDominance.WindowMinimum,
+            ShortestSubarraySumKSource),
+        Relationship.ReducesTo(
+            (typeof(MaxValueOfEquationSolution), nameof(MaxValueOfEquationSolution.FindMaxValueOfEquationByMonotonicDeque)),
+            typeof(CandidateDominance),
+            CandidateDominance.WindowMaximum,
+            MaxValueOfEquationSource),
+        Relationship.ReducesTo(
+            (typeof(ConstrainedSubsequenceSumSolution), nameof(ConstrainedSubsequenceSumSolution.MaxSumByMonotonicDeque)),
+            typeof(CandidateDominance),
+            CandidateDominance.WindowMaximum,
+            ConstrainedSubsequenceSumSource),
+        Relationship.ReducesTo(
+            (typeof(JumpGameVISolution), nameof(JumpGameVISolution.MaxResultByMonotonicDeque)),
+            typeof(CandidateDominance),
+            CandidateDominance.WindowMaximum,
+            JumpGameVISource),
+        Relationship.ReducesTo(
+            (typeof(LongestContinuousSubarrayWithAbsoluteDiffLessThanOrEqualToLimitSolution),
+                nameof(LongestContinuousSubarrayWithAbsoluteDiffLessThanOrEqualToLimitSolution.LongestSubarrayByMonotonicDeques)),
+            typeof(CandidateDominance),
+            CandidateDominance.PairedExtrema,
+            LongestContinuousSubarraySource),
+        Relationship.ReducesTo(
+            (typeof(ContinuousSubarraysSolution), nameof(ContinuousSubarraysSolution.CountContinuousSubarraysByMonotonicDeques)),
+            typeof(CandidateDominance),
+            CandidateDominance.PairedExtrema,
+            ContinuousSubarraysSource),
 
         Relationship.ReducesTo(
             (typeof(ReplaceWordsSolution), nameof(ReplaceWordsSolution.ReplaceByTrieWalk)),

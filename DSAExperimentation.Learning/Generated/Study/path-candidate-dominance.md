@@ -18,15 +18,19 @@ group under the concept's variations, each named for the order it keeps.
 
 ### Paired extrema
 
-- none
+- [Continuous Subarrays](https://leetcode.com/problems/continuous-subarrays/) · [study page](../Problems/continuous-subarrays.md)
+- [Longest Continuous Subarray With Absolute Diff Less Than or Equal to Limit](https://leetcode.com/problems/longest-continuous-subarray-with-absolute-diff-less-than-or-equal-to-limit/) · [study page](../Problems/longest-continuous-subarray-with-absolute-diff-less-than-or-equal-to-limit.md)
 
 ### Window maximum
 
-- none
+- [Constrained Subsequence Sum](https://leetcode.com/problems/constrained-subsequence-sum/) · [study page](../Problems/constrained-subsequence-sum.md)
+- [Jump Game VI](https://leetcode.com/problems/jump-game-vi/) · [study page](../Problems/jump-game-vi.md)
+- [Max Value of Equation](https://leetcode.com/problems/max-value-of-equation/) · [study page](../Problems/max-value-of-equation.md)
+- [Sliding Window Maximum](https://leetcode.com/problems/sliding-window-maximum/) · [study page](../Problems/sliding-window-maximum.md)
 
 ### Window minimum
 
-- none
+- [Shortest Subarray with Sum at Least K](https://leetcode.com/problems/shortest-subarray-with-sum-at-least-k/) · [study page](../Problems/shortest-subarray-with-sum-at-least-k.md)
 
 ## Practice
 

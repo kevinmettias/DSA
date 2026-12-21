@@ -202,6 +202,13 @@ using DSAExperimentation.LeetCode.Solutions.MakeArrayNonDecreasing;
 using DSAExperimentation.LeetCode.Solutions.MaximumNumberOfMovesToKillAllPawns;
 using DSAExperimentation.LeetCode.Solutions.NumberOfWaysToReorderArrayToGetSameBST;
 using DSAExperimentation.LeetCode.Solutions.TheEarliestAndLatestRoundsWherePlayersCompete;
+using DSAExperimentation.LeetCode.Solutions.ConstrainedSubsequenceSum;
+using DSAExperimentation.LeetCode.Solutions.ContinuousSubarrays;
+using DSAExperimentation.LeetCode.Solutions.JumpGameVI;
+using DSAExperimentation.LeetCode.Solutions.LongestContinuousSubarrayWithAbsoluteDiffLessThanOrEqualToLimit;
+using DSAExperimentation.LeetCode.Solutions.MaxValueOfEquation;
+using DSAExperimentation.LeetCode.Solutions.ShortestSubarrayWithSumAtLeastK;
+using DSAExperimentation.LeetCode.Solutions.SlidingWindowMaximum;
 
 namespace DSAExperimentation.Learning.Model;
 
@@ -271,6 +278,8 @@ internal static class ProblemSpecializations
         "Order-statistic queries over a maintained multiset";
     private const string TreeFoldChain =
         "Rooted-tree structural fold over unique-ancestry nodes";
+    private const string CandidateDominanceChain =
+        "Candidate dominance on a sliding window over arrival order";
 
     private const string ComputationalModel = "Dependency evaluation";
     private const string MathematicalOperation = "Structural fold";
@@ -1246,6 +1255,55 @@ internal static class ProblemSpecializations
             typeof(TheEarliestAndLatestRoundsWherePlayersCompeteSolution),
             "rounds(roundSize, low, high) = earliest and latest meeting rounds over every elimination choice for the other players",
             "Find earliest and latest rounds two tracked bracket players can meet"),
+        CandidateDominanceEntry(
+            typeof(SlidingWindowMaximumSolution),
+            "Deque front holds the maximum value in the current fixed-length window",
+            "Report the maximum of every fixed-size window in one pass",
+            "O(n) time, O(windowSize) space",
+            "A candidate older and no larger than a newer one can never be the maximum of any future window, so evicting dominated tails leaves the front as the window maximum.",
+            "A max-heap with lazy expiry gives O(n log k); rescanning each window is O(n × k)."),
+        CandidateDominanceEntry(
+            typeof(ShortestSubarrayWithSumAtLeastKSolution),
+            "Prefix indices in increasing prefix-sum order; pop front while prefix[j] - prefix[front] >= k",
+            "Find the shortest subarray reaching the target sum even with negative elements",
+            "O(n) time, O(n) space",
+            "An earlier prefix with a larger or equal sum than a later one can never be a better start for a future end, so dominance removes it permanently.",
+            "A balanced tree or heap over prefix sums gives O(n log n); a sliding window fails because negative values make sums non-monotone."),
+        CandidateDominanceEntry(
+            typeof(MaxValueOfEquationSolution),
+            "Window keyed on y - x over points within maxDistance in x; score x + y + best key",
+            "Maximize y_i + y_j + |x_i - x_j| over bounded x-distance pairs",
+            "O(n) time, O(window) space",
+            "For x_i <= x_j the score splits into (y_i - x_i) + (y_j + x_j), and a later point with larger y - x dominates earlier ones for every future x.",
+            "A sorted-map sliding window gives O(n log n); an all-pairs scan is O(n^2)."),
+        CandidateDominanceEntry(
+            typeof(ConstrainedSubsequenceSumSolution),
+            "best[i] = nums[i] + max(0, maximum best value in the last maxGap positions)",
+            "Maximize a subsequence sum with bounded gaps between chosen indices",
+            "O(n) time, O(maxGap) space",
+            "The recurrence only asks for the maximum of the trailing maxGap computed best values, so maintaining that window's maximum through dominance is exact.",
+            "A max-heap over the trailing window gives O(n log n); rescanning each window is O(n × maxGap)."),
+        CandidateDominanceEntry(
+            typeof(JumpGameVISolution),
+            "best[i] = nums[i] + maximum best value in the last jumpLimit positions; return best[n - 1]",
+            "Maximize the score of a jump path with bounded jump length",
+            "O(n) time, O(jumpLimit) space",
+            "Each cell's best value depends only on the maximum best value in its valid predecessor window, which the deque exposes in O(1).",
+            "A max-heap gives O(n log n); a per-cell window rescan is O(n × jumpLimit)."),
+        CandidateDominanceEntry(
+            typeof(LongestContinuousSubarrayWithAbsoluteDiffLessThanOrEqualToLimitSolution),
+            "Window is valid while max - min <= limit; advance left past violating indices",
+            "Find the longest contiguous subarray whose spread stays within the limit",
+            "O(n) time, O(n) space",
+            "Keeping both minimum and maximum fronts lets the window spread be checked in O(1) and shrunk from the left until valid, giving a linear sweep.",
+            "Two heaps or balanced multisets give O(n log n); brute-force windows are O(n^2)."),
+        CandidateDominanceEntry(
+            typeof(ContinuousSubarraysSolution),
+            "Window is valid while max - min <= 2; each right adds the window length as valid subarray count",
+            "Count contiguous subarrays whose spread is at most two",
+            "O(n) time, O(n) space",
+            "Every valid window ending at right has right - left + 1 valid starts, and the paired fronts keep the spread check constant time.",
+            "A balanced multiset gives O(n log n); expanding every start is O(n^2)."),
     ];
 
     internal static ProblemSpecialization? Of(Type solutionType) =>
@@ -1368,6 +1426,30 @@ internal static class ProblemSpecializations
             change,
             "Every node's subtree count depends only on its children's counts and subtree sizes, which a unique-ancestry tree supplies without a visited set.",
             "A DAG fold with memoization also works if cycles are possible; computing binomial interleavings per node without precomputed factorials trades setup for per-node cost.");
+
+    private static ProblemSpecialization CandidateDominanceEntry(
+        Type solutionType,
+        string algebra,
+        string change,
+        string complexity,
+        string whyTheStructureFits,
+        string alternativesAndMismatches) =>
+        new(
+            solutionType,
+            CandidateDominanceChain,
+            "Monotonic frontier maintenance",
+            "Dominated-candidate eviction",
+            "Candidates arrive in a fixed order with expiry as the window advances",
+            "A newer candidate that is at least as extreme dominates older ones",
+            algebra,
+            "Deque of (position, key) candidates in monotone key order",
+            "Push by popping dominated candidates from the back and evict expired indices from the front",
+            "Per-window rescan, binary heap with lazy expiry, balanced tree",
+            "Single-pass monotonic deque",
+            complexity,
+            change,
+            whyTheStructureFits,
+            alternativesAndMismatches);
 
     private static ProblemSpecialization SlidingWindowEntry(
         Type solutionType,
