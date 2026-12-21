@@ -1059,4 +1059,74 @@ internal sealed record CandidateDominance : Concept
         Title = "Time-window frequency query",
         Change = "tweet timestamps are stored per user and queries count entries falling within fixed-size time chunks of a range",
     };
+
+    public static Variation ParenthesisInsertionEnumeration { get; } = new()
+    {
+        Concept = typeof(CandidateDominance),
+        Title = "Parenthesis-insertion enumeration",
+        Change = "every split position and parenthesis placement is generated between two coordinate numbers and validated as an integer or decimal",
+    };
+
+    public static Variation RookDirectionCaptureScan { get; } = new()
+    {
+        Concept = typeof(CandidateDominance),
+        Title = "Rook direction capture scan",
+        Change = "four rays from the rook's square are walked until the first piece, counting a capture when that piece is a black pawn",
+    };
+
+    public static Variation SortedBisectionProbe { get; } = new()
+    {
+        Concept = typeof(CandidateDominance),
+        Title = "Sorted bisection probe",
+        Change = "the midpoint of a narrowing sorted interval is compared against the target to halve the search range each step",
+    };
+
+    public static Variation BracketProgressiveTaxSum { get; } = new()
+    {
+        Concept = typeof(CandidateDominance),
+        Title = "Bracket progressive tax sum",
+        Change = "income is walked bracket by bracket, taxing each slice up to the next upper bound at its marginal rate",
+    };
+
+    public static Variation KnightMoveGridValidation { get; } = new()
+    {
+        Concept = typeof(CandidateDominance),
+        Title = "Knight-move grid validation",
+        Change = "the sequence of grid positions is checked to start at zero and each successive position to be a legal knight move from the previous one",
+    };
+
+    public static Variation CircleRectangleDistanceCheck { get; } = new()
+    {
+        Concept = typeof(CandidateDominance),
+        Title = "Circle-rectangle distance check",
+        Change = "the nearest point of the rectangle to the circle's center is clamped from coordinates and its distance is compared to the radius",
+    };
+
+    public static Variation ClosestFactorPairSearch { get; } = new()
+    {
+        Concept = typeof(CandidateDominance),
+        Title = "Closest factor-pair search",
+        Change = "candidate divisors near the square root are scanned for both num+1 and num+2 to find the closest product pair",
+    };
+
+    public static Variation InterleavedRandomClone { get; } = new()
+    {
+        Concept = typeof(CandidateDominance),
+        Title = "Interleaved random-pointer clone",
+        Change = "each original node is cloned into a map or interleaved after its source so next and random references can be rewired in one pass",
+    };
+
+    public static Variation LatticeCircleEnumeration { get; } = new()
+    {
+        Concept = typeof(CandidateDominance),
+        Title = "Lattice-circle enumeration",
+        Change = "integer grid points within bounded circle radii are enumerated by bounding boxes and deduplicated in a set",
+    };
+
+    public static Variation ShortUrlRegistryLookup { get; } = new()
+    {
+        Concept = typeof(CandidateDominance),
+        Title = "Short-URL registry lookup",
+        Change = "long URLs are mapped to generated short identifiers and stored in a list or map that decodes identifiers back to URLs",
+    };
 }

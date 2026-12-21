@@ -1052,6 +1052,18 @@ using DSAExperimentation.LeetCode.Solutions.InsertDeleteGetRandomO1DuplicatesAll
 using DSAExperimentation.LeetCode.Solutions.PeekingIterator;
 using DSAExperimentation.LeetCode.Solutions.RLEIterator;
 using DSAExperimentation.LeetCode.Solutions.TweetCountsPerFrequency;
+using DSAExperimentation.LeetCode.Solutions.AmbiguousCoordinates;
+using DSAExperimentation.LeetCode.Solutions.AvailableCapturesForRook;
+using DSAExperimentation.LeetCode.Solutions.BinarySearchAlgorithm;
+using DSAExperimentation.LeetCode.Solutions.CalculateAmountPaidInTaxes;
+using DSAExperimentation.LeetCode.Solutions.CheckKnightTourConfiguration;
+using DSAExperimentation.LeetCode.Solutions.CircleAndRectangleOverlapping;
+using DSAExperimentation.LeetCode.Solutions.ClosestDivisors;
+using DSAExperimentation.LeetCode.Solutions.CopyListWithRandomPointer;
+using DSAExperimentation.LeetCode.Solutions.CountLatticePointsInsideACircle;
+using DSAExperimentation.LeetCode.Solutions.CountTheNumberOfArraysWithKMatchingAdjacentElements;
+using DSAExperimentation.LeetCode.Solutions.DirectionAssignmentsWithExactlyKVisiblePeople;
+using DSAExperimentation.LeetCode.Solutions.EncodeAndDecodeTinyURL;
 
 namespace DSAExperimentation.Learning.Model;
 
@@ -2119,5 +2131,17 @@ internal static class CuratedProblems
         typeof(PeekingIteratorSolution),
         typeof(RLEIteratorSolution),
         typeof(TweetCountsPerFrequencySolution),
+        typeof(AmbiguousCoordinatesSolution),
+        typeof(AvailableCapturesForRookSolution),
+        typeof(BinarySearchAlgorithmSolution),
+        typeof(CalculateAmountPaidInTaxesSolution),
+        typeof(CheckKnightTourConfigurationSolution),
+        typeof(CircleAndRectangleOverlappingSolution),
+        typeof(ClosestDivisorsSolution),
+        typeof(CopyListWithRandomPointerSolution),
+        typeof(CountLatticePointsInsideACircleSolution),
+        typeof(CountTheNumberOfArraysWithKMatchingAdjacentElementsSolution),
+        typeof(DirectionAssignmentsWithExactlyKVisiblePeopleSolution),
+        typeof(EncodeAndDecodeTinyURLSolution),
     ];
 }

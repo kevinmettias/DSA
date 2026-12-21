@@ -23,6 +23,8 @@ with frontier exploration, as the architecture's overlapping families intend.
 
 - [Coin Change](https://leetcode.com/problems/coin-change/) · [study page](../Problems/coin-change.md)
 - [Count Valid Sequences](https://leetcode.com/problems/count-valid-sequences/) · [study page](../Problems/count-valid-sequences.md)
+- [Count the Number of Arrays with K Matching Adjacent Elements](https://leetcode.com/problems/count-the-number-of-arrays-with-k-matching-adjacent-elements/) · [study page](../Problems/count-the-number-of-arrays-with-k-matching-adjacent-elements.md)
+- [Direction Assignments with Exactly K Visible People](https://leetcode.com/problems/direction-assignments-with-exactly-k-visible-people/) · [study page](../Problems/direction-assignments-with-exactly-k-visible-people.md)
 - [Longest Valid Parentheses](https://leetcode.com/problems/longest-valid-parentheses/) · [study page](../Problems/longest-valid-parentheses.md)
 - [Number of Integers With Popcount-Depth Equal to K I](https://leetcode.com/problems/number-of-integers-with-popcount-depth-equal-to-k-i/) · [study page](../Problems/number-of-integers-with-popcount-depth-equal-to-k-i.md)
 - [Number of Strings Which Can Be Rearranged to Contain Substring](https://leetcode.com/problems/number-of-strings-which-can-be-rearranged-to-contain-substring/) · [study page](../Problems/number-of-strings-which-can-be-rearranged-to-contain-substring.md)

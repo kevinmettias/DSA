@@ -199,6 +199,12 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= n <= 10^6; 1 <= limit <= 10^6
   - `CountWaysByInclusionExclusion` [no role] — judged 90, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+### Bracket progressive tax sum
+
+- **[Calculate Amount Paid in Taxes](../Problems/calculate-amount-paid-in-taxes.md)** (`calculate-amount-paid-in-taxes`)
+  - constraints: 1 <= brackets.length <= 100; 1 <= upperi <= 1000; 0 <= percenti <= 100; 0 <= income <= 1000; upperi is sorted in ascending order.; All the values of upperi are unique.; The upper bound of the last tax bracket is greater than or equal to income.
+  - `CalculateTaxByBracketArrayWalk` [no role] — judged 119, differential 0, execution only 0, not applicable 0, skipped 3, failed 0
+
 ### Budgeted greedy selection
 
 - **[Longest Binary Subsequence Less Than or Equal to K](../Problems/longest-binary-subsequence-less-than-or-equal-to-k.md)** (`longest-binary-subsequence-less-than-or-equal-to-k`)
@@ -225,6 +231,12 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= arr.length <= 2000; 0 <= arr[i] <= 10^8
   - `MaxChunksByMonotonicStackMerge` [no role] — judged 148, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
 
+### Circle-rectangle distance check
+
+- **[Circle and Rectangle Overlapping](../Problems/circle-and-rectangle-overlapping.md)** (`circle-and-rectangle-overlapping`)
+  - constraints: 1 <= radius <= 2000; -10^4 <= xCenter, yCenter <= 10^4; -10^4 <= x1 < x2 <= 10^4; -10^4 <= y1 < y2 <= 10^4
+  - `HasOverlapByClampedDistance` [no role] — judged 114, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 ### Circular ban queue
 
 - **[Dota2 Senate](../Problems/dota2-senate.md)** (`dota2-senate`)
@@ -236,6 +248,12 @@ strategies whose code reaches it, or both.
 - **[Number of Students Unable to Eat Lunch](../Problems/number-of-students-unable-to-eat-lunch.md)** (`number-of-students-unable-to-eat-lunch`)
   - constraints: 1 <= students.length, sandwiches.length <= 100; students.length == sandwiches.length; sandwiches[i] is 0 or 1.; students[i] is 0 or 1.
   - `CountStudentsByQueueStackSimulation` [no role] — judged 86, differential 0, execution only 0, not applicable 0, skipped 2, failed 0
+
+### Closest factor-pair search
+
+- **[Closest Divisors](../Problems/closest-divisors.md)** (`closest-divisors`)
+  - constraints: 1 <= num <= 10^9
+  - `ClosestPairByDivisorScan` [no role] — judged 21, differential 0, execution only 0, not applicable 0, skipped 32, failed 0
 
 ### Common-factor enumeration
 
@@ -583,6 +601,12 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= nums.length <= 100; -100 <= nums[i] <= 100
   - `TransformByModuloWalk` [no role] — judged 115, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+### Interleaved random-pointer clone
+
+- **[Copy List with Random Pointer](../Problems/copy-list-with-random-pointer.md)** (`copy-list-with-random-pointer`)
+  - constraints: 0 <= n <= 1000; -10^4 <= Node.val <= 10^4; Node.random is null or is pointing to some node in the linked list.
+  - `CopyByHashMapMemo` [no role] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 ### Interval boundary sweep
 
 - **[Partition Labels](../Problems/partition-labels.md)** (`partition-labels`)
@@ -622,6 +646,18 @@ strategies whose code reaches it, or both.
 - **[Display Table of Food Orders in a Restaurant](../Problems/display-table-of-food-orders-in-a-restaurant.md)** (`display-table-of-food-orders-in-a-restaurant`)
   - constraints: 1 <= orders.length <= 5 * 10^4; orders[i].length == 3; 1 <= customerNamei.length, foodItemi.length <= 20; customerNamei and foodItemi consist of lowercase and uppercase English letters and the space character.; tableNumberi is a valid integer between 1 and 500.
   - `DisplayTableByGroupedHashMap` [no role] — judged 53, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+### Knight-move grid validation
+
+- **[Check Knight Tour Configuration](../Problems/check-knight-tour-configuration.md)** (`check-knight-tour-configuration`)
+  - constraints: n == grid.length == grid[i].length; 3 <= n <= 7; 0 <= grid[row][col] < n * n; All integers in grid are unique.
+  - `IsValidGridByPositionLookup` [no role] — judged 54, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+### Lattice-circle enumeration
+
+- **[Count Lattice Points Inside a Circle](../Problems/count-lattice-points-inside-a-circle.md)** (`count-lattice-points-inside-a-circle`)
+  - constraints: 1 <= circles.length <= 200; circles[i].length == 3; 1 <= xi, yi <= 100; 1 <= ri <= min(xi, yi)
+  - `CountLatticePointsByPerCircleSetUnion` [no role] — judged 82, differential 0, execution only 0, not applicable 0, skipped 32, failed 0
 
 ### Lazy-flip bitset operations
 
@@ -829,6 +865,12 @@ strategies whose code reaches it, or both.
   - constraints: The number of nodes in the list is an even integer in the range [2, 10^5].; 1 <= Node.val <= 10^5
   - `PairSumByArrayIndexTwoPointer` [no role] — judged 80, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+### Parenthesis-insertion enumeration
+
+- **[Ambiguous Coordinates](../Problems/ambiguous-coordinates.md)** (`ambiguous-coordinates`)
+  - constraints: 4 <= s.length <= 12; s[0] == '(' and s[s.length - 1] == ')'.; The rest of s are digits.
+  - `FindCoordinatesBySliceAndCheck` [no role] — judged 78, differential 0, execution only 0, not applicable 0, skipped 15, failed 0
+
 ### Parking-slot count tracking
 
 - **[Design Parking System](../Problems/design-parking-system.md)** (`design-parking-system`)
@@ -969,6 +1011,12 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= k <= 1000; 0 <= value <= 1000; At most 3000 calls will be made to enQueue, deQueue, Front, Rear, isEmpty, and isFull.
   - `CreateByArrayBacked` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+### Rook direction capture scan
+
+- **[Available Captures for Rook](../Problems/available-captures-for-rook.md)** (`available-captures-for-rook`)
+  - constraints: board.length == 8; board[i].length == 8; board[i][j] is either 'R', '.', 'B', or 'p'; There is exactly one cell with board[i][j] == 'R'
+  - `CountRookCapturesByRayWalk` [no role] — judged 55, differential 3, execution only 0, not applicable 0, skipped 0, failed 0
+
 ### Row extremum sum
 
 - **[Delete Greatest Value in Each Row](../Problems/delete-greatest-value-in-each-row.md)** (`delete-greatest-value-in-each-row`)
@@ -1029,6 +1077,12 @@ strategies whose code reaches it, or both.
   - constraints: The number of nodes in the list is in the range [3, 2 * 10^5].; 0 <= Node.val <= 1000; There are no two consecutive nodes with Node.val == 0.; The beginning and end of the linked list have Node.val == 0.
   - `MergeNodesBySinglePassSum` [no role] — judged 93, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+### Short-URL registry lookup
+
+- **[Encode and Decode TinyURL](../Problems/encode-and-decode-tinyurl.md)** (`encode-and-decode-tinyurl`)
+  - constraints: 1 <= url.length <= 10^4; url is guranteed to be a valid URL.
+  - `RoundTripByHashMap` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 ### Side-length classification
 
 - **[Type of Triangle](../Problems/type-of-triangle.md)** (`type-of-triangle`)
@@ -1052,6 +1106,12 @@ strategies whose code reaches it, or both.
 - **[Maximum Gap](../Problems/maximum-gap.md)** (`maximum-gap`)
   - constraints: 1 <= nums.length <= 10^5; 0 <= nums[i] <= 10^9
   - `MaximumGapByMergeSort` [no role] — judged 109, differential 0, execution only 0, not applicable 0, skipped 4, failed 0
+
+### Sorted bisection probe
+
+- **[Binary Search](../Problems/binary-search.md)** (`binary-search`)
+  - constraints: 1 <= nums.length <= 10^4; -10^4 < nums[i], target < 10^4; All the integers in nums are unique.; nums is sorted in ascending order.
+  - `FindIndexByBinarySearch` [no role] — judged 96, differential 0, execution only 0, not applicable 0, skipped 18, failed 0
 
 ### Sorted difference greedy
 

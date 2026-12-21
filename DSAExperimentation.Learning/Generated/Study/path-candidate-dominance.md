@@ -37,6 +37,10 @@ group under the concept's variations, each named for the order it keeps.
 - [Distribute Candies Among Children I](https://leetcode.com/problems/distribute-candies-among-children-i/) · [study page](../Problems/distribute-candies-among-children-i.md)
 - [Distribute Candies Among Children II](https://leetcode.com/problems/distribute-candies-among-children-ii/) · [study page](../Problems/distribute-candies-among-children-ii.md)
 
+### Bracket progressive tax sum
+
+- [Calculate Amount Paid in Taxes](https://leetcode.com/problems/calculate-amount-paid-in-taxes/) · [study page](../Problems/calculate-amount-paid-in-taxes.md)
+
 ### Budgeted greedy selection
 
 - [Longest Binary Subsequence Less Than or Equal to K](https://leetcode.com/problems/longest-binary-subsequence-less-than-or-equal-to-k/) · [study page](../Problems/longest-binary-subsequence-less-than-or-equal-to-k.md)
@@ -51,6 +55,10 @@ group under the concept's variations, each named for the order it keeps.
 
 - [Max Chunks To Make Sorted II](https://leetcode.com/problems/max-chunks-to-make-sorted-ii/) · [study page](../Problems/max-chunks-to-make-sorted-ii.md)
 
+### Circle-rectangle distance check
+
+- [Circle and Rectangle Overlapping](https://leetcode.com/problems/circle-and-rectangle-overlapping/) · [study page](../Problems/circle-and-rectangle-overlapping.md)
+
 ### Circular ban queue
 
 - [Dota2 Senate](https://leetcode.com/problems/dota2-senate/) · [study page](../Problems/dota2-senate.md)
@@ -58,6 +66,10 @@ group under the concept's variations, each named for the order it keeps.
 ### Circular queue simulation
 
 - [Number of Students Unable to Eat Lunch](https://leetcode.com/problems/number-of-students-unable-to-eat-lunch/) · [study page](../Problems/number-of-students-unable-to-eat-lunch.md)
+
+### Closest factor-pair search
+
+- [Closest Divisors](https://leetcode.com/problems/closest-divisors/) · [study page](../Problems/closest-divisors.md)
 
 ### Common-factor enumeration
 
@@ -243,6 +255,10 @@ group under the concept's variations, each named for the order it keeps.
 
 - [Transformed Array](https://leetcode.com/problems/transformed-array/) · [study page](../Problems/transformed-array.md)
 
+### Interleaved random-pointer clone
+
+- [Copy List with Random Pointer](https://leetcode.com/problems/copy-list-with-random-pointer/) · [study page](../Problems/copy-list-with-random-pointer.md)
+
 ### Interval boundary sweep
 
 - [Partition Labels](https://leetcode.com/problems/partition-labels/) · [study page](../Problems/partition-labels.md)
@@ -267,6 +283,14 @@ group under the concept's variations, each named for the order it keeps.
 ### Keyed table aggregation
 
 - [Display Table of Food Orders in a Restaurant](https://leetcode.com/problems/display-table-of-food-orders-in-a-restaurant/) · [study page](../Problems/display-table-of-food-orders-in-a-restaurant.md)
+
+### Knight-move grid validation
+
+- [Check Knight Tour Configuration](https://leetcode.com/problems/check-knight-tour-configuration/) · [study page](../Problems/check-knight-tour-configuration.md)
+
+### Lattice-circle enumeration
+
+- [Count Lattice Points Inside a Circle](https://leetcode.com/problems/count-lattice-points-inside-a-circle/) · [study page](../Problems/count-lattice-points-inside-a-circle.md)
 
 ### Lazy-flip bitset operations
 
@@ -357,6 +381,10 @@ group under the concept's variations, each named for the order it keeps.
 - [Count Prime-Gap Balanced Subarrays](https://leetcode.com/problems/count-prime-gap-balanced-subarrays/) · [study page](../Problems/count-prime-gap-balanced-subarrays.md)
 - [Longest Continuous Subarray With Absolute Diff Less Than or Equal to Limit](https://leetcode.com/problems/longest-continuous-subarray-with-absolute-diff-less-than-or-equal-to-limit/) · [study page](../Problems/longest-continuous-subarray-with-absolute-diff-less-than-or-equal-to-limit.md)
 
+### Parenthesis-insertion enumeration
+
+- [Ambiguous Coordinates](https://leetcode.com/problems/ambiguous-coordinates/) · [study page](../Problems/ambiguous-coordinates.md)
+
 ### Parking-slot count tracking
 
 - [Design Parking System](https://leetcode.com/problems/design-parking-system/) · [study page](../Problems/design-parking-system.md)
@@ -432,6 +460,10 @@ group under the concept's variations, each named for the order it keeps.
 
 - [Design Circular Queue](https://leetcode.com/problems/design-circular-queue/) · [study page](../Problems/design-circular-queue.md)
 
+### Rook direction capture scan
+
+- [Available Captures for Rook](https://leetcode.com/problems/available-captures-for-rook/) · [study page](../Problems/available-captures-for-rook.md)
+
 ### Row-column count scan
 
 - [Count Servers that Communicate](https://leetcode.com/problems/count-servers-that-communicate/) · [study page](../Problems/count-servers-that-communicate.md)
@@ -472,6 +504,10 @@ group under the concept's variations, each named for the order it keeps.
 
 - [Merge Nodes in Between Zeros](https://leetcode.com/problems/merge-nodes-in-between-zeros/) · [study page](../Problems/merge-nodes-in-between-zeros.md)
 
+### Short-URL registry lookup
+
+- [Encode and Decode TinyURL](https://leetcode.com/problems/encode-and-decode-tinyurl/) · [study page](../Problems/encode-and-decode-tinyurl.md)
+
 ### Side-length classification
 
 - [Type of Triangle](https://leetcode.com/problems/type-of-triangle/) · [study page](../Problems/type-of-triangle.md)
@@ -487,6 +523,10 @@ group under the concept's variations, each named for the order it keeps.
 ### Sorted adjacent gap scan
 
 - [Maximum Gap](https://leetcode.com/problems/maximum-gap/) · [study page](../Problems/maximum-gap.md)
+
+### Sorted bisection probe
+
+- [Binary Search](https://leetcode.com/problems/binary-search/) · [study page](../Problems/binary-search.md)
 
 ### Sorted difference greedy
 

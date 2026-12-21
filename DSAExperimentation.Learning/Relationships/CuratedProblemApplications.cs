@@ -1052,6 +1052,18 @@ using DSAExperimentation.LeetCode.Solutions.InsertDeleteGetRandomO1DuplicatesAll
 using DSAExperimentation.LeetCode.Solutions.PeekingIterator;
 using DSAExperimentation.LeetCode.Solutions.RLEIterator;
 using DSAExperimentation.LeetCode.Solutions.TweetCountsPerFrequency;
+using DSAExperimentation.LeetCode.Solutions.AmbiguousCoordinates;
+using DSAExperimentation.LeetCode.Solutions.AvailableCapturesForRook;
+using DSAExperimentation.LeetCode.Solutions.BinarySearchAlgorithm;
+using DSAExperimentation.LeetCode.Solutions.CalculateAmountPaidInTaxes;
+using DSAExperimentation.LeetCode.Solutions.CheckKnightTourConfiguration;
+using DSAExperimentation.LeetCode.Solutions.CircleAndRectangleOverlapping;
+using DSAExperimentation.LeetCode.Solutions.ClosestDivisors;
+using DSAExperimentation.LeetCode.Solutions.CopyListWithRandomPointer;
+using DSAExperimentation.LeetCode.Solutions.CountLatticePointsInsideACircle;
+using DSAExperimentation.LeetCode.Solutions.CountTheNumberOfArraysWithKMatchingAdjacentElements;
+using DSAExperimentation.LeetCode.Solutions.DirectionAssignmentsWithExactlyKVisiblePeople;
+using DSAExperimentation.LeetCode.Solutions.EncodeAndDecodeTinyURL;
 using DSAExperimentation.Learning.Concepts;
 using DSAExperimentation.Learning.Model;
 
@@ -3518,6 +3530,30 @@ internal static class CuratedProblemApplications
         "DSAExperimentation.LeetCode.Solutions/RLEIterator/RLEIteratorSolution.cs";
     private const string TweetCountsSource =
         "DSAExperimentation.LeetCode.Solutions/TweetCountsPerFrequency/TweetCountsPerFrequencySolution.cs";
+    private const string AmbiguousCoordsSource =
+        "DSAExperimentation.LeetCode.Solutions/AmbiguousCoordinates/AmbiguousCoordinatesSolution.cs";
+    private const string RookCapturesSource =
+        "DSAExperimentation.LeetCode.Solutions/AvailableCapturesForRook/AvailableCapturesForRookSolution.cs";
+    private const string BinarySearchSource =
+        "DSAExperimentation.LeetCode.Solutions/BinarySearchAlgorithm/BinarySearchAlgorithmSolution.cs";
+    private const string TaxBracketsSource =
+        "DSAExperimentation.LeetCode.Solutions/CalculateAmountPaidInTaxes/CalculateAmountPaidInTaxesSolution.cs";
+    private const string KnightTourSource =
+        "DSAExperimentation.LeetCode.Solutions/CheckKnightTourConfiguration/CheckKnightTourConfigurationSolution.cs";
+    private const string CircleRectangleSource =
+        "DSAExperimentation.LeetCode.Solutions/CircleAndRectangleOverlapping/CircleAndRectangleOverlappingSolution.cs";
+    private const string ClosestDivisorsSource =
+        "DSAExperimentation.LeetCode.Solutions/ClosestDivisors/ClosestDivisorsSolution.cs";
+    private const string RandomCloneSource =
+        "DSAExperimentation.LeetCode.Solutions/CopyListWithRandomPointer/CopyListWithRandomPointerSolution.cs";
+    private const string LatticeCircleSource =
+        "DSAExperimentation.LeetCode.Solutions/CountLatticePointsInsideACircle/CountLatticePointsInsideACircleSolution.cs";
+    private const string MatchingAdjacentSource =
+        "DSAExperimentation.LeetCode.Solutions/CountTheNumberOfArraysWithKMatchingAdjacentElements/CountTheNumberOfArraysWithKMatchingAdjacentElementsSolution.cs";
+    private const string DirectionVisibleSource =
+        "DSAExperimentation.LeetCode.Solutions/DirectionAssignmentsWithExactlyKVisiblePeople/DirectionAssignmentsWithExactlyKVisiblePeopleSolution.cs";
+    private const string TinyUrlSource =
+        "DSAExperimentation.LeetCode.Solutions/EncodeAndDecodeTinyURL/EncodeAndDecodeTinyURLSolution.cs";
 
     internal static IReadOnlyList<Relationship> All { get; } =
     [
@@ -9280,6 +9316,76 @@ internal static class CuratedProblemApplications
             typeof(CandidateDominance),
             CandidateDominance.TimeWindowFrequencyQuery,
             TweetCountsSource),
+        Relationship.ReducesTo(
+            (typeof(AmbiguousCoordinatesSolution),
+                nameof(AmbiguousCoordinatesSolution.FindCoordinatesBySliceAndCheck)),
+            typeof(CandidateDominance),
+            CandidateDominance.ParenthesisInsertionEnumeration,
+            AmbiguousCoordsSource),
+        Relationship.ReducesTo(
+            (typeof(AvailableCapturesForRookSolution),
+                nameof(AvailableCapturesForRookSolution.CountRookCapturesByRayWalk)),
+            typeof(CandidateDominance),
+            CandidateDominance.RookDirectionCaptureScan,
+            RookCapturesSource),
+        Relationship.ReducesTo(
+            (typeof(BinarySearchAlgorithmSolution),
+                nameof(BinarySearchAlgorithmSolution.FindIndexByBinarySearch)),
+            typeof(CandidateDominance),
+            CandidateDominance.SortedBisectionProbe,
+            BinarySearchSource),
+        Relationship.ReducesTo(
+            (typeof(CalculateAmountPaidInTaxesSolution),
+                nameof(CalculateAmountPaidInTaxesSolution.CalculateTaxByBracketArrayWalk)),
+            typeof(CandidateDominance),
+            CandidateDominance.BracketProgressiveTaxSum,
+            TaxBracketsSource),
+        Relationship.ReducesTo(
+            (typeof(CheckKnightTourConfigurationSolution),
+                nameof(CheckKnightTourConfigurationSolution.IsValidGridByPositionLookup)),
+            typeof(CandidateDominance),
+            CandidateDominance.KnightMoveGridValidation,
+            KnightTourSource),
+        Relationship.ReducesTo(
+            (typeof(CircleAndRectangleOverlappingSolution),
+                nameof(CircleAndRectangleOverlappingSolution.HasOverlapByClampedDistance)),
+            typeof(CandidateDominance),
+            CandidateDominance.CircleRectangleDistanceCheck,
+            CircleRectangleSource),
+        Relationship.ReducesTo(
+            (typeof(ClosestDivisorsSolution),
+                nameof(ClosestDivisorsSolution.ClosestPairByDivisorScan)),
+            typeof(CandidateDominance),
+            CandidateDominance.ClosestFactorPairSearch,
+            ClosestDivisorsSource),
+        Relationship.ReducesTo(
+            (typeof(CopyListWithRandomPointerSolution),
+                nameof(CopyListWithRandomPointerSolution.CopyByHashMapMemo)),
+            typeof(CandidateDominance),
+            CandidateDominance.InterleavedRandomClone,
+            RandomCloneSource),
+        Relationship.ReducesTo(
+            (typeof(CountLatticePointsInsideACircleSolution),
+                nameof(CountLatticePointsInsideACircleSolution.CountLatticePointsByPerCircleSetUnion)),
+            typeof(CandidateDominance),
+            CandidateDominance.LatticeCircleEnumeration,
+            LatticeCircleSource),
+        Memoized(
+            (typeof(CountTheNumberOfArraysWithKMatchingAdjacentElementsSolution),
+                nameof(CountTheNumberOfArraysWithKMatchingAdjacentElementsSolution.CountGoodArraysByModularCombinatorics)),
+            MemoizedRecurrence.AscendingTabulation,
+            MatchingAdjacentSource),
+        Memoized(
+            (typeof(DirectionAssignmentsWithExactlyKVisiblePeopleSolution),
+                nameof(DirectionAssignmentsWithExactlyKVisiblePeopleSolution.CountAssignmentsByPascalConvolution)),
+            MemoizedRecurrence.AscendingTabulation,
+            DirectionVisibleSource),
+        Relationship.ReducesTo(
+            (typeof(EncodeAndDecodeTinyURLSolution),
+                nameof(EncodeAndDecodeTinyURLSolution.RoundTripByHashMap)),
+            typeof(CandidateDominance),
+            CandidateDominance.ShortUrlRegistryLookup,
+            TinyUrlSource),
     ];
 
     private static Relationship Memoized(

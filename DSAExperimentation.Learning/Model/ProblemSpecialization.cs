@@ -1064,6 +1064,18 @@ using DSAExperimentation.LeetCode.Solutions.InsertDeleteGetRandomO1DuplicatesAll
 using DSAExperimentation.LeetCode.Solutions.PeekingIterator;
 using DSAExperimentation.LeetCode.Solutions.RLEIterator;
 using DSAExperimentation.LeetCode.Solutions.TweetCountsPerFrequency;
+using DSAExperimentation.LeetCode.Solutions.AmbiguousCoordinates;
+using DSAExperimentation.LeetCode.Solutions.AvailableCapturesForRook;
+using DSAExperimentation.LeetCode.Solutions.BinarySearchAlgorithm;
+using DSAExperimentation.LeetCode.Solutions.CalculateAmountPaidInTaxes;
+using DSAExperimentation.LeetCode.Solutions.CheckKnightTourConfiguration;
+using DSAExperimentation.LeetCode.Solutions.CircleAndRectangleOverlapping;
+using DSAExperimentation.LeetCode.Solutions.ClosestDivisors;
+using DSAExperimentation.LeetCode.Solutions.CopyListWithRandomPointer;
+using DSAExperimentation.LeetCode.Solutions.CountLatticePointsInsideACircle;
+using DSAExperimentation.LeetCode.Solutions.CountTheNumberOfArraysWithKMatchingAdjacentElements;
+using DSAExperimentation.LeetCode.Solutions.DirectionAssignmentsWithExactlyKVisiblePeople;
+using DSAExperimentation.LeetCode.Solutions.EncodeAndDecodeTinyURL;
 
 namespace DSAExperimentation.Learning.Model;
 
@@ -8347,6 +8359,84 @@ internal static class ProblemSpecializations
             "O(tweets for user + chunks) time per query, O(total tweets) space",
             "Grouping timestamps by user narrows the query to relevant entries, and chunk arithmetic assigns each timestamp to its interval without scanning unrelated users.",
             "Sorting timestamps enables binary-search range counting with prefix sums but adds ordering cost; flat scanning all users is O(total tweets)."),
+        CandidateDominanceEntry(
+            typeof(AmbiguousCoordinatesSolution),
+            "Enumerate every split between digit positions and every parenthesis insertion between the two numbers, keeping only valid coordinate representations",
+            "Return all possible coordinate representations formed by splitting and parenthesizing wrapped digits",
+            "O(length^3) time for enumerating splits and decimal points, O(output) space",
+            "Coordinate pairs arise from every split of the digit string, and for each resulting number every decimal-point insertion either stays integral or has no leading or trailing zero, so direct enumeration covers all valid forms.",
+            "Parsing with a general number grammar is more complex; a recursive descent over split points repeats validation work."),
+        CandidateDominanceEntry(
+            typeof(AvailableCapturesForRookSolution),
+            "Locate the white rook, then walk four rays outward until the first piece; count a capture whenever that piece is a black pawn",
+            "Count the white rooks' available captures of black pawns on a chessboard",
+            "O(board cells) time, O(1) space",
+            "Only the nearest piece along each of the four orthogonal directions can be captured, so stopping each ray at the first piece finds every legal capture.",
+            "Scanning every row and column separately visits the board multiple times; full board search for captures without stopping repeats work."),
+        CandidateDominanceEntry(
+            typeof(BinarySearchAlgorithmSolution),
+            "Maintain low and high bounds and compare the midpoint value against the target, narrowing to one half until found or the interval empties",
+            "Find the index of a target value in a sorted array or report that it is absent",
+            "O(log n) time, O(1) space",
+            "Sorted order guarantees that if the midpoint is too small the target cannot lie left and if too large it cannot lie right, so each step halves the candidates.",
+            "Linear scan is O(n) but simpler for unsorted or tiny arrays; lower-bound variants handle duplicates and insertion positions."),
+        CandidateDominanceEntry(
+            typeof(CalculateAmountPaidInTaxesSolution),
+            "Walk tax brackets from zero, taxing the portion of income above the previous upper bound at each bracket's rate until income runs out",
+            "Calculate the total tax paid given progressive tax brackets and an income",
+            "O(brackets) time, O(1) space",
+            "Progressive taxation is additive over disjoint income slices, so each bracket taxes only the income slice between the previous upper bound and its own limit.",
+            "Binary searching the final bracket saves scanning when brackets are numerous; tax-table precomputation is equivalent."),
+        CandidateDominanceEntry(
+            typeof(CheckKnightTourConfigurationSolution),
+            "Require the grid to start at zero, cover every cell index, and place consecutive movement indices at knight-move offsets from one another",
+            "Validate whether a grid describes a valid knight's tour configuration on an n×n board",
+            "O(n^2) time, O(n^2) space for position lookup",
+            "A valid tour visits every cell once in index order with knight displacements, so storing each index's position lets consecutive indices be checked for a legal move.",
+            "Rescanning the entire grid for each next index is O(n^4); a move-table lookup over positions is the same O(n^2) work with simpler indexing."),
+        CandidateDominanceEntry(
+            typeof(CircleAndRectangleOverlappingSolution),
+            "Clamp the circle center to the rectangle bounds to find the nearest rectangle point, and check whether its distance to the center is within the radius",
+            "Decide whether a circle and an axis-aligned rectangle overlap",
+            "O(1) time, O(1) space",
+            "The closest point of a rectangle to a center is obtained by clamping each coordinate to the rectangle interval, so the minimum distance decides overlap.",
+            "Scanning all lattice points in the rectangle is O(area) and fails for large rectangles or non-integer geometry."),
+        CandidateDominanceEntry(
+            typeof(ClosestDivisorsSolution),
+            "Scan candidate divisors near the square root of num+1 and num+2 to find the factor pair whose product is closest to the target value",
+            "Find the two integers whose product is closest to num+1 or num+2",
+            "O(sqrt(num)) time, O(1) space",
+            "For a target value the closest factor pair is found by scanning candidate divisors around its square root, and only the two candidate targets need checking.",
+            "Testing all pairs of integers is O(num^2); binary search over the divisor range is O(log num) with the same monotone property."),
+        CandidateDominanceEntry(
+            typeof(CopyListWithRandomPointerSolution),
+            "Create a map from each original node to its clone, then wire each clone's next and random pointers by looking up the mapped original targets",
+            "Create a deep copy of a linked list whose nodes carry an extra random pointer",
+            "O(n) expected time, O(n) space",
+            "Mapping original nodes to clones gives constant-time access to the clone for any next or random target, so two passes build and link the copy safely.",
+            "Interleaving clones after their originals achieves O(1) extra space but mutates the input temporarily; recursive copying risks stack overflow."),
+        CandidateDominanceEntry(
+            typeof(CountLatticePointsInsideACircleSolution),
+            "For each circle iterate over its bounding-box integer coordinates, test the squared distance against the radius squared, and add qualifying points to a set",
+            "Count lattice points covered by at least one given circle",
+            "O(sum of circle areas) time, O(lattice points) space",
+            "A lattice point lies inside a circle exactly when its squared distance to the center is at most radius squared, and bounding boxes restrict enumeration to relevant rows and columns.",
+            "Testing every lattice point in the global bounding box repeats work across circles; per-circle sets deduplicate overlap efficiently."),
+        MemoizedEntry(
+            typeof(CountTheNumberOfArraysWithKMatchingAdjacentElementsSolution),
+            "Dynamic programming or modular combinatorics counts arrays by choosing the first value, selecting which adjacent pairs match, and multiplying choices for the remaining positions",
+            "Count arrays whose adjacent equal pairs exactly match a required count modulo 1e9+7"),
+        MemoizedEntry(
+            typeof(DirectionAssignmentsWithExactlyKVisiblePeopleSolution),
+            "Pascal-style dynamic programming combines visible counts from the left and right of a fixed position using binomial identities",
+            "Count direction assignments where exactly k people are visible from one end given a person at a fixed position"),
+        CandidateDominanceEntry(
+            typeof(EncodeAndDecodeTinyURLSolution),
+            "Assign each long URL a sequential short code stored in a list or hash map, and decode by scanning or looking up the stored mapping",
+            "Encode a long URL into a short URL and decode it back",
+            "O(n) linear scan or O(1) expected per operation with a hash map, O(n) space",
+            "A registry mapping short identifiers to long URLs makes encoding and decoding inverse operations, with the map accelerating lookup over linear scanning.",
+            "Hashing the URL deterministically avoids storage but risks collisions; randomized identifiers still need a lookup table."),
         BoundaryEntry(
             typeof(HouseRobberIVSolution),
             "Binary search the smallest capability cap for which a greedy left-to-right scan can choose at least requiredHouseCount non-adjacent affordable houses",

@@ -581,6 +581,14 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= n <= 5 * 10^5; 1 <= k <= n
   - `CountByPrecomputedFactorials` [no role] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+- **[Count the Number of Arrays with K Matching Adjacent Elements](../Problems/count-the-number-of-arrays-with-k-matching-adjacent-elements.md)** (`count-the-number-of-arrays-with-k-matching-adjacent-elements`)
+  - constraints: 1 <= n <= 10^5; 1 <= m <= 10^5; 0 <= k <= n - 1
+  - `CountGoodArraysByModularCombinatorics` [no role] — judged 4, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Direction Assignments with Exactly K Visible People](../Problems/direction-assignments-with-exactly-k-visible-people.md)** (`direction-assignments-with-exactly-k-visible-people`)
+  - constraints: 1 <= n <= 10^5; 0 <= pos, k <= n - 1
+  - `CountAssignmentsByPascalConvolution` [no role] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 - **[Longest Valid Parentheses](../Problems/longest-valid-parentheses.md)** (`longest-valid-parentheses`)
   - constraints: 0 <= s.length <= 3 * 10^4; s[i] is '(', or ')'.
   - `LengthByDynamicProgrammingArray` [no role] — judged 133, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
