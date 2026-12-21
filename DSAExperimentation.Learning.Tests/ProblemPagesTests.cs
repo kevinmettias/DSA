@@ -131,6 +131,20 @@ public sealed partial class ProblemPagesTests
     // The problem index's own entries link straight to their pages; the link-integrity test resolves
     // them, and this fact pins the shape the README writes.
     [Fact]
+    public void TheProblemReadme_LeadsWithTheSpecializationChains()
+    {
+        var content = Pages.Value.Single(page => page.RelativePath == ProblemPages.ReadmePath).Content;
+        var chainsIndex = content.IndexOf("## Specialization chains", StringComparison.Ordinal);
+        var problemsIndex = content.IndexOf("## Problems", StringComparison.Ordinal);
+
+        Assert.True(chainsIndex >= 0 && problemsIndex > chainsIndex);
+        Assert.Contains("### Priority-ordered extraction over a dynamic candidate set", content, StringComparison.Ordinal);
+        Assert.Contains("[IPO](ipo.md) — Unlock newly affordable projects each round and take the most profitable", content, StringComparison.Ordinal);
+        Assert.Contains("### Binary-tree structural fold over linked binary nodes", content, StringComparison.Ordinal);
+        Assert.Contains("[Maximum Depth of Binary Tree](maximum-depth-of-binary-tree.md) — Return height", content, StringComparison.Ordinal);
+    }
+
+    [Fact]
     public void TheProblemReadme_LinksEveryProblemPage()
     {
         var content = Pages.Value.Single(page => page.RelativePath == ProblemPages.ReadmePath).Content;
