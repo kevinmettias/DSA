@@ -37,6 +37,7 @@ internal static class LongestCommonPrefixSolution
     // MonotonePredicateSearch.LastTrue finds the longest shared length directly
     // instead of shrinking a candidate one character at a time. Length 0 is always
     // shared, so the search never comes back empty.
+    [StrategyRoles(StrategyRole.Reference)]
     public static string PrefixByBinarySearch(string[] values)
     {
         if (values.Length == 0)

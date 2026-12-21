@@ -348,6 +348,22 @@ strategies whose code reaches it, or both.
   - `MinEatingSpeedByManualBisection` [Interview] — judged 95, differential 0, execution only 0, not applicable 0, skipped 20, failed 0
   - `MinEatingSpeedByPredicateSearch` [Composed] — judged 95, differential 0, execution only 0, not applicable 0, skipped 20, failed 0
 
+- **[Kth Smallest Amount With Single Denomination Combination](../Problems/kth-smallest-amount-with-single-denomination-combination.md)** (`kth-smallest-amount-with-single-denomination-combination`)
+  - constraints: 1 <= coins.length <= 15; 1 <= coins[i] <= 25; 1 <= k <= 2 * 10^9; coins contains pairwise distinct integers.
+  - `KthSmallestAmountByInclusionExclusionSearch` [Reference] — judged 56, differential 0, execution only 0, not applicable 0, skipped 51, failed 0
+
+- **[Longest Common Prefix](../Problems/longest-common-prefix.md)** (`longest-common-prefix`)
+  - constraints: 1 <= strs.length <= 200; 0 <= strs[i].length <= 200; strs[i] consists of only lowercase English letters if it is non-empty.
+  - `PrefixByBinarySearch` [Reference] — judged 148, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Maximize the Minimum Powered City](../Problems/maximize-the-minimum-powered-city.md)** (`maximize-the-minimum-powered-city`)
+  - constraints: n == stations.length; 1 <= n <= 10^5; 0 <= stations[i] <= 10^5; 0 <= r <= n - 1; 0 <= k <= 10^9
+  - `MaxPowerByPredicateSearch` [Reference] — judged 114, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Maximum Number of Tasks You Can Assign](../Problems/maximum-number-of-tasks-you-can-assign.md)** (`maximum-number-of-tasks-you-can-assign`)
+  - constraints: n == tasks.length; m == workers.length; 1 <= n, m <= 5 * 10^4; 0 <= pills <= m; 0 <= tasks[i], workers[j], strength <= 10^9
+  - `MaxTaskAssignmentByPredicateSearch` [Reference] — judged 119, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 - **[Minimize the Maximum of Two Arrays](../Problems/minimize-the-maximum-of-two-arrays.md)** (`minimize-the-maximum-of-two-arrays`)
   - constraints: 2 <= divisor1, divisor2 <= 10^5; 1 <= uniqueCnt1, uniqueCnt2 < 10^9; 2 <= uniqueCnt1 + uniqueCnt2 <= 10^9
   - `MinimizeSetByPredicateSearch` [Reference] — judged 102, differential 0, execution only 0, not applicable 0, skipped 6, failed 0
@@ -367,10 +383,30 @@ strategies whose code reaches it, or both.
   - `SearchRangeByBinarySearchBounds` [Composed] — judged 130, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
   - `SearchRangeByLinearScan` [Reference] — judged 130, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+- **[Median of Two Sorted Arrays](../Problems/median-of-two-sorted-arrays.md)** (`median-of-two-sorted-arrays`)
+  - constraints: nums1.length == m; nums2.length == n; 0 <= m <= 1000; 0 <= n <= 1000; 1 <= m + n <= 2000; -10^6 <= nums1[i], nums2[i] <= 10^6
+  - `FindMedianByBinarySearchPartition` [Reference] — judged 97, differential 0, execution only 0, not applicable 0, skipped 7, failed 0
+
+- **[Minimum Size Subarray Sum](../Problems/minimum-size-subarray-sum.md)** (`minimum-size-subarray-sum`)
+  - constraints: 1 <= target <= 10^9; 1 <= nums.length <= 10^5; 1 <= nums[i] <= 10^4
+  - `MinLengthByBinarySearchPrefixSum` [Reference] — judged 72, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
+
+- **[Online Election](../Problems/online-election.md)** (`online-election`)
+  - constraints: 1 <= persons.length <= 5000; times.length == persons.length; 0 <= persons[i] < persons.length; 0 <= times[i] <= 10^9; times is sorted in a strictly increasing order.; times[0] <= t <= 10^9; At most 10^4 calls will be made to q.
+  - `CreateByPrecomputedBinarySearch` [Reference] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Random Pick with Weight](../Problems/random-pick-with-weight.md)** (`random-pick-with-weight`)
+  - constraints: 1 <= w.length <= 10^4; 1 <= w[i] <= 10^5; pickIndex will be called at most 10^4 times.
+  - `CreateByBinarySearchUpperBound` [Reference] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 - **[Search Insert Position](../Problems/search-insert-position.md)** (`search-insert-position`)
   - constraints: 1 <= nums.length <= 10^4; -10^4 <= nums[i] <= 10^4; nums contains distinct values sorted in ascending order.; -10^4 <= target <= 10^4
   - `SearchInsertByBinarySearchLowerBound` [Composed] — judged 113, differential 0, execution only 0, not applicable 0, skipped 4, failed 0
   - `SearchInsertByLinearScan` [Reference] — judged 113, differential 0, execution only 0, not applicable 0, skipped 4, failed 0
+
+- **[Search Suggestions System](../Problems/search-suggestions-system.md)** (`search-suggestions-system`)
+  - constraints: 1 <= products.length <= 1000; 1 <= products[i].length <= 3000; 1 <= sum(products[i].length) <= 2 * 10^4; All the strings of products are unique.; products[i] consists of lowercase English letters.; 1 <= searchWord.length <= 1000; searchWord consists of lowercase English letters.
+  - `SuggestedProductsBySortedPrefixSearch` [Reference] — judged 109, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Search a 2D Matrix](../Problems/search-a-2d-matrix.md)** (`search-a-2d-matrix`)
   - constraints: m == matrix.length; n == matrix[i].length; 1 <= m, n <= 100; -10^4 <= matrix[i][j], target <= 10^4
@@ -383,6 +419,18 @@ strategies whose code reaches it, or both.
 - **[Search in Rotated Sorted Array II](../Problems/search-in-rotated-sorted-array-ii.md)** (`search-in-rotated-sorted-array-ii`)
   - constraints: 1 <= nums.length <= 5000; -10^4 <= nums[i] <= 10^4; nums is guaranteed to be rotated at some pivot.; -10^4 <= target <= 10^4
   - `HasTargetByTrimDuplicatesThenBinarySearch` [Reference] — judged 77, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Snapshot Array](../Problems/snapshot-array.md)** (`snapshot-array`)
+  - constraints: 1 <= length <= 5 * 10^4; 0 <= index < length; 0 <= val <= 10^9; 0 <= snap_id < (the total number of times we call snap()); At most 5 * 10^4 calls will be made to set, snap, and get.
+  - `CreateByBinarySearchFloor` [Reference] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Time Based Key-Value Store](../Problems/time-based-key-value-store.md)** (`time-based-key-value-store`)
+  - constraints: 1 <= key.length, value.length <= 100; key and value consist of lowercase English letters and digits.; 1 <= timestamp <= 10^7; All the timestamps timestamp of set are strictly increasing.; At most 2 * 10^5 calls will be made to set and get.
+  - `CreateByBinarySearchFloor` [Reference] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Two Sum II - Input Array Is Sorted](../Problems/two-sum-ii-input-array-is-sorted.md)** (`two-sum-ii-input-array-is-sorted`)
+  - constraints: 2 <= numbers.length <= 3 * 10^4; -1000 <= numbers[i] <= 1000; numbers is sorted in non-decreasing order.; -1000 <= target <= 1000; The tests are generated such that there is exactly one solution.
+  - `TryFindIndicesByBinarySearch` [Reference] — judged 22, differential 0, execution only 0, not applicable 0, skipped 66, failed 0
 
 ### Implicit numeric range
 

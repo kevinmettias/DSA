@@ -49,6 +49,7 @@ internal static class MinimumSizeSubarraySumSolution
 
     // The composed answer: PrefixSums' running totals, binary-searched via
     // BinarySearch.LowerBound for each start index's earliest qualifying end.
+    [StrategyRoles(StrategyRole.Reference)]
     public static int MinLengthByBinarySearchPrefixSum(int target, int[] nums)
     {
         var prefix = new PrefixSums<int, Addition<int>>(nums);

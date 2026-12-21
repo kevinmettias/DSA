@@ -36,6 +36,7 @@ internal static class MedianOfTwoSortedArraysSolution
     private static double AverageOfMiddleTwo(int[] values, int mid)
         => (values[mid - 1] + values[mid]) / AverageDivisor;
 
+    [StrategyRoles(StrategyRole.Reference)]
     public static double FindMedianByBinarySearchPartition(int[] nums1, int[] nums2)
     {
         if (nums1.Length > nums2.Length)

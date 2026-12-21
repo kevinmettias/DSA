@@ -30,6 +30,7 @@ internal static class OnlineElectionSolution
     public static ITopVotedCandidate CreateByPerQueryRescan(int[] persons, int[] times) =>
         new PerQueryRescanCandidate(persons, times);
 
+    [StrategyRoles(StrategyRole.Reference)]
     public static ITopVotedCandidate CreateByPrecomputedBinarySearch(int[] persons, int[] times) =>
         new PrecomputedBinarySearchCandidate(persons, times);
 

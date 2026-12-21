@@ -47,6 +47,7 @@ internal static class MaximumNumberOfTasksYouCanAssignSolution
     // This repo's own MonotonePredicateSearch over the candidate counts: they are never
     // materialized, each probe just reruns the greedy check, and the last k that can
     // be assigned is the answer. k = 0 always can, so the search never reports none.
+    [StrategyRoles(StrategyRole.Reference)]
     public static int MaxTaskAssignmentByPredicateSearch(int[] tasks, int[] workers, int pills, int strength)
     {
         var assignment = SortedTaskAssignment.From(tasks, workers, pills, strength);

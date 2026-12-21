@@ -27,6 +27,7 @@ namespace DSAExperimentation.LeetCode.Solutions.TimeBasedKeyValueStore;
 internal static class TimeBasedKeyValueStoreSolution
 {
     // Real answer: parallel history columns plus BinarySearch.UpperBound.
+    [StrategyRoles(StrategyRole.Reference)]
     public static ITimeMap CreateByBinarySearchFloor() => new BinarySearchFloorTimeMap();
 
     // The textbook answer: append to a flat list per key and scan it forward until

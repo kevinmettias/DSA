@@ -49,6 +49,7 @@ internal static class TwoSumIIInputArrayIsSortedSolution
     // sorted suffix that follows it locates the complement in O(log n) - reusing
     // this repo's own OffsetSequence<int> to hand BinarySearch that suffix without
     // copying it into a fresh array first.
+    [StrategyRoles(StrategyRole.Reference)]
     public static int[] TryFindIndicesByBinarySearch(int[] nums, int target)
     {
         for (var i = 0; i < nums.Length; i++)

@@ -78,6 +78,7 @@ internal static class SearchSuggestionsSystemSolution
     // matches, stopping the instant a candidate no longer carries the prefix.
     // The same composition FindFirstAndLastPositionOfElementInSortedArray and
     // SortAnArray use individually.
+    [StrategyRoles(StrategyRole.Reference)]
     public static List<string[]> SuggestedProductsBySortedPrefixSearch(string[] products, string searchWord)
     {
         var sorted = MergeSort.SortedCopy(products, StringComparer.Ordinal);

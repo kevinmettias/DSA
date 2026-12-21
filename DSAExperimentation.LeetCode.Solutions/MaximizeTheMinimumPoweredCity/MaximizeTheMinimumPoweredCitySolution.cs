@@ -64,6 +64,7 @@ internal static class MaximizeTheMinimumPoweredCitySolution
     // This repo's own MonotonePredicateSearch over the target range: the candidate
     // targets are never materialized, each probe just reruns the greedy sweep, and the
     // last target every city can reach is the answer.
+    [StrategyRoles(StrategyRole.Reference)]
     public static long MaxPowerByPredicateSearch(int[] stations, int radius, int extraStations)
     {
         var plan = PoweredCityPlan.From(stations, radius, extraStations);

@@ -130,7 +130,19 @@ public sealed partial class SliceWalkTests
                 ("search-a-2d-matrix", MonotoneBoundarySearch.ExplicitSortedSequence),
                 ("search-in-rotated-sorted-array", MonotoneBoundarySearch.ExplicitSortedSequence),
                 ("search-in-rotated-sorted-array-ii", MonotoneBoundarySearch.ExplicitSortedSequence),
-                ("peak-index-in-a-mountain-array", MonotoneBoundarySearch.UnimodalSlope)),
+                ("peak-index-in-a-mountain-array", MonotoneBoundarySearch.UnimodalSlope),
+                ("kth-smallest-amount-with-single-denomination-combination", MonotoneBoundarySearch.ComputedFeasibility),
+                ("longest-common-prefix", MonotoneBoundarySearch.ComputedFeasibility),
+                ("maximize-the-minimum-powered-city", MonotoneBoundarySearch.ComputedFeasibility),
+                ("maximum-number-of-tasks-you-can-assign", MonotoneBoundarySearch.ComputedFeasibility),
+                ("median-of-two-sorted-arrays", MonotoneBoundarySearch.ExplicitSortedSequence),
+                ("minimum-size-subarray-sum", MonotoneBoundarySearch.ExplicitSortedSequence),
+                ("online-election", MonotoneBoundarySearch.ExplicitSortedSequence),
+                ("random-pick-with-weight", MonotoneBoundarySearch.ExplicitSortedSequence),
+                ("search-suggestions-system", MonotoneBoundarySearch.ExplicitSortedSequence),
+                ("snapshot-array", MonotoneBoundarySearch.ExplicitSortedSequence),
+                ("time-based-key-value-store", MonotoneBoundarySearch.ExplicitSortedSequence),
+                ("two-sum-ii-input-array-is-sorted", MonotoneBoundarySearch.ExplicitSortedSequence)),
             ApplicationLinesOf(concept));
 
         AssertPageApplicationsAgreeWithTheCuration(concept);
@@ -330,6 +342,18 @@ public sealed partial class SliceWalkTests
                 .Append("best-time-to-buy-and-sell-stock-using-strategy")
                 .Append("find-consecutive-integers-from-a-data-stream")
                 .Append("minimum-absolute-difference-between-elements-with-constraint")
+                .Append("kth-smallest-amount-with-single-denomination-combination")
+                .Append("longest-common-prefix")
+                .Append("maximize-the-minimum-powered-city")
+                .Append("maximum-number-of-tasks-you-can-assign")
+                .Append("median-of-two-sorted-arrays")
+                .Append("minimum-size-subarray-sum")
+                .Append("online-election")
+                .Append("random-pick-with-weight")
+                .Append("search-suggestions-system")
+                .Append("snapshot-array")
+                .Append("time-based-key-value-store")
+                .Append("two-sum-ii-input-array-is-sorted")
                 .Order(StringComparer.Ordinal)
                 .ToList(),
             SlugsIn(StudyPages.BlindPagePath(ConceptFamily.BoundaryMaintenance)));
@@ -349,8 +373,9 @@ public sealed partial class SliceWalkTests
                 foreach (var strategy in problem.Strategies)
                 {
                     var solution = CuratedProblems.All.Single(candidate =>
-                        StrategySet.NamesIn(candidate).Contains(strategy.Name, StringComparer.Ordinal));
+                        SlugOfProblem(candidate) == problem.TitleSlug);
 
+                    Assert.Contains(strategy.Name, StrategySet.NamesIn(solution), StringComparer.Ordinal);
                     Assert.Contains(
                         CuratedRelationships.All,
                         relationship => relationship.Kind == RelationshipKind.ReducesTo

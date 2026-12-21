@@ -32,6 +32,7 @@ internal static class RandomPickWithWeightSolution
         return new RandomPickWithWeightByLinearScan(weights, random);
     }
 
+    [StrategyRoles(StrategyRole.Reference)]
     public static IRandomPickWithWeight CreateByBinarySearchUpperBound(int[] weights)
     {
         var random = new Random(Seed);

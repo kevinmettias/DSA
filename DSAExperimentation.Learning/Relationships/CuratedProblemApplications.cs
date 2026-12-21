@@ -243,6 +243,18 @@ using DSAExperimentation.LeetCode.Solutions.SearchInRotatedSortedArray;
 using DSAExperimentation.LeetCode.Solutions.SearchInRotatedSortedArrayII;
 using DSAExperimentation.LeetCode.Solutions.SlidingWindowMedian;
 using DSAExperimentation.LeetCode.Solutions.UglyNumberIII;
+using DSAExperimentation.LeetCode.Solutions.KthSmallestAmountWithSingleDenominationCombination;
+using DSAExperimentation.LeetCode.Solutions.LongestCommonPrefix;
+using DSAExperimentation.LeetCode.Solutions.MaximizeTheMinimumPoweredCity;
+using DSAExperimentation.LeetCode.Solutions.MaximumNumberOfTasksYouCanAssign;
+using DSAExperimentation.LeetCode.Solutions.MedianOfTwoSortedArrays;
+using DSAExperimentation.LeetCode.Solutions.MinimumSizeSubarraySum;
+using DSAExperimentation.LeetCode.Solutions.OnlineElection;
+using DSAExperimentation.LeetCode.Solutions.RandomPickWithWeight;
+using DSAExperimentation.LeetCode.Solutions.SearchSuggestionsSystem;
+using DSAExperimentation.LeetCode.Solutions.SnapshotArray;
+using DSAExperimentation.LeetCode.Solutions.TimeBasedKeyValueStore;
+using DSAExperimentation.LeetCode.Solutions.TwoSumIIInputArrayIsSorted;
 using DSAExperimentation.LeetCode.Solutions.IPO;
 using DSAExperimentation.LeetCode.Solutions.KClosestPointsToOrigin;
 using DSAExperimentation.LeetCode.Solutions.KthLargestElement;
@@ -1002,6 +1014,42 @@ internal static class CuratedProblemApplications
 
     private const string MinimizeMaxTwoArraysSource =
         "DSAExperimentation.LeetCode.Solutions/MinimizeTheMaximumOfTwoArrays/MinimizeTheMaximumOfTwoArraysSolution.cs";
+
+    private const string KthSmallestAmountSource =
+        "DSAExperimentation.LeetCode.Solutions/KthSmallestAmountWithSingleDenominationCombination/KthSmallestAmountWithSingleDenominationCombinationSolution.cs";
+
+    private const string LongestCommonPrefixSource =
+        "DSAExperimentation.LeetCode.Solutions/LongestCommonPrefix/LongestCommonPrefixSolution.cs";
+
+    private const string MaxMinPoweredCitySource =
+        "DSAExperimentation.LeetCode.Solutions/MaximizeTheMinimumPoweredCity/MaximizeTheMinimumPoweredCitySolution.cs";
+
+    private const string MaxTasksAssignSource =
+        "DSAExperimentation.LeetCode.Solutions/MaximumNumberOfTasksYouCanAssign/MaximumNumberOfTasksYouCanAssignSolution.cs";
+
+    private const string MedianTwoSortedSource =
+        "DSAExperimentation.LeetCode.Solutions/MedianOfTwoSortedArrays/MedianOfTwoSortedArraysSolution.cs";
+
+    private const string MinimumSizeSubarraySource =
+        "DSAExperimentation.LeetCode.Solutions/MinimumSizeSubarraySum/MinimumSizeSubarraySumSolution.cs";
+
+    private const string OnlineElectionSource =
+        "DSAExperimentation.LeetCode.Solutions/OnlineElection/OnlineElectionSolution.cs";
+
+    private const string RandomPickWeightSource =
+        "DSAExperimentation.LeetCode.Solutions/RandomPickWithWeight/RandomPickWithWeightSolution.cs";
+
+    private const string SearchSuggestionsSource =
+        "DSAExperimentation.LeetCode.Solutions/SearchSuggestionsSystem/SearchSuggestionsSystemSolution.cs";
+
+    private const string SnapshotArraySource =
+        "DSAExperimentation.LeetCode.Solutions/SnapshotArray/SnapshotArraySolution.cs";
+
+    private const string TimeBasedKeyValueSource =
+        "DSAExperimentation.LeetCode.Solutions/TimeBasedKeyValueStore/TimeBasedKeyValueStoreSolution.cs";
+
+    private const string TwoSumIISource =
+        "DSAExperimentation.LeetCode.Solutions/TwoSumIIInputArrayIsSorted/TwoSumIIInputArrayIsSortedSolution.cs";
 
     private const string HouseRobberIISource =
         "DSAExperimentation.LeetCode.Solutions/HouseRobberII/HouseRobberIISolution.cs";
@@ -2345,6 +2393,68 @@ internal static class CuratedProblemApplications
             typeof(MonotoneBoundarySearch),
             MonotoneBoundarySearch.ComputedFeasibility,
             MinimizeMaxTwoArraysSource),
+        Relationship.ReducesTo(
+            (typeof(KthSmallestAmountWithSingleDenominationCombinationSolution),
+                nameof(KthSmallestAmountWithSingleDenominationCombinationSolution.KthSmallestAmountByInclusionExclusionSearch)),
+            typeof(MonotoneBoundarySearch),
+            MonotoneBoundarySearch.ComputedFeasibility,
+            KthSmallestAmountSource),
+        Relationship.ReducesTo(
+            (typeof(LongestCommonPrefixSolution), nameof(LongestCommonPrefixSolution.PrefixByBinarySearch)),
+            typeof(MonotoneBoundarySearch),
+            MonotoneBoundarySearch.ComputedFeasibility,
+            LongestCommonPrefixSource),
+        Relationship.ReducesTo(
+            (typeof(MaximizeTheMinimumPoweredCitySolution), nameof(MaximizeTheMinimumPoweredCitySolution.MaxPowerByPredicateSearch)),
+            typeof(MonotoneBoundarySearch),
+            MonotoneBoundarySearch.ComputedFeasibility,
+            MaxMinPoweredCitySource),
+        Relationship.ReducesTo(
+            (typeof(MaximumNumberOfTasksYouCanAssignSolution),
+                nameof(MaximumNumberOfTasksYouCanAssignSolution.MaxTaskAssignmentByPredicateSearch)),
+            typeof(MonotoneBoundarySearch),
+            MonotoneBoundarySearch.ComputedFeasibility,
+            MaxTasksAssignSource),
+        Relationship.ReducesTo(
+            (typeof(MedianOfTwoSortedArraysSolution), nameof(MedianOfTwoSortedArraysSolution.FindMedianByBinarySearchPartition)),
+            typeof(MonotoneBoundarySearch),
+            MonotoneBoundarySearch.ExplicitSortedSequence,
+            MedianTwoSortedSource),
+        Relationship.ReducesTo(
+            (typeof(MinimumSizeSubarraySumSolution), nameof(MinimumSizeSubarraySumSolution.MinLengthByBinarySearchPrefixSum)),
+            typeof(MonotoneBoundarySearch),
+            MonotoneBoundarySearch.ExplicitSortedSequence,
+            MinimumSizeSubarraySource),
+        Relationship.ReducesTo(
+            (typeof(OnlineElectionSolution), nameof(OnlineElectionSolution.CreateByPrecomputedBinarySearch)),
+            typeof(MonotoneBoundarySearch),
+            MonotoneBoundarySearch.ExplicitSortedSequence,
+            OnlineElectionSource),
+        Relationship.ReducesTo(
+            (typeof(RandomPickWithWeightSolution), nameof(RandomPickWithWeightSolution.CreateByBinarySearchUpperBound)),
+            typeof(MonotoneBoundarySearch),
+            MonotoneBoundarySearch.ExplicitSortedSequence,
+            RandomPickWeightSource),
+        Relationship.ReducesTo(
+            (typeof(SearchSuggestionsSystemSolution), nameof(SearchSuggestionsSystemSolution.SuggestedProductsBySortedPrefixSearch)),
+            typeof(MonotoneBoundarySearch),
+            MonotoneBoundarySearch.ExplicitSortedSequence,
+            SearchSuggestionsSource),
+        Relationship.ReducesTo(
+            (typeof(SnapshotArraySolution), nameof(SnapshotArraySolution.CreateByBinarySearchFloor)),
+            typeof(MonotoneBoundarySearch),
+            MonotoneBoundarySearch.ExplicitSortedSequence,
+            SnapshotArraySource),
+        Relationship.ReducesTo(
+            (typeof(TimeBasedKeyValueStoreSolution), nameof(TimeBasedKeyValueStoreSolution.CreateByBinarySearchFloor)),
+            typeof(MonotoneBoundarySearch),
+            MonotoneBoundarySearch.ExplicitSortedSequence,
+            TimeBasedKeyValueSource),
+        Relationship.ReducesTo(
+            (typeof(TwoSumIIInputArrayIsSortedSolution), nameof(TwoSumIIInputArrayIsSortedSolution.TryFindIndicesByBinarySearch)),
+            typeof(MonotoneBoundarySearch),
+            MonotoneBoundarySearch.ExplicitSortedSequence,
+            TwoSumIISource),
 
         Relationship.ReducesTo(
             (typeof(ReplaceWordsSolution), nameof(ReplaceWordsSolution.ReplaceByTrieWalk)),

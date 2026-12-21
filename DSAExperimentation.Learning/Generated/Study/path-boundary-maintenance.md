@@ -31,6 +31,10 @@ the rule or the sweep it names.
 - [Capacity To Ship Packages Within D Days](https://leetcode.com/problems/capacity-to-ship-packages-within-d-days/) · [study page](../Problems/capacity-to-ship-packages-within-d-days.md)
 - [Find Minimum Time to Finish All Jobs](https://leetcode.com/problems/find-minimum-time-to-finish-all-jobs/) · [study page](../Problems/find-minimum-time-to-finish-all-jobs.md)
 - [Koko Eating Bananas](https://leetcode.com/problems/koko-eating-bananas/) · [study page](../Problems/koko-eating-bananas.md)
+- [Kth Smallest Amount With Single Denomination Combination](https://leetcode.com/problems/kth-smallest-amount-with-single-denomination-combination/) · [study page](../Problems/kth-smallest-amount-with-single-denomination-combination.md)
+- [Longest Common Prefix](https://leetcode.com/problems/longest-common-prefix/) · [study page](../Problems/longest-common-prefix.md)
+- [Maximize the Minimum Powered City](https://leetcode.com/problems/maximize-the-minimum-powered-city/) · [study page](../Problems/maximize-the-minimum-powered-city.md)
+- [Maximum Number of Tasks You Can Assign](https://leetcode.com/problems/maximum-number-of-tasks-you-can-assign/) · [study page](../Problems/maximum-number-of-tasks-you-can-assign.md)
 - [Minimize the Maximum of Two Arrays](https://leetcode.com/problems/minimize-the-maximum-of-two-arrays/) · [study page](../Problems/minimize-the-maximum-of-two-arrays.md)
 - [Nth Magical Number](https://leetcode.com/problems/nth-magical-number/) · [study page](../Problems/nth-magical-number.md)
 - [Ugly Number III](https://leetcode.com/problems/ugly-number-iii/) · [study page](../Problems/ugly-number-iii.md)
@@ -38,10 +42,18 @@ the rule or the sweep it names.
 ### Explicit sorted sequence
 
 - [Find First and Last Position of Element in Sorted Array](https://leetcode.com/problems/find-first-and-last-position-of-element-in-sorted-array/) · [study page](../Problems/find-first-and-last-position-of-element-in-sorted-array.md)
+- [Median of Two Sorted Arrays](https://leetcode.com/problems/median-of-two-sorted-arrays/) · [study page](../Problems/median-of-two-sorted-arrays.md)
+- [Minimum Size Subarray Sum](https://leetcode.com/problems/minimum-size-subarray-sum/) · [study page](../Problems/minimum-size-subarray-sum.md)
+- [Online Election](https://leetcode.com/problems/online-election/) · [study page](../Problems/online-election.md)
+- [Random Pick with Weight](https://leetcode.com/problems/random-pick-with-weight/) · [study page](../Problems/random-pick-with-weight.md)
 - [Search Insert Position](https://leetcode.com/problems/search-insert-position/) · [study page](../Problems/search-insert-position.md)
+- [Search Suggestions System](https://leetcode.com/problems/search-suggestions-system/) · [study page](../Problems/search-suggestions-system.md)
 - [Search a 2D Matrix](https://leetcode.com/problems/search-a-2d-matrix/) · [study page](../Problems/search-a-2d-matrix.md)
 - [Search in Rotated Sorted Array](https://leetcode.com/problems/search-in-rotated-sorted-array/) · [study page](../Problems/search-in-rotated-sorted-array.md)
 - [Search in Rotated Sorted Array II](https://leetcode.com/problems/search-in-rotated-sorted-array-ii/) · [study page](../Problems/search-in-rotated-sorted-array-ii.md)
+- [Snapshot Array](https://leetcode.com/problems/snapshot-array/) · [study page](../Problems/snapshot-array.md)
+- [Time Based Key-Value Store](https://leetcode.com/problems/time-based-key-value-store/) · [study page](../Problems/time-based-key-value-store.md)
+- [Two Sum II - Input Array Is Sorted](https://leetcode.com/problems/two-sum-ii-input-array-is-sorted/) · [study page](../Problems/two-sum-ii-input-array-is-sorted.md)
 
 ### Implicit numeric range
 

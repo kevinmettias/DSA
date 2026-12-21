@@ -33,6 +33,7 @@ internal static class SnapshotArraySolution
     private const int UnwrittenValue = 0;
 
     // Real answer: parallel history columns plus BinarySearch.UpperBound.
+    [StrategyRoles(StrategyRole.Reference)]
     public static ISnapshotArray CreateByBinarySearchFloor(int length) =>
         new BinarySearchFloorSnapshotArray(length);
 

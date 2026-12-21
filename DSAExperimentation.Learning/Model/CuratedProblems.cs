@@ -243,6 +243,18 @@ using DSAExperimentation.LeetCode.Solutions.SearchInRotatedSortedArray;
 using DSAExperimentation.LeetCode.Solutions.SearchInRotatedSortedArrayII;
 using DSAExperimentation.LeetCode.Solutions.SlidingWindowMedian;
 using DSAExperimentation.LeetCode.Solutions.UglyNumberIII;
+using DSAExperimentation.LeetCode.Solutions.KthSmallestAmountWithSingleDenominationCombination;
+using DSAExperimentation.LeetCode.Solutions.LongestCommonPrefix;
+using DSAExperimentation.LeetCode.Solutions.MaximizeTheMinimumPoweredCity;
+using DSAExperimentation.LeetCode.Solutions.MaximumNumberOfTasksYouCanAssign;
+using DSAExperimentation.LeetCode.Solutions.MedianOfTwoSortedArrays;
+using DSAExperimentation.LeetCode.Solutions.MinimumSizeSubarraySum;
+using DSAExperimentation.LeetCode.Solutions.OnlineElection;
+using DSAExperimentation.LeetCode.Solutions.RandomPickWithWeight;
+using DSAExperimentation.LeetCode.Solutions.SearchSuggestionsSystem;
+using DSAExperimentation.LeetCode.Solutions.SnapshotArray;
+using DSAExperimentation.LeetCode.Solutions.TimeBasedKeyValueStore;
+using DSAExperimentation.LeetCode.Solutions.TwoSumIIInputArrayIsSorted;
 using DSAExperimentation.LeetCode.Solutions.IPO;
 using DSAExperimentation.LeetCode.Solutions.KClosestPointsToOrigin;
 using DSAExperimentation.LeetCode.Solutions.KthLargestElement;
@@ -529,5 +541,17 @@ internal static class CuratedProblems
         typeof(NthMagicalNumberSolution),
         typeof(UglyNumberIIISolution),
         typeof(MinimizeTheMaximumOfTwoArraysSolution),
+        typeof(KthSmallestAmountWithSingleDenominationCombinationSolution),
+        typeof(LongestCommonPrefixSolution),
+        typeof(MaximizeTheMinimumPoweredCitySolution),
+        typeof(MaximumNumberOfTasksYouCanAssignSolution),
+        typeof(MedianOfTwoSortedArraysSolution),
+        typeof(MinimumSizeSubarraySumSolution),
+        typeof(OnlineElectionSolution),
+        typeof(RandomPickWithWeightSolution),
+        typeof(SearchSuggestionsSystemSolution),
+        typeof(SnapshotArraySolution),
+        typeof(TimeBasedKeyValueStoreSolution),
+        typeof(TwoSumIIInputArrayIsSortedSolution),
     ];
 }

@@ -81,6 +81,7 @@ internal static class KthSmallestAmountWithSingleDenominationCombinationSolution
     // independent of rank itself; coins.Length <= 15 keeps that subset walk small. The
     // range is searched in long because rank * min(coins) reaches 5 * 10^10, and its top
     // always holds: the smallest coin alone already has rank multiples up to it.
+    [StrategyRoles(StrategyRole.Reference)]
     public static long KthSmallestAmountByInclusionExclusionSearch(int[] coins, long rank) =>
         MonotonePredicateSearch.FirstTrue(1L, rank * coins.Min(), new ReachesRank(coins, rank));
 

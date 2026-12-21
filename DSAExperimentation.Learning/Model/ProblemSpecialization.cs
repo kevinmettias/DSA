@@ -269,6 +269,18 @@ using DSAExperimentation.LeetCode.Solutions.SearchInRotatedSortedArray;
 using DSAExperimentation.LeetCode.Solutions.SearchInRotatedSortedArrayII;
 using DSAExperimentation.LeetCode.Solutions.SlidingWindowMedian;
 using DSAExperimentation.LeetCode.Solutions.UglyNumberIII;
+using DSAExperimentation.LeetCode.Solutions.KthSmallestAmountWithSingleDenominationCombination;
+using DSAExperimentation.LeetCode.Solutions.LongestCommonPrefix;
+using DSAExperimentation.LeetCode.Solutions.MaximizeTheMinimumPoweredCity;
+using DSAExperimentation.LeetCode.Solutions.MaximumNumberOfTasksYouCanAssign;
+using DSAExperimentation.LeetCode.Solutions.MedianOfTwoSortedArrays;
+using DSAExperimentation.LeetCode.Solutions.MinimumSizeSubarraySum;
+using DSAExperimentation.LeetCode.Solutions.OnlineElection;
+using DSAExperimentation.LeetCode.Solutions.RandomPickWithWeight;
+using DSAExperimentation.LeetCode.Solutions.SearchSuggestionsSystem;
+using DSAExperimentation.LeetCode.Solutions.SnapshotArray;
+using DSAExperimentation.LeetCode.Solutions.TimeBasedKeyValueStore;
+using DSAExperimentation.LeetCode.Solutions.TwoSumIIInputArrayIsSorted;
 
 namespace DSAExperimentation.Learning.Model;
 
@@ -1794,6 +1806,90 @@ internal static class ProblemSpecializations
             "O(log n) time, O(1) space",
             "Feasibility is monotone in the candidate maximum x: any solution valid at one limit remains valid at every larger limit.",
             "Manual bisection repeats the same check; constructive allocation fails without searching the maximum."),
+        BoundaryEntry(
+            typeof(KthSmallestAmountWithSingleDenominationCombinationSolution),
+            "Smallest x whose inclusion-exclusion count of multiples across coin subsets reaches rank",
+            "Find the rank-th amount divisible by at least one denomination by binary-searching the count",
+            "O(2^c log(rank × min coin)) time for c coins, O(c) space",
+            "The count of valid amounts up to x is monotone in x, so binary search locates the first x reaching rank.",
+            "A min-heap merge generates amounts in order at O(rank log c); direct counting scan is too slow for huge rank."),
+        BoundaryEntry(
+            typeof(LongestCommonPrefixSolution),
+            "Longest length L such that every string shares the first L characters",
+            "Find the longest common prefix by binary-searching prefix length",
+            "O(n × log L_min × L_min) time, O(1) space",
+            "If a prefix length is shared, every shorter length is shared, so the feasible lengths form a monotone boundary.",
+            "Vertical scan compares characters column by column; a trie or pairwise scan also works."),
+        BoundaryEntry(
+            typeof(MaximizeTheMinimumPoweredCitySolution),
+            "Largest minimum city power achievable with extra stations, checking feasibility by greedy range coverage",
+            "Maximize the minimum city power via binary search over candidate target power",
+            "O(n log(maxTarget)) time, O(n) space",
+            "Feasibility is monotone in target power, and a greedy sweep places extra stations as late as needed to satisfy each deficient city.",
+            "A rescanning probe is O(n^2 log); linear simulation cannot search the target directly."),
+        BoundaryEntry(
+            typeof(MaximumNumberOfTasksYouCanAssignSolution),
+            "Largest k for which some k tasks can be assigned to workers using at most pills with a strength boost",
+            "Maximize assigned task count through binary search over k with a greedy feasibility check",
+            "O((n + m) log(min(n, m))) time, O(n + m) space",
+            "If k tasks can be assigned, every smaller k can, so feasibility is monotone and a greedy assignment checks a candidate count.",
+            "Binary searching over sorted workers with a deque is optimal; dynamic programming is exponential."),
+        BoundaryEntry(
+            typeof(MedianOfTwoSortedArraysSolution),
+            "Partition the two sorted arrays so left sides hold the same count and every left value is at most every right value",
+            "Find the median of two sorted arrays by binary-searching the partition",
+            "O(log min(n, m)) time, O(1) space",
+            "The correct partition boundary is monotone in the cut position, so binary search narrows to the crossing where max-left <= min-right.",
+            "Merge and sort is O(n + m); k-th element binary search on the value range also works."),
+        BoundaryEntry(
+            typeof(MinimumSizeSubarraySumSolution),
+            "For each start, lower-bound prefix[start] + target in increasing prefix sums and minimize end - start",
+            "Find the shortest subarray with sum at least target using sorted prefix sums",
+            "O(n log n) time, O(n) space",
+            "Positive numbers make prefix sums strictly increasing, so the earliest qualifying end is one lower-bound probe.",
+            "A sliding window is O(n) for positive numbers; prefix sums with binary search trades linear for logarithmic per start."),
+        BoundaryEntry(
+            typeof(OnlineElectionSolution),
+            "Precompute the leading candidate after each vote time and floor-query the latest time at or before the query",
+            "Answer top-voted candidate queries by binary-searching the time history",
+            "O(n log n) preprocessing or O(n), O(log n) per query",
+            "Vote times are sorted and the leader only changes at vote times, so a floor search returns the applicable winner.",
+            "Per-query rescan is O(n); a segment tree or leaders array with binary search also works."),
+        BoundaryEntry(
+            typeof(RandomPickWithWeightSolution),
+            "Build cumulative weights, pick a uniform point, and upper-bound it to an index",
+            "Sample a weighted index using prefix sums and binary search",
+            "O(n) build, O(log n) per pick, O(n) space",
+            "Cumulative weights partition the range into intervals proportional to weight, and upper bound locates the containing interval.",
+            "An alias table gives expected O(1) pick; linear scan is O(n) per pick."),
+        BoundaryEntry(
+            typeof(SearchSuggestionsSystemSolution),
+            "Sorted products; for each prefix, lower-bound its range and take the first three entries",
+            "Return three lexicographically smallest products matching each search prefix",
+            "O(n log n + L log n) time, O(n) space",
+            "Equal prefixes occupy a contiguous range in sorted product order, found by two binary bounds.",
+            "A prefix trie storing top three suggestions per node answers in O(L); scanning all products per prefix is O(nL)."),
+        BoundaryEntry(
+            typeof(SnapshotArraySolution),
+            "Each index keeps sorted (snapshot, value) history; floor-query snapshot id to read the latest assignment",
+            "Support point updates and historical snapshot reads using per-index binary search",
+            "O(log n) per read, O(log n) or O(1) per write, O(total updates) space",
+            "Snapshots only advance, so per-index history entries are sorted by snapshot id and a floor search retrieves the value at any past snapshot.",
+            "Copying the array per snapshot is O(n) memory each; linear scan of history per index is slower."),
+        BoundaryEntry(
+            typeof(TimeBasedKeyValueStoreSolution),
+            "Each key keeps sorted timestamps with values; floor-query the greatest timestamp at or before the requested time",
+            "Support set(key, value, time) and floor-timestamp get using binary search",
+            "O(log n) per query, O(total entries) space",
+            "Set times per key are inserted in increasing order, so the floor is one binary search over the key's history.",
+            "Linear scan backward is O(n) per query; a balanced map keyed by time also works."),
+        BoundaryEntry(
+            typeof(TwoSumIIInputArrayIsSortedSolution),
+            "For each i, binary-search the sorted suffix for target - nums[i]",
+            "Find the pair of indices adding to target in a sorted array with binary search",
+            "O(n log n) time, O(1) space",
+            "The sorted order makes the complement lookup a boundary search in the suffix after i.",
+            "Two-pointer squeeze is O(n); a hash map finds pairs in O(n) but needs O(n) space."),
     ];
 
     internal static ProblemSpecialization? Of(Type solutionType) =>
