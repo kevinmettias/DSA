@@ -77,6 +77,11 @@ using DSAExperimentation.LeetCode.Solutions.MaximumLengthOfRepeatedSubarray;
 using DSAExperimentation.LeetCode.Solutions.MinimumScoreTriangulationOfPolygon;
 using DSAExperimentation.LeetCode.Solutions.SellingPiecesOfWood;
 using DSAExperimentation.LeetCode.Solutions.UniqueBinarySearchTreesII;
+using DSAExperimentation.LeetCode.Solutions.FindingMKAverage;
+using DSAExperimentation.LeetCode.Solutions.RangeSumQuery2DImmutable;
+using DSAExperimentation.LeetCode.Solutions.RangeSumQueryImmutable;
+using DSAExperimentation.LeetCode.Solutions.RangeSumQueryMutable;
+using DSAExperimentation.LeetCode.Solutions.TheSkylineProblem;
 using DSAExperimentation.LeetCode.Solutions.IPO;
 using DSAExperimentation.LeetCode.Solutions.KClosestPointsToOrigin;
 using DSAExperimentation.LeetCode.Solutions.KthLargestElement;
@@ -197,5 +202,10 @@ internal static class CuratedProblems
         typeof(CountSortedVowelStringsSolution),
         typeof(DifferentWaysToAddParenthesesSolution),
         typeof(SellingPiecesOfWoodSolution),
+        typeof(RangeSumQueryImmutableSolution),
+        typeof(RangeSumQueryMutableSolution),
+        typeof(RangeSumQuery2DImmutableSolution),
+        typeof(FindingMKAverageSolution),
+        typeof(TheSkylineProblemSolution),
     ];
 }

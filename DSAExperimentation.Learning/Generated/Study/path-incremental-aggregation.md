@@ -23,11 +23,13 @@ the partials it stores.
 
 ### Hierarchical halving
 
-- none
+- [Range Sum Query - Mutable](https://leetcode.com/problems/range-sum-query-mutable/) · [study page](../Problems/range-sum-query-mutable.md)
 
 ### Low-bit blocks
 
-- none
+- [Finding MK Average](https://leetcode.com/problems/finding-mk-average/) · [study page](../Problems/finding-mk-average.md)
+- [Range Sum Query - Immutable](https://leetcode.com/problems/range-sum-query-immutable/) · [study page](../Problems/range-sum-query-immutable.md)
+- [Range Sum Query 2D - Immutable](https://leetcode.com/problems/range-sum-query-2d-immutable/) · [study page](../Problems/range-sum-query-2d-immutable.md)
 
 ### Overlapping power blocks
 
@@ -35,7 +37,10 @@ the partials it stores.
 
 ## [Prefix difference](../Concepts/PrefixDifference.md)
 
-- no variations declared
+### Prefix totals
+
+- [Range Sum Query - Immutable](https://leetcode.com/problems/range-sum-query-immutable/) · [study page](../Problems/range-sum-query-immutable.md)
+- [Range Sum Query 2D - Immutable](https://leetcode.com/problems/range-sum-query-2d-immutable/) · [study page](../Problems/range-sum-query-2d-immutable.md)
 
 ## Practice
 

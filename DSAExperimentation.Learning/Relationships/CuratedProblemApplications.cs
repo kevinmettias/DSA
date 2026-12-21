@@ -77,6 +77,11 @@ using DSAExperimentation.LeetCode.Solutions.MaximumLengthOfRepeatedSubarray;
 using DSAExperimentation.LeetCode.Solutions.MinimumScoreTriangulationOfPolygon;
 using DSAExperimentation.LeetCode.Solutions.SellingPiecesOfWood;
 using DSAExperimentation.LeetCode.Solutions.UniqueBinarySearchTreesII;
+using DSAExperimentation.LeetCode.Solutions.FindingMKAverage;
+using DSAExperimentation.LeetCode.Solutions.RangeSumQuery2DImmutable;
+using DSAExperimentation.LeetCode.Solutions.RangeSumQueryImmutable;
+using DSAExperimentation.LeetCode.Solutions.RangeSumQueryMutable;
+using DSAExperimentation.LeetCode.Solutions.TheSkylineProblem;
 using DSAExperimentation.LeetCode.Solutions.IPO;
 using DSAExperimentation.LeetCode.Solutions.KClosestPointsToOrigin;
 using DSAExperimentation.LeetCode.Solutions.KthLargestElement;
@@ -338,6 +343,21 @@ internal static class CuratedProblemApplications
 
     private const string SellingPiecesOfWoodSource =
         "DSAExperimentation.LeetCode.Solutions/SellingPiecesOfWood/SellingPiecesOfWoodSolution.cs";
+
+    private const string RangeSumQueryImmutableSource =
+        "DSAExperimentation.LeetCode.Solutions/RangeSumQueryImmutable/RangeSumQueryImmutableSolution.cs";
+
+    private const string RangeSumQueryMutableSource =
+        "DSAExperimentation.LeetCode.Solutions/RangeSumQueryMutable/RangeSumQueryMutableSolution.cs";
+
+    private const string RangeSumQuery2DImmutableSource =
+        "DSAExperimentation.LeetCode.Solutions/RangeSumQuery2DImmutable/RangeSumQuery2DImmutableSolution.cs";
+
+    private const string FindingMKAverageSource =
+        "DSAExperimentation.LeetCode.Solutions/FindingMKAverage/FindingMKAverageSolution.cs";
+
+    private const string TheSkylineProblemSource =
+        "DSAExperimentation.LeetCode.Solutions/TheSkylineProblem/TheSkylineProblemSolution.cs";
 
     private const string HouseRobberIISource =
         "DSAExperimentation.LeetCode.Solutions/HouseRobberII/HouseRobberIISolution.cs";
@@ -793,6 +813,49 @@ internal static class CuratedProblemApplications
                 nameof(SellingPiecesOfWoodSolution.SellingWoodByMemoizedRecursion)),
             MemoizedRecurrence.DictionaryStates,
             SellingPiecesOfWoodSource),
+
+        Relationship.ReducesTo(
+            (typeof(RangeSumQueryImmutableSolution), nameof(RangeSumQueryImmutableSolution.CreateByPrefixSums)),
+            typeof(PrefixDifference),
+            PrefixDifference.PrefixTotals,
+            RangeSumQueryImmutableSource),
+        Relationship.ReducesTo(
+            (typeof(RangeSumQueryImmutableSolution), nameof(RangeSumQueryImmutableSolution.CreateByFenwickTree)),
+            typeof(RangeAggregation),
+            RangeAggregation.LowBitBlocks,
+            RangeSumQueryImmutableSource),
+        Relationship.ReducesTo(
+            (typeof(RangeSumQueryMutableSolution), nameof(RangeSumQueryMutableSolution.CreateBySegmentTreeQuery)),
+            typeof(RangeAggregation),
+            RangeAggregation.HierarchicalHalving,
+            RangeSumQueryMutableSource),
+        Relationship.ReducesTo(
+            (typeof(RangeSumQuery2DImmutableSolution), nameof(RangeSumQuery2DImmutableSolution.CreateByPrefixSums)),
+            typeof(PrefixDifference),
+            PrefixDifference.PrefixTotals,
+            RangeSumQuery2DImmutableSource),
+        Relationship.ReducesTo(
+            (typeof(RangeSumQuery2DImmutableSolution), nameof(RangeSumQuery2DImmutableSolution.CreateByRowFenwickTree)),
+            typeof(RangeAggregation),
+            RangeAggregation.LowBitBlocks,
+            RangeSumQuery2DImmutableSource),
+        Relationship.ReducesTo(
+            (typeof(FindingMKAverageSolution),
+                nameof(FindingMKAverageSolution.CreateByFenwickOrderStatistics)),
+            typeof(OrderedSet),
+            OrderedSet.OrderStatistics,
+            FindingMKAverageSource),
+        Relationship.ReducesTo(
+            (typeof(FindingMKAverageSolution),
+                nameof(FindingMKAverageSolution.CreateByFenwickOrderStatistics)),
+            typeof(RangeAggregation),
+            RangeAggregation.LowBitBlocks,
+            FindingMKAverageSource),
+        Relationship.ReducesTo(
+            (typeof(TheSkylineProblemSolution), nameof(TheSkylineProblemSolution.GetSkylineBySweepLineHeap)),
+            typeof(PriorityQueue),
+            PriorityQueue.LazyRemoval,
+            TheSkylineProblemSource),
 
         Relationship.ReducesTo(
             (typeof(ReplaceWordsSolution), nameof(ReplaceWordsSolution.ReplaceByTrieWalk)),

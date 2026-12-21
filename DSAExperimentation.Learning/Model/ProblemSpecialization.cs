@@ -103,6 +103,11 @@ using DSAExperimentation.LeetCode.Solutions.MaximumLengthOfRepeatedSubarray;
 using DSAExperimentation.LeetCode.Solutions.MinimumScoreTriangulationOfPolygon;
 using DSAExperimentation.LeetCode.Solutions.SellingPiecesOfWood;
 using DSAExperimentation.LeetCode.Solutions.UniqueBinarySearchTreesII;
+using DSAExperimentation.LeetCode.Solutions.FindingMKAverage;
+using DSAExperimentation.LeetCode.Solutions.RangeSumQuery2DImmutable;
+using DSAExperimentation.LeetCode.Solutions.RangeSumQueryImmutable;
+using DSAExperimentation.LeetCode.Solutions.RangeSumQueryMutable;
+using DSAExperimentation.LeetCode.Solutions.TheSkylineProblem;
 
 namespace DSAExperimentation.Learning.Model;
 
@@ -164,6 +169,12 @@ internal static class ProblemSpecializations
         "Backtracking search over partial assignments with undo";
     private const string FrontierChain =
         "Frontier exploration over reachable states with a visited guard";
+    private const string PrefixDifferenceChain =
+        "Prefix-difference range queries over group-valued sequences";
+    private const string RangeAggregationChain =
+        "Range aggregation over dynamically updated sequences";
+    private const string OrderStatisticsChain =
+        "Order-statistic queries over a maintained multiset";
 
     private const string ComputationalModel = "Dependency evaluation";
     private const string MathematicalOperation = "Structural fold";
@@ -703,6 +714,43 @@ internal static class ProblemSpecializations
             typeof(SellingPiecesOfWoodSolution),
             "value(piece) = max(listed price, best horizontal or vertical cut sum)",
             "Maximize sale value over recursive horizontal and vertical cuts"),
+        PrefixEntry(
+            typeof(RangeSumQueryImmutableSolution),
+            "prefix[i] = sum of nums before i; range(left, right) = prefix[right + 1] - prefix[left]",
+            "Answer repeated immutable range sums from one prefix array",
+            "Prefix totals array",
+            "O(n) build, O(1) query, O(n) space",
+            "The array never changes and addition has inverses, so two prefix totals answer any range in constant time and the tree's log factor buys updates that never occur.",
+            "A Fenwick tree also answers at O(log n) per query without needing inverses; rescanning each range is O(n) per query."),
+        PrefixEntry(
+            typeof(RangeSumQuery2DImmutableSolution),
+            "prefix[r, c] = sum of the rectangle above-left; region = four prefix corners combined",
+            "Answer repeated immutable rectangle sums from a 2D prefix table",
+            "Two-dimensional prefix totals matrix",
+            "O(rows × cols) build, O(1) query, O(rows × cols) space",
+            "The matrix never changes and rectangle sums are inclusion-exclusion over prefix totals, so four lookups answer any region.",
+            "One Fenwick tree per row answers at O(rows × log cols) per query; rescanning every cell is O(rows × cols) per query."),
+        RangeAggregationEntry(
+            typeof(RangeSumQueryMutableSolution),
+            "Sum over a range; point update replaces one element",
+            "Support point updates and range sums from one segment tree",
+            "O(n) build, O(log n) update and query, O(n) space",
+            "Updates break the prefix-total invariant, while an associative sum splits a range into O(log n) tree nodes whose aggregates stay current along one updated path.",
+            "A Fenwick tree also answers range sums and updates at O(log n) with less code; rescanning per query is O(n); prefix totals cannot tolerate updates."),
+        OrderStatisticsEntry(
+            typeof(FindingMKAverageSolution),
+            "Sum of the smallest windowSize - trimCount values minus the sum of the smallest trimCount values",
+            "Maintain a sliding window's trimmed mean through Fenwick order statistics",
+            "O(log V) per add and query over value range V",
+            "The window changes one element at a time and the query asks for sums of the smallest counts, which prefix counts on a value-indexed Fenwick tree answer without sorting.",
+            "Re-sorting the window per query is O(m log m) per query; a balanced order-statistic tree also works but carries nodes and rotations."),
+        HeapEntry(
+            typeof(TheSkylineProblemSolution),
+            "Sweep x events; a max-heap of active heights with lazy deletion yields the current skyline height",
+            "Report every height change as buildings enter and leave during a left-to-right sweep",
+            "O(n log n) time, O(n) space",
+            "Only the tallest active building matters at each x, so a max-heap exposes it; buildings ending are marked stale and popped only when they reach the root, avoiding arbitrary removal.",
+            "Scanning every building at every critical x is O(n^2); a multiset or balanced tree also gives the maximum under insert and delete with O(log n) removal."),
     ];
 
     internal static ProblemSpecialization? Of(Type solutionType) =>
@@ -867,6 +915,79 @@ internal static class ProblemSpecializations
             "Pop the frontier, mark visited, enqueue unvisited successors",
             "Per-start independent traversal, recursion stack when an explicit frontier is used, re-expansion of settled states",
             "Explicit stack, queue, or priority queue loop or recursive DFS",
+            complexity,
+            change,
+            whyTheStructureFits,
+            alternativesAndMismatches);
+
+    private static ProblemSpecialization PrefixEntry(
+        Type solutionType,
+        string algebra,
+        string change,
+        string representation,
+        string complexity,
+        string whyTheStructureFits,
+        string alternativesAndMismatches) =>
+        new(
+            solutionType,
+            PrefixDifferenceChain,
+            "Precomputed partial aggregation",
+            "Range aggregation via prefix totals",
+            "Static sequence or matrix with group-valued combine",
+            "Combine has inverses",
+            algebra,
+            representation,
+            "Build every running total once, answer each query from prefix totals",
+            "Per-query rescan, segment tree nodes and updates, balancing",
+            "One running total table and prefix subtraction",
+            complexity,
+            change,
+            whyTheStructureFits,
+            alternativesAndMismatches);
+
+    private static ProblemSpecialization RangeAggregationEntry(
+        Type solutionType,
+        string algebra,
+        string change,
+        string complexity,
+        string whyTheStructureFits,
+        string alternativesAndMismatches) =>
+        new(
+            solutionType,
+            RangeAggregationChain,
+            "Precomputed partial aggregation",
+            "Range aggregation over a monoid",
+            "Sequence with point updates and range queries",
+            "Associative combine preserving index order",
+            algebra,
+            "Binary segment tree over halves",
+            "Combine O(log n) subtrees per query and rebuild the path to the root per update",
+            "Per-query linear rescan, recomputing all prefix totals after an update",
+            "Segment tree built once",
+            complexity,
+            change,
+            whyTheStructureFits,
+            alternativesAndMismatches);
+
+    private static ProblemSpecialization OrderStatisticsEntry(
+        Type solutionType,
+        string algebra,
+        string change,
+        string complexity,
+        string whyTheStructureFits,
+        string alternativesAndMismatches) =>
+        new(
+            solutionType,
+            OrderStatisticsChain,
+            "Indexed multiset maintenance",
+            "Order-statistic selection and sum",
+            "Multiset under insertions and deletions",
+            "Value range bounded and countable",
+            algebra,
+            "Queue for eviction plus count and sum Fenwick trees",
+            "Update both trees per element and locate the trimmed boundaries through prefix counts",
+            "Sorting the window per query, explicit balanced order-statistic tree",
+            "Fenwick trees of counts and sums",
             complexity,
             change,
             whyTheStructureFits,

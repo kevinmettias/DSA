@@ -232,7 +232,11 @@ strategies whose code reaches it, or both.
 
 ## Problems
 
-- none
+### Order statistics
+
+- **[Finding MK Average](../Problems/finding-mk-average.md)** (`finding-mk-average`)
+  - constraints: 3 <= m <= 10^5; 1 < k*2 < m; 1 <= num <= 10^5; At most 10^5 calls will be made to addElement and calculateMKAverage.
+  - `CreateByFenwickOrderStatistics` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Proposed applications
 

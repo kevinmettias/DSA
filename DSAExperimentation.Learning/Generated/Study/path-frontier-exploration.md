@@ -55,6 +55,10 @@ it keeps.
 
 - none
 
+### Lazy removal
+
+- [The Skyline Problem](https://leetcode.com/problems/the-skyline-problem/) · [study page](../Problems/the-skyline-problem.md)
+
 ### Merged streams
 
 - none

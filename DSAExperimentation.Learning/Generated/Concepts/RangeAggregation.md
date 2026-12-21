@@ -343,7 +343,25 @@ strategies whose code reaches it, or both.
 
 ## Problems
 
-- none
+### Hierarchical halving
+
+- **[Range Sum Query - Mutable](../Problems/range-sum-query-mutable.md)** (`range-sum-query-mutable`)
+  - constraints: 1 <= nums.length <= 3 * 10^4; -100 <= nums[i] <= 100; 0 <= index < nums.length; -100 <= val <= 100; 0 <= left <= right < nums.length; At most 3 * 10^4 calls will be made to update and sumRange.
+  - `CreateBySegmentTreeQuery` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+### Low-bit blocks
+
+- **[Finding MK Average](../Problems/finding-mk-average.md)** (`finding-mk-average`)
+  - constraints: 3 <= m <= 10^5; 1 < k*2 < m; 1 <= num <= 10^5; At most 10^5 calls will be made to addElement and calculateMKAverage.
+  - `CreateByFenwickOrderStatistics` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Range Sum Query - Immutable](../Problems/range-sum-query-immutable.md)** (`range-sum-query-immutable`)
+  - constraints: 1 <= nums.length <= 10^4; -10^5 <= nums[i] <= 10^5; 0 <= left <= right < nums.length; At most 10^4 calls will be made to sumRange.
+  - `CreateByFenwickTree` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Range Sum Query 2D - Immutable](../Problems/range-sum-query-2d-immutable.md)** (`range-sum-query-2d-immutable`)
+  - constraints: m == matrix.length; n == matrix[i].length; 1 <= m, n <= 200; -10^4 <= matrix[i][j] <= 10^4; 0 <= row1 <= row2 < m; 0 <= col1 <= col2 < n; At most 10^4 calls will be made to sumRegion.
+  - `CreateByRowFenwickTree` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Proposed applications
 

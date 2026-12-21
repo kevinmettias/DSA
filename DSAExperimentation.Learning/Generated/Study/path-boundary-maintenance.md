@@ -45,7 +45,7 @@ the rule or the sweep it names.
 
 ### Order statistics
 
-- none
+- [Finding MK Average](https://leetcode.com/problems/finding-mk-average/) · [study page](../Problems/finding-mk-average.md)
 
 ### Rolling extremes
 

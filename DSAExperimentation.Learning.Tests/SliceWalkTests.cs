@@ -292,7 +292,7 @@ public sealed partial class SliceWalkTests
             .ToList();
 
         Assert.Equal(
-            MonotoneSlugs.Concat(SlidingWindowSlugs).Order(StringComparer.Ordinal).ToList(),
+            MonotoneSlugs.Concat(SlidingWindowSlugs).Append("finding-mk-average").Order(StringComparer.Ordinal).ToList(),
             SlugsIn(StudyPages.BlindPagePath(ConceptFamily.BoundaryMaintenance)));
         Assert.Equal(curatedFoldSlugs, SlugsIn(StudyPages.BlindPagePath(ConceptFamily.RecursiveDecomposition)));
         Assert.Empty(SlugsIn(StudyPages.BlindPagePath(ConceptFamily.DependencyEvaluation)));

@@ -46,6 +46,15 @@ internal sealed record PriorityQueue : Concept
         Change = "the current extreme is released repeatedly while newly eligible items are inserted, so each greedy step reads the best available",
     };
 
+    // Removed items stay in the queue marked stale and are discarded only when they reach the root,
+    // so the visible extreme is the best live item without an arbitrary remove.
+    public static Variation LazyRemoval { get; } = new()
+    {
+        Concept = typeof(PriorityQueue),
+        Title = "Lazy removal",
+        Change = "removed items stay in the queue marked stale and are discarded only when they reach the root, so the visible extreme is the best live item",
+    };
+
     // The binary heap record (program S, S15): arity bound to two, the child and parent positions computed by
     // shifts, and the maintenance written for that shape. The heap-sift experiment is the evidence: it
     // measures the dedicated heap's sift against the general top-down walk over the same binary array.

@@ -249,6 +249,12 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= s.length <= 5 * 10^5; s consists of uppercase and lowercase English letters and digits.
   - `FrequencySortByHashMapHeap` [no role] — judged 53, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
 
+### Lazy removal
+
+- **[The Skyline Problem](../Problems/the-skyline-problem.md)** (`the-skyline-problem`)
+  - constraints: 1 <= buildings.length <= 10^4; 0 <= lefti < righti <= 2^31 - 1; 1 <= heighti <= 2^31 - 1; buildings is sorted by lefti in non-decreasing order.
+  - `GetSkylineBySweepLineHeap` [no role] — judged 84, differential 0, execution only 0, not applicable 0, skipped 16, failed 0
+
 ## Proposed applications
 
 - none
