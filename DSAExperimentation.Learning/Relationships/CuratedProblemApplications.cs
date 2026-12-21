@@ -183,6 +183,18 @@ using DSAExperimentation.LeetCode.Solutions.LongestContinuousSubarrayWithAbsolut
 using DSAExperimentation.LeetCode.Solutions.MaxValueOfEquation;
 using DSAExperimentation.LeetCode.Solutions.ShortestSubarrayWithSumAtLeastK;
 using DSAExperimentation.LeetCode.Solutions.SlidingWindowMaximum;
+using DSAExperimentation.LeetCode.Solutions.AccountsMerge;
+using DSAExperimentation.LeetCode.Solutions.CheckingExistenceOfEdgeLengthLimitedPaths;
+using DSAExperimentation.LeetCode.Solutions.FindIfPathExistsInGraph;
+using DSAExperimentation.LeetCode.Solutions.MostStonesRemovedWithSameRowOrColumn;
+using DSAExperimentation.LeetCode.Solutions.NumberOfProvinces;
+using DSAExperimentation.LeetCode.Solutions.RedundantConnection;
+using DSAExperimentation.LeetCode.Solutions.RedundantConnectionII;
+using DSAExperimentation.LeetCode.Solutions.RegionsCutBySlashes;
+using DSAExperimentation.LeetCode.Solutions.RemoveMaxNumberOfEdgesToKeepGraphFullyTraversable;
+using DSAExperimentation.LeetCode.Solutions.SatisfiabilityOfEqualityEquations;
+using DSAExperimentation.LeetCode.Solutions.SimilarStringGroups;
+using DSAExperimentation.LeetCode.Solutions.SmallestStringWithSwaps;
 using DSAExperimentation.LeetCode.Solutions.IPO;
 using DSAExperimentation.LeetCode.Solutions.KClosestPointsToOrigin;
 using DSAExperimentation.LeetCode.Solutions.KthLargestElement;
@@ -762,6 +774,42 @@ internal static class CuratedProblemApplications
 
     private const string ContinuousSubarraysSource =
         "DSAExperimentation.LeetCode.Solutions/ContinuousSubarrays/ContinuousSubarraysSolution.cs";
+
+    private const string NumberOfProvincesSource =
+        "DSAExperimentation.LeetCode.Solutions/NumberOfProvinces/NumberOfProvincesSolution.cs";
+
+    private const string RedundantConnectionSource =
+        "DSAExperimentation.LeetCode.Solutions/RedundantConnection/RedundantConnectionSolution.cs";
+
+    private const string RedundantConnectionIISource =
+        "DSAExperimentation.LeetCode.Solutions/RedundantConnectionII/RedundantConnectionIISolution.cs";
+
+    private const string EqualityEquationsSource =
+        "DSAExperimentation.LeetCode.Solutions/SatisfiabilityOfEqualityEquations/SatisfiabilityOfEqualityEquationsSolution.cs";
+
+    private const string AccountsMergeSource =
+        "DSAExperimentation.LeetCode.Solutions/AccountsMerge/AccountsMergeSolution.cs";
+
+    private const string MostStonesSource =
+        "DSAExperimentation.LeetCode.Solutions/MostStonesRemovedWithSameRowOrColumn/MostStonesRemovedWithSameRowOrColumnSolution.cs";
+
+    private const string SmallestStringSwapsSource =
+        "DSAExperimentation.LeetCode.Solutions/SmallestStringWithSwaps/SmallestStringWithSwapsSolution.cs";
+
+    private const string SimilarStringGroupsSource =
+        "DSAExperimentation.LeetCode.Solutions/SimilarStringGroups/SimilarStringGroupsSolution.cs";
+
+    private const string FindIfPathExistsSource =
+        "DSAExperimentation.LeetCode.Solutions/FindIfPathExistsInGraph/FindIfPathExistsInGraphSolution.cs";
+
+    private const string DistanceLimitedPathsSource =
+        "DSAExperimentation.LeetCode.Solutions/CheckingExistenceOfEdgeLengthLimitedPaths/CheckingExistenceOfEdgeLengthLimitedPathsSolution.cs";
+
+    private const string RemoveMaxEdgesSource =
+        "DSAExperimentation.LeetCode.Solutions/RemoveMaxNumberOfEdgesToKeepGraphFullyTraversable/RemoveMaxNumberOfEdgesToKeepGraphFullyTraversableSolution.cs";
+
+    private const string RegionsBySlashesSource =
+        "DSAExperimentation.LeetCode.Solutions/RegionsCutBySlashes/RegionsCutBySlashesSolution.cs";
 
     private const string HouseRobberIISource =
         "DSAExperimentation.LeetCode.Solutions/HouseRobberII/HouseRobberIISolution.cs";
@@ -1751,6 +1799,59 @@ internal static class CuratedProblemApplications
             CandidateDominance.PairedExtrema,
             ContinuousSubarraysSource),
 
+        Partition(
+            (typeof(NumberOfProvincesSolution), nameof(NumberOfProvincesSolution.CountProvincesByDisjointSetUnionFind)),
+            PartitionMaintenance.DenseIdentities,
+            NumberOfProvincesSource),
+        Partition(
+            (typeof(RedundantConnectionSolution), nameof(RedundantConnectionSolution.FindRedundantEdgeByDisjointSet)),
+            PartitionMaintenance.DenseIdentities,
+            RedundantConnectionSource),
+        Partition(
+            (typeof(RedundantConnectionIISolution), nameof(RedundantConnectionIISolution.FindRedundantEdgeByDisjointSet)),
+            PartitionMaintenance.DenseIdentities,
+            RedundantConnectionIISource),
+        Partition(
+            (typeof(SatisfiabilityOfEqualityEquationsSolution),
+                nameof(SatisfiabilityOfEqualityEquationsSolution.IsSatisfiableByDisjointSet)),
+            PartitionMaintenance.DenseIdentities,
+            EqualityEquationsSource),
+        Partition(
+            (typeof(AccountsMergeSolution), nameof(AccountsMergeSolution.MergeByUnionFindByEmail)),
+            PartitionMaintenance.KeyedIdentities,
+            AccountsMergeSource),
+        Partition(
+            (typeof(MostStonesRemovedWithSameRowOrColumnSolution),
+                nameof(MostStonesRemovedWithSameRowOrColumnSolution.RemoveStonesByRowColumnKeyedUnion)),
+            PartitionMaintenance.KeyedIdentities,
+            MostStonesSource),
+        Partition(
+            (typeof(SmallestStringWithSwapsSolution), nameof(SmallestStringWithSwapsSolution.SmallestStringByDisjointSet)),
+            PartitionMaintenance.DenseIdentities,
+            SmallestStringSwapsSource),
+        Partition(
+            (typeof(SimilarStringGroupsSolution), nameof(SimilarStringGroupsSolution.CountGroupsByDisjointSet)),
+            PartitionMaintenance.DenseIdentities,
+            SimilarStringGroupsSource),
+        Partition(
+            (typeof(FindIfPathExistsInGraphSolution), nameof(FindIfPathExistsInGraphSolution.HasPathByDisjointSet)),
+            PartitionMaintenance.DenseIdentities,
+            FindIfPathExistsSource),
+        Partition(
+            (typeof(CheckingExistenceOfEdgeLengthLimitedPathsSolution),
+                nameof(CheckingExistenceOfEdgeLengthLimitedPathsSolution.DistanceLimitedPathsExistByOfflineDisjointSet)),
+            PartitionMaintenance.DenseIdentities,
+            DistanceLimitedPathsSource),
+        Partition(
+            (typeof(RemoveMaxNumberOfEdgesToKeepGraphFullyTraversableSolution),
+                nameof(RemoveMaxNumberOfEdgesToKeepGraphFullyTraversableSolution.MaxNumberOfEdgesToRemoveByDisjointSet)),
+            PartitionMaintenance.DenseIdentities,
+            RemoveMaxEdgesSource),
+        Partition(
+            (typeof(RegionsCutBySlashesSolution), nameof(RegionsCutBySlashesSolution.CountRegionsByDisjointSetTriangles)),
+            PartitionMaintenance.DenseIdentities,
+            RegionsBySlashesSource),
+
         Relationship.ReducesTo(
             (typeof(ReplaceWordsSolution), nameof(ReplaceWordsSolution.ReplaceByTrieWalk)),
             typeof(PrefixKeyIndex),
@@ -1827,4 +1928,10 @@ internal static class CuratedProblemApplications
         (Type Solution, string Method) strategy,
         string source) =>
         Relationship.ReducesTo(strategy, typeof(BacktrackingSearch), BacktrackingSearch.EverySolution, source);
+
+    private static Relationship Partition(
+        (Type Solution, string Method) strategy,
+        Variation variation,
+        string source) =>
+        Relationship.ReducesTo(strategy, typeof(PartitionMaintenance), variation, source);
 }

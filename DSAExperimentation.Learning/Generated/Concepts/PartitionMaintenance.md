@@ -334,7 +334,57 @@ strategies whose code reaches it, or both.
 
 ## Problems
 
-- none
+### Dense identities
+
+- **[Checking Existence of Edge Length Limited Paths](../Problems/checking-existence-of-edge-length-limited-paths.md)** (`checking-existence-of-edge-length-limited-paths`)
+  - constraints: 2 <= n <= 10^5; 1 <= edgeList.length, queries.length <= 10^5; edgeList[i].length == 3; queries[j].length == 3; 0 <= ui, vi, pj, qj <= n - 1; ui != vi; pj != qj; 1 <= disi, limitj <= 10^9; There may be multiple edges between two nodes.
+  - `DistanceLimitedPathsExistByOfflineDisjointSet` [no role] — judged 62, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Find if Path Exists in Graph](../Problems/find-if-path-exists-in-graph.md)** (`find-if-path-exists-in-graph`)
+  - constraints: 1 <= n <= 2 * 10^5; 0 <= edges.length <= 2 * 10^5; edges[i].length == 2; 0 <= ui, vi <= n - 1; ui != vi; 0 <= source, destination <= n - 1; There are no duplicate edges.; There are no self edges.
+  - `HasPathByDisjointSet` [no role] — judged 6, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Number of Provinces](../Problems/number-of-provinces.md)** (`number-of-provinces`)
+  - constraints: 1 <= n <= 200; n == isConnected.length; n == isConnected[i].length; isConnected[i][j] is 1 or 0.; isConnected[i][i] == 1; isConnected[i][j] == isConnected[j][i]
+  - `CountProvincesByDisjointSetUnionFind` [no role] — judged 57, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Redundant Connection](../Problems/redundant-connection.md)** (`redundant-connection`)
+  - constraints: n == edges.length; 3 <= n <= 1000; edges[i].length == 2; 1 <= ai < bi <= edges.length; ai != bi; There are no repeated edges.; The given graph is connected.
+  - `FindRedundantEdgeByDisjointSet` [no role] — judged 76, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Redundant Connection II](../Problems/redundant-connection-ii.md)** (`redundant-connection-ii`)
+  - constraints: n == edges.length; 3 <= n <= 1000; edges[i].length == 2; 1 <= ui, vi <= n; ui != vi
+  - `FindRedundantEdgeByDisjointSet` [no role] — judged 52, differential 0, execution only 0, not applicable 0, skipped 42, failed 0
+
+- **[Regions Cut By Slashes](../Problems/regions-cut-by-slashes.md)** (`regions-cut-by-slashes`)
+  - constraints: n == grid.length == grid[i].length; 1 <= n <= 30; grid[i][j] is either '/', '\', or ' '.
+  - `CountRegionsByDisjointSetTriangles` [no role] — judged 17, differential 0, execution only 0, not applicable 0, skipped 62, failed 0
+
+- **[Remove Max Number of Edges to Keep Graph Fully Traversable](../Problems/remove-max-number-of-edges-to-keep-graph-fully-traversable.md)** (`remove-max-number-of-edges-to-keep-graph-fully-traversable`)
+  - constraints: 1 <= n <= 10^5; 1 <= edges.length <= min(10^5, 3 * n * (n - 1) / 2); edges[i].length == 3; 1 <= typei <= 3; 1 <= ui < vi <= n; All tuples (typei, ui, vi) are distinct.
+  - `MaxNumberOfEdgesToRemoveByDisjointSet` [no role] — judged 65, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Satisfiability of Equality Equations](../Problems/satisfiability-of-equality-equations.md)** (`satisfiability-of-equality-equations`)
+  - constraints: 1 <= equations.length <= 500; equations[i].length == 4; equations[i][0] is a lowercase letter.; equations[i][1] is either '=' or '!'.; equations[i][2] is '='.; equations[i][3] is a lowercase letter.
+  - `IsSatisfiableByDisjointSet` [no role] — judged 78, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Similar String Groups](../Problems/similar-string-groups.md)** (`similar-string-groups`)
+  - constraints: 1 <= strs.length <= 300; 1 <= strs[i].length <= 300; strs[i] consists of lowercase letters only.; All words in strs have the same length and are anagrams of each other.
+  - `CountGroupsByDisjointSet` [no role] — judged 27, differential 0, execution only 0, not applicable 0, skipped 30, failed 0
+
+- **[Smallest String With Swaps](../Problems/smallest-string-with-swaps.md)** (`smallest-string-with-swaps`)
+  - constraints: 1 <= s.length <= 10^5; 0 <= pairs.length <= 10^5; 0 <= pairs[i][0], pairs[i][1] < s.length; s only contains lower case English letters.
+  - `SmallestStringByDisjointSet` [no role] — judged 74, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+### Keyed identities
+
+- **[Accounts Merge](../Problems/accounts-merge.md)** (`accounts-merge`)
+  - constraints: 1 <= accounts.length <= 1000; 2 <= accounts[i].length <= 10; 1 <= accounts[i][j].length <= 30; accounts[i][0] consists of English letters.; accounts[i][j] (for j > 0) is a valid email.
+  - `MergeByUnionFindByEmail` [no role] — judged 55, differential 0, execution only 0, not applicable 0, skipped 30, failed 0
+
+- **[Most Stones Removed with Same Row or Column](../Problems/most-stones-removed-with-same-row-or-column.md)** (`most-stones-removed-with-same-row-or-column`)
+  - constraints: 1 <= stones.length <= 1000; 0 <= xi, yi <= 10^4; No two stones are at the same coordinate point.
+  - `RemoveStonesByRowColumnKeyedUnion` [no role] — judged 100, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Proposed applications
 

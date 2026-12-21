@@ -43,6 +43,21 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Shortest Subarray with Sum at Least K](shortest-subarray-with-sum-at-least-k.md) — Find the shortest subarray reaching the target sum even with negative elements
 - [Sliding Window Maximum](sliding-window-maximum.md) — Report the maximum of every fixed-size window in one pass
 
+### Equivalence partition maintenance under unions and connectivity queries
+
+- [Accounts Merge](accounts-merge.md) — Merge accounts whose email sets overlap
+- [Checking Existence of Edge Length Limited Paths](checking-existence-of-edge-length-limited-paths.md) — Answer many distance-limited connectivity queries offline
+- [Find if Path Exists in Graph](find-if-path-exists-in-graph.md) — Answer one connectivity question in an undirected graph
+- [Most Stones Removed with Same Row or Column](most-stones-removed-with-same-row-or-column.md) — Remove the most stones sharing rows or columns
+- [Number of Provinces](number-of-provinces.md) — Count connected components of an undirected graph by merging edges
+- [Redundant Connection](redundant-connection.md) — Find the edge completing a cycle in a graph that becomes a tree
+- [Redundant Connection II](redundant-connection-ii.md) — Find the redundant directed edge in a rooted-tree-plus-one-edge graph
+- [Regions Cut By Slashes](regions-cut-by-slashes.md) — Count regions formed by diagonal cuts in a grid
+- [Remove Max Number of Edges to Keep Graph Fully Traversable](remove-max-number-of-edges-to-keep-graph-fully-traversable.md) — Maximize removable edges keeping both colored subgraphs connected
+- [Satisfiability of Equality Equations](satisfiability-of-equality-equations.md) — Decide whether equality and inequality constraints are jointly satisfiable
+- [Similar String Groups](similar-string-groups.md) — Group words into connected components of the similarity relation
+- [Smallest String With Swaps](smallest-string-with-swaps.md) — Find the lexicographically smallest string reachable by allowed swaps
+
 ### Frontier exploration over reachable states with a visited guard
 
 - [Cheapest Flights Within K Stops](cheapest-flights-within-k-stops.md) — Bound the path by maxStops by expanding each city into stop layers
@@ -258,6 +273,7 @@ Each shared computation is stated once; every problem under it changes one aspec
 
 ## Problems
 
+- [Accounts Merge](accounts-merge.md) (`accounts-merge`) · takes [Equivalence partition](../Concepts/PartitionMaintenance.md) / Keyed identities
 - [Airplane Seat Assignment Probability](airplane-seat-assignment-probability.md) (`airplane-seat-assignment-probability`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [All Possible Full Binary Trees](all-possible-full-binary-trees.md) (`all-possible-full-binary-trees`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Balanced Binary Tree](balanced-binary-tree.md) (`balanced-binary-tree`) · takes [Binary-tree fold](../Concepts/BinaryTreeFold.md) / Balanced verdict
@@ -274,6 +290,7 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Chalkboard XOR Game](chalkboard-xor-game.md) (`chalkboard-xor-game`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Cheapest Flights Within K Stops](cheapest-flights-within-k-stops.md) (`cheapest-flights-within-k-stops`) · takes [Frontier exploration](../Concepts/FrontierExploration.md) / Priority order
 - [ Check if There Is a Valid Parentheses String Path](check-if-there-is-a-valid-parentheses-string-path.md) (`check-if-there-is-a-valid-parentheses-string-path`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
+- [Checking Existence of Edge Length Limited Paths](checking-existence-of-edge-length-limited-paths.md) (`checking-existence-of-edge-length-limited-paths`) · takes [Equivalence partition](../Concepts/PartitionMaintenance.md) / Dense identities
 - [Cherry Pickup](cherry-pickup.md) (`cherry-pickup`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Climbing Stairs](climbing-stairs.md) (`climbing-stairs`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states; [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Rolling window
 - [Climbing Stairs II](climbing-stairs-ii.md) (`climbing-stairs-ii`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
@@ -312,6 +329,7 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Find All Anagrams in a String](find-all-anagrams-in-a-string.md) (`find-all-anagrams-in-a-string`) · takes [Sliding-window maintenance](../Concepts/SlidingWindowMaintenance.md) / Fixed-size window
 - [Find All Good Strings](find-all-good-strings.md) (`find-all-good-strings`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Find First and Last Position of Element in Sorted Array](find-first-and-last-position-of-element-in-sorted-array.md) (`find-first-and-last-position-of-element-in-sorted-array`) · takes [Monotone boundary search](../Concepts/MonotoneBoundarySearch.md) / Explicit sorted sequence
+- [Find if Path Exists in Graph](find-if-path-exists-in-graph.md) (`find-if-path-exists-in-graph`) · takes [Equivalence partition](../Concepts/PartitionMaintenance.md) / Dense identities
 - [Find Median from Data Stream](find-median-from-data-stream.md) (`find-median-from-data-stream`) · takes [Priority queue](../Concepts/PriorityQueue.md) / Two-sided balance
 - [Find Minimum Time to Finish All Jobs](find-minimum-time-to-finish-all-jobs.md) (`find-minimum-time-to-finish-all-jobs`) · takes [Monotone boundary search](../Concepts/MonotoneBoundarySearch.md) / Computed feasibility
 - [Find Nth Smallest Integer With K One Bits](find-nth-smallest-integer-with-k-one-bits.md) (`find-nth-smallest-integer-with-k-one-bits`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
@@ -387,6 +405,7 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Minimum Time to Break Locks I](minimum-time-to-break-locks-i.md) (`minimum-time-to-break-locks-i`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Minimum Window Substring](minimum-window-substring.md) (`minimum-window-substring`) · takes [Sliding-window maintenance](../Concepts/SlidingWindowMaintenance.md) / Shortest window
 - [Minimum XOR Sum of Two Arrays](minimum-xor-sum-of-two-arrays.md) (`minimum-xor-sum-of-two-arrays`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
+- [Most Stones Removed with Same Row or Column](most-stones-removed-with-same-row-or-column.md) (`most-stones-removed-with-same-row-or-column`) · takes [Equivalence partition](../Concepts/PartitionMaintenance.md) / Keyed identities
 - [N-Queens](n-queens.md) (`n-queens`) · takes [Backtracking search](../Concepts/BacktrackingSearch.md) / Every solution
 - [N-Queens II](n-queens-ii.md) (`n-queens-ii`) · takes [Backtracking search](../Concepts/BacktrackingSearch.md) / Every solution
 - [N-th Tribonacci Number](n-th-tribonacci-number.md) (`n-th-tribonacci-number`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
@@ -398,6 +417,7 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Number of Increasing Paths in a Grid](number-of-increasing-paths-in-a-grid.md) (`number-of-increasing-paths-in-a-grid`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Number of Islands](number-of-islands.md) (`number-of-islands`) · takes [Frontier exploration](../Concepts/FrontierExploration.md) / Level order
 - [Number of Music Playlists](number-of-music-playlists.md) (`number-of-music-playlists`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
+- [Number of Provinces](number-of-provinces.md) (`number-of-provinces`) · takes [Equivalence partition](../Concepts/PartitionMaintenance.md) / Dense identities
 - [Number of Sets of K Non-Overlapping Line Segments](number-of-sets-of-k-non-overlapping-line-segments.md) (`number-of-sets-of-k-non-overlapping-line-segments`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Number of Ways of Cutting a Pizza](number-of-ways-of-cutting-a-pizza.md) (`number-of-ways-of-cutting-a-pizza`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Number of Ways to Paint N × 3 Grid](number-of-ways-to-paint-n-3-grid.md) (`number-of-ways-to-paint-n-3-grid`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
@@ -421,16 +441,23 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Range Sum Query 2D - Immutable](range-sum-query-2d-immutable.md) (`range-sum-query-2d-immutable`) · takes [Prefix difference](../Concepts/PrefixDifference.md) / Prefix totals; [Range aggregation](../Concepts/RangeAggregation.md) / Low-bit blocks
 - [Range Sum Query - Immutable](range-sum-query-immutable.md) (`range-sum-query-immutable`) · takes [Prefix difference](../Concepts/PrefixDifference.md) / Prefix totals; [Range aggregation](../Concepts/RangeAggregation.md) / Low-bit blocks
 - [Range Sum Query - Mutable](range-sum-query-mutable.md) (`range-sum-query-mutable`) · takes [Range aggregation](../Concepts/RangeAggregation.md) / Hierarchical halving
+- [Redundant Connection](redundant-connection.md) (`redundant-connection`) · takes [Equivalence partition](../Concepts/PartitionMaintenance.md) / Dense identities
+- [Redundant Connection II](redundant-connection-ii.md) (`redundant-connection-ii`) · takes [Equivalence partition](../Concepts/PartitionMaintenance.md) / Dense identities
+- [Regions Cut By Slashes](regions-cut-by-slashes.md) (`regions-cut-by-slashes`) · takes [Equivalence partition](../Concepts/PartitionMaintenance.md) / Dense identities
 - [Regular Expression Matching](regular-expression-matching.md) (`regular-expression-matching`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Remove Boxes](remove-boxes.md) (`remove-boxes`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
+- [Remove Max Number of Edges to Keep Graph Fully Traversable](remove-max-number-of-edges-to-keep-graph-fully-traversable.md) (`remove-max-number-of-edges-to-keep-graph-fully-traversable`) · takes [Equivalence partition](../Concepts/PartitionMaintenance.md) / Dense identities
 - [Replace Words](replace-words.md) (`replace-words`) · takes [Prefix key index](../Concepts/PrefixKeyIndex.md) / Packed slots
 - [Rotting Oranges](rotting-oranges.md) (`rotting-oranges`) · takes [Frontier exploration](../Concepts/FrontierExploration.md) / Level order
+- [Satisfiability of Equality Equations](satisfiability-of-equality-equations.md) (`satisfiability-of-equality-equations`) · takes [Equivalence partition](../Concepts/PartitionMaintenance.md) / Dense identities
 - [Search Insert Position](search-insert-position.md) (`search-insert-position`) · takes [Monotone boundary search](../Concepts/MonotoneBoundarySearch.md) / Explicit sorted sequence
 - [Select Cells in Grid With Maximum Score](select-cells-in-grid-with-maximum-score.md) (`select-cells-in-grid-with-maximum-score`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Selling Pieces of Wood](selling-pieces-of-wood.md) (`selling-pieces-of-wood`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Shopping Offers](shopping-offers.md) (`shopping-offers`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Shortest Subarray with Sum at Least K](shortest-subarray-with-sum-at-least-k.md) (`shortest-subarray-with-sum-at-least-k`) · takes [Candidate dominance](../Concepts/CandidateDominance.md) / Window minimum
+- [Similar String Groups](similar-string-groups.md) (`similar-string-groups`) · takes [Equivalence partition](../Concepts/PartitionMaintenance.md) / Dense identities
 - [Sliding Window Maximum](sliding-window-maximum.md) (`sliding-window-maximum`) · takes [Candidate dominance](../Concepts/CandidateDominance.md) / Window maximum
+- [Smallest String With Swaps](smallest-string-with-swaps.md) (`smallest-string-with-swaps`) · takes [Equivalence partition](../Concepts/PartitionMaintenance.md) / Dense identities
 - [Smallest Sufficient Team](smallest-sufficient-team.md) (`smallest-sufficient-team`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Sort Characters By Frequency](sort-characters-by-frequency.md) (`sort-characters-by-frequency`) · takes [Priority queue](../Concepts/PriorityQueue.md) / Greedy extraction
 - [Soup Servings](soup-servings.md) (`soup-servings`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states

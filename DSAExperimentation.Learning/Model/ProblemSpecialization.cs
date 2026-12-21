@@ -209,6 +209,18 @@ using DSAExperimentation.LeetCode.Solutions.LongestContinuousSubarrayWithAbsolut
 using DSAExperimentation.LeetCode.Solutions.MaxValueOfEquation;
 using DSAExperimentation.LeetCode.Solutions.ShortestSubarrayWithSumAtLeastK;
 using DSAExperimentation.LeetCode.Solutions.SlidingWindowMaximum;
+using DSAExperimentation.LeetCode.Solutions.AccountsMerge;
+using DSAExperimentation.LeetCode.Solutions.CheckingExistenceOfEdgeLengthLimitedPaths;
+using DSAExperimentation.LeetCode.Solutions.FindIfPathExistsInGraph;
+using DSAExperimentation.LeetCode.Solutions.MostStonesRemovedWithSameRowOrColumn;
+using DSAExperimentation.LeetCode.Solutions.NumberOfProvinces;
+using DSAExperimentation.LeetCode.Solutions.RedundantConnection;
+using DSAExperimentation.LeetCode.Solutions.RedundantConnectionII;
+using DSAExperimentation.LeetCode.Solutions.RegionsCutBySlashes;
+using DSAExperimentation.LeetCode.Solutions.RemoveMaxNumberOfEdgesToKeepGraphFullyTraversable;
+using DSAExperimentation.LeetCode.Solutions.SatisfiabilityOfEqualityEquations;
+using DSAExperimentation.LeetCode.Solutions.SimilarStringGroups;
+using DSAExperimentation.LeetCode.Solutions.SmallestStringWithSwaps;
 
 namespace DSAExperimentation.Learning.Model;
 
@@ -280,6 +292,8 @@ internal static class ProblemSpecializations
         "Rooted-tree structural fold over unique-ancestry nodes";
     private const string CandidateDominanceChain =
         "Candidate dominance on a sliding window over arrival order";
+    private const string EquivalencePartitionChain =
+        "Equivalence partition maintenance under unions and connectivity queries";
 
     private const string ComputationalModel = "Dependency evaluation";
     private const string MathematicalOperation = "Structural fold";
@@ -1304,6 +1318,90 @@ internal static class ProblemSpecializations
             "O(n) time, O(n) space",
             "Every valid window ending at right has right - left + 1 valid starts, and the paired fronts keep the spread check constant time.",
             "A balanced multiset gives O(n log n); expanding every start is O(n^2)."),
+        EquivalencePartitionEntry(
+            typeof(NumberOfProvincesSolution),
+            "Count distinct roots after unioning every connected pair in the adjacency matrix",
+            "Count connected components of an undirected graph by merging edges",
+            "O(n^2 α(n)) time, O(n) space",
+            "Every edge merges its endpoints' classes, so the remaining roots are exactly the provinces.",
+            "A DFS flood fill visits each edge once; recomputing components per query is slower."),
+        EquivalencePartitionEntry(
+            typeof(RedundantConnectionSolution),
+            "Process edges in order; the first edge whose endpoints already share a root closes the cycle",
+            "Find the edge completing a cycle in a graph that becomes a tree",
+            "O(n α(n)) time, O(n) space",
+            "Union-find detects the first edge connecting two already-connected vertices in one pass.",
+            "DFS cycle detection also finds one; checking by removing each edge is O(n^2)."),
+        EquivalencePartitionEntry(
+            typeof(RedundantConnectionIISolution),
+            "Strip a second parent if one exists, then union edges until the first cycle-closing edge",
+            "Find the redundant directed edge in a rooted-tree-plus-one-edge graph",
+            "O(n α(n)) time, O(n) space",
+            "The directed structure limits the extra edge to a duplicate-parent or cycle edge, and union-find checks the remaining undirected cycle.",
+            "Enumerating and validating edge removals is O(n^2); DFS with parent and state tracking also works."),
+        EquivalencePartitionEntry(
+            typeof(SatisfiabilityOfEqualityEquationsSolution),
+            "Union all variables in equality equations, then check every inequality endpoints have different roots",
+            "Decide whether equality and inequality constraints are jointly satisfiable",
+            "O((n + q) α(n)) time, O(n) space",
+            "Equality merges classes and inequality is a root-difference check, which is exactly the partition's semantics.",
+            "Graph BFS per connected component colors constraints; recomputing closure per query is slower."),
+        EquivalencePartitionEntry(
+            typeof(AccountsMergeSolution),
+            "Union accounts and emails sharing any email, then group emails by root",
+            "Merge accounts whose email sets overlap",
+            "O(E log E) time for sorting output, O(E) space",
+            "Sharing an email is transitive, so the shared-email relation is an equivalence relation maintained by unions.",
+            "Pairwise set-intersection scanning works but is quadratic; graph BFS over email adjacency also merges accounts."),
+        EquivalencePartitionEntry(
+            typeof(MostStonesRemovedWithSameRowOrColumnSolution),
+            "Union stone row and column keys, then count stones minus distinct components",
+            "Remove the most stones sharing rows or columns",
+            "O(n α(n)) time, O(n) space",
+            "A stone can be removed while another shares its row or column, so each connected component of row-column links leaves exactly one stone; union-find counts components.",
+            "Graph DFS over row-column bipartite nodes also counts components; pairwise stone comparison is O(n^2)."),
+        EquivalencePartitionEntry(
+            typeof(SmallestStringWithSwapsSolution),
+            "Union all swap-pair indices, then sort characters inside each root's component",
+            "Find the lexicographically smallest string reachable by allowed swaps",
+            "O(n log n) time, O(n) space",
+            "Swaps along edges make every index in a component mutually reachable, so any permutation of those characters is achievable and sorting minimizes the string.",
+            "BFS to list components and sort each also works; swapping greedily without components misses permutations."),
+        EquivalencePartitionEntry(
+            typeof(SimilarStringGroupsSolution),
+            "Count roots after unioning every pair of words that are similar",
+            "Group words into connected components of the similarity relation",
+            "O(n^2 × L) time worst-case, O(n) space",
+            "Similarity edges make groups connected components, and unioning each similar pair counts them without explicit graph storage.",
+            "BFS over a prebuilt similarity graph also counts groups; pairwise union is the direct construction."),
+        EquivalencePartitionEntry(
+            typeof(FindIfPathExistsInGraphSolution),
+            "Union all undirected edges, then compare roots of source and destination",
+            "Answer one connectivity question in an undirected graph",
+            "O((n + m) α(n)) time, O(n) space",
+            "Path existence in an undirected graph is exactly same-component membership, which union-find answers after merging every edge.",
+            "DFS or BFS from the source is O(n + m); for few queries, traversal avoids all unions."),
+        EquivalencePartitionEntry(
+            typeof(CheckingExistenceOfEdgeLengthLimitedPathsSolution),
+            "Sort edges and queries by limit, merge edges below each limit as queries advance",
+            "Answer many distance-limited connectivity queries offline",
+            "O((m + q) log(m + q) + (m + q) α(n)) time, O(n + q) space",
+            "Sorting queries by limit means each edge is unioned once and never removed, so union-find answers every query at its threshold.",
+            "Running DFS per query is O(q(n + m)); online dynamic connectivity requires heavier structures."),
+        EquivalencePartitionEntry(
+            typeof(RemoveMaxNumberOfEdgesToKeepGraphFullyTraversableSolution),
+            "Use two disjoint sets for Alice and Bob to add edges greedily, counting rejected edges",
+            "Maximize removable edges keeping both colored subgraphs connected",
+            "O(m α(n)) time, O(n) space",
+            "Each color's usable edges form its own partition, and unioning them while tracking redundant edges maximizes removals greedily since every kept edge connects a new class.",
+            "Flood fill per component validates a selection; trying subsets is exponential."),
+        EquivalencePartitionEntry(
+            typeof(RegionsCutBySlashesSolution),
+            "Split each cell into four triangles, union adjacent triangles across uncut borders, then count roots",
+            "Count regions formed by diagonal cuts in a grid",
+            "O(n^2 α(n)) time, O(n^2) space",
+            "Each region is a connected component of triangular pieces, and unioning neighbor triangles across every non-cut edge produces exactly those components.",
+            "Expanded-grid flood fill on a 3× scaled board also counts regions; the planar Euler formula is another route."),
     ];
 
     internal static ProblemSpecialization? Of(Type solutionType) =>
@@ -1446,6 +1544,30 @@ internal static class ProblemSpecializations
             "Push by popping dominated candidates from the back and evict expired indices from the front",
             "Per-window rescan, binary heap with lazy expiry, balanced tree",
             "Single-pass monotonic deque",
+            complexity,
+            change,
+            whyTheStructureFits,
+            alternativesAndMismatches);
+
+    private static ProblemSpecialization EquivalencePartitionEntry(
+        Type solutionType,
+        string algebra,
+        string change,
+        string complexity,
+        string whyTheStructureFits,
+        string alternativesAndMismatches) =>
+        new(
+            solutionType,
+            EquivalencePartitionChain,
+            "Equivalence maintenance",
+            "Union-find over a partition",
+            "Elements under an evolving equivalence relation",
+            "Each merge joins two classes and never splits",
+            algebra,
+            "Disjoint-set forest with rank or size and path compression",
+            "Find roots and merge one under the other",
+            "Rebuilding components after every edge, transitive-closure matrix, per-query graph traversal",
+            "Disjoint-set union with path compression and union by rank",
             complexity,
             change,
             whyTheStructureFits,

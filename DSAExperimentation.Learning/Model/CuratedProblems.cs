@@ -183,6 +183,18 @@ using DSAExperimentation.LeetCode.Solutions.LongestContinuousSubarrayWithAbsolut
 using DSAExperimentation.LeetCode.Solutions.MaxValueOfEquation;
 using DSAExperimentation.LeetCode.Solutions.ShortestSubarrayWithSumAtLeastK;
 using DSAExperimentation.LeetCode.Solutions.SlidingWindowMaximum;
+using DSAExperimentation.LeetCode.Solutions.AccountsMerge;
+using DSAExperimentation.LeetCode.Solutions.CheckingExistenceOfEdgeLengthLimitedPaths;
+using DSAExperimentation.LeetCode.Solutions.FindIfPathExistsInGraph;
+using DSAExperimentation.LeetCode.Solutions.MostStonesRemovedWithSameRowOrColumn;
+using DSAExperimentation.LeetCode.Solutions.NumberOfProvinces;
+using DSAExperimentation.LeetCode.Solutions.RedundantConnection;
+using DSAExperimentation.LeetCode.Solutions.RedundantConnectionII;
+using DSAExperimentation.LeetCode.Solutions.RegionsCutBySlashes;
+using DSAExperimentation.LeetCode.Solutions.RemoveMaxNumberOfEdgesToKeepGraphFullyTraversable;
+using DSAExperimentation.LeetCode.Solutions.SatisfiabilityOfEqualityEquations;
+using DSAExperimentation.LeetCode.Solutions.SimilarStringGroups;
+using DSAExperimentation.LeetCode.Solutions.SmallestStringWithSwaps;
 using DSAExperimentation.LeetCode.Solutions.IPO;
 using DSAExperimentation.LeetCode.Solutions.KClosestPointsToOrigin;
 using DSAExperimentation.LeetCode.Solutions.KthLargestElement;
@@ -409,5 +421,17 @@ internal static class CuratedProblems
         typeof(JumpGameVISolution),
         typeof(LongestContinuousSubarrayWithAbsoluteDiffLessThanOrEqualToLimitSolution),
         typeof(ContinuousSubarraysSolution),
+        typeof(NumberOfProvincesSolution),
+        typeof(RedundantConnectionSolution),
+        typeof(RedundantConnectionIISolution),
+        typeof(SatisfiabilityOfEqualityEquationsSolution),
+        typeof(AccountsMergeSolution),
+        typeof(MostStonesRemovedWithSameRowOrColumnSolution),
+        typeof(SmallestStringWithSwapsSolution),
+        typeof(SimilarStringGroupsSolution),
+        typeof(FindIfPathExistsInGraphSolution),
+        typeof(CheckingExistenceOfEdgeLengthLimitedPathsSolution),
+        typeof(RemoveMaxNumberOfEdgesToKeepGraphFullyTraversableSolution),
+        typeof(RegionsCutBySlashesSolution),
     ];
 }

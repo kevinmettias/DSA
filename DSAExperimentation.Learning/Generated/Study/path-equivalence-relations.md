@@ -19,11 +19,21 @@ each named for the identities its elements carry.
 
 ### Dense identities
 
-- none
+- [Checking Existence of Edge Length Limited Paths](https://leetcode.com/problems/checking-existence-of-edge-length-limited-paths/) · [study page](../Problems/checking-existence-of-edge-length-limited-paths.md)
+- [Find if Path Exists in Graph](https://leetcode.com/problems/find-if-path-exists-in-graph/) · [study page](../Problems/find-if-path-exists-in-graph.md)
+- [Number of Provinces](https://leetcode.com/problems/number-of-provinces/) · [study page](../Problems/number-of-provinces.md)
+- [Redundant Connection](https://leetcode.com/problems/redundant-connection/) · [study page](../Problems/redundant-connection.md)
+- [Redundant Connection II](https://leetcode.com/problems/redundant-connection-ii/) · [study page](../Problems/redundant-connection-ii.md)
+- [Regions Cut By Slashes](https://leetcode.com/problems/regions-cut-by-slashes/) · [study page](../Problems/regions-cut-by-slashes.md)
+- [Remove Max Number of Edges to Keep Graph Fully Traversable](https://leetcode.com/problems/remove-max-number-of-edges-to-keep-graph-fully-traversable/) · [study page](../Problems/remove-max-number-of-edges-to-keep-graph-fully-traversable.md)
+- [Satisfiability of Equality Equations](https://leetcode.com/problems/satisfiability-of-equality-equations/) · [study page](../Problems/satisfiability-of-equality-equations.md)
+- [Similar String Groups](https://leetcode.com/problems/similar-string-groups/) · [study page](../Problems/similar-string-groups.md)
+- [Smallest String With Swaps](https://leetcode.com/problems/smallest-string-with-swaps/) · [study page](../Problems/smallest-string-with-swaps.md)
 
 ### Keyed identities
 
-- none
+- [Accounts Merge](https://leetcode.com/problems/accounts-merge/) · [study page](../Problems/accounts-merge.md)
+- [Most Stones Removed with Same Row or Column](https://leetcode.com/problems/most-stones-removed-with-same-row-or-column/) · [study page](../Problems/most-stones-removed-with-same-row-or-column.md)
 
 ## [Connected components](../Concepts/ReachabilityComponents.md)
 
