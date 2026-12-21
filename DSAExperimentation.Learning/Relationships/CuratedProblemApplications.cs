@@ -1040,6 +1040,18 @@ using DSAExperimentation.LeetCode.Solutions.DesignBitset;
 using DSAExperimentation.LeetCode.Solutions.DesignBrowserHistory;
 using DSAExperimentation.LeetCode.Solutions.DesignMemoryAllocator;
 using DSAExperimentation.LeetCode.Solutions.DetectSquares;
+using DSAExperimentation.LeetCode.Solutions.DesignAnATMMachine;
+using DSAExperimentation.LeetCode.Solutions.DesignParkingSystem;
+using DSAExperimentation.LeetCode.Solutions.DesignSQL;
+using DSAExperimentation.LeetCode.Solutions.DesignSpreadsheet;
+using DSAExperimentation.LeetCode.Solutions.FrequencyTracker;
+using DSAExperimentation.LeetCode.Solutions.ImplementQueueUsingStacks;
+using DSAExperimentation.LeetCode.Solutions.ImplementStackUsingQueues;
+using DSAExperimentation.LeetCode.Solutions.InsertDeleteGetRandomO1;
+using DSAExperimentation.LeetCode.Solutions.InsertDeleteGetRandomO1DuplicatesAllowed;
+using DSAExperimentation.LeetCode.Solutions.PeekingIterator;
+using DSAExperimentation.LeetCode.Solutions.RLEIterator;
+using DSAExperimentation.LeetCode.Solutions.TweetCountsPerFrequency;
 using DSAExperimentation.Learning.Concepts;
 using DSAExperimentation.Learning.Model;
 
@@ -3482,6 +3494,30 @@ internal static class CuratedProblemApplications
         "DSAExperimentation.LeetCode.Solutions/DesignMemoryAllocator/DesignMemoryAllocatorSolution.cs";
     private const string DetectSquaresSource =
         "DSAExperimentation.LeetCode.Solutions/DetectSquares/DetectSquaresSolution.cs";
+    private const string AtmMachineSource =
+        "DSAExperimentation.LeetCode.Solutions/DesignAnATMMachine/DesignAnATMMachineSolution.cs";
+    private const string ParkingSystemSource =
+        "DSAExperimentation.LeetCode.Solutions/DesignParkingSystem/DesignParkingSystemSolution.cs";
+    private const string DesignSqlSource =
+        "DSAExperimentation.LeetCode.Solutions/DesignSQL/DesignSQLSolution.cs";
+    private const string SpreadsheetSource =
+        "DSAExperimentation.LeetCode.Solutions/DesignSpreadsheet/DesignSpreadsheetSolution.cs";
+    private const string FrequencyTrackerSource =
+        "DSAExperimentation.LeetCode.Solutions/FrequencyTracker/FrequencyTrackerSolution.cs";
+    private const string QueueUsingStacksSource =
+        "DSAExperimentation.LeetCode.Solutions/ImplementQueueUsingStacks/ImplementQueueUsingStacksSolution.cs";
+    private const string StackUsingQueuesSource =
+        "DSAExperimentation.LeetCode.Solutions/ImplementStackUsingQueues/ImplementStackUsingQueuesSolution.cs";
+    private const string RandomizedSetSource =
+        "DSAExperimentation.LeetCode.Solutions/InsertDeleteGetRandomO1/InsertDeleteGetRandomO1Solution.cs";
+    private const string RandomizedCollectionSource =
+        "DSAExperimentation.LeetCode.Solutions/InsertDeleteGetRandomO1DuplicatesAllowed/InsertDeleteGetRandomO1DuplicatesAllowedSolution.cs";
+    private const string PeekingIteratorSource =
+        "DSAExperimentation.LeetCode.Solutions/PeekingIterator/PeekingIteratorSolution.cs";
+    private const string RleIteratorSource =
+        "DSAExperimentation.LeetCode.Solutions/RLEIterator/RLEIteratorSolution.cs";
+    private const string TweetCountsSource =
+        "DSAExperimentation.LeetCode.Solutions/TweetCountsPerFrequency/TweetCountsPerFrequencySolution.cs";
 
     internal static IReadOnlyList<Relationship> All { get; } =
     [
@@ -9177,6 +9213,73 @@ internal static class CuratedProblemApplications
             typeof(CandidateDominance),
             CandidateDominance.PointFrequencyLookup,
             DetectSquaresSource),
+        Relationship.ReducesTo(
+            (typeof(DesignAnATMMachineSolution),
+                nameof(DesignAnATMMachineSolution.CreateByFiveSlotArray)),
+            typeof(CandidateDominance),
+            CandidateDominance.AtmDenominationWithdrawal,
+            AtmMachineSource),
+        Relationship.ReducesTo(
+            (typeof(DesignParkingSystemSolution),
+                nameof(DesignParkingSystemSolution.CreateByThreeFields)),
+            typeof(CandidateDominance),
+            CandidateDominance.ParkingSlotCountTracking,
+            ParkingSystemSource),
+        Relationship.ReducesTo(
+            (typeof(DesignSQLSolution), nameof(DesignSQLSolution.CreateByHashMapTables)),
+            typeof(CandidateDominance),
+            CandidateDominance.NamedTableRowOperations,
+            DesignSqlSource),
+        Relationship.ReducesTo(
+            (typeof(DesignSpreadsheetSolution), nameof(DesignSpreadsheetSolution.CreateByDictionary)),
+            typeof(CandidateDominance),
+            CandidateDominance.GridCellValueOperations,
+            SpreadsheetSource),
+        Relationship.ReducesTo(
+            (typeof(FrequencyTrackerSolution), nameof(FrequencyTrackerSolution.CreateByPairedHashMaps)),
+            typeof(CandidateDominance),
+            CandidateDominance.FrequencyCountTracking,
+            FrequencyTrackerSource),
+        Relationship.ReducesTo(
+            (typeof(ImplementQueueUsingStacksSolution),
+                nameof(ImplementQueueUsingStacksSolution.CreateByTwoStacks)),
+            typeof(CandidateDominance),
+            CandidateDominance.TwoStackQueueOperations,
+            QueueUsingStacksSource),
+        Relationship.ReducesTo(
+            (typeof(ImplementStackUsingQueuesSolution),
+                nameof(ImplementStackUsingQueuesSolution.CreateByQueuePrimitive)),
+            typeof(CandidateDominance),
+            CandidateDominance.TwoQueueStackOperations,
+            StackUsingQueuesSource),
+        Relationship.ReducesTo(
+            (typeof(InsertDeleteGetRandomO1Solution),
+                nameof(InsertDeleteGetRandomO1Solution.CreateByHashMapSwapRemove)),
+            typeof(CandidateDominance),
+            CandidateDominance.SwapRemoveRandomizedSet,
+            RandomizedSetSource),
+        Relationship.ReducesTo(
+            (typeof(InsertDeleteGetRandomO1DuplicatesAllowedSolution),
+                nameof(InsertDeleteGetRandomO1DuplicatesAllowedSolution.CreateByLinkedOccurrences)),
+            typeof(CandidateDominance),
+            CandidateDominance.LinkedIndexRandomizedCollection,
+            RandomizedCollectionSource),
+        Relationship.ReducesTo(
+            (typeof(PeekingIteratorSolution), nameof(PeekingIteratorSolution.CreateByIndexTracked)),
+            typeof(CandidateDominance),
+            CandidateDominance.PeekingIteratorBuffer,
+            PeekingIteratorSource),
+        Relationship.ReducesTo(
+            (typeof(RLEIteratorSolution), nameof(RLEIteratorSolution.CreateByRunLengthQueue)),
+            typeof(CandidateDominance),
+            CandidateDominance.RunLengthEncodedIterator,
+            RleIteratorSource),
+        Relationship.ReducesTo(
+            (typeof(TweetCountsPerFrequencySolution),
+                nameof(TweetCountsPerFrequencySolution.CreateByHashMapGroupedByName)),
+            typeof(CandidateDominance),
+            CandidateDominance.TimeWindowFrequencyQuery,
+            TweetCountsSource),
     ];
 
     private static Relationship Memoized(

@@ -165,6 +165,12 @@ strategies whose code reaches it, or both.
 
 ## Problems
 
+### ATM denomination withdrawal
+
+- **[Design an ATM Machine](../Problems/design-an-atm-machine.md)** (`design-an-atm-machine`)
+  - constraints: banknotesCount.length == 5; 0 <= banknotesCount[i] <= 10^9; 1 <= amount <= 10^9; At most 5000 calls in total will be made to withdraw and deposit.; At least one call will be made to each function withdraw and deposit.; Sum of banknotesCount[i] in all deposits doesn't exceed 10^9
+  - `CreateByFiveSlotArray` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 ### Adjacent node splice
 
 - **[Insert Greatest Common Divisors in Linked List](../Problems/insert-greatest-common-divisors-in-linked-list.md)** (`insert-greatest-common-divisors-in-linked-list`)
@@ -435,6 +441,12 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= deck.length <= 10^4; 0 <= deck[i] < 10^4
   - `HasGroupsSizeXByHashMapCount` [no role] — judged 113, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+### Frequency-count tracking
+
+- **[Frequency Tracker](../Problems/frequency-tracker.md)** (`frequency-tracker`)
+  - constraints: 1 <= number <= 10^5; 1 <= frequency <= 10^5; At most, 2 * 10^5 calls will be made to add, deleteOne, and hasFrequency in total.
+  - `CreateByPairedHashMaps` [no role] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 ### Gap-window pointers
 
 - **[Remove Nth Node From End of List](../Problems/remove-nth-node-from-end-of-list.md)** (`remove-nth-node-from-end-of-list`)
@@ -450,6 +462,12 @@ strategies whose code reaches it, or both.
 - **[Most Frequent Prime](../Problems/most-frequent-prime.md)** (`most-frequent-prime`)
   - constraints: m == mat.length; n == mat[i].length; 1 <= m, n <= 6; 1 <= mat[i][j] <= 9
   - `MostFrequentPrimeBySieve` [no role] — judged 54, differential 0, execution only 0, not applicable 0, skipped 27, failed 0
+
+### Grid-cell value operations
+
+- **[Design Spreadsheet](../Problems/design-spreadsheet.md)** (`design-spreadsheet`)
+  - constraints: 1 <= rows <= 10^3; 0 <= value <= 10^5; The formula is always in the format "=X+Y", where X and Y are either valid cell references or non-negative integers with values less than or equal to 10^5.; Each cell reference consists of a capital letter from 'A' to 'Z' followed by a row number between 1 and rows.; At most 10^4 calls will be made in total to setCell, resetCell, and getValue.
+  - `CreateByDictionary` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Hash membership probe
 
@@ -623,6 +641,12 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= a, b, c, d, e, f <= 8; No two pieces are on the same square.
   - `MinMovesByLineOfSight` [no role] — judged 88, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
 
+### Linked-index randomized collection
+
+- **[Insert Delete GetRandom O(1) - Duplicates allowed](../Problems/insert-delete-getrandom-o1-duplicates-allowed.md)** (`insert-delete-getrandom-o1-duplicates-allowed`)
+  - constraints: -2^31 <= val <= 2^31 - 1; At most 2 * 10^5 calls in total will be made to insert, remove, and getRandom.; There will be at least one element in the data structure when getRandom is called.
+  - `CreateByLinkedOccurrences` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 ### Local-extremum index scan
 
 - **[Find the Minimum and Maximum Number of Nodes Between Critical Points](../Problems/find-the-minimum-and-maximum-number-of-nodes-between-critical-points.md)** (`find-the-minimum-and-maximum-number-of-nodes-between-critical-points`)
@@ -678,6 +702,12 @@ strategies whose code reaches it, or both.
 - **[Queries on a Permutation With Key](../Problems/queries-on-a-permutation-with-key.md)** (`queries-on-a-permutation-with-key`)
   - constraints: 1 <= m <= 10^3; 1 <= queries.length <= m; 1 <= queries[i] <= m
   - `AnswerQueriesByDynamicArrayMoveToFront` [no role] — judged 90, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+### Named-table row operations
+
+- **[Design SQL](../Problems/design-sql.md)** (`design-sql`)
+  - constraints: n == names.length == columns.length; 1 <= n <= 10^4; 1 <= names[i].length, row[i].length, name.length <= 10; names[i], row[i], and name consist only of lowercase English letters.; 1 <= columns[i] <= 10; 1 <= row.length <= 10; All names[i] are distinct.; At most 2000 calls will be made to ins and rmv.; At most 10^4 calls will be made to sel.; At most 500 calls will be made to exp.
+  - `CreateByHashMapTables` [no role] — judged 0, differential 2, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Neighbourhood state update
 
@@ -798,6 +828,18 @@ strategies whose code reaches it, or both.
 - **[Maximum Twin Sum of a Linked List](../Problems/maximum-twin-sum-of-a-linked-list.md)** (`maximum-twin-sum-of-a-linked-list`)
   - constraints: The number of nodes in the list is an even integer in the range [2, 10^5].; 1 <= Node.val <= 10^5
   - `PairSumByArrayIndexTwoPointer` [no role] — judged 80, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+### Parking-slot count tracking
+
+- **[Design Parking System](../Problems/design-parking-system.md)** (`design-parking-system`)
+  - constraints: 0 <= big, medium, small <= 1000; carType is 1, 2, or 3; At most 1000 calls will be made to addCar
+  - `CreateByThreeFields` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+### Peeking-iterator buffer
+
+- **[Peeking Iterator](../Problems/peeking-iterator.md)** (`peeking-iterator`)
+  - constraints: 1 <= nums.length <= 1000; 1 <= nums[i] <= 1000; All the calls to next and peek are valid.; At most 1000 calls will be made to next, hasNext, and peek.
+  - `CreateByIndexTracked` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Point-frequency lookup
 
@@ -968,6 +1010,12 @@ strategies whose code reaches it, or both.
 - **[Zigzag Grid Traversal With Skip](../Problems/zigzag-grid-traversal-with-skip.md)** (`zigzag-grid-traversal-with-skip`)
   - constraints: 2 <= n == grid.length <= 50; 2 <= m == grid[i].length <= 50; 1 <= grid[i][j] <= 2500
   - `TraverseByIndexFormula` [no role] — judged 64, differential 0, execution only 0, not applicable 0, skipped 4, failed 0
+
+### Run-length-encoded iterator
+
+- **[RLE Iterator](../Problems/rle-iterator.md)** (`rle-iterator`)
+  - constraints: 2 <= encoding.length <= 1000; encoding.length is even.; 0 <= encoding[i] <= 10^9; 1 <= n <= 10^9; At most 1000 calls will be made to next.
+  - `CreateByRunLengthQueue` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Running minimum gain
 
@@ -1161,6 +1209,12 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= nums.length <= 10^5; 0 <= nums[i] <= 10^5
   - `MexArrayByFrequencyPointer` [no role] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+### Swap-remove randomized set
+
+- **[Insert Delete GetRandom O(1)](../Problems/insert-delete-getrandom-o1.md)** (`insert-delete-getrandom-o1`)
+  - constraints: -2^31 <= val <= 2^31 - 1; At most 2 * 10^5 calls will be made to insert, remove, and getRandom.; There will be at least one element in the data structure when getRandom is called.
+  - `CreateByHashMapSwapRemove` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 ### Sweep extreme bound
 
 - **[Count the Number of Good Partitions](../Problems/count-the-number-of-good-partitions.md)** (`count-the-number-of-good-partitions`)
@@ -1205,6 +1259,12 @@ strategies whose code reaches it, or both.
   - constraints: n == nums.length; 1 <= n <= 300; nums[i] is either 0, 1, or 2.
   - `SortByDutchFlagPartition` [no role] — judged 2, differential 126, execution only 0, not applicable 0, skipped 0, failed 0
 
+### Time-window frequency query
+
+- **[Tweet Counts Per Frequency](../Problems/tweet-counts-per-frequency.md)** (`tweet-counts-per-frequency`)
+  - constraints: 0 <= time, startTime, endTime <= 10^9; 0 <= endTime - startTime <= 10^4; There will be at most 10^4 calls in total to recordTweet and getTweetCountsPerFrequency.
+  - `CreateByHashMapGroupedByName` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 ### Timed-cycle lookup
 
 - **[Traffic Signal Color](../Problems/traffic-signal-color.md)** (`traffic-signal-color`)
@@ -1246,6 +1306,18 @@ strategies whose code reaches it, or both.
 - **[Maximize Subarrays After Removing One Conflicting Pair](../Problems/maximize-subarrays-after-removing-one-conflicting-pair.md)** (`maximize-subarrays-after-removing-one-conflicting-pair`)
   - constraints: 2 <= n <= 10^5; 1 <= conflictingPairs.length <= 2 * n; conflictingPairs[i].length == 2; 1 <= conflictingPairs[i][j] <= n; conflictingPairs[i][0] != conflictingPairs[i][1]
   - `MaxSubarraysByGroupedBoundSweep` [no role] — judged 70, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+### Two-queue stack operations
+
+- **[Implement Stack using Queues](../Problems/implement-stack-using-queues.md)** (`implement-stack-using-queues`)
+  - constraints: 1 <= x <= 9; At most 100 calls will be made to push, pop, top, and empty.; All the calls to pop and top are valid.
+  - `CreateByQueuePrimitive` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+### Two-stack queue operations
+
+- **[Implement Queue using Stacks](../Problems/implement-queue-using-stacks.md)** (`implement-queue-using-stacks`)
+  - constraints: 1 <= x <= 9; At most 100 calls will be made to push, pop, peek, and empty.; All the calls to pop and peek are valid.
+  - `CreateByTwoStacks` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Window maximum
 

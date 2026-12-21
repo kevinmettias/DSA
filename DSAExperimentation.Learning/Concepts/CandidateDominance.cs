@@ -975,4 +975,88 @@ internal sealed record CandidateDominance : Concept
         Title = "Point-frequency lookup",
         Change = "points are counted by coordinates and queries enumerate square side lengths to count matching point quadruples",
     };
+
+    public static Variation AtmDenominationWithdrawal { get; } = new()
+    {
+        Concept = typeof(CandidateDominance),
+        Title = "ATM denomination withdrawal",
+        Change = "available banknotes are tracked by denomination and withdrawals prefer larger notes while rolling back when exact change is impossible",
+    };
+
+    public static Variation ParkingSlotCountTracking { get; } = new()
+    {
+        Concept = typeof(CandidateDominance),
+        Title = "Parking-slot count tracking",
+        Change = "available spots are tracked per car type so each arrival is accepted while its category has a remaining slot",
+    };
+
+    public static Variation NamedTableRowOperations { get; } = new()
+    {
+        Concept = typeof(CandidateDominance),
+        Title = "Named-table row operations",
+        Change = "named tables store inserted rows by id and answer select projections by scanning stored rows in insertion order",
+    };
+
+    public static Variation GridCellValueOperations { get; } = new()
+    {
+        Concept = typeof(CandidateDominance),
+        Title = "Grid-cell value operations",
+        Change = "cell values are stored by row and column in a map or array and adjacent cells are summed for update and sum queries",
+    };
+
+    public static Variation FrequencyCountTracking { get; } = new()
+    {
+        Concept = typeof(CandidateDominance),
+        Title = "Frequency-count tracking",
+        Change = "value frequencies are tracked alongside frequency-of-frequency counts so add and existence queries inspect matching buckets",
+    };
+
+    public static Variation TwoStackQueueOperations { get; } = new()
+    {
+        Concept = typeof(CandidateDominance),
+        Title = "Two-stack queue operations",
+        Change = "an input stack and output stack transfer elements when the output is empty, giving queue order from stack operations",
+    };
+
+    public static Variation TwoQueueStackOperations { get; } = new()
+    {
+        Concept = typeof(CandidateDominance),
+        Title = "Two-queue stack operations",
+        Change = "an incoming queue and auxiliary queue rotate elements so the most recently pushed item stays at the front for popping",
+    };
+
+    public static Variation SwapRemoveRandomizedSet { get; } = new()
+    {
+        Concept = typeof(CandidateDominance),
+        Title = "Swap-remove randomized set",
+        Change = "values map to array indices and removal swaps the last element into the removed slot, allowing uniform random selection by index",
+    };
+
+    public static Variation LinkedIndexRandomizedCollection { get; } = new()
+    {
+        Concept = typeof(CandidateDominance),
+        Title = "Linked-index randomized collection",
+        Change = "duplicate values map to index sets in an array, and removal swaps the last occurrence into the removed slot to keep uniform sampling",
+    };
+
+    public static Variation PeekingIteratorBuffer { get; } = new()
+    {
+        Concept = typeof(CandidateDominance),
+        Title = "Peeking-iterator buffer",
+        Change = "an index cursor or one-element buffer caches the next element so peek returns it without consuming advance",
+    };
+
+    public static Variation RunLengthEncodedIterator { get; } = new()
+    {
+        Concept = typeof(CandidateDominance),
+        Title = "Run-length-encoded iterator",
+        Change = "encoded count-value pairs are consumed by decrementing the current run count and advancing to the next pair when exhausted",
+    };
+
+    public static Variation TimeWindowFrequencyQuery { get; } = new()
+    {
+        Concept = typeof(CandidateDominance),
+        Title = "Time-window frequency query",
+        Change = "tweet timestamps are stored per user and queries count entries falling within fixed-size time chunks of a range",
+    };
 }

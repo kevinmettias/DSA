@@ -1040,6 +1040,18 @@ using DSAExperimentation.LeetCode.Solutions.DesignBitset;
 using DSAExperimentation.LeetCode.Solutions.DesignBrowserHistory;
 using DSAExperimentation.LeetCode.Solutions.DesignMemoryAllocator;
 using DSAExperimentation.LeetCode.Solutions.DetectSquares;
+using DSAExperimentation.LeetCode.Solutions.DesignAnATMMachine;
+using DSAExperimentation.LeetCode.Solutions.DesignParkingSystem;
+using DSAExperimentation.LeetCode.Solutions.DesignSQL;
+using DSAExperimentation.LeetCode.Solutions.DesignSpreadsheet;
+using DSAExperimentation.LeetCode.Solutions.FrequencyTracker;
+using DSAExperimentation.LeetCode.Solutions.ImplementQueueUsingStacks;
+using DSAExperimentation.LeetCode.Solutions.ImplementStackUsingQueues;
+using DSAExperimentation.LeetCode.Solutions.InsertDeleteGetRandomO1;
+using DSAExperimentation.LeetCode.Solutions.InsertDeleteGetRandomO1DuplicatesAllowed;
+using DSAExperimentation.LeetCode.Solutions.PeekingIterator;
+using DSAExperimentation.LeetCode.Solutions.RLEIterator;
+using DSAExperimentation.LeetCode.Solutions.TweetCountsPerFrequency;
 
 namespace DSAExperimentation.Learning.Model;
 
@@ -2095,5 +2107,17 @@ internal static class CuratedProblems
         typeof(DesignBrowserHistorySolution),
         typeof(DesignMemoryAllocatorSolution),
         typeof(DetectSquaresSolution),
+        typeof(DesignAnATMMachineSolution),
+        typeof(DesignParkingSystemSolution),
+        typeof(DesignSQLSolution),
+        typeof(DesignSpreadsheetSolution),
+        typeof(FrequencyTrackerSolution),
+        typeof(ImplementQueueUsingStacksSolution),
+        typeof(ImplementStackUsingQueuesSolution),
+        typeof(InsertDeleteGetRandomO1Solution),
+        typeof(InsertDeleteGetRandomO1DuplicatesAllowedSolution),
+        typeof(PeekingIteratorSolution),
+        typeof(RLEIteratorSolution),
+        typeof(TweetCountsPerFrequencySolution),
     ];
 }

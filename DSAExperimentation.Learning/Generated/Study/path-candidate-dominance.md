@@ -24,6 +24,10 @@ group under the concept's variations, each named for the order it keeps.
 
 - [Closest Prime Numbers in Range](https://leetcode.com/problems/closest-prime-numbers-in-range/) · [study page](../Problems/closest-prime-numbers-in-range.md)
 
+### ATM denomination withdrawal
+
+- [Design an ATM Machine](https://leetcode.com/problems/design-an-atm-machine/) · [study page](../Problems/design-an-atm-machine.md)
+
 ### Axis-interval overlap check
 
 - [Rectangle Overlap](https://leetcode.com/problems/rectangle-overlap/) · [study page](../Problems/rectangle-overlap.md)
@@ -177,6 +181,10 @@ group under the concept's variations, each named for the order it keeps.
 
 - [Rotate Image](https://leetcode.com/problems/rotate-image/) · [study page](../Problems/rotate-image.md)
 
+### Frequency-count tracking
+
+- [Frequency Tracker](https://leetcode.com/problems/frequency-tracker/) · [study page](../Problems/frequency-tracker.md)
+
 ### Frequency GCD check
 
 - [X of a Kind in a Deck of Cards](https://leetcode.com/problems/x-of-a-kind-in-a-deck-of-cards/) · [study page](../Problems/x-of-a-kind-in-a-deck-of-cards.md)
@@ -189,6 +197,10 @@ group under the concept's variations, each named for the order it keeps.
 ### Grid adjacent number frequency
 
 - [Most Frequent Prime](https://leetcode.com/problems/most-frequent-prime/) · [study page](../Problems/most-frequent-prime.md)
+
+### Grid-cell value operations
+
+- [Design Spreadsheet](https://leetcode.com/problems/design-spreadsheet/) · [study page](../Problems/design-spreadsheet.md)
 
 ### Hash membership probe
 
@@ -268,6 +280,10 @@ group under the concept's variations, each named for the order it keeps.
 
 - [Minimum Moves to Capture The Queen](https://leetcode.com/problems/minimum-moves-to-capture-the-queen/) · [study page](../Problems/minimum-moves-to-capture-the-queen.md)
 
+### Linked-index randomized collection
+
+- [Insert Delete GetRandom O(1) - Duplicates allowed](https://leetcode.com/problems/insert-delete-getrandom-o1-duplicates-allowed/) · [study page](../Problems/insert-delete-getrandom-o1-duplicates-allowed.md)
+
 ### Local-extremum index scan
 
 - [Find the Minimum and Maximum Number of Nodes Between Critical Points](https://leetcode.com/problems/find-the-minimum-and-maximum-number-of-nodes-between-critical-points/) · [study page](../Problems/find-the-minimum-and-maximum-number-of-nodes-between-critical-points.md)
@@ -291,6 +307,10 @@ group under the concept's variations, each named for the order it keeps.
 ### Move-to-front list
 
 - [Queries on a Permutation With Key](https://leetcode.com/problems/queries-on-a-permutation-with-key/) · [study page](../Problems/queries-on-a-permutation-with-key.md)
+
+### Named-table row operations
+
+- [Design SQL](https://leetcode.com/problems/design-sql/) · [study page](../Problems/design-sql.md)
 
 ### Neighbourhood state update
 
@@ -336,6 +356,14 @@ group under the concept's variations, each named for the order it keeps.
 - [Count Partitions With Max-Min Difference at Most K](https://leetcode.com/problems/count-partitions-with-max-min-difference-at-most-k/) · [study page](../Problems/count-partitions-with-max-min-difference-at-most-k.md)
 - [Count Prime-Gap Balanced Subarrays](https://leetcode.com/problems/count-prime-gap-balanced-subarrays/) · [study page](../Problems/count-prime-gap-balanced-subarrays.md)
 - [Longest Continuous Subarray With Absolute Diff Less Than or Equal to Limit](https://leetcode.com/problems/longest-continuous-subarray-with-absolute-diff-less-than-or-equal-to-limit/) · [study page](../Problems/longest-continuous-subarray-with-absolute-diff-less-than-or-equal-to-limit.md)
+
+### Parking-slot count tracking
+
+- [Design Parking System](https://leetcode.com/problems/design-parking-system/) · [study page](../Problems/design-parking-system.md)
+
+### Peeking-iterator buffer
+
+- [Peeking Iterator](https://leetcode.com/problems/peeking-iterator/) · [study page](../Problems/peeking-iterator.md)
 
 ### Point-frequency lookup
 
@@ -431,6 +459,10 @@ group under the concept's variations, each named for the order it keeps.
 ### Row-zigzag skip traversal
 
 - [Zigzag Grid Traversal With Skip](https://leetcode.com/problems/zigzag-grid-traversal-with-skip/) · [study page](../Problems/zigzag-grid-traversal-with-skip.md)
+
+### Run-length-encoded iterator
+
+- [RLE Iterator](https://leetcode.com/problems/rle-iterator/) · [study page](../Problems/rle-iterator.md)
 
 ### Running minimum gain
 
@@ -545,6 +577,10 @@ group under the concept's variations, each named for the order it keeps.
 
 - [Lexicographically Maximum MEX Array](https://leetcode.com/problems/lexicographically-maximum-mex-array/) · [study page](../Problems/lexicographically-maximum-mex-array.md)
 
+### Swap-remove randomized set
+
+- [Insert Delete GetRandom O(1)](https://leetcode.com/problems/insert-delete-getrandom-o1/) · [study page](../Problems/insert-delete-getrandom-o1.md)
+
 ### Sweep extreme bound
 
 - [Count the Number of Good Partitions](https://leetcode.com/problems/count-the-number-of-good-partitions/) · [study page](../Problems/count-the-number-of-good-partitions.md)
@@ -565,6 +601,10 @@ group under the concept's variations, each named for the order it keeps.
 ### Three-way partition
 
 - [Sort Colors](https://leetcode.com/problems/sort-colors/) · [study page](../Problems/sort-colors.md)
+
+### Time-window frequency query
+
+- [Tweet Counts Per Frequency](https://leetcode.com/problems/tweet-counts-per-frequency/) · [study page](../Problems/tweet-counts-per-frequency.md)
 
 ### Timed-cycle lookup
 
@@ -593,6 +633,14 @@ group under the concept's variations, each named for the order it keeps.
 ### Two-largest bound gain
 
 - [Maximize Subarrays After Removing One Conflicting Pair](https://leetcode.com/problems/maximize-subarrays-after-removing-one-conflicting-pair/) · [study page](../Problems/maximize-subarrays-after-removing-one-conflicting-pair.md)
+
+### Two-queue stack operations
+
+- [Implement Stack using Queues](https://leetcode.com/problems/implement-stack-using-queues/) · [study page](../Problems/implement-stack-using-queues.md)
+
+### Two-stack queue operations
+
+- [Implement Queue using Stacks](https://leetcode.com/problems/implement-queue-using-stacks/) · [study page](../Problems/implement-queue-using-stacks.md)
 
 ### Window maximum
 

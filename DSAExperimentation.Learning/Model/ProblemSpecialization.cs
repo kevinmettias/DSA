@@ -1052,6 +1052,18 @@ using DSAExperimentation.LeetCode.Solutions.DesignBitset;
 using DSAExperimentation.LeetCode.Solutions.DesignBrowserHistory;
 using DSAExperimentation.LeetCode.Solutions.DesignMemoryAllocator;
 using DSAExperimentation.LeetCode.Solutions.DetectSquares;
+using DSAExperimentation.LeetCode.Solutions.DesignAnATMMachine;
+using DSAExperimentation.LeetCode.Solutions.DesignParkingSystem;
+using DSAExperimentation.LeetCode.Solutions.DesignSQL;
+using DSAExperimentation.LeetCode.Solutions.DesignSpreadsheet;
+using DSAExperimentation.LeetCode.Solutions.FrequencyTracker;
+using DSAExperimentation.LeetCode.Solutions.ImplementQueueUsingStacks;
+using DSAExperimentation.LeetCode.Solutions.ImplementStackUsingQueues;
+using DSAExperimentation.LeetCode.Solutions.InsertDeleteGetRandomO1;
+using DSAExperimentation.LeetCode.Solutions.InsertDeleteGetRandomO1DuplicatesAllowed;
+using DSAExperimentation.LeetCode.Solutions.PeekingIterator;
+using DSAExperimentation.LeetCode.Solutions.RLEIterator;
+using DSAExperimentation.LeetCode.Solutions.TweetCountsPerFrequency;
 
 namespace DSAExperimentation.Learning.Model;
 
@@ -8251,6 +8263,90 @@ internal static class ProblemSpecializations
             "O(n) expected time per count query, O(n) space",
             "Every square through a stored point has that point as one corner, and fixing the opposite corner determines the other two coordinates, which a frequency map checks in constant expected time.",
             "Scanning all pairs of points per query is O(n^2); grouping points by x reduces the diagonal candidates but needs additional indexing."),
+        CandidateDominanceEntry(
+            typeof(DesignAnATMMachineSolution),
+            "Track banknote counts by denomination in an array or map and withdraw greedily from the largest denomination, backtracking when exact change fails",
+            "Implement an ATM that processes deposit and withdrawal requests against banknote counts",
+            "O(1) per operation amortized over constant denominations with a five-slot array",
+            "Only five denominations exist, so a tiny count array is a complete state and greedy withdrawal with limited rollback finds an exact combination when one exists.",
+            "A hash map of counts is flexible but slower; unbounded subset search over the denominations is unnecessary for the fixed small set."),
+        CandidateDominanceEntry(
+            typeof(DesignParkingSystemSolution),
+            "Store remaining capacity for big, medium, and small car types in three counters or a map, and accept each car when its category count is positive",
+            "Implement a parking system that accepts cars of three types while their category has free slots",
+            "O(1) time per operation, O(1) space",
+            "Each car type has an independent capacity, so a single counter decrement per accepted car fully models the system.",
+            "A map keyed by car type generalizes to more types but adds lookup overhead; scanning a list of slots is linear per car."),
+        CandidateDominanceEntry(
+            typeof(DesignSQLSolution),
+            "Store inserted rows per named table in a list or map and answer select queries by projecting the requested columns in row order",
+            "Implement a small SQL-like store supporting table creation, row insertion, and column selection",
+            "O(rows × selected columns) time per query, O(total stored rows) space",
+            "Tables are keyed by name and rows are appended in insertion order, so a select query scans the table's rows and projects the requested indices.",
+            "Indexing rows by id accelerates lookups but queries return all rows; a full query planner is unnecessary for the limited operation set."),
+        CandidateDominanceEntry(
+            typeof(DesignSpreadsheetSolution),
+            "Store cell values by row and column in a map or array, and compute sum queries by iterating over the requested rectangle of cells",
+            "Implement a spreadsheet supporting cell value updates and rectangular sum queries",
+            "O(area) time per sum query, O(rows × cols) space",
+            "A direct cell store makes updates constant time, and summing the requested subrectangle visits exactly the contributing cells.",
+            "A 2D prefix-sum table would make sums O(1) but requires rebuilding after updates; sparse maps reduce memory when few cells are set."),
+        CandidateDominanceEntry(
+            typeof(FrequencyTrackerSolution),
+            "Track value counts and counts of frequencies in paired maps or sorted scan lists, so add adjusts both maps and existence checks whether any value has the target frequency",
+            "Implement a tracker supporting adding a number and querying whether any number has a given frequency",
+            "O(1) expected time per operation with paired maps",
+            "Maintaining a frequency-of-frequencies map turns the existence query into a single lookup while each add updates two entries.",
+            "Scanning the value map on every query is O(distinct); sorting by frequency adds ordering work not needed for existence."),
+        CandidateDominanceEntry(
+            typeof(ImplementQueueUsingStacksSolution),
+            "Use two stacks: push onto the input stack, and on pop or peek transfer all input elements to the output stack when it is empty",
+            "Implement a FIFO queue using only stack operations",
+            "O(1) amortized time per operation, O(n) space",
+            "Reversing elements from the input stack into the output stack exposes the oldest element on top, and each element transfers at most once.",
+            "A single stack with recursive rotation works but uses O(n) call depth; transferring half the stack is an alternative amortized scheme."),
+        CandidateDominanceEntry(
+            typeof(ImplementStackUsingQueuesSolution),
+            "Use one or two queues: push appends to the queue, and pop rotates elements until the newest element reaches the front",
+            "Implement a LIFO stack using only queue operations",
+            "O(n) time per pop, O(1) push, O(n) space",
+            "Rotating the queue places the most recently pushed element at the front so dequeue removes the stack top, while push always enqueues at the back.",
+            "Two queues alternate roles to keep the top at one queue's front; a single queue with n-1 rotations is simpler."),
+        CandidateDominanceEntry(
+            typeof(InsertDeleteGetRandomO1Solution),
+            "Map values to their indices in a dynamic array; removal swaps the last element into the removed slot and pops, while random selection indexes the array uniformly",
+            "Implement a set supporting insert, remove, and uniform random element selection in expected constant time",
+            "O(1) expected time per operation, O(n) space",
+            "The index map gives constant-time lookup and deletion once the removed element is replaced by the last element, and the dense array supports uniform random indexing.",
+            "Scanning a list for removal is O(n); auxiliary index sets per value are only needed when duplicates must be supported."),
+        CandidateDominanceEntry(
+            typeof(InsertDeleteGetRandomO1DuplicatesAllowedSolution),
+            "Map each value to a set of array indices; insertion appends and records its index, removal swaps the last occurrence into the removed slot, and random selection indexes the array uniformly",
+            "Implement a multiset supporting insert, remove one occurrence, and uniform random element selection",
+            "O(1) expected time per operation, O(n) space",
+            "Index sets track every occurrence of a value, so swap-remove updates both affected entries while the dense array keeps uniform sampling trivial.",
+            "Storing linked occurrence chains avoids hash-set overhead; recomputing counts on scan is O(n) per removal."),
+        CandidateDominanceEntry(
+            typeof(PeekingIteratorSolution),
+            "Maintain an index cursor or a one-element lookahead buffer so peek returns the next element without advancing past it",
+            "Wrap an iterator to add a peek operation returning the next element without consuming it",
+            "O(1) time per operation, O(1) space",
+            "Caching the next value in a buffer decouples observation from consumption, so peek and next both read the same cached element and only next advances.",
+            "Indexing a source list directly avoids the buffer but requires a materialized source; calling next twice on peek would lose elements."),
+        CandidateDominanceEntry(
+            typeof(RLEIteratorSolution),
+            "Store encoded count-value runs in a queue or indexed array and consume counts by decrementing the current run and returning its value when remaining count suffices",
+            "Implement an iterator over a run-length encoded array supporting consuming n elements and returning the last consumed value",
+            "O(1) amortized time per next call, O(runs) space",
+            "Each run supplies its value up to its count; decrementing the current run and skipping exhausted runs processes any request in amortized constant time.",
+            "Decompressing the entire array uses O(total elements) space; binary searching remaining counts adds unnecessary structure."),
+        CandidateDominanceEntry(
+            typeof(TweetCountsPerFrequencySolution),
+            "Store tweet timestamps per user in a list or map and, for a frequency query, count timestamps falling within fixed-size chunks of the requested time range",
+            "Compute tweet counts per user grouped into fixed time intervals over a date range",
+            "O(tweets for user + chunks) time per query, O(total tweets) space",
+            "Grouping timestamps by user narrows the query to relevant entries, and chunk arithmetic assigns each timestamp to its interval without scanning unrelated users.",
+            "Sorting timestamps enables binary-search range counting with prefix sums but adds ordering cost; flat scanning all users is O(total tweets)."),
         BoundaryEntry(
             typeof(HouseRobberIVSolution),
             "Binary search the smallest capability cap for which a greedy left-to-right scan can choose at least requiredHouseCount non-adjacent affordable houses",

@@ -158,8 +158,12 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Design HashSet](design-hashset.md) — Implement a set with add, remove, and contains operations
 - [Design Linked List](design-linked-list.md) — Implement a linked list supporting get, add at head, add at tail, add at index, and delete at index
 - [Design Memory Allocator](design-memory-allocator.md) — Implement a memory allocator supporting allocate of contiguous blocks by size and freeing by block id
+- [Design Parking System](design-parking-system.md) — Implement a parking system that accepts cars of three types while their category has free slots
+- [Design SQL](design-sql.md) — Implement a small SQL-like store supporting table creation, row insertion, and column selection
+- [Design Spreadsheet](design-spreadsheet.md) — Implement a spreadsheet supporting cell value updates and rectangular sum queries
 - [Design a Stack With Increment Operation](design-a-stack-with-increment-operation.md) — Implement a bounded stack supporting push, pop, and incrementing the bottom k elements
 - [Design a Text Editor](design-a-text-editor.md) — Implement a text editor supporting character insertion, deletion, cursor left and right, and deleting the last characters before the cursor
+- [Design an ATM Machine](design-an-atm-machine.md) — Implement an ATM that processes deposit and withdrawal requests against banknote counts
 - [Detect Squares](detect-squares.md) — Count how many axis-aligned squares can be formed from a dynamic multiset of points
 - [Diagonal Traverse](diagonal-traverse.md) — Return matrix elements in diagonal zigzag order
 - [Display Table of Food Orders in a Restaurant](display-table-of-food-orders-in-a-restaurant.md) — Format restaurant orders as a table with food items as columns and tables as rows
@@ -177,9 +181,14 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Finding 3-Digit Even Numbers](finding-3-digit-even-numbers.md) — Find all three-digit even numbers that can be formed from the given digits
 - [Flipping an Image](flipping-an-image.md) — Horizontally flip a binary image and invert every bit
 - [Four Divisors](four-divisors.md) — Sum the values that have exactly four positive divisors
+- [Frequency Tracker](frequency-tracker.md) — Implement a tracker supporting adding a number and querying whether any number has a given frequency
 - [Game of Life](game-of-life.md) — Compute the next state of Conway's Game of Life board in place
 - [H-Index](h-index.md) — Find the largest h such that at least h papers have at least h citations
 - [Height Checker](height-checker.md) — Count how many students stand at a height different from the sorted non-decreasing order
+- [Implement Queue using Stacks](implement-queue-using-stacks.md) — Implement a FIFO queue using only stack operations
+- [Implement Stack using Queues](implement-stack-using-queues.md) — Implement a LIFO stack using only queue operations
+- [Insert Delete GetRandom O(1)](insert-delete-getrandom-o1.md) — Implement a set supporting insert, remove, and uniform random element selection in expected constant time
+- [Insert Delete GetRandom O(1) - Duplicates allowed](insert-delete-getrandom-o1-duplicates-allowed.md) — Implement a multiset supporting insert, remove one occurrence, and uniform random element selection
 - [Insert Greatest Common Divisors in Linked List](insert-greatest-common-divisors-in-linked-list.md) — Insert the greatest common divisor of every adjacent node pair between the pair
 - [Insertion Sort List](insertion-sort-list.md) — Sort a singly linked list using insertion sort by relinking nodes in place
 - [Intersection of Two Linked Lists](intersection-of-two-linked-lists.md) — Find the node at which two singly linked lists intersect
@@ -251,12 +260,14 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Palindrome Linked List](palindrome-linked-list.md) — Decide whether a singly linked list reads the same forwards and backwards
 - [Partition Labels](partition-labels.md) — Split a string into the fewest partitions so no letter appears in more than one partition
 - [Partition List](partition-list.md) — Partition a linked list around a value while preserving relative order on each side
+- [Peeking Iterator](peeking-iterator.md) — Wrap an iterator to add a peek operation returning the next element without consuming it
 - [Perfect Rectangle](perfect-rectangle.md) — Decide whether given axis-aligned rectangles tile a perfect rectangle without overlap or gaps
 - [Poor Pigs](poor-pigs.md) — Find the minimum number of pigs needed to test buckets for poison within a time limit
 - [Projection Area of 3D Shapes](projection-area-of-3d-shapes.md) — Compute the total area of all three orthogonal projections of a stacked-cube shape
 - [Queens That Can Attack the King](queens-that-can-attack-the-king.md) — Find all queens that can directly attack a king on a chessboard
 - [Queries on a Permutation With Key](queries-on-a-permutation-with-key.md) — Process queries that report a value's current position and move that value to the front
 - [Query Kth Smallest Trimmed Number](query-kth-smallest-trimmed-number.md) — Answer queries asking for the original index of the k-th smallest number after trimming to a suffix length
+- [RLE Iterator](rle-iterator.md) — Implement an iterator over a run-length encoded array supporting consuming n elements and returning the last consumed value
 - [Random Pick Index](random-pick-index.md) — Return a uniformly random index of a target value in an array
 - [Rectangle Area](rectangle-area.md) — Compute the total area covered by two axis-aligned rectangles
 - [Rectangle Overlap](rectangle-overlap.md) — Decide whether two axis-aligned rectangles overlap with positive area
@@ -320,6 +331,7 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Transformed Array](transformed-array.md) — Transform an array by shifting elements according to an index rule
 - [Transpose Matrix](transpose-matrix.md) — Transpose a rectangular matrix
 - [Trapping Rain Water](trapping-rain-water.md) — Sum the water trapped above every bar between taller bounding walls
+- [Tweet Counts Per Frequency](tweet-counts-per-frequency.md) — Compute tweet counts per user grouped into fixed time intervals over a date range
 - [Two City Scheduling](two-city-scheduling.md) — Assign exactly half of the people to each of two cities at minimum total cost
 - [Two Sum](two-sum.md) — Find two indices whose values sum to a target
 - [Type of Triangle](type-of-triangle.md) — Classify a triangle from its side lengths or report that it is not a triangle
@@ -1324,6 +1336,7 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Design a Stack With Increment Operation](design-a-stack-with-increment-operation.md) (`design-a-stack-with-increment-operation`) · takes [Candidate dominance](../Concepts/CandidateDominance.md) / Stack prefix-increment operations
 - [Design a Text Editor](design-a-text-editor.md) (`design-a-text-editor`) · takes [Candidate dominance](../Concepts/CandidateDominance.md) / Text-cursor edit operations
 - [Design Add and Search Words Data Structure](design-add-and-search-words-data-structure.md) (`design-add-and-search-words-data-structure`) · takes [Prefix key index](../Concepts/PrefixKeyIndex.md) / Packed slots
+- [Design an ATM Machine](design-an-atm-machine.md) (`design-an-atm-machine`) · takes [Candidate dominance](../Concepts/CandidateDominance.md) / ATM denomination withdrawal
 - [Design an Ordered Stream](design-an-ordered-stream.md) (`design-an-ordered-stream`) · takes [Ordered set](../Concepts/OrderedSet.md) / Consecutive prefix frontier
 - [Design Auction System](design-auction-system.md) (`design-auction-system`) · takes [Priority queue](../Concepts/PriorityQueue.md) / Lazy removal
 - [Design Authentication Manager](design-authentication-manager.md) (`design-authentication-manager`) · takes [Priority queue](../Concepts/PriorityQueue.md) / Lazy removal
@@ -1339,8 +1352,11 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Design Linked List](design-linked-list.md) (`design-linked-list`) · takes [Candidate dominance](../Concepts/CandidateDominance.md) / Dynamic sequence backing store
 - [Design Memory Allocator](design-memory-allocator.md) (`design-memory-allocator`) · takes [Candidate dominance](../Concepts/CandidateDominance.md) / Contiguous-block allocation
 - [Design Movie Rental System](design-movie-rental-system.md) (`design-movie-rental-system`) · takes [Ordered set](../Concepts/OrderedSet.md) / Rolling extremes
+- [Design Parking System](design-parking-system.md) (`design-parking-system`) · takes [Candidate dominance](../Concepts/CandidateDominance.md) / Parking-slot count tracking
 - [Design Ride Sharing System](design-ride-sharing-system.md) (`design-ride-sharing-system`) · takes [Priority queue](../Concepts/PriorityQueue.md) / Lazy removal
 - [Design Skiplist](design-skiplist.md) (`design-skiplist`) · takes [Ordered set](../Concepts/OrderedSet.md) / Order statistics
+- [Design Spreadsheet](design-spreadsheet.md) (`design-spreadsheet`) · takes [Candidate dominance](../Concepts/CandidateDominance.md) / Grid-cell value operations
+- [Design SQL](design-sql.md) (`design-sql`) · takes [Candidate dominance](../Concepts/CandidateDominance.md) / Named-table row operations
 - [Design Task Manager](design-task-manager.md) (`design-task-manager`) · takes [Priority queue](../Concepts/PriorityQueue.md) / Lazy removal
 - [Design Twitter](design-twitter.md) (`design-twitter`) · takes [Priority queue](../Concepts/PriorityQueue.md) / Merged streams
 - [Detect Cycles in 2D Grid](detect-cycles-in-2d-grid.md) (`detect-cycles-in-2d-grid`) · takes [Frontier exploration](../Concepts/FrontierExploration.md) / Depth order
@@ -1460,6 +1476,7 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Form Array by Concatenating Subarrays of Another Array](form-array-by-concatenating-subarrays-of-another-array.md) (`form-array-by-concatenating-subarrays-of-another-array`) · takes [Suffix text index](../Concepts/SuffixTextIndex.md) / Prefix-function borders
 - [Four Divisors](four-divisors.md) (`four-divisors`) · takes [Candidate dominance](../Concepts/CandidateDominance.md) / Divisor pair enumeration
 - [Frequencies of Shortest Supersequences](frequencies-of-shortest-supersequences.md) (`frequencies-of-shortest-supersequences`) · takes [Frontier exploration](../Concepts/FrontierExploration.md) / Level order
+- [Frequency Tracker](frequency-tracker.md) (`frequency-tracker`) · takes [Candidate dominance](../Concepts/CandidateDominance.md) / Frequency-count tracking
 - [Frog Jump](frog-jump.md) (`frog-jump`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Fruit Into Baskets](fruit-into-baskets.md) (`fruit-into-baskets`) · takes [Sliding-window maintenance](../Concepts/SlidingWindowMaintenance.md) / Longest window
 - [Fruits Into Baskets II](fruits-into-baskets-ii.md) (`fruits-into-baskets-ii`) · takes [Ordered set](../Concepts/OrderedSet.md) / Indexed capacity scan
@@ -1489,11 +1506,15 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [House Robber V](house-robber-v.md) (`house-robber-v`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [How Many Numbers Are Smaller Than the Current Number](how-many-numbers-are-smaller-than-the-current-number.md) (`how-many-numbers-are-smaller-than-the-current-number`) · takes [Monotone boundary search](../Concepts/MonotoneBoundarySearch.md) / Explicit sorted sequence
 - [Implement Magic Dictionary](implement-magic-dictionary.md) (`implement-magic-dictionary`) · takes [Prefix key index](../Concepts/PrefixKeyIndex.md) / Packed slots
+- [Implement Queue using Stacks](implement-queue-using-stacks.md) (`implement-queue-using-stacks`) · takes [Candidate dominance](../Concepts/CandidateDominance.md) / Two-stack queue operations
 - [Implement Router](implement-router.md) (`implement-router`) · takes [Ordered set](../Concepts/OrderedSet.md) / Nearest value
+- [Implement Stack using Queues](implement-stack-using-queues.md) (`implement-stack-using-queues`) · takes [Candidate dominance](../Concepts/CandidateDominance.md) / Two-queue stack operations
 - [Implement Trie (Prefix Tree)](implement-trie-prefix-tree.md) (`implement-trie-prefix-tree`) · takes [Prefix key index](../Concepts/PrefixKeyIndex.md) / Dense slots; [Prefix key index](../Concepts/PrefixKeyIndex.md) / Hashed children; [Prefix key index](../Concepts/PrefixKeyIndex.md) / Packed slots
 - [Increasing Order Search Tree](increasing-order-search-tree.md) (`increasing-order-search-tree`) · takes [Binary-tree fold](../Concepts/BinaryTreeFold.md) / BST ordered rewrite
 - [Incremental Even-Weighted Cycle Queries](incremental-even-weighted-cycle-queries.md) (`incremental-even-weighted-cycle-queries`) · takes [Equivalence partition](../Concepts/PartitionMaintenance.md) / Dense identities
 - [Incremental Memory Leak](incremental-memory-leak.md) (`incremental-memory-leak`) · takes [Priority queue](../Concepts/PriorityQueue.md) / Greedy extraction
+- [Insert Delete GetRandom O(1)](insert-delete-getrandom-o1.md) (`insert-delete-getrandom-o1`) · takes [Candidate dominance](../Concepts/CandidateDominance.md) / Swap-remove randomized set
+- [Insert Delete GetRandom O(1) - Duplicates allowed](insert-delete-getrandom-o1-duplicates-allowed.md) (`insert-delete-getrandom-o1-duplicates-allowed`) · takes [Candidate dominance](../Concepts/CandidateDominance.md) / Linked-index randomized collection
 - [Insert Greatest Common Divisors in Linked List](insert-greatest-common-divisors-in-linked-list.md) (`insert-greatest-common-divisors-in-linked-list`) · takes [Candidate dominance](../Concepts/CandidateDominance.md) / Adjacent node splice
 - [Insert Interval](insert-interval.md) (`insert-interval`) · takes [Ordered set](../Concepts/OrderedSet.md) / Nearest value
 - [Insert into a Binary Search Tree](insert-into-a-binary-search-tree.md) (`insert-into-a-binary-search-tree`) · takes [Binary-tree fold](../Concepts/BinaryTreeFold.md) / BST ordered rewrite
@@ -1896,6 +1917,7 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Peak Index in a Mountain Array](peak-index-in-a-mountain-array.md) (`peak-index-in-a-mountain-array`) · takes [Monotone boundary search](../Concepts/MonotoneBoundarySearch.md) / Unimodal slope
 - [Peaks in Array](peaks-in-array.md) (`peaks-in-array`) · takes [Range aggregation](../Concepts/RangeAggregation.md) / Low-bit blocks
 - [Peaks in Array II](peaks-in-array-ii.md) (`peaks-in-array-ii`) · takes [Range aggregation](../Concepts/RangeAggregation.md) / Hierarchical halving
+- [Peeking Iterator](peeking-iterator.md) (`peeking-iterator`) · takes [Candidate dominance](../Concepts/CandidateDominance.md) / Peeking-iterator buffer
 - [Perfect Rectangle](perfect-rectangle.md) (`perfect-rectangle`) · takes [Candidate dominance](../Concepts/CandidateDominance.md) / Rectangle-coverage validation
 - [Permutation in String](permutation-in-string.md) (`permutation-in-string`) · takes [Sliding-window maintenance](../Concepts/SlidingWindowMaintenance.md) / Fixed-size window
 - [Permutation Sequence](permutation-sequence.md) (`permutation-sequence`) · takes [Backtracking search](../Concepts/BacktrackingSearch.md) / First solution
@@ -1983,6 +2005,7 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Reverse Nodes in k-Group](reverse-nodes-in-k-group.md) (`reverse-nodes-in-k-group`) · takes [Candidate dominance](../Concepts/CandidateDominance.md) / Pointer reversal
 - [Reverse Pairs](reverse-pairs.md) (`reverse-pairs`) · takes [Range aggregation](../Concepts/RangeAggregation.md) / Low-bit blocks
 - [Reverse Substrings Between Each Pair of Parentheses](reverse-substrings-between-each-pair-of-parentheses.md) (`reverse-substrings-between-each-pair-of-parentheses`) · takes [Tree fold](../Concepts/TreeFold.md) / Nested-scope reversal
+- [RLE Iterator](rle-iterator.md) (`rle-iterator`) · takes [Candidate dominance](../Concepts/CandidateDominance.md) / Run-length-encoded iterator
 - [Robot Bounded In Circle](robot-bounded-in-circle.md) (`robot-bounded-in-circle`) · takes [Candidate dominance](../Concepts/CandidateDominance.md) / Direction-vector simulation
 - [Robot Collisions](robot-collisions.md) (`robot-collisions`) · takes [Candidate dominance](../Concepts/CandidateDominance.md) / Stack collision resolution
 - [Robot Return to Origin](robot-return-to-origin.md) (`robot-return-to-origin`) · takes [Candidate dominance](../Concepts/CandidateDominance.md) / Direction-vector simulation
@@ -2134,6 +2157,7 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Trapping Rain Water](trapping-rain-water.md) (`trapping-rain-water`) · takes [Candidate dominance](../Concepts/CandidateDominance.md) / Histogram span
 - [Trapping Rain Water II](trapping-rain-water-ii.md) (`trapping-rain-water-ii`) · takes [Frontier exploration](../Concepts/FrontierExploration.md) / Priority order
 - [Trim a Binary Search Tree](trim-a-binary-search-tree.md) (`trim-a-binary-search-tree`) · takes [Binary-tree fold](../Concepts/BinaryTreeFold.md) / BST ordered rewrite
+- [Tweet Counts Per Frequency](tweet-counts-per-frequency.md) (`tweet-counts-per-frequency`) · takes [Candidate dominance](../Concepts/CandidateDominance.md) / Time-window frequency query
 - [Two City Scheduling](two-city-scheduling.md) (`two-city-scheduling`) · takes [Candidate dominance](../Concepts/CandidateDominance.md) / Sorted difference greedy
 - [Two Sum](two-sum.md) (`two-sum`) · takes [Candidate dominance](../Concepts/CandidateDominance.md) / Hash membership probe
 - [Two Sum II - Input Array Is Sorted](two-sum-ii-input-array-is-sorted.md) (`two-sum-ii-input-array-is-sorted`) · takes [Monotone boundary search](../Concepts/MonotoneBoundarySearch.md) / Explicit sorted sequence
