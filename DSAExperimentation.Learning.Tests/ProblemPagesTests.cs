@@ -131,6 +131,25 @@ public sealed partial class ProblemPagesTests
     }
 
     [Fact]
+    public void Specializations_UsingSuffixIndexDefaults_AreOnlySuffixIndexProblems()
+    {
+        var suffixRepresentation = "Sorted suffix array with LCP, or reversed-word trie";
+        var expected = new[]
+        {
+            "LastSubstringInLexicographicalOrder", "LongestCommonSuffixQueries",
+            "LongestDuplicateSubstring", "OrderlyQueue", "ShortEncodingOfWords",
+        };
+
+        var actual = ProblemSpecializations.All
+            .Where(entry => entry.Representation == suffixRepresentation)
+            .Select(entry => entry.Solution.Name.Replace("Solution", string.Empty, StringComparison.Ordinal))
+            .OrderBy(name => name, StringComparer.Ordinal)
+            .ToArray();
+
+        Assert.Equal(expected.OrderBy(name => name, StringComparer.Ordinal).ToArray(), actual);
+    }
+
+    [Fact]
     public void Specializations_UsingMonotoneDequeDefaults_AreOnlySlidingWindows()
     {
         var dequeRepresentation = "Deque of (position, key) candidates in monotone key order";
