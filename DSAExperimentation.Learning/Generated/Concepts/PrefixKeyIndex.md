@@ -259,6 +259,12 @@ strategies whose code reaches it, or both.
 
 ## Problems
 
+### Dense slots
+
+- **[Stream of Characters](../Problems/stream-of-characters.md)** (`stream-of-characters`)
+  - constraints: 1 <= words.length <= 2000; 1 <= words[i].length <= 200; words[i] consists of lowercase English letters.; letter is a lowercase English letter.; At most 4 * 10^4 calls will be made to query.
+  - `CreateByReversedTrie` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 ### Packed slots
 
 - **[Counting Words With a Given Prefix](../Problems/counting-words-with-a-given-prefix.md)** (`counting-words-with-a-given-prefix`)
@@ -272,6 +278,26 @@ strategies whose code reaches it, or both.
 - **[Extra Characters in a String](../Problems/extra-characters-in-a-string.md)** (`extra-characters-in-a-string`)
   - constraints: 1 <= s.length <= 50; 1 <= dictionary.length <= 50; 1 <= dictionary[i].length <= 50; dictionary[i] and s consists of only lowercase English letters; dictionary contains distinct words
   - `MinExtraCharsByTriePrunedScan` [Composed] — judged 95, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
+
+- **[Longest Word in Dictionary](../Problems/longest-word-in-dictionary.md)** (`longest-word-in-dictionary`)
+  - constraints: 1 <= words.length <= 1000; 1 <= words[i].length <= 30; words[i] consists of lowercase English letters.
+  - `LongestWordByLowercaseTrieWalk` [no role] — judged 113, differential 0, execution only 0, not applicable 0, skipped 2, failed 0
+
+- **[Replace Words](../Problems/replace-words.md)** (`replace-words`)
+  - constraints: 1 <= dictionary.length <= 1000; 1 <= dictionary[i].length <= 100; dictionary[i] consists of only lower-case letters.; 1 <= sentence.length <= 10^6; sentence consists of only lower-case letters and spaces.; The number of words in sentence is in the range [1, 1000]; The length of each word in sentence is in the range [1, 1000]; Every two consecutive words in sentence will be separated by exactly one space.; sentence does not have leading or trailing spaces.
+  - `ReplaceByTrieWalk` [no role] — judged 184, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Sum of Prefix Scores of Strings](../Problems/sum-of-prefix-scores-of-strings.md)** (`sum-of-prefix-scores-of-strings`)
+  - constraints: 1 <= words.length <= 1000; 1 <= words[i].length <= 1000; words[i] consists of lowercase English letters.
+  - `SumPrefixScoresByPrefixCountingTrie` [no role] — judged 96, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Word Break](../Problems/word-break.md)** (`word-break`)
+  - constraints: 1 <= s.length <= 300; 1 <= wordDict.length <= 1000; 1 <= wordDict[i].length <= 20; s and wordDict[i] consist of only lowercase English letters.; All the strings of wordDict are unique.
+  - `CanBreakByTrieMemoized` [no role] — judged 85, differential 0, execution only 0, not applicable 0, skipped 2, failed 0
+
+- **[Word Search II](../Problems/word-search-ii.md)** (`word-search-ii`)
+  - constraints: m == board.length; n == board[i].length; 1 <= m, n <= 12; board[i][j] is a lowercase English letter.; 1 <= words.length <= 3 * 10^4; 1 <= words[i].length <= 10; words[i] consists of lowercase English letters.; All the strings of words are unique.
+  - `FindWordsByTrieBacktrack` [no role] — judged 70, differential 0, execution only 0, not applicable 0, skipped 10, failed 0
 
 ## Proposed applications
 

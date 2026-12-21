@@ -45,6 +45,7 @@ with frontier exploration, as the architecture's overlapping families intend.
 - [House Robber II](https://leetcode.com/problems/house-robber-ii/) · [study page](../Problems/house-robber-ii.md)
 - [House Robber V](https://leetcode.com/problems/house-robber-v/) · [study page](../Problems/house-robber-v.md)
 - [Target Sum](https://leetcode.com/problems/target-sum/) · [study page](../Problems/target-sum.md)
+- [Word Break](https://leetcode.com/problems/word-break/) · [study page](../Problems/word-break.md)
 
 ### Rolling window
 

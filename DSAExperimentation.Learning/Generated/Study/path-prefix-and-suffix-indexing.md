@@ -21,7 +21,7 @@ structure it uses.
 
 ### Dense slots
 
-- none
+- [Stream of Characters](https://leetcode.com/problems/stream-of-characters/) · [study page](../Problems/stream-of-characters.md)
 
 ### Hashed children
 
@@ -32,6 +32,11 @@ structure it uses.
 - [Counting Words With a Given Prefix](https://leetcode.com/problems/counting-words-with-a-given-prefix/) · [study page](../Problems/counting-words-with-a-given-prefix.md)
 - [Design Add and Search Words Data Structure](https://leetcode.com/problems/design-add-and-search-words-data-structure/) · [study page](../Problems/design-add-and-search-words-data-structure.md)
 - [Extra Characters in a String](https://leetcode.com/problems/extra-characters-in-a-string/) · [study page](../Problems/extra-characters-in-a-string.md)
+- [Longest Word in Dictionary](https://leetcode.com/problems/longest-word-in-dictionary/) · [study page](../Problems/longest-word-in-dictionary.md)
+- [Replace Words](https://leetcode.com/problems/replace-words/) · [study page](../Problems/replace-words.md)
+- [Sum of Prefix Scores of Strings](https://leetcode.com/problems/sum-of-prefix-scores-of-strings/) · [study page](../Problems/sum-of-prefix-scores-of-strings.md)
+- [Word Break](https://leetcode.com/problems/word-break/) · [study page](../Problems/word-break.md)
+- [Word Search II](https://leetcode.com/problems/word-search-ii/) · [study page](../Problems/word-search-ii.md)
 
 ## [Suffix text index](../Concepts/SuffixTextIndex.md)
 

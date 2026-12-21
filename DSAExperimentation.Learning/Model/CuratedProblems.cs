@@ -16,7 +16,13 @@ using DSAExperimentation.LeetCode.Solutions.FibonacciNumber;
 using DSAExperimentation.LeetCode.Solutions.HouseRobberII;
 using DSAExperimentation.LeetCode.Solutions.HouseRobberIII;
 using DSAExperimentation.LeetCode.Solutions.HouseRobberV;
+using DSAExperimentation.LeetCode.Solutions.LongestWordInDictionary;
+using DSAExperimentation.LeetCode.Solutions.ReplaceWords;
+using DSAExperimentation.LeetCode.Solutions.StreamOfCharacters;
+using DSAExperimentation.LeetCode.Solutions.SumOfPrefixScoresOfStrings;
 using DSAExperimentation.LeetCode.Solutions.TargetSum;
+using DSAExperimentation.LeetCode.Solutions.WordBreak;
+using DSAExperimentation.LeetCode.Solutions.WordSearchII;
 
 namespace DSAExperimentation.Learning.Model;
 
@@ -49,5 +55,11 @@ internal static class CuratedProblems
         typeof(HouseRobberIISolution),
         typeof(HouseRobberVSolution),
         typeof(TargetSumSolution),
+        typeof(ReplaceWordsSolution),
+        typeof(WordBreakSolution),
+        typeof(WordSearchIISolution),
+        typeof(LongestWordInDictionarySolution),
+        typeof(StreamOfCharactersSolution),
+        typeof(SumOfPrefixScoresOfStringsSolution),
     ];
 }

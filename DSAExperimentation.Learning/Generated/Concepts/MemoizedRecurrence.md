@@ -643,6 +643,10 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= nums.length <= 20; 0 <= nums[i] <= 1000; 0 <= sum(nums[i]) <= 1000; -1000 <= target <= 1000
   - `WaysByMemoizedRecursion` [no role] — judged 71, differential 0, execution only 0, not applicable 0, skipped 6, failed 0
 
+- **[Word Break](../Problems/word-break.md)** (`word-break`)
+  - constraints: 1 <= s.length <= 300; 1 <= wordDict.length <= 1000; 1 <= wordDict[i].length <= 20; s and wordDict[i] consist of only lowercase English letters.; All the strings of wordDict are unique.
+  - `CanBreakByTrieMemoized` [no role] — judged 85, differential 0, execution only 0, not applicable 0, skipped 2, failed 0
+
 ### Rolling window
 
 - **[Climbing Stairs](../Problems/climbing-stairs.md)** (`climbing-stairs`)

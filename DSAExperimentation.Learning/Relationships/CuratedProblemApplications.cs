@@ -16,7 +16,13 @@ using DSAExperimentation.LeetCode.Solutions.FibonacciNumber;
 using DSAExperimentation.LeetCode.Solutions.HouseRobberII;
 using DSAExperimentation.LeetCode.Solutions.HouseRobberIII;
 using DSAExperimentation.LeetCode.Solutions.HouseRobberV;
+using DSAExperimentation.LeetCode.Solutions.LongestWordInDictionary;
+using DSAExperimentation.LeetCode.Solutions.ReplaceWords;
+using DSAExperimentation.LeetCode.Solutions.StreamOfCharacters;
+using DSAExperimentation.LeetCode.Solutions.SumOfPrefixScoresOfStrings;
 using DSAExperimentation.LeetCode.Solutions.TargetSum;
+using DSAExperimentation.LeetCode.Solutions.WordBreak;
+using DSAExperimentation.LeetCode.Solutions.WordSearchII;
 using DSAExperimentation.Learning.Concepts;
 using DSAExperimentation.Learning.Model;
 
@@ -84,6 +90,24 @@ internal static class CuratedProblemApplications
 
     private const string TargetSumSource =
         "DSAExperimentation.LeetCode.Solutions/TargetSum/TargetSumSolution.cs";
+
+    private const string ReplaceWordsSource =
+        "DSAExperimentation.LeetCode.Solutions/ReplaceWords/ReplaceWordsSolution.cs";
+
+    private const string WordBreakSource =
+        "DSAExperimentation.LeetCode.Solutions/WordBreak/WordBreakSolution.cs";
+
+    private const string WordSearchIISource =
+        "DSAExperimentation.LeetCode.Solutions/WordSearchII/WordSearchIISolution.cs";
+
+    private const string LongestWordInDictionarySource =
+        "DSAExperimentation.LeetCode.Solutions/LongestWordInDictionary/LongestWordInDictionarySolution.cs";
+
+    private const string StreamOfCharactersSource =
+        "DSAExperimentation.LeetCode.Solutions/StreamOfCharacters/StreamOfCharactersSolution.cs";
+
+    private const string SumOfPrefixScoresSource =
+        "DSAExperimentation.LeetCode.Solutions/SumOfPrefixScoresOfStrings/SumOfPrefixScoresOfStringsSolution.cs";
 
     internal static IReadOnlyList<Relationship> All { get; } =
     [
@@ -204,6 +228,44 @@ internal static class CuratedProblemApplications
             (typeof(TargetSumSolution), nameof(TargetSumSolution.WaysByMemoizedRecursion)),
             MemoizedRecurrence.DictionaryStates,
             TargetSumSource),
+
+        Relationship.ReducesTo(
+            (typeof(ReplaceWordsSolution), nameof(ReplaceWordsSolution.ReplaceByTrieWalk)),
+            typeof(PrefixKeyIndex),
+            PrefixKeyIndex.PackedSlots,
+            ReplaceWordsSource),
+        Relationship.ReducesTo(
+            (typeof(WordBreakSolution), nameof(WordBreakSolution.CanBreakByTrieMemoized)),
+            typeof(PrefixKeyIndex),
+            PrefixKeyIndex.PackedSlots,
+            WordBreakSource),
+        Relationship.ReducesTo(
+            (typeof(WordBreakSolution), nameof(WordBreakSolution.CanBreakByTrieMemoized)),
+            typeof(MemoizedRecurrence),
+            MemoizedRecurrence.DictionaryStates,
+            WordBreakSource),
+        Relationship.ReducesTo(
+            (typeof(WordSearchIISolution), nameof(WordSearchIISolution.FindWordsByTrieBacktrack)),
+            typeof(PrefixKeyIndex),
+            PrefixKeyIndex.PackedSlots,
+            WordSearchIISource),
+        Relationship.ReducesTo(
+            (typeof(LongestWordInDictionarySolution),
+                nameof(LongestWordInDictionarySolution.LongestWordByLowercaseTrieWalk)),
+            typeof(PrefixKeyIndex),
+            PrefixKeyIndex.PackedSlots,
+            LongestWordInDictionarySource),
+        Relationship.ReducesTo(
+            (typeof(StreamOfCharactersSolution), nameof(StreamOfCharactersSolution.CreateByReversedTrie)),
+            typeof(PrefixKeyIndex),
+            PrefixKeyIndex.DenseSlots,
+            StreamOfCharactersSource),
+        Relationship.ReducesTo(
+            (typeof(SumOfPrefixScoresOfStringsSolution),
+                nameof(SumOfPrefixScoresOfStringsSolution.SumPrefixScoresByPrefixCountingTrie)),
+            typeof(PrefixKeyIndex),
+            PrefixKeyIndex.PackedSlots,
+            SumOfPrefixScoresSource),
     ];
 
     private static Relationship Memoized(
