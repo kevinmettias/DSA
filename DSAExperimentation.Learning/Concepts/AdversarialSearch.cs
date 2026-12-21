@@ -122,4 +122,13 @@ internal sealed record AdversarialSearch : Concept
         Title = "Circle counting elimination",
         Change = "friends in a circle rotate a queue past counted members and remove the landing friend repeatedly until one survivor remains",
     };
+
+    // Alternating moves update running row, column, and diagonal tallies; a line is won the
+    // moment one tally reaches the board size in a player's favor.
+    public static Variation LineTallyReplay { get; } = new()
+    {
+        Concept = typeof(AdversarialSearch),
+        Title = "Line-tally replay",
+        Change = "alternating moves update running line tallies, and a line is won the moment one tally reaches the board size in a player's favor",
+    };
 }

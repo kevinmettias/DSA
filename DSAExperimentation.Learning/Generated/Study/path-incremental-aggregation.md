@@ -155,6 +155,15 @@ the partials it stores.
 
 - [Maximum Nesting Depth of Two Valid Parentheses Strings](https://leetcode.com/problems/maximum-nesting-depth-of-two-valid-parentheses-strings/) · [study page](../Problems/maximum-nesting-depth-of-two-valid-parentheses-strings.md)
 
+### Digit carry addition
+
+- [Add Binary](https://leetcode.com/problems/add-binary/) · [study page](../Problems/add-binary.md)
+- [Add Strings](https://leetcode.com/problems/add-strings/) · [study page](../Problems/add-strings.md)
+- [Add Two Numbers](https://leetcode.com/problems/add-two-numbers/) · [study page](../Problems/add-two-numbers.md)
+- [Add Two Numbers II](https://leetcode.com/problems/add-two-numbers-ii/) · [study page](../Problems/add-two-numbers-ii.md)
+- [Double a Number Represented as a Linked List](https://leetcode.com/problems/double-a-number-represented-as-a-linked-list/) · [study page](../Problems/double-a-number-represented-as-a-linked-list.md)
+- [Plus One](https://leetcode.com/problems/plus-one/) · [study page](../Problems/plus-one.md)
+
 ### Event-sweep delta totals
 
 - [My Calendar III](https://leetcode.com/problems/my-calendar-iii/) · [study page](../Problems/my-calendar-iii.md)

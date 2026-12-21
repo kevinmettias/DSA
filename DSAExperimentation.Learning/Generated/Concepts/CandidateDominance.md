@@ -509,6 +509,12 @@ strategies whose code reaches it, or both.
   - constraints: n == seats.length == students.length; 1 <= n <= 100; 1 <= seats[i], students[j] <= 100
   - `MinMovesToSeatByMergeSort` [no role] — judged 96, differential 0, execution only 0, not applicable 0, skipped 5, failed 0
 
+### Sorted pointer insertion
+
+- **[Insertion Sort List](../Problems/insertion-sort-list.md)** (`insertion-sort-list`)
+  - constraints: The number of nodes in the list is in the range [1, 5000].; -5000 <= Node.val <= 5000
+  - `SortByDummyHeadInsertion` [no role] — judged 112, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 ### Sorted stride selection
 
 - **[Maximum Number of Coins You Can Get](../Problems/maximum-number-of-coins-you-can-get.md)** (`maximum-number-of-coins-you-can-get`)
@@ -520,6 +526,12 @@ strategies whose code reaches it, or both.
 - **[Maximum Elegance of a K-Length Subsequence](../Problems/maximum-elegance-of-a-k-length-subsequence.md)** (`maximum-elegance-of-a-k-length-subsequence`)
   - constraints: 1 <= items.length == n <= 10^5; items[i].length == 2; items[i][0] == profiti; items[i][1] == categoryi; 1 <= profiti <= 10^9; 1 <= categoryi <= n; 1 <= k <= n
   - `MaximumEleganceByRepoPrimitives` [no role] — judged 111, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+### Sorted threshold boundary
+
+- **[H-Index](../Problems/h-index.md)** (`h-index`)
+  - constraints: n == citations.length; 1 <= n <= 5000; 0 <= citations[i] <= 1000
+  - `HIndexByMergeSortScan` [no role] — judged 75, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
 
 ### Sorted two-pointer convergence
 

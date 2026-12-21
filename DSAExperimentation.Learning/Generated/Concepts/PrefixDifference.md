@@ -269,6 +269,32 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= seq.size <= 10000
   - `MaxDepthAfterSplitByOpenerStack` [no role] — judged 144, differential 0, execution only 0, not applicable 0, skipped 2, failed 0
 
+### Digit carry addition
+
+- **[Add Binary](../Problems/add-binary.md)** (`add-binary`)
+  - constraints: 1 <= a.length, b.length <= 10^4; a and b consist only of '0' or '1' characters.; Each string does not contain leading zeros except for the zero itself.
+  - `AddByCharArrayReverse` [no role] — judged 86, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Add Strings](../Problems/add-strings.md)** (`add-strings`)
+  - constraints: 1 <= num1.length, num2.length <= 10^4; num1 and num2 consist of only digits.; num1 and num2 don't have any leading zeros except for the zero itself.
+  - `AddByCharArrayReverse` [no role] — judged 92, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Add Two Numbers](../Problems/add-two-numbers.md)** (`add-two-numbers`)
+  - constraints: The number of nodes in each linked list is in the range [1, 100].; 0 <= Node.val <= 9; It is guaranteed that the list represents a number that does not have leading zeros.
+  - `AddByDigitwiseListWalk` [no role] — judged 49, differential 0, execution only 0, not applicable 0, skipped 5, failed 0
+
+- **[Add Two Numbers II](../Problems/add-two-numbers-ii.md)** (`add-two-numbers-ii`)
+  - constraints: The number of nodes in each linked list is in the range [1, 100].; 0 <= Node.val <= 9; It is guaranteed that the list represents a number that does not have leading zeros.
+  - `AddByTwoStacks` [no role] — judged 62, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Double a Number Represented as a Linked List](../Problems/double-a-number-represented-as-a-linked-list.md)** (`double-a-number-represented-as-a-linked-list`)
+  - constraints: The number of nodes in the list is in the range [1, 10^4]; 0 <= Node.val <= 9; The input is generated such that the list represents a number that does not have leading zeros, except the number 0 itself.
+  - `DoubleNumberByDigitStack` [no role] — judged 71, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Plus One](../Problems/plus-one.md)** (`plus-one`)
+  - constraints: 1 <= digits.length <= 100; 0 <= digits[i] <= 9; digits does not contain any leading 0's.
+  - `IncrementByArrayWalk` [no role] — judged 77, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 ### Event-sweep delta totals
 
 - **[My Calendar III](../Problems/my-calendar-iii.md)** (`my-calendar-iii`)

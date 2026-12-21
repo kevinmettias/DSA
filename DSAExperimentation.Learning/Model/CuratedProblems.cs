@@ -884,6 +884,18 @@ using DSAExperimentation.LeetCode.Solutions.RemoveNthNodeFromEndOfList;
 using DSAExperimentation.LeetCode.Solutions.MiddleOfTheLinkedList;
 using DSAExperimentation.LeetCode.Solutions.PalindromeLinkedList;
 using DSAExperimentation.LeetCode.Solutions.RotateList;
+using DSAExperimentation.LeetCode.Solutions.AddBinary;
+using DSAExperimentation.LeetCode.Solutions.AddStrings;
+using DSAExperimentation.LeetCode.Solutions.AddTwoNumbers;
+using DSAExperimentation.LeetCode.Solutions.AddTwoNumbersII;
+using DSAExperimentation.LeetCode.Solutions.PlusOne;
+using DSAExperimentation.LeetCode.Solutions.DoubleANumberRepresentedAsALinkedList;
+using DSAExperimentation.LeetCode.Solutions.GroupAnagrams;
+using DSAExperimentation.LeetCode.Solutions.ValidAnagram;
+using DSAExperimentation.LeetCode.Solutions.FirstUniqueCharacterInAString;
+using DSAExperimentation.LeetCode.Solutions.HIndex;
+using DSAExperimentation.LeetCode.Solutions.InsertionSortList;
+using DSAExperimentation.LeetCode.Solutions.FindWinnerOnATicTacToeGame;
 
 namespace DSAExperimentation.Learning.Model;
 
@@ -1783,5 +1795,17 @@ internal static class CuratedProblems
         typeof(MiddleOfTheLinkedListSolution),
         typeof(PalindromeLinkedListSolution),
         typeof(RotateListSolution),
+        typeof(AddBinarySolution),
+        typeof(AddStringsSolution),
+        typeof(AddTwoNumbersSolution),
+        typeof(AddTwoNumbersIISolution),
+        typeof(PlusOneSolution),
+        typeof(DoubleANumberRepresentedAsALinkedListSolution),
+        typeof(GroupAnagramsSolution),
+        typeof(ValidAnagramSolution),
+        typeof(FirstUniqueCharacterInAStringSolution),
+        typeof(HIndexSolution),
+        typeof(InsertionSortListSolution),
+        typeof(FindWinnerOnATicTacToeGameSolution),
     ];
 }

@@ -152,6 +152,10 @@ group under the concept's variations, each named for the order it keeps.
 - [Boats to Save People](https://leetcode.com/problems/boats-to-save-people/) · [study page](../Problems/boats-to-save-people.md)
 - [Minimum Number of Moves to Seat Everyone](https://leetcode.com/problems/minimum-number-of-moves-to-seat-everyone/) · [study page](../Problems/minimum-number-of-moves-to-seat-everyone.md)
 
+### Sorted pointer insertion
+
+- [Insertion Sort List](https://leetcode.com/problems/insertion-sort-list/) · [study page](../Problems/insertion-sort-list.md)
+
 ### Sorted stride selection
 
 - [Maximum Number of Coins You Can Get](https://leetcode.com/problems/maximum-number-of-coins-you-can-get/) · [study page](../Problems/maximum-number-of-coins-you-can-get.md)
@@ -159,6 +163,10 @@ group under the concept's variations, each named for the order it keeps.
 ### Sorted swap selection
 
 - [Maximum Elegance of a K-Length Subsequence](https://leetcode.com/problems/maximum-elegance-of-a-k-length-subsequence/) · [study page](../Problems/maximum-elegance-of-a-k-length-subsequence.md)
+
+### Sorted threshold boundary
+
+- [H-Index](https://leetcode.com/problems/h-index/) · [study page](../Problems/h-index.md)
 
 ### Sorted two-pointer convergence
 

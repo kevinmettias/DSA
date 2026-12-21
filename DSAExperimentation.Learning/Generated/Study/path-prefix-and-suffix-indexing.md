@@ -67,6 +67,12 @@ structure it uses.
 
 ## [Suffix text index](../Concepts/SuffixTextIndex.md)
 
+### Character-count signature
+
+- [First Unique Character in a String](https://leetcode.com/problems/first-unique-character-in-a-string/) · [study page](../Problems/first-unique-character-in-a-string.md)
+- [Group Anagrams](https://leetcode.com/problems/group-anagrams/) · [study page](../Problems/group-anagrams.md)
+- [Valid Anagram](https://leetcode.com/problems/valid-anagram/) · [study page](../Problems/valid-anagram.md)
+
 ### Character-split divide and conquer
 
 - [Longest Nice Substring](https://leetcode.com/problems/longest-nice-substring/) · [study page](../Problems/longest-nice-substring.md)

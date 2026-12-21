@@ -884,6 +884,18 @@ using DSAExperimentation.LeetCode.Solutions.RemoveNthNodeFromEndOfList;
 using DSAExperimentation.LeetCode.Solutions.MiddleOfTheLinkedList;
 using DSAExperimentation.LeetCode.Solutions.PalindromeLinkedList;
 using DSAExperimentation.LeetCode.Solutions.RotateList;
+using DSAExperimentation.LeetCode.Solutions.AddBinary;
+using DSAExperimentation.LeetCode.Solutions.AddStrings;
+using DSAExperimentation.LeetCode.Solutions.AddTwoNumbers;
+using DSAExperimentation.LeetCode.Solutions.AddTwoNumbersII;
+using DSAExperimentation.LeetCode.Solutions.PlusOne;
+using DSAExperimentation.LeetCode.Solutions.DoubleANumberRepresentedAsALinkedList;
+using DSAExperimentation.LeetCode.Solutions.GroupAnagrams;
+using DSAExperimentation.LeetCode.Solutions.ValidAnagram;
+using DSAExperimentation.LeetCode.Solutions.FirstUniqueCharacterInAString;
+using DSAExperimentation.LeetCode.Solutions.HIndex;
+using DSAExperimentation.LeetCode.Solutions.InsertionSortList;
+using DSAExperimentation.LeetCode.Solutions.FindWinnerOnATicTacToeGame;
 using DSAExperimentation.Learning.Concepts;
 using DSAExperimentation.Learning.Model;
 
@@ -3014,6 +3026,30 @@ internal static class CuratedProblemApplications
         "DSAExperimentation.LeetCode.Solutions/PalindromeLinkedList/PalindromeLinkedListSolution.cs";
     private const string RotateListSource =
         "DSAExperimentation.LeetCode.Solutions/RotateList/RotateListSolution.cs";
+    private const string AddBinarySource =
+        "DSAExperimentation.LeetCode.Solutions/AddBinary/AddBinarySolution.cs";
+    private const string AddStringsSource =
+        "DSAExperimentation.LeetCode.Solutions/AddStrings/AddStringsSolution.cs";
+    private const string AddTwoNumbersSource =
+        "DSAExperimentation.LeetCode.Solutions/AddTwoNumbers/AddTwoNumbersSolution.cs";
+    private const string AddTwoNumbersIISource =
+        "DSAExperimentation.LeetCode.Solutions/AddTwoNumbersII/AddTwoNumbersIISolution.cs";
+    private const string PlusOneSource =
+        "DSAExperimentation.LeetCode.Solutions/PlusOne/PlusOneSolution.cs";
+    private const string DoubleLinkedListNumberSource =
+        "DSAExperimentation.LeetCode.Solutions/DoubleANumberRepresentedAsALinkedList/DoubleANumberRepresentedAsALinkedListSolution.cs";
+    private const string GroupAnagramsSource =
+        "DSAExperimentation.LeetCode.Solutions/GroupAnagrams/GroupAnagramsSolution.cs";
+    private const string ValidAnagramSource =
+        "DSAExperimentation.LeetCode.Solutions/ValidAnagram/ValidAnagramSolution.cs";
+    private const string FirstUniqueCharSource =
+        "DSAExperimentation.LeetCode.Solutions/FirstUniqueCharacterInAString/FirstUniqueCharacterInAStringSolution.cs";
+    private const string HIndexSource =
+        "DSAExperimentation.LeetCode.Solutions/HIndex/HIndexSolution.cs";
+    private const string InsertionSortListSource =
+        "DSAExperimentation.LeetCode.Solutions/InsertionSortList/InsertionSortListSolution.cs";
+    private const string TicTacToeSource =
+        "DSAExperimentation.LeetCode.Solutions/FindWinnerOnATicTacToeGame/FindWinnerOnATicTacToeGameSolution.cs";
 
     internal static IReadOnlyList<Relationship> All { get; } =
     [
@@ -7835,6 +7871,71 @@ internal static class CuratedProblemApplications
             typeof(CandidateDominance),
             CandidateDominance.PointerRingRotation,
             RotateListSource),
+        Relationship.ReducesTo(
+            (typeof(AddBinarySolution), nameof(AddBinarySolution.AddByCharArrayReverse)),
+            typeof(PrefixDifference),
+            PrefixDifference.DigitCarryAddition,
+            AddBinarySource),
+        Relationship.ReducesTo(
+            (typeof(AddStringsSolution), nameof(AddStringsSolution.AddByCharArrayReverse)),
+            typeof(PrefixDifference),
+            PrefixDifference.DigitCarryAddition,
+            AddStringsSource),
+        Relationship.ReducesTo(
+            (typeof(AddTwoNumbersSolution), nameof(AddTwoNumbersSolution.AddByDigitwiseListWalk)),
+            typeof(PrefixDifference),
+            PrefixDifference.DigitCarryAddition,
+            AddTwoNumbersSource),
+        Relationship.ReducesTo(
+            (typeof(AddTwoNumbersIISolution), nameof(AddTwoNumbersIISolution.AddByTwoStacks)),
+            typeof(PrefixDifference),
+            PrefixDifference.DigitCarryAddition,
+            AddTwoNumbersIISource),
+        Relationship.ReducesTo(
+            (typeof(PlusOneSolution), nameof(PlusOneSolution.IncrementByArrayWalk)),
+            typeof(PrefixDifference),
+            PrefixDifference.DigitCarryAddition,
+            PlusOneSource),
+        Relationship.ReducesTo(
+            (typeof(DoubleANumberRepresentedAsALinkedListSolution),
+                nameof(DoubleANumberRepresentedAsALinkedListSolution.DoubleNumberByDigitStack)),
+            typeof(PrefixDifference),
+            PrefixDifference.DigitCarryAddition,
+            DoubleLinkedListNumberSource),
+        Relationship.ReducesTo(
+            (typeof(GroupAnagramsSolution), nameof(GroupAnagramsSolution.GroupByHashMap)),
+            typeof(SuffixTextIndex),
+            SuffixTextIndex.CharacterCountSignature,
+            GroupAnagramsSource),
+        Relationship.ReducesTo(
+            (typeof(ValidAnagramSolution),
+                nameof(ValidAnagramSolution.IsAnagramByHashMapFrequencyCount)),
+            typeof(SuffixTextIndex),
+            SuffixTextIndex.CharacterCountSignature,
+            ValidAnagramSource),
+        Relationship.ReducesTo(
+            (typeof(FirstUniqueCharacterInAStringSolution),
+                nameof(FirstUniqueCharacterInAStringSolution.FirstUniqCharByHashMapTwoPass)),
+            typeof(SuffixTextIndex),
+            SuffixTextIndex.CharacterCountSignature,
+            FirstUniqueCharSource),
+        Relationship.ReducesTo(
+            (typeof(HIndexSolution), nameof(HIndexSolution.HIndexByMergeSortScan)),
+            typeof(CandidateDominance),
+            CandidateDominance.SortedThresholdBoundary,
+            HIndexSource),
+        Relationship.ReducesTo(
+            (typeof(InsertionSortListSolution),
+                nameof(InsertionSortListSolution.SortByDummyHeadInsertion)),
+            typeof(CandidateDominance),
+            CandidateDominance.SortedPointerInsertion,
+            InsertionSortListSource),
+        Relationship.ReducesTo(
+            (typeof(FindWinnerOnATicTacToeGameSolution),
+                nameof(FindWinnerOnATicTacToeGameSolution.FindWinnerByRunningCounts)),
+            typeof(AdversarialSearch),
+            AdversarialSearch.LineTallyReplay,
+            TicTacToeSource),
     ];
 
     private static Relationship Memoized(

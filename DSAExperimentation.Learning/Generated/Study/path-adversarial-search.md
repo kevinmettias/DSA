@@ -44,6 +44,10 @@ applications group under each concept's variations, named for the search each pa
 - [Stone Game VIII](https://leetcode.com/problems/stone-game-viii/) · [study page](../Problems/stone-game-viii.md)
 - [Vowels Game in a String](https://leetcode.com/problems/vowels-game-in-a-string/) · [study page](../Problems/vowels-game-in-a-string.md)
 
+### Line-tally replay
+
+- [Find Winner on a Tic Tac Toe Game](https://leetcode.com/problems/find-winner-on-a-tic-tac-toe-game/) · [study page](../Problems/find-winner-on-a-tic-tac-toe-game.md)
+
 ### Move-budget comparison
 
 - [Remove Colored Pieces if Both Neighbors are the Same Color](https://leetcode.com/problems/remove-colored-pieces-if-both-neighbors-are-the-same-color/) · [study page](../Problems/remove-colored-pieces-if-both-neighbors-are-the-same-color.md)

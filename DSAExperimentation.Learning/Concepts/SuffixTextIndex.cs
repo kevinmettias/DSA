@@ -166,4 +166,13 @@ internal sealed record SuffixTextIndex : Concept
         Title = "Subarray signature set",
         Change = "eligible subarrays are serialized into signature strings and recorded in a set, so distinctness is decided by string membership",
     };
+
+    // Each string is reduced to its character-count signature, so equality or grouping is
+    // decided by comparing letter-frequency signatures rather than character order.
+    public static Variation CharacterCountSignature { get; } = new()
+    {
+        Concept = typeof(SuffixTextIndex),
+        Title = "Character-count signature",
+        Change = "strings are reduced to character-frequency signatures, so equality, grouping, or first unique position is decided by count signatures",
+    };
 }

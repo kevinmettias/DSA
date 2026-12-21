@@ -146,4 +146,13 @@ internal sealed record PrefixDifference : Concept
         Title = "Binary carry scan",
         Change = "a right-to-left bit scan carries across runs of ones, accumulating each digit's contribution to the step count",
     };
+
+    // Digits are consumed from least significant to most significant with a running carry,
+    // emitting each place value's result digit and forwarding the remaining carry.
+    public static Variation DigitCarryAddition { get; } = new()
+    {
+        Concept = typeof(PrefixDifference),
+        Title = "Digit carry addition",
+        Change = "digits are processed from least significant to most significant with a running carry, emitting result digits and forwarding any remaining carry",
+    };
 }

@@ -311,4 +311,22 @@ internal sealed record CandidateDominance : Concept
         Title = "Pointer ring rotation",
         Change = "the tail links back to the head to form a ring and the new tail's link is broken at the rotation cut",
     };
+
+    // Values sorted descending are scanned while the running ordinal rises; the largest
+    // ordinal still covered by the current value fixes the threshold statistic.
+    public static Variation SortedThresholdBoundary { get; } = new()
+    {
+        Concept = typeof(CandidateDominance),
+        Title = "Sorted threshold boundary",
+        Change = "values sorted descending are scanned while the running ordinal stays within the current value, yielding the largest threshold statistic",
+    };
+
+    // Each incoming node is inserted into a growing sorted chain by walking pointers to its
+    // sorted position and splicing it after the predecessor.
+    public static Variation SortedPointerInsertion { get; } = new()
+    {
+        Concept = typeof(CandidateDominance),
+        Title = "Sorted pointer insertion",
+        Change = "each incoming node is walked along a growing sorted chain to its insertion point and spliced after its predecessor",
+    };
 }

@@ -255,6 +255,20 @@ strategies whose code reaches it, or both.
 
 ## Problems
 
+### Character-count signature
+
+- **[First Unique Character in a String](../Problems/first-unique-character-in-a-string.md)** (`first-unique-character-in-a-string`)
+  - constraints: 1 <= s.length <= 10^5; s consists of only lowercase English letters.
+  - `FirstUniqCharByHashMapTwoPass` [no role] — judged 90, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
+
+- **[Group Anagrams](../Problems/group-anagrams.md)** (`group-anagrams`)
+  - constraints: 1 <= strs.length <= 10^4; 0 <= strs[i].length <= 100; strs[i] consists of lowercase English letters.
+  - `GroupByHashMap` [no role] — judged 69, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Valid Anagram](../Problems/valid-anagram.md)** (`valid-anagram`)
+  - constraints: 1 <= s.length, t.length <= 5 * 10^4; s and t consist of lowercase English letters.
+  - `IsAnagramByHashMapFrequencyCount` [no role] — judged 104, differential 0, execution only 0, not applicable 0, skipped 3, failed 0
+
 ### Character-split divide and conquer
 
 - **[Longest Nice Substring](../Problems/longest-nice-substring.md)** (`longest-nice-substring`)

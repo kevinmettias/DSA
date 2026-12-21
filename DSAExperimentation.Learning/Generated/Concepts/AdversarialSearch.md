@@ -477,6 +477,12 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= s.length <= 10^5; s consists only of lowercase English letters.
   - `CanAliceWinByGameSearch` [no role] — judged 82, differential 0, execution only 0, not applicable 0, skipped 39, failed 0
 
+### Line-tally replay
+
+- **[Find Winner on a Tic Tac Toe Game](../Problems/find-winner-on-a-tic-tac-toe-game.md)** (`find-winner-on-a-tic-tac-toe-game`)
+  - constraints: 1 <= moves.length <= 9; moves[i].length == 2; 0 <= rowi, coli <= 2; There are no repeated elements on moves.; moves follow the rules of tic tac toe.
+  - `FindWinnerByRunningCounts` [no role] — judged 84, differential 0, execution only 0, not applicable 0, skipped 30, failed 0
+
 ### Move-budget comparison
 
 - **[Remove Colored Pieces if Both Neighbors are the Same Color](../Problems/remove-colored-pieces-if-both-neighbors-are-the-same-color.md)** (`remove-colored-pieces-if-both-neighbors-are-the-same-color`)

@@ -896,6 +896,18 @@ using DSAExperimentation.LeetCode.Solutions.RemoveNthNodeFromEndOfList;
 using DSAExperimentation.LeetCode.Solutions.MiddleOfTheLinkedList;
 using DSAExperimentation.LeetCode.Solutions.PalindromeLinkedList;
 using DSAExperimentation.LeetCode.Solutions.RotateList;
+using DSAExperimentation.LeetCode.Solutions.AddBinary;
+using DSAExperimentation.LeetCode.Solutions.AddStrings;
+using DSAExperimentation.LeetCode.Solutions.AddTwoNumbers;
+using DSAExperimentation.LeetCode.Solutions.AddTwoNumbersII;
+using DSAExperimentation.LeetCode.Solutions.PlusOne;
+using DSAExperimentation.LeetCode.Solutions.DoubleANumberRepresentedAsALinkedList;
+using DSAExperimentation.LeetCode.Solutions.GroupAnagrams;
+using DSAExperimentation.LeetCode.Solutions.ValidAnagram;
+using DSAExperimentation.LeetCode.Solutions.FirstUniqueCharacterInAString;
+using DSAExperimentation.LeetCode.Solutions.HIndex;
+using DSAExperimentation.LeetCode.Solutions.InsertionSortList;
+using DSAExperimentation.LeetCode.Solutions.FindWinnerOnATicTacToeGame;
 
 namespace DSAExperimentation.Learning.Model;
 
@@ -6994,6 +7006,96 @@ internal static class ProblemSpecializations
             "O(n) time, O(1) space",
             "A right rotation is a link from the old tail to the head plus a cut at position n - k, so one length pass and two pointer rewires rotate the list.",
             "Copying node values into an array makes rotation indexing direct but uses O(n) extra space."),
+        PrefixEntry(
+            typeof(AddBinarySolution),
+            "Walk both binary strings from their least significant ends with a running carry, emitting one result bit per column and reversing the buffer at the end",
+            "Add two binary strings as digits without converting to a numeric type",
+            "Digit buffer built least-significant first and reversed",
+            "O(n) time, O(n) space",
+            "Column-wise binary addition depends only on the current two bits and the carry, so a right-to-left walk produces the sum without big-integer conversion.",
+            "Using a stack instead of reversing a list produces the same order; converting to an integer overflows for long inputs."),
+        PrefixEntry(
+            typeof(AddStringsSolution),
+            "Walk both decimal strings from their least significant ends with a running carry, emitting one result digit per column and reversing at the end",
+            "Add two decimal digit strings without converting to a numeric type",
+            "Digit buffer built least-significant first and reversed",
+            "O(n) time, O(n) space",
+            "Each decimal column's output digit and carry depend only on the two input digits and the previous carry, so digit-wise traversal avoids arbitrary-precision conversion.",
+            "Python-style big integers are unavailable in fixed-width arithmetic for long inputs; a stack yields the same digit order without an explicit reverse."),
+        PrefixEntry(
+            typeof(AddTwoNumbersSolution),
+            "Walk both least-significant-first digit lists in step with a running carry, appending a new result node for each column and forwarding the carry",
+            "Add two numbers stored as least-significant-first linked-list digits",
+            "Digits read directly from list nodes, result built with a dummy-headed tail",
+            "O(n) time, O(n) result space",
+            "The linked-list digit order already matches column addition, so one lockstep walk with carry builds the sum without reversing or converting.",
+            "Converting to BigInteger and back allocates and is O(n^2) on some runtimes; reversing to most-significant order would add an unnecessary pass."),
+        PrefixEntry(
+            typeof(AddTwoNumbersIISolution),
+            "Push each most-significant-first list's digits onto a stack, then pop both stacks in lockstep with a carry and prepend each result node",
+            "Add two numbers stored as most-significant-first linked-list digits",
+            "Two digit stacks reversing operand order plus prepended result list",
+            "O(n) time, O(n) space",
+            "Adding from least significant digits requires reversing most-significant-first lists, which stacks supply during one traversal.",
+            "Converting whole lists to BigInteger is quadratic on growing values; physically reversing the input lists mutates caller data."),
+        PrefixEntry(
+            typeof(PlusOneSolution),
+            "Walk digits from the least significant end carrying one; set trailing nines to zero and continue until a digit can be incremented or a new leading one is prepended",
+            "Increment a non-negative integer represented as a decimal digit array",
+            "In-place digit array with carry propagation",
+            "O(n) time, O(1) extra space excluding a possible leading carry",
+            "Incrementing by one changes only a suffix of nines plus the first non-nine digit, so a single right-to-left carry pass suffices.",
+            "Converting the digit array to an integer overflows; a stack reverses digits but stores the entire array unnecessarily."),
+        PrefixEntry(
+            typeof(DoubleANumberRepresentedAsALinkedListSolution),
+            "Push the list's digits onto a stack, then pop from least significant to most, doubling each with a running carry and prepending resulting nodes",
+            "Double a number represented as a most-significant-first linked list of digits",
+            "Digit stack reversing the list plus prepended result links",
+            "O(n) time, O(n) space",
+            "Doubling requires a carry from right to left, so reversing the most-significant-first list onto a stack and prepending result nodes produces the doubled list in one pass per direction.",
+            "Converting to a big integer and unpacking is quadratic on limb growth; a reversed in-place input could avoid the stack only by mutating the list."),
+        SuffixIndexEntry(
+            typeof(GroupAnagramsSolution),
+            "Reduce each word to its character-frequency signature string and bucket words sharing the same signature in a hash map",
+            "Group anagrams together from a list of words",
+            "O(total characters) expected time, O(total characters) space",
+            "Anagrams have identical character counts, so bucketing by a canonical frequency signature groups exactly the anagram classes without pairwise comparisons.",
+            "Sorting each word's letters creates the same canonical key at O(n log n) per word; pairwise anagram checks are quadratic."),
+        SuffixIndexEntry(
+            typeof(ValidAnagramSolution),
+            "Count each character's occurrences in a frequency map for the source, decrement for the target, and reject on any missing or leftover count",
+            "Decide whether two strings are anagrams of each other",
+            "O(n) expected time, O(alphabet) space",
+            "Two strings are anagrams exactly when their character multisets match, so adjusting one count table across both strings decides equality.",
+            "Sorting both strings and comparing is O(n log n); brute-force searching for each character is O(n^2)."),
+        SuffixIndexEntry(
+            typeof(FirstUniqueCharacterInAStringSolution),
+            "First pass counts every character in a frequency map; second pass scans left to right and returns the first index with count one",
+            "Find the first non-repeating character's index in a string",
+            "O(n) time, O(alphabet) space",
+            "A frequency tally over the whole string lets a second left-to-right scan identify the earliest character whose total count is one.",
+            "Rescanning the rest of the string for each candidate character is O(n^2); sorting characters loses original index order."),
+        CandidateDominanceEntry(
+            typeof(HIndexSolution),
+            "Sort citation counts ascending and scan from the most-cited paper down, tracking how many papers meet the current citation count and stopping when it falls short",
+            "Find the largest h such that at least h papers have at least h citations",
+            "O(n log n) time, O(n) space",
+            "In sorted order, the number of papers with at least x citations is a suffix length, so the crossing of citation value and suffix length yields the h-index.",
+            "Scanning every candidate h and recounting citations is O(n^2); a counting-sort bucket array answers in O(n) without comparison sorting."),
+        CandidateDominanceEntry(
+            typeof(InsertionSortListSolution),
+            "Maintain a dummy-headed sorted prefix; for each unsorted node, walk the sorted chain to its insertion point and splice the node after its predecessor",
+            "Sort a singly linked list using insertion sort by relinking nodes in place",
+            "O(n^2) time, O(1) space",
+            "Each node is inserted into the already-sorted prefix by one pointer walk, so the sorted region grows by one node per iteration without reallocating.",
+            "Flattening to an array and sorting is O(n log n) but uses O(n) space and rebuilds nodes; merge sort on linked lists gives O(n log n) in place."),
+        AdversarialEntry(
+            typeof(FindWinnerOnATicTacToeGameSolution),
+            "Replay alternating moves updating running row, column, and diagonal signed counts; a line tally reaching the board size announces its player's win",
+            "Determine the winner of a completed or in-progress Tic-Tac-Toe game from its move list",
+            "O(n) time, O(board size) space",
+            "Only the row, column, and diagonals touched by a move change, so maintaining a tally per line detects a completed line in O(1) per move.",
+            "Rescanning the whole board for a winner after every move is O(n^2); minimax is unnecessary because the move sequence is already given."),
         BoundaryEntry(
             typeof(HouseRobberIVSolution),
             "Binary search the smallest capability cap for which a greedy left-to-right scan can choose at least requiredHouseCount non-adjacent affordable houses",
