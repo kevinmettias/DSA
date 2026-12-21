@@ -398,6 +398,18 @@ strategies whose code reaches it, or both.
 
 ## Problems
 
+### Ancestor relation validation
+
+- **[Number Of Ways To Reconstruct A Tree](../Problems/number-of-ways-to-reconstruct-a-tree.md)** (`number-of-ways-to-reconstruct-a-tree`)
+  - constraints: 1 <= pairs.length <= 10^5; 1 <= xi < yi <= 500; The elements in pairs are unique.
+  - `CheckWaysByHashMapAndMergeSort` [no role] — judged 80, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+### Binary-lifting ancestor
+
+- **[Kth Ancestor of a Tree Node](../Problems/kth-ancestor-of-a-tree-node.md)** (`kth-ancestor-of-a-tree-node`)
+  - constraints: 1 <= k <= n <= 5 * 10^4; parent.length == n; parent[0] == -1; 0 <= parent[i] < n for all 0 < i < n; 0 <= node < n; There will be at most 5 * 10^4 queries.
+  - `CreateByBinaryLifting` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 ### Bottom-up parity toggles
 
 - **[Minimum Edge Toggles on a Tree](../Problems/minimum-edge-toggles-on-a-tree.md)** (`minimum-edge-toggles-on-a-tree`)

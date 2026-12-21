@@ -288,6 +288,10 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= left < right <= 10^9; At most 10^4 calls will be made to addRange, queryRange, and removeRange.
   - `CreateByIntervalSetBinarySearch` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+- **[Shortest Distance After Road Addition Queries II](../Problems/shortest-distance-after-road-addition-queries-ii.md)** (`shortest-distance-after-road-addition-queries-ii`)
+  - constraints: 3 <= n <= 10^5; 1 <= queries.length <= 10^5; queries[i].length == 2; 0 <= queries[i][0] < queries[i][1] < n; 1 < queries[i][1] - queries[i][0]; There are no repeated roads among the queries.; There are no two queries such that i != j and queries[i][0] < queries[j][0] < queries[i][1] < queries[j][1].
+  - `ShortestDistancesByIntervalSet` [no role] — judged 13, differential 0, execution only 0, not applicable 0, skipped 24, failed 0
+
 ### Order statistics
 
 - **[Design Skiplist](../Problems/design-skiplist.md)** (`design-skiplist`)
@@ -297,6 +301,10 @@ strategies whose code reaches it, or both.
 - **[Finding MK Average](../Problems/finding-mk-average.md)** (`finding-mk-average`)
   - constraints: 3 <= m <= 10^5; 1 < k*2 < m; 1 <= num <= 10^5; At most 10^5 calls will be made to addElement and calculateMKAverage.
   - `CreateByFenwickOrderStatistics` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Minimum Operations to Equalize Subarrays](../Problems/minimum-operations-to-equalize-subarrays.md)** (`minimum-operations-to-equalize-subarrays`)
+  - constraints: 1 <= n == nums.length <= 4 × 10^4; 1 <= nums[i] <= 10^9​​​​​​​; 1 <= k <= 10^9; 1 <= queries.length <= 4 × 10^4; ^​​​​​​​queries[i] = [li, ri]; 0 <= li <= ri <= n - 1
+  - `MinOperationsByMergeSortTree` [no role] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Rolling extremes
 

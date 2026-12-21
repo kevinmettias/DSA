@@ -239,7 +239,9 @@ public sealed partial class SliceWalkTests
                 ("minimum-edge-toggles-on-a-tree", TreeFold.BottomUpParityToggles),
                 ("kth-smallest-path-xor-sum", TreeFold.RootPathXorProjection),
                 ("cycle-length-queries-in-a-tree", TreeFold.HeapParentIndexWalk),
-                ("smallest-missing-genetic-value-in-each-subtree", TreeFold.SubtreeMissingValue)),
+                ("smallest-missing-genetic-value-in-each-subtree", TreeFold.SubtreeMissingValue),
+                ("number-of-ways-to-reconstruct-a-tree", TreeFold.AncestorRelationValidation),
+                ("kth-ancestor-of-a-tree-node", TreeFold.BinaryLiftingAncestor)),
             ApplicationLinesOf(typeof(TreeFold)));
         Assert.Equal(
             LinesOf(
@@ -289,7 +291,8 @@ public sealed partial class SliceWalkTests
                 ("convert-sorted-list-to-binary-search-tree", BinaryTreeFold.TraversalReconstruction),
                 ("serialize-and-deserialize-binary-tree", BinaryTreeFold.SerializationRoundTrip),
                 ("serialize-and-deserialize-bst", BinaryTreeFold.SerializationRoundTrip),
-                ("two-sum-iv-input-is-a-bst", BinaryTreeFold.ComplementLookup)),
+                ("two-sum-iv-input-is-a-bst", BinaryTreeFold.ComplementLookup),
+                ("merge-bsts-to-create-single-bst", BinaryTreeFold.LeafMergeUnion)),
             ApplicationLinesOf(typeof(BinaryTreeFold)));
         Assert.Empty(Pages.Value[typeof(DagFold)].Applications);
         Assert.Empty(Pages.Value[typeof(GraphFold)].Applications);
@@ -415,6 +418,9 @@ public sealed partial class SliceWalkTests
             .Append("kth-smallest-path-xor-sum")
             .Append("cycle-length-queries-in-a-tree")
             .Append("smallest-missing-genetic-value-in-each-subtree")
+            .Append("number-of-ways-to-reconstruct-a-tree")
+            .Append("kth-ancestor-of-a-tree-node")
+            .Append("merge-bsts-to-create-single-bst")
             .Order(StringComparer.Ordinal)
             .ToList();
         var curatedSlugs = CuratedProblems.All
@@ -486,6 +492,8 @@ public sealed partial class SliceWalkTests
                 .Append("count-subarrays-with-cost-less-than-or-equal-to-k")
                 .Append("number-of-recent-calls")
                 .Append("longest-consecutive-sequence")
+                .Append("minimum-operations-to-equalize-subarrays")
+                .Append("shortest-distance-after-road-addition-queries-ii")
                 .Order(StringComparer.Ordinal)
                 .ToList(),
             SlugsIn(StudyPages.BlindPagePath(ConceptFamily.BoundaryMaintenance)));

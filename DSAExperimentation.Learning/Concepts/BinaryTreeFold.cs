@@ -183,4 +183,13 @@ internal sealed record BinaryTreeFold : Concept
         Title = "Complement lookup",
         Change = "each visited node checks whether target minus its value has already been seen while adding its value to the set",
     };
+
+    // Several trees merge into one when each non-root tree's root value matches a leaf of another
+    // tree, replacing that leaf; the combined tree is then verified as a single BST.
+    public static Variation LeafMergeUnion { get; } = new()
+    {
+        Concept = typeof(BinaryTreeFold),
+        Title = "Leaf-merge union",
+        Change = "a tree whose root value matches another tree's leaf replaces that leaf, and the combined structure is validated as one BST",
+    };
 }

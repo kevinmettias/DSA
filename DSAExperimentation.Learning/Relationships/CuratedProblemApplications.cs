@@ -654,6 +654,18 @@ using DSAExperimentation.LeetCode.Solutions.CountSubtreesWithMaxDistanceBetweenC
 using DSAExperimentation.LeetCode.Solutions.KthSmallestPathXORSum;
 using DSAExperimentation.LeetCode.Solutions.CycleLengthQueriesInATree;
 using DSAExperimentation.LeetCode.Solutions.SmallestMissingGeneticValueInEachSubtree;
+using DSAExperimentation.LeetCode.Solutions.PeaksInArrayII;
+using DSAExperimentation.LeetCode.Solutions.MinimumOperationsToEqualizeSubarrays;
+using DSAExperimentation.LeetCode.Solutions.MinimumOperationsToMakeArrayEqualToTarget;
+using DSAExperimentation.LeetCode.Solutions.ShortestDistanceAfterRoadAdditionQueriesII;
+using DSAExperimentation.LeetCode.Solutions.PrefixAndSuffixSearch;
+using DSAExperimentation.LeetCode.Solutions.NumberOfWaysToReconstructATree;
+using DSAExperimentation.LeetCode.Solutions.KthAncestorOfATreeNode;
+using DSAExperimentation.LeetCode.Solutions.MergeBSTsToCreateSingleBST;
+using DSAExperimentation.LeetCode.Solutions.CountWaysToMakeArrayWithProduct;
+using DSAExperimentation.LeetCode.Solutions.CountNumberOfBalancedPermutations;
+using DSAExperimentation.LeetCode.Solutions.FindTheNumberOfWaysToPlacePeopleI;
+using DSAExperimentation.LeetCode.Solutions.FindTheNumberOfWaysToPlacePeopleII;
 using DSAExperimentation.LeetCode.Solutions.IPO;
 using DSAExperimentation.LeetCode.Solutions.KClosestPointsToOrigin;
 using DSAExperimentation.LeetCode.Solutions.KthLargestElement;
@@ -2366,6 +2378,30 @@ internal static class CuratedProblemApplications
         "DSAExperimentation.LeetCode.Solutions/CycleLengthQueriesInATree/CycleLengthQueriesInATreeSolution.cs";
     private const string SubtreeMexSource =
         "DSAExperimentation.LeetCode.Solutions/SmallestMissingGeneticValueInEachSubtree/SmallestMissingGeneticValueInEachSubtreeSolution.cs";
+    private const string PeaksIISource =
+        "DSAExperimentation.LeetCode.Solutions/PeaksInArrayII/PeaksInArrayIISolution.cs";
+    private const string EqualizeSubarraysSource =
+        "DSAExperimentation.LeetCode.Solutions/MinimumOperationsToEqualizeSubarrays/MinimumOperationsToEqualizeSubarraysSolution.cs";
+    private const string EqualizeTargetSource =
+        "DSAExperimentation.LeetCode.Solutions/MinimumOperationsToMakeArrayEqualToTarget/MinimumOperationsToMakeArrayEqualToTargetSolution.cs";
+    private const string RoadShortcutsSource =
+        "DSAExperimentation.LeetCode.Solutions/ShortestDistanceAfterRoadAdditionQueriesII/ShortestDistanceAfterRoadAdditionQueriesIISolution.cs";
+    private const string PrefixSuffixSearchSource =
+        "DSAExperimentation.LeetCode.Solutions/PrefixAndSuffixSearch/PrefixAndSuffixSearchSolution.cs";
+    private const string ReconstructTreeSource =
+        "DSAExperimentation.LeetCode.Solutions/NumberOfWaysToReconstructATree/NumberOfWaysToReconstructATreeSolution.cs";
+    private const string KthAncestorSource =
+        "DSAExperimentation.LeetCode.Solutions/KthAncestorOfATreeNode/KthAncestorOfATreeNodeSolution.cs";
+    private const string MergeBstSource =
+        "DSAExperimentation.LeetCode.Solutions/MergeBSTsToCreateSingleBST/MergeBSTsToCreateSingleBSTSolution.cs";
+    private const string ProductArrayWaysSource =
+        "DSAExperimentation.LeetCode.Solutions/CountWaysToMakeArrayWithProduct/CountWaysToMakeArrayWithProductSolution.cs";
+    private const string BalancedPermutationsSource =
+        "DSAExperimentation.LeetCode.Solutions/CountNumberOfBalancedPermutations/CountNumberOfBalancedPermutationsSolution.cs";
+    private const string PlacePeopleISource =
+        "DSAExperimentation.LeetCode.Solutions/FindTheNumberOfWaysToPlacePeopleI/FindTheNumberOfWaysToPlacePeopleISolution.cs";
+    private const string PlacePeopleIISource =
+        "DSAExperimentation.LeetCode.Solutions/FindTheNumberOfWaysToPlacePeopleII/FindTheNumberOfWaysToPlacePeopleIISolution.cs";
 
     internal static IReadOnlyList<Relationship> All { get; } =
     [
@@ -5966,6 +6002,75 @@ internal static class CuratedProblemApplications
             typeof(TreeFold),
             TreeFold.SubtreeMissingValue,
             SubtreeMexSource),
+        Relationship.ReducesTo(
+            (typeof(PeaksInArrayIISolution), nameof(PeaksInArrayIISolution.CountPeakSubarraysBySegmentTree)),
+            typeof(RangeAggregation),
+            RangeAggregation.HierarchicalHalving,
+            PeaksIISource),
+        Relationship.ReducesTo(
+            (typeof(MinimumOperationsToEqualizeSubarraysSolution),
+                nameof(MinimumOperationsToEqualizeSubarraysSolution.MinOperationsByMergeSortTree)),
+            typeof(OrderedSet),
+            OrderedSet.OrderStatistics,
+            EqualizeSubarraysSource),
+        Relationship.ReducesTo(
+            (typeof(MinimumOperationsToMakeArrayEqualToTargetSolution),
+                nameof(MinimumOperationsToMakeArrayEqualToTargetSolution.MinOperationsByDifferenceScan)),
+            typeof(PrefixDifference),
+            PrefixDifference.PrefixTotals,
+            EqualizeTargetSource),
+        Relationship.ReducesTo(
+            (typeof(ShortestDistanceAfterRoadAdditionQueriesIISolution),
+                nameof(ShortestDistanceAfterRoadAdditionQueriesIISolution.ShortestDistancesByIntervalSet)),
+            typeof(OrderedSet),
+            OrderedSet.NearestValue,
+            RoadShortcutsSource),
+        Relationship.ReducesTo(
+            (typeof(PrefixAndSuffixSearchSolution),
+                nameof(PrefixAndSuffixSearchSolution.CreateByPrecomputedHashMap)),
+            typeof(SuffixTextIndex),
+            SuffixTextIndex.PrefixSuffixPairIndex,
+            PrefixSuffixSearchSource),
+        Relationship.ReducesTo(
+            (typeof(NumberOfWaysToReconstructATreeSolution),
+                nameof(NumberOfWaysToReconstructATreeSolution.CheckWaysByHashMapAndMergeSort)),
+            typeof(TreeFold),
+            TreeFold.AncestorRelationValidation,
+            ReconstructTreeSource),
+        Relationship.ReducesTo(
+            (typeof(KthAncestorOfATreeNodeSolution),
+                nameof(KthAncestorOfATreeNodeSolution.CreateByBinaryLifting)),
+            typeof(TreeFold),
+            TreeFold.BinaryLiftingAncestor,
+            KthAncestorSource),
+        Relationship.ReducesTo(
+            (typeof(MergeBSTsToCreateSingleBSTSolution),
+                nameof(MergeBSTsToCreateSingleBSTSolution.CanMergeByHashMapIndex)),
+            typeof(BinaryTreeFold),
+            BinaryTreeFold.LeafMergeUnion,
+            MergeBstSource),
+        Memoized(
+            (typeof(CountWaysToMakeArrayWithProductSolution),
+                nameof(CountWaysToMakeArrayWithProductSolution.WaysToFillArrayBySmallestPrimeFactorSieve)),
+            MemoizedRecurrence.DenseStates,
+            ProductArrayWaysSource),
+        Memoized(
+            (typeof(CountNumberOfBalancedPermutationsSolution),
+                nameof(CountNumberOfBalancedPermutationsSolution.CountBalancedPermutationsByDigitCountDp)),
+            MemoizedRecurrence.DenseStates,
+            BalancedPermutationsSource),
+        Relationship.ReducesTo(
+            (typeof(FindTheNumberOfWaysToPlacePeopleISolution),
+                nameof(FindTheNumberOfWaysToPlacePeopleISolution.CountPairsBySortedSweep)),
+            typeof(CandidateDominance),
+            CandidateDominance.SweepExtremeBound,
+            PlacePeopleISource),
+        Relationship.ReducesTo(
+            (typeof(FindTheNumberOfWaysToPlacePeopleIISolution),
+                nameof(FindTheNumberOfWaysToPlacePeopleIISolution.CountPairsBySortedSweep)),
+            typeof(CandidateDominance),
+            CandidateDominance.SweepExtremeBound,
+            PlacePeopleIISource),
     ];
 
     private static Relationship Memoized(

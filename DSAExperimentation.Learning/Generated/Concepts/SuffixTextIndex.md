@@ -319,6 +319,12 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= s.length <= 50; 1 <= p.length <= 50; s contains only lowercase English letters.; p contains only lowercase English letters and exactly one '*'
   - `HasMatchByPrefixFunctionSearch` [no role] — judged 78, differential 0, execution only 0, not applicable 0, skipped 131, failed 0
 
+### Prefix-suffix pair index
+
+- **[Prefix and Suffix Search](../Problems/prefix-and-suffix-search.md)** (`prefix-and-suffix-search`)
+  - constraints: 1 <= words.length <= 10^4; 1 <= words[i].length <= 7; 1 <= pref.length, suff.length <= 7; words[i], pref and suff consist of lowercase English letters only.; At most 10^4 calls will be made to the function f.
+  - `CreateByPrecomputedHashMap` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 ### Reversed word trie
 
 - **[Longest Common Suffix Queries](../Problems/longest-common-suffix-queries.md)** (`longest-common-suffix-queries`)

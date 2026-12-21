@@ -51,6 +51,7 @@ the partials it stores.
 - [Minimum Number of Coins for Fruits](https://leetcode.com/problems/minimum-number-of-coins-for-fruits/) · [study page](../Problems/minimum-number-of-coins-for-fruits.md)
 - [Minimum Stability Factor of Array](https://leetcode.com/problems/minimum-stability-factor-of-array/) · [study page](../Problems/minimum-stability-factor-of-array.md)
 - [Number of Longest Increasing Subsequence](https://leetcode.com/problems/number-of-longest-increasing-subsequence/) · [study page](../Problems/number-of-longest-increasing-subsequence.md)
+- [Peaks in Array II](https://leetcode.com/problems/peaks-in-array-ii/) · [study page](../Problems/peaks-in-array-ii.md)
 - [Range Sum Query - Mutable](https://leetcode.com/problems/range-sum-query-mutable/) · [study page](../Problems/range-sum-query-mutable.md)
 
 ### Low-bit blocks
@@ -96,6 +97,7 @@ the partials it stores.
 
 - [Continuous Subarray Sum](https://leetcode.com/problems/continuous-subarray-sum/) · [study page](../Problems/continuous-subarray-sum.md)
 - [Longest Well-Performing Interval](https://leetcode.com/problems/longest-well-performing-interval/) · [study page](../Problems/longest-well-performing-interval.md)
+- [Minimum Operations to Make Array Equal to Target](https://leetcode.com/problems/minimum-operations-to-make-array-equal-to-target/) · [study page](../Problems/minimum-operations-to-make-array-equal-to-target.md)
 - [Product of Array Except Self](https://leetcode.com/problems/product-of-array-except-self/) · [study page](../Problems/product-of-array-except-self.md)
 - [Range Sum Query - Immutable](https://leetcode.com/problems/range-sum-query-immutable/) · [study page](../Problems/range-sum-query-immutable.md)
 - [Range Sum Query 2D - Immutable](https://leetcode.com/problems/range-sum-query-2d-immutable/) · [study page](../Problems/range-sum-query-2d-immutable.md)

@@ -26,6 +26,8 @@ with frontier exploration, as the architecture's overlapping families intend.
 ### Dense states
 
 - [Count K-Reducible Numbers Less Than N](https://leetcode.com/problems/count-k-reducible-numbers-less-than-n/) · [study page](../Problems/count-k-reducible-numbers-less-than-n.md)
+- [Count Number of Balanced Permutations](https://leetcode.com/problems/count-number-of-balanced-permutations/) · [study page](../Problems/count-number-of-balanced-permutations.md)
+- [Count Ways to Make Array With Product](https://leetcode.com/problems/count-ways-to-make-array-with-product/) · [study page](../Problems/count-ways-to-make-array-with-product.md)
 - [Count the Number of Ideal Arrays](https://leetcode.com/problems/count-the-number-of-ideal-arrays/) · [study page](../Problems/count-the-number-of-ideal-arrays.md)
 - [Find the Count of Monotonic Pairs I](https://leetcode.com/problems/find-the-count-of-monotonic-pairs-i/) · [study page](../Problems/find-the-count-of-monotonic-pairs-i.md)
 - [Find the Count of Monotonic Pairs II](https://leetcode.com/problems/find-the-count-of-monotonic-pairs-ii/) · [study page](../Problems/find-the-count-of-monotonic-pairs-ii.md)

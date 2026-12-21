@@ -345,6 +345,16 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= nums.length <= 10^5; 1 <= nums[i] <= 10^9; 0 <= limit <= 10^9
   - `LongestSubarrayByMonotonicDeques` [no role] — judged 174, differential 0, execution only 0, not applicable 0, skipped 6, failed 0
 
+### Sweep extreme bound
+
+- **[Find the Number of Ways to Place People I](../Problems/find-the-number-of-ways-to-place-people-i.md)** (`find-the-number-of-ways-to-place-people-i`)
+  - constraints: 2 <= n <= 50; points[i].length == 2; 0 <= points[i][0], points[i][1] <= 50; All points[i] are distinct.
+  - `CountPairsBySortedSweep` [no role] — judged 105, differential 0, execution only 0, not applicable 0, skipped 6, failed 0
+
+- **[Find the Number of Ways to Place People II](../Problems/find-the-number-of-ways-to-place-people-ii.md)** (`find-the-number-of-ways-to-place-people-ii`)
+  - constraints: 2 <= n <= 1000; points[i].length == 2; -10^9 <= points[i][0], points[i][1] <= 10^9; All points[i] are distinct.
+  - `CountPairsBySortedSweep` [no role] — judged 114, differential 0, execution only 0, not applicable 0, skipped 2, failed 0
+
 ### Window maximum
 
 - **[Constrained Subsequence Sum](../Problems/constrained-subsequence-sum.md)** (`constrained-subsequence-sum`)

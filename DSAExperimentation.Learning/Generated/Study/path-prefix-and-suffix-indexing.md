@@ -91,6 +91,10 @@ structure it uses.
 - [String Matching in an Array](https://leetcode.com/problems/string-matching-in-an-array/) · [study page](../Problems/string-matching-in-an-array.md)
 - [Substring Matching Pattern](https://leetcode.com/problems/substring-matching-pattern/) · [study page](../Problems/substring-matching-pattern.md)
 
+### Prefix-suffix pair index
+
+- [Prefix and Suffix Search](https://leetcode.com/problems/prefix-and-suffix-search/) · [study page](../Problems/prefix-and-suffix-search.md)
+
 ### Reversed word trie
 
 - [Longest Common Suffix Queries](https://leetcode.com/problems/longest-common-suffix-queries/) · [study page](../Problems/longest-common-suffix-queries.md)

@@ -132,4 +132,22 @@ internal sealed record TreeFold : Concept
         Title = "Subtree missing value",
         Change = "each subtree's smallest missing value is found by walking the ancestor chain where the first missing value's location changes",
     };
+
+    // A full ancestor-descendant pair set is validated as a tree by degree ordering and candidate
+    // parent checks, counting how many rooted trees reproduce the relation.
+    public static Variation AncestorRelationValidation { get; } = new()
+    {
+        Concept = typeof(TreeFold),
+        Title = "Ancestor relation validation",
+        Change = "degrees from the ancestor relation order candidate parents and verify whether zero, one, or two rooted trees realize the pairs",
+    };
+
+    // A jump table stores each node's 2^j-th ancestor, so k-th ancestor queries decompose k into
+    // binary bits and follow O(log k) jump entries.
+    public static Variation BinaryLiftingAncestor { get; } = new()
+    {
+        Concept = typeof(TreeFold),
+        Title = "Binary-lifting ancestor",
+        Change = "each node stores its 2^j-th ancestor in a jump table, so k-th ancestor queries follow O(log k) jumps",
+    };
 }

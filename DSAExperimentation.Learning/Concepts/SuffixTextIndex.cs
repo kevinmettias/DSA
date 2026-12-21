@@ -85,4 +85,13 @@ internal sealed record SuffixTextIndex : Concept
         Title = "Z-function prefix match",
         Change = "the Z-array stores the longest prefix match at every position, so occurrence and almost-equal checks read prefix lengths directly",
     };
+
+    // Every prefix and suffix pair of each word is precomputed into a hash key whose value is the
+    // largest index of a word having that prefix and suffix.
+    public static Variation PrefixSuffixPairIndex { get; } = new()
+    {
+        Concept = typeof(SuffixTextIndex),
+        Title = "Prefix-suffix pair index",
+        Change = "every prefix and suffix combination of each word is precomputed into a hash key mapping to the largest matching word index",
+    };
 }

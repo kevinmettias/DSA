@@ -24,6 +24,14 @@ problem is met twice from a recursion written by hand and a call into the librar
 
 ## [Tree fold](../Concepts/TreeFold.md)
 
+### Ancestor relation validation
+
+- [Number Of Ways To Reconstruct A Tree](https://leetcode.com/problems/number-of-ways-to-reconstruct-a-tree/) · [study page](../Problems/number-of-ways-to-reconstruct-a-tree.md)
+
+### Binary-lifting ancestor
+
+- [Kth Ancestor of a Tree Node](https://leetcode.com/problems/kth-ancestor-of-a-tree-node/) · [study page](../Problems/kth-ancestor-of-a-tree-node.md)
+
 ### Bottom-up parity toggles
 
 - [Minimum Edge Toggles on a Tree](https://leetcode.com/problems/minimum-edge-toggles-on-a-tree/) · [study page](../Problems/minimum-edge-toggles-on-a-tree.md)
@@ -126,6 +134,10 @@ problem is met twice from a recursion written by hand and a call into the librar
 ### Include/exclude optimum
 
 - [House Robber III](https://leetcode.com/problems/house-robber-iii/) · [study page](../Problems/house-robber-iii.md)
+
+### Leaf-merge union
+
+- [Merge BSTs to Create Single BST](https://leetcode.com/problems/merge-bsts-to-create-single-bst/) · [study page](../Problems/merge-bsts-to-create-single-bst.md)
 
 ### Level projection
 

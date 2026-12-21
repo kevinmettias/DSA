@@ -67,4 +67,13 @@ internal sealed record CandidateDominance : Concept
         Title = "Monotone selection",
         Change = "the stack keeps chosen candidates in monotone order, popping dominated tops whenever the budget or remaining supply allows",
     };
+
+    // After sorting by one coordinate, a running extreme of the other coordinate decides which
+    // candidates remain visible: any candidate at or below the extreme is dominated.
+    public static Variation SweepExtremeBound { get; } = new()
+    {
+        Concept = typeof(CandidateDominance),
+        Title = "Sweep extreme bound",
+        Change = "sorting by one coordinate and maintaining a running extreme of the other decides which candidates stay visible",
+    };
 }

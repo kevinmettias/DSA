@@ -447,6 +447,10 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= nums.length <= 2000; -10^6 <= nums[i] <= 10^6; The answer is guaranteed to fit inside a 32-bit integer.
   - `FindNumberOfLisBySegmentTree` [no role] — judged 102, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+- **[Peaks in Array II](../Problems/peaks-in-array-ii.md)** (`peaks-in-array-ii`)
+  - constraints: 3 <= n == nums.length <= 10^5; 0 <= nums[i] <= 10^5; 1 <= queries.length <= 10^5; queries[i] = [1, li, ri] or queries[i] = [2, indexi, vali]; 0 <= li < ri <= n - 1; 0 <= indexi <= n - 1; 0 <= vali <= 10^5
+  - `CountPeakSubarraysBySegmentTree` [no role] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 - **[Range Sum Query - Mutable](../Problems/range-sum-query-mutable.md)** (`range-sum-query-mutable`)
   - constraints: 1 <= nums.length <= 3 * 10^4; -100 <= nums[i] <= 100; 0 <= index < nums.length; -100 <= val <= 100; 0 <= left <= right < nums.length; At most 3 * 10^4 calls will be made to update and sumRange.
   - `CreateBySegmentTreeQuery` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0

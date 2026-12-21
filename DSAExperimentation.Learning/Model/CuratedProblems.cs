@@ -654,6 +654,18 @@ using DSAExperimentation.LeetCode.Solutions.CountSubtreesWithMaxDistanceBetweenC
 using DSAExperimentation.LeetCode.Solutions.KthSmallestPathXORSum;
 using DSAExperimentation.LeetCode.Solutions.CycleLengthQueriesInATree;
 using DSAExperimentation.LeetCode.Solutions.SmallestMissingGeneticValueInEachSubtree;
+using DSAExperimentation.LeetCode.Solutions.PeaksInArrayII;
+using DSAExperimentation.LeetCode.Solutions.MinimumOperationsToEqualizeSubarrays;
+using DSAExperimentation.LeetCode.Solutions.MinimumOperationsToMakeArrayEqualToTarget;
+using DSAExperimentation.LeetCode.Solutions.ShortestDistanceAfterRoadAdditionQueriesII;
+using DSAExperimentation.LeetCode.Solutions.PrefixAndSuffixSearch;
+using DSAExperimentation.LeetCode.Solutions.NumberOfWaysToReconstructATree;
+using DSAExperimentation.LeetCode.Solutions.KthAncestorOfATreeNode;
+using DSAExperimentation.LeetCode.Solutions.MergeBSTsToCreateSingleBST;
+using DSAExperimentation.LeetCode.Solutions.CountWaysToMakeArrayWithProduct;
+using DSAExperimentation.LeetCode.Solutions.CountNumberOfBalancedPermutations;
+using DSAExperimentation.LeetCode.Solutions.FindTheNumberOfWaysToPlacePeopleI;
+using DSAExperimentation.LeetCode.Solutions.FindTheNumberOfWaysToPlacePeopleII;
 using DSAExperimentation.LeetCode.Solutions.IPO;
 using DSAExperimentation.LeetCode.Solutions.KClosestPointsToOrigin;
 using DSAExperimentation.LeetCode.Solutions.KthLargestElement;
@@ -1351,5 +1363,17 @@ internal static class CuratedProblems
         typeof(KthSmallestPathXORSumSolution),
         typeof(CycleLengthQueriesInATreeSolution),
         typeof(SmallestMissingGeneticValueInEachSubtreeSolution),
+        typeof(PeaksInArrayIISolution),
+        typeof(MinimumOperationsToEqualizeSubarraysSolution),
+        typeof(MinimumOperationsToMakeArrayEqualToTargetSolution),
+        typeof(ShortestDistanceAfterRoadAdditionQueriesIISolution),
+        typeof(PrefixAndSuffixSearchSolution),
+        typeof(NumberOfWaysToReconstructATreeSolution),
+        typeof(KthAncestorOfATreeNodeSolution),
+        typeof(MergeBSTsToCreateSingleBSTSolution),
+        typeof(CountWaysToMakeArrayWithProductSolution),
+        typeof(CountNumberOfBalancedPermutationsSolution),
+        typeof(FindTheNumberOfWaysToPlacePeopleISolution),
+        typeof(FindTheNumberOfWaysToPlacePeopleIISolution),
     ];
 }

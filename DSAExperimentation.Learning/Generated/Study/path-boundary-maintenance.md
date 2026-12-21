@@ -95,11 +95,13 @@ the rule or the sweep it names.
 - [My Calendar I](https://leetcode.com/problems/my-calendar-i/) · [study page](../Problems/my-calendar-i.md)
 - [My Calendar II](https://leetcode.com/problems/my-calendar-ii/) · [study page](../Problems/my-calendar-ii.md)
 - [Range Module](https://leetcode.com/problems/range-module/) · [study page](../Problems/range-module.md)
+- [Shortest Distance After Road Addition Queries II](https://leetcode.com/problems/shortest-distance-after-road-addition-queries-ii/) · [study page](../Problems/shortest-distance-after-road-addition-queries-ii.md)
 
 ### Order statistics
 
 - [Design Skiplist](https://leetcode.com/problems/design-skiplist/) · [study page](../Problems/design-skiplist.md)
 - [Finding MK Average](https://leetcode.com/problems/finding-mk-average/) · [study page](../Problems/finding-mk-average.md)
+- [Minimum Operations to Equalize Subarrays](https://leetcode.com/problems/minimum-operations-to-equalize-subarrays/) · [study page](../Problems/minimum-operations-to-equalize-subarrays.md)
 
 ### Rolling extremes
 

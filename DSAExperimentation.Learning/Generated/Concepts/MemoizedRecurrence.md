@@ -583,6 +583,14 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= s.length <= 800; s has no leading zeros.; s consists only of the characters '0' and '1'.; 1 <= k <= 5
   - `CountKReducibleNumbersByPopcountCombinatorics` [no role] — judged 37, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+- **[Count Number of Balanced Permutations](../Problems/count-number-of-balanced-permutations.md)** (`count-number-of-balanced-permutations`)
+  - constraints: 2 <= num.length <= 80; num consists of digits '0' to '9' only.
+  - `CountBalancedPermutationsByDigitCountDp` [no role] — judged 111, differential 0, execution only 0, not applicable 0, skipped 2, failed 0
+
+- **[Count Ways to Make Array With Product](../Problems/count-ways-to-make-array-with-product.md)** (`count-ways-to-make-array-with-product`)
+  - constraints: 1 <= queries.length <= 10^4; 1 <= ni, ki <= 10^4
+  - `WaysToFillArrayBySmallestPrimeFactorSieve` [no role] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 - **[Count the Number of Ideal Arrays](../Problems/count-the-number-of-ideal-arrays.md)** (`count-the-number-of-ideal-arrays`)
   - constraints: 2 <= n <= 10^4; 1 <= maxValue <= 10^4
   - `IdealArraysBySmallestPrimeFactorSieve` [no role] — judged 80, differential 0, execution only 0, not applicable 0, skipped 0, failed 0

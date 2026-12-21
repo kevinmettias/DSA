@@ -223,6 +223,10 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= hours.length <= 10^4; 0 <= hours[i] <= 16
   - `LongestWpiByPrefixScoreMap` [no role] — judged 97, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+- **[Minimum Operations to Make Array Equal to Target](../Problems/minimum-operations-to-make-array-equal-to-target.md)** (`minimum-operations-to-make-array-equal-to-target`)
+  - constraints: 1 <= nums.length == target.length <= 10^5; 1 <= nums[i], target[i] <= 10^8
+  - `MinOperationsByDifferenceScan` [no role] — judged 105, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 - **[Product of Array Except Self](../Problems/product-of-array-except-self.md)** (`product-of-array-except-self`)
   - constraints: 2 <= nums.length <= 10^5; -30 <= nums[i] <= 30; The input is generated such that answer[i] is guaranteed to fit in a 32-bit integer.
   - `ProductExceptSelfByPrefixSuffixPass` [no role] — judged 55, differential 0, execution only 0, not applicable 0, skipped 36, failed 0

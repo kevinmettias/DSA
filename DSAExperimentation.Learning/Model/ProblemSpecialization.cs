@@ -680,6 +680,18 @@ using DSAExperimentation.LeetCode.Solutions.CountSubtreesWithMaxDistanceBetweenC
 using DSAExperimentation.LeetCode.Solutions.KthSmallestPathXORSum;
 using DSAExperimentation.LeetCode.Solutions.CycleLengthQueriesInATree;
 using DSAExperimentation.LeetCode.Solutions.SmallestMissingGeneticValueInEachSubtree;
+using DSAExperimentation.LeetCode.Solutions.PeaksInArrayII;
+using DSAExperimentation.LeetCode.Solutions.MinimumOperationsToEqualizeSubarrays;
+using DSAExperimentation.LeetCode.Solutions.MinimumOperationsToMakeArrayEqualToTarget;
+using DSAExperimentation.LeetCode.Solutions.ShortestDistanceAfterRoadAdditionQueriesII;
+using DSAExperimentation.LeetCode.Solutions.PrefixAndSuffixSearch;
+using DSAExperimentation.LeetCode.Solutions.NumberOfWaysToReconstructATree;
+using DSAExperimentation.LeetCode.Solutions.KthAncestorOfATreeNode;
+using DSAExperimentation.LeetCode.Solutions.MergeBSTsToCreateSingleBST;
+using DSAExperimentation.LeetCode.Solutions.CountWaysToMakeArrayWithProduct;
+using DSAExperimentation.LeetCode.Solutions.CountNumberOfBalancedPermutations;
+using DSAExperimentation.LeetCode.Solutions.FindTheNumberOfWaysToPlacePeopleI;
+using DSAExperimentation.LeetCode.Solutions.FindTheNumberOfWaysToPlacePeopleII;
 
 namespace DSAExperimentation.Learning.Model;
 
@@ -5224,6 +5236,91 @@ internal static class ProblemSpecializations
             "O(n log n) time, O(n) space",
             "A node's subtree cannot miss a value below 1; values become present only along ancestors of their unique location, so only ancestor chain walks matter.",
             "Flooding each subtree into a set per node is O(n^2) worst case; DSU-on-tree small-to-large merging computes all mex values in O(n log n)."),
+        RangeAggregationEntry(
+            typeof(PeaksInArrayIISolution),
+            "Segment tree stores peak markers and counts peak-containing subarrays under point updates and range queries",
+            "Count peak subarrays under point updates and range queries",
+            "O(log n) per update or query, O(n) space",
+            "Each local peak contributes to all subarrays spanning it; a segment tree node tracks peaks and boundary effects so combining halves yields the full count.",
+            "Brute-force checking each query range for a peak is O(nq); a balanced binary indexed tree over changed peaks also answers range counts."),
+        OrderedSetEntry(
+            typeof(MinimumOperationsToEqualizeSubarraysSolution),
+            "Merge sort tree over value residues answers rank counts inside queries to find the median and sum deviations in step units",
+            "Find the minimum step-sized operations to equalize each queried subarray",
+            "O((n + q) log^2 n) time, O(n log n) space",
+            "Equalizing to the median minimizes absolute deviation, and merge sort tree range-order queries count values below the median for each queried subarray.",
+            "Per-query sorting is O(q × n log n); persistent segment trees over value prefixes answer the same ranks in O(log n) per query."),
+        PrefixEntry(
+            typeof(MinimumOperationsToMakeArrayEqualToTargetSolution),
+            "Difference array diff[i] = target[i] - nums[i]; operation count is positive rises summed plus |diff[0]|",
+            "Minimize ±1 subarray operations to turn one array into another",
+            "Difference array",
+            "O(n) time, O(n) or O(1) space",
+            "A ±1 subarray operation changes only two difference positions, and the optimal count equals the sum of positive differences over the boundary diff array.",
+            "Simulating operations one range at a time can be O(answer); direct prefix differences give the closed-form linear answer."),
+        OrderedSetEntry(
+            typeof(ShortestDistanceAfterRoadAdditionQueriesIISolution),
+            "Ordered interval set stores shortcut ranges, merging nested shortcuts and decrementing distance when a disjoint shortcut opens",
+            "Report the shortest distance after each non-overlapping road shortcut addition",
+            "O((n + q) log q) time, O(q) space",
+            "Queries add nested or disjoint shortcuts; a predecessor/successor interval lookup determines whether a new shortcut is already covered or reduces the chain distance once.",
+            "Recomputing BFS on the shortcut graph per query is O(nq); a Fenwick over active shortcuts gives logarithmic range counts."),
+        SuffixIndexEntry(
+            typeof(PrefixAndSuffixSearchSolution),
+            "Precompute every prefix-suffix pair key of each word into a hash map storing the largest matching index",
+            "Answer maximum-index word queries matching a given prefix and suffix",
+            "O(total words length^2) build, O(1) per query, O(total prefix-suffix pairs) space",
+            "Each query is an exact lookup on a combined prefix#suffix key, so indexing every pair of every word once answers in constant time.",
+            "Linear scan per query checks startsWith and endsWith in O(total length); a trie of forward and reverse paths needs a second structure."),
+        TreeVariationEntry(
+            typeof(NumberOfWaysToReconstructATreeSolution),
+            "Order nodes by ancestor-pair degree; the unique candidate parent with least sufficient degree must be adjacent to every descendant relation",
+            "Count how many rooted trees are consistent with a full ancestor-descendant relation",
+            "O(n + p log p) time, O(n + p) space",
+            "A parent is related to every descendant, so degrees constrain possible parents to one candidate each, and consistency checking decides 0, 1, or 2 trees.",
+            "Pairwise relation checks for every candidate parent are O(n^3); sorting by degree and validating adjacency reduces the test to linear scans."),
+        TreeVariationEntry(
+            typeof(KthAncestorOfATreeNodeSolution),
+            "Precompute a jump table of 2^j-th ancestors for each node; decompose k in binary and follow jumps",
+            "Answer repeated k-th ancestor queries on a rooted tree",
+            "O(n log n) build, O(log k) per query, O(n log n) space",
+            "Ancestor stepping by powers of two composes associatively, so a sparse table over parent links answers arbitrary k in logarithmic jumps.",
+            "Walking parent links per query costs O(k); Euler-tour depth with binary lifting or level-ancestor structures offers alternative trade-offs."),
+        BinaryTreeVariationEntry(
+            typeof(MergeBSTsToCreateSingleBSTSolution),
+            "Index every tree root by value; attach non-root trees at equal-valued leaves, then verify the combined tree is a single BST",
+            "Merge BSTs into one BST by replacing matching leaves with tree roots",
+            "O(total nodes × h) time, O(total nodes) space",
+            "Each tree to merge must match a unique leaf of another tree, so a root-value map locates target leaves and a final BST validation checks the union.",
+            "Scanning all trees for matching leaves per root is quadratic; linear scan merging is simpler for tiny collections."),
+        MemoizedEntry(
+            typeof(CountWaysToMakeArrayWithProductSolution),
+            "Prime factorization exponents e for each prime split across n array slots, multiplied via stars-and-bars C(e + n - 1, n - 1)",
+            "Count arrays with a given product by distributing prime exponents"),
+        MemoizedEntry(
+            typeof(CountNumberOfBalancedPermutationsSolution),
+            "Digit-count DP over even/odd positions tracks remaining digit counts and current half sum difference",
+            "Count permutations whose even-index digit sum equals the odd-index digit sum"),
+        CandidateDominanceEntry(
+            typeof(FindTheNumberOfWaysToPlacePeopleISolution),
+            "Sort points by x ascending then y descending; for each Alice scan rightward tracking maxY and count Bob points above maxY below Alice's y",
+            "Count ordered point pairs forming an empty upper-left/lower-right rectangle",
+            "O(n^2) time, O(n) space",
+            "After sorting, only a candidate's y relative to the running maximum Y matters because any closer point with higher y blocks the rectangle.",
+            "Checking every third point per pair is O(n^3); an ordered set of y values with range counting is O(n^2 log n).",
+            "Sorted point sequence with running maximum y bound",
+            "For each start point scan later points updating maxY when a visible point is counted",
+            "Triple-loop third-point rectangle check"),
+        CandidateDominanceEntry(
+            typeof(FindTheNumberOfWaysToPlacePeopleIISolution),
+            "Sort points by x ascending then y descending and scan each start rightward along a monotone running maximum y",
+            "Count empty upper-left/lower-right rectangles among ordered points",
+            "O(n^2) time, O(n) space",
+            "With points sorted by x, every later point shares the x-side condition, and a running maxY tracks whether any closer point blocks the y-interval.",
+            "Triple-loop checking every third point is O(n^3); Fenwick range counting per start gives O(n^2 log n).",
+            "Sorted point sequence with running maximum y bound",
+            "Scan from each point, increment count on visible points and raise maxY",
+            "Per-pair scan over all intermediate points"),
     ];
 
     internal static ProblemSpecialization? Of(Type solutionType) =>

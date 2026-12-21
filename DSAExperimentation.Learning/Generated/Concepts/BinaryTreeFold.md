@@ -388,6 +388,12 @@ strategies whose code reaches it, or both.
   - `RobByRecursivePair` [Reference] — judged 91, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
   - `RobByTreeFoldAlgebra` [Composed] — judged 91, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+### Leaf-merge union
+
+- **[Merge BSTs to Create Single BST](../Problems/merge-bsts-to-create-single-bst.md)** (`merge-bsts-to-create-single-bst`)
+  - constraints: n == trees.length; 1 <= n <= 5 * 10^4; The number of nodes in each tree is in the range [1, 3].; Each node in the input may have children but no grandchildren.; No two roots of trees have the same value.; All the trees in the input are valid BSTs.; 1 <= TreeNode.val <= 5 * 10^4.
+  - `CanMergeByHashMapIndex` [no role] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 ### Level projection
 
 - **[Binary Tree Level Order Traversal](../Problems/binary-tree-level-order-traversal.md)** (`binary-tree-level-order-traversal`)
