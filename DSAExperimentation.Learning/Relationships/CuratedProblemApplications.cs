@@ -231,6 +231,18 @@ using DSAExperimentation.LeetCode.Solutions.MatchsticksToSquare;
 using DSAExperimentation.LeetCode.Solutions.PathSumII;
 using DSAExperimentation.LeetCode.Solutions.TheNumberOfBeautifulSubsets;
 using DSAExperimentation.LeetCode.Solutions.UniquePathsIII;
+using DSAExperimentation.LeetCode.Solutions.BestTimeToBuyAndSellStockUsingStrategy;
+using DSAExperimentation.LeetCode.Solutions.CountPartitionsWithMaxMinDifferenceAtMostK;
+using DSAExperimentation.LeetCode.Solutions.FindConsecutiveIntegersFromADataStream;
+using DSAExperimentation.LeetCode.Solutions.MinimizeTheMaximumOfTwoArrays;
+using DSAExperimentation.LeetCode.Solutions.MinimumAbsoluteDifferenceBetweenElementsWithConstraint;
+using DSAExperimentation.LeetCode.Solutions.NthMagicalNumber;
+using DSAExperimentation.LeetCode.Solutions.PeakIndexInAMountainArray;
+using DSAExperimentation.LeetCode.Solutions.SearchA2DMatrix;
+using DSAExperimentation.LeetCode.Solutions.SearchInRotatedSortedArray;
+using DSAExperimentation.LeetCode.Solutions.SearchInRotatedSortedArrayII;
+using DSAExperimentation.LeetCode.Solutions.SlidingWindowMedian;
+using DSAExperimentation.LeetCode.Solutions.UglyNumberIII;
 using DSAExperimentation.LeetCode.Solutions.IPO;
 using DSAExperimentation.LeetCode.Solutions.KClosestPointsToOrigin;
 using DSAExperimentation.LeetCode.Solutions.KthLargestElement;
@@ -954,6 +966,42 @@ internal static class CuratedProblemApplications
 
     private const string UniquePathsIIISource =
         "DSAExperimentation.LeetCode.Solutions/UniquePathsIII/UniquePathsIIISolution.cs";
+
+    private const string StockUsingStrategySource =
+        "DSAExperimentation.LeetCode.Solutions/BestTimeToBuyAndSellStockUsingStrategy/BestTimeToBuyAndSellStockUsingStrategySolution.cs";
+
+    private const string ConsecutiveDataStreamSource =
+        "DSAExperimentation.LeetCode.Solutions/FindConsecutiveIntegersFromADataStream/FindConsecutiveIntegersFromADataStreamSolution.cs";
+
+    private const string SlidingWindowMedianSource =
+        "DSAExperimentation.LeetCode.Solutions/SlidingWindowMedian/SlidingWindowMedianSolution.cs";
+
+    private const string CountPartitionsMaxMinSource =
+        "DSAExperimentation.LeetCode.Solutions/CountPartitionsWithMaxMinDifferenceAtMostK/CountPartitionsWithMaxMinDifferenceAtMostKSolution.cs";
+
+    private const string MinAbsoluteDiffConstraintSource =
+        "DSAExperimentation.LeetCode.Solutions/MinimumAbsoluteDifferenceBetweenElementsWithConstraint/MinimumAbsoluteDifferenceBetweenElementsWithConstraintSolution.cs";
+
+    private const string SearchRotatedSortedSource =
+        "DSAExperimentation.LeetCode.Solutions/SearchInRotatedSortedArray/SearchInRotatedSortedArraySolution.cs";
+
+    private const string SearchRotatedSortedIISource =
+        "DSAExperimentation.LeetCode.Solutions/SearchInRotatedSortedArrayII/SearchInRotatedSortedArrayIISolution.cs";
+
+    private const string SearchA2DMatrixSource =
+        "DSAExperimentation.LeetCode.Solutions/SearchA2DMatrix/SearchA2DMatrixSolution.cs";
+
+    private const string PeakMountainSource =
+        "DSAExperimentation.LeetCode.Solutions/PeakIndexInAMountainArray/PeakIndexInAMountainArraySolution.cs";
+
+    private const string NthMagicalNumberSource =
+        "DSAExperimentation.LeetCode.Solutions/NthMagicalNumber/NthMagicalNumberSolution.cs";
+
+    private const string UglyNumberIIISource =
+        "DSAExperimentation.LeetCode.Solutions/UglyNumberIII/UglyNumberIIISolution.cs";
+
+    private const string MinimizeMaxTwoArraysSource =
+        "DSAExperimentation.LeetCode.Solutions/MinimizeTheMaximumOfTwoArrays/MinimizeTheMaximumOfTwoArraysSolution.cs";
 
     private const string HouseRobberIISource =
         "DSAExperimentation.LeetCode.Solutions/HouseRobberII/HouseRobberIISolution.cs";
@@ -2228,6 +2276,75 @@ internal static class CuratedProblemApplications
         EverySolution(
             (typeof(UniquePathsIIISolution), nameof(UniquePathsIIISolution.CountUniquePathsByBacktrackEngine)),
             UniquePathsIIISource),
+
+        Relationship.ReducesTo(
+            (typeof(BestTimeToBuyAndSellStockUsingStrategySolution),
+                nameof(BestTimeToBuyAndSellStockUsingStrategySolution.MaxProfitBySlidingWindowSum)),
+            typeof(SlidingWindowMaintenance),
+            SlidingWindowMaintenance.FixedSizeWindow,
+            StockUsingStrategySource),
+        Relationship.ReducesTo(
+            (typeof(FindConsecutiveIntegersFromADataStreamSolution),
+                nameof(FindConsecutiveIntegersFromADataStreamSolution.CreateByFixedWindow)),
+            typeof(SlidingWindowMaintenance),
+            SlidingWindowMaintenance.FixedSizeWindow,
+            ConsecutiveDataStreamSource),
+        Relationship.ReducesTo(
+            (typeof(SlidingWindowMedianSolution),
+                nameof(SlidingWindowMedianSolution.MedianSlidingWindowByTwoHeapsLazyDeletion)),
+            typeof(PriorityQueue),
+            PriorityQueue.LazyRemoval,
+            SlidingWindowMedianSource),
+        Relationship.ReducesTo(
+            (typeof(CountPartitionsWithMaxMinDifferenceAtMostKSolution),
+                nameof(CountPartitionsWithMaxMinDifferenceAtMostKSolution.CountPartitionsBySlidingWindowDeque)),
+            typeof(CandidateDominance),
+            CandidateDominance.PairedExtrema,
+            CountPartitionsMaxMinSource),
+        Relationship.ReducesTo(
+            (typeof(MinimumAbsoluteDifferenceBetweenElementsWithConstraintSolution),
+                nameof(MinimumAbsoluteDifferenceBetweenElementsWithConstraintSolution.MinAbsoluteDifferenceByBstSlidingWindow)),
+            typeof(OrderedSet),
+            OrderedSet.NearestValue,
+            MinAbsoluteDiffConstraintSource),
+        Relationship.ReducesTo(
+            (typeof(SearchInRotatedSortedArraySolution),
+                nameof(SearchInRotatedSortedArraySolution.SearchByBinarySearchPivotAndSlice)),
+            typeof(MonotoneBoundarySearch),
+            MonotoneBoundarySearch.ExplicitSortedSequence,
+            SearchRotatedSortedSource),
+        Relationship.ReducesTo(
+            (typeof(SearchInRotatedSortedArrayIISolution),
+                nameof(SearchInRotatedSortedArrayIISolution.HasTargetByTrimDuplicatesThenBinarySearch)),
+            typeof(MonotoneBoundarySearch),
+            MonotoneBoundarySearch.ExplicitSortedSequence,
+            SearchRotatedSortedIISource),
+        Relationship.ReducesTo(
+            (typeof(SearchA2DMatrixSolution), nameof(SearchA2DMatrixSolution.HasTargetByBinarySearch)),
+            typeof(MonotoneBoundarySearch),
+            MonotoneBoundarySearch.ExplicitSortedSequence,
+            SearchA2DMatrixSource),
+        Relationship.ReducesTo(
+            (typeof(PeakIndexInAMountainArraySolution), nameof(PeakIndexInAMountainArraySolution.PeakIndexByPredicateSearch)),
+            typeof(MonotoneBoundarySearch),
+            MonotoneBoundarySearch.UnimodalSlope,
+            PeakMountainSource),
+        Relationship.ReducesTo(
+            (typeof(NthMagicalNumberSolution), nameof(NthMagicalNumberSolution.NthMagicalNumberByBinarySearch)),
+            typeof(MonotoneBoundarySearch),
+            MonotoneBoundarySearch.ComputedFeasibility,
+            NthMagicalNumberSource),
+        Relationship.ReducesTo(
+            (typeof(UglyNumberIIISolution), nameof(UglyNumberIIISolution.NthUglyNumberByBinarySearch)),
+            typeof(MonotoneBoundarySearch),
+            MonotoneBoundarySearch.ComputedFeasibility,
+            UglyNumberIIISource),
+        Relationship.ReducesTo(
+            (typeof(MinimizeTheMaximumOfTwoArraysSolution),
+                nameof(MinimizeTheMaximumOfTwoArraysSolution.MinimizeSetByPredicateSearch)),
+            typeof(MonotoneBoundarySearch),
+            MonotoneBoundarySearch.ComputedFeasibility,
+            MinimizeMaxTwoArraysSource),
 
         Relationship.ReducesTo(
             (typeof(ReplaceWordsSolution), nameof(ReplaceWordsSolution.ReplaceByTrieWalk)),

@@ -20,6 +20,7 @@ internal static class SearchInRotatedSortedArraySolution
     // the arm BinarySearchPivotAndSlice has to beat.
     public static int SearchByLinearScan(int[] nums, int target) => Array.IndexOf(nums, target);
 
+    [StrategyRoles(StrategyRole.Reference)]
     public static int SearchByBinarySearchPivotAndSlice(int[] nums, int target)
     {
         if (nums.Length == 0)

@@ -21,6 +21,7 @@ internal static class SearchA2DMatrixSolution
 
     // MatrixSequence flattens the matrix into one sorted run; BinarySearch.Find
     // is then LeetCode's answer verbatim.
+    [StrategyRoles(StrategyRole.Reference)]
     public static bool HasTargetByBinarySearch(int[][] matrix, int target) =>
         BinarySearch.Find<int, MatrixSequence<int>>(new MatrixSequence<int>(matrix), target) is not null;
 }

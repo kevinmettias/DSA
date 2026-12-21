@@ -27,6 +27,7 @@ internal static class SearchInRotatedSortedArrayIISolution
     // arm HasTargetByTrimDuplicatesThenBinarySearch has to beat.
     public static bool HasTargetByLinearScan(int[] nums, int target) => Array.IndexOf(nums, target) >= 0;
 
+    [StrategyRoles(StrategyRole.Reference)]
     public static bool HasTargetByTrimDuplicatesThenBinarySearch(int[] nums, int target)
     {
         if (nums.Length == 0)

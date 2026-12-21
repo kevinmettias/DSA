@@ -162,9 +162,17 @@ strategies whose code reaches it, or both.
 
 ### Fixed-size window
 
+- **[Best Time to Buy and Sell Stock using Strategy](../Problems/best-time-to-buy-and-sell-stock-using-strategy.md)** (`best-time-to-buy-and-sell-stock-using-strategy`)
+  - constraints: 2 <= prices.length == strategy.length <= 10^5; 1 <= prices[i] <= 10^5; -1 <= strategy[i] <= 1; 2 <= k <= prices.length; k is even
+  - `MaxProfitBySlidingWindowSum` [no role] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 - **[Find All Anagrams in a String](../Problems/find-all-anagrams-in-a-string.md)** (`find-all-anagrams-in-a-string`)
   - constraints: 1 <= s.length, p.length <= 3 * 10^4; s and p consist of lowercase English letters.
   - `FindAnagramIndicesBySlidingWindow` [no role] — judged 102, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Find Consecutive Integers from a Data Stream](../Problems/find-consecutive-integers-from-a-data-stream.md)** (`find-consecutive-integers-from-a-data-stream`)
+  - constraints: 1 <= value, num <= 10^9; 1 <= k <= 10^5; At most 10^5 calls will be made to consec.
+  - `CreateByFixedWindow` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Permutation in String](../Problems/permutation-in-string.md)** (`permutation-in-string`)
   - constraints: 1 <= s1.length, s2.length <= 10^4; s1 and s2 consist of lowercase English letters.

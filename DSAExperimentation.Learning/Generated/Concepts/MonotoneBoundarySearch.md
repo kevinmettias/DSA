@@ -348,6 +348,18 @@ strategies whose code reaches it, or both.
   - `MinEatingSpeedByManualBisection` [Interview] — judged 95, differential 0, execution only 0, not applicable 0, skipped 20, failed 0
   - `MinEatingSpeedByPredicateSearch` [Composed] — judged 95, differential 0, execution only 0, not applicable 0, skipped 20, failed 0
 
+- **[Minimize the Maximum of Two Arrays](../Problems/minimize-the-maximum-of-two-arrays.md)** (`minimize-the-maximum-of-two-arrays`)
+  - constraints: 2 <= divisor1, divisor2 <= 10^5; 1 <= uniqueCnt1, uniqueCnt2 < 10^9; 2 <= uniqueCnt1 + uniqueCnt2 <= 10^9
+  - `MinimizeSetByPredicateSearch` [Reference] — judged 102, differential 0, execution only 0, not applicable 0, skipped 6, failed 0
+
+- **[Nth Magical Number](../Problems/nth-magical-number.md)** (`nth-magical-number`)
+  - constraints: 1 <= n <= 10^9; 2 <= a, b <= 4 * 10^4
+  - `NthMagicalNumberByBinarySearch` [Reference] — judged 81, differential 0, execution only 0, not applicable 0, skipped 23, failed 0
+
+- **[Ugly Number III](../Problems/ugly-number-iii.md)** (`ugly-number-iii`)
+  - constraints: 1 <= n, a, b, c <= 10^9; 1 <= a * b * c <= 10^18; It is guaranteed that the result will be in range [1, 2 * 10^9].
+  - `NthUglyNumberByBinarySearch` [Reference] — judged 121, differential 0, execution only 0, not applicable 0, skipped 12, failed 0
+
 ### Explicit sorted sequence
 
 - **[Find First and Last Position of Element in Sorted Array](../Problems/find-first-and-last-position-of-element-in-sorted-array.md)** (`find-first-and-last-position-of-element-in-sorted-array`)
@@ -360,6 +372,18 @@ strategies whose code reaches it, or both.
   - `SearchInsertByBinarySearchLowerBound` [Composed] — judged 113, differential 0, execution only 0, not applicable 0, skipped 4, failed 0
   - `SearchInsertByLinearScan` [Reference] — judged 113, differential 0, execution only 0, not applicable 0, skipped 4, failed 0
 
+- **[Search a 2D Matrix](../Problems/search-a-2d-matrix.md)** (`search-a-2d-matrix`)
+  - constraints: m == matrix.length; n == matrix[i].length; 1 <= m, n <= 100; -10^4 <= matrix[i][j], target <= 10^4
+  - `HasTargetByBinarySearch` [Reference] — judged 129, differential 0, execution only 0, not applicable 0, skipped 10, failed 0
+
+- **[Search in Rotated Sorted Array](../Problems/search-in-rotated-sorted-array.md)** (`search-in-rotated-sorted-array`)
+  - constraints: 1 <= nums.length <= 5000; -10^4 <= nums[i] <= 10^4; All values of nums are unique.; nums is an ascending array that is possibly rotated.; -10^4 <= target <= 10^4
+  - `SearchByBinarySearchPivotAndSlice` [Reference] — judged 122, differential 0, execution only 0, not applicable 0, skipped 9, failed 0
+
+- **[Search in Rotated Sorted Array II](../Problems/search-in-rotated-sorted-array-ii.md)** (`search-in-rotated-sorted-array-ii`)
+  - constraints: 1 <= nums.length <= 5000; -10^4 <= nums[i] <= 10^4; nums is guaranteed to be rotated at some pivot.; -10^4 <= target <= 10^4
+  - `HasTargetByTrimDuplicatesThenBinarySearch` [Reference] — judged 77, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 ### Implicit numeric range
 
 - **[First Bad Version](../Problems/first-bad-version.md)** (`first-bad-version`)
@@ -371,6 +395,12 @@ strategies whose code reaches it, or both.
   - constraints: 0 <= x <= 2^31 - 1
   - `RootByBinarySearch` [Composed] — judged 56, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
   - `RootByNewtonIteration` [Interview] — judged 56, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+### Unimodal slope
+
+- **[Peak Index in a Mountain Array](../Problems/peak-index-in-a-mountain-array.md)** (`peak-index-in-a-mountain-array`)
+  - constraints: 3 <= arr.length <= 10^5; 0 <= arr[i] <= 10^6; arr is guaranteed to be a mountain array.
+  - `PeakIndexByPredicateSearch` [Reference] — judged 76, differential 0, execution only 0, not applicable 0, skipped 6, failed 0
 
 ## Proposed applications
 

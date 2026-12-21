@@ -71,4 +71,13 @@ internal sealed record MonotoneBoundarySearch : Concept
         Title = "Composed feasibility",
         Change = "the feasibility test is itself an algorithm over the input, composed with the search as a subroutine",
     };
+
+    // The domain is an array whose adjacent comparison turns from rising to falling once at the
+    // peak, so each probe compares a cell with its right neighbour.
+    public static Variation UnimodalSlope { get; } = new()
+    {
+        Concept = typeof(MonotoneBoundarySearch),
+        Title = "Unimodal slope",
+        Change = "the array rises then falls once, so a midpoint comparison with its right neighbour says which side holds the peak",
+    };
 }

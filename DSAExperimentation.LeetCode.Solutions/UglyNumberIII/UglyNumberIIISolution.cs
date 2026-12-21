@@ -50,6 +50,7 @@ internal static class UglyNumberIIISolution
     // counting steps inside it. The window is long, as it can pass int long before the
     // answer does; the answer itself narrows back to int because LeetCode guarantees
     // it is at most 2 * 10^9.
+    [StrategyRoles(StrategyRole.Reference)]
     public static int NthUglyNumberByBinarySearch(
         int rank, int firstFactor, int secondFactor, int thirdFactor)
     {

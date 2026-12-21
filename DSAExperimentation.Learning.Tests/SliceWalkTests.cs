@@ -45,7 +45,7 @@ public sealed partial class SliceWalkTests
 
     private const string MaxDepthStrategyName = "MaxDepthByTreeMetrics";
 
-    private const int MonotoneVariationGroups = 4;
+    private const int MonotoneVariationGroups = 5;
 
     private static IReadOnlyList<string> MonotoneSlugs { get; } =
     [
@@ -123,7 +123,14 @@ public sealed partial class SliceWalkTests
                 ("first-bad-version", MonotoneBoundarySearch.ImplicitNumericRange),
                 ("koko-eating-bananas", MonotoneBoundarySearch.ComputedFeasibility),
                 ("capacity-to-ship-packages-within-d-days", MonotoneBoundarySearch.ComputedFeasibility),
-                ("split-array-largest-sum", MonotoneBoundarySearch.ComposedFeasibility)),
+                ("split-array-largest-sum", MonotoneBoundarySearch.ComposedFeasibility),
+                ("minimize-the-maximum-of-two-arrays", MonotoneBoundarySearch.ComputedFeasibility),
+                ("nth-magical-number", MonotoneBoundarySearch.ComputedFeasibility),
+                ("ugly-number-iii", MonotoneBoundarySearch.ComputedFeasibility),
+                ("search-a-2d-matrix", MonotoneBoundarySearch.ExplicitSortedSequence),
+                ("search-in-rotated-sorted-array", MonotoneBoundarySearch.ExplicitSortedSequence),
+                ("search-in-rotated-sorted-array-ii", MonotoneBoundarySearch.ExplicitSortedSequence),
+                ("peak-index-in-a-mountain-array", MonotoneBoundarySearch.UnimodalSlope)),
             ApplicationLinesOf(concept));
 
         AssertPageApplicationsAgreeWithTheCuration(concept);
@@ -313,6 +320,16 @@ public sealed partial class SliceWalkTests
             MonotoneSlugs.Concat(SlidingWindowSlugs)
                 .Append("finding-mk-average")
                 .Append("find-minimum-time-to-finish-all-jobs")
+                .Append("minimize-the-maximum-of-two-arrays")
+                .Append("nth-magical-number")
+                .Append("peak-index-in-a-mountain-array")
+                .Append("search-a-2d-matrix")
+                .Append("search-in-rotated-sorted-array")
+                .Append("search-in-rotated-sorted-array-ii")
+                .Append("ugly-number-iii")
+                .Append("best-time-to-buy-and-sell-stock-using-strategy")
+                .Append("find-consecutive-integers-from-a-data-stream")
+                .Append("minimum-absolute-difference-between-elements-with-constraint")
                 .Order(StringComparer.Ordinal)
                 .ToList(),
             SlugsIn(StudyPages.BlindPagePath(ConceptFamily.BoundaryMaintenance)));

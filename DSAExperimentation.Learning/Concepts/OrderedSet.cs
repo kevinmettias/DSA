@@ -34,6 +34,15 @@ internal sealed record OrderedSet : Concept
         Change = "the least and greatest members are read while any member, not only an extreme, may be inserted or removed",
     };
 
+    // The set answers the member nearest a query value, a predecessor or successor query found
+    // in one ordered descent, while members arrive incrementally.
+    public static Variation NearestValue { get; } = new()
+    {
+        Concept = typeof(OrderedSet),
+        Title = "Nearest value",
+        Change = "the set answers the member nearest a query value by one ordered descent while members arrive incrementally",
+    };
+
     // The static record (program S, S16): once the set stops changing it can be laid out as a sorted array and
     // searched by bisection, which drops the tree's nodes, links and rebalancing. The closest-nodes experiment
     // is the evidence: it flattens a search tree to its sorted order once and bisects it per query, against a

@@ -232,6 +232,12 @@ strategies whose code reaches it, or both.
 
 ## Problems
 
+### Nearest value
+
+- **[Minimum Absolute Difference Between Elements With Constraint](../Problems/minimum-absolute-difference-between-elements-with-constraint.md)** (`minimum-absolute-difference-between-elements-with-constraint`)
+  - constraints: 1 <= nums.length <= 10^5; 1 <= nums[i] <= 10^9; 0 <= x < nums.length
+  - `MinAbsoluteDifferenceByBstSlidingWindow` [no role] — judged 191, differential 0, execution only 0, not applicable 0, skipped 7, failed 0
+
 ### Order statistics
 
 - **[Finding MK Average](../Problems/finding-mk-average.md)** (`finding-mk-average`)

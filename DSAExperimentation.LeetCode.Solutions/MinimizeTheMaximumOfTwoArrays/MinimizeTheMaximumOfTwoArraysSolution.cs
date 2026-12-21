@@ -84,6 +84,7 @@ internal static class MinimizeTheMaximumOfTwoArraysSolution
     // over the baseline's own range, which at LC 2513's limits tops out at
     // 2 * 10^9 + 1, close enough to int.MaxValue that only the answer - at most
     // 2 * 10^9 - is narrowed back to LeetCode's int.
+    [StrategyRoles(StrategyRole.Reference)]
     public static int MinimizeSetByPredicateSearch(int divisor1, int divisor2, int uniqueCnt1, int uniqueCnt2)
     {
         var smallestFeasible = MonotonePredicateSearch.FirstTrue(

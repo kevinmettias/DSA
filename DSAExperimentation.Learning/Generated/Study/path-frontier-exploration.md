@@ -62,6 +62,7 @@ it keeps.
 
 ### Lazy removal
 
+- [Sliding Window Median](https://leetcode.com/problems/sliding-window-median/) · [study page](../Problems/sliding-window-median.md)
 - [The Skyline Problem](https://leetcode.com/problems/the-skyline-problem/) · [study page](../Problems/the-skyline-problem.md)
 
 ### Merged streams

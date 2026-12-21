@@ -257,6 +257,18 @@ using DSAExperimentation.LeetCode.Solutions.MatchsticksToSquare;
 using DSAExperimentation.LeetCode.Solutions.PathSumII;
 using DSAExperimentation.LeetCode.Solutions.TheNumberOfBeautifulSubsets;
 using DSAExperimentation.LeetCode.Solutions.UniquePathsIII;
+using DSAExperimentation.LeetCode.Solutions.BestTimeToBuyAndSellStockUsingStrategy;
+using DSAExperimentation.LeetCode.Solutions.CountPartitionsWithMaxMinDifferenceAtMostK;
+using DSAExperimentation.LeetCode.Solutions.FindConsecutiveIntegersFromADataStream;
+using DSAExperimentation.LeetCode.Solutions.MinimizeTheMaximumOfTwoArrays;
+using DSAExperimentation.LeetCode.Solutions.MinimumAbsoluteDifferenceBetweenElementsWithConstraint;
+using DSAExperimentation.LeetCode.Solutions.NthMagicalNumber;
+using DSAExperimentation.LeetCode.Solutions.PeakIndexInAMountainArray;
+using DSAExperimentation.LeetCode.Solutions.SearchA2DMatrix;
+using DSAExperimentation.LeetCode.Solutions.SearchInRotatedSortedArray;
+using DSAExperimentation.LeetCode.Solutions.SearchInRotatedSortedArrayII;
+using DSAExperimentation.LeetCode.Solutions.SlidingWindowMedian;
+using DSAExperimentation.LeetCode.Solutions.UglyNumberIII;
 
 namespace DSAExperimentation.Learning.Model;
 
@@ -340,6 +352,8 @@ internal static class ProblemSpecializations
         "Suffix indexing over one text or a collection of words";
     private const string ComponentDecompositionChain =
         "Graph component decomposition over reachability equivalence classes";
+    private const string OrderedSetQueryChain =
+        "Ordered-set membership and nearest-value queries over a dynamic set";
 
     private const string ComputationalModel = "Dependency evaluation";
     private const string MathematicalOperation = "Structural fold";
@@ -1696,6 +1710,90 @@ internal static class ProblemSpecializations
             "O(rows × cols × 4^k) time, O(k) space",
             "Each path is a sequence of adjacent unvisited cells, and choose and unchoose restore the covered set for sibling branches.",
             "Bitmask state DP over visited cells also counts paths; omitting the visited set would revisit cells repeatedly."),
+        SlidingWindowEntry(
+            typeof(BestTimeToBuyAndSellStockUsingStrategySolution),
+            "Fixed-length window maintains the original strategy contribution and the sell-half price sum",
+            "Maximize profit from overwriting one fixed-length window with hold-then-sell",
+            "O(n) time, O(1) space",
+            "Every candidate window has the same length and shifts by one position, so two running sums update in O(1) as the window slides.",
+            "Recomputing both halves per window is O(n × k); a prefix-sum array answers each window in O(1) too."),
+        SlidingWindowEntry(
+            typeof(FindConsecutiveIntegersFromADataStreamSolution),
+            "Fixed-size window of the last windowSize arrivals counts how many equal the target value",
+            "Answer whether the latest windowSize streamed integers all equal the target",
+            "O(1) per arrival, O(windowSize) space",
+            "A fixed-size window evicts one value and admits one value per arrival, so maintaining a match count answers each query in constant time.",
+            "Rescanning the retained history on each call is O(windowSize) per arrival; a ring buffer is an alternative storage."),
+        HeapEntry(
+            typeof(SlidingWindowMedianSolution),
+            "Balanced lower max-heap and upper min-heap; values leaving the window are marked stale and popped when they reach a root",
+            "Report the median of every fixed-size sliding window",
+            "O(n log k) time, O(k) space",
+            "The median sits between the two halves' roots, and lazy deletion removes window exits only when a stale value reaches a heap root.",
+            "Re-sorting each window is O(n k log k); a balanced multiset with rank queries gives O(n log k) too."),
+        CandidateDominanceEntry(
+            typeof(CountPartitionsWithMaxMinDifferenceAtMostKSolution),
+            "Maintain the segment window max and min with paired monotonic fronts; each r adds the prefix sum of dp values over valid starts",
+            "Count partitions whose every segment spread stays at most k",
+            "O(n) time, O(n) space",
+            "The leftmost valid segment start only advances as r grows, and paired fronts test max - min in O(1) while prefix sums aggregate dp.",
+            "Rescanning backwards from each right end is O(n^2); a balanced multiset gives an O(n log n) alternative."),
+        OrderedSetEntry(
+            typeof(MinimumAbsoluteDifferenceBetweenElementsWithConstraintSolution),
+            "Insert each partner as it becomes index-eligible and query the stored value nearest nums[j]",
+            "Minimize the value difference between elements at least the required index distance apart",
+            "O(n log n) time, O(n) space",
+            "Eligible partners grow by exactly one per step, and the nearest value in an ordered set is a predecessor or successor found in one descent.",
+            "Coordinate compression with a Fenwick tree also answers nearest; scanning every eligible partner is O(n^2)."),
+        BoundaryEntry(
+            typeof(SearchInRotatedSortedArraySolution),
+            "Locate the rotation pivot boundary, then lower-bound the target in the sorted slice",
+            "Search a rotated sorted array for a target index",
+            "O(log n) time, O(1) space",
+            "The rotated array is two sorted runs meeting at one pivot, so finding that boundary reduces the search to one sorted slice.",
+            "A linear scan is O(n); binary search directly with rotated midpoint comparisons also works in one pass."),
+        BoundaryEntry(
+            typeof(SearchInRotatedSortedArrayIISolution),
+            "Trim equal endpoints before each rotated-array midpoint decision",
+            "Search a rotated sorted array that may contain duplicates",
+            "O(log n) average, O(n) worst-case time, O(1) space",
+            "Duplicates at both ends hide which side is sorted, so trimming equal ends restores the monotone decision at each probe.",
+            "A linear scan handles duplicates in O(n); searching with a pivot still degrades to O(n) with duplicates."),
+        BoundaryEntry(
+            typeof(SearchA2DMatrixSolution),
+            "Treat the row-major matrix as one sorted sequence and lower-bound the target by flat index",
+            "Decide whether a row-and-column sorted matrix contains a target",
+            "O(log(rows × cols)) time, O(1) space",
+            "Rows finish below the next row's start, so the matrix flattens into one sorted sequence and one boundary search suffices.",
+            "Staircase search from the top-right corner is O(rows + cols); scanning every row is O(rows × cols)."),
+        BoundaryEntry(
+            typeof(PeakIndexInAMountainArraySolution),
+            "Find the boundary where mountain[i] < mountain[i + 1] turns false",
+            "Find the peak index of a strictly unimodal mountain array",
+            "O(log n) time, O(1) space",
+            "The slope comparison is monotone across a mountain array, so probing the midpoint tells which side holds the peak.",
+            "A linear scan is O(n); ternary search also finds the peak but with more comparisons."),
+        BoundaryEntry(
+            typeof(NthMagicalNumberSolution),
+            "Smallest x with floor(x / a) + floor(x / b) - floor(x / lcm(a, b)) at least n",
+            "Find the n-th number divisible by either factor",
+            "O(log n) time, O(1) space",
+            "The count of multiples up to x is monotone in x, so binary search finds the first x whose count reaches n.",
+            "Generating multiples with a merge heap is O(n log 2); count scan increments until reaching rank in O(n)."),
+        BoundaryEntry(
+            typeof(UglyNumberIIISolution),
+            "Smallest x with inclusion-exclusion count of multiples of a, b, or c at least n",
+            "Find the n-th positive integer divisible by at least one of three factors",
+            "O(log n) time, O(1) space",
+            "The inclusion-exclusion count of multiples up to x is monotone, so binary search locates the first x with count at least n.",
+            "Iterating multiples with a heap is O(n log 3); direct counting scan increments one by one in O(n)."),
+        BoundaryEntry(
+            typeof(MinimizeTheMaximumOfTwoArraysSolution),
+            "Smallest maximum value x whose numbers can supply uniqueCnt1 values not divisible by divisor1 and uniqueCnt2 not divisible by divisor2",
+            "Minimize the largest number used to supply two disjoint sets with divisibility restrictions",
+            "O(log n) time, O(1) space",
+            "Feasibility is monotone in the candidate maximum x: any solution valid at one limit remains valid at every larger limit.",
+            "Manual bisection repeats the same check; constructive allocation fails without searching the maximum."),
     ];
 
     internal static ProblemSpecialization? Of(Type solutionType) =>
@@ -2026,6 +2124,30 @@ internal static class ProblemSpecializations
             "Multi-root traversal or one Tarjan pass labeling components",
             "Per-start walks recomputing component structure, pairwise reachability matrix, repeated flood fills",
             "DFS/BFS components or Tarjan SCC",
+            complexity,
+            change,
+            whyTheStructureFits,
+            alternativesAndMismatches);
+
+    private static ProblemSpecialization OrderedSetEntry(
+        Type solutionType,
+        string algebra,
+        string change,
+        string complexity,
+        string whyTheStructureFits,
+        string alternativesAndMismatches) =>
+        new(
+            solutionType,
+            OrderedSetQueryChain,
+            "Ordered membership maintenance",
+            "Predecessor and successor lookup",
+            "Dynamic set under a total order",
+            "Elements arrive incrementally and stay ordered by value",
+            algebra,
+            "Self-balancing binary search tree",
+            "Insert eligible values as they arrive and descend to the nearest leaf candidate",
+            "Per-query linear scan of eligible values, repeated sorting",
+            "Ordered set insert plus predecessor or successor search",
             complexity,
             change,
             whyTheStructureFits,

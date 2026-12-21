@@ -261,6 +261,10 @@ strategies whose code reaches it, or both.
 
 ### Lazy removal
 
+- **[Sliding Window Median](../Problems/sliding-window-median.md)** (`sliding-window-median`)
+  - constraints: 1 <= k <= nums.length <= 10^5; -2^31 <= nums[i] <= 2^31 - 1
+  - `MedianSlidingWindowByTwoHeapsLazyDeletion` [no role] — judged 112, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 - **[The Skyline Problem](../Problems/the-skyline-problem.md)** (`the-skyline-problem`)
   - constraints: 1 <= buildings.length <= 10^4; 0 <= lefti < righti <= 2^31 - 1; 1 <= heighti <= 2^31 - 1; buildings is sorted by lefti in non-decreasing order.
   - `GetSkylineBySweepLineHeap` [no role] — judged 84, differential 0, execution only 0, not applicable 0, skipped 16, failed 0

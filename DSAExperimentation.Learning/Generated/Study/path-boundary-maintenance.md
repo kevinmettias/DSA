@@ -31,18 +31,32 @@ the rule or the sweep it names.
 - [Capacity To Ship Packages Within D Days](https://leetcode.com/problems/capacity-to-ship-packages-within-d-days/) · [study page](../Problems/capacity-to-ship-packages-within-d-days.md)
 - [Find Minimum Time to Finish All Jobs](https://leetcode.com/problems/find-minimum-time-to-finish-all-jobs/) · [study page](../Problems/find-minimum-time-to-finish-all-jobs.md)
 - [Koko Eating Bananas](https://leetcode.com/problems/koko-eating-bananas/) · [study page](../Problems/koko-eating-bananas.md)
+- [Minimize the Maximum of Two Arrays](https://leetcode.com/problems/minimize-the-maximum-of-two-arrays/) · [study page](../Problems/minimize-the-maximum-of-two-arrays.md)
+- [Nth Magical Number](https://leetcode.com/problems/nth-magical-number/) · [study page](../Problems/nth-magical-number.md)
+- [Ugly Number III](https://leetcode.com/problems/ugly-number-iii/) · [study page](../Problems/ugly-number-iii.md)
 
 ### Explicit sorted sequence
 
 - [Find First and Last Position of Element in Sorted Array](https://leetcode.com/problems/find-first-and-last-position-of-element-in-sorted-array/) · [study page](../Problems/find-first-and-last-position-of-element-in-sorted-array.md)
 - [Search Insert Position](https://leetcode.com/problems/search-insert-position/) · [study page](../Problems/search-insert-position.md)
+- [Search a 2D Matrix](https://leetcode.com/problems/search-a-2d-matrix/) · [study page](../Problems/search-a-2d-matrix.md)
+- [Search in Rotated Sorted Array](https://leetcode.com/problems/search-in-rotated-sorted-array/) · [study page](../Problems/search-in-rotated-sorted-array.md)
+- [Search in Rotated Sorted Array II](https://leetcode.com/problems/search-in-rotated-sorted-array-ii/) · [study page](../Problems/search-in-rotated-sorted-array-ii.md)
 
 ### Implicit numeric range
 
 - [First Bad Version](https://leetcode.com/problems/first-bad-version/) · [study page](../Problems/first-bad-version.md)
 - [Sqrt(x)](https://leetcode.com/problems/sqrtx/) · [study page](../Problems/sqrtx.md)
 
+### Unimodal slope
+
+- [Peak Index in a Mountain Array](https://leetcode.com/problems/peak-index-in-a-mountain-array/) · [study page](../Problems/peak-index-in-a-mountain-array.md)
+
 ## [Ordered set](../Concepts/OrderedSet.md)
+
+### Nearest value
+
+- [Minimum Absolute Difference Between Elements With Constraint](https://leetcode.com/problems/minimum-absolute-difference-between-elements-with-constraint/) · [study page](../Problems/minimum-absolute-difference-between-elements-with-constraint.md)
 
 ### Order statistics
 
@@ -68,7 +82,9 @@ the rule or the sweep it names.
 
 ### Fixed-size window
 
+- [Best Time to Buy and Sell Stock using Strategy](https://leetcode.com/problems/best-time-to-buy-and-sell-stock-using-strategy/) · [study page](../Problems/best-time-to-buy-and-sell-stock-using-strategy.md)
 - [Find All Anagrams in a String](https://leetcode.com/problems/find-all-anagrams-in-a-string/) · [study page](../Problems/find-all-anagrams-in-a-string.md)
+- [Find Consecutive Integers from a Data Stream](https://leetcode.com/problems/find-consecutive-integers-from-a-data-stream/) · [study page](../Problems/find-consecutive-integers-from-a-data-stream.md)
 - [Permutation in String](https://leetcode.com/problems/permutation-in-string/) · [study page](../Problems/permutation-in-string.md)
 
 ### Longest window

@@ -44,6 +44,7 @@ internal static class NthMagicalNumberSolution
     // bounded before the first probe, and FirstTrue spends O(log(answer)) counting
     // steps inside it. That bound reaches 4 * 10^13 at LeetCode's limits, so the window
     // is searched in long and only the reduced answer comes back as an int.
+    [StrategyRoles(StrategyRole.Reference)]
     public static int NthMagicalNumberByBinarySearch(int rank, int firstFactor, int secondFactor)
     {
         var lcm = LeastCommonMultiple.Of((long)firstFactor, secondFactor);

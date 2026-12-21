@@ -171,6 +171,10 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= nums.length <= 10^5; 1 <= nums[i] <= 10^9
   - `CountContinuousSubarraysByMonotonicDeques` [no role] — judged 191, differential 0, execution only 0, not applicable 0, skipped 12, failed 0
 
+- **[Count Partitions With Max-Min Difference at Most K](../Problems/count-partitions-with-max-min-difference-at-most-k.md)** (`count-partitions-with-max-min-difference-at-most-k`)
+  - constraints: 2 <= nums.length <= 5 * 10^4; 1 <= nums[i] <= 10^9; 0 <= k <= 10^9
+  - `CountPartitionsBySlidingWindowDeque` [no role] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 - **[Longest Continuous Subarray With Absolute Diff Less Than or Equal to Limit](../Problems/longest-continuous-subarray-with-absolute-diff-less-than-or-equal-to-limit.md)** (`longest-continuous-subarray-with-absolute-diff-less-than-or-equal-to-limit`)
   - constraints: 1 <= nums.length <= 10^5; 1 <= nums[i] <= 10^9; 0 <= limit <= 10^9
   - `LongestSubarrayByMonotonicDeques` [no role] — judged 174, differential 0, execution only 0, not applicable 0, skipped 6, failed 0

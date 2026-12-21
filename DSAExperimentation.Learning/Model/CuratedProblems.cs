@@ -231,6 +231,18 @@ using DSAExperimentation.LeetCode.Solutions.MatchsticksToSquare;
 using DSAExperimentation.LeetCode.Solutions.PathSumII;
 using DSAExperimentation.LeetCode.Solutions.TheNumberOfBeautifulSubsets;
 using DSAExperimentation.LeetCode.Solutions.UniquePathsIII;
+using DSAExperimentation.LeetCode.Solutions.BestTimeToBuyAndSellStockUsingStrategy;
+using DSAExperimentation.LeetCode.Solutions.CountPartitionsWithMaxMinDifferenceAtMostK;
+using DSAExperimentation.LeetCode.Solutions.FindConsecutiveIntegersFromADataStream;
+using DSAExperimentation.LeetCode.Solutions.MinimizeTheMaximumOfTwoArrays;
+using DSAExperimentation.LeetCode.Solutions.MinimumAbsoluteDifferenceBetweenElementsWithConstraint;
+using DSAExperimentation.LeetCode.Solutions.NthMagicalNumber;
+using DSAExperimentation.LeetCode.Solutions.PeakIndexInAMountainArray;
+using DSAExperimentation.LeetCode.Solutions.SearchA2DMatrix;
+using DSAExperimentation.LeetCode.Solutions.SearchInRotatedSortedArray;
+using DSAExperimentation.LeetCode.Solutions.SearchInRotatedSortedArrayII;
+using DSAExperimentation.LeetCode.Solutions.SlidingWindowMedian;
+using DSAExperimentation.LeetCode.Solutions.UglyNumberIII;
 using DSAExperimentation.LeetCode.Solutions.IPO;
 using DSAExperimentation.LeetCode.Solutions.KClosestPointsToOrigin;
 using DSAExperimentation.LeetCode.Solutions.KthLargestElement;
@@ -505,5 +517,17 @@ internal static class CuratedProblems
         typeof(ExpressionAddOperatorsSolution),
         typeof(TheNumberOfBeautifulSubsetsSolution),
         typeof(UniquePathsIIISolution),
+        typeof(BestTimeToBuyAndSellStockUsingStrategySolution),
+        typeof(FindConsecutiveIntegersFromADataStreamSolution),
+        typeof(SlidingWindowMedianSolution),
+        typeof(CountPartitionsWithMaxMinDifferenceAtMostKSolution),
+        typeof(MinimumAbsoluteDifferenceBetweenElementsWithConstraintSolution),
+        typeof(SearchInRotatedSortedArraySolution),
+        typeof(SearchInRotatedSortedArrayIISolution),
+        typeof(SearchA2DMatrixSolution),
+        typeof(PeakIndexInAMountainArraySolution),
+        typeof(NthMagicalNumberSolution),
+        typeof(UglyNumberIIISolution),
+        typeof(MinimizeTheMaximumOfTwoArraysSolution),
     ];
 }

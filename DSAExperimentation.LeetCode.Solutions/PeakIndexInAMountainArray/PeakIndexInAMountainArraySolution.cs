@@ -32,6 +32,7 @@ internal static class PeakIndexInAMountainArraySolution
 
     // O(log n): MonotonePredicateSearch.FirstTrue over every index that has a
     // successor to step down to - all but the last.
+    [StrategyRoles(StrategyRole.Reference)]
     public static int PeakIndexByPredicateSearch(int[] mountain) =>
         MonotonePredicateSearch.FirstTrue(0, mountain.Length - 2, new StepIsDownhill(mountain));
 
