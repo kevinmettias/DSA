@@ -1188,6 +1188,32 @@ internal static class ProblemSpecializations
         "Graph component decomposition over reachability equivalence classes";
     private const string OrderedSetQueryChain =
         "Ordered-set membership and nearest-value queries over a dynamic set";
+    private const string LinkedListChain =
+        "Linked-list traversal and pointer manipulation";
+    private const string CollectionLookupChain =
+        "Hash-backed membership and frequency lookup";
+    private const string SortingChain =
+        "Sorting and ordered traversal over a finite sequence";
+    private const string MatrixGridChain =
+        "Two-dimensional grid traversal and coordinate processing";
+    private const string GeometryChain =
+        "Geometric predicate and measurement over coordinates";
+    private const string DataStructureChain =
+        "Stateful data-structure operation maintenance";
+    private const string SimulationChain =
+        "Sequential state-machine simulation";
+    private const string IntegerArithmeticChain =
+        "Bounded integer arithmetic and enumeration";
+    private const string StringScanChain =
+        "Character-sequence scanning and parsing";
+    private const string TreeTraversalChain =
+        "Rooted binary-tree path traversal";
+    private const string RandomizedChain =
+        "Randomized uniform sampling and permutation";
+    private const string LinearScanChain =
+        "Single-pass sequence scan with running state";
+    private const string OrderedSearchChain =
+        "Binary search over a monotone ordered domain";
 
     private const string ComputationalModel = "Dependency evaluation";
     private const string MathematicalOperation = "Structural fold";
@@ -6768,7 +6794,7 @@ internal static class ProblemSpecializations
             "O(log n) time per operation, O(n) space",
             "Every released number is below the counter, so the min-heap's root or the fresh counter value is always the next smallest, and the flag array rejects duplicate releases.",
             "A linear scan of a list of added-back numbers finds the minimum in O(n) per pop and checks membership in O(n)."),
-        CandidateDominanceEntry(
+        SortingEntry(
             typeof(WiggleSortIISolution),
             "Sort a copy, then place the reversed lower half at even indices and the reversed upper half at odd indices to satisfy alternating strict inequalities",
             "Rearrange an array in place so adjacent elements alternate strictly less and greater",
@@ -6971,14 +6997,14 @@ internal static class ProblemSpecializations
             typeof(SuperPowSolution),
             "Fold each exponent digit using result = result^10 * base^digit mod 1337, computing each small power by repeated squaring",
             "Compute base raised to an arbitrarily long digit-by-digit exponent modulo 1337"),
-        CandidateDominanceEntry(
+        StringScanEntry(
             typeof(ValidPalindromeSolution),
             "Close two pointers from both ends, skipping non-alphanumeric characters, and compare characters case-insensitively until they meet",
             "Decide whether a string reads the same forwards and backwards ignoring non-alphanumeric characters and case",
             "O(n) time, O(1) space",
             "A palindrome is exactly a sequence whose mirrored characters match, so two pointers test every mirror pair while skipping ignored characters and using no copied string.",
             "Building a normalized copy and reversing it uses O(n) extra space but has simpler character filtering."),
-        CandidateDominanceEntry(
+        StringScanEntry(
             typeof(ValidPalindromeIISolution),
             "Close two pointers from both ends until the first mismatch, then retry inward after skipping either the left or the right character",
             "Decide whether deleting at most one character makes a string a palindrome",
@@ -7006,7 +7032,7 @@ internal static class ProblemSpecializations
             "O(n^2) expected time due to segment string building, O(total segments) space",
             "A segment closes exactly when its full text is new among completed segments, so a growing current segment and a set of seen segments reproduce the partition greedily.",
             "Scanning all earlier segments for equality is slower than hash-set membership; a trie could avoid rebuilding segment strings incrementally."),
-        CandidateDominanceEntry(
+        LinkedListEntry(
             typeof(MergeTwoSortedListsSolution),
             "Walk both sorted lists, splice the smaller head onto the result tail behind a dummy head, and attach whichever list remains at the end",
             "Merge two sorted singly linked lists into one sorted list reusing existing nodes",
@@ -7035,56 +7061,56 @@ internal static class ProblemSpecializations
             "O(n^2) expected time, O(n^2) space",
             "A trapezoid's parallel sides are two segments with equal canonical slope on different lines, so maintaining running counts per slope, line, slope-length, and line-length identifies trapezoids and corrects parallelogram double counting.",
             "Testing every four-point subset is O(n^4); brute geometry checks with floating slopes lose exactness, so canonical integer directions are required."),
-        CandidateDominanceEntry(
+        LinearScanEntry(
             typeof(MoveZeroesSolution),
             "Advance a write pointer for the next non-zero and swap every non-zero found by the read scan into it, preserving non-zero order",
             "Move all zeroes to the end while preserving the order of non-zero elements",
             "O(n) time, O(1) space",
             "Every non-zero encountered belongs at the next write position, so swapping it forward compacts non-zeros to the front while zeros naturally fill the tail.",
             "Scanning forward for the next non-zero after each zero is O(n^2) when zeros cluster at the front."),
-        CandidateDominanceEntry(
+        LinearScanEntry(
             typeof(RemoveDuplicatesFromSortedArraySolution),
             "Read through the sorted array while writing each value that differs from the previous kept value at the next write cursor",
             "Remove duplicates from a sorted array in place and return the new length",
             "O(n) time, O(1) space",
             "In sorted order equal values are adjacent, so comparing each value with the last kept value decides uniqueness and compacts distinct values into the prefix.",
             "LINQ Distinct copies a fresh array and overwrites the input; per-element uniqueness rescan is unnecessary once values are sorted."),
-        CandidateDominanceEntry(
+        LinearScanEntry(
             typeof(RemoveDuplicatesFromSortedArrayIISolution),
             "Read through the sorted array while writing each value that appears fewer than twice among the kept values, tracking the last two written positions",
             "Remove duplicates from a sorted array so each value occurs at most twice in place",
             "O(n) time, O(1) space",
             "Since equal values are adjacent, a value may be written whenever the position two slots back differs or the write prefix is shorter than two.",
             "Grouping values and copying at most two back is another linear pass; general sorting followed by filtering adds unnecessary allocations."),
-        CandidateDominanceEntry(
+        LinkedListEntry(
             typeof(RemoveDuplicatesFromSortedListSolution),
             "Walk the sorted list comparing each node with its successor; bypass the successor whenever the two values match",
             "Remove duplicate values from a sorted linked list, keeping one copy of each",
             "O(n) time, O(1) space",
             "Equal values are adjacent in a sorted list, so relinking the current node past its equal successor deletes each duplicate in one traversal.",
             "Extracting values into a filtered array and rebuilding allocates new nodes; repeated full scans are quadratic."),
-        CandidateDominanceEntry(
+        LinkedListEntry(
             typeof(RemoveDuplicatesFromSortedListIISolution),
             "Use previous/current pointers; when a run of equal values is detected, skip the entire run by linking previous past it",
             "Remove all nodes from a sorted linked list whose value occurs more than once",
             "O(n) time, O(1) space",
             "Sorted equal values form contiguous runs, so advance one pointer past the run and bypass all of it when the run length exceeds one.",
             "Grouping values in an array copies the list; deleting duplicates individually would wrongly retain one copy."),
-        CandidateDominanceEntry(
+        LinkedListEntry(
             typeof(RemoveLinkedListElementsSolution),
             "Place a dummy head before the list and walk with a previous pointer, bypassing every node whose value matches the target",
             "Remove all nodes with a given value from a linked list",
             "O(n) time, O(1) space",
             "The dummy head makes head deletion identical to interior deletion, so relinking previous past each matching node filters the list in one pass.",
             "Copying all values into an array and rebuilding a new list uses O(n) extra space."),
-        CandidateDominanceEntry(
+        LinkedListEntry(
             typeof(DeleteNodeInALinkedListSolution),
             "Copy the next node's value into the given node and relink past the next node, making the given node indistinguishable from removed",
             "Delete a named non-tail node in a singly linked list without access to its head",
             "O(1) time, O(1) space",
             "Without a predecessor pointer the node's address cannot be unlinked, but shifting its successor's value left and dropping that successor yields the same list contents.",
             "Traversing from the head is impossible from the given signature; swapping values with a later node is the only in-place option."),
-        CandidateDominanceEntry(
+        LinearScanEntry(
             typeof(SortColorsSolution),
             "Maintain low, scan, and high pointers; swap 0s to the low region, 2s to the high region, and let 1s settle in the middle",
             "Sort an array of 0s, 1s, and 2s in place in one pass",
@@ -7117,84 +7143,84 @@ internal static class ProblemSpecializations
             "O(n × stepSize) time, O(n) space",
             "Rotating the queue by one per counted friend aligns the next eliminated friend at the front, so dequeuing once eliminates it and resumes counting from the next survivor.",
             "List removal shifts the tail and costs O(n^2); the Josephus recurrence computes the survivor in O(n) without simulating the circle."),
-        CandidateDominanceEntry(
+        LinkedListEntry(
             typeof(ReverseLinkedListSolution),
             "Walk previous/current/next pointers, rewiring each current node's Next to the previous node before advancing",
             "Reverse a singly linked list in place",
             "O(n) time, O(1) space",
             "Reversing a list is one linear pointer walk because each node only needs its successor saved before its link points backward.",
             "Recursion uses O(n) call stack; copying values into an array and rebuilding allocates a second list."),
-        CandidateDominanceEntry(
+        LinkedListEntry(
             typeof(ReverseLinkedListIISolution),
             "Use a dummy head to reach the node before position left, then repeatedly move the next node to the front of the reversed segment until position right",
             "Reverse the segment of a linked list between positions left and right",
             "O(n) time, O(1) space",
             "Head insertion within the fixed segment reverses it locally while leaving outside links untouched, requiring only one predecessor node.",
             "Materializing the list into an array, reversing the slice, and rebuilding is easy but uses O(n) extra space."),
-        CandidateDominanceEntry(
+        LinkedListEntry(
             typeof(SwapNodesInPairsSolution),
             "Behind a dummy head, rewire each pair's two nodes and the previous tail to swap them, then advance by two",
             "Swap every two adjacent nodes of a linked list and return its head",
             "O(n) time, O(1) space",
             "Pairs are disjoint, so rewiring three links per pair while advancing the tail visits every node once and needs no array.",
             "Array round-tripping allocates and copies every value; recursion uses stack frames for each pair."),
-        CandidateDominanceEntry(
+        LinkedListEntry(
             typeof(ReverseNodesInKGroupSolution),
             "For each run of k remaining nodes, reverse the group's links in place and connect it to the previous tail, leaving fewer than k trailing nodes unchanged",
             "Reverse every consecutive group of k nodes in a linked list",
             "O(n) time, O(1) space",
             "Each full k-node group can be reverse-wired locally with the preceding tail and the group's former head linking to the next group.",
             "Copying values into an array and reversing each slice simplifies indexing but allocates O(n) memory."),
-        CandidateDominanceEntry(
+        LinkedListEntry(
             typeof(ReverseNodesInEvenLengthGroupsSolution),
             "Walk consecutive groups of lengths 1, 2, 3, ...; count each group's actual nodes and reverse only even-length groups by rewiring pointers",
             "Reverse every even-length consecutive group in a linked list, where group sizes increase by one",
             "O(n) time, O(1) extra space",
             "Each group's true length is the minimum of its declared index and the remaining nodes, and only that length's parity decides whether pointer reversal runs.",
             "Materializing node values into an array makes group boundaries explicit but uses O(n) space."),
-        CandidateDominanceEntry(
+        LinkedListEntry(
             typeof(PartitionListSolution),
             "Thread each visited node onto one of two chains depending on whether its value is below the pivot, then concatenate before-chain to after-chain",
             "Partition a linked list around a value while preserving relative order on each side",
             "O(n) time, O(1) space",
             "A single walk onto two dummy-headed chains preserves order within each side, and splicing the two chains yields the required stable partition.",
             "Copying into two filtered arrays and rebuilding allocates new nodes and O(n) space."),
-        CandidateDominanceEntry(
+        LinkedListEntry(
             typeof(OddEvenLinkedListSolution),
             "Maintain separate odd and even cursors over the original nodes, relinking each parity chain in place, then attach the even chain after the odd tail",
             "Group nodes at odd indices before nodes at even indices preserving relative order",
             "O(n) time, O(1) space",
             "Indices alternate between the two chains as the walk advances, so relinking two cursors separates parity groups without allocation.",
             "Buffering values into two lists and rebuilding a new list uses O(n) space."),
-        CandidateDominanceEntry(
+        LinkedListEntry(
             typeof(ReorderListSolution),
             "Find the midpoint with slow/fast pointers, reverse the second half in place, break the link, and interleave the two halves one node at a time",
             "Reorder a linked list as first, last, second, second-last, and so on",
             "O(n) time, O(1) space",
             "Interleaving the first half forward with the reversed second half naturally yields the alternating end-to-middle order using the existing nodes.",
             "Collecting nodes in a deque or array makes interleaving trivial but uses O(n) extra space."),
-        CandidateDominanceEntry(
+        LinkedListEntry(
             typeof(RemoveNthNodeFromEndOfListSolution),
             "Place a dummy head and advance a lead pointer n+1 steps ahead, then move both pointers together until the lead reaches the end and bypass the trail's next node",
             "Remove the n-th node from the end of a linked list and return the head",
             "O(n) time, O(1) space",
             "Maintaining a fixed gap of n+1 links between lead and trail places the trail exactly one node before the target when the lead reaches null.",
             "Materializing values into an array lets indexing remove the node directly but uses O(n) space; two full passes are also O(n) but traverse twice."),
-        CandidateDominanceEntry(
+        LinkedListEntry(
             typeof(MiddleOfTheLinkedListSolution),
             "Advance a fast pointer two steps for each slow pointer step; when fast reaches the end, slow is at the middle node",
             "Find the middle node of a singly linked list",
             "O(n) time, O(1) space",
             "Relative speed two makes the slow pointer cover half the list exactly when the fast pointer covers all of it.",
             "Counting the length first and walking half the distance is another O(n) pass; an array copy uses O(n) space."),
-        CandidateDominanceEntry(
+        LinkedListEntry(
             typeof(PalindromeLinkedListSolution),
             "Find the midpoint with fast/slow pointers, reverse the second half by pointer rewiring, compare the two halves, then reverse the second half back to restore the list",
             "Decide whether a singly linked list reads the same forwards and backwards",
             "O(n) time, O(1) space",
             "Once the second half is reversed, comparing from the head and the reversed midpoint checks mirrored pairs; restoring the links keeps the input unchanged.",
             "Pushing all values onto a stack and comparing popped values uses O(n) extra space; copying to an array makes random comparison easy but also uses O(n)."),
-        CandidateDominanceEntry(
+        LinkedListEntry(
             typeof(RotateListSolution),
             "Compute the list length and effective rotation k mod n, find the new tail, link the old tail back to the head, and break the new tail's link",
             "Rotate a linked list to the right by k positions",
@@ -7270,14 +7296,14 @@ internal static class ProblemSpecializations
             "O(n) time, O(alphabet) space",
             "A frequency tally over the whole string lets a second left-to-right scan identify the earliest character whose total count is one.",
             "Rescanning the rest of the string for each candidate character is O(n^2); sorting characters loses original index order."),
-        CandidateDominanceEntry(
+        SortingEntry(
             typeof(HIndexSolution),
             "Sort citation counts ascending and scan from the most-cited paper down, tracking how many papers meet the current citation count and stopping when it falls short",
             "Find the largest h such that at least h papers have at least h citations",
             "O(n log n) time, O(n) space",
             "In sorted order, the number of papers with at least x citations is a suffix length, so the crossing of citation value and suffix length yields the h-index.",
             "Scanning every candidate h and recounting citations is O(n^2); a counting-sort bucket array answers in O(n) without comparison sorting."),
-        CandidateDominanceEntry(
+        LinkedListEntry(
             typeof(InsertionSortListSolution),
             "Maintain a dummy-headed sorted prefix; for each unsorted node, walk the sorted chain to its insertion point and splice the node after its predecessor",
             "Sort a singly linked list using insertion sort by relinking nodes in place",
@@ -7305,35 +7331,35 @@ internal static class ProblemSpecializations
             "O(total characters) expected time, O(distinct words) space",
             "Normalizing words and counting them in a frequency map answers frequency queries in expected constant time, while a banned set filters disallowed words during the same pass.",
             "Sorting all tokens by frequency costs O(n log n); rescanning the token list for each candidate word is quadratic."),
-        CandidateDominanceEntry(
+        CollectionLookupEntry(
             typeof(TwoSumSolution),
             "Scan the array once, probing a hash map for the complement of the current value before inserting current value and index",
             "Find two indices whose values sum to a target",
             "O(n) expected time, O(n) space",
             "Before inserting each candidate, a lookup of target minus current value finds any earlier partner in constant expected time, so every pair is considered once.",
             "Comparing every pair is O(n^2); sorting values with indices and using two pointers is O(n log n) but loses original order."),
-        CandidateDominanceEntry(
+        CollectionLookupEntry(
             typeof(ContainsDuplicateSolution),
             "Insert each value into a hash set and return true as soon as insertion reports that the value was already present",
             "Decide whether any value appears more than once in an array",
             "O(n) expected time, O(n) space",
             "A duplicate exists exactly when set insertion fails for some arriving value, so a membership probe per element decides uniqueness in one pass.",
             "Sorting the array and checking adjacent equal values is O(n log n); pairwise comparison is O(n^2)."),
-        CandidateDominanceEntry(
+        SortingEntry(
             typeof(HeightCheckerSolution),
             "Sort a copy of the heights and count indices where the original array differs from the sorted expectation",
             "Count how many students stand at a height different from the sorted non-decreasing order",
             "O(n log n) time, O(n) space",
             "Sorting gives the unique expected lineup by rank, so a single parallel scan counts every position out of order.",
             "Insertion sort baseline is O(n^2); counting sort over height frequencies could answer in O(n) for bounded heights."),
-        CandidateDominanceEntry(
+        SortingEntry(
             typeof(RelativeSortArraySolution),
             "Build a rank table assigning each arr2 value its order index, then sort arr1 by rank with unranked values sorted ascending afterward",
             "Sort arr1 relative to the order given by arr2 with remaining values ascending",
             "O(n log n + m) time, O(n + m) space",
             "Giving ranked values their position in arr2 and unranked values a sentinel rank turns relative ordering into a single comparison sort key.",
             "Rescanning arr2 for each comparison is O(n log n × m); bucket arrays by value answer in linear time when values are bounded."),
-        CandidateDominanceEntry(
+        SortingEntry(
             typeof(ArrayPartitionSolution),
             "Sort the array ascending and sum every even-indexed element, which is the minimum of each adjacent sorted pair",
             "Maximize the sum of pair minimums after splitting 2n numbers into n pairs",
@@ -7348,7 +7374,7 @@ internal static class ProblemSpecializations
             "O(log carry chain) time, O(1) space",
             "Bitwise XOR adds each position without carry and the shifted AND holds exactly the carries to add at the next position, so iterating until no carry remains yields the exact sum.",
             "A 32-position ripple-carry adder always makes 32 steps; ordinary addition is forbidden, and arithmetic with sign handling would also risk overflow."),
-        CandidateDominanceEntry(
+        SortingEntry(
             typeof(SortListSolution),
             "Flatten the linked list's values into an array, sort the array, and rebuild a fresh linked list from the sorted values",
             "Sort a singly linked list in ascending order",
@@ -7369,7 +7395,7 @@ internal static class ProblemSpecializations
             "O(1) cell count time, O(1) space for the fixed 9×9 board",
             "Encoding each constraint unit and digit into one key lets a single set enforce all three uniqueness rules through failed insertions.",
             "Three dense boolean grids are faster and allocation-free; scanning each row, column, and box separately repeats cell visits."),
-        CandidateDominanceEntry(
+        DataStructureEntry(
             typeof(QueriesOnAPermutationWithKeySolution),
             "Maintain the permutation in a dynamic sequence, report the linear-scan index of each query value, remove it, and insert it at the front",
             "Process queries that report a value's current position and move that value to the front",
@@ -7410,140 +7436,140 @@ internal static class ProblemSpecializations
             "O(n) time, O(1) space",
             "Each move may travel diagonally or orthogonally for one second, so the fastest travel between two points is the larger coordinate difference.",
             "Manhattan distance ignores diagonal moves; grid BFS repeat visits points already passed."),
-        CandidateDominanceEntry(
+        SortingEntry(
             typeof(MinimumLinesToRepresentALineChartSolution),
             "Sort points by day and scan consecutive triples; start a new line segment whenever the cross-multiplied slopes of adjacent pairs differ",
             "Find the fewest straight line segments connecting stock-price points in day order",
             "O(n log n) time, O(n) space",
             "After sorting by x, a straight segment continues exactly while consecutive slopes stay equal, and cross multiplication tests equality without floating-point error.",
             "Comparing floating-point slopes introduces precision loss; O(n^2) segment grouping repeats slope computations."),
-        CandidateDominanceEntry(
+        LinkedListEntry(
             typeof(DeleteTheMiddleNodeOfALinkedListSolution),
             "Advance slow one node and fast two nodes with a trailing previous pointer; when fast reaches the end slow is the middle, so bypass it",
             "Delete the middle node of a linked list in one pass",
             "O(n) time, O(1) space",
             "Relative speed two places the slow pointer on the middle node as fast finishes, and a trailing pointer allows immediate relinking past it.",
             "Counting the length and rebuilding the list takes two passes and allocates new nodes; materializing values uses O(n) space."),
-        CandidateDominanceEntry(
+        LinkedListEntry(
             typeof(SwappingNodesInALinkedListSolution),
             "Walk to the k-th node from the front, then move a runner from there to the tail while another pointer starts at the head, placing it at the k-th node from the end and swap values",
             "Swap the values of the k-th node from the start and k-th node from the end of a linked list",
             "O(n) time, O(1) space",
             "Starting the second pointer at the head while the runner covers the distance from the k-th node to the tail leaves the second pointer exactly k nodes from the end.",
             "Materializing values into an array makes indexing direct but uses O(n) extra space; reversing the list twice is unnecessary."),
-        CandidateDominanceEntry(
+        CollectionLookupEntry(
             typeof(DeleteNodesFromLinkedListPresentInArraySolution),
             "Place banned values in a hash set, then walk the list behind a dummy head linking only nodes whose values are absent from the set",
             "Remove every node whose value appears in a given array",
             "O(n + m) expected time, O(m) space",
             "A set answers membership in expected constant time, so one dummy-headed pass relinks surviving nodes in order while skipping banned values.",
             "Scanning the array for each node is O(nm); rebuilding a new list from filtered values allocates additionally."),
-        CandidateDominanceEntry(
+        LinkedListEntry(
             typeof(SplitLinkedListInPartsSolution),
             "Count length to derive base part size and remainder, then walk the list cutting the next Next pointer after each part's computed length",
             "Split a linked list into k consecutive parts as evenly sized as possible",
             "O(n + k) time, O(k) space for result array",
             "Distributing the remainder to the first parts fixes every boundary index, so a single pointer walk cuts each part by rewiring its last node's link.",
             "Materializing values into an array and allocating fresh nodes for each part uses O(n) extra space."),
-        CandidateDominanceEntry(
+        SortingEntry(
             typeof(QueryKthSmallestTrimmedNumberSolution),
             "For each query, sort an index array by comparing equal-length trimmed digit suffixes with stable merge sort, then read the k-th index",
             "Answer queries asking for the original index of the k-th smallest number after trimming to a suffix length",
             "O(q × n log n × trim) time, O(n + q) space",
             "Trimming to the same length turns numerical order into lexicographic suffix order, and a stable sort preserves original-index tie order, so position k reads off directly.",
             "Selection-scanning rank times per query is O(q × k × n); grouping queries by trim could reuse sorts at the cost of additional bookkeeping."),
-        CandidateDominanceEntry(
+        LinkedListEntry(
             typeof(InsertGreatestCommonDivisorsInLinkedListSolution),
             "Walk adjacent nodes and splice a newly allocated gcd node between each original pair",
             "Insert the greatest common divisor of every adjacent node pair between the pair",
             "O(n log V) time for gcd computations, O(n) space for inserted nodes",
             "Adjacent values are available as the walk advances, so the gcd of the pair can be computed and its node spliced between them without disturbing later links.",
             "Rebuilding a value array and reallocating the whole list works but allocates all nodes twice; a separate pass computing gcds first does identical work."),
-        CandidateDominanceEntry(
+        LinkedListEntry(
             typeof(IntersectionOfTwoLinkedListsSolution),
             "Advance the longer list by its excess length, then move both pointers in lockstep until they reference the same node",
             "Find the node at which two singly linked lists intersect",
             "O(n + m) time, O(1) space",
             "After equalizing the remaining lengths, advancing both pointers identically makes them meet at the first shared node, if one exists.",
             "Hashing visited nodes finds the intersection in O(n + m) space; marking nodes mutates shared input."),
-        CandidateDominanceEntry(
+        CollectionLookupEntry(
             typeof(LinkedListComponentsSolution),
             "Place component values in a hash set, walk the list, and count a component whenever a node is in the set but its predecessor is not",
             "Count contiguous components of a linked list whose values all appear in a given set",
             "O(n + m) expected time, O(m) space",
             "A set gives constant-time membership, and a component starts exactly at an included node whose predecessor is excluded, so a single walk counts them.",
             "Scanning the value array for each node is O(nm); materializing values and scanning from the set side changes nothing asymptotically."),
-        CandidateDominanceEntry(
+        LinkedListEntry(
             typeof(MaximumTwinSumOfALinkedListSolution),
             "Materialize values into an indexable array or drain both ends of a deque, pair position i with position n-1-i, and return the largest pair sum",
             "Find the maximum sum of the i-th node from the start and the i-th node from the end",
             "O(n) time, O(n) space",
             "Twin positions are mirror indices from opposite ends, so random access or two-ended draining makes every twin pair directly accessible in one pass.",
             "Reversing the second half in place could reduce extra space to O(1) at the cost of more pointer rewiring and a more intricate walk."),
-        CandidateDominanceEntry(
+        LinkedListEntry(
             typeof(MergeInBetweenLinkedListsSolution),
             "Walk to the node before removeStart, continue to removeEnd and link its successor into place, then attach the inserted list tail to that successor",
             "Remove a range of nodes from one linked list and splice a second list in its place",
             "O(n + m) time, O(1) space",
             "The insertion position is defined by two fixed indices, so pointer walks locate both boundary nodes and a constant number of link rewires performs the splice.",
             "Materializing either list into arrays and rebuilding allocates O(n + m) extra space; concatenating values and filtering is harder to reason about."),
-        CandidateDominanceEntry(
+        LinkedListEntry(
             typeof(MergeNodesInBetweenZerosSolution),
             "Walk the list accumulating values until a zero boundary, then link a node holding the accumulated sum and reset the accumulator",
             "Merge consecutive non-zero runs between zero separators into single summed nodes",
             "O(n) time, O(1) extra space beyond reused nodes",
             "Zero nodes delimit each segment, so one pass keeps a running sum and relinks the previous output node to the newly summed node at each boundary.",
             "Buffering all segment sums into a value list first uses O(n) extra space; sorting or prefix sums add unnecessary machinery."),
-        CandidateDominanceEntry(
+        CollectionLookupEntry(
             typeof(MissingNumberSolution),
             "Insert all array values into a hash set, then probe n+1 candidate values from 0 through n and return the first absent one",
             "Find the single missing number in a permutation of 0..n",
             "O(n) expected time, O(n) space",
             "Storing the present values in a set turns membership into expected constant time, so scanning the bounded range identifies the one gap.",
             "Sorting gives O(n log n) time and O(1) extra space after sorting, while the arithmetic sum formula gives O(n) time and O(1) space."),
-        CandidateDominanceEntry(
+        SortingEntry(
             typeof(MaximumGapSolution),
             "Sort the values and scan consecutive entries to find the largest difference between neighbours",
             "Find the maximum difference between two successive values in sorted order",
             "O(n log n) time, O(n) space with merge sort",
             "Once sorted, every candidate gap is between adjacent entries, so a single linear scan compares them and keeps the largest.",
             "Bucketing values by value range achieves O(n) expected time but requires careful bucket sizing and empty-bucket handling."),
-        CandidateDominanceEntry(
+        CollectionLookupEntry(
             typeof(SingleNumberSolution),
             "Toggle each value in a hash set so pairs cancel and only the unique value remains in the set",
             "Find the one value that appears once while every other value appears twice",
             "O(n) expected time, O(n) space",
             "Toggling membership removes a value on its second appearance, so the element left in the set after the scan is the singleton.",
             "XOR folding achieves O(n) time and O(1) space; sorting to group equal adjacent values is O(n log n)."),
-        CandidateDominanceEntry(
+        CollectionLookupEntry(
             typeof(NRepeatedElementInSize2NArraySolution),
             "Insert values into a tracking set as they are scanned and return the first value already present",
             "Find the value repeated n times in an array of 2n elements containing n other distinct values",
             "O(n) expected time, O(n) space",
             "With one value repeated n times, scanning until the first set collision finds it, and the pigeonhole bound guarantees a collision occurs quickly.",
             "Pairwise comparison is O(n^2); a frequency map counts all values at the same asymptotic cost but does more work than stopping at the first duplicate."),
-        CandidateDominanceEntry(
+        SortingEntry(
             typeof(MaximumProductDifferenceBetweenTwoPairsSolution),
             "Sort the values and pair the two largest entries for the minuend product with the two smallest entries for the subtrahend product",
             "Maximize (a × b) - (c × d) over four distinct indices",
             "O(n log n) time, O(n) space for merge sort",
             "For non-negative values, the largest pair product uses the two largest values and the smallest pair product uses the two smallest, making the optimum directly readable from sorted extremes.",
             "Scanning all quadruples is O(n^4); tracking the two largest and two smallest values in one pass achieves O(n) time."),
-        CandidateDominanceEntry(
+        LinkedListEntry(
             typeof(FindTheMinimumAndMaximumNumberOfNodesBetweenCriticalPointsSolution),
             "Walk the list keeping the previous, current, and next values, record indices where the current value is a local minimum or maximum, and derive the minimum gap and span between recorded indices",
             "Find the smallest and largest distances between consecutive critical points in a linked list",
             "O(n) time, O(1) extra space beyond the input",
             "A critical point is exactly a node strictly above both neighbours or strictly below both, so a three-node sliding view detects each one and tracks first, previous, and minimum index gaps in one pass.",
             "Materializing all critical indices into an array uses O(n) extra space; comparing non-adjacent nodes would not detect the required local extrema."),
-        CandidateDominanceEntry(
+        LinearScanEntry(
             typeof(BestTimeToBuyAndSellStockSolution),
             "Scan prices once keeping the lowest price seen so far and the best price difference over that minimum",
             "Find the maximum profit from one buy followed by one later sell",
             "O(n) time, O(1) space",
             "Any optimal transaction has a buy point, and the best sell for that point is the current price minus the lowest price before it, so tracking the running minimum examines every candidate.",
             "Brute-force pair comparison is O(n^2); dynamic programming on holding and cash states is equivalent but carries extra arrays."),
-        CandidateDominanceEntry(
+        LinearScanEntry(
             typeof(ShortestUnsortedContinuousSubarraySolution),
             "Scan from the left tracking the running maximum to find the first position below it, scan from the right tracking the running minimum to find the first position above it, and return the span between them",
             "Find the shortest subarray whose sorting makes the whole array sorted",
@@ -7564,7 +7590,7 @@ internal static class ProblemSpecializations
             "O(m × n) time, O(m + n) space",
             "Column-wise schoolbook multiplication keeps positional weights explicit and the result array absorbs partial products before a single carry pass converts digits to valid form.",
             "Converting to integers overflows at large lengths; Karatsuba splitting improves asymptotics at the cost of substantially more code."),
-        CandidateDominanceEntry(
+        IntegerArithmeticEntry(
             typeof(SimplifiedFractionsSolution),
             "Enumerate every numerator strictly below each denominator up to the limit, include only pairs whose greatest common divisor is one, and format them",
             "List all fractions between zero and one with denominator at most n in lowest terms",
@@ -7578,7 +7604,7 @@ internal static class ProblemSpecializations
             "O(total characters + rows × longest word) time, O(output) space",
             "Columns align by character index, so iterating columns over the word list materializes each row and trailing blanks are discarded at the end.",
             "Collecting mutable character buffers per row reduces repeated string concatenation but adds more bookkeeping."),
-        CandidateDominanceEntry(
+        StringScanEntry(
             typeof(SortingTheSentenceSolution),
             "Scan each token, read its trailing position digit, and place the word at that index in a result array before joining in order",
             "Reorder a sentence whose words end in their one-based position digits",
@@ -7592,21 +7618,21 @@ internal static class ProblemSpecializations
             "O(length) time, O(1) extra space",
             "A linear expression reduces to a coefficient times x plus a constant, so accumulating both sides while parsing collapses the equation to a single division check.",
             "Regex-based parsing is simpler to write but allocates intermediate matches and can obscure sign handling."),
-        CandidateDominanceEntry(
+        IntegerArithmeticEntry(
             typeof(CountPrimesSolution),
             "Allocate a boolean compositeness array up to n and mark multiples of every prime candidate as composite, counting unmarked candidates",
             "Count the number of primes strictly less than n",
             "O(n log log n) time, O(n) space",
             "Once a candidate is known prime, every larger multiple is known composite and can be marked once, so later candidates need not re-test those multiples.",
             "Trial division checks each candidate up to its square root in O(n sqrt n) time; segmented sieves reduce memory for large n."),
-        CandidateDominanceEntry(
+        CollectionLookupEntry(
             typeof(MergeSimilarItemsSolution),
             "Accumulate weights by item value in a hash map across both lists, then emit the distinct values in ascending order",
             "Merge two item lists, summing weights for shared values in increasing value order",
             "O((n + m) log(n + m)) time, O(n + m) space",
             "A map folds duplicate keys in constant expected time per item, and sorting the distinct keys produces the required output order.",
             "Sorting both lists and merging by value is O((n + m) log(n + m)) with lower constant factors and no hash table."),
-        CandidateDominanceEntry(
+        IntegerArithmeticEntry(
             typeof(MaximumPrimeDifferenceSolution),
             "Sieve primes up to the maximum value, find the first and last prime indices in the array, and return their index difference",
             "Find the maximum index distance between two prime values in the array",
@@ -7660,7 +7686,7 @@ internal static class ProblemSpecializations
             "O(32n) time, O(1) space",
             "Values appearing three times contribute zero modulo three at every bit, so the residue vector reconstructs exactly the bits of the unique value.",
             "A hash frequency map uses O(n) space; sorting groups equal values in O(n log n)."),
-        CandidateDominanceEntry(
+        CollectionLookupEntry(
             typeof(SingleNumberIIISolution),
             "Count frequencies of every value in a hash map, then emit the two values whose count is one",
             "Find the two values appearing once while every other value appears twice",
@@ -7691,49 +7717,49 @@ internal static class ProblemSpecializations
             "O(n log n) time, O(n) space",
             "After t adjacent-sum steps each surviving digit is a binomial-weighted combination of original digits, so equality depends only on the weighted endpoints rather than materializing every intermediate string.",
             "Simulating the reductions takes O(n^2) time and O(n) space for the evolving rows; Lucas theorem handles prime moduli but composite moduli require factor decomposition."),
-        CandidateDominanceEntry(
+        SimulationEntry(
             typeof(TimeNeededToBuyTicketsSolution),
             "For each person before the target add min(tickets[i], tickets[target]), add tickets[target] for the target and later people with at least that many remaining, summing in one scan",
             "Compute the time until the target person has bought all their tickets in a circular queue",
             "O(n) time, O(1) space",
             "Everyone before the target in the first round buys up to the target's count, while everyone after buys up to that count only if they have enough tickets still available.",
             "Simulating each purchase in a queue gives the right answer in O(sum tickets) time; a Fenwick tree over remaining demand is unnecessary for a single target."),
-        CandidateDominanceEntry(
+        SimulationEntry(
             typeof(Dota2SenateSolution),
             "Keep two queues of senator indices by party; repeatedly take the front of each queue, let the smaller index ban the other, and re-enqueue the winner with its index plus n",
             "Predict which party wins the Dota2 Senate voting game",
             "O(n) time, O(n) space",
             "The earlier live senator bans the other party's next voter, and re-enqueueing with index plus n models the circular continuation, so the party with surviving indices wins.",
             "Rescanning the string each round is O(n^2); a single deque simulation with two pointers avoids re-indexing but needs more bookkeeping."),
-        CandidateDominanceEntry(
+        SimulationEntry(
             typeof(NumberOfStudentsUnableToEatLunchSolution),
             "Rotate each unmatched front student to the back of a queue while matching the current sandwich on the stack front, stopping when no student accepts the front sandwich",
             "Count students unable to eat when preferences are served in sandwich-stack order",
             "O(n) time worst case, O(n) space",
             "Each serving either consumes the sandwich and removes a student or rotates that student once; a full pass with no match proves the front sandwich can never be eaten.",
             "Counting preferences and comparing counts against the sandwich prefix yields the same answer in O(n) time and O(1) space."),
-        CandidateDominanceEntry(
+        IntegerArithmeticEntry(
             typeof(FourDivisorsSolution),
             "For each value, enumerate divisor pairs up to its square root, count divisors, and add their sum when exactly four divisors exist",
             "Sum the values that have exactly four positive divisors",
             "O(n sqrt(maxValue)) time, O(1) extra space",
             "Every divisor below the square root pairs with a distinct divisor above it, so enumerating pairs up to the root finds all divisors and detects exactly four.",
             "A global sieve of divisor counts answers all values up to the maximum faster; factoring each value first is another route."),
-        CandidateDominanceEntry(
+        IntegerArithmeticEntry(
             typeof(NumberOfCommonFactorsSolution),
             "Enumerate candidates dividing the first value up to its square root and count those that also divide the second value",
             "Count positive integers dividing both given numbers",
             "O(sqrt(min(a, b))) time, O(1) space",
             "Any common divisor divides the smaller value, so testing each divisor candidate of that value against the other counts all common factors.",
             "Computing the greatest common divisor first and counting its divisors narrows candidates; iterating up to the minimum directly is simple."),
-        CandidateDominanceEntry(
+        CollectionLookupEntry(
             typeof(DistinctPrimeFactorsOfProductOfArraySolution),
             "Factor each array element by trial division into a shared set of prime factors and return the set's size",
             "Count the distinct prime factors of the product of all array elements",
             "O(n sqrt(maxValue)) time, O(distinct primes) space",
             "The prime factors of a product are the union of the prime factors of its factors, so a single set accumulates the distinct primes without multiplying large values.",
             "Multiplying all elements first overflows for large arrays; a sieve of smallest prime factors factors each value faster."),
-        CandidateDominanceEntry(
+        IntegerArithmeticEntry(
             typeof(ClosestPrimeNumbersInRangeSolution),
             "Sieve all primes in the range, then scan consecutive primes and keep the pair with the smallest gap",
             "Find the two closest primes in a given interval",
@@ -7748,7 +7774,7 @@ internal static class ProblemSpecializations
             "O((right - left) log right) time, O(1) space",
             "Set-bit counts are bounded by the word width, so a small lookup set decides primality of the population in constant time per integer.",
             "A per-integer trial-division primality test repeats work; a byte lookup table for populations reduces iteration count."),
-        CandidateDominanceEntry(
+        MatrixGridEntry(
             typeof(MostFrequentPrimeSolution),
             "From each matrix cell, walk in all four directions building prefixed numbers, tally prime values in a frequency map, and return the most frequent prime above ten",
             "Find the most frequent prime formed by reading matrix paths in four directions",
@@ -7787,91 +7813,91 @@ internal static class ProblemSpecializations
             typeof(NumberOfStringsWhichCanBeRearrangedToContainSubstringSolution),
             "Dynamic programming over capped counts of the required letters counts strings of each length, advancing the state table one character at a time",
             "Count strings of length n that can be rearranged to contain a fixed target substring"),
-        CandidateDominanceEntry(
+        StringScanEntry(
             typeof(StampingTheSequenceSolution),
             "Reverse the stamping process by repeatedly finding stamp placements matching the current target with wildcards, replacing matches with wildcards, and recording placements in reverse",
             "Find the sequence of stamp placements that builds a target string from an empty string",
             "O(n × m) time, O(n) space",
             "Working backward from the target, any placement that matches all its known characters and clears at least one can be removed safely; clearing all positions proves a valid reverse order exists.",
             "Forward search over placements explores exponentially many partial strings; greedy leftmost matching misses some valid orders without the wildcard reversal."),
-        CandidateDominanceEntry(
+        MatrixGridEntry(
             typeof(ReshapeTheMatrixSolution),
             "Map each source cell's row-major linear index into target row and column coordinates by quotient and remainder",
             "Reshape a matrix into new dimensions preserving row-major order",
             "O(rows × cols) time, O(rows × cols) space for output",
             "Row-major flattening is a bijection between source and target coordinates, so index division directly places each cell in the reshaped matrix.",
             "Walking a cursor across target cells avoids repeated division but tracks two coordinate pairs; returning the input when dimensions mismatch is required by the contract."),
-        CandidateDominanceEntry(
+        MatrixGridEntry(
             typeof(TransposeMatrixSolution),
             "Allocate a new matrix with swapped dimensions and copy each source cell into the destination coordinate with row and column exchanged",
             "Transpose a rectangular matrix",
             "O(rows × cols) time, O(rows × cols) space",
             "Transposition swaps row and column of every coordinate, so one nested traversal writes each cell to its unique transposed position.",
             "In-place transposition of a square matrix avoids allocation but requires cycle swapping; cache-blocked traversal improves locality for large matrices."),
-        CandidateDominanceEntry(
+        MatrixGridEntry(
             typeof(RotateImageSolution),
             "Flatten the square matrix in row order, reverse the flattened sequence, and rebuild rows so each element lands at its rotated coordinate",
             "Rotate an n×n matrix 90 degrees clockwise in place",
             "O(n^2) time, O(n^2) stack or array space",
             "Reversing the row-major sequence maps (r, c) to its rotated position after rebuilding, turning rotation into a single reverse operation.",
             "Layered four-way swapping rotates in place using O(1) extra space; a separate rotated matrix uses extra space but is simpler to index."),
-        CandidateDominanceEntry(
+        MatrixGridEntry(
             typeof(SetMatrixZeroesSolution),
             "Scan rows and columns recording which indices contain a zero, then clear every cell whose row or column is marked",
             "Set entire rows and columns to zero whenever a cell is zero",
             "O(rows × cols) time, O(rows + cols) space",
             "Collecting marked rows and columns before mutating separates detection from clearing, so newly zeroed cells cannot trigger extra rows.",
             "Using the first row and column as markers reduces extra space to O(1) with bookkeeping for their own zero state; a full copy also works."),
-        CandidateDominanceEntry(
+        MatrixGridEntry(
             typeof(SpiralMatrixSolution),
             "Maintain top, bottom, left, and right boundaries, traverse each side in order, and shrink the exhausted boundary inward",
             "Return the elements of a matrix in spiral order",
             "O(rows × cols) time, O(1) extra space excluding output",
             "Spiral traversal follows the matrix perimeter and then recurses into the inner rectangle, which boundary shrinking expresses directly without direction-state tracking.",
             "Tracking direction vectors and visited cells uses O(rows × cols) space; boundary pointers avoid the visited grid and terminate cleanly."),
-        CandidateDominanceEntry(
+        MatrixGridEntry(
             typeof(SpiralMatrixIISolution),
             "Walk the four shrinking boundaries of an n×n matrix and write sequential numbers along each side",
             "Generate an n×n matrix filled with 1 to n² in spiral order",
             "O(n^2) time, O(n^2) space for the matrix",
             "The same perimeter-shrinking order that reads a spiral places consecutive values in the spiral positions, leaving no empty cells once boundaries cross.",
             "Simulating with a direction vector and boundary checks requires less coordinate arithmetic but tracks direction state."),
-        CandidateDominanceEntry(
+        MatrixGridEntry(
             typeof(DiagonalTraverseSolution),
             "Visit each diagonal in alternation: odd diagonals upward-right and even diagonals downward-left, moving to the next diagonal at each boundary",
             "Return matrix elements in diagonal zigzag order",
             "O(rows × cols) time, O(1) extra space excluding output",
             "Diagonals are indexed by row plus column, and alternating traversal direction realizes the required zigzag without sorting coordinates.",
             "Grouping elements by diagonal into lists allocates extra structures; direct direction toggling visits each cell once."),
-        CandidateDominanceEntry(
+        MatrixGridEntry(
             typeof(Shift2DGridSolution),
             "Compute each cell's rotated position from its row-major index plus the shift modulo total cells, and place it in a new grid",
             "Shift a 2D grid right by k positions with row wraparound",
             "O(rows × cols) time, O(rows × cols) space",
             "A right shift in row-major order is a cyclic rotation of the flattened index sequence, so modular arithmetic gives every destination coordinate in one pass.",
             "Deque rotation performs the same rotation in place along the flattened order but modifies a copied sequence; repeated row shifts are O(k × cols)."),
-        CandidateDominanceEntry(
+        MatrixGridEntry(
             typeof(CyclicallyRotatingAGridSolution),
             "For each concentric ring, rotate its perimeter cells by the ring's step count and write the rotated values back to the corresponding positions",
             "Rotate each concentric ring of a grid by the specified number of steps",
             "O(rows × cols) time, O(rows × cols) space for the result",
             "Rings are independent cycles of cells, so rotating each ring by its own step count and writing values back applies exactly the required per-ring shift.",
             "Simulating one step at a time with queues is O(rows × cols + steps); deque-based ring extraction handles larger step counts directly."),
-        CandidateDominanceEntry(
+        MatrixGridEntry(
             typeof(FlippingAnImageSolution),
             "For each row, move two pointers from both ends, swap the paired values, and invert each bit",
             "Horizontally flip a binary image and invert every bit",
             "O(rows × cols) time, O(rows × cols) space or in place per row",
             "Reversal and inversion commute per cell, so swapping paired ends while complementing bits combines both operations in one inward pass per row.",
             "Reversing and then scanning to invert does the work in two passes; materializing a new image uses extra space."),
-        CandidateDominanceEntry(
+        MatrixGridEntry(
             typeof(GameOfLifeSolution),
             "For each cell count live neighbours in the eight surrounding positions and write the next state using a snapshot or encoded markers to avoid reading updated cells",
             "Compute the next state of Conway's Game of Life board in place",
             "O(rows × cols) time, O(rows × cols) extra space for a snapshot or O(1) encoded markers",
             "Each cell's next state depends only on its eight neighbours' current states, so isolating current values from writes prevents corruption.",
             "A full board copy is straightforward; encoding old and new states into extra bit values allows in-place update with more intricate decoding."),
-        CandidateDominanceEntry(
+        MatrixGridEntry(
             typeof(ZigzagGridTraversalWithSkipSolution),
             "Visit rows alternately left-to-right and right-to-left, skipping every second cell along each row's direction",
             "Return grid values in alternating row directions skipping every other cell",
@@ -7902,231 +7928,231 @@ internal static class ProblemSpecializations
             "O(n log V) time, O(1) space",
             "The gcd of the array's minimum and maximum equals the gcd of all elements, and repeated Euclid reductions converge in logarithmic steps.",
             "Subtraction-based gcd can take many steps for uneven values; factoring all values is far more work."),
-        CandidateDominanceEntry(
+        IntegerArithmeticEntry(
             typeof(ThreeDivisorsSolution),
             "Scan candidates up to the square root of the value and count divisor pairs, returning true when exactly three divisors exist",
             "Decide whether a positive integer has exactly three positive divisors",
             "O(sqrt(value)) time, O(1) space",
             "A number has exactly three divisors only when it is the square of a prime, which divisor-pair enumeration confirms by counting one midpoint divisor and one outer pair.",
             "Testing whether the square root is prime is O(sqrt(value)) with simpler logic; precomputing primes speeds up repeated queries."),
-        CandidateDominanceEntry(
+        IntegerArithmeticEntry(
             typeof(TheKthFactorOfNSolution),
             "Scan candidate divisors in ascending order, counting divisors of the number and returning the candidate whose count reaches the rank",
             "Return the k-th positive divisor of n in ascending order, or -1 if it does not exist",
             "O(n) time, O(1) space",
             "Candidate multiples of n are generated in ascending order, so the k-th one found is by definition the k-th sorted factor.",
             "Enumerating factors only up to the square root halves the work and lets symmetric divisors be collected from the other end."),
-        CandidateDominanceEntry(
+        CollectionLookupEntry(
             typeof(XOfAKindInADeckOfCardsSolution),
             "Count card value frequencies in a map, compute the gcd of all counts, and check that this gcd is at least two",
             "Decide whether a deck can be partitioned into groups of equal size greater than one",
             "O(n + distinct) expected time, O(distinct) space",
             "Any common group size must divide every value count, and the greatest such divisor is their gcd, so a gcd of at least two is necessary and sufficient.",
             "Trying every candidate group size from two upward repeats all checks; sorting the deck groups values without a map."),
-        CandidateDominanceEntry(
+        SortingEntry(
             typeof(SortIntegersByThePowerValueSolution),
             "Compute each value's power-category steps with a memoized chain, then sort the values by that key with value tie-breaking and return the rank-th",
             "Return the k-th integer in the range ordered by its Collatz power value",
             "O(n log n + n log maxValue) time, O(n) space",
             "Sorting by the computed power key and then by value produces the required ordering, and a memo or shared computation accelerates repeated chains.",
             "Recomputing each chain independently is slower; a priority queue extracts only the rank-th key in O(n + k log n)."),
-        CandidateDominanceEntry(
+        SimulationEntry(
             typeof(BaseballGameSolution),
             "Replay each operation with a stack: push numbers, combine the top two on '+', double the top on 'D', and pop on 'C', returning the stack sum",
             "Compute the baseball game score from a sequence of operations",
             "O(n) time, O(n) space",
             "The operations always refer to recent valid scores, which stack top access provides in constant time, and the final score is the stack sum.",
             "A manual array with a cursor uses O(n) space with simpler indexing; recomputing the score after each op is O(n^2)."),
-        CandidateDominanceEntry(
+        MatrixGridEntry(
             typeof(CountServersThatCommunicateSolution),
             "Count populated cells per row and per column first, then count each populated cell whose row or column total exceeds one",
             "Count servers in a grid that can communicate with at least one other server in their row or column",
             "O(rows × cols) time, O(rows + cols) space",
             "A server communicates exactly when its row or column has another populated cell, which the precomputed counts test in constant time per cell.",
             "Rescanning each row and column for every server is O(rows × cols × (rows + cols)); a single pass per server with row pointers is also workable."),
-        CandidateDominanceEntry(
+        SimulationEntry(
             typeof(TaskSchedulerIISolution),
             "Track each task's next available day in a map; for each task jump the current day past its cooldown if needed, then increment and reschedule",
             "Compute the minimum number of days to complete tasks with a minimum spacing between identical tasks",
             "O(n) expected time, O(distinct tasks) space",
             "A task can only run once the current day exceeds its stored release day, and jumping directly to the release day avoids simulating idle days.",
             "Simulating every day with a queue is O(total days); a backward scan computes cooldown contributions without storing next days."),
-        CandidateDominanceEntry(
+        LinearScanEntry(
             typeof(MergeTripletsToFormTargetTripletSolution),
             "Scan triplets that do not exceed the target in any coordinate, updating a running maximum coordinate-wise, and accept when the combined maximum equals the target",
             "Decide whether some subset of triplets can be merged coordinate-wise to equal the target",
             "O(n) time, O(1) space",
             "Any triplet with a coordinate above the target can never be used, and among usable triplets taking the coordinate-wise maximum captures the best achievable merged value.",
             "Enumerating subsets is exponential; checking each coordinate independently ignores that the same subset must satisfy all three."),
-        CandidateDominanceEntry(
+        SimulationEntry(
             typeof(RobotBoundedInCircleSolution),
             "Simulate instructions from the origin with a direction vector, then check whether the robot returns to the origin or faces a non-north direction",
             "Decide whether the robot's path stays within a bounded circle",
             "O(n) time, O(1) space",
             "If one pass returns to the origin or alters the net direction by a nonzero turn, repeated passes form a closed or rotating cycle within bounded distance; otherwise the robot drifts away.",
             "Simulating four passes and checking return to origin trades constant factor for simpler reasoning; coordinate range checks per step require a cycle bound."),
-        CandidateDominanceEntry(
+        SortingEntry(
             typeof(SortAnArraySolution),
             "Split the array in halves, recursively sort each half, and merge the sorted halves into one ordered array",
             "Sort an integer array in ascending order",
             "O(n log n) time, O(n) space for merge buffers",
             "Merge sort divides the problem into independent halves whose sorted outputs merge in linear time, giving a balanced recursion tree of logarithmic depth.",
             "Insertion sort is O(n^2) though simple for small inputs; quicksort sorts in place but has quadratic worst case."),
-        CandidateDominanceEntry(
+        RandomizedEntry(
             typeof(ShuffleAnArraySolution),
             "For each index from the end downward, swap the value with a uniformly chosen index at or before it to produce a uniform shuffle",
             "Shuffle an array uniformly at random and restore its original configuration",
             "O(n) time per shuffle, O(n) space for the working array",
             "The Fisher-Yates swap chooses each remaining position with equal probability, so every permutation is equally likely without rejection.",
             "Removing a random element and appending it also yields a uniform shuffle but is O(n^2) with array shifts; sorting by random keys is biased or slower."),
-        CandidateDominanceEntry(
+        RandomizedEntry(
             typeof(RandomPickIndexSolution),
             "Scan the array once keeping the target's occurrence at index i with probability one over the count of occurrences seen so far",
             "Return a uniformly random index of a target value in an array",
             "O(n) time per pick, O(1) space beyond input",
             "Reservoir sampling maintains the invariant that each seen occurrence is chosen with equal probability, requiring no precomputed index lists.",
             "Grouping indices by value into a map allows O(1) pick after O(n) preprocessing; scanning and collecting all indices is O(n) space."),
-        CandidateDominanceEntry(
+        RandomizedEntry(
             typeof(LinkedListRandomNodeSolution),
             "Traverse the linked list once, selecting each node into the current pick with probability one over the count of visited nodes",
             "Return a uniformly random node value from a singly linked list",
             "O(n) expected time per pick, O(1) extra space",
             "Reservoir sampling over the nodes guarantees uniform selection with a single traversal and no random-access storage.",
             "Caching values into a dynamic array gives O(1) expected picks at O(n) space; repeated random traversal probes are less reliable."),
-        CandidateDominanceEntry(
+        SimulationEntry(
             typeof(RevealCardsInIncreasingOrderSolution),
             "Sort the deck and assign values to indices by simulating the reveal-and-move-to-back process on a deque of positions",
             "Arrange a deck so revealing the top card and moving the next card to the bottom yields increasing order",
             "O(n log n) time, O(n) space",
             "The reveal operation rotates the remaining positions predictably, so simulating the index deque while filling sorted values in increasing order inverts the process.",
             "Trying permutations is factorial; a pointer formula avoids the deque but needs careful boundary handling."),
-        CandidateDominanceEntry(
+        LinearScanEntry(
             typeof(TransformedArraySolution),
             "For each index map to the transformed index by stepping cyclically or using modulo arithmetic and copying the value from that source position",
             "Transform an array by shifting elements according to an index rule",
             "O(n) time, O(n) space",
             "The transformation is a fixed permutation of indices, so computing each destination index from modular arithmetic produces the result in one pass.",
             "Simulating each step sequentially is O(n × steps); in-place cycle permutation uses O(1) space but more bookkeeping."),
-        CandidateDominanceEntry(
+        MatrixGridEntry(
             typeof(DeleteGreatestValueInEachRowSolution),
             "For each row find the current maximum, sum those row maxima, and remove them; sorting each row ascending makes the column-wise maxima directly readable",
             "Sum the greatest value removed from each row until the grid is empty",
             "O(n × m log m) time, O(n × m) space or O(1) after row sorts",
             "In every round the maximum of each remaining row is removed, and sorting rows aligns each round's selected values in a column so their maxima sum directly.",
             "Repeatedly scanning each row for its maximum between removals is O(n × m^2); a max heap per row costs extra memory."),
-        CandidateDominanceEntry(
+        SortingEntry(
             typeof(MinimumDeletionsToMakeArrayDivisibleSolution),
             "Compute the gcd of the divisor array, sort nums, and take the shortest prefix whose every element is divisible by that gcd",
             "Delete the minimum number of elements so every remaining element is divisible by all divisor values",
             "O(n log n + m log V) time, O(n) space for the sorted copy",
             "An element divisible by all divisors must be divisible by their gcd, and because the kept set is a prefix after sorting, the deletion count is the first non-divisible index.",
             "Filtering all elements and finding the maximum valid prefix without sorting is O(n) but sorting makes the prefix condition explicit."),
-        CandidateDominanceEntry(
+        IntegerArithmeticEntry(
             typeof(Finding3DigitEvenNumbersSolution),
             "Choose three distinct digit positions whose last digit is even and first digit is non-zero, form the number, deduplicate in a set, and sort the results",
             "Find all three-digit even numbers that can be formed from the given digits",
             "O(n^3 + distinct log distinct) time, O(distinct) space",
             "Enumerating ordered position triples covers every valid arrangement, the leading and trailing constraints filter invalid forms, and a set removes duplicates caused by repeated digits.",
             "Sorting digits and using a nested loop with early exit improves constants; generating all numbers then filtering adds work."),
-        CandidateDominanceEntry(
+        CollectionLookupEntry(
             typeof(DisplayTableOfFoodOrdersInARestaurantSolution),
             "Group orders by table number and food item in a map, collect the sorted food list, and emit each table row with counts in food order",
             "Format restaurant orders as a table with food items as columns and tables as rows",
             "O(orders + tables × items) time, O(tables × items) space for counts",
             "A keyed map accumulates (table, item) counts in one pass, after which sorted keys define row and column order for the output table.",
             "Rescanning all orders for every table-item cell is O(orders × tables × items); grouping first avoids repeated scans."),
-        CandidateDominanceEntry(
+        IntegerArithmeticEntry(
             typeof(DistributeCandiesAmongChildrenISolution),
             "Enumerate first and second child amounts up to the cap and count non-negative third-child remainders also within the cap",
             "Count ways to distribute candies among three children with each child receiving at most a limit",
             "O(limit^2) time, O(1) space",
             "Fixing two children's allocations determines the third, so bounded enumeration counts exactly the valid triples.",
             "Inclusion-exclusion over bounded compositions counts the same triples in O(1) time; generating functions formalize the same identity."),
-        CandidateDominanceEntry(
+        IntegerArithmeticEntry(
             typeof(DistributeCandiesAmongChildrenIISolution),
             "Count bounded triples by inclusion-exclusion over the unconstrained composition count, subtracting cases where one or more children exceed the limit",
             "Count ways to distribute candies among three children with each child receiving at most a limit",
             "O(1) time, O(1) space",
             "Unbounded nonnegative triples summing to n form a stars-and-bars count, and inclusion-exclusion removes triples where a child exceeds the limit.",
             "Nested enumeration is O(limit^2) and too slow for large values; iterative summation over one child is O(n)."),
-        CandidateDominanceEntry(
+        GeometryEntry(
             typeof(CheckIfItIsAStraightLineSolution),
             "Anchor at the first point and compare the cross product of the first direction vector with every other point's vector to zero",
             "Decide whether all given points lie on one straight line",
             "O(n) time, O(1) space",
             "All points lie on a line through the anchor exactly when every offset vector is parallel to the first, which a zero cross product tests without division.",
             "Comparing floating-point slopes risks precision loss; checking every triple is O(n^3) or O(n^2)."),
-        CandidateDominanceEntry(
+        GeometryEntry(
             typeof(ValidBoomerangSolution),
             "Calculate the cross product of the vectors formed by three points and require it to be non-zero while ensuring the points are distinct",
             "Decide whether three distinct points form a non-degenerate triangle (a boomerang)",
             "O(1) time, O(1) space",
             "Three distinct points are collinear exactly when the cross product of two edge vectors vanishes, so a non-zero product certifies a boomerang.",
             "Heron's formula via floating-point square roots risks rounding; distance-based checks duplicate the cross-product logic."),
-        CandidateDominanceEntry(
+        GeometryEntry(
             typeof(AnglesOfATriangleSolution),
             "Validate the triangle inequality, then compute each interior angle using the law of cosines from the three side lengths",
             "Return the interior angles of a triangle from its three side lengths, or an empty array if invalid",
             "O(1) time, O(1) space",
             "The law of cosines determines each angle uniquely from the side lengths, and the angle sum identity computes the remaining angle once two are known.",
             "Computing all three angles independently via acos is equivalent but slightly less numerically stable near degenerate triangles."),
-        CandidateDominanceEntry(
+        GeometryEntry(
             typeof(TypeOfTriangleSolution),
             "Sort the side lengths, validate the triangle inequality, and classify by side equalities as equilateral, isosceles, or scalene",
             "Classify a triangle from its side lengths or report that it is not a triangle",
             "O(1) time, O(1) space",
             "Sorting places the longest side last so one inequality tests triangle validity, and side equalities directly distinguish the three triangle types.",
             "Checking all three inequalities without sorting adds branches but avoids altering input order."),
-        CandidateDominanceEntry(
+        GeometryEntry(
             typeof(ValidSquareSolution),
             "Compute the six pairwise squared distances between four points and check that four are equal side lengths and two are equal diagonals twice the side",
             "Decide whether four points are the vertices of a square",
             "O(1) time, O(1) space",
             "A square is characterized uniquely by four equal sides and two equal diagonal distances, and squared distances avoid square roots and rounding.",
             "Rotating and comparing coordinates requires handling ordering; explicit corner angle checks need dot products and more cases."),
-        CandidateDominanceEntry(
+        GeometryEntry(
             typeof(RectangleOverlapSolution),
             "Compare the x-intervals and y-intervals of both axis-aligned rectangles, requiring strict overlap on both axes",
             "Decide whether two axis-aligned rectangles overlap with positive area",
             "O(1) time, O(1) space",
             "Two rectangles share interior area exactly when their projections overlap with positive length on both axes, which two interval comparisons test.",
             "Scanning every unit cell of one rectangle is O(area) and fails for large coordinates; separating-axis tests need only four comparisons."),
-        CandidateDominanceEntry(
+        GeometryEntry(
             typeof(RectangleAreaSolution),
             "Compute both rectangle areas, compute the overlap rectangle's area from clamped side bounds, and subtract it from the sum",
             "Compute the total area covered by two axis-aligned rectangles",
             "O(1) time, O(1) space",
             "The union area equals the sum of areas minus the intersection area, and the intersection is a rectangle whose bounds come from max-min clamping.",
             "Grid coverage counting is O(area) and infeasible for large coordinates; coordinate compression works but is overkill."),
-        CandidateDominanceEntry(
+        GeometryEntry(
             typeof(LargestPerimeterTriangleSolution),
             "Sort side lengths descending and test consecutive triples against the triangle inequality, returning the first valid triple's perimeter",
             "Find the largest perimeter of a triangle that can be formed from the given side lengths",
             "O(n log n) time, O(n) space for sorting",
             "In descending order the first consecutive triple satisfying a + b > c has the maximum possible perimeter, since any later triple uses no larger sides.",
             "Checking all triples is O(n^3); maintaining the largest sides with a heap is O(n log 3) but unnecessary after sorting."),
-        CandidateDominanceEntry(
+        GeometryEntry(
             typeof(LargestTriangleAreaSolution),
             "Enumerate every triple of points and compute the triangle area from the absolute cross product, keeping the maximum",
             "Find the largest area of a triangle formed by any three given points",
             "O(n^3) time, O(1) extra space",
             "Every triangle is determined by three points, so exhaustive triple enumeration evaluates exactly the candidate areas and picks the largest.",
             "A convex hull reduction avoids interior points but still enumerates triples on the hull; rotating calipers can improve to O(h^2)."),
-        CandidateDominanceEntry(
+        GeometryEntry(
             typeof(MinimumMovesToCaptureTheQueenSolution),
             "Check whether the queen lies directly on the rook's rank or file or the bishop's diagonal with no piece blocking, returning one or two moves",
             "Find the minimum moves for a white rook or bishop to capture a black queen on a chessboard",
             "O(1) time, O(1) space",
             "A capture in one move occurs exactly along an unblocked rook line or bishop diagonal; otherwise two moves always suffice for the rook, and the bishop needs two unless it can never reach the queen's color.",
             "Enumerating every destination square before checking lines is constant but more verbose; full BFS over board squares is unnecessary."),
-        CandidateDominanceEntry(
+        IntegerArithmeticEntry(
             typeof(MirrorReflectionSolution),
             "Reduce the room dimensions and ray height by their greatest common divisor, then read the corner from the reduced parities",
             "Determine which of the three receptors a laser beam reaches in a mirrored square room",
             "O(log max(room, ray)) time, O(1) space",
             "Unfolding reflections into a straight line makes the corner hit depend only on the ratio of dimensions after dividing out the common factor, with parity selecting the receptor.",
             "Simulating reflections until reaching a corner can take many bounces proportional to room size; the gcd reduction answers directly."),
-        CandidateDominanceEntry(
+        IntegerArithmeticEntry(
             typeof(PoorPigsSolution),
             "Find the smallest pig count whose per-pig test outcomes raised to that count cover the number of buckets within the allowed test rounds",
             "Find the minimum number of pigs needed to test buckets for poison within a time limit",
@@ -8141,308 +8167,308 @@ internal static class ProblemSpecializations
             "O(n log V) time, O(1) space",
             "By Bézout's identity the gcd of all values is the smallest positive integer expressible as an integer linear combination, so the array is good exactly when that gcd is one.",
             "Subtraction-based gcd repeats more iterations for uneven values; factoring or searching combinations is unnecessary."),
-        CandidateDominanceEntry(
+        SimulationEntry(
             typeof(RobotReturnToOriginSolution),
             "Track horizontal and vertical displacement while reading moves, then check whether both coordinates returned to zero",
             "Decide whether a robot executing the move string returns to the origin",
             "O(n) time, O(1) space",
             "Each move changes exactly one coordinate by one, so the final position is the sum of displacements and origin return means both sums vanish.",
             "Counting each direction in a hash map is O(n) with more overhead; simulating coordinates directly is the same work with less allocation."),
-        CandidateDominanceEntry(
+        SimulationEntry(
             typeof(WalkingRobotSimulationSolution),
             "Simulate commands with a facing direction vector, stepping unit cells and stopping before obstacles found in a hash set while tracking maximum squared distance",
             "Compute the maximum squared distance reached by a walking robot with obstacles",
             "O(commands × step + obstacles) expected time, O(obstacles) space",
             "Unit steps between obstacles can be checked against a set in constant expected time, and each turn rotates the direction vector by a quarter turn.",
             "Scanning the obstacle list per step is O(obstacles × steps); interval queries per row and column could skip obstacles but add ordering structures."),
-        CandidateDominanceEntry(
+        SimulationEntry(
             typeof(WalkingRobotSimulationIISolution),
             "Maintain the robot's position and facing direction step by step on the perimeter, or map its position to a perimeter index using the formula",
             "Simulate a robot moving along the perimeter of a grid and report its position and direction",
             "O(1) time per command, O(1) space",
             "The perimeter is a cycle of boundary cells, so advancing, turning around, or rotating in place can be simulated directly or mapped to a cyclic path index.",
             "Recomputing the perimeter list on every command is unnecessary; the step simulation is already constant time."),
-        CandidateDominanceEntry(
+        GeometryEntry(
             typeof(QueensThatCanAttackTheKingSolution),
             "From the king's square walk outward along the eight queen directions, and if the first occupied square encountered holds a queen include it and stop that ray",
             "Find all queens that can directly attack a king on a chessboard",
             "O(8 × board size + queens) expected time, O(queens) space",
             "Every attacking queen must be the nearest piece along one of the eight rays from the king, so set lookup along each direction finds all attackers without considering blocked queens.",
             "Scanning every queen and testing line of sight without blocking costs O(queens × board); sorting queens per direction is more work than ray walking."),
-        CandidateDominanceEntry(
+        MatrixGridEntry(
             typeof(ProjectionAreaOf3DShapesSolution),
             "Sum all non-zero cell heights for the top projection, add row maxima for the front projection and column maxima for the side projection",
             "Compute the total area of all three orthogonal projections of a stacked-cube shape",
             "O(rows × cols) time, O(1) extra space",
             "Each nonzero column contributes one top face, while the front and side projections are exactly the maxima of each row and each column.",
             "Three separate passes recompute maxima; one combined pass reaches the same totals with fewer scans."),
-        CandidateDominanceEntry(
+        MatrixGridEntry(
             typeof(SurfaceAreaOf3DShapesSolution),
             "For each cell add exposed faces from its height and its neighbours' heights, either by bounds checks or using a padded border of zeros",
             "Compute the total surface area of a shape built from unit cubes on a grid",
             "O(rows × cols) time, O(rows × cols) or O(1) extra space",
             "Each column contributes top and bottom faces plus the difference between its height and each neighbour's height for every side, and a zero border removes boundary checks.",
             "Enumerating all cubes and checking six faces is O(total cubes); height-difference accumulation visits only cells."),
-        CandidateDominanceEntry(
+        GeometryEntry(
             typeof(MaxPointsOnALineSolution),
             "For each anchor point tally reduced slope keys to every other point in a hash map, and keep the maximum line count",
             "Find the maximum number of points lying on one straight line",
             "O(n^2) expected time, O(n) space",
             "Points collinear with an anchor share the same reduced direction vector, so the largest frequency over anchors is the maximum collinear count.",
             "Checking every point against every line defined by two others is O(n^3); cross-product comparisons without slope maps also multiply work."),
-        CandidateDominanceEntry(
+        GeometryEntry(
             typeof(MinimumAreaRectangleSolution),
             "Group points by x-coordinate, test every pair sharing x in order of increasing gap, and look up whether the remaining two corners exist",
             "Find the minimum-area axis-aligned rectangle formed by four of the given points",
             "O(n^2) expected time, O(n) space",
             "Two points with equal x-coordinates define a possible vertical side, and a set of points checks whether the opposite side exists at a smaller x offset.",
             "Checking all quadruples is O(n^4); sorting points by x lets the scan stop at the first area found."),
-        CandidateDominanceEntry(
+        GeometryEntry(
             typeof(PerfectRectangleSolution),
             "Sum rectangle areas and require them to equal the bounding box area, while toggling corners in a set so only the four outer corners remain",
             "Decide whether given axis-aligned rectangles tile a perfect rectangle without overlap or gaps",
             "O(n) expected time, O(n) space",
             "Non-overlapping full coverage forces total area equality with the bounding box, and corner parity cancellation leaves exactly the four outer corners.",
             "Pairwise overlap checking is O(n^2) and does not detect gaps; sweep-line area computation is more complex."),
-        CandidateDominanceEntry(
+        IntegerArithmeticEntry(
             typeof(MinimumCutsToDivideACircleSolution),
             "For even slice counts halve the count plus one, while for odd slice counts the minimum cuts equal the number of slices",
             "Find the minimum number of straight cuts needed to divide a circle into a given number of slices",
             "O(1) time, O(1) space",
             "Each straight cut can increase the number of pieces by at most two when it crosses an existing cut through the center, and parity determines whether the final pair can come from one diameter cut.",
             "Simulating cuts one at a time agrees with the formula but obscures the parity argument; searching over cut geometries is unnecessary."),
-        CandidateDominanceEntry(
+        IntegerArithmeticEntry(
             typeof(TrafficSignalColorSolution),
             "Reduce the timer modulo the cycle length and compare against the green and yellow duration boundaries",
             "Return the traffic signal color shown at a given timer value",
             "O(1) time, O(1) space",
             "Signal colors repeat with a fixed period, so modular reduction places any timer within one cycle and two range comparisons classify the color.",
             "Scanning minute by minute is O(timer); interval trees are overkill for a single periodic cycle."),
-        CandidateDominanceEntry(
+        DataStructureEntry(
             typeof(DesignCircularQueueSolution),
             "Maintain a fixed-capacity ring buffer with head, tail, and count for enqueue, dequeue, front, and rear operations",
             "Implement a circular queue with fixed capacity supporting enqueue, dequeue, front, rear, and emptiness queries",
             "O(1) time per operation, O(capacity) space",
             "A ring buffer wraps its indices modulo capacity, so both ends are reachable in constant time and the count distinguishes full from empty.",
             "A bounded queue delegates wrap-around to a standard collection with simpler code but identical asymptotic cost."),
-        CandidateDominanceEntry(
+        DataStructureEntry(
             typeof(DesignCircularDequeSolution),
             "Store values in a fixed-capacity ring buffer where head and tail move in opposite directions for insertions and removals at either end",
             "Implement a fixed-capacity double-ended queue supporting insert and delete at both ends",
             "O(1) time per operation, O(capacity) space",
             "Modular index arithmetic lets both ends insert and remove in constant time while count tracks occupancy against the capacity.",
             "A bounded deque collection handles growth and wrap-around internally; an array with shifting is O(capacity) per front operation."),
-        CandidateDominanceEntry(
+        DataStructureEntry(
             typeof(DesignFrontMiddleBackQueueSolution),
             "Maintain two deques split around the sequence midpoint, rebalancing sizes after each insertion or removal",
             "Implement a queue supporting insertion and removal at the front, middle, and back",
             "O(1) amortized time per operation, O(n) space",
             "Keeping the left and right deques within one element of each other makes the middle reachable directly at one deque's end, so every operation touches a constant number of ends.",
             "A single list inserting into the middle shifts O(n) elements; a linked list with a middle pointer avoids shifts but requires careful rebalancing."),
-        CandidateDominanceEntry(
+        DataStructureEntry(
             typeof(DesignHashSetSolution),
             "Store keys in a list scanned linearly or in a hash-set backing store, implementing add, remove, and contains over the same keyed interface",
             "Implement a set with add, remove, and contains operations",
             "O(n) linear scan or O(1) expected per operation, O(n) space",
             "Both implementations expose the same membership contract; scanning a list is direct while a hash set trades simpler reasoning for constant-time probing.",
             "A balanced tree provides O(log n) worst-case operations; a boolean array works only for bounded integer keys."),
-        CandidateDominanceEntry(
+        DataStructureEntry(
             typeof(DesignHashMapSolution),
             "Store key-value pairs in a linear-scan list or a hash-map backing store, implementing put, get, and remove with value replacement and default zero",
             "Implement a map with put, get, and remove operations",
             "O(n) linear scan or O(1) expected per operation, O(n) space",
             "Key lookup either walks the stored pairs or hashes directly to a bucket, and both preserve the same map contract including replacement.",
             "A balanced search tree gives O(log n) worst case; open addressing implements the map without a library hash container."),
-        CandidateDominanceEntry(
+        DataStructureEntry(
             typeof(DesignLinkedListSolution),
             "Store elements in a singly linked chain or an array list, implementing indexed get, insertion, deletion, and append",
             "Implement a linked list supporting get, add at head, add at tail, add at index, and delete at index",
             "O(n) indexed operations and O(1) end operations for linked nodes; O(n) shifts for the array list, O(n) space",
             "A linked chain reaches ends in constant time and walks nodes for indices, while an array list gives direct indexing but shifts on insertion.",
             "A doubly linked list with a tail pointer makes tail operations O(1) without traversal; a balanced sequence tree supports O(log n) indexing."),
-        CandidateDominanceEntry(
+        DataStructureEntry(
             typeof(DesignAStackWithIncrementOperationSolution),
             "Keep a bounded stack in an array; push appends, pop removes the top, and increment adds to the bottom k entries via an indexed or drained pass",
             "Implement a bounded stack supporting push, pop, and incrementing the bottom k elements",
             "O(1) push and pop, O(k) or O(1) lazy increment, O(maxSize) space",
             "A stack's bottom k elements are a prefix of its backing array, so incrementing them is a range addition over that prefix and lazy difference tracking can defer it to pops.",
             "Propagating increments on every pop with a lazy array is O(1) amortized; directly looping over k is simpler for small stacks."),
-        CandidateDominanceEntry(
+        DataStructureEntry(
             typeof(DesignATextEditorSolution),
             "Represent the text in a list or sequence with a cursor position, implementing insertion and deletion relative to the cursor and cursor movement",
             "Implement a text editor supporting character insertion, deletion, cursor left and right, and deleting the last characters before the cursor",
             "O(1) to O(length) per operation depending on backing structure, O(length) space",
             "All operations are defined relative to a cursor index, so maintaining the cursor alongside the text buffer lets each command act locally or by list operations.",
             "A rope or balanced sequence tree supports all operations in O(log n); a simple list is adequate for small edit scripts."),
-        CandidateDominanceEntry(
+        DataStructureEntry(
             typeof(DesignBitsetSolution),
             "Store bits in an array and either update all bits eagerly on flip or track a lazy flipped flag interpreted by every query",
             "Implement a fixed-size bitset supporting set, clear, flip, flip at index, bit at index, and count of set bits",
             "O(1) per index operation, O(size) for eager flip or O(1) lazy flip, O(size) space",
             "A lazy flip flag makes global flip constant time by toggling interpretation, while eager flipping touches every element once per flip.",
             "A packed bit word array reduces memory and lets flip-all use bitwise complement; a sorted set of set bits is slower per operation."),
-        CandidateDominanceEntry(
+        DataStructureEntry(
             typeof(DesignBrowserHistorySolution),
             "Keep a back stack of visited pages and a forward stack of closed pages so visit clears forward history, back pops to forward, and forward pops to back",
             "Implement browser history navigation with visit, back, and forward operations",
             "O(1) amortized time per operation, O(total visits) space",
             "Navigation moves pages between the back and forward stacks, so each operation touches stack tops while visit truncates the forward stack.",
             "A single list with an index pointer supports the same operations and handles truncation by dropping trailing entries."),
-        CandidateDominanceEntry(
+        DataStructureEntry(
             typeof(DesignMemoryAllocatorSolution),
             "Maintain a memory array tracking occupied blocks by id and allocate the leftmost contiguous free segment of the requested size, freeing by id scan",
             "Implement a memory allocator supporting allocate of contiguous blocks by size and freeing by block id",
             "O(n) per allocation or free scan, O(n) space for memory units",
             "A linear array directly models contiguous memory, so scanning for a run of free units finds the leftmost fitting block and stored start positions support freeing.",
             "A segment tree or interval map finds free runs in O(log n) but adds significant structural complexity."),
-        CandidateDominanceEntry(
+        DataStructureEntry(
             typeof(DetectSquaresSolution),
             "Count points in a coordinate frequency map, and on count queries enumerate each stored point as a diagonal corner to count matching squares with set lookups",
             "Count how many axis-aligned squares can be formed from a dynamic multiset of points",
             "O(n) expected time per count query, O(n) space",
             "Every square through a stored point has that point as one corner, and fixing the opposite corner determines the other two coordinates, which a frequency map checks in constant expected time.",
             "Scanning all pairs of points per query is O(n^2); grouping points by x reduces the diagonal candidates but needs additional indexing."),
-        CandidateDominanceEntry(
+        DataStructureEntry(
             typeof(DesignAnATMMachineSolution),
             "Track banknote counts by denomination in an array or map and withdraw greedily from the largest denomination, backtracking when exact change fails",
             "Implement an ATM that processes deposit and withdrawal requests against banknote counts",
             "O(1) per operation amortized over constant denominations with a five-slot array",
             "Only five denominations exist, so a tiny count array is a complete state and greedy withdrawal with limited rollback finds an exact combination when one exists.",
             "A hash map of counts is flexible but slower; unbounded subset search over the denominations is unnecessary for the fixed small set."),
-        CandidateDominanceEntry(
+        DataStructureEntry(
             typeof(DesignParkingSystemSolution),
             "Store remaining capacity for big, medium, and small car types in three counters or a map, and accept each car when its category count is positive",
             "Implement a parking system that accepts cars of three types while their category has free slots",
             "O(1) time per operation, O(1) space",
             "Each car type has an independent capacity, so a single counter decrement per accepted car fully models the system.",
             "A map keyed by car type generalizes to more types but adds lookup overhead; scanning a list of slots is linear per car."),
-        CandidateDominanceEntry(
+        DataStructureEntry(
             typeof(DesignSQLSolution),
             "Store inserted rows per named table in a list or map and answer select queries by projecting the requested columns in row order",
             "Implement a small SQL-like store supporting table creation, row insertion, and column selection",
             "O(rows × selected columns) time per query, O(total stored rows) space",
             "Tables are keyed by name and rows are appended in insertion order, so a select query scans the table's rows and projects the requested indices.",
             "Indexing rows by id accelerates lookups but queries return all rows; a full query planner is unnecessary for the limited operation set."),
-        CandidateDominanceEntry(
+        DataStructureEntry(
             typeof(DesignSpreadsheetSolution),
             "Store cell values by row and column in a map or array, and compute sum queries by iterating over the requested rectangle of cells",
             "Implement a spreadsheet supporting cell value updates and rectangular sum queries",
             "O(area) time per sum query, O(rows × cols) space",
             "A direct cell store makes updates constant time, and summing the requested subrectangle visits exactly the contributing cells.",
             "A 2D prefix-sum table would make sums O(1) but requires rebuilding after updates; sparse maps reduce memory when few cells are set."),
-        CandidateDominanceEntry(
+        DataStructureEntry(
             typeof(FrequencyTrackerSolution),
             "Track value counts and counts of frequencies in paired maps or sorted scan lists, so add adjusts both maps and existence checks whether any value has the target frequency",
             "Implement a tracker supporting adding a number and querying whether any number has a given frequency",
             "O(1) expected time per operation with paired maps",
             "Maintaining a frequency-of-frequencies map turns the existence query into a single lookup while each add updates two entries.",
             "Scanning the value map on every query is O(distinct); sorting by frequency adds ordering work not needed for existence."),
-        CandidateDominanceEntry(
+        DataStructureEntry(
             typeof(ImplementQueueUsingStacksSolution),
             "Use two stacks: push onto the input stack, and on pop or peek transfer all input elements to the output stack when it is empty",
             "Implement a FIFO queue using only stack operations",
             "O(1) amortized time per operation, O(n) space",
             "Reversing elements from the input stack into the output stack exposes the oldest element on top, and each element transfers at most once.",
             "A single stack with recursive rotation works but uses O(n) call depth; transferring half the stack is an alternative amortized scheme."),
-        CandidateDominanceEntry(
+        DataStructureEntry(
             typeof(ImplementStackUsingQueuesSolution),
             "Use one or two queues: push appends to the queue, and pop rotates elements until the newest element reaches the front",
             "Implement a LIFO stack using only queue operations",
             "O(n) time per pop, O(1) push, O(n) space",
             "Rotating the queue places the most recently pushed element at the front so dequeue removes the stack top, while push always enqueues at the back.",
             "Two queues alternate roles to keep the top at one queue's front; a single queue with n-1 rotations is simpler."),
-        CandidateDominanceEntry(
+        DataStructureEntry(
             typeof(InsertDeleteGetRandomO1Solution),
             "Map values to their indices in a dynamic array; removal swaps the last element into the removed slot and pops, while random selection indexes the array uniformly",
             "Implement a set supporting insert, remove, and uniform random element selection in expected constant time",
             "O(1) expected time per operation, O(n) space",
             "The index map gives constant-time lookup and deletion once the removed element is replaced by the last element, and the dense array supports uniform random indexing.",
             "Scanning a list for removal is O(n); auxiliary index sets per value are only needed when duplicates must be supported."),
-        CandidateDominanceEntry(
+        DataStructureEntry(
             typeof(InsertDeleteGetRandomO1DuplicatesAllowedSolution),
             "Map each value to a set of array indices; insertion appends and records its index, removal swaps the last occurrence into the removed slot, and random selection indexes the array uniformly",
             "Implement a multiset supporting insert, remove one occurrence, and uniform random element selection",
             "O(1) expected time per operation, O(n) space",
             "Index sets track every occurrence of a value, so swap-remove updates both affected entries while the dense array keeps uniform sampling trivial.",
             "Storing linked occurrence chains avoids hash-set overhead; recomputing counts on scan is O(n) per removal."),
-        CandidateDominanceEntry(
+        DataStructureEntry(
             typeof(PeekingIteratorSolution),
             "Maintain an index cursor or a one-element lookahead buffer so peek returns the next element without advancing past it",
             "Wrap an iterator to add a peek operation returning the next element without consuming it",
             "O(1) time per operation, O(1) space",
             "Caching the next value in a buffer decouples observation from consumption, so peek and next both read the same cached element and only next advances.",
             "Indexing a source list directly avoids the buffer but requires a materialized source; calling next twice on peek would lose elements."),
-        CandidateDominanceEntry(
+        DataStructureEntry(
             typeof(RLEIteratorSolution),
             "Store encoded count-value runs in a queue or indexed array and consume counts by decrementing the current run and returning its value when remaining count suffices",
             "Implement an iterator over a run-length encoded array supporting consuming n elements and returning the last consumed value",
             "O(1) amortized time per next call, O(runs) space",
             "Each run supplies its value up to its count; decrementing the current run and skipping exhausted runs processes any request in amortized constant time.",
             "Decompressing the entire array uses O(total elements) space; binary searching remaining counts adds unnecessary structure."),
-        CandidateDominanceEntry(
+        DataStructureEntry(
             typeof(TweetCountsPerFrequencySolution),
             "Store tweet timestamps per user in a list or map and, for a frequency query, count timestamps falling within fixed-size chunks of the requested time range",
             "Compute tweet counts per user grouped into fixed time intervals over a date range",
             "O(tweets for user + chunks) time per query, O(total tweets) space",
             "Grouping timestamps by user narrows the query to relevant entries, and chunk arithmetic assigns each timestamp to its interval without scanning unrelated users.",
             "Sorting timestamps enables binary-search range counting with prefix sums but adds ordering cost; flat scanning all users is O(total tweets)."),
-        CandidateDominanceEntry(
+        StringScanEntry(
             typeof(AmbiguousCoordinatesSolution),
             "Enumerate every split between digit positions and every parenthesis insertion between the two numbers, keeping only valid coordinate representations",
             "Return all possible coordinate representations formed by splitting and parenthesizing wrapped digits",
             "O(length^3) time for enumerating splits and decimal points, O(output) space",
             "Coordinate pairs arise from every split of the digit string, and for each resulting number every decimal-point insertion either stays integral or has no leading or trailing zero, so direct enumeration covers all valid forms.",
             "Parsing with a general number grammar is more complex; a recursive descent over split points repeats validation work."),
-        CandidateDominanceEntry(
+        MatrixGridEntry(
             typeof(AvailableCapturesForRookSolution),
             "Locate the white rook, then walk four rays outward until the first piece; count a capture whenever that piece is a black pawn",
             "Count the white rooks' available captures of black pawns on a chessboard",
             "O(board cells) time, O(1) space",
             "Only the nearest piece along each of the four orthogonal directions can be captured, so stopping each ray at the first piece finds every legal capture.",
             "Scanning every row and column separately visits the board multiple times; full board search for captures without stopping repeats work."),
-        CandidateDominanceEntry(
+        OrderedSearchEntry(
             typeof(BinarySearchAlgorithmSolution),
             "Maintain low and high bounds and compare the midpoint value against the target, narrowing to one half until found or the interval empties",
             "Find the index of a target value in a sorted array or report that it is absent",
             "O(log n) time, O(1) space",
             "Sorted order guarantees that if the midpoint is too small the target cannot lie left and if too large it cannot lie right, so each step halves the candidates.",
             "Linear scan is O(n) but simpler for unsorted or tiny arrays; lower-bound variants handle duplicates and insertion positions."),
-        CandidateDominanceEntry(
+        IntegerArithmeticEntry(
             typeof(CalculateAmountPaidInTaxesSolution),
             "Walk tax brackets from zero, taxing the portion of income above the previous upper bound at each bracket's rate until income runs out",
             "Calculate the total tax paid given progressive tax brackets and an income",
             "O(brackets) time, O(1) space",
             "Progressive taxation is additive over disjoint income slices, so each bracket taxes only the income slice between the previous upper bound and its own limit.",
             "Binary searching the final bracket saves scanning when brackets are numerous; tax-table precomputation is equivalent."),
-        CandidateDominanceEntry(
+        MatrixGridEntry(
             typeof(CheckKnightTourConfigurationSolution),
             "Require the grid to start at zero, cover every cell index, and place consecutive movement indices at knight-move offsets from one another",
             "Validate whether a grid describes a valid knight's tour configuration on an n×n board",
             "O(n^2) time, O(n^2) space for position lookup",
             "A valid tour visits every cell once in index order with knight displacements, so storing each index's position lets consecutive indices be checked for a legal move.",
             "Rescanning the entire grid for each next index is O(n^4); a move-table lookup over positions is the same O(n^2) work with simpler indexing."),
-        CandidateDominanceEntry(
+        GeometryEntry(
             typeof(CircleAndRectangleOverlappingSolution),
             "Clamp the circle center to the rectangle bounds to find the nearest rectangle point, and check whether its distance to the center is within the radius",
             "Decide whether a circle and an axis-aligned rectangle overlap",
             "O(1) time, O(1) space",
             "The closest point of a rectangle to a center is obtained by clamping each coordinate to the rectangle interval, so the minimum distance decides overlap.",
             "Scanning all lattice points in the rectangle is O(area) and fails for large rectangles or non-integer geometry."),
-        CandidateDominanceEntry(
+        IntegerArithmeticEntry(
             typeof(ClosestDivisorsSolution),
             "Scan candidate divisors near the square root of num+1 and num+2 to find the factor pair whose product is closest to the target value",
             "Find the two integers whose product is closest to num+1 or num+2",
             "O(sqrt(num)) time, O(1) space",
             "For a target value the closest factor pair is found by scanning candidate divisors around its square root, and only the two candidate targets need checking.",
             "Testing all pairs of integers is O(num^2); binary search over the divisor range is O(log num) with the same monotone property."),
-        CandidateDominanceEntry(
+        LinkedListEntry(
             typeof(CopyListWithRandomPointerSolution),
             "Create a map from each original node to its clone, then wire each clone's next and random pointers by looking up the mapped original targets",
             "Create a deep copy of a linked list whose nodes carry an extra random pointer",
             "O(n) expected time, O(n) space",
             "Mapping original nodes to clones gives constant-time access to the clone for any next or random target, so two passes build and link the copy safely.",
             "Interleaving clones after their originals achieves O(1) extra space but mutates the input temporarily; recursive copying risks stack overflow."),
-        CandidateDominanceEntry(
+        GeometryEntry(
             typeof(CountLatticePointsInsideACircleSolution),
             "For each circle iterate over its bounding-box integer coordinates, test the squared distance against the radius squared, and add qualifying points to a set",
             "Count lattice points covered by at least one given circle",
@@ -8457,196 +8483,196 @@ internal static class ProblemSpecializations
             typeof(DirectionAssignmentsWithExactlyKVisiblePeopleSolution),
             "Pascal-style dynamic programming combines visible counts from the left and right of a fixed position using binomial identities",
             "Count direction assignments where exactly k people are visible from one end given a person at a fixed position"),
-        CandidateDominanceEntry(
+        DataStructureEntry(
             typeof(EncodeAndDecodeTinyURLSolution),
             "Assign each long URL a sequential short code stored in a list or hash map, and decode by scanning or looking up the stored mapping",
             "Encode a long URL into a short URL and decode it back",
             "O(n) linear scan or O(1) expected per operation with a hash map, O(n) space",
             "A registry mapping short identifiers to long URLs makes encoding and decoding inverse operations, with the map accelerating lookup over linear scanning.",
             "Hashing the URL deterministically avoids storage but risks collisions; randomized identifiers still need a lookup table."),
-        CandidateDominanceEntry(
+        DataStructureEntry(
             typeof(ApplyDiscountEveryNOrdersSolution),
             "Look up each item's price in a catalog map or list, sum the bill, and apply the discount percentage whenever the order count is a multiple of n",
             "Implement a cashier that totals item prices and applies a discount on every n-th customer",
             "O(items per order) time per bill, O(products) space",
             "A catalog maps product ids to prices for constant lookup, and a customer counter decides whether the current order receives the discount before summing.",
             "Scanning the catalog linearly trades lookup speed for simpler code; recomputing discounts per item is unnecessary."),
-        CandidateDominanceEntry(
+        GeometryEntry(
             typeof(ErectTheFenceSolution),
             "Sort points and build lower and upper hulls with a monotone chain, popping while the cross product turns clockwise and deduplicating vertical-edge points",
             "Return the points lying on the outer boundary of a set of trees",
             "O(n log n) time, O(n) space",
             "The convex hull consists of the monotone lower and upper chains, and the turning condition identifies all boundary points including those collinear on an edge.",
             "Checking every pair of points against all half-planes is O(n^3); gift wrapping is O(nh) and complicated by collinear boundary points."),
-        CandidateDominanceEntry(
+        GeometryEntry(
             typeof(FindPolygonWithTheLargestPerimeterSolution),
             "Sort side lengths ascending, maintain a running sum, and accept the largest prefix whose current side is less than the sum of all earlier sides",
             "Find the largest perimeter of a non-degenerate polygon that can be built from the given side lengths",
             "O(n log n) time, O(n) space for sorting",
             "A sorted prefix can form a polygon exactly when its largest side is strictly smaller than the sum of the remaining sides, and checking each prefix finds the largest valid perimeter.",
             "Enumerating subsets is exponential; checking only the full set misses that excluding the largest side may form the best polygon."),
-        CandidateDominanceEntry(
+        SimulationEntry(
             typeof(FlowerPlantingWithNoAdjacentSolution),
             "Process gardens in increasing index order and give each garden the first of four colours not used by its already-coloured adjacent gardens",
             "Assign one of four flower types to each garden so adjacent gardens have different colors",
             "O(n + edges) time, O(n + edges) space",
             "A path graph is traversable in index order, and each garden has at most three previously colored neighbours, so one of four colors is always free.",
             "Adjacency-list construction avoids rescanning paths; backtracking search is exponential though not needed for a path graph."),
-        CandidateDominanceEntry(
+        RandomizedEntry(
             typeof(GenerateRandomPointInACircleSolution),
             "Draw uniformly from the enclosing square and reject points outside the circle, or choose an angle uniformly and a radius proportional to its square root",
             "Generate a uniformly random point inside a circle given its center and radius",
             "O(1) expected time per point, O(1) space",
             "Uniform rejection from the bounding square preserves uniformity over the disk, while the polar square-root radius corrects area bias without rejection.",
             "Choosing the radius uniformly without the square root biases samples toward the center; rejection is simpler but can reject about 21% of draws."),
-        CandidateDominanceEntry(
+        RandomizedEntry(
             typeof(ImplementRand10UsingRand7Solution),
             "Generate a number in 1..49 from two independent draws in 1..7 and reject values above 40 before mapping into 1..10",
             "Implement a uniform random integer in 1..10 using only a uniform 1..7 generator",
             "O(1) expected calls, O(1) space",
             "Two draws give 49 equally likely pairs, and rejecting the nine excess pairs leaves 40 equally likely outcomes that map uniformly onto 1..10.",
             "Recycling rejected values reduces wasted entropy but adds state and is easy to get subtly biased; direct base-7 arithmetic formalizes the mapping."),
-        CandidateDominanceEntry(
+        MatrixGridEntry(
             typeof(LengthOfLongestVShapedDiagonalSegmentSolution),
             "Walk diagonals with direction-aware dynamic programming, tracking descending and ascending runs to measure the longest valley-shaped segment",
             "Find the longest diagonal segment shaped like a V in a grid",
             "O(rows × cols) time, O(rows × cols) space or O(1) rolling rows",
             "Diagonal segments continue only while values descend then ascend, so storing per-direction lengths at each cell lets one pass combine the two arms of every valley.",
             "Brute-force walking from every cell is O(rows × cols × min(rows, cols)); forward/backward directional DP is equivalent with extra passes."),
-        CandidateDominanceEntry(
+        GeometryEntry(
             typeof(MaximumAreaRectangleWithPointConstraintsISolution),
             "Enumerate point pairs as rectangle diagonals and look up whether the other two corner points exist, keeping the largest area among valid empty rectangles",
             "Find the maximum area of an axis-aligned rectangle with corners among the given points",
             "O(n^2) time and O(n) space with a corner set",
             "Opposite corners determine the other two coordinates, so a set lookup confirms each candidate rectangle in constant expected time and the maximum area follows.",
             "Scanning all point quadruples is O(n^4); grouping points by row or column reduces candidates but adds sorting."),
-        CandidateDominanceEntry(
+        IntegerArithmeticEntry(
             typeof(NumberOfDigitOneSolution),
             "For each decimal position count how many times digit one appears using the higher digits, current digit, and lower remainder with boundary corrections",
             "Count the total number of digit one occurrences in all numbers from 1 to n",
             "O(log n) time, O(1) space",
             "At each position the count of ones depends only on the higher prefix, the current digit, and the lower suffix, so summing closed-form contributions per place gives the total.",
             "Scanning every number and its digits is O(n log n); digit DP computes the same count with more state machinery."),
-        CandidateDominanceEntry(
+        TreeTraversalEntry(
             typeof(PathSumSolution),
             "Depth-first descend from the root subtracting each node's value from the target and accept a leaf when the remaining target reaches zero",
             "Decide whether the tree has a root-to-leaf path whose node values sum to a target",
             "O(n) time, O(h) recursion space",
             "Every root-to-leaf path is explored exactly once by recursion carrying the remaining sum, and only leaf nodes terminate a valid path.",
             "Enumerating all root-to-leaf paths into a list uses O(n) extra space; breadth-first search carrying pairs uses O(width) space."),
-        CandidateDominanceEntry(
+        IntegerArithmeticEntry(
             typeof(PrimePalindromeSolution),
             "Increment candidates from the lower bound, skipping non-palindromes, until a palindrome that is prime is found, or generate palindromes and test primality",
             "Find the smallest prime palindrome greater than or equal to a given number",
             "O(answer × sqrt(answer)) for sequential scanning or O(palindromes × sqrt(answer)) with generation",
             "Only palindromes need primality testing, and checking candidates in increasing order guarantees the first prime palindrome is smallest.",
             "Generating palindromes skips large runs of non-palindromes; sieve precomputation works only for bounded answers."),
-        CandidateDominanceEntry(
+        IntegerArithmeticEntry(
             typeof(ReachingPointsSolution),
             "Decrement the target coordinates backward by subtracting the smaller from the larger, or reduce modulo with a guard when the start coordinate bounds the move count",
             "Decide whether target coordinates can be reached from start coordinates by summing moves",
             "O(tx + ty) subtractive or logarithmic modulo reduction time, O(1) space",
             "Forward moves only add one coordinate to the other, so reversing by subtracting the smaller target coordinate identifies the unique predecessor at each step.",
             "Forward exploration has exponentially many paths; modulo reduction leaps over repeated subtractions and remains exact with the bounding guard."),
-        CandidateDominanceEntry(
+        GeometryEntry(
             typeof(FindMaximumAreaOfATriangleSolution),
             "Enumerate triples of points to compute cross-product areas, or use row and column coordinate extremes to bound base and height products",
             "Find the maximum area of a triangle formed by three given points",
             "O(n^3) time brute force or O(n) with coordinate spread maps, O(n) space",
             "Any triangle's area is half the cross product of two edge vectors, and among points grouped by coordinate the extremal spreads maximize base times height.",
             "Convex hull reduction discards interior points but still examines hull triples; rotating calipers improve large hulls."),
-        CandidateDominanceEntry(
+        GeometryEntry(
             typeof(FindTheLargestAreaOfSquareInsideTwoRectanglesSolution),
             "Compare each pair of axis-aligned rectangles, compute the overlap width and height, and take the smaller dimension as the largest square side for that pair",
             "Find the largest axis-aligned square inside the overlap of two or more rectangles",
             "O(n^2) time, O(1) extra space",
             "A square inside two overlapping rectangles is bounded by the smaller of the overlap's width and height, so checking all pairs yields the maximum side.",
             "Sweeping events could reduce large cases below quadratic; taking min(width, height) is the key geometric reduction."),
-        CandidateDominanceEntry(
+        GeometryEntry(
             typeof(ManhattanDistancesOfAllArrangementsOfPiecesSolution),
             "Sum the horizontal and vertical coordinate differences over all pairs of cells by closed-form formulas weighted by the number of arrangements",
             "Sum Manhattan distances between all pairs of pieces across all arrangements on a grid",
             "O(1) time, O(1) space",
             "Each coordinate's contribution factors into pairwise distance sums over grid lines, so closed-form counting avoids enumerating arrangements or pairs.",
             "Brute-force arrangements enumerate combinatorially many placements; simulating each arrangement is impossible for large boards."),
-        CandidateDominanceEntry(
+        GeometryEntry(
             typeof(MaximumNumberOfDartsInsideOfACircularDartboardSolution),
             "Generate candidate circles through each pair of darts at the given radius and count darts inside each candidate circle, keeping the maximum",
             "Find the maximum number of darts that can be covered by a circle of a given radius",
             "O(n^3) time, O(n) candidate space",
             "An optimal circle can be shifted until two darts lie on its boundary, so enumerating all pair-derived candidate centers covers an optimal placement.",
             "Random or grid sampling risks missing the optimum; angular sweep over each dart can improve the worst-case complexity."),
-        CandidateDominanceEntry(
+        GeometryEntry(
             typeof(MinimizeManhattanDistancesSolution),
             "Transform points to u = x + y and v = x - y where Manhattan distance becomes the max of coordinate differences, then sweep sorted coordinates to find the closest pair",
             "Find the minimum Manhattan distance between any two given points",
             "O(n log n) time, O(n) space",
             "Under the u-v transform Manhattan distance equals max(|du|, |dv|), and a sorted sweep over one coordinate with an active window finds the minimum pair quickly.",
             "Comparing all pairs is O(n^2) and simple for small inputs; divide-and-conquer achieves O(n log n) with a different split."),
-        CandidateDominanceEntry(
+        GeometryEntry(
             typeof(MinimumAreaRectangleIISolution),
             "Group point pairs by shared midpoint and squared diagonal length, then combine orthogonal diagonals within each group to compute rectangle areas",
             "Find the minimum area of any rectangle formed by four given points, including rotated rectangles",
             "O(n^2 + groups × pairs) time, O(n^2) space for diagonal groups",
             "A parallelogram or rectangle's diagonals share a midpoint and, for rectangles, equal lengths; grouping by those invariants restricts combinations to genuine rectangles.",
             "Enumerating all quadruples is O(n^4); checking perpendicularity from diagonal vectors replaces the rectangle condition cheaply."),
-        CandidateDominanceEntry(
+        IntegerArithmeticEntry(
             typeof(PartitionArrayForMaximumXorAndAndSolution),
             "Combine the XOR linear basis of all values with their sum structure to bound and compute the maximum partition value",
             "Partition the array into two non-empty subsets maximizing the sum of their XOR values",
             "O(n log V) time with bit basis, O(1) space",
             "Partitioning into two subsets splits each bit's contribution; the linear XOR basis captures the maximum achievable XOR, and the remaining bits determine the optimum.",
             "Enumerating all partitions is 2^n; subset-sum over XOR values is exponential in bit width."),
-        CandidateDominanceEntry(
+        RandomizedEntry(
             typeof(RandomFlipMatrixSolution),
             "Maintain unchosen cell indices in a dense array and swap-remove a uniformly chosen index on each flip, mapping it back to row and column",
             "Implement random selection of an unchosen cell in an m×n matrix and resetting all cells to unchosen",
             "O(1) expected time per flip, O(rows × cols) space",
             "Swap-remove keeps unchosen cells dense so uniform index sampling selects each remaining cell with equal probability in constant expected time.",
             "Rejection sampling retries repeated flips and degrades as few cells remain; linear scans over all cells are O(rows × cols) per flip."),
-        CandidateDominanceEntry(
+        RandomizedEntry(
             typeof(RandomPickWithBlacklistSolution),
             "Map blacklisted values that collide with the allowed prefix to free values above it, sampling uniformly over the reduced range, or reject blacklisted draws",
             "Implement uniform random selection of an integer in a range excluding a blacklist",
             "O(1) expected time per pick, O(blacklist) space",
             "The allowed values count is range size minus blacklist size, and remapping blacklisted low values to free high values turns selection into a uniform draw from that reduced prefix.",
             "Rejection sampling wastes draws when blacklist density is high; maintaining a fully shuffled array uses O(range) space."),
-        CandidateDominanceEntry(
+        MatrixGridEntry(
             typeof(RightTrianglesSolution),
             "Tally ones per row and column, then for each occupied cell add (rowOnes - 1) × (colOnes - 1) right triangles with that cell at the corner",
             "Count right triangles formed by three ones in a binary grid",
             "O(rows × cols) time, O(rows + cols) space",
             "Every right triangle's right angle lies at a one-cell whose two legs run along its row and column to other ones, so the row and column tallies count all choices directly.",
             "Scanning pairs of row and column cells for every corner is O(rows × cols × (rows + cols)); triple enumeration is far slower."),
-        CandidateDominanceEntry(
+        MatrixGridEntry(
             typeof(SpiralMatrixIIISolution),
             "Walk outward from the starting cell with horizontal and vertical strides of growing length, emitting cells that fall inside the grid bounds",
             "Return the coordinates visited by a clockwise spiral walk starting at a cell and covering an entire grid",
             "O(rows × cols) time, O(1) extra space besides output",
             "A spiral walk consists of alternating east, south, west, and north segments whose lengths grow every two turns, so simulating strides visits each in-bounds cell once.",
             "Tracking visited cells in a set uses O(rows × cols) extra space; direct stride arithmetic avoids the set."),
-        CandidateDominanceEntry(
+        MatrixGridEntry(
             typeof(SpiralMatrixIVSolution),
             "Fill a generated matrix in spiral order by shrinking top, bottom, left, and right boundaries while walking a linked list of values",
             "Fill an m×n matrix with linked-list values in spiral order, using -1 for remaining cells",
             "O(rows × cols + list length) time, O(rows × cols) space",
             "Spiral filling follows the same shrinking-boundary order as spiral traversal, so advancing the list pointer while filling boundary cells visits every required position once.",
             "Tracking visited cells or direction vectors adds state; boundary shrinking directly limits each side's fill range."),
-        CandidateDominanceEntry(
+        GeometryEntry(
             typeof(RectangleAreaIISolution),
             "Sweep rectangle x-edge events while maintaining the union length of active y-intervals, or compress coordinates and sum covered cell areas",
             "Compute the total area covered by a union of axis-aligned rectangles",
             "O(n log n + n × events) sweep-line time, O(n) space",
             "Between consecutive x-events the active rectangle set is constant, so its y-union length times the x-slab width contributes exactly the newly covered area.",
             "Grid painting is O(area) and infeasible for large coordinates; coordinate compression is simpler but potentially quadratic in unique coordinates."),
-        CandidateDominanceEntry(
+        GeometryEntry(
             typeof(SeparateSquaresIISolution),
             "Sweep square events by x to compute the covered horizontal width at any y, then binary search for the y where area above equals area below",
             "Find the horizontal line that divides the total area of non-overlapping squares into equal halves",
             "O(n log n log range) time with event sweep and bisection, O(n) space",
             "The covered width as a function of y is piecewise linear, so prefix area can be evaluated at any y and bisection finds the midpoint.",
             "Computing prefix areas by direct simulation is too slow; sorting event y-coordinates and integrating piecewise-linear widths avoids bisection but needs careful handling of overlapping intervals."),
-        CandidateDominanceEntry(
+        TreeTraversalEntry(
             typeof(StepByStepDirectionsFromABinaryTreeNodeToAnotherSolution),
             "Find root-to-node paths for start and destination, locate the lowest common ancestor, and output upward steps from start followed by downward directions to destination",
             "Return the step directions from one tree node to another as a path string",
@@ -8816,6 +8842,357 @@ internal static class ProblemSpecializations
             evaluationStrategy,
             eliminatedMachinery,
             "Single-pass monotonic deque",
+            complexity,
+            change,
+            whyTheStructureFits,
+            alternativesAndMismatches);
+
+    private static ProblemSpecialization LinkedListEntry(
+        Type solutionType,
+        string algebra,
+        string change,
+        string complexity,
+        string whyTheStructureFits,
+        string alternativesAndMismatches,
+        string representation = "Linked nodes with traversal cursors, materialized values, or a source-to-clone map",
+        string evaluationStrategy = "One or more directional walks reading values, rewiring links, or pairing mirrored nodes",
+        string eliminatedMachinery = "Random indexing, array rebuilding, node reallocation") =>
+        new(
+            solutionType,
+            LinkedListChain,
+            "Sequential node traversal",
+            "Pointer-level structural update or query",
+            "Finite singly linked list",
+            "Access only through Next references",
+            algebra,
+            representation,
+            evaluationStrategy,
+            eliminatedMachinery,
+            "Direct linked-node manipulation",
+            complexity,
+            change,
+            whyTheStructureFits,
+            alternativesAndMismatches);
+
+    private static ProblemSpecialization CollectionLookupEntry(
+        Type solutionType,
+        string algebra,
+        string change,
+        string complexity,
+        string whyTheStructureFits,
+        string alternativesAndMismatches,
+        string representation = "Hash set or frequency map keyed by values, coordinates, or records",
+        string evaluationStrategy = "Single pass probing and updating keyed entries, then reading counts, members, or grouped output in key order",
+        string eliminatedMachinery = "Pairwise comparison, repeated scans, balanced-tree operations") =>
+        new(
+            solutionType,
+            CollectionLookupChain,
+            "Keyed collection aggregation",
+            "Set or map membership and frequency probe",
+            "Finite input sequence or keyed records",
+            "Keys are hashable and equality comparable",
+            algebra,
+            representation,
+            evaluationStrategy,
+            eliminatedMachinery,
+            "Hash set or dictionary accumulation",
+            complexity,
+            change,
+            whyTheStructureFits,
+            alternativesAndMismatches);
+
+    private static ProblemSpecialization SortingEntry(
+        Type solutionType,
+        string algebra,
+        string change,
+        string complexity,
+        string whyTheStructureFits,
+        string alternativesAndMismatches,
+        string representation = "Sorted array, list, or index ordering",
+        string evaluationStrategy = "Sort once, then scan adjacent entries, positions, or ranks",
+        string eliminatedMachinery = "Repeated selection passes, unsorted rescans, pairwise comparisons") =>
+        new(
+            solutionType,
+            SortingChain,
+            "Ordered sequence processing",
+            "Comparison or key sorting followed by linear scan",
+            "Finite sequence with a total order or computable sort key",
+            "Values or keys are comparable and sorting preserves the needed order",
+            algebra,
+            representation,
+            evaluationStrategy,
+            eliminatedMachinery,
+            "Sort plus ordered scan",
+            complexity,
+            change,
+            whyTheStructureFits,
+            alternativesAndMismatches);
+
+    private static ProblemSpecialization MatrixGridEntry(
+        Type solutionType,
+        string algebra,
+        string change,
+        string complexity,
+        string whyTheStructureFits,
+        string alternativesAndMismatches,
+        string representation = "2D array with row-column indices, boundary pointers, direction vectors, position map, neighbor offsets, or directional state table",
+        string evaluationStrategy = "Nested loops, boundary shrinking, spiral or stride walks, index remapping, directional ray or path walks, row-column tally scans, neighbor-state updates, or row-wise sorting and scanning",
+        string eliminatedMachinery = "Graph search queues, visited sets, repeated full-grid rescans where direct indexing suffices") =>
+        new(
+            solutionType,
+            MatrixGridChain,
+            "Coordinate-indexed grid processing",
+            "Scan, transform, or fill cells by row-column coordinates",
+            "Rectangular row-column grid or boundary walk",
+            "Cells are addressable by row-column coordinates or flattened index",
+            algebra,
+            representation,
+            evaluationStrategy,
+            eliminatedMachinery,
+            "Direct nested loops or boundary/direction pointers",
+            complexity,
+            change,
+            whyTheStructureFits,
+            alternativesAndMismatches);
+
+    private static ProblemSpecialization GeometryEntry(
+        Type solutionType,
+        string algebra,
+        string change,
+        string complexity,
+        string whyTheStructureFits,
+        string alternativesAndMismatches,
+        string representation = "Coordinate tuples, vectors, squared distances, intervals, or shape bounds",
+        string evaluationStrategy = "Pair/triple enumeration, cross products, interval overlap, sorted sweeps, or closed-form area, distance, and count formulas",
+        string eliminatedMachinery = "Floating-point geometry, grid-cell simulation, general polygon clipping") =>
+        new(
+            solutionType,
+            GeometryChain,
+            "Euclidean coordinate and shape evaluation",
+            "Distance, slope, area, intersection, hull, or coverage predicate",
+            "Finite points, line segments, or axis-aligned and circular shapes",
+            "Integer coordinates or simple closed-form geometry",
+            algebra,
+            representation,
+            evaluationStrategy,
+            eliminatedMachinery,
+            "Direct coordinate arithmetic and enumeration",
+            complexity,
+            change,
+            whyTheStructureFits,
+            alternativesAndMismatches);
+
+    private static ProblemSpecialization DataStructureEntry(
+        Type solutionType,
+        string algebra,
+        string change,
+        string complexity,
+        string whyTheStructureFits,
+        string alternativesAndMismatches,
+        string representation = "Backing ring buffer, array, list, stack/queue pair, hash set/map, deque, or cursor state",
+        string evaluationStrategy = "Initialize stored state, then apply each command to the backing structure",
+        string eliminatedMachinery = "Rebuilding state from scratch per operation, nested linear scans where indexed access suffices") =>
+        new(
+            solutionType,
+            DataStructureChain,
+            "Operation-driven mutable state",
+            "Insert, delete, update, encode/decode, or query operations over stored state",
+            "Finite command sequence or streaming key-value data",
+            "Backing structure selected for bounded per-operation work",
+            algebra,
+            representation,
+            evaluationStrategy,
+            eliminatedMachinery,
+            "Encapsulated data structure with operation methods",
+            complexity,
+            change,
+            whyTheStructureFits,
+            alternativesAndMismatches);
+
+    private static ProblemSpecialization SimulationEntry(
+        Type solutionType,
+        string algebra,
+        string change,
+        string complexity,
+        string whyTheStructureFits,
+        string alternativesAndMismatches,
+        string representation = "Mutable state variables, counters, queues, stacks, schedules, or color arrays",
+        string evaluationStrategy = "Process inputs or commands in order updating state and recording requested results",
+        string eliminatedMachinery = "Backtracking search, global recomputation, closed-form shortcuts where simulation is needed") =>
+        new(
+            solutionType,
+            SimulationChain,
+            "Step-by-step state simulation",
+            "Apply events or local rules to mutable state",
+            "Bounded command sequence or finite discrete state",
+            "State transitions depend only on current local state",
+            algebra,
+            representation,
+            evaluationStrategy,
+            eliminatedMachinery,
+            "Direct simulation loop over inputs or commands",
+            complexity,
+            change,
+            whyTheStructureFits,
+            alternativesAndMismatches);
+
+    private static ProblemSpecialization IntegerArithmeticEntry(
+        Type solutionType,
+        string algebra,
+        string change,
+        string complexity,
+        string whyTheStructureFits,
+        string alternativesAndMismatches,
+        string representation = "Integers, quotient/remainder digits, bits, divisor candidates, sieve flags, or modular accumulators",
+        string evaluationStrategy = "Bounded loops, Euclid/divisibility tests, bit scans, or direct formulas",
+        string eliminatedMachinery = "Materialized graphs, floating-point approximation, exponential state space") =>
+        new(
+            solutionType,
+            IntegerArithmeticChain,
+            "Direct numeric computation",
+            "Divisibility, primality, digit, bit, modular, or counting computation",
+            "Bounded integers, digits, bit patterns, or small numeric ranges",
+            "Bounded loops, gcd/divisibility tests, bit operations, or closed-form counts",
+            algebra,
+            representation,
+            evaluationStrategy,
+            eliminatedMachinery,
+            "Direct arithmetic/bit loop or formula",
+            complexity,
+            change,
+            whyTheStructureFits,
+            alternativesAndMismatches);
+
+    private static ProblemSpecialization StringScanEntry(
+        Type solutionType,
+        string algebra,
+        string change,
+        string complexity,
+        string whyTheStructureFits,
+        string alternativesAndMismatches,
+        string representation = "String or character array with index cursors, wildcard markers, or a token list",
+        string evaluationStrategy = "Single or two-pointer character scan, greedy matching, or split-transform-join",
+        string eliminatedMachinery = "Suffix index or trie, regular-expression engine, repeated substring materialization") =>
+        new(
+            solutionType,
+            StringScanChain,
+            "Sequential character processing",
+            "Match, validate, parse, generate, or reorder characters or tokens",
+            "Finite string, character pattern, or delimited token sequence",
+            "Small character alphabet or delimited tokens",
+            algebra,
+            representation,
+            evaluationStrategy,
+            eliminatedMachinery,
+            "Direct string traversal or parsing loop",
+            complexity,
+            change,
+            whyTheStructureFits,
+            alternativesAndMismatches);
+
+    private static ProblemSpecialization TreeTraversalEntry(
+        Type solutionType,
+        string algebra,
+        string change,
+        string complexity,
+        string whyTheStructureFits,
+        string alternativesAndMismatches,
+        string representation = "Linked binary-tree nodes with a recursive stack or root-to-node path tracking",
+        string evaluationStrategy = "Depth-first traversal carrying the remaining sum or root-to-node path",
+        string eliminatedMachinery = "General graph cycle guards, memoization, repeated subtree rescans") =>
+        new(
+            solutionType,
+            TreeTraversalChain,
+            "Recursive tree path exploration",
+            "Root-to-node path sum or ancestor-path search",
+            "Rooted binary tree of values",
+            "Single root-based search over unique parent paths",
+            algebra,
+            representation,
+            evaluationStrategy,
+            eliminatedMachinery,
+            "Recursive DFS or root-path construction",
+            complexity,
+            change,
+            whyTheStructureFits,
+            alternativesAndMismatches);
+
+    private static ProblemSpecialization RandomizedEntry(
+        Type solutionType,
+        string algebra,
+        string change,
+        string complexity,
+        string whyTheStructureFits,
+        string alternativesAndMismatches,
+        string representation = "Random source with candidate array, reservoir, deque, rejection loop, or remapped range",
+        string evaluationStrategy = "Expected constant-time selection, swap-shuffle, or rejection retry",
+        string eliminatedMachinery = "Biased deterministic ordering, enumerating all outcomes") =>
+        new(
+            solutionType,
+            RandomizedChain,
+            "Probabilistic state selection",
+            "Uniform draw, shuffle, or rejection sampling",
+            "Finite domain or container with a randomness source",
+            "Uniformity preserved for every output element",
+            algebra,
+            representation,
+            evaluationStrategy,
+            eliminatedMachinery,
+            "Fisher-Yates, reservoir, or rejection loop",
+            complexity,
+            change,
+            whyTheStructureFits,
+            alternativesAndMismatches);
+
+    private static ProblemSpecialization LinearScanEntry(
+        Type solutionType,
+        string algebra,
+        string change,
+        string complexity,
+        string whyTheStructureFits,
+        string alternativesAndMismatches,
+        string representation = "Input array with scalar running state, read/write or partition cursors, or transformed-index buffer",
+        string evaluationStrategy = "One or two forward passes updating running state or writing output",
+        string eliminatedMachinery = "Nested loops, materialized intermediate arrays, sorting") =>
+        new(
+            solutionType,
+            LinearScanChain,
+            "Sequential state accumulation",
+            "Maintain running extrema, counters, compaction pointers, or index-mapped values",
+            "Finite input sequence processed in order",
+            "Fixed-size or indexable running state suffices",
+            algebra,
+            representation,
+            evaluationStrategy,
+            eliminatedMachinery,
+            "Direct linear scan",
+            complexity,
+            change,
+            whyTheStructureFits,
+            alternativesAndMismatches);
+
+    private static ProblemSpecialization OrderedSearchEntry(
+        Type solutionType,
+        string algebra,
+        string change,
+        string complexity,
+        string whyTheStructureFits,
+        string alternativesAndMismatches,
+        string representation = "Low/high index bounds over a sorted array or integer range",
+        string evaluationStrategy = "Repeated midpoint comparison halving the interval",
+        string eliminatedMachinery = "Linear scan, precomputed lookup tables") =>
+        new(
+            solutionType,
+            OrderedSearchChain,
+            "Interval narrowing by midpoint probe",
+            "Compare midpoint then discard one half",
+            "Sorted array or monotone predicate range",
+            "Target or predicate monotone in index",
+            algebra,
+            representation,
+            evaluationStrategy,
+            eliminatedMachinery,
+            "Iterative binary search loop",
             complexity,
             change,
             whyTheStructureFits,

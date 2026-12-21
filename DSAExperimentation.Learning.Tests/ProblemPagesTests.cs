@@ -66,6 +66,26 @@ public sealed partial class ProblemPagesTests
     }
 
     [Fact]
+    public void Specializations_ForNonDominanceFamilies_UseTheirActualComputationChains()
+    {
+        var byName = ProblemSpecializations.All.ToDictionary(entry => entry.Solution.Name, StringComparer.Ordinal);
+
+        Assert.Equal("Two-dimensional grid traversal and coordinate processing", byName["RotateImageSolution"].SharedComputation);
+        Assert.Equal("Stateful data-structure operation maintenance", byName["DesignCircularQueueSolution"].SharedComputation);
+        Assert.Equal("Hash-backed membership and frequency lookup", byName["TwoSumSolution"].SharedComputation);
+        Assert.Equal("Sorting and ordered traversal over a finite sequence", byName["SortAnArraySolution"].SharedComputation);
+        Assert.Equal("Geometric predicate and measurement over coordinates", byName["CheckIfItIsAStraightLineSolution"].SharedComputation);
+        Assert.Equal("Rooted binary-tree path traversal", byName["PathSumSolution"].SharedComputation);
+        Assert.Equal("Randomized uniform sampling and permutation", byName["RandomPickIndexSolution"].SharedComputation);
+        Assert.Equal("Character-sequence scanning and parsing", byName["ValidPalindromeSolution"].SharedComputation);
+        Assert.Equal("Linked-list traversal and pointer manipulation", byName["MergeTwoSortedListsSolution"].SharedComputation);
+        Assert.Equal("Bounded integer arithmetic and enumeration", byName["CountPrimesSolution"].SharedComputation);
+        Assert.Equal("Sequential state-machine simulation", byName["BaseballGameSolution"].SharedComputation);
+        Assert.Equal("Single-pass sequence scan with running state", byName["BestTimeToBuyAndSellStockSolution"].SharedComputation);
+        Assert.Equal("Binary search over a monotone ordered domain", byName["BinarySearchAlgorithmSolution"].SharedComputation);
+    }
+
+    [Fact]
     public void ProblemSpecializations_ModelTheFoldMemoizedTrieAndHeapSeries()
     {
         Assert.Equal(1105, ProblemSpecializations.All.Count);

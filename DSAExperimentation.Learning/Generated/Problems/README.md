@@ -60,6 +60,10 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Validate Stack Sequences](validate-stack-sequences.md) — Decide whether some interleaving of push and pop operations can produce a given output sequence
 - [Word Search](word-search.md) — Decide whether a word traces a path in a grid
 
+### Binary search over a monotone ordered domain
+
+- [Binary Search](binary-search.md) — Find the index of a target value in a sorted array or report that it is absent
+
 ### Binary-tree structural fold over linked binary nodes
 
 - [All Elements in Two Binary Search Trees](all-elements-in-two-binary-search-trees.md) — Return the sorted values of two BSTs combined
@@ -111,276 +115,123 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Two Sum IV - Input is a BST](two-sum-iv-input-is-a-bst.md) — Decide whether a BST contains two values summing to a target
 - [Validate Binary Search Tree](validate-binary-search-tree.md) — Decide whether a binary tree is a valid binary search tree
 
+### Bounded integer arithmetic and enumeration
+
+- [Calculate Amount Paid in Taxes](calculate-amount-paid-in-taxes.md) — Calculate the total tax paid given progressive tax brackets and an income
+- [Closest Divisors](closest-divisors.md) — Find the two integers whose product is closest to num+1 or num+2
+- [Closest Prime Numbers in Range](closest-prime-numbers-in-range.md) — Find the two closest primes in a given interval
+- [Count Primes](count-primes.md) — Count the number of primes strictly less than n
+- [Distribute Candies Among Children I](distribute-candies-among-children-i.md) — Count ways to distribute candies among three children with each child receiving at most a limit
+- [Distribute Candies Among Children II](distribute-candies-among-children-ii.md) — Count ways to distribute candies among three children with each child receiving at most a limit
+- [Finding 3-Digit Even Numbers](finding-3-digit-even-numbers.md) — Find all three-digit even numbers that can be formed from the given digits
+- [Four Divisors](four-divisors.md) — Sum the values that have exactly four positive divisors
+- [Maximum Prime Difference](maximum-prime-difference.md) — Find the maximum index distance between two prime values in the array
+- [Minimum Cuts to Divide a Circle](minimum-cuts-to-divide-a-circle.md) — Find the minimum number of straight cuts needed to divide a circle into a given number of slices
+- [Mirror Reflection](mirror-reflection.md) — Determine which of the three receptors a laser beam reaches in a mirrored square room
+- [Number of Common Factors](number-of-common-factors.md) — Count positive integers dividing both given numbers
+- [Number of Digit One](number-of-digit-one.md) — Count the total number of digit one occurrences in all numbers from 1 to n
+- [Partition Array for Maximum XOR and AND](partition-array-for-maximum-xor-and-and.md) — Partition the array into two non-empty subsets maximizing the sum of their XOR values
+- [Poor Pigs](poor-pigs.md) — Find the minimum number of pigs needed to test buckets for poison within a time limit
+- [Prime Palindrome](prime-palindrome.md) — Find the smallest prime palindrome greater than or equal to a given number
+- [Reaching Points](reaching-points.md) — Decide whether target coordinates can be reached from start coordinates by summing moves
+- [Simplified Fractions](simplified-fractions.md) — List all fractions between zero and one with denominator at most n in lowest terms
+- [The kth Factor of n](the-kth-factor-of-n.md) — Return the k-th positive divisor of n in ascending order, or -1 if it does not exist
+- [Three Divisors](three-divisors.md) — Decide whether a positive integer has exactly three positive divisors
+- [Traffic Signal Color](traffic-signal-color.md) — Return the traffic signal color shown at a given timer value
+
 ### Candidate dominance on a sliding window over arrival order
 
 - [132 Pattern](132-pattern.md) — Detect whether an array contains a 132-looking subsequence
 - [3Sum](3sum.md) — Find all unique triplets in an array that sum to zero
 - [3Sum Closest](3sum-closest.md) — Find the triplet sum closest to a target value
 - [3Sum With Multiplicity](3sum-with-multiplicity.md) — Count index triples summing to a target modulo 1e9+7
-- [Ambiguous Coordinates](ambiguous-coordinates.md) — Return all possible coordinate representations formed by splitting and parenthesizing wrapped digits
-- [Angles of a Triangle](angles-of-a-triangle.md) — Return the interior angles of a triangle from its three side lengths, or an empty array if invalid
-- [Apply Discount Every n Orders](apply-discount-every-n-orders.md) — Implement a cashier that totals item prices and applies a discount on every n-th customer
 - [Apply Operations to Maximize Score](apply-operations-to-maximize-score.md) — Maximize the product of operationCount chosen subarray prime-score elements modulo 1e9+7
-- [Array Partition](array-partition.md) — Maximize the sum of pair minimums after splitting 2n numbers into n pairs
 - [Assign Cookies](assign-cookies.md) — Maximize how many children receive a cookie at least as large as their greed factor
 - [Asteroid Collision](asteroid-collision.md) — Resolve all collisions between right-moving and left-moving asteroids and report the survivors
-- [Available Captures for Rook](available-captures-for-rook.md) — Count the white rooks' available captures of black pawns on a chessboard
-- [Baseball Game](baseball-game.md) — Compute the baseball game score from a sequence of operations
 - [Beautiful Towers I](beautiful-towers-i.md) — Maximize total heights of a mountain-shaped tower arrangement
 - [Beautiful Towers II](beautiful-towers-ii.md) — Maximize mountain-shaped tower heights under per-position caps
-- [Best Time to Buy and Sell Stock](best-time-to-buy-and-sell-stock.md) — Find the maximum profit from one buy followed by one later sell
-- [Binary Search](binary-search.md) — Find the index of a target value in a sorted array or report that it is absent
 - [Boats to Save People](boats-to-save-people.md) — Find the fewest boats needed when each boat holds at most two people and a weight limit
-- [Calculate Amount Paid in Taxes](calculate-amount-paid-in-taxes.md) — Calculate the total tax paid given progressive tax brackets and an income
 - [Car Fleet](car-fleet.md) — Count car fleets reaching a target on a single-lane road
 - [Car Fleet II](car-fleet-ii.md) — Compute each car's first collision time in single-lane traffic
-- [Check If It Is a Straight Line](check-if-it-is-a-straight-line.md) — Decide whether all given points lie on one straight line
-- [Check Knight Tour Configuration](check-knight-tour-configuration.md) — Validate whether a grid describes a valid knight's tour configuration on an n×n board
-- [Circle and Rectangle Overlapping](circle-and-rectangle-overlapping.md) — Decide whether a circle and an axis-aligned rectangle overlap
-- [Closest Divisors](closest-divisors.md) — Find the two integers whose product is closest to num+1 or num+2
-- [Closest Prime Numbers in Range](closest-prime-numbers-in-range.md) — Find the two closest primes in a given interval
 - [Constrained Subsequence Sum](constrained-subsequence-sum.md) — Maximize a subsequence sum with bounded gaps between chosen indices
-- [Contains Duplicate](contains-duplicate.md) — Decide whether any value appears more than once in an array
 - [Continuous Subarrays](continuous-subarrays.md) — Count contiguous subarrays whose spread is at most two
-- [Copy List with Random Pointer](copy-list-with-random-pointer.md) — Create a deep copy of a linked list whose nodes carry an extra random pointer
 - [Count Bowl Subarrays](count-bowl-subarrays.md) — Count subarrays whose endpoint minimum exceeds all interior elements
-- [Count Lattice Points Inside a Circle](count-lattice-points-inside-a-circle.md) — Count lattice points covered by at least one given circle
 - [Count Partitions With Max-Min Difference at Most K](count-partitions-with-max-min-difference-at-most-k.md) — Count partitions whose every segment spread stays at most k
 - [Count Prime-Gap Balanced Subarrays](count-prime-gap-balanced-subarrays.md) — Count subarrays with at least two primes whose largest-smallest gap fits the limit
-- [Count Primes](count-primes.md) — Count the number of primes strictly less than n
-- [Count Servers that Communicate](count-servers-that-communicate.md) — Count servers in a grid that can communicate with at least one other server in their row or column
 - [Count Submatrices With All Ones](count-submatrices-with-all-ones.md) — Count all submatrices consisting entirely of ones
 - [Count the Number of Good Partitions](count-the-number-of-good-partitions.md) — Count partitions where every value stays within one contiguous segment
 - [Create Maximum Number](create-maximum-number.md) — Build the maximum number of k digits from two arrays
-- [Cyclically Rotating a Grid](cyclically-rotating-a-grid.md) — Rotate each concentric ring of a grid by the specified number of steps
 - [Daily Temperatures](daily-temperatures.md) — Return days to wait for a warmer temperature
-- [Delete Greatest Value in Each Row](delete-greatest-value-in-each-row.md) — Sum the greatest value removed from each row until the grid is empty
-- [Delete Node in a Linked List](delete-node-in-a-linked-list.md) — Delete a named non-tail node in a singly linked list without access to its head
-- [Delete Nodes From Linked List Present in Array](delete-nodes-from-linked-list-present-in-array.md) — Remove every node whose value appears in a given array
-- [Delete the Middle Node of a Linked List](delete-the-middle-node-of-a-linked-list.md) — Delete the middle node of a linked list in one pass
 - [Delivering Boxes from Storage to Ports](delivering-boxes-from-storage-to-ports.md) — Minimize trips delivering boxes in order with capacity limits
-- [Design Bitset](design-bitset.md) — Implement a fixed-size bitset supporting set, clear, flip, flip at index, bit at index, and count of set bits
-- [Design Browser History](design-browser-history.md) — Implement browser history navigation with visit, back, and forward operations
-- [Design Circular Deque](design-circular-deque.md) — Implement a fixed-capacity double-ended queue supporting insert and delete at both ends
-- [Design Circular Queue](design-circular-queue.md) — Implement a circular queue with fixed capacity supporting enqueue, dequeue, front, rear, and emptiness queries
-- [Design Front Middle Back Queue](design-front-middle-back-queue.md) — Implement a queue supporting insertion and removal at the front, middle, and back
-- [Design HashMap](design-hashmap.md) — Implement a map with put, get, and remove operations
-- [Design HashSet](design-hashset.md) — Implement a set with add, remove, and contains operations
-- [Design Linked List](design-linked-list.md) — Implement a linked list supporting get, add at head, add at tail, add at index, and delete at index
-- [Design Memory Allocator](design-memory-allocator.md) — Implement a memory allocator supporting allocate of contiguous blocks by size and freeing by block id
-- [Design Parking System](design-parking-system.md) — Implement a parking system that accepts cars of three types while their category has free slots
-- [Design SQL](design-sql.md) — Implement a small SQL-like store supporting table creation, row insertion, and column selection
-- [Design Spreadsheet](design-spreadsheet.md) — Implement a spreadsheet supporting cell value updates and rectangular sum queries
-- [Design a Stack With Increment Operation](design-a-stack-with-increment-operation.md) — Implement a bounded stack supporting push, pop, and incrementing the bottom k elements
-- [Design a Text Editor](design-a-text-editor.md) — Implement a text editor supporting character insertion, deletion, cursor left and right, and deleting the last characters before the cursor
-- [Design an ATM Machine](design-an-atm-machine.md) — Implement an ATM that processes deposit and withdrawal requests against banknote counts
-- [Detect Squares](detect-squares.md) — Count how many axis-aligned squares can be formed from a dynamic multiset of points
-- [Diagonal Traverse](diagonal-traverse.md) — Return matrix elements in diagonal zigzag order
-- [Display Table of Food Orders in a Restaurant](display-table-of-food-orders-in-a-restaurant.md) — Format restaurant orders as a table with food items as columns and tables as rows
-- [Distinct Prime Factors of Product of Array](distinct-prime-factors-of-product-of-array.md) — Count the distinct prime factors of the product of all array elements
-- [Distribute Candies Among Children I](distribute-candies-among-children-i.md) — Count ways to distribute candies among three children with each child receiving at most a limit
-- [Distribute Candies Among Children II](distribute-candies-among-children-ii.md) — Count ways to distribute candies among three children with each child receiving at most a limit
-- [Dota2 Senate](dota2-senate.md) — Predict which party wins the Dota2 Senate voting game
-- [Encode and Decode TinyURL](encode-and-decode-tinyurl.md) — Encode a long URL into a short URL and decode it back
-- [Erect the Fence](erect-the-fence.md) — Return the points lying on the outer boundary of a set of trees
 - [Final Prices With a Special Discount in a Shop](final-prices-with-a-special-discount-in-a-shop.md) — Apply each item's first later at-most price discount
-- [Find Maximum Area of a Triangle](find-maximum-area-of-a-triangle.md) — Find the maximum area of a triangle formed by three given points
 - [Find Maximum Non-decreasing Array Length](find-maximum-non-decreasing-array-length.md) — Maximize the number of non-decreasing-sum blocks obtained by merging subarrays
-- [Find Polygon With the Largest Perimeter](find-polygon-with-the-largest-perimeter.md) — Find the largest perimeter of a non-degenerate polygon that can be built from the given side lengths
-- [Find the Largest Area of Square Inside Two Rectangles](find-the-largest-area-of-square-inside-two-rectangles.md) — Find the largest axis-aligned square inside the overlap of two or more rectangles
-- [Find the Minimum and Maximum Number of Nodes Between Critical Points](find-the-minimum-and-maximum-number-of-nodes-between-critical-points.md) — Find the smallest and largest distances between consecutive critical points in a linked list
 - [Find the Most Competitive Subsequence](find-the-most-competitive-subsequence.md) — Find the lexicographically smallest subsequence of fixed length
 - [Find the Number of Subarrays Where Boundary Elements Are Maximum](find-the-number-of-subarrays-where-boundary-elements-are-maximum.md) — Count subarrays whose first and last elements both equal the subarray maximum
 - [Find the Number of Ways to Place People I](find-the-number-of-ways-to-place-people-i.md) — Count ordered point pairs forming an empty upper-left/lower-right rectangle
 - [Find the Number of Ways to Place People II](find-the-number-of-ways-to-place-people-ii.md) — Count empty upper-left/lower-right rectangles among ordered points
-- [Finding 3-Digit Even Numbers](finding-3-digit-even-numbers.md) — Find all three-digit even numbers that can be formed from the given digits
-- [Flipping an Image](flipping-an-image.md) — Horizontally flip a binary image and invert every bit
-- [Flower Planting With No Adjacent](flower-planting-with-no-adjacent.md) — Assign one of four flower types to each garden so adjacent gardens have different colors
-- [Four Divisors](four-divisors.md) — Sum the values that have exactly four positive divisors
-- [Frequency Tracker](frequency-tracker.md) — Implement a tracker supporting adding a number and querying whether any number has a given frequency
-- [Game of Life](game-of-life.md) — Compute the next state of Conway's Game of Life board in place
-- [Generate Random Point in a Circle](generate-random-point-in-a-circle.md) — Generate a uniformly random point inside a circle given its center and radius
-- [H-Index](h-index.md) — Find the largest h such that at least h papers have at least h citations
-- [Height Checker](height-checker.md) — Count how many students stand at a height different from the sorted non-decreasing order
-- [Implement Queue using Stacks](implement-queue-using-stacks.md) — Implement a FIFO queue using only stack operations
-- [Implement Rand10() Using Rand7()](implement-rand10-using-rand7.md) — Implement a uniform random integer in 1..10 using only a uniform 1..7 generator
-- [Implement Stack using Queues](implement-stack-using-queues.md) — Implement a LIFO stack using only queue operations
-- [Insert Delete GetRandom O(1)](insert-delete-getrandom-o1.md) — Implement a set supporting insert, remove, and uniform random element selection in expected constant time
-- [Insert Delete GetRandom O(1) - Duplicates allowed](insert-delete-getrandom-o1-duplicates-allowed.md) — Implement a multiset supporting insert, remove one occurrence, and uniform random element selection
-- [Insert Greatest Common Divisors in Linked List](insert-greatest-common-divisors-in-linked-list.md) — Insert the greatest common divisor of every adjacent node pair between the pair
-- [Insertion Sort List](insertion-sort-list.md) — Sort a singly linked list using insertion sort by relinking nodes in place
-- [Intersection of Two Linked Lists](intersection-of-two-linked-lists.md) — Find the node at which two singly linked lists intersect
 - [Jump Game VI](jump-game-vi.md) — Maximize the score of a jump path with bounded jump length
-- [Largest Perimeter Triangle](largest-perimeter-triangle.md) — Find the largest perimeter of a triangle that can be formed from the given side lengths
 - [Largest Rectangle in Histogram](largest-rectangle-in-histogram.md) — Find the largest rectangle area under a histogram
-- [Largest Triangle Area](largest-triangle-area.md) — Find the largest area of a triangle formed by any three given points
-- [Length of Longest V-Shaped Diagonal Segment](length-of-longest-v-shaped-diagonal-segment.md) — Find the longest diagonal segment shaped like a V in a grid
 - [Lexicographically Maximum MEX Array](lexicographically-maximum-mex-array.md) — Partition an array into prefixes whose sequence of MEX values is lexicographically maximum
 - [Lexicographically Smallest String After Deleting Duplicate Characters](lexicographically-smallest-string-after-deleting-duplicate-characters.md) — Lexicographically smallest string after deleting duplicate occurrences
-- [Linked List Components](linked-list-components.md) — Count contiguous components of a linked list whose values all appear in a given set
-- [Linked List Random Node](linked-list-random-node.md) — Return a uniformly random node value from a singly linked list
 - [Longest Binary Subsequence Less Than or Equal to K](longest-binary-subsequence-less-than-or-equal-to-k.md) — Find the longest subsequence of a binary string whose binary value is at most k
 - [Longest Continuous Subarray With Absolute Diff Less Than or Equal to Limit](longest-continuous-subarray-with-absolute-diff-less-than-or-equal-to-limit.md) — Find the longest contiguous subarray whose spread stays within the limit
 - [Majority Element](majority-element.md) — Find the element appearing more than half the time in an array
 - [Majority Element II](majority-element-ii.md) — Find every element appearing more than one third of the time in an array
-- [Manhattan Distances of All Arrangements of Pieces](manhattan-distances-of-all-arrangements-of-pieces.md) — Sum Manhattan distances between all pairs of pieces across all arrangements on a grid
 - [Max Chunks To Make Sorted](max-chunks-to-make-sorted.md) — Find the maximum number of chunks to sort a permutation independently
 - [Max Chunks To Make Sorted II](max-chunks-to-make-sorted-ii.md) — Find the maximum number of sortable chunks when values may repeat
-- [Max Points on a Line](max-points-on-a-line.md) — Find the maximum number of points lying on one straight line
 - [Max Value of Equation](max-value-of-equation.md) — Maximize y_i + y_j + |x_i - x_j| over bounded x-distance pairs
 - [Maximal Rectangle](maximal-rectangle.md) — Find the largest all-ones rectangle in a binary matrix
 - [Maximize Subarrays After Removing One Conflicting Pair](maximize-subarrays-after-removing-one-conflicting-pair.md) — Maximize the number of valid subarrays after removing exactly one conflicting pair
-- [Maximum Area Rectangle With Point Constraints I](maximum-area-rectangle-with-point-constraints-i.md) — Find the maximum area of an axis-aligned rectangle with corners among the given points
 - [Maximum Balanced Shipments](maximum-balanced-shipments.md) — Find the maximum number of balanced shipments in a weight array
 - [Maximum Binary Tree](maximum-binary-tree.md) — Construct the maximum binary tree from distinct node values
 - [Maximum Elegance of a K-Length Subsequence](maximum-elegance-of-a-k-length-subsequence.md) — Maximize profit sum plus the square of distinct category count over k-item subsequences
-- [Maximum Gap](maximum-gap.md) — Find the maximum difference between two successive values in sorted order
 - [Maximum Ice Cream Bars](maximum-ice-cream-bars.md) — Maximize the number of ice cream bars bought within a coin budget
 - [Maximum Number of Coins You Can Get](maximum-number-of-coins-you-can-get.md) — Maximize the coins you collect when three piles are taken per round with Alice taking the largest and Bob the smallest
-- [Maximum Number of Darts Inside of a Circular Dartboard](maximum-number-of-darts-inside-of-a-circular-dartboard.md) — Find the maximum number of darts that can be covered by a circle of a given radius
 - [Maximum Number of Groups With Increasing Length](maximum-number-of-groups-with-increasing-length.md) — Find the maximum number of groups of strictly increasing sizes from per-index usage limits
 - [Maximum Number of Robots Within Budget](maximum-number-of-robots-within-budget.md) — Find the longest contiguous robot run within budget
-- [Maximum Prime Difference](maximum-prime-difference.md) — Find the maximum index distance between two prime values in the array
-- [Maximum Product Difference Between Two Pairs](maximum-product-difference-between-two-pairs.md) — Maximize (a × b) - (c × d) over four distinct indices
 - [Maximum Score of a Good Subarray](maximum-score-of-a-good-subarray.md) — Maximize min(nums[l..r]) times length over subarrays containing a fixed index
 - [Maximum Subarray Min-Product](maximum-subarray-min-product.md) — Maximize the subarray minimum times subarray sum
 - [Maximum Sum of M Non-Overlapping Subarrays I](maximum-sum-of-m-non-overlapping-subarrays-i.md) — Maximize total sum of up to m disjoint subarrays of bounded lengths
 - [Maximum Sum of M Non-Overlapping Subarrays II](maximum-sum-of-m-non-overlapping-subarrays-ii.md) — Maximize sum of up to m disjoint bounded-length subarrays at large scale
-- [Maximum Twin Sum of a Linked List](maximum-twin-sum-of-a-linked-list.md) — Find the maximum sum of the i-th node from the start and the i-th node from the end
 - [Maximum Width Ramp](maximum-width-ramp.md) — Find the maximum width ramp where nums[i] <= nums[j]
 - [Maximum and Minimum Sums of at Most Size K Subarrays](maximum-and-minimum-sums-of-at-most-size-k-subarrays.md) — Sum subarray maximums and minimums for all subarrays up to length k
-- [Merge In Between Linked Lists](merge-in-between-linked-lists.md) — Remove a range of nodes from one linked list and splice a second list in its place
-- [Merge Nodes in Between Zeros](merge-nodes-in-between-zeros.md) — Merge consecutive non-zero runs between zero separators into single summed nodes
-- [Merge Similar Items](merge-similar-items.md) — Merge two item lists, summing weights for shared values in increasing value order
-- [Merge Triplets to Form Target Triplet](merge-triplets-to-form-target-triplet.md) — Decide whether some subset of triplets can be merged coordinate-wise to equal the target
-- [Merge Two Sorted Lists](merge-two-sorted-lists.md) — Merge two sorted singly linked lists into one sorted list reusing existing nodes
-- [Middle of the Linked List](middle-of-the-linked-list.md) — Find the middle node of a singly linked list
-- [Minimize Manhattan Distances](minimize-manhattan-distances.md) — Find the minimum Manhattan distance between any two given points
-- [Minimum Area Rectangle](minimum-area-rectangle.md) — Find the minimum-area axis-aligned rectangle formed by four of the given points
-- [Minimum Area Rectangle II](minimum-area-rectangle-ii.md) — Find the minimum area of any rectangle formed by four given points, including rotated rectangles
 - [Minimum Cost Tree From Leaf Values](minimum-cost-tree-from-leaf-values.md) — Minimize the internal-node product cost of a binary tree from leaf values
-- [Minimum Cuts to Divide a Circle](minimum-cuts-to-divide-a-circle.md) — Find the minimum number of straight cuts needed to divide a circle into a given number of slices
-- [Minimum Deletions to Make Array Divisible](minimum-deletions-to-make-array-divisible.md) — Delete the minimum number of elements so every remaining element is divisible by all divisor values
-- [Minimum Lines to Represent a Line Chart](minimum-lines-to-represent-a-line-chart.md) — Find the fewest straight line segments connecting stock-price points in day order
-- [Minimum Moves to Capture The Queen](minimum-moves-to-capture-the-queen.md) — Find the minimum moves for a white rook or bishop to capture a black queen on a chessboard
 - [Minimum Number of Arrows to Burst Balloons](minimum-number-of-arrows-to-burst-balloons.md) — Find the fewest arrow points needed to burst every interval
 - [Minimum Number of Moves to Seat Everyone](minimum-number-of-moves-to-seat-everyone.md) — Minimize total movement to seat every student in a distinct seat
 - [Minimum Operations to Convert All Elements to Zero](minimum-operations-to-convert-all-elements-to-zero.md) — Find the fewest subarray-minimum zeroing operations needed to clear the array
-- [Mirror Reflection](mirror-reflection.md) — Determine which of the three receptors a laser beam reaches in a mirrored square room
-- [Missing Number](missing-number.md) — Find the single missing number in a permutation of 0..n
-- [Most Frequent Prime](most-frequent-prime.md) — Find the most frequent prime formed by reading matrix paths in four directions
-- [Move Zeroes](move-zeroes.md) — Move all zeroes to the end while preserving the order of non-zero elements
-- [N-Repeated Element in Size 2N Array](n-repeated-element-in-size-2n-array.md) — Find the value repeated n times in an array of 2n elements containing n other distinct values
 - [Next Greater Element I](next-greater-element-i.md) — Find the next greater value to the right for each query value
 - [Next Greater Element II](next-greater-element-ii.md) — Find each element's next greater element in a circular array
 - [Next Greater Element IV](next-greater-element-iv.md) — Find each element's second greater element
 - [Next Greater Node In Linked List](next-greater-node-in-linked-list.md) — Return the next greater node value for every node in a linked list
 - [Non-overlapping Intervals](non-overlapping-intervals.md) — Find the minimum number of intervals to remove to make the rest pairwise non-overlapping
-- [Number of Common Factors](number-of-common-factors.md) — Count positive integers dividing both given numbers
-- [Number of Digit One](number-of-digit-one.md) — Count the total number of digit one occurrences in all numbers from 1 to n
-- [Number of Students Unable to Eat Lunch](number-of-students-unable-to-eat-lunch.md) — Count students unable to eat when preferences are served in sandwich-stack order
 - [Number of Visible People in a Queue](number-of-visible-people-in-a-queue.md) — Count how many people each person can see to the right
-- [Odd Even Linked List](odd-even-linked-list.md) — Group nodes at odd indices before nodes at even indices preserving relative order
 - [Online Stock Span](online-stock-span.md) — Report the number of consecutive days at or below each new price
-- [Palindrome Linked List](palindrome-linked-list.md) — Decide whether a singly linked list reads the same forwards and backwards
-- [Partition Array for Maximum XOR and AND](partition-array-for-maximum-xor-and-and.md) — Partition the array into two non-empty subsets maximizing the sum of their XOR values
 - [Partition Labels](partition-labels.md) — Split a string into the fewest partitions so no letter appears in more than one partition
-- [Partition List](partition-list.md) — Partition a linked list around a value while preserving relative order on each side
-- [Path Sum](path-sum.md) — Decide whether the tree has a root-to-leaf path whose node values sum to a target
-- [Peeking Iterator](peeking-iterator.md) — Wrap an iterator to add a peek operation returning the next element without consuming it
-- [Perfect Rectangle](perfect-rectangle.md) — Decide whether given axis-aligned rectangles tile a perfect rectangle without overlap or gaps
-- [Poor Pigs](poor-pigs.md) — Find the minimum number of pigs needed to test buckets for poison within a time limit
-- [Prime Palindrome](prime-palindrome.md) — Find the smallest prime palindrome greater than or equal to a given number
-- [Projection Area of 3D Shapes](projection-area-of-3d-shapes.md) — Compute the total area of all three orthogonal projections of a stacked-cube shape
-- [Queens That Can Attack the King](queens-that-can-attack-the-king.md) — Find all queens that can directly attack a king on a chessboard
-- [Queries on a Permutation With Key](queries-on-a-permutation-with-key.md) — Process queries that report a value's current position and move that value to the front
-- [Query Kth Smallest Trimmed Number](query-kth-smallest-trimmed-number.md) — Answer queries asking for the original index of the k-th smallest number after trimming to a suffix length
-- [RLE Iterator](rle-iterator.md) — Implement an iterator over a run-length encoded array supporting consuming n elements and returning the last consumed value
-- [Random Flip Matrix](random-flip-matrix.md) — Implement random selection of an unchosen cell in an m×n matrix and resetting all cells to unchosen
-- [Random Pick Index](random-pick-index.md) — Return a uniformly random index of a target value in an array
-- [Random Pick with Blacklist](random-pick-with-blacklist.md) — Implement uniform random selection of an integer in a range excluding a blacklist
-- [Reaching Points](reaching-points.md) — Decide whether target coordinates can be reached from start coordinates by summing moves
-- [Rectangle Area](rectangle-area.md) — Compute the total area covered by two axis-aligned rectangles
-- [Rectangle Area II](rectangle-area-ii.md) — Compute the total area covered by a union of axis-aligned rectangles
-- [Rectangle Overlap](rectangle-overlap.md) — Decide whether two axis-aligned rectangles overlap with positive area
-- [Relative Sort Array](relative-sort-array.md) — Sort arr1 relative to the order given by arr2 with remaining values ascending
 - [Remove Duplicate Letters](remove-duplicate-letters.md) — Build the lexicographically smallest subsequence containing every distinct letter once
-- [Remove Duplicates from Sorted Array](remove-duplicates-from-sorted-array.md) — Remove duplicates from a sorted array in place and return the new length
-- [Remove Duplicates from Sorted Array II](remove-duplicates-from-sorted-array-ii.md) — Remove duplicates from a sorted array so each value occurs at most twice in place
-- [Remove Duplicates from Sorted List](remove-duplicates-from-sorted-list.md) — Remove duplicate values from a sorted linked list, keeping one copy of each
-- [Remove Duplicates from Sorted List II](remove-duplicates-from-sorted-list-ii.md) — Remove all nodes from a sorted linked list whose value occurs more than once
 - [Remove K Digits](remove-k-digits.md) — Remove k digits to form the smallest possible number
-- [Remove Linked List Elements](remove-linked-list-elements.md) — Remove all nodes with a given value from a linked list
 - [Remove Nodes From Linked List](remove-nodes-from-linked-list.md) — Remove linked-list nodes that have a strictly greater node to their right
-- [Remove Nth Node From End of List](remove-nth-node-from-end-of-list.md) — Remove the n-th node from the end of a linked list and return the head
-- [Reorder List](reorder-list.md) — Reorder a linked list as first, last, second, second-last, and so on
 - [Replace Non-Coprime Numbers in Array](replace-non-coprime-numbers-in-array.md) — Replace adjacent non-coprime numbers by their LCM until every adjacent pair is coprime
-- [Reshape the Matrix](reshape-the-matrix.md) — Reshape a matrix into new dimensions preserving row-major order
-- [Reveal Cards In Increasing Order](reveal-cards-in-increasing-order.md) — Arrange a deck so revealing the top card and moving the next card to the bottom yields increasing order
-- [Reverse Linked List](reverse-linked-list.md) — Reverse a singly linked list in place
-- [Reverse Linked List II](reverse-linked-list-ii.md) — Reverse the segment of a linked list between positions left and right
-- [Reverse Nodes in Even Length Groups](reverse-nodes-in-even-length-groups.md) — Reverse every even-length consecutive group in a linked list, where group sizes increase by one
-- [Reverse Nodes in k-Group](reverse-nodes-in-k-group.md) — Reverse every consecutive group of k nodes in a linked list
-- [Right Triangles](right-triangles.md) — Count right triangles formed by three ones in a binary grid
-- [Robot Bounded In Circle](robot-bounded-in-circle.md) — Decide whether the robot's path stays within a bounded circle
 - [Robot Collisions](robot-collisions.md) — Report the surviving healths after all collisions between right-moving and left-moving robots
-- [Robot Return to Origin](robot-return-to-origin.md) — Decide whether a robot executing the move string returns to the origin
-- [Rotate Image](rotate-image.md) — Rotate an n×n matrix 90 degrees clockwise in place
-- [Rotate List](rotate-list.md) — Rotate a linked list to the right by k positions
-- [Separate Squares II](separate-squares-ii.md) — Find the horizontal line that divides the total area of non-overlapping squares into equal halves
-- [Set Matrix Zeroes](set-matrix-zeroes.md) — Set entire rows and columns to zero whenever a cell is zero
-- [Shift 2D Grid](shift-2d-grid.md) — Shift a 2D grid right by k positions with row wraparound
 - [Shortest Subarray with Sum at Least K](shortest-subarray-with-sum-at-least-k.md) — Find the shortest subarray reaching the target sum even with negative elements
-- [Shortest Unsorted Continuous Subarray](shortest-unsorted-continuous-subarray.md) — Find the shortest subarray whose sorting makes the whole array sorted
-- [Shuffle an Array](shuffle-an-array.md) — Shuffle an array uniformly at random and restore its original configuration
-- [Simplified Fractions](simplified-fractions.md) — List all fractions between zero and one with denominator at most n in lowest terms
-- [Single Number](single-number.md) — Find the one value that appears once while every other value appears twice
-- [Single Number III](single-number-iii.md) — Find the two values appearing once while every other value appears twice
 - [Sliding Window Maximum](sliding-window-maximum.md) — Report the maximum of every fixed-size window in one pass
 - [Smallest K-Length Subsequence With Occurrences of a Letter](smallest-k-length-subsequence-with-occurrences-of-a-letter.md) — Find the lexicographically smallest subsequence of fixed length containing at least a required count of one letter
-- [Sort Colors](sort-colors.md) — Sort an array of 0s, 1s, and 2s in place in one pass
-- [Sort Integers by The Power Value](sort-integers-by-the-power-value.md) — Return the k-th integer in the range ordered by its Collatz power value
-- [Sort List](sort-list.md) — Sort a singly linked list in ascending order
-- [Sort an Array](sort-an-array.md) — Sort an integer array in ascending order
-- [Sorting the Sentence](sorting-the-sentence.md) — Reorder a sentence whose words end in their one-based position digits
-- [Spiral Matrix](spiral-matrix.md) — Return the elements of a matrix in spiral order
-- [Spiral Matrix II](spiral-matrix-ii.md) — Generate an n×n matrix filled with 1 to n² in spiral order
-- [Spiral Matrix III](spiral-matrix-iii.md) — Return the coordinates visited by a clockwise spiral walk starting at a cell and covering an entire grid
-- [Spiral Matrix IV](spiral-matrix-iv.md) — Fill an m×n matrix with linked-list values in spiral order, using -1 for remaining cells
-- [Split Linked List in Parts](split-linked-list-in-parts.md) — Split a linked list into k consecutive parts as evenly sized as possible
 - [Split the Array to Make Coprime Products](split-the-array-to-make-coprime-products.md) — Find the earliest split whose two side products share no common prime factor
-- [Stamping The Sequence](stamping-the-sequence.md) — Find the sequence of stamp placements that builds a target string from an empty string
-- [Step-By-Step Directions From a Binary Tree Node to Another](step-by-step-directions-from-a-binary-tree-node-to-another.md) — Return the step directions from one tree node to another as a path string
 - [Steps to Make Array Non-decreasing](steps-to-make-array-non-decreasing.md) — Count rounds until every element has no greater element immediately to its left
 - [Subarray With Elements Greater Than Varying Threshold](subarray-with-elements-greater-than-varying-threshold.md) — Find a subarray whose minimum exceeds threshold divided by its length
 - [Sum of Subarray Minimums](sum-of-subarray-minimums.md) — Sum the minimum of every subarray modulo a prime
 - [Sum of Subarray Ranges](sum-of-subarray-ranges.md) — Sum max minus min over every subarray
 - [Sum of Total Strength of Wizards](sum-of-total-strength-of-wizards.md) — Sum each subarray's minimum times its total strength
-- [Surface Area of 3D Shapes](surface-area-of-3d-shapes.md) — Compute the total surface area of a shape built from unit cubes on a grid
-- [Swap Nodes in Pairs](swap-nodes-in-pairs.md) — Swap every two adjacent nodes of a linked list and return its head
-- [Swapping Nodes in a Linked List](swapping-nodes-in-a-linked-list.md) — Swap the values of the k-th node from the start and k-th node from the end of a linked list
-- [Task Scheduler II](task-scheduler-ii.md) — Compute the minimum number of days to complete tasks with a minimum spacing between identical tasks
 - [The Number of Weak Characters in the Game](the-number-of-weak-characters-in-the-game.md) — Count characters beaten strictly on both attack and defense by some other character
-- [The kth Factor of n](the-kth-factor-of-n.md) — Return the k-th positive divisor of n in ascending order, or -1 if it does not exist
-- [Three Divisors](three-divisors.md) — Decide whether a positive integer has exactly three positive divisors
-- [Time Needed to Buy Tickets](time-needed-to-buy-tickets.md) — Compute the time until the target person has bought all their tickets in a circular queue
-- [Traffic Signal Color](traffic-signal-color.md) — Return the traffic signal color shown at a given timer value
-- [Transformed Array](transformed-array.md) — Transform an array by shifting elements according to an index rule
-- [Transpose Matrix](transpose-matrix.md) — Transpose a rectangular matrix
 - [Trapping Rain Water](trapping-rain-water.md) — Sum the water trapped above every bar between taller bounding walls
-- [Tweet Counts Per Frequency](tweet-counts-per-frequency.md) — Compute tweet counts per user grouped into fixed time intervals over a date range
 - [Two City Scheduling](two-city-scheduling.md) — Assign exactly half of the people to each of two cities at minimum total cost
-- [Two Sum](two-sum.md) — Find two indices whose values sum to a target
-- [Type of Triangle](type-of-triangle.md) — Classify a triangle from its side lengths or report that it is not a triangle
-- [Valid Boomerang](valid-boomerang.md) — Decide whether three distinct points form a non-degenerate triangle (a boomerang)
+
+### Character-sequence scanning and parsing
+
+- [Ambiguous Coordinates](ambiguous-coordinates.md) — Return all possible coordinate representations formed by splitting and parenthesizing wrapped digits
+- [Sorting the Sentence](sorting-the-sentence.md) — Reorder a sentence whose words end in their one-based position digits
+- [Stamping The Sequence](stamping-the-sequence.md) — Find the sequence of stamp placements that builds a target string from an empty string
 - [Valid Palindrome](valid-palindrome.md) — Decide whether a string reads the same forwards and backwards ignoring non-alphanumeric characters and case
 - [Valid Palindrome II](valid-palindrome-ii.md) — Decide whether deleting at most one character makes a string a palindrome
-- [Valid Square](valid-square.md) — Decide whether four points are the vertices of a square
-- [Walking Robot Simulation](walking-robot-simulation.md) — Compute the maximum squared distance reached by a walking robot with obstacles
-- [Walking Robot Simulation II](walking-robot-simulation-ii.md) — Simulate a robot moving along the perimeter of a grid and report its position and direction
-- [Wiggle Sort II](wiggle-sort-ii.md) — Rearrange an array in place so adjacent elements alternate strictly less and greater
-- [X of a Kind in a Deck of Cards](x-of-a-kind-in-a-deck-of-cards.md) — Decide whether a deck can be partitioned into groups of equal size greater than one
-- [Zigzag Grid Traversal With Skip](zigzag-grid-traversal-with-skip.md) — Return grid values in alternating row directions skipping every other cell
 
 ### Equivalence partition maintenance under unions and connectivity queries
 
@@ -539,12 +390,88 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Word Ladder II](word-ladder-ii.md) — Enumerate every shortest word-transformation sequence
 - [Zuma Game](zuma-game.md) — Find the minimum hand balls needed to clear a Zuma board
 
+### Geometric predicate and measurement over coordinates
+
+- [Angles of a Triangle](angles-of-a-triangle.md) — Return the interior angles of a triangle from its three side lengths, or an empty array if invalid
+- [Check If It Is a Straight Line](check-if-it-is-a-straight-line.md) — Decide whether all given points lie on one straight line
+- [Circle and Rectangle Overlapping](circle-and-rectangle-overlapping.md) — Decide whether a circle and an axis-aligned rectangle overlap
+- [Count Lattice Points Inside a Circle](count-lattice-points-inside-a-circle.md) — Count lattice points covered by at least one given circle
+- [Erect the Fence](erect-the-fence.md) — Return the points lying on the outer boundary of a set of trees
+- [Find Maximum Area of a Triangle](find-maximum-area-of-a-triangle.md) — Find the maximum area of a triangle formed by three given points
+- [Find Polygon With the Largest Perimeter](find-polygon-with-the-largest-perimeter.md) — Find the largest perimeter of a non-degenerate polygon that can be built from the given side lengths
+- [Find the Largest Area of Square Inside Two Rectangles](find-the-largest-area-of-square-inside-two-rectangles.md) — Find the largest axis-aligned square inside the overlap of two or more rectangles
+- [Largest Perimeter Triangle](largest-perimeter-triangle.md) — Find the largest perimeter of a triangle that can be formed from the given side lengths
+- [Largest Triangle Area](largest-triangle-area.md) — Find the largest area of a triangle formed by any three given points
+- [Manhattan Distances of All Arrangements of Pieces](manhattan-distances-of-all-arrangements-of-pieces.md) — Sum Manhattan distances between all pairs of pieces across all arrangements on a grid
+- [Max Points on a Line](max-points-on-a-line.md) — Find the maximum number of points lying on one straight line
+- [Maximum Area Rectangle With Point Constraints I](maximum-area-rectangle-with-point-constraints-i.md) — Find the maximum area of an axis-aligned rectangle with corners among the given points
+- [Maximum Number of Darts Inside of a Circular Dartboard](maximum-number-of-darts-inside-of-a-circular-dartboard.md) — Find the maximum number of darts that can be covered by a circle of a given radius
+- [Minimize Manhattan Distances](minimize-manhattan-distances.md) — Find the minimum Manhattan distance between any two given points
+- [Minimum Area Rectangle](minimum-area-rectangle.md) — Find the minimum-area axis-aligned rectangle formed by four of the given points
+- [Minimum Area Rectangle II](minimum-area-rectangle-ii.md) — Find the minimum area of any rectangle formed by four given points, including rotated rectangles
+- [Minimum Moves to Capture The Queen](minimum-moves-to-capture-the-queen.md) — Find the minimum moves for a white rook or bishop to capture a black queen on a chessboard
+- [Perfect Rectangle](perfect-rectangle.md) — Decide whether given axis-aligned rectangles tile a perfect rectangle without overlap or gaps
+- [Queens That Can Attack the King](queens-that-can-attack-the-king.md) — Find all queens that can directly attack a king on a chessboard
+- [Rectangle Area](rectangle-area.md) — Compute the total area covered by two axis-aligned rectangles
+- [Rectangle Area II](rectangle-area-ii.md) — Compute the total area covered by a union of axis-aligned rectangles
+- [Rectangle Overlap](rectangle-overlap.md) — Decide whether two axis-aligned rectangles overlap with positive area
+- [Separate Squares II](separate-squares-ii.md) — Find the horizontal line that divides the total area of non-overlapping squares into equal halves
+- [Type of Triangle](type-of-triangle.md) — Classify a triangle from its side lengths or report that it is not a triangle
+- [Valid Boomerang](valid-boomerang.md) — Decide whether three distinct points form a non-degenerate triangle (a boomerang)
+- [Valid Square](valid-square.md) — Decide whether four points are the vertices of a square
+
 ### Graph component decomposition over reachability equivalence classes
 
 - [Count Islands With Total Value Divisible by K](count-islands-with-total-value-divisible-by-k.md) — Count connected islands whose total value is divisible by k
 - [Count Visited Nodes in a Directed Graph](count-visited-nodes-in-a-directed-graph.md) — Count distinct visited nodes from every start in a functional graph
 - [Longest Cycle in a Graph](longest-cycle-in-a-graph.md) — Find the longest cycle in a graph where every node has at most one outgoing edge
 - [Maximum Employees to Be Invited to a Meeting](maximum-employees-to-be-invited-to-a-meeting.md) — Maximize employees seated around a table under favorite-neighbor constraints
+
+### Hash-backed membership and frequency lookup
+
+- [Contains Duplicate](contains-duplicate.md) — Decide whether any value appears more than once in an array
+- [Delete Nodes From Linked List Present in Array](delete-nodes-from-linked-list-present-in-array.md) — Remove every node whose value appears in a given array
+- [Display Table of Food Orders in a Restaurant](display-table-of-food-orders-in-a-restaurant.md) — Format restaurant orders as a table with food items as columns and tables as rows
+- [Distinct Prime Factors of Product of Array](distinct-prime-factors-of-product-of-array.md) — Count the distinct prime factors of the product of all array elements
+- [Linked List Components](linked-list-components.md) — Count contiguous components of a linked list whose values all appear in a given set
+- [Merge Similar Items](merge-similar-items.md) — Merge two item lists, summing weights for shared values in increasing value order
+- [Missing Number](missing-number.md) — Find the single missing number in a permutation of 0..n
+- [N-Repeated Element in Size 2N Array](n-repeated-element-in-size-2n-array.md) — Find the value repeated n times in an array of 2n elements containing n other distinct values
+- [Single Number](single-number.md) — Find the one value that appears once while every other value appears twice
+- [Single Number III](single-number-iii.md) — Find the two values appearing once while every other value appears twice
+- [Two Sum](two-sum.md) — Find two indices whose values sum to a target
+- [X of a Kind in a Deck of Cards](x-of-a-kind-in-a-deck-of-cards.md) — Decide whether a deck can be partitioned into groups of equal size greater than one
+
+### Linked-list traversal and pointer manipulation
+
+- [Copy List with Random Pointer](copy-list-with-random-pointer.md) — Create a deep copy of a linked list whose nodes carry an extra random pointer
+- [Delete Node in a Linked List](delete-node-in-a-linked-list.md) — Delete a named non-tail node in a singly linked list without access to its head
+- [Delete the Middle Node of a Linked List](delete-the-middle-node-of-a-linked-list.md) — Delete the middle node of a linked list in one pass
+- [Find the Minimum and Maximum Number of Nodes Between Critical Points](find-the-minimum-and-maximum-number-of-nodes-between-critical-points.md) — Find the smallest and largest distances between consecutive critical points in a linked list
+- [Insert Greatest Common Divisors in Linked List](insert-greatest-common-divisors-in-linked-list.md) — Insert the greatest common divisor of every adjacent node pair between the pair
+- [Insertion Sort List](insertion-sort-list.md) — Sort a singly linked list using insertion sort by relinking nodes in place
+- [Intersection of Two Linked Lists](intersection-of-two-linked-lists.md) — Find the node at which two singly linked lists intersect
+- [Maximum Twin Sum of a Linked List](maximum-twin-sum-of-a-linked-list.md) — Find the maximum sum of the i-th node from the start and the i-th node from the end
+- [Merge In Between Linked Lists](merge-in-between-linked-lists.md) — Remove a range of nodes from one linked list and splice a second list in its place
+- [Merge Nodes in Between Zeros](merge-nodes-in-between-zeros.md) — Merge consecutive non-zero runs between zero separators into single summed nodes
+- [Merge Two Sorted Lists](merge-two-sorted-lists.md) — Merge two sorted singly linked lists into one sorted list reusing existing nodes
+- [Middle of the Linked List](middle-of-the-linked-list.md) — Find the middle node of a singly linked list
+- [Odd Even Linked List](odd-even-linked-list.md) — Group nodes at odd indices before nodes at even indices preserving relative order
+- [Palindrome Linked List](palindrome-linked-list.md) — Decide whether a singly linked list reads the same forwards and backwards
+- [Partition List](partition-list.md) — Partition a linked list around a value while preserving relative order on each side
+- [Remove Duplicates from Sorted List](remove-duplicates-from-sorted-list.md) — Remove duplicate values from a sorted linked list, keeping one copy of each
+- [Remove Duplicates from Sorted List II](remove-duplicates-from-sorted-list-ii.md) — Remove all nodes from a sorted linked list whose value occurs more than once
+- [Remove Linked List Elements](remove-linked-list-elements.md) — Remove all nodes with a given value from a linked list
+- [Remove Nth Node From End of List](remove-nth-node-from-end-of-list.md) — Remove the n-th node from the end of a linked list and return the head
+- [Reorder List](reorder-list.md) — Reorder a linked list as first, last, second, second-last, and so on
+- [Reverse Linked List](reverse-linked-list.md) — Reverse a singly linked list in place
+- [Reverse Linked List II](reverse-linked-list-ii.md) — Reverse the segment of a linked list between positions left and right
+- [Reverse Nodes in Even Length Groups](reverse-nodes-in-even-length-groups.md) — Reverse every even-length consecutive group in a linked list, where group sizes increase by one
+- [Reverse Nodes in k-Group](reverse-nodes-in-k-group.md) — Reverse every consecutive group of k nodes in a linked list
+- [Rotate List](rotate-list.md) — Rotate a linked list to the right by k positions
+- [Split Linked List in Parts](split-linked-list-in-parts.md) — Split a linked list into k consecutive parts as evenly sized as possible
+- [Swap Nodes in Pairs](swap-nodes-in-pairs.md) — Swap every two adjacent nodes of a linked list and return its head
+- [Swapping Nodes in a Linked List](swapping-nodes-in-a-linked-list.md) — Swap the values of the k-th node from the start and k-th node from the end of a linked list
 
 ### Memoized recurrence over a subproblem state graph
 
@@ -911,6 +838,16 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Top K Frequent Elements](top-k-frequent-elements.md) — Return the k most frequent values rather than the k largest values
 - [Top K Frequent Words](top-k-frequent-words.md) — Return the k most frequent words with lexicographic tie-break
 
+### Randomized uniform sampling and permutation
+
+- [Generate Random Point in a Circle](generate-random-point-in-a-circle.md) — Generate a uniformly random point inside a circle given its center and radius
+- [Implement Rand10() Using Rand7()](implement-rand10-using-rand7.md) — Implement a uniform random integer in 1..10 using only a uniform 1..7 generator
+- [Linked List Random Node](linked-list-random-node.md) — Return a uniformly random node value from a singly linked list
+- [Random Flip Matrix](random-flip-matrix.md) — Implement random selection of an unchosen cell in an m×n matrix and resetting all cells to unchosen
+- [Random Pick Index](random-pick-index.md) — Return a uniformly random index of a target value in an array
+- [Random Pick with Blacklist](random-pick-with-blacklist.md) — Implement uniform random selection of an integer in a range excluding a blacklist
+- [Shuffle an Array](shuffle-an-array.md) — Shuffle an array uniformly at random and restore its original configuration
+
 ### Range aggregation over dynamically updated sequences
 
 - [Alternating Groups III](alternating-groups-iii.md) — Maintain the number of alternating groups of each length under color updates
@@ -979,6 +916,11 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [XOR After Range Multiplication Queries I](xor-after-range-multiplication-queries-i.md) — Apply strided range multiplication queries and report the XOR of the final array
 - [XOR After Range Multiplication Queries II](xor-after-range-multiplication-queries-ii.md) — Apply range multiplication queries with arbitrary stride and report the final XOR of the array
 
+### Rooted binary-tree path traversal
+
+- [Path Sum](path-sum.md) — Decide whether the tree has a root-to-leaf path whose node values sum to a target
+- [Step-By-Step Directions From a Binary Tree Node to Another](step-by-step-directions-from-a-binary-tree-node-to-another.md) — Return the step directions from one tree node to another as a path string
+
 ### Rooted-tree structural fold over unique-ancestry nodes
 
 - [Basic Calculator](basic-calculator.md) — Evaluate an arithmetic expression with addition, subtraction, and nested parentheses
@@ -1007,6 +949,20 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Smallest Missing Genetic Value in Each Subtree](smallest-missing-genetic-value-in-each-subtree.md) — Find the smallest missing genetic value in every subtree
 - [Special Binary String](special-binary-string.md) — Rearrange a special binary string into its lexicographically largest form
 - [Valid Parentheses](valid-parentheses.md) — Decide whether a bracket string is valid with properly nested and matched pairs
+
+### Sequential state-machine simulation
+
+- [Baseball Game](baseball-game.md) — Compute the baseball game score from a sequence of operations
+- [Dota2 Senate](dota2-senate.md) — Predict which party wins the Dota2 Senate voting game
+- [Flower Planting With No Adjacent](flower-planting-with-no-adjacent.md) — Assign one of four flower types to each garden so adjacent gardens have different colors
+- [Number of Students Unable to Eat Lunch](number-of-students-unable-to-eat-lunch.md) — Count students unable to eat when preferences are served in sandwich-stack order
+- [Reveal Cards In Increasing Order](reveal-cards-in-increasing-order.md) — Arrange a deck so revealing the top card and moving the next card to the bottom yields increasing order
+- [Robot Bounded In Circle](robot-bounded-in-circle.md) — Decide whether the robot's path stays within a bounded circle
+- [Robot Return to Origin](robot-return-to-origin.md) — Decide whether a robot executing the move string returns to the origin
+- [Task Scheduler II](task-scheduler-ii.md) — Compute the minimum number of days to complete tasks with a minimum spacing between identical tasks
+- [Time Needed to Buy Tickets](time-needed-to-buy-tickets.md) — Compute the time until the target person has bought all their tickets in a circular queue
+- [Walking Robot Simulation](walking-robot-simulation.md) — Compute the maximum squared distance reached by a walking robot with obstacles
+- [Walking Robot Simulation II](walking-robot-simulation-ii.md) — Simulate a robot moving along the perimeter of a grid and report its position and direction
 
 ### Shortest-path relaxation over a non-negative weighted state graph
 
@@ -1046,6 +1002,17 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Shortest Path With At Most K Consecutive Identical Characters](shortest-path-with-at-most-k-consecutive-identical-characters.md) — Find the shortest path whose node labels never repeat more than k times consecutively
 - [Swim in Rising Water](swim-in-rising-water.md) — Find the earliest time the lowest swim path reaches the far corner
 
+### Single-pass sequence scan with running state
+
+- [Best Time to Buy and Sell Stock](best-time-to-buy-and-sell-stock.md) — Find the maximum profit from one buy followed by one later sell
+- [Merge Triplets to Form Target Triplet](merge-triplets-to-form-target-triplet.md) — Decide whether some subset of triplets can be merged coordinate-wise to equal the target
+- [Move Zeroes](move-zeroes.md) — Move all zeroes to the end while preserving the order of non-zero elements
+- [Remove Duplicates from Sorted Array](remove-duplicates-from-sorted-array.md) — Remove duplicates from a sorted array in place and return the new length
+- [Remove Duplicates from Sorted Array II](remove-duplicates-from-sorted-array-ii.md) — Remove duplicates from a sorted array so each value occurs at most twice in place
+- [Shortest Unsorted Continuous Subarray](shortest-unsorted-continuous-subarray.md) — Find the shortest subarray whose sorting makes the whole array sorted
+- [Sort Colors](sort-colors.md) — Sort an array of 0s, 1s, and 2s in place in one pass
+- [Transformed Array](transformed-array.md) — Transform an array by shifting elements according to an index rule
+
 ### Sliding-window maintenance over contiguous segments
 
 - [Best Time to Buy and Sell Stock using Strategy](best-time-to-buy-and-sell-stock-using-strategy.md) — Maximize profit from overwriting one fixed-length window with hold-then-sell
@@ -1075,6 +1042,52 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Repeated DNA Sequences](repeated-dna-sequences.md) — Find all ten-letter DNA sequences that occur more than once
 - [Subarray Product Less Than K](subarray-product-less-than-k.md) — Count every contiguous subarray whose product is below the limit
 - [Subarrays Distinct Element Sum of Squares I](subarrays-distinct-element-sum-of-squares-i.md) — Sum over all subarrays the square of their number of distinct elements
+
+### Sorting and ordered traversal over a finite sequence
+
+- [Array Partition](array-partition.md) — Maximize the sum of pair minimums after splitting 2n numbers into n pairs
+- [H-Index](h-index.md) — Find the largest h such that at least h papers have at least h citations
+- [Height Checker](height-checker.md) — Count how many students stand at a height different from the sorted non-decreasing order
+- [Maximum Gap](maximum-gap.md) — Find the maximum difference between two successive values in sorted order
+- [Maximum Product Difference Between Two Pairs](maximum-product-difference-between-two-pairs.md) — Maximize (a × b) - (c × d) over four distinct indices
+- [Minimum Deletions to Make Array Divisible](minimum-deletions-to-make-array-divisible.md) — Delete the minimum number of elements so every remaining element is divisible by all divisor values
+- [Minimum Lines to Represent a Line Chart](minimum-lines-to-represent-a-line-chart.md) — Find the fewest straight line segments connecting stock-price points in day order
+- [Query Kth Smallest Trimmed Number](query-kth-smallest-trimmed-number.md) — Answer queries asking for the original index of the k-th smallest number after trimming to a suffix length
+- [Relative Sort Array](relative-sort-array.md) — Sort arr1 relative to the order given by arr2 with remaining values ascending
+- [Sort Integers by The Power Value](sort-integers-by-the-power-value.md) — Return the k-th integer in the range ordered by its Collatz power value
+- [Sort List](sort-list.md) — Sort a singly linked list in ascending order
+- [Sort an Array](sort-an-array.md) — Sort an integer array in ascending order
+- [Wiggle Sort II](wiggle-sort-ii.md) — Rearrange an array in place so adjacent elements alternate strictly less and greater
+
+### Stateful data-structure operation maintenance
+
+- [Apply Discount Every n Orders](apply-discount-every-n-orders.md) — Implement a cashier that totals item prices and applies a discount on every n-th customer
+- [Design Bitset](design-bitset.md) — Implement a fixed-size bitset supporting set, clear, flip, flip at index, bit at index, and count of set bits
+- [Design Browser History](design-browser-history.md) — Implement browser history navigation with visit, back, and forward operations
+- [Design Circular Deque](design-circular-deque.md) — Implement a fixed-capacity double-ended queue supporting insert and delete at both ends
+- [Design Circular Queue](design-circular-queue.md) — Implement a circular queue with fixed capacity supporting enqueue, dequeue, front, rear, and emptiness queries
+- [Design Front Middle Back Queue](design-front-middle-back-queue.md) — Implement a queue supporting insertion and removal at the front, middle, and back
+- [Design HashMap](design-hashmap.md) — Implement a map with put, get, and remove operations
+- [Design HashSet](design-hashset.md) — Implement a set with add, remove, and contains operations
+- [Design Linked List](design-linked-list.md) — Implement a linked list supporting get, add at head, add at tail, add at index, and delete at index
+- [Design Memory Allocator](design-memory-allocator.md) — Implement a memory allocator supporting allocate of contiguous blocks by size and freeing by block id
+- [Design Parking System](design-parking-system.md) — Implement a parking system that accepts cars of three types while their category has free slots
+- [Design SQL](design-sql.md) — Implement a small SQL-like store supporting table creation, row insertion, and column selection
+- [Design Spreadsheet](design-spreadsheet.md) — Implement a spreadsheet supporting cell value updates and rectangular sum queries
+- [Design a Stack With Increment Operation](design-a-stack-with-increment-operation.md) — Implement a bounded stack supporting push, pop, and incrementing the bottom k elements
+- [Design a Text Editor](design-a-text-editor.md) — Implement a text editor supporting character insertion, deletion, cursor left and right, and deleting the last characters before the cursor
+- [Design an ATM Machine](design-an-atm-machine.md) — Implement an ATM that processes deposit and withdrawal requests against banknote counts
+- [Detect Squares](detect-squares.md) — Count how many axis-aligned squares can be formed from a dynamic multiset of points
+- [Encode and Decode TinyURL](encode-and-decode-tinyurl.md) — Encode a long URL into a short URL and decode it back
+- [Frequency Tracker](frequency-tracker.md) — Implement a tracker supporting adding a number and querying whether any number has a given frequency
+- [Implement Queue using Stacks](implement-queue-using-stacks.md) — Implement a FIFO queue using only stack operations
+- [Implement Stack using Queues](implement-stack-using-queues.md) — Implement a LIFO stack using only queue operations
+- [Insert Delete GetRandom O(1)](insert-delete-getrandom-o1.md) — Implement a set supporting insert, remove, and uniform random element selection in expected constant time
+- [Insert Delete GetRandom O(1) - Duplicates allowed](insert-delete-getrandom-o1-duplicates-allowed.md) — Implement a multiset supporting insert, remove one occurrence, and uniform random element selection
+- [Peeking Iterator](peeking-iterator.md) — Wrap an iterator to add a peek operation returning the next element without consuming it
+- [Queries on a Permutation With Key](queries-on-a-permutation-with-key.md) — Process queries that report a value's current position and move that value to the front
+- [RLE Iterator](rle-iterator.md) — Implement an iterator over a run-length encoded array supporting consuming n elements and returning the last consumed value
+- [Tweet Counts Per Frequency](tweet-counts-per-frequency.md) — Compute tweet counts per user grouped into fixed time intervals over a date range
 
 ### Suffix indexing over one text or a collection of words
 
@@ -1170,6 +1183,32 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Sum of Prefix Scores of Strings](sum-of-prefix-scores-of-strings.md) — Sum prefix scores by counting visits per node
 - [Word Search II](word-search-ii.md) — Carry a trie through grid backtracking
 - [Words Within Two Edits of Dictionary](words-within-two-edits-of-dictionary.md) — Return queries within two substitutions of any dictionary word
+
+### Two-dimensional grid traversal and coordinate processing
+
+- [Available Captures for Rook](available-captures-for-rook.md) — Count the white rooks' available captures of black pawns on a chessboard
+- [Check Knight Tour Configuration](check-knight-tour-configuration.md) — Validate whether a grid describes a valid knight's tour configuration on an n×n board
+- [Count Servers that Communicate](count-servers-that-communicate.md) — Count servers in a grid that can communicate with at least one other server in their row or column
+- [Cyclically Rotating a Grid](cyclically-rotating-a-grid.md) — Rotate each concentric ring of a grid by the specified number of steps
+- [Delete Greatest Value in Each Row](delete-greatest-value-in-each-row.md) — Sum the greatest value removed from each row until the grid is empty
+- [Diagonal Traverse](diagonal-traverse.md) — Return matrix elements in diagonal zigzag order
+- [Flipping an Image](flipping-an-image.md) — Horizontally flip a binary image and invert every bit
+- [Game of Life](game-of-life.md) — Compute the next state of Conway's Game of Life board in place
+- [Length of Longest V-Shaped Diagonal Segment](length-of-longest-v-shaped-diagonal-segment.md) — Find the longest diagonal segment shaped like a V in a grid
+- [Most Frequent Prime](most-frequent-prime.md) — Find the most frequent prime formed by reading matrix paths in four directions
+- [Projection Area of 3D Shapes](projection-area-of-3d-shapes.md) — Compute the total area of all three orthogonal projections of a stacked-cube shape
+- [Reshape the Matrix](reshape-the-matrix.md) — Reshape a matrix into new dimensions preserving row-major order
+- [Right Triangles](right-triangles.md) — Count right triangles formed by three ones in a binary grid
+- [Rotate Image](rotate-image.md) — Rotate an n×n matrix 90 degrees clockwise in place
+- [Set Matrix Zeroes](set-matrix-zeroes.md) — Set entire rows and columns to zero whenever a cell is zero
+- [Shift 2D Grid](shift-2d-grid.md) — Shift a 2D grid right by k positions with row wraparound
+- [Spiral Matrix](spiral-matrix.md) — Return the elements of a matrix in spiral order
+- [Spiral Matrix II](spiral-matrix-ii.md) — Generate an n×n matrix filled with 1 to n² in spiral order
+- [Spiral Matrix III](spiral-matrix-iii.md) — Return the coordinates visited by a clockwise spiral walk starting at a cell and covering an entire grid
+- [Spiral Matrix IV](spiral-matrix-iv.md) — Fill an m×n matrix with linked-list values in spiral order, using -1 for remaining cells
+- [Surface Area of 3D Shapes](surface-area-of-3d-shapes.md) — Compute the total surface area of a shape built from unit cubes on a grid
+- [Transpose Matrix](transpose-matrix.md) — Transpose a rectangular matrix
+- [Zigzag Grid Traversal With Skip](zigzag-grid-traversal-with-skip.md) — Return grid values in alternating row directions skipping every other cell
 
 ## Problems
 
