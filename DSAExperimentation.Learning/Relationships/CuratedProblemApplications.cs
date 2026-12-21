@@ -740,6 +740,18 @@ using DSAExperimentation.LeetCode.Solutions.CountSubarraysWithEvenOddRatioI;
 using DSAExperimentation.LeetCode.Solutions.CountSubarraysWithMajorityElementI;
 using DSAExperimentation.LeetCode.Solutions.NumberOfValidWordsForEachPuzzle;
 using DSAExperimentation.LeetCode.Solutions.HandOfStraights;
+using DSAExperimentation.LeetCode.Solutions.TrappingRainWater;
+using DSAExperimentation.LeetCode.Solutions.RussianDollEnvelopes;
+using DSAExperimentation.LeetCode.Solutions.MinimumNumberOfArrowsToBurstBalloons;
+using DSAExperimentation.LeetCode.Solutions.NonOverlappingIntervals;
+using DSAExperimentation.LeetCode.Solutions.MaximumIceCreamBars;
+using DSAExperimentation.LeetCode.Solutions.MaximumScoreWithCoPrimeElement;
+using DSAExperimentation.LeetCode.Solutions.CountWaysToChooseCoprimeIntegersFromRows;
+using DSAExperimentation.LeetCode.Solutions.ValidParenthesisString;
+using DSAExperimentation.LeetCode.Solutions.RemoveZeroSumConsecutiveNodesFromLinkedList;
+using DSAExperimentation.LeetCode.Solutions.NumberOfIntegersWithPopcountDepthEqualToKI;
+using DSAExperimentation.LeetCode.Solutions.MaximumNumberOfCoinsYouCanGet;
+using DSAExperimentation.LeetCode.Solutions.ThresholdMajorityQueries;
 using DSAExperimentation.Learning.Concepts;
 using DSAExperimentation.Learning.Model;
 
@@ -2582,6 +2594,30 @@ internal static class CuratedProblemApplications
         "DSAExperimentation.LeetCode.Solutions/NumberOfValidWordsForEachPuzzle/NumberOfValidWordsForEachPuzzleSolution.cs";
     private const string HandOfStraightsSource =
         "DSAExperimentation.LeetCode.Solutions/HandOfStraights/HandOfStraightsSolution.cs";
+    private const string TrappingRainSource =
+        "DSAExperimentation.LeetCode.Solutions/TrappingRainWater/TrappingRainWaterSolution.cs";
+    private const string RussianEnvelopesSource =
+        "DSAExperimentation.LeetCode.Solutions/RussianDollEnvelopes/RussianDollEnvelopesSolution.cs";
+    private const string BurstBalloonArrowsSource =
+        "DSAExperimentation.LeetCode.Solutions/MinimumNumberOfArrowsToBurstBalloons/MinimumNumberOfArrowsToBurstBalloonsSolution.cs";
+    private const string NonOverlappingSource =
+        "DSAExperimentation.LeetCode.Solutions/NonOverlappingIntervals/NonOverlappingIntervalsSolution.cs";
+    private const string IceCreamBarsSource =
+        "DSAExperimentation.LeetCode.Solutions/MaximumIceCreamBars/MaximumIceCreamBarsSolution.cs";
+    private const string CoPrimeElementSource =
+        "DSAExperimentation.LeetCode.Solutions/MaximumScoreWithCoPrimeElement/MaximumScoreWithCoPrimeElementSolution.cs";
+    private const string CoprimeRowsSource =
+        "DSAExperimentation.LeetCode.Solutions/CountWaysToChooseCoprimeIntegersFromRows/CountWaysToChooseCoprimeIntegersFromRowsSolution.cs";
+    private const string ValidParenthesisStringSource =
+        "DSAExperimentation.LeetCode.Solutions/ValidParenthesisString/ValidParenthesisStringSolution.cs";
+    private const string RemoveZeroSumSource =
+        "DSAExperimentation.LeetCode.Solutions/RemoveZeroSumConsecutiveNodesFromLinkedList/RemoveZeroSumConsecutiveNodesFromLinkedListSolution.cs";
+    private const string PopcountDepthSource =
+        "DSAExperimentation.LeetCode.Solutions/NumberOfIntegersWithPopcountDepthEqualToKI/NumberOfIntegersWithPopcountDepthEqualToKISolution.cs";
+    private const string MaxCoinsSource =
+        "DSAExperimentation.LeetCode.Solutions/MaximumNumberOfCoinsYouCanGet/MaximumNumberOfCoinsYouCanGetSolution.cs";
+    private const string ThresholdMajoritySource =
+        "DSAExperimentation.LeetCode.Solutions/ThresholdMajorityQueries/ThresholdMajorityQueriesSolution.cs";
 
     internal static IReadOnlyList<Relationship> All { get; } =
     [
@@ -6585,6 +6621,72 @@ internal static class CuratedProblemApplications
             typeof(OrderedSet),
             OrderedSet.OrderedRunConsumption,
             HandOfStraightsSource),
+        Relationship.ReducesTo(
+            (typeof(TrappingRainWaterSolution), nameof(TrappingRainWaterSolution.TrapByMonotonicStack)),
+            typeof(CandidateDominance),
+            CandidateDominance.HistogramSpan,
+            TrappingRainSource),
+        Relationship.ReducesTo(
+            (typeof(RussianDollEnvelopesSolution),
+                nameof(RussianDollEnvelopesSolution.MaxEnvelopesBySortThenPatience)),
+            typeof(MonotoneBoundarySearch),
+            MonotoneBoundarySearch.ExplicitSortedSequence,
+            RussianEnvelopesSource),
+        Relationship.ReducesTo(
+            (typeof(MinimumNumberOfArrowsToBurstBalloonsSolution),
+                nameof(MinimumNumberOfArrowsToBurstBalloonsSolution.FindMinArrowShotsBySortEndsThenGreedyScan)),
+            typeof(CandidateDominance),
+            CandidateDominance.IntervalEndGreedy,
+            BurstBalloonArrowsSource),
+        Relationship.ReducesTo(
+            (typeof(NonOverlappingIntervalsSolution),
+                nameof(NonOverlappingIntervalsSolution.EraseOverlapIntervalsBySortThenGreedy)),
+            typeof(CandidateDominance),
+            CandidateDominance.IntervalEndGreedy,
+            NonOverlappingSource),
+        Relationship.ReducesTo(
+            (typeof(MaximumIceCreamBarsSolution), nameof(MaximumIceCreamBarsSolution.MaxIceCreamByMergeSortGreedy)),
+            typeof(CandidateDominance),
+            CandidateDominance.BudgetedGreedySelection,
+            IceCreamBarsSource),
+        Relationship.ReducesTo(
+            (typeof(MaximumScoreWithCoPrimeElementSolution),
+                nameof(MaximumScoreWithCoPrimeElementSolution.MaximumScoreByDivisorSieve)),
+            typeof(BacktrackingSearch),
+            BacktrackingSearch.SubmaskEnumeration,
+            CoPrimeElementSource),
+        EverySolution(
+            (typeof(CountWaysToChooseCoprimeIntegersFromRowsSolution),
+                nameof(CountWaysToChooseCoprimeIntegersFromRowsSolution.CountWaysByBruteForce)),
+            CoprimeRowsSource),
+        Memoized(
+            (typeof(ValidParenthesisStringSolution),
+                nameof(ValidParenthesisStringSolution.IsValidStringByReachableOpenCountDp)),
+            MemoizedRecurrence.RollingWindow,
+            ValidParenthesisStringSource),
+        Relationship.ReducesTo(
+            (typeof(RemoveZeroSumConsecutiveNodesFromLinkedListSolution),
+                nameof(RemoveZeroSumConsecutiveNodesFromLinkedListSolution.RemoveZeroSumSublistsByPrefixSumMap)),
+            typeof(PrefixDifference),
+            PrefixDifference.PrefixTotals,
+            RemoveZeroSumSource),
+        Memoized(
+            (typeof(NumberOfIntegersWithPopcountDepthEqualToKISolution),
+                nameof(NumberOfIntegersWithPopcountDepthEqualToKISolution.PopcountDepthByPopcountCombinatorics)),
+            MemoizedRecurrence.AscendingTabulation,
+            PopcountDepthSource),
+        Relationship.ReducesTo(
+            (typeof(MaximumNumberOfCoinsYouCanGetSolution),
+                nameof(MaximumNumberOfCoinsYouCanGetSolution.MaxCoinsByMergeSort)),
+            typeof(CandidateDominance),
+            CandidateDominance.SortedStrideSelection,
+            MaxCoinsSource),
+        Relationship.ReducesTo(
+            (typeof(ThresholdMajorityQueriesSolution),
+                nameof(ThresholdMajorityQueriesSolution.SubarrayMajorityByBlockMode)),
+            typeof(RangeAggregation),
+            RangeAggregation.BlockDecomposition,
+            ThresholdMajoritySource),
     ];
 
     private static Relationship Memoized(

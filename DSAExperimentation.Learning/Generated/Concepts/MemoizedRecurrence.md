@@ -581,6 +581,10 @@ strategies whose code reaches it, or both.
   - constraints: 0 <= s.length <= 3 * 10^4; s[i] is '(', or ')'.
   - `LengthByDynamicProgrammingArray` [no role] — judged 133, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+- **[Number of Integers With Popcount-Depth Equal to K I](../Problems/number-of-integers-with-popcount-depth-equal-to-k-i.md)** (`number-of-integers-with-popcount-depth-equal-to-k-i`)
+  - constraints: 1 <= n <= 10^15; 0 <= k <= 5
+  - `PopcountDepthByPopcountCombinatorics` [no role] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 ### Dense states
 
 - **[Count K-Reducible Numbers Less Than N](../Problems/count-k-reducible-numbers-less-than-n.md)** (`count-k-reducible-numbers-less-than-n`)
@@ -1202,6 +1206,10 @@ strategies whose code reaches it, or both.
 - **[Minimum Time to Make Array Sum At Most x](../Problems/minimum-time-to-make-array-sum-at-most-x.md)** (`minimum-time-to-make-array-sum-at-most-x`)
   - constraints: 1 <= nums1.length <= 10^3; 1 <= nums1[i] <= 10^3; 0 <= nums2[i] <= 10^3; nums1.length == nums2.length; 0 <= x <= 10^6
   - `MinimumTimeByRollingKnapsack` [no role] — judged 107, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Valid Parenthesis String](../Problems/valid-parenthesis-string.md)** (`valid-parenthesis-string`)
+  - constraints: 1 <= s.length <= 100; s[i] is '(', ')' or '*'.
+  - `IsValidStringByReachableOpenCountDp` [no role] — judged 182, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Proposed applications
 

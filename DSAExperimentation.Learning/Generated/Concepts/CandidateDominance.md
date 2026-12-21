@@ -171,6 +171,10 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= s.length <= 1000; s[i] is either '0' or '1'.; 1 <= k <= 10^9
   - `LongestSubsequenceByGreedyScan` [no role] — judged 92, differential 0, execution only 0, not applicable 0, skipped 9, failed 0
 
+- **[Maximum Ice Cream Bars](../Problems/maximum-ice-cream-bars.md)** (`maximum-ice-cream-bars`)
+  - constraints: costs.length == n; 1 <= n <= 10^5; 1 <= costs[i] <= 10^5; 1 <= coins <= 10^8
+  - `MaxIceCreamByMergeSortGreedy` [no role] — judged 70, differential 0, execution only 0, not applicable 0, skipped 2, failed 0
+
 - **[Maximum Number of Groups With Increasing Length](../Problems/maximum-number-of-groups-with-increasing-length.md)** (`maximum-number-of-groups-with-increasing-length`)
   - constraints: 1 <= usageLimits.length <= 10^5; 1 <= usageLimits[i] <= 10^9
   - `MaxIncreasingGroupsByMergeSort` [no role] — judged 64, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
@@ -239,11 +243,25 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= strength.length <= 10^5; 1 <= strength[i] <= 10^9
   - `TotalStrengthByMonotonicStack` [no role] — judged 90, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
 
+- **[Trapping Rain Water](../Problems/trapping-rain-water.md)** (`trapping-rain-water`)
+  - constraints: n == height.length; 1 <= n <= 2 * 10^4; 0 <= height[i] <= 10^5
+  - `TrapByMonotonicStack` [no role] — judged 128, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 ### Interval boundary sweep
 
 - **[Partition Labels](../Problems/partition-labels.md)** (`partition-labels`)
   - constraints: 1 <= s.length <= 500; s consists of lowercase English letters.
   - `PartitionLabelSizesByHashMapOnePass` [no role] — judged 64, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+### Interval-end greedy
+
+- **[Minimum Number of Arrows to Burst Balloons](../Problems/minimum-number-of-arrows-to-burst-balloons.md)** (`minimum-number-of-arrows-to-burst-balloons`)
+  - constraints: 1 <= points.length <= 10^5; points[i].length == 2; -2^31 <= xstart < xend <= 2^31 - 1
+  - `FindMinArrowShotsBySortEndsThenGreedyScan` [no role] — judged 106, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Non-overlapping Intervals](../Problems/non-overlapping-intervals.md)** (`non-overlapping-intervals`)
+  - constraints: 1 <= intervals.length <= 10^5; intervals[i].length == 2; -5 * 10^4 <= starti < endi <= 5 * 10^4
+  - `EraseOverlapIntervalsBySortThenGreedy` [no role] — judged 104, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Monotone selection
 
@@ -366,6 +384,12 @@ strategies whose code reaches it, or both.
 - **[Longest Continuous Subarray With Absolute Diff Less Than or Equal to Limit](../Problems/longest-continuous-subarray-with-absolute-diff-less-than-or-equal-to-limit.md)** (`longest-continuous-subarray-with-absolute-diff-less-than-or-equal-to-limit`)
   - constraints: 1 <= nums.length <= 10^5; 1 <= nums[i] <= 10^9; 0 <= limit <= 10^9
   - `LongestSubarrayByMonotonicDeques` [no role] — judged 174, differential 0, execution only 0, not applicable 0, skipped 6, failed 0
+
+### Sorted stride selection
+
+- **[Maximum Number of Coins You Can Get](../Problems/maximum-number-of-coins-you-can-get.md)** (`maximum-number-of-coins-you-can-get`)
+  - constraints: 3 <= piles.length <= 10^5; piles.length % 3 == 0; 1 <= piles[i] <= 10^4
+  - `MaxCoinsByMergeSort` [no role] — judged 59, differential 0, execution only 0, not applicable 0, skipped 37, failed 0
 
 ### Sorted swap selection
 

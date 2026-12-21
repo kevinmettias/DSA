@@ -19,6 +19,7 @@ group under the concept's variations, each named for the order it keeps.
 ### Budgeted greedy selection
 
 - [Longest Binary Subsequence Less Than or Equal to K](https://leetcode.com/problems/longest-binary-subsequence-less-than-or-equal-to-k/) · [study page](../Problems/longest-binary-subsequence-less-than-or-equal-to-k.md)
+- [Maximum Ice Cream Bars](https://leetcode.com/problems/maximum-ice-cream-bars/) · [study page](../Problems/maximum-ice-cream-bars.md)
 - [Maximum Number of Groups With Increasing Length](https://leetcode.com/problems/maximum-number-of-groups-with-increasing-length/) · [study page](../Problems/maximum-number-of-groups-with-increasing-length.md)
 
 ### Chunk merge boundary
@@ -41,10 +42,16 @@ group under the concept's variations, each named for the order it keeps.
 - [Sum of Subarray Minimums](https://leetcode.com/problems/sum-of-subarray-minimums/) · [study page](../Problems/sum-of-subarray-minimums.md)
 - [Sum of Subarray Ranges](https://leetcode.com/problems/sum-of-subarray-ranges/) · [study page](../Problems/sum-of-subarray-ranges.md)
 - [Sum of Total Strength of Wizards](https://leetcode.com/problems/sum-of-total-strength-of-wizards/) · [study page](../Problems/sum-of-total-strength-of-wizards.md)
+- [Trapping Rain Water](https://leetcode.com/problems/trapping-rain-water/) · [study page](../Problems/trapping-rain-water.md)
 
 ### Interval boundary sweep
 
 - [Partition Labels](https://leetcode.com/problems/partition-labels/) · [study page](../Problems/partition-labels.md)
+
+### Interval-end greedy
+
+- [Minimum Number of Arrows to Burst Balloons](https://leetcode.com/problems/minimum-number-of-arrows-to-burst-balloons/) · [study page](../Problems/minimum-number-of-arrows-to-burst-balloons.md)
+- [Non-overlapping Intervals](https://leetcode.com/problems/non-overlapping-intervals/) · [study page](../Problems/non-overlapping-intervals.md)
 
 ### Monotone selection
 
@@ -83,6 +90,10 @@ group under the concept's variations, each named for the order it keeps.
 - [Count Partitions With Max-Min Difference at Most K](https://leetcode.com/problems/count-partitions-with-max-min-difference-at-most-k/) · [study page](../Problems/count-partitions-with-max-min-difference-at-most-k.md)
 - [Count Prime-Gap Balanced Subarrays](https://leetcode.com/problems/count-prime-gap-balanced-subarrays/) · [study page](../Problems/count-prime-gap-balanced-subarrays.md)
 - [Longest Continuous Subarray With Absolute Diff Less Than or Equal to Limit](https://leetcode.com/problems/longest-continuous-subarray-with-absolute-diff-less-than-or-equal-to-limit/) · [study page](../Problems/longest-continuous-subarray-with-absolute-diff-less-than-or-equal-to-limit.md)
+
+### Sorted stride selection
+
+- [Maximum Number of Coins You Can Get](https://leetcode.com/problems/maximum-number-of-coins-you-can-get/) · [study page](../Problems/maximum-number-of-coins-you-can-get.md)
 
 ### Sorted swap selection
 

@@ -343,6 +343,12 @@ strategies whose code reaches it, or both.
 
 ## Problems
 
+### Block decomposition
+
+- **[Threshold Majority Queries](../Problems/threshold-majority-queries.md)** (`threshold-majority-queries`)
+  - constraints: none stated
+  - `SubarrayMajorityByBlockMode` [no role] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 ### Compressed aggregate runs
 
 - **[Count Good Subarrays](../Problems/count-good-subarrays.md)** (`count-good-subarrays`)

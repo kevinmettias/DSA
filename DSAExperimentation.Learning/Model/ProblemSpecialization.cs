@@ -752,6 +752,18 @@ using DSAExperimentation.LeetCode.Solutions.CountSubarraysWithEvenOddRatioI;
 using DSAExperimentation.LeetCode.Solutions.CountSubarraysWithMajorityElementI;
 using DSAExperimentation.LeetCode.Solutions.NumberOfValidWordsForEachPuzzle;
 using DSAExperimentation.LeetCode.Solutions.HandOfStraights;
+using DSAExperimentation.LeetCode.Solutions.TrappingRainWater;
+using DSAExperimentation.LeetCode.Solutions.RussianDollEnvelopes;
+using DSAExperimentation.LeetCode.Solutions.MinimumNumberOfArrowsToBurstBalloons;
+using DSAExperimentation.LeetCode.Solutions.NonOverlappingIntervals;
+using DSAExperimentation.LeetCode.Solutions.MaximumIceCreamBars;
+using DSAExperimentation.LeetCode.Solutions.MaximumScoreWithCoPrimeElement;
+using DSAExperimentation.LeetCode.Solutions.CountWaysToChooseCoprimeIntegersFromRows;
+using DSAExperimentation.LeetCode.Solutions.ValidParenthesisString;
+using DSAExperimentation.LeetCode.Solutions.RemoveZeroSumConsecutiveNodesFromLinkedList;
+using DSAExperimentation.LeetCode.Solutions.NumberOfIntegersWithPopcountDepthEqualToKI;
+using DSAExperimentation.LeetCode.Solutions.MaximumNumberOfCoinsYouCanGet;
+using DSAExperimentation.LeetCode.Solutions.ThresholdMajorityQueries;
 
 namespace DSAExperimentation.Learning.Model;
 
@@ -5822,6 +5834,100 @@ internal static class ProblemSpecializations
             "O(n log n) time, O(distinct values) space",
             "In ascending order a value with copies remaining can only be the smallest unused card of its group, so greedily consuming the next groupSize consecutive values either succeeds or proves no partition exists.",
             "Backtracking over all group assignments is combinatorial; a map with ordered iteration avoids the explicit sorted copy but still consumes the same runs."),
+        CandidateDominanceEntry(
+            typeof(TrappingRainWaterSolution),
+            "Maintain a decreasing stack of bar indices; when a taller bar arrives, pop each shorter bar and add min(left wall, right wall) minus its height times the span between walls",
+            "Sum the water trapped above every bar between taller bounding walls",
+            "O(n) time, O(n) space",
+            "Each bar popped by a taller arrival has its nearest greater left wall in the stack below and its nearest greater right wall at the arriving index, so the water it bounds is known at the pop.",
+            "Precomputing prefix and suffix maxima uses three linear passes with O(n) space; rescanning both sides for every bar is O(n^2).",
+            "Monotonic decreasing stack of waiting bar indices",
+            "Pop every shorter top bar when a taller bar arrives and add the bounded water between the remaining top and the arriving bar",
+            "Two-sided rescan per bar, prefix/suffix maximum arrays"),
+        BoundaryEntry(
+            typeof(RussianDollEnvelopesSolution),
+            "Sort by width ascending and height descending on ties, then maintain sorted patience LIS tails over heights using lower-bound insertion",
+            "Find the maximum number of envelopes that can nest inside one another",
+            "O(n log n) time, O(n) space",
+            "Sorting widths ascending with heights descending on ties removes same-width nesting, reducing the answer to the longest strictly increasing height subsequence, whose tails array stays sorted for binary search.",
+            "Quadratic dynamic programming compares all prior envelopes; sorting without the descending tie order allows equal-width envelopes to chain illegally."),
+        CandidateDominanceEntry(
+            typeof(MinimumNumberOfArrowsToBurstBalloonsSolution),
+            "Sort intervals by right endpoint and greedily place an arrow at the earliest ending interval's end whenever the next interval starts after the last arrow",
+            "Find the fewest arrow points needed to burst every interval",
+            "O(n log n) time, O(n) space",
+            "An arrow at the earliest right endpoint hits every interval that could also be hit by placing it earlier, so the earliest-ending compatible interval is always optimal to close first.",
+            "Rescanning for the minimum end per arrow is O(n^2); sorting by start instead loses the earliest-ending exchange argument.",
+            "Sorted intervals by right endpoint with a single last-arrow position",
+            "Walk intervals in end order and fire a new arrow whenever an interval starts past the current arrow position",
+            "Repeated linear rescan for the next minimum end"),
+        CandidateDominanceEntry(
+            typeof(NonOverlappingIntervalsSolution),
+            "Sort intervals by right endpoint and keep an interval whenever its start is not before the last kept interval's end",
+            "Find the minimum number of intervals to remove to make the rest pairwise non-overlapping",
+            "O(n log n) time, O(n) space",
+            "Keeping the earliest-ending compatible interval leaves maximum room for later intervals, so sorting by end and greedily accepting compatible intervals maximizes the kept set and minimizes removals.",
+            "Repeatedly finding the minimum end among remaining intervals is O(n^2); sorting by start does not give the same greedy guarantee.",
+            "Sorted intervals by right endpoint with the last kept end",
+            "Scan intervals in end order and keep each interval whose start is at least the previous kept end",
+            "Round-by-round minimum-end elimination"),
+        CandidateDominanceEntry(
+            typeof(MaximumIceCreamBarsSolution),
+            "Sort costs ascending and buy each affordable bar in order while the remaining coin budget permits",
+            "Maximize the number of ice cream bars bought within a coin budget",
+            "O(n log n) time, O(n) space",
+            "Every bar has unit value, so buying the cheapest bars first maximizes the count; ascending order makes each accepted purchase spend the least possible budget.",
+            "Scanning for the cheapest remaining bar per purchase is O(kn); dynamic programming over coin capacities is unnecessary when each bar contributes one unit of value.",
+            "Sorted costs scanned against a running coin budget",
+            "Sort costs ascending, buy each while coins remain at least the current cost, and decrement the budget",
+            "Selection scan per purchase, knapsack dynamic programming"),
+        BacktrackingEntry(
+            typeof(MaximumScoreWithCoPrimeElementSolution),
+            "For each candidate value, build the set of array-divisible counts by divisor sieve and enumerate every subset of its distinct prime factors with inclusion-exclusion signs",
+            "Find the value maximizing v minus the cost of changing conflicting elements to stay coprime",
+            "O(limit log limit + limit × 2^ω) time, O(limit) space",
+            "Coprimality conflicts with a candidate are decided by its distinct prime factors, so inclusion-exclusion over those prime-factor subsets counts coprime elements from precomputed divisor counts.",
+            "Computing gcd against every element for every candidate is O(n × limit); factorizing each candidate on the fly repeats work a smallest-prime sieve avoids."),
+        BacktrackingEntry(
+            typeof(CountWaysToChooseCoprimeIntegersFromRowsSolution),
+            "Choose one value per row recursively while threading the running gcd, counting leaves whose final gcd is 1",
+            "Count selections of one value per row whose overall gcd is 1",
+            "O(n^m) time, O(m) recursion depth",
+            "Every valid selection is a path choosing one value from each row, so exhaustive backtracking visits all selections and counts those whose accumulated gcd reaches one.",
+            "The composed DP groups states by running gcd value, reducing the state space to at most 150 divisors and eliminating exponential recomputation across rows."),
+        MemoizedEntry(
+            typeof(ValidParenthesisStringSolution),
+            "Reachable open-parenthesis counts after each character form the state set; each symbol transitions +1, -1, or unchanged, and the answer is whether zero remains reachable",
+            "Decide whether wildcards can be substituted to make the parenthesis string valid"),
+        PrefixEntry(
+            typeof(RemoveZeroSumConsecutiveNodesFromLinkedListSolution),
+            "Record the last node at each running prefix sum, then relink every node to the node after the last occurrence of its prefix sum",
+            "Remove every consecutive zero-sum run from a linked list",
+            "HashMap of running prefix sums to last visited nodes",
+            "O(n) time, O(n) space",
+            "Two nodes share a running sum exactly when the nodes between them sum to zero, so rewriting each node's next pointer to the last equal-prefix node's successor deletes every zero-sum run in one pass.",
+            "Re-summing forward from every start node is O(n^2); copying values into an array handles the same prefix-shift but must rebuild the list."),
+        MemoizedEntry(
+            typeof(NumberOfIntegersWithPopcountDepthEqualToKISolution),
+            "depth[v] = 1 + depth[popcount(v)] filled bottom-up for small v, combined with binary digit-DP counts of numbers by popcount up to the bound",
+            "Count integers up to a bound whose popcount-depth equals a target depth"),
+        CandidateDominanceEntry(
+            typeof(MaximumNumberOfCoinsYouCanGetSolution),
+            "Sort piles ascending and take every second pile from the n-th position onward, since each round pairs your pick with Alice's maximum and Bob's minimum",
+            "Maximize the coins you collect when three piles are taken per round with Alice taking the largest and Bob the smallest",
+            "O(n log n) time, O(n) space",
+            "The exchange argument forces Alice to take current maxima and Bob to absorb minima, pinning your optimal picks to every second index from the rounds offset in sorted order.",
+            "Playing out every round by linear rescanning for max and min is O(n^2); any other pairing lets Alice capture a larger pile or wastes Bob's removal on a medium one.",
+            "Sorted ascending array scanned at stride two from the rounds offset",
+            "Sort once and sum sorted[rounds + 2*i] for each of the rounds picks",
+            "Round-by-round simulation with linear max and min scans"),
+        RangeAggregationEntry(
+            typeof(ThresholdMajorityQueriesSolution),
+            "Partition the array into sqrt-sized blocks, precompute each block range's candidate mode, and verify candidate frequencies with sorted occurrence lists",
+            "Answer range mode and threshold queries over a static array",
+            "O((n + q) sqrt n) time, O(n sqrt n) space",
+            "Splitting the array into blocks means a query has only O(sqrt n) boundary candidates plus whole-block precomputed modes, and occurrence lists verify each candidate's frequency quickly.",
+            "Scanning every queried range into a hash table is O(n) per query; a segment tree storing all frequencies per node is too large to merge efficiently."),
     ];
 
     internal static ProblemSpecialization? Of(Type solutionType) =>

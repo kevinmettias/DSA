@@ -255,6 +255,10 @@ strategies whose code reaches it, or both.
   - constraints: m == matrix.length; n == matrix[i].length; 1 <= m, n <= 200; -10^4 <= matrix[i][j] <= 10^4; 0 <= row1 <= row2 < m; 0 <= col1 <= col2 < n; At most 10^4 calls will be made to sumRegion.
   - `CreateByPrefixSums` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+- **[Remove Zero Sum Consecutive Nodes from Linked List](../Problems/remove-zero-sum-consecutive-nodes-from-linked-list.md)** (`remove-zero-sum-consecutive-nodes-from-linked-list`)
+  - constraints: The given linked list will contain between 1 and 1000 nodes.; Each node in the linked list has -1000 <= node.val <= 1000.
+  - `RemoveZeroSumSublistsByPrefixSumMap` [no role] — judged 115, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 - **[Sorted GCD Pair Queries](../Problems/sorted-gcd-pair-queries.md)** (`sorted-gcd-pair-queries`)
   - constraints: 2 <= n == nums.length <= 10^5; 1 <= nums[i] <= 5 * 10^4; 1 <= queries.length <= 10^5; 0 <= queries[i] < n * (n - 1) / 2
   - `AnswerQueriesByGcdCountingSieve` [no role] — judged 40, differential 0, execution only 0, not applicable 0, skipped 42, failed 0

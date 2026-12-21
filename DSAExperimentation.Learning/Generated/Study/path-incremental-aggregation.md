@@ -21,6 +21,10 @@ the partials it stores.
 
 ## [Range aggregation](../Concepts/RangeAggregation.md)
 
+### Block decomposition
+
+- [Threshold Majority Queries](https://leetcode.com/problems/threshold-majority-queries/) · [study page](../Problems/threshold-majority-queries.md)
+
 ### Compressed aggregate runs
 
 - [Count Good Subarrays](https://leetcode.com/problems/count-good-subarrays/) · [study page](../Problems/count-good-subarrays.md)
@@ -111,6 +115,7 @@ the partials it stores.
 - [Product of the Last K Numbers](https://leetcode.com/problems/product-of-the-last-k-numbers/) · [study page](../Problems/product-of-the-last-k-numbers.md)
 - [Range Sum Query - Immutable](https://leetcode.com/problems/range-sum-query-immutable/) · [study page](../Problems/range-sum-query-immutable.md)
 - [Range Sum Query 2D - Immutable](https://leetcode.com/problems/range-sum-query-2d-immutable/) · [study page](../Problems/range-sum-query-2d-immutable.md)
+- [Remove Zero Sum Consecutive Nodes from Linked List](https://leetcode.com/problems/remove-zero-sum-consecutive-nodes-from-linked-list/) · [study page](../Problems/remove-zero-sum-consecutive-nodes-from-linked-list.md)
 - [Sorted GCD Pair Queries](https://leetcode.com/problems/sorted-gcd-pair-queries/) · [study page](../Problems/sorted-gcd-pair-queries.md)
 - [Statistics from a Large Sample](https://leetcode.com/problems/statistics-from-a-large-sample/) · [study page](../Problems/statistics-from-a-large-sample.md)
 - [Subarray Sum Equals K](https://leetcode.com/problems/subarray-sum-equals-k/) · [study page](../Problems/subarray-sum-equals-k.md)

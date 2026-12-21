@@ -159,7 +159,8 @@ public sealed partial class SliceWalkTests
                 ("minimize-the-maximum-edge-weight-of-graph", MonotoneBoundarySearch.ComputedFeasibility),
                 ("find-the-longest-valid-obstacle-course-at-each-position", MonotoneBoundarySearch.ExplicitSortedSequence),
                 ("count-number-of-rectangles-containing-each-point", MonotoneBoundarySearch.ExplicitSortedSequence),
-                ("maximize-spanning-tree-stability-with-upgrades", MonotoneBoundarySearch.ComputedFeasibility)),
+                ("maximize-spanning-tree-stability-with-upgrades", MonotoneBoundarySearch.ComputedFeasibility),
+                ("russian-doll-envelopes", MonotoneBoundarySearch.ExplicitSortedSequence)),
             ApplicationLinesOf(concept));
 
         AssertPageApplicationsAgreeWithTheCuration(concept);
@@ -524,6 +525,7 @@ public sealed partial class SliceWalkTests
                 .Append("count-subarrays-with-even-odd-ratio-i")
                 .Append("count-subarrays-with-majority-element-i")
                 .Append("hand-of-straights")
+                .Append("russian-doll-envelopes")
                 .Order(StringComparer.Ordinal)
                 .ToList(),
             SlugsIn(StudyPages.BlindPagePath(ConceptFamily.BoundaryMaintenance)));

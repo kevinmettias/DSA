@@ -29,6 +29,7 @@ it uses.
 - [Combination Sum II](https://leetcode.com/problems/combination-sum-ii/) · [study page](../Problems/combination-sum-ii.md)
 - [Combination Sum III](https://leetcode.com/problems/combination-sum-iii/) · [study page](../Problems/combination-sum-iii.md)
 - [Count K-Subsequences of a String With Maximum Beauty](https://leetcode.com/problems/count-k-subsequences-of-a-string-with-maximum-beauty/) · [study page](../Problems/count-k-subsequences-of-a-string-with-maximum-beauty.md)
+- [Count Ways to Choose Coprime Integers from Rows](https://leetcode.com/problems/count-ways-to-choose-coprime-integers-from-rows/) · [study page](../Problems/count-ways-to-choose-coprime-integers-from-rows.md)
 - [Count the Number of Computer Unlocking Permutations](https://leetcode.com/problems/count-the-number-of-computer-unlocking-permutations/) · [study page](../Problems/count-the-number-of-computer-unlocking-permutations.md)
 - [Count the Number of Infection Sequences](https://leetcode.com/problems/count-the-number-of-infection-sequences/) · [study page](../Problems/count-the-number-of-infection-sequences.md)
 - [Expression Add Operators](https://leetcode.com/problems/expression-add-operators/) · [study page](../Problems/expression-add-operators.md)
@@ -72,6 +73,7 @@ it uses.
 
 ### Submask enumeration
 
+- [Maximum Score with Co-Prime Element](https://leetcode.com/problems/maximum-score-with-co-prime-element/) · [study page](../Problems/maximum-score-with-co-prime-element.md)
 - [Number of Valid Words for Each Puzzle](https://leetcode.com/problems/number-of-valid-words-for-each-puzzle/) · [study page](../Problems/number-of-valid-words-for-each-puzzle.md)
 
 ## [Exact cover search](../Concepts/ExactCoverSearch.md)

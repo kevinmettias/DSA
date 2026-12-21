@@ -290,6 +290,10 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= s.length <= 2 * 10^5; 1 <= k <= s.length; s consists only of lowercase English letters.
   - `CountByBruteForceCombinations` [no role] — judged 4, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+- **[Count Ways to Choose Coprime Integers from Rows](../Problems/count-ways-to-choose-coprime-integers-from-rows.md)** (`count-ways-to-choose-coprime-integers-from-rows`)
+  - constraints: 1 <= m == mat.length <= 150; 1 <= n == mat[i].length <= 150; 1 <= mat[i][j] <= 150
+  - `CountWaysByBruteForce` [no role] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 - **[Count the Number of Computer Unlocking Permutations](../Problems/count-the-number-of-computer-unlocking-permutations.md)** (`count-the-number-of-computer-unlocking-permutations`)
   - constraints: 2 <= complexity.length <= 10^5; 1 <= complexity[i] <= 10^9
   - `CountUnlockingPermutationsByBacktracking` [no role] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
@@ -441,6 +445,10 @@ strategies whose code reaches it, or both.
   - `CanTraceWordByBacktrack` [no role] — judged 14, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Submask enumeration
+
+- **[Maximum Score with Co-Prime Element](../Problems/maximum-score-with-co-prime-element.md)** (`maximum-score-with-co-prime-element`)
+  - constraints: 1 <= nums.length <= 10^5; 1 <= nums[i] <= 10^5; 1 <= maxVal <= 10^​​​​​​​5
+  - `MaximumScoreByDivisorSieve` [no role] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Number of Valid Words for Each Puzzle](../Problems/number-of-valid-words-for-each-puzzle.md)** (`number-of-valid-words-for-each-puzzle`)
   - constraints: 1 <= words.length <= 10^5; 4 <= words[i].length <= 50; 1 <= puzzles.length <= 10^4; puzzles[i].length == 7; words[i] and puzzles[i] consist of lowercase English letters.; Each puzzles[i] does not contain repeated characters.

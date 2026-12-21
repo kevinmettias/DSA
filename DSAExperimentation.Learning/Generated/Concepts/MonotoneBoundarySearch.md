@@ -463,6 +463,10 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= arr.length <= 10^5; 1 <= arr[i], value <= 10^4; 0 <= left <= right < arr.length; At most 10^5 calls will be made to query
   - `CreateByBinarySearchIndex` [Reference] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+- **[Russian Doll Envelopes](../Problems/russian-doll-envelopes.md)** (`russian-doll-envelopes`)
+  - constraints: 1 <= envelopes.length <= 10^5; envelopes[i].length == 2; 1 <= wi, hi <= 10^5
+  - `MaxEnvelopesBySortThenPatience` [Composed] — judged 96, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 - **[Search Insert Position](../Problems/search-insert-position.md)** (`search-insert-position`)
   - constraints: 1 <= nums.length <= 10^4; -10^4 <= nums[i] <= 10^4; nums contains distinct values sorted in ascending order.; -10^4 <= target <= 10^4
   - `SearchInsertByBinarySearchLowerBound` [Composed] — judged 113, differential 0, execution only 0, not applicable 0, skipped 4, failed 0

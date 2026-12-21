@@ -62,6 +62,7 @@ the rule or the sweep it names.
 - [Random Pick with Weight](https://leetcode.com/problems/random-pick-with-weight/) · [study page](../Problems/random-pick-with-weight.md)
 - [Random Point in Non-overlapping Rectangles](https://leetcode.com/problems/random-point-in-non-overlapping-rectangles/) · [study page](../Problems/random-point-in-non-overlapping-rectangles.md)
 - [Range Frequency Queries](https://leetcode.com/problems/range-frequency-queries/) · [study page](../Problems/range-frequency-queries.md)
+- [Russian Doll Envelopes](https://leetcode.com/problems/russian-doll-envelopes/) · [study page](../Problems/russian-doll-envelopes.md)
 - [Search Insert Position](https://leetcode.com/problems/search-insert-position/) · [study page](../Problems/search-insert-position.md)
 - [Search Suggestions System](https://leetcode.com/problems/search-suggestions-system/) · [study page](../Problems/search-suggestions-system.md)
 - [Search a 2D Matrix](https://leetcode.com/problems/search-a-2d-matrix/) · [study page](../Problems/search-a-2d-matrix.md)

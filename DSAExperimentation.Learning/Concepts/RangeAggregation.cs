@@ -69,4 +69,13 @@ internal sealed record RangeAggregation : Concept
         Title = "Compressed aggregate runs",
         Change = "subarrays ending at each position carry only their distinct idempotent aggregate values, with run counts of starts, because each extra element can change at most one bit",
     };
+
+    // The sequence is partitioned into square-root-sized blocks whose precomputed summaries
+    // answer most of a range, while only boundary fragments are inspected individually.
+    public static Variation BlockDecomposition { get; } = new()
+    {
+        Concept = typeof(RangeAggregation),
+        Title = "Block decomposition",
+        Change = "the sequence is divided into square-root-sized blocks with precomputed block summaries, so each range query inspects whole blocks and only its boundary fragments",
+    };
 }

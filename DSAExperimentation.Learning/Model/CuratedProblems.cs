@@ -740,6 +740,18 @@ using DSAExperimentation.LeetCode.Solutions.CountSubarraysWithEvenOddRatioI;
 using DSAExperimentation.LeetCode.Solutions.CountSubarraysWithMajorityElementI;
 using DSAExperimentation.LeetCode.Solutions.NumberOfValidWordsForEachPuzzle;
 using DSAExperimentation.LeetCode.Solutions.HandOfStraights;
+using DSAExperimentation.LeetCode.Solutions.TrappingRainWater;
+using DSAExperimentation.LeetCode.Solutions.RussianDollEnvelopes;
+using DSAExperimentation.LeetCode.Solutions.MinimumNumberOfArrowsToBurstBalloons;
+using DSAExperimentation.LeetCode.Solutions.NonOverlappingIntervals;
+using DSAExperimentation.LeetCode.Solutions.MaximumIceCreamBars;
+using DSAExperimentation.LeetCode.Solutions.MaximumScoreWithCoPrimeElement;
+using DSAExperimentation.LeetCode.Solutions.CountWaysToChooseCoprimeIntegersFromRows;
+using DSAExperimentation.LeetCode.Solutions.ValidParenthesisString;
+using DSAExperimentation.LeetCode.Solutions.RemoveZeroSumConsecutiveNodesFromLinkedList;
+using DSAExperimentation.LeetCode.Solutions.NumberOfIntegersWithPopcountDepthEqualToKI;
+using DSAExperimentation.LeetCode.Solutions.MaximumNumberOfCoinsYouCanGet;
+using DSAExperimentation.LeetCode.Solutions.ThresholdMajorityQueries;
 
 namespace DSAExperimentation.Learning.Model;
 
@@ -1495,5 +1507,17 @@ internal static class CuratedProblems
         typeof(CountSubarraysWithMajorityElementISolution),
         typeof(NumberOfValidWordsForEachPuzzleSolution),
         typeof(HandOfStraightsSolution),
+        typeof(TrappingRainWaterSolution),
+        typeof(RussianDollEnvelopesSolution),
+        typeof(MinimumNumberOfArrowsToBurstBalloonsSolution),
+        typeof(NonOverlappingIntervalsSolution),
+        typeof(MaximumIceCreamBarsSolution),
+        typeof(MaximumScoreWithCoPrimeElementSolution),
+        typeof(CountWaysToChooseCoprimeIntegersFromRowsSolution),
+        typeof(ValidParenthesisStringSolution),
+        typeof(RemoveZeroSumConsecutiveNodesFromLinkedListSolution),
+        typeof(NumberOfIntegersWithPopcountDepthEqualToKISolution),
+        typeof(MaximumNumberOfCoinsYouCanGetSolution),
+        typeof(ThresholdMajorityQueriesSolution),
     ];
 }

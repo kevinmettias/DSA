@@ -112,4 +112,22 @@ internal sealed record CandidateDominance : Concept
         Title = "Budgeted greedy selection",
         Change = "candidates accumulate into a running capacity pool and each is accepted when its cost fits, spending that cost and carrying the surplus forward",
     };
+
+    // Sorting intervals by right endpoint and greedily accepting the earliest-ending compatible
+    // interval leaves the widest room for later intervals or stabbing points.
+    public static Variation IntervalEndGreedy { get; } = new()
+    {
+        Concept = typeof(CandidateDominance),
+        Title = "Interval-end greedy",
+        Change = "intervals are sorted by right endpoint and each earliest-ending compatible interval is kept or stabbed, leaving maximum room for later intervals",
+    };
+
+    // Sorting values ascending and reading every stride-th candidate from a fixed offset selects
+    // the optimal subset without comparing competing assignments.
+    public static Variation SortedStrideSelection { get; } = new()
+    {
+        Concept = typeof(CandidateDominance),
+        Title = "Sorted stride selection",
+        Change = "values are sorted ascending and every stride-th entry from a fixed offset is selected, because the exchange argument pins the winning indices",
+    };
 }
