@@ -599,6 +599,10 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= prices.length <= 5000; 0 <= prices[i] <= 1000
   - `MaxProfitByMemoizedRecursion` [no role] — judged 103, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
 
+- **[Best Time to Buy and Sell Stock with Transaction Fee](../Problems/best-time-to-buy-and-sell-stock-with-transaction-fee.md)** (`best-time-to-buy-and-sell-stock-with-transaction-fee`)
+  - constraints: 1 <= prices.length <= 5 * 10^4; 1 <= prices[i] < 5 * 10^4; 0 <= fee < 5 * 10^4
+  - `MaxProfitByMemoizedRecursion` [no role] — judged 94, differential 0, execution only 0, not applicable 0, skipped 9, failed 0
+
 - **[Burst Balloons](../Problems/burst-balloons.md)** (`burst-balloons`)
   - constraints: n == nums.length; 1 <= n <= 300; 0 <= nums[i] <= 100
   - `MaxCoinsByMemoizedRecursion` [no role] — judged 87, differential 0, execution only 0, not applicable 0, skipped 6, failed 0
@@ -630,6 +634,10 @@ strategies whose code reaches it, or both.
 - **[Combination Sum IV](../Problems/combination-sum-iv.md)** (`combination-sum-iv`)
   - constraints: 1 <= nums.length <= 200; 1 <= nums[i] <= 1000; All the elements of nums are unique.; 1 <= target <= 1000
   - `CountCombinationsByMemoizedRecursion` [no role] — judged 71, differential 0, execution only 0, not applicable 0, skipped 42, failed 0
+
+- **[Count All Possible Routes](../Problems/count-all-possible-routes.md)** (`count-all-possible-routes`)
+  - constraints: 2 <= locations.length <= 100; 1 <= locations[i] <= 10^9; All integers in locations are distinct.; 0 <= start, finish < locations.length; 1 <= fuel <= 200
+  - `CountRoutesByMemoizedRecurrence` [no role] — judged 60, differential 0, execution only 0, not applicable 0, skipped 36, failed 0
 
 - **[Count Sorted Vowel Strings](../Problems/count-sorted-vowel-strings.md)** (`count-sorted-vowel-strings`)
   - constraints: 1 <= n <= 50
@@ -666,6 +674,10 @@ strategies whose code reaches it, or both.
 - **[Fibonacci Number](../Problems/fibonacci-number.md)** (`fibonacci-number`)
   - constraints: 0 <= n <= 30
   - `FibByMemoizedTopDown` [no role] — judged 17, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Find the Shortest Superstring](../Problems/find-the-shortest-superstring.md)** (`find-the-shortest-superstring`)
+  - constraints: 1 <= words.length <= 12; 1 <= words[i].length <= 20; words[i] consists of lowercase English letters.; All the strings of words are unique.
+  - `ShortestSuperstringByMemoizedBitmask` [no role] — judged 88, differential 0, execution only 0, not applicable 0, skipped 4, failed 0
 
 - **[Guess Number Higher or Lower II](../Problems/guess-number-higher-or-lower-ii.md)** (`guess-number-higher-or-lower-ii`)
   - constraints: 1 <= n <= 200
@@ -747,13 +759,41 @@ strategies whose code reaches it, or both.
   - constraints: 0 <= k <= n <= 10^4; 1 <= maxPts <= 10^4
   - `ProbabilityByMemoizedRecursion` [no role] — judged 63, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+- **[Number of Distinct Roll Sequences](../Problems/number-of-distinct-roll-sequences.md)** (`number-of-distinct-roll-sequences`)
+  - constraints: 1 <= n <= 10^4
+  - `DistinctSequencesByMemoizedRecursion` [no role] — judged 9, differential 0, execution only 0, not applicable 0, skipped 12, failed 0
+
 - **[Number of Music Playlists](../Problems/number-of-music-playlists.md)** (`number-of-music-playlists`)
   - constraints: 0 <= k < n <= goal <= 100
   - `CountMusicPlaylistsByMemoizedRecurrence` [no role] — judged 88, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+- **[Number of Ways of Cutting a Pizza](../Problems/number-of-ways-of-cutting-a-pizza.md)** (`number-of-ways-of-cutting-a-pizza`)
+  - constraints: 1 <= rows, cols <= 50; rows == pizza.length; cols == pizza[i].length; 1 <= k <= 10; pizza consists of characters 'A' and '.' only.
+  - `CountWaysByMemoizedRecursion` [no role] — judged 70, differential 0, execution only 0, not applicable 0, skipped 2, failed 0
+
+- **[Number of Ways to Paint N × 3 Grid](../Problems/number-of-ways-to-paint-n-3-grid.md)** (`number-of-ways-to-paint-n-3-grid`)
+  - constraints: n == grid.length; 1 <= n <= 5000
+  - `CountWaysByMemoizedRecurrence` [no role] — judged 36, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
+
 - **[Number of Ways to Reach a Position After Exactly k Steps](../Problems/number-of-ways-to-reach-a-position-after-exactly-k-steps.md)** (`number-of-ways-to-reach-a-position-after-exactly-k-steps`)
   - constraints: 1 <= startPos, endPos, k <= 1000
   - `NumberOfWaysByMemoizedRecursion` [no role] — judged 21, differential 0, execution only 0, not applicable 0, skipped 18, failed 0
+
+- **[Number of Ways to Rearrange Sticks With K Sticks Visible](../Problems/number-of-ways-to-rearrange-sticks-with-k-sticks-visible.md)** (`number-of-ways-to-rearrange-sticks-with-k-sticks-visible`)
+  - constraints: 1 <= n <= 1000; 1 <= k <= n
+  - `RearrangeSticksByMemoizedStirling` [no role] — judged 57, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Number of Ways to Wear Different Hats to Each Other](../Problems/number-of-ways-to-wear-different-hats-to-each-other.md)** (`number-of-ways-to-wear-different-hats-to-each-other`)
+  - constraints: n == hats.length; 1 <= n <= 10; 1 <= hats[i].length <= 40; 1 <= hats[i][j] <= 40; hats[i] contains a list of unique integers.
+  - `NumberWaysByMemoizedBitmask` [no role] — judged 45, differential 0, execution only 0, not applicable 0, skipped 29, failed 0
+
+- **[Palindrome Partitioning II](../Problems/palindrome-partitioning-ii.md)** (`palindrome-partitioning-ii`)
+  - constraints: 1 <= s.length <= 2000; s consists of lowercase English letters only.
+  - `MinCutByMemoizedSuffixRecurrence` [no role] — judged 158, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Palindrome Partitioning III](../Problems/palindrome-partitioning-iii.md)** (`palindrome-partitioning-iii`)
+  - constraints: 1 <= k <= s.length <= 100.; s only contains lowercase English letters.
+  - `MinChangesByMemoizedRecurrence` [no role] — judged 89, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Partition Equal Subset Sum](../Problems/partition-equal-subset-sum.md)** (`partition-equal-subset-sum`)
   - constraints: 1 <= nums.length <= 200; 1 <= nums[i] <= 100
@@ -766,6 +806,10 @@ strategies whose code reaches it, or both.
 - **[Regular Expression Matching](../Problems/regular-expression-matching.md)** (`regular-expression-matching`)
   - constraints: 1 <= s.length <= 20; 1 <= p.length <= 20; s contains only lowercase English letters.; p contains only lowercase English letters, '.', and '*'.; It is guaranteed for each appearance of the character '*', there will be a previous valid character to match.
   - `IsMatchByMemoization` [no role] — judged 145, differential 0, execution only 0, not applicable 0, skipped 6, failed 0
+
+- **[Remove Boxes](../Problems/remove-boxes.md)** (`remove-boxes`)
+  - constraints: 1 <= boxes.length <= 100; 1 <= boxes[i] <= 100
+  - `MaxPointsByMemoizedRecursion` [no role] — judged 122, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Selling Pieces of Wood](../Problems/selling-pieces-of-wood.md)** (`selling-pieces-of-wood`)
   - constraints: 1 <= m, n <= 200; 1 <= prices.length <= 2 * 10^4; prices[i].length == 3; 1 <= hi <= m; 1 <= wi <= n; 1 <= pricei <= 10^6; All the shapes of wood (hi, wi) are pairwise distinct.
@@ -802,6 +846,10 @@ strategies whose code reaches it, or both.
 - **[Stone Game VIII](../Problems/stone-game-viii.md)** (`stone-game-viii`)
   - constraints: n == stones.length; 2 <= n <= 10^5; -10^4 <= stones[i] <= 10^4
   - `MaxScoreDifferenceByMemoizedRecursion` [no role] — judged 73, differential 0, execution only 0, not applicable 0, skipped 4, failed 0
+
+- **[Super Egg Drop](../Problems/super-egg-drop.md)** (`super-egg-drop`)
+  - constraints: 1 <= k <= 100; 1 <= n <= 10^4
+  - `MinMovesByBinarySearch` [no role] — judged 92, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Tallest Billboard](../Problems/tallest-billboard.md)** (`tallest-billboard`)
   - constraints: 1 <= rods.length <= 20; 1 <= rods[i] <= 1000; sum(rods[i]) <= 5000

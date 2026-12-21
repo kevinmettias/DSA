@@ -98,6 +98,18 @@ using DSAExperimentation.LeetCode.Solutions.StoneGameV;
 using DSAExperimentation.LeetCode.Solutions.StoneGameVII;
 using DSAExperimentation.LeetCode.Solutions.StoneGameVIII;
 using DSAExperimentation.LeetCode.Solutions.TallestBillboard;
+using DSAExperimentation.LeetCode.Solutions.BestTimeToBuyAndSellStockWithTransactionFee;
+using DSAExperimentation.LeetCode.Solutions.CountAllPossibleRoutes;
+using DSAExperimentation.LeetCode.Solutions.FindTheShortestSuperstring;
+using DSAExperimentation.LeetCode.Solutions.NumberOfDistinctRollSequences;
+using DSAExperimentation.LeetCode.Solutions.NumberOfWaysOfCuttingAPizza;
+using DSAExperimentation.LeetCode.Solutions.NumberOfWaysToPaintN3Grid;
+using DSAExperimentation.LeetCode.Solutions.NumberOfWaysToRearrangeSticksWithKSticksVisible;
+using DSAExperimentation.LeetCode.Solutions.NumberOfWaysToWearDifferentHatsToEachOther;
+using DSAExperimentation.LeetCode.Solutions.PalindromePartitioningII;
+using DSAExperimentation.LeetCode.Solutions.PalindromePartitioningIII;
+using DSAExperimentation.LeetCode.Solutions.RemoveBoxes;
+using DSAExperimentation.LeetCode.Solutions.SuperEggDrop;
 using DSAExperimentation.LeetCode.Solutions.IPO;
 using DSAExperimentation.LeetCode.Solutions.KClosestPointsToOrigin;
 using DSAExperimentation.LeetCode.Solutions.KthLargestElement;
@@ -422,6 +434,42 @@ internal static class CuratedProblemApplications
 
     private const string TallestBillboardSource =
         "DSAExperimentation.LeetCode.Solutions/TallestBillboard/TallestBillboardSolution.cs";
+
+    private const string SuperEggDropSource =
+        "DSAExperimentation.LeetCode.Solutions/SuperEggDrop/SuperEggDropSolution.cs";
+
+    private const string CountAllPossibleRoutesSource =
+        "DSAExperimentation.LeetCode.Solutions/CountAllPossibleRoutes/CountAllPossibleRoutesSolution.cs";
+
+    private const string StockWithFeeSource =
+        "DSAExperimentation.LeetCode.Solutions/BestTimeToBuyAndSellStockWithTransactionFee/BestTimeToBuyAndSellStockWithTransactionFeeSolution.cs";
+
+    private const string ShortestSuperstringSource =
+        "DSAExperimentation.LeetCode.Solutions/FindTheShortestSuperstring/FindTheShortestSuperstringSolution.cs";
+
+    private const string DistinctRollSequencesSource =
+        "DSAExperimentation.LeetCode.Solutions/NumberOfDistinctRollSequences/NumberOfDistinctRollSequencesSolution.cs";
+
+    private const string WaysCuttingPizzaSource =
+        "DSAExperimentation.LeetCode.Solutions/NumberOfWaysOfCuttingAPizza/NumberOfWaysOfCuttingAPizzaSolution.cs";
+
+    private const string WaysPaintN3GridSource =
+        "DSAExperimentation.LeetCode.Solutions/NumberOfWaysToPaintN3Grid/NumberOfWaysToPaintN3GridSolution.cs";
+
+    private const string WaysRearrangeSticksSource =
+        "DSAExperimentation.LeetCode.Solutions/NumberOfWaysToRearrangeSticksWithKSticksVisible/NumberOfWaysToRearrangeSticksWithKSticksVisibleSolution.cs";
+
+    private const string WaysWearHatsSource =
+        "DSAExperimentation.LeetCode.Solutions/NumberOfWaysToWearDifferentHatsToEachOther/NumberOfWaysToWearDifferentHatsToEachOtherSolution.cs";
+
+    private const string PalindromePartitioningIISource =
+        "DSAExperimentation.LeetCode.Solutions/PalindromePartitioningII/PalindromePartitioningIISolution.cs";
+
+    private const string PalindromePartitioningIIISource =
+        "DSAExperimentation.LeetCode.Solutions/PalindromePartitioningIII/PalindromePartitioningIIISolution.cs";
+
+    private const string RemoveBoxesSource =
+        "DSAExperimentation.LeetCode.Solutions/RemoveBoxes/RemoveBoxesSolution.cs";
 
     private const string HouseRobberIISource =
         "DSAExperimentation.LeetCode.Solutions/HouseRobberII/HouseRobberIISolution.cs";
@@ -994,6 +1042,64 @@ internal static class CuratedProblemApplications
             (typeof(TallestBillboardSolution), nameof(TallestBillboardSolution.MaxHeightByMemoizedDiff)),
             MemoizedRecurrence.DictionaryStates,
             TallestBillboardSource),
+        Memoized(
+            (typeof(SuperEggDropSolution), nameof(SuperEggDropSolution.MinMovesByBinarySearch)),
+            MemoizedRecurrence.DictionaryStates,
+            SuperEggDropSource),
+        Memoized(
+            (typeof(CountAllPossibleRoutesSolution),
+                nameof(CountAllPossibleRoutesSolution.CountRoutesByMemoizedRecurrence)),
+            MemoizedRecurrence.DictionaryStates,
+            CountAllPossibleRoutesSource),
+        Memoized(
+            (typeof(BestTimeToBuyAndSellStockWithTransactionFeeSolution),
+                nameof(BestTimeToBuyAndSellStockWithTransactionFeeSolution.MaxProfitByMemoizedRecursion)),
+            MemoizedRecurrence.DictionaryStates,
+            StockWithFeeSource),
+        Memoized(
+            (typeof(FindTheShortestSuperstringSolution),
+                nameof(FindTheShortestSuperstringSolution.ShortestSuperstringByMemoizedBitmask)),
+            MemoizedRecurrence.DictionaryStates,
+            ShortestSuperstringSource),
+        Memoized(
+            (typeof(NumberOfDistinctRollSequencesSolution),
+                nameof(NumberOfDistinctRollSequencesSolution.DistinctSequencesByMemoizedRecursion)),
+            MemoizedRecurrence.DictionaryStates,
+            DistinctRollSequencesSource),
+        Memoized(
+            (typeof(NumberOfWaysOfCuttingAPizzaSolution),
+                nameof(NumberOfWaysOfCuttingAPizzaSolution.CountWaysByMemoizedRecursion)),
+            MemoizedRecurrence.DictionaryStates,
+            WaysCuttingPizzaSource),
+        Memoized(
+            (typeof(NumberOfWaysToPaintN3GridSolution),
+                nameof(NumberOfWaysToPaintN3GridSolution.CountWaysByMemoizedRecurrence)),
+            MemoizedRecurrence.DictionaryStates,
+            WaysPaintN3GridSource),
+        Memoized(
+            (typeof(NumberOfWaysToRearrangeSticksWithKSticksVisibleSolution),
+                nameof(NumberOfWaysToRearrangeSticksWithKSticksVisibleSolution.RearrangeSticksByMemoizedStirling)),
+            MemoizedRecurrence.DictionaryStates,
+            WaysRearrangeSticksSource),
+        Memoized(
+            (typeof(NumberOfWaysToWearDifferentHatsToEachOtherSolution),
+                nameof(NumberOfWaysToWearDifferentHatsToEachOtherSolution.NumberWaysByMemoizedBitmask)),
+            MemoizedRecurrence.DictionaryStates,
+            WaysWearHatsSource),
+        Memoized(
+            (typeof(PalindromePartitioningIISolution),
+                nameof(PalindromePartitioningIISolution.MinCutByMemoizedSuffixRecurrence)),
+            MemoizedRecurrence.DictionaryStates,
+            PalindromePartitioningIISource),
+        Memoized(
+            (typeof(PalindromePartitioningIIISolution),
+                nameof(PalindromePartitioningIIISolution.MinChangesByMemoizedRecurrence)),
+            MemoizedRecurrence.DictionaryStates,
+            PalindromePartitioningIIISource),
+        Memoized(
+            (typeof(RemoveBoxesSolution), nameof(RemoveBoxesSolution.MaxPointsByMemoizedRecursion)),
+            MemoizedRecurrence.DictionaryStates,
+            RemoveBoxesSource),
 
         Relationship.ReducesTo(
             (typeof(ReplaceWordsSolution), nameof(ReplaceWordsSolution.ReplaceByTrieWalk)),

@@ -98,6 +98,18 @@ using DSAExperimentation.LeetCode.Solutions.StoneGameV;
 using DSAExperimentation.LeetCode.Solutions.StoneGameVII;
 using DSAExperimentation.LeetCode.Solutions.StoneGameVIII;
 using DSAExperimentation.LeetCode.Solutions.TallestBillboard;
+using DSAExperimentation.LeetCode.Solutions.BestTimeToBuyAndSellStockWithTransactionFee;
+using DSAExperimentation.LeetCode.Solutions.CountAllPossibleRoutes;
+using DSAExperimentation.LeetCode.Solutions.FindTheShortestSuperstring;
+using DSAExperimentation.LeetCode.Solutions.NumberOfDistinctRollSequences;
+using DSAExperimentation.LeetCode.Solutions.NumberOfWaysOfCuttingAPizza;
+using DSAExperimentation.LeetCode.Solutions.NumberOfWaysToPaintN3Grid;
+using DSAExperimentation.LeetCode.Solutions.NumberOfWaysToRearrangeSticksWithKSticksVisible;
+using DSAExperimentation.LeetCode.Solutions.NumberOfWaysToWearDifferentHatsToEachOther;
+using DSAExperimentation.LeetCode.Solutions.PalindromePartitioningII;
+using DSAExperimentation.LeetCode.Solutions.PalindromePartitioningIII;
+using DSAExperimentation.LeetCode.Solutions.RemoveBoxes;
+using DSAExperimentation.LeetCode.Solutions.SuperEggDrop;
 using DSAExperimentation.LeetCode.Solutions.IPO;
 using DSAExperimentation.LeetCode.Solutions.KClosestPointsToOrigin;
 using DSAExperimentation.LeetCode.Solutions.KthLargestElement;
@@ -239,5 +251,17 @@ internal static class CuratedProblems
         typeof(StoneGameVIISolution),
         typeof(StoneGameVIIISolution),
         typeof(TallestBillboardSolution),
+        typeof(SuperEggDropSolution),
+        typeof(CountAllPossibleRoutesSolution),
+        typeof(BestTimeToBuyAndSellStockWithTransactionFeeSolution),
+        typeof(FindTheShortestSuperstringSolution),
+        typeof(NumberOfDistinctRollSequencesSolution),
+        typeof(NumberOfWaysOfCuttingAPizzaSolution),
+        typeof(NumberOfWaysToPaintN3GridSolution),
+        typeof(NumberOfWaysToRearrangeSticksWithKSticksVisibleSolution),
+        typeof(NumberOfWaysToWearDifferentHatsToEachOtherSolution),
+        typeof(PalindromePartitioningIISolution),
+        typeof(PalindromePartitioningIIISolution),
+        typeof(RemoveBoxesSolution),
     ];
 }

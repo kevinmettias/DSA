@@ -124,6 +124,18 @@ using DSAExperimentation.LeetCode.Solutions.StoneGameV;
 using DSAExperimentation.LeetCode.Solutions.StoneGameVII;
 using DSAExperimentation.LeetCode.Solutions.StoneGameVIII;
 using DSAExperimentation.LeetCode.Solutions.TallestBillboard;
+using DSAExperimentation.LeetCode.Solutions.BestTimeToBuyAndSellStockWithTransactionFee;
+using DSAExperimentation.LeetCode.Solutions.CountAllPossibleRoutes;
+using DSAExperimentation.LeetCode.Solutions.FindTheShortestSuperstring;
+using DSAExperimentation.LeetCode.Solutions.NumberOfDistinctRollSequences;
+using DSAExperimentation.LeetCode.Solutions.NumberOfWaysOfCuttingAPizza;
+using DSAExperimentation.LeetCode.Solutions.NumberOfWaysToPaintN3Grid;
+using DSAExperimentation.LeetCode.Solutions.NumberOfWaysToRearrangeSticksWithKSticksVisible;
+using DSAExperimentation.LeetCode.Solutions.NumberOfWaysToWearDifferentHatsToEachOther;
+using DSAExperimentation.LeetCode.Solutions.PalindromePartitioningII;
+using DSAExperimentation.LeetCode.Solutions.PalindromePartitioningIII;
+using DSAExperimentation.LeetCode.Solutions.RemoveBoxes;
+using DSAExperimentation.LeetCode.Solutions.SuperEggDrop;
 
 namespace DSAExperimentation.Learning.Model;
 
@@ -843,6 +855,54 @@ internal static class ProblemSpecializations
             typeof(TallestBillboardSolution),
             "best(index, diff) = max(skip, add rod to taller pile, add rod to shorter pile)",
             "Balance rods into two equal-height piles"),
+        MemoizedEntry(
+            typeof(SuperEggDropSolution),
+            "moves(eggs, floors) = 1 + min over trial floor t of max(moves(eggs - 1, t - 1), moves(eggs, floors - t))",
+            "Minimize worst-case egg drops to find the critical floor"),
+        MemoizedEntry(
+            typeof(CountAllPossibleRoutesSolution),
+            "ways(city, fuel) = [city == finish] + sum over affordable next cities ways(next, fuel - distance)",
+            "Count walks from start to finish that never exhaust fuel"),
+        MemoizedEntry(
+            typeof(BestTimeToBuyAndSellStockWithTransactionFeeSolution),
+            "profit(day, holding) = max(skip, buy, or sell paying the fee on the sale)",
+            "Subtract a fixed fee once per completed sale"),
+        MemoizedEntry(
+            typeof(FindTheShortestSuperstringSolution),
+            "best(mask, last) = maximum overlap ordering ending at last word",
+            "Order words to maximize overlap and assemble the shortest superstring"),
+        MemoizedEntry(
+            typeof(NumberOfDistinctRollSequencesSolution),
+            "ways(day, secondLast, last) = sum over faces that differ from the previous two and are coprime with last",
+            "Count length-n die rolls respecting coprime and spacing rules"),
+        MemoizedEntry(
+            typeof(NumberOfWaysOfCuttingAPizzaSolution),
+            "ways(row, col, remainingCuts) = sum over cuts of slices whose remainder still holds an apple",
+            "Count pizza cuts leaving an apple in every piece"),
+        MemoizedEntry(
+            typeof(NumberOfWaysToPaintN3GridSolution),
+            "same(r) = 3 × same(r - 1) + 2 × different(r - 1); different(r) = 2 × same(r - 1) + 2 × different(r - 1)",
+            "Count valid three-color grid row patterns by shape"),
+        MemoizedEntry(
+            typeof(NumberOfWaysToRearrangeSticksWithKSticksVisibleSolution),
+            "visible(n, k) = visible(n - 1, k - 1) + (n - 1) × visible(n - 1, k)",
+            "Count arrangements of distinct sticks leaving exactly k visible"),
+        MemoizedEntry(
+            typeof(NumberOfWaysToWearDifferentHatsToEachOtherSolution),
+            "ways(hat, remainingPeople) = leave hat unworn + give hat to a person who likes it",
+            "Assign distinct liked hats to every person"),
+        MemoizedEntry(
+            typeof(PalindromePartitioningIISolution),
+            "minPieces(start) = min over palindromic prefixes of 1 + minPieces(end + 1)",
+            "Minimize palindrome pieces to cover the string, then subtract one for cuts"),
+        MemoizedEntry(
+            typeof(PalindromePartitioningIIISolution),
+            "minChanges(position, partitionsLeft) = min over next piece of repairable palindrome cost + minChanges(end, partitionsLeft - 1)",
+            "Minimize character changes so exactly k palindrome pieces cover the text"),
+        MemoizedEntry(
+            typeof(RemoveBoxesSolution),
+            "best(left, right, extra) = max(remove right now with extra, clear inner range so an earlier matching box joins)",
+            "Score box removals by group size squared with carried extra boxes"),
     ];
 
     internal static ProblemSpecialization? Of(Type solutionType) =>
