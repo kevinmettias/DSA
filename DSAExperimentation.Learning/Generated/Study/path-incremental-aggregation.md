@@ -97,6 +97,10 @@ the partials it stores.
 
 - none
 
+### Stack prefix aggregate
+
+- [Min Stack](https://leetcode.com/problems/min-stack/) · [study page](../Problems/min-stack.md)
+
 ## [Prefix difference](../Concepts/PrefixDifference.md)
 
 ### Adjacent difference scan
@@ -108,6 +112,10 @@ the partials it stores.
 - [Minimum Add to Make Parentheses Valid](https://leetcode.com/problems/minimum-add-to-make-parentheses-valid/) · [study page](../Problems/minimum-add-to-make-parentheses-valid.md)
 - [Minimum Insertions to Balance a Parentheses String](https://leetcode.com/problems/minimum-insertions-to-balance-a-parentheses-string/) · [study page](../Problems/minimum-insertions-to-balance-a-parentheses-string.md)
 - [Minimum Number of Swaps to Make the String Balanced](https://leetcode.com/problems/minimum-number-of-swaps-to-make-the-string-balanced/) · [study page](../Problems/minimum-number-of-swaps-to-make-the-string-balanced.md)
+
+### Balance-depth scan
+
+- [Maximum Nesting Depth of the Parentheses](https://leetcode.com/problems/maximum-nesting-depth-of-the-parentheses/) · [study page](../Problems/maximum-nesting-depth-of-the-parentheses.md)
 
 ### Event-sweep delta totals
 

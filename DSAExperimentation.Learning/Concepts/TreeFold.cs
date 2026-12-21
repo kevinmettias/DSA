@@ -213,4 +213,22 @@ internal sealed record TreeFold : Concept
         Title = "Postfix stack fold",
         Change = "postfix operands push subtree values and each operator combines the two most recent results, folding the implicit expression tree bottom-up",
     };
+
+    // Nested list expressions evaluate each subexpression against its lexical scope, extending
+    // the environment on "let" and resolving names along the parent-scope chain.
+    public static Variation LexicalScopeFold { get; } = new()
+    {
+        Concept = typeof(TreeFold),
+        Title = "Lexical-scope fold",
+        Change = "nested expressions evaluate against their lexical environment, with let extending the scope chain and atoms resolving names along the parent links",
+    };
+
+    // Bracketed substrings form nested scopes whose reversed interiors fold into the enclosing
+    // buffer when each closing delimiter is reached.
+    public static Variation NestedScopeReversal { get; } = new()
+    {
+        Concept = typeof(TreeFold),
+        Title = "Nested-scope reversal",
+        Change = "each bracketed substring is a child scope whose buffer is reversed and folded into its enclosing buffer as the closing delimiter is scanned",
+    };
 }

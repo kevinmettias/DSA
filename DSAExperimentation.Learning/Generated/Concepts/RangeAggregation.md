@@ -591,6 +591,12 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= n == nums.length <= 10^4; 1 <= nums[i] <= 7 * 10^4
   - `SumBeautyByDivisorSieve` [no role] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+### Stack prefix aggregate
+
+- **[Min Stack](../Problems/min-stack.md)** (`min-stack`)
+  - constraints: -2^31 <= val <= 2^31 - 1; Methods pop, top and getMin operations will always be called on non-empty stacks.; At most 3 * 10^4 calls will be made to push, pop, top, and getMin.
+  - `CreateByStackPrimitive` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 ## Proposed applications
 
 - none

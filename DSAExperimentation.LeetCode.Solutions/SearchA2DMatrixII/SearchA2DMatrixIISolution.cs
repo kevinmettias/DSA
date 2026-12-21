@@ -52,6 +52,7 @@ internal static class SearchA2DMatrixIISolution
     // corner, step left when the current value is too big (eliminating that
     // column - everything below it in this column is even bigger), step
     // down when it's too small (eliminating that row).
+    [StrategyRoles(StrategyRole.Interview)]
     public static bool HasTargetByStaircaseSearch(int[][] matrix, int target)
     {
         if (matrix.Length == 0)

@@ -81,6 +81,11 @@ the rule or the sweep it names.
 - [Guess Number Higher or Lower](https://leetcode.com/problems/guess-number-higher-or-lower/) · [study page](../Problems/guess-number-higher-or-lower.md)
 - [Sqrt(x)](https://leetcode.com/problems/sqrtx/) · [study page](../Problems/sqrtx.md)
 
+### Monotone matrix staircase
+
+- [Find Positive Integer Solution for a Given Equation](https://leetcode.com/problems/find-positive-integer-solution-for-a-given-equation/) · [study page](../Problems/find-positive-integer-solution-for-a-given-equation.md)
+- [Search a 2D Matrix II](https://leetcode.com/problems/search-a-2d-matrix-ii/) · [study page](../Problems/search-a-2d-matrix-ii.md)
+
 ### Unimodal slope
 
 - [Peak Index in a Mountain Array](https://leetcode.com/problems/peak-index-in-a-mountain-array/) · [study page](../Problems/peak-index-in-a-mountain-array.md)
@@ -126,6 +131,10 @@ the rule or the sweep it names.
 ### Ordered run consumption
 
 - [Hand of Straights](https://leetcode.com/problems/hand-of-straights/) · [study page](../Problems/hand-of-straights.md)
+
+### Rank insertion
+
+- [Queue Reconstruction by Height](https://leetcode.com/problems/queue-reconstruction-by-height/) · [study page](../Problems/queue-reconstruction-by-height.md)
 
 ### Rolling extremes
 

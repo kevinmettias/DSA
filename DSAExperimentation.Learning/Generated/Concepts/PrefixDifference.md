@@ -233,6 +233,12 @@ strategies whose code reaches it, or both.
   - constraints: n == s.length; 2 <= n <= 10^6; n is even.; s[i] is either '[' or ']'.; The number of opening brackets '[' equals n / 2, and the number of closing brackets ']' equals n / 2.
   - `MinSwapsByBackwardScan` [no role] — judged 31, differential 0, execution only 0, not applicable 0, skipped 60, failed 0
 
+### Balance-depth scan
+
+- **[Maximum Nesting Depth of the Parentheses](../Problems/maximum-nesting-depth-of-the-parentheses.md)** (`maximum-nesting-depth-of-the-parentheses`)
+  - constraints: 1 <= s.length <= 100; s consists of digits 0-9 and characters '+', '-', '*', '/', '(', and ')'.; It is guaranteed that parentheses expression s is a VPS.
+  - `MaxDepthByRunningCounter` [no role] — judged 90, differential 0, execution only 0, not applicable 0, skipped 11, failed 0
+
 ### Event-sweep delta totals
 
 - **[My Calendar III](../Problems/my-calendar-iii.md)** (`my-calendar-iii`)

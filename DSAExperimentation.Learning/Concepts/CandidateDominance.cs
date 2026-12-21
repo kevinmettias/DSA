@@ -148,4 +148,22 @@ internal sealed record CandidateDominance : Concept
         Title = "Stack collision resolution",
         Change = "a stack holds surviving movers, and an incoming opposing mover pops every smaller resident until it is stopped, annihilated equally, or survives on top",
     };
+
+    // Each candidate carries the cost difference between two options; sorting by that
+    // difference and taking the required quota picks the globally cheapest assignment.
+    public static Variation SortedDifferenceGreedy { get; } = new()
+    {
+        Concept = typeof(CandidateDominance),
+        Title = "Sorted difference greedy",
+        Change = "candidates are sorted by the extra cost of one option over the other, and the required quota goes to the most favorable differences",
+    };
+
+    // Both sides are sorted and a two-pointer greedy pairs the next compatible extremes,
+    // whether matching demands to supplies, seating ranks, or pairing heaviest with lightest.
+    public static Variation SortedPairingGreedy { get; } = new()
+    {
+        Concept = typeof(CandidateDominance),
+        Title = "Sorted pairing greedy",
+        Change = "both sides are sorted and a two-pointer greedy pairs the next compatible extreme, leaving no crossing pair that could improve the objective",
+    };
 }

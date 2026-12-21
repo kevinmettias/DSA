@@ -78,4 +78,13 @@ internal sealed record RangeAggregation : Concept
         Title = "Block decomposition",
         Change = "the sequence is divided into square-root-sized blocks with precomputed block summaries, so each range query inspects whole blocks and only its boundary fragments",
     };
+
+    // Each stack frame stores the aggregate of the stack prefix up to that depth, so a push
+    // combines the new value with the previous prefix aggregate and a pop restores the prior one.
+    public static Variation StackPrefixAggregate { get; } = new()
+    {
+        Concept = typeof(RangeAggregation),
+        Title = "Stack prefix aggregate",
+        Change = "each stack frame stores the aggregate of the prefix up to its depth, so push combines into the running aggregate and pop restores the previous frame's result",
+    };
 }

@@ -96,6 +96,16 @@ group under the concept's variations, each named for the order it keeps.
 - [Count Prime-Gap Balanced Subarrays](https://leetcode.com/problems/count-prime-gap-balanced-subarrays/) · [study page](../Problems/count-prime-gap-balanced-subarrays.md)
 - [Longest Continuous Subarray With Absolute Diff Less Than or Equal to Limit](https://leetcode.com/problems/longest-continuous-subarray-with-absolute-diff-less-than-or-equal-to-limit/) · [study page](../Problems/longest-continuous-subarray-with-absolute-diff-less-than-or-equal-to-limit.md)
 
+### Sorted difference greedy
+
+- [Two City Scheduling](https://leetcode.com/problems/two-city-scheduling/) · [study page](../Problems/two-city-scheduling.md)
+
+### Sorted pairing greedy
+
+- [Assign Cookies](https://leetcode.com/problems/assign-cookies/) · [study page](../Problems/assign-cookies.md)
+- [Boats to Save People](https://leetcode.com/problems/boats-to-save-people/) · [study page](../Problems/boats-to-save-people.md)
+- [Minimum Number of Moves to Seat Everyone](https://leetcode.com/problems/minimum-number-of-moves-to-seat-everyone/) · [study page](../Problems/minimum-number-of-moves-to-seat-everyone.md)
+
 ### Sorted stride selection
 
 - [Maximum Number of Coins You Can Get](https://leetcode.com/problems/maximum-number-of-coins-you-can-get/) · [study page](../Problems/maximum-number-of-coins-you-can-get.md)

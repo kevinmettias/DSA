@@ -395,6 +395,26 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= nums.length <= 10^5; 1 <= nums[i] <= 10^9; 0 <= limit <= 10^9
   - `LongestSubarrayByMonotonicDeques` [no role] — judged 174, differential 0, execution only 0, not applicable 0, skipped 6, failed 0
 
+### Sorted difference greedy
+
+- **[Two City Scheduling](../Problems/two-city-scheduling.md)** (`two-city-scheduling`)
+  - constraints: 2 * n == costs.length; 2 <= costs.length <= 100; costs.length is even.; 1 <= aCosti, bCosti <= 1000
+  - `TwoCityCostMinimumByMergeSortGreedy` [no role] — judged 68, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+### Sorted pairing greedy
+
+- **[Assign Cookies](../Problems/assign-cookies.md)** (`assign-cookies`)
+  - constraints: 1 <= g.length <= 3 * 10^4; 0 <= s.length <= 3 * 10^4; 1 <= g[i], s[j] <= 2^31 - 1
+  - `FindContentChildrenBySortThenTwoPointer` [no role] — judged 112, differential 0, execution only 0, not applicable 0, skipped 2, failed 0
+
+- **[Boats to Save People](../Problems/boats-to-save-people.md)** (`boats-to-save-people`)
+  - constraints: 1 <= people.length <= 5 * 10^4; 1 <= people[i] <= limit <= 3 * 10^4
+  - `NumberOfRescueBoatsBySortThenTwoPointer` [no role] — judged 82, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Minimum Number of Moves to Seat Everyone](../Problems/minimum-number-of-moves-to-seat-everyone.md)** (`minimum-number-of-moves-to-seat-everyone`)
+  - constraints: n == seats.length == students.length; 1 <= n <= 100; 1 <= seats[i], students[j] <= 100
+  - `MinMovesToSeatByMergeSort` [no role] — judged 96, differential 0, execution only 0, not applicable 0, skipped 5, failed 0
+
 ### Sorted stride selection
 
 - **[Maximum Number of Coins You Can Get](../Problems/maximum-number-of-coins-you-can-get.md)** (`maximum-number-of-coins-you-can-get`)

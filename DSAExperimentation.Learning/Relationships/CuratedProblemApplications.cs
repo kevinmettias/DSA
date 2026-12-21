@@ -776,6 +776,18 @@ using DSAExperimentation.LeetCode.Solutions.FindTheDuplicateNumber;
 using DSAExperimentation.LeetCode.Solutions.LinkedListCycle;
 using DSAExperimentation.LeetCode.Solutions.LinkedListCycleII;
 using DSAExperimentation.LeetCode.Solutions.AsteroidCollision;
+using DSAExperimentation.LeetCode.Solutions.QueueReconstructionByHeight;
+using DSAExperimentation.LeetCode.Solutions.MaximumNestingDepthOfTheParentheses;
+using DSAExperimentation.LeetCode.Solutions.ParseLispExpression;
+using DSAExperimentation.LeetCode.Solutions.ReverseSubstringsBetweenEachPairOfParentheses;
+using DSAExperimentation.LeetCode.Solutions.TwoCityScheduling;
+using DSAExperimentation.LeetCode.Solutions.AssignCookies;
+using DSAExperimentation.LeetCode.Solutions.MinimumNumberOfMovesToSeatEveryone;
+using DSAExperimentation.LeetCode.Solutions.BoatsToSavePeople;
+using DSAExperimentation.LeetCode.Solutions.SearchA2DMatrixII;
+using DSAExperimentation.LeetCode.Solutions.FindPositiveIntegerSolutionForAGivenEquation;
+using DSAExperimentation.LeetCode.Solutions.MinStack;
+using DSAExperimentation.LeetCode.Solutions.PrisonCellsAfterNDays;
 using DSAExperimentation.Learning.Concepts;
 using DSAExperimentation.Learning.Model;
 
@@ -2690,6 +2702,30 @@ internal static class CuratedProblemApplications
         "DSAExperimentation.LeetCode.Solutions/LinkedListCycleII/LinkedListCycleIISolution.cs";
     private const string AsteroidCollisionSource =
         "DSAExperimentation.LeetCode.Solutions/AsteroidCollision/AsteroidCollisionSolution.cs";
+    private const string QueueReconstructionSource =
+        "DSAExperimentation.LeetCode.Solutions/QueueReconstructionByHeight/QueueReconstructionByHeightSolution.cs";
+    private const string MaxNestingDepthSource =
+        "DSAExperimentation.LeetCode.Solutions/MaximumNestingDepthOfTheParentheses/MaximumNestingDepthOfTheParenthesesSolution.cs";
+    private const string ParseLispSource =
+        "DSAExperimentation.LeetCode.Solutions/ParseLispExpression/ParseLispExpressionSolution.cs";
+    private const string ReverseParensSubstringsSource =
+        "DSAExperimentation.LeetCode.Solutions/ReverseSubstringsBetweenEachPairOfParentheses/ReverseSubstringsBetweenEachPairOfParenthesesSolution.cs";
+    private const string TwoCitySource =
+        "DSAExperimentation.LeetCode.Solutions/TwoCityScheduling/TwoCitySchedulingSolution.cs";
+    private const string AssignCookiesSource =
+        "DSAExperimentation.LeetCode.Solutions/AssignCookies/AssignCookiesSolution.cs";
+    private const string SeatEveryoneSource =
+        "DSAExperimentation.LeetCode.Solutions/MinimumNumberOfMovesToSeatEveryone/MinimumNumberOfMovesToSeatEveryoneSolution.cs";
+    private const string BoatsToSaveSource =
+        "DSAExperimentation.LeetCode.Solutions/BoatsToSavePeople/BoatsToSavePeopleSolution.cs";
+    private const string SearchMatrixIISource =
+        "DSAExperimentation.LeetCode.Solutions/SearchA2DMatrixII/SearchA2DMatrixIISolution.cs";
+    private const string FindPositiveSolutionSource =
+        "DSAExperimentation.LeetCode.Solutions/FindPositiveIntegerSolutionForAGivenEquation/FindPositiveIntegerSolutionForAGivenEquationSolution.cs";
+    private const string MinStackSource =
+        "DSAExperimentation.LeetCode.Solutions/MinStack/MinStackSolution.cs";
+    private const string PrisonCellsSource =
+        "DSAExperimentation.LeetCode.Solutions/PrisonCellsAfterNDays/PrisonCellsAfterNDaysSolution.cs";
 
     internal static IReadOnlyList<Relationship> All { get; } =
     [
@@ -6893,6 +6929,76 @@ internal static class CuratedProblemApplications
             typeof(CandidateDominance),
             CandidateDominance.StackCollisionResolution,
             AsteroidCollisionSource),
+        Relationship.ReducesTo(
+            (typeof(QueueReconstructionByHeightSolution),
+                nameof(QueueReconstructionByHeightSolution.ReconstructQueueByMergeSortDynamicArrayInsert)),
+            typeof(OrderedSet),
+            OrderedSet.RankInsertion,
+            QueueReconstructionSource),
+        Relationship.ReducesTo(
+            (typeof(MaximumNestingDepthOfTheParenthesesSolution),
+                nameof(MaximumNestingDepthOfTheParenthesesSolution.MaxDepthByRunningCounter)),
+            typeof(PrefixDifference),
+            PrefixDifference.BalanceDepthScan,
+            MaxNestingDepthSource),
+        Relationship.ReducesTo(
+            (typeof(ParseLispExpressionSolution), nameof(ParseLispExpressionSolution.EvaluateByScopeChain)),
+            typeof(TreeFold),
+            TreeFold.LexicalScopeFold,
+            ParseLispSource),
+        Relationship.ReducesTo(
+            (typeof(ReverseSubstringsBetweenEachPairOfParenthesesSolution),
+                nameof(ReverseSubstringsBetweenEachPairOfParenthesesSolution.ReverseParenthesesByCharBufferStack)),
+            typeof(TreeFold),
+            TreeFold.NestedScopeReversal,
+            ReverseParensSubstringsSource),
+        Relationship.ReducesTo(
+            (typeof(TwoCitySchedulingSolution),
+                nameof(TwoCitySchedulingSolution.TwoCityCostMinimumByMergeSortGreedy)),
+            typeof(CandidateDominance),
+            CandidateDominance.SortedDifferenceGreedy,
+            TwoCitySource),
+        Relationship.ReducesTo(
+            (typeof(AssignCookiesSolution),
+                nameof(AssignCookiesSolution.FindContentChildrenBySortThenTwoPointer)),
+            typeof(CandidateDominance),
+            CandidateDominance.SortedPairingGreedy,
+            AssignCookiesSource),
+        Relationship.ReducesTo(
+            (typeof(MinimumNumberOfMovesToSeatEveryoneSolution),
+                nameof(MinimumNumberOfMovesToSeatEveryoneSolution.MinMovesToSeatByMergeSort)),
+            typeof(CandidateDominance),
+            CandidateDominance.SortedPairingGreedy,
+            SeatEveryoneSource),
+        Relationship.ReducesTo(
+            (typeof(BoatsToSavePeopleSolution),
+                nameof(BoatsToSavePeopleSolution.NumberOfRescueBoatsBySortThenTwoPointer)),
+            typeof(CandidateDominance),
+            CandidateDominance.SortedPairingGreedy,
+            BoatsToSaveSource),
+        Relationship.ReducesTo(
+            (typeof(SearchA2DMatrixIISolution),
+                nameof(SearchA2DMatrixIISolution.HasTargetByStaircaseSearch)),
+            typeof(MonotoneBoundarySearch),
+            MonotoneBoundarySearch.MonotoneMatrixStaircase,
+            SearchMatrixIISource),
+        Relationship.ReducesTo(
+            (typeof(FindPositiveIntegerSolutionForAGivenEquationSolution),
+                nameof(FindPositiveIntegerSolutionForAGivenEquationSolution.FindSolutionsByTwoPointer)),
+            typeof(MonotoneBoundarySearch),
+            MonotoneBoundarySearch.MonotoneMatrixStaircase,
+            FindPositiveSolutionSource),
+        Relationship.ReducesTo(
+            (typeof(MinStackSolution), nameof(MinStackSolution.CreateByStackPrimitive)),
+            typeof(RangeAggregation),
+            RangeAggregation.StackPrefixAggregate,
+            MinStackSource),
+        Relationship.ReducesTo(
+            (typeof(PrisonCellsAfterNDaysSolution),
+                nameof(PrisonCellsAfterNDaysSolution.CellsAfterNDaysByCycleDetection)),
+            typeof(FrontierExploration),
+            FrontierExploration.StateCycleSkip,
+            PrisonCellsSource),
     ];
 
     private static Relationship Memoized(

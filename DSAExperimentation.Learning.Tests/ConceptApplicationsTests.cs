@@ -15,7 +15,7 @@ public sealed partial class ConceptApplicationsTests
     [Fact]
     public void Of_GroupsTheApplicationsByTheVariationEachTakes() =>
         Assert.Equal(
-            ["Composed feasibility", "Computed feasibility", "Explicit sorted sequence", "Implicit numeric range", "Unimodal slope"],
+            ["Composed feasibility", "Computed feasibility", "Explicit sorted sequence", "Implicit numeric range", "Monotone matrix staircase", "Unimodal slope"],
             Monotone.Value.Select(group => group.Variation.Title));
 
     [Fact]

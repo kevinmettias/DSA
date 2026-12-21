@@ -83,9 +83,17 @@ problem is met twice from a recursion written by hand and a call into the librar
 
 - [Minimum Depth of Binary Tree](https://leetcode.com/problems/minimum-depth-of-binary-tree/) · [study page](../Problems/minimum-depth-of-binary-tree.md)
 
+### Lexical-scope fold
+
+- [Parse Lisp Expression](https://leetcode.com/problems/parse-lisp-expression/) · [study page](../Problems/parse-lisp-expression.md)
+
 ### Nested-scope expansion
 
 - [Decode String](https://leetcode.com/problems/decode-string/) · [study page](../Problems/decode-string.md)
+
+### Nested-scope reversal
+
+- [Reverse Substrings Between Each Pair of Parentheses](https://leetcode.com/problems/reverse-substrings-between-each-pair-of-parentheses/) · [study page](../Problems/reverse-substrings-between-each-pair-of-parentheses.md)
 
 ### Postfix stack fold
 

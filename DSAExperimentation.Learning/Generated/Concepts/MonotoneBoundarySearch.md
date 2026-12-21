@@ -528,6 +528,16 @@ strategies whose code reaches it, or both.
   - `RootByBinarySearch` [Composed] — judged 56, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
   - `RootByNewtonIteration` [Interview] — judged 56, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+### Monotone matrix staircase
+
+- **[Find Positive Integer Solution for a Given Equation](../Problems/find-positive-integer-solution-for-a-given-equation.md)** (`find-positive-integer-solution-for-a-given-equation`)
+  - constraints: 1 <= function_id <= 9; 1 <= z <= 100; It is guaranteed that the solutions of f(x, y) == z will be in the range 1 <= x, y <= 1000.; It is also guaranteed that f(x, y) will fit in 32 bit signed integer if 1 <= x, y <= 1000.
+  - `FindSolutionsByTwoPointer` [Interview] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Search a 2D Matrix II](../Problems/search-a-2d-matrix-ii.md)** (`search-a-2d-matrix-ii`)
+  - constraints: m == matrix.length; n == matrix[i].length; 1 <= n, m <= 300; -10^9 <= matrix[i][j] <= 10^9; All the integers in each row are sorted in ascending order.; All the integers in each column are sorted in ascending order.; -10^9 <= target <= 10^9
+  - `HasTargetByStaircaseSearch` [Interview] — judged 84, differential 0, execution only 0, not applicable 0, skipped 9, failed 0
+
 ### Unimodal slope
 
 - **[Peak Index in a Mountain Array](../Problems/peak-index-in-a-mountain-array.md)** (`peak-index-in-a-mountain-array`)

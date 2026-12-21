@@ -80,4 +80,13 @@ internal sealed record MonotoneBoundarySearch : Concept
         Title = "Unimodal slope",
         Change = "the array rises then falls once, so a midpoint comparison with its right neighbour says which side holds the peak",
     };
+
+    // A matrix or function monotone in both coordinates is searched from a corner by advancing
+    // the coordinate whose comparison eliminates a whole row or column at each probe.
+    public static Variation MonotoneMatrixStaircase { get; } = new()
+    {
+        Concept = typeof(MonotoneBoundarySearch),
+        Title = "Monotone matrix staircase",
+        Change = "a grid or function monotone in both coordinates is probed from a corner, stepping along whichever axis eliminates a row or column",
+    };
 }

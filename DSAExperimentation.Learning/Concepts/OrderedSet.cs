@@ -61,6 +61,15 @@ internal sealed record OrderedSet : Concept
         Change = "ordered value counts are consumed in ascending order, with each remaining value starting a run of the required consecutive length",
     };
 
+    // Items arrive in descending priority and each carries the rank it must occupy among the
+    // already-placed items, so inserting at that rank builds the final ordered sequence directly.
+    public static Variation RankInsertion { get; } = new()
+    {
+        Concept = typeof(OrderedSet),
+        Title = "Rank insertion",
+        Change = "items arrive in priority order carrying the rank they must occupy among earlier items, so inserting at that rank yields the final ordering",
+    };
+
     // Keys are ordered by a priority tuple and removing the minimum ordered key evicts the
     // least-recently or least-frequently used entry.
     public static Variation EvictionOrder { get; } = new()

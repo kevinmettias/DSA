@@ -37,7 +37,7 @@ public sealed partial class ConceptPageBuilderTests
     }
 
     [Fact]
-    public void Build_CarriesTheProblemsGroupedByVariation() => Assert.Equal(5, Page.Value.Applications.Count);
+    public void Build_CarriesTheProblemsGroupedByVariation() => Assert.Equal(6, Page.Value.Applications.Count);
 
     [Fact]
     public void Build_AddsTheLibraryTypesTheCurationNames()

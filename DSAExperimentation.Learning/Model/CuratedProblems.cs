@@ -776,6 +776,18 @@ using DSAExperimentation.LeetCode.Solutions.FindTheDuplicateNumber;
 using DSAExperimentation.LeetCode.Solutions.LinkedListCycle;
 using DSAExperimentation.LeetCode.Solutions.LinkedListCycleII;
 using DSAExperimentation.LeetCode.Solutions.AsteroidCollision;
+using DSAExperimentation.LeetCode.Solutions.QueueReconstructionByHeight;
+using DSAExperimentation.LeetCode.Solutions.MaximumNestingDepthOfTheParentheses;
+using DSAExperimentation.LeetCode.Solutions.ParseLispExpression;
+using DSAExperimentation.LeetCode.Solutions.ReverseSubstringsBetweenEachPairOfParentheses;
+using DSAExperimentation.LeetCode.Solutions.TwoCityScheduling;
+using DSAExperimentation.LeetCode.Solutions.AssignCookies;
+using DSAExperimentation.LeetCode.Solutions.MinimumNumberOfMovesToSeatEveryone;
+using DSAExperimentation.LeetCode.Solutions.BoatsToSavePeople;
+using DSAExperimentation.LeetCode.Solutions.SearchA2DMatrixII;
+using DSAExperimentation.LeetCode.Solutions.FindPositiveIntegerSolutionForAGivenEquation;
+using DSAExperimentation.LeetCode.Solutions.MinStack;
+using DSAExperimentation.LeetCode.Solutions.PrisonCellsAfterNDays;
 
 namespace DSAExperimentation.Learning.Model;
 
@@ -1567,5 +1579,17 @@ internal static class CuratedProblems
         typeof(LinkedListCycleSolution),
         typeof(LinkedListCycleIISolution),
         typeof(AsteroidCollisionSolution),
+        typeof(QueueReconstructionByHeightSolution),
+        typeof(MaximumNestingDepthOfTheParenthesesSolution),
+        typeof(ParseLispExpressionSolution),
+        typeof(ReverseSubstringsBetweenEachPairOfParenthesesSolution),
+        typeof(TwoCitySchedulingSolution),
+        typeof(AssignCookiesSolution),
+        typeof(MinimumNumberOfMovesToSeatEveryoneSolution),
+        typeof(BoatsToSavePeopleSolution),
+        typeof(SearchA2DMatrixIISolution),
+        typeof(FindPositiveIntegerSolutionForAGivenEquationSolution),
+        typeof(MinStackSolution),
+        typeof(PrisonCellsAfterNDaysSolution),
     ];
 }

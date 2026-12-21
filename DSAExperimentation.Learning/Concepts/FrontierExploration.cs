@@ -73,4 +73,13 @@ internal sealed record FrontierExploration : Concept
         Title = "Pointer cycle detection",
         Change = "two pointers advance a functional successor walk at different speeds, meeting inside a cycle without a visited set and resynchronizing to find the entry",
     };
+
+    // A deterministic state transition records the first day each state is seen; on a repeat
+    // the remaining steps collapse modulo the cycle length and skip directly to the final state.
+    public static Variation StateCycleSkip { get; } = new()
+    {
+        Concept = typeof(FrontierExploration),
+        Title = "State cycle skip",
+        Change = "a deterministic state walk records when each state was first seen, and a repeated state collapses the remaining steps modulo the cycle length",
+    };
 }

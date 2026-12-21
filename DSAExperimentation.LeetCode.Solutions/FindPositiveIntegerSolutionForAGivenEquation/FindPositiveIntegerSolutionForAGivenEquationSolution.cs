@@ -59,6 +59,7 @@ internal static class FindPositiveIntegerSolutionForAGivenEquationSolution
     }
 
     // LeetCode's shape, as for the brute force above.
+    [StrategyRoles(StrategyRole.Interview)]
     public static List<(int X, int Y)> FindSolutionsByTwoPointer(int functionId, int targetValue)
     {
         var function = StatedCustomFunctions.Of(functionId);
@@ -70,10 +71,12 @@ internal static class FindPositiveIntegerSolutionForAGivenEquationSolution
     // y). Because f increases along both axes, a value below targetValue can only be
     // fixed by raising x and a value above targetValue only by lowering y, so each step
     // retires a whole row or column and neither pointer ever backtracks.
+    [StrategyRoles(StrategyRole.Interview)]
     public static List<(int X, int Y)> FindSolutionsByTwoPointer(
         ICustomFunction function, int targetValue) =>
         FindSolutionsByTwoPointer(function, targetValue, SearchRange.Bound);
 
+    [StrategyRoles(StrategyRole.Interview)]
     public static List<(int X, int Y)> FindSolutionsByTwoPointer(
         ICustomFunction function, int targetValue, int bound)
     {

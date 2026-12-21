@@ -106,6 +106,10 @@ it keeps.
 - [Network Delay Time](https://leetcode.com/problems/network-delay-time/) · [study page](../Problems/network-delay-time.md)
 - [Trapping Rain Water II](https://leetcode.com/problems/trapping-rain-water-ii/) · [study page](../Problems/trapping-rain-water-ii.md)
 
+### State cycle skip
+
+- [Prison Cells After N Days](https://leetcode.com/problems/prison-cells-after-n-days/) · [study page](../Problems/prison-cells-after-n-days.md)
+
 ## [Priority queue](../Concepts/PriorityQueue.md)
 
 ### Bounded selection

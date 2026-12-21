@@ -342,6 +342,12 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= hand.length <= 10^4; 0 <= hand[i] <= 10^9; 1 <= groupSize <= hand.length
   - `IsNStraightHandByHashMapMergeSort` [no role] — judged 81, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+### Rank insertion
+
+- **[Queue Reconstruction by Height](../Problems/queue-reconstruction-by-height.md)** (`queue-reconstruction-by-height`)
+  - constraints: 1 <= people.length <= 2000; 0 <= hi <= 10^6; 0 <= ki < people.length; It is guaranteed that the queue can be reconstructed.
+  - `ReconstructQueueByMergeSortDynamicArrayInsert` [no role] — judged 64, differential 0, execution only 0, not applicable 0, skipped 37, failed 0
+
 ### Rolling extremes
 
 - **[All O`one Data Structure](../Problems/all-oone-data-structure.md)** (`all-oone-data-structure`)

@@ -56,4 +56,13 @@ internal sealed record PrefixDifference : Concept
         Title = "Surplus-reset scan",
         Change = "a running surplus accumulates gains minus costs, and a negative surplus resets the candidate start past the deficit while total surplus decides feasibility",
     };
+
+    // A running open-minus-close balance tracks nesting depth, and its maximum over the scan
+    // is the deepest simultaneous nesting reached by the expression.
+    public static Variation BalanceDepthScan { get; } = new()
+    {
+        Concept = typeof(PrefixDifference),
+        Title = "Balance-depth scan",
+        Change = "a running open-minus-close balance tracks current nesting depth, and its high-water mark is the deepest nesting reached",
+    };
 }

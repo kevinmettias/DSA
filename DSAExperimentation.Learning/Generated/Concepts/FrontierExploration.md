@@ -558,6 +558,12 @@ strategies whose code reaches it, or both.
   - constraints: m == heightMap.length; n == heightMap[i].length; 1 <= m, n <= 200; 0 <= heightMap[i][j] <= 2 * 10^4
   - `TrapRainWaterByHeapFloodFill` [no role] — judged 78, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+### State cycle skip
+
+- **[Prison Cells After N Days](../Problems/prison-cells-after-n-days.md)** (`prison-cells-after-n-days`)
+  - constraints: cells.length == 8; cells[i] is either 0 or 1.; 1 <= n <= 10^9
+  - `CellsAfterNDaysByCycleDetection` [no role] — judged 100, differential 0, execution only 0, not applicable 0, skipped 2, failed 0
+
 ## Proposed applications
 
 - none

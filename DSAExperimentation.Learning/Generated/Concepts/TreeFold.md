@@ -494,11 +494,23 @@ strategies whose code reaches it, or both.
   - constraints: The number of nodes in the tree is in the range [0, 10^5].; -1000 <= Node.val <= 1000
   - `MinDepthByBreadthFirstReduce` [Composed] — judged 95, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+### Lexical-scope fold
+
+- **[Parse Lisp Expression](../Problems/parse-lisp-expression.md)** (`parse-lisp-expression`)
+  - constraints: 1 <= expression.length <= 2000; There are no leading or trailing spaces in expression.; All tokens are separated by a single space in expression.; The answer and all intermediate calculations of that answer are guaranteed to fit in a 32-bit integer.; The expression is guaranteed to be legal and evaluate to an integer.
+  - `EvaluateByScopeChain` [no role] — judged 88, differential 0, execution only 0, not applicable 0, skipped 23, failed 0
+
 ### Nested-scope expansion
 
 - **[Decode String](../Problems/decode-string.md)** (`decode-string`)
   - constraints: 1 <= s.length <= 30; s consists of lowercase English letters, digits, and square brackets '[]'.; s is guaranteed to be a valid input.; All the integers in s are in the range [1, 300].
   - `DecodeByStackScan` [no role] — judged 127, differential 0, execution only 0, not applicable 0, skipped 6, failed 0
+
+### Nested-scope reversal
+
+- **[Reverse Substrings Between Each Pair of Parentheses](../Problems/reverse-substrings-between-each-pair-of-parentheses.md)** (`reverse-substrings-between-each-pair-of-parentheses`)
+  - constraints: 1 <= s.length <= 2000; s only contains lower case English characters and parentheses.; It is guaranteed that all parentheses are balanced.
+  - `ReverseParenthesesByCharBufferStack` [no role] — judged 63, differential 0, execution only 0, not applicable 0, skipped 30, failed 0
 
 ### Postfix stack fold
 

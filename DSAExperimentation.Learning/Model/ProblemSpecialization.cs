@@ -788,6 +788,18 @@ using DSAExperimentation.LeetCode.Solutions.FindTheDuplicateNumber;
 using DSAExperimentation.LeetCode.Solutions.LinkedListCycle;
 using DSAExperimentation.LeetCode.Solutions.LinkedListCycleII;
 using DSAExperimentation.LeetCode.Solutions.AsteroidCollision;
+using DSAExperimentation.LeetCode.Solutions.QueueReconstructionByHeight;
+using DSAExperimentation.LeetCode.Solutions.MaximumNestingDepthOfTheParentheses;
+using DSAExperimentation.LeetCode.Solutions.ParseLispExpression;
+using DSAExperimentation.LeetCode.Solutions.ReverseSubstringsBetweenEachPairOfParentheses;
+using DSAExperimentation.LeetCode.Solutions.TwoCityScheduling;
+using DSAExperimentation.LeetCode.Solutions.AssignCookies;
+using DSAExperimentation.LeetCode.Solutions.MinimumNumberOfMovesToSeatEveryone;
+using DSAExperimentation.LeetCode.Solutions.BoatsToSavePeople;
+using DSAExperimentation.LeetCode.Solutions.SearchA2DMatrixII;
+using DSAExperimentation.LeetCode.Solutions.FindPositiveIntegerSolutionForAGivenEquation;
+using DSAExperimentation.LeetCode.Solutions.MinStack;
+using DSAExperimentation.LeetCode.Solutions.PrisonCellsAfterNDays;
 
 namespace DSAExperimentation.Learning.Model;
 
@@ -6124,6 +6136,103 @@ internal static class ProblemSpecializations
             "Stack of surviving right-moving asteroid magnitudes",
             "Process each asteroid left to right, popping opposing residents while the incoming asteroid survives and pushing survivors",
             "Rescanning the array after every individual collision"),
+        OrderedSetEntry(
+            typeof(QueueReconstructionByHeightSolution),
+            "Sort people by height descending and k ascending, then insert each person at index k in the result list",
+            "Reconstruct the queue order where each person has exactly k taller or equal-height people ahead of them",
+            "O(n^2) time for list insertion or O(n log n) plus insertion, O(n) space",
+            "Processing tallest people first means every already-placed person is at least as tall, so the declared k is exactly the rank at which this person belongs.",
+            "Inserting at index k in a contiguous list shifts the tail and is O(n^2); an order-statistic tree selecting free positions would make placement O(n log n)."),
+        PrefixEntry(
+            typeof(MaximumNestingDepthOfTheParenthesesSolution),
+            "Scan the expression tracking the current open-parenthesis balance and its maximum; parentheses opened but not closed raise depth",
+            "Find the maximum nesting depth reached by a valid parenthesis expression",
+            "Running open-parenthesis counter with high-water mark",
+            "O(n) time, O(1) space",
+            "Nesting depth is exactly the running balance of opens minus closes, so its maximum over the string is the deepest nesting reached.",
+            "An explicit stack of unmatched openers gives the same maximum through its count but stores every open parenthesis; recursive descent also carries depth on the call stack."),
+        TreeVariationEntry(
+            typeof(ParseLispExpressionSolution),
+            "Recursively evaluate each nested list expression against its lexical scope, extending a scope chain for let bindings and resolving names along parent links",
+            "Evaluate nested let/add/mult Lisp expressions with lexical scoping",
+            "O(expression length) time, O(nesting depth + binding count) space",
+            "Each parenthesized list is an expression subtree whose let bindings live in a child scope resolved through the parent chain, so recursive evaluation is a fold over the expression tree with lexical environments.",
+            "Copying the whole environment per let repeats O(scope size) work per binding; a single flat global map fails lexical shadowing when scopes nest."),
+        TreeVariationEntry(
+            typeof(ReverseSubstringsBetweenEachPairOfParenthesesSolution),
+            "Maintain a character buffer per open parenthesis on a stack; '(' opens a fresh buffer, ')' reverses it and appends it into the enclosing buffer",
+            "Reverse every bracketed substring from the innermost pair outward and remove the parentheses",
+            "O(n × nesting depth) time, O(n) space",
+            "Parentheses delimit nested character buffers whose contents are reversed when the scope closes and folded into the parent buffer, exactly a bottom-up fold over the nesting tree.",
+            "Repeatedly splicing the innermost pair rebuilds the string per pair and is quadratic; a linked list of characters with direction flips gives O(n) at the cost of extra machinery."),
+        CandidateDominanceEntry(
+            typeof(TwoCitySchedulingSolution),
+            "Send everyone to B first, sort people by aCost - bCost ascending, and switch the first half to city A",
+            "Assign exactly half of the people to each of two cities at minimum total cost",
+            "O(n log n) time, O(n) space",
+            "Relative to the all-B baseline each switch to A changes the bill by aCost - bCost, so choosing the n smallest differences minimizes the total and no assignment beats it.",
+            "Dynamic programming over the number assigned to A is O(n^2) time; trying assignments is exponential.",
+            "Sorted cost-difference array split at the half-size quota",
+            "Sort by extra cost of A over B ascending and sum A costs for the first half, B costs for the rest",
+            "Brute-force assignment search, per-city greedy without cost differences"),
+        CandidateDominanceEntry(
+            typeof(AssignCookiesSolution),
+            "Sort greed factors and cookie sizes ascending, then advance both pointers: give each child the smallest cookie that satisfies them",
+            "Maximize how many children receive a cookie at least as large as their greed factor",
+            "O(n log n + m log m) time, O(n + m) space",
+            "Sorting both sides leaves no crossing pair that could help, so two pointers match each child with the smallest sufficient cookie and skip cookies too small for the next child.",
+            "Scanning all remaining cookies for each child is O(nm); sorting one side only does not align the quota.",
+            "Two sorted arrays traversed by greedy child and cookie pointers",
+            "Advance the cookie pointer until it satisfies the child, count the match, then advance both",
+            "Per-child linear rescan of remaining cookie sizes"),
+        CandidateDominanceEntry(
+            typeof(MinimumNumberOfMovesToSeatEveryoneSolution),
+            "Sort seat positions and student positions independently, then pair them by rank and sum absolute distances",
+            "Minimize total movement to seat every student in a distinct seat",
+            "O(n log n) time, O(n) space",
+            "For points on a line, any crossing student-seat pairing can be uncrossed without increasing total distance, so rank-order pairing is optimal.",
+            "Trying all seat assignments is factorial; an unoptimized per-student search for nearest unused seat is O(n^2).",
+            "Two sorted position arrays paired by index",
+            "Sort seats and students, then sum the absolute distance for each rank",
+            "Nearest-unused assignment search, crossing pairings"),
+        CandidateDominanceEntry(
+            typeof(BoatsToSavePeopleSolution),
+            "Sort weights ascending and pair the heaviest remaining person with the lightest remaining person whenever they fit together, otherwise send the heaviest alone",
+            "Find the fewest boats needed when each boat holds at most two people and a weight limit",
+            "O(n log n) time, O(n) space",
+            "The heaviest remaining person must take a boat anyway, and giving them the lightest person who still fits never reduces future options, so the two-pointer extreme pairing is optimal.",
+            "Rescanning for the heaviest and lightest unused person each round is O(n^2); pairing heavy with heavy wastes capacity.",
+            "Sorted weight array with light and heavy pointers",
+            "Pair light plus heavy when they fit under the limit, otherwise send heavy alone, counting one boat per step",
+            "Repeated linear rescan for extreme unused pairs"),
+        BoundaryEntry(
+            typeof(SearchA2DMatrixIISolution),
+            "Start at the top-right corner and step left when the current value exceeds the target or down when it is smaller",
+            "Decide whether a value exists in a matrix whose rows and columns are each sorted ascending",
+            "O(rows + cols) time, O(1) space",
+            "Every step retires an entire row or column using the monotonicity of both coordinates, so the corner staircase reaches the target or exhausts the matrix without backtracking.",
+            "Binary searching each row costs O(rows log cols); a full scan is O(rows × cols)."),
+        BoundaryEntry(
+            typeof(FindPositiveIntegerSolutionForAGivenEquationSolution),
+            "Start at the bottom-left corner of the function's monotone domain and raise x on a value below target or lower y on a value above target, recording hits",
+            "Find all positive integer pairs satisfying a function monotone in both variables",
+            "O(bound) evaluations, O(number of solutions) space",
+            "Because the function increases along both axes, an under-target probe can only be fixed by raising x and an over-target probe only by lowering y, so each step retires one row or column.",
+            "Evaluating all bound² pairs is quadratic; per-row binary search costs O(bound log bound) and is still beaten by the staircase walk."),
+        RangeAggregationEntry(
+            typeof(MinStackSolution),
+            "Maintain a shadow stack where each frame stores the minimum of all values pushed up to that depth, so push folds min with the previous minimum and pop restores the prior frame",
+            "Support stack push, pop, top, and O(1) retrieval of the current minimum",
+            "O(1) time per operation, O(n) space",
+            "Minimum is an associative idempotent aggregate, so storing the prefix minimum at each stack depth lets push compute the new aggregate in O(1) and pop restore the previous one without scanning the stack.",
+            "Rescanning the value stack on GetMin is O(n) per query; a balanced multiset gives O(log n) minimums but carries unnecessary structure."),
+        FrontierEntry(
+            typeof(PrisonCellsAfterNDaysSolution),
+            "Encode the cells as a bitmask, record the first day each state appears in a map, and when a state repeats skip the remaining days modulo the cycle length",
+            "Find the cell state after N days of a deterministic local transition rule",
+            "O(min(N, stateSpace)) time, O(stateSpace) space",
+            "The transition is deterministic on a small finite state space, so some state must repeat; once a cycle is found the remaining steps reduce modulo its period.",
+            "Simulating day by day is O(N) and infeasible for large N; cycle detection by pointer speeds cannot skip efficiently without mapping states to days."),
     ];
 
     internal static ProblemSpecialization? Of(Type solutionType) =>

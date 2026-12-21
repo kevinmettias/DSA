@@ -45,7 +45,7 @@ public sealed partial class SliceWalkTests
 
     private const string MaxDepthStrategyName = "MaxDepthByTreeMetrics";
 
-    private const int MonotoneVariationGroups = 5;
+    private const int MonotoneVariationGroups = 6;
 
     private static IReadOnlyList<string> MonotoneSlugs { get; } =
     [
@@ -163,7 +163,9 @@ public sealed partial class SliceWalkTests
                 ("russian-doll-envelopes", MonotoneBoundarySearch.ExplicitSortedSequence),
                 ("find-minimum-in-rotated-sorted-array", MonotoneBoundarySearch.ExplicitSortedSequence),
                 ("find-minimum-in-rotated-sorted-array-ii", MonotoneBoundarySearch.ExplicitSortedSequence),
-                ("guess-number-higher-or-lower", MonotoneBoundarySearch.ImplicitNumericRange)),
+                ("guess-number-higher-or-lower", MonotoneBoundarySearch.ImplicitNumericRange),
+                ("search-a-2d-matrix-ii", MonotoneBoundarySearch.MonotoneMatrixStaircase),
+                ("find-positive-integer-solution-for-a-given-equation", MonotoneBoundarySearch.MonotoneMatrixStaircase)),
             ApplicationLinesOf(concept));
 
         AssertPageApplicationsAgreeWithTheCuration(concept);
@@ -261,7 +263,9 @@ public sealed partial class SliceWalkTests
                 ("decode-string", TreeFold.NestedScopeExpansion),
                 ("parsing-a-boolean-expression", TreeFold.ExpressionScopeFold),
                 ("basic-calculator", TreeFold.ExpressionScopeFold),
-                ("evaluate-reverse-polish-notation", TreeFold.PostfixStackFold)),
+                ("evaluate-reverse-polish-notation", TreeFold.PostfixStackFold),
+                ("parse-lisp-expression", TreeFold.LexicalScopeFold),
+                ("reverse-substrings-between-each-pair-of-parentheses", TreeFold.NestedScopeReversal)),
             ApplicationLinesOf(typeof(TreeFold)));
         Assert.Equal(
             LinesOf(
@@ -451,6 +455,8 @@ public sealed partial class SliceWalkTests
             .Append("parsing-a-boolean-expression")
             .Append("basic-calculator")
             .Append("evaluate-reverse-polish-notation")
+            .Append("parse-lisp-expression")
+            .Append("reverse-substrings-between-each-pair-of-parentheses")
             .Order(StringComparer.Ordinal)
             .ToList();
         var curatedSlugs = CuratedProblems.All
@@ -544,6 +550,9 @@ public sealed partial class SliceWalkTests
                 .Append("find-minimum-in-rotated-sorted-array")
                 .Append("find-minimum-in-rotated-sorted-array-ii")
                 .Append("guess-number-higher-or-lower")
+                .Append("queue-reconstruction-by-height")
+                .Append("search-a-2d-matrix-ii")
+                .Append("find-positive-integer-solution-for-a-given-equation")
                 .Order(StringComparer.Ordinal)
                 .ToList(),
             SlugsIn(StudyPages.BlindPagePath(ConceptFamily.BoundaryMaintenance)));
