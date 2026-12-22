@@ -475,6 +475,12 @@ This detailed programme record is in [IMPROVEMENT-WORKLIST-PROGRAM.md](IMPROVEME
 ### Program U: the algebraic and categorical lattice (2026-12-22)
 This detailed programme record is in [IMPROVEMENT-WORKLIST-PROGRAM.md](IMPROVEMENT-WORKLIST-PROGRAM.md#program-u-the-algebraic-and-categorical-lattice-2026-12-22).
 
+### Program V: the layout's real primitives — contract, witness, interpretation, computation (2026-12-22)
+This detailed programme record is in [IMPROVEMENT-WORKLIST-PROGRAM.md](IMPROVEMENT-WORKLIST-PROGRAM.md#program-v-the-layouts-real-primitives-contract-witness-interpretation-computation-2026-12-22). V1 (multiplicative role adapters) is ready to implement; V2 (the mathematics contract/engine boundary) is ruled — the hybrid, one structural tree with declared Capability/Object roles; V3 (generalize the guards) and V4 (execute the boundary) follow V1.
+
+### Program W: the unentered algorithm families — flow and matching, probabilistic structures, persistence, approximation, online (2026-12-22)
+This detailed programme record is in [IMPROVEMENT-WORKLIST-PROGRAM.md](IMPROVEMENT-WORKLIST-PROGRAM.md#program-w-the-unentered-algorithm-families-flow-and-matching-probabilistic-structures-persistence-approximation-online-2026-12-22). Surveyed from xvpe's collections and algorithms crates: DSA is already more complete on classical sequential DSA, so the value is whole families it has never entered (confirmed empty by name). W1 (max-flow, min-cut and matching) is the recommended first batch; W11 (the concurrency wing) is deferred pending an owner decision.
+
 ### Nomos tooling issues, for Nomos's own track (recorded 2026-12-08)
 
 Found while linting Program S and recorded at the owner's direction for Nomos's separate development
