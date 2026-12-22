@@ -197,6 +197,58 @@ public sealed class ReferenceDocumentsTests
     }
 
     [Fact]
+    public void NavigationDocuments_RelativeLinksResolve()
+    {
+        var root = TestRepository.Root();
+        var files = new[]
+        {
+            "README.md", "AGENTS.md", "DOCUMENTS.md",
+            "ARCHITECTURE.md", "ARCHITECTURE-RATIONALE.md", "ARCHITECTURE-HISTORY.md",
+            "ARCHITECTURE-EVIDENCE.md", "ARCHITECTURE-REPRESENTATIONS.md",
+            "ARCHITECTURE-EXAMPLES.md", "ARCHITECTURE-INVENTORY.md",
+            "ARCHITECTURE-REFERENCE.md",
+            "IMPROVEMENT-WORKLIST.md", "IMPROVEMENT-WORKLIST-PROGRAM.md",
+            "IMPROVEMENT-WORKLIST-REFERENCE.md",
+        };
+        var link = new Regex(@"\]\((?<target>[^)\s]+)\)", RegexOptions.Compiled);
+        var findings = new List<string>();
+
+        foreach (var file in files)
+        {
+            var content = File.ReadAllText(Path.Combine(root, file));
+
+            foreach (Match match in link.Matches(content))
+            {
+                var target = match.Groups["target"].Value;
+
+                if (target.StartsWith("http://", StringComparison.Ordinal)
+                    || target.StartsWith("https://", StringComparison.Ordinal)
+                    || target.StartsWith("mailto:", StringComparison.Ordinal)
+                    || target.StartsWith('#'))
+                {
+                    continue;
+                }
+
+                var path = target.Split('#')[0];
+
+                if (path.Length == 0)
+                {
+                    continue;
+                }
+
+                var resolved = Path.GetFullPath(Path.Combine(root, path));
+
+                if (!File.Exists(resolved) && !Directory.Exists(resolved))
+                {
+                    findings.Add($"{file} links {target}, which does not exist.");
+                }
+            }
+        }
+
+        Assert.True(findings.Count == 0, string.Join(Environment.NewLine, findings));
+    }
+
+    [Fact]
     public void ArchitectureReference_OrdersStableSectionsNumerically()
     {
         var reference = Normalized(ReferenceDocuments.ArchitectureReference(TestRepository.Root()));
