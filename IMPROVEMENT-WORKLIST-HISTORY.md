@@ -9832,8 +9832,8 @@ the deferred list rather than another run.
     check resolves every new same-folder link, and the regenerated pages are fresh.
   - Must not: change a relationship's ends, a concept's prose, or a blind view (nothing here touches
     the blind lists).
-  - Proof: the fold pages read "Declared: [Binary-tree fold](BinaryTreeFold.md) refines [Tree
-    fold](TreeFold.md) — source"; the equivalence-partition page's proposal links LeetCode; the
+  - Proof: the fold pages read "Declared: \[Binary-tree fold\](BinaryTreeFold.md) refines \[Tree
+    fold\](TreeFold.md) — source"; the equivalence-partition page's proposal links LeetCode; the
     link-integrity test covers the concept-link kind; the suite passes 224 of 224; the changed-file
     gate is clean on the six touched files; `DSA.slnx` builds with 0 warnings and 0 errors.
 ### L12 phase 2 audit (2026-12-05)
@@ -10488,7 +10488,7 @@ Reconciliation:
   - Done when: the learning suite passes with the regenerated README fresh and the link-integrity
     check intact, and the gate is clean on the page file.
   - Must not: change a family's title in its definition, an enum member, or the heading link target.
-  - Proof: the README's headings read "## [Frontier exploration](Study/path-frontier-exploration.md)"
+  - Proof: the README's headings read "## \[Frontier exploration\](Study/path-frontier-exploration.md)"
     and the like for all eleven; the suite passes 226 of 226; the gate is clean; `DSA.slnx` builds
     with 0 warnings and 0 errors.
 
@@ -10717,7 +10717,7 @@ Reconciliation:
   - Change:
     - The boundary family curates the answer search refining monotone boundary search, sourced where
       the integer-interval form is written (`MonotonePredicateSearch.cs`). A new test reads every
-      concept document for its stated "specialization of [Title](Type.md)" and requires a curated
+      concept document for its stated "specialization of \[Title\](Type.md)" and requires a curated
       refinement or equivalence between the pair in either direction, so a claim stated only in prose
       cannot fall out of the index again. The slice-concept test now counts the answer search among
       the slice's concept tiers.
@@ -10810,7 +10810,7 @@ Reconciliation:
     the changed files.
   - Must not: add an application to a blind list, change an entry's order or its title-and-url form,
     or link a family path that does not exist.
-  - Proof: `blind-all-key.md` reads "— [Recursive decomposition](path-recursive-decomposition.md) /
+  - Proof: `blind-all-key.md` reads "— \[Recursive decomposition\](path-recursive-decomposition.md) /
     [Tree fold](../Concepts/TreeFold.md) / Height measure"; the suite passes 241 of 241; the gate
     reports 0 findings; `DSA.slnx` builds with 0 warnings and 0 errors.
 
