@@ -91,6 +91,8 @@ internal static class ConceptPages
             .Append("). The study modes, paths, practice")
             .Append(LearningConstants.LineFeed);
         text.Append("lists, keys and progress: [the study views](Study/README.md).")
+            .Append(LearningConstants.LineFeed);
+        text.Append("Repository-wide documentation navigation: [DOCUMENTS.md](../../DOCUMENTS.md).")
             .Append(LearningConstants.LineFeed).Append(LearningConstants.LineFeed);
 
         foreach (var family in Enum.GetValues<ConceptFamily>())

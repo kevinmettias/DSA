@@ -1899,97 +1899,97 @@
       "headings": [
         {
           "text": "[Frontier exploration](Study/path-frontier-exploration.md)",
-          "line": 14,
+          "line": 15,
           "anchor": "frontier-explorationstudypath-frontier-explorationmd",
           "section": null
         },
         {
           "text": "[Dependency evaluation](Study/path-dependency-evaluation.md)",
-          "line": 21,
+          "line": 22,
           "anchor": "dependency-evaluationstudypath-dependency-evaluationmd",
           "section": null
         },
         {
           "text": "[Boundary maintenance](Study/path-boundary-maintenance.md)",
-          "line": 26,
+          "line": 27,
           "anchor": "boundary-maintenancestudypath-boundary-maintenancemd",
           "section": null
         },
         {
           "text": "[Incremental aggregation](Study/path-incremental-aggregation.md)",
-          "line": 34,
+          "line": 35,
           "anchor": "incremental-aggregationstudypath-incremental-aggregationmd",
           "section": null
         },
         {
           "text": "[Candidate dominance](Study/path-candidate-dominance.md)",
-          "line": 40,
+          "line": 41,
           "anchor": "candidate-dominancestudypath-candidate-dominancemd",
           "section": null
         },
         {
           "text": "[Equivalence relations](Study/path-equivalence-relations.md)",
-          "line": 44,
+          "line": 45,
           "anchor": "equivalence-relationsstudypath-equivalence-relationsmd",
           "section": null
         },
         {
           "text": "[Constraint satisfaction](Study/path-constraint-satisfaction.md)",
-          "line": 50,
+          "line": 51,
           "anchor": "constraint-satisfactionstudypath-constraint-satisfactionmd",
           "section": null
         },
         {
           "text": "[Prefix and suffix indexing](Study/path-prefix-and-suffix-indexing.md)",
-          "line": 56,
+          "line": 57,
           "anchor": "prefix-and-suffix-indexingstudypath-prefix-and-suffix-indexingmd",
           "section": null
         },
         {
           "text": "[Recursive decomposition](Study/path-recursive-decomposition.md)",
-          "line": 61,
+          "line": 62,
           "anchor": "recursive-decompositionstudypath-recursive-decompositionmd",
           "section": null
         },
         {
           "text": "[State-space optimization](Study/path-state-space-optimization.md)",
-          "line": 68,
+          "line": 69,
           "anchor": "state-space-optimizationstudypath-state-space-optimizationmd",
           "section": null
         },
         {
           "text": "[Adversarial search](Study/path-adversarial-search.md)",
-          "line": 74,
+          "line": 75,
           "anchor": "adversarial-searchstudypath-adversarial-searchmd",
           "section": null
         },
         {
           "text": "[Sequence scanning](Study/path-sequence-scanning.md)",
-          "line": 80,
+          "line": 81,
           "anchor": "sequence-scanningstudypath-sequence-scanningmd",
           "section": null
         },
         {
           "text": "[Ordering and selection](Study/path-ordering-and-selection.md)",
-          "line": 90,
+          "line": 91,
           "anchor": "ordering-and-selectionstudypath-ordering-and-selectionmd",
           "section": null
         },
         {
           "text": "[Structured data manipulation](Study/path-structured-data-manipulation.md)",
-          "line": 96,
+          "line": 97,
           "anchor": "structured-data-manipulationstudypath-structured-data-manipulationmd",
           "section": null
         },
         {
           "text": "[Numeric and randomized computation](Study/path-numeric-and-randomized-computation.md)",
-          "line": 105,
+          "line": 106,
           "anchor": "numeric-and-randomized-computationstudypath-numeric-and-randomized-computationmd",
           "section": null
         },
         {
           "text": "[Simulation and text](Study/path-simulation-and-text.md)",
-          "line": 110,
+          "line": 111,
           "anchor": "simulation-and-textstudypath-simulation-and-textmd",
           "section": null
         }

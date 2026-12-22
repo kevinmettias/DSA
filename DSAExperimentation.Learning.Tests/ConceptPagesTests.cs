@@ -71,6 +71,13 @@ public sealed partial class ConceptPagesTests
             Path.Combine("DSAExperimentation.Learning", "Generated", "README.md"),
             ConceptPages.ReadmePath);
 
+    [Fact]
+    public void TheReadme_LinksTheRepositoryDocumentationMap() =>
+        Assert.Contains(
+            "[DOCUMENTS.md](../../DOCUMENTS.md)",
+            Pages.Value.Single(page => page.RelativePath == ConceptPages.ReadmePath).Content,
+            StringComparison.Ordinal);
+
     // The concept index is the guided front door, so each family lists its concepts in the order the
     // family's definition studies them rather than alphabetically, the same order its path teaches.
     [Fact]
