@@ -155,6 +155,7 @@ public sealed class ReferenceDocumentsTests
 
         Assert.Contains(documents, candidate => candidate.GetProperty("path").GetString() == "ARCHITECTURE.md");
         Assert.Contains(documents, candidate => candidate.GetProperty("path").GetString() == "README.md");
+        Assert.Contains(documents, candidate => candidate.GetProperty("path").GetString() == "DOCUMENTS.md");
         Assert.Contains(sections, section => section.GetProperty("section").GetString() == "17.9"
             && section.GetProperty("path").GetString() == "ARCHITECTURE.md");
         Assert.Contains(sections, section => section.GetProperty("section").GetString() == "17.9"

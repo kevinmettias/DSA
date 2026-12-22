@@ -3920,6 +3920,49 @@
       "role": "Machine-readable knowledge model",
       "purpose": "concepts, relationships, specializations and invariant assurances for external tools",
       "headings": []
+    },
+    {
+      "path": "DOCUMENTS.md",
+      "role": "Human documentation map",
+      "purpose": "document roles, authority, quick routes, regeneration commands and code entry points",
+      "headings": [
+        {
+          "text": "Documents",
+          "line": 8,
+          "anchor": "documents",
+          "section": null
+        },
+        {
+          "text": "Quick routes",
+          "line": 34,
+          "anchor": "quick-routes",
+          "section": null
+        },
+        {
+          "text": "Regeneration commands",
+          "line": 47,
+          "anchor": "regeneration-commands",
+          "section": null
+        },
+        {
+          "text": "Code and test entry points",
+          "line": 57,
+          "anchor": "code-and-test-entry-points",
+          "section": null
+        },
+        {
+          "text": "Authority",
+          "line": 72,
+          "anchor": "authority",
+          "section": null
+        },
+        {
+          "text": "Citation and navigation rules",
+          "line": 81,
+          "anchor": "citation-and-navigation-rules",
+          "section": null
+        }
+      ]
     }
   ],
   "sections": [

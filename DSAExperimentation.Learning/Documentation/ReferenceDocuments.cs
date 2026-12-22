@@ -141,13 +141,11 @@ internal static class ReferenceDocuments
     {
         var architecture = ArchitectureReference(root);
         var worklist = WorklistReference(root);
-        var index = DocumentationIndex(root, architecture, worklist);
-        var generatedLineCounts = GeneratedLineCounts(architecture, worklist);
-        generatedLineCounts[DocumentationIndexFile] = LineCount(index);
+        var (documents, index) = RenderDocumentsAndIndex(root, architecture, worklist);
 
         return
         [
-            (DocumentsFile, DocumentsReference(root, generatedLineCounts)),
+            (DocumentsFile, documents),
             (ArchitectureReferenceFile, architecture),
             (WorklistReferenceFile, worklist),
             (DocumentationIndexFile, index),
@@ -158,9 +156,20 @@ internal static class ReferenceDocuments
     {
         var architecture = ArchitectureReference(root);
         var worklist = WorklistReference(root);
+        return RenderDocumentsAndIndex(root, architecture, worklist).Documents;
+    }
+
+    private static (string Documents, string Index) RenderDocumentsAndIndex(
+        string root,
+        string architecture,
+        string worklist)
+    {
         var generatedLineCounts = GeneratedLineCounts(architecture, worklist);
-        generatedLineCounts[DocumentationIndexFile] = LineCount(DocumentationIndex(root, architecture, worklist));
-        return DocumentsReference(root, generatedLineCounts);
+        generatedLineCounts[DocumentationIndexFile] = 0;
+        var draftDocuments = DocumentsReference(root, generatedLineCounts);
+        var index = DocumentationIndex(root, architecture, worklist, draftDocuments);
+        generatedLineCounts[DocumentationIndexFile] = LineCount(index);
+        return (DocumentsReference(root, generatedLineCounts), index);
     }
 
     private static string DocumentsReference(string root, IReadOnlyDictionary<string, int> generatedLineCounts)
@@ -423,7 +432,11 @@ internal static class ReferenceDocuments
             [WorklistReferenceFile] = LineCount(worklist),
         };
 
-    private static string DocumentationIndex(string root, string architecture, string worklist)
+    private static string DocumentationIndex(
+        string root,
+        string architecture,
+        string worklist,
+        string? documentsContent = null)
     {
         var generated = new Dictionary<string, string>(StringComparer.Ordinal)
         {
@@ -460,6 +473,20 @@ internal static class ReferenceDocuments
                         heading.Line,
                         heading.Anchor)));
             }
+        }
+
+        if (documentsContent is not null)
+        {
+            var documentsHeadings = DocumentHeadings(documentsContent);
+            var insertAt = documents.FindIndex(document => document.Path == DocumentationIndexFile);
+            documents.Insert(
+                insertAt < 0 ? documents.Count : insertAt,
+                new DocumentEntry(
+                    DocumentsFile,
+                    "Human documentation map",
+                    "document roles, authority, quick routes, regeneration commands and code entry points",
+                    [.. documentsHeadings.Select(heading => new HeadingEntry(
+                        heading.Text, heading.Line, heading.Anchor, heading.Section))]));
         }
 
         var model = new DocumentationIndexModel(
