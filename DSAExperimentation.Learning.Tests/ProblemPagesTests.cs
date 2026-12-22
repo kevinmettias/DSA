@@ -311,6 +311,86 @@ public sealed partial class ProblemPagesTests
     }
 
     [Fact]
+    public void Specializations_DoNotUseMisappliedCandidateSuffixOrPrefixDefaults()
+    {
+        var dominanceMarkers = new[]
+        {
+            "Dominated-candidate eviction",
+            "Candidates arrive in a fixed order with expiry as the window advances",
+            "A newer candidate that is at least as extreme dominates older ones",
+            "Deque of (position, key) candidates in monotone key order",
+            "Push by popping dominated candidates from the back and evict expired indices from the front",
+            "Per-window rescan, binary heap with lazy expiry, balanced tree",
+            "Single-pass monotonic deque",
+        };
+        var suffixMarkers = new[]
+        {
+            "Sorted suffix array with LCP, or reversed-word trie",
+            "Walk the query against the index or read the sorted suffix endpoint",
+            "Suffix array construction or reversed trie",
+            "Suffix indexing over one text or a collection of words",
+        };
+        var prefixMarkers = new[]
+        {
+            "Range aggregation via prefix totals",
+            "Combine has inverses",
+            "Build every running total once, answer each query from prefix totals",
+            "One running total table and prefix subtraction",
+        };
+        var allowedDominance = new HashSet<string>(StringComparer.Ordinal)
+        {
+            "Candidate dominance on a sliding window over arrival order",
+            "Monotonic-stack span resolution over arrival order",
+            "Nested window scanning with running state",
+        };
+        var allowedSuffix = new HashSet<string>(StringComparer.Ordinal)
+        {
+            "Suffix indexing over one text or a collection of words",
+            "Linear-time string matching and prefix/palindrome indexing",
+            "Trie-indexed prefix lookups over string keys",
+        };
+        var allowedPrefix = new HashSet<string>(StringComparer.Ordinal)
+        {
+            "Prefix-difference range queries over group-valued sequences",
+        };
+        var findings = new List<string>();
+
+        foreach (var entry in ProblemSpecializations.All)
+        {
+            var chainText = string.Join(
+                '\n',
+                entry.MathematicalOperation,
+                entry.FurtherRestriction,
+                entry.Representation,
+                entry.EvaluationStrategy,
+                entry.EliminatedMachinery,
+                entry.InterviewImplementation,
+                entry.Complexity,
+                entry.ChangeFromSharedComputation);
+
+            if (dominanceMarkers.Any(marker => chainText.Contains(marker, StringComparison.Ordinal))
+                && !allowedDominance.Contains(entry.SharedComputation))
+            {
+                findings.Add($"{entry.Solution.Name} uses dominance chain defaults under '{entry.SharedComputation}'.");
+            }
+
+            if (suffixMarkers.Any(marker => chainText.Contains(marker, StringComparison.Ordinal))
+                && !allowedSuffix.Contains(entry.SharedComputation))
+            {
+                findings.Add($"{entry.Solution.Name} uses suffix-index chain defaults under '{entry.SharedComputation}'.");
+            }
+
+            if (prefixMarkers.Any(marker => chainText.Contains(marker, StringComparison.Ordinal))
+                && !allowedPrefix.Contains(entry.SharedComputation))
+            {
+                findings.Add($"{entry.Solution.Name} uses prefix-difference chain defaults under '{entry.SharedComputation}'.");
+            }
+        }
+
+        Assert.True(findings.Count == 0, string.Join(Environment.NewLine, findings));
+    }
+
+    [Fact]
     public void Specializations_DoNotLeaveSemanticChainDetailsOnFactoryDefaults()
     {
         foreach (var entry in ProblemSpecializations.All)
