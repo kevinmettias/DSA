@@ -68,7 +68,7 @@ Every edge between concepts: [the concept graph](../Relationships/README.md).
 A type's line names the curation that claims it, the derived count of enrolled
 strategies whose code reaches it, or both.
 
-- `DSAExperimentation.Algorithms.Geometry.ConvexHull` — named by the curated implementation relationship (DSAExperimentation/Algorithms/Geometry/ConvexHull.cs); reached by 2 enrolled strategies (derived)
+- `DSAExperimentation.Domain.Mathematics.Topology.ConvexHull` — named by the curated implementation relationship (DSAExperimentation/Domain/Mathematics/Topology/ConvexHull.cs); reached by 2 enrolled strategies (derived)
 
 ## Experiments
 
