@@ -30,10 +30,10 @@ public readonly struct WalrasianPriceMap : IMonotoneMap<int>
     private const double Tolerance = 1e-9;
 
     /// <summary>The total endowment of good x.</summary>
-    public const double TotalX = 1.0;
+    public static double TotalX => 1.0;
 
     /// <summary>The total endowment of good y.</summary>
-    public const double TotalY = 4.0;
+    public static double TotalY => 4.0;
 
     /// <summary>Computes excess demand for good x at price level p (good y price 1).</summary>
     /// <param name="priceLevel">The price of good x.</param>

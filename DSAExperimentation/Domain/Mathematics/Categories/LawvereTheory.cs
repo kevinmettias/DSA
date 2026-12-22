@@ -257,7 +257,7 @@ public static class LawvereModels
 public static class FreeMonoid
 {
     /// <summary>The identity (empty word).</summary>
-    public const string Identity = "";
+    public static string Identity => string.Empty;
 
     /// <summary>The free monoid product, word concatenation.</summary>
     /// <param name="left">The left word.</param>
@@ -270,7 +270,7 @@ public static class FreeMonoid
 public static class FreeGroup
 {
     /// <summary>The empty reduced word.</summary>
-    public const string Identity = "";
+    public static string Identity => string.Empty;
 
     /// <summary>Multiplies two reduced words and cancels adjacent inverse pairs.</summary>
     /// <param name="left">The left reduced word.</param>
