@@ -31843,6 +31843,13 @@
       "source": "declaration: generic constraint"
     },
     {
+      "from": "DSAExperimentation.Domain.Mathematics.Categories.GroupTheory",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Categories.ILawvereTheory",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
       "from": "DSAExperimentation.Domain.Mathematics.Categories.IAdjunction\u00606",
       "kind": "requires",
       "to": "DSAExperimentation.Domain.Mathematics.Categories.IFunctor\u00604",
@@ -31862,6 +31869,13 @@
       "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.IMonoid\u00601",
       "evidence": "Declared",
       "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Categories.MonoidTheory",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Categories.ILawvereTheory",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
     },
     {
       "from": "DSAExperimentation.Domain.Mathematics.Codes.HammingCode",
