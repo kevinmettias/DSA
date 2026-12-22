@@ -4543,6 +4543,7 @@ DSAExperimentation.Domain.Mathematics.Polyominoes.Tilings.PolyformTiling`2	requi
 DSAExperimentation.Domain.Mathematics.Polyominoes.Tilings.PolyformTiling`2	requires	DSAExperimentation.Domain.Mathematics.Polyominoes.Equivalences.IPolyformEquivalence	Declared	declaration: generic constraint
 DSAExperimentation.Domain.Mathematics.Polyominoes.Tilings.PolyformTiling`2	requires	DSAExperimentation.Domain.Mathematics.Polyominoes.IPolyformCells`1	Declared	declaration: generic constraint
 DSAExperimentation.Domain.Mathematics.Polyominoes.Tilings.PolyformTiling`2	requires	DSAExperimentation.Domain.Mathematics.Polyominoes.Tilings.IPieceSupply	Declared	declaration: generic constraint
+DSAExperimentation.Domain.Mathematics.Probability.DecisionRuleRiskOrder	implements	DSAExperimentation.DataStructures.Associative.IParetoOrder`1	Declared	declaration: implemented interface
 DSAExperimentation.Domain.Mathematics.Probability.IMarkovChain`2	requires	DSAExperimentation.Domain.Mathematics.Algebra.Semirings.ISemiring`1	Declared	declaration: generic constraint
 DSAExperimentation.Domain.Mathematics.Probability.WeightedDistribution`1	implements	DSAExperimentation.Domain.Mathematics.Probability.IDistribution`1	Declared	declaration: implemented interface
 DSAExperimentation.Domain.Mathematics.Surfaces.BoundedRectangle	implements	DSAExperimentation.Domain.Mathematics.Surfaces.ISurface	Declared	declaration: implemented interface
