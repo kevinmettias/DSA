@@ -163,6 +163,37 @@ public sealed class ReferenceDocumentsTests
         Assert.Contains(entry.GetProperty("historicalItems").EnumerateArray(), item => item.GetProperty("id").GetString() == "P0.1");
         Assert.Contains(entry.GetProperty("commands").EnumerateArray(), command => command.GetProperty("command").GetString() == ReferenceDocuments.RefreshCommand);
         Assert.Contains(entry.GetProperty("routes").EnumerateArray(), route => route.GetProperty("topic").GetString() == "a rule, law or invariant");
+        Assert.Contains(entry.GetProperty("codeEntryPoints").EnumerateArray(), point => point.GetProperty("path").GetString() == "DSAExperimentation.Learning/");
+    }
+
+    [Fact]
+    public void DocumentsReference_NamesExistingCodeAndTestEntryPoints()
+    {
+        var root = TestRepository.Root();
+        var documents = Normalized(ReferenceDocuments.DocumentsReference(root));
+
+        foreach (var path in new[]
+        {
+            "DSAExperimentation/",
+            "DSAExperimentation.LeetCode/",
+            "DSAExperimentation.LeetCode.Solutions/",
+            "DSAExperimentation.Experiments/",
+            "DSAExperimentation.Benchmarks/",
+            "DSAExperimentation.Learning/",
+            "DSAExperimentation.Tests/",
+            "DSAExperimentation.LeetCode.Solutions.Tests/",
+            "DSAExperimentation.Benchmarks.Tests/",
+            "DSAExperimentation.Learning.Tests/",
+            ".github/workflows/ci.yml",
+            ".claude/workflows/",
+        })
+        {
+            Assert.Contains($"`{path}`", documents, StringComparison.Ordinal);
+            Assert.True(
+                Directory.Exists(Path.Combine(root, path))
+                || File.Exists(Path.Combine(root, path)),
+                $"{path} does not exist.");
+        }
     }
 
     [Fact]

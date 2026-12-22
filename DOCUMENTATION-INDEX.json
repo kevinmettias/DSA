@@ -7461,5 +7461,55 @@
       "topic": "machine-readable documentation map",
       "route": "[DOCUMENTATION-INDEX.json](DOCUMENTATION-INDEX.json)"
     }
+  ],
+  "codeEntryPoints": [
+    {
+      "path": "DSAExperimentation/",
+      "role": "Library tiers: DataStructures, Algorithms, Mechanisms and Domain"
+    },
+    {
+      "path": "DSAExperimentation.LeetCode/",
+      "role": "LeetCode notation, answer rules and strategy attributes"
+    },
+    {
+      "path": "DSAExperimentation.LeetCode.Solutions/",
+      "role": "One folder per problem with its solution strategies"
+    },
+    {
+      "path": "DSAExperimentation.Experiments/",
+      "role": "Declared experiment families and closed configurations"
+    },
+    {
+      "path": "DSAExperimentation.Benchmarks/",
+      "role": "BenchmarkDotNet suites and strategy-swap comparisons"
+    },
+    {
+      "path": "DSAExperimentation.Learning/",
+      "role": "Learning model, generators and documentation references"
+    },
+    {
+      "path": "DSAExperimentation.Tests/",
+      "role": "Library and architecture tests"
+    },
+    {
+      "path": "DSAExperimentation.LeetCode.Solutions.Tests/",
+      "role": "Per-problem solution tests and library seams"
+    },
+    {
+      "path": "DSAExperimentation.Benchmarks.Tests/",
+      "role": "Benchmark arm agreement and workload reproducibility tests"
+    },
+    {
+      "path": "DSAExperimentation.Learning.Tests/",
+      "role": "Learning model, generated freshness and local guard tests"
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "role": "CI build and full test workflow"
+    },
+    {
+      "path": ".claude/workflows/",
+      "role": "Agent runbooks and workflow definitions"
+    }
   ]
 }

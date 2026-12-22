@@ -89,6 +89,22 @@ internal static class ReferenceDocuments
         ("machine-readable documentation map", "[DOCUMENTATION-INDEX.json](DOCUMENTATION-INDEX.json)"),
     ];
 
+    private static readonly IReadOnlyList<(string Path, string Role)> CodeEntryPoints =
+    [
+        ("DSAExperimentation/", "Library tiers: DataStructures, Algorithms, Mechanisms and Domain"),
+        ("DSAExperimentation.LeetCode/", "LeetCode notation, answer rules and strategy attributes"),
+        ("DSAExperimentation.LeetCode.Solutions/", "One folder per problem with its solution strategies"),
+        ("DSAExperimentation.Experiments/", "Declared experiment families and closed configurations"),
+        ("DSAExperimentation.Benchmarks/", "BenchmarkDotNet suites and strategy-swap comparisons"),
+        ("DSAExperimentation.Learning/", "Learning model, generators and documentation references"),
+        ("DSAExperimentation.Tests/", "Library and architecture tests"),
+        ("DSAExperimentation.LeetCode.Solutions.Tests/", "Per-problem solution tests and library seams"),
+        ("DSAExperimentation.Benchmarks.Tests/", "Benchmark arm agreement and workload reproducibility tests"),
+        ("DSAExperimentation.Learning.Tests/", "Learning model, generated freshness and local guard tests"),
+        (".github/workflows/ci.yml", "CI build and full test workflow"),
+        (".claude/workflows/", "Agent runbooks and workflow definitions"),
+    ];
+
     private static readonly IReadOnlyList<(string File, string Role, string Purpose)> EntryDocuments =
     [
         ("README.md", "Repository front door", "the library idea, problem corpus, layout and try-it commands"),
@@ -165,6 +181,13 @@ internal static class ReferenceDocuments
         foreach (var (task, command) in RegenerationCommands)
         {
             text.Append("- ").Append(task).Append(": `").Append(command).Append('`').Append('\n');
+        }
+
+        text.Append('\n').Append("## Code and test entry points").Append('\n').Append('\n');
+
+        foreach (var (path, role) in CodeEntryPoints)
+        {
+            text.Append("- `").Append(path).Append("` — ").Append(role).Append('.').Append('\n');
         }
 
         text.Append('\n').Append("## Citation and navigation rules").Append('\n').Append('\n');
@@ -432,7 +455,8 @@ internal static class ReferenceDocuments
             HistoricalItems: [.. ItemsIn(root, "IMPROVEMENT-WORKLIST-HISTORY.md").Select(item => new WorklistItemEntry(
                 item.Id, item.Label, "IMPROVEMENT-WORKLIST-HISTORY.md", item.Line))],
             Commands: [.. RegenerationCommands.Select(command => new CommandEntry(command.Task, command.Command))],
-            Routes: [.. QuickRoutes.Select(route => new RouteEntry(route.Topic, route.Route))]);
+            Routes: [.. QuickRoutes.Select(route => new RouteEntry(route.Topic, route.Route))],
+            CodeEntryPoints: [.. CodeEntryPoints.Select(entry => new CodeEntryPoint(entry.Path, entry.Role))]);
 
         return JsonSerializer.Serialize(model, JsonOptions).Replace("\r\n", "\n", StringComparison.Ordinal) + "\n";
     }
@@ -469,7 +493,8 @@ internal static class ReferenceDocuments
         IReadOnlyList<WorklistItemEntry> ActiveItems,
         IReadOnlyList<WorklistItemEntry> HistoricalItems,
         IReadOnlyList<CommandEntry> Commands,
-        IReadOnlyList<RouteEntry> Routes);
+        IReadOnlyList<RouteEntry> Routes,
+        IReadOnlyList<CodeEntryPoint> CodeEntryPoints);
 
     private sealed record DocumentEntry(
         string Path,
@@ -492,6 +517,8 @@ internal static class ReferenceDocuments
     private sealed record CommandEntry(string Task, string Command);
 
     private sealed record RouteEntry(string Topic, string Route);
+
+    private sealed record CodeEntryPoint(string Path, string Role);
 
     private static int LineCount(string content) =>
         content.Count(character => character == '\n');

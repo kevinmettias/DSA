@@ -9,7 +9,7 @@ you need; the generated indexes join the authored documents without replacing th
 
 - [README.md](README.md) — Repository front door: the library idea, problem corpus, layout and try-it commands (178 lines).
 - [AGENTS.md](AGENTS.md) — Agent entry point: where agents start and which documents hold rules, evidence and work (38 lines).
-- [DOCUMENTATION-INDEX.json](DOCUMENTATION-INDEX.json) — Machine-readable document index: documents, headings, stable sections and work-item ids (7465 lines).
+- [DOCUMENTATION-INDEX.json](DOCUMENTATION-INDEX.json) — Machine-readable document index: documents, headings, stable sections and work-item ids (7515 lines).
 - [ARCHITECTURE-REFERENCE.md](ARCHITECTURE-REFERENCE.md) — Generated architecture index: every architecture heading and its companion document (400 lines).
 - [ARCHITECTURE.md](ARCHITECTURE.md) — Active rules: the architectural rules in force, with stable section numbers (3053 lines).
 - [ARCHITECTURE-RATIONALE.md](ARCHITECTURE-RATIONALE.md) — Rationale: detailed operational notes, migration status and case studies (551 lines).
@@ -53,6 +53,21 @@ you need; the generated indexes join the authored documents without replacing th
 - study views, blind lists and progress: `dotnet run --project DSAExperimentation.Learning -- study`
 - machine-readable knowledge model: `dotnet run --project DSAExperimentation.Learning -- export`
 - full test suite: `dotnet test DSA.slnx`
+
+## Code and test entry points
+
+- `DSAExperimentation/` — Library tiers: DataStructures, Algorithms, Mechanisms and Domain.
+- `DSAExperimentation.LeetCode/` — LeetCode notation, answer rules and strategy attributes.
+- `DSAExperimentation.LeetCode.Solutions/` — One folder per problem with its solution strategies.
+- `DSAExperimentation.Experiments/` — Declared experiment families and closed configurations.
+- `DSAExperimentation.Benchmarks/` — BenchmarkDotNet suites and strategy-swap comparisons.
+- `DSAExperimentation.Learning/` — Learning model, generators and documentation references.
+- `DSAExperimentation.Tests/` — Library and architecture tests.
+- `DSAExperimentation.LeetCode.Solutions.Tests/` — Per-problem solution tests and library seams.
+- `DSAExperimentation.Benchmarks.Tests/` — Benchmark arm agreement and workload reproducibility tests.
+- `DSAExperimentation.Learning.Tests/` — Learning model, generated freshness and local guard tests.
+- `.github/workflows/ci.yml` — CI build and full test workflow.
+- `.claude/workflows/` — Agent runbooks and workflow definitions.
 
 ## Citation and navigation rules
 
