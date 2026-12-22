@@ -4484,6 +4484,8 @@ DSAExperimentation.Domain.Mathematics.Constraints.SortedMaximumMultiplicity`1	im
 DSAExperimentation.Domain.Mathematics.GameTheory.IAlternatingGame`2	implements	DSAExperimentation.Domain.Mathematics.GameTheory.ITransition`1	Declared	declaration: implemented interface
 DSAExperimentation.Domain.Mathematics.GameTheory.IGameGraph`1	implements	DSAExperimentation.Domain.Mathematics.GameTheory.ITransition`1	Declared	declaration: implemented interface
 DSAExperimentation.Domain.Mathematics.GameTheory.IImpartialGame`1	implements	DSAExperimentation.Domain.Mathematics.GameTheory.ITransition`1	Declared	declaration: implemented interface
+DSAExperimentation.Domain.Mathematics.GameTheory.MatrixGame	implements	DSAExperimentation.Domain.Mathematics.GameTheory.INormalFormGame	Declared	declaration: implemented interface
+DSAExperimentation.Domain.Mathematics.GameTheory.NormalFormGames+NegatedTransposeGame	implements	DSAExperimentation.Domain.Mathematics.GameTheory.INormalFormGame	Declared	declaration: implemented interface
 DSAExperimentation.Domain.Mathematics.Lattices.GridDirections	requires	DSAExperimentation.Domain.Mathematics.Lattices.GridDirections+IReach	Declared	declaration: generic constraint
 DSAExperimentation.Domain.Mathematics.Lattices.GridDirections+ChebyshevReach	implements	DSAExperimentation.Domain.Mathematics.Lattices.GridDirections+IReach	Declared	declaration: implemented interface
 DSAExperimentation.Domain.Mathematics.Lattices.GridDirections+ManhattanReach	implements	DSAExperimentation.Domain.Mathematics.Lattices.GridDirections+IReach	Declared	declaration: implemented interface

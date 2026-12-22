@@ -31724,6 +31724,20 @@
       "source": "declaration: implemented interface"
     },
     {
+      "from": "DSAExperimentation.Domain.Mathematics.GameTheory.MatrixGame",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.GameTheory.INormalFormGame",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.GameTheory.NormalFormGames\u002BNegatedTransposeGame",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.GameTheory.INormalFormGame",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
       "from": "DSAExperimentation.Domain.Mathematics.Lattices.GridDirections",
       "kind": "requires",
       "to": "DSAExperimentation.Domain.Mathematics.Lattices.GridDirections\u002BIReach",
