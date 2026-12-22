@@ -62,8 +62,14 @@
           "section": null
         },
         {
-          "text": "Working rules",
+          "text": "Machine-readable index",
           "line": 28,
+          "anchor": "machine-readable-index",
+          "section": null
+        },
+        {
+          "text": "Working rules",
+          "line": 40,
           "anchor": "working-rules",
           "section": null
         }
