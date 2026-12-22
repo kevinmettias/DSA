@@ -30947,6 +30947,62 @@
       "source": "declaration: generic constraint"
     },
     {
+      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Logic.CylindricAlgebra2",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Lattices.IBooleanAlgebra\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Logic.CylindricAlgebra2",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Lattices.IDistributiveLattice\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Logic.CylindricAlgebra2",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Lattices.ILattice\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Logic.CylindricAlgebra2",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Logic.ICylindricAlgebra\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Logic.FiniteRelationAlgebra3",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Logic.IRelationAlgebra\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Logic.ICylindricAlgebra\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Lattices.IBooleanAlgebra\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Logic.ICylindricAlgebra\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Lattices.IDistributiveLattice\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Logic.ICylindricAlgebra\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Lattices.ILattice\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
       "from": "DSAExperimentation.Domain.Mathematics.Algebra.Modules.IModule\u00602",
       "kind": "implements",
       "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.IAbelianGroup\u00601",
