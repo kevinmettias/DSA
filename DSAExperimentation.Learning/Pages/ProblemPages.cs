@@ -154,6 +154,8 @@ internal static class ProblemPages
             text.Append("- alternatives and mismatches: ").Append(alternatives).Append(lineFeed);
         }
 
+        text.Append("- minimal correct solution: ").Append(specialization.InterviewImplementation).Append(lineFeed);
+        text.Append("- machinery eliminated: ").Append(specialization.EliminatedMachinery).Append(lineFeed);
         text.Append(lineFeed);
         text.Append("| Level | Value |").Append(lineFeed);
         text.Append("| --- | --- |").Append(lineFeed);

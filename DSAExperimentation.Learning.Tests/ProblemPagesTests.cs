@@ -579,15 +579,23 @@ public sealed partial class ProblemPagesTests
     [Fact]
     public void EveryProblemPage_StatesWhyItsStructureFitsAndItsAlternatives()
     {
+        var requiredFragments = new[]
+        {
+            "- computational model: [",
+            "- why the structure fits:",
+            "- alternatives and mismatches:",
+            "- minimal correct solution:",
+            "- machinery eliminated:",
+            "## Strategies",
+        };
         var missing = Pages.Value
             .Where(page => page.RelativePath != ProblemPages.ReadmePath)
-            .Where(page => !page.Content.Contains("- why the structure fits:", StringComparison.Ordinal)
-                || !page.Content.Contains("- alternatives and mismatches:", StringComparison.Ordinal))
+            .Where(page => requiredFragments.Any(fragment => !page.Content.Contains(fragment, StringComparison.Ordinal)))
             .Select(page => page.RelativePath)
             .OrderBy(path => path, StringComparer.Ordinal)
             .ToList();
 
-        Assert.True(missing.Count == 0, $"Problem pages missing explanations: {string.Join(", ", missing)}.");
+        Assert.True(missing.Count == 0, $"Problem pages missing derivation summary: {string.Join(", ", missing)}.");
     }
 
     [Fact]
