@@ -3367,6 +3367,13 @@
       "source": "declaration: generic constraint"
     },
     {
+      "from": "DSAExperimentation.Algorithms.Probability.MarkovChains",
+      "kind": "requires",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Semirings.ISemiring\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
       "from": "DSAExperimentation.Algorithms.Search.Backtracking.Backtrack",
       "kind": "requires",
       "to": "DSAExperimentation.Algorithms.Search.Backtracking.IBacktrackingRules\u00602",
@@ -31491,6 +31498,20 @@
       "to": "DSAExperimentation.Domain.Mathematics.Polyominoes.Tilings.IPieceSupply",
       "evidence": "Declared",
       "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Probability.IMarkovChain\u00602",
+      "kind": "requires",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Semirings.ISemiring\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Probability.WeightedDistribution\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Probability.IDistribution\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
     },
     {
       "from": "DSAExperimentation.Domain.Mathematics.Surfaces.BoundedRectangle",

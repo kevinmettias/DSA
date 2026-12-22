@@ -433,6 +433,7 @@ DSAExperimentation.Algorithms.NumberTheory.SquareExceeds	implements	DSAExperimen
 DSAExperimentation.Algorithms.Partitions.KeyedPartitionReadings	requires	DSAExperimentation.DataStructures.Capabilities.Partitions.IKeyedDisjointSets`1	Declared	declaration: generic constraint
 DSAExperimentation.Algorithms.Partitions.PartitionReadings	requires	DSAExperimentation.DataStructures.Capabilities.Partitions.IDisjointSets	Declared	declaration: generic constraint
 DSAExperimentation.Algorithms.Prefixes.PrefixReadings	requires	DSAExperimentation.DataStructures.Capabilities.Prefixes.IPrefixSet	Declared	declaration: generic constraint
+DSAExperimentation.Algorithms.Probability.MarkovChains	requires	DSAExperimentation.Domain.Mathematics.Algebra.Semirings.ISemiring`1	Declared	declaration: generic constraint
 DSAExperimentation.Algorithms.Search.Backtracking.Backtrack	requires	DSAExperimentation.Algorithms.Search.Backtracking.IBacktrackingRules`2	Declared	declaration: generic constraint
 DSAExperimentation.Algorithms.Search.Backtracking.BacktrackingSteps`2	implements	DSAExperimentation.Algorithms.Search.Backtracking.IBacktrackingRules`2	Declared	declaration: implemented interface
 DSAExperimentation.Algorithms.Search.BranchAndBound.BranchAndBound	requires	DSAExperimentation.Algorithms.Search.BranchAndBound.IBranchAndBoundRules`2	Declared	declaration: generic constraint
@@ -4451,6 +4452,8 @@ DSAExperimentation.Domain.Mathematics.Polyominoes.Tilings.PolyformTiling`2	requi
 DSAExperimentation.Domain.Mathematics.Polyominoes.Tilings.PolyformTiling`2	requires	DSAExperimentation.Domain.Mathematics.Polyominoes.Equivalences.IPolyformEquivalence	Declared	declaration: generic constraint
 DSAExperimentation.Domain.Mathematics.Polyominoes.Tilings.PolyformTiling`2	requires	DSAExperimentation.Domain.Mathematics.Polyominoes.IPolyformCells`1	Declared	declaration: generic constraint
 DSAExperimentation.Domain.Mathematics.Polyominoes.Tilings.PolyformTiling`2	requires	DSAExperimentation.Domain.Mathematics.Polyominoes.Tilings.IPieceSupply	Declared	declaration: generic constraint
+DSAExperimentation.Domain.Mathematics.Probability.IMarkovChain`2	requires	DSAExperimentation.Domain.Mathematics.Algebra.Semirings.ISemiring`1	Declared	declaration: generic constraint
+DSAExperimentation.Domain.Mathematics.Probability.WeightedDistribution`1	implements	DSAExperimentation.Domain.Mathematics.Probability.IDistribution`1	Declared	declaration: implemented interface
 DSAExperimentation.Domain.Mathematics.Surfaces.BoundedRectangle	implements	DSAExperimentation.Domain.Mathematics.Surfaces.ISurface	Declared	declaration: implemented interface
 DSAExperimentation.Domain.Mathematics.Surfaces.Cylinder	implements	DSAExperimentation.Domain.Mathematics.Surfaces.ISurface	Declared	declaration: implemented interface
 DSAExperimentation.Domain.Mathematics.Surfaces.GluedRectangle`2	implements	DSAExperimentation.Domain.Mathematics.Surfaces.ISurface	Declared	declaration: implemented interface
