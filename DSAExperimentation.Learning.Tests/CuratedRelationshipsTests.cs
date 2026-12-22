@@ -278,6 +278,73 @@ public sealed partial class CuratedRelationshipsTests
         AssertNoFindings(findings);
     }
 
+    [Fact]
+    public void EveryConceptReduction_MatchesTheProblemsSpecializationChain()
+    {
+        var expectedComputations = new Dictionary<Type, string[]>
+        {
+            [typeof(CandidateDominance)] =
+            [
+                "Candidate dominance on a sliding window over arrival order",
+                "Monotonic-stack span resolution over arrival order",
+                "Nested window scanning with running state",
+            ],
+            [typeof(SuffixTextIndex)] =
+            [
+                "Suffix indexing over one text or a collection of words",
+                "Linear-time string matching and prefix/palindrome indexing",
+                "Trie-indexed prefix lookups over string keys",
+            ],
+            [typeof(PrefixDifference)] = ["Prefix-difference range queries over group-valued sequences"],
+            [typeof(BisectionSearch)] = ["Binary search over a monotone ordered domain"],
+            [typeof(BoundedIntegerArithmetic)] = ["Bounded integer arithmetic and enumeration"],
+            [typeof(CharacterSequenceScanning)] = ["Character-sequence scanning and parsing"],
+            [typeof(ComparisonSorting)] = ["Sorting and ordered traversal over a finite sequence"],
+            [typeof(GeometricComputation)] = ["Geometric predicate and measurement over coordinates"],
+            [typeof(GridTraversal)] = ["Two-dimensional grid traversal and coordinate processing"],
+            [typeof(HashBackedLookup)] = ["Hash-backed membership and frequency lookup"],
+            [typeof(LinearSequenceScan)] = ["Single-pass sequence scan with running state"],
+            [typeof(LinkedListTraversal)] = ["Linked-list traversal and pointer manipulation"],
+            [typeof(PairCancellation)] = ["Pair cancellation over candidate values"],
+            [typeof(PrefixAccumulation)] = ["Running prefix-state accumulation and difference scanning"],
+            [typeof(RandomizedSampling)] = ["Randomized uniform sampling and permutation"],
+            [typeof(SortedGreedySelection)] = ["Sorted greedy selection over candidates"],
+            [typeof(SortedTwoPointer)] = ["Sorted two-pointer convergence over ordered candidates"],
+            [typeof(StackCollisionResolution)] = ["Stack-based collision resolution"],
+            [typeof(StateMachineSimulation)] = ["Sequential state-machine simulation"],
+            [typeof(StatefulDataStructure)] = ["Stateful data-structure operation maintenance"],
+            [typeof(SuffixExtremumGreedy)] = ["Suffix-extremum greedy cutting"],
+            [typeof(TreePathTraversal)] = ["Rooted binary-tree path traversal"],
+            [typeof(TwoLargestBoundGain)] = ["Two-largest blocking-bound gain scan"],
+        };
+        var findings = new List<string>();
+
+        foreach (var relationship in CuratedRelationships.All
+            .Where(relationship => relationship.Kind == RelationshipKind.ReducesTo
+                && relationship.From.Kind == RelationshipEndKind.Strategy
+                && expectedComputations.ContainsKey(relationship.To.Type)))
+        {
+            var specialization = ProblemSpecializations.Of(relationship.From.Type);
+
+            if (specialization is null)
+            {
+                findings.Add($"{relationship.From.Identity} has no problem specialization.");
+                continue;
+            }
+
+            var allowed = expectedComputations[relationship.To.Type];
+
+            if (!allowed.Contains(specialization.SharedComputation, StringComparer.Ordinal))
+            {
+                findings.Add(
+                    $"{relationship.From.Identity} reduces to {relationship.To.Identity} but its specialization"
+                    + $" chain is '{specialization.SharedComputation}'.");
+            }
+        }
+
+        AssertNoFindings(findings);
+    }
+
     private static void AssertNoFindings(IReadOnlyCollection<string> findings)
     {
         var report = string.Join(Environment.NewLine, findings);
