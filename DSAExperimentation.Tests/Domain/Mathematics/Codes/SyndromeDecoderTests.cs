@@ -1,9 +1,8 @@
-using DSAExperimentation.Algorithms.Codes;
 using DSAExperimentation.Domain.Games.LightsOut;
 using DSAExperimentation.Domain.Mathematics.Algebra.Rings;
 using DSAExperimentation.Domain.Mathematics.Codes;
 
-namespace DSAExperimentation.Tests.Algorithms.Codes;
+namespace DSAExperimentation.Tests.Domain.Mathematics.Codes;
 
 // Syndrome decoding of the binary [7, 4, 3] Hamming code: a known message encodes to its codeword,
 // every single-bit corruption of every codeword is restored, and an uncorrupted word passes unchanged.

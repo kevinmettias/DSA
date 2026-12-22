@@ -1,7 +1,6 @@
-using DSAExperimentation.Domain.Mathematics.Codes;
 using DSAExperimentation.Domain.Mathematics.Algebra.Rings;
 
-namespace DSAExperimentation.Algorithms.Codes;
+namespace DSAExperimentation.Domain.Mathematics.Codes;
 
 // Single-error syndrome decoding for a linear code: compute s = H r over the code's field using the
 // parity-check matrix, leave r unchanged when s = 0, otherwise find the column of H equal to s and
