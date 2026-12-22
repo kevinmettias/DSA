@@ -432,6 +432,9 @@ DSAExperimentation.Algorithms.LinearAlgebra.ModularLinearSystem`1	requires	DSAEx
 DSAExperimentation.Algorithms.LinearAlgebra.ResidueRingLinearSystem`1	requires	DSAExperimentation.Domain.Mathematics.Modular.IModulus	Declared	declaration: generic constraint
 DSAExperimentation.Algorithms.LinearAlgebra.ResidueRingLinearSystem`1+Diagonalization	requires	DSAExperimentation.Domain.Mathematics.Modular.IModulus	Declared	declaration: generic constraint
 DSAExperimentation.Algorithms.LinearAlgebra.ResidueRingLinearSystem`1+Move	requires	DSAExperimentation.Domain.Mathematics.Modular.IModulus	Declared	declaration: generic constraint
+DSAExperimentation.Algorithms.LinearAlgebra.SimplicialChainComplex`1	implements	DSAExperimentation.Domain.Mathematics.Algebra.Homology.IChainComplex`1	Declared	declaration: implemented interface
+DSAExperimentation.Algorithms.LinearAlgebra.SimplicialChainComplex`1	requires	DSAExperimentation.Domain.Mathematics.Modular.IModulus	Declared	declaration: generic constraint
+DSAExperimentation.Algorithms.LinearAlgebra.SimplicialHomology	requires	DSAExperimentation.Domain.Mathematics.Modular.IPrimeModulus	Declared	declaration: generic constraint
 DSAExperimentation.Algorithms.NumberTheory.FactorialTable`1	requires	DSAExperimentation.Domain.Mathematics.Modular.IPrimeModulus	Declared	declaration: generic constraint
 DSAExperimentation.Algorithms.NumberTheory.GcdOperation`1	implements	DSAExperimentation.Domain.Mathematics.Algebra.Monoids.ICommutativeMonoid`1	Declared	declaration: implemented interface
 DSAExperimentation.Algorithms.NumberTheory.GcdOperation`1	implements	DSAExperimentation.Domain.Mathematics.Algebra.Monoids.IIdempotentMonoid`1	Declared	declaration: implemented interface
@@ -4370,6 +4373,7 @@ DSAExperimentation.Domain.Mathematics.Algebra.Groups.SymmetricGroupThreeAlgebra`
 DSAExperimentation.Domain.Mathematics.Algebra.Groups.SymmetricGroupThreeAlgebra`1	requires	DSAExperimentation.Domain.Mathematics.Algebra.Rings.IField`1	Declared	declaration: generic constraint
 DSAExperimentation.Domain.Mathematics.Algebra.Harmonic.FiniteFourier	requires	DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.IAbelianGroup`1	Declared	declaration: generic constraint
 DSAExperimentation.Domain.Mathematics.Algebra.Harmonic.FiniteFourier	requires	DSAExperimentation.Domain.Mathematics.Algebra.Rings.IField`1	Declared	declaration: generic constraint
+DSAExperimentation.Domain.Mathematics.Algebra.Homology.FiniteSimplicialComplex	implements	DSAExperimentation.Domain.Mathematics.Algebra.Homology.ISimplicialComplex	Declared	declaration: implemented interface
 DSAExperimentation.Domain.Mathematics.Algebra.Lattices.IBooleanAlgebra`1	implements	DSAExperimentation.Domain.Mathematics.Algebra.Lattices.IDistributiveLattice`1	Declared	declaration: implemented interface
 DSAExperimentation.Domain.Mathematics.Algebra.Lattices.IBooleanAlgebra`1	implements	DSAExperimentation.Domain.Mathematics.Algebra.Lattices.ILattice`1	Declared	declaration: implemented interface
 DSAExperimentation.Domain.Mathematics.Algebra.Lattices.ICompleteLattice`1	implements	DSAExperimentation.Domain.Mathematics.Algebra.Lattices.ILattice`1	Declared	declaration: implemented interface

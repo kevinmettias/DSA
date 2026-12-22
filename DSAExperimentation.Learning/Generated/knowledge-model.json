@@ -3360,6 +3360,27 @@
       "source": "declaration: generic constraint"
     },
     {
+      "from": "DSAExperimentation.Algorithms.LinearAlgebra.SimplicialChainComplex\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Homology.IChainComplex\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Algorithms.LinearAlgebra.SimplicialChainComplex\u00601",
+      "kind": "requires",
+      "to": "DSAExperimentation.Domain.Mathematics.Modular.IModulus",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Algorithms.LinearAlgebra.SimplicialHomology",
+      "kind": "requires",
+      "to": "DSAExperimentation.Domain.Mathematics.Modular.IPrimeModulus",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
       "from": "DSAExperimentation.Algorithms.NumberTheory.FactorialTable\u00601",
       "kind": "requires",
       "to": "DSAExperimentation.Domain.Mathematics.Modular.IPrimeModulus",
@@ -30924,6 +30945,13 @@
       "to": "DSAExperimentation.Domain.Mathematics.Algebra.Rings.IField\u00601",
       "evidence": "Declared",
       "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Homology.FiniteSimplicialComplex",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Homology.ISimplicialComplex",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
     },
     {
       "from": "DSAExperimentation.Domain.Mathematics.Algebra.Lattices.IBooleanAlgebra\u00601",
