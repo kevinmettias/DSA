@@ -1,6 +1,6 @@
 using DSAExperimentation.DataStructures.Capabilities.Spatial;
 
-namespace DSAExperimentation.Algorithms.Geometry;
+namespace DSAExperimentation.Domain.Mathematics.Geometry;
 
 // The consumer the range-counting contract is written for (program S): the placements of two people (LC 3025, find
 // the number of ways to place people I) where one stands at or left of and at or above the other and the rectangle

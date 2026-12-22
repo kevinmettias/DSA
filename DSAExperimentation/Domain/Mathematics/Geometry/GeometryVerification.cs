@@ -1,6 +1,5 @@
-using DSAExperimentation.Domain.Mathematics.Geometry;
 
-namespace DSAExperimentation.Algorithms.Geometry;
+namespace DSAExperimentation.Domain.Mathematics.Geometry;
 
 // Finite geometry law checks: a symplectic pairing's Darboux basis e_1,f_1,...,e_n,f_n satisfies
 // Ω(e_i,f_i)=1, all other pairings zero, and a finite incidence structure is a projective plane when

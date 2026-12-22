@@ -1,4 +1,4 @@
-using DSAExperimentation.Algorithms.Geometry;
+using DSAExperimentation.Domain.Mathematics.Geometry;
 
 namespace DSAExperimentation.LeetCode.Solutions.ErectTheFence;
 

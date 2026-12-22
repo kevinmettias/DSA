@@ -1,7 +1,6 @@
 using DSAExperimentation.DataStructures.Associative.Spatial;
-using DSAExperimentation.Domain.Mathematics.Geometry;
 
-namespace DSAExperimentation.Algorithms.Geometry;
+namespace DSAExperimentation.Domain.Mathematics.Geometry;
 
 // W16 convex collision geometry over ISupportShape: GJK closest-distance descent on the
 // Minkowski difference, EPA penetration refinement from the enclosing simplex, MPR agreement

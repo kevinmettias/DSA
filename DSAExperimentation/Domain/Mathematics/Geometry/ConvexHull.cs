@@ -1,7 +1,7 @@
 using DSAExperimentation.DataStructures.Sequences;
 using DSAExperimentation.Algorithms.Sequences.Sorting;
 
-namespace DSAExperimentation.Algorithms.Geometry;
+namespace DSAExperimentation.Domain.Mathematics.Geometry;
 
 // A point set's convex hull by Andrew's monotone chain: sort the points by (X, Y), then sweep them
 // left to right and back, popping every point that would make the chain turn right or run straight,

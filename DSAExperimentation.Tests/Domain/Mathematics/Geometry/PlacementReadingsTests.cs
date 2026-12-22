@@ -1,10 +1,10 @@
-using DSAExperimentation.Algorithms.Geometry;
+using DSAExperimentation.Domain.Mathematics.Geometry;
 using DSAExperimentation.DataStructures.Associative.Spatial;
 using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Spatial;
 using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests;
 using DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups;
 
-namespace DSAExperimentation.Tests.Algorithms.Geometry;
+namespace DSAExperimentation.Tests.Domain.Mathematics.Geometry;
 
 // LC 3025's three examples answered alike by four range counters: a diagonal line admits no placement, an
 // anti-diagonal admits each neighbouring pair, and people sharing a row or a column may span a line.

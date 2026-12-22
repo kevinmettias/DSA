@@ -1,8 +1,7 @@
-using DSAExperimentation.Algorithms.Geometry;
-using DSAExperimentation.DataStructures.Associative.Spatial;
 using DSAExperimentation.Domain.Mathematics.Geometry;
+using DSAExperimentation.DataStructures.Associative.Spatial;
 
-namespace DSAExperimentation.Tests.Algorithms.Geometry;
+namespace DSAExperimentation.Tests.Domain.Mathematics.Geometry;
 
 // W16 convex collision: GJK reports the schoolbook distance between two unit squares, GJK/EPA/MPR
 // agree on intersecting squares, and sweep-and-prune matches the dense O(n^2) overlap baseline.

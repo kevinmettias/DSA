@@ -1,6 +1,5 @@
-using DSAExperimentation.Domain.Mathematics.Geometry;
 
-namespace DSAExperimentation.Algorithms.Geometry;
+namespace DSAExperimentation.Domain.Mathematics.Geometry;
 
 // Planar Delaunay triangulation by the finite empty-circumcircle characterization: every
 // non-collinear triple whose circumcircle contains no other site strictly inside is a Delaunay
