@@ -17,7 +17,8 @@ public sealed class ManifoldLieGroupTests
             new(2, 1, 1, 2),
         ];
 
-        Assert.Equal(4, group.UnderlyingManifold.Dimension);
+        IManifold manifold = group.UnderlyingManifold;
+        Assert.Equal(4, manifold.Dimension);
 
         foreach (var sample in samples)
         {

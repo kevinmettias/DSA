@@ -32844,6 +32844,13 @@
       "source": "declaration: implemented interface"
     },
     {
+      "from": "DSAExperimentation.Domain.Mathematics.ModelTheory.FiniteSignature",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.ModelTheory.ISignature",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
       "from": "DSAExperimentation.Domain.Mathematics.ModelTheory.FiniteStructure",
       "kind": "implements",
       "to": "DSAExperimentation.Domain.Mathematics.ModelTheory.IStructure",

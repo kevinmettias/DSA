@@ -49,4 +49,12 @@ public sealed class ModelTheoryLawTests
         Assert.True(PresburgerElimination.ExistsSolution(0, 0));
         Assert.False(PresburgerElimination.ExistsSolution(0, 1));
     }
+
+    [Fact]
+    public void FiniteSignature_NamesItsRelations()
+    {
+        ISignature signature = new FiniteSignature("R", "S");
+
+        Assert.Equal(["R", "S"], signature.RelationNames);
+    }
 }

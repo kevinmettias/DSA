@@ -4644,6 +4644,7 @@ DSAExperimentation.Domain.Mathematics.Metrics.LInfinityNorm	implements	DSAExperi
 DSAExperimentation.Domain.Mathematics.ModelTheory.AndFormula	implements	DSAExperimentation.Domain.Mathematics.ModelTheory.IFormula	Declared	declaration: implemented interface
 DSAExperimentation.Domain.Mathematics.ModelTheory.ExistsFormula	implements	DSAExperimentation.Domain.Mathematics.ModelTheory.IFormula	Declared	declaration: implemented interface
 DSAExperimentation.Domain.Mathematics.ModelTheory.FiniteModelSatisfaction	implements	DSAExperimentation.Domain.Mathematics.ModelTheory.ISatisfaction	Declared	declaration: implemented interface
+DSAExperimentation.Domain.Mathematics.ModelTheory.FiniteSignature	implements	DSAExperimentation.Domain.Mathematics.ModelTheory.ISignature	Declared	declaration: implemented interface
 DSAExperimentation.Domain.Mathematics.ModelTheory.FiniteStructure	implements	DSAExperimentation.Domain.Mathematics.ModelTheory.IStructure	Declared	declaration: implemented interface
 DSAExperimentation.Domain.Mathematics.ModelTheory.ForAllFormula	implements	DSAExperimentation.Domain.Mathematics.ModelTheory.IFormula	Declared	declaration: implemented interface
 DSAExperimentation.Domain.Mathematics.ModelTheory.IInstitution`5	requires	DSAExperimentation.Domain.Mathematics.Categories.ICategory`2	Declared	declaration: generic constraint
