@@ -13,6 +13,9 @@ public sealed class LibraryPreconditionDocumentationTests
         "precondition is unenforced",
         "precondition law",
         "precondition law, unchecked",
+        "precondition, unchecked",
+        "caller's precondition",
+        "precondition:",
     ];
 
     private static readonly Dictionary<string, string[]> ExpectedPreconditions = new(StringComparer.Ordinal)
@@ -79,6 +82,64 @@ public sealed class LibraryPreconditionDocumentationTests
             ["precondition like BinarySearch's sortedness", "no public method here mutates state"],
         ["DSAExperimentation/DataStructures/Sequences/Text/RollingHash.cs"] =
             ["unenforced precondition", "same shape as BinarySearch"],
+        ["DSAExperimentation/Algorithms/Graphs/Dags/Trees/Reducing/IBinaryOrderStrategy.cs"] =
+            ["BinaryTreeForm's slots", "caller's precondition for a"],
+        ["DSAExperimentation/Algorithms/Graphs/ShortestPaths/ShortestPath.DecreaseKey.cs"] =
+            ["non-negative weights are the caller's precondition"],
+        ["DSAExperimentation/Algorithms/Sequences/SlidingWindow/SlidingWindowSteps.cs"] =
+            ["states the monotonicity law", "caller's precondition"],
+        ["DSAExperimentation/DataStructures/Capabilities/Windows/IWindowAggregate.cs"] =
+            ["a precondition, unchecked", "after pushes at non-decreasing positions"],
+        ["DSAExperimentation/DataStructures/Graphs/Dags/IDagSuccessors.cs"] =
+            ["construction-preserved, validated, or the caller's precondition"],
+        ["DSAExperimentation/DataStructures/Graphs/Dags/IDagTopology.cs"] =
+            ["caller's precondition"],
+        ["DSAExperimentation/DataStructures/Graphs/Dags/Trees/Binary/Search/FindClosest.cs"] =
+            ["Precondition: root, if non-null, roots a validly BST-ordered tree"],
+        ["DSAExperimentation/DataStructures/Graphs/Dags/Trees/Binary/Search/Treap.cs"] =
+            ["adversarial priority stream could degrade it", "caller's precondition"],
+        ["DSAExperimentation/DataStructures/Graphs/Dags/Trees/Binary/SlotTreeAsRightToLeftBinaryTree.cs"] =
+            ["validated at construction", "caller's precondition for BinaryTreeNode nodes"],
+        ["DSAExperimentation/DataStructures/Graphs/Dags/Trees/IParentStep.cs"] =
+            ["this interface itself states only the caller's precondition"],
+        ["DSAExperimentation/DataStructures/Graphs/Dags/Trees/ITreeSuccessors.cs"] =
+            ["construction-preserved, validated, or the caller's precondition"],
+        ["DSAExperimentation/DataStructures/Graphs/Dags/Trees/Quad/QuadTreeGrid.cs"] =
+            ["Presumes what QuadTreeNode's own invariant promises", "caller's precondition"],
+        ["DSAExperimentation/DataStructures/Graphs/Dags/Trees/Quad/QuadTreeNode.cs"] =
+            ["by the caller's precondition, QuadTreeGrid presumes it"],
+        ["DSAExperimentation/DataStructures/Graphs/Dags/Trees/Quad/QuadTreeSuccessors.cs"] =
+            ["tree promise is trusted", "caller's precondition"],
+        ["DSAExperimentation/DataStructures/Graphs/Dags/Trees/RootedTreeTopology.cs"] =
+            ["claim is the caller's precondition"],
+        ["DSAExperimentation/DataStructures/Graphs/Dags/Trees/SlotTreeSuccessors.cs"] =
+            ["BinaryTreeForm's slots", "caller's precondition"],
+        ["DSAExperimentation/DataStructures/Graphs/Dags/Trees/StaticTreeSuccessors.cs"] =
+            ["validated, or the caller's precondition"],
+        ["DSAExperimentation/DataStructures/Graphs/Dags/Trees/Tries/BinarySlots.cs"] =
+            ["any other is the caller's precondition broken"],
+        ["DSAExperimentation/DataStructures/Graphs/Dags/Trees/Tries/BitTrie.cs"] =
+            ["Precondition: Count > 0", "shared with CountedBitTrie"],
+        ["DSAExperimentation/DataStructures/Graphs/Dags/Trees/Tries/CountedBitTrie.cs"] =
+            ["Precondition: Count > 0", "shared with BitTrie"],
+        ["DSAExperimentation/DataStructures/Graphs/Dags/Trees/Tries/ILetteredTrieChildStore.cs"] =
+            ["caller's precondition to keep"],
+        ["DSAExperimentation/DataStructures/Graphs/Dags/Trees/Tries/MaxXorWalk.cs"] =
+            ["Precondition: the root holds a value", "walk holds one (see the precondition)"],
+        ["DSAExperimentation/DataStructures/Graphs/Dags/Trees/Tries/PooledCountedBitTrie.cs"] =
+            ["Precondition: Count > 0", "node's count is the sum of its children's"],
+        ["DSAExperimentation/DataStructures/Graphs/Dags/Trees/Tries/TwoFieldBitTrie.cs"] =
+            ["Precondition: Count > 0", "Every Insert walks all 32 levels"],
+        ["DSAExperimentation/DataStructures/Graphs/IDenseVertices.cs"] =
+            ["a vertex outside the universe is the caller's precondition"],
+        ["DSAExperimentation/DataStructures/Graphs/Properties/DenseVertexMap.cs"] =
+            ["A vertex outside the universe is the caller's precondition"],
+        ["DSAExperimentation/DataStructures/Graphs/Properties/DenseVertexSet.cs"] =
+            ["the universe is the caller's precondition"],
+        ["DSAExperimentation/Domain/Mathematics/Algebra/Semirings/FloatingMinPlus.cs"] =
+            ["NaN is the caller's precondition violation, unchecked", "NaN stays the caller's precondition"],
+        ["DSAExperimentation/Domain/Mathematics/Algebra/Semirings/MaxTimes.cs"] =
+            ["outside that range is the caller's precondition violation"],
     };
 
     [Fact]
