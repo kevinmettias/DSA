@@ -3,6 +3,8 @@ using DSAExperimentation.Learning.Concepts;
 using DSAExperimentation.Learning.Evidence;
 using DSAExperimentation.Learning.Index;
 using DSAExperimentation.Learning.Model;
+using System.Text.RegularExpressions;
+
 using DSAExperimentation.Learning.Pages;
 
 namespace DSAExperimentation.Learning.Tests;
@@ -183,6 +185,44 @@ public sealed class EvidencePageTests
                 if (!content.Contains(link, StringComparison.Ordinal))
                 {
                     findings.Add($"{concept.Name} omits the evidence link {link}.");
+                }
+            }
+        }
+
+        Assert.True(findings.Count == 0, string.Join(Environment.NewLine, findings));
+    }
+
+    [Fact]
+    public void EveryEvidenceAnchor_IsUniqueAndResolvesFromGeneratedEvidenceLinks()
+    {
+        var reports = EvidenceModel.Reports(Baseline.Value);
+        var anchors = new HashSet<string>(StringComparer.Ordinal);
+        var findings = new List<string>();
+
+        foreach (var report in reports)
+        {
+            var anchor = EvidencePage.AnchorOf(report);
+            if (string.IsNullOrWhiteSpace(anchor))
+            {
+                findings.Add($"{report.ShortName} has an empty evidence anchor.");
+                continue;
+            }
+
+            if (!anchors.Add(anchor))
+            {
+                findings.Add($"{report.ShortName} duplicates evidence anchor `{anchor}`.");
+            }
+        }
+
+        var evidenceLink = new Regex(@"\]\(\.\./Evidence/README\.md#(?<anchor>[^)\s]+)\)", RegexOptions.Compiled);
+        foreach (var page in ConceptPages.Render())
+        {
+            foreach (Match match in evidenceLink.Matches(page.Content))
+            {
+                var anchor = match.Groups["anchor"].Value;
+                if (!anchors.Contains(anchor))
+                {
+                    findings.Add($"{page.RelativePath} links missing evidence anchor `{anchor}`.");
                 }
             }
         }
