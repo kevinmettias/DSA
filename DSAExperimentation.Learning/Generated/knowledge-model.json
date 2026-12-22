@@ -30513,6 +30513,62 @@
       "source": "declaration: generic constraint"
     },
     {
+      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Groups.SymmetricGroupThreeAlgebra\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Groups.IGroupAlgebra\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Groups.SymmetricGroupThreeAlgebra\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.IAbelianGroup\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Groups.SymmetricGroupThreeAlgebra\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.IGroup\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Groups.SymmetricGroupThreeAlgebra\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.ICommutativeMonoid\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Groups.SymmetricGroupThreeAlgebra\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.IMonoid\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Groups.SymmetricGroupThreeAlgebra\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.ISemigroup\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Groups.SymmetricGroupThreeAlgebra\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Rings.IRing\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Groups.SymmetricGroupThreeAlgebra\u00601",
+      "kind": "requires",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Rings.IField\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
       "from": "DSAExperimentation.Domain.Mathematics.Algebra.Harmonic.FiniteFourier",
       "kind": "requires",
       "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.IAbelianGroup\u00601",
