@@ -32382,6 +32382,13 @@
       "source": "declaration: implemented interface"
     },
     {
+      "from": "DSAExperimentation.Domain.Mathematics.Categories.NaturalNumberTwoCategory",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Categories.ITwoCategory\u00603",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
       "from": "DSAExperimentation.Domain.Mathematics.Categories.OptionMonad\u00601",
       "kind": "implements",
       "to": "DSAExperimentation.Domain.Mathematics.Categories.IMonad\u00602",

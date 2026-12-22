@@ -4578,6 +4578,7 @@ DSAExperimentation.Domain.Mathematics.Categories.IMonoidalCategory`2	implements	
 DSAExperimentation.Domain.Mathematics.Categories.MonoidCategory`2	implements	DSAExperimentation.Domain.Mathematics.Categories.ICategory`2	Declared	declaration: implemented interface
 DSAExperimentation.Domain.Mathematics.Categories.MonoidCategory`2	requires	DSAExperimentation.Domain.Mathematics.Algebra.Monoids.IMonoid`1	Declared	declaration: generic constraint
 DSAExperimentation.Domain.Mathematics.Categories.MonoidTheory	implements	DSAExperimentation.Domain.Mathematics.Categories.ILawvereTheory	Declared	declaration: implemented interface
+DSAExperimentation.Domain.Mathematics.Categories.NaturalNumberTwoCategory	implements	DSAExperimentation.Domain.Mathematics.Categories.ITwoCategory`3	Declared	declaration: implemented interface
 DSAExperimentation.Domain.Mathematics.Categories.OptionMonad`1	implements	DSAExperimentation.Domain.Mathematics.Categories.IMonad`2	Declared	declaration: implemented interface
 DSAExperimentation.Domain.Mathematics.Codes.HammingCode	implements	DSAExperimentation.Domain.Mathematics.Codes.ILinearCode`2	Declared	declaration: implemented interface
 DSAExperimentation.Domain.Mathematics.Codes.ILinearCode`2	requires	DSAExperimentation.Domain.Mathematics.Algebra.Rings.IField`1	Declared	declaration: generic constraint
