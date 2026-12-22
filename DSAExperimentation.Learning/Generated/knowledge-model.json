@@ -32578,6 +32578,13 @@
       "source": "declaration: implemented interface"
     },
     {
+      "from": "DSAExperimentation.Domain.Mathematics.Geometry.EuclideanManifold",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Geometry.IManifold",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
       "from": "DSAExperimentation.Domain.Mathematics.Geometry.FaceInclusionOrder",
       "kind": "implements",
       "to": "DSAExperimentation.Domain.Mathematics.Order.IPartialOrder\u00601",
@@ -32595,6 +32602,13 @@
       "from": "DSAExperimentation.Domain.Mathematics.Geometry.FanoProjectivePlane",
       "kind": "implements",
       "to": "DSAExperimentation.Domain.Mathematics.Geometry.IProjectiveSpace\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Geometry.Gl2RealLieGroup",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Geometry.ILieGroup\u00601",
       "evidence": "Declared",
       "source": "declaration: implemented interface"
     },
