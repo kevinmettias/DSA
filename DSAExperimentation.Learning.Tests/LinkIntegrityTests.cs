@@ -16,6 +16,15 @@ public sealed partial class LinkIntegrityTests
         new(() => [.. ConceptPages.Render(), .. ProblemPages.Render(), .. StudyPages.Render()]);
 
     [Fact]
+    public void EveryGeneratedPage_LinksTheRepositoryDocumentationMap()
+    {
+        var pages = Pages.Value;
+
+        Assert.NotEmpty(pages);
+        Assert.All(pages, page => Assert.Contains("[DOCUMENTS.md](", page.Content, StringComparison.Ordinal));
+    }
+
+    [Fact]
     public void EveryRelativeLink_ResolvesToAGeneratedPage()
     {
         var pages = Pages.Value;

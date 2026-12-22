@@ -427,7 +427,8 @@ internal static class ReferenceDocuments
                 item.Id, item.Label, "IMPROVEMENT-WORKLIST.md", item.Line))],
             HistoricalItems: [.. ItemsIn(root, "IMPROVEMENT-WORKLIST-HISTORY.md").Select(item => new WorklistItemEntry(
                 item.Id, item.Label, "IMPROVEMENT-WORKLIST-HISTORY.md", item.Line))],
-            Commands: [.. RegenerationCommands.Select(command => new CommandEntry(command.Task, command.Command))]);
+            Commands: [.. RegenerationCommands.Select(command => new CommandEntry(command.Task, command.Command))],
+            Routes: [.. QuickRoutes.Select(route => new RouteEntry(route.Topic, route.Route))]);
 
         return JsonSerializer.Serialize(model, JsonOptions).Replace("\r\n", "\n", StringComparison.Ordinal) + "\n";
     }
@@ -463,7 +464,8 @@ internal static class ReferenceDocuments
         IReadOnlyList<SectionEntry> Sections,
         IReadOnlyList<WorklistItemEntry> ActiveItems,
         IReadOnlyList<WorklistItemEntry> HistoricalItems,
-        IReadOnlyList<CommandEntry> Commands);
+        IReadOnlyList<CommandEntry> Commands,
+        IReadOnlyList<RouteEntry> Routes);
 
     private sealed record DocumentEntry(
         string Path,
@@ -484,6 +486,8 @@ internal static class ReferenceDocuments
     private sealed record WorklistItemEntry(string Id, string Label, string Path, int Line);
 
     private sealed record CommandEntry(string Task, string Command);
+
+    private sealed record RouteEntry(string Topic, string Route);
 
     private static int LineCount(string content) =>
         content.Count(character => character == '\n');

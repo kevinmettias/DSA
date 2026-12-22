@@ -7419,5 +7419,47 @@
       "task": "full test suite",
       "command": "dotnet test DSA.slnx"
     }
+  ],
+  "routes": [
+    {
+      "topic": "a rule, law or invariant",
+      "route": "[ARCHITECTURE.md](ARCHITECTURE.md) (section map: [ARCHITECTURE-REFERENCE.md](ARCHITECTURE-REFERENCE.md))"
+    },
+    {
+      "topic": "why a rule exists or how it changed",
+      "route": "[ARCHITECTURE-HISTORY.md](ARCHITECTURE-HISTORY.md) and [ARCHITECTURE-RATIONALE.md](ARCHITECTURE-RATIONALE.md)"
+    },
+    {
+      "topic": "measurements or generated-code evidence",
+      "route": "[ARCHITECTURE-EVIDENCE.md](ARCHITECTURE-EVIDENCE.md) and [measurement evidence](DSAExperimentation.Learning/Generated/Evidence/README.md)"
+    },
+    {
+      "topic": "a representation decision",
+      "route": "[ARCHITECTURE-REPRESENTATIONS.md](ARCHITECTURE-REPRESENTATIONS.md)"
+    },
+    {
+      "topic": "a worked example",
+      "route": "[ARCHITECTURE-EXAMPLES.md](ARCHITECTURE-EXAMPLES.md)"
+    },
+    {
+      "topic": "current work, questions or item ids",
+      "route": "[IMPROVEMENT-WORKLIST.md](IMPROVEMENT-WORKLIST.md) (index: [IMPROVEMENT-WORKLIST-REFERENCE.md](IMPROVEMENT-WORKLIST-REFERENCE.md))"
+    },
+    {
+      "topic": "a problem to study",
+      "route": "[problem index](DSAExperimentation.Learning/Generated/Problems/README.md)"
+    },
+    {
+      "topic": "a concept to study",
+      "route": "[concept index](DSAExperimentation.Learning/Generated/README.md)"
+    },
+    {
+      "topic": "machine-readable graph and concepts",
+      "route": "[knowledge-model.json](DSAExperimentation.Learning/Generated/knowledge-model.json)"
+    },
+    {
+      "topic": "machine-readable documentation map",
+      "route": "[DOCUMENTATION-INDEX.json](DOCUMENTATION-INDEX.json)"
+    }
   ]
 }

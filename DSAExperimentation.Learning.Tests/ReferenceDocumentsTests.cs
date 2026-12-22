@@ -162,6 +162,7 @@ public sealed class ReferenceDocumentsTests
         Assert.Contains(entry.GetProperty("activeItems").EnumerateArray(), item => item.GetProperty("id").GetString() == "L1");
         Assert.Contains(entry.GetProperty("historicalItems").EnumerateArray(), item => item.GetProperty("id").GetString() == "P0.1");
         Assert.Contains(entry.GetProperty("commands").EnumerateArray(), command => command.GetProperty("command").GetString() == ReferenceDocuments.RefreshCommand);
+        Assert.Contains(entry.GetProperty("routes").EnumerateArray(), route => route.GetProperty("topic").GetString() == "a rule, law or invariant");
     }
 
     [Fact]
@@ -174,6 +175,17 @@ public sealed class ReferenceDocumentsTests
         Assert.Contains("## Regeneration commands", documents, StringComparison.Ordinal);
         Assert.Contains($"- repository documentation references and index: `{ReferenceDocuments.RefreshCommand}`", documents, StringComparison.Ordinal);
         Assert.Contains("- full test suite: `dotnet test DSA.slnx`", documents, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void EveryAuthoredNavigationDocument_LinksTheDocumentationMap()
+    {
+        var root = TestRepository.Root();
+
+        foreach (var file in ArchitectureFiles.Concat(WorklistFiles).Concat(["README.md", "AGENTS.md"]))
+        {
+            Assert.Contains("[DOCUMENTS.md](DOCUMENTS.md)", Normalized(File.ReadAllText(Path.Combine(root, file))), StringComparison.Ordinal);
+        }
     }
 
     [Fact]
