@@ -44,6 +44,20 @@
       ]
     },
     {
+      "id": "DSAExperimentation.Learning.Concepts.BisectionSearch",
+      "title": "Binary search",
+      "families": [
+        "OrderingAndSelection"
+      ]
+    },
+    {
+      "id": "DSAExperimentation.Learning.Concepts.BoundedIntegerArithmetic",
+      "title": "Bounded integer arithmetic",
+      "families": [
+        "NumericAndRandomizedComputation"
+      ]
+    },
+    {
       "id": "DSAExperimentation.Learning.Concepts.BoundedOptimization",
       "title": "Bounded optimization",
       "families": [
@@ -55,6 +69,20 @@
       "title": "Candidate dominance",
       "families": [
         "CandidateDominance"
+      ]
+    },
+    {
+      "id": "DSAExperimentation.Learning.Concepts.CharacterSequenceScanning",
+      "title": "Character-sequence scanning",
+      "families": [
+        "SimulationAndText"
+      ]
+    },
+    {
+      "id": "DSAExperimentation.Learning.Concepts.ComparisonSorting",
+      "title": "Comparison sorting",
+      "families": [
+        "OrderingAndSelection"
       ]
     },
     {
@@ -87,6 +115,13 @@
       ]
     },
     {
+      "id": "DSAExperimentation.Learning.Concepts.GeometricComputation",
+      "title": "Geometric computation",
+      "families": [
+        "StructuredDataManipulation"
+      ]
+    },
+    {
       "id": "DSAExperimentation.Learning.Concepts.GraphFold",
       "title": "Graph fold",
       "families": [
@@ -95,10 +130,38 @@
       ]
     },
     {
+      "id": "DSAExperimentation.Learning.Concepts.GridTraversal",
+      "title": "Grid traversal",
+      "families": [
+        "StructuredDataManipulation"
+      ]
+    },
+    {
+      "id": "DSAExperimentation.Learning.Concepts.HashBackedLookup",
+      "title": "Hash-backed lookup",
+      "families": [
+        "StructuredDataManipulation"
+      ]
+    },
+    {
       "id": "DSAExperimentation.Learning.Concepts.ImpartialGameValue",
       "title": "Impartial game value",
       "families": [
         "AdversarialSearch"
+      ]
+    },
+    {
+      "id": "DSAExperimentation.Learning.Concepts.LinearSequenceScan",
+      "title": "Linear sequence scan",
+      "families": [
+        "SequenceScanning"
+      ]
+    },
+    {
+      "id": "DSAExperimentation.Learning.Concepts.LinkedListTraversal",
+      "title": "Linked-list traversal",
+      "families": [
+        "StructuredDataManipulation"
       ]
     },
     {
@@ -137,10 +200,24 @@
       ]
     },
     {
+      "id": "DSAExperimentation.Learning.Concepts.PairCancellation",
+      "title": "Pair cancellation",
+      "families": [
+        "SequenceScanning"
+      ]
+    },
+    {
       "id": "DSAExperimentation.Learning.Concepts.PartitionMaintenance",
       "title": "Equivalence partition",
       "families": [
         "EquivalenceRelations"
+      ]
+    },
+    {
+      "id": "DSAExperimentation.Learning.Concepts.PrefixAccumulation",
+      "title": "Running prefix accumulation",
+      "families": [
+        "SequenceScanning"
       ]
     },
     {
@@ -162,6 +239,13 @@
       "title": "Priority queue",
       "families": [
         "FrontierExploration"
+      ]
+    },
+    {
+      "id": "DSAExperimentation.Learning.Concepts.RandomizedSampling",
+      "title": "Randomized sampling",
+      "families": [
+        "NumericAndRandomizedComputation"
       ]
     },
     {
@@ -201,6 +285,48 @@
       ]
     },
     {
+      "id": "DSAExperimentation.Learning.Concepts.SortedGreedySelection",
+      "title": "Sorted greedy selection",
+      "families": [
+        "OrderingAndSelection"
+      ]
+    },
+    {
+      "id": "DSAExperimentation.Learning.Concepts.SortedTwoPointer",
+      "title": "Sorted two-pointer convergence",
+      "families": [
+        "SequenceScanning"
+      ]
+    },
+    {
+      "id": "DSAExperimentation.Learning.Concepts.StackCollisionResolution",
+      "title": "Stack collision resolution",
+      "families": [
+        "SequenceScanning"
+      ]
+    },
+    {
+      "id": "DSAExperimentation.Learning.Concepts.StateMachineSimulation",
+      "title": "State-machine simulation",
+      "families": [
+        "SimulationAndText"
+      ]
+    },
+    {
+      "id": "DSAExperimentation.Learning.Concepts.StatefulDataStructure",
+      "title": "Stateful data-structure operations",
+      "families": [
+        "StructuredDataManipulation"
+      ]
+    },
+    {
+      "id": "DSAExperimentation.Learning.Concepts.SuffixExtremumGreedy",
+      "title": "Suffix-extremum greedy cutting",
+      "families": [
+        "SequenceScanning"
+      ]
+    },
+    {
       "id": "DSAExperimentation.Learning.Concepts.SuffixTextIndex",
       "title": "Suffix text index",
       "families": [
@@ -212,6 +338,20 @@
       "title": "Tree fold",
       "families": [
         "RecursiveDecomposition"
+      ]
+    },
+    {
+      "id": "DSAExperimentation.Learning.Concepts.TreePathTraversal",
+      "title": "Tree path traversal",
+      "families": [
+        "StructuredDataManipulation"
+      ]
+    },
+    {
+      "id": "DSAExperimentation.Learning.Concepts.TwoLargestBoundGain",
+      "title": "Two-largest blocking-bound gain",
+      "families": [
+        "SequenceScanning"
       ]
     }
   ],

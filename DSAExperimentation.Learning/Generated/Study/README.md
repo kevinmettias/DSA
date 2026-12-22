@@ -28,3 +28,8 @@ up.
 - [Recursive decomposition](path-recursive-decomposition.md) - [blind](blind-recursive-decomposition.md), [key](blind-recursive-decomposition-key.md)
 - [State-space optimization](path-state-space-optimization.md) - [blind](blind-state-space-optimization.md), [key](blind-state-space-optimization-key.md)
 - [Adversarial search](path-adversarial-search.md) - [blind](blind-adversarial-search.md), [key](blind-adversarial-search-key.md)
+- [Sequence scanning](path-sequence-scanning.md) - [blind](blind-sequence-scanning.md), [key](blind-sequence-scanning-key.md)
+- [Ordering and selection](path-ordering-and-selection.md) - [blind](blind-ordering-and-selection.md), [key](blind-ordering-and-selection-key.md)
+- [Structured data manipulation](path-structured-data-manipulation.md) - [blind](blind-structured-data-manipulation.md), [key](blind-structured-data-manipulation-key.md)
+- [Numeric and randomized computation](path-numeric-and-randomized-computation.md) - [blind](blind-numeric-and-randomized-computation.md), [key](blind-numeric-and-randomized-computation-key.md)
+- [Simulation and text](path-simulation-and-text.md) - [blind](blind-simulation-and-text.md), [key](blind-simulation-and-text-key.md)

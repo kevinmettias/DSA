@@ -61,6 +61,31 @@ The log `DSAExperimentation.Learning/Practice/log.tsv` records model naming, inv
 - attempts: 0
 - no attempts recorded
 
+### [Sequence scanning](path-sequence-scanning.md)
+
+- attempts: 0
+- no attempts recorded
+
+### [Ordering and selection](path-ordering-and-selection.md)
+
+- attempts: 0
+- no attempts recorded
+
+### [Structured data manipulation](path-structured-data-manipulation.md)
+
+- attempts: 0
+- no attempts recorded
+
+### [Numeric and randomized computation](path-numeric-and-randomized-computation.md)
+
+- attempts: 0
+- no attempts recorded
+
+### [Simulation and text](path-simulation-and-text.md)
+
+- attempts: 0
+- no attempts recorded
+
 ## By concept
 
 ### [Adversarial search](../Concepts/AdversarialSearch.md)
@@ -88,7 +113,17 @@ The log `DSAExperimentation.Learning/Practice/log.tsv` records model naming, inv
 - attempts: 0
 - no attempts recorded
 
+### [Binary search](../Concepts/BisectionSearch.md)
+
+- attempts: 0
+- no attempts recorded
+
 ### [Binary-tree fold](../Concepts/BinaryTreeFold.md)
+
+- attempts: 0
+- no attempts recorded
+
+### [Bounded integer arithmetic](../Concepts/BoundedIntegerArithmetic.md)
 
 - attempts: 0
 - no attempts recorded
@@ -99,6 +134,16 @@ The log `DSAExperimentation.Learning/Practice/log.tsv` records model naming, inv
 - no attempts recorded
 
 ### [Candidate dominance](../Concepts/CandidateDominance.md)
+
+- attempts: 0
+- no attempts recorded
+
+### [Character-sequence scanning](../Concepts/CharacterSequenceScanning.md)
+
+- attempts: 0
+- no attempts recorded
+
+### [Comparison sorting](../Concepts/ComparisonSorting.md)
 
 - attempts: 0
 - no attempts recorded
@@ -133,12 +178,37 @@ The log `DSAExperimentation.Learning/Practice/log.tsv` records model naming, inv
 - attempts: 0
 - no attempts recorded
 
+### [Geometric computation](../Concepts/GeometricComputation.md)
+
+- attempts: 0
+- no attempts recorded
+
 ### [Graph fold](../Concepts/GraphFold.md)
 
 - attempts: 0
 - no attempts recorded
 
+### [Grid traversal](../Concepts/GridTraversal.md)
+
+- attempts: 0
+- no attempts recorded
+
+### [Hash-backed lookup](../Concepts/HashBackedLookup.md)
+
+- attempts: 0
+- no attempts recorded
+
 ### [Impartial game value](../Concepts/ImpartialGameValue.md)
+
+- attempts: 0
+- no attempts recorded
+
+### [Linear sequence scan](../Concepts/LinearSequenceScan.md)
+
+- attempts: 0
+- no attempts recorded
+
+### [Linked-list traversal](../Concepts/LinkedListTraversal.md)
 
 - attempts: 0
 - no attempts recorded
@@ -163,6 +233,11 @@ The log `DSAExperimentation.Learning/Practice/log.tsv` records model naming, inv
 - attempts: 0
 - no attempts recorded
 
+### [Pair cancellation](../Concepts/PairCancellation.md)
+
+- attempts: 0
+- no attempts recorded
+
 ### [Prefix difference](../Concepts/PrefixDifference.md)
 
 - attempts: 0
@@ -178,12 +253,22 @@ The log `DSAExperimentation.Learning/Practice/log.tsv` records model naming, inv
 - attempts: 0
 - no attempts recorded
 
+### [Randomized sampling](../Concepts/RandomizedSampling.md)
+
+- attempts: 0
+- no attempts recorded
+
 ### [Range aggregation](../Concepts/RangeAggregation.md)
 
 - attempts: 0
 - no attempts recorded
 
 ### [Retrograde analysis](../Concepts/RetrogradeAnalysis.md)
+
+- attempts: 0
+- no attempts recorded
+
+### [Running prefix accumulation](../Concepts/PrefixAccumulation.md)
 
 - attempts: 0
 - no attempts recorded
@@ -198,6 +283,31 @@ The log `DSAExperimentation.Learning/Practice/log.tsv` records model naming, inv
 - attempts: 0
 - no attempts recorded
 
+### [Sorted greedy selection](../Concepts/SortedGreedySelection.md)
+
+- attempts: 0
+- no attempts recorded
+
+### [Sorted two-pointer convergence](../Concepts/SortedTwoPointer.md)
+
+- attempts: 0
+- no attempts recorded
+
+### [Stack collision resolution](../Concepts/StackCollisionResolution.md)
+
+- attempts: 0
+- no attempts recorded
+
+### [State-machine simulation](../Concepts/StateMachineSimulation.md)
+
+- attempts: 0
+- no attempts recorded
+
+### [Stateful data-structure operations](../Concepts/StatefulDataStructure.md)
+
+- attempts: 0
+- no attempts recorded
+
 ### [Strongly connected components](../Concepts/MutualReachabilityComponents.md)
 
 - attempts: 0
@@ -208,7 +318,22 @@ The log `DSAExperimentation.Learning/Practice/log.tsv` records model naming, inv
 - attempts: 0
 - no attempts recorded
 
+### [Suffix-extremum greedy cutting](../Concepts/SuffixExtremumGreedy.md)
+
+- attempts: 0
+- no attempts recorded
+
 ### [Tree fold](../Concepts/TreeFold.md)
+
+- attempts: 0
+- no attempts recorded
+
+### [Tree path traversal](../Concepts/TreePathTraversal.md)
+
+- attempts: 0
+- no attempts recorded
+
+### [Two-largest blocking-bound gain](../Concepts/TwoLargestBoundGain.md)
 
 - attempts: 0
 - no attempts recorded

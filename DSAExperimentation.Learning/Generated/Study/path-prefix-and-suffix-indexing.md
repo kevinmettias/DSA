@@ -67,77 +67,6 @@ structure it uses.
 
 ## [Suffix text index](../Concepts/SuffixTextIndex.md)
 
-### Backspace replay comparison
-
-- [Backspace String Compare](https://leetcode.com/problems/backspace-string-compare/) · [study page](../Problems/backspace-string-compare.md)
-
-### Bijective character mapping
-
-- [Isomorphic Strings](https://leetcode.com/problems/isomorphic-strings/) · [study page](../Problems/isomorphic-strings.md)
-
-### Camel-case subsequence match
-
-- [Camelcase Matching](https://leetcode.com/problems/camelcase-matching/) · [study page](../Problems/camelcase-matching.md)
-
-### Character-count signature
-
-- [First Unique Character in a String](https://leetcode.com/problems/first-unique-character-in-a-string/) · [study page](../Problems/first-unique-character-in-a-string.md)
-- [Group Anagrams](https://leetcode.com/problems/group-anagrams/) · [study page](../Problems/group-anagrams.md)
-- [Valid Anagram](https://leetcode.com/problems/valid-anagram/) · [study page](../Problems/valid-anagram.md)
-
-### Character-split divide and conquer
-
-- [Longest Nice Substring](https://leetcode.com/problems/longest-nice-substring/) · [study page](../Problems/longest-nice-substring.md)
-- [Longest Substring with At Least K Repeating Characters](https://leetcode.com/problems/longest-substring-with-at-least-k-repeating-characters/) · [study page](../Problems/longest-substring-with-at-least-k-repeating-characters.md)
-
-### Column digit product
-
-- [Multiply Strings](https://leetcode.com/problems/multiply-strings/) · [study page](../Problems/multiply-strings.md)
-
-### Complex-pair product parse
-
-- [Complex Number Multiplication](https://leetcode.com/problems/complex-number-multiplication/) · [study page](../Problems/complex-number-multiplication.md)
-
-### Composite key-set validation
-
-- [Valid Sudoku](https://leetcode.com/problems/valid-sudoku/) · [study page](../Problems/valid-sudoku.md)
-
-### Compressed suffix trie
-
-- none
-
-### Incremental target-prefix sequence
-
-- [Find the Sequence of Strings Appeared on the Screen](https://leetcode.com/problems/find-the-sequence-of-strings-appeared-on-the-screen/) · [study page](../Problems/find-the-sequence-of-strings-appeared-on-the-screen.md)
-
-### Letter-set mask index
-
-- [Maximum Product of Word Lengths](https://leetcode.com/problems/maximum-product-of-word-lengths/) · [study page](../Problems/maximum-product-of-word-lengths.md)
-
-### Linear expression parse
-
-- [Solve the Equation](https://leetcode.com/problems/solve-the-equation/) · [study page](../Problems/solve-the-equation.md)
-
-### Mapped word frequency index
-
-- [Encrypt and Decrypt Strings](https://leetcode.com/problems/encrypt-and-decrypt-strings/) · [study page](../Problems/encrypt-and-decrypt-strings.md)
-
-### Minimal automaton
-
-- none
-
-### Multinomial frequency signature
-
-- [Count Anagrams](https://leetcode.com/problems/count-anagrams/) · [study page](../Problems/count-anagrams.md)
-
-### Palindrome greedy swaps
-
-- [Minimum Number of Moves to Make Palindrome](https://leetcode.com/problems/minimum-number-of-moves-to-make-palindrome/) · [study page](../Problems/minimum-number-of-moves-to-make-palindrome.md)
-
-### Palindrome half mirror
-
-- [Smallest Palindromic Rearrangement I](https://leetcode.com/problems/smallest-palindromic-rearrangement-i/) · [study page](../Problems/smallest-palindromic-rearrangement-i.md)
-
 ### Palindrome radii
 
 - [Longest Palindromic Substring](https://leetcode.com/problems/longest-palindromic-substring/) · [study page](../Problems/longest-palindromic-substring.md)
@@ -160,18 +89,6 @@ structure it uses.
 - [String Matching in an Array](https://leetcode.com/problems/string-matching-in-an-array/) · [study page](../Problems/string-matching-in-an-array.md)
 - [Substring Matching Pattern](https://leetcode.com/problems/substring-matching-pattern/) · [study page](../Problems/substring-matching-pattern.md)
 
-### Prefix-suffix pair index
-
-- [Prefix and Suffix Search](https://leetcode.com/problems/prefix-and-suffix-search/) · [study page](../Problems/prefix-and-suffix-search.md)
-
-### Replacement pair matching
-
-- [Match Substring After Replacement](https://leetcode.com/problems/match-substring-after-replacement/) · [study page](../Problems/match-substring-after-replacement.md)
-
-### Reversed-prefix replay
-
-- [Faulty Keyboard](https://leetcode.com/problems/faulty-keyboard/) · [study page](../Problems/faulty-keyboard.md)
-
 ### Reversed word trie
 
 - [Longest Common Suffix Queries](https://leetcode.com/problems/longest-common-suffix-queries/) · [study page](../Problems/longest-common-suffix-queries.md)
@@ -187,31 +104,11 @@ structure it uses.
 - [Longest Chunked Palindrome Decomposition](https://leetcode.com/problems/longest-chunked-palindrome-decomposition/) · [study page](../Problems/longest-chunked-palindrome-decomposition.md)
 - [Maximum Deletions on a String](https://leetcode.com/problems/maximum-deletions-on-a-string/) · [study page](../Problems/maximum-deletions-on-a-string.md)
 
-### Short-scale word composition
-
-- [Integer to English Words](https://leetcode.com/problems/integer-to-english-words/) · [study page](../Problems/integer-to-english-words.md)
-
 ### Sorted suffixes
 
 - [Last Substring in Lexicographical Order](https://leetcode.com/problems/last-substring-in-lexicographical-order/) · [study page](../Problems/last-substring-in-lexicographical-order.md)
 - [Longest Duplicate Substring](https://leetcode.com/problems/longest-duplicate-substring/) · [study page](../Problems/longest-duplicate-substring.md)
 - [Orderly Queue](https://leetcode.com/problems/orderly-queue/) · [study page](../Problems/orderly-queue.md)
-
-### Subarray signature set
-
-- [K Divisible Elements Subarrays](https://leetcode.com/problems/k-divisible-elements-subarrays/) · [study page](../Problems/k-divisible-elements-subarrays.md)
-
-### Subsequence waiting buckets
-
-- [Number of Matching Subsequences](https://leetcode.com/problems/number-of-matching-subsequences/) · [study page](../Problems/number-of-matching-subsequences.md)
-
-### Token frequency scan
-
-- [Most Common Word](https://leetcode.com/problems/most-common-word/) · [study page](../Problems/most-common-word.md)
-
-### Vertical column read
-
-- [Print Words Vertically](https://leetcode.com/problems/print-words-vertically/) · [study page](../Problems/print-words-vertically.md)
 
 ### Z-function prefix match
 

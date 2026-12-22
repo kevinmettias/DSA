@@ -82,6 +82,11 @@ public sealed partial class ConceptTests
                 "RecursiveDecomposition",
                 "StateSpaceOptimization",
                 "AdversarialSearch",
+                "SequenceScanning",
+                "OrderingAndSelection",
+                "StructuredDataManipulation",
+                "NumericAndRandomizedComputation",
+                "SimulationAndText",
             ],
             Enum.GetNames<ConceptFamily>());
 

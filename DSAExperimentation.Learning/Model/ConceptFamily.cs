@@ -16,4 +16,9 @@ internal enum ConceptFamily
     RecursiveDecomposition,
     StateSpaceOptimization,
     AdversarialSearch,
+    SequenceScanning,
+    OrderingAndSelection,
+    StructuredDataManipulation,
+    NumericAndRandomizedComputation,
+    SimulationAndText,
 }

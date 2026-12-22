@@ -255,108 +255,6 @@ strategies whose code reaches it, or both.
 
 ## Problems
 
-### Backspace replay comparison
-
-- **[Backspace String Compare](../Problems/backspace-string-compare.md)** (`backspace-string-compare`)
-  - constraints: 1 <= s.length, t.length <= 200; s and t only contain lowercase letters and '#' characters.
-  - `IsTypedTextEqualByStackReplay` [no role] — judged 92, differential 0, execution only 0, not applicable 0, skipped 17, failed 0
-
-### Bijective character mapping
-
-- **[Isomorphic Strings](../Problems/isomorphic-strings.md)** (`isomorphic-strings`)
-  - constraints: 1 <= s.length <= 5 * 10^4; t.length == s.length; s and t consist of any valid ascii character.
-  - `IsIsomorphicByHashMap` [no role] — judged 91, differential 3, execution only 0, not applicable 0, skipped 37, failed 0
-
-### Camel-case subsequence match
-
-- **[Camelcase Matching](../Problems/camelcase-matching.md)** (`camelcase-matching`)
-  - constraints: 1 <= pattern.length, queries.length <= 100; 1 <= queries[i].length <= 100; queries[i] and pattern consist of English letters.
-  - `CamelMatchByTwoPointerScan` [no role] — judged 103, differential 0, execution only 0, not applicable 0, skipped 11, failed 0
-
-### Character-count signature
-
-- **[First Unique Character in a String](../Problems/first-unique-character-in-a-string.md)** (`first-unique-character-in-a-string`)
-  - constraints: 1 <= s.length <= 10^5; s consists of only lowercase English letters.
-  - `FirstUniqCharByHashMapTwoPass` [no role] — judged 90, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
-
-- **[Group Anagrams](../Problems/group-anagrams.md)** (`group-anagrams`)
-  - constraints: 1 <= strs.length <= 10^4; 0 <= strs[i].length <= 100; strs[i] consists of lowercase English letters.
-  - `GroupByHashMap` [no role] — judged 69, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
-
-- **[Valid Anagram](../Problems/valid-anagram.md)** (`valid-anagram`)
-  - constraints: 1 <= s.length, t.length <= 5 * 10^4; s and t consist of lowercase English letters.
-  - `IsAnagramByHashMapFrequencyCount` [no role] — judged 104, differential 0, execution only 0, not applicable 0, skipped 3, failed 0
-
-### Character-split divide and conquer
-
-- **[Longest Nice Substring](../Problems/longest-nice-substring.md)** (`longest-nice-substring`)
-  - constraints: 1 <= s.length <= 100; s consists of uppercase and lowercase English letters.
-  - `FindLongestNiceSubstringByDivideAndConquer` [no role] — judged 122, differential 0, execution only 0, not applicable 0, skipped 30, failed 0
-
-- **[Longest Substring with At Least K Repeating Characters](../Problems/longest-substring-with-at-least-k-repeating-characters.md)** (`longest-substring-with-at-least-k-repeating-characters`)
-  - constraints: 1 <= s.length <= 10^4; s consists of only lowercase English letters.; 1 <= k <= 10^5
-  - `LongestByDivideAndConquer` [no role] — judged 108, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
-
-### Column digit product
-
-- **[Multiply Strings](../Problems/multiply-strings.md)** (`multiply-strings`)
-  - constraints: 1 <= num1.length, num2.length <= 200; num1 and num2 consist of digits only.; Both num1 and num2 do not contain any leading zero, except the number 0 itself.
-  - `MultiplyByColumnSums` [no role] — judged 71, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
-
-### Complex-pair product parse
-
-- **[Complex Number Multiplication](../Problems/complex-number-multiplication.md)** (`complex-number-multiplication`)
-  - constraints: num1 and num2 are valid complex numbers.
-  - `MultiplyBySpanParse` [no role] — judged 62, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
-
-### Composite key-set validation
-
-- **[Valid Sudoku](../Problems/valid-sudoku.md)** (`valid-sudoku`)
-  - constraints: board.length == 9; board[i].length == 9; board[i][j] is a digit 1-9 or '.'.
-  - `IsValidBySetKeys` [no role] — judged 19, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
-
-### Incremental target-prefix sequence
-
-- **[Find the Sequence of Strings Appeared on the Screen](../Problems/find-the-sequence-of-strings-appeared-on-the-screen.md)** (`find-the-sequence-of-strings-appeared-on-the-screen`)
-  - constraints: 1 <= target.length <= 400; target consists only of lowercase English letters.
-  - `StringSequenceByGrowableBuffer` [no role] — judged 41, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
-
-### Letter-set mask index
-
-- **[Maximum Product of Word Lengths](../Problems/maximum-product-of-word-lengths.md)** (`maximum-product-of-word-lengths`)
-  - constraints: 2 <= words.length <= 1000; 1 <= words[i].length <= 1000; words[i] consists only of lowercase English letters.
-  - `MaxProductByBitmaskHashMap` [no role] — judged 67, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
-
-### Linear expression parse
-
-- **[Solve the Equation](../Problems/solve-the-equation.md)** (`solve-the-equation`)
-  - constraints: 3 <= equation.length <= 1000; equation has exactly one '='.; equation consists of integers with an absolute value in the range [0, 100] without any leading zeros, and the variable 'x'.; The input is generated that if there is a single solution, it will be an integer.
-  - `SolveBySpanParse` [no role] — judged 197, differential 0, execution only 0, not applicable 0, skipped 56, failed 0
-
-### Mapped word frequency index
-
-- **[Encrypt and Decrypt Strings](../Problems/encrypt-and-decrypt-strings.md)** (`encrypt-and-decrypt-strings`)
-  - constraints: 1 <= keys.length == values.length <= 26; values[i].length == 2; 1 <= dictionary.length <= 100; 1 <= dictionary[i].length <= 100; All keys[i] and dictionary[i] are unique.; 1 <= word1.length <= 2000; 2 <= word2.length <= 200; All word1[i] appear in keys.; word2.length is even.; keys, values[i], dictionary[i], word1, and word2 only contain lowercase English letters.; At most 200 calls will be made to encrypt and decrypt in total.
-  - `CreateByPrecomputedFrequency` [no role] — judged 0, differential 1, execution only 0, not applicable 0, skipped 0, failed 0
-
-### Multinomial frequency signature
-
-- **[Count Anagrams](../Problems/count-anagrams.md)** (`count-anagrams`)
-  - constraints: 1 <= s.length <= 10^5; s consists of lowercase English letters and spaces ' '.; There is single space between consecutive words.
-  - `CountAnagramsByModularFactorial` [no role] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
-
-### Palindrome greedy swaps
-
-- **[Minimum Number of Moves to Make Palindrome](../Problems/minimum-number-of-moves-to-make-palindrome.md)** (`minimum-number-of-moves-to-make-palindrome`)
-  - constraints: 1 <= s.length <= 2000; s consists only of lowercase English letters.; s can be converted to a palindrome using a finite number of moves.
-  - `MinMovesByIndexedSequenceSwap` [no role] — judged 67, differential 0, execution only 0, not applicable 0, skipped 38, failed 0
-
-### Palindrome half mirror
-
-- **[Smallest Palindromic Rearrangement I](../Problems/smallest-palindromic-rearrangement-i.md)** (`smallest-palindromic-rearrangement-i`)
-  - constraints: 1 <= s.length <= 10^5; s consists of lowercase English letters.; s is guaranteed to be palindromic.
-  - `RearrangeByCharArrayReverse` [no role] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
-
 ### Palindrome radii
 
 - **[Longest Palindromic Substring](../Problems/longest-palindromic-substring.md)** (`longest-palindromic-substring`)
@@ -425,18 +323,6 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= s.length <= 50; 1 <= p.length <= 50; s contains only lowercase English letters.; p contains only lowercase English letters and exactly one '*'
   - `HasMatchByPrefixFunctionSearch` [no role] — judged 78, differential 0, execution only 0, not applicable 0, skipped 131, failed 0
 
-### Prefix-suffix pair index
-
-- **[Prefix and Suffix Search](../Problems/prefix-and-suffix-search.md)** (`prefix-and-suffix-search`)
-  - constraints: 1 <= words.length <= 10^4; 1 <= words[i].length <= 7; 1 <= pref.length, suff.length <= 7; words[i], pref and suff consist of lowercase English letters only.; At most 10^4 calls will be made to the function f.
-  - `CreateByPrecomputedHashMap` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
-
-### Replacement pair matching
-
-- **[Match Substring After Replacement](../Problems/match-substring-after-replacement.md)** (`match-substring-after-replacement`)
-  - constraints: 1 <= sub.length <= s.length <= 5000; 0 <= mappings.length <= 1000; mappings[i].length == 2; oldi != newi; s and sub consist of uppercase and lowercase English letters and digits.; oldi and newi are either uppercase or lowercase English letters or digits.
-  - `IsMatchByHashMapLookup` [no role] — judged 79, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
-
 ### Reversed word trie
 
 - **[Longest Common Suffix Queries](../Problems/longest-common-suffix-queries.md)** (`longest-common-suffix-queries`)
@@ -450,12 +336,6 @@ strategies whose code reaches it, or both.
 - **[Stream of Characters](../Problems/stream-of-characters.md)** (`stream-of-characters`)
   - constraints: 1 <= words.length <= 2000; 1 <= words[i].length <= 200; words[i] consists of lowercase English letters.; letter is a lowercase English letter.; At most 4 * 10^4 calls will be made to query.
   - `CreateByReversedTrie` [no role] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
-
-### Reversed-prefix replay
-
-- **[Faulty Keyboard](../Problems/faulty-keyboard.md)** (`faulty-keyboard`)
-  - constraints: 1 <= s.length <= 100; s consists of lowercase English letters.; s[0] != 'i'
-  - `FinalStringByDeque` [no role] — judged 171, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Rolling-hash equality
 
@@ -483,12 +363,6 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= s.length <= 4000; s consists only of lowercase English letters.
   - `MaxOperationsByRollingHashScreen` [no role] — judged 103, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
-### Short-scale word composition
-
-- **[Integer to English Words](../Problems/integer-to-english-words.md)** (`integer-to-english-words`)
-  - constraints: 0 <= num <= 2^31 - 1
-  - `NumberToWordsByShortScaleComposer` [no role] — judged 70, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
-
 ### Sorted suffixes
 
 - **[Last Substring in Lexicographical Order](../Problems/last-substring-in-lexicographical-order.md)** (`last-substring-in-lexicographical-order`)
@@ -502,30 +376,6 @@ strategies whose code reaches it, or both.
 - **[Orderly Queue](../Problems/orderly-queue.md)** (`orderly-queue`)
   - constraints: 1 <= k <= s.length <= 1000; s consist of lowercase English letters.
   - `SmallestStringBySuffixArray` [no role] — judged 118, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
-
-### Subarray signature set
-
-- **[K Divisible Elements Subarrays](../Problems/k-divisible-elements-subarrays.md)** (`k-divisible-elements-subarrays`)
-  - constraints: 1 <= nums.length <= 200; 1 <= nums[i], p <= 200; 1 <= k <= nums.length
-  - `CountDistinctBySetDedupe` [no role] — judged 118, differential 0, execution only 0, not applicable 0, skipped 13, failed 0
-
-### Subsequence waiting buckets
-
-- **[Number of Matching Subsequences](../Problems/number-of-matching-subsequences.md)** (`number-of-matching-subsequences`)
-  - constraints: 1 <= s.length <= 5 * 10^4; 1 <= words.length <= 5000; 1 <= words[i].length <= 50; s and words[i] consist of only lowercase English letters.
-  - `CountMatchingSubseqByWaitingBuckets` [no role] — judged 55, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
-
-### Token frequency scan
-
-- **[Most Common Word](../Problems/most-common-word.md)** (`most-common-word`)
-  - constraints: 1 <= paragraph.length <= 1000; paragraph consists of English letters, space ' ', or one of the symbols: "!?',;.".; 0 <= banned.length <= 100; 1 <= banned[i].length <= 10; banned[i] consists of only lowercase English letters.
-  - `MostCommonByHashMapTally` [no role] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
-
-### Vertical column read
-
-- **[Print Words Vertically](../Problems/print-words-vertically.md)** (`print-words-vertically`)
-  - constraints: 1 <= s.length <= 200; s contains only upper case English letters.; It's guaranteed that there is only one space between 2 words.
-  - `PrintVerticallyByDynamicArrayColumns` [no role] — judged 140, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Z-function prefix match
 

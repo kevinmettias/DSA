@@ -76,3 +76,38 @@ lists, keys and progress: [the study views](Study/README.md).
 - [Retrograde analysis](Concepts/RetrogradeAnalysis.md)
 - [Impartial game value](Concepts/ImpartialGameValue.md)
 
+## [Sequence scanning](Study/path-sequence-scanning.md)
+
+- [Linear sequence scan](Concepts/LinearSequenceScan.md)
+- [Running prefix accumulation](Concepts/PrefixAccumulation.md)
+- [Sorted two-pointer convergence](Concepts/SortedTwoPointer.md)
+- [Suffix-extremum greedy cutting](Concepts/SuffixExtremumGreedy.md)
+- [Two-largest blocking-bound gain](Concepts/TwoLargestBoundGain.md)
+- [Pair cancellation](Concepts/PairCancellation.md)
+- [Stack collision resolution](Concepts/StackCollisionResolution.md)
+
+## [Ordering and selection](Study/path-ordering-and-selection.md)
+
+- [Binary search](Concepts/BisectionSearch.md)
+- [Comparison sorting](Concepts/ComparisonSorting.md)
+- [Sorted greedy selection](Concepts/SortedGreedySelection.md)
+
+## [Structured data manipulation](Study/path-structured-data-manipulation.md)
+
+- [Linked-list traversal](Concepts/LinkedListTraversal.md)
+- [Stateful data-structure operations](Concepts/StatefulDataStructure.md)
+- [Grid traversal](Concepts/GridTraversal.md)
+- [Geometric computation](Concepts/GeometricComputation.md)
+- [Tree path traversal](Concepts/TreePathTraversal.md)
+- [Hash-backed lookup](Concepts/HashBackedLookup.md)
+
+## [Numeric and randomized computation](Study/path-numeric-and-randomized-computation.md)
+
+- [Bounded integer arithmetic](Concepts/BoundedIntegerArithmetic.md)
+- [Randomized sampling](Concepts/RandomizedSampling.md)
+
+## [Simulation and text](Study/path-simulation-and-text.md)
+
+- [State-machine simulation](Concepts/StateMachineSimulation.md)
+- [Character-sequence scanning](Concepts/CharacterSequenceScanning.md)
+

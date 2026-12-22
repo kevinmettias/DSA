@@ -21,6 +21,11 @@ public sealed partial class FamilyNamesTests
                 "recursive-decomposition",
                 "state-space-optimization",
                 "adversarial-search",
+                "sequence-scanning",
+                "ordering-and-selection",
+                "structured-data-manipulation",
+                "numeric-and-randomized-computation",
+                "simulation-and-text",
             ],
             Enum.GetValues<ConceptFamily>().Select(FamilyNames.KebabCase));
 }
