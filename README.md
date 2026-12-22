@@ -21,10 +21,14 @@ generated-code inspections are in [ARCHITECTURE-EVIDENCE.md](ARCHITECTURE-EVIDEN
 rules changed is in [ARCHITECTURE-HISTORY.md](ARCHITECTURE-HISTORY.md), worked examples are in
 [ARCHITECTURE-EXAMPLES.md](ARCHITECTURE-EXAMPLES.md), representation decisions are in
 [ARCHITECTURE-REPRESENTATIONS.md](ARCHITECTURE-REPRESENTATIONS.md), and folder/type inventories are
-in [ARCHITECTURE-INVENTORY.md](ARCHITECTURE-INVENTORY.md). The active work ledger,
-owner queue and recorded objectives are in [IMPROVEMENT-WORKLIST.md](IMPROVEMENT-WORKLIST.md); the
-closed phase ledgers and loop-decision history are in
-[IMPROVEMENT-WORKLIST-HISTORY.md](IMPROVEMENT-WORKLIST-HISTORY.md).
+in [ARCHITECTURE-INVENTORY.md](ARCHITECTURE-INVENTORY.md), detailed rationale in
+[ARCHITECTURE-RATIONALE.md](ARCHITECTURE-RATIONALE.md), and the generated index over all architecture
+headings in [ARCHITECTURE-REFERENCE.md](ARCHITECTURE-REFERENCE.md). The active work ledger,
+owner queue and recorded objectives are in [IMPROVEMENT-WORKLIST.md](IMPROVEMENT-WORKLIST.md),
+detailed programme records in [IMPROVEMENT-WORKLIST-PROGRAM.md](IMPROVEMENT-WORKLIST-PROGRAM.md), and
+the closed phase ledgers and loop-decision history in
+[IMPROVEMENT-WORKLIST-HISTORY.md](IMPROVEMENT-WORKLIST-HISTORY.md), with the generated index
+[IMPROVEMENT-WORKLIST-REFERENCE.md](IMPROVEMENT-WORKLIST-REFERENCE.md).
 
 | Axis | Question it answers | Example |
 |---|---|---|

@@ -1,0 +1,2639 @@
+# DSA improvement worklist — programme records
+
+This file holds detailed programme specifications and decision records moved from
+[IMPROVEMENT-WORKLIST.md](IMPROVEMENT-WORKLIST.md) on 2026-12-21. The headings and item ids
+are unchanged; the active ledger, owner queue and recorded objectives stay in
+IMPROVEMENT-WORKLIST.md and the closed history stays in IMPROVEMENT-WORKLIST-HISTORY.md.
+
+
+### L12 phase 5: work items (written 2026-12-09; specified, not authorized)
+
+**Not started: phase 5 follows phase 4, which the owner's 2026-12-04 directive deferred with the
+LeetCode tiers.** The review of 2026-12-09 asked for this specification now, "using the completed
+families as evidence", with its prerequisites resolved before implementation. The prerequisites are
+P5.0's three questions; every item after it waits for their answers and for the phase's authorization.
+
+Phase 5 connects the three graphs §21.10 and §21.11 describe: the contract graph (capabilities,
+refinements, the laws each adds), the implementation graph (general arms, their bound configurations
+and dedicated rungs) and the experiment graph (configurations admitted to a comparison, their
+workloads and their evidence). Today the first is declared in code and indexed
+(`DSAExperimentation.Learning/Generated/relationships.tsv`: implements, requires, uses), while the
+second and third are written out by hand, once per consumer:
+
+- *A configuration is spelled out three to five times.* `QueueSmallestFreeAllocator<IntMinBinaryHeap>`
+  appears in two law files and two benchmark classes; `SizeIndexedBestFitAllocator<SortedArraySet<long>>`
+  and `QueueExpirySet<int, BucketedDeadlineQueue<int>>` each in a law file, a benchmark class and a
+  per-class test; `FreeListArena` in five files.
+- *Admitting one general arm touched eight files* (41d3fb03b): the arm and its tests, the law
+  configurations, the benchmark arms and their harness test, the records, the index and the waivers.
+- *Eleven law files list configurations by hand* (`*Laws.cs`, a nested class per configuration with
+  its `Create`), and 67 strategy-swap classes list their arms by hand, a `[Benchmark]` method each.
+- *Comparability lives apart from both:* `ArmAgreement.IncomparableAnswers` names the benchmarks whose
+  arms differ by design, and a configuration's status (§21.10's seven) is recorded nowhere but prose.
+
+- **P5.0 Prerequisites — ANSWERED 2026-12-10 by the owner.** Sequencing: yes, the library slice (P5.1 to P5.5)
+  starts now, before phase 4. Home: a new `DSAExperimentation.Experiments` assembly, as recommended. Format: the
+  owner asked for the most extendable, maintainable and flexible answer for the project's long-term goals, and the
+  loop's answer, recorded as the decision, refines (a). Each family's declaration class holds one static factory
+  method per configuration. The method's return type is the configuration's closed type (compiler-checked), its body
+  the construction, which an attribute alone cannot hold (`new PriorityBalance(new Random(seed))`), and an attribute
+  on it the name, rung, role, status and comparability. A source generator reads them through the semantic model,
+  not as syntax, and emits the law-suite classes and benchmark arms. The Learning index exports the same
+  declarations as rows (P5.4), so Study Lab and a later Rust reconstruction read data, not C#. (b) was declined
+  because a table parsed as syntax loses the compiler's checks, and (c) because a TSV source holds types as strings
+  no compiler sees; a TSV stays as the generated export. Phase 5's library slice is authorized.
+  The original questions follow.
+  - *Sequencing.* May phase 5's library slice (P5.1 to P5.5, strategy-swap families only) start
+    before phase 4, whose LeetCode-tier work stays deferred? Phase 5's catalog half (one model behind
+    `CatalogStrategy`'s reflection and the benchmark generator's Roslyn pass) and its repeat of P4.3's
+    registration test stay behind phase 4 either way. Recommendation: yes for the library slice; it
+    touches no LeetCode tier and no catalog file.
+  - *Declaration format.* (a) Attributes on one declaration class per family, read by a source
+    generator - the repository already declares scopes this way (`BenchmarkScopeGenerator`); (b) a
+    static C# table the generator parses as syntax; (c) an external TSV. Recommendation: (a); the
+    configurations are closed generic types the compiler checks, and an attribute keeps each beside
+    its construction.
+  - *Where declarations live.* Tests and Benchmarks both consume them and neither may see the other,
+    so a declaration assembly referenced by both (it references `DSAExperimentation` only), with the
+    generator emitting into each consumer. Recommendation: `DSAExperimentation.Experiments`.
+
+- **P5.1 Configuration declarations — BUILT 2026-12-14** (ARCHITECTURE §17.10's decision log).
+  - Built: `DSAExperimentation.Experiments` declares eight families' 59 configurations in the owner's format, one
+    class per family carrying `[Family]` and one attributed factory method per configuration, read by
+    `FamilyDeclarations`. `FamilyDeclarationsTests` and `FamilyDeclarationsBenchmarkTests` hold the declared sets
+    equal to the law suites' configurations and the benchmark arms' constructions, baseline and comparability;
+    six drift mutations are each caught by their intended test. `BoundedAllocator` is Admitted to the smallest-free
+    family with its reason, since that family's law suite cannot configure it. The generator project is P5.2's: P5.1
+    reads by reflection, outside every timed arm, so it needed none. Left to P5.4: how a family declares a
+    configuration not built (possible, compatible, excluded), which has no factory method to carry a declaration.
+  - Why: the evidence above; each family's configurations are one fact written in several places.
+  - Change: one declaration per family naming the contract its configurations state
+    (`ISmallestFreeAllocator`, `IContiguousAllocator` with its fit refinement, `IExpiringSet<int>`, ...),
+    each configuration's name, closed type, construction, rung (§21.10's eight), role (dedicated,
+    general, partially bound, problem-minimal), status with its reason when excluded, and whether its
+    answers are comparable with the baseline's. Start with the allocation, arena, timed and cache
+    families, whose arms map one to one onto configurations.
+  - Territory: the new declaration assembly, its generator project, and the declarations of the
+    families named. No library type changes.
+  - Done when: every configuration of those families is declared once, and the declared set equals
+    the set their law files and benchmark classes list today, checked by a test that reads both.
+  - Must not: introduce runtime reflection or interface dispatch into any timed arm; change any
+    configuration's construction; declare a configuration the current suites do not run.
+
+- **P5.2 Law configurations generated — BUILT 2026-12-14** (ARCHITECTURE §17.10's decision log).
+  - Built: `DSAExperimentation.Experiments.Generators` writes the eight families' 58 law configurations into the
+    classes marked `[LawConfigurations]`, replacing every hand-written configuration class; the classes keep only
+    the seeds, capacity, first number and scope a factory takes and the suite's `Create` does not supply, bound by
+    name. Test names, fully qualified with their cases, and counts per configuration are unchanged (178 results
+    before and after); a mutation of one arm fails exactly the configurations over it (two arms checked), and two
+    generator mutations are caught by the build and by the generator's ten probe tests. Nomos issue N9 (below,
+    "Nomos tooling issues") was found here and waived provisionally.
+  - Change: the generator emits each family's nested configuration classes (`Laws.<Name>`, deriving
+    the family's law suite, `Create` from the declaration) in place of the hand-written `*Laws.cs`.
+  - Done when: each replaced family's test names are unchanged (fully qualified, so history compares),
+    its test count per configuration is unchanged, and a mutation of one arm still fails exactly the
+    configurations over that arm.
+  - Must not: weaken or drop a law; generate a configuration whose status is excluded.
+
+- **P5.3 Strategy-swap arms generated — BUILT 2026-12-18 (A/A pending)** (ARCHITECTURE §17.10's decision log).
+  - Built: `DSAExperimentation.Experiments.Generators` writes the seven strategy-swap classes' 46 benchmark arms from
+    their families' declarations, replacing every hand-written `[Benchmark]` method; each class is partial, carries
+    `[ArmConfigurations(typeof(<family>))]` and marks one generic `[ArmTemplate]` method over its configuration, and
+    keeps the workload and the values a factory takes. `FamilyAttribute` gains `Incomparable` for the contiguous
+    allocator's first-fit/best-fit reason, and `ArmAgreement` retires its hand-written entry for that class.
+    BenchmarkDotNet's flat case list is the same 46 names and `workload-fingerprints` is identical before and after;
+    five mutations of the generator are each caught by the build or their intended tests; eighteen new probe tests
+    cover the generator, writer, template, text, declaration reader and member binding. No new waiver. The
+    hand-written-versus-generated A/A remains the phase's measurement pass and has not been run; the done-when's
+    timing half is therefore open.
+  - Change: for a family whose benchmark arms are one per configuration, the generator emits the arms
+    from the declarations - each calling the family's consumer (`AllocationReadings`, `ExpiryReadings`,
+    `ArenaReadings`, ...) with the concrete type, as the hand-written arms do - and the baseline arm and
+    the comparability flag come from the declaration, retiring that family's `ArmAgreement` entry.
+  - Done when: BenchmarkDotNet's case list for each replaced class is identical (names, parameters,
+    baseline), and an A/A between the hand-written and generated builds over those classes is inside
+    the A/A's own variability (§21.5) - the generation moved nothing it measures.
+  - Must not: change what an arm's timed body calls; change a workload or its fingerprint.
+
+- **P5.4 Status and coverage exported — BUILT 2026-12-18** (ARCHITECTURE §17.10's decision log).
+  - Built: `DSAExperimentation.Learning` references the declarations assembly and exports every configuration's
+    status, rung and role into `relationships.tsv` as `configuration status`, `configuration rung` and
+    `configuration role` rows (177 rows for 59 configurations), adding `configuration measured run` and
+    `configuration measurement standing` rows whenever a configuration is declared Measured and refusing a
+    Measured claim that names neither. `ConfigurationAttribute` gains `MeasuredRun` and `MeasuredStanding`;
+    `CoveragePage` generates `Generated/Coverage/README.md` with a per-family table over the review's seven
+    levels and each configuration's closed type, role, rung, status and measurement evidence. Declaration and
+    coverage tests hold the generated table to the declarations. At this build no configuration claimed Measured;
+    the configurations of the classes runs 30 to 36 reproduced now declare it with their run, `Established` standing
+    and metric (commits `4fd3d210f`, `9b857da28`, `412a3b9e7`; ARCHITECTURE §21.15).
+  - Change: the Learning index reads the declarations and writes each configuration's status, rung and
+    role into `relationships.tsv` and a per-family coverage table over the review's levels (family,
+    contract, dimension, frontier, composition, experimental, discovery), replacing the hand-kept
+    coverage prose.
+  - Done when: the generated table agrees with the declarations, and a configuration whose status
+    claims "measured" names the run that measured it and whether that run is exploratory or established
+    under §21.5 (§21.14's table; §21.16 to §21.18 record what runs 30 to 32 established).
+
+- **P5.5 The registration law for the library — BUILT 2026-12-18.**
+  - Built: `RegistrationLawTests` builds a fixture family, its suite and its marked law and benchmark holders from
+    fixed sources, then builds the same sources with one added `[Configuration]` factory in the family declaration
+    alone. Both generators run, the consumer is emitted and loaded, and the added configuration appears as a
+    generated nested law class whose inherited fact invokes its factory and as an arm in BenchmarkDotNet's case
+    list, with the baseline unchanged and the arm invoking its factory. Generated law configuration classes and
+    arm methods carry `GeneratedCodeAttribute` naming their generator, and `FamilyDeclarationsTests` and
+    `FamilyDeclarationsBenchmarkTests` require that marker on every real family's law configurations and arms, so
+    a configuration needing a hand-written test or arm cannot pass as admitted. Existing test names, counts and
+    benchmark cases are unchanged.
+  - Change: a test admits a fixture configuration through a declaration alone and observes its law
+    suite and its benchmark arm appear, with no other file edited.
+  - Done when: that test passes, and the next configuration the library gains is admitted that way.
+  - Must not: count a declaration that needs a hand-written test or arm as admitted.
+
+- **P5.6 Core DSA families declared — BUILT 2026-12-18** (the review's High concern: experiment coverage
+  remained concentrated in the eight mechanism families; its priority 1).
+  - Built: sixty-nine core DSA families and 400 configurations were added to the declaration model, taking it to
+    77 families and 456 configurations. Twenty-seven generate both law configurations and benchmark arms:
+    `WindowAggregateConfigurations` (8), `OrderStatisticSetConfigurations` (5),
+    `RangeAddRangeQueryConfigurations` (7), `CommonPrefixConfigurations` (5),
+    `ParetoFrontierConfigurations` (2), `PropertyMapConfigurations` (6),
+    `MultiPatternMatcherConfigurations` (6), `LowestCommonAncestorConfigurations` (6),
+    `IntervalOverlapConfigurations` (8, the sum range tree and difference trees verified as well),
+    `PointRectangleCountsConfigurations` (8, the fixed row Fenwick trees and square-root-block rows verified as
+    well), `UnweightedRepresentationConfigurations` (5), `DequeConfigurations` (8, six benchmarked and two law
+    only), `BoundedDequeConfigurations` (6), `BoundedQueueConfigurations` (5, two renamed to match their arm names)
+    `CursorSequenceConfigurations` (3), `MaxXorSetConfigurations` (4), `XorMultisetConfigurations` (4),
+    `PrefixMapConfigurations` (6), `RectangleQueryConfigurations` (10, with per-configuration refined law suites,
+    the square-root-block rows and the accumulating sum segment tree rows added, the last law only),
+    `OrderedSetConfigurations` (14, the red-black, order-statistic treap
+    and sized composed configurations law only), `PredecessorsConfigurations` (4), `DisjointSetsConfigurations`
+    (10, the admitted direct-over-DisjointSet baseline plus nine contract arms, with `Dedicated` generating the
+    `ThroughTheContract` arm through `ArmName`), `KeyedDisjointSetsConfigurations` (10, seven law configurations
+    plus three admitted benchmark combinations, with `IndexedHashQuickFind` generating the `IndexedQuickFind` arm),
+    `RateLimitPolicyConfigurations` (3, the bucket and GCRA verified under `TokenBucketLimiterLawTests` and the
+    sliding window admitted as incomparable by declaration), `SlidingWindowLimiterConfigurations` (5, under
+    `SlidingWindowLimiterLawTests`), `QueueConfigurations` (11, with a direct-over-Queue baseline template) and
+    `StackConfigurations` (10, with a direct-over-Stack baseline template), replacing hand-written configuration
+    classes and arm methods and splitting the prefix-map contract from TrieTests, across twenty-seven benchmark
+    classes. Eleven benchmark-only
+    experiments also generate arms: `ReduceOrderConfigurations` (2), `TreeFoldEvaluationConfigurations` (2,
+    balanced and skewed via `SecondBenchmark`), `FoldTierConfigurations` (3, balanced and skewed via
+    `SecondBenchmark`), `VisitGuardConfigurations` (2), `ArrayTreeWalkConfigurations` (2),
+    `BinaryTreeRepresentationConfigurations` (11, the binary-tree representation matrix cells),
+    `WeightedRepresentationConfigurations` (4, the weighted representation matrix cells),
+    `BinaryTreeFoldFormConfigurations` (6, the fold forms moved into the declarations assembly),
+    `DecreaseKeyFrontierConfigurations` (5, the decrease-key frontier strategies), `HeapSiftConfigurations`
+    (2, the heap-sift strategies), `MeldImplementationConfigurations` (8, the meld queue strategies),
+    `ConnectedComponentsOrderConfigurations` (2, the connected-components traversal orders),
+    `ShortestPathHeuristicConfigurations` (2, the Dijkstra and A* strategies),
+    `GridShortestPathConfigurations` (2, the grid reference-node and value-vertex searches),
+    `MergeSortSequenceConfigurations` (5, the merge-sort array and sequence strategies),
+    `HammingValueDistanceConfigurations` (2, the Hamming reference-node and value-vertex searches),
+    `HammingMutationSearchConfigurations` (2, the Hamming reference-search and value-vertex searches),
+    `PointAddRangeQueryConfigurations` (7, the point-add range-query structures),
+    `RetrogradeAnalysisConfigurations` (2, the retrograde solve strategies),
+    `StateSpaceWalkConfigurations` (4, the state-space map and search strategies),
+    `PointAddRectangleQueryConfigurations` (7, the dynamic rectangle benchmark cells),
+    `ConnectFourSearchConfigurations` (4, the Connect Four search strategies),
+    `GomokuSearchConfigurations` (2, the Gomoku forced-win strategies), `BitboardGameConfigurations` (2, the
+    bitboard game forms), `KruskalPartitionConfigurations` (6, the Kruskal partition strategies),
+    `BufferCapacityConfigurations` (2, the buffer-capacity churn strategies),
+    `SubstringIndexBenchmarkConfigurations` (4, the substring-index query strategies),
+    `RightToLeftBinaryTreeConstructionConfigurations` (6, the right-to-left construction strategies) and
+    `RightToLeftBinaryTreeReadingsConfigurations` (7, the right-to-left right-side and reverse-in-order strategies,
+    the array-view helpers moved into the declarations assembly), their configurations admitted with the reason
+    that they have no generic law suite. `PriorityQueueConfigurations` (25),
+    `CompleteTreeHeapConfigurations` (14), `MeldablePriorityQueueConfigurations` (16),
+    `IndexedPriorityQueueConfigurations` (8), `WeightedSuccessorsConfigurations` (2),
+    `MutableSequenceConfigurations` (4), `SubstringIndexConfigurations` (4, with a new substring-index law suite),
+    `TrieKeyConfigurations` (6, with hook-based `TrieContractTests`), `RightToLeftBinaryTreeContractsConfigurations`
+    (6, with hook-based `RightToLeftBinaryTreeContractTests`), `BinaryTreeOrderContractsConfigurations` (2, with
+    hook-based `BinaryTreeOrderContractTests`), `TreeSuccessorContractsConfigurations` (11, with hook-based
+    `TreeSuccessorsContractTests`), `DagSuccessorContractsConfigurations` (3, with hook-based
+    `DagSuccessorsContractTests`) and `BitboardGameContractsConfigurations` (2, with hook-based
+    `BitboardGameContractTests`) generate their law configurations from hand-written law files or new suites,
+    leaving their benchmark classes hand-written where the arms are not one per configuration.
+    `ConfigurationAttribute.LawSuiteArguments` supplies a multi-parameter suite's extra generic arguments after the
+    factory's return type; `LawSuiteShape` and `LawConfigurationWriter` support and validate any suite arity and an
+    abstract `Create` or `Build` method (through the suite's bases as well); a suite with no abstract creation
+    method (the bitwise sets' static-abstract `Empty`) generates a closed configuration class alone; a
+    configuration may name a refined `LawSuite`; `DeclaredFamily.States` matches open generic contract
+    definitions; `ArmTemplate` substitutes extra type parameters from the same arguments; `FamilyAttribute` gains
+    `SecondBenchmark` for a second workload class sharing the same configurations; `ConfigurationAttribute` gains
+    `Template` to select a named `[ArmTemplate]` (generic or non-generic) on a benchmark class declaring several.
+    `ArmTemplate(Prepared = true)` generates a field per configuration and a `PrepareDeclaredConfigurations` method
+    building them once, with `FamilyAttribute.Preparation` naming the holder's fill method (`Filled`) that wraps
+    each construction; this converts the seven use-only twins, `MaxXorSetQueryBenchmarks` and
+    `GraphWalkBenchmarks` to generated arms, declared as their families' `SecondBenchmark`.
+    `TrieContractTests` closes over a hooks type implementing `TrieKeyConfigurations.ITrieKeyHooks<TTrie, TKey,
+    TLetter>` whose static methods draw keys and perform the trie operations, so its generated configurations
+    override only `Create`; `RightToLeftBinaryTreeContractTests` closes over a hooks type implementing
+    `RightToLeftBinaryTreeContractsConfigurations.IRightToLeftHooks<TTree, TVertex, TChildren, TSlots>` whose `Build`
+    and `LabelOf` build each random tree, with generated configurations empty over the declared tree types;
+    `BinaryTreeOrderContractTests` closes over
+    `BinaryTreeOrderContractsConfigurations.IBinaryTreeOrderHooks<TSource, TVertex, TSlots>` supplying the search
+    tree's source, root, node count and vertex values; `DagSuccessorsContractTests` and `TreeSuccessorsContractTests`
+    close over hooks types supplying the witness and roots; `BitboardGameContractTests` closes over a hooks type
+    supplying the game over a board.
+    `ConfigurationAttribute.ArmName` overrides a benchmark arm's name where the historical
+    arm name differs from the configuration's (`Dedicated` generating `ThroughTheContract`); the disjoint-sets
+    benchmark now generates its direct-vs-contract arms, with `DirectOverDisjointSet` admitted as the
+    outside-the-contract baseline.
+    `PriorityQueueContractTests` and `IndexedPriorityQueueContractTests` close over `<TQueue, TOrder>`, and the
+    indexed stamped-map configuration uses the public `DenseRangeVertices` instead of the tests' internal
+    `ArrayVertices` fixture. The Learning index and coverage page are regenerated with all 456 configuration rows.
+    Core, Learning, generator/declaration, migrated harness and compatibility tests pass; no benchmark timing run
+    was made and P5.3's A/A remains pending.
+  - Change: extend the declaration model to the core DSA specialization experiments:
+    `DSAExperimentation.Experiments` declares the windows, ordered and order-statistic sets, range-add queries,
+    common-prefix queries, substring indexes, rectangle queries, Pareto frontiers, property maps, multi-pattern
+    matchers, lowest-common ancestors, interval collections, point-rectangle counters, unweighted and weighted
+    graph representations, predecessor relations, disjoint sets, keyed disjoint sets, deques, bounded deques,
+    bounded queues, queues, stacks, cursor sequences, mutable sequences, maximum-XOR sets, XOR multisets, prefix
+    maps, fold tiers, array tree walks, visit guards, binary-tree fold forms, binary-tree and weighted
+    representation matrix cells, decrease-key frontier, heap-sift and meld strategies, the trie-key hooks and the
+    four heap contracts; `DSAExperimentation.Experiments.Generators` writes their law configurations and the
+    fifty-six benchmark declarations' arms (twenty-seven law-and-benchmark and twenty-nine benchmark-only, the
+    latter `ReduceOrderConfigurations`, `TreeFoldEvaluationConfigurations`, `FoldTierConfigurations`,
+    `VisitGuardConfigurations`, `ArrayTreeWalkConfigurations`, `BinaryTreeRepresentationConfigurations`,
+    `WeightedRepresentationConfigurations`, `BinaryTreeFoldFormConfigurations`,
+    `DecreaseKeyFrontierConfigurations`, `HeapSiftConfigurations`, `MeldImplementationConfigurations`,
+    `ConnectedComponentsOrderConfigurations`, `ShortestPathHeuristicConfigurations`,
+    `GridShortestPathConfigurations`, `MergeSortSequenceConfigurations`, `HammingValueDistanceConfigurations`,
+    `HammingMutationSearchConfigurations`, `PointAddRangeQueryConfigurations`, `RetrogradeAnalysisConfigurations`,
+    `StateSpaceWalkConfigurations`, `PointAddRectangleQueryConfigurations`, `ConnectFourSearchConfigurations`,
+    `GomokuSearchConfigurations`, `BitboardGameConfigurations`, `KruskalPartitionConfigurations`,
+    `BufferCapacityConfigurations`, `SubstringIndexBenchmarkConfigurations`,
+    `RightToLeftBinaryTreeConstructionConfigurations` and `RightToLeftBinaryTreeReadingsConfigurations`); the
+    declarations tests and Learning export cover them.
+  - Done when: the core families' law configurations and benchmark arms are produced from declarations and the
+    generated-table, declaration, harness and learning checks pass. No priority-1 family area from the review
+    remains open; P5.3's A/A measurement pass is the only remaining phase-5 follow-up.
+
+Measurement: P5.3 changes the source of timed code, not its body, so its A/A is the phase's
+measurement pass; nothing else in the phase is timed.
+
+### L12 owner decisions of 2026-12-06: work items
+
+The owner's answers to four owner-queue entries raised by the external reviews of 2f68b5bc and
+fcd6508b, each specified here and authorized by that answer. They change no phase's order: phases 4
+to 7 and the 2026-12-04 directive stand, and the research objectives the reviews raised stay
+recorded, not authorized ("L12 recorded objectives").
+
+- **O1 Fold `IIndexedSequence` into `IMutableRandomAccessSequence` — DONE (2026-12-06).** Verified:
+  no source names `IIndexedSequence` outside the records of its history; `MergeSort`, its two
+  witnesses, LC 912 and the tests name `IMutableRandomAccessSequence`; the build, every suite and
+  the regenerated index pass.
+  - Why: the owner's answer, and §21.9's rule that a refinement adds a capability, guarantee or
+    restriction, which `IIndexedSequence` does not.
+  - Change: `MergeSort` constrains on `IMutableRandomAccessSequence`; `ArrayIndexedSequence` and
+    `DynamicArrayIndexedSequence` implement it directly and keep their names; every solution, test
+    and benchmark naming `IIndexedSequence` retargets; `IIndexedSequence.cs` goes; §11.1 becomes the
+    fold's record, its former reasoning moved to ARCHITECTURE-HISTORY.md; every other mention in
+    ARCHITECTURE.md follows; the index is regenerated.
+  - Done when: no source names `IIndexedSequence`; the build and every suite pass; the generated
+    index and pages are fresh.
+  - Must not: change `MergeSort`'s behaviour, or a witness's name or members.
+- **O2 `BipartiteCheck` and `TopologicalSort` on the successor chain — DONE (2026-12-06).**
+  Verified: neither file calls `GetChildren`; each runs one private body over `ISuccessors`, its
+  static overloads forwarding through `StaticGraphSuccessors`, and each gains a public overload
+  taking a successor value and a vertex universe; `BipartiteCheckSuccessorTests` (4) and
+  `TopologicalSortSuccessorTests` (3) run them on integer vertices; every existing test passes
+  unchanged. Corrected while implementing: the sort stays on the graph tier, not `IDagSuccessors`
+  as first written here, because finding cycles at run time is what it is for (§15).
+  - Why: the owner's answer, and §3.2's one-body rule.
+  - Change: each gets one body over the successor chain (`ISuccessors` with the universe it
+    needs), and every existing static overload forwards through `StaticGraphSuccessors`, as
+    `ConnectedComponents` does.
+  - Done when: neither file calls `GetChildren`; every existing test passes unchanged; a new test
+    runs each on a successor-chain witness over value vertices.
+  - Must not: remove or rename a public overload, or change an answer or its order.
+- **O3 `IFoldEvaluationStrategy` on the successor chain — DONE (2026-12-06).** Verified: the
+  interface's one member takes an `ITreeSuccessors` value and a root over `TVertex : notnull`;
+  `RecursiveFoldEvaluation` and `IterativeFoldEvaluation` implement it in one body each and keep a
+  reference-node `Evaluate` that forwards through `StaticTreeSuccessors`, so every existing caller
+  compiles unchanged; `TreeFold`'s strategy overloads forward the same way;
+  `FoldEvaluationStrategySuccessorTests` (3) folds through a successor witness of its own and
+  matches the static path; every suite passes, the fold benchmarks' arms included. The two
+  strategies stay `where TNode : class`, since the reference-node overload names `ITreeTopology`;
+  a value-vertex strategy is not part of this item.
+  - Why: as O2; the strategy interface is the fold family's last static-only surface.
+  - Change: the strategy's member evaluates over an `ITreeSuccessors` value and a vertex root;
+    `IterativeFoldEvaluation` and `RecursiveFoldEvaluation` implement it in one body each; callers
+    holding a static witness forward through `StaticTreeSuccessors`.
+  - Done when: no fold-family member constrains on `ITreeTopology` except an overload that
+    forwards; every suite passes; the fold benchmarks' arms answer as before.
+  - Must not: change a fold's result or combine order, or drop a reference-node entry point.
+- **O4 `represents` in the concept index — DONE (2026-12-06), by the owner's second answer.**
+  Starting it showed the first specification did not fit the index: curated relationships render
+  only on concept and problem pages, and `relationships.tsv` holds only what the code states. The
+  owner chose, from that and a curated alternative, the declaration in code: a library-owned
+  `RepresentsAttribute`, `typeof` for the structure, a named interpretation, repeatable, internal
+  witnesses kept internal, Declared evidence, the generated index as the one derived output, no
+  run-time role, and no attribute for any other kind until a concrete need justifies one.
+  Verified: `RepresentsAttribute` sits at `DataStructures/`'s root; the heap array's tree
+  (`HeapArraySuccessors`), the Fenwick forests (both successor witnesses and both parent steps, for
+  `FenwickTree` and `PrefixFenwickTree`) and the trie's tree and transition witnesses declare it;
+  `DeclaredRelationships` writes one Declared row per declaration, the interpretation verbatim in
+  the source, and refuses a declaration with no interpretation, a structure outside the library or
+  a repeat; `RepresentsDeclarationsTests` (9) cover direction, interpretation, multiple
+  declarations, the refusals and the internal witness; the index and pages are regenerated and
+  fresh; every suite passes. Not in it: a `composes` row for `Heap` holding its `HeapArray`, which
+  §21.4 assigns to composition analysis as Derived evidence, not to a declaration.
+- **O5 Measure the static adapters — RECORDED (2026-12-06) for the next measurement pass.** A
+  static witness through `StaticGraphSuccessors` and `StaticTreeSuccessors` against the same graph
+  through a successor-chain witness, on a traversal and a fold, in two passes and an A/A (§21.5).
+  It joins the next measurement pass (P3.4's, deferred by the 2026-12-04 directive) and does not run
+  before it.
+- **O6 Move the eight graph algorithms to the tier they require — DONE (2026-12-06).** Verified:
+  the seven tree-tier types and their tests sit under `Graphs/Dags/Trees/` (`Folding/`, `Reducing/`,
+  `Traversal/BreadthFirst/`), `TopologicalSort` and its four ready frontiers under `Graphs/TopologicalSort/`
+  with its tests; namespaces follow; 15 solutions, the benchmarks and the tests that call them gained a
+  `using` or the renamed namespace, `suppressions.json`'s one path and ARCHITECTURE.md's current
+  paths and §13.3 rows follow; no signature or behaviour changed; the build and every suite pass, and
+  the index and pages are regenerated.
+  - Why: the owner's placement answer; §13's rule.
+  - Change: `IFoldEvaluationStrategy`, `RecursiveFoldEvaluation`, `IterativeFoldEvaluation` and
+    `TreeFoldRecursion` to `Algorithms/Graphs/Dags/Trees/Folding/` beside `TreeFold`;
+    `IBinaryOrderStrategy` and `InOrderSlotReduceOrder` to `Algorithms/Graphs/Dags/Trees/Reducing/`;
+    `LevelGroupedBreadthFirstTraversal` to `Algorithms/Graphs/Dags/Trees/Traversal/BreadthFirst/`;
+    `Algorithms/Graphs/Dags/TopologicalSort/` (the sort and its ready frontiers) to
+    `Algorithms/Graphs/TopologicalSort/`. Namespaces follow the folders (§13.1); the moved types'
+    own tests move with them; callers gain the `using` they need; `suppressions.json`, §13.3's rows
+    and every current path in ARCHITECTURE.md follow, while history and ledger records keep the
+    paths they were written with. Types that require nothing of a topology stay where they are
+    (`ILevelGroupedHooks`, `FoldStack`, `IFoldAlgebra`), and `Reduce` and the traversals stay at the
+    graph tier: their entry points at both tiers run one engine.
+  - Done when: the build and every suite pass; the index and pages are regenerated and fresh; no
+    type's behaviour or public signature changes, only its namespace.
+  - Must not: split `Reduce` or a traversal, move a type that requires no topology, or rewrite a
+    history record's paths.
+- **O7 The constraint-placement test — DONE (2026-12-06).** Verified: `AlgorithmTierTests` in
+  `DSAExperimentation.Tests/Architecture/` judges the 48 types under `Algorithms/Graphs/` whose
+  constraints name a graph contract (floor 40), with no semantic precondition declared yet, and
+  passes after O6. Moving `LevelGroupedBreadthFirstTraversal.cs` back to `Graphs/Traversal/BreadthFirst/`
+  failed it with "sits at the graph tier but requires the tree tier", and moving `TopologicalSort.cs`
+  back under `Graphs/Dags/` failed it with "sits at the DAG tier but requires the graph tier"; both
+  files were restored byte-identically (same SHA-256). Every suite passes.
+- **O8 Fold strategies over value vertices — DONE (2026-12-06).** Verified: `RecursiveFoldEvaluation
+  <TVertex>` and `IterativeFoldEvaluation<TVertex>` take any `TVertex : notnull`, one body each over
+  `ITreeSuccessors`; their own reference-node `Evaluate` overloads are gone and the reference-node
+  convenience is `TreeFold`'s unchanged overloads; `TreeFold` gains two strategy overloads over a
+  successor value and a vertex root; the five direct strategy calls in the strategy tests now pass
+  the static witness through `StaticTreeSuccessors`. `ValueVertexFoldTests` folds 40 seeded random
+  trees, each as `ParentArrayTree.Build`'s nodes and as `ParentArraySuccessors`' integer vertices, and
+  each strategy gives the same height, size and combine order over both (order compared within a
+  strategy, since recursion combines in post-order and the iterative strategy in reverse
+  breadth-first order). Every suite passes; the index is regenerated.
+  Removed API surface (recorded 2026-12-06 at the owner's request):
+  `RecursiveFoldEvaluation<TNode>.Evaluate<TTopology, TChildren, TOrder, TOrderedChildren, TAlgebra,
+  TResult>(TNode root, TAlgebra algebra)` and the same member of `IterativeFoldEvaluation<TNode>`.
+  Consumers checked across the solution: the five direct calls in `RecursiveFoldEvaluationTests` (2)
+  and `IterativeFoldEvaluationTests` (3), rewritten; no library type, solution or benchmark called
+  either, and the build would refuse any caller left. `TreeFold`'s reference-node strategy overloads
+  are unchanged and give the same convenience with the null-root check in front.
+  - Why: the owner's third answer of the day completes O3: `IFoldEvaluationStrategy<TVertex>` admits
+    value vertices, its two implementations do not.
+  - Change: `RecursiveFoldEvaluation<TVertex>` and `IterativeFoldEvaluation<TVertex>` take any
+    `TVertex : notnull`, one body each over `ITreeSuccessors`. A type over a value vertex cannot name
+    `ITreeTopology`, whose node is a class, so each strategy's own reference-node `Evaluate` goes;
+    the reference-node convenience stays where callers meet it, `TreeFold`'s strategy overloads,
+    which forward through `StaticTreeSuccessors`. `TreeFold` gains the matching strategy overloads
+    over a successor value and a vertex root.
+  - Done when: both strategies fold a value-vertex tree and the same tree as reference nodes to the
+    same results, tested; every suite passes; the index is regenerated.
+  - Must not: change a fold's result or combine order, or remove `TreeFold`'s reference-node
+    overloads.
+- **O9 One walk over the vertical slices — DONE (2026-12-06).** `VerticalSliceWalkTests` is retired
+  and `SliceWalkTests` holds every fact it checked. Mapping, the retired walk's check first:
+  - Koko's `MinEatingSpeedByPredicateSearch` has a Derived uses row to `MonotonePredicateSearch`;
+    its one curated reduction takes the computed-feasibility variation; the concept's page has four
+    variation groups - all three added to `AssertMonotoneBoundarySlice` (`AssertDerivedUse`,
+    `SingleReduction`, `MonotoneVariationGroups`). The groups' slugs per variation were already
+    covered by the exact `ApplicationLinesOf` comparison.
+  - LC 104's `MaxDepthByTreeMetrics` has Derived uses rows to `TreeMetrics` and `TreeFold` and one
+    reduction to the tree fold under the height variation - added to `AssertFoldSlice`.
+  - The graph-to-DAG and DAG-to-tree records name `FoldTierBenchmarks` and
+    `SkewedFoldTierBenchmarks` (already checked) and show under the heading `ConceptDocuments`
+    gives them - the heading check added (`AssertSpecializationHeading`).
+  - Every curated reduction of a fold slice problem appears on its concept's page under its
+    variation - added as `AssertFoldCurationReachesThePages`, the direction the page-to-curation
+    check did not cover.
+  - Every blind list's entries equal its key's in title and URL, in order, with nothing after a
+    list entry's link, and the all list is not empty - the slug and line-shape checks were already
+    there; titles, the generated blind-page set (`StudyPageSet.BlindPages()`, each checked) and the
+    all list's non-emptiness were added.
+  - The walk reaches all twelve slice problems - added to `TheTwoSlices_AgreeEndToEnd`.
+  Verified: both walks passed before the retirement; setting the expected group count to 5 failed
+  the consolidated walk and restoring the file byte for byte passed it; the Learning suite passes
+  with one walk instead of two.
+  - Why: the owner's answer to the walk-test question.
+  - Change: `VerticalSliceWalkTests`' checks move into `SliceWalkTests`, and the former is retired.
+  - Done when: every assertion of both files is present in the one that stays, mapped one to one in
+    this record; the Learning suite passes with the same facts checked.
+  - Must not: drop or weaken an assertion.
+- **O10 The exact-cover contracts, documented — DONE (2026-12-06).** Verified: `ExactCover`'s
+  comment keeps the general definition, says it admits secondary-only rows, and names the four
+  contracts a solver chooses among; `AlgorithmX`'s comment says it answers existence, one cover and
+  primary-cover enumeration and not exhaustive enumeration, citing P2.161 and P2.162, and
+  `CountCovers`' and `TrySearch`'s documentation say the covers are those reached through the
+  primary columns; no code changed; the core suite passes.
+  - Why: P2.168 Q1's answer.
+  - Change: comments only. `ExactCover`/`IsCover` state the general definition; `AlgorithmX` states
+    which contracts it answers (existence, one cover, primary-cover enumeration) and that it does
+    not enumerate optional secondary-only extensions; the P2.161/P2.162 records are cited.
+  - Done when: the comments say so and the core suite passes.
+  - Must not: change either implementation.
+- **O11 Complexity records for the curated vertical slices — DONE (2026-12-06).** Verified:
+  `ComplexityRecord` (`DSAExperimentation.Learning/Model/`) carries the strategy by `typeof` and `nameof`,
+  time with its bound's kind, auxiliary space, the variables' definitions, the assumptions, the
+  composed operations' costs and an optional preparation; `ComplexityRecords` discovers the authored
+  classes in the `Complexity` namespace, as the curated relationships are discovered.
+  `MonotoneBoundaryComplexity` and `FoldComplexity` hold the 23 records, one per strategy of the 12
+  slice problems, each derived from the strategy's code and the library contract it composes; one
+  derivation sharpens the textbook bound - `IsBalancedByTopDownHeightCheck` stops at the first
+  unbalanced node it reaches, so it costs O(n d), d the depth of the deepest node all of whose
+  ancestors passed (log n when balanced, at most h). The problem pages render each record under its
+  strategy. `ComplexityRecordsTests` (8) hold every slice strategy to exactly one record and every
+  record to a slice problem, both bounds, assumptions and composed costs, and its own variables, used
+  and defined exactly; changing one record's bound to an undefined variable failed the variable check
+  naming it, and restoring the file byte for byte passed. The 12 problem pages are regenerated;
+  the Learning (275) and core suites pass, and no other project references the learning project.
+  - Why: P2.168 Q2's answer.
+  - Change: an authored record per enrolled strategy of the two vertical slices' problems, in the
+    Learning project: the strategy by resolvable identity (solution type and method, by `typeof`
+    and `nameof`), time and auxiliary space, each variable's definition, the assumptions, the bound's
+    kind (worst-case, expected or amortized), the composed operations' costs, and preparation apart
+    from execution where they differ; rendered on the problem's page.
+  - Done when: every strategy of those problems has a record, a test refuses an unresolvable
+    strategy or a variable used without a definition, the pages are regenerated and fresh, and the
+    Learning suite passes.
+  - Must not: author records beyond the two slices' problems, or move the library's general
+    complexity contracts into Learning.
+- **P2.8f Keep each excluded dataset case's source record and reason — SPECIFIED (2026-12-06), DEFERRED
+  with the LeetCode tiers by the 2026-12-04 directive.**
+  - Why: P2.8b's answer: an excluded case keeps its source record and the reason it was excluded.
+  - Change: the `dataset` command writes each dropped case - slug, reason, input and output as the
+    source gives them - beside the snapshot's cases, and the upstream source is pinned to a revision
+    recorded with them, so the exclusions are reviewable without the network and stable against
+    upstream change.
+  - Done when: the dropped cases and the pinned revision are in the snapshot, the catalog's tests
+    read them, and a re-import against the pinned revision reproduces them.
+  - Must not: widen the typed case representation, or import an excluded case as a judged one.
+  - Why: the owner's placement answer authorizes it, apart from `DepthLayoutTests`.
+  - Change: a test over every type under `Algorithms/Graphs/` that reads the topology tier each
+    entry point's constraints require - type-level and method-level, a contract's tier being the
+    depth of the folder that declares it, so a refined or inherited contract counts at its own
+    depth - takes an entry point's requirement as the strongest tier among its constraints and the
+    type's as the weakest among its non-private entry points, and fails when the folder is deeper
+    or shallower than that. A semantic precondition no constraint can express is declared in the
+    test's own table with its reason and overrides the computed tier; the test names placement, not
+    correctness.
+  - Done when: the test passes after O6; moving one of O6's types back fails it naming the type
+    and both tiers; a sanity floor fails a sweep that judged too few types.
+  - Must not: infer mathematical correctness, or merge with `DepthLayoutTests`.
+
+### L12 arity research specification (written 2026-12-06 for the owner's review; not authorized)
+
+The owner's third answer of 2026-12-06 asks for this specification before any arity work: arity as
+the next substantial investigation, through binary trees, d-ary heaps, tries, grids and general
+graphs, along eight dimensions - cardinality (exact, bounded, variable), configuration (compile
+time, run time, per vertex), position (distinguished slots or compact enumeration), occupancy (full,
+partial, sparse), labeling (positional, keyed, symbolic), direction (outgoing, incoming, both),
+representation (stored, implicit, computed) and mutation (fixed or dynamic). The central question:
+can these properties compose independently with topology and be exploited by algorithms without
+unnecessary generality? A binary tree, a binary trie and a binary heap may share positional
+capabilities without sharing their structural contracts. No universal arity abstraction is
+introduced before the existing implementations are investigated and real reuse or specialization is
+found. Nothing below is authorized until the owner answers; measurement stays deferred by the
+2026-12-04 directive.
+
+**What exists (survey of 2026-12-06, read-only, each claim checked against the code).** No library
+identifier names an arity (`Arity`, `MaxChildren`, `Degree`); the bounds that exist are scattered.
+
+| Consumer | Cardinality | Configuration | Position | Occupancy | Labeling | Direction | Representation | Mutation |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Binary tree (`BinaryTreeNode`, `BinaryTreeSlots`, `BinaryTreeForm`) | at most 2 | compile time (named `Left`/`Right`, two arrays) | slots; `BinaryTreeChildren` compacts (a right-only child at rank 0) | partial | symbolic (`ChildSide`) or positional | outgoing | stored | node and slots dynamic; form immutable |
+| Binary heap (`Heap`, `HeapArraySlots`, `HeapArraySuccessors`) | at most 2 | compile time (`AlgorithmConstants.BranchingFactor = 2`) | slots by index arithmetic | complete | positional | both (index arithmetic) | implicit | push and pop |
+| d-ary heap (`DaryHeap`, `DaryHeapIndex`, `ICompleteTreeIndex`) | d per interior node | witness by type argument, d an instance property: compile time for `BinaryHeapIndex`, run time (constructor, d at least 2) for `DaryHeapIndex` | slots by index arithmetic | complete | positional | both | implicit | push and pop |
+| Word trie (`AlphabetSlots`, `HashedChildren`) | at most the alphabet's size (at most 64), or variable when hashed | compile time (`IAlphabet.Size`, static abstract); layout a second type argument (`ITrieLayout`) | dense layout slots, packed layout compact, both with a bitmask | sparse | symbolic (letter) or keyed (hashed) | outgoing | stored | insert only |
+| Binary trie (`BinarySlots`, `BinaryTrieSlots`, `TwoFieldBitTrie`) | at most 2 | compile time (`BinaryDigits.Size`, an inline array) | slots | partial | symbolic (digit) | outgoing | stored | insert only |
+| Grid (`Grid`, `GridChildren`, `GridNeighbors`) | at most the board's step count (4 or 8, at most 64) | run time, per board (`GridStep` tables) | compact (the i-th open step; the step's identity is dropped) | partial (passability) | rank, from symbolic steps | outgoing | computed from geometry | follows the board |
+| General graph (`IChildren`, `ListChildren`, `OffsetChildren`, `IPredecessors`) | variable | per vertex | compact | - | rank | outgoing; incoming through `ReversedSuccessors` | stored | dynamic lists; fixed snapshots |
+| Quad tree (`QuadTreeNode`) | exactly 4 or none | compile time (four named quadrants) | slots | full or none, not enforced | symbolic | outgoing | stored | init-only; no topology witness |
+| Segment tree (`SegmentTreeSuccessors`, `SegmentRangeSplit`) | exactly 2 or none | compile time | compact over an arena; `IBinarySplit` slots | full or none | rank or positional | outgoing | stored table or computed midpoint | fixed |
+| Fenwick forests (`Fenwick*TreeParent`, `Fenwick*TreeSuccessors`) | at most one parent; variable children | parent computed; update tree's size at run time | compact | - | rank | incoming (`IParentStep`); outgoing table inverted from it | computed parent, stored children | fixed |
+| Linked lists (`LinkedSuccessorsChildren`, `DoublyLinkedPredecessors`) | at most 1 | compile time | - | partial | - | outgoing; the reverse links presented as successors | stored | dynamic |
+
+**Findings.**
+- **One positional capability, four structures, a binary bound held only in prose.** `IChildSlots`
+  is implemented by the binary tree, the binary tree form, the heap array and the binary trie, and
+  every implementer accepts slots 0 and 1 alone; the bound appears in the XML documentation, not in
+  the signature. The four test presence differently (null, `Absent = -1`, `index < Count`, the
+  store's lookup), only the binary tree's slots are writable (`IMutableChildSlots`), and only the
+  binary tree and the form have an `IChildSlotsSource`, so the heap array's and the binary trie's
+  slots reach `Reduce.Binary` nowhere in production code.
+- **"Two" is stated seven ways:** `AlgorithmConstants.BranchingFactor`, `BinaryHeapIndex`'s property,
+  `BinaryDigits.Size` and its inline array, a switch on 0 and 1 in four witnesses, `IBinarySplit`'s two
+  out parameters, named members (`Left`/`Right`, `Zero`/`One`), and `ChildSide`.
+- **The d-ary shape lives only in `DaryHeap`.** It has no successor or slot witness, so it reaches no
+  general engine, where `Heap` reaches them through `HeapArraySuccessors`; and the heap array's
+  witnesses are fixed at 2.
+- **Composition already exists in one place:** the trie chooses its alphabet size and its layout
+  (slots or compact) by two independent type arguments - position composed apart from cardinality.
+- **The same mask-and-popcount compaction to rank is written three times** (`AlphabetSlots`,
+  `GridChildren`, `CellChildren`), and the alphabet and the grid cap themselves at 64 independently.
+- **Full-or-none arity is enforced once,** by `IBinarySplit`'s signature; the quad tree's four is not.
+- **The parent direction is spelled five ways:** `IParentStep`, `ICompleteTreeIndex.Parent`,
+  `HeapArrayIndex.Parent`, `IPredecessors` with `ReversedSuccessors`, and `DoublyLinkedPredecessors`,
+  which presents the reverse links as an `ISuccessors`. No binary tree node stores its parent.
+- **Run-time arity occurs twice:** the grid's step table per board and `DaryHeapIndex`.
+- Found along the way, not arity work: `TrieTransitionStore`'s comment says a bit trie's digit store
+  grows through it, but its constraint requires `char` letters, which the bit trie's `int` digits do
+  not meet; the comment or the constraint is wrong.
+
+**Research questions.**
+- **RQ1 Position.** Is the slot capability's binary bound a law to state in the type, or an accident
+  of its first consumers? Would a k-slot view serve the d-ary heap, a dense-layout trie and the quad
+  tree without costing the binary consumers anything, and does a slot-reading algorithm (in-order,
+  `BinaryCutFold`) mean anything beyond two slots?
+- **RQ2 Configuration.** Compile-time arity (`IAlphabet.Size`'s static abstract form) against run-time
+  arity (`DaryHeapIndex`, grid step tables): what each permits, and - when measurement reopens - what
+  each costs.
+- **RQ3 Representation.** Is the mask-and-popcount compaction one reusable view over a presence mask,
+  or three cases that only look alike?
+- **RQ4 Occupancy.** When a structure promises full-or-none arity (segment tree, quad tree, a full
+  binary tree), should the promise be a contract an algorithm can rely on, as `IBinarySplit` is for
+  `BinaryCutFold`?
+- **RQ5 Labeling.** Positional slots, symbolic labels and keyed children against the automata's
+  labeled transitions: one capability at different label types, or separate ones?
+- **RQ6 Direction.** Can the five parent spellings meet in one tree-tier capability (`IParentStep`
+  is the candidate), or do implicit, stored and computed parents need to stay apart?
+- **RQ7 Mutation.** Read and write are already separate slot contracts; trie stores only add. Which
+  algorithms need mutation through a positional capability at all?
+
+**Proposed passes, each specified in full only after the owner's answer.**
+- **AR1 The arity record.** Keep the survey above as a maintained table in ARCHITECTURE.md (§3 or a
+  new subsection), each row naming its witnesses, so a later change cannot make it stale unnoticed;
+  record each structure's arity facts in prose and in the concept index's existing relationships,
+  with no new attribute (the owner's rule that metadata earns its place).
+- **AR2 Candidate reuse, judged one at a time against evidence.** (a) RQ1: a k-slot generalization of
+  the slot capability, prototyped beside the binary one for the d-ary heap and the quad tree, kept
+  only if the binary consumers lose nothing; (b) successor and slot witnesses for `DaryHeap`, so the
+  d-ary shape reaches the general engines as the binary heap does; (c) RQ3: the shared compaction;
+  (d) RQ6: one parent capability; (e) RQ4: a topology witness and a full-or-none contract for the quad
+  tree. Each is a separate item with its own done-when, territory and must-not.
+- **AR3 Measurement.** Compile-time against run-time arity, and slots against compact enumeration,
+  joined to the next measurement pass and run only when the owner reopens measurement.
+- **AR4 The decision record.** What composes independently and what does not, with the evidence;
+  only then the question of any shared arity abstraction.
+
+**Must not:** introduce a universal arity interface before AR4; slow a binary consumer without a
+measured reason; change the LeetCode tiers; run a benchmark while measurement is deferred.
+
+**What the owner is asked to decide:** whether to authorize AR1, and which of AR2's candidates to
+specify first (recommended order: (b), which completes an existing structure's reach to the general
+engines with no new abstraction; then (a) and (e) together, since the quad tree is the first consumer
+a k-slot view would serve; (c) and (d) after; AR3 waits for measurement).
+
+**Answered 2026-12-06.** AR1 is authorized, as a maintained architectural reference the concept
+index may later consume through its existing relationships, never a second metadata system. Its
+model separates ten properties - branching bound (unbounded, bounded, exact), configured arity
+(compile time, construction time, per vertex), occupied degree (the relationships actually
+present), positional semantics (distinguished slots or compact enumeration), occupancy (full,
+partial, sparse, full-or-none), labeling (positional, keyed, symbolic), direction (successor,
+predecessor, both), representation (materialized, implicit, computed), ordering (unspecified,
+positional, sorted) and mutability (fixed or maintained) - and keeps a vertex's degree apart from
+the arity of a relation itself (four successors is not a relation among four objects). AR2 runs as
+research priorities, not seven interfaces: (1) the d-ary heap's successor witness, (2) a general
+positional-slot capability, (3) the mask-to-rank compaction, (4) parent relationships, (5)
+full-or-none branching, (6) labeled transitions, (7) what a dedicated arity eliminates. AR2.1 - the
+d-ary heap's implicit successor topology over binary, ternary and quaternary heaps, consumed by
+the general engines while the dedicated heap stays - is to be specified for review, and
+`IChildSlots` is not broadened: its documented domain is binary, and a binary view of a d-ary heap
+is legitimate only when its branching factor is guaranteed to be two. AR2.2 investigates general
+positional access after AR2.1, across binary trees, d-ary heaps, quad trees, octrees, tries and
+grids, to find what they share rather than force an integer-slot abstraction. The other findings
+are treated cautiously: duplicated constants are not duplicated concepts until their semantics
+agree; the compactions merge only if bit width, ordering and numeric semantics agree; parent
+access, predecessor enumeration and inverse transitions are not interchangeable by default. The
+`TrieTransitionStore` comment is corrected separately, after confirming the contract. Each AR2
+implementation follows review of its own specification; AR3 stays deferred; AR4 follows the
+investigations and eventual measurements.
+
+- **AR1 The arity record — DONE (2026-12-06).** ARCHITECTURE.md §3.4 holds the owner's ten
+  properties with what an algorithm may rely on in each, the vertex-degree and relation-arity
+  distinction, and the inventory: twelve rows, each naming its witnesses and giving all ten
+  properties, the ordering column added to the survey from what the code states (letter order for
+  the slot tries, the map's order when hashed, increasing position for the Fenwick children, the step
+  table's order for grids). `ArityTableTests` holds every type the inventory's first column names to
+  a type the library declares and every row to all ten columns filled; renaming `DaryHeapIndex` in the
+  table failed it with that name, and restoring the document byte for byte passed. The concept index
+  may read these facts later through its existing relationships; no attribute was added.
+- **AR2.1 The d-ary heap's implicit successor topology — DONE (2026-12-06), approved by the owner
+  the same day with further tests.** Verified: `DaryHeapSuccessors` computes a position's children
+  from `TTree.FirstChild` and `BranchingFactor`, cut at the buffer's live count, as an
+  `IndexRangeChildren` (`DataStructures/Graphs/`, a computed run - no existing view served: `OffsetChildren`
+  slices a stored table); `DaryHeapVertices` is the dense universe; both are internal and `DaryHeap`
+  hands them out through `Successors` and `Vertices`; the witness declares that it represents
+  `DaryHeap` as a complete d-ary tree. Its lifetime is stated: live, so right after a push or a pop,
+  and a walk that mutates while it runs is not defined. A position whose first child would pass
+  int.MaxValue has none, found before the arithmetic overflows. `DaryHeapSuccessorsTests` (17) run
+  at d = 2, 3 and 4 over both buffers: depth-first and breadth-first reduces visit every position once
+  (breadth-first in array order), `TreeFold` gives a complete d-ary tree's size and height, every
+  edge keeps the heap order, d = 2 matches `HeapArrayIndex`, and one witness taken before the first
+  push follows six rounds of random pushes and pops; plus the owner's cases - empty and
+  single-element heaps, a partial final level, d = 8 over five elements, positions near int.MaxValue
+  through a buffer that only reports a count, and invalid branching factors. Shifting the first
+  child by one failed 8 of the 17, and restoring the file byte for byte passed them. `IChildSlots`,
+  `Heap` and the binary heap's witnesses are unchanged; §3.4's d-ary row records the witnesses.
+  Comparative question recorded with it (owner, 2026-12-06): whether the binary heap too could use
+  computed adjacency, as this witness does, instead of `HeapArraySuccessors`' table rebuilt after
+  every pop - investigated without replacing the binary implementation, and measured only with AR3.
+  The original specification follows.
+  - Why: the owner's first AR2 priority. `DaryHeap` holds a complete d-ary tree in an array but
+    exposes no topology, so no general engine reaches it, where the binary `Heap` reaches them
+    through `HeapArraySuccessors` (§3.4). That witness snapshots a child table from the count at
+    construction - `HeapByTopology` rebuilds it once per removal - and is fixed at two; the owner
+    asks for relations computed over array indices, with no node or edge materialized.
+  - Change:
+    - A successor witness over a `DaryHeap`'s positions, `ITreeSuccessors<int, ...>`, holding the
+      heap's `TTree` witness and a copy of its `TStorage` buffer. A position's children are
+      computed, never stored: from `TTree.FirstChild(i)` for `TTree.BranchingFactor` positions,
+      cut at the buffer's live `Count` (both buffer witnesses share their count across copies:
+      `GrowableIndexedBuffer` through the heap array it wraps, `FixedIndexedBuffer` through a shared
+      fill cell), so the witness agrees with the heap after every push and pop with no rebuild.
+    - The children it returns: a contiguous run of positions, `[first, first + count)`, as an
+      `IChildren<int>` that computes `Get(k) = first + k` - a general graph view that requires no
+      topology, so it lives in `DataStructures/Graphs/` by the standing rule (§13), unless one of the
+      existing views already serves; the item records which.
+    - A dense vertex universe over `[0, Count)`, so whole-graph engines reach the heap as they reach
+      the binary heap array (`HeapArrayVertices`).
+    - Reach: the witness and universe are internal, as `HeapArraySuccessors` is, and `DaryHeap`
+      gives them through an internal accessor; making them public is a separate owner decision.
+    - The witness declares `[Represents(typeof(DaryHeap<,,,>), "complete d-ary tree")]` (§21.4).
+    - `IChildSlots` is not touched: its domain is binary, and no binary slot view is offered over a
+      d-ary heap, even at d = 2 - a binary view of one is a later decision, legitimate only where
+      the branching factor is guaranteed to be two (`BinaryHeapIndex`).
+    - `Heap`, `HeapArray`, `HeapArraySuccessors`, `HeapArraySlots` and `HeapByTopology` are
+      unchanged: the dedicated heap stays.
+  - The experiment (correctness only; measurement stays deferred): heaps built from seeded pushes
+    and pops at d = 2 (`BinaryHeapIndex`), 3 and 4 (`DaryHeapIndex`), each over both buffers, read
+    through the witness by the general engines:
+    - a depth-first and a breadth-first traversal visit every position exactly once;
+    - `TreeFold` gives the size and the height a complete d-ary tree of that count has;
+    - every successor edge keeps the heap order, the law the structure promises;
+    - at d = 2 the witness's children equal `HeapArrayIndex`'s for every position and count;
+    - the witness agrees with the heap after further pushes and pops without being rebuilt.
+  - Done when: the five checks pass at every branching factor and buffer; §3.4's d-ary row records
+    the witness; the build and every suite pass; the index is regenerated.
+  - Must not: broaden `IChildSlots` or give a d-ary heap a binary slot view; store a child table;
+    change `Heap` or its witnesses; make the witness public; run a benchmark.
+  - Proof: an off-by-one in the witness's first child fails the traversal and heap-order checks,
+    and restoring the file byte for byte passes them.
+  - Later, as its own item after this one is reviewed: the d-ary sift derived on the general walk
+    beside `DaryHeap`'s own, as `HeapByTopology` derives the binary one - the "applicable
+    maintenance operations" of the owner's answer - and its measurement with AR3.
+- **AR2.2 General positional access — INVESTIGATED (2026-12-06), recorded for the owner's review.**
+  The owner asked what binary trees, d-ary heaps, quad trees, octrees, tries and grids actually
+  share in positional access, without forcing them into an integer-slot abstraction. Read from the
+  code and §3.4's inventory; no code changed.
+  - **What each means by a position, and who uses it.**
+    - Binary tree: two positions, left and right (`ChildSide`), a child present or null. Positions are
+      used for their order: in-order visits left, then the node, then right (`InOrderTraversal`,
+      `InOrderSlotReduceOrder`); rotations rewire them (`IBinaryChildLinks`); `BinaryCutFold` needs
+      both or neither.
+    - d-ary heap: d positions at `FirstChild(i) + k`, present while below the count. They are the
+      vertices' own identities - array indices - and the sift uses them only to compare and swap
+      (`DaryHeap.HighestPriorityChild` loops the d of them). Nothing reads a position as a label.
+    - Quad tree: four quadrants, all present or none. The quadrant is spatial: `QuadTreeGrid` places
+      each child's region by which quadrant it is, so a bare index without the quadrant loses the
+      meaning. The quad tree has no topology witness at all.
+    - Octree: none in the repository. It would be the quad tree's three-dimensional form, eight
+      octants with the same spatial meaning - a consumer to design for once one exists.
+    - Trie: positions are the alphabet's letters, a slot per letter in the dense layout, presence in
+      a mask. Consumers ask for the child of a letter and for children in letter order; the letter's
+      numeric index (`IAlphabet`) is internal to the store.
+    - Grid: positions are the board's steps, presence its passability. The children views compact
+      them and drop which step a neighbour came from; no library algorithm needs that identity back.
+  - **What they share:** a finite set of positions per vertex - two, four, eight, an alphabet, d or
+    a board's steps, fixed at compile time or at construction - a presence test per position, and the
+    child at a position. Above that they part: binary positions mean an order with the node between
+    them, the quad tree's and the grid's mean geometry, the trie's mean letters, and the heap's mean
+    nothing beyond the vertex they are.
+  - **Findings.**
+    - The d-ary heap needs no positional capability: its positions are its vertex identities, and the
+      successor witness AR2.1 specifies gives everything its maintenance reads.
+    - The binary consumers cannot move onto a k-position capability unchanged: in-order means two
+      ordered positions with the node between them, and a k-ary in-order needs a decision about
+      where the node falls among k children (a B-tree places keys between children). A k-position
+      capability would sit beside `IChildSlots`, not generalize it, and `IChildSlots`' binary domain
+      is better stated in its type than left to its documentation.
+    - Where a position carries meaning, the meaning is a label - quadrant, letter, step, `ChildSide` -
+      and the numeric index is each structure's internal machinery. Child-by-label is already a
+      contract twice over: the trie's lettered store and the automata's labeled transition lookup.
+      Labeled positions may belong with AR2's sixth priority, labeled transitions, rather than with a
+      slot abstraction.
+    - The quad tree's first need is not positional access but a topology witness and a full-or-none
+      promise (AR2's fifth priority), since no general engine can reach it today.
+  - **Options for the owner.**
+    - (a) No general positional capability yet (recommended): keep `IChildSlots` binary and state
+      its two positions in its type; give the d-ary heap its successors (AR2.1); give the quad tree a
+      successor witness and its full-or-none promise, carrying the quadrant as a label; study
+      symbolic positions with labeled transitions. Revisit a shared capability only if two of these
+      consumers turn out to need the same position-reading algorithm.
+    - (b) A labeled-position capability - a finite label domain, presence and child per label,
+      labels in a stated order - prototyped for the quad tree and the trie's dense layout, with the
+      binary tree's `ChildSide` as a third consumer.
+    - (c) A k-integer-slot generalization of `IChildSlots`. Not recommended: no consumer found needs
+      numeric positions past two - the heap's are identities and the rest are labels.
+- **The owner's answer to AR2.1 and AR2.2 (2026-12-06).** AR2.1 is approved for implementation,
+  with further correctness tests - empty and single-element heaps, partial final levels, a branching
+  factor above the count, repeated growth and shrinkage through one witness, index arithmetic near
+  its limits, invalid branching factors - and a stated lifetime: a live witness that stays right
+  after mutations does not make a walk valid while mutations occur. Whether both heaps could use
+  computed adjacency instead of the binary heap's rebuilt table is a comparative question; the
+  binary implementation is not replaced. AR2.2 takes option (a), qualified: position, label, order,
+  direction, occupancy and arity are distinct concepts that overlap without being interchangeable -
+  a quad tree assigns quadrant labels to four positions, whose fixed arrangement allows direct
+  indexing and specialized storage, while a trie has labeled transitions without a slot per label.
+  Binary in-order is a specialized consumer of positional access, not evidence that general
+  positional access is useless; spatial trees, B-trees, multidimensional grids and fixed-degree
+  structures may bring other consumers. Authorized: state the binary-slot guarantee in its contract
+  (specification first), complete AR2.1, specify a quad-tree topology witness, investigate
+  positional access and labeled transitions together while keeping them distinct, and defer a
+  general positional contract until a consumer requires one.
+- **AR2.3 The binary slot contract made explicit — SPECIFIED (2026-12-06) for the owner's review.**
+  - Why: the owner's answer asks that the existing binary-slot guarantee be stated in its contract.
+    Today only `IChildSlots`' XML documentation says slots are 0 or 1; each of its four implementers
+    (`BinaryTreeSlots`, `BinaryTreeFormSlots`, `HeapArraySlots`, `BinaryTrieSlots`) refuses other
+    slots by a switch of its own, and `ChildSlotsChildren` and `InOrderSlotReduceOrder` spell 0 and 1
+    as literals or local constants. The contracts are named in 22 files of the library and its tests
+    (`IChildSlotsSource` in 13, among them the benchmarks' `BinaryTreeFormSlotsSource`).
+  - Options:
+    - (a) Name the guarantee in the type and give its positions names: `IBinaryChildSlots`,
+      `IMutableBinaryChildSlots` and `IBinaryChildSlotsSource`, with the two positions and their
+      count as constants on the read contract (`LeftSlot = 0`, `RightSlot = 1`, `SlotCount = 2`) that
+      the implementers and consumers use in place of literals (recommended: the type then states what
+      it promises, a reader never meets a general-sounding slot contract that accepts two values, and
+      the binary family's own spellings of two become one; the rename is mechanical);
+    - (b) the constants without the rename - smaller, but the name still reads general;
+    - (c) a two-valued position type in place of the int slot, such as `ChildSide` moved up beside the
+      contract - the strongest typing, but it makes a heap's and a binary trie's positions read as
+      sides, merging position with label, which the owner keeps apart. Not recommended.
+  - In every option: a contract test holding each implementer to accepting exactly slots 0 and 1 and
+    refusing -1 and 2, so the guarantee is checked as well as stated.
+  - Done when: the chosen option is in place, the contract test passes over every implementer, and
+    every suite passes.
+  - Must not: change a slot implementation's behaviour, generalize to k slots, or touch the LeetCode
+    tiers.
+  - **DONE (2026-12-07), option (a), on the owner's "address all that you can and implement".**
+    `IChildSlots`, `IMutableChildSlots` and `IChildSlotsSource` are now `IBinaryChildSlots`,
+    `IMutableBinaryChildSlots` and `IBinaryChildSlotsSource` (files moved, every library, test and
+    benchmark reference renamed; history keeps the old names). The two positions and their count are
+    `BinaryChildSlot.Left`, `.Right` and `.Count`, used by the four implementers' switches,
+    `ChildSlotsChildren` and `InOrderSlotReduceOrder` in place of 0 and 1.
+    `BinaryChildSlotsContractTests` holds `BinaryTreeSlots`, `BinaryTreeFormSlots`, `HeapArraySlots`
+    and `BinaryTrieSlots` to accepting exactly the two slots and refusing -1, 2, `int.MaxValue` and
+    `int.MinValue` with `ArgumentOutOfRangeException` (reading, presence, and `SetChildIn` for the
+    writable view). No slot implementation's behaviour changed. Two deviations from the
+    specification's letter, both forced:
+    - The constants sit on a class of their own, not on the read contract: a generic interface's
+      constants can be named only with its type arguments (`IBinaryChildSlots<int>.LeftSlot`), which
+      every consumer would have to spell.
+    - `BinaryChildSlot` is internal. As public constants of 0, 1 and 2 whose names share Left, Right,
+      Slot or Child, §17.5's one-source rule (`SharedValueCopyTests`) made them the source of eighteen
+      LeetCode-tier and benchmark constants. A few really are the same fact (heap-index arithmetic's
+      two children: `FindElementsInAContaminatedBinaryTree`'s `ChildIndexMultiplier` and
+      `RightChildOffset`, `CountGoodNodesInBinaryTreeBenchmarks.RightChildIndexOffset`, and the
+      allowed `NumberOfWaysToReorderArrayToGetSameBST.BinaryChildCount`), most a different fact
+      sharing a word (a game's left move, an interval's left end). Publishing them needs those
+      constants read from the library or allowed, a LeetCode-tier change the owner has deferred.
+      Every implementer and consumer today is in the library or its tests.
+- **AR2.4 The quad tree's topology witness — SPECIFIED (2026-12-06) for the owner's review.**
+  - Why: the owner authorized specifying it. The quad tree is the one structure in §3.4 that no
+    general engine reaches.
+  - What the code holds: `QuadTreeNode` is LeetCode's shape, a sealed record `(Val, IsLeaf)` with four
+    init-only quadrants. Its full-or-none shape - an internal node has all four, a leaf none - is a
+    convention its builders keep (both in the LeetCode tier) and `QuadTreeGrid.Fill` presumes. Its
+    equality is a record's, structural.
+  - Change:
+    - A stateless successor witness over `QuadTreeNode` (the successor chain, where engines are
+      written, §3.2), with a children view giving an internal node's four quadrants in the fixed order
+      top-left, top-right, bottom-left, bottom-right, and a leaf's none. Because occupancy is
+      full-or-none, a child's rank is its quadrant's position, so the compact view is positional with
+      no further contract; the quadrant's label and its geometry stay the consumer's.
+    - Its realization (§21.7): the tree tier is trusted, the caller's precondition as
+      `BinaryTreeTopology`'s is. Full-or-none is checked where it is read: a node that is not a leaf
+      but lacks a quadrant is refused, an O(1) test per visit that turns `QuadTreeGrid`'s presumption
+      into a refusal (recommended; the alternative is to trust it too).
+    - The witness declares that it represents `QuadTreeNode` as a full-or-none 4-ary tree.
+  - The experiment (correctness only): quad trees built in the tests, folded by `TreeFold` and walked
+    by the reduces. Size, height and leaf count match the construction, every node is visited once,
+    and a fold summing each leaf's painted area equals the grid's area, cross-checked against
+    `QuadTreeGrid.Materialize`, an independent consumer.
+  - Identity, recorded for program B: structurally equal subtrees are one vertex to a hashed visited
+    set or memo. A tree-tier walk keeps none, so it is unaffected. A DAG-tier fold would share results
+    between equal subtrees - sound for a pure fold, in effect hash-consing - but would pay a
+    structural comparison each time. The witness does not change equality.
+  - Must not: change `QuadTreeNode`, its LeetCode builders or solutions; claim the tree tier as
+    validated; introduce a general positional contract.
+  - **DONE (2026-12-07), with full-or-none checked when read (the recommended realization).**
+    `QuadTreeSuccessors` (stateless, public, `Graphs/Dags/Trees/Quad/`) is an
+    `ITreeSuccessors<QuadTreeNode, QuadTreeChildren>`: an internal node's four quadrants in reading
+    order, a leaf's none. `QuadTreeChildren`'s constructor is internal, so only the witness makes a
+    non-empty view, after its O(1) check; the default view is empty. It declares
+    `[Represents(typeof(QuadTreeNode), "full-or-none 4-ary tree")]`. The tree tier is trusted and its
+    comment says so; equality is left as the record's, and the comment records the hash-consing
+    observation for program B. `QuadTreeNode`, `QuadTreeGrid`'s code and the LeetCode tier are
+    unchanged (`QuadTreeGrid`'s comment now names the witness that checks what it presumes).
+    - Judgment call: the check refuses both halves of full-or-none - a non-leaf missing a quadrant,
+      as specified, and a leaf holding one. The leaf half is the same promise read from the other
+      side; a leaf with quadrants is one `QuadTreeGrid` would paint as a leaf while a walk counting
+      children would see a subtree, and no builder makes one.
+    - `QuadTreeSuccessorsTests` (12): 300 random grids of side 1 to 32 painted in random blocks, so
+      leaves fall at every level; `TreeFold`'s size, height and leaf count equal what the
+      construction recorded; the painted area two ways - a fold of each subtree's painted share and a
+      depth-first reduce adding each painted leaf's cells at its depth - equals the grid's ones and
+      `QuadTreeGrid.Materialize`'s; depth-first and breadth-first reduces enter every node once by
+      reference. Also: quadrants in reading order (`Assert.Same`), leaves and the default view
+      empty, a single-leaf tree, indices outside the four refused, each missing quadrant refused, a
+      leaf holding a quadrant refused, a malformed node two levels down refused only by a walk that
+      reaches it, and four equal leaves (record-equal) each entered.
+- **Positional access and labeled transitions, investigated together (2026-12-06), keeping the
+  owner's six concepts apart.**
+
+  | Structure | Position | Label | Order | Direction | Occupancy | Arity |
+  | --- | --- | --- | --- | --- | --- | --- |
+  | Binary tree | two slots | `ChildSide`, naming the positions | left before right; in-order puts the node between | none | partial | at most 2 |
+  | Quad tree | four, a fixed arrangement | quadrants, naming the positions and their regions | top-left, top-right, bottom-left, bottom-right | spatial, a half in each axis | full-or-none | exactly 4 or none |
+  | d-ary heap | computed, `FirstChild` plus k | none | positional | none | complete | at most d |
+  | Word trie | a slot per letter in the dense layout, none in the packed or hashed | the letters, on the transitions | letter order, or none when hashed | none | sparse | the alphabet's size |
+  | Grid | the board's step table | `GridStep`, a direction vector | the table's order | spatial, the step's vector | partial (passability) | the step count |
+  | Automaton | none | symbols, on the transitions | none | none | sparse | variable |
+
+  - Position and label meet only where a label names a fixed position (binary and quad trees). A
+    trie or an automaton has labels without positions; a heap has positions without labels; a grid's
+    labels carry geometry, and its positions are table indices.
+  - Occupancy decides whether a compact enumeration keeps positions. Where it is full or full-or-none
+    (the quad tree, the heap's complete levels), a child's rank is its position. Where it is partial
+    or sparse (a binary tree's right-only child, a grid's blocked steps), compaction drops the
+    position, and only a consumer that needs it pays for keeping it.
+  - So a positional capability earns its place exactly where occupancy is partial and a consumer
+    reads the position: binary in-order today; a grid algorithm whose cost depends on the step taken,
+    if one arrives. The quad tree needs none, given full-or-none; an octree would be the same. A
+    labeled-transition capability serves the sparse labeled relations, the trie's and the automata's,
+    and already exists twice over (the lettered store, the automata's lookup).
+  - Recommendation: keep the general positional contract deferred, as the owner decided; give the
+    quad tree its witness (AR2.4) with no positional contract; take up labeled transitions as AR2's
+    sixth priority with the trie and the automata as its consumers.
+- **RQ6 The parent direction, surveyed against `IParentStep` (2026-12-07, round 7; read-only).**
+  There are seven spellings, not the five AR1 counted: it missed the union-find forest and the
+  pre-order tour's table.
+
+  | Spelling | Where | The parent is | A root | Read by | Tier |
+  | --- | --- | --- | --- | --- | --- |
+  | `IParentStep.TryParent` | `FenwickQueryTreeParent`, `FenwickUpdateTreeParent` | computed from the position | answers false | `ParentChain.Reduce`; `FenwickForestLayout`, which inverts it to children | forest |
+  | `ICompleteTreeIndex.Parent` | `BinaryHeapIndex`, `DaryHeapIndex` | computed, (i - 1) / d | never asked: a precondition | `DaryHeap`'s sift-up | complete tree |
+  | `HeapArrayIndex.Parent` (static) | the binary heap array | computed, (i - 1) / 2 | never asked | `Heap`'s sift-up; `HeapByTopology` (Algorithms) | complete tree |
+  | `PreOrderTour.ParentOf` | a tour's table, built once | stored | `ParentArrayTree.NoParent` (-1) | `PreOrderLowestCommonAncestor` | tree |
+  | `DisjointSetForest.GetParent`, walked by `DisjointSet.Find` | the union-find forest | stored, rewritten by linking and by path compression during `Find` | names itself | `DisjointSet`, `KeyedDisjointSet` | forest, mutated by reads |
+  | `IPredecessors.Predecessors` | `ReversedSuccessors` | materialized from the forward relation, any number per vertex | an empty view | `BidirectionalDistance`, `RetrogradeAnalysis` | graph |
+  | `DoublyLinkedPredecessors` | a doubly linked list | stored `Previous`, presented as successors | no successor | anything that walks an `ISuccessors` | graph (a caller can link a cycle) |
+
+  - Three root conventions (false, a -1 sentinel, a self-parent) and two places where the root is
+    never asked, because the reader's loop stops first. Only `IParentStep` states a contract; the
+    heap's parent sits on a shape witness beside `FirstChild`, where sift-up already knows it is
+    not at the root, so a `TryParent` there would add a test to a hot loop for no reader.
+  - The union-find forest is the one parent relation its readers change: `Find` compresses the
+    path it walks. `ParentChain` over it would be a `Find` without compression - a correct read,
+    but not what its readers want.
+  - `IPredecessors` and `DoublyLinkedPredecessors` are the graph tier's reverse relation;
+    `IParentStep` is its forest restriction (at most one predecessor). They already meet by tier: an
+    adapter presenting a parent step as a zero-or-one predecessor view would be mechanical, and no
+    algorithm needs it.
+  - Reachable as `IParentStep` with no design change: `PreOrderTour` (a parent unless `NoParent`),
+    `ParentArraySuccessors`' validated array, and the heap indexes (a parent unless position 0). None
+    has a reader that needs the general contract; `PreOrderLowestCommonAncestor` reads the tour's
+    table directly.
+  - **Options for the owner.**
+    - (a) Keep them apart until a reader needs the general contract (recommended). They differ in
+      what their readers rely on - root convention, mutation by reads, multiplicity, cost in a hot
+      loop - and the one generic reader, `ParentChain`, serves the Fenwick forests. The reader to
+      watch for is a generic ancestor query, such as a binary-lifting table or a path-to-root fold
+      over any forest; it would read `IParentStep`, and the stored tree parents would then gain
+      witnesses.
+    - (b) Give `PreOrderTour`, `ParentArraySuccessors` and the heap indexes `IParentStep` witnesses
+      now, beside their own reads: no behaviour change, but four witnesses with no reader (§13.7).
+    - (c) One root convention for all - not recommended: the self-parent is the representation the
+      union-find's `Find` and rank bookkeeping are written against, and the sentinel and the
+      precondition each suit their readers; changing any buys no reader anything.
+- **RQ5 Labeled transitions, surveyed (2026-12-07, round 7; read-only).** The capability exists:
+  `ILabeledTransitionLookup<TState, TLabel>` (`TargetFrom`, the state a label leads to or null) and
+  `ILabeledTransitionStore` over it (`GetOrAddTargetFrom`), in `Graphs/Automata/`, with
+  `TState : class`.
+  - Implemented by `TrieTransitionLookup`/`TrieTransitionStore` (any char-lettered trie store:
+    `AlphabetSlots` in either layout, `HashedChildren`) and the internal
+    `AhoCorasickTransitionLookup`/`AhoCorasickTransitionStore`.
+  - Read generically only by tests: `LabeledTransitionLookupTests`' walker and
+    `LabeledTransitionStoreTests`' builder. The structures' own walks do not go through it:
+    `TrieWalk.Find` and `GetOrAddPath` call the store's `ChildFor`/`GetOrAddChildFor` directly, and
+    `AhoCorasick` builds and matches over its own nodes.
+  - Out of reach:
+    - `SuffixAutomaton`: its states are indices into a list and its transitions a
+      `HashMap<char, int>` per state, so `TState : class` - identity by reference - excludes it. Yet
+      its private `TryWalk` (step each label, stop at the first missing transition) is the same loop
+      as `TrieWalk.Find`: the one real duplication the contract could serve, and the one it cannot
+      reach.
+    - The bit tries (`BinarySlots`, `TwoFieldBitTrie`): integer digit labels; the trie adapters fix
+      `char`. The contract is generic over the label, so an adapter is mechanical, but nothing would
+      read it.
+    - `SuffixTree`: an edge is labeled by a run of the text, so one transition consumes many
+      characters (a path-compressed transition) - a different label shape, not a different label type.
+    - No table-driven DFA exists; if one arrives, its states are indices too.
+  - Kept distinct from positional access, as the owner asked: labels here name transitions with no
+    slot per label (the hashed store and the suffix automaton keep only the labels present).
+  - **Options for the owner.**
+    - (a) A lookup over identity-by-value states - a `TryTargetFrom(state, label, out target)` form
+      with `TState : notnull`, since a nullable return cannot say "none" for an `int` state - so the
+      suffix automaton and any index-identified automaton reach it, and `TrieWalk.Find` and
+      `SuffixAutomaton`'s walk become one walker. Recommended, as part of program B (identity and
+      representation): it is the identity question - reference against index - in its first concrete
+      case. Whether it replaces the current contract or sits beside it is the decision; replacing
+      changes the two adapters and the two tests, nothing else.
+    - (b) Keep the contract and adapt the bit tries now - mechanical, no reader.
+    - (c) Route the structures' own walks through the contract - their hot paths; it waits for
+      measurement, deferred.
+    - (d) A path-compressed transition contract for the suffix tree and a future radix trie - wait
+      for a second consumer.
+- **RQ3 The mask compaction, surveyed (2026-12-07, round 7; read-only).** The "nine `PopCount`
+  sites" are three operations, and only two of them compact:
+  - *Count* (the mask's cardinality), nine places: `LetterSet.Count`, `AlphabetSlots.Count`,
+    `GridChildren.Count`, `CellChildren.Count`, `Bitboard256.Count`, `BitboardGame` (twice),
+    `OpenLinesEvaluation` (three). A single `PopCount` call each; nothing to share.
+  - *Rank* (set bits below a position: a present child's slot in a packed array), three places:
+    `PackedTrieLayout.PositionOf`, `CentreFirstColumns` (Algorithms), and `Bitboard256.CountBelow`,
+    which adds a four-word layer over the one-word rank.
+  - *Select* (the position of the k-th set bit: a child's letter or step from its rank), six places,
+    each the same clear-the-lowest-bit loop and a trailing-zero count: `AlphabetSlots` (a child's
+    letter by rank), `DenseTrieLayout.PositionOfRank`, `GridChildren.Get`, `CellChildren.Get`,
+    `BitboardGame.NthSetBit`, and `Bitboard256.NthBit` - the only one with BMI2's `PDEP`, which finds
+    the bit in one instruction where the processor has it.
+  - So select is a real duplication: six copies of one word-level operation across two tiers
+    (DataStructures four, Domain two), with a faster form in one of them; rank's three copies add
+    the third tier, Algorithms. This is the second concrete case the dependency audit said would
+    reopen placement: a helper every copy can read must live in Domain, as `Scan` does.
+  - **Options for the owner.**
+    - (a) A word-level rank and select in `Domain/Computing/Binary/`, beside `BitWidths` (a fact
+      about machine words, as `BitWidths` is), read by every one-word rank and select above;
+      `Bitboard256` keeps its four-word layer on top. Results are identical. Recommended, with `PDEP` included, the
+      choice the library already made for `Bitboard256`; the speed change reaching the trie and
+      grid children views is then measured when measurement reopens, and the plain loop is one line
+      to restore if it loses. Settles the audit's second case by placement, not by changing the four
+      areas.
+    - (b) The same helper without `PDEP`, so no site's speed changes until measurement: removes the
+      copies, defers the speed question.
+    - (c) Leave the copies: each is three lines and correct; the duplication stays visible in this
+      record.
+- **A minimal state-transition contract - DONE (2026-12-07, round 7, G4), the review's "separate
+  local transition, universe enumeration and bounded successor materialization".**
+  - Survey: `IStateSpace` had four members, and its readers split cleanly. `StateSpaceSuccessors`
+    read only `MaxSuccessors` and `WriteSuccessors`; `StateSpaceVertices` only `StateCount` and
+    `StateAt`; `StateGraph` all four. The bound cannot come apart from the writing - it sizes the
+    caller's buffer - so the review's three pieces are two plus `ISuccessors`, the transition with no
+    bound, which already exists. Meanwhile the single contract made implementers state what no
+    search reads: `PuzzleSlides.StateCount` throws from 13 cells, and `RaceCarCommands` (LeetCode
+    tier) invents a position bound to have a count.
+  - Change: `IStateTransitions` (the moves and their bound) and `IStateUniverse` (the numbering);
+    `IStateSpace` now joins the two and declares nothing of its own. `StateSpaceSuccessors` asks for
+    `IStateTransitions` and `StateSpaceVertices` for `IStateUniverse`; `StateGraph` keeps
+    `IStateSpace`. No implementer changed - `LockTurns`, `PuzzleSlides` and `RaceCarCommands` still
+    implement `IStateSpace` - so nothing in the LeetCode tier moved. Behaviour is unchanged.
+  - Tests (`StateSpaceCapabilitiesTests`, 3): a space that states only its moves (double or add
+    seven, modulo 1009) is walked breadth-first through `StateSpaceSuccessors` with a hashed visited
+    set and reaches exactly what a hand-written breadth-first search reaches; its successors come in
+    its own order; a space that only numbers five states is ranked through `StateSpaceVertices`.
+  - Judgment call: implemented rather than only specified, because the split names exactly what the
+    two adapters already read, as the vertex sink did, and settles no question beyond it. Left for
+    the owner: whether `RaceCarCommands` should drop its invented bound and state only its moves (a
+    LeetCode-tier change, deferred).
+- **Workspace surfaces and lifecycle, surveyed (2026-12-07, round 7, G5; read-only; program C).**
+  The review's three execution surfaces - convenience, reusable workspace, bounded execution - and a
+  workspace's lifecycle, against what the library does today:
+  - *Convenience* (the algorithm allocates its state per call) is the default almost everywhere:
+    `SemiringPathSearch` (its best-value map, indexed heap and settled array, its comment says so),
+    `DepthFirstSearch`'s explicit stack and visited set, `DenseDistanceMatrix`, `ShortestPath`'s public
+    overloads (hashed maps made inside), `IterativeFoldEvaluation`.
+  - *Reusable workspace* already exists in one shape - per-vertex state as property-map type
+    arguments the caller supplies - and is public in two places: `Reduce.Graph`'s `TVisited`
+    ("vertices walked by earlier calls, which this walk will not enter again") and the void
+    `ZeroOneBreadthFirstDistances.From` overload's `TDistances`. It is internal or private
+    elsewhere: `MemoizedFold` (internal) takes its memo map; `ShortestPath`'s `Explore` takes its three maps (distances,
+    settled, predecessors) but only the allocating overloads are public; `StronglyConnectedComponents`,
+    `BridgesAndArticulationPoints` and `TopologicalSort` take their index, low-link and in-degree maps
+    the same way inside. `GraphEccentricity` is the one algorithm that reuses a workspace across runs
+    itself: a stamped set cleared in O(1) between its V searches.
+  - *Bounded execution* exists only as storage, never as an algorithm surface: `FixedIndexedBuffer`
+    (the caller's array, fixed capacity) under `DaryHeap`; `DepthLimitedSearch`'s `stackalloc` for a
+    position's moves under a limit; `ZipFoldAlgebra`'s pooled buffers.
+  - *Lifecycle* is stated for one representation only: the stamped map's logical `Clear` and
+    physical `ClearAndRelease` (round 6). Nowhere is it stated who resets a supplied map (caller or
+    algorithm), what a map holds after a run that threw (partial state), or which results survive a
+    reset; `Reduce.Graph`'s visited set is deliberately kept between calls, so "the algorithm clears
+    at start" cannot be the rule everywhere.
+  - **Options for the owner.**
+    - (a) Make the property-map shape the workspace surface (recommended): publish the map-taking
+      overloads where an algorithm's per-vertex state is all property maps - `ShortestPath` first,
+      whose `Explore` already takes its three, then the connectivity algorithms - with one lifecycle
+      rule stated once in ARCHITECTURE.md: a supplied map is the caller's; the algorithm presumes it
+      empty unless its contract says it accumulates (as `Reduce.Graph`'s visited set does); after a
+      run that throws, its contents are unspecified until cleared; a stamped map makes the reset
+      O(1). It reuses what exists, and the allocating overloads stay as the convenience surface.
+    - (b) A workspace object per algorithm (`DijkstraWorkspace` holding its maps and heap, with its
+      own `Reset`): one value to pass and a lifecycle on one type, but a type per algorithm, and it
+      hides the representation choice the property maps make visible.
+    - (c) Bounded execution as its own surface: fixed-capacity overloads over caller arrays for the
+      heaps and stacks inside algorithms (the `FixedIndexedBuffer` pattern) - after (a), since it
+      needs the workspace rule first.
+    - Not covered by any option yet: state that is not per-vertex (`SemiringPathSearch`'s indexed heap,
+      a frontier queue), which (a) leaves allocating until a frontier workspace is designed.
+- **Numeric realizations of min-plus, specified (2026-12-07, round 7, G6; program D).**
+  - Today: one realization, `MinPlus<Element>` over any `INumber` with `IMinMaxValue`, whose zero
+    is `Element.MaxValue` and whose `Multiply` saturates through `checked` and a caught
+    `OverflowException`. Read by `AllPairsShortestPaths` (both overloads, through
+    `AlgebraicPathClosure`) and by tests. `ShortestPath` and `BellmanFord` do not use it: each adds
+    with `TWeight`'s own operator.
+  - Two limits found and stated this round (comments made true and pinned by tests, no behaviour
+    changed):
+    - For a floating element, `checked` does nothing, so a sum past the maximum becomes positive
+      infinity, not the zero: unreachability then has two values, and `AllPairsShortestPaths`'
+      `ToDistances`, which tests equality with `MaxValue`, would report such a pair as reachable at
+      distance infinity. Pinned in `SemiringLawTests`.
+    - `ShortestPath`'s relaxation and `BellmanFord`'s add unchecked, so an integer path sum past the
+      type wraps: in Dijkstra a sum past `int.MaxValue` is reported as a large negative distance,
+      below every real one. Their non-negative-weight precondition was stated; this one was not.
+      Pinned in `ShortestPathNumericLimitTests` (wrapping past the type, exact within it).
+  - **Candidate realizations** (the owner's list), each a semiring witness beside `MinPlus`, none
+    replacing it:
+    - (a) Checked bounded (recommended first): `Multiply` reports an unrepresentable finite sum -
+      throws `OverflowException` - instead of reading it as unreachable; zero stays `MaxValue`. The
+      laws then hold exactly wherever it returns, negative operands included, and the one thing the
+      current saturation misreads becomes a refusal. Cheapest: the current body minus the catch.
+    - (b) Floating with infinity as its zero, for `IFloatingPointIeee754` elements: zero is
+      positive infinity, `Multiply` is plain addition (IEEE already keeps infinity absorbing), and
+      NaN is a stated precondition. Removes the two-value unreachability above.
+    - (c) Exact signed values with a distinct infinity: an element pairing a finite value with an
+      infinity flag, so every finite value is a real distance (the maximum included) - a wider
+      element, so its cost waits for measurement.
+    - (d) Non-negative saturating: what `MinPlus` already is on its stated domain; naming it as such
+      (a domain check on construction or a doc-only distinction) is the owner's choice.
+    - Wrapping arithmetic is the owner's "generally unsuitable", and the pinned Dijkstra limit shows
+      why.
+  - Separately for the owner: whether `ShortestPath` and `BellmanFord` should take their arithmetic
+    from a semiring witness (so a checked realization reaches them) or keep `TWeight`'s operators
+    with the limit stated. The owner's rule stands either way: non-negative weights are Dijkstra's
+    restriction, not min-plus's.
+- **The hashed tries' rank fetch moved onto `HashMap`'s live view - DONE (2026-12-07, round 7, G7).**
+  - Survey: the Tries row named an allocation-free `HashMap` enumeration as what a hashed trie needs
+    for its tree topology. Its topology already existed (`TrieChildren` and `TrieNodeChildren` read
+    `ChildOfRank`), but both hashed stores, `HashedChildren` and `HashedNodeChildren`, answered
+    `ChildOfRank` by walking `_children.Values` - a snapshot that copies every child on each call -
+    so sweeping a node's children rank by rank, which is how a tree walk reads them, cost O(n^2)
+    time and O(n^2) allocation per node.
+  - Change: both walk `_children.LiveEntries` instead. The order is the same - the live view walks
+    the snapshots' bucket-chain order, which `HashMapLiveEntriesTests` holds it to - so every rank
+    names the same child as before; the fetch is still O(n) but copies nothing. Their comments say
+    so. `Letters` and `Nodes` stay snapshots.
+  - Tests (`HashedChildrenRankTests`, 2): each store's ranks name every child once (and
+    `HashedNodeChildren`'s follow its `Nodes` snapshot's order), and 200 fetches stay within a 1 KiB
+    allocation allowance. Load-bearing check: putting `HashedChildren` back on the snapshot walk
+    fails the allocation test; restored byte-identically.
+  - Not changed: the fetch stays O(n) per rank, so a full sweep is still O(n^2) time. A view that
+    walks once for every rank needs a children contract other than indexed `Get` - a question for
+    RQ5's labeled transitions, where the hashed trie is a consumer.
+- **Round 7 close-out (2026-12-07): the review's gaps after "/loop continue to address all gaps".**
+  Landed: RQ6's parent survey (seven spellings), RQ5's labeled-transition survey, RQ3's compaction
+  survey (select written six times), the state space split into its moves and its numbering
+  (implemented), the workspace survey, the numeric realizations specified with two limits stated
+  and pinned (unchecked path sums in `ShortestPath` and `BellmanFord`; a floating `MinPlus` sum
+  reaching infinity rather than its zero), and the hashed stores' rank fetch moved onto `HashMap`'s
+  live view (implemented: it copied every child on each fetch). Every remaining gap now needs one of
+  the owner's decisions, each recorded with options and a recommendation:
+  - RQ6: keep the parent spellings apart until a generic ancestor query needs `IParentStep`.
+  - RQ5: a `TryTargetFrom` lookup over states identified by value, so the suffix automaton reaches
+    the labeled-transition contract - program B's first identity case.
+  - RQ3: a word-level rank and select in `Domain/Computing/Binary/` with `PDEP`, settling the
+    dependency audit's second case by placement.
+  - Workspace: publish the property-map overloads as the workspace surface, `ShortestPath` first,
+    with one lifecycle rule in ARCHITECTURE.md.
+  - Numeric: a checked bounded min-plus first; whether `ShortestPath` and `BellmanFord` take their
+    arithmetic from a semiring witness.
+  - Deferred LeetCode-tier follow-ups this round adds: `RaceCarCommands` could state only its moves;
+    `BinaryChildSlot` could become public (round 6).
+  - Still deferred by the owner's rulings: measurement (AR3, O5, the heap's computed adjacency),
+    the LeetCode tiers (P2.8f), and the evidence store.
+  The loop that drove this round stops here: nothing further is implementable without a decision.
+- **A checked min-plus realization - DONE (2026-12-07, round 8, H1), G6's recommended option (a).**
+  `CheckedMinPlus<Element>` (`Domain/Mathematics/Algebra/Semirings/`), for `IBinaryInteger`
+  elements: the same minimum and addition as `MinPlus`, zero still `Element.MaxValue`, but a finite
+  sum past either end of the type, or one landing exactly on the maximum, throws
+  `OverflowException` instead of reading as unreachable. Every value it returns is exact, negative
+  operands included; the laws hold wherever both sides return, and the review's counterexample
+  throws on the grouping `MinPlus` answers wrongly. Integers only, since `checked` does nothing for a
+  floating type (that realization, infinity as zero, is G6's option (b), not built).
+  `MinPlus` is unchanged; ARCHITECTURE.md's Semirings row names both.
+  - Tests: the semiring laws over the small signed values and over long values with the zero among
+    them; each refusal (past the maximum, onto it, past the minimum) and the exact neighbours; the
+    counterexample; `AlgebraicPathClosure` over random graphs agrees with `MinPlus` where sums fit,
+    and refuses a two-edge path whose length the type cannot hold, where `MinPlus` reads it as
+    unreachable. Load-bearing check: dropping the onto-the-maximum refusal fails a test; restored
+    byte-identically.
+  - Not done, the owner's: wiring `ShortestPath` or `BellmanFord` to a semiring witness so the
+    checked realization reaches them (G6's separate question).
+- **Word-level rank and select - DONE (2026-12-07, round 8, H2), RQ3's recommended option (a).**
+  `RankSelect` (`Domain/Computing/Binary/`, beside `BitWidths`): `RankBelow(word, position)`, the
+  set bits below a position, and `Select(word, rank)`, the position of the set bit of a given rank -
+  BMI2's `PDEP` where the processor has it, the clear-the-lowest-bit loop otherwise (internal
+  `SelectByClearing`), 64 when the word has no set bit of that rank. Read by all nine one-word sites:
+  rank in `PackedTrieLayout.PositionOf`, `CentreFirstColumns` and `Bitboard256.CountBelow`'s word
+  layer; select in `AlphabetSlots` (a child's letter by rank), `DenseTrieLayout.PositionOfRank`,
+  `GridChildren.Get`, `CellChildren.Get`, `BitboardGame.NthSetBit` and `Bitboard256.NthBit`, whose
+  `PDEP` arm moved into the helper. ARCHITECTURE.md's two `Computing/Binary/` rows name it.
+  - Placement: Domain, as the dependency audit foresaw for this second case; the four areas and the
+    dependency policy are unchanged.
+  - Named `RankSelect`, the standard name for the pair; `WordBits`, the first draft, already meant
+    "bits per word" inside `Bitboard256`.
+  - Behaviour: identical answers within each caller's contract. One change outside a contract: the
+    grid children views' `Get` now refuses a negative index with `IndexOutOfRangeException`, as it
+    already refused an index at or past the count; before, the clearing loop skipped no bits for a
+    negative index and returned the first child.
+  - Speed: the trie layouts, the grid views and `BitboardGame` now select with `PDEP` where they
+    looped; not measured (measurement deferred), and the loop is one line to restore if a pass shows
+    it losing.
+  - Tests (`RankSelectTests`, 2): rank at every position of 404 words (random densities and the edge
+    words) against a bit-by-bit count; select at every rank against the set bits listed, 64 at the
+    popcount, for both the deposit and the clearing forms. Load-bearing checks: an off-by-one in the
+    deposit, then in the clearing loop, each fails a test; restored byte-identically.
+  - Concurrent copies: while this item ran, the other session's games landed four more selects -
+    `HexGame.Next`, `PentagoGame.Next`, `QuartoGame.NthClearBit` (a select over the complement) and
+    `ReversiGame.Next`. They are left to that session, which has been told `RankSelect` exists; two
+    (Hex, Pentago) keep the selected bit as a mask, so their out-of-range move would need a guard
+    before the swap. Migrated by that session the same day (`d3e4ddc64`): all four read `RankSelect.Select`, Quarto's
+    two clear-bit selects as `Select(~mask, ordinal)`, and Hex and Pentago guard the out-of-range move
+    so it still places nothing (`1UL << 64` would be `1UL`); the games' tests, the 3x3 Hex, 4x4 Reversi
+    and 2x2 Quarto solves among them, pass unchanged.
+- **The reusable workspace surface and its lifecycle rule - DONE (2026-12-07, round 8, H3), G5's
+  recommended option (a), `ShortestPath` first.**
+  - `ShortestPath.Dijkstra`'s workspace overload: every piece of the search's state is the caller's -
+    the frontier (an `IPriorityQueue`), the distances (`IVertexMap`), the settled set (`IVertexSet`)
+    and the predecessors (`IVertexSink`, so a `DiscardingVertexSink` when no path is wanted). It runs
+    the same `Explore` as the allocating overloads with the exhaustive goal, refuses a frontier that
+    does not start empty (`ArgumentException`, as the frontier overloads already did), and returns
+    nothing: the answer is in the caller's maps.
+  - The lifecycle rule, stated once in ARCHITECTURE.md's property-map paragraph: a supplied map, set
+    or frontier is the caller's; the algorithm presumes it empty unless its contract says it
+    accumulates across calls (`Reduce.Graph`'s visited set does); on return what it filled holds the
+    answer until cleared; after a call that throws every piece is unspecified until cleared; a reset
+    costs what the representation's reset costs (O(1) stamped, O(n) `ClearAndRelease` or a dense
+    array). The allocating overloads stay the convenience surface.
+  - Correction to G5's survey: a caller-supplied frontier already existed - the frontier overloads
+    of Dijkstra and A*, and A*'s `FrontierAndPredecessors` bundle (frontier and predecessor
+    dictionary) - with the distances still allocated inside. The new overload is the first that
+    leaves no per-call allocation in the engine.
+  - Tests (`ShortestPathWorkspaceTests`, 2): one heap and three stamped maps, allocated once, serve
+    a search from each of 30 vertices of a random graph, cleared in O(1) between searches; every
+    search's distances equal the allocating overload's, every recorded predecessor lies on a
+    shortest path, and the frontier ends empty. A frontier holding a candidate is refused.
+    Load-bearing check: removing the emptiness guard fails the refusal test; restored
+    byte-identically.
+  - Left for later items of program C: the connectivity algorithms' and `SemiringPathSearch`'s
+    workspaces (the latter's indexed heap is not a property map), and bounded execution (option (c)).
+- **Labeled transitions over states identified by value - DONE (2026-12-07, round 8, H4), RQ5's
+  recommended option (a), replacing rather than sitting beside the old contract.**
+  - `ILabeledTransitionLookup<TState, TLabel>` now asks `TState : notnull` and answers
+    `bool TryTargetFrom(state, label, out target)`; `ILabeledTransitionStore` follows (its
+    `GetOrAddTargetFrom` is unchanged). The old `TState? TargetFrom` could not say "none" for an
+    `int` state, which is what kept the suffix automaton out.
+  - The four existing adapters (`TrieTransitionLookup`, `TrieTransitionStore`,
+    `AhoCorasickTransitionLookup`, `AhoCorasickTransitionStore`) answer the Try form; their two
+    tests moved with them. Nothing in the LeetCode tier or the benchmarks named the contract.
+  - New: the internal `SuffixAutomatonTransitions` (a state is its index in the automaton's state
+    list; it declares that it represents `SuffixAutomaton` as a labeled transition system), and
+    `LabeledWalk.TryWalk`, the one label walk: from a start state, one transition per label,
+    stopping at the first that leads nowhere. `SuffixAutomaton`'s private substring walk now goes
+    through it, so the automaton's `HasSubstring` and `CountOccurrences` read the shared contract.
+  - Judgment calls: replacing the contract rather than adding a second one beside it - two lookup
+    contracts differing only in the state constraint would be the duplication RQ5 was about; and
+    the trie's own key walk (`TrieWalk`) left as it is - it reads letters through its key type and
+    sits on hot paths, the part RQ5's option (c) left for measurement.
+  - Tests: the suffix automaton walked through `LabeledWalk` reaches every substring of
+    "abracadabra" and agrees with `HasSubstring` on probes that are not substrings; the trie and
+    Aho-Corasick walks and the stores' Try reads as before. Load-bearing check: an adapter that
+    ignores its label fails four tests, the automaton's own among them; restored byte-identically.
+- **Round 8 close-out (2026-12-07): round 7's recommendations implemented.** The owner restarted
+  "/loop continue to address all gaps from the review" after round 7 closed with every gap waiting on
+  a decision; read with the standing rule to implement the recommended option, this round built:
+  - H1 `CheckedMinPlus`, the checked min-plus realization (G6 (a)).
+  - H2 `RankSelect`, rank and select within a word, in Domain, read by nine sites (G3 / RQ3 (a)); the
+    other session migrated its four concurrent copies the same day (`d3e4ddc64`), so no hand-written
+    select remains.
+  - H3 Dijkstra's workspace overload and the workspace lifecycle rule in ARCHITECTURE.md (G5 (a)).
+  - H4 labeled transitions over states identified by value, with the suffix automaton's adapter and
+    one label walk (G2 / RQ5 (a)).
+  - Recommendations that were "wait" stayed waits: RQ6's parent spellings (until a generic ancestor
+    query), RQ4's full-or-none contract and a path-compressed transition contract (until a consumer).
+  - Still the owner's: whether `ShortestPath` and `BellmanFord` take their arithmetic from a semiring
+    witness; the floating and exact-with-infinity min-plus realizations; workspaces for the
+    connectivity algorithms and `SemiringPathSearch`, and bounded execution; routing the trie's key
+    walk through `LabeledWalk` (measurement); the deferred LeetCode-tier follow-ups (`RaceCarCommands`'
+    invented bound, publishing `BinaryChildSlot`); and everything deferred by ruling - measurement
+    (AR3, O5, the heap's computed adjacency, the speed of `PDEP` in the tries and grids), the
+    LeetCode tiers (P2.8f) and the evidence store.
+  - One unidentified `DSAExperimentation.Tests` failure occurred in H1's full run and did not recur
+    in five reruns of that build or in any later run.
+  The loop stops here.
+- **Round 9 (2026-12-07): "/loop go through implementing and resolving gaps" after round 8.** Read with
+  the standing rule to implement the recommended option and, where none was recorded, the option that
+  changes no existing contract. Still deferred by ruling and not taken up: measurement, the LeetCode
+  tiers (P2.8f and round 6-8's tier follow-ups), the evidence store, and the waits (RQ6, RQ4, a
+  path-compressed transition contract).
+- **The floating and exact min-plus realizations - DONE (2026-12-07, round 9, I1), G6's options (b)
+  and (c).** Both in `Domain/Mathematics/Algebra/Semirings/`, beside `MinPlus` and `CheckedMinPlus`;
+  neither replaces anything.
+  - `FloatingMinPlus<Element>`, for `IFloatingPointIeee754` elements: zero is positive infinity, Add
+    the minimum, Multiply plain addition, since IEEE already keeps +∞ absorbing. NaN and -∞ are stated
+    preconditions, unchecked. The laws hold up to rounding, and exactly where every sum is exact. A
+    finite sum that overflows reads as unreachable, now as the one zero.
+  - `ExtendedMinPlus<TNumber>`, for `IBinaryInteger` numbers, over `AffinelyExtendedReal<TNumber>`:
+    +∞ is the zero and reserves no value of the number type, so a path exactly as long as the type's
+    maximum is a real distance (`MinPlus` reads it as unreachable, `CheckedMinPlus` refuses it). A
+    finite sum past either end throws `OverflowException`. +∞ extends to +∞ even by -∞ (convex
+    analysis' upper addition, which keeps the zero annihilating), and -∞ extends every other value to
+    -∞. Over `BigInteger` no sum is refused. The first reader of `AffinelyExtendedReal`; its cost
+    against `MinPlus` (a wider element) waits for measurement.
+  - Correction to round 7's G6 survey: `AllPairsShortestPaths`' `ToDistances` never sees
+    `MinPlus<double>`'s second infinity. The closure seeds every unreached cell with `MaxValue`, and
+    Add keeps that over an infinite sum. The second value surfaces in `SemiringPathSearch`, which seeds
+    nothing: under `MinPlus<double>`, a vertex whose only path overflows is reported reached at +∞.
+    `MinPlus`' comment now says so, and `SemiringPathSearchTests` pins both readings.
+  - Tests: the laws (floating over exact values with +∞; exact over small integers with both
+    infinities, and over `BigInteger` at 10^30); the floating overflow reads as the zero; the exact
+    maximum is a real distance; the infinities' conventions; the review's counterexample refused;
+    each closure equals a Bellman-Ford reference on 40 random graphs; the exact closure keeps a path
+    as long as `int.MaxValue`; the search test above. Load-bearing checks: `ExtendedMinPlus` with
+    `&&` for `||` in its +∞ test fails four tests, and `FloatingMinPlus` with `double.MaxValue` as its
+    zero fails three; both restored byte-identically.
+  - Not done: G6's (d), naming `MinPlus`' non-negative saturating domain, stays the owner's choice;
+    `AllPairsShortestPaths` keeps `MinPlus` (it takes no semiring).
+  - Commit `3af8d8593`.
+- **The connectivity algorithms' workspace overloads - DONE (2026-12-07, round 9, I2), G5's option
+  (a) carried past `ShortestPath`.** Each algorithm's per-vertex state was already property maps,
+  passed inside; each now has a public overload, over a vertex universe in the topology's own child
+  order, that takes them from the caller:
+  - `StronglyConnectedComponents.Tarjan(successors, vertices, discoveryIndex, lowLink, onStack)`: on
+    return the maps hold every vertex's index and low-link, and the on-stack set is empty again.
+  - `BridgesAndArticulationPoints.Find(successors, vertices, discoveryIndex, lowLink)`.
+  - `TopologicalSort.TrySort(successors, vertices, frontier, inDegree, out ordering)`: a frontier
+    holding nodes is refused, as the static frontier overload already did, and it ends every run
+    empty, a refused cycle included. The refusal message became one constant for the two overloads.
+  - `ConnectedComponents.Count(successors, vertices, visited)`: the one whose contract accumulates,
+    as `Reduce.Graph`'s does - a vertex already in the set counts as walked, so its component is
+    neither entered nor counted, and on return every vertex is in it. That is what the shared body
+    always did; the overload states it.
+  - What each run still allocates is its own, not per-vertex: Tarjan's component stack and lists,
+    the bridge and articulation lists (and a set that removes duplicate articulation points), Kahn's
+    distinct vertex list and ordering. ARCHITECTURE.md's workspace paragraph names the four
+    overloads.
+  - Tests (one class each, 7): one set of stamped maps over a shared universe serves 30-40 random
+    graphs, cleared in O(1) between runs, and every result equals the hashed overload's in the same
+    order (random DAGs and cyclic graphs for the sort, both verdicts present); the maps are left as
+    stated; vertices already visited are neither counted nor entered; a non-empty frontier is
+    refused. Load-bearing checks: removing the sort's emptiness guard fails the refusal test; dropping
+    the Tarjan test's between-run clear of the discovery-index map fails it, so the overload uses the
+    caller's map. Both restored byte-identically.
+- **The semiring search's workspace, and bounded execution for both single-source searches - DONE
+  (2026-12-07, round 9, I3), G5's option (a) for `SemiringPathSearch` and option (c).** Resolves
+  G5's "not covered by any option yet" for the search's indexed heap.
+  - `SemiringPathSearch.FromSource(weighted, vertices, source, frontier, best)` takes the caller's
+    `IndexedHeap`, sized once for the universe, and its best-value map. The map doubles as the settled
+    set: a vertex is settled exactly when it is popped, which is when its value is written. So the
+    separate settled array is gone, and the search's whole state is the two pieces. A frontier holding
+    keys, or one whose capacity is below the universe's count, is refused. The allocating overload runs
+    the same body; its answers are unchanged, and its settled test now reads the map (an index lookup)
+    where it read an array - unmeasured, and only tests read the search.
+  - `IndexedHeap` gains `Capacity` and `Clear` (O(n) in the keys held). The workspace rule needs that
+    reset after a search that throws: a `CheckedMinPlus` sum the type cannot hold leaves keys on the
+    heap.
+  - Bounded execution (option (c)) needed no new surface for these two searches. The semiring search's
+    heap has its capacity fixed at construction. Dijkstra's workspace overload takes any
+    `IPriorityQueue`, so a `DaryHeap` over a `FixedIndexedBuffer` of one slot per edge plus one bounds
+    it: a search pushes once for the source and at most once per relaxation. With stamped maps, neither
+    search allocates once warm. ARCHITECTURE.md's workspace paragraph says so.
+  - Not covered: the stacks inside other algorithms (`DepthFirstSearch`'s explicit stack, Tarjan's
+    component stack) and results that are lists, which a bounded surface would take as caller-supplied
+    output sinks - program C's next question.
+  - Tests (`SemiringPathSearchWorkspaceTests` 4, `ShortestPathWorkspaceTests` +1, `IndexedHeapTests`
+    +1): one heap and one stamped map serve a search from each of 30 vertices with the allocating
+    overload's values; once warm, 30 searches of each kind stay within a 1 KiB allocation allowance; a
+    one-slot buffer refuses Dijkstra's second push (`InvalidOperationException`); a checked search that
+    throws leaves a key on the heap, and once both pieces are cleared the same workspace answers the
+    next search exactly; a holding or too-small frontier is refused; `Clear` empties a heap for every
+    key's reuse. Load-bearing checks: removing the capacity refusal fails the refusal test; a `Clear`
+    that forgets positions fails the clear test and the throw-then-clear test. Both restored
+    byte-identically.
+- **Bellman-Ford's algebra, and G6's separate question answered - DONE (2026-12-07, round 9, I4).**
+  The question: whether `ShortestPath` and `BellmanFord` take their arithmetic from a semiring
+  witness, so that a checked realization reaches them. No option was recorded, so this round took the
+  one that changes no existing contract.
+  - Answer: both keep their weight type's own operators, with the unchecked limit stated and pinned.
+    The semiring reaches the same two problems through their algebraic forms instead.
+    `SemiringPathSearch` was already Dijkstra over any selective semiring. The new
+    `SemiringRelaxation.TryFromSource` (`Algorithms/Graphs/Paths/`) is Bellman-Ford over one: rounds
+    of relaxation by Add and Multiply, the universe's count less one of them, ending early when a round
+    improves nothing, then one more round whose improvement reports a cycle that improves a path
+    (under min-plus, a negative cycle). So `CheckedMinPlus` and `ExtendedMinPlus` refuse the sums
+    the numeric forms wrap, and `ExtendedMinPlus` over `BigInteger` holds every sum.
+  - Why not change them: their signatures take `TWeight : INumber` with no witness, so a semiring
+    parameter would change every public overload and every caller. Their loops are the measured hot
+    paths, and measurement is deferred.
+  - Tests (`SemiringRelaxationTests` 2, `ShortestPathNumericLimitTests` +2): over min-plus with
+    negative edges, 60 random graphs give `BellmanFord`'s verdict, both verdicts occurring, and its
+    distances whenever there is no negative cycle; over max-min it always converges to
+    `SemiringPathSearch`'s widest values. On a path one past `int.MaxValue`, `ShortestPath` and
+    `BellmanFord` report `int.MinValue` while both semiring forms over `CheckedMinPlus` throw. Within
+    the type they agree, a negative edge included. Load-bearing checks: dropping the detection round
+    fails the Bellman-Ford test; letting any candidate replace a known value fails three. Both
+    restored byte-identically.
+- **Round 9 close-out (2026-12-07): round 8's open gaps implemented where a recommendation, or a
+  contract-preserving option, existed.**
+  - I1 `FloatingMinPlus` and `ExtendedMinPlus`, G6's options (b) and (c), with round 7's survey
+    corrected: the closure never sees `MinPlus<double>`'s second infinity; `SemiringPathSearch` does.
+  - I2 the connectivity algorithms' workspace overloads: Tarjan, bridges, the topological sort and the
+    component count (G5 (a)).
+  - I3 the semiring search's workspace over a caller-sized indexed heap, `IndexedHeap.Clear`, and
+    bounded execution shown for both single-source searches (G5 (a) and (c)).
+  - I4 `SemiringRelaxation`, Bellman-Ford over a selective semiring. It answers G6's separate question:
+    the numeric forms keep their operators, and the realizations reach both problems through the
+    semiring forms.
+  - Left, each a wait or the owner's:
+    - G6's (d), naming `MinPlus`' non-negative saturating domain: the owner's choice; its comment
+      already states the domain.
+    - A bounded surface for the stacks inside other algorithms and for list results: it needs a
+      caller-supplied output sink, and nothing asks for one yet.
+    - RQ6, RQ4 and a path-compressed transition contract: waits for a consumer.
+    - Every speed question, under the measurement ruling: the trie's key walk through `LabeledWalk`,
+      `PDEP` in the tries and grids, `SemiringPathSearch`'s settled test reading its map, and
+      `ExtendedMinPlus`' wider element against `MinPlus`.
+    - The LeetCode tiers (`RaceCarCommands`' invented bound, publishing `BinaryChildSlot`, P2.8f) and
+      the evidence store, deferred by ruling.
+    - The L12 owner queue and the recorded objectives, each specified only with the owner's
+      go-ahead.
+  The loop stops here.
+
+- **The review of cc92615f (2026-12-07), verified against the code.** An external review of the
+  branch at `cc92615f`, 65 commits after `6e42a528`. Its progress table matches the ledger (rounds 6
+  to 9). Its ten findings, each checked:
+  1. *Quad-tree identity* - confirmed and pinned. `QuadTreeNode` is a record, so equal subtrees are
+     equal values. The tree tier keeps no visited set and enters every occurrence
+     (`EqualQuadrants_AreEachEntered`), but the same tree walked by `Reduce.Graph` with a default
+     `HashVertexSet` enters two nodes for a root over four equal leaves, and five with a set built on
+     `ReferenceEqualityComparer` (`EqualQuadrants_AtTheGraphTier_AreOneVertexUnderRecordEquality`, new).
+     The tree tier and the graph tier disagree on what a vertex is unless the caller picks the
+     identity, which today can be done only through the comparer of the `HashSet` or `Dictionary`
+     behind a hashed property map. AR2.4 recorded the effect; the review rightly makes it program
+     B's first case. `QuadTreeNode`'s equality is unchanged, as the review asks.
+  2. *`FloatingMinPlus` closure* - confirmed and pinned. Its domain is finite values and +∞, but
+     `Multiply(-1e308, -1e308)` is -∞, and -∞ extended by its zero is NaN. Its comment had said a
+     finite overflow reads as unreachable, true only upward; it now states the downward case, and
+     `FloatingMinPlus_DownwardOverflow_LeavesTheDomain` pins it as the stated limit. The fix is item
+     6 below.
+  3. *Indexed adjacency is quadratic for some stores* - confirmed; recorded at G7. `HashedChildren`
+     and `HashedNodeChildren` fetch a child by rank in O(k), so a sweep of k children costs O(k^2)
+     entries examined (136 for k = 16, against 16 for one enumeration). Item 2 below.
+  4. *Property storage is graph-specific* - confirmed: `IVertexSet`, `IVertexMap` and `IVertexSink`
+     sit in `Graphs/Properties/`, keyed by vertex, dense through `IDenseVertices`. Item 3.
+  5. *Workspace guarantees differ* - confirmed. The workspace overloads make state reusable and the
+     caller's, but not bounded: Tarjan's still recurses and builds its component lists, a growable
+     heap can grow, and an element like `BigInteger` allocates in arithmetic. Item 5.
+  6. *`SemiringRelaxation` owns its result* - confirmed: `TryFromSource` allocates the
+     `DenseVertexMap` it returns. Item 5.
+  7. *Numeric shortest paths keep overflow limits* - as recorded at G6: `ShortestPath` and
+     `BellmanFord` add unchecked, stated and pinned; the realizations reach both problems through
+     `SemiringPathSearch` and `SemiringRelaxation` (round 9). Item 6 compares them.
+  8. *Minesweeper's counts are bounded longs* - confirmed, and not a limitation in any run that
+     finishes: each part count rises by one per placement visited, so passing `long.MaxValue` takes
+     some 9.2e18 visits. `PartCounts`' comment now states the bound.
+  9. *Placement follows the dependency rule* - agreed; `RankSelect` is the audit's second case
+     (round 8, H2). The review adds separating the bit operation from its hardware realization for
+     XVPE; recorded for program H. No new tier.
+  10. *Domain grows faster than the core* - the counts are the review's (Domain 295 to 382 files,
+     Data Structures 321 to 334, Algorithms 165 to 187). Its recommendation, to slow new Domain models
+     and mine the recent ones for shared abstractions (Lights Out's modular solver is its example of
+     the right direction; Minesweeper's constrained model counting the next), is the owner's call.
+  - **The six research items the review asks to have authorized, specified in its order.** Each
+    for the owner's review; none is implemented.
+    1. *Identity and equality (program B).*
+       - Cases: the quad tree (record equality against occurrence); the generational arenas
+         (`ArenaHandle`: index and generation, a stale handle a distinct identity); `IndexedHeap`
+         (items named by an int index the caller assigns); the vertex property maps (hashed ones by
+         `EqualityComparer<TVertex>.Default` unless the backing collection was built with another
+         comparer; dense ones by `IDenseVertices.IndexOf`).
+       - Question: should identity be a witness chosen where a structure is read - as order is a
+         witness - rather than whatever the vertex type's `Equals` says?
+       - Options: (a) an identity witness type argument on hashed property storage (structural,
+         reference, or an occurrence path), so a graph-tier walk states which identity it walks
+         under, the quad tree first; (b) keep comparers inside the backing collections and state
+         each structure's identity in its comment and in §3.4's table; (c) an occurrence-based
+         representation for the quad tree (a vertex is a path from the root). Recommended: (a),
+         with (c) as the witness the quad tree needs. Its first test is the pinned case.
+       - Must not: change `QuadTreeNode`'s equality or make it a class.
+    - **Item 1, identity and equality - DONE (2026-12-07), option (a).** `IVertexIdentity<TVertex>`
+      (`Graphs/Properties/`, static `Same` and `HashOf`) with two witnesses, `StructuralIdentity` (the
+      vertex type's own equality, which the one-argument hashed forms keep) and `ReferenceIdentity`
+      (each object its own vertex); the hashed storage takes one as a type argument,
+      `HashVertexSet<TVertex, TIdentity>` and `HashVertexMap<TVertex, TValue, TIdentity>`, beside the
+      unchanged one-argument forms, over a BCL collection whose comparer is the witness (an internal
+      `IdentityComparer`). No constructor over an existing collection: one built with another comparer
+      would contradict the witness the type names. `QuadTreeNode`'s equality is unchanged.
+      ARCHITECTURE.md's Properties row and property-map paragraph name the witnesses.
+      - The quad tree case now states its identity in the walk's type: a graph-tier walk over a root
+        and four equal leaves enters two nodes under `StructuralIdentity` and five under
+        `ReferenceIdentity`.
+      - Option (c) not built, and why: reference identity is node identity, not occurrence identity. One
+        leaf object hung in all four quadrants (a compressed quad tree's sharing) is one vertex by
+        reference while the tree tier enters it four times; telling occurrences apart needs a vertex
+        that carries its position. Pinned by `ASharedQuadrant_IsOneVertexByReference_AndFourOccurrencesToTheTreeTier`;
+        it waits for a consumer that shares subtrees (a hash-consed quad DAG).
+      - Option (c) built (2026-12-07, the owner's loop over the review: the recommendation named it):
+        `QuadTreePath` and `QuadTreeOccurrence` (a node at a path, equal by path) with
+        `QuadTreeOccurrenceSuccessors`/`QuadTreeOccurrenceChildren`, the tree of occurrences. A shared leaf
+        is five occurrences to a graph-tier walk; hash-consed random quad trees are walked occurrence by
+        occurrence, each leaf's path its painted square (`QuadTreeOccurrenceTests`, 9); five mutations
+        killed (ARCHITECTURE.md's decision log).
+      - Tests: the witness forms join the property-map model tests; `VertexIdentityTests` (3) over a
+        record type - set membership, map values and hash consistency under each witness; the quad
+        tree's two identity tests. Load-bearing check: reference identity falling back to `Equals`
+        fails a test; restored byte-identically.
+      - Not done, for later items: the generational arenas' and `IndexedHeap`'s identities are read in
+        item 3, where general keyed storage meets them.
+      - Done (2026-12-07): both identities stated (ARCHITECTURE.md's property-map paragraph); no contract,
+        since an arena issues its own keys and `IndexedHeap`'s are dense ints. `ArenaHandleIdentityTests`
+        (3) pins handles keying general property storage: state for a removed value never reaches the
+        value reusing its slot, and a slot-only identity witness leaks it.
+    2. *Access and enumeration (program B).*
+       - Facts: `IChildren` is `Count` and `Get(index)` with no cost promise. The engines read
+         children by index - the explicit-stack walks keep a resume index per frame, the folds copy
+         into a span. Two stores pay O(k) per index; select-backed views (grids, alphabet slots) pay
+         O(1). A cursor already exists ad hoc: `AlphabetSlotsEnumerator`, and `HashMapLiveEntries`
+         underneath the hashed stores.
+       - Options: (a) a cursor capability - start, advance, current - offered beside `IChildren`,
+         read by the engines that sweep children in order, with indexed access kept for consumers
+         that need a position (in-order slots, resumable frames); (b) the hashed stores cache an
+         array of children per node (memory against time); (c) leave it, the cost stated.
+         Recommended: (a) as an experiment on one engine (the breadth-first reduce) over the hashed
+         trie, against the indexed form, correctness first. Whether it is faster waits for
+         measurement.
+       - Must not: drop `IChildren`, or slow an indexed consumer.
+    - **Item 2, access and enumeration - DONE as the recommended experiment (2026-12-07), option (a),
+      correctness half.** A cursor capability beside indexed access: `IChildCursor<TNode>` (one
+      `TryNext`) and `ICursorChildren<TNode, TCursor> : IChildren<TNode>` (`Sweep()`, the children in
+      the same order as their indexes), in `Graphs/`; the cursor may be a ref struct (`allows ref
+      struct`). The hashed trie offers it: `HashedChildren.Sweep()` returns `HashedChildrenCursor`, a ref
+      struct over the map's live view (adding or removing a child mid-sweep ends it), and
+      `HashedTrieSuccessors` - the hashed trie's first successor witness - gives
+      `HashedTrieChildren`, which answers both `Get` (the O(k) rank walk) and `Sweep` (one pass). One
+      engine reads the cursor: `SweepReduce.BreadthFirst` (`Algorithms/Graphs/Dags/Trees/Reducing/`, tree
+      tier, `Enter` with the early stop), entering the same nodes at the same depths in the same order
+      as `Reduce.Tree`'s breadth-first order over the indexes, with k cursor steps per node where the
+      indexed walk makes k fetches of O(k) each.
+      - Indexed access stays the general contract and no existing engine changed; the cursor is the
+        specialization an engine that only sweeps can take.
+      - Tests (`SweepReduceTests`, 4): over 40 random hashed tries the sweep and the indexed walk enter
+        identical (node, depth) sequences; a node's sweep gives its 26 children in rank order; adding a
+        child mid-sweep ends it; an algebra that stops early stops the sweep at three. Load-bearing
+        check: a wrong child depth in the engine fails the equivalence test; restored byte-identically.
+      - Left: the speed comparison (measurement deferred); cursors for other views (linked successors,
+        computed neighbourhoods) and depth-first engines, whose frames would hold a cursor instead of an
+        index - a ref-struct cursor cannot be kept in a heap frame, so they need a cursor that is not
+        one; and whether any engine should prefer the cursor automatically.
+    3. *General property storage (programs B and C).*
+       - Facts: the three vertex contracts are general in their members and graph-specific only in
+         name and folder. The non-graph identity holders a general form would serve exist: the
+         arenas (occupancy, generations), `IndexedHeap` (positions per item), the schedulers and
+         ECS-style models the program names (not in the code yet).
+       - Options: (a) general keyed contracts in a folder above `Graphs` (a value per key, a set of
+         keys, a sink), with the vertex contracts extending them unchanged, so graph code keeps its
+         names and a non-graph consumer reads the general ones; (b) move and rename the vertex
+         contracts (churn across every graph algorithm); (c) wait for a non-graph consumer.
+         Recommended: (a), entered through the first real non-graph consumer - an arena's occupancy
+         read as a key set is the nearest.
+       - Must not: rename the graph contracts or add a contract with no consumer.
+    - **Item 3, general property storage - DONE (2026-12-07), option (a).** `IPropertySink`,
+      `IPropertyMap` and `IPropertySet` in `DataStructures/Capabilities/Properties/` - the vertex
+      contracts' members, moved up and keyed by any `TKey`. `IVertexSink`, `IVertexMap` and `IVertexSet`
+      now extend them and declare nothing of their own, so every graph algorithm keeps its names and
+      every witness (hashed, dense, stamped, packed, discarding) serves the general contracts unchanged.
+      The first non-graph consumer: `Memoizer.Memoize<TState, TResult, TMemo>` over a caller's
+      `IPropertyMap` - a dense map memoizes an int state space into an array, and a stamped one is
+      reused across unrelated queries with an O(1) clear. The memo may hold earlier results of the same
+      recurrence and accumulates, the one stated exception to the workspace rule's "starts empty".
+      ARCHITECTURE.md gains the `Capabilities/Properties/` row.
+      - Tests (`PropertyMapMemoTests`, 3): hashed, dense and stamped memos give the default memo's
+        answer (C(22, 11) lattice paths); a memo kept across calls computes nothing it holds; a stamped
+        memo cleared between queries recomputes from nothing. Load-bearing check: a memo run that never
+        reads the memo fails a test; restored byte-identically.
+      - Left: the arenas' and `IndexedHeap`'s keys reading the general contracts, and general names for
+        the witnesses and for `IDenseVertices` - each when a non-graph consumer needs it.
+    4. *Representation and ownership (programs B and C).*
+       - Facts: buffers (`IIndexedBuffer`, `FixedIndexedBuffer`, `GrowableIndexedBuffer`), live views
+         (`HashMapLiveEntries`), stable handles (`ArenaHandle`), packed layouts
+         (`PackedDenseVertexSet`, the tries' layouts) exist. No sparse set exists.
+       - Options: (a) investigate them together through one structure that touches all four: a
+         sparse set over a dense universe (dense iteration over members, O(1) clear, caller-owned
+         arrays) as an `IVertexSet` witness, which tests the buffer, view, handle and layout
+         questions at once; (b) survey only. Recommended: (a).
+    - **Item 4, representation and ownership - DONE (2026-12-07), option (a).** `SparseDenseVertexSet`
+      (`Graphs/Properties/`), the sparse set of Briggs and Torczon over a dense universe, as one
+      structure answering the four questions together: buffers - its two arrays may be the caller's,
+      and need no clearing, since a member is recognized only by a sparse slot pointing into the packed
+      prefix at a dense slot pointing back; views - its members read in dense order (`Count`,
+      `MemberAt`) without scanning the universe, which the byte-per-vertex and bit-per-vertex sets
+      cannot give; handles - a member's dense position is stable until a removal moves the last member
+      into the hole, stated in its comment; layout - two ints per vertex, bought for O(1) clear with no
+      generation and iteration over members only. It is an `IVertexSet` (so an `IPropertySet`), and
+      copies share one set, the count behind a reference.
+      - Tests: it joins the vertex-set model test; `SparseDenseVertexSetTests` (4): over arrays filled
+        with garbage it answers as a set model through 3,000 random adds, removes and clears and lists
+        exactly the model's members; a clear leaves both arrays untouched; copies share the set; a short
+        array is refused. Load-bearing check: dropping the back-pointer test fails three tests; restored
+        byte-identically.
+      - Left: a stable-handle variant (removal by tombstone or by generation, as the arenas do) waits
+        for a consumer that keeps positions across removals.
+    5. *Workspace guarantees (program C).*
+       - The review's five guarantees: reusable; fixed-capacity; allocation-free execution; bounded
+         execution storage; caller-controlled storage. Examples: Dijkstra's workspace overload is
+         reusable and caller-controlled, fixed-capacity only over a fixed heap, and allocation-free
+         only for a non-allocating element; Tarjan's is reusable but recurses and allocates its
+         result lists; `SemiringRelaxation` allocates its result map.
+       - Options: (a) audit every algorithm that has a workspace form against the five and record a
+         table in ARCHITECTURE.md beside the workspace rule, then add a workspace form for
+         `SemiringRelaxation`'s result; (b) the audit alone. Recommended: (a). The table is what the
+         Rust `no_std` port will read.
+    - **Item 5, workspace guarantees, and finding 6 - DONE (2026-12-07), option (a).** ARCHITECTURE.md,
+      after the workspace rule, now keeps the review's five guarantees apart - reusable, fixed-capacity,
+      allocation-free execution, bounded execution storage, caller-controlled storage - and rates every
+      workspace form against them in a table, with what each run still owns: Dijkstra's and the 0-1
+      search's are bounded only over a fixed frontier; the semiring search and relaxation are fixed and
+      allocation-free over a stamped map and a non-allocating element; the topological sort, Tarjan,
+      bridges, the component count and `Reduce.Graph` still own their recursion, walk frontiers or
+      result lists. It notes that the element matters as much as the storage (`BigInteger` allocates).
+      - Finding 6: `SemiringRelaxation.TryFromSource` gains a workspace overload filling a caller's
+        `IVertexMap`; the allocating overload now forwards to it with a fresh dense map. Rounds of
+        relaxation keep no other state, so over a stamped map the run allocates nothing.
+      - Tests (`SemiringRelaxationWorkspaceTests`, 2): one stamped map serves a relaxation from each
+        of 24 vertices, every run's values and verdict equal to the allocating overload's; a hundred
+        runs over it stay within a 1 KiB allocation allowance. Load-bearing check: a relaxation that
+        never writes its improvement fails both suites' tests; restored byte-identically.
+      - Left: bounded forms for the recursive and list-producing algorithms (they need caller-supplied
+        output sinks and explicit stacks; nothing asks yet).
+    6. *Numeric contract hardening (program D).*
+       - `FloatingMinPlus`' downward overflow (finding 2). Options: (a) refuse it - `Multiply`
+         throws when two finite operands sum to -∞, as `CheckedMinPlus` refuses an unrepresentable
+         sum; (b) restrict the domain to non-negative path sums, which would exclude
+         `SemiringRelaxation`'s negative weights; (c) give -∞ a meaning in an extended arithmetic.
+         Recommended: (a), one test per extension, the domain then closed.
+         **DONE (2026-12-07), option (a), taken ahead of items 3 to 5 as the review's second priority.**
+         `FloatingMinPlus.Multiply` refuses a sum that overflows downward to -∞ with
+         `OverflowException` (an -∞ operand the same way), so the domain - finite values and +∞ - is
+         closed under both operations; NaN stays the caller's precondition. Its comment states the
+         refusal, and the pinned limit became `FloatingMinPlus_DownwardOverflow_IsRefused` (double and
+         float, an -∞ operand, a large negative sum that still fits answered). One test of the sum per
+         extension, unmeasured. Load-bearing check: removing the refusal fails the test; restored
+         byte-identically. The rest of item 6 (exact against approximate laws, the comparison) remains.
+       **The rest of item 6 and finding 7 - DONE (2026-12-07).** Exact against approximate: `ISemiring`'s
+       comment now says which laws each realization keeps exactly and which only up to rounding, and
+       `FloatingMinPlus_OverRandomDoubles_KeepsEachLawExactlyOrUpToRounding` asserts each law the way it
+       holds over 20,000 random triples - the selective laws, the identities, the zero and both
+       distributive laws exactly (rounding is monotone, choosing only selects), Multiply's associativity
+       within four units in the last place, and at least one triple where it misses exactly, so the
+       test cannot pass by accident. The comparison (finding 7): `NumericRealizationComparisonTests`
+       holds Dijkstra, Bellman-Ford and the semiring search and relaxation under the saturating and
+       checked min-plus to identical distances over 20 random graphs, and shows on one two-edge path
+       past `int.MaxValue` how they part - the numeric forms wrap to a negative distance, the saturating
+       realization leaves the far vertex unreached, the checked one throws.
+       - Exact laws against approximate behaviour: the law tests already use exact-sum domains for
+         the floating witness; separate them explicitly - each witness's comment states which of its
+         laws hold exactly, on what domain, and which only up to rounding, and the floating law tests
+         gain a tolerance form over rounded sums. No marker type or attribute (the owner's rule that
+         metadata earns its place).
+       - Then the comparison the review asks for (finding 7): the numeric forms against the
+         realizations on the same problems, correctness first.
+
+- **Finding 10: a cross-domain generalization survey of the recent models (2026-12-07; read-only).**
+  Where each new model's computation lives, and whether it reads shared machinery:
+  - Reading general machinery already (the review's Lights Out pattern): Lights Out on
+    `ModularLinearSystem` and `ResidueRingLinearSystem` (`Algorithms/LinearAlgebra/`); the cube on
+    `StabilizerChain` (`Algorithms/PermutationGroups/`); the octal, hexadecimal and Grundy's games on
+    `SpragueGrundy` and `RetrogradeAnalysis`; Tetris and the polyomino counts on `PolyformGrowth` and
+    the polyomino equivalences; Hex on `DisjointSet`; Larger than Life on the lattice models
+    (`Z^n`, the triangular grid); Mastermind and Bulls and Cows on a `CodeBreaker` with guess strategies,
+    `KnuthMinimax` among them.
+  - Computation written inside its game, where a general family would serve:
+    1. *Minesweeper's inference* (`Algorithms/Search/GameSearch/Minesweeper/MinesweeperInference.cs`):
+       boolean variables under cardinality constraints, the constraint graph split into independent
+       parts, each part's satisfying assignments counted by weight with backtracking and pruning, the
+       parts' count vectors convolved, and conditional counts per variable. Every step is general - the
+       parts are connected components, the convolution is a polynomial product, the counting is
+       constrained model counting. Recommended: specify a cardinality-constraint counting family
+       (variables, at-most/exactly-k constraints, a component split reading `ConnectedComponents`, a
+       weighted count per part, a convolution) with Minesweeper as its first consumer, the exact-cover
+       solvers (`AlgorithmX`, `DancingLinks`) as its nearest neighbours.
+       - Done (2026-12-07, owner: "extract Minesweeper's model counting as a general family"):
+         `BooleanCardinalityConstraint` (`Domain/Mathematics/Constraints/`; exactly, at most, at least,
+         between, a member listed twice counted twice) and `CardinalityModelCounting`/`CardinalityModels`
+         (`Algorithms/Search/ModelCounting/`): parts by `DisjointSet` (a constraint is a hyperedge, so no
+         adjacency for `ConnectedComponents` is built), per-part backtracking with bounds pruning and
+         long counts by weight, prefix/suffix convolution, free variables completed by binomials when a
+         total is asked. `MinesweeperInference` states the board as constraints and reads its answers
+         off the counts, its tests unchanged. Brute-force agreement on 400 random systems; seven
+         mutations killed (ARCHITECTURE.md's decision log).
+    2. *Go's groups and liberties* (`Domain/Games/Go/GoBoard.cs`): a flood fill of its own (a `HashSet`
+       and a list) for a stone's group, its liberties, the dead groups, and area scoring's empty regions.
+       Each is a connected component of a colour on the board's grid - what the grid successor
+       witnesses and `ConnectedComponents`/`Reduce.Graph` already compute. Recommended: express them
+       through a grid successor witness filtered by colour, with the engine's visited set, when the Go
+       model is next touched.
+       - Done (2026-12-07, owner: "express Go's flood fill through the grid walks"): each color's points
+         a `Grid` by `Grid.Where`, made once per color; groups by `Reduce.Graph`, dead groups and empty
+         regions by `ConnectedComponents.ReduceEach` with value states, liberties and borders as open
+         neighbors on another color's grid. Go tests unchanged; agreement with a plain flood fill on 300
+         random boards; seven mutations killed (ARCHITECTURE.md's decision log).
+    3. *Knuth's minimax for code breaking*: a partition-minimizing guess over a hypothesis set. The
+       information-reduction step is general (twenty questions, adaptive testing); one consumer so far,
+       so recorded, not specified.
+  - The review's recommendation to slow new Domain models while these are mined is the owner's call;
+    the other session builds the models.
+
+### Program B continued: the owner's decisions after the review of cc92615f (2026-12-07)
+
+The review's implementation work is complete enough to move from isolated corrections to the next
+program: identity, representation, access and resource ownership. The owner's decisions:
+
+- **Game models** - emphasis changed, not scope (recorded at L3).
+- **Cursor access** - a first-class research direction of program B; item C1 below is authorized.
+  What matters is suspending, retaining and resuming traversal state, and the distinction between
+  an access capability and its cursor's storage lifetime, more than any C# mechanism.
+- **Bounded recursive algorithms** - specification authorized; item C2 below. Recursion is one
+  realization of state management, not a property of the algorithm.
+- **`RankSelect`** - keep the portable and hardware realizations as they are. The layers are named
+  for program H, with no dispatch framework in the prototype: the mathematical operation (rank and
+  select), the algorithmic realization (clearing bits, `SelectByClearing`; binary subdivision), the
+  hardware realization (population count, PDEP) and the selection (`Bmi2.X64.IsSupported`). A strategy
+  surface is introduced only when a concrete experiment needs one.
+- **Measurement** - the moratorium stays; item M below is prepared and not run.
+- **Qualifications** - occurrence identity is the finite tree unfolded from shared subtrees, with no
+  termination over cyclic relationships (a walk ends only at `QuadTreePath`'s depth-31 refusal) and
+  a stated cost: three ints per occurrence, the path hashed instead of a reference
+  (`QuadTreeOccurrence`'s comment). The model counter's longs are exact within their domain, not
+  unrestricted; its per-part increments are now checked, so past the bound a run is refused rather
+  than wrong, and a big-integer part count is recorded as the unrestricted strategy.
+- **Development order from here:** (1) resumable access and cursors; (2) identity and addressing -
+  scope, equality, resolution, invalidation, relocation; (3) storage and views - dense and sparse,
+  contiguous and segmented, ownership and borrowing; (4) general property storage through
+  meaningful non-graph consumers; (5) bounded execution - explicit stacks, reusable workspaces,
+  output sinks, failure semantics; (6) associative and ordered structures - shared map capabilities,
+  equality, hashing, ordering, indexing. Preserve existing implementations; no speculative universal
+  contracts.
+
+- **C1. Resumable access and cursors (program B; authorized 2026-12-07).**
+  - Facts: `IChildren` is `Count` and `Get(index)` with no cost promise - indexed access, random
+    access where `Get` is O(1). `ICursorChildren` (item 2) adds a sequential sweep whose cursor may be
+    a ref struct, so it cannot live in a heap frame. `IBinaryChildSlots` is positional access. Nothing
+    is resumable: `DepthFirstWalk` recurses on the call stack and re-reads a child by index after each
+    return, O(k) per read over `HashedChildren`, so a hashed node of k children costs O(k^2) per visit;
+    `DepthFirstSearch.Traverse` pushes successors rather than positions. No consumer needs
+    bidirectional access yet.
+  - Capabilities, as the owner lists them: indexed, sequential, resumable, bidirectional, random
+    access, positional. Capability and storage lifetime are separate axes: a sequential cursor that
+    is a ref struct is the same capability as one that is a plain value, with a shorter lifetime.
+  - Options, all three to be built and compared for correctness (speed waits for item M):
+    (a) a plain value-type cursor a frame can hold - the view and a position together;
+    (b) a cursor state the representation resumes - the frame keeps only a small value (a position),
+    and the view, re-read from the node, advances it: `Start()` and `TryNext(ref state, out child)`;
+    (c) materialized adjacency - a node's children copied once into frame-owned storage, the reference
+    strategy.
+  - Recommended: (b) as the resumable capability, since the frame holds only the position and the
+    representation keeps its meaning, with (a) as an adapter over it and (c) as a strategy over any
+    `IChildren`. First consumer: an explicit-frame depth-first reduce (shared with C2) over the hashed
+    trie, entering the same nodes at the same depths in the same order as `DepthFirstWalk`.
+  - Must not: drop indexed access or the ref-struct cursor; box or heap-allocate per cursor.
+  - **Built (2026-12-07), all three options on one engine, correctness half.** `HashMapPosition` and
+    `HashMap.TryAdvance` (the live walk's state as a value, the enumerator now sharing the step);
+    `IResumableChildren`, offered by `HashedTrieChildren`; `IFrameCursor` with `IndexedFrameCursor`,
+    `ResumedFrameCursor` (b), `CarriedFrameCursor` (a) and `MaterializedFrameCursor` (c), in
+    `DataStructures/Graphs/Cursors/`. The engine is C2's `BoundedReduce`. Every strategy enters and
+    exits as the recursive walk over 40 random hashed tries; over a fixed buffer (b) and (a) allocate
+    nothing per node and (c) does. Left: resumable views beyond the hashed trie (linked successors,
+    computed neighbourhoods), bidirectional access (no consumer), and the speed comparison (item M).
+- **C2. Bounded execution for recursive algorithms (program C; specification authorized
+  2026-12-07).**
+  - Facts: `DepthFirstWalk`, Tarjan (`StronglyConnectedComponents`) and `BridgesAndArticulationPoints`
+    recurse on the C# stack, as deep as the graph. Tarjan also keeps a component stack - a BCL
+    `Stack<TVertex>` named `CallStack`, though it is not the call stack - and builds `List<List<>>`
+    output; bridges builds result lists. Per-vertex state is already caller-suppliable (round 9, I2).
+  - Resources to control apart, as the owner lists them: execution frames (explicit capacity),
+    per-vertex state (property storage), algorithm-specific stacks (their own capacity and lifetime),
+    output (caller storage or sinks), exhaustion (explicit failure and partial-result semantics).
+  - Options: (a) an explicit-stack strategy beside each recursive form: frames in a caller-supplied
+    `IIndexedBuffer` with a stated capacity, each algorithm-specific stack supplied separately with
+    its own capacity, output to a sink, and a run that reports exhaustion as an outcome value - which
+    resource ran out - with the partial result defined (what has been emitted is final; the property
+    maps are unspecified until cleared); (b) one workspace object bundling every resource.
+    Recommended: (a). The owner's instruction rules out (b) as a default: Tarjan's frames and its
+    component stack are different things.
+  - First consumers, in order: the depth-first reduce (C1's engine), Tarjan, bridges.
+  - Must not: replace or slow the recursive forms (they stay, a legitimate strategy); merge the DFS
+    frames and Tarjan's component stack; throw where exhaustion can be reported.
+  - **First consumer built (2026-12-07): the depth-first reduce.** `BoundedStack` (a caller's
+    `IIndexedBuffer` with a stated capacity, `TryPush` refusing past it), `WalkFrame`, `RunOutcome`
+    (`Completed`, `FramesExhausted`, `WorkStackExhausted`) and `BoundedRun`; `BoundedReduce.DepthFirstTree`
+    and `DepthFirstGraph` over `BoundedDepthFirstWalk`. Partial result: the reduce so far, the open path
+    on the stack, every entered node having had a frame. Tests `BoundedReduceTests` (8),
+    `BoundedStackTests` (4), `HashMapPositionTests` (4); seven mutations killed. Next: Tarjan, then bridges.
+  - **Tarjan and bridges built (2026-12-07).** `TarjanBounded` (frames and component stack as two
+    `BoundedStack`s with their own capacities, `TarjanMaps`, a component-number sink; outcome names the
+    stack that ran out; components written before a stop are whole) and `FindBounded` (`LowLinkFrame`,
+    `LowLinkMaps`, bridges and articulation points into caller sets; everything written is true). Tests
+    `TarjanBoundedTests` (6, one checking a run over fixed buffers and dense maps allocates nothing),
+    `BridgesBoundedTests` (4); eleven mutations killed. C2's three named
+    consumers are done; the workspace guarantees table rates them. Left: a bounded form of the other
+    recursive engines (the folds, `CheckedFold`), each when a consumer needs it.
+- **B2. Identity and addressing (program B, the owner's development order item 02; 2026-12-07).**
+  - Survey, by the owner's five questions:
+    - *Equality* - chosen where state is kept: `IVertexIdentity` witnesses (structural, reference),
+      `QuadTreeOccurrence` (by path), a dense universe's index, `ArenaHandle`'s record equality.
+    - *Resolution* - from a name to what it names: `GenerationalArena.TryGet`, `IDenseVertices.IndexOf`
+      and `VertexAt`, `HashMap.TryGetValue`, `IndexedHeap`'s key to position.
+    - *Invalidation* - when a name stops naming: a removed value's handle goes stale by generation; a
+      live walk or `HashMapPosition` by the storage's version once a key changes; a stamped map's
+      values by the epoch at `Clear`; a sparse set member's dense position when a removal moves the
+      last member into its hole.
+    - *Relocation* - a value moving while its name holds: `DenseGenerationalArena` moves the last value
+      into a removed one's place and repoints its handle; `HashMap` regrowth moves entries (positions
+      are invalidated rather than followed); `SparseDenseVertexSet`'s swap-remove.
+    - *Scope* - the gap. A handle, a position or an index means something only in the structure that
+      issued it, and nothing checks that: an `ArenaHandle` from one arena resolves in another of the
+      same type, silently, to whatever holds that slot and generation; a `HashMapPosition` from one map
+      walks another's storage, to a wrong entry or an index exception.
+  - Options for scope: (a) the issuer stamps its names with its own scope - a per-instance id - and
+    refuses a foreign one at resolution (4 bytes per name, one comparison per resolve); (b) a phantom
+    type parameter per issuer type, which separates arenas of different declared types at compile
+    time but not two instances of one type; (c) state scope as the caller's precondition.
+    Recommended: (a) where a foreign name returns wrong data silently - arena handles and hash map
+    positions - and (c) where the scope is already a type argument or the caller's own (dense indexes
+    taken through a universe, `IndexedHeap`'s caller-assigned keys, occurrence paths within one tree).
+  - Must not: change what a name resolves to inside its own issuer; make the default handle resolve.
+  - **Built (2026-12-07), option (a) where recommended.** `ScopeIssuer` (`DataStructures/Capabilities/
+    Identity/`); `ArenaHandle` gains `Scope`, stamped by the arena (also the dense arena, which composes
+    it) and required at resolution; `HashMapPosition` carries its map's scope, assigned lazily on the
+    map's first `StartPosition`, and `HashMap.TryAdvance` refuses a foreign or default position. Tests in
+    `ArenaHandleIdentityTests` (+3) and `HashMapPositionTests` (+3); three mutations killed. Left:
+    invalidation and relocation are surveyed and already handled where they occur; no further change is
+    recommended until a consumer needs one (a relocating store whose names must follow, such as a
+    compacting arena with external references).
+- **B3. Storage and views (program B, the owner's development order item 03; 2026-12-07).**
+  - Survey:
+    - *Dense and sparse* - dense: `DenseVertexMap`/`Set` (a slot per universe vertex),
+      `PackedDenseVertexSet` (a bit each), the stamped forms, `DenseGenerationalArena` (values packed);
+      sparse: the hashed maps and sets, `SparseDenseVertexSet` (dense members over a sparse index),
+      `GenerationalArena` (slots with holes).
+    - *Contiguous* - `DynamicArray`, `HeapArray`, `FixedIndexedBuffer`, `GrowableIndexedBuffer`,
+      `CircularBuffer` (a ring, its capacity a witness), `CursorSequence` (a gap buffer, two arrays).
+    - *Segmented* - none. Every growable buffer doubles and copies, so growth relocates every element
+      (B2's relocation) and a large buffer needs one contiguous block.
+    - *Ownership and borrowing* - caller-owned arrays (`FixedIndexedBuffer`, `SparseDenseVertexSet`),
+      caller-supplied workspaces under ARCHITECTURE's lifecycle rule, borrowed views (`HashMapLiveEntries`
+      and spans, ref structs the compiler keeps on the stack), and struct witnesses whose copies share one
+      storage. Borrowing is checked only where a ref struct carries it; elsewhere it is stated.
+  - Options: (a) a segmented witness of `IIndexedBuffer` - fixed-size chunks allocated as the buffer
+    grows, an index split into chunk and offset by shift and mask, growth adding a chunk and never moving
+    an element - read by everything that takes a buffer (`DaryHeap`, `BoundedStack`); (b) survey only.
+    Recommended: (a), the contract's third witness with a third growth law beside fixed and doubling.
+  - Must not: change the existing buffers or what a consumer computes over them.
+  - **Built (2026-12-07), option (a).** `SegmentedIndexedBuffer` and its storage in
+    `DataStructures/Sequences/Arrays/`; `SegmentedIndexedBufferTests` (10: a list model at three chunk
+    sizes, growth moving nothing, chunk reuse and a non-allocating refill, `DaryHeap` and `BoundedStack`
+    over it, the size bounds); four mutations killed. Left: whether its access cost matters (item M).
+- **B4. General property storage through non-graph consumers (program B, item 04; 2026-12-07).**
+  - Facts: the general contracts (`IPropertySink`, `IPropertyMap`, `IPropertySet`) serve every graph
+    algorithm and one non-graph consumer, `Memoizer`; B2 added edge-keyed bridge sets and handle-keyed
+    storage. `IndexedHeap` keeps per-key state - each key's heap position and priority - in arrays
+    indexed by dense int keys, so its three users (`ShortestPath.DijkstraByDecreaseKey`,
+    `MinimumSpanningTree`, `SemiringPathSearch`) need a dense universe and translate each vertex to an
+    index first.
+  - Options: (a) a keyed indexed heap whose per-key position and priority live in caller-chosen
+    `IPropertyMap`s - hashed for any key type, dense over a universe, stamped for reuse - its keys in an
+    `IIndexedBuffer`, beside `IndexedHeap`, which stays for dense int keys; (b) rewrite `IndexedHeap` in
+    place (churn through three users); (c) leave it.
+    Recommended: (a), a data structure whose per-key state is the general contracts' first non-graph,
+    non-memo consumer; it holds the same law as `IndexedHeap` (each key once, its priority updated in
+    place) and is held to it by a model test against `IndexedHeap`.
+  - Must not: change `IndexedHeap` or its users; add a contract.
+  - **Built (2026-12-07), option (a).** `KeyedIndexedHeap` beside `IndexedHeap`; `KeyedIndexedHeapTests`
+    (4: a model run against `IndexedHeap` over hashed and dense maps, exact including ties; a decrease-key
+    Dijkstra over string vertices against relaxation; the refusals and `Clear`; a non-empty buffer
+    refused); five mutations killed. Left: moving a library user onto it (`DijkstraByDecreaseKey` over a
+    non-dense universe) when one is wanted.
+- **B6. Associative and ordered structures (program B, item 06; 2026-12-07; survey).**
+  - Facts: five ordered sets - `BinarySearchTree`, `AvlTree`, `LeftLeaningRedBlackTree`, `Treap`,
+    `OrderStatisticTreap` - each with `Insert` and `Has`, four with `TryDelete` (the left-leaning
+    red-black tree has no deletion), one with order statistics (`Select`, `RankOf`); no contract
+    names what they share, and each takes its order as a runtime `IComparer`, where the heaps take
+    theirs as a static witness (`IHeapOrder`). The hashed map takes an `IEqualityComparer`; the tries
+    state `IPrefixMap`; the property contracts are maps by key with no order. No map is ordered: the
+    search trees hold values, not key-value pairs.
+  - Questions for its specification, in order: (1) one ordered-set contract over the five, with a law
+    suite (a sorted-set model) as the first consumer, and order statistics as its refinement; (2) the
+    order as a static witness, as the heaps' is, beside the comparer forms; (3) an ordered map (keys
+    with values) only when a consumer asks; (4) how the hashed and ordered capabilities relate to the
+    property contracts (a key set is a property set; an ordered set adds order).
+  - Recommended first step, revised (2026-12-07): no contract yet. Five witnesses share the members, but
+    nothing in the library is written against them, so a contract now is the speculative kind the owner
+    cautioned against; the shared law is held by a test instead. Done: `OrderedSetLawTests` (6: the four
+    deletable sets and the left-leaning red-black tree against a sorted-set model, the order-statistic
+    treap's `Select` and `RankOf` against the model's order; a mutated `RankOf` fails it). The contract,
+    a static order witness and an ordered map wait for a consumer.
+- **M. A targeted measurement pass (prepared 2026-12-07; not to be run until measurement reopens).**
+  | Experiment | Question |
+  | --- | --- |
+  | Static topology adapters | Does the adapter disappear in compilation? |
+  | D-ary heap adjacency | What does computed topology cost? |
+  | Binary heap adjacency | Computed relationships against maintained tables |
+  | Cursor traversal (item 2, C1) | Does removing repeated indexing speed a traversal? |
+  | `RankSelect` | Portable clearing against PDEP |
+  | Stamped property storage | Reset cost against memory and access overhead |
+  | Reusable workspace | Which allocation and initialization costs are removed? |
+  | Min-plus realizations | The cost of each numeric guarantee |
+  Each keeps matched workloads, an explicit measurement scope, an A/A comparison, the correctness
+  evidence beside the numbers, and inconclusive results recorded as such.
+
+### Program S: strategy surfaces and the specialization frontier (owner, 2026-12-08)
+
+The owner made strategy-surface development a cross-cutting L12 program beside A to H (ARCHITECTURE
+§21.10): every program explores its dimensions as surfaces and what is gained when they are removed,
+and phase 5's experiment infrastructure later discovers, tests and measures them. The owner's rulings:
+- Interfaces: §21.9's two rules are widened. A named intersection that adds no member or law is
+  justified as a substitution boundary or specialization target; maximize composability, not interface
+  count; a structural guarantee is told apart from an injected policy.
+- Every specialization record names the layer it replaces, the dimensions bound and still open, and the
+  state, operations and abstractions removed; configurations carry a status (possible, compatible,
+  implemented, admitted, verified, measured, excluded).
+- Do not create every possible implementation or add parameters only to make a family configurable:
+  each strategy is a meaningful computational, representational or experimental alternative.
+- Measurements stay deferred; the architecture and correctness work does not wait for them.
+- Order: first a read-only inventory of the main library; then the specialization frontiers of
+  representative families - folds, heaps, range aggregation, associative structures.
+- **S1. The inventory (read-only; started 2026-12-08).** For each area: the generic families and the
+  dimensions their parameters open; closed configurations exercised; partially specialized and
+  dedicated implementations; replacement contracts; experiments and specialization records; missing
+  surfaces (coupled dimensions); missing frontier comparisons.
+- **S1 findings (2026-12-08; four read-only surveys, their key claims spot-checked).** Rungs as §21.10
+  numbers them: 1 runtime-composed, 2 statically composed, 3 partially bound, 4 closed, 5 partially
+  specialized, 6 fully specialized, 7 problem-minimal, 8 hardware-specific.
+  - *Folds, reduces and walks.* Generic families: `TreeFold` (representation and identity through a
+    static or value witness, child order, evaluation recursive or iterative, algebra), `DagFold` and
+    `CheckedFold` (memo by overload, recursive only), `Reduce.Tree/Graph` (order strategy, algebra with
+    early stop, caller visited set), `Reduce.Binary`, `BoundedReduce` (frame cursor, caller frames),
+    `SweepReduce`, `BinaryCutFold`, the traversals. Partially specialized: `TreeFoldRecursion` (memo
+    removed), `InOrderReduceOrder` (representation and arity removed), `InOrderSlotReduceOrder`,
+    `BinaryCutFold`. Dedicated: `InOrderTraversal`, `ParentChain`, `Memoizer`, hand-written problem arms.
+    Contracts: `IFoldAlgebra`, `IFoldEvaluationStrategy`, `IReduceOrderStrategy`, `IFrameCursor`,
+    `IChildOrder`, the successor suites; no shared suite for the fold engines or reduce orders.
+    Experiments: fold tiers, recursive against iterative, binary fold forms, tree representations,
+    reduce orders, visit guards; several without baseline rows. Records: graph to DAG fold, DAG to tree
+    fold, tree fold to segment tree. Coupled: evaluation open only at the tree tier (`DagFold` overflowed
+    on a 3,000-deep skewed tree); fold workspace always internal; cursor access tied to order and tier,
+    and exclusive of `IChildOrder`; no library binary fold over slots; folds return the root only;
+    `InOrderReduceOrder` ignores its successor and order arguments. Missing rungs: 1 everywhere; 5 for
+    memo removal and in-order forms; 6 between `BinaryCutFold` and a tree fold over segment-tree
+    witnesses; 7 for the DAG problems (no hand-memoized arm); 8.
+  - *Heaps and priority queues.* Families: `DaryHeap` (order, shape, storage; arity compile-time only
+    when binary), `KeyedIndexedHeap`, `BucketQueue`. `Heap` is written by hand, not a closed `DaryHeap`;
+    `HeapByTopology` is the general derivation; `IndexedHeap` is `KeyedIndexedHeap`'s dense dedicated
+    form; the linked heaps are dedicated and share no meld engine. `IPriorityQueue` has a shared suite,
+    but `LeftistHeap`, `SkewHeap`, a quaternary `DaryHeap` and the segmented buffer are not in it. No
+    contract names a decrease-key queue (`IndexedHeap` and `KeyedIndexedHeap` share none) or meld. One
+    experiment: hand sift against the general walk (about 88x to 260x). Coupled: sifting cannot be
+    swapped without the class; the general walk is welded to binary arity and `HeapArray`; the
+    decrease-key frontier is hard-wired to `IndexedHeap` in Prim, decrease-key Dijkstra and the
+    semiring search; every frontier parameter is `class`-constrained, excluding struct frontiers.
+    Missing rungs: 1; 3 (arity, storage and map sweeps); 4 against `Heap` (correctness only); 5 (a
+    dedicated sift over open storage); 6 except `Heap`; 7 (0-1 BFS and Dial unbenchmarked); 8. No
+    specialization record for heaps.
+  - *Range aggregation.* Families: `SegmentTree` (monoid, range action), `FenwickTree` (abelian group),
+    `PrefixFenwickTree`, `RangeFenwickTree` (a product group), `SparseTable` (idempotent), `PrefixSums`,
+    `MatrixPrefixSums`, `Scan`. **No dedicated rung exists:** `LazySegmentTree` was merged into
+    `SegmentTree` (§13.10) and the hand-written Fenwick loops and two-tree range form were replaced
+    (§13.13), so §21.10's own example, a dedicated sum segment tree beside the monoid tree configured
+    for addition, has nothing to stand on. `IRangeQuery` is the one shared contract (`SparseTable` not in
+    its suite; no update or prefix contract). `SparseTable` and `PrefixFenwickTree` have no consumers.
+    Coupled: storage tied to decomposition; evaluation not swappable (no direct-arithmetic arm); update
+    kinds tied to structures; no range-add point-query form; `DirectProduct` only for groups, so
+    solutions keep parallel min and max trees; `GcdOperation` declared only a monoid. Missing rungs: 1;
+    3 and 4 (no structure-against-structure comparisons beyond two); 6; 8.
+  - *Associative and ordered.* Families: `HashMap` (equality as a runtime comparer; chaining, load
+    factor, growth fixed), `Set` (over `HashMap`), `ParetoFrontier` (static dominance order), the tries
+    (key reading, letter, child store, payload; alphabet and layout), the hashed and dense vertex maps
+    (identity witness or universe). Dedicated against configured: `ArrayNodeTrie` against the prefix
+    sets, `TwoFieldBitTrie` against `BitTrieSet`, `PooledCountedBitTrie` against the counted multiset,
+    the dense vertex maps against the hashed. No shared contract: the five ordered sets (B6's law test
+    instead), `IntervalSet` against `IntervalSearchTree`, `HashMap` and `Set` (no interface at all, not
+    the property contracts). Coupled: the trees take a runtime `IComparer` and require `IComparable` -
+    where heaps, windows, Pareto and identity use static witnesses; equality split between
+    `IEqualityComparer` and `IVertexIdentity`; balance, augmentation and node layout fused per tree;
+    trie stores tied to the node payload. Missing rungs: balancing policies never compared; no store or
+    hash comparison as a strategy swap; no rung 1.
+  - *State-space search.* `DepthLimitedSearch` opens cutoff, transposition, ordering and evaluation
+    internally, but the public surface fixes three configurations; memo engines over `IRecurrence`
+    (hashed, dense, any `IPropertyMap`, tabulations) have a differential suite; `Backtrack` and
+    `BranchAndBound` take delegates only; Algorithm X fixes column choice and storage; symmetry
+    reduction is absent from game search. No specialization records for search.
+  - *Across the library.* (1) Rung 1 is absent everywhere and rung 8 nearly so (only `RankSelect`'s
+    PDEP). (2) No configuration has a recorded status. (3) The Learning project's
+    `SpecializationRecord` holds the two ends, the implementations and the evidence; it has no field
+    for the replaced contract, and its prose aspects lack the bound and open dimensions §21.10 asks for;
+    records exist for six concepts only (folds, range aggregation, monotone search), none for heaps,
+    associative structures or search. (4) Substitution boundaries that the revised §21.9 now justifies
+    and that are missing: an ordered set, an indexed (decrease-key) priority queue, meld, a map shared
+    by `HashMap` and the property contracts, prefix and update contracts for range structures, an
+    overlap contract for the two interval structures. (5) Order as a runtime comparer and as a static
+    witness coexists without a comparison.
+- **S2. The heap family's frontier (next; §21.10's worked example).** In order: (a) the shared
+  `IPriorityQueue` suite configured for every implementation (both linked heaps, quaternary, segmented
+  storage); (b) sifting as a surface - a maintenance witness swapped without changing storage, order or
+  arity, with the current swap sift, a hole sift and the general walk over `DaryHeapSuccessors`; (c) an
+  indexed priority queue contract that `IndexedHeap` and `KeyedIndexedHeap` satisfy; (d) a partially
+  specialized binary heap (dedicated binary arithmetic, open storage and order) between a closed
+  `DaryHeap` and `Heap`; (e) the configuration statuses and specialization records for the family.
+  Then the range family (dedicated sum segment tree and hand-written Fenwick restored as rung-6 arms
+  beside the general ones; `SparseTable` in the shared suite), the associative family (the ordered-set
+  contract; a static order witness), and the folds (records with bound and open dimensions).
+  - **S2 built (2026-12-08): (a) to (e).** (a) The `IPriorityQueue` suite covers both linked heaps, a
+    quaternary shape, the segmented buffer, `ComposedHeap` and `BinaryHeap`. (b) `IHeapMaintenance` with
+    `SwapSift`, `HoleSift` and `BottomUpSift`, swapped through `ComposedHeap` (all four dimensions open);
+    the three leave the same array after every operation. (c) `IIndexedPriorityQueue`, satisfied by
+    `IndexedHeap` and `KeyedIndexedHeap` under one contract suite; `SemiringPathSearch` written against it
+    and a keying, with `FromSourceByKey` for vertices without a dense numbering. (d) `BinaryHeap`. (e) The
+    rung table, configuration statuses and records in ARCHITECTURE.md's decision log. Tests:
+    `HeapMaintenanceTests` (7), `IndexedPriorityQueueContractTests` (4 configurations, 12),
+    `SemiringPathSearchByKeyTests` (3), and the suite's 15 new configurations; mutations killed (see the
+    decision log). Left: rungs 1 and 8, the general walk as a maintenance, Prim and decrease-key Dijkstra
+    onto the contract, meld, measurement.
+  - **S3 built (2026-12-08): the range family's dedicated rung.** `SumSegmentTree` and `SumFenwickTree`
+    beside the general trees; `IPointAssignRangeQuery` and `IPointAddRangeQuery` as their boundaries;
+    `RangeFrontierContractTests` (point assignment over three structures, point addition over three, every
+    range of a fixed sequence over seven - `SparseTable` under minimum only - the dedicated Fenwick build
+    against the general one, argument refusals). Left: rungs 1, 5 and 8; `GcdOperation`'s under-declared
+    laws; an update contract across assignment and accumulation; measurement.
+  - **S4 built (2026-12-08): the ordered sets' contracts (B6 reopened).** `IOrderedSet`,
+    `IRemovableOrderedSet`, `IOrderStatisticSet` in `DataStructures/Capabilities/OrderedSets/`; each tree
+    declares its level and answers minimum and maximum through `SearchTreeExtremes`;
+    `OrderedSetContractTests` replaces the delegate law test (renamed from `OrderedSetLawTests`). Left: a
+    static order witness beside the runtime comparer, a general balanced-tree composition with balance and
+    augmentation policies, and the folds' records (S5).
+  - **S5 built (2026-12-08): the fold family's records and binary rung.** Every Learning specialization
+    record now carries three more required aspects (the replaced contract, the dimensions bound and left
+    open, the resource change), all six existing records updated; `BinarySlotFold` and
+    `IBinarySlotFoldAlgebra` in `Algorithms/Graphs/Dags/Trees/Folding/`, the fold-form benchmark's slot arm
+    running it, and the tree fold's record to the binary-tree fold (`TreeFold.ToBinaryTreeFold`).
+    `BinarySlotFoldTests` (2). Left: an iterative DAG fold, caller-supplied fold workspace, cursor access
+    in the folds, the missing records (S1's fold findings), and state-space search's frontier (S6).
+  - **S6 built (2026-12-08): state-space search's surface.** `GameTreeSearch` (`Value`,
+    `BestMoveByDeepening`) opens the depth-limited search's five axes to callers; the cutoff and table
+    witnesses, `TableEntry` and `ScoreBound` are public (`CanAnswer`, `SearchWindow` and the engine
+    internal); `PropertyMapTranspositionTable` puts a table on any `IPropertyMap`. `Negamax` and
+    `AlphaBeta` stay as the partly bound configurations they were. The rung table and statuses are in
+    ARCHITECTURE.md's decision log. `GameTreeSearchTests` (4; six mutations killed by it alone). Left:
+    symmetry reduction as the table's identity, a bounded table's replacement policy, `Backtrack` and
+    `BranchAndBound` with witnesses in place of delegates, Algorithm X's column choice and storage, and
+    the program's cross-family follow-ons (rungs 1 and 8, a static order witness for the trees, Prim and
+    decrease-key Dijkstra onto `IIndexedPriorityQueue`, meld, the general walk as a maintenance,
+    `GcdOperation`'s laws, the folds' remaining records).
+  - **S7 built (2026-12-08): the decrease-key frontier opened.** Prim, decrease-key Dijkstra and the
+    semiring search's dense form each take any `IIndexedPriorityQueue` keyed by the universe's index; the
+    closed forms delegate over a fresh `IndexedHeap`. `DecreaseKeyFrontierTests` (3), two facts in
+    `PrimTests`, three in `SemiringPathSearchByKeyTests`; six mutations killed (ARCHITECTURE.md's decision
+    log). The `class` frontier constraint S1 counted as coupling is kept, with its reason, and now also
+    holds on the keyed form; it is lifted only if item M measures the shared instantiation as a cost.
+    Left of the follow-ons: rungs 1 and 8, a static order witness for the trees, meld, the general walk
+    as a maintenance, `GcdOperation`'s laws, the folds' remaining records.
+  - **S8 built (2026-12-08): the gcd's laws.** `GcdOperation` declares `ICommutativeMonoid` and
+    `IIdempotentMonoid` (over the non-negative integers, its domain); the law test and a sparse-table
+    range-gcd test hold it; two mutations killed. The range-gcd solutions are not migrated (LeetCode tier
+    deferred).
+  - **S9 built (2026-12-08): the general walk as a maintenance, finishing S2 (b).** `WalkSift` in
+    `Algorithms/Graphs/Dags/Trees/Sifting/`, swapped through `ComposedHeap` over any shape and storage;
+    in `HeapMaintenanceTests` (the fourth sift, and `HeapByTopology` among the rungs) and the
+    priority-queue suite (quaternary, by maximum); four mutations killed. Left of the follow-ons: rungs 1
+    and 8, a static order witness for the trees, meld, the folds' remaining records (an iterative DAG
+    fold, caller-supplied fold workspace, cursor access in the folds).
+  - **S10 built (2026-12-08): the memoizing folds' iterative evaluation.** `FoldIteration` (internal) is
+    `FoldRecursion` with an explicit frame stack, the same memo calls under any policy;
+    `DagFold.FoldIteratively` (hashed, dense) and `CheckedFold.TryFoldIteratively` (hashed);
+    `IterativeMemoizedFoldTests` (4); five mutations killed. Left of the follow-ons: rungs 1 and 8, a
+    static order witness for the trees, meld, caller-supplied fold workspace, cursor access in the folds,
+    the folds' remaining records (graph to tree reduce, recursive to bounded, indexed to cursor, reference
+    to value identity).
+  - **S11 built (2026-12-08): meld under one contract.** `IMeldablePriorityQueue<Element, TOrder, TSelf>`
+    in `DataStructures/Capabilities/PriorityQueues/`; the three linked heaps satisfy it, `MergeWith`
+    renamed `Meld`; `MeldablePriorityQueueContractTests` (four laws, six configurations). The contract
+    found a defect: a leftist or skew heap merged with itself emptied itself; both now refuse, and the
+    pairing heap refuses a null partner. Five mutations killed, both restored self-merges among them.
+  - **Rungs 1 and 8 decided (2026-12-08):** rung 1 is an experiment arm by §21.2's rule ("dispatch
+    measured, never library code") and enters each family with item M; rung 8 enters a family only when
+    measurement shows the portable form leaves performance unused (`RankSelect`'s PDEP is the instance).
+    Neither stays on the follow-on list. Left of the follow-ons: a static order witness for the trees,
+    caller-supplied fold workspace, cursor access in the folds, the folds' remaining records.
+  - **S12 built (2026-12-08): the search trees' order as a dimension.** `AvlTree<TValue, TComparer>`
+    (`TComparer : struct, IComparer<TValue>`) is the engine; `NaturalOrderComparer` (static) and
+    `RuntimeComparer` (any comparer object) in `DataStructures/Capabilities/OrderedSets/`; the one-argument
+    `AvlTree` is the engine over `RuntimeComparer`, unchanged for callers. The AVL tree represents the
+    family; the other four keep their comparers until item M. Verified in the ordered-set suite and
+    `AvlTreeTests`; five mutations killed. Left of the follow-ons: caller-supplied fold workspace, cursor
+    access in the folds, the folds' remaining records (each needs new Learning concepts at both ends).
+  - **S13 built (2026-12-08): the folds' reusable workspace.** `FoldWorkspace<TResult>` (the result stack
+    a fold borrows); `TreeFold.Fold` and `DagFold.Fold` (with a caller's memo) take it; the workspace
+    table gains both rows. `FoldWorkspaceTests` (5); four mutations killed.
+  - **Lint debt found (2026-12-08):** Program S's commits were landed without the code-standards sweep the
+    implementation contract asks for. Running it over the files changed since 38c7d2fef found 173 findings
+    on changed lines (library and tests); the next step brings the library's to zero or to waivers with
+    reasons, and the cheap test ones with them.
+  - **Lint debt cleared (2026-12-08):** library findings on Program S's changed lines are none (fixed, or
+    waived in `suppressions.json` with reasons matching standing waivers); `QueueWorkspace` and
+    `HeapChildren` remove the repeated refusals and the repeated child scan. The tests keep 48 advisory
+    findings (undocumented nested configurations, long test methods), the kinds the older suites carry.
+    The sweep's recipe: `check.exe` built from the standards repository into `F:/build`, every check of
+    every applicable phase run over the changed files with `--include-tests --advisory --json`, findings
+    kept on lines changed since the program's base. Left of the follow-ons: cursor access in the folds and
+    the folds' remaining records (each needs new Learning concepts at both ends).
+  - **S14 built (2026-12-08): the folds' access dimension.** `FoldIteration`'s frame is a frame cursor;
+    `OrderedFrameCursor` keeps the ordered forms as they were; `TreeFold.FoldByCursor` folds a tree with
+    any C1 cursor through `UnmemoizedFold`, one pass per vertex over a hashed trie's children. Three
+    mutations killed. Two findings about the code standards for the owner: the coverage check wants a
+    companion `FooTests` class naming each member as an underscore segment of a test's name, and judges
+    coverage only over the whole tree, which it refuses in this repository because five files defeat
+    its C# parser: `SweepReduce.cs`, `ICursorChildren.cs`, two solutions' helpers, and
+    `BinaryTreeFoldForms.cs`, which did not parse before S5 either. A file-scoped sweep therefore judges
+    coverage only against the test files it is given. Left of the follow-ons: the folds' remaining records
+    (each needs new Learning concepts at both ends) and a DAG-tier cursor form when a consumer appears.
+  - **Allocation tests steadied (2026-12-08):** two upper-bound allocation tests failed once each in the
+    parallel suite and passed alone (`SemiringRelaxationWorkspaceTests`, `ZipFoldAlgebraTests`): a
+    recompilation the tiered JIT charges to the thread lands in the measured window. Every allocation
+    measurement in the tests now reads the least of three batches or passes - noise only adds bytes - as
+    `BoundedReduceTests` and `TarjanBoundedTests` already did; the suite then passed three runs in a row.
+  - **S15 built (2026-12-08): the heap family's Learning record.** Concepts `PriorityQueue` (three
+    variations) and `BinaryHeap` in the frontier-exploration family's study order; the record
+    `PriorityQueue.ToBinaryHeap` with its eleven aspects on the binary heap's page; the family's prose and
+    every generated page refreshed (`index`, `pages`, `study`). Left of the follow-ons: an ordered-set
+    concept and its order-statistic record, and the folds' four records (graph to tree reduce, recursive
+    to bounded, indexed to cursor, reference to value identity), each needing concepts at both ends.
+  - **S16 built (2026-12-08): the ordered sets' Learning record.** Concept `OrderedSet` (two variations) in
+    the boundary-maintenance study order; the record `OrderedSet.ToLowerBoundSearch` (a set that stops
+    changing becomes a sorted array searched by bisection), its eleven aspects on the lower-bound page. The
+    order-statistic augmentation is recorded as a contract refinement, not a specialization. Left of the
+    follow-ons: the folds' four records (graph to tree reduce, recursive to bounded, indexed to cursor,
+    reference to value identity), each needing concepts at both ends, and the closest-nodes experiment's
+    missing tree-descent arm for the measurement round.
+  - **S17 (2026-12-08): the four remaining records, as implementation records.** Graph to tree reduce,
+    recursive to bounded, indexed to cursor, and reference to value identity vary realization, not the
+    computation, so they are recorded in ARCHITECTURE.md's decision log with §21.10's fields and their
+    evidence, not as Learning concepts. Every record S1 found missing is now written. What remains of
+    Program S is what the owner deferred: measurement (item M, which admits the experiment arms the
+    records name) and the hardware rung.
+  - **Owner review of 2026-12-08 (of `42d8a985`) and what it authorizes.** The owner separates Program S's
+    authorized work being complete from the frontier being developed: S stays a continuous method, not a
+    closed refactoring, with the heap family as its reference (not a decomposition imposed on unrelated
+    families). Authorized next: (R1) correct the mathematical versus implementation distinctions in the
+    Learning narratives; (R2) record the qualifications of the allocation tests and of lint coverage; (R3)
+    record the Nomos tooling issues for Nomos's own track; (R4) specify the next composite-contract
+    experiment; (R5) inventory the meaningful missing intermediate strategies, not every combination.
+    Rulings: measurement stays deferred; no unnecessary compatibility layers; valid C# is not rewritten to
+    suit an incomplete parser (two such rewrites, made and verified for the earlier "fix the five files"
+    request, were discarded uncommitted); the 28 Program S waivers are retained provisionally - neither
+    made permanent nor widened to families. The milestone the owner names: a fully configurable
+    implementation, several independently partially specialized ones and a completely dedicated one all
+    satisfying one narrowly defined composite contract without consumer changes.
+  - **R1 built (2026-12-08): concept kept apart from realization.** The binary heap is defined as a
+    heap-ordered complete binary tree, its level-order array named the usual realization; `Heap` is
+    described as the most specialized heap along shape, storage and maintenance with the order still open -
+    in its page, its type comment and the decision log's rung table, which had listed it as rung 6 (no
+    library heap is rung 6; a dedicated minimum binary heap would be the first). The ordered set is defined
+    by its contract and the comparison lower bound, with balanced search trees one family of realizations
+    beside skip lists and B-trees; its record's removed state is named as the search trees'. Both family
+    narratives follow. Generated pages refreshed; the library and Learning suites pass.
+  - **R2 and R3 built (2026-12-08): the qualifications and the Nomos issues.** ARCHITECTURE §21.5 gains two
+    rules: what an allocation test establishes (the owner's five verifications; the "allocates nothing"
+    tests read the least of three warmed batches, the best observed steady state, which catches a steady
+    per-run regression but cannot prove allocation-free execution, an intermittent allocation being able
+    to hide in the least batch; the tiered-JIT cause is plausible, not established), and that a lint
+    verdict over unread code is incomplete, not clean (repository-wide coverage is not established; a
+    scoped coverage run attributes only against the tests it is given; passing suites stand in for
+    neither). The twelve allocation measurements' comments say the same, the tests themselves unchanged.
+    The "Allocation tests steadied" entry above states the JIT cause as fact; this entry supersedes it.
+    The Nomos issues (N1 to N8) are recorded in their own section below, with the five files, minimal
+    reproductions checked against grammar v0.23.5 and v0.24.0, and the prototyped remedy.
+  - **R4 specified (2026-12-08) and built (2026-12-08, under the strategy-surfaces directive's loop,
+    which authorizes developing the heap frontier and names the dedicated binary min-heap): the
+    binary-heap composite contract.** Built as specified, with one addition the lint pass asked for:
+    `QueueWorkspace.RequirePosition`, the shared refusal behind every `ElementAt`. Verification and the
+    mutations are in ARCHITECTURE.md's decision log; three waivers with reasons (`HeapTreeSelection`'s
+    private nested order, N6; a deliberate `null!` and a test-name prefix in its tests). The dedicated
+    storage row R5 marks as a candidate is the next heap arm. The milestone the owner named, in the heap family: one narrowly defined composite contract
+    that a fully configurable implementation, independently partially specialized ones and a completely
+    dedicated one all satisfy, with one consumer written once against it and unchanged across all of them.
+    - The contract. `ICompleteTreeHeap<Element, TOrder, TTree> : IPriorityQueue<Element, TOrder>` (new, in
+      `DataStructures/Capabilities/PriorityQueues/`), `TTree : struct, ICompleteTreeIndex`, adds one member,
+      `Element ElementAt(int position)` for `0 <= position < Count`, read-only, and two laws: the elements
+      at positions `0 .. Count - 1` are exactly the held multiset (completeness), and for every position
+      `p > 0`, `TOrder.HasPriority(ElementAt(p), ElementAt(default(TTree).Parent(p)))` is false (heap order over the
+      shape's arithmetic), so `ElementAt(0)` is what `TryPeek` reads. It is a structural guarantee, not an
+      injected policy (§21.10): the queue promises its own topology. It fixes no tie-breaking and no exact
+      array, so the four sifts stay substitutable. **The narrow boundary is the closed instance
+      `ICompleteTreeHeap<Element, TOrder, BinaryHeapIndex>`** - priority queue, binary topology and heap order.
+      No named `IBinaryHeap` alias is added: C# cannot make `ComposedHeap<…, TTree, …>` implement it only
+      when `TTree` is binary, so the alias would force adapters onto the generic arms, the compatibility
+      layer the owner ruled out; the closed constructed interface is the same boundary with none.
+    - The arms, each declaring the contract on its own type, no adapter: `ComposedHeap` (all four axes
+      open; binary when configured over `BinaryHeapIndex`), `DaryHeap` (maintenance eliminated),
+      `BinaryHeap` (shape and maintenance eliminated), `Heap` (shape, maintenance and storage eliminated;
+      order open), and a new dedicated minimum binary heap over `int`, `IntMinBinaryHeap` (in
+      `DataStructures/Graphs/Dags/Trees/Heaps/`): its own `int[]`, the shifts and the swap sift written in,
+      and `<` in place of an order witness - every axis eliminated - declaring
+      `ICompleteTreeHeap<int, MinHeapOrder<int>, BinaryHeapIndex>`: the contract names the order the heap
+      realizes without the heap calling it. The rows R5 finds meaningful join later as further arms.
+    - The consumer. `HeapTreeSelection.Best<THeap, Element, TOrder>(THeap heap, int k)` (new, beside
+      `HeapSelection` in `Algorithms/Sequences/Selection/`), constrained to the binary instance: the k
+      elements the heap would release first, in that order, without changing it, in O(k log k), by a
+      best-first walk of the heap's tree from position 0 with an auxiliary queue of (element, position)
+      pairs ordered by `TOrder` on the element. It needs exactly what the composite adds - a heap-ordered
+      binary topology readable in place - and nothing an arm could not provide. A quaternary `DaryHeap`
+      does not satisfy the binary instance, so the compiler, not a test, shows the boundary is narrow.
+    - Territory: the new contract, heap and consumer files; `ComposedHeap.cs`, `DaryHeap.cs`,
+      `BinaryHeap.cs`, `Heap.cs` (the declaration and `ElementAt` only); new
+      `DSAExperimentation.Tests/DataStructures/Capabilities/PriorityQueues/CompleteTreeHeapContractTests.cs`,
+      `DSAExperimentation.Tests/DataStructures/Graphs/Dags/Trees/Heaps/IntMinBinaryHeapTests.cs`,
+      `DSAExperimentation.Tests/Algorithms/Sequences/Selection/HeapTreeSelectionTests.cs`; the dedicated heap
+      added to `PriorityQueueCapabilityTests`' configurations; the heap rung table and configuration
+      statuses in ARCHITECTURE.md's decision log; a specialization record from `Heap` to the dedicated heap
+      (order eliminated) in the decision log, not as a Learning concept, since it varies realization; this
+      item.
+    - Done when: the contract suite holds every arm - `ComposedHeap` under each of its four sifts over two
+      storages, `DaryHeap`, `BinaryHeap` over fixed and segmented storage, `Heap`, `IntMinBinaryHeap` - to
+      both laws after every operation of seeded random push and pop scripts, and to `ElementAt(0)` matching
+      `TryPeek`; `HeapTreeSelection` over every arm returns what sorting a copy of the model returns for
+      every k from 0 to past `Count`, and leaves `ElementAt` at every position unchanged; the consumer's
+      source is one method body with no arm-specific branch; the dedicated heap passes the existing
+      `IPriorityQueue` suite and releases exactly what `Heap<int, MinHeapOrder<int>>` releases under random
+      scripts; the build is clean and the seven suites pass; lint clean on changed lines or waived with
+      reasons.
+    - Must not: wrap or adapt any arm to fit; change `IPriorityQueue`, any heap's existing members or any
+      existing consumer of the heaps; fix tie-breaking or a particular array in the contract; let
+      `ElementAt` mutate or expose storage; add parameters to make a heap configurable; admit d-ary arms to
+      this experiment; measure anything (item M admits the arms to the measurement round); touch the
+      LeetCode tier.
+    - Proof: mutations each killed, then restored byte-identically - the dedicated heap's sift comparing
+      with `>` at one site; its `ElementAt` off by one; its pop leaving the last slot counted; the
+      consumer's second child at `2p + 3`; the consumer pushing a child before popping its parent's entry;
+      `BinaryHeap.ElementAt` reading through a stale count. A mutation that only reorders equal elements
+      must survive the contract suite, showing it fixes no ties.
+    - Follow-on in the binary-tree family: §21.10's right-to-left binary tree, a composite of
+      `IBinaryChildSlotsSource` and an enumeration-order guarantee the structure promises, against
+      `IChildOrder` as an injected policy - built 2026-12-08 (R5's last entry below).
+  - **R5 (2026-12-08): the meaningful missing intermediate strategies, family by family.** Each candidate
+    names the question it answers; exclusions name their reason (§21.10's configuration statuses). Nothing
+    here is built; each candidate needs a specification and the owner's go-ahead, and none waits on
+    measurement to be specified.
+    - *Heaps*, the owner's table of eight rows:
+
+      | Row | Status | Reason |
+      | --- | --- | --- |
+      | Fully composed | implemented | `ComposedHeap` |
+      | Dedicated maintenance | implemented | `DaryHeap` |
+      | Dedicated shape, maintenance open | excluded | the shape lives inside each sift: eliminating it with the maintenance still a witness means a second, binary-only maintenance surface for every sift - a parameter for configurability. `DaryHeap` bound to binary against `BinaryHeap` already isolates the shape once the sift is dedicated |
+      | Dedicated storage, others open | excluded until item M (revised 2026-12-08) | first listed as a candidate (a contiguous-buffer refinement of `IIndexedBuffer` exposing a span, the sifts running over it). On designing it: every sift is written against `IIndexedBuffer`, so eliminating the storage with the maintenance left open needs a span-based maintenance surface - a second copy of each of the four sifts, the same coupling that excludes the shape row. It is justified only if measurement shows the storage witness defeats bounds-check elimination; `Heap` against `BinaryHeap` over a fixed buffer already isolates the storage once shape and sift are dedicated |
+      | Dedicated ordering, others open | excluded | eliminating the order fixes the element type, so it cannot leave the composition's other axes open; `Heap<int, MinHeapOrder<int>>` against `IntMinBinaryHeap` isolates the order with every other axis equal |
+      | `BinaryHeap` | implemented | |
+      | `Heap` | implemented | rung 5, order open |
+      | Dedicated minimum binary heap | specified (R4) | rung 6, the family's first; also the order-isolating pair above |
+
+    - *Folds.* Candidate: a dedicated rung between `BinaryCutFold` and a tree fold over segment-tree
+      witnesses (S1's missing rung 6), answering what the general fold costs on the range family's own
+      shape. Waiting for a consumer: a DAG-tier cursor form (S14). Excluded here: a hand-memoized DAG arm
+      (rung 7, LeetCode tier, deferred).
+    - *Range aggregation.* Candidate, the most informative - **built 2026-12-08 as `BottomUpSegmentTree`
+      (rung 5; ARCHITECTURE.md's decision log has the verification and mutations)**: an iterative bottom-up
+      monoid segment tree (algebra open, point update, no range action). `SegmentTree` against `SumSegmentTree` changes the
+      evaluation and the algebra at once; this arm separates them, answering the owner's question whether
+      one dimension's specialization gives most of the benefit. Candidate: a range-add point-query form
+      and an update contract across assignment and accumulation (S3's left list).
+    - *Ordered sets and search trees.* Candidate: a realization that is not a tree (a skip list) under
+      `IOrderedSet`'s suite, testing that the contract is realization-independent as R1's page now says -
+      **built 2026-12-08 as `SkipList` (ARCHITECTURE.md's decision log)**.
+      Candidate, larger: balance and augmentation as policies of one balanced-tree composition, against the
+      dedicated trees (S4). Waiting for item M: the static order witness beyond `AvlTree` (S12).
+    - *Associative storage.* Prerequisite: a map contract shared by `HashMap` and the property contracts
+      (S1) - **built 2026-12-08: `HashMap.Clear` and the `HashMapVertexMap` witness under `IVertexMap`
+      (ARCHITECTURE.md's decision log)**. Then candidates: open addressing beside chaining, and equality as a static witness beside the
+      runtime comparer, each a realization behind the contract. **Open addressing built 2026-12-08
+      (`ProbingVertexMap` over `ProbingTable`); the static equality witness already existed as
+      `IVertexIdentity`, which the probing map and `HashVertexMap<…, TIdentity>` share, so it needed no
+      new arm.**
+    - *State-space search.* Candidates: symmetry reduction as the transposition table's identity;
+      `Backtrack` and `BranchAndBound` with static witnesses in place of their delegates (today composed at
+      run time, by delegate) - **built 2026-12-08: `IBacktrackingRules` and `IBranchAndBoundRules`, the
+      engines generic over them, the delegate steps one configuration (ARCHITECTURE.md's decision log)**.
+      Symmetry reduction, scoped the same day, is not an identity witness alone: `TableEntry` carries the
+      best move and moves are numbered per position, so a symmetric table needs a game-specific witness
+      mapping positions to a canonical one and moves through the same symmetry; it needs a specification
+      naming the first game (an m,n,k board's dihedral group is the natural one) - **specified and built
+      2026-12-10 as R7, below**; **a bounded table's
+      replacement policy built 2026-12-08 (`BoundedTranspositionTable`, `ITableReplacement`,
+      `AlwaysReplace`, `DeeperReplaces`; ARCHITECTURE.md's decision log)**. Algorithm X's column choice and storage
+      wait for a consumer beyond exact cover.
+    - *Strategy discovery and experiment generation* stay phase 5's.
+  - **Study Lab's realization views (owner, 2026-12-08, eventually):** S17's implementation records, and the
+    rung tables of the decision log, belong in the index's export beside the Learning records, so Study
+    Lab can show an implementation-realization view even where no new concept is warranted. Recorded with
+    the export objective (L12 recorded objectives); not built.
+  - **Knowledge architecture (owner, 2026-12-08).** The owner's guidance on knowledge as data versus
+    executable semantics, scoped by the owner to this repository and with no migration of concept identity:
+    ARCHITECTURE §21.11 maps its four levels onto the concept pages, the concept index, the contracts and
+    suites, and the library, and states what the repository does not own. Its one concrete gap here was
+    the missing connection from a concept to the contract that states it: §21.4 gains a thirteenth kind,
+    states, curated for the nine concepts whose statement is one interface (`ContractStatements`), and
+    every such concept page gains a Contract section listing, from the code, the types implementing the
+    contract and the contracts refining it. The verification link (which suite verifies which
+    implementation) is not yet in the index: deriving it needs the suites' configurations read from the
+    test assembly, which the learning project does not reference, and a curated list would be the parallel
+    catalog the strategy-surfaces directive rules out.
+  - **R5's remaining candidates, disposed of (2026-12-08, the directive's loop re-run).** After the bounded
+    transposition table, what R5 left needs a decision rather than more building:
+    - *An update contract across assignment and accumulation* - declined. Assignment and accumulation are
+      different semantics (a range sum after an assignment and after an addition differ), and the directive
+      holds that variations which change semantics are not held to one contract; the boundary they share,
+      the range query, is `IRangeQuery`, which both refinements already declare.
+    - *A range-add point-query form* - deferred to a consumer: `RangeFenwickTree` and `SegmentTree` with its
+      range action already answer it as a range update and a one-element query, so a contract of its own
+      waits for an algorithm written against exactly that capability.
+    - *A dedicated rung between `BinaryCutFold` and a tree fold over segment-tree witnesses* - deferred to a
+      consumer; nothing folds a segment tree through the general fold today, so the comparison has no arm.
+    - *Symmetry reduction* - needs a specification naming the first game and its symmetry group (scoped
+      under R5's state-space entry: positions and moves both map through the symmetry). **Specified and built
+      2026-12-10 as R7, below.**
+    - *Balance and augmentation as policies of one balanced-tree composition* - needs a design
+      specification: the five trees fuse balance, augmentation and node layout differently, and the policy
+      boundaries are the decision, not the implementation. **Specified and built 2026-12-10 as R6, below.**
+    - *The directive's right-to-left binary tree* - first disposed of as realized by composition, with no
+      named composite until something consumed one. **Reversed at the owner's correction (2026-12-08):**
+      named interfaces are how implementations of one meaning are compared, so the composite is the
+      strategy surface and needs no further consumer to justify it. Built: `IRightToLeftBinaryTree`
+      (over `IBinaryTree` and `IRightToLeftTree`), its three arms - a positional graph with topology,
+      arity and order open, a bounded tree with arity and order open, and the dedicated tree - with the
+      two general arms' configurations as their adapters, `RightToLeftBinaryTreeViews` as the one
+      consumer, and one contract suite run by all three (ARCHITECTURE.md's decision log, which replaces
+      the earlier entry). Measurement deferred.
+  - **An older strategy-surface conversation, checked against the repository (owner, 2026-12-08).** The
+    owner passed on an earlier conversation's ideas in case some were never built. Most were: the eight
+    rungs and the open, bound and eliminated dimensions (§21.10); specialization records with their kinds
+    and the four ways a property is realized (§21.4); the height example as the fold tiers, `CheckedFold`
+    to `DagFold` to `TreeFold` to `BinarySlotFold`, each with a StrategySwaps benchmark; §13.7's tier
+    matrix over one form's witnesses. Built now, under the right-to-left binary tree (ARCHITECTURE.md's
+    decision log): the DAG-derived arm (`PositionalDag`, `PositionalDagSuccessors`,
+    `PositionalDagAsRightToLeftBinaryTree`, `TreeShapeCheck.RootOfAcyclic`), so the four derivation paths
+    the conversation names - graph, DAG, tree, dedicated - each have an arm; `BinaryTreeDerivationMatrixTests`,
+    the representation-by-algorithm matrix over those genuinely different representations; three benchmark
+    classes separating construction from the two readings, against a problem-minimal baseline; a record per
+    derivation path; and §21.10's rule that an implementation satisfies its contract, not the abstractions
+    the contract was generalized through. Not built, with reasons: a separate experiments project (the
+    experiment declarations and their discovery are phase 5's, and §21.10 runs surface work through the
+    library meanwhile); the interview derivation procedure (the LeetCode tier is deferred, and each concept
+    page's Derivation section already carries the reasoning); a trusted-input variant of each arm as a
+    parameter (the problem-minimal baseline already measures trusted input, and a parameter only for
+    configurability is ruled out); random and sparse tree shapes for the workloads (balanced and skewed
+    bound depth; a third shape waits for a question it answers); and the complete tree's height without a
+    traversal, `floor(log2 n) + 1`, which no consumer needs yet.
+  - **Every data structure under the same treatment (owner, 2026-12-08).** The owner's direction after the
+    right-to-left binary tree: a named contract should have many implementations - one built from the most
+    general structure with the needed policies injected, others general up to the DAG, the tree or the
+    family's own shape, and a hard-coded one - all held to one contract suite, read by one consumer, and
+    compared by benchmarks. The right-to-left binary tree now has six (graph, DAG, tree, binary over the arena
+    form, binary over linked nodes, dedicated), and its parents `IBinaryTree` and `IRightToLeftTree` have
+    implementations of their own. An inventory of every public interface under `DataStructures/` and its
+    implementers ranks the families still short of that, contract by contract:
+    - *Disjoint sets* - **built 2026-12-08** (ARCHITECTURE.md's decision log): `IDisjointSets` with the
+      reachability partition (graph-general), `UnionFindForest` under injected linking and compression
+      (composed), `QuickFind` (dedicated, the other trade-off) and `DisjointSet` (hard-coded); the consumer
+      `PartitionReadings`, the contract suite over seven configurations, the policies' height bounds as
+      tests, and a benchmark class not yet run.
+    - *Order statistics* - **built 2026-12-08** (ARCHITECTURE.md's decision log): `SortedArraySet`
+      (contiguous) and `FenwickOrderStatisticSet` (value-domain specialized) beside the treap, one contract
+      suite, the consumer `OrderStatisticReadings`, a benchmark class not yet run. Open: the
+      balance-and-augmentation composition, still needing its design specification.
+    - *Queues, stacks and deques* - **built 2026-12-08** (ARCHITECTURE.md's decision log): `DequeAsQueue`
+      and `DequeAsStack` (general), `StackPairQueue` (composed from any two stacks), one contract suite per
+      interface replacing six per-implementation capability files, the topological sort's frontiers as the
+      consumer, and two benchmark classes not yet run; `BoundedDequeAsBoundedQueue` gives `IBoundedQueue` its
+      general arm under a bounded-queue suite. `IBoundedDeque` keeps one implementation: it is the general
+      structure of its family, as `IDeque` is of its own.
+    - *Prefix sets and maps* - **built 2026-12-08** (ARCHITECTURE.md's decision log): the contracts moved to
+      `Capabilities/Prefixes/`; `EdgeMapTrie` (graph-general storage), `SortedPrefixMap` (no tree),
+      `PrefixClosureMap` (problem-minimal) beside the trie's three stores; `PrefixMapAsPrefixSet` for every
+      map; the consumer `PrefixReadings`; a benchmark class not yet run.
+    - *Graph capabilities* - `IWeightedSuccessors` **built 2026-12-08** (ARCHITECTURE.md's decision log): the
+      weighted adjacency array (three private test copies made one) and the compressed weighted graph, with
+      Kruskal's partition made a strategy so the disjoint-sets arms are measured inside it. `IPredecessors`
+      **built 2026-12-08** once `BidirectionalDistance` read it: the compressed reverse runs, a symmetric relation's
+      own successors and a scan beside `ReversedSuccessors`.
+    - Already spanning the frontier, or policies rather than structures: priority queues (R4), range
+      queries, substring indexes, vertex maps and sets, caches (`PolicyCache` to `LruCache`), and the policy
+      interfaces (`IHeapOrder`, `IArity`, `IChildOrder`, `IAlphabet`), which are strategies a structure
+      takes, not structures to be derived.
+    - *Maps and sets* - found after the first inventory, which listed only interfaces: `HashMap` and `Set` stated
+      no contract. **Built 2026-12-08**: `Set` states `IPropertySet`, `HashMap` reaches `IPropertyMap` through its adapter; `SortedArrayMap` and
+      `AssociationList` join the hash, open-addressing and direct-addressing maps under one contract suite; the
+      consumer `MapReadings`; a benchmark class not yet run.
+    - *Structures with no contract at all* - a second inventory, of public classes and structs that name no
+      interface (58, most of them views, enumerators, nodes, or graph representations reached through their
+      witnesses), finds seven more families with no shared contract and real alternatives, ranked: substring
+      equality (**built 2026-12-08** as the longest common prefix it follows from, `ICommonPrefixQueries`, with the
+      suffix array's range minimum injected) (`RollingHash`, probabilistic, against `LongestCommonPrefixQueries`, exact, and a naive
+      comparison); two-dimensional range sums (**built 2026-12-08** as `IRectangleQuery` and
+      `IPointAddRectangleQuery`: `MatrixPrefixSums` and a 2-D Fenwick tree, dedicated, the rows composed both fixed
+      and through an injected row type, and a scan); keyed disjoint sets (**built 2026-12-08** as `IKeyedDisjointSets`: `KeyedDisjointSet`, the indexed partition
+      over any map and any disjoint sets, a dictionary-of-parents forest and member lists); interval overlap
+      (**built 2026-12-08** as `IIntervalOverlaps`: `IntervalSet` and the interval search tree, coverage counts in
+      any range-add structure, and a scanned list); multi-pattern matching (**built 2026-12-08** as
+      `IMultiPatternMatcher`: the automaton, one search per pattern under any of three searches, length buckets
+      under a rolling hash, and the naive comparison); the sliding-window extremum (**built 2026-12-08** as `IWindowAggregate`: the monotonic
+      deque, two stacks under any monoid, a heap with lazy deletion and a scan; a sparse table answers fixed
+      sequences, not windows that slide over a stream, so it is no arm); and spatial range queries (**built 2026-12-08** as `IPointRectangleCounts`: a k-d tree, grid
+      buckets, counts in any point-add rectangle query and a list - all new, since the quad tree the inventory
+      named builds LC 427's grid and indexes no points).
+    - *Range additions* - found while building interval overlap, whose coverage arm needed a range-update
+      contract to be general over: `RangeFenwickTree` and the lazy segment tree answered it with no boundary.
+      **Built 2026-12-08** as `IRangeAddRangeQuery`, with the difference trees over any point-add structure, a
+      dedicated sum range tree and a plain array.
+    Disjoint sets first; each family lands as its own verified step.
+    - *Contracts with too few arms* - a third inventory (2026-12-08), of every interface under `DataStructures/`
+      counted by its implementing types, an implementer of a derived interface counting toward each interface it
+      extends. Most with fewer than three are strategies a structure takes - algebras, orders, hooks, layouts,
+      identities, capacities, state spaces - not structures to derive. The data-structure contracts short of arms,
+      ranked by how far a new arm reaches:
+      1. `IPointAddRangeQuery` (the Fenwick tree and the dedicated sum tree) - **built 2026-12-08**: any
+         point-assign tree made to accumulate, square-root blocks and a plain array: the rectangle family's general rows,
+         the range-add family's difference trees and, through them, the interval family's coverage all inject it,
+         so each arm added here multiplies across three families. Candidates: the segment tree configured for
+         point additions, square-root blocks, and a plain array.
+      2. `IIndexedPriorityQueue` (the indexed heap and the keyed indexed heap) - **built 2026-12-08**: the tree heap
+         over any shape and the scanned queue. Dijkstra and Prim consume it; an
+         array scanned for the minimum, O(V) a pop and O(1) a decrease, is the dense-graph arm, and an indexed d-ary
+         heap with its arity injected the general one.
+      3. `IMaxXorSet` and `IXorMultiset` (two bit tries each) - **built 2026-12-08**, each with a sorted array and a
+         scan; before, there was no scan and no sorted array to measure the tries
+         against.
+      4. `ILocatingSubstringIndex` (the suffix array and the suffix tree) - **built 2026-12-08** as
+         `HashedTextIndex`, the text's rolling hashes answering every substring-index contract; before, there was no
+         direct reading of the text.
+      `IBoundedDeque` keeps one implementation as the general structure of its family, `IPredecessors` waits for a
+      consumer, and `IDeque` and `IMutableRandomAccessSequence` were measured with the queue family; `IDeque`
+      gained a two-stack, a block and a shifting arm on 2026-12-08, each a queue and a stack through the restrictions.
+  - **R6 specified and built (2026-12-10): the balanced-tree composition, balance and augmentation as policies.** The general
+    end ARCHITECTURE §21.15 finds missing for ordered sets and order statistics, which R5 left waiting for its policy
+    boundaries. It falls under the owner's direction of 2026-12-08 above (every data structure under the same
+    treatment: one implementation built from the most general structure with the needed policies injected, beside
+    the dedicated ones, under one contract suite); the order-statistic entry in ARCHITECTURE.md's decision log names
+    it as what would make the treap one configuration of a general augmented tree.
+    - *What the five trees fuse.* Each writes search, insertion and deletion by hand around three choices: the balance
+      state a node keeps and how a change below it is repaired (none; a height and AVL's single or double rotation; a
+      random priority and the heap-order rotation, with deletion by merging the children; a color and the
+      left-leaning fix-ups); the summary a node keeps of its subtree (none; a size in `OrderStatisticTreap`; a largest
+      end in `IntervalSearchTree`); and the node class that holds both. `OrderStatisticTreap` repeats `Treap` line for
+      line but for the size. `BinaryTreeRotations` is the only part already shared.
+    - *The boundaries decided.*
+      - Balance is a struct policy instance, `ISearchTreeBalance`, owning three things: the balance word of a fresh
+        leaf (an `int`; the treap's instance holds its `Random`); the repair of a subtree one of whose children has
+        just changed, returning the subtree's root; and the removal of a found node, returning the subtree that
+        replaces it (AVL splices the successor and repairs the path; the treap merges the children by priority).
+        Removal belongs to the policy because the strategies preserve different things: splicing a successor into a
+        treap node's place keeps heap order, but pairs that value with a priority known to be smaller than its own,
+        which the treap's expected-depth argument does not cover.
+      - The rotation belongs to the engine, never the policy. A repair asks the engine's rotator, a struct witness
+        passed into it, to rotate; the rotator rewires through `BinaryTreeRotations` and refreshes both nodes' balance
+        words and summaries, the demoted node first. P2.43's discipline - every node a rotation rewires is refreshed
+        at once - then lives in one place instead of being restated by each tree.
+      - Augmentation is a static witness, `ISubtreeAugmentation<TValue, TSummary> : IMonoid<TSummary>`, adding
+        `static abstract TSummary Lift(TValue value)`: a node's summary is `Combine(Combine(left, Lift(value)), right)`,
+        with `Identity` for an absent child. It must be a monoid because a rotation regroups the in-order sequence
+        without reordering it, so an associative summary survives it; commutativity is not needed.
+        `ICountingAugmentation<TValue, TSummary>` refines it with `static abstract int CountOf(TSummary summary)`, the
+        one reading rank and selection need, so a size can be one part of a richer summary.
+      - The node layout is one reference class, `SearchTreeNode<TValue, TSummary>`: the value, two links, one `int`
+        balance word and the summary. Every policy in scope keeps its state in that word. Layout as a dimension
+        (pooled or index-linked nodes) is not opened here.
+      - The order is S12's: `TComparer : struct, IComparer<TValue>`, `NaturalOrderComparer` or `RuntimeComparer`.
+    - *The arms.* `ComposedSearchTree<TValue, TComparer, TBalance, TAugment, TSummary>` states `IRemovableOrderedSet`
+      over any augmentation. `ComposedOrderStatisticTree` takes the same type arguments with `TAugment` counting,
+      states `IOrderStatisticSet`, and adds `Select` and `RankOf` as descents reading `CountOf` over a
+      `ComposedSearchTree` it holds: one engine and two entry points, neither re-implementing search, insertion or
+      deletion. Policies: `NoBalance` (no repair: the unbalanced tree), `HeightBalance` (AVL) and `PriorityBalance`
+      (the treap, over a caller's `Random`, one draw per value actually added, as `Treap` draws). Augmentations:
+      `NoAugmentation` (an empty summary) and `SubtreeSize`. The suites run each balance with each augmentation under
+      the removable contract, and `PriorityBalance` and `HeightBalance` with `SubtreeSize` under the order-statistic
+      contract. The second is a combination no dedicated tree has: rank and selection with a guaranteed bound, not an
+      expected one.
+    - *Statuses (§21.10).* Excluded, with reasons: a red-black policy (the left-leaning tree repairs insertion bottom-up,
+      but its deletion works top-down, outside a repair-on-the-way-up boundary, and the dedicated tree stays
+      insert-only); a weight-balanced policy (its balance reads the size summary, which couples the two dimensions, and
+      nothing asks for it); the interval tree (duplicate starts and a payload per interval make it no ordered set, and
+      `IIntervalOverlaps` already holds it). Possible, not built: a product summary such as a size with a sum (no
+      consumer). Measurement deferred.
+    - Territory: the new types in `DataStructures/Graphs/Dags/Trees/Binary/Search/Composed/` (the two trees, the node,
+      the rotator, the balance contract and its three policies, the two augmentation contracts and their two
+      witnesses); new `DSAExperimentation.Tests/DataStructures/Graphs/Dags/Trees/Binary/Search/Composed/ComposedSearchTreeTests.cs`;
+      the configurations added to `OrderedSetContractTests`' and `OrderStatisticSetContracts`' lists; the arms added to
+      `OrderedSetImplementationBenchmarks` and `OrderStatisticImplementationBenchmarks` with their harness tests,
+      verified and not run; the generated `relationships.tsv`; §13's row for `Binary/Search/`, the family's rung table
+      and records in ARCHITECTURE.md's decision log, and §21.15's sentence naming this as the missing general end; this
+      item.
+    - Done when: every configuration passes its contract suite unchanged. After every step of seeded insert and delete
+      scripts, an internal invariant walk finds the in-order sequence strictly increasing, every summary equal to its
+      recomputation from its children, and the policy's own invariant: exact heights and balance within one for AVL,
+      heap order on priorities for the treap. The AVL configuration's height equals `AvlTree.Height` after every step
+      of the same script. A counting `Random` (its `Next` is virtual) shows the treap configurations draw one priority
+      per value actually added. Sorted insertion of 4,096 values leaves the AVL configuration within the bound
+      `AvlTree`'s tests use. The build is clean, the suites pass, and lint is clean on changed lines or waived with
+      reasons.
+    - Must not: change the five dedicated trees, their tests or the three ordered-set contracts; retire a dedicated
+      tree or forward one to the composition (retiring is the owner's); put an interface call, a delegate or virtual
+      dispatch in the engine (every policy is a struct type argument); let a policy perform a rotation itself; add a
+      policy or summary the statuses exclude; measure anything; touch the LeetCode tier.
+    - Proof: each mutation killed, then restored byte-identically - AVL's double rotation taken on the outer
+      grandchild; the treap's repair comparing priorities with `>`; the rotator refreshing the promoted node before the
+      demoted one; `SubtreeSize.Lift` returning 0; `RankOf` counting an equal member as below; the treap's merge
+      putting the larger priority on top. One mutation must survive the contract suites and fall only to the height
+      bound: every repair returning its node unchanged. Balance buys depth, not correctness, as the skip list's lanes
+      do.
+    - *Built (2026-12-10)* as specified; ARCHITECTURE.md's decision log ("the balanced-tree composition") has the
+      verification, the mutations, the rung table and the records, §13 a row for `Search/Composed/`, and §21.15 the
+      general end it adds. Where the build differs from the text above:
+      - The test file is several. `ComposedSearchTreeTests` (two partial files) and `ComposedOrderStatisticTreeTests`
+        hold the structural facts, and each policy, the rotator, the splice and both augmentations have their own
+        tests, named for the member under test as §18 asks. That is 66 cases with the contract configurations.
+      - The surviving mutation, `HeightBalance` never repairing, passes every contract suite. It falls to the three
+        structural facts that read shape - the balance walk, the height match with `AvlTree`, the sorted-input bound -
+        and to two of the policy's own repair tests, not to the height bound alone.
+      - `Select` refuses (`InvalidOperationException`) when an augmentation's counts break `ICountingAugmentation`'s
+        law and send the descent past a leaf. The text did not specify this case.
+      - The order-statistic benchmark's composed treap runs over the treap's comparer object, so it differs from the
+        baseline only in the composition. The composed AVL arm uses the struct comparer.
+      - Lint is clean on changed lines with 14 waivers, each with its reason, listed in the decision log.
+  - **R7 specified and built (2026-12-10): symmetry reduction as the transposition table's identity.** S6 left symmetry
+    reduction open, and R5 scoped why it is more than an identity witness: `TableEntry` carries the best move, and moves
+    are numbered per position, so a table shared by symmetric positions must map positions to a canonical one and the
+    remembered move through the same symmetry. R5 named the first game: an m,n,k board under its dihedral group. It is
+    specified so it can be built under the strategy-surfaces directive, as R4 and R6 were: a surface of an existing
+    family (the transposition table, S6), no new semantics for any game.
+    - *What the code fixes.* `BitboardGame` numbers move m as the m-th open choice, lowest bit first, so the image of a
+      move under a symmetry is a different ordinal in the image position: the choice's cell maps to a cell, whose rank
+      among the image's open choices is the image move. Mapping a move therefore needs the position it is played in.
+      `DepthLimitedSearch` uses a remembered move only to order moves, so a wrong move map slows a search without
+      changing a value: no value test can see it, and the law below must.
+    - *The boundary.* `IPositionSymmetry<TState>`, a static witness in `Algorithms/Search/GameSearch/` beside
+      `ITranspositionTable`: `Order` (the group's size, symmetry 0 the identity), `Apply(state, symmetry)`,
+      `Inverse(symmetry)`, `MapMove(state, move, symmetry)` (the move of `Apply(state, symmetry)` that is the image of
+      `move` in `state`), and `Canonical(state, out symmetry)` (one representative of the state's orbit, and a symmetry
+      taking the state to it). Laws: a group action (`Apply(s, 0) == s`; `Apply(Apply(s, g), Inverse(g)) == s`);
+      canonical invariance (`Canonical(Apply(s, g))` is `Canonical(s)` for every g) and attainment
+      (`Apply(s, symmetry) == Canonical(s, out symmetry)`); and move equivariance against the game,
+      `game.Next(Apply(s, g), MapMove(s, m, g)) == Apply(game.Next(s, m), g)`. That last law, with the game's own
+      invariance (`MoveCount`, terminal status and static evaluation unchanged by every g), is a property of a game and
+      a group together, so the suite checks it per configured game, not per witness.
+    - *The arm.* `SymmetricTranspositionTable<TState, TScore, TTable, TSymmetry> : ITranspositionTable`, over any table:
+      `TryRecall` canonicalizes, recalls, and maps the remembered move back with the inverse symmetry; `Remember` maps
+      the move into the canonical frame and stores under the canonical state. Depth, value and bound pass unchanged,
+      which the game's invariance licenses. `-1`, no move, maps to itself.
+    - *Witnesses.* In `Domain/Games/PositionalGames/InARow/`, each over an `IMnkShape`: `BoardSymmetries<TShape>`, the
+      free-placement board's - the dihedral group of the square (eight) when columns equal rows, of the rectangle (four)
+      otherwise - as per-shape cell permutation tables; and `GravityMirror<TShape>` (two), since gravity survives only
+      the reflection across the vertical axis, (r, c) to (r, Columns - 1 - c). Every board numbers its cells row by row
+      from the top left (`MnkGame`, `Gravity`), so one cell table serves both placements, and under gravity the choices
+      are the top row's cells, which the mirror maps to top-row cells. A position maps both masks through the table
+      and keeps `IsLost`.
+    - *Statuses.* Possible, not specified: Reversi under the square's group, Gomoku past 64 cells (`InARowGame`), Go.
+      Excluded for now: Hex, whose board symmetry exchanges the players' colours, outside a symmetry that fixes the
+      mover. Measurement deferred (the table's size and the search's time are item M's).
+    - Territory: the contract and the table in `Algorithms/Search/GameSearch/`; the two witnesses in
+      `Domain/Games/PositionalGames/InARow/`; new tests in `DSAExperimentation.Tests/Algorithms/Search/GameSearch/`
+      beside `GameTreeSearchTests` (the contract suite over the witnesses on seeded reachable positions, the per-game
+      laws, the search's values); ARCHITECTURE.md's decision log and §13's rows; this item. No change to `TableEntry`,
+      `ITranspositionTable`, `DepthLimitedSearch`, `GameTreeSearch` or any game.
+    - Done when: the witnesses satisfy every law over seeded reachable positions of tic-tac-toe, a 4,4,4 board, a
+      rectangular board and a small gravity board; `GameTreeSearch.Value` with the symmetric table equals the value with
+      the plain table and with none on each (tic-tac-toe a draw); after a solve, a counting table the test supplies beneath
+      the symmetric one holds no two entries that are images of each other, and fewer entries than the same counting
+      table used plainly; the build is clean, the suites pass, lint is clean on changed lines or waived with reasons.
+    - Must not: change the shared search or the table entry; assume a game's invariance without its test; give the
+      table a symmetry the game does not have (gravity's vertical flip, a rectangle's quarter turn); measure.
+    - Proof: each mutation killed, then restored byte-identically - `Apply` transposing a rectangle; `Inverse` returning
+      its argument (killed on the square, whose quarter turns are not involutions; it survives the rectangle and the
+      mirror, whose every element is one, which the record states); `Canonical` returning the state unchanged (killed by
+      invariance, invisible to every value test); `MapMove` returning the move unchanged (killed by equivariance,
+      invisible to every value test). The two invisible mutations are the reason the laws are tested apart from values.
+    - *Built (2026-12-10)* as specified; ARCHITECTURE.md's decision log ("symmetry reduction as the transposition
+      table's identity") has the verification and mutations, and §13 the new types. Where the build differs from the
+      text above:
+      - `IPositionSymmetry` sits in `Domain/Mathematics/GameTheory/`, beside `IAlternatingGame`, not in the search: its
+        laws are partly the game's, and placing it in the search would have had `Domain/Games` read the search tier.
+      - `Canonicalize` returns the canonical position with its symmetry as a pair, not through an out parameter.
+      - A position fixed by some symmetries reaches its canonical position by more than one. The recalled move is
+        then the remembered move's image under one of the symmetries taking the remembered position to the asking
+        one, which is equally good; the table test states the law in that form.
+      - The counts fall only from a symmetric start. From random openings, which have no symmetry, the symmetric table
+        stores what a plain one does, so the 5 by 4 board's "fewer" check runs from a mirrored opening, and random
+        openings check the values alone.
+      - The tests are three classes: `PositionSymmetryLawTests` (five laws over five boards),
+        `SymmetricTranspositionTableTests` and `SymmetricTableSearchTests`. That is 33 cases. Lint is clean with five
+        waivers, each with its reason.
+  - **R8 specified and built (2026-12-10): the general ends ARCHITECTURE §21.15 still lists as missing, family by family.** The
+    frontier audit, as R6 left it, names five families with no general end: deques, the cursor sequence, substring
+    indexes, property maps and rate limiting. The strategy-surfaces directive asks for a general implementation only
+    where it is a meaningful alternative, never a parameter added for configurability, so each family is decided here,
+    with its reason.
+    - *Rate limiting - it already has one; the record is corrected.* `SlidingWindowLogLimiter<TLog>` keeps its admission
+      moments in any `IBoundedQueue`, so the sliding-window policy's general end exists - the log over any bounded
+      queue - with the two rings as its dedicated arms. The token-bucket policy has two representations of one law, the
+      bucket and GCRA, not a composition of parts, so it has no general end to build. §21.15's list drops rate limiting.
+    - *Deques - to build.* `TwoStackDeque<Element>` keeps its halves in two `List`s, while `StackPairQueue` composes the
+      queue from any two `IStack`s. The deque over any stacks is the same composition one contract up, and the two-list
+      deque becomes its eliminating rung. The split that refills an empty side needs only stack operations: pop the
+      other side onto a spare stack, push the older half across, push the rest back - each element moving O(1) times
+      amortized. Arm: `StackTripleDeque<Element, TStack>` (two halves and a spare, all injected), held to the `IDeque`
+      contract suite (`DequeContracts`) and to the queue and stack suites through `DequeAsQueue` and `DequeAsStack`, in
+      configurations over `Stack`, `LinkedStack` and a deque restricted to a stack; `DequeImplementationBenchmarks`
+      gains it beside the two-list deque, harness-verified, not run.
+    - *The cursor sequence - possible, not built.* `GetBeforeCursor` reads by index, so its halves need random access,
+      not only a stack's end. A general form over any growable random-access sequence would offer `DynamicArray`
+      against a segmented buffer, an alternative in storage alone, which item M would have to show matters before an
+      arm is worth adding.
+    - *Substring indexes - none meaningful.* The suffix array, the suffix tree and the hashed text are different
+      algorithms over one text, not compositions of parts. The one composition that exists, the common-prefix queries
+      over an injected range minimum, belongs to `ICommonPrefixQueries`, which already has it.
+    - *Property maps - none beyond what exists.* The hashed, probing and dense maps already share the static identity
+      witness `IVertexIdentity`. Their storages are each the map's own algorithm (chaining, open addressing, a direct
+      array), so a storage parameter would add configurability without a new alternative.
+    - Territory: `DataStructures/Sequences/Deques/StackTripleDeque.cs`; its configurations in the deque, queue and stack
+      contract suites; its arm in `DequeImplementationBenchmarks` and that class's harness; §21.15's sentence, §13's
+      row for `Sequences/Deques/` and §17.10's decision log; this item.
+    - Done when: the deque passes the three suites over each stack configuration; over a seeded script of pushes and
+      pops at both ends, an instrumented stack shows each element moved a bounded number of times in total; the build
+      is clean, the suites pass, lint is clean on changed lines or waived with reasons.
+    - Must not: change `TwoStackDeque`, `StackPairQueue` or the contracts; add a cursor-sequence, substring-index or
+      property-map arm; measure.
+    - Proof: mutations killed and restored byte-identically - the split moving the newer half; the split leaving the
+      spare's elements unrestored; a pop at an empty end taking the other end's element.
+    - *Built (2026-12-10)* as specified; ARCHITECTURE.md's decision log ("the remaining general ends") has the
+      verification and mutations, §21.15 the five decisions, and §13 the new deque. Where the build differs from the
+      text above:
+      - The third mutation, a pop at an empty front taking the back's top, passed every contract test. The deque suite
+        peeks both ends after every step, and this deque's peeks refill an empty side, so under the suite a pop never
+        meets one. `StackTripleDequePopTests` pops with no peeks against a list and kills it. The suite stays as it
+        is, since it is right for deques that read in place, and the record names the limit.
+      - The move bound is five pushes per operation over a 20,000-step script, counted through instrumented stacks.
+      - The tests are `StackTripleDequeTests` (the refusals and the bound) and `StackTripleDequePopTests`, beside one
+        configuration in each of the queue and stack suites and three in the deque suite. Lint is clean with four
+        waivers, each with its reason.
+  - **R9 specified and built (2026-12-10): permanent handles as an arena refinement.** The owner's answer to the
+    arena-identity question in "L12 owner queue" was a hybrid; specified and built in one step, since the answer
+    settled the design.
+    - *Change.* `IGenerationalArena` keeps its two stated bounds. `IPermanentHandleArena<Element>` refines it with
+      `Scope`, the caller's, and three laws: a handle never resolves once its value is removed; every handle carries
+      `Scope`; and two arenas with one scope, fed one sequence of operations, issue one sequence of handles.
+      `IRetiringGenerationRule` refines `IGenerationRule` with the law that a slot's generations strictly increase, and
+      `RetiringGenerations` states it. `PermanentHandleArena<Element, TSlots, TGenerations>` is the general arena under
+      a retiring rule and a caller's scope, holding `GenerationalArena` rather than re-implementing it. Its constraint
+      admits only a retiring rule, and its one constructor takes the scope.
+    - Territory: the three new types and `RetiringGenerations`' declaration in `Mechanisms/Allocation/Arenas/`;
+      `IGenerationalArena`'s comment; one configuration in `GenerationalArenaLaws`; `PermanentHandleArenaTests`; the
+      §13 row and §17.10's decision log; this item. `GenerationalArena.cs` does not change.
+    - Done when: the arm passes the base arena laws and its own - scope on every handle, the default scope refused,
+      no removed handle resolving over a seeded script whose rule spends a slot in two removals, generations at every
+      slot rising, and a replay under one scope issuing one sequence; lint clean or waived with reasons.
+    - Must not: change `GenerationalArena`, whose code run 34 measured; move the dedicated arenas onto the refinement;
+      build a 64-bit generation.
+    - *Built (2026-12-10).* As specified, with one finding. A wrapping mutation of `RetiringGenerations` passed the
+      first permanence test: it wraps back to generation 1, far below a spent handle's, so no script short of 2^31
+      reuses can watch an old handle match again. The test now also holds the cause, every slot's generations rising,
+      and kills it. ARCHITECTURE.md's decision log has the verification and mutations.
+- **A decision revisited under the revised rule:** B6 declined an ordered-set contract as speculative
+  (2026-12-07). Under §21.9 as revised, a contract fixing the substitution boundary the five ordered
+  sets share - and against which a general and a dedicated ordered set are compared - is justified.
+  Reopened for S's associative family.

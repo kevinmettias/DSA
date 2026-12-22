@@ -48,6 +48,8 @@ public sealed partial class SectionCitationTests
 
     private static readonly Regex Whitespace = new(@"\s+");
 
+    private static readonly Regex LinkTarget = new(@"\]\((?<target>[^)\s]+)\)", RegexOptions.Compiled | RegexOptions.CultureInvariant);
+
     public static TheoryData<string, string[]> CitationSpellings =>
         new()
         {
@@ -67,7 +69,7 @@ public sealed partial class SectionCitationTests
         };
 
     public static TheoryData<string> NumbersThatAreNotCitations =>
-        new() { "LC 3161", "measured 2026-10-03", "a 2x3 board", "subsection 3", "ARCHITECTURE-HISTORY.md, 7 reorgs" };
+        new() { "LC 3161", "measured 2026-10-03", "a 2x3 board", "subsection 3", "ARCHITECTURE-HISTORY.md, 7 reorgs", "[Study](ARCHITECTURE.md#217-studying-with-the-repository)" };
 
     [Fact]
     public void EveryCitation_NamesASectionTheDocumentHas()
@@ -161,8 +163,17 @@ public sealed partial class SectionCitationTests
     // One entry per number cited, so a list cites each of its numbers on the line it starts on.
     private static IEnumerable<SectionCitation> Citations(string text)
     {
+        var targets = LinkTarget.Matches(text)
+            .Select(match => (Start: match.Groups["target"].Index, End: match.Groups["target"].Index + match.Groups["target"].Length))
+            .ToList();
+
         foreach (Match match in SectionCitationGrammar.Citation.Matches(text))
         {
+            if (targets.Any(target => match.Index >= target.Start && match.Index < target.End))
+            {
+                continue;
+            }
+
             var line = LineOf(text, match.Index);
             var spelling = Whitespace.Replace(match.Value, " ");
 

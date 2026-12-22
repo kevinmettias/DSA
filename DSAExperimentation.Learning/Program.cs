@@ -1,6 +1,7 @@
 using System.Text;
 
 using DSAExperimentation.Learning;
+using DSAExperimentation.Learning.Documentation;
 using DSAExperimentation.Learning.Export;
 using DSAExperimentation.Learning.Index;
 using DSAExperimentation.Learning.Model;
@@ -18,6 +19,7 @@ const string PagesCommand = "pages";
 const string ProblemsCommand = "problems";
 const string StudyCommand = "study";
 const string ExportCommand = "export";
+const string DocsCommand = "docs";
 
 if (args is [IndexCommand])
 {
@@ -97,6 +99,13 @@ if (args is [ExportCommand])
 {
     KnowledgeExport.Write(Repository.Root());
     Console.WriteLine($"Wrote the connected knowledge model to {KnowledgeExport.RelativePath}.");
+    return 0;
+}
+
+if (args is [DocsCommand])
+{
+    ReferenceDocuments.Write(Repository.Root());
+    Console.WriteLine($"Wrote {ReferenceDocuments.ArchitectureReferenceFile} and {ReferenceDocuments.WorklistReferenceFile}.");
     return 0;
 }
 

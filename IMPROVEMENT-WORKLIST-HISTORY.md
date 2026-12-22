@@ -2,9 +2,10 @@
 
 The closed L12 phase 0 to 4 ledgers (work items, measurements and audits) and the loop-decision
 record moved here from [IMPROVEMENT-WORKLIST.md](IMPROVEMENT-WORKLIST.md) on 2026-12-19. The
-active ledger, owner queue, open programmes and recorded objectives stay there. Section
-headings and item ids are unchanged, so citations by heading or item id still resolve; the git
-history keeps the original file layout.
+active ledger, owner queue, open programmes and recorded objectives stay there, with detailed
+programme specifications in [IMPROVEMENT-WORKLIST-PROGRAM.md](IMPROVEMENT-WORKLIST-PROGRAM.md).
+Section headings and item ids are unchanged, so citations by heading or item id still resolve; the
+git history keeps the original file layout.
 
 ---
 
