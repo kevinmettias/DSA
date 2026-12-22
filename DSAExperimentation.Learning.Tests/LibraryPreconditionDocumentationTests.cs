@@ -1,6 +1,6 @@
 namespace DSAExperimentation.Learning.Tests;
 
-// Unchecked-precondition guard for library APIs: an API whose capability does not carry a guarantee
+// Precondition-documentation guard for library APIs: an API whose capability does not carry a guarantee
 // must state that precondition in its own source documentation, keeping access capability separate
 // from the mathematical guarantee the algorithm needs.
 public sealed class LibraryPreconditionDocumentationTests
@@ -16,6 +16,7 @@ public sealed class LibraryPreconditionDocumentationTests
         "precondition, unchecked",
         "caller's precondition",
         "precondition:",
+        "precondition",
     ];
 
     private static readonly Dictionary<string, string[]> ExpectedPreconditions = new(StringComparer.Ordinal)
@@ -140,6 +141,38 @@ public sealed class LibraryPreconditionDocumentationTests
             ["NaN is the caller's precondition violation, unchecked", "NaN stays the caller's precondition"],
         ["DSAExperimentation/Domain/Mathematics/Algebra/Semirings/MaxTimes.cs"] =
             ["outside that range is the caller's precondition violation"],
+        ["DSAExperimentation/Algorithms/Geometry/ConvexHull.cs"] =
+            ["range precondition", "chain is built in one array"],
+        ["DSAExperimentation/Algorithms/Graphs/Reducing/Reduce.Binary.cs"] =
+            ["caller's trusted tree precondition", "cyclic graph satisfying the slot interface"],
+        ["DSAExperimentation/Algorithms/Graphs/ShortestPaths/BellmanFord.cs"] =
+            ["same precondition shape TopologicalSort.TrySort has"],
+        ["DSAExperimentation/Algorithms/Graphs/ShortestPaths/DenseDistanceMatrix.cs"] =
+            ["A dense universe answers a negative index for a vertex it does not have"],
+        ["DSAExperimentation/Algorithms/Search/BranchAndBound/BranchAndBoundSteps.cs"] =
+            ["unchecked-precondition shape as BinarySearch's sortedness"],
+        ["DSAExperimentation/Algorithms/Search/GameSearch/SymmetricTranspositionTable.cs"] =
+            ["a precondition the witness's per-game laws check, not this table"],
+        ["DSAExperimentation/DataStructures/Graphs/Dags/Trees/Binary/Search/BinarySearchTree.cs"] =
+            ["precondition", "Self-balancing is out of scope here"],
+        ["DSAExperimentation/DataStructures/Graphs/Dags/Trees/Binary/SlotTreeAsBinaryTree.cs"] =
+            ["precondition for BinaryTreeNode nodes", "hand-wired or built by"],
+        ["DSAExperimentation/DataStructures/Graphs/Dags/Trees/IBinaryChildSlotsSource.cs"] =
+            ["caller's tree precondition", "validated tree capability (IBinaryTree or ITreeTopology)"],
+        ["DSAExperimentation/DataStructures/Graphs/Dags/Trees/TreeShapeCheck.cs"] =
+            ["which rules out cycles. It is a precondition", "every vertex reachable from it"],
+        ["DSAExperimentation/DataStructures/Graphs/Dags/Trees/Tries/SuffixTree.cs"] =
+            ["precondition, the same shape as RollingHash's own cross-instance lane/comparer law"],
+        ["DSAExperimentation/DataStructures/RangeBounds.cs"] =
+            ["Shared index/range precondition checks"],
+        ["DSAExperimentation/DataStructures/Sequences/Arrays/ContiguousGroupBufferStorage.cs"] =
+            ["no precondition checks, no throwing"],
+        ["DSAExperimentation/DataStructures/Sequences/Arrays/IIndexedBuffer.cs"] =
+            ["has stated the bound as a precondition"],
+        ["DSAExperimentation/DataStructures/Sequences/Deques/Stacks/BoundedStack.cs"] =
+            ["for a caller that sized the stack as a precondition"],
+        ["DSAExperimentation/DataStructures/Sequences/Linked/DoublyLinkedList.cs"] =
+            ["with no precondition checks"],
     };
 
     [Fact]
@@ -167,7 +200,7 @@ public sealed class LibraryPreconditionDocumentationTests
     }
 
     [Fact]
-    public void EveryFileDocumentingATrustedPrecondition_IsCoveredByTheGuard()
+    public void EveryFileDocumentingAPrecondition_IsCoveredByTheGuard()
     {
         var root = TestRepository.Root();
         var libraries = new[]
