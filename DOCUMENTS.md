@@ -29,7 +29,7 @@ you need; the generated indexes join the authored documents without replacing th
 - [DSAExperimentation.Learning/Generated/Specializations/README.md](DSAExperimentation.Learning/Generated/Specializations/README.md) — Specialization index: every specialization record and its implementations (34 lines).
 - [DSAExperimentation.Learning/Generated/Specializations/Matrices.md](DSAExperimentation.Learning/Generated/Specializations/Matrices.md) — Specialization matrices: representation-by-algorithm experiment matrices (210 lines).
 - [DSAExperimentation.Learning/Generated/Study/README.md](DSAExperimentation.Learning/Generated/Study/README.md) — Study views: study paths, blind lists, keys and progress (36 lines).
-- [DSAExperimentation.Learning/Generated/knowledge-model.json](DSAExperimentation.Learning/Generated/knowledge-model.json) — Machine-readable knowledge model: concepts, relationships, specializations and invariant assurances for external tools (161759 lines).
+- [DSAExperimentation.Learning/Generated/knowledge-model.json](DSAExperimentation.Learning/Generated/knowledge-model.json) — Machine-readable knowledge model: concepts, relationships, specializations and invariant assurances for external tools (161801 lines).
 
 ## Quick routes
 

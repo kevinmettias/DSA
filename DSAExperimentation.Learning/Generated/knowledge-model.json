@@ -1638,6 +1638,34 @@
       "source": "declaration: generic constraint"
     },
     {
+      "from": "DSAExperimentation.Algorithms.Graphs.Flow.DinicMaxFlow",
+      "kind": "implements",
+      "to": "DSAExperimentation.DataStructures.Capabilities.Flow.IMaxFlow",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Algorithms.Graphs.Flow.EdmondsKarpMaxFlow",
+      "kind": "implements",
+      "to": "DSAExperimentation.DataStructures.Capabilities.Flow.IMaxFlow",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Algorithms.Graphs.Flow.MinCut",
+      "kind": "requires",
+      "to": "DSAExperimentation.DataStructures.Capabilities.Flow.IMaxFlow",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Algorithms.Graphs.Flow.PushRelabelMaxFlow",
+      "kind": "implements",
+      "to": "DSAExperimentation.DataStructures.Capabilities.Flow.IMaxFlow",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
       "from": "DSAExperimentation.Algorithms.Graphs.Folding.CheckedFold",
       "kind": "requires",
       "to": "DSAExperimentation.Algorithms.Graphs.Folding.IFoldAlgebra\u00602",
@@ -1888,6 +1916,20 @@
       "to": "DSAExperimentation.DataStructures.Graphs.ISuccessors\u00602",
       "evidence": "Declared",
       "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Algorithms.Graphs.Matching.HopcroftKarpMatching",
+      "kind": "implements",
+      "to": "DSAExperimentation.DataStructures.Capabilities.Matching.IMatching",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Algorithms.Graphs.Matching.KuhnMatching",
+      "kind": "implements",
+      "to": "DSAExperimentation.DataStructures.Capabilities.Matching.IMatching",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
     },
     {
       "from": "DSAExperimentation.Algorithms.Graphs.Metrics.GraphEccentricity",
