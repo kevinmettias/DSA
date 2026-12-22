@@ -385,6 +385,27 @@
       "source": "declaration: generic constraint"
     },
     {
+      "from": "DSAExperimentation.Algorithms.Codes.ShannonEntropy",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Codes.IEntropy\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Algorithms.Codes.SyndromeDecoder",
+      "kind": "requires",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Rings.IField\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Algorithms.Codes.SyndromeDecoder",
+      "kind": "requires",
+      "to": "DSAExperimentation.Domain.Mathematics.Codes.ILinearCode\u00602",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
       "from": "DSAExperimentation.Algorithms.Geometry.PlacementReadings",
       "kind": "requires",
       "to": "DSAExperimentation.DataStructures.Capabilities.Spatial.IPointRectangleCounts",
@@ -30849,6 +30870,69 @@
       "source": "declaration: implemented interface"
     },
     {
+      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Rings.PrimeField\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.IAbelianGroup\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Rings.PrimeField\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.IGroup\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Rings.PrimeField\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.ICommutativeMonoid\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Rings.PrimeField\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.IMonoid\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Rings.PrimeField\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.ISemigroup\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Rings.PrimeField\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Rings.ICommutativeRing\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Rings.PrimeField\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Rings.IField\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Rings.PrimeField\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Rings.IRing\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Rings.PrimeField\u00601",
+      "kind": "requires",
+      "to": "DSAExperimentation.Domain.Mathematics.Modular.IPrimeModulus",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
       "from": "DSAExperimentation.Domain.Mathematics.Algebra.Semirings.BooleanSemiring",
       "kind": "implements",
       "to": "DSAExperimentation.Domain.Mathematics.Algebra.Semirings.ISelectiveSemiring\u00601",
@@ -31013,6 +31097,20 @@
       "from": "DSAExperimentation.Domain.Mathematics.Categories.MonoidCategory\u00602",
       "kind": "requires",
       "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.IMonoid\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Codes.HammingCode",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Codes.ILinearCode\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Codes.ILinearCode\u00602",
+      "kind": "requires",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Rings.IField\u00601",
       "evidence": "Declared",
       "source": "declaration: generic constraint"
     },
