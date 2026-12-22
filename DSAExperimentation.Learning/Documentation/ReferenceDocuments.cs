@@ -2,7 +2,6 @@ using System.Text;
 using System.Text.Json;
 using System.Text.RegularExpressions;
 
-using DSAExperimentation.Learning.Evidence;
 using DSAExperimentation.Learning.Export;
 using DSAExperimentation.Learning.Index;
 using DSAExperimentation.Learning.Pages;
@@ -382,7 +381,7 @@ internal static class ReferenceDocuments
 
             text.AppendJoin("; ", documents.Select(document =>
                 $"[{document.Heading.Replace("]", "\\]", StringComparison.Ordinal)}]"
-                + $"({document.File}#{EvidenceModel.AnchorOf(document.Heading)}) ({document.Role}, line {document.Line})"));
+                + $"({document.File}#{AnchorOf(document.Heading)}) ({document.Role}, line {document.Line})"));
 
             text.Append('\n');
         }
@@ -524,7 +523,7 @@ internal static class ReferenceDocuments
             headings.Add((
                 text,
                 line,
-                EvidenceModel.AnchorOf(text),
+                AnchorOf(text),
                 number.Success ? number.Groups["number"].Value : null));
         }
 
@@ -648,8 +647,29 @@ internal static class ReferenceDocuments
     private static void AppendHeading(StringBuilder text, string file, string heading, int line)
     {
         text.Append("- [").Append(heading.Replace("]", "\\]", StringComparison.Ordinal)).Append("](")
-            .Append(file).Append('#').Append(EvidenceModel.AnchorOf(heading)).Append(") (line ")
+            .Append(file).Append('#').Append(AnchorOf(heading)).Append(") (line ")
             .Append(line).Append(')').Append('\n');
+    }
+
+    // The heading anchor GitHub produces: punctuation is removed, spaces become hyphens, and
+    // runs of spaces keep their hyphens, so an em dash between spaces leaves a double hyphen.
+    internal static string AnchorOf(string heading)
+    {
+        var builder = new StringBuilder();
+
+        foreach (var character in heading.Trim().ToLowerInvariant())
+        {
+            if (char.IsLetterOrDigit(character) || character is '-' or '_')
+            {
+                builder.Append(character);
+            }
+            else if (character == ' ')
+            {
+                builder.Append('-');
+            }
+        }
+
+        return builder.ToString();
     }
 
     internal static void Write(string root)

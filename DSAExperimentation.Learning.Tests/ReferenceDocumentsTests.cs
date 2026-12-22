@@ -2,7 +2,6 @@ using System.Text.Json;
 using System.Text.RegularExpressions;
 
 using DSAExperimentation.Learning.Documentation;
-using DSAExperimentation.Learning.Evidence;
 
 namespace DSAExperimentation.Learning.Tests;
 
@@ -250,6 +249,81 @@ public sealed class ReferenceDocumentsTests
     }
 
     [Fact]
+    public void NavigationDocuments_AnchoredLinksResolve()
+    {
+        var root = TestRepository.Root();
+        var files = new[]
+        {
+            "README.md", "AGENTS.md", "DOCUMENTS.md",
+            "ARCHITECTURE.md", "ARCHITECTURE-RATIONALE.md", "ARCHITECTURE-HISTORY.md",
+            "ARCHITECTURE-EVIDENCE.md", "ARCHITECTURE-REPRESENTATIONS.md",
+            "ARCHITECTURE-EXAMPLES.md", "ARCHITECTURE-INVENTORY.md",
+            "ARCHITECTURE-REFERENCE.md",
+            "IMPROVEMENT-WORKLIST.md", "IMPROVEMENT-WORKLIST-PROGRAM.md",
+            "IMPROVEMENT-WORKLIST-REFERENCE.md",
+        };
+        var link = new Regex(@"\]\((?<target>[^)\s]+)\)", RegexOptions.Compiled);
+        var heading = new Regex(@"^#{1,6}[ \t]+(?<text>[^\r\n]+?)[ \t]*\r?$", RegexOptions.Multiline);
+        var anchors = new Dictionary<string, HashSet<string>>(StringComparer.OrdinalIgnoreCase);
+        var findings = new List<string>();
+
+        foreach (var file in files)
+        {
+            var content = File.ReadAllText(Path.Combine(root, file));
+
+            foreach (Match match in link.Matches(content))
+            {
+                var target = match.Groups["target"].Value;
+
+                if (target.StartsWith("http://", StringComparison.Ordinal)
+                    || target.StartsWith("https://", StringComparison.Ordinal)
+                    || target.StartsWith("mailto:", StringComparison.Ordinal)
+                    || target.StartsWith('#'))
+                {
+                    continue;
+                }
+
+                var separator = target.IndexOf('#');
+
+                if (separator < 0)
+                {
+                    continue;
+                }
+
+                var path = target[..separator];
+                var anchor = target[(separator + 1)..];
+
+                if (path.Length == 0 || !path.EndsWith(".md", StringComparison.OrdinalIgnoreCase))
+                {
+                    continue;
+                }
+
+                var resolved = Path.GetFullPath(Path.Combine(root, Path.GetDirectoryName(file) ?? string.Empty, path));
+
+                if (!File.Exists(resolved))
+                {
+                    continue;
+                }
+
+                if (!anchors.TryGetValue(resolved, out var available))
+                {
+                    available = heading.Matches(File.ReadAllText(resolved))
+                        .Select(match => ReferenceDocuments.AnchorOf(match.Groups["text"].Value))
+                        .ToHashSet(StringComparer.OrdinalIgnoreCase);
+                    anchors[resolved] = available;
+                }
+
+                if (!available.Contains(anchor))
+                {
+                    findings.Add($"{file} links {target}, whose anchor does not exist.");
+                }
+            }
+        }
+
+        Assert.True(findings.Count == 0, string.Join(Environment.NewLine, findings));
+    }
+
+    [Fact]
     public void ArchitectureReference_OrdersStableSectionsNumerically()
     {
         var reference = Normalized(ReferenceDocuments.ArchitectureReference(TestRepository.Root()));
@@ -317,7 +391,7 @@ public sealed class ReferenceDocumentsTests
             .ToList();
 
     private static string HeadingLink(string file, string heading) =>
-        $"- [{heading.Replace("]", "\\]", StringComparison.Ordinal)}]({file}#{EvidenceModel.AnchorOf(heading)})";
+        $"- [{heading.Replace("]", "\\]", StringComparison.Ordinal)}]({file}#{ReferenceDocuments.AnchorOf(heading)})";
 
     private static string Normalized(string text) => text.Replace("\r\n", "\n", StringComparison.Ordinal);
 }

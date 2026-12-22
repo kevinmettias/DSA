@@ -107,37 +107,37 @@
         {
           "text": "ARCHITECTURE-RATIONALE.md \u2014 Rationale",
           "line": 282,
-          "anchor": "architecture-rationalemd-rationale",
+          "anchor": "architecture-rationalemd--rationale",
           "section": null
         },
         {
           "text": "ARCHITECTURE-HISTORY.md \u2014 History",
           "line": 298,
-          "anchor": "architecture-historymd-history",
+          "anchor": "architecture-historymd--history",
           "section": null
         },
         {
           "text": "ARCHITECTURE-EVIDENCE.md \u2014 Evidence",
           "line": 324,
-          "anchor": "architecture-evidencemd-evidence",
+          "anchor": "architecture-evidencemd--evidence",
           "section": null
         },
         {
           "text": "ARCHITECTURE-REPRESENTATIONS.md \u2014 Decisions",
           "line": 339,
-          "anchor": "architecture-representationsmd-decisions",
+          "anchor": "architecture-representationsmd--decisions",
           "section": null
         },
         {
           "text": "ARCHITECTURE-EXAMPLES.md \u2014 Worked examples",
           "line": 349,
-          "anchor": "architecture-examplesmd-worked-examples",
+          "anchor": "architecture-examplesmd--worked-examples",
           "section": null
         },
         {
           "text": "ARCHITECTURE-INVENTORY.md \u2014 Inventory",
           "line": 392,
-          "anchor": "architecture-inventorymd-inventory",
+          "anchor": "architecture-inventorymd--inventory",
           "section": null
         }
       ]
@@ -210,7 +210,7 @@
         {
           "text": "5. How to add anything here \u2014 a capability-first checklist",
           "line": 336,
-          "anchor": "5-how-to-add-anything-here-a-capability-first-checklist",
+          "anchor": "5-how-to-add-anything-here--a-capability-first-checklist",
           "section": "5"
         },
         {
@@ -348,13 +348,13 @@
         {
           "text": "12.2 No Representation axis at all \u2014 the mirror image of \u0060DynamicArray\u0060",
           "line": 566,
-          "anchor": "122-no-representation-axis-at-all-the-mirror-image-of-dynamicarray",
+          "anchor": "122-no-representation-axis-at-all--the-mirror-image-of-dynamicarray",
           "section": "12.2"
         },
         {
           "text": "12.3 \u0060notnull\u0060, deliberately not \u0060class\u0060 \u2014 and the precondition this algorithm can\u0027t check",
           "line": 570,
-          "anchor": "123-notnull-deliberately-not-class-and-the-precondition-this-algorithm-cant-check",
+          "anchor": "123-notnull-deliberately-not-class--and-the-precondition-this-algorithm-cant-check",
           "section": "12.3"
         },
         {
@@ -504,7 +504,7 @@
         {
           "text": "16.1 Same contracts, no shared engine \u2014 why \u0060BellmanFord\u0060 isn\u0027t a third \u0060ShortestPath\u0060 method",
           "line": 875,
-          "anchor": "161-same-contracts-no-shared-engine-why-bellmanford-isnt-a-third-shortestpath-method",
+          "anchor": "161-same-contracts-no-shared-engine--why-bellmanford-isnt-a-third-shortestpath-method",
           "section": "16.1"
         },
         {
@@ -1391,13 +1391,13 @@
         {
           "text": "12.2 No Representation axis at all \u2014 the mirror image of \u0060DynamicArray\u0060",
           "line": 448,
-          "anchor": "122-no-representation-axis-at-all-the-mirror-image-of-dynamicarray",
+          "anchor": "122-no-representation-axis-at-all--the-mirror-image-of-dynamicarray",
           "section": "12.2"
         },
         {
           "text": "12.3 \u0060notnull\u0060, deliberately not \u0060class\u0060 \u2014 and the precondition this algorithm can\u0027t check",
           "line": 461,
-          "anchor": "123-notnull-deliberately-not-class-and-the-precondition-this-algorithm-cant-check",
+          "anchor": "123-notnull-deliberately-not-class--and-the-precondition-this-algorithm-cant-check",
           "section": "12.3"
         },
         {
@@ -1463,7 +1463,7 @@
         {
           "text": "16.1 Same contracts, no shared engine \u2014 why \u0060BellmanFord\u0060 isn\u0027t a third \u0060ShortestPath\u0060 method",
           "line": 659,
-          "anchor": "161-same-contracts-no-shared-engine-why-bellmanford-isnt-a-third-shortestpath-method",
+          "anchor": "161-same-contracts-no-shared-engine--why-bellmanford-isnt-a-third-shortestpath-method",
           "section": "16.1"
         },
         {
@@ -1616,7 +1616,7 @@
         {
           "text": "L12 phases 0 to 4: work items, measurements and audits \u2014 MOVED",
           "line": 451,
-          "anchor": "l12-phases-0-to-4-work-items-measurements-and-audits-moved",
+          "anchor": "l12-phases-0-to-4-work-items-measurements-and-audits--moved",
           "section": null
         },
         {
@@ -1682,43 +1682,43 @@
         {
           "text": "The solution-tier waiver hid real gaps \u2014 FIXED",
           "line": 1746,
-          "anchor": "the-solution-tier-waiver-hid-real-gaps-fixed",
+          "anchor": "the-solution-tier-waiver-hid-real-gaps--fixed",
           "section": null
         },
         {
           "text": "P2 was half a rename job \u2014 DONE",
           "line": 1779,
-          "anchor": "p2-was-half-a-rename-job-done",
+          "anchor": "p2-was-half-a-rename-job--done",
           "section": null
         },
         {
           "text": "The two test projects \u2014 DONE (\u0060b1939cc8\u0060)",
           "line": 1788,
-          "anchor": "the-two-test-projects-done-b1939cc8",
+          "anchor": "the-two-test-projects--done-b1939cc8",
           "section": null
         },
         {
           "text": "Answer equality \u2014 DONE",
           "line": 1793,
-          "anchor": "answer-equality-done",
+          "anchor": "answer-equality--done",
           "section": null
         },
         {
           "text": "List/tree builder copies \u2014 DONE",
           "line": 1802,
-          "anchor": "listtree-builder-copies-done",
+          "anchor": "listtree-builder-copies--done",
           "section": null
         },
         {
           "text": "Redundant agreement theories \u2014 DONE (\u00605fdbd84c\u0060)",
           "line": 1815,
-          "anchor": "redundant-agreement-theories-done-5fdbd84c",
+          "anchor": "redundant-agreement-theories--done-5fdbd84c",
           "section": null
         },
         {
           "text": "Architecture tests \u2014 DONE (\u0060cd71ef9e\u0060)",
           "line": 1820,
-          "anchor": "architecture-tests-done-cd71ef9e",
+          "anchor": "architecture-tests--done-cd71ef9e",
           "section": null
         },
         {
@@ -1730,55 +1730,55 @@
         {
           "text": "Arms return the full answer \u2014 DONE",
           "line": 1832,
-          "anchor": "arms-return-the-full-answer-done",
+          "anchor": "arms-return-the-full-answer--done",
           "section": null
         },
         {
           "text": "Measured code is tested code \u2014 DONE",
           "line": 1865,
-          "anchor": "measured-code-is-tested-code-done",
+          "anchor": "measured-code-is-tested-code--done",
           "section": null
         },
         {
           "text": "Sizes that can show scaling \u2014 DONE where the problem leaves room",
           "line": 1872,
-          "anchor": "sizes-that-can-show-scaling-done-where-the-problem-leaves-room",
+          "anchor": "sizes-that-can-show-scaling--done-where-the-problem-leaves-room",
           "section": null
         },
         {
           "text": "Tiny examples and timed rebuilds \u2014 DONE",
           "line": 1927,
-          "anchor": "tiny-examples-and-timed-rebuilds-done",
+          "anchor": "tiny-examples-and-timed-rebuilds--done",
           "section": null
         },
         {
           "text": "Every benchmark inside LeetCode\u0027s constraints \u2014 DONE",
           "line": 1949,
-          "anchor": "every-benchmark-inside-leetcodes-constraints-done",
+          "anchor": "every-benchmark-inside-leetcodes-constraints--done",
           "section": null
         },
         {
           "text": "Shared generators \u2014 DONE",
           "line": 1982,
-          "anchor": "shared-generators-done",
+          "anchor": "shared-generators--done",
           "section": null
         },
         {
           "text": "Registry harness \u2014 RETIRED (\u0060527a541d\u0060), resolving P1",
           "line": 1991,
-          "anchor": "registry-harness-retired-527a541d-resolving-p1",
+          "anchor": "registry-harness--retired-527a541d-resolving-p1",
           "section": null
         },
         {
           "text": "Categories \u2014 DONE (\u006067f48363\u0060)",
           "line": 1997,
-          "anchor": "categories-done-67f48363",
+          "anchor": "categories--done-67f48363",
           "section": null
         },
         {
           "text": "Per-class boilerplate \u2014 DONE (\u0060da0c03f5\u0060)",
           "line": 2002,
-          "anchor": "per-class-boilerplate-done-da0c03f5",
+          "anchor": "per-class-boilerplate--done-da0c03f5",
           "section": null
         },
         {
@@ -4084,7 +4084,7 @@
       "role": "Active rules",
       "text": "5. How to add anything here \u2014 a capability-first checklist",
       "line": 336,
-      "anchor": "5-how-to-add-anything-here-a-capability-first-checklist"
+      "anchor": "5-how-to-add-anything-here--a-capability-first-checklist"
     },
     {
       "section": "6",
@@ -4476,7 +4476,7 @@
       "role": "Worked examples",
       "text": "12.2 No Representation axis at all \u2014 the mirror image of \u0060DynamicArray\u0060",
       "line": 448,
-      "anchor": "122-no-representation-axis-at-all-the-mirror-image-of-dynamicarray"
+      "anchor": "122-no-representation-axis-at-all--the-mirror-image-of-dynamicarray"
     },
     {
       "section": "12.2",
@@ -4484,7 +4484,7 @@
       "role": "Active rules",
       "text": "12.2 No Representation axis at all \u2014 the mirror image of \u0060DynamicArray\u0060",
       "line": 566,
-      "anchor": "122-no-representation-axis-at-all-the-mirror-image-of-dynamicarray"
+      "anchor": "122-no-representation-axis-at-all--the-mirror-image-of-dynamicarray"
     },
     {
       "section": "12.3",
@@ -4492,7 +4492,7 @@
       "role": "Worked examples",
       "text": "12.3 \u0060notnull\u0060, deliberately not \u0060class\u0060 \u2014 and the precondition this algorithm can\u0027t check",
       "line": 461,
-      "anchor": "123-notnull-deliberately-not-class-and-the-precondition-this-algorithm-cant-check"
+      "anchor": "123-notnull-deliberately-not-class--and-the-precondition-this-algorithm-cant-check"
     },
     {
       "section": "12.3",
@@ -4500,7 +4500,7 @@
       "role": "Active rules",
       "text": "12.3 \u0060notnull\u0060, deliberately not \u0060class\u0060 \u2014 and the precondition this algorithm can\u0027t check",
       "line": 570,
-      "anchor": "123-notnull-deliberately-not-class-and-the-precondition-this-algorithm-cant-check"
+      "anchor": "123-notnull-deliberately-not-class--and-the-precondition-this-algorithm-cant-check"
     },
     {
       "section": "12.4",
@@ -4900,7 +4900,7 @@
       "role": "Worked examples",
       "text": "16.1 Same contracts, no shared engine \u2014 why \u0060BellmanFord\u0060 isn\u0027t a third \u0060ShortestPath\u0060 method",
       "line": 659,
-      "anchor": "161-same-contracts-no-shared-engine-why-bellmanford-isnt-a-third-shortestpath-method"
+      "anchor": "161-same-contracts-no-shared-engine--why-bellmanford-isnt-a-third-shortestpath-method"
     },
     {
       "section": "16.1",
@@ -4908,7 +4908,7 @@
       "role": "Active rules",
       "text": "16.1 Same contracts, no shared engine \u2014 why \u0060BellmanFord\u0060 isn\u0027t a third \u0060ShortestPath\u0060 method",
       "line": 875,
-      "anchor": "161-same-contracts-no-shared-engine-why-bellmanford-isnt-a-third-shortestpath-method"
+      "anchor": "161-same-contracts-no-shared-engine--why-bellmanford-isnt-a-third-shortestpath-method"
     },
     {
       "section": "16.2",

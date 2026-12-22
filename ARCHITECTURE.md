@@ -327,11 +327,11 @@ switch access without changing what it computes, which `BoundedReduceTests` hold
 
 ## 4. Worked example: `DataStructures/Graphs/Dags/Trees/Heaps`
 
-This worked example is in [ARCHITECTURE-EXAMPLES.md](ARCHITECTURE-EXAMPLES.md#-4-worked-example-datastructuresgraphsdagstreesheaps).
+This worked example is in [ARCHITECTURE-EXAMPLES.md](ARCHITECTURE-EXAMPLES.md#4-worked-example-datastructuresgraphsdagstreesheaps).
 
 ### 4.1 The other containers
 
-This worked example is in [ARCHITECTURE-EXAMPLES.md](ARCHITECTURE-EXAMPLES.md#-41-the-other-containers).
+This worked example is in [ARCHITECTURE-EXAMPLES.md](ARCHITECTURE-EXAMPLES.md#41-the-other-containers).
 
 ## 5. How to add anything here — a capability-first checklist
 
@@ -489,91 +489,91 @@ prefix of two suffixes, through a composition rather than an interface.
 
 ## 9. Worked example: `Algorithms/Sequences/Searching/BinarySearch`
 
-This worked example is in [ARCHITECTURE-EXAMPLES.md](ARCHITECTURE-EXAMPLES.md#-9-worked-example-algorithmssequencessearchingbinarysearch).
+This worked example is in [ARCHITECTURE-EXAMPLES.md](ARCHITECTURE-EXAMPLES.md#9-worked-example-algorithmssequencessearchingbinarysearch).
 
 ### 9.1 Why sortedness is a law, not a Topology witness
 
-This worked example is in [ARCHITECTURE-EXAMPLES.md](ARCHITECTURE-EXAMPLES.md#-91-why-sortedness-is-a-law-not-a-topology-witness).
+This worked example is in [ARCHITECTURE-EXAMPLES.md](ARCHITECTURE-EXAMPLES.md#91-why-sortedness-is-a-law-not-a-topology-witness).
 
 ### 9.2 Why the comparer stays a runtime object, not a witness
 
-This worked example is in [ARCHITECTURE-EXAMPLES.md](ARCHITECTURE-EXAMPLES.md#-92-why-the-comparer-stays-a-runtime-object-not-a-witness).
+This worked example is in [ARCHITECTURE-EXAMPLES.md](ARCHITECTURE-EXAMPLES.md#92-why-the-comparer-stays-a-runtime-object-not-a-witness).
 
 ### 9.3 Stating the O(1) assumption three times, not once
 
-This worked example is in [ARCHITECTURE-EXAMPLES.md](ARCHITECTURE-EXAMPLES.md#-93-stating-the-o1-assumption-three-times-not-once).
+This worked example is in [ARCHITECTURE-EXAMPLES.md](ARCHITECTURE-EXAMPLES.md#93-stating-the-o1-assumption-three-times-not-once).
 
 ### 9.4 A second Representation, earned on day one
 
-This worked example is in [ARCHITECTURE-EXAMPLES.md](ARCHITECTURE-EXAMPLES.md#-94-a-second-representation-earned-on-day-one).
+This worked example is in [ARCHITECTURE-EXAMPLES.md](ARCHITECTURE-EXAMPLES.md#94-a-second-representation-earned-on-day-one).
 
 ### 9.5 Array overloads: the witness picked for the caller
 
-This worked example is in [ARCHITECTURE-EXAMPLES.md](ARCHITECTURE-EXAMPLES.md#-95-array-overloads-the-witness-picked-for-the-caller).
+This worked example is in [ARCHITECTURE-EXAMPLES.md](ARCHITECTURE-EXAMPLES.md#95-array-overloads-the-witness-picked-for-the-caller).
 
 ### 9.6 Binary search on the answer is a rule over an interval, not a sequence
 
-This worked example is in [ARCHITECTURE-EXAMPLES.md](ARCHITECTURE-EXAMPLES.md#-96-binary-search-on-the-answer-is-a-rule-over-an-interval-not-a-sequence).
+This worked example is in [ARCHITECTURE-EXAMPLES.md](ARCHITECTURE-EXAMPLES.md#96-binary-search-on-the-answer-is-a-rule-over-an-interval-not-a-sequence).
 
 ## 10. Worked example: `DataStructures/Graphs/Dags/Trees/Forests`
 
-This worked example is in [ARCHITECTURE-EXAMPLES.md](ARCHITECTURE-EXAMPLES.md#-10-worked-example-datastructuresgraphsdagstreesforests).
+This worked example is in [ARCHITECTURE-EXAMPLES.md](ARCHITECTURE-EXAMPLES.md#10-worked-example-datastructuresgraphsdagstreesforests).
 
 ### 10.1 Why the linking policy is a Complexity law, not a Topology witness
 
-This worked example is in [ARCHITECTURE-EXAMPLES.md](ARCHITECTURE-EXAMPLES.md#-101-why-the-linking-policy-is-a-complexity-law-not-a-topology-witness).
+This worked example is in [ARCHITECTURE-EXAMPLES.md](ARCHITECTURE-EXAMPLES.md#101-why-the-linking-policy-is-a-complexity-law-not-a-topology-witness).
 
 ### 10.2 Why the partition itself needs no Topology witness at all
 
-This worked example is in [ARCHITECTURE-EXAMPLES.md](ARCHITECTURE-EXAMPLES.md#-102-why-the-partition-itself-needs-no-topology-witness-at-all).
+This worked example is in [ARCHITECTURE-EXAMPLES.md](ARCHITECTURE-EXAMPLES.md#102-why-the-partition-itself-needs-no-topology-witness-at-all).
 
 ### 10.3 A non-generic type named like its folder, and the C# wrinkle that comes with it
 
-This worked example is in [ARCHITECTURE-EXAMPLES.md](ARCHITECTURE-EXAMPLES.md#-103-a-non-generic-type-named-like-its-folder-and-the-c-wrinkle-that-comes-with-it).
+This worked example is in [ARCHITECTURE-EXAMPLES.md](ARCHITECTURE-EXAMPLES.md#103-a-non-generic-type-named-like-its-folder-and-the-c-wrinkle-that-comes-with-it).
 
 ### 10.4 Dense-int-indexed, with a keyed wrapper beside it
 
-This worked example is in [ARCHITECTURE-EXAMPLES.md](ARCHITECTURE-EXAMPLES.md#-104-dense-int-indexed-with-a-keyed-wrapper-beside-it).
+This worked example is in [ARCHITECTURE-EXAMPLES.md](ARCHITECTURE-EXAMPLES.md#104-dense-int-indexed-with-a-keyed-wrapper-beside-it).
 
 ## 11. Worked example: `Algorithms/Sequences/Sorting/MergeSort`
 
-This worked example is in [ARCHITECTURE-EXAMPLES.md](ARCHITECTURE-EXAMPLES.md#-11-worked-example-algorithmssequencessortingmergesort).
+This worked example is in [ARCHITECTURE-EXAMPLES.md](ARCHITECTURE-EXAMPLES.md#11-worked-example-algorithmssequencessortingmergesort).
 
 ### 11.1 One contract per capability: the sorting domain's refinement was folded
 
-This worked example is in [ARCHITECTURE-EXAMPLES.md](ARCHITECTURE-EXAMPLES.md#-111-one-contract-per-capability-the-sorting-domains-refinement-was-folded).
+This worked example is in [ARCHITECTURE-EXAMPLES.md](ARCHITECTURE-EXAMPLES.md#111-one-contract-per-capability-the-sorting-domains-refinement-was-folded).
 
 ### 11.2 A law a read-only contract never had to state
 
-This worked example is in [ARCHITECTURE-EXAMPLES.md](ARCHITECTURE-EXAMPLES.md#-112-a-law-a-read-only-contract-never-had-to-state).
+This worked example is in [ARCHITECTURE-EXAMPLES.md](ARCHITECTURE-EXAMPLES.md#112-a-law-a-read-only-contract-never-had-to-state).
 
 ### 11.3 No `SearchRange`-style mutable cursor, and no witness for the comparer
 
-This worked example is in [ARCHITECTURE-EXAMPLES.md](ARCHITECTURE-EXAMPLES.md#-113-no-searchrange-style-mutable-cursor-and-no-witness-for-the-comparer).
+This worked example is in [ARCHITECTURE-EXAMPLES.md](ARCHITECTURE-EXAMPLES.md#113-no-searchrange-style-mutable-cursor-and-no-witness-for-the-comparer).
 
 ### 11.4 Element algebras: one chain across three structures, and why §11.1 does not split it
 
-This worked example is in [ARCHITECTURE-EXAMPLES.md](ARCHITECTURE-EXAMPLES.md#-114-element-algebras-one-chain-across-three-structures-and-why-111-does-not-split-it).
+This worked example is in [ARCHITECTURE-EXAMPLES.md](ARCHITECTURE-EXAMPLES.md#114-element-algebras-one-chain-across-three-structures-and-why-111-does-not-split-it).
 
 ## 12. Worked example: `Algorithms/Graphs/Traversal/DepthFirst/DepthFirstSearch`
 
-This worked example is in [ARCHITECTURE-EXAMPLES.md](ARCHITECTURE-EXAMPLES.md#-12-worked-example-algorithmsgraphstraversaldepthfirstdepthfirstsearch).
+This worked example is in [ARCHITECTURE-EXAMPLES.md](ARCHITECTURE-EXAMPLES.md#12-worked-example-algorithmsgraphstraversaldepthfirstdepthfirstsearch).
 
 ### 12.1 Why the successor relation is a runtime object, not a witness
 
-This worked example is in [ARCHITECTURE-EXAMPLES.md](ARCHITECTURE-EXAMPLES.md#-121-why-the-successor-relation-is-a-runtime-object-not-a-witness).
+This worked example is in [ARCHITECTURE-EXAMPLES.md](ARCHITECTURE-EXAMPLES.md#121-why-the-successor-relation-is-a-runtime-object-not-a-witness).
 
 ### 12.2 No Representation axis at all — the mirror image of `DynamicArray`
 
-This worked example is in [ARCHITECTURE-EXAMPLES.md](ARCHITECTURE-EXAMPLES.md#-122-no-representation-axis-at-all--the-mirror-image-of-dynamicarray).
+This worked example is in [ARCHITECTURE-EXAMPLES.md](ARCHITECTURE-EXAMPLES.md#122-no-representation-axis-at-all--the-mirror-image-of-dynamicarray).
 
 ### 12.3 `notnull`, deliberately not `class` — and the precondition this algorithm can't check
 
-This worked example is in [ARCHITECTURE-EXAMPLES.md](ARCHITECTURE-EXAMPLES.md#-123-notnull-deliberately-not-class--and-the-precondition-this-algorithm-cant-check).
+This worked example is in [ARCHITECTURE-EXAMPLES.md](ARCHITECTURE-EXAMPLES.md#123-notnull-deliberately-not-class--and-the-precondition-this-algorithm-cant-check).
 
 ### 12.4 A third answer: instance members on a struct type parameter
 
-This worked example is in [ARCHITECTURE-EXAMPLES.md](ARCHITECTURE-EXAMPLES.md#-124-a-third-answer-instance-members-on-a-struct-type-parameter).
+This worked example is in [ARCHITECTURE-EXAMPLES.md](ARCHITECTURE-EXAMPLES.md#124-a-third-answer-instance-members-on-a-struct-type-parameter).
 
 ## 13. Physical layout
 
@@ -810,91 +810,91 @@ are Operations-internal (their own doc comments say so), the same bucket §12.2 
 
 ### 13.7 What joins `Graphs/`, and `ICache`
 
-This representation decision is in [ARCHITECTURE-REPRESENTATIONS.md](ARCHITECTURE-REPRESENTATIONS.md#-137-what-joins-graphs-and-icache).
+This representation decision is in [ARCHITECTURE-REPRESENTATIONS.md](ARCHITECTURE-REPRESENTATIONS.md#137-what-joins-graphs-and-icache).
 
 ### 13.8 Whether a trie gets a witness is a Representation question
 
-This representation decision is in [ARCHITECTURE-REPRESENTATIONS.md](ARCHITECTURE-REPRESENTATIONS.md#-138-whether-a-trie-gets-a-witness-is-a-representation-question).
+This representation decision is in [ARCHITECTURE-REPRESENTATIONS.md](ARCHITECTURE-REPRESENTATIONS.md#138-whether-a-trie-gets-a-witness-is-a-representation-question).
 
 ### 13.9 The two-part witness test, and `BitTrie`
 
-This representation decision is in [ARCHITECTURE-REPRESENTATIONS.md](ARCHITECTURE-REPRESENTATIONS.md#-139-the-two-part-witness-test-and-bittrie).
+This representation decision is in [ARCHITECTURE-REPRESENTATIONS.md](ARCHITECTURE-REPRESENTATIONS.md#139-the-two-part-witness-test-and-bittrie).
 
 ### 13.10 One segment tree: the range action is a witness
 
-This representation decision is in [ARCHITECTURE-REPRESENTATIONS.md](ARCHITECTURE-REPRESENTATIONS.md#-1310-one-segment-tree-the-range-action-is-a-witness).
+This representation decision is in [ARCHITECTURE-REPRESENTATIONS.md](ARCHITECTURE-REPRESENTATIONS.md#1310-one-segment-tree-the-range-action-is-a-witness).
 
 ### 13.11 One linked node: the forward link is the template's, a configuration adds its own
 
-This representation decision is in [ARCHITECTURE-REPRESENTATIONS.md](ARCHITECTURE-REPRESENTATIONS.md#-1311-one-linked-node-the-forward-link-is-the-templates-a-configuration-adds-its-own).
+This representation decision is in [ARCHITECTURE-REPRESENTATIONS.md](ARCHITECTURE-REPRESENTATIONS.md#1311-one-linked-node-the-forward-link-is-the-templates-a-configuration-adds-its-own).
 
 ### 13.12 Substring indexes: one contract, split by what each structure answers
 
-This representation decision is in [ARCHITECTURE-REPRESENTATIONS.md](ARCHITECTURE-REPRESENTATIONS.md#-1312-substring-indexes-one-contract-split-by-what-each-structure-answers).
+This representation decision is in [ARCHITECTURE-REPRESENTATIONS.md](ARCHITECTURE-REPRESENTATIONS.md#1312-substring-indexes-one-contract-split-by-what-each-structure-answers).
 
 ### 13.13 One Fenwick tree: range updates are the point tree over a product group
 
-This representation decision is in [ARCHITECTURE-REPRESENTATIONS.md](ARCHITECTURE-REPRESENTATIONS.md#-1313-one-fenwick-tree-range-updates-are-the-point-tree-over-a-product-group).
+This representation decision is in [ARCHITECTURE-REPRESENTATIONS.md](ARCHITECTURE-REPRESENTATIONS.md#1313-one-fenwick-tree-range-updates-are-the-point-tree-over-a-product-group).
 
 ## 14. Worked example: the three Storage/Operations decompositions
 
-This worked example is in [ARCHITECTURE-EXAMPLES.md](ARCHITECTURE-EXAMPLES.md#-14-worked-example-the-three-storageoperations-decompositions).
+This worked example is in [ARCHITECTURE-EXAMPLES.md](ARCHITECTURE-EXAMPLES.md#14-worked-example-the-three-storageoperations-decompositions).
 
 ### 14.1 `ContiguousGroupBuffer`
 
-This worked example is in [ARCHITECTURE-EXAMPLES.md](ARCHITECTURE-EXAMPLES.md#-141-contiguousgroupbuffer).
+This worked example is in [ARCHITECTURE-EXAMPLES.md](ARCHITECTURE-EXAMPLES.md#141-contiguousgroupbuffer).
 
 ### 14.2 `HashMap`
 
-This worked example is in [ARCHITECTURE-EXAMPLES.md](ARCHITECTURE-EXAMPLES.md#-142-hashmap).
+This worked example is in [ARCHITECTURE-EXAMPLES.md](ARCHITECTURE-EXAMPLES.md#142-hashmap).
 
 ### 14.3 `DynamicArray`
 
-This worked example is in [ARCHITECTURE-EXAMPLES.md](ARCHITECTURE-EXAMPLES.md#-143-dynamicarray).
+This worked example is in [ARCHITECTURE-EXAMPLES.md](ARCHITECTURE-EXAMPLES.md#143-dynamicarray).
 
 ## 15. Worked example: `Algorithms/Graphs/TopologicalSort`
 
-This worked example is in [ARCHITECTURE-EXAMPLES.md](ARCHITECTURE-EXAMPLES.md#-15-worked-example-algorithmsgraphstopologicalsort).
+This worked example is in [ARCHITECTURE-EXAMPLES.md](ARCHITECTURE-EXAMPLES.md#15-worked-example-algorithmsgraphstopologicalsort).
 
 ### 15.1 A precondition on the input's completeness, and its asymmetric failure
 
-This worked example is in [ARCHITECTURE-EXAMPLES.md](ARCHITECTURE-EXAMPLES.md#-151-a-precondition-on-the-inputs-completeness-and-its-asymmetric-failure).
+This worked example is in [ARCHITECTURE-EXAMPLES.md](ARCHITECTURE-EXAMPLES.md#151-a-precondition-on-the-inputs-completeness-and-its-asymmetric-failure).
 
 ### 15.2 Free cycle detection, unlike `CheckedFold`'s recursion-path set
 
-This worked example is in [ARCHITECTURE-EXAMPLES.md](ARCHITECTURE-EXAMPLES.md#-152-free-cycle-detection-unlike-checkedfolds-recursion-path-set).
+This worked example is in [ARCHITECTURE-EXAMPLES.md](ARCHITECTURE-EXAMPLES.md#152-free-cycle-detection-unlike-checkedfolds-recursion-path-set).
 
 ### 15.3 When an `Algorithms/` folder and its class share a name
 
-This worked example is in [ARCHITECTURE-EXAMPLES.md](ARCHITECTURE-EXAMPLES.md#-153-when-an-algorithms-folder-and-its-class-share-a-name).
+This worked example is in [ARCHITECTURE-EXAMPLES.md](ARCHITECTURE-EXAMPLES.md#153-when-an-algorithms-folder-and-its-class-share-a-name).
 
 ## 16. Worked example: `BellmanFord` and `AllPairsShortestPaths`
 
-This worked example is in [ARCHITECTURE-EXAMPLES.md](ARCHITECTURE-EXAMPLES.md#-16-worked-example-bellmanford-and-allpairsshortestpaths).
+This worked example is in [ARCHITECTURE-EXAMPLES.md](ARCHITECTURE-EXAMPLES.md#16-worked-example-bellmanford-and-allpairsshortestpaths).
 
 ### 16.1 Same contracts, no shared engine — why `BellmanFord` isn't a third `ShortestPath` method
 
-This worked example is in [ARCHITECTURE-EXAMPLES.md](ARCHITECTURE-EXAMPLES.md#-161-same-contracts-no-shared-engine--why-bellmanford-isnt-a-third-shortestpath-method).
+This worked example is in [ARCHITECTURE-EXAMPLES.md](ARCHITECTURE-EXAMPLES.md#161-same-contracts-no-shared-engine--why-bellmanford-isnt-a-third-shortestpath-method).
 
 ### 16.2 `BellmanFord`: eponymous where §15.3's principle runs out of a better answer
 
-This worked example is in [ARCHITECTURE-EXAMPLES.md](ARCHITECTURE-EXAMPLES.md#-162-bellmanford-eponymous-where-153s-principle-runs-out-of-a-better-answer).
+This worked example is in [ARCHITECTURE-EXAMPLES.md](ARCHITECTURE-EXAMPLES.md#162-bellmanford-eponymous-where-153s-principle-runs-out-of-a-better-answer).
 
 ### 16.3 `AllPairsShortestPaths.FloydWarshall`... except the method isn't eponymous either
 
-This worked example is in [ARCHITECTURE-EXAMPLES.md](ARCHITECTURE-EXAMPLES.md#-163-allpairsshortestpathsfloydwarshall-except-the-method-isnt-eponymous-either).
+This worked example is in [ARCHITECTURE-EXAMPLES.md](ARCHITECTURE-EXAMPLES.md#163-allpairsshortestpathsfloydwarshall-except-the-method-isnt-eponymous-either).
 
 ### 16.4 The dense matrix is Operations-internal scratch state, not a second Representation
 
-This worked example is in [ARCHITECTURE-EXAMPLES.md](ARCHITECTURE-EXAMPLES.md#-164-the-dense-matrix-is-operations-internal-scratch-state-not-a-second-representation).
+This worked example is in [ARCHITECTURE-EXAMPLES.md](ARCHITECTURE-EXAMPLES.md#164-the-dense-matrix-is-operations-internal-scratch-state-not-a-second-representation).
 
 ### 16.5 The index map stays a plain `Dictionary`, not `KeyedDisjointSet`'s `HashMap`
 
-This worked example is in [ARCHITECTURE-EXAMPLES.md](ARCHITECTURE-EXAMPLES.md#-165-the-index-map-stays-a-plain-dictionary-not-keyeddisjointsets-hashmap).
+This worked example is in [ARCHITECTURE-EXAMPLES.md](ARCHITECTURE-EXAMPLES.md#165-the-index-map-stays-a-plain-dictionary-not-keyeddisjointsets-hashmap).
 
 ### 16.6 The `MaxValue` sentinel: an overflow guard inside, a reserved weight outside
 
-This worked example is in [ARCHITECTURE-EXAMPLES.md](ARCHITECTURE-EXAMPLES.md#-166-the-maxvalue-sentinel-an-overflow-guard-inside-a-reserved-weight-outside).
+This worked example is in [ARCHITECTURE-EXAMPLES.md](ARCHITECTURE-EXAMPLES.md#166-the-maxvalue-sentinel-an-overflow-guard-inside-a-reserved-weight-outside).
 
 ## 17. The tiers above Operations: mechanisms, domain, solutions and harnesses
 
@@ -2117,7 +2117,7 @@ This detailed rationale is in [ARCHITECTURE-RATIONALE.md](ARCHITECTURE-RATIONALE
 
 ## 20. Worked example: the queue family, configurations of one buffer
 
-This worked example is in [ARCHITECTURE-EXAMPLES.md](ARCHITECTURE-EXAMPLES.md#-20-worked-example-the-queue-family-configurations-of-one-buffer).
+This worked example is in [ARCHITECTURE-EXAMPLES.md](ARCHITECTURE-EXAMPLES.md#20-worked-example-the-queue-family-configurations-of-one-buffer).
 
 ## 21. Generality, specialization and experiments: the decisions of 2026-12-02
 
