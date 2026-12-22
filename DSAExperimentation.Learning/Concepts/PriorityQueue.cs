@@ -87,7 +87,7 @@ internal sealed record PriorityQueue : Concept
     // measures the dedicated heap's sift against the general top-down walk over the same binary array.
     public static SpecializationRecord ToBinaryHeap { get; } = new(
         RelationshipEnd.Concept(typeof(PriorityQueue)),
-        RelationshipEnd.Concept(typeof(BinaryHeap)),
+        RelationshipEnd.Concept(typeof(DSAExperimentation.Learning.Concepts.BinaryHeap)),
         new SpecializationImplementations(
             [
                 RelationshipEnd.LibraryType(typeof(ComposedHeap<,,,,>)),

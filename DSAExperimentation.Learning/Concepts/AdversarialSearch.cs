@@ -24,7 +24,7 @@ internal sealed record AdversarialSearch : Concept
     // RetrogradeAnalysisBenchmarks is its evidence.
     public static SpecializationRecord ToRetrogradeAnalysis { get; } = new(
         RelationshipEnd.Concept(typeof(AdversarialSearch)),
-        RelationshipEnd.Concept(typeof(RetrogradeAnalysis)),
+        RelationshipEnd.Concept(typeof(DSAExperimentation.Learning.Concepts.RetrogradeAnalysis)),
         new SpecializationImplementations(
             [
                 RelationshipEnd.LibraryType(typeof(Negamax)),
