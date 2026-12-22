@@ -12,7 +12,7 @@ Repository-wide documentation map: [DOCUMENTS.md](DOCUMENTS.md).
 ## Documents
 
 - [IMPROVEMENT-WORKLIST.md](IMPROVEMENT-WORKLIST.md) — Active ledger: open work, owner queue, open programmes and recorded objectives (2342 lines).
-- [IMPROVEMENT-WORKLIST-PROGRAM.md](IMPROVEMENT-WORKLIST-PROGRAM.md) — Programme records: detailed programme specifications and decision records (4343 lines).
+- [IMPROVEMENT-WORKLIST-PROGRAM.md](IMPROVEMENT-WORKLIST-PROGRAM.md) — Programme records: detailed programme specifications and decision records (4378 lines).
 - [IMPROVEMENT-WORKLIST-HISTORY.md](IMPROVEMENT-WORKLIST-HISTORY.md) — History: closed phase ledgers and loop decisions (20780 lines).
 
 ## Active worklist
@@ -131,7 +131,7 @@ Repository-wide documentation map: [DOCUMENTS.md](DOCUMENTS.md).
 - [Program T: sequences as rooted functional graphs (2026-12-21)](IMPROVEMENT-WORKLIST-PROGRAM.md#program-t-sequences-as-rooted-functional-graphs-2026-12-21) (line 2653)
 - [Program U: the algebraic and categorical lattice (2026-12-22)](IMPROVEMENT-WORKLIST-PROGRAM.md#program-u-the-algebraic-and-categorical-lattice-2026-12-22) (line 2754)
 - [Program V: the layout's real primitives — contract, witness, interpretation, computation (2026-12-22)](IMPROVEMENT-WORKLIST-PROGRAM.md#program-v-the-layouts-real-primitives--contract-witness-interpretation-computation-2026-12-22) (line 3603)
-- [Program W: the unentered algorithm families — flow and matching, probabilistic structures, persistence, approximation, online (2026-12-22)](IMPROVEMENT-WORKLIST-PROGRAM.md#program-w-the-unentered-algorithm-families--flow-and-matching-probabilistic-structures-persistence-approximation-online-2026-12-22) (line 3893)
+- [Program W: the unentered algorithm families — flow and matching, probabilistic structures, persistence, approximation, online (2026-12-22)](IMPROVEMENT-WORKLIST-PROGRAM.md#program-w-the-unentered-algorithm-families--flow-and-matching-probabilistic-structures-persistence-approximation-online-2026-12-22) (line 3928)
 
 ## Closed history
 
