@@ -3738,7 +3738,7 @@ cost" contracts (§8). The deeper relationship this makes visible: a data struct
 structure — a carrier plus operations plus laws — and an algorithm is a morphism over one (a fold is a
 catamorphism, a shortest-path search a computation in a weighted category). `IMonoid` and `ISuccessors`
 are the same kind of entity, so they file together; "mathematics" is a provenance tag, not a third
-subject beside data structures and algorithms. Five rules:
+subject beside data structures and algorithms. Seven rules:
 
 1. **Depth = composition.** Deeper means more composed. A refinement is the special case "parent plus
    one more law or structure", so a refinement chain nests; a composition (a ring = additive abelian
@@ -3755,6 +3755,22 @@ subject beside data structures and algorithms. Five rules:
    once, under its defining contract (tie-broken by the strongest guarantee); every other contract it
    satisfies is a witness/role adapter at that contract's node, declared by `RepresentsAttribute` —
    never a second placement.
+6. **Empirical vs structural.** A property that is necessary (provable from the structure's axioms) is
+   structural and files in the five primitives as a contract, witness, engine or law. A property that
+   is contingent (measured, could be otherwise) is empirical and files in a separate empirical
+   register. The link "the world is-as this structure" is a declared interpretation, never a folder.
+7. **Tree is the primary spine; alternatives are declared relationships.** The folder tree carries
+   refinement (depth) and composition (a deeper node) and one primary home per storage (rule 5). Every
+   alternative implementation, representation, foundation and duality is a declared §21.10 relationship
+   (`Refinement`, `Representation`, `Composition`, `Reduction`, `AlternativeImplementation`,
+   `EquivalentTo`, `DualOf`), never a second folder and never a forced nesting.
+
+Foundations are co-fundamental: sets, categories, types, and computation (λ-calculus, Turing machines,
+grammars) ground one another, so none is primary. Each is a sibling root, linked by declared mutual
+interpretations (`SetAsDiscreteCategory`, `CategoryAsSets`, `LambdaAsTuringMachine`), and the
+Church–Turing thesis is a documented law (`EquivalentTo`). Rule 5's primary home does not apply among
+the foundations — they form an equivalence cycle, which the tree refuses to draw and the concept index
+does.
 
 Worked example — the algebraic structures:
 
@@ -3826,60 +3842,79 @@ Confirmed (owner, 2026-12-22):
 
 1. **Engine placement** — beside the contract it computes over; no parallel `Engines/` mirror.
 2. **Composition depth** — a composition sits at the depth of its deepest part.
-3. **Facts/world-knowledge** — facts file beside the structure they describe; non-structural world-facts
-   (a die, the keypad, English words) stay in a world-knowledge register.
+3. **Facts/world-knowledge** — structural facts (theorems, laws) file beside the structure they
+   describe; empirical facts (constants, configurations, instantiation claims) stay in an empirical
+   register (rule 6).
 4. **Implementer shape** — the `PriorityQueues` sibling-witness shape: interface at one level, a
    folder of implementers within.
 
-**V4 re-route annex — the seven structural kinds and the field re-route table.**
+**V4 re-route annex — the five primitives and the field re-route table.**
 
-The lattice's roots are the seven genuinely-different structural shapes; every other subject is a
-refinement, composition or provenance under one of them:
+The roots are the five genuinely-independent ways of adding structure to a carrier, named by the
+primitive, not the field; every other subject is a refinement, composition or provenance under one of
+them:
 
-| Kind | Shape | Spine (refinement → composition) |
+| Primitive | Shape | Spine (refinement → composition) |
 | --- | --- | --- |
-| `Algebra/` | carrier + operations + laws | Semigroup→Monoid→Group→AbelianGroup; Ring→Field; Module→VectorSpace; Lattice→Boolean/Heyting; Lie, Clifford, Hopf, Polynomial, Dirichlet, Grothendieck, chain complex, operad, A∞/L∞ |
-| `Order/` | carrier + relation + laws | PartialOrder→TotalOrder; Ordinal; GaloisConnection; fixed point; complete lattice |
-| `Category/` | objects + morphisms + laws | Category→Functor→NatTrans→Adjunction; Monad; Lawvere theory; 2-category; enriched; species |
-| `Space/` | set + geometry + laws | Affine→Projective; Symplectic; Incidence; Matroid; Polytope/Voronoi; Manifold→Riemannian; SimplicialSet; Homotopy; Sheaf/Locale |
-| `Measure/` | set + measure + laws | Measure→Distribution→Markov→Martingale; Entropy; StatisticalExperiment; InformationGeometry |
-| `Computation/` | state + transition | Automaton; TuringMachine; Reduction; Certificate |
-| `Logic/` | formulas + deduction | Signature/Satisfaction; Proof/Sequent; Provability; RelationAlgebra |
+| `Relation/` | carrier + relation | PartialOrder→TotalOrder; Ordinal; GaloisConnection; fixed point; complete lattice |
+| `Algebra/` | carrier + operations | Semigroup→Monoid→Group→AbelianGroup; Ring→Field; Module→VectorSpace; Lattice→Boolean/Heyting; Lie, Clifford, Hopf, Polynomial, Dirichlet, Grothendieck, chain complex, operad, A∞/L∞ |
+| `Measure/` | carrier + measure | Measure→Distribution→Markov→Martingale; Entropy; StatisticalExperiment; InformationGeometry |
+| `Topology/` | carrier + opens/geometry | Metric→Manifold→Riemannian; Affine→Projective; Symplectic; Incidence; Matroid; Polytope/Voronoi; SimplicialSet; Homotopy; Sheaf/Locale |
+| `Category/` | objects + morphisms | Category→Functor→NatTrans→Adjunction; Monad; Lawvere theory; 2-category; enriched; species |
+
+The former "kinds" that were not actually independent dissolve: **Computation** → Category (a machine
+is states-with-transitions-as-arrows, a reduction an arrow between problems) plus Relation (the
+complexity hierarchy is an order); **Logic** → Algebra (Boolean/Heyting/relation/cylindric algebras)
+plus Relation (formula/satisfaction/proof/provability, the inference relation, the connectives an
+Algebra adapter); **Order** was Relation specialized; **Space** was Topology.
+
+Compositions get rule 5 applied — one primary home, the other axes as declared adapters, never copies:
+
+| Composition | Primary home | Adapter(s) |
+| --- | --- | --- |
+| ordered group | Algebra/Group | Relation (the order) |
+| topological group | Algebra/Group | Topology |
+| Haar measure | Measure | Algebra (the group) |
+| ℝ | Algebra/Field | Relation (order) + Topology (completeness) |
+| convex set | Topology | Relation (the order) |
+| normal-form game | Algebra (payoffs) | Relation (dominance) + Measure (mixed strategies) |
 
 The U-item territories re-route as follows (the W items are already filed structurally, by
 shape/computation, and need no re-route):
 
-| Filed today under | Structural home |
-| --- | --- |
-| `Algebra/` (U1, U2, U4, U7, U10–U13, U16, U17, U19, U31, U37, U43–U46, U50, U55) | **Algebra/** — already the root; re-file only the field-flavoured subfolders: `Dirichlet/` → the ring node; `Grothendieck/` → the group node; `NumberFields/` + `EllipticCurves/` → the field/curve node; `Harmonic/` → the character/representation node; `Logic/` → **Logic/**. |
-| `Categories/` (U3, U36, U42, U47, U56) | **Category/** — the root; species (U40) joins it. |
-| `Order/` (U8), `Algebra/Lattices/` (U2, U9) | **Order/** — lattice and fixed point are the order lattice, not a field. |
-| `Homology/` (U4, U41, U45, U50) | **Algebra/** — the chain-complex spine. |
-| `Homotopy/` (U30, U48, U49) | **Space/** — homotopy is a space concept; its computation (SNF on chains) is the Algebra chain-complex engine. |
-| `Codes/` (U5) | `ILinearCode` → **Algebra/** (refines VectorSpace); `IEntropy` → **Measure/**; witnesses and decoders beside them. |
-| `Probability/` (U6, U15, U20, U22) | **Measure/** — Distribution→Markov→Martingale; StatisticalExperiment; InformationGeometry. |
-| `Measure/` (U39) | **Measure/**. |
-| `Convexity/` (U21) | **Space/** (convex = space + order); a composition, not a root. |
-| `GameTheory/` (U23) | composition — Algebra (payoffs) + Convex (U21) + Order (Nash = U9 fixed point). |
-| `Economics/` (U24) | composition — Order (preference) + Convex (U21) + Order (Walras = U9 fixed point). |
-| `Geometry/` (U28, U29, U53, U54) | **Space/** — affine/projective/symplectic/incidence; matroid; polytope/Voronoi; Finsler/conformal/SDG. |
-| `Topology/` (U54 locales) | **Space/** — the locale/sheaf node. |
-| `Differential/` (U51) | **Space/** — Manifold→Riemannian. |
-| `Science/Physics/` (U52) | **facts/witnesses** — physics is a source; its content lands as witnesses of the lattice, not a new root. |
-| `SetTheory/` (U34, U38) | `Ordinal`/CNF → **Order/**; forcing → **Logic/** (Boolean-valued) + **Order/** (the poset). |
-| `ModelTheory/` (U32) | **Logic/**. |
-| `ProofTheory/` (U33) | **Logic/**. |
-| `Logic/Provability/` (U35) | **Logic/** (modal/provability). |
-| `Combinatorics/` (U40, U53) | species → **Category/**; matroid → **Space/**; exact cover → a set-system node (no `Combinatorics/` folder). |
-| `Computability/` (U26), `Complexity/` (U27) | **Computation/**. |
-| `Algorithms/Graphs/` (U14, U18) | stay — DSA-capability engines over `ISuccessors`, per the hybrid. |
-| `DataStructures/Graphs/Automata/` (U25) | **Computation/** (automaton contract), existing string automata as witnesses. |
+| Filed today under | Primary primitive + home | Adapters |
+| --- | --- | --- |
+| `Algebra/*` (U1, U2, U4, U7, U10–U13, U16, U17, U19, U31, U37, U43–U46, U50, U55) | **Algebra** — the node it refines (Dirichlet→Ring, Grothendieck→Group, NumberFields/Elliptic→Field, Harmonic→the character node) | a ring's multiplicative monoid (Algebra × Algebra) |
+| `Order/` (U8), `Algebra/Lattices/` (U2, U9) | **Relation** — PartialOrder→TotalOrder; complete lattice | — |
+| `Categories/` (U3, U36, U42, U47, U56) | **Category** | a category's underlying graph = Relation |
+| `Homology/` (U4, U41, U45, U50) | **Algebra** — the chain-complex spine | — |
+| `Homotopy/` (U30, U48, U49) | **Topology** — homotopy | Algebra (the chain-complex engine) |
+| `Codes/` (U5) | **Algebra** — VectorSpace (`ILinearCode`) | Measure (entropy) |
+| `Probability/` (U6, U15, U20, U22), `Measure/` (U39) | **Measure** | — |
+| `Convexity/` (U21) | **Topology** | Relation |
+| `GameTheory/` (U23) | **Algebra** (payoffs) | Relation + Measure |
+| `Economics/` (U24) | **Relation** (preference) | Algebra (utility) + Topology (convex) |
+| `Geometry/` (U28, U29, U53, U54), `Topology/`, `Differential/` (U51) | **Topology** — affine/projective/symplectic/incidence/matroid/polytope/manifold/Riemannian/locale | Algebra (the vector space it acts on) |
+| `Science/Physics/` (U52) | structural part → **Algebra** (gauge/Lie groups, Hilbert space) + **Category** (TQFT); empirical part → the empirical register | the theory → a declared witness (interpretation) |
+| `SetTheory/` (U34, U38) | **Relation** — Ordinal (well-order) | Algebra (cardinal arithmetic); forcing's Boolean side = Algebra |
+| `ModelTheory/` (U32), `ProofTheory/` (U33), `Logic/Provability/` (U35) | **Relation** — satisfaction / inference / accessibility | Algebra (the signature's operations, the connectives) |
+| `Combinatorics/` (U40, U53) | **Category** — species | Algebra (cycle index); matroid → Topology |
+| `Computability/` (U26) | **Category** — machine (transitions = arrows) | — |
+| `Complexity/` (U27) | **Category** — reduction (arrow between problems) | Relation (the hierarchy) |
+| `Algorithms/Graphs/` (U14, U18), `DataStructures/Graphs/Automata/` (U25) | stay — DSA-capability engines / the existing automata | — |
 
 Two notes the table forces:
 
 - The role (Capability vs Object) is declared per contract, never a second tree.
 - `Science/Physics/` is the test case: pure provenance — its content lands as witnesses of the existing
   Algebra/Group/Representation nodes. Accepting it proves the rule.
+
+**The empirical register.** The split physics and engineering force: a structure's *properties*
+(provable, necessary) file in the five primitives; the world's *properties* (measured, contingent)
+file in a separate empirical register. The gauge group SU(3)×SU(2)×U(1) is Algebra; "the world's
+strong force is SU(3)" and α ≈ 1/137 are empirical. A truss is Relation/Topology; steel's modulus is
+empirical. The theory is the declared interpretation linking them ("the world is-as this structure"),
+never a folder.
 
 Migration and acceptance. Mechanical and monotonic, one contract node at a time: rewrite the namespace
 to the node's path (§13.1), move the file and its tests to the mirrored `DSAExperimentation.Tests/`
