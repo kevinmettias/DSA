@@ -62,5 +62,26 @@ public sealed class KnowledgeExportTests
         });
     }
 
+    [Fact]
+    public void KnowledgeModel_ExportsInvariantAssurances()
+    {
+        using var document = JsonDocument.Parse(KnowledgeExport.Render());
+        var assurances = document.RootElement.GetProperty("invariantAssurances").EnumerateArray().ToList();
+
+        Assert.Equal(InvariantAssuranceCatalog.All.Count, assurances.Count);
+        Assert.All(assurances, assurance =>
+        {
+            Assert.False(string.IsNullOrWhiteSpace(assurance.GetProperty("witness").GetString()));
+            Assert.False(string.IsNullOrWhiteSpace(assurance.GetProperty("contract").GetString()));
+            Assert.False(string.IsNullOrWhiteSpace(assurance.GetProperty("realization").GetString()));
+            Assert.False(string.IsNullOrWhiteSpace(assurance.GetProperty("basis").GetString()));
+            Assert.True(Enum.TryParse<InvariantRealization>(assurance.GetProperty("realization").GetString(), out _));
+        });
+        Assert.Contains(
+            assurances,
+            assurance => assurance.GetProperty("witness").GetString() == "BinaryTreeTopology"
+                && assurance.GetProperty("realization").GetString() == nameof(InvariantRealization.Trusted));
+    }
+
     private static string Normalized(string text) => text.Replace("\r\n", "\n", StringComparison.Ordinal);
 }
