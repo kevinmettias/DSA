@@ -48,7 +48,8 @@ public sealed class ConceptSemanticGuardsTests
         [typeof(GridTraversal)] = ["two-dimensional grid", "row", "column"],
         [typeof(HashBackedLookup)] = ["hash set", "frequency map", "key"],
         [typeof(LinearSequenceScan)] = ["finite sequence", "running state", "scan"],
-        [typeof(LinkedListTraversal)] = ["linked nodes", "cursors", "links"],
+        [typeof(LinkedListTraversal)] =
+            ["linked nodes", "cursors", "links", "rooted functional graph", "unary", "sequence identity", "ITrySuccessor"],
         [typeof(PairCancellation)] = ["cancel", "balance", "candidate"],
         [typeof(PrefixAccumulation)] = ["prefix totals", "balances", "prefix states"],
         [typeof(RandomizedSampling)] = ["uniform", "rejection sampling", "equal probability"],

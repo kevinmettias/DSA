@@ -2,7 +2,10 @@ using DSAExperimentation.Learning.Model;
 
 namespace DSAExperimentation.Learning.Concepts;
 
-// Linked-list traversal: one of the direct computations recorded beside the core concept families.
+// Linked-list traversal: one of the direct computations recorded beside the core concept families. A
+// linked configuration is a rooted functional graph: its forward link is a unary partial successor
+// relation stated by ITrySuccessor, and LinkedNode<,> is the sequence identity; the linked topology
+// witnesses stay in Sequences/Linked beside the node they read.
 internal sealed record LinkedListTraversal : Concept
 {
     public override string Title => "Linked-list traversal";

@@ -74,6 +74,18 @@ internal static class ComputationImplementations
             typeof(LinkedListTraversal),
             "DSAExperimentation/DataStructures/Sequences/Linked/LinkedNode.cs"),
         Relationship.Implements(
+            typeof(LinkedSuccessors<,>),
+            typeof(LinkedListTraversal),
+            "DSAExperimentation/DataStructures/Sequences/Linked/LinkedSuccessors.cs"),
+        Relationship.Implements(
+            typeof(DoublyLinkedPredecessors<>),
+            typeof(LinkedListTraversal),
+            "DSAExperimentation/DataStructures/Sequences/Linked/DoublyLinkedPredecessors.cs"),
+        Relationship.Implements(
+            typeof(RandomPointerSuccessors<>),
+            typeof(LinkedListTraversal),
+            "DSAExperimentation/DataStructures/Sequences/Linked/RandomPointerSuccessors.cs"),
+        Relationship.Implements(
             typeof(HashMap<,>),
             typeof(PairCancellation),
             "DSAExperimentation/DataStructures/Associative/HashMap.cs"),

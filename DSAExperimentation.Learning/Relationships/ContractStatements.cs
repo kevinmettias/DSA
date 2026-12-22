@@ -4,6 +4,7 @@ using DSAExperimentation.Algorithms.Search.DynamicProgramming;
 using DSAExperimentation.DataStructures.Capabilities.OrderedSets;
 using DSAExperimentation.DataStructures.Capabilities.PriorityQueues;
 using DSAExperimentation.DataStructures.Capabilities.RangeQueries;
+using DSAExperimentation.DataStructures.Graphs;
 using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries;
 using DSAExperimentation.Domain.Mathematics.Algebra.Monoids;
 using DSAExperimentation.Learning.Concepts;
@@ -23,6 +24,14 @@ internal static class ContractStatements
 {
     internal static IReadOnlyList<Relationship> All { get; } =
     [
+        // A linked configuration is a rooted functional graph: the graph-tier capability states its
+        // unary forward successor relation, while the node template and linked topology witnesses stay
+        // in Sequences/Linked beside the node they read.
+        Relationship.States(
+            typeof(ITrySuccessor<>),
+            typeof(LinkedListTraversal),
+            "DSAExperimentation/DataStructures/Graphs/ITrySuccessor.cs"),
+
         Relationship.States(
             typeof(IPriorityQueue<,>),
             typeof(PriorityQueueConcept),
