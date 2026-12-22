@@ -31836,6 +31836,20 @@
       "source": "declaration: generic constraint"
     },
     {
+      "from": "DSAExperimentation.Domain.Mathematics.Complexity.ComplexityClassOrder",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Order.IPartialOrder\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Complexity.ReductionCategory",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Categories.ICategory\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
       "from": "DSAExperimentation.Domain.Mathematics.Computability.DefinabilityOrder",
       "kind": "implements",
       "to": "DSAExperimentation.Domain.Mathematics.Order.IPartialOrder\u00601",
