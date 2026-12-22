@@ -1,4 +1,3 @@
-using DSAExperimentation.Algorithms.Codes;
 using DSAExperimentation.Domain.Games.LightsOut;
 using DSAExperimentation.Domain.Mathematics.Algebra.Rings;
 using DSAExperimentation.Domain.Mathematics.Codes;

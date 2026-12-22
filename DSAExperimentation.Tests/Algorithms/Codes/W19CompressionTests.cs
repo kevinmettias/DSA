@@ -1,4 +1,5 @@
 using DSAExperimentation.Algorithms.Codes;
+using DSAExperimentation.Domain.Mathematics.Codes;
 
 namespace DSAExperimentation.Tests.Algorithms.Codes;
 

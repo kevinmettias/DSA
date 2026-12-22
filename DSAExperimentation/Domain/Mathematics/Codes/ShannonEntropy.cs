@@ -1,6 +1,4 @@
-using DSAExperimentation.Domain.Mathematics.Codes;
-
-namespace DSAExperimentation.Algorithms.Codes;
+namespace DSAExperimentation.Domain.Mathematics.Codes;
 
 // Shannon entropy of a finite probability distribution, in bits: -sum p_i log2 p_i, with 0 log 0
 // read as 0. The distribution must contain values in [0, 1] summing to 1; the method refuses a
