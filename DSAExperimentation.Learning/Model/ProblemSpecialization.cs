@@ -1256,27 +1256,39 @@ internal static class ProblemSpecializations
         Entry(
             typeof(MaximumDepthOfBinaryTreeSolution),
             "Maximum child height plus one",
-            "Return height"),
+            "Return height",
+            whyTheStructureFits: "Height of a node is one plus the maximum of its children's heights, which a post-order binary-tree fold computes without a visited set or memo table.",
+            alternativesAndMismatches: "Level-order BFS also returns the last depth; an explicit stack avoids recursion frames, while a general graph fold needs a cycle guard and a memo table."),
         Entry(
             typeof(MinimumDepthOfBinaryTreeSolution),
             "Missing-child semantics and minimum combine",
-            "Change missing-child semantics and combine operation"),
+            "Change missing-child semantics and combine operation",
+            whyTheStructureFits: "Minimum depth follows the same bottom-up height fold, except a missing child contributes depth only when both children are missing so a leaf's single sibling does not shrink the answer.",
+            alternativesAndMismatches: "Level-order BFS stops at the first leaf and avoids visiting deeper levels; treating every absent child as depth zero would wrongly report depth one for a skewed node."),
         Entry(
             typeof(BalancedBinaryTreeSolution),
             "Height plus balance predicate",
-            "Add a balance predicate"),
+            "Add a balance predicate",
+            whyTheStructureFits: "Balance is a local condition on each node's two child heights, so returning height and a balance verdict bottom-up checks every subtree once.",
+            alternativesAndMismatches: "Recomputing height for every node is O(n^2); memoizing heights in a dictionary adds state the post-order return already carries; a graph fold needs cycle handling."),
         Entry(
             typeof(DiameterOfBinaryTreeSolution),
             "Height and best diameter",
-            "Return height and best diameter"),
+            "Return height and best diameter",
+            whyTheStructureFits: "Every path through a node is the sum of its two largest downward heights, so one post-order fold can return both the height and the best diameter.",
+            alternativesAndMismatches: "Computing all pairwise distances is quadratic; two separate traversal passes cost extra work; a graph fold must guard cycles and does not exploit binary child slots."),
         Entry(
             typeof(BinaryTreeMaximumPathSumSolution),
             "Weighted gain and best path",
-            "Return weighted gain and best path"),
+            "Return weighted gain and best path",
+            whyTheStructureFits: "A path through a node combines the best downward gain from each child, so a product fold returns both the maximum downward gain and the best path anywhere.",
+            alternativesAndMismatches: "A single-value fold cannot track both gains; enumerating root-to-node paths duplicates work; Kadane-style scans on an array do not capture branching tree structure."),
         Entry(
             typeof(HouseRobberIIISolution),
             "Include/exclude optimal values",
-            "Return include/exclude optimal values"),
+            "Return include/exclude optimal values",
+            whyTheStructureFits: "Adjacent nodes cannot both be chosen, so each subtree returns the best value with its root taken and with its root skipped, and the parent combines those two states.",
+            alternativesAndMismatches: "Enumerating independent sets is exponential; a single-value tree fold cannot express the parent-child conflict; level-order DP loses which parent edge forbids a choice."),
         RollingDpEntry(
             typeof(ClimbingStairsSolution),
             algebra: "ways(step) = ways(step - 1) + ways(step - 2)",
@@ -8970,7 +8982,12 @@ internal static class ProblemSpecializations
     internal static ProblemSpecialization? Of(Type solutionType) =>
         All.FirstOrDefault(specialization => specialization.Solution == solutionType);
 
-    private static ProblemSpecialization Entry(Type solutionType, string algebra, string change) =>
+    private static ProblemSpecialization Entry(
+        Type solutionType,
+        string algebra,
+        string change,
+        string whyTheStructureFits,
+        string alternativesAndMismatches) =>
         new(
             solutionType,
             BinaryTreeFoldOnLinkedNodes,
@@ -8984,7 +9001,9 @@ internal static class ProblemSpecializations
             EliminatedMachinery,
             InterviewImplementation,
             Complexity,
-            change);
+            change,
+            whyTheStructureFits,
+            alternativesAndMismatches);
 
     private static ProblemSpecialization MemoizedEntry(Type solutionType, string algebra, string change) =>
         new(
@@ -9000,7 +9019,9 @@ internal static class ProblemSpecializations
             "Repeated subproblem evaluation",
             "Memoized recursive function",
             "O(states × work per state) time, O(states) memo",
-            change);
+            change,
+            $"The recurrence `{algebra}` reaches shared sub-states along multiple paths and each state's answer depends only on that state, so computing each state once and caching it fits ({change}).",
+            "Bottom-up tabulation removes recursion depth when the state order is known, and rolling arrays reduce memory when dependencies stay in a bounded window; a greedy choice or un-memoized recursion fails when overlapping subproblems remain.");
 
     private static ProblemSpecialization SortedGreedyEntry(
         Type solutionType,
@@ -9376,7 +9397,9 @@ internal static class ProblemSpecializations
             eliminatedMachinery,
             "Iterative table-filling dynamic programming",
             "O(states × work per state) time, O(states) DP table",
-            change);
+            change,
+            $"The recurrence `{algebra}` depends only on earlier states in a topological order, so filling the table forward evaluates each subproblem once without recursion ({change}).",
+            "Top-down memoization is equally correct but keeps a call stack; rolling arrays reduce memory when the dependency window is bounded; a greedy choice fails when overlapping subproblems remain.");
 
     private static ProblemSpecialization RollingDpEntry(
         Type solutionType,
@@ -9410,7 +9433,9 @@ internal static class ProblemSpecializations
             eliminatedMachinery,
             "Iterative rolling-array dynamic programming",
             "O(states × work per state) time, O(window) memory",
-            change);
+            change,
+            $"The recurrence `{algebra}` depends only on a bounded previous window of states, so rolling the array keeps the active prefix in O(window) space ({change}).",
+            "Full tabulation is simpler and keeps O(states) memory; top-down memoization retains recursion depth and a dictionary; a greedy choice fails when choices interact across the window.");
 
     private static ProblemSpecialization ExponentiationEntry(
         Type solutionType,
@@ -9444,7 +9469,9 @@ internal static class ProblemSpecializations
             eliminatedMachinery,
             "Iterative exponentiation loop",
             "O(log exponent) multiplications, O(1) space",
-            change);
+            change,
+            $"The power expression `{algebra}` composes by repeated squaring or digit-Horner powers, so exponentiation needs O(log exponent) multiplications ({change}).",
+            "Repeated multiplication is O(exponent) and overflows without a modulus; exponentiation by squaring is the same logarithmic idea; recursive power keeps a call stack.");
 
     private static ProblemSpecialization HalvingRunShrinkEntry(
         Type solutionType,
@@ -9478,7 +9505,9 @@ internal static class ProblemSpecializations
             eliminatedMachinery,
             "Direct arithmetic loop over elimination passes",
             "O(log n) time, O(1) space",
-            change);
+            change,
+            $"Each elimination pass halves the surviving run and doubles the step, so the head offset and remaining length update arithmetically (`{algebra}`) without materializing the array ({change}).",
+            "Simulating the array with a list or queue costs O(n log n) or O(n^2); simulating each pass literally repeats work that the halving recurrence avoids.");
 
     private static ProblemSpecialization CombinatorialCountingEntry(
         Type solutionType,
@@ -9512,7 +9541,9 @@ internal static class ProblemSpecializations
             eliminatedMachinery,
             "Factorial/binomial combinatorics with modular arithmetic",
             "O(input size + table build) time, O(table or sieve) space",
-            change);
+            change,
+            $"The count for `{change}` follows combinatorial identities (`{algebra}`), so factorial, binomial, Pascal, or prime-factor formulas compute it directly without enumerating each arrangement.",
+            "A state-space DP or backtracking enumerates states or permutations and risks exponential work; modular factorial tables trade O(n) setup for O(1) binomial queries.");
 
     private static ProblemSpecialization TrieEntry(
         Type solutionType,
@@ -9523,8 +9554,8 @@ internal static class ProblemSpecializations
             algebra: algebra,
             change: change,
             complexity: null,
-            whyTheStructureFits: null,
-            alternativesAndMismatches: null);
+            whyTheStructureFits: $"The question \"{change}\" is a prefix or key-path query, so a trie shares common prefixes as nodes and answers it by one walk of the key or pattern ({algebra}).",
+            alternativesAndMismatches: "A hash map answers exact lookup in expected O(1) but cannot enumerate a prefix subtree without scanning keys; a sorted array adds O(log n) comparisons; rescanning every key per query costs O(total key length) per query.");
 
     private static ProblemSpecialization TrieEntry(
         Type solutionType,
@@ -9605,8 +9636,8 @@ internal static class ProblemSpecializations
             algebra: algebra,
             change: change,
             complexity: complexity,
-            whyTheStructureFits: null,
-            alternativesAndMismatches: null);
+            whyTheStructureFits: $"The predicate for \"{change}\" is monotone over the ordered domain, so one midpoint probe discards half the search range each step ({algebra}).",
+            alternativesAndMismatches: "A linear scan is O(n); probing candidates one by one or sorting the domain costs more; a predicate that is not monotone breaks the discarded-half argument.");
 
     private static ProblemSpecialization BoundaryEntry(
         Type solutionType,

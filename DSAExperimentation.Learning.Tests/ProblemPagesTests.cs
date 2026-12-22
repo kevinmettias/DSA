@@ -497,6 +497,63 @@ public sealed partial class ProblemPagesTests
     }
 
     [Fact]
+    public void ProblemIndex_CoversEveryCuratedProblemWithAComputedSpecialization()
+    {
+        var specialized = ProblemSpecializations.All.Select(entry => entry.Solution).ToHashSet();
+        var curated = CuratedProblems.All.ToHashSet();
+        var pages = Pages.Value
+            .Where(page => page.RelativePath != ProblemPages.ReadmePath)
+            .ToList();
+
+        Assert.Equal(1105, ProblemSpecializations.All.Count);
+        Assert.Equal(1105, specialized.Count);
+        Assert.Equal(1105, curated.Count);
+        Assert.Equal(specialized, curated);
+        Assert.Equal(1105, pages.Count);
+    }
+
+    [Fact]
+    public void EveryProblemSpecialization_StatesWhyItsStructureFitsAndItsAlternatives()
+    {
+        var missing = ProblemSpecializations.All
+            .Where(entry => string.IsNullOrWhiteSpace(entry.WhyTheStructureFits)
+                || string.IsNullOrWhiteSpace(entry.AlternativesAndMismatches))
+            .Select(entry => entry.Solution.Name)
+            .OrderBy(name => name, StringComparer.Ordinal)
+            .ToList();
+
+        Assert.True(missing.Count == 0, $"Specializations missing explanations: {string.Join(", ", missing)}.");
+    }
+
+    [Fact]
+    public void EveryProblemPage_StatesWhyItsStructureFitsAndItsAlternatives()
+    {
+        var missing = Pages.Value
+            .Where(page => page.RelativePath != ProblemPages.ReadmePath)
+            .Where(page => !page.Content.Contains("- why the structure fits:", StringComparison.Ordinal)
+                || !page.Content.Contains("- alternatives and mismatches:", StringComparison.Ordinal))
+            .Select(page => page.RelativePath)
+            .OrderBy(path => path, StringComparer.Ordinal)
+            .ToList();
+
+        Assert.True(missing.Count == 0, $"Problem pages missing explanations: {string.Join(", ", missing)}.");
+    }
+
+    [Fact]
+    public void MemoizedRecurrenceAndPrefixKeyIndex_Pages_ListTheirCuratedProblems()
+    {
+        var pages = ConceptPages.Render()
+            .ToDictionary(page => page.RelativePath, page => page.Content, StringComparer.Ordinal);
+        var memoized = pages[ConceptPages.RelativePathOf(typeof(MemoizedRecurrence))];
+        var trie = pages[ConceptPages.RelativePathOf(typeof(PrefixKeyIndex))];
+
+        Assert.Contains("### Dictionary states", memoized, StringComparison.Ordinal);
+        Assert.Contains("[Coin Change](../Problems/coin-change.md)", memoized, StringComparison.Ordinal);
+        Assert.Contains("### Dense slots", trie, StringComparison.Ordinal);
+        Assert.Contains("[Implement Trie (Prefix Tree)](../Problems/implement-trie-prefix-tree.md)", trie, StringComparison.Ordinal);
+    }
+
+    [Fact]
     public void AHeapProblemPage_StatesWhyTheStructureFitsAndItsAlternatives()
     {
         var page = Pages.Value.Single(candidate => candidate.RelativePath.EndsWith("ipo.md", StringComparison.Ordinal));

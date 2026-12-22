@@ -5,11 +5,12 @@ using DSAExperimentation.Learning.Model;
 
 namespace DSAExperimentation.Learning.Pages;
 
-// The `problems` command's output (ARCHITECTURE 21.4): the index's other direction, one page per slice
-// problem naming the strategies it declares and, for each, the concept and variation the strategy
-// applies - "show the structures under this problem". Every fact comes from the curated reductions
-// and the same strategy model the concept pages read; nothing is listed by hand. Generation returns
-// the pages as data so the freshness test compares them with the committed files.
+// The `problems` command's output (ARCHITECTURE 21.4): the index's other direction, one page per
+// curated problem naming its specialization chain, the strategies it declares and, for each, the
+// concept and variation the strategy applies - "show the structures under this problem". Every fact
+// comes from the curated reductions and the same strategy model the concept pages read; nothing is
+// listed by hand. Generation returns the pages as data so the freshness test compares them with the
+// committed files.
 internal static class ProblemPages
 {
     internal const string RefreshCommand = "dotnet run --project DSAExperimentation.Learning -- problems";
