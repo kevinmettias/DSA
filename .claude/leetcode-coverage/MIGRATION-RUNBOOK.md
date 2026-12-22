@@ -1,5 +1,7 @@
 # LeetCode architecture migration — agent runbook
 
+Navigation: [AGENTS.md](../../AGENTS.md) · [DOCUMENTS.md](../../DOCUMENTS.md).
+
 Companion to `RUNBOOK.md`. That job **adds** coverage for problems not yet solved;
 this one **converts** already-covered problems from the pre-section-17 shape into
 the tiered architecture. Both read the same manifest and are safe to alternate.

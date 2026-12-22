@@ -1,5 +1,7 @@
 # LeetCode coverage build-out — agent runbook
 
+Navigation: [AGENTS.md](../../AGENTS.md) · [DOCUMENTS.md](../../DOCUMENTS.md).
+
 > **Two standing jobs share this manifest.** This one ADDS coverage for problems
 > not yet solved. Its companion, `MIGRATION-RUNBOOK.md`, CONVERTS already-covered
 > problems onto the ARCHITECTURE.md §17 tiered shape. They are safe to alternate,

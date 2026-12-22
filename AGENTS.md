@@ -24,6 +24,9 @@ id.
   or [problem index](DSAExperimentation.Learning/Generated/Problems/README.md).
 - **Machine-readable knowledge:** [knowledge-model.json](DSAExperimentation.Learning/Generated/knowledge-model.json)
   carries concepts, relationships, specialization records and invariant assurances.
+- **LeetCode coverage agent runbooks:** [RUNBOOK.md](.claude/leetcode-coverage/RUNBOOK.md) for new
+  problems and [MIGRATION-RUNBOOK.md](.claude/leetcode-coverage/MIGRATION-RUNBOOK.md) for migrating
+  existing problems.
 
 ## Machine-readable index
 
