@@ -1,12 +1,39 @@
 namespace DSAExperimentation.Learning.Tests;
 
-// Trusted-precondition guard for library APIs: an API whose capability does not carry a guarantee
+// Unchecked-precondition guard for library APIs: an API whose capability does not carry a guarantee
 // must state that precondition in its own source documentation, keeping access capability separate
 // from the mathematical guarantee the algorithm needs.
 public sealed class LibraryPreconditionDocumentationTests
 {
+    private static readonly string[] UncheckedPreconditionMarkers =
+    [
+        "trusted precondition",
+        "unchecked precondition",
+        "unenforced precondition",
+        "precondition is unenforced",
+        "precondition law, unchecked",
+    ];
+
     private static readonly Dictionary<string, string[]> ExpectedPreconditions = new(StringComparer.Ordinal)
     {
+        ["DSAExperimentation/Algorithms/Graphs/Bipartiteness/BipartiteCheck.cs"] =
+            ["Two unenforced preconditions", "caller's adjacency is symmetric"],
+        ["DSAExperimentation/Algorithms/Graphs/Connectivity/BridgesAndArticulationPoints.cs"] =
+            ["documented away as an unenforced precondition", "symmetric edge back to the immediate parent"],
+        ["DSAExperimentation/Algorithms/Graphs/Connectivity/StronglyConnectedComponents.cs"] =
+            ["Unenforced precondition", "nodes must include a representative from"],
+        ["DSAExperimentation/Algorithms/Graphs/MinimumSpanningTrees/MinimumSpanningTree.cs"] =
+            ["incomplete-vertices precondition violation", "same \"unchecked precondition\" treatment"],
+        ["DSAExperimentation/Algorithms/NumberTheory/GreatestCommonDivisor.cs"] =
+            ["Precondition law, unchecked", "Integer.MinValue has no magnitude"],
+        ["DSAExperimentation/DataStructures/Associative/IParetoOrder.cs"] =
+            ["Precondition law, unchecked", "strict partial order"],
+        ["DSAExperimentation/DataStructures/Graphs/Dags/Trees/Binary/Segment/SegmentTree.cs"] =
+            ["unenforced precondition laws", "TOperation.Combine must be associative"],
+        ["DSAExperimentation/DataStructures/Sequences/Deques/Monotonic/MinMaxWindow.cs"] =
+            ["Precondition law, unchecked", "positions are pushed in non-decreasing order"],
+        ["DSAExperimentation/Domain/Mathematics/Algebra/Monoids/IMonoid.cs"] =
+            ["Associativity is an unenforced precondition law", "wrong combined value"],
         ["DSAExperimentation/Algorithms/Graphs/Dags/Trees/Folding/BinarySlotFold.cs"] =
             ["Trusted precondition: IBinaryChildSlotsSource promises slot access, not a tree", "acyclicity and unique ancestry"],
         ["DSAExperimentation/DataStructures/Graphs/Dags/Trees/IBinaryChildSlots.cs"] =
@@ -79,12 +106,17 @@ public sealed class LibraryPreconditionDocumentationTests
             .SelectMany(directory => Directory.EnumerateFiles(directory, "*.cs", SearchOption.AllDirectories))
             .Where(path => !path.Contains($"{Path.DirectorySeparatorChar}obj{Path.DirectorySeparatorChar}", StringComparison.Ordinal))
             .Where(path => !path.Contains($"{Path.DirectorySeparatorChar}bin{Path.DirectorySeparatorChar}", StringComparison.Ordinal))
-            .Where(path => File.ReadAllText(path).Contains("trusted precondition", StringComparison.OrdinalIgnoreCase))
+            .Where(path =>
+            {
+                var text = File.ReadAllText(path);
+
+                return UncheckedPreconditionMarkers.Any(marker => text.Contains(marker, StringComparison.OrdinalIgnoreCase));
+            })
             .Select(path => Path.GetRelativePath(root, path).Replace('\\', '/'))
             .Where(relative => !ExpectedPreconditions.ContainsKey(relative))
             .OrderBy(relative => relative, StringComparer.Ordinal)
             .ToList();
 
-        Assert.True(unknown.Count == 0, $"Files documenting a trusted precondition without a guard: {string.Join(", ", unknown)}.");
+        Assert.True(unknown.Count == 0, $"Files documenting an unchecked precondition without a guard: {string.Join(", ", unknown)}.");
     }
 }
