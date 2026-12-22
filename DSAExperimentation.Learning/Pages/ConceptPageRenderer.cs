@@ -25,7 +25,9 @@ internal static class ConceptPageRenderer
         var text = new StringBuilder();
 
         text.Append("# ").Append(page.Title).Append(LearningConstants.LineFeed).Append(LearningConstants.LineFeed);
-        text.Append(GeneratedNotePrefix).Append(refreshCommand).Append(GeneratedNoteSuffix).Append(LearningConstants.LineFeed).Append(LearningConstants.LineFeed);
+        text.Append(GeneratedNotePrefix).Append(refreshCommand).Append(GeneratedNoteSuffix).Append(LearningConstants.LineFeed);
+        GeneratedNote.AppendDocumentsLink(text);
+        text.Append(LearningConstants.LineFeed);
 
         AppendFamilies(text, page.Families);
         AppendAuthoredSections(text, page.AuthoredSections);

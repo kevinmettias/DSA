@@ -22,12 +22,12 @@ you need; the generated indexes join the authored documents without replacing th
 - [IMPROVEMENT-WORKLIST-PROGRAM.md](IMPROVEMENT-WORKLIST-PROGRAM.md) — Programme records: detailed programme specifications and decision records (2641 lines).
 - [IMPROVEMENT-WORKLIST-HISTORY.md](IMPROVEMENT-WORKLIST-HISTORY.md) — History: closed phase ledgers and loop decisions (20780 lines).
 - [DSAExperimentation.Learning/Generated/README.md](DSAExperimentation.Learning/Generated/README.md) — Learning front door: concepts grouped by family and study path (115 lines).
-- [DSAExperimentation.Learning/Generated/Problems/README.md](DSAExperimentation.Learning/Generated/Problems/README.md) — Problem index: all 1,105 problems grouped by specialization chain (2457 lines).
-- [DSAExperimentation.Learning/Generated/Evidence/README.md](DSAExperimentation.Learning/Generated/Evidence/README.md) — Measurement evidence: experiments, arms, workloads, baseline rows and conditions (1723 lines).
-- [DSAExperimentation.Learning/Generated/Coverage/README.md](DSAExperimentation.Learning/Generated/Coverage/README.md) — Coverage table: declared experiment families and configuration coverage (1823 lines).
-- [DSAExperimentation.Learning/Generated/Specializations/README.md](DSAExperimentation.Learning/Generated/Specializations/README.md) — Specialization index: every specialization record and its implementations (33 lines).
-- [DSAExperimentation.Learning/Generated/Specializations/Matrices.md](DSAExperimentation.Learning/Generated/Specializations/Matrices.md) — Specialization matrices: representation-by-algorithm experiment matrices (209 lines).
-- [DSAExperimentation.Learning/Generated/Study/README.md](DSAExperimentation.Learning/Generated/Study/README.md) — Study views: study paths, blind lists, keys and progress (35 lines).
+- [DSAExperimentation.Learning/Generated/Problems/README.md](DSAExperimentation.Learning/Generated/Problems/README.md) — Problem index: all 1,105 problems grouped by specialization chain (2458 lines).
+- [DSAExperimentation.Learning/Generated/Evidence/README.md](DSAExperimentation.Learning/Generated/Evidence/README.md) — Measurement evidence: experiments, arms, workloads, baseline rows and conditions (1724 lines).
+- [DSAExperimentation.Learning/Generated/Coverage/README.md](DSAExperimentation.Learning/Generated/Coverage/README.md) — Coverage table: declared experiment families and configuration coverage (1824 lines).
+- [DSAExperimentation.Learning/Generated/Specializations/README.md](DSAExperimentation.Learning/Generated/Specializations/README.md) — Specialization index: every specialization record and its implementations (34 lines).
+- [DSAExperimentation.Learning/Generated/Specializations/Matrices.md](DSAExperimentation.Learning/Generated/Specializations/Matrices.md) — Specialization matrices: representation-by-algorithm experiment matrices (210 lines).
+- [DSAExperimentation.Learning/Generated/Study/README.md](DSAExperimentation.Learning/Generated/Study/README.md) — Study views: study paths, blind lists, keys and progress (36 lines).
 - [DSAExperimentation.Learning/Generated/knowledge-model.json](DSAExperimentation.Learning/Generated/knowledge-model.json) — Machine-readable knowledge model: concepts, relationships, specializations and invariant assurances for external tools (158651 lines).
 
 ## Quick routes

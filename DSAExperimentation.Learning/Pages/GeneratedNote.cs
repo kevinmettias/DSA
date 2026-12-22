@@ -11,7 +11,17 @@ internal static class GeneratedNote
 
     private const string Suffix = "`; do not edit by hand._";
 
-    internal static void Append(StringBuilder text, string refreshCommand) =>
+    internal const string DocumentsLink = "../../../DOCUMENTS.md";
+
+    internal static void Append(StringBuilder text, string refreshCommand)
+    {
         text.Append(Prefix).Append(refreshCommand).Append(Suffix)
-            .Append(LearningConstants.LineFeed).Append(LearningConstants.LineFeed);
+            .Append(LearningConstants.LineFeed);
+        AppendDocumentsLink(text);
+        text.Append(LearningConstants.LineFeed);
+    }
+
+    internal static void AppendDocumentsLink(StringBuilder text) =>
+        text.Append("Repository-wide documentation map: [DOCUMENTS.md](").Append(DocumentsLink).Append(").")
+            .Append(LearningConstants.LineFeed);
 }
