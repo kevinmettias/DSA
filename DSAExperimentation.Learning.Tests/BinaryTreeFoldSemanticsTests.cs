@@ -23,7 +23,29 @@ public sealed class BinaryTreeFoldSemanticsTests
         Assert.Contains("BestPathAnywhere", text, StringComparison.Ordinal);
         Assert.Contains("DownwardGain =", text, StringComparison.Ordinal);
         Assert.Contains("pure product fold", text, StringComparison.Ordinal);
+        Assert.Contains("IBinaryChildSlotsSource", text, StringComparison.Ordinal);
+        Assert.Contains("trusted precondition", text, StringComparison.Ordinal);
+        Assert.Contains("acyclicity and unique ancestry", text, StringComparison.Ordinal);
         Assert.DoesNotContain("requires external mutable state", text, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void BinarySlotFoldSource_StatesTheTrustedTreePrecondition()
+    {
+        var path = Path.Combine(
+            TestRepository.Root(),
+            "DSAExperimentation",
+            "Algorithms",
+            "Graphs",
+            "Dags",
+            "Trees",
+            "Folding",
+            "BinarySlotFold.cs");
+        var text = File.ReadAllText(path);
+
+        Assert.Contains("IBinaryChildSlotsSource promises slot access, not a tree", text, StringComparison.Ordinal);
+        Assert.Contains("acyclicity and unique ancestry", text, StringComparison.Ordinal);
+        Assert.Contains("IBinaryTree or ITreeTopology", text, StringComparison.Ordinal);
     }
 
     [Fact]

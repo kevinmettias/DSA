@@ -153,4 +153,46 @@ public sealed class ConceptSemanticGuardsTests
 
         Assert.True(findings.Count == 0, string.Join(Environment.NewLine, findings));
     }
+
+    [Fact]
+    public void MemoizedRecurrence_DistinguishesRepresentationFromCodeComposition()
+    {
+        var memoizerPath = Path.Combine(
+            TestRepository.Root(),
+            "DSAExperimentation",
+            "Algorithms",
+            "Search",
+            "DynamicProgramming",
+            "Memoizer.cs");
+        var memoizerSource = File.ReadAllText(memoizerPath);
+        var conceptPath = Path.Combine(
+            TestRepository.Root(),
+            "DSAExperimentation.Learning",
+            "Concepts",
+            "MemoizedRecurrence.md");
+        var conceptText = File.ReadAllText(conceptPath);
+
+        Assert.Contains("conceptual relationship is a representation, not code composition", memoizerSource, StringComparison.Ordinal);
+        Assert.Contains("does not reuse its engine", memoizerSource, StringComparison.Ordinal);
+        Assert.Contains("contextual successor witnesses", memoizerSource, StringComparison.Ordinal);
+        Assert.Contains("demand-driven recurrences", memoizerSource, StringComparison.Ordinal);
+        Assert.Contains("not implementation composition", conceptText, StringComparison.Ordinal);
+        Assert.Contains("Demand-driven recurrences", conceptText, StringComparison.Ordinal);
+
+        Assert.Contains(
+            CuratedRelationships.All,
+            relationship => relationship.Kind == RelationshipKind.Represents
+                && relationship.From.Type == typeof(MemoizedRecurrence)
+                && relationship.To.Type == typeof(DagFold));
+        Assert.DoesNotContain(
+            CuratedRelationships.All,
+            relationship => relationship.Kind == RelationshipKind.Composes
+                && relationship.From.Type == typeof(MemoizedRecurrence)
+                && relationship.To.Type == typeof(DagFold));
+        Assert.DoesNotContain(
+            CuratedRelationships.All,
+            relationship => relationship.Kind == RelationshipKind.Composes
+                && relationship.From.Type == typeof(DagFold)
+                && relationship.To.Type == typeof(MemoizedRecurrence));
+    }
 }
