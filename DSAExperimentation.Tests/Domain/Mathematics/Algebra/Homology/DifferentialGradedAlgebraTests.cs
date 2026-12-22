@@ -15,7 +15,8 @@ public sealed class DifferentialGradedAlgebraTests
     [Fact]
     public void ExteriorDgAlgebra_SatisfiesDifferentialLawAndProduct()
     {
-        Assert.True(DerivedFunctors.SquaresToZero(Algebra));
+        IDifferentialGradedAlgebra<PrimeField<ModuloSeven>> contract = Algebra;
+        Assert.True(DerivedFunctors.SquaresToZero(contract));
 
         var e1 = new long[] { 1, 0 };
         var e2 = new long[] { 0, 1 };

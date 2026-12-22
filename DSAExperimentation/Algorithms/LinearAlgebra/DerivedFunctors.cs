@@ -17,7 +17,7 @@ public static class DerivedFunctors
     /// <typeparam name="TField">The coefficient field witness.</typeparam>
     /// <param name="algebra">The finite chain complex or differential graded algebra.</param>
     /// <returns>True when d_{n-1} d_n = 0 for all degrees.</returns>
-    public static bool SquaresToZero<TField>(IChainComplex<TField> algebra)
+    public static bool SquaresToZero<TField>(IDifferentialGradedAlgebra<TField> algebra)
         where TField : struct, IField<long>
     {
         ArgumentNullException.ThrowIfNull(algebra);

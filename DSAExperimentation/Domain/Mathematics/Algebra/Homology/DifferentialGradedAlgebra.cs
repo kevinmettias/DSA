@@ -2,13 +2,28 @@ using DSAExperimentation.Domain.Mathematics.Algebra.Rings;
 
 namespace DSAExperimentation.Domain.Mathematics.Algebra.Homology;
 
-// The exterior dg-algebra witness on two degree-one generators over a field witness: U4's finite
-// chain complex with d(e1)=d(e2)=1 and d(e1 wedge e2)=e2-e1, so d^2=0 is non-vacuous, and a graded
-// wedge product. The IDifferentialGradedAlgebra contract and zero-differential ExteriorAlgebra live
-// beside this witness; the nonzero differential makes the Leibniz law checkable.
+// A differential graded algebra over a field witness: U4's finite chain complex with a graded
+// multiplication and a degree -1 differential whose square vanishes. The exterior dg-algebra
+// Lambda(e1, e2) witness has d(e1)=d(e2)=1 and d(e1 wedge e2)=e2-e1, so d^2=0 is non-vacuous and
+// the Leibniz law is checkable.
+/// <summary>A finite differential graded algebra: a graded product over a chain complex.</summary>
+/// <typeparam name="TField">The coefficient field witness.</typeparam>
+public interface IDifferentialGradedAlgebra<TField> : IChainComplex<TField>
+    where TField : struct, IField<long>
+{
+    /// <summary>Multiplies two homogeneous elements into their sum degree.</summary>
+    /// <param name="leftDegree">The left degree.</param>
+    /// <param name="left">The left coefficients.</param>
+    /// <param name="rightDegree">The right degree.</param>
+    /// <param name="right">The right coefficients.</param>
+    /// <returns>The product coefficients in degree leftDegree + rightDegree.</returns>
+    long[] Multiply(int leftDegree, long[] left, int rightDegree, long[] right);
+}
+
+// The exterior dg-algebra witness on two degree-one generators over a field witness.
 /// <summary>The exterior dg-algebra on two degree-one generators over a field witness.</summary>
 /// <typeparam name="TField">The coefficient field witness.</typeparam>
-public readonly struct ExteriorDgAlgebra2<TField> : IChainComplex<TField>
+public readonly struct ExteriorDgAlgebra2<TField> : IDifferentialGradedAlgebra<TField>
     where TField : struct, IField<long>
 {
     /// <inheritdoc/>
