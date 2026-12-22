@@ -190,16 +190,22 @@ a type over a value vertex cannot name `ITreeTopology`, whose node is a class, s
 convenience is `TreeFold`'s overloads, which carry a static witness through `StaticTreeSuccessors`,
 and `TreeFold` takes a strategy over a successor value as well.
 
-Four further capabilities sit beside the successor chain rather than under it. None implies
+Five further capabilities sit beside the successor chain rather than under it. None implies
 another, and each answers a question the chain's one question cannot, so none is a tier of it:
 
 ```text
+ITrySuccessor<TVertex>                             the unary partial successor question; its tree form is IParentStep<TVertex>
 IPredecessors<TVertex,TParents>                    the reverse question; its tree form is IParentStep<TVertex>
 IWeightedSuccessors<TVertex,TEdges,TEdgeData>      the edge-aware question, no tier refinement yet
 IBinaryChildSlots<TVertex> -> IMutableBinaryChildSlots<...>    positional children; the writer adds the member
 IBinarySplit<TVertex>                              a full binary tree's two children or none
 ```
 
+- [`ITrySuccessor.cs`](DSAExperimentation/DataStructures/Graphs/ITrySuccessor.cs) —
+  the unary partial successor capability at the graph tier: `TryNext` names at most one successor or
+  answers false at the end of the relation, and termination is its stated precondition rather than
+  an enforced law. [`IParentStep.cs`](DSAExperimentation/DataStructures/Graphs/Dags/Trees/IParentStep.cs)
+  is its tree-tier refinement, adding acyclicity with no member of its own.
 - [`IPredecessors.cs`](DSAExperimentation/DataStructures/Graphs/IPredecessors.cs) —
   the reverse of `ISuccessors`, promising the view holds exactly the vertices whose successors
   include the vertex. [`ReversedSuccessors.cs`](DSAExperimentation/DataStructures/Graphs/ReversedSuccessors.cs)
@@ -212,11 +218,13 @@ IBinarySplit<TVertex>                              a full binary tree's two chil
   weight from the predecessor's own forward edges because the reverse view carries none. Each arm is
   held to its consumer's answers, and the hand-built paths stay the control.
 - [`IParentStep.cs`](DSAExperimentation/DataStructures/Graphs/Dags/Trees/IParentStep.cs) —
-  the reverse question at the tree tier: in a forest a vertex has at most one predecessor, its parent,
-  so `TryParent` answers it with one vertex or none and a walk toward a root needs no view, no
-  visited set and no stack. Acyclicity is its unenforced law. `ParentChain.Reduce`
-  (`Graphs/Dags/Trees/`) threads an `IChainAlgebra` accumulator from a vertex up to its root, and the
-  Fenwick tree's two operations are that walk over the array's two parent steps (§13.13).
+  the tree-tier refinement of `ITrySuccessor`: in a forest a vertex has at most one predecessor, its
+  parent, so the inherited `TryNext` answers it with one vertex or none and a walk toward a root needs
+  no view, no visited set and no stack. Acyclicity is its added unenforced law. `ParentChain.Reduce`
+  (`Graphs/Dags/Trees/`) walks any `ITrySuccessor` and threads an `IChainAlgebra` accumulator from a
+  vertex to the relation's end, and the Fenwick tree's two operations are that walk over the array's
+  two parent steps (§13.13). `CycleDetection` (`Algorithms/Graphs/`) runs Floyd's two-speed walk over
+  any `ITrySuccessor` without a visited set.
 - [`IBinarySplit.cs`](DSAExperimentation/DataStructures/Graphs/Dags/Trees/Binary/IBinarySplit.cs) —
   the successor question of a full binary tree, where every vertex has two children or none:
   `TrySplit` returns the pair, left before right, with no view to loop over, so a fold over it is two
@@ -2604,10 +2612,11 @@ form was validated, and `Build` checks that every node reaches the root - but `L
 claim rests on whoever mutates. An implicit arithmetic topology is construction-preserved within
 its valid vertex domain, the indices its count or size admits.
 
-The parent-step contract, `IParentStep`, is the same split at finer grain: the interface leaves
-acyclicity to the caller, the way `BinarySearch` leaves sortedness, while the concrete
-`FenwickQueryTreeParent` and `FenwickUpdateTreeParent` realize it construction-preserved by their
-monotone index arithmetic, and `ParentChain` documents that termination belongs to the step.
+The parent-step contract, `IParentStep`, is the same split at finer grain: it refines the graph-tier
+`ITrySuccessor` capability and states acyclicity as the caller's precondition, the way `BinarySearch`
+leaves sortedness, while the concrete `FenwickQueryTreeParent` and `FenwickUpdateTreeParent` realize
+it construction-preserved by their monotone index arithmetic, and `ParentChain` documents that
+termination belongs to the step.
 
 An adapter that adds no check - `StaticDagSuccessors`, `StaticTreeSuccessors`, `SlotTreeSuccessors`,
 `SlotTreeAsBinaryTree`, `SlotTreeAsRightToLeftBinaryTree` - carries whichever realization the witness

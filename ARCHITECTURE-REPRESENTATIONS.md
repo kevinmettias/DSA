@@ -754,9 +754,10 @@ names - a random-pointer node's forward link and arbitrary reference as one grap
 claims no stronger tier because a reference may share a node or close a cycle.
 
 **The forward link is the template's.** Every list links forward, so `Value` and `Next` are
-auto-properties of `LinkedNode<TNode, TValue>`, which is the forward contract: `CycleDetection` asks
-for that class and nothing more, so it walks all three configurations and a back link is not a
-member it could reach. The singly linked node declares nothing, so it has no back-link field, member
+auto-properties of `LinkedNode<TNode, TValue>`, which is the forward contract: `LinkedSuccessors`
+reads that class's `Next` field for both its graph-tier successor and child views and its
+`ITrySuccessor.TryNext` view, and the generic `CycleDetection` walks it through `TryNext`, so it
+walks all three configurations and a back link is not a member it could reach. The singly linked node declares nothing, so it has no back-link field, member
 or write to compile: `LinkedNodeTests` reads off the allocation count that it takes what a class
 with an int and one reference takes, a reference less than the doubly linked node. The
 configurations derive with `TNode` fixed to themselves, so `Next` is typed as the configuration and
@@ -974,7 +975,7 @@ loop stops at is never a vertex.
 **The walks are tree walks.** Each forest is also stated upward, as the parent step the operations
 climb: `FenwickUpdateTreeParent` (the step, a root when it passes the size) and
 `FenwickQueryTreeParent` (the step, a root when it reaches 0), each an `IParentStep<int>`, the tree
-tier's form of `IPredecessors`. `Add` and `PrefixQuery` are `ParentChain.Reduce` up those steps,
+tier's refinement of `ITrySuccessor`. `Add` and `PrefixQuery` are `ParentChain.Reduce` up those steps,
 the update absorbing its value into each node it passes (`FenwickCombineAlgebra`, the value as the
 accumulator) and the query combining each node into the answer (`FenwickPrefixAlgebra`).
 `PrefixFenwickTree` makes the same two walks, so the loops it once copied are gone, and the
