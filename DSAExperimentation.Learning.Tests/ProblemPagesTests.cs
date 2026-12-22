@@ -1,4 +1,5 @@
 using System.Reflection;
+using System.Text.RegularExpressions;
 
 using DSAExperimentation.Learning.Concepts;
 using DSAExperimentation.Learning.Model;
@@ -266,6 +267,46 @@ public sealed partial class ProblemPagesTests
             .ToArray();
 
         Assert.Equal(expected.OrderBy(name => name, StringComparer.Ordinal).ToArray(), actual);
+    }
+
+    [Fact]
+    public void Specializations_ForDominanceSuffixAndPrefixChains_MatchImplementationMarkers()
+    {
+        var markers = new Dictionary<string, string>
+        {
+            ["Candidate dominance on a sliding window over arrival order"] = @"Deque|Monotonic|SlidingWindow",
+            ["Suffix indexing over one text or a collection of words"] = @"Suffix|Trie",
+            ["Running prefix-state accumulation and difference scanning"] = @"Prefix|Balance|Depth|Debt|Diff|Parity|Counter|Cumulative",
+            ["Prefix-difference range queries over group-valued sequences"] = @"Prefix|Difference|Fenwick",
+        };
+        var solutionFiles = Directory
+            .EnumerateFiles(
+                Path.Combine(TestRepository.Root(), "DSAExperimentation.LeetCode.Solutions"),
+                "*.cs",
+                SearchOption.AllDirectories)
+            .GroupBy(Path.GetFileName, StringComparer.Ordinal)
+            .ToDictionary(group => group.Key!, group => group.First(), StringComparer.Ordinal);
+        var offenders = new List<string>();
+
+        foreach (var entry in ProblemSpecializations.All.Where(entry => markers.ContainsKey(entry.SharedComputation)))
+        {
+            var fileName = entry.Solution.Name + ".cs";
+            if (!solutionFiles.TryGetValue(fileName, out var path))
+            {
+                offenders.Add($"{entry.Solution.Name} has no solution source file named {fileName}.");
+                continue;
+            }
+
+            var source = File.ReadAllText(path);
+            if (!Regex.IsMatch(source, markers[entry.SharedComputation], RegexOptions.IgnoreCase))
+            {
+                offenders.Add(
+                    $"{entry.Solution.Name} is recorded as '{entry.SharedComputation}' but its source matches no"
+                    + $" implementation marker for that chain.");
+            }
+        }
+
+        Assert.True(offenders.Count == 0, string.Join(Environment.NewLine, offenders));
     }
 
     [Fact]
