@@ -3234,6 +3234,20 @@
       "source": "declaration: implemented interface"
     },
     {
+      "from": "DSAExperimentation.Algorithms.LinearAlgebra.FiniteChainHomology",
+      "kind": "requires",
+      "to": "DSAExperimentation.Domain.Mathematics.Modular.IModulus",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Algorithms.LinearAlgebra.FiniteChainHomology",
+      "kind": "requires",
+      "to": "DSAExperimentation.Domain.Mathematics.Modular.IPrimeModulus",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
       "from": "DSAExperimentation.Algorithms.LinearAlgebra.ModularLinearSystem\u00601",
       "kind": "requires",
       "to": "DSAExperimentation.Domain.Mathematics.Modular.IPrimeModulus",
