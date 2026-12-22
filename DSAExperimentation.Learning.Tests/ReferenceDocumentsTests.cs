@@ -89,7 +89,7 @@ public sealed class ReferenceDocumentsTests
         var root = TestRepository.Root();
         var documents = Normalized(ReferenceDocuments.DocumentsReference(root));
 
-        foreach (var file in ArchitectureFiles.Concat(WorklistFiles).Prepend("README.md"))
+        foreach (var file in ArchitectureFiles.Concat(WorklistFiles).Concat(["README.md", "AGENTS.md"]))
         {
             Assert.Contains($"]({file})", documents, StringComparison.Ordinal);
         }

@@ -51,6 +51,25 @@
       ]
     },
     {
+      "path": "AGENTS.md",
+      "role": "Agent entry point",
+      "purpose": "where agents start and which documents hold rules, evidence and work",
+      "headings": [
+        {
+          "text": "Where to look",
+          "line": 8,
+          "anchor": "where-to-look",
+          "section": null
+        },
+        {
+          "text": "Working rules",
+          "line": 28,
+          "anchor": "working-rules",
+          "section": null
+        }
+      ]
+    },
+    {
       "path": "ARCHITECTURE-REFERENCE.md",
       "role": "Generated architecture index",
       "purpose": "every architecture heading and its companion document",

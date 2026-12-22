@@ -92,6 +92,7 @@ internal static class ReferenceDocuments
     private static readonly IReadOnlyList<(string File, string Role, string Purpose)> EntryDocuments =
     [
         ("README.md", "Repository front door", "the library idea, problem corpus, layout and try-it commands"),
+        ("AGENTS.md", "Agent entry point", "where agents start and which documents hold rules, evidence and work"),
         (DocumentationIndexFile, "Machine-readable document index", "documents, headings, stable sections and work-item ids"),
         ("ARCHITECTURE-REFERENCE.md", "Generated architecture index", "every architecture heading and its companion document"),
         ("ARCHITECTURE.md", "Active rules", "the architectural rules in force, with stable section numbers"),
