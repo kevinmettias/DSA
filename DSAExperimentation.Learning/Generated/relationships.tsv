@@ -4303,6 +4303,14 @@ DSAExperimentation.Domain.Mathematics.Algebra.Dirichlet.ArithmeticFunctionRing`2
 DSAExperimentation.Domain.Mathematics.Algebra.Dirichlet.ArithmeticFunctionRing`2	implements	DSAExperimentation.Domain.Mathematics.Algebra.Rings.ICommutativeRing`1	Declared	declaration: implemented interface
 DSAExperimentation.Domain.Mathematics.Algebra.Dirichlet.ArithmeticFunctionRing`2	implements	DSAExperimentation.Domain.Mathematics.Algebra.Rings.IRing`1	Declared	declaration: implemented interface
 DSAExperimentation.Domain.Mathematics.Algebra.Dirichlet.ArithmeticFunctionRing`2	requires	DSAExperimentation.Domain.Mathematics.Algebra.Rings.ICommutativeRing`1	Declared	declaration: generic constraint
+DSAExperimentation.Domain.Mathematics.Algebra.Grothendieck.GrothendieckGroup`2	implements	DSAExperimentation.Domain.Mathematics.Algebra.Grothendieck.IGrothendieckGroup`1	Declared	declaration: implemented interface
+DSAExperimentation.Domain.Mathematics.Algebra.Grothendieck.GrothendieckGroup`2	implements	DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.IAbelianGroup`1	Declared	declaration: implemented interface
+DSAExperimentation.Domain.Mathematics.Algebra.Grothendieck.GrothendieckGroup`2	implements	DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.IGroup`1	Declared	declaration: implemented interface
+DSAExperimentation.Domain.Mathematics.Algebra.Grothendieck.GrothendieckGroup`2	implements	DSAExperimentation.Domain.Mathematics.Algebra.Monoids.ICommutativeMonoid`1	Declared	declaration: implemented interface
+DSAExperimentation.Domain.Mathematics.Algebra.Grothendieck.GrothendieckGroup`2	implements	DSAExperimentation.Domain.Mathematics.Algebra.Monoids.IMonoid`1	Declared	declaration: implemented interface
+DSAExperimentation.Domain.Mathematics.Algebra.Grothendieck.GrothendieckGroup`2	implements	DSAExperimentation.Domain.Mathematics.Algebra.Monoids.ISemigroup`1	Declared	declaration: implemented interface
+DSAExperimentation.Domain.Mathematics.Algebra.Grothendieck.GrothendieckGroup`2	requires	DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.IAbelianGroup`1	Declared	declaration: generic constraint
+DSAExperimentation.Domain.Mathematics.Algebra.Grothendieck.GrothendieckGroup`2	requires	DSAExperimentation.Domain.Mathematics.Algebra.Monoids.ICommutativeMonoid`1	Declared	declaration: generic constraint
 DSAExperimentation.Domain.Mathematics.Algebra.Harmonic.FiniteFourier	requires	DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.IAbelianGroup`1	Declared	declaration: generic constraint
 DSAExperimentation.Domain.Mathematics.Algebra.Harmonic.FiniteFourier	requires	DSAExperimentation.Domain.Mathematics.Algebra.Rings.IField`1	Declared	declaration: generic constraint
 DSAExperimentation.Domain.Mathematics.Algebra.Lattices.IBooleanAlgebra`1	implements	DSAExperimentation.Domain.Mathematics.Algebra.Lattices.IDistributiveLattice`1	Declared	declaration: implemented interface
