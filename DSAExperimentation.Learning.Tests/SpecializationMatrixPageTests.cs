@@ -30,6 +30,58 @@ public sealed class SpecializationMatrixPageTests
     }
 
     [Fact]
+    public void Render_NamesTheSevenMatrixFamiliesAndKeepsNonRefinementRelationsTyped()
+    {
+        var content = SpecializationMatrixPage.Render().Replace("\r\n", "\n", StringComparison.Ordinal);
+        var expectedHeadings = new[]
+        {
+            "Binary tree",
+            "Sequences and endpoint facades",
+            "Rooted trees, complete trees and binary heaps",
+            "Search trees and balanced variants",
+            "Labeled transition trees, tries, radix tries and suffix trees",
+            "Hierarchical aggregation, segment trees and lazy segment trees",
+            "Prefix accumulation, Fenwick trees and dedicated sum Fenwick trees",
+        };
+        var actualHeadings = content
+            .Split('\n')
+            .Where(line => line.StartsWith("## ", StringComparison.Ordinal))
+            .Select(line => line[3..])
+            .ToArray();
+
+        Assert.Equal(expectedHeadings, actualHeadings);
+
+        foreach (var matrix in SpecializationMatrixDeclarations.Matrices)
+        {
+            foreach (var relation in matrix.Relations)
+            {
+                var expectedKind = relation.Kind switch
+                {
+                    SpecializationRelationKind.Refinement => "refinement",
+                    SpecializationRelationKind.Representation => "representation",
+                    SpecializationRelationKind.Composition => "composition",
+                    SpecializationRelationKind.Reduction => "reduction",
+                    SpecializationRelationKind.AlternativeImplementation => "alternative implementation",
+                    _ => throw new InvalidOperationException($"Unknown relation kind {relation.Kind}."),
+                };
+
+                Assert.Contains(
+                    $"- {relation.From} to {relation.To} — {expectedKind}: {relation.Reason}",
+                    content,
+                    StringComparison.Ordinal);
+
+                if (relation.Kind != SpecializationRelationKind.Refinement)
+                {
+                    Assert.DoesNotContain(
+                        $"- {relation.From} to {relation.To} — refinement:",
+                        content,
+                        StringComparison.Ordinal);
+                }
+            }
+        }
+    }
+
+    [Fact]
     public void Render_ShowsEveryCellAsConfigured()
     {
         var content = SpecializationMatrixPage.Render();
