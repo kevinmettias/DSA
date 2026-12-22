@@ -1,4 +1,4 @@
-using DSAExperimentation.Domain.Mathematics.Geometry;
+using DSAExperimentation.Domain.Mathematics.Topology;
 using DSAExperimentation.LeetCode.Solutions.TypeOfTriangle;
 
 namespace DSAExperimentation.LeetCode.Solutions.Tests.TypeOfTriangle;

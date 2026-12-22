@@ -1,5 +1,5 @@
 using DSAExperimentation.DataStructures;
-using DSAExperimentation.Domain.Mathematics.Geometry;
+using DSAExperimentation.Domain.Mathematics.Topology;
 using DSAExperimentation.Algorithms.Sequences.Sorting;
 
 namespace DSAExperimentation.LeetCode.Solutions.MaximumNumberOfVisiblePoints;

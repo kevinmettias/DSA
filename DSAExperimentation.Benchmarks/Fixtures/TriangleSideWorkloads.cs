@@ -1,4 +1,4 @@
-using DSAExperimentation.Domain.Mathematics.Geometry;
+using DSAExperimentation.Domain.Mathematics.Topology;
 
 namespace DSAExperimentation.Benchmarks.Fixtures;
 

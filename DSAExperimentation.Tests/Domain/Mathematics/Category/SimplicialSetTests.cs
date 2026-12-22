@@ -1,5 +1,5 @@
 using DSAExperimentation.Domain.Mathematics.Algebra.Homology;
-using DSAExperimentation.Domain.Mathematics.Homotopy;
+using DSAExperimentation.Domain.Mathematics.Topology;
 using DSAExperimentation.Domain.Mathematics.Category;
 using DSAExperimentation.Tests.Domain.Mathematics.Algebra.Homology.Fixtures;
 

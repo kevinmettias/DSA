@@ -1,5 +1,5 @@
 using DSAExperimentation.Domain.Mathematics.Algebra.Homology;
-using DSAExperimentation.Domain.Mathematics.Homotopy;
+using DSAExperimentation.Domain.Mathematics.Topology;
 using DSAExperimentation.Domain.Games.LightsOut;
 using DSAExperimentation.Domain.Mathematics.Lattices;
 using DSAExperimentation.Domain.Mathematics.Modular;

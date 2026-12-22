@@ -1,4 +1,4 @@
-using DSAExperimentation.Domain.Mathematics.Geometry;
+using DSAExperimentation.Domain.Mathematics.Topology;
 using DSAExperimentation.Algorithms.Graphs.Dags.Trees.Paths;
 using DSAExperimentation.Domain.Mathematics.NumberTheory;
 using DSAExperimentation.Algorithms.Sequences.Sampling;
