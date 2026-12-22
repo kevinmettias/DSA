@@ -26,6 +26,19 @@ public interface ICardinalityEstimator<in TItem>
     long Estimate { get; }
 }
 
+/// <summary>A quantile sketch estimating order statistics of a stream.</summary>
+public interface IQuantileSketch
+{
+    /// <summary>Adds a sample value.</summary>
+    /// <param name="value">The value.</param>
+    void Add(double value);
+
+    /// <summary>Estimates the value at a cumulative probability.</summary>
+    /// <param name="probability">The probability in [0, 1].</param>
+    /// <returns>The approximate quantile.</returns>
+    double Quantile(double probability);
+}
+
 /// <summary>A frequency sketch estimating item multiplicities.</summary>
 /// <typeparam name="TItem">The item type.</typeparam>
 public interface IFrequencySketch<in TItem>

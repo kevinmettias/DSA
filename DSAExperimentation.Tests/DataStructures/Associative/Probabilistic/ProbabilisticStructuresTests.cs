@@ -88,6 +88,38 @@ public sealed class ProbabilisticStructuresTests
     }
 
     [Fact]
+    public void QuantileSketches_ApproximateMedianWithinBound()
+    {
+        IQuantileSketch[] sketches =
+        [
+            new TDigestSketch(),
+            new GreenwaldKhannaSketch(),
+            new KllSketch(),
+        ];
+
+        foreach (var sketch in sketches)
+        {
+            for (var value = 0; value <= 100; value++)
+            {
+                sketch.Add(value);
+            }
+
+            Assert.InRange(sketch.Quantile(0.5), 40, 60);
+        }
+    }
+
+    [Fact]
+    public void AccuracyExperiment_RecordsErrorsWithinBounds()
+    {
+        int[] stream = Enumerable.Range(0, 120).Select(value => value % 60).ToArray();
+        int[] queries = Enumerable.Range(0, 30).ToArray();
+        var results = ProbabilisticAccuracyExperiment.Compare(stream, queries);
+
+        Assert.Equal(3, results.Count);
+        Assert.All(results, result => Assert.InRange(result.AccuracyError, 0, 0.2));
+    }
+
+    [Fact]
     public void ReservoirSampler_IsDeterministicAndCorrectSize()
     {
         int[] stream = Enumerable.Range(0, 50).ToArray();
