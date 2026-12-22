@@ -32,9 +32,9 @@ public static class SpecializationMatrixDeclarations
                 Representation("Binary tree", "a tree whose vertices have at most two ordered child slots"),
             ],
             [
-                Relates("General graph", "Validated DAG", SpecializationRelationKind.Refinement, "adds the acyclicity and unique-ancestry guarantee"),
-                Relates("Validated DAG", "Validated tree", SpecializationRelationKind.Refinement, "adds one root and single-parent reachability"),
-                Relates("Validated tree", "Binary tree", SpecializationRelationKind.Refinement, "binds arity to two ordered child slots"),
+                Relates(from: "General graph", to: "Validated DAG", kind: SpecializationRelationKind.Refinement, reason: "adds the acyclicity and unique-ancestry guarantee"),
+                Relates(from: "Validated DAG", to: "Validated tree", kind: SpecializationRelationKind.Refinement, reason: "adds one root and single-parent reachability"),
+                Relates(from: "Validated tree", to: "Binary tree", kind: SpecializationRelationKind.Refinement, reason: "binds arity to two ordered child slots"),
             ],
             [
                 Algorithm("Graph walk", "graph reduction over successors"),
@@ -43,16 +43,16 @@ public static class SpecializationMatrixDeclarations
                 Algorithm("Binary-slot fold", "fold over two ordered child slots"),
             ],
             [
-                Cell("General graph", "Graph walk", typeof(BinaryTreeRepresentationConfigurations), "GraphTierOverGraphForm"),
-                Cell("Validated DAG", "Graph walk", typeof(BinaryTreeRepresentationConfigurations), "GraphTierOverDagForm"),
-                Cell("Validated DAG", "DAG fold", typeof(BinaryTreeRepresentationConfigurations), "DagTierOverDagForm"),
-                Cell("Validated tree", "Graph walk", typeof(BinaryTreeRepresentationConfigurations), "GraphTierOverTreeForm"),
-                Cell("Validated tree", "DAG fold", typeof(BinaryTreeRepresentationConfigurations), "DagTierOverTreeForm"),
-                Cell("Validated tree", "Tree fold", typeof(BinaryTreeRepresentationConfigurations), "TreeTierOverTreeForm"),
-                Cell("Binary tree", "Graph walk", typeof(BinaryTreeRepresentationConfigurations), "GraphTierOverDedicatedTree"),
-                Cell("Binary tree", "DAG fold", typeof(BinaryTreeRepresentationConfigurations), "DagTierOverDedicatedTree"),
-                Cell("Binary tree", "Tree fold", typeof(BinaryTreeRepresentationConfigurations), "TreeTierOverDedicatedTree"),
-                Cell("Binary tree", "Binary-slot fold", typeof(BinaryTreeRepresentationConfigurations), "BinaryTierOverDedicatedSlots"),
+                Cell(representation: "General graph", algorithm: "Graph walk", family: typeof(BinaryTreeRepresentationConfigurations), configuration: "GraphTierOverGraphForm"),
+                Cell(representation: "Validated DAG", algorithm: "Graph walk", family: typeof(BinaryTreeRepresentationConfigurations), configuration: "GraphTierOverDagForm"),
+                Cell(representation: "Validated DAG", algorithm: "DAG fold", family: typeof(BinaryTreeRepresentationConfigurations), configuration: "DagTierOverDagForm"),
+                Cell(representation: "Validated tree", algorithm: "Graph walk", family: typeof(BinaryTreeRepresentationConfigurations), configuration: "GraphTierOverTreeForm"),
+                Cell(representation: "Validated tree", algorithm: "DAG fold", family: typeof(BinaryTreeRepresentationConfigurations), configuration: "DagTierOverTreeForm"),
+                Cell(representation: "Validated tree", algorithm: "Tree fold", family: typeof(BinaryTreeRepresentationConfigurations), configuration: "TreeTierOverTreeForm"),
+                Cell(representation: "Binary tree", algorithm: "Graph walk", family: typeof(BinaryTreeRepresentationConfigurations), configuration: "GraphTierOverDedicatedTree"),
+                Cell(representation: "Binary tree", algorithm: "DAG fold", family: typeof(BinaryTreeRepresentationConfigurations), configuration: "DagTierOverDedicatedTree"),
+                Cell(representation: "Binary tree", algorithm: "Tree fold", family: typeof(BinaryTreeRepresentationConfigurations), configuration: "TreeTierOverDedicatedTree"),
+                Cell(representation: "Binary tree", algorithm: "Binary-slot fold", family: typeof(BinaryTreeRepresentationConfigurations), configuration: "BinaryTierOverDedicatedSlots"),
             ]),
 
         Matrix(
@@ -66,11 +66,11 @@ public static class SpecializationMatrixDeclarations
                 Representation("Stack", "insertion, reading and removal at one end in last-in first-out order"),
             ],
             [
-                Relates("General sequence", "Bounded buffer", SpecializationRelationKind.Refinement, "adds the capacity bound and refuses a push that has no room"),
-                Relates("Bounded buffer", "Deque", SpecializationRelationKind.Representation, "the circular deque derives from the circular buffer and exposes both endpoints"),
-                Relates("Deque", "Queue", SpecializationRelationKind.Refinement, "restricts the deque to insertion at the back and removal at the front"),
-                Relates("Deque", "Stack", SpecializationRelationKind.Refinement, "restricts the deque to one end with last-in first-out order"),
-                Relates("Queue", "Stack", SpecializationRelationKind.AlternativeImplementation, "two one-ended facades with opposite orders; neither refines the other"),
+                Relates(from: "General sequence", to: "Bounded buffer", kind: SpecializationRelationKind.Refinement, reason: "adds the capacity bound and refuses a push that has no room"),
+                Relates(from: "Bounded buffer", to: "Deque", kind: SpecializationRelationKind.Representation, reason: "the circular deque derives from the circular buffer and exposes both endpoints"),
+                Relates(from: "Deque", to: "Queue", kind: SpecializationRelationKind.Refinement, reason: "restricts the deque to insertion at the back and removal at the front"),
+                Relates(from: "Deque", to: "Stack", kind: SpecializationRelationKind.Refinement, reason: "restricts the deque to one end with last-in first-out order"),
+                Relates(from: "Queue", to: "Stack", kind: SpecializationRelationKind.AlternativeImplementation, reason: "two one-ended facades with opposite orders; neither refines the other"),
             ],
             [
                 Algorithm("Indexed read/write", "read and write elements by position"),
@@ -81,15 +81,15 @@ public static class SpecializationMatrixDeclarations
                 Algorithm("LIFO push/pop", "insert and remove at the top"),
             ],
             [
-                Cell("General sequence", "Indexed read/write", typeof(MutableSequenceConfigurations), "OverArray"),
-                Cell("General sequence", "Cursor edit", typeof(CursorSequenceConfigurations), "TwoStacks"),
-                Cell("Bounded buffer", "Endpoint push/pop", typeof(BufferCapacityConfigurations), "Unbounded"),
-                Cell("Bounded buffer", "Bounded push", typeof(BufferCapacityConfigurations), "Bounded"),
-                Cell("Deque", "Endpoint push/pop", typeof(DequeConfigurations), "Circular"),
-                Cell("Deque", "FIFO enqueue/dequeue", typeof(QueueConfigurations), "DequeAsQueueOverCircular"),
-                Cell("Deque", "LIFO push/pop", typeof(StackConfigurations), "DequeAsStackOverCircular"),
-                Cell("Queue", "FIFO enqueue/dequeue", typeof(QueueConfigurations), "Circular"),
-                Cell("Stack", "LIFO push/pop", typeof(StackConfigurations), "Array"),
+                Cell(representation: "General sequence", algorithm: "Indexed read/write", family: typeof(MutableSequenceConfigurations), configuration: "OverArray"),
+                Cell(representation: "General sequence", algorithm: "Cursor edit", family: typeof(CursorSequenceConfigurations), configuration: "TwoStacks"),
+                Cell(representation: "Bounded buffer", algorithm: "Endpoint push/pop", family: typeof(BufferCapacityConfigurations), configuration: "Unbounded"),
+                Cell(representation: "Bounded buffer", algorithm: "Bounded push", family: typeof(BufferCapacityConfigurations), configuration: "Bounded"),
+                Cell(representation: "Deque", algorithm: "Endpoint push/pop", family: typeof(DequeConfigurations), configuration: "Circular"),
+                Cell(representation: "Deque", algorithm: "FIFO enqueue/dequeue", family: typeof(QueueConfigurations), configuration: "DequeAsQueueOverCircular"),
+                Cell(representation: "Deque", algorithm: "LIFO push/pop", family: typeof(StackConfigurations), configuration: "DequeAsStackOverCircular"),
+                Cell(representation: "Queue", algorithm: "FIFO enqueue/dequeue", family: typeof(QueueConfigurations), configuration: "Circular"),
+                Cell(representation: "Stack", algorithm: "LIFO push/pop", family: typeof(StackConfigurations), configuration: "Array"),
             ]),
 
         Matrix(
@@ -101,8 +101,8 @@ public static class SpecializationMatrixDeclarations
                 Representation("Binary heap", "a complete tree with heap order between every parent and child"),
             ],
             [
-                Relates("General rooted tree", "Complete tree", SpecializationRelationKind.Refinement, "fills levels left to right and binds the arity to two"),
-                Relates("Complete tree", "Binary heap", SpecializationRelationKind.Refinement, "adds heap order along the complete tree's parent-child edges"),
+                Relates(from: "General rooted tree", to: "Complete tree", kind: SpecializationRelationKind.Refinement, reason: "fills levels left to right and binds the arity to two"),
+                Relates(from: "Complete tree", to: "Binary heap", kind: SpecializationRelationKind.Refinement, reason: "adds heap order along the complete tree's parent-child edges"),
             ],
             [
                 Algorithm("Tree successor enumeration", "walk a rooted tree's successors"),
@@ -110,10 +110,10 @@ public static class SpecializationMatrixDeclarations
                 Algorithm("Heap sift", "restore heap order after a push or pop"),
             ],
             [
-                Cell("General rooted tree", "Tree successor enumeration", typeof(TreeSuccessorContractsConfigurations), "RootedTree"),
-                Cell("Complete tree", "Top-down heap walk", typeof(HeapSiftConfigurations), "GeneralWalk"),
-                Cell("Complete tree", "Heap sift", typeof(HeapSiftConfigurations), "ComposedHoleSift"),
-                Cell("Binary heap", "Heap sift", typeof(HeapSiftConfigurations), "HandWritten"),
+                Cell(representation: "General rooted tree", algorithm: "Tree successor enumeration", family: typeof(TreeSuccessorContractsConfigurations), configuration: "RootedTree"),
+                Cell(representation: "Complete tree", algorithm: "Top-down heap walk", family: typeof(HeapSiftConfigurations), configuration: "GeneralWalk"),
+                Cell(representation: "Complete tree", algorithm: "Heap sift", family: typeof(HeapSiftConfigurations), configuration: "ComposedHoleSift"),
+                Cell(representation: "Binary heap", algorithm: "Heap sift", family: typeof(HeapSiftConfigurations), configuration: "HandWritten"),
             ]),
 
         Matrix(
@@ -127,28 +127,28 @@ public static class SpecializationMatrixDeclarations
                 Representation("Treap", "a binary search tree kept balanced by random heap priorities"),
             ],
             [
-                Relates("General search tree", "Binary search tree", SpecializationRelationKind.Representation, "the dedicated binary search tree fixes the open balance and augmentation policies to none, presenting the composed general tree as its simplest rung"),
-                Relates("Binary search tree", "AVL tree", SpecializationRelationKind.Refinement, "adds height balance restored by rotations"),
-                Relates("Binary search tree", "Red-black tree", SpecializationRelationKind.Refinement, "adds the red-black colour invariants restored by rotations"),
-                Relates("Binary search tree", "Treap", SpecializationRelationKind.Refinement, "adds heap priorities restored by rotations"),
-                Relates("AVL tree", "Red-black tree", SpecializationRelationKind.AlternativeImplementation, "two balance schemes answering the same ordered-set capability; neither refines the other"),
-                Relates("AVL tree", "Treap", SpecializationRelationKind.AlternativeImplementation, "height balance and randomized priorities are alternative mechanisms for one guarantee"),
-                Relates("Red-black tree", "Treap", SpecializationRelationKind.AlternativeImplementation, "colour invariants and randomized priorities are alternative mechanisms for one guarantee"),
+                Relates(from: "General search tree", to: "Binary search tree", kind: SpecializationRelationKind.Representation, reason: "the dedicated binary search tree fixes the open balance and augmentation policies to none, presenting the composed general tree as its simplest rung"),
+                Relates(from: "Binary search tree", to: "AVL tree", kind: SpecializationRelationKind.Refinement, reason: "adds height balance restored by rotations"),
+                Relates(from: "Binary search tree", to: "Red-black tree", kind: SpecializationRelationKind.Refinement, reason: "adds the red-black colour invariants restored by rotations"),
+                Relates(from: "Binary search tree", to: "Treap", kind: SpecializationRelationKind.Refinement, reason: "adds heap priorities restored by rotations"),
+                Relates(from: "AVL tree", to: "Red-black tree", kind: SpecializationRelationKind.AlternativeImplementation, reason: "two balance schemes answering the same ordered-set capability; neither refines the other"),
+                Relates(from: "AVL tree", to: "Treap", kind: SpecializationRelationKind.AlternativeImplementation, reason: "height balance and randomized priorities are alternative mechanisms for one guarantee"),
+                Relates(from: "Red-black tree", to: "Treap", kind: SpecializationRelationKind.AlternativeImplementation, reason: "colour invariants and randomized priorities are alternative mechanisms for one guarantee"),
             ],
             [
                 Algorithm("Ordered set membership and extremes", "insert, remove, test membership and read the least and greatest"),
                 Algorithm("Order statistics", "maintain subtree sizes and answer the k-th smallest or a rank"),
             ],
             [
-                Cell("General search tree", "Ordered set membership and extremes", typeof(OrderedSetConfigurations), "ComposedUnbalancedTree"),
-                Cell("Binary search tree", "Ordered set membership and extremes", typeof(OrderedSetConfigurations), "UnbalancedTree"),
-                Cell("AVL tree", "Ordered set membership and extremes", typeof(OrderedSetConfigurations), "AvlTree"),
-                Cell("Red-black tree", "Ordered set membership and extremes", typeof(OrderedSetConfigurations), "LeftLeaningRedBlackTree"),
-                Cell("Treap", "Ordered set membership and extremes", typeof(OrderedSetConfigurations), "Treap"),
-                Cell("Binary search tree", "Order statistics", typeof(OrderStatisticSetConfigurations), "ComposedUnbalanced"),
-                Cell("AVL tree", "Order statistics", typeof(OrderStatisticSetConfigurations), "ComposedAvl"),
-                Cell("Red-black tree", "Order statistics", typeof(OrderStatisticSetConfigurations), "LeftLeaningRedBlack"),
-                Cell("Treap", "Order statistics", typeof(OrderStatisticSetConfigurations), "Treap"),
+                Cell(representation: "General search tree", algorithm: "Ordered set membership and extremes", family: typeof(OrderedSetConfigurations), configuration: "ComposedUnbalancedTree"),
+                Cell(representation: "Binary search tree", algorithm: "Ordered set membership and extremes", family: typeof(OrderedSetConfigurations), configuration: "UnbalancedTree"),
+                Cell(representation: "AVL tree", algorithm: "Ordered set membership and extremes", family: typeof(OrderedSetConfigurations), configuration: "AvlTree"),
+                Cell(representation: "Red-black tree", algorithm: "Ordered set membership and extremes", family: typeof(OrderedSetConfigurations), configuration: "LeftLeaningRedBlackTree"),
+                Cell(representation: "Treap", algorithm: "Ordered set membership and extremes", family: typeof(OrderedSetConfigurations), configuration: "Treap"),
+                Cell(representation: "Binary search tree", algorithm: "Order statistics", family: typeof(OrderStatisticSetConfigurations), configuration: "ComposedUnbalanced"),
+                Cell(representation: "AVL tree", algorithm: "Order statistics", family: typeof(OrderStatisticSetConfigurations), configuration: "ComposedAvl"),
+                Cell(representation: "Red-black tree", algorithm: "Order statistics", family: typeof(OrderStatisticSetConfigurations), configuration: "LeftLeaningRedBlack"),
+                Cell(representation: "Treap", algorithm: "Order statistics", family: typeof(OrderStatisticSetConfigurations), configuration: "Treap"),
             ]),
 
         Matrix(
@@ -161,9 +161,9 @@ public static class SpecializationMatrixDeclarations
                 Representation("Suffix tree", "a radix trie over all suffixes of one fixed text"),
             ],
             [
-                Relates("General labeled transition tree", "Trie", SpecializationRelationKind.Refinement, "fixes root-to-node paths as keys, one edge per letter and one node per prefix"),
-                Relates("Trie", "Radix trie", SpecializationRelationKind.Representation, "compresses single-child paths into edge labels without changing the key set"),
-                Relates("Radix trie", "Suffix tree", SpecializationRelationKind.Refinement, "fixes the keys to all suffixes of one text and adds substring and common-prefix queries"),
+                Relates(from: "General labeled transition tree", to: "Trie", kind: SpecializationRelationKind.Refinement, reason: "fixes root-to-node paths as keys, one edge per letter and one node per prefix"),
+                Relates(from: "Trie", to: "Radix trie", kind: SpecializationRelationKind.Representation, reason: "compresses single-child paths into edge labels without changing the key set"),
+                Relates(from: "Radix trie", to: "Suffix tree", kind: SpecializationRelationKind.Refinement, reason: "fixes the keys to all suffixes of one text and adds substring and common-prefix queries"),
             ],
             [
                 Algorithm("Labeled transition walk", "follow labeled transitions from a start node"),
@@ -171,11 +171,11 @@ public static class SpecializationMatrixDeclarations
                 Algorithm("Substring occurrence", "count and enumerate occurrences of a pattern in one text"),
             ],
             [
-                Cell("General labeled transition tree", "Labeled transition walk", typeof(LabeledTransitionTreeConfigurations), "GeneralTransitionTree"),
-                Cell("Trie", "Labeled transition walk", typeof(LabeledTransitionTreeConfigurations), "PrefixTrie"),
-                Cell("Trie", "Prefix lookup", typeof(PrefixMapConfigurations), "TrieOverDenseSlots"),
-                Cell("Radix trie", "Prefix lookup", typeof(PrefixMapConfigurations), "RadixTrie"),
-                Cell("Suffix tree", "Substring occurrence", typeof(SubstringIndexConfigurations), "CompressedSuffixTree"),
+                Cell(representation: "General labeled transition tree", algorithm: "Labeled transition walk", family: typeof(LabeledTransitionTreeConfigurations), configuration: "GeneralTransitionTree"),
+                Cell(representation: "Trie", algorithm: "Labeled transition walk", family: typeof(LabeledTransitionTreeConfigurations), configuration: "PrefixTrie"),
+                Cell(representation: "Trie", algorithm: "Prefix lookup", family: typeof(PrefixMapConfigurations), configuration: "TrieOverDenseSlots"),
+                Cell(representation: "Radix trie", algorithm: "Prefix lookup", family: typeof(PrefixMapConfigurations), configuration: "RadixTrie"),
+                Cell(representation: "Suffix tree", algorithm: "Substring occurrence", family: typeof(SubstringIndexConfigurations), configuration: "CompressedSuffixTree"),
             ]),
 
         Matrix(
@@ -187,17 +187,17 @@ public static class SpecializationMatrixDeclarations
                 Representation("Lazy segment tree", "defer range updates as pending tags composed into the tree"),
             ],
             [
-                Relates("General hierarchical aggregation", "Segment tree", SpecializationRelationKind.Representation, "stores the partials of a binary halving instead of scanning the range"),
-                Relates("Segment tree", "Lazy segment tree", SpecializationRelationKind.Composition, "composes the segment tree with a range-update action and pending tags"),
+                Relates(from: "General hierarchical aggregation", to: "Segment tree", kind: SpecializationRelationKind.Representation, reason: "stores the partials of a binary halving instead of scanning the range"),
+                Relates(from: "Segment tree", to: "Lazy segment tree", kind: SpecializationRelationKind.Composition, reason: "composes the segment tree with a range-update action and pending tags"),
             ],
             [
                 Algorithm("Point-add range query", "add to one point and combine any range"),
                 Algorithm("Range-add range query", "add to every point of a range and combine any range"),
             ],
             [
-                Cell("General hierarchical aggregation", "Point-add range query", typeof(PointAddRangeQueryConfigurations), "PlainArray"),
-                Cell("Segment tree", "Point-add range query", typeof(PointAddRangeQueryConfigurations), "AccumulatingSegmentTree"),
-                Cell("Lazy segment tree", "Range-add range query", typeof(RangeAddRangeQueryConfigurations), "LazySegment"),
+                Cell(representation: "General hierarchical aggregation", algorithm: "Point-add range query", family: typeof(PointAddRangeQueryConfigurations), configuration: "PlainArray"),
+                Cell(representation: "Segment tree", algorithm: "Point-add range query", family: typeof(PointAddRangeQueryConfigurations), configuration: "AccumulatingSegmentTree"),
+                Cell(representation: "Lazy segment tree", algorithm: "Range-add range query", family: typeof(RangeAddRangeQueryConfigurations), configuration: "LazySegment"),
             ]),
 
         Matrix(
@@ -209,8 +209,8 @@ public static class SpecializationMatrixDeclarations
                 Representation("Sum Fenwick tree", "low-bit blocks storing sums directly for an addition group"),
             ],
             [
-                Relates("General prefix accumulation", "Fenwick tree", SpecializationRelationKind.Representation, "stores low-bit blocks so a range combines O(log n) blocks instead of scanning prefixes"),
-                Relates("Fenwick tree", "Sum Fenwick tree", SpecializationRelationKind.Representation, "fixes the algebra to addition and stores sums directly, changing machinery without adding a guarantee"),
+                Relates(from: "General prefix accumulation", to: "Fenwick tree", kind: SpecializationRelationKind.Representation, reason: "stores low-bit blocks so a range combines O(log n) blocks instead of scanning prefixes"),
+                Relates(from: "Fenwick tree", to: "Sum Fenwick tree", kind: SpecializationRelationKind.Representation, reason: "fixes the algebra to addition and stores sums directly, changing machinery without adding a guarantee"),
             ],
             [
                 Algorithm("Static range query", "combine any range of a fixed sequence"),
@@ -218,13 +218,13 @@ public static class SpecializationMatrixDeclarations
                 Algorithm("Range-add range query", "add to every point of a range and combine any range"),
             ],
             [
-                Cell("General prefix accumulation", "Static range query", typeof(PrefixAccumulationConfigurations), "PrefixSums"),
-                Cell("Fenwick tree", "Static range query", typeof(PrefixAccumulationConfigurations), "Fenwick"),
-                Cell("Fenwick tree", "Point-add range query", typeof(PointAddRangeQueryConfigurations), "Fenwick"),
-                Cell("Fenwick tree", "Range-add range query", typeof(RangeAddRangeQueryConfigurations), "RangeFenwick"),
-                Cell("Sum Fenwick tree", "Static range query", typeof(PrefixAccumulationConfigurations), "SumFenwick"),
-                Cell("Sum Fenwick tree", "Point-add range query", typeof(PointAddRangeQueryConfigurations), "SumFenwick"),
-                Cell("Sum Fenwick tree", "Range-add range query", typeof(RangeAddRangeQueryConfigurations), "SumRangeFenwick"),
+                Cell(representation: "General prefix accumulation", algorithm: "Static range query", family: typeof(PrefixAccumulationConfigurations), configuration: "PrefixSums"),
+                Cell(representation: "Fenwick tree", algorithm: "Static range query", family: typeof(PrefixAccumulationConfigurations), configuration: "Fenwick"),
+                Cell(representation: "Fenwick tree", algorithm: "Point-add range query", family: typeof(PointAddRangeQueryConfigurations), configuration: "Fenwick"),
+                Cell(representation: "Fenwick tree", algorithm: "Range-add range query", family: typeof(RangeAddRangeQueryConfigurations), configuration: "RangeFenwick"),
+                Cell(representation: "Sum Fenwick tree", algorithm: "Static range query", family: typeof(PrefixAccumulationConfigurations), configuration: "SumFenwick"),
+                Cell(representation: "Sum Fenwick tree", algorithm: "Point-add range query", family: typeof(PointAddRangeQueryConfigurations), configuration: "SumFenwick"),
+                Cell(representation: "Sum Fenwick tree", algorithm: "Range-add range query", family: typeof(RangeAddRangeQueryConfigurations), configuration: "SumRangeFenwick"),
             ]),
     ];
 
