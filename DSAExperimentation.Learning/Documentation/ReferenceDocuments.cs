@@ -3,6 +3,9 @@ using System.Text.Json;
 using System.Text.RegularExpressions;
 
 using DSAExperimentation.Learning.Evidence;
+using DSAExperimentation.Learning.Export;
+using DSAExperimentation.Learning.Index;
+using DSAExperimentation.Learning.Pages;
 
 namespace DSAExperimentation.Learning.Documentation;
 
@@ -59,6 +62,31 @@ internal static class ReferenceDocuments
         ("IMPROVEMENT-WORKLIST.md", "Active ledger", "open work, owner queue, open programmes and recorded objectives"),
         ("IMPROVEMENT-WORKLIST-PROGRAM.md", "Programme records", "detailed programme specifications and decision records"),
         ("IMPROVEMENT-WORKLIST-HISTORY.md", "History", "closed phase ledgers and loop decisions"),
+    ];
+
+    private static readonly IReadOnlyList<(string Task, string Command)> RegenerationCommands =
+    [
+        ("repository documentation references and index", RefreshCommand),
+        ("derived relationship index", GeneratedIndex.RefreshCommand),
+        ("concept pages, evidence, coverage and matrices", ConceptPages.RefreshCommand),
+        ("problem pages and the problem index", ProblemPages.RefreshCommand),
+        ("study views, blind lists and progress", StudyPages.RefreshCommand),
+        ("machine-readable knowledge model", KnowledgeExport.RefreshCommand),
+        ("full test suite", "dotnet test DSA.slnx"),
+    ];
+
+    private static readonly IReadOnlyList<(string Topic, string Route)> QuickRoutes =
+    [
+        ("a rule, law or invariant", "[ARCHITECTURE.md](ARCHITECTURE.md) (section map: [ARCHITECTURE-REFERENCE.md](ARCHITECTURE-REFERENCE.md))"),
+        ("why a rule exists or how it changed", "[ARCHITECTURE-HISTORY.md](ARCHITECTURE-HISTORY.md) and [ARCHITECTURE-RATIONALE.md](ARCHITECTURE-RATIONALE.md)"),
+        ("measurements or generated-code evidence", "[ARCHITECTURE-EVIDENCE.md](ARCHITECTURE-EVIDENCE.md) and [measurement evidence](DSAExperimentation.Learning/Generated/Evidence/README.md)"),
+        ("a representation decision", "[ARCHITECTURE-REPRESENTATIONS.md](ARCHITECTURE-REPRESENTATIONS.md)"),
+        ("a worked example", "[ARCHITECTURE-EXAMPLES.md](ARCHITECTURE-EXAMPLES.md)"),
+        ("current work, questions or item ids", "[IMPROVEMENT-WORKLIST.md](IMPROVEMENT-WORKLIST.md) (index: [IMPROVEMENT-WORKLIST-REFERENCE.md](IMPROVEMENT-WORKLIST-REFERENCE.md))"),
+        ("a problem to study", "[problem index](DSAExperimentation.Learning/Generated/Problems/README.md)"),
+        ("a concept to study", "[concept index](DSAExperimentation.Learning/Generated/README.md)"),
+        ("machine-readable graph and concepts", "[knowledge-model.json](DSAExperimentation.Learning/Generated/knowledge-model.json)"),
+        ("machine-readable documentation map", "[DOCUMENTATION-INDEX.json](DOCUMENTATION-INDEX.json)"),
     ];
 
     private static readonly IReadOnlyList<(string File, string Role, string Purpose)> EntryDocuments =
@@ -124,7 +152,21 @@ internal static class ReferenceDocuments
             .Append('\n').Append('\n');
 
         AppendDocuments(text, root, EntryDocuments, generatedLineCounts);
-        text.Append("## Citation and navigation rules").Append('\n').Append('\n');
+        text.Append("## Quick routes").Append('\n').Append('\n');
+
+        foreach (var (topic, route) in QuickRoutes)
+        {
+            text.Append("- For ").Append(topic).Append(": ").Append(route).Append('.').Append('\n');
+        }
+
+        text.Append('\n').Append("## Regeneration commands").Append('\n').Append('\n');
+
+        foreach (var (task, command) in RegenerationCommands)
+        {
+            text.Append("- ").Append(task).Append(": `").Append(command).Append('`').Append('\n');
+        }
+
+        text.Append('\n').Append("## Citation and navigation rules").Append('\n').Append('\n');
         text.Append("- Architectural section numbers (`§17.9`, `ARCHITECTURE 21.4`) are stable; ")
             .Append("[ARCHITECTURE-REFERENCE.md](ARCHITECTURE-REFERENCE.md) maps each number to every document carrying it.")
             .Append('\n');
@@ -383,7 +425,8 @@ internal static class ReferenceDocuments
             ActiveItems: [.. ItemsIn(root, "IMPROVEMENT-WORKLIST.md").Select(item => new WorklistItemEntry(
                 item.Id, item.Label, "IMPROVEMENT-WORKLIST.md", item.Line))],
             HistoricalItems: [.. ItemsIn(root, "IMPROVEMENT-WORKLIST-HISTORY.md").Select(item => new WorklistItemEntry(
-                item.Id, item.Label, "IMPROVEMENT-WORKLIST-HISTORY.md", item.Line))]);
+                item.Id, item.Label, "IMPROVEMENT-WORKLIST-HISTORY.md", item.Line))],
+            Commands: [.. RegenerationCommands.Select(command => new CommandEntry(command.Task, command.Command))]);
 
         return JsonSerializer.Serialize(model, JsonOptions).Replace("\r\n", "\n", StringComparison.Ordinal) + "\n";
     }
@@ -418,7 +461,8 @@ internal static class ReferenceDocuments
         IReadOnlyList<DocumentEntry> Documents,
         IReadOnlyList<SectionEntry> Sections,
         IReadOnlyList<WorklistItemEntry> ActiveItems,
-        IReadOnlyList<WorklistItemEntry> HistoricalItems);
+        IReadOnlyList<WorklistItemEntry> HistoricalItems,
+        IReadOnlyList<CommandEntry> Commands);
 
     private sealed record DocumentEntry(
         string Path,
@@ -437,6 +481,8 @@ internal static class ReferenceDocuments
         string Anchor);
 
     private sealed record WorklistItemEntry(string Id, string Label, string Path, int Line);
+
+    private sealed record CommandEntry(string Task, string Command);
 
     private static int LineCount(string content) =>
         content.Count(character => character == '\n');

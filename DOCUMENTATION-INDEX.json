@@ -7370,5 +7370,35 @@
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 12736
     }
+  ],
+  "commands": [
+    {
+      "task": "repository documentation references and index",
+      "command": "dotnet run --project DSAExperimentation.Learning -- docs"
+    },
+    {
+      "task": "derived relationship index",
+      "command": "dotnet run --project DSAExperimentation.Learning -- index"
+    },
+    {
+      "task": "concept pages, evidence, coverage and matrices",
+      "command": "dotnet run --project DSAExperimentation.Learning -- pages"
+    },
+    {
+      "task": "problem pages and the problem index",
+      "command": "dotnet run --project DSAExperimentation.Learning -- problems"
+    },
+    {
+      "task": "study views, blind lists and progress",
+      "command": "dotnet run --project DSAExperimentation.Learning -- study"
+    },
+    {
+      "task": "machine-readable knowledge model",
+      "command": "dotnet run --project DSAExperimentation.Learning -- export"
+    },
+    {
+      "task": "full test suite",
+      "command": "dotnet test DSA.slnx"
+    }
   ]
 }

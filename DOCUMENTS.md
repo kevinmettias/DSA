@@ -8,7 +8,7 @@ you need; the generated indexes join the authored documents without replacing th
 ## Documents
 
 - [README.md](README.md) — Repository front door: the library idea, problem corpus, layout and try-it commands (176 lines).
-- [DOCUMENTATION-INDEX.json](DOCUMENTATION-INDEX.json) — Machine-readable document index: documents, headings, stable sections and work-item ids (7374 lines).
+- [DOCUMENTATION-INDEX.json](DOCUMENTATION-INDEX.json) — Machine-readable document index: documents, headings, stable sections and work-item ids (7404 lines).
 - [ARCHITECTURE-REFERENCE.md](ARCHITECTURE-REFERENCE.md) — Generated architecture index: every architecture heading and its companion document (399 lines).
 - [ARCHITECTURE.md](ARCHITECTURE.md) — Active rules: the architectural rules in force, with stable section numbers (3053 lines).
 - [ARCHITECTURE-RATIONALE.md](ARCHITECTURE-RATIONALE.md) — Rationale: detailed operational notes, migration status and case studies (551 lines).
@@ -29,6 +29,29 @@ you need; the generated indexes join the authored documents without replacing th
 - [DSAExperimentation.Learning/Generated/Specializations/Matrices.md](DSAExperimentation.Learning/Generated/Specializations/Matrices.md) — Specialization matrices: representation-by-algorithm experiment matrices (209 lines).
 - [DSAExperimentation.Learning/Generated/Study/README.md](DSAExperimentation.Learning/Generated/Study/README.md) — Study views: study paths, blind lists, keys and progress (35 lines).
 - [DSAExperimentation.Learning/Generated/knowledge-model.json](DSAExperimentation.Learning/Generated/knowledge-model.json) — Machine-readable knowledge model: concepts, relationships, specializations and invariant assurances for external tools (158651 lines).
+
+## Quick routes
+
+- For a rule, law or invariant: [ARCHITECTURE.md](ARCHITECTURE.md) (section map: [ARCHITECTURE-REFERENCE.md](ARCHITECTURE-REFERENCE.md)).
+- For why a rule exists or how it changed: [ARCHITECTURE-HISTORY.md](ARCHITECTURE-HISTORY.md) and [ARCHITECTURE-RATIONALE.md](ARCHITECTURE-RATIONALE.md).
+- For measurements or generated-code evidence: [ARCHITECTURE-EVIDENCE.md](ARCHITECTURE-EVIDENCE.md) and [measurement evidence](DSAExperimentation.Learning/Generated/Evidence/README.md).
+- For a representation decision: [ARCHITECTURE-REPRESENTATIONS.md](ARCHITECTURE-REPRESENTATIONS.md).
+- For a worked example: [ARCHITECTURE-EXAMPLES.md](ARCHITECTURE-EXAMPLES.md).
+- For current work, questions or item ids: [IMPROVEMENT-WORKLIST.md](IMPROVEMENT-WORKLIST.md) (index: [IMPROVEMENT-WORKLIST-REFERENCE.md](IMPROVEMENT-WORKLIST-REFERENCE.md)).
+- For a problem to study: [problem index](DSAExperimentation.Learning/Generated/Problems/README.md).
+- For a concept to study: [concept index](DSAExperimentation.Learning/Generated/README.md).
+- For machine-readable graph and concepts: [knowledge-model.json](DSAExperimentation.Learning/Generated/knowledge-model.json).
+- For machine-readable documentation map: [DOCUMENTATION-INDEX.json](DOCUMENTATION-INDEX.json).
+
+## Regeneration commands
+
+- repository documentation references and index: `dotnet run --project DSAExperimentation.Learning -- docs`
+- derived relationship index: `dotnet run --project DSAExperimentation.Learning -- index`
+- concept pages, evidence, coverage and matrices: `dotnet run --project DSAExperimentation.Learning -- pages`
+- problem pages and the problem index: `dotnet run --project DSAExperimentation.Learning -- problems`
+- study views, blind lists and progress: `dotnet run --project DSAExperimentation.Learning -- study`
+- machine-readable knowledge model: `dotnet run --project DSAExperimentation.Learning -- export`
+- full test suite: `dotnet test DSA.slnx`
 
 ## Citation and navigation rules
 

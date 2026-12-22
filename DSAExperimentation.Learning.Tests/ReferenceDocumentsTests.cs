@@ -161,6 +161,19 @@ public sealed class ReferenceDocumentsTests
             && section.GetProperty("path").GetString() == "ARCHITECTURE-RATIONALE.md");
         Assert.Contains(entry.GetProperty("activeItems").EnumerateArray(), item => item.GetProperty("id").GetString() == "L1");
         Assert.Contains(entry.GetProperty("historicalItems").EnumerateArray(), item => item.GetProperty("id").GetString() == "P0.1");
+        Assert.Contains(entry.GetProperty("commands").EnumerateArray(), command => command.GetProperty("command").GetString() == ReferenceDocuments.RefreshCommand);
+    }
+
+    [Fact]
+    public void DocumentsReference_ListsQuickRoutesAndRegenerationCommands()
+    {
+        var documents = Normalized(ReferenceDocuments.DocumentsReference(TestRepository.Root()));
+
+        Assert.Contains("## Quick routes", documents, StringComparison.Ordinal);
+        Assert.Contains("For a rule, law or invariant: [ARCHITECTURE.md](ARCHITECTURE.md)", documents, StringComparison.Ordinal);
+        Assert.Contains("## Regeneration commands", documents, StringComparison.Ordinal);
+        Assert.Contains($"- repository documentation references and index: `{ReferenceDocuments.RefreshCommand}`", documents, StringComparison.Ordinal);
+        Assert.Contains("- full test suite: `dotnet test DSA.slnx`", documents, StringComparison.Ordinal);
     }
 
     [Fact]
