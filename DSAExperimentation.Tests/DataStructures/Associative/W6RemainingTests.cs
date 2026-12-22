@@ -1,0 +1,81 @@
+using DSAExperimentation.DataStructures.Associative.Spatial;
+using DSAExperimentation.DataStructures.Graphs.Dags.Trees;
+using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps;
+
+namespace DSAExperimentation.Tests.DataStructures.Associative;
+
+// W6 remaining structures: Fibonacci heap decreases and extracts in heap order with instrumented
+// link/cut counts; B-tree lookups/range queries match a sorted baseline and node sizes stay bounded;
+// BVH and R-tree queries match a dense box-overlap scan.
+public sealed class W6RemainingTests
+{
+    [Fact]
+    public void FibonacciHeap_DecreaseKeyAndExtractMinStayInOrder()
+    {
+        var heap = new FibonacciHeap<int, string>();
+        var nodes = new List<FibonacciHeap<int, string>.Node>();
+
+        for (var key = 20; key >= 1; key -= 2)
+        {
+            nodes.Add(heap.Add(key, $"v{key}"));
+        }
+
+        heap.DecreaseKey(nodes[^1], -5);
+        heap.DecreaseKey(nodes[^2], 0);
+        var extracted = new List<int>();
+
+        while (heap.TryExtractMin(out var key, out _))
+        {
+            extracted.Add(key);
+        }
+
+        Assert.Equal(extracted.Order(), extracted);
+        Assert.Equal(-5, extracted[0]);
+        Assert.Equal(0, extracted[1]);
+        Assert.True(heap.LinkCount + heap.CutCount <= 4 * (nodes.Count * 2));
+    }
+
+    [Fact]
+    public void BTreeMap_MatchesSortedRangeAndBoundedNodes()
+    {
+        var map = new BTreeMap<int, int>(3);
+
+        for (var value = 0; value < 40; value++)
+        {
+            map.Set((value * 17) % 41, value);
+        }
+
+        map.Set(10, 999);
+        Assert.True(map.TryGetValue(10, out var updated));
+        Assert.Equal(999, updated);
+        Assert.True(map.MaximumKeysInNode <= 5);
+        Assert.Equal(
+            Enumerable.Range(10, 11).ToArray(),
+            map.Range(10, 20).Select(pair => pair.Key).ToArray());
+    }
+
+    [Fact]
+    public void BvhAndRTree_MatchDenseBoxOverlapBaseline()
+    {
+        (Aabb Box, int Item)[] entries =
+        [
+            (new Aabb(0, 0, 2, 2), 0),
+            (new Aabb(1, 1, 3, 3), 1),
+            (new Aabb(4, 4, 5, 5), 2),
+            (new Aabb(-1, 2, 1, 4), 3),
+        ];
+        var bvh = new BoundingVolumeHierarchy<int>(entries);
+        var rtree = new RTree<int>();
+
+        foreach (var entry in entries)
+        {
+            rtree.Insert(entry.Box, entry.Item);
+        }
+
+        Aabb query = new(0.5, 0.5, 2.5, 2.5);
+        var expected = entries.Where(entry => entry.Box.Intersects(query)).Select(entry => entry.Item).Order().ToArray();
+
+        Assert.Equal(expected, bvh.Query(query).Order().ToArray());
+        Assert.Equal(expected, rtree.Query(query).Order().ToArray());
+    }
+}
