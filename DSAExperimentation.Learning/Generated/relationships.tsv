@@ -4481,6 +4481,11 @@ DSAExperimentation.Domain.Mathematics.Constraints.PairwiseAllDifferent`1	impleme
 DSAExperimentation.Domain.Mathematics.Constraints.PairwiseMaximumMultiplicity`1	implements	DSAExperimentation.Domain.Mathematics.Constraints.IMaximumMultiplicity`1	Declared	declaration: implemented interface
 DSAExperimentation.Domain.Mathematics.Constraints.SortedAllDifferent`1	implements	DSAExperimentation.Domain.Mathematics.Constraints.IAllDifferent`1	Declared	declaration: implemented interface
 DSAExperimentation.Domain.Mathematics.Constraints.SortedMaximumMultiplicity`1	implements	DSAExperimentation.Domain.Mathematics.Constraints.IMaximumMultiplicity`1	Declared	declaration: implemented interface
+DSAExperimentation.Domain.Mathematics.Economics.PriceLevelLattice	implements	DSAExperimentation.Domain.Mathematics.Algebra.Lattices.ICompleteLattice`1	Declared	declaration: implemented interface
+DSAExperimentation.Domain.Mathematics.Economics.PriceLevelLattice	implements	DSAExperimentation.Domain.Mathematics.Algebra.Lattices.ILattice`1	Declared	declaration: implemented interface
+DSAExperimentation.Domain.Mathematics.Economics.QuadraticProductionCost	implements	DSAExperimentation.Domain.Mathematics.Convexity.IConvexFunction`1	Declared	declaration: implemented interface
+DSAExperimentation.Domain.Mathematics.Economics.UtilityPreference`1	implements	DSAExperimentation.Domain.Mathematics.Economics.IPreference`1	Declared	declaration: implemented interface
+DSAExperimentation.Domain.Mathematics.Economics.WalrasianPriceMap	implements	DSAExperimentation.Domain.Mathematics.Algebra.Lattices.IMonotoneMap`1	Declared	declaration: implemented interface
 DSAExperimentation.Domain.Mathematics.GameTheory.IAlternatingGame`2	implements	DSAExperimentation.Domain.Mathematics.GameTheory.ITransition`1	Declared	declaration: implemented interface
 DSAExperimentation.Domain.Mathematics.GameTheory.IGameGraph`1	implements	DSAExperimentation.Domain.Mathematics.GameTheory.ITransition`1	Declared	declaration: implemented interface
 DSAExperimentation.Domain.Mathematics.GameTheory.IImpartialGame`1	implements	DSAExperimentation.Domain.Mathematics.GameTheory.ITransition`1	Declared	declaration: implemented interface

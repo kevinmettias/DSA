@@ -31703,6 +31703,41 @@
       "source": "declaration: implemented interface"
     },
     {
+      "from": "DSAExperimentation.Domain.Mathematics.Economics.PriceLevelLattice",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Lattices.ICompleteLattice\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Economics.PriceLevelLattice",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Lattices.ILattice\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Economics.QuadraticProductionCost",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Convexity.IConvexFunction\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Economics.UtilityPreference\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Economics.IPreference\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Economics.WalrasianPriceMap",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Lattices.IMonotoneMap\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
       "from": "DSAExperimentation.Domain.Mathematics.GameTheory.IAlternatingGame\u00602",
       "kind": "implements",
       "to": "DSAExperimentation.Domain.Mathematics.GameTheory.ITransition\u00601",
