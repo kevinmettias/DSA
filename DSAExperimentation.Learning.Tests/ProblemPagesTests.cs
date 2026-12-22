@@ -275,6 +275,7 @@ public sealed partial class ProblemPagesTests
         var markers = new Dictionary<string, string>
         {
             ["Candidate dominance on a sliding window over arrival order"] = @"Deque|Monotonic|SlidingWindow",
+            ["Monotonic-stack span resolution over arrival order"] = @"Stack|Monotonic|NearestBoundary",
             ["Suffix indexing over one text or a collection of words"] = @"Suffix|Trie",
             ["Running prefix-state accumulation and difference scanning"] = @"Prefix|Balance|Depth|Debt|Diff|Parity|Counter|Cumulative",
             ["Prefix-difference range queries over group-valued sequences"] = @"Prefix|Difference|Fenwick",
