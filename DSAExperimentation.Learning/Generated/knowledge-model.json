@@ -31969,6 +31969,41 @@
       "source": "declaration: implemented interface"
     },
     {
+      "from": "DSAExperimentation.Domain.Mathematics.Geometry.AffinePlaneF2",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Geometry.IAffineSpace\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Geometry.FanoProjectivePlane",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Geometry.IIncidenceStructure\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Geometry.FanoProjectivePlane",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Geometry.IProjectiveSpace\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Geometry.IProjectiveSpace\u00602",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Geometry.IIncidenceStructure\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Geometry.SymplecticPlane",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Geometry.ISymplecticVectorSpace\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
       "from": "DSAExperimentation.Domain.Mathematics.Lattices.GridDirections",
       "kind": "requires",
       "to": "DSAExperimentation.Domain.Mathematics.Lattices.GridDirections\u002BIReach",
