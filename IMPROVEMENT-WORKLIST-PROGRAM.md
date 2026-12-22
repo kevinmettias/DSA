@@ -4357,6 +4357,26 @@ confirmed empty by name in the library before being recorded. The families, in p
     hosts); reimplement the merge, bitwise, or window machinery (compose them); conflate columnar
     encodings (structural) with W19's entropy coding (statistical).
 
+- **W24. Curve and surface mathematics — Bézier/de Casteljau, B-splines, barycentric coordinates, and implicit surfaces.**
+  - Change: add the curve/surface half of the math graphics runs on, beside `ConvexHull`/`Delaunay`/W16.
+    Bézier curves — a control polygon plus the Bernstein basis, evaluated by de Casteljau (a
+    linear-interpolation recurrence), with the convex-hull property tying the curve to its control
+    polygon's hull; B-splines and subdivision surfaces (Catmull–Clark, Loop) — the mesh-refinement
+    stencils; barycentric coordinates — a point in a simplex as a convex combination of its vertices, the
+    linear algebra behind every triangle query; and implicit surfaces — signed distance functions (a
+    surface as a scalar field's zero set) and marching cubes (the combinatorial grid extraction over
+    `Grids`).
+  - Territory: `Algorithms/Geometry/` (beside `ConvexHull`/`Delaunay`), composing the convex hull, the
+    grids, and the polynomial (Bernstein) content; the homogeneous-coordinate form composes U28's
+    projective geometry.
+  - Done when: de Casteljau's curve lies in its control polygon's convex hull and a mutation that breaks
+    the interpolation is killed; a subdivision surface refines a mesh by the stencil and a mutation that
+    misapplies it is killed; barycentric coordinates sum to one and reproduce the vertices on the corners;
+    marching cubes extracts the expected surface from a small scalar field and a mutation that breaks the
+    case table is killed.
+  - Must not: build a renderer or a mesh pipeline (those are hosts); reimplement `ConvexHull` or the grid
+    (compose them); claim a Bézier/B-spline fact beyond the finite/computable witnesses.
+
 Secondary candidates from the same survey, lower priority and not itemized: context-free parsing (CYK,
 Earley) beside the existing regular-language automata (U25); graph coloring / register allocation
 (Chaitin) as a canonical NP-hard problem; forward error correction (Reed-Solomon, and beyond it
