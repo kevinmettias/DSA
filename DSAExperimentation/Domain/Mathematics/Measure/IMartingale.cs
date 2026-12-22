@@ -1,4 +1,4 @@
-namespace DSAExperimentation.Domain.Mathematics.Probability;
+namespace DSAExperimentation.Domain.Mathematics.Measure;
 
 // A finite-horizon martingale process over a filtration: ValueAt(time, atom) gives the process value
 // on that history, and the martingale law is E[X_{t+1} | F_t] = X_t on every history atom. The law is

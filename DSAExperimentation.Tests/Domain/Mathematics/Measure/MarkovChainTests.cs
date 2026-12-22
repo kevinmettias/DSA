@@ -1,7 +1,7 @@
 using DSAExperimentation.Domain.Mathematics.Algebra.Semirings;
-using DSAExperimentation.Domain.Mathematics.Probability;
+using DSAExperimentation.Domain.Mathematics.Measure;
 
-namespace DSAExperimentation.Tests.Domain.Mathematics.Probability;
+namespace DSAExperimentation.Tests.Domain.Mathematics.Measure;
 
 // The Markov-chain engines over a real semiring: the two-state chain with a 1/2 and 1 rows
 // converges to stationary [2/3, 1/3], and an absorbing two-state chain puts 1/2 of state 1's mass

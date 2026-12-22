@@ -1,6 +1,6 @@
-using DSAExperimentation.Domain.Mathematics.Probability;
+using DSAExperimentation.Domain.Mathematics.Measure;
 
-namespace DSAExperimentation.Tests.Domain.Mathematics.Probability;
+namespace DSAExperimentation.Tests.Domain.Mathematics.Measure;
 
 // A Bernoulli experiment over p in {1/4, 1/2, 3/4}: MLE on sample [1,1] picks 3/4, the sum statistic
 // is sufficient while the first observation is not, a likelihood-ratio statistic separates the

@@ -1,5 +1,5 @@
 using DSAExperimentation.Domain.Mathematics.Relation;
-using DSAExperimentation.Domain.Mathematics.Probability;
+using DSAExperimentation.Domain.Mathematics.Measure;
 
 namespace DSAExperimentation.Domain.Mathematics.Measure;
 

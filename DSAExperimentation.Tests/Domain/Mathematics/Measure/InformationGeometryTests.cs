@@ -1,6 +1,6 @@
-using DSAExperimentation.Domain.Mathematics.Probability;
+using DSAExperimentation.Domain.Mathematics.Measure;
 
-namespace DSAExperimentation.Tests.Domain.Mathematics.Probability;
+namespace DSAExperimentation.Tests.Domain.Mathematics.Measure;
 
 // Finite information geometry over the Bernoulli family and finite distributions: KL divergence
 // matches its binary-entropy computation, the Bernoulli Fisher matrix is p(1-p) in the natural

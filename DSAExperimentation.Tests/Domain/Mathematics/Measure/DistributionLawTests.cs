@@ -1,6 +1,6 @@
-using DSAExperimentation.Domain.Mathematics.Probability;
+using DSAExperimentation.Domain.Mathematics.Measure;
 
-namespace DSAExperimentation.Tests.Domain.Mathematics.Probability;
+namespace DSAExperimentation.Tests.Domain.Mathematics.Measure;
 
 // The finite-distribution laws and the two existing sampling engines over the same weights:
 // probabilities are nonnegative and normalize to one, event probabilities are additive, expectation

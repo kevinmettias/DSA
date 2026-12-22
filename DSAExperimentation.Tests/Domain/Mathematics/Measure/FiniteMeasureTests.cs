@@ -1,5 +1,4 @@
 using DSAExperimentation.Domain.Mathematics.Measure;
-using DSAExperimentation.Domain.Mathematics.Probability;
 
 namespace DSAExperimentation.Tests.Domain.Mathematics.Measure;
 

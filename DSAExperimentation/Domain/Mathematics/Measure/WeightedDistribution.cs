@@ -1,4 +1,4 @@
-namespace DSAExperimentation.Domain.Mathematics.Probability;
+namespace DSAExperimentation.Domain.Mathematics.Measure;
 
 // A finite distribution built from outcomes and nonnegative integer weights: probability i is
 // weight_i / sum(weights), the integer weights themselves are what AliasSampler and

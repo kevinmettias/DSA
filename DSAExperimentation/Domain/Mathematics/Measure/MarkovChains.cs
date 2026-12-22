@@ -1,6 +1,6 @@
 using DSAExperimentation.Domain.Mathematics.Algebra.Semirings;
 
-namespace DSAExperimentation.Domain.Mathematics.Probability;
+namespace DSAExperimentation.Domain.Mathematics.Measure;
 
 // Vector and absorption computations over a finite Markov chain using only its semiring's Add and
 // Multiply: Step applies one transition matrix row by row, Stationary iterates a starting

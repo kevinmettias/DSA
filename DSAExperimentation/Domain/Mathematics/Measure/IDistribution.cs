@@ -1,4 +1,4 @@
-namespace DSAExperimentation.Domain.Mathematics.Probability;
+namespace DSAExperimentation.Domain.Mathematics.Measure;
 
 // A finite discrete probability distribution: a nonempty finite outcome set with nonnegative
 // probabilities summing to one. It exposes the measure of one outcome or an event, its expectation

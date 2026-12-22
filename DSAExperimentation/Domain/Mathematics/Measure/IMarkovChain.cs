@@ -1,6 +1,6 @@
 using DSAExperimentation.Domain.Mathematics.Algebra.Semirings;
 
-namespace DSAExperimentation.Domain.Mathematics.Probability;
+namespace DSAExperimentation.Domain.Mathematics.Measure;
 
 // A finite-state Markov chain whose transition entries live in a semiring witness: StateCount
 // states, and Transition(from, to) is the entry of one row of the transition matrix. Over the real

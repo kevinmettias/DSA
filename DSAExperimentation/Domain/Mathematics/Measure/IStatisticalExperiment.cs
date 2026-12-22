@@ -1,4 +1,4 @@
-namespace DSAExperimentation.Domain.Mathematics.Probability;
+namespace DSAExperimentation.Domain.Mathematics.Measure;
 
 // A finite statistical experiment: a finite parameter family with one finite outcome distribution per
 // parameter and an integer loss for comparing an estimate with the truth. Inference engines consume

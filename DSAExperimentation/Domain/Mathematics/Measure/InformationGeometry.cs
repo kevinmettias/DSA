@@ -1,4 +1,4 @@
-namespace DSAExperimentation.Domain.Mathematics.Probability;
+namespace DSAExperimentation.Domain.Mathematics.Measure;
 
 // The finite information-geometry core: KL divergence between two finite distributions, the
 // Bernoulli exponential family's log-partition and Fisher information matrix, and the Shannon and

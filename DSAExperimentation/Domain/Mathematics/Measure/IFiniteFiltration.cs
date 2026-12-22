@@ -1,4 +1,4 @@
-namespace DSAExperimentation.Domain.Mathematics.Probability;
+namespace DSAExperimentation.Domain.Mathematics.Measure;
 
 // A finite-horizon filtration as a rooted probability tree: TimeCount observation times, a root
 // history at time 0, each history's child histories at the next time, and a conditional probability

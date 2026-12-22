@@ -1,6 +1,6 @@
 using DSAExperimentation.DataStructures.Associative;
 
-namespace DSAExperimentation.Domain.Mathematics.Probability;
+namespace DSAExperimentation.Domain.Mathematics.Measure;
 
 /// <summary>The risk vector of one decision rule under two truth parameters.</summary>
 /// <param name="RuleIndex">The rule's index in the candidate list.</param>
