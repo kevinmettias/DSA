@@ -540,6 +540,33 @@ public sealed partial class ProblemPagesTests
     }
 
     [Fact]
+    public void ReachedConceptsWithoutDirectProblems_PointToRelatedConceptsWithProblems()
+    {
+        var findings = new List<string>();
+
+        foreach (var page in ConceptPages.Render().Where(page => page.RelativePath.Contains($"{Path.DirectorySeparatorChar}Concepts{Path.DirectorySeparatorChar}", StringComparison.Ordinal)))
+        {
+            if (!Regex.IsMatch(page.Content, @"reached by [1-9]\d* enrolled strategies"))
+            {
+                continue;
+            }
+
+            if (!page.Content.Contains("## Problems\n\n- none", StringComparison.Ordinal)
+                && !page.Content.Contains("## Problems\r\n\r\n- none", StringComparison.Ordinal))
+            {
+                continue;
+            }
+
+            if (!page.Content.Contains("problems are grouped under related concepts:", StringComparison.Ordinal))
+            {
+                findings.Add(page.RelativePath);
+            }
+        }
+
+        Assert.True(findings.Count == 0, $"Reached concepts with no problem pointer: {string.Join(", ", findings)}.");
+    }
+
+    [Fact]
     public void MemoizedRecurrenceAndPrefixKeyIndex_Pages_ListTheirCuratedProblems()
     {
         var pages = ConceptPages.Render()

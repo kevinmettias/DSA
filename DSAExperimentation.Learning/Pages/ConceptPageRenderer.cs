@@ -35,7 +35,7 @@ internal static class ConceptPageRenderer
         AppendImplementations(text, page.Implementations);
         AppendExperiments(text, page.Experiments);
         AppendEvidence(text, page.Evidence);
-        AppendApplications(text, page.Applications);
+        AppendApplications(text, page.Applications, page.RelatedProblems);
         AppendProposed(text, page.Proposed, page.Title);
 
         return text.ToString();
@@ -301,13 +301,33 @@ internal static class ConceptPageRenderer
         text.Append(LearningConstants.LineFeed);
     }
 
-    private static void AppendApplications(StringBuilder text, IReadOnlyList<VariationApplications> applications)
+    private static void AppendApplications(
+        StringBuilder text,
+        IReadOnlyList<VariationApplications> applications,
+        IReadOnlyList<RelatedProblemsView> relatedProblems)
     {
         text.Append("## Problems").Append(LearningConstants.LineFeed).Append(LearningConstants.LineFeed);
 
         if (applications.Count == 0)
         {
-            AppendNone(text);
+            if (relatedProblems.Count == 0)
+            {
+                AppendNone(text);
+                return;
+            }
+
+            text.Append("No strategy reduces directly to this concept; problems are grouped under related concepts:")
+                .Append(LearningConstants.LineFeed).Append(LearningConstants.LineFeed);
+
+            foreach (var related in relatedProblems)
+            {
+                text.Append("- [").Append(related.Title).Append("](")
+                    .Append(ConceptPages.ConceptLinkTo(related.Type)).Append(") — ")
+                    .Append(related.ProblemCount).Append(" problems")
+                    .Append(LearningConstants.LineFeed);
+            }
+
+            text.Append(LearningConstants.LineFeed);
             return;
         }
 

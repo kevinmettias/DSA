@@ -98,6 +98,21 @@ public sealed partial class ConceptPageRendererTests
         AssertRendered("`Example.Type` — reached by 5 enrolled strategies (derived)");
 
     [Fact]
+    public void AConceptWithNoDirectProblems_LinksRelatedConceptsWhereProblemsAreGrouped()
+    {
+        var rendered = ConceptPageRenderer.Render(
+            FixturePage() with
+            {
+                Applications = [],
+                RelatedProblems = [new RelatedProblemsView(typeof(SpecializedProbeConcept), "Related probe concept", 3)],
+            },
+            RefreshCommand);
+
+        Assert.Contains("No strategy reduces directly to this concept; problems are grouped under related concepts:", rendered, StringComparison.Ordinal);
+        Assert.Contains("- [Related probe concept](SpecializedProbeConcept.md) — 3 problems", rendered, StringComparison.Ordinal);
+    }
+
+    [Fact]
     public void AProposedApplication_IsRenderedApartAndSaysItIsNotImplemented() =>
         AssertRendered(
             "**[Proposed problem](https://example.test/problems/proposed-problem/)** (`proposed-problem`) — not implemented; would apply Page fixture concept / First variation");

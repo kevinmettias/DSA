@@ -9,6 +9,8 @@ namespace DSAExperimentation.Learning.Pages;
 // grouped by variation. The
 // renderer takes this data, so a fixture can prove the writer's rules without a concept that lacks
 // prose or a benchmark that never ran.
+internal sealed record RelatedProblemsView(Type Type, string Title, int ProblemCount);
+
 internal sealed record ConceptPage
 {
     public required string Title { get; init; }
@@ -30,6 +32,8 @@ internal sealed record ConceptPage
     public IReadOnlyList<EvidenceClassReport> Evidence { get; init; } = [];
 
     public required IReadOnlyList<VariationApplications> Applications { get; init; }
+
+    public IReadOnlyList<RelatedProblemsView> RelatedProblems { get; init; } = [];
 
     public required IReadOnlyList<ProposedApplication> Proposed { get; init; }
 }

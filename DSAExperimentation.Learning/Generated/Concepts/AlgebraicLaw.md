@@ -166,7 +166,9 @@ strategies whose code reaches it, or both.
 
 ## Problems
 
-- none
+No strategy reduces directly to this concept; problems are grouped under related concepts:
+
+- [Range aggregation](RangeAggregation.md) — 68 problems
 
 ## Proposed applications
 

@@ -410,7 +410,10 @@ strategies whose code reaches it, or both.
 
 ## Problems
 
-- none
+No strategy reduces directly to this concept; problems are grouped under related concepts:
+
+- [Memoized recurrence](MemoizedRecurrence.md) — 176 problems
+- [Tree fold](TreeFold.md) — 29 problems
 
 ## Proposed applications
 

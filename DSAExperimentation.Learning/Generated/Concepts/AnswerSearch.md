@@ -205,7 +205,9 @@ strategies whose code reaches it, or both.
 
 ## Problems
 
-- none
+No strategy reduces directly to this concept; problems are grouped under related concepts:
+
+- [Monotone boundary search](MonotoneBoundarySearch.md) — 56 problems
 
 ## Proposed applications
 

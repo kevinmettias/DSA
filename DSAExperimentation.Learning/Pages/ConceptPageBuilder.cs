@@ -23,21 +23,49 @@ internal static class ConceptPageBuilder
         var documentPath = ConceptDocuments.PathOf(conceptType, conceptsDirectory);
         var document = File.ReadAllText(documentPath);
         var specializations = SpecializationsOf(conceptType, conceptsDirectory);
+        var related = RelatedOf(conceptType);
+        var applications = ConceptApplications.Of(conceptType);
 
         return new ConceptPage
         {
             Title = ConceptSet.InstanceOf(conceptType).Title,
             Families = ConceptSet.InstanceOf(conceptType).Families,
             AuthoredSections = ConceptSections.BodiesOf(document),
-            Related = RelatedOf(conceptType),
+            Related = related,
             Specializations = specializations,
             Contracts = ContractsOf(conceptType, index),
             Implementations = ImplementationsOf(conceptType, specializations, index),
             Experiments = ExperimentsOf(specializations, index, measurements),
             Evidence = EvidenceOf(specializations, measurements),
-            Applications = ConceptApplications.Of(conceptType),
+            Applications = applications,
+            RelatedProblems = RelatedProblemsOf(conceptType, related, applications),
             Proposed = ProposedOf(conceptType),
         };
+    }
+
+    private static IReadOnlyList<RelatedProblemsView> RelatedProblemsOf(
+        Type conceptType,
+        IReadOnlyList<RelatedConcept> related,
+        IReadOnlyList<VariationApplications> applications)
+    {
+        if (applications.Count > 0)
+        {
+            return [];
+        }
+
+        return
+        [
+            .. related
+                .Select(relationship => relationship.FromType == conceptType ? relationship.ToType : relationship.FromType)
+                .Distinct()
+                .Select(type => (Type: type, Applications: ConceptApplications.Of(type)))
+                .Where(entry => entry.Applications.Count > 0)
+                .Select(entry => new RelatedProblemsView(
+                    entry.Type,
+                    ConceptSet.InstanceOf(entry.Type).Title,
+                    entry.Applications.Sum(group => group.Problems.Count)))
+                .OrderBy(view => view.Title, StringComparer.Ordinal),
+        ];
     }
 
     private static IReadOnlyList<SpecializationView> SpecializationsOf(Type conceptType, string conceptsDirectory) =>
