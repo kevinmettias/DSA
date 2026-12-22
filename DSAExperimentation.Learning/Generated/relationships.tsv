@@ -4374,6 +4374,11 @@ DSAExperimentation.Domain.Mathematics.Algebra.Groups.SymmetricGroupThreeAlgebra`
 DSAExperimentation.Domain.Mathematics.Algebra.Harmonic.FiniteFourier	requires	DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.IAbelianGroup`1	Declared	declaration: generic constraint
 DSAExperimentation.Domain.Mathematics.Algebra.Harmonic.FiniteFourier	requires	DSAExperimentation.Domain.Mathematics.Algebra.Rings.IField`1	Declared	declaration: generic constraint
 DSAExperimentation.Domain.Mathematics.Algebra.Homology.FiniteSimplicialComplex	implements	DSAExperimentation.Domain.Mathematics.Algebra.Homology.ISimplicialComplex	Declared	declaration: implemented interface
+DSAExperimentation.Domain.Mathematics.Algebra.Hopf.C2HopfAlgebra	implements	DSAExperimentation.Domain.Mathematics.Algebra.Hopf.IHopfAlgebra`2	Declared	declaration: implemented interface
+DSAExperimentation.Domain.Mathematics.Algebra.Hopf.C2HopfAlgebra	implements	DSAExperimentation.Domain.Mathematics.Algebra.Monoids.IMonoid`1	Declared	declaration: implemented interface
+DSAExperimentation.Domain.Mathematics.Algebra.Hopf.C2HopfAlgebra	implements	DSAExperimentation.Domain.Mathematics.Algebra.Monoids.ISemigroup`1	Declared	declaration: implemented interface
+DSAExperimentation.Domain.Mathematics.Algebra.Hopf.IHopfAlgebra`2	implements	DSAExperimentation.Domain.Mathematics.Algebra.Monoids.IMonoid`1	Declared	declaration: implemented interface
+DSAExperimentation.Domain.Mathematics.Algebra.Hopf.IHopfAlgebra`2	implements	DSAExperimentation.Domain.Mathematics.Algebra.Monoids.ISemigroup`1	Declared	declaration: implemented interface
 DSAExperimentation.Domain.Mathematics.Algebra.Lattices.IBooleanAlgebra`1	implements	DSAExperimentation.Domain.Mathematics.Algebra.Lattices.IDistributiveLattice`1	Declared	declaration: implemented interface
 DSAExperimentation.Domain.Mathematics.Algebra.Lattices.IBooleanAlgebra`1	implements	DSAExperimentation.Domain.Mathematics.Algebra.Lattices.ILattice`1	Declared	declaration: implemented interface
 DSAExperimentation.Domain.Mathematics.Algebra.Lattices.ICompleteLattice`1	implements	DSAExperimentation.Domain.Mathematics.Algebra.Lattices.ILattice`1	Declared	declaration: implemented interface
