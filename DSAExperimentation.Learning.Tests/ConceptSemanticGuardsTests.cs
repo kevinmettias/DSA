@@ -8,46 +8,67 @@ namespace DSAExperimentation.Learning.Tests;
 // must keep their declared mathematical kind rather than being flattened into refinement.
 public sealed class ConceptSemanticGuardsTests
 {
+    private static readonly Dictionary<Type, string[]> ConceptAnchors = new()
+    {
+        [typeof(CandidateDominance)] = ["dominate", "MonotonicDeque", "ParetoFrontier"],
+        [typeof(SuffixTextIndex)] = ["SuffixArray", "SuffixTree", "SuffixAutomaton"],
+        [typeof(PrefixDifference)] = ["inverse", "PrefixSums", "range"],
+        [typeof(MemoizedRecurrence)] = ["Memoizer", "DenseMemoizer", "Tabulation"],
+        [typeof(RangeAggregation)] = ["monoid", "FenwickTree", "SegmentTree"],
+        [typeof(MonotoneBoundarySearch)] = ["monotone", "predicate", "BinarySearch"],
+        [typeof(TreeFold)] = ["unique ancestry", "TreeFold"],
+        [typeof(DagFold)] = ["acyclic", "DagFold"],
+        [typeof(GraphFold)] = ["graph", "cycle"],
+        [typeof(BacktrackingSearch)] = ["undo", "partial assignment"],
+        [typeof(ExactCoverSearch)] = ["exact cover", "AlgorithmX"],
+        [typeof(PriorityQueue)] = ["priority", "heap"],
+        [typeof(BinaryHeap)] = ["heap"],
+        [typeof(FrontierExploration)] = ["frontier", "visited"],
+        [typeof(PartitionMaintenance)] = ["partition", "DisjointSet"],
+        [typeof(ReachabilityComponents)] = ["connected component"],
+        [typeof(MutualReachabilityComponents)] = ["strongly connected"],
+        [typeof(PrefixKeyIndex)] = ["trie", "prefix"],
+        [typeof(SlidingWindowMaintenance)] = ["window", "SlidingWindowSearch"],
+        [typeof(OrderedSet)] = ["ordered", "IOrderedSet"],
+        [typeof(AdversarialSearch)] = ["Negamax", "minimax"],
+        [typeof(RetrogradeAnalysis)] = ["retrograde", "draw"],
+        [typeof(ImpartialGameValue)] = ["Grundy", "nimber"],
+        [typeof(ShortestPathRelaxation)] = ["Dijkstra", "relax"],
+        [typeof(LowerBoundSearch)] = ["lower bound", "sorted"],
+        [typeof(AnswerSearch)] = ["integer range", "predicate"],
+        [typeof(BoundedOptimization)] = ["branch-and-bound", "bound"],
+        [typeof(AlgebraicLaw)] = ["associat", "identity"],
+        [typeof(ConstraintRule)] = ["constraint"],
+        [typeof(BinaryTreeFold)] = ["mathematical refinement", "BestPathAnywhere", "pure product fold"],
+        [typeof(BisectionSearch)] = ["sorted sequence", "midpoint", "O(log n)"],
+        [typeof(BoundedIntegerArithmetic)] = ["divisibility", "digit", "sieve"],
+        [typeof(CharacterSequenceScanning)] = ["character sequence", "cursor", "delimiter"],
+        [typeof(ComparisonSorting)] = ["sorted", "comparison", "O(n log n)"],
+        [typeof(GeometricComputation)] = ["distance", "cross-product", "coordinates"],
+        [typeof(GridTraversal)] = ["two-dimensional grid", "row", "column"],
+        [typeof(HashBackedLookup)] = ["hash set", "frequency map", "key"],
+        [typeof(LinearSequenceScan)] = ["finite sequence", "running state", "scan"],
+        [typeof(LinkedListTraversal)] = ["linked nodes", "cursors", "links"],
+        [typeof(PairCancellation)] = ["cancel", "balance", "candidate"],
+        [typeof(PrefixAccumulation)] = ["prefix totals", "balances", "prefix states"],
+        [typeof(RandomizedSampling)] = ["uniform", "rejection sampling", "equal probability"],
+        [typeof(SortedGreedySelection)] = ["sort candidates", "greedy", "exchange argument"],
+        [typeof(SortedTwoPointer)] = ["left and right cursors", "sorted sequence", "pointer"],
+        [typeof(StackCollisionResolution)] = ["stack", "collision", "surviving"],
+        [typeof(StateMachineSimulation)] = ["state", "transition", "simulation"],
+        [typeof(StatefulDataStructure)] = ["backing store", "operations", "state"],
+        [typeof(SuffixExtremumGreedy)] = ["suffix", "extremum", "greedy"],
+        [typeof(TreePathTraversal)] = ["root-to-node", "binary tree", "path"],
+        [typeof(TwoLargestBoundGain)] = ["two largest", "blocking", "gain"],
+    };
+
     [Fact]
     public void MajorConceptDocuments_RetainTheirDefiningMechanisms()
     {
         var conceptsFolder = Path.Combine(TestRepository.Root(), "DSAExperimentation.Learning", "Concepts");
-        var anchors = new Dictionary<Type, string[]>
-        {
-            [typeof(CandidateDominance)] = ["dominate", "MonotonicDeque", "ParetoFrontier"],
-            [typeof(SuffixTextIndex)] = ["SuffixArray", "SuffixTree", "SuffixAutomaton"],
-            [typeof(PrefixDifference)] = ["inverse", "PrefixSums", "range"],
-            [typeof(MemoizedRecurrence)] = ["Memoizer", "DenseMemoizer", "Tabulation"],
-            [typeof(RangeAggregation)] = ["monoid", "FenwickTree", "SegmentTree"],
-            [typeof(MonotoneBoundarySearch)] = ["monotone", "predicate", "BinarySearch"],
-            [typeof(TreeFold)] = ["unique ancestry", "TreeFold"],
-            [typeof(DagFold)] = ["acyclic", "DagFold"],
-            [typeof(GraphFold)] = ["graph", "cycle"],
-            [typeof(BacktrackingSearch)] = ["undo", "partial assignment"],
-            [typeof(ExactCoverSearch)] = ["exact cover", "AlgorithmX"],
-            [typeof(PriorityQueue)] = ["priority", "heap"],
-            [typeof(BinaryHeap)] = ["heap"],
-            [typeof(FrontierExploration)] = ["frontier", "visited"],
-            [typeof(PartitionMaintenance)] = ["partition", "DisjointSet"],
-            [typeof(ReachabilityComponents)] = ["connected component"],
-            [typeof(MutualReachabilityComponents)] = ["strongly connected"],
-            [typeof(PrefixKeyIndex)] = ["trie", "prefix"],
-            [typeof(SlidingWindowMaintenance)] = ["window", "SlidingWindowSearch"],
-            [typeof(OrderedSet)] = ["ordered", "IOrderedSet"],
-            [typeof(AdversarialSearch)] = ["Negamax", "minimax"],
-            [typeof(RetrogradeAnalysis)] = ["retrograde", "draw"],
-            [typeof(ImpartialGameValue)] = ["Grundy", "nimber"],
-            [typeof(ShortestPathRelaxation)] = ["Dijkstra", "relax"],
-            [typeof(LowerBoundSearch)] = ["lower bound", "sorted"],
-            [typeof(AnswerSearch)] = ["integer range", "predicate"],
-            [typeof(BoundedOptimization)] = ["branch-and-bound", "bound"],
-            [typeof(AlgebraicLaw)] = ["associat", "identity"],
-            [typeof(ConstraintRule)] = ["constraint"],
-            [typeof(BinaryTreeFold)] = ["mathematical refinement", "BestPathAnywhere", "pure product fold"],
-        };
         var findings = new List<string>();
 
-        foreach (var (concept, expected) in anchors)
+        foreach (var (concept, expected) in ConceptAnchors)
         {
             var path = ConceptDocuments.PathOf(concept, conceptsFolder);
             if (!File.Exists(path))
@@ -64,6 +85,18 @@ public sealed class ConceptSemanticGuardsTests
         }
 
         Assert.True(findings.Count == 0, string.Join(Environment.NewLine, findings));
+    }
+
+    [Fact]
+    public void EveryConcept_HasSemanticAnchors()
+    {
+        var unguarded = ConceptSet.TypesIn(typeof(Concept).Assembly)
+            .Where(concept => !ConceptAnchors.ContainsKey(concept))
+            .Select(concept => concept.Name)
+            .OrderBy(name => name, StringComparer.Ordinal)
+            .ToList();
+
+        Assert.True(unguarded.Count == 0, $"Concepts without semantic anchors: {string.Join(", ", unguarded)}.");
     }
 
     [Fact]
