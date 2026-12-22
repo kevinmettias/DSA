@@ -22925,6 +22925,13 @@
       "source": "declaration: implemented interface"
     },
     {
+      "from": "DSAExperimentation.DataStructures.Associative.Probabilistic.CentroidQuantileSketch",
+      "kind": "implements",
+      "to": "DSAExperimentation.DataStructures.Capabilities.Probabilistic.IQuantileSketch",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
       "from": "DSAExperimentation.DataStructures.Associative.Probabilistic.CountMinSketch\u00601",
       "kind": "implements",
       "to": "DSAExperimentation.DataStructures.Capabilities.Probabilistic.IFrequencySketch\u00601",
@@ -22946,9 +22953,30 @@
       "source": "declaration: implemented interface"
     },
     {
+      "from": "DSAExperimentation.DataStructures.Associative.Probabilistic.GreenwaldKhannaSketch",
+      "kind": "implements",
+      "to": "DSAExperimentation.DataStructures.Capabilities.Probabilistic.IQuantileSketch",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
       "from": "DSAExperimentation.DataStructures.Associative.Probabilistic.HyperLogLog\u00601",
       "kind": "implements",
       "to": "DSAExperimentation.DataStructures.Capabilities.Probabilistic.ICardinalityEstimator\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.DataStructures.Associative.Probabilistic.KllSketch",
+      "kind": "implements",
+      "to": "DSAExperimentation.DataStructures.Capabilities.Probabilistic.IQuantileSketch",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.DataStructures.Associative.Probabilistic.TDigestSketch",
+      "kind": "implements",
+      "to": "DSAExperimentation.DataStructures.Capabilities.Probabilistic.IQuantileSketch",
       "evidence": "Declared",
       "source": "declaration: implemented interface"
     },
@@ -29205,6 +29233,13 @@
     },
     {
       "from": "DSAExperimentation.DataStructures.Sequences.OffsetSequence\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.DataStructures.Sequences.IRandomAccessSequence\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.DataStructures.Sequences.RrbVector\u00601",
       "kind": "implements",
       "to": "DSAExperimentation.DataStructures.Sequences.IRandomAccessSequence\u00601",
       "evidence": "Declared",
