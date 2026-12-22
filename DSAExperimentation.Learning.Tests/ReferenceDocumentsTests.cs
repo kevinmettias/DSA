@@ -197,6 +197,21 @@ public sealed class ReferenceDocumentsTests
     }
 
     [Fact]
+    public void ArchitectureReference_OrdersStableSectionsNumerically()
+    {
+        var reference = Normalized(ReferenceDocuments.ArchitectureReference(TestRepository.Root()));
+
+        Assert.True(
+            reference.IndexOf("- `2` — ", StringComparison.Ordinal) < reference.IndexOf("- `10` — ", StringComparison.Ordinal));
+        Assert.True(
+            reference.IndexOf("- `17.2` — ", StringComparison.Ordinal) < reference.IndexOf("- `17.10` — ", StringComparison.Ordinal));
+        Assert.True(
+            reference.IndexOf("- `17.6` — ", StringComparison.Ordinal) < reference.IndexOf("- `17.6a` — ", StringComparison.Ordinal));
+        Assert.True(
+            reference.IndexOf("- `21.9` — ", StringComparison.Ordinal) < reference.IndexOf("- `21.12` — ", StringComparison.Ordinal));
+    }
+
+    [Fact]
     public void DocumentsReference_ListsQuickRoutesAndRegenerationCommands()
     {
         var documents = Normalized(ReferenceDocuments.DocumentsReference(TestRepository.Root()));

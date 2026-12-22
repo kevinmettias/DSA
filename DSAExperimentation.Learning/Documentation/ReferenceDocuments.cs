@@ -46,6 +46,11 @@ internal static class ReferenceDocuments
     private static readonly Regex WorklistItemId =
         new(@"^(?<id>[A-Z]+\d+(?:\.\d+)?[a-z]?(?:-W\d+)?)[.\s]", RegexOptions.CultureInvariant);
 
+    private static readonly Regex SectionComponent =
+        new(@"^(?<number>\d+)(?<suffix>[a-z]?)$", RegexOptions.CultureInvariant);
+
+    private static readonly IComparer<string> SectionOrder = Comparer<string>.Create(CompareSectionNumbers);
+
     private static readonly IReadOnlyList<(string File, string Role, string Purpose)> ArchitectureDocuments =
     [
         ("ARCHITECTURE.md", "Active rules", "the rules in force, with every stable section number"),
@@ -332,7 +337,7 @@ internal static class ReferenceDocuments
 
     private static void AppendSectionMap(StringBuilder text, string root)
     {
-        var entries = new SortedDictionary<string, List<(string File, string Role, string Heading, int Line)>>(StringComparer.Ordinal);
+        var entries = new SortedDictionary<string, List<(string File, string Role, string Heading, int Line)>>(SectionOrder);
 
         foreach (var document in ArchitectureDocuments)
         {
@@ -460,7 +465,7 @@ internal static class ReferenceDocuments
         var model = new DocumentationIndexModel(
             SchemaVersion: 1,
             Documents: documents,
-            Sections: [.. sections.OrderBy(section => section.Section, StringComparer.Ordinal)
+            Sections: [.. sections.OrderBy(section => section.Section, SectionOrder)
                 .ThenBy(section => section.Path, StringComparer.Ordinal)
                 .ThenBy(section => section.Line)],
             ActiveItems: [.. ItemsIn(root, "IMPROVEMENT-WORKLIST.md").Select(item => new WorklistItemEntry(
@@ -535,6 +540,42 @@ internal static class ReferenceDocuments
 
     private static int LineCount(string content) =>
         content.Count(character => character == '\n');
+
+    private static int CompareSectionNumbers(string left, string right)
+    {
+        var leftParts = left.Split('.');
+        var rightParts = right.Split('.');
+
+        for (var index = 0; index < Math.Min(leftParts.Length, rightParts.Length); index++)
+        {
+            var leftMatch = SectionComponent.Match(leftParts[index]);
+            var rightMatch = SectionComponent.Match(rightParts[index]);
+
+            if (!leftMatch.Success || !rightMatch.Success)
+            {
+                return string.CompareOrdinal(left, right);
+            }
+
+            var number = int.Parse(leftMatch.Groups["number"].Value, System.Globalization.CultureInfo.InvariantCulture)
+                .CompareTo(int.Parse(rightMatch.Groups["number"].Value, System.Globalization.CultureInfo.InvariantCulture));
+
+            if (number != 0)
+            {
+                return number;
+            }
+
+            var suffix = string.CompareOrdinal(
+                leftMatch.Groups["suffix"].Value,
+                rightMatch.Groups["suffix"].Value);
+
+            if (suffix != 0)
+            {
+                return suffix;
+            }
+        }
+
+        return leftParts.Length.CompareTo(rightParts.Length);
+    }
 
     private static void AppendDocuments(
         StringBuilder text,
