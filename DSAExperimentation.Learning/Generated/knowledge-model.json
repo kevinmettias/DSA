@@ -31962,6 +31962,20 @@
       "source": "declaration: implemented interface"
     },
     {
+      "from": "DSAExperimentation.Domain.Mathematics.Categories.FiniteSetCategory",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Categories.ICategory\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Categories.FiniteSetCategory",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Categories.IMonoidalCategory\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
       "from": "DSAExperimentation.Domain.Mathematics.Categories.GraphPathCategory\u00603",
       "kind": "implements",
       "to": "DSAExperimentation.Domain.Mathematics.Categories.ICategory\u00602",
@@ -31997,6 +32011,13 @@
       "source": "declaration: generic constraint"
     },
     {
+      "from": "DSAExperimentation.Domain.Mathematics.Categories.IMonoidalCategory\u00602",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Categories.ICategory\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
       "from": "DSAExperimentation.Domain.Mathematics.Categories.MonoidCategory\u00602",
       "kind": "implements",
       "to": "DSAExperimentation.Domain.Mathematics.Categories.ICategory\u00602",
@@ -32014,6 +32035,13 @@
       "from": "DSAExperimentation.Domain.Mathematics.Categories.MonoidTheory",
       "kind": "implements",
       "to": "DSAExperimentation.Domain.Mathematics.Categories.ILawvereTheory",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Categories.OptionMonad\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Categories.IMonad\u00602",
       "evidence": "Declared",
       "source": "declaration: implemented interface"
     },
