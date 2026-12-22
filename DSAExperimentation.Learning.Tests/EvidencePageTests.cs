@@ -2,6 +2,7 @@ using DSAExperimentation.Experiments.Declarations;
 using DSAExperimentation.Learning.Concepts;
 using DSAExperimentation.Learning.Evidence;
 using DSAExperimentation.Learning.Index;
+using DSAExperimentation.Learning.Model;
 using DSAExperimentation.Learning.Pages;
 
 namespace DSAExperimentation.Learning.Tests;
@@ -148,6 +149,41 @@ public sealed class EvidencePageTests
             if (!declaredBlock.Contains(line, StringComparison.Ordinal))
             {
                 findings.Add($"{configuration.Identity} claims Measured but is not rendered with its run, standing and metrics.");
+            }
+        }
+
+        Assert.True(findings.Count == 0, string.Join(Environment.NewLine, findings));
+    }
+
+    [Fact]
+    public void EveryConceptWithASpecializationRecord_LinksToThatRecordsEvidenceClass()
+    {
+        var records = ConceptSet.TypesIn(typeof(Concept).Assembly)
+            .SelectMany(ConceptSet.SpecializationRecordsOf)
+            .ToList();
+        var pages = ConceptPages.Render()
+            .ToDictionary(page => page.RelativePath, page => page.Content, StringComparer.Ordinal);
+        var findings = new List<string>();
+
+        foreach (var concept in ConceptSet.TypesIn(typeof(Concept).Assembly))
+        {
+            var pagePath = ConceptPages.RelativePathOf(concept);
+            if (!pages.TryGetValue(pagePath, out var content))
+            {
+                findings.Add($"{concept.Name} has no rendered concept page.");
+                continue;
+            }
+
+            foreach (var evidence in records
+                .Where(record => record.From.Type == concept || record.To.Type == concept)
+                .Select(record => record.Evidence)
+                .Distinct())
+            {
+                var link = $"[{evidence.Name}](../Evidence/README.md#{EvidenceModel.AnchorOf(evidence.Name)})";
+                if (!content.Contains(link, StringComparison.Ordinal))
+                {
+                    findings.Add($"{concept.Name} omits the evidence link {link}.");
+                }
             }
         }
 
