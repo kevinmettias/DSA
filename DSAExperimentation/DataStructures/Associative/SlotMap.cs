@@ -61,6 +61,28 @@ public sealed class SlotMap<TValue>
         return true;
     }
 
+    /// <summary>Replaces a live value while preserving its key and generation.</summary>
+    /// <param name="key">The live key.</param>
+    /// <param name="value">The new value.</param>
+    /// <returns>True when the key was live.</returns>
+    public bool TryUpdate(SlotKey key, TValue value)
+    {
+        if ((uint)key.Index >= (uint)_slots.Count)
+        {
+            return false;
+        }
+
+        var slot = _slots[key.Index];
+
+        if (!slot.Alive || slot.Generation != key.Generation)
+        {
+            return false;
+        }
+
+        _slots[key.Index] = slot with { Value = value };
+        return true;
+    }
+
     /// <summary>Removes a live value and advances its slot generation.</summary>
     /// <param name="key">The key to remove.</param>
     /// <returns>True when the key was live.</returns>
