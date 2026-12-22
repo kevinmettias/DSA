@@ -1,8 +1,7 @@
-using DSAExperimentation.Domain.Mathematics.Algebra.Polynomials;
 using DSAExperimentation.Domain.Mathematics.Algebra.Rings;
 using DSAExperimentation.Domain.Mathematics.Modular;
 
-namespace DSAExperimentation.Algorithms.Algebra.Polynomials;
+namespace DSAExperimentation.Domain.Mathematics.Algebra.Polynomials;
 
 // Factorization of a monic polynomial over the finite field F_p: long division by monic candidate
 // divisors in increasing degree, counting repeated factors, using only PrimeField's field operations.

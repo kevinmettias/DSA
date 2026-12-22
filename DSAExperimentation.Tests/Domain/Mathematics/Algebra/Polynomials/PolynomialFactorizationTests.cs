@@ -1,9 +1,8 @@
-using DSAExperimentation.Algorithms.Algebra.Polynomials;
 using DSAExperimentation.Domain.Mathematics.Algebra.Polynomials;
 using DSAExperimentation.Domain.Mathematics.Algebra.Rings;
 using DSAExperimentation.Domain.Mathematics.Modular;
 
-namespace DSAExperimentation.Tests.Algorithms.Algebra.Polynomials;
+namespace DSAExperimentation.Tests.Domain.Mathematics.Algebra.Polynomials;
 
 // Factorization over F_2: x^2 + 1 = (x + 1)^2 and x^2 + x = x(x + 1); the returned factor
 // multiplicities reproduce the original polynomial under the polynomial ring's multiplication.
