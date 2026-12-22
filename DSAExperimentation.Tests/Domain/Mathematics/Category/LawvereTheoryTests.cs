@@ -1,6 +1,6 @@
-using DSAExperimentation.Domain.Mathematics.Categories;
+using DSAExperimentation.Domain.Mathematics.Category;
 
-namespace DSAExperimentation.Tests.Domain.Mathematics.Categories;
+namespace DSAExperimentation.Tests.Domain.Mathematics.Category;
 
 // Z/3 under addition satisfies the monoid and group equations, a malformed subtraction model fails
 // associativity, and the free monoid/free group products match their known normal forms.

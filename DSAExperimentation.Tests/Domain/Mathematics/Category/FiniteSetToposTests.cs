@@ -1,6 +1,6 @@
-using DSAExperimentation.Domain.Mathematics.Categories;
+using DSAExperimentation.Domain.Mathematics.Category;
 
-namespace DSAExperimentation.Tests.Domain.Mathematics.Categories;
+namespace DSAExperimentation.Tests.Domain.Mathematics.Category;
 
 // The finite-set topos has pullbacks of maps into a shared codomain and a two-element subobject
 // classifier: the characteristic morphism of subset {0,2} of a three-element set classifies

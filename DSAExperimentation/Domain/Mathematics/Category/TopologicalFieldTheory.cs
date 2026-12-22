@@ -1,7 +1,7 @@
 using DSAExperimentation.Domain.Mathematics.Algebra.Rings;
 using DSAExperimentation.Domain.Mathematics.Modular;
 
-namespace DSAExperimentation.Domain.Mathematics.Categories;
+namespace DSAExperimentation.Domain.Mathematics.Category;
 
 // A topological field theory is a symmetric monoidal functor from a cobordism category to vector
 // spaces; the finite computable witness is a 0+1-dimensional cobordism category (natural-number

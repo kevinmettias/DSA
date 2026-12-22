@@ -1,6 +1,6 @@
-using DSAExperimentation.Domain.Mathematics.Categories;
+using DSAExperimentation.Domain.Mathematics.Category;
 
-namespace DSAExperimentation.Tests.Domain.Mathematics.Categories;
+namespace DSAExperimentation.Tests.Domain.Mathematics.Category;
 
 // U56: strict 2-category interchange, the weak Z2-cocycle bicategory and its pentagonator,
 // the monoidal-category-as-one-object-bicategory correspondence, and the square double category.

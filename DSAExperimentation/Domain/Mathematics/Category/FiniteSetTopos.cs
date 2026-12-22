@@ -1,4 +1,4 @@
-namespace DSAExperimentation.Domain.Mathematics.Categories;
+namespace DSAExperimentation.Domain.Mathematics.Category;
 
 // The finite topos of finite sets: terminal object 1, products, pullbacks and the two-element
 // subobject classifier Ω={0,1} with truth morphism 1→Ω selecting 1. Every subset A ⊆ X has a

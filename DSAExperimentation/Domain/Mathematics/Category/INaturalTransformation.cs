@@ -1,4 +1,4 @@
-namespace DSAExperimentation.Domain.Mathematics.Categories;
+namespace DSAExperimentation.Domain.Mathematics.Category;
 
 // A natural transformation between two parallel functors: one component morphism per source object,
 // natural in every source morphism. The functors and categories are supplied by the law suite, which

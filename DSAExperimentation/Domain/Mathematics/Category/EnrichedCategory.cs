@@ -1,4 +1,4 @@
-namespace DSAExperimentation.Domain.Mathematics.Categories;
+namespace DSAExperimentation.Domain.Mathematics.Category;
 
 // An enriched category is U3's category with its hom-sets replaced by objects of a U42 monoidal category:
 // Hom(source,target) is an object of the enriching category, identity is a morphism from the monoidal

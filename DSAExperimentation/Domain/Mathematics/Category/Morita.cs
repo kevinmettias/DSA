@@ -1,7 +1,7 @@
 using DSAExperimentation.Domain.Mathematics.Algebra.Rings;
 using DSAExperimentation.Domain.Mathematics.Modular;
 
-namespace DSAExperimentation.Domain.Mathematics.Categories;
+namespace DSAExperimentation.Domain.Mathematics.Category;
 
 // Morita theory ties U1's modules and U3's category equivalences together: a bimodule is an abelian
 // group with commuting left and right actions, and two rings are Morita equivalent when their module

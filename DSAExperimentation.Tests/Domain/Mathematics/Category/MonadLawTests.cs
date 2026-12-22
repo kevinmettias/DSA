@@ -1,6 +1,6 @@
-using DSAExperimentation.Domain.Mathematics.Categories;
+using DSAExperimentation.Domain.Mathematics.Category;
 
-namespace DSAExperimentation.Tests.Domain.Mathematics.Categories;
+namespace DSAExperimentation.Tests.Domain.Mathematics.Category;
 
 // OptionMonad<Option<int>, int> satisfies the left identity, right identity and associativity
 // monad laws on Some and None; FiniteSetCategory's tensor is a functor with unit 1 (pointwise

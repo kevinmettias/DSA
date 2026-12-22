@@ -1,6 +1,6 @@
-using DSAExperimentation.Domain.Mathematics.Categories;
+using DSAExperimentation.Domain.Mathematics.Category;
 
-namespace DSAExperimentation.Tests.Domain.Mathematics.Categories;
+namespace DSAExperimentation.Tests.Domain.Mathematics.Category;
 
 // In the locally posetal 2-category of natural numbers, 1-morphisms compose by addition, 2-cells
 // n⇒m exist for n≤m, vertical identities and composition hold, and vertical/horizontal

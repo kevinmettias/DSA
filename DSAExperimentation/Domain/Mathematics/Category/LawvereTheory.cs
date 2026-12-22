@@ -1,4 +1,4 @@
-namespace DSAExperimentation.Domain.Mathematics.Categories;
+namespace DSAExperimentation.Domain.Mathematics.Category;
 
 /// <summary>A finite-arity operation symbol of a Lawvere theory.</summary>
 /// <param name="Name">The operation name.</param>

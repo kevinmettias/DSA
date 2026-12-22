@@ -1,4 +1,4 @@
-namespace DSAExperimentation.Domain.Mathematics.Categories;
+namespace DSAExperimentation.Domain.Mathematics.Category;
 
 // A monoidal category extends a U3 category with a bifunctor tensor, a unit object and unitors.
 // A Kleisli-presented monad supplies Return and Bind on a carrier; the three monad laws are

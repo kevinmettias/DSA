@@ -1,6 +1,6 @@
 using DSAExperimentation.DataStructures.Graphs;
 
-namespace DSAExperimentation.Domain.Mathematics.Categories;
+namespace DSAExperimentation.Domain.Mathematics.Category;
 
 // The graph-to-category bridge: a graph given by an ISuccessors witness is read as a category whose
 // objects are vertices and whose morphisms are nonempty paths, with vertex concatenation as

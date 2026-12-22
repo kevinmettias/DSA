@@ -1,4 +1,4 @@
-namespace DSAExperimentation.Domain.Mathematics.Categories;
+namespace DSAExperimentation.Domain.Mathematics.Category;
 
 // A functor between two categories: a map on objects and a map on morphisms that sends each identity
 // to the target identity and preserves composition. The category witnesses are supplied by the

@@ -1,4 +1,4 @@
-namespace DSAExperimentation.Domain.Mathematics.Categories;
+namespace DSAExperimentation.Domain.Mathematics.Category;
 
 // A category: objects, morphisms with source and target objects, an identity morphism at every
 // object, and composition of composable morphisms, associative with the identities on both sides.

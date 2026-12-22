@@ -1,4 +1,4 @@
-namespace DSAExperimentation.Domain.Mathematics.Categories;
+namespace DSAExperimentation.Domain.Mathematics.Category;
 
 // Higher-dimensional algebra in the dimension-up direction: a bicategory weakens U3's strict
 // composition only up to coherent associator and unitor 2-cells (the pentagonator coherence is

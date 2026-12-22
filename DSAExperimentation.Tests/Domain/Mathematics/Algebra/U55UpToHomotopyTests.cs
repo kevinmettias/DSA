@@ -1,7 +1,7 @@
 using DSAExperimentation.Domain.Mathematics.Algebra.Homology;
 using DSAExperimentation.Domain.Mathematics.Algebra.Lie;
 using DSAExperimentation.Domain.Mathematics.Algebra.Rings;
-using DSAExperimentation.Domain.Mathematics.Categories;
+using DSAExperimentation.Domain.Mathematics.Category;
 using DSAExperimentation.Domain.Mathematics.Modular;
 
 namespace DSAExperimentation.Tests.Domain.Mathematics.Algebra;

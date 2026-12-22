@@ -1,6 +1,6 @@
 using DSAExperimentation.Domain.Mathematics.Algebra.Monoids;
 
-namespace DSAExperimentation.Domain.Mathematics.Categories;
+namespace DSAExperimentation.Domain.Mathematics.Category;
 
 // A monoid as a one-object category: the single object is OneObject, the morphisms are the monoid's
 // elements, Identity is the monoid's Identity, and Compose(after, before) combines before then after

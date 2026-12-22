@@ -1,4 +1,4 @@
-using DSAExperimentation.Domain.Mathematics.Categories;
+using DSAExperimentation.Domain.Mathematics.Category;
 using DSAExperimentation.Domain.Mathematics.Relation;
 
 namespace DSAExperimentation.Domain.Mathematics.Complexity;

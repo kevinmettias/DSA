@@ -1,4 +1,4 @@
-namespace DSAExperimentation.Domain.Mathematics.Categories;
+namespace DSAExperimentation.Domain.Mathematics.Category;
 
 // A nonempty path through a graph: the sequence of vertices from its source to its target. It is the
 // morphism type of GraphPathCategory, whose composition concatenates paths when the middle vertices

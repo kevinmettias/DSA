@@ -1,4 +1,4 @@
-namespace DSAExperimentation.Domain.Mathematics.Categories;
+namespace DSAExperimentation.Domain.Mathematics.Category;
 
 // An adjunction between a left adjoint F and a right adjoint G: the unit η_A : A -> G(F(A)) and counit
 // ε_B : F(G(B)) -> B, subject to the triangle identities ε_{F(A)} ∘ F(η_A) = id_{F(A)} and

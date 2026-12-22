@@ -1,4 +1,4 @@
-using DSAExperimentation.Domain.Mathematics.Categories;
+using DSAExperimentation.Domain.Mathematics.Category;
 
 namespace DSAExperimentation.Domain.Mathematics.ModelTheory;
 

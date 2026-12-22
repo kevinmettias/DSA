@@ -1,4 +1,4 @@
-namespace DSAExperimentation.Domain.Mathematics.Categories;
+namespace DSAExperimentation.Domain.Mathematics.Category;
 
 /// <summary>
 /// A strict 2-category: objects, 1-morphisms with a U3 category structure, 2-cells between parallel
