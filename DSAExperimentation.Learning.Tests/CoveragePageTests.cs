@@ -41,6 +41,26 @@ public sealed partial class CoveragePageTests
     }
 
     [Fact]
+    public void Render_ModelsEveryProductionFamilyWithoutRoleDimensionsOrUnmodeledFallback()
+    {
+        var content = CoveragePage.Render();
+
+        Assert.DoesNotContain("roles:", content, StringComparison.Ordinal);
+        Assert.DoesNotContain("strategy dimensions not yet modeled", content, StringComparison.Ordinal);
+
+        foreach (var family in DeclaredConfigurations.Families())
+        {
+            var section = SectionOf(content, family.Name);
+
+            Assert.NotNull(section);
+            Assert.Contains("| Dimension | templates ", section, StringComparison.Ordinal);
+            Assert.Contains("| Frontier | configuration rungs:", section, StringComparison.Ordinal);
+            Assert.Contains("template rungs:", section, StringComparison.Ordinal);
+            Assert.DoesNotContain("not yet modeled", section, StringComparison.Ordinal);
+        }
+    }
+
+    [Fact]
     public void Rows_ExportTheTemplateAndDimensionRealizations()
     {
         var rows = DeclaredConfigurations.Rows(DeclaredConfigurations.Families());
