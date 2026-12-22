@@ -10,6 +10,8 @@ Navigation: [DOCUMENTS.md](DOCUMENTS.md) · [IMPROVEMENT-WORKLIST-REFERENCE.md](
 
 ### L12 phase 5: work items (written 2026-12-09; specified, not authorized)
 
+Active ledger: [IMPROVEMENT-WORKLIST.md](IMPROVEMENT-WORKLIST.md#l12-phase-5-work-items-written-2026-12-09-specified-not-authorized).
+
 **Not started: phase 5 follows phase 4, which the owner's 2026-12-04 directive deferred with the
 LeetCode tiers.** The review of 2026-12-09 asked for this specification now, "using the completed
 families as evidence", with its prerequisites resolved before implementation. The prerequisites are
@@ -276,6 +278,8 @@ measurement pass; nothing else in the phase is timed.
 
 ### L12 owner decisions of 2026-12-06: work items
 
+Active ledger: [IMPROVEMENT-WORKLIST.md](IMPROVEMENT-WORKLIST.md#l12-owner-decisions-of-2026-12-06-work-items).
+
 The owner's answers to four owner-queue entries raised by the external reviews of 2f68b5bc and
 fcd6508b, each specified here and authorized by that answer. They change no phase's order: phases 4
 to 7 and the 2026-12-04 directive stand, and the research objectives the reviews raised stay
@@ -495,6 +499,8 @@ recorded, not authorized ("L12 recorded objectives").
   - Must not: infer mathematical correctness, or merge with `DepthLayoutTests`.
 
 ### L12 arity research specification (written 2026-12-06 for the owner's review; not authorized)
+
+Active ledger: [IMPROVEMENT-WORKLIST.md](IMPROVEMENT-WORKLIST.md#l12-arity-research-specification-written-2026-12-06-for-the-owners-review-not-authorized).
 
 The owner's third answer of 2026-12-06 asks for this specification before any arity work: arity as
 the next substantial investigation, through binary trees, d-ary heaps, tries, grids and general
@@ -1677,6 +1683,8 @@ investigations and eventual measurements.
 
 ### Program B continued: the owner's decisions after the review of cc92615f (2026-12-07)
 
+Active ledger: [IMPROVEMENT-WORKLIST.md](IMPROVEMENT-WORKLIST.md#program-b-continued-the-owners-decisions-after-the-review-of-cc92615f-2026-12-07).
+
 The review's implementation work is complete enough to move from isolated corrections to the next
 program: identity, representation, access and resource ownership. The owner's decisions:
 
@@ -1879,6 +1887,8 @@ program: identity, representation, access and resource ownership. The owner's de
   evidence beside the numbers, and inconclusive results recorded as such.
 
 ### Program S: strategy surfaces and the specialization frontier (owner, 2026-12-08)
+
+Active ledger: [IMPROVEMENT-WORKLIST.md](IMPROVEMENT-WORKLIST.md#program-s-strategy-surfaces-and-the-specialization-frontier-owner-2026-12-08).
 
 The owner made strategy-surface development a cross-cutting L12 program beside A to H (ARCHITECTURE
 §21.10): every program explores its dimensions as surfaces and what is gained when they are removed,

@@ -912,73 +912,73 @@
         },
         {
           "text": "17.10 Migration status",
-          "line": 160,
+          "line": 162,
           "anchor": "1710-migration-status",
           "section": "17.10"
         },
         {
           "text": "19. The pieces the solutions kept writing",
-          "line": 213,
+          "line": 217,
           "anchor": "19-the-pieces-the-solutions-kept-writing",
           "section": "19"
         },
         {
           "text": "19.1 \u0060MonotonicDeque\u0060: a window order, not a heap order or an element algebra",
-          "line": 223,
+          "line": 229,
           "anchor": "191-monotonicdeque-a-window-order-not-a-heap-order-or-an-element-algebra",
           "section": "19.1"
         },
         {
           "text": "19.2 \u0060PrefixSums\u0060: a consumer of the group chain, with a view rather than an interface",
-          "line": 250,
+          "line": 258,
           "anchor": "192-prefixsums-a-consumer-of-the-group-chain-with-a-view-rather-than-an-interface",
           "section": "19.2"
         },
         {
           "text": "19.3 \u0060CompressedCoordinates\u0060: a data structure by shape, filed by what it composes",
-          "line": 271,
+          "line": 281,
           "anchor": "193-compressedcoordinates-a-data-structure-by-shape-filed-by-what-it-composes",
           "section": "19.3"
         },
         {
           "text": "19.4 \u0060BreadthFirstDistances\u0060: naming an engine call, not a new mechanism",
-          "line": 281,
+          "line": 293,
           "anchor": "194-breadthfirstdistances-naming-an-engine-call-not-a-new-mechanism",
           "section": "19.4"
         },
         {
           "text": "19.5 \u0060PascalTriangle\u0060: the general form of \u0060FactorialTable\u0060",
-          "line": 289,
+          "line": 303,
           "anchor": "195-pascaltriangle-the-general-form-of-factorialtable",
           "section": "19.5"
         },
         {
           "text": "19.6 The alphabet: one contract, and its presets by language",
-          "line": 300,
+          "line": 316,
           "anchor": "196-the-alphabet-one-contract-and-its-presets-by-language",
           "section": "19.6"
         },
         {
           "text": "19.7 \u0060NearestBoundary\u0060 dispatches statically",
-          "line": 345,
+          "line": 363,
           "anchor": "197-nearestboundary-dispatches-statically",
           "section": "19.7"
         },
         {
           "text": "19.8 What adoption was measured to cost",
-          "line": 360,
+          "line": 380,
           "anchor": "198-what-adoption-was-measured-to-cost",
           "section": "19.8"
         },
         {
           "text": "19.9 Moving composed arms onto the engines",
-          "line": 439,
+          "line": 461,
           "anchor": "199-moving-composed-arms-onto-the-engines",
           "section": "19.9"
         },
         {
           "text": "19.10 Stopping early, several roots, in-order, and a fold without an array per node",
-          "line": 494,
+          "line": 518,
           "anchor": "1910-stopping-early-several-roots-in-order-and-a-fold-without-an-array-per-node",
           "section": "19.10"
         }
@@ -1814,25 +1814,25 @@
         },
         {
           "text": "L12 owner decisions of 2026-12-06: work items",
-          "line": 277,
+          "line": 279,
           "anchor": "l12-owner-decisions-of-2026-12-06-work-items",
           "section": null
         },
         {
           "text": "L12 arity research specification (written 2026-12-06 for the owner\u0027s review; not authorized)",
-          "line": 497,
+          "line": 501,
           "anchor": "l12-arity-research-specification-written-2026-12-06-for-the-owners-review-not-authorized",
           "section": null
         },
         {
           "text": "Program B continued: the owner\u0027s decisions after the review of cc92615f (2026-12-07)",
-          "line": 1678,
+          "line": 1684,
           "anchor": "program-b-continued-the-owners-decisions-after-the-review-of-cc92615f-2026-12-07",
           "section": null
         },
         {
           "text": "Program S: strategy surfaces and the specialization frontier (owner, 2026-12-08)",
-          "line": 1881,
+          "line": 1889,
           "anchor": "program-s-strategy-surfaces-and-the-specialization-frontier-owner-2026-12-08",
           "section": null
         }
@@ -5327,7 +5327,7 @@
       "path": "ARCHITECTURE-RATIONALE.md",
       "role": "Rationale",
       "text": "17.10 Migration status",
-      "line": 160,
+      "line": 162,
       "anchor": "1710-migration-status"
     },
     {
@@ -5439,7 +5439,7 @@
       "path": "ARCHITECTURE-RATIONALE.md",
       "role": "Rationale",
       "text": "19. The pieces the solutions kept writing",
-      "line": 213,
+      "line": 217,
       "anchor": "19-the-pieces-the-solutions-kept-writing"
     },
     {
@@ -5455,7 +5455,7 @@
       "path": "ARCHITECTURE-RATIONALE.md",
       "role": "Rationale",
       "text": "19.1 \u0060MonotonicDeque\u0060: a window order, not a heap order or an element algebra",
-      "line": 223,
+      "line": 229,
       "anchor": "191-monotonicdeque-a-window-order-not-a-heap-order-or-an-element-algebra"
     },
     {
@@ -5471,7 +5471,7 @@
       "path": "ARCHITECTURE-RATIONALE.md",
       "role": "Rationale",
       "text": "19.2 \u0060PrefixSums\u0060: a consumer of the group chain, with a view rather than an interface",
-      "line": 250,
+      "line": 258,
       "anchor": "192-prefixsums-a-consumer-of-the-group-chain-with-a-view-rather-than-an-interface"
     },
     {
@@ -5487,7 +5487,7 @@
       "path": "ARCHITECTURE-RATIONALE.md",
       "role": "Rationale",
       "text": "19.3 \u0060CompressedCoordinates\u0060: a data structure by shape, filed by what it composes",
-      "line": 271,
+      "line": 281,
       "anchor": "193-compressedcoordinates-a-data-structure-by-shape-filed-by-what-it-composes"
     },
     {
@@ -5503,7 +5503,7 @@
       "path": "ARCHITECTURE-RATIONALE.md",
       "role": "Rationale",
       "text": "19.4 \u0060BreadthFirstDistances\u0060: naming an engine call, not a new mechanism",
-      "line": 281,
+      "line": 293,
       "anchor": "194-breadthfirstdistances-naming-an-engine-call-not-a-new-mechanism"
     },
     {
@@ -5519,7 +5519,7 @@
       "path": "ARCHITECTURE-RATIONALE.md",
       "role": "Rationale",
       "text": "19.5 \u0060PascalTriangle\u0060: the general form of \u0060FactorialTable\u0060",
-      "line": 289,
+      "line": 303,
       "anchor": "195-pascaltriangle-the-general-form-of-factorialtable"
     },
     {
@@ -5535,7 +5535,7 @@
       "path": "ARCHITECTURE-RATIONALE.md",
       "role": "Rationale",
       "text": "19.6 The alphabet: one contract, and its presets by language",
-      "line": 300,
+      "line": 316,
       "anchor": "196-the-alphabet-one-contract-and-its-presets-by-language"
     },
     {
@@ -5551,7 +5551,7 @@
       "path": "ARCHITECTURE-RATIONALE.md",
       "role": "Rationale",
       "text": "19.7 \u0060NearestBoundary\u0060 dispatches statically",
-      "line": 345,
+      "line": 363,
       "anchor": "197-nearestboundary-dispatches-statically"
     },
     {
@@ -5567,7 +5567,7 @@
       "path": "ARCHITECTURE-RATIONALE.md",
       "role": "Rationale",
       "text": "19.8 What adoption was measured to cost",
-      "line": 360,
+      "line": 380,
       "anchor": "198-what-adoption-was-measured-to-cost"
     },
     {
@@ -5583,7 +5583,7 @@
       "path": "ARCHITECTURE-RATIONALE.md",
       "role": "Rationale",
       "text": "19.9 Moving composed arms onto the engines",
-      "line": 439,
+      "line": 461,
       "anchor": "199-moving-composed-arms-onto-the-engines"
     },
     {
@@ -5599,7 +5599,7 @@
       "path": "ARCHITECTURE-RATIONALE.md",
       "role": "Rationale",
       "text": "19.10 Stopping early, several roots, in-order, and a fold without an array per node",
-      "line": 494,
+      "line": 518,
       "anchor": "1910-stopping-early-several-roots-in-order-and-a-fold-without-an-array-per-node"
     },
     {

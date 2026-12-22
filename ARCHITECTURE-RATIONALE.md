@@ -11,6 +11,8 @@ Navigation: [DOCUMENTS.md](DOCUMENTS.md) · [ARCHITECTURE-REFERENCE.md](ARCHITEC
 
 ### 17.9 Gate-compliance notes for the new tiers
 
+Active rule: [ARCHITECTURE.md](ARCHITECTURE.md#179-gate-compliance-notes-for-the-new-tiers).
+
 §6 records the repo's standing gate notes; these are the ones §17's own conventions create.
 
 - **`check-responsibility-extraction` is waived tier-wide over `DSAExperimentation.LeetCode.Solutions/*/*Solution.cs`.**
@@ -159,6 +161,8 @@ Navigation: [DOCUMENTS.md](DOCUMENTS.md) · [ARCHITECTURE-REFERENCE.md](ARCHITEC
 
 ### 17.10 Migration status
 
+Active rule: [ARCHITECTURE.md](ARCHITECTURE.md#1710-migration-status).
+
 Complete: every covered problem has its `<Problem>Solution` in
 `DSAExperimentation.LeetCode.Solutions/<Problem>/`, and its test and benchmark are harnesses over it. Count
 this by solution-file existence, not by the coverage manifest's tier tag, which under-reports.
@@ -212,6 +216,8 @@ followed are history; they are in
 
 ## 19. The pieces the solutions kept writing
 
+Active rule: [ARCHITECTURE.md](ARCHITECTURE.md#19-the-pieces-the-solutions-kept-writing).
+
 A survey of the solution tier found the same mechanisms hand-written dozens of times over, each
 copy a little different: the long spelling of `MergeSort`/`BinarySearch` over an array (§9.5), a
 sorted copy of an input the solution may not reorder (§11.3), binary search on the answer (§9.6), a one-way union-find link (§10.1), and the six below. Each was
@@ -221,6 +227,8 @@ is what you would write without this repo (§17.5). The classification calls, ea
 code and reviewed against this document, follow.
 
 ### 19.1 `MonotonicDeque`: a window order, not a heap order or an element algebra
+
+Active rule: [ARCHITECTURE.md](ARCHITECTURE.md#191-monotonicdeque-a-window-order-not-a-heap-order-or-an-element-algebra).
 
 Fifteen solutions kept a `Deque<int>` of indices, popping from the back every entry the new value
 dominated and from the front every index the window had passed. `DataStructures/Sequences/Deques/Monotonic/`
@@ -249,6 +257,8 @@ value, for the reasons §19.8 measured.
 
 ### 19.2 `PrefixSums`: a consumer of the group chain, with a view rather than an interface
 
+Active rule: [ARCHITECTURE.md](ARCHITECTURE.md#192-prefixsums-a-consumer-of-the-group-chain-with-a-view-rather-than-an-interface).
+
 `DataStructures/Sequences/Aggregates/` is the static sibling of `FenwickTree`: running totals under an
 `IAbelianGroup` (§11.4), answering an inclusive range by one `Invert`. It joins the element-algebra
 chain as a consumer and adds no contract to it. It is a sealed class that *exposes* an
@@ -270,6 +280,8 @@ ragged matrix is refused. It has no `Totals` view, because no caller binary-sear
 
 ### 19.3 `CompressedCoordinates`: a data structure by shape, filed by what it composes
 
+Active rule: [ARCHITECTURE.md](ARCHITECTURE.md#193-compressedcoordinates-a-data-structure-by-shape-filed-by-what-it-composes).
+
 The sorted distinct values of an input, ranked so a Fenwick or segment tree can be sized by `Count`
 and indexed by rank. By §5 step 7 it would be a data structure, hardwired to its one array. It
 builds with `MergeSort` and answers with `BinarySearch`, though, so it lives in `Algorithms/Sequences/Searching/`
@@ -280,6 +292,8 @@ for thresholds that need not be members.
 
 ### 19.4 `BreadthFirstDistances`: naming an engine call, not a new mechanism
 
+Active rule: [ARCHITECTURE.md](ARCHITECTURE.md#194-breadthfirstdistances-naming-an-engine-call-not-a-new-mechanism).
+
 `Reduce.Graph` in breadth-first order with `DistanceMapReduceAlgebra` was written out with all six
 type arguments at a dozen call sites. `Algorithms/Graphs/ShortestPaths/BreadthFirstDistances.From` names
 it once with the three that vary. `GridShortestPath` and `HammingDistances` now forward to it and
@@ -287,6 +301,8 @@ stay, because each still fixes those three types for its own family. It is its o
 a `ShortestPath` method for §16.1's reason: same output shape, no shared mechanism.
 
 ### 19.5 `PascalTriangle`: the general form of `FactorialTable`
+
+Active rule: [ARCHITECTURE.md](ARCHITECTURE.md#195-pascaltriangle-the-general-form-of-factorialtable).
 
 `FactorialTable<TModulus>` divides by factorials through modular inverses, which only a prime
 modulus guarantees, so it takes an `IPrimeModulus` witness (§17.6). `PascalTriangle`
@@ -298,6 +314,8 @@ back to a rolling row (§19.8). It was built anyway, on the owner's call that an
 composite-modulus binomial table belongs in the library before more solutions hand-roll one.
 
 ### 19.6 The alphabet: one contract, and its presets by language
+
+Active rule: [ARCHITECTURE.md](ARCHITECTURE.md#196-the-alphabet-one-contract-and-its-presets-by-language).
 
 `LowercaseAlphabet` was declared beside `LowercaseTrieNode`, while twenty-two solutions declared their
 own `AlphabetSize = 26`. It moved to the root of `DataStructures/` and gained `IndexOf`/`LetterAt`,
@@ -344,6 +362,8 @@ moved the copies that rule had left onto their facts (the harness's 26s among th
 
 ### 19.7 `NearestBoundary` dispatches statically
 
+Active rule: [ARCHITECTURE.md](ARCHITECTURE.md#197-nearestboundary-dispatches-statically).
+
 The monotonic-stack sweep chose its relation and direction through two private enums, switched on
 every comparison inside the pop loop. Both are now private struct witnesses, so each of the eight
 public forms is its own instantiation with the comparison inlined. The public surface is unchanged,
@@ -358,6 +378,8 @@ caller's `none` that is a position is swept with -1 and written in afterwards. T
 static-dispatch version kept a `Stack<int>`; measurement removed it (§19.8).
 
 ### 19.8 What adoption was measured to cost
+
+Active rule: [ARCHITECTURE.md](ARCHITECTURE.md#198-what-adoption-was-measured-to-cost).
 
 §12.4's rule held for every adoption here: measure a new axis before calling it free. Each
 adopter's benchmark class ran out of process on the commit before its adoption and on the commit
@@ -438,6 +460,8 @@ the inlining it would report.
 
 ### 19.9 Moving composed arms onto the engines
 
+Active rule: [ARCHITECTURE.md](ARCHITECTURE.md#199-moving-composed-arms-onto-the-engines).
+
 The owner asked for every composed arm that fits an engine to move onto it (2026-11-02). Three
 read-only surveys covered about 250 traversal-heavy folders. About thirty fit cleanly. Most of the
 rest need something the engines did not have: an in-order position, an early exit or a stop at a
@@ -492,6 +516,8 @@ touching the border, so it takes `NodePerStep` and allocates no table. A reduce 
 grid1's land, travels in the state it threads.
 
 ### 19.10 Stopping early, several roots, in-order, and a fold without an array per node
+
+Active rule: [ARCHITECTURE.md](ARCHITECTURE.md#1910-stopping-early-several-roots-in-order-and-a-fold-without-an-array-per-node).
 
 The survey in §19.9 named what the engines lacked, and the owner opted into closing three of the
 gaps (2026-11-02). The design question was where each one belongs, and each went to the piece that

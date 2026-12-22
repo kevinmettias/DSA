@@ -12,7 +12,7 @@ Repository-wide documentation map: [DOCUMENTS.md](DOCUMENTS.md).
 ## Documents
 
 - [IMPROVEMENT-WORKLIST.md](IMPROVEMENT-WORKLIST.md) — Active ledger: open work, owner queue, open programmes and recorded objectives (2212 lines).
-- [IMPROVEMENT-WORKLIST-PROGRAM.md](IMPROVEMENT-WORKLIST-PROGRAM.md) — Programme records: detailed programme specifications and decision records (2641 lines).
+- [IMPROVEMENT-WORKLIST-PROGRAM.md](IMPROVEMENT-WORKLIST-PROGRAM.md) — Programme records: detailed programme specifications and decision records (2651 lines).
 - [IMPROVEMENT-WORKLIST-HISTORY.md](IMPROVEMENT-WORKLIST-HISTORY.md) — History: closed phase ledgers and loop decisions (20780 lines).
 
 ## Active worklist
@@ -113,10 +113,10 @@ Repository-wide documentation map: [DOCUMENTS.md](DOCUMENTS.md).
 ## Programme records
 
 - [L12 phase 5: work items (written 2026-12-09; specified, not authorized)](IMPROVEMENT-WORKLIST-PROGRAM.md#l12-phase-5-work-items-written-2026-12-09-specified-not-authorized) (line 11)
-- [L12 owner decisions of 2026-12-06: work items](IMPROVEMENT-WORKLIST-PROGRAM.md#l12-owner-decisions-of-2026-12-06-work-items) (line 277)
-- [L12 arity research specification (written 2026-12-06 for the owner's review; not authorized)](IMPROVEMENT-WORKLIST-PROGRAM.md#l12-arity-research-specification-written-2026-12-06-for-the-owners-review-not-authorized) (line 497)
-- [Program B continued: the owner's decisions after the review of cc92615f (2026-12-07)](IMPROVEMENT-WORKLIST-PROGRAM.md#program-b-continued-the-owners-decisions-after-the-review-of-cc92615f-2026-12-07) (line 1678)
-- [Program S: strategy surfaces and the specialization frontier (owner, 2026-12-08)](IMPROVEMENT-WORKLIST-PROGRAM.md#program-s-strategy-surfaces-and-the-specialization-frontier-owner-2026-12-08) (line 1881)
+- [L12 owner decisions of 2026-12-06: work items](IMPROVEMENT-WORKLIST-PROGRAM.md#l12-owner-decisions-of-2026-12-06-work-items) (line 279)
+- [L12 arity research specification (written 2026-12-06 for the owner's review; not authorized)](IMPROVEMENT-WORKLIST-PROGRAM.md#l12-arity-research-specification-written-2026-12-06-for-the-owners-review-not-authorized) (line 501)
+- [Program B continued: the owner's decisions after the review of cc92615f (2026-12-07)](IMPROVEMENT-WORKLIST-PROGRAM.md#program-b-continued-the-owners-decisions-after-the-review-of-cc92615f-2026-12-07) (line 1684)
+- [Program S: strategy surfaces and the specialization frontier (owner, 2026-12-08)](IMPROVEMENT-WORKLIST-PROGRAM.md#program-s-strategy-surfaces-and-the-specialization-frontier-owner-2026-12-08) (line 1889)
 
 ## Closed history
 
