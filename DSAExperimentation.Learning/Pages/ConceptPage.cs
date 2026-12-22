@@ -11,6 +11,8 @@ namespace DSAExperimentation.Learning.Pages;
 // prose or a benchmark that never ran.
 internal sealed record RelatedProblemsView(Type Type, string Title, int ProblemCount);
 
+internal sealed record SpecializedProblemView(string Title, string Slug, string Change);
+
 internal sealed record ConceptPage
 {
     public required string Title { get; init; }
@@ -34,6 +36,8 @@ internal sealed record ConceptPage
     public required IReadOnlyList<VariationApplications> Applications { get; init; }
 
     public IReadOnlyList<RelatedProblemsView> RelatedProblems { get; init; } = [];
+
+    public IReadOnlyList<SpecializedProblemView> SpecializedProblems { get; init; } = [];
 
     public required IReadOnlyList<ProposedApplication> Proposed { get; init; }
 }

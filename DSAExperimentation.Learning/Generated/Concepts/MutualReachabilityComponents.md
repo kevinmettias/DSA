@@ -259,6 +259,13 @@ strategies whose code reaches it, or both.
   - constraints: n == favorite.length; 2 <= n <= 10^5; 0 <= favorite[i] <= n - 1; favorite[i] != i
   - `MaximumInvitedByGraphPrimitiveComposition` [no role] — judged 61, differential 0, execution only 0, not applicable 0, skipped 63, failed 0
 
+## Specialized problems
+
+Problems whose specialization chain names this computational model and whose strategies
+reach their concepts through another model:
+
+- [Count Islands With Total Value Divisible by K](../Problems/count-islands-with-total-value-divisible-by-k.md) (`count-islands-with-total-value-divisible-by-k`) — Count connected islands whose total value is divisible by k
+
 ## Proposed applications
 
 - none

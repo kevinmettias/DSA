@@ -495,6 +495,13 @@ strategies whose code reaches it, or both.
   - constraints: n == aliceValues.length == bobValues.length; 1 <= n <= 10^5; 1 <= aliceValues[i], bobValues[i] <= 100
   - `WinnerByMergeSortGreedy` [no role] — judged 96, differential 0, execution only 0, not applicable 0, skipped 3, failed 0
 
+## Specialized problems
+
+Problems whose specialization chain names this computational model and whose strategies
+reach their concepts through another model:
+
+- [Stone Game IV](../Problems/stone-game-iv.md) (`stone-game-iv`) — Decide the square-removal impartial game using Grundy valuation
+
 ## Proposed applications
 
 - none

@@ -143,6 +143,15 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= triplets.length <= 10^5; triplets[i].length == target.length == 3; 1 <= ai, bi, ci, x, y, z <= 1000
   - `CanFormTargetBySetTrackedLinearScan` [no role] — judged 119, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+## Specialized problems
+
+Problems whose specialization chain names this computational model and whose strategies
+reach their concepts through another model:
+
+- [Maximum Product Subarray](../Problems/maximum-product-subarray.md) (`maximum-product-subarray`) — Find the maximum product of a contiguous subarray
+- [Maximum Subarray](../Problems/maximum-subarray.md) (`maximum-subarray`) — Find the maximum sum of a non-empty contiguous subarray using Kadane's rolling recurrence
+- [Maximum Sum Circular Subarray](../Problems/maximum-sum-circular-subarray.md) (`maximum-sum-circular-subarray`) — Find the maximum circular subarray sum
+
 ## Proposed applications
 
 - none

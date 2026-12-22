@@ -130,6 +130,17 @@ internal static class ProblemPages
 
         text.Append("## Specialization chain").Append(lineFeed).Append(lineFeed);
         text.Append("- shared computation: ").Append(specialization.SharedComputation).Append(lineFeed);
+
+        var models = ComputationalModels.Of(specialization.SharedComputation);
+        if (models.Count > 0)
+        {
+            text.Append("- computational model: ")
+                .AppendJoin("; ", models.Select(type =>
+                    $"[{ConceptSet.InstanceOf(type).Title}]({LinkFromProblems(type)})"))
+                .Append(" (definition, laws, contracts, implementations, experiments and evidence).")
+                .Append(lineFeed);
+        }
+
         text.Append("- change from shared computation: ")
             .Append(specialization.ChangeFromSharedComputation).Append(lineFeed);
 
@@ -271,6 +282,17 @@ internal static class ProblemPages
         foreach (var chain in chains)
         {
             text.Append("### ").Append(chain.Key).Append(LearningConstants.LineFeed).Append(LearningConstants.LineFeed);
+
+            var models = ComputationalModels.Of(chain.Key);
+            if (models.Count > 0)
+            {
+                text.Append("Computational model: ")
+                    .AppendJoin("; ", models.Select(type =>
+                        $"[{ConceptSet.InstanceOf(type).Title}]"
+                        + $"({LinkFromProblems(type)})"))
+                    .Append(" — definition, laws, contracts, implementations, experiments and evidence.")
+                    .Append(LearningConstants.LineFeed).Append(LearningConstants.LineFeed);
+            }
 
             foreach (var entry in chain
                 .OrderBy(entry => LeetCodeCatalog.Question(ConceptApplications.SlugOf(entry.Problem)).Title, StringComparer.Ordinal))

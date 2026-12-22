@@ -36,6 +36,7 @@ internal static class ConceptPageRenderer
         AppendExperiments(text, page.Experiments);
         AppendEvidence(text, page.Evidence);
         AppendApplications(text, page.Applications, page.RelatedProblems);
+        AppendSpecializedProblems(text, page.SpecializedProblems);
         AppendProposed(text, page.Proposed, page.Title);
 
         return text.ToString();
@@ -385,6 +386,29 @@ internal static class ConceptPageRenderer
     // for it, read from the verdict counts the line already carries rather than a second fact.
     private static int NotApplicableCount(StrategyApplication strategy) =>
         strategy.VerdictCounts.FirstOrDefault(count => count.Kind == ConceptApplications.NotApplicableWord).Count;
+
+    private static void AppendSpecializedProblems(StringBuilder text, IReadOnlyList<SpecializedProblemView> problems)
+    {
+        if (problems.Count == 0)
+        {
+            return;
+        }
+
+        text.Append("## Specialized problems").Append(LearningConstants.LineFeed).Append(LearningConstants.LineFeed);
+        text.Append("Problems whose specialization chain names this computational model and whose strategies")
+            .Append(LearningConstants.LineFeed);
+        text.Append("reach their concepts through another model:").Append(LearningConstants.LineFeed)
+            .Append(LearningConstants.LineFeed);
+
+        foreach (var problem in problems)
+        {
+            text.Append("- [").Append(problem.Title).Append("](").Append(ProblemPages.LinkFromConcepts(problem.Slug))
+                .Append(") (`").Append(problem.Slug).Append("`) — ").Append(problem.Change)
+                .Append(LearningConstants.LineFeed);
+        }
+
+        text.Append(LearningConstants.LineFeed);
+    }
 
     // Applications the curation proposes and the code does not answer: never mixed with the problems
     // section, which lists strategy reductions, so potential applicability reads as what it is.

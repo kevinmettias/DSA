@@ -39,8 +39,33 @@ internal static class ConceptPageBuilder
             Evidence = EvidenceOf(specializations, measurements),
             Applications = applications,
             RelatedProblems = RelatedProblemsOf(conceptType, related, applications),
+            SpecializedProblems = SpecializedProblemsOf(conceptType, applications),
             Proposed = ProposedOf(conceptType),
         };
+    }
+
+    private static IReadOnlyList<SpecializedProblemView> SpecializedProblemsOf(
+        Type conceptType,
+        IReadOnlyList<VariationApplications> applications)
+    {
+        var direct = applications
+            .SelectMany(group => group.Problems)
+            .Select(problem => problem.TitleSlug)
+            .ToHashSet(StringComparer.Ordinal);
+
+        return
+        [
+            .. ProblemSpecializations.All
+                .Where(entry => ComputationalModels.Of(entry.SharedComputation).Contains(conceptType))
+                .Select(entry => (Entry: entry, Slug: ConceptApplications.SlugOf(entry.Solution)))
+                .Where(entry => !direct.Contains(entry.Slug))
+                .Select(entry => new SpecializedProblemView(
+                    LeetCodeCatalog.Question(entry.Slug).Title,
+                    entry.Slug,
+                    entry.Entry.ChangeFromSharedComputation))
+                .OrderBy(problem => problem.Title, StringComparer.Ordinal)
+                .ThenBy(problem => problem.Slug, StringComparer.Ordinal),
+        ];
     }
 
     private static IReadOnlyList<RelatedProblemsView> RelatedProblemsOf(

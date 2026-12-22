@@ -181,6 +181,13 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= nums.length <= 100; 1 <= nums[i].length <= 100; nums[i] consists of only digits.; All nums[i].length are equal.; 1 <= queries.length <= 100; queries[i].length == 2; 1 <= ki <= nums.length; 1 <= trimi <= nums[i].length
   - `AnswerQueriesByMergeSort` [no role] — judged 86, differential 0, execution only 0, not applicable 0, skipped 8, failed 0
 
+## Specialized problems
+
+Problems whose specialization chain names this computational model and whose strategies
+reach their concepts through another model:
+
+- [Find the Sum of Subsequence Powers](../Problems/find-the-sum-of-subsequence-powers.md) (`find-the-sum-of-subsequence-powers`) — Sum subsequence powers by counting gap-threshold chains and weighting runs
+
 ## Proposed applications
 
 - none

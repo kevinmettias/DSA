@@ -497,6 +497,57 @@ public sealed partial class ProblemPagesTests
     }
 
     [Fact]
+    public void EverySpecializationChain_MapsToAConceptModelAndLinksIt()
+    {
+        var chains = ProblemSpecializations.All
+            .Select(entry => entry.SharedComputation)
+            .Distinct(StringComparer.Ordinal)
+            .OrderBy(chain => chain, StringComparer.Ordinal)
+            .ToList();
+        var mapped = ComputationalModels.SharedComputations.ToHashSet(StringComparer.Ordinal);
+        var missing = chains.Where(chain => !mapped.Contains(chain)).ToList();
+        var unused = mapped.Where(chain => !chains.Contains(chain, StringComparer.Ordinal)).ToList();
+        var nonConcepts = mapped
+            .SelectMany(ComputationalModels.Of)
+            .Where(type => !ConceptSet.IsConcept(type))
+            .Select(type => type.Name)
+            .Distinct()
+            .ToList();
+
+        Assert.True(missing.Count == 0, $"Unmapped specialization chains: {string.Join(", ", missing)}.");
+        Assert.True(unused.Count == 0, $"Computational model mappings for no chain: {string.Join(", ", unused)}.");
+        Assert.True(nonConcepts.Count == 0, $"Computational models that are not concepts: {string.Join(", ", nonConcepts)}.");
+
+        var pages = Pages.Value.ToDictionary(page => page.RelativePath, page => Normalized(page.Content), StringComparer.Ordinal);
+        var readme = pages[ProblemPages.ReadmePath];
+
+        foreach (var chain in chains)
+        {
+            Assert.Contains($"### {chain}\n\nComputational model: [", readme, StringComparison.Ordinal);
+        }
+
+        foreach (var page in Pages.Value.Where(page => page.RelativePath != ProblemPages.ReadmePath))
+        {
+            Assert.Contains("- computational model: [", Normalized(page.Content), StringComparison.Ordinal);
+        }
+
+        var conceptPages = ConceptPages.Render()
+            .ToDictionary(page => page.RelativePath, page => page.Content, StringComparer.Ordinal);
+
+        foreach (var entry in ProblemSpecializations.All)
+        {
+            var slug = ConceptApplications.SlugOf(entry.Solution);
+            foreach (var model in ComputationalModels.Of(entry.SharedComputation))
+            {
+                Assert.Contains(
+                    $"../Problems/{slug}.md",
+                    conceptPages[ConceptPages.RelativePathOf(model)],
+                    StringComparison.Ordinal);
+            }
+        }
+    }
+
+    [Fact]
     public void ProblemIndex_CoversEveryCuratedProblemWithAComputedSpecialization()
     {
         var specialized = ProblemSpecializations.All.Select(entry => entry.Solution).ToHashSet();

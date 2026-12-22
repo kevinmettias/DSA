@@ -335,6 +335,14 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= nums.length <= 19; 1 <= nums[i] <= 10^9
   - `MaxPartitionValueBySubsetXorBasis` [no role] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+## Specialized problems
+
+Problems whose specialization chain names this computational model and whose strategies
+reach their concepts through another model:
+
+- [Count Ways to Make Array With Product](../Problems/count-ways-to-make-array-with-product.md) (`count-ways-to-make-array-with-product`) — Count arrays with a given product by distributing prime exponents
+- [Count the Number of Ideal Arrays](../Problems/count-the-number-of-ideal-arrays.md) (`count-the-number-of-ideal-arrays`) — Count arrays where every element divides the next using divisor-chain DP
+
 ## Proposed applications
 
 - none

@@ -8,6 +8,8 @@ Each shared computation is stated once; every problem under it changes one aspec
 
 ### Backtracking search over partial assignments with undo
 
+Computational model: [Backtracking search](../Concepts/BacktrackingSearch.md) — definition, laws, contracts, implementations, experiments and evidence.
+
 - [All Paths From Source to Target](all-paths-from-source-to-target.md) — Enumerate every path from source to target in a DAG
 - [Beautiful Arrangement](beautiful-arrangement.md) — Count permutations satisfying divisibility at every position
 - [Beautiful Array](beautiful-array.md) — Construct an array of length n with no three-term arithmetic subsequence
@@ -62,9 +64,13 @@ Each shared computation is stated once; every problem under it changes one aspec
 
 ### Binary search over a monotone ordered domain
 
+Computational model: [Binary search](../Concepts/BisectionSearch.md) — definition, laws, contracts, implementations, experiments and evidence.
+
 - [Binary Search](binary-search.md) — Find the index of a target value in a sorted array or report that it is absent
 
 ### Binary-tree structural fold over linked binary nodes
+
+Computational model: [Binary-tree fold](../Concepts/BinaryTreeFold.md) — definition, laws, contracts, implementations, experiments and evidence.
 
 - [All Elements in Two Binary Search Trees](all-elements-in-two-binary-search-trees.md) — Return the sorted values of two BSTs combined
 - [Balance a Binary Search Tree](balance-a-binary-search-tree.md) — Balance an arbitrary binary search tree
@@ -117,6 +123,8 @@ Each shared computation is stated once; every problem under it changes one aspec
 
 ### Bounded integer arithmetic and enumeration
 
+Computational model: [Bounded integer arithmetic](../Concepts/BoundedIntegerArithmetic.md) — definition, laws, contracts, implementations, experiments and evidence.
+
 - [Add Binary](add-binary.md) — Add two binary strings as digits without converting to a numeric type
 - [Add Digits](add-digits.md) — Reduce an integer to its single-digit digital root by repeated digit summation
 - [Add Strings](add-strings.md) — Add two decimal digit strings without converting to a numeric type
@@ -168,6 +176,8 @@ Each shared computation is stated once; every problem under it changes one aspec
 
 ### Candidate dominance on a sliding window over arrival order
 
+Computational model: [Candidate dominance](../Concepts/CandidateDominance.md) — definition, laws, contracts, implementations, experiments and evidence.
+
 - [Constrained Subsequence Sum](constrained-subsequence-sum.md) — Maximize a subsequence sum with bounded gaps between chosen indices
 - [Continuous Subarrays](continuous-subarrays.md) — Count contiguous subarrays whose spread is at most two
 - [Count Partitions With Max-Min Difference at Most K](count-partitions-with-max-min-difference-at-most-k.md) — Count partitions whose every segment spread stays at most k
@@ -184,6 +194,8 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Sliding Window Maximum](sliding-window-maximum.md) — Report the maximum of every fixed-size window in one pass
 
 ### Character-sequence scanning and parsing
+
+Computational model: [Character-sequence scanning](../Concepts/CharacterSequenceScanning.md) — definition, laws, contracts, implementations, experiments and evidence.
 
 - [Ambiguous Coordinates](ambiguous-coordinates.md) — Return all possible coordinate representations formed by splitting and parenthesizing wrapped digits
 - [Backspace String Compare](backspace-string-compare.md) — Decide whether two strings with backspace characters produce equal typed text
@@ -206,6 +218,8 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Vowels of All Substrings](vowels-of-all-substrings.md) — Sum the number of vowels over every substring
 
 ### Equivalence partition maintenance under unions and connectivity queries
+
+Computational model: [Equivalence partition](../Concepts/PartitionMaintenance.md) — definition, laws, contracts, implementations, experiments and evidence.
 
 - [Accounts Merge](accounts-merge.md) — Merge accounts whose email sets overlap
 - [Bricks Falling When Hit](bricks-falling-when-hit.md) — Report how many bricks lose roof connectivity after each hit
@@ -261,9 +275,13 @@ Each shared computation is stated once; every problem under it changes one aspec
 
 ### Exact cover search over constraint columns
 
+Computational model: [Exact cover search](../Concepts/ExactCoverSearch.md) — definition, laws, contracts, implementations, experiments and evidence.
+
 - [Sudoku Solver](sudoku-solver.md) — Solve a Sudoku board as an exact cover of placement rows against constraints
 
 ### Exhaustive minimax and Grundy valuation of finite game positions
+
+Computational model: [Adversarial search](../Concepts/AdversarialSearch.md) — definition, laws, contracts, implementations, experiments and evidence.
 
 - [Find Winner on a Tic Tac Toe Game](find-winner-on-a-tic-tac-toe-game.md) — Determine the winner of a completed or in-progress Tic-Tac-Toe game from its move list
 - [Find the Winner of the Circular Game](find-the-winner-of-the-circular-game.md) — Find the last remaining friend in a circular elimination game counting stepSize each round
@@ -277,6 +295,8 @@ Each shared computation is stated once; every problem under it changes one aspec
 
 ### Exponentiation by squaring and exponent decomposition
 
+Computational model: [Memoized recurrence](../Concepts/MemoizedRecurrence.md) — definition, laws, contracts, implementations, experiments and evidence.
+
 - [Count Collisions of Monkeys on a Polygon](count-collisions-of-monkeys-on-a-polygon.md) — Count direction assignments on an n-vertex polygon where at least one collision occurs
 - [Count Good Numbers](count-good-numbers.md) — Count good digit strings where even positions have 5 choices and odd positions have 4 choices
 - [Minimum Non-Zero Product of the Array Elements](minimum-non-zero-product-of-the-array-elements.md) — Minimize the product of array elements after bit-swapping pairs with fixed sum
@@ -284,6 +304,8 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Super Pow](super-pow.md) — Compute base raised to an arbitrarily long digit-by-digit exponent modulo 1337
 
 ### Frontier exploration over reachable states with a visited guard
+
+Computational model: [Frontier exploration](../Concepts/FrontierExploration.md) — definition, laws, contracts, implementations, experiments and evidence.
 
 - [01 Matrix](01-matrix.md) — Set each cell to its distance to the nearest zero
 - [All Ancestors of a Node in a Directed Acyclic Graph](all-ancestors-of-a-node-in-a-directed-acyclic-graph.md) — List every ancestor of each node in a DAG
@@ -372,6 +394,8 @@ Each shared computation is stated once; every problem under it changes one aspec
 
 ### Geometric predicate and measurement over coordinates
 
+Computational model: [Geometric computation](../Concepts/GeometricComputation.md) — definition, laws, contracts, implementations, experiments and evidence.
+
 - [Angles of a Triangle](angles-of-a-triangle.md) — Return the interior angles of a triangle from its three side lengths, or an empty array if invalid
 - [Check If It Is a Straight Line](check-if-it-is-a-straight-line.md) — Decide whether all given points lie on one straight line
 - [Circle and Rectangle Overlapping](circle-and-rectangle-overlapping.md) — Decide whether a circle and an axis-aligned rectangle overlap
@@ -403,6 +427,8 @@ Each shared computation is stated once; every problem under it changes one aspec
 
 ### Graph component decomposition over reachability equivalence classes
 
+Computational model: [Connected components](../Concepts/ReachabilityComponents.md); [Strongly connected components](../Concepts/MutualReachabilityComponents.md) — definition, laws, contracts, implementations, experiments and evidence.
+
 - [Count Islands With Total Value Divisible by K](count-islands-with-total-value-divisible-by-k.md) — Count connected islands whose total value is divisible by k
 - [Count Visited Nodes in a Directed Graph](count-visited-nodes-in-a-directed-graph.md) — Count distinct visited nodes from every start in a functional graph
 - [Longest Cycle in a Graph](longest-cycle-in-a-graph.md) — Find the longest cycle in a graph where every node has at most one outgoing edge
@@ -410,10 +436,14 @@ Each shared computation is stated once; every problem under it changes one aspec
 
 ### Halving-run elimination recurrence
 
+Computational model: [Memoized recurrence](../Concepts/MemoizedRecurrence.md) — definition, laws, contracts, implementations, experiments and evidence.
+
 - [Elimination Game](elimination-game.md) — Find the last surviving number after alternating passes remove every other number
 - [Last Remaining Integer After Alternating Deletion Operations](last-remaining-integer-after-alternating-deletion-operations.md) — Find the last remaining integer after alternating left/right every-second deletions
 
 ### Hash-backed membership and frequency lookup
+
+Computational model: [Hash-backed lookup](../Concepts/HashBackedLookup.md) — definition, laws, contracts, implementations, experiments and evidence.
 
 - [Contains Duplicate](contains-duplicate.md) — Decide whether any value appears more than once in an array
 - [Delete Nodes From Linked List Present in Array](delete-nodes-from-linked-list-present-in-array.md) — Remove every node whose value appears in a given array
@@ -437,6 +467,8 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [X of a Kind in a Deck of Cards](x-of-a-kind-in-a-deck-of-cards.md) — Decide whether a deck can be partitioned into groups of equal size greater than one
 
 ### Linear-time string matching and prefix/palindrome indexing
+
+Computational model: [Suffix text index](../Concepts/SuffixTextIndex.md) — definition, laws, contracts, implementations, experiments and evidence.
 
 - [Check if DFS Strings Are Palindromes](check-if-dfs-strings-are-palindromes.md) — Decide for each tree node whether its root-to-node characters form a palindrome
 - [Count Cells in Overlapping Horizontal and Vertical Substrings](count-cells-in-overlapping-horizontal-and-vertical-substrings.md) — Count cells covered by a pattern both horizontally and vertically
@@ -474,6 +506,8 @@ Each shared computation is stated once; every problem under it changes one aspec
 
 ### Linked-list traversal and pointer manipulation
 
+Computational model: [Linked-list traversal](../Concepts/LinkedListTraversal.md) — definition, laws, contracts, implementations, experiments and evidence.
+
 - [Copy List with Random Pointer](copy-list-with-random-pointer.md) — Create a deep copy of a linked list whose nodes carry an extra random pointer
 - [Delete Node in a Linked List](delete-node-in-a-linked-list.md) — Delete a named non-tail node in a singly linked list without access to its head
 - [Delete the Middle Node of a Linked List](delete-the-middle-node-of-a-linked-list.md) — Delete the middle node of a linked list in one pass
@@ -504,6 +538,8 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Swapping Nodes in a Linked List](swapping-nodes-in-a-linked-list.md) — Swap the values of the k-th node from the start and k-th node from the end of a linked list
 
 ### Memoized recurrence over a subproblem state graph
+
+Computational model: [Memoized recurrence](../Concepts/MemoizedRecurrence.md) — definition, laws, contracts, implementations, experiments and evidence.
 
 - [ Check if There Is a Valid Parentheses String Path](check-if-there-is-a-valid-parentheses-string-path.md) — Decide whether a monotone grid path spells a balanced parenthesis string
 - [Airplane Seat Assignment Probability](airplane-seat-assignment-probability.md) — Compute the last passenger's seat probability from the first passenger's displacement choices
@@ -657,6 +693,8 @@ Each shared computation is stated once; every problem under it changes one aspec
 
 ### Modular combinatorial counting and factorial identities
 
+Computational model: [Memoized recurrence](../Concepts/MemoizedRecurrence.md) — definition, laws, contracts, implementations, experiments and evidence.
+
 - [Count K-Reducible Numbers Less Than N](count-k-reducible-numbers-less-than-n.md) — Count positive integers below n that reduce to one in at most k popcount steps
 - [Count Valid Sequences](count-valid-sequences.md) — Count positive integer sequences summing to n with even product by tabulated binomial coefficients
 - [Count the Number of Arrays with K Matching Adjacent Elements](count-the-number-of-arrays-with-k-matching-adjacent-elements.md) — Count arrays whose adjacent equal pairs exactly match a required count modulo 1e9+7
@@ -666,6 +704,8 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Prime Arrangements](prime-arrangements.md) — Count permutations of 1..n in which every prime sits at a prime index
 
 ### Monotone boundary search over a predicate-shaped ordered domain
+
+Computational model: [Monotone boundary search](../Concepts/MonotoneBoundarySearch.md) — definition, laws, contracts, implementations, experiments and evidence.
 
 - [Capacity To Ship Packages Within D Days](capacity-to-ship-packages-within-d-days.md) — Search a capacity range whose feasibility test simulates loading in order
 - [Count Elements With at Least K Greater Values](count-elements-with-at-least-k-greater-values.md) — Count elements that have at least k other elements strictly greater than them
@@ -726,6 +766,8 @@ Each shared computation is stated once; every problem under it changes one aspec
 
 ### Monotonic-stack span resolution over arrival order
 
+Computational model: [Candidate dominance](../Concepts/CandidateDominance.md) — definition, laws, contracts, implementations, experiments and evidence.
+
 - [132 Pattern](132-pattern.md) — Detect whether an array contains a 132-looking subsequence
 - [Apply Operations to Maximize Score](apply-operations-to-maximize-score.md) — Maximize the product of operationCount chosen subarray prime-score elements modulo 1e9+7
 - [Beautiful Towers I](beautiful-towers-i.md) — Maximize total heights of a mountain-shaped tower arrangement
@@ -771,13 +813,19 @@ Each shared computation is stated once; every problem under it changes one aspec
 
 ### Nested window scanning with running state
 
+Computational model: [Candidate dominance](../Concepts/CandidateDominance.md) — definition, laws, contracts, implementations, experiments and evidence.
+
 - [Subarray With Elements Greater Than Varying Threshold](subarray-with-elements-greater-than-varying-threshold.md) — Find a subarray whose minimum exceeds threshold divided by its length
 
 ### Order-statistic queries over a maintained multiset
 
+Computational model: [Ordered set](../Concepts/OrderedSet.md) — definition, laws, contracts, implementations, experiments and evidence.
+
 - [Finding MK Average](finding-mk-average.md) — Maintain a sliding window's trimmed mean through Fenwick order statistics
 
 ### Ordered-set membership and nearest-value queries over a dynamic set
+
+Computational model: [Ordered set](../Concepts/OrderedSet.md) — definition, laws, contracts, implementations, experiments and evidence.
 
 - [All O`one Data Structure](all-oone-data-structure.md) — Support increment/decrement key counts and O(1) min/max key lookup
 - [Closest Nodes Queries in a Binary Search Tree](closest-nodes-queries-in-a-binary-search-tree.md) — Report the floor and ceiling node values for each query in a BST
@@ -812,15 +860,21 @@ Each shared computation is stated once; every problem under it changes one aspec
 
 ### Pair cancellation over candidate values
 
+Computational model: [Pair cancellation](../Concepts/PairCancellation.md) — definition, laws, contracts, implementations, experiments and evidence.
+
 - [Majority Element](majority-element.md) — Find the element appearing more than half the time in an array
 - [Majority Element II](majority-element-ii.md) — Find every element appearing more than one third of the time in an array
 
 ### Prefix-difference range queries over group-valued sequences
 
+Computational model: [Prefix difference](../Concepts/PrefixDifference.md) — definition, laws, contracts, implementations, experiments and evidence.
+
 - [Range Sum Query - Immutable](range-sum-query-immutable.md) — Answer repeated immutable range sums from one prefix array
 - [Range Sum Query 2D - Immutable](range-sum-query-2d-immutable.md) — Answer repeated immutable rectangle sums from a 2D prefix table
 
 ### Priority-ordered extraction over a dynamic candidate set
+
+Computational model: [Priority queue](../Concepts/PriorityQueue.md) — definition, laws, contracts, implementations, experiments and evidence.
 
 - [Design Auction System](design-auction-system.md) — Support adding, updating, removing bids and returning the highest bidder
 - [Design Authentication Manager](design-authentication-manager.md) — Support token generation, renewal, and counting live tokens under a TTL
@@ -862,6 +916,8 @@ Each shared computation is stated once; every problem under it changes one aspec
 
 ### Randomized uniform sampling and permutation
 
+Computational model: [Randomized sampling](../Concepts/RandomizedSampling.md) — definition, laws, contracts, implementations, experiments and evidence.
+
 - [Generate Random Point in a Circle](generate-random-point-in-a-circle.md) — Generate a uniformly random point inside a circle given its center and radius
 - [Implement Rand10() Using Rand7()](implement-rand10-using-rand7.md) — Implement a uniform random integer in 1..10 using only a uniform 1..7 generator
 - [Linked List Random Node](linked-list-random-node.md) — Return a uniformly random node value from a singly linked list
@@ -871,6 +927,8 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Shuffle an Array](shuffle-an-array.md) — Shuffle an array uniformly at random and restore its original configuration
 
 ### Range aggregation over dynamically updated sequences
+
+Computational model: [Range aggregation](../Concepts/RangeAggregation.md) — definition, laws, contracts, implementations, experiments and evidence.
 
 - [Alternating Groups III](alternating-groups-iii.md) — Maintain the number of alternating groups of each length under color updates
 - [Block Placement Queries](block-placement-queries.md) — Answer block-placement feasibility queries under obstacle insertions
@@ -940,10 +998,14 @@ Each shared computation is stated once; every problem under it changes one aspec
 
 ### Rooted binary-tree path traversal
 
+Computational model: [Tree path traversal](../Concepts/TreePathTraversal.md) — definition, laws, contracts, implementations, experiments and evidence.
+
 - [Path Sum](path-sum.md) — Decide whether the tree has a root-to-leaf path whose node values sum to a target
 - [Step-By-Step Directions From a Binary Tree Node to Another](step-by-step-directions-from-a-binary-tree-node-to-another.md) — Return the step directions from one tree node to another as a path string
 
 ### Rooted-tree structural fold over unique-ancestry nodes
+
+Computational model: [Tree fold](../Concepts/TreeFold.md) — definition, laws, contracts, implementations, experiments and evidence.
 
 - [Basic Calculator](basic-calculator.md) — Evaluate an arithmetic expression with addition, subtraction, and nested parentheses
 - [Basic Calculator IV](basic-calculator-iv.md) — Evaluate an arithmetic expression with variables and parentheses into a sorted symbolic polynomial
@@ -974,6 +1036,8 @@ Each shared computation is stated once; every problem under it changes one aspec
 
 ### Running prefix-state accumulation and difference scanning
 
+Computational model: [Running prefix accumulation](../Concepts/PrefixAccumulation.md) — definition, laws, contracts, implementations, experiments and evidence.
+
 - [Candy](candy.md) — Minimize total candies so children with higher rating than a neighbor get strictly more
 - [Continuous Subarray Sum](continuous-subarray-sum.md) — Decide whether a subarray of length at least two sums to a multiple of a divisor
 - [Find the Score Difference in a Game](find-the-score-difference-in-a-game.md) — Find the first player's score minus the second's under role swaps triggered by odd points and periodic turns
@@ -998,6 +1062,8 @@ Each shared computation is stated once; every problem under it changes one aspec
 
 ### Sequential state-machine simulation
 
+Computational model: [State-machine simulation](../Concepts/StateMachineSimulation.md) — definition, laws, contracts, implementations, experiments and evidence.
+
 - [Baseball Game](baseball-game.md) — Compute the baseball game score from a sequence of operations
 - [Check If Digits Are Equal in String After Operations I](check-if-digits-are-equal-in-string-after-operations-i.md) — Decide whether the first and last digits of a string agree after adjacent-sum reductions
 - [Count The Repetitions](count-the-repetitions.md) — Count maximum repetitions of s2 in s1 repeated n1 times
@@ -1015,6 +1081,8 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Walking Robot Simulation II](walking-robot-simulation-ii.md) — Simulate a robot moving along the perimeter of a grid and report its position and direction
 
 ### Shortest-path relaxation over a non-negative weighted state graph
+
+Computational model: [Shortest-path relaxation](../Concepts/ShortestPathRelaxation.md) — definition, laws, contracts, implementations, experiments and evidence.
 
 - [Design Graph With Shortest Path Calculator](design-graph-with-shortest-path-calculator.md) — Answer shortest-path queries on a graph that gains edges
 - [Digit Operations to Make Two Integers Equal](digit-operations-to-make-two-integers-equal.md) — Transform one integer into another with minimum digit-operation cost
@@ -1054,6 +1122,8 @@ Each shared computation is stated once; every problem under it changes one aspec
 
 ### Single-pass sequence scan with running state
 
+Computational model: [Linear sequence scan](../Concepts/LinearSequenceScan.md) — definition, laws, contracts, implementations, experiments and evidence.
+
 - [Best Time to Buy and Sell Stock](best-time-to-buy-and-sell-stock.md) — Find the maximum profit from one buy followed by one later sell
 - [Best Time to Buy and Sell Stock II](best-time-to-buy-and-sell-stock-ii.md) — Maximize stock profit with unlimited transactions under a single-share holding limit
 - [Elevator Requests I](elevator-requests-i.md) — Compute total time for an elevator serving floor requests in order
@@ -1071,6 +1141,8 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Transformed Array](transformed-array.md) — Transform an array by shifting elements according to an index rule
 
 ### Sliding-window maintenance over contiguous segments
+
+Computational model: [Sliding-window maintenance](../Concepts/SlidingWindowMaintenance.md) — definition, laws, contracts, implementations, experiments and evidence.
 
 - [Best Time to Buy and Sell Stock using Strategy](best-time-to-buy-and-sell-stock-using-strategy.md) — Maximize profit from overwriting one fixed-length window with hold-then-sell
 - [Check If a String Contains All Binary Codes of Size K](check-if-a-string-contains-all-binary-codes-of-size-k.md) — Decide whether every k-length binary string appears as a substring
@@ -1102,6 +1174,8 @@ Each shared computation is stated once; every problem under it changes one aspec
 
 ### Sorted greedy selection over candidates
 
+Computational model: [Sorted greedy selection](../Concepts/SortedGreedySelection.md) — definition, laws, contracts, implementations, experiments and evidence.
+
 - [Assign Cookies](assign-cookies.md) — Maximize how many children receive a cookie at least as large as their greed factor
 - [Boats to Save People](boats-to-save-people.md) — Find the fewest boats needed when each boat holds at most two people and a weight limit
 - [Longest Binary Subsequence Less Than or Equal to K](longest-binary-subsequence-less-than-or-equal-to-k.md) — Find the longest subsequence of a binary string whose binary value is at most k
@@ -1115,11 +1189,15 @@ Each shared computation is stated once; every problem under it changes one aspec
 
 ### Sorted two-pointer convergence over ordered candidates
 
+Computational model: [Sorted two-pointer convergence](../Concepts/SortedTwoPointer.md) — definition, laws, contracts, implementations, experiments and evidence.
+
 - [3Sum](3sum.md) — Find all unique triplets in an array that sum to zero
 - [3Sum Closest](3sum-closest.md) — Find the triplet sum closest to a target value
 - [3Sum With Multiplicity](3sum-with-multiplicity.md) — Count index triples summing to a target modulo 1e9+7
 
 ### Sorting and ordered traversal over a finite sequence
+
+Computational model: [Comparison sorting](../Concepts/ComparisonSorting.md) — definition, laws, contracts, implementations, experiments and evidence.
 
 - [Array Partition](array-partition.md) — Maximize the sum of pair minimums after splitting 2n numbers into n pairs
 - [Count the Number of Good Partitions](count-the-number-of-good-partitions.md) — Count partitions where every value stays within one contiguous segment
@@ -1144,10 +1222,14 @@ Each shared computation is stated once; every problem under it changes one aspec
 
 ### Stack-based collision resolution
 
+Computational model: [Stack collision resolution](../Concepts/StackCollisionResolution.md) — definition, laws, contracts, implementations, experiments and evidence.
+
 - [Asteroid Collision](asteroid-collision.md) — Resolve all collisions between right-moving and left-moving asteroids and report the survivors
 - [Robot Collisions](robot-collisions.md) — Report the surviving healths after all collisions between right-moving and left-moving robots
 
 ### Stateful data-structure operation maintenance
+
+Computational model: [Stateful data-structure operations](../Concepts/StatefulDataStructure.md) — definition, laws, contracts, implementations, experiments and evidence.
 
 - [Apply Discount Every n Orders](apply-discount-every-n-orders.md) — Implement a cashier that totals item prices and applies a discount on every n-th customer
 - [Design Bitset](design-bitset.md) — Implement a fixed-size bitset supporting set, clear, flip, flip at index, bit at index, and count of set bits
@@ -1181,6 +1263,8 @@ Each shared computation is stated once; every problem under it changes one aspec
 
 ### Suffix indexing over one text or a collection of words
 
+Computational model: [Suffix text index](../Concepts/SuffixTextIndex.md) — definition, laws, contracts, implementations, experiments and evidence.
+
 - [Last Substring in Lexicographical Order](last-substring-in-lexicographical-order.md) — Return the maximal suffix read from the final suffix-array entry
 - [Longest Common Suffix Queries](longest-common-suffix-queries.md) — Answer longest-common-suffix queries through a reversed-word trie
 - [Longest Duplicate Substring](longest-duplicate-substring.md) — Find the longest repeated substring from the suffix array's longest repeat
@@ -1189,9 +1273,13 @@ Each shared computation is stated once; every problem under it changes one aspec
 
 ### Suffix-extremum greedy cutting
 
+Computational model: [Suffix-extremum greedy cutting](../Concepts/SuffixExtremumGreedy.md) — definition, laws, contracts, implementations, experiments and evidence.
+
 - [Lexicographically Maximum MEX Array](lexicographically-maximum-mex-array.md) — Partition an array into prefixes whose sequence of MEX values is lexicographically maximum
 
 ### Trie-indexed prefix lookups over string keys
+
+Computational model: [Prefix key index](../Concepts/PrefixKeyIndex.md) — definition, laws, contracts, implementations, experiments and evidence.
 
 - [Check If a Word Occurs As a Prefix of Any Word in a Sentence](check-if-a-word-occurs-as-a-prefix-of-any-word-in-a-sentence.md) — Find the 1-indexed position of the first word in a sentence starting with a search prefix
 - [Count Pairs With XOR in a Range](count-pairs-with-xor-in-a-range.md) — Count pairs whose XOR lies in a numeric range
@@ -1221,6 +1309,8 @@ Each shared computation is stated once; every problem under it changes one aspec
 
 ### Two-dimensional grid traversal and coordinate processing
 
+Computational model: [Grid traversal](../Concepts/GridTraversal.md) — definition, laws, contracts, implementations, experiments and evidence.
+
 - [Available Captures for Rook](available-captures-for-rook.md) — Count the white rooks' available captures of black pawns on a chessboard
 - [Check Knight Tour Configuration](check-knight-tour-configuration.md) — Validate whether a grid describes a valid knight's tour configuration on an n×n board
 - [Count Servers that Communicate](count-servers-that-communicate.md) — Count servers in a grid that can communicate with at least one other server in their row or column
@@ -1246,6 +1336,8 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Zigzag Grid Traversal With Skip](zigzag-grid-traversal-with-skip.md) — Return grid values in alternating row directions skipping every other cell
 
 ### Two-largest blocking-bound gain scan
+
+Computational model: [Two-largest blocking-bound gain](../Concepts/TwoLargestBoundGain.md) — definition, laws, contracts, implementations, experiments and evidence.
 
 - [Maximize Subarrays After Removing One Conflicting Pair](maximize-subarrays-after-removing-one-conflicting-pair.md) — Maximize the number of valid subarrays after removing exactly one conflicting pair
 

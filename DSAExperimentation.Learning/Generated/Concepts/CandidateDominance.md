@@ -405,6 +405,13 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= nums.length <= 10^5; -10^5 <= nums[i] <= 10^5; 1 <= k <= 10^9
   - `ShortestSubarrayByMonotonicDeque` [no role] — judged 112, differential 0, execution only 0, not applicable 0, skipped 3, failed 0
 
+## Specialized problems
+
+Problems whose specialization chain names this computational model and whose strategies
+reach their concepts through another model:
+
+- [Odd Even Jump](../Problems/odd-even-jump.md) (`odd-even-jump`) — Count starting indices from which odd and even jumps can reach the last index
+
 ## Proposed applications
 
 - none

@@ -135,6 +135,16 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= operations.length <= 1000; operations[i] is "C", "D", "+", or a string representing an integer in the range [-3 * 10^4, 3 * 10^4].; For operation "+", there will always be at least two previous scores on the record.; For operations "C" and "D", there will always be at least one previous score on the record.
   - `CalPointsByStackReplay` [no role] — judged 72, differential 0, execution only 0, not applicable 0, skipped 3, failed 0
 
+## Specialized problems
+
+Problems whose specialization chain names this computational model and whose strategies
+reach their concepts through another model:
+
+- [Check If Digits Are Equal in String After Operations I](../Problems/check-if-digits-are-equal-in-string-after-operations-i.md) (`check-if-digits-are-equal-in-string-after-operations-i`) — Decide whether the first and last digits of a string agree after adjacent-sum reductions
+- [Count The Repetitions](../Problems/count-the-repetitions.md) (`count-the-repetitions`) — Count maximum repetitions of s2 in s1 repeated n1 times
+- [Find Triangular Sum of an Array](../Problems/find-triangular-sum-of-an-array.md) (`find-triangular-sum-of-an-array`) — Compute the final element of the triangular adjacent-sum reduction
+- [Find the N-th Value After K Seconds](../Problems/find-the-n-th-value-after-k-seconds.md) (`find-the-n-th-value-after-k-seconds`) — Compute the last array value after k seconds of left-to-right prefix-sum updates
+
 ## Proposed applications
 
 - none

@@ -246,6 +246,15 @@ strategies whose code reaches it, or both.
   - constraints: m == grid.length; n == grid[i].length; 1 <= m, n <= 300; grid[i][j] is '0' or '1'.
   - `CountIslandsByConnectedComponents` [no role] — judged 59, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+## Specialized problems
+
+Problems whose specialization chain names this computational model and whose strategies
+reach their concepts through another model:
+
+- [Count Visited Nodes in a Directed Graph](../Problems/count-visited-nodes-in-a-directed-graph.md) (`count-visited-nodes-in-a-directed-graph`) — Count distinct visited nodes from every start in a functional graph
+- [Longest Cycle in a Graph](../Problems/longest-cycle-in-a-graph.md) (`longest-cycle-in-a-graph`) — Find the longest cycle in a graph where every node has at most one outgoing edge
+- [Maximum Employees to Be Invited to a Meeting](../Problems/maximum-employees-to-be-invited-to-a-meeting.md) (`maximum-employees-to-be-invited-to-a-meeting`) — Maximize employees seated around a table under favorite-neighbor constraints
+
 ## Proposed applications
 
 - none
