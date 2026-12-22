@@ -32389,6 +32389,27 @@
       "source": "declaration: implemented interface"
     },
     {
+      "from": "DSAExperimentation.Domain.Mathematics.Differential.ExponentialGrowthField",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Differential.IVectorField\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Differential.FiniteMarkovGenerator",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Differential.IGenerator",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Differential.MatrixDifferentialOperator",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Differential.IDifferentialOperator\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
       "from": "DSAExperimentation.Domain.Mathematics.Economics.PriceLevelLattice",
       "kind": "implements",
       "to": "DSAExperimentation.Domain.Mathematics.Algebra.Lattices.ICompleteLattice\u00601",
