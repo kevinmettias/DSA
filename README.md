@@ -4,6 +4,9 @@
 rather than against a concrete data structure. The design is then stress-tested by composing
 the library into solutions for more than a thousand LeetCode problems.**
 
+For the complete navigation map, including architecture rules, evidence, walklists and generated
+learning indexes, start at [DOCUMENTS.md](DOCUMENTS.md).
+
 C# · .NET 10 · ~24,100 lines of core-library code · 35 data-structure and 37 algorithm folders ·
 1,105 problem solutions · 8,158 test methods · 4,558 benchmarks
 <sub>(measured 2026-12-06: library lines exclude blanks and comments; folders are those holding code;

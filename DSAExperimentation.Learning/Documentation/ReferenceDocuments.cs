@@ -6,14 +6,17 @@ using DSAExperimentation.Learning.Evidence;
 namespace DSAExperimentation.Learning.Documentation;
 
 // The generated navigation references for the repository's large architecture and worklist records:
-// the active architectural rules stay in ARCHITECTURE.md, the detailed history, evidence, worked
-// examples, representation decisions and inventories stay in their companions, and the active ledger
-// stays in IMPROVEMENT-WORKLIST.md while closed ledgers stay in its history. These references join
-// every document's stable section headings into one navigable index without duplicating or rewriting
-// the history. Generation is deterministic and compared with the committed references.
+// the active architectural rules stay in ARCHITECTURE.md, the detailed rationale, history, evidence,
+// worked examples, representation decisions and inventories stay in their companions, and the active
+// ledger, programme records and closed history stay in their own worklist documents. These references
+// join every document's stable section headings into navigable human and agent indexes without
+// duplicating or rewriting the history. Generation is deterministic and compared with the committed
+// references.
 internal static class ReferenceDocuments
 {
     internal const string RefreshCommand = "dotnet run --project DSAExperimentation.Learning -- docs";
+
+    internal const string DocumentsFile = "DOCUMENTS.md";
 
     internal const string ArchitectureReferenceFile = "ARCHITECTURE-REFERENCE.md";
 
@@ -21,6 +24,15 @@ internal static class ReferenceDocuments
 
     private static readonly Regex Heading =
         new(@"^(?<level>#{2,6})[ \t]+(?<text>[^\r\n]+?)[ \t]*\r?$", RegexOptions.Multiline | RegexOptions.CultureInvariant);
+
+    private static readonly Regex SectionNumber =
+        new(@"^(?:§[ \t]*)?(?<number>\d+(?:\.\d+)*[a-z]?)(?=[.\s]|$)", RegexOptions.CultureInvariant);
+
+    private static readonly Regex WorklistItem =
+        new(@"^- \*\*(?<label>[^*]+)\*\*", RegexOptions.Multiline | RegexOptions.CultureInvariant);
+
+    private static readonly Regex WorklistItemId =
+        new(@"^(?<id>[A-Z]+\d+(?:\.\d+)?[a-z]?(?:-W\d+)?)[.\s]", RegexOptions.CultureInvariant);
 
     private static readonly IReadOnlyList<(string File, string Role, string Purpose)> ArchitectureDocuments =
     [
@@ -40,16 +52,70 @@ internal static class ReferenceDocuments
         ("IMPROVEMENT-WORKLIST-HISTORY.md", "History", "closed phase ledgers and loop decisions"),
     ];
 
+    private static readonly IReadOnlyList<(string File, string Role, string Purpose)> EntryDocuments =
+    [
+        ("README.md", "Repository front door", "the library idea, problem corpus, layout and try-it commands"),
+        ("ARCHITECTURE-REFERENCE.md", "Generated architecture index", "every architecture heading and its companion document"),
+        ("ARCHITECTURE.md", "Active rules", "the architectural rules in force, with stable section numbers"),
+        ("ARCHITECTURE-RATIONALE.md", "Rationale", "detailed operational notes, migration status and case studies"),
+        ("ARCHITECTURE-HISTORY.md", "History", "how the rules changed and the migration decision log"),
+        ("ARCHITECTURE-EVIDENCE.md", "Evidence", "measurements, run logs and generated-code inspections"),
+        ("ARCHITECTURE-REPRESENTATIONS.md", "Decisions", "the detailed representation-decision rationale"),
+        ("ARCHITECTURE-EXAMPLES.md", "Worked examples", "the worked examples linked from the active rules"),
+        ("ARCHITECTURE-INVENTORY.md", "Inventory", "the folder and type inventories"),
+        ("IMPROVEMENT-WORKLIST-REFERENCE.md", "Generated worklist index", "active, programme and historical worklist headings"),
+        ("IMPROVEMENT-WORKLIST.md", "Active ledger", "open work, owner queue, open programmes and recorded objectives"),
+        ("IMPROVEMENT-WORKLIST-PROGRAM.md", "Programme records", "detailed programme specifications and decision records"),
+        ("IMPROVEMENT-WORKLIST-HISTORY.md", "History", "closed phase ledgers and loop decisions"),
+        ("DSAExperimentation.Learning/Generated/README.md", "Learning front door", "concepts grouped by family and study path"),
+        ("DSAExperimentation.Learning/Generated/Problems/README.md", "Problem index", "all 1,105 problems grouped by specialization chain"),
+        ("DSAExperimentation.Learning/Generated/Evidence/README.md", "Measurement evidence", "experiments, arms, workloads, baseline rows and conditions"),
+        ("DSAExperimentation.Learning/Generated/Coverage/README.md", "Coverage table", "declared experiment families and configuration coverage"),
+        ("DSAExperimentation.Learning/Generated/Specializations/README.md", "Specialization index", "every specialization record and its implementations"),
+        ("DSAExperimentation.Learning/Generated/Specializations/Matrices.md", "Specialization matrices", "representation-by-algorithm experiment matrices"),
+        ("DSAExperimentation.Learning/Generated/Study/README.md", "Study views", "study paths, blind lists, keys and progress"),
+        ("DSAExperimentation.Learning/Generated/knowledge-model.json", "Machine-readable knowledge model", "concepts, relationships, specializations and invariant assurances for external tools"),
+    ];
+
     internal static IReadOnlyList<(string RelativePath, string Content)> Render(string root)
     {
-        var architecture = ArchitectureReference(root);
-        var worklist = WorklistReference(root);
-
         return
         [
-            (ArchitectureReferenceFile, architecture),
-            (WorklistReferenceFile, worklist),
+            (DocumentsFile, DocumentsReference(root)),
+            (ArchitectureReferenceFile, ArchitectureReference(root)),
+            (WorklistReferenceFile, WorklistReference(root)),
         ];
+    }
+
+    internal static string DocumentsReference(string root)
+    {
+        var text = new StringBuilder();
+
+        AppendHeader(text, "# Documents");
+        text.Append("The repository's human and agent navigation map. Start at the document with the role")
+            .Append('\n');
+        text.Append("you need; the generated indexes join the authored documents without replacing them.")
+            .Append('\n').Append('\n');
+
+        AppendDocuments(text, root, EntryDocuments);
+        text.Append("## Citation and navigation rules").Append('\n').Append('\n');
+        text.Append("- Architectural section numbers (`§17.9`, `ARCHITECTURE 21.4`) are stable; ")
+            .Append("[ARCHITECTURE-REFERENCE.md](ARCHITECTURE-REFERENCE.md) maps each number to every document carrying it.")
+            .Append('\n');
+        text.Append("- Active rules are in [ARCHITECTURE.md](ARCHITECTURE.md); detailed evidence, history and rationale")
+            .Append('\n');
+        text.Append("  live in its companions and are linked from each moved heading.")
+            .Append('\n');
+        text.Append("- Work-item ids (`L1`, `P5.1`, `O11`, ...) stay stable; [IMPROVEMENT-WORKLIST-REFERENCE.md](IMPROVEMENT-WORKLIST-REFERENCE.md)")
+            .Append('\n');
+        text.Append("  indexes the active, programme and historical headings and active items.")
+            .Append('\n');
+        text.Append("- Learning views are generated from code by the Learning project; regenerate them with their")
+            .Append('\n');
+        text.Append("  documented commands rather than editing generated Markdown by hand.")
+            .Append('\n');
+
+        return text.ToString();
     }
 
     internal static string ArchitectureReference(string root)
@@ -67,6 +133,7 @@ internal static class ReferenceDocuments
             .Append('\n').Append('\n');
 
         AppendDocuments(text, root, ArchitectureDocuments);
+        AppendSectionMap(text, root);
         text.Append("## Active rules").Append('\n').Append('\n');
 
         foreach (var heading in HeadingsIn(root, "ARCHITECTURE.md"))
@@ -118,6 +185,14 @@ internal static class ReferenceDocuments
             AppendHeading(text, "IMPROVEMENT-WORKLIST.md", heading);
         }
 
+        text.Append('\n').Append("## Active item index").Append('\n').Append('\n');
+
+        foreach (var item in ActiveItemsIn(root))
+        {
+            text.Append("- **").Append(item.Id).Append("** — ").Append(item.Label).Append(" (line ")
+                .Append(item.Line).Append(')').Append('\n');
+        }
+
         text.Append('\n').Append("## Programme records").Append('\n').Append('\n');
 
         foreach (var heading in HeadingsIn(root, "IMPROVEMENT-WORKLIST-PROGRAM.md"))
@@ -136,6 +211,78 @@ internal static class ReferenceDocuments
             .Append('\n');
 
         return text.ToString();
+    }
+
+    private static void AppendSectionMap(StringBuilder text, string root)
+    {
+        var entries = new SortedDictionary<string, List<(string File, string Role, string Heading)>>(StringComparer.Ordinal);
+
+        foreach (var document in ArchitectureDocuments)
+        {
+            foreach (var heading in HeadingsIn(root, document.File))
+            {
+                var match = SectionNumber.Match(heading);
+
+                if (!match.Success)
+                {
+                    continue;
+                }
+
+                var number = match.Groups["number"].Value;
+
+                if (!entries.TryGetValue(number, out var list))
+                {
+                    list = [];
+                    entries[number] = list;
+                }
+
+                list.Add((document.File, document.Role, heading));
+            }
+        }
+
+        text.Append("## Stable section map").Append('\n').Append('\n');
+        text.Append("A citation such as `§17.9` may have an active rule and companion entries; every document")
+            .Append('\n');
+        text.Append("carrying the number is listed under it.").Append('\n').Append('\n');
+
+        foreach (var (number, documents) in entries)
+        {
+            text.Append("- `").Append(number).Append("` — ");
+
+            text.AppendJoin("; ", documents.Select(document =>
+                $"[{document.Heading.Replace("]", "\\]", StringComparison.Ordinal)}]"
+                + $"({document.File}#{EvidenceModel.AnchorOf(document.Heading)}) ({document.Role})"));
+
+            text.Append('\n');
+        }
+
+        text.Append('\n');
+    }
+
+    private static IEnumerable<(string Id, string Label, int Line)> ActiveItemsIn(string root)
+    {
+        var path = Path.Combine(root, "IMPROVEMENT-WORKLIST.md");
+
+        if (!File.Exists(path))
+        {
+            yield break;
+        }
+
+        var content = File.ReadAllText(path);
+
+        foreach (Match match in WorklistItem.Matches(content))
+        {
+            var label = match.Groups["label"].Value.Trim();
+            var id = WorklistItemId.Match(label);
+
+            if (!id.Success)
+            {
+                continue;
+            }
+
+            var line = content.AsSpan(0, match.Index).Count('\n') + 1;
+            yield return (id.Groups["id"].Value, label[id.Length..].TrimStart('.', ' '), line);
+        }
     }
 
     private static void AppendHeader(StringBuilder text, string title)

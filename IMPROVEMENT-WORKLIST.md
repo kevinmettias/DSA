@@ -454,19 +454,19 @@ history; they are in [IMPROVEMENT-WORKLIST-HISTORY.md](IMPROVEMENT-WORKLIST-HIST
 their headings unchanged.
 
 ### L12 phase 5: work items (written 2026-12-09; specified, not authorized)
-This detailed programme record is in [IMPROVEMENT-WORKLIST-PROGRAM.md](IMPROVEMENT-WORKLIST-PROGRAM.md).
+This detailed programme record is in [IMPROVEMENT-WORKLIST-PROGRAM.md](IMPROVEMENT-WORKLIST-PROGRAM.md#l12-phase-5-work-items-written-2026-12-09-specified-not-authorized).
 
 ### L12 owner decisions of 2026-12-06: work items
-This detailed programme record is in [IMPROVEMENT-WORKLIST-PROGRAM.md](IMPROVEMENT-WORKLIST-PROGRAM.md).
+This detailed programme record is in [IMPROVEMENT-WORKLIST-PROGRAM.md](IMPROVEMENT-WORKLIST-PROGRAM.md#l12-owner-decisions-of-2026-12-06-work-items).
 
 ### L12 arity research specification (written 2026-12-06 for the owner's review; not authorized)
-This detailed programme record is in [IMPROVEMENT-WORKLIST-PROGRAM.md](IMPROVEMENT-WORKLIST-PROGRAM.md).
+This detailed programme record is in [IMPROVEMENT-WORKLIST-PROGRAM.md](IMPROVEMENT-WORKLIST-PROGRAM.md#l12-arity-research-specification-written-2026-12-06-for-the-owners-review-not-authorized).
 
 ### Program B continued: the owner's decisions after the review of cc92615f (2026-12-07)
-This detailed programme record is in [IMPROVEMENT-WORKLIST-PROGRAM.md](IMPROVEMENT-WORKLIST-PROGRAM.md).
+This detailed programme record is in [IMPROVEMENT-WORKLIST-PROGRAM.md](IMPROVEMENT-WORKLIST-PROGRAM.md#program-b-continued-the-owners-decisions-after-the-review-of-cc92615f-2026-12-07).
 
 ### Program S: strategy surfaces and the specialization frontier (owner, 2026-12-08)
-This detailed programme record is in [IMPROVEMENT-WORKLIST-PROGRAM.md](IMPROVEMENT-WORKLIST-PROGRAM.md).
+This detailed programme record is in [IMPROVEMENT-WORKLIST-PROGRAM.md](IMPROVEMENT-WORKLIST-PROGRAM.md#program-s-strategy-surfaces-and-the-specialization-frontier-owner-2026-12-08).
 
 ### Nomos tooling issues, for Nomos's own track (recorded 2026-12-08)
 

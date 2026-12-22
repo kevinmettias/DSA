@@ -1457,10 +1457,10 @@ LC 116/117's next pointers, which `BinaryTreeNode` has no field for - answers wi
 judge reads back from it: there, each level along its next pointers with `#` between levels.
 
 ### 17.9 Gate-compliance notes for the new tiers
-This detailed rationale is in [ARCHITECTURE-RATIONALE.md](ARCHITECTURE-RATIONALE.md).
+This detailed rationale is in [ARCHITECTURE-RATIONALE.md](ARCHITECTURE-RATIONALE.md#179-gate-compliance-notes-for-the-new-tiers).
 
 ### 17.10 Migration status
-This detailed rationale is in [ARCHITECTURE-RATIONALE.md](ARCHITECTURE-RATIONALE.md).
+This detailed rationale is in [ARCHITECTURE-RATIONALE.md](ARCHITECTURE-RATIONALE.md#1710-migration-status).
 
 ### 17.11 What every harness shares: LeetCode's conventions, a project of their own
 
@@ -2082,37 +2082,37 @@ unbound name answers with an error symbol and hides the reference a rule asked a
 Every harness file is in scope of the witness rule.
 
 ## 19. The pieces the solutions kept writing
-This detailed rationale is in [ARCHITECTURE-RATIONALE.md](ARCHITECTURE-RATIONALE.md).
+This detailed rationale is in [ARCHITECTURE-RATIONALE.md](ARCHITECTURE-RATIONALE.md#19-the-pieces-the-solutions-kept-writing).
 
 ### 19.1 `MonotonicDeque`: a window order, not a heap order or an element algebra
-This detailed rationale is in [ARCHITECTURE-RATIONALE.md](ARCHITECTURE-RATIONALE.md).
+This detailed rationale is in [ARCHITECTURE-RATIONALE.md](ARCHITECTURE-RATIONALE.md#191-monotonicdeque-a-window-order-not-a-heap-order-or-an-element-algebra).
 
 ### 19.2 `PrefixSums`: a consumer of the group chain, with a view rather than an interface
-This detailed rationale is in [ARCHITECTURE-RATIONALE.md](ARCHITECTURE-RATIONALE.md).
+This detailed rationale is in [ARCHITECTURE-RATIONALE.md](ARCHITECTURE-RATIONALE.md#192-prefixsums-a-consumer-of-the-group-chain-with-a-view-rather-than-an-interface).
 
 ### 19.3 `CompressedCoordinates`: a data structure by shape, filed by what it composes
-This detailed rationale is in [ARCHITECTURE-RATIONALE.md](ARCHITECTURE-RATIONALE.md).
+This detailed rationale is in [ARCHITECTURE-RATIONALE.md](ARCHITECTURE-RATIONALE.md#193-compressedcoordinates-a-data-structure-by-shape-filed-by-what-it-composes).
 
 ### 19.4 `BreadthFirstDistances`: naming an engine call, not a new mechanism
-This detailed rationale is in [ARCHITECTURE-RATIONALE.md](ARCHITECTURE-RATIONALE.md).
+This detailed rationale is in [ARCHITECTURE-RATIONALE.md](ARCHITECTURE-RATIONALE.md#194-breadthfirstdistances-naming-an-engine-call-not-a-new-mechanism).
 
 ### 19.5 `PascalTriangle`: the general form of `FactorialTable`
-This detailed rationale is in [ARCHITECTURE-RATIONALE.md](ARCHITECTURE-RATIONALE.md).
+This detailed rationale is in [ARCHITECTURE-RATIONALE.md](ARCHITECTURE-RATIONALE.md#195-pascaltriangle-the-general-form-of-factorialtable).
 
 ### 19.6 The alphabet: one contract, and its presets by language
-This detailed rationale is in [ARCHITECTURE-RATIONALE.md](ARCHITECTURE-RATIONALE.md).
+This detailed rationale is in [ARCHITECTURE-RATIONALE.md](ARCHITECTURE-RATIONALE.md#196-the-alphabet-one-contract-and-its-presets-by-language).
 
 ### 19.7 `NearestBoundary` dispatches statically
-This detailed rationale is in [ARCHITECTURE-RATIONALE.md](ARCHITECTURE-RATIONALE.md).
+This detailed rationale is in [ARCHITECTURE-RATIONALE.md](ARCHITECTURE-RATIONALE.md#197-nearestboundary-dispatches-statically).
 
 ### 19.8 What adoption was measured to cost
-This detailed rationale is in [ARCHITECTURE-RATIONALE.md](ARCHITECTURE-RATIONALE.md).
+This detailed rationale is in [ARCHITECTURE-RATIONALE.md](ARCHITECTURE-RATIONALE.md#198-what-adoption-was-measured-to-cost).
 
 ### 19.9 Moving composed arms onto the engines
-This detailed rationale is in [ARCHITECTURE-RATIONALE.md](ARCHITECTURE-RATIONALE.md).
+This detailed rationale is in [ARCHITECTURE-RATIONALE.md](ARCHITECTURE-RATIONALE.md#199-moving-composed-arms-onto-the-engines).
 
 ### 19.10 Stopping early, several roots, in-order, and a fold without an array per node
-This detailed rationale is in [ARCHITECTURE-RATIONALE.md](ARCHITECTURE-RATIONALE.md).
+This detailed rationale is in [ARCHITECTURE-RATIONALE.md](ARCHITECTURE-RATIONALE.md#1910-stopping-early-several-roots-in-order-and-a-fold-without-an-array-per-node).
 
 ## 20. Worked example: the queue family, configurations of one buffer
 

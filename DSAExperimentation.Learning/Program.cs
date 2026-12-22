@@ -105,7 +105,8 @@ if (args is [ExportCommand])
 if (args is [DocsCommand])
 {
     ReferenceDocuments.Write(Repository.Root());
-    Console.WriteLine($"Wrote {ReferenceDocuments.ArchitectureReferenceFile} and {ReferenceDocuments.WorklistReferenceFile}.");
+    Console.WriteLine(
+        $"Wrote {ReferenceDocuments.DocumentsFile}, {ReferenceDocuments.ArchitectureReferenceFile} and {ReferenceDocuments.WorklistReferenceFile}.");
     return 0;
 }
 

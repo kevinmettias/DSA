@@ -83,6 +83,56 @@ public sealed class ReferenceDocumentsTests
     }
 
     [Fact]
+    public void DocumentsReference_CoversEveryRootAndGeneratedEntryPoint()
+    {
+        var root = TestRepository.Root();
+        var documents = Normalized(ReferenceDocuments.DocumentsReference(root));
+
+        foreach (var file in ArchitectureFiles.Concat(WorklistFiles).Prepend("README.md"))
+        {
+            Assert.Contains($"]({file})", documents, StringComparison.Ordinal);
+        }
+
+        foreach (var generated in new[]
+        {
+            "DSAExperimentation.Learning/Generated/README.md",
+            "DSAExperimentation.Learning/Generated/Problems/README.md",
+            "DSAExperimentation.Learning/Generated/Evidence/README.md",
+            "DSAExperimentation.Learning/Generated/Coverage/README.md",
+            "DSAExperimentation.Learning/Generated/Specializations/README.md",
+            "DSAExperimentation.Learning/Generated/Specializations/Matrices.md",
+            "DSAExperimentation.Learning/Generated/Study/README.md",
+            "DSAExperimentation.Learning/Generated/knowledge-model.json",
+        })
+        {
+            Assert.Contains($"]({generated})", documents, StringComparison.Ordinal);
+            Assert.True(File.Exists(Path.Combine(root, generated)), $"{generated} does not exist.");
+        }
+    }
+
+    [Fact]
+    public void ArchitectureReference_MapsEachStableSectionToEveryDocumentCarryingIt()
+    {
+        var reference = Normalized(ReferenceDocuments.ArchitectureReference(TestRepository.Root()));
+
+        Assert.Contains("`17.9` — ", reference, StringComparison.Ordinal);
+        Assert.Contains($"({"ARCHITECTURE.md"}#179-", reference, StringComparison.Ordinal);
+        Assert.Contains("(ARCHITECTURE-RATIONALE.md#179-", reference, StringComparison.Ordinal);
+        Assert.Contains("`21.23` — ", reference, StringComparison.Ordinal);
+        Assert.Contains("(ARCHITECTURE-EVIDENCE.md#2123-", reference, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void WorklistReference_IndexesActiveItemIds()
+    {
+        var reference = Normalized(ReferenceDocuments.WorklistReference(TestRepository.Root()));
+
+        Assert.Contains("## Active item index", reference, StringComparison.Ordinal);
+        Assert.Contains("- **L1** — ", reference, StringComparison.Ordinal);
+        Assert.Contains("- **O11** — ", reference, StringComparison.Ordinal);
+    }
+
+    [Fact]
     public void ArchitectureReference_KeepsActiveRulesSeparateFromCompanions()
     {
         var reference = Normalized(ReferenceDocuments.ArchitectureReference(TestRepository.Root()));
