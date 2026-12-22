@@ -11,11 +11,20 @@ public sealed class LibraryPreconditionDocumentationTests
         "unchecked precondition",
         "unenforced precondition",
         "precondition is unenforced",
+        "precondition law",
         "precondition law, unchecked",
     ];
 
     private static readonly Dictionary<string, string[]> ExpectedPreconditions = new(StringComparer.Ordinal)
     {
+        ["DSAExperimentation/Algorithms/Graphs/Traversal/DepthFirst/DepthFirstSearch.cs"] =
+            ["Precondition law: successors must produce a finite reachable set from start", "unchecked-precondition shape"],
+        ["DSAExperimentation/Algorithms/NumberTheory/LeastCommonMultiple.cs"] =
+            ["Precondition law: the answer must fit in Integer", "wraps silently rather than throwing"],
+        ["DSAExperimentation/Algorithms/Search/Backtracking/Backtrack.cs"] =
+            ["Precondition law", "Candidates must eventually stop offering legal"],
+        ["DSAExperimentation/Algorithms/Sequences/Sorting/MergeSort.cs"] =
+            ["No precondition law analogous to BinarySearch's sortedness", "postcondition, not an assumed input"],
         ["DSAExperimentation/Algorithms/Graphs/Bipartiteness/BipartiteCheck.cs"] =
             ["Two unenforced preconditions", "caller's adjacency is symmetric"],
         ["DSAExperimentation/Algorithms/Graphs/Connectivity/BridgesAndArticulationPoints.cs"] =
@@ -34,6 +43,10 @@ public sealed class LibraryPreconditionDocumentationTests
             ["Precondition law, unchecked", "positions are pushed in non-decreasing order"],
         ["DSAExperimentation/Domain/Mathematics/Algebra/Monoids/IMonoid.cs"] =
             ["Associativity is an unenforced precondition law", "wrong combined value"],
+        ["DSAExperimentation/DataStructures/Capabilities/PriorityQueues/BucketQueue.cs"] =
+            ["IBucketKey's precondition law", "Memory is one bucket per key"],
+        ["DSAExperimentation/DataStructures/Capabilities/PriorityQueues/IBucketKey.cs"] =
+            ["both are precondition laws", "every key must be non-negative"],
         ["DSAExperimentation/Algorithms/Graphs/Dags/Trees/Folding/BinarySlotFold.cs"] =
             ["Trusted precondition: IBinaryChildSlotsSource promises slot access, not a tree", "acyclicity and unique ancestry"],
         ["DSAExperimentation/DataStructures/Graphs/Dags/Trees/IBinaryChildSlots.cs"] =
