@@ -32179,6 +32179,27 @@
       "source": "declaration: generic constraint"
     },
     {
+      "from": "DSAExperimentation.Domain.Mathematics.Logic.Provability.GlDecision\u002BDiagonalMap",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Lattices.IMonotoneMap\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Logic.Provability.GlDecision\u002BTwoPointLattice",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Lattices.ICompleteLattice\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Logic.Provability.GlDecision\u002BTwoPointLattice",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Lattices.ILattice\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
       "from": "DSAExperimentation.Domain.Mathematics.Metrics.L1Norm",
       "kind": "implements",
       "to": "DSAExperimentation.Domain.Mathematics.Metrics.ILpNorm",
