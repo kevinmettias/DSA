@@ -10613,7 +10613,7 @@ Reconciliation:
     the regenerated keys, and the gate is clean on the changed files.
   - Must not: add an application to a blind list, change an entry's ordering or its title-and-url
     form, or link a name the concept set does not hold.
-  - Proof: `blind-all-key.md` reads "Recursive decomposition / [Tree fold](../Concepts/TreeFold.md) /
+  - Proof: `blind-all-key.md` reads "Recursive decomposition / \[Tree fold\](../Concepts/TreeFold.md) /
     Height measure"; the blind page beside it is byte-identical to HEAD; the link-integrity test
     resolves the new links and the suite passes 229 of 229; the gate reports no finding; `DSA.slnx`
     builds with 0 warnings and 0 errors.
@@ -10680,8 +10680,8 @@ Reconciliation:
     the changed files.
   - Must not: list a concept by hand, change the entry's page link or slug, or add a concept a
     curated reduction does not name.
-  - Proof: the Diameter entry reads "takes [Binary-tree fold](../Concepts/BinaryTreeFold.md) /
-    Diameter measure; [Tree fold](../Concepts/TreeFold.md) / Diameter measure"; the suite passes 234
+  - Proof: the Diameter entry reads "takes \[Binary-tree fold\](../Concepts/BinaryTreeFold.md) /
+    Diameter measure; \[Tree fold\](../Concepts/TreeFold.md) / Diameter measure"; the suite passes 234
     of 234; the gate reports 0 findings; `DSA.slnx` builds with 0 warnings and 0 errors.
 
 - **P2.114 The equivalence the index names but never stated — DONE (2026-12-05; the
@@ -10749,7 +10749,7 @@ Reconciliation:
     regenerated page, and the gate reports no finding on the changed files.
   - Must not: change a measure, add a measure the log has no column for, or link a page that does
     not exist.
-  - Proof: `progress.md` reads "### [Monotone boundary search](../Concepts/MonotoneBoundarySearch.md)"
+  - Proof: `progress.md` reads "### \[Monotone boundary search\](../Concepts/MonotoneBoundarySearch.md)"
     and each family heading names its `path-*.md`; the suite passes 238 of 238; the gate reports 0
     findings; `DSA.slnx` builds with 0 warnings and 0 errors.
 
@@ -10771,7 +10771,7 @@ Reconciliation:
   - Must not: write a section, change a page's authored text, or render the pointer anywhere that
     cannot resolve `../Relationships/README.md`.
   - Proof: `AnswerSearch.md` and `TreeFold.md` end their related sections with "Every edge between
-    concepts: [the concept graph](../Relationships/README.md)."; the suite passes 239 of 239; the
+    concepts: \[the concept graph\](../Relationships/README.md)."; the suite passes 239 of 239; the
     gate reports 0 findings; `DSA.slnx` builds with 0 warnings and 0 errors.
 
 - **P2.118 The concept index reads in the studied order — DONE (2026-12-05; the
@@ -10811,7 +10811,7 @@ Reconciliation:
   - Must not: add an application to a blind list, change an entry's order or its title-and-url form,
     or link a family path that does not exist.
   - Proof: `blind-all-key.md` reads "— \[Recursive decomposition\](path-recursive-decomposition.md) /
-    [Tree fold](../Concepts/TreeFold.md) / Height measure"; the suite passes 241 of 241; the gate
+    \[Tree fold\](../Concepts/TreeFold.md) / Height measure"; the suite passes 241 of 241; the gate
     reports 0 findings; `DSA.slnx` builds with 0 warnings and 0 errors.
 
 - **P2.120 The front door reaches every generated view — DONE (2026-12-05; the
@@ -10920,8 +10920,8 @@ Reconciliation:
     integrity hold, and the gate reports no finding on the changed files.
   - Must not: change a concept's authored sections or their order, or link a family whose path does
     not exist.
-  - Proof: `GraphFold.md` reads "Families: [Dependency evaluation](../Study/path-dependency-evaluation.md),
-    [Recursive decomposition](../Study/path-recursive-decomposition.md)."; the suite passes 245 of
+  - Proof: `GraphFold.md` reads "Families: \[Dependency evaluation\](../Study/path-dependency-evaluation.md),
+    \[Recursive decomposition\](../Study/path-recursive-decomposition.md)."; the suite passes 245 of
     245; the gate reports 0 findings; `DSA.slnx` builds with 0 warnings and 0 errors.
 
 - **P2.125 The specialization-study mode has its index — DONE (2026-12-05; the
@@ -11132,7 +11132,7 @@ Reconciliation:
     but none of them linked back; a reader who arrived at one by a deep link had no route home
     except knowing the path, so navigability was one-way.
   - Change:
-    - The three index pages end with "The concept index: [the concept index](../README.md).", and a
+    - The three index pages end with "The concept index: \[the concept index\](../README.md).", and a
       test pins the line on each; ARCHITECTURE 21.4 states the index pages link the concept index in
       turn.
   - Territory: `DSAExperimentation.Learning/Pages/ProblemPages.cs`, `RelationshipMap.cs`,

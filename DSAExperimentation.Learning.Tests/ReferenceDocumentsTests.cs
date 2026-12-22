@@ -13,6 +13,9 @@ public sealed class ReferenceDocumentsTests
     private static readonly Regex Heading =
         new(@"^(?<level>#{2,6})[ \t]+(?<text>[^\r\n]+?)[ \t]*\r?$", RegexOptions.Multiline | RegexOptions.CultureInvariant);
 
+    private static readonly Regex Link =
+        new(@"(?<!\\)\]\((?<target>[^)\s]+)\)", RegexOptions.Compiled | RegexOptions.CultureInvariant);
+
     private static readonly string[] ArchitectureFiles =
     [
         "ARCHITECTURE.md",
@@ -200,24 +203,15 @@ public sealed class ReferenceDocumentsTests
     public void NavigationDocuments_RelativeLinksResolve()
     {
         var root = TestRepository.Root();
-        var files = new[]
-        {
-            "README.md", "AGENTS.md", "DOCUMENTS.md",
-            "ARCHITECTURE.md", "ARCHITECTURE-RATIONALE.md", "ARCHITECTURE-HISTORY.md",
-            "ARCHITECTURE-EVIDENCE.md", "ARCHITECTURE-REPRESENTATIONS.md",
-            "ARCHITECTURE-EXAMPLES.md", "ARCHITECTURE-INVENTORY.md",
-            "ARCHITECTURE-REFERENCE.md",
-            "IMPROVEMENT-WORKLIST.md", "IMPROVEMENT-WORKLIST-PROGRAM.md",
-            "IMPROVEMENT-WORKLIST-REFERENCE.md",
-        };
-        var link = new Regex(@"\]\((?<target>[^)\s]+)\)", RegexOptions.Compiled);
+        var files = NavigationFiles(root);
         var findings = new List<string>();
 
         foreach (var file in files)
         {
-            var content = File.ReadAllText(Path.Combine(root, file));
+            var content = MaskMarkdownCode(File.ReadAllText(Path.Combine(root, file)));
+            var directory = Path.GetDirectoryName(Path.Combine(root, file)) ?? root;
 
-            foreach (Match match in link.Matches(content))
+            foreach (Match match in Link.Matches(content))
             {
                 var target = match.Groups["target"].Value;
 
@@ -236,7 +230,7 @@ public sealed class ReferenceDocumentsTests
                     continue;
                 }
 
-                var resolved = Path.GetFullPath(Path.Combine(root, path));
+                var resolved = Path.GetFullPath(Path.Combine(directory, path));
 
                 if (!File.Exists(resolved) && !Directory.Exists(resolved))
                 {
@@ -252,26 +246,17 @@ public sealed class ReferenceDocumentsTests
     public void NavigationDocuments_AnchoredLinksResolve()
     {
         var root = TestRepository.Root();
-        var files = new[]
-        {
-            "README.md", "AGENTS.md", "DOCUMENTS.md",
-            "ARCHITECTURE.md", "ARCHITECTURE-RATIONALE.md", "ARCHITECTURE-HISTORY.md",
-            "ARCHITECTURE-EVIDENCE.md", "ARCHITECTURE-REPRESENTATIONS.md",
-            "ARCHITECTURE-EXAMPLES.md", "ARCHITECTURE-INVENTORY.md",
-            "ARCHITECTURE-REFERENCE.md",
-            "IMPROVEMENT-WORKLIST.md", "IMPROVEMENT-WORKLIST-PROGRAM.md",
-            "IMPROVEMENT-WORKLIST-REFERENCE.md",
-        };
-        var link = new Regex(@"\]\((?<target>[^)\s]+)\)", RegexOptions.Compiled);
+        var files = NavigationFiles(root);
         var heading = new Regex(@"^#{1,6}[ \t]+(?<text>[^\r\n]+?)[ \t]*\r?$", RegexOptions.Multiline);
         var anchors = new Dictionary<string, HashSet<string>>(StringComparer.OrdinalIgnoreCase);
         var findings = new List<string>();
 
         foreach (var file in files)
         {
-            var content = File.ReadAllText(Path.Combine(root, file));
+            var content = MaskMarkdownCode(File.ReadAllText(Path.Combine(root, file)));
+            var directory = Path.GetDirectoryName(Path.Combine(root, file)) ?? root;
 
-            foreach (Match match in link.Matches(content))
+            foreach (Match match in Link.Matches(content))
             {
                 var target = match.Groups["target"].Value;
 
@@ -298,7 +283,7 @@ public sealed class ReferenceDocumentsTests
                     continue;
                 }
 
-                var resolved = Path.GetFullPath(Path.Combine(root, Path.GetDirectoryName(file) ?? string.Empty, path));
+                var resolved = Path.GetFullPath(Path.Combine(directory, path));
 
                 if (!File.Exists(resolved))
                 {
@@ -321,6 +306,170 @@ public sealed class ReferenceDocumentsTests
         }
 
         Assert.True(findings.Count == 0, string.Join(Environment.NewLine, findings));
+    }
+
+    // Every authored navigation document at the repository root and under `.claude`, derived rather
+    // than hand-listed: a new root document or runbook enters the link and anchor guards without
+    // anyone remembering to add it here. Generated pages are covered by LinkIntegrityTests and the
+    // nomos markdown-links-resolve rule.
+    private static IReadOnlyList<string> NavigationFiles(string root)
+    {
+        var files = Directory.EnumerateFiles(root, "*.md", SearchOption.TopDirectoryOnly);
+        var agentDirectory = Path.Combine(root, ".claude");
+
+        if (Directory.Exists(agentDirectory))
+        {
+            files = files.Concat(Directory.EnumerateFiles(agentDirectory, "*.md", SearchOption.AllDirectories));
+        }
+
+        return
+        [
+            .. files
+                .Select(path => Path.GetRelativePath(root, path).Replace('\\', '/'))
+                .OrderBy(path => path, StringComparer.Ordinal)
+        ];
+    }
+
+    // Markdown examples may spell links inside fenced blocks or inline backticks. Replace code
+    // content with spaces so the navigation guard checks only links the renderer treats as links;
+    // an inline code span may cross a line, but not a blank line, as in Markdown block parsing.
+    private static string MaskMarkdownCode(string content)
+    {
+        var lines = content.Split('\n');
+        var fence = false;
+        var fenceMarker = '\0';
+        var fenceLength = 0;
+        int? inlineCode = null;
+
+        for (var index = 0; index < lines.Length; index++)
+        {
+            var line = lines[index];
+            var trimmed = line.TrimStart(' ');
+            var indented = line.Length - trimmed.Length <= 3;
+
+            if (inlineCode is null && indented && trimmed.Length >= 3 && trimmed[0] is '`' or '~')
+            {
+                var marker = trimmed[0];
+                var length = trimmed.TakeWhile(character => character == marker).Count();
+
+                if (length >= 3 && (marker != '`' || !trimmed[length..].Contains('`', StringComparison.Ordinal)))
+                {
+                    if (!fence)
+                    {
+                        fence = true;
+                        fenceMarker = marker;
+                        fenceLength = length;
+                    }
+                    else if (marker == fenceMarker && length >= fenceLength)
+                    {
+                        fence = false;
+                    }
+
+                    lines[index] = new string(' ', line.Length);
+                    continue;
+                }
+            }
+
+            if (fence)
+            {
+                lines[index] = new string(' ', line.Length);
+                continue;
+            }
+
+            if (string.IsNullOrWhiteSpace(line))
+            {
+                inlineCode = null;
+                lines[index] = new string(' ', line.Length);
+                continue;
+            }
+
+            var masked = line.ToCharArray();
+            var cursor = 0;
+
+            while (cursor < masked.Length)
+            {
+                if (inlineCode is { } openRun)
+                {
+                    var close = FindBacktickRun(masked, cursor, openRun);
+
+                    if (close < 0)
+                    {
+                        Mask(masked, cursor, masked.Length);
+                        break;
+                    }
+
+                    Mask(masked, cursor, close + openRun);
+                    cursor = close + openRun;
+                    inlineCode = null;
+                    continue;
+                }
+
+                if (masked[cursor] != '`')
+                {
+                    cursor++;
+                    continue;
+                }
+
+                var run = 0;
+                while (cursor + run < masked.Length && masked[cursor + run] == '`')
+                {
+                    run++;
+                }
+
+                var closing = FindBacktickRun(masked, cursor + run, run);
+
+                if (closing < 0)
+                {
+                    Mask(masked, cursor, masked.Length);
+                    inlineCode = run;
+                    break;
+                }
+
+                Mask(masked, cursor, closing + run);
+                cursor = closing + run;
+            }
+
+            lines[index] = new string(masked);
+        }
+
+        return string.Join('\n', lines);
+    }
+
+    private static int FindBacktickRun(char[] line, int start, int run)
+    {
+        var cursor = start;
+
+        while (cursor < line.Length)
+        {
+            if (line[cursor] != '`')
+            {
+                cursor++;
+                continue;
+            }
+
+            var length = 0;
+            while (cursor + length < line.Length && line[cursor + length] == '`')
+            {
+                length++;
+            }
+
+            if (length == run)
+            {
+                return cursor;
+            }
+
+            cursor += length;
+        }
+
+        return -1;
+    }
+
+    private static void Mask(char[] line, int start, int end)
+    {
+        for (var index = start; index < end; index++)
+        {
+            line[index] = ' ';
+        }
     }
 
     [Fact]
