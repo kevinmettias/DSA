@@ -63,6 +63,15 @@ The axes are also the physical layout. Representation and Topology files live un
 repo's Representations (§5 step 7); every other Operations type lives under
 `DSAExperimentation/Algorithms/`. §13 says where within each.
 
+The same rule governs mathematics and the DSA capability layer. A contract is a contract whether it
+is `ISuccessors`, `IMonoid` or `ILinearCode`; what distinguishes them is a declared **role**, never a
+folder or a kind. A **Capability** is a composable strategy-surface dimension with a zero-cost struct
+witness; an **Object** is a computation domain computed over by an engine. The mathematics tree is one
+structural tree under `Domain/Mathematics/`, rooted in the five structural primitives `Algebra`,
+`Category`, `Measure`, `Relation` and `Topology`; a field name (`Geometry`, `NumberTheory`, ...) is
+provenance in the concept index, never a folder. A witness files beside the contract it satisfies, an
+engine beside the weakest contract it computes over, and refinements nest by composition depth.
+
 A **sequence is a derived concept, not a sibling of a graph**: it is a rooted functional graph whose
 successor relation is unary and partial (at most one successor) with a distinguished start. Unary
 arity is a capability (`ITrySuccessor<TVertex>`), not a topology tier: acyclicity remains a separate
@@ -722,8 +731,10 @@ The DataStructures folder and type inventory is in [ARCHITECTURE-INVENTORY.md](A
 under the most general shape it needs - `Sequences/` for those over a sequence, `Graphs/` for any
 graph, `Graphs/Dags/` for those that need acyclicity, `Graphs/Dags/Trees/` for those that need unique
 ancestry - and a family that spans the tiers splits along them, as the folds do. `Search/` holds the
-searches over a state space, and `NumberTheory/` and `Geometry/` their own subjects. It holds the
-Operations not hardwired to one of this repo's Representations (§13.5); `Searching` and `Sorting`
+searches over a state space, and the W-family engines live under the structural shape they compute
+over. Engines over mathematical contracts live beside the weakest contract they compute over in the
+`Domain/Mathematics/` structural tree, not in mirrored `Algorithms/` subject folders. `Algorithms/`
+holds the Operations not hardwired to one of this repo's Representations (§13.5); `Searching` and `Sorting`
 stay here rather than beside a sequence because `IRandomAccessSequence`/`IMutableRandomAccessSequence` each have
 more than one real implementation - the distinguishing question is substitutability:
 
@@ -739,7 +750,11 @@ beneath for generational handles), `Timed/` (entries that lapse: deadlines, expi
 The Mechanisms folder and type inventory is in [ARCHITECTURE-INVENTORY.md](ARCHITECTURE-INVENTORY.md#133-mechanisms-folders-and-types).
 
 
-**`Domain/`** is organized by subject, and holds what problems say about their world (§17.6):
+**`Domain/`** holds what problems say about their world (§17.6) and the mathematics structural tree.
+`Domain/Mathematics/` has exactly five primitive roots — `Algebra`, `Category`, `Measure`, `Relation`
+and `Topology` — organized by refinement and composition depth rather than by field; contracts,
+witnesses and engines co-locate at the weakest contract an engine computes over. Field names are
+recorded as provenance in the concept index, never as folders:
 
 The Domain folder and type inventory is in [ARCHITECTURE-INVENTORY.md](ARCHITECTURE-INVENTORY.md#133-domain-folders-and-types).
 
@@ -814,6 +829,15 @@ The one thing that overrides the hardwired rule is the tier order (§17.2): a ty
 in `DataStructures/` by this section but composes an `Algorithms/` engine moves up to `Algorithms/`,
 because tier 1 may not depend on tier 2. `HammingDistances` (§17.6), `CompressedCoordinates`
 (§19.3) and `HeapByTopology` (§13.7) are filed this way.
+
+The mathematics contract/engine boundary follows the same placement rule in its hybrid form. A
+mathematics contract's role — Capability (composable, zero-cost struct witness) or Object (domain
+computed over) — is declared, not foldered. The contract and its witness file at their structural
+node (refinement nests; a composition sits at the depth of its deepest part); an engine files beside
+the weakest contract it computes over rather than in a mirror subject folder; and the
+`Domain/Mathematics/` tree has only the five primitive roots. No subject or contract is duplicated
+across `Domain/Mathematics/` and `Algorithms/`, and no folder may read itself back through another
+tier (§17.2). The Program V layout guards in `DSAExperimentation.Tests/Architecture` hold these rules.
 
 ### 13.6 `DataStructures/` folders are named for identity: `Sequences/`
 
@@ -971,8 +995,11 @@ Bottom to top. The first three are peers, and every tier above them reads only t
 Domain is a peer of DataStructures and Algorithms, not a tier above them. The owner ruled it as
 fundamental as they are (2026-11-01). A triangle's angles, a die's faces and a keypad's letters
 hold whichever structure represents them and whichever algorithm computes with them (§17.6), so
-nothing about Domain depends on the tiers below it. The three may therefore read one another, with
-two limits:
+nothing about Domain depends on the tiers below it. Within Domain, `Domain/Mathematics/` is the one
+structural mathematics tree rooted in `Algebra`, `Category`, `Measure`, `Relation` and `Topology`;
+its contracts, witnesses and engines follow the declared-role hybrid rule (§13.5), and no field name
+or mirrored subject folder survives there. The three peers may therefore read one another, with two
+limits:
 
 - DataStructures still reads no algorithm, save the one edge §17.6a sanctions.
 - Their folders may form no cycle across tiers. A folder that reads itself back through another
