@@ -1,6 +1,6 @@
 using DSAExperimentation.Domain.Mathematics.Convexity;
 
-namespace DSAExperimentation.Domain.Mathematics.Economics;
+namespace DSAExperimentation.Domain.Mathematics.Relation;
 
 /// <summary>A quadratic production cost q^2, a convex primal function.</summary>
 public readonly struct QuadraticProductionCost : IConvexFunction<double>

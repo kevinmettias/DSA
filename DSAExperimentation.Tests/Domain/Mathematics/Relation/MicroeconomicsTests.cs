@@ -1,6 +1,6 @@
-using DSAExperimentation.Domain.Mathematics.Economics;
+using DSAExperimentation.Domain.Mathematics.Relation;
 
-namespace DSAExperimentation.Tests.Domain.Mathematics.Economics;
+namespace DSAExperimentation.Tests.Domain.Mathematics.Relation;
 
 // Consumer demand max 2x+y subject to x+2y<=6, x<=4, y<=2 has known optimum (4,1) with utility 9;
 // producer profit at price 2 is the conjugate max 2q-q^2 = 1; the Walrasian fixed point is price 4

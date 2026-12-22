@@ -1,4 +1,4 @@
-namespace DSAExperimentation.Domain.Mathematics.Economics;
+namespace DSAExperimentation.Domain.Mathematics.Relation;
 
 // A preference relation is a preorder on alternatives: reflexive and transitive, not necessarily
 // antisymmetric. A utility representation is monotone when it agrees with the preference order.

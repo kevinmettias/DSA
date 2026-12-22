@@ -1,6 +1,6 @@
 using DSAExperimentation.Domain.Mathematics.Relation;
 
-namespace DSAExperimentation.Domain.Mathematics.Economics;
+namespace DSAExperimentation.Domain.Mathematics.Relation;
 
 // The finite exchange economy's price lattice: integer price levels 0..8 for good x normalized
 // against good y at 1, ordered by Meet=min and Join=max. The two Cobb-Douglas agents (α=β=1) have
