@@ -1,4 +1,4 @@
-using DSAExperimentation.Domain.Mathematics.Numerals;
+using DSAExperimentation.Domain.Mathematics.Algebra.Numerals;
 using DSAExperimentation.LeetCode;
 using DSAExperimentation.LeetCode.Solutions.DoubleANumberRepresentedAsALinkedList;
 using DSAExperimentation.DataStructures.Sequences.Linked;

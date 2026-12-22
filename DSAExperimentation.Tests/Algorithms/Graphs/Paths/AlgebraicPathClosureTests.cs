@@ -1,5 +1,5 @@
 using DSAExperimentation.Domain.Mathematics.Algebra.Semirings;
-using DSAExperimentation.Domain.Mathematics.ExtendedReals;
+using DSAExperimentation.Domain.Mathematics.Algebra.ExtendedReal;
 using DSAExperimentation.Algorithms.Graphs.Paths;
 
 namespace DSAExperimentation.Tests.Algorithms.Graphs.Paths;

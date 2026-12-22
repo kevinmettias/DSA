@@ -1,6 +1,6 @@
 using System.Numerics;
 using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests;
-using DSAExperimentation.Domain.Mathematics.Constraints;
+using DSAExperimentation.Domain.Mathematics.Relation.Constraint;
 
 namespace DSAExperimentation.Algorithms.Search.ModelCounting;
 

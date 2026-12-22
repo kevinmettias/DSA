@@ -1,6 +1,6 @@
 using DSAExperimentation.Benchmarks.Fixtures;
 using DSAExperimentation.Domain.Devices.Locks;
-using DSAExperimentation.Domain.Mathematics.Numerals;
+using DSAExperimentation.Domain.Mathematics.Algebra.Numerals;
 using DSAExperimentation.LeetCode.Solutions.OpenTheLock;
 
 namespace DSAExperimentation.Benchmarks.Tests.Fixtures;

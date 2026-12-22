@@ -1,4 +1,4 @@
-using DSAExperimentation.Domain.Mathematics.Numerals;
+using DSAExperimentation.Domain.Mathematics.Algebra.Numerals;
 using DSAExperimentation.LeetCode.Solutions.AmbiguousCoordinates;
 
 namespace DSAExperimentation.Benchmarks.ProblemSolutions;

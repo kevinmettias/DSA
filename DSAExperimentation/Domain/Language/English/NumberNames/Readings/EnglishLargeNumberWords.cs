@@ -1,6 +1,6 @@
 using System.Collections.Immutable;
 using System.Numerics;
-using DSAExperimentation.Domain.Mathematics.Numerals;
+using DSAExperimentation.Domain.Mathematics.Algebra.Numerals;
 
 namespace DSAExperimentation.Domain.Language.English.NumberNames.Readings;
 

@@ -1,5 +1,5 @@
 using System.Text.RegularExpressions;
-using DSAExperimentation.Domain.Mathematics.Numerals;
+using DSAExperimentation.Domain.Mathematics.Algebra.Numerals;
 using Microsoft.CodeAnalysis;
 
 namespace DSAExperimentation.Tests.Architecture;

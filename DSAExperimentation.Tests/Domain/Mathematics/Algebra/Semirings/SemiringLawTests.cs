@@ -1,7 +1,7 @@
 using System.Numerics;
 
 using DSAExperimentation.Domain.Mathematics.Algebra.Semirings;
-using DSAExperimentation.Domain.Mathematics.ExtendedReals;
+using DSAExperimentation.Domain.Mathematics.Algebra.ExtendedReal;
 
 namespace DSAExperimentation.Tests.Domain.Mathematics.Algebra.Semirings;
 

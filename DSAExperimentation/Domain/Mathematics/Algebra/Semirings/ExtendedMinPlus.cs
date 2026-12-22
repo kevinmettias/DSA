@@ -1,6 +1,6 @@
 using System.Numerics;
 
-using DSAExperimentation.Domain.Mathematics.ExtendedReals;
+using DSAExperimentation.Domain.Mathematics.Algebra.ExtendedReal;
 
 namespace DSAExperimentation.Domain.Mathematics.Algebra.Semirings;
 

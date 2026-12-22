@@ -1,4 +1,4 @@
-using DSAExperimentation.Domain.Mathematics.Numerals;
+using DSAExperimentation.Domain.Mathematics.Algebra.Numerals;
 using RepoStack = DSAExperimentation.DataStructures.Sequences.Deques.Stacks.Stack<(int Result, int Sign)>;
 
 namespace DSAExperimentation.LeetCode.Solutions.BasicCalculator;

@@ -1,5 +1,5 @@
 using System.Text;
-using DSAExperimentation.Domain.Mathematics.Numerals;
+using DSAExperimentation.Domain.Mathematics.Algebra.Numerals;
 using RepoCountStack = DSAExperimentation.DataStructures.Sequences.Deques.Stacks.Stack<int>;
 using RepoBuilderStack = DSAExperimentation.DataStructures.Sequences.Deques.Stacks.Stack<System.Text.StringBuilder>;
 

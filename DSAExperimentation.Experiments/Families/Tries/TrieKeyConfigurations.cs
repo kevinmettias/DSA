@@ -2,7 +2,7 @@ using DSAExperimentation.DataStructures.Associative.Alphabets;
 using DSAExperimentation.DataStructures.Associative.Prefixes;
 using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries;
 using DSAExperimentation.Domain.Language.English;
-using DSAExperimentation.Domain.Mathematics.Numerals;
+using DSAExperimentation.Domain.Mathematics.Algebra.Numerals;
 using DSAExperimentation.Experiments.Declarations;
 
 namespace DSAExperimentation.Experiments.Families.Tries;

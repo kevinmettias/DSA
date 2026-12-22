@@ -1,5 +1,5 @@
 using DSAExperimentation.Domain.Devices.Locks;
-using DSAExperimentation.Domain.Mathematics.Numerals;
+using DSAExperimentation.Domain.Mathematics.Algebra.Numerals;
 using DSAExperimentation.DataStructures.Associative.Alphabets;
 
 namespace DSAExperimentation.Tests.Domain.Devices.Locks;

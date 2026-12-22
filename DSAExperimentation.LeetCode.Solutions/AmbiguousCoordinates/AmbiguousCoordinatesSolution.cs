@@ -1,5 +1,5 @@
 using System.Text;
-using DSAExperimentation.Domain.Mathematics.Numerals;
+using DSAExperimentation.Domain.Mathematics.Algebra.Numerals;
 
 namespace DSAExperimentation.LeetCode.Solutions.AmbiguousCoordinates;
 

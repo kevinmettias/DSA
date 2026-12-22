@@ -2,7 +2,7 @@ using System.Globalization;
 using System.Text;
 using DSAExperimentation.Domain.Language.English.NumberNames.Ordinals;
 using DSAExperimentation.Domain.Language.English.NumberNames.Scales;
-using DSAExperimentation.Domain.Mathematics.Numerals;
+using DSAExperimentation.Domain.Mathematics.Algebra.Numerals;
 
 namespace DSAExperimentation.Domain.Language.English.NumberNames.Composition;
 

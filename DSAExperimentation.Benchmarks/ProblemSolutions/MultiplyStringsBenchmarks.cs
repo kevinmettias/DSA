@@ -1,4 +1,4 @@
-using DSAExperimentation.Domain.Mathematics.Numerals;
+using DSAExperimentation.Domain.Mathematics.Algebra.Numerals;
 using DSAExperimentation.LeetCode.Solutions.MultiplyStrings;
 
 namespace DSAExperimentation.Benchmarks.ProblemSolutions;

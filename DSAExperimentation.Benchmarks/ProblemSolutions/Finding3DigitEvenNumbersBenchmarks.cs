@@ -1,5 +1,5 @@
 using DSAExperimentation.Benchmarks.Fixtures;
-using DSAExperimentation.Domain.Mathematics.Numerals;
+using DSAExperimentation.Domain.Mathematics.Algebra.Numerals;
 using DSAExperimentation.LeetCode.Solutions.Finding3DigitEvenNumbers;
 
 namespace DSAExperimentation.Benchmarks.ProblemSolutions;

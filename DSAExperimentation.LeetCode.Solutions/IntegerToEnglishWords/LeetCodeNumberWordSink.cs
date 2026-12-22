@@ -2,7 +2,7 @@ using System.Text;
 using DSAExperimentation.Domain.Language;
 using DSAExperimentation.Domain.Language.English.NumberNames;
 using DSAExperimentation.Domain.Language.English.NumberNames.Composition;
-using DSAExperimentation.Domain.Mathematics.Numerals;
+using DSAExperimentation.Domain.Mathematics.Algebra.Numerals;
 using Vocabulary =
     DSAExperimentation.LeetCode.Solutions.IntegerToEnglishWords.IntegerToEnglishWordsVocabulary;
 

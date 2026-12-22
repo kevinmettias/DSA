@@ -1,6 +1,6 @@
 using DSAExperimentation.Domain.Language;
 using DSAExperimentation.Domain.Language.English.NumberNames;
-using DSAExperimentation.Domain.Mathematics.Numerals;
+using DSAExperimentation.Domain.Mathematics.Algebra.Numerals;
 
 namespace DSAExperimentation.LeetCode.Solutions.IntegerToEnglishWords;
 

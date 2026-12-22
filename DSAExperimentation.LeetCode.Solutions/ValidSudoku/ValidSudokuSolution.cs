@@ -1,5 +1,5 @@
 using DSAExperimentation.Domain.Games.Sudoku;
-using DSAExperimentation.Domain.Mathematics.Numerals;
+using DSAExperimentation.Domain.Mathematics.Algebra.Numerals;
 using DSAExperimentation.DataStructures.Associative;
 
 namespace DSAExperimentation.LeetCode.Solutions.ValidSudoku;

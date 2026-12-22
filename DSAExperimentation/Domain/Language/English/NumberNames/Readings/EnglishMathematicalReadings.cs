@@ -2,7 +2,7 @@ using System.Numerics;
 using System.Text;
 using DSAExperimentation.Domain.Language.English.NumberNames.Composition;
 using DSAExperimentation.Domain.Language.English.NumberNames.Scales;
-using DSAExperimentation.Domain.Mathematics.ExtendedReals;
+using DSAExperimentation.Domain.Mathematics.Algebra.ExtendedReal;
 using DSAExperimentation.Domain.Mathematics.Relation;
 
 namespace DSAExperimentation.Domain.Language.English.NumberNames.Readings;

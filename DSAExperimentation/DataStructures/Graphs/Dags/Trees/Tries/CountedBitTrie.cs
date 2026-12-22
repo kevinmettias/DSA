@@ -5,7 +5,7 @@ using CountedWalk = DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.Tr
     int>;
 
 using System.Runtime.CompilerServices;
-using DSAExperimentation.Domain.Mathematics.Numerals;
+using DSAExperimentation.Domain.Mathematics.Algebra.Numerals;
 
 namespace DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries;
 

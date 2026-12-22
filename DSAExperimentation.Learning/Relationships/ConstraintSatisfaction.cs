@@ -1,4 +1,4 @@
-using DSAExperimentation.Domain.Mathematics.Constraints;
+using DSAExperimentation.Domain.Mathematics.Relation.Constraint;
 using DSAExperimentation.Learning.Concepts;
 using DSAExperimentation.Learning.Model;
 

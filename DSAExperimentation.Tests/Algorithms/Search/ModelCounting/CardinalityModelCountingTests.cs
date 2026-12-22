@@ -1,6 +1,6 @@
 using System.Numerics;
 using DSAExperimentation.Algorithms.Search.ModelCounting;
-using DSAExperimentation.Domain.Mathematics.Constraints;
+using DSAExperimentation.Domain.Mathematics.Relation.Constraint;
 
 namespace DSAExperimentation.Tests.Algorithms.Search.ModelCounting;
 
