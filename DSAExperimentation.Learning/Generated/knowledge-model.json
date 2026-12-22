@@ -476,6 +476,27 @@
       "source": "declaration: generic constraint"
     },
     {
+      "from": "DSAExperimentation.Algorithms.Graphs.Cayley.CayleySuccessors\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.DataStructures.Graphs.ISuccessors\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Algorithms.Graphs.Cayley.CayleyVertices\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.DataStructures.Graphs.IDenseVertices\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Algorithms.Graphs.Cayley.CayleyVertices\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.DataStructures.Graphs.IVertices\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
       "from": "DSAExperimentation.Algorithms.Graphs.Connectivity.BridgesAndArticulationPoints",
       "kind": "requires",
       "to": "DSAExperimentation.DataStructures.Capabilities.Properties.IPropertySet\u00601",
