@@ -2941,6 +2941,28 @@ contract (§21.10), never as scaffolding.
   - Must not: build continuous PDE or numerical methods (finite elements, finite differences — numerical
     analysis); reimplement the graph framework.
 
+- **U15. Martingales and optional stopping.**
+  - Change: add `IMartingale<TFilter, TValue>` (a process whose conditional expectation equals its
+    current value, a *checkable* law over a finite filtration), and the optional-stopping engine for
+    bounded stopping times; a finite martingale and a random-walk martingale as witnesses.
+  - Territory: `Domain/Mathematics/Probability/` and the law suite.
+  - Done when: a law suite checks the martingale property on a small known process; optional stopping
+    matches the known expected value on a bounded stopping time; a mutation killed.
+  - Must not: build continuous-time martingales, Itô calculus or the optional-sampling theorem in general
+    (those are modeled, not computed); conflate a martingale with a Markov chain (a martingale need not
+    be Markov).
+
+- **U16. The Grothendieck group and group completion.**
+  - Change: add `IGrothendieckGroup<TMonoid>` (the universal abelian group of formal differences of a
+    commutative monoid, the universal property as a documented law) and the engine that completes a
+    finitely generated commutative monoid; the Euler characteristic and K₀ (of modules and bundles) as its
+    named witnesses — the same construction U1's `IAbelianGroup` already is.
+  - Territory: `Domain/Mathematics/Algebra/Grothendieck/` (or beside `Groups/`), and the law suite.
+  - Done when: the group-completion laws hold (a monoid homomorphism to a group factors through it); the
+    Euler characteristic of a small chain complex matches its alternating rank sum; a mutation killed.
+  - Must not: build higher K-theory or Bott periodicity (modeled, not computed); reimplement the abelian
+    group.
+
 Later in the programme, each as its own item once the root lands: combinatorial species and generating
 functions over `PermutationCycles`; `ISimplicialComplex` and its homology; monads and monoidal
 categories (the fold machinery is already the monad/catamorphism half); algebraic number theory (ideals
@@ -2950,9 +2972,11 @@ topos theory (finite limits and a subobject classifier), higher categories, abst
 institution theory, and the deep content of number theory and arithmetic geometry (class field theory,
 the Weil conjectures, Langlands), Hopf algebras and quantum groups (`IHopfAlgebra` with the antipode law
 over U3's monoidal categories, q-integers and q-binomial as the finite engine), the abstract Lie group
-over `IManifold` with smoothness as a documented law, and the ODE/PDE/SDE model contracts
-(`IVectorField`, `IDifferentialOperator`, `IGenerator`) with their documented laws, whose exact or
-discrete engines are U12/U13 (the matrix exponential), U14 (the graph Laplacian) and U6 (the Markov
-chain) — modeled as contracts with documented laws and their refinement relationships to the algebraic
-core, each earning its place by what it refines or composes, with an engine only where a computation
-exists.
+over `IManifold` with smoothness as a documented law, the ODE/PDE/SDE model contracts (`IVectorField`,
+`IDifferentialOperator`, `IGenerator`) with their documented laws, whose exact or discrete engines are
+U12/U13 (the matrix exponential), U14 (the graph Laplacian) and U6 (the Markov chain), C*-algebras (a
+Banach `*`-algebra with the C*-identity), and the K-theory/index/homology relationship — the Euler
+characteristic, the Fredholm index and the K₀ class are one alternating rank sum, each the
+Grothendieck-group construction of U16 — modeled as contracts with documented laws and their refinement
+relationships to the algebraic core, each earning its place by what it refines or composes, with an
+engine only where a computation exists.
