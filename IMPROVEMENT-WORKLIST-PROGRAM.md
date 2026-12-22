@@ -2750,3 +2750,82 @@ consequences (T4), and verification and measurement (T5). Each item is a commit.
     are inside variability, or the adapter is reverted; the tier tests pass.
   - Must not: leave the A/B worktrees or the lock behind; run BenchmarkDotNet while `F:/build/bdn-ab.lock`
     exists; claim a measurement without its run and standing (§21.5).
+
+### Program U: the algebraic and categorical lattice (2026-12-22)
+
+Active ledger: [IMPROVEMENT-WORKLIST.md](IMPROVEMENT-WORKLIST.md#program-u-the-algebraic-and-categorical-lattice-2026-12-22).
+
+Origin and decision record. The owner's directive of 2026-12-22: produce the main computational and
+structural concepts of universal algebra, category theory, homological algebra and combinatorics as
+composable contracts, the way DSA structures are already decomposed — a structure is a carrier (type)
+plus operations plus laws, in a refinement and composition lattice, encoded as interfaces, witnesses
+and engines. The machinery exists (Program T's `ITrySuccessor`, the F-algebra folds, Smith normal
+form, Gauss-Jordan, Schreier-Sims); this programme fills the lattice. The tiering is the "Types and
+categories" objective's: build the constructive fields as contracts and engines; encode a definitional
+field (topos theory, higher categories, model theory, institution theory) only when it earns a
+contract (§21.10), never as scaffolding.
+
+- **U1. The ring, field and module lattice.**
+  - Change: add `ISemigroup<T>` (an associative combine, no identity) and re-base `IMonoid<T>` on it
+    (`IMonoid<T> : ISemigroup<T>`, no semantic change); add `IRing<T>` (an `IAbelianGroup<T>` under
+    addition plus a multiplication monoid, with distributivity as the law joining them),
+    `ICommutativeRing<T> : IRing<T>`, `IField<T> : ICommutativeRing<T>` (a multiplicative inverse for
+    every nonzero), and `IModule<T, TScalar>` / `IVectorSpace<T, TScalar>` (an abelian group plus a
+    scalar action, with its distributivity and unit laws). No `IMagma`: a magma has no law, so it
+    earns no contract (§21.10).
+  - Territory: `Domain/Mathematics/Algebra/` (`Rings/` and `Modules/` beneath it, mirroring the
+    existing `Monoids/Groups/` depth), and the law suites. `IMonoid`/`IGroup`/`IAbelianGroup`/
+    `ISemiring`/`ISelectiveSemiring` re-witness the parts they already satisfy.
+  - Done when: each interface states its laws; the existing witnesses still satisfy their contracts;
+    a law suite holds each new structure to its laws (associativity, distributivity, field inversion,
+    module action) and a mutation of each law is killed.
+  - Must not: change `IMonoid`/`IGroup`/`IAbelianGroup` semantics; build an engine (gcd,
+    factorization, Gaussian elimination) here — those are later items over these contracts; add
+    `IMagma`.
+
+- **U2. Lattices and order-theoretic algebra.**
+  - Change: add `ILattice<T>` (meet and join with the absorption laws), `IDistributiveLattice<T>`,
+    `IBooleanAlgebra<T>` (complement with distributivity and double negation) and
+    `IHeytingAlgebra<T>` (implication as the right adjoint of meet: `x ∧ y ≤ z ⟺ x ≤ y ⇒ z`).
+  - Territory: a new `Domain/Mathematics/Algebra/Lattices/`. The name `Domain/Mathematics/Lattices/`
+    is already the geometric lattice (`GridStep`/`GridDirections`), so the order-theoretic lattices
+    live under `Algebra/`, not beside it.
+  - Done when: the four interfaces state their laws; a law suite holds each (absorption,
+    distributivity, complement, the Heyting adjunction) and a mutation of each law is killed.
+  - Must not: rename or move the geometric `Lattices/` folder; conflate `ILattice` with the grid
+    lattice.
+
+- **U3. The categorical core.**
+  - Change: add `ICategory<TObject, TMorphism>` (`Compose` and `Identity`, the associativity and unit
+    laws) whose underlying graph is `ISuccessors`, stated by a witness and not by inheritance;
+    `IFunctor<TSource, TTarget>` (`MapObject` and `MapMorphism`, preserving identity and composition);
+    `INaturalTransformation`; `IAdjunction` (a pair of functors with unit and counit, the triangle
+    laws). Provide the owner's bridges: a monoid is a one-object category (so `IMonoid` is already the
+    one-object case), and a category's underlying relation is `ISuccessors` — the graph framework is
+    the skeleton, and the category contracts sit over it.
+  - Territory: a new `Domain/Mathematics/Categories/`, and the law suites. `DataStructures/Graphs/`
+    does not change; the graph-to-category bridge is a witness in the new folder.
+  - Done when: the interfaces state their laws; a one-object witness (a monoid as a category) satisfies
+    `ICategory`; a law suite holds associativity, unit, functoriality and the adjunction triangle
+    laws, each mutation killed.
+  - Must not: make `ICategory` extend or re-wire `ISuccessors`; build limit, colimit or topos machinery
+    here; rename `DataStructures/Graphs/`.
+
+- **U4. Homological algebra over the module lattice.**
+  - Change: add `IChainComplex<TModule>` (a sequence of boundary maps with the law
+    `Boundary ∘ Boundary = 0`), and a homology engine over it that computes `ker/im` by the existing
+    Smith normal form (`ResidueRingLinearSystem`), so a finite complex's homology is produced by an
+    engine already in the library. `ISimplicialComplex` follows in a later item (a graph is its
+    1-skeleton).
+  - Territory: `Domain/Mathematics/Algebra/Homology/` (or beside `Modules/`), the law suite, and the
+    engine reusing `ResidueRingLinearSystem` — no new linear algebra.
+  - Done when: a law suite holds `d² = 0` and a mutation of it is killed; the homology of a small known
+    complex (a triangle, a cycle) is computed by the SNF engine and asserted against the known answer.
+  - Must not: reimplement Smith normal form; build homotopy or simplicial complexes here; claim a
+    homology group for an infinite complex.
+
+Later in the programme, each as its own item once the root lands: combinatorial species and generating
+functions over `PermutationCycles`; `ISimplicialComplex` and its homology; monads and monoidal
+categories (the fold machinery is already the monad/catamorphism half); and the definitional fields —
+topos theory (finite limits and a subobject classifier), higher categories, abstract model theory and
+institution theory — encoded as typed definitions only when a contract earns them, never as scaffolding.

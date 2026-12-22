@@ -472,6 +472,9 @@ This detailed programme record is in [IMPROVEMENT-WORKLIST-PROGRAM.md](IMPROVEME
 ### Program T: sequences as rooted functional graphs (2026-12-21)
 This detailed programme record is in [IMPROVEMENT-WORKLIST-PROGRAM.md](IMPROVEMENT-WORKLIST-PROGRAM.md#program-t-sequences-as-rooted-functional-graphs-2026-12-21).
 
+### Program U: the algebraic and categorical lattice (2026-12-22)
+This detailed programme record is in [IMPROVEMENT-WORKLIST-PROGRAM.md](IMPROVEMENT-WORKLIST-PROGRAM.md#program-u-the-algebraic-and-categorical-lattice-2026-12-22).
+
 ### Nomos tooling issues, for Nomos's own track (recorded 2026-12-08)
 
 Found while linting Program S and recorded at the owner's direction for Nomos's separate development
@@ -546,6 +549,52 @@ valid C# as it is; each issue is Nomos's to fix. Observed with Nomos at `8747db1
   the same class without the comment is not. Observed at Nomos `8747db1c` on `LawGeneratorConstants`
   (phase 5's P5.2); waived for that file. Remedy: skip `comment` nodes when counting members.
 
+- **N10. `check-dependency-direction` cannot see intra-assembly namespace layering — the C# unit is the
+  assembly, not a namespace prefix (requested 2026-12-22).** DSA's tier rule (ARCHITECTURE §17.2:
+  `DataStructures/` must not read `Algorithms/`) is inside one assembly, `DSAExperimentation.csproj`, so the
+  check — whose C# unit is the assembly — judges DSA as 4 units (the 4 `.csproj` files) and reports no
+  intra-assembly edge. DSA enforces the rule itself in `Architecture/LayeringTests.cs`,
+  `Tier5WitnessTests.cs` and `RepositoryFiles.cs`. The generalization: a namespace-prefix unit resolution in
+  the C# language strategy (`language-strategies/csharplang`), so a repository declares its `tiers` as
+  namespace prefixes (`…DataStructures`, `…Algorithms`) and an upward `using` or type reference inside one
+  assembly is reported. The check's own "tiers are declared, never guessed" design already fits; only the
+  unit granularity is missing. Caveat a port to DSA must respect: the rule is not purely path-based — §13.5
+  sanctions upward references (a type composing an `Algorithms/` engine moves up to it; `Associative/Intervals`
+  reads `Algorithms/Sequences/Searching`), so a `tiers` block needs the same escape DSA's own tests already
+  use, `suppressions.json` or a declared sanctioned-upward-edge list.
+
+- **N11. No check ties a C# namespace to its folder path (requested 2026-12-22).** DSA's rule that namespaces
+  mirror the physical path (ARCHITECTURE §13.1) is enforced by reading the repository as text in
+  `RepositoryFiles.cs`. It is general, mechanical and near-zero-config for any C# repository that follows the
+  convention, and Nomos has no check for it. A `check-namespace-mirrors-path` (parse each type's namespace,
+  compare it to its path under a declared root) would let DSA drop the bespoke text reader and let other
+  repositories opt in.
+
+- **N12. No check detects a contract answered by more than one shape — the fact that moves a shape-owned
+  contract into `Capabilities/` (requested 2026-12-22).** DSA's `Capabilities/` folder is defined emergently
+  ("a question several shapes answer, since no one shape owns it", ARCHITECTURE §13) and it moves when a second
+  implementation arrives: `IPrefixMap`/`IPrefixSet` left `Tries/` for `Capabilities/Prefixes/` the moment a
+  tree-less implementation existed. A `check-cross-shape-capability` would declare regions in `standards.json`
+  (the shape folders against the capability region) and flag an interface declared inside one shape folder that
+  is implemented by types in a different shape, or in two or more: it is a capability, not a shape-owned
+  contract. It would have caught the prefix case before the manual move, and it surfaces the map fragmentation
+  (`IVertexMap : IPropertyMap` across `Graphs/Properties` to `Capabilities/Properties`) as a cross-boundary
+  edge. It is the mechanical form of "no one shape owns it".
+
+- **N13. No check enforces "a folder is a contract, a subfolder refines it" (requested 2026-12-22).** DSA's rule
+  that a type must not implement or derive a contract declared in a folder beneath its own (ARCHITECTURE §13's
+  `DepthLayoutTests`) is hand-rolled as a test. A `check-depth-refinement` (a type in folder `F` must not
+  implement an interface declared in a subfolder of `F`) is general and mechanical, opt-in via declared regions,
+  like `check-cross-shape-capability` and `check-sibling-symmetry`.
+
+- **N14. No check requires a capability interface to state its law (requested 2026-12-22).** The repo's contracts
+  are members plus laws, and §21.10 says an interface earns its place when it adds a law — but Nomos judges only
+  placement and dependency, never the law, so a vacuous contract (a binary operation with no law, the `IMagma`
+  Program U's U1 forbids) would pass every check. A `check-contract-law-statement` (advisory): every interface
+  must carry a doc comment stating its law, and an empty interface — a refinement tier such as `IDagTopology`,
+  or a phantom witness — must name the law it adds. It is the mechanical form of "no law, no contract", and the
+  one check that reads prose rather than structure.
+
 The waivers behind N5 to N9 are provisional (owner, 2026-12-08): they keep their expiry, are not made
 permanent and are not widened to families; each is removed when Nomos's rule understands the case. Not a
 Nomos defect but a gap in the tooling around it: no built `check.exe` ships, and the personal sweep
@@ -587,6 +636,18 @@ so adds none.
 Questions only the owner may decide, each with what, why, the options and the loop's
 recommendation. The loop works on other items meanwhile.
 
+- **Does `Domain/` hold only world-facts, or also operations hardwired to a domain value?** What:
+  `Permutation` (the value) and `PermutationCycles` (sign, order, cycle decomposition — algorithms over
+  it) both sit in `Domain/Mathematics/Algebra/Monoids/Groups/Permutations/`, while `StabilizerChain`
+  (Schreier-Sims, another algorithm over permutations) sits in `Algorithms/PermutationGroups/`, and the
+  symmetry canonical forms sit in `Domain/Mathematics/Symmetry/`. Why: §13.5 (operations hardwired to one
+  representation co-locate) justifies `PermutationCycles` beside `Permutation`, but §17.6 describes
+  `Domain/` as "what a problem says about its world" — facts, not algorithms — so the noun/verb split
+  reappears at the Domain tier and one concept's value and operations land in three folders. Options:
+  (a) keep `Domain/` as facts-plus-hardwired-operations and record that rule (recommended: it is §13.5 and
+  §13.6 already in force, restated); (b) move hardwired operations out of `Domain/` to `Algorithms/`,
+  leaving `Domain/` values-only. Recommendation: (a) — record the rule, don't move code; (b) relocates
+  `PermutationCycles` and the symmetry forms for symmetry's sake, against §13.5.
 - **D15 — retire free mutation from the binary and rooted tree nodes?** What:
   `BinaryTreeNode<TValue>.Left`/`Right` are public settable and `RootedTreeNode.Children` is a
   mutable `List`, so a caller can share a node or close a cycle while `BinaryTreeTopology` and
@@ -1155,6 +1216,8 @@ recorded here on 2026-12-03 (§21.8).
 | Algorithms | The computational families the corpus does not yet use: network flow (Edmonds–Karp, Dinic, push–relabel, minimum-cost), matching (stable, Hungarian, online), optimization (knapsack, vertex cover, set cover, bin packing), scheduling, sequence alignment (Needleman–Wunsch, Hirschberg, matrix-chain order), online algorithms (paging, list update, ski rental, k-server), streaming, selection and the sorting family, transitive closure and reduction, bidirectional search, Dial's, Johnson's, Yen's and Borůvka. Each is stated in the library's own formulation; XVPE's implementations are a reference and a baseline, not a template (§21.8) |
 | Other collections | Sparse sets, skip lists and ordered maps, CSR and dense graph representations, sparse tables, interval trees and maps, bitsets and packed arrays, persistent collections, radix and wavelet trees, spatial trees, probabilistic structures and boundary-tag allocation; concurrent collections stay deferred behind §17.6c's machine boundary and are a family of their own when taken up (linearizability, memory ordering, reclamation, progress), never another sequential representation |
 | Maps | A map as the abstract data type, with ordering, persistence, iteration guarantees and complexity as independent refinements: hash-based (chaining, open addressing, Robin Hood), ordered (balanced search tree, skip list), direct-address and persistent (HAMT). The shared contract excludes what only some implementations provide, and an experiment tests the common contract first and measures each distinguishing capability separately |
+| Capabilities and witnesses | The `Capabilities/` folder is an emergent boundary — "a question several shapes answer, since no one shape owns it" — that moves when a second implementation arrives (`IPrefixMap`/`IPrefixSet` moved from `Tries/` once a tree-less implementation existed). Reconsider capability-and-witness against concrete storage as the organizing axis: the map/set family is split across `Associative/` (`HashMap`, `Set`), `Capabilities/Properties/` (`IPropertyMap`) and `Graphs/Properties/` (`IVertexMap`, `HashMapVertexMap`, `ProbingVertexMap`), and one capability is answered by several shapes (`IRangeQuery` by `PrefixSums`, `SegmentTree`, `FenwickTree`); the Algorithms folder's shape-depth (`Sequences/`, `Graphs/Dags/Trees/`) against its subject folders (`NumberTheory`, `Geometry`, `Search`) is the same axis's upper tier, topology-bearing against topology-free; the immediate rule change is restating §13.3's boundary as "a contract answered across shapes is a capability, discovered not declared" (the N12 test), in place of the emergent "no one shape owns it" |
+| Types and categories | The unifying vocabulary the knowledge model states over the joins, not a folder axis: a capability is an interface — a type with laws, so `IMonoid`/`IGroup`/`ISemiring` are the same kind of entity as `IRangeQuery` and `ITrySuccessor`, and the math/data-structure/algorithm split is an identity artifact, not a kind boundary; a witness is a typeclass instance (a struct dictionary, as `IHeapOrder` and `LinkedSuccessors` already are); an engine is a morphism; a fold is an F-algebra catamorphism (`IFoldAlgebra`, `IBinaryCutAlgebra`, `IChainAlgebra` — ARCHITECTURE already names `TreeFold`/`DagFold`/`CheckedFold` "three tiers of the same catamorphism"); and the successor chain (`ISuccessors` → `IDagSuccessors` → `ITreeSuccessors`) is a subcategory refinement. Record these as concept-index relationships (§21.4) so "mathematical object", "data structure" and "algorithm" read as registers of one theory — objects, witnesses and morphisms — rather than three folders; hylomorphisms and paramorphisms already stand beside this row. The mathematical structures enter the same way, as capability refinements and not a tier: extend the algebraic lattice (Magma→Semigroup→Monoid→Group→Ring→Field, semiring already the two-monoid composite) as interface refinements, state a monoid/group as a one-object graph so `ISuccessors` is the shared skeleton, and take up homology, homotopy, noncommutative algebra and non-Euclidean geometry only when each earns a contract (§21.10), never speculatively; T4 landed the linked configuration's concept without this vocabulary, so it is a follow-on concept-index pass |
 | Portability | The levels an eventual Rust realization declares rather than infers: core-only (no dynamic allocation; fixed or caller-supplied storage), allocation-enabled, atomic, injected execution and hosted runtime, composable rather than hierarchical (§21.8) |
 | Evidence | An infrastructure consolidation objective (owner, 2026-12-06), not authorized during the current stabilization: nothing is built and no report is relocated. Benchmark evidence gets a lifecycle of its own, so a worktree can be discarded without losing what supports a decision. Experimental definitions live in the repository; measurement results and their provenance in a durable archive - source commits and compared configurations, hardware, operating system, compiler and runtime, workload specifications and fingerprints, raw results including inconclusive ones, A/A and A/B comparisons, correctness and verification status, and links to the decisions they support - with small machine-readable results in the repository and larger raw artifacts in external storage behind version-controlled references and content hashes; conclusions in the architecture records; execution scratch and worktrees stay disposable. Eventually an ecosystem capability rather than this repository's: XVPE executes and instruments experiments, Nomos collects and validates the evidence, KWB indexes evidence, conclusions and their relationships, Study Lab consumes them, and this repository defines the experiments and their hypotheses, for graphics, networking, databases, scheduling and compiler research as well. Until a verified permanent home exists, the worktrees `F:/build/loop/scratch/phase2-base`, `F:/build/p27m/after` and `F:/build/p27m/base-514c86d5` hold BenchmarkDotNet reports this ledger cites (32, 12 and 4 report files at the 2026-12-06 inventory) and are kept; `F:/build/loop/land` stays while the agent loop is part of the workflow |
 
