@@ -32,15 +32,15 @@ internal static class ComputationImplementations
         Relationship.Implements(
             typeof(PrimeSieve),
             typeof(BoundedIntegerArithmetic),
-            "DSAExperimentation/Algorithms/NumberTheory/PrimeSieve.cs"),
+            "DSAExperimentation/Domain/Mathematics/Algebra/Rings/PrimeSieve.cs"),
         Relationship.Implements(
             typeof(GreatestCommonDivisor),
             typeof(BoundedIntegerArithmetic),
-            "DSAExperimentation/Algorithms/NumberTheory/GreatestCommonDivisor.cs"),
+            "DSAExperimentation/Domain/Mathematics/Algebra/Rings/GreatestCommonDivisor.cs"),
         Relationship.Implements(
             typeof(FactorialTable<>),
             typeof(BoundedIntegerArithmetic),
-            "DSAExperimentation/Algorithms/NumberTheory/FactorialTable.cs"),
+            "DSAExperimentation/Domain/Mathematics/Algebra/Rings/FactorialTable.cs"),
         Relationship.Implements(
             typeof(LetterSet<,>),
             typeof(CharacterSequenceScanning),
@@ -52,7 +52,7 @@ internal static class ComputationImplementations
         Relationship.Implements(
             typeof(ConvexHull),
             typeof(GeometricComputation),
-            "DSAExperimentation/Algorithms/Geometry/ConvexHull.cs"),
+            "DSAExperimentation/Domain/Mathematics/Topology/ConvexHull.cs"),
         Relationship.Implements(
             typeof(Grid),
             typeof(GridTraversal),

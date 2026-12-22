@@ -19,6 +19,7 @@ internal readonly record struct RelationshipEnd
     [
         "DSAExperimentation.DataStructures",
         "DSAExperimentation.Algorithms",
+        "DSAExperimentation.Domain.Mathematics",
         "DSAExperimentation.Mechanisms",
     ];
 
@@ -61,7 +62,7 @@ internal readonly record struct RelationshipEnd
         if (libraryType.Assembly != typeof(Reduce).Assembly || !LibraryTiers.Any(tier => IsIn(libraryType, tier)))
         {
             throw new ArgumentException(
-                $"{FullNameOf(libraryType)} is not a library type below DataStructures, Algorithms or Mechanisms.",
+                $"{FullNameOf(libraryType)} is not a library type below DataStructures, Algorithms, Domain Mathematics or Mechanisms.",
                 nameof(libraryType));
         }
 

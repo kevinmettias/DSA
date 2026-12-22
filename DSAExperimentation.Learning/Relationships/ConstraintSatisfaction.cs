@@ -12,7 +12,7 @@ internal static class ConstraintSatisfactionRelationships
     private const string ExactCoverSource =
         "DSAExperimentation/Algorithms/Search/ExactCover/AlgorithmX.cs";
 
-    private const string AllDifferentFolder = "DSAExperimentation/Domain/Mathematics/Constraints/";
+    private const string AllDifferentFolder = "DSAExperimentation/Domain/Mathematics/Relation/Constraint/";
     private const string PairwiseAllDifferentSource = $"{AllDifferentFolder}PairwiseAllDifferent.cs";
     private const string SortedAllDifferentSource = $"{AllDifferentFolder}SortedAllDifferent.cs";
     private const string HashedAllDifferentSource = $"{AllDifferentFolder}HashedAllDifferent.cs";
