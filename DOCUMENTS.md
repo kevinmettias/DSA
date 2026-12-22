@@ -10,7 +10,7 @@ you need; the generated indexes join the authored documents without replacing th
 - [README.md](README.md) — Repository front door: the library idea, problem corpus, layout and try-it commands (176 lines).
 - [AGENTS.md](AGENTS.md) — Agent entry point: where agents start and which documents hold rules, evidence and work (38 lines).
 - [DOCUMENTATION-INDEX.json](DOCUMENTATION-INDEX.json) — Machine-readable document index: documents, headings, stable sections and work-item ids (7465 lines).
-- [ARCHITECTURE-REFERENCE.md](ARCHITECTURE-REFERENCE.md) — Generated architecture index: every architecture heading and its companion document (399 lines).
+- [ARCHITECTURE-REFERENCE.md](ARCHITECTURE-REFERENCE.md) — Generated architecture index: every architecture heading and its companion document (400 lines).
 - [ARCHITECTURE.md](ARCHITECTURE.md) — Active rules: the architectural rules in force, with stable section numbers (3053 lines).
 - [ARCHITECTURE-RATIONALE.md](ARCHITECTURE-RATIONALE.md) — Rationale: detailed operational notes, migration status and case studies (551 lines).
 - [ARCHITECTURE-HISTORY.md](ARCHITECTURE-HISTORY.md) — History: how the rules changed and the migration decision log (4213 lines).
@@ -18,7 +18,7 @@ you need; the generated indexes join the authored documents without replacing th
 - [ARCHITECTURE-REPRESENTATIONS.md](ARCHITECTURE-REPRESENTATIONS.md) — Decisions: the detailed representation-decision rationale (1026 lines).
 - [ARCHITECTURE-EXAMPLES.md](ARCHITECTURE-EXAMPLES.md) — Worked examples: the worked examples linked from the active rules (840 lines).
 - [ARCHITECTURE-INVENTORY.md](ARCHITECTURE-INVENTORY.md) — Inventory: the folder and type inventories (245 lines).
-- [IMPROVEMENT-WORKLIST-REFERENCE.md](IMPROVEMENT-WORKLIST-REFERENCE.md) — Generated worklist index: active, programme and historical worklist headings (617 lines).
+- [IMPROVEMENT-WORKLIST-REFERENCE.md](IMPROVEMENT-WORKLIST-REFERENCE.md) — Generated worklist index: active, programme and historical worklist headings (618 lines).
 - [IMPROVEMENT-WORKLIST.md](IMPROVEMENT-WORKLIST.md) — Active ledger: open work, owner queue, open programmes and recorded objectives (2212 lines).
 - [IMPROVEMENT-WORKLIST-PROGRAM.md](IMPROVEMENT-WORKLIST-PROGRAM.md) — Programme records: detailed programme specifications and decision records (2641 lines).
 - [IMPROVEMENT-WORKLIST-HISTORY.md](IMPROVEMENT-WORKLIST-HISTORY.md) — History: closed phase ledgers and loop decisions (20780 lines).

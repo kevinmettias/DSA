@@ -178,6 +178,15 @@ public sealed class ReferenceDocumentsTests
     }
 
     [Fact]
+    public void GeneratedReferences_LinkTheDocumentationMap()
+    {
+        var root = TestRepository.Root();
+
+        Assert.Contains("[DOCUMENTS.md](DOCUMENTS.md)", Normalized(ReferenceDocuments.ArchitectureReference(root)), StringComparison.Ordinal);
+        Assert.Contains("[DOCUMENTS.md](DOCUMENTS.md)", Normalized(ReferenceDocuments.WorklistReference(root)), StringComparison.Ordinal);
+    }
+
+    [Fact]
     public void EveryAuthoredNavigationDocument_LinksTheDocumentationMap()
     {
         var root = TestRepository.Root();

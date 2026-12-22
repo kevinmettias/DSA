@@ -76,61 +76,61 @@
       "headings": [
         {
           "text": "Documents",
-          "line": 10,
+          "line": 11,
           "anchor": "documents",
           "section": null
         },
         {
           "text": "Stable section map",
-          "line": 20,
+          "line": 21,
           "anchor": "stable-section-map",
           "section": null
         },
         {
           "text": "Active rules",
-          "line": 151,
+          "line": 152,
           "anchor": "active-rules",
           "section": null
         },
         {
           "text": "Detailed companions",
-          "line": 279,
+          "line": 280,
           "anchor": "detailed-companions",
           "section": null
         },
         {
           "text": "ARCHITECTURE-RATIONALE.md \u2014 Rationale",
-          "line": 281,
+          "line": 282,
           "anchor": "architecture-rationalemd-rationale",
           "section": null
         },
         {
           "text": "ARCHITECTURE-HISTORY.md \u2014 History",
-          "line": 297,
+          "line": 298,
           "anchor": "architecture-historymd-history",
           "section": null
         },
         {
           "text": "ARCHITECTURE-EVIDENCE.md \u2014 Evidence",
-          "line": 323,
+          "line": 324,
           "anchor": "architecture-evidencemd-evidence",
           "section": null
         },
         {
           "text": "ARCHITECTURE-REPRESENTATIONS.md \u2014 Decisions",
-          "line": 338,
+          "line": 339,
           "anchor": "architecture-representationsmd-decisions",
           "section": null
         },
         {
           "text": "ARCHITECTURE-EXAMPLES.md \u2014 Worked examples",
-          "line": 348,
+          "line": 349,
           "anchor": "architecture-examplesmd-worked-examples",
           "section": null
         },
         {
           "text": "ARCHITECTURE-INVENTORY.md \u2014 Inventory",
-          "line": 391,
+          "line": 392,
           "anchor": "architecture-inventorymd-inventory",
           "section": null
         }
@@ -1542,37 +1542,37 @@
       "headings": [
         {
           "text": "Documents",
-          "line": 11,
+          "line": 12,
           "anchor": "documents",
           "section": null
         },
         {
           "text": "Active worklist",
-          "line": 17,
+          "line": 18,
           "anchor": "active-worklist",
           "section": null
         },
         {
           "text": "Active item index",
-          "line": 55,
+          "line": 56,
           "anchor": "active-item-index",
           "section": null
         },
         {
           "text": "Programme records",
-          "line": 112,
+          "line": 113,
           "anchor": "programme-records",
           "section": null
         },
         {
           "text": "Closed history",
-          "line": 120,
+          "line": 121,
           "anchor": "closed-history",
           "section": null
         },
         {
           "text": "Closed item index",
-          "line": 135,
+          "line": 136,
           "anchor": "closed-item-index",
           "section": null
         }

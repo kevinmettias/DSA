@@ -6,6 +6,7 @@ The active rules and the detailed evidence are kept apart: [ARCHITECTURE.md](ARC
 states what is in force and keeps every stable section number, while the companions hold
 the rationale, history, measurements, decisions, examples and inventories. This reference joins their
 headings into one navigable view and names the companion for every section.
+Repository-wide documentation map: [DOCUMENTS.md](DOCUMENTS.md).
 
 ## Documents
 

@@ -7,6 +7,7 @@ The active ledger, detailed programme records and closed history are kept apart:
 [IMPROVEMENT-WORKLIST-PROGRAM.md](IMPROVEMENT-WORKLIST-PROGRAM.md) keeps detailed specifications 
 and decision records, and [IMPROVEMENT-WORKLIST-HISTORY.md](IMPROVEMENT-WORKLIST-HISTORY.md) keeps 
 the closed phase ledgers and loop decisions with their item ids and headings unchanged.
+Repository-wide documentation map: [DOCUMENTS.md](DOCUMENTS.md).
 
 ## Documents
 

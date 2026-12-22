@@ -199,6 +199,8 @@ internal static class ReferenceDocuments
         text.Append("the rationale, history, measurements, decisions, examples and inventories. This reference joins their")
             .Append('\n');
         text.Append("headings into one navigable view and names the companion for every section.")
+            .Append('\n');
+        text.Append("Repository-wide documentation map: [DOCUMENTS.md](DOCUMENTS.md).")
             .Append('\n').Append('\n');
 
         AppendDocuments(text, root, ArchitectureDocuments);
@@ -244,6 +246,8 @@ internal static class ReferenceDocuments
         text.Append("and decision records, and [IMPROVEMENT-WORKLIST-HISTORY.md](IMPROVEMENT-WORKLIST-HISTORY.md) keeps ")
             .Append('\n');
         text.Append("the closed phase ledgers and loop decisions with their item ids and headings unchanged.")
+            .Append('\n');
+        text.Append("Repository-wide documentation map: [DOCUMENTS.md](DOCUMENTS.md).")
             .Append('\n').Append('\n');
 
         AppendDocuments(text, root, WorklistDocuments);
