@@ -4611,6 +4611,9 @@ DSAExperimentation.Domain.Mathematics.Polyominoes.Tilings.PolyformTiling`2	requi
 DSAExperimentation.Domain.Mathematics.Probability.DecisionRuleRiskOrder	implements	DSAExperimentation.DataStructures.Associative.IParetoOrder`1	Declared	declaration: implemented interface
 DSAExperimentation.Domain.Mathematics.Probability.IMarkovChain`2	requires	DSAExperimentation.Domain.Mathematics.Algebra.Semirings.ISemiring`1	Declared	declaration: generic constraint
 DSAExperimentation.Domain.Mathematics.Probability.WeightedDistribution`1	implements	DSAExperimentation.Domain.Mathematics.Probability.IDistribution`1	Declared	declaration: implemented interface
+DSAExperimentation.Domain.Mathematics.ProofTheory.ImplicationProofSystem	implements	DSAExperimentation.Domain.Mathematics.ProofTheory.IProofSystem	Declared	declaration: implemented interface
+DSAExperimentation.Domain.Mathematics.ProofTheory.ProofNode	implements	DSAExperimentation.Domain.Mathematics.ProofTheory.IProof	Declared	declaration: implemented interface
+DSAExperimentation.Domain.Mathematics.ProofTheory.Sequent	implements	DSAExperimentation.Domain.Mathematics.ProofTheory.ISequent	Declared	declaration: implemented interface
 DSAExperimentation.Domain.Mathematics.Surfaces.BoundedRectangle	implements	DSAExperimentation.Domain.Mathematics.Surfaces.ISurface	Declared	declaration: implemented interface
 DSAExperimentation.Domain.Mathematics.Surfaces.Cylinder	implements	DSAExperimentation.Domain.Mathematics.Surfaces.ISurface	Declared	declaration: implemented interface
 DSAExperimentation.Domain.Mathematics.Surfaces.GluedRectangle`2	implements	DSAExperimentation.Domain.Mathematics.Surfaces.ISurface	Declared	declaration: implemented interface

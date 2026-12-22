@@ -32613,6 +32613,27 @@
       "source": "declaration: implemented interface"
     },
     {
+      "from": "DSAExperimentation.Domain.Mathematics.ProofTheory.ImplicationProofSystem",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.ProofTheory.IProofSystem",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.ProofTheory.ProofNode",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.ProofTheory.IProof",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.ProofTheory.Sequent",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.ProofTheory.ISequent",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
       "from": "DSAExperimentation.Domain.Mathematics.Surfaces.BoundedRectangle",
       "kind": "implements",
       "to": "DSAExperimentation.Domain.Mathematics.Surfaces.ISurface",
