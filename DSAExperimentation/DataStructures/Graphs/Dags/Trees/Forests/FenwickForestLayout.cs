@@ -51,7 +51,7 @@ internal sealed class FenwickForestLayout
 
         for (var position = 1; position <= size; position++)
         {
-            if (step.TryParent(position, out var parent))
+            if (step.TryNext(position, out var parent))
             {
                 _childCounts[parent]++;
             }
@@ -86,7 +86,7 @@ internal sealed class FenwickForestLayout
 
         for (var position = 1; position <= size; position++)
         {
-            if (step.TryParent(position, out var parent))
+            if (step.TryNext(position, out var parent))
             {
                 Children[next[parent]++] = position;
             }

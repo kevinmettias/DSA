@@ -68,6 +68,30 @@ public sealed class AlgorithmTierTests
     [InlineData("Domain/Mathematics/Algebra")]
     public void TierOf_IsNoneOutsideTheGraphFamilies(string folder) => Assert.Null(TierOf(folder));
 
+    [Fact]
+    public void FunctionalSuccessor_IsDeclaredAtGraphTier_AndParentStepRefinesItAtTreeTier()
+    {
+        var compilation = RepositoryCompilation.Framework;
+        var library = Path.Combine(RepositoryFiles.Root(), RepositoryCompilation.FrameworkProject);
+        var successor = compilation.GetTypeByMetadataName("DSAExperimentation.DataStructures.Graphs.ITrySuccessor`1");
+        var parentStep = compilation.GetTypeByMetadataName(
+            "DSAExperimentation.DataStructures.Graphs.Dags.Trees.IParentStep`1");
+
+        Assert.NotNull(successor);
+        Assert.NotNull(parentStep);
+        Assert.Equal("DataStructures/Graphs", DeclarationFolderOf(successor!, library));
+        Assert.Equal("DataStructures/Graphs/Dags/Trees", DeclarationFolderOf(parentStep!, library));
+        Assert.Contains(
+            parentStep!.Interfaces,
+            contract => SymbolEqualityComparer.Default.Equals(contract.OriginalDefinition, successor));
+        Assert.Empty(parentStep.GetMembers());
+    }
+
+    private static string? DeclarationFolderOf(INamedTypeSymbol type, string library) =>
+        type.DeclaringSyntaxReferences
+            .Select(reference => FolderOf(library, reference.SyntaxTree.FilePath))
+            .Single();
+
     // The tier a folder names: none outside the two graph families, otherwise how far beneath Graphs/ it sits.
     private static int? TierOf(string folder)
     {

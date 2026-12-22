@@ -18,11 +18,34 @@ namespace DSAExperimentation.DataStructures.Sequences.Linked;
 /// <typeparam name="TNode">The linked-list configuration.</typeparam>
 /// <typeparam name="TValue">The value the node holds.</typeparam>
 public readonly struct LinkedSuccessors<TNode, TValue>
-    : ISuccessors<TNode, LinkedSuccessorsChildren<TNode, TValue>>
+    : ISuccessors<TNode, LinkedSuccessorsChildren<TNode, TValue>>, ITrySuccessor<TNode>
     where TNode : LinkedNode<TNode, TValue>
 {
     /// <summary>Returns the node the given node's Next names, or no successor at the path's end.</summary>
     /// <param name="vertex">The node whose forward successor to return.</param>
     /// <returns>The view over the node's next node.</returns>
     public LinkedSuccessorsChildren<TNode, TValue> Successors(TNode vertex) => new(vertex.Next);
+
+    // The adapter's TryNext view reads the same Next field as Successors, so the graph walk and the
+    // functional successor walk ask one question over one relation; it is an adapter, not the field's
+    // access (ARCHITECTURE.md §13.11).
+    /// <summary>Returns whether the given node has a next node, and that next node when it does.</summary>
+    /// <param name="vertex">The node whose forward successor to find.</param>
+    /// <param name="next">The node's next node when it has one; unspecified at the path's end.</param>
+    /// <returns>True when the node has a next node, false at the end of the path.</returns>
+    public bool TryNext(TNode vertex, out TNode next)
+    {
+        var successor = vertex.Next;
+
+        if (successor is null)
+        {
+            next = null!;
+
+            return false;
+        }
+
+        next = successor;
+
+        return true;
+    }
 }

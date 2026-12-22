@@ -15,10 +15,10 @@ namespace DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests;
 public readonly struct FenwickQueryTreeParent : IParentStep<int>
 {
     /// <inheritdoc/>
-    public bool TryParent(int vertex, out int parent)
+    public bool TryNext(int vertex, out int next)
     {
-        parent = FenwickIndex.QueryTreeParent(vertex);
+        next = FenwickIndex.QueryTreeParent(vertex);
 
-        return parent > 0;
+        return next > 0;
     }
 }

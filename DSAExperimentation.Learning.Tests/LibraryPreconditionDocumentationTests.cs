@@ -101,8 +101,12 @@ public sealed class LibraryPreconditionDocumentationTests
             ["adversarial priority stream could degrade it", "caller's precondition"],
         ["DSAExperimentation/DataStructures/Graphs/Dags/Trees/Binary/SlotTreeAsRightToLeftBinaryTree.cs"] =
             ["validated at construction", "caller's precondition for BinaryTreeNode nodes"],
+        ["DSAExperimentation/DataStructures/Graphs/ITrySuccessor.cs"] =
+            ["Termination is the caller's precondition", "Nothing", "requires false ever to be reached"],
         ["DSAExperimentation/DataStructures/Graphs/Dags/Trees/IParentStep.cs"] =
             ["this interface itself states only the caller's precondition"],
+        ["DSAExperimentation/DataStructures/Graphs/Dags/Trees/ParentChain.cs"] =
+            ["states acyclicity as the caller's precondition", "realize it construction-preserved"],
         ["DSAExperimentation/DataStructures/Graphs/Dags/Trees/ITreeSuccessors.cs"] =
             ["construction-preserved, validated, or the caller's precondition"],
         ["DSAExperimentation/DataStructures/Graphs/Dags/Trees/Quad/QuadTreeGrid.cs"] =

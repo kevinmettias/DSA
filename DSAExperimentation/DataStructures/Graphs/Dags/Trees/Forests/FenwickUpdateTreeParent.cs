@@ -16,10 +16,10 @@ namespace DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests;
 public readonly struct FenwickUpdateTreeParent(int size) : IParentStep<int>
 {
     /// <inheritdoc/>
-    public bool TryParent(int vertex, out int parent)
+    public bool TryNext(int vertex, out int next)
     {
-        parent = FenwickIndex.UpdateTreeParent(vertex);
+        next = FenwickIndex.UpdateTreeParent(vertex);
 
-        return parent <= size;
+        return next <= size;
     }
 }

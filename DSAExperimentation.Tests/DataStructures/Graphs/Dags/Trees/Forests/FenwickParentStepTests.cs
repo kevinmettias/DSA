@@ -22,7 +22,7 @@ public sealed class FenwickParentStepTests
             for (var position = 1; position <= size; position++)
             {
                 var expected = FenwickIndex.UpdateTreeParent(position);
-                var hasParent = step.TryParent(position, out var parent);
+                var hasParent = step.TryNext(position, out var parent);
 
                 Assert.Equal(expected <= size, hasParent);
                 AssertParentage(successors, successors.Roots, position, hasParent, parent, expected);
@@ -41,7 +41,7 @@ public sealed class FenwickParentStepTests
             for (var position = 1; position <= size; position++)
             {
                 var expected = FenwickIndex.QueryTreeParent(position);
-                var hasParent = step.TryParent(position, out var parent);
+                var hasParent = step.TryNext(position, out var parent);
 
                 Assert.Equal(expected > 0, hasParent);
                 AssertParentage(successors, successors.Roots, position, hasParent, parent, expected);

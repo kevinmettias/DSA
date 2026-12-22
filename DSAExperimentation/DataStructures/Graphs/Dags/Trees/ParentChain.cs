@@ -7,9 +7,9 @@ namespace DSAExperimentation.DataStructures.Graphs.Dags.Trees;
 // DataStructures, beside InOrderTraversal and PreOrderTour, because the structures whose operations it
 // is - a Fenwick tree's update and prefix query - sit in this tier and may not read Algorithms/.
 //
-// O(the chain's length) calls to TryParent and Visit; it allocates nothing. The starting vertex is
+// O(the chain's length) calls to TryNext and Visit; it allocates nothing. The starting vertex is
 // visited whether or not it has a parent, so a root's chain is the root alone. That termination is the
-// step's promise: IParentStep leaves acyclicity to the caller, while FenwickQueryTreeParent and
+// step's promise: IParentStep states acyclicity as the caller's precondition, while FenwickQueryTreeParent and
 // FenwickUpdateTreeParent realize it construction-preserved by arithmetic (ARCHITECTURE.md §21.7).
 /// <summary>Walks from a vertex up its parent chain to the root of its tree.</summary>
 public static class ParentChain
@@ -29,7 +29,7 @@ public static class ParentChain
         var vertex = start;
         var state = algebra.Visit(seed, vertex);
 
-        while (step.TryParent(vertex, out vertex))
+        while (step.TryNext(vertex, out vertex))
         {
             state = algebra.Visit(state, vertex);
         }

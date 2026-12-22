@@ -29,4 +29,18 @@ public sealed class LinkedSuccessorsCycleTests
 
         Assert.Equal(3, reached);
     }
+
+    [Fact]
+    public void TryNextView_OverALinkedPath_ReportsEachForwardLinkAndStopsAtTheEnd()
+    {
+        var first = new SinglyLinkedListNode<int>(1);
+        var second = new SinglyLinkedListNode<int>(2);
+        first.Next = second;
+
+        var successors = new LinkedSuccessors<SinglyLinkedListNode<int>, int>();
+
+        Assert.True(successors.TryNext(first, out var next));
+        Assert.Same(second, next);
+        Assert.False(successors.TryNext(second, out _));
+    }
 }

@@ -31,11 +31,11 @@ public sealed class ParentChainTests
 
     private readonly struct ArrayParentStep(int[] parents) : IParentStep<int>
     {
-        public bool TryParent(int vertex, out int parent)
+        public bool TryNext(int vertex, out int next)
         {
-            parent = parents[vertex];
+            next = parents[vertex];
 
-            return parent >= 0;
+            return next >= 0;
         }
     }
 

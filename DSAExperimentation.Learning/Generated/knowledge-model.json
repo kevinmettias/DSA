@@ -24725,6 +24725,13 @@
     },
     {
       "from": "DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests.FenwickQueryTreeParent",
+      "kind": "implements",
+      "to": "DSAExperimentation.DataStructures.Graphs.ITrySuccessor\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests.FenwickQueryTreeParent",
       "kind": "represents",
       "to": "DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests.FenwickTree\u00602",
       "evidence": "Declared",
@@ -24797,6 +24804,13 @@
       "from": "DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests.FenwickUpdateTreeParent",
       "kind": "implements",
       "to": "DSAExperimentation.DataStructures.Graphs.Dags.Trees.IParentStep\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests.FenwickUpdateTreeParent",
+      "kind": "implements",
+      "to": "DSAExperimentation.DataStructures.Graphs.ITrySuccessor\u00601",
       "evidence": "Declared",
       "source": "declaration: implemented interface"
     },
@@ -25728,6 +25742,13 @@
       "from": "DSAExperimentation.DataStructures.Graphs.Dags.Trees.IMutableBinaryChildSlots\u00601",
       "kind": "implements",
       "to": "DSAExperimentation.DataStructures.Graphs.Dags.Trees.IBinaryChildSlots\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.DataStructures.Graphs.Dags.Trees.IParentStep\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.DataStructures.Graphs.ITrySuccessor\u00601",
       "evidence": "Declared",
       "source": "declaration: implemented interface"
     },
@@ -28584,6 +28605,13 @@
       "from": "DSAExperimentation.DataStructures.Sequences.Linked.LinkedSuccessors\u00602",
       "kind": "implements",
       "to": "DSAExperimentation.DataStructures.Graphs.ISuccessors\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.DataStructures.Sequences.Linked.LinkedSuccessors\u00602",
+      "kind": "implements",
+      "to": "DSAExperimentation.DataStructures.Graphs.ITrySuccessor\u00601",
       "evidence": "Declared",
       "source": "declaration: implemented interface"
     },
@@ -72270,14 +72298,14 @@
     {
       "from": "DSAExperimentation.LeetCode.Solutions.AlternatingGroupsIII.AlternatingGroupsIIISolution.NumberOfAlternatingGroupsByRunLengthFenwick",
       "kind": "uses",
-      "to": "DSAExperimentation.DataStructures.Graphs.Dags.Trees.IParentStep\u00601",
+      "to": "DSAExperimentation.DataStructures.Graphs.Dags.Trees.ParentChain",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
     {
       "from": "DSAExperimentation.LeetCode.Solutions.AlternatingGroupsIII.AlternatingGroupsIIISolution.NumberOfAlternatingGroupsByRunLengthFenwick",
       "kind": "uses",
-      "to": "DSAExperimentation.DataStructures.Graphs.Dags.Trees.ParentChain",
+      "to": "DSAExperimentation.DataStructures.Graphs.ITrySuccessor\u00601",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
@@ -78213,13 +78241,6 @@
     {
       "from": "DSAExperimentation.LeetCode.Solutions.ConstructQuadTree.ConstructQuadTreeSolution.BuildByRowFenwickTree",
       "kind": "uses",
-      "to": "DSAExperimentation.DataStructures.Graphs.Dags.Trees.IParentStep\u00601",
-      "evidence": "Derived",
-      "source": "IL reach through the solution tier"
-    },
-    {
-      "from": "DSAExperimentation.LeetCode.Solutions.ConstructQuadTree.ConstructQuadTreeSolution.BuildByRowFenwickTree",
-      "kind": "uses",
       "to": "DSAExperimentation.DataStructures.Graphs.Dags.Trees.ParentChain",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
@@ -78228,6 +78249,13 @@
       "from": "DSAExperimentation.LeetCode.Solutions.ConstructQuadTree.ConstructQuadTreeSolution.BuildByRowFenwickTree",
       "kind": "uses",
       "to": "DSAExperimentation.DataStructures.Graphs.Dags.Trees.Quad.QuadTreeNode",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.ConstructQuadTree.ConstructQuadTreeSolution.BuildByRowFenwickTree",
+      "kind": "uses",
+      "to": "DSAExperimentation.DataStructures.Graphs.ITrySuccessor\u00601",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
@@ -79781,14 +79809,14 @@
     {
       "from": "DSAExperimentation.LeetCode.Solutions.CountGoodTripletsInAnArray.CountGoodTripletsInAnArraySolution.CountGoodTripletsByFenwickTreeSweep",
       "kind": "uses",
-      "to": "DSAExperimentation.DataStructures.Graphs.Dags.Trees.IParentStep\u00601",
+      "to": "DSAExperimentation.DataStructures.Graphs.Dags.Trees.ParentChain",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
     {
       "from": "DSAExperimentation.LeetCode.Solutions.CountGoodTripletsInAnArray.CountGoodTripletsInAnArraySolution.CountGoodTripletsByFenwickTreeSweep",
       "kind": "uses",
-      "to": "DSAExperimentation.DataStructures.Graphs.Dags.Trees.ParentChain",
+      "to": "DSAExperimentation.DataStructures.Graphs.ITrySuccessor\u00601",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
@@ -79914,14 +79942,14 @@
     {
       "from": "DSAExperimentation.LeetCode.Solutions.CountIncreasingQuadruplets.CountIncreasingQuadrupletsSolution.CountQuadrupletsByFenwickTreeSweep",
       "kind": "uses",
-      "to": "DSAExperimentation.DataStructures.Graphs.Dags.Trees.IParentStep\u00601",
+      "to": "DSAExperimentation.DataStructures.Graphs.Dags.Trees.ParentChain",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
     {
       "from": "DSAExperimentation.LeetCode.Solutions.CountIncreasingQuadruplets.CountIncreasingQuadrupletsSolution.CountQuadrupletsByFenwickTreeSweep",
       "kind": "uses",
-      "to": "DSAExperimentation.DataStructures.Graphs.Dags.Trees.ParentChain",
+      "to": "DSAExperimentation.DataStructures.Graphs.ITrySuccessor\u00601",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
@@ -80999,14 +81027,14 @@
     {
       "from": "DSAExperimentation.LeetCode.Solutions.CountNumberOfTeams.CountNumberOfTeamsSolution.CountTeamsByFenwickSweeps",
       "kind": "uses",
-      "to": "DSAExperimentation.DataStructures.Graphs.Dags.Trees.IParentStep\u00601",
+      "to": "DSAExperimentation.DataStructures.Graphs.Dags.Trees.ParentChain",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
     {
       "from": "DSAExperimentation.LeetCode.Solutions.CountNumberOfTeams.CountNumberOfTeamsSolution.CountTeamsByFenwickSweeps",
       "kind": "uses",
-      "to": "DSAExperimentation.DataStructures.Graphs.Dags.Trees.ParentChain",
+      "to": "DSAExperimentation.DataStructures.Graphs.ITrySuccessor\u00601",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
@@ -81342,14 +81370,14 @@
     {
       "from": "DSAExperimentation.LeetCode.Solutions.CountOfRangeSum.CountOfRangeSumSolution.CountByFenwickSweep",
       "kind": "uses",
-      "to": "DSAExperimentation.DataStructures.Graphs.Dags.Trees.IParentStep\u00601",
+      "to": "DSAExperimentation.DataStructures.Graphs.Dags.Trees.ParentChain",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
     {
       "from": "DSAExperimentation.LeetCode.Solutions.CountOfRangeSum.CountOfRangeSumSolution.CountByFenwickSweep",
       "kind": "uses",
-      "to": "DSAExperimentation.DataStructures.Graphs.Dags.Trees.ParentChain",
+      "to": "DSAExperimentation.DataStructures.Graphs.ITrySuccessor\u00601",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
@@ -81517,14 +81545,14 @@
     {
       "from": "DSAExperimentation.LeetCode.Solutions.CountOfSmallerNumbersAfterSelf.CountOfSmallerNumbersAfterSelfSolution.CountSmallerByFenwickTreeSweep",
       "kind": "uses",
-      "to": "DSAExperimentation.DataStructures.Graphs.Dags.Trees.IParentStep\u00601",
+      "to": "DSAExperimentation.DataStructures.Graphs.Dags.Trees.ParentChain",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
     {
       "from": "DSAExperimentation.LeetCode.Solutions.CountOfSmallerNumbersAfterSelf.CountOfSmallerNumbersAfterSelfSolution.CountSmallerByFenwickTreeSweep",
       "kind": "uses",
-      "to": "DSAExperimentation.DataStructures.Graphs.Dags.Trees.ParentChain",
+      "to": "DSAExperimentation.DataStructures.Graphs.ITrySuccessor\u00601",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
@@ -82504,14 +82532,14 @@
     {
       "from": "DSAExperimentation.LeetCode.Solutions.CountSubarraysWithEvenOddRatioI.CountSubarraysWithEvenOddRatioISolution.CountByFenwickPrefixSweep",
       "kind": "uses",
-      "to": "DSAExperimentation.DataStructures.Graphs.Dags.Trees.IParentStep\u00601",
+      "to": "DSAExperimentation.DataStructures.Graphs.Dags.Trees.ParentChain",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
     {
       "from": "DSAExperimentation.LeetCode.Solutions.CountSubarraysWithEvenOddRatioI.CountSubarraysWithEvenOddRatioISolution.CountByFenwickPrefixSweep",
       "kind": "uses",
-      "to": "DSAExperimentation.DataStructures.Graphs.Dags.Trees.ParentChain",
+      "to": "DSAExperimentation.DataStructures.Graphs.ITrySuccessor\u00601",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
@@ -82644,14 +82672,14 @@
     {
       "from": "DSAExperimentation.LeetCode.Solutions.CountSubarraysWithEvenOddRatioII.CountSubarraysWithEvenOddRatioIISolution.CountByFenwickPrefixSweep",
       "kind": "uses",
-      "to": "DSAExperimentation.DataStructures.Graphs.Dags.Trees.IParentStep\u00601",
+      "to": "DSAExperimentation.DataStructures.Graphs.Dags.Trees.ParentChain",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
     {
       "from": "DSAExperimentation.LeetCode.Solutions.CountSubarraysWithEvenOddRatioII.CountSubarraysWithEvenOddRatioIISolution.CountByFenwickPrefixSweep",
       "kind": "uses",
-      "to": "DSAExperimentation.DataStructures.Graphs.Dags.Trees.ParentChain",
+      "to": "DSAExperimentation.DataStructures.Graphs.ITrySuccessor\u00601",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
@@ -82952,14 +82980,14 @@
     {
       "from": "DSAExperimentation.LeetCode.Solutions.CountSubarraysWithMajorityElementI.CountSubarraysWithMajorityElementISolution.CountByFenwickPrefixSum",
       "kind": "uses",
-      "to": "DSAExperimentation.DataStructures.Graphs.Dags.Trees.IParentStep\u00601",
+      "to": "DSAExperimentation.DataStructures.Graphs.Dags.Trees.ParentChain",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
     {
       "from": "DSAExperimentation.LeetCode.Solutions.CountSubarraysWithMajorityElementI.CountSubarraysWithMajorityElementISolution.CountByFenwickPrefixSum",
       "kind": "uses",
-      "to": "DSAExperimentation.DataStructures.Graphs.Dags.Trees.ParentChain",
+      "to": "DSAExperimentation.DataStructures.Graphs.ITrySuccessor\u00601",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
@@ -83092,14 +83120,14 @@
     {
       "from": "DSAExperimentation.LeetCode.Solutions.CountSubarraysWithMajorityElementII.CountSubarraysWithMajorityElementIISolution.CountByFenwickPrefixSum",
       "kind": "uses",
-      "to": "DSAExperimentation.DataStructures.Graphs.Dags.Trees.IParentStep\u00601",
+      "to": "DSAExperimentation.DataStructures.Graphs.Dags.Trees.ParentChain",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
     {
       "from": "DSAExperimentation.LeetCode.Solutions.CountSubarraysWithMajorityElementII.CountSubarraysWithMajorityElementIISolution.CountByFenwickPrefixSum",
       "kind": "uses",
-      "to": "DSAExperimentation.DataStructures.Graphs.Dags.Trees.ParentChain",
+      "to": "DSAExperimentation.DataStructures.Graphs.ITrySuccessor\u00601",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
@@ -85290,14 +85318,14 @@
     {
       "from": "DSAExperimentation.LeetCode.Solutions.CreateSortedArrayThroughInstructions.CreateSortedArrayThroughInstructionsSolution.CreateSortedArrayByFenwickTreeSweep",
       "kind": "uses",
-      "to": "DSAExperimentation.DataStructures.Graphs.Dags.Trees.IParentStep\u00601",
+      "to": "DSAExperimentation.DataStructures.Graphs.Dags.Trees.ParentChain",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
     {
       "from": "DSAExperimentation.LeetCode.Solutions.CreateSortedArrayThroughInstructions.CreateSortedArrayThroughInstructionsSolution.CreateSortedArrayByFenwickTreeSweep",
       "kind": "uses",
-      "to": "DSAExperimentation.DataStructures.Graphs.Dags.Trees.ParentChain",
+      "to": "DSAExperimentation.DataStructures.Graphs.ITrySuccessor\u00601",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
@@ -88230,14 +88258,14 @@
     {
       "from": "DSAExperimentation.LeetCode.Solutions.DesignSkiplist.DesignSkiplistSolution.CreateByFenwickFrequencies",
       "kind": "uses",
-      "to": "DSAExperimentation.DataStructures.Graphs.Dags.Trees.IParentStep\u00601",
+      "to": "DSAExperimentation.DataStructures.Graphs.Dags.Trees.ParentChain",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
     {
       "from": "DSAExperimentation.LeetCode.Solutions.DesignSkiplist.DesignSkiplistSolution.CreateByFenwickFrequencies",
       "kind": "uses",
-      "to": "DSAExperimentation.DataStructures.Graphs.Dags.Trees.ParentChain",
+      "to": "DSAExperimentation.DataStructures.Graphs.ITrySuccessor\u00601",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
@@ -89728,14 +89756,14 @@
     {
       "from": "DSAExperimentation.LeetCode.Solutions.DistributeElementsIntoTwoArraysII.DistributeElementsIntoTwoArraysIISolution.DistributeByFenwickTree",
       "kind": "uses",
-      "to": "DSAExperimentation.DataStructures.Graphs.Dags.Trees.IParentStep\u00601",
+      "to": "DSAExperimentation.DataStructures.Graphs.Dags.Trees.ParentChain",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
     {
       "from": "DSAExperimentation.LeetCode.Solutions.DistributeElementsIntoTwoArraysII.DistributeElementsIntoTwoArraysIISolution.DistributeByFenwickTree",
       "kind": "uses",
-      "to": "DSAExperimentation.DataStructures.Graphs.Dags.Trees.ParentChain",
+      "to": "DSAExperimentation.DataStructures.Graphs.ITrySuccessor\u00601",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
@@ -94439,14 +94467,14 @@
     {
       "from": "DSAExperimentation.LeetCode.Solutions.FindServersThatHandledMostNumberOfRequests.FindServersThatHandledMostNumberOfRequestsSolution.BusiestServersByFenwickCeilingAndHeap",
       "kind": "uses",
-      "to": "DSAExperimentation.DataStructures.Graphs.Dags.Trees.IParentStep\u00601",
+      "to": "DSAExperimentation.DataStructures.Graphs.Dags.Trees.ParentChain",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
     {
       "from": "DSAExperimentation.LeetCode.Solutions.FindServersThatHandledMostNumberOfRequests.FindServersThatHandledMostNumberOfRequestsSolution.BusiestServersByFenwickCeilingAndHeap",
       "kind": "uses",
-      "to": "DSAExperimentation.DataStructures.Graphs.Dags.Trees.ParentChain",
+      "to": "DSAExperimentation.DataStructures.Graphs.ITrySuccessor\u00601",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
@@ -97456,14 +97484,14 @@
     {
       "from": "DSAExperimentation.LeetCode.Solutions.FindingMKAverage.FindingMKAverageSolution.CreateByFenwickOrderStatistics",
       "kind": "uses",
-      "to": "DSAExperimentation.DataStructures.Graphs.Dags.Trees.IParentStep\u00601",
+      "to": "DSAExperimentation.DataStructures.Graphs.Dags.Trees.ParentChain",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
     {
       "from": "DSAExperimentation.LeetCode.Solutions.FindingMKAverage.FindingMKAverageSolution.CreateByFenwickOrderStatistics",
       "kind": "uses",
-      "to": "DSAExperimentation.DataStructures.Graphs.Dags.Trees.ParentChain",
+      "to": "DSAExperimentation.DataStructures.Graphs.ITrySuccessor\u00601",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
@@ -105632,13 +105660,6 @@
     {
       "from": "DSAExperimentation.LeetCode.Solutions.LogicalOrOfTwoBinaryGridsRepresentedAsQuadTrees.LogicalOrOfTwoBinaryGridsRepresentedAsQuadTreesSolution.OrByFenwickGridMaterialize",
       "kind": "uses",
-      "to": "DSAExperimentation.DataStructures.Graphs.Dags.Trees.IParentStep\u00601",
-      "evidence": "Derived",
-      "source": "IL reach through the solution tier"
-    },
-    {
-      "from": "DSAExperimentation.LeetCode.Solutions.LogicalOrOfTwoBinaryGridsRepresentedAsQuadTrees.LogicalOrOfTwoBinaryGridsRepresentedAsQuadTreesSolution.OrByFenwickGridMaterialize",
-      "kind": "uses",
       "to": "DSAExperimentation.DataStructures.Graphs.Dags.Trees.ParentChain",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
@@ -105661,6 +105682,13 @@
       "from": "DSAExperimentation.LeetCode.Solutions.LogicalOrOfTwoBinaryGridsRepresentedAsQuadTrees.LogicalOrOfTwoBinaryGridsRepresentedAsQuadTreesSolution.OrByFenwickGridMaterialize",
       "kind": "uses",
       "to": "DSAExperimentation.DataStructures.Graphs.Dags.Trees.Quad.QuadTreeNode",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.LogicalOrOfTwoBinaryGridsRepresentedAsQuadTrees.LogicalOrOfTwoBinaryGridsRepresentedAsQuadTreesSolution.OrByFenwickGridMaterialize",
+      "kind": "uses",
+      "to": "DSAExperimentation.DataStructures.Graphs.ITrySuccessor\u00601",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
@@ -108719,14 +108747,14 @@
     {
       "from": "DSAExperimentation.LeetCode.Solutions.MakeArrayEmpty.MakeArrayEmptySolution.CountOperationsByFenwickTree",
       "kind": "uses",
-      "to": "DSAExperimentation.DataStructures.Graphs.Dags.Trees.IParentStep\u00601",
+      "to": "DSAExperimentation.DataStructures.Graphs.Dags.Trees.ParentChain",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
     {
       "from": "DSAExperimentation.LeetCode.Solutions.MakeArrayEmpty.MakeArrayEmptySolution.CountOperationsByFenwickTree",
       "kind": "uses",
-      "to": "DSAExperimentation.DataStructures.Graphs.Dags.Trees.ParentChain",
+      "to": "DSAExperimentation.DataStructures.Graphs.ITrySuccessor\u00601",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
@@ -110931,14 +110959,14 @@
     {
       "from": "DSAExperimentation.LeetCode.Solutions.MaximizeTheMinimumPoweredCity.MaximizeTheMinimumPoweredCitySolution.MaxPowerByPredicateSearch",
       "kind": "uses",
-      "to": "DSAExperimentation.DataStructures.Graphs.Dags.Trees.IParentStep\u00601",
+      "to": "DSAExperimentation.DataStructures.Graphs.Dags.Trees.ParentChain",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
     {
       "from": "DSAExperimentation.LeetCode.Solutions.MaximizeTheMinimumPoweredCity.MaximizeTheMinimumPoweredCitySolution.MaxPowerByPredicateSearch",
       "kind": "uses",
-      "to": "DSAExperimentation.DataStructures.Graphs.Dags.Trees.ParentChain",
+      "to": "DSAExperimentation.DataStructures.Graphs.ITrySuccessor\u00601",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
@@ -115684,14 +115712,14 @@
     {
       "from": "DSAExperimentation.LeetCode.Solutions.MaximumSubarraySumAfterAtMostKSwaps.MaximumSubarraySumAfterAtMostKSwapsSolution.MaxSumByOrderStatisticsFenwick",
       "kind": "uses",
-      "to": "DSAExperimentation.DataStructures.Graphs.Dags.Trees.IParentStep\u00601",
+      "to": "DSAExperimentation.DataStructures.Graphs.Dags.Trees.ParentChain",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
     {
       "from": "DSAExperimentation.LeetCode.Solutions.MaximumSubarraySumAfterAtMostKSwaps.MaximumSubarraySumAfterAtMostKSwapsSolution.MaxSumByOrderStatisticsFenwick",
       "kind": "uses",
-      "to": "DSAExperimentation.DataStructures.Graphs.Dags.Trees.ParentChain",
+      "to": "DSAExperimentation.DataStructures.Graphs.ITrySuccessor\u00601",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
@@ -120430,14 +120458,14 @@
     {
       "from": "DSAExperimentation.LeetCode.Solutions.MinimumCostToPartitionABinaryString.MinimumCostToPartitionABinaryStringSolution.MinCostByFenwickRangeSum",
       "kind": "uses",
-      "to": "DSAExperimentation.DataStructures.Graphs.Dags.Trees.IParentStep\u00601",
+      "to": "DSAExperimentation.DataStructures.Graphs.Dags.Trees.ParentChain",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
     {
       "from": "DSAExperimentation.LeetCode.Solutions.MinimumCostToPartitionABinaryString.MinimumCostToPartitionABinaryStringSolution.MinCostByFenwickRangeSum",
       "kind": "uses",
-      "to": "DSAExperimentation.DataStructures.Graphs.Dags.Trees.ParentChain",
+      "to": "DSAExperimentation.DataStructures.Graphs.ITrySuccessor\u00601",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
@@ -120836,14 +120864,14 @@
     {
       "from": "DSAExperimentation.LeetCode.Solutions.MinimumDeletionsToMakeAlternatingSubstring.MinimumDeletionsToMakeAlternatingSubstringSolution.AnswerQueriesByFenwickAdjacency",
       "kind": "uses",
-      "to": "DSAExperimentation.DataStructures.Graphs.Dags.Trees.IParentStep\u00601",
+      "to": "DSAExperimentation.DataStructures.Graphs.Dags.Trees.ParentChain",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
     {
       "from": "DSAExperimentation.LeetCode.Solutions.MinimumDeletionsToMakeAlternatingSubstring.MinimumDeletionsToMakeAlternatingSubstringSolution.AnswerQueriesByFenwickAdjacency",
       "kind": "uses",
-      "to": "DSAExperimentation.DataStructures.Graphs.Dags.Trees.ParentChain",
+      "to": "DSAExperimentation.DataStructures.Graphs.ITrySuccessor\u00601",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
@@ -121690,14 +121718,14 @@
     {
       "from": "DSAExperimentation.LeetCode.Solutions.MinimumInversionCountInSubarraysOfFixedLength.MinimumInversionCountInSubarraysOfFixedLengthSolution.MinInversionCountBySlidingWindowFenwick",
       "kind": "uses",
-      "to": "DSAExperimentation.DataStructures.Graphs.Dags.Trees.IParentStep\u00601",
+      "to": "DSAExperimentation.DataStructures.Graphs.Dags.Trees.ParentChain",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
     {
       "from": "DSAExperimentation.LeetCode.Solutions.MinimumInversionCountInSubarraysOfFixedLength.MinimumInversionCountInSubarraysOfFixedLengthSolution.MinInversionCountBySlidingWindowFenwick",
       "kind": "uses",
-      "to": "DSAExperimentation.DataStructures.Graphs.Dags.Trees.ParentChain",
+      "to": "DSAExperimentation.DataStructures.Graphs.ITrySuccessor\u00601",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
@@ -122502,14 +122530,14 @@
     {
       "from": "DSAExperimentation.LeetCode.Solutions.MinimumNumberOfOperationsToMakeStringSorted.MinimumNumberOfOperationsToMakeStringSortedSolution.MakeStringSortedByFenwickSweep",
       "kind": "uses",
-      "to": "DSAExperimentation.DataStructures.Graphs.Dags.Trees.IParentStep\u00601",
+      "to": "DSAExperimentation.DataStructures.Graphs.Dags.Trees.ParentChain",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
     {
       "from": "DSAExperimentation.LeetCode.Solutions.MinimumNumberOfOperationsToMakeStringSorted.MinimumNumberOfOperationsToMakeStringSortedSolution.MakeStringSortedByFenwickSweep",
       "kind": "uses",
-      "to": "DSAExperimentation.DataStructures.Graphs.Dags.Trees.ParentChain",
+      "to": "DSAExperimentation.DataStructures.Graphs.ITrySuccessor\u00601",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
@@ -124098,14 +124126,14 @@
     {
       "from": "DSAExperimentation.LeetCode.Solutions.MinimumPossibleIntegerAfterAtMostKAdjacentSwapsOnDigits.MinimumPossibleIntegerAfterAtMostKAdjacentSwapsOnDigitsSolution.MinIntegerByFenwickTreeGreedy",
       "kind": "uses",
-      "to": "DSAExperimentation.DataStructures.Graphs.Dags.Trees.IParentStep\u00601",
+      "to": "DSAExperimentation.DataStructures.Graphs.Dags.Trees.ParentChain",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
     {
       "from": "DSAExperimentation.LeetCode.Solutions.MinimumPossibleIntegerAfterAtMostKAdjacentSwapsOnDigits.MinimumPossibleIntegerAfterAtMostKAdjacentSwapsOnDigitsSolution.MinIntegerByFenwickTreeGreedy",
       "kind": "uses",
-      "to": "DSAExperimentation.DataStructures.Graphs.Dags.Trees.ParentChain",
+      "to": "DSAExperimentation.DataStructures.Graphs.ITrySuccessor\u00601",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
@@ -129313,14 +129341,14 @@
     {
       "from": "DSAExperimentation.LeetCode.Solutions.NumberOfIntegersWithPopcountDepthEqualToKII.NumberOfIntegersWithPopcountDepthEqualToKIISolution.PopcountDepthByFenwickBuckets",
       "kind": "uses",
-      "to": "DSAExperimentation.DataStructures.Graphs.Dags.Trees.IParentStep\u00601",
+      "to": "DSAExperimentation.DataStructures.Graphs.Dags.Trees.ParentChain",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
     {
       "from": "DSAExperimentation.LeetCode.Solutions.NumberOfIntegersWithPopcountDepthEqualToKII.NumberOfIntegersWithPopcountDepthEqualToKIISolution.PopcountDepthByFenwickBuckets",
       "kind": "uses",
-      "to": "DSAExperimentation.DataStructures.Graphs.Dags.Trees.ParentChain",
+      "to": "DSAExperimentation.DataStructures.Graphs.ITrySuccessor\u00601",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
@@ -130314,14 +130342,14 @@
     {
       "from": "DSAExperimentation.LeetCode.Solutions.NumberOfPairsAfterIncrement.NumberOfPairsAfterIncrementSolution.CountPairsByRangeFenwickTree",
       "kind": "uses",
-      "to": "DSAExperimentation.DataStructures.Graphs.Dags.Trees.IParentStep\u00601",
+      "to": "DSAExperimentation.DataStructures.Graphs.Dags.Trees.ParentChain",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
     {
       "from": "DSAExperimentation.LeetCode.Solutions.NumberOfPairsAfterIncrement.NumberOfPairsAfterIncrementSolution.CountPairsByRangeFenwickTree",
       "kind": "uses",
-      "to": "DSAExperimentation.DataStructures.Graphs.Dags.Trees.ParentChain",
+      "to": "DSAExperimentation.DataStructures.Graphs.ITrySuccessor\u00601",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
@@ -130517,14 +130545,14 @@
     {
       "from": "DSAExperimentation.LeetCode.Solutions.NumberOfPairsSatisfyingInequality.NumberOfPairsSatisfyingInequalitySolution.CountPairsByFenwickTreeSweep",
       "kind": "uses",
-      "to": "DSAExperimentation.DataStructures.Graphs.Dags.Trees.IParentStep\u00601",
+      "to": "DSAExperimentation.DataStructures.Graphs.Dags.Trees.ParentChain",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
     {
       "from": "DSAExperimentation.LeetCode.Solutions.NumberOfPairsSatisfyingInequality.NumberOfPairsSatisfyingInequalitySolution.CountPairsByFenwickTreeSweep",
       "kind": "uses",
-      "to": "DSAExperimentation.DataStructures.Graphs.Dags.Trees.ParentChain",
+      "to": "DSAExperimentation.DataStructures.Graphs.ITrySuccessor\u00601",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
@@ -130664,14 +130692,14 @@
     {
       "from": "DSAExperimentation.LeetCode.Solutions.NumberOfPeopleAwareOfASecret.NumberOfPeopleAwareOfASecretSolution.PeopleWithSecretByFenwickRangeSum",
       "kind": "uses",
-      "to": "DSAExperimentation.DataStructures.Graphs.Dags.Trees.IParentStep\u00601",
+      "to": "DSAExperimentation.DataStructures.Graphs.Dags.Trees.ParentChain",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
     {
       "from": "DSAExperimentation.LeetCode.Solutions.NumberOfPeopleAwareOfASecret.NumberOfPeopleAwareOfASecretSolution.PeopleWithSecretByFenwickRangeSum",
       "kind": "uses",
-      "to": "DSAExperimentation.DataStructures.Graphs.Dags.Trees.ParentChain",
+      "to": "DSAExperimentation.DataStructures.Graphs.ITrySuccessor\u00601",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
@@ -134507,13 +134535,6 @@
     {
       "from": "DSAExperimentation.LeetCode.Solutions.PalindromicPathQueriesInATree.PalindromicPathQueriesInATreeSolution.GetPalindromePathFlagsByEulerFenwick",
       "kind": "uses",
-      "to": "DSAExperimentation.DataStructures.Graphs.Dags.Trees.IParentStep\u00601",
-      "evidence": "Derived",
-      "source": "IL reach through the solution tier"
-    },
-    {
-      "from": "DSAExperimentation.LeetCode.Solutions.PalindromicPathQueriesInATree.PalindromicPathQueriesInATreeSolution.GetPalindromePathFlagsByEulerFenwick",
-      "kind": "uses",
       "to": "DSAExperimentation.DataStructures.Graphs.Dags.Trees.ParentArrayFault",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
@@ -134564,6 +134585,13 @@
       "from": "DSAExperimentation.LeetCode.Solutions.PalindromicPathQueriesInATree.PalindromicPathQueriesInATreeSolution.GetPalindromePathFlagsByEulerFenwick",
       "kind": "uses",
       "to": "DSAExperimentation.DataStructures.Graphs.Dags.Trees.RootedTreeTopology",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.PalindromicPathQueriesInATree.PalindromicPathQueriesInATreeSolution.GetPalindromePathFlagsByEulerFenwick",
+      "kind": "uses",
+      "to": "DSAExperimentation.DataStructures.Graphs.ITrySuccessor\u00601",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
@@ -136152,14 +136180,14 @@
     {
       "from": "DSAExperimentation.LeetCode.Solutions.PeaksInArray.PeaksInArraySolution.CountPeaksByFenwickTree",
       "kind": "uses",
-      "to": "DSAExperimentation.DataStructures.Graphs.Dags.Trees.IParentStep\u00601",
+      "to": "DSAExperimentation.DataStructures.Graphs.Dags.Trees.ParentChain",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
     {
       "from": "DSAExperimentation.LeetCode.Solutions.PeaksInArray.PeaksInArraySolution.CountPeaksByFenwickTree",
       "kind": "uses",
-      "to": "DSAExperimentation.DataStructures.Graphs.Dags.Trees.ParentChain",
+      "to": "DSAExperimentation.DataStructures.Graphs.ITrySuccessor\u00601",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
@@ -136761,14 +136789,14 @@
     {
       "from": "DSAExperimentation.LeetCode.Solutions.PermutationsIV.PermutationsIVSolution.KthPermutationByFenwickOrderStatistics",
       "kind": "uses",
-      "to": "DSAExperimentation.DataStructures.Graphs.Dags.Trees.IParentStep\u00601",
+      "to": "DSAExperimentation.DataStructures.Graphs.Dags.Trees.ParentChain",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
     {
       "from": "DSAExperimentation.LeetCode.Solutions.PermutationsIV.PermutationsIVSolution.KthPermutationByFenwickOrderStatistics",
       "kind": "uses",
-      "to": "DSAExperimentation.DataStructures.Graphs.Dags.Trees.ParentChain",
+      "to": "DSAExperimentation.DataStructures.Graphs.ITrySuccessor\u00601",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
@@ -139449,14 +139477,14 @@
     {
       "from": "DSAExperimentation.LeetCode.Solutions.RangeSumQuery2DImmutable.RangeSumQuery2DImmutableSolution.CreateByRowFenwickTree",
       "kind": "uses",
-      "to": "DSAExperimentation.DataStructures.Graphs.Dags.Trees.IParentStep\u00601",
+      "to": "DSAExperimentation.DataStructures.Graphs.Dags.Trees.ParentChain",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
     {
       "from": "DSAExperimentation.LeetCode.Solutions.RangeSumQuery2DImmutable.RangeSumQuery2DImmutableSolution.CreateByRowFenwickTree",
       "kind": "uses",
-      "to": "DSAExperimentation.DataStructures.Graphs.Dags.Trees.ParentChain",
+      "to": "DSAExperimentation.DataStructures.Graphs.ITrySuccessor\u00601",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
@@ -139568,14 +139596,14 @@
     {
       "from": "DSAExperimentation.LeetCode.Solutions.RangeSumQueryImmutable.RangeSumQueryImmutableSolution.CreateByFenwickTree",
       "kind": "uses",
-      "to": "DSAExperimentation.DataStructures.Graphs.Dags.Trees.IParentStep\u00601",
+      "to": "DSAExperimentation.DataStructures.Graphs.Dags.Trees.ParentChain",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
     {
       "from": "DSAExperimentation.LeetCode.Solutions.RangeSumQueryImmutable.RangeSumQueryImmutableSolution.CreateByFenwickTree",
       "kind": "uses",
-      "to": "DSAExperimentation.DataStructures.Graphs.Dags.Trees.ParentChain",
+      "to": "DSAExperimentation.DataStructures.Graphs.ITrySuccessor\u00601",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
@@ -142459,14 +142487,14 @@
     {
       "from": "DSAExperimentation.LeetCode.Solutions.ReversePairs.ReversePairsSolution.CountByFenwickTreeSweep",
       "kind": "uses",
-      "to": "DSAExperimentation.DataStructures.Graphs.Dags.Trees.IParentStep\u00601",
+      "to": "DSAExperimentation.DataStructures.Graphs.Dags.Trees.ParentChain",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
     {
       "from": "DSAExperimentation.LeetCode.Solutions.ReversePairs.ReversePairsSolution.CountByFenwickTreeSweep",
       "kind": "uses",
-      "to": "DSAExperimentation.DataStructures.Graphs.Dags.Trees.ParentChain",
+      "to": "DSAExperimentation.DataStructures.Graphs.ITrySuccessor\u00601",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
@@ -144972,13 +145000,6 @@
     {
       "from": "DSAExperimentation.LeetCode.Solutions.ShortestPathInAWeightedTree.ShortestPathInAWeightedTreeSolution.ShortestPathQueriesByEulerFenwick",
       "kind": "uses",
-      "to": "DSAExperimentation.DataStructures.Graphs.Dags.Trees.IParentStep\u00601",
-      "evidence": "Derived",
-      "source": "IL reach through the solution tier"
-    },
-    {
-      "from": "DSAExperimentation.LeetCode.Solutions.ShortestPathInAWeightedTree.ShortestPathInAWeightedTreeSolution.ShortestPathQueriesByEulerFenwick",
-      "kind": "uses",
       "to": "DSAExperimentation.DataStructures.Graphs.Dags.Trees.ParentArrayFault",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
@@ -145022,6 +145043,13 @@
       "from": "DSAExperimentation.LeetCode.Solutions.ShortestPathInAWeightedTree.ShortestPathInAWeightedTreeSolution.ShortestPathQueriesByEulerFenwick",
       "kind": "uses",
       "to": "DSAExperimentation.DataStructures.Graphs.Dags.Trees.RootedTreeTopology",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.ShortestPathInAWeightedTree.ShortestPathInAWeightedTreeSolution.ShortestPathQueriesByEulerFenwick",
+      "kind": "uses",
+      "to": "DSAExperimentation.DataStructures.Graphs.ITrySuccessor\u00601",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
@@ -150523,14 +150551,14 @@
     {
       "from": "DSAExperimentation.LeetCode.Solutions.SubarraysDistinctElementSumOfSquaresII.SubarraysDistinctElementSumOfSquaresIISolution.SumOfSquaresByRangeFenwickTree",
       "kind": "uses",
-      "to": "DSAExperimentation.DataStructures.Graphs.Dags.Trees.IParentStep\u00601",
+      "to": "DSAExperimentation.DataStructures.Graphs.Dags.Trees.ParentChain",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
     {
       "from": "DSAExperimentation.LeetCode.Solutions.SubarraysDistinctElementSumOfSquaresII.SubarraysDistinctElementSumOfSquaresIISolution.SumOfSquaresByRangeFenwickTree",
       "kind": "uses",
-      "to": "DSAExperimentation.DataStructures.Graphs.Dags.Trees.ParentChain",
+      "to": "DSAExperimentation.DataStructures.Graphs.ITrySuccessor\u00601",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
@@ -151251,14 +151279,14 @@
     {
       "from": "DSAExperimentation.LeetCode.Solutions.SumOfBeautifulSubsequences.SumOfBeautifulSubsequencesSolution.SumBeautyByDivisorSieve",
       "kind": "uses",
-      "to": "DSAExperimentation.DataStructures.Graphs.Dags.Trees.IParentStep\u00601",
+      "to": "DSAExperimentation.DataStructures.Graphs.Dags.Trees.ParentChain",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
     {
       "from": "DSAExperimentation.LeetCode.Solutions.SumOfBeautifulSubsequences.SumOfBeautifulSubsequencesSolution.SumBeautyByDivisorSieve",
       "kind": "uses",
-      "to": "DSAExperimentation.DataStructures.Graphs.Dags.Trees.ParentChain",
+      "to": "DSAExperimentation.DataStructures.Graphs.ITrySuccessor\u00601",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
