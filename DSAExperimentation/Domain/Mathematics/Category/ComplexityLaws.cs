@@ -1,7 +1,7 @@
 using DSAExperimentation.Domain.Mathematics.Category;
 using DSAExperimentation.Domain.Mathematics.Relation;
 
-namespace DSAExperimentation.Domain.Mathematics.Complexity;
+namespace DSAExperimentation.Domain.Mathematics.Category;
 
 // The complexity-class hierarchy as a U8 partial order: deterministic log space is contained in
 // polynomial time, polynomial time in nondeterministic polynomial time, and so on. The inclusions

@@ -1,4 +1,4 @@
-namespace DSAExperimentation.Domain.Mathematics.Complexity;
+namespace DSAExperimentation.Domain.Mathematics.Category;
 
 /// <summary>A decision problem over finite instances.</summary>
 /// <typeparam name="TInstance">The instance type.</typeparam>

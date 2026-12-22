@@ -1,6 +1,6 @@
-using DSAExperimentation.Domain.Mathematics.Complexity;
+using DSAExperimentation.Domain.Mathematics.Category;
 
-namespace DSAExperimentation.Tests.Domain.Mathematics.Complexity;
+namespace DSAExperimentation.Tests.Domain.Mathematics.Category;
 
 // Evenness reduces to divisibility by six by multiplying by three, verified on positive and negative
 // samples; a subset-sum certificate verifier accepts a valid witness and rejects an invalid one; the

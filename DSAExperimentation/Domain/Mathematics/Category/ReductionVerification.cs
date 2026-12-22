@@ -1,4 +1,4 @@
-namespace DSAExperimentation.Domain.Mathematics.Complexity;
+namespace DSAExperimentation.Domain.Mathematics.Category;
 
 // Finite verification of many-one reductions: on every supplied source instance the reduction's
 // image must have the target's yes/no answer exactly matching the source's answer. This checks a
