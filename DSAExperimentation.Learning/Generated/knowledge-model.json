@@ -812,6 +812,13 @@
       "source": "declaration: generic constraint"
     },
     {
+      "from": "DSAExperimentation.Algorithms.Graphs.CycleDetection",
+      "kind": "requires",
+      "to": "DSAExperimentation.DataStructures.Graphs.ITrySuccessor\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
       "from": "DSAExperimentation.Algorithms.Graphs.Dags.Folding.DagFold",
       "kind": "requires",
       "to": "DSAExperimentation.Algorithms.Graphs.Folding.IFoldAlgebra\u00602",
@@ -25881,7 +25888,7 @@
     {
       "from": "DSAExperimentation.DataStructures.Graphs.Dags.Trees.ParentChain",
       "kind": "requires",
-      "to": "DSAExperimentation.DataStructures.Graphs.Dags.Trees.IParentStep\u00601",
+      "to": "DSAExperimentation.DataStructures.Graphs.ITrySuccessor\u00601",
       "evidence": "Declared",
       "source": "declaration: generic constraint"
     },
@@ -28565,13 +28572,6 @@
       "to": "DSAExperimentation.DataStructures.Sequences.IRandomAccessSequence\u00601",
       "evidence": "Declared",
       "source": "declaration: implemented interface"
-    },
-    {
-      "from": "DSAExperimentation.DataStructures.Sequences.Linked.CycleDetection",
-      "kind": "requires",
-      "to": "DSAExperimentation.DataStructures.Sequences.Linked.LinkedNode\u00602",
-      "evidence": "Declared",
-      "source": "declaration: generic constraint"
     },
     {
       "from": "DSAExperimentation.DataStructures.Sequences.Linked.DoublyLinkedPredecessors\u00601",
@@ -76617,7 +76617,14 @@
     {
       "from": "DSAExperimentation.LeetCode.Solutions.CircularArrayLoop.CircularArrayLoopSolution.HasLoopByLinkedListFloyd",
       "kind": "uses",
-      "to": "DSAExperimentation.DataStructures.Sequences.Linked.CycleDetection",
+      "to": "DSAExperimentation.Algorithms.Graphs.CycleDetection",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.CircularArrayLoop.CircularArrayLoopSolution.HasLoopByLinkedListFloyd",
+      "kind": "uses",
+      "to": "DSAExperimentation.DataStructures.Graphs.ITrySuccessor\u00601",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
@@ -76625,6 +76632,13 @@
       "from": "DSAExperimentation.LeetCode.Solutions.CircularArrayLoop.CircularArrayLoopSolution.HasLoopByLinkedListFloyd",
       "kind": "uses",
       "to": "DSAExperimentation.DataStructures.Sequences.Linked.LinkedNode\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.CircularArrayLoop.CircularArrayLoopSolution.HasLoopByLinkedListFloyd",
+      "kind": "uses",
+      "to": "DSAExperimentation.DataStructures.Sequences.Linked.LinkedSuccessors\u00602",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
@@ -95132,7 +95146,14 @@
     {
       "from": "DSAExperimentation.LeetCode.Solutions.FindTheDuplicateNumber.FindTheDuplicateNumberSolution.FindDuplicateByCycleDetection",
       "kind": "uses",
-      "to": "DSAExperimentation.DataStructures.Sequences.Linked.CycleDetection",
+      "to": "DSAExperimentation.Algorithms.Graphs.CycleDetection",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.FindTheDuplicateNumber.FindTheDuplicateNumberSolution.FindDuplicateByCycleDetection",
+      "kind": "uses",
+      "to": "DSAExperimentation.DataStructures.Graphs.ITrySuccessor\u00601",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
@@ -95140,6 +95161,13 @@
       "from": "DSAExperimentation.LeetCode.Solutions.FindTheDuplicateNumber.FindTheDuplicateNumberSolution.FindDuplicateByCycleDetection",
       "kind": "uses",
       "to": "DSAExperimentation.DataStructures.Sequences.Linked.LinkedNode\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.FindTheDuplicateNumber.FindTheDuplicateNumberSolution.FindDuplicateByCycleDetection",
+      "kind": "uses",
+      "to": "DSAExperimentation.DataStructures.Sequences.Linked.LinkedSuccessors\u00602",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
@@ -105352,7 +105380,14 @@
     {
       "from": "DSAExperimentation.LeetCode.Solutions.LinkedListCycle.LinkedListCycleSolution.HasCycleByFloydCycleDetection",
       "kind": "uses",
-      "to": "DSAExperimentation.DataStructures.Sequences.Linked.CycleDetection",
+      "to": "DSAExperimentation.Algorithms.Graphs.CycleDetection",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.LinkedListCycle.LinkedListCycleSolution.HasCycleByFloydCycleDetection",
+      "kind": "uses",
+      "to": "DSAExperimentation.DataStructures.Graphs.ITrySuccessor\u00601",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
@@ -105360,6 +105395,13 @@
       "from": "DSAExperimentation.LeetCode.Solutions.LinkedListCycle.LinkedListCycleSolution.HasCycleByFloydCycleDetection",
       "kind": "uses",
       "to": "DSAExperimentation.DataStructures.Sequences.Linked.LinkedNode\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.LinkedListCycle.LinkedListCycleSolution.HasCycleByFloydCycleDetection",
+      "kind": "uses",
+      "to": "DSAExperimentation.DataStructures.Sequences.Linked.LinkedSuccessors\u00602",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
@@ -105401,7 +105443,14 @@
     {
       "from": "DSAExperimentation.LeetCode.Solutions.LinkedListCycleII.LinkedListCycleIISolution.DetectCycleByFloydCycleDetection",
       "kind": "uses",
-      "to": "DSAExperimentation.DataStructures.Sequences.Linked.CycleDetection",
+      "to": "DSAExperimentation.Algorithms.Graphs.CycleDetection",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.LinkedListCycleII.LinkedListCycleIISolution.DetectCycleByFloydCycleDetection",
+      "kind": "uses",
+      "to": "DSAExperimentation.DataStructures.Graphs.ITrySuccessor\u00601",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
@@ -105409,6 +105458,13 @@
       "from": "DSAExperimentation.LeetCode.Solutions.LinkedListCycleII.LinkedListCycleIISolution.DetectCycleByFloydCycleDetection",
       "kind": "uses",
       "to": "DSAExperimentation.DataStructures.Sequences.Linked.LinkedNode\u00602",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.LinkedListCycleII.LinkedListCycleIISolution.DetectCycleByFloydCycleDetection",
+      "kind": "uses",
+      "to": "DSAExperimentation.DataStructures.Sequences.Linked.LinkedSuccessors\u00602",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },

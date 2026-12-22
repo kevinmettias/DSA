@@ -1,3 +1,4 @@
+using DSAExperimentation.Algorithms.Graphs;
 using DSAExperimentation.DataStructures.Sequences.Linked;
 using DSAExperimentation.Tests.DataStructures.Sequences.Linked.Fixtures;
 
@@ -83,7 +84,8 @@ public sealed partial class CycleDetectionTests
             .ToArray();
         LinkBackwardsInARing(nodes);
 
-        Assert.False(CycleDetection.HasCycle(nodes[0]));
+        Assert.False(CycleDetection.HasCycle(
+            nodes[0], new LinkedSuccessors<DoublyLinkedListNode<int>, int>()));
     }
 
     [Theory]

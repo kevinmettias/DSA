@@ -1,3 +1,4 @@
+using DSAExperimentation.Algorithms.Graphs;
 using DSAExperimentation.DataStructures.Sequences.Linked;
 
 namespace DSAExperimentation.Tests.DataStructures.Sequences.Linked.Fixtures;
@@ -34,10 +35,11 @@ internal sealed class LinkedNodeView<TNode>(Func<int, TNode> make) : ILinkedNode
         return nodes;
     }
 
-    public bool HasCycle(object? head) => CycleDetection.HasCycle<TNode, int>((TNode?)head);
+    public bool HasCycle(object? head) =>
+        CycleDetection.HasCycle((TNode?)head, new LinkedSuccessors<TNode, int>());
 
     public object? FindCycleStart(object? head) =>
-        CycleDetection.FindCycleStart<TNode, int>((TNode?)head);
+        CycleDetection.FindCycleStart((TNode?)head, new LinkedSuccessors<TNode, int>());
 
     public long BytesPerNode() => Allocations.BytesOf(() => make(0));
 }

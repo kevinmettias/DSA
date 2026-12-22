@@ -1,3 +1,4 @@
+using DSAExperimentation.Algorithms.Graphs;
 using DSAExperimentation.DataStructures.Sequences.Linked;
 
 namespace DSAExperimentation.LeetCode.Solutions.LinkedListCycleII;
@@ -76,5 +77,5 @@ internal static class LinkedListCycleIISolution
     // This repo's own Floyd meeting-point-plus-entry-walk detector - O(1) extra
     // space.
     public static SinglyLinkedListNode<int>? DetectCycleByFloydCycleDetection(SinglyLinkedListNode<int>? head) =>
-        CycleDetection.FindCycleStart(head);
+        CycleDetection.FindCycleStart(head, new LinkedSuccessors<SinglyLinkedListNode<int>, int>());
 }

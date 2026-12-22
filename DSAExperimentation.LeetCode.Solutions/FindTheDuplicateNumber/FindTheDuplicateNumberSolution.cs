@@ -1,3 +1,4 @@
+using DSAExperimentation.Algorithms.Graphs;
 using DSAExperimentation.DataStructures.Sequences.Linked;
 
 namespace DSAExperimentation.LeetCode.Solutions.FindTheDuplicateNumber;
@@ -50,6 +51,7 @@ internal static class FindTheDuplicateNumberSolution
             nodes[i].Next = nodes[nums[i]];
         }
 
-        return CycleDetection.FindCycleStart(nodes[0])!.Value;
+        return CycleDetection.FindCycleStart(
+            nodes[0], new LinkedSuccessors<SinglyLinkedListNode<int>, int>())!.Value;
     }
 }

@@ -1,3 +1,4 @@
+using DSAExperimentation.Algorithms.Graphs;
 using DSAExperimentation.DataStructures.Sequences.Linked;
 
 namespace DSAExperimentation.LeetCode.Solutions.LinkedListCycle;
@@ -51,5 +52,5 @@ internal static class LinkedListCycleSolution
 
     // This repo's own Floyd tortoise-and-hare cycle detector - O(1) extra space.
     public static bool HasCycleByFloydCycleDetection(SinglyLinkedListNode<int>? head) =>
-        CycleDetection.HasCycle(head);
+        CycleDetection.HasCycle(head, new LinkedSuccessors<SinglyLinkedListNode<int>, int>());
 }

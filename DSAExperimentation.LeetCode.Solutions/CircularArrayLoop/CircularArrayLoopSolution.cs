@@ -1,3 +1,4 @@
+using DSAExperimentation.Algorithms.Graphs;
 using DSAExperimentation.DataStructures.Sequences.Linked;
 
 namespace DSAExperimentation.LeetCode.Solutions.CircularArrayLoop;
@@ -95,7 +96,7 @@ internal static class CircularArrayLoopSolution
     {
         foreach (var node in nodes)
         {
-            if (CycleDetection.HasCycle(node))
+            if (CycleDetection.HasCycle(node, new LinkedSuccessors<SinglyLinkedListNode<int>, int>()))
             {
                 return true;
             }

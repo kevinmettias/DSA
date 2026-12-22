@@ -106,7 +106,7 @@ public sealed class LibraryPreconditionDocumentationTests
         ["DSAExperimentation/DataStructures/Graphs/Dags/Trees/IParentStep.cs"] =
             ["this interface itself states only the caller's precondition"],
         ["DSAExperimentation/DataStructures/Graphs/Dags/Trees/ParentChain.cs"] =
-            ["states acyclicity as the caller's precondition", "realize it construction-preserved"],
+            ["acyclicity is the caller's precondition", "realize construction-preserved by arithmetic"],
         ["DSAExperimentation/DataStructures/Graphs/Dags/Trees/ITreeSuccessors.cs"] =
             ["construction-preserved, validated, or the caller's precondition"],
         ["DSAExperimentation/DataStructures/Graphs/Dags/Trees/Quad/QuadTreeGrid.cs"] =

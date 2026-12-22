@@ -1,10 +1,12 @@
+using DSAExperimentation.DataStructures.Graphs;
 using DSAExperimentation.DataStructures.Graphs.Dags.Trees;
 
 namespace DSAExperimentation.Tests.DataStructures.Graphs.Dags.Trees;
 
-// The walk held to its one rule over a forest written out by hand, so no structure's arithmetic
-// stands between the test and the walk: the starting vertex first, then each parent in turn, the root
-// last, and a root's chain the root alone.
+// The walk held to its one rule over a successor relation written out by hand, so no structure's
+// arithmetic stands between the test and the walk: the starting vertex first, then each successor in
+// turn until the relation ends. The witness states only ITrySuccessor, acyclic here by construction,
+// so the walk is held to the weaker contract rather than the tree-tier refinement.
 public sealed class ParentChainTests
 {
     // Two trees: 0 <- 1 <- 3 <- 4 and 0 <- 2, and 5 alone.
@@ -29,7 +31,7 @@ public sealed class ParentChainTests
     private static List<int> Chain(int start)
         => ParentChain.Reduce(start, new ArrayParentStep(Parents), default(RecordAlgebra), new List<int>());
 
-    private readonly struct ArrayParentStep(int[] parents) : IParentStep<int>
+    private readonly struct ArrayParentStep(int[] parents) : ITrySuccessor<int>
     {
         public bool TryNext(int vertex, out int next)
         {
