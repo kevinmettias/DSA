@@ -1,7 +1,7 @@
-using DSAExperimentation.Domain.Mathematics.NumberSystems;
-using Arithmetic = DSAExperimentation.Tests.Domain.Mathematics.NumberSystems.Fixtures.CayleyDicksonArithmetic;
+using DSAExperimentation.Domain.Mathematics.Algebra.NumberStructure;
+using Arithmetic = DSAExperimentation.Tests.Domain.Mathematics.Algebra.NumberStructure.Fixtures.CayleyDicksonArithmetic;
 
-namespace DSAExperimentation.Tests.Domain.Mathematics.NumberSystems.Fixtures;
+namespace DSAExperimentation.Tests.Domain.Mathematics.Algebra.NumberStructure.Fixtures;
 
 // Which laws a Cayley-Dickson algebra's arithmetic keeps, decided from the arithmetic itself. The
 // product and the associator are linear in each factor, so commutativity, associativity and

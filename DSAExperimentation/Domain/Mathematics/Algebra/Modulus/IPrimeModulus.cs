@@ -1,4 +1,4 @@
-namespace DSAExperimentation.Domain.Mathematics.Modular;
+namespace DSAExperimentation.Domain.Mathematics.Algebra.Modulus;
 
 // A prime modulus makes the residues a field: every residue but 0 has a multiplicative inverse, and
 // by Fermat's little theorem it is a^(p - 2), since a^(p - 1) = 1 (mod p) for a not divisible by p.

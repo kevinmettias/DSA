@@ -1,6 +1,6 @@
 using DSAExperimentation.Domain.Mathematics.Algebra.Polynomials;
 using DSAExperimentation.Domain.Mathematics.Algebra.Rings;
-using DSAExperimentation.Domain.Mathematics.Modular;
+using DSAExperimentation.Domain.Mathematics.Algebra.Modulus;
 
 namespace DSAExperimentation.Tests.Domain.Mathematics.Algebra.Polynomials;
 

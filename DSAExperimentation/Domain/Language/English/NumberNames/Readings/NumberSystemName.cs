@@ -1,4 +1,4 @@
-using DSAExperimentation.Domain.Mathematics.NumberSystems;
+using DSAExperimentation.Domain.Mathematics.Algebra.NumberStructure;
 
 namespace DSAExperimentation.Domain.Language.English.NumberNames.Readings;
 

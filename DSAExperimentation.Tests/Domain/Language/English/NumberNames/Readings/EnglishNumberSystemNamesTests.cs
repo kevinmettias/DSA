@@ -1,6 +1,6 @@
 using DSAExperimentation.Domain.Language.English.NumberNames;
 using DSAExperimentation.Domain.Language.English.NumberNames.Readings;
-using DSAExperimentation.Domain.Mathematics.NumberSystems;
+using DSAExperimentation.Domain.Mathematics.Algebra.NumberStructure;
 
 namespace DSAExperimentation.Tests.Domain.Language.English.NumberNames.Readings;
 

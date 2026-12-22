@@ -1,4 +1,4 @@
-using DSAExperimentation.Domain.Mathematics.Modular;
+using DSAExperimentation.Domain.Mathematics.Algebra.Modulus;
 using DSAExperimentation.Domain.Mathematics.Algebra.Homology;
 
 namespace DSAExperimentation.Domain.Games.LightsOut;

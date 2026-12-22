@@ -1,4 +1,4 @@
-using DSAExperimentation.Domain.Mathematics.Modular;
+using DSAExperimentation.Domain.Mathematics.Algebra.Modulus;
 using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Segment;
 
 namespace DSAExperimentation.LeetCode.Solutions.FindXValueOfArrayII;

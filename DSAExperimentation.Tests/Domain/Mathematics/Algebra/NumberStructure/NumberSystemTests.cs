@@ -1,9 +1,9 @@
-using DSAExperimentation.Domain.Mathematics.NumberSystems;
+using DSAExperimentation.Domain.Mathematics.Algebra.NumberStructure;
 using DSAExperimentation.Domain.Mathematics.Relation;
-using DSAExperimentation.Tests.Domain.Mathematics.NumberSystems.Fixtures;
-using Law = DSAExperimentation.Domain.Mathematics.NumberSystems.AlgebraicLaws;
+using DSAExperimentation.Tests.Domain.Mathematics.Algebra.NumberStructure.Fixtures;
+using Law = DSAExperimentation.Domain.Mathematics.Algebra.NumberStructure.AlgebraicLaws;
 
-namespace DSAExperimentation.Tests.Domain.Mathematics.NumberSystems;
+namespace DSAExperimentation.Tests.Domain.Mathematics.Algebra.NumberStructure;
 
 // The property table is the fact, so it is written out here row by row rather than read back from
 // the way the library builds each system from the one before. The Cayley-Dickson rows are then held

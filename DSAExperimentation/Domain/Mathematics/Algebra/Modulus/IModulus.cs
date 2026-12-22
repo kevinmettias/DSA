@@ -1,4 +1,4 @@
-namespace DSAExperimentation.Domain.Mathematics.Modular;
+namespace DSAExperimentation.Domain.Mathematics.Algebra.Modulus;
 
 // Arithmetic modulo m works in the residues 0 to m - 1, and is a fact of the integers, whichever
 // algorithm computes with it: a sum or product reduced mod m is the sum or product of the reduced

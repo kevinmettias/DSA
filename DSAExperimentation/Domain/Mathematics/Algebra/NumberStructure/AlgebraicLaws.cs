@@ -1,4 +1,4 @@
-namespace DSAExperimentation.Domain.Mathematics.NumberSystems;
+namespace DSAExperimentation.Domain.Mathematics.Algebra.NumberStructure;
 
 // The laws a number system's arithmetic may keep, as flags, so a system's laws are one value and
 // what an extension adds or a doubling gives up is the difference of two. Each law is stated for

@@ -1,6 +1,6 @@
 using DSAExperimentation.Domain.Mathematics.Algebra.Homology;
 using DSAExperimentation.Domain.Mathematics.Topology;
-using DSAExperimentation.Domain.Mathematics.Modular;
+using DSAExperimentation.Domain.Mathematics.Algebra.Modulus;
 
 namespace DSAExperimentation.Domain.Mathematics.Algebra.Deformations;
 

@@ -1,7 +1,7 @@
 using System.Collections.Immutable;
 using DSAExperimentation.Domain.Mathematics.Relation;
 
-namespace DSAExperimentation.Domain.Mathematics.NumberSystems;
+namespace DSAExperimentation.Domain.Mathematics.Algebra.NumberStructure;
 
 // A number system as mathematics sees it: the laws its arithmetic keeps, and how many elements it
 // has. Its name is a language's (Language/English/NumberNames) and its symbol, such as the

@@ -1,4 +1,4 @@
-namespace DSAExperimentation.Tests.Domain.Mathematics.NumberSystems.Fixtures;
+namespace DSAExperimentation.Tests.Domain.Mathematics.Algebra.NumberStructure.Fixtures;
 
 // The Cayley-Dickson construction as exact arithmetic on integer coordinates, so the laws the table
 // claims can be checked rather than trusted. An element of the k-th doubling of the reals is 2^k
