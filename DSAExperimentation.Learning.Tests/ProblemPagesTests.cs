@@ -146,6 +146,31 @@ public sealed partial class ProblemPagesTests
     }
 
     [Fact]
+    public void Specializations_UsingPrefixScanChain_AreOnlyPrefixScanProblems()
+    {
+        var expected = new[]
+        {
+            "Candy", "ContinuousSubarraySum", "FindTheScoreDifferenceInAGame", "GasStation",
+            "LongestWellPerformingInterval", "MakeArrayElementsEqualToZero",
+            "MaximumNestingDepthOfTheParentheses", "MaximumNestingDepthOfTwoValidParenthesesStrings",
+            "MaximizeCountOfDistinctPrimesAfterSplit", "MinimumAddToMakeParenthesesValid",
+            "MinimumInsertionsToBalanceAParenthesesString", "MinimumNumberOfIncrementsOnSubarraysToFormTargetArray",
+            "MinimumNumberOfSwapsToMakeTheStringBalanced", "MinimumOperationsToMakeArrayEqualToTarget",
+            "ProductOfArrayExceptSelf", "ProductOfTheLastKNumbers", "RemoveOutermostParentheses",
+            "RemoveZeroSumConsecutiveNodesFromLinkedList", "SortedGcdPairQueries",
+            "StatisticsFromALargeSample", "SubarraySumEqualsK",
+        };
+
+        var actual = ProblemSpecializations.All
+            .Where(entry => entry.SharedComputation == "Running prefix-state accumulation and difference scanning")
+            .Select(entry => entry.Solution.Name.Replace("Solution", string.Empty, StringComparison.Ordinal))
+            .OrderBy(name => name, StringComparer.Ordinal)
+            .ToArray();
+
+        Assert.Equal(expected.OrderBy(name => name, StringComparer.Ordinal).ToArray(), actual);
+    }
+
+    [Fact]
     public void Specializations_UsingSuffixIndexDefaults_AreOnlySuffixIndexProblems()
     {
         var suffixRepresentation = "Sorted suffix array with LCP, or reversed-word trie";
