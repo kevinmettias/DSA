@@ -469,6 +469,9 @@ This detailed programme record is in [IMPROVEMENT-WORKLIST-PROGRAM.md](IMPROVEME
 ### Program S: strategy surfaces and the specialization frontier (owner, 2026-12-08)
 This detailed programme record is in [IMPROVEMENT-WORKLIST-PROGRAM.md](IMPROVEMENT-WORKLIST-PROGRAM.md#program-s-strategy-surfaces-and-the-specialization-frontier-owner-2026-12-08).
 
+### Program T: sequences as rooted functional graphs (2026-12-21)
+This detailed programme record is in [IMPROVEMENT-WORKLIST-PROGRAM.md](IMPROVEMENT-WORKLIST-PROGRAM.md#program-t-sequences-as-rooted-functional-graphs-2026-12-21).
+
 ### Nomos tooling issues, for Nomos's own track (recorded 2026-12-08)
 
 Found while linting Program S and recorded at the owner's direction for Nomos's separate development

@@ -2649,3 +2649,104 @@ and phase 5's experiment infrastructure later discovers, tests and measures them
   (2026-12-07). Under §21.9 as revised, a contract fixing the substitution boundary the five ordered
   sets share - and against which a general and a dedicated ordered set are compared - is justified.
   Reopened for S's associative family.
+
+### Program T: sequences as rooted functional graphs (2026-12-21)
+
+Active ledger: [IMPROVEMENT-WORKLIST.md](IMPROVEMENT-WORKLIST.md#program-t-sequences-as-rooted-functional-graphs-2026-12-21).
+
+Origin and decision record. The owner's review of 2026-12-21 asked whether the separation of sequences
+and graphs is fundamental or a product of the design — linked lists being the example of a structure that
+should satisfy both contracts — and whether separating data structures and algorithms as top-level folders
+serves the repo's goals, with modularity, specialization and compile-time composition the driving factors.
+The review (two passes; the second over the linked, Fenwick and permutation witnesses) settled five points,
+which the items below realize:
+
+- **"Sequence" is a derived concept, not a sibling of "graph".** A sequence is a rooted functional graph:
+  a graph whose successor relation is unary (at most one successor) with a distinguished start. It is a
+  refinement of graph, stated by composition, not a fourth foundation beside `Graphs/`.
+- **Unary arity is a capability, not a topology tier.** §3.4 keeps arity as its own axis and §21.10
+  distinguishes a structural guarantee from an injected policy. The fix is a functional-successor
+  capability `ITrySuccessor<TVertex>` — the generalization of `IParentStep`, whose `TryParent` already has
+  the right shape — not a new rung of the successor chain. Acyclicity stays orthogonal: the Fenwick steps
+  need arity-one and acyclicity, two separate promises.
+- **There is no missing sequence contract.** An indexed sequence and a linked sequence share no operation,
+  so no single `ISequence` is added (§21.10: maximize composable capabilities, not interface count). The two
+  sequence capabilities are `IRandomAccessSequence` (indexed access) and `ITrySuccessor` (successor access);
+  "sequence" is the named composite the concept index states.
+- **The DataStructures/Algorithms split is a tier rule, not a noun/verb metaphor.** The load-bearing part is
+  the dependency direction (§17.2). §13.5 already names the real discriminator — hardwired to one
+  representation against generic over a capability interface — and the reframe makes the sections say that
+  rather than "structures against algorithms".
+- **Partial and total functional relations split.** The linked forward link and the Fenwick parent step are
+  partial (terminating at "no successor"); `Permutation.Apply` is total (bijective, always a successor). Only
+  the partial pair share the new rung; forcing the permutation into a partial `TryNext` would be the no-op
+  abstraction §21.10 forbids.
+- **The adapter never becomes the hot path.** §13.11 measured `Next` behind a contract costing inlining
+  budget; the contract is a zero-cost adapter over the field, never the field's access.
+
+Order: the reframe is recorded first (T1), then the contract (T2), the walk family (T3), the layout
+consequences (T4), and verification and measurement (T5). Each item is a commit.
+
+- **T1. The reframe, recorded (no code).**
+  - Change: rewrite §2 (the three axes) and §13.5 and §13.6 in ARCHITECTURE.md to state the five decisions
+    above; add a §17.10 decision-log entry naming this programme. No renumbering.
+  - Territory: ARCHITECTURE.md §2, §13.5, §13.6, §17.10 and this programme. No code.
+  - Done when: the sections state "sequence = a rooted functional graph", unary arity as a capability, the
+    partial/total split, and the two tiers as "capabilities and witnesses against generic engines"; a reader
+    can derive from them alone why a linked list lives in `Sequences/Linked/` yet witnesses a graph contract;
+    `SectionCitationTests` pass.
+  - Must not: renumber a section; rename `DataStructures/` or `Algorithms/` folders or namespaces; delete or
+    re-define the three axes (Representation, Topology, Operations) — the change re-describes how the axes map
+    to folders, not the axes themselves.
+
+- **T2. `ITrySuccessor`, the functional-successor capability.**
+  - Change: introduce `ITrySuccessor<TVertex>` at `DataStructures/Graphs/` with
+    `bool TryNext(TVertex vertex, out TVertex next)`, the at-most-one-successor capability, its termination
+    law stated as a comment only. `IParentStep<TVertex>` (tree tier) refines it, adding the acyclicity law and
+    no member. `FenwickUpdateTreeParent` and `FenwickQueryTreeParent` re-witness it. `LinkedSuccessors` gains
+    a `TryNext` view over the same `Next` field, beside its `IChildren` view.
+  - Territory: `DataStructures/Graphs/` (the new interface), `DataStructures/Graphs/Dags/Trees/IParentStep.cs`,
+    `DataStructures/Graphs/Dags/Trees/Forests/FenwickUpdateTreeParent.cs` and `FenwickQueryTreeParent.cs`,
+    `DataStructures/Sequences/Linked/LinkedSuccessors.cs`. `LinkedSuccessorsChildren` does not change.
+  - Done when: build green; the Fenwick steps and `LinkedSuccessors`' `TryNext` view satisfy `ITrySuccessor`;
+    the existing Fenwick tests and `LinkedSuccessorsCycleTests` still pass; a tier test holds the contract at
+    graph tier and `IParentStep` at tree tier.
+  - Must not: route `Next`'s field access through the contract (§13.11 — the view is an adapter); change the
+    Fenwick parent arithmetic; move `IParentStep` out of the tree tier; make `Permutation` implement
+    `ITrySuccessor`.
+
+- **T3. The walk family on `ITrySuccessor`.**
+  - Change: generalize `ParentChain.Reduce` to run over any `ITrySuccessor`, staying where tier-1 Fenwick can
+    read it; generalize `CycleDetection` (Floyd) off `LinkedNode` and onto `ITrySuccessor`, moving it to
+    `Algorithms/Graphs/` as a tier-2 engine — its "no branch off the path" reasoning becomes the type
+    guarantee, and the `LinkedNode` constraint goes.
+  - Territory: `DataStructures/Graphs/Dags/Trees/ParentChain.cs`, `Algorithms/Graphs/` (the generalized
+    `CycleDetection`), and the call sites that named `LinkedNode`.
+  - Done when: `CycleDetection` has no `LinkedNode` constraint and runs over `LinkedSuccessors`' `TryNext` view;
+    a cyclic linked list walked by Floyd reaches each node once (the existing cycle tests re-pointed and green);
+    `ParentChain` and the Fenwick walks behave identically.
+  - Must not: add a visited set to the acyclic arm; move `ParentChain` to a tier Fenwick cannot read (§17.2);
+    keep a second `LinkedNode`-specific body of the walk.
+
+- **T4. Layout consequences: the concept index, no folder renames.**
+  - Change: record in the concept index (and its generated pages) that a linked configuration is a rooted
+    functional graph — the forward link a unary successor relation, the node template a sequence identity.
+    The linked topology witnesses stay in `Sequences/Linked/` beside the node they read. No `Sequences/` or
+    `Graphs/` folder or namespace is renamed or moved.
+  - Territory: the Learning project's concept declarations, the `-- index` and `-- pages` regeneration, and the
+    generated pages that change.
+  - Done when: the generated concept index names the relationship; `GeneratedPages_MatchTheCode` and the
+    learning tests pass; only files `git diff --name-only` lists are committed (LF noise restored).
+  - Must not: rename folders or namespaces; hand-edit generated Markdown or JSON; add a second copy of a type.
+
+- **T5. Verify and measure.**
+  - Change: one contract suite holds `LinkedSuccessors` and the two Fenwick parent steps to the same
+    functional-successor laws (and the acyclic refinement's law); `AlgorithmTierTests` and `DepthLayoutTests`
+    hold the new contract at its tier; an A/B (§21.5) proves the `TryNext` adapter over `Next` costs nothing —
+    within A/A variability — else the adapter is reverted in favour of the field path.
+  - Territory: the new contract-suite test, the tier-test entries, the A/B worktrees under `F:/build` (removed
+    after), and the measurement record.
+  - Done when: the suite passes over every witness and a mutation of each law is killed; the A/A and the A/B
+    are inside variability, or the adapter is reverted; the tier tests pass.
+  - Must not: leave the A/B worktrees or the lock behind; run BenchmarkDotNet while `F:/build/bdn-ab.lock`
+    exists; claim a measurement without its run and standing (§21.5).
