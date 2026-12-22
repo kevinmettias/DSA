@@ -1,5 +1,3 @@
-using DSAExperimentation.Algorithms.Computability;
-using DSAExperimentation.Algorithms.FixedPoints;
 using DSAExperimentation.Domain.Mathematics.Algebra.Lattices;
 using DSAExperimentation.Domain.Mathematics.Computability;
 using DSAExperimentation.Domain.Mathematics.Order;

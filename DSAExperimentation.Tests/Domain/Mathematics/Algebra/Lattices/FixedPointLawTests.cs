@@ -1,4 +1,3 @@
-using DSAExperimentation.Algorithms.FixedPoints;
 using DSAExperimentation.Domain.Mathematics.Algebra.Lattices;
 
 namespace DSAExperimentation.Tests.Domain.Mathematics.Algebra.Lattices;

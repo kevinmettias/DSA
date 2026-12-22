@@ -1,6 +1,4 @@
-using DSAExperimentation.Domain.Mathematics.Algebra.Lattices;
-
-namespace DSAExperimentation.Algorithms.FixedPoints;
+namespace DSAExperimentation.Domain.Mathematics.Algebra.Lattices;
 
 // The ascending Kleene iteration for ILeastFixedPoint over a finite complete lattice: start at
 // Bottom, apply the monotone map until the value no longer changes. Monotonicity makes the chain
