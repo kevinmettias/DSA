@@ -1,5 +1,5 @@
 using DSAExperimentation.DataStructures;
-using DSAExperimentation.Domain.Mathematics.NumberTheory;
+using DSAExperimentation.Domain.Mathematics.Algebra.Rings;
 using DSAExperimentation.Domain.Mathematics.Numerals;
 using DSAExperimentation.DataStructures.Sequences.Arrays;
 

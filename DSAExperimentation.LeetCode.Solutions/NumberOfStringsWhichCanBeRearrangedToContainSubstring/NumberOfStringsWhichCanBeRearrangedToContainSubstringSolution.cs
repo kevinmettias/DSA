@@ -1,6 +1,5 @@
-using DSAExperimentation.Domain.Mathematics.NumberTheory;
-using DSAExperimentation.Domain.Language.English;
 using DSAExperimentation.Domain.Mathematics.Algebra.Rings;
+using DSAExperimentation.Domain.Language.English;
 
 namespace DSAExperimentation.LeetCode.Solutions.NumberOfStringsWhichCanBeRearrangedToContainSubstring;
 

@@ -1,7 +1,6 @@
-using DSAExperimentation.Domain.Mathematics.NumberTheory;
 using DSAExperimentation.Domain.Mathematics.Algebra.Rings;
 
-namespace DSAExperimentation.Tests.Domain.Mathematics.NumberTheory;
+namespace DSAExperimentation.Tests.Domain.Mathematics.Algebra.Rings;
 
 // The power, root and prime half of the number-theory family's cross-check: modular power against
 // repeated multiplication, the integer root against a corrected floating estimate, primality against

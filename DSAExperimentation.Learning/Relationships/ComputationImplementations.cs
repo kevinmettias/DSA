@@ -1,6 +1,6 @@
 using DSAExperimentation.Domain.Mathematics.Topology;
 using DSAExperimentation.Algorithms.Graphs.Dags.Trees.Paths;
-using DSAExperimentation.Domain.Mathematics.NumberTheory;
+using DSAExperimentation.Domain.Mathematics.Algebra.Rings;
 using DSAExperimentation.Algorithms.Sequences.Sampling;
 using DSAExperimentation.Algorithms.Sequences.Scans;
 using DSAExperimentation.Algorithms.Sequences.Searching;

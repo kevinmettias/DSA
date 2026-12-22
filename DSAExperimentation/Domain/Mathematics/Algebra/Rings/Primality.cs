@@ -1,6 +1,6 @@
 using System.Numerics;
 
-namespace DSAExperimentation.Domain.Mathematics.NumberTheory;
+namespace DSAExperimentation.Domain.Mathematics.Algebra.Rings;
 
 // Primality of one value by trial division: 2 alone, then odd divisors up to the square root,
 // O(sqrt(value)). For many values under one bound, PrimeSieve answers all of them at once instead.

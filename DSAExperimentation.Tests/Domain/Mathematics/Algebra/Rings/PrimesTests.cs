@@ -1,6 +1,6 @@
-using DSAExperimentation.Domain.Mathematics.NumberTheory;
+using DSAExperimentation.Domain.Mathematics.Algebra.Rings;
 
-namespace DSAExperimentation.Tests.Domain.Mathematics.NumberTheory;
+namespace DSAExperimentation.Tests.Domain.Mathematics.Algebra.Rings;
 
 // The facts every procedure over the primes agrees on, each held to Algorithms/NumberTheory's
 // procedures over a range: trial division (Primality, PrimeFactorization) and the sieve

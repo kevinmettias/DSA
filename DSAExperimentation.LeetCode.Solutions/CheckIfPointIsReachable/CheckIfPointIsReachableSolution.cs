@@ -1,4 +1,4 @@
-using DSAExperimentation.Domain.Mathematics.NumberTheory;
+using DSAExperimentation.Domain.Mathematics.Algebra.Rings;
 using DSAExperimentation.DataStructures;
 namespace DSAExperimentation.LeetCode.Solutions.CheckIfPointIsReachable;
 

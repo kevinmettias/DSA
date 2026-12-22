@@ -1,7 +1,7 @@
 using System.Numerics;
-using DSAExperimentation.Domain.Mathematics.NumberTheory;
+using DSAExperimentation.Domain.Mathematics.Algebra.Rings;
 
-namespace DSAExperimentation.Tests.Domain.Mathematics.NumberTheory;
+namespace DSAExperimentation.Tests.Domain.Mathematics.Algebra.Rings;
 
 // Row 4 is 1 4 6 4 1; every row through 66 agrees with PascalTriangle's longs, which build by
 // addition rather than by multiplying and dividing; past them, row 200 sums to 2^200, and C(100, 50)

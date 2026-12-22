@@ -1,6 +1,6 @@
-using DSAExperimentation.Domain.Mathematics.NumberTheory;
+using DSAExperimentation.Domain.Mathematics.Algebra.Rings;
 
-namespace DSAExperimentation.Tests.Domain.Mathematics.NumberTheory;
+namespace DSAExperimentation.Tests.Domain.Mathematics.Algebra.Rings;
 
 // The review's contract-testing posture applied to the number-theory family: each fast routine is
 // checked on seeded inputs against an independent slow reference - divisors searched by trial, the

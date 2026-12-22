@@ -1,6 +1,6 @@
 using DSAExperimentation.Algorithms.Sequences.Searching;
 
-namespace DSAExperimentation.Domain.Mathematics.NumberTheory;
+namespace DSAExperimentation.Domain.Mathematics.Algebra.Rings;
 
 // floor(sqrt(value)) for a non-negative int, by binary search on the answer: the floor is one below the
 // first candidate whose square exceeds the value. MonotonePredicateSearch.FirstTrue walks the

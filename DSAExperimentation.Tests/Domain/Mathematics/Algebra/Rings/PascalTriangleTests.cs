@@ -1,6 +1,6 @@
-using DSAExperimentation.Domain.Mathematics.NumberTheory;
+using DSAExperimentation.Domain.Mathematics.Algebra.Rings;
 
-namespace DSAExperimentation.Tests.Domain.Mathematics.NumberTheory;
+namespace DSAExperimentation.Tests.Domain.Mathematics.Algebra.Rings;
 
 // Row 4 is 1 4 6 4 1, small enough to read; row 66's middle entry is the largest coefficient long can
 // hold, 7,219,428,434,016,265,740. The modulo cases use 10 and 4, composite moduli where most

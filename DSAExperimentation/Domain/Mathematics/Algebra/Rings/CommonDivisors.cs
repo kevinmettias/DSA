@@ -1,4 +1,4 @@
-namespace DSAExperimentation.Domain.Mathematics.NumberTheory;
+namespace DSAExperimentation.Domain.Mathematics.Algebra.Rings;
 
 // What every greatest-common-divisor procedure agrees on. Euclid's algorithm and the gcd folded
 // over a segment tree's ranges are procedures, Algorithms/NumberTheory's GreatestCommonDivisor and

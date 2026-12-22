@@ -1,6 +1,6 @@
 using System.Numerics;
 
-namespace DSAExperimentation.Domain.Mathematics.NumberTheory;
+namespace DSAExperimentation.Domain.Mathematics.Algebra.Rings;
 
 // Euclid's algorithm, iterative, over any binary integer. Generic math rather than one copy per
 // width: each value type closes the method separately at JIT time, so int and long each get their

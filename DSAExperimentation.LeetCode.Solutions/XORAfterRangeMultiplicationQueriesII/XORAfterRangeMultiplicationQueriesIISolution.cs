@@ -1,6 +1,5 @@
-using DSAExperimentation.Domain.Mathematics.NumberTheory;
-using DSAExperimentation.LeetCode.Solutions.XORAfterRangeMultiplicationQueriesI;
 using DSAExperimentation.Domain.Mathematics.Algebra.Rings;
+using DSAExperimentation.LeetCode.Solutions.XORAfterRangeMultiplicationQueriesI;
 
 namespace DSAExperimentation.LeetCode.Solutions.XORAfterRangeMultiplicationQueriesII;
 

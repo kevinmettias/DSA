@@ -1,7 +1,6 @@
-using DSAExperimentation.Domain.Mathematics.NumberTheory;
+using DSAExperimentation.Domain.Mathematics.Algebra.Rings;
 using System.Numerics;
 using DSAExperimentation.Algorithms.Search.DynamicProgramming;
-using DSAExperimentation.Domain.Mathematics.Algebra.Rings;
 
 namespace DSAExperimentation.LeetCode.Solutions.FindSumOfArrayProductOfMagicalSequences;
 

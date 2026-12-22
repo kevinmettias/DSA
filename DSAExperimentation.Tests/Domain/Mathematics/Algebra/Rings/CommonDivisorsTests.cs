@@ -1,6 +1,6 @@
-using DSAExperimentation.Domain.Mathematics.NumberTheory;
+using DSAExperimentation.Domain.Mathematics.Algebra.Rings;
 
-namespace DSAExperimentation.Tests.Domain.Mathematics.NumberTheory;
+namespace DSAExperimentation.Tests.Domain.Mathematics.Algebra.Rings;
 
 // The gcd's identity, held to Algorithms/NumberTheory's procedures over values of either sign:
 // Euclid's algorithm (GreatestCommonDivisor) and the gcd as a segment tree's combine

@@ -1,4 +1,4 @@
-namespace DSAExperimentation.Domain.Mathematics.NumberTheory;
+namespace DSAExperimentation.Domain.Mathematics.Algebra.Rings;
 
 // The sieve of Eratosthenes over a value bound, in two forms: which values in [0, bound] are
 // composite, and each value's smallest prime factor. Both decide every value up to the bound at once

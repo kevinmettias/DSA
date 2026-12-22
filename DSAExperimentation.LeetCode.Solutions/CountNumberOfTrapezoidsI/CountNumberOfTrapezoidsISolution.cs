@@ -1,6 +1,5 @@
-using DSAExperimentation.Domain.Mathematics.NumberTheory;
-using DSAExperimentation.DataStructures.Associative;
 using DSAExperimentation.Domain.Mathematics.Algebra.Rings;
+using DSAExperimentation.DataStructures.Associative;
 
 namespace DSAExperimentation.LeetCode.Solutions.CountNumberOfTrapezoidsI;
 

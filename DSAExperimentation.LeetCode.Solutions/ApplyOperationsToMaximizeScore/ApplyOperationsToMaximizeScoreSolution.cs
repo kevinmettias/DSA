@@ -1,7 +1,6 @@
-using DSAExperimentation.Domain.Mathematics.NumberTheory;
+using DSAExperimentation.Domain.Mathematics.Algebra.Rings;
 using DSAExperimentation.Algorithms.Sequences.Searching;
 using DSAExperimentation.Algorithms.Sequences.Sorting;
-using DSAExperimentation.Domain.Mathematics.Algebra.Rings;
 
 namespace DSAExperimentation.LeetCode.Solutions.ApplyOperationsToMaximizeScore;
 

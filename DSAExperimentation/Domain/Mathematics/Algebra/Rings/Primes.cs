@@ -1,4 +1,4 @@
-namespace DSAExperimentation.Domain.Mathematics.NumberTheory;
+namespace DSAExperimentation.Domain.Mathematics.Algebra.Rings;
 
 // What every primality test, sieve and factorization agrees on. Testing, generating and factoring
 // primes are procedures with interchangeable implementations of different cost, so they are
