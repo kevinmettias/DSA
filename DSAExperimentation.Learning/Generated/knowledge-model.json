@@ -22918,6 +22918,41 @@
       "source": "declaration: implemented interface"
     },
     {
+      "from": "DSAExperimentation.DataStructures.Associative.Probabilistic.BloomFilter\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.DataStructures.Capabilities.Probabilistic.IMembershipFilter\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.DataStructures.Associative.Probabilistic.CountMinSketch\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.DataStructures.Capabilities.Probabilistic.IFrequencySketch\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.DataStructures.Associative.Probabilistic.CountingBloomFilter\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.DataStructures.Capabilities.Probabilistic.IMembershipFilter\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.DataStructures.Associative.Probabilistic.CuckooFilter\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.DataStructures.Capabilities.Probabilistic.IMembershipFilter\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.DataStructures.Associative.Probabilistic.HyperLogLog\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.DataStructures.Capabilities.Probabilistic.ICardinalityEstimator\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
       "from": "DSAExperimentation.DataStructures.Associative.Set\u00601",
       "kind": "implements",
       "to": "DSAExperimentation.DataStructures.Capabilities.Properties.IPropertySet\u00601",
