@@ -1,4 +1,4 @@
-using DSAExperimentation.Domain.Mathematics.Combinatorics.ExactCovers;
+using DSAExperimentation.Domain.Mathematics.Category.ExactCovers;
 
 namespace DSAExperimentation.Domain.Games.Chess;
 

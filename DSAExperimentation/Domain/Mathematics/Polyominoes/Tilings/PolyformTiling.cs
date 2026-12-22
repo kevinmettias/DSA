@@ -1,5 +1,5 @@
 using System.Collections.Immutable;
-using DSAExperimentation.Domain.Mathematics.Combinatorics.ExactCovers;
+using DSAExperimentation.Domain.Mathematics.Category.ExactCovers;
 using DSAExperimentation.Domain.Mathematics.Lattices;
 using DSAExperimentation.Domain.Mathematics.Polyominoes.Equivalences;
 

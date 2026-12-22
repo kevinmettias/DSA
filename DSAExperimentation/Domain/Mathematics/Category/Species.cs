@@ -1,6 +1,6 @@
 using DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.Permutations;
 
-namespace DSAExperimentation.Domain.Mathematics.Combinatorics;
+namespace DSAExperimentation.Domain.Mathematics.Category;
 
 // Combinatorial species and cycle indices over the existing Permutation/PermutationCycles types:
 // the cycle index of a finite permutation group collects the cycle types of its elements through

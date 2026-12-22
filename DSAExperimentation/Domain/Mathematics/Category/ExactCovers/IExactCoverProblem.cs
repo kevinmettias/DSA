@@ -1,4 +1,4 @@
-namespace DSAExperimentation.Domain.Mathematics.Combinatorics.ExactCovers;
+namespace DSAExperimentation.Domain.Mathematics.Category.ExactCovers;
 
 // An exact cover problem is a set of constraints and a family of choices, each choice meeting some
 // of the constraints: pick choices so that every constraint is met exactly once. Written as a 0/1

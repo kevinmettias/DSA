@@ -1,6 +1,6 @@
-using DSAExperimentation.Domain.Mathematics.Combinatorics.ExactCovers;
+using DSAExperimentation.Domain.Mathematics.Category.ExactCovers;
 
-namespace DSAExperimentation.Tests.Domain.Mathematics.Combinatorics.ExactCovers.Fixtures;
+namespace DSAExperimentation.Tests.Domain.Mathematics.Category.ExactCovers.Fixtures;
 
 // An exact cover problem written out as its rows, each the list of columns it meets, with the
 // primary columns first and the rest secondary: the form a paper or a test states a small matrix

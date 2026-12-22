@@ -1,4 +1,4 @@
-namespace DSAExperimentation.Domain.Mathematics.Combinatorics.LatinSquares;
+namespace DSAExperimentation.Domain.Mathematics.Category.LatinSquares;
 
 // The Latin square's rule on a square of any order: no symbol twice in a row or a column. A square
 // is written one character per cell, as this repo's alphabets write symbols. Which characters are

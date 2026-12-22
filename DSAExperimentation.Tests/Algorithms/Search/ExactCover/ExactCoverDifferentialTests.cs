@@ -1,4 +1,4 @@
-using DSAExperimentation.Domain.Mathematics.Combinatorics.ExactCovers;
+using DSAExperimentation.Domain.Mathematics.Category.ExactCovers;
 using DSAExperimentation.Algorithms.Search.ExactCover;
 
 namespace DSAExperimentation.Tests.Algorithms.Search.ExactCover;

@@ -1,7 +1,7 @@
-using DSAExperimentation.Domain.Mathematics.Combinatorics.ExactCovers;
-using DSAExperimentation.Tests.Domain.Mathematics.Combinatorics.ExactCovers.Fixtures;
+using DSAExperimentation.Domain.Mathematics.Category.ExactCovers;
+using DSAExperimentation.Tests.Domain.Mathematics.Category.ExactCovers.Fixtures;
 
-namespace DSAExperimentation.Tests.Domain.Mathematics.Combinatorics.ExactCovers;
+namespace DSAExperimentation.Tests.Domain.Mathematics.Category.ExactCovers;
 
 // The rule against Knuth's example, whose only cover is rows 0, 3 and 4, and a matrix with a
 // secondary column, which a cover may meet once or leave alone but never meet twice.

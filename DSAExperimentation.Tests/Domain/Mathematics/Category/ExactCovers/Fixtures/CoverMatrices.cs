@@ -1,4 +1,4 @@
-namespace DSAExperimentation.Tests.Domain.Mathematics.Combinatorics.ExactCovers.Fixtures;
+namespace DSAExperimentation.Tests.Domain.Mathematics.Category.ExactCovers.Fixtures;
 
 // Small matrices whose covers are known by hand.
 internal static class CoverMatrices

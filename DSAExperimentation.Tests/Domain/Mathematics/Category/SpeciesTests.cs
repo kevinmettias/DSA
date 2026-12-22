@@ -1,7 +1,7 @@
 using DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.Permutations;
-using DSAExperimentation.Domain.Mathematics.Combinatorics;
+using DSAExperimentation.Domain.Mathematics.Category;
 
-namespace DSAExperimentation.Tests.Domain.Mathematics.Combinatorics;
+namespace DSAExperimentation.Tests.Domain.Mathematics.Category;
 
 // S_3 has cycle types 1^3 (1), 1·2 (3) and 3 (2); its cycle index evaluated at p_k = m gives the
 // multiset count binomial(m+2, 3): 4 colors-2 and 10 for m=3. The permutation species has EGF

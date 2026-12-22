@@ -1,4 +1,4 @@
-namespace DSAExperimentation.Domain.Mathematics.Combinatorics.ExactCovers;
+namespace DSAExperimentation.Domain.Mathematics.Category.ExactCovers;
 
 // What every solver of an exact cover problem must agree on: a set of rows is a cover when it
 // meets each primary column exactly once and each secondary column at most once. A row listed

@@ -1,6 +1,6 @@
-using DSAExperimentation.Domain.Mathematics.Combinatorics.LatinSquares;
+using DSAExperimentation.Domain.Mathematics.Category.LatinSquares;
 
-namespace DSAExperimentation.Tests.Domain.Mathematics.Combinatorics.LatinSquares;
+namespace DSAExperimentation.Tests.Domain.Mathematics.Category.LatinSquares;
 
 // The squares are written in letters, since a Latin square may use any n symbols. Each square that
 // fails breaks one clause of the rule and keeps the others: its rows, its columns, or its symbols.

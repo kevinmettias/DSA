@@ -1,4 +1,4 @@
-namespace DSAExperimentation.Domain.Mathematics.Combinatorics.LatinSquares;
+namespace DSAExperimentation.Domain.Mathematics.Category.LatinSquares;
 
 // A Latin square of order n is an n x n grid filled with n symbols, each appearing exactly once in
 // every row and once in every column. The order is the one number: it is the side, and the count of
