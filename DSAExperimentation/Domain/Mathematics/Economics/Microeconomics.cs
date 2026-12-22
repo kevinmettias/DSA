@@ -1,4 +1,3 @@
-using DSAExperimentation.Algorithms.Convexity;
 using DSAExperimentation.Domain.Mathematics.Convexity;
 
 namespace DSAExperimentation.Domain.Mathematics.Economics;

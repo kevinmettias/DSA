@@ -1,4 +1,4 @@
-namespace DSAExperimentation.Algorithms.Convexity;
+namespace DSAExperimentation.Domain.Mathematics.Convexity;
 
 /// <summary>The primal optimum and its dual shadow prices from a simplex tableau.</summary>
 /// <param name="Objective">The optimal objective.</param>

@@ -1,6 +1,6 @@
-using DSAExperimentation.Algorithms.Convexity;
+using DSAExperimentation.Domain.Mathematics.Convexity;
 
-namespace DSAExperimentation.Tests.Algorithms.Convexity;
+namespace DSAExperimentation.Tests.Domain.Mathematics.Convexity;
 
 // A small linear program max 2x+y subject to x+y<=4, x<=3, y<=3 has optimum 7 at x=3,y=1; the
 // simplex tableau exposes dual variables satisfying b^T y = 7 and A^T y >= c, the strong-duality law.
