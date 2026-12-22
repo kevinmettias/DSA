@@ -1,3 +1,4 @@
+using DSAExperimentation.Learning.Concepts;
 using DSAExperimentation.Learning.Evidence;
 using DSAExperimentation.Learning.Index;
 using DSAExperimentation.Learning.Pages;
@@ -63,6 +64,20 @@ public sealed class EvidencePageTests
         Assert.Contains("`BinaryFoldOverSlots`", content, StringComparison.Ordinal);
         Assert.Contains("`NodeCount` (Int32): 500, 1000", content, StringComparison.Ordinal);
         Assert.Contains("Measured rows: no rows in baseline.tsv.", content, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void BinaryTreeFoldPage_LinksToItsExperimentArmsWorkloadAndConditions()
+    {
+        var page = ConceptPages.Render()
+            .Single(candidate => candidate.RelativePath == ConceptPages.RelativePathOf(typeof(BinaryTreeFold)));
+        var content = page.Content;
+
+        Assert.Contains("[BinaryTreeFoldFormBenchmarks](../Evidence/README.md#binarytreefoldformbenchmarks)", content, StringComparison.Ordinal);
+        Assert.Contains("benchmarked configurations: `HandWrittenRecursion`", content, StringComparison.Ordinal);
+        Assert.Contains("benchmark arms: `HandWrittenRecursion`", content, StringComparison.Ordinal);
+        Assert.Contains("workload dimensions: `Shape`: Balanced, Skewed; `NodeCount`: 500, 1000", content, StringComparison.Ordinal);
+        Assert.Contains("measured rows: none in baseline.tsv", content, StringComparison.Ordinal);
     }
 
     [Fact]
