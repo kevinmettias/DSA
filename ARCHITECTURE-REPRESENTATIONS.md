@@ -9,6 +9,8 @@ Navigation: [DOCUMENTS.md](DOCUMENTS.md) · [ARCHITECTURE-REFERENCE.md](ARCHITEC
 
 ### 13.7 What joins `Graphs/`, and `ICache`
 
+Active rule: [ARCHITECTURE.md](ARCHITECTURE.md#137-what-joins-graphs-and-icache).
+
 A structure that implements one of the graph topology contracts lives in `DataStructures/Graph/`,
 beside the contract it witnesses. `BinaryTreeTopology` implements
 `ITreeTopology<BinaryTreeNode<TValue>,BinaryTreeChildren<TValue>>`, so the binary tree sits at
@@ -223,6 +225,8 @@ rather than a mechanics-only choice, the same §10.1 discriminator that separate
 
 ### 13.8 Whether a trie gets a witness is a Representation question
 
+Active rule: [ARCHITECTURE.md](ARCHITECTURE.md#138-whether-a-trie-gets-a-witness-is-a-representation-question).
+
 "Nothing for a witness to parametrize" answers the wrong question about a trie.
 `GridTopology`/`BinaryTreeTopology` also have nothing to parametrize (no Min-vs-Max-style variant
 choice) and still implement the base interface fine — determinism was never the test for *whether a
@@ -431,6 +435,8 @@ keys long and sparse enough to need it.
 
 ### 13.9 The two-part witness test, and `BitTrie`
 
+Active rule: [ARCHITECTURE.md](ARCHITECTURE.md#139-the-two-part-witness-test-and-bittrie).
+
 When a structure has a Topology-witness question, don't ask "is there a variant to inject" (§9.1's
 row-1/row-2 test still answers that, but answers a *different* question). Ask instead: (1) does the
 structure have a node identity distinct from its storage (§4's Heap test), and (2) does its actual
@@ -616,6 +622,8 @@ user's root tries the same inlines as before and fails the same ones, and alloca
 
 ### 13.10 One segment tree: the range action is a witness
 
+Active rule: [ARCHITECTURE.md](ARCHITECTURE.md#1310-one-segment-tree-the-range-action-is-a-witness).
+
 `SegmentTree` and `LazySegmentTree` were two structures with one recursion between them: the same
 arena, the same `SegmentRange.Split`, the same build, and a lazy tree that added a tag per node and
 a push-down. They are one tree now, `SegmentTree<Element, TUpdate, TOperation, TAction>`, whose last
@@ -716,6 +724,8 @@ laid out by the same split, so it no longer restates the midpoint.
 
 ### 13.11 One linked node: the forward link is the template's, a configuration adds its own
 
+Active rule: [ARCHITECTURE.md](ARCHITECTURE.md#1311-one-linked-node-the-forward-link-is-the-templates-a-configuration-adds-its-own).
+
 The singly and doubly linked nodes were two classes with the same value and the same forward link,
 the second adding a back link, and the random-pointer node a third with a random link instead. They
 are one node now (the composition plan's C4, approved 2026-11-05), and what a configuration adds
@@ -805,6 +815,8 @@ tail rejoining each node, and a doubly linked chain whose back links close a rin
 links end).
 
 ### 13.12 Substring indexes: one contract, split by what each structure answers
+
+Active rule: [ARCHITECTURE.md](ARCHITECTURE.md#1312-substring-indexes-one-contract-split-by-what-each-structure-answers).
 
 `SuffixArray`, `SuffixTree` and `SuffixAutomaton` each index one fixed text so that a question about
 a pattern costs time in the pattern rather than the text. They answer some of the same questions at
@@ -918,6 +930,8 @@ profile counts give one method between runs. LC 899's and the `AhoCorasick` user
 change.
 
 ### 13.13 One Fenwick tree: range updates are the point tree over a product group
+
+Active rule: [ARCHITECTURE.md](ARCHITECTURE.md#1313-one-fenwick-tree-range-updates-are-the-point-tree-over-a-product-group).
 
 `RangeFenwickTree` was two `FenwickTree`s, the classic construction: a difference array in one and
 each difference weighted by its position in the other. Every range add walked the update tree four

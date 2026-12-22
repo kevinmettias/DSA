@@ -8,6 +8,8 @@ Navigation: [DOCUMENTS.md](DOCUMENTS.md) · [ARCHITECTURE-REFERENCE.md](ARCHITEC
 
 ## 4. Worked example: `DataStructures/Graphs/Dags/Trees/Heaps`
 
+Active rule: [ARCHITECTURE.md](ARCHITECTURE.md#4-worked-example-datastructuresgraphsdagstreesheaps).
+
 `Heap` is where the framework meets a structure that is not a graph, and it doesn't transplant
 1:1 — the mismatch is worth stating plainly. In Graph, Topology is generic over an
 *independently-pluggable* children representation (`IGraphTopology<TNode,TChildren>`), because a
@@ -64,6 +66,8 @@ type would — it isn't Graph reaching in to redefine or reuse Heap's own Repres
 
 ### 4.1 The other containers
 
+Active rule: [ARCHITECTURE.md](ARCHITECTURE.md#41-the-other-containers).
+
 Each follows §5's recipe rather than repeating Heap's exact shape — none of them has an
 independently-pluggable Topology witness, because none needed one:
 
@@ -96,6 +100,8 @@ representation-independent rather than asserted.
 
 ## 9. Worked example: `Algorithms/Sequences/Searching/BinarySearch`
 
+Active rule: [ARCHITECTURE.md](ARCHITECTURE.md#9-worked-example-algorithmssequencessearchingbinarysearch).
+
 `BinarySearch` is bound to a Representation contract that the searching algorithms define for
 themselves rather than one they are handed. Where `Heap` needed a Topology witness (`IHeapOrder`)
 over an already-obvious Representation (a flat array), binary search needs the opposite: no
@@ -111,6 +117,8 @@ genuinely open to more than one physical layout.
 
 ### 9.1 Why sortedness is a law, not a Topology witness
 
+Active rule: [ARCHITECTURE.md](ARCHITECTURE.md#91-why-sortedness-is-a-law-not-a-topology-witness).
+
 Sortedness is modeled as a class-doc-comment precondition, the same shape as `ShortestPath.cs`'s
 non-negative-edge-weight law (§3.3, §8) — established once by the caller before `Find` is ever
 called, never rechecked. The test for which shape a given requirement earns isn't "is it used more
@@ -125,6 +133,8 @@ returns an answer — just a silently wrong one, with no failing build, exactly 
 `ShortestPath.cs`'s own comment already names for a negative edge weight.
 
 ### 9.2 Why the comparer stays a runtime object, not a witness
+
+Active rule: [ARCHITECTURE.md](ARCHITECTURE.md#92-why-the-comparer-stays-a-runtime-object-not-a-witness).
 
 `Find`'s comparer is a plain `IComparer<T>` method parameter — `HashMap<TKey,TValue>`/
 `ContiguousGroupBuffer<TItem,TKey>`'s precedent (§4.1) — not a `static abstract` witness like
@@ -145,6 +155,8 @@ already uses for `EqualityComparer<TKey>.Default`.
 
 ### 9.3 Stating the O(1) assumption three times, not once
 
+Active rule: [ARCHITECTURE.md](ARCHITECTURE.md#93-stating-the-o1-assumption-three-times-not-once).
+
 `HeapArray.cs`/`Heap.cs` (§8) state the O(1) assumption twice, because there's one concrete
 Representation class making the claim true and one Operations class whose complexity depends on it.
 `IRandomAccessSequence<T>` splits Representation into several implementations (see §9.4),
@@ -157,6 +169,8 @@ store actually satisfies it*. `BinarySearch.cs`'s doc comment states the *conseq
 complexity claim if some future implementation doesn't.
 
 ### 9.4 A second Representation, earned on day one
+
+Active rule: [ARCHITECTURE.md](ARCHITECTURE.md#94-a-second-representation-earned-on-day-one).
 
 Unlike `HeapArray<T>` (§4 — one implementation, so no interface, per §5's recipe),
 `IRandomAccessSequence<T>` launched with two implementations, `ArraySequence<T>` and
@@ -181,6 +195,8 @@ unrelated reason instead of a contrived second example.
 
 ### 9.5 Array overloads: the witness picked for the caller
 
+Active rule: [ARCHITECTURE.md](ARCHITECTURE.md#95-array-overloads-the-witness-picked-for-the-caller).
+
 Every search, and `MergeSort.Sort` (§11), also takes a plain `T[]` and wraps it in
 `ArraySequence`/`ArrayIndexedSequence` itself. Without them a caller spells out
 `MergeSort.Sort<T, ArrayIndexedSequence<T>>(new ArrayIndexedSequence<T>(items))`, because a sequence
@@ -194,6 +210,8 @@ mean is §17.4's argument, not arity: a `T[]` fails `TSequence`'s `struct` const
 witness converts to a `T[]`.
 
 ### 9.6 Binary search on the answer is a rule over an interval, not a sequence
+
+Active rule: [ARCHITECTURE.md](ARCHITECTURE.md#96-binary-search-on-the-answer-is-a-rule-over-an-interval-not-a-sequence).
 
 Searching for the smallest (or largest) value a feasibility rule accepts — a ship capacity, an
 eating speed, a day — is `MonotonePredicateSearch.FirstTrue`/`LastTrue` over an integer interval
@@ -213,6 +231,8 @@ be shared generic code, and every probe would pay the runtime lookup §12.4 meas
 
 ## 10. Worked example: `DataStructures/Graphs/Dags/Trees/Forests`
 
+Active rule: [ARCHITECTURE.md](ARCHITECTURE.md#10-worked-example-datastructuresgraphsdagstreesforests).
+
 `DisjointSet` is the equivalence-class structure, and it shows that a choice which *looks* exactly
 like Heap's Min-vs-Max axis can still fail to earn a Topology witness. Where `Heap` needed a
 Topology witness over an obvious Representation, and `BinarySearch` needed a new Representation
@@ -225,6 +245,8 @@ two-array forest, and the one axis that looks variable turns out to be a Complex
 | [`DataStructures/Graphs/Dags/Trees/Forests/DisjointSet.cs`](DSAExperimentation/DataStructures/Graphs/Dags/Trees/Forests/DisjointSet.cs) | Operations | `Find`/`Union`/`IsConnected`/`MergeInto` — path compression and union-by-rank, both hardcoded, not swappable |
 
 ### 10.1 Why the linking policy is a Complexity law, not a Topology witness
+
+Active rule: [ARCHITECTURE.md](ARCHITECTURE.md#101-why-the-linking-policy-is-a-complexity-law-not-a-topology-witness).
 
 Union-by-rank vs. union-by-size vs. naive/arbitrary linking looks, on the surface, exactly like
 Heap's Min-vs-Max choice: a decision re-made on every call (`Union`, here; `HasPriority`'s
@@ -255,6 +277,8 @@ the doc comment says so.
 
 ### 10.2 Why the partition itself needs no Topology witness at all
 
+Active rule: [ARCHITECTURE.md](ARCHITECTURE.md#102-why-the-partition-itself-needs-no-topology-witness-at-all).
+
 Separately from the linking policy, the equivalence-class invariant that `Find`/`Union` maintain —
 reflexive, symmetric, transitive by construction — needs no witness either, for the same reason
 `HashMap`'s "at most one value per key" doesn't (§4.1): there is no `MinDisjointSet` vs.
@@ -266,6 +290,8 @@ a Representation layer, but no Topology axis of its own at all — the same shap
 already have in §4.1's table.
 
 ### 10.3 A non-generic type named like its folder, and the C# wrinkle that comes with it
+
+Active rule: [ARCHITECTURE.md](ARCHITECTURE.md#103-a-non-generic-type-named-like-its-folder-and-the-c-wrinkle-that-comes-with-it).
 
 Every other multi-file container (`Heap<T,TOrder>`, `Stack<T>`, `Deque<T>`,
 `HashMap<TKey,TValue>`) is generic, so a bare reference to its own name is never ambiguous: a
@@ -284,6 +310,8 @@ LeetCode tier avoids it by construction with a `Solution` suffix (§17.3).
 
 ### 10.4 Dense-int-indexed, with a keyed wrapper beside it
 
+Active rule: [ARCHITECTURE.md](ARCHITECTURE.md#104-dense-int-indexed-with-a-keyed-wrapper-beside-it).
+
 `DisjointSetForest` is fixed-size at construction with no growth path — a real departure from
 every other container Representation (`HeapArray`/`DynamicArray`/`HashMap` all start empty
 and grow), because a disjoint-set forest's universe of ids is conventionally known upfront, the
@@ -299,6 +327,8 @@ composes. `Algorithms/Graphs/MinimumSpanningTrees/MinimumSpanningTree.Kruskal` i
 
 ## 11. Worked example: `Algorithms/Sequences/Sorting/MergeSort`
 
+Active rule: [ARCHITECTURE.md](ARCHITECTURE.md#11-worked-example-algorithmssequencessortingmergesort).
+
 `MergeSort` shows a capability refined by what an algorithm needs rather than by which family owns
 it. Both it and `BinarySearch` need indexed access to a sequence; only one of them needs to write it
 back, so `BinarySearch` names the read level of one chain and `MergeSort` the write level.
@@ -311,6 +341,8 @@ back, so `BinarySearch` names the read level of one chain and `MergeSort` the wr
 | [`Algorithms/Sequences/Sorting/MergeSort.cs`](DSAExperimentation/Algorithms/Sequences/Sorting/MergeSort.cs) | Operations | `Sort` — top-down recursive split/merge; `SortedCopy` runs it on a copy; owns neither witness |
 
 ### 11.1 One contract per capability: the sorting domain's refinement was folded
+
+Active rule: [ARCHITECTURE.md](ARCHITECTURE.md#111-one-contract-per-capability-the-sorting-domains-refinement-was-folded).
 
 `MergeSort` names `IMutableRandomAccessSequence<T>`, the read contract plus `Set`. Until 2026-12-06
 it named `IIndexedSequence<T>`, an empty refinement of that contract kept under the sorting domain's
@@ -326,6 +358,8 @@ under §11.1.
 
 ### 11.2 A law a read-only contract never had to state
 
+Active rule: [ARCHITECTURE.md](ARCHITECTURE.md#112-a-law-a-read-only-contract-never-had-to-state).
+
 `IRandomAccessSequence<T>`'s only obligation is that `Get` be O(1) (§9.3).
 `IMutableRandomAccessSequence<T>` adds `Set` and the law that every mutating witness must keep
 aliasing its store through a struct copy. The law is one a
@@ -338,6 +372,8 @@ field directly would compile fine and silently drop every `Set` made through a c
 correctness law, not a performance one, and one only a read/write contract can even have.
 
 ### 11.3 No `SearchRange`-style mutable cursor, and no witness for the comparer
+
+Active rule: [ARCHITECTURE.md](ARCHITECTURE.md#113-no-searchrange-style-mutable-cursor-and-no-witness-for-the-comparer).
 
 `SortBounds` is an immutable `readonly record struct`, not a mutable struct narrowed in place by
 `ref` the way `BinarySearch`'s `SearchRange` is. The difference is structural, not stylistic:
@@ -358,6 +394,8 @@ input is a benchmark's workload, reused by every invocation. It adds no axis, on
 thirty solutions' composed arms wrote by hand, six of them as a helper of their own.
 
 ### 11.4 Element algebras: one chain across three structures, and why §11.1 does not split it
+
+Active rule: [ARCHITECTURE.md](ARCHITECTURE.md#114-element-algebras-one-chain-across-three-structures-and-why-111-does-not-split-it).
 
 `SegmentTree` (in both its configurations, §13.10), `FenwickTree`, `RangeFenwickTree` and
 `PrefixFenwickTree` (one tree in three configurations, §13.13) each need an algebra over
@@ -420,6 +458,8 @@ Dispatch is unaffected: every operation is a static-abstract witness on a struct
 
 ## 12. Worked example: `Algorithms/Graphs/Traversal/DepthFirst/DepthFirstSearch`
 
+Active rule: [ARCHITECTURE.md](ARCHITECTURE.md#12-worked-example-algorithmsgraphstraversaldepthfirstdepthfirstsearch).
+
 `DepthFirstSearch` is an algorithm with no Representation axis at all, and it shows that a
 capability which looks exactly like a Graph `Topology` contract can still resolve to a plain runtime
 object once it leaves Graph's domain. It uses none of the graph framework's contracts: it is generic
@@ -430,6 +470,8 @@ over nothing but a bare successor function.
 | [`Algorithms/Graphs/Traversal/DepthFirst/DepthFirstSearch.cs`](DSAExperimentation/Algorithms/Graphs/Traversal/DepthFirst/DepthFirstSearch.cs) | Operations | `Traverse` — the only file this algorithm needs; there is no Representation to write |
 
 ### 12.1 Why the successor relation is a runtime object, not a witness
+
+Active rule: [ARCHITECTURE.md](ARCHITECTURE.md#121-why-the-successor-relation-is-a-runtime-object-not-a-witness).
 
 `successors: Func<TNode, IEnumerable<TNode>>` is called on every visit and its result drives what
 gets pushed next — superficially an exact match for §5's table row 1 ("actively re-derived every
@@ -447,6 +489,8 @@ codebase is Graph's own, and reusing it is exactly what §5's domain-reuse rule 
 
 ### 12.2 No Representation axis at all — the mirror image of `DynamicArray`
 
+Active rule: [ARCHITECTURE.md](ARCHITECTURE.md#122-no-representation-axis-at-all--the-mirror-image-of-dynamicarray).
+
 A `Func<TNode, IEnumerable<TNode>>` has no alternate physical layout to abstract over the way a
 sequence does — it is already the atomic, opaque capability, with nothing for a second
 implementation to vary. The explicit stack and visited set `Traverse` allocates are
@@ -460,6 +504,8 @@ faster tier possible.
 
 ### 12.3 `notnull`, deliberately not `class` — and the precondition this algorithm can't check
 
+Active rule: [ARCHITECTURE.md](ARCHITECTURE.md#123-notnull-deliberately-not-class--and-the-precondition-this-algorithm-cant-check).
+
 `Traverse<TNode>` constrains `TNode : notnull` and nothing more. Graph's own node-generic code
 constrains `TNode : class`, but that is a Graph-domain assumption about reference identity flowing
 through `IChildren` — not an inherent property of "successor-shaped" algorithms. An implicit graph
@@ -471,6 +517,8 @@ to catch it, the same unchecked-but-real shape as `BinarySearch`'s sortedness (�
 `ShortestPath`'s non-negative-edge-weight assumption (§7).
 
 ### 12.4 A third answer: instance members on a struct type parameter
+
+Active rule: [ARCHITECTURE.md](ARCHITECTURE.md#124-a-third-answer-instance-members-on-a-struct-type-parameter).
 
 §9.2 and §12.1 choose between a static-abstract witness (a closed set of choices, fixed by type) and
 a runtime object (an open space, passed as a value). Hooks and fold algebras need a third answer.
@@ -513,6 +561,8 @@ DAG and graph tiers' `FoldRecursion`: sharing it cost four such lookups per node
 
 ## 14. Worked example: the three Storage/Operations decompositions
 
+Active rule: [ARCHITECTURE.md](ARCHITECTURE.md#14-worked-example-the-three-storageoperations-decompositions).
+
 Three containers — `ContiguousGroupBuffer`, `HashMap`, `DynamicArray` — split their storage from
 their public operations, as `Heap`/`HeapArray` (§4) does. All three follow the same shape:
 **Storage owns raw, unchecked, non-throwing access; Operations owns bounds/precondition checks,
@@ -524,6 +574,8 @@ folder's tests.
 
 ### 14.1 `ContiguousGroupBuffer`
 
+Active rule: [ARCHITECTURE.md](ARCHITECTURE.md#141-contiguousgroupbuffer).
+
 | File | Axis | Why |
 | --- | --- | --- |
 | `DataStructures/Sequences/Arrays/ContiguousGroupBufferStorage.cs` | Representation | the current group and its key; unchecked `HasCurrentKey`/`CurrentKey`/`CurrentGroupCount`/`AppendToCurrentGroup`/`SnapshotCurrentGroup`/`ClearCurrentGroup`/`SetCurrentKey`/`MarkCurrentKeyConsumed`/`ResetAll` |
@@ -533,6 +585,8 @@ folder's tests.
 value in place (only `Reset` clears both) — `Flush`'s behaviour, which has a test of its own.
 
 ### 14.2 `HashMap`
+
+Active rule: [ARCHITECTURE.md](ARCHITECTURE.md#142-hashmap).
 
 | File | Axis | Why |
 | --- | --- | --- |
@@ -565,6 +619,8 @@ call. A custom comparer is still called through the interface.
 
 ### 14.3 `DynamicArray`
 
+Active rule: [ARCHITECTURE.md](ARCHITECTURE.md#143-dynamicarray).
+
 | File | Axis | Why |
 | --- | --- | --- |
 | `DataStructures/Sequences/Arrays/DynamicArrayStorage.cs` | Representation | `_items: T[]`; own `Count`; unchecked `Get`/`Set`/`Add`/`InsertAt`/`RemoveAt` (assume the caller already validated the index); private `EnsureCapacity` |
@@ -575,6 +631,8 @@ The highest fan-out of the three: `Stack`, `Sequence.DynamicArraySequence`, and
 `Add`/`Get`/`Set`/`RemoveAt`/`Count`, so the split is invisible to them.
 
 ## 15. Worked example: `Algorithms/Graphs/TopologicalSort`
+
+Active rule: [ARCHITECTURE.md](ARCHITECTURE.md#15-worked-example-algorithmsgraphstopologicalsort).
 
 `Algorithms/Graphs/TopologicalSort` fills a gap `Folding/CheckedFold.cs` named explicitly in its own
 doc comment: "an iterative, stack-safe DAG fold needs a real topological sort." (S10 retired that
@@ -592,6 +650,8 @@ namespace collision.
 | [`Algorithms/Graphs/TopologicalSort/TopologicalSort.cs`](DSAExperimentation/Algorithms/Graphs/TopologicalSort/TopologicalSort.cs) | Operations | `TrySort` — Kahn's algorithm; composes `ISuccessors`/`IChildren`/`IChildOrder` from `DataStructures/Graphs/` (a static `IGraphTopology` witness forwards through `StaticGraphSuccessors`), owns none of them, needs no new Representation or Topology contract |
 
 ### 15.1 A precondition on the input's completeness, and its asymmetric failure
+
+Active rule: [ARCHITECTURE.md](ARCHITECTURE.md#151-a-precondition-on-the-inputs-completeness-and-its-asymmetric-failure).
 
 The other unenforced preconditions here constrain a *property* of the input —
 `BinarySearch`'s sortedness (§9.1), `ShortestPath`'s non-negative edge weights (§7). `TrySort`'s
@@ -613,6 +673,8 @@ cycle from a caller-omitted descendant either — both present identically as le
 
 ### 15.2 Free cycle detection, unlike `CheckedFold`'s recursion-path set
 
+Active rule: [ARCHITECTURE.md](ARCHITECTURE.md#152-free-cycle-detection-unlike-checkedfolds-recursion-path-set).
+
 `CheckedFold.TryFold` needs an explicit `HashSet<TNode> inProgress` tracking the current
 recursion path, because a cycle only reveals itself as "a node still on the path being reached
 again" mid-descent. Kahn's algorithm needs no equivalent structure: a cycle *is* the set of nodes
@@ -622,6 +684,8 @@ free of charge rather than as an added cost over the trusted tier — there is n
 faster sibling for this utility to skip down to, because there's nothing left to skip.
 
 ### 15.3 When an `Algorithms/` folder and its class share a name
+
+Active rule: [ARCHITECTURE.md](ARCHITECTURE.md#153-when-an-algorithms-folder-and-its-class-share-a-name).
 
 `Algorithms/Graphs/TopologicalSort/TopologicalSort.cs` names its folder and its class identically — the
 same shape §10.3 documents for `DataStructures/Graphs/Dags/Trees/Forests/DisjointSet.cs`, and the same C# wrinkle
@@ -644,6 +708,8 @@ one technique exists.
 
 ## 16. Worked example: `BellmanFord` and `AllPairsShortestPaths`
 
+Active rule: [ARCHITECTURE.md](ARCHITECTURE.md#16-worked-example-bellmanford-and-allpairsshortestpaths).
+
 `Algorithms/Graphs/ShortestPaths/` holds two siblings of `ShortestPath.cs` that relax its
 non-negative-edge-weight law (§7) rather than assume it, and report a negative cycle rather than
 silently mis-answer. Both reuse `ShortestPath.cs`'s `IEdgeTopology`/`IEdges` contracts unchanged,
@@ -658,6 +724,8 @@ neither `ShortestPath.cs` nor `TopologicalSort` needs on its own.
 
 ### 16.1 Same contracts, no shared engine — why `BellmanFord` isn't a third `ShortestPath` method
 
+Active rule: [ARCHITECTURE.md](ARCHITECTURE.md#161-same-contracts-no-shared-engine--why-bellmanford-isnt-a-third-shortestpath-method).
+
 §3.3's template for `Dijkstra`/`AStar` sharing one class is "one algorithm, one injected axis, not
 two parallel implementations" — they are literally the same `Explore`/`Traverse`/`RelaxNeighbors`
 engine closed over a different `THeuristic`. Bellman-Ford shares none of that mechanism: no
@@ -670,6 +738,8 @@ a witness, so there is no refinement chain here to mirror).
 
 ### 16.2 `BellmanFord`: eponymous where §15.3's principle runs out of a better answer
 
+Active rule: [ARCHITECTURE.md](ARCHITECTURE.md#162-bellmanford-eponymous-where-153s-principle-runs-out-of-a-better-answer).
+
 §15.3 states a preference for descriptive category names over eponyms, with `TopologicalSort`
 the case where "the category and the sole technique's name coincide" and no better descriptive name
 was available. `BellmanFord.cs` is a second such case, for the same underlying reason: the category
@@ -681,6 +751,8 @@ negative-weight-tolerant sibling that doesn't either collide or read as contrive
 specifically the *class* name that has no descriptive alternative here.
 
 ### 16.3 `AllPairsShortestPaths.FloydWarshall`... except the method isn't eponymous either
+
+Active rule: [ARCHITECTURE.md](ARCHITECTURE.md#163-allpairsshortestpathsfloydwarshall-except-the-method-isnt-eponymous-either).
 
 An eponymous *method* on a descriptively-named class is licensed by an **uncheckable**
 precondition. `ShortestPath.Dijkstra`/`.AStar` and `MinimumSpanningTree.Kruskal` all have one —
@@ -696,6 +768,8 @@ never in an identifier.
 
 ### 16.4 The dense matrix is Operations-internal scratch state, not a second Representation
 
+Active rule: [ARCHITECTURE.md](ARCHITECTURE.md#164-the-dense-matrix-is-operations-internal-scratch-state-not-a-second-representation).
+
 `AllPairsShortestPaths` refines a `TWeight[,]` matrix that `DenseDistanceMatrix` seeds once from the
 same `IEdgeTopology`/`IEdges` contracts `ShortestPath.cs` and `MinimumSpanningTree.cs` reuse (§5
 step 5's same-domain-reuse allowance, unaffected by what happens to the data afterward). The matrix
@@ -706,6 +780,8 @@ contract. `DenseDistanceMatrix` is an internal helper of the walk, split out bec
 starting matrix shares no state with refining it.
 
 ### 16.5 The index map stays a plain `Dictionary`, not `KeyedDisjointSet`'s `HashMap`
+
+Active rule: [ARCHITECTURE.md](ARCHITECTURE.md#165-the-index-map-stays-a-plain-dictionary-not-keyeddisjointsets-hashmap).
 
 `KeyedDisjointSet<TKey>` (§10.4) looks like the obvious precedent for translating between `TNode`
 and a dense int index — it composes this repo's own `HashMap<TKey,int>` rather than the BCL
@@ -718,6 +794,8 @@ occupy, both of which use a plain BCL `Dictionary`. The distinction is lifetime 
 one is a public reusable type and the other is scratch state no caller ever sees.
 
 ### 16.6 The `MaxValue` sentinel: an overflow guard inside, a reserved weight outside
+
+Active rule: [ARCHITECTURE.md](ARCHITECTURE.md#166-the-maxvalue-sentinel-an-overflow-guard-inside-a-reserved-weight-outside).
 
 Every cell of the dense matrix must hold *some* `TWeight` value, so "not yet known" needs an actual
 sentinel (`TWeight.MaxValue`) the way `ShortestPath.Distances`'s lazy, absence-means-unreached
@@ -735,6 +813,8 @@ places:
   violate and the code checks, unlike `ShortestPath.cs`'s non-negative-edge-weight precondition.
 
 ## 20. Worked example: the queue family, configurations of one buffer
+
+Active rule: [ARCHITECTURE.md](ARCHITECTURE.md#20-worked-example-the-queue-family-configurations-of-one-buffer).
 
 A queue, a deque, a bounded queue and a bounded deque are one structure configured four ways, the
 way Graph narrows to DAG and then to Tree (§3): constraints and invariants injected into a general

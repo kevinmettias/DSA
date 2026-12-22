@@ -15,6 +15,8 @@ Navigation: [DOCUMENTS.md](DOCUMENTS.md) · [ARCHITECTURE-REFERENCE.md](ARCHITEC
 
 ## §1 Purpose, and the caveat §3–§12 carried
 
+Active rule: [ARCHITECTURE.md](ARCHITECTURE.md#1-purpose).
+
 ARCHITECTURE.md began (08e02cda, 2026-08-24) as a description of a classification that already
 governed `DSAExperimentation/Graph/**` without being written down, so that the next work —
 `DSAExperimentation/Collections/**` — would follow it deliberately instead of by accident. §3–§12
@@ -26,6 +28,8 @@ here; the section numbers did not change, because source comments cite them.
 
 ## §5 Retrofitted first, then run forward
 
+Active rule: [ARCHITECTURE.md](ARCHITECTURE.md#5-how-to-add-anything-here--a-capability-first-checklist).
+
 `Searching/BinarySearch` (§9) was the first addition built by running the checklist forward, in
 order. `Collections/Heap` (§4) and `Graph/**` (§3) arrived at the same shape retrofitted, with the
 Topology witness pulled out after the fact rather than named first. Both routes landed in the same
@@ -33,6 +37,8 @@ place because the domains were small enough to fix in hindsight; the checklist e
 true as things grow.
 
 ## §6 The first gate pass over `Collections/**`
+
+Active rule: [ARCHITECTURE.md](ARCHITECTURE.md#6-gate-compliance-notes).
 
 When `Collections/**` first went through the gate, the fixes were real: a shared `ArrayGrowth`
 constant replaced three independent copies of the same tuning numbers, `HashMap`'s `Set`/`Remove`/
@@ -51,6 +57,8 @@ what became of the coverage waivers.
 
 ## §7 Three asymmetries, fixed
 
+Active rule: [ARCHITECTURE.md](ARCHITECTURE.md#7-mirrors-self-hosting-and-stated-preconditions).
+
 - `DSAExperimentation.Tests/Engines/**`, `Algorithms/**` and `Contracts/Ordering/**` used to drop the
   `Graph/` prefix segment the main project used under `DSAExperimentation/Graph/**`, a leftover of
   `48e4c0b3` (2026-08-24), which restructured the traversal library around the Graph/Dag/Tree tiers
@@ -68,6 +76,8 @@ what became of the coverage waivers.
 
 ## §9 `BinarySearch`
 
+Active rule: [ARCHITECTURE.md](ARCHITECTURE.md#9-worked-example-algorithmssequencessearchingbinarysearch).
+
 `Searching/BinarySearch` (de17f14f) was the repo's first domain outside Graph and Collections, and
 its first algorithm bound to a Representation contract it defined for itself. The array overloads of
 §9.5 came from a survey of the solution tier: eighty-eight solution call sites spelled out
@@ -78,6 +88,8 @@ replaced twenty-odd solutions' spelling of binary search on the answer as an
 threw on ranges LeetCode's own limits allow.
 
 ## §10 `DisjointSet`
+
+Active rule: [ARCHITECTURE.md](ARCHITECTURE.md#10-worked-example-datastructuresgraphsdagstreesforests).
 
 `Collections/DisjointSet` (60007b0f) was the first equivalence-class structure, and §10.3's
 namespace collision was the first time a non-generic type shared its folder's name. §10.4 predicted
@@ -90,6 +102,8 @@ than `Dictionary` for §7's self-hosting reason, and `MinimumSpanningTree.Kruska
 with its own copy of `Find` because `Union` could not link one way.
 
 ## §11.1 The sorting domain's own contract, before the fold
+
+Active rule: [ARCHITECTURE.md](ARCHITECTURE.md#111-one-contract-per-capability-the-sorting-domains-refinement-was-folded).
 
 Until 2026-12-06 `MergeSort` named `IIndexedSequence<T>`, and §11.1 gave domain separation as the
 reason for it: sorting is a distinct domain from searching, so by §5's domain-reuse rule it named
@@ -106,6 +120,8 @@ e98663178 the answer).
 
 ## §11.4 Element algebras, before the chain
 
+Active rule: [ARCHITECTURE.md](ARCHITECTURE.md#114-element-algebras-one-chain-across-three-structures-and-why-111-does-not-split-it).
+
 Until 23bcd0ae (2026-10-03) each range structure declared its own algebra: `ICombineOperation` in
 `SegmentTree/`, `IGroupOperation` in `FenwickTree/`, `IScaledGroupOperation` in `RangeFenwickTree/`
 (the one that did refine its neighbour), and an `IRangeUpdateOperation` that redeclared
@@ -118,6 +134,8 @@ one `SumOperation` serve all three summing structures, and deleted `BuildCombine
 own constraints read exactly as before.
 
 ## §12 `DepthFirstSearch`, and the third answer
+
+Active rule: [ARCHITECTURE.md](ARCHITECTURE.md#12-worked-example-algorithmsgraphstraversaldepthfirstdepthfirstsearch).
 
 `Traversal/DepthFirstSearch` (60007b0f) was the first algorithm with no Representation axis, built
 entirely outside `Graph/**`. §12.3 first attributed its value-typed example to "the essay's own
@@ -132,6 +150,8 @@ When the fold tiers were unified onto one recursion, the tree tier paid four run
 node — 40% on `FoldTierBenchmarks.TreeTier` — until it got a recursion of its own back.
 
 ## §13 Physical layout: seven reorgs
+
+Active rule: [ARCHITECTURE.md](ARCHITECTURE.md#13-physical-layout).
 
 Until 2026-08-25 the tree was domain-first. `Graph/**`, `Collections/Heap/**`, `Searching/**`,
 `Sorting/**` and `Traversal/**` each held one domain's Representation, Topology and Operations files
@@ -182,6 +202,8 @@ own test classes, and its cyclic sample became `TestGraphs`.
 
 ### §13.4 `suppressions.json`
 
+Active rule: [ARCHITECTURE.md](ARCHITECTURE.md#134-suppressionsjson).
+
 The waiver ledger was first built on 2026-08-24 (023cdce8). It was deleted at the start of the axis
 reorg (60007b0f) and left deleted while files moved, so every judgment call it had waived — the
 `check-class-size` "two clusters" pattern, several test-file literal findings, a
@@ -191,6 +213,8 @@ until 2026-10-16.
 
 ## §14 The order the decompositions were done in
 
+Active rule: [ARCHITECTURE.md](ARCHITECTURE.md#14-worked-example-the-three-storageoperations-decompositions).
+
 The three Storage/Operations decompositions were done cheapest first, so the pattern was rehearsed
 before it carried risk: `Buffers` (no consumers anywhere at the time), then `HashMap`, then
 `DynamicArray`, the highest fan-out. Each was checked against the full test suite before the next.
@@ -198,6 +222,8 @@ before it carried risk: `Buffers` (no consumers anywhere at the time), then `Has
 one, and `DynamicArray`'s consumers needed only a `using`-line repoint.
 
 ## §15 and §16 Naming and failure reporting
+
+Active rule: [ARCHITECTURE.md](ARCHITECTURE.md#15-worked-example-algorithmsgraphstopologicalsort).
 
 §15.3 (5cebd437) recorded `TopologicalSort` as the first `Algorithms/` folder whose category and sole
 technique share a name. §16.3's first design (8b77a925) leaned on `ShortestPath.Dijkstra`/`.AStar`
@@ -212,10 +238,14 @@ overflow guard and not of the sentinel itself, since seeding rejects an edge wei
 
 ## §17 The tiers above the library
 
+Active rule: [ARCHITECTURE.md](ARCHITECTURE.md#17-the-tiers-above-operations-mechanisms-domain-solutions-and-harnesses).
+
 §17 was written (a7b4bb42, 2026-09-01) when the LeetCode coverage moved out of the test and
 benchmark projects into a solution tier of its own.
 
 ### §17.1 What the solution tier was built to undo
+
+Active rule: [ARCHITECTURE.md](ARCHITECTURE.md#171-why-a-solution-is-written-once-in-a-tier-of-its-own).
 
 A LeetCode coverage entry was a test *and* a benchmark, written independently, and before the tier
 existed:
@@ -240,6 +270,8 @@ existed:
 The pilot migration alone took `TwoSum`, `AddBinary` and `OpenTheLock` from 4 assertions to 28.
 
 ### §17.6 The criterion that first got `Domain/` wrong
+
+Active rule: [ARCHITECTURE.md](ARCHITECTURE.md#176-tier-3-what-a-problem-says-about-its-world).
 
 The first draft of §17.6 said a type earns `Domain/` when it is "(a) too specific to be a data
 structure or algorithm, and (b) used by more than one problem." That was wrong, and the failure is
@@ -281,6 +313,8 @@ problem folders carry; §17.10 records the plan.
 
 ### §17.6a How the tier order came to be enforced
 
+Active rule: [ARCHITECTURE.md](ARCHITECTURE.md#176a-how-the-tier-order-is-enforced).
+
 The tiers were a convention the file tree implied and nothing checked, and four files under
 `DataStructures/` were reaching up into `Algorithms/` unnoticed. Three only wanted
 `AlgorithmConstants`' two integers, so that type moved down to `DataStructures/` despite its name.
@@ -289,6 +323,8 @@ test project, and none of its 188 core files referenced them.
 
 ### §17.8 One measurement changed on purpose
 
+Active rule: [ARCHITECTURE.md](ARCHITECTURE.md#178-every-arm-returns-the-whole-answer).
+
 `WordLadderIIBenchmarks` had both arms *count* shortest sequences rather than build them, to avoid
 materializing a potentially exponential result set. Once both arms were the methods
 `WordLadderIISolutionTests` proves correct, they built LeetCode's actual answer, and the harness
@@ -296,6 +332,8 @@ was changed to return it whole rather than its `.Count`, so the generic arm chec
 sequences themselves — a deliberate change in what is measured.
 
 ### §17.9 Drafts the gate corrected
+
+Active rule: [ARCHITECTURE.md](ARCHITECTURE.md#179-gate-compliance-notes-for-the-new-tiers).
 
 - `HammingSearch` first exported an `Unreachable = -1` sentinel, and `check-constant-placement` was
   right that a public constant on a search type is a smell; it returns `int?` instead.
@@ -321,6 +359,8 @@ sequences themselves — a deliberate change in what is measured.
 
 ### §17.11 The registry harness
 
+Active rule: [ARCHITECTURE.md](ARCHITECTURE.md#1711-what-every-harness-shares-leetcodes-conventions-a-project-of-their-own).
+
 For a time a second harness shape existed beside the hand-written one: a problem could add a
 `<Problem>Registration` describing its strategies, cases and benchmark workloads, and one generic
 test and one generic benchmark class ran every registered arm. It was built to carry the migration,
@@ -336,6 +376,8 @@ registration carried beyond its problem's own test were ported into that test be
 what every harness had used from it stayed, as `Conventions/`.
 
 ## §18 The coverage pass
+
+Active rule: [ARCHITECTURE.md](ARCHITECTURE.md#18-testing-policy-every-tier-tests-itself).
 
 §18 was written (a7b4bb42) with a pass that gave tiers 1–3 their direct unit tests. The repo had
 **59 `check-test-coverage` waivers** across `DataStructures/` and `Algorithms/`, most arguing that
@@ -368,6 +410,8 @@ the solution tier called the tier "complete by construction" on a claim alone, a
 `KthSmallestElementInABSTSolution` had no caller at all.
 
 ## 17.10 Migration status and decision log
+
+Active rule: [ARCHITECTURE.md](ARCHITECTURE.md#1710-migration-status).
 
 [ARCHITECTURE.md §17.10](ARCHITECTURE.md) keeps the two rules in force; the migration waves and chronological decisions below are history, not rules.
 
@@ -3807,6 +3851,8 @@ Open items:
   than the spread on identical code, and its cause is not settled.
 
 ## 17.13 Enrollment history
+
+Active rule: [ARCHITECTURE.md](ARCHITECTURE.md#1713-the-catalog-harness-generated-benchmarks-and-one-test-not-a-class-per-problem).
 
 The enrollment record below moved from ARCHITECTURE.md §17.13 on 2026-12-19; the active
 catalog-harness rules stay there.

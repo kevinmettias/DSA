@@ -10,6 +10,8 @@ Navigation: [DOCUMENTS.md](DOCUMENTS.md) · [ARCHITECTURE-REFERENCE.md](ARCHITEC
 
 ## 21.12 What the frontier measurements say (2026-12-08)
 
+Active rule: [ARCHITECTURE.md](ARCHITECTURE.md#2112-what-the-frontier-measurements-say-2026-12-08).
+
 Program S has measured the frontier in many families (§17.10's decision log carries each entry's
 figures, one pass each on this machine, so a single ratio is evidence, not proof). Read across
 families, five patterns recur; each names the entries it rests on.
@@ -51,6 +53,8 @@ families, five patterns recur; each names the entries it rests on.
 How these move with the hardware and the runtime - the eighth rung - is not yet measured.
 
 ## 21.13 What the later measurements add (runs 9 to 18, 2026-12-09)
+
+Active rule: [ARCHITECTURE.md](ARCHITECTURE.md#2113-what-the-later-measurements-add-runs-9-to-18-2026-12-09).
 
 Ten more runs measured the families §17.10's decision log added after §21.12 - disjoint sets in one array, meld,
 least-recently and least-frequently used eviction, lowest common ancestors, expiring sets, deadline schedules, and
@@ -95,6 +99,8 @@ gap.
 
 ## 21.14 Measurement standing
 
+Active rule: [ARCHITECTURE.md](ARCHITECTURE.md#2114-exact-contracts-valid-compositions-and-the-standing-of-the-measurements-the-review-of-2026-12-09).
+
 The figures in §17.10's runs 1 to 29 and in §21.12 and §21.13 are **exploratory measurements**: one BenchmarkDotNet
 pass each, some taken while tests ran, none under §21.5's two passes and A/A. They carry different weight:
 
@@ -117,6 +123,8 @@ measurement pass (owner ruling 20862446). §21.16 to §21.18 and §21.20 to §21
 passes established.
 
 ## 21.16 What reproduction says (run 30, 2026-12-10)
+
+Active rule: [ARCHITECTURE.md](ARCHITECTURE.md#2116-what-reproduction-says-run-30-2026-12-10).
 
 Run 30 is the first pass under §21.5 since the frontier work began: nine classes, chosen because a record's conclusion
 rests on them, each read twice at bdb6fa663 by `bdn-ab run -aa` - the smallest-free allocator, the generational
@@ -171,6 +179,8 @@ cache twice more at code these classes run unchanged, and settles three of the r
 
 ## 21.17 What the rungs and the use-only twins say (run 31, 2026-12-10)
 
+Active rule: [ARCHITECTURE.md](ARCHITECTURE.md#2117-what-the-rungs-and-the-use-only-twins-say-run-31-2026-12-10).
+
 Run 31 is the second pass under §21.5: twelve classes at 0da2b35e1, each read twice by `bdn-ab run -aa` on the same
 machine and load as run 30 - the three families given an intermediate rung (§17.10, "three intermediate rungs") and
 the five use-only twins (§21.15), each twin beside its build-and-use class so the two readings come from one machine
@@ -220,6 +230,8 @@ Both passes' logs are kept at `F:/build/opus/bdn-rtl/repro/pass2/`, with `bdn-ab
 
 ## 21.18 What the border twins say (run 32, 2026-12-10)
 
+Active rule: [ARCHITECTURE.md](ARCHITECTURE.md#2118-what-the-border-twins-say-run-32-2026-12-10).
+
 Run 32 is the third pass under §21.5: the two border classes' use-only twins (§17.10, "use-only twins for the two
 border classes") at 0da3b2b53, each beside its build-and-use class, each class read twice by `bdn-ab run -aa`. The
 baseline moved within 4 percent in both ancestry classes and within 6 percent in the interval build-and-use class; in
@@ -263,6 +275,8 @@ Both passes' logs are kept at `F:/build/opus/bdn-rtl/repro/pass3/`, with `bdn-ab
 
 ## 21.19 What the structures hold (retained size, 2026-12-10)
 
+Active rule: [ARCHITECTURE.md](ARCHITECTURE.md#2119-what-the-structures-hold-retained-size-2026-12-10).
+
 The `retained` verb (§17.10, "retained size as its own reading") read every field of the seven use-only twins and
 `GraphWalkBenchmarks` at e3bce4f36's benchmark code: each structure as its twin's setup builds it, the bytes it holds
 beyond the workload every arm shares. Two runs in separate processes agreed byte for byte on all 162 fields, so these
@@ -298,6 +312,8 @@ The readings are kept at `F:/build/opus/bdn-rtl/repro/retained1.tsv`, with the s
 the final code's `retained3.tsv` beside it; every figure above comes from them.
 
 ## 21.20 Where a bound lives, and the open rows read again (runs 33 and 34, 2026-12-10)
+
+Active rule: [ARCHITECTURE.md](ARCHITECTURE.md#2120-where-a-bound-lives-and-the-open-rows-read-again-runs-33-and-34-2026-12-10).
 
 Run 33 read `WindowAggregateImplementationBenchmarks` twice at ec382e53a, the commit that gave it the three arms of
 `BoundedMonotonicWindow` (§17.10, "the sliding window's compare-and-evict over bounded storage"), by `bdn-ab run -aa`
@@ -361,6 +377,8 @@ readings beside (`report4.txt`, `report5.txt`); every figure above comes from th
 (`report1.txt`, `report3.txt`).
 
 ## 21.21 The window over stacks, and what one call reaches (run 35 and the first peak readings, 2026-12-14)
+
+Active rule: [ARCHITECTURE.md](ARCHITECTURE.md#2121-the-window-over-stacks-and-what-one-call-reaches-run-35-and-the-first-peak-readings-2026-12-14).
 
 Run 35 read `WindowAggregateImplementationBenchmarks` twice at 79961de14, the commit that gave it the deque built from
 stacks as a fourth bounded storage (§17.10, "the sliding window's compare-and-evict over bounded storage"). It used
@@ -430,6 +448,8 @@ The readings are kept at `F:/build/opus/bdn-rtl/peak/peak1.tsv` and `peak2.tsv`,
 
 ## 21.22 The open rows in a third session (run 36, 2026-12-15)
 
+Active rule: [ARCHITECTURE.md](ARCHITECTURE.md#2122-the-open-rows-in-a-third-session-run-36-2026-12-15).
+
 Run 36 read `SmallestFreeAllocatorBenchmarks` and `IntervalOverlapUseBenchmarks` twice at 833fdcc1b. It used
 `bdn-ab run -aa` with nothing built or tested beside it, under §21.21's runtime. No code either class runs has changed
 since run 34: every commit since touches other families, tests or declarations. Each row §21.20 left open now has six
@@ -459,6 +479,8 @@ The logs are kept at `F:/build/opus/bdn-rtl/repro/pass7/`, with `bdn-ab report`'
 figure above comes from that report and from §21.20's.
 
 ## 21.23 Generated-code inspection of the right-to-left readings and the representation matrix (2026-12-19)
+
+Active rule: [ARCHITECTURE.md](ARCHITECTURE.md#2123-generated-code-inspection-of-the-right-to-left-readings-and-the-representation-matrix-2026-12-19).
 
 The `inlining` verb (§19.8) was run at `54d777ee4` on a Release build over the right-to-left right-side arms and the
 binary-tree representation matrix, reading the JIT's inlining decisions rather than timings:
@@ -531,6 +553,8 @@ This is generated-code evidence for the arms, not a timing measurement. The repr
 (P3.4-1) remains deferred in the ledger.
 
 ## 21.24 Generated-code inspection of the right-to-left construction arms, the window storages and the composed caches (2026-12-19)
+
+Active rule: [ARCHITECTURE.md](ARCHITECTURE.md#2124-generated-code-inspection-of-the-right-to-left-construction-arms-the-window-storages-and-the-composed-caches-2026-12-19).
 
 The `inlining` verb (§19.8) was run on a rebuilt Release build over three groups the memory and timing readings
 single out (the review's finding 7.2): the right-to-left tree construction arms, the sliding-window storages and the

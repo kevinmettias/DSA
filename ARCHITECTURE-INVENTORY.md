@@ -7,6 +7,8 @@ Navigation: [DOCUMENTS.md](DOCUMENTS.md) · [ARCHITECTURE-REFERENCE.md](ARCHITEC
 
 ## 13.3 DataStructures folders and types
 
+Active rule: [ARCHITECTURE.md](ARCHITECTURE.md#133-where-everything-lives-now).
+
 | Folder | Holds |
 | --- | --- |
 | (root) | `AlgorithmConstants`, `ArrayGrowth`, `RangeBounds` — constants and checks read by more than one structure, at the lowest tier that reads them (§17.6a); `RepresentsAttribute`, the declaration a witness makes of the structure it presents (§21.4) |
@@ -67,6 +69,8 @@ Navigation: [DOCUMENTS.md](DOCUMENTS.md) · [ARCHITECTURE-REFERENCE.md](ARCHITEC
 
 ## 13.3 Algorithms folders and types
 
+Active rule: [ARCHITECTURE.md](ARCHITECTURE.md#133-where-everything-lives-now).
+
 | Utility | Files | Topology/strategy tier |
 | --- | --- | --- |
 | `Geometry/` | `ConvexHull`, `PlacementReadings` | flat — points in the plane have no topology to be generic over; tier 2 because it composes `Sequences/Sorting/MergeSort`, the reasoning that put `HammingDistances` in `Algorithms/` (§17.6); `PlacementReadings`, LC 3025's empty placements over any `IPointRectangleCounts` (program S) |
@@ -114,6 +118,8 @@ Navigation: [DOCUMENTS.md](DOCUMENTS.md) · [ARCHITECTURE-REFERENCE.md](ARCHITEC
 
 ## 13.3 Mechanisms folders and types
 
+Active rule: [ARCHITECTURE.md](ARCHITECTURE.md#133-where-everything-lives-now).
+
 | Folder | Holds |
 | --- | --- |
 | `Allocation/` | `SegmentPool`, `PoolSegment` — variable-length workspaces rented from one caller-provided buffer, the free space managed by an `IContiguousAllocator` type argument (its first consumer: first-fit or best-fit); the pool tracks live segments, so a stale or invented segment is refused rather than aliasing another renter's memory; `SmallestFreeAllocator` — hands out the smallest whole number not currently held, from a first one upward, and takes back the ones it holds; LC 1845's seats, LC 2336's infinite set; implements `ISmallestFreeAllocator` over the numbers from its first through `int.MaxValue`; `ISmallestFreeAllocator`, `IFirstFitContiguousAllocator`, `IBestFitContiguousAllocator` — the refinements that name the selection rule a consumer or law suite relies on: the least free identity, the earliest free run long enough, the shortest such run (the review of 2026-12-09, §21.14); `QueueSmallestFreeAllocator`, `OrderedSmallestFreeAllocator`, `ScanSmallestFreeAllocator`, `AllocationReadings` — the same rule with its released numbers in any minimum-first priority queue or any removable ordered set, the scanned flags as its problem-minimal arm, and the seat-manager replay they are measured under (program S); `CellScanContiguousAllocator`, `SizeIndexedBestFitAllocator`, `ContiguousReadings` — first-fit by a scan of one flag per identity, best-fit with the free runs indexed by size in any order-statistic set and merged by boundary tags, and the memory replay they are measured under (program S); `FreeListAllocator` — the most recently released identity first and fresh ones from 0 upward, stating `IAllocator` alone because its choice is not the least free; under `GenerationalArena` it is `FreeListArena`'s rule composed (the review of 2026-12-09); `IAllocator`, `BoundedAllocator`, `IContiguousAllocator`, `FirstFitContiguousAllocator`, `BestFitContiguousAllocator` — the allocation family's relations: the smallest free identity of a fixed pool, refusing once every identity is held; and runs of consecutive identities with exact release and neighbour coalescing, the two selection strategies taking different runs for one call sequence (the architecture review of 2026-12-04) |
@@ -124,6 +130,8 @@ Navigation: [DOCUMENTS.md](DOCUMENTS.md) · [ARCHITECTURE-REFERENCE.md](ARCHITEC
 | `Timed/` | `QueueExpirySet`, the expiring set over any deadline queue (program S); `IExpiringSet`, `ExpiringSet`, `TtlSet` — the expiration family's set relation and its two configurations: the FIFO of lives (LC 1797's authentication manager) and the deadline-queue TTL map over the cache's machinery; since program S, `OrderedExpirySet`, lives in any ordered set, and `ScanExpiringSet`, a scanned list, with `ExpiryReadings` and `ExpiryCommand`, the contract's consumer, and `TimedConstants`, the shared time-backwards refusal; `PriorityDeadlineQueue`, the deadline entries in any priority queue, and `ScanDeadlineQueue`, a scanned list, with `DeadlineReadings`, the deadline contract's consumer; `IDeadlineQueue`, `DeadlineQueue`, `BucketedDeadlineQueue`, `DeadlineEntry`, `DeadlineOrder` — the deadline family's two configurations: arbitrary per-item deadlines on a priority queue, earliest due first with the scheduling sequence breaking ties, and a bounded-horizon ring of buckets with amortized constant-time scheduling and taking, beside `ExpiringSet`'s FIFO form; `TimedEntries` (internal) — the expiration family's shared machinery behind `TtlCache` and `IdleCache`: the hash map for values, one deadline per life, and the saturated expiry, stale-life skip and purge written once, the explicit `Purge` exposing it on demand; the two caches differ only in which read renews (the architecture review of 2026-12-04, its Mechanisms family); `LeaseSet` — one holder per key for a fixed lease length, renewable while held and releasable early, composed over the TTL cache (the architecture review of 2026-12-04, its Mechanisms family) |
 
 ## 13.3 Domain folders and types
+
+Active rule: [ARCHITECTURE.md](ARCHITECTURE.md#133-where-everything-lives-now).
 
 | Folder | Holds |
 | --- | --- |
@@ -185,6 +193,8 @@ Navigation: [DOCUMENTS.md](DOCUMENTS.md) · [ARCHITECTURE-REFERENCE.md](ARCHITEC
 | `Science/Time/Calendars/` | `ICalendar`, `Calendar<TCalendar>`, `GregorianCalendar`, `JulianCalendar`, `CalendarMonth`, `CalendarMonths`, `CalendarDate`, `RataDie` — the Julian family of calendars: one leap rule of three cycles held as constants on struct witnesses, the Gregorian's 4, 100 and 400 and the Julian's 4, 100 and 100, and the twelve months' lengths. From them come leap years, month and year lengths, a date's day of the year, its day on the rata die count every calendar shares, the days between two dates and the weekday. No solution reads them yet |
 
 ## 17.6 Domain models
+
+Active rule: [ARCHITECTURE.md](ARCHITECTURE.md#176-tier-3-what-a-problem-says-about-its-world).
 
 | Folder | Holds | What it fixes |
 | --- | --- | --- |

@@ -997,133 +997,133 @@
         },
         {
           "text": "\u00A75 Retrofitted first, then run forward",
-          "line": 27,
+          "line": 29,
           "anchor": "5-retrofitted-first-then-run-forward",
           "section": "5"
         },
         {
           "text": "\u00A76 The first gate pass over \u0060Collections/**\u0060",
-          "line": 35,
+          "line": 39,
           "anchor": "6-the-first-gate-pass-over-collections",
           "section": "6"
         },
         {
           "text": "\u00A77 Three asymmetries, fixed",
-          "line": 52,
+          "line": 58,
           "anchor": "7-three-asymmetries-fixed",
           "section": "7"
         },
         {
           "text": "\u00A79 \u0060BinarySearch\u0060",
-          "line": 69,
+          "line": 77,
           "anchor": "9-binarysearch",
           "section": "9"
         },
         {
           "text": "\u00A710 \u0060DisjointSet\u0060",
-          "line": 80,
+          "line": 90,
           "anchor": "10-disjointset",
           "section": "10"
         },
         {
           "text": "\u00A711.1 The sorting domain\u0027s own contract, before the fold",
-          "line": 92,
+          "line": 104,
           "anchor": "111-the-sorting-domains-own-contract-before-the-fold",
           "section": "11.1"
         },
         {
           "text": "\u00A711.4 Element algebras, before the chain",
-          "line": 107,
+          "line": 121,
           "anchor": "114-element-algebras-before-the-chain",
           "section": "11.4"
         },
         {
           "text": "\u00A712 \u0060DepthFirstSearch\u0060, and the third answer",
-          "line": 120,
+          "line": 136,
           "anchor": "12-depthfirstsearch-and-the-third-answer",
           "section": "12"
         },
         {
           "text": "\u00A713 Physical layout: seven reorgs",
-          "line": 134,
+          "line": 152,
           "anchor": "13-physical-layout-seven-reorgs",
           "section": "13"
         },
         {
           "text": "\u00A713.4 \u0060suppressions.json\u0060",
-          "line": 183,
+          "line": 203,
           "anchor": "134-suppressionsjson",
           "section": "13.4"
         },
         {
           "text": "\u00A714 The order the decompositions were done in",
-          "line": 192,
+          "line": 214,
           "anchor": "14-the-order-the-decompositions-were-done-in",
           "section": "14"
         },
         {
           "text": "\u00A715 and \u00A716 Naming and failure reporting",
-          "line": 200,
+          "line": 224,
           "anchor": "15-and-16-naming-and-failure-reporting",
           "section": "15"
         },
         {
           "text": "\u00A717 The tiers above the library",
-          "line": 213,
+          "line": 239,
           "anchor": "17-the-tiers-above-the-library",
           "section": "17"
         },
         {
           "text": "\u00A717.1 What the solution tier was built to undo",
-          "line": 218,
+          "line": 246,
           "anchor": "171-what-the-solution-tier-was-built-to-undo",
           "section": "17.1"
         },
         {
           "text": "\u00A717.6 The criterion that first got \u0060Domain/\u0060 wrong",
-          "line": 242,
+          "line": 272,
           "anchor": "176-the-criterion-that-first-got-domain-wrong",
           "section": "17.6"
         },
         {
           "text": "\u00A717.6a How the tier order came to be enforced",
-          "line": 282,
+          "line": 314,
           "anchor": "176a-how-the-tier-order-came-to-be-enforced",
           "section": "17.6a"
         },
         {
           "text": "\u00A717.8 One measurement changed on purpose",
-          "line": 290,
+          "line": 324,
           "anchor": "178-one-measurement-changed-on-purpose",
           "section": "17.8"
         },
         {
           "text": "\u00A717.9 Drafts the gate corrected",
-          "line": 298,
+          "line": 334,
           "anchor": "179-drafts-the-gate-corrected",
           "section": "17.9"
         },
         {
           "text": "\u00A717.11 The registry harness",
-          "line": 322,
+          "line": 360,
           "anchor": "1711-the-registry-harness",
           "section": "17.11"
         },
         {
           "text": "\u00A718 The coverage pass",
-          "line": 338,
+          "line": 378,
           "anchor": "18-the-coverage-pass",
           "section": "18"
         },
         {
           "text": "17.10 Migration status and decision log",
-          "line": 370,
+          "line": 412,
           "anchor": "1710-migration-status-and-decision-log",
           "section": "17.10"
         },
         {
           "text": "17.13 Enrollment history",
-          "line": 3809,
+          "line": 3853,
           "anchor": "1713-enrollment-history",
           "section": "17.13"
         }
@@ -1142,67 +1142,67 @@
         },
         {
           "text": "21.13 What the later measurements add (runs 9 to 18, 2026-12-09)",
-          "line": 53,
+          "line": 55,
           "anchor": "2113-what-the-later-measurements-add-runs-9-to-18-2026-12-09",
           "section": "21.13"
         },
         {
           "text": "21.14 Measurement standing",
-          "line": 96,
+          "line": 100,
           "anchor": "2114-measurement-standing",
           "section": "21.14"
         },
         {
           "text": "21.16 What reproduction says (run 30, 2026-12-10)",
-          "line": 119,
+          "line": 125,
           "anchor": "2116-what-reproduction-says-run-30-2026-12-10",
           "section": "21.16"
         },
         {
           "text": "21.17 What the rungs and the use-only twins say (run 31, 2026-12-10)",
-          "line": 172,
+          "line": 180,
           "anchor": "2117-what-the-rungs-and-the-use-only-twins-say-run-31-2026-12-10",
           "section": "21.17"
         },
         {
           "text": "21.18 What the border twins say (run 32, 2026-12-10)",
-          "line": 221,
+          "line": 231,
           "anchor": "2118-what-the-border-twins-say-run-32-2026-12-10",
           "section": "21.18"
         },
         {
           "text": "21.19 What the structures hold (retained size, 2026-12-10)",
-          "line": 264,
+          "line": 276,
           "anchor": "2119-what-the-structures-hold-retained-size-2026-12-10",
           "section": "21.19"
         },
         {
           "text": "21.20 Where a bound lives, and the open rows read again (runs 33 and 34, 2026-12-10)",
-          "line": 300,
+          "line": 314,
           "anchor": "2120-where-a-bound-lives-and-the-open-rows-read-again-runs-33-and-34-2026-12-10",
           "section": "21.20"
         },
         {
           "text": "21.21 The window over stacks, and what one call reaches (run 35 and the first peak readings, 2026-12-14)",
-          "line": 363,
+          "line": 379,
           "anchor": "2121-the-window-over-stacks-and-what-one-call-reaches-run-35-and-the-first-peak-readings-2026-12-14",
           "section": "21.21"
         },
         {
           "text": "21.22 The open rows in a third session (run 36, 2026-12-15)",
-          "line": 431,
+          "line": 449,
           "anchor": "2122-the-open-rows-in-a-third-session-run-36-2026-12-15",
           "section": "21.22"
         },
         {
           "text": "21.23 Generated-code inspection of the right-to-left readings and the representation matrix (2026-12-19)",
-          "line": 461,
+          "line": 481,
           "anchor": "2123-generated-code-inspection-of-the-right-to-left-readings-and-the-representation-matrix-2026-12-19",
           "section": "21.23"
         },
         {
           "text": "21.24 Generated-code inspection of the right-to-left construction arms, the window storages and the composed caches (2026-12-19)",
-          "line": 533,
+          "line": 555,
           "anchor": "2124-generated-code-inspection-of-the-right-to-left-construction-arms-the-window-storages-and-the-composed-caches-2026-12-19",
           "section": "21.24"
         }
@@ -1221,37 +1221,37 @@
         },
         {
           "text": "13.8 Whether a trie gets a witness is a Representation question",
-          "line": 224,
+          "line": 226,
           "anchor": "138-whether-a-trie-gets-a-witness-is-a-representation-question",
           "section": "13.8"
         },
         {
           "text": "13.9 The two-part witness test, and \u0060BitTrie\u0060",
-          "line": 432,
+          "line": 436,
           "anchor": "139-the-two-part-witness-test-and-bittrie",
           "section": "13.9"
         },
         {
           "text": "13.10 One segment tree: the range action is a witness",
-          "line": 617,
+          "line": 623,
           "anchor": "1310-one-segment-tree-the-range-action-is-a-witness",
           "section": "13.10"
         },
         {
           "text": "13.11 One linked node: the forward link is the template\u0027s, a configuration adds its own",
-          "line": 717,
+          "line": 725,
           "anchor": "1311-one-linked-node-the-forward-link-is-the-templates-a-configuration-adds-its-own",
           "section": "13.11"
         },
         {
           "text": "13.12 Substring indexes: one contract, split by what each structure answers",
-          "line": 807,
+          "line": 817,
           "anchor": "1312-substring-indexes-one-contract-split-by-what-each-structure-answers",
           "section": "13.12"
         },
         {
           "text": "13.13 One Fenwick tree: range updates are the point tree over a product group",
-          "line": 920,
+          "line": 932,
           "anchor": "1313-one-fenwick-tree-range-updates-are-the-point-tree-over-a-product-group",
           "section": "13.13"
         }
@@ -1270,235 +1270,235 @@
         },
         {
           "text": "4.1 The other containers",
-          "line": 65,
+          "line": 67,
           "anchor": "41-the-other-containers",
           "section": "4.1"
         },
         {
           "text": "9. Worked example: \u0060Algorithms/Sequences/Searching/BinarySearch\u0060",
-          "line": 97,
+          "line": 101,
           "anchor": "9-worked-example-algorithmssequencessearchingbinarysearch",
           "section": "9"
         },
         {
           "text": "9.1 Why sortedness is a law, not a Topology witness",
-          "line": 112,
+          "line": 118,
           "anchor": "91-why-sortedness-is-a-law-not-a-topology-witness",
           "section": "9.1"
         },
         {
           "text": "9.2 Why the comparer stays a runtime object, not a witness",
-          "line": 127,
+          "line": 135,
           "anchor": "92-why-the-comparer-stays-a-runtime-object-not-a-witness",
           "section": "9.2"
         },
         {
           "text": "9.3 Stating the O(1) assumption three times, not once",
-          "line": 146,
+          "line": 156,
           "anchor": "93-stating-the-o1-assumption-three-times-not-once",
           "section": "9.3"
         },
         {
           "text": "9.4 A second Representation, earned on day one",
-          "line": 159,
+          "line": 171,
           "anchor": "94-a-second-representation-earned-on-day-one",
           "section": "9.4"
         },
         {
           "text": "9.5 Array overloads: the witness picked for the caller",
-          "line": 182,
+          "line": 196,
           "anchor": "95-array-overloads-the-witness-picked-for-the-caller",
           "section": "9.5"
         },
         {
           "text": "9.6 Binary search on the answer is a rule over an interval, not a sequence",
-          "line": 196,
+          "line": 212,
           "anchor": "96-binary-search-on-the-answer-is-a-rule-over-an-interval-not-a-sequence",
           "section": "9.6"
         },
         {
           "text": "10. Worked example: \u0060DataStructures/Graphs/Dags/Trees/Forests\u0060",
-          "line": 214,
+          "line": 232,
           "anchor": "10-worked-example-datastructuresgraphsdagstreesforests",
           "section": "10"
         },
         {
           "text": "10.1 Why the linking policy is a Complexity law, not a Topology witness",
-          "line": 227,
+          "line": 247,
           "anchor": "101-why-the-linking-policy-is-a-complexity-law-not-a-topology-witness",
           "section": "10.1"
         },
         {
           "text": "10.2 Why the partition itself needs no Topology witness at all",
-          "line": 256,
+          "line": 278,
           "anchor": "102-why-the-partition-itself-needs-no-topology-witness-at-all",
           "section": "10.2"
         },
         {
           "text": "10.3 A non-generic type named like its folder, and the C# wrinkle that comes with it",
-          "line": 268,
+          "line": 292,
           "anchor": "103-a-non-generic-type-named-like-its-folder-and-the-c-wrinkle-that-comes-with-it",
           "section": "10.3"
         },
         {
           "text": "10.4 Dense-int-indexed, with a keyed wrapper beside it",
-          "line": 285,
+          "line": 311,
           "anchor": "104-dense-int-indexed-with-a-keyed-wrapper-beside-it",
           "section": "10.4"
         },
         {
           "text": "11. Worked example: \u0060Algorithms/Sequences/Sorting/MergeSort\u0060",
-          "line": 300,
+          "line": 328,
           "anchor": "11-worked-example-algorithmssequencessortingmergesort",
           "section": "11"
         },
         {
           "text": "11.1 One contract per capability: the sorting domain\u0027s refinement was folded",
-          "line": 313,
+          "line": 343,
           "anchor": "111-one-contract-per-capability-the-sorting-domains-refinement-was-folded",
           "section": "11.1"
         },
         {
           "text": "11.2 A law a read-only contract never had to state",
-          "line": 327,
+          "line": 359,
           "anchor": "112-a-law-a-read-only-contract-never-had-to-state",
           "section": "11.2"
         },
         {
           "text": "11.3 No \u0060SearchRange\u0060-style mutable cursor, and no witness for the comparer",
-          "line": 340,
+          "line": 374,
           "anchor": "113-no-searchrange-style-mutable-cursor-and-no-witness-for-the-comparer",
           "section": "11.3"
         },
         {
           "text": "11.4 Element algebras: one chain across three structures, and why \u00A711.1 does not split it",
-          "line": 360,
+          "line": 396,
           "anchor": "114-element-algebras-one-chain-across-three-structures-and-why-111-does-not-split-it",
           "section": "11.4"
         },
         {
           "text": "12. Worked example: \u0060Algorithms/Graphs/Traversal/DepthFirst/DepthFirstSearch\u0060",
-          "line": 421,
+          "line": 459,
           "anchor": "12-worked-example-algorithmsgraphstraversaldepthfirstdepthfirstsearch",
           "section": "12"
         },
         {
           "text": "12.1 Why the successor relation is a runtime object, not a witness",
-          "line": 432,
+          "line": 472,
           "anchor": "121-why-the-successor-relation-is-a-runtime-object-not-a-witness",
           "section": "12.1"
         },
         {
           "text": "12.2 No Representation axis at all \u2014 the mirror image of \u0060DynamicArray\u0060",
-          "line": 448,
+          "line": 490,
           "anchor": "122-no-representation-axis-at-all--the-mirror-image-of-dynamicarray",
           "section": "12.2"
         },
         {
           "text": "12.3 \u0060notnull\u0060, deliberately not \u0060class\u0060 \u2014 and the precondition this algorithm can\u0027t check",
-          "line": 461,
+          "line": 505,
           "anchor": "123-notnull-deliberately-not-class--and-the-precondition-this-algorithm-cant-check",
           "section": "12.3"
         },
         {
           "text": "12.4 A third answer: instance members on a struct type parameter",
-          "line": 473,
+          "line": 519,
           "anchor": "124-a-third-answer-instance-members-on-a-struct-type-parameter",
           "section": "12.4"
         },
         {
           "text": "14. Worked example: the three Storage/Operations decompositions",
-          "line": 514,
+          "line": 562,
           "anchor": "14-worked-example-the-three-storageoperations-decompositions",
           "section": "14"
         },
         {
           "text": "14.1 \u0060ContiguousGroupBuffer\u0060",
-          "line": 525,
+          "line": 575,
           "anchor": "141-contiguousgroupbuffer",
           "section": "14.1"
         },
         {
           "text": "14.2 \u0060HashMap\u0060",
-          "line": 535,
+          "line": 587,
           "anchor": "142-hashmap",
           "section": "14.2"
         },
         {
           "text": "14.3 \u0060DynamicArray\u0060",
-          "line": 566,
+          "line": 620,
           "anchor": "143-dynamicarray",
           "section": "14.3"
         },
         {
           "text": "15. Worked example: \u0060Algorithms/Graphs/TopologicalSort\u0060",
-          "line": 577,
+          "line": 633,
           "anchor": "15-worked-example-algorithmsgraphstopologicalsort",
           "section": "15"
         },
         {
           "text": "15.1 A precondition on the input\u0027s completeness, and its asymmetric failure",
-          "line": 594,
+          "line": 652,
           "anchor": "151-a-precondition-on-the-inputs-completeness-and-its-asymmetric-failure",
           "section": "15.1"
         },
         {
           "text": "15.2 Free cycle detection, unlike \u0060CheckedFold\u0060\u0027s recursion-path set",
-          "line": 614,
+          "line": 674,
           "anchor": "152-free-cycle-detection-unlike-checkedfolds-recursion-path-set",
           "section": "15.2"
         },
         {
           "text": "15.3 When an \u0060Algorithms/\u0060 folder and its class share a name",
-          "line": 624,
+          "line": 686,
           "anchor": "153-when-an-algorithms-folder-and-its-class-share-a-name",
           "section": "15.3"
         },
         {
           "text": "16. Worked example: \u0060BellmanFord\u0060 and \u0060AllPairsShortestPaths\u0060",
-          "line": 645,
+          "line": 709,
           "anchor": "16-worked-example-bellmanford-and-allpairsshortestpaths",
           "section": "16"
         },
         {
           "text": "16.1 Same contracts, no shared engine \u2014 why \u0060BellmanFord\u0060 isn\u0027t a third \u0060ShortestPath\u0060 method",
-          "line": 659,
+          "line": 725,
           "anchor": "161-same-contracts-no-shared-engine--why-bellmanford-isnt-a-third-shortestpath-method",
           "section": "16.1"
         },
         {
           "text": "16.2 \u0060BellmanFord\u0060: eponymous where \u00A715.3\u0027s principle runs out of a better answer",
-          "line": 671,
+          "line": 739,
           "anchor": "162-bellmanford-eponymous-where-153s-principle-runs-out-of-a-better-answer",
           "section": "16.2"
         },
         {
           "text": "16.3 \u0060AllPairsShortestPaths.FloydWarshall\u0060... except the method isn\u0027t eponymous either",
-          "line": 683,
+          "line": 753,
           "anchor": "163-allpairsshortestpathsfloydwarshall-except-the-method-isnt-eponymous-either",
           "section": "16.3"
         },
         {
           "text": "16.4 The dense matrix is Operations-internal scratch state, not a second Representation",
-          "line": 697,
+          "line": 769,
           "anchor": "164-the-dense-matrix-is-operations-internal-scratch-state-not-a-second-representation",
           "section": "16.4"
         },
         {
           "text": "16.5 The index map stays a plain \u0060Dictionary\u0060, not \u0060KeyedDisjointSet\u0060\u0027s \u0060HashMap\u0060",
-          "line": 708,
+          "line": 782,
           "anchor": "165-the-index-map-stays-a-plain-dictionary-not-keyeddisjointsets-hashmap",
           "section": "16.5"
         },
         {
           "text": "16.6 The \u0060MaxValue\u0060 sentinel: an overflow guard inside, a reserved weight outside",
-          "line": 720,
+          "line": 796,
           "anchor": "166-the-maxvalue-sentinel-an-overflow-guard-inside-a-reserved-weight-outside",
           "section": "16.6"
         },
         {
           "text": "20. Worked example: the queue family, configurations of one buffer",
-          "line": 737,
+          "line": 815,
           "anchor": "20-worked-example-the-queue-family-configurations-of-one-buffer",
           "section": "20"
         }
@@ -1517,25 +1517,25 @@
         },
         {
           "text": "13.3 Algorithms folders and types",
-          "line": 68,
+          "line": 70,
           "anchor": "133-algorithms-folders-and-types",
           "section": "13.3"
         },
         {
           "text": "13.3 Mechanisms folders and types",
-          "line": 115,
+          "line": 119,
           "anchor": "133-mechanisms-folders-and-types",
           "section": "13.3"
         },
         {
           "text": "13.3 Domain folders and types",
-          "line": 126,
+          "line": 132,
           "anchor": "133-domain-folders-and-types",
           "section": "13.3"
         },
         {
           "text": "17.6 Domain models",
-          "line": 187,
+          "line": 195,
           "anchor": "176-domain-models",
           "section": "17.6"
         }
@@ -4215,7 +4215,7 @@
       "path": "ARCHITECTURE-EXAMPLES.md",
       "role": "Worked examples",
       "text": "4.1 The other containers",
-      "line": 65,
+      "line": 67,
       "anchor": "41-the-other-containers"
     },
     {
@@ -4231,7 +4231,7 @@
       "path": "ARCHITECTURE-HISTORY.md",
       "role": "History",
       "text": "\u00A75 Retrofitted first, then run forward",
-      "line": 27,
+      "line": 29,
       "anchor": "5-retrofitted-first-then-run-forward"
     },
     {
@@ -4247,7 +4247,7 @@
       "path": "ARCHITECTURE-HISTORY.md",
       "role": "History",
       "text": "\u00A76 The first gate pass over \u0060Collections/**\u0060",
-      "line": 35,
+      "line": 39,
       "anchor": "6-the-first-gate-pass-over-collections"
     },
     {
@@ -4263,7 +4263,7 @@
       "path": "ARCHITECTURE-HISTORY.md",
       "role": "History",
       "text": "\u00A77 Three asymmetries, fixed",
-      "line": 52,
+      "line": 58,
       "anchor": "7-three-asymmetries-fixed"
     },
     {
@@ -4287,7 +4287,7 @@
       "path": "ARCHITECTURE-EXAMPLES.md",
       "role": "Worked examples",
       "text": "9. Worked example: \u0060Algorithms/Sequences/Searching/BinarySearch\u0060",
-      "line": 97,
+      "line": 101,
       "anchor": "9-worked-example-algorithmssequencessearchingbinarysearch"
     },
     {
@@ -4295,7 +4295,7 @@
       "path": "ARCHITECTURE-HISTORY.md",
       "role": "History",
       "text": "\u00A79 \u0060BinarySearch\u0060",
-      "line": 69,
+      "line": 77,
       "anchor": "9-binarysearch"
     },
     {
@@ -4311,7 +4311,7 @@
       "path": "ARCHITECTURE-EXAMPLES.md",
       "role": "Worked examples",
       "text": "9.1 Why sortedness is a law, not a Topology witness",
-      "line": 112,
+      "line": 118,
       "anchor": "91-why-sortedness-is-a-law-not-a-topology-witness"
     },
     {
@@ -4327,7 +4327,7 @@
       "path": "ARCHITECTURE-EXAMPLES.md",
       "role": "Worked examples",
       "text": "9.2 Why the comparer stays a runtime object, not a witness",
-      "line": 127,
+      "line": 135,
       "anchor": "92-why-the-comparer-stays-a-runtime-object-not-a-witness"
     },
     {
@@ -4343,7 +4343,7 @@
       "path": "ARCHITECTURE-EXAMPLES.md",
       "role": "Worked examples",
       "text": "9.3 Stating the O(1) assumption three times, not once",
-      "line": 146,
+      "line": 156,
       "anchor": "93-stating-the-o1-assumption-three-times-not-once"
     },
     {
@@ -4359,7 +4359,7 @@
       "path": "ARCHITECTURE-EXAMPLES.md",
       "role": "Worked examples",
       "text": "9.4 A second Representation, earned on day one",
-      "line": 159,
+      "line": 171,
       "anchor": "94-a-second-representation-earned-on-day-one"
     },
     {
@@ -4375,7 +4375,7 @@
       "path": "ARCHITECTURE-EXAMPLES.md",
       "role": "Worked examples",
       "text": "9.5 Array overloads: the witness picked for the caller",
-      "line": 182,
+      "line": 196,
       "anchor": "95-array-overloads-the-witness-picked-for-the-caller"
     },
     {
@@ -4391,7 +4391,7 @@
       "path": "ARCHITECTURE-EXAMPLES.md",
       "role": "Worked examples",
       "text": "9.6 Binary search on the answer is a rule over an interval, not a sequence",
-      "line": 196,
+      "line": 212,
       "anchor": "96-binary-search-on-the-answer-is-a-rule-over-an-interval-not-a-sequence"
     },
     {
@@ -4407,7 +4407,7 @@
       "path": "ARCHITECTURE-EXAMPLES.md",
       "role": "Worked examples",
       "text": "10. Worked example: \u0060DataStructures/Graphs/Dags/Trees/Forests\u0060",
-      "line": 214,
+      "line": 232,
       "anchor": "10-worked-example-datastructuresgraphsdagstreesforests"
     },
     {
@@ -4415,7 +4415,7 @@
       "path": "ARCHITECTURE-HISTORY.md",
       "role": "History",
       "text": "\u00A710 \u0060DisjointSet\u0060",
-      "line": 80,
+      "line": 90,
       "anchor": "10-disjointset"
     },
     {
@@ -4431,7 +4431,7 @@
       "path": "ARCHITECTURE-EXAMPLES.md",
       "role": "Worked examples",
       "text": "10.1 Why the linking policy is a Complexity law, not a Topology witness",
-      "line": 227,
+      "line": 247,
       "anchor": "101-why-the-linking-policy-is-a-complexity-law-not-a-topology-witness"
     },
     {
@@ -4447,7 +4447,7 @@
       "path": "ARCHITECTURE-EXAMPLES.md",
       "role": "Worked examples",
       "text": "10.2 Why the partition itself needs no Topology witness at all",
-      "line": 256,
+      "line": 278,
       "anchor": "102-why-the-partition-itself-needs-no-topology-witness-at-all"
     },
     {
@@ -4463,7 +4463,7 @@
       "path": "ARCHITECTURE-EXAMPLES.md",
       "role": "Worked examples",
       "text": "10.3 A non-generic type named like its folder, and the C# wrinkle that comes with it",
-      "line": 268,
+      "line": 292,
       "anchor": "103-a-non-generic-type-named-like-its-folder-and-the-c-wrinkle-that-comes-with-it"
     },
     {
@@ -4479,7 +4479,7 @@
       "path": "ARCHITECTURE-EXAMPLES.md",
       "role": "Worked examples",
       "text": "10.4 Dense-int-indexed, with a keyed wrapper beside it",
-      "line": 285,
+      "line": 311,
       "anchor": "104-dense-int-indexed-with-a-keyed-wrapper-beside-it"
     },
     {
@@ -4495,7 +4495,7 @@
       "path": "ARCHITECTURE-EXAMPLES.md",
       "role": "Worked examples",
       "text": "11. Worked example: \u0060Algorithms/Sequences/Sorting/MergeSort\u0060",
-      "line": 300,
+      "line": 328,
       "anchor": "11-worked-example-algorithmssequencessortingmergesort"
     },
     {
@@ -4511,7 +4511,7 @@
       "path": "ARCHITECTURE-EXAMPLES.md",
       "role": "Worked examples",
       "text": "11.1 One contract per capability: the sorting domain\u0027s refinement was folded",
-      "line": 313,
+      "line": 343,
       "anchor": "111-one-contract-per-capability-the-sorting-domains-refinement-was-folded"
     },
     {
@@ -4519,7 +4519,7 @@
       "path": "ARCHITECTURE-HISTORY.md",
       "role": "History",
       "text": "\u00A711.1 The sorting domain\u0027s own contract, before the fold",
-      "line": 92,
+      "line": 104,
       "anchor": "111-the-sorting-domains-own-contract-before-the-fold"
     },
     {
@@ -4535,7 +4535,7 @@
       "path": "ARCHITECTURE-EXAMPLES.md",
       "role": "Worked examples",
       "text": "11.2 A law a read-only contract never had to state",
-      "line": 327,
+      "line": 359,
       "anchor": "112-a-law-a-read-only-contract-never-had-to-state"
     },
     {
@@ -4551,7 +4551,7 @@
       "path": "ARCHITECTURE-EXAMPLES.md",
       "role": "Worked examples",
       "text": "11.3 No \u0060SearchRange\u0060-style mutable cursor, and no witness for the comparer",
-      "line": 340,
+      "line": 374,
       "anchor": "113-no-searchrange-style-mutable-cursor-and-no-witness-for-the-comparer"
     },
     {
@@ -4567,7 +4567,7 @@
       "path": "ARCHITECTURE-EXAMPLES.md",
       "role": "Worked examples",
       "text": "11.4 Element algebras: one chain across three structures, and why \u00A711.1 does not split it",
-      "line": 360,
+      "line": 396,
       "anchor": "114-element-algebras-one-chain-across-three-structures-and-why-111-does-not-split-it"
     },
     {
@@ -4575,7 +4575,7 @@
       "path": "ARCHITECTURE-HISTORY.md",
       "role": "History",
       "text": "\u00A711.4 Element algebras, before the chain",
-      "line": 107,
+      "line": 121,
       "anchor": "114-element-algebras-before-the-chain"
     },
     {
@@ -4591,7 +4591,7 @@
       "path": "ARCHITECTURE-EXAMPLES.md",
       "role": "Worked examples",
       "text": "12. Worked example: \u0060Algorithms/Graphs/Traversal/DepthFirst/DepthFirstSearch\u0060",
-      "line": 421,
+      "line": 459,
       "anchor": "12-worked-example-algorithmsgraphstraversaldepthfirstdepthfirstsearch"
     },
     {
@@ -4599,7 +4599,7 @@
       "path": "ARCHITECTURE-HISTORY.md",
       "role": "History",
       "text": "\u00A712 \u0060DepthFirstSearch\u0060, and the third answer",
-      "line": 120,
+      "line": 136,
       "anchor": "12-depthfirstsearch-and-the-third-answer"
     },
     {
@@ -4615,7 +4615,7 @@
       "path": "ARCHITECTURE-EXAMPLES.md",
       "role": "Worked examples",
       "text": "12.1 Why the successor relation is a runtime object, not a witness",
-      "line": 432,
+      "line": 472,
       "anchor": "121-why-the-successor-relation-is-a-runtime-object-not-a-witness"
     },
     {
@@ -4631,7 +4631,7 @@
       "path": "ARCHITECTURE-EXAMPLES.md",
       "role": "Worked examples",
       "text": "12.2 No Representation axis at all \u2014 the mirror image of \u0060DynamicArray\u0060",
-      "line": 448,
+      "line": 490,
       "anchor": "122-no-representation-axis-at-all--the-mirror-image-of-dynamicarray"
     },
     {
@@ -4647,7 +4647,7 @@
       "path": "ARCHITECTURE-EXAMPLES.md",
       "role": "Worked examples",
       "text": "12.3 \u0060notnull\u0060, deliberately not \u0060class\u0060 \u2014 and the precondition this algorithm can\u0027t check",
-      "line": 461,
+      "line": 505,
       "anchor": "123-notnull-deliberately-not-class--and-the-precondition-this-algorithm-cant-check"
     },
     {
@@ -4663,7 +4663,7 @@
       "path": "ARCHITECTURE-EXAMPLES.md",
       "role": "Worked examples",
       "text": "12.4 A third answer: instance members on a struct type parameter",
-      "line": 473,
+      "line": 519,
       "anchor": "124-a-third-answer-instance-members-on-a-struct-type-parameter"
     },
     {
@@ -4679,7 +4679,7 @@
       "path": "ARCHITECTURE-HISTORY.md",
       "role": "History",
       "text": "\u00A713 Physical layout: seven reorgs",
-      "line": 134,
+      "line": 152,
       "anchor": "13-physical-layout-seven-reorgs"
     },
     {
@@ -4719,7 +4719,7 @@
       "path": "ARCHITECTURE-INVENTORY.md",
       "role": "Inventory",
       "text": "13.3 Algorithms folders and types",
-      "line": 68,
+      "line": 70,
       "anchor": "133-algorithms-folders-and-types"
     },
     {
@@ -4727,7 +4727,7 @@
       "path": "ARCHITECTURE-INVENTORY.md",
       "role": "Inventory",
       "text": "13.3 Mechanisms folders and types",
-      "line": 115,
+      "line": 119,
       "anchor": "133-mechanisms-folders-and-types"
     },
     {
@@ -4735,7 +4735,7 @@
       "path": "ARCHITECTURE-INVENTORY.md",
       "role": "Inventory",
       "text": "13.3 Domain folders and types",
-      "line": 126,
+      "line": 132,
       "anchor": "133-domain-folders-and-types"
     },
     {
@@ -4751,7 +4751,7 @@
       "path": "ARCHITECTURE-HISTORY.md",
       "role": "History",
       "text": "\u00A713.4 \u0060suppressions.json\u0060",
-      "line": 183,
+      "line": 203,
       "anchor": "134-suppressionsjson"
     },
     {
@@ -4799,7 +4799,7 @@
       "path": "ARCHITECTURE-REPRESENTATIONS.md",
       "role": "Decisions",
       "text": "13.8 Whether a trie gets a witness is a Representation question",
-      "line": 224,
+      "line": 226,
       "anchor": "138-whether-a-trie-gets-a-witness-is-a-representation-question"
     },
     {
@@ -4815,7 +4815,7 @@
       "path": "ARCHITECTURE-REPRESENTATIONS.md",
       "role": "Decisions",
       "text": "13.9 The two-part witness test, and \u0060BitTrie\u0060",
-      "line": 432,
+      "line": 436,
       "anchor": "139-the-two-part-witness-test-and-bittrie"
     },
     {
@@ -4831,7 +4831,7 @@
       "path": "ARCHITECTURE-REPRESENTATIONS.md",
       "role": "Decisions",
       "text": "13.10 One segment tree: the range action is a witness",
-      "line": 617,
+      "line": 623,
       "anchor": "1310-one-segment-tree-the-range-action-is-a-witness"
     },
     {
@@ -4847,7 +4847,7 @@
       "path": "ARCHITECTURE-REPRESENTATIONS.md",
       "role": "Decisions",
       "text": "13.11 One linked node: the forward link is the template\u0027s, a configuration adds its own",
-      "line": 717,
+      "line": 725,
       "anchor": "1311-one-linked-node-the-forward-link-is-the-templates-a-configuration-adds-its-own"
     },
     {
@@ -4863,7 +4863,7 @@
       "path": "ARCHITECTURE-REPRESENTATIONS.md",
       "role": "Decisions",
       "text": "13.12 Substring indexes: one contract, split by what each structure answers",
-      "line": 807,
+      "line": 817,
       "anchor": "1312-substring-indexes-one-contract-split-by-what-each-structure-answers"
     },
     {
@@ -4879,7 +4879,7 @@
       "path": "ARCHITECTURE-REPRESENTATIONS.md",
       "role": "Decisions",
       "text": "13.13 One Fenwick tree: range updates are the point tree over a product group",
-      "line": 920,
+      "line": 932,
       "anchor": "1313-one-fenwick-tree-range-updates-are-the-point-tree-over-a-product-group"
     },
     {
@@ -4895,7 +4895,7 @@
       "path": "ARCHITECTURE-EXAMPLES.md",
       "role": "Worked examples",
       "text": "14. Worked example: the three Storage/Operations decompositions",
-      "line": 514,
+      "line": 562,
       "anchor": "14-worked-example-the-three-storageoperations-decompositions"
     },
     {
@@ -4903,7 +4903,7 @@
       "path": "ARCHITECTURE-HISTORY.md",
       "role": "History",
       "text": "\u00A714 The order the decompositions were done in",
-      "line": 192,
+      "line": 214,
       "anchor": "14-the-order-the-decompositions-were-done-in"
     },
     {
@@ -4919,7 +4919,7 @@
       "path": "ARCHITECTURE-EXAMPLES.md",
       "role": "Worked examples",
       "text": "14.1 \u0060ContiguousGroupBuffer\u0060",
-      "line": 525,
+      "line": 575,
       "anchor": "141-contiguousgroupbuffer"
     },
     {
@@ -4935,7 +4935,7 @@
       "path": "ARCHITECTURE-EXAMPLES.md",
       "role": "Worked examples",
       "text": "14.2 \u0060HashMap\u0060",
-      "line": 535,
+      "line": 587,
       "anchor": "142-hashmap"
     },
     {
@@ -4951,7 +4951,7 @@
       "path": "ARCHITECTURE-EXAMPLES.md",
       "role": "Worked examples",
       "text": "14.3 \u0060DynamicArray\u0060",
-      "line": 566,
+      "line": 620,
       "anchor": "143-dynamicarray"
     },
     {
@@ -4967,7 +4967,7 @@
       "path": "ARCHITECTURE-EXAMPLES.md",
       "role": "Worked examples",
       "text": "15. Worked example: \u0060Algorithms/Graphs/TopologicalSort\u0060",
-      "line": 577,
+      "line": 633,
       "anchor": "15-worked-example-algorithmsgraphstopologicalsort"
     },
     {
@@ -4975,7 +4975,7 @@
       "path": "ARCHITECTURE-HISTORY.md",
       "role": "History",
       "text": "\u00A715 and \u00A716 Naming and failure reporting",
-      "line": 200,
+      "line": 224,
       "anchor": "15-and-16-naming-and-failure-reporting"
     },
     {
@@ -4991,7 +4991,7 @@
       "path": "ARCHITECTURE-EXAMPLES.md",
       "role": "Worked examples",
       "text": "15.1 A precondition on the input\u0027s completeness, and its asymmetric failure",
-      "line": 594,
+      "line": 652,
       "anchor": "151-a-precondition-on-the-inputs-completeness-and-its-asymmetric-failure"
     },
     {
@@ -5007,7 +5007,7 @@
       "path": "ARCHITECTURE-EXAMPLES.md",
       "role": "Worked examples",
       "text": "15.2 Free cycle detection, unlike \u0060CheckedFold\u0060\u0027s recursion-path set",
-      "line": 614,
+      "line": 674,
       "anchor": "152-free-cycle-detection-unlike-checkedfolds-recursion-path-set"
     },
     {
@@ -5023,7 +5023,7 @@
       "path": "ARCHITECTURE-EXAMPLES.md",
       "role": "Worked examples",
       "text": "15.3 When an \u0060Algorithms/\u0060 folder and its class share a name",
-      "line": 624,
+      "line": 686,
       "anchor": "153-when-an-algorithms-folder-and-its-class-share-a-name"
     },
     {
@@ -5039,7 +5039,7 @@
       "path": "ARCHITECTURE-EXAMPLES.md",
       "role": "Worked examples",
       "text": "16. Worked example: \u0060BellmanFord\u0060 and \u0060AllPairsShortestPaths\u0060",
-      "line": 645,
+      "line": 709,
       "anchor": "16-worked-example-bellmanford-and-allpairsshortestpaths"
     },
     {
@@ -5055,7 +5055,7 @@
       "path": "ARCHITECTURE-EXAMPLES.md",
       "role": "Worked examples",
       "text": "16.1 Same contracts, no shared engine \u2014 why \u0060BellmanFord\u0060 isn\u0027t a third \u0060ShortestPath\u0060 method",
-      "line": 659,
+      "line": 725,
       "anchor": "161-same-contracts-no-shared-engine--why-bellmanford-isnt-a-third-shortestpath-method"
     },
     {
@@ -5071,7 +5071,7 @@
       "path": "ARCHITECTURE-EXAMPLES.md",
       "role": "Worked examples",
       "text": "16.2 \u0060BellmanFord\u0060: eponymous where \u00A715.3\u0027s principle runs out of a better answer",
-      "line": 671,
+      "line": 739,
       "anchor": "162-bellmanford-eponymous-where-153s-principle-runs-out-of-a-better-answer"
     },
     {
@@ -5087,7 +5087,7 @@
       "path": "ARCHITECTURE-EXAMPLES.md",
       "role": "Worked examples",
       "text": "16.3 \u0060AllPairsShortestPaths.FloydWarshall\u0060... except the method isn\u0027t eponymous either",
-      "line": 683,
+      "line": 753,
       "anchor": "163-allpairsshortestpathsfloydwarshall-except-the-method-isnt-eponymous-either"
     },
     {
@@ -5103,7 +5103,7 @@
       "path": "ARCHITECTURE-EXAMPLES.md",
       "role": "Worked examples",
       "text": "16.4 The dense matrix is Operations-internal scratch state, not a second Representation",
-      "line": 697,
+      "line": 769,
       "anchor": "164-the-dense-matrix-is-operations-internal-scratch-state-not-a-second-representation"
     },
     {
@@ -5119,7 +5119,7 @@
       "path": "ARCHITECTURE-EXAMPLES.md",
       "role": "Worked examples",
       "text": "16.5 The index map stays a plain \u0060Dictionary\u0060, not \u0060KeyedDisjointSet\u0060\u0027s \u0060HashMap\u0060",
-      "line": 708,
+      "line": 782,
       "anchor": "165-the-index-map-stays-a-plain-dictionary-not-keyeddisjointsets-hashmap"
     },
     {
@@ -5135,7 +5135,7 @@
       "path": "ARCHITECTURE-EXAMPLES.md",
       "role": "Worked examples",
       "text": "16.6 The \u0060MaxValue\u0060 sentinel: an overflow guard inside, a reserved weight outside",
-      "line": 720,
+      "line": 796,
       "anchor": "166-the-maxvalue-sentinel-an-overflow-guard-inside-a-reserved-weight-outside"
     },
     {
@@ -5151,7 +5151,7 @@
       "path": "ARCHITECTURE-HISTORY.md",
       "role": "History",
       "text": "\u00A717 The tiers above the library",
-      "line": 213,
+      "line": 239,
       "anchor": "17-the-tiers-above-the-library"
     },
     {
@@ -5167,7 +5167,7 @@
       "path": "ARCHITECTURE-HISTORY.md",
       "role": "History",
       "text": "\u00A717.1 What the solution tier was built to undo",
-      "line": 218,
+      "line": 246,
       "anchor": "171-what-the-solution-tier-was-built-to-undo"
     },
     {
@@ -5215,7 +5215,7 @@
       "path": "ARCHITECTURE-HISTORY.md",
       "role": "History",
       "text": "\u00A717.6 The criterion that first got \u0060Domain/\u0060 wrong",
-      "line": 242,
+      "line": 272,
       "anchor": "176-the-criterion-that-first-got-domain-wrong"
     },
     {
@@ -5223,7 +5223,7 @@
       "path": "ARCHITECTURE-INVENTORY.md",
       "role": "Inventory",
       "text": "17.6 Domain models",
-      "line": 187,
+      "line": 195,
       "anchor": "176-domain-models"
     },
     {
@@ -5239,7 +5239,7 @@
       "path": "ARCHITECTURE-HISTORY.md",
       "role": "History",
       "text": "\u00A717.6a How the tier order came to be enforced",
-      "line": 282,
+      "line": 314,
       "anchor": "176a-how-the-tier-order-came-to-be-enforced"
     },
     {
@@ -5279,7 +5279,7 @@
       "path": "ARCHITECTURE-HISTORY.md",
       "role": "History",
       "text": "\u00A717.8 One measurement changed on purpose",
-      "line": 290,
+      "line": 324,
       "anchor": "178-one-measurement-changed-on-purpose"
     },
     {
@@ -5295,7 +5295,7 @@
       "path": "ARCHITECTURE-HISTORY.md",
       "role": "History",
       "text": "\u00A717.9 Drafts the gate corrected",
-      "line": 298,
+      "line": 334,
       "anchor": "179-drafts-the-gate-corrected"
     },
     {
@@ -5319,7 +5319,7 @@
       "path": "ARCHITECTURE-HISTORY.md",
       "role": "History",
       "text": "17.10 Migration status and decision log",
-      "line": 370,
+      "line": 412,
       "anchor": "1710-migration-status-and-decision-log"
     },
     {
@@ -5343,7 +5343,7 @@
       "path": "ARCHITECTURE-HISTORY.md",
       "role": "History",
       "text": "\u00A717.11 The registry harness",
-      "line": 322,
+      "line": 360,
       "anchor": "1711-the-registry-harness"
     },
     {
@@ -5367,7 +5367,7 @@
       "path": "ARCHITECTURE-HISTORY.md",
       "role": "History",
       "text": "17.13 Enrollment history",
-      "line": 3809,
+      "line": 3853,
       "anchor": "1713-enrollment-history"
     },
     {
@@ -5383,7 +5383,7 @@
       "path": "ARCHITECTURE-HISTORY.md",
       "role": "History",
       "text": "\u00A718 The coverage pass",
-      "line": 338,
+      "line": 378,
       "anchor": "18-the-coverage-pass"
     },
     {
@@ -5615,7 +5615,7 @@
       "path": "ARCHITECTURE-EXAMPLES.md",
       "role": "Worked examples",
       "text": "20. Worked example: the queue family, configurations of one buffer",
-      "line": 737,
+      "line": 815,
       "anchor": "20-worked-example-the-queue-family-configurations-of-one-buffer"
     },
     {
@@ -5743,7 +5743,7 @@
       "path": "ARCHITECTURE-EVIDENCE.md",
       "role": "Evidence",
       "text": "21.13 What the later measurements add (runs 9 to 18, 2026-12-09)",
-      "line": 53,
+      "line": 55,
       "anchor": "2113-what-the-later-measurements-add-runs-9-to-18-2026-12-09"
     },
     {
@@ -5759,7 +5759,7 @@
       "path": "ARCHITECTURE-EVIDENCE.md",
       "role": "Evidence",
       "text": "21.14 Measurement standing",
-      "line": 96,
+      "line": 100,
       "anchor": "2114-measurement-standing"
     },
     {
@@ -5783,7 +5783,7 @@
       "path": "ARCHITECTURE-EVIDENCE.md",
       "role": "Evidence",
       "text": "21.16 What reproduction says (run 30, 2026-12-10)",
-      "line": 119,
+      "line": 125,
       "anchor": "2116-what-reproduction-says-run-30-2026-12-10"
     },
     {
@@ -5799,7 +5799,7 @@
       "path": "ARCHITECTURE-EVIDENCE.md",
       "role": "Evidence",
       "text": "21.17 What the rungs and the use-only twins say (run 31, 2026-12-10)",
-      "line": 172,
+      "line": 180,
       "anchor": "2117-what-the-rungs-and-the-use-only-twins-say-run-31-2026-12-10"
     },
     {
@@ -5815,7 +5815,7 @@
       "path": "ARCHITECTURE-EVIDENCE.md",
       "role": "Evidence",
       "text": "21.18 What the border twins say (run 32, 2026-12-10)",
-      "line": 221,
+      "line": 231,
       "anchor": "2118-what-the-border-twins-say-run-32-2026-12-10"
     },
     {
@@ -5831,7 +5831,7 @@
       "path": "ARCHITECTURE-EVIDENCE.md",
       "role": "Evidence",
       "text": "21.19 What the structures hold (retained size, 2026-12-10)",
-      "line": 264,
+      "line": 276,
       "anchor": "2119-what-the-structures-hold-retained-size-2026-12-10"
     },
     {
@@ -5847,7 +5847,7 @@
       "path": "ARCHITECTURE-EVIDENCE.md",
       "role": "Evidence",
       "text": "21.20 Where a bound lives, and the open rows read again (runs 33 and 34, 2026-12-10)",
-      "line": 300,
+      "line": 314,
       "anchor": "2120-where-a-bound-lives-and-the-open-rows-read-again-runs-33-and-34-2026-12-10"
     },
     {
@@ -5863,7 +5863,7 @@
       "path": "ARCHITECTURE-EVIDENCE.md",
       "role": "Evidence",
       "text": "21.21 The window over stacks, and what one call reaches (run 35 and the first peak readings, 2026-12-14)",
-      "line": 363,
+      "line": 379,
       "anchor": "2121-the-window-over-stacks-and-what-one-call-reaches-run-35-and-the-first-peak-readings-2026-12-14"
     },
     {
@@ -5879,7 +5879,7 @@
       "path": "ARCHITECTURE-EVIDENCE.md",
       "role": "Evidence",
       "text": "21.22 The open rows in a third session (run 36, 2026-12-15)",
-      "line": 431,
+      "line": 449,
       "anchor": "2122-the-open-rows-in-a-third-session-run-36-2026-12-15"
     },
     {
@@ -5895,7 +5895,7 @@
       "path": "ARCHITECTURE-EVIDENCE.md",
       "role": "Evidence",
       "text": "21.23 Generated-code inspection of the right-to-left readings and the representation matrix (2026-12-19)",
-      "line": 461,
+      "line": 481,
       "anchor": "2123-generated-code-inspection-of-the-right-to-left-readings-and-the-representation-matrix-2026-12-19"
     },
     {
@@ -5911,7 +5911,7 @@
       "path": "ARCHITECTURE-EVIDENCE.md",
       "role": "Evidence",
       "text": "21.24 Generated-code inspection of the right-to-left construction arms, the window storages and the composed caches (2026-12-19)",
-      "line": 533,
+      "line": 555,
       "anchor": "2124-generated-code-inspection-of-the-right-to-left-construction-arms-the-window-storages-and-the-composed-caches-2026-12-19"
     },
     {
