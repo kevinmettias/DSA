@@ -740,6 +740,28 @@ and §21.8's portability tiers, generalized from prose into checks:
   query/decision, a function of state — must be separated from its impure half — the command/effect, a mutation
   or side effect. A `check-command-query-separated`: the transition is pure, the effect is injected.
 
+The three levels — same function, different algorithms; same structure, different representations; different
+foundations, mutual grounding — extend to stateful contexts with one nuance: in a pure context the "same" is an
+equation, in a stateful context it is observable behavior plus invariant (N32), the internal state free to
+differ. Three checks:
+
+- **N38. No check requires alternative algorithms to declare their shared contract (requested 2026-12-22).** A set
+  of algorithms computing the same function — a scheduler's strategies, a compressor's variants — must declare the
+  contract they all satisfy and be recorded as `AlternativeImplementation`, never silently duplicated. A
+  `check-alternative-algorithm`: same observable result and invariant, the internal state free to differ.
+- **N39. No check requires alternative representations to declare their shared structure (requested 2026-12-22).**
+  A structure with several representations — a scene graph as tree/array/BVH, a widget as
+  retained/immediate/declarative, a buffer as ring/block-list/arena — must declare the one contract they witness
+  (the `Representation` kind), not parallel unlinked types. A `check-alternative-representation`: one structure,
+  several witnesses, declared.
+- **N40. No check requires a model of state, effect or concurrency to be co-fundamental (requested 2026-12-22).**
+  The stateful "foundations" are the models of state (mutable ↔ immutable+persistence ↔ state-as-value), effect
+  (direct ↔ value ↔ monad ↔ actor-message ↔ event-stream), concurrency (thread+mutex ↔ actor ↔ CSP ↔ STM ↔
+  dataflow) and rendering (retained ↔ immediate ↔ declarative ↔ ECS), and they ground one another, so none is
+  primary. A `check-model-equivalence`: a model is a co-fundamental root, and its grounding to another model is a
+  declared equivalence (`EquivalentTo`, a witness like `MutableAsPersistent`), never a forced hierarchy and never
+  a re-implementation.
+
 The waivers behind N5 to N9 are provisional (owner, 2026-12-08): they keep their expiry, are not made
 permanent and are not widened to families; each is removed when Nomos's rule understands the case. Not a
 Nomos defect but a gap in the tooling around it: no built `check.exe` ships, and the personal sweep
