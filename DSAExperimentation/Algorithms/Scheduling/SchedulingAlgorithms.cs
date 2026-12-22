@@ -1,0 +1,101 @@
+namespace DSAExperimentation.Algorithms.Scheduling;
+
+/// <summary>Weighted interval scheduling and simple list schedulers.</summary>
+public static class SchedulingAlgorithms
+{
+    /// <summary>Maximum total weight of pairwise non-overlapping intervals.</summary>
+    /// <param name="intervals">The intervals as (start, end, weight).</param>
+    /// <returns>The maximum weight.</returns>
+    public static int WeightedIntervalScheduling(IReadOnlyList<(int Start, int End, int Weight)> intervals)
+    {
+        ArgumentNullException.ThrowIfNull(intervals);
+
+        if (intervals.Count == 0)
+        {
+            return 0;
+        }
+
+        var sorted = intervals.OrderBy(interval => interval.End).ToArray();
+        var dp = new int[sorted.Length + 1];
+
+        for (var index = 1; index <= sorted.Length; index++)
+        {
+            var current = sorted[index - 1];
+            var previous = 0;
+
+            for (var back = index - 1; back >= 1; back--)
+            {
+                if (sorted[back - 1].End <= current.Start)
+                {
+                    previous = back;
+                    break;
+                }
+            }
+
+            dp[index] = Math.Max(dp[index - 1], dp[previous] + current.Weight);
+        }
+
+        return dp[sorted.Length];
+    }
+
+    /// <summary>Earliest-deadline-first ordering of unit tasks.</summary>
+    /// <param name="tasks">The tasks as (name, deadline, weight).</param>
+    /// <returns>Task names in deadline order.</returns>
+    public static IReadOnlyList<string> EarliestDeadlineFirst(
+        IReadOnlyList<(string Name, int Deadline, int Weight)> tasks) =>
+        [.. tasks.OrderBy(task => task.Deadline).Select(task => task.Name)];
+
+    /// <summary>Longest-processing-time-first ordering of tasks.</summary>
+    /// <param name="tasks">The tasks as (name, processing time).</param>
+    /// <returns>Task names in descending processing time.</returns>
+    public static IReadOnlyList<string> HuSchedule(IReadOnlyList<(string Name, int ProcessingTime)> tasks) =>
+        [.. tasks.OrderByDescending(task => task.ProcessingTime).Select(task => task.Name)];
+}
+
+/// <summary>Freivalds randomized matrix-product verification.</summary>
+public static class Freivalds
+{
+    /// <summary>Verifies A·B = C by one seeded 0/1 vector projection.</summary>
+    /// <param name="first">The left matrix.</param>
+    /// <param name="second">The right matrix.</param>
+    /// <param name="product">The claimed product.</param>
+    /// <param name="seed">The deterministic seed.</param>
+    /// <returns>True when the projection agrees.</returns>
+    public static bool Verify(int[][] first, int[][] second, int[][] product, int seed)
+    {
+        ArgumentNullException.ThrowIfNull(first);
+        ArgumentNullException.ThrowIfNull(second);
+        ArgumentNullException.ThrowIfNull(product);
+        var n = first.Length;
+        var random = new Random(seed);
+        var vector = Enumerable.Range(0, n).Select(_ => random.Next(2)).ToArray();
+        var right = MultiplyVector(second, vector, n);
+        var left = MultiplyVector(first, right, n);
+        var claimed = MultiplyVector(product, vector, n);
+
+        for (var index = 0; index < n; index++)
+        {
+            if (left[index] != claimed[index])
+            {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    private static int[] MultiplyVector(int[][] matrix, int[] vector, int n)
+    {
+        var result = new int[n];
+
+        for (var row = 0; row < n; row++)
+        {
+            for (var column = 0; column < n; column++)
+            {
+                result[row] += matrix[row][column] * vector[column];
+            }
+        }
+
+        return result;
+    }
+}
