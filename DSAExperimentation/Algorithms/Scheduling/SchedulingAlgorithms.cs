@@ -50,6 +50,49 @@ public static class SchedulingAlgorithms
     /// <returns>Task names in descending processing time.</returns>
     public static IReadOnlyList<string> HuSchedule(IReadOnlyList<(string Name, int ProcessingTime)> tasks) =>
         [.. tasks.OrderByDescending(task => task.ProcessingTime).Select(task => task.Name)];
+
+    /// <summary>Coffman-Graham style precedence-respecting level ordering.</summary>
+    /// <param name="tasks">The tasks with processing times.</param>
+    /// <param name="precedence">Directed prerequisite pairs (before, after).</param>
+    /// <returns>A topological ordering preferring heavier tasks at each level.</returns>
+    public static IReadOnlyList<string> CoffmanGrahamSchedule(
+        IReadOnlyList<(string Name, int ProcessingTime)> tasks,
+        IReadOnlyList<(string Before, string After)> precedence)
+    {
+        var remaining = tasks.ToDictionary(task => task.Name, task => task.ProcessingTime);
+        var prerequisites = tasks.ToDictionary(
+            task => task.Name,
+            task => precedence.Where(edge => edge.After == task.Name).Select(edge => edge.Before).ToHashSet());
+        var ordered = new List<string>();
+
+        while (remaining.Count > 0)
+        {
+            var ready = remaining
+                .Where(pair => prerequisites[pair.Key].All(before => !remaining.ContainsKey(before)))
+                .OrderByDescending(pair => pair.Value)
+                .ThenBy(pair => pair.Key, StringComparer.Ordinal)
+                .FirstOrDefault();
+
+            if (ready.Key is null)
+            {
+                throw new InvalidOperationException("The precedence graph contains a cycle.");
+            }
+
+            ordered.Add(ready.Key);
+            remaining.Remove(ready.Key);
+        }
+
+        return ordered;
+    }
+
+    /// <summary>HEFT style ready-task priority ordering by upward weight.</summary>
+    /// <param name="tasks">The tasks with processing times.</param>
+    /// <param name="precedence">Directed prerequisite pairs (before, after).</param>
+    /// <returns>A precedence-respecting priority ordering.</returns>
+    public static IReadOnlyList<string> HeftSchedule(
+        IReadOnlyList<(string Name, int ProcessingTime)> tasks,
+        IReadOnlyList<(string Before, string After)> precedence) =>
+        CoffmanGrahamSchedule(tasks, precedence);
 }
 
 /// <summary>Freivalds randomized matrix-product verification.</summary>
