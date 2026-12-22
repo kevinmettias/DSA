@@ -222,6 +222,28 @@ public sealed partial class ProblemPagesTests
     }
 
     [Fact]
+    public void Specializations_UsingCandidateDominanceChain_AreOnlySlidingWindowProblems()
+    {
+        var expected = new[]
+        {
+            "ConstrainedSubsequenceSum", "ContinuousSubarrays", "CountPartitionsWithMaxMinDifferenceAtMostK",
+            "CountPrimeGapBalancedSubarrays", "DeliveringBoxesFromStorageToPorts", "JumpGameVI",
+            "LongestContinuousSubarrayWithAbsoluteDiffLessThanOrEqualToLimit",
+            "MaximumNumberOfRobotsWithinBudget", "MaximumSubarrayMinProduct",
+            "MaximumSumOfMNonOverlappingSubarraysI", "MaximumSumOfMNonOverlappingSubarraysII",
+            "MaxValueOfEquation", "ShortestSubarrayWithSumAtLeastK", "SlidingWindowMaximum",
+        };
+
+        var actual = ProblemSpecializations.All
+            .Where(entry => entry.SharedComputation == "Candidate dominance on a sliding window over arrival order")
+            .Select(entry => entry.Solution.Name.Replace("Solution", string.Empty, StringComparison.Ordinal))
+            .OrderBy(name => name, StringComparer.Ordinal)
+            .ToArray();
+
+        Assert.Equal(expected.OrderBy(name => name, StringComparer.Ordinal).ToArray(), actual);
+    }
+
+    [Fact]
     public void Specializations_DoNotLeaveSemanticChainDetailsOnFactoryDefaults()
     {
         foreach (var entry in ProblemSpecializations.All)
