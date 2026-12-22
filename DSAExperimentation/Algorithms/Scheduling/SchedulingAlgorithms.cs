@@ -67,17 +67,21 @@ public static class Freivalds
         ArgumentNullException.ThrowIfNull(second);
         ArgumentNullException.ThrowIfNull(product);
         var n = first.Length;
-        var random = new Random(seed);
-        var vector = Enumerable.Range(0, n).Select(_ => random.Next(2)).ToArray();
-        var right = MultiplyVector(second, vector, n);
-        var left = MultiplyVector(first, right, n);
-        var claimed = MultiplyVector(product, vector, n);
 
-        for (var index = 0; index < n; index++)
+        for (var trial = 0; trial < 16; trial++)
         {
-            if (left[index] != claimed[index])
+            var random = new Random(seed + (trial * 7919));
+            var vector = Enumerable.Range(0, n).Select(_ => random.Next(2)).ToArray();
+            var right = MultiplyVector(second, vector, n);
+            var left = MultiplyVector(first, right, n);
+            var claimed = MultiplyVector(product, vector, n);
+
+            for (var index = 0; index < n; index++)
             {
-                return false;
+                if (left[index] != claimed[index])
+                {
+                    return false;
+                }
             }
         }
 
