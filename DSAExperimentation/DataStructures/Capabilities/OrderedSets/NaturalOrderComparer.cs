@@ -1,3 +1,5 @@
+using DSAExperimentation.Domain.Mathematics.Order;
+
 namespace DSAExperimentation.DataStructures.Capabilities.OrderedSets;
 
 // The order dimension bound statically (program S, S12): a comparer that is a struct, so a search tree
@@ -8,9 +10,12 @@ namespace DSAExperimentation.DataStructures.Capabilities.OrderedSets;
 // orders them, first, so the two agree on every value.
 /// <summary>The value's own ordering as a struct comparer, for search trees that take their order as a type argument.</summary>
 /// <typeparam name="TValue">The value type, which orders itself.</typeparam>
-public readonly struct NaturalOrderComparer<TValue> : IComparer<TValue>
+public readonly struct NaturalOrderComparer<TValue> : IComparer<TValue>, ITotalOrder<TValue>
     where TValue : IComparable<TValue>
 {
+    /// <inheritdoc/>
+    public static bool LessThanOrEqual(TValue left, TValue right) => left.CompareTo(right) <= 0;
+
     /// <inheritdoc/>
     public int Compare(TValue? left, TValue? right)
     {

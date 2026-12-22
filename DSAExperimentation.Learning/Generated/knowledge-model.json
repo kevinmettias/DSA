@@ -22715,6 +22715,13 @@
       "source": "declaration: implemented interface"
     },
     {
+      "from": "DSAExperimentation.DataStructures.Associative.MinimizeBothOrder",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Order.IStrictOrder\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
       "from": "DSAExperimentation.DataStructures.Associative.ParetoFrontier\u00602",
       "kind": "implements",
       "to": "DSAExperimentation.DataStructures.Capabilities.Frontiers.IParetoFrontier\u00601",
@@ -22816,6 +22823,20 @@
       "from": "DSAExperimentation.DataStructures.Capabilities.OrderedSets.IRemovableOrderedSet\u00601",
       "kind": "implements",
       "to": "DSAExperimentation.DataStructures.Capabilities.OrderedSets.IOrderedSet\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.DataStructures.Capabilities.OrderedSets.NaturalOrderComparer\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Order.IPartialOrder\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.DataStructures.Capabilities.OrderedSets.NaturalOrderComparer\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Order.ITotalOrder\u00601",
       "evidence": "Declared",
       "source": "declaration: implemented interface"
     },
@@ -22925,9 +22946,23 @@
       "source": "declaration: implemented interface"
     },
     {
+      "from": "DSAExperimentation.DataStructures.Capabilities.PriorityQueues.MaxHeapOrder\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Order.IStrictOrder\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
       "from": "DSAExperimentation.DataStructures.Capabilities.PriorityQueues.MinHeapOrder\u00601",
       "kind": "implements",
       "to": "DSAExperimentation.DataStructures.Capabilities.PriorityQueues.IHeapOrder\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.DataStructures.Capabilities.PriorityQueues.MinHeapOrder\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Order.IStrictOrder\u00601",
       "evidence": "Declared",
       "source": "declaration: implemented interface"
     },
@@ -28476,9 +28511,37 @@
       "source": "declaration: implemented interface"
     },
     {
+      "from": "DSAExperimentation.DataStructures.Sequences.Deques.Monotonic.MaxWindowOrder\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Order.IPartialOrder\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.DataStructures.Sequences.Deques.Monotonic.MaxWindowOrder\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Order.ITotalOrder\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
       "from": "DSAExperimentation.DataStructures.Sequences.Deques.Monotonic.MinWindowOrder\u00601",
       "kind": "implements",
       "to": "DSAExperimentation.DataStructures.Sequences.Deques.Monotonic.IWindowOrder\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.DataStructures.Sequences.Deques.Monotonic.MinWindowOrder\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Order.IPartialOrder\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.DataStructures.Sequences.Deques.Monotonic.MinWindowOrder\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Order.ITotalOrder\u00601",
       "evidence": "Declared",
       "source": "declaration: implemented interface"
     },
@@ -31358,6 +31421,118 @@
       "to": "DSAExperimentation.Domain.Mathematics.Numerals.IDigitGrouping",
       "evidence": "Declared",
       "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Order.CompositeOrder\u00603",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Order.ICompositeOrder\u00603",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Order.CompositeOrder\u00603",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Order.IPartialOrder\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Order.CompositeOrder\u00603",
+      "kind": "requires",
+      "to": "DSAExperimentation.Domain.Mathematics.Order.IPartialOrder\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Order.ICompositeOrder\u00603",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Order.IPartialOrder\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Order.ICompositeOrder\u00603",
+      "kind": "requires",
+      "to": "DSAExperimentation.Domain.Mathematics.Order.IPartialOrder\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Order.ILexicographicOrder\u00604",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Order.IPartialOrder\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Order.ILexicographicOrder\u00604",
+      "kind": "requires",
+      "to": "DSAExperimentation.Domain.Mathematics.Order.IPartialOrder\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Order.IReverseOrder\u00602",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Order.IPartialOrder\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Order.IReverseOrder\u00602",
+      "kind": "requires",
+      "to": "DSAExperimentation.Domain.Mathematics.Order.IPartialOrder\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Order.ITotalOrder\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Order.IPartialOrder\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Order.LexicographicOrder\u00604",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Order.ILexicographicOrder\u00604",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Order.LexicographicOrder\u00604",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Order.IPartialOrder\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Order.LexicographicOrder\u00604",
+      "kind": "requires",
+      "to": "DSAExperimentation.Domain.Mathematics.Order.IPartialOrder\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Order.ReverseOrder\u00602",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Order.IPartialOrder\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Order.ReverseOrder\u00602",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Order.IReverseOrder\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Order.ReverseOrder\u00602",
+      "kind": "requires",
+      "to": "DSAExperimentation.Domain.Mathematics.Order.IPartialOrder\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
     },
     {
       "from": "DSAExperimentation.Domain.Mathematics.Polyominoes.Equivalences.Fixed",
