@@ -11,8 +11,8 @@ Repository-wide documentation map: [DOCUMENTS.md](DOCUMENTS.md).
 
 ## Documents
 
-- [IMPROVEMENT-WORKLIST.md](IMPROVEMENT-WORKLIST.md) — Active ledger: open work, owner queue, open programmes and recorded objectives (2290 lines).
-- [IMPROVEMENT-WORKLIST-PROGRAM.md](IMPROVEMENT-WORKLIST-PROGRAM.md) — Programme records: detailed programme specifications and decision records (3937 lines).
+- [IMPROVEMENT-WORKLIST.md](IMPROVEMENT-WORKLIST.md) — Active ledger: open work, owner queue, open programmes and recorded objectives (2342 lines).
+- [IMPROVEMENT-WORKLIST-PROGRAM.md](IMPROVEMENT-WORKLIST-PROGRAM.md) — Programme records: detailed programme specifications and decision records (4343 lines).
 - [IMPROVEMENT-WORKLIST-HISTORY.md](IMPROVEMENT-WORKLIST-HISTORY.md) — History: closed phase ledgers and loop decisions (20780 lines).
 
 ## Active worklist
@@ -35,27 +35,27 @@ Repository-wide documentation map: [DOCUMENTS.md](DOCUMENTS.md).
 - [L12 continuous operation (owner, 2026-12-03)](IMPROVEMENT-WORKLIST.md#l12-continuous-operation-owner-2026-12-03) (line 609)
 - [L12 owner queue](IMPROVEMENT-WORKLIST.md#l12-owner-queue) (line 640)
 - [L12 recorded objectives (not yet specified or authorized)](IMPROVEMENT-WORKLIST.md#l12-recorded-objectives-not-yet-specified-or-authorized) (line 1201)
-- [Testing](IMPROVEMENT-WORKLIST.md#testing) (line 1822)
-- [The solution-tier waiver hid real gaps — FIXED](IMPROVEMENT-WORKLIST.md#the-solution-tier-waiver-hid-real-gaps--fixed) (line 1824)
-- [P2 was half a rename job — DONE](IMPROVEMENT-WORKLIST.md#p2-was-half-a-rename-job--done) (line 1857)
-- [The two test projects — DONE (`b1939cc8`)](IMPROVEMENT-WORKLIST.md#the-two-test-projects--done-b1939cc8) (line 1866)
-- [Answer equality — DONE](IMPROVEMENT-WORKLIST.md#answer-equality--done) (line 1871)
-- [List/tree builder copies — DONE](IMPROVEMENT-WORKLIST.md#listtree-builder-copies--done) (line 1880)
-- [Redundant agreement theories — DONE (`5fdbd84c`)](IMPROVEMENT-WORKLIST.md#redundant-agreement-theories--done-5fdbd84c) (line 1893)
-- [Architecture tests — DONE (`cd71ef9e`)](IMPROVEMENT-WORKLIST.md#architecture-tests--done-cd71ef9e) (line 1898)
-- [Benchmarking](IMPROVEMENT-WORKLIST.md#benchmarking) (line 1908)
-- [Arms return the full answer — DONE](IMPROVEMENT-WORKLIST.md#arms-return-the-full-answer--done) (line 1910)
-- [Measured code is tested code — DONE](IMPROVEMENT-WORKLIST.md#measured-code-is-tested-code--done) (line 1943)
-- [Sizes that can show scaling — DONE where the problem leaves room](IMPROVEMENT-WORKLIST.md#sizes-that-can-show-scaling--done-where-the-problem-leaves-room) (line 1950)
-- [Tiny examples and timed rebuilds — DONE](IMPROVEMENT-WORKLIST.md#tiny-examples-and-timed-rebuilds--done) (line 2005)
-- [Every benchmark inside LeetCode's constraints — DONE](IMPROVEMENT-WORKLIST.md#every-benchmark-inside-leetcodes-constraints--done) (line 2027)
-- [Shared generators — DONE](IMPROVEMENT-WORKLIST.md#shared-generators--done) (line 2060)
-- [Registry harness — RETIRED (`527a541d`), resolving P1](IMPROVEMENT-WORKLIST.md#registry-harness--retired-527a541d-resolving-p1) (line 2069)
-- [Categories — DONE (`67f48363`)](IMPROVEMENT-WORKLIST.md#categories--done-67f48363) (line 2075)
-- [Per-class boilerplate — DONE (`da0c03f5`)](IMPROVEMENT-WORKLIST.md#per-class-boilerplate--done-da0c03f5) (line 2080)
-- [Found along the way](IMPROVEMENT-WORKLIST.md#found-along-the-way) (line 2087)
-- [Earlier items](IMPROVEMENT-WORKLIST.md#earlier-items) (line 2237)
-- [What is healthy](IMPROVEMENT-WORKLIST.md#what-is-healthy) (line 2276)
+- [Testing](IMPROVEMENT-WORKLIST.md#testing) (line 1874)
+- [The solution-tier waiver hid real gaps — FIXED](IMPROVEMENT-WORKLIST.md#the-solution-tier-waiver-hid-real-gaps--fixed) (line 1876)
+- [P2 was half a rename job — DONE](IMPROVEMENT-WORKLIST.md#p2-was-half-a-rename-job--done) (line 1909)
+- [The two test projects — DONE (`b1939cc8`)](IMPROVEMENT-WORKLIST.md#the-two-test-projects--done-b1939cc8) (line 1918)
+- [Answer equality — DONE](IMPROVEMENT-WORKLIST.md#answer-equality--done) (line 1923)
+- [List/tree builder copies — DONE](IMPROVEMENT-WORKLIST.md#listtree-builder-copies--done) (line 1932)
+- [Redundant agreement theories — DONE (`5fdbd84c`)](IMPROVEMENT-WORKLIST.md#redundant-agreement-theories--done-5fdbd84c) (line 1945)
+- [Architecture tests — DONE (`cd71ef9e`)](IMPROVEMENT-WORKLIST.md#architecture-tests--done-cd71ef9e) (line 1950)
+- [Benchmarking](IMPROVEMENT-WORKLIST.md#benchmarking) (line 1960)
+- [Arms return the full answer — DONE](IMPROVEMENT-WORKLIST.md#arms-return-the-full-answer--done) (line 1962)
+- [Measured code is tested code — DONE](IMPROVEMENT-WORKLIST.md#measured-code-is-tested-code--done) (line 1995)
+- [Sizes that can show scaling — DONE where the problem leaves room](IMPROVEMENT-WORKLIST.md#sizes-that-can-show-scaling--done-where-the-problem-leaves-room) (line 2002)
+- [Tiny examples and timed rebuilds — DONE](IMPROVEMENT-WORKLIST.md#tiny-examples-and-timed-rebuilds--done) (line 2057)
+- [Every benchmark inside LeetCode's constraints — DONE](IMPROVEMENT-WORKLIST.md#every-benchmark-inside-leetcodes-constraints--done) (line 2079)
+- [Shared generators — DONE](IMPROVEMENT-WORKLIST.md#shared-generators--done) (line 2112)
+- [Registry harness — RETIRED (`527a541d`), resolving P1](IMPROVEMENT-WORKLIST.md#registry-harness--retired-527a541d-resolving-p1) (line 2121)
+- [Categories — DONE (`67f48363`)](IMPROVEMENT-WORKLIST.md#categories--done-67f48363) (line 2127)
+- [Per-class boilerplate — DONE (`da0c03f5`)](IMPROVEMENT-WORKLIST.md#per-class-boilerplate--done-da0c03f5) (line 2132)
+- [Found along the way](IMPROVEMENT-WORKLIST.md#found-along-the-way) (line 2139)
+- [Earlier items](IMPROVEMENT-WORKLIST.md#earlier-items) (line 2289)
+- [What is healthy](IMPROVEMENT-WORKLIST.md#what-is-healthy) (line 2328)
 
 ## Active item index
 
@@ -130,8 +130,8 @@ Repository-wide documentation map: [DOCUMENTS.md](DOCUMENTS.md).
 - [Program S: strategy surfaces and the specialization frontier (owner, 2026-12-08)](IMPROVEMENT-WORKLIST-PROGRAM.md#program-s-strategy-surfaces-and-the-specialization-frontier-owner-2026-12-08) (line 1889)
 - [Program T: sequences as rooted functional graphs (2026-12-21)](IMPROVEMENT-WORKLIST-PROGRAM.md#program-t-sequences-as-rooted-functional-graphs-2026-12-21) (line 2653)
 - [Program U: the algebraic and categorical lattice (2026-12-22)](IMPROVEMENT-WORKLIST-PROGRAM.md#program-u-the-algebraic-and-categorical-lattice-2026-12-22) (line 2754)
-- [Program V: the layout's real primitives — contract, witness, interpretation, computation (2026-12-22)](IMPROVEMENT-WORKLIST-PROGRAM.md#program-v-the-layouts-real-primitives--contract-witness-interpretation-computation-2026-12-22) (line 3484)
-- [Program W: the unentered algorithm families — flow and matching, probabilistic structures, persistence, approximation, online (2026-12-22)](IMPROVEMENT-WORKLIST-PROGRAM.md#program-w-the-unentered-algorithm-families--flow-and-matching-probabilistic-structures-persistence-approximation-online-2026-12-22) (line 3724)
+- [Program V: the layout's real primitives — contract, witness, interpretation, computation (2026-12-22)](IMPROVEMENT-WORKLIST-PROGRAM.md#program-v-the-layouts-real-primitives--contract-witness-interpretation-computation-2026-12-22) (line 3603)
+- [Program W: the unentered algorithm families — flow and matching, probabilistic structures, persistence, approximation, online (2026-12-22)](IMPROVEMENT-WORKLIST-PROGRAM.md#program-w-the-unentered-algorithm-families--flow-and-matching-probabilistic-structures-persistence-approximation-online-2026-12-22) (line 3893)
 
 ## Closed history
 

@@ -31318,6 +31318,13 @@
       "source": "declaration: generic constraint"
     },
     {
+      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Homology.AInfinityLaws",
+      "kind": "requires",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Rings.IField\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
       "from": "DSAExperimentation.Domain.Mathematics.Algebra.Homology.ExteriorDgAlgebra2\u00601",
       "kind": "implements",
       "to": "DSAExperimentation.Domain.Mathematics.Algebra.Homology.IChainComplex\u00601",
@@ -31346,6 +31353,13 @@
       "source": "declaration: implemented interface"
     },
     {
+      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Homology.IAInfinityAlgebra\u00601",
+      "kind": "requires",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Rings.IField\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
       "from": "DSAExperimentation.Domain.Mathematics.Algebra.Homology.IDifferentialGradedAlgebra\u00601",
       "kind": "implements",
       "to": "DSAExperimentation.Domain.Mathematics.Algebra.Homology.IChainComplex\u00601",
@@ -31356,6 +31370,20 @@
       "from": "DSAExperimentation.Domain.Mathematics.Algebra.Homology.IDifferentialGradedAlgebra\u00601",
       "kind": "requires",
       "to": "DSAExperimentation.Domain.Mathematics.Algebra.Rings.IField\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Homology.OneDimensionalAInfinityAlgebra\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Homology.IAInfinityAlgebra\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Homology.OneDimensionalAInfinityAlgebra\u00601",
+      "kind": "requires",
+      "to": "DSAExperimentation.Domain.Mathematics.Modular.IPrimeModulus",
       "evidence": "Declared",
       "source": "declaration: generic constraint"
     },
@@ -31465,6 +31493,13 @@
       "source": "declaration: generic constraint"
     },
     {
+      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Lie.ILInfinityAlgebra\u00601",
+      "kind": "requires",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Rings.IField\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
       "from": "DSAExperimentation.Domain.Mathematics.Algebra.Lie.ILieAlgebra\u00602",
       "kind": "requires",
       "to": "DSAExperimentation.Domain.Mathematics.Algebra.Rings.IField\u00601",
@@ -31473,6 +31508,13 @@
     },
     {
       "from": "DSAExperimentation.Domain.Mathematics.Algebra.Lie.IMatrixLieGroup\u00601",
+      "kind": "requires",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Rings.IField\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Lie.LInfinityLaws",
       "kind": "requires",
       "to": "DSAExperimentation.Domain.Mathematics.Algebra.Rings.IField\u00601",
       "evidence": "Declared",
@@ -31524,6 +31566,20 @@
       "from": "DSAExperimentation.Domain.Mathematics.Algebra.Lie.Su2MatrixLieGroup\u00601",
       "kind": "requires",
       "to": "DSAExperimentation.Domain.Mathematics.Algebra.Rings.IField\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Lie.TwoDimensionalLInfinityAlgebra\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Lie.ILInfinityAlgebra\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Lie.TwoDimensionalLInfinityAlgebra\u00601",
+      "kind": "requires",
+      "to": "DSAExperimentation.Domain.Mathematics.Modular.IPrimeModulus",
       "evidence": "Declared",
       "source": "declaration: generic constraint"
     },
@@ -32263,6 +32319,97 @@
       "source": "declaration: implemented interface"
     },
     {
+      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Rings.MultiplicativeCommutativeMonoid\u00602",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.ICommutativeMonoid\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Rings.MultiplicativeCommutativeMonoid\u00602",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.IMonoid\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Rings.MultiplicativeCommutativeMonoid\u00602",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.ISemigroup\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Rings.MultiplicativeCommutativeMonoid\u00602",
+      "kind": "requires",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Rings.ICommutativeRing\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Rings.MultiplicativeGroup\u00602",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.IAbelianGroup\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Rings.MultiplicativeGroup\u00602",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.IGroup\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Rings.MultiplicativeGroup\u00602",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.ICommutativeMonoid\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Rings.MultiplicativeGroup\u00602",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.IMonoid\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Rings.MultiplicativeGroup\u00602",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.ISemigroup\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Rings.MultiplicativeGroup\u00602",
+      "kind": "requires",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Rings.IField\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Rings.MultiplicativeMonoid\u00602",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.IMonoid\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Rings.MultiplicativeMonoid\u00602",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.ISemigroup\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Rings.MultiplicativeMonoid\u00602",
+      "kind": "requires",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Rings.IRing\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
       "from": "DSAExperimentation.Domain.Mathematics.Algebra.Rings.PrimeField\u00601",
       "kind": "implements",
       "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.IAbelianGroup\u00601",
@@ -32459,6 +32606,90 @@
       "source": "declaration: implemented interface"
     },
     {
+      "from": "DSAExperimentation.Domain.Mathematics.Categories.BicategoryLaws",
+      "kind": "requires",
+      "to": "DSAExperimentation.Domain.Mathematics.Categories.IBicategory\u00603",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Categories.CobordismVectorTqft\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Categories.IFunctor\u00604",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Categories.CobordismVectorTqft\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Categories.ISymmetricMonoidalFunctor\u00606",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Categories.CobordismVectorTqft\u00601",
+      "kind": "requires",
+      "to": "DSAExperimentation.Domain.Mathematics.Modular.IPrimeModulus",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Categories.EnrichedCategoryLaws",
+      "kind": "requires",
+      "to": "DSAExperimentation.Domain.Mathematics.Categories.IEnrichedCategory\u00604",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Categories.EnrichedCategoryLaws",
+      "kind": "requires",
+      "to": "DSAExperimentation.Domain.Mathematics.Categories.IMonoidalCategory\u00602",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Categories.FiniteCobordismCategory",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Categories.ICategory\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Categories.FiniteCobordismCategory",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Categories.IMonoidalCategory\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Categories.FiniteFieldVectorCategory\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Categories.ICategory\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Categories.FiniteFieldVectorCategory\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Categories.IMonoidalCategory\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Categories.FiniteFieldVectorCategory\u00601",
+      "kind": "requires",
+      "to": "DSAExperimentation.Domain.Mathematics.Modular.IPrimeModulus",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Categories.FiniteFunctionDoubleCategory",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Categories.IDoubleCategory\u00604",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
       "from": "DSAExperimentation.Domain.Mathematics.Categories.FiniteSetCategory",
       "kind": "implements",
       "to": "DSAExperimentation.Domain.Mathematics.Categories.ICategory\u00602",
@@ -32469,6 +32700,13 @@
       "from": "DSAExperimentation.Domain.Mathematics.Categories.FiniteSetCategory",
       "kind": "implements",
       "to": "DSAExperimentation.Domain.Mathematics.Categories.IMonoidalCategory\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Categories.FiniteSetEnrichedCategory",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Categories.IEnrichedCategory\u00604",
       "evidence": "Declared",
       "source": "declaration: implemented interface"
     },
@@ -32508,11 +32746,46 @@
       "source": "declaration: generic constraint"
     },
     {
+      "from": "DSAExperimentation.Domain.Mathematics.Categories.IEnrichedCategory\u00604",
+      "kind": "requires",
+      "to": "DSAExperimentation.Domain.Mathematics.Categories.IMonoidalCategory\u00602",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
       "from": "DSAExperimentation.Domain.Mathematics.Categories.IMonoidalCategory\u00602",
       "kind": "implements",
       "to": "DSAExperimentation.Domain.Mathematics.Categories.ICategory\u00602",
       "evidence": "Declared",
       "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Categories.ISymmetricMonoidalFunctor\u00606",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Categories.IFunctor\u00604",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Categories.ISymmetricMonoidalFunctor\u00606",
+      "kind": "requires",
+      "to": "DSAExperimentation.Domain.Mathematics.Categories.IMonoidalCategory\u00602",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Categories.MatrixRingBimodule\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Categories.IBimodule\u00603",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Categories.MatrixRingBimodule\u00601",
+      "kind": "requires",
+      "to": "DSAExperimentation.Domain.Mathematics.Modular.IPrimeModulus",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
     },
     {
       "from": "DSAExperimentation.Domain.Mathematics.Categories.MonoidCategory\u00602",
@@ -32536,6 +32809,41 @@
       "source": "declaration: implemented interface"
     },
     {
+      "from": "DSAExperimentation.Domain.Mathematics.Categories.MonoidalCategoryAsBicategory\u00603",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Categories.IBicategory\u00603",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Categories.MonoidalCategoryAsBicategory\u00603",
+      "kind": "requires",
+      "to": "DSAExperimentation.Domain.Mathematics.Categories.IMonoidalCategory\u00602",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Categories.MonoidalFunctorLaws",
+      "kind": "requires",
+      "to": "DSAExperimentation.Domain.Mathematics.Categories.IMonoidalCategory\u00602",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Categories.MonoidalFunctorLaws",
+      "kind": "requires",
+      "to": "DSAExperimentation.Domain.Mathematics.Categories.ISymmetricMonoidalFunctor\u00606",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Categories.MoritaTheory",
+      "kind": "requires",
+      "to": "DSAExperimentation.Domain.Mathematics.Modular.IPrimeModulus",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
       "from": "DSAExperimentation.Domain.Mathematics.Categories.NaturalNumberTwoCategory",
       "kind": "implements",
       "to": "DSAExperimentation.Domain.Mathematics.Categories.ITwoCategory\u00603",
@@ -32553,6 +32861,13 @@
       "from": "DSAExperimentation.Domain.Mathematics.Categories.OptionMonad\u00601",
       "kind": "implements",
       "to": "DSAExperimentation.Domain.Mathematics.Categories.IMonad\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Categories.Z2CocycleBicategory",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Categories.IBicategory\u00603",
       "evidence": "Declared",
       "source": "declaration: implemented interface"
     },
@@ -32760,9 +33075,142 @@
       "source": "declaration: implemented interface"
     },
     {
+      "from": "DSAExperimentation.Domain.Mathematics.Geometry.AffinePlaneOrder3",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Geometry.IAffinePlane\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Geometry.AffinePlaneOrder3",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Geometry.IIncidenceStructure\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Geometry.BetweennessLaws",
+      "kind": "requires",
+      "to": "DSAExperimentation.Domain.Mathematics.Geometry.IBetweenness\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Geometry.ConformalScaledMetric",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Differential.IRiemannianMetric",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
       "from": "DSAExperimentation.Domain.Mathematics.Geometry.ConvexPolygon2",
       "kind": "implements",
       "to": "DSAExperimentation.Domain.Mathematics.Geometry.ISupportShape",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Geometry.CoordinateVectorSpace\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Modules.IModule\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Geometry.CoordinateVectorSpace\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Modules.IVectorSpace\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Geometry.CoordinateVectorSpace\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.IAbelianGroup\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Geometry.CoordinateVectorSpace\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.IGroup\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Geometry.CoordinateVectorSpace\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.ICommutativeMonoid\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Geometry.CoordinateVectorSpace\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.IMonoid\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Geometry.CoordinateVectorSpace\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.ISemigroup\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Geometry.CoordinateVectorSpace\u00601",
+      "kind": "requires",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Rings.IField\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Geometry.DualNumber",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.IAbelianGroup\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Geometry.DualNumber",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.IGroup\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Geometry.DualNumber",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.ICommutativeMonoid\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Geometry.DualNumber",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.IMonoid\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Geometry.DualNumber",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.ISemigroup\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Geometry.DualNumber",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Rings.ICommutativeRing\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Geometry.DualNumber",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Rings.IRing\u00601",
       "evidence": "Declared",
       "source": "declaration: implemented interface"
     },
@@ -32798,6 +33246,20 @@
       "from": "DSAExperimentation.Domain.Mathematics.Geometry.Gl2RealLieGroup",
       "kind": "implements",
       "to": "DSAExperimentation.Domain.Mathematics.Geometry.ILieGroup\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Geometry.GraphicMatroid\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Geometry.IMatroid\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Geometry.IAffinePlane\u00602",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Geometry.IIncidenceStructure\u00602",
       "evidence": "Declared",
       "source": "declaration: implemented interface"
     },
@@ -32844,11 +33306,88 @@
       "source": "declaration: implemented interface"
     },
     {
+      "from": "DSAExperimentation.Domain.Mathematics.Geometry.NaturalIntegerOrder",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Order.IPartialOrder\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Geometry.NaturalIntegerOrder",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Order.ITotalOrder\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Geometry.OrderBetweenness\u00602",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Geometry.IBetweenness\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Geometry.OrderBetweenness\u00602",
+      "kind": "requires",
+      "to": "DSAExperimentation.Domain.Mathematics.Order.IPartialOrder\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Geometry.RandersFinslerMetric",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Geometry.IFinslerMetric",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Geometry.RiemannianFinslerMetric",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Geometry.IFinslerMetric",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Geometry.SpreadProjectivePlane",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Geometry.IIncidenceStructure\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Geometry.SpreadProjectivePlane",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Geometry.IProjectiveSpace\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
       "from": "DSAExperimentation.Domain.Mathematics.Geometry.SymplecticPlane",
       "kind": "implements",
       "to": "DSAExperimentation.Domain.Mathematics.Geometry.ISymplecticVectorSpace\u00601",
       "evidence": "Declared",
       "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Geometry.TropicalGeometry",
+      "kind": "requires",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Semirings.ISelectiveSemiring\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Geometry.VectorMatroid\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Geometry.IMatroid\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Geometry.VectorMatroid\u00601",
+      "kind": "requires",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Rings.IField\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
     },
     {
       "from": "DSAExperimentation.Domain.Mathematics.Homotopy.FilteredComplex",
@@ -33598,6 +34137,76 @@
       "to": "DSAExperimentation.Domain.Mathematics.Symmetry.IRotationCanonicalForm\u00601",
       "evidence": "Declared",
       "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Topology.FiniteBitSheaf",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Topology.IPresheaf\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Topology.FiniteBitSheaf",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Topology.ISheaf\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Topology.FrameLaws",
+      "kind": "requires",
+      "to": "DSAExperimentation.Domain.Mathematics.Topology.IFrame\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Topology.IFrame\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Lattices.ICompleteLattice\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Topology.IFrame\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Lattices.ILattice\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Topology.ISheaf\u00602",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Topology.IPresheaf\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Topology.PowerSetFrame",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Lattices.ICompleteLattice\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Topology.PowerSetFrame",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Lattices.ILattice\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Topology.PowerSetFrame",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Topology.IFrame\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Topology.SheafAndLocaleLaws",
+      "kind": "requires",
+      "to": "DSAExperimentation.Domain.Mathematics.Topology.IFrame\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
     },
     {
       "from": "DSAExperimentation.Domain.Science.Dna.DnaBases",
