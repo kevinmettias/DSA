@@ -23002,6 +23002,13 @@
       "source": "declaration: implemented interface"
     },
     {
+      "from": "DSAExperimentation.DataStructures.Associative.SparseSet\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.DataStructures.Capabilities.Properties.IPropertySet\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
       "from": "DSAExperimentation.DataStructures.Associative.Spatial.GridBuckets",
       "kind": "implements",
       "to": "DSAExperimentation.DataStructures.Capabilities.Spatial.IPointRectangleCounts",
@@ -32749,6 +32756,13 @@
       "from": "DSAExperimentation.Domain.Mathematics.Geometry.AffinePlaneF2",
       "kind": "implements",
       "to": "DSAExperimentation.Domain.Mathematics.Geometry.IAffineSpace\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Geometry.ConvexPolygon2",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Geometry.ISupportShape",
       "evidence": "Declared",
       "source": "declaration: implemented interface"
     },
