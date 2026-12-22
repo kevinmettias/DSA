@@ -31836,6 +31836,13 @@
       "source": "declaration: generic constraint"
     },
     {
+      "from": "DSAExperimentation.Domain.Mathematics.Computability.DefinabilityOrder",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Order.IPartialOrder\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
       "from": "DSAExperimentation.Domain.Mathematics.Constraints.HashedAllDifferent\u00601",
       "kind": "implements",
       "to": "DSAExperimentation.Domain.Mathematics.Constraints.IAllDifferent\u00601",
