@@ -1,0 +1,103 @@
+using DSAExperimentation.Algorithms.Sequences.Sampling;
+using DSAExperimentation.DataStructures.Associative.Probabilistic;
+using DSAExperimentation.DataStructures.Capabilities.Probabilistic;
+
+namespace DSAExperimentation.Tests.DataStructures.Associative.Probabilistic;
+
+// W2 probabilistic structures: Bloom, counting Bloom and cuckoo filters have no false negatives;
+// HyperLogLog estimates a seeded distinct count within a small relative error; count-min keeps
+// point frequencies within the width bound; Misra-Gries and space-saving retain a heavy hitter;
+// reservoir sampling is deterministic and complete for a seeded workload.
+public sealed class ProbabilisticStructuresTests
+{
+    [Fact]
+    public void MembershipFilters_HaveNoFalseNegatives()
+    {
+        IMembershipFilter<int> bloom = new BloomFilter<int>(256, 3);
+        var counting = new CountingBloomFilter<int>(256, 3);
+        IMembershipFilter<string> cuckoo = new CuckooFilter<string>(64);
+
+        for (var value = 0; value < 80; value++)
+        {
+            bloom.Add(value);
+            counting.Add(value);
+        }
+
+        for (var value = 100; value < 120; value++)
+        {
+            cuckoo.Add($"item-{value}");
+        }
+
+        for (var value = 0; value < 80; value++)
+        {
+            Assert.True(bloom.MightContain(value));
+            Assert.True(counting.MightContain(value));
+        }
+
+        for (var value = 100; value < 120; value++)
+        {
+            Assert.True(cuckoo.MightContain($"item-{value}"));
+        }
+
+        counting.Remove(10);
+        Assert.True(bloom.MightContain(10));
+    }
+
+    [Fact]
+    public void HyperLogLog_EstimatesDistinctCountWithinBound()
+    {
+        ICardinalityEstimator<int> sketch = new HyperLogLog<int>(64);
+
+        for (var value = 0; value < 200; value++)
+        {
+            sketch.Add(value);
+        }
+
+        for (var value = 0; value < 100; value++)
+        {
+            sketch.Add(value);
+        }
+
+        Assert.InRange(sketch.Estimate, 150, 250);
+    }
+
+    [Fact]
+    public void CountMin_AndHeavyHitters_TrackSeededWorkload()
+    {
+        IFrequencySketch<int> sketch = new CountMinSketch<int>(512, 4);
+        var misra = new MisraGries<int>(4);
+        var space = new SpaceSaving<int>(4);
+
+        for (var iteration = 0; iteration < 100; iteration++)
+        {
+            sketch.Add(7);
+            misra.Add(7);
+            space.Add(7);
+        }
+
+        for (var value = 0; value < 40; value++)
+        {
+            sketch.Add(value);
+            misra.Add(value);
+            space.Add(value);
+        }
+
+        Assert.InRange(sketch.Estimate(7), 100, 140);
+        Assert.Contains(7, misra.Candidates);
+        Assert.True(space.Estimate(7) > 0);
+    }
+
+    [Fact]
+    public void ReservoirSampler_IsDeterministicAndCorrectSize()
+    {
+        int[] stream = Enumerable.Range(0, 50).ToArray();
+        var first = ReservoirSampler.Sample(stream, 8, seed: 1234);
+        var second = ReservoirSampler.Sample(stream, 8, seed: 1234);
+
+        Assert.Equal(first, second);
+        Assert.Equal(8, first.Length);
+        Assert.Equal(8, first.Distinct().Count());
+        Assert.All(first, item => Assert.Contains(item, stream));
+        Assert.Equal(50, ReservoirSampler.Sample(stream, 100, seed: 1).Length);
+    }
+}
