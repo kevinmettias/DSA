@@ -32046,6 +32046,34 @@
       "source": "declaration: implemented interface"
     },
     {
+      "from": "DSAExperimentation.Domain.Mathematics.Homotopy.HLevelOrder",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Order.IPartialOrder\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Homotopy.HomotopyGroups",
+      "kind": "requires",
+      "to": "DSAExperimentation.Algorithms.Graphs.Reducing.IReduceOrderStrategy\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Homotopy.HomotopyGroups",
+      "kind": "requires",
+      "to": "DSAExperimentation.DataStructures.Graphs.IChildren\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Homotopy.HomotopyGroups",
+      "kind": "requires",
+      "to": "DSAExperimentation.DataStructures.Graphs.IGraphTopology\u00602",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
       "from": "DSAExperimentation.Domain.Mathematics.Lattices.GridDirections",
       "kind": "requires",
       "to": "DSAExperimentation.Domain.Mathematics.Lattices.GridDirections\u002BIReach",
