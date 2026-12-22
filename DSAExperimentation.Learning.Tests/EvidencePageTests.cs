@@ -1,3 +1,4 @@
+using DSAExperimentation.Experiments.Declarations;
 using DSAExperimentation.Learning.Concepts;
 using DSAExperimentation.Learning.Evidence;
 using DSAExperimentation.Learning.Index;
@@ -78,6 +79,79 @@ public sealed class EvidencePageTests
         Assert.Contains("benchmark arms: `HandWrittenRecursion`", content, StringComparison.Ordinal);
         Assert.Contains("workload dimensions: `Shape`: Balanced, Skewed; `NodeCount`: 500, 1000", content, StringComparison.Ordinal);
         Assert.Contains("measured rows: none in baseline.tsv", content, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void EverySpecializationEvidenceClass_HasAReportAnchorAndExplicitMeasurementState()
+    {
+        var baseline = Baseline.Value;
+        var reports = EvidenceModel.Reports(baseline);
+        var rendered = EvidencePage.Render();
+        var findings = new List<string>();
+
+        foreach (var report in reports.Where(report => report.Records.Count > 0))
+        {
+            var anchor = EvidencePage.AnchorOf(report);
+            if (string.IsNullOrWhiteSpace(anchor))
+            {
+                findings.Add($"{report.ShortName} has no evidence anchor.");
+            }
+
+            var heading = $"### {report.ShortName}";
+            var start = rendered.IndexOf(heading, StringComparison.Ordinal);
+
+            if (start < 0)
+            {
+                findings.Add($"{report.ShortName} has no rendered evidence section.");
+                continue;
+            }
+
+            var nextSection = rendered.IndexOf("\n##", start + heading.Length, StringComparison.Ordinal);
+            var section = nextSection < 0 ? rendered[start..] : rendered[start..nextSection];
+
+            if (report.BaselineRows.Count == 0)
+            {
+                if (!section.Contains("Measured rows: no rows in baseline.tsv.", StringComparison.Ordinal))
+                {
+                    findings.Add($"{report.ShortName} has no measurements and no explicit unmeasured row statement.");
+                }
+            }
+            else
+            {
+                foreach (var row in report.BaselineRows)
+                {
+                    if (!section.Contains($"`{row.Arm}`", StringComparison.Ordinal))
+                    {
+                        findings.Add($"{report.ShortName} omits its baseline.tsv row `{row.Arm}`.");
+                    }
+                }
+            }
+        }
+
+        var declaredConfigurations = rendered.IndexOf("## Declared measured configurations", StringComparison.Ordinal);
+        var declaredBlock = declaredConfigurations < 0 ? string.Empty : rendered[declaredConfigurations..];
+
+        foreach (var configuration in DeclaredConfigurations.Families()
+            .SelectMany(family => family.Configurations)
+            .Where(configuration => configuration.Status == ConfigurationStatus.Measured))
+        {
+            if (string.IsNullOrWhiteSpace(configuration.MeasuredRun)
+                || configuration.MeasuredStanding is null
+                || configuration.MeasuredMetrics == MeasurementMetric.None)
+            {
+                findings.Add($"{configuration.Identity} claims Measured without naming its run, standing and metrics.");
+                continue;
+            }
+
+            var line = $"- `{configuration.Identity}` — {configuration.MeasuredRun} "
+                + $"({configuration.MeasuredStanding}; {configuration.MeasuredMetrics});";
+            if (!declaredBlock.Contains(line, StringComparison.Ordinal))
+            {
+                findings.Add($"{configuration.Identity} claims Measured but is not rendered with its run, standing and metrics.");
+            }
+        }
+
+        Assert.True(findings.Count == 0, string.Join(Environment.NewLine, findings));
     }
 
     [Fact]
