@@ -49,6 +49,20 @@ public sealed class DepthLayoutTests
     public void IsBeneath_MeansAStrictSubfolder(string contractFolder, string typeFolder, bool beneath)
         => Assert.Equal(beneath, IsBeneath(contractFolder, typeFolder));
 
+    [Fact]
+    public void FunctionalSuccessor_IsWitnessedFromItsGraphTierAndNotFromBeneathIt()
+    {
+        var edges = Sweep.Value.Where(edge => edge.Contract == "ITrySuccessor").ToList();
+        var linked = edges.Single(edge =>
+            edge.Type == "LinkedSuccessors" && edge.TypeFolder == "DataStructures/Sequences/Linked");
+        var parentStep = edges.Single(edge =>
+            edge.Type == "IParentStep" && edge.TypeFolder == "DataStructures/Graphs/Dags/Trees");
+
+        Assert.Equal("DataStructures/Graphs", linked.ContractFolder);
+        Assert.Equal("DataStructures/Graphs", parentStep.ContractFolder);
+        Assert.All(edges, edge => Assert.False(IsBeneath(edge.ContractFolder, edge.TypeFolder)));
+    }
+
     private static bool IsBeneath(string contractFolder, string typeFolder)
         => contractFolder.StartsWith(typeFolder + "/", StringComparison.Ordinal);
 
