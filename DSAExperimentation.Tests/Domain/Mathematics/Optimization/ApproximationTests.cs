@@ -1,7 +1,6 @@
-using DSAExperimentation.Algorithms.Optimization;
 using DSAExperimentation.Domain.Mathematics.Optimization;
 
-namespace DSAExperimentation.Tests.Algorithms.Optimization;
+namespace DSAExperimentation.Tests.Domain.Mathematics.Optimization;
 
 // W4 approximation laws: FPTAS knapsack meets (1-ε) OPT; greedy set cover ≤ ln n · OPT; vertex
 // cover via maximal matching ≤ 2 OPT; bin packing heuristics return feasible bin counts; farthest-

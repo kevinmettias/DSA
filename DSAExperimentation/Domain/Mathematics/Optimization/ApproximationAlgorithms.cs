@@ -1,6 +1,4 @@
-using DSAExperimentation.Domain.Mathematics.Optimization;
-
-namespace DSAExperimentation.Algorithms.Optimization;
+namespace DSAExperimentation.Domain.Mathematics.Optimization;
 
 // W4 exact oracles and ratio-bounded approximation engines over plain optimization models:
 // knapsack exact and FPTAS, greedy set cover, maximal-matching vertex cover, bin packing
