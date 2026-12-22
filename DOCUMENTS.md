@@ -8,6 +8,7 @@ you need; the generated indexes join the authored documents without replacing th
 ## Documents
 
 - [README.md](README.md) — Repository front door: the library idea, problem corpus, layout and try-it commands (176 lines).
+- [DOCUMENTATION-INDEX.json](DOCUMENTATION-INDEX.json) — Machine-readable document index: documents, headings, stable sections and work-item ids (7374 lines).
 - [ARCHITECTURE-REFERENCE.md](ARCHITECTURE-REFERENCE.md) — Generated architecture index: every architecture heading and its companion document (399 lines).
 - [ARCHITECTURE.md](ARCHITECTURE.md) — Active rules: the architectural rules in force, with stable section numbers (3052 lines).
 - [ARCHITECTURE-RATIONALE.md](ARCHITECTURE-RATIONALE.md) — Rationale: detailed operational notes, migration status and case studies (549 lines).

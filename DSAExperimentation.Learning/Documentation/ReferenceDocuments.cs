@@ -1,4 +1,5 @@
 using System.Text;
+using System.Text.Json;
 using System.Text.RegularExpressions;
 
 using DSAExperimentation.Learning.Evidence;
@@ -21,6 +22,14 @@ internal static class ReferenceDocuments
     internal const string ArchitectureReferenceFile = "ARCHITECTURE-REFERENCE.md";
 
     internal const string WorklistReferenceFile = "IMPROVEMENT-WORKLIST-REFERENCE.md";
+
+    internal const string DocumentationIndexFile = "DOCUMENTATION-INDEX.json";
+
+    private static readonly JsonSerializerOptions JsonOptions = new()
+    {
+        PropertyNamingPolicy = JsonNamingPolicy.CamelCase,
+        WriteIndented = true,
+    };
 
     private static readonly Regex Heading =
         new(@"^(?<level>#{2,6})[ \t]+(?<text>[^\r\n]+?)[ \t]*\r?$", RegexOptions.Multiline | RegexOptions.CultureInvariant);
@@ -55,6 +64,7 @@ internal static class ReferenceDocuments
     private static readonly IReadOnlyList<(string File, string Role, string Purpose)> EntryDocuments =
     [
         ("README.md", "Repository front door", "the library idea, problem corpus, layout and try-it commands"),
+        (DocumentationIndexFile, "Machine-readable document index", "documents, headings, stable sections and work-item ids"),
         ("ARCHITECTURE-REFERENCE.md", "Generated architecture index", "every architecture heading and its companion document"),
         ("ARCHITECTURE.md", "Active rules", "the architectural rules in force, with stable section numbers"),
         ("ARCHITECTURE-RATIONALE.md", "Rationale", "detailed operational notes, migration status and case studies"),
@@ -81,19 +91,27 @@ internal static class ReferenceDocuments
     {
         var architecture = ArchitectureReference(root);
         var worklist = WorklistReference(root);
+        var index = DocumentationIndex(root, architecture, worklist);
+        var generatedLineCounts = GeneratedLineCounts(architecture, worklist);
+        generatedLineCounts[DocumentationIndexFile] = LineCount(index);
 
         return
         [
-            (DocumentsFile, DocumentsReference(root, GeneratedLineCounts(architecture, worklist))),
+            (DocumentsFile, DocumentsReference(root, generatedLineCounts)),
             (ArchitectureReferenceFile, architecture),
             (WorklistReferenceFile, worklist),
+            (DocumentationIndexFile, index),
         ];
     }
 
-    internal static string DocumentsReference(string root) =>
-        DocumentsReference(
-            root,
-            GeneratedLineCounts(ArchitectureReference(root), WorklistReference(root)));
+    internal static string DocumentsReference(string root)
+    {
+        var architecture = ArchitectureReference(root);
+        var worklist = WorklistReference(root);
+        var generatedLineCounts = GeneratedLineCounts(architecture, worklist);
+        generatedLineCounts[DocumentationIndexFile] = LineCount(DocumentationIndex(root, architecture, worklist));
+        return DocumentsReference(root, generatedLineCounts);
+    }
 
     private static string DocumentsReference(string root, IReadOnlyDictionary<string, int> generatedLineCounts)
     {
@@ -308,14 +326,117 @@ internal static class ReferenceDocuments
             .Append('\n').Append('\n');
     }
 
-    private static IReadOnlyDictionary<string, int> GeneratedLineCounts(
+    private static Dictionary<string, int> GeneratedLineCounts(
         string architecture,
         string worklist) =>
-        new Dictionary<string, int>(StringComparer.Ordinal)
+        new(StringComparer.Ordinal)
         {
             [ArchitectureReferenceFile] = LineCount(architecture),
             [WorklistReferenceFile] = LineCount(worklist),
         };
+
+    private static string DocumentationIndex(string root, string architecture, string worklist)
+    {
+        var generated = new Dictionary<string, string>(StringComparer.Ordinal)
+        {
+            [ArchitectureReferenceFile] = architecture,
+            [WorklistReferenceFile] = worklist,
+        };
+        var documents = new List<DocumentEntry>();
+        var sections = new List<SectionEntry>();
+
+        foreach (var document in EntryDocuments.Where(document => document.File != DocumentationIndexFile))
+        {
+            var content = generated.TryGetValue(document.File, out var generatedContent)
+                ? generatedContent
+                : File.Exists(Path.Combine(root, document.File))
+                    ? File.ReadAllText(Path.Combine(root, document.File))
+                    : string.Empty;
+            var headings = DocumentHeadings(content);
+
+            documents.Add(new DocumentEntry(
+                document.File,
+                document.Role,
+                document.Purpose,
+                [.. headings.Select(heading => new HeadingEntry(heading.Text, heading.Line, heading.Anchor, heading.Section))]));
+
+            if (ArchitectureDocuments.Any(candidate => candidate.File == document.File))
+            {
+                sections.AddRange(headings
+                    .Where(heading => heading.Section is not null)
+                    .Select(heading => new SectionEntry(
+                        heading.Section!,
+                        document.File,
+                        document.Role,
+                        heading.Text,
+                        heading.Line,
+                        heading.Anchor)));
+            }
+        }
+
+        var model = new DocumentationIndexModel(
+            SchemaVersion: 1,
+            Documents: documents,
+            Sections: [.. sections.OrderBy(section => section.Section, StringComparer.Ordinal)
+                .ThenBy(section => section.Path, StringComparer.Ordinal)
+                .ThenBy(section => section.Line)],
+            ActiveItems: [.. ItemsIn(root, "IMPROVEMENT-WORKLIST.md").Select(item => new WorklistItemEntry(
+                item.Id, item.Label, "IMPROVEMENT-WORKLIST.md", item.Line))],
+            HistoricalItems: [.. ItemsIn(root, "IMPROVEMENT-WORKLIST-HISTORY.md").Select(item => new WorklistItemEntry(
+                item.Id, item.Label, "IMPROVEMENT-WORKLIST-HISTORY.md", item.Line))]);
+
+        return JsonSerializer.Serialize(model, JsonOptions).Replace("\r\n", "\n", StringComparison.Ordinal) + "\n";
+    }
+
+    private static IReadOnlyList<(string Text, int Line, string Anchor, string? Section)> DocumentHeadings(string content)
+    {
+        var headings = new List<(string Text, int Line, string Anchor, string? Section)>();
+
+        foreach (Match match in Heading.Matches(content))
+        {
+            var text = match.Groups["text"].Value.Trim();
+
+            if (string.IsNullOrWhiteSpace(text))
+            {
+                continue;
+            }
+
+            var line = content.AsSpan(0, match.Index).Count('\n') + 1;
+            var number = SectionNumber.Match(text);
+            headings.Add((
+                text,
+                line,
+                EvidenceModel.AnchorOf(text),
+                number.Success ? number.Groups["number"].Value : null));
+        }
+
+        return headings;
+    }
+
+    private sealed record DocumentationIndexModel(
+        int SchemaVersion,
+        IReadOnlyList<DocumentEntry> Documents,
+        IReadOnlyList<SectionEntry> Sections,
+        IReadOnlyList<WorklistItemEntry> ActiveItems,
+        IReadOnlyList<WorklistItemEntry> HistoricalItems);
+
+    private sealed record DocumentEntry(
+        string Path,
+        string Role,
+        string Purpose,
+        IReadOnlyList<HeadingEntry> Headings);
+
+    private sealed record HeadingEntry(string Text, int Line, string Anchor, string? Section);
+
+    private sealed record SectionEntry(
+        string Section,
+        string Path,
+        string Role,
+        string Text,
+        int Line,
+        string Anchor);
+
+    private sealed record WorklistItemEntry(string Id, string Label, string Path, int Line);
 
     private static int LineCount(string content) =>
         content.Count(character => character == '\n');

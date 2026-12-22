@@ -106,7 +106,8 @@ if (args is [DocsCommand])
 {
     ReferenceDocuments.Write(Repository.Root());
     Console.WriteLine(
-        $"Wrote {ReferenceDocuments.DocumentsFile}, {ReferenceDocuments.ArchitectureReferenceFile} and {ReferenceDocuments.WorklistReferenceFile}.");
+        $"Wrote {ReferenceDocuments.DocumentsFile}, {ReferenceDocuments.DocumentationIndexFile}, "
+        + $"{ReferenceDocuments.ArchitectureReferenceFile} and {ReferenceDocuments.WorklistReferenceFile}.");
     return 0;
 }
 

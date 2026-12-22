@@ -1,3 +1,4 @@
+using System.Text.Json;
 using System.Text.RegularExpressions;
 
 using DSAExperimentation.Learning.Documentation;
@@ -140,6 +141,26 @@ public sealed class ReferenceDocumentsTests
         Assert.Contains("## Closed item index", reference, StringComparison.Ordinal);
         Assert.Contains("- **P0.1** — ", reference, StringComparison.Ordinal);
         Assert.Contains("- **P1.1** — ", reference, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void DocumentationIndex_ExposesDocumentsSectionsAndWorklistItems()
+    {
+        var root = TestRepository.Root();
+        using var document = JsonDocument.Parse(ReferenceDocuments.Render(root)
+            .Single(entry => entry.RelativePath == ReferenceDocuments.DocumentationIndexFile).Content);
+        var entry = document.RootElement;
+        var documents = entry.GetProperty("documents").EnumerateArray().ToList();
+        var sections = entry.GetProperty("sections").EnumerateArray().ToList();
+
+        Assert.Contains(documents, candidate => candidate.GetProperty("path").GetString() == "ARCHITECTURE.md");
+        Assert.Contains(documents, candidate => candidate.GetProperty("path").GetString() == "README.md");
+        Assert.Contains(sections, section => section.GetProperty("section").GetString() == "17.9"
+            && section.GetProperty("path").GetString() == "ARCHITECTURE.md");
+        Assert.Contains(sections, section => section.GetProperty("section").GetString() == "17.9"
+            && section.GetProperty("path").GetString() == "ARCHITECTURE-RATIONALE.md");
+        Assert.Contains(entry.GetProperty("activeItems").EnumerateArray(), item => item.GetProperty("id").GetString() == "L1");
+        Assert.Contains(entry.GetProperty("historicalItems").EnumerateArray(), item => item.GetProperty("id").GetString() == "P0.1");
     }
 
     [Fact]
