@@ -30296,6 +30296,20 @@
       "source": "declaration: implemented interface"
     },
     {
+      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Harmonic.FiniteFourier",
+      "kind": "requires",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.IAbelianGroup\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Harmonic.FiniteFourier",
+      "kind": "requires",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Rings.IField\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
       "from": "DSAExperimentation.Domain.Mathematics.Algebra.Lattices.IBooleanAlgebra\u00601",
       "kind": "implements",
       "to": "DSAExperimentation.Domain.Mathematics.Algebra.Lattices.IDistributiveLattice\u00601",
