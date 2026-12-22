@@ -1,5 +1,6 @@
 using DSAExperimentation.Learning.Concepts;
 using DSAExperimentation.Learning.Model;
+using DSAExperimentation.Learning.Pages;
 
 namespace DSAExperimentation.Learning.Tests;
 
@@ -12,6 +13,84 @@ namespace DSAExperimentation.Learning.Tests;
 public sealed partial class CuratedRelationshipsTests
 {
     private const string RestrictedRoleName = "Restricted";
+
+    [Fact]
+    public void EveryCuratedRelationship_RendersOnTheGeneratedPagesItJoins()
+    {
+        var conceptPages = ConceptPages.Render()
+            .ToDictionary(page => page.RelativePath, page => page.Content, StringComparer.Ordinal);
+        var problemPages = ProblemPages.Render()
+            .ToDictionary(page => page.RelativePath, page => page.Content, StringComparer.Ordinal);
+        var findings = new List<string>();
+
+        foreach (var relationship in CuratedRelationships.All)
+        {
+            var statement = $"{relationship.From.Identity} to {relationship.To.Identity} ({relationship.Kind})";
+
+            if (relationship.From.Kind == RelationshipEndKind.Concept
+                && relationship.To.Kind == RelationshipEndKind.Concept)
+            {
+                var fromPage = conceptPages[ConceptPages.RelativePathOf(relationship.From.Type)];
+                var toPage = conceptPages[ConceptPages.RelativePathOf(relationship.To.Type)];
+
+                if (!fromPage.Contains(relationship.Source, StringComparison.Ordinal)
+                    || !toPage.Contains(relationship.Source, StringComparison.Ordinal))
+                {
+                    findings.Add($"{statement} does not render its source on both concept pages.");
+                }
+            }
+            else if (relationship.Kind == RelationshipKind.States)
+            {
+                var page = conceptPages[ConceptPages.RelativePathOf(relationship.To.Type)];
+                var expected = $"- `{relationship.From.Identity}` — stated in `{relationship.Source}`";
+
+                if (!page.Contains(expected, StringComparison.Ordinal))
+                {
+                    findings.Add($"{statement} does not render its contract statement on its concept page.");
+                }
+            }
+            else if (relationship.Kind == RelationshipKind.Implements)
+            {
+                var page = conceptPages[ConceptPages.RelativePathOf(relationship.To.Type)];
+
+                if (!page.Contains(relationship.From.Identity, StringComparison.Ordinal)
+                    || !page.Contains(relationship.Source, StringComparison.Ordinal))
+                {
+                    findings.Add($"{statement} does not render its implementation on its concept page.");
+                }
+            }
+            else if (relationship.Kind == RelationshipKind.ReducesTo
+                && relationship.From.Kind == RelationshipEndKind.Strategy)
+            {
+                var conceptPage = conceptPages[ConceptPages.RelativePathOf(relationship.To.Type)];
+                var problemPage = problemPages[ProblemPages.RelativePathOf(relationship.From.Type)];
+                var slug = ConceptApplications.SlugOf(relationship.From.Type);
+                var conceptTitle = ConceptSet.InstanceOf(relationship.To.Type).Title;
+
+                if (relationship.Variation is not { } variation
+                    || !problemPage.Contains(
+                        $"- applies [{conceptTitle}](../Concepts/{relationship.To.Type.Name}.md) / {variation.Title}",
+                        StringComparison.Ordinal)
+                    || !conceptPage.Contains($"../Problems/{slug}.md", StringComparison.Ordinal))
+                {
+                    findings.Add($"{statement} is not rendered on its problem and concept pages.");
+                }
+            }
+            else if (relationship.Kind == RelationshipKind.ReducesTo
+                && relationship.From.Kind == RelationshipEndKind.Question)
+            {
+                var page = conceptPages[ConceptPages.RelativePathOf(relationship.To.Type)];
+                var conceptTitle = ConceptSet.InstanceOf(relationship.To.Type).Title;
+
+                if (!page.Contains($"would apply {conceptTitle}", StringComparison.Ordinal))
+                {
+                    findings.Add($"{statement} is not rendered as a proposed application on its concept page.");
+                }
+            }
+        }
+
+        AssertNoFindings(findings);
+    }
 
     [Fact]
     public void EveryRelationshipWithAVariation_TakesOneOfItsConceptsOwnVariations()

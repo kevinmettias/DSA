@@ -88,6 +88,28 @@ public sealed class ConceptSemanticGuardsTests
     }
 
     [Fact]
+    public void EveryConceptDocument_StatesNonEmptyPreconditionsAndInvariants()
+    {
+        var conceptsFolder = Path.Combine(TestRepository.Root(), "DSAExperimentation.Learning", "Concepts");
+        var findings = new List<string>();
+
+        foreach (var concept in ConceptSet.TypesIn(typeof(Concept).Assembly))
+        {
+            var document = File.ReadAllText(ConceptDocuments.PathOf(concept, conceptsFolder));
+
+            foreach (var title in new[] { "Preconditions", "Invariants" })
+            {
+                if (string.IsNullOrWhiteSpace(ConceptSections.BodyUnder(document, title)))
+                {
+                    findings.Add($"{concept.Name} has no authored {title} section.");
+                }
+            }
+        }
+
+        Assert.True(findings.Count == 0, string.Join(Environment.NewLine, findings));
+    }
+
+    [Fact]
     public void EveryConcept_HasSemanticAnchors()
     {
         var unguarded = ConceptSet.TypesIn(typeof(Concept).Assembly)
