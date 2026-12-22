@@ -1,0 +1,196 @@
+using DSAExperimentation.Domain.Mathematics.Algebra.Semirings;
+using DSAExperimentation.Domain.Mathematics.Differential;
+using DSAExperimentation.Domain.Mathematics.Geometry;
+using DSAExperimentation.Domain.Mathematics.Topology;
+
+namespace DSAExperimentation.Tests.Domain.Mathematics.Geometry;
+
+// U54: sheaves, locales, Finsler and conformal geometry, synthetic differential geometry and tropical
+// geometry. The tests hold each witness to its law suite and also feed deliberately broken witnesses
+// so mutation of the law code is killed.
+public sealed class U54BoundaryGeometryTopologyTests
+{
+    [Fact]
+    public void Sheaf_GluesUniqueSectionsOnTheSmallCovering()
+    {
+        var sheaf = new FiniteBitSheaf();
+
+        for (var open = 0; open <= 3; open++)
+        {
+            Assert.True(SheafAndLocaleLaws.HasUniqueGluing(sheaf, open));
+        }
+
+        Assert.False(SheafAndLocaleLaws.HasUniqueGluing(new BrokenGluingSheaf(), 3));
+    }
+
+    [Fact]
+    public void Locale_FrameDistributesAndPointsAreCompletelyPrimeFilters()
+    {
+        int[] samples = Enumerable.Range(0, 8).ToArray();
+
+        Assert.True(FrameLaws.SatisfiesFrameLaws<PowerSetFrame, int>(samples));
+
+        for (var point = 0; point < 3; point++)
+        {
+            var bit = 1 << point;
+            Assert.True(SheafAndLocaleLaws.IsFramePoint<PowerSetFrame, int>(value => (value & bit) != 0, samples));
+        }
+
+        Assert.False(SheafAndLocaleLaws.IsFramePoint<PowerSetFrame, int>(value => value != 0, samples));
+        Assert.False(FrameLaws.SatisfiesFrameLaws<BrokenDistributiveFrame, int>([0, 1, 2, 3, 4]));
+    }
+
+    [Fact]
+    public void Finsler_RiemannianAndRandersNormsSatisfyTriangleAndHomogeneity()
+    {
+        var points = new[] { 0.5, 0.25 };
+        double[][] directions =
+        [
+            [1.0, 0.0],
+            [0.0, 1.0],
+            [1.0, 1.0],
+            [-1.0, 2.0],
+        ];
+        double[] scales = [0.0, 0.5, 2.0, 3.0];
+        var riemannian = new RiemannianFinslerMetric(new EuclideanRiemannianMetric());
+        var randers = new RandersFinslerMetric();
+
+        Assert.True(FinslerGeometry.SatisfiesNormLaws(riemannian, points, directions, scales));
+        Assert.True(FinslerGeometry.SatisfiesNormLaws(randers, points, directions, scales));
+        Assert.NotEqual(randers.Norm(points, [1.0, 0.0]), randers.Norm(points, [-1.0, 0.0]));
+        Assert.False(FinslerGeometry.SatisfiesTriangleInequality(new NonTriangleNorm(), points, directions));
+    }
+
+    [Fact]
+    public void ConformalMetrics_PreserveAnglesAndRejectAnisotropicScaling()
+    {
+        var euclidean = new EuclideanRiemannianMetric();
+        var scaled = new ConformalScaledMetric(euclidean, point => 2.0 + point[0]);
+        var point = new[] { 0.5, 0.25 };
+        double[] left = [1.0, 0.0];
+        double[] right = [1.0, 1.0];
+
+        Assert.True(ConformalGeometry.IsConformal(euclidean, scaled, point));
+        Assert.Equal(
+            ConformalGeometry.Angle(euclidean, point, left, right),
+            ConformalGeometry.Angle(scaled, point, left, right),
+            9);
+        Assert.False(ConformalGeometry.IsConformal(euclidean, new AnisotropicMetric(), point));
+    }
+
+    [Fact]
+    public void SyntheticDifferential_InfinitesimalSquaresToZeroAndComputesDerivative()
+    {
+        Assert.True(SyntheticDifferentialGeometry.SatisfiesNilpotentAxiom);
+        Assert.True(SyntheticDifferentialGeometry.IsNilpotent(DualNumber.Epsilon));
+        Assert.False(SyntheticDifferentialGeometry.IsNilpotent(DualNumber.One));
+
+        var evaluated = SyntheticDifferentialGeometry.Evaluate(value => DualNumber.Multiply(value, value), 3.0);
+        Assert.Equal(9.0, evaluated.Real);
+        Assert.Equal(6.0, evaluated.Infinitesimal);
+        Assert.Equal(6.0, SyntheticDifferentialGeometry.Derivative(value => DualNumber.Multiply(value, value), 3.0));
+    }
+
+    [Fact]
+    public void Tropical_EvaluatesPolynomialAndTropicalLineIsAMetricGraph()
+    {
+        var value = TropicalGeometry.EvaluatePolynomial<MinPlus<long>, long>([3L, 2L, 1L], 4L);
+        Assert.Equal(3L, value);
+
+        var line = TropicalGeometry.TropicalLine(2.0);
+        Assert.Equal(4, line.VertexCount);
+        Assert.Equal(4.0, line.ShortestDistance(1, 2), 9);
+        Assert.Equal(2.0, line.ShortestDistance(0, 1), 9);
+        Assert.True(line.SatisfiesMetricAxioms());
+    }
+
+    private sealed class BrokenGluingSheaf : ISheaf<int, int>
+    {
+        private readonly FiniteBitSheaf _inner = new();
+
+        public IReadOnlyList<int> Sections(int open) => open == 3 ? [0, 1, 2] : _inner.Sections(open);
+
+        public int Restrict(int from, int to, int section) => _inner.Restrict(from, to, section);
+
+        public IReadOnlyList<int> Cover(int open) => _inner.Cover(open);
+
+        public int Overlap(int left, int right) => _inner.Overlap(left, right);
+    }
+
+    private readonly struct BrokenDistributiveFrame : IFrame<int>
+    {
+        public static int Top => 1;
+
+        public static int Bottom => 0;
+
+        public static int Meet(int left, int right)
+        {
+            if (left == right)
+            {
+                return left;
+            }
+
+            if (left == 1)
+            {
+                return right;
+            }
+
+            if (right == 1)
+            {
+                return left;
+            }
+
+            return 0;
+        }
+
+        public static int Join(int left, int right)
+        {
+            if (left == right)
+            {
+                return left;
+            }
+
+            if (left == 0)
+            {
+                return right;
+            }
+
+            if (right == 0)
+            {
+                return left;
+            }
+
+            return 1;
+        }
+
+        public static int JoinAll(IReadOnlyList<int> elements)
+        {
+            var result = 0;
+
+            foreach (var element in elements)
+            {
+                result = Join(result, element);
+            }
+
+            return result;
+        }
+    }
+
+    private readonly struct NonTriangleNorm : IFinslerMetric
+    {
+        public double Norm(double[] point, double[] direction) =>
+            Math.Pow(Math.Abs(direction[0]) + Math.Abs(direction[1]), 2.0);
+    }
+
+    private readonly struct AnisotropicMetric : IRiemannianMetric
+    {
+        public IManifold UnderlyingManifold => new EuclideanManifold(2);
+
+        public int Dimension => 2;
+
+        public double Component(int first, int second, double[] point) =>
+            first == second ? first == 0 ? 1.0 : 2.0 : 0.0;
+
+        public double Derivative(int first, int second, int direction, double[] point) => 0.0;
+    }
+}
