@@ -4,8 +4,10 @@
 rather than against a concrete data structure. The design is then stress-tested by composing
 the library into solutions for more than a thousand LeetCode problems.**
 
-For the complete navigation map, including architecture rules, evidence, walklists and generated
-learning indexes, start at [DOCUMENTS.md](DOCUMENTS.md).
+Start here for the map over architecture rules, evidence, worklists and learning indexes:
+- [DOCUMENTS.md](DOCUMENTS.md) — the human documentation map;
+- [AGENTS.md](AGENTS.md) — the agent entry point;
+- [DOCUMENTATION-INDEX.json](DOCUMENTATION-INDEX.json) — the machine-readable index of documents, headings, sections and work items.
 
 C# · .NET 10 · ~24,100 lines of core-library code · 35 data-structure and 37 algorithm folders ·
 1,105 problem solutions · 8,158 test methods · 4,558 benchmarks
