@@ -32326,6 +32326,41 @@
       "source": "declaration: implemented interface"
     },
     {
+      "from": "DSAExperimentation.Domain.Mathematics.Measure.CountingMeasure3",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Measure.IFiniteMeasure\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Measure.FiniteMeasureLaw",
+      "kind": "requires",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Lattices.IBooleanAlgebra\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Measure.PowerSetBooleanAlgebra3",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Lattices.IBooleanAlgebra\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Measure.PowerSetBooleanAlgebra3",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Lattices.IDistributiveLattice\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Measure.PowerSetBooleanAlgebra3",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Lattices.ILattice\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
       "from": "DSAExperimentation.Domain.Mathematics.Metrics.L1Norm",
       "kind": "implements",
       "to": "DSAExperimentation.Domain.Mathematics.Metrics.ILpNorm",
