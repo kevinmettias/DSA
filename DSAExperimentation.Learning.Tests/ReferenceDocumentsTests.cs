@@ -133,6 +133,16 @@ public sealed class ReferenceDocumentsTests
     }
 
     [Fact]
+    public void WorklistReference_IndexesHistoricalItemIds()
+    {
+        var reference = Normalized(ReferenceDocuments.WorklistReference(TestRepository.Root()));
+
+        Assert.Contains("## Closed item index", reference, StringComparison.Ordinal);
+        Assert.Contains("- **P0.1** — ", reference, StringComparison.Ordinal);
+        Assert.Contains("- **P1.1** — ", reference, StringComparison.Ordinal);
+    }
+
+    [Fact]
     public void ArchitectureReference_KeepsActiveRulesSeparateFromCompanions()
     {
         var reference = Normalized(ReferenceDocuments.ArchitectureReference(TestRepository.Root()));

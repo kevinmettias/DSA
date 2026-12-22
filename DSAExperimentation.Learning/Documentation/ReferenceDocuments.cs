@@ -79,15 +79,23 @@ internal static class ReferenceDocuments
 
     internal static IReadOnlyList<(string RelativePath, string Content)> Render(string root)
     {
+        var architecture = ArchitectureReference(root);
+        var worklist = WorklistReference(root);
+
         return
         [
-            (DocumentsFile, DocumentsReference(root)),
-            (ArchitectureReferenceFile, ArchitectureReference(root)),
-            (WorklistReferenceFile, WorklistReference(root)),
+            (DocumentsFile, DocumentsReference(root, GeneratedLineCounts(architecture, worklist))),
+            (ArchitectureReferenceFile, architecture),
+            (WorklistReferenceFile, worklist),
         ];
     }
 
-    internal static string DocumentsReference(string root)
+    internal static string DocumentsReference(string root) =>
+        DocumentsReference(
+            root,
+            GeneratedLineCounts(ArchitectureReference(root), WorklistReference(root)));
+
+    private static string DocumentsReference(string root, IReadOnlyDictionary<string, int> generatedLineCounts)
     {
         var text = new StringBuilder();
 
@@ -97,7 +105,7 @@ internal static class ReferenceDocuments
         text.Append("you need; the generated indexes join the authored documents without replacing them.")
             .Append('\n').Append('\n');
 
-        AppendDocuments(text, root, EntryDocuments);
+        AppendDocuments(text, root, EntryDocuments, generatedLineCounts);
         text.Append("## Citation and navigation rules").Append('\n').Append('\n');
         text.Append("- Architectural section numbers (`§17.9`, `ARCHITECTURE 21.4`) are stable; ")
             .Append("[ARCHITECTURE-REFERENCE.md](ARCHITECTURE-REFERENCE.md) maps each number to every document carrying it.")
@@ -136,9 +144,9 @@ internal static class ReferenceDocuments
         AppendSectionMap(text, root);
         text.Append("## Active rules").Append('\n').Append('\n');
 
-        foreach (var heading in HeadingsIn(root, "ARCHITECTURE.md"))
+        foreach (var (heading, line) in HeadingsIn(root, "ARCHITECTURE.md"))
         {
-            AppendHeading(text, "ARCHITECTURE.md", heading);
+            AppendHeading(text, "ARCHITECTURE.md", heading, line);
         }
 
         text.Append('\n').Append("## Detailed companions").Append('\n').Append('\n');
@@ -147,9 +155,9 @@ internal static class ReferenceDocuments
         {
             text.Append("### ").Append(document.File).Append(" — ").Append(document.Role).Append('\n').Append('\n');
 
-            foreach (var heading in HeadingsIn(root, document.File))
+            foreach (var (heading, line) in HeadingsIn(root, document.File))
             {
-                AppendHeading(text, document.File, heading);
+                AppendHeading(text, document.File, heading, line);
             }
 
             text.Append('\n');
@@ -180,14 +188,14 @@ internal static class ReferenceDocuments
         AppendDocuments(text, root, WorklistDocuments);
         text.Append("## Active worklist").Append('\n').Append('\n');
 
-        foreach (var heading in HeadingsIn(root, "IMPROVEMENT-WORKLIST.md"))
+        foreach (var (heading, line) in HeadingsIn(root, "IMPROVEMENT-WORKLIST.md"))
         {
-            AppendHeading(text, "IMPROVEMENT-WORKLIST.md", heading);
+            AppendHeading(text, "IMPROVEMENT-WORKLIST.md", heading, line);
         }
 
         text.Append('\n').Append("## Active item index").Append('\n').Append('\n');
 
-        foreach (var item in ActiveItemsIn(root))
+        foreach (var item in ItemsIn(root, "IMPROVEMENT-WORKLIST.md"))
         {
             text.Append("- **").Append(item.Id).Append("** — ").Append(item.Label).Append(" (line ")
                 .Append(item.Line).Append(')').Append('\n');
@@ -195,16 +203,24 @@ internal static class ReferenceDocuments
 
         text.Append('\n').Append("## Programme records").Append('\n').Append('\n');
 
-        foreach (var heading in HeadingsIn(root, "IMPROVEMENT-WORKLIST-PROGRAM.md"))
+        foreach (var (heading, line) in HeadingsIn(root, "IMPROVEMENT-WORKLIST-PROGRAM.md"))
         {
-            AppendHeading(text, "IMPROVEMENT-WORKLIST-PROGRAM.md", heading);
+            AppendHeading(text, "IMPROVEMENT-WORKLIST-PROGRAM.md", heading, line);
         }
 
         text.Append('\n').Append("## Closed history").Append('\n').Append('\n');
 
-        foreach (var heading in HeadingsIn(root, "IMPROVEMENT-WORKLIST-HISTORY.md"))
+        foreach (var (heading, line) in HeadingsIn(root, "IMPROVEMENT-WORKLIST-HISTORY.md"))
         {
-            AppendHeading(text, "IMPROVEMENT-WORKLIST-HISTORY.md", heading);
+            AppendHeading(text, "IMPROVEMENT-WORKLIST-HISTORY.md", heading, line);
+        }
+
+        text.Append('\n').Append("## Closed item index").Append('\n').Append('\n');
+
+        foreach (var item in ItemsIn(root, "IMPROVEMENT-WORKLIST-HISTORY.md"))
+        {
+            text.Append("- **").Append(item.Id).Append("** — ").Append(item.Label).Append(" (line ")
+                .Append(item.Line).Append(')').Append('\n');
         }
 
         text.Append('\n').Append("The active ledger: [IMPROVEMENT-WORKLIST.md](IMPROVEMENT-WORKLIST.md).")
@@ -215,11 +231,11 @@ internal static class ReferenceDocuments
 
     private static void AppendSectionMap(StringBuilder text, string root)
     {
-        var entries = new SortedDictionary<string, List<(string File, string Role, string Heading)>>(StringComparer.Ordinal);
+        var entries = new SortedDictionary<string, List<(string File, string Role, string Heading, int Line)>>(StringComparer.Ordinal);
 
         foreach (var document in ArchitectureDocuments)
         {
-            foreach (var heading in HeadingsIn(root, document.File))
+            foreach (var (heading, line) in HeadingsIn(root, document.File))
             {
                 var match = SectionNumber.Match(heading);
 
@@ -236,7 +252,7 @@ internal static class ReferenceDocuments
                     entries[number] = list;
                 }
 
-                list.Add((document.File, document.Role, heading));
+                list.Add((document.File, document.Role, heading, line));
             }
         }
 
@@ -251,7 +267,7 @@ internal static class ReferenceDocuments
 
             text.AppendJoin("; ", documents.Select(document =>
                 $"[{document.Heading.Replace("]", "\\]", StringComparison.Ordinal)}]"
-                + $"({document.File}#{EvidenceModel.AnchorOf(document.Heading)}) ({document.Role})"));
+                + $"({document.File}#{EvidenceModel.AnchorOf(document.Heading)}) ({document.Role}, line {document.Line})"));
 
             text.Append('\n');
         }
@@ -259,9 +275,9 @@ internal static class ReferenceDocuments
         text.Append('\n');
     }
 
-    private static IEnumerable<(string Id, string Label, int Line)> ActiveItemsIn(string root)
+    private static IEnumerable<(string Id, string Label, int Line)> ItemsIn(string root, string file)
     {
-        var path = Path.Combine(root, "IMPROVEMENT-WORKLIST.md");
+        var path = Path.Combine(root, file);
 
         if (!File.Exists(path))
         {
@@ -292,17 +308,32 @@ internal static class ReferenceDocuments
             .Append('\n').Append('\n');
     }
 
+    private static IReadOnlyDictionary<string, int> GeneratedLineCounts(
+        string architecture,
+        string worklist) =>
+        new Dictionary<string, int>(StringComparer.Ordinal)
+        {
+            [ArchitectureReferenceFile] = LineCount(architecture),
+            [WorklistReferenceFile] = LineCount(worklist),
+        };
+
+    private static int LineCount(string content) =>
+        content.Count(character => character == '\n');
+
     private static void AppendDocuments(
         StringBuilder text,
         string root,
-        IReadOnlyList<(string File, string Role, string Purpose)> documents)
+        IReadOnlyList<(string File, string Role, string Purpose)> documents,
+        IReadOnlyDictionary<string, int>? generatedLineCounts = null)
     {
         text.Append("## Documents").Append('\n').Append('\n');
 
         foreach (var document in documents)
         {
             var path = Path.Combine(root, document.File);
-            var lines = File.Exists(path) ? File.ReadAllLines(path).Length : 0;
+            var lines = generatedLineCounts is not null && generatedLineCounts.TryGetValue(document.File, out var generated)
+                ? generated
+                : File.Exists(path) ? File.ReadAllLines(path).Length : 0;
 
             text.Append("- [").Append(document.File).Append("](").Append(document.File).Append(") — ")
                 .Append(document.Role).Append(": ").Append(document.Purpose)
@@ -312,7 +343,7 @@ internal static class ReferenceDocuments
         text.Append('\n');
     }
 
-    private static IEnumerable<string> HeadingsIn(string root, string file)
+    private static IEnumerable<(string Text, int Line)> HeadingsIn(string root, string file)
     {
         var path = Path.Combine(root, file);
 
@@ -321,15 +352,20 @@ internal static class ReferenceDocuments
             return [];
         }
 
-        return Heading.Matches(File.ReadAllText(path))
-            .Select(match => match.Groups["text"].Value.Trim())
-            .Where(text => !string.IsNullOrWhiteSpace(text));
+        var content = File.ReadAllText(path);
+
+        return Heading.Matches(content)
+            .Select(match => (
+                Text: match.Groups["text"].Value.Trim(),
+                Line: content.AsSpan(0, match.Index).Count('\n') + 1))
+            .Where(heading => !string.IsNullOrWhiteSpace(heading.Text));
     }
 
-    private static void AppendHeading(StringBuilder text, string file, string heading)
+    private static void AppendHeading(StringBuilder text, string file, string heading, int line)
     {
         text.Append("- [").Append(heading.Replace("]", "\\]", StringComparison.Ordinal)).Append("](")
-            .Append(file).Append('#').Append(EvidenceModel.AnchorOf(heading)).Append(')').Append('\n');
+            .Append(file).Append('#').Append(EvidenceModel.AnchorOf(heading)).Append(") (line ")
+            .Append(line).Append(')').Append('\n');
     }
 
     internal static void Write(string root)
