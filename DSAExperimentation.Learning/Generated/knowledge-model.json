@@ -23240,9 +23240,86 @@
       "source": "declaration: implemented interface"
     },
     {
+      "from": "DSAExperimentation.DataStructures.Graphs.Automata.ConcatRegex",
+      "kind": "implements",
+      "to": "DSAExperimentation.DataStructures.Graphs.Automata.IRegex",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.DataStructures.Graphs.Automata.ConcatRegex",
+      "kind": "implements",
+      "to": "DSAExperimentation.DataStructures.Graphs.Automata.IRegularLanguage",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.DataStructures.Graphs.Automata.Dfa",
+      "kind": "implements",
+      "to": "DSAExperimentation.DataStructures.Graphs.Automata.IDeterministicFiniteAutomaton",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.DataStructures.Graphs.Automata.Dfa",
+      "kind": "implements",
+      "to": "DSAExperimentation.DataStructures.Graphs.Automata.IFiniteAutomaton",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.DataStructures.Graphs.Automata.Dfa",
+      "kind": "implements",
+      "to": "DSAExperimentation.DataStructures.Graphs.Automata.IRegularLanguage",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.DataStructures.Graphs.Automata.EmptyRegex",
+      "kind": "implements",
+      "to": "DSAExperimentation.DataStructures.Graphs.Automata.IRegex",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.DataStructures.Graphs.Automata.EmptyRegex",
+      "kind": "implements",
+      "to": "DSAExperimentation.DataStructures.Graphs.Automata.IRegularLanguage",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.DataStructures.Graphs.Automata.EpsilonRegex",
+      "kind": "implements",
+      "to": "DSAExperimentation.DataStructures.Graphs.Automata.IRegex",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.DataStructures.Graphs.Automata.EpsilonRegex",
+      "kind": "implements",
+      "to": "DSAExperimentation.DataStructures.Graphs.Automata.IRegularLanguage",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.DataStructures.Graphs.Automata.IDeterministicFiniteAutomaton",
+      "kind": "implements",
+      "to": "DSAExperimentation.DataStructures.Graphs.Automata.IFiniteAutomaton",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
       "from": "DSAExperimentation.DataStructures.Graphs.Automata.ILabeledTransitionStore\u00602",
       "kind": "implements",
       "to": "DSAExperimentation.DataStructures.Graphs.Automata.ILabeledTransitionLookup\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.DataStructures.Graphs.Automata.INondeterministicFiniteAutomaton",
+      "kind": "implements",
+      "to": "DSAExperimentation.DataStructures.Graphs.Automata.IFiniteAutomaton",
       "evidence": "Declared",
       "source": "declaration: implemented interface"
     },
@@ -23266,6 +23343,83 @@
       "to": "DSAExperimentation.DataStructures.Graphs.Automata.ILabeledTransitionLookup\u00602",
       "evidence": "Declared",
       "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.DataStructures.Graphs.Automata.LiteralRegex",
+      "kind": "implements",
+      "to": "DSAExperimentation.DataStructures.Graphs.Automata.IRegex",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.DataStructures.Graphs.Automata.LiteralRegex",
+      "kind": "implements",
+      "to": "DSAExperimentation.DataStructures.Graphs.Automata.IRegularLanguage",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.DataStructures.Graphs.Automata.Nfa",
+      "kind": "implements",
+      "to": "DSAExperimentation.DataStructures.Graphs.Automata.IFiniteAutomaton",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.DataStructures.Graphs.Automata.Nfa",
+      "kind": "implements",
+      "to": "DSAExperimentation.DataStructures.Graphs.Automata.INondeterministicFiniteAutomaton",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.DataStructures.Graphs.Automata.Nfa",
+      "kind": "implements",
+      "to": "DSAExperimentation.DataStructures.Graphs.Automata.IRegularLanguage",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.DataStructures.Graphs.Automata.RegexKleeneAlgebra",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Semirings.IKleeneAlgebra\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.DataStructures.Graphs.Automata.RegexKleeneAlgebra",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Semirings.ISemiring\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.DataStructures.Graphs.Automata.RegexNode",
+      "kind": "implements",
+      "to": "DSAExperimentation.DataStructures.Graphs.Automata.IRegex",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.DataStructures.Graphs.Automata.RegexNode",
+      "kind": "implements",
+      "to": "DSAExperimentation.DataStructures.Graphs.Automata.IRegularLanguage",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.DataStructures.Graphs.Automata.StarRegex",
+      "kind": "implements",
+      "to": "DSAExperimentation.DataStructures.Graphs.Automata.IRegex",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.DataStructures.Graphs.Automata.StarRegex",
+      "kind": "implements",
+      "to": "DSAExperimentation.DataStructures.Graphs.Automata.IRegularLanguage",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
     },
     {
       "from": "DSAExperimentation.DataStructures.Graphs.Automata.SuffixAutomaton",
@@ -23301,6 +23455,20 @@
       "to": "DSAExperimentation.DataStructures.Graphs.Automata.SuffixAutomaton",
       "evidence": "Declared",
       "source": "declaration: represents attribute, labeled transition system"
+    },
+    {
+      "from": "DSAExperimentation.DataStructures.Graphs.Automata.UnionRegex",
+      "kind": "implements",
+      "to": "DSAExperimentation.DataStructures.Graphs.Automata.IRegex",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.DataStructures.Graphs.Automata.UnionRegex",
+      "kind": "implements",
+      "to": "DSAExperimentation.DataStructures.Graphs.Automata.IRegularLanguage",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
     },
     {
       "from": "DSAExperimentation.DataStructures.Graphs.Cursors.CarriedFrameCursor\u00604",
@@ -31515,6 +31683,13 @@
     },
     {
       "from": "DSAExperimentation.Domain.Mathematics.Algebra.Semirings.FloatingMinPlus\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Semirings.ISemiring\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Semirings.IKleeneAlgebra\u00601",
       "kind": "implements",
       "to": "DSAExperimentation.Domain.Mathematics.Algebra.Semirings.ISemiring\u00601",
       "evidence": "Declared",
