@@ -227,6 +227,42 @@ public sealed class EvidencePageTests
             }
         }
 
+        var rendered = EvidencePage.Render();
+        var internalLink = new Regex(@"\]\(#(?<anchor>[^)\s]+)\)", RegexOptions.Compiled);
+        foreach (Match match in internalLink.Matches(rendered))
+        {
+            var anchor = match.Groups["anchor"].Value;
+            if (!anchors.Contains(anchor))
+            {
+                findings.Add($"Evidence page links missing internal anchor `{anchor}`.");
+            }
+        }
+
+        var architectureAnchors = new HashSet<string>(StringComparer.Ordinal);
+        foreach (var section in EvidenceModel.ArchitectureSections)
+        {
+            if (string.IsNullOrWhiteSpace(section.Anchor))
+            {
+                findings.Add($"Architecture evidence section `{section.Heading}` has an empty anchor.");
+                continue;
+            }
+
+            if (!architectureAnchors.Add(section.Anchor))
+            {
+                findings.Add($"Architecture evidence section `{section.Heading}` duplicates anchor `{section.Anchor}`.");
+            }
+        }
+
+        var architectureLink = new Regex(@"\]\(\.\./\.\./\.\./ARCHITECTURE-EVIDENCE\.md#(?<anchor>[^)\s]+)\)", RegexOptions.Compiled);
+        foreach (Match match in architectureLink.Matches(rendered))
+        {
+            var anchor = match.Groups["anchor"].Value;
+            if (!architectureAnchors.Contains(anchor))
+            {
+                findings.Add($"Evidence page links missing architecture evidence anchor `{anchor}`.");
+            }
+        }
+
         Assert.True(findings.Count == 0, string.Join(Environment.NewLine, findings));
     }
 
