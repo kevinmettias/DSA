@@ -601,6 +601,145 @@ valid C# as it is; each issue is Nomos's to fix. Observed with Nomos at `8747db1
   or a phantom witness — must name the law it adds. It is the mechanical form of "no law, no contract", and the
   one check that reads prose rather than structure.
 
+The structural-organization ruling (Program V, 2026-12-22) adds seven more, N15–N21, each the mechanical
+form of one of its rules. They share N10–N14's generalization principle: the check is the concept
+(language-agnostic, per-language strategies), and everything repository-specific — the Capability/Object
+roles, the empirical register, the subject and field vocabularies, the tier prefixes — is declared, never
+guessed, so the same checks serve xvpe and its ecosystem.
+
+- **N15. No check requires a capability witness to be a struct — the zero-cost rule (requested 2026-12-22).**
+  The hybrid splits contracts into Capability (composable, zero-cost) and Object (computed-over), but nothing
+  enforces the zero-cost half: a Capability contract implemented by a class silently reintroduces virtual
+  dispatch in a hot loop (§8, L5's trie). A `check-witness-struct`: a type implementing a declared Capability
+  contract must be a struct (C#) / a zero-sized or `#[repr(transparent)]` type (Rust), never a class that
+  boxes. Which contracts are Capability is declared, not hardcoded.
+- **N16. No check separates empirical facts from structural properties (requested 2026-12-22).** Rule 6 files a
+  *contingent* property (measured, could be otherwise) in a separate empirical register and a *necessary*
+  property (provable) with the structure, but nothing enforces the boundary: structural code could hardcode a
+  measured constant, or the empirical register could be read by the primitives. A `check-empirical-separation`
+  (a layer-direction check between the declared empirical register and the structural trees, plus "no measured
+  constant in structural code"): the world's properties — constants, configurations, instantiation claims —
+  live only in the empirical register. It is the config/data-vs-logic split, declared per repository.
+- **N17. No check enforces one primary home per subject (requested 2026-12-22).** N12 catches a contract answered
+  across shapes, but not a *subject* split across two top-level trees — `NumberTheory` under both
+  `Domain/Mathematics/` and `Algorithms/`, the flaky division the plan dissolves. A `check-primary-home` (or
+  `check-no-duplicate-subject`): a declared subject may appear in exactly one tree, and a second placement of
+  the same storage is a violation. The subject vocabulary is declared per repository.
+- **N18. No check requires a cross-structure re-presentation to be declared (requested 2026-12-22).** Rule 7 makes
+  the folder tree the primary spine and every alternative — an alternative implementation, representation,
+  foundation, duality — a declared relationship, but nothing requires the declaration, so a raw adaptation or a
+  forced inheritance can stand in for `SetAsDiscreteCategory` or a role adapter. A `check-alternative-declared`:
+  a type that re-presents another type as a different contract must do so through a declared witness (attribute
+  or naming convention), never a raw adaptation or an inheritance used to fake a cross-cutting relation.
+- **N19. No check forbids a field name as a folder (requested 2026-12-22).** Rule 4 makes a field name provenance
+  (a concept-index source tag), never a folder, but nothing stops `NumberTheory/` or `Geometry/` from being
+  recreated as a folder — the syllabus-shaped tree the plan dissolves. A `check-field-provenance`: a folder name
+  must not be a declared field name; field provenance goes in attributes/concept-index metadata, not paths. The
+  field vocabulary is declared per repository.
+- **N20. No check requires a cost dependency to be stated (requested 2026-12-22).** §8's "performance independence
+  is the dangerous one" says a type whose complexity guarantee depends on a representation's cost must say so
+  (as `Heap` cross-references `HeapArray`'s O(1)), but nothing enforces it. A `check-cost-dependency` (advisory,
+  doc-comment): a type whose documented complexity names another type's cost must carry that cross-reference.
+  It generalizes unchanged.
+- **N21. No check ties a declared strategy-surface dimension to a Capability contract (requested 2026-12-22).** The
+  hybrid's guard is "every declared dimension is a Capability contract, and every Capability contract is a
+  declared dimension", but the two declarations are independent, so a composable contract can silently slip out
+  of the specialization machinery. A `check-dimension-completeness`: the strategy-surface declarations and the
+  declared Capability contracts must coincide.
+
+- **N22. No check enforces sibling independence — rule 2 (requested 2026-12-22).** Declared peer folders must not
+  depend on each other's subject except through a declared composition or witness, but nothing stops a sibling
+  from reading another sibling's subject directly. A `check-sibling-independence` (a dependency-direction check
+  among a declared peer group): siblings are separate axes that meet only through a deeper node that composes
+  them. It is the precise form of the `check-sibling-symmetry` note in O6.
+- **N23. No check enforces contract-implementer co-location — rule 3 (requested 2026-12-22).** N12/N13 check the
+  negative placement (a contract answered across shapes is a capability; a type must not implement a subfolder's
+  contract), but not the positive one: an interface and its implementations must co-locate, the interface at one
+  level and a folder for it holding the implementers (the `PriorityQueues`/`MinHeapOrder` shape). A
+  `check-contract-co-location`: a type's implementations live beside the interface they satisfy.
+- **N24. No check forbids composing an Object contract into a generic structure — the hybrid's reverse (requested
+  2026-12-22).** N15 checks that a Capability witness is a struct; the other direction is unenforced — a declared
+  Object contract (computed-over, virtual-dispatch fine) must not be a type parameter of a hot generic structure,
+  where it would dispatch in a loop. A `check-object-not-composed`: a declared Object contract must not appear as
+  a type argument to a generic structure/template. Composed-into and computed-over are not interchangeable.
+- **N25. No check requires a witness to be a value — functional design (requested 2026-12-22).** N15 says struct,
+  but not stateless-and-immutable: a witness with mutable fields or reference-identity semantics is a value
+  pretending to be a holder. A `check-value-witness`: a witness/representation must be an immutable value type
+  with value equality. It is the functional-design property xvpe's goal needs most (the Rust `Copy`/no-`Cell`
+  discipline).
+- **N26. No check enforces composition over inheritance (requested 2026-12-22).** N18 says a cross-structure
+  re-presentation must be declared; this is broader — a cross-cutting relation must use a witness (composition),
+  not inheritance, with inheritance reserved for genuine refinement along the spine. A
+  `check-composition-over-inheritance`: a type must not subclass to fake a cross-cutting relation. It is the Rust
+  `trait`-vs-newtype idiom made into a lint, and generalizes cleanest of the set.
+
+- **N27. No check requires a Capability type parameter to be constrained as a struct — the precise zero-cost rule
+  (requested 2026-12-22).** N15 says the witness is a struct, but the mechanism that actually erases the call is
+  the generic structure constraining its type parameter `where T : struct, ICapability<T>`; without the
+  constraint the JIT can still box. A `check-struct-witness-constraint`: a Capability contract used as a generic
+  type parameter must be constrained as a struct (C#) / a value generic (Rust).
+- **N28. No check enforces interface segregation — one contract, one capability (requested 2026-12-22).** A
+  contract is a single capability with a single law, but nothing stops a grab-bag interface of unrelated members
+  (no one law to state). A `check-interface-segregation`: a contract's members must be tied by a single stated law;
+  a grab-bag is a violation. The Interface Segregation Principle as a lint, generalizes unchanged.
+- **N29. No check requires a contract to state its cost obligation (requested 2026-12-22).** §21.10 says a contract
+  is operations + laws + cost obligations, but N14 checks the law only. A `check-cost-obligation`: a contract's doc
+  comment must state its cost obligation (the complexity a consumer may assume), completing N14 (law) and N20
+  (cross-type cost dependency).
+
+- **N30. No check requires a contract's laws to be mutation-tested (requested 2026-12-22).** N14 checks that a
+  contract states its law; nothing checks that the law is tested. DSA's discipline is "a mutation of each law is
+  killed", and a law suite is the test that asserts each law and fails when one is mutated. A `check-law-suite`:
+  every contract with laws has a law suite that mutation-tests them. It is the mechanical form of "laws are
+  tested, not just stated", and generalizes to property-based invariant tests.
+
+Two more are worth naming but may be too semantic for a lint:
+
+- `check-relationship-declared` — every cross-structure relationship (Refinement, Composition, Representation,
+  EquivalentTo, DualOf) must be declared in the concept index, not just implied by the code. The deep form of
+  rule 7, but it requires inferring relationships from code; DSA's Learning project already holds a completeness
+  test for it.
+- `check-empirical-constant-locality` — the "no measured constant in structural code" half of N16, split out so a
+  magic-number scan can run even without the full layer check.
+
+Nomos's Rust strategy (for xvpe) will want the same checks in their Rust forms — `check-repr-transparent` (a
+zero-cost wrapper is `#[repr(transparent)]`, the Rust form of N15/N27), `check-unsafe-scoped` (unsafe is scoped
+and documented), and `check-no-boxing` (a zero-cost abstraction does not box where a ZST or newtype suffices) —
+recorded here so the xvpe port does not re-derive them.
+
+The purity/effect axis (for xvpe's subsystems, graphics and UI, and any stateful domain — requested
+2026-12-22). The structural checks above were developed for pure, stateless content; stateful domains add a
+second axis. The principle that carries purity into them — split every system into a pure structural core
+(state carrier + transition morphism + invariant law) and an injected effectful shell (the machine: IO, GPU,
+clock, randomness, FFI); the transition is pure, the effect is injected — is §17.6c, §21.5's determinism kinds
+and §21.8's portability tiers, generalized from prose into checks:
+
+- **N31. No check requires effects to be injected (requested 2026-12-22).** A computation's pure decision logic
+  must not hardcode the machine — IO, GPU, clock, randomness, FFI; the effect is injected as a parameter or
+  capability. A `check-effect-injection`: a pure function must not reach the machine; the shell is passed in.
+  This is §17.6c's "nothing below the harness touches the machine", generalized to every effectful domain.
+- **N32. No check requires a stateful type to state its invariant (requested 2026-12-22).** A pure contract's law
+  is an equation; a stateful type's law is an invariant — a predicate holding at all times over its mutable
+  state. A `check-state-invariant`: a type with mutable state must state the invariant its operations preserve.
+  It is the stateful analog of N14.
+- **N33. No check requires a lifecycle law to be stated (requested 2026-12-22).** A type with a lifecycle (init,
+  dispose, acquire, release) has laws the pure content never needed — no use-before-init, no use-after-dispose.
+  A `check-lifecycle-law`: a type with a lifecycle states and enforces its lifecycle law. Resource safety as a
+  stated law.
+- **N34. No check requires determinism to be declared (requested 2026-12-22).** A computation can be deterministic
+  in result, solution, event order or representation (§21.5), but nothing says which it claims. A
+  `check-determinism-declared`: a computation declares its determinism kind, never assumed.
+- **N35. No check requires an effect to state its law (requested 2026-12-22).** A pure operation's law is
+  associativity or distributivity; an effect's law is idempotence, transactionality or repeatability. A
+  `check-effect-law`: an effect or transition states which of these it satisfies.
+- **N36. No check requires impurity to be localized (requested 2026-12-22).** Impure operations (unsafe, IO,
+  mutation, FFI) must be localized to a declared boundary, not scattered through the pure core. A
+  `check-impurity-localized`: impure operations live at a declared shell; it is the general form of the Rust
+  `check-unsafe-scoped` noted above.
+- **N37. No check separates command from query (requested 2026-12-22).** A stateful system's pure half — the
+  query/decision, a function of state — must be separated from its impure half — the command/effect, a mutation
+  or side effect. A `check-command-query-separated`: the transition is pure, the effect is injected.
+
 The waivers behind N5 to N9 are provisional (owner, 2026-12-08): they keep their expiry, are not made
 permanent and are not widened to families; each is removed when Nomos's rule understands the case. Not a
 Nomos defect but a gap in the tooling around it: no built `check.exe` ships, and the personal sweep
@@ -1249,6 +1388,8 @@ attributes a difference to the language. The concept index states each concept o
 realizations separately.
 
 **Survey synthesis — the five composition patterns and the three amendments (recorded 2026-12-22).** The field survey (~40 disciplines) converged on five composition patterns, not forty new things: witness (a field is specific instances over the lattice), reduction (a field's concept reduces to an existing structure), dual (a field is the counterpart — cooperative/partizan/coinductive/quantum), facts-vs-computation (the same cut everywhere), and structural-vs-numerical (the W12 line). This confirms the "Types and categories" thesis: every field entered as a witness, reduction, or dual over the U-lattice, so its correct home is the concept index's relationship rows (§21.4), not new folders or programmes — the field notes should be consolidated into those rows. Three amendments the survey surfaced: (1) the fixed-point duality is a named axis — least (U9) vs greatest (coinduction/bisimulation), recurring across induction, non-well-founded sets, and the Solow steady state; (2) the witness role is first-class — a `Domain/` file holds facts and witnesses, never a structure, engine, or mechanism (the physics violation is the worked example); (3) the structural/numerical line is one boundary, stated once, not a dozen per-field decisions.
+
+**XVPE residue — interval arithmetic, the Complex field, PRNGs, dimensional analysis, and fixed-point (recorded 2026-12-22).** Re-evaluated in light of the full plan, five xvpe pieces the first pass under-valued now fit as lattice cells: interval arithmetic — the interval lattice with its inclusion-monotonicity law and fixed-point soundness, a U2/U9 witness (the validated root-finding stays numerical, W12); a Complex field — ℂ = ℝ[i], i² = −1, the U1 cell U52's QM needs (DSA has no Complex of its own); a PRNG family (PCG, xoroshiro/xoshiro, splitmix) — the randomness source beside Binary/Hashing, the foundation the samplers sit on; dimensional analysis — units as a vector space over the fundamental dimensions, a U1 module witness; and fixed-point arithmetic — the third numeric representation beside Binary and FloatingPoint.
 
 **The math problem corpus — a witness/invariant catalog (recorded 2026-12-22).** LeetCode problems give the algorithm tier its concrete "compute this output" corpus; the math tier's sibling is a *witness/invariant corpus*: a concrete finite object (S₃, the torus, a specific elliptic curve) paired with its known invariant (character table, homology groups, point count). Where a LeetCode harness holds an algorithm to the judge's answer, the math harness holds an engine to the known invariant, and the law suite holds the contract to the witness (mutation-killed, as now). The sources are the databases of finite invariants — the Atlas of Finite Groups and GAP's SmallGroups for U13/U16/U17, LMFDB for U44's elliptic curves, OEIS for sequence invariants, DLMF for the analytic wing, Project Euler for number theory — each a "problem bank" the corpus snapshots. The corpus lands as the math sibling of the LeetCode catalog (§17.12): a checked-in "what the source says about each object", written only by a sync tool and read only by harnesses. A witness is a concrete instance of a contract and an invariant is what an engine computes, so the corpus exercises the lattice without adding structure. U44 (elliptic curves over finite fields) is the natural first family to wire to LMFDB.
 
