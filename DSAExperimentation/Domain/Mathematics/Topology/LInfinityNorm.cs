@@ -1,6 +1,6 @@
 using System.Numerics;
 
-namespace DSAExperimentation.Domain.Mathematics.Metrics;
+namespace DSAExperimentation.Domain.Mathematics.Topology;
 
 // The L∞ norm, p = ∞: a vector's length is its largest coordinate's size, the limit of its Lp
 // lengths as p grows, so the distance between two points is the most they differ on any one axis.

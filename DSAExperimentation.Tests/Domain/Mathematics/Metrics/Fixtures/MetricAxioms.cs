@@ -1,6 +1,6 @@
-using DSAExperimentation.Domain.Mathematics.Metrics;
+using DSAExperimentation.Domain.Mathematics.Topology;
 
-namespace DSAExperimentation.Tests.Domain.Mathematics.Metrics.Fixtures;
+namespace DSAExperimentation.Tests.Domain.Mathematics.Topology.Fixtures;
 
 // The three axioms a distance must satisfy to be a metric, read through the norm contract alone so
 // every preset and the general form are held to the same facts, on every sampled point, pair and

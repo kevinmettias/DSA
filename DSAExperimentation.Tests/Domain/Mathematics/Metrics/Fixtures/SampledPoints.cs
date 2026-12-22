@@ -1,4 +1,4 @@
-namespace DSAExperimentation.Tests.Domain.Mathematics.Metrics.Fixtures;
+namespace DSAExperimentation.Tests.Domain.Mathematics.Topology.Fixtures;
 
 // Points to hold the norms to, drawn once from a fixed seed so every run checks the same ones: a
 // dozen in each of several dimensions, the line, the plane, space and five dimensions, with whole

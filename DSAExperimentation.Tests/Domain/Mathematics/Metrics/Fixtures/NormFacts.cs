@@ -1,6 +1,6 @@
-using DSAExperimentation.Domain.Mathematics.Metrics;
+using DSAExperimentation.Domain.Mathematics.Topology;
 
-namespace DSAExperimentation.Tests.Domain.Mathematics.Metrics.Fixtures;
+namespace DSAExperimentation.Tests.Domain.Mathematics.Topology.Fixtures;
 
 // What links a preset to the general form, read through the contract: its exponent as a generic
 // caller sees it, and its lengths and distances against LpNorm's at that exponent on every sampled

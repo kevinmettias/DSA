@@ -1,6 +1,6 @@
 using System.Numerics;
 
-namespace DSAExperimentation.Domain.Mathematics.Metrics;
+namespace DSAExperimentation.Domain.Mathematics.Topology;
 
 // The L1 norm, p = 1: a vector's length is the sum of its coordinates' sizes, so the distance
 // between two points is how far apart they are along each axis, added up. On a grid it is the

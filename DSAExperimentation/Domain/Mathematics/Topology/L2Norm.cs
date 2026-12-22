@@ -1,6 +1,6 @@
 using System.Numerics;
 
-namespace DSAExperimentation.Domain.Mathematics.Metrics;
+namespace DSAExperimentation.Domain.Mathematics.Topology;
 
 // The L2 norm, p = 2: a vector's length is the square root of the sum of its coordinates' squares,
 // Pythagoras's theorem in n dimensions, so the distance between two points is the straight-line

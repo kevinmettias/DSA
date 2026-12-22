@@ -1,5 +1,5 @@
 using DSAExperimentation.Domain.Mathematics.Lattices;
-using DSAExperimentation.Domain.Mathematics.Metrics;
+using DSAExperimentation.Domain.Mathematics.Topology;
 
 namespace DSAExperimentation.Tests.Domain.Mathematics.Lattices;
 

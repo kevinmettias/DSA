@@ -1,7 +1,7 @@
-using DSAExperimentation.Domain.Mathematics.Metrics;
-using DSAExperimentation.Tests.Domain.Mathematics.Metrics.Fixtures;
+using DSAExperimentation.Domain.Mathematics.Topology;
+using DSAExperimentation.Tests.Domain.Mathematics.Topology.Fixtures;
 
-namespace DSAExperimentation.Tests.Domain.Mathematics.Metrics;
+namespace DSAExperimentation.Tests.Domain.Mathematics.Topology;
 
 // The general form is held to examples at the presets' exponents and between them, to the metric
 // axioms at an exponent no preset fixes (the test-only CubicNorm), and to the family's own order: a

@@ -1,4 +1,4 @@
-namespace DSAExperimentation.Domain.Mathematics.Metrics;
+namespace DSAExperimentation.Domain.Mathematics.Topology;
 
 // A norm of the Lp family on R^n, the space of n real coordinates. A vector's length is
 // (|x1|^p + ... + |xn|^p)^(1/p), the p-th root of the sum of its coordinates' sizes raised to the

@@ -1,7 +1,7 @@
-using DSAExperimentation.Domain.Mathematics.Metrics;
-using DSAExperimentation.Tests.Domain.Mathematics.Metrics.Fixtures;
+using DSAExperimentation.Domain.Mathematics.Topology;
+using DSAExperimentation.Tests.Domain.Mathematics.Topology.Fixtures;
 
-namespace DSAExperimentation.Tests.Domain.Mathematics.Metrics;
+namespace DSAExperimentation.Tests.Domain.Mathematics.Topology;
 
 // The L1 norm is a sum of sizes, so its examples are exact in whole numbers, and its link to the
 // general form is its exponent: the Lp norm at p = 1 is the same sum.

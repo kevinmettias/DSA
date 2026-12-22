@@ -1,7 +1,7 @@
-using DSAExperimentation.Domain.Mathematics.Metrics;
-using DSAExperimentation.Tests.Domain.Mathematics.Metrics.Fixtures;
+using DSAExperimentation.Domain.Mathematics.Topology;
+using DSAExperimentation.Tests.Domain.Mathematics.Topology.Fixtures;
 
-namespace DSAExperimentation.Tests.Domain.Mathematics.Metrics;
+namespace DSAExperimentation.Tests.Domain.Mathematics.Topology;
 
 // The squared length is a sum of products, exact in whole numbers, and the length its square root,
 // so Pythagorean triples make exact examples of both. The squared form is offered for comparisons,

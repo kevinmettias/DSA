@@ -1,4 +1,4 @@
-using DSAExperimentation.Domain.Mathematics.Metrics;
+using DSAExperimentation.Domain.Mathematics.Topology;
 
 namespace DSAExperimentation.Domain.Mathematics.Lattices;
 

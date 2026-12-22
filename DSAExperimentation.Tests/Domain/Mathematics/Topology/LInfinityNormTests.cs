@@ -1,7 +1,7 @@
-using DSAExperimentation.Domain.Mathematics.Metrics;
-using DSAExperimentation.Tests.Domain.Mathematics.Metrics.Fixtures;
+using DSAExperimentation.Domain.Mathematics.Topology;
+using DSAExperimentation.Tests.Domain.Mathematics.Topology.Fixtures;
 
-namespace DSAExperimentation.Tests.Domain.Mathematics.Metrics;
+namespace DSAExperimentation.Tests.Domain.Mathematics.Topology;
 
 // The L∞ norm is a maximum of sizes, so its examples are exact in whole numbers. No finite exponent
 // gives it, so its link to the general form is a limit: in n dimensions, a vector's Lp length lies

@@ -1,4 +1,4 @@
-namespace DSAExperimentation.Domain.Mathematics.Metrics;
+namespace DSAExperimentation.Domain.Mathematics.Topology;
 
 // The Lp norm for any exponent p of at least 1, by powers: (|x1|^p + ... + |xn|^p)^(1/p). This is
 // the general form, which serves an exponent no preset fixes, and the one the tests hold each
