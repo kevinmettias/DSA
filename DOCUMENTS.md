@@ -69,6 +69,15 @@ you need; the generated indexes join the authored documents without replacing th
 - `.github/workflows/ci.yml` — CI build and full test workflow.
 - `.claude/workflows/` — Agent runbooks and workflow definitions.
 
+## Authority
+
+- Active rules and invariants: [ARCHITECTURE.md](ARCHITECTURE.md).
+- History and rationale: [ARCHITECTURE-HISTORY.md](ARCHITECTURE-HISTORY.md) and [ARCHITECTURE-RATIONALE.md](ARCHITECTURE-RATIONALE.md).
+- Measurements and generated-code evidence: [ARCHITECTURE-EVIDENCE.md](ARCHITECTURE-EVIDENCE.md) and the learning [measurement evidence](DSAExperimentation.Learning/Generated/Evidence/README.md).
+- Representation decisions, worked examples and inventories: [ARCHITECTURE-REPRESENTATIONS.md](ARCHITECTURE-REPRESENTATIONS.md), [ARCHITECTURE-EXAMPLES.md](ARCHITECTURE-EXAMPLES.md) and [ARCHITECTURE-INVENTORY.md](ARCHITECTURE-INVENTORY.md).
+- Active, programme and historical work: [IMPROVEMENT-WORKLIST.md](IMPROVEMENT-WORKLIST.md), [IMPROVEMENT-WORKLIST-PROGRAM.md](IMPROVEMENT-WORKLIST-PROGRAM.md) and [IMPROVEMENT-WORKLIST-HISTORY.md](IMPROVEMENT-WORKLIST-HISTORY.md).
+- Generated learning views and the two JSON indexes are projections; refresh them from code and never edit them by hand.
+
 ## Citation and navigation rules
 
 - Architectural section numbers (`§17.9`, `ARCHITECTURE 21.4`) are stable; [ARCHITECTURE-REFERENCE.md](ARCHITECTURE-REFERENCE.md) maps each number to every document carrying it.

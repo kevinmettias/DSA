@@ -201,6 +201,8 @@ public sealed class ReferenceDocumentsTests
     {
         var documents = Normalized(ReferenceDocuments.DocumentsReference(TestRepository.Root()));
 
+        Assert.Contains("## Authority", documents, StringComparison.Ordinal);
+        Assert.Contains("- Active rules and invariants: [ARCHITECTURE.md](ARCHITECTURE.md).", documents, StringComparison.Ordinal);
         Assert.Contains("## Quick routes", documents, StringComparison.Ordinal);
         Assert.Contains("For a rule, law or invariant: [ARCHITECTURE.md](ARCHITECTURE.md)", documents, StringComparison.Ordinal);
         Assert.Contains("## Regeneration commands", documents, StringComparison.Ordinal);

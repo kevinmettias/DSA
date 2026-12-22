@@ -190,7 +190,20 @@ internal static class ReferenceDocuments
             text.Append("- `").Append(path).Append("` — ").Append(role).Append('.').Append('\n');
         }
 
-        text.Append('\n').Append("## Citation and navigation rules").Append('\n').Append('\n');
+        text.Append('\n').Append("## Authority").Append('\n').Append('\n');
+        text.Append("- Active rules and invariants: [ARCHITECTURE.md](ARCHITECTURE.md).").Append('\n');
+        text.Append("- History and rationale: [ARCHITECTURE-HISTORY.md](ARCHITECTURE-HISTORY.md) and [ARCHITECTURE-RATIONALE.md](ARCHITECTURE-RATIONALE.md).")
+            .Append('\n');
+        text.Append("- Measurements and generated-code evidence: [ARCHITECTURE-EVIDENCE.md](ARCHITECTURE-EVIDENCE.md) and the learning [measurement evidence](DSAExperimentation.Learning/Generated/Evidence/README.md).")
+            .Append('\n');
+        text.Append("- Representation decisions, worked examples and inventories: [ARCHITECTURE-REPRESENTATIONS.md](ARCHITECTURE-REPRESENTATIONS.md), [ARCHITECTURE-EXAMPLES.md](ARCHITECTURE-EXAMPLES.md) and [ARCHITECTURE-INVENTORY.md](ARCHITECTURE-INVENTORY.md).")
+            .Append('\n');
+        text.Append("- Active, programme and historical work: [IMPROVEMENT-WORKLIST.md](IMPROVEMENT-WORKLIST.md), [IMPROVEMENT-WORKLIST-PROGRAM.md](IMPROVEMENT-WORKLIST-PROGRAM.md) and [IMPROVEMENT-WORKLIST-HISTORY.md](IMPROVEMENT-WORKLIST-HISTORY.md).")
+            .Append('\n');
+        text.Append("- Generated learning views and the two JSON indexes are projections; refresh them from code and never edit them by hand.")
+            .Append('\n').Append('\n');
+
+        text.Append("## Citation and navigation rules").Append('\n').Append('\n');
         text.Append("- Architectural section numbers (`§17.9`, `ARCHITECTURE 21.4`) are stable; ")
             .Append("[ARCHITECTURE-REFERENCE.md](ARCHITECTURE-REFERENCE.md) maps each number to every document carrying it.")
             .Append('\n');
