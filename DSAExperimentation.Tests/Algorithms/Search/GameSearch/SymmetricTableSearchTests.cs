@@ -2,7 +2,7 @@ using DSAExperimentation.Algorithms.Search.GameSearch;
 using DSAExperimentation.Domain.Games.PositionalGames;
 using DSAExperimentation.Domain.Games.PositionalGames.InARow;
 using DSAExperimentation.Domain.Games.PositionalGames.InARow.TicTacToe;
-using DSAExperimentation.Domain.Mathematics.GameTheory;
+using DSAExperimentation.Domain.Mathematics.Algebra;
 using DSAExperimentation.Tests.Algorithms.Search.GameSearch.Fixtures;
 using DSAExperimentation.Tests.Domain.Games.PositionalGames.InARow.Fixtures;
 

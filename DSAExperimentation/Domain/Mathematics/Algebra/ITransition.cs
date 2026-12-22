@@ -1,4 +1,4 @@
-namespace DSAExperimentation.Domain.Mathematics.GameTheory;
+namespace DSAExperimentation.Domain.Mathematics.Algebra;
 
 // The review's Domain discussion (the architecture review of 2026-12-04, its Domain passage) asks for
 // shared state-transition capabilities at the weakest meaningful contract, beside the richer game

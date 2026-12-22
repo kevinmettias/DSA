@@ -1,4 +1,4 @@
-namespace DSAExperimentation.Domain.Mathematics.GameTheory;
+namespace DSAExperimentation.Domain.Mathematics.Algebra;
 
 // What a position of a two-player game is worth to the player to move when the game is only won,
 // lost or drawn: a win when that player can force one, a loss when the opponent can, and a draw

@@ -1,7 +1,7 @@
 using System.Numerics;
 using DSAExperimentation.Domain.Games.PositionalGames;
 using DSAExperimentation.Domain.Games.PositionalGames.InARow;
-using DSAExperimentation.Domain.Mathematics.GameTheory;
+using DSAExperimentation.Domain.Mathematics.Algebra;
 
 namespace DSAExperimentation.Tests.Algorithms.Search.GameSearch.PositionalGames.Fixtures;
 

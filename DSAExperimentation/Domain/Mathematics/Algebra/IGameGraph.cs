@@ -1,4 +1,4 @@
-namespace DSAExperimentation.Domain.Mathematics.GameTheory;
+namespace DSAExperimentation.Domain.Mathematics.Algebra;
 
 // A finite two-player game in which the players alternate and every outcome is the mover's, seen
 // as a graph: its positions are the vertices and its moves the edges. Play may return to a

@@ -1,6 +1,6 @@
-using DSAExperimentation.Domain.Mathematics.GameTheory;
+using DSAExperimentation.Domain.Mathematics.Algebra;
 
-namespace DSAExperimentation.Tests.Domain.Mathematics.GameTheory;
+namespace DSAExperimentation.Tests.Domain.Mathematics.Algebra;
 
 // Matching pennies has the unique mixed equilibrium (1/2,1/2) and value 0; the biased zero-sum game
 // [[3,1],[0,2]] has value 3/2 with maximin = minimax (U21 strong duality); strict dominance removes

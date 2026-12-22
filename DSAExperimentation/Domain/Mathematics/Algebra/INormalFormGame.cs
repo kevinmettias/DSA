@@ -1,4 +1,4 @@
-namespace DSAExperimentation.Domain.Mathematics.GameTheory;
+namespace DSAExperimentation.Domain.Mathematics.Algebra;
 
 // A finite two-player normal-form game: two finite strategy sets and a payoff for each player at
 // each strategy pair. The strategic layer sits beside the existing combinatorial alternating-game

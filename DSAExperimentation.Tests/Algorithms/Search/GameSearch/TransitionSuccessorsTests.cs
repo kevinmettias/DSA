@@ -1,4 +1,4 @@
-using DSAExperimentation.Domain.Mathematics.GameTheory;
+using DSAExperimentation.Domain.Mathematics.Algebra;
 using DSAExperimentation.DataStructures.Graphs;
 using DSAExperimentation.DataStructures.Graphs.Properties;
 using DSAExperimentation.Tests.DataStructures.Graphs.Fixtures;

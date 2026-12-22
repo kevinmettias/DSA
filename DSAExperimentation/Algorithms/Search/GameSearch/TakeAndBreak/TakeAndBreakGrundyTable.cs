@@ -1,7 +1,7 @@
 using System.Runtime.InteropServices;
 using DSAExperimentation.Domain.Games.TakeAndBreak;
 using DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups;
-using DSAExperimentation.Domain.Mathematics.GameTheory;
+using DSAExperimentation.Domain.Mathematics.Algebra;
 
 namespace DSAExperimentation.Algorithms.Search.GameSearch.TakeAndBreak;
 

@@ -1,4 +1,4 @@
-namespace DSAExperimentation.Domain.Mathematics.GameTheory;
+namespace DSAExperimentation.Domain.Mathematics.Algebra;
 
 // The minimum excludant of a set of natural numbers, written mex: the least natural number the set does
 // not contain, so mex {} = 0 and mex {0, 1, 3} = 2. It is how a Grundy number is made from the numbers

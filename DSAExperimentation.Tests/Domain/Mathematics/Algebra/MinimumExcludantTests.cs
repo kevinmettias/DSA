@@ -1,6 +1,6 @@
-using DSAExperimentation.Domain.Mathematics.GameTheory;
+using DSAExperimentation.Domain.Mathematics.Algebra;
 
-namespace DSAExperimentation.Tests.Domain.Mathematics.GameTheory;
+namespace DSAExperimentation.Tests.Domain.Mathematics.Algebra;
 
 public sealed partial class MinimumExcludantTests
 {

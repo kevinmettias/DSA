@@ -1,6 +1,6 @@
 using System.Numerics;
 
-namespace DSAExperimentation.Domain.Mathematics.GameTheory;
+namespace DSAExperimentation.Domain.Mathematics.Algebra;
 
 // Shannon's evaluation function (1950): what a search that stops before the end of the game takes
 // a position to be worth, judged from the position alone. It is an estimate in the units of the

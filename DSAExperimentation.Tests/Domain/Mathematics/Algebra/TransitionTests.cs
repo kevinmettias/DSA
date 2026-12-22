@@ -1,6 +1,6 @@
-using DSAExperimentation.Domain.Mathematics.GameTheory;
+using DSAExperimentation.Domain.Mathematics.Algebra;
 
-namespace DSAExperimentation.Tests.Domain.Mathematics.GameTheory;
+namespace DSAExperimentation.Tests.Domain.Mathematics.Algebra;
 
 // The review's Domain discussion asks for shared state-transition capabilities at the weakest
 // meaningful contract. These tests pin that the three richer game contracts refine it and that an

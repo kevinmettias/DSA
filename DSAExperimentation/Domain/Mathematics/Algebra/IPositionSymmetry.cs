@@ -1,4 +1,4 @@
-namespace DSAExperimentation.Domain.Mathematics.GameTheory;
+namespace DSAExperimentation.Domain.Mathematics.Algebra;
 
 // A finite group acting on a game's positions (program S, R7): symmetry 0 the identity, each symmetry undone by its
 // inverse, and every position's orbit represented by one canonical position. Moves are numbered per position, so a

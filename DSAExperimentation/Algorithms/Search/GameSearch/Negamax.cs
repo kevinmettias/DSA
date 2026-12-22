@@ -1,5 +1,5 @@
 using System.Numerics;
-using DSAExperimentation.Domain.Mathematics.GameTheory;
+using DSAExperimentation.Domain.Mathematics.Algebra;
 using DSAExperimentation.Algorithms.Search.DynamicProgramming;
 
 namespace DSAExperimentation.Algorithms.Search.GameSearch;

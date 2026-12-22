@@ -1,4 +1,4 @@
-namespace DSAExperimentation.Domain.Mathematics.GameTheory;
+namespace DSAExperimentation.Domain.Mathematics.Algebra;
 
 // A game in which both players have the same moves from every position, as in Nim, so the position
 // alone decides the game. By the Sprague-Grundy theorem each position has a Grundy number, the minimum

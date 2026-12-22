@@ -1,4 +1,4 @@
-using DSAExperimentation.Domain.Mathematics.GameTheory;
+using DSAExperimentation.Domain.Mathematics.Algebra;
 
 namespace DSAExperimentation.Domain.Games.Draughts;
 

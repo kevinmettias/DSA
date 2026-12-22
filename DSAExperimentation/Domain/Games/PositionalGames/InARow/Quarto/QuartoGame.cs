@@ -1,6 +1,6 @@
 using System.Numerics;
 using DSAExperimentation.Domain.Computing.Binary;
-using DSAExperimentation.Domain.Mathematics.GameTheory;
+using DSAExperimentation.Domain.Mathematics.Algebra;
 
 namespace DSAExperimentation.Domain.Games.PositionalGames.InARow.Quarto;
 

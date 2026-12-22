@@ -1,6 +1,6 @@
 using System.Numerics;
 
-namespace DSAExperimentation.Domain.Mathematics.GameTheory;
+namespace DSAExperimentation.Domain.Mathematics.Algebra;
 
 // A two-player game of perfect information in which the players alternate, valued from the side of the
 // player to move: the most they can force. A move scores Gain for the player who makes it, and the

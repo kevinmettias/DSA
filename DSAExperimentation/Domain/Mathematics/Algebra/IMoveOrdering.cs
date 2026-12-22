@@ -1,4 +1,4 @@
-namespace DSAExperimentation.Domain.Mathematics.GameTheory;
+namespace DSAExperimentation.Domain.Mathematics.Algebra;
 
 // The order in which to try a position's moves. It changes no value: a search that tries every
 // move finds the same best whatever the order. It changes how much a search with cutoffs must

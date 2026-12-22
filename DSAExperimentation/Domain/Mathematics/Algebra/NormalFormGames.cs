@@ -1,6 +1,6 @@
 using DSAExperimentation.Domain.Mathematics.Convexity;
 
-namespace DSAExperimentation.Domain.Mathematics.GameTheory;
+namespace DSAExperimentation.Domain.Mathematics.Algebra;
 
 // Finite two-player game engines: Nash equilibrium by support enumeration for two-by-two games,
 // the zero-sum maximin/minimax values computed through U21's simplex engine (the minimax theorem is
