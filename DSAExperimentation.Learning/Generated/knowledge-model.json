@@ -3290,6 +3290,13 @@
       "source": "declaration: implemented interface"
     },
     {
+      "from": "DSAExperimentation.Algorithms.NumberTheory.GcdOperation\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.ISemigroup\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
       "from": "DSAExperimentation.Algorithms.NumberTheory.ModularInverse",
       "kind": "requires",
       "to": "DSAExperimentation.Domain.Mathematics.Modular.IPrimeModulus",
@@ -23849,6 +23856,13 @@
       "source": "declaration: implemented interface"
     },
     {
+      "from": "DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search.Composed.ICountingAugmentation\u00602",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.ISemigroup\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
       "from": "DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search.Composed.ISearchTreeBalance",
       "kind": "requires",
       "to": "DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search.Composed.ISearchTreeRotator\u00602",
@@ -23863,6 +23877,13 @@
       "source": "declaration: implemented interface"
     },
     {
+      "from": "DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search.Composed.ISubtreeAugmentation\u00602",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.ISemigroup\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
       "from": "DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search.Composed.NoAugmentation\u00601",
       "kind": "implements",
       "to": "DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search.Composed.ISubtreeAugmentation\u00602",
@@ -23873,6 +23894,13 @@
       "from": "DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search.Composed.NoAugmentation\u00601",
       "kind": "implements",
       "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.IMonoid\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search.Composed.NoAugmentation\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.ISemigroup\u00601",
       "evidence": "Declared",
       "source": "declaration: implemented interface"
     },
@@ -23950,6 +23978,13 @@
       "from": "DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search.Composed.SubtreeSize\u00601",
       "kind": "implements",
       "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.IMonoid\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search.Composed.SubtreeSize\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.ISemigroup\u00601",
       "evidence": "Declared",
       "source": "declaration: implemented interface"
     },
@@ -24094,6 +24129,13 @@
       "source": "declaration: implemented interface"
     },
     {
+      "from": "DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Segment.IRangeUpdateOperation\u00602",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.ISemigroup\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
       "from": "DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Segment.LazySumSegmentTree\u00601",
       "kind": "implements",
       "to": "DSAExperimentation.DataStructures.Capabilities.RangeQueries.IRangeAddRangeQuery\u00601",
@@ -24136,6 +24178,13 @@
       "source": "declaration: implemented interface"
     },
     {
+      "from": "DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Segment.RangeAddSumOperation\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.ISemigroup\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
       "from": "DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Segment.RangeAssignMaxOperation\u00601",
       "kind": "implements",
       "to": "DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Segment.IRangeAction\u00602",
@@ -24153,6 +24202,13 @@
       "from": "DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Segment.RangeAssignMaxOperation\u00601",
       "kind": "implements",
       "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.IMonoid\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Segment.RangeAssignMaxOperation\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.ISemigroup\u00601",
       "evidence": "Declared",
       "source": "declaration: implemented interface"
     },
@@ -30198,6 +30254,83 @@
       "source": "declaration: implemented interface"
     },
     {
+      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Modules.IModule\u00602",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.IAbelianGroup\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Modules.IModule\u00602",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.IGroup\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Modules.IModule\u00602",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.ICommutativeMonoid\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Modules.IModule\u00602",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.IMonoid\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Modules.IModule\u00602",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.ISemigroup\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Modules.IVectorSpace\u00602",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Modules.IModule\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Modules.IVectorSpace\u00602",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.IAbelianGroup\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Modules.IVectorSpace\u00602",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.IGroup\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Modules.IVectorSpace\u00602",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.ICommutativeMonoid\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Modules.IVectorSpace\u00602",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.IMonoid\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Modules.IVectorSpace\u00602",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.ISemigroup\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
       "from": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.Addition\u00601",
       "kind": "implements",
       "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.IAbelianGroup\u00601",
@@ -30233,6 +30366,13 @@
       "source": "declaration: implemented interface"
     },
     {
+      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.Addition\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.ISemigroup\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
       "from": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.BitwiseXor\u00601",
       "kind": "implements",
       "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.IAbelianGroup\u00601",
@@ -30261,6 +30401,13 @@
       "source": "declaration: implemented interface"
     },
     {
+      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.BitwiseXor\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.ISemigroup\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
       "from": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.DirectProduct\u00604",
       "kind": "implements",
       "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.IAbelianGroup\u00601",
@@ -30285,6 +30432,13 @@
       "from": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.DirectProduct\u00604",
       "kind": "implements",
       "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.IMonoid\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.DirectProduct\u00604",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.ISemigroup\u00601",
       "evidence": "Declared",
       "source": "declaration: implemented interface"
     },
@@ -30317,9 +30471,23 @@
       "source": "declaration: implemented interface"
     },
     {
+      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.IAbelianGroup\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.ISemigroup\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
       "from": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.IGroup\u00601",
       "kind": "implements",
       "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.IMonoid\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.IGroup\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.ISemigroup\u00601",
       "evidence": "Declared",
       "source": "declaration: implemented interface"
     },
@@ -30352,6 +30520,13 @@
       "source": "declaration: implemented interface"
     },
     {
+      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.IIntegerModule\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.ISemigroup\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
       "from": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.Permutations.SymmetricGroup\u00601",
       "kind": "implements",
       "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.IGroup\u00601",
@@ -30362,6 +30537,13 @@
       "from": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.Permutations.SymmetricGroup\u00601",
       "kind": "implements",
       "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.IMonoid\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.Permutations.SymmetricGroup\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.ISemigroup\u00601",
       "evidence": "Declared",
       "source": "declaration: implemented interface"
     },
@@ -30380,6 +30562,13 @@
       "source": "declaration: implemented interface"
     },
     {
+      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.ICommutativeMonoid\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.ISemigroup\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
       "from": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.IIdempotentMonoid\u00601",
       "kind": "implements",
       "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.IMonoid\u00601",
@@ -30387,6 +30576,20 @@
       "source": "declaration: implemented interface"
     },
     {
+      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.IIdempotentMonoid\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.ISemigroup\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.IMonoid\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.ISemigroup\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
       "from": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Maximum\u00601",
       "kind": "implements",
       "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.ICommutativeMonoid\u00601",
@@ -30408,6 +30611,13 @@
       "source": "declaration: implemented interface"
     },
     {
+      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Maximum\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.ISemigroup\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
       "from": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Minimum\u00601",
       "kind": "implements",
       "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.ICommutativeMonoid\u00601",
@@ -30429,6 +30639,13 @@
       "source": "declaration: implemented interface"
     },
     {
+      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Minimum\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.ISemigroup\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
       "from": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Multiplication\u00601",
       "kind": "implements",
       "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.ICommutativeMonoid\u00601",
@@ -30439,6 +30656,13 @@
       "from": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Multiplication\u00601",
       "kind": "implements",
       "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.IMonoid\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Multiplication\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.ISemigroup\u00601",
       "evidence": "Declared",
       "source": "declaration: implemented interface"
     },
@@ -30448,6 +30672,132 @@
       "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.IMonoid\u00601",
       "evidence": "Declared",
       "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Rings.ICommutativeRing\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.IAbelianGroup\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Rings.ICommutativeRing\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.IGroup\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Rings.ICommutativeRing\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.ICommutativeMonoid\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Rings.ICommutativeRing\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.IMonoid\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Rings.ICommutativeRing\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.ISemigroup\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Rings.ICommutativeRing\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Rings.IRing\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Rings.IField\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.IAbelianGroup\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Rings.IField\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.IGroup\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Rings.IField\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.ICommutativeMonoid\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Rings.IField\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.IMonoid\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Rings.IField\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.ISemigroup\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Rings.IField\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Rings.ICommutativeRing\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Rings.IField\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Rings.IRing\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Rings.IRing\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.IAbelianGroup\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Rings.IRing\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.IGroup\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Rings.IRing\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.ICommutativeMonoid\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Rings.IRing\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.IMonoid\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Rings.IRing\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.ISemigroup\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
     },
     {
       "from": "DSAExperimentation.Domain.Mathematics.Algebra.Semirings.BooleanSemiring",
@@ -72359,6 +72709,13 @@
       "source": "IL reach through the solution tier"
     },
     {
+      "from": "DSAExperimentation.LeetCode.Solutions.AlternatingGroupsIII.AlternatingGroupsIIISolution.NumberOfAlternatingGroupsByRunLengthFenwick",
+      "kind": "uses",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.ISemigroup\u00601",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
       "from": "DSAExperimentation.LeetCode.Solutions.AmbiguousCoordinates.AmbiguousCoordinatesSolution.FindCoordinatesByRebuildAndRescan",
       "kind": "implements",
       "to": "DSAExperimentation.LeetCode.Solutions.AmbiguousCoordinates.AmbiguousCoordinatesSolution",
@@ -74370,6 +74727,13 @@
     {
       "from": "DSAExperimentation.LeetCode.Solutions.BlockPlacementQueries.BlockPlacementQueriesSolution.CanPlaceBySegmentTreeMerge",
       "kind": "uses",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.ISemigroup\u00601",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.BlockPlacementQueries.BlockPlacementQueriesSolution.CanPlaceBySegmentTreeMerge",
+      "kind": "uses",
       "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Maximum\u00601",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
@@ -74602,6 +74966,13 @@
       "from": "DSAExperimentation.LeetCode.Solutions.BookingConcertTicketsInGroups.BookingConcertTicketsInGroupsSolution.CreateBySegmentTreeBinarySearch",
       "kind": "uses",
       "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.IMonoid\u00601",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.BookingConcertTicketsInGroups.BookingConcertTicketsInGroupsSolution.CreateBySegmentTreeBinarySearch",
+      "kind": "uses",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.ISemigroup\u00601",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
@@ -78302,6 +78673,13 @@
       "source": "IL reach through the solution tier"
     },
     {
+      "from": "DSAExperimentation.LeetCode.Solutions.ConstructQuadTree.ConstructQuadTreeSolution.BuildByRowFenwickTree",
+      "kind": "uses",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.ISemigroup\u00601",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
       "from": "DSAExperimentation.LeetCode.Solutions.ConstructStringWithMinimumCost.ConstructStringWithMinimumCostSolution.MinCostByAhoCorasickDp",
       "kind": "implements",
       "to": "DSAExperimentation.LeetCode.Solutions.ConstructStringWithMinimumCost.ConstructStringWithMinimumCostSolution",
@@ -79863,6 +80241,13 @@
       "source": "IL reach through the solution tier"
     },
     {
+      "from": "DSAExperimentation.LeetCode.Solutions.CountGoodTripletsInAnArray.CountGoodTripletsInAnArraySolution.CountGoodTripletsByFenwickTreeSweep",
+      "kind": "uses",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.ISemigroup\u00601",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
       "from": "DSAExperimentation.LeetCode.Solutions.CountGoodTripletsInAnArray.CountGoodTripletsInAnArraySolution.CountGoodTripletsByPairwiseScan",
       "kind": "implements",
       "to": "DSAExperimentation.LeetCode.Solutions.CountGoodTripletsInAnArray.CountGoodTripletsInAnArraySolution",
@@ -79992,6 +80377,13 @@
       "from": "DSAExperimentation.LeetCode.Solutions.CountIncreasingQuadruplets.CountIncreasingQuadrupletsSolution.CountQuadrupletsByFenwickTreeSweep",
       "kind": "uses",
       "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.IMonoid\u00601",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.CountIncreasingQuadruplets.CountIncreasingQuadrupletsSolution.CountQuadrupletsByFenwickTreeSweep",
+      "kind": "uses",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.ISemigroup\u00601",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
@@ -81109,6 +81501,13 @@
       "source": "IL reach through the solution tier"
     },
     {
+      "from": "DSAExperimentation.LeetCode.Solutions.CountNumberOfTeams.CountNumberOfTeamsSolution.CountTeamsByFenwickSweeps",
+      "kind": "uses",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.ISemigroup\u00601",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
       "from": "DSAExperimentation.LeetCode.Solutions.CountNumberOfTeams.CountNumberOfTeamsSolution.CountTeamsByTripleLoop",
       "kind": "implements",
       "to": "DSAExperimentation.LeetCode.Solutions.CountNumberOfTeams.CountNumberOfTeamsSolution",
@@ -81452,6 +81851,13 @@
       "source": "IL reach through the solution tier"
     },
     {
+      "from": "DSAExperimentation.LeetCode.Solutions.CountOfRangeSum.CountOfRangeSumSolution.CountByFenwickSweep",
+      "kind": "uses",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.ISemigroup\u00601",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
       "from": "DSAExperimentation.LeetCode.Solutions.CountOfRangeSum.CountOfRangeSumSolution.CountByPairwisePrefixScan",
       "kind": "implements",
       "to": "DSAExperimentation.LeetCode.Solutions.CountOfRangeSum.CountOfRangeSumSolution",
@@ -81623,6 +82029,13 @@
       "from": "DSAExperimentation.LeetCode.Solutions.CountOfSmallerNumbersAfterSelf.CountOfSmallerNumbersAfterSelfSolution.CountSmallerByFenwickTreeSweep",
       "kind": "uses",
       "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.IMonoid\u00601",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.CountOfSmallerNumbersAfterSelf.CountOfSmallerNumbersAfterSelfSolution.CountSmallerByFenwickTreeSweep",
+      "kind": "uses",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.ISemigroup\u00601",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
@@ -82050,6 +82463,13 @@
       "from": "DSAExperimentation.LeetCode.Solutions.CountPrimeGapBalancedSubarrays.CountPrimeGapBalancedSubarraysSolution.CountByPrimeWindowDeque",
       "kind": "uses",
       "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.IMonoid\u00601",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.CountPrimeGapBalancedSubarrays.CountPrimeGapBalancedSubarraysSolution.CountByPrimeWindowDeque",
+      "kind": "uses",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.ISemigroup\u00601",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
@@ -82600,6 +83020,13 @@
       "source": "IL reach through the solution tier"
     },
     {
+      "from": "DSAExperimentation.LeetCode.Solutions.CountSubarraysWithEvenOddRatioI.CountSubarraysWithEvenOddRatioISolution.CountByFenwickPrefixSweep",
+      "kind": "uses",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.ISemigroup\u00601",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
       "from": "DSAExperimentation.LeetCode.Solutions.CountSubarraysWithEvenOddRatioII.CountSubarraysWithEvenOddRatioIISolution.CountByBruteForce",
       "kind": "implements",
       "to": "DSAExperimentation.LeetCode.Solutions.CountSubarraysWithEvenOddRatioII.CountSubarraysWithEvenOddRatioIISolution",
@@ -82736,6 +83163,13 @@
       "from": "DSAExperimentation.LeetCode.Solutions.CountSubarraysWithEvenOddRatioII.CountSubarraysWithEvenOddRatioIISolution.CountByFenwickPrefixSweep",
       "kind": "uses",
       "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.IMonoid\u00601",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.CountSubarraysWithEvenOddRatioII.CountSubarraysWithEvenOddRatioIISolution.CountByFenwickPrefixSweep",
+      "kind": "uses",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.ISemigroup\u00601",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
@@ -82896,6 +83330,13 @@
     {
       "from": "DSAExperimentation.LeetCode.Solutions.CountSubarraysWithFixedBounds.CountSubarraysWithFixedBoundsSolution.CountFixedBoundSubarraysBySegmentTreeQueries",
       "kind": "uses",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.ISemigroup\u00601",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.CountSubarraysWithFixedBounds.CountSubarraysWithFixedBoundsSolution.CountFixedBoundSubarraysBySegmentTreeQueries",
+      "kind": "uses",
       "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Maximum\u00601",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
@@ -83048,6 +83489,13 @@
       "source": "IL reach through the solution tier"
     },
     {
+      "from": "DSAExperimentation.LeetCode.Solutions.CountSubarraysWithMajorityElementI.CountSubarraysWithMajorityElementISolution.CountByFenwickPrefixSum",
+      "kind": "uses",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.ISemigroup\u00601",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
       "from": "DSAExperimentation.LeetCode.Solutions.CountSubarraysWithMajorityElementII.CountSubarraysWithMajorityElementIISolution.CountByBruteForce",
       "kind": "implements",
       "to": "DSAExperimentation.LeetCode.Solutions.CountSubarraysWithMajorityElementII.CountSubarraysWithMajorityElementIISolution",
@@ -83184,6 +83632,13 @@
       "from": "DSAExperimentation.LeetCode.Solutions.CountSubarraysWithMajorityElementII.CountSubarraysWithMajorityElementIISolution.CountByFenwickPrefixSum",
       "kind": "uses",
       "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.IMonoid\u00601",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.CountSubarraysWithMajorityElementII.CountSubarraysWithMajorityElementIISolution.CountByFenwickPrefixSum",
+      "kind": "uses",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.ISemigroup\u00601",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
@@ -85368,6 +85823,13 @@
       "from": "DSAExperimentation.LeetCode.Solutions.CreateSortedArrayThroughInstructions.CreateSortedArrayThroughInstructionsSolution.CreateSortedArrayByFenwickTreeSweep",
       "kind": "uses",
       "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.IMonoid\u00601",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.CreateSortedArrayThroughInstructions.CreateSortedArrayThroughInstructionsSolution.CreateSortedArrayByFenwickTreeSweep",
+      "kind": "uses",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.ISemigroup\u00601",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
@@ -88312,6 +88774,13 @@
       "source": "IL reach through the solution tier"
     },
     {
+      "from": "DSAExperimentation.LeetCode.Solutions.DesignSkiplist.DesignSkiplistSolution.CreateByFenwickFrequencies",
+      "kind": "uses",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.ISemigroup\u00601",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
       "from": "DSAExperimentation.LeetCode.Solutions.DesignSkiplist.DesignSkiplistSolution.CreateByLinearScanList",
       "kind": "implements",
       "to": "DSAExperimentation.LeetCode.Solutions.DesignSkiplist.DesignSkiplistSolution",
@@ -89834,6 +90303,13 @@
       "from": "DSAExperimentation.LeetCode.Solutions.DistributeElementsIntoTwoArraysII.DistributeElementsIntoTwoArraysIISolution.DistributeByFenwickTree",
       "kind": "uses",
       "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.IMonoid\u00601",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.DistributeElementsIntoTwoArraysII.DistributeElementsIntoTwoArraysIISolution.DistributeByFenwickTree",
+      "kind": "uses",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.ISemigroup\u00601",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
@@ -91399,6 +91875,13 @@
       "source": "IL reach through the solution tier"
     },
     {
+      "from": "DSAExperimentation.LeetCode.Solutions.FallingSquares.FallingSquaresSolution.HeightsByLazySegmentTree",
+      "kind": "uses",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.ISemigroup\u00601",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
       "from": "DSAExperimentation.LeetCode.Solutions.FancySequence.FancySequenceSolution.CreateByArrayRescan",
       "kind": "implements",
       "to": "DSAExperimentation.LeetCode.Solutions.FancySequence.FancySequenceSolution",
@@ -91542,6 +92025,13 @@
       "from": "DSAExperimentation.LeetCode.Solutions.FancySequence.FancySequenceSolution.CreateByLazySegmentTreeAffine",
       "kind": "uses",
       "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.IMonoid\u00601",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.FancySequence.FancySequenceSolution.CreateByLazySegmentTreeAffine",
+      "kind": "uses",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.ISemigroup\u00601",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
@@ -94528,6 +95018,13 @@
       "source": "IL reach through the solution tier"
     },
     {
+      "from": "DSAExperimentation.LeetCode.Solutions.FindServersThatHandledMostNumberOfRequests.FindServersThatHandledMostNumberOfRequestsSolution.BusiestServersByFenwickCeilingAndHeap",
+      "kind": "uses",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.ISemigroup\u00601",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
       "from": "DSAExperimentation.LeetCode.Solutions.FindServersThatHandledMostNumberOfRequests.FindServersThatHandledMostNumberOfRequestsSolution.BusiestServersByLinearScanRing",
       "kind": "implements",
       "to": "DSAExperimentation.LeetCode.Solutions.FindServersThatHandledMostNumberOfRequests.FindServersThatHandledMostNumberOfRequestsSolution",
@@ -97323,6 +97820,13 @@
     {
       "from": "DSAExperimentation.LeetCode.Solutions.FindXValueOfArrayII.FindXValueOfArrayIISolution.XValueCountsBySegmentTreeAutomaton",
       "kind": "uses",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.ISemigroup\u00601",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.FindXValueOfArrayII.FindXValueOfArrayIISolution.XValueCountsBySegmentTreeAutomaton",
+      "kind": "uses",
       "to": "DSAExperimentation.Domain.Mathematics.Modular.IModulus",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
@@ -97583,6 +98087,13 @@
       "from": "DSAExperimentation.LeetCode.Solutions.FindingMKAverage.FindingMKAverageSolution.CreateByFenwickOrderStatistics",
       "kind": "uses",
       "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.IMonoid\u00601",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.FindingMKAverage.FindingMKAverageSolution.CreateByFenwickOrderStatistics",
+      "kind": "uses",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.ISemigroup\u00601",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
@@ -98709,6 +99220,13 @@
     {
       "from": "DSAExperimentation.LeetCode.Solutions.FruitsIntoBasketsIII.FruitsIntoBasketsIIISolution.CountUnplacedBySegmentTreeSearch",
       "kind": "uses",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.ISemigroup\u00601",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.FruitsIntoBasketsIII.FruitsIntoBasketsIIISolution.CountUnplacedBySegmentTreeSearch",
+      "kind": "uses",
       "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Maximum\u00601",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
@@ -99165,6 +99683,13 @@
       "from": "DSAExperimentation.LeetCode.Solutions.GoodSubsequenceQueries.GoodSubsequenceQueriesSolution.CountGoodSubseqBySegmentTreeGcd",
       "kind": "uses",
       "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.IMonoid\u00601",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.GoodSubsequenceQueries.GoodSubsequenceQueriesSolution.CountGoodSubseqBySegmentTreeGcd",
+      "kind": "uses",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.ISemigroup\u00601",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
@@ -99928,6 +100453,13 @@
       "from": "DSAExperimentation.LeetCode.Solutions.HandlingSumQueriesAfterUpdate.HandlingSumQueriesAfterUpdateSolution.HandleQueryByLazySegmentTree",
       "kind": "uses",
       "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.IMonoid\u00601",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.HandlingSumQueriesAfterUpdate.HandlingSumQueriesAfterUpdateSolution.HandleQueryByLazySegmentTree",
+      "kind": "uses",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.ISemigroup\u00601",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
@@ -104939,6 +105471,13 @@
     {
       "from": "DSAExperimentation.LeetCode.Solutions.LengthOfTheLongestIncreasingPath.LengthOfTheLongestIncreasingPathSolution.MaxPathLengthBySegmentTree",
       "kind": "uses",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.ISemigroup\u00601",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.LengthOfTheLongestIncreasingPath.LengthOfTheLongestIncreasingPathSolution.MaxPathLengthBySegmentTree",
+      "kind": "uses",
       "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Maximum\u00601",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
@@ -105777,6 +106316,13 @@
       "source": "IL reach through the solution tier"
     },
     {
+      "from": "DSAExperimentation.LeetCode.Solutions.LogicalOrOfTwoBinaryGridsRepresentedAsQuadTrees.LogicalOrOfTwoBinaryGridsRepresentedAsQuadTreesSolution.OrByFenwickGridMaterialize",
+      "kind": "uses",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.ISemigroup\u00601",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
       "from": "DSAExperimentation.LeetCode.Solutions.LongestBalancedSubarrayI.LongestBalancedSubarrayISolution.FindLongestBalancedLengthByBruteForce",
       "kind": "implements",
       "to": "DSAExperimentation.LeetCode.Solutions.LongestBalancedSubarrayI.LongestBalancedSubarrayISolution",
@@ -106011,6 +106557,13 @@
       "from": "DSAExperimentation.LeetCode.Solutions.LongestBalancedSubarrayII.LongestBalancedSubarrayIISolution.FindLongestBalancedLengthByPrefixBalanceSegmentTree",
       "kind": "uses",
       "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.IMonoid\u00601",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.LongestBalancedSubarrayII.LongestBalancedSubarrayIISolution.FindLongestBalancedLengthByPrefixBalanceSegmentTree",
+      "kind": "uses",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.ISemigroup\u00601",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
@@ -107270,6 +107823,13 @@
     {
       "from": "DSAExperimentation.LeetCode.Solutions.LongestIncreasingSubsequenceII.LongestIncreasingSubsequenceIISolution.LengthOfLisBySegmentTreeValueWindow",
       "kind": "uses",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.ISemigroup\u00601",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.LongestIncreasingSubsequenceII.LongestIncreasingSubsequenceIISolution.LengthOfLisBySegmentTreeValueWindow",
+      "kind": "uses",
       "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Maximum\u00601",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
@@ -107796,6 +108356,13 @@
       "from": "DSAExperimentation.LeetCode.Solutions.LongestSubstringOfOneRepeatingCharacter.LongestSubstringOfOneRepeatingCharacterSolution.LongestRepeatingBySegmentTree",
       "kind": "uses",
       "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.IMonoid\u00601",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.LongestSubstringOfOneRepeatingCharacter.LongestSubstringOfOneRepeatingCharacterSolution.LongestRepeatingBySegmentTree",
+      "kind": "uses",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.ISemigroup\u00601",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
@@ -108839,6 +109406,13 @@
       "from": "DSAExperimentation.LeetCode.Solutions.MakeArrayEmpty.MakeArrayEmptySolution.CountOperationsByFenwickTree",
       "kind": "uses",
       "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.IMonoid\u00601",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.MakeArrayEmpty.MakeArrayEmptySolution.CountOperationsByFenwickTree",
+      "kind": "uses",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.ISemigroup\u00601",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
@@ -110553,6 +111127,13 @@
     {
       "from": "DSAExperimentation.LeetCode.Solutions.MaximizeActiveSectionWithTradeII.MaximizeActiveSectionWithTradeIISolution.MaxActiveAfterTradeByRangeMaxIndex",
       "kind": "uses",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.ISemigroup\u00601",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.MaximizeActiveSectionWithTradeII.MaximizeActiveSectionWithTradeIISolution.MaxActiveAfterTradeByRangeMaxIndex",
+      "kind": "uses",
       "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Maximum\u00601",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
@@ -111069,6 +111650,13 @@
       "source": "IL reach through the solution tier"
     },
     {
+      "from": "DSAExperimentation.LeetCode.Solutions.MaximizeTheMinimumPoweredCity.MaximizeTheMinimumPoweredCitySolution.MaxPowerByPredicateSearch",
+      "kind": "uses",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.ISemigroup\u00601",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
       "from": "DSAExperimentation.LeetCode.Solutions.MaximizeTheNumberOfPartitionsAfterOperations.MaximizeTheNumberOfPartitionsAfterOperationsSolution.MaxPartitionsByBitmaskMemo",
       "kind": "implements",
       "to": "DSAExperimentation.LeetCode.Solutions.MaximizeTheNumberOfPartitionsAfterOperations.MaximizeTheNumberOfPartitionsAfterOperationsSolution",
@@ -111519,6 +112107,13 @@
     {
       "from": "DSAExperimentation.LeetCode.Solutions.MaximumAreaRectangleWithPointConstraintsII.MaximumAreaRectangleWithPointConstraintsIISolution.MaxAreaBySweepSegmentTree",
       "kind": "uses",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.ISemigroup\u00601",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.MaximumAreaRectangleWithPointConstraintsII.MaximumAreaRectangleWithPointConstraintsIISolution.MaxAreaBySweepSegmentTree",
+      "kind": "uses",
       "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Maximum\u00601",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
@@ -111786,6 +112381,13 @@
       "from": "DSAExperimentation.LeetCode.Solutions.MaximumBalancedSubsequenceSum.MaximumBalancedSubsequenceSumSolution.MaxBalancedSumBySegmentTree",
       "kind": "uses",
       "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.IMonoid\u00601",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.MaximumBalancedSubsequenceSum.MaximumBalancedSubsequenceSumSolution.MaxBalancedSumBySegmentTree",
+      "kind": "uses",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.ISemigroup\u00601",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
@@ -115677,6 +116279,13 @@
     {
       "from": "DSAExperimentation.LeetCode.Solutions.MaximumSubarrayMinProduct.MaximumSubarrayMinProductSolution.MaxSumMinProductByMonotonicStack",
       "kind": "uses",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.ISemigroup\u00601",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.MaximumSubarrayMinProduct.MaximumSubarrayMinProductSolution.MaxSumMinProductByMonotonicStack",
+      "kind": "uses",
       "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Scan",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
@@ -115831,6 +116440,13 @@
     {
       "from": "DSAExperimentation.LeetCode.Solutions.MaximumSubarraySumAfterAtMostKSwaps.MaximumSubarraySumAfterAtMostKSwapsSolution.MaxSumByOrderStatisticsFenwick",
       "kind": "uses",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.ISemigroup\u00601",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.MaximumSubarraySumAfterAtMostKSwaps.MaximumSubarraySumAfterAtMostKSwapsSolution.MaxSumByOrderStatisticsFenwick",
+      "kind": "uses",
       "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Scan",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
@@ -115958,6 +116574,13 @@
       "from": "DSAExperimentation.LeetCode.Solutions.MaximumSubarrayXORWithBoundedRange.MaximumSubarrayXORWithBoundedRangeSolution.MaxSubarrayXorBySlidingWindowBitTrie",
       "kind": "uses",
       "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.IMonoid\u00601",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.MaximumSubarrayXORWithBoundedRange.MaximumSubarrayXORWithBoundedRangeSolution.MaxSubarrayXorBySlidingWindowBitTrie",
+      "kind": "uses",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.ISemigroup\u00601",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
@@ -116231,6 +116854,13 @@
       "from": "DSAExperimentation.LeetCode.Solutions.MaximumSumOfAlternatingSubsequenceWithDistanceAtLeastK.MaximumSumOfAlternatingSubsequenceWithDistanceAtLeastKSolution.MaxAlternatingSumBySegmentTree",
       "kind": "uses",
       "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.IMonoid\u00601",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.MaximumSumOfAlternatingSubsequenceWithDistanceAtLeastK.MaximumSumOfAlternatingSubsequenceWithDistanceAtLeastKSolution.MaxAlternatingSumBySegmentTree",
+      "kind": "uses",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.ISemigroup\u00601",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
@@ -116508,6 +117138,13 @@
       "source": "IL reach through the solution tier"
     },
     {
+      "from": "DSAExperimentation.LeetCode.Solutions.MaximumSumOfSubsequenceWithNonAdjacentElements.MaximumSumOfSubsequenceWithNonAdjacentElementsSolution.MaximumSumBySegmentTreeMerge",
+      "kind": "uses",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.ISemigroup\u00601",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
       "from": "DSAExperimentation.LeetCode.Solutions.MaximumSumQueries.MaximumSumQueriesSolution.MaxSumsByBruteForceScan",
       "kind": "implements",
       "to": "DSAExperimentation.LeetCode.Solutions.MaximumSumQueries.MaximumSumQueriesSolution",
@@ -116714,6 +117351,13 @@
       "from": "DSAExperimentation.LeetCode.Solutions.MaximumSumQueries.MaximumSumQueriesSolution.MaxSumsBySweepWithSegmentTree",
       "kind": "uses",
       "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.IMonoid\u00601",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.MaximumSumQueries.MaximumSumQueriesSolution.MaxSumsBySweepWithSegmentTree",
+      "kind": "uses",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.ISemigroup\u00601",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
@@ -117001,6 +117645,13 @@
       "from": "DSAExperimentation.LeetCode.Solutions.MaximumTotalSubarrayValueII.MaximumTotalSubarrayValueIISolution.MaxTotalValueBySegmentTreeHeap",
       "kind": "uses",
       "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.IMonoid\u00601",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.MaximumTotalSubarrayValueII.MaximumTotalSubarrayValueIISolution.MaxTotalValueBySegmentTreeHeap",
+      "kind": "uses",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.ISemigroup\u00601",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
@@ -120554,6 +121205,13 @@
       "source": "IL reach through the solution tier"
     },
     {
+      "from": "DSAExperimentation.LeetCode.Solutions.MinimumCostToPartitionABinaryString.MinimumCostToPartitionABinaryStringSolution.MinCostByFenwickRangeSum",
+      "kind": "uses",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.ISemigroup\u00601",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
       "from": "DSAExperimentation.LeetCode.Solutions.MinimumCostToPartitionABinaryString.MinimumCostToPartitionABinaryStringSolution.MinCostByLinearScanRecursion",
       "kind": "implements",
       "to": "DSAExperimentation.LeetCode.Solutions.MinimumCostToPartitionABinaryString.MinimumCostToPartitionABinaryStringSolution",
@@ -120956,6 +121614,13 @@
       "from": "DSAExperimentation.LeetCode.Solutions.MinimumDeletionsToMakeAlternatingSubstring.MinimumDeletionsToMakeAlternatingSubstringSolution.AnswerQueriesByFenwickAdjacency",
       "kind": "uses",
       "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.IMonoid\u00601",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.MinimumDeletionsToMakeAlternatingSubstring.MinimumDeletionsToMakeAlternatingSubstringSolution.AnswerQueriesByFenwickAdjacency",
+      "kind": "uses",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.ISemigroup\u00601",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
@@ -121842,6 +122507,13 @@
       "source": "IL reach through the solution tier"
     },
     {
+      "from": "DSAExperimentation.LeetCode.Solutions.MinimumInversionCountInSubarraysOfFixedLength.MinimumInversionCountInSubarraysOfFixedLengthSolution.MinInversionCountBySlidingWindowFenwick",
+      "kind": "uses",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.ISemigroup\u00601",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
       "from": "DSAExperimentation.LeetCode.Solutions.MinimumLinesToRepresentALineChart.MinimumLinesToRepresentALineChartSolution.MinimumLinesByArraySortFloatingSlope",
       "kind": "implements",
       "to": "DSAExperimentation.LeetCode.Solutions.MinimumLinesToRepresentALineChart.MinimumLinesToRepresentALineChartSolution",
@@ -122257,6 +122929,13 @@
     {
       "from": "DSAExperimentation.LeetCode.Solutions.MinimumNumberOfCoinsForFruits.MinimumNumberOfCoinsForFruitsSolution.MinCoinsBySegmentTreeDp",
       "kind": "uses",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.ISemigroup\u00601",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.MinimumNumberOfCoinsForFruits.MinimumNumberOfCoinsForFruitsSolution.MinCoinsBySegmentTreeDp",
+      "kind": "uses",
       "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Minimum\u00601",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
@@ -122622,6 +123301,13 @@
       "from": "DSAExperimentation.LeetCode.Solutions.MinimumNumberOfOperationsToMakeStringSorted.MinimumNumberOfOperationsToMakeStringSortedSolution.MakeStringSortedByFenwickSweep",
       "kind": "uses",
       "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.IMonoid\u00601",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.MinimumNumberOfOperationsToMakeStringSorted.MinimumNumberOfOperationsToMakeStringSortedSolution.MakeStringSortedByFenwickSweep",
+      "kind": "uses",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.ISemigroup\u00601",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
@@ -123795,6 +124481,13 @@
       "source": "IL reach through the solution tier"
     },
     {
+      "from": "DSAExperimentation.LeetCode.Solutions.MinimumOperationsToEqualizeSubarrays.MinimumOperationsToEqualizeSubarraysSolution.MinOperationsByMergeSortTree",
+      "kind": "uses",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.ISemigroup\u00601",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
       "from": "DSAExperimentation.LeetCode.Solutions.MinimumOperationsToMakeArrayEqualToTarget.MinimumOperationsToMakeArrayEqualToTargetSolution.MinOperationsByBruteForceSimulation",
       "kind": "implements",
       "to": "DSAExperimentation.LeetCode.Solutions.MinimumOperationsToMakeArrayEqualToTarget.MinimumOperationsToMakeArrayEqualToTargetSolution",
@@ -124250,6 +124943,13 @@
       "source": "IL reach through the solution tier"
     },
     {
+      "from": "DSAExperimentation.LeetCode.Solutions.MinimumPossibleIntegerAfterAtMostKAdjacentSwapsOnDigits.MinimumPossibleIntegerAfterAtMostKAdjacentSwapsOnDigitsSolution.MinIntegerByFenwickTreeGreedy",
+      "kind": "uses",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.ISemigroup\u00601",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
       "from": "DSAExperimentation.LeetCode.Solutions.MinimumPossibleIntegerAfterAtMostKAdjacentSwapsOnDigits.MinimumPossibleIntegerAfterAtMostKAdjacentSwapsOnDigitsSolution.MinIntegerByListRemoval",
       "kind": "implements",
       "to": "DSAExperimentation.LeetCode.Solutions.MinimumPossibleIntegerAfterAtMostKAdjacentSwapsOnDigits.MinimumPossibleIntegerAfterAtMostKAdjacentSwapsOnDigitsSolution",
@@ -124595,6 +125295,13 @@
     {
       "from": "DSAExperimentation.LeetCode.Solutions.MinimumSizeSubarraySum.MinimumSizeSubarraySumSolution.MinLengthByBinarySearchPrefixSum",
       "kind": "uses",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.ISemigroup\u00601",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.MinimumSizeSubarraySum.MinimumSizeSubarraySumSolution.MinLengthByBinarySearchPrefixSum",
+      "kind": "uses",
       "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Scan",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
@@ -124785,6 +125492,13 @@
       "from": "DSAExperimentation.LeetCode.Solutions.MinimumStabilityFactorOfArray.MinimumStabilityFactorOfArraySolution.MinStabilityBySegmentTreeGcd",
       "kind": "uses",
       "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.IMonoid\u00601",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.MinimumStabilityFactorOfArray.MinimumStabilityFactorOfArraySolution.MinStabilityBySegmentTreeGcd",
+      "kind": "uses",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.ISemigroup\u00601",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
@@ -129437,6 +130151,13 @@
       "source": "IL reach through the solution tier"
     },
     {
+      "from": "DSAExperimentation.LeetCode.Solutions.NumberOfIntegersWithPopcountDepthEqualToKII.NumberOfIntegersWithPopcountDepthEqualToKIISolution.PopcountDepthByFenwickBuckets",
+      "kind": "uses",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.ISemigroup\u00601",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
       "from": "DSAExperimentation.LeetCode.Solutions.NumberOfIslands.NumberOfIslandsSolution.CountIslandsByBreadthFirstSink",
       "kind": "implements",
       "to": "DSAExperimentation.LeetCode.Solutions.NumberOfIslands.NumberOfIslandsSolution",
@@ -130081,6 +130802,13 @@
       "source": "IL reach through the solution tier"
     },
     {
+      "from": "DSAExperimentation.LeetCode.Solutions.NumberOfLongestIncreasingSubsequence.NumberOfLongestIncreasingSubsequenceSolution.FindNumberOfLisBySegmentTree",
+      "kind": "uses",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.ISemigroup\u00601",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
       "from": "DSAExperimentation.LeetCode.Solutions.NumberOfMatchingSubsequences.NumberOfMatchingSubsequencesSolution.CountMatchingSubseqByTwoPointerPerWord",
       "kind": "implements",
       "to": "DSAExperimentation.LeetCode.Solutions.NumberOfMatchingSubsequences.NumberOfMatchingSubsequencesSolution",
@@ -130452,6 +131180,13 @@
       "source": "IL reach through the solution tier"
     },
     {
+      "from": "DSAExperimentation.LeetCode.Solutions.NumberOfPairsAfterIncrement.NumberOfPairsAfterIncrementSolution.CountPairsByRangeFenwickTree",
+      "kind": "uses",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.ISemigroup\u00601",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
       "from": "DSAExperimentation.LeetCode.Solutions.NumberOfPairsAfterIncrement.NumberOfPairsAfterIncrementSolution.CountPairsByValueBlocks",
       "kind": "implements",
       "to": "DSAExperimentation.LeetCode.Solutions.NumberOfPairsAfterIncrement.NumberOfPairsAfterIncrementSolution",
@@ -130669,6 +131404,13 @@
       "source": "IL reach through the solution tier"
     },
     {
+      "from": "DSAExperimentation.LeetCode.Solutions.NumberOfPairsSatisfyingInequality.NumberOfPairsSatisfyingInequalitySolution.CountPairsByFenwickTreeSweep",
+      "kind": "uses",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.ISemigroup\u00601",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
       "from": "DSAExperimentation.LeetCode.Solutions.NumberOfPairsSatisfyingInequality.NumberOfPairsSatisfyingInequalitySolution.CountPairsByPairwiseScan",
       "kind": "implements",
       "to": "DSAExperimentation.LeetCode.Solutions.NumberOfPairsSatisfyingInequality.NumberOfPairsSatisfyingInequalitySolution",
@@ -130784,6 +131526,13 @@
       "from": "DSAExperimentation.LeetCode.Solutions.NumberOfPeopleAwareOfASecret.NumberOfPeopleAwareOfASecretSolution.PeopleWithSecretByFenwickRangeSum",
       "kind": "uses",
       "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.IMonoid\u00601",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.NumberOfPeopleAwareOfASecret.NumberOfPeopleAwareOfASecretSolution.PeopleWithSecretByFenwickRangeSum",
+      "kind": "uses",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.ISemigroup\u00601",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
@@ -134710,6 +135459,13 @@
     {
       "from": "DSAExperimentation.LeetCode.Solutions.PalindromicPathQueriesInATree.PalindromicPathQueriesInATreeSolution.GetPalindromePathFlagsByEulerFenwick",
       "kind": "uses",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.ISemigroup\u00601",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.PalindromicPathQueriesInATree.PalindromicPathQueriesInATreeSolution.GetPalindromePathFlagsByEulerFenwick",
+      "kind": "uses",
       "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Minimum\u00601",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
@@ -136276,6 +137032,13 @@
       "source": "IL reach through the solution tier"
     },
     {
+      "from": "DSAExperimentation.LeetCode.Solutions.PeaksInArray.PeaksInArraySolution.CountPeaksByFenwickTree",
+      "kind": "uses",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.ISemigroup\u00601",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
       "from": "DSAExperimentation.LeetCode.Solutions.PeaksInArrayII.PeaksInArrayIISolution.CountPeakSubarraysByBruteForce",
       "kind": "implements",
       "to": "DSAExperimentation.LeetCode.Solutions.PeaksInArrayII.PeaksInArrayIISolution",
@@ -136426,6 +137189,13 @@
       "from": "DSAExperimentation.LeetCode.Solutions.PeaksInArrayII.PeaksInArrayIISolution.CountPeakSubarraysBySegmentTree",
       "kind": "uses",
       "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.IMonoid\u00601",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.PeaksInArrayII.PeaksInArrayIISolution.CountPeakSubarraysBySegmentTree",
+      "kind": "uses",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.ISemigroup\u00601",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
@@ -136888,6 +137658,13 @@
       "from": "DSAExperimentation.LeetCode.Solutions.PermutationsIV.PermutationsIVSolution.KthPermutationByFenwickOrderStatistics",
       "kind": "uses",
       "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.IMonoid\u00601",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.PermutationsIV.PermutationsIVSolution.KthPermutationByFenwickOrderStatistics",
+      "kind": "uses",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.ISemigroup\u00601",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
@@ -139468,6 +140245,13 @@
       "source": "IL reach through the solution tier"
     },
     {
+      "from": "DSAExperimentation.LeetCode.Solutions.RangeSumQuery2DImmutable.RangeSumQuery2DImmutableSolution.CreateByPrefixSums",
+      "kind": "uses",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.ISemigroup\u00601",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
       "from": "DSAExperimentation.LeetCode.Solutions.RangeSumQuery2DImmutable.RangeSumQuery2DImmutableSolution.CreateByRowFenwickTree",
       "kind": "implements",
       "to": "DSAExperimentation.LeetCode.Solutions.RangeSumQuery2DImmutable.RangeSumQuery2DImmutableSolution",
@@ -139569,6 +140353,13 @@
       "from": "DSAExperimentation.LeetCode.Solutions.RangeSumQuery2DImmutable.RangeSumQuery2DImmutableSolution.CreateByRowFenwickTree",
       "kind": "uses",
       "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.IMonoid\u00601",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.RangeSumQuery2DImmutable.RangeSumQuery2DImmutableSolution.CreateByRowFenwickTree",
+      "kind": "uses",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.ISemigroup\u00601",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
@@ -139692,6 +140483,13 @@
       "source": "IL reach through the solution tier"
     },
     {
+      "from": "DSAExperimentation.LeetCode.Solutions.RangeSumQueryImmutable.RangeSumQueryImmutableSolution.CreateByFenwickTree",
+      "kind": "uses",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.ISemigroup\u00601",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
       "from": "DSAExperimentation.LeetCode.Solutions.RangeSumQueryImmutable.RangeSumQueryImmutableSolution.CreateByPrefixSums",
       "kind": "implements",
       "to": "DSAExperimentation.LeetCode.Solutions.RangeSumQueryImmutable.RangeSumQueryImmutableSolution",
@@ -139737,6 +140535,13 @@
       "from": "DSAExperimentation.LeetCode.Solutions.RangeSumQueryImmutable.RangeSumQueryImmutableSolution.CreateByPrefixSums",
       "kind": "uses",
       "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.IMonoid\u00601",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.RangeSumQueryImmutable.RangeSumQueryImmutableSolution.CreateByPrefixSums",
+      "kind": "uses",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.ISemigroup\u00601",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
@@ -139905,6 +140710,13 @@
       "from": "DSAExperimentation.LeetCode.Solutions.RangeSumQueryMutable.RangeSumQueryMutableSolution.CreateBySegmentTreeQuery",
       "kind": "uses",
       "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.IMonoid\u00601",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.RangeSumQueryMutable.RangeSumQueryMutableSolution.CreateBySegmentTreeQuery",
+      "kind": "uses",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.ISemigroup\u00601",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
@@ -142611,6 +143423,13 @@
       "source": "IL reach through the solution tier"
     },
     {
+      "from": "DSAExperimentation.LeetCode.Solutions.ReversePairs.ReversePairsSolution.CountByFenwickTreeSweep",
+      "kind": "uses",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.ISemigroup\u00601",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
       "from": "DSAExperimentation.LeetCode.Solutions.ReversePairs.ReversePairsSolution.CountByPairwiseScan",
       "kind": "implements",
       "to": "DSAExperimentation.LeetCode.Solutions.ReversePairs.ReversePairsSolution",
@@ -145204,6 +146023,13 @@
       "from": "DSAExperimentation.LeetCode.Solutions.ShortestPathInAWeightedTree.ShortestPathInAWeightedTreeSolution.ShortestPathQueriesByEulerFenwick",
       "kind": "uses",
       "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.IMonoid\u00601",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.ShortestPathInAWeightedTree.ShortestPathInAWeightedTreeSolution.ShortestPathQueriesByEulerFenwick",
+      "kind": "uses",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.ISemigroup\u00601",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
@@ -148045,6 +148871,13 @@
     {
       "from": "DSAExperimentation.LeetCode.Solutions.SortedGcdPairQueries.SortedGcdPairQueriesSolution.AnswerQueriesByGcdCountingSieve",
       "kind": "uses",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.ISemigroup\u00601",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.SortedGcdPairQueries.SortedGcdPairQueriesSolution.AnswerQueriesByGcdCountingSieve",
+      "kind": "uses",
       "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Scan",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
@@ -148739,6 +149572,13 @@
       "from": "DSAExperimentation.LeetCode.Solutions.StatisticsFromALargeSample.StatisticsFromALargeSampleSolution.ComputeStatisticsByCumulativeBinarySearch",
       "kind": "uses",
       "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.IMonoid\u00601",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.StatisticsFromALargeSample.StatisticsFromALargeSampleSolution.ComputeStatisticsByCumulativeBinarySearch",
+      "kind": "uses",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.ISemigroup\u00601",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
@@ -150661,6 +151501,13 @@
       "source": "IL reach through the solution tier"
     },
     {
+      "from": "DSAExperimentation.LeetCode.Solutions.SubarraysDistinctElementSumOfSquaresII.SubarraysDistinctElementSumOfSquaresIISolution.SumOfSquaresByRangeFenwickTree",
+      "kind": "uses",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.ISemigroup\u00601",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
       "from": "DSAExperimentation.LeetCode.Solutions.SubrectangleQueries.SubrectangleQueriesSolution.CreateByArrayBacked",
       "kind": "implements",
       "to": "DSAExperimentation.LeetCode.Solutions.SubrectangleQueries.SubrectangleQueriesSolution",
@@ -151403,6 +152250,13 @@
       "source": "IL reach through the solution tier"
     },
     {
+      "from": "DSAExperimentation.LeetCode.Solutions.SumOfBeautifulSubsequences.SumOfBeautifulSubsequencesSolution.SumBeautyByDivisorSieve",
+      "kind": "uses",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.ISemigroup\u00601",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
       "from": "DSAExperimentation.LeetCode.Solutions.SumOfEvenNumbersAfterQueries.SumOfEvenNumbersAfterQueriesSolution.SumEvenAfterQueriesByRescan",
       "kind": "implements",
       "to": "DSAExperimentation.LeetCode.Solutions.SumOfEvenNumbersAfterQueries.SumOfEvenNumbersAfterQueriesSolution",
@@ -151875,6 +152729,13 @@
       "from": "DSAExperimentation.LeetCode.Solutions.SumOfTotalStrengthOfWizards.SumOfTotalStrengthOfWizardsSolution.TotalStrengthByMonotonicStack",
       "kind": "uses",
       "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.IMonoid\u00601",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.SumOfTotalStrengthOfWizards.SumOfTotalStrengthOfWizardsSolution.TotalStrengthByMonotonicStack",
+      "kind": "uses",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.ISemigroup\u00601",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
