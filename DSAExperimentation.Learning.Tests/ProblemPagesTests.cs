@@ -2,6 +2,7 @@ using System.Reflection;
 using System.Text.RegularExpressions;
 
 using DSAExperimentation.Learning.Concepts;
+using DSAExperimentation.Learning.Evidence;
 using DSAExperimentation.Learning.Model;
 using DSAExperimentation.Learning.Pages;
 
@@ -581,16 +582,20 @@ public sealed partial class ProblemPagesTests
     {
         var requiredFragments = new[]
         {
+            "## Constraints",
+            "## Specialization chain",
             "- computational model: [",
             "- why the structure fits:",
             "- alternatives and mismatches:",
             "- minimal correct solution:",
             "- machinery eliminated:",
             "## Strategies",
+            "## Required concepts",
             "## Evidence",
             "- correctness tests:",
             "- operation counts:",
             "- benchmark class: `",
+            "- benchmark arms: `",
         };
         var missing = Pages.Value
             .Where(page => page.RelativePath != ProblemPages.ReadmePath)
@@ -650,6 +655,47 @@ public sealed partial class ProblemPagesTests
         Assert.Contains("- benchmark class: `DSAExperimentation.Benchmarks.ProblemSolutions.CoinChangeBenchmarks`", page.Content, StringComparison.Ordinal);
         Assert.Contains("- benchmark arms: `Tabulation` (baseline), `Memoized`.", page.Content, StringComparison.Ordinal);
         Assert.Contains("- workload dimensions: `Amount` (Int32): 200, 2000.", page.Content, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void EveryProblemPage_NamesItsResolvedBenchmarkClassArmsAndWorkload()
+    {
+        var pages = Pages.Value.ToDictionary(page => page.RelativePath, page => Normalized(page.Content), StringComparer.Ordinal);
+        var findings = new List<string>();
+
+        foreach (var solution in CuratedProblems.All)
+        {
+            var benchmarkType = ProblemBenchmarks.Of(solution)
+                ?? throw new InvalidOperationException($"{solution.Name} has no benchmark class.");
+            var benchmark = EvidenceModel.BenchmarkClassEvidenceOf(benchmarkType)
+                ?? throw new InvalidOperationException($"{benchmarkType.Name} has no benchmark metadata.");
+            var page = pages[ProblemPages.RelativePathOf(solution)];
+
+            if (!page.Contains($"- benchmark class: `{benchmark.FullName}`", StringComparison.Ordinal))
+            {
+                findings.Add($"{solution.Name} does not name benchmark `{benchmark.FullName}`.");
+            }
+
+            foreach (var arm in benchmark.Arms)
+            {
+                var expected = $"`{arm.Name}`{(arm.Baseline ? " (baseline)" : string.Empty)}";
+                if (!page.Contains(expected, StringComparison.Ordinal))
+                {
+                    findings.Add($"{solution.Name} omits benchmark arm {expected}.");
+                }
+            }
+
+            foreach (var parameter in benchmark.Parameters)
+            {
+                var expected = $"`{parameter.Name}` ({parameter.Type}): {string.Join(", ", parameter.Values)}";
+                if (!page.Contains(expected, StringComparison.Ordinal))
+                {
+                    findings.Add($"{solution.Name} omits workload dimension {expected}.");
+                }
+            }
+        }
+
+        Assert.True(findings.Count == 0, string.Join(Environment.NewLine, findings));
     }
 
     [Fact]
