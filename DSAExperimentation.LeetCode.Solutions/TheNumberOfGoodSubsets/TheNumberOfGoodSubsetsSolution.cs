@@ -1,5 +1,6 @@
 using DSAExperimentation.DataStructures;
 using DSAExperimentation.Algorithms.Search.DynamicProgramming;
+using DSAExperimentation.Domain.Mathematics.Algebra.Rings;
 
 namespace DSAExperimentation.LeetCode.Solutions.TheNumberOfGoodSubsets;
 

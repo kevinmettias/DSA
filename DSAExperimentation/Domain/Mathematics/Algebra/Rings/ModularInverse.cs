@@ -1,6 +1,6 @@
 using DSAExperimentation.Domain.Mathematics.Modular;
 
-namespace DSAExperimentation.Algorithms.NumberTheory;
+namespace DSAExperimentation.Domain.Mathematics.Algebra.Rings;
 
 // The multiplicative inverse modulo m. Modulo a prime, Fermat's little theorem (Domain/Mathematics/
 // Modular's IPrimeModulus states it) gives it as a^(p - 2), one modular exponentiation. Modulo any m,

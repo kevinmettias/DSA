@@ -1,6 +1,6 @@
-using DSAExperimentation.Algorithms.NumberTheory;
+using DSAExperimentation.Domain.Mathematics.Algebra.Rings;
 
-namespace DSAExperimentation.Tests.Algorithms.NumberTheory;
+namespace DSAExperimentation.Tests.Domain.Mathematics.Algebra.Rings;
 
 public sealed partial class ModularPowerTests
 {

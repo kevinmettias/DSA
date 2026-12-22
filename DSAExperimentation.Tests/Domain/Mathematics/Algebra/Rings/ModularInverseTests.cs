@@ -1,7 +1,7 @@
-using DSAExperimentation.Algorithms.NumberTheory;
 using DSAExperimentation.Domain.Mathematics.Modular;
+using DSAExperimentation.Domain.Mathematics.Algebra.Rings;
 
-namespace DSAExperimentation.Tests.Algorithms.NumberTheory;
+namespace DSAExperimentation.Tests.Domain.Mathematics.Algebra.Rings;
 
 // The Fermat inverse modulo 10^9 + 7, and modulo 7, where every inverse can be checked by hand. The
 // extended Euclidean inverse agrees with Fermat's modulo 10^9 + 7, inverts every residue coprime to 12

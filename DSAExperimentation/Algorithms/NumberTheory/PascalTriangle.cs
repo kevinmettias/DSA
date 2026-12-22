@@ -1,3 +1,4 @@
+using DSAExperimentation.Domain.Mathematics.Algebra.Rings;
 namespace DSAExperimentation.Algorithms.NumberTheory;
 
 // The rows of Pascal's triangle up to a chosen row, built once by C(n, k) = C(n-1, k-1) + C(n-1, k), so

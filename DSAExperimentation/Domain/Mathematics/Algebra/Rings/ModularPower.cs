@@ -1,4 +1,4 @@
-namespace DSAExperimentation.Algorithms.NumberTheory;
+namespace DSAExperimentation.Domain.Mathematics.Algebra.Rings;
 
 // value^exponent mod modulus by repeated squaring, O(log exponent) - the algorithm. Which modulus a
 // problem reports in is not part of it: LeetCode's 1_000_000_007 is LeetCodeModulus, at the

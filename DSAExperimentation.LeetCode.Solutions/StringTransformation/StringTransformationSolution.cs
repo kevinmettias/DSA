@@ -1,4 +1,5 @@
 using DSAExperimentation.Algorithms.Sequences.StringMatching;
+using DSAExperimentation.Domain.Mathematics.Algebra.Rings;
 
 namespace DSAExperimentation.LeetCode.Solutions.StringTransformation;
 

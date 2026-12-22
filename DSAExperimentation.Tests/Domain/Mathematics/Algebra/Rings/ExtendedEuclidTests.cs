@@ -1,6 +1,7 @@
 using DSAExperimentation.Algorithms.NumberTheory;
+using DSAExperimentation.Domain.Mathematics.Algebra.Rings;
 
-namespace DSAExperimentation.Tests.Algorithms.NumberTheory;
+namespace DSAExperimentation.Tests.Domain.Mathematics.Algebra.Rings;
 
 // Bézout's identity holds for seeded random pairs, whose divisor is the one GreatestCommonDivisor
 // finds; a zero on either side leaves the other number as the divisor; 240 and 46 give 2 = -9 x 240 +

@@ -1,4 +1,4 @@
-namespace DSAExperimentation.Algorithms.NumberTheory;
+namespace DSAExperimentation.Domain.Mathematics.Algebra.Rings;
 
 // Bézout's identity, found: Euclid's algorithm carries, beside each remainder, the coefficients that
 // make it from the two numbers, so the last nonzero remainder, their greatest common divisor, comes

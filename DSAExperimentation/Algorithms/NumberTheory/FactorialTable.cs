@@ -1,4 +1,5 @@
 using DSAExperimentation.Domain.Mathematics.Modular;
+using DSAExperimentation.Domain.Mathematics.Algebra.Rings;
 
 namespace DSAExperimentation.Algorithms.NumberTheory;
 
