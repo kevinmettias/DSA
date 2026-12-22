@@ -7,6 +7,8 @@ programme specifications in [IMPROVEMENT-WORKLIST-PROGRAM.md](IMPROVEMENT-WORKLI
 Section headings and item ids are unchanged, so citations by heading or item id still resolve; the
 git history keeps the original file layout.
 
+Navigation: [DOCUMENTS.md](DOCUMENTS.md) · [IMPROVEMENT-WORKLIST-REFERENCE.md](IMPROVEMENT-WORKLIST-REFERENCE.md).
+
 ---
 
 ### L12 phase 0: work items (written 2026-12-02 for the implementation phase)

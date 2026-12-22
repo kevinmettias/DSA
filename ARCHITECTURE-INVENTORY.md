@@ -3,6 +3,8 @@
 This file holds the folder and type inventory tables linked from [ARCHITECTURE.md](ARCHITECTURE.md).
 The stable section numbers belong to ARCHITECTURE.md; these are reference tables, not rules.
 
+Navigation: [DOCUMENTS.md](DOCUMENTS.md) · [ARCHITECTURE-REFERENCE.md](ARCHITECTURE-REFERENCE.md).
+
 ## 13.3 DataStructures folders and types
 
 | Folder | Holds |

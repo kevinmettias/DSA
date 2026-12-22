@@ -5,6 +5,8 @@ This file holds the detailed representation-decision sections linked from
 stable IDs; these sections record the reasoning and evidence behind specific representation
 choices while ARCHITECTURE.md states the rules in force.
 
+Navigation: [DOCUMENTS.md](DOCUMENTS.md) · [ARCHITECTURE-REFERENCE.md](ARCHITECTURE-REFERENCE.md).
+
 ### 13.7 What joins `Graphs/`, and `ICache`
 
 A structure that implements one of the graph topology contracts lives in `DataStructures/Graph/`,

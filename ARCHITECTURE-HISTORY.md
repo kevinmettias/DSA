@@ -11,6 +11,8 @@ The commit named beside a step is the one that wrote it down; `git show` it for 
 The migration decision log moved here from ARCHITECTURE.md §17.10 on 2026-12-19; the active rules
 stay there and this file keeps the historical waves and decisions.
 
+Navigation: [DOCUMENTS.md](DOCUMENTS.md) · [ARCHITECTURE-REFERENCE.md](ARCHITECTURE-REFERENCE.md).
+
 ## §1 Purpose, and the caveat §3–§12 carried
 
 ARCHITECTURE.md began (08e02cda, 2026-08-24) as a description of a classification that already

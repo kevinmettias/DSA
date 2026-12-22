@@ -10,608 +10,608 @@ the closed phase ledgers and loop decisions with their item ids and headings unc
 
 ## Documents
 
-- [IMPROVEMENT-WORKLIST.md](IMPROVEMENT-WORKLIST.md) — Active ledger: open work, owner queue, open programmes and recorded objectives (2211 lines).
-- [IMPROVEMENT-WORKLIST-PROGRAM.md](IMPROVEMENT-WORKLIST-PROGRAM.md) — Programme records: detailed programme specifications and decision records (2639 lines).
-- [IMPROVEMENT-WORKLIST-HISTORY.md](IMPROVEMENT-WORKLIST-HISTORY.md) — History: closed phase ledgers and loop decisions (20778 lines).
+- [IMPROVEMENT-WORKLIST.md](IMPROVEMENT-WORKLIST.md) — Active ledger: open work, owner queue, open programmes and recorded objectives (2212 lines).
+- [IMPROVEMENT-WORKLIST-PROGRAM.md](IMPROVEMENT-WORKLIST-PROGRAM.md) — Programme records: detailed programme specifications and decision records (2641 lines).
+- [IMPROVEMENT-WORKLIST-HISTORY.md](IMPROVEMENT-WORKLIST-HISTORY.md) — History: closed phase ledgers and loop decisions (20780 lines).
 
 ## Active worklist
 
-- [Open work ledger (2026-11-05)](IMPROVEMENT-WORKLIST.md#open-work-ledger-2026-11-05) (line 15)
-- [Requested, in progress or not started](IMPROVEMENT-WORKLIST.md#requested-in-progress-or-not-started) (line 22)
-- [Deferred loose ends](IMPROVEMENT-WORKLIST.md#deferred-loose-ends) (line 273)
-- [Waiting on the owner](IMPROVEMENT-WORKLIST.md#waiting-on-the-owner) (line 424)
-- [L12 phases 0 to 4: work items, measurements and audits — MOVED](IMPROVEMENT-WORKLIST.md#l12-phases-0-to-4-work-items-measurements-and-audits-moved) (line 450)
-- [L12 phase 5: work items (written 2026-12-09; specified, not authorized)](IMPROVEMENT-WORKLIST.md#l12-phase-5-work-items-written-2026-12-09-specified-not-authorized) (line 456)
-- [L12 owner decisions of 2026-12-06: work items](IMPROVEMENT-WORKLIST.md#l12-owner-decisions-of-2026-12-06-work-items) (line 459)
-- [L12 arity research specification (written 2026-12-06 for the owner's review; not authorized)](IMPROVEMENT-WORKLIST.md#l12-arity-research-specification-written-2026-12-06-for-the-owners-review-not-authorized) (line 462)
-- [Program B continued: the owner's decisions after the review of cc92615f (2026-12-07)](IMPROVEMENT-WORKLIST.md#program-b-continued-the-owners-decisions-after-the-review-of-cc92615f-2026-12-07) (line 465)
-- [Program S: strategy surfaces and the specialization frontier (owner, 2026-12-08)](IMPROVEMENT-WORKLIST.md#program-s-strategy-surfaces-and-the-specialization-frontier-owner-2026-12-08) (line 468)
-- [Nomos tooling issues, for Nomos's own track (recorded 2026-12-08)](IMPROVEMENT-WORKLIST.md#nomos-tooling-issues-for-nomoss-own-track-recorded-2026-12-08) (line 471)
-- [L12 continuous operation (owner, 2026-12-03)](IMPROVEMENT-WORKLIST.md#l12-continuous-operation-owner-2026-12-03) (line 550)
-- [L12 owner queue](IMPROVEMENT-WORKLIST.md#l12-owner-queue) (line 581)
-- [L12 recorded objectives (not yet specified or authorized)](IMPROVEMENT-WORKLIST.md#l12-recorded-objectives-not-yet-specified-or-authorized) (line 1124)
-- [Testing](IMPROVEMENT-WORKLIST.md#testing) (line 1743)
-- [The solution-tier waiver hid real gaps — FIXED](IMPROVEMENT-WORKLIST.md#the-solution-tier-waiver-hid-real-gaps-fixed) (line 1745)
-- [P2 was half a rename job — DONE](IMPROVEMENT-WORKLIST.md#p2-was-half-a-rename-job-done) (line 1778)
-- [The two test projects — DONE (`b1939cc8`)](IMPROVEMENT-WORKLIST.md#the-two-test-projects-done-b1939cc8) (line 1787)
-- [Answer equality — DONE](IMPROVEMENT-WORKLIST.md#answer-equality-done) (line 1792)
-- [List/tree builder copies — DONE](IMPROVEMENT-WORKLIST.md#listtree-builder-copies-done) (line 1801)
-- [Redundant agreement theories — DONE (`5fdbd84c`)](IMPROVEMENT-WORKLIST.md#redundant-agreement-theories-done-5fdbd84c) (line 1814)
-- [Architecture tests — DONE (`cd71ef9e`)](IMPROVEMENT-WORKLIST.md#architecture-tests-done-cd71ef9e) (line 1819)
-- [Benchmarking](IMPROVEMENT-WORKLIST.md#benchmarking) (line 1829)
-- [Arms return the full answer — DONE](IMPROVEMENT-WORKLIST.md#arms-return-the-full-answer-done) (line 1831)
-- [Measured code is tested code — DONE](IMPROVEMENT-WORKLIST.md#measured-code-is-tested-code-done) (line 1864)
-- [Sizes that can show scaling — DONE where the problem leaves room](IMPROVEMENT-WORKLIST.md#sizes-that-can-show-scaling-done-where-the-problem-leaves-room) (line 1871)
-- [Tiny examples and timed rebuilds — DONE](IMPROVEMENT-WORKLIST.md#tiny-examples-and-timed-rebuilds-done) (line 1926)
-- [Every benchmark inside LeetCode's constraints — DONE](IMPROVEMENT-WORKLIST.md#every-benchmark-inside-leetcodes-constraints-done) (line 1948)
-- [Shared generators — DONE](IMPROVEMENT-WORKLIST.md#shared-generators-done) (line 1981)
-- [Registry harness — RETIRED (`527a541d`), resolving P1](IMPROVEMENT-WORKLIST.md#registry-harness-retired-527a541d-resolving-p1) (line 1990)
-- [Categories — DONE (`67f48363`)](IMPROVEMENT-WORKLIST.md#categories-done-67f48363) (line 1996)
-- [Per-class boilerplate — DONE (`da0c03f5`)](IMPROVEMENT-WORKLIST.md#per-class-boilerplate-done-da0c03f5) (line 2001)
-- [Found along the way](IMPROVEMENT-WORKLIST.md#found-along-the-way) (line 2008)
-- [Earlier items](IMPROVEMENT-WORKLIST.md#earlier-items) (line 2158)
-- [What is healthy](IMPROVEMENT-WORKLIST.md#what-is-healthy) (line 2197)
+- [Open work ledger (2026-11-05)](IMPROVEMENT-WORKLIST.md#open-work-ledger-2026-11-05) (line 16)
+- [Requested, in progress or not started](IMPROVEMENT-WORKLIST.md#requested-in-progress-or-not-started) (line 23)
+- [Deferred loose ends](IMPROVEMENT-WORKLIST.md#deferred-loose-ends) (line 274)
+- [Waiting on the owner](IMPROVEMENT-WORKLIST.md#waiting-on-the-owner) (line 425)
+- [L12 phases 0 to 4: work items, measurements and audits — MOVED](IMPROVEMENT-WORKLIST.md#l12-phases-0-to-4-work-items-measurements-and-audits-moved) (line 451)
+- [L12 phase 5: work items (written 2026-12-09; specified, not authorized)](IMPROVEMENT-WORKLIST.md#l12-phase-5-work-items-written-2026-12-09-specified-not-authorized) (line 457)
+- [L12 owner decisions of 2026-12-06: work items](IMPROVEMENT-WORKLIST.md#l12-owner-decisions-of-2026-12-06-work-items) (line 460)
+- [L12 arity research specification (written 2026-12-06 for the owner's review; not authorized)](IMPROVEMENT-WORKLIST.md#l12-arity-research-specification-written-2026-12-06-for-the-owners-review-not-authorized) (line 463)
+- [Program B continued: the owner's decisions after the review of cc92615f (2026-12-07)](IMPROVEMENT-WORKLIST.md#program-b-continued-the-owners-decisions-after-the-review-of-cc92615f-2026-12-07) (line 466)
+- [Program S: strategy surfaces and the specialization frontier (owner, 2026-12-08)](IMPROVEMENT-WORKLIST.md#program-s-strategy-surfaces-and-the-specialization-frontier-owner-2026-12-08) (line 469)
+- [Nomos tooling issues, for Nomos's own track (recorded 2026-12-08)](IMPROVEMENT-WORKLIST.md#nomos-tooling-issues-for-nomoss-own-track-recorded-2026-12-08) (line 472)
+- [L12 continuous operation (owner, 2026-12-03)](IMPROVEMENT-WORKLIST.md#l12-continuous-operation-owner-2026-12-03) (line 551)
+- [L12 owner queue](IMPROVEMENT-WORKLIST.md#l12-owner-queue) (line 582)
+- [L12 recorded objectives (not yet specified or authorized)](IMPROVEMENT-WORKLIST.md#l12-recorded-objectives-not-yet-specified-or-authorized) (line 1125)
+- [Testing](IMPROVEMENT-WORKLIST.md#testing) (line 1744)
+- [The solution-tier waiver hid real gaps — FIXED](IMPROVEMENT-WORKLIST.md#the-solution-tier-waiver-hid-real-gaps-fixed) (line 1746)
+- [P2 was half a rename job — DONE](IMPROVEMENT-WORKLIST.md#p2-was-half-a-rename-job-done) (line 1779)
+- [The two test projects — DONE (`b1939cc8`)](IMPROVEMENT-WORKLIST.md#the-two-test-projects-done-b1939cc8) (line 1788)
+- [Answer equality — DONE](IMPROVEMENT-WORKLIST.md#answer-equality-done) (line 1793)
+- [List/tree builder copies — DONE](IMPROVEMENT-WORKLIST.md#listtree-builder-copies-done) (line 1802)
+- [Redundant agreement theories — DONE (`5fdbd84c`)](IMPROVEMENT-WORKLIST.md#redundant-agreement-theories-done-5fdbd84c) (line 1815)
+- [Architecture tests — DONE (`cd71ef9e`)](IMPROVEMENT-WORKLIST.md#architecture-tests-done-cd71ef9e) (line 1820)
+- [Benchmarking](IMPROVEMENT-WORKLIST.md#benchmarking) (line 1830)
+- [Arms return the full answer — DONE](IMPROVEMENT-WORKLIST.md#arms-return-the-full-answer-done) (line 1832)
+- [Measured code is tested code — DONE](IMPROVEMENT-WORKLIST.md#measured-code-is-tested-code-done) (line 1865)
+- [Sizes that can show scaling — DONE where the problem leaves room](IMPROVEMENT-WORKLIST.md#sizes-that-can-show-scaling-done-where-the-problem-leaves-room) (line 1872)
+- [Tiny examples and timed rebuilds — DONE](IMPROVEMENT-WORKLIST.md#tiny-examples-and-timed-rebuilds-done) (line 1927)
+- [Every benchmark inside LeetCode's constraints — DONE](IMPROVEMENT-WORKLIST.md#every-benchmark-inside-leetcodes-constraints-done) (line 1949)
+- [Shared generators — DONE](IMPROVEMENT-WORKLIST.md#shared-generators-done) (line 1982)
+- [Registry harness — RETIRED (`527a541d`), resolving P1](IMPROVEMENT-WORKLIST.md#registry-harness-retired-527a541d-resolving-p1) (line 1991)
+- [Categories — DONE (`67f48363`)](IMPROVEMENT-WORKLIST.md#categories-done-67f48363) (line 1997)
+- [Per-class boilerplate — DONE (`da0c03f5`)](IMPROVEMENT-WORKLIST.md#per-class-boilerplate-done-da0c03f5) (line 2002)
+- [Found along the way](IMPROVEMENT-WORKLIST.md#found-along-the-way) (line 2009)
+- [Earlier items](IMPROVEMENT-WORKLIST.md#earlier-items) (line 2159)
+- [What is healthy](IMPROVEMENT-WORKLIST.md#what-is-healthy) (line 2198)
 
 ## Active item index
 
-- **L1** — Time units, English's number words and the per cent — DONE (line 24)
-- **L2** — The Domain TODO plan. (line 27)
-- **L3** — The games program. (line 61)
-- **L4** — Element algebra into Domain/Mathematics — DONE (line 141)
-- **L5** — Compile-time composition of the data structures. (line 145)
-- **L6** — A contract for every specialized layer. (line 180)
-- **L7** — The most general form, beyond what is done. (line 186)
-- **L8** — One source per fact, the follow-up sweeps — DONE (line 196)
-- **L9** — The fastest C# on LeetCode, and alternative strategies. (line 215)
-- **L10** — LeetCode integration without manual adding (line 220)
-- **L11** — Catalog enrollment — DONE (line 228)
-- **L12** — Generality, specialization and experiments. (line 231)
-- **D1** —  (line 275)
-- **D2** —  (line 278)
-- **D3** —  (line 280)
-- **D4** —  (line 282)
-- **D5** —  (line 284)
-- **D6** —  (line 286)
-- **D7** —  (line 292)
-- **D8** —  (line 296)
-- **D9** —  (line 303)
-- **D10** —  (line 308)
-- **D11** —  (line 318)
-- **D12** —  (line 326)
-- **D13** —  (line 338)
-- **D14** —  (line 345)
-- **D15** —  (line 350)
-- **O1** —  (line 426)
-- **O2** —  (line 427)
-- **O3** —  (line 429)
-- **O4** —  (line 430)
-- **O5** —  (line 431)
-- **O6** —  (line 432)
-- **O7** —  (line 434)
-- **O8** —  (line 435)
-- **O9** —  (line 436)
-- **O10** —  (line 439)
-- **O11** —  (line 441)
-- **O12** — — DONE (line 446)
-- **N1** — The C# grammar cannot read current C#, so five DSA files are unread. (line 478)
-- **N2** — Parse failure is not coverage failure, and the whole-tree refusal is right. (line 506)
-- **N3** — A scoped coverage run gives findings without saying its corpus is partial. (line 510)
-- **N4** — A per-file check with one unreadable file in a batch exits 0 with an empty findings array. (line 515)
-- **N5** — Constructor names are counted as a shared prefix. (line 520)
-- **N6** — Effective accessibility ignores an enclosing private type. (line 524)
-- **N7** — A guarded `default!` in a `Try` method is not understood. (line 527)
-- **N8** — A cursor that is mutable by contract looks like an accidentally mutable value object. (line 531)
-- **N9** — A comment inside a constants-only type counts as a member. (line 535)
-- **D15** — — retire free mutation from the binary and rooted tree nodes? (line 586)
-- **P2** — 8a's `OutOfBounds` migration: 301 promise types, or one harness-applied bounds promise? (line 611)
+- **L1** — Time units, English's number words and the per cent — DONE (line 25)
+- **L2** — The Domain TODO plan. (line 28)
+- **L3** — The games program. (line 62)
+- **L4** — Element algebra into Domain/Mathematics — DONE (line 142)
+- **L5** — Compile-time composition of the data structures. (line 146)
+- **L6** — A contract for every specialized layer. (line 181)
+- **L7** — The most general form, beyond what is done. (line 187)
+- **L8** — One source per fact, the follow-up sweeps — DONE (line 197)
+- **L9** — The fastest C# on LeetCode, and alternative strategies. (line 216)
+- **L10** — LeetCode integration without manual adding (line 221)
+- **L11** — Catalog enrollment — DONE (line 229)
+- **L12** — Generality, specialization and experiments. (line 232)
+- **D1** —  (line 276)
+- **D2** —  (line 279)
+- **D3** —  (line 281)
+- **D4** —  (line 283)
+- **D5** —  (line 285)
+- **D6** —  (line 287)
+- **D7** —  (line 293)
+- **D8** —  (line 297)
+- **D9** —  (line 304)
+- **D10** —  (line 309)
+- **D11** —  (line 319)
+- **D12** —  (line 327)
+- **D13** —  (line 339)
+- **D14** —  (line 346)
+- **D15** —  (line 351)
+- **O1** —  (line 427)
+- **O2** —  (line 428)
+- **O3** —  (line 430)
+- **O4** —  (line 431)
+- **O5** —  (line 432)
+- **O6** —  (line 433)
+- **O7** —  (line 435)
+- **O8** —  (line 436)
+- **O9** —  (line 437)
+- **O10** —  (line 440)
+- **O11** —  (line 442)
+- **O12** — — DONE (line 447)
+- **N1** — The C# grammar cannot read current C#, so five DSA files are unread. (line 479)
+- **N2** — Parse failure is not coverage failure, and the whole-tree refusal is right. (line 507)
+- **N3** — A scoped coverage run gives findings without saying its corpus is partial. (line 511)
+- **N4** — A per-file check with one unreadable file in a batch exits 0 with an empty findings array. (line 516)
+- **N5** — Constructor names are counted as a shared prefix. (line 521)
+- **N6** — Effective accessibility ignores an enclosing private type. (line 525)
+- **N7** — A guarded `default!` in a `Try` method is not understood. (line 528)
+- **N8** — A cursor that is mutable by contract looks like an accidentally mutable value object. (line 532)
+- **N9** — A comment inside a constants-only type counts as a member. (line 536)
+- **D15** — — retire free mutation from the binary and rooted tree nodes? (line 587)
+- **P2** — 8a's `OutOfBounds` migration: 301 promise types, or one harness-applied bounds promise? (line 612)
 - **P2** — 8b's `NotOfDeclaredType` cases cannot be carried by a typed promise — drop them, or widen
-  the promise mechanism? (line 628)
+  the promise mechanism? (line 629)
 - **D35** — — how does a child-slot view over a dense value vertex state an empty slot, and may
-  `IChildSlots` change? (line 660)
+  `IChildSlots` change? (line 661)
 
 ## Programme records
 
-- [L12 phase 5: work items (written 2026-12-09; specified, not authorized)](IMPROVEMENT-WORKLIST-PROGRAM.md#l12-phase-5-work-items-written-2026-12-09-specified-not-authorized) (line 9)
-- [L12 owner decisions of 2026-12-06: work items](IMPROVEMENT-WORKLIST-PROGRAM.md#l12-owner-decisions-of-2026-12-06-work-items) (line 275)
-- [L12 arity research specification (written 2026-12-06 for the owner's review; not authorized)](IMPROVEMENT-WORKLIST-PROGRAM.md#l12-arity-research-specification-written-2026-12-06-for-the-owners-review-not-authorized) (line 495)
-- [Program B continued: the owner's decisions after the review of cc92615f (2026-12-07)](IMPROVEMENT-WORKLIST-PROGRAM.md#program-b-continued-the-owners-decisions-after-the-review-of-cc92615f-2026-12-07) (line 1676)
-- [Program S: strategy surfaces and the specialization frontier (owner, 2026-12-08)](IMPROVEMENT-WORKLIST-PROGRAM.md#program-s-strategy-surfaces-and-the-specialization-frontier-owner-2026-12-08) (line 1879)
+- [L12 phase 5: work items (written 2026-12-09; specified, not authorized)](IMPROVEMENT-WORKLIST-PROGRAM.md#l12-phase-5-work-items-written-2026-12-09-specified-not-authorized) (line 11)
+- [L12 owner decisions of 2026-12-06: work items](IMPROVEMENT-WORKLIST-PROGRAM.md#l12-owner-decisions-of-2026-12-06-work-items) (line 277)
+- [L12 arity research specification (written 2026-12-06 for the owner's review; not authorized)](IMPROVEMENT-WORKLIST-PROGRAM.md#l12-arity-research-specification-written-2026-12-06-for-the-owners-review-not-authorized) (line 497)
+- [Program B continued: the owner's decisions after the review of cc92615f (2026-12-07)](IMPROVEMENT-WORKLIST-PROGRAM.md#program-b-continued-the-owners-decisions-after-the-review-of-cc92615f-2026-12-07) (line 1678)
+- [Program S: strategy surfaces and the specialization frontier (owner, 2026-12-08)](IMPROVEMENT-WORKLIST-PROGRAM.md#program-s-strategy-surfaces-and-the-specialization-frontier-owner-2026-12-08) (line 1881)
 
 ## Closed history
 
-- [L12 phase 0: work items (written 2026-12-02 for the implementation phase)](IMPROVEMENT-WORKLIST-HISTORY.md#l12-phase-0-work-items-written-2026-12-02-for-the-implementation-phase) (line 12)
-- [L12 phase 0 measurement (2026-12-03)](IMPROVEMENT-WORKLIST-HISTORY.md#l12-phase-0-measurement-2026-12-03) (line 1188)
-- [L12 phase 0 audit (2026-12-03)](IMPROVEMENT-WORKLIST-HISTORY.md#l12-phase-0-audit-2026-12-03) (line 1217)
-- [L12 phase 1: work items (written 2026-12-02; authorized once the loop's audit of phase 0 is recorded)](IMPROVEMENT-WORKLIST-HISTORY.md#l12-phase-1-work-items-written-2026-12-02-authorized-once-the-loops-audit-of-phase-0-is-recorded) (line 1304)
-- [L12 phase 1 audit (2026-12-03)](IMPROVEMENT-WORKLIST-HISTORY.md#l12-phase-1-audit-2026-12-03) (line 2415)
-- [L12 phase 1 audit, second pass (2026-12-03)](IMPROVEMENT-WORKLIST-HISTORY.md#l12-phase-1-audit-second-pass-2026-12-03) (line 2509)
-- [L12 phase 2: work items (written 2026-12-03; authorized once phase 1's audit is recorded)](IMPROVEMENT-WORKLIST-HISTORY.md#l12-phase-2-work-items-written-2026-12-03-authorized-once-phase-1s-audit-is-recorded) (line 2631)
-- [L12 phase 2 audit (2026-12-05)](IMPROVEMENT-WORKLIST-HISTORY.md#l12-phase-2-audit-2026-12-05) (line 9837)
-- [L12 phase 3: work items (written 2026-12-03; authorized once phase 2's audit is recorded)](IMPROVEMENT-WORKLIST-HISTORY.md#l12-phase-3-work-items-written-2026-12-03-authorized-once-phase-2s-audit-is-recorded) (line 11881)
-- [L12 phase 3 audit (2026-12-05)](IMPROVEMENT-WORKLIST-HISTORY.md#l12-phase-3-audit-2026-12-05) (line 12481)
-- [L12 phase 4: work items (written 2026-12-04; authorized once phase 3's audit is recorded)](IMPROVEMENT-WORKLIST-HISTORY.md#l12-phase-4-work-items-written-2026-12-04-authorized-once-phase-3s-audit-is-recorded) (line 12573)
-- [L12 loop decisions](IMPROVEMENT-WORKLIST-HISTORY.md#l12-loop-decisions) (line 12787)
+- [L12 phase 0: work items (written 2026-12-02 for the implementation phase)](IMPROVEMENT-WORKLIST-HISTORY.md#l12-phase-0-work-items-written-2026-12-02-for-the-implementation-phase) (line 14)
+- [L12 phase 0 measurement (2026-12-03)](IMPROVEMENT-WORKLIST-HISTORY.md#l12-phase-0-measurement-2026-12-03) (line 1190)
+- [L12 phase 0 audit (2026-12-03)](IMPROVEMENT-WORKLIST-HISTORY.md#l12-phase-0-audit-2026-12-03) (line 1219)
+- [L12 phase 1: work items (written 2026-12-02; authorized once the loop's audit of phase 0 is recorded)](IMPROVEMENT-WORKLIST-HISTORY.md#l12-phase-1-work-items-written-2026-12-02-authorized-once-the-loops-audit-of-phase-0-is-recorded) (line 1306)
+- [L12 phase 1 audit (2026-12-03)](IMPROVEMENT-WORKLIST-HISTORY.md#l12-phase-1-audit-2026-12-03) (line 2417)
+- [L12 phase 1 audit, second pass (2026-12-03)](IMPROVEMENT-WORKLIST-HISTORY.md#l12-phase-1-audit-second-pass-2026-12-03) (line 2511)
+- [L12 phase 2: work items (written 2026-12-03; authorized once phase 1's audit is recorded)](IMPROVEMENT-WORKLIST-HISTORY.md#l12-phase-2-work-items-written-2026-12-03-authorized-once-phase-1s-audit-is-recorded) (line 2633)
+- [L12 phase 2 audit (2026-12-05)](IMPROVEMENT-WORKLIST-HISTORY.md#l12-phase-2-audit-2026-12-05) (line 9839)
+- [L12 phase 3: work items (written 2026-12-03; authorized once phase 2's audit is recorded)](IMPROVEMENT-WORKLIST-HISTORY.md#l12-phase-3-work-items-written-2026-12-03-authorized-once-phase-2s-audit-is-recorded) (line 11883)
+- [L12 phase 3 audit (2026-12-05)](IMPROVEMENT-WORKLIST-HISTORY.md#l12-phase-3-audit-2026-12-05) (line 12483)
+- [L12 phase 4: work items (written 2026-12-04; authorized once phase 3's audit is recorded)](IMPROVEMENT-WORKLIST-HISTORY.md#l12-phase-4-work-items-written-2026-12-04-authorized-once-phase-3s-audit-is-recorded) (line 12575)
+- [L12 loop decisions](IMPROVEMENT-WORKLIST-HISTORY.md#l12-loop-decisions) (line 12789)
 
 ## Closed item index
 
-- **P0.1** — Per-strategy reach — DONE. (line 55)
-- **P0.2** — Per-strategy input rewriting — DONE. (line 661)
-- **P0.3** — Verification reporting — DONE. (line 760)
-- **P0.4** — Baselines per comparison — DONE (`34b371c1a`). (line 850)
-- **P0.5** — Benchmark scopes — DONE. (line 910)
+- **P0.1** — Per-strategy reach — DONE. (line 57)
+- **P0.2** — Per-strategy input rewriting — DONE. (line 663)
+- **P0.3** — Verification reporting — DONE. (line 762)
+- **P0.4** — Baselines per comparison — DONE (`34b371c1a`). (line 852)
+- **P0.5** — Benchmark scopes — DONE. (line 912)
 - **P0.6** — What a measurement records — DONE (split 2026-12-03 into P0.6-W1, P0.6-W2 and
-  P0.6-W3). (line 995)
+  P0.6-W3). (line 997)
 - **P0.6-W1** — The report's A/A judgment and environment block — DONE (2026-12-03, landed as
-  `d4a75e92e`). (line 1003)
-- **P0.6-W2** — The Workload column: the specification — DONE (2026-12-03, landed as `a5654718b`). (line 1049)
-- **P0.6-W3** — The Workload column: the realized fingerprint — DONE (2026-12-03). (line 1102)
-- **P1.1** — The relationship model — DONE (2026-12-03). (line 1331)
-- **P1.2** — The derived index — DONE (2026-12-03). (line 1413)
-- **P1.3** — Curated relationships and strategy roles, for the two slices — DONE (2026-12-03). (line 1495)
+  `d4a75e92e`). (line 1005)
+- **P0.6-W2** — The Workload column: the specification — DONE (2026-12-03, landed as `a5654718b`). (line 1051)
+- **P0.6-W3** — The Workload column: the realized fingerprint — DONE (2026-12-03). (line 1104)
+- **P1.1** — The relationship model — DONE (2026-12-03). (line 1333)
+- **P1.2** — The derived index — DONE (2026-12-03). (line 1415)
+- **P1.3** — Curated relationships and strategy roles, for the two slices — DONE (2026-12-03). (line 1497)
 - **P1.4** — Specialization records, for the two slices — DONE (split 2026-12-03 into P1.4-W1 and
-  P1.4-W2; W1 landed as `0a340017b` and W2 as `8eb19026d`). (line 1578)
-- **P1.4-W1** — The specialization record and its heading pairing — DONE (2026-12-03). (line 1586)
-- **P1.4-W2** — The two slices' specialization records — DONE (2026-12-03). (line 1654)
-- **P1.5-W1** — The page generator — DONE (2026-12-03). (line 1731)
-- **P1.5-W2** — The authored sections of the slice concepts — DONE (2026-12-03). (line 1836)
-- **P1.6** — Study views — DONE (2026-12-03; `f0336635`, `bf5a2e25`). (line 1928)
-- **P1.8-W1** — The domain attribute and the seven restricted strategies — DONE. (line 2019)
-- **P1.8-W2** — The catalog's domain eligibility and not-applicable verdict — DONE. (line 2114)
-- **P1.8-W3** — The concept page's domain entry — DONE (2026-12-03). (line 2236)
-- **P1.7** — Vertical-slice verification — DONE (2026-12-03). (line 2301)
-- **P2.1** — Take `Engines` out of the graph tree path — DONE (2026-12-03, landed as `6896090ad`). (line 2696)
+  P1.4-W2; W1 landed as `0a340017b` and W2 as `8eb19026d`). (line 1580)
+- **P1.4-W1** — The specialization record and its heading pairing — DONE (2026-12-03). (line 1588)
+- **P1.4-W2** — The two slices' specialization records — DONE (2026-12-03). (line 1656)
+- **P1.5-W1** — The page generator — DONE (2026-12-03). (line 1733)
+- **P1.5-W2** — The authored sections of the slice concepts — DONE (2026-12-03). (line 1838)
+- **P1.6** — Study views — DONE (2026-12-03; `f0336635`, `bf5a2e25`). (line 1930)
+- **P1.8-W1** — The domain attribute and the seven restricted strategies — DONE. (line 2021)
+- **P1.8-W2** — The catalog's domain eligibility and not-applicable verdict — DONE. (line 2116)
+- **P1.8-W3** — The concept page's domain entry — DONE (2026-12-03). (line 2238)
+- **P1.7** — Vertical-slice verification — DONE (2026-12-03). (line 2303)
+- **P2.1** — Take `Engines` out of the graph tree path — DONE (2026-12-03, landed as `6896090ad`). (line 2698)
 - **P2.2** — Value vertices and the successor capability — DONE (2026-12-04; split 2026-12-03 into
-  P2.2-W1 and P2.2-W2, landed as `a402eebf` and `3a0ba653`; runs after P2.1). (line 2774)
+  P2.2-W1 and P2.2-W2, landed as `a402eebf` and `3a0ba653`; runs after P2.1). (line 2776)
 - **P2.2-W1** — The successor contract and the engines on one body — DONE (2026-12-03; first of
-  P2.2's two passes; runs after P2.1). (line 2800)
+  P2.2's two passes; runs after P2.1). (line 2802)
 - **P2.2-W2** — The value-vertex witness and its evidence — DONE (2026-12-04; second of P2.2's two
-  passes; runs after P2.2-W1). (line 2876)
+  passes; runs after P2.2-W1). (line 2878)
 - **P2.3** — The vertex universe and dense identity — DONE (2026-12-04, landed as `bc403b79f`; runs
-  after P2.2-W2). (line 2973)
+  after P2.2-W2). (line 2975)
 - **P2.4** — The optional capabilities — DONE (2026-12-04; split 2026-12-04 into P2.4-W1, P2.4-W2
-  and P2.4-W3, landed as `562d6741`, `d4d2cfa7` and `42504110`; runs after P2.3). (line 3116)
+  and P2.4-W3, landed as `562d6741`, `d4d2cfa7` and `42504110`; runs after P2.3). (line 3118)
 - **P2.4-W1** — The capability contracts and their witnesses — DONE (2026-12-04; first of P2.4's
-  three passes; runs after P2.3). (line 3148)
+  three passes; runs after P2.3). (line 3150)
 - **P2.4-W2** — The weighted algorithms on the instance shape — DONE (2026-12-04; second of
-  P2.4's three passes; runs after P2.4-W1). (line 3249)
+  P2.4's three passes; runs after P2.4-W1). (line 3251)
 - **P2.4-W3** — The connectivity algorithms on the instance shape — DONE (2026-12-04; third of
-  P2.4's three passes; runs after P2.4-W1). (line 3318)
+  P2.4's three passes; runs after P2.4-W1). (line 3320)
 - **P2.5** — Explicit invariant assurance — DONE (2026-12-04; split 2026-12-04 into P2.5-W1 and
   P2.5-W2, and P2.5-W1's array validation split out as P2.5-W3 on 2026-12-04, where it waited on
   the owner until the same day's ruling and landed as `7eb6e2e1`; runs
-  after P2.4-W2 and P2.4-W3). (line 3375)
+  after P2.4-W2 and P2.4-W3). (line 3377)
 - **P2.5-W1** — The contract suites and the existing witnesses' assurance — DONE (2026-12-04; first of
   P2.5's passes; runs after P2.4-W2 and P2.4-W3; split 2026-12-04, its array-validation half moving
-  to P2.5-W3 when that could not land without the owner). (line 3398)
+  to P2.5-W3 when that could not land without the owner). (line 3400)
 - **P2.5-W2** — The construction-guaranteed solution witnesses — DONE (2026-12-04; second of P2.5's
-  passes; runs after P2.5-W1). (line 3482)
+  passes; runs after P2.5-W1). (line 3484)
 - **P2.5-W3** — The root-array validation — DONE (owner answered 2026-12-04; split from P2.5-W1
-  when its contract-suite half landed as `41e3c4b5`; gates nothing else). (line 3544)
+  when its contract-suite half landed as `41e3c4b5`; gates nothing else). (line 3546)
 - **P2.6** — Array-and-index tree witnesses — DONE (2026-12-04; split 2026-12-04 into P2.6-W1 and
-  P2.6-W2, and its W1 into P2.6-W1a and P2.6-W1b; ran after P2.5-W2). (line 3612)
+  P2.6-W2, and its W1 into P2.6-W1a and P2.6-W1b; ran after P2.5-W2). (line 3614)
 - **P2** — 6-W1a The five array-and-index witnesses — DONE (2026-12-04; first of P2.6's three
-  passes; ran after P2.5-W2). (line 3632)
+  passes; ran after P2.5-W2). (line 3634)
 - **P2** — 6-W1b The heap array's slot view in D35's shape — DONE (2026-12-04; second of P2.6's
   three passes; ran after P2.6-W1a and, as D35 settled, after P2.6-W2 had landed; it gated
-  nothing, so P2.7's arm passes ran without it and the phase's measurement runs without it). (line 3706)
+  nothing, so P2.7's arm passes ran without it and the phase's measurement runs without it). (line 3708)
 - **P2.6-W2** — The heap on the general walk — DONE (2026-12-04; third of P2.6's three passes;
   ran after P2.6-W1a; landed in `Algorithms/Graphs/Dags/Trees/Sifting/`, since composing an `Algorithms/` engine moves
-  the type up to that tier by §13.5's override). (line 3761)
+  the type up to that tier by §13.5's override). (line 3763)
 - **P2.7-W1** — The consumer arms — DONE (2026-12-04; split 2026-12-04 into P2.7-W1a, P2.7-W1b
   and P2.7-W1c, its W1c into P2.7-W1d, P2.7-W1e and P2.7-W1f, and its W1a into P2.7-W1g,
-  P2.7-W1h and P2.7-W1i; ran after P2.6). (line 3816)
+  P2.7-W1h and P2.7-W1i; ran after P2.6). (line 3818)
 - **P2** — 7-W1g The grid-search arm — DONE (2026-12-04; first of P2.7-W1's seven passes; split
   out of P2.7-W1a on 2026-12-04; ran after P2.6-W2; owns the value-vertex `BreadthFirstDistances`
-  overloads W1h and W1i consume). (line 3869)
+  overloads W1h and W1i consume). (line 3871)
 - **P2** — 7-W1h The Hamming arm — DONE (2026-12-04, landed as `49ecf346`; second of P2.7-W1's
   seven passes; split out of P2.7-W1a on 2026-12-04; runs after P2.6-W2 and P2.7-W1g, whose
   value-vertex distance overloads its `To` and generated-mutation arms consume, committed
-  2026-12-04). (line 3964)
+  2026-12-04). (line 3966)
 - **P2** — 7-W1i The state-graph arm — DONE (2026-12-04; third of P2.7-W1's seven passes; split
   out of P2.7-W1a on 2026-12-04; ran after P2.6-W2 and P2.7-W1g, whose value-vertex distance
-  overloads its `From` and `To` arms consume). (line 4015)
+  overloads its `From` and `To` arms consume). (line 4017)
 - **P2** — 7-W1b The predecessor arms — DONE (2026-12-04; fourth of P2.7-W1's seven passes; ran before
   P2.7-W1h and P2.7-W1i landed because its three arms read only P2.4's landed contracts and share
-  no file with either pass — the reason is recorded in "L12 loop decisions"). (line 4065)
+  no file with either pass — the reason is recorded in "L12 loop decisions"). (line 4067)
 - **P2** — 7-W1d The unit-weight grid solution arms — DONE (2026-12-04; fifth of P2.7-W1's seven
   passes and first of P2.7-W1c's three; ran after P2.7-W1g and P2.7-W1h, with P2.7-W1i still in
-  flight, since the arms touch no library code and the shared pending list union-merges). (line 4145)
+  flight, since the arms touch no library code and the shared pending list union-merges). (line 4147)
 - **P2** — 7-W1c The node-per-cell solution arms — DONE (2026-12-04; split the same day into
   P2.7-W1d, P2.7-W1e and P2.7-W1f, which carry the arms; this item records the measured candidate
-  inventory and assigns each of the eighteen folders to exactly one of them). (line 4196)
+  inventory and assigns each of the eighteen folders to exactly one of them). (line 4198)
 - **P2** — 7-W1e The cost-bearing grid solution arms — DONE (2026-12-04; sixth of P2.7-W1's seven
-  passes and second of P2.7-W1c's three; runs after P2.7-W1g to P2.7-W1i). (line 4251)
+  passes and second of P2.7-W1c's three; runs after P2.7-W1g to P2.7-W1i). (line 4253)
 - **P2** — 7-W1f The candidates that stay on the reference node — DONE (2026-12-04; seventh of
   P2.7-W1's seven passes and third of P2.7-W1c's three; its text places it after P2.7-W1g to
   P2.7-W1i, and it ran before P2.7-W1h, P2.7-W1i, P2.7-W1b, P2.7-W1d and P2.7-W1e landed because
   its eight drops (re-read at HEAD `50310264`) change no solution, test, benchmark class or
   pending-list entry, W1g's overloads being its only code dependency — the reason is recorded in
-  "L12 loop decisions"). (line 4331)
+  "L12 loop decisions"). (line 4333)
 - **P2** — 7-M The phase-2 measurement — SPECIFIED (2026-12-04; the phase's measurement pass, split on
   2026-12-04 into four parts in two methods, then into sub-passes that each fit one pass — one
   class each in M1a and M1b, at most two in M2a and M2b; runs after the seven arm passes and before
   P2.7-W2 and the phase-2 audit; each pass claims `measure-phase-2`). Deferred this round by the
   owner's 2026-12-04 directive (the phase-2 preamble): no BenchmarkDotNet run of any kind, so no
-  sub-pass runs and no pass claims `measure-phase-2` until the owner reopens the round. (line 4419)
+  sub-pass runs and no pass claims `measure-phase-2` until the owner reopens the round. (line 4421)
 - **P2.7-W2** — The consumer selection — SPECIFIED (2026-12-03; split 2026-12-04 into P2.7-W2a to
-  P2.7-W2d, one per P2.7-M part; P2.7's selection, after its seven arm passes). (line 5182)
+  P2.7-W2d, one per P2.7-M part; P2.7's selection, after its seven arm passes). (line 5184)
 - **P2** — 7-W2a The engine retarget selection — DONE (2026-12-04; first of P2.7-W2's four
-  passes; runs after P2.7-M1a; seventeen candidates kept, two moved). (line 5194)
+  passes; runs after P2.7-M1a; seventeen candidates kept, two moved). (line 5196)
 - **P2** — 7-W2b The algorithm retarget selection — SPECIFIED (2026-12-04; second of P2.7-W2's four
   passes; runs after P2.7-M1b; deferred this round with P2.7-M by the owner's 2026-12-04 directive,
   which allows no BenchmarkDotNet run, so the rows it reads are not taken until the owner reopens
-  the round). (line 5360)
+  the round). (line 5362)
 - **P2** — 7-W2c The library-arm selection — SPECIFIED (2026-12-04; third of P2.7-W2's four passes;
   runs after P2.7-M2a and after the post-P2.9 measurement of the workloads P2.9 fixes; deferred this
   round with P2.7-M by the owner's 2026-12-04 directive, which allows no BenchmarkDotNet run, so the
-  rows it reads are not taken until the owner reopens the round). (line 5411)
+  rows it reads are not taken until the owner reopens the round). (line 5413)
 - **P2** — 7-W2d The solution-arm selection — SPECIFIED (2026-12-04; fourth of P2.7-W2's four passes;
   runs after P2.7-M2b; deferred this round with P2.7-M by the owner's 2026-12-04 directive, which
   allows no BenchmarkDotNet run, so the rows it reads are not taken until the owner reopens the
-  round). (line 5474)
+  round). (line 5476)
 - **P2.8** — Dataset drops back as promised cases — SPECIFIED (2026-12-04, owner; independent of the
   other phase-2 items; split the same day into P2.8a to P2.8e, each part its own claim — P2.8a
   (`61c45fb1`), P2.8c (`d24badfb` and `d2862194f`), P2.8d (`efc1c0e5`) and P2.8e (`84dad124`) are
-  DONE (2026-12-04), and P2.8b waits on the owner queue). (line 5585)
+  DONE (2026-12-04), and P2.8b waits on the owner queue). (line 5587)
 - **P2.9** — The hash-backed workloads' process-independent identity — DONE (2026-12-04; specified the
   same day; the first fix of the D16-D34 block and phase 2's own share of it; ran after the seven
   arm passes, needed no measurement part, and precedes P2.7-W2c's Hamming selection and the
-  phase-2 audit). (line 6274)
+  phase-2 audit). (line 6276)
 - **P2.10** — The neutral sequence and endpoint capabilities — DONE (2026-12-04; the owner's
   architectural-stabilization round, taken independently of the phase-2 audit; no timed code
-  changes). (line 6376)
+  changes). (line 6378)
 - **P2.11** — The linked witnesses for the endpoint capabilities — DONE (2026-12-04; the owner's
-  architectural-stabilization round; no timed code changes). (line 6433)
+  architectural-stabilization round; no timed code changes). (line 6435)
 - **P2.12** — The priority-queue capability and the d-ary heap — DONE (2026-12-04; the owner's
-  architectural-stabilization round; no timed code changes). (line 6476)
+  architectural-stabilization round; no timed code changes). (line 6478)
 - **P2.13** — Separate trie child enumeration from alphabetic ordering — DONE (2026-12-04; the
-  owner's architectural-stabilization round; no timed code changes). (line 6532)
+  owner's architectural-stabilization round; no timed code changes). (line 6534)
 - **P2.14** — Expose a linked list's forward path as a tree topology — DONE (2026-12-04; the owner's
-  architectural-stabilization round; no timed code changes). (line 6568)
+  architectural-stabilization round; no timed code changes). (line 6570)
 - **P2.15** — The shared binary-tree rotations — DONE (2026-12-04; the owner's
-  architectural-stabilization round; no timed code changes). (line 6609)
+  architectural-stabilization round; no timed code changes). (line 6611)
 - **P2.16** — Separate the commutative monoid from the abelian group — DONE (2026-12-04; the owner's
-  architectural-stabilization round; no timed code changes). (line 6650)
+  architectural-stabilization round; no timed code changes). (line 6652)
 - **P2.17** — Compose a cache's eviction policy instead of hardwiring it — DONE (2026-12-04; the
-  owner's architectural-stabilization round; no timed code changes). (line 6693)
+  owner's architectural-stabilization round; no timed code changes). (line 6695)
 - **P2.18** — The deadline family's heap configuration — DONE (2026-12-04; the owner's
-  architectural-stabilization round; no timed code changes). (line 6736)
+  architectural-stabilization round; no timed code changes). (line 6738)
 - **P2.19** — The deadline family's bucketed configuration — DONE (2026-12-04; the owner's
-  architectural-stabilization round; no timed code changes). (line 6782)
+  architectural-stabilization round; no timed code changes). (line 6784)
 - **P2.20** — State the allocation relation and its bounded universe — DONE (2026-12-04; the
-  owner's architectural-stabilization round; no timed code changes). (line 6816)
+  owner's architectural-stabilization round; no timed code changes). (line 6818)
 - **P2.21** — State the transition capability the game contracts share — DONE (2026-12-04; the
-  owner's architectural-stabilization round; no timed code changes). (line 6865)
+  owner's architectural-stabilization round; no timed code changes). (line 6867)
 - **P2.22** — State the rotation canonical-form capability — DONE (2026-12-04; the owner's
-  architectural-stabilization round; no timed code changes). (line 6907)
+  architectural-stabilization round; no timed code changes). (line 6909)
 - **P2.23** — State the all-different constraint capability — DONE (2026-12-04; the owner's
-  architectural-stabilization round; no timed code changes). (line 6955)
+  architectural-stabilization round; no timed code changes). (line 6957)
 - **P2.24** — The TTL cache, composing the map with the deadline queue — DONE (2026-12-05; the
-  owner's architectural-stabilization round; no timed code changes). (line 6999)
+  owner's architectural-stabilization round; no timed code changes). (line 7001)
 - **P2.25** — The sliding-window rate limiter — DONE (2026-12-05; the owner's
-  architectural-stabilization round; no timed code changes). (line 7038)
+  architectural-stabilization round; no timed code changes). (line 7040)
 - **P2.26** — The lease set — DONE (2026-12-05; the owner's architectural-stabilization round; no timed
-  code changes). (line 7097)
+  code changes). (line 7099)
 - **P2.27** — The sorted trie child capability — DONE (2026-12-05; the owner's
-  architectural-stabilization round; no timed code changes). (line 7143)
+  architectural-stabilization round; no timed code changes). (line 7145)
 - **P2.28** — The doubly linked list's reverse path as its own topology — DONE (2026-12-05; the
-  owner's architectural-stabilization round; no timed code changes). (line 7188)
+  owner's architectural-stabilization round; no timed code changes). (line 7190)
 - **P2.29** — The random-pointer list's reference edges as a graph-tier topology — DONE (2026-12-05;
-  the owner's architectural-stabilization round; no timed code changes). (line 7230)
+  the owner's architectural-stabilization round; no timed code changes). (line 7232)
 - **P2.30** — Extract the neutral growable-buffer storage contract — DONE (2026-12-05; the owner's
-  architectural-stabilization round; no timed code changes). (line 7283)
+  architectural-stabilization round; no timed code changes). (line 7285)
 - **P2.31** — The shared labeled-transition lookup — DONE (2026-12-05; the owner's
-  architectural-stabilization round; no timed code changes). (line 7328)
+  architectural-stabilization round; no timed code changes). (line 7330)
 - **P2.32** — The permutation-equivalence relation — DONE (2026-12-05; the owner's
-  architectural-stabilization round; no timed code changes). (line 7376)
+  architectural-stabilization round; no timed code changes). (line 7378)
 - **P2.33** — The bounded deque capability — DONE (2026-12-05; the owner's
-  architectural-stabilization round; no timed code changes; landed as `d50b8854c`). (line 7422)
+  architectural-stabilization round; no timed code changes; landed as `d50b8854c`). (line 7424)
 - **P2.34** — The contiguous-allocation contract — DONE (2026-12-05; the owner's
-  architectural-stabilization round; no timed code changes). (line 7445)
+  architectural-stabilization round; no timed code changes). (line 7447)
 - **P2.35** — The permutation-parity capability — DONE (2026-12-05; the owner's
-  architectural-stabilization round; no timed code changes). (line 7500)
+  architectural-stabilization round; no timed code changes). (line 7502)
 - **P2.36** — The range-query contract — DONE (2026-12-05; the owner's
-  architectural-stabilization round; no timed code changes). (line 7551)
+  architectural-stabilization round; no timed code changes). (line 7553)
 - **P2.37** — The linked deque witness — DONE (2026-12-05; the owner's
-  architectural-stabilization round; no timed code changes). (line 7596)
+  architectural-stabilization round; no timed code changes). (line 7598)
 - **P2.38** — The random eviction policy — DONE (2026-12-05; the owner's
-  architectural-stabilization round; no timed code changes). (line 7626)
+  architectural-stabilization round; no timed code changes). (line 7628)
 - **P2.39** — The cursor-access capability — DONE (2026-12-05; the owner's
-  architectural-stabilization round; no timed code changes). (line 7681)
+  architectural-stabilization round; no timed code changes). (line 7683)
 - **P2.40** — The permutation canonical form under relabelling — DONE (2026-12-05; the owner's
-  architectural-stabilization round; no timed code changes; landed as `71827f106`). (line 7735)
+  architectural-stabilization round; no timed code changes; landed as `71827f106`). (line 7737)
 - **P2.41** — Generalize the rotations over the binary-link contract — DONE (2026-12-05; the
-  owner's architectural-stabilization round; no timed code changes). (line 7793)
+  owner's architectural-stabilization round; no timed code changes). (line 7795)
 - **P2.42** — The treap, the rotations' first consumer — DONE (2026-12-05; the owner's
-  architectural-stabilization round; no timed code changes). (line 7841)
+  architectural-stabilization round; no timed code changes). (line 7843)
 - **P2.43** — The order-statistic treap — DONE (2026-12-05; the owner's
-  architectural-stabilization round; no timed code changes). (line 7884)
+  architectural-stabilization round; no timed code changes). (line 7886)
 - **P2.44** — The AVL configuration of the search tree — DONE (2026-12-05; the owner's
   architectural-stabilization round; no timed code changes; the records pass reopened it for the
-  double rotation's stale demoted node, and the redo closes it). (line 7934)
+  double rotation's stale demoted node, and the redo closes it). (line 7936)
 - **P2.45** — The sparse table and the idempotent-monoid law — DONE (2026-12-05; the owner's
-  architectural-stabilization round; no timed code changes). (line 8021)
+  architectural-stabilization round; no timed code changes). (line 8023)
 - **P2.46** — The expiring-set capability and its two configurations — DONE (2026-12-05; the
-  owner's architectural-stabilization round; no timed code changes). (line 8081)
+  owner's architectural-stabilization round; no timed code changes). (line 8083)
 - **P2.47** — Prefix sums as the range-query family's prefix-interval decomposition — DONE (2026-12-05;
-  the owner's architectural-stabilization round; no timed code changes). (line 8126)
+  the owner's architectural-stabilization round; no timed code changes). (line 8128)
 - **P2.48** — The labeled-transition store capability — DONE (2026-12-05; the owner's
-  architectural-stabilization round; no timed code changes). (line 8182)
+  architectural-stabilization round; no timed code changes). (line 8184)
 - **P2.49** — The interval search tree — DONE (2026-12-05; the owner's
-  architectural-stabilization round; no timed code changes). (line 8231)
+  architectural-stabilization round; no timed code changes). (line 8233)
 - **P2.50** — The left-leaning red-black configuration — DONE (2026-12-05; the owner's
-  architectural-stabilization round; no timed code changes). (line 8282)
+  architectural-stabilization round; no timed code changes). (line 8284)
 - **P2.51** — The mergeable leftist-heap configuration — DONE (2026-12-05; the owner's
-  architectural-stabilization round; no timed code changes). (line 8335)
+  architectural-stabilization round; no timed code changes). (line 8337)
 - **P2.52** — The second mergeable configuration, the skew heap — DONE (2026-12-05; the owner's
-  architectural-stabilization round; no timed code changes). (line 8388)
+  architectural-stabilization round; no timed code changes). (line 8390)
 - **P2.53** — The token-bucket rate limiter — DONE (2026-12-05; the owner's
-  architectural-stabilization round; no timed code changes). (line 8446)
+  architectural-stabilization round; no timed code changes). (line 8448)
 - **P2.54** — The cardinality constraint, of which all-different is the limit-one case — DONE
-  (2026-12-05; the owner's architectural-stabilization round; no timed code changes). (line 8521)
+  (2026-12-05; the owner's architectural-stabilization round; no timed code changes). (line 8523)
 - **P2.55** — The incremental-aggregation family's first curation — DONE (2026-12-05; the owner's
-  architectural-stabilization round; no timed code changes). (line 8550)
+  architectural-stabilization round; no timed code changes). (line 8552)
 - **P2.56** — The frontier-exploration family's first curation — DONE (2026-12-05; the owner's
-  architectural-stabilization round; no timed code changes). (line 8625)
+  architectural-stabilization round; no timed code changes). (line 8627)
 - **P2.57** — The candidate-dominance family's curation — DONE (2026-12-05; the owner's
-  architectural-stabilization round; no timed code changes). (line 8700)
+  architectural-stabilization round; no timed code changes). (line 8702)
 - **P2.58** — The equivalence-relations family's curation — DONE (2026-12-05; the owner's
-  architectural-stabilization round; no timed code changes). (line 8728)
+  architectural-stabilization round; no timed code changes). (line 8730)
 - **P2.59** — The constraint-satisfaction family's curation — DONE (2026-12-05; the owner's
-  architectural-stabilization round; no timed code changes). (line 8758)
+  architectural-stabilization round; no timed code changes). (line 8760)
 - **P2.60** — The prefix-and-suffix-indexing family's curation — DONE (2026-12-05; the owner's
-  architectural-stabilization round; no timed code changes). (line 8785)
+  architectural-stabilization round; no timed code changes). (line 8787)
 - **P2.61** — The adversarial-search family's curation — DONE (2026-12-05; the owner's
-  architectural-stabilization round; no timed code changes). (line 8813)
+  architectural-stabilization round; no timed code changes). (line 8815)
 - **P2.62** — The state-space-optimization family's curation — DONE (2026-12-05; the owner's
-  architectural-stabilization round; no timed code changes). (line 8841)
+  architectural-stabilization round; no timed code changes). (line 8843)
 - **P2.63** — The concept graph's alternative and composition relationships — DONE (2026-12-05; the
-  owner's architectural-stabilization round; no timed code changes). (line 8870)
+  owner's architectural-stabilization round; no timed code changes). (line 8872)
 - **P2.64** — The implementations a concept page names — DONE (2026-12-05; the owner's
-  architectural-stabilization round; no timed code changes). (line 8899)
+  architectural-stabilization round; no timed code changes). (line 8901)
 - **P2.65** — The Pareto frontier, the candidate-dominance family's partial-order member — DONE
-  (2026-12-05; the owner's architectural-stabilization round; no timed code changes). (line 8932)
+  (2026-12-05; the owner's architectural-stabilization round; no timed code changes). (line 8934)
 - **P2.66** — Tabulation, the recurrence's explicit evaluation order — DONE (2026-12-05; the owner's
-  architectural-stabilization round; no timed code changes). (line 8964)
+  architectural-stabilization round; no timed code changes). (line 8966)
 - **P2.67** — The most-recently-used eviction policy — DONE (2026-12-05; the owner's
-  architectural-stabilization round; no timed code changes). (line 9000)
+  architectural-stabilization round; no timed code changes). (line 9002)
 - **P2.68** — The idle-expiration cache — DONE (2026-12-05; the owner's architectural-stabilization
-  round; no timed code changes). (line 9026)
+  round; no timed code changes). (line 9028)
 - **P2.69** — The problem index, the bidirectional index's other side — DONE (2026-12-05; the owner's
-  architectural-stabilization round; no timed code changes). (line 9057)
+  architectural-stabilization round; no timed code changes). (line 9059)
 - **P2.70** — Branch and bound, the exploration table's pruning family — DONE (2026-12-05; the owner's
-  architectural-stabilization round; no timed code changes). (line 9087)
+  architectural-stabilization round; no timed code changes). (line 9089)
 - **P2.71** — The bounded optimization concept's curation — DONE (2026-12-05; the owner's
-  architectural-stabilization round; no timed code changes). (line 9117)
+  architectural-stabilization round; no timed code changes). (line 9119)
 - **P2.72** — Rolling tabulation, the recurrence's windowed storage — DONE (2026-12-05; the owner's
-  architectural-stabilization round; no timed code changes). (line 9146)
+  architectural-stabilization round; no timed code changes). (line 9148)
 - **P2.73** — Differential proofs for the round's new engines — DONE (2026-12-05; the owner's
-  architectural-stabilization round; tests only, no timed code changes). (line 9178)
+  architectural-stabilization round; tests only, no timed code changes). (line 9180)
 - **P2.74** — The sliding-window sweeps, the boundary-maintenance family's window — DONE (2026-12-05;
-  the owner's architectural-stabilization round; no timed code changes). (line 9204)
+  the owner's architectural-stabilization round; no timed code changes). (line 9206)
 - **P2.75** — The sliding-window concept's curation — DONE (2026-12-05; the owner's
-  architectural-stabilization round; no timed code changes). (line 9234)
+  architectural-stabilization round; no timed code changes). (line 9236)
 - **P2.76** — Navigation between the index's two directions — DONE (2026-12-05; the owner's
-  architectural-stabilization round; no timed code changes). (line 9261)
+  architectural-stabilization round; no timed code changes). (line 9263)
 - **P2.77** — Navigation from the README and study paths, and the index's shape in ARCHITECTURE — DONE
-  (2026-12-05; the owner's architectural-stabilization round; no timed code changes). (line 9288)
+  (2026-12-05; the owner's architectural-stabilization round; no timed code changes). (line 9290)
 - **P2.78** — One timed-entry store behind the TTL and idle caches — DONE (2026-12-05; the owner's
-  architectural-stabilization round; internal refactor only). (line 9313)
+  architectural-stabilization round; internal refactor only). (line 9315)
 - **P2.79** — Predecessors beside the distances, the exploration matrix's state row — DONE
   (2026-12-05; the owner's architectural-stabilization round; the shared relaxation body gained a
   nullable search-state field and one test per successful relaxation, so its timing classes are
   pending below; P2.84 and P2.86 later split the overloads into `ShortestPath.Dijkstra.cs` and
-  `ShortestPath.AStar.cs` and added two more predecessor tests). (line 9339)
+  `ShortestPath.AStar.cs` and added two more predecessor tests). (line 9341)
 - **P2.80** — Proposed applications, the index's fifth evidence class — DONE (2026-12-05; the owner's
-  architectural-stabilization round; no timed code changes). (line 9411)
+  architectural-stabilization round; no timed code changes). (line 9413)
 - **P2.81** — The three specialization pages' twelve authored sections — DONE (2026-12-05; the owner's
-  architectural-stabilization round; authored prose only). (line 9444)
+  architectural-stabilization round; authored prose only). (line 9446)
 - **P2.82** — A records pass over the round's items P2.65 to P2.81 — DONE (2026-12-05; the owner's
-  architectural-stabilization round; records only). (line 9473)
+  architectural-stabilization round; records only). (line 9475)
 - **P2.83** — The study views' own index — DONE (2026-12-05; the owner's architectural-stabilization
-  round; no timed code changes). (line 9496)
+  round; no timed code changes). (line 9498)
 - **P2.84** — The topology-shaped predecessor overloads — DONE (2026-12-05; the owner's
-  architectural-stabilization round; no timed code changes). (line 9521)
+  architectural-stabilization round; no timed code changes). (line 9523)
 - **P2.85** — Explicit cleanup for the timed caches — DONE (2026-12-05; the owner's
-  architectural-stabilization round; no timed code changes). (line 9546)
+  architectural-stabilization round; no timed code changes). (line 9548)
 - **P2.87** — The DP family's equivalence as one law — DONE (2026-12-05; the owner's
-  architectural-stabilization round; tests only). (line 9600)
+  architectural-stabilization round; tests only). (line 9602)
 - **P2.88** — The round's files through the changed-file lint gate — DONE (2026-12-05; the owner's
-  architectural-stabilization round; conformance fixes, no behaviour changes). (line 9622)
+  architectural-stabilization round; conformance fixes, no behaviour changes). (line 9624)
 - **P2.89** — The Learning project through the changed-file lint gate — DONE (2026-12-05; the owner's
-  architectural-stabilization round; conformance fixes, no output change). (line 9656)
+  architectural-stabilization round; conformance fixes, no output change). (line 9658)
 - **P2.90** — The round's tests through the changed-file lint gate — DONE (2026-12-05; the owner's
-  architectural-stabilization round; conformance fixes in tests only). (line 9680)
+  architectural-stabilization round; conformance fixes in tests only). (line 9682)
 - **P2.91** — The round's acceptance state, measured — DONE (2026-12-05; the owner's
-  architectural-stabilization round; verification and records only). (line 9709)
+  architectural-stabilization round; verification and records only). (line 9711)
 - **P2.92** — The five oversized test classes split by responsibility — DONE (2026-12-05; the owner's
-  architectural-stabilization round; test organization only). (line 9737)
+  architectural-stabilization round; test organization only). (line 9739)
 - **P2.93** — The index's own integrity checks — DONE (2026-12-05; the owner's
-  architectural-stabilization round; tests only). (line 9763)
+  architectural-stabilization round; tests only). (line 9765)
 - **P2.94** — The study paths reach the generated problem pages — DONE (2026-12-05; the owner's
-  architectural-stabilization round; no timed code changes). (line 9787)
+  architectural-stabilization round; no timed code changes). (line 9789)
 - **P2.95** — The concept graph's own links, and the proposed problems' — DONE (2026-12-05; the owner's
-  architectural-stabilization round; no timed code changes). (line 9811)
+  architectural-stabilization round; no timed code changes). (line 9813)
 - **P2.96** — The frontier and predecessor axes composed — DONE (2026-12-05; the owner's
-  architectural-stabilization round; no timed code changes). (line 10255)
+  architectural-stabilization round; no timed code changes). (line 10257)
 - **P2.97** — The combined search setting, within the parameter limit — DONE (2026-12-05; the owner's
-  architectural-stabilization round; API shape only). (line 10281)
+  architectural-stabilization round; API shape only). (line 10283)
 - **P2.98** — The topology shape's frontier, and the overload files split by shape — DONE (2026-12-05;
-  the owner's architectural-stabilization round; no timed code changes). (line 10308)
+  the owner's architectural-stabilization round; no timed code changes). (line 10310)
 - **P2.99** — The blind key reaches the generated problem page, the blind list does not — DONE
-  (2026-12-05; the owner's architectural-stabilization round; no timed code changes). (line 10337)
+  (2026-12-05; the owner's architectural-stabilization round; no timed code changes). (line 10339)
 - **P2.100** — The configurable frontier for branch and bound — DONE (2026-12-05; the owner's
-  architectural-stabilization round; no timed code changes). (line 10363)
+  architectural-stabilization round; no timed code changes). (line 10365)
 - **P2.101** — The concept index's front door links each family's study path — DONE (2026-12-05; the
-  owner's architectural-stabilization round; no timed code changes). (line 10388)
+  owner's architectural-stabilization round; no timed code changes). (line 10390)
 - **P2.102** — The problem index's entries link their pages — DONE (2026-12-05; the owner's
-  architectural-stabilization round; no timed code changes). (line 10408)
+  architectural-stabilization round; no timed code changes). (line 10410)
 - **P2.103** — Walking a recorded predecessor map into its path — DONE (2026-12-05; the owner's
-  architectural-stabilization round; no timed code changes). (line 10428)
+  architectural-stabilization round; no timed code changes). (line 10430)
 - **P2.104** — The shortest-path documentation catches up with its surface — DONE (2026-12-05; the
-  owner's architectural-stabilization round; comments and one concept page only). (line 10453)
+  owner's architectural-stabilization round; comments and one concept page only). (line 10455)
 - **P2.105** — The concept README names families by their titles — DONE (2026-12-05; the owner's
-  architectural-stabilization round; no timed code changes). (line 10474)
+  architectural-stabilization round; no timed code changes). (line 10476)
 - **P2.106** — The acceptance state re-measured at a5381b606 — DONE (2026-12-05; the owner's
-  architectural-stabilization round; verification and records only). (line 10493)
+  architectural-stabilization round; verification and records only). (line 10495)
 - **P2.107** — The constraint rule and its strategies in the index — DONE (2026-12-05; the owner's
-  architectural-stabilization round; no timed code changes). (line 10520)
+  architectural-stabilization round; no timed code changes). (line 10522)
 - **P2.108** — The algebraic law and its witnesses in the index — DONE (2026-12-05; the owner's
-  architectural-stabilization round; no timed code changes). (line 10549)
+  architectural-stabilization round; no timed code changes). (line 10551)
 - **P2.109** — The concept-level requirement, and the aggregation's law — DONE (2026-12-05; the
-  owner's architectural-stabilization round; no timed code changes). (line 10575)
+  owner's architectural-stabilization round; no timed code changes). (line 10577)
 - **P2.110** — The guided key's concepts, linked — DONE (2026-12-05; the owner's
-  architectural-stabilization round; no timed code changes). (line 10598)
+  architectural-stabilization round; no timed code changes). (line 10600)
 - **P2.111** — The study path's practice — DONE (2026-12-05; the owner's
-  architectural-stabilization round; no timed code changes). (line 10619)
+  architectural-stabilization round; no timed code changes). (line 10621)
 - **P2.112** — The concept graph on one page — DONE (2026-12-05; the owner's
-  architectural-stabilization round; no timed code changes). (line 10640)
+  architectural-stabilization round; no timed code changes). (line 10642)
 - **P2.113** — The problem index names what its problems take — DONE (2026-12-05; the
-  owner's architectural-stabilization round; no timed code changes). (line 10663)
+  owner's architectural-stabilization round; no timed code changes). (line 10665)
 - **P2.114** — The equivalence the index names but never stated — DONE (2026-12-05; the
-  owner's architectural-stabilization round; no timed code changes). (line 10685)
+  owner's architectural-stabilization round; no timed code changes). (line 10687)
 - **P2.115** — The answer search's stated refinement — DONE (2026-12-05; the owner's
-  architectural-stabilization round; no timed code changes). (line 10709)
+  architectural-stabilization round; no timed code changes). (line 10711)
 - **P2.116** — The practice summary reaches what it summarizes — DONE (2026-12-05; the
-  owner's architectural-stabilization round; no timed code changes). (line 10734)
+  owner's architectural-stabilization round; no timed code changes). (line 10736)
 - **P2.117** — Every concept page is complete and reaches the whole graph — DONE (2026-12-05;
-  the owner's architectural-stabilization round; no timed code changes). (line 10754)
+  the owner's architectural-stabilization round; no timed code changes). (line 10756)
 - **P2.118** — The concept index reads in the studied order — DONE (2026-12-05; the
-  owner's architectural-stabilization round; no timed code changes). (line 10775)
+  owner's architectural-stabilization round; no timed code changes). (line 10777)
 - **P2.119** — The guided key's family reaches its path — DONE (2026-12-05; the
-  owner's architectural-stabilization round; no timed code changes). (line 10794)
+  owner's architectural-stabilization round; no timed code changes). (line 10796)
 - **P2.120** — The front door reaches every generated view — DONE (2026-12-05; the
-  owner's architectural-stabilization round; no timed code changes). (line 10815)
+  owner's architectural-stabilization round; no timed code changes). (line 10817)
 - **P2.121** — The binary-tree fold names what realizes it — DONE (2026-12-05; the
-  owner's architectural-stabilization round; no timed code changes). (line 10839)
+  owner's architectural-stabilization round; no timed code changes). (line 10841)
 - **P2.122** — The architecture states the views it now generates — DONE (2026-12-05; the
-  owner's architectural-stabilization round; no timed code changes). (line 10860)
+  owner's architectural-stabilization round; no timed code changes). (line 10862)
 - **P2.123** — Dynamic programming states its dependency-DAG composition — DONE (2026-12-05;
-  the owner's architectural-stabilization round; no timed code changes). (line 10881)
+  the owner's architectural-stabilization round; no timed code changes). (line 10883)
 - **P2.124** — Every concept names its families — DONE (2026-12-05; the owner's
-  architectural-stabilization round; no timed code changes). (line 10903)
+  architectural-stabilization round; no timed code changes). (line 10905)
 - **P2.125** — The specialization-study mode has its index — DONE (2026-12-05; the
-  owner's architectural-stabilization round; no timed code changes). (line 10925)
+  owner's architectural-stabilization round; no timed code changes). (line 10927)
 - **P2.126** — The specialization index states what it pairs, and the records keep their headings — DONE
-  (2026-12-05; the owner's architectural-stabilization round; no timed code changes). (line 10948)
+  (2026-12-05; the owner's architectural-stabilization round; no timed code changes). (line 10950)
 - **P2.127** — Propose the canonical applications the slice left out — DONE (2026-12-05; the
-  owner's architectural-stabilization round; no timed code changes). (line 10969)
+  owner's architectural-stabilization round; no timed code changes). (line 10971)
 - **P2.128** — The problem index names the proposed applications — DONE (2026-12-05; the
-  owner's architectural-stabilization round; no timed code changes). (line 10991)
+  owner's architectural-stabilization round; no timed code changes). (line 10993)
 - **P2.129** — Propose the weighted-search questions — DONE (2026-12-05; the owner's
-  architectural-stabilization round; no timed code changes). (line 11012)
+  architectural-stabilization round; no timed code changes). (line 11014)
 - **P2.130** — Propose the canonical combinations and DP questions — DONE (2026-12-05; the
-  owner's architectural-stabilization round; no timed code changes). (line 11031)
+  owner's architectural-stabilization round; no timed code changes). (line 11033)
 - **P2.131** — Withdraw the proposed applications the code already implements — DONE (corrective;
-  2026-12-05; the owner's architectural-stabilization round; no timed code changes). (line 11052)
+  2026-12-05; the owner's architectural-stabilization round; no timed code changes). (line 11054)
 - **P2.132** — Curated implementations state their derived reach — DONE (2026-12-05; the
-  owner's architectural-stabilization round; no timed code changes). (line 11078)
+  owner's architectural-stabilization round; no timed code changes). (line 11080)
 - **P2.133** — The implementation evidence is explained where it is shown — DONE (2026-12-05; the
-  owner's architectural-stabilization round; no timed code changes). (line 11104)
+  owner's architectural-stabilization round; no timed code changes). (line 11106)
 - **P2.134** — Every index page reaches the front door — DONE (2026-12-05; the owner's
-  architectural-stabilization round; no timed code changes). (line 11127)
+  architectural-stabilization round; no timed code changes). (line 11129)
 - **P2.135** — The lower bound states its refinement beside its equivalence — DONE (2026-12-05; the
-  owner's architectural-stabilization round; no timed code changes). (line 11146)
+  owner's architectural-stabilization round; no timed code changes). (line 11148)
 - **P2.136** — The shipped algebras are held to their laws — DONE (2026-12-05; the owner's
-  architectural-stabilization round; no timed code changes). (line 11169)
+  architectural-stabilization round; no timed code changes). (line 11171)
 - **P2.137** — The range actions are held to their laws — DONE (2026-12-05; the owner's
-  architectural-stabilization round; no timed code changes). (line 11191)
+  architectural-stabilization round; no timed code changes). (line 11193)
 - **P2.138** — The law tests are load-bearing — mutation-proved — DONE (2026-12-05; the owner's
-  architectural-stabilization round; no timed code changes; proof only, with one test addition). (line 11214)
+  architectural-stabilization round; no timed code changes; proof only, with one test addition). (line 11216)
 - **P2.139** — The learning index's new guards are load-bearing — mutation-proved — DONE (2026-12-05;
-  the owner's architectural-stabilization round; no timed code changes; proof only). (line 11237)
+  the owner's architectural-stabilization round; no timed code changes; proof only). (line 11239)
 - **P2.140** — The product monoid and the min-max duality are held to their laws — DONE (2026-12-05;
-  the owner's architectural-stabilization round; no timed code changes). (line 11258)
+  the owner's architectural-stabilization round; no timed code changes). (line 11260)
 - **P2.141** — The learning index re-measured against the review's list — DONE (2026-12-05; the
-  owner's architectural-stabilization round; measurement only, no code change). (line 11278)
+  owner's architectural-stabilization round; measurement only, no code change). (line 11280)
 - **P2.142** — An empty practice list says so — DONE (2026-12-05; the owner's
-  architectural-stabilization round; no timed code changes). (line 11307)
+  architectural-stabilization round; no timed code changes). (line 11309)
 - **P2.143** — The curated equivalence is proved on the code it names — DONE (2026-12-05; the
-  owner's architectural-stabilization round; no timed code changes). (line 11327)
+  owner's architectural-stabilization round; no timed code changes). (line 11329)
 - **P2.144** — The permutation equivalences are held to the relation laws — DONE (2026-12-05; the
-  owner's architectural-stabilization round; no timed code changes). (line 11348)
+  owner's architectural-stabilization round; no timed code changes). (line 11350)
 - **P2.145** — The expiration caches agree with a model of their rules — DONE (2026-12-05; the
-  owner's architectural-stabilization round; no timed code changes). (line 11369)
+  owner's architectural-stabilization round; no timed code changes). (line 11371)
 - **P2.146** — The expiring set agrees with a model of its rule — DONE (2026-12-05; the owner's
-  architectural-stabilization round; no timed code changes). (line 11389)
+  architectural-stabilization round; no timed code changes). (line 11391)
 - **P2.147** — The fast-path eviction caches agree with models of their rules — DONE (2026-12-05; the
-  owner's architectural-stabilization round; no timed code changes). (line 11409)
+  owner's architectural-stabilization round; no timed code changes). (line 11411)
 - **P2.148** — The arbitrary-deadline queue agrees with a model of its rule — DONE (2026-12-05; the
-  owner's architectural-stabilization round; no timed code changes). (line 11429)
+  owner's architectural-stabilization round; no timed code changes). (line 11431)
 - **P2.149** — The smallest-free allocator agrees with a model of its rule — DONE (2026-12-05; the
-  owner's architectural-stabilization round; no timed code changes). (line 11448)
+  owner's architectural-stabilization round; no timed code changes). (line 11450)
 - **P2.150** — The leases agree with a model of their rule — DONE (2026-12-05; the owner's
-  architectural-stabilization round; no timed code changes). (line 11469)
+  architectural-stabilization round; no timed code changes). (line 11471)
 - **P2.151** — The bucketed deadline queue agrees with the same model — DONE (2026-12-05; the
-  owner's architectural-stabilization round; no timed code changes). (line 11489)
+  owner's architectural-stabilization round; no timed code changes). (line 11491)
 - **P2.152** — The contiguous strategies agree with models of their rules — DONE (2026-12-05; the
-  owner's architectural-stabilization round; no timed code changes). (line 11509)
+  owner's architectural-stabilization round; no timed code changes). (line 11511)
 - **P2.153** — The bounded allocator agrees with a model of its rule — DONE (2026-12-05; the owner's
-  architectural-stabilization round; no timed code changes). (line 11532)
+  architectural-stabilization round; no timed code changes). (line 11534)
 - **P2.154** — Every curated concept edge is stated on both of its pages — DONE (2026-12-05; the
-  owner's architectural-stabilization round; no timed code changes; guard and its mutation proof). (line 11551)
+  owner's architectural-stabilization round; no timed code changes; guard and its mutation proof). (line 11553)
 - **P2.155** — Curated facts reach both views their readers use — DONE (2026-12-05; the owner's
-  architectural-stabilization round; no timed code changes; guards and one mutation proof). (line 11569)
+  architectural-stabilization round; no timed code changes; guards and one mutation proof). (line 11571)
 - **P2.156** — The dependency-evaluation engines agree with the plain recursion — DONE (2026-12-05; the
-  owner's architectural-stabilization round; no timed code changes). (line 11588)
+  owner's architectural-stabilization round; no timed code changes). (line 11590)
 - **P2.157** — The token bucket agrees with a model of its rule — DONE (2026-12-05; the owner's
-  architectural-stabilization round; no timed code changes). (line 11611)
+  architectural-stabilization round; no timed code changes). (line 11613)
 - **P2.158** — The merge sort is held to its postcondition and stability — DONE (2026-12-05; the
-  owner's architectural-stabilization round; no timed code changes). (line 11631)
+  owner's architectural-stabilization round; no timed code changes). (line 11633)
 - **P2.159** — The number-theory family is cross-checked on random inputs — DONE (2026-12-05; the
-  owner's architectural-stabilization round; no timed code changes). (line 11649)
+  owner's architectural-stabilization round; no timed code changes). (line 11651)
 - **P2.160** — The string-matching routines are cross-checked on random texts — DONE (2026-12-05; the
-  owner's architectural-stabilization round; no timed code changes). (line 11672)
+  owner's architectural-stabilization round; no timed code changes). (line 11674)
 - **P2.161** — Algorithm X agrees with the exhaustive rule on random problems — DONE (2026-12-05; the
   owner's architectural-stabilization round; no timed code changes; one contract boundary
-  observed). (line 11693)
+  observed). (line 11695)
 - **P2.162** — The search's covers are a subset of the rule's — the boundary becomes a law — DONE
-  (2026-12-05; the owner's architectural-stabilization round; no timed code changes). (line 11721)
+  (2026-12-05; the owner's architectural-stabilization round; no timed code changes). (line 11723)
 - **P2.163** — The bipartite check agrees with an exhaustive colouring — DONE (2026-12-05; the owner's
-  architectural-stabilization round; no timed code changes). (line 11741)
+  architectural-stabilization round; no timed code changes). (line 11743)
 - **P2.164** — Both retrograde solvers agree with a fixed-point model — DONE (2026-12-05; the owner's
-  architectural-stabilization round; no timed code changes). (line 11761)
+  architectural-stabilization round; no timed code changes). (line 11763)
 - **P2.165** — The scoring engines agree with the game's plain definition — DONE (2026-12-05; the
-  owner's architectural-stabilization round; no timed code changes). (line 11783)
+  owner's architectural-stabilization round; no timed code changes). (line 11785)
 - **P2.166** — The Grundy numbers agree with the reverse-order mex — DONE (2026-12-05; the owner's
-  architectural-stabilization round; no timed code changes). (line 11804)
+  architectural-stabilization round; no timed code changes). (line 11806)
 - **P2.167** — The backtracking engine enumerates exactly the exhaustive solutions — DONE
-  (2026-12-05; the owner's architectural-stabilization round; no timed code changes). (line 11825)
+  (2026-12-05; the owner's architectural-stabilization round; no timed code changes). (line 11827)
 - **P2.168** — Two semantic questions from the hardening pass — OPEN (owner decision; written
-  2026-12-05; no code changes). (line 11847)
+  2026-12-05; no code changes). (line 11849)
 - **P3.1** — The neutral binary tree and its four derivations — DONE (2026-12-04, both passes; split
-  2026-12-04 into P3.1-W1 and P3.1-W2; runs first in phase 3). (line 11914)
+  2026-12-04 into P3.1-W1 and P3.1-W2; runs first in phase 3). (line 11916)
 - **P3.1-W1** — The form, its universe and the adapters — DONE (2026-12-04, the owner's session, before phase 2's audit by the owner's exception in "L12 loop decisions"; first of P3.1's two
-  passes; runs first in phase 3; `0f9ee6207`). (line 11938)
+  passes; runs first in phase 3; `0f9ee6207`). (line 11940)
 - **P3.1-W2** — The form's slot view and its three successor witnesses — DONE (2026-12-04, the owner's
   session, by the owner's exception in "L12 loop decisions"; second of P3.1's two passes; D35 settled
-  as presence beside the read, and runs after P3.1-W1; `22f40f2af`). (line 12012)
+  as presence beside the read, and runs after P3.1-W1; `22f40f2af`). (line 12014)
 - **P3.2** — The binary-tree tier and its laws — DONE (2026-12-04, the owner's session, by the owner's
-  exception in "L12 loop decisions"; runs after P3.1-W2; `dbe8bc6af`). (line 12062)
+  exception in "L12 loop decisions"; runs after P3.1-W2; `dbe8bc6af`). (line 12064)
 - **P3.3-W1** — The experiment arms — DONE (2026-12-04, both passes; split 2026-12-04 into P3.3-W1a and
-  P3.3-W1b, one benchmark class to a pass; P3.3's two arm passes, which run after P3.2). (line 12155)
+  P3.3-W1b, one benchmark class to a pass; P3.3's two arm passes, which run after P3.2). (line 12157)
 - **P3** — 3-W1a The representation experiment — DONE (2026-12-04, the owner's session, by the owner's
-  exception in "L12 loop decisions"; first of P3.3-W1's two passes, runs after P3.2; `d08da8c9`). (line 12175)
+  exception in "L12 loop decisions"; first of P3.3-W1's two passes, runs after P3.2; `d08da8c9`). (line 12177)
 - **P3** — 3-W1b The fold-form experiment — DONE (2026-12-04, the owner's session, by the owner's
   exception in "L12 loop decisions"; second of P3.3-W1's two passes, runs after P3.3-W1a;
-  `dcb167ea`). (line 12226)
-- **P3.3-W2** — The measured records and D10's outcome — SPECIFIED (2026-12-03; third of P3.3's three passes, runs after P3.4, the phase's measurement pass). Deferred this round by the owner's 2026-12-04 directive (the phase-2 preamble): it reads P3.4's rows and no BenchmarkDotNet run may start, so it stays specified and unclaimed until the owner reopens the round. (line 12269)
+  `dcb167ea`). (line 12228)
+- **P3.3-W2** — The measured records and D10's outcome — SPECIFIED (2026-12-03; third of P3.3's three passes, runs after P3.4, the phase's measurement pass). Deferred this round by the owner's 2026-12-04 directive (the phase-2 preamble): it reads P3.4's rows and no BenchmarkDotNet run may start, so it stays specified and unclaimed until the owner reopens the round. (line 12271)
 - **P3.4** — The phase-3 measurement — SPECIFIED (2026-12-04; the phase's measurement pass, in two
   sub-passes of one class each; runs after P3.3-W1b and before P3.3-W2; P3.4-2 recorded 2026-12-04,
   P3.4-1 unmeasured). Deferred this round by the owner's 2026-12-04 directive (the phase-2
   preamble): no BenchmarkDotNet run of any kind, so no sub-pass runs and no pass claims
-  `measure-phase-3` until the owner reopens the round. (line 12317)
+  `measure-phase-3` until the owner reopens the round. (line 12319)
 - **P4.1** — The neutral tree case and the representation registry — SPECIFIED (2026-12-04; first of
   phase 4's three passes). Deferred this round by the owner's 2026-12-04 directive (the phase-2
   preamble): the LeetCode tiers are not corrected this round, so it stays specified and
-  unclaimed. (line 12595)
+  unclaimed. (line 12597)
 - **P4.2** — LC 104's four derivations and the direct solution — SPECIFIED (2026-12-04; second of
   phase 4's three passes; runs after P4.1). Deferred this round by the owner's 2026-12-04
   directive (the phase-2 preamble): the LeetCode tiers are not corrected this round, so it stays
-  specified and unclaimed. (line 12674)
+  specified and unclaimed. (line 12676)
 - **P4.3** — The registration law and its proof — SPECIFIED (2026-12-04; third of phase 4's three
   passes; runs after P4.2). Deferred this round by the owner's 2026-12-04 directive (the phase-2
   preamble): the LeetCode tiers are not corrected this round, so it stays specified and
-  unclaimed. (line 12734)
+  unclaimed. (line 12736)
 
 The active ledger: [IMPROVEMENT-WORKLIST.md](IMPROVEMENT-WORKLIST.md).

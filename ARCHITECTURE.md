@@ -22,7 +22,8 @@ the active ledger, owner queue and recorded objectives are in
 history are in [IMPROVEMENT-WORKLIST-HISTORY.md](IMPROVEMENT-WORKLIST-HISTORY.md). The companions
 carry the same section numbers, and only this file states rules. A generated index of every
 architecture heading and its companion document is in
-[ARCHITECTURE-REFERENCE.md](ARCHITECTURE-REFERENCE.md).
+[ARCHITECTURE-REFERENCE.md](ARCHITECTURE-REFERENCE.md); the repository-wide navigation map is
+[DOCUMENTS.md](DOCUMENTS.md).
 
 Section numbers are stable. Source comments cite them ("ARCHITECTURE 17.9", "§17.3"), so a section
 is rewritten in place and never renumbered, and a new one takes the next free number or a letter

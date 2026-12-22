@@ -6,6 +6,8 @@ IDs as the rules they evidence, so a citation such as `§21.23` still names the 
 ARCHITECTURE.md. Nothing here is a rule; where this file and ARCHITECTURE.md disagree,
 ARCHITECTURE.md is right.
 
+Navigation: [DOCUMENTS.md](DOCUMENTS.md) · [ARCHITECTURE-REFERENCE.md](ARCHITECTURE-REFERENCE.md).
+
 ## 21.12 What the frontier measurements say (2026-12-08)
 
 Program S has measured the frontier in many families (§17.10's decision log carries each entry's

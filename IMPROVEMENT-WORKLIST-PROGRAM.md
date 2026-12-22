@@ -5,6 +5,8 @@ This file holds detailed programme specifications and decision records moved fro
 are unchanged; the active ledger, owner queue and recorded objectives stay in
 IMPROVEMENT-WORKLIST.md and the closed history stays in IMPROVEMENT-WORKLIST-HISTORY.md.
 
+Navigation: [DOCUMENTS.md](DOCUMENTS.md) · [IMPROVEMENT-WORKLIST-REFERENCE.md](IMPROVEMENT-WORKLIST-REFERENCE.md).
+
 
 ### L12 phase 5: work items (written 2026-12-09; specified, not authorized)
 

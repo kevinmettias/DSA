@@ -6,6 +6,8 @@ stable IDs; these sections record the reasoning and detail behind the rules whil
 ARCHITECTURE.md states the rules in force. Nothing here is a rule; where this file and
 ARCHITECTURE.md disagree, ARCHITECTURE.md is right.
 
+Navigation: [DOCUMENTS.md](DOCUMENTS.md) · [ARCHITECTURE-REFERENCE.md](ARCHITECTURE-REFERENCE.md).
+
 
 ### 17.9 Gate-compliance notes for the new tiers
 

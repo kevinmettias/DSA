@@ -4,6 +4,8 @@ This file holds the worked examples linked from [ARCHITECTURE.md](ARCHITECTURE.m
 The section numbers are the architecture document's stable IDs; these are illustrations and
 rationale, while ARCHITECTURE.md states the rules in force.
 
+Navigation: [DOCUMENTS.md](DOCUMENTS.md) · [ARCHITECTURE-REFERENCE.md](ARCHITECTURE-REFERENCE.md).
+
 ## 4. Worked example: `DataStructures/Graphs/Dags/Trees/Heaps`
 
 `Heap` is where the framework meets a structure that is not a graph, and it doesn't transplant

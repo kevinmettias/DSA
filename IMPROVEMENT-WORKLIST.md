@@ -8,7 +8,8 @@ The closed phase 0 to 4 ledgers and the loop-decision history are in
 [IMPROVEMENT-WORKLIST-HISTORY.md](IMPROVEMENT-WORKLIST-HISTORY.md). Detailed programme specifications
 and decision records are in [IMPROVEMENT-WORKLIST-PROGRAM.md](IMPROVEMENT-WORKLIST-PROGRAM.md). A
 generated index of all worklist headings is in
-[IMPROVEMENT-WORKLIST-REFERENCE.md](IMPROVEMENT-WORKLIST-REFERENCE.md).
+[IMPROVEMENT-WORKLIST-REFERENCE.md](IMPROVEMENT-WORKLIST-REFERENCE.md); the repository-wide
+navigation map is [DOCUMENTS.md](DOCUMENTS.md).
 
 ---
 
