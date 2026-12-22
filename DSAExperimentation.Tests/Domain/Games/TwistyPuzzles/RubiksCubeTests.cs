@@ -1,5 +1,4 @@
 using System.Numerics;
-using DSAExperimentation.Algorithms.PermutationGroups;
 using DSAExperimentation.Domain.Games.TwistyPuzzles;
 using DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.Permutations;
 

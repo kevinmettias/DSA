@@ -1,8 +1,7 @@
 using System.Numerics;
-using DSAExperimentation.Algorithms.PermutationGroups;
 using DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.Permutations;
 
-namespace DSAExperimentation.Tests.Algorithms.PermutationGroups;
+namespace DSAExperimentation.Tests.Domain.Mathematics.Algebra.Monoids.Groups.Permutations;
 
 // Groups whose orders are known: the symmetric groups n!, an alternating group n!/2, cyclic and
 // dihedral groups, and the trivial group; membership telling an odd permutation from the alternating

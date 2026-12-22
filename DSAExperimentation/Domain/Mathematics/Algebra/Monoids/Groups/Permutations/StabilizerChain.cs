@@ -1,7 +1,6 @@
 using System.Numerics;
-using DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.Permutations;
 
-namespace DSAExperimentation.Algorithms.PermutationGroups;
+namespace DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.Permutations;
 
 // A permutation group known from its generators, held as Sims's stabilizer chain: for each point k,
 // the group G(k) of elements fixing every point below k, and a table of representatives, one element
