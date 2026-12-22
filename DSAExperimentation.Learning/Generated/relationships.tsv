@@ -4477,6 +4477,9 @@ DSAExperimentation.Domain.Mathematics.Algebra.Polynomials.PolynomialRing`1	imple
 DSAExperimentation.Domain.Mathematics.Algebra.Polynomials.PolynomialRing`1	requires	DSAExperimentation.Domain.Mathematics.Algebra.Rings.IField`1	Declared	declaration: generic constraint
 DSAExperimentation.Domain.Mathematics.Algebra.Polynomials.Polynomial`1	implements	DSAExperimentation.Domain.Mathematics.Algebra.Polynomials.IUnivariatePolynomial`1	Declared	declaration: implemented interface
 DSAExperimentation.Domain.Mathematics.Algebra.Polynomials.Polynomial`1	requires	DSAExperimentation.Domain.Mathematics.Algebra.Rings.IField`1	Declared	declaration: generic constraint
+DSAExperimentation.Domain.Mathematics.Algebra.Representations.S3RepresentationMonoid	implements	DSAExperimentation.Domain.Mathematics.Algebra.Monoids.ICommutativeMonoid`1	Declared	declaration: implemented interface
+DSAExperimentation.Domain.Mathematics.Algebra.Representations.S3RepresentationMonoid	implements	DSAExperimentation.Domain.Mathematics.Algebra.Monoids.IMonoid`1	Declared	declaration: implemented interface
+DSAExperimentation.Domain.Mathematics.Algebra.Representations.S3RepresentationMonoid	implements	DSAExperimentation.Domain.Mathematics.Algebra.Monoids.ISemigroup`1	Declared	declaration: implemented interface
 DSAExperimentation.Domain.Mathematics.Algebra.Rings.ICommutativeRing`1	implements	DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.IAbelianGroup`1	Declared	declaration: implemented interface
 DSAExperimentation.Domain.Mathematics.Algebra.Rings.ICommutativeRing`1	implements	DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.IGroup`1	Declared	declaration: implemented interface
 DSAExperimentation.Domain.Mathematics.Algebra.Rings.ICommutativeRing`1	implements	DSAExperimentation.Domain.Mathematics.Algebra.Monoids.ICommutativeMonoid`1	Declared	declaration: implemented interface
