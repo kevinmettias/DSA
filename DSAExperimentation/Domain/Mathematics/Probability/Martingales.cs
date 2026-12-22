@@ -1,6 +1,4 @@
-using DSAExperimentation.Domain.Mathematics.Probability;
-
-namespace DSAExperimentation.Algorithms.Probability;
+namespace DSAExperimentation.Domain.Mathematics.Probability;
 
 // The finite martingale law and bounded optional stopping over a finite filtration tree: for each
 // time before the horizon and each history atom, the probability-weighted average of the children's

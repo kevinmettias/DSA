@@ -1,7 +1,6 @@
-using DSAExperimentation.Algorithms.Probability;
 using DSAExperimentation.Domain.Mathematics.Probability;
 
-namespace DSAExperimentation.Tests.Algorithms.Probability;
+namespace DSAExperimentation.Tests.Domain.Mathematics.Probability;
 
 // A two-step symmetric binomial martingale (random walk with ±1 increments): the conditional
 // expectation equals the current value on every history, and stopping at the first hit of 1 or at

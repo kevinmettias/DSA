@@ -1,7 +1,6 @@
 using DSAExperimentation.Algorithms.Sequences.Sampling;
-using DSAExperimentation.Domain.Mathematics.Probability;
 
-namespace DSAExperimentation.Algorithms.Probability;
+namespace DSAExperimentation.Domain.Mathematics.Probability;
 
 // The existing AliasSampler and PrefixSumSampler engines over an IDistribution's integer weights:
 // the distribution is the normalized probability measure, the two samplers are the algorithms that

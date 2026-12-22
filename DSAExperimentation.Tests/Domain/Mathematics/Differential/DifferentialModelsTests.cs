@@ -1,5 +1,4 @@
 using DSAExperimentation.Algorithms.Graphs.Laplacian;
-using DSAExperimentation.Algorithms.Probability;
 using DSAExperimentation.Domain.Mathematics.Algebra.Semirings;
 using DSAExperimentation.Domain.Mathematics.Differential;
 using DSAExperimentation.Domain.Mathematics.Probability;

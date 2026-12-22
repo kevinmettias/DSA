@@ -1,4 +1,3 @@
-using DSAExperimentation.Algorithms.Probability;
 using DSAExperimentation.Domain.Mathematics.Probability;
 
 namespace DSAExperimentation.Tests.Domain.Mathematics.Probability;
