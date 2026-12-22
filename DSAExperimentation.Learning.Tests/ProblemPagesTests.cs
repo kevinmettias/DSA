@@ -161,7 +161,43 @@ public sealed partial class ProblemPagesTests
             .OrderBy(name => name, StringComparer.Ordinal)
             .ToArray();
 
+        var actualByChain = ProblemSpecializations.All
+            .Where(entry => entry.SharedComputation == "Suffix indexing over one text or a collection of words")
+            .Select(entry => entry.Solution.Name.Replace("Solution", string.Empty, StringComparison.Ordinal))
+            .OrderBy(name => name, StringComparer.Ordinal)
+            .ToArray();
+
         Assert.Equal(expected.OrderBy(name => name, StringComparer.Ordinal).ToArray(), actual);
+        Assert.Equal(expected.OrderBy(name => name, StringComparer.Ordinal).ToArray(), actualByChain);
+    }
+
+    [Fact]
+    public void Specializations_ForNonTopDownMemoizedVariants_DoNotClaimTopDownMemoization()
+    {
+        var nonTopDownVariants = new HashSet<Variation>
+        {
+            MemoizedRecurrence.AscendingTabulation,
+            MemoizedRecurrence.RollingWindow,
+            MemoizedRecurrence.ExponentiationBySquaring,
+            MemoizedRecurrence.DigitHornerExponentiation,
+            MemoizedRecurrence.HalvingRunShrink,
+        };
+        var offenders = CuratedRelationships.All
+            .Where(relationship => relationship.From.Kind == RelationshipEndKind.Strategy
+                && relationship.Variation is { } variation
+                && nonTopDownVariants.Contains(variation))
+            .Select(relationship => relationship.From.Type)
+            .Distinct()
+            .Select(ProblemSpecializations.Of)
+            .OfType<ProblemSpecialization>()
+            .Where(entry => entry.InterviewImplementation == "Memoized recursive function")
+            .Select(entry => entry.Solution.Name)
+            .OrderBy(name => name, StringComparer.Ordinal)
+            .ToArray();
+
+        Assert.True(
+            offenders.Length == 0,
+            $"These problems use a bottom-up or closed-form memoized variant but claim top-down memoization: {string.Join(", ", offenders)}.");
     }
 
     [Fact]
