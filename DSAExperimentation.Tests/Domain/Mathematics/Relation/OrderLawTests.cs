@@ -2,9 +2,9 @@ using DSAExperimentation.DataStructures.Associative;
 using DSAExperimentation.DataStructures.Capabilities.OrderedSets;
 using DSAExperimentation.DataStructures.Capabilities.PriorityQueues;
 using DSAExperimentation.DataStructures.Sequences.Deques.Monotonic;
-using DSAExperimentation.Domain.Mathematics.Order;
+using DSAExperimentation.Domain.Mathematics.Relation;
 
-namespace DSAExperimentation.Tests.Domain.Mathematics.Order;
+namespace DSAExperimentation.Tests.Domain.Mathematics.Relation;
 
 // The order laws: partial orders are reflexive, antisymmetric and transitive; total orders also
 // compare every pair; strict orders are irreflexive, asymmetric and transitive; the reverse,

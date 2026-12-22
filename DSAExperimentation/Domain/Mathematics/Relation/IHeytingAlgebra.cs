@@ -1,4 +1,4 @@
-namespace DSAExperimentation.Domain.Mathematics.Algebra.Lattices;
+namespace DSAExperimentation.Domain.Mathematics.Relation;
 
 // A distributive lattice whose Meet has a right adjoint: Implies(y, z) is the greatest x with
 // Meet(x, y) ≤ z, so x ∧ y ≤ z exactly when x ≤ (y ⇒ z) for the order derived from Meet. It adds

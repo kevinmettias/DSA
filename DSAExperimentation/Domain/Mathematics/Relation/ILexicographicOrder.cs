@@ -1,4 +1,4 @@
-namespace DSAExperimentation.Domain.Mathematics.Order;
+namespace DSAExperimentation.Domain.Mathematics.Relation;
 
 /// <summary>The lexicographic product of two partial orders: compare the first component, then the second when first components are equivalent.</summary>
 public interface ILexicographicOrder<TFirst, TSecond, TFirstOrder, TSecondOrder>

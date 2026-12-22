@@ -1,6 +1,5 @@
-using DSAExperimentation.Domain.Mathematics.Algebra.Lattices;
+using DSAExperimentation.Domain.Mathematics.Relation;
 using DSAExperimentation.Domain.Mathematics.Computability;
-using DSAExperimentation.Domain.Mathematics.Order;
 
 namespace DSAExperimentation.Tests.Domain.Mathematics.Computability;
 

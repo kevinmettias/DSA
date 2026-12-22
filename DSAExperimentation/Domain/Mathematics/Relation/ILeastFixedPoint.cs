@@ -1,4 +1,4 @@
-namespace DSAExperimentation.Domain.Mathematics.Algebra.Lattices;
+namespace DSAExperimentation.Domain.Mathematics.Relation;
 
 // The least fixed point of a monotone map over a finite complete lattice: fix f = sup_n f^n(bottom).
 // Starting from Bottom and iterating Apply until the value stabilizes is the ascending Kleene chain;

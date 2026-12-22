@@ -1,4 +1,4 @@
-namespace DSAExperimentation.Domain.Mathematics.Order;
+namespace DSAExperimentation.Domain.Mathematics.Relation;
 
 // A partial order over T as a static witness: reflexivity, antisymmetry and transitivity are the laws
 // of LessThanOrEqual. A total order adds totality; a strict order states the corresponding irreflexive,

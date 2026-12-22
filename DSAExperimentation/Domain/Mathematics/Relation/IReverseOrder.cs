@@ -1,4 +1,4 @@
-namespace DSAExperimentation.Domain.Mathematics.Order;
+namespace DSAExperimentation.Domain.Mathematics.Relation;
 
 /// <summary>The reverse of an order: left ≤ right exactly when the underlying order has right ≤ left.</summary>
 /// <typeparam name="T">The ordered value type.</typeparam>

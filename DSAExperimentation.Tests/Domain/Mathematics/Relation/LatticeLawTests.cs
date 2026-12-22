@@ -1,6 +1,6 @@
-using DSAExperimentation.Domain.Mathematics.Algebra.Lattices;
+using DSAExperimentation.Domain.Mathematics.Relation;
 
-namespace DSAExperimentation.Tests.Domain.Mathematics.Algebra.Lattices;
+namespace DSAExperimentation.Tests.Domain.Mathematics.Relation;
 
 // The order-theoretic lattice contracts: ILattice's associative, commutative, idempotent and
 // absorbing operations, IDistributiveLattice's two distributive laws, IBooleanAlgebra's bounded,

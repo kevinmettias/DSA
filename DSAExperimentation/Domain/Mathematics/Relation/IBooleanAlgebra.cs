@@ -1,4 +1,4 @@
-namespace DSAExperimentation.Domain.Mathematics.Algebra.Lattices;
+namespace DSAExperimentation.Domain.Mathematics.Relation;
 
 // A bounded distributive lattice with a complement: Meet has identity Top and Join has identity
 // Bottom, Complement is involutive, and every element with its complement joins to Top and meets to

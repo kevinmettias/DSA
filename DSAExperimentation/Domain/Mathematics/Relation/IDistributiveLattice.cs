@@ -1,4 +1,4 @@
-namespace DSAExperimentation.Domain.Mathematics.Algebra.Lattices;
+namespace DSAExperimentation.Domain.Mathematics.Relation;
 
 // A lattice where meet distributes over join and join over meet. It adds only those two laws to
 // ILattice and no member.

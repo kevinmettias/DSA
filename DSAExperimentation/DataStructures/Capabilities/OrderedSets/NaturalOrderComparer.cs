@@ -1,4 +1,4 @@
-using DSAExperimentation.Domain.Mathematics.Order;
+using DSAExperimentation.Domain.Mathematics.Relation;
 
 namespace DSAExperimentation.DataStructures.Capabilities.OrderedSets;
 

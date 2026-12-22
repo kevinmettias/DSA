@@ -62,7 +62,7 @@ public enum DefinabilityLevel
 }
 
 /// <summary>The U8 partial order on definability levels.</summary>
-public readonly struct DefinabilityOrder : Order.IPartialOrder<DefinabilityLevel>
+public readonly struct DefinabilityOrder : Relation.IPartialOrder<DefinabilityLevel>
 {
     /// <inheritdoc/>
     public static bool LessThanOrEqual(DefinabilityLevel left, DefinabilityLevel right) => (int)left <= (int)right;

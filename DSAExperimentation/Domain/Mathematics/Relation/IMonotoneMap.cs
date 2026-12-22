@@ -1,4 +1,4 @@
-namespace DSAExperimentation.Domain.Mathematics.Algebra.Lattices;
+namespace DSAExperimentation.Domain.Mathematics.Relation;
 
 // A monotone self-map on an ordered carrier: Apply preserves the order, so iterating it from a bottom
 // element only ever rises. The monotonicity law is the caller's to hold; the fixed-point contract uses

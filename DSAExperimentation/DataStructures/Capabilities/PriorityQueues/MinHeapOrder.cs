@@ -1,5 +1,5 @@
 using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps;
-using DSAExperimentation.Domain.Mathematics.Order;
+using DSAExperimentation.Domain.Mathematics.Relation;
 
 namespace DSAExperimentation.DataStructures.Capabilities.PriorityQueues;
 

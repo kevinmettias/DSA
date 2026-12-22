@@ -29,7 +29,7 @@ public enum HLevel
 }
 
 /// <summary>The U8 order on h-levels by increasing truncation level.</summary>
-public readonly struct HLevelOrder : Order.IPartialOrder<HLevel>
+public readonly struct HLevelOrder : Relation.IPartialOrder<HLevel>
 {
     /// <inheritdoc/>
     public static bool LessThanOrEqual(HLevel left, HLevel right) => (int)left <= (int)right;

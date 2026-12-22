@@ -1,4 +1,4 @@
-using DSAExperimentation.Domain.Mathematics.Algebra.Lattices;
+using DSAExperimentation.Domain.Mathematics.Relation;
 using DSAExperimentation.Domain.Mathematics.Probability;
 
 namespace DSAExperimentation.Domain.Mathematics.Measure;

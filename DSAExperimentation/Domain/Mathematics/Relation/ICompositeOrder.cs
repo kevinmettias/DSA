@@ -1,4 +1,4 @@
-namespace DSAExperimentation.Domain.Mathematics.Order;
+namespace DSAExperimentation.Domain.Mathematics.Relation;
 
 /// <summary>The componentwise product of two partial orders on one value.</summary>
 public interface ICompositeOrder<T, TFirst, TSecond> : IPartialOrder<T>

@@ -1,4 +1,4 @@
-namespace DSAExperimentation.Domain.Mathematics.Algebra.Lattices;
+namespace DSAExperimentation.Domain.Mathematics.Relation;
 
 // A complete lattice: every subset has a meet and a join. For finite order-theoretic lattices this is
 // represented by the greatest element Top and least element Bottom with the inherited meet/join laws;

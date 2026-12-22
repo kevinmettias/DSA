@@ -1,4 +1,4 @@
-using DSAExperimentation.Domain.Mathematics.Algebra.Lattices;
+using DSAExperimentation.Domain.Mathematics.Relation;
 
 namespace DSAExperimentation.Domain.Mathematics.Algebra.Logic;
 

@@ -25,7 +25,7 @@ public sealed record Triangle(int A, int B, int C)
 public sealed record PolytopeFace(int VertexMask, int Dimension);
 
 /// <summary>The U8 partial order of face inclusion on a polytope's face lattice.</summary>
-public readonly struct FaceInclusionOrder : Order.IPartialOrder<PolytopeFace>
+public readonly struct FaceInclusionOrder : Relation.IPartialOrder<PolytopeFace>
 {
     /// <inheritdoc/>
     public static bool LessThanOrEqual(PolytopeFace left, PolytopeFace right) =>

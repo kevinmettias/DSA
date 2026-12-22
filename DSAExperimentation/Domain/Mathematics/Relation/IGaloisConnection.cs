@@ -1,4 +1,4 @@
-namespace DSAExperimentation.Domain.Mathematics.Order;
+namespace DSAExperimentation.Domain.Mathematics.Relation;
 
 // A Galois connection between two ordered types: maps Left: T -> U and Right: U -> T such that
 // Left(left) ≤_U right exactly when left ≤_T Right(right). The two order witnesses and the law are

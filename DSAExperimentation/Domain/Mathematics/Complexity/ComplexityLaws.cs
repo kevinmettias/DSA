@@ -1,5 +1,5 @@
 using DSAExperimentation.Domain.Mathematics.Categories;
-using DSAExperimentation.Domain.Mathematics.Order;
+using DSAExperimentation.Domain.Mathematics.Relation;
 
 namespace DSAExperimentation.Domain.Mathematics.Complexity;
 

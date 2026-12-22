@@ -2,7 +2,7 @@ using DSAExperimentation.Domain.Mathematics.Algebra.Modules;
 using DSAExperimentation.Domain.Mathematics.Algebra.Rings;
 using DSAExperimentation.Domain.Mathematics.Geometry;
 using DSAExperimentation.Domain.Mathematics.Modular;
-using DSAExperimentation.Domain.Mathematics.Order;
+using DSAExperimentation.Domain.Mathematics.Relation;
 
 namespace DSAExperimentation.Tests.Domain.Mathematics.Geometry;
 

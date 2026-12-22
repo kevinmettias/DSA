@@ -1,4 +1,4 @@
-namespace DSAExperimentation.Domain.Mathematics.Algebra.Lattices;
+namespace DSAExperimentation.Domain.Mathematics.Relation;
 
 // A lattice over Element: two commutative, associative, idempotent operations Meet and Join linked by
 // the absorption laws x ∧ (x ∨ y) = x and x ∨ (x ∧ y) = x. The order is derived from them: x ≤ y

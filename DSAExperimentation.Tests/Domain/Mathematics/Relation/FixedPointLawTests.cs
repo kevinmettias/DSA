@@ -1,6 +1,6 @@
-using DSAExperimentation.Domain.Mathematics.Algebra.Lattices;
+using DSAExperimentation.Domain.Mathematics.Relation;
 
-namespace DSAExperimentation.Tests.Domain.Mathematics.Algebra.Lattices;
+namespace DSAExperimentation.Tests.Domain.Mathematics.Relation;
 
 // The complete-lattice laws and the ascending least-fixed-point law: on the four-element Boolean
 // lattice the map x -> x | 1 | 2 stabilizes at 3 from Bottom 0, while a map that fixes 2 and sends

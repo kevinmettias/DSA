@@ -1,4 +1,4 @@
-namespace DSAExperimentation.Domain.Mathematics.Order;
+namespace DSAExperimentation.Domain.Mathematics.Relation;
 
 // A strict order over T: irreflexive, asymmetric and transitive. Its less-than relation is the strict
 // companion of a partial order; the law suite checks all three laws on every witness.
