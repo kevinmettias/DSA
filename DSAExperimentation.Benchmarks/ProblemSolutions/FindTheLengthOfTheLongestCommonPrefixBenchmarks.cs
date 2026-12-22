@@ -2,7 +2,7 @@ using DSAExperimentation.Benchmarks.Fixtures;
 using DSAExperimentation.LeetCode.Solutions.FindTheLengthOfTheLongestCommonPrefix;
 using DigitTrie = DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.Trie<
     DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.AlphabetSlots<
-        DSAExperimentation.Domain.Mathematics.Algebra.Numerals.DecimalDigits,
+        DSAExperimentation.Domain.Mathematics.Algebra.Notation.DecimalDigits,
         DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.PackedTrieLayout,
         bool>,
     bool>;

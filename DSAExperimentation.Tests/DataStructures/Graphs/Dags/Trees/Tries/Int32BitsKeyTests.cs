@@ -1,4 +1,4 @@
-using DSAExperimentation.Domain.Mathematics.Algebra.Numerals;
+using DSAExperimentation.Domain.Mathematics.Algebra.Notation;
 using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries;
 
 namespace DSAExperimentation.Tests.DataStructures.Graphs.Dags.Trees.Tries;

@@ -1,6 +1,6 @@
 using DSAExperimentation.DataStructures.Associative.Prefixes;
 using DSAExperimentation.Domain.Language.English;
-using DSAExperimentation.Domain.Mathematics.Algebra.Numerals;
+using DSAExperimentation.Domain.Mathematics.Algebra.Notation;
 using DSAExperimentation.Domain.Science.Dna;
 using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries;
 using DSAExperimentation.Tests.DataStructures.Associative.Alphabets.Fixtures;

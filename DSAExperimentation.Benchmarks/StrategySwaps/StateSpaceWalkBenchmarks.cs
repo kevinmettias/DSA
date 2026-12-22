@@ -4,7 +4,7 @@ using DSAExperimentation.DataStructures.Graphs;
 using DSAExperimentation.DataStructures.Graphs.States;
 using DSAExperimentation.Domain.Computing.Hashing;
 using DSAExperimentation.Domain.Devices.Locks;
-using DSAExperimentation.Domain.Mathematics.Algebra.Numerals;
+using DSAExperimentation.Domain.Mathematics.Algebra.Notation;
 using DSAExperimentation.Experiments.Declarations;
 using DSAExperimentation.Experiments.Families.Graphs;
 using DSAExperimentation.LeetCode.Solutions.OpenTheLock;

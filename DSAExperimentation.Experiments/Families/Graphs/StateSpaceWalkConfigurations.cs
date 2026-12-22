@@ -2,7 +2,7 @@ using DSAExperimentation.Algorithms.Graphs.ShortestPaths;
 using DSAExperimentation.DataStructures.Graphs;
 using DSAExperimentation.DataStructures.Graphs.States;
 using DSAExperimentation.Domain.Devices.Locks;
-using DSAExperimentation.Domain.Mathematics.Algebra.Numerals;
+using DSAExperimentation.Domain.Mathematics.Algebra.Notation;
 using DSAExperimentation.Experiments.Declarations;
 
 namespace DSAExperimentation.Experiments.Families.Graphs;

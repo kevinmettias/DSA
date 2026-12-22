@@ -1,4 +1,4 @@
-using DSAExperimentation.Domain.Mathematics.Algebra.Numerals;
+using DSAExperimentation.Domain.Mathematics.Algebra.Notation;
 
 namespace DSAExperimentation.LeetCode.Solutions.SuperPow;
 

@@ -1,5 +1,5 @@
 using DSAExperimentation.Benchmarks.Fixtures;
-using DSAExperimentation.Domain.Mathematics.Algebra.Numerals;
+using DSAExperimentation.Domain.Mathematics.Algebra.Notation;
 using DSAExperimentation.LeetCode.Solutions.AddTwoNumbers;
 using DSAExperimentation.DataStructures.Sequences.Linked;
 

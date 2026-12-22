@@ -1,5 +1,5 @@
 using DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups;
-using DSAExperimentation.Domain.Mathematics.Algebra.Numerals;
+using DSAExperimentation.Domain.Mathematics.Algebra.Notation;
 using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests;
 using RepoIntQueue = DSAExperimentation.DataStructures.Sequences.Deques.Queues.Queue<int>;
 

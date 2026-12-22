@@ -1,5 +1,5 @@
 using DSAExperimentation.Benchmarks.Fixtures;
-using DSAExperimentation.Domain.Mathematics.Algebra.Numerals;
+using DSAExperimentation.Domain.Mathematics.Algebra.Notation;
 using DSAExperimentation.LeetCode.Solutions.FindTriangularSumOfAnArray;
 
 namespace DSAExperimentation.Benchmarks.ProblemSolutions;
