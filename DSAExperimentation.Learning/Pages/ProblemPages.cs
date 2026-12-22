@@ -1,6 +1,7 @@
 using System.Text;
 
 using DSAExperimentation.LeetCode.Catalog;
+using DSAExperimentation.Learning.Evidence;
 using DSAExperimentation.Learning.Model;
 
 namespace DSAExperimentation.Learning.Pages;
@@ -121,7 +122,44 @@ internal static class ProblemPages
         AppendList(text, required, "none");
         text.Append(LearningConstants.LineFeed);
 
+        AppendEvidence(text, solutionType);
+
         return text.ToString();
+    }
+
+    private static void AppendEvidence(StringBuilder text, Type solutionType)
+    {
+        var lineFeed = LearningConstants.LineFeed;
+        var benchmarkType = ProblemBenchmarks.Of(solutionType);
+        var benchmark = benchmarkType is null ? null : EvidenceModel.BenchmarkClassEvidenceOf(benchmarkType);
+
+        text.Append("## Evidence").Append(lineFeed).Append(lineFeed);
+        text.Append("- correctness tests: per-strategy verdict counts under Strategies.").Append(lineFeed);
+        text.Append("- operation counts: per-strategy complexity bounds, assumptions and composed costs under Strategies.")
+            .Append(lineFeed);
+
+        if (benchmark is null)
+        {
+            text.Append("- benchmark class: none reflected.").Append(lineFeed).Append(lineFeed);
+            return;
+        }
+
+        text.Append("- benchmark class: `").Append(benchmark.FullName).Append('`').Append(lineFeed);
+        text.Append("- benchmark arms: ")
+            .Append(benchmark.Arms.Count == 0
+                ? "none"
+                : string.Join(", ", benchmark.Arms.Select(arm => $"`{arm.Name}`{(arm.Baseline ? " (baseline)" : string.Empty)}")))
+            .Append('.').Append(lineFeed);
+
+        if (benchmark.Parameters.Count > 0)
+        {
+            text.Append("- workload dimensions: ")
+                .Append(string.Join("; ", benchmark.Parameters.Select(parameter =>
+                    $"`{parameter.Name}` ({parameter.Type}): {string.Join(", ", parameter.Values)}")))
+                .Append('.').Append(lineFeed);
+        }
+
+        text.Append(lineFeed);
     }
 
     private static void AppendSpecializationChain(StringBuilder text, ProblemSpecialization specialization)

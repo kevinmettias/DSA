@@ -587,6 +587,10 @@ public sealed partial class ProblemPagesTests
             "- minimal correct solution:",
             "- machinery eliminated:",
             "## Strategies",
+            "## Evidence",
+            "- correctness tests:",
+            "- operation counts:",
+            "- benchmark class: `",
         };
         var missing = Pages.Value
             .Where(page => page.RelativePath != ProblemPages.ReadmePath)
@@ -623,6 +627,29 @@ public sealed partial class ProblemPagesTests
         }
 
         Assert.True(findings.Count == 0, $"Reached concepts with no problem pointer: {string.Join(", ", findings)}.");
+    }
+
+    [Fact]
+    public void EveryCuratedProblem_ResolvesToItsBenchmarkClass()
+    {
+        var map = ProblemBenchmarks.All;
+        var missing = CuratedProblems.All.Where(problem => ProblemBenchmarks.Of(problem) is null).Select(problem => problem.Name).ToList();
+        var duplicated = map.Values.GroupBy(type => type).Where(group => group.Count() > 1).Select(group => group.Key.Name).ToList();
+
+        Assert.Equal(CuratedProblems.All.Count, map.Count);
+        Assert.True(missing.Count == 0, $"Problems without benchmark classes: {string.Join(", ", missing)}.");
+        Assert.True(duplicated.Count == 0, $"Benchmark classes shared by multiple problems: {string.Join(", ", duplicated)}.");
+    }
+
+    [Fact]
+    public void AProblemEvidenceSection_NamesItsBenchmarkArmsAndWorkload()
+    {
+        var page = Pages.Value.Single(candidate =>
+            candidate.RelativePath.EndsWith($"{Path.DirectorySeparatorChar}coin-change.md", StringComparison.Ordinal));
+
+        Assert.Contains("- benchmark class: `DSAExperimentation.Benchmarks.ProblemSolutions.CoinChangeBenchmarks`", page.Content, StringComparison.Ordinal);
+        Assert.Contains("- benchmark arms: `Tabulation` (baseline), `Memoized`.", page.Content, StringComparison.Ordinal);
+        Assert.Contains("- workload dimensions: `Amount` (Int32): 200, 2000.", page.Content, StringComparison.Ordinal);
     }
 
     [Fact]

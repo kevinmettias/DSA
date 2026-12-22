@@ -127,7 +127,7 @@ internal static partial class EvidenceModel
 
     internal static string AnchorOf(string shortName) => Slug(shortName);
 
-    private static BenchmarkClassEvidence? BenchmarkClassEvidenceOf(Type type)
+    internal static BenchmarkClassEvidence? BenchmarkClassEvidenceOf(Type type)
     {
         if (type.IsAbstract || !type.IsClass)
         {
