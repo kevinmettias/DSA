@@ -1,8 +1,7 @@
-using DSAExperimentation.Domain.Mathematics.Algebra.Homology;
 using DSAExperimentation.Domain.Mathematics.Categories;
 using DSAExperimentation.Domain.Mathematics.Modular;
 
-namespace DSAExperimentation.Algorithms.LinearAlgebra;
+namespace DSAExperimentation.Domain.Mathematics.Algebra.Homology;
 
 // The alternating-face chain complex of a finite simplicial set over a residue ring: degree-n
 // chains are free on the n-simplices and d_n is the alternating sum of faces. Homology and Betti

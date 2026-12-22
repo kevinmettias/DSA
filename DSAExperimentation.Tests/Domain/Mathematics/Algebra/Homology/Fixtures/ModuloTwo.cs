@@ -1,6 +1,6 @@
 using DSAExperimentation.Domain.Mathematics.Modular;
 
-namespace DSAExperimentation.Tests.Algorithms.LinearAlgebra.Fixtures;
+namespace DSAExperimentation.Tests.Domain.Mathematics.Algebra.Homology.Fixtures;
 
 // Two, the smallest prime, over which Lights Out's classic boards are solved.
 internal readonly struct ModuloTwo : IPrimeModulus

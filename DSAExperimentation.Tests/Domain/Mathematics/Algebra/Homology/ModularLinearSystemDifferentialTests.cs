@@ -1,8 +1,8 @@
-using DSAExperimentation.Algorithms.LinearAlgebra;
+using DSAExperimentation.Domain.Mathematics.Algebra.Homology;
 using DSAExperimentation.Domain.Mathematics.Modular;
-using DSAExperimentation.Tests.Algorithms.LinearAlgebra.Fixtures;
+using DSAExperimentation.Tests.Domain.Mathematics.Algebra.Homology.Fixtures;
 
-namespace DSAExperimentation.Tests.Algorithms.LinearAlgebra;
+namespace DSAExperimentation.Tests.Domain.Mathematics.Algebra.Homology;
 
 // Elimination against enumeration on seeded random systems: with every vector x of up to four
 // residues tried, the system is solvable exactly when some x satisfies it, a returned solution

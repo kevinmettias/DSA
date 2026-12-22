@@ -3,7 +3,7 @@ using DSAExperimentation.Domain.Mathematics.Algebra.Homology;
 using DSAExperimentation.Domain.Mathematics.Algebra.KTheory;
 using DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups;
 using DSAExperimentation.Domain.Mathematics.Algebra.Representations;
-using DSAExperimentation.Tests.Algorithms.LinearAlgebra.Fixtures;
+using DSAExperimentation.Tests.Domain.Mathematics.Algebra.Homology.Fixtures;
 
 namespace DSAExperimentation.Tests.Domain.Mathematics.Algebra.Representations;
 

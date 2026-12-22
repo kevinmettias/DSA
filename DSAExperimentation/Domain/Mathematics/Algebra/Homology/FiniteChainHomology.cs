@@ -1,9 +1,8 @@
 using System.Numerics;
 
-using DSAExperimentation.Domain.Mathematics.Algebra.Homology;
 using DSAExperimentation.Domain.Mathematics.Modular;
 
-namespace DSAExperimentation.Algorithms.LinearAlgebra;
+namespace DSAExperimentation.Domain.Mathematics.Algebra.Homology;
 
 // Homology of a finite chain complex over the residue ring modulo m, reusing the Smith-normal-form
 // solver ResidueRingLinearSystem: for d_n: C_n -> C_{n-1}, |ker d_n| is CountSolutions(d_n, 0) and

@@ -1,8 +1,7 @@
-using DSAExperimentation.Algorithms.NumberTheory;
 using DSAExperimentation.Domain.Mathematics.Modular;
 using DSAExperimentation.Domain.Mathematics.Algebra.Rings;
 
-namespace DSAExperimentation.Algorithms.LinearAlgebra;
+namespace DSAExperimentation.Domain.Mathematics.Algebra.Homology;
 
 // Linear systems over the residues modulo a prime, a field, by Gauss-Jordan elimination: each column
 // in turn takes a row with a nonzero entry there as its pivot, scales it to 1 by the entry's inverse

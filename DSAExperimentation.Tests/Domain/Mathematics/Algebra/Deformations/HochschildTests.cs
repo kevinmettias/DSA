@@ -1,6 +1,6 @@
 using DSAExperimentation.Domain.Mathematics.Algebra.Deformations;
 using DSAExperimentation.Domain.Mathematics.Modular;
-using DSAExperimentation.Tests.Algorithms.LinearAlgebra.Fixtures;
+using DSAExperimentation.Tests.Domain.Mathematics.Algebra.Homology.Fixtures;
 
 namespace DSAExperimentation.Tests.Domain.Mathematics.Algebra.Deformations;
 

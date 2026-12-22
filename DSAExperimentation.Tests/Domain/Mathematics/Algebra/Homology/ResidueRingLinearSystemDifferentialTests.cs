@@ -1,8 +1,8 @@
-using DSAExperimentation.Algorithms.LinearAlgebra;
+using DSAExperimentation.Domain.Mathematics.Algebra.Homology;
 using DSAExperimentation.Domain.Mathematics.Modular;
-using DSAExperimentation.Tests.Algorithms.LinearAlgebra.Fixtures;
+using DSAExperimentation.Tests.Domain.Mathematics.Algebra.Homology.Fixtures;
 
-namespace DSAExperimentation.Tests.Algorithms.LinearAlgebra;
+namespace DSAExperimentation.Tests.Domain.Mathematics.Algebra.Homology;
 
 // Diagonalization against enumeration on seeded random systems modulo 4, 6, 8, 9 and 12, and modulo 7,
 // a prime, where elimination answers too: with every vector of up to three residues tried, the system

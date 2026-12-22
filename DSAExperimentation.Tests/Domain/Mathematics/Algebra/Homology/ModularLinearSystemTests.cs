@@ -1,7 +1,7 @@
-using DSAExperimentation.Algorithms.LinearAlgebra;
-using DSAExperimentation.Tests.Algorithms.LinearAlgebra.Fixtures;
+using DSAExperimentation.Domain.Mathematics.Algebra.Homology;
+using DSAExperimentation.Tests.Domain.Mathematics.Algebra.Homology.Fixtures;
 
-namespace DSAExperimentation.Tests.Algorithms.LinearAlgebra;
+namespace DSAExperimentation.Tests.Domain.Mathematics.Algebra.Homology;
 
 // Small systems whose rank, solutions and null space are worked by hand, over several primes, and the
 // caller's matrix left as it was.

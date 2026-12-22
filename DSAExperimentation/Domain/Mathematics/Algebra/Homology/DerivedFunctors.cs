@@ -1,9 +1,8 @@
 using System.Numerics;
-using DSAExperimentation.Domain.Mathematics.Algebra.Homology;
 using DSAExperimentation.Domain.Mathematics.Algebra.Rings;
 using DSAExperimentation.Domain.Mathematics.Modular;
 
-namespace DSAExperimentation.Algorithms.LinearAlgebra;
+namespace DSAExperimentation.Domain.Mathematics.Algebra.Homology;
 
 // Derived-functor engines over U4's residue-ring solver: the differential law d^2 = 0 is checked
 // by finite matrix multiplication; Tor_1(Z/m, Z/n) is the kernel of multiplication by m on Z/n

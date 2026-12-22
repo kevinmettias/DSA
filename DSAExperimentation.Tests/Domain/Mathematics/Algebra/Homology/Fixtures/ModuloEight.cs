@@ -1,6 +1,6 @@
 using DSAExperimentation.Domain.Mathematics.Modular;
 
-namespace DSAExperimentation.Tests.Algorithms.LinearAlgebra.Fixtures;
+namespace DSAExperimentation.Tests.Domain.Mathematics.Algebra.Homology.Fixtures;
 
 // 8, composite: the cube of two.
 internal readonly struct ModuloEight : IModulus

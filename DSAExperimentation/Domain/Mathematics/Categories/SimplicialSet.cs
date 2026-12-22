@@ -1,3 +1,4 @@
+using DSAExperimentation.Domain.Mathematics.Algebra.Homology;
 namespace DSAExperimentation.Domain.Mathematics.Categories;
 
 // Finite simplicial sets and the nerve of a finite category: an ISimplicialSet exposes faces and

@@ -1,6 +1,7 @@
-using DSAExperimentation.Algorithms.LinearAlgebra;
+using DSAExperimentation.Domain.Mathematics.Algebra.Homology;
+using DSAExperimentation.Domain.Mathematics.Homotopy;
 using DSAExperimentation.Domain.Mathematics.Categories;
-using DSAExperimentation.Tests.Algorithms.LinearAlgebra.Fixtures;
+using DSAExperimentation.Tests.Domain.Mathematics.Algebra.Homology.Fixtures;
 
 namespace DSAExperimentation.Tests.Domain.Mathematics.Categories;
 

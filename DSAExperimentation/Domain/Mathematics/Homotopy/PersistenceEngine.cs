@@ -1,9 +1,7 @@
-using DSAExperimentation.Algorithms.NumberTheory;
 using DSAExperimentation.Domain.Mathematics.Algebra.Rings;
-using DSAExperimentation.Domain.Mathematics.Homotopy;
 using DSAExperimentation.Domain.Mathematics.Modular;
 
-namespace DSAExperimentation.Algorithms.LinearAlgebra;
+namespace DSAExperimentation.Domain.Mathematics.Homotopy;
 
 // Persistent homology by the standard boundary-matrix reduction over a prime field: cells sorted
 // by filtration (then dimension, then index), boundary columns reduced against earlier pivot

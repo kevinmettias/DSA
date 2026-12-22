@@ -1,9 +1,8 @@
 using System.Numerics;
-using DSAExperimentation.Algorithms.NumberTheory;
 using DSAExperimentation.Domain.Mathematics.Modular;
 using DSAExperimentation.Domain.Mathematics.Algebra.Rings;
 
-namespace DSAExperimentation.Algorithms.LinearAlgebra;
+namespace DSAExperimentation.Domain.Mathematics.Algebra.Homology;
 
 // Linear systems over the residues modulo any m, a ring with zero divisors when m is composite, where
 // Gauss-Jordan elimination fails: a pivot need not have an inverse. The matrix is diagonalized instead

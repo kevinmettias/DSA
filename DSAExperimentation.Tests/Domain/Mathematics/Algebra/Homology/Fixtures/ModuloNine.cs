@@ -1,6 +1,6 @@
 using DSAExperimentation.Domain.Mathematics.Modular;
 
-namespace DSAExperimentation.Tests.Algorithms.LinearAlgebra.Fixtures;
+namespace DSAExperimentation.Tests.Domain.Mathematics.Algebra.Homology.Fixtures;
 
 // 9, composite: the square of three.
 internal readonly struct ModuloNine : IModulus

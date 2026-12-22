@@ -1,3 +1,4 @@
+using DSAExperimentation.Domain.Mathematics.Algebra.Homology;
 namespace DSAExperimentation.Domain.Mathematics.Algebra.Homology;
 
 // A finite abstract simplicial complex: a downward-closed family of nonempty sorted vertex

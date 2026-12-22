@@ -1,8 +1,7 @@
 using System.Numerics;
 
-using DSAExperimentation.Algorithms.LinearAlgebra;
 using DSAExperimentation.Domain.Mathematics.Algebra.Homology;
-using DSAExperimentation.Tests.Algorithms.LinearAlgebra.Fixtures;
+using DSAExperimentation.Tests.Domain.Mathematics.Algebra.Homology.Fixtures;
 
 namespace DSAExperimentation.Tests.Algorithms.LinearAlgebra;
 

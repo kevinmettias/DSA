@@ -1,7 +1,6 @@
-using DSAExperimentation.Domain.Mathematics.Algebra.Homology;
 using DSAExperimentation.Domain.Mathematics.Modular;
 
-namespace DSAExperimentation.Algorithms.LinearAlgebra;
+namespace DSAExperimentation.Domain.Mathematics.Algebra.Homology;
 
 // Adapter from a finite simplicial complex to U4's IChainComplex: degree-d basis vectors are the
 // (d+1)-vertex faces, and the boundary column of a simplex omits each vertex in turn with the

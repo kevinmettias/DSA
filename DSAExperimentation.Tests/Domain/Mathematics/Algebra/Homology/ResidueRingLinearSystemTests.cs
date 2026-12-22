@@ -1,7 +1,7 @@
-using DSAExperimentation.Algorithms.LinearAlgebra;
-using DSAExperimentation.Tests.Algorithms.LinearAlgebra.Fixtures;
+using DSAExperimentation.Domain.Mathematics.Algebra.Homology;
+using DSAExperimentation.Tests.Domain.Mathematics.Algebra.Homology.Fixtures;
 
-namespace DSAExperimentation.Tests.Algorithms.LinearAlgebra;
+namespace DSAExperimentation.Tests.Domain.Mathematics.Algebra.Homology;
 
 // Systems over composite moduli, worked by hand: 2x = 2 modulo 4 holds for x = 1 and 3, 2x = 1 modulo 4
 // for none, 4x = 2 modulo 6 for x = 2 and 5, and x + y = 0 modulo 6 for six pairs; and the caller's
