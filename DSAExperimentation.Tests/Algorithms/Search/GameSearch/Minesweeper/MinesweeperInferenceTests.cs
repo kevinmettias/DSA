@@ -1,6 +1,6 @@
 using DSAExperimentation.Algorithms.Search.GameSearch.Minesweeper;
 using DSAExperimentation.Domain.Games.Minesweeper;
-using DSAExperimentation.Domain.Mathematics.Lattices;
+using DSAExperimentation.Domain.Mathematics.Topology;
 
 namespace DSAExperimentation.Tests.Algorithms.Search.GameSearch.Minesweeper;
 

@@ -1,5 +1,5 @@
 using DSAExperimentation.DataStructures;
-using DSAExperimentation.Domain.Mathematics.Lattices;
+using DSAExperimentation.Domain.Mathematics.Topology;
 using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps;
 using DSAExperimentation.DataStructures.Graphs.ShortestPaths;
 

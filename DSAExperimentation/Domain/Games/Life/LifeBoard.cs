@@ -1,5 +1,5 @@
 using System.Collections.Immutable;
-using DSAExperimentation.Domain.Mathematics.Lattices;
+using DSAExperimentation.Domain.Mathematics.Topology;
 
 namespace DSAExperimentation.Domain.Games.Life;
 

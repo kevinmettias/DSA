@@ -1,4 +1,5 @@
 using DSAExperimentation.Domain.Mathematics.Algebra;
+using DSAExperimentation.Domain.Mathematics.Algebra.Game;
 
 namespace DSAExperimentation.Algorithms.Search.GameSearch;
 

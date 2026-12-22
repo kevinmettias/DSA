@@ -1,5 +1,5 @@
 using DSAExperimentation.Domain.Mathematics.NumberTheory;
-using DSAExperimentation.Domain.Mathematics.Lattices;
+using DSAExperimentation.Domain.Mathematics.Topology;
 using DSAExperimentation.Domain.Mathematics.Numerals;
 
 namespace DSAExperimentation.LeetCode.Solutions.MostFrequentPrime;

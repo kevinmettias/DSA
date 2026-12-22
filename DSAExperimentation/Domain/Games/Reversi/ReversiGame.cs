@@ -2,6 +2,7 @@ using System.Numerics;
 using DSAExperimentation.Domain.Computing.Binary;
 using DSAExperimentation.Domain.Games.PositionalGames;
 using DSAExperimentation.Domain.Mathematics.Algebra;
+using DSAExperimentation.Domain.Mathematics.Algebra.Game;
 
 namespace DSAExperimentation.Domain.Games.Reversi;
 

@@ -6,6 +6,7 @@ using DSAExperimentation.Algorithms.Search.GameSearch;
 using DSAExperimentation.Algorithms.Search.GameSearch.PositionalGames;
 using DSAExperimentation.Tests.Algorithms.Search.GameSearch.Fixtures;
 using DSAExperimentation.Tests.Algorithms.Search.GameSearch.PositionalGames.Fixtures;
+using DSAExperimentation.Domain.Mathematics.Algebra.Game;
 using ConnectFourGame = DSAExperimentation.Domain.Games.PositionalGames.BitboardGame<
     DSAExperimentation.Domain.Games.PositionalGames.InARow.Gravity<
         DSAExperimentation.Domain.Games.PositionalGames.InARow.ConnectFourBoard>>;

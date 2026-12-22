@@ -1,5 +1,5 @@
 using DSAExperimentation.Domain.Games.Tetris;
-using DSAExperimentation.Domain.Mathematics.Polyominoes;
+using DSAExperimentation.Domain.Mathematics.Topology;
 
 namespace DSAExperimentation.Tests.Domain.Games.Tetris;
 

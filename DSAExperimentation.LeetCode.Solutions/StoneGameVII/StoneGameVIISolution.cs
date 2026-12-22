@@ -1,6 +1,7 @@
 using DSAExperimentation.Domain.Mathematics.Algebra;
 using DSAExperimentation.Algorithms.Search.DynamicProgramming;
 using DSAExperimentation.Algorithms.Search.GameSearch;
+using DSAExperimentation.Domain.Mathematics.Algebra.Game;
 
 namespace DSAExperimentation.LeetCode.Solutions.StoneGameVII;
 

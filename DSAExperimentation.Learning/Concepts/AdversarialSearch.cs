@@ -2,6 +2,7 @@ using DSAExperimentation.Algorithms.Search.GameSearch;
 using DSAExperimentation.Benchmarks.ProblemSolutions;
 using DSAExperimentation.Benchmarks.StrategySwaps;
 using DSAExperimentation.Learning.Model;
+using DSAExperimentation.Domain.Mathematics.Algebra.Game;
 
 namespace DSAExperimentation.Learning.Concepts;
 

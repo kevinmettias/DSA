@@ -1,7 +1,6 @@
-using DSAExperimentation.Domain.Mathematics.Lattices;
-using DSAExperimentation.Domain.Mathematics.Polyominoes;
-using DSAExperimentation.Domain.Mathematics.Polyominoes.Equivalences;
-using DSAExperimentation.Tests.Domain.Mathematics.Polyominoes.Fixtures;
+using DSAExperimentation.Domain.Mathematics.Topology;
+using DSAExperimentation.Domain.Mathematics.Topology.Equivalences;
+using DSAExperimentation.Tests.Domain.Mathematics.Topology.Fixtures;
 using DSAExperimentation.Algorithms.Search.Enumeration;
 
 namespace DSAExperimentation.Tests.Algorithms.Search.Enumeration;

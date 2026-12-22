@@ -1,4 +1,4 @@
-using DSAExperimentation.Domain.Mathematics.Lattices;
+using DSAExperimentation.Domain.Mathematics.Topology;
 using DSAExperimentation.DataStructures.Graphs.Dags.Trees;
 using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests;
 

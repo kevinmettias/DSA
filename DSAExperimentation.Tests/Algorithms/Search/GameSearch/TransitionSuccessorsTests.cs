@@ -7,6 +7,7 @@ using DSAExperimentation.Algorithms.Graphs.Reducing;
 using DSAExperimentation.Algorithms.Search.GameSearch;
 
 using Moves = DSAExperimentation.Algorithms.Search.GameSearch.TransitionChildren<int, DSAExperimentation.Tests.Algorithms.Search.GameSearch.TransitionSuccessorsTests.StepOrDouble>;
+using DSAExperimentation.Domain.Mathematics.Algebra.Game;
 
 namespace DSAExperimentation.Tests.Algorithms.Search.GameSearch;
 

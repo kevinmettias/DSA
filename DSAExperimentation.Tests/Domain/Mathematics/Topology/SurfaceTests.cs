@@ -1,4 +1,3 @@
-using DSAExperimentation.Domain.Mathematics.Lattices;
 using DSAExperimentation.Domain.Mathematics.Topology;
 using DSAExperimentation.Domain.Mathematics.Topology.Gluings;
 using DSAExperimentation.DataStructures.Graphs.Grids;

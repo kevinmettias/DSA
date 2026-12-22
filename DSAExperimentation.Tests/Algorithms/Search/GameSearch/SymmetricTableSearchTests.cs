@@ -5,6 +5,7 @@ using DSAExperimentation.Domain.Games.PositionalGames.InARow.TicTacToe;
 using DSAExperimentation.Domain.Mathematics.Algebra;
 using DSAExperimentation.Tests.Algorithms.Search.GameSearch.Fixtures;
 using DSAExperimentation.Tests.Domain.Games.PositionalGames.InARow.Fixtures;
+using DSAExperimentation.Domain.Mathematics.Algebra.Game;
 
 namespace DSAExperimentation.Tests.Algorithms.Search.GameSearch;
 

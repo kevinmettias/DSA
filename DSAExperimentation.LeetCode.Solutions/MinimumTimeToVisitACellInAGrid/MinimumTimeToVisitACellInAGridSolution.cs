@@ -1,4 +1,4 @@
-using DSAExperimentation.Domain.Mathematics.Lattices;
+using DSAExperimentation.Domain.Mathematics.Topology;
 using DSAExperimentation.Algorithms.Graphs.ShortestPaths.Grids;
 
 namespace DSAExperimentation.LeetCode.Solutions.MinimumTimeToVisitACellInAGrid;

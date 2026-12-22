@@ -1,5 +1,4 @@
-using DSAExperimentation.Domain.Mathematics.Lattices;
-using DSAExperimentation.Domain.Mathematics.Polyominoes;
+using DSAExperimentation.Domain.Mathematics.Topology;
 
 namespace DSAExperimentation.Domain.Games.Tetris;
 

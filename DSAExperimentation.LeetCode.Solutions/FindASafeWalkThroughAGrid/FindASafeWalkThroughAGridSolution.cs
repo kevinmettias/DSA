@@ -1,4 +1,4 @@
-using DSAExperimentation.Domain.Mathematics.Lattices;
+using DSAExperimentation.Domain.Mathematics.Topology;
 using DSAExperimentation.DataStructures.Graphs;
 using DSAExperimentation.DataStructures.Graphs.Grids;
 using DSAExperimentation.Algorithms.Graphs.ShortestPaths;

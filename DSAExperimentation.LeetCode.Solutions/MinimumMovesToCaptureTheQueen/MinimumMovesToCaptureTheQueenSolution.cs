@@ -1,5 +1,5 @@
 using DSAExperimentation.Domain.Games.Chess;
-using DSAExperimentation.Domain.Mathematics.Lattices;
+using DSAExperimentation.Domain.Mathematics.Topology;
 
 namespace DSAExperimentation.LeetCode.Solutions.MinimumMovesToCaptureTheQueen;
 

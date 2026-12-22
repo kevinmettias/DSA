@@ -46,7 +46,7 @@ public sealed class LawSuiteCoverageTests
 
     private static IReadOnlyList<Type> FindContracts()
     {
-        var assembly = typeof(DSAExperimentation.Domain.Mathematics.Convexity.IConvexSet<>).Assembly;
+        var assembly = typeof(DSAExperimentation.Domain.Mathematics.Topology.IConvexSet<>).Assembly;
         return
         [
             .. assembly.GetTypes()
@@ -58,7 +58,7 @@ public sealed class LawSuiteCoverageTests
 
     private static IReadOnlyList<Type> FindWitnesses()
     {
-        var framework = typeof(DSAExperimentation.Domain.Mathematics.Convexity.IConvexSet<>).Assembly;
+        var framework = typeof(DSAExperimentation.Domain.Mathematics.Topology.IConvexSet<>).Assembly;
         var tests = typeof(LawSuiteCoverageTests).Assembly;
         return [.. framework.GetTypes().Concat(tests.GetTypes()).Where(type => !type.IsInterface)];
     }

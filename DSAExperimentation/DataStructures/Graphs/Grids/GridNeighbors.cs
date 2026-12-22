@@ -1,6 +1,6 @@
 using System.Collections;
 using System.Collections.Immutable;
-using DSAExperimentation.Domain.Mathematics.Lattices;
+using DSAExperimentation.Domain.Mathematics.Topology;
 
 namespace DSAExperimentation.DataStructures.Graphs.Grids;
 

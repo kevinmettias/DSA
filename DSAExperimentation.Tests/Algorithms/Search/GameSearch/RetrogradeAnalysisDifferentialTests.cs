@@ -1,6 +1,7 @@
 using DSAExperimentation.Domain.Mathematics.Algebra;
 using DSAExperimentation.Algorithms.Search.GameSearch;
 using DSAExperimentation.Tests.Algorithms.Search.GameSearch.Fixtures;
+using DSAExperimentation.Domain.Mathematics.Algebra.Game;
 
 namespace DSAExperimentation.Tests.Algorithms.Search.GameSearch;
 

@@ -1,5 +1,5 @@
 using DSAExperimentation.Domain.Mathematics.ExtendedReals;
-using DSAExperimentation.Domain.Mathematics.SetTheory;
+using DSAExperimentation.Domain.Mathematics.Relation;
 using ShortScaleReadings = DSAExperimentation.Domain.Language.English.NumberNames.Readings.EnglishMathematicalReadings<
     DSAExperimentation.Domain.Language.English.NumberNames.Scales.ShortScale>;
 

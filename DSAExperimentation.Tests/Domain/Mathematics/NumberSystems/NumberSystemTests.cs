@@ -1,5 +1,5 @@
 using DSAExperimentation.Domain.Mathematics.NumberSystems;
-using DSAExperimentation.Domain.Mathematics.SetTheory;
+using DSAExperimentation.Domain.Mathematics.Relation;
 using DSAExperimentation.Tests.Domain.Mathematics.NumberSystems.Fixtures;
 using Law = DSAExperimentation.Domain.Mathematics.NumberSystems.AlgebraicLaws;
 

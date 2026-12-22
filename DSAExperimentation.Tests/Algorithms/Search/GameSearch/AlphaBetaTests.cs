@@ -4,6 +4,7 @@ using DSAExperimentation.Domain.Mathematics.Algebra;
 using DSAExperimentation.Tests.Domain.Games.PositionalGames.InARow.Fixtures;
 using DSAExperimentation.Algorithms.Search.GameSearch;
 using DSAExperimentation.Tests.Algorithms.Search.GameSearch.Fixtures;
+using DSAExperimentation.Domain.Mathematics.Algebra.Game;
 
 namespace DSAExperimentation.Tests.Algorithms.Search.GameSearch;
 
