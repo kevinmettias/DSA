@@ -400,6 +400,73 @@ public static class RiemannianGeometry
         return new double[2, 2, 2, 2];
     }
 
+    /// <summary>The covariant divergence ∇_i G^{i j} of the Einstein tensor at a point.</summary>
+    /// <param name="metric">The Riemannian (or pseudo-Riemannian) metric.</param>
+    /// <param name="point">The coordinate point.</param>
+    /// <returns>The divergence vector, one component per coordinate.</returns>
+    public static double[] EinsteinDivergence(IRiemannianMetric metric, double[] point)
+    {
+        ArgumentNullException.ThrowIfNull(metric);
+        ArgumentNullException.ThrowIfNull(point);
+        var dimension = metric.Dimension;
+        var gamma = Christoffel(metric, point);
+        var divergence = new double[dimension];
+        const double step = 1e-4;
+        var derivatives = new double[dimension, dimension, dimension];
+
+        for (var direction = 0; direction < dimension; direction++)
+        {
+            var plus = (double[])point.Clone();
+            var minus = (double[])point.Clone();
+            plus[direction] += step;
+            minus[direction] -= step;
+            var plusRaised = RaisedEinstein(metric, plus);
+            var minusRaised = RaisedEinstein(metric, minus);
+
+            for (var first = 0; first < dimension; first++)
+            {
+                for (var second = 0; second < dimension; second++)
+                {
+                    derivatives[first, second, direction] =
+                        (plusRaised[first, second] - minusRaised[first, second]) / (2.0 * step);
+                }
+            }
+        }
+
+        var raised = RaisedEinstein(metric, point);
+
+        for (var component = 0; component < dimension; component++)
+        {
+            var sum = 0.0;
+
+            for (var first = 0; first < dimension; first++)
+            {
+                sum += derivatives[first, component, first];
+
+                for (var middle = 0; middle < dimension; middle++)
+                {
+                    sum += gamma[first, first, middle] * raised[middle, component];
+                    sum += gamma[component, first, middle] * raised[first, middle];
+                }
+            }
+
+            divergence[component] = sum;
+        }
+
+        return divergence;
+    }
+
+    /// <summary>Checks the Bianchi law ∇_i G^{i j} = 0 numerically at a point.</summary>
+    /// <param name="metric">The metric.</param>
+    /// <param name="point">The coordinate point.</param>
+    /// <param name="tolerance">The absolute tolerance per divergence component.</param>
+    /// <returns>True when every component vanishes within tolerance.</returns>
+    public static bool IsEinsteinDivergenceFree(IRiemannianMetric metric, double[] point, double tolerance = 1e-3)
+    {
+        var divergence = EinsteinDivergence(metric, point);
+        return divergence.All(component => Math.Abs(component) <= tolerance);
+    }
+
     /// <summary>Checks the geodesic equation γ'' + Γ(γ', γ') = 0 at a point.</summary>
     /// <param name="metric">The Riemannian metric.</param>
     /// <param name="point">The coordinate point.</param>
@@ -437,6 +504,44 @@ public static class RiemannianGeometry
         }
 
         return true;
+    }
+
+    private static double[,] RaisedEinstein(IRiemannianMetric metric, double[] point)
+    {
+        var einstein = EinsteinTensor(metric, point);
+        var dimension = metric.Dimension;
+        var metricValues = new double[dimension, dimension];
+
+        for (var first = 0; first < dimension; first++)
+        {
+            for (var second = 0; second < dimension; second++)
+            {
+                metricValues[first, second] = metric.Component(first, second, point);
+            }
+        }
+
+        var inverse = Invert(metricValues);
+        var raised = new double[dimension, dimension];
+
+        for (var first = 0; first < dimension; first++)
+        {
+            for (var second = 0; second < dimension; second++)
+            {
+                var sum = 0.0;
+
+                for (var left = 0; left < dimension; left++)
+                {
+                    for (var right = 0; right < dimension; right++)
+                    {
+                        sum += inverse[first, left] * inverse[second, right] * einstein[left, right];
+                    }
+                }
+
+                raised[first, second] = sum;
+            }
+        }
+
+        return raised;
     }
 
     private static double[,] Invert(double[,] matrix)
