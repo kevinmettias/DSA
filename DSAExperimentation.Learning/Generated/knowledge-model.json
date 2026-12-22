@@ -406,6 +406,27 @@
       "source": "declaration: generic constraint"
     },
     {
+      "from": "DSAExperimentation.Algorithms.FixedPoints.AscendingFixedPoint\u00603",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Lattices.ILeastFixedPoint\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Algorithms.FixedPoints.AscendingFixedPoint\u00603",
+      "kind": "requires",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Lattices.ICompleteLattice\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Algorithms.FixedPoints.AscendingFixedPoint\u00603",
+      "kind": "requires",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Lattices.IMonotoneMap\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
       "from": "DSAExperimentation.Algorithms.Geometry.PlacementReadings",
       "kind": "requires",
       "to": "DSAExperimentation.DataStructures.Capabilities.Spatial.IPointRectangleCounts",
@@ -30387,6 +30408,13 @@
       "source": "declaration: implemented interface"
     },
     {
+      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Lattices.ICompleteLattice\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Lattices.ILattice\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
       "from": "DSAExperimentation.Domain.Mathematics.Algebra.Lattices.IDistributiveLattice\u00601",
       "kind": "implements",
       "to": "DSAExperimentation.Domain.Mathematics.Algebra.Lattices.ILattice\u00601",
@@ -30406,6 +30434,13 @@
       "to": "DSAExperimentation.Domain.Mathematics.Algebra.Lattices.ILattice\u00601",
       "evidence": "Declared",
       "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Lattices.ILeastFixedPoint\u00602",
+      "kind": "requires",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Lattices.IMonotoneMap\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
     },
     {
       "from": "DSAExperimentation.Domain.Mathematics.Algebra.Modules.IModule\u00602",
