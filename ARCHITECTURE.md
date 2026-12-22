@@ -63,6 +63,15 @@ The axes are also the physical layout. Representation and Topology files live un
 repo's Representations (§5 step 7); every other Operations type lives under
 `DSAExperimentation/Algorithms/`. §13 says where within each.
 
+A **sequence is a derived concept, not a sibling of a graph**: it is a rooted functional graph whose
+successor relation is unary and partial (at most one successor) with a distinguished start. Unary
+arity is a capability (`ITrySuccessor<TVertex>`), not a topology tier: acyclicity remains a separate
+promise, and a partial functional relation (a linked `Next`, a Fenwick parent step) is distinct from
+a total one (`Permutation.Apply`). The DataStructures/Algorithms split is a tier rule — capabilities,
+witnesses and representation-bound operations against generic engines over capability interfaces —
+not a noun/verb metaphor; §13.5 states that rule and §13.6 places a linked configuration under
+`Sequences/Linked/` even when it witnesses a graph contract.
+
 A fourth axis, "Invariants," was considered and folded into Topology: a topology's
 admissible-relation-set already *is* its invariants (acyclicity, unique ancestry, heap order,
 BST order are all statements about which relations are legal), so tracking it separately would
@@ -760,24 +769,30 @@ also names its message or anchor.
 
 ### 13.5 Operations rejoins Representation when it is hardwired to one
 
-§2's literal definition of Operations ("the algorithm/API surface built on top of a Representation
-constrained by a Topology") covers `Heap`, `HashMap`, `DynamicArray`, `DisjointSet`,
-`CircularBuffer`, `ContiguousGroupBuffer` — and, one level removed, `Stack`, `Deque`, `Queue`, their
-bounded forms, `Set` and `MonotonicDeque`, each hardcoding another structure rather than a Storage
-class of its own. That isn't the discriminator that
-matters. `ShortestPath`/`MergeSort`/`BinarySearch`/`Reduce`/`Fold` are generic over an *interface*
-with genuine multiple implementations (`IEdgeTopology`, `IRandomAccessSequence`, `IMutableRandomAccessSequence`,
-`ITreeTopology`/`IDagTopology`/`IGraphTopology`) — decoupled from any one representation, and free
-to run over a different one tomorrow. The containers are hardwired 1:1 to exactly one concrete
-type, with no interface and no second implementation possible — `Heap.cs` only ever composes
-`HeapArray`, `Stack.cs` only ever composes `DynamicArray`. They aren't algorithms decoupled from a
-data structure; they *are* the data structure, with the bounds-checking layer split out (§5 step 7).
+The split between `DataStructures/` and `Algorithms/` is a tier rule, not a noun/verb metaphor:
+`DataStructures/` holds the capabilities (`IChildren`, `ISuccessors`, `ITrySuccessor`,
+`IRandomAccessSequence`, `IMutableRandomAccessSequence`, `ITreeTopology`/`IDagTopology`/`IGraphTopology`),
+their witnesses, and the operations hardwired 1:1 to one representation; `Algorithms/` holds the
+generic engines over a capability interface with genuine substitutability. `Heap`, `HashMap`,
+`DynamicArray`, `DisjointSet`, `CircularBuffer`, `ContiguousGroupBuffer` — and, one level removed,
+`Stack`, `Deque`, `Queue`, their bounded forms, `Set` and `MonotonicDeque` — are hardwired to exactly
+one concrete type, with no interface and no second implementation possible: `Heap.cs` only ever
+composes `HeapArray`, `Stack.cs` only ever composes `DynamicArray`. They aren't algorithms decoupled
+from a data structure; they *are* the data structure, with the bounds-checking layer split out (§5
+step 7). `ShortestPath`/`MergeSort`/`BinarySearch`/`Reduce`/`Fold` are generic over an interface with
+real substitutability — decoupled from any one representation, and free to run over a different one
+tomorrow.
 
-So they live in `DataStructures/`, beside their Storage (`DataStructures/Graphs/Dags/Trees/Heaps/Heap.cs` beside
-`HeapArray.cs`), or, for a type composing another structure, in a folder named for itself beside the
-type it composes (`DataStructures/Sequences/Deques/Stacks/` beside `Sequences/Arrays/`). The same holds for a structure's
-own walks: `InOrderTraversal` and `FindClosest` sit beside the binary tree they walk, and
-`HammingSearch` beside the Hamming graph, because each depends on nothing above tier 1.
+So the hardwired structures live in `DataStructures/`, beside their Storage
+(`DataStructures/Graphs/Dags/Trees/Heaps/Heap.cs` beside `HeapArray.cs`), or, for a type composing
+another structure, in a folder named for itself beside the type it composes
+(`DataStructures/Sequences/Deques/Stacks/` beside `Sequences/Arrays/`). The same holds for a
+structure's own walks: `InOrderTraversal` and `FindClosest` sit beside the binary tree they walk, and
+`HammingSearch` beside the Hamming graph, because each depends on nothing above tier 1. A linked list
+is the worked boundary: its node template, its configurations and the witnesses that read them live
+in `DataStructures/Sequences/Linked/` because the node identity is the structure's own, even though
+`LinkedSuccessors` witnesses the graph-tier `ITrySuccessor` capability — the forward link is a unary
+successor relation while the node template is a sequence identity (§13.6).
 
 Everything else that is Operations lives in `Algorithms/`: the types generic over a capability
 interface with real substitutability, and the algorithms that run over plain inputs with no
@@ -807,6 +822,12 @@ sequence being searched or sorted, wherever it was first written. `SearchRange` 
 are Operations-internal (their own doc comments say so), the same bucket §12.2 puts
 `SetVisitGuard` in, and they sit beside their algorithms in `Algorithms/Sequences/Searching/` and
 `Algorithms/Sequences/Sorting/`.
+
+A linked configuration is a rooted functional graph: its forward link is a unary successor relation
+and its node template is a sequence identity. The node template and its linked witnesses stay in
+`Sequences/Linked/` beside the node they read, even when a witness (such as `LinkedSuccessors`)
+answers the graph-tier `ITrySuccessor` contract; the folder names what the type is, not the shape a
+graph engine can also read from it.
 
 ### 13.7 What joins `Graphs/`, and `ICache`
 

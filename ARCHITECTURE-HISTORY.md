@@ -3841,6 +3841,24 @@ values unless that measures slower than making and unmaking moves. The foundatio
     timed benchmark run was performed for this extension; P5.3's A/A remains the phase measurement pass. No
     priority-1 experiment area from the review remains open.
 
+- **Program T: sequences as rooted functional graphs (the owner's review of 2026-12-21).** The
+  review asked whether the separation of sequences and graphs is fundamental and whether the
+  DataStructures/Algorithms split is a noun/verb metaphor, taking a linked list as the structure that
+  should satisfy both contracts. Five points were settled. A sequence is a derived concept, not a
+  sibling of a graph: a rooted functional graph with a unary partial successor relation and a
+  distinguished start. Unary arity is a capability, `ITrySuccessor<TVertex>`, not a topology tier;
+  acyclicity remains orthogonal and the Fenwick parent steps need both promises. No single
+  `ISequence` contract is added, since indexed and linked sequences share no operation. The
+  DataStructures/Algorithms split is a tier rule — capabilities and witnesses against generic
+  engines — and the reframe is recorded in §2, §13.5 and §13.6. Partial functional relations (the
+  linked forward link and the Fenwick parent step) are kept apart from the total `Permutation.Apply`;
+  only the partial pair shares `ITrySuccessor`, with `IParentStep` as its tree-tier acyclicity
+  refinement. The adapter never becomes the hot path: `LinkedSuccessors.TryNext` reads the node's
+  `Next` field directly, and the A/B must show it costs nothing within A/A variability or the adapter
+  reverts to the field path. Program T's items carry the implementation; T1 records the reframe, T2
+  introduces the contract and witnesses, T3 generalizes the parent-chain and cycle walks, T4 records
+  the linked identity in the concept index without moving folders, and T5 verifies and measures.
+
 Deferred by the owner: generalizing beyond what is exact, such as geometry on surfaces of varying
 curvature. This waits until the architecture is stable, and then happens only if it helps.
 
