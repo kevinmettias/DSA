@@ -1,4 +1,4 @@
-namespace DSAExperimentation.Domain.Mathematics.Computability;
+namespace DSAExperimentation.Domain.Mathematics.Category;
 
 /// <summary>One transition of a Turing machine: next state, written symbol and head move.</summary>
 /// <param name="NextState">The successor state.</param>

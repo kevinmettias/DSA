@@ -1,4 +1,4 @@
-namespace DSAExperimentation.Domain.Mathematics.Computability;
+namespace DSAExperimentation.Domain.Mathematics.Category;
 
 // A finite description machine for the computability law suite: a finite table of bitstring programs
 // and outputs, with Kolmogorov complexity as the shortest program length. The entropy side is U5's

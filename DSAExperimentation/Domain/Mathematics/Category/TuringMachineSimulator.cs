@@ -1,6 +1,6 @@
 using System.Text;
 
-namespace DSAExperimentation.Domain.Mathematics.Computability;
+namespace DSAExperimentation.Domain.Mathematics.Category;
 
 // Bounded single-tape simulation of an ITuringMachine: a dictionary-backed tape extending by blanks,
 // a head position, and one transition per step. Running stops when a halting state is reached or the

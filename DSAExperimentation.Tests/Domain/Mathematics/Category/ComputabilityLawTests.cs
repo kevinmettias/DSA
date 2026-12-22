@@ -1,7 +1,7 @@
 using DSAExperimentation.Domain.Mathematics.Relation;
-using DSAExperimentation.Domain.Mathematics.Computability;
+using DSAExperimentation.Domain.Mathematics.Category;
 
-namespace DSAExperimentation.Tests.Domain.Mathematics.Computability;
+namespace DSAExperimentation.Tests.Domain.Mathematics.Category;
 
 // A unary-increment Turing machine turns "111" into "1111" and halts in four steps; the recursion
 // theorem's fixed-point law is U9's ascending iteration on a small monotone functional; the
