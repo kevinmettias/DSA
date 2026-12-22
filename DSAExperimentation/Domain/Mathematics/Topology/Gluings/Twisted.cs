@@ -1,4 +1,4 @@
-namespace DSAExperimentation.Domain.Mathematics.Surfaces.Gluings;
+namespace DSAExperimentation.Domain.Mathematics.Topology.Gluings;
 
 // Edges glued the opposite way round: a step off one edge comes back in at the other, mirrored, as on
 // a Mobius strip or a Klein bottle. Along this axis it wraps as a straight gluing does; the mirror

@@ -1,9 +1,9 @@
 using DSAExperimentation.Domain.Mathematics.Lattices;
-using DSAExperimentation.Domain.Mathematics.Surfaces;
-using DSAExperimentation.Domain.Mathematics.Surfaces.Gluings;
+using DSAExperimentation.Domain.Mathematics.Topology;
+using DSAExperimentation.Domain.Mathematics.Topology.Gluings;
 using DSAExperimentation.DataStructures.Graphs.Grids;
 
-namespace DSAExperimentation.Tests.Domain.Mathematics.Surfaces;
+namespace DSAExperimentation.Tests.Domain.Mathematics.Topology;
 
 // Each surface is checked as the surface its name claims, from where its steps land and nothing else.
 // The cells, their edges and their corners make a cell complex once a step that lands on another cell

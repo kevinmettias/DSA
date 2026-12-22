@@ -1,4 +1,4 @@
-using DSAExperimentation.Domain.Mathematics.Surfaces;
+using DSAExperimentation.Domain.Mathematics.Topology;
 
 namespace DSAExperimentation.DataStructures.Graphs.Grids;
 

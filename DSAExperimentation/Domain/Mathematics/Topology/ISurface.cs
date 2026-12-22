@@ -1,4 +1,4 @@
-namespace DSAExperimentation.Domain.Mathematics.Surfaces;
+namespace DSAExperimentation.Domain.Mathematics.Topology;
 
 // The global shape of a board of rows and columns: where a cell stepped to lands, if anywhere. A grid
 // without defects is flat, so by Gauss-Bonnet the closed surfaces it can make are only those of Euler

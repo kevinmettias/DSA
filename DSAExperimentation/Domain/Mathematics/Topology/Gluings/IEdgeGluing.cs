@@ -1,4 +1,4 @@
-namespace DSAExperimentation.Domain.Mathematics.Surfaces.Gluings;
+namespace DSAExperimentation.Domain.Mathematics.Topology.Gluings;
 
 // A board's surface is a rectangle of cells with each pair of opposite edges either left open, as a
 // boundary a step cannot cross, or glued, so a step off one edge comes back in at the other. Gluing

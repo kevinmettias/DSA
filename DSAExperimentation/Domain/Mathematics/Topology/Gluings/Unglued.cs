@@ -1,4 +1,4 @@
-namespace DSAExperimentation.Domain.Mathematics.Surfaces.Gluings;
+namespace DSAExperimentation.Domain.Mathematics.Topology.Gluings;
 
 // Edges left open: a boundary. A coordinate lands only when it is already on the board, which one
 // unsigned comparison asks, since a negative coordinate reads as a very large unsigned one.

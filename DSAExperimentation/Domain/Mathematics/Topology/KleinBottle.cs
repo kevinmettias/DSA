@@ -1,6 +1,6 @@
-using DSAExperimentation.Domain.Mathematics.Surfaces.Gluings;
+using DSAExperimentation.Domain.Mathematics.Topology.Gluings;
 
-namespace DSAExperimentation.Domain.Mathematics.Surfaces;
+namespace DSAExperimentation.Domain.Mathematics.Topology;
 
 // The Mobius strip's sides glued the opposite way round, and its top and bottom glued straight: like
 // the torus no boundary and Euler characteristic 0, but a walker that goes once round the rows comes

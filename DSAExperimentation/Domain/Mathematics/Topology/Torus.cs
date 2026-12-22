@@ -1,6 +1,6 @@
-using DSAExperimentation.Domain.Mathematics.Surfaces.Gluings;
+using DSAExperimentation.Domain.Mathematics.Topology.Gluings;
 
-namespace DSAExperimentation.Domain.Mathematics.Surfaces;
+namespace DSAExperimentation.Domain.Mathematics.Topology;
 
 // Both pairs of edges glued: rows and columns run round, and nothing is a boundary.
 /// <summary>A board whose opposite edges are both joined, so rows and columns run round: a torus, no boundary.</summary>

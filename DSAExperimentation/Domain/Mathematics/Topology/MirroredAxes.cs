@@ -1,4 +1,4 @@
-namespace DSAExperimentation.Domain.Mathematics.Surfaces;
+namespace DSAExperimentation.Domain.Mathematics.Topology;
 
 // Which way a walker comes out reversed after crossing a twisted pair of edges. Crossing the twisted
 // left and right edges of a Mobius strip turns the board upside down for the walker: its rows run

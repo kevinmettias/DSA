@@ -1,6 +1,6 @@
-using DSAExperimentation.Domain.Mathematics.Surfaces.Gluings;
+using DSAExperimentation.Domain.Mathematics.Topology.Gluings;
 
-namespace DSAExperimentation.Domain.Mathematics.Surfaces;
+namespace DSAExperimentation.Domain.Mathematics.Topology;
 
 // One pair of edges glued, the left and right: the rows run round, and the top and bottom stay boundaries.
 /// <summary>A board whose left and right edges are joined, so a row runs round: a cylinder, two boundaries.</summary>

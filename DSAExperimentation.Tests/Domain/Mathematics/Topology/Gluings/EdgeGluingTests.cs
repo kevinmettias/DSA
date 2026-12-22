@@ -1,6 +1,6 @@
-using DSAExperimentation.Domain.Mathematics.Surfaces.Gluings;
+using DSAExperimentation.Domain.Mathematics.Topology.Gluings;
 
-namespace DSAExperimentation.Tests.Domain.Mathematics.Surfaces.Gluings;
+namespace DSAExperimentation.Tests.Domain.Mathematics.Topology.Gluings;
 
 // One pair of edges, each way it can be joined: left open, a coordinate past an edge falls off; glued
 // straight, it comes back in at the other edge, as many times round as the step is long.

@@ -1,6 +1,6 @@
-using DSAExperimentation.Domain.Mathematics.Surfaces.Gluings;
+using DSAExperimentation.Domain.Mathematics.Topology.Gluings;
 
-namespace DSAExperimentation.Domain.Mathematics.Surfaces;
+namespace DSAExperimentation.Domain.Mathematics.Topology;
 
 // The board LeetCode's grids are: no edge glued, every edge a boundary.
 /// <summary>A board with every edge a boundary, as LeetCode's grids are: a disk, Euler characteristic 1.</summary>

@@ -1,6 +1,6 @@
-using DSAExperimentation.Domain.Mathematics.Surfaces.Gluings;
+using DSAExperimentation.Domain.Mathematics.Topology.Gluings;
 
-namespace DSAExperimentation.Domain.Mathematics.Surfaces;
+namespace DSAExperimentation.Domain.Mathematics.Topology;
 
 // A rectangle with each pair of opposite edges glued its own way: TRows says what the top and bottom
 // edges do, along the rows, and TCols what the left and right edges do, along the columns. The

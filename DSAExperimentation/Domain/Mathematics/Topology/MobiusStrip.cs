@@ -1,6 +1,6 @@
-using DSAExperimentation.Domain.Mathematics.Surfaces.Gluings;
+using DSAExperimentation.Domain.Mathematics.Topology.Gluings;
 
-namespace DSAExperimentation.Domain.Mathematics.Surfaces;
+namespace DSAExperimentation.Domain.Mathematics.Topology;
 
 // One pair of edges glued the opposite way round, the left and right: off the right edge, row r comes
 // back in at the left as row rows - 1 - r. Its two long edges join into one boundary circle.

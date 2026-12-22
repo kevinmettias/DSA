@@ -1,4 +1,4 @@
-namespace DSAExperimentation.Domain.Mathematics.Surfaces.Gluings;
+namespace DSAExperimentation.Domain.Mathematics.Topology.Gluings;
 
 // Edges glued the same way round: a step off one edge comes back in at the other, as on a cylinder
 // or a torus. Every coordinate lands, at its floor remainder by the extent, and the floor quotient
