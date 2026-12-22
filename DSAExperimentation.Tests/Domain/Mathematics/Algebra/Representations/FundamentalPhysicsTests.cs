@@ -1,10 +1,10 @@
 using System.Numerics;
 using DSAExperimentation.Domain.Mathematics.Algebra.Groups;
 using DSAExperimentation.Domain.Mathematics.Algebra.Rings;
-using DSAExperimentation.Domain.Science.Physics;
+using DSAExperimentation.Domain.Mathematics.Algebra.Representations;
 using DSAExperimentation.Tests.Domain.Mathematics.Algebra.Homology.Fixtures;
 
-namespace DSAExperimentation.Tests.Domain.Science.Physics;
+namespace DSAExperimentation.Tests.Domain.Mathematics.Algebra.Representations;
 
 // Quantum mechanics: Pauli matrices square to I and anticommute, the Born rule gives uniform
 // outcomes for |+>, and qubit vectors satisfy the C² vector-space laws. General relativity: the

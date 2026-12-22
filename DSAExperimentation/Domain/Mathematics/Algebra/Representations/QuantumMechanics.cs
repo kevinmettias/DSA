@@ -1,7 +1,7 @@
 using System.Numerics;
 using DSAExperimentation.Domain.Mathematics.Algebra.Modules;
 
-namespace DSAExperimentation.Domain.Science.Physics;
+namespace DSAExperimentation.Domain.Mathematics.Algebra.Representations;
 
 /// <summary>The complex number field as a scalar witness for qubit vector spaces.</summary>
 public readonly struct ComplexField : DSAExperimentation.Domain.Mathematics.Algebra.Rings.IField<Complex>

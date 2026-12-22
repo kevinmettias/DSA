@@ -1,6 +1,6 @@
 using DSAExperimentation.Domain.Mathematics.Topology;
 
-namespace DSAExperimentation.Domain.Science.Physics;
+namespace DSAExperimentation.Domain.Mathematics.Algebra.Representations;
 
 /// <summary>The static 2+1-dimensional Lorentzian sphere spacetime metric -dt² + R²(dθ² + sin²θ dφ²).</summary>
 /// <param name="radius">The positive sphere radius.</param>
