@@ -32018,6 +32018,97 @@
       "source": "declaration: implemented interface"
     },
     {
+      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Rings.MultiplicativeCommutativeMonoid\u00602",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.ICommutativeMonoid\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Rings.MultiplicativeCommutativeMonoid\u00602",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.IMonoid\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Rings.MultiplicativeCommutativeMonoid\u00602",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.ISemigroup\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Rings.MultiplicativeCommutativeMonoid\u00602",
+      "kind": "requires",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Rings.ICommutativeRing\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Rings.MultiplicativeGroup\u00602",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.IAbelianGroup\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Rings.MultiplicativeGroup\u00602",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.IGroup\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Rings.MultiplicativeGroup\u00602",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.ICommutativeMonoid\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Rings.MultiplicativeGroup\u00602",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.IMonoid\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Rings.MultiplicativeGroup\u00602",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.ISemigroup\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Rings.MultiplicativeGroup\u00602",
+      "kind": "requires",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Rings.IField\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Rings.MultiplicativeMonoid\u00602",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.IMonoid\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Rings.MultiplicativeMonoid\u00602",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.ISemigroup\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Rings.MultiplicativeMonoid\u00602",
+      "kind": "requires",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Rings.IRing\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
       "from": "DSAExperimentation.Domain.Mathematics.Algebra.Rings.PrimeField\u00601",
       "kind": "implements",
       "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.IAbelianGroup\u00601",
@@ -32746,9 +32837,30 @@
       "source": "declaration: implemented interface"
     },
     {
+      "from": "DSAExperimentation.Domain.Mathematics.ModelTheory.IInstitution\u00605",
+      "kind": "requires",
+      "to": "DSAExperimentation.Domain.Mathematics.Categories.ICategory\u00602",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
       "from": "DSAExperimentation.Domain.Mathematics.ModelTheory.NotFormula",
       "kind": "implements",
       "to": "DSAExperimentation.Domain.Mathematics.ModelTheory.IFormula",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.ModelTheory.PropositionalInstitution",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.ModelTheory.IInstitution\u00605",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.ModelTheory.PropositionalSignatureCategory",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Categories.ICategory\u00602",
       "evidence": "Declared",
       "source": "declaration: implemented interface"
     },
