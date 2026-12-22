@@ -284,13 +284,24 @@ internal static class ProblemPages
 
         text.Append("## Problems").Append(LearningConstants.LineFeed).Append(LearningConstants.LineFeed);
 
-        foreach (var problem in problems)
+        foreach (var group in problems
+            .Select(problem => (Problem: problem, Slug: ConceptApplications.SlugOf(problem)))
+            .Select(entry => (entry.Problem, entry.Slug, Title: LeetCodeCatalog.Question(entry.Slug).Title))
+            .GroupBy(entry => InitialOf(entry.Title))
+            .OrderBy(group => group.Key, StringComparer.Ordinal))
         {
-            var slug = ConceptApplications.SlugOf(problem);
+            text.Append("### ").Append(group.Key).Append(LearningConstants.LineFeed).Append(LearningConstants.LineFeed);
 
-            text.Append("- [").Append(LeetCodeCatalog.Question(slug).Title).Append("](")
-                .Append(Path.GetFileName(RelativePathOf(problem))).Append(") (`").Append(slug).Append("`)");
-            AppendConceptsTaken(text, problem);
+            foreach (var entry in group
+                .OrderBy(entry => entry.Title, StringComparer.OrdinalIgnoreCase)
+                .ThenBy(entry => entry.Slug, StringComparer.Ordinal))
+            {
+                text.Append("- [").Append(entry.Title).Append("](")
+                    .Append(Path.GetFileName(RelativePathOf(entry.Problem))).Append(") (`").Append(entry.Slug).Append("`)");
+                AppendConceptsTaken(text, entry.Problem);
+                text.Append(LearningConstants.LineFeed);
+            }
+
             text.Append(LearningConstants.LineFeed);
         }
 
@@ -300,6 +311,19 @@ internal static class ProblemPages
             .Append(LearningConstants.LineFeed);
 
         return text.ToString();
+    }
+
+    private static string InitialOf(string title)
+    {
+        var trimmed = title.TrimStart();
+
+        if (trimmed.Length == 0)
+        {
+            return "#";
+        }
+
+        var first = char.ToUpperInvariant(trimmed[0]);
+        return char.IsLetter(first) ? first.ToString() : "#";
     }
 
     // The index's primary direction: each shared computation stated once, then the problems that

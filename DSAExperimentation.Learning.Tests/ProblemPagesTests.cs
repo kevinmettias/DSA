@@ -765,6 +765,16 @@ public sealed partial class ProblemPagesTests
     }
 
     [Fact]
+    public void TheProblemReadme_GroupsProblemsByInitialLetter()
+    {
+        var content = Pages.Value.Single(page => page.RelativePath == ProblemPages.ReadmePath).Content;
+
+        Assert.Contains("### A\n\n- [", content, StringComparison.Ordinal);
+        Assert.Contains("### Z\n\n- [", content, StringComparison.Ordinal);
+        Assert.True(content.IndexOf("### A\n", StringComparison.Ordinal) < content.IndexOf("### B\n", StringComparison.Ordinal));
+    }
+
+    [Fact]
     public void TheProblemReadme_LinksEveryProblemPage()
     {
         var content = Pages.Value.Single(page => page.RelativePath == ProblemPages.ReadmePath).Content;

@@ -1344,11 +1344,16 @@ Computational model: [Two-largest blocking-bound gain](../Concepts/TwoLargestBou
 
 ## Problems
 
+### #
+
 - [01 Matrix](01-matrix.md) (`01-matrix`) · takes [Frontier exploration](../Concepts/FrontierExploration.md) / Level order
 - [132 Pattern](132-pattern.md) (`132-pattern`) · takes [Candidate dominance](../Concepts/CandidateDominance.md) / Next-greater resolution
 - [3Sum](3sum.md) (`3sum`) · takes [Sorted two-pointer convergence](../Concepts/SortedTwoPointer.md) / Sorted two-pointer convergence
 - [3Sum Closest](3sum-closest.md) (`3sum-closest`) · takes [Sorted two-pointer convergence](../Concepts/SortedTwoPointer.md) / Sorted two-pointer convergence
 - [3Sum With Multiplicity](3sum-with-multiplicity.md) (`3sum-with-multiplicity`) · takes [Sorted two-pointer convergence](../Concepts/SortedTwoPointer.md) / Sorted two-pointer convergence
+
+### A
+
 - [Accounts Merge](accounts-merge.md) (`accounts-merge`) · takes [Equivalence partition](../Concepts/PartitionMaintenance.md) / Keyed identities
 - [Add Binary](add-binary.md) (`add-binary`) · takes [Bounded integer arithmetic](../Concepts/BoundedIntegerArithmetic.md) / Digit carry addition
 - [Add Digits](add-digits.md) (`add-digits`) · takes [Bounded integer arithmetic](../Concepts/BoundedIntegerArithmetic.md) / Digital-root reduction
@@ -1370,6 +1375,9 @@ Computational model: [Two-largest blocking-bound gain](../Concepts/TwoLargestBou
 - [Assign Cookies](assign-cookies.md) (`assign-cookies`) · takes [Sorted greedy selection](../Concepts/SortedGreedySelection.md) / Sorted pairing greedy
 - [Asteroid Collision](asteroid-collision.md) (`asteroid-collision`) · takes [Stack collision resolution](../Concepts/StackCollisionResolution.md) / Stack collision resolution
 - [Available Captures for Rook](available-captures-for-rook.md) (`available-captures-for-rook`) · takes [Grid traversal](../Concepts/GridTraversal.md) / Rook direction capture scan
+
+### B
+
 - [Backspace String Compare](backspace-string-compare.md) (`backspace-string-compare`) · takes [Character-sequence scanning](../Concepts/CharacterSequenceScanning.md) / Backspace replay comparison
 - [Balance a Binary Search Tree](balance-a-binary-search-tree.md) (`balance-a-binary-search-tree`) · takes [Binary-tree fold](../Concepts/BinaryTreeFold.md) / Traversal reconstruction
 - [Balanced Binary Tree](balanced-binary-tree.md) (`balanced-binary-tree`) · takes [Binary-tree fold](../Concepts/BinaryTreeFold.md) / Balanced verdict
@@ -1400,6 +1408,10 @@ Computational model: [Two-largest blocking-bound gain](../Concepts/TwoLargestBou
 - [Bricks Falling When Hit](bricks-falling-when-hit.md) (`bricks-falling-when-hit`) · takes [Equivalence partition](../Concepts/PartitionMaintenance.md) / Dense identities
 - [Build a Matrix With Conditions](build-a-matrix-with-conditions.md) (`build-a-matrix-with-conditions`) · takes [Frontier exploration](../Concepts/FrontierExploration.md) / Level order
 - [Burst Balloons](burst-balloons.md) (`burst-balloons`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
+
+### C
+
+- [ Check if There Is a Valid Parentheses String Path](check-if-there-is-a-valid-parentheses-string-path.md) (`check-if-there-is-a-valid-parentheses-string-path`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Calculate Amount Paid in Taxes](calculate-amount-paid-in-taxes.md) (`calculate-amount-paid-in-taxes`) · takes [Bounded integer arithmetic](../Concepts/BoundedIntegerArithmetic.md) / Bracket progressive tax sum
 - [Camelcase Matching](camelcase-matching.md) (`camelcase-matching`) · takes [Character-sequence scanning](../Concepts/CharacterSequenceScanning.md) / Camel-case subsequence match
 - [Can I Win](can-i-win.md) (`can-i-win`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
@@ -1420,7 +1432,6 @@ Computational model: [Two-largest blocking-bound gain](../Concepts/TwoLargestBou
 - [Check If It Is a Straight Line](check-if-it-is-a-straight-line.md) (`check-if-it-is-a-straight-line`) · takes [Geometric computation](../Concepts/GeometricComputation.md) / Cross-product collinearity check
 - [Check if Point Is Reachable](check-if-point-is-reachable.md) (`check-if-point-is-reachable`) · takes [Frontier exploration](../Concepts/FrontierExploration.md) / Level order
 - [Check if the Rectangle Corner Is Reachable](check-if-the-rectangle-corner-is-reachable.md) (`check-if-the-rectangle-corner-is-reachable`) · takes [Equivalence partition](../Concepts/PartitionMaintenance.md) / Dense identities
-- [ Check if There Is a Valid Parentheses String Path](check-if-there-is-a-valid-parentheses-string-path.md) (`check-if-there-is-a-valid-parentheses-string-path`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Check if There is a Valid Path in a Grid](check-if-there-is-a-valid-path-in-a-grid.md) (`check-if-there-is-a-valid-path-in-a-grid`) · takes [Frontier exploration](../Concepts/FrontierExploration.md) / Depth order
 - [Check Knight Tour Configuration](check-knight-tour-configuration.md) (`check-knight-tour-configuration`) · takes [Grid traversal](../Concepts/GridTraversal.md) / Knight-move grid validation
 - [Checking Existence of Edge Length Limited Paths](checking-existence-of-edge-length-limited-paths.md) (`checking-existence-of-edge-length-limited-paths`) · takes [Equivalence partition](../Concepts/PartitionMaintenance.md) / Dense identities
@@ -1540,6 +1551,9 @@ Computational model: [Two-largest blocking-bound gain](../Concepts/TwoLargestBou
 - [Critical Connections in a Network](critical-connections-in-a-network.md) (`critical-connections-in-a-network`) · takes [Frontier exploration](../Concepts/FrontierExploration.md) / Depth order
 - [Cycle Length Queries in a Tree](cycle-length-queries-in-a-tree.md) (`cycle-length-queries-in-a-tree`) · takes [Tree fold](../Concepts/TreeFold.md) / Heap-parent index walk
 - [Cyclically Rotating a Grid](cyclically-rotating-a-grid.md) (`cyclically-rotating-a-grid`) · takes [Grid traversal](../Concepts/GridTraversal.md) / Concentric-ring rotation
+
+### D
+
 - [Daily Temperatures](daily-temperatures.md) (`daily-temperatures`) · takes [Candidate dominance](../Concepts/CandidateDominance.md) / Next-greater resolution
 - [Data Stream as Disjoint Intervals](data-stream-as-disjoint-intervals.md) (`data-stream-as-disjoint-intervals`) · takes [Ordered set](../Concepts/OrderedSet.md) / Nearest value
 - [Decode String](decode-string.md) (`decode-string`) · takes [Tree fold](../Concepts/TreeFold.md) / Nested-scope expansion
@@ -1601,6 +1615,9 @@ Computational model: [Two-largest blocking-bound gain](../Concepts/TwoLargestBou
 - [Divisor Game](divisor-game.md) (`divisor-game`) · takes [Impartial game value](../Concepts/ImpartialGameValue.md) / Grundy zero test; [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Dota2 Senate](dota2-senate.md) (`dota2-senate`) · takes [State-machine simulation](../Concepts/StateMachineSimulation.md) / Circular ban queue
 - [Double a Number Represented as a Linked List](double-a-number-represented-as-a-linked-list.md) (`double-a-number-represented-as-a-linked-list`) · takes [Bounded integer arithmetic](../Concepts/BoundedIntegerArithmetic.md) / Digit carry addition
+
+### E
+
 - [Edit Distance](edit-distance.md) (`edit-distance`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Elevator Requests I](elevator-requests-i.md) (`elevator-requests-i`) · takes [Linear sequence scan](../Concepts/LinearSequenceScan.md) / Consecutive-distance accumulation
 - [Elimination Game](elimination-game.md) (`elimination-game`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Halving-run shrink
@@ -1613,6 +1630,9 @@ Computational model: [Two-largest blocking-bound gain](../Concepts/TwoLargestBou
 - [Exam Room](exam-room.md) (`exam-room`) · takes [Ordered set](../Concepts/OrderedSet.md) / Nearest value
 - [Expression Add Operators](expression-add-operators.md) (`expression-add-operators`) · takes [Backtracking search](../Concepts/BacktrackingSearch.md) / Every solution
 - [Extra Characters in a String](extra-characters-in-a-string.md) (`extra-characters-in-a-string`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states; [Prefix key index](../Concepts/PrefixKeyIndex.md) / Packed slots
+
+### F
+
 - [Fair Distribution of Cookies](fair-distribution-of-cookies.md) (`fair-distribution-of-cookies`) · takes [Backtracking search](../Concepts/BacktrackingSearch.md) / Every solution
 - [Falling Squares](falling-squares.md) (`falling-squares`) · takes [Range aggregation](../Concepts/RangeAggregation.md) / Hierarchical halving
 - [Fancy Sequence](fancy-sequence.md) (`fancy-sequence`) · takes [Range aggregation](../Concepts/RangeAggregation.md) / Hierarchical halving
@@ -1709,6 +1729,9 @@ Computational model: [Two-largest blocking-bound gain](../Concepts/TwoLargestBou
 - [Fruit Into Baskets](fruit-into-baskets.md) (`fruit-into-baskets`) · takes [Sliding-window maintenance](../Concepts/SlidingWindowMaintenance.md) / Longest window
 - [Fruits Into Baskets II](fruits-into-baskets-ii.md) (`fruits-into-baskets-ii`) · takes [Ordered set](../Concepts/OrderedSet.md) / Indexed capacity scan
 - [Fruits Into Baskets III](fruits-into-baskets-iii.md) (`fruits-into-baskets-iii`) · takes [Range aggregation](../Concepts/RangeAggregation.md) / Hierarchical halving
+
+### G
+
 - [Game of Life](game-of-life.md) (`game-of-life`) · takes [Grid traversal](../Concepts/GridTraversal.md) / Neighbourhood state update
 - [Gas Station](gas-station.md) (`gas-station`) · takes [Running prefix accumulation](../Concepts/PrefixAccumulation.md) / Surplus-reset scan
 - [GCD Sort of an Array](gcd-sort-of-an-array.md) (`gcd-sort-of-an-array`) · takes [Equivalence partition](../Concepts/PartitionMaintenance.md) / Dense identities
@@ -1723,6 +1746,9 @@ Computational model: [Two-largest blocking-bound gain](../Concepts/TwoLargestBou
 - [Guess Number Higher or Lower](guess-number-higher-or-lower.md) (`guess-number-higher-or-lower`) · takes [Monotone boundary search](../Concepts/MonotoneBoundarySearch.md) / Implicit numeric range
 - [Guess Number Higher or Lower II](guess-number-higher-or-lower-ii.md) (`guess-number-higher-or-lower-ii`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Guess the Word](guess-the-word.md) (`guess-the-word`) · takes [Adversarial search](../Concepts/AdversarialSearch.md) / Candidate-pool elimination
+
+### H
+
 - [H-Index](h-index.md) (`h-index`) · takes [Comparison sorting](../Concepts/ComparisonSorting.md) / Sorted threshold boundary
 - [Hand of Straights](hand-of-straights.md) (`hand-of-straights`) · takes [Ordered set](../Concepts/OrderedSet.md) / Ordered run consumption
 - [Handling Sum Queries After Update](handling-sum-queries-after-update.md) (`handling-sum-queries-after-update`) · takes [Range aggregation](../Concepts/RangeAggregation.md) / Hierarchical halving
@@ -1734,6 +1760,9 @@ Computational model: [Two-largest blocking-bound gain](../Concepts/TwoLargestBou
 - [House Robber IV](house-robber-iv.md) (`house-robber-iv`) · takes [Monotone boundary search](../Concepts/MonotoneBoundarySearch.md) / Computed feasibility
 - [House Robber V](house-robber-v.md) (`house-robber-v`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [How Many Numbers Are Smaller Than the Current Number](how-many-numbers-are-smaller-than-the-current-number.md) (`how-many-numbers-are-smaller-than-the-current-number`) · takes [Monotone boundary search](../Concepts/MonotoneBoundarySearch.md) / Explicit sorted sequence
+
+### I
+
 - [Implement Magic Dictionary](implement-magic-dictionary.md) (`implement-magic-dictionary`) · takes [Prefix key index](../Concepts/PrefixKeyIndex.md) / Packed slots
 - [Implement Queue using Stacks](implement-queue-using-stacks.md) (`implement-queue-using-stacks`) · takes [Stateful data-structure operations](../Concepts/StatefulDataStructure.md) / Two-stack queue operations
 - [Implement Rand10() Using Rand7()](implement-rand10-using-rand7.md) (`implement-rand10-using-rand7`) · takes [Randomized sampling](../Concepts/RandomizedSampling.md) / Rejection-sampling uniform range
@@ -1759,6 +1788,9 @@ Computational model: [Two-largest blocking-bound gain](../Concepts/TwoLargestBou
 - [Is Graph Bipartite?](is-graph-bipartite.md) (`is-graph-bipartite`) · takes [Frontier exploration](../Concepts/FrontierExploration.md) / Depth order
 - [Isomorphic Strings](isomorphic-strings.md) (`isomorphic-strings`) · takes [Character-sequence scanning](../Concepts/CharacterSequenceScanning.md) / Bijective character mapping
 - [Iterator for Combination](iterator-for-combination.md) (`iterator-for-combination`) · takes [Backtracking search](../Concepts/BacktrackingSearch.md) / Every solution
+
+### J
+
 - [Jump Game](jump-game.md) (`jump-game`) · takes [Frontier exploration](../Concepts/FrontierExploration.md) / Furthest-reach bound
 - [Jump Game II](jump-game-ii.md) (`jump-game-ii`) · takes [Frontier exploration](../Concepts/FrontierExploration.md) / Level order
 - [Jump Game III](jump-game-iii.md) (`jump-game-iii`) · takes [Frontier exploration](../Concepts/FrontierExploration.md) / Depth order
@@ -1767,6 +1799,9 @@ Computational model: [Two-largest blocking-bound gain](../Concepts/TwoLargestBou
 - [Jump Game V](jump-game-v.md) (`jump-game-v`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Jump Game VI](jump-game-vi.md) (`jump-game-vi`) · takes [Candidate dominance](../Concepts/CandidateDominance.md) / Window maximum
 - [Jump Game VII](jump-game-vii.md) (`jump-game-vii`) · takes [Frontier exploration](../Concepts/FrontierExploration.md) / Level order
+
+### K
+
 - [K Closest Points to Origin](k-closest-points-to-origin.md) (`k-closest-points-to-origin`) · takes [Priority queue](../Concepts/PriorityQueue.md) / Bounded selection
 - [K Divisible Elements Subarrays](k-divisible-elements-subarrays.md) (`k-divisible-elements-subarrays`) · takes [Hash-backed lookup](../Concepts/HashBackedLookup.md) / Subarray signature set
 - [K-th Smallest in Lexicographical Order](k-th-smallest-in-lexicographical-order.md) (`k-th-smallest-in-lexicographical-order`) · takes [Frontier exploration](../Concepts/FrontierExploration.md) / Depth order
@@ -1779,6 +1814,9 @@ Computational model: [Two-largest blocking-bound gain](../Concepts/TwoLargestBou
 - [Kth Smallest Element in a BST](kth-smallest-element-in-a-bst.md) (`kth-smallest-element-in-a-bst`) · takes [Binary-tree fold](../Concepts/BinaryTreeFold.md) / BST order bounds
 - [Kth Smallest Instructions](kth-smallest-instructions.md) (`kth-smallest-instructions`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Kth Smallest Path XOR Sum](kth-smallest-path-xor-sum.md) (`kth-smallest-path-xor-sum`) · takes [Tree fold](../Concepts/TreeFold.md) / Root-path XOR projection
+
+### L
+
 - [Largest Color Value in a Directed Graph](largest-color-value-in-a-directed-graph.md) (`largest-color-value-in-a-directed-graph`) · takes [Frontier exploration](../Concepts/FrontierExploration.md) / Level order
 - [Largest Component Size by Common Factor](largest-component-size-by-common-factor.md) (`largest-component-size-by-common-factor`) · takes [Equivalence partition](../Concepts/PartitionMaintenance.md) / Dense identities
 - [Largest Perimeter Triangle](largest-perimeter-triangle.md) (`largest-perimeter-triangle`) · takes [Geometric computation](../Concepts/GeometricComputation.md) / Sorted triangle triple scan
@@ -1838,6 +1876,9 @@ Computational model: [Two-largest blocking-bound gain](../Concepts/TwoLargestBou
 - [Lowest Common Ancestor of a Binary Search Tree](lowest-common-ancestor-of-a-binary-search-tree.md) (`lowest-common-ancestor-of-a-binary-search-tree`) · takes [Binary-tree fold](../Concepts/BinaryTreeFold.md) / BST order bounds
 - [Lowest Common Ancestor of a Binary Tree](lowest-common-ancestor-of-a-binary-tree.md) (`lowest-common-ancestor-of-a-binary-tree`) · takes [Binary-tree fold](../Concepts/BinaryTreeFold.md) / Branching ancestor
 - [LRU Cache](lru-cache.md) (`lru-cache`) · takes [Ordered set](../Concepts/OrderedSet.md) / Eviction order
+
+### M
+
 - [Majority Element](majority-element.md) (`majority-element`) · takes [Pair cancellation](../Concepts/PairCancellation.md) / Pair cancellation
 - [Majority Element II](majority-element-ii.md) (`majority-element-ii`) · takes [Pair cancellation](../Concepts/PairCancellation.md) / Pair cancellation
 - [Make Array Elements Equal to Zero](make-array-elements-equal-to-zero.md) (`make-array-elements-equal-to-zero`) · takes [Running prefix accumulation](../Concepts/PrefixAccumulation.md) / Balance-split scan
@@ -2057,6 +2098,9 @@ Computational model: [Two-largest blocking-bound gain](../Concepts/TwoLargestBou
 - [My Calendar I](my-calendar-i.md) (`my-calendar-i`) · takes [Ordered set](../Concepts/OrderedSet.md) / Nearest value
 - [My Calendar II](my-calendar-ii.md) (`my-calendar-ii`) · takes [Ordered set](../Concepts/OrderedSet.md) / Nearest value
 - [My Calendar III](my-calendar-iii.md) (`my-calendar-iii`) · takes [Stateful data-structure operations](../Concepts/StatefulDataStructure.md) / Event-sweep delta totals
+
+### N
+
 - [N-Queens](n-queens.md) (`n-queens`) · takes [Backtracking search](../Concepts/BacktrackingSearch.md) / Every solution; [Exact cover search](../Concepts/ExactCoverSearch.md) / Every cover
 - [N-Queens II](n-queens-ii.md) (`n-queens-ii`) · takes [Backtracking search](../Concepts/BacktrackingSearch.md) / Every solution; [Exact cover search](../Concepts/ExactCoverSearch.md) / Every cover
 - [N-Repeated Element in Size 2N Array](n-repeated-element-in-size-2n-array.md) (`n-repeated-element-in-size-2n-array`) · takes [Hash-backed lookup](../Concepts/HashBackedLookup.md) / Hash membership probe
@@ -2116,6 +2160,9 @@ Computational model: [Two-largest blocking-bound gain](../Concepts/TwoLargestBou
 - [Number Of Ways To Reconstruct A Tree](number-of-ways-to-reconstruct-a-tree.md) (`number-of-ways-to-reconstruct-a-tree`) · takes [Tree fold](../Concepts/TreeFold.md) / Ancestor relation validation
 - [Number of Ways to Reorder Array to Get Same BST](number-of-ways-to-reorder-array-to-get-same-bst.md) (`number-of-ways-to-reorder-array-to-get-same-bst`) · takes [Tree fold](../Concepts/TreeFold.md) / Subtree ordering count
 - [Number of Ways to Wear Different Hats to Each Other](number-of-ways-to-wear-different-hats-to-each-other.md) (`number-of-ways-to-wear-different-hats-to-each-other`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
+
+### O
+
 - [Odd Even Jump](odd-even-jump.md) (`odd-even-jump`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dense states
 - [Odd Even Linked List](odd-even-linked-list.md) (`odd-even-linked-list`) · takes [Linked-list traversal](../Concepts/LinkedListTraversal.md) / Pointer stable grouping
 - [Online Election](online-election.md) (`online-election`) · takes [Monotone boundary search](../Concepts/MonotoneBoundarySearch.md) / Explicit sorted sequence
@@ -2124,6 +2171,9 @@ Computational model: [Two-largest blocking-bound gain](../Concepts/TwoLargestBou
 - [Open the Lock](open-the-lock.md) (`open-the-lock`) · takes [Frontier exploration](../Concepts/FrontierExploration.md) / Level order
 - [Operations on Tree](operations-on-tree.md) (`operations-on-tree`) · takes [Frontier exploration](../Concepts/FrontierExploration.md) / Depth order
 - [Orderly Queue](orderly-queue.md) (`orderly-queue`) · takes [Suffix text index](../Concepts/SuffixTextIndex.md) / Sorted suffixes
+
+### P
+
 - [Pacific Atlantic Water Flow](pacific-atlantic-water-flow.md) (`pacific-atlantic-water-flow`) · takes [Frontier exploration](../Concepts/FrontierExploration.md) / Level order
 - [Painting a Grid With Three Different Colors](painting-a-grid-with-three-different-colors.md) (`painting-a-grid-with-three-different-colors`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Palindrome Linked List](palindrome-linked-list.md) (`palindrome-linked-list`) · takes [Linked-list traversal](../Concepts/LinkedListTraversal.md) / Mirror-pointer scan
@@ -2168,11 +2218,11 @@ Computational model: [Two-largest blocking-bound gain](../Concepts/TwoLargestBou
 - [Populating Next Right Pointers in Each Node](populating-next-right-pointers-in-each-node.md) (`populating-next-right-pointers-in-each-node`) · takes [Binary-tree fold](../Concepts/BinaryTreeFold.md) / Level projection
 - [Populating Next Right Pointers in Each Node II](populating-next-right-pointers-in-each-node-ii.md) (`populating-next-right-pointers-in-each-node-ii`) · takes [Binary-tree fold](../Concepts/BinaryTreeFold.md) / Level projection
 - [Possible Bipartition](possible-bipartition.md) (`possible-bipartition`) · takes [Frontier exploration](../Concepts/FrontierExploration.md) / Depth order
+- [Pow(x, n)](powx-n.md) (`powx-n`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Exponentiation by squaring
 - [Power Grid Maintenance](power-grid-maintenance.md) (`power-grid-maintenance`) · takes [Equivalence partition](../Concepts/PartitionMaintenance.md) / Dense identities; [Priority queue](../Concepts/PriorityQueue.md) / Lazy removal
 - [Power of Four](power-of-four.md) (`power-of-four`) · takes [Bounded integer arithmetic](../Concepts/BoundedIntegerArithmetic.md) / Base-division predicate
 - [Power of Three](power-of-three.md) (`power-of-three`) · takes [Bounded integer arithmetic](../Concepts/BoundedIntegerArithmetic.md) / Base-division predicate
 - [Power of Two](power-of-two.md) (`power-of-two`) · takes [Bounded integer arithmetic](../Concepts/BoundedIntegerArithmetic.md) / Bit-pattern power check
-- [Pow(x, n)](powx-n.md) (`powx-n`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Exponentiation by squaring
 - [Predict the Winner](predict-the-winner.md) (`predict-the-winner`) · takes [Adversarial search](../Concepts/AdversarialSearch.md) / Exhaustive value; [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Prefix and Suffix Search](prefix-and-suffix-search.md) (`prefix-and-suffix-search`) · takes [Hash-backed lookup](../Concepts/HashBackedLookup.md) / Prefix-suffix pair index
 - [Prime Arrangements](prime-arrangements.md) (`prime-arrangements`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Ascending tabulation
@@ -2186,11 +2236,17 @@ Computational model: [Two-largest blocking-bound gain](../Concepts/TwoLargestBou
 - [Product of the Last K Numbers](product-of-the-last-k-numbers.md) (`product-of-the-last-k-numbers`) · takes [Running prefix accumulation](../Concepts/PrefixAccumulation.md) / Prefix totals
 - [Projection Area of 3D Shapes](projection-area-of-3d-shapes.md) (`projection-area-of-3d-shapes`) · takes [Grid traversal](../Concepts/GridTraversal.md) / Orthogonal projection sum
 - [Properties Graph](properties-graph.md) (`properties-graph`) · takes [Equivalence partition](../Concepts/PartitionMaintenance.md) / Dense identities
+
+### Q
+
 - [Queens That Can Attack the King](queens-that-can-attack-the-king.md) (`queens-that-can-attack-the-king`) · takes [Geometric computation](../Concepts/GeometricComputation.md) / Directional queen reach
 - [Queries on a Permutation With Key](queries-on-a-permutation-with-key.md) (`queries-on-a-permutation-with-key`) · takes [Stateful data-structure operations](../Concepts/StatefulDataStructure.md) / Move-to-front list
 - [Queries on Number of Points Inside a Circle](queries-on-number-of-points-inside-a-circle.md) (`queries-on-number-of-points-inside-a-circle`) · takes [Monotone boundary search](../Concepts/MonotoneBoundarySearch.md) / Explicit sorted sequence
 - [Query Kth Smallest Trimmed Number](query-kth-smallest-trimmed-number.md) (`query-kth-smallest-trimmed-number`) · takes [Comparison sorting](../Concepts/ComparisonSorting.md) / Trimmed suffix ranking
 - [Queue Reconstruction by Height](queue-reconstruction-by-height.md) (`queue-reconstruction-by-height`) · takes [Ordered set](../Concepts/OrderedSet.md) / Rank insertion
+
+### R
+
 - [Race Car](race-car.md) (`race-car`) · takes [Frontier exploration](../Concepts/FrontierExploration.md) / Level order
 - [Random Flip Matrix](random-flip-matrix.md) (`random-flip-matrix`) · takes [Randomized sampling](../Concepts/RandomizedSampling.md) / Swap-remove grid flip
 - [Random Pick Index](random-pick-index.md) (`random-pick-index`) · takes [Randomized sampling](../Concepts/RandomizedSampling.md) / Reservoir sampling pick
@@ -2200,9 +2256,9 @@ Computational model: [Two-largest blocking-bound gain](../Concepts/TwoLargestBou
 - [Range Frequency Queries](range-frequency-queries.md) (`range-frequency-queries`) · takes [Monotone boundary search](../Concepts/MonotoneBoundarySearch.md) / Explicit sorted sequence
 - [Range Module](range-module.md) (`range-module`) · takes [Ordered set](../Concepts/OrderedSet.md) / Nearest value
 - [Range Sum of BST](range-sum-of-bst.md) (`range-sum-of-bst`) · takes [Binary-tree fold](../Concepts/BinaryTreeFold.md) / BST order bounds
-- [Range Sum Query 2D - Immutable](range-sum-query-2d-immutable.md) (`range-sum-query-2d-immutable`) · takes [Prefix difference](../Concepts/PrefixDifference.md) / Prefix totals; [Range aggregation](../Concepts/RangeAggregation.md) / Low-bit blocks
 - [Range Sum Query - Immutable](range-sum-query-immutable.md) (`range-sum-query-immutable`) · takes [Prefix difference](../Concepts/PrefixDifference.md) / Prefix totals; [Range aggregation](../Concepts/RangeAggregation.md) / Low-bit blocks
 - [Range Sum Query - Mutable](range-sum-query-mutable.md) (`range-sum-query-mutable`) · takes [Range aggregation](../Concepts/RangeAggregation.md) / Hierarchical halving
+- [Range Sum Query 2D - Immutable](range-sum-query-2d-immutable.md) (`range-sum-query-2d-immutable`) · takes [Prefix difference](../Concepts/PrefixDifference.md) / Prefix totals; [Range aggregation](../Concepts/RangeAggregation.md) / Low-bit blocks
 - [Rank Transform of a Matrix](rank-transform-of-a-matrix.md) (`rank-transform-of-a-matrix`) · takes [Equivalence partition](../Concepts/PartitionMaintenance.md) / Dense identities
 - [Reachable Nodes In Subdivided Graph](reachable-nodes-in-subdivided-graph.md) (`reachable-nodes-in-subdivided-graph`) · takes [Shortest-path relaxation](../Concepts/ShortestPathRelaxation.md) / Priority relaxation
 - [Reachable Nodes With Restrictions](reachable-nodes-with-restrictions.md) (`reachable-nodes-with-restrictions`) · takes [Frontier exploration](../Concepts/FrontierExploration.md) / Depth order
@@ -2259,6 +2315,9 @@ Computational model: [Two-largest blocking-bound gain](../Concepts/TwoLargestBou
 - [Rotate String](rotate-string.md) (`rotate-string`) · takes [Suffix text index](../Concepts/SuffixTextIndex.md) / Prefix-function borders
 - [Rotting Oranges](rotting-oranges.md) (`rotting-oranges`) · takes [Frontier exploration](../Concepts/FrontierExploration.md) / Level order
 - [Russian Doll Envelopes](russian-doll-envelopes.md) (`russian-doll-envelopes`) · takes [Monotone boundary search](../Concepts/MonotoneBoundarySearch.md) / Explicit sorted sequence
+
+### S
+
 - [Same Tree](same-tree.md) (`same-tree`) · takes [Binary-tree fold](../Concepts/BinaryTreeFold.md) / Structural equality
 - [Satisfiability of Equality Equations](satisfiability-of-equality-equations.md) (`satisfiability-of-equality-equations`) · takes [Equivalence partition](../Concepts/PartitionMaintenance.md) / Dense identities
 - [Score of Parentheses](score-of-parentheses.md) (`score-of-parentheses`) · takes [Tree fold](../Concepts/TreeFold.md) / Balanced-scope fold
@@ -2383,6 +2442,9 @@ Computational model: [Two-largest blocking-bound gain](../Concepts/TwoLargestBou
 - [Swap Nodes in Pairs](swap-nodes-in-pairs.md) (`swap-nodes-in-pairs`) · takes [Linked-list traversal](../Concepts/LinkedListTraversal.md) / Pointer reversal
 - [Swapping Nodes in a Linked List](swapping-nodes-in-a-linked-list.md) (`swapping-nodes-in-a-linked-list`) · takes [Linked-list traversal](../Concepts/LinkedListTraversal.md) / Gap-window pointers
 - [Swim in Rising Water](swim-in-rising-water.md) (`swim-in-rising-water`) · takes [Shortest-path relaxation](../Concepts/ShortestPathRelaxation.md) / Priority relaxation
+
+### T
+
 - [Tallest Billboard](tallest-billboard.md) (`tallest-billboard`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Target Sum](target-sum.md) (`target-sum`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Task Scheduler](task-scheduler.md) (`task-scheduler`) · takes [Priority queue](../Concepts/PriorityQueue.md) / Delayed re-entry
@@ -2412,12 +2474,18 @@ Computational model: [Two-largest blocking-bound gain](../Concepts/TwoLargestBou
 - [Two Sum II - Input Array Is Sorted](two-sum-ii-input-array-is-sorted.md) (`two-sum-ii-input-array-is-sorted`) · takes [Monotone boundary search](../Concepts/MonotoneBoundarySearch.md) / Explicit sorted sequence
 - [Two Sum IV - Input is a BST](two-sum-iv-input-is-a-bst.md) (`two-sum-iv-input-is-a-bst`) · takes [Binary-tree fold](../Concepts/BinaryTreeFold.md) / Complement lookup
 - [Type of Triangle](type-of-triangle.md) (`type-of-triangle`) · takes [Geometric computation](../Concepts/GeometricComputation.md) / Side-length classification
+
+### U
+
 - [Ugly Number III](ugly-number-iii.md) (`ugly-number-iii`) · takes [Monotone boundary search](../Concepts/MonotoneBoundarySearch.md) / Computed feasibility
 - [Unique 3-Digit Even Numbers](unique-3-digit-even-numbers.md) (`unique-3-digit-even-numbers`) · takes [Backtracking search](../Concepts/BacktrackingSearch.md) / Every solution
 - [Unique Binary Search Trees](unique-binary-search-trees.md) (`unique-binary-search-trees`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Unique Binary Search Trees II](unique-binary-search-trees-ii.md) (`unique-binary-search-trees-ii`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Unique Paths](unique-paths.md) (`unique-paths`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Unique Paths III](unique-paths-iii.md) (`unique-paths-iii`) · takes [Backtracking search](../Concepts/BacktrackingSearch.md) / Every solution
+
+### V
+
 - [Valid Anagram](valid-anagram.md) (`valid-anagram`) · takes [Hash-backed lookup](../Concepts/HashBackedLookup.md) / Character-count signature
 - [Valid Arrangement of Pairs](valid-arrangement-of-pairs.md) (`valid-arrangement-of-pairs`) · takes [Frontier exploration](../Concepts/FrontierExploration.md) / Depth order
 - [Valid Boomerang](valid-boomerang.md) (`valid-boomerang`) · takes [Geometric computation](../Concepts/GeometricComputation.md) / Cross-product collinearity check
@@ -2432,6 +2500,9 @@ Computational model: [Two-largest blocking-bound gain](../Concepts/TwoLargestBou
 - [Validate Stack Sequences](validate-stack-sequences.md) (`validate-stack-sequences`) · takes [Backtracking search](../Concepts/BacktrackingSearch.md) / First solution
 - [Vowels Game in a String](vowels-game-in-a-string.md) (`vowels-game-in-a-string`) · takes [Adversarial search](../Concepts/AdversarialSearch.md) / Exhaustive value
 - [Vowels of All Substrings](vowels-of-all-substrings.md) (`vowels-of-all-substrings`) · takes [Character-sequence scanning](../Concepts/CharacterSequenceScanning.md) / Prefix totals
+
+### W
+
 - [Walking Robot Simulation](walking-robot-simulation.md) (`walking-robot-simulation`) · takes [State-machine simulation](../Concepts/StateMachineSimulation.md) / Direction-vector simulation
 - [Walking Robot Simulation II](walking-robot-simulation-ii.md) (`walking-robot-simulation-ii`) · takes [State-machine simulation](../Concepts/StateMachineSimulation.md) / Direction-vector simulation
 - [Water and Jug Problem](water-and-jug-problem.md) (`water-and-jug-problem`) · takes [Frontier exploration](../Concepts/FrontierExploration.md) / Depth order
@@ -2444,11 +2515,18 @@ Computational model: [Two-largest blocking-bound gain](../Concepts/TwoLargestBou
 - [Word Search](word-search.md) (`word-search`) · takes [Backtracking search](../Concepts/BacktrackingSearch.md) / First solution
 - [Word Search II](word-search-ii.md) (`word-search-ii`) · takes [Prefix key index](../Concepts/PrefixKeyIndex.md) / Packed slots
 - [Words Within Two Edits of Dictionary](words-within-two-edits-of-dictionary.md) (`words-within-two-edits-of-dictionary`) · takes [Prefix key index](../Concepts/PrefixKeyIndex.md) / Packed slots
+
+### X
+
 - [X of a Kind in a Deck of Cards](x-of-a-kind-in-a-deck-of-cards.md) (`x-of-a-kind-in-a-deck-of-cards`) · takes [Hash-backed lookup](../Concepts/HashBackedLookup.md) / Frequency GCD check
 - [XOR After Range Multiplication Queries I](xor-after-range-multiplication-queries-i.md) (`xor-after-range-multiplication-queries-i`) · takes [Range aggregation](../Concepts/RangeAggregation.md) / Strided range multiplication
 - [XOR After Range Multiplication Queries II](xor-after-range-multiplication-queries-ii.md) (`xor-after-range-multiplication-queries-ii`) · takes [Range aggregation](../Concepts/RangeAggregation.md) / Block decomposition
+
+### Z
+
 - [Zigzag Grid Traversal With Skip](zigzag-grid-traversal-with-skip.md) (`zigzag-grid-traversal-with-skip`) · takes [Grid traversal](../Concepts/GridTraversal.md) / Row-zigzag skip traversal
 - [Zuma Game](zuma-game.md) (`zuma-game`) · takes [Frontier exploration](../Concepts/FrontierExploration.md) / Level order
+
 ## Proposed applications
 
 - [Find Minimum Time to Finish All Jobs](https://leetcode.com/problems/find-minimum-time-to-finish-all-jobs/) (`find-minimum-time-to-finish-all-jobs`) — not implemented; could apply [Bounded optimization](../Concepts/BoundedOptimization.md)
