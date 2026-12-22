@@ -1560,25 +1560,25 @@
         },
         {
           "text": "Active item index",
-          "line": 58,
+          "line": 60,
           "anchor": "active-item-index",
           "section": null
         },
         {
           "text": "Programme records",
-          "line": 122,
+          "line": 124,
           "anchor": "programme-records",
           "section": null
         },
         {
           "text": "Closed history",
-          "line": 132,
+          "line": 136,
           "anchor": "closed-history",
           "section": null
         },
         {
           "text": "Closed item index",
-          "line": 147,
+          "line": 151,
           "anchor": "closed-item-index",
           "section": null
         }
@@ -1662,152 +1662,164 @@
           "section": null
         },
         {
-          "text": "Nomos tooling issues, for Nomos\u0027s own track (recorded 2026-12-08)",
+          "text": "Program V: the layout\u0027s real primitives \u2014 contract, witness, interpretation, computation (2026-12-22)",
           "line": 478,
+          "anchor": "program-v-the-layouts-real-primitives--contract-witness-interpretation-computation-2026-12-22",
+          "section": null
+        },
+        {
+          "text": "Program W: the unentered algorithm families \u2014 flow and matching, probabilistic structures, persistence, approximation, online (2026-12-22)",
+          "line": 481,
+          "anchor": "program-w-the-unentered-algorithm-families--flow-and-matching-probabilistic-structures-persistence-approximation-online-2026-12-22",
+          "section": null
+        },
+        {
+          "text": "Nomos tooling issues, for Nomos\u0027s own track (recorded 2026-12-08)",
+          "line": 484,
           "anchor": "nomos-tooling-issues-for-nomoss-own-track-recorded-2026-12-08",
           "section": null
         },
         {
           "text": "L12 continuous operation (owner, 2026-12-03)",
-          "line": 603,
+          "line": 609,
           "anchor": "l12-continuous-operation-owner-2026-12-03",
           "section": null
         },
         {
           "text": "L12 owner queue",
-          "line": 634,
+          "line": 640,
           "anchor": "l12-owner-queue",
           "section": null
         },
         {
           "text": "L12 recorded objectives (not yet specified or authorized)",
-          "line": 1195,
+          "line": 1201,
           "anchor": "l12-recorded-objectives-not-yet-specified-or-authorized",
           "section": null
         },
         {
           "text": "Testing",
-          "line": 1816,
+          "line": 1822,
           "anchor": "testing",
           "section": null
         },
         {
           "text": "The solution-tier waiver hid real gaps \u2014 FIXED",
-          "line": 1818,
+          "line": 1824,
           "anchor": "the-solution-tier-waiver-hid-real-gaps--fixed",
           "section": null
         },
         {
           "text": "P2 was half a rename job \u2014 DONE",
-          "line": 1851,
+          "line": 1857,
           "anchor": "p2-was-half-a-rename-job--done",
           "section": null
         },
         {
           "text": "The two test projects \u2014 DONE (\u0060b1939cc8\u0060)",
-          "line": 1860,
+          "line": 1866,
           "anchor": "the-two-test-projects--done-b1939cc8",
           "section": null
         },
         {
           "text": "Answer equality \u2014 DONE",
-          "line": 1865,
+          "line": 1871,
           "anchor": "answer-equality--done",
           "section": null
         },
         {
           "text": "List/tree builder copies \u2014 DONE",
-          "line": 1874,
+          "line": 1880,
           "anchor": "listtree-builder-copies--done",
           "section": null
         },
         {
           "text": "Redundant agreement theories \u2014 DONE (\u00605fdbd84c\u0060)",
-          "line": 1887,
+          "line": 1893,
           "anchor": "redundant-agreement-theories--done-5fdbd84c",
           "section": null
         },
         {
           "text": "Architecture tests \u2014 DONE (\u0060cd71ef9e\u0060)",
-          "line": 1892,
+          "line": 1898,
           "anchor": "architecture-tests--done-cd71ef9e",
           "section": null
         },
         {
           "text": "Benchmarking",
-          "line": 1902,
+          "line": 1908,
           "anchor": "benchmarking",
           "section": null
         },
         {
           "text": "Arms return the full answer \u2014 DONE",
-          "line": 1904,
+          "line": 1910,
           "anchor": "arms-return-the-full-answer--done",
           "section": null
         },
         {
           "text": "Measured code is tested code \u2014 DONE",
-          "line": 1937,
+          "line": 1943,
           "anchor": "measured-code-is-tested-code--done",
           "section": null
         },
         {
           "text": "Sizes that can show scaling \u2014 DONE where the problem leaves room",
-          "line": 1944,
+          "line": 1950,
           "anchor": "sizes-that-can-show-scaling--done-where-the-problem-leaves-room",
           "section": null
         },
         {
           "text": "Tiny examples and timed rebuilds \u2014 DONE",
-          "line": 1999,
+          "line": 2005,
           "anchor": "tiny-examples-and-timed-rebuilds--done",
           "section": null
         },
         {
           "text": "Every benchmark inside LeetCode\u0027s constraints \u2014 DONE",
-          "line": 2021,
+          "line": 2027,
           "anchor": "every-benchmark-inside-leetcodes-constraints--done",
           "section": null
         },
         {
           "text": "Shared generators \u2014 DONE",
-          "line": 2054,
+          "line": 2060,
           "anchor": "shared-generators--done",
           "section": null
         },
         {
           "text": "Registry harness \u2014 RETIRED (\u0060527a541d\u0060), resolving P1",
-          "line": 2063,
+          "line": 2069,
           "anchor": "registry-harness--retired-527a541d-resolving-p1",
           "section": null
         },
         {
           "text": "Categories \u2014 DONE (\u006067f48363\u0060)",
-          "line": 2069,
+          "line": 2075,
           "anchor": "categories--done-67f48363",
           "section": null
         },
         {
           "text": "Per-class boilerplate \u2014 DONE (\u0060da0c03f5\u0060)",
-          "line": 2074,
+          "line": 2080,
           "anchor": "per-class-boilerplate--done-da0c03f5",
           "section": null
         },
         {
           "text": "Found along the way",
-          "line": 2081,
+          "line": 2087,
           "anchor": "found-along-the-way",
           "section": null
         },
         {
           "text": "Earlier items",
-          "line": 2231,
+          "line": 2237,
           "anchor": "earlier-items",
           "section": null
         },
         {
           "text": "What is healthy",
-          "line": 2270,
+          "line": 2276,
           "anchor": "what-is-healthy",
           "section": null
         }
@@ -1858,6 +1870,18 @@
           "text": "Program U: the algebraic and categorical lattice (2026-12-22)",
           "line": 2754,
           "anchor": "program-u-the-algebraic-and-categorical-lattice-2026-12-22",
+          "section": null
+        },
+        {
+          "text": "Program V: the layout\u0027s real primitives \u2014 contract, witness, interpretation, computation (2026-12-22)",
+          "line": 3484,
+          "anchor": "program-v-the-layouts-real-primitives--contract-witness-interpretation-computation-2026-12-22",
+          "section": null
+        },
+        {
+          "text": "Program W: the unentered algorithm families \u2014 flow and matching, probabilistic structures, persistence, approximation, online (2026-12-22)",
+          "line": 3724,
+          "anchor": "program-w-the-unentered-algorithm-families--flow-and-matching-probabilistic-structures-persistence-approximation-online-2026-12-22",
           "section": null
         }
       ]
@@ -6186,109 +6210,109 @@
       "id": "N1",
       "label": "The C# grammar cannot read current C#, so five DSA files are unread.",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 485
+      "line": 491
     },
     {
       "id": "N2",
       "label": "Parse failure is not coverage failure, and the whole-tree refusal is right.",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 513
+      "line": 519
     },
     {
       "id": "N3",
       "label": "A scoped coverage run gives findings without saying its corpus is partial.",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 517
+      "line": 523
     },
     {
       "id": "N4",
       "label": "A per-file check with one unreadable file in a batch exits 0 with an empty findings array.",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 522
+      "line": 528
     },
     {
       "id": "N5",
       "label": "Constructor names are counted as a shared prefix.",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 527
+      "line": 533
     },
     {
       "id": "N6",
       "label": "Effective accessibility ignores an enclosing private type.",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 531
+      "line": 537
     },
     {
       "id": "N7",
       "label": "A guarded \u0060default!\u0060 in a \u0060Try\u0060 method is not understood.",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 534
+      "line": 540
     },
     {
       "id": "N8",
       "label": "A cursor that is mutable by contract looks like an accidentally mutable value object.",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 538
+      "line": 544
     },
     {
       "id": "N9",
       "label": "A comment inside a constants-only type counts as a member.",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 542
+      "line": 548
     },
     {
       "id": "N10",
       "label": "\u0060check-dependency-direction\u0060 cannot see intra-assembly namespace layering \u2014 the C# unit is the\r\n  assembly, not a namespace prefix (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 552
+      "line": 558
     },
     {
       "id": "N11",
       "label": "No check ties a C# namespace to its folder path (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 566
+      "line": 572
     },
     {
       "id": "N12",
       "label": "No check detects a contract answered by more than one shape \u2014 the fact that moves a shape-owned\r\n  contract into \u0060Capabilities/\u0060 (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 573
+      "line": 579
     },
     {
       "id": "N13",
       "label": "No check enforces \u0022a folder is a contract, a subfolder refines it\u0022 (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 584
+      "line": 590
     },
     {
       "id": "N14",
       "label": "No check requires a capability interface to state its law (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 590
+      "line": 596
     },
     {
       "id": "D15",
       "label": "\u2014 retire free mutation from the binary and rooted tree nodes?",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 657
+      "line": 663
     },
     {
       "id": "P2",
       "label": "8a\u0027s \u0060OutOfBounds\u0060 migration: 301 promise types, or one harness-applied bounds promise?",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 682
+      "line": 688
     },
     {
       "id": "P2",
       "label": "8b\u0027s \u0060NotOfDeclaredType\u0060 cases cannot be carried by a typed promise \u2014 drop them, or widen\r\n  the promise mechanism?",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 699
+      "line": 705
     },
     {
       "id": "D35",
       "label": "\u2014 how does a child-slot view over a dense value vertex state an empty slot, and may\r\n  \u0060IChildSlots\u0060 change?",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 731
+      "line": 737
     }
   ],
   "historicalItems": [

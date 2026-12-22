@@ -3318,6 +3318,20 @@
       "source": "declaration: implemented interface"
     },
     {
+      "from": "DSAExperimentation.Algorithms.LinearAlgebra.DerivedFunctors",
+      "kind": "requires",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Rings.IField\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Algorithms.LinearAlgebra.DerivedFunctors",
+      "kind": "requires",
+      "to": "DSAExperimentation.Domain.Mathematics.Modular.IModulus",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
       "from": "DSAExperimentation.Algorithms.LinearAlgebra.FiniteChainHomology",
       "kind": "requires",
       "to": "DSAExperimentation.Domain.Mathematics.Modular.IModulus",
@@ -3333,6 +3347,13 @@
     },
     {
       "from": "DSAExperimentation.Algorithms.LinearAlgebra.ModularLinearSystem\u00601",
+      "kind": "requires",
+      "to": "DSAExperimentation.Domain.Mathematics.Modular.IPrimeModulus",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Algorithms.LinearAlgebra.PersistenceEngine",
       "kind": "requires",
       "to": "DSAExperimentation.Domain.Mathematics.Modular.IPrimeModulus",
       "evidence": "Declared",
@@ -3375,6 +3396,27 @@
     },
     {
       "from": "DSAExperimentation.Algorithms.LinearAlgebra.SimplicialHomology",
+      "kind": "requires",
+      "to": "DSAExperimentation.Domain.Mathematics.Modular.IPrimeModulus",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Algorithms.LinearAlgebra.SimplicialSetChainComplex\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Homology.IChainComplex\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Algorithms.LinearAlgebra.SimplicialSetChainComplex\u00601",
+      "kind": "requires",
+      "to": "DSAExperimentation.Domain.Mathematics.Modular.IModulus",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Algorithms.LinearAlgebra.SimplicialSetHomology",
       "kind": "requires",
       "to": "DSAExperimentation.Domain.Mathematics.Modular.IPrimeModulus",
       "evidence": "Declared",
@@ -30849,6 +30891,20 @@
       "source": "declaration: generic constraint"
     },
     {
+      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Deformations.DualNumbersAlgebra\u00601",
+      "kind": "requires",
+      "to": "DSAExperimentation.Domain.Mathematics.Modular.IPrimeModulus",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Deformations.HochschildCohomology",
+      "kind": "requires",
+      "to": "DSAExperimentation.Domain.Mathematics.Modular.IPrimeModulus",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
       "from": "DSAExperimentation.Domain.Mathematics.Algebra.Dirichlet.ArithmeticFunctionRing\u00602",
       "kind": "implements",
       "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.IAbelianGroup\u00601",
@@ -31143,11 +31199,46 @@
       "source": "declaration: generic constraint"
     },
     {
+      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Homology.ExteriorDgAlgebra2\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Homology.IChainComplex\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Homology.ExteriorDgAlgebra2\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Homology.IDifferentialGradedAlgebra\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Homology.ExteriorDgAlgebra2\u00601",
+      "kind": "requires",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Rings.IField\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
       "from": "DSAExperimentation.Domain.Mathematics.Algebra.Homology.FiniteSimplicialComplex",
       "kind": "implements",
       "to": "DSAExperimentation.Domain.Mathematics.Algebra.Homology.ISimplicialComplex",
       "evidence": "Declared",
       "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Homology.IDifferentialGradedAlgebra\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Homology.IChainComplex\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Homology.IDifferentialGradedAlgebra\u00601",
+      "kind": "requires",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Rings.IField\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
     },
     {
       "from": "DSAExperimentation.Domain.Mathematics.Algebra.Hopf.C2HopfAlgebra",
@@ -31794,6 +31885,41 @@
       "source": "declaration: generic constraint"
     },
     {
+      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Operads.AssociativeOperad",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Operads.IOperad\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Operads.CommutativeOperad",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Operads.IOperad\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Operads.LieOperad",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Operads.IOperad\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Operads.OperadAlgebras",
+      "kind": "requires",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.IMonoid\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Operads.OperadAlgebras",
+      "kind": "requires",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Rings.IField\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
       "from": "DSAExperimentation.Domain.Mathematics.Algebra.Polynomials.IUnivariatePolynomial\u00601",
       "kind": "requires",
       "to": "DSAExperimentation.Domain.Mathematics.Algebra.Rings.IField\u00601",
@@ -32016,97 +32142,6 @@
       "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.ISemigroup\u00601",
       "evidence": "Declared",
       "source": "declaration: implemented interface"
-    },
-    {
-      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Rings.MultiplicativeCommutativeMonoid\u00602",
-      "kind": "implements",
-      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.ICommutativeMonoid\u00601",
-      "evidence": "Declared",
-      "source": "declaration: implemented interface"
-    },
-    {
-      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Rings.MultiplicativeCommutativeMonoid\u00602",
-      "kind": "implements",
-      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.IMonoid\u00601",
-      "evidence": "Declared",
-      "source": "declaration: implemented interface"
-    },
-    {
-      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Rings.MultiplicativeCommutativeMonoid\u00602",
-      "kind": "implements",
-      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.ISemigroup\u00601",
-      "evidence": "Declared",
-      "source": "declaration: implemented interface"
-    },
-    {
-      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Rings.MultiplicativeCommutativeMonoid\u00602",
-      "kind": "requires",
-      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Rings.ICommutativeRing\u00601",
-      "evidence": "Declared",
-      "source": "declaration: generic constraint"
-    },
-    {
-      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Rings.MultiplicativeGroup\u00602",
-      "kind": "implements",
-      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.IAbelianGroup\u00601",
-      "evidence": "Declared",
-      "source": "declaration: implemented interface"
-    },
-    {
-      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Rings.MultiplicativeGroup\u00602",
-      "kind": "implements",
-      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.IGroup\u00601",
-      "evidence": "Declared",
-      "source": "declaration: implemented interface"
-    },
-    {
-      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Rings.MultiplicativeGroup\u00602",
-      "kind": "implements",
-      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.ICommutativeMonoid\u00601",
-      "evidence": "Declared",
-      "source": "declaration: implemented interface"
-    },
-    {
-      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Rings.MultiplicativeGroup\u00602",
-      "kind": "implements",
-      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.IMonoid\u00601",
-      "evidence": "Declared",
-      "source": "declaration: implemented interface"
-    },
-    {
-      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Rings.MultiplicativeGroup\u00602",
-      "kind": "implements",
-      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.ISemigroup\u00601",
-      "evidence": "Declared",
-      "source": "declaration: implemented interface"
-    },
-    {
-      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Rings.MultiplicativeGroup\u00602",
-      "kind": "requires",
-      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Rings.IField\u00601",
-      "evidence": "Declared",
-      "source": "declaration: generic constraint"
-    },
-    {
-      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Rings.MultiplicativeMonoid\u00602",
-      "kind": "implements",
-      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.IMonoid\u00601",
-      "evidence": "Declared",
-      "source": "declaration: implemented interface"
-    },
-    {
-      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Rings.MultiplicativeMonoid\u00602",
-      "kind": "implements",
-      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.ISemigroup\u00601",
-      "evidence": "Declared",
-      "source": "declaration: implemented interface"
-    },
-    {
-      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Rings.MultiplicativeMonoid\u00602",
-      "kind": "requires",
-      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Rings.IRing\u00601",
-      "evidence": "Declared",
-      "source": "declaration: generic constraint"
     },
     {
       "from": "DSAExperimentation.Domain.Mathematics.Algebra.Rings.PrimeField\u00601",
@@ -32389,6 +32424,13 @@
       "source": "declaration: implemented interface"
     },
     {
+      "from": "DSAExperimentation.Domain.Mathematics.Categories.NerveSimplicialSet",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Categories.ISimplicialSet",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
       "from": "DSAExperimentation.Domain.Mathematics.Categories.OptionMonad\u00601",
       "kind": "implements",
       "to": "DSAExperimentation.Domain.Mathematics.Categories.IMonad\u00602",
@@ -32487,6 +32529,13 @@
       "source": "declaration: implemented interface"
     },
     {
+      "from": "DSAExperimentation.Domain.Mathematics.Differential.EuclideanRiemannianMetric",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Differential.IRiemannianMetric",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
       "from": "DSAExperimentation.Domain.Mathematics.Differential.ExponentialGrowthField",
       "kind": "implements",
       "to": "DSAExperimentation.Domain.Mathematics.Differential.IVectorField\u00601",
@@ -32504,6 +32553,13 @@
       "from": "DSAExperimentation.Domain.Mathematics.Differential.MatrixDifferentialOperator",
       "kind": "implements",
       "to": "DSAExperimentation.Domain.Mathematics.Differential.IDifferentialOperator\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Differential.RoundSphereMetric",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Differential.IRiemannianMetric",
       "evidence": "Declared",
       "source": "declaration: implemented interface"
     },
@@ -32665,6 +32721,13 @@
       "from": "DSAExperimentation.Domain.Mathematics.Geometry.SymplecticPlane",
       "kind": "implements",
       "to": "DSAExperimentation.Domain.Mathematics.Geometry.ISymplecticVectorSpace\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Homotopy.FilteredComplex",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Homotopy.IFilteredChainComplex",
       "evidence": "Declared",
       "source": "declaration: implemented interface"
     },

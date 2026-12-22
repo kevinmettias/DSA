@@ -11,8 +11,8 @@ Repository-wide documentation map: [DOCUMENTS.md](DOCUMENTS.md).
 
 ## Documents
 
-- [IMPROVEMENT-WORKLIST.md](IMPROVEMENT-WORKLIST.md) — Active ledger: open work, owner queue, open programmes and recorded objectives (2284 lines).
-- [IMPROVEMENT-WORKLIST-PROGRAM.md](IMPROVEMENT-WORKLIST-PROGRAM.md) — Programme records: detailed programme specifications and decision records (2982 lines).
+- [IMPROVEMENT-WORKLIST.md](IMPROVEMENT-WORKLIST.md) — Active ledger: open work, owner queue, open programmes and recorded objectives (2290 lines).
+- [IMPROVEMENT-WORKLIST-PROGRAM.md](IMPROVEMENT-WORKLIST-PROGRAM.md) — Programme records: detailed programme specifications and decision records (3937 lines).
 - [IMPROVEMENT-WORKLIST-HISTORY.md](IMPROVEMENT-WORKLIST-HISTORY.md) — History: closed phase ledgers and loop decisions (20780 lines).
 
 ## Active worklist
@@ -29,31 +29,33 @@ Repository-wide documentation map: [DOCUMENTS.md](DOCUMENTS.md).
 - [Program S: strategy surfaces and the specialization frontier (owner, 2026-12-08)](IMPROVEMENT-WORKLIST.md#program-s-strategy-surfaces-and-the-specialization-frontier-owner-2026-12-08) (line 469)
 - [Program T: sequences as rooted functional graphs (2026-12-21)](IMPROVEMENT-WORKLIST.md#program-t-sequences-as-rooted-functional-graphs-2026-12-21) (line 472)
 - [Program U: the algebraic and categorical lattice (2026-12-22)](IMPROVEMENT-WORKLIST.md#program-u-the-algebraic-and-categorical-lattice-2026-12-22) (line 475)
-- [Nomos tooling issues, for Nomos's own track (recorded 2026-12-08)](IMPROVEMENT-WORKLIST.md#nomos-tooling-issues-for-nomoss-own-track-recorded-2026-12-08) (line 478)
-- [L12 continuous operation (owner, 2026-12-03)](IMPROVEMENT-WORKLIST.md#l12-continuous-operation-owner-2026-12-03) (line 603)
-- [L12 owner queue](IMPROVEMENT-WORKLIST.md#l12-owner-queue) (line 634)
-- [L12 recorded objectives (not yet specified or authorized)](IMPROVEMENT-WORKLIST.md#l12-recorded-objectives-not-yet-specified-or-authorized) (line 1195)
-- [Testing](IMPROVEMENT-WORKLIST.md#testing) (line 1816)
-- [The solution-tier waiver hid real gaps — FIXED](IMPROVEMENT-WORKLIST.md#the-solution-tier-waiver-hid-real-gaps--fixed) (line 1818)
-- [P2 was half a rename job — DONE](IMPROVEMENT-WORKLIST.md#p2-was-half-a-rename-job--done) (line 1851)
-- [The two test projects — DONE (`b1939cc8`)](IMPROVEMENT-WORKLIST.md#the-two-test-projects--done-b1939cc8) (line 1860)
-- [Answer equality — DONE](IMPROVEMENT-WORKLIST.md#answer-equality--done) (line 1865)
-- [List/tree builder copies — DONE](IMPROVEMENT-WORKLIST.md#listtree-builder-copies--done) (line 1874)
-- [Redundant agreement theories — DONE (`5fdbd84c`)](IMPROVEMENT-WORKLIST.md#redundant-agreement-theories--done-5fdbd84c) (line 1887)
-- [Architecture tests — DONE (`cd71ef9e`)](IMPROVEMENT-WORKLIST.md#architecture-tests--done-cd71ef9e) (line 1892)
-- [Benchmarking](IMPROVEMENT-WORKLIST.md#benchmarking) (line 1902)
-- [Arms return the full answer — DONE](IMPROVEMENT-WORKLIST.md#arms-return-the-full-answer--done) (line 1904)
-- [Measured code is tested code — DONE](IMPROVEMENT-WORKLIST.md#measured-code-is-tested-code--done) (line 1937)
-- [Sizes that can show scaling — DONE where the problem leaves room](IMPROVEMENT-WORKLIST.md#sizes-that-can-show-scaling--done-where-the-problem-leaves-room) (line 1944)
-- [Tiny examples and timed rebuilds — DONE](IMPROVEMENT-WORKLIST.md#tiny-examples-and-timed-rebuilds--done) (line 1999)
-- [Every benchmark inside LeetCode's constraints — DONE](IMPROVEMENT-WORKLIST.md#every-benchmark-inside-leetcodes-constraints--done) (line 2021)
-- [Shared generators — DONE](IMPROVEMENT-WORKLIST.md#shared-generators--done) (line 2054)
-- [Registry harness — RETIRED (`527a541d`), resolving P1](IMPROVEMENT-WORKLIST.md#registry-harness--retired-527a541d-resolving-p1) (line 2063)
-- [Categories — DONE (`67f48363`)](IMPROVEMENT-WORKLIST.md#categories--done-67f48363) (line 2069)
-- [Per-class boilerplate — DONE (`da0c03f5`)](IMPROVEMENT-WORKLIST.md#per-class-boilerplate--done-da0c03f5) (line 2074)
-- [Found along the way](IMPROVEMENT-WORKLIST.md#found-along-the-way) (line 2081)
-- [Earlier items](IMPROVEMENT-WORKLIST.md#earlier-items) (line 2231)
-- [What is healthy](IMPROVEMENT-WORKLIST.md#what-is-healthy) (line 2270)
+- [Program V: the layout's real primitives — contract, witness, interpretation, computation (2026-12-22)](IMPROVEMENT-WORKLIST.md#program-v-the-layouts-real-primitives--contract-witness-interpretation-computation-2026-12-22) (line 478)
+- [Program W: the unentered algorithm families — flow and matching, probabilistic structures, persistence, approximation, online (2026-12-22)](IMPROVEMENT-WORKLIST.md#program-w-the-unentered-algorithm-families--flow-and-matching-probabilistic-structures-persistence-approximation-online-2026-12-22) (line 481)
+- [Nomos tooling issues, for Nomos's own track (recorded 2026-12-08)](IMPROVEMENT-WORKLIST.md#nomos-tooling-issues-for-nomoss-own-track-recorded-2026-12-08) (line 484)
+- [L12 continuous operation (owner, 2026-12-03)](IMPROVEMENT-WORKLIST.md#l12-continuous-operation-owner-2026-12-03) (line 609)
+- [L12 owner queue](IMPROVEMENT-WORKLIST.md#l12-owner-queue) (line 640)
+- [L12 recorded objectives (not yet specified or authorized)](IMPROVEMENT-WORKLIST.md#l12-recorded-objectives-not-yet-specified-or-authorized) (line 1201)
+- [Testing](IMPROVEMENT-WORKLIST.md#testing) (line 1822)
+- [The solution-tier waiver hid real gaps — FIXED](IMPROVEMENT-WORKLIST.md#the-solution-tier-waiver-hid-real-gaps--fixed) (line 1824)
+- [P2 was half a rename job — DONE](IMPROVEMENT-WORKLIST.md#p2-was-half-a-rename-job--done) (line 1857)
+- [The two test projects — DONE (`b1939cc8`)](IMPROVEMENT-WORKLIST.md#the-two-test-projects--done-b1939cc8) (line 1866)
+- [Answer equality — DONE](IMPROVEMENT-WORKLIST.md#answer-equality--done) (line 1871)
+- [List/tree builder copies — DONE](IMPROVEMENT-WORKLIST.md#listtree-builder-copies--done) (line 1880)
+- [Redundant agreement theories — DONE (`5fdbd84c`)](IMPROVEMENT-WORKLIST.md#redundant-agreement-theories--done-5fdbd84c) (line 1893)
+- [Architecture tests — DONE (`cd71ef9e`)](IMPROVEMENT-WORKLIST.md#architecture-tests--done-cd71ef9e) (line 1898)
+- [Benchmarking](IMPROVEMENT-WORKLIST.md#benchmarking) (line 1908)
+- [Arms return the full answer — DONE](IMPROVEMENT-WORKLIST.md#arms-return-the-full-answer--done) (line 1910)
+- [Measured code is tested code — DONE](IMPROVEMENT-WORKLIST.md#measured-code-is-tested-code--done) (line 1943)
+- [Sizes that can show scaling — DONE where the problem leaves room](IMPROVEMENT-WORKLIST.md#sizes-that-can-show-scaling--done-where-the-problem-leaves-room) (line 1950)
+- [Tiny examples and timed rebuilds — DONE](IMPROVEMENT-WORKLIST.md#tiny-examples-and-timed-rebuilds--done) (line 2005)
+- [Every benchmark inside LeetCode's constraints — DONE](IMPROVEMENT-WORKLIST.md#every-benchmark-inside-leetcodes-constraints--done) (line 2027)
+- [Shared generators — DONE](IMPROVEMENT-WORKLIST.md#shared-generators--done) (line 2060)
+- [Registry harness — RETIRED (`527a541d`), resolving P1](IMPROVEMENT-WORKLIST.md#registry-harness--retired-527a541d-resolving-p1) (line 2069)
+- [Categories — DONE (`67f48363`)](IMPROVEMENT-WORKLIST.md#categories--done-67f48363) (line 2075)
+- [Per-class boilerplate — DONE (`da0c03f5`)](IMPROVEMENT-WORKLIST.md#per-class-boilerplate--done-da0c03f5) (line 2080)
+- [Found along the way](IMPROVEMENT-WORKLIST.md#found-along-the-way) (line 2087)
+- [Earlier items](IMPROVEMENT-WORKLIST.md#earlier-items) (line 2237)
+- [What is healthy](IMPROVEMENT-WORKLIST.md#what-is-healthy) (line 2276)
 
 ## Active item index
 
@@ -96,28 +98,28 @@ Repository-wide documentation map: [DOCUMENTS.md](DOCUMENTS.md).
 - **O10** —  (line 440)
 - **O11** —  (line 442)
 - **O12** — — DONE (line 447)
-- **N1** — The C# grammar cannot read current C#, so five DSA files are unread. (line 485)
-- **N2** — Parse failure is not coverage failure, and the whole-tree refusal is right. (line 513)
-- **N3** — A scoped coverage run gives findings without saying its corpus is partial. (line 517)
-- **N4** — A per-file check with one unreadable file in a batch exits 0 with an empty findings array. (line 522)
-- **N5** — Constructor names are counted as a shared prefix. (line 527)
-- **N6** — Effective accessibility ignores an enclosing private type. (line 531)
-- **N7** — A guarded `default!` in a `Try` method is not understood. (line 534)
-- **N8** — A cursor that is mutable by contract looks like an accidentally mutable value object. (line 538)
-- **N9** — A comment inside a constants-only type counts as a member. (line 542)
+- **N1** — The C# grammar cannot read current C#, so five DSA files are unread. (line 491)
+- **N2** — Parse failure is not coverage failure, and the whole-tree refusal is right. (line 519)
+- **N3** — A scoped coverage run gives findings without saying its corpus is partial. (line 523)
+- **N4** — A per-file check with one unreadable file in a batch exits 0 with an empty findings array. (line 528)
+- **N5** — Constructor names are counted as a shared prefix. (line 533)
+- **N6** — Effective accessibility ignores an enclosing private type. (line 537)
+- **N7** — A guarded `default!` in a `Try` method is not understood. (line 540)
+- **N8** — A cursor that is mutable by contract looks like an accidentally mutable value object. (line 544)
+- **N9** — A comment inside a constants-only type counts as a member. (line 548)
 - **N10** — `check-dependency-direction` cannot see intra-assembly namespace layering — the C# unit is the
-  assembly, not a namespace prefix (requested 2026-12-22). (line 552)
-- **N11** — No check ties a C# namespace to its folder path (requested 2026-12-22). (line 566)
+  assembly, not a namespace prefix (requested 2026-12-22). (line 558)
+- **N11** — No check ties a C# namespace to its folder path (requested 2026-12-22). (line 572)
 - **N12** — No check detects a contract answered by more than one shape — the fact that moves a shape-owned
-  contract into `Capabilities/` (requested 2026-12-22). (line 573)
-- **N13** — No check enforces "a folder is a contract, a subfolder refines it" (requested 2026-12-22). (line 584)
-- **N14** — No check requires a capability interface to state its law (requested 2026-12-22). (line 590)
-- **D15** — — retire free mutation from the binary and rooted tree nodes? (line 657)
-- **P2** — 8a's `OutOfBounds` migration: 301 promise types, or one harness-applied bounds promise? (line 682)
+  contract into `Capabilities/` (requested 2026-12-22). (line 579)
+- **N13** — No check enforces "a folder is a contract, a subfolder refines it" (requested 2026-12-22). (line 590)
+- **N14** — No check requires a capability interface to state its law (requested 2026-12-22). (line 596)
+- **D15** — — retire free mutation from the binary and rooted tree nodes? (line 663)
+- **P2** — 8a's `OutOfBounds` migration: 301 promise types, or one harness-applied bounds promise? (line 688)
 - **P2** — 8b's `NotOfDeclaredType` cases cannot be carried by a typed promise — drop them, or widen
-  the promise mechanism? (line 699)
+  the promise mechanism? (line 705)
 - **D35** — — how does a child-slot view over a dense value vertex state an empty slot, and may
-  `IChildSlots` change? (line 731)
+  `IChildSlots` change? (line 737)
 
 ## Programme records
 
@@ -128,6 +130,8 @@ Repository-wide documentation map: [DOCUMENTS.md](DOCUMENTS.md).
 - [Program S: strategy surfaces and the specialization frontier (owner, 2026-12-08)](IMPROVEMENT-WORKLIST-PROGRAM.md#program-s-strategy-surfaces-and-the-specialization-frontier-owner-2026-12-08) (line 1889)
 - [Program T: sequences as rooted functional graphs (2026-12-21)](IMPROVEMENT-WORKLIST-PROGRAM.md#program-t-sequences-as-rooted-functional-graphs-2026-12-21) (line 2653)
 - [Program U: the algebraic and categorical lattice (2026-12-22)](IMPROVEMENT-WORKLIST-PROGRAM.md#program-u-the-algebraic-and-categorical-lattice-2026-12-22) (line 2754)
+- [Program V: the layout's real primitives — contract, witness, interpretation, computation (2026-12-22)](IMPROVEMENT-WORKLIST-PROGRAM.md#program-v-the-layouts-real-primitives--contract-witness-interpretation-computation-2026-12-22) (line 3484)
+- [Program W: the unentered algorithm families — flow and matching, probabilistic structures, persistence, approximation, online (2026-12-22)](IMPROVEMENT-WORKLIST-PROGRAM.md#program-w-the-unentered-algorithm-families--flow-and-matching-probabilistic-structures-persistence-approximation-online-2026-12-22) (line 3724)
 
 ## Closed history
 
