@@ -32200,6 +32200,55 @@
       "source": "declaration: implemented interface"
     },
     {
+      "from": "DSAExperimentation.Domain.Mathematics.ModelTheory.AndFormula",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.ModelTheory.IFormula",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.ModelTheory.ExistsFormula",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.ModelTheory.IFormula",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.ModelTheory.FiniteModelSatisfaction",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.ModelTheory.ISatisfaction",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.ModelTheory.FiniteStructure",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.ModelTheory.IStructure",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.ModelTheory.ForAllFormula",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.ModelTheory.IFormula",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.ModelTheory.NotFormula",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.ModelTheory.IFormula",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.ModelTheory.RelationFormula",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.ModelTheory.IFormula",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
       "from": "DSAExperimentation.Domain.Mathematics.Modular.IPrimeModulus",
       "kind": "implements",
       "to": "DSAExperimentation.Domain.Mathematics.Modular.IModulus",
