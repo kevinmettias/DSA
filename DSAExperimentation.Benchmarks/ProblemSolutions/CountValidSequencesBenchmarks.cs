@@ -1,4 +1,4 @@
-using DSAExperimentation.Algorithms.NumberTheory;
+using DSAExperimentation.Domain.Mathematics.NumberTheory;
 using DSAExperimentation.LeetCode;
 using DSAExperimentation.LeetCode.Solutions.CountValidSequences;
 

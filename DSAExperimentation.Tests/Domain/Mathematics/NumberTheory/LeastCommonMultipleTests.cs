@@ -1,6 +1,6 @@
-using DSAExperimentation.Algorithms.NumberTheory;
+using DSAExperimentation.Domain.Mathematics.NumberTheory;
 
-namespace DSAExperimentation.Tests.Algorithms.NumberTheory;
+namespace DSAExperimentation.Tests.Domain.Mathematics.NumberTheory;
 
 public sealed partial class LeastCommonMultipleTests
 {

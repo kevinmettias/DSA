@@ -1,6 +1,6 @@
-using DSAExperimentation.Algorithms.NumberTheory;
+using DSAExperimentation.Domain.Mathematics.NumberTheory;
 
-namespace DSAExperimentation.Tests.Algorithms.NumberTheory;
+namespace DSAExperimentation.Tests.Domain.Mathematics.NumberTheory;
 
 // The rule IntegerSquareRoot.Floor bisects: a candidate holds exactly when its square is greater than
 // the value, so the first candidate that holds is one past the floor of the square root.

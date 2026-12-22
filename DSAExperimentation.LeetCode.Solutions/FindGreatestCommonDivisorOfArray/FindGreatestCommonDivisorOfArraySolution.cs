@@ -1,4 +1,4 @@
-using DSAExperimentation.Algorithms.NumberTheory;
+using DSAExperimentation.Domain.Mathematics.NumberTheory;
 namespace DSAExperimentation.LeetCode.Solutions.FindGreatestCommonDivisorOfArray;
 
 // LeetCode 1979. Find Greatest Common Divisor of Array: the greatest common

@@ -1,4 +1,4 @@
-using DSAExperimentation.Algorithms.NumberTheory;
+using DSAExperimentation.Domain.Mathematics.NumberTheory;
 using DSAExperimentation.Algorithms.Graphs.Traversal.DepthFirst;
 
 namespace DSAExperimentation.LeetCode.Solutions.WaterAndJugProblem;

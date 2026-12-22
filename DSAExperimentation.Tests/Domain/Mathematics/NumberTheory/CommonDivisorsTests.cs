@@ -1,4 +1,3 @@
-using DSAExperimentation.Algorithms.NumberTheory;
 using DSAExperimentation.Domain.Mathematics.NumberTheory;
 
 namespace DSAExperimentation.Tests.Domain.Mathematics.NumberTheory;

@@ -1,4 +1,4 @@
-using DSAExperimentation.Algorithms.NumberTheory;
+using DSAExperimentation.Domain.Mathematics.NumberTheory;
 namespace DSAExperimentation.LeetCode.Solutions.MirrorReflection;
 
 // LeetCode 858. Mirror Reflection: a laser fired from the south-west corner of a

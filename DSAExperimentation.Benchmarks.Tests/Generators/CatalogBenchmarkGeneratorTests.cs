@@ -46,7 +46,6 @@ public sealed partial class CatalogBenchmarkGeneratorTests
         """;
 
     private const string RewritingProbe = """
-        using DSAExperimentation.LeetCode;
 
         namespace DSAExperimentation.LeetCode.Solutions.Probe
         {
@@ -61,7 +60,6 @@ public sealed partial class CatalogBenchmarkGeneratorTests
 
     // One arm states it may rewrite its inputs, and the other does not: only the first copies.
     private const string MixedProbe = """
-        using DSAExperimentation.LeetCode;
 
         namespace DSAExperimentation.LeetCode.Solutions.Probe
         {
@@ -77,7 +75,6 @@ public sealed partial class CatalogBenchmarkGeneratorTests
         """;
 
     private const string AnsweringInPlaceProbe = """
-        using DSAExperimentation.LeetCode;
 
         [LeetCodeQuestion("probe", LeetCodeAnswerOrder.AsWritten, AnswersInPlace = true)]
         internal static class ProbeSolution
@@ -88,7 +85,6 @@ public sealed partial class CatalogBenchmarkGeneratorTests
 
     // An in-place strategy written as a Try method, returning whether it succeeded, which LeetCode never reads.
     private const string TryAnsweringInPlaceProbe = """
-        using DSAExperimentation.LeetCode;
 
         [LeetCodeQuestion("probe", LeetCodeAnswerOrder.AsWritten, AnswersInPlace = true)]
         internal static class ProbeSolution
@@ -100,7 +96,6 @@ public sealed partial class CatalogBenchmarkGeneratorTests
     // A strategy with a hoisted overload the notation reads too, as 17.4 allows beside LeetCode's shape, and
     // the question's file that declares which shape is LeetCode's.
     private const string TwoShapeProbe = """
-        using DSAExperimentation.LeetCode;
 
         [LeetCodeQuestion("probe", LeetCodeAnswerOrder.AsWritten)]
         internal static class ProbeSolution
@@ -142,7 +137,6 @@ public sealed partial class CatalogBenchmarkGeneratorTests
     // A design question's probe: one factory makes a map that answers put and get itself, the other a cache
     // whose get the question's Calls type states, since the cache answers only TryGet.
     private const string DesignProbe = """
-        using DSAExperimentation.LeetCode;
 
         [assembly: DSAExperimentation.Benchmarks.Catalog.CatalogBaseline(
             typeof(ProbeSolution),
@@ -182,7 +176,6 @@ public sealed partial class CatalogBenchmarkGeneratorTests
 
     // The same question with no Calls type, so the cache answers no get.
     private const string UncalledDesignProbe = """
-        using DSAExperimentation.LeetCode;
 
         [LeetCodeQuestion("probe", LeetCodeAnswerOrder.AsWritten)]
         internal static class ProbeSolution
@@ -211,7 +204,6 @@ public sealed partial class CatalogBenchmarkGeneratorTests
         """;
 
     private const string InPlaceProbe = """
-        using DSAExperimentation.LeetCode;
 
         [LeetCodeQuestion("probe", LeetCodeAnswerOrder.AsWritten)]
         internal static class ProbeSolution
@@ -223,7 +215,6 @@ public sealed partial class CatalogBenchmarkGeneratorTests
     // Two enrolled solutions, one of which the benchmark tier's CatalogComparisons.cs names a comparison
     // reach for.
     private const string ComparisonReachSolutions = """
-        using DSAExperimentation.LeetCode;
 
         namespace DSAExperimentation.LeetCode.Solutions.Probe
         {
@@ -274,7 +265,6 @@ public sealed partial class CatalogBenchmarkGeneratorTests
     // A strategy that calls a static local function, which its assembly's metadata holds as an internal method
     // named for the strategy around it - one no arm could store an answer from, since it takes a ref.
     private const string LocalFunctionProbe = """
-        using DSAExperimentation.LeetCode;
 
         namespace DSAExperimentation.LeetCode.Solutions.Probe
         {

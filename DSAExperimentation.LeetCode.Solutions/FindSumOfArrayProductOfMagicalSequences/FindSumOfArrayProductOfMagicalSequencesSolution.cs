@@ -1,4 +1,4 @@
-using DSAExperimentation.Algorithms.NumberTheory;
+using DSAExperimentation.Domain.Mathematics.NumberTheory;
 using System.Numerics;
 using DSAExperimentation.Algorithms.Search.DynamicProgramming;
 using DSAExperimentation.Domain.Mathematics.Algebra.Rings;

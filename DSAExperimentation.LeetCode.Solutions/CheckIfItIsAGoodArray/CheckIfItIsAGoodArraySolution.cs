@@ -1,4 +1,4 @@
-using DSAExperimentation.Algorithms.NumberTheory;
+using DSAExperimentation.Domain.Mathematics.NumberTheory;
 namespace DSAExperimentation.LeetCode.Solutions.CheckIfItIsAGoodArray;
 
 // LeetCode 1250. Check If It Is a Good Array: decide whether some

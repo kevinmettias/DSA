@@ -1,6 +1,6 @@
 using System.Numerics;
 
-namespace DSAExperimentation.Algorithms.NumberTheory;
+namespace DSAExperimentation.Domain.Mathematics.NumberTheory;
 
 // One row of Pascal's triangle, exactly, however far down: C(n, 0) through C(n, n) as big integers,
 // each from the one before by C(n, k + 1) = C(n, k) (n - k) / (k + 1). The division is exact, since

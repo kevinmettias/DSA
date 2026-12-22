@@ -1,6 +1,6 @@
 using DSAExperimentation.Algorithms.Sequences.Searching;
 
-namespace DSAExperimentation.Algorithms.NumberTheory;
+namespace DSAExperimentation.Domain.Mathematics.NumberTheory;
 
 // The monotone rule IntegerSquareRoot.Floor bisects: a candidate holds when its square is greater than
 // the value, so the first candidate that holds is one past the floor of the square root. Nothing is

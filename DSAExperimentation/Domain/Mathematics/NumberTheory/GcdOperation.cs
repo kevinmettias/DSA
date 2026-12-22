@@ -1,7 +1,7 @@
 using System.Numerics;
 using DSAExperimentation.Domain.Mathematics.Algebra.Monoids;
 
-namespace DSAExperimentation.Algorithms.NumberTheory;
+namespace DSAExperimentation.Domain.Mathematics.NumberTheory;
 
 // The gcd as an element algebra: associative and commutative, with 0 as its identity because
 // gcd(0, x) = x - so a SegmentTree over it answers range-gcd queries the way one over Addition

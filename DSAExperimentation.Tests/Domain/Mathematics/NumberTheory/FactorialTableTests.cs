@@ -1,7 +1,7 @@
-using DSAExperimentation.Algorithms.NumberTheory;
+using DSAExperimentation.Domain.Mathematics.NumberTheory;
 using DSAExperimentation.Domain.Mathematics.Modular;
 
-namespace DSAExperimentation.Tests.Algorithms.NumberTheory;
+namespace DSAExperimentation.Tests.Domain.Mathematics.NumberTheory;
 
 // The table read modulo 10^9 + 7, the prime LeetCode reports in, and modulo 7, small enough to check
 // by hand.

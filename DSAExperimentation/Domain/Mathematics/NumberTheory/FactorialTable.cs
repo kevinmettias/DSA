@@ -1,7 +1,7 @@
 using DSAExperimentation.Domain.Mathematics.Modular;
 using DSAExperimentation.Domain.Mathematics.Algebra.Rings;
 
-namespace DSAExperimentation.Algorithms.NumberTheory;
+namespace DSAExperimentation.Domain.Mathematics.NumberTheory;
 
 // Factorials and their inverses modulo a prime, prepared once up to a bound so every binomial
 // coefficient afterward is two multiplications. The table is the algorithm; which prime it reports

@@ -1,4 +1,4 @@
-using DSAExperimentation.Algorithms.NumberTheory;
+using DSAExperimentation.Domain.Mathematics.NumberTheory;
 using DSAExperimentation.Benchmarks.Fixtures;
 using DSAExperimentation.LeetCode.Solutions.MinimumStabilityFactorOfArray;
 using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Segment;

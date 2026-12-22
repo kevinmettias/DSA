@@ -1,6 +1,6 @@
 using System.Numerics;
 
-namespace DSAExperimentation.Algorithms.NumberTheory;
+namespace DSAExperimentation.Domain.Mathematics.NumberTheory;
 
 // lcm(a, b) = |a| / gcd(a, b) * |b|, dividing before multiplying so the intermediate never exceeds
 // the answer. lcm(0, x) is 0. Never negative, for the same reason GreatestCommonDivisor is not.

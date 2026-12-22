@@ -1,5 +1,5 @@
 using DSAExperimentation.Domain.Mathematics.Algebra.Rings;
-namespace DSAExperimentation.Algorithms.NumberTheory;
+namespace DSAExperimentation.Domain.Mathematics.NumberTheory;
 
 // The rows of Pascal's triangle up to a chosen row, built once by C(n, k) = C(n-1, k-1) + C(n-1, k), so
 // every Choose afterwards is an O(1) read and a caller that wants a whole row reads it as a span.

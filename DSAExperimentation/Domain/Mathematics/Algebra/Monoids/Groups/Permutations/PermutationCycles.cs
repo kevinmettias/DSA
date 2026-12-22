@@ -1,5 +1,5 @@
 using System.Collections.Immutable;
-using DSAExperimentation.Algorithms.NumberTheory;
+using DSAExperimentation.Domain.Mathematics.NumberTheory;
 
 namespace DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.Permutations;
 

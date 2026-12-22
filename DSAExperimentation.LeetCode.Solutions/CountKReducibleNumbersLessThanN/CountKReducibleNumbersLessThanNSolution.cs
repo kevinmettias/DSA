@@ -1,6 +1,6 @@
 using System.Numerics;
 
-using DSAExperimentation.Algorithms.NumberTheory;
+using DSAExperimentation.Domain.Mathematics.NumberTheory;
 
 namespace DSAExperimentation.LeetCode.Solutions.CountKReducibleNumbersLessThanN;
 

@@ -1,6 +1,6 @@
 using System.Numerics;
 
-namespace DSAExperimentation.Algorithms.NumberTheory;
+namespace DSAExperimentation.Domain.Mathematics.NumberTheory;
 
 // The distinct prime factors of one value by trial division, ascending, each once however often it
 // divides: 12 yields 2 then 3. Lazy, so a caller that stops at the first factor pays only for it.

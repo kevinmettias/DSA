@@ -74,7 +74,6 @@ internal static class ExperimentsProbeConstants
         """;
 
     public const string LawHolder = """
-        using DSAExperimentation.Experiments.Declarations;
 
         namespace Probe.Tests;
 
@@ -86,7 +85,6 @@ internal static class ExperimentsProbeConstants
         """;
 
     public const string UnsuitedLawHolder = """
-        using DSAExperimentation.Experiments.Declarations;
 
         namespace Probe.Tests;
 
@@ -95,7 +93,6 @@ internal static class ExperimentsProbeConstants
         """;
 
     public const string OrderedLawHolder = """
-        using DSAExperimentation.Experiments.Declarations;
 
         namespace Probe.Tests;
 
@@ -107,7 +104,6 @@ internal static class ExperimentsProbeConstants
         """;
 
     public const string ArmHolder = """
-        using DSAExperimentation.Experiments.Declarations;
         using Probe.Families;
 
         namespace Probe.Benchmarks;
@@ -130,7 +126,6 @@ internal static class ExperimentsProbeConstants
         """;
 
     public const string TemplatelessArmHolder = """
-        using DSAExperimentation.Experiments.Declarations;
 
         namespace Probe.Benchmarks;
 
@@ -141,7 +136,6 @@ internal static class ExperimentsProbeConstants
     // P5.5's fixture: a family whose law suite has a fact and whose benchmark class has a template, with neither
     // holder naming the configuration a declaration adds.
     public static string FixtureFamily(string configuration) => $$"""
-        using DSAExperimentation.Experiments.Declarations;
 
         namespace Probe.Fixtures;
 
@@ -195,7 +189,6 @@ internal static class ExperimentsProbeConstants
         """;
 
     public const string FixtureLawHolder = """
-        using DSAExperimentation.Experiments.Declarations;
 
         namespace Probe.Facilities;
 
@@ -204,8 +197,6 @@ internal static class ExperimentsProbeConstants
         """;
 
     public const string FixtureArmHolder = """
-        using DSAExperimentation.Experiments.Declarations;
-        using Probe.Fixtures;
 
         namespace Probe.Benchmarks;
 

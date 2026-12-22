@@ -1,5 +1,5 @@
 using System.Numerics;
-using DSAExperimentation.Algorithms.NumberTheory;
+using DSAExperimentation.Domain.Mathematics.NumberTheory;
 using DSAExperimentation.Algorithms.Search.GameSearch.Minesweeper;
 using DSAExperimentation.Domain.Games.Minesweeper;
 
