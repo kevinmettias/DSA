@@ -1855,6 +1855,20 @@
       "source": "declaration: generic constraint"
     },
     {
+      "from": "DSAExperimentation.Algorithms.Graphs.Laplacian.GraphLaplacian",
+      "kind": "requires",
+      "to": "DSAExperimentation.DataStructures.Graphs.IChildren\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Algorithms.Graphs.Laplacian.GraphLaplacian",
+      "kind": "requires",
+      "to": "DSAExperimentation.DataStructures.Graphs.ISuccessors\u00602",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
       "from": "DSAExperimentation.Algorithms.Graphs.Metrics.GraphEccentricity",
       "kind": "requires",
       "to": "DSAExperimentation.DataStructures.Graphs.IChildren\u00601",

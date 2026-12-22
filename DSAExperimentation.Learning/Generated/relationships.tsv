@@ -217,6 +217,8 @@ DSAExperimentation.Algorithms.Graphs.Folding.OrderedFrameCursor`5+OrderedSuccess
 DSAExperimentation.Algorithms.Graphs.Folding.UnmemoizedFold`2	implements	DSAExperimentation.Algorithms.Graphs.Folding.IFoldMemo`2	Declared	declaration: implemented interface
 DSAExperimentation.Algorithms.Graphs.Folding.ZipFoldAlgebra`5	implements	DSAExperimentation.Algorithms.Graphs.Folding.IFoldAlgebra`2	Declared	declaration: implemented interface
 DSAExperimentation.Algorithms.Graphs.Folding.ZipFoldAlgebra`5	requires	DSAExperimentation.Algorithms.Graphs.Folding.IFoldAlgebra`2	Declared	declaration: generic constraint
+DSAExperimentation.Algorithms.Graphs.Laplacian.GraphLaplacian	requires	DSAExperimentation.DataStructures.Graphs.IChildren`1	Declared	declaration: generic constraint
+DSAExperimentation.Algorithms.Graphs.Laplacian.GraphLaplacian	requires	DSAExperimentation.DataStructures.Graphs.ISuccessors`2	Declared	declaration: generic constraint
 DSAExperimentation.Algorithms.Graphs.Metrics.GraphEccentricity	requires	DSAExperimentation.DataStructures.Graphs.IChildren`1	Declared	declaration: generic constraint
 DSAExperimentation.Algorithms.Graphs.Metrics.GraphEccentricity	requires	DSAExperimentation.DataStructures.Graphs.IDenseVertices`1	Declared	declaration: generic constraint
 DSAExperimentation.Algorithms.Graphs.Metrics.GraphEccentricity	requires	DSAExperimentation.DataStructures.Graphs.ISuccessors`2	Declared	declaration: generic constraint
