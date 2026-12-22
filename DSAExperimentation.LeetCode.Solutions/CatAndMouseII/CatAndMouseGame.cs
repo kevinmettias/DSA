@@ -1,5 +1,5 @@
 using DSAExperimentation.Domain.Games.Turns;
-using DSAExperimentation.Domain.Mathematics.GameTheory;
+using DSAExperimentation.Domain.Mathematics.Algebra;
 
 namespace DSAExperimentation.LeetCode.Solutions.CatAndMouseII;
 

@@ -1,5 +1,5 @@
 using System.Collections.Immutable;
-using DSAExperimentation.Domain.Mathematics.GameTheory;
+using DSAExperimentation.Domain.Mathematics.Algebra;
 using DSAExperimentation.Algorithms.Search.DynamicProgramming;
 using DSAExperimentation.Algorithms.Search.GameSearch;
 

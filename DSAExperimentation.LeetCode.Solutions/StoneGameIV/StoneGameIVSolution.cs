@@ -1,4 +1,4 @@
-using DSAExperimentation.Domain.Mathematics.GameTheory;
+using DSAExperimentation.Domain.Mathematics.Algebra;
 using DSAExperimentation.Algorithms.Search.GameSearch;
 
 namespace DSAExperimentation.LeetCode.Solutions.StoneGameIV;

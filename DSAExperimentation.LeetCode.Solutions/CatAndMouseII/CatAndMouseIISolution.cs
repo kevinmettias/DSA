@@ -1,5 +1,5 @@
 using DSAExperimentation.Domain.Games.Turns;
-using DSAExperimentation.Domain.Mathematics.GameTheory;
+using DSAExperimentation.Domain.Mathematics.Algebra;
 using DSAExperimentation.Domain.Mathematics.Lattices;
 using DSAExperimentation.DataStructures.Graphs.Grids;
 using DSAExperimentation.Algorithms.Search.DynamicProgramming;
