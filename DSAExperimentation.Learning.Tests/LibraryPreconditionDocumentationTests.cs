@@ -23,7 +23,7 @@ public sealed class LibraryPreconditionDocumentationTests
     {
         ["DSAExperimentation/Algorithms/Graphs/Traversal/DepthFirst/DepthFirstSearch.cs"] =
             ["Precondition law: successors must produce a finite reachable set from start", "unchecked-precondition shape"],
-        ["DSAExperimentation/Algorithms/NumberTheory/LeastCommonMultiple.cs"] =
+        ["DSAExperimentation/Domain/Mathematics/Algebra/Rings/LeastCommonMultiple.cs"] =
             ["Precondition law: the answer must fit in Integer", "wraps silently rather than throwing"],
         ["DSAExperimentation/Algorithms/Search/Backtracking/Backtrack.cs"] =
             ["Precondition law", "Candidates must eventually stop offering legal"],
@@ -37,7 +37,7 @@ public sealed class LibraryPreconditionDocumentationTests
             ["Unenforced precondition", "nodes must include a representative from"],
         ["DSAExperimentation/Algorithms/Graphs/MinimumSpanningTrees/MinimumSpanningTree.cs"] =
             ["incomplete-vertices precondition violation", "same \"unchecked precondition\" treatment"],
-        ["DSAExperimentation/Algorithms/NumberTheory/GreatestCommonDivisor.cs"] =
+        ["DSAExperimentation/Domain/Mathematics/Algebra/Rings/GreatestCommonDivisor.cs"] =
             ["Precondition law, unchecked", "Integer.MinValue has no magnitude"],
         ["DSAExperimentation/DataStructures/Associative/IParetoOrder.cs"] =
             ["Precondition law, unchecked", "strict partial order"],
@@ -145,7 +145,7 @@ public sealed class LibraryPreconditionDocumentationTests
             ["NaN is the caller's precondition violation, unchecked", "NaN stays the caller's precondition"],
         ["DSAExperimentation/Domain/Mathematics/Algebra/Semirings/MaxTimes.cs"] =
             ["outside that range is the caller's precondition violation"],
-        ["DSAExperimentation/Algorithms/Geometry/ConvexHull.cs"] =
+        ["DSAExperimentation/Domain/Mathematics/Topology/ConvexHull.cs"] =
             ["range precondition", "chain is built in one array"],
         ["DSAExperimentation/Algorithms/Graphs/Reducing/Reduce.Binary.cs"] =
             ["caller's trusted tree precondition", "cyclic graph satisfying the slot interface"],
