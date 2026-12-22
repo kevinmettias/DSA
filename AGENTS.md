@@ -40,6 +40,11 @@ id.
 
 Read the JSON first to resolve a file, line and anchor, then read the targeted document range.
 
+Example queries:
+- section owners: `jq '.sections[] | select(.section == "17.9")' DOCUMENTATION-INDEX.json`
+- document headings: `jq '.documents[] | select(.path == "ARCHITECTURE.md") | .headings' DOCUMENTATION-INDEX.json`
+- active work item: `jq '.activeItems[] | select(.id == "L1")' DOCUMENTATION-INDEX.json`
+
 ## Working rules
 
 - Section numbers in `ARCHITECTURE.md` and work-item ids in the worklist are stable citations; rewrite

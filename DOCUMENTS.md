@@ -8,7 +8,7 @@ you need; the generated indexes join the authored documents without replacing th
 ## Documents
 
 - [README.md](README.md) — Repository front door: the library idea, problem corpus, layout and try-it commands (178 lines).
-- [AGENTS.md](AGENTS.md) — Agent entry point: where agents start and which documents hold rules, evidence and work (53 lines).
+- [AGENTS.md](AGENTS.md) — Agent entry point: where agents start and which documents hold rules, evidence and work (58 lines).
 - [DOCUMENTATION-INDEX.json](DOCUMENTATION-INDEX.json) — Machine-readable document index: documents, headings, stable sections and work-item ids (7720 lines).
 - [ARCHITECTURE-REFERENCE.md](ARCHITECTURE-REFERENCE.md) — Generated architecture index: every architecture heading and its companion document (400 lines).
 - [ARCHITECTURE.md](ARCHITECTURE.md) — Active rules: the architectural rules in force, with stable section numbers (3053 lines).
