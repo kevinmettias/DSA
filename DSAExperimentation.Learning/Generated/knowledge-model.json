@@ -30961,6 +30961,48 @@
       "source": "declaration: implemented interface"
     },
     {
+      "from": "DSAExperimentation.Domain.Mathematics.Categories.GraphPathCategory\u00603",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Categories.ICategory\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Categories.GraphPathCategory\u00603",
+      "kind": "requires",
+      "to": "DSAExperimentation.DataStructures.Graphs.IChildren\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Categories.GraphPathCategory\u00603",
+      "kind": "requires",
+      "to": "DSAExperimentation.DataStructures.Graphs.ISuccessors\u00602",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Categories.IAdjunction\u00606",
+      "kind": "requires",
+      "to": "DSAExperimentation.Domain.Mathematics.Categories.IFunctor\u00604",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Categories.MonoidCategory\u00602",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Categories.ICategory\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Categories.MonoidCategory\u00602",
+      "kind": "requires",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.IMonoid\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
       "from": "DSAExperimentation.Domain.Mathematics.Combinatorics.ExactCovers.ExactCover\u00601",
       "kind": "requires",
       "to": "DSAExperimentation.Domain.Mathematics.Combinatorics.ExactCovers.IExactCoverProblem",
