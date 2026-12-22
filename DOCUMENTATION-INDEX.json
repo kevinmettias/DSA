@@ -581,319 +581,319 @@
         },
         {
           "text": "17.6a How the tier order is enforced",
-          "line": 1261,
+          "line": 1270,
           "anchor": "176a-how-the-tier-order-is-enforced",
           "section": "17.6a"
         },
         {
           "text": "17.6b Mechanisms: a rule of their own that the caller observes",
-          "line": 1341,
+          "line": 1350,
           "anchor": "176b-mechanisms-a-rule-of-their-own-that-the-caller-observes",
           "section": "17.6b"
         },
         {
           "text": "17.6c Nothing below the harness touches the machine",
-          "line": 1395,
+          "line": 1404,
           "anchor": "176c-nothing-below-the-harness-touches-the-machine",
           "section": "17.6c"
         },
         {
           "text": "17.7 Tier 5: what stays in a harness",
-          "line": 1410,
+          "line": 1419,
           "anchor": "177-tier-5-what-stays-in-a-harness",
           "section": "17.7"
         },
         {
           "text": "17.8 Every arm returns the whole answer",
-          "line": 1473,
+          "line": 1482,
           "anchor": "178-every-arm-returns-the-whole-answer",
           "section": "17.8"
         },
         {
           "text": "17.9 Gate-compliance notes for the new tiers",
-          "line": 1489,
+          "line": 1498,
           "anchor": "179-gate-compliance-notes-for-the-new-tiers",
           "section": "17.9"
         },
         {
           "text": "17.10 Migration status",
-          "line": 1492,
+          "line": 1501,
           "anchor": "1710-migration-status",
           "section": "17.10"
         },
         {
           "text": "17.11 What every harness shares: LeetCode\u0027s conventions, a project of their own",
-          "line": 1495,
+          "line": 1504,
           "anchor": "1711-what-every-harness-shares-leetcodes-conventions-a-project-of-their-own",
           "section": "17.11"
         },
         {
           "text": "17.12 The LeetCode catalog: what LeetCode says, and the cases a harness runs",
-          "line": 1532,
+          "line": 1541,
           "anchor": "1712-the-leetcode-catalog-what-leetcode-says-and-the-cases-a-harness-runs",
           "section": "17.12"
         },
         {
           "text": "17.13 The catalog harness: generated benchmarks and one test, not a class per problem",
-          "line": 1614,
+          "line": 1623,
           "anchor": "1713-the-catalog-harness-generated-benchmarks-and-one-test-not-a-class-per-problem",
           "section": "17.13"
         },
         {
           "text": "18. Testing policy: every tier tests itself",
-          "line": 1976,
+          "line": 1985,
           "anchor": "18-testing-policy-every-tier-tests-itself",
           "section": "18"
         },
         {
           "text": "18.1 What \u0022direct unit test\u0022 means here",
-          "line": 1986,
+          "line": 1995,
           "anchor": "181-what-direct-unit-test-means-here",
           "section": "18.1"
         },
         {
           "text": "18.2 Why the naming rule is load-bearing, not cosmetic",
-          "line": 2000,
+          "line": 2009,
           "anchor": "182-why-the-naming-rule-is-load-bearing-not-cosmetic",
           "section": "18.2"
         },
         {
           "text": "18.3 What is covered, and how a nested type is named",
-          "line": 2012,
+          "line": 2021,
           "anchor": "183-what-is-covered-and-how-a-nested-type-is-named",
           "section": "18.3"
         },
         {
           "text": "18.4 The rule for new work",
-          "line": 2024,
+          "line": 2033,
           "anchor": "184-the-rule-for-new-work",
           "section": "18.4"
         },
         {
           "text": "18.5 The layering rules are tests, not prose",
-          "line": 2031,
+          "line": 2040,
           "anchor": "185-the-layering-rules-are-tests-not-prose",
           "section": "18.5"
         },
         {
           "text": "19. The pieces the solutions kept writing",
-          "line": 2114,
+          "line": 2123,
           "anchor": "19-the-pieces-the-solutions-kept-writing",
           "section": "19"
         },
         {
           "text": "19.1 \u0060MonotonicDeque\u0060: a window order, not a heap order or an element algebra",
-          "line": 2117,
+          "line": 2126,
           "anchor": "191-monotonicdeque-a-window-order-not-a-heap-order-or-an-element-algebra",
           "section": "19.1"
         },
         {
           "text": "19.2 \u0060PrefixSums\u0060: a consumer of the group chain, with a view rather than an interface",
-          "line": 2120,
+          "line": 2129,
           "anchor": "192-prefixsums-a-consumer-of-the-group-chain-with-a-view-rather-than-an-interface",
           "section": "19.2"
         },
         {
           "text": "19.3 \u0060CompressedCoordinates\u0060: a data structure by shape, filed by what it composes",
-          "line": 2123,
+          "line": 2132,
           "anchor": "193-compressedcoordinates-a-data-structure-by-shape-filed-by-what-it-composes",
           "section": "19.3"
         },
         {
           "text": "19.4 \u0060BreadthFirstDistances\u0060: naming an engine call, not a new mechanism",
-          "line": 2126,
+          "line": 2135,
           "anchor": "194-breadthfirstdistances-naming-an-engine-call-not-a-new-mechanism",
           "section": "19.4"
         },
         {
           "text": "19.5 \u0060PascalTriangle\u0060: the general form of \u0060FactorialTable\u0060",
-          "line": 2129,
+          "line": 2138,
           "anchor": "195-pascaltriangle-the-general-form-of-factorialtable",
           "section": "19.5"
         },
         {
           "text": "19.6 The alphabet: one contract, and its presets by language",
-          "line": 2132,
+          "line": 2141,
           "anchor": "196-the-alphabet-one-contract-and-its-presets-by-language",
           "section": "19.6"
         },
         {
           "text": "19.7 \u0060NearestBoundary\u0060 dispatches statically",
-          "line": 2135,
+          "line": 2144,
           "anchor": "197-nearestboundary-dispatches-statically",
           "section": "19.7"
         },
         {
           "text": "19.8 What adoption was measured to cost",
-          "line": 2138,
+          "line": 2147,
           "anchor": "198-what-adoption-was-measured-to-cost",
           "section": "19.8"
         },
         {
           "text": "19.9 Moving composed arms onto the engines",
-          "line": 2141,
+          "line": 2150,
           "anchor": "199-moving-composed-arms-onto-the-engines",
           "section": "19.9"
         },
         {
           "text": "19.10 Stopping early, several roots, in-order, and a fold without an array per node",
-          "line": 2144,
+          "line": 2153,
           "anchor": "1910-stopping-early-several-roots-in-order-and-a-fold-without-an-array-per-node",
           "section": "19.10"
         },
         {
           "text": "20. Worked example: the queue family, configurations of one buffer",
-          "line": 2147,
+          "line": 2156,
           "anchor": "20-worked-example-the-queue-family-configurations-of-one-buffer",
           "section": "20"
         },
         {
           "text": "21. Generality, specialization and experiments: the decisions of 2026-12-02",
-          "line": 2151,
+          "line": 2160,
           "anchor": "21-generality-specialization-and-experiments-the-decisions-of-2026-12-02",
           "section": "21"
         },
         {
           "text": "21.1 The layout keeps each family together",
-          "line": 2160,
+          "line": 2169,
           "anchor": "211-the-layout-keeps-each-family-together",
           "section": "21.1"
         },
         {
           "text": "21.2 Implementation families, configurations, strategies and experiments",
-          "line": 2186,
+          "line": 2195,
           "anchor": "212-implementation-families-configurations-strategies-and-experiments",
           "section": "21.2"
         },
         {
           "text": "21.3 Roles are labels, not a kind",
-          "line": 2235,
+          "line": 2244,
           "anchor": "213-roles-are-labels-not-a-kind",
           "section": "21.3"
         },
         {
           "text": "21.4 The concept index",
-          "line": 2252,
+          "line": 2261,
           "anchor": "214-the-concept-index",
           "section": "21.4"
         },
         {
           "text": "21.5 Correctness and measurement integrity",
-          "line": 2395,
+          "line": 2404,
           "anchor": "215-correctness-and-measurement-integrity",
           "section": "21.5"
         },
         {
           "text": "21.6 The order of work",
-          "line": 2487,
+          "line": 2496,
           "anchor": "216-the-order-of-work",
           "section": "21.6"
         },
         {
           "text": "21.7 Studying with the repository",
-          "line": 2525,
+          "line": 2534,
           "anchor": "217-studying-with-the-repository",
           "section": "21.7"
         },
         {
           "text": "21.8 Purpose beyond LeetCode: languages and replacement",
-          "line": 2634,
+          "line": 2643,
           "anchor": "218-purpose-beyond-leetcode-languages-and-replacement",
           "section": "21.8"
         },
         {
           "text": "21.9 Standing rules revised for the redesign",
-          "line": 2747,
+          "line": 2756,
           "anchor": "219-standing-rules-revised-for-the-redesign",
           "section": "21.9"
         },
         {
           "text": "21.10 Strategy surfaces and the specialization frontier (owner, 2026-12-08)",
-          "line": 2790,
+          "line": 2799,
           "anchor": "2110-strategy-surfaces-and-the-specialization-frontier-owner-2026-12-08",
           "section": "21.10"
         },
         {
           "text": "21.11 What the repository knows, and in what form (owner, 2026-12-08)",
-          "line": 2920,
+          "line": 2929,
           "anchor": "2111-what-the-repository-knows-and-in-what-form-owner-2026-12-08",
           "section": "21.11"
         },
         {
           "text": "21.12 What the frontier measurements say (2026-12-08)",
-          "line": 2945,
+          "line": 2954,
           "anchor": "2112-what-the-frontier-measurements-say-2026-12-08",
           "section": "21.12"
         },
         {
           "text": "21.13 What the later measurements add (runs 9 to 18, 2026-12-09)",
-          "line": 2949,
+          "line": 2958,
           "anchor": "2113-what-the-later-measurements-add-runs-9-to-18-2026-12-09",
           "section": "21.13"
         },
         {
           "text": "21.14 Exact contracts, valid compositions and the standing of the measurements (the review of 2026-12-09)",
-          "line": 2953,
+          "line": 2962,
           "anchor": "2114-exact-contracts-valid-compositions-and-the-standing-of-the-measurements-the-review-of-2026-12-09",
           "section": "21.14"
         },
         {
           "text": "21.15 Coverage, lifecycle stages and the intermediate rungs (the review of 2026-12-09)",
-          "line": 2981,
+          "line": 2990,
           "anchor": "2115-coverage-lifecycle-stages-and-the-intermediate-rungs-the-review-of-2026-12-09",
           "section": "21.15"
         },
         {
           "text": "21.16 What reproduction says (run 30, 2026-12-10)",
-          "line": 3048,
+          "line": 3057,
           "anchor": "2116-what-reproduction-says-run-30-2026-12-10",
           "section": "21.16"
         },
         {
           "text": "21.17 What the rungs and the use-only twins say (run 31, 2026-12-10)",
-          "line": 3052,
+          "line": 3061,
           "anchor": "2117-what-the-rungs-and-the-use-only-twins-say-run-31-2026-12-10",
           "section": "21.17"
         },
         {
           "text": "21.18 What the border twins say (run 32, 2026-12-10)",
-          "line": 3056,
+          "line": 3065,
           "anchor": "2118-what-the-border-twins-say-run-32-2026-12-10",
           "section": "21.18"
         },
         {
           "text": "21.19 What the structures hold (retained size, 2026-12-10)",
-          "line": 3060,
+          "line": 3069,
           "anchor": "2119-what-the-structures-hold-retained-size-2026-12-10",
           "section": "21.19"
         },
         {
           "text": "21.20 Where a bound lives, and the open rows read again (runs 33 and 34, 2026-12-10)",
-          "line": 3064,
+          "line": 3073,
           "anchor": "2120-where-a-bound-lives-and-the-open-rows-read-again-runs-33-and-34-2026-12-10",
           "section": "21.20"
         },
         {
           "text": "21.21 The window over stacks, and what one call reaches (run 35 and the first peak readings, 2026-12-14)",
-          "line": 3068,
+          "line": 3077,
           "anchor": "2121-the-window-over-stacks-and-what-one-call-reaches-run-35-and-the-first-peak-readings-2026-12-14",
           "section": "21.21"
         },
         {
           "text": "21.22 The open rows in a third session (run 36, 2026-12-15)",
-          "line": 3072,
+          "line": 3081,
           "anchor": "2122-the-open-rows-in-a-third-session-run-36-2026-12-15",
           "section": "21.22"
         },
         {
           "text": "21.23 Generated-code inspection of the right-to-left readings and the representation matrix (2026-12-19)",
-          "line": 3076,
+          "line": 3085,
           "anchor": "2123-generated-code-inspection-of-the-right-to-left-readings-and-the-representation-matrix-2026-12-19",
           "section": "21.23"
         },
         {
           "text": "21.24 Generated-code inspection of the right-to-left construction arms, the window storages and the composed caches (2026-12-19)",
-          "line": 3080,
+          "line": 3089,
           "anchor": "2124-generated-code-inspection-of-the-right-to-left-construction-arms-the-window-storages-and-the-composed-caches-2026-12-19",
           "section": "21.24"
         }
@@ -1681,133 +1681,133 @@
         },
         {
           "text": "L12 recorded objectives (not yet specified or authorized)",
-          "line": 1189,
+          "line": 1195,
           "anchor": "l12-recorded-objectives-not-yet-specified-or-authorized",
           "section": null
         },
         {
           "text": "Testing",
-          "line": 1810,
+          "line": 1816,
           "anchor": "testing",
           "section": null
         },
         {
           "text": "The solution-tier waiver hid real gaps \u2014 FIXED",
-          "line": 1812,
+          "line": 1818,
           "anchor": "the-solution-tier-waiver-hid-real-gaps--fixed",
           "section": null
         },
         {
           "text": "P2 was half a rename job \u2014 DONE",
-          "line": 1845,
+          "line": 1851,
           "anchor": "p2-was-half-a-rename-job--done",
           "section": null
         },
         {
           "text": "The two test projects \u2014 DONE (\u0060b1939cc8\u0060)",
-          "line": 1854,
+          "line": 1860,
           "anchor": "the-two-test-projects--done-b1939cc8",
           "section": null
         },
         {
           "text": "Answer equality \u2014 DONE",
-          "line": 1859,
+          "line": 1865,
           "anchor": "answer-equality--done",
           "section": null
         },
         {
           "text": "List/tree builder copies \u2014 DONE",
-          "line": 1868,
+          "line": 1874,
           "anchor": "listtree-builder-copies--done",
           "section": null
         },
         {
           "text": "Redundant agreement theories \u2014 DONE (\u00605fdbd84c\u0060)",
-          "line": 1881,
+          "line": 1887,
           "anchor": "redundant-agreement-theories--done-5fdbd84c",
           "section": null
         },
         {
           "text": "Architecture tests \u2014 DONE (\u0060cd71ef9e\u0060)",
-          "line": 1886,
+          "line": 1892,
           "anchor": "architecture-tests--done-cd71ef9e",
           "section": null
         },
         {
           "text": "Benchmarking",
-          "line": 1896,
+          "line": 1902,
           "anchor": "benchmarking",
           "section": null
         },
         {
           "text": "Arms return the full answer \u2014 DONE",
-          "line": 1898,
+          "line": 1904,
           "anchor": "arms-return-the-full-answer--done",
           "section": null
         },
         {
           "text": "Measured code is tested code \u2014 DONE",
-          "line": 1931,
+          "line": 1937,
           "anchor": "measured-code-is-tested-code--done",
           "section": null
         },
         {
           "text": "Sizes that can show scaling \u2014 DONE where the problem leaves room",
-          "line": 1938,
+          "line": 1944,
           "anchor": "sizes-that-can-show-scaling--done-where-the-problem-leaves-room",
           "section": null
         },
         {
           "text": "Tiny examples and timed rebuilds \u2014 DONE",
-          "line": 1993,
+          "line": 1999,
           "anchor": "tiny-examples-and-timed-rebuilds--done",
           "section": null
         },
         {
           "text": "Every benchmark inside LeetCode\u0027s constraints \u2014 DONE",
-          "line": 2015,
+          "line": 2021,
           "anchor": "every-benchmark-inside-leetcodes-constraints--done",
           "section": null
         },
         {
           "text": "Shared generators \u2014 DONE",
-          "line": 2048,
+          "line": 2054,
           "anchor": "shared-generators--done",
           "section": null
         },
         {
           "text": "Registry harness \u2014 RETIRED (\u0060527a541d\u0060), resolving P1",
-          "line": 2057,
+          "line": 2063,
           "anchor": "registry-harness--retired-527a541d-resolving-p1",
           "section": null
         },
         {
           "text": "Categories \u2014 DONE (\u006067f48363\u0060)",
-          "line": 2063,
+          "line": 2069,
           "anchor": "categories--done-67f48363",
           "section": null
         },
         {
           "text": "Per-class boilerplate \u2014 DONE (\u0060da0c03f5\u0060)",
-          "line": 2068,
+          "line": 2074,
           "anchor": "per-class-boilerplate--done-da0c03f5",
           "section": null
         },
         {
           "text": "Found along the way",
-          "line": 2075,
+          "line": 2081,
           "anchor": "found-along-the-way",
           "section": null
         },
         {
           "text": "Earlier items",
-          "line": 2225,
+          "line": 2231,
           "anchor": "earlier-items",
           "section": null
         },
         {
           "text": "What is healthy",
-          "line": 2264,
+          "line": 2270,
           "anchor": "what-is-healthy",
           "section": null
         }
@@ -5271,7 +5271,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "17.6a How the tier order is enforced",
-      "line": 1261,
+      "line": 1270,
       "anchor": "176a-how-the-tier-order-is-enforced"
     },
     {
@@ -5279,7 +5279,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "17.6b Mechanisms: a rule of their own that the caller observes",
-      "line": 1341,
+      "line": 1350,
       "anchor": "176b-mechanisms-a-rule-of-their-own-that-the-caller-observes"
     },
     {
@@ -5287,7 +5287,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "17.6c Nothing below the harness touches the machine",
-      "line": 1395,
+      "line": 1404,
       "anchor": "176c-nothing-below-the-harness-touches-the-machine"
     },
     {
@@ -5295,7 +5295,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "17.7 Tier 5: what stays in a harness",
-      "line": 1410,
+      "line": 1419,
       "anchor": "177-tier-5-what-stays-in-a-harness"
     },
     {
@@ -5311,7 +5311,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "17.8 Every arm returns the whole answer",
-      "line": 1473,
+      "line": 1482,
       "anchor": "178-every-arm-returns-the-whole-answer"
     },
     {
@@ -5335,7 +5335,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "17.9 Gate-compliance notes for the new tiers",
-      "line": 1489,
+      "line": 1498,
       "anchor": "179-gate-compliance-notes-for-the-new-tiers"
     },
     {
@@ -5359,7 +5359,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "17.10 Migration status",
-      "line": 1492,
+      "line": 1501,
       "anchor": "1710-migration-status"
     },
     {
@@ -5375,7 +5375,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "17.11 What every harness shares: LeetCode\u0027s conventions, a project of their own",
-      "line": 1495,
+      "line": 1504,
       "anchor": "1711-what-every-harness-shares-leetcodes-conventions-a-project-of-their-own"
     },
     {
@@ -5383,7 +5383,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "17.12 The LeetCode catalog: what LeetCode says, and the cases a harness runs",
-      "line": 1532,
+      "line": 1541,
       "anchor": "1712-the-leetcode-catalog-what-leetcode-says-and-the-cases-a-harness-runs"
     },
     {
@@ -5399,7 +5399,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "17.13 The catalog harness: generated benchmarks and one test, not a class per problem",
-      "line": 1614,
+      "line": 1623,
       "anchor": "1713-the-catalog-harness-generated-benchmarks-and-one-test-not-a-class-per-problem"
     },
     {
@@ -5415,7 +5415,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "18. Testing policy: every tier tests itself",
-      "line": 1976,
+      "line": 1985,
       "anchor": "18-testing-policy-every-tier-tests-itself"
     },
     {
@@ -5423,7 +5423,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "18.1 What \u0022direct unit test\u0022 means here",
-      "line": 1986,
+      "line": 1995,
       "anchor": "181-what-direct-unit-test-means-here"
     },
     {
@@ -5431,7 +5431,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "18.2 Why the naming rule is load-bearing, not cosmetic",
-      "line": 2000,
+      "line": 2009,
       "anchor": "182-why-the-naming-rule-is-load-bearing-not-cosmetic"
     },
     {
@@ -5439,7 +5439,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "18.3 What is covered, and how a nested type is named",
-      "line": 2012,
+      "line": 2021,
       "anchor": "183-what-is-covered-and-how-a-nested-type-is-named"
     },
     {
@@ -5447,7 +5447,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "18.4 The rule for new work",
-      "line": 2024,
+      "line": 2033,
       "anchor": "184-the-rule-for-new-work"
     },
     {
@@ -5455,7 +5455,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "18.5 The layering rules are tests, not prose",
-      "line": 2031,
+      "line": 2040,
       "anchor": "185-the-layering-rules-are-tests-not-prose"
     },
     {
@@ -5471,7 +5471,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "19. The pieces the solutions kept writing",
-      "line": 2114,
+      "line": 2123,
       "anchor": "19-the-pieces-the-solutions-kept-writing"
     },
     {
@@ -5487,7 +5487,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "19.1 \u0060MonotonicDeque\u0060: a window order, not a heap order or an element algebra",
-      "line": 2117,
+      "line": 2126,
       "anchor": "191-monotonicdeque-a-window-order-not-a-heap-order-or-an-element-algebra"
     },
     {
@@ -5503,7 +5503,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "19.2 \u0060PrefixSums\u0060: a consumer of the group chain, with a view rather than an interface",
-      "line": 2120,
+      "line": 2129,
       "anchor": "192-prefixsums-a-consumer-of-the-group-chain-with-a-view-rather-than-an-interface"
     },
     {
@@ -5519,7 +5519,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "19.3 \u0060CompressedCoordinates\u0060: a data structure by shape, filed by what it composes",
-      "line": 2123,
+      "line": 2132,
       "anchor": "193-compressedcoordinates-a-data-structure-by-shape-filed-by-what-it-composes"
     },
     {
@@ -5535,7 +5535,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "19.4 \u0060BreadthFirstDistances\u0060: naming an engine call, not a new mechanism",
-      "line": 2126,
+      "line": 2135,
       "anchor": "194-breadthfirstdistances-naming-an-engine-call-not-a-new-mechanism"
     },
     {
@@ -5551,7 +5551,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "19.5 \u0060PascalTriangle\u0060: the general form of \u0060FactorialTable\u0060",
-      "line": 2129,
+      "line": 2138,
       "anchor": "195-pascaltriangle-the-general-form-of-factorialtable"
     },
     {
@@ -5567,7 +5567,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "19.6 The alphabet: one contract, and its presets by language",
-      "line": 2132,
+      "line": 2141,
       "anchor": "196-the-alphabet-one-contract-and-its-presets-by-language"
     },
     {
@@ -5583,7 +5583,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "19.7 \u0060NearestBoundary\u0060 dispatches statically",
-      "line": 2135,
+      "line": 2144,
       "anchor": "197-nearestboundary-dispatches-statically"
     },
     {
@@ -5599,7 +5599,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "19.8 What adoption was measured to cost",
-      "line": 2138,
+      "line": 2147,
       "anchor": "198-what-adoption-was-measured-to-cost"
     },
     {
@@ -5615,7 +5615,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "19.9 Moving composed arms onto the engines",
-      "line": 2141,
+      "line": 2150,
       "anchor": "199-moving-composed-arms-onto-the-engines"
     },
     {
@@ -5631,7 +5631,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "19.10 Stopping early, several roots, in-order, and a fold without an array per node",
-      "line": 2144,
+      "line": 2153,
       "anchor": "1910-stopping-early-several-roots-in-order-and-a-fold-without-an-array-per-node"
     },
     {
@@ -5647,7 +5647,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "20. Worked example: the queue family, configurations of one buffer",
-      "line": 2147,
+      "line": 2156,
       "anchor": "20-worked-example-the-queue-family-configurations-of-one-buffer"
     },
     {
@@ -5655,7 +5655,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "21. Generality, specialization and experiments: the decisions of 2026-12-02",
-      "line": 2151,
+      "line": 2160,
       "anchor": "21-generality-specialization-and-experiments-the-decisions-of-2026-12-02"
     },
     {
@@ -5663,7 +5663,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "21.1 The layout keeps each family together",
-      "line": 2160,
+      "line": 2169,
       "anchor": "211-the-layout-keeps-each-family-together"
     },
     {
@@ -5671,7 +5671,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "21.2 Implementation families, configurations, strategies and experiments",
-      "line": 2186,
+      "line": 2195,
       "anchor": "212-implementation-families-configurations-strategies-and-experiments"
     },
     {
@@ -5679,7 +5679,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "21.3 Roles are labels, not a kind",
-      "line": 2235,
+      "line": 2244,
       "anchor": "213-roles-are-labels-not-a-kind"
     },
     {
@@ -5687,7 +5687,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "21.4 The concept index",
-      "line": 2252,
+      "line": 2261,
       "anchor": "214-the-concept-index"
     },
     {
@@ -5695,7 +5695,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "21.5 Correctness and measurement integrity",
-      "line": 2395,
+      "line": 2404,
       "anchor": "215-correctness-and-measurement-integrity"
     },
     {
@@ -5703,7 +5703,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "21.6 The order of work",
-      "line": 2487,
+      "line": 2496,
       "anchor": "216-the-order-of-work"
     },
     {
@@ -5711,7 +5711,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "21.7 Studying with the repository",
-      "line": 2525,
+      "line": 2534,
       "anchor": "217-studying-with-the-repository"
     },
     {
@@ -5719,7 +5719,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "21.8 Purpose beyond LeetCode: languages and replacement",
-      "line": 2634,
+      "line": 2643,
       "anchor": "218-purpose-beyond-leetcode-languages-and-replacement"
     },
     {
@@ -5727,7 +5727,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "21.9 Standing rules revised for the redesign",
-      "line": 2747,
+      "line": 2756,
       "anchor": "219-standing-rules-revised-for-the-redesign"
     },
     {
@@ -5735,7 +5735,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "21.10 Strategy surfaces and the specialization frontier (owner, 2026-12-08)",
-      "line": 2790,
+      "line": 2799,
       "anchor": "2110-strategy-surfaces-and-the-specialization-frontier-owner-2026-12-08"
     },
     {
@@ -5743,7 +5743,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "21.11 What the repository knows, and in what form (owner, 2026-12-08)",
-      "line": 2920,
+      "line": 2929,
       "anchor": "2111-what-the-repository-knows-and-in-what-form-owner-2026-12-08"
     },
     {
@@ -5759,7 +5759,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "21.12 What the frontier measurements say (2026-12-08)",
-      "line": 2945,
+      "line": 2954,
       "anchor": "2112-what-the-frontier-measurements-say-2026-12-08"
     },
     {
@@ -5775,7 +5775,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "21.13 What the later measurements add (runs 9 to 18, 2026-12-09)",
-      "line": 2949,
+      "line": 2958,
       "anchor": "2113-what-the-later-measurements-add-runs-9-to-18-2026-12-09"
     },
     {
@@ -5791,7 +5791,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "21.14 Exact contracts, valid compositions and the standing of the measurements (the review of 2026-12-09)",
-      "line": 2953,
+      "line": 2962,
       "anchor": "2114-exact-contracts-valid-compositions-and-the-standing-of-the-measurements-the-review-of-2026-12-09"
     },
     {
@@ -5799,7 +5799,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "21.15 Coverage, lifecycle stages and the intermediate rungs (the review of 2026-12-09)",
-      "line": 2981,
+      "line": 2990,
       "anchor": "2115-coverage-lifecycle-stages-and-the-intermediate-rungs-the-review-of-2026-12-09"
     },
     {
@@ -5815,7 +5815,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "21.16 What reproduction says (run 30, 2026-12-10)",
-      "line": 3048,
+      "line": 3057,
       "anchor": "2116-what-reproduction-says-run-30-2026-12-10"
     },
     {
@@ -5831,7 +5831,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "21.17 What the rungs and the use-only twins say (run 31, 2026-12-10)",
-      "line": 3052,
+      "line": 3061,
       "anchor": "2117-what-the-rungs-and-the-use-only-twins-say-run-31-2026-12-10"
     },
     {
@@ -5847,7 +5847,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "21.18 What the border twins say (run 32, 2026-12-10)",
-      "line": 3056,
+      "line": 3065,
       "anchor": "2118-what-the-border-twins-say-run-32-2026-12-10"
     },
     {
@@ -5863,7 +5863,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "21.19 What the structures hold (retained size, 2026-12-10)",
-      "line": 3060,
+      "line": 3069,
       "anchor": "2119-what-the-structures-hold-retained-size-2026-12-10"
     },
     {
@@ -5879,7 +5879,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "21.20 Where a bound lives, and the open rows read again (runs 33 and 34, 2026-12-10)",
-      "line": 3064,
+      "line": 3073,
       "anchor": "2120-where-a-bound-lives-and-the-open-rows-read-again-runs-33-and-34-2026-12-10"
     },
     {
@@ -5895,7 +5895,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "21.21 The window over stacks, and what one call reaches (run 35 and the first peak readings, 2026-12-14)",
-      "line": 3068,
+      "line": 3077,
       "anchor": "2121-the-window-over-stacks-and-what-one-call-reaches-run-35-and-the-first-peak-readings-2026-12-14"
     },
     {
@@ -5911,7 +5911,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "21.22 The open rows in a third session (run 36, 2026-12-15)",
-      "line": 3072,
+      "line": 3081,
       "anchor": "2122-the-open-rows-in-a-third-session-run-36-2026-12-15"
     },
     {
@@ -5927,7 +5927,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "21.23 Generated-code inspection of the right-to-left readings and the representation matrix (2026-12-19)",
-      "line": 3076,
+      "line": 3085,
       "anchor": "2123-generated-code-inspection-of-the-right-to-left-readings-and-the-representation-matrix-2026-12-19"
     },
     {
@@ -5943,7 +5943,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "21.24 Generated-code inspection of the right-to-left construction arms, the window storages and the composed caches (2026-12-19)",
-      "line": 3080,
+      "line": 3089,
       "anchor": "2124-generated-code-inspection-of-the-right-to-left-construction-arms-the-window-storages-and-the-composed-caches-2026-12-19"
     }
   ],
@@ -6270,25 +6270,25 @@
       "id": "D15",
       "label": "\u2014 retire free mutation from the binary and rooted tree nodes?",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 651
+      "line": 657
     },
     {
       "id": "P2",
       "label": "8a\u0027s \u0060OutOfBounds\u0060 migration: 301 promise types, or one harness-applied bounds promise?",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 676
+      "line": 682
     },
     {
       "id": "P2",
       "label": "8b\u0027s \u0060NotOfDeclaredType\u0060 cases cannot be carried by a typed promise \u2014 drop them, or widen\r\n  the promise mechanism?",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 693
+      "line": 699
     },
     {
       "id": "D35",
       "label": "\u2014 how does a child-slot view over a dense value vertex state an empty slot, and may\r\n  \u0060IChildSlots\u0060 change?",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 725
+      "line": 731
     }
   ],
   "historicalItems": [

@@ -11,7 +11,7 @@ you need; the generated indexes join the authored documents without replacing th
 - [AGENTS.md](AGENTS.md) — Agent entry point: where agents start and which documents hold rules, evidence and work (58 lines).
 - [DOCUMENTATION-INDEX.json](DOCUMENTATION-INDEX.json) — Machine-readable document index: documents, headings, stable sections and work-item ids (7774 lines).
 - [ARCHITECTURE-REFERENCE.md](ARCHITECTURE-REFERENCE.md) — Generated architecture index: every architecture heading and its companion document (400 lines).
-- [ARCHITECTURE.md](ARCHITECTURE.md) — Active rules: the architectural rules in force, with stable section numbers (3083 lines).
+- [ARCHITECTURE.md](ARCHITECTURE.md) — Active rules: the architectural rules in force, with stable section numbers (3092 lines).
 - [ARCHITECTURE-RATIONALE.md](ARCHITECTURE-RATIONALE.md) — Rationale: detailed operational notes, migration status and case studies (577 lines).
 - [ARCHITECTURE-HISTORY.md](ARCHITECTURE-HISTORY.md) — History: how the rules changed and the migration decision log (4277 lines).
 - [ARCHITECTURE-EVIDENCE.md](ARCHITECTURE-EVIDENCE.md) — Evidence: measurements, run logs and generated-code inspections (596 lines).
@@ -19,8 +19,8 @@ you need; the generated indexes join the authored documents without replacing th
 - [ARCHITECTURE-EXAMPLES.md](ARCHITECTURE-EXAMPLES.md) — Worked examples: the worked examples linked from the active rules (920 lines).
 - [ARCHITECTURE-INVENTORY.md](ARCHITECTURE-INVENTORY.md) — Inventory: the folder and type inventories (256 lines).
 - [IMPROVEMENT-WORKLIST-REFERENCE.md](IMPROVEMENT-WORKLIST-REFERENCE.md) — Generated worklist index: active, programme and historical worklist headings (629 lines).
-- [IMPROVEMENT-WORKLIST.md](IMPROVEMENT-WORKLIST.md) — Active ledger: open work, owner queue, open programmes and recorded objectives (2278 lines).
-- [IMPROVEMENT-WORKLIST-PROGRAM.md](IMPROVEMENT-WORKLIST-PROGRAM.md) — Programme records: detailed programme specifications and decision records (2831 lines).
+- [IMPROVEMENT-WORKLIST.md](IMPROVEMENT-WORKLIST.md) — Active ledger: open work, owner queue, open programmes and recorded objectives (2284 lines).
+- [IMPROVEMENT-WORKLIST-PROGRAM.md](IMPROVEMENT-WORKLIST-PROGRAM.md) — Programme records: detailed programme specifications and decision records (2958 lines).
 - [IMPROVEMENT-WORKLIST-HISTORY.md](IMPROVEMENT-WORKLIST-HISTORY.md) — History: closed phase ledgers and loop decisions (20780 lines).
 - [DSAExperimentation.Learning/Generated/README.md](DSAExperimentation.Learning/Generated/README.md) — Learning front door: concepts grouped by family and study path (115 lines).
 - [DSAExperimentation.Learning/Generated/Problems/README.md](DSAExperimentation.Learning/Generated/Problems/README.md) — Problem index: all 1,105 problems grouped by specialization chain (2536 lines).
@@ -29,7 +29,7 @@ you need; the generated indexes join the authored documents without replacing th
 - [DSAExperimentation.Learning/Generated/Specializations/README.md](DSAExperimentation.Learning/Generated/Specializations/README.md) — Specialization index: every specialization record and its implementations (34 lines).
 - [DSAExperimentation.Learning/Generated/Specializations/Matrices.md](DSAExperimentation.Learning/Generated/Specializations/Matrices.md) — Specialization matrices: representation-by-algorithm experiment matrices (210 lines).
 - [DSAExperimentation.Learning/Generated/Study/README.md](DSAExperimentation.Learning/Generated/Study/README.md) — Study views: study paths, blind lists, keys and progress (36 lines).
-- [DSAExperimentation.Learning/Generated/knowledge-model.json](DSAExperimentation.Learning/Generated/knowledge-model.json) — Machine-readable knowledge model: concepts, relationships, specializations and invariant assurances for external tools (158735 lines).
+- [DSAExperimentation.Learning/Generated/knowledge-model.json](DSAExperimentation.Learning/Generated/knowledge-model.json) — Machine-readable knowledge model: concepts, relationships, specializations and invariant assurances for external tools (159687 lines).
 
 ## Quick routes
 

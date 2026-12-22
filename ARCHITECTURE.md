@@ -1194,6 +1194,15 @@ library-against-library comparison each was written for still stands.
   `DSAExperimentation.Tests/Domain/`. Not "a shape that happens to have been introduced for one
   problem"; a shape is tier 1 or 2 by the first two rules.
 
+**A mathematical topic is split by register, not duplicated.** Its objects, facts and capabilities
+are `Domain/` (`Domain/Mathematics/NumberTheory`'s `Primes`, `Domain/Mathematics/Geometry`'s
+`EuclideanPlane`, `Domain/Mathematics/Modular`'s `IModulus`/`IPrimeModulus`); its engines — the
+computations over them, generic over a capability (`IBinaryInteger<T>`, `IPrimeModulus`) or composing
+one — are `Algorithms/` (`Algorithms/NumberTheory`, `Algorithms/Geometry`, `Algorithms/LinearAlgebra`,
+`Algorithms/PermutationGroups`). The same topic name appears in both tiers by design, once per
+register, and the concept index joins the two; this is §13.5's engine rule applied to a mathematical
+subject, not a seam.
+
 How many problems share a type is a *sharing* test, not a classification test: it says the type
 must not be duplicated, and nothing about which tier it belongs to. "Edge = differs in exactly one
 position" is a shape rule exactly like `GridTopology`'s "edge = 4 orthogonal neighbours", so the

@@ -2824,8 +2824,135 @@ contract (§21.10), never as scaffolding.
   - Must not: reimplement Smith normal form; build homotopy or simplicial complexes here; claim a
     homology group for an infinite complex.
 
+- **U5. Error-correcting codes and entropy.**
+  - Change: add `ILinearCode<TField, TSymbol>` (a vector subspace with the Hamming metric, minimum
+    distance, encode and decode) over `IField`/`IPrimeModulus` — the finite field already exists — a
+    Hamming-code witness, and the syndrome-decoding engine that reads the metric off the existing
+    Hamming graph; `IEntropy` as a law-bearing function beside it.
+  - Territory: `Domain/Mathematics/Codes/` (the contract) and `Algorithms/` (the decode engine), the
+    §17.6 register split.
+  - Done when: a law suite holds the subspace laws and the minimum-distance claim; a Hamming code
+    corrects a single error against a known message; a mutation of each law is killed.
+  - Must not: build continuous information theory (Shannon capacity, continuous channels); reimplement
+    finite-field arithmetic (use `IPrimeModulus`).
+
+- **U6. Discrete probability and Markov chains.**
+  - Change: add `IDistribution<T>` (a normalized measure over a finite set, expectation, sampling),
+    witnessed by the existing `AliasSampler`/`PrefixSumSampler` as sampling engines; a Markov chain as a
+    transition matrix over `ISemiring` with stationary-distribution and absorption engines.
+  - Territory: `Domain/Mathematics/Probability/` (the contract) and `Algorithms/` (the chain engines
+    over `ISemiring`).
+  - Done when: the distribution laws hold (normalization, additivity, expectation is linear); a chain's
+    stationary distribution matches a known answer; a mutation killed.
+  - Must not: build continuous probability (measure theory, Itô calculus); conflate a sampler (engine)
+    with the distribution (contract).
+
+- **U7. Finite Fourier and characters.**
+  - Change: add the discrete Fourier transform and character table over a finite abelian group as an
+    engine over `IAbelianGroup<T>` and `IField<T>`, with convolution via the DFT. Name it representation
+    theory, not analysis.
+  - Territory: `Domain/Mathematics/Algebra/Harmonic/` (the finite, algebraic half only).
+  - Done when: the DFT inverts (`F ∘ F⁻¹ = identity`) on a known group and a convolution theorem holds;
+    a mutation killed.
+  - Must not: build continuous Fourier or name the folder "analysis"; claim results for non-abelian
+    groups (that is representation theory proper, a later item).
+
+- **U8. Unified order theory.**
+  - Change: add `IPartialOrder<T>` (reflexive, antisymmetric, transitive), `ITotalOrder<T> :
+    IPartialOrder<T>`, `IStrictOrder<T>`, `IGaloisConnection<T, U>` (a pair of monotone maps, adjoint:
+    `f(x) ≤ y ⟺ x ≤ g(y)`), and the compositions `IReverseOrder`, `ILexicographicOrder`,
+    `ICompositeOrder`. The existing `IHeapOrder`, `IWindowOrder`, `IParetoOrder` and
+    `NaturalOrderComparer`/`RuntimeComparer` re-witness the orders they already state.
+  - Territory: a new `Domain/Mathematics/Order/`, and the law suites. The existing orders and comparers
+    gain only their new base, no semantic change.
+  - Done when: each order states its laws; the existing witnesses still satisfy their contracts; a law
+    suite holds reflexivity, antisymmetry, transitivity, totality and the Galois adjunction, each
+    mutation killed.
+  - Must not: change the existing order witnesses' semantics; build a full domain-theory treatment here
+    (that is U9's fixed-point half); conflate a partial order with a total one.
+
+- **U9. Complete lattices and least fixed points.**
+  - Change: add `ICompleteLattice<T> : ILattice<T>` (every subset has a meet and a join) and
+    `ILeastFixedPoint<T, TF>` (the least fixed point of a monotone map as `fix f = ⊔ fⁿ(⊥)`), the
+    contract the repo's recursive engines already compute. Re-witness `Memoizer`, `Tabulation`,
+    `RetrogradeAnalysis` and `SemiringPathSearch` as fixed-point engines over it — a named contract over
+    the existing computation, no new body.
+  - Territory: `Domain/Mathematics/Algebra/Lattices/` (the refinement) and `Algorithms/` (the
+    fixed-point recognition), the law suites.
+  - Done when: the least-fixed-point law holds on a small known domain (the iterates converge to the
+    fixed point); the existing engines satisfy the contract without a second body; a mutation killed.
+  - Must not: build Scott topology or denotational semantics (definitional); duplicate a fixed-point
+    body that `Memoizer`/`Tabulation` already has; claim a least fixed point for a non-monotone map.
+
+- **U10. Polynomial rings and factorization.**
+  - Change: add `IUnivariatePolynomial<TField>` (a polynomial over `IField`/`IRing` with degree,
+    coefficient access, add and multiply), and the factorization engine over a finite field
+    (`IPrimeModulus`); the polynomial ring is itself an `ICommutativeRing` witness. The integer analog
+    `PrimeFactorization` already exists, so this is its polynomial counterpart — the object both
+    algebraic number theory and arithmetic geometry consume.
+  - Territory: `Domain/Mathematics/Algebra/Polynomials/` (the contract) and `Algorithms/` (the
+    factorization engine).
+  - Done when: a law suite holds the polynomial-ring laws (associativity, distributivity, degree); a
+    factorization over a small finite field matches the known factors and their multiplicities; a
+    mutation killed.
+  - Must not: build multivariate polynomials or Gröbner bases (a later programme); reimplement
+    finite-field arithmetic.
+
+- **U11. Dirichlet convolution as a ring.**
+  - Change: add `ArithmeticFunction` (a finitely supported function ℕ⁺ → T) as an `ICommutativeRing`
+    witness, with pointwise addition and Dirichlet convolution as multiplication; Möbius inversion
+    (μ ∗ 1 = ε) as the unit-group law. This is the algebraic core of analytic number theory that stays
+    inside the repo's line.
+  - Territory: `Domain/Mathematics/Algebra/Dirichlet/` (or beside `Rings/`), and the law suite.
+  - Done when: the ring laws hold (convolution is associative and commutative, ε is the identity, μ
+    inverts 1); a known convolution (the divisor function as 1 ∗ 1) matches; a mutation killed.
+  - Must not: build zeta functions, Dirichlet series or asymptotic estimates (analytic, out of scope).
+
+- **U12. Lie algebras.**
+  - Change: add `ILieAlgebra<TField, TVector>` over `IVectorSpace<TField, TVector>` with a bilinear
+    bracket, antisymmetry and the Jacobi identity as *checkable* laws (verified on a basis); the adjoint
+    representation, the Killing form, and the finite structure theory (root systems, weights, the Weyl
+    group, Dynkin diagrams) as the computable shadow — a Dynkin diagram is a graph, reusing the graph
+    framework.
+  - Territory: `Domain/Mathematics/Algebra/Lie/` and the law suite.
+  - Done when: a law suite checks antisymmetry and Jacobi on a small known algebra (sl₂, gl₂); a mutation
+    of each law is killed; a Dynkin diagram of small rank is produced.
+  - Must not: build the infinite-dimensional or representation-theory classification beyond Dynkin
+    diagrams; conflate a Lie algebra with an associative algebra.
+
+- **U13. Matrix Lie groups and the Lie correspondence.**
+  - Change: add `IMatrixLieGroup<TField>` (a subgroup of GLₙ with its Lie algebra of structure constants)
+    for the classical groups (GLₙ, SOₙ, SUₙ, Spₙ) as witnesses, and model the exponential map / Lie
+    functor as the relationship between a matrix Lie group and its Lie algebra.
+  - Territory: `Domain/Mathematics/Algebra/Lie/` and the law suite; the abstract `ILieGroup` over
+    `IManifold` stays in the analysis/continuous modeled list.
+  - Done when: the classical groups' structure constants match the known Lie brackets; the
+    exponential-map law holds on a small example; a mutation killed.
+  - Must not: build the abstract Lie group (a smooth manifold with a group law) — that is modeled, not
+    computed; claim results for exceptional groups beyond their Dynkin diagrams.
+
+- **U14. The graph Laplacian and spectral graph theory.**
+  - Change: add the graph Laplacian (degree minus adjacency) over any `ISuccessors` graph, its spectrum
+    (eigenvalues), and the discrete heat/Poisson equation on a graph — the discrete shadow of PDE and
+    harmonic analysis; the heat semigroup `e^(−tΔ)` and the diffusion equilibrium as a fixed point (U9).
+  - Territory: `Algorithms/Graphs/` (the Laplacian is a graph operator) and the law suite.
+  - Done when: the Laplacian of a small known graph (a path, a cycle) has the known eigenvalues; the
+    discrete heat equation converges to the expected equilibrium; a mutation killed.
+  - Must not: build continuous PDE or numerical methods (finite elements, finite differences — numerical
+    analysis); reimplement the graph framework.
+
 Later in the programme, each as its own item once the root lands: combinatorial species and generating
 functions over `PermutationCycles`; `ISimplicialComplex` and its homology; monads and monoidal
-categories (the fold machinery is already the monad/catamorphism half); and the definitional fields —
+categories (the fold machinery is already the monad/catamorphism half); algebraic number theory (ideals
+and class groups) and arithmetic geometry's computable shadow (elliptic curves over finite fields),
+each building on U10/U11 and the root; and the definitional fields —
 topos theory (finite limits and a subobject classifier), higher categories, abstract model theory and
-institution theory — encoded as typed definitions only when a contract earns them, never as scaffolding.
+institution theory, and the deep content of number theory and arithmetic geometry (class field theory,
+the Weil conjectures, Langlands), Hopf algebras and quantum groups (`IHopfAlgebra` with the antipode law
+over U3's monoidal categories, q-integers and q-binomial as the finite engine), the abstract Lie group
+over `IManifold` with smoothness as a documented law, and the ODE/PDE/SDE model contracts
+(`IVectorField`, `IDifferentialOperator`, `IGenerator`) with their documented laws, whose exact or
+discrete engines are U12/U13 (the matrix exponential), U14 (the graph Laplacian) and U6 (the Markov
+chain) — modeled as contracts with documented laws and their refinement relationships to the algebraic
+core, each earning its place by what it refines or composes, with an engine only where a computation
+exists.
