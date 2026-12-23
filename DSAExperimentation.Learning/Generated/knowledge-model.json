@@ -93977,6 +93977,13 @@
     {
       "from": "DSAExperimentation.LeetCode.Solutions.ErectTheFence.ErectTheFenceSolution.OuterTreesByMonotoneChain",
       "kind": "uses",
+      "to": "DSAExperimentation.Algorithms.Geometry.ConvexHull",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.ErectTheFence.ErectTheFenceSolution.OuterTreesByMonotoneChain",
+      "kind": "uses",
       "to": "DSAExperimentation.Algorithms.Sequences.Sorting.MergeSort",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
@@ -94006,13 +94013,6 @@
       "from": "DSAExperimentation.LeetCode.Solutions.ErectTheFence.ErectTheFenceSolution.OuterTreesByMonotoneChain",
       "kind": "uses",
       "to": "DSAExperimentation.DataStructures.Sequences.IRandomAccessSequence\u00601",
-      "evidence": "Derived",
-      "source": "IL reach through the solution tier"
-    },
-    {
-      "from": "DSAExperimentation.LeetCode.Solutions.ErectTheFence.ErectTheFenceSolution.OuterTreesByMonotoneChain",
-      "kind": "uses",
-      "to": "DSAExperimentation.Domain.Mathematics.Topology.ConvexHull",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },
@@ -107410,6 +107410,13 @@
     {
       "from": "DSAExperimentation.LeetCode.Solutions.LargestTriangleArea.LargestTriangleAreaSolution.LargestAreaByConvexHullReduction",
       "kind": "uses",
+      "to": "DSAExperimentation.Algorithms.Geometry.ConvexHull",
+      "evidence": "Derived",
+      "source": "IL reach through the solution tier"
+    },
+    {
+      "from": "DSAExperimentation.LeetCode.Solutions.LargestTriangleArea.LargestTriangleAreaSolution.LargestAreaByConvexHullReduction",
+      "kind": "uses",
       "to": "DSAExperimentation.Algorithms.Sequences.Sorting.MergeSort",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
@@ -107439,13 +107446,6 @@
       "from": "DSAExperimentation.LeetCode.Solutions.LargestTriangleArea.LargestTriangleAreaSolution.LargestAreaByConvexHullReduction",
       "kind": "uses",
       "to": "DSAExperimentation.DataStructures.Sequences.IRandomAccessSequence\u00601",
-      "evidence": "Derived",
-      "source": "IL reach through the solution tier"
-    },
-    {
-      "from": "DSAExperimentation.LeetCode.Solutions.LargestTriangleArea.LargestTriangleAreaSolution.LargestAreaByConvexHullReduction",
-      "kind": "uses",
-      "to": "DSAExperimentation.Domain.Mathematics.Topology.ConvexHull",
       "evidence": "Derived",
       "source": "IL reach through the solution tier"
     },

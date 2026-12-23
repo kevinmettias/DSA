@@ -145,7 +145,7 @@ public sealed class LibraryPreconditionDocumentationTests
             ["NaN is the caller's precondition violation, unchecked", "NaN stays the caller's precondition"],
         ["DSAExperimentation/Domain/Mathematics/Algebra/Semirings/MaxTimes.cs"] =
             ["outside that range is the caller's precondition violation"],
-        ["DSAExperimentation/Domain/Mathematics/Topology/ConvexHull.cs"] =
+        ["DSAExperimentation/Algorithms/Geometry/ConvexHull.cs"] =
             ["range precondition", "chain is built in one array"],
         ["DSAExperimentation/Algorithms/Graphs/Reducing/Reduce.Binary.cs"] =
             ["caller's trusted tree precondition", "cyclic graph satisfying the slot interface"],

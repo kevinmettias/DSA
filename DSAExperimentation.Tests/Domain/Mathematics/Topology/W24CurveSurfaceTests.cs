@@ -1,3 +1,4 @@
+using DSAExperimentation.Algorithms.Geometry;
 using DSAExperimentation.Domain.Mathematics.Topology;
 
 namespace DSAExperimentation.Tests.Domain.Mathematics.Topology;

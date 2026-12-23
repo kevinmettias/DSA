@@ -1886,7 +1886,7 @@
         },
         {
           "text": "Program W: the unentered algorithm families \u2014 flow and matching, probabilistic structures, persistence, approximation, online (2026-12-22)",
-          "line": 3974,
+          "line": 3987,
           "anchor": "program-w-the-unentered-algorithm-families--flow-and-matching-probabilistic-structures-persistence-approximation-online-2026-12-22",
           "section": null
         }
@@ -7562,145 +7562,145 @@
       "id": "W1",
       "label": "Max-flow, min-cut and matching.",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 3990
+      "line": 4003
     },
     {
       "id": "W2",
       "label": "Probabilistic membership, cardinality, frequency and quantiles.",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 4007
+      "line": 4020
     },
     {
       "id": "W3",
       "label": "Persistent, structural-sharing structures.",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 4025
+      "line": 4038
     },
     {
       "id": "W4",
       "label": "Approximation and combinatorial optimization.",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 4037
+      "line": 4050
     },
     {
       "id": "W5",
       "label": "Online algorithms and competitive analysis.",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 4052
+      "line": 4065
     },
     {
       "id": "W6",
       "label": "The classic structure gaps.",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 4066
+      "line": 4079
     },
     {
       "id": "W7",
       "label": "The classic algorithm gaps.",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 4082
+      "line": 4095
     },
     {
       "id": "W8",
       "label": "Small sharp additions.",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 4094
+      "line": 4107
     },
     {
       "id": "W9",
       "label": "The shortest-path and spanning-tree strategy surfaces.",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 4113
+      "line": 4126
     },
     {
       "id": "W10",
       "label": "Allocation and storage primitives \u2014 buddy allocator, segregated free lists, slot map.",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 4133
+      "line": 4146
     },
     {
       "id": "W11",
       "label": "Deferred pending an owner decision \u2014 the concurrency wing and cache eviction.",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 4149
+      "line": 4162
     },
     {
       "id": "W12",
       "label": "Deferred pending an owner decision \u2014 the numerical-analysis wing.",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 4164
+      "line": 4177
     },
     {
       "id": "W13",
       "label": "Symbolic logic \u2014 terms, unification, term rewriting, and SAT solving.",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 4180
+      "line": 4193
     },
     {
       "id": "W14",
       "label": "Mechanisms: derived state \u2014 deterministic replay and change propagation.",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 4199
+      "line": 4212
     },
     {
       "id": "W15",
       "label": "Storage-engine fundamentals: the log, the LSM tree, and columnar component storage.",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 4218
+      "line": 4231
     },
     {
       "id": "W16",
       "label": "Convex collision geometry \u2014 GJK, EPA, MPR, and sweep-and-prune.",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 4239
+      "line": 4252
     },
     {
       "id": "W17",
       "label": "Reclamation: mark-sweep, reference counting, and generational collection.",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 4257
+      "line": 4270
     },
     {
       "id": "W18",
       "label": "Bioinformatics structures: the Burrows\u2013Wheeler transform and FM-index, and de Bruijn assembly.",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 4276
+      "line": 4289
     },
     {
       "id": "W19",
       "label": "Information-theory engines: Huffman, arithmetic coding, and LZW.",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 4295
+      "line": 4308
     },
     {
       "id": "W20",
       "label": "Compilers and OS: SSA/dominators, dataflow, disk scheduling, and deadlock detection.",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 4321
+      "line": 4334
     },
     {
       "id": "W21",
       "label": "Networking: consistent hashing, CRC, CIDR addressing, and sliding-window protocols.",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 4343
+      "line": 4356
     },
     {
       "id": "W22",
       "label": "Databases: join algorithms, MVCC, serializability, and join ordering.",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 4364
+      "line": 4377
     },
     {
       "id": "W23",
       "label": "Data engineering: external merge sort, columnar encodings, stream windowing, and roaring bitmaps.",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 4384
+      "line": 4397
     },
     {
       "id": "W24",
       "label": "Curve and surface mathematics \u2014 B\u00E9zier/de Casteljau, B-splines, barycentric coordinates, and implicit surfaces.",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 4406
+      "line": 4419
     }
   ],
   "historicalItems": [

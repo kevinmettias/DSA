@@ -1,4 +1,4 @@
-using DSAExperimentation.Domain.Mathematics.Topology;
+using DSAExperimentation.Algorithms.Geometry;
 using DSAExperimentation.Algorithms.Graphs.Dags.Trees.Paths;
 using DSAExperimentation.Domain.Mathematics.Algebra.Rings;
 using DSAExperimentation.Algorithms.Sequences.Sampling;
@@ -52,7 +52,7 @@ internal static class ComputationImplementations
         Relationship.Implements(
             typeof(ConvexHull),
             typeof(GeometricComputation),
-            "DSAExperimentation/Domain/Mathematics/Topology/ConvexHull.cs"),
+            "DSAExperimentation/Algorithms/Geometry/ConvexHull.cs"),
         Relationship.Implements(
             typeof(Grid),
             typeof(GridTraversal),

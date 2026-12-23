@@ -1,4 +1,4 @@
-using DSAExperimentation.Domain.Mathematics.Topology;
+using DSAExperimentation.Algorithms.Geometry;
 
 namespace DSAExperimentation.LeetCode.Solutions.LargestTriangleArea;
 

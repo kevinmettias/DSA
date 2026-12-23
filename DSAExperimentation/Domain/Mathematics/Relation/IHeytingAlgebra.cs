@@ -3,6 +3,8 @@ namespace DSAExperimentation.Domain.Mathematics.Relation;
 // A distributive lattice whose Meet has a right adjoint: Implies(y, z) is the greatest x with
 // Meet(x, y) ≤ z, so x ∧ y ≤ z exactly when x ≤ (y ⇒ z) for the order derived from Meet. It adds
 // Implies to IDistributiveLattice and no other member.
+// algebra-dimension: a Heyting algebra is the intuitionistic variant of the Boolean reading —
+// implication in place of an involutive complement; the algebraic reading is a residuated lattice.
 /// <summary>A distributive lattice with an implication that is right-adjoint to Meet.</summary>
 /// <typeparam name="Element">The Heyting algebra's value type.</typeparam>
 public interface IHeytingAlgebra<Element> : IDistributiveLattice<Element>
