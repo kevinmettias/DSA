@@ -5901,14 +5901,30 @@
         {
           "id": "r3",
           "sourceText": "The symplectic spine: classical mechanics is symplectic geometry — a closed nondegenerate 2-form ω on the phase space, the Hamiltonian flow its ω-preserving vector field (Liouville's theorem), and the Poisson bracket {f,g} a Lie algebra on observables (U12), with the Legendre transform L → H the same convex duality thermodynamics, economics, statistics and information geometry all use.",
-          "status": "partial",
-          "notes": "Partially covered by existing quantum/relativity/gauge/symplectic witnesses; specific spine statements still open."
+          "status": "covered",
+          "notes": "Finite canonical symplectic form, Liouville flow determinant, Poisson bracket and Legendre Hamiltonian witnesses implemented and tested.",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/MathematicalPhysics.cs"
+          ],
+          "symbol": "SymplecticModels",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/MathematicalPhysicsTests.cs"
+          ],
+          "testSymbol": "MathematicalPhysicsTests"
         },
         {
           "id": "r4",
           "sourceText": "The Noether spine: a Lie-group symmetry of the action yields a conserved quantity, the moment map into the dual of the Lie algebra — so Noether's theorem is the algebra→conservation bridge, the deepest single law in the field.",
-          "status": "partial",
-          "notes": "Partially covered by existing quantum/relativity/gauge/symplectic witnesses; specific spine statements still open."
+          "status": "covered",
+          "notes": "Finite rotation moment-map angular momentum and invariance witness implemented and tested.",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/MathematicalPhysics.cs"
+          ],
+          "symbol": "NoetherModels",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/MathematicalPhysicsTests.cs"
+          ],
+          "testSymbol": "MathematicalPhysicsTests"
         },
         {
           "id": "r5",
@@ -5931,8 +5947,18 @@
         {
           "id": "r8",
           "sourceText": "The statistical spine: the partition function is the Laplace transform of the density of states and the free energy its cumulant −kT log Z, so thermodynamics is the Legendre transform and the Ising model spins on a graph (the conservative-network spine).",
-          "status": "partial",
-          "notes": "Partially covered by existing quantum/relativity/gauge/symplectic witnesses; specific spine statements still open."
+          "status": "covered",
+          "notes": "Finite partition function from density of states, free energy -kT log Z and existing Ising model witnesses cover the statistical spine.",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/MathematicalPhysics.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/SolidStatePhysics.cs"
+          ],
+          "symbol": "StatisticalMechanicsSpine",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/MathematicalPhysicsTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/SolidStatePhysicsTests.cs"
+          ],
+          "testSymbol": "MathematicalPhysicsTests"
         },
         {
           "id": "r9",
