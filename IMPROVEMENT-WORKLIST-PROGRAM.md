@@ -3894,6 +3894,31 @@ depth:
 The result is a legible tree: five flat primitive roots, sub-folders only where composition earns them, the
 refinement spine carried by the interfaces and the concept index, and the engines in `Algorithms/`.
 
+**Ruled (owner, 2026-12-23): files and type names are structural, never subject-named.** The five primitive
+roots are structural (carrier + relation / operations / measure / opens / arrows), but a *file* inside a primitive
+is still named for what it is structurally, not for the academic subject it came from. Four axes decide every
+name and every placement, and a subject name is none of them:
+
+1. **Composition** — a structure built by composing two others nests at the depth of its deepest part (N54).
+2. **Extension / refinement** — a structure that refines or extends another rides the interface inheritance and
+   the concept-index `specializes`/`extends` edge; it does not force a folder or a subject-named file (N52/N55).
+3. **Orthogonality** — independent axes are siblings; they meet only at the deeper node that composes them (N22).
+4. **Responsibility** — a file holds one responsibility: one contract, one witness, one engine, or one
+   interpretation. Its name is that primary type's name (the `file-name-matches-declared-type` / N57
+   one-subject-per-file form); a file holding a grab-bag of one subject's assorted facts is the defect.
+
+An academic subject name — `PhilosophicalLogics`, `QuantumFoundations`, `MonteCarlo`, `FormalOntology`,
+`FiniteModelTheory`, `ArithmeticalHierarchy`, `ZeroKnowledge`, `SubstructuralLogic`, `ComputationalEpistemology` —
+is provenance in the concept index, never a folder, a file name, or a type name. Its content files by role: the
+deontic/doxastic/dynamic/temporal/counterfactual/conditional logics are Kripke-frame witnesses over
+`Relation/KripkeSemantics`; the substructural spectrum is a monoidal-category witness (Algebra/Category); default
+and defeasible logic is fixed-point semantics over `Relation/AscendingFixedPoint`; the fuzzy family is U37's
+MV-algebra; stabilizer codes, Shor and teleportation are witnesses over the Algebra representation node (U52/U48);
+Monte Carlo is a Measure sampler; Arrow's theorem is a `Relation/Preference` witness; formal ontology is a
+formal-concept lattice over Relation; finite model theory is Relation/model theory; zero-knowledge and the
+arithmetical hierarchy are Category/complexity witnesses. Each is a file named for its primary type beside the
+contract it witnesses or computes over — not a subject folder.
+
 **V4 follow-up corrections — executable (owner, 2026-12-22).** The placement ruling's two real corrections, with
 the mechanism settled:
 
