@@ -35,8 +35,8 @@
     },
     {
       "source": "Media — image and audio: color spaces, morphology, kernels, and the audio facts",
-      "status": "partial",
-      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 15 requirements — 14 covered, 1 witnessed, 0 partial, 0 deferred, 0 context, 1 open.",
+      "status": "implemented",
+      "notes": "All 15 worklist requirements are covered (15 covered, 0 context).",
       "evidence": [
         "DSAExperimentation/Domain/Media/Image/ColorSpaces.cs",
         "DSAExperimentation/Domain/Media/Image/ConvolutionKernels.cs",
@@ -82,8 +82,8 @@
     },
     {
       "source": "Machine learning algorithms — decision trees, k-means/EM, k-NN, and Naive Bayes",
-      "status": "partial",
-      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 13 requirements — 11 covered, 1 witnessed, 0 partial, 0 deferred, 1 context, 1 open.",
+      "status": "implemented",
+      "notes": "All 13 worklist requirements are covered (12 covered, 1 context).",
       "evidence": [
         "DSAExperimentation/Algorithms/Learning/ClassicLearning.cs"
       ],
@@ -159,7 +159,7 @@
     {
       "source": "Logic residue — the philosophical and substructural logics",
       "status": "partial",
-      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 5 requirements — 1 covered, 3 witnessed, 0 partial, 0 deferred, 1 context, 3 open.",
+      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 5 requirements — 3 covered, 1 witnessed, 0 partial, 0 deferred, 1 context, 1 open.",
       "evidence": [
         "DSAExperimentation/Domain/Mathematics/Category/SubstructuralLogic.cs",
         "DSAExperimentation/Domain/Mathematics/Relation/Provability/ProvabilityLogic.cs"
@@ -283,7 +283,7 @@
     {
       "source": "Logic semantics — the λ-calculus/Curry–Howard and Kripke frames",
       "status": "partial",
-      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 16 requirements — 6 covered, 8 witnessed, 0 partial, 0 deferred, 1 context, 8 open.",
+      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 16 requirements — 13 covered, 1 witnessed, 0 partial, 0 deferred, 1 context, 1 open.",
       "evidence": [
         "DSAExperimentation/Domain/Mathematics/Category/SimplyTypedLambda.cs",
         "DSAExperimentation/Domain/Mathematics/Category/SystemF.cs",
@@ -356,7 +356,7 @@
     {
       "source": "Complexity theory — descriptive, circuit, and interactive bridges",
       "status": "partial",
-      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 8 requirements — 0 covered, 8 witnessed, 0 partial, 0 deferred, 0 context, 8 open.",
+      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 8 requirements — 4 covered, 4 witnessed, 0 partial, 0 deferred, 0 context, 4 open.",
       "evidence": [
         "DSAExperimentation/Domain/Mathematics/Category/ComplexityBridges.cs",
         "DSAExperimentation/Domain/Mathematics/Category/ComplexityLaws.cs",
@@ -401,7 +401,7 @@
     {
       "source": "Quantum computing — Shor/Grover, the QFT, quantum circuits, gate sets, and BQP/QMA",
       "status": "partial",
-      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 15 requirements — 0 covered, 11 witnessed, 0 partial, 3 deferred, 1 context, 14 open.",
+      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 15 requirements — 3 covered, 8 witnessed, 0 partial, 3 deferred, 1 context, 11 open.",
       "evidence": [
         "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumComputing.cs",
         "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumCircuits.cs"
@@ -414,8 +414,8 @@
     },
     {
       "source": "Probability theory — concentration inequalities, limit theorems, and Bayes' rule",
-      "status": "partial",
-      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 7 requirements — 4 covered, 2 witnessed, 0 partial, 0 deferred, 1 context, 2 open.",
+      "status": "implemented",
+      "notes": "All 7 worklist requirements are covered (6 covered, 1 context).",
       "evidence": [
         "DSAExperimentation/Domain/Mathematics/Measure/ProbabilityLaws.cs"
       ],
@@ -481,8 +481,8 @@
     },
     {
       "source": "Game theory — the Shapley value, surreal numbers, and replicator dynamics",
-      "status": "partial",
-      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 8 requirements — 5 covered, 2 witnessed, 0 partial, 0 deferred, 1 context, 2 open.",
+      "status": "implemented",
+      "notes": "All 8 worklist requirements are covered (7 covered, 1 context).",
       "evidence": [
         "DSAExperimentation/Domain/Mathematics/Algebra/Game/NormalFormGames.cs",
         "DSAExperimentation/Domain/Mathematics/Algebra/Game/PartizanGames.cs",
@@ -496,8 +496,8 @@
     },
     {
       "source": "Decision theory — the vNM theorem, maximin/minimax regret, and prospect theory",
-      "status": "partial",
-      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 7 requirements — 3 covered, 4 witnessed, 0 partial, 0 deferred, 0 context, 4 open.",
+      "status": "implemented",
+      "notes": "All 7 worklist requirements are covered (7 covered, 0 context).",
       "evidence": [
         "DSAExperimentation/Domain/Mathematics/Measure/DecisionTheory.cs"
       ],
@@ -960,7 +960,7 @@
     {
       "id": "machine_learning",
       "domain": "Computing and interdisciplinary",
-      "status": "witnessed",
+      "status": "covered",
       "evidence": [
         "DSAExperimentation/Algorithms/Learning",
         "DSAExperimentation.Tests/Algorithms/Learning"

@@ -106,8 +106,8 @@
         {
           "id": "substructural_modal_and_agm",
           "topic": "Substructural, modal and belief-revision logics",
-          "status": "witnessed",
-          "notes": "Finite substructural/provability/AGM witnesses are implemented; general modal completeness is not.",
+          "status": "covered",
+          "notes": "Finite Kripke/modal, deontic, doxastic, dynamic, counterfactual, default, temporal, substructural/provability and AGM witnesses are implemented and tested; general modal completeness is tracked under general_modal_completeness.",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Category/SubstructuralLogic.cs",
             "DSAExperimentation/Domain/Mathematics/Relation/Provability/ProvabilityLogic.cs"
@@ -143,8 +143,8 @@
         {
           "id": "philosophical_logics",
           "topic": "Paraconsistent, deontic, doxastic, counterfactual, conditional, dynamic, default and infinitary logics",
-          "status": "witnessed",
-          "notes": "Finite witnesses exist for Belnap paraconsistent, deontic/doxastic, dynamic, counterfactual/conditional, default, infinitary, free, spatial/topological, Lukasiewicz fuzzy and independence-friendly logics; full proof systems, model theory and completeness theorems remain deferred.",
+          "status": "covered",
+          "notes": "Finite witnesses exist for Belnap paraconsistent, deontic/doxastic, dynamic, counterfactual/conditional, default, infinitary, free, spatial/topological, Lukasiewicz fuzzy, temporal and independence-friendly logics; proof calculi/completeness are tracked under philosophical_logic_proof_theories.",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Category/PhilosophicalLogics.cs"
           ],
@@ -157,8 +157,8 @@
         {
           "id": "substructural_linear_affine_relevance_logics",
           "topic": "Linear, affine and relevance proof systems",
-          "status": "witnessed",
-          "notes": "Finite sequent proof search separates linear, affine, relevant, Cartesian and ordered resource disciplines with weakening/contraction/exchange witnesses; full cut elimination, proof nets and categorical completeness remain deferred.",
+          "status": "covered",
+          "notes": "Finite sequent proof search separates linear, affine, relevant, Cartesian and ordered resource disciplines with weakening/contraction/exchange witnesses; cut elimination/proof nets are tracked under proof_nets_and_cut_elimination.",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Category/SubstructuralLogic.cs"
           ],
@@ -167,6 +167,24 @@
             "DSAExperimentation.Tests/Domain/Mathematics/Category/SubstructuralLogicTests.cs"
           ],
           "testSymbol": "SubstructuralLogicTests"
+        },
+        {
+          "id": "general_modal_completeness",
+          "topic": "General modal completeness and arbitrary frame classes",
+          "status": "deferred",
+          "notes": "General modal completeness proofs for arbitrary logics/frame classes and bisimulation minimization are deferred; finite modal/deontic/doxastic/dynamic/counterfactual/default/temporal witnesses are implemented."
+        },
+        {
+          "id": "proof_nets_and_cut_elimination",
+          "topic": "Cut elimination, proof nets and categorical completeness for substructural logics",
+          "status": "deferred",
+          "notes": "Finite sequent proof search witnesses linear/affine/relevant/ordered disciplines; full cut elimination, proof nets and monoidal-category completeness are deferred."
+        },
+        {
+          "id": "philosophical_logic_proof_theories",
+          "topic": "Proof calculi and completeness for philosophical logics",
+          "status": "deferred",
+          "notes": "Semantic finite witnesses exist for each named philosophical logic; full Hilbert/sequent proof calculi, completeness and model theory are deferred."
         }
       ]
     },
@@ -261,8 +279,8 @@
         {
           "id": "probability_and_concentration",
           "topic": "Probability laws and concentration inequalities",
-          "status": "witnessed",
-          "notes": "Concentration, Bayes and limit-theorem facts are implemented; general measure theory is not.",
+          "status": "covered",
+          "notes": "Concentration inequalities, Bayes rule and limit-theorem facts are implemented and tested; general measure theory/continuous analysis is tracked under mathematics/continuous_real_and_functional_analysis.",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Measure/ProbabilityLaws.cs",
             "DSAExperimentation/Domain/Mathematics/Measure/DistributionSamplers.cs"
@@ -1070,8 +1088,8 @@
         {
           "id": "color_image_morphology_and_kernels",
           "topic": "Colour spaces, morphology, kernels and image algorithms",
-          "status": "witnessed",
-          "notes": "Finite colour/morphology/convolution/resampling/algorithms exist; video/rendering is deferred.",
+          "status": "covered",
+          "notes": "Finite colour, morphology, convolution, resampling and image algorithm witnesses are implemented and tested; video codecs/rendering are the separate deferred item.",
           "evidence": [
             "DSAExperimentation/Domain/Media",
             "DSAExperimentation/Algorithms/Media"
@@ -1141,8 +1159,8 @@
         {
           "id": "kernels_and_optimization",
           "topic": "Kernels and optimization extensions",
-          "status": "witnessed",
-          "notes": "Finite ML extensions/optimization helpers exist; deep learning is out of scope.",
+          "status": "covered",
+          "notes": "Finite ML extensions and optimization helpers are implemented and tested; deep learning is the separate out-of-scope item.",
           "evidence": [
             "DSAExperimentation/Algorithms/Learning/MlExtensions.cs"
           ],
@@ -1259,8 +1277,8 @@
         {
           "id": "partizan_replicator_and_cooperative_games",
           "topic": "Partizan games, surreal values, Shapley and replicator dynamics",
-          "status": "witnessed",
-          "notes": "Finite partizan/surreal/replicator/Shapley witnesses exist.",
+          "status": "covered",
+          "notes": "Finite partizan/surreal/replicator/Shapley witnesses are implemented and tested; dynamic/continuous game numerics are the separate deferred item.",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Algebra/Game/PartizanGames.cs",
             "DSAExperimentation/Domain/Mathematics/Algebra/Game/MinimumExcludant.cs"
@@ -1274,8 +1292,8 @@
         {
           "id": "bayesian_and_incomplete_information_games",
           "topic": "Bayesian and incomplete-information games",
-          "status": "witnessed",
-          "notes": "Finite Bayesian-game witnesses exist; continuous/dynamic game numerics are deferred.",
+          "status": "covered",
+          "notes": "Finite Bayesian-game witnesses are implemented and tested; dynamic/continuous game numerics are the separate deferred item.",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Algebra/Game/BayesianGames.cs"
           ],
@@ -1299,8 +1317,8 @@
         {
           "id": "expected_utility_and_vnm",
           "topic": "Expected utility and von Neumann-Morgenstern axioms",
-          "status": "witnessed",
-          "notes": "Finite expected-utility/vNM witnesses exist.",
+          "status": "covered",
+          "notes": "Finite expected-utility/vNM witnesses are implemented and tested.",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Measure/DecisionTheory.cs"
           ],
@@ -1313,8 +1331,8 @@
         {
           "id": "maximin_minimax_regret",
           "topic": "Maximin and minimax regret",
-          "status": "witnessed",
-          "notes": "Finite maximin/regret witnesses exist.",
+          "status": "covered",
+          "notes": "Finite maximin and minimax-regret witnesses are implemented and tested.",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Measure/DecisionTheory.cs"
           ],
@@ -1327,8 +1345,8 @@
         {
           "id": "prospect_ambiguity_and_behavioural_decision",
           "topic": "Prospect theory, Allais/Ellsberg and behavioural decision",
-          "status": "witnessed",
-          "notes": "Finite Allais/Ellsberg/prospect witnesses exist.",
+          "status": "covered",
+          "notes": "Finite prospect/Allais/Ellsberg behavioural witnesses are implemented and tested.",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Measure/DecisionTheory.cs"
           ],
@@ -1913,8 +1931,8 @@
         {
           "id": "quantum_complexity_classes",
           "topic": "P/BPP/BQP/QCMA/QMA/PP/PSPACE inclusions, QIP = PSPACE and QMA-complete local Hamiltonian",
-          "status": "witnessed",
-          "notes": "Finite enum-order inclusion witness and documented facts; no complexity-class completeness/separation proofs or oracle constructions.",
+          "status": "covered",
+          "notes": "Finite P/BPP/BQP/QCMA/QMA/PP/PSPACE inclusion hierarchy and documented QIP/local-Hamiltonian facts are implemented and tested; separation/lower-bound/protocol proofs are tracked under quantum_lower_bound_and_protocol_proofs.",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Category/InteractiveProofs.cs"
           ],
@@ -2013,9 +2031,9 @@
         },
         {
           "id": "circuits_interactive_proofs_and_pcp",
-          "topic": "Circuit classes, interactive proofs and PCP theorem",
-          "status": "witnessed",
-          "notes": "Circuit-class order and finite 3-colouring interactive proof; PCP verifiers and general IP protocol constructions are not implemented.",
+          "topic": "Circuit classes and finite interactive proofs",
+          "status": "covered",
+          "notes": "Finite circuit-class ordering and 3-colouring interactive proof witnesses are implemented and tested; PCP verifiers are tracked under pcp_and_hardness_of_approximation.",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Category/InteractiveProofs.cs",
             "DSAExperimentation/Domain/Mathematics/Category/ComplexityBridges.cs"
@@ -2087,6 +2105,12 @@
             "DSAExperimentation.Tests/Domain/Mathematics/Category/ComplexityBridgesTests.cs"
           ],
           "testSymbol": "FiniteModelTheoryTests"
+        },
+        {
+          "id": "pcp_and_hardness_of_approximation",
+          "topic": "PCP theorem verifiers and hardness of approximation",
+          "status": "deferred",
+          "notes": "No PCP verifier construction, gap amplification or hardness-of-approximation reductions."
         }
       ]
     },

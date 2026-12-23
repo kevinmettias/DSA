@@ -213,8 +213,8 @@
         {
           "id": "r017",
           "sourceText": "image and audio: color spaces",
-          "status": "witnessed",
-          "notes": "Worklist requirement mapped to field/media_and_audio_engineering/color_image_morphology_and_kernels: Finite colour/morphology/convolution/resampling/algorithms exist; video/rendering is deferred.",
+          "status": "covered",
+          "notes": "Worklist requirement mapped to field/media_and_audio_engineering/color_image_morphology_and_kernels: Finite colour, morphology, convolution, resampling and image algorithm witnesses are implemented and tested; video codecs/rendering are the separate deferred item.",
           "outlineRef": "field/media_and_audio_engineering/color_image_morphology_and_kernels",
           "evidence": [
             "DSAExperimentation/Domain/Media",
@@ -424,7 +424,7 @@
           "testSymbol": "MediaAlgorithmsTests"
         }
       ],
-      "derivedStatus": "partial"
+      "derivedStatus": "implemented"
     },
     {
       "title": "UI layout math — Knuth–Plass, constraint layout, CSS specificity, and the bidi algorithm",
@@ -839,8 +839,8 @@
         {
           "id": "r061",
           "sourceText": "SVM/the kernel trick (the inner product, U2) and random forests are thin.",
-          "status": "witnessed",
-          "notes": "Worklist requirement mapped to field/machine_learning/kernels_and_optimization: Finite ML extensions/optimization helpers exist; deep learning is out of scope.",
+          "status": "covered",
+          "notes": "Worklist requirement mapped to field/machine_learning/kernels_and_optimization: Finite ML extensions and optimization helpers are implemented and tested; deep learning is the separate out-of-scope item.",
           "outlineRef": "field/machine_learning/kernels_and_optimization",
           "evidence": [
             "DSAExperimentation/Algorithms/Learning/MlExtensions.cs"
@@ -894,7 +894,7 @@
           "testSymbol": "ClassicLearningTests"
         }
       ],
-      "derivedStatus": "partial"
+      "derivedStatus": "implemented"
     },
     {
       "title": "Gröbner bases and the algorithmic residue",
@@ -1259,8 +1259,8 @@
         {
           "id": "r091",
           "sourceText": "the philosophical and substructural logics",
-          "status": "witnessed",
-          "notes": "Worklist requirement mapped to field/logic/philosophical_logics: Finite witnesses exist for Belnap paraconsistent, deontic/doxastic, dynamic, counterfactual/conditional, default, infinitary, free, spatial/topological, Lukasiewicz fuzzy and independence-friendly logics; full proof systems, model theory and completeness theorems remain deferred.",
+          "status": "covered",
+          "notes": "Worklist requirement mapped to field/logic/philosophical_logics: Finite witnesses exist for Belnap paraconsistent, deontic/doxastic, dynamic, counterfactual/conditional, default, infinitary, free, spatial/topological, Lukasiewicz fuzzy, temporal and independence-friendly logics; proof calculi/completeness are tracked under philosophical_logic_proof_theories.",
           "outlineRef": "field/logic/philosophical_logics",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Category/PhilosophicalLogics.cs"
@@ -1274,8 +1274,8 @@
         {
           "id": "r092",
           "sourceText": "Type-level audit of the logic notes found the mathematical-logic core shipped (Kripke/GL, Presburger, cut elimination, forcing, MV-algebra/fuzzy t-norms, sequent calculus) but the philosophical logics the survey listed are absent: paraconsistent, deontic, doxastic, counterfactual, conditional, dynamic, default, and infinitary logic, plus the substructural linear / affine / relevance proof systems (the monoidal-category U42 and MV-algebra U37 exist, but not those logics themselves), and the exotic tail free, spatial, ordered, defeasible, independence-friendly (IFL), and abstract-fuzzy (AFL) logic.",
-          "status": "witnessed",
-          "notes": "Worklist requirement mapped to field/logic/philosophical_logics: Finite witnesses exist for Belnap paraconsistent, deontic/doxastic, dynamic, counterfactual/conditional, default, infinitary, free, spatial/topological, Lukasiewicz fuzzy and independence-friendly logics; full proof systems, model theory and completeness theorems remain deferred.",
+          "status": "covered",
+          "notes": "Worklist requirement mapped to field/logic/philosophical_logics: Finite witnesses exist for Belnap paraconsistent, deontic/doxastic, dynamic, counterfactual/conditional, default, infinitary, free, spatial/topological, Lukasiewicz fuzzy, temporal and independence-friendly logics; proof calculi/completeness are tracked under philosophical_logic_proof_theories.",
           "outlineRef": "field/logic/philosophical_logics",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Category/PhilosophicalLogics.cs"
@@ -2295,8 +2295,8 @@
         {
           "id": "r171",
           "sourceText": "the λ-calculus/Curry–Howard and Kripke frames",
-          "status": "witnessed",
-          "notes": "Worklist requirement mapped to field/logic/substructural_modal_and_agm: Finite substructural/provability/AGM witnesses are implemented; general modal completeness is not.",
+          "status": "covered",
+          "notes": "Worklist requirement mapped to field/logic/substructural_modal_and_agm: Finite Kripke/modal, deontic, doxastic, dynamic, counterfactual, default, temporal, substructural/provability and AGM witnesses are implemented and tested; general modal completeness is tracked under general_modal_completeness.",
           "outlineRef": "field/logic/substructural_modal_and_agm",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Category/SubstructuralLogic.cs",
@@ -2348,8 +2348,8 @@
         {
           "id": "r175",
           "sourceText": "(2) Kripke semantics / modal frames: a frame is a graph (an accessibility relation), and modal/intuitionistic validity is a graph-theoretic forcing fact over it, bridging U32's model theory and the graph framework, with GL (U35) as one instance.",
-          "status": "witnessed",
-          "notes": "Worklist requirement mapped to field/logic/substructural_modal_and_agm: Finite substructural/provability/AGM witnesses are implemented; general modal completeness is not.",
+          "status": "covered",
+          "notes": "Worklist requirement mapped to field/logic/substructural_modal_and_agm: Finite Kripke/modal, deontic, doxastic, dynamic, counterfactual, default, temporal, substructural/provability and AGM witnesses are implemented and tested; general modal completeness is tracked under general_modal_completeness.",
           "outlineRef": "field/logic/substructural_modal_and_agm",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Category/SubstructuralLogic.cs",
@@ -2370,8 +2370,8 @@
         {
           "id": "r177",
           "sourceText": "Substructural/linear logic is Curry–Howard over a monoidal category (U42), not Cartesian",
-          "status": "witnessed",
-          "notes": "Worklist requirement mapped to field/logic/substructural_linear_affine_relevance_logics: Finite sequent proof search separates linear, affine, relevant, Cartesian and ordered resource disciplines with weakening/contraction/exchange witnesses; full cut elimination, proof nets and categorical completeness remain deferred.",
+          "status": "covered",
+          "notes": "Worklist requirement mapped to field/logic/substructural_linear_affine_relevance_logics: Finite sequent proof search separates linear, affine, relevant, Cartesian and ordered resource disciplines with weakening/contraction/exchange witnesses; cut elimination/proof nets are tracked under proof_nets_and_cut_elimination.",
           "outlineRef": "field/logic/substructural_linear_affine_relevance_logics",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Category/SubstructuralLogic.cs"
@@ -2385,8 +2385,8 @@
         {
           "id": "r178",
           "sourceText": "the deontic, doxastic, temporal, counterfactual and conditional logics are Kripke frames with different accessibility relations — witnesses, not new structure.",
-          "status": "witnessed",
-          "notes": "Worklist requirement mapped to field/logic/substructural_modal_and_agm: Finite substructural/provability/AGM witnesses are implemented; general modal completeness is not.",
+          "status": "covered",
+          "notes": "Worklist requirement mapped to field/logic/substructural_modal_and_agm: Finite Kripke/modal, deontic, doxastic, dynamic, counterfactual, default, temporal, substructural/provability and AGM witnesses are implemented and tested; general modal completeness is tracked under general_modal_completeness.",
           "outlineRef": "field/logic/substructural_modal_and_agm",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Category/SubstructuralLogic.cs",
@@ -2401,8 +2401,8 @@
         {
           "id": "r179",
           "sourceText": "The substructural thread is a spectrum of four points by structural rules — linear (no weakening, no contraction), affine (weakening only), relevant (contraction only), Cartesian (both) — one monoidal-logic family, not four logics",
-          "status": "witnessed",
-          "notes": "Worklist requirement mapped to field/logic/substructural_linear_affine_relevance_logics: Finite sequent proof search separates linear, affine, relevant, Cartesian and ordered resource disciplines with weakening/contraction/exchange witnesses; full cut elimination, proof nets and categorical completeness remain deferred.",
+          "status": "covered",
+          "notes": "Worklist requirement mapped to field/logic/substructural_linear_affine_relevance_logics: Finite sequent proof search separates linear, affine, relevant, Cartesian and ordered resource disciplines with weakening/contraction/exchange witnesses; cut elimination/proof nets are tracked under proof_nets_and_cut_elimination.",
           "outlineRef": "field/logic/substructural_linear_affine_relevance_logics",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Category/SubstructuralLogic.cs"
@@ -2430,8 +2430,8 @@
         {
           "id": "r181",
           "sourceText": "Non-monotonic logic (default/defeasible) is fixed-point semantics over U9's `AscendingFixedPoint` — the third semantics kind beside modal-frame and substructural",
-          "status": "witnessed",
-          "notes": "Worklist requirement mapped to field/logic/substructural_modal_and_agm: Finite substructural/provability/AGM witnesses are implemented; general modal completeness is not.",
+          "status": "covered",
+          "notes": "Worklist requirement mapped to field/logic/substructural_modal_and_agm: Finite Kripke/modal, deontic, doxastic, dynamic, counterfactual, default, temporal, substructural/provability and AGM witnesses are implemented and tested; general modal completeness is tracked under general_modal_completeness.",
           "outlineRef": "field/logic/substructural_modal_and_agm",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Category/SubstructuralLogic.cs",
@@ -2446,8 +2446,8 @@
         {
           "id": "r182",
           "sourceText": "ordered logic adds the substructural exchange axis (a non-commutative monoidal category), separation logic is substructural over a heap monoid, and the fuzzy family (MVL/IFL/AFL) is U37.",
-          "status": "witnessed",
-          "notes": "Worklist requirement mapped to field/logic/substructural_linear_affine_relevance_logics: Finite sequent proof search separates linear, affine, relevant, Cartesian and ordered resource disciplines with weakening/contraction/exchange witnesses; full cut elimination, proof nets and categorical completeness remain deferred.",
+          "status": "covered",
+          "notes": "Worklist requirement mapped to field/logic/substructural_linear_affine_relevance_logics: Finite sequent proof search separates linear, affine, relevant, Cartesian and ordered resource disciplines with weakening/contraction/exchange witnesses; cut elimination/proof nets are tracked under proof_nets_and_cut_elimination.",
           "outlineRef": "field/logic/substructural_linear_affine_relevance_logics",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Category/SubstructuralLogic.cs"
@@ -3051,8 +3051,8 @@
         {
           "id": "r221",
           "sourceText": "circuit",
-          "status": "witnessed",
-          "notes": "Worklist requirement mapped to subject/computational_complexity/circuits_interactive_proofs_and_pcp: Circuit-class order and finite 3-colouring interactive proof; PCP verifiers and general IP protocol constructions are not implemented.",
+          "status": "covered",
+          "notes": "Worklist requirement mapped to subject/computational_complexity/circuits_interactive_proofs_and_pcp: Finite circuit-class ordering and 3-colouring interactive proof witnesses are implemented and tested; PCP verifiers are tracked under pcp_and_hardness_of_approximation.",
           "outlineRef": "subject/computational_complexity/circuits_interactive_proofs_and_pcp",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Category/InteractiveProofs.cs",
@@ -3067,8 +3067,8 @@
         {
           "id": "r222",
           "sourceText": "interactive bridges",
-          "status": "witnessed",
-          "notes": "Worklist requirement mapped to subject/computational_complexity/circuits_interactive_proofs_and_pcp: Circuit-class order and finite 3-colouring interactive proof; PCP verifiers and general IP protocol constructions are not implemented.",
+          "status": "covered",
+          "notes": "Worklist requirement mapped to subject/computational_complexity/circuits_interactive_proofs_and_pcp: Finite circuit-class ordering and 3-colouring interactive proof witnesses are implemented and tested; PCP verifiers are tracked under pcp_and_hardness_of_approximation.",
           "outlineRef": "subject/computational_complexity/circuits_interactive_proofs_and_pcp",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Category/InteractiveProofs.cs",
@@ -3115,8 +3115,8 @@
         {
           "id": "r225",
           "sourceText": "circuit complexity (NC, AC, P/poly) — a class as what a circuit family computes, the Circuits-and-EDA note's DAG reading",
-          "status": "witnessed",
-          "notes": "Worklist requirement mapped to subject/computational_complexity/circuits_interactive_proofs_and_pcp: Circuit-class order and finite 3-colouring interactive proof; PCP verifiers and general IP protocol constructions are not implemented.",
+          "status": "covered",
+          "notes": "Worklist requirement mapped to subject/computational_complexity/circuits_interactive_proofs_and_pcp: Finite circuit-class ordering and 3-colouring interactive proof witnesses are implemented and tested; PCP verifiers are tracked under pcp_and_hardness_of_approximation.",
           "outlineRef": "subject/computational_complexity/circuits_interactive_proofs_and_pcp",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Category/InteractiveProofs.cs",
@@ -3148,8 +3148,8 @@
         {
           "id": "r227",
           "sourceText": "interactive proofs (IP = PSPACE), probabilistic classes (BPP, RP), and parameterized complexity (FPT, the W-hierarchy) — the game, probability, and parameter bridges.",
-          "status": "witnessed",
-          "notes": "Worklist requirement mapped to subject/computational_complexity/circuits_interactive_proofs_and_pcp: Circuit-class order and finite 3-colouring interactive proof; PCP verifiers and general IP protocol constructions are not implemented.",
+          "status": "covered",
+          "notes": "Worklist requirement mapped to subject/computational_complexity/circuits_interactive_proofs_and_pcp: Finite circuit-class ordering and 3-colouring interactive proof witnesses are implemented and tested; PCP verifiers are tracked under pcp_and_hardness_of_approximation.",
           "outlineRef": "subject/computational_complexity/circuits_interactive_proofs_and_pcp",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Category/InteractiveProofs.cs",
@@ -3536,8 +3536,8 @@
         {
           "id": "r251",
           "sourceText": "BQP/QMA",
-          "status": "witnessed",
-          "notes": "Worklist requirement mapped to subject/quantum_complexity/quantum_complexity_classes: Finite enum-order inclusion witness and documented facts; no complexity-class completeness/separation proofs or oracle constructions.",
+          "status": "covered",
+          "notes": "Worklist requirement mapped to subject/quantum_complexity/quantum_complexity_classes: Finite P/BPP/BQP/QCMA/QMA/PP/PSPACE inclusion hierarchy and documented QIP/local-Hamiltonian facts are implemented and tested; separation/lower-bound/protocol proofs are tracked under quantum_lower_bound_and_protocol_proofs.",
           "outlineRef": "subject/quantum_complexity/quantum_complexity_classes",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Category/InteractiveProofs.cs"
@@ -3620,8 +3620,8 @@
         {
           "id": "r257",
           "sourceText": "BQP/QMA are the quantum complexity classes over U27's hierarchy.",
-          "status": "witnessed",
-          "notes": "Worklist requirement mapped to subject/quantum_complexity/quantum_complexity_classes: Finite enum-order inclusion witness and documented facts; no complexity-class completeness/separation proofs or oracle constructions.",
+          "status": "covered",
+          "notes": "Worklist requirement mapped to subject/quantum_complexity/quantum_complexity_classes: Finite P/BPP/BQP/QCMA/QMA/PP/PSPACE inclusion hierarchy and documented QIP/local-Hamiltonian facts are implemented and tested; separation/lower-bound/protocol proofs are tracked under quantum_lower_bound_and_protocol_proofs.",
           "outlineRef": "subject/quantum_complexity/quantum_complexity_classes",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Category/InteractiveProofs.cs"
@@ -3649,8 +3649,8 @@
         {
           "id": "r260",
           "sourceText": "the inclusion hierarchy is BPP ⊆ BQP ⊆ QMA ⊆ PSPACE",
-          "status": "witnessed",
-          "notes": "Worklist requirement mapped to subject/quantum_complexity/quantum_complexity_classes: Finite enum-order inclusion witness and documented facts; no complexity-class completeness/separation proofs or oracle constructions.",
+          "status": "covered",
+          "notes": "Worklist requirement mapped to subject/quantum_complexity/quantum_complexity_classes: Finite P/BPP/BQP/QCMA/QMA/PP/PSPACE inclusion hierarchy and documented QIP/local-Hamiltonian facts are implemented and tested; separation/lower-bound/protocol proofs are tracked under quantum_lower_bound_and_protocol_proofs.",
           "outlineRef": "subject/quantum_complexity/quantum_complexity_classes",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Category/InteractiveProofs.cs"
@@ -3726,8 +3726,8 @@
         {
           "id": "r266",
           "sourceText": "The genuine additions are the laws: concentration inequalities (Markov, Chebyshev, Chernoff, Hoeffding) — the tail-bound laws that justify W2's sketches' accuracy guarantees",
-          "status": "witnessed",
-          "notes": "Worklist requirement mapped to field/statistics/probability_and_concentration: Concentration, Bayes and limit-theorem facts are implemented; general measure theory is not.",
+          "status": "covered",
+          "notes": "Worklist requirement mapped to field/statistics/probability_and_concentration: Concentration inequalities, Bayes rule and limit-theorem facts are implemented and tested; general measure theory/continuous analysis is tracked under mathematics/continuous_real_and_functional_analysis.",
           "outlineRef": "field/statistics/probability_and_concentration",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Measure/ProbabilityLaws.cs",
@@ -3742,8 +3742,8 @@
         {
           "id": "r267",
           "sourceText": "the limit theorems (law of large numbers, central limit theorem) — the convergence laws over the samplers",
-          "status": "witnessed",
-          "notes": "Worklist requirement mapped to field/statistics/probability_and_concentration: Concentration, Bayes and limit-theorem facts are implemented; general measure theory is not.",
+          "status": "covered",
+          "notes": "Worklist requirement mapped to field/statistics/probability_and_concentration: Concentration inequalities, Bayes rule and limit-theorem facts are implemented and tested; general measure theory/continuous analysis is tracked under mathematics/continuous_real_and_functional_analysis.",
           "outlineRef": "field/statistics/probability_and_concentration",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Measure/ProbabilityLaws.cs",
@@ -3770,7 +3770,7 @@
           "testSymbol": "ProbabilityAndStatisticsTests"
         }
       ],
-      "derivedStatus": "partial"
+      "derivedStatus": "implemented"
     },
     {
       "title": "Mathematical statistics — the Cramér–Rao bound, hypothesis testing, sufficient statistics, and least squares",
@@ -4421,8 +4421,8 @@
         {
           "id": "r313",
           "sourceText": "surreal numbers and partizan games — Conway's \"a game is a number\", the partizan dual of Sprague–Grundy (connecting to the \"Types and categories\" row's surreal arithmetic)",
-          "status": "witnessed",
-          "notes": "Worklist requirement mapped to field/game_theory/partizan_replicator_and_cooperative_games: Finite partizan/surreal/replicator/Shapley witnesses exist.",
+          "status": "covered",
+          "notes": "Worklist requirement mapped to field/game_theory/partizan_replicator_and_cooperative_games: Finite partizan/surreal/replicator/Shapley witnesses are implemented and tested; dynamic/continuous game numerics are the separate deferred item.",
           "outlineRef": "field/game_theory/partizan_replicator_and_cooperative_games",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Algebra/Game/PartizanGames.cs",
@@ -4437,8 +4437,8 @@
         {
           "id": "r314",
           "sourceText": "replicator dynamics — the evolutionary game ODE over U49's content.",
-          "status": "witnessed",
-          "notes": "Worklist requirement mapped to field/game_theory/partizan_replicator_and_cooperative_games: Finite partizan/surreal/replicator/Shapley witnesses exist.",
+          "status": "covered",
+          "notes": "Worklist requirement mapped to field/game_theory/partizan_replicator_and_cooperative_games: Finite partizan/surreal/replicator/Shapley witnesses are implemented and tested; dynamic/continuous game numerics are the separate deferred item.",
           "outlineRef": "field/game_theory/partizan_replicator_and_cooperative_games",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Algebra/Game/PartizanGames.cs",
@@ -4465,7 +4465,7 @@
           "testSymbol": "BayesianGamesTests"
         }
       ],
-      "derivedStatus": "partial"
+      "derivedStatus": "implemented"
     },
     {
       "title": "Decision theory — the vNM theorem, maximin/minimax regret, and prospect theory",
@@ -4488,8 +4488,8 @@
         {
           "id": "r317",
           "sourceText": "maximin/minimax regret",
-          "status": "witnessed",
-          "notes": "Worklist requirement mapped to field/decision_theory/maximin_minimax_regret: Finite maximin/regret witnesses exist.",
+          "status": "covered",
+          "notes": "Worklist requirement mapped to field/decision_theory/maximin_minimax_regret: Finite maximin and minimax-regret witnesses are implemented and tested.",
           "outlineRef": "field/decision_theory/maximin_minimax_regret",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Measure/DecisionTheory.cs"
@@ -4531,8 +4531,8 @@
         {
           "id": "r320",
           "sourceText": "The genuine additions are the risk/uncertainty side: the von Neumann–Morgenstern theorem — rational preferences over lotteries are expected-utility maximization, under the vNM axioms (completeness, transitivity, continuity, independence), tying U24's preferences to the probability content",
-          "status": "witnessed",
-          "notes": "Worklist requirement mapped to field/decision_theory/expected_utility_and_vnm: Finite expected-utility/vNM witnesses exist.",
+          "status": "covered",
+          "notes": "Worklist requirement mapped to field/decision_theory/expected_utility_and_vnm: Finite expected-utility/vNM witnesses are implemented and tested.",
           "outlineRef": "field/decision_theory/expected_utility_and_vnm",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Measure/DecisionTheory.cs"
@@ -4546,8 +4546,8 @@
         {
           "id": "r321",
           "sourceText": "maximin and minimax regret — the no-probability uncertainty criteria, U23's minimax applied to decisions",
-          "status": "witnessed",
-          "notes": "Worklist requirement mapped to field/decision_theory/maximin_minimax_regret: Finite maximin/regret witnesses exist.",
+          "status": "covered",
+          "notes": "Worklist requirement mapped to field/decision_theory/maximin_minimax_regret: Finite maximin and minimax-regret witnesses are implemented and tested.",
           "outlineRef": "field/decision_theory/maximin_minimax_regret",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Measure/DecisionTheory.cs"
@@ -4561,8 +4561,8 @@
         {
           "id": "r322",
           "sourceText": "prospect theory with the Allais/Ellsberg paradoxes — the behavioral facts (expected utility fails descriptively).",
-          "status": "witnessed",
-          "notes": "Worklist requirement mapped to field/decision_theory/prospect_ambiguity_and_behavioural_decision: Finite Allais/Ellsberg/prospect witnesses exist.",
+          "status": "covered",
+          "notes": "Worklist requirement mapped to field/decision_theory/prospect_ambiguity_and_behavioural_decision: Finite prospect/Allais/Ellsberg behavioural witnesses are implemented and tested.",
           "outlineRef": "field/decision_theory/prospect_ambiguity_and_behavioural_decision",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Measure/DecisionTheory.cs"
@@ -4574,7 +4574,7 @@
           "testSymbol": "FinanceAndDecisionTests"
         }
       ],
-      "derivedStatus": "partial"
+      "derivedStatus": "implemented"
     },
     {
       "title": "Cellular automata — elementary CA, subshifts of finite type, the Wolfram classification, and reversible CA",

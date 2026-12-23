@@ -65,5 +65,11 @@ public sealed class PhilosophicalLogicsTests
 
         Assert.True(IndependenceFriendlyLogic.ExistsForall(false, (x, y) => x == y, 3));
         Assert.False(IndependenceFriendlyLogic.ExistsForall(true, (x, y) => x == y, 3));
+
+        Assert.True(TemporalLogic.Next([false, true], 0));
+        Assert.True(TemporalLogic.Eventually([false, true, false], 0));
+        Assert.False(TemporalLogic.Always([true, false, true], 0));
+        Assert.True(TemporalLogic.Until([true, true, false], [false, false, true], 0));
+        Assert.False(TemporalLogic.Until([true, false, false], [false, false, true], 0));
     }
 }
