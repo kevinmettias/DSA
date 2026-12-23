@@ -549,8 +549,8 @@
     },
     {
       "source": "Program W content audit — hollow strategies and missing variants",
-      "status": "partial",
-      "notes": "Program W content audit identifies hollow W2/W6/W13 strategies, missing W2/W7/W20/W21/W22/W23 variants, and U51/U53 thin spots; findings are tracked as missing requirements.",
+      "status": "implemented",
+      "notes": "All 21 Program W content-audit requirements are covered (16) or context (5); W2/W3/W6/W7/W13/W16/W20-W23/U51/U53 gaps implemented and tested.",
       "evidence": [
         "DSAExperimentation/DataStructures/Associative/Probabilistic/Quantiles.cs"
       ],
