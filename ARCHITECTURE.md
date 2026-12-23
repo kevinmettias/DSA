@@ -831,7 +831,7 @@ because tier 1 may not depend on tier 2. `HammingDistances` (§17.6), `Compresse
 (§19.3) and `HeapByTopology` (§13.7) are filed this way.
 
 The mathematics contract/engine boundary follows the same placement rule in its hybrid form. A
-mathematics contract's role — Capability (composable, zero-cost struct witness) or Object (domain
+mathematics contract's role — Value witness (composable, zero-cost struct witness) or Reference object (domain
 computed over) — is declared, not foldered. The contract and its witness file at their structural
 node (refinement nests; a composition sits at the depth of its deepest part); an engine files beside
 the weakest contract it computes over rather than in a mirror subject folder; and the

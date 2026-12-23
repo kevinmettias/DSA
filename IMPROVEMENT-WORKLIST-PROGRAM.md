@@ -3675,9 +3675,9 @@ Items:
   - Decision: one structural tree; a contract is a contract whether it is `ISuccessors`, `IMonoid` or
     `ILinearCode`, and what distinguishes them is a declared *role*, not a folder and not a kind. The
     role and the placement, in the structural plan's terms:
-    - a **Capability** contract is a strategy-surface dimension (§21.10) — composable, a zero-cost
+    - a **Value witness** contract is a strategy-surface dimension (§21.10) — composable, a zero-cost
       struct witness — and files where it is used, tier 1 if tier 1 composes it;
-    - an **Object** contract is the domain a computation runs in (a code, a distribution) — computed
+    - a **Reference object** contract is the domain a computation runs in (a code, a distribution) — computed
       *over* by an engine, a virtual-dispatch interface fine there — and files beside its engine;
     - a **witness** hardwired to one representation files beside the contract it satisfies;
     - an **engine** files beside the weakest contract it computes over, dissolving the mirrored
@@ -3824,18 +3824,18 @@ contract nodes, not in subject folders.
 contract, whether it is `ISuccessors`, `IMonoid` or `ILinearCode`; what distinguishes them is a
 declared *role*, not a folder and not a kind:
 
-- **Capability** — a strategy-surface dimension (§21.10): the algebra/access/topology axis a generic
+- **Value witness** — a strategy-surface dimension (§21.10): the algebra/access/topology axis a generic
   template specializes over. Composable into other structures; its witness is a struct
   (`where TMonoid : struct, IMonoid<T>`) so the compiler erases it — the swap-in layer L6/L9 measure.
-- **Object** — the domain a computation runs in (§21.2's semantic configuration, §17.6's
+- **Reference object** — the domain a computation runs in (§21.2's semantic configuration, §17.6's
   world-fact): a code, a distribution, a chain complex. Computed *over* by an engine, not composed
   into a generic structure; a virtual-dispatch interface is fine there.
 
 The role is declared (like `RepresentsAttribute`), never a folder nesting. Physical placement follows
 usage (§13.5 — tier 1 if tier 1 composes it, tier 2/3 if only engines consume it); the zero-cost
 discipline is enforced at the witness, where it already is today (`IHeapOrder`, `LinkedSuccessors`). A
-guard extends the §21.10 completeness test: every declared dimension is a capability contract and
-every capability contract is a declared dimension. This supersedes the earlier "capability-shaped
+guard extends the §21.10 completeness test: every declared dimension is a value-witness contract and
+every value-witness contract is a declared dimension. This supersedes the earlier "capability-shaped
 contracts join the capability layer" reading.
 
 Confirmed (owner, 2026-12-22):
@@ -3905,7 +3905,7 @@ shape/computation, and need no re-route):
 
 Two notes the table forces:
 
-- The role (Capability vs Object) is declared per contract, never a second tree.
+- The role (Value witness vs Reference object) is declared per contract, never a second tree.
 - `Science/Physics/` is the test case: pure provenance — its content lands as witnesses of the existing
   Algebra/Group/Representation nodes. Accepting it proves the rule.
 
