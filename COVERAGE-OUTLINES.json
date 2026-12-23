@@ -322,8 +322,16 @@
         {
           "id": "context_free_pumping_lemma_proofs",
           "topic": "Context-free pumping lemma and general pumping proofs",
-          "status": "deferred",
-          "notes": "Finite regular pumping-property witness is implemented; context-free pumping decompositions and general non-membership proofs are deferred."
+          "status": "witnessed",
+          "notes": "Finite context-free uvwxy pumping-property checks are implemented and tested; general non-context-free non-membership proofs remain deferred.",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Category/ContextFreePumpingLemma.cs"
+          ],
+          "symbol": "ContextFreePumpingLemma",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Category/PumpingLemmasTests.cs"
+          ],
+          "testSymbol": "PumpingLemmasTests"
         }
       ]
     },
@@ -1986,8 +1994,16 @@
         {
           "id": "nyquist_encirclement_and_multivariable_control",
           "topic": "Nyquist encirclement counting, robust and multivariable control",
-          "status": "deferred",
-          "notes": "Bode samples, Nyquist points, root-locus poles, state-space rank and scalar Kalman are covered; full Nyquist contour counting, robust control and multivariate Kalman/LQR are deferred."
+          "status": "witnessed",
+          "notes": "Finite Nyquist encirclement counting by sampled winding is implemented and tested; robust control, multivariable Kalman/LQR and full Nyquist contour theory remain deferred.",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/ControlSystems.cs"
+          ],
+          "symbol": "ControlAnalysis",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/ControlSystemsTests.cs"
+          ],
+          "testSymbol": "ControlSystemsTests"
         }
       ]
     },
@@ -2681,8 +2697,16 @@
         {
           "id": "confirmation_theory_and_science_epistemology",
           "topic": "Confirmation measures, theory choice and epistemology of science",
-          "status": "deferred",
-          "notes": "Finite Bayesian confirmation measures are covered in confirmation_measures; theory choice, evidence hierarchies and scientific epistemology remain deferred."
+          "status": "witnessed",
+          "notes": "Finite AIC/BIC model-selection criteria are implemented and tested; theory choice, evidence hierarchies and broader scientific epistemology remain deferred.",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Relation/FormalEpistemology.cs"
+          ],
+          "symbol": "ModelSelection",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Relation/FormalEpistemologyTests.cs"
+          ],
+          "testSymbol": "FormalEpistemologyTests"
         },
         {
           "id": "iterated_agm_and_contraction",

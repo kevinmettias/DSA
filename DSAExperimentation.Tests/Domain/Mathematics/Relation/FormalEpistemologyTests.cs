@@ -36,6 +36,14 @@ public sealed class FormalEpistemologyTests
     }
 
     [Fact]
+    public void ModelSelection_PenalizesParametersAndRewardsLikelihood()
+    {
+        Assert.Equal(22, ModelSelection.Akaike(1, -10), 12);
+        Assert.Equal(Math.Log(10) + 20, ModelSelection.Bayesian(1, 10, -10), 12);
+        Assert.True(ModelSelection.Akaike(1, -10) < ModelSelection.Akaike(3, -10));
+    }
+
+    [Fact]
     public void ConfirmationMeasures_ComputePosteriorDifferenceAndLikelihoodRatio()
     {
         Assert.Equal(0.8, ConfirmationMeasures.Posterior(0.5, 0.8, 0.2), 12);

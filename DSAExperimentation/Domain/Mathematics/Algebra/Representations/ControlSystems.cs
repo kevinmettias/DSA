@@ -315,6 +315,54 @@ public static class ControlAnalysis
         return function.Evaluate(new Complex(0, omega));
     }
 
+    /// <summary>Counts Nyquist encirclements of −1 by sampling the open-loop imaginary-axis response.</summary>
+    /// <param name="openLoop">The open-loop transfer function.</param>
+    /// <param name="maximumOmega">The positive frequency half-range.</param>
+    /// <param name="samples">The number of interval samples, at least four.</param>
+    /// <returns>The signed winding number of 1 + G(jω) around the origin.</returns>
+    public static int NyquistEncirclements(
+        TransferFunction openLoop, double maximumOmega = 1000.0, int samples = 20_000)
+    {
+        ArgumentNullException.ThrowIfNull(openLoop);
+        if (maximumOmega <= 0 || samples < 4)
+        {
+            throw new ArgumentOutOfRangeException(nameof(maximumOmega));
+        }
+
+        var totalTurn = 0.0;
+        double? previousAngle = null;
+        for (var index = 0; index <= samples; index++)
+        {
+            var omega = -maximumOmega + (2 * maximumOmega * index / samples);
+            var value = openLoop.Evaluate(new Complex(0, omega)) + 1;
+            if (value.Magnitude < 1e-10)
+            {
+                continue;
+            }
+
+            var angle = Math.Atan2(value.Imaginary, value.Real);
+            if (previousAngle.HasValue)
+            {
+                var delta = angle - previousAngle.Value;
+                while (delta > Math.PI)
+                {
+                    delta -= 2 * Math.PI;
+                }
+
+                while (delta < -Math.PI)
+                {
+                    delta += 2 * Math.PI;
+                }
+
+                totalTurn += delta;
+            }
+
+            previousAngle = angle;
+        }
+
+        return (int)Math.Round(totalTurn / (2 * Math.PI));
+    }
+
     /// <summary>Computes the closed-loop poles for negative feedback with gain K.</summary>
     /// <param name="openLoop">The open-loop transfer function.</param>
     /// <param name="gain">The proportional gain.</param>

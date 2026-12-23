@@ -39,6 +39,14 @@ public sealed class ControlSystemsTests
     }
 
     [Fact]
+    public void NyquistEncirclements_CountsWindingAroundMinusOne()
+    {
+        Assert.Equal(0, ControlAnalysis.NyquistEncirclements(FirstOrder));
+        var unstablePlant = TransferFunction.Of([2], [-1, 1]);
+        Assert.Equal(1, Math.Abs(ControlAnalysis.NyquistEncirclements(unstablePlant)));
+    }
+
+    [Fact]
     public void RootLocusPoles_MoveAlongTheGainLocus()
     {
         var openLoop = TransferFunction.Of([1], [0, 1, 1]);
