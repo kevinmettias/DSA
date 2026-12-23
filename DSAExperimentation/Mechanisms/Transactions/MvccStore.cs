@@ -117,6 +117,93 @@ public sealed class MvccStore
     private sealed record Version(long CommitTime, string? Value);
 }
 
+/// <summary>A two-phase locking manager with growing and shrinking phases.</summary>
+public sealed class TwoPhaseLockManager
+{
+    private readonly Dictionary<string, List<LockEntry>> _locks = new(StringComparer.Ordinal);
+    private readonly HashSet<string> _shrinkingTransactions = new(StringComparer.Ordinal);
+
+    /// <summary>Tries to acquire a shared or exclusive lock for a transaction.</summary>
+    /// <param name="transaction">The transaction name.</param>
+    /// <param name="item">The data item.</param>
+    /// <param name="exclusive">Whether an exclusive lock is requested.</param>
+    /// <returns>True when the lock was granted immediately.</returns>
+    public bool TryAcquire(string transaction, string item, bool exclusive)
+    {
+        ArgumentNullException.ThrowIfNull(transaction);
+        ArgumentNullException.ThrowIfNull(item);
+        if (_shrinkingTransactions.Contains(transaction))
+        {
+            throw new InvalidOperationException("A shrinking transaction cannot acquire new locks.");
+        }
+
+        if (!_locks.TryGetValue(item, out var entries))
+        {
+            entries = [];
+            _locks[item] = entries;
+        }
+
+        var existing = entries.FirstOrDefault(entry => entry.Transaction == transaction);
+        if (existing is not null)
+        {
+            if (!exclusive || existing.Exclusive)
+            {
+                return true;
+            }
+
+            if (entries.Any(entry => entry.Transaction != transaction))
+            {
+                return false;
+            }
+
+            existing.Exclusive = true;
+            return true;
+        }
+
+        var conflict = entries.Any(entry =>
+            exclusive || entry.Exclusive);
+        if (conflict)
+        {
+            return false;
+        }
+
+        entries.Add(new LockEntry(transaction, exclusive));
+        return true;
+    }
+
+    /// <summary>Releases one lock and enters the shrinking phase for the transaction.</summary>
+    /// <param name="transaction">The transaction name.</param>
+    /// <param name="item">The data item.</param>
+    public void Release(string transaction, string item)
+    {
+        ArgumentNullException.ThrowIfNull(transaction);
+        ArgumentNullException.ThrowIfNull(item);
+        _shrinkingTransactions.Add(transaction);
+        if (!_locks.TryGetValue(item, out var entries))
+        {
+            return;
+        }
+
+        entries.RemoveAll(entry => entry.Transaction == transaction);
+        if (entries.Count == 0)
+        {
+            _locks.Remove(item);
+        }
+    }
+
+    /// <summary>Whether the transaction has entered its shrinking phase.</summary>
+    /// <param name="transaction">The transaction name.</param>
+    /// <returns>True after the first release.</returns>
+    public bool IsShrinking(string transaction) => _shrinkingTransactions.Contains(transaction);
+
+    private sealed class LockEntry(string transaction, bool exclusive)
+    {
+        public string Transaction { get; } = transaction;
+
+        public bool Exclusive { get; set; } = exclusive;
+    }
+}
+
 /// <summary>An operation in a conflict schedule.</summary>
 /// <param name="Transaction">The transaction label.</param>
 /// <param name="Item">The data item.</param>

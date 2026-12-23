@@ -18,6 +18,16 @@ public sealed class W20CompilerOsTests
         Assert.Equal(1UL << 3, frontiers[1]);
         Assert.Equal(1UL << 3, frontiers[2]);
         Assert.Equal(0UL, frontiers[3]);
+
+        Assert.Equal(immediate, LengauerTarjan.ImmediateDominators(5, edges));
+        (int From, int To)[] loop = [(0, 1), (1, 2), (2, 3), (3, 1), (2, 4)];
+        Assert.Equal(
+            Dominators.ImmediateDominators(5, loop),
+            LengauerTarjan.ImmediateDominators(5, loop));
+        (int From, int To)[] chain = [(0, 1), (1, 2), (2, 3)];
+        Assert.Equal(
+            Dominators.ImmediateDominators(4, chain),
+            LengauerTarjan.ImmediateDominators(4, chain));
     }
 
     [Fact]

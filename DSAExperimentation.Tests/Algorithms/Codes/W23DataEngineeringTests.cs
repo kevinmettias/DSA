@@ -56,4 +56,19 @@ public sealed class W23DataEngineeringTests
         Assert.True(first.Remove(1));
         Assert.Equal([3, 70000], first.Union(second).Values());
     }
+
+    [Fact]
+    public void EventTimeWatermark_AdvancesAndFlagsLateEvents()
+    {
+        var tracker = new EventTimeWatermark(allowedLateness: 5);
+        Assert.Null(tracker.Current);
+
+        Assert.False(tracker.Observe(100));
+        Assert.Equal(95, tracker.Current);
+        Assert.False(tracker.Observe(96));
+        Assert.True(tracker.Observe(94));
+        Assert.True(tracker.IsLate(94));
+        Assert.False(tracker.IsLate(95));
+        Assert.Equal(95, tracker.Current);
+    }
 }

@@ -5077,26 +5077,58 @@
         {
           "id": "r9",
           "sourceText": "W20's Lengauer–Tarjan dominator algorithm is missing (an iterative dominator-set solution shipped instead).",
-          "status": "missing",
-          "notes": "Program W content audit finding; tracked for implementation."
+          "status": "covered",
+          "notes": "Implemented Lengauer-Tarjan immediate dominators and verified against iterative dominators.",
+          "evidence": [
+            "DSAExperimentation/Algorithms/Graphs/Compilers/CompilerAnalyses.cs"
+          ],
+          "symbol": "LengauerTarjan",
+          "tests": [
+            "DSAExperimentation.Tests/Algorithms/Graphs/Compilers/W20CompilerOsTests.cs"
+          ],
+          "testSymbol": "W20CompilerOsTests"
         },
         {
           "id": "r10",
           "sourceText": "W21's rendezvous hashing and Maglev are missing (only the consistent-hash ring shipped).",
-          "status": "missing",
-          "notes": "Program W content audit finding; tracked for implementation."
+          "status": "covered",
+          "notes": "Implemented rendezvous hashing and Maglev lookup table with deterministic node coverage tests.",
+          "evidence": [
+            "DSAExperimentation/Algorithms/Networking/NetworkingAlgorithms.cs"
+          ],
+          "symbol": "RendezvousHashing",
+          "tests": [
+            "DSAExperimentation.Tests/Algorithms/Networking/W21NetworkingTests.cs"
+          ],
+          "testSymbol": "W21NetworkingTests"
         },
         {
           "id": "r11",
           "sourceText": "W22's two-phase locking is missing (conflict serializability shipped).",
-          "status": "missing",
-          "notes": "Program W content audit finding; tracked for implementation."
+          "status": "covered",
+          "notes": "Implemented two-phase locking manager with shared/exclusive conflict checks and shrinking-phase enforcement.",
+          "evidence": [
+            "DSAExperimentation/Mechanisms/Transactions/MvccStore.cs"
+          ],
+          "symbol": "TwoPhaseLockManager",
+          "tests": [
+            "DSAExperimentation.Tests/Algorithms/Joins/W22DatabaseTests.cs"
+          ],
+          "testSymbol": "W22DatabaseTests"
         },
         {
           "id": "r12",
           "sourceText": "W23's event-time watermarks are missing (tumbling, sliding and session windows shipped).",
-          "status": "missing",
-          "notes": "Program W content audit finding; tracked for implementation."
+          "status": "covered",
+          "notes": "Implemented event-time watermark tracking with allowed lateness and late-event detection.",
+          "evidence": [
+            "DSAExperimentation/Algorithms/Sequences/StreamWindowing.cs"
+          ],
+          "symbol": "EventTimeWatermark",
+          "tests": [
+            "DSAExperimentation.Tests/Algorithms/Codes/W23DataEngineeringTests.cs"
+          ],
+          "testSymbol": "W23DataEngineeringTests"
         },
         {
           "id": "r13",
@@ -5137,8 +5169,16 @@
         {
           "id": "r19",
           "sourceText": "W21's Selective Repeat is also missing (only Go-Back-N shipped; a broader sweep confirmed no selective-retransmission buffer exists).",
-          "status": "missing",
-          "notes": "Program W content audit finding; tracked for implementation."
+          "status": "covered",
+          "notes": "Implemented selective-repeat sender simulation retransmitting only unacknowledged in-window frames.",
+          "evidence": [
+            "DSAExperimentation/Algorithms/Networking/NetworkingAlgorithms.cs"
+          ],
+          "symbol": "SelectiveRepeat",
+          "tests": [
+            "DSAExperimentation.Tests/Algorithms/Networking/W21NetworkingTests.cs"
+          ],
+          "testSymbol": "W21NetworkingTests"
         }
       ]
     }

@@ -5,6 +5,45 @@ namespace DSAExperimentation.Algorithms.Sequences;
 /// <param name="Value">The event value.</param>
 public readonly record struct StreamEvent(long Timestamp, int Value);
 
+/// <summary>Event-time watermark tracking with bounded out-of-order lateness.</summary>
+public sealed class EventTimeWatermark
+{
+    private readonly long _allowedLateness;
+    private bool _hasObserved;
+    private long _maximumTimestamp;
+
+    /// <summary>Builds a watermark tracker allowing the given lateness.</summary>
+    /// <param name="allowedLateness">The nonnegative allowed lateness.</param>
+    public EventTimeWatermark(long allowedLateness)
+    {
+        ArgumentOutOfRangeException.ThrowIfNegative(allowedLateness);
+        _allowedLateness = allowedLateness;
+    }
+
+    /// <summary>The current watermark, or null before any event is observed.</summary>
+    public long? Current => _hasObserved ? _maximumTimestamp - _allowedLateness : null;
+
+    /// <summary>Observes an event timestamp and advances the watermark when appropriate.</summary>
+    /// <param name="timestamp">The event timestamp.</param>
+    /// <returns>True when the event is late relative to the watermark before updating.</returns>
+    public bool Observe(long timestamp)
+    {
+        var late = _hasObserved && timestamp < _maximumTimestamp - _allowedLateness;
+        if (!_hasObserved || timestamp > _maximumTimestamp)
+        {
+            _maximumTimestamp = timestamp;
+            _hasObserved = true;
+        }
+
+        return late;
+    }
+
+    /// <summary>Tests whether an event timestamp is strictly behind the current watermark.</summary>
+    /// <param name="timestamp">The event timestamp.</param>
+    /// <returns>True when the timestamp is late.</returns>
+    public bool IsLate(long timestamp) => _hasObserved && timestamp < _maximumTimestamp - _allowedLateness;
+}
+
 /// <summary>Tumbling, sliding and session event-time windowing.</summary>
 public static class StreamWindowing
 {

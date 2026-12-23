@@ -61,4 +61,21 @@ public sealed class W22DatabaseTests
         Assert.False(Serializability.IsConflictSerializable(cyclic));
         Assert.True(Serializability.IsConflictSerializable(acyclic));
     }
+
+    [Fact]
+    public void TwoPhaseLocking_EnforcesConflictsAndShrinkingPhase()
+    {
+        var manager = new TwoPhaseLockManager();
+
+        Assert.True(manager.TryAcquire("T1", "A", exclusive: true));
+        Assert.False(manager.TryAcquire("T2", "A", exclusive: false));
+        Assert.True(manager.TryAcquire("T2", "B", exclusive: false));
+        Assert.True(manager.TryAcquire("T3", "B", exclusive: false));
+        Assert.False(manager.TryAcquire("T2", "B", exclusive: true));
+
+        manager.Release("T1", "A");
+        Assert.True(manager.IsShrinking("T1"));
+        Assert.True(manager.TryAcquire("T2", "A", exclusive: false));
+        Assert.Throws<InvalidOperationException>(() => manager.TryAcquire("T1", "C", exclusive: false));
+    }
 }

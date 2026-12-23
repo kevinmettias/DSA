@@ -55,4 +55,29 @@ public sealed class W21NetworkingTests
         var lossy = SlidingWindow.Simulate(3, 2, (frame, attempt) => !(frame == 1 && attempt == 1));
         Assert.True(lossy > 3);
     }
+
+    [Fact]
+    public void RendezvousAndMaglev_AreDeterministicAndCoverNodes()
+    {
+        string[] nodes = ["a", "b", "c"];
+        var first = Enumerable.Range(0, 20).Select(index => RendezvousHashing.Select($"key-{index}", nodes)).ToArray();
+        var second = Enumerable.Range(0, 20).Select(index => RendezvousHashing.Select($"key-{index}", nodes)).ToArray();
+        Assert.Equal(first, second);
+        Assert.All(first, owner => Assert.Contains(owner, nodes));
+        Assert.True(first.Distinct().Count() > 1);
+
+        var maglev = new MaglevHasher(nodes, 97);
+        Assert.Equal(97, maglev.TableSize);
+        Assert.All(maglev.Table, owner => Assert.Contains(owner, nodes));
+        Assert.Equal(maglev.Lookup("key-1"), new MaglevHasher(nodes, 97).Lookup("key-1"));
+        Assert.All(nodes, node => Assert.Contains(node, maglev.Table));
+    }
+
+    [Fact]
+    public void SelectiveRepeat_RetransmitsOnlyLostFrames()
+    {
+        Assert.Equal(5, SelectiveRepeat.Simulate(4, 2, (frame, attempt) => !(frame == 1 && attempt == 1)));
+        Assert.Equal(4, SelectiveRepeat.Simulate(4, 2, (_, _) => true));
+        Assert.True(SelectiveRepeat.Simulate(4, 2, (frame, attempt) => !(frame == 2 && attempt <= 2)) > 5);
+    }
 }
