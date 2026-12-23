@@ -377,8 +377,16 @@
         {
           "id": "multivariate_and_high_dimensional_statistics",
           "topic": "Multivariate and high-dimensional statistical methods",
-          "status": "deferred",
-          "notes": "No multivariate/high-dimensional inference or asymptotic statistics beyond finite least-squares/estimation witnesses."
+          "status": "witnessed",
+          "notes": "Finite sample covariance, multivariate OLS normal equations and 2D leading principal component are implemented and tested; high-dimensional/asymptotic statistics remain deferred.",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Measure/MultivariateStatistics.cs"
+          ],
+          "symbol": "MultivariateStatistics",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Measure/MultivariateStatisticsTests.cs"
+          ],
+          "testSymbol": "MultivariateStatisticsTests"
         },
         {
           "id": "monte_carlo_and_mcmc",
@@ -465,8 +473,16 @@
         {
           "id": "network_information_theory",
           "topic": "Network and multi-terminal information theory",
-          "status": "deferred",
-          "notes": "No network information theory, distributed coding, or multi-user capacity region."
+          "status": "witnessed",
+          "notes": "Finite Gaussian MAC sum/corner capacities and two-hop relay cut-set bound are implemented and tested; general multi-user capacity regions and network coding remain deferred.",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/NetworkInformationModels.cs"
+          ],
+          "symbol": "NetworkInformationModels",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/LinearCode/NetworkInformationModelsTests.cs"
+          ],
+          "testSymbol": "NetworkInformationModelsTests"
         }
       ]
     },
@@ -846,8 +862,16 @@
         {
           "id": "metabolism_and_structural_biochemistry",
           "topic": "Metabolism, structural and membrane biochemistry",
-          "status": "deferred",
-          "notes": "No metabolic networks, structural biology or membrane-transport models."
+          "status": "witnessed",
+          "notes": "Finite stoichiometric steady-state checks and Goldman-Hodgkin-Katz membrane potential are implemented and tested; full metabolic networks, structural biology and membrane-transport kinetics remain deferred.",
+          "evidence": [
+            "DSAExperimentation/Domain/Science/Biochemistry/MetabolicModels.cs"
+          ],
+          "symbol": "MetabolicModels",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Science/Biochemistry/MetabolicModelsTests.cs"
+          ],
+          "testSymbol": "MetabolicModelsTests"
         }
       ]
     },
