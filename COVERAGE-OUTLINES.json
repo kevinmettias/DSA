@@ -2215,14 +2215,30 @@
         {
           "id": "randomized_and_approximation_complexity",
           "topic": "Randomized complexity constructions, approximation ratios and hardness of approximation",
-          "status": "deferred",
-          "notes": "Approximation-ratio algorithms and exact-oracle bounds are covered in approximation_algorithms_and_ratios; PCP-based hardness and randomized complexity constructions remain deferred."
+          "status": "witnessed",
+          "notes": "Deterministic-seeded randomized Karger contraction min-cut witnesses and approximation-ratio algorithms are implemented; PCP-based hardness and general randomized-complexity constructions remain deferred.",
+          "evidence": [
+            "DSAExperimentation/Algorithms/Graphs/Cuts/KargerMinCut.cs"
+          ],
+          "symbol": "KargerMinCut",
+          "tests": [
+            "DSAExperimentation.Tests/Algorithms/Graphs/Cuts/KargerMinCutTests.cs"
+          ],
+          "testSymbol": "KargerMinCutTests"
         },
         {
           "id": "counting_and_algebraic_complexity",
           "topic": "#P counting and algebraic complexity",
-          "status": "deferred",
-          "notes": "No counting-class (#P) witnesses, permanent/determinant complexity or algebraic circuit lower/upper bounds."
+          "status": "witnessed",
+          "notes": "Finite #SAT counting, permanent by permutation expansion and Bareiss determinant witnesses are implemented and tested; general #P-completeness and algebraic circuit complexity are deferred.",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Category/CountingComplexity.cs"
+          ],
+          "symbol": "CountingComplexity",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Category/CountingComplexityTests.cs"
+          ],
+          "testSymbol": "CountingComplexityTests"
         },
         {
           "id": "lower_bounds_and_proof_complexity",
