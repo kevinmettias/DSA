@@ -27,5 +27,8 @@ public sealed class InteractiveProofsTests
 
         Assert.True(ColoringInteractiveProof.Run(valid, triangle, rounds: 12));
         Assert.False(ColoringInteractiveProof.Run(invalid, triangle, rounds: 12));
+        Assert.Equal(1, QuantumQueryComplexity.GroverIterations(4));
+        Assert.Equal(3, QuantumQueryComplexity.GroverIterations(16));
+        Assert.Equal(7, QuantumQueryComplexity.GroverIterations(100));
     }
 }

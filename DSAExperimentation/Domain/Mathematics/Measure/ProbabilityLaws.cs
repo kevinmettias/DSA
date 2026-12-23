@@ -86,6 +86,47 @@ public static class LimitTheorems
         return successes / (double)samples;
     }
 
+    /// <summary>Simulates the standardized sum of Bernoulli trials for a deterministic CLT witness.</summary>
+    /// <param name="trials">The per-sum trial count.</param>
+    /// <param name="probability">The success probability in (0, 1).</param>
+    /// <param name="repetitions">The number of simulated sums.</param>
+    /// <param name="seed">The deterministic seed.</param>
+    /// <returns>The mean and variance of the standardized sums.</returns>
+    public static (double Mean, double Variance) SimulateStandardizedBinomial(
+        int trials, double probability, int repetitions, ulong seed = 1)
+    {
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(trials);
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(repetitions);
+        if (probability <= 0.0 || probability >= 1.0)
+        {
+            throw new ArgumentOutOfRangeException(nameof(probability));
+        }
+
+        var generator = new Pcg32(seed);
+        var scale = Math.Sqrt(trials * probability * (1.0 - probability));
+        var mean = 0.0;
+        var square = 0.0;
+
+        for (var repetition = 0; repetition < repetitions; repetition++)
+        {
+            var successes = 0;
+            for (var trial = 0; trial < trials; trial++)
+            {
+                if (generator.NextUInt32() / (double)uint.MaxValue < probability)
+                {
+                    successes++;
+                }
+            }
+
+            var standardized = ((successes - (trials * probability)) / scale);
+            mean += standardized;
+            square += standardized * standardized;
+        }
+
+        mean /= repetitions;
+        return (mean, (square / repetitions) - (mean * mean));
+    }
+
     /// <summary>The law of large numbers: the sample mean converges in probability to the expectation.</summary>
     public const string LawOfLargeNumbers = "The sample mean converges in probability to the expectation.";
 

@@ -65,6 +65,19 @@ public static class QuantumComplexity
     public const string Hierarchy = "BPP ⊆ BQP ⊆ QMA ⊆ PSPACE.";
 }
 
+/// <summary>Grover's query count and the quantum search complexity scale.</summary>
+public static class QuantumQueryComplexity
+{
+    /// <summary>The optimal Grover iteration count floor(π/4 · √N).</summary>
+    /// <param name="searchSpaceSize">The search-space size N.</param>
+    /// <returns>The number of Grover iterations.</returns>
+    public static int GroverIterations(int searchSpaceSize)
+    {
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(searchSpaceSize);
+        return (int)Math.Floor((Math.PI / 4.0) * Math.Sqrt(searchSpaceSize));
+    }
+}
+
 /// <summary>A finite deterministic-commitment interactive proof for graph 3-colouring.</summary>
 public static class ColoringInteractiveProof
 {
