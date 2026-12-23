@@ -1013,6 +1013,27 @@ differ. Three checks:
   computation over a contract (an engine, filed in `Algorithms/` beside the weakest contract it requires).
   `Homotopy` and `SheavesAndLocales` stay because they declare a topology dimension.
 
+- **N106. No check forbids string-keyed strategy/config dispatch (requested 2026-12-22).** A `match`/dictionary
+  keyed by a string literal (a game id, a strategy name) couples the string to behavior; a closed enum is exhaustive
+  and refactor-safe. A `check-closed-string-dispatch`: fires on a string-literal dispatch or a `HashMap<&str, _>`
+  strategy table; silent on a typed enum dispatch. The sa-mod-manager "closed for dispatch, open for identity" lesson.
+  done_when: it flags the sa-mod-manager's pre-typed `TargetStrategy::from_label` shape and is silent on a typed
+  `PlacementStrategy` enum.
+- **N107. No check lets domain behavior come from a compiled flag instead of declared data (requested 2026-12-22).**
+  A compiled `match game_id { … }` or `if is_gta_sa { … }` hardcodes a domain behavior that should be package/toml
+  data. A `check-compiled-domain-flag`: fires on a compiled identity-to-behavior match; silent when the behavior
+  resolves from declared package data. The sa-mod-manager "declared, not compiled" lesson. done_when: it flags the
+  `GameAdapterId` closed-enum dispatch and is silent on the package-driven `PlacementStrategy` resolution.
+- **N108. No check lets a workspace dependency be unconditional instead of feature-gated (requested 2026-12-22).** An
+  unconditional workspace dependency forces an optional subsystem into the core build; an optional `dep:` binding
+  keeps the generic core buildable without it. A `check-default-feature-workspace`: fires on an unconditional
+  workspace dependency; silent on `optional = true` / `dep:` bindings. done_when: it flags a non-generic unconditional
+  dependency and is silent on a feature-gated one.
+- **N109. No check lets a guard entry be ambiguous or empty instead of flagged (requested 2026-12-22).** A rule that
+  judged zero units (unsupported/unparseable inputs) is blind, not clean, and a guard entry that maps an unknown id to
+  "pass" hides the gap. A `check-ambiguity-guard-entry`: a zero-judged rule reports "blind", and an unknown guard id is
+  refused rather than defaulted. done_when: it flags a rule with zero judged units and refuses an unknown guard id.
+
 The waivers behind N5 to N9 are provisional (owner, 2026-12-08): they keep their expiry, are not made
 permanent and are not widened to families; each is removed when Nomos's rule understands the case. Not a
 Nomos defect but a gap in the tooling around it: no built `check.exe` ships, and the personal sweep
