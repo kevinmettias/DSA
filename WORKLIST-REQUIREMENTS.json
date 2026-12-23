@@ -5929,8 +5929,8 @@
         {
           "id": "r5",
           "sourceText": "The quantum spine: the canonical commutation relations [x,p] = iħ are the Heisenberg Lie algebra (U12), the uncertainty principle its commutator bound, and the Stone-von Neumann theorem the uniqueness of the CCR representation — so quantization is representation theory, and observables a C*-algebra (U48).",
-          "status": "covered",
-          "notes": "Finite Heisenberg Lie-algebra commutator, Robertson uncertainty bound and Pauli/C*-algebra witnesses cover the quantum spine.",
+          "status": "missing",
+          "notes": "Stone-von Neumann uniqueness-of-representation witness is absent; Heisenberg bracket/uncertainty witnesses exist but the requirement is not covered.",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Algebra/Representations/MathematicalPhysics.cs",
             "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumMechanics.cs",
@@ -5946,8 +5946,8 @@
         {
           "id": "r6",
           "sourceText": "The gauge spine: a gauge field is a connection on a principal bundle, its field strength the curvature F = dA + A∧A, and gauge invariance the Lie group acting on the fibers — EM is the U(1) case already witnessed, Yang-Mills the non-abelian extension to SU(n), and the Dirac equation the Clifford algebra's spinor representation (U19) whose operator is the square root of the Laplacian.",
-          "status": "covered",
-          "notes": "Finite U(1) curvature gauge invariance, StandardModel representation and Clifford algebra witnesses cover the gauge spine.",
+          "status": "missing",
+          "notes": "Non-abelian Yang-Mills F=dA+A∧A for SU(n) is absent; only U(1) EM curvature is implemented.",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Algebra/Representations/MathematicalPhysics.cs",
             "DSAExperimentation/Domain/Mathematics/Algebra/Representations/FundamentalPhysics.cs",
@@ -5962,8 +5962,8 @@
         {
           "id": "r7",
           "sourceText": "The index spine: the Atiyah-Singer index theorem — the index of the Dirac operator equals a topological characteristic number — is the deepest fact, tying U16's K-theory and U4's homology to a PDE.",
-          "status": "covered",
-          "notes": "Finite Atiyah-Singer index/alternating Betti/K-theory characteristic-number witness implemented and tested.",
+          "status": "witnessed",
+          "notes": "Finite Euler-characteristic/Fredholm-index witness exists, but the Dirac-operator/characteristic-class Atiyah-Singer form is not implemented; witnessed only.",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Algebra/Representations/MathematicalPhysics.cs",
             "DSAExperimentation/Domain/Mathematics/Algebra/KTheory/KTheory.cs"
@@ -6007,8 +6007,8 @@
         {
           "id": "r9b",
           "sourceText": "the Stone-von Neumann theorem",
-          "status": "covered",
-          "notes": "Finite Heisenberg/Pauli representation and C*-algebra witnesses.",
+          "status": "missing",
+          "notes": "Stone-von Neumann theorem lacks a uniqueness-of-representation witness.",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Algebra/Representations/MathematicalPhysics.cs"
           ],
@@ -6063,8 +6063,8 @@
         {
           "id": "r9f",
           "sourceText": "and the Atiyah-Singer index theorem",
-          "status": "covered",
-          "notes": "Atiyah-Singer index characteristic-number witness.",
+          "status": "witnessed",
+          "notes": "Only finite Euler-characteristic index witness exists; Dirac/characteristic-class form remains deferred.",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Algebra/Representations/MathematicalPhysics.cs"
           ],
@@ -6079,6 +6079,55 @@
           "sourceText": "The boundary: the empirical/numerical residue (real QFT amplitudes, lattice gauge computation, numerical relativity, the continuum path integral) stays modeled or W12; mathematical physics adds no new structure — it is the algebra, and each concept must reduce to the U-lattice.",
           "status": "context",
           "notes": "Framing/boundary statement for the objective."
+        }
+      ]
+    },
+    {
+      "title": "Mathematical physics spine — three over-claimed crown laws",
+      "requirements": [
+        {
+          "id": "r1",
+          "sourceText": "Mathematical physics spine — three over-claimed crown laws (recorded 2026-12-23).",
+          "status": "context",
+          "notes": "Audit framing/correction instruction."
+        },
+        {
+          "id": "r2",
+          "sourceText": "The mathematical-physics note was closed (`b5a1a474b`) with every requirement `covered`, but a body audit found three named crown laws with no implementation.",
+          "status": "context",
+          "notes": "Audit framing/correction instruction."
+        },
+        {
+          "id": "r3",
+          "sourceText": "The Stone-von Neumann theorem is absent — the code has the Heisenberg commutator `[X,P] = iħ` (the CCR premise) and the Robertson bound, but no uniqueness-of-representation witness; it is `missing`, not `covered`.",
+          "status": "missing",
+          "notes": "Audited crown law absent; must be corrected from covered to missing."
+        },
+        {
+          "id": "r4",
+          "sourceText": "Non-abelian Yang-Mills is absent — the code has only U(1) EM curvature, and the one \"non-abelian\" mention is an exclusion comment; the note named \"Yang-Mills the non-abelian extension to SU(n)\" but nothing implements `F = dA + A∧A` for a non-abelian gauge group, so it is `missing` (or `witnessed` by U(1)), not `covered`.",
+          "status": "missing",
+          "notes": "Audited crown law absent; must be corrected from covered to missing."
+        },
+        {
+          "id": "r5",
+          "sourceText": "The Atiyah-Singer theorem is present only as the finite Euler-characteristic witness (Fredholm index = alternating sum of Betti numbers), not the Dirac-operator/characteristic-class form, so it is `witnessed`, not `covered`.",
+          "status": "witnessed",
+          "notes": "Only finite Euler-characteristic witness exists; disposition is witnessed, not covered.",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/MathematicalPhysics.cs"
+          ],
+          "symbol": "IndexSpine",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/MathematicalPhysicsTests.cs"
+          ],
+          "testSymbol": "MathematicalPhysicsTests"
+        },
+        {
+          "id": "r6",
+          "sourceText": "The dispositions in `WORKLIST-REQUIREMENTS.json` should be corrected from `covered` to `missing`/`witnessed` for these three.",
+          "status": "context",
+          "notes": "Audit framing/correction instruction."
         }
       ]
     }
