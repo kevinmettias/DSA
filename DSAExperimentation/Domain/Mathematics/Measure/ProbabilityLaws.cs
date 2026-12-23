@@ -1,0 +1,91 @@
+namespace DSAExperimentation.Domain.Mathematics.Measure;
+
+/// <summary>Concentration inequalities: Markov, Chebyshev and Hoeffding bounds.</summary>
+public static class Concentration
+{
+    /// <summary>Markov's inequality P(X ≥ a) ≤ E[X]/a for nonnegative X.</summary>
+    /// <param name="expectation">The nonnegative mean.</param>
+    /// <param name="threshold">The positive threshold.</param>
+    /// <returns>The upper bound.</returns>
+    public static double Markov(double expectation, double threshold)
+    {
+        ArgumentOutOfRangeException.ThrowIfNegative(expectation);
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(threshold);
+        return Math.Min(1.0, expectation / threshold);
+    }
+
+    /// <summary>Chebyshev's inequality P(|X − μ| ≥ d) ≤ Var(X)/d².</summary>
+    /// <param name="variance">The nonnegative variance.</param>
+    /// <param name="deviation">The positive deviation.</param>
+    /// <returns>The upper bound.</returns>
+    public static double Chebyshev(double variance, double deviation)
+    {
+        ArgumentOutOfRangeException.ThrowIfNegative(variance);
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(deviation);
+        return Math.Min(1.0, variance / (deviation * deviation));
+    }
+
+    /// <summary>Hoeffding's bound 2 exp(−2 n δ² / range²) for the sample mean of bounded variables.</summary>
+    /// <param name="samples">The sample count.</param>
+    /// <param name="rangeWidth">The range width b − a.</param>
+    /// <param name="deviation">The positive deviation from the mean.</param>
+    /// <returns>The two-sided tail upper bound.</returns>
+    public static double Hoeffding(int samples, double rangeWidth, double deviation)
+    {
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(samples);
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(rangeWidth);
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(deviation);
+        return Math.Min(1.0, 2.0 * Math.Exp(-2.0 * samples * deviation * deviation / (rangeWidth * rangeWidth)));
+    }
+}
+
+/// <summary>The law of large numbers and central limit theorem as convergence facts.</summary>
+public static class LimitTheorems
+{
+    /// <summary>The standard error of a Bernoulli sample mean: sqrt(p(1−p)/n).</summary>
+    /// <param name="probability">The success probability in [0, 1].</param>
+    /// <param name="samples">The sample count.</param>
+    /// <returns>The standard error.</returns>
+    public static double BernoulliStandardError(double probability, int samples)
+    {
+        if (probability < 0.0 || probability > 1.0)
+        {
+            throw new ArgumentOutOfRangeException(nameof(probability));
+        }
+
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(samples);
+        return Math.Sqrt(probability * (1.0 - probability) / samples);
+    }
+
+    /// <summary>The law of large numbers: the sample mean converges in probability to the expectation.</summary>
+    public const string LawOfLargeNumbers = "The sample mean converges in probability to the expectation.";
+
+    /// <summary>The central limit theorem: the normalized sum converges to the standard normal law.</summary>
+    public const string CentralLimitTheorem = "The normalized sum converges in distribution to N(0, 1).";
+}
+
+/// <summary>Bayes' rule for a binary hypothesis test.</summary>
+public static class BayesRule
+{
+    /// <summary>The posterior probability of a hypothesis from a prior and a two-outcome likelihood.</summary>
+    /// <param name="prior">The prior probability of the hypothesis in [0, 1].</param>
+    /// <param name="sensitivity">P(positive | hypothesis).</param>
+    /// <param name="falsePositive">P(positive | not hypothesis).</param>
+    /// <returns>The posterior P(hypothesis | positive).</returns>
+    public static double Posterior(double prior, double sensitivity, double falsePositive)
+    {
+        if (prior < 0.0 || prior > 1.0)
+        {
+            throw new ArgumentOutOfRangeException(nameof(prior));
+        }
+
+        if (sensitivity < 0.0 || sensitivity > 1.0 || falsePositive < 0.0 || falsePositive > 1.0)
+        {
+            throw new ArgumentOutOfRangeException(nameof(sensitivity), "Likelihoods must be probabilities.");
+        }
+
+        var numerator = prior * sensitivity;
+        var denominator = numerator + ((1.0 - prior) * falsePositive);
+        return denominator == 0.0 ? 0.0 : numerator / denominator;
+    }
+}
