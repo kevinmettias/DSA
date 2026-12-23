@@ -63,4 +63,32 @@ public sealed class PersistentStructuresTests
         Assert.Equal(21, sequence.Length);
         Assert.Equal(12, sequence.Get(12));
     }
+
+    [Fact]
+    public void RrbVector_ConcatAndPrependShareChunksAndTrackRelaxedSizes()
+    {
+        var first = RrbVector<int>.Empty;
+        var second = RrbVector<int>.Empty;
+        for (var value = 0; value < 10; value++)
+        {
+            first = first.Append(value);
+            second = second.Append(value + 100);
+        }
+
+        var concatenated = first.Concat(second);
+        Assert.Equal(20, concatenated.Length);
+        Assert.Equal(0, concatenated.Get(0));
+        Assert.Equal(9, concatenated.Get(9));
+        Assert.Equal(100, concatenated.Get(10));
+        Assert.Equal(109, concatenated.Get(19));
+        Assert.True(first.SharedNodeCount(concatenated) > 0);
+        Assert.Equal(20, concatenated.RelaxedChunkSizes.Sum());
+        Assert.True(concatenated.RelaxedChunkSizes.Count > 1);
+
+        var prepended = first.Prepend(-1);
+        Assert.Equal(11, prepended.Length);
+        Assert.Equal(-1, prepended.Get(0));
+        Assert.Equal(0, prepended.Get(1));
+        Assert.Equal(9, prepended.Get(10));
+    }
 }

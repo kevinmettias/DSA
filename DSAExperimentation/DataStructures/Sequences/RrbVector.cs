@@ -45,6 +45,42 @@ public sealed class RrbVector<TElement> : IRandomAccessSequence<TElement>
         return new RrbVector<TElement>(_root.Append(value));
     }
 
+    /// <summary>Returns a new vector with one element prepended, sharing untouched subtrees.</summary>
+    /// <param name="value">The prepended value.</param>
+    /// <returns>The extended vector.</returns>
+    public RrbVector<TElement> Prepend(TElement value) =>
+        new RrbVector<TElement>(new LeafNode([value])).Concat(this);
+
+    /// <summary>Concatenates two vectors while sharing untouched leaf chunks.</summary>
+    /// <param name="other">The vector to concatenate after this one.</param>
+    /// <returns>The concatenated persistent vector.</returns>
+    public RrbVector<TElement> Concat(RrbVector<TElement> other)
+    {
+        ArgumentNullException.ThrowIfNull(other);
+        if (_root is null)
+        {
+            return other;
+        }
+
+        if (other._root is null)
+        {
+            return this;
+        }
+
+        return new RrbVector<TElement>(Node.Concat(_root, other._root));
+    }
+
+    /// <summary>The leaf chunk lengths of the relaxed tree in left-to-right order.</summary>
+    public IReadOnlyList<int> RelaxedChunkSizes
+    {
+        get
+        {
+            var sizes = new List<int>();
+            Node.CollectLeafSizes(_root, sizes);
+            return sizes;
+        }
+    }
+
     /// <summary>Returns a slice sharing untouched subtrees with this vector.</summary>
     /// <param name="start">The first position.</param>
     /// <param name="length">The slice length.</param>
@@ -92,6 +128,27 @@ public sealed class RrbVector<TElement> : IRandomAccessSequence<TElement>
 
         public abstract Node? Slice(int start, int length);
 
+        public abstract IReadOnlyList<int> ChildSizes { get; }
+
+        public static Node Concat(Node left, Node right)
+        {
+            var leaves = new List<LeafNode>();
+            CollectLeaves(left, leaves);
+            var boundary = leaves.Count;
+            CollectLeaves(right, leaves);
+            if (boundary > 0 && boundary < leaves.Count
+                && leaves[boundary - 1].Length + leaves[boundary].Length <= LeafCapacity)
+            {
+                var merged = new TElement[leaves[boundary - 1].Length + leaves[boundary].Length];
+                Array.Copy(leaves[boundary - 1].Items, merged, leaves[boundary - 1].Length);
+                Array.Copy(leaves[boundary].Items, 0, merged, leaves[boundary - 1].Length, leaves[boundary].Length);
+                leaves.RemoveAt(boundary);
+                leaves[boundary - 1] = new LeafNode(merged);
+            }
+
+            return BuildBalanced(leaves, 0, leaves.Count)!;
+        }
+
         public static void Collect(Node? node, HashSet<Node> nodes)
         {
             if (node is null || !nodes.Add(node))
@@ -105,7 +162,60 @@ public sealed class RrbVector<TElement> : IRandomAccessSequence<TElement>
                 Collect(branch.Right, nodes);
             }
         }
+
+        public static void CollectLeafSizes(Node? node, List<int> sizes)
+        {
+            if (node is null)
+            {
+                return;
+            }
+
+            if (node is LeafNode leaf)
+            {
+                sizes.Add(leaf.Length);
+                return;
+            }
+
+            if (node is BranchNode branch)
+            {
+                CollectLeafSizes(branch.Left, sizes);
+                CollectLeafSizes(branch.Right, sizes);
+            }
+        }
+
+        private static void CollectLeaves(Node? node, List<LeafNode> leaves)
+        {
+            if (node is LeafNode leaf)
+            {
+                leaves.Add(leaf);
+            }
+            else if (node is BranchNode branch)
+            {
+                CollectLeaves(branch.Left, leaves);
+                CollectLeaves(branch.Right, leaves);
+            }
+        }
+
+        private static Node? BuildBalanced(List<LeafNode> leaves, int start, int count)
+        {
+            if (count <= 0)
+            {
+                return null;
+            }
+
+            if (count == 1)
+            {
+                return leaves[start];
+            }
+
+            var middle = start + (count / 2);
+            return new BranchNode(
+                BuildBalanced(leaves, start, middle - start)!,
+                BuildBalanced(leaves, middle, start + count - middle)!);
+        }
     }
+
+    private const int LeafCapacity = 4;
 
     private sealed class LeafNode : Node
     {
@@ -117,9 +227,11 @@ public sealed class RrbVector<TElement> : IRandomAccessSequence<TElement>
 
         public override TElement Get(int index) => _items[index];
 
+        public override IReadOnlyList<int> ChildSizes => [_items.Length];
+
         public override Node Append(TElement value)
         {
-            if (_items.Length < 4)
+            if (_items.Length < LeafCapacity)
             {
                 var items = new TElement[_items.Length + 1];
                 Array.Copy(_items, items, _items.Length);
@@ -159,8 +271,10 @@ public sealed class RrbVector<TElement> : IRandomAccessSequence<TElement>
 
         public override int Length => Left.Length + Right.Length;
 
+        public override IReadOnlyList<int> ChildSizes => [Left.Length, Right.Length];
+
         public override TElement Get(int index) =>
-            index < Left.Length ? Left.Get(index) : Right.Get(index - Left.Length);
+            index < ChildSizes[0] ? Left.Get(index) : Right.Get(index - ChildSizes[0]);
 
         public override Node Append(TElement value)
         {

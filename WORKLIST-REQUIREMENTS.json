@@ -5031,8 +5031,16 @@
         {
           "id": "r4",
           "sourceText": "W2's `TDigestSketch`, `GreenwaldKhannaSketch` and `KllSketch` all wrap the same `CentroidQuantileSketch` with capacities 24, 16 and 32, so none implements its algorithm (the t-digest scale function, the Greenwald–Khanna `(v, g, Δ)` tuples with their εn rank-error bound, the KLL compactor hierarchy) or states its own bound.",
-          "status": "missing",
-          "notes": "Program W content audit finding; tracked for implementation."
+          "status": "covered",
+          "notes": "Implemented real TDigest scale-function centroids, Greenwald-Khanna (v,g,delta) tuples with rank bound, and KLL compactor hierarchy with weighted levels.",
+          "evidence": [
+            "DSAExperimentation/DataStructures/Associative/Probabilistic/Quantiles.cs"
+          ],
+          "symbol": "TDigestSketch",
+          "tests": [
+            "DSAExperimentation.Tests/DataStructures/Associative/Probabilistic/ProbabilisticStructuresTests.cs"
+          ],
+          "testSymbol": "ProbabilisticStructuresTests"
         },
         {
           "id": "r5",
@@ -5159,8 +5167,16 @@
         {
           "id": "r16",
           "sourceText": "W3's `RrbVector` is a chunked persistent tree with no relaxed size tables and no concatenation, the operation an RRB vector exists for.",
-          "status": "missing",
-          "notes": "Program W content audit finding; tracked for implementation."
+          "status": "covered",
+          "notes": "Added persistent RrbVector Concat/Prepend with leaf sharing, relaxed chunk sizes and child size tables.",
+          "evidence": [
+            "DSAExperimentation/DataStructures/Sequences/RrbVector.cs"
+          ],
+          "symbol": "RrbVector",
+          "tests": [
+            "DSAExperimentation.Tests/DataStructures/Associative/PersistentStructuresTests.cs"
+          ],
+          "testSymbol": "PersistentStructuresTests"
         },
         {
           "id": "r17",

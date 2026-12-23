@@ -123,6 +123,31 @@ public sealed class ProbabilisticStructuresTests
     }
 
     [Fact]
+    public void QuantileSketchMechanisms_ExposeDistinctStateAndBounds()
+    {
+        var tdigest = new TDigestSketch(8, 20);
+        var gk = new GreenwaldKhannaSketch(0.01);
+        var kll = new KllSketch(16);
+        for (var value = 0; value <= 500; value++)
+        {
+            tdigest.Add(value);
+            gk.Add(value);
+            kll.Add(value);
+        }
+
+        Assert.True(tdigest.CentroidCount <= 16);
+        Assert.True(TDigestSketch.Scale(0.25) < TDigestSketch.Scale(0.75));
+        Assert.InRange(tdigest.Quantile(0.5), 230, 270);
+        Assert.True(gk.TupleCount < 501);
+        Assert.True(gk.RankErrorBound <= 10);
+        Assert.InRange(gk.Quantile(0.5), 230, 270);
+        Assert.True(kll.CompactionCount > 0);
+        Assert.True(kll.LevelCount > 1);
+        Assert.Equal(501, kll.TotalWeight);
+        Assert.InRange(kll.Quantile(0.5), 220, 280);
+    }
+
+    [Fact]
     public void AccuracyExperiment_RecordsErrorsWithinBounds()
     {
         int[] stream = Enumerable.Range(0, 120).Select(value => value % 60).ToArray();
