@@ -5756,7 +5756,7 @@
           "status": "covered",
           "notes": "Arrow-Debreu existence covered by finite Walrasian market-clearing equilibrium witness.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Relation/Preference/Microeconomics.cs"
+            "DSAExperimentation/Domain/Mathematics/Relation/Preference/WalrasianEquilibrium.cs"
           ],
           "symbol": "WalrasianEquilibrium",
           "tests": [
