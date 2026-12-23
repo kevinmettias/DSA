@@ -559,6 +559,32 @@
         "DSAExperimentation.Tests/DataStructures/Associative/Probabilistic/ProbabilisticStructuresTests.cs"
       ],
       "testSymbol": "ProbabilisticStructuresTests"
+    },
+    {
+      "source": "Mathematical chemistry — natural structures as compositions, extensions and specializations of advanced algebra",
+      "status": "partial",
+      "notes": "Recorded mathematical-chemistry/biology composition objective; existing algebraic, graph, Markov, coding and molecular witnesses cover parts, with specific crown-law and construction gaps still open.",
+      "evidence": [
+        "DSAExperimentation/Domain/Science/Chemistry/ChemistryModels.cs"
+      ],
+      "symbol": "HuckelChain",
+      "tests": [
+        "DSAExperimentation.Tests/Domain/Science/Chemistry/ChemistryModelsTests.cs"
+      ],
+      "testSymbol": "ChemistryModelsTests"
+    },
+    {
+      "source": "Mathematical and computational biology — sequences, evolution and structure as compositions, extensions and specializations",
+      "status": "partial",
+      "notes": "Recorded mathematical-chemistry/biology composition objective; existing algebraic, graph, Markov, coding and molecular witnesses cover parts, with specific crown-law and construction gaps still open.",
+      "evidence": [
+        "DSAExperimentation/Domain/Science/Biology/MolecularBiology.cs"
+      ],
+      "symbol": "GeneticCode",
+      "tests": [
+        "DSAExperimentation.Tests/Domain/Science/Biology/BiologyTests.cs"
+      ],
+      "testSymbol": "BiologyTests"
     }
   ],
   "fields": [

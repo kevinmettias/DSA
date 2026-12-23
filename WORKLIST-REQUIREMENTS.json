@@ -5265,6 +5265,106 @@
           "testSymbol": "W21NetworkingTests"
         }
       ]
+    },
+    {
+      "title": "Mathematical chemistry — natural structures as compositions, extensions and specializations of advanced algebra",
+      "requirements": [
+        {
+          "id": "r1",
+          "sourceText": "Mathematical chemistry — natural structures as compositions, extensions and specializations of advanced algebra (recorded 2026-12-23).",
+          "status": "context",
+          "notes": "Framing/boundary statement for the objective."
+        },
+        {
+          "id": "r2",
+          "sourceText": "The repo's thesis is that a natural structure is a composition, extension or specialization of a mathematical one, and chemistry is the densest such field: its structures are advanced algebra wearing a molecule's hat, and the expansion makes each relationship explicit rather than adding a chemistry module.",
+          "status": "context",
+          "notes": "Framing/boundary statement for the objective."
+        },
+        {
+          "id": "r3",
+          "sourceText": "Specializations: a molecular point group is a finite subgroup of O(3) and a crystallographic space group is a crystallographic group — a group with an abelian translation subgroup of finite index — so molecular and crystal symmetry are specializations of group theory; the periodic table's shell filling (2, 8, 18, 32) is the representation theory of the hydrogen atom's SO(4) dynamical symmetry, so the periodic structure is a specialization of representation theory; a molecular orbital is an eigenvector of a finite Hermitian Hamiltonian and the Hückel Hamiltonian is the molecular graph's adjacency matrix (the existing single-chain α+2βcos formula is one spectral case, and Hückel's 4n+2 aromaticity rule is a spectral fact about a cycle); a Slater determinant is the exterior algebra — antisymmetry is the wedge product's sign (U45).",
+          "status": "partial",
+          "notes": "Partially covered by existing algebraic/graph/chemistry/biology witnesses; specific subsections still need implementation."
+        },
+        {
+          "id": "r4",
+          "sourceText": "Extensions: a space group is the group extension 1 → Z³ → G → point group → 1, so crystallography is a short exact sequence; the Hückel/quantum Hamiltonian extends the graph adjacency matrix by on-site α and coupling β terms; a reaction network extends the chain-complex boundary operator (U4/U41) by rate constants, so stoichiometry is the boundary operator and mass balance its kernel.",
+          "status": "partial",
+          "notes": "Partially covered by existing algebraic/graph/chemistry/biology witnesses; specific subsections still need implementation."
+        },
+        {
+          "id": "r5",
+          "sourceText": "Compositions: a molecule is the operadic composition of fragments under substitution (U46); a molecular orbital is the linear combination of atomic orbitals, a composition in the vector-space category (U1); a selection rule is the fusion of irreducible representations — a transition is allowed iff Γᵢ ⊗ Γⱼ ⊗ Γ_dipole contains the trivial representation (Clebsch–Gordan, U16/U17); isomer enumeration is the cycle-index composition of the automorphism group's action (Pólya/Burnside, U40); and the equilibrium set of a mass-action network is the composition of the linear stoichiometric map with polynomial kinetics, an algebraic variety whose steady-state ideal is computed by Gröbner bases.",
+          "status": "partial",
+          "notes": "Partially covered by existing algebraic/graph/chemistry/biology witnesses; specific subsections still need implementation."
+        },
+        {
+          "id": "r6",
+          "sourceText": "The crown laws: the deficiency-zero theorem (complexes minus linkage classes minus the rank of the stoichiometric matrix, a graph invariant whose zero plus weak reversibility forces a unique stable equilibrium), the crystallographic restriction (only 1-, 2-, 3-, 4-, 6-fold rotation in a lattice), and the Jahn–Teller theorem (a nonlinear molecule in a degenerate electronic state distorts, an irreps fact).",
+          "status": "missing",
+          "notes": "Recorded objective capability; not yet implemented as a finite witness."
+        },
+        {
+          "id": "r7",
+          "sourceText": "Further relationships the same thesis yields: symmetry-adapted linear combinations are the group algebra's primitive idempotents — projecting an atomic basis onto an irrep is multiplying by the projection operator Σ χ(g)g, so SALCs are representation theory's concrete algebraic act (U16/U17); crystallographic diffraction is the abelian Fourier transform — the reciprocal lattice is the Pontryagin dual and the structure factor a character sum, so X-ray diffraction is U7's characters applied to the lattice; a Kekulé/resonance structure is a perfect matching of the molecular graph and its count the permanent, so resonance theory is the matching content (W1) and aromaticity its even–odd matching law; Hess's law is the cocycle condition — enthalpy is a 0-cochain on the reaction graph and the heat of reaction its coboundary, so path-independence is d² = 0 (U4/U41); chirality is an orientation fact — a molecule is chiral iff its point group contains no improper rotation — and topological chirality (Möbius molecules, knots, catenanes) is knot theory; chemical thermodynamics is convex analysis — the Gibbs free-energy minimum is a Legendre transform and the phase rule a rank-nullity fact (U21); and retrosynthesis is a term-rewriting system, synthesis planning an inverse search over the rewrite graph (W13).",
+          "status": "partial",
+          "notes": "Partially covered by existing algebraic/graph/chemistry/biology witnesses; specific subsections still need implementation."
+        },
+        {
+          "id": "r8",
+          "sourceText": "The boundary: chemistry adds no new structure — no bespoke molecule type that does not reduce to the graph/group/chain-complex framework, and no empirical thermochemistry or quantitative tables beyond what witnesses a law (the periodic-table identity facts stay the N127–N130 pinned data table); continuum quantum chemistry (real Hartree–Fock/DFT, basis sets, electron correlation) and the numerical energy/geometry side stay modeled or W12.",
+          "status": "context",
+          "notes": "Framing/boundary statement for the objective."
+        }
+      ]
+    },
+    {
+      "title": "Mathematical and computational biology — sequences, evolution and structure as compositions, extensions and specializations",
+      "requirements": [
+        {
+          "id": "r1",
+          "sourceText": "Mathematical and computational biology — sequences, evolution and structure as compositions, extensions and specializations (recorded 2026-12-23).",
+          "status": "context",
+          "notes": "Framing/boundary statement for the objective."
+        },
+        {
+          "id": "r2",
+          "sourceText": "The same thesis as chemistry, on the living side: biology's natural structures are advanced algebra and combinatorics wearing a genome's hat.",
+          "status": "context",
+          "notes": "Framing/boundary statement for the objective."
+        },
+        {
+          "id": "r3",
+          "sourceText": "Specializations: a sequence is a string over a finite alphabet, so DNA/RNA/protein and the central dogma's maps are the free monoid and the automata/formal-language content, and the genetic code is a degenerate block code — a code-theory object whose wobble is a relaxation of injectivity (the coding-theory content); a substitution model (Jukes–Cantor, Kimura, Felsenstein) is a continuous-time Markov chain whose transition matrix is the exponential exp(Qt) of a zero-row-sum rate matrix Q, so molecular evolution is matrix exponentials and Q a Lie-style generator (U13); epistasis is Walsh/Fourier analysis — the fitness function on the genotype hypercube (Z/2)ⁿ has a Fourier expansion and the interaction terms are the high-order coefficients, so epistasis is U7's abelian characters applied to the hypercube; RNA secondary structure is a noncrossing matching of the sequence, counted by Catalan numbers and folded by the Nussinov DP, so RNA folding is the Catalan/noncrossing-matching combinatorics; DNA supercoiling is the linking-number identity Lk = Tw + Wr (White's theorem), a knot-theory fact, and DNA knots/catenanes are molecular topology; population genetics is fixed points — Hardy-Weinberg is the fixed point of the random-mating quadratic map, selection-mutation balance a recurrence fixed point, the Wright-Fisher process a Markov chain and the coalescent a stochastic process (the probability content).",
+          "status": "partial",
+          "notes": "Partially covered by existing algebraic/graph/chemistry/biology witnesses; specific subsections still need implementation."
+        },
+        {
+          "id": "r4",
+          "sourceText": "Extensions: gene finding is a hidden Markov model or stochastic context-free grammar — the automaton extended by emission/transition probabilities (automata + probability); the phylogenetic likelihood is a sum-product (message-passing) computation over a tree, the graphical-model/belief-propagation content.",
+          "status": "missing",
+          "notes": "Recorded objective capability; not yet implemented as a finite witness."
+        },
+        {
+          "id": "r5",
+          "sourceText": "Compositions: sequence alignment is a shortest path in the edit DAG (W7) and the edit distance its graph metric; assembly composes the de Bruijn graph with an Eulerian walk (W18); the Price equation is a covariance identity — the change in a trait mean is Cov(fitness, trait)/mean fitness plus transmission bias, so selection is the covariance operator (probability/stats); and a phylogenetic model's Zariski closure is a toric variety (the Cavender–Farris–Neyman model), so phylogenetic invariants are computed by Gröbner bases (the Gröbner note).",
+          "status": "partial",
+          "notes": "Partially covered by existing algebraic/graph/chemistry/biology witnesses; specific subsections still need implementation."
+        },
+        {
+          "id": "r6",
+          "sourceText": "The crown laws: the Price equation, the four-point condition (a metric is a tree metric iff every quartet satisfies it), White's theorem, Hardy-Weinberg equilibrium, and the Catalan/Nussinov noncrossing structure.",
+          "status": "partial",
+          "notes": "Partially covered by existing algebraic/graph/chemistry/biology witnesses; specific subsections still need implementation."
+        },
+        {
+          "id": "r7",
+          "sourceText": "The boundary: biology adds no new structure — no bespoke genome/protein type that does not reduce to the sequence/graph/Markov/probability framework, and no empirical data tables (the genetic code stays a pinned table like the periodic table); the continuous/empirical side (real protein folding, molecular dynamics, reaction-diffusion) stays modeled or W12.",
+          "status": "context",
+          "notes": "Framing/boundary statement for the objective."
+        }
+      ]
     }
   ]
 }

@@ -19,6 +19,16 @@ public sealed class ChemistryModelsTests
     }
 
     [Fact]
+    public void HuckelCycle_MatchesBenzeneSpectrumAndAromaticityRule()
+    {
+        var benzene = HuckelCycle.Energies(6);
+        Assert.Equal([-2, -1, -1, 1, 1, 2], benzene.Select(value => Math.Round(value, 9)).ToArray());
+        Assert.True(HuckelCycle.IsAromatic(6));
+        Assert.False(HuckelCycle.IsAromatic(4));
+        Assert.Equal(-8, HuckelCycle.TotalEnergy(6, 6), 9);
+    }
+
+    [Fact]
     public void ChemicalKinetics_HalfLifeConcentrationAndArrheniusHold()
     {
         var halfLife = ChemicalKinetics.FirstOrderHalfLife(2.0);

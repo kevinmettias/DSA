@@ -22,6 +22,68 @@ public static class HuckelChain
     }
 }
 
+/// <summary>Hückel molecular-orbital spectrum and aromaticity rule for a conjugated ring.</summary>
+public static class HuckelCycle
+{
+    /// <summary>Computes cycle-adjacency eigenvalues α + 2β cos(2πk/n).</summary>
+    /// <param name="atomCount">The ring size, at least three.</param>
+    /// <param name="alpha">The Coulomb integral α.</param>
+    /// <param name="beta">The resonance integral β.</param>
+    /// <returns>The orbital energies in ascending order.</returns>
+    public static double[] Energies(int atomCount, double alpha = 0.0, double beta = -1.0)
+    {
+        ArgumentOutOfRangeException.ThrowIfLessThan(atomCount, 3);
+        var energies = new double[atomCount];
+        for (var index = 0; index < atomCount; index++)
+        {
+            energies[index] = alpha + (2 * beta * Math.Cos(2 * Math.PI * index / atomCount));
+        }
+
+        Array.Sort(energies);
+        return energies;
+    }
+
+    /// <summary>Checks the Hückel 4n+2 closed-shell aromatic electron count for a ring.</summary>
+    /// <param name="ringSize">The number of conjugated ring atoms.</param>
+    /// <returns>True when the ring has 4n+2 pi electrons.</returns>
+    public static bool IsAromatic(int ringSize)
+    {
+        ArgumentOutOfRangeException.ThrowIfLessThan(ringSize, 3);
+        return ringSize % 4 == 2;
+    }
+
+    /// <summary>Sums the lowest orbital energies occupied by spin-paired electrons.</summary>
+    /// <param name="atomCount">The ring size.</param>
+    /// <param name="electronCount">The even number of pi electrons.</param>
+    /// <param name="alpha">The Coulomb integral α.</param>
+    /// <param name="beta">The resonance integral β.</param>
+    /// <returns>The total pi-orbital energy.</returns>
+    public static double TotalEnergy(
+        int atomCount, int electronCount, double alpha = 0.0, double beta = -1.0)
+    {
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(electronCount);
+        if (electronCount % 2 != 0)
+        {
+            throw new ArgumentException("Closed-shell electron count must be even.", nameof(electronCount));
+        }
+
+        var orbitals = Energies(atomCount, alpha, beta);
+        var pairs = electronCount / 2;
+        if (pairs > orbitals.Length)
+        {
+            throw new ArgumentOutOfRangeException(nameof(electronCount));
+        }
+
+        var total = 0.0;
+        for (var index = 0; index < pairs; index++)
+        {
+            total += 2 * orbitals[index];
+        }
+
+        return total;
+    }
+}
+
 /// <summary>Finite chemical kinetics and Arrhenius rate relations.</summary>
 public static class ChemicalKinetics
 {
