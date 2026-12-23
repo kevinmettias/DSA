@@ -1,0 +1,28 @@
+using DSAExperimentation.Domain.Mathematics.Algebra.Game;
+
+namespace DSAExperimentation.Tests.Domain.Mathematics.Algebra.Game;
+
+// Partizan outcome classes and replicator dynamics.
+public sealed class PartizanAndReplicatorTests
+{
+    [Fact]
+    public void PartizanGames_HaveTheirOutcomeClasses()
+    {
+        Assert.Equal(PartizanOutcome.PreviousPlayerWins, PartizanGame.Zero.Outcome());
+        Assert.Equal(PartizanOutcome.NextPlayerWins, PartizanGame.Star.Outcome());
+        Assert.Equal(PartizanOutcome.LeftWins, PartizanGame.One.Outcome());
+        var negativeOne = new PartizanGame([], [PartizanGame.Zero]);
+        Assert.Equal(PartizanOutcome.RightWins, negativeOne.Outcome());
+    }
+
+    [Fact]
+    public void ReplicatorDynamics_FavoursTheDominantStrategy()
+    {
+        double[][] payoffs = [[1.0, 1.0], [0.0, 0.0]];
+        var next = ReplicatorDynamics.Step([0.5, 0.5], payoffs, 0.5);
+
+        Assert.True(next[0] > 0.5);
+        Assert.True(next[1] < 0.5);
+        Assert.Equal(1.0, next[0] + next[1], 12);
+    }
+}
