@@ -1,5 +1,5 @@
-using System.Numerics;
 using DSAExperimentation.Domain.Mathematics.Algebra.Modules;
+using DSAExperimentation.Domain.Mathematics.Algebra.Rings;
 
 namespace DSAExperimentation.Domain.Mathematics.Algebra.Representations;
 

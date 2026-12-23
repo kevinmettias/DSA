@@ -1,5 +1,5 @@
-using System.Numerics;
 using DSAExperimentation.Domain.Mathematics.Algebra.CStar;
+using DSAExperimentation.Domain.Mathematics.Algebra.Rings;
 
 namespace DSAExperimentation.Tests.Domain.Mathematics.Algebra.CStar;
 

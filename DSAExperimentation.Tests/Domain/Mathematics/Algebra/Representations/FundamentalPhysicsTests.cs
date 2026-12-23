@@ -1,4 +1,3 @@
-using System.Numerics;
 using DSAExperimentation.Domain.Mathematics.Algebra.Groups;
 using DSAExperimentation.Domain.Mathematics.Algebra.Rings;
 using DSAExperimentation.Domain.Mathematics.Algebra.Representations;

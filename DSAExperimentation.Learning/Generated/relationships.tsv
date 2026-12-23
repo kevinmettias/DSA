@@ -4458,6 +4458,12 @@ DSAExperimentation.Domain.Mathematics.Algebra.LinearCode.ILinearCode`2	requires	
 DSAExperimentation.Domain.Mathematics.Algebra.LinearCode.ShannonEntropy	implements	DSAExperimentation.Domain.Mathematics.Algebra.LinearCode.IEntropy`1	Declared	declaration: implemented interface
 DSAExperimentation.Domain.Mathematics.Algebra.LinearCode.SyndromeDecoder	requires	DSAExperimentation.Domain.Mathematics.Algebra.LinearCode.ILinearCode`2	Declared	declaration: generic constraint
 DSAExperimentation.Domain.Mathematics.Algebra.LinearCode.SyndromeDecoder	requires	DSAExperimentation.Domain.Mathematics.Algebra.Rings.IField`1	Declared	declaration: generic constraint
+DSAExperimentation.Domain.Mathematics.Algebra.Modules.DimensionVector	implements	DSAExperimentation.Domain.Mathematics.Algebra.Modules.IModule`2	Declared	declaration: implemented interface
+DSAExperimentation.Domain.Mathematics.Algebra.Modules.DimensionVector	implements	DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.IAbelianGroup`1	Declared	declaration: implemented interface
+DSAExperimentation.Domain.Mathematics.Algebra.Modules.DimensionVector	implements	DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.IGroup`1	Declared	declaration: implemented interface
+DSAExperimentation.Domain.Mathematics.Algebra.Modules.DimensionVector	implements	DSAExperimentation.Domain.Mathematics.Algebra.Monoids.ICommutativeMonoid`1	Declared	declaration: implemented interface
+DSAExperimentation.Domain.Mathematics.Algebra.Modules.DimensionVector	implements	DSAExperimentation.Domain.Mathematics.Algebra.Monoids.IMonoid`1	Declared	declaration: implemented interface
+DSAExperimentation.Domain.Mathematics.Algebra.Modules.DimensionVector	implements	DSAExperimentation.Domain.Mathematics.Algebra.Monoids.ISemigroup`1	Declared	declaration: implemented interface
 DSAExperimentation.Domain.Mathematics.Algebra.Modules.IModule`2	implements	DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.IAbelianGroup`1	Declared	declaration: implemented interface
 DSAExperimentation.Domain.Mathematics.Algebra.Modules.IModule`2	implements	DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.IGroup`1	Declared	declaration: implemented interface
 DSAExperimentation.Domain.Mathematics.Algebra.Modules.IModule`2	implements	DSAExperimentation.Domain.Mathematics.Algebra.Monoids.ICommutativeMonoid`1	Declared	declaration: implemented interface
@@ -4574,6 +4580,14 @@ DSAExperimentation.Domain.Mathematics.Algebra.Representations.S3RepresentationMo
 DSAExperimentation.Domain.Mathematics.Algebra.Representations.S3RepresentationMonoid	implements	DSAExperimentation.Domain.Mathematics.Algebra.Monoids.IMonoid`1	Declared	declaration: implemented interface
 DSAExperimentation.Domain.Mathematics.Algebra.Representations.S3RepresentationMonoid	implements	DSAExperimentation.Domain.Mathematics.Algebra.Monoids.ISemigroup`1	Declared	declaration: implemented interface
 DSAExperimentation.Domain.Mathematics.Algebra.Representations.StaticSphereSpacetimeMetric	implements	DSAExperimentation.Domain.Mathematics.Topology.IRiemannianMetric	Declared	declaration: implemented interface
+DSAExperimentation.Domain.Mathematics.Algebra.Rings.Complex	implements	DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.IAbelianGroup`1	Declared	declaration: implemented interface
+DSAExperimentation.Domain.Mathematics.Algebra.Rings.Complex	implements	DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.IGroup`1	Declared	declaration: implemented interface
+DSAExperimentation.Domain.Mathematics.Algebra.Rings.Complex	implements	DSAExperimentation.Domain.Mathematics.Algebra.Monoids.ICommutativeMonoid`1	Declared	declaration: implemented interface
+DSAExperimentation.Domain.Mathematics.Algebra.Rings.Complex	implements	DSAExperimentation.Domain.Mathematics.Algebra.Monoids.IMonoid`1	Declared	declaration: implemented interface
+DSAExperimentation.Domain.Mathematics.Algebra.Rings.Complex	implements	DSAExperimentation.Domain.Mathematics.Algebra.Monoids.ISemigroup`1	Declared	declaration: implemented interface
+DSAExperimentation.Domain.Mathematics.Algebra.Rings.Complex	implements	DSAExperimentation.Domain.Mathematics.Algebra.Rings.ICommutativeRing`1	Declared	declaration: implemented interface
+DSAExperimentation.Domain.Mathematics.Algebra.Rings.Complex	implements	DSAExperimentation.Domain.Mathematics.Algebra.Rings.IField`1	Declared	declaration: implemented interface
+DSAExperimentation.Domain.Mathematics.Algebra.Rings.Complex	implements	DSAExperimentation.Domain.Mathematics.Algebra.Rings.IRing`1	Declared	declaration: implemented interface
 DSAExperimentation.Domain.Mathematics.Algebra.Rings.FactorialTable`1	requires	DSAExperimentation.Domain.Mathematics.Algebra.Modulus.IPrimeModulus	Declared	declaration: generic constraint
 DSAExperimentation.Domain.Mathematics.Algebra.Rings.GcdOperation`1	implements	DSAExperimentation.Domain.Mathematics.Algebra.Monoids.ICommutativeMonoid`1	Declared	declaration: implemented interface
 DSAExperimentation.Domain.Mathematics.Algebra.Rings.GcdOperation`1	implements	DSAExperimentation.Domain.Mathematics.Algebra.Monoids.IIdempotentMonoid`1	Declared	declaration: implemented interface
@@ -4728,6 +4742,7 @@ DSAExperimentation.Domain.Mathematics.Relation.ImplicationProofSystem	implements
 DSAExperimentation.Domain.Mathematics.Relation.Institution.IInstitution`5	requires	DSAExperimentation.Domain.Mathematics.Category.ICategory`2	Declared	declaration: generic constraint
 DSAExperimentation.Domain.Mathematics.Relation.Institution.PropositionalInstitution	implements	DSAExperimentation.Domain.Mathematics.Relation.Institution.IInstitution`5	Declared	declaration: implemented interface
 DSAExperimentation.Domain.Mathematics.Relation.Institution.PropositionalSignatureCategory	implements	DSAExperimentation.Domain.Mathematics.Category.ICategory`2	Declared	declaration: implemented interface
+DSAExperimentation.Domain.Mathematics.Relation.Interval	implements	DSAExperimentation.Domain.Mathematics.Relation.ILattice`1	Declared	declaration: implemented interface
 DSAExperimentation.Domain.Mathematics.Relation.LexicographicOrder`4	implements	DSAExperimentation.Domain.Mathematics.Relation.ILexicographicOrder`4	Declared	declaration: implemented interface
 DSAExperimentation.Domain.Mathematics.Relation.LexicographicOrder`4	implements	DSAExperimentation.Domain.Mathematics.Relation.IPartialOrder`1	Declared	declaration: implemented interface
 DSAExperimentation.Domain.Mathematics.Relation.LexicographicOrder`4	requires	DSAExperimentation.Domain.Mathematics.Relation.IPartialOrder`1	Declared	declaration: generic constraint
