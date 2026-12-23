@@ -50,4 +50,82 @@ public static class ArrowImpossibility
         [1, 2, 0],
         [2, 0, 1],
     ];
+
+    /// <summary>Checks whether a social-welfare rule is dictatorial on a finite profile sample.</summary>
+    /// <param name="rule">The social ranking rule from a voter profile to a social ranking.</param>
+    /// <param name="profiles">The finite profile sample.</param>
+    /// <returns>True when some voter's ranking matches the social ranking on every profile.</returns>
+    public static bool IsDictatorialOnProfiles(
+        Func<IReadOnlyList<int[]>, int[]> rule, IReadOnlyList<IReadOnlyList<int[]>> profiles)
+    {
+        ArgumentNullException.ThrowIfNull(rule);
+        ArgumentNullException.ThrowIfNull(profiles);
+        if (profiles.Count == 0 || profiles.Any(profile => profile.Count == 0))
+        {
+            throw new ArgumentException("At least one nonempty profile is required.", nameof(profiles));
+        }
+
+        var voterCount = profiles[0].Count;
+        if (profiles.Any(profile => profile.Count != voterCount))
+        {
+            throw new ArgumentException("All profiles must have the same voter count.", nameof(profiles));
+        }
+
+        for (var voter = 0; voter < voterCount; voter++)
+        {
+            var matchesAll = true;
+            foreach (var profile in profiles)
+            {
+                if (!rule(profile).SequenceEqual(profile[voter]))
+                {
+                    matchesAll = false;
+                    break;
+                }
+            }
+
+            if (matchesAll)
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    /// <summary>Checks pairwise unanimity for a social ranking rule on one profile.</summary>
+    /// <param name="rule">The social ranking rule.</param>
+    /// <param name="profile">The voter profile.</param>
+    /// <returns>True when every unanimously preferred pair is socially preferred.</returns>
+    public static bool RuleRespectsUnanimity(
+        Func<IReadOnlyList<int[]>, int[]> rule, IReadOnlyList<int[]> profile)
+    {
+        ArgumentNullException.ThrowIfNull(rule);
+        ArgumentNullException.ThrowIfNull(profile);
+        if (profile.Count == 0 || profile.Select(ranking => ranking.Length).Distinct().Count() != 1)
+        {
+            throw new ArgumentException("Profile must be nonempty with equal-length rankings.", nameof(profile));
+        }
+
+        var alternatives = profile[0].Length;
+        var social = rule(profile);
+        for (var first = 0; first < alternatives; first++)
+        {
+            for (var second = 0; second < alternatives; second++)
+            {
+                if (first == second)
+                {
+                    continue;
+                }
+
+                var unanimous = profile.All(ranking =>
+                    Array.IndexOf(ranking, first) < Array.IndexOf(ranking, second));
+                if (unanimous && Array.IndexOf(social, first) > Array.IndexOf(social, second))
+                {
+                    return false;
+                }
+            }
+        }
+
+        return true;
+    }
 }

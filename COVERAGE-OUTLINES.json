@@ -282,8 +282,18 @@
         {
           "id": "approximation_and_randomized_algorithms_theory",
           "topic": "Approximation-ratio and randomized algorithm theory",
-          "status": "deferred",
-          "notes": "Approximation-ratio algorithm witnesses are covered in computational_complexity/approximation_algorithms_and_ratios; dedicated randomized-complexity and hardness-of-approximation theory remain deferred."
+          "status": "witnessed",
+          "notes": "Finite ratio-bounded approximation algorithms and randomized Karger min-cut are implemented and tested; dedicated randomized-complexity and hardness-of-approximation theory remain deferred.",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Topology/Approximation/ApproximationAlgorithms.cs",
+            "DSAExperimentation/Algorithms/Graphs/Cuts/KargerMinCut.cs"
+          ],
+          "symbol": "ExactOracles",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Topology/Approximation/ApproximationTests.cs",
+            "DSAExperimentation.Tests/Algorithms/Graphs/Cuts/KargerMinCutTests.cs"
+          ],
+          "testSymbol": "ApproximationTests"
         },
         {
           "id": "arithmetical_hierarchy_and_rice_witness",
@@ -1501,8 +1511,16 @@
         {
           "id": "general_arrow_social_choice_theory",
           "topic": "General Arrow impossibility proof and social-choice theory",
-          "status": "deferred",
-          "notes": "Condorcet-cycle, unanimity and majority-rule witnesses plus mechanism/Vickrey/revealed-preference facts are implemented; a general Arrow impossibility proof over all social-welfare functions is deferred."
+          "status": "witnessed",
+          "notes": "Finite Condorcet-cycle, unanimity, dictatorship and profile-sample axiom checks are implemented and tested; a general social-welfare-function impossibility proof remains deferred.",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Relation/Preference/ArrowImpossibility.cs"
+          ],
+          "symbol": "ArrowImpossibility",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Relation/Preference/ArrowImpossibilityTests.cs"
+          ],
+          "testSymbol": "ArrowImpossibilityTests"
         }
       ]
     },
@@ -2264,8 +2282,16 @@
         {
           "id": "fault_tolerance_and_quantum_hardware",
           "topic": "Fault-tolerant thresholds, error-correcting circuits and physical qubit architectures",
-          "status": "deferred",
-          "notes": "No noisy circuit simulation, magic-state distillation, fault-tolerant threshold analysis or hardware architecture models."
+          "status": "witnessed",
+          "notes": "Finite repetition-code logical error rates and the 1/2 threshold are implemented and tested; noisy circuit simulation, magic-state distillation, surface-code thresholds and hardware architectures remain deferred.",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/FaultToleranceModels.cs"
+          ],
+          "symbol": "FaultToleranceModels",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/FaultToleranceModelsTests.cs"
+          ],
+          "testSymbol": "FaultToleranceModelsTests"
         },
         {
           "id": "shor_period_finding",
@@ -2531,8 +2557,16 @@
         {
           "id": "time_space_hierarchy_and_diagonalization",
           "topic": "Time/space hierarchy constructions and diagonalization",
-          "status": "deferred",
-          "notes": "Known complexity-class inclusion lookup/closure is implemented; explicit time/space hierarchy diagonalization constructions are deferred."
+          "status": "witnessed",
+          "notes": "Finite Cantor diagonal witnesses are implemented and tested; explicit time/space hierarchy diagonalization constructions remain deferred.",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Category/Diagonalization.cs"
+          ],
+          "symbol": "Diagonalization",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Category/DiagonalizationTests.cs"
+          ],
+          "testSymbol": "DiagonalizationTests"
         },
         {
           "id": "approximation_algorithms_and_ratios",
