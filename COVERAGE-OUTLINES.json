@@ -609,14 +609,30 @@
         {
           "id": "quantum_chemistry_and_bonding",
           "topic": "Quantum chemistry and chemical bonding",
-          "status": "deferred",
-          "notes": "No molecular-orbital, bonding or spectroscopic models beyond element/formula data."
+          "status": "witnessed",
+          "notes": "Finite Hückel molecular-orbital energies for linear conjugated chains are implemented and tested; general molecular-orbital, bonding and spectroscopic models remain deferred.",
+          "evidence": [
+            "DSAExperimentation/Domain/Science/Chemistry/ChemistryModels.cs"
+          ],
+          "symbol": "HuckelChain",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Science/Chemistry/ChemistryModelsTests.cs"
+          ],
+          "testSymbol": "ChemistryModelsTests"
         },
         {
           "id": "organic_inorganic_and_physical_chemistry",
           "topic": "Organic, inorganic, analytical and physical chemistry",
-          "status": "deferred",
-          "notes": "No reaction mechanisms, thermodynamics/kinetics pathways or analytical chemistry models."
+          "status": "witnessed",
+          "notes": "Finite first-order kinetics, half-life and Arrhenius rate relations are implemented and tested; organic/inorganic mechanisms, analytical chemistry and full reaction pathways remain deferred.",
+          "evidence": [
+            "DSAExperimentation/Domain/Science/Chemistry/ChemistryModels.cs"
+          ],
+          "symbol": "ChemicalKinetics",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Science/Chemistry/ChemistryModelsTests.cs"
+          ],
+          "testSymbol": "ChemistryModelsTests"
         }
       ]
     },
@@ -640,8 +656,16 @@
         {
           "id": "astrophysics_cosmology_and_observations",
           "topic": "Astrophysics, cosmology and observation",
-          "status": "deferred",
-          "notes": "Finite formula witnesses only; no stellar structure, cosmology or observational pipeline."
+          "status": "witnessed",
+          "notes": "Finite Stefan-Boltzmann luminosity, Wien peak wavelength and low-redshift Hubble-law witnesses are implemented and tested; full stellar structure, cosmology and observation pipelines remain deferred.",
+          "evidence": [
+            "DSAExperimentation/Domain/Science/Astronomy/AstrophysicsModels.cs"
+          ],
+          "symbol": "AstrophysicsModels",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Science/Astronomy/AstrophysicsModelsTests.cs"
+          ],
+          "testSymbol": "AstrophysicsModelsTests"
         }
       ]
     },
@@ -874,8 +898,16 @@
         {
           "id": "clinical_diagnostics_trials_and_pathology",
           "topic": "Clinical diagnostics, trials and pathology",
-          "status": "deferred",
-          "notes": "Clinical content stays modeled; no diagnostics, trial design or pathology data."
+          "status": "witnessed",
+          "notes": "Finite sensitivity, specificity, positive predictive value and number-needed-to-treat metrics are implemented and tested; clinical diagnostics, trial datasets and pathology models remain deferred.",
+          "evidence": [
+            "DSAExperimentation/Domain/Science/Medicine/ClinicalMetrics.cs"
+          ],
+          "symbol": "ClinicalMetrics",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Science/Medicine/ClinicalMetricsTests.cs"
+          ],
+          "testSymbol": "ClinicalMetricsTests"
         }
       ]
     },
@@ -927,8 +959,16 @@
         {
           "id": "power_systems_rf_and_electromagnetics",
           "topic": "Power systems, RF and electromagnetic devices",
-          "status": "deferred",
-          "notes": "No power-flow, RF/antenna or device-level electromagnetics models."
+          "status": "witnessed",
+          "notes": "Finite lossless two-bus power transfer and Friis free-space path-loss relations are implemented and tested; full power-flow, RF/antenna and device-level electromagnetics remain deferred.",
+          "evidence": [
+            "DSAExperimentation/Domain/Science/Engineering/ElectricalPowerModels.cs"
+          ],
+          "symbol": "ElectricalPowerModels",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Science/Engineering/ElectricalAndStructuralModelsTests.cs"
+          ],
+          "testSymbol": "ElectricalAndStructuralModelsTests"
         }
       ]
     },
@@ -979,8 +1019,16 @@
         {
           "id": "structural_analysis_seismic_and_geotechnical",
           "topic": "Structural analysis, seismic design and geotechnical engineering",
-          "status": "deferred",
-          "notes": "No full structural-matrix analysis, seismic or geotechnical models."
+          "status": "witnessed",
+          "notes": "Finite bar-element stiffness and cantilever tip-deflection witnesses are implemented and tested; full structural-matrix analysis, seismic design and geotechnical models remain deferred.",
+          "evidence": [
+            "DSAExperimentation/Domain/Science/Engineering/StructuralModels.cs"
+          ],
+          "symbol": "StructuralModels",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Science/Engineering/ElectricalAndStructuralModelsTests.cs"
+          ],
+          "testSymbol": "ElectricalAndStructuralModelsTests"
         }
       ]
     },
