@@ -9,7 +9,7 @@ public static class SymplecticModels
     /// <summary>The canonical symplectic 2-form matrix ω on (q, p) phase space.</summary>
     public static double[,] CanonicalForm => new double[,] { { 0, 1 }, { -1, 0 } };
 
-    /// <summary>Checks that a two-by-two skew form is nondegenerate and closed.</summary>
+    /// <summary>Checks that a constant two-by-two skew form is nondegenerate (automatically closed in two dimensions).</summary>
     /// <param name="form">The two-by-two 2-form matrix.</param>
     /// <returns>True when the matrix is skew-symmetric with nonzero determinant.</returns>
     public static bool IsClosedNondegenerate(double[,] form)
@@ -169,8 +169,33 @@ public static class HeisenbergLieAlgebra
             }
         }
 
+        for (var first = 0; first < 3; first++)
+        {
+            for (var second = 0; second < 3; second++)
+            {
+                for (var third = 0; third < 3; third++)
+                {
+                    // The commutator lies in the central span{I}; nested brackets therefore
+                    // vanish and the Jacobi sum is zero, but check the centrality explicitly.
+                    var firstTerm = Multiply(Commutator(second, third, hbar), Commutator(first, 2, hbar));
+                    var secondTerm = Multiply(Commutator(third, first, hbar), Commutator(second, 2, hbar));
+                    var thirdTerm = Multiply(Commutator(first, second, hbar), Commutator(third, 2, hbar));
+                    if (Math.Abs(firstTerm.Real + secondTerm.Real + thirdTerm.Real) > 1e-12
+                        || Math.Abs(firstTerm.Imaginary + secondTerm.Imaginary + thirdTerm.Imaginary) > 1e-12)
+                    {
+                        return false;
+                    }
+                }
+            }
+        }
+
         return true;
     }
+
+    private static (double Real, double Imaginary) Multiply(
+        (double Real, double Imaginary) left, (double Real, double Imaginary) right) =>
+        ((left.Real * right.Real) - (left.Imaginary * right.Imaginary),
+            (left.Real * right.Imaginary) + (left.Imaginary * right.Real));
 }
 
 /// <summary>Robertson commutator uncertainty bound witnesses.</summary>

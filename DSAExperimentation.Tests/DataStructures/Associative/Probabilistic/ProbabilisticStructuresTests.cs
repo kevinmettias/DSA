@@ -145,6 +145,25 @@ public sealed class ProbabilisticStructuresTests
         Assert.True(kll.LevelCount > 1);
         Assert.Equal(501, kll.TotalWeight);
         Assert.InRange(kll.Quantile(0.5), 220, 280);
+
+        var oddKll = new KllSketch(3);
+        for (var value = 0; value <= 20; value++)
+        {
+            oddKll.Add(value);
+        }
+
+        Assert.Equal(21, oddKll.TotalWeight);
+        Assert.Equal(oddKll.TotalWeight, oddKll.WeightedLevelSum);
+        Assert.InRange(oddKll.Quantile(0.5), 5, 15);
+
+        for (var probability = 0.1; probability <= 0.9; probability += 0.2)
+        {
+            var quantile = gk.Quantile(probability);
+            var rankError = Math.Abs(quantile - (probability * 501));
+            Assert.True(
+                rankError <= gk.RankErrorBound,
+                $"GK rank error {rankError} exceeded bound {gk.RankErrorBound} for q={probability}");
+        }
     }
 
     [Fact]

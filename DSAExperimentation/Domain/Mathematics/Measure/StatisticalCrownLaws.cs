@@ -73,8 +73,13 @@ public static class RaoBlackwell
     public static double[] ConditionalExpectations(
         int observations, double probability, Func<int[], double> estimator)
     {
-        var (_, conditionedVariance) = Variances(observations, probability, estimator);
-        _ = conditionedVariance;
+        ArgumentNullException.ThrowIfNull(estimator);
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(observations);
+        if (probability < 0 || probability > 1)
+        {
+            throw new ArgumentOutOfRangeException(nameof(probability));
+        }
+
         var count = 1 << observations;
         var weighted = new double[observations + 1];
         var weights = new double[observations + 1];

@@ -5163,8 +5163,8 @@
         {
           "id": "r14",
           "sourceText": "W16's `Mpr` is a pure alias whose `Distance` returns `Gjk.Distance` and whose `PenetrationDepth` returns `Epa.PenetrationDepth`, so no portal refinement exists and its agreement test cannot fail; W16's EPA also returns only a depth, with no contact normal or contact points.",
-          "status": "covered",
-          "notes": "Implemented independent MPR portal refinement, MPR closest-distance search, and EPA/MPR contact depth, unit normal and support contact points.",
+          "status": "witnessed",
+          "notes": "EPA/MPR contact normal/support points and independent support refinement exist, but MPR still uses EPA-style triangle expansion rather than full portal refinement; witnessed only.",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Topology/ConvexCollision.cs"
           ],

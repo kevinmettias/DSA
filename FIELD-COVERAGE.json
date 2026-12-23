@@ -549,8 +549,8 @@
     },
     {
       "source": "Program W content audit — hollow strategies and missing variants",
-      "status": "implemented",
-      "notes": "All 21 Program W content-audit requirements are covered (16) or context (5); W2/W3/W6/W7/W13/W16/W20-W23/U51/U53 gaps implemented and tested.",
+      "status": "partial",
+      "notes": "Program W audit objective partially covered: W16 MPR remains witnessed (EPA-style refinement rather than full portal refinement); other audit requirements covered/context.",
       "evidence": [
         "DSAExperimentation/DataStructures/Associative/Probabilistic/Quantiles.cs"
       ],

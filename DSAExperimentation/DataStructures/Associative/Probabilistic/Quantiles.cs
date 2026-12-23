@@ -320,10 +320,8 @@ public sealed class GreenwaldKhannaSketch : IQuantileSketch
             }
         }
 
-        while (_tuples.Count > Math.Max(8, (int)Math.Ceiling(1 / _epsilon)))
-        {
-            _tuples.RemoveAt(_tuples.Count / 2);
-        }
+        // Keep every tuple's (g, Δ) summary intact: forced deletion would break the
+        // Greenwald-Khanna rank-error invariant and invalidate RankErrorBound.
     }
 
     private readonly record struct GkTuple(double Value, int Gap, int Delta);
@@ -351,6 +349,21 @@ public sealed class KllSketch : IQuantileSketch
 
     /// <summary>The total weighted item count.</summary>
     public long TotalWeight => _totalWeight;
+
+    /// <summary>The sum of retained items weighted by their compactor level.</summary>
+    public long WeightedLevelSum
+    {
+        get
+        {
+            var total = 0L;
+            for (var level = 0; level < _levels.Count; level++)
+            {
+                total += _levels[level].Count * (1L << level);
+            }
+
+            return total;
+        }
+    }
 
     /// <summary>The number of compactions performed.</summary>
     public long CompactionCount { get; private set; }
@@ -412,13 +425,19 @@ public sealed class KllSketch : IQuantileSketch
     private void Compact(int level)
     {
         var source = _levels[level];
+        var evenCount = source.Count - (source.Count % 2);
+        if (evenCount <= 0)
+        {
+            return;
+        }
+
         if (level + 1 >= _levels.Count)
         {
             _levels.Add([]);
         }
 
         var target = _levels[level + 1];
-        for (var index = 0; index < source.Count; index++)
+        for (var index = 0; index < evenCount; index++)
         {
             if (((index + _parity) & 1) == 0)
             {
@@ -427,7 +446,7 @@ public sealed class KllSketch : IQuantileSketch
         }
 
         _parity++;
-        source.Clear();
+        source.RemoveRange(0, evenCount);
         CompactionCount++;
     }
 }
