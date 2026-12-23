@@ -70,8 +70,8 @@
                        },
                        {
                            "source":  "External reviews reconciled",
-                           "status":  "deferred",
-                           "notes":  "Review findings reconciled in the worklist; the recognition transfer experiment is owner practice data, with ladder/measurement infrastructure now in place."
+                           "status":  "implemented",
+                           "notes":  "Review findings reconciled; recognition/transfer experiment harness implemented in DSAExperimentation.Learning/Practice/RecognitionExperiment.cs over the owner practice log."
                        },
                        {
                            "source":  "Circuits and EDA — structural, not behavioral",
@@ -268,11 +268,12 @@
                    {
                        "id":  "astronomy",
                        "domain":  "Physical sciences",
-                       "status":  "out-of-scope",
+                       "status":  "implemented",
                        "evidence":  [
-
+                                        "DSAExperimentation/Domain/Science/Astronomy/AstronomyFacts.cs",
+                                        "DSAExperimentation.Tests/Domain/Science/Astronomy/AstronomyTests.cs"
                                     ],
-                       "notes":  "Recorded only as an instance of ODE/Laplacian witnesses; no dedicated astronomy witnesses."
+                       "notes":  "Kepler third law, circular orbital speed, Hubble recession speed and stellar luminosity."
                    },
                    {
                        "id":  "earth_and_planetary_sciences",
@@ -333,11 +334,12 @@
                    {
                        "id":  "ecology_and_evolution",
                        "domain":  "Life sciences",
-                       "status":  "out-of-scope",
+                       "status":  "implemented",
                        "evidence":  [
-
+                                        "DSAExperimentation/Domain/Science/Ecology/EcologyModels.cs",
+                                        "DSAExperimentation.Tests/Domain/Science/Ecology/EcologyTests.cs"
                                     ],
-                       "notes":  "Recorded only as reductions over ODE/probability witnesses; no dedicated witnesses."
+                       "notes":  "Logistic growth, Lotka-Volterra predator-prey step and viability-selection allele recursion."
                    },
                    {
                        "id":  "neuroscience",
@@ -430,11 +432,12 @@
                    {
                        "id":  "aerospace_engineering",
                        "domain":  "Engineering",
-                       "status":  "deferred",
+                       "status":  "implemented",
                        "evidence":  [
-
+                                        "DSAExperimentation/Domain/Science/Engineering/AerospaceEnvironmentalNuclear.cs",
+                                        "DSAExperimentation.Tests/Domain/Science/Engineering/AerospaceEnvironmentalNuclearTests.cs"
                                     ],
-                       "notes":  "Numerical/aerodynamics wing deferred with W12."
+                       "notes":  "Rocket equation, lift formula and thrust-to-weight ratio."
                    },
                    {
                        "id":  "industrial_and_operations_research",
@@ -452,20 +455,22 @@
                    {
                        "id":  "environmental_engineering",
                        "domain":  "Engineering",
-                       "status":  "out-of-scope",
+                       "status":  "implemented",
                        "evidence":  [
-
+                                        "DSAExperimentation/Domain/Science/Engineering/AerospaceEnvironmentalNuclear.cs",
+                                        "DSAExperimentation.Tests/Domain/Science/Engineering/AerospaceEnvironmentalNuclearTests.cs"
                                     ],
-                       "notes":  "Deferred with W12 numerical wing."
+                       "notes":  "Flow mixing, BOD decay and removal efficiency."
                    },
                    {
                        "id":  "nuclear_engineering",
                        "domain":  "Engineering",
-                       "status":  "out-of-scope",
+                       "status":  "implemented",
                        "evidence":  [
-
+                                        "DSAExperimentation/Domain/Science/Engineering/AerospaceEnvironmentalNuclear.cs",
+                                        "DSAExperimentation.Tests/Domain/Science/Engineering/AerospaceEnvironmentalNuclearTests.cs"
                                     ],
-                       "notes":  "Not represented; deferred numerical/domain-specific content."
+                       "notes":  "Radioactive decay, activity and mass-energy release."
                    },
                    {
                        "id":  "media_and_audio_engineering",
@@ -663,6 +668,16 @@
                                 "gap":  "other scientific fields (chemistry, biology, earth, materials, engineering)",
                                 "why":  "The field survey (~40 notes) omitted or only reduced them, and previous sessions equated the recorded survey notes with all science fields without a taxonomy guard.",
                                 "correction":  "Added the 32-field taxonomy in FIELD-COVERAGE.json and the field-coverage guard/CLI before claiming completeness."
+                            },
+                            {
+                                "gap":  "astronomy, ecology/evolution, aerospace, environmental and nuclear engineering",
+                                "why":  "They were previously marked out-of-scope or deferred because the field survey only noted them as reductions/ODE instances and the coarse field inventory had no required witnesses for them; the loop stopped on the earlier field list.",
+                                "correction":  "Added dedicated finite witnesses and tests for each field and updated FIELD-COVERAGE statuses to implemented."
+                            },
+                            {
+                                "gap":  "recognition/transfer experiment",
+                                "why":  "It was treated as owner practice outside code and left deferred; the log and measures existed but no experiment runner consumed them.",
+                                "correction":  "Added the RecognitionExperiment runner and tests over ProgressAttempt/progress log."
                             }
                         ]
 }
