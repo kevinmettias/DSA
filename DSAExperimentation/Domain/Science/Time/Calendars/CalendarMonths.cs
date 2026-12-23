@@ -1,4 +1,6 @@
 using System.Collections.Immutable;
+using DSAExperimentation.Domain.Mathematics.Algebra.Monoids;
+using DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups;
 
 namespace DSAExperimentation.Domain.Science.Time.Calendars;
 
@@ -90,14 +92,11 @@ public static class CalendarMonths
     // Each month's days added up over the months before it, January's none.
     private static ImmutableArray<int> RunningTotalBefore(ImmutableArray<CalendarMonth> months)
     {
-        var totals = ImmutableArray.CreateBuilder<int>(months.Length);
-        var daysSoFar = 0;
-        foreach (var month in months)
-        {
-            totals.Add(daysSoFar);
-            daysSoFar += month.DaysInCommonYear;
-        }
+        int[] days = [.. months.Select(month => month.DaysInCommonYear)];
+        var totals = new int[days.Length + 1];
+        Scan.Exclusive<Addition<int>, int>(days, totals);
 
-        return totals.MoveToImmutable();
+        // The scan's last total is the whole year, which no month starts at.
+        return [.. totals[..^1]];
     }
 }

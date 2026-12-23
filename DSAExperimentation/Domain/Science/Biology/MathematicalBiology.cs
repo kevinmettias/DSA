@@ -1,8 +1,12 @@
-using System.Numerics;
+using DSAExperimentation.Algorithms.Sequences.Decoding;
+using DSAExperimentation.Algorithms.Sequences.Matching;
+using DSAExperimentation.Domain.Mathematics.Algebra.Harmonic;
+using DSAExperimentation.Domain.Mathematics.Algebra.Rings;
+using DSAExperimentation.Domain.Mathematics.Measure;
 
 namespace DSAExperimentation.Domain.Science.Biology;
 
-/// <summary>Finite continuous-time substitution models and exponentials of rate generators.</summary>
+/// <summary>Finite continuous-time substitution models: rate generators and the transition matrices they give.</summary>
 public static class SubstitutionModels
 {
     /// <summary>The Jukes-Cantor symmetric transition matrix at branch distance d.</summary>
@@ -20,16 +24,7 @@ public static class SubstitutionModels
         var decay = Math.Exp(-(states * distance) / (states - 1.0));
         var same = (1.0 / states) + ((1.0 - (1.0 / states)) * decay);
         var different = (1.0 - decay) / states;
-        var matrix = new double[states, states];
-        for (var row = 0; row < states; row++)
-        {
-            for (var column = 0; column < states; column++)
-            {
-                matrix[row, column] = row == column ? same : different;
-            }
-        }
-
-        return matrix;
+        return Table(states, (from, to) => from == to ? same : different);
     }
 
     /// <summary>The zero-row-sum Jukes-Cantor rate generator Q.</summary>
@@ -38,70 +33,8 @@ public static class SubstitutionModels
     public static double[,] JukesCantorGenerator(int states)
     {
         ArgumentOutOfRangeException.ThrowIfLessThan(states, 2);
-        var generator = new double[states, states];
         var offDiagonal = 1.0 / (states - 1.0);
-        for (var row = 0; row < states; row++)
-        {
-            for (var column = 0; column < states; column++)
-            {
-                generator[row, column] = row == column ? -1.0 : offDiagonal;
-            }
-        }
-
-        return generator;
-    }
-
-    /// <summary>Computes exp(M t) by scaling-and-Taylor matrix exponential.</summary>
-    /// <param name="matrix">The square matrix M.</param>
-    /// <param name="time">The nonnegative time.</param>
-    /// <returns>The matrix exponential.</returns>
-    public static double[,] MatrixExponential(double[,] matrix, double time)
-    {
-        ArgumentNullException.ThrowIfNull(matrix);
-        var size = matrix.GetLength(0);
-        if (size == 0 || matrix.GetLength(1) != size || time < 0)
-        {
-            throw new ArgumentException("A square matrix and nonnegative time are required.");
-        }
-
-        var scaled = new double[size, size];
-        for (var row = 0; row < size; row++)
-        {
-            for (var column = 0; column < size; column++)
-            {
-                scaled[row, column] = matrix[row, column] * time;
-            }
-        }
-
-        var result = new double[size, size];
-        var term = new double[size, size];
-        for (var index = 0; index < size; index++)
-        {
-            result[index, index] = 1.0;
-            term[index, index] = 1.0;
-        }
-
-        for (var order = 1; order <= 40; order++)
-        {
-            term = Multiply(term, scaled);
-            var maximum = 0.0;
-            for (var row = 0; row < size; row++)
-            {
-                for (var column = 0; column < size; column++)
-                {
-                    term[row, column] /= order;
-                    result[row, column] += term[row, column];
-                    maximum = Math.Max(maximum, Math.Abs(term[row, column]));
-                }
-            }
-
-            if (maximum < 1e-15)
-            {
-                break;
-            }
-        }
-
-        return result;
+        return Table(states, (from, to) => from == to ? -1.0 : offDiagonal);
     }
 
     /// <summary>The Kimura two-parameter transition matrix between A, G, C and T.</summary>
@@ -122,21 +55,10 @@ public static class SubstitutionModels
         var same = 0.25 + (0.25 * decayTransversion) + (0.5 * decayAll);
         var transition = 0.25 + (0.25 * decayTransversion) - (0.5 * decayAll);
         var transversion = 0.25 - (0.25 * decayTransversion);
-        var matrix = new double[4, 4];
         // States are ordered A, G, C, T; A<->G and C<->T are transitions.
-        bool IsTransition(int first, int second) =>
+        static bool IsTransition(int first, int second) =>
             (first, second) is (0, 1) or (1, 0) or (2, 3) or (3, 2);
-        for (var row = 0; row < 4; row++)
-        {
-            for (var column = 0; column < 4; column++)
-            {
-                matrix[row, column] = row == column
-                    ? same
-                    : IsTransition(row, column) ? transition : transversion;
-            }
-        }
-
-        return matrix;
+        return Table(4, (from, to) => from == to ? same : IsTransition(from, to) ? transition : transversion);
     }
 
     /// <summary>The Felsenstein F81 transition matrix with unequal base frequencies.</summary>
@@ -152,39 +74,22 @@ public static class SubstitutionModels
         }
 
         var decay = Math.Exp(-branchLength);
-        var size = frequencies.Length;
-        var matrix = new double[size, size];
-        for (var row = 0; row < size; row++)
-        {
-            for (var column = 0; column < size; column++)
-            {
-                matrix[row, column] = ((row == column ? decay : 0.0)
-                    + ((1 - decay) * frequencies[column]));
-            }
-        }
-
-        return matrix;
+        return Table(frequencies.Length, (from, to) => (from == to ? decay : 0.0) + ((1 - decay) * frequencies[to]));
     }
 
-    private static double[,] Multiply(double[,] first, double[,] second)
+    // A model is its closed-form entry; this writes the entries out as a matrix, a row per state left.
+    private static double[,] Table(int states, Func<int, int, double> entry)
     {
-        var size = first.GetLength(0);
-        var result = new double[size, size];
-        for (var row = 0; row < size; row++)
+        var table = new double[states, states];
+        for (var from = 0; from < states; from++)
         {
-            for (var column = 0; column < size; column++)
+            for (var to = 0; to < states; to++)
             {
-                var sum = 0.0;
-                for (var inner = 0; inner < size; inner++)
-                {
-                    sum += first[row, inner] * second[inner, column];
-                }
-
-                result[row, column] = sum;
+                table[from, to] = entry(from, to);
             }
         }
 
-        return result;
+        return table;
     }
 }
 
@@ -194,45 +99,12 @@ public static class WalshFourier
     /// <summary>Computes unnormalized Walsh-Hadamard coefficients of a power-of-two table.</summary>
     /// <param name="values">The function values indexed by bit mask.</param>
     /// <returns>The Fourier coefficients.</returns>
-    public static double[] Transform(double[] values)
-    {
-        ArgumentNullException.ThrowIfNull(values);
-        if (values.Length == 0 || (values.Length & (values.Length - 1)) != 0)
-        {
-            throw new ArgumentException("The table length must be a positive power of two.", nameof(values));
-        }
-
-        var coefficients = (double[])values.Clone();
-        for (var length = 1; length < coefficients.Length; length <<= 1)
-        {
-            for (var start = 0; start < coefficients.Length; start += length << 1)
-            {
-                for (var offset = 0; offset < length; offset++)
-                {
-                    var left = coefficients[start + offset];
-                    var right = coefficients[start + offset + length];
-                    coefficients[start + offset] = left + right;
-                    coefficients[start + offset + length] = left - right;
-                }
-            }
-        }
-
-        return coefficients;
-    }
+    public static double[] Transform(double[] values) => WalshHadamardTransform.Forward(values);
 
     /// <summary>Inverts a Walsh-Hadamard transform.</summary>
     /// <param name="coefficients">The Fourier coefficients.</param>
     /// <returns>The original values.</returns>
-    public static double[] Inverse(double[] coefficients)
-    {
-        var values = Transform(coefficients);
-        for (var index = 0; index < values.Length; index++)
-        {
-            values[index] /= values.Length;
-        }
-
-        return values;
-    }
+    public static double[] Inverse(double[] coefficients) => WalshHadamardTransform.Inverse(coefficients);
 }
 
 /// <summary>Noncrossing RNA secondary-structure combinatorics and Nussinov folding.</summary>
@@ -241,56 +113,28 @@ public static class RnaSecondaryStructure
     /// <summary>The nth Catalan number counting noncrossing matchings.</summary>
     /// <param name="pairs">The number of pairs, nonnegative.</param>
     /// <returns>The Catalan number.</returns>
+    /// <exception cref="OverflowException">The number is past what a long holds, from 36 pairs on.</exception>
     public static long Catalan(int pairs)
     {
         ArgumentOutOfRangeException.ThrowIfNegative(pairs);
-        long result = 1;
-        for (var index = 0; index < pairs; index++)
-        {
-            result = result * (4L * index + 2) / (index + 2);
-        }
-
-        return result;
+        return (long)(BinomialRow.Exact(2 * pairs)[pairs] / (pairs + 1));
     }
 
     /// <summary>Maximum number of noncrossing Watson-Crick/wobble pairs by Nussinov DP.</summary>
     /// <param name="sequence">The RNA sequence.</param>
-    /// <returns>The maximum number of paired bases divided by two.</returns>
+    /// <returns>The maximum number of pairs.</returns>
     public static int MaxPairs(string sequence)
     {
         ArgumentNullException.ThrowIfNull(sequence);
-        var length = sequence.Length;
-        if (length == 0)
-        {
-            return 0;
-        }
-
-        var dp = new int[length, length];
-        for (var span = 1; span < length; span++)
-        {
-            for (var left = 0; left + span < length; left++)
-            {
-                var right = left + span;
-                var best = Math.Max(dp[left + 1, right], dp[left, right - 1]);
-                if (CanPair(sequence[left], sequence[right]))
-                {
-                    best = Math.Max(best, (left + 1 <= right - 1 ? dp[left + 1, right - 1] : 0) + 1);
-                }
-
-                for (var split = left; split < right; split++)
-                {
-                    best = Math.Max(best, dp[left, split] + dp[split + 1, right]);
-                }
-
-                dp[left, right] = best;
-            }
-        }
-
-        return dp[0, length - 1];
+        return NoncrossingMatching.MaximumPairs<char, BasePairing>(sequence);
     }
 
-    private static bool CanPair(char left, char right) =>
-        (left, right) is ('A', 'U') or ('U', 'A') or ('G', 'C') or ('C', 'G') or ('G', 'U') or ('U', 'G');
+    // The Watson-Crick pairs and the G-U wobble, either base first.
+    private readonly struct BasePairing : IPairing<char>
+    {
+        public static bool CanPair(char earlier, char later) =>
+            (earlier, later) is ('A', 'U') or ('U', 'A') or ('G', 'C') or ('C', 'G') or ('G', 'U') or ('U', 'G');
+    }
 }
 
 /// <summary>Population-genetics fixed points, Wright-Fisher transition and coalescent rates.</summary>
@@ -316,14 +160,13 @@ public static class PopulationGeneticsModels
         }
 
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(steps);
-        var frequency = initialFrequency;
-        for (var step = 0; step < steps; step++)
+        double NextGeneration(double frequency)
         {
             var selected = frequency * (1 + selectionCoefficient) / (1 + (selectionCoefficient * frequency));
-            frequency = selected + (mutationRate * (1 - (2 * selected)));
+            return selected + (mutationRate * (1 - (2 * selected)));
         }
 
-        return frequency;
+        return ContractionIteration.Iterate(NextGeneration, initialFrequency, steps)[^1];
     }
 
     /// <summary>The binomial Wright-Fisher distribution for one generation.</summary>
@@ -339,26 +182,8 @@ public static class PopulationGeneticsModels
         }
 
         var probability = alleleCount / (double)populationSize;
-        var distribution = new double[populationSize + 1];
-        for (var next = 0; next <= populationSize; next++)
-        {
-            distribution[next] = BinomialProbability(populationSize, next)
-                * Math.Pow(probability, next)
-                * Math.Pow(1 - probability, populationSize - next);
-        }
-
-        return distribution;
-    }
-
-    private static double BinomialProbability(int n, int k)
-    {
-        var result = 1.0;
-        for (var index = 1; index <= k; index++)
-        {
-            result = result * (n - index + 1) / index;
-        }
-
-        return result;
+        return [.. BinomialRow.Exact(populationSize).Select((ways, next) =>
+            (double)ways * Math.Pow(probability, next) * Math.Pow(1 - probability, populationSize - next))];
     }
 }
 
@@ -394,20 +219,12 @@ public static class TopologicalLinking
         IReadOnlyList<(int FirstComponent, int SecondComponent, int Sign)> crossings)
     {
         ArgumentNullException.ThrowIfNull(crossings);
-        var sum = 0;
-        foreach (var crossing in crossings)
+        if (crossings.Any(crossing => crossing.Sign is not (1 or -1)))
         {
-            if (crossing.Sign is not (1 or -1))
-            {
-                throw new ArgumentException("Crossing signs must be ±1.", nameof(crossings));
-            }
-
-            if (crossing.FirstComponent != crossing.SecondComponent)
-            {
-                sum += crossing.Sign;
-            }
+            throw new ArgumentException("Crossing signs must be ±1.", nameof(crossings));
         }
 
+        var sum = crossings.Where(crossing => crossing.FirstComponent != crossing.SecondComponent).Sum(crossing => crossing.Sign);
         if (sum % 2 != 0)
         {
             throw new ArgumentException("Linking crossing sum must be even.", nameof(crossings));
@@ -472,55 +289,27 @@ public static class HiddenMarkov
             throw new ArgumentException("HMM dimensions and observations are invalid.");
         }
 
-        var score = new double[states];
-        var back = new int[observations.Count, states];
-        for (var state = 0; state < states; state++)
+        return TrellisDecoder.BestPath(new HiddenStates(initial, transition, emission, observations));
+    }
+
+    // The model as a trellis: a step per observation, scores the logarithms of the probabilities.
+    private readonly struct HiddenStates(
+        double[] initial, double[,] transition, double[,] emission, IReadOnlyList<int> observations) : ITrellis
+    {
+        public int StepCount => observations.Count;
+
+        public int StateCount => initial.Length;
+
+        public double Enter(int step, int state)
         {
-            score[state] = Math.Log(Math.Max(1e-300, initial[state]))
-                + Math.Log(Math.Max(1e-300, emission[state, observations[0]]));
+            var emitted = FlooredLog(emission[state, observations[step]]);
+            return step == 0 ? FlooredLog(initial[state]) + emitted : emitted;
         }
 
-        for (var step = 1; step < observations.Count; step++)
-        {
-            var next = new double[states];
-            for (var state = 0; state < states; state++)
-            {
-                var bestPrevious = 0;
-                var best = double.NegativeInfinity;
-                for (var previous = 0; previous < states; previous++)
-                {
-                    var candidate = score[previous] + Math.Log(Math.Max(1e-300, transition[previous, state]));
-                    if (candidate > best)
-                    {
-                        best = candidate;
-                        bestPrevious = previous;
-                    }
-                }
+        public double Move(int from, int to) => FlooredLog(transition[from, to]);
 
-                next[state] = best + Math.Log(Math.Max(1e-300, emission[state, observations[step]]));
-                back[step, state] = bestPrevious;
-            }
-
-            score = next;
-        }
-
-        var finalState = 0;
-        for (var state = 1; state < states; state++)
-        {
-            if (score[state] > score[finalState])
-            {
-                finalState = state;
-            }
-        }
-
-        var path = new int[observations.Count];
-        path[^1] = finalState;
-        for (var step = observations.Count - 1; step > 0; step--)
-        {
-            path[step - 1] = back[step, path[step]];
-        }
-
-        return (score[finalState], path);
+        // Finite at zero, so an impossible event scores far below every possible path rather than at minus infinity.
+        private static double FlooredLog(double probability) => Math.Log(Math.Max(1e-300, probability));
     }
 }
 
@@ -540,37 +329,16 @@ public static class PhylogeneticLikelihood
         }
 
         var transition = SubstitutionModels.JukesCantor(4, branchLength);
-        var none = new double[4];
-        for (var state = 0; state < 4; state++)
-        {
-            none[state] = transition[state, leafStates[0]] * transition[state, leafStates[1]];
-        }
+        // The likelihood of what lies below a branch, for each state at its top.
+        double[] AlongBranch(double[] below) =>
+            [.. Enumerable.Range(0, 4).Select(top => below.Select((likelihood, bottom) => transition[top, bottom] * likelihood).Sum())];
+        double[] AtLeaf(int taxon) => [.. Enumerable.Range(0, 4).Select(state => state == leafStates[taxon] ? 1.0 : 0.0)];
+        double[] AtNode(double[] left, double[] right) => [.. left.Zip(right, (one, other) => one * other)];
 
-        var right = new double[4];
-        for (var state = 0; state < 4; state++)
-        {
-            var sum = 0.0;
-            for (var childState = 0; childState < 4; childState++)
-            {
-                var product = transition[childState, leafStates[2]] * transition[childState, leafStates[3]];
-                sum += transition[state, childState] * product;
-            }
-
-            right[state] = sum;
-        }
-
-        var likelihood = 0.0;
-        for (var rootState = 0; rootState < 4; rootState++)
-        {
-            var inner = 0.0;
-            for (var childState = 0; childState < 4; childState++)
-            {
-                inner += transition[rootState, childState] * right[childState];
-            }
-
-            likelihood += none[rootState] * inner;
-        }
-
+        // Rooted where the first two taxa meet, two branches from where the last two do.
+        var leftPair = AtNode(AlongBranch(AtLeaf(0)), AlongBranch(AtLeaf(1)));
+        var rightPair = AtNode(AlongBranch(AtLeaf(2)), AlongBranch(AtLeaf(3)));
+        var likelihood = AtNode(leftPair, AlongBranch(AlongBranch(rightPair))).Sum();
         return Math.Log(Math.Max(1e-300, likelihood / 4.0));
     }
 }
@@ -594,31 +362,17 @@ public static class CavenderFarrisNeyman
             throw new ArgumentOutOfRangeException(nameof(leftFirst));
         }
 
-        var probabilities = new double[16];
-        for (var mask = 0; mask < 16; mask++)
-        {
-            var state0 = (mask >> 0) & 1;
-            var state1 = (mask >> 1) & 1;
-            var state2 = (mask >> 2) & 1;
-            var state3 = (mask >> 3) & 1;
-            var total = 0.0;
-            for (var left = 0; left < 2; left++)
-            {
-                for (var right = 0; right < 2; right++)
-                {
-                    total += 0.5
-                        * OverlapProbability(left, state0, leftFirst)
-                        * OverlapProbability(left, state1, leftSecond)
-                        * OverlapProbability(left, right, central)
-                        * OverlapProbability(right, state2, rightFirst)
-                        * OverlapProbability(right, state3, rightSecond);
-                }
-            }
+        // Each leaf reads its bit of the pattern; the two inner nodes' states are summed over.
+        double PatternProbability(int pattern) => Enumerable.Range(0, 2)
+            .SelectMany(_ => Enumerable.Range(0, 2), (left, right) => 0.5
+                * OverlapProbability(left, pattern & 1, leftFirst)
+                * OverlapProbability(left, (pattern >> 1) & 1, leftSecond)
+                * OverlapProbability(left, right, central)
+                * OverlapProbability(right, (pattern >> 2) & 1, rightFirst)
+                * OverlapProbability(right, (pattern >> 3) & 1, rightSecond))
+            .Sum();
 
-            probabilities[mask] = total;
-        }
-
-        return probabilities;
+        return [.. Enumerable.Range(0, 16).Select(PatternProbability)];
     }
 
     /// <summary>Walsh-Fourier coordinates q_S of a sixteen-pattern distribution.</summary>
@@ -632,20 +386,7 @@ public static class CavenderFarrisNeyman
             throw new ArgumentException("Sixteen quartet pattern probabilities are required.", nameof(probabilities));
         }
 
-        var coordinates = new double[16];
-        for (var character = 0; character < 16; character++)
-        {
-            var sum = 0.0;
-            for (var mask = 0; mask < 16; mask++)
-            {
-                var sign = (BitOperations.PopCount((uint)(character & mask)) & 1) == 0 ? 1 : -1;
-                sum += sign * probabilities[mask];
-            }
-
-            coordinates[character] = sum;
-        }
-
-        return coordinates;
+        return WalshHadamardTransform.Forward(probabilities);
     }
 
     /// <summary>Checks the two toric binomial quartet invariants in Fourier coordinates.</summary>

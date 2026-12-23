@@ -5240,6 +5240,62 @@
       "reason": "The type holds nothing but constants, the remedy the rule asks for; Nomos counts each constant's /// documentation comment as another member, so it never sees a constants holder (IMPROVEMENT-WORKLIST, Nomos tooling issues, N9). Provisional: removed when Nomos skips comment nodes (phase 5, P5.2).",
       "owner": "@kmettias",
       "expires": "2027-05-01"
+    },
+    {
+      "check": "check-error-values",
+      "path": "DSAExperimentation/Algorithms/Symbolic/RepeatedGroups.cs",
+      "reason": "Count parses, and refuses a malformed text with FormatException as int.Parse and ChemicalFormula.Parse do; the latter hands the exception on as its own contract. The message quotes the text and the place, which a caller has nothing to do with but show. No caller asks whether a text is well formed without wanting its counts, so there is no TryCount yet; one that did would be the reason to add it.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
+    },
+    {
+      "check": "check-responsibility-extraction",
+      "path": "DSAExperimentation.Tests/Algorithms/Sequences/Decoding/TrellisDecoderTests.cs",
+      "reason": "The shared prefix is Best, from BestPath, the one method under test, which the test-naming convention puts first in every test name (Method_Scenario_Expected); the rule's own document names a test prefix as the case not to extract.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
+    },
+    {
+      "check": "check-responsibility-extraction",
+      "path": "DSAExperimentation.Tests/Algorithms/Symbolic/RepeatedGroupsTests.cs",
+      "reason": "The shared prefix is Count, the one method under test, which the test-naming convention puts first in every test name (Method_Scenario_Expected); the rule's own document names a test prefix as the case not to extract.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
+    },
+    {
+      "check": "check-responsibility-extraction",
+      "path": "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Harmonic/WalshHadamardTransformTests.cs",
+      "reason": "The shared prefix is Forward, one of the two methods under test, which the test-naming convention puts first in every test name (Method_Scenario_Expected); the rule's own document names a test prefix as the case not to extract.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
+    },
+    {
+      "check": "check-responsibility-extraction",
+      "path": "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Lie/MatrixExponentialTests.cs",
+      "reason": "The shared prefix is Of, the one method under test, which the test-naming convention puts first in every test name (Method_Scenario_Expected); the rule's own document names a test prefix as the case not to extract.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
+    },
+    {
+      "check": "check-responsibility-extraction",
+      "path": "DSAExperimentation.Tests/Domain/Mathematics/Topology/PathLaplacianTests.cs",
+      "reason": "The shared prefix is Apply, the one method under test, which the test-naming convention puts first in every test name (Method_Scenario_Expected); the rule's own document names a test prefix as the case not to extract.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
+    },
+    {
+      "check": "check-tuple-return",
+      "path": "DSAExperimentation.Tests/Algorithms/Sequences/Matching/NoncrossingMatchingTests.cs",
+      "reason": "No tuple is returned. `(earlier, later) is ('A', 'U') or ...` tests two arguments against the pairs a rule allows and returns a bool; the check reads the pattern's left side as the method's result.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
+    },
+    {
+      "check": "check-tuple-return",
+      "path": "DSAExperimentation/Domain/Science/Biology/MathematicalBiology.cs",
+      "reason": "No tuple is returned. `(earlier, later) is ('A', 'U') or ...` tests two arguments against the pairs a rule allows and returns a bool; the check reads the pattern's left side as the method's result.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
     }
 ]
 }

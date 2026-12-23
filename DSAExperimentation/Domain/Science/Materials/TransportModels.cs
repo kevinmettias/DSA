@@ -1,3 +1,5 @@
+using DSAExperimentation.Domain.Mathematics.Topology;
+
 namespace DSAExperimentation.Domain.Science.Materials;
 
 /// <summary>Explicit finite-difference step for one-dimensional Fick diffusion.</summary>
@@ -29,13 +31,9 @@ public static class FickDiffusion
             throw new ArgumentException("The explicit diffusion step violates the stability bound D·dt/dx² ≤ 1/2.");
         }
 
-        var next = new double[concentration.Count];
-        for (var index = 1; index < concentration.Count - 1; index++)
-        {
-            next[index] = concentration[index]
-                + (factor * (concentration[index - 1] - (2 * concentration[index]) + concentration[index + 1]));
-        }
-
+        // Diffusion is the heat equation, and the two walls hold their concentration at zero.
+        var next = DifferentialModels.HeatStep(new PathLaplacian(diffusivity / (dx * dx)), [.. concentration], dt);
+        (next[0], next[^1]) = (0, 0);
         return next;
     }
 }

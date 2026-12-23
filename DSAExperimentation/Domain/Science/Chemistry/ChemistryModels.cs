@@ -11,14 +11,9 @@ public static class HuckelChain
     public static double[] Energies(int atomCount, double alpha = 0.0, double beta = -1.0)
     {
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(atomCount);
-        var energies = new double[atomCount];
-        for (var index = 0; index < atomCount; index++)
-        {
-            energies[index] = alpha + (2 * beta * Math.Cos((index + 1) * Math.PI / (atomCount + 1)));
-        }
-
-        Array.Sort(energies);
-        return energies;
+        return [.. Enumerable.Range(1, atomCount)
+            .Select(orbital => alpha + (2 * beta * Math.Cos(orbital * Math.PI / (atomCount + 1))))
+            .Order()];
     }
 }
 
@@ -33,14 +28,9 @@ public static class HuckelCycle
     public static double[] Energies(int atomCount, double alpha = 0.0, double beta = -1.0)
     {
         ArgumentOutOfRangeException.ThrowIfLessThan(atomCount, 3);
-        var energies = new double[atomCount];
-        for (var index = 0; index < atomCount; index++)
-        {
-            energies[index] = alpha + (2 * beta * Math.Cos(2 * Math.PI * index / atomCount));
-        }
-
-        Array.Sort(energies);
-        return energies;
+        return [.. Enumerable.Range(0, atomCount)
+            .Select(orbital => alpha + (2 * beta * Math.Cos(2 * Math.PI * orbital / atomCount)))
+            .Order()];
     }
 
     /// <summary>Checks the Hückel 4n+2 closed-shell aromatic electron count for a ring.</summary>
@@ -74,13 +64,7 @@ public static class HuckelCycle
             throw new ArgumentOutOfRangeException(nameof(electronCount));
         }
 
-        var total = 0.0;
-        for (var index = 0; index < pairs; index++)
-        {
-            total += 2 * orbitals[index];
-        }
-
-        return total;
+        return orbitals.Take(pairs).Sum(energy => 2 * energy);
     }
 }
 

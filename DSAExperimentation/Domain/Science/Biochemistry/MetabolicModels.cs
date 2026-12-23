@@ -1,3 +1,5 @@
+using DSAExperimentation.Domain.Mathematics.Measure;
+
 namespace DSAExperimentation.Domain.Science.Biochemistry;
 
 /// <summary>Finite stoichiometric steady-state and membrane-transport witnesses.</summary>
@@ -19,21 +21,10 @@ public static class MetabolicModels
             throw new ArgumentException("Stoichiometry and flux dimensions are inconsistent.");
         }
 
-        for (var row = 0; row < rows; row++)
-        {
-            var balance = 0.0;
-            for (var column = 0; column < columns; column++)
-            {
-                balance += stoichiometry[row, column] * fluxes[column];
-            }
-
-            if (Math.Abs(balance) > tolerance)
-            {
-                return false;
-            }
-        }
-
-        return true;
+        // Steady means the fluxes are orthogonal to every metabolite's row.
+        double[] MetaboliteRow(int row) => [.. Enumerable.Range(0, columns).Select(column => stoichiometry[row, column])];
+        return columns == 0
+            || Enumerable.Range(0, rows).All(row => Math.Abs(EuclideanInnerProduct.InnerProduct(MetaboliteRow(row), fluxes)) <= tolerance);
     }
 
     /// <summary>The Goldman-Hodgkin-Katz membrane potential in millivolts.</summary>

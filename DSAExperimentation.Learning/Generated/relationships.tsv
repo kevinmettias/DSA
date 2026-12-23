@@ -525,7 +525,9 @@ DSAExperimentation.Algorithms.Search.GameSearch.TransitionChildren`2	requires	DS
 DSAExperimentation.Algorithms.Search.GameSearch.TransitionSuccessors`2	implements	DSAExperimentation.DataStructures.Graphs.ISuccessors`2	Declared	declaration: implemented interface
 DSAExperimentation.Algorithms.Search.GameSearch.TransitionSuccessors`2	requires	DSAExperimentation.Domain.Mathematics.Algebra.Game.ITransition`1	Declared	declaration: generic constraint
 DSAExperimentation.Algorithms.Search.GameSearch.TranspositionTable`2	implements	DSAExperimentation.Algorithms.Search.GameSearch.ITranspositionTable`2	Declared	declaration: implemented interface
+DSAExperimentation.Algorithms.Sequences.Decoding.TrellisDecoder	requires	DSAExperimentation.Algorithms.Sequences.Decoding.ITrellis	Declared	declaration: generic constraint
 DSAExperimentation.Algorithms.Sequences.InversionReadings	requires	DSAExperimentation.DataStructures.Capabilities.RangeQueries.IPointAddRangeQuery`1	Declared	declaration: generic constraint
+DSAExperimentation.Algorithms.Sequences.Matching.NoncrossingMatching	requires	DSAExperimentation.Algorithms.Sequences.Matching.IPairing`1	Declared	declaration: generic constraint
 DSAExperimentation.Algorithms.Sequences.RangeAdditionReadings	requires	DSAExperimentation.DataStructures.Capabilities.RangeQueries.IRangeAddRangeQuery`1	Declared	declaration: generic constraint
 DSAExperimentation.Algorithms.Sequences.RectangleReadings	requires	DSAExperimentation.DataStructures.Capabilities.RangeQueries.IRectangleQuery`1	Declared	declaration: generic constraint
 DSAExperimentation.Algorithms.Sequences.Scans.ExceptSelf	requires	DSAExperimentation.Domain.Mathematics.Algebra.Monoids.IMonoid`1	Declared	declaration: generic constraint
@@ -559,6 +561,7 @@ DSAExperimentation.Algorithms.Sequences.StringMatching.PeriodReadings	requires	D
 DSAExperimentation.Algorithms.Sequences.StringMatching.PrefixFunctionPatternSearch	implements	DSAExperimentation.Algorithms.Sequences.StringMatching.IPatternSearch	Declared	declaration: implemented interface
 DSAExperimentation.Algorithms.Sequences.StringMatching.RollingHashPatternSearch	implements	DSAExperimentation.Algorithms.Sequences.StringMatching.IPatternSearch	Declared	declaration: implemented interface
 DSAExperimentation.Algorithms.Sequences.StringMatching.ZFunctionPatternSearch	implements	DSAExperimentation.Algorithms.Sequences.StringMatching.IPatternSearch	Declared	declaration: implemented interface
+DSAExperimentation.Algorithms.Symbolic.RepeatedGroups	requires	DSAExperimentation.Algorithms.Symbolic.ISymbolLexer	Declared	declaration: generic constraint
 DSAExperimentation.Benchmarks.ProblemSolutions.AccountsMergeBenchmarks.UnionFindByEmail	benchmarked against	DSAExperimentation.Benchmarks.ProblemSolutions.AccountsMergeBenchmarks.PairwiseEmailOverlapScan	Declared	declaration: Benchmark baseline
 DSAExperimentation.Benchmarks.ProblemSolutions.AccountsMergeCatalogBenchmarks.MergeByUnionFindByEmail	benchmarked against	DSAExperimentation.Benchmarks.ProblemSolutions.AccountsMergeCatalogBenchmarks.MergeByPairwiseEmailScan	Declared	declaration: Benchmark baseline
 DSAExperimentation.Benchmarks.ProblemSolutions.AddBinaryBenchmarks.StackBits	benchmarked against	DSAExperimentation.Benchmarks.ProblemSolutions.AddBinaryBenchmarks.CharArrayReverse	Declared	declaration: Benchmark baseline
@@ -4855,6 +4858,7 @@ DSAExperimentation.Domain.Mathematics.Topology.NaturalIntegerOrder	implements	DS
 DSAExperimentation.Domain.Mathematics.Topology.NaturalIntegerOrder	implements	DSAExperimentation.Domain.Mathematics.Relation.ITotalOrder`1	Declared	declaration: implemented interface
 DSAExperimentation.Domain.Mathematics.Topology.OrderBetweenness`2	implements	DSAExperimentation.Domain.Mathematics.Topology.IBetweenness`1	Declared	declaration: implemented interface
 DSAExperimentation.Domain.Mathematics.Topology.OrderBetweenness`2	requires	DSAExperimentation.Domain.Mathematics.Relation.IPartialOrder`1	Declared	declaration: generic constraint
+DSAExperimentation.Domain.Mathematics.Topology.PathLaplacian	implements	DSAExperimentation.Domain.Mathematics.Topology.IDifferentialOperator`1	Declared	declaration: implemented interface
 DSAExperimentation.Domain.Mathematics.Topology.PersistenceEngine	requires	DSAExperimentation.Domain.Mathematics.Algebra.Modulus.IPrimeModulus	Declared	declaration: generic constraint
 DSAExperimentation.Domain.Mathematics.Topology.PlacementReadings	requires	DSAExperimentation.DataStructures.Capabilities.Spatial.IPointRectangleCounts	Declared	declaration: generic constraint
 DSAExperimentation.Domain.Mathematics.Topology.Polyform`2	requires	DSAExperimentation.Domain.Mathematics.Topology.Equivalences.IPolyformEquivalence	Declared	declaration: generic constraint
@@ -4885,6 +4889,9 @@ DSAExperimentation.Domain.Mathematics.Topology.Torus	implements	DSAExperimentati
 DSAExperimentation.Domain.Mathematics.Topology.TropicalPolynomial	requires	DSAExperimentation.Domain.Mathematics.Algebra.Semirings.ISelectiveSemiring`1	Declared	declaration: generic constraint
 DSAExperimentation.Domain.Mathematics.Topology.VectorMatroid`1	implements	DSAExperimentation.Domain.Mathematics.Topology.IMatroid`1	Declared	declaration: implemented interface
 DSAExperimentation.Domain.Mathematics.Topology.VectorMatroid`1	requires	DSAExperimentation.Domain.Mathematics.Algebra.Rings.IField`1	Declared	declaration: generic constraint
+DSAExperimentation.Domain.Science.Biology.HiddenMarkov+HiddenStates	implements	DSAExperimentation.Algorithms.Sequences.Decoding.ITrellis	Declared	declaration: implemented interface
+DSAExperimentation.Domain.Science.Biology.RnaSecondaryStructure+BasePairing	implements	DSAExperimentation.Algorithms.Sequences.Matching.IPairing`1	Declared	declaration: implemented interface
+DSAExperimentation.Domain.Science.Chemistry.ChemicalFormula+ElementSymbols	implements	DSAExperimentation.Algorithms.Symbolic.ISymbolLexer	Declared	declaration: implemented interface
 DSAExperimentation.Domain.Science.Chemistry.MassActionEquilibrium	requires	DSAExperimentation.Domain.Mathematics.Algebra.Modulus.IPrimeModulus	Declared	declaration: generic constraint
 DSAExperimentation.Domain.Science.Dna.DnaBases	implements	DSAExperimentation.DataStructures.Associative.Alphabets.IAlphabet	Declared	declaration: implemented interface
 DSAExperimentation.Domain.Science.Time.Calendars.Calendar`1	requires	DSAExperimentation.Domain.Science.Time.Calendars.ICalendar	Declared	declaration: generic constraint

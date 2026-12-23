@@ -21,17 +21,13 @@ public static class MolecularBiology
     public static string ReverseComplement(string dna)
     {
         ArgumentNullException.ThrowIfNull(dna);
-        var complement = new char[dna.Length];
-        for (var index = 0; index < dna.Length; index++)
-        {
-            complement[dna.Length - 1 - index] = dna[index] switch
-            {
-                'A' => 'T', 'T' => 'A', 'C' => 'G', 'G' => 'C',
-                _ => throw new ArgumentException($"Unknown DNA base '{dna[index]}'.", nameof(dna)),
-            };
-        }
+        return string.Concat(dna.Select(ComplementOf).Reverse());
 
-        return new string(complement);
+        static char ComplementOf(char dnaBase) => dnaBase switch
+        {
+            'A' => 'T', 'T' => 'A', 'C' => 'G', 'G' => 'C',
+            _ => throw new ArgumentException($"Unknown DNA base '{dnaBase}'.", nameof(dna)),
+        };
     }
 
     /// <summary>Transcribes a DNA strand to RNA (T becomes U).</summary>
@@ -59,24 +55,20 @@ public static class MolecularBiology
             throw new ArgumentException("An RNA coding sequence needs complete codons.", nameof(rna));
         }
 
-        var peptide = new System.Text.StringBuilder();
-        for (var index = 0; index < rna.Length; index += 3)
-        {
-            var codon = rna.Substring(index, 3);
-            if (codon is "UAA" or "UAG" or "UGA")
-            {
-                break;
-            }
+        return string.Concat(rna.Chunk(3)
+            .Select(codon => new string(codon))
+            .TakeWhile(codon => codon is not ("UAA" or "UAG" or "UGA"))
+            .Select(AminoAcidOf));
 
+        static char AminoAcidOf(string codon)
+        {
             if (!GeneticCode.TryGetValue(codon, out var aminoAcid))
             {
                 throw new ArgumentException($"Unknown codon '{codon}'.", nameof(rna));
             }
 
-            peptide.Append(aminoAcid);
+            return aminoAcid;
         }
-
-        return peptide.ToString();
     }
 }
 

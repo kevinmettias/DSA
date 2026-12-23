@@ -1,3 +1,6 @@
+using DSAExperimentation.Domain.Mathematics.Algebra.LinearCode;
+using DSAExperimentation.Domain.Mathematics.Measure;
+
 namespace DSAExperimentation.Domain.Science.Ecology;
 
 /// <summary>Finite biodiversity indices and species-area witnesses.</summary>
@@ -8,16 +11,8 @@ public static class BiodiversityModels
     /// <returns>The Shannon index.</returns>
     public static double Shannon(IReadOnlyList<int> counts)
     {
-        ValidateCounts(counts);
-        double total = counts.Sum();
-        var index = 0.0;
-        foreach (var count in counts)
-        {
-            var probability = count / total;
-            index -= probability * Math.Log(probability);
-        }
-
-        return index;
+        // Ecology reads the index in nats, ShannonEntropy in bits.
+        return ShannonEntropy.Of(Proportions(counts)) * Math.Log(2);
     }
 
     /// <summary>Gini-Simpson diversity 1 − Σ p².</summary>
@@ -25,16 +20,8 @@ public static class BiodiversityModels
     /// <returns>The Gini-Simpson index.</returns>
     public static double GiniSimpson(IReadOnlyList<int> counts)
     {
-        ValidateCounts(counts);
-        double total = counts.Sum();
-        var sum = 0.0;
-        foreach (var count in counts)
-        {
-            var probability = count / total;
-            sum += probability * probability;
-        }
-
-        return 1 - sum;
+        var proportions = Proportions(counts);
+        return 1 - EuclideanInnerProduct.InnerProduct(proportions, proportions);
     }
 
     /// <summary>The power-law species-area relation S = c A^z.</summary>
@@ -50,6 +37,14 @@ public static class BiodiversityModels
         }
 
         return c * Math.Pow(area, z);
+    }
+
+    // Each species' share of the individuals counted.
+    private static double[] Proportions(IReadOnlyList<int> counts)
+    {
+        ValidateCounts(counts);
+        double total = counts.Sum();
+        return [.. counts.Select(count => count / total)];
     }
 
     private static void ValidateCounts(IReadOnlyList<int> counts)

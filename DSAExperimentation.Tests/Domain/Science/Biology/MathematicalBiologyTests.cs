@@ -1,9 +1,12 @@
+using DSAExperimentation.Domain.Mathematics.Algebra.Lie;
 using DSAExperimentation.Domain.Science.Biology;
 
 namespace DSAExperimentation.Tests.Domain.Science.Biology;
 
 public sealed class MathematicalBiologyTests
 {
+    private const double Branch = 0.2;
+
     [Fact]
     public void SubstitutionAndWalshModels_HaveStochasticAndInvertibleLaws()
     {
@@ -32,6 +35,8 @@ public sealed class MathematicalBiologyTests
         Assert.Equal(1, RnaSecondaryStructure.Catalan(1));
         Assert.Equal(5, RnaSecondaryStructure.Catalan(3));
         Assert.Equal(42, RnaSecondaryStructure.Catalan(5));
+        Assert.Equal(3116285494907301262, RnaSecondaryStructure.Catalan(35));
+        Assert.Throws<OverflowException>(() => RnaSecondaryStructure.Catalan(36));
         Assert.Equal(2, RnaSecondaryStructure.MaxPairs("GCGC"));
         Assert.Equal(0, RnaSecondaryStructure.MaxPairs("AAAA"));
         Assert.Equal(1, Supercoiling.Writhing(10, 9));
@@ -75,10 +80,47 @@ public sealed class MathematicalBiologyTests
     }
 
     [Fact]
+    public void MaxPairs_TheWobblePair_BondsEitherWayRound()
+    {
+        Assert.Equal(1, RnaSecondaryStructure.MaxPairs("GU"));
+        Assert.Equal(1, RnaSecondaryStructure.MaxPairs("UG"));
+        Assert.Equal(0, RnaSecondaryStructure.MaxPairs("GA"));
+    }
+
+    // Alone, the observation favors the first state; the start favors the second by more.
+    [Fact]
+    public void Viterbi_ASkewedStart_OutweighsTheFirstObservation()
+    {
+        var decoded = HiddenMarkov.Viterbi([0.1, 0.9], new[,] { { 0.5, 0.5 }, { 0.5, 0.5 } }, new[,] { { 0.8, 0.2 }, { 0.2, 0.8 } }, [0]);
+
+        Assert.Equal([1], decoded.Path);
+        Assert.Equal(Math.Log(0.9 * 0.2), decoded.LogLikelihood, 12);
+    }
+
+    // The two inner nodes are two branches apart, and two branches in a row are one of twice the length.
+    [Fact]
+    public void BalancedFourTaxonLogLikelihood_IsTheSumOverBothInnerNodes()
+    {
+        int[] leaves = [0, 0, 1, 3];
+        var (one, two) = (SubstitutionModels.JukesCantor(4, Branch), SubstitutionModels.JukesCantor(4, 2 * Branch));
+        var likelihood = 0.0;
+
+        for (var left = 0; left < 4; left++)
+        {
+            for (var right = 0; right < 4; right++)
+            {
+                likelihood += 0.25 * one[left, leaves[0]] * one[left, leaves[1]] * two[left, right] * one[right, leaves[2]] * one[right, leaves[3]];
+            }
+        }
+
+        Assert.Equal(Math.Log(likelihood), PhylogeneticLikelihood.BalancedFourTaxonLogLikelihood(leaves, Branch), 12);
+    }
+
+    [Fact]
     public void SubstitutionExponentialsAndPopulationModels_Hold()
     {
         var generator = SubstitutionModels.JukesCantorGenerator(4);
-        var exponential = SubstitutionModels.MatrixExponential(generator, 0.3);
+        var exponential = MatrixExponential.Of(generator, 0.3);
         var direct = SubstitutionModels.JukesCantor(4, 0.3);
         for (var row = 0; row < 4; row++)
         {

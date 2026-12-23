@@ -1,3 +1,6 @@
+using System.Globalization;
+using DSAExperimentation.Algorithms.Symbolic;
+
 namespace DSAExperimentation.Domain.Science.Chemistry;
 
 /// <summary>A parsed chemical formula: element symbol to atom count.</summary>
@@ -19,15 +22,7 @@ public static class ChemicalFormula
     public static ChemicalComposition Parse(string formula)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(formula);
-        var position = 0;
-        var counts = ParseSequence(formula, ref position, closing: null);
-
-        if (position != formula.Length)
-        {
-            throw new FormatException($"Unexpected trailing text in formula '{formula}'.");
-        }
-
-        return new ChemicalComposition(counts);
+        return new ChemicalComposition(RepeatedGroups.Count<ElementSymbols>(formula));
     }
 
     /// <summary>Checks whether a reaction equation is balanced by element counts.</summary>
@@ -47,89 +42,27 @@ public static class ChemicalFormula
         return left.Count == right.Count && left.All(pair => right.TryGetValue(pair.Key, out var count) && count == pair.Value);
     }
 
-    private static Dictionary<string, int> SumSide(string side)
-    {
-        var totals = new Dictionary<string, int>(StringComparer.Ordinal);
-        foreach (var term in side.Split('+', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries))
-        {
-            var digits = term.TakeWhile(char.IsDigit).ToArray();
-            var coefficientText = new string(digits);
-            var coefficient = coefficientText.Length == 0 ? 1 : int.Parse(coefficientText, System.Globalization.CultureInfo.InvariantCulture);
-            var formulaText = term[coefficientText.Length..];
-            var parsed = Parse(formulaText);
-            foreach (var (symbol, count) in parsed.Counts)
-            {
-                totals[symbol] = totals.GetValueOrDefault(symbol) + (count * coefficient);
-            }
-        }
+    // Every term's atoms, each term's count multiplied by its leading coefficient.
+    private static Dictionary<string, int> SumSide(string side) =>
+        side.Split('+', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries)
+            .SelectMany(AtomsOf)
+            .GroupBy(atoms => atoms.Symbol, atoms => atoms.Count, StringComparer.Ordinal)
+            .ToDictionary(atoms => atoms.Key, atoms => atoms.Sum(), StringComparer.Ordinal);
 
-        return totals;
+    private static IEnumerable<(string Symbol, int Count)> AtomsOf(string term)
+    {
+        var digits = term.TakeWhile(char.IsAsciiDigit).Count();
+        var coefficient = digits == 0 ? 1 : int.Parse(term.AsSpan(0, digits), CultureInfo.InvariantCulture);
+        return Parse(term[digits..]).Counts.Select(atoms => (atoms.Key, checked(atoms.Value * coefficient)));
     }
 
-    private static Dictionary<string, int> ParseSequence(string text, ref int position, char? closing)
+    // An element's symbol: one letter, or two when the second is lower case.
+    private readonly struct ElementSymbols : ISymbolLexer
     {
-        var counts = new Dictionary<string, int>(StringComparer.Ordinal);
-
-        while (position < text.Length)
+        public static int LengthOfSymbolAt(ReadOnlySpan<char> text)
         {
-            var character = text[position];
-            if (character == closing)
-            {
-                position++;
-                return counts;
-            }
-
-            if (character == '(')
-            {
-                position++;
-                var inner = ParseSequence(text, ref position, ')');
-                var multiplier = ReadCount(text, ref position);
-                foreach (var (innerSymbol, innerCount) in inner)
-                {
-                    counts[innerSymbol] = counts.GetValueOrDefault(innerSymbol) + (innerCount * multiplier);
-                }
-
-                continue;
-            }
-
-            if (character == ')' || character == '=' || character == '+')
-            {
-                throw new FormatException($"Unexpected '{character}' in formula '{text}'.");
-            }
-
-            var symbolStart = position;
-            position++;
-            if (position < text.Length && char.IsLower(text[position]))
-            {
-                position++;
-            }
-
-            var symbol = text[symbolStart..position];
-            if (ChemicalElements.BySymbol(symbol) is null)
-            {
-                throw new FormatException($"Unknown element symbol '{symbol}'.");
-            }
-
-            var atomCount = ReadCount(text, ref position);
-            counts[symbol] = counts.GetValueOrDefault(symbol) + atomCount;
+            var length = text.Length > 1 && char.IsLower(text[1]) ? 2 : 1;
+            return ChemicalElements.BySymbol(text[..length].ToString()) is null ? 0 : length;
         }
-
-        if (closing is not null)
-        {
-            throw new FormatException("Unclosed parenthesis in formula.");
-        }
-
-        return counts;
-    }
-
-    private static int ReadCount(string text, ref int position)
-    {
-        var start = position;
-        while (position < text.Length && char.IsDigit(text[position]))
-        {
-            position++;
-        }
-
-        return position == start ? 1 : int.Parse(text[start..position], System.Globalization.CultureInfo.InvariantCulture);
     }
 }

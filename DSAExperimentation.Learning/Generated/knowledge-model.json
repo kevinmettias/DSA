@@ -4011,9 +4011,23 @@
       "source": "declaration: implemented interface"
     },
     {
+      "from": "DSAExperimentation.Algorithms.Sequences.Decoding.TrellisDecoder",
+      "kind": "requires",
+      "to": "DSAExperimentation.Algorithms.Sequences.Decoding.ITrellis",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
       "from": "DSAExperimentation.Algorithms.Sequences.InversionReadings",
       "kind": "requires",
       "to": "DSAExperimentation.DataStructures.Capabilities.RangeQueries.IPointAddRangeQuery\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Algorithms.Sequences.Matching.NoncrossingMatching",
+      "kind": "requires",
+      "to": "DSAExperimentation.Algorithms.Sequences.Matching.IPairing\u00601",
       "evidence": "Declared",
       "source": "declaration: generic constraint"
     },
@@ -4247,6 +4261,13 @@
       "to": "DSAExperimentation.Algorithms.Sequences.StringMatching.IPatternSearch",
       "evidence": "Declared",
       "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Algorithms.Symbolic.RepeatedGroups",
+      "kind": "requires",
+      "to": "DSAExperimentation.Algorithms.Symbolic.ISymbolLexer",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
     },
     {
       "from": "DSAExperimentation.Benchmarks.ProblemSolutions.AccountsMergeBenchmarks.UnionFindByEmail",
@@ -34321,6 +34342,13 @@
       "source": "declaration: generic constraint"
     },
     {
+      "from": "DSAExperimentation.Domain.Mathematics.Topology.PathLaplacian",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Topology.IDifferentialOperator\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
       "from": "DSAExperimentation.Domain.Mathematics.Topology.PersistenceEngine",
       "kind": "requires",
       "to": "DSAExperimentation.Domain.Mathematics.Algebra.Modulus.IPrimeModulus",
@@ -34529,6 +34557,27 @@
       "to": "DSAExperimentation.Domain.Mathematics.Algebra.Rings.IField\u00601",
       "evidence": "Declared",
       "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Science.Biology.HiddenMarkov\u002BHiddenStates",
+      "kind": "implements",
+      "to": "DSAExperimentation.Algorithms.Sequences.Decoding.ITrellis",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Science.Biology.RnaSecondaryStructure\u002BBasePairing",
+      "kind": "implements",
+      "to": "DSAExperimentation.Algorithms.Sequences.Matching.IPairing\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Science.Chemistry.ChemicalFormula\u002BElementSymbols",
+      "kind": "implements",
+      "to": "DSAExperimentation.Algorithms.Symbolic.ISymbolLexer",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
     },
     {
       "from": "DSAExperimentation.Domain.Science.Chemistry.MassActionEquilibrium",

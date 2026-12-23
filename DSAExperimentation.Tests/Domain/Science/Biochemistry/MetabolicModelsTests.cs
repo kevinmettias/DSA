@@ -15,6 +15,9 @@ public sealed class MetabolicModelsTests
         Assert.True(MetabolicModels.IsSteadyState(stoichiometry, [1, 1, 1]));
         Assert.False(MetabolicModels.IsSteadyState(stoichiometry, [1, 2, 1]));
 
+        // The first metabolite balances and the second does not.
+        Assert.False(MetabolicModels.IsSteadyState(stoichiometry, [1, 1, 2]));
+
         var voltage = MetabolicModels.GhkVoltageMv(
             37,
             1.0, 5, 140,
