@@ -5302,8 +5302,16 @@
         {
           "id": "r6",
           "sourceText": "The crown laws: the deficiency-zero theorem (complexes minus linkage classes minus the rank of the stoichiometric matrix, a graph invariant whose zero plus weak reversibility forces a unique stable equilibrium), the crystallographic restriction (only 1-, 2-, 3-, 4-, 6-fold rotation in a lattice), and the Jahn–Teller theorem (a nonlinear molecule in a degenerate electronic state distorts, an irreps fact).",
-          "status": "missing",
-          "notes": "Recorded objective capability; not yet implemented as a finite witness."
+          "status": "covered",
+          "notes": "Implemented finite deficiency-zero reaction-network, crystallographic restriction, Jahn-Teller, phase-rule and Hess-law witnesses.",
+          "evidence": [
+            "DSAExperimentation/Domain/Science/Chemistry/MathematicalChemistry.cs"
+          ],
+          "symbol": "CrystallographicRestriction",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Science/Chemistry/MathematicalChemistryTests.cs"
+          ],
+          "testSymbol": "MathematicalChemistryTests"
         },
         {
           "id": "r7",
@@ -5355,8 +5363,16 @@
         {
           "id": "r6",
           "sourceText": "The crown laws: the Price equation, the four-point condition (a metric is a tree metric iff every quartet satisfies it), White's theorem, Hardy-Weinberg equilibrium, and the Catalan/Nussinov noncrossing structure.",
-          "status": "partial",
-          "notes": "Partially covered by existing algebraic/graph/chemistry/biology witnesses; specific subsections still need implementation."
+          "status": "covered",
+          "notes": "Implemented Price equation, four-point tree-metric condition, supercoiling White identity, Catalan/Nussinov RNA folding and retained Hardy-Weinberg witnesses.",
+          "evidence": [
+            "DSAExperimentation/Domain/Science/Biology/MathematicalBiology.cs"
+          ],
+          "symbol": "PriceEquation",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Science/Biology/MathematicalBiologyTests.cs"
+          ],
+          "testSymbol": "MathematicalBiologyTests"
         },
         {
           "id": "r7",
