@@ -5464,10 +5464,105 @@
           "testSymbol": "MathematicalChemistryTests"
         },
         {
-          "id": "r7",
-          "sourceText": "Further relationships the same thesis yields: symmetry-adapted linear combinations are the group algebra's primitive idempotents — projecting an atomic basis onto an irrep is multiplying by the projection operator Σ χ(g)g, so SALCs are representation theory's concrete algebraic act (U16/U17); crystallographic diffraction is the abelian Fourier transform — the reciprocal lattice is the Pontryagin dual and the structure factor a character sum, so X-ray diffraction is U7's characters applied to the lattice; a Kekulé/resonance structure is a perfect matching of the molecular graph and its count the permanent, so resonance theory is the matching content (W1) and aromaticity its even–odd matching law; Hess's law is the cocycle condition — enthalpy is a 0-cochain on the reaction graph and the heat of reaction its coboundary, so path-independence is d² = 0 (U4/U41); chirality is an orientation fact — a molecule is chiral iff its point group contains no improper rotation — and topological chirality (Möbius molecules, knots, catenanes) is knot theory; chemical thermodynamics is convex analysis — the Gibbs free-energy minimum is a Legendre transform and the phase rule a rank-nullity fact (U21); and retrosynthesis is a term-rewriting system, synthesis planning an inverse search over the rewrite graph (W13).",
-          "status": "partial",
-          "notes": "Partially covered by existing algebraic/graph/chemistry/biology witnesses; specific subsections still need implementation."
+          "id": "r7a",
+          "sourceText": "Further relationships the same thesis yields: symmetry-adapted linear combinations are the group algebra's primitive idempotents — projecting an atomic basis onto an irrep is multiplying by the projection operator Σ χ(g)g, so SALCs are representation theory's concrete algebraic act (U16/U17)",
+          "status": "covered",
+          "notes": "S3 character projection operator producing SALC components implemented and tested.",
+          "evidence": [
+            "DSAExperimentation/Domain/Science/Chemistry/MathematicalChemistry.cs"
+          ],
+          "symbol": "SymmetryAdaptedLinearCombination",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Science/Chemistry/MathematicalChemistryTests.cs"
+          ],
+          "testSymbol": "MathematicalChemistryTests"
+        },
+        {
+          "id": "r7b",
+          "sourceText": "crystallographic diffraction is the abelian Fourier transform — the reciprocal lattice is the Pontryagin dual and the structure factor a character sum, so X-ray diffraction is U7's characters applied to the lattice",
+          "status": "covered",
+          "notes": "Finite structure-factor character sum Fourier witness implemented and tested.",
+          "evidence": [
+            "DSAExperimentation/Domain/Science/Chemistry/MathematicalChemistry.cs"
+          ],
+          "symbol": "Crystallography",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Science/Chemistry/MathematicalChemistryTests.cs"
+          ],
+          "testSymbol": "MathematicalChemistryTests"
+        },
+        {
+          "id": "r7c",
+          "sourceText": "a Kekulé/resonance structure is a perfect matching of the molecular graph and its count the permanent, so resonance theory is the matching content (W1) and aromaticity its even–odd matching law",
+          "status": "covered",
+          "notes": "Perfect-matching/permanent count and Hückel cycle aromaticity witnesses cover resonance content.",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Category/CountingComplexity.cs",
+            "DSAExperimentation/Domain/Science/Chemistry/ChemistryModels.cs"
+          ],
+          "symbol": "CountingComplexity",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Category/CountingComplexityTests.cs",
+            "DSAExperimentation.Tests/Domain/Science/Chemistry/ChemistryModelsTests.cs"
+          ],
+          "testSymbol": "CountingComplexityTests"
+        },
+        {
+          "id": "r7d",
+          "sourceText": "Hess's law is the cocycle condition — enthalpy is a 0-cochain on the reaction graph and the heat of reaction its coboundary, so path-independence is d² = 0 (U4/U41)",
+          "status": "covered",
+          "notes": "Hess-law path enthalpy cocycle witness implemented and tested.",
+          "evidence": [
+            "DSAExperimentation/Domain/Science/Chemistry/MathematicalChemistry.cs"
+          ],
+          "symbol": "ThermodynamicCrownLaws",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Science/Chemistry/MathematicalChemistryTests.cs"
+          ],
+          "testSymbol": "MathematicalChemistryTests"
+        },
+        {
+          "id": "r7e",
+          "sourceText": "chirality is an orientation fact — a molecule is chiral iff its point group contains no improper rotation — and topological chirality (Möbius molecules, knots, catenanes) is knot theory",
+          "status": "covered",
+          "notes": "Improper-rotation chirality and topological linking criteria implemented and tested.",
+          "evidence": [
+            "DSAExperimentation/Domain/Science/Chemistry/MathematicalChemistry.cs"
+          ],
+          "symbol": "ChiralityModels",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Science/Chemistry/MathematicalChemistryTests.cs"
+          ],
+          "testSymbol": "MathematicalChemistryTests"
+        },
+        {
+          "id": "r7f",
+          "sourceText": "chemical thermodynamics is convex analysis — the Gibbs free-energy minimum is a Legendre transform and the phase rule a rank-nullity fact (U21)",
+          "status": "covered",
+          "notes": "Legendre-Fenchel convexity and Gibbs phase-rule witnesses cover thermodynamic convex content.",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Topology/ConvexityLaw.cs",
+            "DSAExperimentation/Domain/Science/Chemistry/MathematicalChemistry.cs"
+          ],
+          "symbol": "ConvexityLaw",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Topology/ConvexityLawTests.cs"
+          ],
+          "testSymbol": "ConvexityLawTests"
+        },
+        {
+          "id": "r7g",
+          "sourceText": "and retrosynthesis is a term-rewriting system, synthesis planning an inverse search over the rewrite graph (W13).",
+          "status": "covered",
+          "notes": "Finite inverse rewrite-graph BFS synthesis planner implemented and tested.",
+          "evidence": [
+            "DSAExperimentation/Domain/Science/Chemistry/MathematicalChemistry.cs"
+          ],
+          "symbol": "SynthesisPlanning",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Science/Chemistry/MathematicalChemistryTests.cs"
+          ],
+          "testSymbol": "MathematicalChemistryTests"
         },
         {
           "id": "r8",

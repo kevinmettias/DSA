@@ -1,3 +1,4 @@
+using System.Numerics;
 using DSAExperimentation.Domain.Mathematics.Algebra.Modulus;
 using DSAExperimentation.Domain.Mathematics.Algebra.Polynomials;
 using DSAExperimentation.Domain.Mathematics.Algebra.Representations;
@@ -435,6 +436,150 @@ public static class MassActionEquilibrium
         }
 
         return count;
+    }
+}
+
+/// <summary>Symmetry-adapted linear combinations via S3 character projection operators.</summary>
+public static class SymmetryAdaptedLinearCombination
+{
+    private static readonly int[][] S3Permutations =
+    [
+        [0, 1, 2], [1, 0, 2], [0, 2, 1], [2, 1, 0], [1, 2, 0], [2, 0, 1],
+    ];
+
+    private static readonly int[] S3Signs = [1, -1, -1, -1, 1, 1];
+
+    /// <summary>Projects a three-orbital basis onto an S3 irreducible representation.</summary>
+    /// <param name="orbitals">The three basis coefficients.</param>
+    /// <param name="irrep">0 trivial, 1 sign or 2 standard.</param>
+    /// <returns>The projected symmetry-adapted coefficients.</returns>
+    public static double[] ProjectS3(double[] orbitals, int irrep)
+    {
+        ArgumentNullException.ThrowIfNull(orbitals);
+        if (orbitals.Length != 3 || irrep is < 0 or > 2)
+        {
+            throw new ArgumentException("Three orbitals and an irrep index 0..2 are required.");
+        }
+
+        var dimension = irrep == 2 ? 2 : 1;
+        var result = new double[3];
+        for (var permutationIndex = 0; permutationIndex < S3Permutations.Length; permutationIndex++)
+        {
+            var character = irrep switch
+            {
+                0 => 1.0,
+                1 => S3Signs[permutationIndex],
+                _ => S3Signs[permutationIndex] == 1
+                    ? (permutationIndex is 0 ? 2.0 : -1.0)
+                    : 0.0,
+            };
+            var factor = dimension * character / S3Permutations.Length;
+            if (factor == 0)
+            {
+                continue;
+            }
+
+            var permutation = S3Permutations[permutationIndex];
+            for (var index = 0; index < 3; index++)
+            {
+                result[index] += factor * orbitals[permutation[index]];
+            }
+        }
+
+        return result;
+    }
+}
+
+/// <summary>Crystallographic reciprocal-space structure-factor character sum.</summary>
+public static class Crystallography
+{
+    /// <summary>Computes the structure factor F(hkl) = Σ occupancy·exp(2πi(hx+ky+lz)).</summary>
+    /// <param name="atoms">Atoms as (x, y, z, occupancy).</param>
+    /// <param name="h">First Miller index.</param>
+    /// <param name="k">Second Miller index.</param>
+    /// <param name="l">Third Miller index.</param>
+    /// <returns>The complex structure factor.</returns>
+    public static Complex StructureFactor(
+        IReadOnlyList<(double X, double Y, double Z, double Occupancy)> atoms, int h, int k, int l)
+    {
+        ArgumentNullException.ThrowIfNull(atoms);
+        var real = 0.0;
+        var imaginary = 0.0;
+        foreach (var atom in atoms)
+        {
+            var phase = 2.0 * Math.PI * ((h * atom.X) + (k * atom.Y) + (l * atom.Z));
+            real += atom.Occupancy * Math.Cos(phase);
+            imaginary += atom.Occupancy * Math.Sin(phase);
+        }
+
+        return new Complex(real, imaginary);
+    }
+}
+
+/// <summary>Orientation and topological chirality criteria.</summary>
+public static class ChiralityModels
+{
+    /// <summary>Whether a molecular point group without improper rotations is chiral.</summary>
+    /// <param name="containsImproperRotation">Whether an improper rotation is present.</param>
+    /// <returns>True when the point group is chiral.</returns>
+    public static bool IsChiral(bool containsImproperRotation) => !containsImproperRotation;
+
+    /// <summary>Whether a non-zero topological linking witnesses topological chirality.</summary>
+    /// <param name="linkingNumber">The catenane/link linking number.</param>
+    /// <returns>True when the linking number is non-zero.</returns>
+    public static bool IsTopologicallyChiral(int linkingNumber) => linkingNumber != 0;
+}
+
+/// <summary>Inverse synthesis planning as a graph search over term/rule transitions.</summary>
+public static class SynthesisPlanning
+{
+    /// <summary>Finds a shortest rule path from start to goal in the rewrite graph.</summary>
+    /// <param name="rules">Directed rewrite transitions (from, to).</param>
+    /// <param name="start">The start molecule label.</param>
+    /// <param name="goal">The target molecule label.</param>
+    /// <returns>The sequence of labels from start to goal, or empty when unreachable.</returns>
+    public static IReadOnlyList<string> FindPath(
+        IReadOnlyList<(string From, string To)> rules, string start, string goal)
+    {
+        ArgumentNullException.ThrowIfNull(rules);
+        ArgumentNullException.ThrowIfNull(start);
+        ArgumentNullException.ThrowIfNull(goal);
+        if (start == goal)
+        {
+            return [start];
+        }
+
+        var queue = new Queue<string>();
+        var previous = new Dictionary<string, string?>(StringComparer.Ordinal) { [start] = null };
+        queue.Enqueue(start);
+        while (queue.Count > 0)
+        {
+            var current = queue.Dequeue();
+            foreach (var (from, to) in rules)
+            {
+                if (from != current || previous.ContainsKey(to))
+                {
+                    continue;
+                }
+
+                previous[to] = current;
+                if (to == goal)
+                {
+                    var path = new List<string>();
+                    for (string? step = goal; step is not null; step = previous[step])
+                    {
+                        path.Add(step);
+                    }
+
+                    path.Reverse();
+                    return path;
+                }
+
+                queue.Enqueue(to);
+            }
+        }
+
+        return [];
     }
 }
 

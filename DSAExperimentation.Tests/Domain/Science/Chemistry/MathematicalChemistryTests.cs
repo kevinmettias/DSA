@@ -69,6 +69,33 @@ public sealed class MathematicalChemistryTests
             Assert.True(GroebnerBasis<ModFive>.Reduce(equation, basis).IsZero));
     }
 
+    [Fact]
+    public void SalcDiffractionChiralityAndSynthesisPlanning_Hold()
+    {
+        var projected = SymmetryAdaptedLinearCombination.ProjectS3([1, 2, 3], 0);
+        Assert.Equal([2, 2, 2], projected.Select(value => Math.Round(value, 9)).ToArray());
+        var signProjected = SymmetryAdaptedLinearCombination.ProjectS3([1, 2, 3], 1);
+        Assert.Equal(0.0, signProjected.Sum(), 9);
+        var standardProjected = SymmetryAdaptedLinearCombination.ProjectS3([1, 2, 3], 2);
+        Assert.Equal(0.0, standardProjected.Sum(), 9);
+
+        var origin = Crystallography.StructureFactor([(0, 0, 0, 1.0)], 1, 2, 3);
+        Assert.Equal(1.0, origin.Real, 12);
+        Assert.Equal(0.0, origin.Imaginary, 12);
+        var half = Crystallography.StructureFactor([(0, 0, 0, 1.0), (0.5, 0, 0, 1.0)], 1, 0, 0);
+        Assert.Equal(0.0, half.Real, 9);
+        Assert.Equal(0.0, half.Imaginary, 9);
+
+        Assert.True(ChiralityModels.IsChiral(containsImproperRotation: false));
+        Assert.False(ChiralityModels.IsChiral(containsImproperRotation: true));
+        Assert.True(ChiralityModels.IsTopologicallyChiral(1));
+        Assert.False(ChiralityModels.IsTopologicallyChiral(0));
+
+        var path = SynthesisPlanning.FindPath([("A", "B"), ("B", "C"), ("A", "D")], "A", "C");
+        Assert.Equal(["A", "B", "C"], path);
+        Assert.Empty(SynthesisPlanning.FindPath([("A", "B")], "A", "C"));
+    }
+
     private readonly struct ModFive : IPrimeModulus
     {
         public static long Value => 5;
