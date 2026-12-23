@@ -100,7 +100,7 @@ Repository-wide documentation map: [DOCUMENTS.md](DOCUMENTS.md).
 - **O10** —  (line 440)
 - **O11** —  (line 442)
 - **O12** — — DONE (line 447)
-- **V5** — Re-file the subject-named content the field-coverage loop added (open). (line 481)
+- **V5** — Re-file the subject-named content in the mathematics tree (done, 2026-12-23). (line 481)
 - **N1** — The C# grammar cannot read current C#, so five DSA files are unread. (line 493)
 - **N2** — Parse failure is not coverage failure, and the whole-tree refusal is right. (line 521)
 - **N3** — A scoped coverage run gives findings without saying its corpus is partial. (line 525)
