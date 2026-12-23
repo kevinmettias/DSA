@@ -9,7 +9,7 @@ public static class EqualTemperament
     public const double ReferenceFrequency = 440.0;
 
     /// <summary>The number of equal semitones in an octave.</summary>
-    public const int SemitonesPerOctave = 12;
+    public static int SemitonesPerOctave => 12;
 
     /// <summary>The frequency of a pitch a number of semitones from A4.</summary>
     /// <param name="semitonesFromReference">Semitones offset from A4, positive upward.</param>

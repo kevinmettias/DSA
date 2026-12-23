@@ -33264,6 +33264,13 @@
       "source": "declaration: implemented interface"
     },
     {
+      "from": "DSAExperimentation.Domain.Mathematics.Category.WeightedAutomaton\u00602",
+      "kind": "requires",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Semirings.ISemiring\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
       "from": "DSAExperimentation.Domain.Mathematics.Category.Z2CocycleBicategory",
       "kind": "implements",
       "to": "DSAExperimentation.Domain.Mathematics.Category.IBicategory\u00603",

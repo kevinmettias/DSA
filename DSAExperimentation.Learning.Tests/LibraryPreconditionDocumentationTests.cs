@@ -141,6 +141,8 @@ public sealed class LibraryPreconditionDocumentationTests
             ["A vertex outside the universe is the caller's precondition"],
         ["DSAExperimentation/DataStructures/Graphs/Properties/DenseVertexSet.cs"] =
             ["the universe is the caller's precondition"],
+        ["DSAExperimentation/Domain/Mathematics/Relation/ProgramSemantics.cs"] =
+            ["weakest precondition for postcondition", "Weakest preconditions for while need a loop invariant"],
         ["DSAExperimentation/Domain/Mathematics/Algebra/Semirings/FloatingMinPlus.cs"] =
             ["NaN is the caller's precondition violation, unchecked", "NaN stays the caller's precondition"],
         ["DSAExperimentation/Domain/Mathematics/Algebra/Semirings/MaxTimes.cs"] =
