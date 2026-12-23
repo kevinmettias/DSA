@@ -5145,8 +5145,16 @@
         {
           "id": "r15",
           "sourceText": "W5's k-server surface has the offline optimum (`WorkFunctionOptimal`, a DP over configurations) but not the online work-function algorithm that moves to minimize the work function plus the move distance.",
-          "status": "missing",
-          "notes": "Program W content audit finding; tracked for implementation."
+          "status": "covered",
+          "notes": "Implemented two-server work-function online algorithm choosing states minimizing work function plus move distance.",
+          "evidence": [
+            "DSAExperimentation/Algorithms/Online/OnlineAlgorithms.cs"
+          ],
+          "symbol": "LineKServers",
+          "tests": [
+            "DSAExperimentation.Tests/Algorithms/Online/OnlineAlgorithmTests.cs"
+          ],
+          "testSymbol": "OnlineAlgorithmTests"
         },
         {
           "id": "r16",
@@ -5157,14 +5165,42 @@
         {
           "id": "r17",
           "sourceText": "W17's `GenerationalCollector.CollectNursery` marks the whole heap from the roots, old generation included, and only restricts the sweep to the nursery, so it has no remembered set or write barrier and contradicts its own \"without scanning the old generation\" summary.",
-          "status": "missing",
-          "notes": "Program W content audit finding; tracked for implementation."
+          "status": "covered",
+          "notes": "Implemented remembered old-to-nursery set, write barrier in AddEdge/Promote/Allocate and nursery-only tracing.",
+          "evidence": [
+            "DSAExperimentation/Mechanisms/Reclamation/ModeledCollectors.cs"
+          ],
+          "symbol": "GenerationalCollector",
+          "tests": [
+            "DSAExperimentation.Tests/Mechanisms/Reclamation/W17ReclamationTests.cs"
+          ],
+          "testSymbol": "W17ReclamationTests"
         },
         {
-          "id": "r18",
-          "sourceText": "A third pass over the U items (also untracked) found the U51–U56 witnesses largely real — Riemannian curvature computes Christoffel/Riemann/Ricci/Einstein and checks torsion-freeness, metric compatibility, the Bianchi law and the geodesic equation; sheaves/locales/tropical/SDG/A∞/L∞/enriched/Morita/TQFT/higher-category bodies all compute their law — with two thin spots: U53's oriented matroid (the chirotope/sign-vector \"which side of a hyperplane\" orientation) is missing, and U51's `WeylTensor` returns only the zero tensor in dimension two and throws otherwise, so no nonzero Weyl symmetry law is ever exercised.",
+          "id": "r17a",
+          "sourceText": "A third pass over the U items (also untracked) found the U51–U56 witnesses largely real — Riemannian curvature computes Christoffel/Riemann/Ricci/Einstein and checks torsion-freeness, metric compatibility, the Bianchi law and the geodesic equation; sheaves/locales/tropical/SDG/A∞/L∞/enriched/Morita/TQFT/higher-category bodies all compute their law — with two thin spots:",
+          "status": "context",
+          "notes": "U51-U56 survey findings already largely witnessed; remaining thin spots tracked separately."
+        },
+        {
+          "id": "r17b",
+          "sourceText": "U53's oriented matroid (the chirotope/sign-vector \"which side of a hyperplane\" orientation) is missing",
+          "status": "covered",
+          "notes": "Implemented rank-3 oriented matroid chirotope, alternation, Grassmann-Plucker and reorientation witnesses.",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Topology/Matroids.cs"
+          ],
+          "symbol": "OrientedMatroid",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Topology/U53MatroidGeometryTests.cs"
+          ],
+          "testSymbol": "U53MatroidGeometryTests"
+        },
+        {
+          "id": "r17c",
+          "sourceText": "and U51's `WeylTensor` returns only the zero tensor in dimension two and throws otherwise, so no nonzero Weyl symmetry law is ever exercised.",
           "status": "missing",
-          "notes": "Program W content audit finding; tracked for implementation."
+          "notes": "U51 WeylTensor remains zero in dimension two and throws in higher dimensions; tracked for implementation."
         },
         {
           "id": "r19",

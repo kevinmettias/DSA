@@ -191,6 +191,8 @@ public sealed class GenerationalCollector
     private readonly HashSet<int> _old = [];
     private readonly HashSet<int> _roots = [];
     private readonly Dictionary<int, HashSet<int>> _edges = [];
+    private readonly Dictionary<int, HashSet<int>> _incoming = [];
+    private readonly Dictionary<int, HashSet<int>> _remembered = [];
 
     /// <summary>Allocates an object in the nursery.</summary>
     /// <param name="id">The object id.</param>
@@ -198,6 +200,16 @@ public sealed class GenerationalCollector
     {
         _nursery.Add(id);
         _edges.TryAdd(id, []);
+        if (_incoming.TryGetValue(id, out var sources))
+        {
+            foreach (var source in sources)
+            {
+                if (_old.Contains(source))
+                {
+                    Remember(source, id);
+                }
+            }
+        }
     }
 
     /// <summary>Promotes an object to the old generation.</summary>
@@ -206,9 +218,19 @@ public sealed class GenerationalCollector
     {
         _nursery.Remove(id);
         _old.Add(id);
+        if (_edges.TryGetValue(id, out var targets))
+        {
+            foreach (var target in targets)
+            {
+                if (_nursery.Contains(target))
+                {
+                    Remember(id, target);
+                }
+            }
+        }
     }
 
-    /// <summary>Adds an edge.</summary>
+    /// <summary>Adds an edge, recording old-to-nursery references through the write barrier.</summary>
     /// <param name="from">The source object.</param>
     /// <param name="to">The target object.</param>
     public void AddEdge(int from, int to)
@@ -216,18 +238,51 @@ public sealed class GenerationalCollector
         _edges.TryAdd(from, []);
         _edges.TryAdd(to, []);
         _edges[from].Add(to);
+        if (!_incoming.TryGetValue(to, out var sources))
+        {
+            sources = [];
+            _incoming[to] = sources;
+        }
+
+        sources.Add(from);
+        if (_old.Contains(from) && _nursery.Contains(to))
+        {
+            Remember(from, to);
+        }
     }
 
     /// <summary>Adds a root.</summary>
     /// <param name="id">The root id.</param>
     public void AddRoot(int id) => _roots.Add(id);
 
-    /// <summary>Removes nursery objects unreachable from roots without touching old objects.</summary>
+    /// <summary>The number of remembered old-to-nursery references.</summary>
+    public int RememberedEdgeCount => _remembered.Values.Sum(targets => targets.Count);
+
+    /// <summary>Removes nursery objects unreachable from roots and remembered old references.</summary>
     /// <returns>The reclaimed nursery object ids.</returns>
     public IReadOnlyList<int> CollectNursery()
     {
-        var reachable = new HashSet<int>(_roots);
-        var stack = new Stack<int>(_roots);
+        var reachable = new HashSet<int>();
+        var stack = new Stack<int>();
+
+        foreach (var root in _roots)
+        {
+            if (_nursery.Contains(root) && reachable.Add(root))
+            {
+                stack.Push(root);
+            }
+        }
+
+        foreach (var targets in _remembered.Values)
+        {
+            foreach (var target in targets)
+            {
+                if (_nursery.Contains(target) && reachable.Add(target))
+                {
+                    stack.Push(target);
+                }
+            }
+        }
 
         while (stack.Count > 0)
         {
@@ -240,7 +295,7 @@ public sealed class GenerationalCollector
 
             foreach (var target in targets)
             {
-                if (reachable.Add(target))
+                if (_nursery.Contains(target) && reachable.Add(target))
                 {
                     stack.Push(target);
                 }
@@ -252,9 +307,31 @@ public sealed class GenerationalCollector
         foreach (var id in reclaimed)
         {
             _nursery.Remove(id);
+            _edges.Remove(id);
+            _incoming.Remove(id);
+        }
+
+        foreach (var source in _remembered.Keys.ToArray())
+        {
+            _remembered[source].RemoveWhere(target => !_nursery.Contains(target));
+            if (_remembered[source].Count == 0)
+            {
+                _remembered.Remove(source);
+            }
         }
 
         return reclaimed;
+    }
+
+    private void Remember(int from, int to)
+    {
+        if (!_remembered.TryGetValue(from, out var targets))
+        {
+            targets = [];
+            _remembered[from] = targets;
+        }
+
+        targets.Add(to);
     }
 
     /// <summary>Says whether an object is still held in the old generation.</summary>

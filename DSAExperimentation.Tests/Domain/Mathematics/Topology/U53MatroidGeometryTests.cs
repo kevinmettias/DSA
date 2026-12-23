@@ -119,6 +119,31 @@ public sealed class U53MatroidGeometryTests
         Assert.False(BetweennessLaws.IsTransitive<int, BrokenTransitivityBetweenness>(samples));
     }
 
+    [Fact]
+    public void OrientedMatroid_ChirotopeIsAlternatingAndSatisfiesPlucker()
+    {
+        double[][] vectors =
+        [
+            [1, 0, 0],
+            [0, 1, 0],
+            [0, 0, 1],
+            [1, 1, 0],
+            [1, 0, 1],
+        ];
+        var oriented = new OrientedMatroid(vectors);
+
+        Assert.True(oriented.IsAlternating());
+        Assert.True(oriented.SatisfiesGrassmannPlucker());
+        Assert.Equal(1, oriented.Chirotope(0, 1, 2));
+        Assert.Equal(-1, oriented.Chirotope(1, 0, 2));
+        Assert.Equal(0, oriented.Chirotope(0, 1, 3));
+
+        var reoriented = oriented.Reorient(0);
+        Assert.Equal(-1, reoriented.Chirotope(0, 1, 2));
+        Assert.Equal(1, reoriented.Chirotope(1, 2, 3));
+        Assert.True(reoriented.SatisfiesGrassmannPlucker());
+    }
+
     private readonly struct Field3 : IPrimeModulus
     {
         public static long Value => 3;

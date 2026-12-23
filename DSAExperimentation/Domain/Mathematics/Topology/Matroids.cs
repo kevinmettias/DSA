@@ -422,6 +422,126 @@ public sealed class VectorMatroid<TField> : IMatroid<int>
     }
 }
 
+/// <summary>A rank-3 oriented matroid chirotope realized by finite vectors.</summary>
+public sealed class OrientedMatroid
+{
+    private readonly double[][] _vectors;
+    private readonly int[] _orientationSigns;
+
+    /// <summary>Builds an oriented matroid from vectors in R^3.</summary>
+    /// <param name="vectors">The ground-set vectors, each with three coordinates.</param>
+    public OrientedMatroid(IReadOnlyList<double[]> vectors)
+    {
+        ArgumentNullException.ThrowIfNull(vectors);
+        if (vectors.Count < 3 || vectors.Any(vector => vector is null || vector.Length != 3))
+        {
+            throw new ArgumentException("At least three 3D vectors are required.", nameof(vectors));
+        }
+
+        _vectors = vectors.Select(vector => (double[])vector.Clone()).ToArray();
+        _orientationSigns = Enumerable.Repeat(1, _vectors.Length).ToArray();
+    }
+
+    private OrientedMatroid(double[][] vectors, int[] orientationSigns)
+    {
+        _vectors = vectors;
+        _orientationSigns = orientationSigns;
+    }
+
+    /// <summary>The number of ground-set elements.</summary>
+    public int ElementCount => _vectors.Length;
+
+    /// <summary>Computes the chirotope sign of an ordered triple.</summary>
+    /// <param name="first">The first element index.</param>
+    /// <param name="second">The second element index.</param>
+    /// <param name="third">The third element index.</param>
+    /// <returns>-1, 0 or +1 for negative, coplanar or positive orientation.</returns>
+    public int Chirotope(int first, int second, int third)
+    {
+        ValidateIndex(first);
+        ValidateIndex(second);
+        ValidateIndex(third);
+        var determinant = Determinant(_vectors[first], _vectors[second], _vectors[third]);
+        var sign = Math.Abs(determinant) < 1e-9 ? 0 : Math.Sign(determinant);
+        return sign * _orientationSigns[first] * _orientationSigns[second] * _orientationSigns[third];
+    }
+
+    /// <summary>Returns a reoriented copy flipping the sign on triples containing the element.</summary>
+    /// <param name="element">The element to reorient.</param>
+    /// <returns>The reoriented oriented matroid.</returns>
+    public OrientedMatroid Reorient(int element)
+    {
+        ValidateIndex(element);
+        var signs = (int[])_orientationSigns.Clone();
+        signs[element] = -signs[element];
+        return new OrientedMatroid(_vectors, signs);
+    }
+
+    /// <summary>Checks the alternating chirotope law.</summary>
+    /// <returns>True when swapping two arguments reverses the sign.</returns>
+    public bool IsAlternating()
+    {
+        for (var first = 0; first < ElementCount; first++)
+        {
+            for (var second = 0; second < ElementCount; second++)
+            {
+                for (var third = 0; third < ElementCount; third++)
+                {
+                    if (Chirotope(first, second, third) != -Chirotope(second, first, third))
+                    {
+                        return false;
+                    }
+                }
+            }
+        }
+
+        return true;
+    }
+
+    /// <summary>Checks the three-term Grassmann-Plücker relation on every five-element subset.</summary>
+    /// <returns>True when every bracket relation vanishes.</returns>
+    public bool SatisfiesGrassmannPlucker()
+    {
+        for (var a = 0; a < ElementCount; a++)
+        {
+            for (var b = a + 1; b < ElementCount; b++)
+            {
+                for (var c = b + 1; c < ElementCount; c++)
+                {
+                    for (var d = c + 1; d < ElementCount; d++)
+                    {
+                        for (var e = d + 1; e < ElementCount; e++)
+                        {
+                            var value = (Chirotope(a, b, c) * Chirotope(a, d, e))
+                                - (Chirotope(a, b, d) * Chirotope(a, c, e))
+                                + (Chirotope(a, b, e) * Chirotope(a, c, d));
+                            if (value != 0)
+                            {
+                                return false;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        return true;
+    }
+
+    private static double Determinant(double[] first, double[] second, double[] third) =>
+        (first[0] * ((second[1] * third[2]) - (second[2] * third[1])))
+        - (first[1] * ((second[0] * third[2]) - (second[2] * third[0])))
+        + (first[2] * ((second[0] * third[1]) - (second[1] * third[0])));
+
+    private void ValidateIndex(int index)
+    {
+        if (index < 0 || index >= _vectors.Length)
+        {
+            throw new ArgumentOutOfRangeException(nameof(index));
+        }
+    }
+}
+
 /// <summary>An undirected graph edge used as a graphic matroid ground element.</summary>
 /// <typeparam name="TVertex">The vertex type.</typeparam>
 /// <param name="First">The first endpoint.</param>

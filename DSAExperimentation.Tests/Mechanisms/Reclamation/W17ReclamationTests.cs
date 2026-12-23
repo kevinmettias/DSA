@@ -62,4 +62,29 @@ public sealed class W17ReclamationTests
         Assert.Equal([3], reclaimed);
         Assert.True(collector.IsOld(1));
     }
+
+    [Fact]
+    public void GenerationalCollector_UsesWriteBarrierRememberedSetAndRoots()
+    {
+        var collector = new GenerationalCollector();
+        collector.Allocate(10);
+        collector.Allocate(11);
+        collector.Allocate(12);
+        collector.Promote(10);
+        collector.AddEdge(10, 11);
+        collector.AddRoot(12);
+        collector.AddEdge(12, 11);
+
+        Assert.Equal(1, collector.RememberedEdgeCount);
+        Assert.Empty(collector.CollectNursery());
+        Assert.False(collector.IsOld(11));
+
+        collector.Allocate(13);
+        collector.AddEdge(10, 13);
+        collector.Allocate(14);
+        collector.Promote(13);
+        var reclaimed = collector.CollectNursery();
+        Assert.Equal([14], reclaimed);
+        Assert.True(collector.IsOld(13));
+    }
 }

@@ -390,6 +390,64 @@ public static class LineKServers
         return dp.Values.Min();
     }
 
+    /// <summary>Two-server work-function online algorithm minimizing work function plus move distance.</summary>
+    /// <param name="initial">The initial server positions.</param>
+    /// <param name="requests">The online request sequence.</param>
+    /// <param name="maxPosition">The inclusive maximum line position.</param>
+    /// <returns>The total online movement cost.</returns>
+    public static int WorkFunctionOnline(int[] initial, IReadOnlyList<int> requests, int maxPosition)
+    {
+        ArgumentNullException.ThrowIfNull(initial);
+        ArgumentNullException.ThrowIfNull(requests);
+        if (initial.Length != 2)
+        {
+            throw new ArgumentException("Exactly two initial server positions are required.", nameof(initial));
+        }
+
+        var current = (First: Math.Min(initial[0], initial[1]), Second: Math.Max(initial[0], initial[1]));
+        var workFunction = new Dictionary<(int First, int Second), int> { [current] = 0 };
+        var movement = 0;
+
+        foreach (var request in requests)
+        {
+            var nextWork = new Dictionary<(int First, int Second), int>();
+            foreach (var pair in workFunction)
+            {
+                var (first, second) = pair.Key;
+                Relax(nextWork, (Math.Min(request, second), Math.Max(request, second)),
+                    pair.Value + Math.Abs(first - request));
+                Relax(nextWork, (Math.Min(first, request), Math.Max(first, request)),
+                    pair.Value + Math.Abs(second - request));
+            }
+
+            var bestState = current;
+            var bestScore = int.MaxValue;
+            foreach (var state in nextWork.Keys)
+            {
+                var distance = MoveDistance(current, state);
+                var score = nextWork[state] + distance;
+                if (score < bestScore)
+                {
+                    bestScore = score;
+                    bestState = state;
+                }
+            }
+
+            movement += MoveDistance(current, bestState);
+            current = bestState;
+            workFunction = nextWork;
+        }
+
+        return movement;
+    }
+
+    private static int MoveDistance((int First, int Second) from, (int First, int Second) to)
+    {
+        var direct = Math.Abs(from.First - to.First) + Math.Abs(from.Second - to.Second);
+        var swapped = Math.Abs(from.First - to.Second) + Math.Abs(from.Second - to.First);
+        return Math.Min(direct, swapped);
+    }
+
     private static void Relax(Dictionary<(int First, int Second), int> next, (int First, int Second) state, int value)
     {
         if (!next.TryGetValue(state, out var current) || value < current)

@@ -53,6 +53,9 @@ public sealed class OnlineAlgorithmTests
         int[] requests = [1, 4, 2, 3, 0, 5, 1, 4];
         var offline = LineKServers.WorkFunctionOptimal(initial, requests, 5);
         var online = LineKServers.DoubleCoverage(initial, requests);
+        var workFunction = LineKServers.WorkFunctionOnline(initial, requests, 5);
+        Assert.True(workFunction >= offline);
+        Assert.True(workFunction <= Math.Max(1, 2 * offline + 2));
 
         Assert.True(online <= 4 * offline);
     }
