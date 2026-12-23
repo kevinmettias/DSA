@@ -1,0 +1,32 @@
+using DSAExperimentation.Domain.Mathematics.Measure;
+
+namespace DSAExperimentation.Tests.Domain.Mathematics.Measure;
+
+// Bellman value iteration on finite discounted MDPs.
+public sealed class MarkovDecisionProcessTests
+{
+    [Fact]
+    public void ValueIteration_SolvesTheSelfLoopAndAbsorbingExamples()
+    {
+        var selfLoop = new MarkovDecisionProcess(
+            1,
+            1,
+            0.9,
+            [[[1.0]]],
+            [[1.0]]);
+        var values = BellmanValueIteration.Solve(selfLoop);
+
+        Assert.Equal(10.0, values[0], 9);
+
+        var chain = new MarkovDecisionProcess(
+            2,
+            1,
+            0.5,
+            [[[0.0, 1.0]], [[0.0, 1.0]]],
+            [[1.0], [0.0]]);
+        var chainValues = BellmanValueIteration.Solve(chain);
+
+        Assert.Equal(1.0, chainValues[0], 9);
+        Assert.Equal(0.0, chainValues[1], 9);
+    }
+}
