@@ -32130,9 +32130,30 @@
       "source": "declaration: generic constraint"
     },
     {
+      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Polynomials.GroebnerBasis\u00601",
+      "kind": "requires",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Modulus.IPrimeModulus",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
       "from": "DSAExperimentation.Domain.Mathematics.Algebra.Polynomials.IUnivariatePolynomial\u00601",
       "kind": "requires",
       "to": "DSAExperimentation.Domain.Mathematics.Algebra.Rings.IField\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Polynomials.MultivariatePolynomial\u00601",
+      "kind": "requires",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Modulus.IPrimeModulus",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Polynomials.MultivariatePolynomial\u00601\u002BExponentComparer",
+      "kind": "requires",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Modulus.IPrimeModulus",
       "evidence": "Declared",
       "source": "declaration: generic constraint"
     },
@@ -32928,6 +32949,13 @@
       "source": "declaration: implemented interface"
     },
     {
+      "from": "DSAExperimentation.Domain.Mathematics.Category.ArithmeticalClass",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Relation.IPartialOrder\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
       "from": "DSAExperimentation.Domain.Mathematics.Category.BicategoryLaws",
       "kind": "requires",
       "to": "DSAExperimentation.Domain.Mathematics.Category.IBicategory\u00603",
@@ -33215,9 +33243,23 @@
       "source": "declaration: implemented interface"
     },
     {
+      "from": "DSAExperimentation.Domain.Mathematics.Category.PolynomialHierarchyClass",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Relation.IPartialOrder\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
       "from": "DSAExperimentation.Domain.Mathematics.Category.ReductionCategory",
       "kind": "implements",
       "to": "DSAExperimentation.Domain.Mathematics.Category.ICategory\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Category.TuringDegree",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Relation.IPartialOrder\u00601",
       "evidence": "Declared",
       "source": "declaration: implemented interface"
     },
