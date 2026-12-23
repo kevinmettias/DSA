@@ -61,6 +61,51 @@ public sealed class FieldCoverageTests
     }
 
     [Fact]
+    public void PhysicsSubfields_AreAllImplementedWithEvidenceAndTheMissAuditIsRecorded()
+    {
+        var root = RepositoryFiles.Root();
+        var document = Json(root).RootElement;
+        var subfields = document.GetProperty("physicsSubfields").EnumerateArray().ToList();
+        var ids = subfields.Select(item => item.GetProperty("id").GetString() ?? string.Empty).ToList();
+        string[] required =
+        [
+            "quantum_mechanics", "quantum_information", "quantum_computing", "electromagnetism",
+            "special_relativity", "general_relativity", "standard_model", "optics",
+            "thermodynamics", "waves", "classical_mechanics", "solid_state",
+        ];
+
+        Assert.Equal(ids.Count, ids.Distinct(StringComparer.Ordinal).Count());
+        foreach (var requiredId in required)
+        {
+            Assert.Contains(requiredId, ids);
+        }
+
+        foreach (var subfield in subfields)
+        {
+            var id = subfield.GetProperty("id").GetString();
+            var status = subfield.GetProperty("status").GetString() ?? string.Empty;
+            Assert.Equal("implemented", status);
+            var evidence = subfield.GetProperty("evidence").EnumerateArray().Select(item => item.GetString()).ToList();
+            Assert.NotEmpty(evidence);
+            foreach (var path in evidence)
+            {
+                Assert.True(
+                    path is not null && (File.Exists(Path.Combine(root, path)) || Directory.Exists(Path.Combine(root, path))),
+                    $"{id}: physics subfield evidence does not exist: {path}");
+            }
+        }
+
+        var audit = document.GetProperty("missedGapsAudit").EnumerateArray().ToList();
+        Assert.NotEmpty(audit);
+        Assert.All(audit, item =>
+        {
+            Assert.False(string.IsNullOrWhiteSpace(item.GetProperty("gap").GetString()));
+            Assert.False(string.IsNullOrWhiteSpace(item.GetProperty("why").GetString()));
+            Assert.False(string.IsNullOrWhiteSpace(item.GetProperty("correction").GetString()));
+        });
+    }
+
+    [Fact]
     public void RequiredFields_AreAllInventoriedWithHonestEvidenceAndClaimConsistency()
     {
         var root = RepositoryFiles.Root();

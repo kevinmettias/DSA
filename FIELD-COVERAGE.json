@@ -531,5 +531,138 @@
                                     ],
                        "notes":  "Expected utility, maximin, minimax regret, Allais and Ellsberg witnesses."
                    }
-               ]
+               ],
+    "physicsSubfields":  [
+                             {
+                                 "id":  "quantum_mechanics",
+                                 "status":  "implemented",
+                                 "evidence":  [
+                                                  "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumMechanics.cs",
+                                                  "DSAExperimentation/Domain/Science/Physics/QuantumModels.cs",
+                                                  "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations",
+                                                  "DSAExperimentation.Tests/Domain/Science/Physics"
+                                              ],
+                                 "notes":  "Qubits, Pauli, Hadamard, Born rule, well/hydrogen/de Broglie/photoelectric models."
+                             },
+                             {
+                                 "id":  "quantum_information",
+                                 "status":  "implemented",
+                                 "evidence":  [
+                                                  "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumInformation.cs",
+                                                  "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumChannels.cs",
+                                                  "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations"
+                                              ],
+                                 "notes":  "Von Neumann entropy, depolarizing/Kraus channels, CHSH, bit-flip QEC."
+                             },
+                             {
+                                 "id":  "quantum_computing",
+                                 "status":  "implemented",
+                                 "evidence":  [
+                                                  "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumCircuits.cs",
+                                                  "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumComputing.cs",
+                                                  "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations"
+                                              ],
+                                 "notes":  "Circuit DAG, QFT, Grover, Deutsch-Jozsa, Simon, Shor reduction, universal gates."
+                             },
+                             {
+                                 "id":  "electromagnetism",
+                                 "status":  "implemented",
+                                 "evidence":  [
+                                                  "DSAExperimentation/Domain/Mathematics/Algebra/Representations/FundamentalPhysics.cs",
+                                                  "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/FundamentalPhysicsTests.cs"
+                                              ],
+                                 "notes":  "U(1) connection, field tensor and gauge invariance."
+                             },
+                             {
+                                 "id":  "special_relativity",
+                                 "status":  "implemented",
+                                 "evidence":  [
+                                                  "DSAExperimentation/Domain/Mathematics/Algebra/Representations/SpecialRelativity.cs",
+                                                  "DSAExperimentation/Domain/Mathematics/Algebra/Representations/FundamentalPhysics.cs",
+                                                  "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/ModernPhysicsTests.cs"
+                                              ],
+                                 "notes":  "Lorentz boost, gamma, dilation/contraction, velocity addition, interval, E=mc^2, Minkowski metric."
+                             },
+                             {
+                                 "id":  "general_relativity",
+                                 "status":  "implemented",
+                                 "evidence":  [
+                                                  "DSAExperimentation/Domain/Mathematics/Algebra/Representations/FundamentalPhysics.cs",
+                                                  "DSAExperimentation/Domain/Mathematics/Algebra/Representations/GeneralRelativityModels.cs",
+                                                  "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations"
+                                              ],
+                                 "notes":  "Static sphere and Minkowski metrics, Einstein divergence, free fall, Schwarzschild radius, redshift."
+                             },
+                             {
+                                 "id":  "standard_model",
+                                 "status":  "implemented",
+                                 "evidence":  [
+                                                  "DSAExperimentation/Domain/Mathematics/Algebra/Representations/FundamentalPhysics.cs",
+                                                  "DSAExperimentation/Domain/Mathematics/Algebra/Representations/StandardModelContent.cs",
+                                                  "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations"
+                                              ],
+                                 "notes":  "Gauge group, spin-half, Higgs, S3 characters and one-generation charge content."
+                             },
+                             {
+                                 "id":  "optics",
+                                 "status":  "implemented",
+                                 "evidence":  [
+                                                  "DSAExperimentation/Domain/Science/Physics/ClassicalPhysics.cs",
+                                                  "DSAExperimentation/Domain/Science/Physics/QuantumModels.cs",
+                                                  "DSAExperimentation/Domain/Science/Materials/Crystallography.cs",
+                                                  "DSAExperimentation.Tests/Domain/Science/Physics"
+                                              ],
+                                 "notes":  "Snell/critical angle, lenses/mirrors, double/single-slit, grating, Rayleigh, photon energy and Bragg diffraction."
+                             },
+                             {
+                                 "id":  "thermodynamics",
+                                 "status":  "implemented",
+                                 "evidence":  [
+                                                  "DSAExperimentation/Domain/Science/Physics/ClassicalPhysics.cs",
+                                                  "DSAExperimentation.Tests/Domain/Science/Physics/ClassicalPhysicsTests.cs"
+                                              ],
+                                 "notes":  "Ideal gas law and Carnot efficiency."
+                             },
+                             {
+                                 "id":  "waves",
+                                 "status":  "implemented",
+                                 "evidence":  [
+                                                  "DSAExperimentation/Domain/Science/Physics/ClassicalPhysics.cs",
+                                                  "DSAExperimentation.Tests/Domain/Science/Physics/ClassicalPhysicsTests.cs"
+                                              ],
+                                 "notes":  "Wave speed and harmonic period."
+                             },
+                             {
+                                 "id":  "classical_mechanics",
+                                 "status":  "implemented",
+                                 "evidence":  [
+                                                  "DSAExperimentation/Domain/Science/Physics/ClassicalPhysics.cs",
+                                                  "DSAExperimentation/Domain/Science/Engineering/EngineeringFacts.cs",
+                                                  "DSAExperimentation.Tests/Domain/Science/Physics/ClassicalPhysicsTests.cs"
+                                              ],
+                                 "notes":  "Harmonic period, springs, beam reactions and energy relations."
+                             },
+                             {
+                                 "id":  "solid_state",
+                                 "status":  "implemented",
+                                 "evidence":  [
+                                                  "DSAExperimentation/Domain/Mathematics/Algebra/Representations/SolidStatePhysics.cs",
+                                                  "DSAExperimentation/Domain/Science/Materials/Crystallography.cs",
+                                                  "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations"
+                                              ],
+                                 "notes":  "Tight-binding, Bloch band, Ising partition, Chern number and crystallography."
+                             }
+                         ],
+    "missedGapsAudit":  [
+                            {
+                                "gap":  "special_relativity, optics, standard-model content and extended GR/QM models",
+                                "why":  "The coverage inventory tracked physics as one implemented field, so thin subfields were hidden under the field-level status. Earlier loop stops also treated recorded survey notes and generic structural reductions as field coverage instead of checking the physics subfield list; green tests only verified the witnesses that existed.",
+                                "correction":  "Added explicit physicsSubfields with evidence, implemented SR/optics/SM/GR/QM models, and required subfield checks in FieldCoverageTests."
+                            },
+                            {
+                                "gap":  "other scientific fields (chemistry, biology, earth, materials, engineering)",
+                                "why":  "The field survey (~40 notes) omitted or only reduced them, and previous sessions equated the recorded survey notes with all science fields without a taxonomy guard.",
+                                "correction":  "Added the 32-field taxonomy in FIELD-COVERAGE.json and the field-coverage guard/CLI before claiming completeness."
+                            }
+                        ]
 }
