@@ -998,6 +998,21 @@ differ. Three checks:
   output is not built from an unordered collection's iteration. A `check-stable-output` (Go:
   `a-stable-output-is-not-built-from-unordered-iteration`).
 
+- **N104. No check enforces placement by the primary strategy-surface dimension (requested 2026-12-22).** N17 checks
+  that a subject has one home and N21 that dimensions and contracts coincide, but neither checks that the home
+  matches the *primary* dimension — `IBooleanAlgebra`/`IHeytingAlgebra` are lattices first (Relation), yet nothing
+  stops them filing under Algebra. A `check-primary-dimension-placement`: a structure satisfying several declared
+  dimensions files under the primitive its primary dimension names, and every secondary dimension is a
+  concept-index edge, never a second folder. The worked example: `Relation/IBooleanAlgebra.cs` declares an order
+  dimension (`ILattice`) and an algebra dimension, so its primary dimension names Relation.
+- **N105. No check enforces the surface test — a structure primitive holds contracts, not engines (requested
+  2026-12-22).** N50 puts an engine at the weakest contract it computes over, but nothing forbids the inverse: an
+  engine sitting inside a structure primitive. `ConvexHull`/`Delaunay`/`SimplexSolver` compute over geometry yet sit
+  in `Topology/` beside the spaces they operate on. A `check-surface-test` (or `check-no-engine-in-structure`): a
+  type either declares a strategy surface (a contract, placed by its primary dimension in a primitive) or it is a
+  computation over a contract (an engine, filed in `Algorithms/` beside the weakest contract it requires).
+  `Homotopy` and `SheavesAndLocales` stay because they declare a topology dimension.
+
 The waivers behind N5 to N9 are provisional (owner, 2026-12-08): they keep their expiry, are not made
 permanent and are not widened to families; each is removed when Nomos's rule understands the case. Not a
 Nomos defect but a gap in the tooling around it: no built `check.exe` ships, and the personal sweep
