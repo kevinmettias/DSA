@@ -15,6 +15,18 @@ public sealed class FormalEpistemologyTests
     }
 
     [Fact]
+    public void AgmContraction_RemovesAnEntailedBelief()
+    {
+        int[] ranks = [0, 0, 1];
+        bool[] formula = [true, true, false];
+        Assert.True(AgmBeliefRevision.Entails(ranks, formula));
+
+        var contracted = AgmBeliefRevision.Contract(ranks, formula);
+        Assert.False(AgmBeliefRevision.Entails(contracted, formula));
+        Assert.Contains(2, AgmBeliefRevision.BeliefWorlds(contracted));
+    }
+
+    [Fact]
     public void ConfirmationMeasures_ComputePosteriorDifferenceAndLikelihoodRatio()
     {
         Assert.Equal(0.8, ConfirmationMeasures.Posterior(0.5, 0.8, 0.2), 12);

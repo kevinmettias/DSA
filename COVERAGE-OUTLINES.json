@@ -2464,7 +2464,7 @@
           "id": "iterated_agm_and_contraction",
           "topic": "AGM contraction, postulates and iterated belief revision",
           "status": "deferred",
-          "notes": "Finite plausibility-ranking revision and belief-world extraction are implemented; contraction, full AGM postulate verification and iterated revision are deferred."
+          "notes": "Single-step contraction is covered in agm_contraction; full AGM postulate verification, iterated contraction and iterated revision remain deferred."
         },
         {
           "id": "confirmation_measures",
@@ -2479,6 +2479,20 @@
           ],
           "testSymbol": "FormalEpistemologyTests",
           "notes": "Finite posterior, difference confirmation and log-likelihood-ratio measures are implemented and tested."
+        },
+        {
+          "id": "agm_contraction",
+          "topic": "AGM contraction over finite plausibility rankings",
+          "status": "covered",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Relation/AgmBeliefRevision.cs"
+          ],
+          "symbol": "AgmBeliefRevision",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Relation/FormalEpistemologyTests.cs"
+          ],
+          "testSymbol": "FormalEpistemologyTests",
+          "notes": "Finite ranking contraction removes an entailed formula by promoting the closest counterexample worlds; full AGM postulates and iterated contraction remain deferred."
         }
       ]
     },
@@ -2540,8 +2554,16 @@
         {
           "id": "recursive_inductive_inference_criteria",
           "topic": "Recursive inductive inference: EX/BC/Fin learning criteria and tell-tales",
-          "status": "deferred",
-          "notes": "No general recursive inference criteria, tell-tale characterizations or language-learning negative results beyond finite witnesses."
+          "status": "witnessed",
+          "notes": "Finite EX/BC/Fin inference criteria, mind-change counting and a least-consistent positive-data learner over finite language classes are implemented and tested; general tell-tale characterizations and language-learning negative results are deferred.",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Measure/InductiveInference.cs"
+          ],
+          "symbol": "InductiveInferenceCriteria",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Measure/ComputationalEpistemologyTests.cs"
+          ],
+          "testSymbol": "ComputationalEpistemologyTests"
         },
         {
           "id": "finite_solomonoff_prediction",

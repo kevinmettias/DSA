@@ -45,6 +45,57 @@ public static class AgmBeliefRevision
 
         return [.. Enumerable.Range(0, plausibilityRanks.Length).Where(world => plausibilityRanks[world] == minimum)];
     }
+
+    /// <summary>Whether the current belief set entails the given formula.</summary>
+    /// <param name="plausibilityRanks">The world ranks.</param>
+    /// <param name="formula">The formula truth value per world.</param>
+    /// <returns>True when every most plausible world satisfies the formula.</returns>
+    public static bool Entails(int[] plausibilityRanks, bool[] formula)
+    {
+        ArgumentNullException.ThrowIfNull(plausibilityRanks);
+        ArgumentNullException.ThrowIfNull(formula);
+        if (plausibilityRanks.Length != formula.Length)
+        {
+            throw new ArgumentException("Ranks and formula must have one entry per world.");
+        }
+
+        return BeliefWorlds(plausibilityRanks).All(world => formula[world]);
+    }
+
+    /// <summary>Contracts the belief set by a formula using closest counterexamples in the ranking.</summary>
+    /// <param name="plausibilityRanks">The world ranks.</param>
+    /// <param name="formula">The contracted formula truth value per world.</param>
+    /// <returns>The contracted ranking.</returns>
+    public static int[] Contract(int[] plausibilityRanks, bool[] formula)
+    {
+        ArgumentNullException.ThrowIfNull(plausibilityRanks);
+        ArgumentNullException.ThrowIfNull(formula);
+        if (plausibilityRanks.Length != formula.Length)
+        {
+            throw new ArgumentException("Ranks and formula must have one entry per world.");
+        }
+
+        var contracted = (int[])plausibilityRanks.Clone();
+        if (!Entails(plausibilityRanks, formula))
+        {
+            return contracted;
+        }
+
+        var counterexamples = Enumerable.Range(0, formula.Length).Where(world => !formula[world]).ToList();
+        if (counterexamples.Count == 0)
+        {
+            return contracted;
+        }
+
+        var minimum = plausibilityRanks.Min();
+        var closest = counterexamples.Min(world => plausibilityRanks[world]);
+        foreach (var world in counterexamples.Where(world => plausibilityRanks[world] == closest))
+        {
+            contracted[world] = minimum;
+        }
+
+        return contracted;
+    }
 }
 
 /// <summary>One-variable Presburger arithmetic: existential conjunctions of linear inequalities.</summary>
