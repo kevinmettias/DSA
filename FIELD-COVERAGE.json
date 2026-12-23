@@ -5,8 +5,8 @@
   "objectives": [
     {
       "source": "Survey synthesis — the five composition patterns and the three amendments",
-      "status": "implemented",
-      "notes": "Field coverage inventory, CLI report and FieldCoverageTests guard enforce the synthesis.",
+      "status": "partial",
+      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 6 requirements — 0 covered, 0 witnessed, 0 partial, 0 deferred, 6 context, 0 open.",
       "evidence": [
         "DSAExperimentation.Learning/Documentation/FieldCoverage.cs"
       ],
@@ -18,8 +18,8 @@
     },
     {
       "source": "XVPE residue — interval arithmetic, the Complex field, PRNGs, dimensional analysis, and fixed-point",
-      "status": "implemented",
-      "notes": "Interval arithmetic, complex field, PRNGs, SI dimension vectors and fixed-point arithmetic shipped with tests.",
+      "status": "partial",
+      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 10 requirements — 9 covered, 1 witnessed, 0 partial, 0 deferred, 0 context, 1 open.",
       "evidence": [
         "DSAExperimentation/Domain/Mathematics/Relation/Intervals.cs",
         "DSAExperimentation/Domain/Mathematics/Algebra/Rings/Complex.cs",
@@ -35,8 +35,8 @@
     },
     {
       "source": "Media — image and audio: color spaces, morphology, kernels, and the audio facts",
-      "status": "implemented",
-      "notes": "Image colour/kernels/morphology and audio encoding/equal-temperament facts shipped with tests.",
+      "status": "partial",
+      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 15 requirements — 14 covered, 1 witnessed, 0 partial, 0 deferred, 0 context, 1 open.",
       "evidence": [
         "DSAExperimentation/Domain/Media/Image/ColorSpaces.cs",
         "DSAExperimentation/Domain/Media/Image/ConvolutionKernels.cs",
@@ -53,7 +53,7 @@
     {
       "source": "UI layout math — Knuth–Plass, constraint layout, CSS specificity, and the bidi algorithm",
       "status": "implemented",
-      "notes": "Knuth-Plass, constraint layout, CSS specificity and bidi algorithm shipped with tests.",
+      "notes": "All 9 worklist requirements are covered (8 covered, 1 context).",
       "evidence": [
         "DSAExperimentation/Algorithms/Layout/KnuthPlass.cs",
         "DSAExperimentation/Algorithms/Layout/ConstraintLayout.cs",
@@ -69,7 +69,7 @@
     {
       "source": "Statistical learning theory — the VC dimension, PAC learning, the Sauer–Shelah lemma, and bias-variance",
       "status": "implemented",
-      "notes": "VC dimension, PAC bound, Sauer-Shelah, bias-variance, Rademacher and concentration laws shipped with tests.",
+      "notes": "All 11 worklist requirements are covered (10 covered, 1 context).",
       "evidence": [
         "DSAExperimentation/Domain/Mathematics/Measure/StatisticalLearning.cs",
         "DSAExperimentation/Domain/Mathematics/Measure/ProbabilityLaws.cs"
@@ -82,8 +82,8 @@
     },
     {
       "source": "Machine learning algorithms — decision trees, k-means/EM, k-NN, and Naive Bayes",
-      "status": "implemented",
-      "notes": "Decision trees, k-means/EM, k-NN, Naive Bayes and clustering shipped with tests.",
+      "status": "partial",
+      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 13 requirements — 11 covered, 1 witnessed, 0 partial, 0 deferred, 1 context, 1 open.",
       "evidence": [
         "DSAExperimentation/Algorithms/Learning/ClassicLearning.cs"
       ],
@@ -95,8 +95,8 @@
     },
     {
       "source": "Gröbner bases and the algorithmic residue",
-      "status": "implemented",
-      "notes": "Buchberger/Groebner basis implementation and polynomial companions shipped with tests.",
+      "status": "partial",
+      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 7 requirements — 5 covered, 1 witnessed, 0 partial, 1 deferred, 0 context, 2 open.",
       "evidence": [
         "DSAExperimentation/Domain/Mathematics/Algebra/Polynomials/GroebnerBasis.cs"
       ],
@@ -109,7 +109,7 @@
     {
       "source": "Implementation audit — six residual strategy variants",
       "status": "implemented",
-      "notes": "Jonker-Volgenant, min-cost flow, transitive reduction, median-of-medians, IDA* and weighted bidirectional search shipped with tests.",
+      "notes": "All 7 worklist requirements are covered (5 covered, 2 context).",
       "evidence": [
         "DSAExperimentation/Algorithms/Graphs/Matching/JonkerVolgenantAssignment.cs",
         "DSAExperimentation/Algorithms/Graphs/Flow/MinCostFlow.cs",
@@ -125,9 +125,55 @@
       "testSymbol": "JonkerVolgenantTests"
     },
     {
+      "source": "Control and communication residue",
+      "status": "partial",
+      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 7 requirements — 0 covered, 5 witnessed, 0 partial, 0 deferred, 2 context, 5 open.",
+      "evidence": [
+        "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/Modulation.cs",
+        "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/AdvancedCodes.cs",
+        "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/CommunicationTheory.cs",
+        "DSAExperimentation/Domain/Mathematics/Algebra/Harmonic/SignalAnalysis.cs",
+        "DSAExperimentation/Domain/Mathematics/Algebra/Representations/ControlSystems.cs",
+        "DSAExperimentation/Domain/Mathematics/Algebra/Representations/SignalFlowGraph.cs"
+      ],
+      "symbol": "ConstellationPoint",
+      "tests": [
+        "DSAExperimentation.Tests/Domain/Mathematics/Algebra/LinearCode/ModulationTests.cs"
+      ],
+      "testSymbol": "ModulationTests"
+    },
+    {
+      "source": "Recursion/complexity and economics/language residue",
+      "status": "partial",
+      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 5 requirements — 0 covered, 0 witnessed, 4 partial, 0 deferred, 1 context, 4 open.",
+      "evidence": [
+        "DSAExperimentation/Domain/Mathematics/Category/RecursionTheory.cs",
+        "DSAExperimentation/Domain/Mathematics/Relation/Preference/Microeconomics.cs"
+      ],
+      "symbol": "ArithmeticalKind",
+      "tests": [
+        "DSAExperimentation.Tests/Domain/Mathematics/Category/RecursionTheoryTests.cs"
+      ],
+      "testSymbol": "RecursionTheoryTests"
+    },
+    {
+      "source": "Logic residue — the philosophical and substructural logics",
+      "status": "partial",
+      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 5 requirements — 0 covered, 1 witnessed, 3 partial, 0 deferred, 1 context, 4 open.",
+      "evidence": [
+        "DSAExperimentation/Domain/Mathematics/Category/SubstructuralLogic.cs",
+        "DSAExperimentation/Domain/Mathematics/Relation/Provability/ProvabilityLogic.cs"
+      ],
+      "symbol": "StructuralRules",
+      "tests": [
+        "DSAExperimentation.Tests/Domain/Mathematics/Category/SubstructuralLogicTests.cs"
+      ],
+      "testSymbol": "SubstructuralLogicTests"
+    },
+    {
       "source": "The math problem corpus — a witness/invariant catalog",
-      "status": "implemented",
-      "notes": "InvariantCatalog snapshot lists concrete finite objects and known invariants.",
+      "status": "partial",
+      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 8 requirements — 6 covered, 1 witnessed, 0 partial, 0 deferred, 1 context, 1 open.",
       "evidence": [
         "DSAExperimentation.Learning/Practice/InvariantCatalog.cs"
       ],
@@ -140,7 +186,7 @@
     {
       "source": "The study ladder — adaptive study from Study Lab's architecture",
       "status": "implemented",
-      "notes": "Generated study ladder, paths, blind lists, keys and progress views.",
+      "notes": "All 13 worklist requirements are covered (12 covered, 1 context).",
       "evidence": [
         "DSAExperimentation.Learning/Pages/StudyPages.cs",
         "DSAExperimentation.Learning/Generated/Study/ladder.md"
@@ -154,7 +200,7 @@
     {
       "source": "The recognition objective — teach recognition, not just express generality",
       "status": "implemented",
-      "notes": "Recognition stage linked to all-families blind list, concept graph and transfer measure.",
+      "notes": "All 7 worklist requirements are covered (5 covered, 2 context).",
       "evidence": [
         "DSAExperimentation.Learning/Pages/StudyPages.cs",
         "DSAExperimentation.Learning/Pages/BlindList.cs",
@@ -169,7 +215,7 @@
     {
       "source": "The six-stage learning interface — recognition as the capstone",
       "status": "implemented",
-      "notes": "Six-stage ladder generated and linked from Study/README.md.",
+      "notes": "All 10 worklist requirements are covered (6 covered, 4 context).",
       "evidence": [
         "DSAExperimentation.Learning/Pages/StudyPages.cs",
         "DSAExperimentation.Learning/Generated/Study/ladder.md"
@@ -183,7 +229,7 @@
     {
       "source": "Learning-progress measurement and the phase-1 sequence",
       "status": "implemented",
-      "notes": "Practice log columns and ProgressMeasures/ProgressPage report model naming, invariants, unaided solving, generality, complexity and transfer.",
+      "notes": "All 4 worklist requirements are covered (3 covered, 1 context).",
       "evidence": [
         "DSAExperimentation.Learning/Practice",
         "DSAExperimentation.Learning/Pages/ProgressPage.cs"
@@ -196,8 +242,8 @@
     },
     {
       "source": "External reviews reconciled",
-      "status": "implemented",
-      "notes": "Recognition/transfer experiment harness over the owner practice log.",
+      "status": "partial",
+      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 4 requirements — 0 covered, 0 witnessed, 0 partial, 0 deferred, 4 context, 0 open.",
       "evidence": [
         "DSAExperimentation.Learning/Practice/RecognitionExperiment.cs"
       ],
@@ -209,8 +255,8 @@
     },
     {
       "source": "Circuits and EDA — structural, not behavioral",
-      "status": "implemented",
-      "notes": "Structural circuits, adders, HLS, BDD, QMC, ATPG, placement/floorplanning/routing/bisection shipped with tests.",
+      "status": "partial",
+      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 15 requirements — 5 covered, 7 witnessed, 0 partial, 0 deferred, 1 context, 7 open.",
       "evidence": [
         "DSAExperimentation/Domain/Computing/Circuits",
         "DSAExperimentation/Algorithms/EDA"
@@ -223,8 +269,8 @@
     },
     {
       "source": "Conservative networks — one witness, not many fields",
-      "status": "implemented",
-      "notes": "Conservative-network witness implemented and tested.",
+      "status": "partial",
+      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 14 requirements — 7 covered, 2 witnessed, 0 partial, 1 deferred, 4 context, 3 open.",
       "evidence": [
         "DSAExperimentation/Domain/Mathematics/Topology/ConservativeNetwork.cs"
       ],
@@ -236,8 +282,8 @@
     },
     {
       "source": "Logic semantics — the λ-calculus/Curry–Howard and Kripke frames",
-      "status": "implemented",
-      "notes": "STLC, System F, MLTT fragment, Hilbert, natural deduction, Kripke frames, AGM and Presburger shipped with tests.",
+      "status": "partial",
+      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 16 requirements — 6 covered, 5 witnessed, 3 partial, 0 deferred, 1 context, 8 open.",
       "evidence": [
         "DSAExperimentation/Domain/Mathematics/Category/SimplyTypedLambda.cs",
         "DSAExperimentation/Domain/Mathematics/Category/SystemF.cs",
@@ -253,8 +299,8 @@
     },
     {
       "source": "Program semantics — abstract interpretation and Hoare logic",
-      "status": "implemented",
-      "notes": "Abstract interpretation and Hoare-style program semantics shipped with tests.",
+      "status": "partial",
+      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 5 requirements — 3 covered, 2 witnessed, 0 partial, 0 deferred, 0 context, 2 open.",
       "evidence": [
         "DSAExperimentation/Domain/Mathematics/Relation/ProgramSemantics.cs"
       ],
@@ -266,8 +312,8 @@
     },
     {
       "source": "Set theory — non-well-founded sets, bisimulation, and infinite combinatorics",
-      "status": "implemented",
-      "notes": "Non-well-founded sets, bisimulation and infinite combinatorics shipped with tests.",
+      "status": "partial",
+      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 7 requirements — 5 covered, 2 witnessed, 0 partial, 0 deferred, 0 context, 2 open.",
       "evidence": [
         "DSAExperimentation/Domain/Mathematics/Relation/NonWellFoundedSets.cs"
       ],
@@ -280,7 +326,7 @@
     {
       "source": "Type theory — inductive/coinductive types, the lambda cube, parametricity, and HM inference",
       "status": "implemented",
-      "notes": "Inductive/coinductive types, lambda cube, parametricity and HM inference shipped with tests.",
+      "notes": "All 9 worklist requirements are covered (9 covered, 0 context).",
       "evidence": [
         "DSAExperimentation/Domain/Mathematics/Category/TypeTheory.cs",
         "DSAExperimentation/Domain/Mathematics/Category/SimplyTypedLambda.cs",
@@ -295,8 +341,8 @@
     },
     {
       "source": "Recursion theory — Kolmogorov complexity, the arithmetical hierarchy, Turing degrees, and Rice's theorem",
-      "status": "implemented",
-      "notes": "Kolmogorov complexity, arithmetical hierarchy, Turing degrees and Rice's theorem shipped with tests.",
+      "status": "partial",
+      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 12 requirements — 7 covered, 0 witnessed, 4 partial, 0 deferred, 1 context, 4 open.",
       "evidence": [
         "DSAExperimentation/Domain/Mathematics/Category/RecursionTheory.cs",
         "DSAExperimentation/Domain/Mathematics/Category/KolmogorovComplexity.cs"
@@ -309,8 +355,8 @@
     },
     {
       "source": "Complexity theory — descriptive, circuit, and interactive bridges",
-      "status": "implemented",
-      "notes": "Descriptive, circuit and interactive complexity bridges shipped with tests.",
+      "status": "partial",
+      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 8 requirements — 0 covered, 6 witnessed, 2 partial, 0 deferred, 0 context, 8 open.",
       "evidence": [
         "DSAExperimentation/Domain/Mathematics/Category/ComplexityBridges.cs",
         "DSAExperimentation/Domain/Mathematics/Category/ComplexityLaws.cs",
@@ -324,8 +370,8 @@
     },
     {
       "source": "Information theory — mutual information, the data-processing inequality, channel capacity, and rate-distortion",
-      "status": "implemented",
-      "notes": "Mutual information, DPI, channel capacity, rate-distortion, channel models and modulation/coding shipped with tests.",
+      "status": "partial",
+      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 9 requirements — 8 covered, 1 witnessed, 0 partial, 0 deferred, 0 context, 1 open.",
       "evidence": [
         "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/InformationTheory.cs",
         "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/CommunicationTheory.cs",
@@ -341,7 +387,7 @@
     {
       "source": "Quantum information theory — von Neumann entropy, CPTP channels, Bell/nonlocal games, and QEC",
       "status": "partial",
-      "notes": "Von Neumann entropy, CPTP channels, Bell/CHSH nonlocal games, Holevo bound, bit-flip repetition codes and finite density-matrix/amplitude-damping witnesses exist; the documented objective's stabilizer-code and quantum-capacity/coherent-information claims are not fully implemented (see quantum_information deferrals).",
+      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 10 requirements — 5 covered, 4 witnessed, 0 partial, 1 deferred, 0 context, 5 open.",
       "evidence": [
         "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumInformation.cs",
         "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumChannels.cs"
@@ -355,7 +401,7 @@
     {
       "source": "Quantum computing — Shor/Grover, the QFT, quantum circuits, gate sets, and BQP/QMA",
       "status": "partial",
-      "notes": "QFT, circuits, Grover/Simon/Deutsch-Jozsa, teleportation/superdense/phase-estimation, gate-set facts and quantum-class containment exist; the documented objective's QMA-completeness/local-Hamiltonian construction, quantum query adversary method and QIP protocol are not constructed (only finite witnesses or documented strings).",
+      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 15 requirements — 0 covered, 9 witnessed, 2 partial, 3 deferred, 1 context, 14 open.",
       "evidence": [
         "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumComputing.cs",
         "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumCircuits.cs"
@@ -368,8 +414,8 @@
     },
     {
       "source": "Probability theory — concentration inequalities, limit theorems, and Bayes' rule",
-      "status": "implemented",
-      "notes": "Concentration inequalities, limit theorems and Bayes' rule shipped with tests.",
+      "status": "partial",
+      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 7 requirements — 4 covered, 2 witnessed, 0 partial, 0 deferred, 1 context, 2 open.",
       "evidence": [
         "DSAExperimentation/Domain/Mathematics/Measure/ProbabilityLaws.cs"
       ],
@@ -382,7 +428,7 @@
     {
       "source": "Mathematical statistics — the Cramér–Rao bound, hypothesis testing, sufficient statistics, and least squares",
       "status": "implemented",
-      "notes": "Cramer-Rao, hypothesis testing, sufficient statistics and least squares shipped with tests.",
+      "notes": "All 9 worklist requirements are covered (8 covered, 1 context).",
       "evidence": [
         "DSAExperimentation/Domain/Mathematics/Measure/MathematicalStatistics.cs",
         "DSAExperimentation/Domain/Mathematics/Measure/StatisticalInference.cs"
@@ -395,8 +441,8 @@
     },
     {
       "source": "Microeconomics — Arrow's theorem, mechanism design, the welfare theorems, and revealed preference",
-      "status": "implemented",
-      "notes": "Arrow, mechanism design, welfare theorems and revealed preference shipped with tests.",
+      "status": "partial",
+      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 9 requirements — 6 covered, 0 witnessed, 2 partial, 0 deferred, 1 context, 2 open.",
       "evidence": [
         "DSAExperimentation/Domain/Mathematics/Relation/Preference/Microeconomics.cs",
         "DSAExperimentation/Domain/Mathematics/Relation/Preference/MicroeconomicTheorems.cs"
@@ -409,8 +455,8 @@
     },
     {
       "source": "Macroeconomics — the Solow model, OLG, the multiplier, and macro DP",
-      "status": "implemented",
-      "notes": "Solow model, OLG, multiplier and macro DP shipped with tests.",
+      "status": "partial",
+      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 11 requirements — 6 covered, 5 witnessed, 0 partial, 0 deferred, 0 context, 5 open.",
       "evidence": [
         "DSAExperimentation/Domain/Mathematics/Relation/Preference/Macroeconomics.cs"
       ],
@@ -422,8 +468,8 @@
     },
     {
       "source": "Finance — the time value of money, the FTAP, the binomial model, and risk measures",
-      "status": "implemented",
-      "notes": "Time value, binomial pricing, FTAP and risk measures shipped with tests.",
+      "status": "partial",
+      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 10 requirements — 8 covered, 2 witnessed, 0 partial, 0 deferred, 0 context, 2 open.",
       "evidence": [
         "DSAExperimentation/Domain/Mathematics/Measure/Finance.cs"
       ],
@@ -435,8 +481,8 @@
     },
     {
       "source": "Game theory — the Shapley value, surreal numbers, and replicator dynamics",
-      "status": "implemented",
-      "notes": "Normal-form Nash/minimax, Shapley, partizan games, replicator dynamics and Bayesian games shipped with tests.",
+      "status": "partial",
+      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 8 requirements — 5 covered, 2 witnessed, 0 partial, 0 deferred, 1 context, 2 open.",
       "evidence": [
         "DSAExperimentation/Domain/Mathematics/Algebra/Game/NormalFormGames.cs",
         "DSAExperimentation/Domain/Mathematics/Algebra/Game/PartizanGames.cs",
@@ -450,8 +496,8 @@
     },
     {
       "source": "Decision theory — the vNM theorem, maximin/minimax regret, and prospect theory",
-      "status": "implemented",
-      "notes": "Expected utility, maximin, minimax regret, Allais and Ellsberg witnesses shipped with tests.",
+      "status": "partial",
+      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 7 requirements — 3 covered, 4 witnessed, 0 partial, 0 deferred, 0 context, 4 open.",
       "evidence": [
         "DSAExperimentation/Domain/Mathematics/Measure/DecisionTheory.cs"
       ],
@@ -464,7 +510,7 @@
     {
       "source": "Cellular automata — elementary CA, subshifts of finite type, the Wolfram classification, and reversible CA",
       "status": "implemented",
-      "notes": "Elementary CA, subshifts, Wolfram classification and reversible CA shipped with tests.",
+      "notes": "All 9 worklist requirements are covered (8 covered, 1 context).",
       "evidence": [
         "DSAExperimentation/Domain/Computing/CellularAutomata/ElementaryAutomata.cs"
       ],
@@ -477,7 +523,7 @@
     {
       "source": "Automata theory — pushdown automata, Büchi automata, weighted automata, and the Chomsky hierarchy",
       "status": "implemented",
-      "notes": "Pushdown, Buchi, weighted automata and Chomsky hierarchy shipped with tests.",
+      "notes": "All 10 worklist requirements are covered (9 covered, 1 context).",
       "evidence": [
         "DSAExperimentation/Domain/Mathematics/Category/AutomataTheory.cs"
       ],
@@ -489,8 +535,8 @@
     },
     {
       "source": "Formal languages — the syntactic monoid, closure properties, the pumping lemmas, and decidability",
-      "status": "implemented",
-      "notes": "Syntactic monoid, closure properties, pumping lemmas and decidability shipped with tests.",
+      "status": "partial",
+      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 9 requirements — 6 covered, 0 witnessed, 2 partial, 0 deferred, 1 context, 2 open.",
       "evidence": [
         "DSAExperimentation/Domain/Mathematics/Category/RegularLanguageClosure.cs",
         "DSAExperimentation/Domain/Mathematics/Category/AutomataTheory.cs"
@@ -500,24 +546,6 @@
         "DSAExperimentation.Tests/Domain/Mathematics/Category/RegularLanguageClosureTests.cs"
       ],
       "testSymbol": "RegularLanguageClosureTests"
-    },
-    {
-      "source": "Control and communication residue",
-      "status": "implemented",
-      "notes": "Modulation, advanced codes, signal analysis, communication channels, control systems and signal-flow graphs shipped with tests.",
-      "evidence": [
-        "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/Modulation.cs",
-        "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/AdvancedCodes.cs",
-        "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/CommunicationTheory.cs",
-        "DSAExperimentation/Domain/Mathematics/Algebra/Harmonic/SignalAnalysis.cs",
-        "DSAExperimentation/Domain/Mathematics/Algebra/Representations/ControlSystems.cs",
-        "DSAExperimentation/Domain/Mathematics/Algebra/Representations/SignalFlowGraph.cs"
-      ],
-      "symbol": "ConstellationPoint",
-      "tests": [
-        "DSAExperimentation.Tests/Domain/Mathematics/Algebra/LinearCode/ModulationTests.cs"
-      ],
-      "testSymbol": "ModulationTests"
     }
   ],
   "fields": [
@@ -541,7 +569,7 @@
     {
       "id": "logic",
       "domain": "Formal sciences",
-      "status": "witnessed",
+      "status": "partial",
       "evidence": [
         "DSAExperimentation/Domain/Mathematics/Category/SimplyTypedLambda.cs",
         "DSAExperimentation/Domain/Mathematics/Category/SystemF.cs",
@@ -560,7 +588,7 @@
     {
       "id": "theoretical_computer_science",
       "domain": "Formal sciences",
-      "status": "witnessed",
+      "status": "partial",
       "evidence": [
         "DSAExperimentation/Domain/Mathematics/Category/AutomataTheory.cs",
         "DSAExperimentation/Domain/Mathematics/Category/ComplexityBridges.cs",
@@ -578,7 +606,7 @@
     {
       "id": "statistics",
       "domain": "Formal sciences",
-      "status": "witnessed",
+      "status": "partial",
       "evidence": [
         "DSAExperimentation/Domain/Mathematics/Measure/StatisticalInference.cs",
         "DSAExperimentation/Domain/Mathematics/Measure/MathematicalStatistics.cs",
@@ -947,7 +975,7 @@
     {
       "id": "economics",
       "domain": "Social sciences",
-      "status": "witnessed",
+      "status": "partial",
       "evidence": [
         "DSAExperimentation/Domain/Mathematics/Relation/Preference/Microeconomics.cs",
         "DSAExperimentation/Domain/Mathematics/Relation/Preference/Macroeconomics.cs",
@@ -1117,6 +1145,11 @@
       "gap": "requirement traceability from already-documented objective paragraphs to per-claim evidence",
       "why": "The worklist already documented QIT, quantum computing, quantum complexity and CCT requirements in objective paragraphs (IMPROVEMENT-WORKLIST.md lines 1743/1747/1749), but the guard mapped only each objective heading to one inventory record. It never decomposed the paragraph's named capabilities into required rows, so objectives 23 and 24 stayed 'implemented' from file-level evidence even while their own documented subclaims (stabilizer QEC/quantum capacity; QMA-completeness/adversary method/QIP) were missing or documented strings only. The canonical outline was then hand-authored from existing code rather than derived from the documented paragraphs.",
       "correction": "Recorded the traceability failure, demoted the two overclaimed objectives to partial with explicit missing claims, and established that objective implementation must be checked per documented capability rather than per heading/file."
+    },
+    {
+      "gap": "worklist requirements were prose-only and not the driving checklist",
+      "why": "The guard parsed objective headings and matched them to one inventory record, so documented subclaims and newly recorded objectives could be marked implemented or missed without per-requirement evidence. The worklist requirements were not extracted verbatim, and objective status was not derived from them.",
+      "correction": "Added WORKLIST-REQUIREMENTS.json generated from verbatim worklist objective text; every sentence clause/title capability is a requirement with a disposition, every capability acronym/backticked token must occur in a requirement, objective status is derived from requirement statuses, and the guard checks requirement text against the worklist, outline references and source/test symbols."
     }
   ]
 }

@@ -139,6 +139,18 @@
           "topic": "First-order model theory and completeness",
           "status": "deferred",
           "notes": "Finite Kripke/model-theory witnesses exist, but general first-order completeness and compactness are not implemented."
+        },
+        {
+          "id": "philosophical_logics",
+          "topic": "Paraconsistent, deontic, doxastic, counterfactual, conditional, dynamic, default and infinitary logics",
+          "status": "partial",
+          "notes": "Worklist audit records these philosophical logics as absent; only the mathematical-logic core exists."
+        },
+        {
+          "id": "substructural_linear_affine_relevance_logics",
+          "topic": "Linear, affine and relevance proof systems",
+          "status": "partial",
+          "notes": "Worklist audit records the substructural linear/affine/relevance proof systems as absent despite U42/U37 algebra."
         }
       ]
     },
@@ -196,6 +208,18 @@
           "topic": "Approximation-ratio and randomized algorithm theory",
           "status": "deferred",
           "notes": "No dedicated approximation-ratio or randomized-complexity theory beyond finite witnesses."
+        },
+        {
+          "id": "arithmetical_hierarchy_and_rice_witness",
+          "topic": "Arithmetical hierarchy and Rice's theorem witness",
+          "status": "partial",
+          "notes": "Worklist audit records the arithmetical hierarchy and Rice's theorem as missing beyond documented strings/class-order; needs a real construction."
+        },
+        {
+          "id": "pumping_lemma_witness",
+          "topic": "Formal-language pumping lemma witness",
+          "status": "partial",
+          "notes": "Worklist audit records the pumping lemma as missing from the library implementation; needs an executable witness beyond the isolated test."
         }
       ]
     },
@@ -251,6 +275,12 @@
           "topic": "Multivariate and high-dimensional statistical methods",
           "status": "deferred",
           "notes": "No multivariate/high-dimensional inference or asymptotic statistics beyond finite least-squares/estimation witnesses."
+        },
+        {
+          "id": "monte_carlo_and_mcmc",
+          "topic": "Monte Carlo and Markov-chain Monte Carlo",
+          "status": "partial",
+          "notes": "Worklist follow-on records Monte Carlo / MCMC as still to verify/implement; no sampler inference methods are present."
         }
       ]
     },
@@ -1127,6 +1157,12 @@
           "topic": "Econometrics and numerical DSGE",
           "status": "deferred",
           "notes": "DSGE numerical side and econometrics remain deferred."
+        },
+        {
+          "id": "arrow_social_choice_theorem",
+          "topic": "Arrow impossibility theorem witness",
+          "status": "partial",
+          "notes": "Worklist audit records Arrow's theorem as missing beyond the documented constant and majority-cycle social-choice witness."
         }
       ]
     },
@@ -1778,6 +1814,12 @@
           "topic": "Fault-tolerant thresholds, error-correcting circuits and physical qubit architectures",
           "status": "deferred",
           "notes": "No noisy circuit simulation, magic-state distillation, fault-tolerant threshold analysis or hardware architecture models."
+        },
+        {
+          "id": "shor_period_finding",
+          "topic": "Shor period-finding circuit",
+          "status": "partial",
+          "notes": "Worklist audit records Shor period finding as absent; ShorReduction only delegates to classical factorization."
         }
       ]
     },
@@ -1931,6 +1973,18 @@
           "topic": "Circuit lower bounds, proof complexity and separation theorems",
           "status": "deferred",
           "notes": "No explicit circuit lower-bound proofs, proof-complexity measures or separation constructions beyond documented open problems."
+        },
+        {
+          "id": "zero_knowledge_proofs",
+          "topic": "Zero-knowledge interactive proofs",
+          "status": "partial",
+          "notes": "Worklist audit records zero-knowledge proofs as missing; the existing interactive proof is only a finite 3-colouring commitment protocol."
+        },
+        {
+          "id": "descriptive_complexity_witness",
+          "topic": "Descriptive complexity (Fagin's theorem)",
+          "status": "partial",
+          "notes": "Only a finite 3-colouring existential second-order witness and documented Fagin statement exist; the worklist audit records descriptive complexity as missing beyond that witness."
         }
       ]
     }

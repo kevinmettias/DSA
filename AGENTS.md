@@ -47,22 +47,30 @@ Example queries:
 
 ## Field coverage
 
-[FIELD-COVERAGE.json](FIELD-COVERAGE.json) and the checked-in canonical outlines in
-[COVERAGE-OUTLINES.json](COVERAGE-OUTLINES.json) are the source of truth for scientific and
-engineering coverage. Outline items, recorded worklist objectives, fields and secondary candidates
-each need an explicit disposition. `covered`/`witnessed` claims must name an existing source path
-whose text contains the declared capability symbol, plus an existing test path containing the
-declared test symbol. `witnessed` means a finite structural/numerical witness with an acknowledged
-deferred side; it is not `covered`. Do not add hand-remembered subfield lists: extend the canonical
-outline and disposition every item.
+The recorded objective paragraphs in [IMPROVEMENT-WORKLIST.md](IMPROVEMENT-WORKLIST.md) are the
+source of truth for coverage requirements. [WORKLIST-REQUIREMENTS.json](WORKLIST-REQUIREMENTS.json)
+is generated from verbatim worklist objective text: every sentence clause and title capability is a
+requirement whose `sourceText` must remain a verbatim substring of the normalized objective, and
+every capability token (acronym or non-file backticked identifier) in the paragraph must appear in
+at least one requirement. Objective status is derived from requirement dispositions: an objective
+is `implemented` only when every requirement is `covered`/`out-of-scope`/`context`; any
+`witnessed`, `partial`, `missing` or `deferred` requirement makes it `partial`.
+
+[FIELD-COVERAGE.json](FIELD-COVERAGE.json) and the canonical field/subject outlines in
+[COVERAGE-OUTLINES.json](COVERAGE-OUTLINES.json) carry the dispositions. `covered`/`witnessed`
+requirements and outline items must name an existing source path whose text contains the declared
+capability symbol, plus an existing test path containing the declared test symbol and an xUnit
+test. `witnessed` means a finite structural/numerical witness with an acknowledged deferred side;
+it is not `covered`. Do not add hand-remembered subfield lists: extend the canonical outline or
+worklist requirement and disposition every item.
 
 Before claiming coverage is complete, run
 `dotnet run --project DSAExperimentation.Learning -- field-coverage`. A zero exit is the only
 complete result; exit 1 reports a partial inventory and prints every open field, objective,
-candidate and outline item, and exit 2 is an invalid inventory. `FieldCoverageTests` audits from the
-outline into the repository and fails when an outline item lacks a disposition, evidence/test
-symbols are stale, a field status disagrees with its outline, or `complete` is claimed while any
-open entry remains.
+candidate, worklist requirement and outline item; exit 2 is an invalid inventory (including stale
+requirement text, missing symbols or a status that disagrees with the worklist-derived status).
+`FieldCoverageTests` audits requirement text back to the worklist, requirement/outline evidence to
+concrete source and test symbols, and refuses `complete` while any open entry remains.
 
 ## Working rules
 

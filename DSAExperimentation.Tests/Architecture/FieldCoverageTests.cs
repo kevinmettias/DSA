@@ -75,6 +75,71 @@ public sealed class FieldCoverageTests
     }
 
     [Fact]
+    public void WorklistRequirements_AreVerbatimFromTheWorklistAndDriveObjectiveStatus()
+    {
+        var root = RepositoryFiles.Root();
+        var worklist = WorklistObjectives(root);
+        var manifest = Json(root, "WORKLIST-REQUIREMENTS.json").RootElement;
+        var requirementObjectives = manifest.GetProperty("objectives").EnumerateArray().ToList();
+        var titles = requirementObjectives.Select(item => item.GetProperty("title").GetString() ?? string.Empty).ToList();
+        Assert.Equal(worklist.Count, requirementObjectives.Count);
+        Assert.Equal(worklist.Keys.Order(), titles.Order());
+
+        var coverageObjectives = Json(root, "FIELD-COVERAGE.json").RootElement.GetProperty("objectives")
+            .EnumerateArray()
+            .ToDictionary(
+                item => item.GetProperty("source").GetString() ?? string.Empty,
+                item => item.GetProperty("status").GetString() ?? string.Empty,
+                StringComparer.Ordinal);
+        var allowedStatuses = new HashSet<string>(StringComparer.Ordinal)
+        {
+            "covered", "witnessed", "partial", "missing", "deferred", "out-of-scope", "context",
+        };
+        var ignored = new HashSet<string>(StringComparer.Ordinal) { "DSA", "XVPE", "API", "CLI", "GUI", "UI", "JSON", "CSV", "HTTP", "README", "GIT", "CPU", "ID", "SQLite", "SQL" };
+
+        foreach (var objective in requirementObjectives)
+        {
+            var title = objective.GetProperty("title").GetString() ?? string.Empty;
+            var requirements = objective.GetProperty("requirements").EnumerateArray().ToList();
+            Assert.NotEmpty(requirements);
+            var statuses = new List<string>();
+            var unionText = string.Join("\n", requirements.Select(item => item.GetProperty("sourceText").GetString() ?? string.Empty));
+            foreach (var requirement in requirements)
+            {
+                var id = $"{title}/{requirement.GetProperty("id").GetString()}";
+                var status = requirement.GetProperty("status").GetString() ?? string.Empty;
+                statuses.Add(status);
+                Assert.Contains(status, allowedStatuses);
+                Assert.False(string.IsNullOrWhiteSpace(requirement.GetProperty("notes").GetString()), $"{id}: missing notes");
+                var sourceText = NormalizeWorklistText(requirement.GetProperty("sourceText").GetString() ?? string.Empty);
+                Assert.False(string.IsNullOrWhiteSpace(sourceText), $"{id}: empty sourceText");
+                Assert.Contains(sourceText, worklist[title], StringComparison.Ordinal);
+                if (status is "covered" or "witnessed")
+                {
+                    ValidateEvidenceAndTests(root, requirement, id);
+                }
+            }
+
+            foreach (var token in CapabilityTokens(worklist[title], ignored))
+            {
+                Assert.True(
+                    Regex.IsMatch(unionText, $@"(?<![A-Za-z0-9_]){Regex.Escape(token)}(?![A-Za-z0-9_])"),
+                    $"{title}: capability token '{token}' is not represented by any worklist requirement");
+            }
+
+            var derived = statuses.Any(status => status is "missing" or "partial")
+                ? "partial"
+                : statuses.Any(status => status is "witnessed" or "deferred")
+                    ? "partial"
+                    : statuses.Any(status => status == "covered")
+                        ? "implemented"
+                        : "partial";
+            Assert.True(coverageObjectives.TryGetValue(title, out var stored), $"No FIELD-COVERAGE objective for {title}");
+            Assert.Equal(derived, stored);
+        }
+    }
+
+    [Fact]
     public void RequiredFields_AreAllInventoriedWithHonestEvidenceAndClaimConsistency()
     {
         var root = RepositoryFiles.Root();
@@ -245,7 +310,7 @@ public sealed class FieldCoverageTests
             Assert.Contains(status, OutlineStatuses);
             var notes = item.GetProperty("notes").GetString() ?? string.Empty;
             Assert.False(string.IsNullOrWhiteSpace(notes), $"{id}: missing notes");
-            if (status is "covered" or "witnessed" or "partial")
+            if (status is "covered" or "witnessed")
             {
                 ValidateEvidenceAndTests(root, item, id);
             }
@@ -304,6 +369,49 @@ public sealed class FieldCoverageTests
 
     private static bool ContainsSymbol(string text, string symbol) =>
         Regex.IsMatch(text, $@"\b{Regex.Escape(symbol)}\b", RegexOptions.CultureInvariant);
+
+    private static string NormalizeWorklistText(string text) =>
+        Regex.Replace(text.Replace("**", string.Empty), @"\s+", " ").Trim();
+
+    private static Dictionary<string, string> WorklistObjectives(string root)
+    {
+        var pattern = new Regex(@"^\*\*(?<title>[^*]+?)\s+\(recorded [0-9-]+", RegexOptions.CultureInvariant);
+        var result = new Dictionary<string, string>(StringComparer.Ordinal);
+        foreach (var line in File.ReadLines(Path.Combine(root, "IMPROVEMENT-WORKLIST.md")))
+        {
+            var match = pattern.Match(line);
+            if (match.Success)
+            {
+                result[match.Groups["title"].Value.Trim()] = NormalizeWorklistText(line);
+            }
+        }
+
+        return result;
+    }
+
+    private static IEnumerable<string> CapabilityTokens(string normalizedLine, HashSet<string> ignored)
+    {
+        foreach (Match match in Regex.Matches(normalizedLine, @"\b[A-Z]{2,}[0-9]*\b"))
+        {
+            if (!ignored.Contains(match.Value))
+            {
+                yield return match.Value;
+            }
+        }
+
+        foreach (Match match in Regex.Matches(normalizedLine, "`([^`]+)`"))
+        {
+            var token = match.Groups[1].Value.Trim();
+            if (token.Length < 2 || token.Contains('/') || token.EndsWith(".cs") || token.EndsWith(".md")
+                || token.EndsWith(".json") || token.EndsWith(".tsv") || token.EndsWith(".txt")
+                || !Regex.IsMatch(token, @"^[A-Za-z][A-Za-z0-9_]*$") || ignored.Contains(token))
+            {
+                continue;
+            }
+
+            yield return token;
+        }
+    }
 
     private static JsonDocument Json(string root, string relativePath) =>
         JsonDocument.Parse(File.ReadAllText(Path.Combine(root, relativePath)));
