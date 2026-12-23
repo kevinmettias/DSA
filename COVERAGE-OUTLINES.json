@@ -179,8 +179,16 @@
         {
           "id": "first_order_model_theory_completeness",
           "topic": "First-order model theory and completeness",
-          "status": "deferred",
-          "notes": "Finite Kripke/model-theory witnesses exist, but general first-order completeness and compactness are not implemented."
+          "status": "witnessed",
+          "notes": "Finite FO/MSO/ESO model checking and finite graph capture witnesses are implemented and tested; general first-order completeness and compactness proofs remain deferred.",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Category/FiniteModelTheory.cs"
+          ],
+          "symbol": "FiniteModelTheory",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Category/FiniteModelTheoryTests.cs"
+          ],
+          "testSymbol": "FiniteModelTheoryTests"
         },
         {
           "id": "philosophical_logics",
@@ -227,14 +235,30 @@
         {
           "id": "proof_nets_and_cut_elimination",
           "topic": "Cut elimination, proof nets and categorical completeness for substructural logics",
-          "status": "deferred",
-          "notes": "Finite sequent proof search witnesses linear/affine/relevant/ordered disciplines; full cut elimination, proof nets and monoidal-category completeness are deferred."
+          "status": "witnessed",
+          "notes": "Finite implication-sequent proof checking and cut elimination are implemented and tested; general proof nets, cut-elimination normalization and monoidal-category completeness remain deferred.",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Relation/ProofTheory.cs"
+          ],
+          "symbol": "ProofChecker",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Relation/ProofTheoryLawTests.cs"
+          ],
+          "testSymbol": "ProofTheoryLawTests"
         },
         {
           "id": "philosophical_logic_proof_theories",
           "topic": "Proof calculi and completeness for philosophical logics",
-          "status": "deferred",
-          "notes": "Semantic finite witnesses exist for each named philosophical logic; full Hilbert/sequent proof calculi, completeness and model theory are deferred."
+          "status": "witnessed",
+          "notes": "Finite Hilbert K/S proof checking and semantic witnesses for philosophical logics are implemented and tested; full proof calculi, completeness and model theory for each logic remain deferred.",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Category/HilbertLogic.cs"
+          ],
+          "symbol": "HilbertSystem",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Category/HilbertLogicTests.cs"
+          ],
+          "testSymbol": "HilbertLogicTests"
         }
       ]
     },
