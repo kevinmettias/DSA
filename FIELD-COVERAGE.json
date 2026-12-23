@@ -585,6 +585,32 @@
         "DSAExperimentation.Tests/Domain/Science/Biology/BiologyTests.cs"
       ],
       "testSymbol": "BiologyTests"
+    },
+    {
+      "source": "Mathematical economics — the fixed-point and duality spines",
+      "status": "partial",
+      "notes": "Recorded mathematical-economics/statistics spine objective; existing equilibrium, microeconomics, information-geometry and inference witnesses cover parts, with crown-law gaps still open.",
+      "evidence": [
+        "DSAExperimentation/Domain/Mathematics/Relation/Preference/Microeconomics.cs"
+      ],
+      "symbol": "Microeconomics",
+      "tests": [
+        "DSAExperimentation.Tests/Domain/Mathematics/Relation/Preference/MicroeconomicsTests.cs"
+      ],
+      "testSymbol": "MicroeconomicsTests"
+    },
+    {
+      "source": "Mathematical statistics — the exponential-family and Fisher-metric spines",
+      "status": "partial",
+      "notes": "Recorded mathematical-economics/statistics spine objective; existing equilibrium, microeconomics, information-geometry and inference witnesses cover parts, with crown-law gaps still open.",
+      "evidence": [
+        "DSAExperimentation/Domain/Mathematics/Measure/InformationGeometry.cs"
+      ],
+      "symbol": "InformationGeometry",
+      "tests": [
+        "DSAExperimentation.Tests/Domain/Mathematics/Measure/InformationGeometryTests.cs"
+      ],
+      "testSymbol": "InformationGeometryTests"
     }
   ],
   "fields": [
