@@ -1566,19 +1566,25 @@
         },
         {
           "text": "Programme records",
-          "line": 173,
+          "line": 219,
           "anchor": "programme-records",
           "section": null
         },
         {
+          "text": "Programme item index",
+          "line": 231,
+          "anchor": "programme-item-index",
+          "section": null
+        },
+        {
           "text": "Closed history",
-          "line": 185,
+          "line": 378,
           "anchor": "closed-history",
           "section": null
         },
         {
           "text": "Closed item index",
-          "line": 200,
+          "line": 393,
           "anchor": "closed-item-index",
           "section": null
         }
@@ -1681,145 +1687,145 @@
         },
         {
           "text": "L12 continuous operation (owner, 2026-12-03)",
-          "line": 881,
+          "line": 1006,
           "anchor": "l12-continuous-operation-owner-2026-12-03",
           "section": null
         },
         {
           "text": "L12 owner queue",
-          "line": 912,
+          "line": 1037,
           "anchor": "l12-owner-queue",
           "section": null
         },
         {
           "text": "L12 recorded objectives (not yet specified or authorized)",
-          "line": 1473,
+          "line": 1598,
           "anchor": "l12-recorded-objectives-not-yet-specified-or-authorized",
           "section": null
         },
         {
           "text": "Testing",
-          "line": 2156,
+          "line": 2285,
           "anchor": "testing",
           "section": null
         },
         {
           "text": "The solution-tier waiver hid real gaps \u2014 FIXED",
-          "line": 2158,
+          "line": 2287,
           "anchor": "the-solution-tier-waiver-hid-real-gaps--fixed",
           "section": null
         },
         {
           "text": "P2 was half a rename job \u2014 DONE",
-          "line": 2191,
+          "line": 2320,
           "anchor": "p2-was-half-a-rename-job--done",
           "section": null
         },
         {
           "text": "The two test projects \u2014 DONE (\u0060b1939cc8\u0060)",
-          "line": 2200,
+          "line": 2329,
           "anchor": "the-two-test-projects--done-b1939cc8",
           "section": null
         },
         {
           "text": "Answer equality \u2014 DONE",
-          "line": 2205,
+          "line": 2334,
           "anchor": "answer-equality--done",
           "section": null
         },
         {
           "text": "List/tree builder copies \u2014 DONE",
-          "line": 2214,
+          "line": 2343,
           "anchor": "listtree-builder-copies--done",
           "section": null
         },
         {
           "text": "Redundant agreement theories \u2014 DONE (\u00605fdbd84c\u0060)",
-          "line": 2227,
+          "line": 2356,
           "anchor": "redundant-agreement-theories--done-5fdbd84c",
           "section": null
         },
         {
           "text": "Architecture tests \u2014 DONE (\u0060cd71ef9e\u0060)",
-          "line": 2232,
+          "line": 2361,
           "anchor": "architecture-tests--done-cd71ef9e",
           "section": null
         },
         {
           "text": "Benchmarking",
-          "line": 2242,
+          "line": 2371,
           "anchor": "benchmarking",
           "section": null
         },
         {
           "text": "Arms return the full answer \u2014 DONE",
-          "line": 2244,
+          "line": 2373,
           "anchor": "arms-return-the-full-answer--done",
           "section": null
         },
         {
           "text": "Measured code is tested code \u2014 DONE",
-          "line": 2277,
+          "line": 2406,
           "anchor": "measured-code-is-tested-code--done",
           "section": null
         },
         {
           "text": "Sizes that can show scaling \u2014 DONE where the problem leaves room",
-          "line": 2284,
+          "line": 2413,
           "anchor": "sizes-that-can-show-scaling--done-where-the-problem-leaves-room",
           "section": null
         },
         {
           "text": "Tiny examples and timed rebuilds \u2014 DONE",
-          "line": 2339,
+          "line": 2468,
           "anchor": "tiny-examples-and-timed-rebuilds--done",
           "section": null
         },
         {
           "text": "Every benchmark inside LeetCode\u0027s constraints \u2014 DONE",
-          "line": 2361,
+          "line": 2490,
           "anchor": "every-benchmark-inside-leetcodes-constraints--done",
           "section": null
         },
         {
           "text": "Shared generators \u2014 DONE",
-          "line": 2394,
+          "line": 2523,
           "anchor": "shared-generators--done",
           "section": null
         },
         {
           "text": "Registry harness \u2014 RETIRED (\u0060527a541d\u0060), resolving P1",
-          "line": 2403,
+          "line": 2532,
           "anchor": "registry-harness--retired-527a541d-resolving-p1",
           "section": null
         },
         {
           "text": "Categories \u2014 DONE (\u006067f48363\u0060)",
-          "line": 2409,
+          "line": 2538,
           "anchor": "categories--done-67f48363",
           "section": null
         },
         {
           "text": "Per-class boilerplate \u2014 DONE (\u0060da0c03f5\u0060)",
-          "line": 2414,
+          "line": 2543,
           "anchor": "per-class-boilerplate--done-da0c03f5",
           "section": null
         },
         {
           "text": "Found along the way",
-          "line": 2421,
+          "line": 2550,
           "anchor": "found-along-the-way",
           "section": null
         },
         {
           "text": "Earlier items",
-          "line": 2571,
+          "line": 2700,
           "anchor": "earlier-items",
           "section": null
         },
         {
           "text": "What is healthy",
-          "line": 2610,
+          "line": 2739,
           "anchor": "what-is-healthy",
           "section": null
         }
@@ -6292,7 +6298,7 @@
     },
     {
       "id": "N15",
-      "label": "No check requires a capability witness to be a struct \u2014 the zero-cost rule (requested 2026-12-22).",
+      "label": "No check requires a value witness to be a struct \u2014 the zero-cost rule (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
       "line": 610
     },
@@ -6328,7 +6334,7 @@
     },
     {
       "id": "N21",
-      "label": "No check ties a declared strategy-surface dimension to a Capability contract (requested 2026-12-22).",
+      "label": "No check ties a declared strategy-surface dimension to a value-witness contract (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
       "line": 644
     },
@@ -6346,7 +6352,7 @@
     },
     {
       "id": "N24",
-      "label": "No check forbids composing an Object contract into a generic structure \u2014 the hybrid\u0027s reverse (requested\r\n  2026-12-22).",
+      "label": "No check forbids composing a reference-object contract into a generic structure \u2014 the hybrid\u0027s reverse (requested\r\n  2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
       "line": 660
     },
@@ -6364,7 +6370,7 @@
     },
     {
       "id": "N27",
-      "label": "No check requires a Capability type parameter to be constrained as a struct \u2014 the precise zero-cost rule\r\n  (requested 2026-12-22).",
+      "label": "No check requires a value-witness type parameter to be constrained as a struct \u2014 the precise zero-cost rule\r\n  (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
       "line": 676
     },
@@ -6549,28 +6555,1140 @@
       "line": 867
     },
     {
+      "id": "N58",
+      "label": "No check requires a benchmark result to be a distribution, not a single number (requested 2026-12-22).",
+      "path": "IMPROVEMENT-WORKLIST.md",
+      "line": 876
+    },
+    {
+      "id": "N59",
+      "label": "No check requires statistical significance or effect size (requested 2026-12-22).",
+      "path": "IMPROVEMENT-WORKLIST.md",
+      "line": 880
+    },
+    {
+      "id": "N60",
+      "label": "No check requires strategy-swap benchmarks to share one workload (requested 2026-12-22).",
+      "path": "IMPROVEMENT-WORKLIST.md",
+      "line": 883
+    },
+    {
+      "id": "N61",
+      "label": "No check requires an optimization claim to cite benchmark evidence (requested 2026-12-22).",
+      "path": "IMPROVEMENT-WORKLIST.md",
+      "line": 886
+    },
+    {
+      "id": "N62",
+      "label": "No check requires benchmark metadata and environment to be recorded (requested 2026-12-22).",
+      "path": "IMPROVEMENT-WORKLIST.md",
+      "line": 889
+    },
+    {
+      "id": "N63",
+      "label": "No check requires a benchmark decision record to record supersession (requested 2026-12-22).",
+      "path": "IMPROVEMENT-WORKLIST.md",
+      "line": 892
+    },
+    {
+      "id": "N64",
+      "label": "No check requires a decision record\u0027s required fields (requested 2026-12-22).",
+      "path": "IMPROVEMENT-WORKLIST.md",
+      "line": 895
+    },
+    {
+      "id": "N65",
+      "label": "No check requires real alternatives to be recorded (requested 2026-12-22).",
+      "path": "IMPROVEMENT-WORKLIST.md",
+      "line": 898
+    },
+    {
+      "id": "N66",
+      "label": "No check requires history-that-constrains to be recorded (requested 2026-12-22).",
+      "path": "IMPROVEMENT-WORKLIST.md",
+      "line": 900
+    },
+    {
+      "id": "N67",
+      "label": "No check forbids context-free edits (requested 2026-12-22).",
+      "path": "IMPROVEMENT-WORKLIST.md",
+      "line": 903
+    },
+    {
+      "id": "N68",
+      "label": "No check requires rationale depth (requested 2026-12-22).",
+      "path": "IMPROVEMENT-WORKLIST.md",
+      "line": 906
+    },
+    {
+      "id": "N69",
+      "label": "No check requires a law suite\u0027s kill-rate to be measured (requested 2026-12-22).",
+      "path": "IMPROVEMENT-WORKLIST.md",
+      "line": 908
+    },
+    {
+      "id": "N70",
+      "label": "No check requires a surviving mutant to become a focused test (requested 2026-12-22).",
+      "path": "IMPROVEMENT-WORKLIST.md",
+      "line": 911
+    },
+    {
+      "id": "N71",
+      "label": "No check requires tests to be order-independent (requested 2026-12-22).",
+      "path": "IMPROVEMENT-WORKLIST.md",
+      "line": 914
+    },
+    {
+      "id": "N72",
+      "label": "No check requires reproducible failures (requested 2026-12-22).",
+      "path": "IMPROVEMENT-WORKLIST.md",
+      "line": 916
+    },
+    {
+      "id": "N73",
+      "label": "No check requires a unit test per logic unit (requested 2026-12-22).",
+      "path": "IMPROVEMENT-WORKLIST.md",
+      "line": 919
+    },
+    {
+      "id": "N74",
+      "label": "No check requires structure checks to carry regression tests (requested 2026-12-22).",
+      "path": "IMPROVEMENT-WORKLIST.md",
+      "line": 922
+    },
+    {
+      "id": "N75",
+      "label": "No check requires a duration or ordering from a monotonic clock (requested 2026-12-22).",
+      "path": "IMPROVEMENT-WORKLIST.md",
+      "line": 925
+    },
+    {
+      "id": "N76",
+      "label": "No check requires reproducibility-path randomness to be seeded and owned (requested 2026-12-22).",
+      "path": "IMPROVEMENT-WORKLIST.md",
+      "line": 928
+    },
+    {
+      "id": "N77",
+      "label": "No check requires a serialized format to be a versioned contract (requested 2026-12-22).",
+      "path": "IMPROVEMENT-WORKLIST.md",
+      "line": 931
+    },
+    {
+      "id": "N78",
+      "label": "No check requires unknown fields to survive decode\u2192reencode (requested 2026-12-22).",
+      "path": "IMPROVEMENT-WORKLIST.md",
+      "line": 934
+    },
+    {
+      "id": "N79",
+      "label": "No check forbids single-metric decisions (requested 2026-12-22).",
+      "path": "IMPROVEMENT-WORKLIST.md",
+      "line": 937
+    },
+    {
+      "id": "N80",
+      "label": "No check requires crossovers to be identified (requested 2026-12-22).",
+      "path": "IMPROVEMENT-WORKLIST.md",
+      "line": 939
+    },
+    {
+      "id": "N81",
+      "label": "No check requires a default selection to cite its benchmark (requested 2026-12-22).",
+      "path": "IMPROVEMENT-WORKLIST.md",
+      "line": 941
+    },
+    {
+      "id": "N82",
+      "label": "No check requires measuring before optimizing (requested 2026-12-22).",
+      "path": "IMPROVEMENT-WORKLIST.md",
+      "line": 944
+    },
+    {
+      "id": "N83",
+      "label": "No check requires benchmarks to be registered (requested 2026-12-22).",
+      "path": "IMPROVEMENT-WORKLIST.md",
+      "line": 947
+    },
+    {
+      "id": "N84",
+      "label": "No check forbids asymmetric reporting (requested 2026-12-22).",
+      "path": "IMPROVEMENT-WORKLIST.md",
+      "line": 950
+    },
+    {
+      "id": "N85",
+      "label": "No check requires adversarial and boundary workloads (requested 2026-12-22).",
+      "path": "IMPROVEMENT-WORKLIST.md",
+      "line": 952
+    },
+    {
+      "id": "N86",
+      "label": "No check requires regime sweeps (requested 2026-12-22).",
+      "path": "IMPROVEMENT-WORKLIST.md",
+      "line": 955
+    },
+    {
+      "id": "N87",
+      "label": "No check requires outliers to be reported (requested 2026-12-22).",
+      "path": "IMPROVEMENT-WORKLIST.md",
+      "line": 958
+    },
+    {
+      "id": "N88",
+      "label": "No check requires per-configuration baselines (requested 2026-12-22).",
+      "path": "IMPROVEMENT-WORKLIST.md",
+      "line": 961
+    },
+    {
+      "id": "N89",
+      "label": "No check forbids cross-test shared mutable state (requested 2026-12-22).",
+      "path": "IMPROVEMENT-WORKLIST.md",
+      "line": 964
+    },
+    {
+      "id": "N90",
+      "label": "No check requires state-determinism tests (requested 2026-12-22).",
+      "path": "IMPROVEMENT-WORKLIST.md",
+      "line": 966
+    },
+    {
+      "id": "N91",
+      "label": "No check requires an integration suite per surface (requested 2026-12-22).",
+      "path": "IMPROVEMENT-WORKLIST.md",
+      "line": 968
+    },
+    {
+      "id": "N92",
+      "label": "No check lets fuzzing substitute for focused tests (requested 2026-12-22).",
+      "path": "IMPROVEMENT-WORKLIST.md",
+      "line": 970
+    },
+    {
+      "id": "N93",
+      "label": "No check requires tests for pure-data units (requested 2026-12-22).",
+      "path": "IMPROVEMENT-WORKLIST.md",
+      "line": 973
+    },
+    {
+      "id": "N94",
+      "label": "No check requires adversarial input testing (requested 2026-12-22).",
+      "path": "IMPROVEMENT-WORKLIST.md",
+      "line": 975
+    },
+    {
+      "id": "N95",
+      "label": "No check requires file-level rationale (requested 2026-12-22).",
+      "path": "IMPROVEMENT-WORKLIST.md",
+      "line": 977
+    },
+    {
+      "id": "N96",
+      "label": "No check requires explicit inapplicability (requested 2026-12-22).",
+      "path": "IMPROVEMENT-WORKLIST.md",
+      "line": 980
+    },
+    {
+      "id": "N97",
+      "label": "No check requires hot-path risk escalation (requested 2026-12-22).",
+      "path": "IMPROVEMENT-WORKLIST.md",
+      "line": 982
+    },
+    {
+      "id": "N98",
+      "label": "No check lets a declared data contract drift (requested 2026-12-22).",
+      "path": "IMPROVEMENT-WORKLIST.md",
+      "line": 984
+    },
+    {
+      "id": "N99",
+      "label": "No check lets a failure cross as success (requested 2026-12-22).",
+      "path": "IMPROVEMENT-WORKLIST.md",
+      "line": 986
+    },
+    {
+      "id": "N100",
+      "label": "No check lets a boundary payload over-carry (requested 2026-12-22).",
+      "path": "IMPROVEMENT-WORKLIST.md",
+      "line": 988
+    },
+    {
+      "id": "N101",
+      "label": "No check lets a serialized collection cross bare (requested 2026-12-22).",
+      "path": "IMPROVEMENT-WORKLIST.md",
+      "line": 991
+    },
+    {
+      "id": "N102",
+      "label": "No check lets an at-least-once effect hide its guarantee (requested 2026-12-22).",
+      "path": "IMPROVEMENT-WORKLIST.md",
+      "line": 994
+    },
+    {
+      "id": "N103",
+      "label": "No check lets stable output derive from unordered iteration (requested 2026-12-22).",
+      "path": "IMPROVEMENT-WORKLIST.md",
+      "line": 997
+    },
+    {
       "id": "D15",
       "label": "\u2014 retire free mutation from the binary and rooted tree nodes?",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 935
+      "line": 1060
     },
     {
       "id": "P2",
       "label": "8a\u0027s \u0060OutOfBounds\u0060 migration: 301 promise types, or one harness-applied bounds promise?",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 960
+      "line": 1085
     },
     {
       "id": "P2",
       "label": "8b\u0027s \u0060NotOfDeclaredType\u0060 cases cannot be carried by a typed promise \u2014 drop them, or widen\r\n  the promise mechanism?",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 977
+      "line": 1102
     },
     {
       "id": "D35",
       "label": "\u2014 how does a child-slot view over a dense value vertex state an empty slot, and may\r\n  \u0060IChildSlots\u0060 change?",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 1009
+      "line": 1134
+    }
+  ],
+  "programmeItems": [
+    {
+      "id": "P5.0",
+      "label": "Prerequisites \u2014 ANSWERED 2026-12-10 by the owner.",
+      "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
+      "line": 38
+    },
+    {
+      "id": "P5.1",
+      "label": "Configuration declarations \u2014 BUILT 2026-12-14",
+      "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
+      "line": 64
+    },
+    {
+      "id": "P5.2",
+      "label": "Law configurations generated \u2014 BUILT 2026-12-14",
+      "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
+      "line": 87
+    },
+    {
+      "id": "P5.3",
+      "label": "Strategy-swap arms generated \u2014 BUILT 2026-12-18 (A/A pending)",
+      "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
+      "line": 102
+    },
+    {
+      "id": "P5.4",
+      "label": "Status and coverage exported \u2014 BUILT 2026-12-18",
+      "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
+      "line": 122
+    },
+    {
+      "id": "P5.5",
+      "label": "The registration law for the library \u2014 BUILT 2026-12-18.",
+      "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
+      "line": 141
+    },
+    {
+      "id": "P5.6",
+      "label": "Core DSA families declared \u2014 BUILT 2026-12-18",
+      "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
+      "line": 156
+    },
+    {
+      "id": "O1",
+      "label": "Fold \u0060IIndexedSequence\u0060 into \u0060IMutableRandomAccessSequence\u0060 \u2014 DONE (2026-12-06).",
+      "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
+      "line": 288
+    },
+    {
+      "id": "O2",
+      "label": "\u0060BipartiteCheck\u0060 and \u0060TopologicalSort\u0060 on the successor chain \u2014 DONE (2026-12-06).",
+      "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
+      "line": 302
+    },
+    {
+      "id": "O3",
+      "label": "\u0060IFoldEvaluationStrategy\u0060 on the successor chain \u2014 DONE (2026-12-06).",
+      "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
+      "line": 316
+    },
+    {
+      "id": "O4",
+      "label": "\u0060represents\u0060 in the concept index \u2014 DONE (2026-12-06), by the owner\u0027s second answer.",
+      "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
+      "line": 332
+    },
+    {
+      "id": "O5",
+      "label": "Measure the static adapters \u2014 RECORDED (2026-12-06) for the next measurement pass.",
+      "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
+      "line": 348
+    },
+    {
+      "id": "O6",
+      "label": "Move the eight graph algorithms to the tier they require \u2014 DONE (2026-12-06).",
+      "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
+      "line": 353
+    },
+    {
+      "id": "O7",
+      "label": "The constraint-placement test \u2014 DONE (2026-12-06).",
+      "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
+      "line": 376
+    },
+    {
+      "id": "O8",
+      "label": "Fold strategies over value vertices \u2014 DONE (2026-12-06).",
+      "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
+      "line": 383
+    },
+    {
+      "id": "O9",
+      "label": "One walk over the vertical slices \u2014 DONE (2026-12-06).",
+      "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
+      "line": 412
+    },
+    {
+      "id": "O10",
+      "label": "The exact-cover contracts, documented \u2014 DONE (2026-12-06).",
+      "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
+      "line": 440
+    },
+    {
+      "id": "O11",
+      "label": "Complexity records for the curated vertical slices \u2014 DONE (2026-12-06).",
+      "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
+      "line": 452
+    },
+    {
+      "id": "P2.8f",
+      "label": "Keep each excluded dataset case\u0027s source record and reason \u2014 SPECIFIED (2026-12-06), DEFERRED\r\n  with the LeetCode tiers by the 2026-12-04 directive.",
+      "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
+      "line": 478
+    },
+    {
+      "id": "RQ1",
+      "label": "Position.",
+      "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
+      "line": 563
+    },
+    {
+      "id": "RQ2",
+      "label": "Configuration.",
+      "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
+      "line": 567
+    },
+    {
+      "id": "RQ3",
+      "label": "Representation.",
+      "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
+      "line": 570
+    },
+    {
+      "id": "RQ4",
+      "label": "Occupancy.",
+      "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
+      "line": 572
+    },
+    {
+      "id": "RQ5",
+      "label": "Labeling.",
+      "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
+      "line": 575
+    },
+    {
+      "id": "RQ6",
+      "label": "Direction.",
+      "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
+      "line": 577
+    },
+    {
+      "id": "RQ7",
+      "label": "Mutation.",
+      "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
+      "line": 579
+    },
+    {
+      "id": "AR1",
+      "label": "The arity record.",
+      "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
+      "line": 583
+    },
+    {
+      "id": "AR2",
+      "label": "Candidate reuse, judged one at a time against evidence.",
+      "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
+      "line": 587
+    },
+    {
+      "id": "AR3",
+      "label": "Measurement.",
+      "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
+      "line": 593
+    },
+    {
+      "id": "AR4",
+      "label": "The decision record.",
+      "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
+      "line": 595
+    },
+    {
+      "id": "AR1",
+      "label": "The arity record \u2014 DONE (2026-12-06).",
+      "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
+      "line": 631
+    },
+    {
+      "id": "AR2.1",
+      "label": "The d-ary heap\u0027s implicit successor topology \u2014 DONE (2026-12-06), approved by the owner\r\n  the same day with further tests.",
+      "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
+      "line": 640
+    },
+    {
+      "id": "AR2.2",
+      "label": "General positional access \u2014 INVESTIGATED (2026-12-06), recorded for the owner\u0027s review.",
+      "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
+      "line": 704
+    },
+    {
+      "id": "AR2.3",
+      "label": "The binary slot contract made explicit \u2014 SPECIFIED (2026-12-06) for the owner\u0027s review.",
+      "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
+      "line": 773
+    },
+    {
+      "id": "AR2.4",
+      "label": "The quad tree\u0027s topology witness \u2014 SPECIFIED (2026-12-06) for the owner\u0027s review.",
+      "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
+      "line": 820
+    },
+    {
+      "id": "RQ6",
+      "label": "The parent direction, surveyed against \u0060IParentStep\u0060 (2026-12-07, round 7; read-only).",
+      "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
+      "line": 897
+    },
+    {
+      "id": "RQ5",
+      "label": "Labeled transitions, surveyed (2026-12-07, round 7; read-only).",
+      "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
+      "line": 938
+    },
+    {
+      "id": "RQ3",
+      "label": "The mask compaction, surveyed (2026-12-07, round 7; read-only).",
+      "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
+      "line": 976
+    },
+    {
+      "id": "C1",
+      "label": "Resumable access and cursors (program B; authorized 2026-12-07).",
+      "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
+      "line": 1717
+    },
+    {
+      "id": "C2",
+      "label": "Bounded execution for recursive algorithms (program C; specification authorized\r\n  2026-12-07).",
+      "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
+      "line": 1747
+    },
+    {
+      "id": "B2",
+      "label": "Identity and addressing (program B, the owner\u0027s development order item 02; 2026-12-07).",
+      "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
+      "line": 1780
+    },
+    {
+      "id": "B3",
+      "label": "Storage and views (program B, the owner\u0027s development order item 03; 2026-12-07).",
+      "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
+      "line": 1813
+    },
+    {
+      "id": "B4",
+      "label": "General property storage through non-graph consumers (program B, item 04; 2026-12-07).",
+      "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
+      "line": 1836
+    },
+    {
+      "id": "B6",
+      "label": "Associative and ordered structures (program B, item 06; 2026-12-07; survey).",
+      "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
+      "line": 1856
+    },
+    {
+      "id": "S1",
+      "label": "The inventory (read-only; started 2026-12-08).",
+      "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
+      "line": 1907
+    },
+    {
+      "id": "S1",
+      "label": "findings (2026-12-08; four read-only surveys, their key claims spot-checked).",
+      "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
+      "line": 1911
+    },
+    {
+      "id": "S2",
+      "label": "The heap family\u0027s frontier (next; \u00A721.10\u0027s worked example).",
+      "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
+      "line": 1982
+    },
+    {
+      "id": "T1",
+      "label": "The reframe, recorded (no code).",
+      "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
+      "line": 2690
+    },
+    {
+      "id": "T2",
+      "label": "\u0060ITrySuccessor\u0060, the functional-successor capability.",
+      "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
+      "line": 2702
+    },
+    {
+      "id": "T3",
+      "label": "The walk family on \u0060ITrySuccessor\u0060.",
+      "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
+      "line": 2718
+    },
+    {
+      "id": "T4",
+      "label": "Layout consequences: the concept index, no folder renames.",
+      "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
+      "line": 2731
+    },
+    {
+      "id": "T5",
+      "label": "Verify and measure.",
+      "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
+      "line": 2742
+    },
+    {
+      "id": "U1",
+      "label": "The ring, field and module lattice.",
+      "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
+      "line": 2768
+    },
+    {
+      "id": "U2",
+      "label": "Lattices and order-theoretic algebra.",
+      "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
+      "line": 2786
+    },
+    {
+      "id": "U3",
+      "label": "The categorical core.",
+      "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
+      "line": 2798
+    },
+    {
+      "id": "U4",
+      "label": "Homological algebra over the module lattice.",
+      "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
+      "line": 2814
+    },
+    {
+      "id": "U5",
+      "label": "Error-correcting codes and entropy.",
+      "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
+      "line": 2828
+    },
+    {
+      "id": "U6",
+      "label": "Discrete probability and Markov chains.",
+      "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
+      "line": 2840
+    },
+    {
+      "id": "U7",
+      "label": "Finite Fourier and characters.",
+      "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
+      "line": 2851
+    },
+    {
+      "id": "U8",
+      "label": "Unified order theory.",
+      "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
+      "line": 2861
+    },
+    {
+      "id": "U9",
+      "label": "Complete lattices and least fixed points.",
+      "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
+      "line": 2875
+    },
+    {
+      "id": "U10",
+      "label": "Polynomial rings and factorization.",
+      "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
+      "line": 2888
+    },
+    {
+      "id": "U11",
+      "label": "Dirichlet convolution as a ring.",
+      "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
+      "line": 2902
+    },
+    {
+      "id": "U12",
+      "label": "Lie algebras.",
+      "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
+      "line": 2912
+    },
+    {
+      "id": "U13",
+      "label": "Matrix Lie groups and the Lie correspondence.",
+      "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
+      "line": 2924
+    },
+    {
+      "id": "U14",
+      "label": "The graph Laplacian and spectral graph theory.",
+      "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
+      "line": 2935
+    },
+    {
+      "id": "U15",
+      "label": "Martingales and optional stopping.",
+      "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
+      "line": 2945
+    },
+    {
+      "id": "U16",
+      "label": "The Grothendieck group and group completion.",
+      "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
+      "line": 2956
+    },
+    {
+      "id": "U17",
+      "label": "The group algebra and the Wedderburn decomposition.",
+      "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
+      "line": 2967
+    },
+    {
+      "id": "U18",
+      "label": "The Cayley graph and geometric group theory\u0027s finite core.",
+      "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
+      "line": 2979
+    },
+    {
+      "id": "U19",
+      "label": "Clifford algebras and quadratic forms.",
+      "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
+      "line": 2989
+    },
+    {
+      "id": "U20",
+      "label": "Information geometry\u0027s finite core and the information inequalities.",
+      "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
+      "line": 3000
+    },
+    {
+      "id": "U21",
+      "label": "Convex analysis and linear programming.",
+      "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
+      "line": 3012
+    },
+    {
+      "id": "U22",
+      "label": "Mathematical statistics: experiments, estimation and admissibility.",
+      "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
+      "line": 3025
+    },
+    {
+      "id": "U23",
+      "label": "Classical game theory: normal-form games, Nash equilibrium, and the minimax theorem.",
+      "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
+      "line": 3036
+    },
+    {
+      "id": "U24",
+      "label": "Formal microeconomics: preferences, choice, and general equilibrium.",
+      "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
+      "line": 3048
+    },
+    {
+      "id": "U25",
+      "label": "Algebraic automata theory: Kleene algebra, regular languages, and the Myhill\u2013Nerode\r\n  correspondence.",
+      "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
+      "line": 3060
+    },
+    {
+      "id": "U26",
+      "label": "Computability theory: Turing machines and the recursion theorem.",
+      "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
+      "line": 3075
+    },
+    {
+      "id": "U27",
+      "label": "Computational complexity: reductions, NP-completeness, and the class hierarchy.",
+      "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
+      "line": 3089
+    },
+    {
+      "id": "U28",
+      "label": "Algebraic and combinatorial geometry: affine, projective, symplectic, and incidence structures.",
+      "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
+      "line": 3100
+    },
+    {
+      "id": "U29",
+      "label": "Computational and discrete geometry: Voronoi/Delaunay, polytopes, and lattices.",
+      "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
+      "line": 3113
+    },
+    {
+      "id": "U30",
+      "label": "The homotopy-theoretic shadow: h-levels, \u03C0\u2080, \u03C0\u2081.",
+      "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
+      "line": 3125
+    },
+    {
+      "id": "U31",
+      "label": "Algebraic logic: relation algebras, cylindric algebras, and the Lindenbaum\u2013Tarski construction.",
+      "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
+      "line": 3138
+    },
+    {
+      "id": "U32",
+      "label": "Model theory: finite structures, satisfaction, and quantifier elimination.",
+      "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
+      "line": 3150
+    },
+    {
+      "id": "U33",
+      "label": "Proof theory: proof systems, cut elimination, and normalization.",
+      "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
+      "line": 3162
+    },
+    {
+      "id": "U34",
+      "label": "Ordinal notation systems.",
+      "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
+      "line": 3174
+    },
+    {
+      "id": "U35",
+      "label": "Provability logic: GL, L\u00F6b\u0027s axiom, and the fixed-point lemma.",
+      "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
+      "line": 3185
+    },
+    {
+      "id": "U36",
+      "label": "Lawvere theories.",
+      "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
+      "line": 3196
+    },
+    {
+      "id": "U37",
+      "label": "Fuzzy sets and many-valued logic.",
+      "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
+      "line": 3206
+    },
+    {
+      "id": "U38",
+      "label": "Forcing and Boolean-valued models.",
+      "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
+      "line": 3216
+    },
+    {
+      "id": "U39",
+      "label": "Finite measure spaces.",
+      "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
+      "line": 3226
+    },
+    {
+      "id": "U40",
+      "label": "Combinatorial species, cycle indices and generating functions.",
+      "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
+      "line": 3236
+    },
+    {
+      "id": "U41",
+      "label": "Finite simplicial complexes and simplicial homology.",
+      "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
+      "line": 3249
+    },
+    {
+      "id": "U42",
+      "label": "Monads and finite-set monoidal category laws.",
+      "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
+      "line": 3264
+    },
+    {
+      "id": "U43",
+      "label": "Quadratic ideals and binary quadratic form class numbers.",
+      "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
+      "line": 3276
+    },
+    {
+      "id": "U44",
+      "label": "Elliptic curves over finite fields.",
+      "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
+      "line": 3292
+    },
+    {
+      "id": "U45",
+      "label": "The dg-algebra and the derived functors Tor/Ext.",
+      "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
+      "line": 3332
+    },
+    {
+      "id": "U46",
+      "label": "The operad and algebras over it.",
+      "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
+      "line": 3348
+    },
+    {
+      "id": "U47",
+      "label": "The simplicial set and the nerve.",
+      "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
+      "line": 3360
+    },
+    {
+      "id": "U48",
+      "label": "The minimal model.",
+      "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
+      "line": 3372
+    },
+    {
+      "id": "U49",
+      "label": "The persistence barcode and the discrete Morse matching.",
+      "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
+      "line": 3383
+    },
+    {
+      "id": "U50",
+      "label": "The tangent complex and Hochschild cohomology.",
+      "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
+      "line": 3396
+    },
+    {
+      "id": "U51",
+      "label": "Riemannian geometry \u2014 the metric, Levi-Civita connection and curvature as laws.",
+      "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
+      "line": 3407
+    },
+    {
+      "id": "U52",
+      "label": "Fundamental physics as witnesses of the lattice \u2014 QM, GR, EM and the standard model.",
+      "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
+      "line": 3426
+    },
+    {
+      "id": "U53",
+      "label": "Matroids and the background-free core of geometry.",
+      "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
+      "line": 3456
+    },
+    {
+      "id": "U54",
+      "label": "The boundary of geometry and topology \u2014 sheaves, locales, Finsler/conformal, and SDG.",
+      "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
+      "line": 3481
+    },
+    {
+      "id": "U55",
+      "label": "Up-to-homotopy algebra \u2014 A\u221E/L\u221E, enriched categories, Morita, and TQFTs.",
+      "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
+      "line": 3505
+    },
+    {
+      "id": "U56",
+      "label": "Higher dimensional algebra \u2014 2-categories, bicategories, and double categories.",
+      "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
+      "line": 3528
+    },
+    {
+      "id": "V1",
+      "label": "The multiplicative role is missing from the algebra lattice.",
+      "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
+      "line": 3639
+    },
+    {
+      "id": "V2",
+      "label": "The mathematics contract/engine split across \u0060Domain/Mathematics/\u0060 and \u0060Algorithms/\u0060 is the\r\n  flaky boundary the review named.",
+      "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
+      "line": 3645
+    },
+    {
+      "id": "V3",
+      "label": "The architecture guards do not state the rule.",
+      "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
+      "line": 3653
+    },
+    {
+      "id": "V1",
+      "label": "Multiplicative role adapters over the ring/field lattice.",
+      "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
+      "line": 3659
+    },
+    {
+      "id": "V2",
+      "label": "The mathematics contract/engine boundary \u2014 ruled (owner, 2026-12-22): the hybrid.",
+      "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
+      "line": 3674
+    },
+    {
+      "id": "V3",
+      "label": "Generalize the layout guards to state the rule.",
+      "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
+      "line": 3698
+    },
+    {
+      "id": "V4",
+      "label": "Execute the boundary: the structural tree.",
+      "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
+      "line": 3710
+    },
+    {
+      "id": "W1",
+      "label": "Max-flow, min-cut and matching.",
+      "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
+      "line": 3944
+    },
+    {
+      "id": "W2",
+      "label": "Probabilistic membership, cardinality, frequency and quantiles.",
+      "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
+      "line": 3961
+    },
+    {
+      "id": "W3",
+      "label": "Persistent, structural-sharing structures.",
+      "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
+      "line": 3979
+    },
+    {
+      "id": "W4",
+      "label": "Approximation and combinatorial optimization.",
+      "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
+      "line": 3991
+    },
+    {
+      "id": "W5",
+      "label": "Online algorithms and competitive analysis.",
+      "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
+      "line": 4006
+    },
+    {
+      "id": "W6",
+      "label": "The classic structure gaps.",
+      "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
+      "line": 4020
+    },
+    {
+      "id": "W7",
+      "label": "The classic algorithm gaps.",
+      "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
+      "line": 4036
+    },
+    {
+      "id": "W8",
+      "label": "Small sharp additions.",
+      "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
+      "line": 4048
+    },
+    {
+      "id": "W9",
+      "label": "The shortest-path and spanning-tree strategy surfaces.",
+      "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
+      "line": 4067
+    },
+    {
+      "id": "W10",
+      "label": "Allocation and storage primitives \u2014 buddy allocator, segregated free lists, slot map.",
+      "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
+      "line": 4087
+    },
+    {
+      "id": "W11",
+      "label": "Deferred pending an owner decision \u2014 the concurrency wing and cache eviction.",
+      "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
+      "line": 4103
+    },
+    {
+      "id": "W12",
+      "label": "Deferred pending an owner decision \u2014 the numerical-analysis wing.",
+      "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
+      "line": 4118
+    },
+    {
+      "id": "W13",
+      "label": "Symbolic logic \u2014 terms, unification, term rewriting, and SAT solving.",
+      "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
+      "line": 4134
+    },
+    {
+      "id": "W14",
+      "label": "Mechanisms: derived state \u2014 deterministic replay and change propagation.",
+      "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
+      "line": 4153
+    },
+    {
+      "id": "W15",
+      "label": "Storage-engine fundamentals: the log, the LSM tree, and columnar component storage.",
+      "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
+      "line": 4172
+    },
+    {
+      "id": "W16",
+      "label": "Convex collision geometry \u2014 GJK, EPA, MPR, and sweep-and-prune.",
+      "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
+      "line": 4193
+    },
+    {
+      "id": "W17",
+      "label": "Reclamation: mark-sweep, reference counting, and generational collection.",
+      "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
+      "line": 4211
+    },
+    {
+      "id": "W18",
+      "label": "Bioinformatics structures: the Burrows\u2013Wheeler transform and FM-index, and de Bruijn assembly.",
+      "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
+      "line": 4230
+    },
+    {
+      "id": "W19",
+      "label": "Information-theory engines: Huffman, arithmetic coding, and LZW.",
+      "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
+      "line": 4249
+    },
+    {
+      "id": "W20",
+      "label": "Compilers and OS: SSA/dominators, dataflow, disk scheduling, and deadlock detection.",
+      "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
+      "line": 4275
+    },
+    {
+      "id": "W21",
+      "label": "Networking: consistent hashing, CRC, CIDR addressing, and sliding-window protocols.",
+      "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
+      "line": 4297
+    },
+    {
+      "id": "W22",
+      "label": "Databases: join algorithms, MVCC, serializability, and join ordering.",
+      "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
+      "line": 4318
+    },
+    {
+      "id": "W23",
+      "label": "Data engineering: external merge sort, columnar encodings, stream windowing, and roaring bitmaps.",
+      "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
+      "line": 4338
+    },
+    {
+      "id": "W24",
+      "label": "Curve and surface mathematics \u2014 B\u00E9zier/de Casteljau, B-splines, barycentric coordinates, and implicit surfaces.",
+      "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
+      "line": 4360
     }
   ],
   "historicalItems": [

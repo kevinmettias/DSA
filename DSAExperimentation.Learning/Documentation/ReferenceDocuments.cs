@@ -322,6 +322,14 @@ internal static class ReferenceDocuments
             AppendHeading(text, "IMPROVEMENT-WORKLIST-PROGRAM.md", heading, line);
         }
 
+        text.Append('\n').Append("## Programme item index").Append('\n').Append('\n');
+
+        foreach (var item in ItemsIn(root, "IMPROVEMENT-WORKLIST-PROGRAM.md"))
+        {
+            text.Append("- **").Append(item.Id).Append("** — ").Append(item.Label).Append(" (line ")
+                .Append(item.Line).Append(')').Append('\n');
+        }
+
         text.Append('\n').Append("## Closed history").Append('\n').Append('\n');
 
         foreach (var (heading, line) in HeadingsIn(root, "IMPROVEMENT-WORKLIST-HISTORY.md"))
@@ -496,6 +504,8 @@ internal static class ReferenceDocuments
                 .ThenBy(section => section.Line)],
             ActiveItems: [.. ItemsIn(root, "IMPROVEMENT-WORKLIST.md").Select(item => new WorklistItemEntry(
                 item.Id, item.Label, "IMPROVEMENT-WORKLIST.md", item.Line))],
+            ProgrammeItems: [.. ItemsIn(root, "IMPROVEMENT-WORKLIST-PROGRAM.md").Select(item => new WorklistItemEntry(
+                item.Id, item.Label, "IMPROVEMENT-WORKLIST-PROGRAM.md", item.Line))],
             HistoricalItems: [.. ItemsIn(root, "IMPROVEMENT-WORKLIST-HISTORY.md").Select(item => new WorklistItemEntry(
                 item.Id, item.Label, "IMPROVEMENT-WORKLIST-HISTORY.md", item.Line))],
             Commands: [.. RegenerationCommands.Select(command => new CommandEntry(command.Task, command.Command))],
@@ -535,6 +545,7 @@ internal static class ReferenceDocuments
         IReadOnlyList<DocumentEntry> Documents,
         IReadOnlyList<SectionEntry> Sections,
         IReadOnlyList<WorklistItemEntry> ActiveItems,
+        IReadOnlyList<WorklistItemEntry> ProgrammeItems,
         IReadOnlyList<WorklistItemEntry> HistoricalItems,
         IReadOnlyList<CommandEntry> Commands,
         IReadOnlyList<RouteEntry> Routes,
