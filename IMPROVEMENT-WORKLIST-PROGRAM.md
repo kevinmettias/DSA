@@ -3848,6 +3848,32 @@ Confirmed (owner, 2026-12-22):
 4. **Implementer shape** — the `PriorityQueues` sibling-witness shape: interface at one level, a
    folder of implementers within.
 
+**Ruled (owner, 2026-12-22): placement by primary strategy-surface dimension.** The five primitives are not a
+partition — they are projections of one categorical structure, and a structure can satisfy several at once (a
+Boolean algebra is a lattice *and* an algebra; a topological group is a group *and* a space). Placement is decided
+by the structure's declared strategy surface (§21.10), not by subject:
+
+1. **Every contract a structure satisfies is a declared dimension** of its strategy surface — the same dimensions
+   the DSA side already names (`IMonoid` = algebra, `IParentStep` = arity/topology, an access contract = access).
+   `IBooleanAlgebra` declares an *order* dimension (`ILattice`) and an *algebra* dimension; a norm declares a
+   *metric/quantity* dimension.
+2. **The primary dimension names the primitive.** `IBooleanAlgebra` → Relation (its primary dimension is a
+   complemented-distributive *lattice*); a norm → Measure (quantity), not Topology; a topological group's primary
+   is Algebra/Group with Topology as a declared adapter.
+3. **Every secondary dimension is a concept-index edge, not a second folder** — rule 5's "one primary home, the
+   other axes as declared adapters," restated as strategy-surface dimensions; N21 makes the coincidence of declared
+   dimensions and placement checkable.
+4. **The surface test splits structure from computation.** A contract (has a surface) lives in a primitive, placed
+   by its primary dimension; an engine (no surface — it computes *over* a contract) is not a structure and files in
+   `Algorithms/` beside the weakest contract it computes over (§17.6c). `ConvexHull`, `Delaunay` and `SimplexSolver`
+   have no surface to declare, so their presence under `Topology/` is the subject-filed residue this rule removes;
+   the *structure* side of geometry (homotopy, sheaves, manifolds) stays because it declares a topology dimension.
+
+Worked violations to correct when V4 executes this: `Relation/IBooleanAlgebra.cs` + `IHeytingAlgebra.cs` (secondary
+algebra dimension undeclared), `Topology/LpNorm.cs` + `AngleUnits.cs` (primary dimension is metric/quantity, not
+topology), `Topology/ConvexHull.cs` + `Delaunay.cs` + `SimplexSolver.cs` (engines, no surface → `Algorithms/`),
+`Category/ITuringMachine.cs` + `KolmogorovComplexity.cs` (computability wing, filed by subject).
+
 **V4 re-route annex — the five primitives and the field re-route table.**
 
 The roots are the five genuinely-independent ways of adding structure to a carrier, named by the
