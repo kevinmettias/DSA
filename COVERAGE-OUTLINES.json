@@ -2080,7 +2080,35 @@
           "id": "quantum_lower_bound_and_protocol_proofs",
           "topic": "Quantum lower bounds, QCMA/QMA separations and quantum interactive-proof protocols",
           "status": "deferred",
-          "notes": "No BBBV/polynomial-method/adversary lower bounds, exact QMA/QCMA completeness reductions or general QIP/QIP(2) protocol witnesses."
+          "notes": "General QMA/QCMA completeness reductions, adversary/polynomial-method lower-bound proofs and general QIP/QIP(2) protocol constructions are deferred; finite local-Hamiltonian, adversary-matrix, query-count and class-relation witnesses are covered in sibling items."
+        },
+        {
+          "id": "local_hamiltonian_witness",
+          "topic": "Finite local-Hamiltonian matrix and exact ground-energy witness",
+          "status": "covered",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/LocalHamiltonian.cs"
+          ],
+          "symbol": "LocalHamiltonian",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/LocalHamiltonianTests.cs"
+          ],
+          "testSymbol": "LocalHamiltonianTests",
+          "notes": "One/two-qubit Pauli Hamiltonian matrix construction and exact 1/2-qubit ground energy are implemented; Kitaev QMA-completeness reduction proofs remain in quantum_lower_bound_and_protocol_proofs."
+        },
+        {
+          "id": "quantum_adversary_method",
+          "topic": "Finite adversary matrix and spectral-norm query witness",
+          "status": "covered",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/AdversaryMethod.cs"
+          ],
+          "symbol": "AdversaryMethod",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/AdversaryMethodTests.cs"
+          ],
+          "testSymbol": "AdversaryMethodTests",
+          "notes": "Finite OR adversary matrices and spectral-norm power iteration are implemented; general adversary/polynomial-method lower-bound proofs remain in quantum_lower_bound_and_protocol_proofs."
         }
       ]
     },

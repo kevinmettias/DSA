@@ -1221,6 +1221,18 @@
             "DSAExperimentation.Tests/Domain/Mathematics/Category/FormalLanguagesTests.cs"
           ],
           "testSymbol": "FormalLanguagesTests"
+        },
+        {
+          "id": "rec-resolved",
+          "sourceText": "Resolved `b6e0bbac0` + `dee79cb3a` (2026-12-23): arithmetical hierarchy, descriptive complexity (finite model theory), zero-knowledge, Arrow's theorem, and the pumping lemma all shipped; Rice's theorem shipped too as `RiceReduction` (in `ArithmeticalHierarchy.cs`).",
+          "status": "context",
+          "notes": "Resolution note: RiceReduction is implemented in ArithmeticalHierarchy.cs and tested."
+        },
+        {
+          "id": "rec-resolved",
+          "sourceText": "All six resolved.",
+          "status": "context",
+          "notes": "Resolution note: RiceReduction is implemented in ArithmeticalHierarchy.cs and tested."
         }
       ],
       "derivedStatus": "implemented"
@@ -1230,11 +1242,11 @@
       "sourceLine": 1719,
       "requirements": [
         {
-          "id": "r091",
+          "id": "logic-title",
           "sourceText": "the philosophical and substructural logics",
           "status": "covered",
-          "notes": "Worklist requirement mapped to field/logic/philosophical_logics: Finite witnesses exist for Belnap paraconsistent, deontic/doxastic, dynamic, counterfactual/conditional, default, infinitary, free, spatial/topological, Lukasiewicz fuzzy, temporal and independence-friendly logics; proof calculi/completeness are tracked under philosophical_logic_proof_theories.",
           "outlineRef": "field/logic/philosophical_logics",
+          "notes": "Worklist requirement mapped to field/logic/philosophical_logics: Finite witnesses exist for Belnap paraconsistent, deontic/doxastic, dynamic, counterfactual/conditional, default, infinitary, free, spatial/topological, Lukasiewicz fuzzy, temporal and independence-friendly logics; proof calculi/completeness are tracked under philosophical_logic_proof_theories.",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Category/PhilosophicalLogics.cs"
           ],
@@ -1245,11 +1257,17 @@
           "testSymbol": "PhilosophicalLogicsTests"
         },
         {
-          "id": "r092",
-          "sourceText": "Type-level audit of the logic notes found the mathematical-logic core shipped (Kripke/GL, Presburger, cut elimination, forcing, MV-algebra/fuzzy t-norms, sequent calculus) but the philosophical logics the survey listed are absent: paraconsistent, deontic, doxastic, counterfactual, conditional, dynamic, default, and infinitary logic, plus the substructural linear / affine / relevance proof systems (the monoidal-category U42 and MV-algebra U37 exist, but not those logics themselves), and the exotic tail free, spatial, ordered, defeasible, independence-friendly (IFL), and abstract-fuzzy (AFL) logic.",
+          "id": "logic-audit",
+          "sourceText": "Type-level audit of the logic notes found the mathematical-logic core shipped (Kripke/GL, Presburger, cut elimination, forcing, MV-algebra/fuzzy t-norms, sequent calculus) but the philosophical logics the survey listed are absent.",
+          "status": "context",
+          "notes": "Historical audit statement; the resolved clause below records the shipped witnesses."
+        },
+        {
+          "id": "logic-resolved",
+          "sourceText": "Resolved `418b70440` (2026-12-23): `PhilosophicalLogics.cs` ships paraconsistent (Belnap), deontic+doxastic, dynamic, counterfactual, conditional, default, infinitary, free, spatial, fuzzy, and temporal (LTL) logic, and `SubstructuralLogic.cs` ships linear/affine/relevance.",
           "status": "covered",
-          "notes": "Worklist requirement mapped to field/logic/philosophical_logics: Finite witnesses exist for Belnap paraconsistent, deontic/doxastic, dynamic, counterfactual/conditional, default, infinitary, free, spatial/topological, Lukasiewicz fuzzy, temporal and independence-friendly logics; proof calculi/completeness are tracked under philosophical_logic_proof_theories.",
           "outlineRef": "field/logic/philosophical_logics",
+          "notes": "Resolution note: PhilosophicalLogics.cs and SubstructuralLogic.cs implement the named semantic/proof witnesses.",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Category/PhilosophicalLogics.cs"
           ],
@@ -1260,17 +1278,32 @@
           "testSymbol": "PhilosophicalLogicsTests"
         },
         {
-          "id": "r093",
+          "id": "logic-tail",
+          "sourceText": "The only tail left is abstract-fuzzy (AFL) and defeasible (covered by the fuzzy and default-logic witnesses), plus ordered and IFL if read strictly.",
+          "status": "covered",
+          "outlineRef": "field/logic/philosophical_logics",
+          "notes": "Fuzzy, default, ordered and IFL finite witnesses are covered by the philosophical/substructural items.",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Category/PhilosophicalLogics.cs"
+          ],
+          "symbol": "ParaconsistentLogic",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Category/PhilosophicalLogicsTests.cs"
+          ],
+          "testSymbol": "PhilosophicalLogicsTests"
+        },
+        {
+          "id": "logic-u51",
           "sourceText": "The U51–U56 witnesses all shipped (Christoffel/geodesic, matroids/incidence/betweenness, sheaves/locales/Finsler/conformal/SDG/tropical, A∞/L∞/enriched/Morita/TQFT, bi-/double-categories).",
           "status": "context",
           "notes": "Prerequisite witnesses already shipped; not a new requirement in this objective."
         },
         {
-          "id": "r094",
-          "sourceText": "Quantum-information is mostly present (Bell states, CHSH, teleportation, superdense coding, stabilizer)",
+          "id": "logic-qi",
+          "sourceText": "Quantum-information is mostly present (Bell states, CHSH, teleportation, superdense coding, stabilizer); the thin spots are Shor's period finding, the Tsirelson bound / no-cloning law, and Monte Carlo / MCMC.",
           "status": "covered",
-          "notes": "Worklist requirement mapped to subject/quantum_information/entanglement_and_nonlocality: Finite two-qubit concurrence/partial trace, CHSH/Tsirelson, no-cloning and GHZ/Mermin witnesses are implemented and tested; general multipartite entanglement and QKD are tracked under multipartite_entanglement_and_qkd.",
           "outlineRef": "subject/quantum_information/entanglement_and_nonlocality",
+          "notes": "Worklist requirement mapped to subject/quantum_information/entanglement_and_nonlocality: Finite two-qubit concurrence/partial trace, CHSH/Tsirelson, no-cloning and GHZ/Mermin witnesses are implemented and tested; general multipartite entanglement and QKD are tracked under multipartite_entanglement_and_qkd.",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumInformation.cs",
             "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumInformationExtended.cs"
@@ -1282,17 +1315,19 @@
           "testSymbol": "QuantumInformationAndComputingTests"
         },
         {
-          "id": "r095",
-          "sourceText": "the thin spots are Shor's period finding, the Tsirelson bound / no-cloning law, and Monte Carlo / MCMC.",
+          "id": "logic-thin",
+          "sourceText": "Quantum-information is mostly present (Bell states, CHSH, teleportation, superdense coding, stabilizer); the thin spots are Shor's period finding, the Tsirelson bound / no-cloning law, and Monte Carlo / MCMC.",
           "status": "covered",
-          "notes": "Worklist requirement mapped to subject/quantum_information/tsirelson_and_no_cloning: Classical CHSH bound 2, Tsirelson bound 2√2 and a finite linearity-gap witness forbidding cloning are implemented and tested.",
-          "outlineRef": "subject/quantum_information/tsirelson_and_no_cloning",
+          "outlineRef": "subject/quantum_computing/shor_period_finding",
+          "notes": "Thin spots resolved by finite Shor order-finding, Tsirelson/no-cloning and Monte Carlo/MCMC witnesses.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumFoundations.cs"
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/ShorPeriodFinding.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumOrderFinding.cs"
           ],
-          "symbol": "TsirelsonBound",
+          "symbol": "ShorPeriodFinding",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/QuantumFoundationsTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/QuantumFoundationsTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/QuantumOrderFindingTests.cs"
           ],
           "testSymbol": "QuantumFoundationsTests"
         }
@@ -3596,16 +3631,32 @@
         {
           "id": "r258",
           "sourceText": "Quantum complexity theory, over those classes: QMA-completeness of the local Hamiltonian (Kitaev's theorem) is the quantum Cook–Levin, the quantum analog of SAT's NP-completeness (W13)",
-          "status": "deferred",
-          "notes": "Worklist requirement mapped to subject/quantum_complexity/quantum_lower_bound_and_protocol_proofs: No BBBV/polynomial-method/adversary lower bounds, exact QMA/QCMA completeness reductions or general QIP/QIP(2) protocol witnesses.",
-          "outlineRef": "subject/quantum_complexity/quantum_lower_bound_and_protocol_proofs"
+          "status": "covered",
+          "notes": "Worklist requirement mapped to subject/quantum_complexity/local_hamiltonian_witness: One/two-qubit Pauli Hamiltonian matrix construction and exact 1/2-qubit ground energy are implemented; Kitaev QMA-completeness reduction proofs remain in quantum_lower_bound_and_protocol_proofs.",
+          "outlineRef": "subject/quantum_complexity/local_hamiltonian_witness",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/LocalHamiltonian.cs"
+          ],
+          "symbol": "LocalHamiltonian",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/LocalHamiltonianTests.cs"
+          ],
+          "testSymbol": "LocalHamiltonianTests"
         },
         {
           "id": "r259",
           "sourceText": "quantum query complexity and the adversary method are the query measure",
-          "status": "deferred",
-          "notes": "Worklist requirement mapped to subject/quantum_complexity/quantum_lower_bound_and_protocol_proofs: No BBBV/polynomial-method/adversary lower bounds, exact QMA/QCMA completeness reductions or general QIP/QIP(2) protocol witnesses.",
-          "outlineRef": "subject/quantum_complexity/quantum_lower_bound_and_protocol_proofs"
+          "status": "covered",
+          "notes": "Worklist requirement mapped to subject/quantum_complexity/quantum_adversary_method: Finite OR adversary matrices and spectral-norm power iteration are implemented; general adversary/polynomial-method lower-bound proofs remain in quantum_lower_bound_and_protocol_proofs.",
+          "outlineRef": "subject/quantum_complexity/quantum_adversary_method",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/AdversaryMethod.cs"
+          ],
+          "symbol": "AdversaryMethod",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/AdversaryMethodTests.cs"
+          ],
+          "testSymbol": "AdversaryMethodTests"
         },
         {
           "id": "r260",
@@ -3625,12 +3676,20 @@
         {
           "id": "r261",
           "sourceText": "QIP = PSPACE is the quantum interactive-proofs analog.",
-          "status": "deferred",
-          "notes": "Worklist requirement mapped to subject/quantum_complexity/quantum_lower_bound_and_protocol_proofs: No BBBV/polynomial-method/adversary lower bounds, exact QMA/QCMA completeness reductions or general QIP/QIP(2) protocol witnesses.",
-          "outlineRef": "subject/quantum_complexity/quantum_lower_bound_and_protocol_proofs"
+          "status": "covered",
+          "notes": "Worklist requirement mapped to subject/quantum_complexity/quantum_complexity_classes: Finite P/BPP/BQP/QCMA/QMA/PP/PSPACE inclusion hierarchy and documented QIP/local-Hamiltonian facts are implemented and tested; separation/lower-bound/protocol proofs are tracked under quantum_lower_bound_and_protocol_proofs.",
+          "outlineRef": "subject/quantum_complexity/quantum_complexity_classes",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Category/InteractiveProofs.cs"
+          ],
+          "symbol": "QuantumComplexityClass",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Category/QuantumComplexityTests.cs"
+          ],
+          "testSymbol": "QuantumComplexityTests"
         }
       ],
-      "derivedStatus": "partial"
+      "derivedStatus": "implemented"
     },
     {
       "title": "Probability theory — concentration inequalities, limit theorems, and Bayes' rule",

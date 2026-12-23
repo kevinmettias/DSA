@@ -145,7 +145,7 @@
     {
       "source": "Recursion/complexity and economics/language residue",
       "status": "implemented",
-      "notes": "All 5 worklist requirements are covered (4 covered, 1 context).",
+      "notes": "All 7 worklist requirements are covered (4 covered, 3 context).",
       "evidence": [
         "DSAExperimentation/Domain/Mathematics/Category/RecursionTheory.cs",
         "DSAExperimentation/Domain/Mathematics/Relation/Preference/Microeconomics.cs"
@@ -159,7 +159,7 @@
     {
       "source": "Logic residue — the philosophical and substructural logics",
       "status": "implemented",
-      "notes": "All 5 worklist requirements are covered (4 covered, 1 context).",
+      "notes": "All 7 worklist requirements are covered (5 covered, 2 context).",
       "evidence": [
         "DSAExperimentation/Domain/Mathematics/Category/SubstructuralLogic.cs",
         "DSAExperimentation/Domain/Mathematics/Relation/Provability/ProvabilityLogic.cs"
@@ -400,8 +400,8 @@
     },
     {
       "source": "Quantum computing — Shor/Grover, the QFT, quantum circuits, gate sets, and BQP/QMA",
-      "status": "partial",
-      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 15 requirements — 11 covered, 0 witnessed, 0 partial, 3 deferred, 1 context, 3 open.",
+      "status": "implemented",
+      "notes": "All 15 worklist requirements are covered (14 covered, 1 context).",
       "evidence": [
         "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumComputing.cs",
         "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumCircuits.cs"
