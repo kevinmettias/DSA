@@ -292,8 +292,8 @@ public static class StoneVonNeumann
     /// <returns>True when the Pauli pair generates the full matrix algebra, whose commutant is scalar.</returns>
     public static bool UniqueIrreducibleRepresentationWitness()
     {
-        var x = QuantumMechanics.PauliX;
-        var z = QuantumMechanics.PauliZ;
+        var x = QubitOperations.PauliX;
+        var z = QubitOperations.PauliZ;
         var identity = ComplexMatrix2.Identity;
         if (!Equal(x * x, identity) || !Equal(z * z, identity))
         {
@@ -573,8 +573,8 @@ public static class YangMills
     public static ComplexMatrix2 Su2Curvature(
         double firstField, double secondField, double derivative0A1 = 0.0, double derivative1A0 = 0.0)
     {
-        var x = QuantumMechanics.PauliX;
-        var y = QuantumMechanics.PauliY;
+        var x = QubitOperations.PauliX;
+        var y = QubitOperations.PauliY;
         var a0 = Scale(x, firstField);
         var a1 = Scale(y, secondField);
         var derivative = Add(Scale(y, derivative0A1), Scale(x, -derivative1A0));

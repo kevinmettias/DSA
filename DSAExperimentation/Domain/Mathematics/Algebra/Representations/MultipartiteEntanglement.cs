@@ -53,7 +53,7 @@ public static class MultipartiteEntanglement
     /// <param name="state">The three-qubit pure state.</param>
     /// <returns>The von Neumann entropy in bits.</returns>
     public static double QubitEntanglementEntropy(Complex[] state) =>
-        QuantumInformation.VonNeumannEntropy(ReducedQubitZero(state));
+        DensityMatrixOperations.VonNeumannEntropy(ReducedQubitZero(state));
 }
 
 /// <summary>Finite BB84 key sifting and error-rate witnesses.</summary>

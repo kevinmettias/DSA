@@ -1133,13 +1133,15 @@
           "notes": "Worklist requirement mapped to subject/control/frequency_domain: Bode magnitude/phase samples, Nyquist points and root-locus poles (with general polynomial roots) are implemented and tested; full Nyquist encirclement and multivariable control are tracked under nyquist_encirclement_and_multivariable_control.",
           "outlineRef": "subject/control/frequency_domain",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/ControlSystems.cs"
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/ControlAnalysis.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/PolynomialRoots.cs"
           ],
-          "symbol": "PolynomialRoots",
+          "symbol": "ControlAnalysis",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/ControlSystemsTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/ControlAnalysisTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/PolynomialRootsTests.cs"
           ],
-          "testSymbol": "ControlSystemsTests"
+          "testSymbol": "ControlAnalysisTests"
         },
         {
           "id": "r085",
@@ -1148,13 +1150,15 @@
           "notes": "Worklist requirement mapped to subject/control/transfer_functions: Rational transfer functions, poles/stability via numerical polynomial roots for arbitrary degree, series and negative feedback are implemented and tested; remaining control-analysis scaling stays in the sibling witnessed items.",
           "outlineRef": "subject/control/transfer_functions",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/ControlSystems.cs"
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/TransferFunction.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/PolynomialRoots.cs"
           ],
-          "symbol": "PolynomialRoots",
+          "symbol": "TransferFunction",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/ControlSystemsTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/TransferFunctionTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/PolynomialRootsTests.cs"
           ],
-          "testSymbol": "ControlSystemsTests"
+          "testSymbol": "TransferFunctionTests"
         }
       ],
       "derivedStatus": "implemented"
@@ -1314,14 +1318,21 @@
           "outlineRef": "subject/quantum_information/entanglement_and_nonlocality",
           "notes": "Worklist requirement mapped to subject/quantum_information/entanglement_and_nonlocality: Finite two-qubit concurrence/partial trace, CHSH/Tsirelson, no-cloning and GHZ/Mermin witnesses are implemented and tested; general multipartite entanglement and QKD are tracked under multipartite_entanglement_and_qkd.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumInformation.cs",
-            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumInformationExtended.cs"
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/ChshGame.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/Entanglement.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/TsirelsonBound.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/GhzNonlocality.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/NoCloning.cs"
           ],
-          "symbol": "QuantumInformation",
+          "symbol": "ChshGame",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/QuantumInformationAndComputingTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/ChshGameTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/EntanglementTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/TsirelsonBoundTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/GhzNonlocalityTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/NoCloningTests.cs"
           ],
-          "testSymbol": "QuantumInformationAndComputingTests"
+          "testSymbol": "ChshGameTests"
         },
         {
           "id": "logic-thin",
@@ -1330,15 +1341,15 @@
           "outlineRef": "subject/quantum_computing/shor_period_finding",
           "notes": "Thin spots resolved by finite Shor order-finding, Tsirelson/no-cloning and Monte Carlo/MCMC witnesses.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/ShorPeriodFinding.cs",
-            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumOrderFinding.cs"
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/ShorsAlgorithm.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/OrderFindingCircuit.cs"
           ],
-          "symbol": "ShorPeriodFinding",
+          "symbol": "ShorsAlgorithm",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/QuantumFoundationsTests.cs",
-            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/QuantumOrderFindingTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/ShorsAlgorithmTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/OrderFindingCircuitTests.cs"
           ],
-          "testSymbol": "QuantumFoundationsTests"
+          "testSymbol": "ShorsAlgorithmTests"
         }
       ],
       "derivedStatus": "implemented"
@@ -1983,16 +1994,26 @@
           "notes": "Worklist requirement mapped to subject/quantum_computing/circuits_gates_and_qft: State-vector H/X/CNOT circuits, QFT, Simon distribution, Shor reduction, Clifford+T gate set, ZYZ single-qubit synthesis and finite Clifford+T word approximation are implemented and tested; multi-qubit/compilation scaling is tracked under asymptotic_quantum_compilation.",
           "outlineRef": "subject/quantum_computing/circuits_gates_and_qft",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumComputing.cs",
-            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumCircuits.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/GateCircuit.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/CircuitGate.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/StateVectorSimulation.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/FourierTransformCircuit.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/UniversalGateSets.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/SimonAlgorithm.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/ShorReduction.cs",
             "DSAExperimentation/Domain/Mathematics/Algebra/Representations/SingleQubitSynthesis.cs"
           ],
-          "symbol": "QuantumComputing",
+          "symbol": "GateCircuit",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/QuantumInformationAndComputingTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/GateCircuitTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/StateVectorSimulationTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/FourierTransformCircuitTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/UniversalGateSetsTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/SimonAlgorithmTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/ShorReductionTests.cs",
             "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/SingleQubitSynthesisTests.cs"
           ],
-          "testSymbol": "QuantumInformationAndComputingTests"
+          "testSymbol": "GateCircuitTests"
         },
         {
           "id": "r148",
@@ -2038,8 +2059,9 @@
           "notes": "Worklist requirement mapped to field/electrical_engineering/analog_circuits_and_control: Nodal analysis, Mobius/Smith/sequences, RLC and finite control-analysis witnesses are implemented and tested; power/RF and device electromagnetics are the separate deferred item.",
           "outlineRef": "field/electrical_engineering/analog_circuits_and_control",
           "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/ControlAnalysis.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/TransferFunction.cs",
             "DSAExperimentation/Domain/Computing/Circuits/AnalogCircuits.cs",
-            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/ControlSystems.cs",
             "DSAExperimentation/Domain/Science/Engineering/EngineeringFacts.cs"
           ],
           "symbol": "NodalAnalysis",
@@ -3306,15 +3328,21 @@
           "notes": "Worklist requirement mapped to subject/quantum_information/states_channels_and_entropy: Two-level density matrices, von Neumann entropy, depolarizing/Kraus channels, Holevo bound, purity, partial trace, fidelity, trace distance and amplitude damping are implemented and tested.",
           "outlineRef": "subject/quantum_information/states_channels_and_entropy",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumInformation.cs",
-            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumChannels.cs",
-            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumInformationExtended.cs"
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/DensityMatrixOperations.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/DensityMatrix.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/KrausChannel.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/HolevoBound.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/AmplitudeDamping.cs"
           ],
-          "symbol": "QuantumInformation",
+          "symbol": "DensityMatrixOperations",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/QuantumInformationAndComputingTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/DensityMatrixOperationsTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/DensityMatrixTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/KrausChannelTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/HolevoBoundTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/AmplitudeDampingTests.cs"
           ],
-          "testSymbol": "QuantumInformationAndComputingTests"
+          "testSymbol": "DensityMatrixOperationsTests"
         },
         {
           "id": "r238",
@@ -3323,15 +3351,21 @@
           "notes": "Worklist requirement mapped to subject/quantum_information/states_channels_and_entropy: Two-level density matrices, von Neumann entropy, depolarizing/Kraus channels, Holevo bound, purity, partial trace, fidelity, trace distance and amplitude damping are implemented and tested.",
           "outlineRef": "subject/quantum_information/states_channels_and_entropy",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumInformation.cs",
-            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumChannels.cs",
-            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumInformationExtended.cs"
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/DensityMatrixOperations.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/DensityMatrix.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/KrausChannel.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/HolevoBound.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/AmplitudeDamping.cs"
           ],
-          "symbol": "QuantumInformation",
+          "symbol": "DensityMatrixOperations",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/QuantumInformationAndComputingTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/DensityMatrixOperationsTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/DensityMatrixTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/KrausChannelTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/HolevoBoundTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/AmplitudeDampingTests.cs"
           ],
-          "testSymbol": "QuantumInformationAndComputingTests"
+          "testSymbol": "DensityMatrixOperationsTests"
         },
         {
           "id": "r239",
@@ -3340,14 +3374,21 @@
           "notes": "Worklist requirement mapped to subject/quantum_information/entanglement_and_nonlocality: Finite two-qubit concurrence/partial trace, CHSH/Tsirelson, no-cloning and GHZ/Mermin witnesses are implemented and tested; general multipartite entanglement and QKD are tracked under multipartite_entanglement_and_qkd.",
           "outlineRef": "subject/quantum_information/entanglement_and_nonlocality",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumInformation.cs",
-            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumInformationExtended.cs"
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/ChshGame.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/Entanglement.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/TsirelsonBound.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/GhzNonlocality.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/NoCloning.cs"
           ],
-          "symbol": "QuantumInformation",
+          "symbol": "ChshGame",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/QuantumInformationAndComputingTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/ChshGameTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/EntanglementTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/TsirelsonBoundTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/GhzNonlocalityTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/NoCloningTests.cs"
           ],
-          "testSymbol": "QuantumInformationAndComputingTests"
+          "testSymbol": "ChshGameTests"
         },
         {
           "id": "r240",
@@ -3356,13 +3397,15 @@
           "notes": "Worklist requirement mapped to subject/quantum_information/stabilizer_codes: Finite Pauli stabilizer codes with syndromes and decoding for the three-qubit bit-flip and phase-flip codes; Shor/Steane/surface codes and fault-tolerant thresholds are deferred.",
           "outlineRef": "subject/quantum_information/stabilizer_codes",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/StabilizerCodes.cs"
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/StabilizerCode.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/PauliString.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/PauliOperator.cs"
           ],
           "symbol": "StabilizerCode",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/StabilizerCodesTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/StabilizerCodeTests.cs"
           ],
-          "testSymbol": "StabilizerCodesTests"
+          "testSymbol": "StabilizerCodeTests"
         },
         {
           "id": "r241",
@@ -3385,15 +3428,21 @@
           "notes": "Worklist requirement mapped to subject/quantum_information/states_channels_and_entropy: Two-level density matrices, von Neumann entropy, depolarizing/Kraus channels, Holevo bound, purity, partial trace, fidelity, trace distance and amplitude damping are implemented and tested.",
           "outlineRef": "subject/quantum_information/states_channels_and_entropy",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumInformation.cs",
-            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumChannels.cs",
-            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumInformationExtended.cs"
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/DensityMatrixOperations.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/DensityMatrix.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/KrausChannel.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/HolevoBound.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/AmplitudeDamping.cs"
           ],
-          "symbol": "QuantumInformation",
+          "symbol": "DensityMatrixOperations",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/QuantumInformationAndComputingTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/DensityMatrixOperationsTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/DensityMatrixTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/KrausChannelTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/HolevoBoundTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/AmplitudeDampingTests.cs"
           ],
-          "testSymbol": "QuantumInformationAndComputingTests"
+          "testSymbol": "DensityMatrixOperationsTests"
         },
         {
           "id": "r243",
@@ -3402,15 +3451,21 @@
           "notes": "Worklist requirement mapped to subject/quantum_information/states_channels_and_entropy: Two-level density matrices, von Neumann entropy, depolarizing/Kraus channels, Holevo bound, purity, partial trace, fidelity, trace distance and amplitude damping are implemented and tested.",
           "outlineRef": "subject/quantum_information/states_channels_and_entropy",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumInformation.cs",
-            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumChannels.cs",
-            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumInformationExtended.cs"
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/DensityMatrixOperations.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/DensityMatrix.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/KrausChannel.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/HolevoBound.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/AmplitudeDamping.cs"
           ],
-          "symbol": "QuantumInformation",
+          "symbol": "DensityMatrixOperations",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/QuantumInformationAndComputingTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/DensityMatrixOperationsTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/DensityMatrixTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/KrausChannelTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/HolevoBoundTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/AmplitudeDampingTests.cs"
           ],
-          "testSymbol": "QuantumInformationAndComputingTests"
+          "testSymbol": "DensityMatrixOperationsTests"
         },
         {
           "id": "r244",
@@ -3419,14 +3474,21 @@
           "notes": "Worklist requirement mapped to subject/quantum_information/entanglement_and_nonlocality: Finite two-qubit concurrence/partial trace, CHSH/Tsirelson, no-cloning and GHZ/Mermin witnesses are implemented and tested; general multipartite entanglement and QKD are tracked under multipartite_entanglement_and_qkd.",
           "outlineRef": "subject/quantum_information/entanglement_and_nonlocality",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumInformation.cs",
-            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumInformationExtended.cs"
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/ChshGame.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/Entanglement.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/TsirelsonBound.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/GhzNonlocality.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/NoCloning.cs"
           ],
-          "symbol": "QuantumInformation",
+          "symbol": "ChshGame",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/QuantumInformationAndComputingTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/ChshGameTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/EntanglementTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/TsirelsonBoundTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/GhzNonlocalityTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/NoCloningTests.cs"
           ],
-          "testSymbol": "QuantumInformationAndComputingTests"
+          "testSymbol": "ChshGameTests"
         },
         {
           "id": "r245",
@@ -3435,13 +3497,15 @@
           "notes": "Worklist requirement mapped to subject/quantum_information/stabilizer_codes: Finite Pauli stabilizer codes with syndromes and decoding for the three-qubit bit-flip and phase-flip codes; Shor/Steane/surface codes and fault-tolerant thresholds are deferred.",
           "outlineRef": "subject/quantum_information/stabilizer_codes",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/StabilizerCodes.cs"
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/StabilizerCode.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/PauliString.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/PauliOperator.cs"
           ],
           "symbol": "StabilizerCode",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/StabilizerCodesTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/StabilizerCodeTests.cs"
           ],
-          "testSymbol": "StabilizerCodesTests"
+          "testSymbol": "StabilizerCodeTests"
         },
         {
           "id": "r246",
@@ -3450,15 +3514,15 @@
           "notes": "Worklist requirement mapped to subject/quantum_information/holevo_and_erasure_capacity: Holevo bound and erasure-channel quantum/classical capacity finite witnesses are implemented and tested; general channel capacity/coherent information/strong converse stay tracked in quantum_information_bounds_and_capacity.",
           "outlineRef": "subject/quantum_information/holevo_and_erasure_capacity",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumChannels.cs",
-            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumFoundations.cs"
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/HolevoBound.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/ErasureCapacity.cs"
           ],
           "symbol": "HolevoBound",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/QuantumChannelsTests.cs",
-            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/QuantumFoundationsTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/HolevoBoundTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/ErasureCapacityTests.cs"
           ],
-          "testSymbol": "QuantumChannelsTests"
+          "testSymbol": "HolevoBoundTests"
         }
       ],
       "derivedStatus": "implemented"
@@ -3474,15 +3538,15 @@
           "notes": "Worklist requirement mapped to subject/quantum_computing/shor_period_finding: Classical multiplicative-order finding, order-based factorization reduction and finite state-vector quantum order-finding with inverse QFT are implemented and tested; large-scale fault-tolerant Shor is tracked under fault_tolerance_and_quantum_hardware.",
           "outlineRef": "subject/quantum_computing/shor_period_finding",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/ShorPeriodFinding.cs",
-            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumOrderFinding.cs"
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/ShorsAlgorithm.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/OrderFindingCircuit.cs"
           ],
-          "symbol": "ShorPeriodFinding",
+          "symbol": "ShorsAlgorithm",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/QuantumFoundationsTests.cs",
-            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/QuantumOrderFindingTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/ShorsAlgorithmTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/OrderFindingCircuitTests.cs"
           ],
-          "testSymbol": "QuantumFoundationsTests"
+          "testSymbol": "ShorsAlgorithmTests"
         },
         {
           "id": "r248",
@@ -3491,16 +3555,26 @@
           "notes": "Worklist requirement mapped to subject/quantum_computing/circuits_gates_and_qft: State-vector H/X/CNOT circuits, QFT, Simon distribution, Shor reduction, Clifford+T gate set, ZYZ single-qubit synthesis and finite Clifford+T word approximation are implemented and tested; multi-qubit/compilation scaling is tracked under asymptotic_quantum_compilation.",
           "outlineRef": "subject/quantum_computing/circuits_gates_and_qft",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumComputing.cs",
-            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumCircuits.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/GateCircuit.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/CircuitGate.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/StateVectorSimulation.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/FourierTransformCircuit.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/UniversalGateSets.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/SimonAlgorithm.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/ShorReduction.cs",
             "DSAExperimentation/Domain/Mathematics/Algebra/Representations/SingleQubitSynthesis.cs"
           ],
-          "symbol": "QuantumComputing",
+          "symbol": "GateCircuit",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/QuantumInformationAndComputingTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/GateCircuitTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/StateVectorSimulationTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/FourierTransformCircuitTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/UniversalGateSetsTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/SimonAlgorithmTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/ShorReductionTests.cs",
             "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/SingleQubitSynthesisTests.cs"
           ],
-          "testSymbol": "QuantumInformationAndComputingTests"
+          "testSymbol": "GateCircuitTests"
         },
         {
           "id": "r249",
@@ -3509,16 +3583,26 @@
           "notes": "Worklist requirement mapped to subject/quantum_computing/circuits_gates_and_qft: State-vector H/X/CNOT circuits, QFT, Simon distribution, Shor reduction, Clifford+T gate set, ZYZ single-qubit synthesis and finite Clifford+T word approximation are implemented and tested; multi-qubit/compilation scaling is tracked under asymptotic_quantum_compilation.",
           "outlineRef": "subject/quantum_computing/circuits_gates_and_qft",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumComputing.cs",
-            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumCircuits.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/GateCircuit.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/CircuitGate.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/StateVectorSimulation.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/FourierTransformCircuit.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/UniversalGateSets.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/SimonAlgorithm.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/ShorReduction.cs",
             "DSAExperimentation/Domain/Mathematics/Algebra/Representations/SingleQubitSynthesis.cs"
           ],
-          "symbol": "QuantumComputing",
+          "symbol": "GateCircuit",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/QuantumInformationAndComputingTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/GateCircuitTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/StateVectorSimulationTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/FourierTransformCircuitTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/UniversalGateSetsTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/SimonAlgorithmTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/ShorReductionTests.cs",
             "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/SingleQubitSynthesisTests.cs"
           ],
-          "testSymbol": "QuantumInformationAndComputingTests"
+          "testSymbol": "GateCircuitTests"
         },
         {
           "id": "r250",
@@ -3527,16 +3611,26 @@
           "notes": "Worklist requirement mapped to subject/quantum_computing/circuits_gates_and_qft: State-vector H/X/CNOT circuits, QFT, Simon distribution, Shor reduction, Clifford+T gate set, ZYZ single-qubit synthesis and finite Clifford+T word approximation are implemented and tested; multi-qubit/compilation scaling is tracked under asymptotic_quantum_compilation.",
           "outlineRef": "subject/quantum_computing/circuits_gates_and_qft",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumComputing.cs",
-            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumCircuits.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/GateCircuit.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/CircuitGate.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/StateVectorSimulation.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/FourierTransformCircuit.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/UniversalGateSets.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/SimonAlgorithm.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/ShorReduction.cs",
             "DSAExperimentation/Domain/Mathematics/Algebra/Representations/SingleQubitSynthesis.cs"
           ],
-          "symbol": "QuantumComputing",
+          "symbol": "GateCircuit",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/QuantumInformationAndComputingTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/GateCircuitTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/StateVectorSimulationTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/FourierTransformCircuitTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/UniversalGateSetsTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/SimonAlgorithmTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/ShorReductionTests.cs",
             "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/SingleQubitSynthesisTests.cs"
           ],
-          "testSymbol": "QuantumInformationAndComputingTests"
+          "testSymbol": "GateCircuitTests"
         },
         {
           "id": "r251",
@@ -3566,15 +3660,15 @@
           "notes": "Worklist requirement mapped to subject/quantum_computing/shor_period_finding: Classical multiplicative-order finding, order-based factorization reduction and finite state-vector quantum order-finding with inverse QFT are implemented and tested; large-scale fault-tolerant Shor is tracked under fault_tolerance_and_quantum_hardware.",
           "outlineRef": "subject/quantum_computing/shor_period_finding",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/ShorPeriodFinding.cs",
-            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumOrderFinding.cs"
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/ShorsAlgorithm.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/OrderFindingCircuit.cs"
           ],
-          "symbol": "ShorPeriodFinding",
+          "symbol": "ShorsAlgorithm",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/QuantumFoundationsTests.cs",
-            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/QuantumOrderFindingTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/ShorsAlgorithmTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/OrderFindingCircuitTests.cs"
           ],
-          "testSymbol": "QuantumFoundationsTests"
+          "testSymbol": "ShorsAlgorithmTests"
         },
         {
           "id": "r254",
@@ -3583,16 +3677,26 @@
           "notes": "Worklist requirement mapped to subject/quantum_computing/circuits_gates_and_qft: State-vector H/X/CNOT circuits, QFT, Simon distribution, Shor reduction, Clifford+T gate set, ZYZ single-qubit synthesis and finite Clifford+T word approximation are implemented and tested; multi-qubit/compilation scaling is tracked under asymptotic_quantum_compilation.",
           "outlineRef": "subject/quantum_computing/circuits_gates_and_qft",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumComputing.cs",
-            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumCircuits.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/GateCircuit.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/CircuitGate.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/StateVectorSimulation.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/FourierTransformCircuit.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/UniversalGateSets.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/SimonAlgorithm.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/ShorReduction.cs",
             "DSAExperimentation/Domain/Mathematics/Algebra/Representations/SingleQubitSynthesis.cs"
           ],
-          "symbol": "QuantumComputing",
+          "symbol": "GateCircuit",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/QuantumInformationAndComputingTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/GateCircuitTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/StateVectorSimulationTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/FourierTransformCircuitTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/UniversalGateSetsTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/SimonAlgorithmTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/ShorReductionTests.cs",
             "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/SingleQubitSynthesisTests.cs"
           ],
-          "testSymbol": "QuantumInformationAndComputingTests"
+          "testSymbol": "GateCircuitTests"
         },
         {
           "id": "r255",
@@ -3601,16 +3705,26 @@
           "notes": "Worklist requirement mapped to subject/quantum_computing/circuits_gates_and_qft: State-vector H/X/CNOT circuits, QFT, Simon distribution, Shor reduction, Clifford+T gate set, ZYZ single-qubit synthesis and finite Clifford+T word approximation are implemented and tested; multi-qubit/compilation scaling is tracked under asymptotic_quantum_compilation.",
           "outlineRef": "subject/quantum_computing/circuits_gates_and_qft",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumComputing.cs",
-            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumCircuits.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/GateCircuit.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/CircuitGate.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/StateVectorSimulation.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/FourierTransformCircuit.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/UniversalGateSets.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/SimonAlgorithm.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/ShorReduction.cs",
             "DSAExperimentation/Domain/Mathematics/Algebra/Representations/SingleQubitSynthesis.cs"
           ],
-          "symbol": "QuantumComputing",
+          "symbol": "GateCircuit",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/QuantumInformationAndComputingTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/GateCircuitTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/StateVectorSimulationTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/FourierTransformCircuitTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/UniversalGateSetsTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/SimonAlgorithmTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/ShorReductionTests.cs",
             "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/SingleQubitSynthesisTests.cs"
           ],
-          "testSymbol": "QuantumInformationAndComputingTests"
+          "testSymbol": "GateCircuitTests"
         },
         {
           "id": "r256",
@@ -3619,16 +3733,26 @@
           "notes": "Worklist requirement mapped to subject/quantum_computing/circuits_gates_and_qft: State-vector H/X/CNOT circuits, QFT, Simon distribution, Shor reduction, Clifford+T gate set, ZYZ single-qubit synthesis and finite Clifford+T word approximation are implemented and tested; multi-qubit/compilation scaling is tracked under asymptotic_quantum_compilation.",
           "outlineRef": "subject/quantum_computing/circuits_gates_and_qft",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumComputing.cs",
-            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumCircuits.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/GateCircuit.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/CircuitGate.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/StateVectorSimulation.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/FourierTransformCircuit.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/UniversalGateSets.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/SimonAlgorithm.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/ShorReduction.cs",
             "DSAExperimentation/Domain/Mathematics/Algebra/Representations/SingleQubitSynthesis.cs"
           ],
-          "symbol": "QuantumComputing",
+          "symbol": "GateCircuit",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/QuantumInformationAndComputingTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/GateCircuitTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/StateVectorSimulationTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/FourierTransformCircuitTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/UniversalGateSetsTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/SimonAlgorithmTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/ShorReductionTests.cs",
             "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/SingleQubitSynthesisTests.cs"
           ],
-          "testSymbol": "QuantumInformationAndComputingTests"
+          "testSymbol": "GateCircuitTests"
         },
         {
           "id": "r257",

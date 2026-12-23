@@ -615,7 +615,9 @@
           "status": "witnessed",
           "notes": "Finite state-space, well/hydrogen/de Broglie models exist; continuum QM is deferred.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumMechanics.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/ComplexField.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QubitVectorSpace.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QubitOperations.cs",
             "DSAExperimentation/Domain/Science/Physics/QuantumModels.cs"
           ],
           "symbol": "ComplexField",
@@ -630,16 +632,18 @@
           "status": "witnessed",
           "notes": "Finite channels, circuits, QFT, Grover/Shor-reduction witnesses exist; physical hardware/error-threshold numerics are deferred. Detailed dispositions live in the dedicated subjects quantum_information, quantum_computing and quantum_complexity.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumInformation.cs",
-            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumChannels.cs",
-            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumComputing.cs",
-            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumCircuits.cs"
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/KrausChannel.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/DensityMatrixOperations.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/StateVectorSimulation.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/GateCircuit.cs"
           ],
-          "symbol": "QuantumInformation",
+          "symbol": "KrausChannel",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/QuantumChannelsTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/KrausChannelTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/StateVectorSimulationTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/GateCircuitTests.cs"
           ],
-          "testSymbol": "QuantumChannelsTests"
+          "testSymbol": "KrausChannelTests"
         },
         {
           "id": "standard_model_and_solid_state",
@@ -1070,8 +1074,9 @@
           "status": "covered",
           "notes": "Nodal analysis, Mobius/Smith/sequences, RLC and finite control-analysis witnesses are implemented and tested; power/RF and device electromagnetics are the separate deferred item.",
           "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/ControlAnalysis.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/TransferFunction.cs",
             "DSAExperimentation/Domain/Computing/Circuits/AnalogCircuits.cs",
-            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/ControlSystems.cs",
             "DSAExperimentation/Domain/Science/Engineering/EngineeringFacts.cs"
           ],
           "symbol": "NodalAnalysis",
@@ -1981,13 +1986,15 @@
           "status": "covered",
           "notes": "Rational transfer functions, poles/stability via numerical polynomial roots for arbitrary degree, series and negative feedback are implemented and tested; remaining control-analysis scaling stays in the sibling witnessed items.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/ControlSystems.cs"
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/TransferFunction.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/PolynomialRoots.cs"
           ],
-          "symbol": "PolynomialRoots",
+          "symbol": "TransferFunction",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/ControlSystemsTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/TransferFunctionTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/PolynomialRootsTests.cs"
           ],
-          "testSymbol": "ControlSystemsTests"
+          "testSymbol": "TransferFunctionTests"
         },
         {
           "id": "state_space",
@@ -1995,13 +2002,14 @@
           "status": "witnessed",
           "notes": "Discrete matrix stepping and rank tests; continuous-time matrix exponentials are not.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/ControlSystems.cs"
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/StateSpaceModel.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/MatrixRank.cs"
           ],
-          "symbol": "PolynomialRoots",
+          "symbol": "StateSpaceModel",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/ControlSystemsTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/StateSpaceModelTests.cs"
           ],
-          "testSymbol": "ControlSystemsTests"
+          "testSymbol": "StateSpaceModelTests"
         },
         {
           "id": "frequency_domain",
@@ -2009,13 +2017,15 @@
           "status": "covered",
           "notes": "Bode magnitude/phase samples, Nyquist points and root-locus poles (with general polynomial roots) are implemented and tested; full Nyquist encirclement and multivariable control are tracked under nyquist_encirclement_and_multivariable_control.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/ControlSystems.cs"
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/ControlAnalysis.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/PolynomialRoots.cs"
           ],
-          "symbol": "PolynomialRoots",
+          "symbol": "ControlAnalysis",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/ControlSystemsTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/ControlAnalysisTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/PolynomialRootsTests.cs"
           ],
-          "testSymbol": "ControlSystemsTests"
+          "testSymbol": "ControlAnalysisTests"
         },
         {
           "id": "kalman_filter",
@@ -2023,13 +2033,13 @@
           "status": "witnessed",
           "notes": "Scalar predict/update only; multivariate Kalman filtering is not.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/ControlSystems.cs"
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/KalmanFilter1D.cs"
           ],
-          "symbol": "PolynomialRoots",
+          "symbol": "KalmanFilter1D",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/ControlSystemsTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/KalmanFilter1DTests.cs"
           ],
-          "testSymbol": "ControlSystemsTests"
+          "testSymbol": "KalmanFilter1DTests"
         },
         {
           "id": "stability_laws",
@@ -2065,13 +2075,13 @@
           "status": "witnessed",
           "notes": "Finite Nyquist encirclement counting by sampled winding is implemented and tested; robust control, multivariable Kalman/LQR and full Nyquist contour theory remain deferred.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/ControlSystems.cs"
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/ControlAnalysis.cs"
           ],
           "symbol": "ControlAnalysis",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/ControlSystemsTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/ControlAnalysisTests.cs"
           ],
-          "testSymbol": "ControlSystemsTests"
+          "testSymbol": "ControlAnalysisTests"
         }
       ]
     },
@@ -2174,15 +2184,21 @@
           "status": "covered",
           "notes": "Two-level density matrices, von Neumann entropy, depolarizing/Kraus channels, Holevo bound, purity, partial trace, fidelity, trace distance and amplitude damping are implemented and tested.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumInformation.cs",
-            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumChannels.cs",
-            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumInformationExtended.cs"
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/DensityMatrixOperations.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/DensityMatrix.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/KrausChannel.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/HolevoBound.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/AmplitudeDamping.cs"
           ],
-          "symbol": "QuantumInformation",
+          "symbol": "DensityMatrixOperations",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/QuantumInformationAndComputingTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/DensityMatrixOperationsTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/DensityMatrixTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/KrausChannelTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/HolevoBoundTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/AmplitudeDampingTests.cs"
           ],
-          "testSymbol": "QuantumInformationAndComputingTests"
+          "testSymbol": "DensityMatrixOperationsTests"
         },
         {
           "id": "entanglement_and_nonlocality",
@@ -2190,14 +2206,21 @@
           "status": "covered",
           "notes": "Finite two-qubit concurrence/partial trace, CHSH/Tsirelson, no-cloning and GHZ/Mermin witnesses are implemented and tested; general multipartite entanglement and QKD are tracked under multipartite_entanglement_and_qkd.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumInformation.cs",
-            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumInformationExtended.cs"
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/ChshGame.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/Entanglement.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/TsirelsonBound.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/GhzNonlocality.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/NoCloning.cs"
           ],
-          "symbol": "QuantumInformation",
+          "symbol": "ChshGame",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/QuantumInformationAndComputingTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/ChshGameTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/EntanglementTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/TsirelsonBoundTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/GhzNonlocalityTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/NoCloningTests.cs"
           ],
-          "testSymbol": "QuantumInformationAndComputingTests"
+          "testSymbol": "ChshGameTests"
         },
         {
           "id": "quantum_error_correction",
@@ -2205,13 +2228,15 @@
           "status": "witnessed",
           "notes": "Bit-flip repetition code and finite three-qubit stabilizer codes are implemented (see stabilizer_codes); Shor/Steane/surface codes, full stabilizer tableaus and decoders remain deferred.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumInformation.cs"
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/BitFlipCode.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/StabilizerCode.cs"
           ],
-          "symbol": "QuantumInformation",
+          "symbol": "BitFlipCode",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/QuantumInformationAndComputingTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/BitFlipCodeTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/StabilizerCodeTests.cs"
           ],
-          "testSymbol": "QuantumInformationAndComputingTests"
+          "testSymbol": "BitFlipCodeTests"
         },
         {
           "id": "quantum_information_bounds_and_capacity",
@@ -2219,26 +2244,28 @@
           "status": "witnessed",
           "notes": "Finite erasure-channel quantum/classical capacity and coherent information are implemented and tested alongside the covered Holevo bound; general quantum capacity, coherent-information optimization and strong converse remain deferred.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumFoundations.cs"
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/ErasureCapacity.cs"
           ],
-          "symbol": "QuantumErasureCapacity",
+          "symbol": "ErasureCapacity",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/QuantumFoundationsTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/ErasureCapacityTests.cs"
           ],
-          "testSymbol": "QuantumFoundationsTests"
+          "testSymbol": "ErasureCapacityTests"
         },
         {
           "id": "tsirelson_and_no_cloning",
           "topic": "Tsirelson CHSH bound and the no-cloning linearity contradiction",
           "status": "covered",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumFoundations.cs"
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/TsirelsonBound.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/NoCloning.cs"
           ],
           "symbol": "TsirelsonBound",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/QuantumFoundationsTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/TsirelsonBoundTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/NoCloningTests.cs"
           ],
-          "testSymbol": "QuantumFoundationsTests",
+          "testSymbol": "TsirelsonBoundTests",
           "notes": "Classical CHSH bound 2, Tsirelson bound 2√2 and a finite linearity-gap witness forbidding cloning are implemented and tested."
         },
         {
@@ -2246,13 +2273,15 @@
           "topic": "Stabilizer codes, syndromes and single-qubit error decoding",
           "status": "covered",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/StabilizerCodes.cs"
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/StabilizerCode.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/PauliString.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/PauliOperator.cs"
           ],
           "symbol": "StabilizerCode",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/StabilizerCodesTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/StabilizerCodeTests.cs"
           ],
-          "testSymbol": "StabilizerCodesTests",
+          "testSymbol": "StabilizerCodeTests",
           "notes": "Finite Pauli stabilizer codes with syndromes and decoding for the three-qubit bit-flip and phase-flip codes; Shor/Steane/surface codes and fault-tolerant thresholds are deferred."
         },
         {
@@ -2274,15 +2303,15 @@
           "topic": "Holevo bound and erasure-channel quantum capacity",
           "status": "covered",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumChannels.cs",
-            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumFoundations.cs"
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/HolevoBound.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/ErasureCapacity.cs"
           ],
           "symbol": "HolevoBound",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/QuantumChannelsTests.cs",
-            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/QuantumFoundationsTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/HolevoBoundTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/ErasureCapacityTests.cs"
           ],
-          "testSymbol": "QuantumChannelsTests",
+          "testSymbol": "HolevoBoundTests",
           "notes": "Holevo bound and erasure-channel quantum/classical capacity finite witnesses are implemented and tested; general channel capacity/coherent information/strong converse stay tracked in quantum_information_bounds_and_capacity."
         }
       ]
@@ -2296,16 +2325,26 @@
           "status": "covered",
           "notes": "State-vector H/X/CNOT circuits, QFT, Simon distribution, Shor reduction, Clifford+T gate set, ZYZ single-qubit synthesis and finite Clifford+T word approximation are implemented and tested; multi-qubit/compilation scaling is tracked under asymptotic_quantum_compilation.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumComputing.cs",
-            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumCircuits.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/GateCircuit.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/CircuitGate.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/StateVectorSimulation.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/FourierTransformCircuit.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/UniversalGateSets.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/SimonAlgorithm.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/ShorReduction.cs",
             "DSAExperimentation/Domain/Mathematics/Algebra/Representations/SingleQubitSynthesis.cs"
           ],
-          "symbol": "QuantumComputing",
+          "symbol": "GateCircuit",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/QuantumInformationAndComputingTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/GateCircuitTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/StateVectorSimulationTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/FourierTransformCircuitTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/UniversalGateSetsTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/SimonAlgorithmTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/ShorReductionTests.cs",
             "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/SingleQubitSynthesisTests.cs"
           ],
-          "testSymbol": "QuantumInformationAndComputingTests"
+          "testSymbol": "GateCircuitTests"
         },
         {
           "id": "quantum_protocols",
@@ -2313,13 +2352,15 @@
           "status": "covered",
           "notes": "Three-qubit teleportation branches, superdense coding round-trip and one-qubit diagonal-unitary phase estimation are implemented with tests.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumProtocols.cs"
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/Teleportation.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/SuperdenseCoding.cs"
           ],
           "symbol": "Teleportation",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/QuantumProtocolsTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/TeleportationTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/SuperdenseCodingTests.cs"
           ],
-          "testSymbol": "QuantumProtocolsTests"
+          "testSymbol": "TeleportationTests"
         },
         {
           "id": "quantum_algorithms",
@@ -2327,15 +2368,19 @@
           "status": "witnessed",
           "notes": "Finite state-vector implementations; Shor is a reduction to classical factorization rather than full reversible modular exponentiation.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumComputing.cs",
-            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumCircuits.cs",
-            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumProtocols.cs"
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/StateVectorSimulation.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/SimonAlgorithm.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/ShorReduction.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/PhaseEstimation.cs"
           ],
-          "symbol": "QuantumComputing",
+          "symbol": "StateVectorSimulation",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/QuantumInformationAndComputingTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/StateVectorSimulationTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/SimonAlgorithmTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/ShorReductionTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/PhaseEstimationTests.cs"
           ],
-          "testSymbol": "QuantumInformationAndComputingTests"
+          "testSymbol": "StateVectorSimulationTests"
         },
         {
           "id": "fault_tolerance_and_quantum_hardware",
@@ -2357,15 +2402,15 @@
           "status": "covered",
           "notes": "Classical multiplicative-order finding, order-based factorization reduction and finite state-vector quantum order-finding with inverse QFT are implemented and tested; large-scale fault-tolerant Shor is tracked under fault_tolerance_and_quantum_hardware.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/ShorPeriodFinding.cs",
-            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumOrderFinding.cs"
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/ShorsAlgorithm.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/OrderFindingCircuit.cs"
           ],
-          "symbol": "ShorPeriodFinding",
+          "symbol": "ShorsAlgorithm",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/QuantumFoundationsTests.cs",
-            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/QuantumOrderFindingTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/ShorsAlgorithmTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/OrderFindingCircuitTests.cs"
           ],
-          "testSymbol": "QuantumFoundationsTests"
+          "testSymbol": "ShorsAlgorithmTests"
         },
         {
           "id": "asymptotic_quantum_compilation",
@@ -2373,13 +2418,13 @@
           "status": "witnessed",
           "notes": "Finite local H/X/CNOT involution cancellation is implemented and tested; multi-qubit transpilation, deeper circuit optimization and asymptotically efficient Solovay-Kitaev compilation remain deferred.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumCompilationModels.cs"
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/CircuitOptimizer.cs"
           ],
-          "symbol": "QuantumCircuitOptimizer",
+          "symbol": "CircuitOptimizer",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/QuantumCompilationModelsTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/CircuitOptimizerTests.cs"
           ],
-          "testSymbol": "QuantumCompilationModelsTests"
+          "testSymbol": "CircuitOptimizerTests"
         }
       ]
     },
@@ -2406,9 +2451,8 @@
           "status": "witnessed",
           "notes": "Finite query counts and state-vector algorithms; no adversary or polynomial-method lower-bound proofs.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Category/InteractiveProofs.cs",
-            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumComputing.cs",
-            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumCircuits.cs"
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/StateVectorSimulation.cs",
+            "DSAExperimentation/Domain/Mathematics/Category/InteractiveProofs.cs"
           ],
           "symbol": "QuantumComplexityClass",
           "tests": [
@@ -2780,15 +2824,15 @@
           "status": "covered",
           "notes": "Finite S5 equivalence checks, knowledge at a world, common-knowledge reachability and Kripke modal frames.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Relation/FormalEpistemology.cs",
+            "DSAExperimentation/Domain/Mathematics/Relation/EpistemicLogic.cs",
             "DSAExperimentation/Domain/Mathematics/Relation/KripkeSemantics.cs"
           ],
           "symbol": "EpistemicLogic",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Relation/FormalEpistemologyTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Relation/EpistemicLogicTests.cs",
             "DSAExperimentation.Tests/Domain/Mathematics/Relation/KripkeSemanticsTests.cs"
           ],
-          "testSymbol": "FormalEpistemologyTests"
+          "testSymbol": "EpistemicLogicTests"
         },
         {
           "id": "aumann_agreement",
@@ -2796,13 +2840,13 @@
           "status": "covered",
           "notes": "Finite priors, partition posteriors, common-knowledge components and common-knowledge posterior checks.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Relation/FormalEpistemology.cs"
+            "DSAExperimentation/Domain/Mathematics/Relation/AumannAgreement.cs"
           ],
           "symbol": "AumannAgreement",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Relation/FormalEpistemologyTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Relation/AumannAgreementTests.cs"
           ],
-          "testSymbol": "FormalEpistemologyTests"
+          "testSymbol": "AumannAgreementTests"
         },
         {
           "id": "dutch_book_coherence",
@@ -2810,13 +2854,13 @@
           "status": "covered",
           "notes": "Bounded integer-stake search detects sure-loss bets and accepts coherent complementary prices.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Relation/FormalEpistemology.cs"
+            "DSAExperimentation/Domain/Mathematics/Relation/DutchBook.cs"
           ],
           "symbol": "DutchBook",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Relation/FormalEpistemologyTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Relation/DutchBookTests.cs"
           ],
-          "testSymbol": "FormalEpistemologyTests"
+          "testSymbol": "DutchBookTests"
         },
         {
           "id": "bayesian_credence_update",
@@ -2824,15 +2868,15 @@
           "status": "covered",
           "notes": "Finite prior/likelihood conditionalization with normalization; Jeffrey conditioning and higher-order uncertainty are deferred.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Relation/FormalEpistemology.cs",
+            "DSAExperimentation/Domain/Mathematics/Relation/BayesianEpistemology.cs",
             "DSAExperimentation/Domain/Mathematics/Measure/ProbabilityLaws.cs"
           ],
           "symbol": "BayesianEpistemology",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Relation/FormalEpistemologyTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Relation/BayesianEpistemologyTests.cs",
             "DSAExperimentation.Tests/Domain/Mathematics/Measure/ProbabilityAndStatisticsTests.cs"
           ],
-          "testSymbol": "FormalEpistemologyTests"
+          "testSymbol": "BayesianEpistemologyTests"
         },
         {
           "id": "confirmation_theory_and_science_epistemology",
@@ -2840,13 +2884,13 @@
           "status": "witnessed",
           "notes": "Finite AIC/BIC model-selection criteria are implemented and tested; theory choice, evidence hierarchies and broader scientific epistemology remain deferred.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Relation/FormalEpistemology.cs"
+            "DSAExperimentation/Domain/Mathematics/Relation/ModelSelection.cs"
           ],
           "symbol": "ModelSelection",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Relation/FormalEpistemologyTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Relation/ModelSelectionTests.cs"
           ],
-          "testSymbol": "FormalEpistemologyTests"
+          "testSymbol": "ModelSelectionTests"
         },
         {
           "id": "iterated_agm_and_contraction",
@@ -2858,22 +2902,22 @@
           ],
           "symbol": "AgmBeliefRevision",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Relation/FormalEpistemologyTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Relation/AgmAndPresburgerTests.cs"
           ],
-          "testSymbol": "FormalEpistemologyTests"
+          "testSymbol": "AgmAndPresburgerTests"
         },
         {
           "id": "confirmation_measures",
           "topic": "Bayesian confirmation measures",
           "status": "covered",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Relation/FormalEpistemology.cs"
+            "DSAExperimentation/Domain/Mathematics/Relation/ConfirmationMeasures.cs"
           ],
           "symbol": "ConfirmationMeasures",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Relation/FormalEpistemologyTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Relation/ConfirmationMeasuresTests.cs"
           ],
-          "testSymbol": "FormalEpistemologyTests",
+          "testSymbol": "ConfirmationMeasuresTests",
           "notes": "Finite posterior, difference confirmation and log-likelihood-ratio measures are implemented and tested."
         },
         {
@@ -2885,9 +2929,9 @@
           ],
           "symbol": "AgmBeliefRevision",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Relation/FormalEpistemologyTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Relation/AgmAndPresburgerTests.cs"
           ],
-          "testSymbol": "FormalEpistemologyTests",
+          "testSymbol": "AgmAndPresburgerTests",
           "notes": "Finite ranking contraction removes an entailed formula by promoting the closest counterexample worlds; full AGM postulates and iterated contraction remain deferred."
         }
       ]

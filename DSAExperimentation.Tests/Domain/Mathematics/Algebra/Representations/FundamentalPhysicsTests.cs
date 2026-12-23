@@ -15,19 +15,19 @@ public sealed class FundamentalPhysicsTests
     [Fact]
     public void PauliMatrices_SquareToIdentityAndAnticommute()
     {
-        Assert.Equal(ComplexMatrix2.Identity, QuantumMechanics.PauliX * QuantumMechanics.PauliX);
-        Assert.Equal(ComplexMatrix2.Identity, QuantumMechanics.PauliY * QuantumMechanics.PauliY);
-        Assert.Equal(ComplexMatrix2.Identity, QuantumMechanics.PauliZ * QuantumMechanics.PauliZ);
+        Assert.Equal(ComplexMatrix2.Identity, QubitOperations.PauliX * QubitOperations.PauliX);
+        Assert.Equal(ComplexMatrix2.Identity, QubitOperations.PauliY * QubitOperations.PauliY);
+        Assert.Equal(ComplexMatrix2.Identity, QubitOperations.PauliZ * QubitOperations.PauliZ);
         Assert.Equal(
             ComplexMatrix2.Zero,
-            (QuantumMechanics.PauliX * QuantumMechanics.PauliY) + (QuantumMechanics.PauliY * QuantumMechanics.PauliX));
+            (QubitOperations.PauliX * QubitOperations.PauliY) + (QubitOperations.PauliY * QubitOperations.PauliX));
         Assert.Equal(
             ComplexMatrix2.Zero,
-            (QuantumMechanics.PauliX * QuantumMechanics.PauliZ) + (QuantumMechanics.PauliZ * QuantumMechanics.PauliX));
+            (QubitOperations.PauliX * QubitOperations.PauliZ) + (QubitOperations.PauliZ * QubitOperations.PauliX));
         Assert.Equal(
             ComplexMatrix2.Zero,
-            (QuantumMechanics.PauliY * QuantumMechanics.PauliZ) + (QuantumMechanics.PauliZ * QuantumMechanics.PauliY));
-        var hadamardSquared = QuantumMechanics.Hadamard * QuantumMechanics.Hadamard;
+            (QubitOperations.PauliY * QubitOperations.PauliZ) + (QubitOperations.PauliZ * QubitOperations.PauliY));
+        var hadamardSquared = QubitOperations.Hadamard * QubitOperations.Hadamard;
         Assert.Equal(1.0, hadamardSquared.A.Real, 12);
         Assert.Equal(0.0, hadamardSquared.B.Magnitude, 12);
         Assert.Equal(0.0, hadamardSquared.C.Magnitude, 12);
@@ -37,11 +37,11 @@ public sealed class FundamentalPhysicsTests
     [Fact]
     public void BornRule_AndQubitVectorSpace_MatchQuantumLaws()
     {
-        var plus = QuantumMechanics.PlusState;
+        var plus = QubitOperations.PlusState;
 
-        Assert.Equal(1.0, QuantumMechanics.NormSquared(plus), 12);
-        Assert.Equal(0.5, QuantumMechanics.BornProbability(plus, QuantumMechanics.ZeroState), 12);
-        Assert.Equal(0.5, QuantumMechanics.BornProbability(plus, QuantumMechanics.OneState), 12);
+        Assert.Equal(1.0, QubitOperations.NormSquared(plus), 12);
+        Assert.Equal(0.5, QubitOperations.BornProbability(plus, QubitOperations.ZeroState), 12);
+        Assert.Equal(0.5, QubitOperations.BornProbability(plus, QubitOperations.OneState), 12);
 
         ComplexVector vector = new(Complex.One, new Complex(0, 1));
         var scaled = QubitVectorSpace.Scale(vector, new Complex(2, 0));
@@ -49,7 +49,7 @@ public sealed class FundamentalPhysicsTests
         Assert.Equal(
             QubitVectorSpace.Identity,
             QubitVectorSpace.Combine(vector, QubitVectorSpace.Invert(vector)));
-        Assert.Equal(4, QuantumMechanics.TensorProduct(QuantumMechanics.ZeroState, QuantumMechanics.OneState).Length);
+        Assert.Equal(4, QubitOperations.TensorProduct(QubitOperations.ZeroState, QubitOperations.OneState).Length);
     }
 
     [Fact]

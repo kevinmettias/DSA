@@ -133,7 +133,10 @@
         "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/AdvancedCodes.cs",
         "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/CommunicationTheory.cs",
         "DSAExperimentation/Domain/Mathematics/Algebra/Harmonic/SignalAnalysis.cs",
-        "DSAExperimentation/Domain/Mathematics/Algebra/Representations/ControlSystems.cs",
+        "DSAExperimentation/Domain/Mathematics/Algebra/Representations/TransferFunction.cs",
+        "DSAExperimentation/Domain/Mathematics/Algebra/Representations/ControlAnalysis.cs",
+        "DSAExperimentation/Domain/Mathematics/Algebra/Representations/StateSpaceModel.cs",
+        "DSAExperimentation/Domain/Mathematics/Algebra/Representations/KalmanFilter1D.cs",
         "DSAExperimentation/Domain/Mathematics/Algebra/Representations/SignalFlowGraph.cs"
       ],
       "symbol": "ConstellationPoint",
@@ -161,14 +164,16 @@
       "status": "implemented",
       "notes": "All 7 worklist requirements are covered (5 covered, 2 context).",
       "evidence": [
-        "DSAExperimentation/Domain/Mathematics/Category/SubstructuralLogic.cs",
+        "DSAExperimentation/Domain/Mathematics/Category/StructuralRules.cs",
+        "DSAExperimentation/Domain/Mathematics/Category/LinearSequentCalculus.cs",
         "DSAExperimentation/Domain/Mathematics/Relation/Provability/ProvabilityLogic.cs"
       ],
       "symbol": "StructuralRules",
       "tests": [
-        "DSAExperimentation.Tests/Domain/Mathematics/Category/SubstructuralLogicTests.cs"
+        "DSAExperimentation.Tests/Domain/Mathematics/Category/StructuralRuleSpectrumTests.cs",
+        "DSAExperimentation.Tests/Domain/Mathematics/Category/LinearSequentCalculusTests.cs"
       ],
-      "testSymbol": "SubstructuralLogicTests"
+      "testSymbol": "StructuralRuleSpectrumTests"
     },
     {
       "source": "The math problem corpus — a witness/invariant catalog",
@@ -389,28 +394,37 @@
       "status": "implemented",
       "notes": "All 10 worklist requirements are covered (10 covered, 0 context).",
       "evidence": [
-        "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumInformation.cs",
-        "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumChannels.cs"
+        "DSAExperimentation/Domain/Mathematics/Algebra/Representations/DensityMatrixOperations.cs",
+        "DSAExperimentation/Domain/Mathematics/Algebra/Representations/ChshGame.cs",
+        "DSAExperimentation/Domain/Mathematics/Algebra/Representations/BitFlipCode.cs",
+        "DSAExperimentation/Domain/Mathematics/Algebra/Representations/KrausChannel.cs",
+        "DSAExperimentation/Domain/Mathematics/Algebra/Representations/HolevoBound.cs"
       ],
-      "symbol": "QuantumInformation",
+      "symbol": "DensityMatrixOperations",
       "tests": [
-        "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/QuantumInformationAndComputingTests.cs"
+        "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/DensityMatrixOperationsTests.cs",
+        "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/ChshGameTests.cs",
+        "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/BitFlipCodeTests.cs"
       ],
-      "testSymbol": "QuantumInformationAndComputingTests"
+      "testSymbol": "DensityMatrixOperationsTests"
     },
     {
       "source": "Quantum computing — Shor/Grover, the QFT, quantum circuits, gate sets, and BQP/QMA",
       "status": "implemented",
       "notes": "All 15 worklist requirements are covered (14 covered, 1 context).",
       "evidence": [
-        "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumComputing.cs",
-        "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumCircuits.cs"
+        "DSAExperimentation/Domain/Mathematics/Algebra/Representations/StateVectorSimulation.cs",
+        "DSAExperimentation/Domain/Mathematics/Algebra/Representations/GateCircuit.cs",
+        "DSAExperimentation/Domain/Mathematics/Algebra/Representations/FourierTransformCircuit.cs",
+        "DSAExperimentation/Domain/Mathematics/Algebra/Representations/UniversalGateSets.cs"
       ],
-      "symbol": "QuantumComputing",
+      "symbol": "GateCircuit",
       "tests": [
-        "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/QuantumCircuitsTests.cs"
+        "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/GateCircuitTests.cs",
+        "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/FourierTransformCircuitTests.cs",
+        "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/UniversalGateSetsTests.cs"
       ],
-      "testSymbol": "QuantumCircuitsTests"
+      "testSymbol": "GateCircuitTests"
     },
     {
       "source": "Probability theory — concentration inequalities, limit theorems, and Bayes' rule",
@@ -672,7 +686,8 @@
       "notes": "STLC, System F, MLTT fragment, Hilbert, natural deduction, Kripke frames, AGM, Presburger one-variable.",
       "tests": [
         "DSAExperimentation.Tests/Domain/Mathematics/Category/HilbertLogicTests.cs",
-        "DSAExperimentation.Tests/Domain/Mathematics/Category/SubstructuralLogicTests.cs",
+        "DSAExperimentation.Tests/Domain/Mathematics/Category/StructuralRuleSpectrumTests.cs",
+        "DSAExperimentation.Tests/Domain/Mathematics/Category/LinearSequentCalculusTests.cs",
         "DSAExperimentation.Tests/Domain/Mathematics/Category/SimplyTypedLambdaTests.cs"
       ]
     },
@@ -734,10 +749,13 @@
       "status": "witnessed",
       "evidence": [
         "DSAExperimentation/Domain/Mathematics/Algebra/Representations/FundamentalPhysics.cs",
-        "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumMechanics.cs",
+        "DSAExperimentation/Domain/Mathematics/Algebra/Representations/ComplexField.cs",
+        "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QubitOperations.cs",
         "DSAExperimentation/Domain/Mathematics/Algebra/Representations/SolidStatePhysics.cs",
-        "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumComputing.cs",
-        "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumInformation.cs",
+        "DSAExperimentation/Domain/Mathematics/Algebra/Representations/StateVectorSimulation.cs",
+        "DSAExperimentation/Domain/Mathematics/Algebra/Representations/DensityMatrixOperations.cs",
+        "DSAExperimentation/Domain/Mathematics/Algebra/Representations/ChshGame.cs",
+        "DSAExperimentation/Domain/Mathematics/Algebra/Representations/BitFlipCode.cs",
         "DSAExperimentation/Domain/Science/Physics/ClassicalPhysics.cs",
         "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations",
         "DSAExperimentation.Tests/Domain/Science/Physics"
@@ -748,7 +766,8 @@
         "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/FundamentalPhysicsTests.cs",
         "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/ModernPhysicsTests.cs",
         "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/ChernNumberTests.cs",
-        "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/QuantumChannelsTests.cs"
+        "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/KrausChannelTests.cs",
+        "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/HolevoBoundTests.cs"
       ]
     },
     {
@@ -910,10 +929,14 @@
       "status": "witnessed",
       "evidence": [
         "DSAExperimentation/Domain/Computing/Circuits/AnalogCircuits.cs",
-        "DSAExperimentation/Domain/Mathematics/Algebra/Representations/ControlSystems.cs",
+        "DSAExperimentation/Domain/Mathematics/Algebra/Representations/TransferFunction.cs",
+        "DSAExperimentation/Domain/Mathematics/Algebra/Representations/ControlAnalysis.cs",
+        "DSAExperimentation/Domain/Mathematics/Algebra/Representations/StateSpaceModel.cs",
+        "DSAExperimentation/Domain/Mathematics/Algebra/Representations/KalmanFilter1D.cs",
         "DSAExperimentation/Domain/Science/Engineering/EngineeringFacts.cs",
         "DSAExperimentation.Tests/Domain/Computing/Circuits/CircuitTests.cs",
-        "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/ControlSystemsTests.cs",
+        "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/TransferFunctionTests.cs",
+        "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/ControlAnalysisTests.cs",
         "DSAExperimentation.Tests/Domain/Science/Engineering/EngineeringTests.cs"
       ],
       "notes": "Nodal analysis, Mobius/Smith chart, symmetrical components, transfer matrices, AC series-RLC impedance and classical transfer-function/state-space/Kalman control analysis.",

@@ -3198,6 +3198,7 @@ DSAExperimentation.DataStructures.Associative.Prefixes.SortedPrefixMap`1	impleme
 DSAExperimentation.DataStructures.Associative.Probabilistic.BloomFilter`1	implements	DSAExperimentation.DataStructures.Capabilities.Probabilistic.IMembershipFilter`1	Declared	declaration: implemented interface
 DSAExperimentation.DataStructures.Associative.Probabilistic.CentroidQuantileSketch	implements	DSAExperimentation.DataStructures.Capabilities.Probabilistic.IQuantileSketch	Declared	declaration: implemented interface
 DSAExperimentation.DataStructures.Associative.Probabilistic.CountMinSketch`1	implements	DSAExperimentation.DataStructures.Capabilities.Probabilistic.IFrequencySketch`1	Declared	declaration: implemented interface
+DSAExperimentation.DataStructures.Associative.Probabilistic.CountSketch`1	implements	DSAExperimentation.DataStructures.Capabilities.Probabilistic.IFrequencySketch`1	Declared	declaration: implemented interface
 DSAExperimentation.DataStructures.Associative.Probabilistic.CountingBloomFilter`1	implements	DSAExperimentation.DataStructures.Capabilities.Probabilistic.IMembershipFilter`1	Declared	declaration: implemented interface
 DSAExperimentation.DataStructures.Associative.Probabilistic.CuckooFilter`1	implements	DSAExperimentation.DataStructures.Capabilities.Probabilistic.IMembershipFilter`1	Declared	declaration: implemented interface
 DSAExperimentation.DataStructures.Associative.Probabilistic.GreenwaldKhannaSketch	implements	DSAExperimentation.DataStructures.Capabilities.Probabilistic.IQuantileSketch	Declared	declaration: implemented interface
@@ -4884,6 +4885,7 @@ DSAExperimentation.Domain.Mathematics.Topology.Torus	implements	DSAExperimentati
 DSAExperimentation.Domain.Mathematics.Topology.TropicalGeometry	requires	DSAExperimentation.Domain.Mathematics.Algebra.Semirings.ISelectiveSemiring`1	Declared	declaration: generic constraint
 DSAExperimentation.Domain.Mathematics.Topology.VectorMatroid`1	implements	DSAExperimentation.Domain.Mathematics.Topology.IMatroid`1	Declared	declaration: implemented interface
 DSAExperimentation.Domain.Mathematics.Topology.VectorMatroid`1	requires	DSAExperimentation.Domain.Mathematics.Algebra.Rings.IField`1	Declared	declaration: generic constraint
+DSAExperimentation.Domain.Science.Chemistry.MassActionEquilibrium	requires	DSAExperimentation.Domain.Mathematics.Algebra.Modulus.IPrimeModulus	Declared	declaration: generic constraint
 DSAExperimentation.Domain.Science.Dna.DnaBases	implements	DSAExperimentation.DataStructures.Associative.Alphabets.IAlphabet	Declared	declaration: implemented interface
 DSAExperimentation.Domain.Science.Time.Calendars.Calendar`1	requires	DSAExperimentation.Domain.Science.Time.Calendars.ICalendar	Declared	declaration: generic constraint
 DSAExperimentation.Domain.Science.Time.Calendars.GregorianCalendar	implements	DSAExperimentation.Domain.Science.Time.Calendars.ICalendar	Declared	declaration: implemented interface

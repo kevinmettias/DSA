@@ -22722,6 +22722,13 @@
       "source": "declaration: implemented interface"
     },
     {
+      "from": "DSAExperimentation.DataStructures.Associative.Probabilistic.CountSketch\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.DataStructures.Capabilities.Probabilistic.IFrequencySketch\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
       "from": "DSAExperimentation.DataStructures.Associative.Probabilistic.CountingBloomFilter\u00601",
       "kind": "implements",
       "to": "DSAExperimentation.DataStructures.Capabilities.Probabilistic.IMembershipFilter\u00601",
@@ -34520,6 +34527,13 @@
       "from": "DSAExperimentation.Domain.Mathematics.Topology.VectorMatroid\u00601",
       "kind": "requires",
       "to": "DSAExperimentation.Domain.Mathematics.Algebra.Rings.IField\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Science.Chemistry.MassActionEquilibrium",
+      "kind": "requires",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Modulus.IPrimeModulus",
       "evidence": "Declared",
       "source": "declaration: generic constraint"
     },
