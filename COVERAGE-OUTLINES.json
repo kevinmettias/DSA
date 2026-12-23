@@ -213,8 +213,16 @@
         {
           "id": "general_modal_completeness",
           "topic": "General modal completeness and arbitrary frame classes",
-          "status": "deferred",
-          "notes": "General modal completeness proofs for arbitrary logics/frame classes and bisimulation minimization are deferred; finite modal/deontic/doxastic/dynamic/counterfactual/default/temporal witnesses are implemented."
+          "status": "witnessed",
+          "notes": "Finite frame/valuation enumeration for modal validity is implemented and tested; general modal completeness proofs and bisimulation minimization remain deferred.",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Relation/KripkeSemantics.cs"
+          ],
+          "symbol": "KripkeValidity",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Relation/KripkeSemanticsTests.cs"
+          ],
+          "testSymbol": "KripkeSemanticsTests"
         },
         {
           "id": "proof_nets_and_cut_elimination",
@@ -2533,8 +2541,16 @@
         {
           "id": "lower_bounds_and_proof_complexity",
           "topic": "Circuit lower bounds, proof complexity and separation theorems",
-          "status": "deferred",
-          "notes": "No explicit circuit lower-bound proofs, proof-complexity measures or separation constructions beyond documented open problems."
+          "status": "witnessed",
+          "notes": "Finite resolution refutation checking is implemented and tested; explicit circuit lower-bound proofs and proof-complexity lower bounds remain deferred.",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Category/ResolutionProof.cs"
+          ],
+          "symbol": "ResolutionProof",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Category/ResolutionProofTests.cs"
+          ],
+          "testSymbol": "ResolutionProofTests"
         },
         {
           "id": "zero_knowledge_proofs",
@@ -2870,8 +2886,16 @@
         {
           "id": "algorithmic_probability_and_solomonoff",
           "topic": "Algorithmic probability, Solomonoff induction and universal prediction",
-          "status": "deferred",
-          "notes": "Finite periodic-program Solomonoff prediction is covered in finite_solomonoff_prediction; universal semimeasures, limit algorithmic probability and compression-based induction remain deferred."
+          "status": "witnessed",
+          "notes": "Finite weighted package of binary programs and finite periodic Solomonoff prediction are implemented and tested; universal limit semimeasures and compression-based induction remain deferred.",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Measure/SolomonoffPrediction.cs"
+          ],
+          "symbol": "FiniteUniversalSemimeasure",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Measure/ComputationalEpistemologyTests.cs"
+          ],
+          "testSymbol": "ComputationalEpistemologyTests"
         },
         {
           "id": "recursive_inductive_inference_criteria",

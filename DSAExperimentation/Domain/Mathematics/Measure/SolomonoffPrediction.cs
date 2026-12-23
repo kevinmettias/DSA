@@ -1,5 +1,32 @@
 namespace DSAExperimentation.Domain.Mathematics.Measure;
 
+/// <summary>Finite weighted package of all finite binary program strings.</summary>
+public static class FiniteUniversalSemimeasure
+{
+    /// <summary>The weight 2^{-(2|p|+1)} assigned to a finite binary program.</summary>
+    /// <param name="program">The binary program string.</param>
+    /// <returns>The program's weight.</returns>
+    public static double ProgramWeight(string program)
+    {
+        ArgumentNullException.ThrowIfNull(program);
+        if (program.Any(symbol => symbol is not ('0' or '1')))
+        {
+            throw new ArgumentException("Programs must be binary strings.", nameof(program));
+        }
+
+        return Math.Pow(2, -((2 * program.Length) + 1));
+    }
+
+    /// <summary>The total weight of all binary strings of length at most maxLength.</summary>
+    /// <param name="maxLength">The nonnegative maximum length.</param>
+    /// <returns>The finite sum 1 − 2^{-(maxLength+1)}.</returns>
+    public static double SumUpToLength(int maxLength)
+    {
+        ArgumentOutOfRangeException.ThrowIfNegative(maxLength);
+        return 1.0 - Math.Pow(2, -(maxLength + 1));
+    }
+}
+
 /// <summary>Finite periodic-program Solomonoff mixture and next-bit prediction.</summary>
 public sealed class FiniteSolomonoffPredictor
 {

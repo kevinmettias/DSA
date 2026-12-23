@@ -80,3 +80,94 @@ public static class KripkeSemantics
             new ModalImplies(new ModalBox(p), new ModalBox(q)));
     }
 }
+
+/// <summary>Finite frame enumeration for modal validity witnesses.</summary>
+public static class KripkeValidity
+{
+    /// <summary>Checks validity over every relational frame and valuation up to a state bound.</summary>
+    /// <param name="formula">The modal formula.</param>
+    /// <param name="maximumStates">The largest frame size, between 1 and 2.</param>
+    /// <returns>True when every enumerated frame and valuation forces the formula.</returns>
+    public static bool IsValidOnAllSmallFrames(ModalFormula formula, int maximumStates = 2)
+    {
+        ArgumentNullException.ThrowIfNull(formula);
+        if (maximumStates < 1 || maximumStates > 2)
+        {
+            throw new ArgumentOutOfRangeException(nameof(maximumStates));
+        }
+
+        var atoms = new List<string>();
+        CollectAtoms(formula, atoms);
+        for (var states = 1; states <= maximumStates; states++)
+        {
+            var relations = 1 << (states * states);
+            for (var relationMask = 0; relationMask < relations; relationMask++)
+            {
+                var accessibility = new int[states][];
+                for (var state = 0; state < states; state++)
+                {
+                    var successors = new List<int>();
+                    for (var target = 0; target < states; target++)
+                    {
+                        if ((relationMask & (1 << ((state * states) + target))) != 0)
+                        {
+                            successors.Add(target);
+                        }
+                    }
+
+                    accessibility[state] = [.. successors];
+                }
+
+                var valuationCount = 1 << (states * atoms.Count);
+                for (var valuationMask = 0; valuationMask < valuationCount; valuationMask++)
+                {
+                    var model = new KripkeModel(
+                        accessibility,
+                        (state, atom) =>
+                        {
+                            var atomIndex = atoms.IndexOf(atom);
+                            return atomIndex >= 0
+                                && ((valuationMask >> ((state * atoms.Count) + atomIndex)) & 1) != 0;
+                        });
+                    if (!model.IsValid(formula))
+                    {
+                        return false;
+                    }
+                }
+            }
+        }
+
+        return true;
+    }
+
+    private static void CollectAtoms(ModalFormula formula, List<string> atoms)
+    {
+        switch (formula)
+        {
+            case ModalAtom atom:
+                if (!atoms.Contains(atom.Name))
+                {
+                    atoms.Add(atom.Name);
+                }
+
+                break;
+            case ModalNot negation:
+                CollectAtoms(negation.Inner, atoms);
+                break;
+            case ModalAnd conjunction:
+                CollectAtoms(conjunction.Left, atoms);
+                CollectAtoms(conjunction.Right, atoms);
+                break;
+            case ModalImplies implication:
+                CollectAtoms(implication.Left, atoms);
+                CollectAtoms(implication.Right, atoms);
+                break;
+            case ModalBox box:
+                CollectAtoms(box.Inner, atoms);
+                break;
+            case ModalDiamond diamond:
+                CollectAtoms(diamond.Inner, atoms);
+                break;
+        }
+    }
+}

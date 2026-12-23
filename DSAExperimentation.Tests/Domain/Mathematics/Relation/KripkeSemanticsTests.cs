@@ -35,4 +35,13 @@ public sealed class KripkeSemanticsTests
         Assert.False(model.IsValid(four));
         Assert.False(model.Forces(0, four));
     }
+
+    [Fact]
+    public void KripkeValidity_EnumeratesSmallFramesAndRejectsNonReflexiveT()
+    {
+        Assert.True(KripkeValidity.IsValidOnAllSmallFrames(KripkeSemantics.DistributionAxiom(), 2));
+        var p = new ModalAtom("p");
+        Assert.False(KripkeValidity.IsValidOnAllSmallFrames(
+            new ModalImplies(new ModalBox(p), p), 1));
+    }
 }

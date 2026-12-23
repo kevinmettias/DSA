@@ -60,6 +60,15 @@ public sealed class ComputationalEpistemologyTests
     }
 
     [Fact]
+    public void FiniteUniversalSemimeasure_SumsFiniteProgramPackageBelowOne()
+    {
+        Assert.Equal(0.5, FiniteUniversalSemimeasure.ProgramWeight(string.Empty), 12);
+        Assert.Equal(0.125, FiniteUniversalSemimeasure.ProgramWeight("0"), 12);
+        Assert.Equal(31.0 / 32.0, FiniteUniversalSemimeasure.SumUpToLength(4), 12);
+        Assert.Throws<ArgumentException>(() => FiniteUniversalSemimeasure.ProgramWeight("012"));
+    }
+
+    [Fact]
     public void NoFreeLunch_EveryDeterministicLearnerAveragesHalfAccuracy()
     {
         Assert.Equal(0.5, NoFreeLunch.ExpectedAccuracy(_ => true, 3), 12);
