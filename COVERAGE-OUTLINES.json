@@ -196,13 +196,13 @@
           "status": "covered",
           "notes": "Finite witnesses exist for Belnap paraconsistent, deontic/doxastic, dynamic, counterfactual/conditional, default, infinitary, free, spatial/topological, Lukasiewicz fuzzy, temporal and independence-friendly logics; proof calculi/completeness are tracked under philosophical_logic_proof_theories.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Category/PhilosophicalLogics.cs"
+            "DSAExperimentation/Domain/Mathematics/Relation/BelnapValue.cs"
           ],
           "symbol": "ParaconsistentLogic",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Category/PhilosophicalLogicsTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Relation/BelnapValueTests.cs"
           ],
-          "testSymbol": "PhilosophicalLogicsTests"
+          "testSymbol": "BelnapValueTests"
         },
         {
           "id": "substructural_linear_affine_relevance_logics",

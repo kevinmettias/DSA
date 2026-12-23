@@ -1257,13 +1257,13 @@
           "outlineRef": "field/logic/philosophical_logics",
           "notes": "Worklist requirement mapped to field/logic/philosophical_logics: Finite witnesses exist for Belnap paraconsistent, deontic/doxastic, dynamic, counterfactual/conditional, default, infinitary, free, spatial/topological, Lukasiewicz fuzzy, temporal and independence-friendly logics; proof calculi/completeness are tracked under philosophical_logic_proof_theories.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Category/PhilosophicalLogics.cs"
+            "DSAExperimentation/Domain/Mathematics/Relation/BelnapValue.cs"
           ],
           "symbol": "ParaconsistentLogic",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Category/PhilosophicalLogicsTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Relation/BelnapValueTests.cs"
           ],
-          "testSymbol": "PhilosophicalLogicsTests"
+          "testSymbol": "BelnapValueTests"
         },
         {
           "id": "logic-audit",
@@ -1278,13 +1278,13 @@
           "outlineRef": "field/logic/philosophical_logics",
           "notes": "Resolution note: PhilosophicalLogics.cs and SubstructuralLogic.cs implement the named semantic/proof witnesses.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Category/PhilosophicalLogics.cs"
+            "DSAExperimentation/Domain/Mathematics/Relation/BelnapValue.cs"
           ],
           "symbol": "ParaconsistentLogic",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Category/PhilosophicalLogicsTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Relation/BelnapValueTests.cs"
           ],
-          "testSymbol": "PhilosophicalLogicsTests"
+          "testSymbol": "BelnapValueTests"
         },
         {
           "id": "logic-tail",
@@ -1293,13 +1293,13 @@
           "outlineRef": "field/logic/philosophical_logics",
           "notes": "Fuzzy, default, ordered and IFL finite witnesses are covered by the philosophical/substructural items.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Category/PhilosophicalLogics.cs"
+            "DSAExperimentation/Domain/Mathematics/Relation/BelnapValue.cs"
           ],
           "symbol": "ParaconsistentLogic",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Category/PhilosophicalLogicsTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Relation/BelnapValueTests.cs"
           ],
-          "testSymbol": "PhilosophicalLogicsTests"
+          "testSymbol": "BelnapValueTests"
         },
         {
           "id": "logic-u51",
