@@ -19,6 +19,20 @@ public sealed class W7AlgorithmTests
             SequenceAlignment.NeedlemanWunsch("GATTACA", "GCATGCU"),
             SequenceAlignment.Hirschberg("GATTACA", "GCATGCU"));
         Assert.Equal(18000, SequenceAlignment.MatrixChain([10, 20, 30, 40]));
+        Assert.Equal(4, SequenceAlignment.SmithWaterman("GATTACA", "TTAC"));
+        Assert.Equal(0, SequenceAlignment.SmithWaterman("ABC", "XYZ"));
+        Assert.Equal(3, SequenceAlignment.UnitCostEditDistance("kitten", "sitting"));
+        Assert.Equal(2, SequenceAlignment.UnitCostEditDistance("flaw", "lawn"));
+
+        var alignment = SequenceAlignment.HirschbergAlignment("AGTA", "ATA");
+        Assert.Equal(2, alignment.Score);
+        Assert.Equal(alignment.First.Length, alignment.Second.Length);
+        Assert.Equal(4, alignment.First.Length);
+        Assert.Equal(SequenceAlignment.NeedlemanWunsch("AGTA", "ATA"), alignment.Score);
+
+        var larger = SequenceAlignment.HirschbergAlignment("GATTACA", "GCATGCU");
+        Assert.Equal(SequenceAlignment.NeedlemanWunsch("GATTACA", "GCATGCU"), larger.Score);
+        Assert.Equal(larger.First.Length, larger.Second.Length);
     }
 
     [Fact]

@@ -5006,6 +5006,141 @@
         }
       ],
       "derivedStatus": "implemented"
+    },
+    {
+      "title": "Program W content audit — hollow strategies and missing variants",
+      "requirements": [
+        {
+          "id": "r1",
+          "sourceText": "Program W content audit — hollow strategies and missing variants (recorded 2026-12-23).",
+          "status": "context",
+          "notes": "Program W content audit framing; implementation tracked by the finding requirements."
+        },
+        {
+          "id": "r2",
+          "sourceText": "The Program W specs live in `IMPROVEMENT-WORKLIST-PROGRAM.md`, which `WORKLIST-REQUIREMENTS.json` does not read (none of its 38 tracked objectives is a W or U item), so no guard checks a W item's named algorithms and the \"DONE\" markers there record a commit, not its content.",
+          "status": "missing",
+          "notes": "Program W content audit finding; tracked for implementation."
+        },
+        {
+          "id": "r3",
+          "sourceText": "A content audit of W1–W24 against the code found three hollow strategies and six missing variants.",
+          "status": "missing",
+          "notes": "Program W content audit finding; tracked for implementation."
+        },
+        {
+          "id": "r4",
+          "sourceText": "W2's `TDigestSketch`, `GreenwaldKhannaSketch` and `KllSketch` all wrap the same `CentroidQuantileSketch` with capacities 24, 16 and 32, so none implements its algorithm (the t-digest scale function, the Greenwald–Khanna `(v, g, Δ)` tuples with their εn rank-error bound, the KLL compactor hierarchy) or states its own bound.",
+          "status": "missing",
+          "notes": "Program W content audit finding; tracked for implementation."
+        },
+        {
+          "id": "r5",
+          "sourceText": "W6's R-tree is a bounding-volume hierarchy rebuilt on every insert, with no node split, no M/m fanout bound and no least-enlargement insertion.",
+          "status": "missing",
+          "notes": "Program W content audit finding; tracked for implementation."
+        },
+        {
+          "id": "r6",
+          "sourceText": "W13's `Cdcl` calls the same solver as `Dpll` and differs only in trying `true` before `false`, with no clause learning, no watched literals, no conflict analysis and no non-chronological backjumping.",
+          "status": "missing",
+          "notes": "Program W content audit finding; tracked for implementation."
+        },
+        {
+          "id": "r7",
+          "sourceText": "W2's count sketch is missing (only Count-Min shipped).",
+          "status": "covered",
+          "notes": "Implemented CountSketch with signed buckets, median estimation and tested frequencies.",
+          "evidence": [
+            "DSAExperimentation/DataStructures/Associative/Probabilistic/Estimators.cs"
+          ],
+          "symbol": "CountSketch",
+          "tests": [
+            "DSAExperimentation.Tests/DataStructures/Associative/Probabilistic/ProbabilisticStructuresTests.cs"
+          ],
+          "testSymbol": "ProbabilisticStructuresTests"
+        },
+        {
+          "id": "r8",
+          "sourceText": "W7's Smith–Waterman local alignment and unit-cost edit distance are missing, and its Hirschberg returns only a score, not the linear-space alignment it exists to reconstruct.",
+          "status": "covered",
+          "notes": "Implemented Smith-Waterman local alignment, unit-cost edit distance and Hirschberg alignment reconstruction with tests.",
+          "evidence": [
+            "DSAExperimentation/Algorithms/Sequences/Alignment/SequenceAlignment.cs"
+          ],
+          "symbol": "SequenceAlignment",
+          "tests": [
+            "DSAExperimentation.Tests/Algorithms/Sequences/Alignment/W7AlgorithmTests.cs"
+          ],
+          "testSymbol": "W7AlgorithmTests"
+        },
+        {
+          "id": "r9",
+          "sourceText": "W20's Lengauer–Tarjan dominator algorithm is missing (an iterative dominator-set solution shipped instead).",
+          "status": "missing",
+          "notes": "Program W content audit finding; tracked for implementation."
+        },
+        {
+          "id": "r10",
+          "sourceText": "W21's rendezvous hashing and Maglev are missing (only the consistent-hash ring shipped).",
+          "status": "missing",
+          "notes": "Program W content audit finding; tracked for implementation."
+        },
+        {
+          "id": "r11",
+          "sourceText": "W22's two-phase locking is missing (conflict serializability shipped).",
+          "status": "missing",
+          "notes": "Program W content audit finding; tracked for implementation."
+        },
+        {
+          "id": "r12",
+          "sourceText": "W23's event-time watermarks are missing (tumbling, sliding and session windows shipped).",
+          "status": "missing",
+          "notes": "Program W content audit finding; tracked for implementation."
+        },
+        {
+          "id": "r13",
+          "sourceText": "A second pass, reading each strategy's body for its defining mechanism, found four more.",
+          "status": "missing",
+          "notes": "Program W content audit finding; tracked for implementation."
+        },
+        {
+          "id": "r14",
+          "sourceText": "W16's `Mpr` is a pure alias whose `Distance` returns `Gjk.Distance` and whose `PenetrationDepth` returns `Epa.PenetrationDepth`, so no portal refinement exists and its agreement test cannot fail; W16's EPA also returns only a depth, with no contact normal or contact points.",
+          "status": "missing",
+          "notes": "Program W content audit finding; tracked for implementation."
+        },
+        {
+          "id": "r15",
+          "sourceText": "W5's k-server surface has the offline optimum (`WorkFunctionOptimal`, a DP over configurations) but not the online work-function algorithm that moves to minimize the work function plus the move distance.",
+          "status": "missing",
+          "notes": "Program W content audit finding; tracked for implementation."
+        },
+        {
+          "id": "r16",
+          "sourceText": "W3's `RrbVector` is a chunked persistent tree with no relaxed size tables and no concatenation, the operation an RRB vector exists for.",
+          "status": "missing",
+          "notes": "Program W content audit finding; tracked for implementation."
+        },
+        {
+          "id": "r17",
+          "sourceText": "W17's `GenerationalCollector.CollectNursery` marks the whole heap from the roots, old generation included, and only restricts the sweep to the nursery, so it has no remembered set or write barrier and contradicts its own \"without scanning the old generation\" summary.",
+          "status": "missing",
+          "notes": "Program W content audit finding; tracked for implementation."
+        },
+        {
+          "id": "r18",
+          "sourceText": "A third pass over the U items (also untracked) found the U51–U56 witnesses largely real — Riemannian curvature computes Christoffel/Riemann/Ricci/Einstein and checks torsion-freeness, metric compatibility, the Bianchi law and the geodesic equation; sheaves/locales/tropical/SDG/A∞/L∞/enriched/Morita/TQFT/higher-category bodies all compute their law — with two thin spots: U53's oriented matroid (the chirotope/sign-vector \"which side of a hyperplane\" orientation) is missing, and U51's `WeylTensor` returns only the zero tensor in dimension two and throws otherwise, so no nonzero Weyl symmetry law is ever exercised.",
+          "status": "missing",
+          "notes": "Program W content audit finding; tracked for implementation."
+        },
+        {
+          "id": "r19",
+          "sourceText": "W21's Selective Repeat is also missing (only Go-Back-N shipped; a broader sweep confirmed no selective-retransmission buffer exists).",
+          "status": "missing",
+          "notes": "Program W content audit finding; tracked for implementation."
+        }
+      ]
     }
   ]
 }

@@ -113,6 +113,73 @@ public sealed class CountMinSketch<TItem> : IFrequencySketch<TItem>
     }
 }
 
+/// <summary>A count sketch with signed hash buckets and median frequency estimation.</summary>
+/// <typeparam name="TItem">The item type.</typeparam>
+public sealed class CountSketch<TItem> : IFrequencySketch<TItem>
+{
+    private readonly long[][] _counters;
+    private readonly int _width;
+
+    /// <summary>Builds a count sketch.</summary>
+    /// <param name="width">The number of buckets per row, positive and odd preferred.</param>
+    /// <param name="depth">The number of hash rows, positive.</param>
+    public CountSketch(int width = 256, int depth = 4)
+    {
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(width);
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(depth);
+        _width = width;
+        _counters = new long[depth][];
+        for (var row = 0; row < depth; row++)
+        {
+            _counters[row] = new long[width];
+        }
+    }
+
+    /// <summary>The bucket width.</summary>
+    public int Width => _width;
+
+    /// <summary>The number of rows.</summary>
+    public int Depth => _counters.Length;
+
+    /// <inheritdoc/>
+    public void Add(TItem item)
+    {
+        for (var row = 0; row < _counters.Length; row++)
+        {
+            _counters[row][Bucket(item, row)] += Sign(item, row);
+        }
+    }
+
+    /// <inheritdoc/>
+    public long Estimate(TItem item)
+    {
+        var estimates = new long[_counters.Length];
+        for (var row = 0; row < _counters.Length; row++)
+        {
+            estimates[row] = _counters[row][Bucket(item, row)] * Sign(item, row);
+        }
+
+        Array.Sort(estimates);
+        var middle = estimates.Length / 2;
+        return estimates.Length % 2 == 1
+            ? estimates[middle]
+            : (estimates[middle - 1] + estimates[middle]) / 2;
+    }
+
+    private int Bucket(TItem item, int row)
+    {
+        var first = StableHash.Of(item);
+        var second = StableHash.Secondary(item);
+        return (int)((first + ((uint)row * second)) % (uint)_width);
+    }
+
+    private static long Sign(TItem item, int row)
+    {
+        var hash = StableHash.Of(item) ^ ((ulong)(row + 1) * 0x9E3779B97F4A7C15UL);
+        return ((hash >> 63) & 1UL) == 0 ? 1 : -1;
+    }
+}
+
 /// <summary>Misra-Gries heavy-hitter summary with at most k-1 counters.</summary>
 /// <typeparam name="TItem">The item type.</typeparam>
 public sealed class MisraGries<TItem>

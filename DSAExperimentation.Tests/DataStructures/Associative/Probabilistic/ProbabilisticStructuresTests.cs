@@ -85,6 +85,20 @@ public sealed class ProbabilisticStructuresTests
         Assert.InRange(sketch.Estimate(7), 100, 140);
         Assert.Contains(7, misra.Candidates);
         Assert.True(space.Estimate(7) > 0);
+
+        var countSketch = new CountSketch<int>(128, 5);
+        for (var iteration = 0; iteration < 100; iteration++)
+        {
+            countSketch.Add(7);
+        }
+
+        for (var value = 0; value < 40; value++)
+        {
+            countSketch.Add(value);
+        }
+
+        Assert.InRange(countSketch.Estimate(7), 80, 120);
+        Assert.True(countSketch.Estimate(7) > countSketch.Estimate(99));
     }
 
     [Fact]
