@@ -47,4 +47,24 @@ public sealed class MathematicalPhysicsTests
         Assert.Equal(1, IndexSpine.AtiyahSingerWitness([2, 1]));
         Assert.True(IndexSpine.MatchesTopologicalIndex(2, 1, [2, 1]));
     }
+
+    [Fact]
+    public void StoneVonNeumannYangMillsAndDiracIndex_Hold()
+    {
+        Assert.True(StoneVonNeumann.UniqueIrreducibleRepresentationWitness());
+        Assert.True(YangMills.NonAbelianTermIsNonzero(1.0, 1.0));
+        Assert.True(YangMills.AbelianFieldsCommute(2.0, 3.0));
+        var curvature = YangMills.Su2Curvature(1.0, 1.0);
+        Assert.True(curvature.A.Magnitude + curvature.B.Magnitude
+            + curvature.C.Magnitude + curvature.D.Magnitude > 1e-9);
+
+        var interval = DiracIndexSpine.Compute(2, [(0, 1)]);
+        Assert.Equal(1, interval.DiracIndex);
+        Assert.Equal(1, interval.EulerCharacteristic);
+        var cycle = DiracIndexSpine.Compute(3, [(0, 1), (1, 2), (2, 0)]);
+        Assert.Equal(0, cycle.DiracIndex);
+        Assert.Equal(0, cycle.EulerCharacteristic);
+        var matrix = DiracIndexSpine.DiracMatrix(2, [(0, 1)]);
+        Assert.Equal(3, matrix.GetLength(0));
+    }
 }
