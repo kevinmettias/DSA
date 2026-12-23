@@ -62,6 +62,50 @@ public static class AgmBeliefRevision
         return BeliefWorlds(plausibilityRanks).All(world => formula[world]);
     }
 
+    /// <summary>Lexicographic revision: all evidence worlds become more plausible than non-evidence worlds.</summary>
+    /// <param name="plausibilityRanks">The world ranks.</param>
+    /// <param name="evidence">Whether each world satisfies the new evidence.</param>
+    /// <returns>The revised ranking with relative orders retained within each partition.</returns>
+    public static int[] LexicographicRevise(int[] plausibilityRanks, bool[] evidence)
+    {
+        ArgumentNullException.ThrowIfNull(plausibilityRanks);
+        ArgumentNullException.ThrowIfNull(evidence);
+        if (plausibilityRanks.Length != evidence.Length)
+        {
+            throw new ArgumentException("Ranks and evidence must have one entry per world.");
+        }
+
+        if (!evidence.Any(value => value))
+        {
+            throw new ArgumentException("Revision requires at least one world satisfying the evidence.", nameof(evidence));
+        }
+
+        var evidenceOrder = Enumerable.Range(0, plausibilityRanks.Length)
+            .Where(world => evidence[world])
+            .Select(world => plausibilityRanks[world])
+            .Distinct()
+            .Order()
+            .Select((rank, index) => (rank, index))
+            .ToDictionary(pair => pair.rank, pair => pair.index);
+        var otherOrder = Enumerable.Range(0, plausibilityRanks.Length)
+            .Where(world => !evidence[world])
+            .Select(world => plausibilityRanks[world])
+            .Distinct()
+            .Order()
+            .Select((rank, index) => (rank, index))
+            .ToDictionary(pair => pair.rank, pair => pair.index);
+        var offset = evidenceOrder.Count;
+        var revised = new int[plausibilityRanks.Length];
+        for (var world = 0; world < plausibilityRanks.Length; world++)
+        {
+            revised[world] = evidence[world]
+                ? evidenceOrder[plausibilityRanks[world]]
+                : offset + otherOrder[plausibilityRanks[world]];
+        }
+
+        return revised;
+    }
+
     /// <summary>Contracts the belief set by a formula using closest counterexamples in the ranking.</summary>
     /// <param name="plausibilityRanks">The world ranks.</param>
     /// <param name="formula">The contracted formula truth value per world.</param>

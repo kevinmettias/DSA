@@ -27,6 +27,15 @@ public sealed class FormalEpistemologyTests
     }
 
     [Fact]
+    public void AgmLexicographicRevision_PlacesAllEvidenceWorldsFirst()
+    {
+        var revised = AgmBeliefRevision.LexicographicRevise([2, 0, 1], [true, false, true]);
+
+        Assert.Equal([1, 2, 0], revised);
+        Assert.Equal([2], AgmBeliefRevision.BeliefWorlds(revised));
+    }
+
+    [Fact]
     public void ConfirmationMeasures_ComputePosteriorDifferenceAndLikelihoodRatio()
     {
         Assert.Equal(0.8, ConfirmationMeasures.Posterior(0.5, 0.8, 0.2), 12);

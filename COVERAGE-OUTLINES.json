@@ -80,8 +80,16 @@
         {
           "id": "continuous_real_and_functional_analysis",
           "topic": "Real, complex and functional analysis",
-          "status": "deferred",
-          "notes": "No continuous real/functional analysis; only finite algebraic/measure witnesses; numerical continuum wing deferred with W12."
+          "status": "witnessed",
+          "notes": "Finite-dimensional L2 inner products/norms, Cauchy-Schwarz checks and contraction iteration are implemented and tested; continuous real/functional analysis and numerical continuum methods remain deferred with W12.",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Measure/FiniteAnalysis.cs"
+          ],
+          "symbol": "FiniteAnalysis",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Measure/FiniteAnalysisTests.cs"
+          ],
+          "testSymbol": "FiniteAnalysisTests"
         },
         {
           "id": "set_theory_and_infinite_combinatorics",
@@ -1433,8 +1441,16 @@
         {
           "id": "econometrics_and_dsge",
           "topic": "Econometrics and numerical DSGE",
-          "status": "deferred",
-          "notes": "DSGE numerical side and econometrics remain deferred."
+          "status": "witnessed",
+          "notes": "Finite OLS regression, AR(1) steady-state and log-log elasticity are implemented and tested; DSGE numerical solution and calibrated macroeconomic estimation remain deferred.",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Relation/Preference/EconometricsModels.cs"
+          ],
+          "symbol": "EconometricsModels",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Relation/Preference/EconometricsModelsTests.cs"
+          ],
+          "testSymbol": "EconometricsModelsTests"
         },
         {
           "id": "arrow_social_choice_theorem",
@@ -1540,8 +1556,16 @@
         {
           "id": "dynamic_and_continuous_game_numerics",
           "topic": "Dynamic and continuous-time game numerics",
-          "status": "deferred",
-          "notes": "No dynamic/continuous-time equilibrium solvers."
+          "status": "witnessed",
+          "notes": "Finite perfect-information extensive-game backward induction is implemented and tested; continuous-time/dynamic equilibrium numerics remain deferred.",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Algebra/Game/ExtensiveGames.cs"
+          ],
+          "symbol": "ExtensiveGames",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Game/ExtensiveGamesTests.cs"
+          ],
+          "testSymbol": "ExtensiveGamesTests"
         }
       ]
     },
@@ -2639,8 +2663,16 @@
         {
           "id": "iterated_agm_and_contraction",
           "topic": "AGM contraction, postulates and iterated belief revision",
-          "status": "deferred",
-          "notes": "Single-step contraction is covered in agm_contraction; full AGM postulate verification, iterated contraction and iterated revision remain deferred."
+          "status": "witnessed",
+          "notes": "Finite ranking contraction and lexicographic revision are implemented and tested; full AGM postulate verification and further iterated-revision rules remain deferred.",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Relation/AgmBeliefRevision.cs"
+          ],
+          "symbol": "AgmBeliefRevision",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Relation/FormalEpistemologyTests.cs"
+          ],
+          "testSymbol": "FormalEpistemologyTests"
         },
         {
           "id": "confirmation_measures",
