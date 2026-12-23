@@ -1,3 +1,7 @@
+using DSAExperimentation.Domain.Mathematics.Algebra.Modulus;
+using DSAExperimentation.Domain.Mathematics.Algebra.Polynomials;
+using DSAExperimentation.Domain.Mathematics.Algebra.Representations;
+
 namespace DSAExperimentation.Domain.Science.Chemistry;
 
 /// <summary>The crystallographic restriction on allowed lattice rotation orders.</summary>
@@ -321,6 +325,116 @@ public static class ReactionBoundary
         }
 
         return true;
+    }
+}
+
+/// <summary>Representation-theory selection rule via irrep tensor-product fusion.</summary>
+public static class SelectionRules
+{
+    private static readonly S3Representation[] Irreps =
+    [
+        new(1, 0, 0),
+        new(0, 1, 0),
+        new(0, 0, 1),
+    ];
+
+    /// <summary>Checks whether Γ_first ⊗ Γ_second ⊗ Γ_dipole contains the trivial irrep.</summary>
+    /// <param name="firstIrrep">Integral irrep index 0 (trivial), 1 (sign) or 2 (standard).</param>
+    /// <param name="secondIrrep">The second irrep index.</param>
+    /// <param name="dipoleIrrep">The dipole operator irrep index.</param>
+    /// <returns>True when the transition is symmetry-allowed.</returns>
+    public static bool Allows(int firstIrrep, int secondIrrep, int dipoleIrrep)
+    {
+        Validate(firstIrrep);
+        Validate(secondIrrep);
+        Validate(dipoleIrrep);
+        var fused = S3RepresentationRing.TensorProduct(
+            S3RepresentationRing.TensorProduct(Irreps[firstIrrep], Irreps[secondIrrep]),
+            Irreps[dipoleIrrep]);
+        return fused.Trivial > 0;
+    }
+
+    private static void Validate(int irrep)
+    {
+        if (irrep < 0 || irrep >= Irreps.Length)
+        {
+            throw new ArgumentOutOfRangeException(nameof(irrep));
+        }
+    }
+}
+
+/// <summary>Mass-action steady-state polynomials and Groebner-basis ideal reduction.</summary>
+public static class MassActionEquilibrium
+{
+    /// <summary>Builds species-derivative steady-state polynomials from reaction stoichiometry and rates.</summary>
+    /// <typeparam name="TModulus">The prime field modulus witness.</typeparam>
+    /// <param name="speciesCount">The number of species, positive.</param>
+    /// <param name="reactions">Reactions with reactant/product species indices and rate constants.</param>
+    /// <returns>One polynomial derivative per species.</returns>
+    public static MultivariatePolynomial<TModulus>[] SteadyStatePolynomials<TModulus>(
+        int speciesCount,
+        IReadOnlyList<(int[] Reactants, int[] Products, int Rate)> reactions)
+        where TModulus : struct, IPrimeModulus
+    {
+        ArgumentNullException.ThrowIfNull(reactions);
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(speciesCount);
+        var equations = new MultivariatePolynomial<TModulus>[speciesCount];
+        for (var species = 0; species < speciesCount; species++)
+        {
+            equations[species] = MultivariatePolynomial<TModulus>.Zero(speciesCount);
+        }
+
+        foreach (var reaction in reactions)
+        {
+            var exponents = new int[speciesCount];
+            foreach (var reactant in reaction.Reactants)
+            {
+                exponents[reactant]++;
+            }
+
+            for (var species = 0; species < speciesCount; species++)
+            {
+                var stoichiometry = -Count(reaction.Reactants, species) + Count(reaction.Products, species);
+                if (stoichiometry == 0)
+                {
+                    continue;
+                }
+
+                var term = MultivariatePolynomial<TModulus>.FromTerms(
+                    speciesCount,
+                    [new PolynomialTerm(exponents, reaction.Rate * stoichiometry)]);
+                equations[species] = MultivariatePolynomial<TModulus>.Add(equations[species], term);
+            }
+        }
+
+        return equations;
+    }
+
+    /// <summary>Computes the steady-state ideal's Groebner basis over a prime field.</summary>
+    /// <typeparam name="TModulus">The prime field modulus witness.</typeparam>
+    /// <param name="speciesCount">The number of species.</param>
+    /// <param name="reactions">The rates and stoichiometry.</param>
+    /// <returns>The Groebner basis of the mass-action steady-state ideal.</returns>
+    public static IReadOnlyList<MultivariatePolynomial<TModulus>> GroebnerSteadyState<TModulus>(
+        int speciesCount,
+        IReadOnlyList<(int[] Reactants, int[] Products, int Rate)> reactions)
+        where TModulus : struct, IPrimeModulus =>
+        GroebnerBasis<TModulus>.Compute(
+            SteadyStatePolynomials<TModulus>(speciesCount, reactions),
+            speciesCount);
+
+    private static int Count(int[] indices, int species)
+    {
+        var count = 0;
+        foreach (var value in indices)
+        {
+            if (value == species)
+            {
+                count++;
+            }
+        }
+
+        return count;
     }
 }
 

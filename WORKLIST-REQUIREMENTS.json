@@ -5380,10 +5380,74 @@
           "testSymbol": "MathematicalChemistryTests"
         },
         {
-          "id": "r5",
-          "sourceText": "Compositions: a molecule is the operadic composition of fragments under substitution (U46); a molecular orbital is the linear combination of atomic orbitals, a composition in the vector-space category (U1); a selection rule is the fusion of irreducible representations — a transition is allowed iff Γᵢ ⊗ Γⱼ ⊗ Γ_dipole contains the trivial representation (Clebsch–Gordan, U16/U17); isomer enumeration is the cycle-index composition of the automorphism group's action (Pólya/Burnside, U40); and the equilibrium set of a mass-action network is the composition of the linear stoichiometric map with polynomial kinetics, an algebraic variety whose steady-state ideal is computed by Gröbner bases.",
-          "status": "partial",
-          "notes": "Partially covered by existing algebraic/graph/chemistry/biology witnesses; specific subsections still need implementation."
+          "id": "r5a",
+          "sourceText": "Compositions: a molecule is the operadic composition of fragments under substitution (U46)",
+          "status": "covered",
+          "notes": "Operadic composition laws covered by existing associative/commutative/Lie operad witnesses.",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Algebra/Operads/Operads.cs"
+          ],
+          "symbol": "AssociativeOperad",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Operads/OperadLawTests.cs"
+          ],
+          "testSymbol": "OperadLawTests"
+        },
+        {
+          "id": "r5b",
+          "sourceText": "a molecular orbital is the linear combination of atomic orbitals, a composition in the vector-space category (U1)",
+          "status": "covered",
+          "notes": "LCAO linear-combination vector-space composition covered by CoordinateVectorSpace.",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Topology/Matroids.cs"
+          ],
+          "symbol": "CoordinateVectorSpace",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Topology/U53MatroidGeometryTests.cs"
+          ],
+          "testSymbol": "U53MatroidGeometryTests"
+        },
+        {
+          "id": "r5c",
+          "sourceText": "a selection rule is the fusion of irreducible representations — a transition is allowed iff Γᵢ ⊗ Γⱼ ⊗ Γ_dipole contains the trivial representation (Clebsch–Gordan, U16/U17)",
+          "status": "covered",
+          "notes": "S3 irrep tensor-product fusion selection rule implemented and tested.",
+          "evidence": [
+            "DSAExperimentation/Domain/Science/Chemistry/MathematicalChemistry.cs"
+          ],
+          "symbol": "SelectionRules",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Science/Chemistry/MathematicalChemistryTests.cs"
+          ],
+          "testSymbol": "MathematicalChemistryTests"
+        },
+        {
+          "id": "r5d",
+          "sourceText": "isomer enumeration is the cycle-index composition of the automorphism group's action (Pólya/Burnside, U40)",
+          "status": "covered",
+          "notes": "Pólya/Burnside cycle-index isomer enumeration covered by CycleIndex species witnesses.",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Category/Species.cs"
+          ],
+          "symbol": "CycleIndex",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Category/SpeciesTests.cs"
+          ],
+          "testSymbol": "SpeciesTests"
+        },
+        {
+          "id": "r5e",
+          "sourceText": "and the equilibrium set of a mass-action network is the composition of the linear stoichiometric map with polynomial kinetics, an algebraic variety whose steady-state ideal is computed by Gröbner bases.",
+          "status": "covered",
+          "notes": "Mass-action steady-state polynomials and Groebner ideal reduction implemented and tested.",
+          "evidence": [
+            "DSAExperimentation/Domain/Science/Chemistry/MathematicalChemistry.cs"
+          ],
+          "symbol": "MassActionEquilibrium",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Science/Chemistry/MathematicalChemistryTests.cs"
+          ],
+          "testSymbol": "MathematicalChemistryTests"
         },
         {
           "id": "r6",

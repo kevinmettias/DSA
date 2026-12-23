@@ -1,3 +1,5 @@
+using DSAExperimentation.Domain.Mathematics.Algebra.Modulus;
+using DSAExperimentation.Domain.Mathematics.Algebra.Polynomials;
 using DSAExperimentation.Domain.Science.Chemistry;
 
 namespace DSAExperimentation.Tests.Domain.Science.Chemistry;
@@ -49,5 +51,26 @@ public sealed class MathematicalChemistryTests
         Assert.Equal(1, reaction[1, 0], 12);
         Assert.True(ReactionBoundary.IsMassBalanced(reaction, [2, 2]));
         Assert.False(ReactionBoundary.IsMassBalanced(reaction, [1, 0]));
+    }
+
+    [Fact]
+    public void SelectionRulesAndGroebnerMassActionSteadyState_Hold()
+    {
+        Assert.True(SelectionRules.Allows(0, 0, 0));
+        Assert.True(SelectionRules.Allows(2, 2, 0));
+        Assert.False(SelectionRules.Allows(1, 2, 0));
+
+        var equations = MassActionEquilibrium.SteadyStatePolynomials<ModFive>(
+            2, [([0], [1], 1), ([1], [0], 2)]);
+        var basis = MassActionEquilibrium.GroebnerSteadyState<ModFive>(
+            2, [([0], [1], 1), ([1], [0], 2)]);
+        Assert.NotEmpty(basis);
+        Assert.All(equations, equation =>
+            Assert.True(GroebnerBasis<ModFive>.Reduce(equation, basis).IsZero));
+    }
+
+    private readonly struct ModFive : IPrimeModulus
+    {
+        public static long Value => 5;
     }
 }
