@@ -2182,8 +2182,8 @@
         {
           "id": "quantum_information_bounds_and_capacity",
           "topic": "Quantum channel capacity, coherent information and strong converse",
-          "status": "deferred",
-          "notes": "General quantum capacity, coherent information and strong converse are deferred; Holevo bound and erasure-channel capacities are covered in holevo_and_erasure_capacity.",
+          "status": "witnessed",
+          "notes": "Finite erasure-channel quantum/classical capacity and coherent information are implemented and tested alongside the covered Holevo bound; general quantum capacity, coherent-information optimization and strong converse remain deferred.",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumFoundations.cs"
           ],
@@ -2599,8 +2599,16 @@
         {
           "id": "logic_capture_and_fagin_proofs",
           "topic": "Logic-capture proofs and general descriptive complexity",
-          "status": "deferred",
-          "notes": "Finite FO/MSO/ESO model checking and 3-colouring capture are implemented; general Fagin/capture proofs over all structures and logics are deferred."
+          "status": "witnessed",
+          "notes": "Finite existential-second-order 3-colourability capture formula and equivalence with DescriptiveColouring are implemented and tested; general logic-capture proofs over all structures remain deferred.",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Category/FiniteModelTheory.cs"
+          ],
+          "symbol": "FiniteLogicCapture",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Category/FiniteModelTheoryTests.cs"
+          ],
+          "testSymbol": "FiniteModelTheoryTests"
         },
         {
           "id": "time_space_hierarchy_and_diagonalization",

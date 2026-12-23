@@ -46,5 +46,7 @@ public sealed class QuantumFoundationsTests
         Assert.Equal(0.8, QuantumErasureCapacity.QuantumCapacity(0.1), 12);
         Assert.Equal(0, QuantumErasureCapacity.QuantumCapacity(0.6), 12);
         Assert.Equal(0.9, QuantumErasureCapacity.ClassicalCapacity(0.1), 12);
+        Assert.Equal(0.8, QuantumErasureCapacity.CoherentInformation(0.1), 12);
+        Assert.Equal(-0.2, QuantumErasureCapacity.CoherentInformation(0.6), 12);
     }
 }

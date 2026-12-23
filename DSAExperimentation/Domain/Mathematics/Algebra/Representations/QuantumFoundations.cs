@@ -133,6 +133,19 @@ public static class QuantumErasureCapacity
 
         return 1.0 - erasureProbability;
     }
+
+    /// <summary>The coherent information 1 − 2p of the erasure channel.</summary>
+    /// <param name="erasureProbability">The erasure probability in [0, 1].</param>
+    /// <returns>The coherent information in qubits per channel use.</returns>
+    public static double CoherentInformation(double erasureProbability)
+    {
+        if (double.IsNaN(erasureProbability) || erasureProbability < 0 || erasureProbability > 1)
+        {
+            throw new ArgumentOutOfRangeException(nameof(erasureProbability));
+        }
+
+        return 1.0 - (2.0 * erasureProbability);
+    }
 }
 
 /// <summary>Finite linearity contradiction behind the no-cloning theorem.</summary>

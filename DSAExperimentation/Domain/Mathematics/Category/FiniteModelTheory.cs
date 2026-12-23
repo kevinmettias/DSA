@@ -222,3 +222,41 @@ public static class FiniteModelTheory
         }
     }
 }
+
+/// <summary>Finite ESO logic-capture witness for graph 3-colourability.</summary>
+public static class FiniteLogicCapture
+{
+    /// <summary>The existential monadic second-order formula defining proper 3-colouring.</summary>
+    /// <returns>The finite formula.</returns>
+    public static FiniteFormula ThreeColouringFormula()
+    {
+        static FiniteFormula Member(string set, string variable) => new MemberFormula(set, variable);
+        static FiniteFormula NotBoth(string first, string second) =>
+            new NotFormula(new AndFormula(new MemberFormula(first, "x"), new MemberFormula(second, "x")));
+
+        return new ExistsSetFormula("R",
+            new ExistsSetFormula("G",
+                new ExistsSetFormula("B",
+                    new AndFormula(
+                        new ForallFormula("x",
+                            new AndFormula(
+                                new OrFormula(Member("R", "x"), new OrFormula(Member("G", "x"), Member("B", "x"))),
+                                new AndFormula(NotBoth("R", "G"),
+                                    new AndFormula(NotBoth("R", "B"), NotBoth("G", "B"))))),
+                        new ForallFormula("x",
+                            new ForallFormula("y",
+                                new OrFormula(
+                                    new NotFormula(new EdgeFormula("x", "y")),
+                                    new NotFormula(new OrFormula(
+                                        new AndFormula(new MemberFormula("R", "x"), new MemberFormula("R", "y")),
+                                        new OrFormula(
+                                            new AndFormula(new MemberFormula("G", "x"), new MemberFormula("G", "y")),
+                                            new AndFormula(new MemberFormula("B", "x"), new MemberFormula("B", "y"))))))))))));
+    }
+
+    /// <summary>Evaluates the ESO 3-colourability capture formula on a finite graph.</summary>
+    /// <param name="graph">The graph adjacency matrix.</param>
+    /// <returns>True when the graph is 3-colourable under the capture formula.</returns>
+    public static bool IsThreeColourable(bool[][] graph) =>
+        FiniteModelTheory.Satisfies(graph, ThreeColouringFormula());
+}

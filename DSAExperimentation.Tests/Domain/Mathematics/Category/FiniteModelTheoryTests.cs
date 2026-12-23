@@ -70,5 +70,8 @@ public sealed class FiniteModelTheoryTests
 
         Assert.True(FiniteModelTheory.Satisfies(Triangle, formula));
         Assert.False(FiniteModelTheory.Satisfies(clique4, formula));
+        Assert.True(FiniteLogicCapture.IsThreeColourable(Triangle));
+        Assert.False(FiniteLogicCapture.IsThreeColourable(clique4));
+        Assert.True(FiniteLogicCapture.IsThreeColourable(Triangle) == DescriptiveColouring.IsThreeColorable(Triangle));
     }
 }
