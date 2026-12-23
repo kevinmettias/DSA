@@ -18,6 +18,27 @@ public sealed class AgmAndPresburgerTests
     }
 
     [Fact]
+    public void AgmContraction_RemovesAnEntailedBelief()
+    {
+        int[] ranks = [0, 0, 1];
+        bool[] formula = [true, true, false];
+        Assert.True(AgmBeliefRevision.Entails(ranks, formula));
+
+        var contracted = AgmBeliefRevision.Contract(ranks, formula);
+        Assert.False(AgmBeliefRevision.Entails(contracted, formula));
+        Assert.Contains(2, AgmBeliefRevision.BeliefWorlds(contracted));
+    }
+
+    [Fact]
+    public void AgmLexicographicRevision_PlacesAllEvidenceWorldsFirst()
+    {
+        var revised = AgmBeliefRevision.LexicographicRevise([2, 0, 1], [true, false, true]);
+
+        Assert.Equal([1, 2, 0], revised);
+        Assert.Equal([2], AgmBeliefRevision.BeliefWorlds(revised));
+    }
+
+    [Fact]
     public void Presburger_DecidesLinearIntegerInequalities()
     {
         Assert.True(PresburgerArithmetic.Satisfiable([(2, 5), (-2, -3)]));
