@@ -33432,6 +33432,27 @@
       "source": "declaration: implemented interface"
     },
     {
+      "from": "DSAExperimentation.Domain.Mathematics.Relation.DescendingFixedPoint\u00603",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Relation.IGreatestFixedPoint\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Relation.DescendingFixedPoint\u00603",
+      "kind": "requires",
+      "to": "DSAExperimentation.Domain.Mathematics.Relation.ICompleteLattice\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Relation.DescendingFixedPoint\u00603",
+      "kind": "requires",
+      "to": "DSAExperimentation.Domain.Mathematics.Relation.IMonotoneMap\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
       "from": "DSAExperimentation.Domain.Mathematics.Relation.ExistsFormula",
       "kind": "implements",
       "to": "DSAExperimentation.Domain.Mathematics.Relation.IFormula",
@@ -33507,6 +33528,13 @@
       "to": "DSAExperimentation.Domain.Mathematics.Relation.ILattice\u00601",
       "evidence": "Declared",
       "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Relation.IGreatestFixedPoint\u00602",
+      "kind": "requires",
+      "to": "DSAExperimentation.Domain.Mathematics.Relation.IMonotoneMap\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
     },
     {
       "from": "DSAExperimentation.Domain.Mathematics.Relation.IHeytingAlgebra\u00601",

@@ -4728,6 +4728,9 @@ DSAExperimentation.Domain.Mathematics.Relation.Constraint.PairwiseAllDifferent`1
 DSAExperimentation.Domain.Mathematics.Relation.Constraint.PairwiseMaximumMultiplicity`1	implements	DSAExperimentation.Domain.Mathematics.Relation.Constraint.IMaximumMultiplicity`1	Declared	declaration: implemented interface
 DSAExperimentation.Domain.Mathematics.Relation.Constraint.SortedAllDifferent`1	implements	DSAExperimentation.Domain.Mathematics.Relation.Constraint.IAllDifferent`1	Declared	declaration: implemented interface
 DSAExperimentation.Domain.Mathematics.Relation.Constraint.SortedMaximumMultiplicity`1	implements	DSAExperimentation.Domain.Mathematics.Relation.Constraint.IMaximumMultiplicity`1	Declared	declaration: implemented interface
+DSAExperimentation.Domain.Mathematics.Relation.DescendingFixedPoint`3	implements	DSAExperimentation.Domain.Mathematics.Relation.IGreatestFixedPoint`2	Declared	declaration: implemented interface
+DSAExperimentation.Domain.Mathematics.Relation.DescendingFixedPoint`3	requires	DSAExperimentation.Domain.Mathematics.Relation.ICompleteLattice`1	Declared	declaration: generic constraint
+DSAExperimentation.Domain.Mathematics.Relation.DescendingFixedPoint`3	requires	DSAExperimentation.Domain.Mathematics.Relation.IMonotoneMap`1	Declared	declaration: generic constraint
 DSAExperimentation.Domain.Mathematics.Relation.ExistsFormula	implements	DSAExperimentation.Domain.Mathematics.Relation.IFormula	Declared	declaration: implemented interface
 DSAExperimentation.Domain.Mathematics.Relation.FiniteModelSatisfaction	implements	DSAExperimentation.Domain.Mathematics.Relation.ISatisfaction	Declared	declaration: implemented interface
 DSAExperimentation.Domain.Mathematics.Relation.FiniteSignature	implements	DSAExperimentation.Domain.Mathematics.Relation.ISignature	Declared	declaration: implemented interface
@@ -4739,6 +4742,7 @@ DSAExperimentation.Domain.Mathematics.Relation.ICompleteLattice`1	implements	DSA
 DSAExperimentation.Domain.Mathematics.Relation.ICompositeOrder`3	implements	DSAExperimentation.Domain.Mathematics.Relation.IPartialOrder`1	Declared	declaration: implemented interface
 DSAExperimentation.Domain.Mathematics.Relation.ICompositeOrder`3	requires	DSAExperimentation.Domain.Mathematics.Relation.IPartialOrder`1	Declared	declaration: generic constraint
 DSAExperimentation.Domain.Mathematics.Relation.IDistributiveLattice`1	implements	DSAExperimentation.Domain.Mathematics.Relation.ILattice`1	Declared	declaration: implemented interface
+DSAExperimentation.Domain.Mathematics.Relation.IGreatestFixedPoint`2	requires	DSAExperimentation.Domain.Mathematics.Relation.IMonotoneMap`1	Declared	declaration: generic constraint
 DSAExperimentation.Domain.Mathematics.Relation.IHeytingAlgebra`1	implements	DSAExperimentation.Domain.Mathematics.Relation.IDistributiveLattice`1	Declared	declaration: implemented interface
 DSAExperimentation.Domain.Mathematics.Relation.IHeytingAlgebra`1	implements	DSAExperimentation.Domain.Mathematics.Relation.ILattice`1	Declared	declaration: implemented interface
 DSAExperimentation.Domain.Mathematics.Relation.ILeastFixedPoint`2	requires	DSAExperimentation.Domain.Mathematics.Relation.IMonotoneMap`1	Declared	declaration: generic constraint
