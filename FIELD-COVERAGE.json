@@ -575,8 +575,8 @@
     },
     {
       "source": "Mathematical and computational biology — sequences, evolution and structure as compositions, extensions and specializations",
-      "status": "partial",
-      "notes": "Recorded mathematical-chemistry/biology composition objective; existing algebraic, graph, Markov, coding and molecular witnesses cover parts, with specific crown-law and construction gaps still open.",
+      "status": "implemented",
+      "notes": "All biology composition requirements are covered or context: central dogma/genetic code, substitution models, Walsh Fourier epistasis, RNA Catalan/Nussinov, supercoiling/linking, population genetics/coalescent, HMM/phylogenetic likelihood, alignment/de Bruijn, Price equation and CFN toric invariants.",
       "evidence": [
         "DSAExperimentation/Domain/Science/Biology/MolecularBiology.cs"
       ],
