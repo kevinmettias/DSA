@@ -48,10 +48,25 @@ public sealed class BooleanCircuit
     /// <returns>One boolean per output.</returns>
     public bool[] Evaluate(bool[] inputs)
     {
+        return EvaluateWithFault(inputs, faultGate: null, stuckValue: false);
+    }
+
+    /// <summary>Evaluates the circuit with one gate stuck at a constant value.</summary>
+    /// <param name="inputs">One boolean per primary input.</param>
+    /// <param name="faultGate">The zero-based gate index to force, or null for the fault-free circuit.</param>
+    /// <param name="stuckValue">The constant output forced at the faulted gate.</param>
+    /// <returns>One boolean per output.</returns>
+    public bool[] EvaluateWithFault(bool[] inputs, int? faultGate, bool stuckValue)
+    {
         ArgumentNullException.ThrowIfNull(inputs);
         if (inputs.Length != InputCount)
         {
             throw new ArgumentException("The assignment must match the input count.", nameof(inputs));
+        }
+
+        if (faultGate is < 0 || faultGate >= _gates.Length)
+        {
+            throw new ArgumentOutOfRangeException(nameof(faultGate));
         }
 
         var values = new bool[InputCount + _gates.Length];
@@ -61,14 +76,16 @@ public sealed class BooleanCircuit
         {
             var gate = _gates[index];
             var node = InputCount + index;
-            values[node] = gate.Kind switch
-            {
-                LogicGate.And => values[gate.Inputs[0]] && values[gate.Inputs[1]],
-                LogicGate.Or => values[gate.Inputs[0]] || values[gate.Inputs[1]],
-                LogicGate.Xor => values[gate.Inputs[0]] ^ values[gate.Inputs[1]],
-                LogicGate.Not => !values[gate.Inputs[0]],
-                _ => throw new InvalidOperationException("Unknown gate kind."),
-            };
+            values[node] = index == faultGate
+                ? stuckValue
+                : gate.Kind switch
+                {
+                    LogicGate.And => values[gate.Inputs[0]] && values[gate.Inputs[1]],
+                    LogicGate.Or => values[gate.Inputs[0]] || values[gate.Inputs[1]],
+                    LogicGate.Xor => values[gate.Inputs[0]] ^ values[gate.Inputs[1]],
+                    LogicGate.Not => !values[gate.Inputs[0]],
+                    _ => throw new InvalidOperationException("Unknown gate kind."),
+                };
         }
 
         return [.. _outputs.Select(output => values[output])];
