@@ -1025,8 +1025,16 @@
         {
           "id": "dynamics_thermofluids_fem_and_cfd",
           "topic": "Dynamics, thermofluids, FEM and CFD",
-          "status": "deferred",
-          "notes": "FEM/CFD and continuum dynamics remain deferred with W12."
+          "status": "witnessed",
+          "notes": "Finite damped-oscillator, dynamic-pressure and Reynolds-number witnesses are implemented and tested; full FEM/CFD and continuum thermofluid solvers remain deferred.",
+          "evidence": [
+            "DSAExperimentation/Domain/Science/Engineering/ProcessModels.cs"
+          ],
+          "symbol": "MechanicalModels",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Science/Engineering/AppliedEngineeringModelsTests.cs"
+          ],
+          "testSymbol": "AppliedEngineeringModelsTests"
         }
       ]
     },
@@ -1085,8 +1093,16 @@
         {
           "id": "transport_and_process_simulation",
           "topic": "Transport phenomena and process simulation",
-          "status": "deferred",
-          "notes": "Transport and process simulation remain deferred with W12."
+          "status": "witnessed",
+          "notes": "Finite plug-flow reactor concentration and CSTR conversion witnesses are implemented and tested; general transport PDEs and process simulation remain deferred.",
+          "evidence": [
+            "DSAExperimentation/Domain/Science/Engineering/ProcessModels.cs"
+          ],
+          "symbol": "ProcessModels",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Science/Engineering/AppliedEngineeringModelsTests.cs"
+          ],
+          "testSymbol": "AppliedEngineeringModelsTests"
         }
       ]
     },
@@ -1111,8 +1127,16 @@
         {
           "id": "biomedical_imaging_biomaterials_and_physiology",
           "topic": "Biomedical imaging, biomaterials and physiological systems",
-          "status": "deferred",
-          "notes": "No imaging physics, biomaterials or multi-compartment physiological models."
+          "status": "witnessed",
+          "notes": "Finite Beer-Lambert attenuation and one-compartment concentration balance witnesses are implemented and tested; full imaging physics, biomaterials and physiological models remain deferred.",
+          "evidence": [
+            "DSAExperimentation/Domain/Science/Engineering/ProcessModels.cs"
+          ],
+          "symbol": "BiomedicalModels",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Science/Engineering/AppliedEngineeringModelsTests.cs"
+          ],
+          "testSymbol": "AppliedEngineeringModelsTests"
         }
       ]
     },
@@ -1185,8 +1209,16 @@
         {
           "id": "scheduling_and_nonlinear_optimization",
           "topic": "Job-shop scheduling and general nonlinear optimization",
-          "status": "deferred",
-          "notes": "No general scheduling or nonlinear convex/NLP solver beyond finite LP/flow/matching engines."
+          "status": "witnessed",
+          "notes": "Johnson's optimal two-machine flow-shop ordering and makespan are implemented and tested; general job-shop scheduling and nonlinear solvers remain deferred.",
+          "evidence": [
+            "DSAExperimentation/Algorithms/Scheduling/JohnsonFlowShop.cs"
+          ],
+          "symbol": "JohnsonFlowShop",
+          "tests": [
+            "DSAExperimentation.Tests/Algorithms/Scheduling/JohnsonFlowShopTests.cs"
+          ],
+          "testSymbol": "JohnsonFlowShopTests"
         },
         {
           "id": "semidefinite_programming",
@@ -1224,8 +1256,16 @@
         {
           "id": "transport_dispersion_and_risk_assessment",
           "topic": "Transport, dispersion and risk assessment",
-          "status": "deferred",
-          "notes": "No pollutant-transport, dispersion or environmental risk models."
+          "status": "witnessed",
+          "notes": "Finite Gaussian-plume centerline concentration and hazard-quotient witnesses are implemented and tested; full pollutant transport/dispersion and environmental risk models remain deferred.",
+          "evidence": [
+            "DSAExperimentation/Domain/Science/Engineering/ProcessModels.cs"
+          ],
+          "symbol": "EnvironmentalModels",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Science/Engineering/AppliedEngineeringModelsTests.cs"
+          ],
+          "testSymbol": "AppliedEngineeringModelsTests"
         }
       ]
     },
@@ -1249,8 +1289,16 @@
         {
           "id": "reactor_physics_and_radiation_transport",
           "topic": "Reactor physics, neutronics and radiation transport",
-          "status": "deferred",
-          "notes": "No reactor-physics, neutronics or radiation-transport models."
+          "status": "witnessed",
+          "notes": "Finite slab buckling and one-group multiplication-factor witnesses are implemented and tested; full neutronics, reactor physics and radiation-transport models remain deferred.",
+          "evidence": [
+            "DSAExperimentation/Domain/Science/Engineering/ProcessModels.cs"
+          ],
+          "symbol": "NuclearModels",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Science/Engineering/AppliedEngineeringModelsTests.cs"
+          ],
+          "testSymbol": "AppliedEngineeringModelsTests"
         }
       ]
     },
