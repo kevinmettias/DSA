@@ -45,6 +45,16 @@ Example queries:
 - document headings: `jq '.documents[] | select(.path == "ARCHITECTURE.md") | .headings' DOCUMENTATION-INDEX.json`
 - active work item: `jq '.activeItems[] | select(.id == "L1")' DOCUMENTATION-INDEX.json`
 
+## Field coverage
+
+[FIELD-COVERAGE.json](FIELD-COVERAGE.json) is the source of truth for scientific and engineering
+coverage: every recorded worklist objective and every field in the taxonomy must have an honest
+status and evidence. Before claiming coverage is complete, run
+`dotnet run --project DSAExperimentation.Learning -- field-coverage`; a nonzero exit or any
+`partial`/`missing`/`recorded` entry means the claim is not complete. Add a new field or objective
+entry whenever one is recorded; `FieldCoverageTests` fails when the inventory is incomplete, stale,
+or claims `complete` while open entries remain.
+
 ## Working rules
 
 - Section numbers in `ARCHITECTURE.md` and work-item ids in the worklist are stable citations; rewrite

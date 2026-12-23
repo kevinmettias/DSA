@@ -1,0 +1,513 @@
+{
+    "schemaVersion":  1,
+    "claim":  "partial",
+    "notes":  "The field-coverage matrix is the source of truth for completeness claims. Do not claim complete while any field is partial, missing or deferred without explicit owner disposition.",
+    "objectives":  [
+                       {
+                           "source":  "Survey synthesis — the five composition patterns and the three amendments",
+                           "status":  "recorded",
+                           "notes":  "Recorded objective mapped by the field-coverage inventory."
+                       },
+                       {
+                           "source":  "XVPE residue — interval arithmetic, the Complex field, PRNGs, dimensional analysis, and fixed-point",
+                           "status":  "implemented",
+                           "notes":  "Recorded objective mapped by the field-coverage inventory."
+                       },
+                       {
+                           "source":  "Media — image and audio: color spaces, morphology, kernels, and the audio facts",
+                           "status":  "implemented",
+                           "notes":  "Recorded objective mapped by the field-coverage inventory."
+                       },
+                       {
+                           "source":  "UI layout math — Knuth–Plass, constraint layout, CSS specificity, and the bidi algorithm",
+                           "status":  "implemented",
+                           "notes":  "Recorded objective mapped by the field-coverage inventory."
+                       },
+                       {
+                           "source":  "Statistical learning theory — the VC dimension, PAC learning, the Sauer–Shelah lemma, and bias-variance",
+                           "status":  "implemented",
+                           "notes":  "Recorded objective mapped by the field-coverage inventory."
+                       },
+                       {
+                           "source":  "Machine learning algorithms — decision trees, k-means/EM, k-NN, and Naive Bayes",
+                           "status":  "implemented",
+                           "notes":  "Recorded objective mapped by the field-coverage inventory."
+                       },
+                       {
+                           "source":  "Gröbner bases and the algorithmic residue",
+                           "status":  "implemented",
+                           "notes":  "Recorded objective mapped by the field-coverage inventory."
+                       },
+                       {
+                           "source":  "Implementation audit — six residual strategy variants",
+                           "status":  "partial",
+                           "notes":  "Recorded objective mapped by the field-coverage inventory."
+                       },
+                       {
+                           "source":  "The math problem corpus — a witness/invariant catalog",
+                           "status":  "recorded",
+                           "notes":  "Recorded objective mapped by the field-coverage inventory."
+                       },
+                       {
+                           "source":  "The study ladder — adaptive study from Study Lab\u0027s architecture",
+                           "status":  "recorded",
+                           "notes":  "Recorded objective mapped by the field-coverage inventory."
+                       },
+                       {
+                           "source":  "The recognition objective — teach recognition, not just express generality",
+                           "status":  "recorded",
+                           "notes":  "Recorded objective mapped by the field-coverage inventory."
+                       },
+                       {
+                           "source":  "The six-stage learning interface — recognition as the capstone",
+                           "status":  "recorded",
+                           "notes":  "Recorded objective mapped by the field-coverage inventory."
+                       },
+                       {
+                           "source":  "Learning-progress measurement and the phase-1 sequence",
+                           "status":  "recorded",
+                           "notes":  "Recorded objective mapped by the field-coverage inventory."
+                       },
+                       {
+                           "source":  "External reviews reconciled",
+                           "status":  "recorded",
+                           "notes":  "Recorded objective mapped by the field-coverage inventory."
+                       },
+                       {
+                           "source":  "Circuits and EDA — structural, not behavioral",
+                           "status":  "implemented",
+                           "notes":  "Recorded objective mapped by the field-coverage inventory."
+                       },
+                       {
+                           "source":  "Conservative networks — one witness, not many fields",
+                           "status":  "implemented",
+                           "notes":  "Recorded objective mapped by the field-coverage inventory."
+                       },
+                       {
+                           "source":  "Logic semantics — the λ-calculus/Curry–Howard and Kripke frames",
+                           "status":  "implemented",
+                           "notes":  "Recorded objective mapped by the field-coverage inventory."
+                       },
+                       {
+                           "source":  "Program semantics — abstract interpretation and Hoare logic",
+                           "status":  "implemented",
+                           "notes":  "Recorded objective mapped by the field-coverage inventory."
+                       },
+                       {
+                           "source":  "Set theory — non-well-founded sets, bisimulation, and infinite combinatorics",
+                           "status":  "implemented",
+                           "notes":  "Recorded objective mapped by the field-coverage inventory."
+                       },
+                       {
+                           "source":  "Type theory — inductive/coinductive types, the lambda cube, parametricity, and HM inference",
+                           "status":  "implemented",
+                           "notes":  "Recorded objective mapped by the field-coverage inventory."
+                       },
+                       {
+                           "source":  "Recursion theory — Kolmogorov complexity, the arithmetical hierarchy, Turing degrees, and Rice\u0027s theorem",
+                           "status":  "implemented",
+                           "notes":  "Recorded objective mapped by the field-coverage inventory."
+                       },
+                       {
+                           "source":  "Complexity theory — descriptive, circuit, and interactive bridges",
+                           "status":  "implemented",
+                           "notes":  "Recorded objective mapped by the field-coverage inventory."
+                       },
+                       {
+                           "source":  "Information theory — mutual information, the data-processing inequality, channel capacity, and rate-distortion",
+                           "status":  "implemented",
+                           "notes":  "Recorded objective mapped by the field-coverage inventory."
+                       },
+                       {
+                           "source":  "Quantum information theory — von Neumann entropy, CPTP channels, Bell/nonlocal games, and QEC",
+                           "status":  "implemented",
+                           "notes":  "Recorded objective mapped by the field-coverage inventory."
+                       },
+                       {
+                           "source":  "Quantum computing — Shor/Grover, the QFT, quantum circuits, gate sets, and BQP/QMA",
+                           "status":  "implemented",
+                           "notes":  "Recorded objective mapped by the field-coverage inventory."
+                       },
+                       {
+                           "source":  "Probability theory — concentration inequalities, limit theorems, and Bayes\u0027 rule",
+                           "status":  "implemented",
+                           "notes":  "Recorded objective mapped by the field-coverage inventory."
+                       },
+                       {
+                           "source":  "Mathematical statistics — the Cramér–Rao bound, hypothesis testing, sufficient statistics, and least squares",
+                           "status":  "implemented",
+                           "notes":  "Recorded objective mapped by the field-coverage inventory."
+                       },
+                       {
+                           "source":  "Microeconomics — Arrow\u0027s theorem, mechanism design, the welfare theorems, and revealed preference",
+                           "status":  "implemented",
+                           "notes":  "Recorded objective mapped by the field-coverage inventory."
+                       },
+                       {
+                           "source":  "Macroeconomics — the Solow model, OLG, the multiplier, and macro DP",
+                           "status":  "implemented",
+                           "notes":  "Recorded objective mapped by the field-coverage inventory."
+                       },
+                       {
+                           "source":  "Finance — the time value of money, the FTAP, the binomial model, and risk measures",
+                           "status":  "implemented",
+                           "notes":  "Recorded objective mapped by the field-coverage inventory."
+                       },
+                       {
+                           "source":  "Game theory — the Shapley value, surreal numbers, and replicator dynamics",
+                           "status":  "implemented",
+                           "notes":  "Recorded objective mapped by the field-coverage inventory."
+                       },
+                       {
+                           "source":  "Decision theory — the vNM theorem, maximin/minimax regret, and prospect theory",
+                           "status":  "implemented",
+                           "notes":  "Recorded objective mapped by the field-coverage inventory."
+                       },
+                       {
+                           "source":  "Cellular automata — elementary CA, subshifts of finite type, the Wolfram classification, and reversible CA",
+                           "status":  "implemented",
+                           "notes":  "Recorded objective mapped by the field-coverage inventory."
+                       },
+                       {
+                           "source":  "Automata theory — pushdown automata, Büchi automata, weighted automata, and the Chomsky hierarchy",
+                           "status":  "implemented",
+                           "notes":  "Recorded objective mapped by the field-coverage inventory."
+                       },
+                       {
+                           "source":  "Formal languages — the syntactic monoid, closure properties, the pumping lemmas, and decidability",
+                           "status":  "implemented",
+                           "notes":  "Recorded objective mapped by the field-coverage inventory."
+                       }
+                   ],
+    "fields":  [
+                   {
+                       "id":  "mathematics",
+                       "domain":  "Formal sciences",
+                       "status":  "implemented",
+                       "evidence":  [
+                                        "DSAExperimentation/Domain/Mathematics",
+                                        "DSAExperimentation.Tests/Domain/Mathematics"
+                                    ],
+                       "notes":  "U1-U56 lattice, fields, sets, orders, maps and worked witnesses."
+                   },
+                   {
+                       "id":  "logic",
+                       "domain":  "Formal sciences",
+                       "status":  "implemented",
+                       "evidence":  [
+                                        "DSAExperimentation/Domain/Mathematics/Category/SimplyTypedLambda.cs",
+                                        "DSAExperimentation/Domain/Mathematics/Category/SystemF.cs",
+                                        "DSAExperimentation/Domain/Mathematics/Category/DependentTypes.cs",
+                                        "DSAExperimentation/Domain/Mathematics/Category/HilbertLogic.cs",
+                                        "DSAExperimentation/Domain/Mathematics/Category/NaturalDeduction.cs",
+                                        "DSAExperimentation.Tests/Domain/Mathematics/Category"
+                                    ],
+                       "notes":  "STLC, System F, MLTT fragment, Hilbert, natural deduction, Kripke frames, AGM, Presburger one-variable."
+                   },
+                   {
+                       "id":  "theoretical_computer_science",
+                       "domain":  "Formal sciences",
+                       "status":  "implemented",
+                       "evidence":  [
+                                        "DSAExperimentation/Domain/Mathematics/Category/AutomataTheory.cs",
+                                        "DSAExperimentation/Domain/Mathematics/Category/ComplexityBridges.cs",
+                                        "DSAExperimentation/Domain/Mathematics/Category/RecursionTheory.cs",
+                                        "DSAExperimentation/Domain/Mathematics/Category/InteractiveProofs.cs",
+                                        "DSAExperimentation.Tests/Domain/Mathematics/Category"
+                                    ],
+                       "notes":  "Automata, formal languages, recursion, complexity, interactive proofs, oracle trees."
+                   },
+                   {
+                       "id":  "statistics",
+                       "domain":  "Formal sciences",
+                       "status":  "implemented",
+                       "evidence":  [
+                                        "DSAExperimentation/Domain/Mathematics/Measure/StatisticalInference.cs",
+                                        "DSAExperimentation/Domain/Mathematics/Measure/MathematicalStatistics.cs",
+                                        "DSAExperimentation/Domain/Mathematics/Measure/ProbabilityLaws.cs",
+                                        "DSAExperimentation.Tests/Domain/Mathematics/Measure"
+                                    ],
+                       "notes":  "Concentration, Bayes, Cramer-Rao, sufficiency, testing, least squares."
+                   },
+                   {
+                       "id":  "information_theory",
+                       "domain":  "Formal sciences",
+                       "status":  "implemented",
+                       "evidence":  [
+                                        "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/InformationTheory.cs",
+                                        "DSAExperimentation.Tests/Domain/Mathematics/Algebra/LinearCode/InformationTheoryTests.cs"
+                                    ],
+                       "notes":  "Entropy, mutual information, DPI, BSC/BEC capacity, rate-distortion."
+                   },
+                   {
+                       "id":  "physics",
+                       "domain":  "Physical sciences",
+                       "status":  "partial",
+                       "evidence":  [
+                                        "DSAExperimentation/Domain/Mathematics/Algebra/Representations/FundamentalPhysics.cs",
+                                        "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumMechanics.cs",
+                                        "DSAExperimentation/Domain/Mathematics/Algebra/Representations/SolidStatePhysics.cs",
+                                        "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumComputing.cs",
+                                        "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumInformation.cs",
+                                        "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations"
+                                    ],
+                       "notes":  "Finite structural QM/GR/EM/SM, solid-state and quantum-information witnesses; no empirical/full physics or numerical continuum."
+                   },
+                   {
+                       "id":  "chemistry",
+                       "domain":  "Physical sciences",
+                       "status":  "partial",
+                       "evidence":  [
+                                        "DSAExperimentation/Domain/Mathematics/Topology/ConservativeNetwork.cs",
+                                        "DSAExperimentation.Tests/Domain/Mathematics/Topology/ConservativeNetworkTests.cs"
+                                    ],
+                       "notes":  "Only the generic conservative-network law; no periodic table, chemical formula, stoichiometry, kinetics or thermodynamics."
+                   },
+                   {
+                       "id":  "astronomy",
+                       "domain":  "Physical sciences",
+                       "status":  "out-of-scope",
+                       "evidence":  [
+
+                                    ],
+                       "notes":  "Recorded only as an instance of ODE/Laplacian witnesses; no dedicated astronomy witnesses."
+                   },
+                   {
+                       "id":  "earth_and_planetary_sciences",
+                       "domain":  "Physical sciences",
+                       "status":  "missing",
+                       "evidence":  [
+
+                                    ],
+                       "notes":  "Not represented in the field survey or repository."
+                   },
+                   {
+                       "id":  "materials_science",
+                       "domain":  "Physical sciences",
+                       "status":  "partial",
+                       "evidence":  [
+                                        "DSAExperimentation/Domain/Mathematics/Algebra/Representations/SolidStatePhysics.cs",
+                                        "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/SolidStatePhysicsTests.cs"
+                                    ],
+                       "notes":  "Tight-binding, Ising and Chern-number structural models only."
+                   },
+                   {
+                       "id":  "biology",
+                       "domain":  "Life sciences",
+                       "status":  "partial",
+                       "evidence":  [
+                                        "DSAExperimentation/Domain/Science/Dna",
+                                        "DSAExperimentation/DataStructures/Sequences/Text/BurrowsWheeler.cs",
+                                        "DSAExperimentation.Tests/DataStructures/Sequences/Text/W18BioinformaticsTests.cs"
+                                    ],
+                       "notes":  "DNA base facts and W18 bioinformatics only; no general biology, cell biology or physiology."
+                   },
+                   {
+                       "id":  "genetics_and_genomics",
+                       "domain":  "Life sciences",
+                       "status":  "partial",
+                       "evidence":  [
+                                        "DSAExperimentation/Domain/Science/Dna",
+                                        "DSAExperimentation/DataStructures/Sequences/Text/BurrowsWheeler.cs"
+                                    ],
+                       "notes":  "DNA bases and sequence assembly/indexing only; no genes, inheritance, variation or molecular genetics."
+                   },
+                   {
+                       "id":  "biochemistry",
+                       "domain":  "Life sciences",
+                       "status":  "missing",
+                       "evidence":  [
+
+                                    ],
+                       "notes":  "No protein, enzyme, metabolic or molecular biochemistry witnesses."
+                   },
+                   {
+                       "id":  "ecology_and_evolution",
+                       "domain":  "Life sciences",
+                       "status":  "out-of-scope",
+                       "evidence":  [
+
+                                    ],
+                       "notes":  "Recorded only as reductions over ODE/probability witnesses; no dedicated witnesses."
+                   },
+                   {
+                       "id":  "neuroscience",
+                       "domain":  "Life sciences",
+                       "status":  "missing",
+                       "evidence":  [
+
+                                    ],
+                       "notes":  "Not represented in the field survey or repository."
+                   },
+                   {
+                       "id":  "medicine",
+                       "domain":  "Life sciences",
+                       "status":  "missing",
+                       "evidence":  [
+
+                                    ],
+                       "notes":  "Not represented in the field survey or repository."
+                   },
+                   {
+                       "id":  "computer_engineering",
+                       "domain":  "Engineering",
+                       "status":  "implemented",
+                       "evidence":  [
+                                        "DSAExperimentation/Domain/Computing/Circuits",
+                                        "DSAExperimentation/Algorithms/EDA",
+                                        "DSAExperimentation.Tests/Domain/Computing/Circuits",
+                                        "DSAExperimentation.Tests/Algorithms/EDA"
+                                    ],
+                       "notes":  "Structural circuits, adders, HLS, BDD, QMC, ATPG, placement/floorplanning/routing/bisection; behavioral simulation out of scope."
+                   },
+                   {
+                       "id":  "electrical_engineering",
+                       "domain":  "Engineering",
+                       "status":  "partial",
+                       "evidence":  [
+                                        "DSAExperimentation/Domain/Computing/Circuits/AnalogCircuits.cs",
+                                        "DSAExperimentation.Tests/Domain/Computing/Circuits/CircuitTests.cs"
+                                    ],
+                       "notes":  "Nodal analysis, Mobius/Smith chart, symmetrical components and transfer matrices only."
+                   },
+                   {
+                       "id":  "mechanical_engineering",
+                       "domain":  "Engineering",
+                       "status":  "partial",
+                       "evidence":  [
+                                        "DSAExperimentation/Domain/Mathematics/Topology/ConservativeNetwork.cs"
+                                    ],
+                       "notes":  "Generic conservative-network conservation law only; no FEM/CFD or rigid-body mechanics."
+                   },
+                   {
+                       "id":  "civil_and_structural_engineering",
+                       "domain":  "Engineering",
+                       "status":  "partial",
+                       "evidence":  [
+                                        "DSAExperimentation/Domain/Mathematics/Topology/ConservativeNetwork.cs"
+                                    ],
+                       "notes":  "Generic graph-conservation law only; no structural analysis or materials models."
+                   },
+                   {
+                       "id":  "chemical_engineering",
+                       "domain":  "Engineering",
+                       "status":  "missing",
+                       "evidence":  [
+
+                                    ],
+                       "notes":  "No reactor, transport, process or separation engineering witnesses."
+                   },
+                   {
+                       "id":  "biomedical_engineering",
+                       "domain":  "Engineering",
+                       "status":  "missing",
+                       "evidence":  [
+
+                                    ],
+                       "notes":  "Not represented in the field survey or repository."
+                   },
+                   {
+                       "id":  "aerospace_engineering",
+                       "domain":  "Engineering",
+                       "status":  "deferred",
+                       "evidence":  [
+
+                                    ],
+                       "notes":  "Numerical/aerodynamics wing deferred with W12."
+                   },
+                   {
+                       "id":  "industrial_and_operations_research",
+                       "domain":  "Engineering",
+                       "status":  "partial",
+                       "evidence":  [
+                                        "DSAExperimentation/Algorithms/Graphs/Flow",
+                                        "DSAExperimentation/Algorithms/Graphs/Matching",
+                                        "DSAExperimentation/Algorithms/Learning",
+                                        "DSAExperimentation/Domain/Mathematics/Topology/ConvexCollision.cs"
+                                    ],
+                       "notes":  "Flow, matching, LP/simplex, optimization heuristics and learning algorithms; no full scheduling/OR suite."
+                   },
+                   {
+                       "id":  "environmental_engineering",
+                       "domain":  "Engineering",
+                       "status":  "out-of-scope",
+                       "evidence":  [
+
+                                    ],
+                       "notes":  "Deferred with W12 numerical wing."
+                   },
+                   {
+                       "id":  "nuclear_engineering",
+                       "domain":  "Engineering",
+                       "status":  "out-of-scope",
+                       "evidence":  [
+
+                                    ],
+                       "notes":  "Not represented; deferred numerical/domain-specific content."
+                   },
+                   {
+                       "id":  "media_and_audio_engineering",
+                       "domain":  "Engineering",
+                       "status":  "implemented",
+                       "evidence":  [
+                                        "DSAExperimentation/Domain/Media",
+                                        "DSAExperimentation/Algorithms/Media",
+                                        "DSAExperimentation.Tests/Domain/Media",
+                                        "DSAExperimentation.Tests/Algorithms/Media"
+                                    ],
+                       "notes":  "Colour spaces, morphology, kernels, DCT, audio encodings and image algorithms."
+                   },
+                   {
+                       "id":  "machine_learning",
+                       "domain":  "Computing and interdisciplinary",
+                       "status":  "implemented",
+                       "evidence":  [
+                                        "DSAExperimentation/Algorithms/Learning",
+                                        "DSAExperimentation.Tests/Algorithms/Learning"
+                                    ],
+                       "notes":  "Classic ML algorithms, statistical learning theory and kernels; neural/deep learning out of scope."
+                   },
+                   {
+                       "id":  "economics",
+                       "domain":  "Social sciences",
+                       "status":  "implemented",
+                       "evidence":  [
+                                        "DSAExperimentation/Domain/Mathematics/Relation/Preference/Microeconomics.cs",
+                                        "DSAExperimentation/Domain/Mathematics/Relation/Preference/Macroeconomics.cs",
+                                        "DSAExperimentation/Domain/Mathematics/Relation/Preference/MicroeconomicTheorems.cs",
+                                        "DSAExperimentation.Tests/Domain/Mathematics/Relation/Preference"
+                                    ],
+                       "notes":  "Micro/macro theorems and finite witnesses; DSGE numerical side deferred."
+                   },
+                   {
+                       "id":  "finance",
+                       "domain":  "Social sciences",
+                       "status":  "implemented",
+                       "evidence":  [
+                                        "DSAExperimentation/Domain/Mathematics/Measure/Finance.cs",
+                                        "DSAExperimentation.Tests/Domain/Mathematics/Measure/FinanceAndDecisionTests.cs"
+                                    ],
+                       "notes":  "Time value, binomial pricing, FTAP martingale and risk measures; Black-Scholes stays modeled."
+                   },
+                   {
+                       "id":  "game_theory",
+                       "domain":  "Social sciences",
+                       "status":  "implemented",
+                       "evidence":  [
+                                        "DSAExperimentation/Domain/Mathematics/Algebra/Game",
+                                        "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Game"
+                                    ],
+                       "notes":  "Normal-form Nash/minimax, Shapley, partizan games, replicator dynamics, Bayesian games."
+                   },
+                   {
+                       "id":  "decision_theory",
+                       "domain":  "Social sciences",
+                       "status":  "implemented",
+                       "evidence":  [
+                                        "DSAExperimentation/Domain/Mathematics/Measure/DecisionTheory.cs",
+                                        "DSAExperimentation.Tests/Domain/Mathematics/Measure/FinanceAndDecisionTests.cs"
+                                    ],
+                       "notes":  "Expected utility, maximin, minimax regret, Allais and Ellsberg witnesses."
+                   }
+               ]
+}

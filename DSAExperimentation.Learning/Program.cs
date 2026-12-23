@@ -20,6 +20,7 @@ const string ProblemsCommand = "problems";
 const string StudyCommand = "study";
 const string ExportCommand = "export";
 const string DocsCommand = "docs";
+const string FieldCoverageCommand = "field-coverage";
 
 if (args is [IndexCommand])
 {
@@ -109,6 +110,11 @@ if (args is [DocsCommand])
         $"Wrote {ReferenceDocuments.DocumentsFile}, {ReferenceDocuments.DocumentationIndexFile}, "
         + $"{ReferenceDocuments.ArchitectureReferenceFile} and {ReferenceDocuments.WorklistReferenceFile}.");
     return 0;
+}
+
+if (args is [FieldCoverageCommand])
+{
+    return FieldCoverageReport.Write(Repository.Root());
 }
 
 if (args.Length > 0)
