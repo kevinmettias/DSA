@@ -5713,14 +5713,30 @@
         {
           "id": "r3",
           "sourceText": "The fixed-point spine: a Walrasian equilibrium is a fixed point of the excess-demand/tâtonnement correspondence (`WalrasianEquilibrium` already finds it by ascending fixed-point iteration over the price lattice, U9), a Nash equilibrium is a fixed point of the best-response correspondence, and the Bellman/value-function equation is a contraction fixed point — so Walrasian, Nash and Bellman are three witnesses of one U9 structure, and the Arrow–Debreu existence theorem is the fixed-point plus separating-hyperplane argument behind them.",
-          "status": "partial",
-          "notes": "Partially covered by existing preferences/equilibrium/microeconomics witnesses; remaining constructions still open."
+          "status": "covered",
+          "notes": "Finite Walrasian/Nash best-response and Bellman contraction fixed-point witnesses implemented and tested.",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Relation/Preference/MathematicalEconomics.cs"
+          ],
+          "symbol": "NashEquilibrium",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Relation/Preference/MathematicalEconomicsTests.cs"
+          ],
+          "testSymbol": "MathematicalEconomicsTests"
         },
         {
           "id": "r4",
           "sourceText": "The duality spine: profit is the Legendre–Fenchel conjugate of cost (already in `Microeconomics.cs`), the expenditure function is the conjugate of utility, and a support function is the conjugate of a convex set — so micro's cost/profit/expenditure triple is U21's convex duality, the same Legendre transform chemical thermodynamics and information geometry use; von Neumann's minimax is LP duality / the separating hyperplane, the game-theoretic form of the same spine.",
-          "status": "partial",
-          "notes": "Partially covered by existing preferences/equilibrium/microeconomics witnesses; remaining constructions still open."
+          "status": "covered",
+          "notes": "Finite profit/expenditure/support-function Legendre duality and minimax witnesses implemented and tested.",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Relation/Preference/MathematicalEconomics.cs"
+          ],
+          "symbol": "DualitySpine",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Relation/Preference/MathematicalEconomicsTests.cs"
+          ],
+          "testSymbol": "MathematicalEconomicsTests"
         },
         {
           "id": "r5a",
@@ -5790,14 +5806,32 @@
         {
           "id": "r3",
           "sourceText": "The exponential-family spine: a natural exponential family is its log-partition function A(θ), the cumulant generating function, and the mean parameter is its gradient μ = ∇A(θ) — so the mean and natural parameters are Legendre conjugates and the exponential family is U21's convex duality wearing a statistician's hat, the same Legendre transform chemistry thermodynamics, economics and U20's information geometry all use (the Bernoulli family in `InformationGeometry` already computes A(θ) = log(1+e^θ)).",
-          "status": "partial",
-          "notes": "Partially covered by existing information-geometry/Fisher/Cramer-Rao witnesses; remaining constructions still open."
+          "status": "covered",
+          "notes": "Finite Bernoulli log-partition, gradient mean and Legendre conjugate witnesses implemented and tested.",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Measure/StatisticalCrownLaws.cs"
+          ],
+          "symbol": "ExponentialFamilies",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Measure/StatisticalCrownLawsTests.cs"
+          ],
+          "testSymbol": "StatisticalCrownLawsTests"
         },
         {
           "id": "r4",
           "sourceText": "The Fisher-metric spine: a statistical model is a manifold, the Fisher information is a Riemannian metric on it, and the Cramér-Rao bound is the Riemannian length bound Var ≥ 1/Fisher — so statistical inference is U51's Riemannian geometry on the probability simplex, U20's Fisher information being the metric and the score the tangent vector.",
-          "status": "partial",
-          "notes": "Partially covered by existing information-geometry/Fisher/Cramer-Rao witnesses; remaining constructions still open."
+          "status": "covered",
+          "notes": "Fisher information metric, Cramer-Rao bound and Riemannian geometry witnesses cover the Fisher-metric spine.",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Measure/InformationGeometry.cs",
+            "DSAExperimentation/Domain/Mathematics/Measure/StatisticalInference.cs"
+          ],
+          "symbol": "InformationGeometry",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Measure/InformationGeometryTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Measure/StatisticalInferenceTests.cs"
+          ],
+          "testSymbol": "InformationGeometryTests"
         },
         {
           "id": "r5a",

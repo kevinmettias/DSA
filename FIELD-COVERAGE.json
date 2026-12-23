@@ -588,8 +588,8 @@
     },
     {
       "source": "Mathematical economics — the fixed-point and duality spines",
-      "status": "partial",
-      "notes": "Recorded mathematical-economics/statistics spine objective; existing equilibrium, microeconomics, information-geometry and inference witnesses cover parts, with crown-law gaps still open.",
+      "status": "implemented",
+      "notes": "All mathematical-economics spine requirements are covered or context: Walrasian/Nash/Bellman fixed points, cost/profit/expenditure/support dualities, envelope/corollary, minimax and Arrow-Debreu witnesses.",
       "evidence": [
         "DSAExperimentation/Domain/Mathematics/Relation/Preference/Microeconomics.cs"
       ],
@@ -601,8 +601,8 @@
     },
     {
       "source": "Mathematical statistics — the exponential-family and Fisher-metric spines",
-      "status": "partial",
-      "notes": "Recorded mathematical-economics/statistics spine objective; existing equilibrium, microeconomics, information-geometry and inference witnesses cover parts, with crown-law gaps still open.",
+      "status": "implemented",
+      "notes": "All exponential-family/Fisher-metric spine requirements are covered or context: log-partition gradient/Legendre duality, Fisher metric/Cramer-Rao, Rao-Blackwell, Cramer and Gauss-Markov witnesses.",
       "evidence": [
         "DSAExperimentation/Domain/Mathematics/Measure/InformationGeometry.cs"
       ],

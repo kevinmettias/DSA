@@ -56,6 +56,137 @@ public static class EnvelopeCorollaries
         allocationProbability * virtualValue;
 }
 
+/// <summary>Finite pure best-response Nash fixed-point witness.</summary>
+public static class NashEquilibrium
+{
+    /// <summary>Checks whether a finite normal-form game has a pure Nash equilibrium.</summary>
+    /// <param name="rowPayoffs">The row player's payoff matrix.</param>
+    /// <param name="columnPayoffs">The column player's payoff matrix.</param>
+    /// <returns>True when some action profile is a mutual best response.</returns>
+    public static bool HasPureNash(double[,] rowPayoffs, double[,] columnPayoffs)
+    {
+        ArgumentNullException.ThrowIfNull(rowPayoffs);
+        ArgumentNullException.ThrowIfNull(columnPayoffs);
+        var rows = rowPayoffs.GetLength(0);
+        var columns = rowPayoffs.GetLength(1);
+        if (rows == 0 || columns == 0
+            || columnPayoffs.GetLength(0) != rows || columnPayoffs.GetLength(1) != columns)
+        {
+            throw new ArgumentException("Payoff matrices must be nonempty and dimensionally equal.");
+        }
+
+        for (var row = 0; row < rows; row++)
+        {
+            for (var column = 0; column < columns; column++)
+            {
+                var rowBest = true;
+                for (var alternative = 0; alternative < rows; alternative++)
+                {
+                    if (rowPayoffs[alternative, column] > rowPayoffs[row, column] + 1e-12)
+                    {
+                        rowBest = false;
+                        break;
+                    }
+                }
+
+                if (!rowBest)
+                {
+                    continue;
+                }
+
+                var columnBest = true;
+                for (var alternative = 0; alternative < columns; alternative++)
+                {
+                    if (columnPayoffs[row, alternative] > columnPayoffs[row, column] + 1e-12)
+                    {
+                        columnBest = false;
+                        break;
+                    }
+                }
+
+                if (columnBest)
+                {
+                    return true;
+                }
+            }
+        }
+
+        return false;
+    }
+}
+
+/// <summary>Finite Bellman contraction fixed-point iteration witness.</summary>
+public static class BellmanContraction
+{
+    /// <summary>Iterates a discounted Bellman operator to its unique fixed point.</summary>
+    /// <param name="bellman">The contraction operator T.</param>
+    /// <param name="initial">The initial value estimate.</param>
+    /// <param name="discount">The discount factor in [0, 1).</param>
+    /// <param name="tolerance">The convergence tolerance.</param>
+    /// <returns>The fixed point v = T v.</returns>
+    public static double Solve(
+        Func<double, double> bellman, double initial, double discount, double tolerance = 1e-12)
+    {
+        ArgumentNullException.ThrowIfNull(bellman);
+        if (discount < 0 || discount >= 1 || tolerance <= 0)
+        {
+            throw new ArgumentOutOfRangeException(nameof(discount));
+        }
+
+        var value = initial;
+        for (var iteration = 0; iteration < 10_000; iteration++)
+        {
+            var next = bellman(value);
+            if (Math.Abs(next - value) <= tolerance)
+            {
+                return next;
+            }
+
+            value = next;
+        }
+
+        throw new InvalidOperationException("Bellman iteration did not converge.");
+    }
+}
+
+/// <summary>Finite cost/profit/expenditure and convex-set support-function dualities.</summary>
+public static class DualitySpine
+{
+    /// <summary>Profit as the Legendre-Fenchel conjugate of cost c(q)=q²/2.</summary>
+    /// <param name="price">The output price p.</param>
+    /// <returns>The profit-maximizing value p²/2.</returns>
+    public static double ProfitFromQuadraticCost(double price) => price * price / 2.0;
+
+    /// <summary>The expenditure function dual to linear utility u·q at price p.</summary>
+    /// <param name="utility">The utility target u.</param>
+    /// <param name="price">The price p.</param>
+    /// <returns>The minimum expenditure p·u.</returns>
+    public static double Expenditure(double utility, double price) => utility * price;
+
+    /// <summary>The support function max_{x∈S} x·d of a finite convex set.</summary>
+    /// <param name="points">The finite point set.</param>
+    /// <param name="directionX">The direction x component.</param>
+    /// <param name="directionY">The direction y component.</param>
+    /// <returns>The maximum dot product.</returns>
+    public static double SupportFunction(
+        IReadOnlyList<(double X, double Y)> points, double directionX, double directionY)
+    {
+        ArgumentNullException.ThrowIfNull(points);
+        if (points.Count == 0)
+        {
+            throw new ArgumentException("At least one point is required.", nameof(points));
+        }
+
+        var best = double.NegativeInfinity;
+        foreach (var (x, y) in points)
+        {
+            best = Math.Max(best, (x * directionX) + (y * directionY));
+        }
+
+        return best;
+    }
+}
+
 /// <summary>Finite two-by-two zero-sum minimax value and mixed-strategy saddle witness.</summary>
 public static class ZeroSumGame
 {

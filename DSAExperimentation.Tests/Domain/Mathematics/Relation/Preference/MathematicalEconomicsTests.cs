@@ -22,4 +22,21 @@ public sealed class MathematicalEconomicsTests
         Assert.Equal(5, EnvelopeCorollaries.RoyDemand(2, 10), 12);
         Assert.Equal(6, EnvelopeCorollaries.MyersonExpectedRevenue(0.5, 12), 12);
     }
+
+    [Fact]
+    public void NashBellmanAndDualitySpine_WitnessFixedPointsAndConjugates()
+    {
+        double[,] coordination = { { 1, 0 }, { 0, 1 } };
+        Assert.True(NashEquilibrium.HasPureNash(coordination, coordination));
+        double[,] penniesRow = { { 1, -1 }, { -1, 1 } };
+        double[,] penniesColumn = { { -1, 1 }, { 1, -1 } };
+        Assert.False(NashEquilibrium.HasPureNash(penniesRow, penniesColumn));
+
+        var bellman = BellmanContraction.Solve(value => 2 + (0.5 * value), 0, 0.5);
+        Assert.Equal(4.0, bellman, 9);
+
+        Assert.Equal(2.0, DualitySpine.ProfitFromQuadraticCost(2.0), 12);
+        Assert.Equal(6.0, DualitySpine.Expenditure(3.0, 2.0), 12);
+        Assert.Equal(1.0, DualitySpine.SupportFunction([(0, 0), (1, 0), (0, 1)], 1, 1), 12);
+    }
 }

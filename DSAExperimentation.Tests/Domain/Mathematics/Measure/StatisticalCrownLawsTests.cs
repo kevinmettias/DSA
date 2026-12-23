@@ -35,4 +35,15 @@ public sealed class StatisticalCrownLawsTests
         Assert.True(GaussMarkov.ResidualsOrthogonalToDesign(features, response));
         Assert.Equal(0.0, residuals.Sum(), 9);
     }
+
+    [Fact]
+    public void ExponentialFamilyMean_IsGradientOfLogPartition()
+    {
+        var theta = 0.7;
+        var step = 1e-6;
+        var derivative = (ExponentialFamilies.BernoulliLogPartition(theta + step)
+            - ExponentialFamilies.BernoulliLogPartition(theta - step)) / (2 * step);
+        Assert.Equal(ExponentialFamilies.BernoulliMean(theta), derivative, 8);
+        Assert.Equal(Math.Log(2), -ExponentialFamilies.LegendreConjugate(0.5), 12);
+    }
 }
