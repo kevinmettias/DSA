@@ -218,8 +218,16 @@
         {
           "id": "pumping_lemma_witness",
           "topic": "Formal-language pumping lemma witness",
-          "status": "partial",
-          "notes": "Worklist audit records the pumping lemma as missing from the library implementation; needs an executable witness beyond the isolated test."
+          "status": "witnessed",
+          "notes": "FormalLanguageFacts.IsPumpable supplies a finite pumping-property witness and is tested; context-free pumping and general pumping-lemma proofs are deferred.",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Category/AutomataTheory.cs"
+          ],
+          "symbol": "FormalLanguageFacts",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Category/FormalLanguagesTests.cs"
+          ],
+          "testSymbol": "FormalLanguagesTests"
         }
       ]
     },
@@ -279,8 +287,16 @@
         {
           "id": "monte_carlo_and_mcmc",
           "topic": "Monte Carlo and Markov-chain Monte Carlo",
-          "status": "partial",
-          "notes": "Worklist follow-on records Monte Carlo / MCMC as still to verify/implement; no sampler inference methods are present."
+          "status": "witnessed",
+          "notes": "Deterministic Monte Carlo mean/standard-error estimation and finite-state Metropolis-Hastings sampling exist; MCMC diagnostics, continuous targets and convergence theory are deferred.",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Measure/MonteCarlo.cs"
+          ],
+          "symbol": "MonteCarlo",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Measure/MonteCarloTests.cs"
+          ],
+          "testSymbol": "MonteCarloTests"
         }
       ]
     },
@@ -1161,8 +1177,16 @@
         {
           "id": "arrow_social_choice_theorem",
           "topic": "Arrow impossibility theorem witness",
-          "status": "partial",
-          "notes": "Worklist audit records Arrow's theorem as missing beyond the documented constant and majority-cycle social-choice witness."
+          "status": "witnessed",
+          "notes": "Majority-unanimity and Condorcet-cycle witnesses plus the classic profile exist; no exhaustive Arrow social-welfare-function impossibility proof.",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Relation/Preference/ArrowImpossibility.cs"
+          ],
+          "symbol": "ArrowImpossibility",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Relation/Preference/ArrowImpossibilityTests.cs"
+          ],
+          "testSymbol": "ArrowImpossibilityTests"
         }
       ]
     },
@@ -1758,6 +1782,20 @@
           "topic": "Quantum channel capacity, coherent information and strong converse",
           "status": "deferred",
           "notes": "No quantum capacity/coherent information, strong converse or entanglement-assisted capacity bounds beyond the finite Holevo witness."
+        },
+        {
+          "id": "tsirelson_and_no_cloning",
+          "topic": "Tsirelson CHSH bound and the no-cloning linearity contradiction",
+          "status": "covered",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumFoundations.cs"
+          ],
+          "symbol": "TsirelsonBound",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/QuantumFoundationsTests.cs"
+          ],
+          "testSymbol": "QuantumFoundationsTests",
+          "notes": "Classical CHSH bound 2, Tsirelson bound 2√2 and a finite linearity-gap witness forbidding cloning are implemented and tested."
         }
       ]
     },
@@ -1818,8 +1856,16 @@
         {
           "id": "shor_period_finding",
           "topic": "Shor period-finding circuit",
-          "status": "partial",
-          "notes": "Worklist audit records Shor period finding as absent; ShorReduction only delegates to classical factorization."
+          "status": "witnessed",
+          "notes": "Classical multiplicative-order finding and the order-based factorization reduction work on small composites; the full reversible quantum period-finding circuit is not implemented.",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/ShorPeriodFinding.cs"
+          ],
+          "symbol": "ShorPeriodFinding",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/QuantumFoundationsTests.cs"
+          ],
+          "testSymbol": "QuantumFoundationsTests"
         }
       ]
     },

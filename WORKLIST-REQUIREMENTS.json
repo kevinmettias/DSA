@@ -1204,16 +1204,32 @@
         {
           "id": "r089",
           "sourceText": "microeconomics — Arrow's impossibility theorem (revealed preference and the welfare theorems shipped, mechanism design has Vickrey)",
-          "status": "partial",
-          "notes": "Worklist requirement mapped to field/economics/arrow_social_choice_theorem: Worklist audit records Arrow's theorem as missing beyond the documented constant and majority-cycle social-choice witness.",
-          "outlineRef": "field/economics/arrow_social_choice_theorem"
+          "status": "witnessed",
+          "notes": "Worklist requirement mapped to field/economics/arrow_social_choice_theorem: Majority-unanimity and Condorcet-cycle witnesses plus the classic profile exist; no exhaustive Arrow social-welfare-function impossibility proof.",
+          "outlineRef": "field/economics/arrow_social_choice_theorem",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Relation/Preference/ArrowImpossibility.cs"
+          ],
+          "symbol": "ArrowImpossibility",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Relation/Preference/ArrowImpossibilityTests.cs"
+          ],
+          "testSymbol": "ArrowImpossibilityTests"
         },
         {
           "id": "r090",
           "sourceText": "formal languages — the pumping lemma (syntactic monoid, closure, and decidability shipped).",
-          "status": "partial",
-          "notes": "Worklist requirement mapped to field/theoretical_computer_science/pumping_lemma_witness: Worklist audit records the pumping lemma as missing from the library implementation; needs an executable witness beyond the isolated test.",
-          "outlineRef": "field/theoretical_computer_science/pumping_lemma_witness"
+          "status": "witnessed",
+          "notes": "Worklist requirement mapped to field/theoretical_computer_science/pumping_lemma_witness: FormalLanguageFacts.IsPumpable supplies a finite pumping-property witness and is tested; context-free pumping and general pumping-lemma proofs are deferred.",
+          "outlineRef": "field/theoretical_computer_science/pumping_lemma_witness",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Category/AutomataTheory.cs"
+          ],
+          "symbol": "FormalLanguageFacts",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Category/FormalLanguagesTests.cs"
+          ],
+          "testSymbol": "FormalLanguagesTests"
         }
       ],
       "derivedStatus": "partial"
@@ -1261,9 +1277,17 @@
         {
           "id": "r095",
           "sourceText": "the thin spots are Shor's period finding, the Tsirelson bound / no-cloning law, and Monte Carlo / MCMC.",
-          "status": "partial",
-          "notes": "Worklist requirement mapped to subject/quantum_computing/shor_period_finding: Worklist audit records Shor period finding as absent; ShorReduction only delegates to classical factorization.",
-          "outlineRef": "subject/quantum_computing/shor_period_finding"
+          "status": "covered",
+          "notes": "Worklist requirement mapped to subject/quantum_information/tsirelson_and_no_cloning: Classical CHSH bound 2, Tsirelson bound 2√2 and a finite linearity-gap witness forbidding cloning are implemented and tested.",
+          "outlineRef": "subject/quantum_information/tsirelson_and_no_cloning",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumFoundations.cs"
+          ],
+          "symbol": "TsirelsonBound",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/QuantumFoundationsTests.cs"
+          ],
+          "testSymbol": "QuantumFoundationsTests"
         }
       ],
       "derivedStatus": "partial"
@@ -3339,9 +3363,17 @@
         {
           "id": "r247",
           "sourceText": "Shor/Grover",
-          "status": "partial",
-          "notes": "Worklist requirement mapped to subject/quantum_computing/shor_period_finding: Worklist audit records Shor period finding as absent; ShorReduction only delegates to classical factorization.",
-          "outlineRef": "subject/quantum_computing/shor_period_finding"
+          "status": "witnessed",
+          "notes": "Worklist requirement mapped to subject/quantum_computing/shor_period_finding: Classical multiplicative-order finding and the order-based factorization reduction work on small composites; the full reversible quantum period-finding circuit is not implemented.",
+          "outlineRef": "subject/quantum_computing/shor_period_finding",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/ShorPeriodFinding.cs"
+          ],
+          "symbol": "ShorPeriodFinding",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/QuantumFoundationsTests.cs"
+          ],
+          "testSymbol": "QuantumFoundationsTests"
         },
         {
           "id": "r248",
@@ -3415,9 +3447,17 @@
         {
           "id": "r253",
           "sourceText": "The genuine additions are the algorithms and circuits: Shor's algorithm reduces to DSA's factorization (the number-theory content), Grover's to search, Simon's to period-finding, and Deutsch–Jozsa to query separation — simulated over the qubit vector space U52 ships",
-          "status": "partial",
-          "notes": "Worklist requirement mapped to subject/quantum_computing/shor_period_finding: Worklist audit records Shor period finding as absent; ShorReduction only delegates to classical factorization.",
-          "outlineRef": "subject/quantum_computing/shor_period_finding"
+          "status": "witnessed",
+          "notes": "Worklist requirement mapped to subject/quantum_computing/shor_period_finding: Classical multiplicative-order finding and the order-based factorization reduction work on small composites; the full reversible quantum period-finding circuit is not implemented.",
+          "outlineRef": "subject/quantum_computing/shor_period_finding",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/ShorPeriodFinding.cs"
+          ],
+          "symbol": "ShorPeriodFinding",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/QuantumFoundationsTests.cs"
+          ],
+          "testSymbol": "QuantumFoundationsTests"
         },
         {
           "id": "r254",
@@ -3762,9 +3802,17 @@
         {
           "id": "r278",
           "sourceText": "Arrow's theorem",
-          "status": "partial",
-          "notes": "Worklist requirement mapped to field/economics/arrow_social_choice_theorem: Worklist audit records Arrow's theorem as missing beyond the documented constant and majority-cycle social-choice witness.",
-          "outlineRef": "field/economics/arrow_social_choice_theorem"
+          "status": "witnessed",
+          "notes": "Worklist requirement mapped to field/economics/arrow_social_choice_theorem: Majority-unanimity and Condorcet-cycle witnesses plus the classic profile exist; no exhaustive Arrow social-welfare-function impossibility proof.",
+          "outlineRef": "field/economics/arrow_social_choice_theorem",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Relation/Preference/ArrowImpossibility.cs"
+          ],
+          "symbol": "ArrowImpossibility",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Relation/Preference/ArrowImpossibilityTests.cs"
+          ],
+          "testSymbol": "ArrowImpossibilityTests"
         },
         {
           "id": "r279",
@@ -3819,9 +3867,17 @@
         {
           "id": "r283",
           "sourceText": "The genuine additions are the aggregation and incentive side: Arrow's impossibility theorem — no non-dictatorial social-welfare rule satisfies unanimity and IIA, an order-aggregation impossibility over U8's orders and game theory",
-          "status": "partial",
-          "notes": "Worklist requirement mapped to field/economics/arrow_social_choice_theorem: Worklist audit records Arrow's theorem as missing beyond the documented constant and majority-cycle social-choice witness.",
-          "outlineRef": "field/economics/arrow_social_choice_theorem"
+          "status": "witnessed",
+          "notes": "Worklist requirement mapped to field/economics/arrow_social_choice_theorem: Majority-unanimity and Condorcet-cycle witnesses plus the classic profile exist; no exhaustive Arrow social-welfare-function impossibility proof.",
+          "outlineRef": "field/economics/arrow_social_choice_theorem",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Relation/Preference/ArrowImpossibility.cs"
+          ],
+          "symbol": "ArrowImpossibility",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Relation/Preference/ArrowImpossibilityTests.cs"
+          ],
+          "testSymbol": "ArrowImpossibilityTests"
         },
         {
           "id": "r284",
@@ -4711,9 +4767,17 @@
         {
           "id": "r344",
           "sourceText": "the pumping lemmas",
-          "status": "partial",
-          "notes": "Worklist requirement mapped to field/theoretical_computer_science/pumping_lemma_witness: Worklist audit records the pumping lemma as missing from the library implementation; needs an executable witness beyond the isolated test.",
-          "outlineRef": "field/theoretical_computer_science/pumping_lemma_witness"
+          "status": "witnessed",
+          "notes": "Worklist requirement mapped to field/theoretical_computer_science/pumping_lemma_witness: FormalLanguageFacts.IsPumpable supplies a finite pumping-property witness and is tested; context-free pumping and general pumping-lemma proofs are deferred.",
+          "outlineRef": "field/theoretical_computer_science/pumping_lemma_witness",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Category/AutomataTheory.cs"
+          ],
+          "symbol": "FormalLanguageFacts",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Category/FormalLanguagesTests.cs"
+          ],
+          "testSymbol": "FormalLanguagesTests"
         },
         {
           "id": "r345",
@@ -4768,9 +4832,17 @@
         {
           "id": "r349",
           "sourceText": "the pumping lemmas — the non-membership conditions",
-          "status": "partial",
-          "notes": "Worklist requirement mapped to field/theoretical_computer_science/pumping_lemma_witness: Worklist audit records the pumping lemma as missing from the library implementation; needs an executable witness beyond the isolated test.",
-          "outlineRef": "field/theoretical_computer_science/pumping_lemma_witness"
+          "status": "witnessed",
+          "notes": "Worklist requirement mapped to field/theoretical_computer_science/pumping_lemma_witness: FormalLanguageFacts.IsPumpable supplies a finite pumping-property witness and is tested; context-free pumping and general pumping-lemma proofs are deferred.",
+          "outlineRef": "field/theoretical_computer_science/pumping_lemma_witness",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Category/AutomataTheory.cs"
+          ],
+          "symbol": "FormalLanguageFacts",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Category/FormalLanguagesTests.cs"
+          ],
+          "testSymbol": "FormalLanguagesTests"
         },
         {
           "id": "r350",

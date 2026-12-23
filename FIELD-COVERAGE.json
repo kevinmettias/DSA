@@ -145,7 +145,7 @@
     {
       "source": "Recursion/complexity and economics/language residue",
       "status": "partial",
-      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 5 requirements — 0 covered, 0 witnessed, 4 partial, 0 deferred, 1 context, 4 open.",
+      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 5 requirements — 0 covered, 2 witnessed, 2 partial, 0 deferred, 1 context, 4 open.",
       "evidence": [
         "DSAExperimentation/Domain/Mathematics/Category/RecursionTheory.cs",
         "DSAExperimentation/Domain/Mathematics/Relation/Preference/Microeconomics.cs"
@@ -159,7 +159,7 @@
     {
       "source": "Logic residue — the philosophical and substructural logics",
       "status": "partial",
-      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 5 requirements — 0 covered, 1 witnessed, 3 partial, 0 deferred, 1 context, 4 open.",
+      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 5 requirements — 1 covered, 1 witnessed, 2 partial, 0 deferred, 1 context, 3 open.",
       "evidence": [
         "DSAExperimentation/Domain/Mathematics/Category/SubstructuralLogic.cs",
         "DSAExperimentation/Domain/Mathematics/Relation/Provability/ProvabilityLogic.cs"
@@ -401,7 +401,7 @@
     {
       "source": "Quantum computing — Shor/Grover, the QFT, quantum circuits, gate sets, and BQP/QMA",
       "status": "partial",
-      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 15 requirements — 0 covered, 9 witnessed, 2 partial, 3 deferred, 1 context, 14 open.",
+      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 15 requirements — 0 covered, 11 witnessed, 0 partial, 3 deferred, 1 context, 14 open.",
       "evidence": [
         "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumComputing.cs",
         "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumCircuits.cs"
@@ -442,7 +442,7 @@
     {
       "source": "Microeconomics — Arrow's theorem, mechanism design, the welfare theorems, and revealed preference",
       "status": "partial",
-      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 9 requirements — 6 covered, 0 witnessed, 2 partial, 0 deferred, 1 context, 2 open.",
+      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 9 requirements — 6 covered, 2 witnessed, 0 partial, 0 deferred, 1 context, 2 open.",
       "evidence": [
         "DSAExperimentation/Domain/Mathematics/Relation/Preference/Microeconomics.cs",
         "DSAExperimentation/Domain/Mathematics/Relation/Preference/MicroeconomicTheorems.cs"
@@ -536,7 +536,7 @@
     {
       "source": "Formal languages — the syntactic monoid, closure properties, the pumping lemmas, and decidability",
       "status": "partial",
-      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 9 requirements — 6 covered, 0 witnessed, 2 partial, 0 deferred, 1 context, 2 open.",
+      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 9 requirements — 6 covered, 2 witnessed, 0 partial, 0 deferred, 1 context, 2 open.",
       "evidence": [
         "DSAExperimentation/Domain/Mathematics/Category/RegularLanguageClosure.cs",
         "DSAExperimentation/Domain/Mathematics/Category/AutomataTheory.cs"
@@ -606,7 +606,7 @@
     {
       "id": "statistics",
       "domain": "Formal sciences",
-      "status": "partial",
+      "status": "witnessed",
       "evidence": [
         "DSAExperimentation/Domain/Mathematics/Measure/StatisticalInference.cs",
         "DSAExperimentation/Domain/Mathematics/Measure/MathematicalStatistics.cs",
@@ -975,7 +975,7 @@
     {
       "id": "economics",
       "domain": "Social sciences",
-      "status": "partial",
+      "status": "witnessed",
       "evidence": [
         "DSAExperimentation/Domain/Mathematics/Relation/Preference/Microeconomics.cs",
         "DSAExperimentation/Domain/Mathematics/Relation/Preference/Macroeconomics.cs",
