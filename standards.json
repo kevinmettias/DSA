@@ -27,6 +27,11 @@
     ]
   },
   "naming": {
-    "method": "upper-snake"
+    "function": {
+      "exported": "upper-camel",
+      "unexported": "upper-camel"
+    },
+    "module": "upper-camel",
+    "field": "upper-camel"
   }
 }
