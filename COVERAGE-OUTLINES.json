@@ -771,8 +771,16 @@
         {
           "id": "cell_physiology_and_developmental_biology",
           "topic": "Cell biology, physiology and developmental biology",
-          "status": "deferred",
-          "notes": "No cell biology, physiology or developmental models; recorded as out of current witness scope."
+          "status": "witnessed",
+          "notes": "Finite Nernst equilibrium potentials and logistic cell-population steps are implemented and tested; cell cycle, developmental and full physiological models remain deferred.",
+          "evidence": [
+            "DSAExperimentation/Domain/Science/Biology/CellPhysiology.cs"
+          ],
+          "symbol": "CellPhysiology",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Science/Biology/CellAndGeneModelsTests.cs"
+          ],
+          "testSymbol": "CellAndGeneModelsTests"
         }
       ]
     },
@@ -797,8 +805,16 @@
         {
           "id": "gene_regulation_and_genomics",
           "topic": "Gene regulation, genomics and genomic analysis",
-          "status": "deferred",
-          "notes": "No gene-regulatory networks, GWAS or genomic-analysis pipelines."
+          "status": "witnessed",
+          "notes": "Finite Boolean repressilator and Hill-repression gene-regulation models are implemented and tested; GWAS, genomic pipelines and large regulatory networks remain deferred.",
+          "evidence": [
+            "DSAExperimentation/Domain/Science/Biology/CellPhysiology.cs"
+          ],
+          "symbol": "GeneRegulation",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Science/Biology/CellAndGeneModelsTests.cs"
+          ],
+          "testSymbol": "CellAndGeneModelsTests"
         }
       ]
     },
@@ -847,8 +863,16 @@
         {
           "id": "community_ecosystem_and_biodiversity",
           "topic": "Community ecology, ecosystems and biodiversity",
-          "status": "deferred",
-          "notes": "No ecosystem, biodiversity or spatial ecology models."
+          "status": "witnessed",
+          "notes": "Finite Shannon and Gini-Simpson diversity indices and species-area relations are implemented and tested; full community/ecosystem and spatial ecology remain deferred.",
+          "evidence": [
+            "DSAExperimentation/Domain/Science/Ecology/BiodiversityModels.cs"
+          ],
+          "symbol": "BiodiversityModels",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Science/Ecology/BiodiversityModelsTests.cs"
+          ],
+          "testSymbol": "BiodiversityModelsTests"
         }
       ]
     },
@@ -872,8 +896,16 @@
         {
           "id": "network_cognitive_and_computational_neuroscience",
           "topic": "Network, cognitive and computational neuroscience",
-          "status": "deferred",
-          "notes": "No synaptic-plasticity, network-field or cognitive-neuroscience models."
+          "status": "witnessed",
+          "notes": "Finite Hebbian and Oja synaptic-plasticity updates are implemented and tested; network-field, cognitive and large-scale computational-neuroscience models remain deferred.",
+          "evidence": [
+            "DSAExperimentation/Domain/Science/Neuroscience/SynapticModels.cs"
+          ],
+          "symbol": "SynapticModels",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Science/Neuroscience/SynapticModelsTests.cs"
+          ],
+          "testSymbol": "SynapticModelsTests"
         }
       ]
     },
@@ -1398,8 +1430,16 @@
         {
           "id": "continuous_time_and_stochastic_finance",
           "topic": "Continuous-time stochastic finance and derivatives",
-          "status": "deferred",
-          "notes": "No continuous-time stochastic calculus, Black-Scholes PDE or market-calibration models."
+          "status": "witnessed",
+          "notes": "Finite closed-form Black-Scholes call/put pricing and put-call parity are implemented and tested; stochastic-calculus derivations, PDE solvers and market calibration remain deferred.",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Measure/Finance.cs"
+          ],
+          "symbol": "BlackScholes",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Measure/BlackScholesAndMautTests.cs"
+          ],
+          "testSymbol": "BlackScholesAndMautTests"
         }
       ]
     },
@@ -1505,8 +1545,16 @@
         {
           "id": "multiattribute_and_normative_decision",
           "topic": "Multi-attribute utility and normative group decision",
-          "status": "deferred",
-          "notes": "No multi-attribute utility or group-decision aggregation beyond finite witnesses."
+          "status": "witnessed",
+          "notes": "Finite normalized weighted-sum scoring, Pareto dominance and Pareto-front extraction are implemented and tested; normative group-decision aggregation remains deferred.",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Measure/Finance.cs"
+          ],
+          "symbol": "MultiAttributeDecision",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Measure/BlackScholesAndMautTests.cs"
+          ],
+          "testSymbol": "BlackScholesAndMautTests"
         }
       ]
     }

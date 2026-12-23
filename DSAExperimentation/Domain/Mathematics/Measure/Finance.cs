@@ -113,6 +113,162 @@ public static class AssetPricing
 }
 
 /// <summary>Value-at-risk and conditional value-at-risk from finite returns.</summary>
+/// <summary>Closed-form Black-Scholes call/put pricing and put-call parity.</summary>
+public static class BlackScholes
+{
+    /// <summary>The standard normal cumulative distribution function.</summary>
+    /// <param name="value">The z-score.</param>
+    /// <returns>Φ(value).</returns>
+    public static double NormalCdf(double value)
+    {
+        const double p = 0.3275911;
+        const double a1 = 0.254829592;
+        const double a2 = -0.284496736;
+        const double a3 = 1.421413741;
+        const double a4 = -1.453152027;
+        const double a5 = 1.061405429;
+        var sign = value < 0 ? -1.0 : 1.0;
+        var x = Math.Abs(value) / Math.Sqrt(2.0);
+        var t = 1.0 / (1.0 + (p * x));
+        var polynomial = (((((a5 * t) + a4) * t) + a3) * t + a2) * t + a1;
+        var erf = 1.0 - (polynomial * t * Math.Exp(-x * x));
+        return 0.5 * (1.0 + (sign * erf));
+    }
+
+    /// <summary>The Black-Scholes European call value.</summary>
+    /// <param name="spot">The spot price.</param>
+    /// <param name="strike">The strike price.</param>
+    /// <param name="riskFreeRate">The continuously compounded rate.</param>
+    /// <param name="volatility">The positive volatility.</param>
+    /// <param name="time">The positive time to expiry.</param>
+    /// <returns>The call value.</returns>
+    public static double Call(
+        double spot, double strike, double riskFreeRate, double volatility, double time)
+    {
+        var (d1, d2) = Parameters(spot, strike, riskFreeRate, volatility, time);
+        return (spot * NormalCdf(d1)) - (strike * Math.Exp(-riskFreeRate * time) * NormalCdf(d2));
+    }
+
+    /// <summary>The Black-Scholes European put value.</summary>
+    /// <param name="spot">The spot price.</param>
+    /// <param name="strike">The strike price.</param>
+    /// <param name="riskFreeRate">The continuously compounded rate.</param>
+    /// <param name="volatility">The positive volatility.</param>
+    /// <param name="time">The positive time to expiry.</param>
+    /// <returns>The put value.</returns>
+    public static double Put(
+        double spot, double strike, double riskFreeRate, double volatility, double time)
+    {
+        var (d1, d2) = Parameters(spot, strike, riskFreeRate, volatility, time);
+        return (strike * Math.Exp(-riskFreeRate * time) * NormalCdf(-d2)) - (spot * NormalCdf(-d1));
+    }
+
+    private static (double D1, double D2) Parameters(
+        double spot, double strike, double rate, double volatility, double time)
+    {
+        if (spot <= 0 || strike <= 0 || volatility <= 0 || time <= 0)
+        {
+            throw new ArgumentOutOfRangeException(nameof(spot));
+        }
+
+        var d1 = (Math.Log(spot / strike) + ((rate + (0.5 * volatility * volatility)) * time))
+            / (volatility * Math.Sqrt(time));
+        return (d1, d1 - (volatility * Math.Sqrt(time)));
+    }
+}
+
+/// <summary>Multi-attribute weighted-sum, dominance and Pareto-front decisions.</summary>
+public static class MultiAttributeDecision
+{
+    /// <summary>The normalized weighted sum of attribute values.</summary>
+    /// <param name="values">The alternative's attribute values.</param>
+    /// <param name="weights">The nonnegative weights.</param>
+    /// <returns>The weighted score.</returns>
+    public static double WeightedSum(IReadOnlyList<double> values, IReadOnlyList<double> weights)
+    {
+        ArgumentNullException.ThrowIfNull(values);
+        ArgumentNullException.ThrowIfNull(weights);
+        if (values.Count == 0 || values.Count != weights.Count || weights.Any(weight => weight < 0))
+        {
+            throw new ArgumentException("Values and nonnegative weights must be nonempty and equally sized.");
+        }
+
+        var totalWeight = weights.Sum();
+        if (totalWeight <= 0)
+        {
+            throw new ArgumentException("Weights must have positive total weight.", nameof(weights));
+        }
+
+        var sum = 0.0;
+        for (var index = 0; index < values.Count; index++)
+        {
+            sum += values[index] * weights[index];
+        }
+
+        return sum / totalWeight;
+    }
+
+    /// <summary>Checks Pareto dominance (all attributes at least as good, one strictly better).</summary>
+    /// <param name="first">The candidate dominating alternative.</param>
+    /// <param name="second">The dominated alternative.</param>
+    /// <returns>True when first Pareto-dominates second.</returns>
+    public static bool Dominates(IReadOnlyList<double> first, IReadOnlyList<double> second)
+    {
+        ArgumentNullException.ThrowIfNull(first);
+        ArgumentNullException.ThrowIfNull(second);
+        if (first.Count == 0 || first.Count != second.Count)
+        {
+            throw new ArgumentException("Alternatives must be nonempty and equally sized.");
+        }
+
+        var strictlyBetter = false;
+        for (var index = 0; index < first.Count; index++)
+        {
+            if (first[index] < second[index])
+            {
+                return false;
+            }
+
+            strictlyBetter |= first[index] > second[index];
+        }
+
+        return strictlyBetter;
+    }
+
+    /// <summary>Returns indices of alternatives not dominated by any other alternative.</summary>
+    /// <param name="alternatives">The attribute vectors.</param>
+    /// <returns>The Pareto-front indices.</returns>
+    public static int[] ParetoFront(IReadOnlyList<double[]> alternatives)
+    {
+        ArgumentNullException.ThrowIfNull(alternatives);
+        if (alternatives.Count == 0)
+        {
+            throw new ArgumentException("At least one alternative is required.", nameof(alternatives));
+        }
+
+        var front = new List<int>();
+        for (var candidate = 0; candidate < alternatives.Count; candidate++)
+        {
+            var dominated = false;
+            for (var other = 0; other < alternatives.Count; other++)
+            {
+                if (other != candidate && Dominates(alternatives[other], alternatives[candidate]))
+                {
+                    dominated = true;
+                    break;
+                }
+            }
+
+            if (!dominated)
+            {
+                front.Add(candidate);
+            }
+        }
+
+        return [.. front];
+    }
+}
+
 public static class RiskMeasures
 {
     /// <summary>The lower quantile VaR at a confidence level.</summary>
