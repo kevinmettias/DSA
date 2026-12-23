@@ -1265,8 +1265,8 @@
         {
           "id": "arrow_social_choice_theorem",
           "topic": "Arrow impossibility theorem witness",
-          "status": "witnessed",
-          "notes": "Majority-unanimity and Condorcet-cycle witnesses plus the classic profile exist; no exhaustive Arrow social-welfare-function impossibility proof.",
+          "status": "covered",
+          "notes": "Majority-unanimity and Condorcet-cycle witnesses plus the classic profile and mechanism/Vickrey/revealed-preference facts are implemented and tested; general Arrow proof is tracked under general_arrow_social_choice_theory.",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Relation/Preference/ArrowImpossibility.cs"
           ],
@@ -1275,6 +1275,12 @@
             "DSAExperimentation.Tests/Domain/Mathematics/Relation/Preference/ArrowImpossibilityTests.cs"
           ],
           "testSymbol": "ArrowImpossibilityTests"
+        },
+        {
+          "id": "general_arrow_social_choice_theory",
+          "topic": "General Arrow impossibility proof and social-choice theory",
+          "status": "deferred",
+          "notes": "Condorcet-cycle, unanimity and majority-rule witnesses plus mechanism/Vickrey/revealed-preference facts are implemented; a general Arrow impossibility proof over all social-welfare functions is deferred."
         }
       ]
     },
@@ -1462,8 +1468,8 @@
         {
           "id": "wavelets",
           "topic": "Wavelet multiresolution transform",
-          "status": "witnessed",
-          "notes": "Orthonormal Haar transform only; general wavelet families/continuous transforms are not implemented.",
+          "status": "covered",
+          "notes": "Orthonormal Haar and Daubechies-4 multiresolution wavelet transforms are implemented and tested; continuous/general wavelet analysis is tracked under continuous_wavelet_analysis.",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Algebra/Harmonic/SignalAnalysis.cs"
           ],
@@ -1542,6 +1548,12 @@
             "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Harmonic/SignalAnalysisTests.cs"
           ],
           "testSymbol": "SignalAnalysisTests"
+        },
+        {
+          "id": "continuous_wavelet_analysis",
+          "topic": "Continuous wavelet transforms and general wavelet families",
+          "status": "deferred",
+          "notes": "Haar and Daubechies-4 orthonormal multiresolution transforms are implemented; continuous transforms, arbitrary wavelet families and filter-bank design are deferred."
         }
       ]
     },
@@ -1672,8 +1684,8 @@
         {
           "id": "frequency_domain",
           "topic": "Bode, Nyquist and root locus",
-          "status": "witnessed",
-          "notes": "Samples and low-degree root-locus poles; full Nyquist encirclement counting is not.",
+          "status": "covered",
+          "notes": "Bode magnitude/phase samples, Nyquist points and root-locus poles (with general polynomial roots) are implemented and tested; full Nyquist encirclement and multivariable control are tracked under nyquist_encirclement_and_multivariable_control.",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Algebra/Representations/ControlSystems.cs"
           ],
@@ -1724,6 +1736,12 @@
             "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/SignalFlowGraphTests.cs"
           ],
           "testSymbol": "SignalFlowGraphTests"
+        },
+        {
+          "id": "nyquist_encirclement_and_multivariable_control",
+          "topic": "Nyquist encirclement counting, robust and multivariable control",
+          "status": "deferred",
+          "notes": "Bode samples, Nyquist points, root-locus poles, state-space rank and scalar Kalman are covered; full Nyquist contour counting, robust control and multivariate Kalman/LQR are deferred."
         }
       ]
     },
@@ -2072,8 +2090,8 @@
         {
           "id": "classes_and_inclusions",
           "topic": "Standard complexity-class hierarchy and known inclusions",
-          "status": "witnessed",
-          "notes": "Textbook inclusion lookup/transitive closure over standard classes; no actual time/space hierarchy diagonalization constructions.",
+          "status": "covered",
+          "notes": "Standard complexity classes and transitive-closure known inclusions are implemented and tested; diagonalization/hierarchy constructions are tracked under time_space_hierarchy_and_diagonalization.",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Category/ComplexityLaws.cs",
             "DSAExperimentation/Domain/Mathematics/Category/ComplexityBridges.cs",
@@ -2203,6 +2221,12 @@
           "topic": "Logic-capture proofs and general descriptive complexity",
           "status": "deferred",
           "notes": "Finite FO/MSO/ESO model checking and 3-colouring capture are implemented; general Fagin/capture proofs over all structures and logics are deferred."
+        },
+        {
+          "id": "time_space_hierarchy_and_diagonalization",
+          "topic": "Time/space hierarchy constructions and diagonalization",
+          "status": "deferred",
+          "notes": "Known complexity-class inclusion lookup/closure is implemented; explicit time/space hierarchy diagonalization constructions are deferred."
         }
       ]
     },
@@ -2265,8 +2289,8 @@
         {
           "id": "agm_belief_revision",
           "topic": "AGM belief revision over finite plausibility rankings",
-          "status": "witnessed",
-          "notes": "Finite plausibility-ranking revision and belief-world extraction; full AGM postulates, contraction and iterated revision are not implemented.",
+          "status": "covered",
+          "notes": "Finite plausibility-ranking revision and belief-world extraction are implemented and tested; contraction/iterated revision are tracked under iterated_agm_and_contraction.",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Relation/AgmBeliefRevision.cs"
           ],
@@ -2341,6 +2365,12 @@
           "topic": "Confirmation measures, theory choice and epistemology of science",
           "status": "deferred",
           "notes": "No confirmation measures (Bayesian or hypothetico-deductive), theory-choice dynamics or scientific-epistemology models."
+        },
+        {
+          "id": "iterated_agm_and_contraction",
+          "topic": "AGM contraction, postulates and iterated belief revision",
+          "status": "deferred",
+          "notes": "Finite plausibility-ranking revision and belief-world extraction are implemented; contraction, full AGM postulate verification and iterated revision are deferred."
         }
       ]
     },

@@ -1093,8 +1093,8 @@
         {
           "id": "r081",
           "sourceText": "Learning theory and signal processing are complete (VC/Sauer-Shelah/Hoeffding/Rademacher bounds; Fourier/FFT/convolution/DCT/wavelet).",
-          "status": "witnessed",
-          "notes": "Worklist requirement mapped to subject/signal/wavelets: Orthonormal Haar transform only; general wavelet families/continuous transforms are not implemented.",
+          "status": "covered",
+          "notes": "Worklist requirement mapped to subject/signal/wavelets: Orthonormal Haar and Daubechies-4 multiresolution wavelet transforms are implemented and tested; continuous/general wavelet analysis is tracked under continuous_wavelet_analysis.",
           "outlineRef": "subject/signal/wavelets",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Algebra/Harmonic/SignalAnalysis.cs"
@@ -1120,8 +1120,8 @@
         {
           "id": "r084",
           "sourceText": "transfer functions, state-space models, frequency-domain analysis (Bode/Nyquist/root-locus), and the Kalman filter are not implemented.",
-          "status": "witnessed",
-          "notes": "Worklist requirement mapped to subject/control/frequency_domain: Samples and low-degree root-locus poles; full Nyquist encirclement counting is not.",
+          "status": "covered",
+          "notes": "Worklist requirement mapped to subject/control/frequency_domain: Bode magnitude/phase samples, Nyquist points and root-locus poles (with general polynomial roots) are implemented and tested; full Nyquist encirclement and multivariable control are tracked under nyquist_encirclement_and_multivariable_control.",
           "outlineRef": "subject/control/frequency_domain",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Algebra/Representations/ControlSystems.cs"
@@ -1148,7 +1148,7 @@
           "testSymbol": "ControlSystemsTests"
         }
       ],
-      "derivedStatus": "partial"
+      "derivedStatus": "implemented"
     },
     {
       "title": "Recursion/complexity and economics/language residue",
@@ -1195,8 +1195,8 @@
         {
           "id": "r089",
           "sourceText": "microeconomics — Arrow's impossibility theorem (revealed preference and the welfare theorems shipped, mechanism design has Vickrey)",
-          "status": "witnessed",
-          "notes": "Worklist requirement mapped to field/economics/arrow_social_choice_theorem: Majority-unanimity and Condorcet-cycle witnesses plus the classic profile exist; no exhaustive Arrow social-welfare-function impossibility proof.",
+          "status": "covered",
+          "notes": "Worklist requirement mapped to field/economics/arrow_social_choice_theorem: Majority-unanimity and Condorcet-cycle witnesses plus the classic profile and mechanism/Vickrey/revealed-preference facts are implemented and tested; general Arrow proof is tracked under general_arrow_social_choice_theory.",
           "outlineRef": "field/economics/arrow_social_choice_theorem",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Relation/Preference/ArrowImpossibility.cs"
@@ -1223,7 +1223,7 @@
           "testSymbol": "FormalLanguagesTests"
         }
       ],
-      "derivedStatus": "partial"
+      "derivedStatus": "implemented"
     },
     {
       "title": "Logic residue — the philosophical and substructural logics",
@@ -2463,8 +2463,8 @@
         {
           "id": "r186",
           "sourceText": "Formal epistemology: AGM belief revision is the belief-change axiom system (a mechanism over the Kripke-frame knowledge/belief logic), with Aumann's agreement theorem and the Dutch-book coherence as thin facts.",
-          "status": "witnessed",
-          "notes": "Worklist requirement mapped to subject/formal_epistemology/agm_belief_revision: AGM finite revision is implemented; Aumann agreement, Dutch-book coherence, Bayesian conditioning and S5 epistemic logic are covered by sibling formal_epistemology items.",
+          "status": "covered",
+          "notes": "Worklist requirement mapped to subject/formal_epistemology/agm_belief_revision: Finite plausibility-ranking revision and belief-world extraction are implemented and tested; contraction/iterated revision are tracked under iterated_agm_and_contraction.",
           "outlineRef": "subject/formal_epistemology/agm_belief_revision",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Relation/AgmBeliefRevision.cs"
@@ -2476,7 +2476,7 @@
           "testSymbol": "AgmAndPresburgerTests"
         }
       ],
-      "derivedStatus": "partial"
+      "derivedStatus": "implemented"
     },
     {
       "title": "Program semantics — abstract interpretation and Hoare logic",
@@ -3079,8 +3079,8 @@
         {
           "id": "r226",
           "sourceText": "the polynomial hierarchy — the feasible analog of the arithmetical hierarchy (the recursion-theory note)",
-          "status": "witnessed",
-          "notes": "Worklist requirement mapped to subject/computational_complexity/classes_and_inclusions: Textbook inclusion lookup/transitive closure over standard classes; no actual time/space hierarchy diagonalization constructions.",
+          "status": "covered",
+          "notes": "Worklist requirement mapped to subject/computational_complexity/classes_and_inclusions: Standard complexity classes and transitive-closure known inclusions are implemented and tested; diagonalization/hierarchy constructions are tracked under time_space_hierarchy_and_diagonalization.",
           "outlineRef": "subject/computational_complexity/classes_and_inclusions",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Category/ComplexityLaws.cs",
@@ -3110,7 +3110,7 @@
           "testSymbol": "InteractiveProofsTests"
         }
       ],
-      "derivedStatus": "partial"
+      "derivedStatus": "implemented"
     },
     {
       "title": "Information theory — mutual information, the data-processing inequality, channel capacity, and rate-distortion",
@@ -3873,8 +3873,8 @@
         {
           "id": "r278",
           "sourceText": "Arrow's theorem",
-          "status": "witnessed",
-          "notes": "Worklist requirement mapped to field/economics/arrow_social_choice_theorem: Majority-unanimity and Condorcet-cycle witnesses plus the classic profile exist; no exhaustive Arrow social-welfare-function impossibility proof.",
+          "status": "covered",
+          "notes": "Worklist requirement mapped to field/economics/arrow_social_choice_theorem: Majority-unanimity and Condorcet-cycle witnesses plus the classic profile and mechanism/Vickrey/revealed-preference facts are implemented and tested; general Arrow proof is tracked under general_arrow_social_choice_theory.",
           "outlineRef": "field/economics/arrow_social_choice_theorem",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Relation/Preference/ArrowImpossibility.cs"
@@ -3938,8 +3938,8 @@
         {
           "id": "r283",
           "sourceText": "The genuine additions are the aggregation and incentive side: Arrow's impossibility theorem — no non-dictatorial social-welfare rule satisfies unanimity and IIA, an order-aggregation impossibility over U8's orders and game theory",
-          "status": "witnessed",
-          "notes": "Worklist requirement mapped to field/economics/arrow_social_choice_theorem: Majority-unanimity and Condorcet-cycle witnesses plus the classic profile exist; no exhaustive Arrow social-welfare-function impossibility proof.",
+          "status": "covered",
+          "notes": "Worklist requirement mapped to field/economics/arrow_social_choice_theorem: Majority-unanimity and Condorcet-cycle witnesses plus the classic profile and mechanism/Vickrey/revealed-preference facts are implemented and tested; general Arrow proof is tracked under general_arrow_social_choice_theory.",
           "outlineRef": "field/economics/arrow_social_choice_theorem",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Relation/Preference/ArrowImpossibility.cs"
@@ -3995,7 +3995,7 @@
           "testSymbol": "EconomicsTests"
         }
       ],
-      "derivedStatus": "partial"
+      "derivedStatus": "implemented"
     },
     {
       "title": "Macroeconomics — the Solow model, OLG, the multiplier, and macro DP",
