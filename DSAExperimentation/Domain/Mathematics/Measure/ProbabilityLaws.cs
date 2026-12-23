@@ -1,3 +1,5 @@
+using DSAExperimentation.Domain.Computing.Pseudorandom;
+
 namespace DSAExperimentation.Domain.Mathematics.Measure;
 
 /// <summary>Concentration inequalities: Markov, Chebyshev and Hoeffding bounds.</summary>
@@ -55,6 +57,33 @@ public static class LimitTheorems
 
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(samples);
         return Math.Sqrt(probability * (1.0 - probability) / samples);
+    }
+
+    /// <summary>Simulates an empirical Bernoulli mean with a deterministic PRNG.</summary>
+    /// <param name="probability">The success probability in [0, 1].</param>
+    /// <param name="samples">The sample count.</param>
+    /// <param name="seed">The deterministic seed.</param>
+    /// <returns>The observed success fraction.</returns>
+    public static double SimulateBernoulliMean(double probability, int samples, ulong seed = 1)
+    {
+        if (probability < 0.0 || probability > 1.0)
+        {
+            throw new ArgumentOutOfRangeException(nameof(probability));
+        }
+
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(samples);
+        var generator = new Pcg32(seed);
+        var successes = 0;
+
+        for (var index = 0; index < samples; index++)
+        {
+            if (generator.NextUInt32() / (double)uint.MaxValue < probability)
+            {
+                successes++;
+            }
+        }
+
+        return successes / (double)samples;
     }
 
     /// <summary>The law of large numbers: the sample mean converges in probability to the expectation.</summary>

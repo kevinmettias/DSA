@@ -14,6 +14,7 @@ public sealed class ProbabilityAndStatisticsTests
         Assert.True(Concentration.Hoeffding(100, 1.0, 0.1) > 0.0);
         Assert.True(
             LimitTheorems.BernoulliStandardError(0.5, 100) < LimitTheorems.BernoulliStandardError(0.5, 10));
+        Assert.InRange(LimitTheorems.SimulateBernoulliMean(0.3, 10_000), 0.28, 0.32);
     }
 
     [Fact]
