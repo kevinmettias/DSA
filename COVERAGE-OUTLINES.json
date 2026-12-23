@@ -1,4 +1,4 @@
-{
+﻿{
   "schemaVersion": 2,
   "notes": "Canonical per-field and per-subject outlines. Every outline item needs an explicit disposition. covered/witnessed items are verified against a concrete public symbol in the evidence path and a named test symbol in the test file. deferred/partial/missing are open gaps; out-of-scope needs an explicit note. Do not add a hand-remembered subfield list: extend this outline and disposition every item.",
   "fields": {
@@ -1548,13 +1548,13 @@
           "status": "covered",
           "notes": "Majority-unanimity and Condorcet-cycle witnesses plus the classic profile and mechanism/Vickrey/revealed-preference facts are implemented and tested; general Arrow proof is tracked under general_arrow_social_choice_theory.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Relation/Preference/ArrowImpossibility.cs"
+            "DSAExperimentation/Domain/Mathematics/Relation/Preference/SocialChoiceAxioms.cs"
           ],
-          "symbol": "ArrowImpossibility",
+          "symbol": "SocialChoiceAxioms",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Relation/Preference/ArrowImpossibilityTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Relation/Preference/SocialChoiceAxiomsTests.cs"
           ],
-          "testSymbol": "ArrowImpossibilityTests"
+          "testSymbol": "SocialChoiceAxiomsTests"
         },
         {
           "id": "general_arrow_social_choice_theory",
@@ -1562,13 +1562,13 @@
           "status": "witnessed",
           "notes": "Finite Condorcet-cycle, unanimity, dictatorship and profile-sample axiom checks are implemented and tested; a general social-welfare-function impossibility proof remains deferred.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Relation/Preference/ArrowImpossibility.cs"
+            "DSAExperimentation/Domain/Mathematics/Relation/Preference/SocialChoiceAxioms.cs"
           ],
-          "symbol": "ArrowImpossibility",
+          "symbol": "SocialChoiceAxioms",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Relation/Preference/ArrowImpossibilityTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Relation/Preference/SocialChoiceAxiomsTests.cs"
           ],
-          "testSymbol": "ArrowImpossibilityTests"
+          "testSymbol": "SocialChoiceAxiomsTests"
         }
       ]
     },

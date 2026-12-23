@@ -1,7 +1,7 @@
 namespace DSAExperimentation.Domain.Mathematics.Relation.Preference;
 
-/// <summary>Finite Arrow/Condorcet social-choice witnesses.</summary>
-public static class ArrowImpossibility
+/// <summary>Finite social-choice axiom witnesses (Arrow's theorem, Condorcet cycles).</summary>
+public static class SocialChoiceAxioms
 {
     /// <summary>Checks that majority rule satisfies unanimity on every pair of alternatives.</summary>
     /// <param name="voters">Each voter's ranking from most to least preferred.</param>
