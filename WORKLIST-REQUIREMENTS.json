@@ -1259,16 +1259,32 @@
         {
           "id": "r091",
           "sourceText": "the philosophical and substructural logics",
-          "status": "partial",
-          "notes": "Worklist requirement mapped to field/logic/philosophical_logics: Worklist audit records these philosophical logics as absent; only the mathematical-logic core exists.",
-          "outlineRef": "field/logic/philosophical_logics"
+          "status": "witnessed",
+          "notes": "Worklist requirement mapped to field/logic/philosophical_logics: Finite witnesses exist for Belnap paraconsistent, deontic/doxastic, dynamic, counterfactual/conditional, default, infinitary, free, spatial/topological, Lukasiewicz fuzzy and independence-friendly logics; full proof systems, model theory and completeness theorems remain deferred.",
+          "outlineRef": "field/logic/philosophical_logics",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Category/PhilosophicalLogics.cs"
+          ],
+          "symbol": "ParaconsistentLogic",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Category/PhilosophicalLogicsTests.cs"
+          ],
+          "testSymbol": "PhilosophicalLogicsTests"
         },
         {
           "id": "r092",
           "sourceText": "Type-level audit of the logic notes found the mathematical-logic core shipped (Kripke/GL, Presburger, cut elimination, forcing, MV-algebra/fuzzy t-norms, sequent calculus) but the philosophical logics the survey listed are absent: paraconsistent, deontic, doxastic, counterfactual, conditional, dynamic, default, and infinitary logic, plus the substructural linear / affine / relevance proof systems (the monoidal-category U42 and MV-algebra U37 exist, but not those logics themselves), and the exotic tail free, spatial, ordered, defeasible, independence-friendly (IFL), and abstract-fuzzy (AFL) logic.",
-          "status": "partial",
-          "notes": "Worklist requirement mapped to field/logic/philosophical_logics: Worklist audit records these philosophical logics as absent; only the mathematical-logic core exists.",
-          "outlineRef": "field/logic/philosophical_logics"
+          "status": "witnessed",
+          "notes": "Worklist requirement mapped to field/logic/philosophical_logics: Finite witnesses exist for Belnap paraconsistent, deontic/doxastic, dynamic, counterfactual/conditional, default, infinitary, free, spatial/topological, Lukasiewicz fuzzy and independence-friendly logics; full proof systems, model theory and completeness theorems remain deferred.",
+          "outlineRef": "field/logic/philosophical_logics",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Category/PhilosophicalLogics.cs"
+          ],
+          "symbol": "ParaconsistentLogic",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Category/PhilosophicalLogicsTests.cs"
+          ],
+          "testSymbol": "PhilosophicalLogicsTests"
         },
         {
           "id": "r093",
@@ -2354,9 +2370,17 @@
         {
           "id": "r177",
           "sourceText": "Substructural/linear logic is Curry–Howard over a monoidal category (U42), not Cartesian",
-          "status": "partial",
-          "notes": "Worklist requirement mapped to field/logic/substructural_linear_affine_relevance_logics: Worklist audit records the substructural linear/affine/relevance proof systems as absent despite U42/U37 algebra.",
-          "outlineRef": "field/logic/substructural_linear_affine_relevance_logics"
+          "status": "witnessed",
+          "notes": "Worklist requirement mapped to field/logic/substructural_linear_affine_relevance_logics: Finite sequent proof search separates linear, affine, relevant, Cartesian and ordered resource disciplines with weakening/contraction/exchange witnesses; full cut elimination, proof nets and categorical completeness remain deferred.",
+          "outlineRef": "field/logic/substructural_linear_affine_relevance_logics",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Category/SubstructuralLogic.cs"
+          ],
+          "symbol": "SubstructuralSequentCalculus",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Category/SubstructuralLogicTests.cs"
+          ],
+          "testSymbol": "SubstructuralLogicTests"
         },
         {
           "id": "r178",
@@ -2377,9 +2401,17 @@
         {
           "id": "r179",
           "sourceText": "The substructural thread is a spectrum of four points by structural rules — linear (no weakening, no contraction), affine (weakening only), relevant (contraction only), Cartesian (both) — one monoidal-logic family, not four logics",
-          "status": "partial",
-          "notes": "Worklist requirement mapped to field/logic/substructural_linear_affine_relevance_logics: Worklist audit records the substructural linear/affine/relevance proof systems as absent despite U42/U37 algebra.",
-          "outlineRef": "field/logic/substructural_linear_affine_relevance_logics"
+          "status": "witnessed",
+          "notes": "Worklist requirement mapped to field/logic/substructural_linear_affine_relevance_logics: Finite sequent proof search separates linear, affine, relevant, Cartesian and ordered resource disciplines with weakening/contraction/exchange witnesses; full cut elimination, proof nets and categorical completeness remain deferred.",
+          "outlineRef": "field/logic/substructural_linear_affine_relevance_logics",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Category/SubstructuralLogic.cs"
+          ],
+          "symbol": "SubstructuralSequentCalculus",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Category/SubstructuralLogicTests.cs"
+          ],
+          "testSymbol": "SubstructuralLogicTests"
         },
         {
           "id": "r180",
@@ -2414,9 +2446,17 @@
         {
           "id": "r182",
           "sourceText": "ordered logic adds the substructural exchange axis (a non-commutative monoidal category), separation logic is substructural over a heap monoid, and the fuzzy family (MVL/IFL/AFL) is U37.",
-          "status": "partial",
-          "notes": "Worklist requirement mapped to field/logic/substructural_linear_affine_relevance_logics: Worklist audit records the substructural linear/affine/relevance proof systems as absent despite U42/U37 algebra.",
-          "outlineRef": "field/logic/substructural_linear_affine_relevance_logics"
+          "status": "witnessed",
+          "notes": "Worklist requirement mapped to field/logic/substructural_linear_affine_relevance_logics: Finite sequent proof search separates linear, affine, relevant, Cartesian and ordered resource disciplines with weakening/contraction/exchange witnesses; full cut elimination, proof nets and categorical completeness remain deferred.",
+          "outlineRef": "field/logic/substructural_linear_affine_relevance_logics",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Category/SubstructuralLogic.cs"
+          ],
+          "symbol": "SubstructuralSequentCalculus",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Category/SubstructuralLogicTests.cs"
+          ],
+          "testSymbol": "SubstructuralLogicTests"
         },
         {
           "id": "r183",

@@ -405,6 +405,7 @@ public sealed class FieldCoverageTests
             var token = match.Groups[1].Value.Trim();
             if (token.Length < 2 || token.Contains('/') || token.EndsWith(".cs") || token.EndsWith(".md")
                 || token.EndsWith(".json") || token.EndsWith(".tsv") || token.EndsWith(".txt")
+                || Regex.IsMatch(token, @"^[0-9a-fA-F]{7,40}$")
                 || !Regex.IsMatch(token, @"^[A-Za-z][A-Za-z0-9_]*$") || ignored.Contains(token))
             {
                 continue;

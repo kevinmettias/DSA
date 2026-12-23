@@ -159,7 +159,7 @@
     {
       "source": "Logic residue — the philosophical and substructural logics",
       "status": "partial",
-      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 5 requirements — 1 covered, 1 witnessed, 2 partial, 0 deferred, 1 context, 3 open.",
+      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 5 requirements — 1 covered, 3 witnessed, 0 partial, 0 deferred, 1 context, 3 open.",
       "evidence": [
         "DSAExperimentation/Domain/Mathematics/Category/SubstructuralLogic.cs",
         "DSAExperimentation/Domain/Mathematics/Relation/Provability/ProvabilityLogic.cs"
@@ -283,7 +283,7 @@
     {
       "source": "Logic semantics — the λ-calculus/Curry–Howard and Kripke frames",
       "status": "partial",
-      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 16 requirements — 6 covered, 5 witnessed, 3 partial, 0 deferred, 1 context, 8 open.",
+      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 16 requirements — 6 covered, 8 witnessed, 0 partial, 0 deferred, 1 context, 8 open.",
       "evidence": [
         "DSAExperimentation/Domain/Mathematics/Category/SimplyTypedLambda.cs",
         "DSAExperimentation/Domain/Mathematics/Category/SystemF.cs",
@@ -569,7 +569,7 @@
     {
       "id": "logic",
       "domain": "Formal sciences",
-      "status": "partial",
+      "status": "witnessed",
       "evidence": [
         "DSAExperimentation/Domain/Mathematics/Category/SimplyTypedLambda.cs",
         "DSAExperimentation/Domain/Mathematics/Category/SystemF.cs",

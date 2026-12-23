@@ -143,14 +143,30 @@
         {
           "id": "philosophical_logics",
           "topic": "Paraconsistent, deontic, doxastic, counterfactual, conditional, dynamic, default and infinitary logics",
-          "status": "partial",
-          "notes": "Worklist audit records these philosophical logics as absent; only the mathematical-logic core exists."
+          "status": "witnessed",
+          "notes": "Finite witnesses exist for Belnap paraconsistent, deontic/doxastic, dynamic, counterfactual/conditional, default, infinitary, free, spatial/topological, Lukasiewicz fuzzy and independence-friendly logics; full proof systems, model theory and completeness theorems remain deferred.",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Category/PhilosophicalLogics.cs"
+          ],
+          "symbol": "ParaconsistentLogic",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Category/PhilosophicalLogicsTests.cs"
+          ],
+          "testSymbol": "PhilosophicalLogicsTests"
         },
         {
           "id": "substructural_linear_affine_relevance_logics",
           "topic": "Linear, affine and relevance proof systems",
-          "status": "partial",
-          "notes": "Worklist audit records the substructural linear/affine/relevance proof systems as absent despite U42/U37 algebra."
+          "status": "witnessed",
+          "notes": "Finite sequent proof search separates linear, affine, relevant, Cartesian and ordered resource disciplines with weakening/contraction/exchange witnesses; full cut elimination, proof nets and categorical completeness remain deferred.",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Category/SubstructuralLogic.cs"
+          ],
+          "symbol": "SubstructuralSequentCalculus",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Category/SubstructuralLogicTests.cs"
+          ],
+          "testSymbol": "SubstructuralLogicTests"
         }
       ]
     },
