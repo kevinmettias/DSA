@@ -123,6 +123,27 @@ public static class VickreyAuction
 
         return (winner, second);
     }
+
+    /// <summary>The utility of a bidder with the given valuation bidding bid against the highest other bid.</summary>
+    /// <param name="valuation">The bidder's true valuation.</param>
+    /// <param name="bid">The bidder's bid.</param>
+    /// <param name="highestOtherBid">The highest bid among the rivals.</param>
+    /// <returns>The auction utility.</returns>
+    public static double Utility(double valuation, double bid, double highestOtherBid) =>
+        bid >= highestOtherBid ? valuation - highestOtherBid : 0.0;
+
+    /// <summary>Checks that truthful bidding is weakly dominant over the sampled alternative bids.</summary>
+    /// <param name="valuation">The bidder's true valuation.</param>
+    /// <param name="highestOtherBid">The highest rival bid.</param>
+    /// <param name="alternativeBids">The deviating bids to compare against.</param>
+    /// <returns>True when truthful bidding is at least as good as every alternative.</returns>
+    public static bool IsTruthfulDominant(
+        double valuation, double highestOtherBid, IEnumerable<double> alternativeBids)
+    {
+        ArgumentNullException.ThrowIfNull(alternativeBids);
+        var truthful = Utility(valuation, valuation, highestOtherBid);
+        return alternativeBids.All(bid => truthful >= Utility(valuation, bid, highestOtherBid) - 1e-12);
+    }
 }
 
 /// <summary>Revealed preference consistency (WARP).</summary>
@@ -216,6 +237,53 @@ public static class RevealedPreference
         }
 
         return false;
+    }
+}
+
+/// <summary>Pareto efficiency over a finite list of allocations.</summary>
+public static class ParetoEfficiency
+{
+    /// <summary>Returns the allocations not Pareto dominated by another allocation.</summary>
+    /// <param name="allocations">One utility vector per allocation, one entry per agent.</param>
+    /// <returns>The indices of Pareto-efficient allocations.</returns>
+    public static int[] Frontier(IReadOnlyList<double[]> allocations)
+    {
+        ArgumentNullException.ThrowIfNull(allocations);
+        var efficient = new List<int>();
+
+        for (var candidate = 0; candidate < allocations.Count; candidate++)
+        {
+            var dominated = false;
+            for (var other = 0; other < allocations.Count && !dominated; other++)
+            {
+                if (candidate == other)
+                {
+                    continue;
+                }
+
+                var weaklyBetter = true;
+                var strictlyBetter = false;
+                for (var agent = 0; agent < allocations[candidate].Length; agent++)
+                {
+                    if (allocations[other][agent] < allocations[candidate][agent])
+                    {
+                        weaklyBetter = false;
+                        break;
+                    }
+
+                    strictlyBetter |= allocations[other][agent] > allocations[candidate][agent];
+                }
+
+                dominated = weaklyBetter && strictlyBetter;
+            }
+
+            if (!dominated)
+            {
+                efficient.Add(candidate);
+            }
+        }
+
+        return [.. efficient];
     }
 }
 

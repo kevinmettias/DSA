@@ -21,6 +21,8 @@ public sealed class EconomicsTests
         var (winner, payment) = VickreyAuction.Award([10.0, 20.0, 15.0]);
         Assert.Equal(1, winner);
         Assert.Equal(15.0, payment, 12);
+        Assert.True(VickreyAuction.IsTruthfulDominant(20.0, 15.0, [0.0, 10.0, 14.0, 16.0, 25.0]));
+        Assert.Equal([0, 2], ParetoEfficiency.Frontier([[2.0, 2.0], [1.0, 1.0], [3.0, 1.0]]));
 
         Assert.False(RevealedPreference.SatisfiesWarp(
         [
