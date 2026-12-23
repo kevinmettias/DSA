@@ -40,4 +40,13 @@ public sealed class QuantumCircuitsTests
     [Fact]
     public void ShorFactor_UsesExistingFactorization() =>
         Assert.Equal([3L, 5L], ShorReduction.Factor(15));
+
+    [Fact]
+    public void UniversalGateSet_ListsCliffordTAndSolovayKitaev()
+    {
+        Assert.Contains("H", UniversalGateSets.CliffordT);
+        Assert.Contains("T", UniversalGateSets.CliffordT);
+        Assert.Contains("CNOT", UniversalGateSets.CliffordT);
+        Assert.NotEmpty(UniversalGateSets.SolovayKitaev);
+    }
 }

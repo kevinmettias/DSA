@@ -26,6 +26,19 @@ public sealed class RecursionTheoryTests
     }
 
     [Fact]
+    public void OracleDecisionTree_ComputesRelativeToAnOracle()
+    {
+        var xor = OracleDecisionTree.Query(
+            0,
+            OracleDecisionTree.Query(1, OracleDecisionTree.Leaf(false), OracleDecisionTree.Leaf(true)),
+            OracleDecisionTree.Query(1, OracleDecisionTree.Leaf(true), OracleDecisionTree.Leaf(false)));
+
+        Assert.True(xor.Decide(index => index == 1));
+        Assert.True(xor.Decide(index => index == 0));
+        Assert.False(xor.Decide(_ => true));
+    }
+
+    [Fact]
     public void KolmogorovComplexity_IsTheShortestProgramLength()
     {
         var machine = new FiniteDescriptionMachine([("0", "a"), ("00", "b"), ("1", "a")]);
