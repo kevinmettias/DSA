@@ -3,7 +3,7 @@ using System.Numerics;
 using DSAExperimentation.Domain.Mathematics.Algebra.Homology;
 using DSAExperimentation.Tests.Domain.Mathematics.Algebra.Homology.Fixtures;
 
-namespace DSAExperimentation.Tests.Algorithms.LinearAlgebra;
+namespace DSAExperimentation.Tests.Domain.Mathematics.Algebra.Homology;
 
 // The homology engine over a finite complex over F_2: the filled triangle has H_0 = F_2 and no
 // higher homology, while the bare cycle has H_0 = F_2 and H_1 = F_2. The orders and Betti numbers

@@ -44,6 +44,7 @@ public sealed partial class CatalogBenchmarkGeneratorBaselineTests
     // The same comparison with its baseline table naming the strategy declared second, which the first
     // declared no longer decides.
     private const string SecondBaselineProbe = """
+        using DSAExperimentation.LeetCode;
 
         [assembly: DSAExperimentation.Benchmarks.Catalog.CatalogBaseline(
             typeof(DSAExperimentation.LeetCode.Solutions.Probe.ProbeSolution),
@@ -64,6 +65,7 @@ public sealed partial class CatalogBenchmarkGeneratorBaselineTests
     // The same two strategies declared in the other order, with the same baseline named, so a swap leaves
     // the baseline where the table put it.
     private const string SwappedStrategyProbe = """
+        using DSAExperimentation.LeetCode;
 
         [assembly: DSAExperimentation.Benchmarks.Catalog.CatalogBaseline(
             typeof(DSAExperimentation.LeetCode.Solutions.Probe.ProbeSolution),
@@ -83,6 +85,7 @@ public sealed partial class CatalogBenchmarkGeneratorBaselineTests
 
     // A comparison of two arms whose baseline the table never states.
     private const string UnstatedBaselineProbe = """
+        using DSAExperimentation.LeetCode;
 
         namespace DSAExperimentation.LeetCode.Solutions.Probe
         {
@@ -98,6 +101,7 @@ public sealed partial class CatalogBenchmarkGeneratorBaselineTests
 
     // A table entry naming a strategy the comparison does not have.
     private const string WrongBaselineProbe = """
+        using DSAExperimentation.LeetCode;
 
         [assembly: DSAExperimentation.Benchmarks.Catalog.CatalogBaseline(
             typeof(DSAExperimentation.LeetCode.Solutions.Probe.ProbeSolution),
@@ -119,6 +123,7 @@ public sealed partial class CatalogBenchmarkGeneratorBaselineTests
 
     // One arm is its own baseline, so it needs no entry.
     private const string OneArmProbe = """
+        using DSAExperimentation.LeetCode;
 
         [LeetCodeQuestion("probe", LeetCodeAnswerOrder.AsWritten)]
         internal static class ProbeSolution
