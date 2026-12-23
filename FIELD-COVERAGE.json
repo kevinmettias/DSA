@@ -611,6 +611,19 @@
         "DSAExperimentation.Tests/Domain/Mathematics/Measure/InformationGeometryTests.cs"
       ],
       "testSymbol": "InformationGeometryTests"
+    },
+    {
+      "source": "Mathematical physics — the symplectic, Noether, gauge and index spines",
+      "status": "partial",
+      "notes": "Recorded mathematical-physics spine objective; existing GR/EM/StandardModel/quantum witnesses cover parts, with symplectic/Noether/gauge/index/crown-law gaps still open.",
+      "evidence": [
+        "DSAExperimentation/Domain/Mathematics/Algebra/Representations/FundamentalPhysics.cs"
+      ],
+      "symbol": "StandardModel",
+      "tests": [
+        "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/FundamentalPhysicsTests.cs"
+      ],
+      "testSymbol": "FundamentalPhysicsTests"
     }
   ],
   "fields": [
