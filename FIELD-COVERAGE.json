@@ -614,8 +614,8 @@
     },
     {
       "source": "Mathematical physics — the symplectic, Noether, gauge and index spines",
-      "status": "implemented",
-      "notes": "All mathematical-physics spine requirements are covered or context; Stone-von Neumann, non-abelian SU(2) Yang-Mills and combinatorial Dirac index witnesses close the audit findings.",
+      "status": "partial",
+      "notes": "Audit correction: physics spines have finite witnesses, but Stone-von Neumann, general SU(n) Yang-Mills and full Atiyah-Singer theorem remain witnessed only; objective partial.",
       "evidence": [
         "DSAExperimentation/Domain/Mathematics/Algebra/Representations/FundamentalPhysics.cs"
       ],
@@ -627,8 +627,8 @@
     },
     {
       "source": "Mathematical physics spine — three over-claimed crown laws",
-      "status": "implemented",
-      "notes": "Audit correction objective closed: Stone-von Neumann, Yang-Mills and Dirac-index/characteristic-class witnesses implemented and tested.",
+      "status": "partial",
+      "notes": "Audit correction objective remains partial: finite analogue witnesses added, but the three named crown laws are not fully proved/implemented as theory.",
       "evidence": [
         "DSAExperimentation/Domain/Mathematics/Algebra/Representations/MathematicalPhysics.cs"
       ],
