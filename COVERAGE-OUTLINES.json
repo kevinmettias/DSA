@@ -1887,15 +1887,17 @@
         {
           "id": "circuits_gates_and_qft",
           "topic": "Reversible circuit DAGs, gates, QFT and universal gate sets",
-          "status": "witnessed",
-          "notes": "State-vector H/X/CNOT circuits, QFT, Simon distribution, Shor reduction to existing factorization, and a Clifford+T/Solovay-Kitaev gate-set description; general synthesis/transpilation is not.",
+          "status": "covered",
+          "notes": "State-vector H/X/CNOT circuits, QFT, Simon distribution, Shor reduction, Clifford+T gate set, ZYZ single-qubit synthesis and finite Clifford+T word approximation are implemented and tested; multi-qubit/compilation scaling is tracked under asymptotic_quantum_compilation.",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumComputing.cs",
-            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumCircuits.cs"
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumCircuits.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/SingleQubitSynthesis.cs"
           ],
           "symbol": "QuantumComputing",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/QuantumInformationAndComputingTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/QuantumInformationAndComputingTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/SingleQubitSynthesisTests.cs"
           ],
           "testSymbol": "QuantumInformationAndComputingTests"
         },
@@ -1938,16 +1940,24 @@
         {
           "id": "shor_period_finding",
           "topic": "Shor period-finding circuit",
-          "status": "witnessed",
-          "notes": "Classical multiplicative-order finding and the order-based factorization reduction work on small composites; the full reversible quantum period-finding circuit is not implemented.",
+          "status": "covered",
+          "notes": "Classical multiplicative-order finding, order-based factorization reduction and finite state-vector quantum order-finding with inverse QFT are implemented and tested; large-scale fault-tolerant Shor is tracked under fault_tolerance_and_quantum_hardware.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/ShorPeriodFinding.cs"
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/ShorPeriodFinding.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumOrderFinding.cs"
           ],
           "symbol": "ShorPeriodFinding",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/QuantumFoundationsTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/QuantumFoundationsTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/QuantumOrderFindingTests.cs"
           ],
           "testSymbol": "QuantumFoundationsTests"
+        },
+        {
+          "id": "asymptotic_quantum_compilation",
+          "topic": "Multi-qubit transpilation and asymptotically efficient Solovay-Kitaev compilation",
+          "status": "deferred",
+          "notes": "Single-qubit ZYZ synthesis and bounded Clifford+T word search are implemented; multi-qubit transpilation, circuit optimization and asymptotically efficient Solovay-Kitaev scaling are deferred."
         }
       ]
     },

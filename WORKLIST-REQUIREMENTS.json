@@ -1971,16 +1971,18 @@
         {
           "id": "r147",
           "sourceText": "the circuit is a DAG of gates (the graph framework), a gate a witness of the Boolean algebra (U2), and the engines are graph algorithms — delay is the critical path (topological sort + relaxation), area, and logic optimization.",
-          "status": "witnessed",
-          "notes": "Worklist requirement mapped to subject/quantum_computing/circuits_gates_and_qft: State-vector H/X/CNOT circuits, QFT, Simon distribution, Shor reduction to existing factorization, and a Clifford+T/Solovay-Kitaev gate-set description; general synthesis/transpilation is not.",
+          "status": "covered",
+          "notes": "Worklist requirement mapped to subject/quantum_computing/circuits_gates_and_qft: State-vector H/X/CNOT circuits, QFT, Simon distribution, Shor reduction, Clifford+T gate set, ZYZ single-qubit synthesis and finite Clifford+T word approximation are implemented and tested; multi-qubit/compilation scaling is tracked under asymptotic_quantum_compilation.",
           "outlineRef": "subject/quantum_computing/circuits_gates_and_qft",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumComputing.cs",
-            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumCircuits.cs"
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumCircuits.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/SingleQubitSynthesis.cs"
           ],
           "symbol": "QuantumComputing",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/QuantumInformationAndComputingTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/QuantumInformationAndComputingTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/SingleQubitSynthesisTests.cs"
           ],
           "testSymbol": "QuantumInformationAndComputingTests"
         },
@@ -3481,63 +3483,71 @@
         {
           "id": "r247",
           "sourceText": "Shor/Grover",
-          "status": "witnessed",
-          "notes": "Worklist requirement mapped to subject/quantum_computing/shor_period_finding: Classical multiplicative-order finding and the order-based factorization reduction work on small composites; the full reversible quantum period-finding circuit is not implemented.",
+          "status": "covered",
+          "notes": "Worklist requirement mapped to subject/quantum_computing/shor_period_finding: Classical multiplicative-order finding, order-based factorization reduction and finite state-vector quantum order-finding with inverse QFT are implemented and tested; large-scale fault-tolerant Shor is tracked under fault_tolerance_and_quantum_hardware.",
           "outlineRef": "subject/quantum_computing/shor_period_finding",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/ShorPeriodFinding.cs"
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/ShorPeriodFinding.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumOrderFinding.cs"
           ],
           "symbol": "ShorPeriodFinding",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/QuantumFoundationsTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/QuantumFoundationsTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/QuantumOrderFindingTests.cs"
           ],
           "testSymbol": "QuantumFoundationsTests"
         },
         {
           "id": "r248",
           "sourceText": "the QFT",
-          "status": "witnessed",
-          "notes": "Worklist requirement mapped to subject/quantum_computing/circuits_gates_and_qft: State-vector H/X/CNOT circuits, QFT, Simon distribution, Shor reduction to existing factorization, and a Clifford+T/Solovay-Kitaev gate-set description; general synthesis/transpilation is not.",
+          "status": "covered",
+          "notes": "Worklist requirement mapped to subject/quantum_computing/circuits_gates_and_qft: State-vector H/X/CNOT circuits, QFT, Simon distribution, Shor reduction, Clifford+T gate set, ZYZ single-qubit synthesis and finite Clifford+T word approximation are implemented and tested; multi-qubit/compilation scaling is tracked under asymptotic_quantum_compilation.",
           "outlineRef": "subject/quantum_computing/circuits_gates_and_qft",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumComputing.cs",
-            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumCircuits.cs"
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumCircuits.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/SingleQubitSynthesis.cs"
           ],
           "symbol": "QuantumComputing",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/QuantumInformationAndComputingTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/QuantumInformationAndComputingTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/SingleQubitSynthesisTests.cs"
           ],
           "testSymbol": "QuantumInformationAndComputingTests"
         },
         {
           "id": "r249",
           "sourceText": "quantum circuits",
-          "status": "witnessed",
-          "notes": "Worklist requirement mapped to subject/quantum_computing/circuits_gates_and_qft: State-vector H/X/CNOT circuits, QFT, Simon distribution, Shor reduction to existing factorization, and a Clifford+T/Solovay-Kitaev gate-set description; general synthesis/transpilation is not.",
+          "status": "covered",
+          "notes": "Worklist requirement mapped to subject/quantum_computing/circuits_gates_and_qft: State-vector H/X/CNOT circuits, QFT, Simon distribution, Shor reduction, Clifford+T gate set, ZYZ single-qubit synthesis and finite Clifford+T word approximation are implemented and tested; multi-qubit/compilation scaling is tracked under asymptotic_quantum_compilation.",
           "outlineRef": "subject/quantum_computing/circuits_gates_and_qft",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumComputing.cs",
-            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumCircuits.cs"
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumCircuits.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/SingleQubitSynthesis.cs"
           ],
           "symbol": "QuantumComputing",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/QuantumInformationAndComputingTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/QuantumInformationAndComputingTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/SingleQubitSynthesisTests.cs"
           ],
           "testSymbol": "QuantumInformationAndComputingTests"
         },
         {
           "id": "r250",
           "sourceText": "gate sets",
-          "status": "witnessed",
-          "notes": "Worklist requirement mapped to subject/quantum_computing/circuits_gates_and_qft: State-vector H/X/CNOT circuits, QFT, Simon distribution, Shor reduction to existing factorization, and a Clifford+T/Solovay-Kitaev gate-set description; general synthesis/transpilation is not.",
+          "status": "covered",
+          "notes": "Worklist requirement mapped to subject/quantum_computing/circuits_gates_and_qft: State-vector H/X/CNOT circuits, QFT, Simon distribution, Shor reduction, Clifford+T gate set, ZYZ single-qubit synthesis and finite Clifford+T word approximation are implemented and tested; multi-qubit/compilation scaling is tracked under asymptotic_quantum_compilation.",
           "outlineRef": "subject/quantum_computing/circuits_gates_and_qft",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumComputing.cs",
-            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumCircuits.cs"
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumCircuits.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/SingleQubitSynthesis.cs"
           ],
           "symbol": "QuantumComputing",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/QuantumInformationAndComputingTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/QuantumInformationAndComputingTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/SingleQubitSynthesisTests.cs"
           ],
           "testSymbol": "QuantumInformationAndComputingTests"
         },
@@ -3565,63 +3575,71 @@
         {
           "id": "r253",
           "sourceText": "The genuine additions are the algorithms and circuits: Shor's algorithm reduces to DSA's factorization (the number-theory content), Grover's to search, Simon's to period-finding, and Deutsch–Jozsa to query separation — simulated over the qubit vector space U52 ships",
-          "status": "witnessed",
-          "notes": "Worklist requirement mapped to subject/quantum_computing/shor_period_finding: Classical multiplicative-order finding and the order-based factorization reduction work on small composites; the full reversible quantum period-finding circuit is not implemented.",
+          "status": "covered",
+          "notes": "Worklist requirement mapped to subject/quantum_computing/shor_period_finding: Classical multiplicative-order finding, order-based factorization reduction and finite state-vector quantum order-finding with inverse QFT are implemented and tested; large-scale fault-tolerant Shor is tracked under fault_tolerance_and_quantum_hardware.",
           "outlineRef": "subject/quantum_computing/shor_period_finding",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/ShorPeriodFinding.cs"
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/ShorPeriodFinding.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumOrderFinding.cs"
           ],
           "symbol": "ShorPeriodFinding",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/QuantumFoundationsTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/QuantumFoundationsTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/QuantumOrderFindingTests.cs"
           ],
           "testSymbol": "QuantumFoundationsTests"
         },
         {
           "id": "r254",
           "sourceText": "the quantum Fourier transform is U7's finite Fourier over a cyclic group, a quantum witness",
-          "status": "witnessed",
-          "notes": "Worklist requirement mapped to subject/quantum_computing/circuits_gates_and_qft: State-vector H/X/CNOT circuits, QFT, Simon distribution, Shor reduction to existing factorization, and a Clifford+T/Solovay-Kitaev gate-set description; general synthesis/transpilation is not.",
+          "status": "covered",
+          "notes": "Worklist requirement mapped to subject/quantum_computing/circuits_gates_and_qft: State-vector H/X/CNOT circuits, QFT, Simon distribution, Shor reduction, Clifford+T gate set, ZYZ single-qubit synthesis and finite Clifford+T word approximation are implemented and tested; multi-qubit/compilation scaling is tracked under asymptotic_quantum_compilation.",
           "outlineRef": "subject/quantum_computing/circuits_gates_and_qft",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumComputing.cs",
-            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumCircuits.cs"
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumCircuits.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/SingleQubitSynthesis.cs"
           ],
           "symbol": "QuantumComputing",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/QuantumInformationAndComputingTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/QuantumInformationAndComputingTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/SingleQubitSynthesisTests.cs"
           ],
           "testSymbol": "QuantumInformationAndComputingTests"
         },
         {
           "id": "r255",
           "sourceText": "quantum circuits are a DAG of unitary gates, the Circuits-and-EDA note's circuit DAG made reversible",
-          "status": "witnessed",
-          "notes": "Worklist requirement mapped to subject/quantum_computing/circuits_gates_and_qft: State-vector H/X/CNOT circuits, QFT, Simon distribution, Shor reduction to existing factorization, and a Clifford+T/Solovay-Kitaev gate-set description; general synthesis/transpilation is not.",
+          "status": "covered",
+          "notes": "Worklist requirement mapped to subject/quantum_computing/circuits_gates_and_qft: State-vector H/X/CNOT circuits, QFT, Simon distribution, Shor reduction, Clifford+T gate set, ZYZ single-qubit synthesis and finite Clifford+T word approximation are implemented and tested; multi-qubit/compilation scaling is tracked under asymptotic_quantum_compilation.",
           "outlineRef": "subject/quantum_computing/circuits_gates_and_qft",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumComputing.cs",
-            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumCircuits.cs"
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumCircuits.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/SingleQubitSynthesis.cs"
           ],
           "symbol": "QuantumComputing",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/QuantumInformationAndComputingTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/QuantumInformationAndComputingTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/SingleQubitSynthesisTests.cs"
           ],
           "testSymbol": "QuantumInformationAndComputingTests"
         },
         {
           "id": "r256",
           "sourceText": "universal gate sets and Solovay–Kitaev are the compilation facts",
-          "status": "witnessed",
-          "notes": "Worklist requirement mapped to subject/quantum_computing/circuits_gates_and_qft: State-vector H/X/CNOT circuits, QFT, Simon distribution, Shor reduction to existing factorization, and a Clifford+T/Solovay-Kitaev gate-set description; general synthesis/transpilation is not.",
+          "status": "covered",
+          "notes": "Worklist requirement mapped to subject/quantum_computing/circuits_gates_and_qft: State-vector H/X/CNOT circuits, QFT, Simon distribution, Shor reduction, Clifford+T gate set, ZYZ single-qubit synthesis and finite Clifford+T word approximation are implemented and tested; multi-qubit/compilation scaling is tracked under asymptotic_quantum_compilation.",
           "outlineRef": "subject/quantum_computing/circuits_gates_and_qft",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumComputing.cs",
-            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumCircuits.cs"
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumCircuits.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/SingleQubitSynthesis.cs"
           ],
           "symbol": "QuantumComputing",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/QuantumInformationAndComputingTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/QuantumInformationAndComputingTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/SingleQubitSynthesisTests.cs"
           ],
           "testSymbol": "QuantumInformationAndComputingTests"
         },

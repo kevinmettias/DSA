@@ -256,7 +256,7 @@
     {
       "source": "Circuits and EDA — structural, not behavioral",
       "status": "partial",
-      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 15 requirements — 9 covered, 3 witnessed, 0 partial, 0 deferred, 1 context, 3 open.",
+      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 15 requirements — 10 covered, 2 witnessed, 0 partial, 0 deferred, 1 context, 2 open.",
       "evidence": [
         "DSAExperimentation/Domain/Computing/Circuits",
         "DSAExperimentation/Algorithms/EDA"
@@ -401,7 +401,7 @@
     {
       "source": "Quantum computing — Shor/Grover, the QFT, quantum circuits, gate sets, and BQP/QMA",
       "status": "partial",
-      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 15 requirements — 3 covered, 8 witnessed, 0 partial, 3 deferred, 1 context, 11 open.",
+      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 15 requirements — 11 covered, 0 witnessed, 0 partial, 3 deferred, 1 context, 3 open.",
       "evidence": [
         "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumComputing.cs",
         "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumCircuits.cs"
