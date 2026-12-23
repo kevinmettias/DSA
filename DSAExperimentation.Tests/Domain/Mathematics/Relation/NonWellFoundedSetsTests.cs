@@ -18,6 +18,14 @@ public sealed class NonWellFoundedSetsTests
     }
 
     [Fact]
+    public void TreeProperty_FindsABranchOfTheRequestedDepth()
+    {
+        Assert.True(TreeProperty.HasBranch(2, 3, path => path[0] != 1));
+        Assert.False(TreeProperty.HasBranch(2, 3, path => path.Length < 2));
+        Assert.True(TreeProperty.HasBranch(2, 0, _ => true));
+    }
+
+    [Fact]
     public void Ramsey_R33IsSixAndNotFive()
     {
         Assert.True(RamseyFacts.EveryColoringHasMonochromaticClique(6, 3, 2));

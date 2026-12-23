@@ -28,5 +28,6 @@ public sealed class InformationTheoryTests
         Assert.Equal(1.0 - InformationTheory.BinaryEntropy(0.1), InformationTheory.BinarySymmetricCapacity(0.1), 12);
         Assert.Equal(1.0, InformationTheory.BinaryRateDistortion(0.0), 12);
         Assert.Equal(0.0, InformationTheory.BinaryRateDistortion(0.5), 12);
+        Assert.Equal(0.75, InformationTheory.BinaryErasureCapacity(0.25), 12);
     }
 }

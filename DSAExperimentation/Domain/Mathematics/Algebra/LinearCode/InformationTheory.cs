@@ -125,6 +125,19 @@ public static class InformationTheory
     public static double BinarySymmetricCapacity(double crossoverProbability) =>
         1.0 - BinaryEntropy(crossoverProbability);
 
+    /// <summary>The capacity of the binary erasure channel, 1 − p.</summary>
+    /// <param name="erasureProbability">The erasure probability.</param>
+    /// <returns>The capacity in bits per channel use.</returns>
+    public static double BinaryErasureCapacity(double erasureProbability)
+    {
+        if (erasureProbability < 0.0 || erasureProbability > 1.0)
+        {
+            throw new ArgumentOutOfRangeException(nameof(erasureProbability));
+        }
+
+        return 1.0 - erasureProbability;
+    }
+
     /// <summary>The rate-distortion function of the uniform binary source under Hamming distortion.</summary>
     /// <param name="distortion">The allowed distortion in [0, 0.5].</param>
     /// <returns>The rate in bits.</returns>

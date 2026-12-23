@@ -121,6 +121,45 @@ public static class Bisimulation
     }
 }
 
+/// <summary>Finite-depth tree property: whether a prefix-closed tree has a branch of the requested depth.</summary>
+public static class TreeProperty
+{
+    /// <summary>Checks for a branch of the given depth under a branching bound.</summary>
+    /// <param name="branching">The maximum children per node.</param>
+    /// <param name="depth">The requested branch length.</param>
+    /// <param name="isNode">Whether a prefix path is a valid tree node.</param>
+    /// <returns>True when a branch of the given depth exists.</returns>
+    public static bool HasBranch(int branching, int depth, Func<int[], bool> isNode)
+    {
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(branching);
+        ArgumentOutOfRangeException.ThrowIfNegative(depth);
+        ArgumentNullException.ThrowIfNull(isNode);
+        return Search([], branching, depth, isNode);
+    }
+
+    private static bool Search(int[] prefix, int branching, int depth, Func<int[], bool> isNode)
+    {
+        if (prefix.Length == depth)
+        {
+            return true;
+        }
+
+        for (var child = 0; child < branching; child++)
+        {
+            var next = new int[prefix.Length + 1];
+            Array.Copy(prefix, next, prefix.Length);
+            next[^1] = child;
+
+            if (isNode(next) && Search(next, branching, depth, isNode))
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+}
+
 /// <summary>Finite Ramsey checks: whether every colouring of a complete graph has a monochromatic clique.</summary>
 public static class RamseyFacts
 {
