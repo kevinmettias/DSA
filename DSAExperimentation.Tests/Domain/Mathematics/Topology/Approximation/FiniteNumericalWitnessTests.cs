@@ -1,0 +1,30 @@
+using DSAExperimentation.Domain.Mathematics.Topology.Approximation;
+
+namespace DSAExperimentation.Tests.Domain.Mathematics.Topology.Approximation;
+
+public sealed class FiniteNumericalWitnessTests
+{
+    [Fact]
+    public void SemidefiniteProgramming_ChecksPsdAndSolvesTraceOneProgram()
+    {
+        Assert.True(SemidefiniteProgramming.IsPositiveSemidefinite([[2, 1], [1, 2]]));
+        Assert.True(SemidefiniteProgramming.IsPositiveSemidefinite([[1, 0, 0], [0, 0, 0], [0, 0, 1]]));
+        Assert.False(SemidefiniteProgramming.IsPositiveSemidefinite([[1, 2], [2, 1]]));
+        Assert.False(SemidefiniteProgramming.IsPositiveSemidefinite([[0, 1], [1, 0]]));
+
+        Assert.Equal(3, SemidefiniteProgramming.MaxLinearTraceOne([[3, 0], [0, 1]]), 12);
+        Assert.Equal(2, SemidefiniteProgramming.MaxLinearTraceOne([[1, 1], [1, 1]]), 12);
+        Assert.Equal(-1, SemidefiniteProgramming.MaxLinearTraceOne([[-1, 0], [0, -2]]), 12);
+    }
+
+    [Fact]
+    public void FiniteElement1D_SolvesDirichletPoissonProblem()
+    {
+        var solution = FiniteElement1D.SolvePoisson(8, source: 1.0);
+        var exactMidpoint = 0.5 * 0.5 * 0.5 * (1.0 - 0.5) / 0.5; // u(0.5) = x(1-x)/2 = 0.125
+        Assert.Equal(0, solution[0], 12);
+        Assert.Equal(0, solution[^1], 12);
+        Assert.Equal(0.125, solution[4], 2);
+        Assert.True(Math.Abs(solution[4] - exactMidpoint) < 0.01);
+    }
+}

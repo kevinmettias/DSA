@@ -575,8 +575,16 @@
         {
           "id": "numerical_continuum_and_empirical_physics",
           "topic": "Numerical continuum methods and empirical physics",
-          "status": "deferred",
-          "notes": "Numerical PDE/ODE continuum methods and empirical/experimental physics remain deferred with W12."
+          "status": "witnessed",
+          "notes": "One-dimensional linear finite-element Dirichlet Poisson witness is implemented and tested; continuum CFD, aerodynamics, device physics and empirical physics remain deferred with W12.",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Topology/Approximation/FiniteElement1D.cs"
+          ],
+          "symbol": "FiniteElement1D",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Topology/Approximation/FiniteNumericalWitnessTests.cs"
+          ],
+          "testSymbol": "FiniteNumericalWitnessTests"
         }
       ]
     },
@@ -1075,6 +1083,20 @@
           "topic": "Job-shop scheduling and general nonlinear optimization",
           "status": "deferred",
           "notes": "No general scheduling or nonlinear convex/NLP solver beyond finite LP/flow/matching engines."
+        },
+        {
+          "id": "semidefinite_programming",
+          "topic": "Positive-semidefinite cone and trace-one semidefinite programs",
+          "status": "witnessed",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Topology/Approximation/SemidefiniteProgramming.cs"
+          ],
+          "symbol": "SemidefiniteProgramming",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Topology/Approximation/FiniteNumericalWitnessTests.cs"
+          ],
+          "testSymbol": "FiniteNumericalWitnessTests",
+          "notes": "Finite all-principal-minor PSD checks and 2x2 trace-one SDP solved via the largest eigenvalue; large-scale numerical SDP remains deferred with W12."
         }
       ]
     },

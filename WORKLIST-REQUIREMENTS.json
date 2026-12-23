@@ -979,8 +979,17 @@
         {
           "id": "r071",
           "sourceText": "semidefinite programming as numerical (W12).",
-          "status": "deferred",
-          "notes": "Worklist records semidefinite programming as numerical (W12)."
+          "status": "witnessed",
+          "notes": "Worklist requirement mapped to field/industrial_and_operations_research/semidefinite_programming: Finite all-principal-minor PSD checks and 2x2 trace-one SDP solved via the largest eigenvalue; large-scale numerical SDP remains deferred with W12.",
+          "outlineRef": "field/industrial_and_operations_research/semidefinite_programming",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Topology/Approximation/SemidefiniteProgramming.cs"
+          ],
+          "symbol": "SemidefiniteProgramming",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Topology/Approximation/FiniteNumericalWitnessTests.cs"
+          ],
+          "testSymbol": "FiniteNumericalWitnessTests"
         }
       ],
       "derivedStatus": "partial"
@@ -2223,9 +2232,17 @@
         {
           "id": "r166",
           "sourceText": "The numerical residue — FEM, CFD, aerodynamics, device physics — stays deferred (W12).",
-          "status": "deferred",
-          "notes": "Worklist requirement mapped to field/physics/numerical_continuum_and_empirical_physics: Numerical PDE/ODE continuum methods and empirical/experimental physics remain deferred with W12.",
-          "outlineRef": "field/physics/numerical_continuum_and_empirical_physics"
+          "status": "witnessed",
+          "notes": "Worklist requirement mapped to field/physics/numerical_continuum_and_empirical_physics: One-dimensional linear finite-element Dirichlet Poisson witness is implemented and tested; continuum CFD, aerodynamics, device physics and empirical physics remain deferred with W12.",
+          "outlineRef": "field/physics/numerical_continuum_and_empirical_physics",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Topology/Approximation/FiniteElement1D.cs"
+          ],
+          "symbol": "FiniteElement1D",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Topology/Approximation/FiniteNumericalWitnessTests.cs"
+          ],
+          "testSymbol": "FiniteNumericalWitnessTests"
         },
         {
           "id": "r167",

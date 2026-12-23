@@ -96,7 +96,7 @@
     {
       "source": "Gröbner bases and the algorithmic residue",
       "status": "partial",
-      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 7 requirements — 5 covered, 0 witnessed, 0 partial, 1 deferred, 1 context, 1 open.",
+      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 7 requirements — 5 covered, 1 witnessed, 0 partial, 0 deferred, 1 context, 1 open.",
       "evidence": [
         "DSAExperimentation/Domain/Mathematics/Algebra/Polynomials/GroebnerBasis.cs"
       ],
@@ -270,7 +270,7 @@
     {
       "source": "Conservative networks — one witness, not many fields",
       "status": "partial",
-      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 14 requirements — 9 covered, 0 witnessed, 0 partial, 1 deferred, 4 context, 1 open.",
+      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 14 requirements — 9 covered, 1 witnessed, 0 partial, 0 deferred, 4 context, 1 open.",
       "evidence": [
         "DSAExperimentation/Domain/Mathematics/Topology/ConservativeNetwork.cs"
       ],
