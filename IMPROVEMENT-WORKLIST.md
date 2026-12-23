@@ -873,6 +873,131 @@ differ. Three checks:
   types is fine when they share a position, and a defect only when they do not — so file-splitting and tree
   organization become one rule, not two.
 
+- **N58. No check requires a benchmark result to be a distribution, not a single number (requested 2026-12-22).**
+  A recorded result carries variance and percentiles, never one point. A `check-benchmark-distribution`: a benchmark
+  documents its variance, latency distribution and percentiles beside the mean (Go: `no-single-run-benchmarks`,
+  `variance-reported-with-every-mean-median`, `latency-distribution-reported-not-just-mean`).
+- **N59. No check requires statistical significance or effect size (requested 2026-12-22).** A benchmark that
+  claims a difference must report the significance *and* the effect size; "it changed" without either is noise. A
+  `check-benchmark-significance` (Go: `statistical-significance-required`, `effect-size-reported-alongside-significance`).
+- **N60. No check requires strategy-swap benchmarks to share one workload (requested 2026-12-22).** §21.2's
+  strategy-swap experiment must hold the workload fixed across strategies, or the comparison is meaningless. A
+  `check-benchmark-same-workload` (Go: `strategies-use-the-same-workloads`).
+- **N61. No check requires an optimization claim to cite benchmark evidence (requested 2026-12-22).** A change or
+  doc claiming a performance win must cite the benchmark that measured it — no optimization claim without evidence.
+  A `check-optimization-evidence` (Go: `no-optimization-claim-without-evidence`).
+- **N62. No check requires benchmark metadata and environment to be recorded (requested 2026-12-22).** A recorded
+  result carries environment, hardware, toolchain and workload — the evidence lifecycle's provenance. A
+  `check-benchmark-metadata` (Go: `environment-documented`, `run-metadata`).
+- **N63. No check requires a benchmark decision record to record supersession (requested 2026-12-22).** A
+  superseded benchmark decision records the reason and its toolchain/hardware revisit trigger. A
+  `check-benchmark-supersession` (Go: `supersession-records-the-reason`, `revisit-at-toolchain-bumps`).
+- **N64. No check requires a decision record's required fields (requested 2026-12-22).** An architecture decision
+  record carries context, decision, rationale, alternatives and consequences; a bare conclusion is not a record. A
+  `check-decision-record-fields` (Go: `decision-record-fields`).
+- **N65. No check requires real alternatives to be recorded (requested 2026-12-22).** A decision record lists the
+  alternatives actually considered, not a straw man. A `check-real-alternatives` (Go: `real-alternatives`).
+- **N66. No check requires history-that-constrains to be recorded (requested 2026-12-22).** A rule's record states
+  what *still* constrains the design, not only what changed. A `check-history-that-constrains` (Go:
+  `history-that-still-constrains-the-design`).
+- **N67. No check forbids context-free edits (requested 2026-12-22).** A change to a documented decision updates or
+  cross-references its record; missing or stale context is part of the work. A `check-no-context-free-edits` (Go:
+  `no-context-free-edits`, `missing-or-stale-context-is-part-of-the-work`).
+- **N68. No check requires rationale depth (requested 2026-12-22).** A decision states *why*, not just *what*. A
+  `check-rationale-depth` (Go: `rationale-depth`).
+- **N69. No check requires a law suite's kill-rate to be measured (requested 2026-12-22).** A mutation-tested law
+  suite reports its kill-rate; one that kills nothing is blind, not clean. A `check-law-suite-kill-rate` (Go:
+  `kill-rate-is-the-oracle-strength-meter`). This extends N30 from "the law is tested" to "the tests are measured".
+- **N70. No check requires a surviving mutant to become a focused test (requested 2026-12-22).** A mutation that
+  survives the suite becomes a focused regression test or a recorded known-gap. A `check-surviving-mutant` (Go:
+  `a-surviving-mutant-becomes-a-focused-test`).
+- **N71. No check requires tests to be order-independent (requested 2026-12-22).** No test depends on another's
+  execution order. A `check-test-order-independence` (Go: `tests-are-order-independent`).
+- **N72. No check requires reproducible failures (requested 2026-12-22).** A failing test reproduces
+  deterministically or is quarantined with an address. A `check-reproducible-failures` (Go: `reproducible-failures`,
+  `a-flake-is-quarantined-with-an-address`).
+- **N73. No check requires a unit test per logic unit (requested 2026-12-22).** A type with logic ships a
+  companion test covering its contract. A `check-unit-test-per-logic-unit` (Go: `unit-test-per-logic-unit`,
+  `public-type-test-coverage`).
+- **N74. No check requires structure checks to carry regression tests (requested 2026-12-22).** A layout/architecture
+  guard has a test that fails exactly when the rule would. A `check-structure-check-regression` (Go:
+  `structure-checks-carry-regression-tests`).
+- **N75. No check requires a duration or ordering from a monotonic clock (requested 2026-12-22).** A measured
+  duration or ordering uses a monotonic clock, not wall time — refines N34. A `check-monotonic-clock` (Go:
+  `a-duration-or-an-ordering-comes-from-a-monotonic-clock`).
+- **N76. No check requires reproducibility-path randomness to be seeded and owned (requested 2026-12-22).**
+  Randomness on a reproducible path comes from a seeded, owned generator — refines N34. A `check-seeded-randomness`
+  (Go: `randomness-on-a-reproducible-path-is-seeded-and-owned`).
+- **N77. No check requires a serialized format to be a versioned contract (requested 2026-12-22).** A durable or
+  cross-boundary format is a versioned contract, not a language-native dump. A `check-versioned-format` (Go:
+  `a-serialized-format-is-a-versioned-contract`, `a-durable-format-is-not-language-native`).
+- **N78. No check requires unknown fields to survive decode→reencode (requested 2026-12-22).** A serialized format
+  preserves unknown fields across a decode-reencode. A `check-format-roundtrip` (Go:
+  `unknown-fields-survive-a-decode-reencode`).
+- **N79. No check forbids single-metric decisions (requested 2026-12-22).** A selection or decision rests on more
+  than one metric. A `check-no-single-metric` (Go: `no-single-metric-decisions`).
+- **N80. No check requires crossovers to be identified (requested 2026-12-22).** When two strategies trade off, the
+  benchmark reports the crossover point. A `check-crossover-identified` (Go: `crossovers-identified`).
+- **N81. No check requires a default selection to cite its benchmark (requested 2026-12-22).** The chosen default
+  strategy cites the benchmark that chose it. A `check-default-selection-evidence` (Go:
+  `default-selection-cites-benchmark-evidence`).
+- **N82. No check requires measuring before optimizing (requested 2026-12-22).** An optimization names the measured
+  bottleneck on the critical path. A `check-measure-before-optimize` (Go: `measure-before-optimizing`,
+  `optimize-the-measured-bottleneck-on-the-critical-path`).
+- **N83. No check requires benchmarks to be registered (requested 2026-12-22).** Every bench file is registered and
+  its entry name mirrors its path. A `check-bench-registration` (Go: `bench-files-are-registered`,
+  `bench-entry-names-mirror-paths`).
+- **N84. No check forbids asymmetric reporting (requested 2026-12-22).** A benchmark reports regressions *and*
+  improvements, not only wins. A `check-no-asymmetric-reporting` (Go: `no-asymmetric-reporting`).
+- **N85. No check requires adversarial and boundary workloads (requested 2026-12-22).** A suite includes adversarial
+  and boundary-stress inputs, not only happy-path scenes. A `check-adversarial-workloads` (Go:
+  `adversarial-workloads-included`, `boundary-stress-workloads`).
+- **N86. No check requires regime sweeps (requested 2026-12-22).** A benchmark sweeps workload size, contention and
+  locality — not a single point. A `check-regime-sweeps` (Go: `workload-size-sweeps`, `contention-regime-sweeps`,
+  `locality-regime-sweeps`).
+- **N87. No check requires outliers to be reported (requested 2026-12-22).** A result reports outlier patterns
+  rather than silently averaging over them. A `check-outliers-reported` (Go: `outliers-reported`,
+  `outlier-pattern-investigation`).
+- **N88. No check requires per-configuration baselines (requested 2026-12-22).** Baselines are stored per
+  configuration and updated only for intentional regressions. A `check-baseline-discipline` (Go:
+  `baselines-stored-per-configuration`, `baseline-updates-for-intentional-regressions`).
+- **N89. No check forbids cross-test shared mutable state (requested 2026-12-22).** Tests own their state; no
+  shared mutable static. A `check-no-shared-test-state` (Go: `no-cross-test-shared-mutable-state`).
+- **N90. No check requires state-determinism tests (requested 2026-12-22).** A stateful structure is tested for
+  deterministic state transitions. A `check-state-determinism` (Go: `state-determinism-tests`).
+- **N91. No check requires an integration suite per surface (requested 2026-12-22).** Every integration surface
+  ships a suite. A `check-integration-suite` (Go: `no-integration-surface-without-a-suite`).
+- **N92. No check lets fuzzing substitute for focused tests (requested 2026-12-22).** Fuzzing supplements, never
+  replaces, contract-focused tests. A `check-fuzzing-not-a-substitute` (Go:
+  `fuzzing-does-not-substitute-for-focused-tests`).
+- **N93. No check requires tests for pure-data units (requested 2026-12-22).** A pure-data type (no logic) is exempt
+  from companion-test coverage. A `check-pure-data-exemption` (Go: `pure-data-units-are-exempt`).
+- **N94. No check requires adversarial input testing (requested 2026-12-22).** An engine is tested against
+  adversarial inputs, not only valid ones. A `check-adversarial-inputs` (Go: `adversarial-input-testing`).
+- **N95. No check requires file-level rationale (requested 2026-12-22).** A function's rationale lives in the file
+  doc, not only at the decision record. A `check-file-rationale` (Go:
+  `function-level-rationale-lives-in-the-file-doc`).
+- **N96. No check requires explicit inapplicability (requested 2026-12-22).** A doc states when a rule or decision
+  does *not* apply, not only when it does. A `check-explicit-inapplicability` (Go: `explicit-inapplicability`).
+- **N97. No check requires hot-path risk escalation (requested 2026-12-22).** A hot-path design change is flagged
+  and escalated in the record. A `check-hot-path-escalation` (Go: `hot-path-risk-escalation`).
+- **N98. No check lets a declared data contract drift (requested 2026-12-22).** A declared data contract is kept in
+  sync with its consumers. A `check-data-contract-kept` (Go: `a-declared-data-contract-is-kept`).
+- **N99. No check lets a failure cross as success (requested 2026-12-22).** A failure result is never returned in
+  the success shape. A `check-failure-not-success` (Go: `a-failure-is-not-returned-as-a-success`).
+- **N100. No check lets a boundary payload over-carry (requested 2026-12-22).** A boundary payload carries only what
+  its consumer reads. A `check-minimal-boundary-payload` (Go:
+  `a-boundary-payload-carries-only-what-its-consumer-reads`).
+- **N101. No check lets a serialized collection cross bare (requested 2026-12-22).** A serialized collection crosses
+  as an object, not a bare array. A `check-collection-as-object` (Go:
+  `a-serialized-collection-is-an-object-not-a-bare-array`).
+- **N102. No check lets an at-least-once effect hide its guarantee (requested 2026-12-22).** An at-least-once effect
+  is idempotent or declares its guarantee. A `check-at-least-once-guarantee` (Go:
+  `an-at-least-once-effect-is-idempotent-or-declares-its-guarantee`).
+- **N103. No check lets stable output derive from unordered iteration (requested 2026-12-22).** A stable serialized
+  output is not built from an unordered collection's iteration. A `check-stable-output` (Go:
+  `a-stable-output-is-not-built-from-unordered-iteration`).
+
 The waivers behind N5 to N9 are provisional (owner, 2026-12-08): they keep their expiry, are not made
 permanent and are not widened to families; each is removed when Nomos's rule understands the case. Not a
 Nomos defect but a gap in the tooling around it: no built `check.exe` ships, and the personal sweep
