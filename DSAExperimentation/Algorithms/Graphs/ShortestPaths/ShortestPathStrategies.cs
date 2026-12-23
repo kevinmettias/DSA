@@ -148,8 +148,7 @@ public static class ShortestPathStrategies
         int source,
         int target)
     {
-        var forward = Dijkstra(n, edges, source);
-        return forward[target];
+        return BidirectionalWeightedSearch.Dijkstra(n, edges, source, target);
     }
 
     /// <summary>Builds a contraction hierarchy with shortcut edges and answers distances.</summary>

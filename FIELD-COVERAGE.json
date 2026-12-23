@@ -40,8 +40,8 @@
                        },
                        {
                            "source":  "Implementation audit — six residual strategy variants",
-                           "status":  "partial",
-                           "notes":  "Recorded objective mapped by the field-coverage inventory."
+                           "status":  "implemented",
+                           "notes":  "Jonker-Volgenant assignment, min-cost flow, transitive reduction, median-of-medians, IDA*, and weighted bidirectional Dijkstra/A* all shipped with tests."
                        },
                        {
                            "source":  "The math problem corpus — a witness/invariant catalog",
