@@ -1,6 +1,19 @@
 namespace DSAExperimentation.Algorithms.Learning;
 
-/// <summary>An ID3 decision tree over discrete integer-valued features.</summary>
+/// <summary>The split criterion a decision tree uses.</summary>
+public enum SplitCriterion
+{
+    /// <summary>Information gain (ID3).</summary>
+    InformationGain,
+
+    /// <summary>Information gain divided by split information (C4.5).</summary>
+    GainRatio,
+
+    /// <summary>Gini impurity reduction (CART).</summary>
+    Gini,
+}
+
+/// <summary>A decision tree over discrete integer-valued features.</summary>
 public sealed class DecisionTree
 {
     private readonly Node _root;
@@ -10,13 +23,19 @@ public sealed class DecisionTree
         _root = root;
     }
 
-    /// <summary>Trains a decision tree by greedy information gain.</summary>
+    /// <summary>Trains a decision tree by greedy impurity reduction.</summary>
     /// <param name="samples">One feature-value row per example.</param>
     /// <param name="labels">The class label of each example.</param>
     /// <param name="featureCount">The number of features in each row.</param>
     /// <param name="maxDepth">The maximum tree depth.</param>
+    /// <param name="criterion">The split criterion.</param>
     /// <returns>The trained tree.</returns>
-    public static DecisionTree Train(int[][] samples, int[] labels, int featureCount, int maxDepth = 10)
+    public static DecisionTree Train(
+        int[][] samples,
+        int[] labels,
+        int featureCount,
+        int maxDepth = 10,
+        SplitCriterion criterion = SplitCriterion.InformationGain)
     {
         ArgumentNullException.ThrowIfNull(samples);
         ArgumentNullException.ThrowIfNull(labels);
@@ -28,7 +47,7 @@ public sealed class DecisionTree
         }
 
         var indices = Enumerable.Range(0, samples.Length).ToArray();
-        return new DecisionTree(Build(samples, labels, indices, new bool[featureCount], 0, maxDepth));
+        return new DecisionTree(Build(samples, labels, indices, new bool[featureCount], 0, maxDepth, criterion));
     }
 
     /// <summary>Predicts the majority leaf label for a feature row.</summary>
@@ -53,7 +72,7 @@ public sealed class DecisionTree
     }
 
     private static Node Build(
-        int[][] samples, int[] labels, int[] indices, bool[] usedFeatures, int depth, int maxDepth)
+        int[][] samples, int[] labels, int[] indices, bool[] usedFeatures, int depth, int maxDepth, SplitCriterion criterion)
     {
         var majority = Majority(labels, indices);
 
@@ -65,7 +84,7 @@ public sealed class DecisionTree
         }
 
         var featureCount = samples[0].Length;
-        var parentEntropy = Entropy(labels, indices);
+        var parentImpurity = Impurity(criterion, labels, indices);
         var bestFeature = -1;
         var bestGain = double.NegativeInfinity;
 
@@ -78,8 +97,18 @@ public sealed class DecisionTree
 
             var groups = indices.GroupBy(index => samples[index][feature]).ToArray();
             var weighted = groups.Sum(group => (group.Count() / (double)indices.Length)
-                * Entropy(labels, group.ToArray()));
-            var gain = parentEntropy - weighted;
+                * Impurity(criterion, labels, [.. group]));
+            var gain = parentImpurity - weighted;
+
+            if (criterion == SplitCriterion.GainRatio)
+            {
+                var splitInformation = groups.Sum(group =>
+                {
+                    var probability = group.Count() / (double)indices.Length;
+                    return probability > 0.0 ? -probability * Math.Log2(probability) : 0.0;
+                });
+                gain = splitInformation > 0.0 ? gain / splitInformation : 0.0;
+            }
 
             if (gain > bestGain)
             {
@@ -98,10 +127,31 @@ public sealed class DecisionTree
         {
             var nextUsed = (bool[])usedFeatures.Clone();
             nextUsed[bestFeature] = true;
-            children[group.Key] = Build(samples, labels, [.. group], nextUsed, depth + 1, maxDepth);
+            children[group.Key] = Build(samples, labels, [.. group], nextUsed, depth + 1, maxDepth, criterion);
         }
 
         return new Node(bestFeature, majority, children);
+    }
+
+    private static double Impurity(SplitCriterion criterion, int[] labels, int[] indices) =>
+        criterion == SplitCriterion.Gini ? Gini(labels, indices) : Entropy(labels, indices);
+
+    private static double Gini(int[] labels, int[] indices)
+    {
+        var counts = new Dictionary<int, int>();
+        foreach (var index in indices)
+        {
+            counts[labels[index]] = counts.GetValueOrDefault(labels[index]) + 1;
+        }
+
+        var sum = 0.0;
+        foreach (var count in counts.Values)
+        {
+            var probability = count / (double)indices.Length;
+            sum += probability * probability;
+        }
+
+        return 1.0 - sum;
     }
 
     private static int Majority(int[] labels, int[] indices)

@@ -20,6 +20,22 @@ public sealed class ClassicLearningTests
     }
 
     [Fact]
+    public void DecisionTree_HandlesGiniAndGainRatioCriteria()
+    {
+        int[][] samples = [[0, 0], [0, 1], [1, 0], [1, 1]];
+        int[] labels = [0, 1, 1, 0];
+
+        foreach (var criterion in new[] { SplitCriterion.Gini, SplitCriterion.GainRatio })
+        {
+            var tree = DecisionTree.Train(samples, labels, 2, criterion: criterion);
+            for (var index = 0; index < samples.Length; index++)
+            {
+                Assert.Equal(labels[index], tree.Predict(samples[index]));
+            }
+        }
+    }
+
+    [Fact]
     public void KMeans_SeparatesTwoClusters()
     {
         double[][] points = [[0.0, 0.0], [0.0, 1.0], [10.0, 10.0], [10.0, 11.0]];
