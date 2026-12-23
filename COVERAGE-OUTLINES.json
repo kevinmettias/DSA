@@ -665,8 +665,16 @@
         {
           "id": "climate_atmosphere_and_geodynamics",
           "topic": "Atmospheric, climate and geodynamic modeling",
-          "status": "deferred",
-          "notes": "No climate, atmospheric, geodynamic or planetary-interior numerical models."
+          "status": "witnessed",
+          "notes": "Zero-dimensional energy-balance equilibrium temperature and logarithmic CO2 radiative forcing are implemented and tested; general circulation, atmospheric chemistry and geodynamic models remain deferred.",
+          "evidence": [
+            "DSAExperimentation/Domain/Science/Earth/ClimateModels.cs"
+          ],
+          "symbol": "EnergyBalanceClimate",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Science/Earth/ClimateModelsTests.cs"
+          ],
+          "testSymbol": "ClimateModelsTests"
         }
       ]
     },
@@ -691,8 +699,16 @@
         {
           "id": "materials_thermodynamics_and_microstructure",
           "topic": "Materials thermodynamics, mechanics and microstructure",
-          "status": "deferred",
-          "notes": "No phase-diagram, diffusion, microstructure or mechanical-behavior models."
+          "status": "witnessed",
+          "notes": "Finite explicit Fick diffusion and binary lever-rule phase fractions are implemented and tested; full phase diagrams, microstructure evolution and mechanical-behavior models remain deferred.",
+          "evidence": [
+            "DSAExperimentation/Domain/Science/Materials/TransportModels.cs"
+          ],
+          "symbol": "FickDiffusion",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Science/Materials/MaterialsTransportTests.cs"
+          ],
+          "testSymbol": "MaterialsTransportTests"
         }
       ]
     },
@@ -1040,8 +1056,16 @@
         {
           "id": "aerodynamics_structures_and_orbital_dynamics",
           "topic": "Aerodynamics, structures and orbital dynamics",
-          "status": "deferred",
-          "notes": "No aerodynamic solvers, structural analysis or orbital propagation numerics."
+          "status": "witnessed",
+          "notes": "Finite thin-airfoil lift, circular/vis-viva orbital speed and Hohmann delta-v witnesses are implemented and tested; aerodynamic solvers, structural analysis and orbital propagation numerics remain deferred.",
+          "evidence": [
+            "DSAExperimentation/Domain/Science/Engineering/AerospaceModels.cs"
+          ],
+          "symbol": "OrbitalMechanics",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Science/Engineering/AerospaceModelsTests.cs"
+          ],
+          "testSymbol": "AerospaceModelsTests"
         }
       ]
     },
@@ -1574,8 +1598,16 @@
         {
           "id": "continuous_wavelet_analysis",
           "topic": "Continuous wavelet transforms and general wavelet families",
-          "status": "deferred",
-          "notes": "Haar and Daubechies-4 orthonormal multiresolution transforms are implemented; continuous transforms, arbitrary wavelet families and filter-bank design are deferred."
+          "status": "witnessed",
+          "notes": "Finite Mexican-hat continuous-wavelet samples are implemented and tested; arbitrary continuous wavelet families, inversion formulas and filter-bank design remain deferred.",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Algebra/Harmonic/SignalAnalysis.cs"
+          ],
+          "symbol": "ContinuousWaveletTransform",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Harmonic/SignalAnalysisTests.cs"
+          ],
+          "testSymbol": "SignalAnalysisTests"
         }
       ]
     },
