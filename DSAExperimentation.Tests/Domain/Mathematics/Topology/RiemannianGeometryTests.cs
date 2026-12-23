@@ -84,4 +84,95 @@ public sealed class RiemannianGeometryTests
 
         Assert.Equal(0.0, weyl[0, 1, 0, 1], 12);
     }
+
+    [Fact]
+    public void FourDimensionalProductSphere_HasNonzeroTraceFreeWeylTensor()
+    {
+        var metric = new ProductSphereMetric(2.0, 3.0);
+        double[] point = [1.0, 0.5, 1.2, 0.4];
+        var weyl = RiemannianGeometry.WeylTensor(metric, point);
+
+        var maximum = 0.0;
+        for (var first = 0; first < 4; first++)
+        {
+            for (var second = 0; second < 4; second++)
+            {
+                for (var third = 0; third < 4; third++)
+                {
+                    for (var fourth = 0; fourth < 4; fourth++)
+                    {
+                        maximum = Math.Max(maximum, Math.Abs(weyl[first, second, third, fourth]));
+                        Assert.Equal(
+                            -weyl[first, second, third, fourth],
+                            weyl[second, first, third, fourth],
+                            4);
+                    }
+                }
+            }
+        }
+
+        Assert.True(maximum > 1e-4);
+
+        var inverse = new double[4, 4];
+        for (var index = 0; index < 4; index++)
+        {
+            inverse[index, index] = 1.0 / metric.Component(index, index, point);
+        }
+
+        for (var second = 0; second < 4; second++)
+        {
+            for (var fourth = 0; fourth < 4; fourth++)
+            {
+                var trace = 0.0;
+                for (var upper = 0; upper < 4; upper++)
+                {
+                    for (var lower = 0; lower < 4; lower++)
+                    {
+                        trace += inverse[upper, lower] * weyl[upper, second, lower, fourth];
+                    }
+                }
+
+                Assert.Equal(0.0, trace, 4);
+            }
+        }
+    }
+
+    private readonly struct ProductSphereMetric(double firstRadius, double secondRadius) : IRiemannianMetric
+    {
+        public IManifold UnderlyingManifold => new EuclideanManifold(4);
+
+        public int Dimension => 4;
+
+        public double Component(int first, int second, double[] point)
+        {
+            if (first != second)
+            {
+                return 0.0;
+            }
+
+            return first switch
+            {
+                0 => firstRadius * firstRadius,
+                1 => firstRadius * firstRadius * Math.Sin(point[0]) * Math.Sin(point[0]),
+                2 => secondRadius * secondRadius,
+                3 => secondRadius * secondRadius * Math.Sin(point[2]) * Math.Sin(point[2]),
+                _ => 0.0,
+            };
+        }
+
+        public double Derivative(int first, int second, int direction, double[] point)
+        {
+            if (first == 1 && second == 1 && direction == 0)
+            {
+                return 2.0 * firstRadius * firstRadius * Math.Sin(point[0]) * Math.Cos(point[0]);
+            }
+
+            if (first == 3 && second == 3 && direction == 2)
+            {
+                return 2.0 * secondRadius * secondRadius * Math.Sin(point[2]) * Math.Cos(point[2]);
+            }
+
+            return 0.0;
+        }
+    }
 }

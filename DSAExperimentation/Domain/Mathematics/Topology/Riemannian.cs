@@ -384,20 +384,58 @@ public static class RiemannianGeometry
         return result;
     }
 
-    /// <summary>The Weyl conformal tensor; it vanishes on the two-dimensional witness.</summary>
-    /// <param name="metric">The two-dimensional Riemannian metric.</param>
+    /// <summary>The Weyl conformal tensor W_ijkl.</summary>
+    /// <param name="metric">The Riemannian metric of dimension at least two.</param>
     /// <param name="point">The coordinate point.</param>
-    /// <returns>The zero rank-four tensor in dimension two.</returns>
+    /// <returns>The rank-four tensor; identically zero in dimensions one and two.</returns>
     public static double[,,,] WeylTensor(IRiemannianMetric metric, double[] point)
     {
         ArgumentNullException.ThrowIfNull(metric);
-
-        if (metric.Dimension != 2)
+        ArgumentNullException.ThrowIfNull(point);
+        var dimension = metric.Dimension;
+        if (dimension < 3)
         {
-            throw new NotSupportedException("The finite Weyl witness is the two-dimensional case where Weyl vanishes.");
+            return new double[dimension, dimension, dimension, dimension];
         }
 
-        return new double[2, 2, 2, 2];
+        var riemann = RiemannTensor(metric, point);
+        var ricci = RicciTensor(metric, point);
+        var scalar = ScalarCurvature(metric, point);
+        var metricValues = new double[dimension, dimension];
+        for (var first = 0; first < dimension; first++)
+        {
+            for (var second = 0; second < dimension; second++)
+            {
+                metricValues[first, second] = metric.Component(first, second, point);
+            }
+        }
+
+        var result = new double[dimension, dimension, dimension, dimension];
+        var firstFactor = 1.0 / (dimension - 2);
+        var secondFactor = scalar / ((dimension - 1) * (dimension - 2));
+        for (var first = 0; first < dimension; first++)
+        {
+            for (var second = 0; second < dimension; second++)
+            {
+                for (var third = 0; third < dimension; third++)
+                {
+                    for (var fourth = 0; fourth < dimension; fourth++)
+                    {
+                        result[first, second, third, fourth] = riemann[first, second, third, fourth]
+                            - (firstFactor * (
+                                (metricValues[first, third] * ricci[second, fourth])
+                                - (metricValues[first, fourth] * ricci[second, third])
+                                - (metricValues[second, third] * ricci[first, fourth])
+                                + (metricValues[second, fourth] * ricci[first, third])))
+                            + (secondFactor * (
+                                (metricValues[first, third] * metricValues[second, fourth])
+                                - (metricValues[first, fourth] * metricValues[second, third])));
+                    }
+                }
+            }
+        }
+
+        return result;
     }
 
     /// <summary>The covariant divergence ∇_i G^{i j} of the Einstein tensor at a point.</summary>

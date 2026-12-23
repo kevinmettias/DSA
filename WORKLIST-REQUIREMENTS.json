@@ -5163,8 +5163,16 @@
         {
           "id": "r14",
           "sourceText": "W16's `Mpr` is a pure alias whose `Distance` returns `Gjk.Distance` and whose `PenetrationDepth` returns `Epa.PenetrationDepth`, so no portal refinement exists and its agreement test cannot fail; W16's EPA also returns only a depth, with no contact normal or contact points.",
-          "status": "missing",
-          "notes": "Program W content audit finding; tracked for implementation."
+          "status": "covered",
+          "notes": "Implemented independent MPR portal refinement, MPR closest-distance search, and EPA/MPR contact depth, unit normal and support contact points.",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Topology/ConvexCollision.cs"
+          ],
+          "symbol": "Mpr",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Topology/ConvexCollisionTests.cs"
+          ],
+          "testSymbol": "ConvexCollisionTests"
         },
         {
           "id": "r15",
@@ -5231,8 +5239,16 @@
         {
           "id": "r17c",
           "sourceText": "and U51's `WeylTensor` returns only the zero tensor in dimension two and throws otherwise, so no nonzero Weyl symmetry law is ever exercised.",
-          "status": "missing",
-          "notes": "U51 WeylTensor remains zero in dimension two and throws in higher dimensions; tracked for implementation."
+          "status": "covered",
+          "notes": "Implemented general n-dimensional Weyl tensor; verified nonzero trace-free Weyl curvature and symmetries on a 4D product-sphere metric.",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Topology/Riemannian.cs"
+          ],
+          "symbol": "WeylTensor",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Topology/RiemannianGeometryTests.cs"
+          ],
+          "testSymbol": "RiemannianGeometryTests"
         },
         {
           "id": "r19",

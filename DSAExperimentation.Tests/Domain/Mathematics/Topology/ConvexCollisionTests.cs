@@ -19,6 +19,18 @@ public sealed class ConvexCollisionTests
         Assert.Equal(1.0, Epa.PenetrationDepth(first, second), 4);
         Assert.Equal(Epa.PenetrationDepth(first, second), Mpr.PenetrationDepth(first, second), 9);
         Assert.Equal(2.0, Gjk.Distance(first, separated), 4);
+        Assert.Equal(2.0, Mpr.Distance(first, separated), 4);
+
+        var epaContact = Epa.ComputeContact(first, second);
+        var mprContact = Mpr.ComputeContact(first, second);
+        Assert.Equal(1.0, epaContact.Depth, 4);
+        Assert.Equal(1.0, Math.Sqrt((epaContact.Normal.X * epaContact.Normal.X) + (epaContact.Normal.Y * epaContact.Normal.Y)), 9);
+        Assert.Equal(epaContact.Depth, mprContact.Depth, 6);
+        Assert.Equal(1.0, Math.Sqrt((mprContact.Normal.X * mprContact.Normal.X) + (mprContact.Normal.Y * mprContact.Normal.Y)), 9);
+        Assert.NotEqual((0.0, 0.0), epaContact.FirstPoint);
+        Assert.NotEqual((0.0, 0.0), epaContact.SecondPoint);
+        Assert.Equal(0.0, Epa.ComputeContact(first, separated).Depth, 9);
+        Assert.Equal(0.0, Mpr.ComputeContact(first, separated).Depth, 9);
     }
 
     [Fact]
