@@ -2,7 +2,7 @@ using DSAExperimentation.Domain.Mathematics.Category;
 
 namespace DSAExperimentation.Tests.Domain.Mathematics.Category;
 
-public sealed class ZeroKnowledgeTests
+public sealed class GraphIsomorphismZeroKnowledgeTests
 {
     private static readonly bool[][] Triangle =
     [

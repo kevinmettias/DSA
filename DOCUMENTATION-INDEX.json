@@ -68,8 +68,14 @@
           "section": null
         },
         {
-          "text": "Working rules",
+          "text": "Field coverage",
           "line": 48,
+          "anchor": "field-coverage",
+          "section": null
+        },
+        {
+          "text": "Working rules",
+          "line": 75,
           "anchor": "working-rules",
           "section": null
         }
@@ -1566,25 +1572,25 @@
         },
         {
           "text": "Programme records",
-          "line": 224,
+          "line": 255,
           "anchor": "programme-records",
           "section": null
         },
         {
           "text": "Programme item index",
-          "line": 236,
+          "line": 267,
           "anchor": "programme-item-index",
           "section": null
         },
         {
           "text": "Closed history",
-          "line": 383,
+          "line": 414,
           "anchor": "closed-history",
           "section": null
         },
         {
           "text": "Closed item index",
-          "line": 398,
+          "line": 429,
           "anchor": "closed-item-index",
           "section": null
         }
@@ -1675,157 +1681,157 @@
         },
         {
           "text": "Program W: the unentered algorithm families \u2014 flow and matching, probabilistic structures, persistence, approximation, online (2026-12-22)",
-          "line": 481,
+          "line": 483,
           "anchor": "program-w-the-unentered-algorithm-families--flow-and-matching-probabilistic-structures-persistence-approximation-online-2026-12-22",
           "section": null
         },
         {
           "text": "Nomos tooling issues, for Nomos\u0027s own track (recorded 2026-12-08)",
-          "line": 484,
+          "line": 486,
           "anchor": "nomos-tooling-issues-for-nomoss-own-track-recorded-2026-12-08",
           "section": null
         },
         {
           "text": "L12 continuous operation (owner, 2026-12-03)",
-          "line": 1021,
+          "line": 1088,
           "anchor": "l12-continuous-operation-owner-2026-12-03",
           "section": null
         },
         {
           "text": "L12 owner queue",
-          "line": 1052,
+          "line": 1119,
           "anchor": "l12-owner-queue",
           "section": null
         },
         {
           "text": "L12 recorded objectives (not yet specified or authorized)",
-          "line": 1613,
+          "line": 1680,
           "anchor": "l12-recorded-objectives-not-yet-specified-or-authorized",
           "section": null
         },
         {
           "text": "Testing",
-          "line": 2304,
+          "line": 2395,
           "anchor": "testing",
           "section": null
         },
         {
           "text": "The solution-tier waiver hid real gaps \u2014 FIXED",
-          "line": 2306,
+          "line": 2397,
           "anchor": "the-solution-tier-waiver-hid-real-gaps--fixed",
           "section": null
         },
         {
           "text": "P2 was half a rename job \u2014 DONE",
-          "line": 2339,
+          "line": 2430,
           "anchor": "p2-was-half-a-rename-job--done",
           "section": null
         },
         {
           "text": "The two test projects \u2014 DONE (\u0060b1939cc8\u0060)",
-          "line": 2348,
+          "line": 2439,
           "anchor": "the-two-test-projects--done-b1939cc8",
           "section": null
         },
         {
           "text": "Answer equality \u2014 DONE",
-          "line": 2353,
+          "line": 2444,
           "anchor": "answer-equality--done",
           "section": null
         },
         {
           "text": "List/tree builder copies \u2014 DONE",
-          "line": 2362,
+          "line": 2453,
           "anchor": "listtree-builder-copies--done",
           "section": null
         },
         {
           "text": "Redundant agreement theories \u2014 DONE (\u00605fdbd84c\u0060)",
-          "line": 2375,
+          "line": 2466,
           "anchor": "redundant-agreement-theories--done-5fdbd84c",
           "section": null
         },
         {
           "text": "Architecture tests \u2014 DONE (\u0060cd71ef9e\u0060)",
-          "line": 2380,
+          "line": 2471,
           "anchor": "architecture-tests--done-cd71ef9e",
           "section": null
         },
         {
           "text": "Benchmarking",
-          "line": 2390,
+          "line": 2481,
           "anchor": "benchmarking",
           "section": null
         },
         {
           "text": "Arms return the full answer \u2014 DONE",
-          "line": 2392,
+          "line": 2483,
           "anchor": "arms-return-the-full-answer--done",
           "section": null
         },
         {
           "text": "Measured code is tested code \u2014 DONE",
-          "line": 2425,
+          "line": 2516,
           "anchor": "measured-code-is-tested-code--done",
           "section": null
         },
         {
           "text": "Sizes that can show scaling \u2014 DONE where the problem leaves room",
-          "line": 2432,
+          "line": 2523,
           "anchor": "sizes-that-can-show-scaling--done-where-the-problem-leaves-room",
           "section": null
         },
         {
           "text": "Tiny examples and timed rebuilds \u2014 DONE",
-          "line": 2487,
+          "line": 2578,
           "anchor": "tiny-examples-and-timed-rebuilds--done",
           "section": null
         },
         {
           "text": "Every benchmark inside LeetCode\u0027s constraints \u2014 DONE",
-          "line": 2509,
+          "line": 2600,
           "anchor": "every-benchmark-inside-leetcodes-constraints--done",
           "section": null
         },
         {
           "text": "Shared generators \u2014 DONE",
-          "line": 2542,
+          "line": 2633,
           "anchor": "shared-generators--done",
           "section": null
         },
         {
           "text": "Registry harness \u2014 RETIRED (\u0060527a541d\u0060), resolving P1",
-          "line": 2551,
+          "line": 2642,
           "anchor": "registry-harness--retired-527a541d-resolving-p1",
           "section": null
         },
         {
           "text": "Categories \u2014 DONE (\u006067f48363\u0060)",
-          "line": 2557,
+          "line": 2648,
           "anchor": "categories--done-67f48363",
           "section": null
         },
         {
           "text": "Per-class boilerplate \u2014 DONE (\u0060da0c03f5\u0060)",
-          "line": 2562,
+          "line": 2653,
           "anchor": "per-class-boilerplate--done-da0c03f5",
           "section": null
         },
         {
           "text": "Found along the way",
-          "line": 2569,
+          "line": 2660,
           "anchor": "found-along-the-way",
           "section": null
         },
         {
           "text": "Earlier items",
-          "line": 2719,
+          "line": 2810,
           "anchor": "earlier-items",
           "section": null
         },
         {
           "text": "What is healthy",
-          "line": 2758,
+          "line": 2849,
           "anchor": "what-is-healthy",
           "section": null
         }
@@ -1886,7 +1892,7 @@
         },
         {
           "text": "Program W: the unentered algorithm families \u2014 flow and matching, probabilistic structures, persistence, approximation, online (2026-12-22)",
-          "line": 3987,
+          "line": 4012,
           "anchor": "program-w-the-unentered-algorithm-families--flow-and-matching-probabilistic-structures-persistence-approximation-online-2026-12-22",
           "section": null
         }
@@ -4118,8 +4124,14 @@
           "section": null
         },
         {
-          "text": "Families",
+          "text": "Six-stage learning ladder",
           "line": 19,
+          "anchor": "six-stage-learning-ladder",
+          "section": null
+        },
+        {
+          "text": "Families",
+          "line": 23,
           "anchor": "families",
           "section": null
         }
@@ -6213,658 +6225,838 @@
       "line": 447
     },
     {
+      "id": "V5",
+      "label": "Re-file the subject-named content the field-coverage loop added (open).",
+      "path": "IMPROVEMENT-WORKLIST.md",
+      "line": 481
+    },
+    {
       "id": "N1",
       "label": "The C# grammar cannot read current C#, so five DSA files are unread.",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 491
+      "line": 493
     },
     {
       "id": "N2",
       "label": "Parse failure is not coverage failure, and the whole-tree refusal is right.",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 519
+      "line": 521
     },
     {
       "id": "N3",
       "label": "A scoped coverage run gives findings without saying its corpus is partial.",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 523
+      "line": 525
     },
     {
       "id": "N4",
       "label": "A per-file check with one unreadable file in a batch exits 0 with an empty findings array.",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 528
+      "line": 530
     },
     {
       "id": "N5",
       "label": "Constructor names are counted as a shared prefix.",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 533
+      "line": 535
     },
     {
       "id": "N6",
       "label": "Effective accessibility ignores an enclosing private type.",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 537
+      "line": 539
     },
     {
       "id": "N7",
       "label": "A guarded \u0060default!\u0060 in a \u0060Try\u0060 method is not understood.",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 540
+      "line": 542
     },
     {
       "id": "N8",
       "label": "A cursor that is mutable by contract looks like an accidentally mutable value object.",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 544
+      "line": 546
     },
     {
       "id": "N9",
       "label": "A comment inside a constants-only type counts as a member.",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 548
+      "line": 550
     },
     {
       "id": "N10",
       "label": "\u0060check-dependency-direction\u0060 cannot see intra-assembly namespace layering \u2014 the C# unit is the\r\n  assembly, not a namespace prefix (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 558
+      "line": 560
     },
     {
       "id": "N11",
       "label": "No check ties a C# namespace to its folder path (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 572
+      "line": 574
     },
     {
       "id": "N12",
       "label": "No check detects a contract answered by more than one shape \u2014 the fact that moves a shape-owned\r\n  contract into \u0060Capabilities/\u0060 (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 579
+      "line": 581
     },
     {
       "id": "N13",
       "label": "No check enforces \u0022a folder is a contract, a subfolder refines it\u0022 (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 590
+      "line": 592
     },
     {
       "id": "N14",
       "label": "No check requires a capability interface to state its law (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 596
+      "line": 598
     },
     {
       "id": "N15",
       "label": "No check requires a value witness to be a struct \u2014 the zero-cost rule (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 610
+      "line": 612
     },
     {
       "id": "N16",
       "label": "No check separates empirical facts from structural properties (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 616
+      "line": 618
     },
     {
       "id": "N17",
       "label": "No check enforces one primary home per subject (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 623
+      "line": 625
     },
     {
       "id": "N18",
       "label": "No check requires a cross-structure re-presentation to be declared (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 628
+      "line": 630
     },
     {
       "id": "N19",
-      "label": "No check forbids a field name as a folder (requested 2026-12-22).",
+      "label": "No check forbids a field or subject name as a folder, file or type name (requested 2026-12-22; extended\r\n  2026-12-23).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 634
+      "line": 636
     },
     {
       "id": "N20",
       "label": "No check requires a cost dependency to be stated (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 639
+      "line": 646
     },
     {
       "id": "N21",
       "label": "No check ties a declared strategy-surface dimension to a value-witness contract (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 644
+      "line": 651
     },
     {
       "id": "N22",
       "label": "No check enforces sibling independence \u2014 rule 2 (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 650
+      "line": 657
     },
     {
       "id": "N23",
       "label": "No check enforces contract-implementer co-location \u2014 rule 3 (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 655
+      "line": 662
     },
     {
       "id": "N24",
       "label": "No check forbids composing a reference-object contract into a generic structure \u2014 the hybrid\u0027s reverse (requested\r\n  2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 660
+      "line": 667
     },
     {
       "id": "N25",
       "label": "No check requires a witness to be a value \u2014 functional design (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 665
+      "line": 672
     },
     {
       "id": "N26",
       "label": "No check enforces composition over inheritance (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 670
+      "line": 677
     },
     {
       "id": "N27",
       "label": "No check requires a value-witness type parameter to be constrained as a struct \u2014 the precise zero-cost rule\r\n  (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 676
+      "line": 683
     },
     {
       "id": "N28",
       "label": "No check enforces interface segregation \u2014 one contract, one capability (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 681
+      "line": 688
     },
     {
       "id": "N29",
       "label": "No check requires a contract to state its cost obligation (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 685
+      "line": 692
     },
     {
       "id": "N30",
       "label": "No check requires a contract\u0027s laws to be mutation-tested (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 690
+      "line": 697
     },
     {
       "id": "N31",
       "label": "No check requires effects to be injected (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 717
+      "line": 724
     },
     {
       "id": "N32",
       "label": "No check requires a stateful type to state its invariant (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 721
+      "line": 728
     },
     {
       "id": "N33",
       "label": "No check requires a lifecycle law to be stated (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 725
+      "line": 732
     },
     {
       "id": "N34",
       "label": "No check requires determinism to be declared (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 729
+      "line": 736
     },
     {
       "id": "N35",
       "label": "No check requires an effect to state its law (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 732
+      "line": 739
     },
     {
       "id": "N36",
       "label": "No check requires impurity to be localized (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 735
+      "line": 742
     },
     {
       "id": "N37",
       "label": "No check separates command from query (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 739
+      "line": 746
     },
     {
       "id": "N38",
       "label": "No check requires alternative algorithms to declare their shared contract (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 748
+      "line": 755
     },
     {
       "id": "N39",
       "label": "No check requires alternative representations to declare their shared structure (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 752
+      "line": 759
     },
     {
       "id": "N40",
       "label": "No check requires a model of state, effect or concurrency to be co-fundamental (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 757
+      "line": 764
     },
     {
       "id": "N41",
       "label": "No check requires a specialization to declare its rung (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 765
+      "line": 772
     },
     {
       "id": "N42",
       "label": "No check requires a template to declare its dimensions (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 770
+      "line": 777
     },
     {
       "id": "N43",
       "label": "No check requires a configuration to link to its template (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 776
+      "line": 783
     },
     {
       "id": "N44",
       "label": "No check requires a specialization to be declared (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 781
+      "line": 788
     },
     {
       "id": "N45",
       "label": "No check requires a refinement to add a law (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 787
+      "line": 794
     },
     {
       "id": "N46",
       "label": "No check requires the specialization matrix\u0027s cells to be recorded (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 792
+      "line": 799
     },
     {
       "id": "N47",
       "label": "No check forbids a no-op dimension (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 796
+      "line": 803
     },
     {
       "id": "N48",
       "label": "No check requires an experiment to declare its arms and hypothesis (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 800
+      "line": 807
     },
     {
       "id": "N49",
       "label": "No check requires a strategy surface to expose one dimension (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 805
+      "line": 812
     },
     {
       "id": "N50",
       "label": "No check enforces placement by the minimum required contract (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 811
+      "line": 818
     },
     {
       "id": "N51",
       "label": "No check forbids a witness in the harness (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 817
+      "line": 824
     },
     {
       "id": "N52",
       "label": "No check detects or declares a derivation \u2014 specialization, generalization, or extension (requested\r\n  2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 824
+      "line": 831
     },
     {
       "id": "N53",
       "label": "No check enforces a repository\u0027s declared folder tree (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 834
+      "line": 841
     },
     {
       "id": "N54",
       "label": "No check judges whether a folder\u0027s depth is earned \u2014 each level a refinement or composition, never length\r\n  (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 843
+      "line": 850
     },
     {
       "id": "N55",
       "label": "The tree reveals composition density and extension \u2014 a learning map, not just a correct layout (requested\r\n  2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 852
+      "line": 859
     },
     {
       "id": "N56",
       "label": "No check requires the knowledge model to be complete and legible (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 859
+      "line": 866
     },
     {
       "id": "N57",
       "label": "A file holds one subject, so the declared tree can place it \u2014 file-splitting as the prerequisite of tree\r\n  organization (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 867
+      "line": 874
     },
     {
       "id": "N58",
       "label": "No check requires a benchmark result to be a distribution, not a single number (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 876
+      "line": 883
     },
     {
       "id": "N59",
       "label": "No check requires statistical significance or effect size (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 880
+      "line": 887
     },
     {
       "id": "N60",
       "label": "No check requires strategy-swap benchmarks to share one workload (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 883
+      "line": 890
     },
     {
       "id": "N61",
       "label": "No check requires an optimization claim to cite benchmark evidence (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 886
+      "line": 893
     },
     {
       "id": "N62",
       "label": "No check requires benchmark metadata and environment to be recorded (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 889
+      "line": 896
     },
     {
       "id": "N63",
       "label": "No check requires a benchmark decision record to record supersession (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 892
+      "line": 899
     },
     {
       "id": "N64",
       "label": "No check requires a decision record\u0027s required fields (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 895
+      "line": 902
     },
     {
       "id": "N65",
       "label": "No check requires real alternatives to be recorded (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 898
+      "line": 905
     },
     {
       "id": "N66",
       "label": "No check requires history-that-constrains to be recorded (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 900
+      "line": 907
     },
     {
       "id": "N67",
       "label": "No check forbids context-free edits (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 903
+      "line": 910
     },
     {
       "id": "N68",
       "label": "No check requires rationale depth (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 906
+      "line": 913
     },
     {
       "id": "N69",
       "label": "No check requires a law suite\u0027s kill-rate to be measured (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 908
+      "line": 915
     },
     {
       "id": "N70",
       "label": "No check requires a surviving mutant to become a focused test (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 911
+      "line": 918
     },
     {
       "id": "N71",
       "label": "No check requires tests to be order-independent (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 914
+      "line": 921
     },
     {
       "id": "N72",
       "label": "No check requires reproducible failures (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 916
+      "line": 923
     },
     {
       "id": "N73",
       "label": "No check requires a unit test per logic unit (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 919
+      "line": 926
     },
     {
       "id": "N74",
       "label": "No check requires structure checks to carry regression tests (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 922
+      "line": 929
     },
     {
       "id": "N75",
       "label": "No check requires a duration or ordering from a monotonic clock (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 925
+      "line": 932
     },
     {
       "id": "N76",
       "label": "No check requires reproducibility-path randomness to be seeded and owned (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 928
+      "line": 935
     },
     {
       "id": "N77",
       "label": "No check requires a serialized format to be a versioned contract (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 931
+      "line": 938
     },
     {
       "id": "N78",
       "label": "No check requires unknown fields to survive decode\u2192reencode (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 934
+      "line": 941
     },
     {
       "id": "N79",
       "label": "No check forbids single-metric decisions (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 937
+      "line": 944
     },
     {
       "id": "N80",
       "label": "No check requires crossovers to be identified (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 939
+      "line": 946
     },
     {
       "id": "N81",
       "label": "No check requires a default selection to cite its benchmark (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 941
+      "line": 948
     },
     {
       "id": "N82",
       "label": "No check requires measuring before optimizing (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 944
+      "line": 951
     },
     {
       "id": "N83",
       "label": "No check requires benchmarks to be registered (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 947
+      "line": 954
     },
     {
       "id": "N84",
       "label": "No check forbids asymmetric reporting (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 950
+      "line": 957
     },
     {
       "id": "N85",
       "label": "No check requires adversarial and boundary workloads (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 952
+      "line": 959
     },
     {
       "id": "N86",
       "label": "No check requires regime sweeps (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 955
+      "line": 962
     },
     {
       "id": "N87",
       "label": "No check requires outliers to be reported (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 958
+      "line": 965
     },
     {
       "id": "N88",
       "label": "No check requires per-configuration baselines (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 961
+      "line": 968
     },
     {
       "id": "N89",
       "label": "No check forbids cross-test shared mutable state (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 964
+      "line": 971
     },
     {
       "id": "N90",
       "label": "No check requires state-determinism tests (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 966
+      "line": 973
     },
     {
       "id": "N91",
       "label": "No check requires an integration suite per surface (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 968
+      "line": 975
     },
     {
       "id": "N92",
       "label": "No check lets fuzzing substitute for focused tests (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 970
+      "line": 977
     },
     {
       "id": "N93",
       "label": "No check requires tests for pure-data units (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 973
+      "line": 980
     },
     {
       "id": "N94",
       "label": "No check requires adversarial input testing (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 975
+      "line": 982
     },
     {
       "id": "N95",
       "label": "No check requires file-level rationale (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 977
+      "line": 984
     },
     {
       "id": "N96",
       "label": "No check requires explicit inapplicability (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 980
+      "line": 987
     },
     {
       "id": "N97",
       "label": "No check requires hot-path risk escalation (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 982
+      "line": 989
     },
     {
       "id": "N98",
       "label": "No check lets a declared data contract drift (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 984
+      "line": 991
     },
     {
       "id": "N99",
       "label": "No check lets a failure cross as success (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 986
+      "line": 993
     },
     {
       "id": "N100",
       "label": "No check lets a boundary payload over-carry (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 988
+      "line": 995
     },
     {
       "id": "N101",
       "label": "No check lets a serialized collection cross bare (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 991
+      "line": 998
     },
     {
       "id": "N102",
       "label": "No check lets an at-least-once effect hide its guarantee (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 994
+      "line": 1001
     },
     {
       "id": "N103",
       "label": "No check lets stable output derive from unordered iteration (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 997
+      "line": 1004
     },
     {
       "id": "N104",
       "label": "No check enforces placement by the primary strategy-surface dimension (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 1001
+      "line": 1008
     },
     {
       "id": "N105",
       "label": "No check enforces the surface test \u2014 a structure primitive holds contracts, not engines (requested\r\n  2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 1008
+      "line": 1015
+    },
+    {
+      "id": "N106",
+      "label": "No check forbids string-keyed strategy/config dispatch (requested 2026-12-22).",
+      "path": "IMPROVEMENT-WORKLIST.md",
+      "line": 1023
+    },
+    {
+      "id": "N107",
+      "label": "No check lets domain behavior come from a compiled flag instead of declared data (requested 2026-12-22).",
+      "path": "IMPROVEMENT-WORKLIST.md",
+      "line": 1029
+    },
+    {
+      "id": "N108",
+      "label": "No check lets a workspace dependency be unconditional instead of feature-gated (requested 2026-12-22).",
+      "path": "IMPROVEMENT-WORKLIST.md",
+      "line": 1034
+    },
+    {
+      "id": "N109",
+      "label": "No check lets a guard entry be ambiguous or empty instead of flagged (requested 2026-12-22).",
+      "path": "IMPROVEMENT-WORKLIST.md",
+      "line": 1039
+    },
+    {
+      "id": "N110",
+      "label": "Rule-engine self-checks \u2014 \u0022providers classify, rules judge\u0022 (engine, requested 2026-12-22).",
+      "path": "IMPROVEMENT-WORKLIST.md",
+      "line": 1044
+    },
+    {
+      "id": "N111",
+      "label": "Profiles and reach \u2014 hardcoding is a last resort, not a first choice (engine, requested 2026-12-22).",
+      "path": "IMPROVEMENT-WORKLIST.md",
+      "line": 1045
+    },
+    {
+      "id": "N112",
+      "label": "Epistemic separation (engine, requested 2026-12-22).",
+      "path": "IMPROVEMENT-WORKLIST.md",
+      "line": 1046
+    },
+    {
+      "id": "N113",
+      "label": "Typed evidence and coverage (engine, requested 2026-12-22).",
+      "path": "IMPROVEMENT-WORKLIST.md",
+      "line": 1047
+    },
+    {
+      "id": "N114",
+      "label": "Authorization, not evidence (engine, requested 2026-12-22).",
+      "path": "IMPROVEMENT-WORKLIST.md",
+      "line": 1048
+    },
+    {
+      "id": "N115",
+      "label": "Persistent analysis, not caching (engine, requested 2026-12-22).",
+      "path": "IMPROVEMENT-WORKLIST.md",
+      "line": 1049
+    },
+    {
+      "id": "N116",
+      "label": "Relation and identity (engine, requested 2026-12-22).",
+      "path": "IMPROVEMENT-WORKLIST.md",
+      "line": 1050
+    },
+    {
+      "id": "N117",
+      "label": "Determinism and evaluation (engine, requested 2026-12-22).",
+      "path": "IMPROVEMENT-WORKLIST.md",
+      "line": 1051
+    },
+    {
+      "id": "N118",
+      "label": "Contracts and declarations (engine, requested 2026-12-22).",
+      "path": "IMPROVEMENT-WORKLIST.md",
+      "line": 1052
+    },
+    {
+      "id": "N119",
+      "label": "Applicability and lifecycle (engine, requested 2026-12-22).",
+      "path": "IMPROVEMENT-WORKLIST.md",
+      "line": 1053
+    },
+    {
+      "id": "N120",
+      "label": "Constraint conflict \u2014 contradictory rules and unsatisfiable sets escalate, not fail (engine, requested 2026-12-22).",
+      "path": "IMPROVEMENT-WORKLIST.md",
+      "line": 1055
+    },
+    {
+      "id": "N121",
+      "label": "Rule customization \u2014 exposed logic is copyable, features are internal (engine, requested 2026-12-22).",
+      "path": "IMPROVEMENT-WORKLIST.md",
+      "line": 1057
+    },
+    {
+      "id": "N122",
+      "label": "Argument validation is extracted, and a guard names the parameter it judges (requested 2026-12-23; refined 2026-12-23).",
+      "path": "IMPROVEMENT-WORKLIST.md",
+      "line": 1059
+    },
+    {
+      "id": "N123",
+      "label": "Bit operations are encapsulated in a function that names their semantic intent (requested 2026-12-23).",
+      "path": "IMPROVEMENT-WORKLIST.md",
+      "line": 1061
+    },
+    {
+      "id": "N124",
+      "label": "A bounds/range predicate is a named function, not an inline comparison (requested 2026-12-23).",
+      "path": "IMPROVEMENT-WORKLIST.md",
+      "line": 1063
+    },
+    {
+      "id": "N125",
+      "label": "A loop or branch body that computes a nameable result is a named function (requested 2026-12-23).",
+      "path": "IMPROVEMENT-WORKLIST.md",
+      "line": 1065
+    },
+    {
+      "id": "N126",
+      "label": "A structure that naturally satisfies a contract it does not declare is surfaced \u2014 the missed-witness rule (requested 2026-12-23).",
+      "path": "IMPROVEMENT-WORKLIST.md",
+      "line": 1067
+    },
+    {
+      "id": "N127",
+      "label": "A read-only surface does not leak a mutable collection (requested 2026-12-23).",
+      "path": "IMPROVEMENT-WORKLIST.md",
+      "line": 1069
+    },
+    {
+      "id": "N128",
+      "label": "A position-keyed fact table is pinned by its identity law, and a table from an external authority carries its provenance (requested 2026-12-23).",
+      "path": "IMPROVEMENT-WORKLIST.md",
+      "line": 1071
+    },
+    {
+      "id": "N129",
+      "label": "A domain value whose illegal state is meaningless everywhere is a type, not a validated primitive \u2014 make illegal states unrepresentable (requested 2026-12-23).",
+      "path": "IMPROVEMENT-WORKLIST.md",
+      "line": 1073
+    },
+    {
+      "id": "N130",
+      "label": "A lookup keyed by a closed domain type is total \u2014 a nullable return on a closed-domain key is a smell (requested 2026-12-23).",
+      "path": "IMPROVEMENT-WORKLIST.md",
+      "line": 1075
+    },
+    {
+      "id": "N131",
+      "label": "A fact table\u0027s alternate access paths are derived indices over one store, never hand-maintained parallel collections (requested 2026-12-23).",
+      "path": "IMPROVEMENT-WORKLIST.md",
+      "line": 1077
+    },
+    {
+      "id": "N132",
+      "label": "Near-duplicate methods collapse into one parameterized method, but only when the merge is lossless (requested 2026-12-23).",
+      "path": "IMPROVEMENT-WORKLIST.md",
+      "line": 1079
+    },
+    {
+      "id": "N133",
+      "label": "A computation shared across fields is one structure with the fields as witnesses, not duplicated field-named code (requested 2026-12-23).",
+      "path": "IMPROVEMENT-WORKLIST.md",
+      "line": 1081
+    },
+    {
+      "id": "N134",
+      "label": "A layer\u0027s fact is supplied by its default provider, never re-implemented \u2014 provider inversion as a rule (requested 2026-12-23).",
+      "path": "IMPROVEMENT-WORKLIST.md",
+      "line": 1083
     },
     {
       "id": "D15",
       "label": "\u2014 retire free mutation from the binary and rooted tree nodes?",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 1075
+      "line": 1142
     },
     {
       "id": "P2",
       "label": "8a\u0027s \u0060OutOfBounds\u0060 migration: 301 promise types, or one harness-applied bounds promise?",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 1100
+      "line": 1167
     },
     {
       "id": "P2",
       "label": "8b\u0027s \u0060NotOfDeclaredType\u0060 cases cannot be carried by a typed promise \u2014 drop them, or widen\r\n  the promise mechanism?",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 1117
+      "line": 1184
     },
     {
       "id": "D35",
       "label": "\u2014 how does a child-slot view over a dense value vertex state an empty slot, and may\r\n  \u0060IChildSlots\u0060 change?",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 1149
+      "line": 1216
     }
   ],
   "programmeItems": [
@@ -7482,37 +7674,37 @@
     },
     {
       "id": "U51",
-      "label": "Riemannian geometry \u2014 the metric, Levi-Civita connection and curvature as laws.",
+      "label": "Riemannian geometry \u2014 the metric, Levi-Civita connection and curvature as laws \u2014 partly done",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
       "line": 3407
     },
     {
       "id": "U52",
-      "label": "Fundamental physics as witnesses of the lattice \u2014 QM, GR, EM and the standard model.",
+      "label": "Fundamental physics as witnesses of the lattice \u2014 QM, GR, EM and the standard model \u2014 DONE",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
       "line": 3426
     },
     {
       "id": "U53",
-      "label": "Matroids and the background-free core of geometry.",
+      "label": "Matroids and the background-free core of geometry \u2014 partly done",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
       "line": 3456
     },
     {
       "id": "U54",
-      "label": "The boundary of geometry and topology \u2014 sheaves, locales, Finsler/conformal, and SDG.",
+      "label": "The boundary of geometry and topology \u2014 sheaves, locales, Finsler/conformal, and SDG \u2014 DONE",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
       "line": 3481
     },
     {
       "id": "U55",
-      "label": "Up-to-homotopy algebra \u2014 A\u221E/L\u221E, enriched categories, Morita, and TQFTs.",
+      "label": "Up-to-homotopy algebra \u2014 A\u221E/L\u221E, enriched categories, Morita, and TQFTs \u2014 DONE",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
       "line": 3505
     },
     {
       "id": "U56",
-      "label": "Higher dimensional algebra \u2014 2-categories, bicategories, and double categories.",
+      "label": "Higher dimensional algebra \u2014 2-categories, bicategories, and double categories \u2014 DONE",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
       "line": 3528
     },
@@ -7560,147 +7752,147 @@
     },
     {
       "id": "W1",
-      "label": "Max-flow, min-cut and matching.",
+      "label": "Max-flow, min-cut and matching \u2014 DONE",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 4003
+      "line": 4028
     },
     {
       "id": "W2",
-      "label": "Probabilistic membership, cardinality, frequency and quantiles.",
+      "label": "Probabilistic membership, cardinality, frequency and quantiles \u2014 partly done",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 4020
+      "line": 4045
     },
     {
       "id": "W3",
-      "label": "Persistent, structural-sharing structures.",
+      "label": "Persistent, structural-sharing structures \u2014 partly done",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 4038
+      "line": 4063
     },
     {
       "id": "W4",
-      "label": "Approximation and combinatorial optimization.",
+      "label": "Approximation and combinatorial optimization \u2014 DONE",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 4050
+      "line": 4075
     },
     {
       "id": "W5",
-      "label": "Online algorithms and competitive analysis.",
+      "label": "Online algorithms and competitive analysis \u2014 partly done",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 4065
+      "line": 4090
     },
     {
       "id": "W6",
-      "label": "The classic structure gaps.",
+      "label": "The classic structure gaps \u2014 partly done",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 4079
+      "line": 4104
     },
     {
       "id": "W7",
-      "label": "The classic algorithm gaps.",
+      "label": "The classic algorithm gaps \u2014 partly done",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 4095
+      "line": 4120
     },
     {
       "id": "W8",
-      "label": "Small sharp additions.",
+      "label": "Small sharp additions \u2014 DONE",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 4107
+      "line": 4132
     },
     {
       "id": "W9",
-      "label": "The shortest-path and spanning-tree strategy surfaces.",
+      "label": "The shortest-path and spanning-tree strategy surfaces \u2014 DONE",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 4126
+      "line": 4151
     },
     {
       "id": "W10",
-      "label": "Allocation and storage primitives \u2014 buddy allocator, segregated free lists, slot map.",
+      "label": "Allocation and storage primitives \u2014 buddy allocator, segregated free lists, slot map \u2014 DONE",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 4146
+      "line": 4171
     },
     {
       "id": "W11",
       "label": "Deferred pending an owner decision \u2014 the concurrency wing and cache eviction.",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 4162
+      "line": 4187
     },
     {
       "id": "W12",
       "label": "Deferred pending an owner decision \u2014 the numerical-analysis wing.",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 4177
+      "line": 4202
     },
     {
       "id": "W13",
-      "label": "Symbolic logic \u2014 terms, unification, term rewriting, and SAT solving.",
+      "label": "Symbolic logic \u2014 terms, unification, term rewriting, and SAT solving \u2014 partly done",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 4193
+      "line": 4218
     },
     {
       "id": "W14",
-      "label": "Mechanisms: derived state \u2014 deterministic replay and change propagation.",
+      "label": "Mechanisms: derived state \u2014 deterministic replay and change propagation \u2014 DONE",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 4212
+      "line": 4237
     },
     {
       "id": "W15",
-      "label": "Storage-engine fundamentals: the log, the LSM tree, and columnar component storage.",
+      "label": "Storage-engine fundamentals: the log, the LSM tree, and columnar component storage \u2014 DONE",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 4231
+      "line": 4256
     },
     {
       "id": "W16",
-      "label": "Convex collision geometry \u2014 GJK, EPA, MPR, and sweep-and-prune.",
+      "label": "Convex collision geometry \u2014 GJK, EPA, MPR, and sweep-and-prune \u2014 partly done",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 4252
+      "line": 4277
     },
     {
       "id": "W17",
-      "label": "Reclamation: mark-sweep, reference counting, and generational collection.",
+      "label": "Reclamation: mark-sweep, reference counting, and generational collection \u2014 partly done",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 4270
+      "line": 4295
     },
     {
       "id": "W18",
-      "label": "Bioinformatics structures: the Burrows\u2013Wheeler transform and FM-index, and de Bruijn assembly.",
+      "label": "Bioinformatics structures: the Burrows\u2013Wheeler transform and FM-index, and de Bruijn assembly \u2014 DONE",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 4289
+      "line": 4314
     },
     {
       "id": "W19",
-      "label": "Information-theory engines: Huffman, arithmetic coding, and LZW.",
+      "label": "Information-theory engines: Huffman, arithmetic coding, and LZW \u2014 DONE",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 4308
+      "line": 4333
     },
     {
       "id": "W20",
-      "label": "Compilers and OS: SSA/dominators, dataflow, disk scheduling, and deadlock detection.",
+      "label": "Compilers and OS: SSA/dominators, dataflow, disk scheduling, and deadlock detection \u2014 partly done",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 4334
+      "line": 4359
     },
     {
       "id": "W21",
-      "label": "Networking: consistent hashing, CRC, CIDR addressing, and sliding-window protocols.",
+      "label": "Networking: consistent hashing, CRC, CIDR addressing, and sliding-window protocols \u2014 partly done",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 4356
+      "line": 4381
     },
     {
       "id": "W22",
-      "label": "Databases: join algorithms, MVCC, serializability, and join ordering.",
+      "label": "Databases: join algorithms, MVCC, serializability, and join ordering \u2014 partly done",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 4377
+      "line": 4402
     },
     {
       "id": "W23",
-      "label": "Data engineering: external merge sort, columnar encodings, stream windowing, and roaring bitmaps.",
+      "label": "Data engineering: external merge sort, columnar encodings, stream windowing, and roaring bitmaps \u2014 partly done",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 4397
+      "line": 4422
     },
     {
       "id": "W24",
-      "label": "Curve and surface mathematics \u2014 B\u00E9zier/de Casteljau, B-splines, barycentric coordinates, and implicit surfaces.",
+      "label": "Curve and surface mathematics \u2014 B\u00E9zier/de Casteljau, B-splines, barycentric coordinates, and implicit surfaces \u2014 DONE",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 4419
+      "line": 4444
     }
   ],
   "historicalItems": [

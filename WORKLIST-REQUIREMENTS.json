@@ -1176,13 +1176,13 @@
           "notes": "Worklist requirement mapped to field/theoretical_computer_science/arithmetical_hierarchy_and_rice_witness: Finite arithmetical quantifier evaluation/classification and the halting-to-property Rice reduction witness are implemented and tested; general undecidability proofs are tracked under general_undecidability_proofs.",
           "outlineRef": "field/theoretical_computer_science/arithmetical_hierarchy_and_rice_witness",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Category/ArithmeticalHierarchy.cs"
+            "DSAExperimentation/Domain/Mathematics/Category/QuantifierPrefix.cs"
           ],
-          "symbol": "ArithmeticalHierarchy",
+          "symbol": "QuantifierPrefix",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Category/ArithmeticalHierarchyTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Category/QuantifierPrefixTests.cs"
           ],
-          "testSymbol": "ArithmeticalHierarchyTests"
+          "testSymbol": "QuantifierPrefixTests"
         },
         {
           "id": "r088",
@@ -1191,15 +1191,15 @@
           "notes": "Worklist requirement mapped to subject/computational_complexity/descriptive_complexity_witness: Finite FO/MSO model checking with FO triangle detection and ESO 3-colourability plus the Fagin statement are implemented and tested; general logic-capture proofs are tracked under logic_capture_and_fagin_proofs.",
           "outlineRef": "subject/computational_complexity/descriptive_complexity_witness",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Category/FiniteModelTheory.cs",
+            "DSAExperimentation/Domain/Mathematics/Relation/FiniteModelChecking.cs",
             "DSAExperimentation/Domain/Mathematics/Category/ComplexityBridges.cs"
           ],
-          "symbol": "FiniteModelTheory",
+          "symbol": "FiniteModelChecking",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Category/FiniteModelTheoryTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Relation/FiniteModelCheckingTests.cs",
             "DSAExperimentation.Tests/Domain/Mathematics/Category/ComplexityBridgesTests.cs"
           ],
-          "testSymbol": "FiniteModelTheoryTests"
+          "testSymbol": "FiniteModelCheckingTests"
         },
         {
           "id": "r089",
@@ -2306,14 +2306,14 @@
           "notes": "Worklist requirement mapped to field/logic/substructural_modal_and_agm: Finite Kripke/modal, deontic, doxastic, dynamic, counterfactual, default, temporal, substructural/provability and AGM witnesses are implemented and tested; general modal completeness is tracked under general_modal_completeness.",
           "outlineRef": "field/logic/substructural_modal_and_agm",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Category/SubstructuralLogic.cs",
+            "DSAExperimentation/Domain/Mathematics/Category/StructuralRules.cs",
             "DSAExperimentation/Domain/Mathematics/Relation/Provability/ProvabilityLogic.cs"
           ],
           "symbol": "StructuralRules",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Category/SubstructuralLogicTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Category/StructuralRuleSpectrumTests.cs"
           ],
-          "testSymbol": "SubstructuralLogicTests"
+          "testSymbol": "StructuralRuleSpectrumTests"
         },
         {
           "id": "r172",
@@ -2359,14 +2359,14 @@
           "notes": "Worklist requirement mapped to field/logic/substructural_modal_and_agm: Finite Kripke/modal, deontic, doxastic, dynamic, counterfactual, default, temporal, substructural/provability and AGM witnesses are implemented and tested; general modal completeness is tracked under general_modal_completeness.",
           "outlineRef": "field/logic/substructural_modal_and_agm",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Category/SubstructuralLogic.cs",
+            "DSAExperimentation/Domain/Mathematics/Category/StructuralRules.cs",
             "DSAExperimentation/Domain/Mathematics/Relation/Provability/ProvabilityLogic.cs"
           ],
           "symbol": "StructuralRules",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Category/SubstructuralLogicTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Category/StructuralRuleSpectrumTests.cs"
           ],
-          "testSymbol": "SubstructuralLogicTests"
+          "testSymbol": "StructuralRuleSpectrumTests"
         },
         {
           "id": "r176",
@@ -2381,13 +2381,13 @@
           "notes": "Worklist requirement mapped to field/logic/substructural_linear_affine_relevance_logics: Finite sequent proof search separates linear, affine, relevant, Cartesian and ordered resource disciplines with weakening/contraction/exchange witnesses; cut elimination/proof nets are tracked under proof_nets_and_cut_elimination.",
           "outlineRef": "field/logic/substructural_linear_affine_relevance_logics",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Category/SubstructuralLogic.cs"
+            "DSAExperimentation/Domain/Mathematics/Category/LinearSequentCalculus.cs"
           ],
-          "symbol": "SubstructuralSequentCalculus",
+          "symbol": "LinearSequentCalculus",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Category/SubstructuralLogicTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Category/LinearSequentCalculusTests.cs"
           ],
-          "testSymbol": "SubstructuralLogicTests"
+          "testSymbol": "LinearSequentCalculusTests"
         },
         {
           "id": "r178",
@@ -2396,14 +2396,14 @@
           "notes": "Worklist requirement mapped to field/logic/substructural_modal_and_agm: Finite Kripke/modal, deontic, doxastic, dynamic, counterfactual, default, temporal, substructural/provability and AGM witnesses are implemented and tested; general modal completeness is tracked under general_modal_completeness.",
           "outlineRef": "field/logic/substructural_modal_and_agm",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Category/SubstructuralLogic.cs",
+            "DSAExperimentation/Domain/Mathematics/Category/StructuralRules.cs",
             "DSAExperimentation/Domain/Mathematics/Relation/Provability/ProvabilityLogic.cs"
           ],
           "symbol": "StructuralRules",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Category/SubstructuralLogicTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Category/StructuralRuleSpectrumTests.cs"
           ],
-          "testSymbol": "SubstructuralLogicTests"
+          "testSymbol": "StructuralRuleSpectrumTests"
         },
         {
           "id": "r179",
@@ -2412,13 +2412,13 @@
           "notes": "Worklist requirement mapped to field/logic/substructural_linear_affine_relevance_logics: Finite sequent proof search separates linear, affine, relevant, Cartesian and ordered resource disciplines with weakening/contraction/exchange witnesses; cut elimination/proof nets are tracked under proof_nets_and_cut_elimination.",
           "outlineRef": "field/logic/substructural_linear_affine_relevance_logics",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Category/SubstructuralLogic.cs"
+            "DSAExperimentation/Domain/Mathematics/Category/LinearSequentCalculus.cs"
           ],
-          "symbol": "SubstructuralSequentCalculus",
+          "symbol": "LinearSequentCalculus",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Category/SubstructuralLogicTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Category/LinearSequentCalculusTests.cs"
           ],
-          "testSymbol": "SubstructuralLogicTests"
+          "testSymbol": "LinearSequentCalculusTests"
         },
         {
           "id": "r180",
@@ -2441,14 +2441,14 @@
           "notes": "Worklist requirement mapped to field/logic/substructural_modal_and_agm: Finite Kripke/modal, deontic, doxastic, dynamic, counterfactual, default, temporal, substructural/provability and AGM witnesses are implemented and tested; general modal completeness is tracked under general_modal_completeness.",
           "outlineRef": "field/logic/substructural_modal_and_agm",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Category/SubstructuralLogic.cs",
+            "DSAExperimentation/Domain/Mathematics/Category/StructuralRules.cs",
             "DSAExperimentation/Domain/Mathematics/Relation/Provability/ProvabilityLogic.cs"
           ],
           "symbol": "StructuralRules",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Category/SubstructuralLogicTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Category/StructuralRuleSpectrumTests.cs"
           ],
-          "testSymbol": "SubstructuralLogicTests"
+          "testSymbol": "StructuralRuleSpectrumTests"
         },
         {
           "id": "r182",
@@ -2457,13 +2457,13 @@
           "notes": "Worklist requirement mapped to field/logic/substructural_linear_affine_relevance_logics: Finite sequent proof search separates linear, affine, relevant, Cartesian and ordered resource disciplines with weakening/contraction/exchange witnesses; cut elimination/proof nets are tracked under proof_nets_and_cut_elimination.",
           "outlineRef": "field/logic/substructural_linear_affine_relevance_logics",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Category/SubstructuralLogic.cs"
+            "DSAExperimentation/Domain/Mathematics/Category/LinearSequentCalculus.cs"
           ],
-          "symbol": "SubstructuralSequentCalculus",
+          "symbol": "LinearSequentCalculus",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Category/SubstructuralLogicTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Category/LinearSequentCalculusTests.cs"
           ],
-          "testSymbol": "SubstructuralLogicTests"
+          "testSymbol": "LinearSequentCalculusTests"
         },
         {
           "id": "r183",
@@ -2888,13 +2888,13 @@
           "notes": "Worklist requirement mapped to field/theoretical_computer_science/arithmetical_hierarchy_and_rice_witness: Finite arithmetical quantifier evaluation/classification and the halting-to-property Rice reduction witness are implemented and tested; general undecidability proofs are tracked under general_undecidability_proofs.",
           "outlineRef": "field/theoretical_computer_science/arithmetical_hierarchy_and_rice_witness",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Category/ArithmeticalHierarchy.cs"
+            "DSAExperimentation/Domain/Mathematics/Category/QuantifierPrefix.cs"
           ],
-          "symbol": "ArithmeticalHierarchy",
+          "symbol": "QuantifierPrefix",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Category/ArithmeticalHierarchyTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Category/QuantifierPrefixTests.cs"
           ],
-          "testSymbol": "ArithmeticalHierarchyTests"
+          "testSymbol": "QuantifierPrefixTests"
         },
         {
           "id": "r210",
@@ -2917,13 +2917,13 @@
           "notes": "Worklist requirement mapped to field/theoretical_computer_science/arithmetical_hierarchy_and_rice_witness: Finite arithmetical quantifier evaluation/classification and the halting-to-property Rice reduction witness are implemented and tested; general undecidability proofs are tracked under general_undecidability_proofs.",
           "outlineRef": "field/theoretical_computer_science/arithmetical_hierarchy_and_rice_witness",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Category/ArithmeticalHierarchy.cs"
+            "DSAExperimentation/Domain/Mathematics/Category/QuantifierPrefix.cs"
           ],
-          "symbol": "ArithmeticalHierarchy",
+          "symbol": "QuantifierPrefix",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Category/ArithmeticalHierarchyTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Category/QuantifierPrefixTests.cs"
           ],
-          "testSymbol": "ArithmeticalHierarchyTests"
+          "testSymbol": "QuantifierPrefixTests"
         },
         {
           "id": "r212",
@@ -2954,13 +2954,13 @@
           "notes": "Worklist requirement mapped to field/theoretical_computer_science/arithmetical_hierarchy_and_rice_witness: Finite arithmetical quantifier evaluation/classification and the halting-to-property Rice reduction witness are implemented and tested; general undecidability proofs are tracked under general_undecidability_proofs.",
           "outlineRef": "field/theoretical_computer_science/arithmetical_hierarchy_and_rice_witness",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Category/ArithmeticalHierarchy.cs"
+            "DSAExperimentation/Domain/Mathematics/Category/QuantifierPrefix.cs"
           ],
-          "symbol": "ArithmeticalHierarchy",
+          "symbol": "QuantifierPrefix",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Category/ArithmeticalHierarchyTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Category/QuantifierPrefixTests.cs"
           ],
-          "testSymbol": "ArithmeticalHierarchyTests"
+          "testSymbol": "QuantifierPrefixTests"
         },
         {
           "id": "r215",
@@ -2983,13 +2983,13 @@
           "notes": "Worklist requirement mapped to field/theoretical_computer_science/arithmetical_hierarchy_and_rice_witness: Finite arithmetical quantifier evaluation/classification and the halting-to-property Rice reduction witness are implemented and tested; general undecidability proofs are tracked under general_undecidability_proofs.",
           "outlineRef": "field/theoretical_computer_science/arithmetical_hierarchy_and_rice_witness",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Category/ArithmeticalHierarchy.cs"
+            "DSAExperimentation/Domain/Mathematics/Category/QuantifierPrefix.cs"
           ],
-          "symbol": "ArithmeticalHierarchy",
+          "symbol": "QuantifierPrefix",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Category/ArithmeticalHierarchyTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Category/QuantifierPrefixTests.cs"
           ],
-          "testSymbol": "ArithmeticalHierarchyTests"
+          "testSymbol": "QuantifierPrefixTests"
         },
         {
           "id": "r217",
@@ -3047,15 +3047,15 @@
           "notes": "Worklist requirement mapped to subject/computational_complexity/descriptive_complexity_witness: Finite FO/MSO model checking with FO triangle detection and ESO 3-colourability plus the Fagin statement are implemented and tested; general logic-capture proofs are tracked under logic_capture_and_fagin_proofs.",
           "outlineRef": "subject/computational_complexity/descriptive_complexity_witness",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Category/FiniteModelTheory.cs",
+            "DSAExperimentation/Domain/Mathematics/Relation/FiniteModelChecking.cs",
             "DSAExperimentation/Domain/Mathematics/Category/ComplexityBridges.cs"
           ],
-          "symbol": "FiniteModelTheory",
+          "symbol": "FiniteModelChecking",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Category/FiniteModelTheoryTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Relation/FiniteModelCheckingTests.cs",
             "DSAExperimentation.Tests/Domain/Mathematics/Category/ComplexityBridgesTests.cs"
           ],
-          "testSymbol": "FiniteModelTheoryTests"
+          "testSymbol": "FiniteModelCheckingTests"
         },
         {
           "id": "r221",
@@ -3102,15 +3102,15 @@
           "notes": "Worklist requirement mapped to subject/computational_complexity/descriptive_complexity_witness: Finite FO/MSO model checking with FO triangle detection and ESO 3-colourability plus the Fagin statement are implemented and tested; general logic-capture proofs are tracked under logic_capture_and_fagin_proofs.",
           "outlineRef": "subject/computational_complexity/descriptive_complexity_witness",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Category/FiniteModelTheory.cs",
+            "DSAExperimentation/Domain/Mathematics/Relation/FiniteModelChecking.cs",
             "DSAExperimentation/Domain/Mathematics/Category/ComplexityBridges.cs"
           ],
-          "symbol": "FiniteModelTheory",
+          "symbol": "FiniteModelChecking",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Category/FiniteModelTheoryTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Relation/FiniteModelCheckingTests.cs",
             "DSAExperimentation.Tests/Domain/Mathematics/Category/ComplexityBridgesTests.cs"
           ],
-          "testSymbol": "FiniteModelTheoryTests"
+          "testSymbol": "FiniteModelCheckingTests"
         },
         {
           "id": "r225",
