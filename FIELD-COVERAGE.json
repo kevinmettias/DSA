@@ -340,8 +340,8 @@
     },
     {
       "source": "Quantum information theory — von Neumann entropy, CPTP channels, Bell/nonlocal games, and QEC",
-      "status": "implemented",
-      "notes": "Von Neumann entropy, CPTP channels, Bell/nonlocal games and QEC shipped with tests.",
+      "status": "partial",
+      "notes": "Von Neumann entropy, CPTP channels, Bell/CHSH nonlocal games, Holevo bound, bit-flip repetition codes and finite density-matrix/amplitude-damping witnesses exist; the documented objective's stabilizer-code and quantum-capacity/coherent-information claims are not fully implemented (see quantum_information deferrals).",
       "evidence": [
         "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumInformation.cs",
         "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumChannels.cs"
@@ -354,8 +354,8 @@
     },
     {
       "source": "Quantum computing — Shor/Grover, the QFT, quantum circuits, gate sets, and BQP/QMA",
-      "status": "implemented",
-      "notes": "Shor/Grover, QFT, quantum circuits, gate sets and BQP/QMA shipped with tests.",
+      "status": "partial",
+      "notes": "QFT, circuits, Grover/Simon/Deutsch-Jozsa, teleportation/superdense/phase-estimation, gate-set facts and quantum-class containment exist; the documented objective's QMA-completeness/local-Hamiltonian construction, quantum query adversary method and QIP protocol are not constructed (only finite witnesses or documented strings).",
       "evidence": [
         "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumComputing.cs",
         "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumCircuits.cs"
@@ -1112,6 +1112,11 @@
       "gap": "quantum information theory, quantum computing, quantum complexity and computational complexity theory in general",
       "why": "These were subsumed under one physics outline item (quantum_information_and_computing) and one TCS item (complexity_and_interactive_proofs), so there was no dedicated canonical per-subject checklist. The shipped content was mostly class-enum ordering, a few finite state-vector/circuit witnesses and documented theorem strings, with no explicit dispositions for QIT bounds/QEC, fault tolerance, quantum lower bounds, reduction/Cook-Levin witnesses, PCP, approximation, counting or algebraic complexity.",
       "correction": "Added dedicated canonical subjects quantum_information, quantum_computing, quantum_complexity and computational_complexity with symbol-verified dispositions; implemented density-matrix/partial-trace/concurrence/fidelity/trace-distance/amplitude-damping witnesses, teleportation/superdense coding/phase estimation, expanded quantum complexity classes/QMA verifier/query separations, and standard inclusion closure/NP certificate verifiers/reduction witness/Savitch reachability; deferred items are listed explicitly."
+    },
+    {
+      "gap": "requirement traceability from already-documented objective paragraphs to per-claim evidence",
+      "why": "The worklist already documented QIT, quantum computing, quantum complexity and CCT requirements in objective paragraphs (IMPROVEMENT-WORKLIST.md lines 1743/1747/1749), but the guard mapped only each objective heading to one inventory record. It never decomposed the paragraph's named capabilities into required rows, so objectives 23 and 24 stayed 'implemented' from file-level evidence even while their own documented subclaims (stabilizer QEC/quantum capacity; QMA-completeness/adversary method/QIP) were missing or documented strings only. The canonical outline was then hand-authored from existing code rather than derived from the documented paragraphs.",
+      "correction": "Recorded the traceability failure, demoted the two overclaimed objectives to partial with explicit missing claims, and established that objective implementation must be checked per documented capability rather than per heading/file."
     }
   ]
 }
