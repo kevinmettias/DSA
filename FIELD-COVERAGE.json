@@ -1107,6 +1107,11 @@
       "gap": "structural completeness guard (generic objective notes, hand-written subfield lists, witness-vs-covered status conflation, outline-to-repo audit, honest partial claim)",
       "why": "The guard validated the inventory against itself: 27 of 36 objectives had only a generic note and no evidence path, subfield lists were written after each challenge, and all 32 fields were marked implemented from finite witnesses despite notes admitting deferred numerical/empirical sides. No checked-in canonical outline existed, so unseen omissions could not fail the guard.",
       "correction": "Added COVERAGE-OUTLINES.json with canonical field and subject outlines and per-item dispositions, required evidence+test symbols for implemented objectives and outline items, changed field status to covered/witnessed/partial based on outline dispositions, set claim to partial, and updated FieldCoverageTests/field-coverage to audit from the outline into the repository and report open items."
+    },
+    {
+      "gap": "quantum information theory, quantum computing, quantum complexity and computational complexity theory in general",
+      "why": "These were subsumed under one physics outline item (quantum_information_and_computing) and one TCS item (complexity_and_interactive_proofs), so there was no dedicated canonical per-subject checklist. The shipped content was mostly class-enum ordering, a few finite state-vector/circuit witnesses and documented theorem strings, with no explicit dispositions for QIT bounds/QEC, fault tolerance, quantum lower bounds, reduction/Cook-Levin witnesses, PCP, approximation, counting or algebraic complexity.",
+      "correction": "Added dedicated canonical subjects quantum_information, quantum_computing, quantum_complexity and computational_complexity with symbol-verified dispositions; implemented density-matrix/partial-trace/concurrence/fidelity/trace-distance/amplitude-damping witnesses, teleportation/superdense coding/phase estimation, expanded quantum complexity classes/QMA verifier/query separations, and standard inclusion closure/NP certificate verifiers/reduction witness/Savitch reachability; deferred items are listed explicitly."
     }
   ]
 }

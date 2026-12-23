@@ -21,7 +21,10 @@ public sealed class FieldCoverageTests
     ];
 
     private static readonly string[] RequiredSubjects =
-        ["signal", "communication", "control", "learning_theory"];
+    [
+        "signal", "communication", "control", "learning_theory",
+        "quantum_information", "quantum_computing", "quantum_complexity", "computational_complexity",
+    ];
 
     private static readonly HashSet<string> FieldStatuses =
         new(["covered", "witnessed", "partial", "missing", "deferred", "out-of-scope"], StringComparer.Ordinal);

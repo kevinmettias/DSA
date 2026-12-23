@@ -410,7 +410,7 @@
           "id": "quantum_information_and_computing",
           "topic": "Quantum information and quantum computing",
           "status": "witnessed",
-          "notes": "Finite channels, circuits, QFT, Grover/Shor-reduction witnesses exist; physical hardware/error-threshold numerics are deferred.",
+          "notes": "Finite channels, circuits, QFT, Grover/Shor-reduction witnesses exist; physical hardware/error-threshold numerics are deferred. Detailed dispositions live in the dedicated subjects quantum_information, quantum_computing and quantum_complexity.",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumInformation.cs",
             "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumChannels.cs",
@@ -1666,6 +1666,271 @@
             "DSAExperimentation.Tests/Algorithms/Online/OnlineAlgorithmTests.cs"
           ],
           "testSymbol": "OnlineAlgorithmTests"
+        }
+      ]
+    },
+    "quantum_information": {
+      "canonicalSource": "Standard quantum information theory outline: states/density matrices, entropy, entanglement/nonlocality, channels, coding and information bounds.",
+      "items": [
+        {
+          "id": "states_channels_and_entropy",
+          "topic": "Density matrices, von Neumann entropy, CPTP channels and amplitude damping",
+          "status": "covered",
+          "notes": "Two-level density matrices, von Neumann entropy, depolarizing/Kraus channels, Holevo bound, purity, partial trace, fidelity, trace distance and amplitude damping are implemented and tested.",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumInformation.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumChannels.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumInformationExtended.cs"
+          ],
+          "symbol": "QuantumInformation",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/QuantumInformationAndComputingTests.cs"
+          ],
+          "testSymbol": "QuantumInformationAndComputingTests"
+        },
+        {
+          "id": "entanglement_and_nonlocality",
+          "topic": "Entanglement measures and Bell/CHSH nonlocality",
+          "status": "witnessed",
+          "notes": "Finite two-qubit concurrence, partial trace and CHSH value; general multipartite entanglement, Bell inequalities and QKD security proofs are not modeled.",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumInformation.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumInformationExtended.cs"
+          ],
+          "symbol": "QuantumInformation",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/QuantumInformationAndComputingTests.cs"
+          ],
+          "testSymbol": "QuantumInformationAndComputingTests"
+        },
+        {
+          "id": "quantum_error_correction",
+          "topic": "Quantum error-correcting codes",
+          "status": "witnessed",
+          "notes": "Three-qubit bit-flip repetition code/syndrome only; stabilizer formalism, Shor/Steane/surface codes and decoders are not implemented.",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumInformation.cs"
+          ],
+          "symbol": "QuantumInformation",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/QuantumInformationAndComputingTests.cs"
+          ],
+          "testSymbol": "QuantumInformationAndComputingTests"
+        },
+        {
+          "id": "quantum_information_bounds_and_capacity",
+          "topic": "Quantum channel capacity, coherent information and strong converse",
+          "status": "deferred",
+          "notes": "No quantum capacity/coherent information, strong converse or entanglement-assisted capacity bounds beyond the finite Holevo witness."
+        }
+      ]
+    },
+    "quantum_computing": {
+      "canonicalSource": "Standard quantum computing outline: circuits/gates, quantum algorithms, protocols, and physical/fault-tolerant architectures.",
+      "items": [
+        {
+          "id": "circuits_gates_and_qft",
+          "topic": "Reversible circuit DAGs, gates, QFT and universal gate sets",
+          "status": "witnessed",
+          "notes": "State-vector H/X/CNOT circuits, QFT, Simon distribution, Shor reduction to existing factorization, and a Clifford+T/Solovay-Kitaev gate-set description; general synthesis/transpilation is not.",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumComputing.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumCircuits.cs"
+          ],
+          "symbol": "QuantumComputing",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/QuantumInformationAndComputingTests.cs"
+          ],
+          "testSymbol": "QuantumInformationAndComputingTests"
+        },
+        {
+          "id": "quantum_protocols",
+          "topic": "Teleportation, superdense coding and phase estimation",
+          "status": "covered",
+          "notes": "Three-qubit teleportation branches, superdense coding round-trip and one-qubit diagonal-unitary phase estimation are implemented with tests.",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumProtocols.cs"
+          ],
+          "symbol": "Teleportation",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/QuantumProtocolsTests.cs"
+          ],
+          "testSymbol": "QuantumProtocolsTests"
+        },
+        {
+          "id": "quantum_algorithms",
+          "topic": "Deutsch-Jozsa, Simon, Grover, Shor and phase-estimation algorithms",
+          "status": "witnessed",
+          "notes": "Finite state-vector implementations; Shor is a reduction to classical factorization rather than full reversible modular exponentiation.",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumComputing.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumCircuits.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumProtocols.cs"
+          ],
+          "symbol": "QuantumComputing",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/QuantumInformationAndComputingTests.cs"
+          ],
+          "testSymbol": "QuantumInformationAndComputingTests"
+        },
+        {
+          "id": "fault_tolerance_and_quantum_hardware",
+          "topic": "Fault-tolerant thresholds, error-correcting circuits and physical qubit architectures",
+          "status": "deferred",
+          "notes": "No noisy circuit simulation, magic-state distillation, fault-tolerant threshold analysis or hardware architecture models."
+        }
+      ]
+    },
+    "quantum_complexity": {
+      "canonicalSource": "Standard quantum complexity outline: BQP/QMA/QCMA/QIP classes, query complexity separations, verification witnesses and lower-bound methods.",
+      "items": [
+        {
+          "id": "quantum_complexity_classes",
+          "topic": "P/BPP/BQP/QCMA/QMA/PP/PSPACE inclusions, QIP = PSPACE and QMA-complete local Hamiltonian",
+          "status": "witnessed",
+          "notes": "Finite enum-order inclusion witness and documented facts; no complexity-class completeness/separation proofs or oracle constructions.",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Category/InteractiveProofs.cs"
+          ],
+          "symbol": "QuantumComplexityClass",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Category/QuantumComplexityTests.cs"
+          ],
+          "testSymbol": "QuantumComplexityTests"
+        },
+        {
+          "id": "quantum_query_separations",
+          "topic": "Grover and Deutsch-Jozsa query complexity separations",
+          "status": "witnessed",
+          "notes": "Finite query counts and state-vector algorithms; no adversary or polynomial-method lower-bound proofs.",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Category/InteractiveProofs.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumComputing.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumCircuits.cs"
+          ],
+          "symbol": "QuantumComplexityClass",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Category/QuantumComplexityTests.cs"
+          ],
+          "testSymbol": "QuantumComplexityTests"
+        },
+        {
+          "id": "qma_verification",
+          "topic": "QMA verifier acceptance probability and local-Hamiltonian witness",
+          "status": "witnessed",
+          "notes": "Finite observable-expectation verifier on small state vectors only; general QMA protocols and gap amplification are not implemented.",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Category/InteractiveProofs.cs"
+          ],
+          "symbol": "QuantumComplexityClass",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Category/QuantumComplexityTests.cs"
+          ],
+          "testSymbol": "QuantumComplexityTests"
+        },
+        {
+          "id": "quantum_lower_bound_and_protocol_proofs",
+          "topic": "Quantum lower bounds, QCMA/QMA separations and quantum interactive-proof protocols",
+          "status": "deferred",
+          "notes": "No BBBV/polynomial-method/adversary lower bounds, exact QMA/QCMA completeness reductions or general QIP/QIP(2) protocol witnesses."
+        }
+      ]
+    },
+    "computational_complexity": {
+      "canonicalSource": "Standard computational complexity theory outline: classes/inclusions, reductions and complete problems, space/hierarchy, circuits, interactive proofs/PCP, randomized/approximation, parameterized/descriptive/algebraic/counting complexity.",
+      "items": [
+        {
+          "id": "classes_and_inclusions",
+          "topic": "Standard complexity-class hierarchy and known inclusions",
+          "status": "witnessed",
+          "notes": "Textbook inclusion lookup/transitive closure over standard classes; no actual time/space hierarchy diagonalization constructions.",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Category/ComplexityLaws.cs",
+            "DSAExperimentation/Domain/Mathematics/Category/ComplexityBridges.cs",
+            "DSAExperimentation/Domain/Mathematics/Category/CctWitnesses.cs"
+          ],
+          "symbol": "ComplexityClass",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Category/ComplexityLawTests.cs"
+          ],
+          "testSymbol": "ComplexityLawTests"
+        },
+        {
+          "id": "reductions_and_certificates",
+          "topic": "Many-one reductions, NP certificate verifiers and vertex-cover/independent-set reduction",
+          "status": "witnessed",
+          "notes": "Finite CNF/colouring/cover/independent-set verifiers and cover-to-independent-set reduction; full Cook-Levin and general problem reductions are not implemented.",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Category/IReduction.cs",
+            "DSAExperimentation/Domain/Mathematics/Category/ReductionVerification.cs",
+            "DSAExperimentation/Domain/Mathematics/Category/CctWitnesses.cs"
+          ],
+          "symbol": "IDecisionProblem",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Category/ComplexityLawTests.cs"
+          ],
+          "testSymbol": "ComplexityLawTests"
+        },
+        {
+          "id": "space_hierarchy_and_savitch",
+          "topic": "Space-complexity decomposition and Savitch reachability",
+          "status": "witnessed",
+          "notes": "Recursive reachability decomposition witness; no asymptotic space-hierarchy construction or NL-completeness reductions.",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Category/CctWitnesses.cs"
+          ],
+          "symbol": "StandardComplexityClass",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Category/CctWitnessesTests.cs"
+          ],
+          "testSymbol": "CctWitnessesTests"
+        },
+        {
+          "id": "circuits_interactive_proofs_and_pcp",
+          "topic": "Circuit classes, interactive proofs and PCP theorem",
+          "status": "witnessed",
+          "notes": "Circuit-class order and finite 3-colouring interactive proof; PCP verifiers and general IP protocol constructions are not implemented.",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Category/InteractiveProofs.cs",
+            "DSAExperimentation/Domain/Mathematics/Category/ComplexityBridges.cs"
+          ],
+          "symbol": "CircuitClass",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Category/InteractiveProofsTests.cs"
+          ],
+          "testSymbol": "InteractiveProofsTests"
+        },
+        {
+          "id": "parameterized_and_descriptive_complexity",
+          "topic": "FPT vertex cover, W-hierarchy and Fagin descriptive complexity witnesses",
+          "status": "witnessed",
+          "notes": "Bounded search-tree vertex cover and finite 3-colouring existential second-order witness; W[1] reductions and general model-theoretic capture are documented, not constructed.",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Category/ComplexityBridges.cs"
+          ],
+          "symbol": "PolynomialKind",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Category/ComplexityBridgesTests.cs"
+          ],
+          "testSymbol": "ComplexityBridgesTests"
+        },
+        {
+          "id": "randomized_and_approximation_complexity",
+          "topic": "Randomized complexity constructions, approximation ratios and hardness of approximation",
+          "status": "deferred",
+          "notes": "No approximation-ratio theory, PCP-based hardness, or probabilistic complexity constructions beyond class inclusion facts."
+        },
+        {
+          "id": "counting_and_algebraic_complexity",
+          "topic": "#P counting and algebraic complexity",
+          "status": "deferred",
+          "notes": "No counting-class (#P) witnesses, permanent/determinant complexity or algebraic circuit lower/upper bounds."
+        },
+        {
+          "id": "lower_bounds_and_proof_complexity",
+          "topic": "Circuit lower bounds, proof complexity and separation theorems",
+          "status": "deferred",
+          "notes": "No explicit circuit lower-bound proofs, proof-complexity measures or separation constructions beyond documented open problems."
         }
       ]
     }
