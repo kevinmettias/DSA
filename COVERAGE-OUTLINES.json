@@ -1096,7 +1096,7 @@
             "DSAExperimentation.Tests/Domain/Mathematics/Topology/Approximation/FiniteNumericalWitnessTests.cs"
           ],
           "testSymbol": "FiniteNumericalWitnessTests",
-          "notes": "Finite all-principal-minor PSD checks and 2x2 trace-one SDP solved via the largest eigenvalue; large-scale numerical SDP remains deferred with W12."
+          "notes": "Finite all-principal-minor PSD checks and 2x2/3x3/4x4 trace-one SDP largest-eigenvalue witnesses are implemented and tested; large-scale numerical SDP remains deferred with W12."
         }
       ]
     },
@@ -2329,7 +2329,21 @@
           "id": "ontology_languages_and_upper_ontologies",
           "topic": "RDF/OWL ontology languages, TBox/ABox reasoning and upper ontologies",
           "status": "deferred",
-          "notes": "No RDF/OWL parser, TBox/ABox reasoner, role hierarchies, upper ontology library or ontology alignment."
+          "notes": "Full RDF/OWL parsing, OWL DL/QL reasoners, role hierarchies, upper ontology libraries and ontology alignment remain deferred; finite RDFS/OWL-Lite closure is covered in rdf_owl_lite_reasoner."
+        },
+        {
+          "id": "rdf_owl_lite_reasoner",
+          "topic": "RDFS/OWL-Lite triple closure and entailment",
+          "status": "covered",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Category/OntologyReasoner.cs"
+          ],
+          "symbol": "RdfOntology",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Category/OntologyReasonerTests.cs"
+          ],
+          "testSymbol": "OntologyReasonerTests",
+          "notes": "Finite RDFS/OWL-Lite triple closure covers subclass transitivity/type propagation, subproperties, domain/range, transitive/symmetric/inverse properties; full RDF/OWL parsers and OWL DL/QL reasoners remain deferred."
         }
       ]
     },
@@ -2414,13 +2428,27 @@
           "id": "confirmation_theory_and_science_epistemology",
           "topic": "Confirmation measures, theory choice and epistemology of science",
           "status": "deferred",
-          "notes": "No confirmation measures (Bayesian or hypothetico-deductive), theory-choice dynamics or scientific-epistemology models."
+          "notes": "Finite Bayesian confirmation measures are covered in confirmation_measures; theory choice, evidence hierarchies and scientific epistemology remain deferred."
         },
         {
           "id": "iterated_agm_and_contraction",
           "topic": "AGM contraction, postulates and iterated belief revision",
           "status": "deferred",
           "notes": "Finite plausibility-ranking revision and belief-world extraction are implemented; contraction, full AGM postulate verification and iterated revision are deferred."
+        },
+        {
+          "id": "confirmation_measures",
+          "topic": "Bayesian confirmation measures",
+          "status": "covered",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Relation/FormalEpistemology.cs"
+          ],
+          "symbol": "ConfirmationMeasures",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Relation/FormalEpistemologyTests.cs"
+          ],
+          "testSymbol": "FormalEpistemologyTests",
+          "notes": "Finite posterior, difference confirmation and log-likelihood-ratio measures are implemented and tested."
         }
       ]
     },
@@ -2477,13 +2505,27 @@
           "id": "algorithmic_probability_and_solomonoff",
           "topic": "Algorithmic probability, Solomonoff induction and universal prediction",
           "status": "deferred",
-          "notes": "No algorithmic-probability, Solomonoff prior, universal semimeasure or compression-based induction models."
+          "notes": "Finite periodic-program Solomonoff prediction is covered in finite_solomonoff_prediction; universal semimeasures, limit algorithmic probability and compression-based induction remain deferred."
         },
         {
           "id": "recursive_inductive_inference_criteria",
           "topic": "Recursive inductive inference: EX/BC/Fin learning criteria and tell-tales",
           "status": "deferred",
           "notes": "No general recursive inference criteria, tell-tale characterizations or language-learning negative results beyond finite witnesses."
+        },
+        {
+          "id": "finite_solomonoff_prediction",
+          "topic": "Finite periodic-program Solomonoff mixture prediction",
+          "status": "covered",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Measure/SolomonoffPrediction.cs"
+          ],
+          "symbol": "FiniteSolomonoffPredictor",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Measure/ComputationalEpistemologyTests.cs"
+          ],
+          "testSymbol": "ComputationalEpistemologyTests",
+          "notes": "Finite weighted periodic-program mixture with posterior next-bit prediction is implemented and tested; universal/limit algorithmic probability remains deferred."
         }
       ]
     }

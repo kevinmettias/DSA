@@ -23,6 +23,17 @@ public sealed class ComputationalEpistemologyTests
     }
 
     [Fact]
+    public void SolomonoffPredictor_PrefersShortPeriodicPrograms()
+    {
+        var predictor = new FiniteSolomonoffPredictor(maxPeriod: 3);
+
+        Assert.True(predictor.PredictNextBit([false, true, false, true, false]));
+        Assert.False(predictor.PredictNextBit([false, false, false]));
+        var posterior = predictor.Posterior([false, true, false, true]);
+        Assert.True(posterior.Zero > 0.99);
+    }
+
+    [Fact]
     public void NoFreeLunch_EveryDeterministicLearnerAveragesHalfAccuracy()
     {
         Assert.Equal(0.5, NoFreeLunch.ExpectedAccuracy(_ => true, 3), 12);

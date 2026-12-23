@@ -15,6 +15,14 @@ public sealed class FormalEpistemologyTests
     }
 
     [Fact]
+    public void ConfirmationMeasures_ComputePosteriorDifferenceAndLikelihoodRatio()
+    {
+        Assert.Equal(0.8, ConfirmationMeasures.Posterior(0.5, 0.8, 0.2), 12);
+        Assert.Equal(0.3, ConfirmationMeasures.Difference(0.5, 0.8, 0.2), 12);
+        Assert.Equal(Math.Log(4), ConfirmationMeasures.LogLikelihoodRatio(0.8, 0.2), 12);
+    }
+
+    [Fact]
     public void Aumann_PosteriorsAreCommonKnowledgeAndAgreeInTheCommonComponent()
     {
         double[] prior = [0.5, 0.5];

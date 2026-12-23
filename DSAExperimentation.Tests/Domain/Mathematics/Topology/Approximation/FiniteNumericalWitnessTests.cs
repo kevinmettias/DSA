@@ -15,6 +15,8 @@ public sealed class FiniteNumericalWitnessTests
         Assert.Equal(3, SemidefiniteProgramming.MaxLinearTraceOne([[3, 0], [0, 1]]), 12);
         Assert.Equal(2, SemidefiniteProgramming.MaxLinearTraceOne([[1, 1], [1, 1]]), 12);
         Assert.Equal(-1, SemidefiniteProgramming.MaxLinearTraceOne([[-1, 0], [0, -2]]), 12);
+        Assert.Equal(3, SemidefiniteProgramming.MaxLinearTraceOne([[1, 0, 0], [0, 3, 0], [0, 0, 2]]), 8);
+        Assert.Equal(2, SemidefiniteProgramming.MaxLinearTraceOne([[1, 1, 0], [1, 1, 0], [0, 0, 0]]), 8);
     }
 
     [Fact]

@@ -110,7 +110,7 @@ internal static class FieldCoverageReport
                 ? "partial"
                 : statuses.Any(status => status is "witnessed" or "deferred")
                     ? "partial"
-                    : statuses.Any(status => status == "covered")
+                    : statuses.All(status => status is "covered" or "out-of-scope" or "context")
                         ? "implemented"
                         : "partial";
             if (!objectiveStatusByTitle.TryGetValue(title, out var stored) || stored != derived)
