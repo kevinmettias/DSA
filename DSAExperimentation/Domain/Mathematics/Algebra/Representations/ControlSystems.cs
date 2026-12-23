@@ -46,7 +46,68 @@ public static class PolynomialRoots
             ];
         }
 
-        throw new ArgumentException("Only polynomials of degree at most two are supported.", nameof(coefficients));
+        if (degree > 16)
+        {
+            throw new ArgumentException("Polynomial degree is too large for this witness.", nameof(coefficients));
+        }
+
+        var leading = coefficients[degree];
+        var radius = 1.0;
+        for (var index = 0; index < degree; index++)
+        {
+            radius = Math.Max(radius, 1.0 + (Math.Abs(coefficients[index] / leading)));
+        }
+
+        var roots = new Complex[degree];
+        for (var index = 0; index < degree; index++)
+        {
+            var angle = (2.0 * Math.PI * (index + 0.25)) / degree;
+            roots[index] = Complex.FromPolarCoordinates(radius, angle);
+        }
+
+        for (var iteration = 0; iteration < 500; iteration++)
+        {
+            var maximumDelta = 0.0;
+            for (var index = 0; index < degree; index++)
+            {
+                var value = Evaluate(coefficients, degree, roots[index]);
+                var denominator = new Complex(leading, 0);
+                for (var other = 0; other < degree; other++)
+                {
+                    if (other != index)
+                    {
+                        denominator *= roots[index] - roots[other];
+                    }
+                }
+
+                if (denominator.Magnitude < 1e-18)
+                {
+                    denominator = new Complex(1e-18, 0);
+                }
+
+                var delta = value / denominator;
+                roots[index] -= delta;
+                maximumDelta = Math.Max(maximumDelta, delta.Magnitude);
+            }
+
+            if (maximumDelta < 1e-12)
+            {
+                break;
+            }
+        }
+
+        return roots;
+    }
+
+    private static Complex Evaluate(IReadOnlyList<double> coefficients, int degree, Complex value)
+    {
+        var result = new Complex(coefficients[degree], 0);
+        for (var index = degree - 1; index >= 0; index--)
+        {
+            result = (result * value) + coefficients[index];
+        }
+
+        return result;
     }
 }
 

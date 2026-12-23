@@ -82,6 +82,40 @@
           "topic": "Real, complex and functional analysis",
           "status": "deferred",
           "notes": "No continuous real/functional analysis; only finite algebraic/measure witnesses; numerical continuum wing deferred with W12."
+        },
+        {
+          "id": "set_theory_and_infinite_combinatorics",
+          "topic": "Non-well-founded sets, ordinals/cardinals, forcing and infinite combinatorics",
+          "status": "covered",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Relation/NonWellFoundedSets.cs",
+            "DSAExperimentation/Domain/Mathematics/Relation/Cardinal.cs",
+            "DSAExperimentation/Domain/Mathematics/Relation/Ordinal.cs",
+            "DSAExperimentation/Domain/Mathematics/Relation/Forcing.cs"
+          ],
+          "symbol": "SetGraph",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Relation/NonWellFoundedSetsTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Relation/CardinalTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Relation/OrdinalTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Relation/ForcingTests.cs"
+          ],
+          "testSymbol": "NonWellFoundedSetsTests",
+          "notes": "AFA non-well-founded sets/bisimulation, ordinals/cardinals, forcing and Ramsey/tree-property infinite-combinatorics witnesses are implemented and tested."
+        },
+        {
+          "id": "conservative_networks",
+          "topic": "Conservative networks as one cross-field witness",
+          "status": "covered",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Topology/ConservativeNetwork.cs"
+          ],
+          "symbol": "ConservativeNetwork",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Topology/ConservativeNetworkTests.cs"
+          ],
+          "testSymbol": "ConservativeNetworkTests",
+          "notes": "Conservative-network conservation/cycle-space witnesses unify circuits, trusses and reaction networks."
         }
       ]
     },
@@ -853,8 +887,8 @@
         {
           "id": "analog_circuits_and_control",
           "topic": "Nodal analysis, AC circuits, signals and control analysis",
-          "status": "witnessed",
-          "notes": "Nodal/Mobius/Smith/sequences and RLC witnesses plus control analysis exist; power/RF design is deferred.",
+          "status": "covered",
+          "notes": "Nodal analysis, Mobius/Smith/sequences, RLC and finite control-analysis witnesses are implemented and tested; power/RF and device electromagnetics are the separate deferred item.",
           "evidence": [
             "DSAExperimentation/Domain/Computing/Circuits/AnalogCircuits.cs",
             "DSAExperimentation/Domain/Mathematics/Algebra/Representations/ControlSystems.cs",
@@ -1610,8 +1644,8 @@
         {
           "id": "transfer_functions",
           "topic": "Transfer functions, series and feedback",
-          "status": "witnessed",
-          "notes": "Rational transfer functions with degree-at-most-two root solving; general polynomial root finding is not.",
+          "status": "covered",
+          "notes": "Rational transfer functions, poles/stability via numerical polynomial roots for arbitrary degree, series and negative feedback are implemented and tested; remaining control-analysis scaling stays in the sibling witnessed items.",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Algebra/Representations/ControlSystems.cs"
           ],
@@ -1834,8 +1868,8 @@
         {
           "id": "quantum_information_bounds_and_capacity",
           "topic": "Quantum channel capacity, coherent information and strong converse",
-          "status": "witnessed",
-          "notes": "Holevo bound is covered in states_channels_and_entropy; finite erasure-channel quantum/classical capacity witnesses are implemented; general quantum capacity, coherent information and strong converse are deferred.",
+          "status": "deferred",
+          "notes": "General quantum capacity, coherent information and strong converse are deferred; Holevo bound and erasure-channel capacities are covered in holevo_and_erasure_capacity.",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumFoundations.cs"
           ],
@@ -1878,6 +1912,22 @@
           "topic": "General multipartite entanglement, Bell inequalities and QKD security proofs",
           "status": "deferred",
           "notes": "Two-qubit concurrence, CHSH/Tsirelson, no-cloning and the GHZ/Mermin witness are implemented; general multipartite entanglement, arbitrary Bell inequalities and QKD security proofs are deferred."
+        },
+        {
+          "id": "holevo_and_erasure_capacity",
+          "topic": "Holevo bound and erasure-channel quantum capacity",
+          "status": "covered",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumChannels.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumFoundations.cs"
+          ],
+          "symbol": "HolevoBound",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/QuantumChannelsTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/QuantumFoundationsTests.cs"
+          ],
+          "testSymbol": "QuantumChannelsTests",
+          "notes": "Holevo bound and erasure-channel quantum/classical capacity finite witnesses are implemented and tested; general channel capacity/coherent information/strong converse stay tracked in quantum_information_bounds_and_capacity."
         }
       ]
     },

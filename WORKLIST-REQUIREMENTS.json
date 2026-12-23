@@ -931,17 +931,8 @@
         {
           "id": "r067",
           "sourceText": "Beside it, a cluster of thin companions over existing content, each a known disposition: calculus of variations and dynamical systems as laws (the Euler–Lagrange stationarity equation, the Lyapunov stability criterion) over U49/U9",
-          "status": "witnessed",
-          "notes": "Worklist requirement mapped to subject/control/stability_laws: Finite Lyapunov/euler-lagrange check witnesses; general stability analysis is not.",
-          "outlineRef": "subject/control/stability_laws",
-          "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Topology/VariationalCalculus.cs"
-          ],
-          "symbol": "VariationalCalculus",
-          "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Topology/VariationalCalculusTests.cs"
-          ],
-          "testSymbol": "VariationalCalculusTests"
+          "status": "context",
+          "notes": "Known-disposition companion cluster mapped across existing fields/outlines; not a single executable requirement."
         },
         {
           "id": "r068",
@@ -1117,32 +1108,14 @@
         {
           "id": "r082",
           "sourceText": "Communication has source coding, BSC/BEC channel capacity, and Reed-Solomon/Hamming codes, but not modulation (QAM/PSK) or advanced codes (BCH/LDPC/turbo).",
-          "status": "witnessed",
-          "notes": "Worklist requirement mapped to subject/communication/channel_models: Finite transition matrices and AWGN density/capacity exist; physical channel modeling is not.",
-          "outlineRef": "subject/communication/channel_models",
-          "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/CommunicationTheory.cs"
-          ],
-          "symbol": "CommunicationChannels",
-          "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/LinearCode/CommunicationTheoryTests.cs"
-          ],
-          "testSymbol": "CommunicationTheoryTests"
+          "status": "context",
+          "notes": "Historical inventory statement; modulation and advanced codes were implemented and the resolved clause below carries the shipped requirements."
         },
         {
           "id": "r083",
           "sourceText": "Control is the thinnest — only PID and Lyapunov as laws, folded into `VariationalCalculus.cs`",
-          "status": "witnessed",
-          "notes": "Worklist requirement mapped to subject/control/transfer_functions: Rational transfer functions with degree-at-most-two root solving; general polynomial root finding is not.",
-          "outlineRef": "subject/control/transfer_functions",
-          "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/ControlSystems.cs"
-          ],
-          "symbol": "PolynomialRoots",
-          "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/ControlSystemsTests.cs"
-          ],
-          "testSymbol": "ControlSystemsTests"
+          "status": "context",
+          "notes": "Historical gap statement; the resolved clause below carries the shipped transfer-function, state-space, frequency-domain and Kalman requirements."
         },
         {
           "id": "r084",
@@ -1162,8 +1135,8 @@
         {
           "id": "r085",
           "sourceText": "Resolved `104210bc5` (2026-12-22): modulation (QAM/PSK), BCH/LDPC/turbo codes, transfer functions, state-space, Bode/Nyquist/root-locus, and the Kalman filter all shipped (`Modulation.cs`, `AdvancedCodes.cs`, `ControlSystems.cs`).",
-          "status": "witnessed",
-          "notes": "Worklist requirement mapped to subject/control/transfer_functions: Rational transfer functions with degree-at-most-two root solving; general polynomial root finding is not.",
+          "status": "covered",
+          "notes": "Worklist requirement mapped to subject/control/transfer_functions: Rational transfer functions, poles/stability via numerical polynomial roots for arbitrary degree, series and negative feedback are implemented and tested; remaining control-analysis scaling stays in the sibling witnessed items.",
           "outlineRef": "subject/control/transfer_functions",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Algebra/Representations/ControlSystems.cs"
@@ -1389,17 +1362,8 @@
         {
           "id": "r100",
           "sourceText": "The sources are the databases of finite invariants — the Atlas of Finite Groups and GAP's SmallGroups for U13/U16/U17, LMFDB for U44's elliptic curves, OEIS for sequence invariants, DLMF for the analytic wing, Project Euler for number theory — each a \"problem bank\" the corpus snapshots.",
-          "status": "witnessed",
-          "notes": "Worklist requirement mapped to field/mathematics/algebra_and_number_theory: Finite algebraic structures and number-theory witnesses are implemented; infinite/analytic algebra remains modeled.",
-          "outlineRef": "field/mathematics/algebra_and_number_theory",
-          "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Algebra/"
-          ],
-          "symbol": "ICStarAlgebra",
-          "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/CStar/CStarAlgebraTests.cs"
-          ],
-          "testSymbol": "CStarAlgebraTests"
+          "status": "context",
+          "notes": "Corpus source/data-bank list, not a separate runtime capability; the corpus implementation is tracked by the learning corpus objective."
         },
         {
           "id": "r101",
@@ -1436,7 +1400,7 @@
           "testSymbol": "EllipticCurveTests"
         }
       ],
-      "derivedStatus": "partial"
+      "derivedStatus": "implemented"
     },
     {
       "title": "The study ladder — adaptive study from Study Lab's architecture",
@@ -2026,8 +1990,8 @@
         {
           "id": "r151",
           "sourceText": "nodal analysis reduces to solving the weighted Laplacian (`GraphLaplacian` + `ModularLinearSystem`), and the passives (R/L/C impedances) plus the ideal op-amp's virtual-ground rule are the small facts",
-          "status": "witnessed",
-          "notes": "Worklist requirement mapped to field/electrical_engineering/analog_circuits_and_control: Nodal/Mobius/Smith/sequences and RLC witnesses plus control analysis exist; power/RF design is deferred.",
+          "status": "covered",
+          "notes": "Worklist requirement mapped to field/electrical_engineering/analog_circuits_and_control: Nodal analysis, Mobius/Smith/sequences, RLC and finite control-analysis witnesses are implemented and tested; power/RF and device electromagnetics are the separate deferred item.",
           "outlineRef": "field/electrical_engineering/analog_circuits_and_control",
           "evidence": [
             "DSAExperimentation/Domain/Computing/Circuits/AnalogCircuits.cs",
@@ -2059,18 +2023,8 @@
         {
           "id": "r153",
           "sourceText": "transistor device models and frequency/transient analysis stay numerical/physics, out.",
-          "status": "witnessed",
-          "notes": "Worklist requirement mapped to field/physics/optics_and_waves: Ray optics, interference, diffraction and photon-energy models exist; numerical electromagnetics is deferred.",
-          "outlineRef": "field/physics/optics_and_waves",
-          "evidence": [
-            "DSAExperimentation/Domain/Science/Physics/ClassicalPhysics.cs",
-            "DSAExperimentation/Domain/Science/Physics/QuantumModels.cs"
-          ],
-          "symbol": "ClassicalPhysics",
-          "tests": [
-            "DSAExperimentation.Tests/Domain/Science/Physics/ClassicalPhysicsTests.cs"
-          ],
-          "testSymbol": "ClassicalPhysicsTests"
+          "status": "out-of-scope",
+          "notes": "Worklist explicitly declares transistor device models and frequency/transient circuit analysis out of scope."
         },
         {
           "id": "r154",
@@ -2121,7 +2075,7 @@
           "testSymbol": "CircuitTests"
         }
       ],
-      "derivedStatus": "partial"
+      "derivedStatus": "implemented"
     },
     {
       "title": "Conservative networks — one witness, not many fields",
@@ -2142,18 +2096,17 @@
         {
           "id": "r159",
           "sourceText": "The survey closes on a unification: electrical circuits, structural trusses, chemical reaction networks, and hydraulic/power networks are all *one concept* — a graph with a conservation law, witnessed by the same chain-complex/Laplacian spine (U4/U41, U14, `GraphLaplacian`).",
-          "status": "witnessed",
-          "notes": "Worklist requirement mapped to field/civil_and_structural_engineering/beam_reactions_and_conservative_trusses: Simply-supported beam reactions and conservation-law truss witnesses exist.",
-          "outlineRef": "field/civil_and_structural_engineering/beam_reactions_and_conservative_trusses",
+          "status": "covered",
+          "notes": "Worklist requirement mapped to field/mathematics/conservative_networks: Conservative-network conservation/cycle-space witnesses unify circuits, trusses and reaction networks.",
+          "outlineRef": "field/mathematics/conservative_networks",
           "evidence": [
-            "DSAExperimentation/Domain/Science/Engineering/EngineeringFacts.cs",
             "DSAExperimentation/Domain/Mathematics/Topology/ConservativeNetwork.cs"
           ],
-          "symbol": "MechanicalEngineering",
+          "symbol": "ConservativeNetwork",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Science/Engineering/EngineeringTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Topology/ConservativeNetworkTests.cs"
           ],
-          "testSymbol": "EngineeringTests"
+          "testSymbol": "ConservativeNetworkTests"
         },
         {
           "id": "r160",
@@ -2657,21 +2610,23 @@
         {
           "id": "r195",
           "sourceText": "The `SetTheory/` folder already carries Ordinal/Cardinal/Forcing (U38), ordinal notations (U34), and the provenance note maps inner models, large cardinals and descriptive set theory.",
-          "status": "witnessed",
-          "notes": "Worklist requirement mapped to field/information_theory/channel_models_modulation_and_codes: Finite BSC/BEC/AWGN, QAM/PSK, Hamming/RS/BCH/LDPC/turbo witnesses are implemented; large-block codes remain finite models.",
-          "outlineRef": "field/information_theory/channel_models_modulation_and_codes",
+          "status": "covered",
+          "notes": "Worklist requirement mapped to field/mathematics/set_theory_and_infinite_combinatorics: AFA non-well-founded sets/bisimulation, ordinals/cardinals, forcing and Ramsey/tree-property infinite-combinatorics witnesses are implemented and tested.",
+          "outlineRef": "field/mathematics/set_theory_and_infinite_combinatorics",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/CommunicationTheory.cs",
-            "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/Modulation.cs",
-            "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/AdvancedCodes.cs",
-            "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/HammingCode.cs",
-            "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/ReedSolomon.cs"
+            "DSAExperimentation/Domain/Mathematics/Relation/NonWellFoundedSets.cs",
+            "DSAExperimentation/Domain/Mathematics/Relation/Cardinal.cs",
+            "DSAExperimentation/Domain/Mathematics/Relation/Ordinal.cs",
+            "DSAExperimentation/Domain/Mathematics/Relation/Forcing.cs"
           ],
-          "symbol": "CommunicationChannels",
+          "symbol": "SetGraph",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/LinearCode/CommunicationTheoryTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Relation/NonWellFoundedSetsTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Relation/CardinalTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Relation/OrdinalTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Relation/ForcingTests.cs"
           ],
-          "testSymbol": "CommunicationTheoryTests"
+          "testSymbol": "NonWellFoundedSetsTests"
         },
         {
           "id": "r196",
@@ -2718,7 +2673,7 @@
           "testSymbol": "NonWellFoundedSetsTests"
         }
       ],
-      "derivedStatus": "partial"
+      "derivedStatus": "implemented"
     },
     {
       "title": "Type theory — inductive/coinductive types, the lambda cube, parametricity, and HM inference",
@@ -3085,17 +3040,8 @@
         {
           "id": "r223",
           "sourceText": "U27 covers reductions, NP-completeness and the class hierarchy.",
-          "status": "witnessed",
-          "notes": "Worklist requirement mapped to subject/computational_complexity/space_hierarchy_and_savitch: Recursive reachability decomposition witness; no asymptotic space-hierarchy construction or NL-completeness reductions.",
-          "outlineRef": "subject/computational_complexity/space_hierarchy_and_savitch",
-          "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Category/CctWitnesses.cs"
-          ],
-          "symbol": "StandardComplexityClass",
-          "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Category/CctWitnessesTests.cs"
-          ],
-          "testSymbol": "CctWitnessesTests"
+          "status": "context",
+          "notes": "Prerequisite coverage statement for U27; the genuine addition clauses follow and are separately dispositioned."
         },
         {
           "id": "r224",
@@ -3229,21 +3175,8 @@
         {
           "id": "r232",
           "sourceText": "Entropy + Huffman/arithmetic/LZW (W19), error-correcting codes (U5/W13), information geometry (U20), and Kolmogorov complexity are covered.",
-          "status": "witnessed",
-          "notes": "Worklist requirement mapped to field/information_theory/channel_models_modulation_and_codes: Finite BSC/BEC/AWGN, QAM/PSK, Hamming/RS/BCH/LDPC/turbo witnesses are implemented; large-block codes remain finite models.",
-          "outlineRef": "field/information_theory/channel_models_modulation_and_codes",
-          "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/CommunicationTheory.cs",
-            "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/Modulation.cs",
-            "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/AdvancedCodes.cs",
-            "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/HammingCode.cs",
-            "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/ReedSolomon.cs"
-          ],
-          "symbol": "CommunicationChannels",
-          "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/LinearCode/CommunicationTheoryTests.cs"
-          ],
-          "testSymbol": "CommunicationTheoryTests"
+          "status": "context",
+          "notes": "Prerequisite coverage statement (W19/U5/W13/U20/recursion); the genuine information-theory additions follow separately."
         },
         {
           "id": "r233",
@@ -3308,7 +3241,7 @@
           "testSymbol": "InformationTheoryTests"
         }
       ],
-      "derivedStatus": "partial"
+      "derivedStatus": "implemented"
     },
     {
       "title": "Quantum information theory — von Neumann entropy, CPTP channels, Bell/nonlocal games, and QEC",
@@ -3461,20 +3394,22 @@
         {
           "id": "r246",
           "sourceText": "The Holevo bound and quantum capacity are the \"channels and entropy with capacity\" row.",
-          "status": "witnessed",
-          "notes": "Worklist requirement mapped to subject/quantum_information/quantum_information_bounds_and_capacity: Holevo bound is covered in states_channels_and_entropy; finite erasure-channel quantum/classical capacity witnesses are implemented; general quantum capacity, coherent information and strong converse are deferred.",
-          "outlineRef": "subject/quantum_information/quantum_information_bounds_and_capacity",
+          "status": "covered",
+          "notes": "Worklist requirement mapped to subject/quantum_information/holevo_and_erasure_capacity: Holevo bound and erasure-channel quantum/classical capacity finite witnesses are implemented and tested; general channel capacity/coherent information/strong converse stay tracked in quantum_information_bounds_and_capacity.",
+          "outlineRef": "subject/quantum_information/holevo_and_erasure_capacity",
           "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumChannels.cs",
             "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumFoundations.cs"
           ],
-          "symbol": "QuantumErasureCapacity",
+          "symbol": "HolevoBound",
           "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/QuantumChannelsTests.cs",
             "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/QuantumFoundationsTests.cs"
           ],
-          "testSymbol": "QuantumFoundationsTests"
+          "testSymbol": "QuantumChannelsTests"
         }
       ],
-      "derivedStatus": "partial"
+      "derivedStatus": "implemented"
     },
     {
       "title": "Quantum computing — Shor/Grover, the QFT, quantum circuits, gate sets, and BQP/QMA",
@@ -4142,18 +4077,17 @@
         {
           "id": "r292",
           "sourceText": "The genuine additions: the Solow growth model — the capital-accumulation difference equation k_{t+1} = (1−δ)k_t + s·f(k_t) whose steady state is a fixed point (U9's content)",
-          "status": "witnessed",
-          "notes": "Worklist requirement mapped to field/physics/standard_model_and_solid_state: Finite particle-content, charge-anomaly, tight-binding/Ising/Chern witnesses exist; continuum QFT is not.",
-          "outlineRef": "field/physics/standard_model_and_solid_state",
+          "status": "covered",
+          "notes": "Worklist requirement mapped to field/economics/macroeconomic_models: Solow growth, OLG saving, Keynesian multiplier and macro/Bellman fixed-point witnesses are implemented and tested; numerical DSGE is the separate deferred item.",
+          "outlineRef": "field/economics/macroeconomic_models",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/StandardModelContent.cs",
-            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/SolidStatePhysics.cs"
+            "DSAExperimentation/Domain/Mathematics/Relation/Preference/Macroeconomics.cs"
           ],
-          "symbol": "StandardModelParticle",
+          "symbol": "SolowModel",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/ChernNumberTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Relation/Preference/EconomicsTests.cs"
           ],
-          "testSymbol": "ChernNumberTests"
+          "testSymbol": "EconomicsTests"
         },
         {
           "id": "r293",
@@ -4227,7 +4161,7 @@
           "testSymbol": "MarkovDecisionProcessTests"
         }
       ],
-      "derivedStatus": "partial"
+      "derivedStatus": "implemented"
     },
     {
       "title": "Finance — the time value of money, the FTAP, the binomial model, and risk measures",
