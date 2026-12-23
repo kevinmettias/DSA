@@ -165,6 +165,135 @@ public static class PriceEquation
     }
 }
 
+/// <summary>Finite hidden Markov Viterbi decoding over discrete observations.</summary>
+public static class HiddenMarkov
+{
+    /// <summary>Finds the maximum-likelihood hidden state path by Viterbi dynamic programming.</summary>
+    /// <param name="initial">The initial state distribution.</param>
+    /// <param name="transition">The hidden-state transition matrix.</param>
+    /// <param name="emission">The state-by-observation emission probabilities.</param>
+    /// <param name="observations">The observed symbol sequence.</param>
+    /// <returns>The best log-probability and state path.</returns>
+    public static (double LogLikelihood, int[] Path) Viterbi(
+        double[] initial,
+        double[,] transition,
+        double[,] emission,
+        IReadOnlyList<int> observations)
+    {
+        ArgumentNullException.ThrowIfNull(initial);
+        ArgumentNullException.ThrowIfNull(transition);
+        ArgumentNullException.ThrowIfNull(emission);
+        ArgumentNullException.ThrowIfNull(observations);
+        var states = initial.Length;
+        if (states == 0 || transition.GetLength(0) != states || transition.GetLength(1) != states
+            || emission.GetLength(0) != states || observations.Count == 0)
+        {
+            throw new ArgumentException("HMM dimensions and observations are invalid.");
+        }
+
+        var score = new double[states];
+        var back = new int[observations.Count, states];
+        for (var state = 0; state < states; state++)
+        {
+            score[state] = Math.Log(Math.Max(1e-300, initial[state]))
+                + Math.Log(Math.Max(1e-300, emission[state, observations[0]]));
+        }
+
+        for (var step = 1; step < observations.Count; step++)
+        {
+            var next = new double[states];
+            for (var state = 0; state < states; state++)
+            {
+                var bestPrevious = 0;
+                var best = double.NegativeInfinity;
+                for (var previous = 0; previous < states; previous++)
+                {
+                    var candidate = score[previous] + Math.Log(Math.Max(1e-300, transition[previous, state]));
+                    if (candidate > best)
+                    {
+                        best = candidate;
+                        bestPrevious = previous;
+                    }
+                }
+
+                next[state] = best + Math.Log(Math.Max(1e-300, emission[state, observations[step]]));
+                back[step, state] = bestPrevious;
+            }
+
+            score = next;
+        }
+
+        var finalState = 0;
+        for (var state = 1; state < states; state++)
+        {
+            if (score[state] > score[finalState])
+            {
+                finalState = state;
+            }
+        }
+
+        var path = new int[observations.Count];
+        path[^1] = finalState;
+        for (var step = observations.Count - 1; step > 0; step--)
+        {
+            path[step - 1] = back[step, path[step]];
+        }
+
+        return (score[finalState], path);
+    }
+}
+
+/// <summary>Felsenstein pruning sum-product phylogenetic likelihood over a four-taxon tree.</summary>
+public static class PhylogeneticLikelihood
+{
+    /// <summary>Computes log-likelihood for a balanced four-taxon tree with Jukes-Cantor branches.</summary>
+    /// <param name="leafStates">Four leaf states in 0..3.</param>
+    /// <param name="branchLength">The common branch distance.</param>
+    /// <returns>The log-likelihood under a uniform root prior.</returns>
+    public static double BalancedFourTaxonLogLikelihood(IReadOnlyList<int> leafStates, double branchLength)
+    {
+        ArgumentNullException.ThrowIfNull(leafStates);
+        if (leafStates.Count != 4 || leafStates.Any(state => state is < 0 or > 3))
+        {
+            throw new ArgumentException("Exactly four states in 0..3 are required.", nameof(leafStates));
+        }
+
+        var transition = SubstitutionModels.JukesCantor(4, branchLength);
+        var none = new double[4];
+        for (var state = 0; state < 4; state++)
+        {
+            none[state] = transition[state, leafStates[0]] * transition[state, leafStates[1]];
+        }
+
+        var right = new double[4];
+        for (var state = 0; state < 4; state++)
+        {
+            var sum = 0.0;
+            for (var childState = 0; childState < 4; childState++)
+            {
+                var product = transition[childState, leafStates[2]] * transition[childState, leafStates[3]];
+                sum += transition[state, childState] * product;
+            }
+
+            right[state] = sum;
+        }
+
+        var likelihood = 0.0;
+        for (var rootState = 0; rootState < 4; rootState++)
+        {
+            var inner = 0.0;
+            for (var childState = 0; childState < 4; childState++)
+            {
+                inner += transition[rootState, childState] * right[childState];
+            }
+
+            likelihood += none[rootState] * inner;
+        }
+
+        return Math.Log(Math.Max(1e-300, likelihood / 4.0));
+    }
+}
+
 /// <summary>Four-point condition for finite additive tree metrics.</summary>
 public static class TreeMetric
 {

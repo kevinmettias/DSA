@@ -55,4 +55,22 @@ public sealed class MathematicalBiologyTests
         Assert.True(TreeMetric.SatisfiesFourPointCondition(tree));
         Assert.False(TreeMetric.SatisfiesFourPointCondition(nonTree));
     }
+
+    [Fact]
+    public void HiddenMarkovAndPhylogeneticLikelihood_ComputeDecodingAndTreeLikelihood()
+    {
+        double[] initial = [0.5, 0.5];
+        double[,] transition = { { 0.9, 0.1 }, { 0.1, 0.9 } };
+        double[,] emission = { { 0.8, 0.2 }, { 0.2, 0.8 } };
+        var decoded = HiddenMarkov.Viterbi(initial, transition, emission, [0, 0, 1, 1, 1]);
+
+        Assert.Equal([0, 0, 1, 1, 1], decoded.Path);
+        Assert.True(decoded.LogLikelihood < 0);
+        Assert.True(double.IsFinite(decoded.LogLikelihood));
+
+        var identical = PhylogeneticLikelihood.BalancedFourTaxonLogLikelihood([0, 0, 0, 0], 0.2);
+        var mixed = PhylogeneticLikelihood.BalancedFourTaxonLogLikelihood([0, 1, 2, 3], 0.2);
+        Assert.True(double.IsFinite(identical));
+        Assert.True(identical > mixed);
+    }
 }

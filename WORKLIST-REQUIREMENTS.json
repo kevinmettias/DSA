@@ -5351,8 +5351,16 @@
         {
           "id": "r4",
           "sourceText": "Extensions: gene finding is a hidden Markov model or stochastic context-free grammar — the automaton extended by emission/transition probabilities (automata + probability); the phylogenetic likelihood is a sum-product (message-passing) computation over a tree, the graphical-model/belief-propagation content.",
-          "status": "missing",
-          "notes": "Recorded objective capability; not yet implemented as a finite witness."
+          "status": "covered",
+          "notes": "Implemented finite Viterbi HMM decoding and Felsenstein-pruning phylogenetic likelihood over Jukes-Cantor branches.",
+          "evidence": [
+            "DSAExperimentation/Domain/Science/Biology/MathematicalBiology.cs"
+          ],
+          "symbol": "HiddenMarkov",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Science/Biology/MathematicalBiologyTests.cs"
+          ],
+          "testSymbol": "MathematicalBiologyTests"
         },
         {
           "id": "r5",
