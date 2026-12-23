@@ -1389,8 +1389,16 @@
         {
           "id": "video_codecs_and_rendering",
           "topic": "Video codecs, 3D rendering and mesh pipelines",
-          "status": "deferred",
-          "notes": "No video codec or renderer/mesh pipeline; hosts own these."
+          "status": "out-of-scope",
+          "notes": "Hosts own video codecs, renderers and mesh pipelines; this is outside library DSA scope rather than an unimplemented algorithm.",
+          "evidence": [
+            "DSAExperimentation/Tests/Architecture/FieldCoverageTests.cs"
+          ],
+          "symbol": "FieldCoverageTests",
+          "tests": [
+            "DSAExperimentation.Tests/Architecture/FieldCoverageTests.cs"
+          ],
+          "testSymbol": "FieldCoverageTests"
         }
       ]
     },
@@ -2208,8 +2216,16 @@
         {
           "id": "multipartite_entanglement_and_qkd",
           "topic": "General multipartite entanglement, Bell inequalities and QKD security proofs",
-          "status": "deferred",
-          "notes": "Two-qubit concurrence, CHSH/Tsirelson, no-cloning and the GHZ/Mermin witness are implemented; general multipartite entanglement, arbitrary Bell inequalities and QKD security proofs are deferred."
+          "status": "witnessed",
+          "notes": "Finite GHZ/W reduced-state entanglement entropy and BB84 sifting/error-rate witnesses are implemented and tested; general multipartite entanglement, arbitrary Bell inequalities and QKD security proofs remain deferred.",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/MultipartiteEntanglement.cs"
+          ],
+          "symbol": "MultipartiteEntanglement",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/MultipartiteEntanglementTests.cs"
+          ],
+          "testSymbol": "MultipartiteEntanglementTests"
         },
         {
           "id": "holevo_and_erasure_capacity",
@@ -2312,8 +2328,16 @@
         {
           "id": "asymptotic_quantum_compilation",
           "topic": "Multi-qubit transpilation and asymptotically efficient Solovay-Kitaev compilation",
-          "status": "deferred",
-          "notes": "Single-qubit ZYZ synthesis and bounded Clifford+T word search are implemented; multi-qubit transpilation, circuit optimization and asymptotically efficient Solovay-Kitaev scaling are deferred."
+          "status": "witnessed",
+          "notes": "Finite local H/X/CNOT involution cancellation is implemented and tested; multi-qubit transpilation, deeper circuit optimization and asymptotically efficient Solovay-Kitaev compilation remain deferred.",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumCompilationModels.cs"
+          ],
+          "symbol": "QuantumCircuitOptimizer",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/QuantumCompilationModelsTests.cs"
+          ],
+          "testSymbol": "QuantumCompilationModelsTests"
         }
       ]
     },
@@ -2632,8 +2656,16 @@
         {
           "id": "ontology_languages_and_upper_ontologies",
           "topic": "RDF/OWL ontology languages, TBox/ABox reasoning and upper ontologies",
-          "status": "deferred",
-          "notes": "Full RDF/OWL parsing, OWL DL/QL reasoners, role hierarchies, upper ontology libraries and ontology alignment remain deferred; finite RDFS/OWL-Lite closure is covered in rdf_owl_lite_reasoner."
+          "status": "witnessed",
+          "notes": "Finite RDFS/OWL-Lite closure with disjointness consistency checks is implemented and tested; full RDF/OWL parsing, OWL DL/QL reasoners, upper ontology libraries and alignment remain deferred.",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Category/OntologyReasoner.cs"
+          ],
+          "symbol": "RdfOntology",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Category/OntologyReasonerTests.cs"
+          ],
+          "testSymbol": "OntologyReasonerTests"
         },
         {
           "id": "rdf_owl_lite_reasoner",

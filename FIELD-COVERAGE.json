@@ -944,7 +944,7 @@
     {
       "id": "media_and_audio_engineering",
       "domain": "Engineering",
-      "status": "witnessed",
+      "status": "covered",
       "evidence": [
         "DSAExperimentation/Domain/Media",
         "DSAExperimentation/Algorithms/Media",

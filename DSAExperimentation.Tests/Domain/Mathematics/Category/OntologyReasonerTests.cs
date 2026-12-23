@@ -28,5 +28,19 @@ public sealed class OntologyReasonerTests
         Assert.True(ontology.Entails("carol", "knows", "alice"));
         Assert.True(ontology.Entails("fido", RdfOntology.Type, "Thing"));
         Assert.True(ontology.Entails("alice", RdfOntology.Type, "Person"));
+        Assert.True(ontology.IsConsistent());
+    }
+
+    [Fact]
+    public void RdfOntology_DetectsDisjointClassViolation()
+    {
+        var ontology = new RdfOntology();
+        ontology.Add("Animal", RdfOntology.DisjointWith, "Machine");
+        ontology.Add("Dog", RdfOntology.SubClassOf, "Animal");
+        ontology.Add("fido", RdfOntology.Type, "Dog");
+        Assert.True(ontology.IsConsistent());
+
+        ontology.Add("fido", RdfOntology.Type, "Machine");
+        Assert.False(ontology.IsConsistent());
     }
 }

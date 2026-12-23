@@ -27,6 +27,9 @@ public sealed class RdfOntology
     /// <summary>OWL inverse-property predicate.</summary>
     public const string InverseOf = "owl:inverseOf";
 
+    /// <summary>OWL class disjointness predicate.</summary>
+    public const string DisjointWith = "owl:disjointWith";
+
     private readonly HashSet<(string Subject, string Predicate, string Object)> _triples = [];
 
     /// <summary>Adds one RDF triple.</summary>
@@ -125,4 +128,49 @@ public sealed class RdfOntology
     /// <returns>True when the closure contains the triple.</returns>
     public bool Entails(string subject, string predicate, string obj) =>
         Closure().Contains((subject, predicate, obj));
+
+    /// <summary>Checks that no individual or class belongs to two disjoint classes.</summary>
+    /// <returns>True when the finite closure is consistent with disjointness axioms.</returns>
+    public bool IsConsistent()
+    {
+        var closure = Closure();
+        var disjointPairs = new HashSet<(string First, string Second)>();
+        foreach (var (first, second) in closure
+            .Where(triple => triple.Predicate == DisjointWith)
+            .Select(triple => (triple.Subject, triple.Object)))
+        {
+            disjointPairs.Add((first, second));
+            disjointPairs.Add((second, first));
+        }
+
+        foreach (var (subject, _, type) in closure.Where(triple => triple.Predicate == Type))
+        {
+            foreach (var (_, _, otherType) in closure.Where(triple =>
+                triple.Predicate == Type && triple.Subject == subject))
+            {
+                if (disjointPairs.Contains((type, otherType)))
+                {
+                    return false;
+                }
+            }
+        }
+
+        foreach (var classNode in closure.Where(triple => triple.Predicate == SubClassOf))
+        {
+            foreach (var superClass in closure.Where(triple =>
+                triple.Predicate == SubClassOf && triple.Subject == classNode.Subject))
+            {
+                foreach (var otherSuper in closure.Where(triple =>
+                    triple.Predicate == SubClassOf && triple.Subject == classNode.Subject))
+                {
+                    if (disjointPairs.Contains((superClass.Object, otherSuper.Object)))
+                    {
+                        return false;
+                    }
+                }
+            }
+        }
+
+        return true;
+    }
 }
