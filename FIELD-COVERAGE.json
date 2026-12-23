@@ -18,8 +18,8 @@
     },
     {
       "source": "XVPE residue — interval arithmetic, the Complex field, PRNGs, dimensional analysis, and fixed-point",
-      "status": "partial",
-      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 10 requirements — 9 covered, 1 witnessed, 0 partial, 0 deferred, 0 context, 1 open.",
+      "status": "implemented",
+      "notes": "All 10 worklist requirements are covered (10 covered, 0 context).",
       "evidence": [
         "DSAExperimentation/Domain/Mathematics/Relation/Intervals.cs",
         "DSAExperimentation/Domain/Mathematics/Algebra/Rings/Complex.cs",
@@ -256,7 +256,7 @@
     {
       "source": "Circuits and EDA — structural, not behavioral",
       "status": "partial",
-      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 15 requirements — 5 covered, 7 witnessed, 0 partial, 0 deferred, 1 context, 7 open.",
+      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 15 requirements — 9 covered, 3 witnessed, 0 partial, 0 deferred, 1 context, 3 open.",
       "evidence": [
         "DSAExperimentation/Domain/Computing/Circuits",
         "DSAExperimentation/Algorithms/EDA"
@@ -270,7 +270,7 @@
     {
       "source": "Conservative networks — one witness, not many fields",
       "status": "partial",
-      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 14 requirements — 7 covered, 2 witnessed, 0 partial, 1 deferred, 4 context, 3 open.",
+      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 14 requirements — 8 covered, 1 witnessed, 0 partial, 1 deferred, 4 context, 2 open.",
       "evidence": [
         "DSAExperimentation/Domain/Mathematics/Topology/ConservativeNetwork.cs"
       ],
@@ -299,8 +299,8 @@
     },
     {
       "source": "Program semantics — abstract interpretation and Hoare logic",
-      "status": "partial",
-      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 5 requirements — 3 covered, 2 witnessed, 0 partial, 0 deferred, 0 context, 2 open.",
+      "status": "implemented",
+      "notes": "All 5 worklist requirements are covered (5 covered, 0 context).",
       "evidence": [
         "DSAExperimentation/Domain/Mathematics/Relation/ProgramSemantics.cs"
       ],
@@ -313,7 +313,7 @@
     {
       "source": "Set theory — non-well-founded sets, bisimulation, and infinite combinatorics",
       "status": "partial",
-      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 7 requirements — 5 covered, 2 witnessed, 0 partial, 0 deferred, 0 context, 2 open.",
+      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 7 requirements — 6 covered, 1 witnessed, 0 partial, 0 deferred, 0 context, 1 open.",
       "evidence": [
         "DSAExperimentation/Domain/Mathematics/Relation/NonWellFoundedSets.cs"
       ],
@@ -456,7 +456,7 @@
     {
       "source": "Macroeconomics — the Solow model, OLG, the multiplier, and macro DP",
       "status": "partial",
-      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 11 requirements — 6 covered, 5 witnessed, 0 partial, 0 deferred, 0 context, 5 open.",
+      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 11 requirements — 10 covered, 1 witnessed, 0 partial, 0 deferred, 0 context, 1 open.",
       "evidence": [
         "DSAExperimentation/Domain/Mathematics/Relation/Preference/Macroeconomics.cs"
       ],
@@ -468,8 +468,8 @@
     },
     {
       "source": "Finance — the time value of money, the FTAP, the binomial model, and risk measures",
-      "status": "partial",
-      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 10 requirements — 8 covered, 2 witnessed, 0 partial, 0 deferred, 0 context, 2 open.",
+      "status": "implemented",
+      "notes": "All 10 worklist requirements are covered (10 covered, 0 context).",
       "evidence": [
         "DSAExperimentation/Domain/Mathematics/Measure/Finance.cs"
       ],
@@ -801,7 +801,7 @@
     {
       "id": "computer_engineering",
       "domain": "Engineering",
-      "status": "witnessed",
+      "status": "covered",
       "evidence": [
         "DSAExperimentation/Domain/Computing/Circuits",
         "DSAExperimentation/Algorithms/EDA",

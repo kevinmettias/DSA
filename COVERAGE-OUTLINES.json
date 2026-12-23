@@ -22,8 +22,8 @@
         {
           "id": "order_and_lattices",
           "topic": "Order theory, lattices and fixed points",
-          "status": "witnessed",
-          "notes": "Finite lattice and fixed-point laws are implemented; continuous domain theory is not.",
+          "status": "covered",
+          "notes": "Finite lattice, order-law and fixed-point witnesses are implemented and tested; continuous domain theory is tracked separately under continuous_real_and_functional_analysis.",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Relation/AscendingFixedPoint.cs",
             "DSAExperimentation/Domain/Mathematics/Relation/DescendingFixedPoint.cs"
@@ -797,8 +797,8 @@
         {
           "id": "digital_circuits_and_eda",
           "topic": "Digital circuits, adders, BDD, ATPG, placement and routing",
-          "status": "witnessed",
-          "notes": "Structural circuits and EDA algorithms are implemented; behavioral simulation is out of scope.",
+          "status": "covered",
+          "notes": "Structural circuits, adders, BDD, ATPG and EDA placement/routing/partitioning algorithms are implemented and tested; behavioral simulation is the separate out-of-scope item.",
           "evidence": [
             "DSAExperimentation/Domain/Computing/Circuits",
             "DSAExperimentation/Algorithms/EDA"
@@ -1181,8 +1181,8 @@
         {
           "id": "macroeconomic_models",
           "topic": "Solow, OLG, multiplier and macro DP",
-          "status": "witnessed",
-          "notes": "Finite macro model witnesses exist; numerical DSGE is deferred.",
+          "status": "covered",
+          "notes": "Solow growth, OLG saving, Keynesian multiplier and macro/Bellman fixed-point witnesses are implemented and tested; numerical DSGE is the separate deferred item.",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Relation/Preference/Macroeconomics.cs"
           ],
@@ -1220,8 +1220,8 @@
         {
           "id": "time_value_binomial_and_risk",
           "topic": "Time value, binomial pricing, FTAP and risk measures",
-          "status": "witnessed",
-          "notes": "Finite time-value/binomial/FTAP/risk witnesses exist; Black-Scholes stays modeled.",
+          "status": "covered",
+          "notes": "Time value, binomial pricing, FTAP/arbitrage and risk measures are implemented and tested; continuous-time stochastic finance is the separate deferred item.",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Measure/Finance.cs"
           ],

@@ -134,8 +134,8 @@
         {
           "id": "r012",
           "sourceText": "Re-evaluated in light of the full plan, five xvpe pieces the first pass under-valued now fit as lattice cells: interval arithmetic — the interval lattice with its inclusion-monotonicity law and fixed-point soundness, a U2/U9 witness (the validated root-finding stays numerical, W12)",
-          "status": "witnessed",
-          "notes": "Worklist requirement mapped to field/mathematics/order_and_lattices: Finite lattice and fixed-point laws are implemented; continuous domain theory is not.",
+          "status": "covered",
+          "notes": "Worklist requirement mapped to field/mathematics/order_and_lattices: Finite lattice, order-law and fixed-point witnesses are implemented and tested; continuous domain theory is tracked separately under continuous_real_and_functional_analysis.",
           "outlineRef": "field/mathematics/order_and_lattices",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Relation/AscendingFixedPoint.cs",
@@ -204,7 +204,7 @@
           "testSymbol": "FixedPointTests"
         }
       ],
-      "derivedStatus": "partial"
+      "derivedStatus": "implemented"
     },
     {
       "title": "Media — image and audio: color spaces, morphology, kernels, and the audio facts",
@@ -2001,8 +2001,8 @@
         {
           "id": "r149",
           "sourceText": "(3) EDA algorithms land beside existing machinery: floorplanning (slicing trees, sequence pairs, simulated annealing), placement (force-directed, quadratic, min-cut), routing (Lee's maze routing is grid BFS/`A*`, channel routing), partitioning (Kernighan–Lin / Fiduccia–Mattheyses is graph bisection = min-cut, W1), and Quine–McCluskey logic minimization reduces to exact cover.",
-          "status": "witnessed",
-          "notes": "Worklist requirement mapped to field/computer_engineering/digital_circuits_and_eda: Structural circuits and EDA algorithms are implemented; behavioral simulation is out of scope.",
+          "status": "covered",
+          "notes": "Worklist requirement mapped to field/computer_engineering/digital_circuits_and_eda: Structural circuits, adders, BDD, ATPG and EDA placement/routing/partitioning algorithms are implemented and tested; behavioral simulation is the separate out-of-scope item.",
           "outlineRef": "field/computer_engineering/digital_circuits_and_eda",
           "evidence": [
             "DSAExperimentation/Domain/Computing/Circuits",
@@ -2073,8 +2073,8 @@
         {
           "id": "r154",
           "sourceText": "Homes: `Domain/Computing/Circuits` for the facts, the circuit DAG in `DataStructures/Graphs`, `Algorithms/EDA` for the placement/routing/partitioning engines, and HLS as a lowering mechanism.",
-          "status": "witnessed",
-          "notes": "Worklist requirement mapped to field/computer_engineering/digital_circuits_and_eda: Structural circuits and EDA algorithms are implemented; behavioral simulation is out of scope.",
+          "status": "covered",
+          "notes": "Worklist requirement mapped to field/computer_engineering/digital_circuits_and_eda: Structural circuits, adders, BDD, ATPG and EDA placement/routing/partitioning algorithms are implemented and tested; behavioral simulation is the separate out-of-scope item.",
           "outlineRef": "field/computer_engineering/digital_circuits_and_eda",
           "evidence": [
             "DSAExperimentation/Domain/Computing/Circuits",
@@ -2089,8 +2089,8 @@
         {
           "id": "r155",
           "sourceText": "Verification: the BDD is the canonical Boolean-function DAG (over U2's algebra), with equivalence checking, bounded model checking, and ATPG as the SAT-based companions (W13)",
-          "status": "witnessed",
-          "notes": "Worklist requirement mapped to field/computer_engineering/digital_circuits_and_eda: Structural circuits and EDA algorithms are implemented; behavioral simulation is out of scope.",
+          "status": "covered",
+          "notes": "Worklist requirement mapped to field/computer_engineering/digital_circuits_and_eda: Structural circuits, adders, BDD, ATPG and EDA placement/routing/partitioning algorithms are implemented and tested; behavioral simulation is the separate out-of-scope item.",
           "outlineRef": "field/computer_engineering/digital_circuits_and_eda",
           "evidence": [
             "DSAExperimentation/Domain/Computing/Circuits",
@@ -2105,8 +2105,8 @@
         {
           "id": "r156",
           "sourceText": "ATPG's search is the D-algorithm/PODEM over the circuit DAG, with fault simulation, scan-chain DFT, and fault collapsing as its techniques.",
-          "status": "witnessed",
-          "notes": "Worklist requirement mapped to field/computer_engineering/digital_circuits_and_eda: Structural circuits and EDA algorithms are implemented; behavioral simulation is out of scope.",
+          "status": "covered",
+          "notes": "Worklist requirement mapped to field/computer_engineering/digital_circuits_and_eda: Structural circuits, adders, BDD, ATPG and EDA placement/routing/partitioning algorithms are implemented and tested; behavioral simulation is the separate out-of-scope item.",
           "outlineRef": "field/computer_engineering/digital_circuits_and_eda",
           "evidence": [
             "DSAExperimentation/Domain/Computing/Circuits",
@@ -2190,8 +2190,8 @@
         {
           "id": "r163",
           "sourceText": "The remaining disciplines are instances of already-recorded patterns, not new fields: finance (Black–Scholes is an SDE, Markowitz is quadratic programming, the binomial model a recombining lattice) over the probability/SDE/optimization content",
-          "status": "witnessed",
-          "notes": "Worklist requirement mapped to field/finance/time_value_binomial_and_risk: Finite time-value/binomial/FTAP/risk witnesses exist; Black-Scholes stays modeled.",
+          "status": "covered",
+          "notes": "Worklist requirement mapped to field/finance/time_value_binomial_and_risk: Time value, binomial pricing, FTAP/arbitrage and risk measures are implemented and tested; continuous-time stochastic finance is the separate deferred item.",
           "outlineRef": "field/finance/time_value_binomial_and_risk",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Measure/Finance.cs"
@@ -2544,8 +2544,8 @@
         {
           "id": "r188",
           "sourceText": "Formal semantics maps onto the lattice point-for-point: denotational semantics is the fixed-point reading (U9's least fixed points, the DCPO law named in \"Types and categories\"), operational semantics is β-reduction (the recorded λ-calculus), categorical semantics is Curry–Howard–Lambek (U3), and game semantics is `GameTheory`.",
-          "status": "witnessed",
-          "notes": "Worklist requirement mapped to field/mathematics/order_and_lattices: Finite lattice and fixed-point laws are implemented; continuous domain theory is not.",
+          "status": "covered",
+          "notes": "Worklist requirement mapped to field/mathematics/order_and_lattices: Finite lattice, order-law and fixed-point witnesses are implemented and tested; continuous domain theory is tracked separately under continuous_real_and_functional_analysis.",
           "outlineRef": "field/mathematics/order_and_lattices",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Relation/AscendingFixedPoint.cs",
@@ -2560,8 +2560,8 @@
         {
           "id": "r189",
           "sourceText": "The two genuinely-new threads: abstract interpretation — it *is* a Galois connection (U8's `IGaloisConnection`) between a concrete and an abstract lattice, and a static analysis is the least fixed point (U9) of transfer functions over the abstract lattice, \"Galois connection + fixed point\" composed",
-          "status": "witnessed",
-          "notes": "Worklist requirement mapped to field/mathematics/order_and_lattices: Finite lattice and fixed-point laws are implemented; continuous domain theory is not.",
+          "status": "covered",
+          "notes": "Worklist requirement mapped to field/mathematics/order_and_lattices: Finite lattice, order-law and fixed-point witnesses are implemented and tested; continuous domain theory is tracked separately under continuous_real_and_functional_analysis.",
           "outlineRef": "field/mathematics/order_and_lattices",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Relation/AscendingFixedPoint.cs",
@@ -2604,7 +2604,7 @@
           "testSymbol": "ContextFreeParsingTests"
         }
       ],
-      "derivedStatus": "partial"
+      "derivedStatus": "implemented"
     },
     {
       "title": "Set theory — non-well-founded sets, bisimulation, and infinite combinatorics",
@@ -2674,8 +2674,8 @@
         {
           "id": "r196",
           "sourceText": "The genuine additions: non-well-founded set theory (AFA) — a set is a graph and equality is bisimulation, with the universe V the greatest fixed point of `x ↦ P(x)` (the well-founded universe its least)",
-          "status": "witnessed",
-          "notes": "Worklist requirement mapped to field/mathematics/order_and_lattices: Finite lattice and fixed-point laws are implemented; continuous domain theory is not.",
+          "status": "covered",
+          "notes": "Worklist requirement mapped to field/mathematics/order_and_lattices: Finite lattice, order-law and fixed-point witnesses are implemented and tested; continuous domain theory is tracked separately under continuous_real_and_functional_analysis.",
           "outlineRef": "field/mathematics/order_and_lattices",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Relation/AscendingFixedPoint.cs",
@@ -4057,8 +4057,8 @@
         {
           "id": "r288",
           "sourceText": "OLG",
-          "status": "witnessed",
-          "notes": "Worklist requirement mapped to field/economics/macroeconomic_models: Finite macro model witnesses exist; numerical DSGE is deferred.",
+          "status": "covered",
+          "notes": "Worklist requirement mapped to field/economics/macroeconomic_models: Solow growth, OLG saving, Keynesian multiplier and macro/Bellman fixed-point witnesses are implemented and tested; numerical DSGE is the separate deferred item.",
           "outlineRef": "field/economics/macroeconomic_models",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Relation/Preference/Macroeconomics.cs"
@@ -4072,8 +4072,8 @@
         {
           "id": "r289",
           "sourceText": "the multiplier",
-          "status": "witnessed",
-          "notes": "Worklist requirement mapped to field/economics/macroeconomic_models: Finite macro model witnesses exist; numerical DSGE is deferred.",
+          "status": "covered",
+          "notes": "Worklist requirement mapped to field/economics/macroeconomic_models: Solow growth, OLG saving, Keynesian multiplier and macro/Bellman fixed-point witnesses are implemented and tested; numerical DSGE is the separate deferred item.",
           "outlineRef": "field/economics/macroeconomic_models",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Relation/Preference/Macroeconomics.cs"
@@ -4087,8 +4087,8 @@
         {
           "id": "r290",
           "sourceText": "macro DP",
-          "status": "witnessed",
-          "notes": "Worklist requirement mapped to field/economics/macroeconomic_models: Finite macro model witnesses exist; numerical DSGE is deferred.",
+          "status": "covered",
+          "notes": "Worklist requirement mapped to field/economics/macroeconomic_models: Solow growth, OLG saving, Keynesian multiplier and macro/Bellman fixed-point witnesses are implemented and tested; numerical DSGE is the separate deferred item.",
           "outlineRef": "field/economics/macroeconomic_models",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Relation/Preference/Macroeconomics.cs"
@@ -4146,8 +4146,8 @@
         {
           "id": "r294",
           "sourceText": "the Keynesian multiplier — Y = C + I + G with C = cY, a system of linear equations",
-          "status": "witnessed",
-          "notes": "Worklist requirement mapped to field/economics/macroeconomic_models: Finite macro model witnesses exist; numerical DSGE is deferred.",
+          "status": "covered",
+          "notes": "Worklist requirement mapped to field/economics/macroeconomic_models: Solow growth, OLG saving, Keynesian multiplier and macro/Bellman fixed-point witnesses are implemented and tested; numerical DSGE is the separate deferred item.",
           "outlineRef": "field/economics/macroeconomic_models",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Relation/Preference/Macroeconomics.cs"
@@ -4224,8 +4224,8 @@
         {
           "id": "r299",
           "sourceText": "the FTAP",
-          "status": "witnessed",
-          "notes": "Worklist requirement mapped to field/finance/time_value_binomial_and_risk: Finite time-value/binomial/FTAP/risk witnesses exist; Black-Scholes stays modeled.",
+          "status": "covered",
+          "notes": "Worklist requirement mapped to field/finance/time_value_binomial_and_risk: Time value, binomial pricing, FTAP/arbitrage and risk measures are implemented and tested; continuous-time stochastic finance is the separate deferred item.",
           "outlineRef": "field/finance/time_value_binomial_and_risk",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Measure/Finance.cs"
@@ -4337,8 +4337,8 @@
         {
           "id": "r307",
           "sourceText": "Black–Scholes stays on U49's SDE side, and Markowitz needs quadratic optimization.",
-          "status": "witnessed",
-          "notes": "Worklist requirement mapped to field/finance/time_value_binomial_and_risk: Finite time-value/binomial/FTAP/risk witnesses exist; Black-Scholes stays modeled.",
+          "status": "covered",
+          "notes": "Worklist requirement mapped to field/finance/time_value_binomial_and_risk: Time value, binomial pricing, FTAP/arbitrage and risk measures are implemented and tested; continuous-time stochastic finance is the separate deferred item.",
           "outlineRef": "field/finance/time_value_binomial_and_risk",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Measure/Finance.cs"
@@ -4350,7 +4350,7 @@
           "testSymbol": "FinanceAndDecisionTests"
         }
       ],
-      "derivedStatus": "partial"
+      "derivedStatus": "implemented"
     },
     {
       "title": "Game theory — the Shapley value, surreal numbers, and replicator dynamics",
