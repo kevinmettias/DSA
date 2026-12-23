@@ -28,6 +28,10 @@ public sealed class PartizanAndReplicatorTests
     }
 
     [Fact]
+    public void RepeatedGame_DiscountsPeriodPayoffs() =>
+        Assert.Equal(1.0 + 0.5 + 0.25, RepeatedGame.DiscountedPayoff([1.0, 1.0, 1.0], 0.5), 12);
+
+    [Fact]
     public void CooperativeCore_AdmitsOnlyCoalitionProofAllocations()
     {
         double[] value = [0.0, 1.0, 1.0, 2.0];

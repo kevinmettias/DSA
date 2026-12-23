@@ -154,6 +154,33 @@ public readonly record struct SurrealNumber(long Numerator, int DenominatorExpon
         ((Int128)Numerator << other.DenominatorExponent).CompareTo((Int128)other.Numerator << DenominatorExponent);
 }
 
+/// <summary>Discounted payoffs in a repeated game.</summary>
+public static class RepeatedGame
+{
+    /// <summary>The finite-horizon discounted payoff sum δ^t u_t.</summary>
+    /// <param name="periodPayoffs">The payoff of each period.</param>
+    /// <param name="discountFactor">The discount factor in [0, 1).</param>
+    /// <returns>The discounted payoff.</returns>
+    public static double DiscountedPayoff(IReadOnlyList<double> periodPayoffs, double discountFactor)
+    {
+        ArgumentNullException.ThrowIfNull(periodPayoffs);
+        if (discountFactor < 0.0 || discountFactor >= 1.0)
+        {
+            throw new ArgumentOutOfRangeException(nameof(discountFactor));
+        }
+
+        var total = 0.0;
+        var weight = 1.0;
+        foreach (var payoff in periodPayoffs)
+        {
+            total += weight * payoff;
+            weight *= discountFactor;
+        }
+
+        return total;
+    }
+}
+
 /// <summary>Replicator dynamics for an evolutionary game with a payoff matrix.</summary>
 public static class ReplicatorDynamics
 {

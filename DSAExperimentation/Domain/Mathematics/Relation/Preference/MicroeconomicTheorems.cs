@@ -157,6 +157,66 @@ public static class RevealedPreference
 
         return true;
     }
+
+    /// <summary>Checks the strong axiom of revealed preference: the revealed relation has no cycle.</summary>
+    /// <param name="observations">The observed budget/choice pairs.</param>
+    /// <returns>True when the direct revealed-preference relation is acyclic.</returns>
+    public static bool SatisfiesSarp(IReadOnlyList<Observation> observations)
+    {
+        ArgumentNullException.ThrowIfNull(observations);
+        var edges = new Dictionary<int, HashSet<int>>();
+
+        foreach (var observation in observations)
+        {
+            if (!edges.TryGetValue(observation.Choice, out var targets))
+            {
+                targets = [];
+                edges[observation.Choice] = targets;
+            }
+
+            foreach (var alternative in observation.Budget)
+            {
+                if (alternative != observation.Choice)
+                {
+                    targets.Add(alternative);
+                }
+            }
+        }
+
+        foreach (var start in edges.Keys)
+        {
+            var visited = new HashSet<int>();
+            if (ReachesCycle(edges, start, start, visited))
+            {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    private static bool ReachesCycle(Dictionary<int, HashSet<int>> edges, int current, int target, HashSet<int> visited)
+    {
+        if (!edges.TryGetValue(current, out var targets))
+        {
+            return false;
+        }
+
+        foreach (var next in targets)
+        {
+            if (next == target)
+            {
+                return true;
+            }
+
+            if (visited.Add(next) && ReachesCycle(edges, next, target, visited))
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
 }
 
 /// <summary>Documented microeconomic theorems.</summary>

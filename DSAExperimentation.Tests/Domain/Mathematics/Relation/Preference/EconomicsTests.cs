@@ -32,6 +32,17 @@ public sealed class EconomicsTests
             new RevealedPreference.Observation(new HashSet<int> { 0, 1 }, 0),
             new RevealedPreference.Observation(new HashSet<int> { 1, 2 }, 1),
         ]));
+        Assert.False(RevealedPreference.SatisfiesSarp(
+        [
+            new RevealedPreference.Observation(new HashSet<int> { 0, 1 }, 0),
+            new RevealedPreference.Observation(new HashSet<int> { 1, 2 }, 1),
+            new RevealedPreference.Observation(new HashSet<int> { 0, 2 }, 2),
+        ]));
+        Assert.True(RevealedPreference.SatisfiesSarp(
+        [
+            new RevealedPreference.Observation(new HashSet<int> { 0, 1 }, 0),
+            new RevealedPreference.Observation(new HashSet<int> { 1, 2 }, 1),
+        ]));
     }
 
     [Fact]
