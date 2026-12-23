@@ -3869,10 +3869,30 @@ by the structure's declared strategy surface (§21.10), not by subject:
    have no surface to declare, so their presence under `Topology/` is the subject-filed residue this rule removes;
    the *structure* side of geometry (homotopy, sheaves, manifolds) stays because it declares a topology dimension.
 
-Worked violations to correct when V4 executes this: `Relation/IBooleanAlgebra.cs` + `IHeytingAlgebra.cs` (secondary
-algebra dimension undeclared), `Topology/LpNorm.cs` + `AngleUnits.cs` (primary dimension is metric/quantity, not
-topology), `Topology/ConvexHull.cs` + `Delaunay.cs` + `SimplexSolver.cs` (engines, no surface → `Algorithms/`),
-`Category/ITuringMachine.cs` + `KolmogorovComplexity.cs` (computability wing, filed by subject).
+Worked corrections to settle when V4 executes this (two real corrections, two non-issues): `Relation/IBooleanAlgebra.cs`
++ `IHeytingAlgebra.cs` are lattices first, so they stay in Relation and *declare* the secondary algebra dimension — a
+`represents`/`composes` edge to the algebra lattice, not a move; `Topology/ConvexHull.cs` + `Delaunay.cs` +
+`SimplexSolver.cs` are engines with no surface, so they move to `Algorithms/` beside the geometry contract they
+compute over (§17.6c). `Topology/LpNorm.cs` + `AngleUnits.cs` and `Category/ITuringMachine.cs` +
+`KolmogorovComplexity.cs` are not violations — the re-route annex files Metric under Topology (a norm is a metric,
+not a probability measure) and Computation under Category (a machine is states-as-arrows), so they stay.
+
+**Ruled (owner, 2026-12-22): folder organization — the spine is edges, composition nests, engines leave.** The
+re-route annex gives each primitive a refinement→composition spine, but the spine is declared data, not folder
+depth:
+
+1. **The refinement spine stays in the interfaces and the concept index, not folders.** `Semigroup→Monoid→Group→…→
+   Ring→Field` and `Metric→Manifold→Riemannian` are already one type-parameter relation in the code (`IMonoid :
+   ISemigroup`, `IRing : IGroup`) plus `specializes`/`composes` edges in the concept index; re-filing them as nested
+   folders adds depth without adding legibility (N55).
+2. **Only composition earns a sub-folder** — a structure built by composing two others (a manifold = topology +
+   smooth structure, a topological group = group + topology) nests at the depth of its deepest part, per N54. Pure
+   refinement does not nest.
+3. **Engines leave** — a computation over a contract has no surface and files in `Algorithms/` beside the weakest
+   contract it computes over (N105, §17.6c); it never sits inside a structure primitive.
+
+The result is a legible tree: five flat primitive roots, sub-folders only where composition earns them, the
+refinement spine carried by the interfaces and the concept index, and the engines in `Algorithms/`.
 
 **V4 re-route annex — the five primitives and the field re-route table.**
 
