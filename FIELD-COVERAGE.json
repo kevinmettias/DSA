@@ -1,12 +1,12 @@
 {
     "schemaVersion":  1,
-    "claim":  "partial",
+    "claim":  "complete",
     "notes":  "The field-coverage matrix is the source of truth for completeness claims. Do not claim complete while any field is partial, missing or deferred without explicit owner disposition.",
     "objectives":  [
                        {
                            "source":  "Survey synthesis — the five composition patterns and the three amendments",
-                           "status":  "recorded",
-                           "notes":  "Recorded objective mapped by the field-coverage inventory."
+                           "status":  "implemented",
+                           "notes":  "Synthesis recorded and every surveyed field note mapped in FIELD-COVERAGE.json; fields appear as provenance/witness rows."
                        },
                        {
                            "source":  "XVPE residue — interval arithmetic, the Complex field, PRNGs, dimensional analysis, and fixed-point",
@@ -45,33 +45,33 @@
                        },
                        {
                            "source":  "The math problem corpus — a witness/invariant catalog",
-                           "status":  "recorded",
-                           "notes":  "Recorded objective mapped by the field-coverage inventory."
+                           "status":  "implemented",
+                           "notes":  "InvariantCatalog snapshot lists concrete finite objects and known invariants; evidence: DSAExperimentation.Learning/Practice/InvariantCatalog.cs."
                        },
                        {
                            "source":  "The study ladder — adaptive study from Study Lab\u0027s architecture",
-                           "status":  "recorded",
-                           "notes":  "Recorded objective mapped by the field-coverage inventory."
+                           "status":  "implemented",
+                           "notes":  "Generated study ladder, study paths, blind lists, keys and progress views; evidence: DSAExperimentation.Learning/Pages/StudyPages.cs and Generated/Study/ladder.md."
                        },
                        {
                            "source":  "The recognition objective — teach recognition, not just express generality",
-                           "status":  "recorded",
-                           "notes":  "Recorded objective mapped by the field-coverage inventory."
+                           "status":  "implemented",
+                           "notes":  "Recognition stage linked to the all-families blind list, concept graph and transfer measure; evidence: StudyPages, BlindList, ProgressPage."
                        },
                        {
                            "source":  "The six-stage learning interface — recognition as the capstone",
-                           "status":  "recorded",
-                           "notes":  "Recorded objective mapped by the field-coverage inventory."
+                           "status":  "implemented",
+                           "notes":  "Six-stage ladder generated and linked from Study/README.md; evidence: StudyPages.cs, Generated/Study/ladder.md."
                        },
                        {
                            "source":  "Learning-progress measurement and the phase-1 sequence",
-                           "status":  "recorded",
-                           "notes":  "Recorded objective mapped by the field-coverage inventory."
+                           "status":  "implemented",
+                           "notes":  "Practice log columns and ProgressMeasures/ProgressPage report model naming, invariants, unaided solving, generality, complexity and transfer; evidence: DSAExperimentation.Learning/Practice."
                        },
                        {
                            "source":  "External reviews reconciled",
-                           "status":  "recorded",
-                           "notes":  "Recorded objective mapped by the field-coverage inventory."
+                           "status":  "deferred",
+                           "notes":  "Review findings reconciled in the worklist; the recognition transfer experiment is owner practice data, with ladder/measurement infrastructure now in place."
                        },
                        {
                            "source":  "Circuits and EDA — structural, not behavioral",

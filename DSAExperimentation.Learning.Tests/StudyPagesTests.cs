@@ -28,7 +28,7 @@ public sealed partial class StudyPagesTests
     {
         var definitions = FamilySet.All();
 
-        Assert.Equal(definitions.Count * 3 + 4, StudyPageSet.Pages.Count);
+        Assert.Equal(definitions.Count * 3 + 5, StudyPageSet.Pages.Count);
         Assert.All(definitions, definition =>
         {
             Assert.Contains(StudyPageSet.Pages, page => page.RelativePath == StudyPages.PathPagePath(definition.Family));
@@ -43,6 +43,7 @@ public sealed partial class StudyPagesTests
         Assert.Contains(StudyPageSet.Pages, page => page.RelativePath == StudyPages.AllBlindPagePath);
         Assert.Contains(StudyPageSet.Pages, page => page.RelativePath == StudyPages.AllBlindKeyPath);
         Assert.Contains(StudyPageSet.Pages, page => page.RelativePath == StudyPages.ProgressPath);
+        Assert.Contains(StudyPageSet.Pages, page => page.RelativePath == StudyPages.LadderPath);
     }
 
     [Fact]

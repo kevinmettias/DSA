@@ -16,6 +16,10 @@ up.
 - Blind problem solving - the problems without their labels: [the all-families list](blind-all.md), and each family's list below.
 - Standalone reconstruction, generalization exercise and transfer assessment - recorded in the owner's practice log and summarized on [the progress page](progress.md).
 
+## Six-stage learning ladder
+
+- [the ladder](ladder.md) maps the six stages from general structure to unseen-problem recognition onto the generated study artifacts.
+
 ## Families
 
 - [Frontier exploration](path-frontier-exploration.md) - [blind](blind-frontier-exploration.md), [key](blind-frontier-exploration-key.md)

@@ -28,6 +28,8 @@ internal static class StudyPages
 
     internal static string ReadmePath => Path.Combine(StudyDirectory, ReadmeFileName);
 
+    internal static string LadderPath => Path.Combine(StudyDirectory, "ladder.md");
+
 
     internal static string AllBlindPagePath => Path.Combine(StudyDirectory, $"blind-{AllLabel}.md");
 
@@ -53,6 +55,7 @@ internal static class StudyPages
         pages.Add(new GeneratedPage(AllBlindPagePath, allList.Render(RefreshCommand)));
         pages.Add(new GeneratedPage(AllBlindKeyPath, allList.RenderKey(RefreshCommand)));
         pages.Add(new GeneratedPage(ProgressPath, ProgressPage.Render(root, RefreshCommand)));
+        pages.Add(new GeneratedPage(LadderPath, RenderLadder()));
         pages.Add(new GeneratedPage(ReadmePath, RenderReadme(definitions)));
 
         return pages;
@@ -169,6 +172,10 @@ internal static class StudyPages
         AppendMode(text, "Standalone reconstruction, generalization exercise and transfer assessment", "recorded in the owner's practice log and summarized on [the progress page](progress.md).");
         text.Append(LearningConstants.LineFeed);
 
+        text.Append("## Six-stage learning ladder").Append(LearningConstants.LineFeed).Append(LearningConstants.LineFeed);
+        text.Append("- [the ladder](ladder.md) maps the six stages from general structure to unseen-problem recognition onto the generated study artifacts.")
+            .Append(LearningConstants.LineFeed).Append(LearningConstants.LineFeed);
+
         text.Append("## Families").Append(LearningConstants.LineFeed).Append(LearningConstants.LineFeed);
 
         foreach (var definition in definitions)
@@ -184,6 +191,25 @@ internal static class StudyPages
 
     private static void AppendMode(StringBuilder text, string mode, string artifact) =>
         text.Append("- ").Append(mode).Append(" - ").Append(artifact).Append(LearningConstants.LineFeed);
+
+    // The six-stage learning interface: each stage points at the generated artifact that serves it,
+    // from concept understanding and derivation through reconstruction and unseen-problem transfer.
+    private static string RenderLadder()
+    {
+        var text = new StringBuilder();
+        text.Append("# Learning ladder").Append(LearningConstants.LineFeed).Append(LearningConstants.LineFeed);
+        GeneratedNote.Append(text, RefreshCommand);
+        text.Append("The six-stage interface moves from general structure to recognition on unseen problems.")
+            .Append(LearningConstants.LineFeed).Append(LearningConstants.LineFeed);
+
+        AppendMode(text, "01 Understand the general structure", "[the concept index](../README.md), each concept page and [the study paths](path-boundary-maintenance.md).");
+        AppendMode(text, "02 Derive the algorithm", "the concept's authored derivation and its [specializations](../Specializations/README.md).");
+        AppendMode(text, "03 Explore the variation space", "each concept's variations and [the concept graph](../Relationships/README.md).");
+        AppendMode(text, "04 Compare problem reductions", "[the problem index](../Problems/README.md) and [the all-families key](blind-all-key.md).");
+        AppendMode(text, "05 Implement without the library", "the owner's practice log and [the progress page](progress.md) (standalone reconstruction and generalization).");
+        AppendMode(text, "06 Solve unseen, unclassified problems", "[the all-families blind list](blind-all.md) and the transfer measure on [the progress page](progress.md).");
+        return text.ToString();
+    }
 
     // The family's path page as linked from the generated root (the concept README sits beside the
     // Study folder), so the README cannot spell a path the writer does not use.
