@@ -1,4 +1,4 @@
-﻿{
+{
   "schemaVersion": 2,
   "notes": "Canonical per-field and per-subject outlines. Every outline item needs an explicit disposition. covered/witnessed items are verified against a concrete public symbol in the evidence path and a named test symbol in the test file. deferred/partial/missing are open gaps; out-of-scope needs an explicit note. Do not add a hand-remembered subfield list: extend this outline and disposition every item.",
   "fields": {
@@ -452,13 +452,15 @@
           "status": "witnessed",
           "notes": "Deterministic Monte Carlo mean/standard-error estimation and finite-state Metropolis-Hastings sampling exist; MCMC diagnostics, continuous targets and convergence theory are deferred.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Measure/MonteCarlo.cs"
+            "DSAExperimentation/Domain/Mathematics/Measure/SampleMeanEstimator.cs",
+            "DSAExperimentation/Domain/Mathematics/Measure/MetropolisHastings.cs"
           ],
-          "symbol": "MonteCarlo",
+          "symbol": "SampleMeanEstimator",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Measure/MonteCarloTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Measure/SampleMeanEstimatorTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Measure/MetropolisHastingsTests.cs"
           ],
-          "testSymbol": "MonteCarloTests"
+          "testSymbol": "SampleMeanEstimatorTests"
         }
       ]
     },
@@ -2899,15 +2901,13 @@
           "status": "witnessed",
           "notes": "Finite hypothesis-class identification and mind-change count plus Gold candidate elimination/L* DFA learning; general EX/BC inference criteria are deferred.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Measure/ComputationalEpistemology.cs",
-            "DSAExperimentation/Algorithms/Automata/DfaLearning.cs"
+            "DSAExperimentation/Domain/Mathematics/Measure/FiniteIdentification.cs"
           ],
           "symbol": "FiniteIdentification",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Measure/ComputationalEpistemologyTests.cs",
-            "DSAExperimentation.Tests/Algorithms/Automata/DfaLearningTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Measure/FiniteIdentificationTests.cs"
           ],
-          "testSymbol": "ComputationalEpistemologyTests"
+          "testSymbol": "FiniteIdentificationTests"
         },
         {
           "id": "mind_change_and_no_free_lunch",
@@ -2915,13 +2915,13 @@
           "status": "covered",
           "notes": "Uniform-average accuracy over all binary labelings is one half for any deterministic learner; finite mind-change accounting is tested.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Measure/ComputationalEpistemology.cs"
+            "DSAExperimentation/Domain/Mathematics/Measure/NoFreeLunch.cs"
           ],
           "symbol": "NoFreeLunch",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Measure/ComputationalEpistemologyTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Measure/NoFreeLunchTests.cs"
           ],
-          "testSymbol": "ComputationalEpistemologyTests"
+          "testSymbol": "NoFreeLunchTests"
         },
         {
           "id": "algorithmic_learning_theory",
@@ -2949,9 +2949,9 @@
           ],
           "symbol": "FiniteUniversalSemimeasure",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Measure/ComputationalEpistemologyTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Measure/SolomonoffPredictionTests.cs"
           ],
-          "testSymbol": "ComputationalEpistemologyTests"
+          "testSymbol": "SolomonoffPredictionTests"
         },
         {
           "id": "recursive_inductive_inference_criteria",
@@ -2963,9 +2963,9 @@
           ],
           "symbol": "InductiveInferenceCriteria",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Measure/ComputationalEpistemologyTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Measure/InductiveInferenceTests.cs"
           ],
-          "testSymbol": "ComputationalEpistemologyTests"
+          "testSymbol": "InductiveInferenceTests"
         },
         {
           "id": "finite_solomonoff_prediction",
@@ -2976,9 +2976,9 @@
           ],
           "symbol": "FiniteSolomonoffPredictor",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Measure/ComputationalEpistemologyTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Measure/SolomonoffPredictionTests.cs"
           ],
-          "testSymbol": "ComputationalEpistemologyTests",
+          "testSymbol": "SolomonoffPredictionTests",
           "notes": "Finite weighted periodic-program mixture with posterior next-bit prediction is implemented and tested; universal/limit algorithmic probability remains deferred."
         }
       ]
