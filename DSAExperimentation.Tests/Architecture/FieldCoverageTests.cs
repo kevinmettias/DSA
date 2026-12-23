@@ -3,9 +3,10 @@ using System.Text.RegularExpressions;
 
 namespace DSAExperimentation.Tests.Architecture;
 
-// The field-coverage guard: recorded worklist objectives and the canonical field taxonomy must all
-// be present in FIELD-COVERAGE.json, every implemented/partial claim must name existing evidence,
-// and the inventory's claim may only be complete when no open field or objective remains.
+// The field-coverage guard: recorded worklist objectives, the canonical field taxonomy and the
+// checked-in canonical outlines must stay aligned; implemented claims need concrete source and
+// test symbols; the outline is audited from the outline into the repository; and a complete claim
+// is rejected while any open field, objective, candidate or outline item remains.
 public sealed class FieldCoverageTests
 {
     private static readonly string[] RequiredFields =
@@ -19,18 +20,26 @@ public sealed class FieldCoverageTests
         "economics", "finance", "game_theory", "decision_theory",
     ];
 
+    private static readonly string[] RequiredSubjects =
+        ["signal", "communication", "control", "learning_theory"];
+
     private static readonly HashSet<string> FieldStatuses =
-        new(["implemented", "partial", "missing", "deferred", "out-of-scope"], StringComparer.Ordinal);
+        new(["covered", "witnessed", "partial", "missing", "deferred", "out-of-scope"], StringComparer.Ordinal);
 
     private static readonly HashSet<string> ObjectiveStatuses =
         new(["implemented", "partial", "recorded", "deferred"], StringComparer.Ordinal);
+
+    private static readonly HashSet<string> OutlineStatuses =
+        new(["covered", "witnessed", "partial", "missing", "deferred", "out-of-scope"], StringComparer.Ordinal);
+
+    private const string GenericObjectiveNote = "Recorded objective mapped by the field-coverage inventory.";
 
     [Fact]
     public void EveryRecordedWorklistObjective_IsMappedInTheCoverageInventory()
     {
         var root = RepositoryFiles.Root();
         var recorded = RecordedObjectives(root);
-        var objectives = Json(root).RootElement.GetProperty("objectives").EnumerateArray().ToList();
+        var objectives = Json(root, "FIELD-COVERAGE.json").RootElement.GetProperty("objectives").EnumerateArray().ToList();
 
         var sources = objectives
             .Select(item => item.GetProperty("source").GetString() ?? string.Empty)
@@ -44,72 +53,146 @@ public sealed class FieldCoverageTests
 
         foreach (var source in sources)
         {
-            Assert.True(recorded.Contains(source, StringComparer.Ordinal), $"Coverage maps an unknown objective: {source}");
+            Assert.True(recorded.Contains(source), $"Coverage maps an unknown objective: {source}");
         }
 
         foreach (var objective in objectives)
         {
+            var source = objective.GetProperty("source").GetString() ?? "(unnamed)";
             var status = objective.GetProperty("status").GetString() ?? string.Empty;
             Assert.Contains(status, ObjectiveStatuses);
-            var notes = objective.GetProperty("notes").GetString();
-            Assert.False(string.IsNullOrWhiteSpace(notes));
-            if (status is "partial" or "recorded")
+            var notes = objective.GetProperty("notes").GetString() ?? string.Empty;
+            Assert.False(string.IsNullOrWhiteSpace(notes), $"{source}: missing notes");
+            Assert.NotEqual(GenericObjectiveNote, notes.Trim());
+            if (status is "implemented" or "partial")
             {
-                Assert.False(string.IsNullOrWhiteSpace(notes));
+                ValidateEvidenceAndTests(root, objective, $"objective '{source}'");
             }
         }
     }
 
     [Fact]
-    public void PhysicsSubfields_AreAllImplementedWithEvidenceAndTheMissAuditIsRecorded()
+    public void RequiredFields_AreAllInventoriedWithHonestEvidenceAndClaimConsistency()
     {
         var root = RepositoryFiles.Root();
-        var document = Json(root).RootElement;
-        var subfields = document.GetProperty("physicsSubfields").EnumerateArray().ToList();
-        var ids = subfields.Select(item => item.GetProperty("id").GetString() ?? string.Empty).ToList();
-        string[] required =
-        [
-            "quantum_mechanics", "quantum_information", "quantum_computing", "electromagnetism",
-            "special_relativity", "general_relativity", "standard_model", "optics",
-            "thermodynamics", "waves", "classical_mechanics", "solid_state",
-        ];
+        var document = Json(root, "FIELD-COVERAGE.json").RootElement;
+        var fields = document.GetProperty("fields").EnumerateArray().ToList();
+        var ids = fields.Select(item => item.GetProperty("id").GetString() ?? string.Empty).ToList();
 
         Assert.Equal(ids.Count, ids.Distinct(StringComparer.Ordinal).Count());
-        foreach (var requiredId in required)
+        foreach (var required in RequiredFields)
         {
-            Assert.Contains(requiredId, ids);
+            Assert.Contains(required, ids);
         }
 
-        foreach (var subfield in subfields)
+        foreach (var field in fields)
         {
-            var id = subfield.GetProperty("id").GetString();
-            var status = subfield.GetProperty("status").GetString() ?? string.Empty;
-            Assert.Equal("implemented", status);
-            var evidence = subfield.GetProperty("evidence").EnumerateArray().Select(item => item.GetString()).ToList();
+            var id = field.GetProperty("id").GetString() ?? "(unnamed)";
+            var status = field.GetProperty("status").GetString() ?? string.Empty;
+            Assert.Contains(status, FieldStatuses);
+            var notes = field.GetProperty("notes").GetString() ?? string.Empty;
+            Assert.False(string.IsNullOrWhiteSpace(notes), $"{id}: missing notes");
+
+            var evidence = field.GetProperty("evidence").EnumerateArray().Select(item => item.GetString() ?? string.Empty).ToList();
+            var tests = field.GetProperty("tests").EnumerateArray().Select(item => item.GetString() ?? string.Empty).ToList();
             Assert.NotEmpty(evidence);
-            foreach (var path in evidence)
+            Assert.NotEmpty(tests);
+            foreach (var path in evidence.Concat(tests))
             {
                 Assert.True(
-                    path is not null && (File.Exists(Path.Combine(root, path)) || Directory.Exists(Path.Combine(root, path))),
-                    $"{id}: physics subfield evidence does not exist: {path}");
+                    File.Exists(Path.Combine(root, path)) || Directory.Exists(Path.Combine(root, path)),
+                    $"{id}: field evidence does not exist: {path}");
             }
         }
 
-        var audit = document.GetProperty("missedGapsAudit").EnumerateArray().ToList();
-        Assert.NotEmpty(audit);
-        Assert.All(audit, item =>
+        var claim = document.GetProperty("claim").GetString();
+        Assert.Contains(claim, new[] { "complete", "partial" });
+        var hasOpenField = fields.Any(field => field.GetProperty("status").GetString() != "covered");
+        var hasOpenObjective = document.GetProperty("objectives").EnumerateArray()
+            .Any(objective => objective.GetProperty("status").GetString() is "partial" or "recorded" or "deferred");
+        var hasOpenOutline = Json(root, "COVERAGE-OUTLINES.json").RootElement
+            .GetProperty("fields").EnumerateObject()
+            .SelectMany(field => field.Value.GetProperty("items").EnumerateArray())
+            .Any(item => item.GetProperty("status").GetString() is "witnessed" or "partial" or "missing" or "deferred");
+        var hasOpenSubject = Json(root, "COVERAGE-OUTLINES.json").RootElement
+            .GetProperty("subjects").EnumerateObject()
+            .SelectMany(subject => subject.Value.GetProperty("items").EnumerateArray())
+            .Any(item => item.GetProperty("status").GetString() is "witnessed" or "partial" or "missing" or "deferred");
+
+        if (claim == "complete")
         {
-            Assert.False(string.IsNullOrWhiteSpace(item.GetProperty("gap").GetString()));
-            Assert.False(string.IsNullOrWhiteSpace(item.GetProperty("why").GetString()));
-            Assert.False(string.IsNullOrWhiteSpace(item.GetProperty("correction").GetString()));
-        });
+            Assert.False(hasOpenField, "claim is complete but a field is not covered.");
+            Assert.False(hasOpenObjective, "claim is complete but an objective is open.");
+            Assert.False(hasOpenOutline, "claim is complete but an outline item is open.");
+            Assert.False(hasOpenSubject, "claim is complete but a subject outline item is open.");
+        }
+        else
+        {
+            Assert.True(
+                hasOpenField || hasOpenObjective || hasOpenOutline || hasOpenSubject,
+                "claim is partial but no open field, objective or outline item remains.");
+        }
+    }
+
+    [Fact]
+    public void CanonicalOutlines_CoverEveryFieldAndSubjectAndVerifyCapabilities()
+    {
+        var root = RepositoryFiles.Root();
+        var coverage = Json(root, "FIELD-COVERAGE.json").RootElement;
+        var outlines = Json(root, "COVERAGE-OUTLINES.json").RootElement;
+
+        var fieldIds = coverage.GetProperty("fields").EnumerateArray()
+            .Select(field => field.GetProperty("id").GetString() ?? string.Empty)
+            .ToHashSet(StringComparer.Ordinal);
+        var outlineFields = outlines.GetProperty("fields").EnumerateObject()
+            .ToDictionary(property => property.Name, property => property.Value, StringComparer.Ordinal);
+        Assert.Equal(fieldIds.Count, outlineFields.Count);
+        foreach (var fieldId in fieldIds)
+        {
+            Assert.True(outlineFields.ContainsKey(fieldId), $"Missing canonical outline for field: {fieldId}");
+        }
+
+        foreach (var fieldId in outlineFields.Keys)
+        {
+            Assert.True(fieldIds.Contains(fieldId), $"Outline names unknown field: {fieldId}");
+        }
+
+        var subjects = outlines.GetProperty("subjects").EnumerateObject()
+            .ToDictionary(property => property.Name, property => property.Value, StringComparer.Ordinal);
+        foreach (var subject in RequiredSubjects)
+        {
+            Assert.True(subjects.ContainsKey(subject), $"Missing canonical outline for subject: {subject}");
+        }
+
+        foreach (var (name, group) in outlineFields.Concat(subjects))
+        {
+            ValidateOutlineGroup(root, name, group);
+        }
+
+        foreach (var field in coverage.GetProperty("fields").EnumerateArray())
+        {
+            var id = field.GetProperty("id").GetString() ?? string.Empty;
+            var declared = field.GetProperty("status").GetString() ?? string.Empty;
+            var items = outlineFields[id].GetProperty("items").EnumerateArray().ToList();
+            var statuses = items.Select(item => item.GetProperty("status").GetString() ?? string.Empty).ToList();
+            var derived = statuses.Any(status => status is "missing" or "partial")
+                ? "partial"
+                : statuses.Any(status => status is "witnessed" or "deferred")
+                    ? "witnessed"
+                    : statuses.Any(status => status == "covered")
+                        ? "covered"
+                        : "deferred";
+            Assert.True(
+                declared == derived,
+                $"{id}: field status '{declared}' disagrees with canonical outline disposition '{derived}'.");
+        }
     }
 
     [Fact]
     public void SecondaryCandidates_AreDispositionedWithExistingEvidence()
     {
         var root = RepositoryFiles.Root();
-        var document = Json(root).RootElement;
+        var document = Json(root, "FIELD-COVERAGE.json").RootElement;
         var candidates = document.GetProperty("secondaryCandidates").EnumerateArray().ToList();
         Assert.NotEmpty(candidates);
 
@@ -120,7 +203,7 @@ public sealed class FieldCoverageTests
         {
             var id = candidate.GetProperty("id").GetString();
             var status = candidate.GetProperty("status").GetString() ?? string.Empty;
-            Assert.Contains(status, FieldStatuses);
+            Assert.Contains(status, OutlineStatuses.Concat(new[] { "implemented" }));
             var evidence = candidate.GetProperty("evidence").EnumerateArray()
                 .Select(item => item.GetString())
                 .Where(path => !string.IsNullOrWhiteSpace(path))
@@ -143,129 +226,84 @@ public sealed class FieldCoverageTests
         }
     }
 
-    [Fact]
-    public void SubjectSubfields_AreAllImplementedWithExistingEvidence()
+    private static void ValidateOutlineGroup(string root, string name, JsonElement group)
     {
-        var root = RepositoryFiles.Root();
-        var document = Json(root).RootElement;
-        var subjects = document.GetProperty("subjectSubfields");
-        var required = new Dictionary<string, string[]>(StringComparer.Ordinal)
-        {
-            ["signal"] =
-            [
-                "fourier_fft", "convolution", "dct", "wavelets", "sampling_nyquist",
-                "z_transform", "uncertainty_principle", "compressed_sensing", "analytic_signal",
-            ],
-            ["communication"] =
-            [
-                "channel_models", "source_and_capacity", "modulation",
-                "error_correcting_codes", "matched_filter_detection", "multiple_access",
-            ],
-            ["control"] =
-            [
-                "transfer_functions", "state_space", "frequency_domain",
-                "kalman_filter", "stability_laws", "signal_flow_graphs",
-            ],
-            ["learning_theory"] =
-            [
-                "statistical_learning_bounds", "mistake_bound_halving", "automata_learning",
-                "boosting", "bandits", "online_experts",
-            ],
-        };
-
-        foreach (var (subjectName, requiredIds) in required)
-        {
-            Assert.True(subjects.TryGetProperty(subjectName, out var entriesElement), $"Missing subject: {subjectName}");
-            var entries = entriesElement.EnumerateArray().ToList();
-            var ids = entries.Select(item => item.GetProperty("id").GetString() ?? string.Empty).ToList();
-            Assert.Equal(ids.Count, ids.Distinct(StringComparer.Ordinal).Count());
-            foreach (var requiredId in requiredIds)
-            {
-                Assert.True(ids.Contains(requiredId), $"{subjectName} missing subfield: {requiredId}");
-            }
-
-            foreach (var entry in entries)
-            {
-                var id = entry.GetProperty("id").GetString();
-                Assert.Equal("implemented", entry.GetProperty("status").GetString());
-                var evidence = entry.GetProperty("evidence").EnumerateArray()
-                    .Select(item => item.GetString())
-                    .Where(path => !string.IsNullOrWhiteSpace(path))
-                    .Select(path => path!)
-                    .ToList();
-                Assert.NotEmpty(evidence);
-                foreach (var path in evidence)
-                {
-                    Assert.True(
-                        File.Exists(Path.Combine(root, path)) || Directory.Exists(Path.Combine(root, path)),
-                        $"{subjectName}/{id}: evidence does not exist: {path}");
-                }
-            }
-        }
-    }
-
-    [Fact]
-    public void RequiredFields_AreAllInventoriedWithHonestEvidenceAndClaimConsistency()
-    {
-        var root = RepositoryFiles.Root();
-        var document = Json(root).RootElement;
-        var fields = document.GetProperty("fields").EnumerateArray().ToList();
-        var ids = fields.Select(item => item.GetProperty("id").GetString() ?? string.Empty).ToList();
-
+        var source = group.GetProperty("canonicalSource").GetString() ?? string.Empty;
+        Assert.False(string.IsNullOrWhiteSpace(source), $"{name}: missing canonicalSource");
+        var items = group.GetProperty("items").EnumerateArray().ToList();
+        Assert.NotEmpty(items);
+        var ids = items.Select(item => item.GetProperty("id").GetString() ?? string.Empty).ToList();
         Assert.Equal(ids.Count, ids.Distinct(StringComparer.Ordinal).Count());
-        foreach (var required in RequiredFields)
+
+        foreach (var item in items)
         {
-            Assert.Contains(required, ids);
-        }
-
-        foreach (var field in fields)
-        {
-            var id = field.GetProperty("id").GetString();
-            var status = field.GetProperty("status").GetString() ?? string.Empty;
-            var notes = field.GetProperty("notes").GetString();
-            Assert.Contains(status, FieldStatuses);
-
-            var evidence = field.GetProperty("evidence").EnumerateArray()
-                .Select(item => item.GetString())
-                .Where(path => !string.IsNullOrWhiteSpace(path))
-                .Select(path => path!)
-                .ToList();
-
-            if (status is "implemented" or "partial")
+            var id = $"{name}/{item.GetProperty("id").GetString()}";
+            var status = item.GetProperty("status").GetString() ?? string.Empty;
+            Assert.Contains(status, OutlineStatuses);
+            var notes = item.GetProperty("notes").GetString() ?? string.Empty;
+            Assert.False(string.IsNullOrWhiteSpace(notes), $"{id}: missing notes");
+            if (status is "covered" or "witnessed" or "partial")
             {
-                Assert.True(evidence.Count > 0, $"{id}: {status} field names no evidence.");
-                foreach (var path in evidence)
-                {
-                    Assert.True(
-                        File.Exists(Path.Combine(root, path)) || Directory.Exists(Path.Combine(root, path)),
-                        $"{id}: evidence path does not exist: {path}");
-                }
+                ValidateEvidenceAndTests(root, item, id);
             }
-
-            if (status is "missing" or "deferred" or "out-of-scope")
-            {
-                Assert.False(string.IsNullOrWhiteSpace(notes), $"{id}: open/deferred field needs a note.");
-            }
-        }
-
-        var claim = document.GetProperty("claim").GetString();
-        Assert.Contains(claim, new[] { "complete", "partial" });
-        var hasOpenField = fields.Any(field => field.GetProperty("status").GetString() is "partial" or "missing")
-            || document.GetProperty("objectives").EnumerateArray().Any(objective =>
-                objective.GetProperty("status").GetString() is "partial" or "recorded");
-
-        if (claim == "complete")
-        {
-            Assert.False(hasOpenField, "claim is complete but partial/missing fields or objectives remain.");
-        }
-        else
-        {
-            Assert.True(hasOpenField, "claim is partial but no partial/missing field or objective remains.");
         }
     }
 
-    private static JsonDocument Json(string root) =>
-        JsonDocument.Parse(File.ReadAllText(Path.Combine(root, "FIELD-COVERAGE.json")));
+    private static void ValidateEvidenceAndTests(string root, JsonElement entry, string label)
+    {
+        var evidence = entry.GetProperty("evidence").EnumerateArray()
+            .Select(item => item.GetString() ?? string.Empty)
+            .Where(path => !string.IsNullOrWhiteSpace(path))
+            .ToList();
+        var tests = entry.GetProperty("tests").EnumerateArray()
+            .Select(item => item.GetString() ?? string.Empty)
+            .Where(path => !string.IsNullOrWhiteSpace(path))
+            .ToList();
+        Assert.NotEmpty(evidence);
+        Assert.NotEmpty(tests);
+
+        var symbol = entry.GetProperty("symbol").GetString() ?? string.Empty;
+        var testSymbol = entry.GetProperty("testSymbol").GetString() ?? string.Empty;
+        Assert.False(string.IsNullOrWhiteSpace(symbol), $"{label}: missing capability symbol");
+        Assert.False(string.IsNullOrWhiteSpace(testSymbol), $"{label}: missing test symbol");
+
+        var evidenceText = EvidenceText(root, evidence);
+        Assert.True(ContainsSymbol(evidenceText, symbol), $"{label}: symbol '{symbol}' not found in evidence files");
+
+        var testText = EvidenceText(root, tests);
+        Assert.Matches(new Regex(@"\[(?:Fact|Theory)"), testText);
+        Assert.True(ContainsSymbol(testText, testSymbol), $"{label}: test symbol '{testSymbol}' not found in test files");
+    }
+
+    private static string EvidenceText(string root, IEnumerable<string> paths)
+    {
+        var text = new List<string>();
+        foreach (var path in paths)
+        {
+            var full = Path.Combine(root, path);
+            if (File.Exists(full))
+            {
+                text.Add(File.ReadAllText(full));
+            }
+            else if (Directory.Exists(full))
+            {
+                foreach (var file in Directory.EnumerateFiles(full, "*.cs", SearchOption.AllDirectories)
+                    .Where(file => !file.Contains($"{Path.DirectorySeparatorChar}bin{Path.DirectorySeparatorChar}")
+                        && !file.Contains($"{Path.DirectorySeparatorChar}obj{Path.DirectorySeparatorChar}")))
+                {
+                    text.Add(File.ReadAllText(file));
+                }
+            }
+        }
+
+        return string.Join("\n", text);
+    }
+
+    private static bool ContainsSymbol(string text, string symbol) =>
+        Regex.IsMatch(text, $@"\b{Regex.Escape(symbol)}\b", RegexOptions.CultureInvariant);
+
+    private static JsonDocument Json(string root, string relativePath) =>
+        JsonDocument.Parse(File.ReadAllText(Path.Combine(root, relativePath)));
 
     private static List<string> RecordedObjectives(string root)
     {

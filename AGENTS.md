@@ -47,13 +47,22 @@ Example queries:
 
 ## Field coverage
 
-[FIELD-COVERAGE.json](FIELD-COVERAGE.json) is the source of truth for scientific and engineering
-coverage: every recorded worklist objective and every field in the taxonomy must have an honest
-status and evidence. Before claiming coverage is complete, run
-`dotnet run --project DSAExperimentation.Learning -- field-coverage`; a nonzero exit or any
-`partial`/`missing`/`recorded` entry means the claim is not complete. Add a new field or objective
-entry whenever one is recorded; `FieldCoverageTests` fails when the inventory is incomplete, stale,
-or claims `complete` while open entries remain.
+[FIELD-COVERAGE.json](FIELD-COVERAGE.json) and the checked-in canonical outlines in
+[COVERAGE-OUTLINES.json](COVERAGE-OUTLINES.json) are the source of truth for scientific and
+engineering coverage. Outline items, recorded worklist objectives, fields and secondary candidates
+each need an explicit disposition. `covered`/`witnessed` claims must name an existing source path
+whose text contains the declared capability symbol, plus an existing test path containing the
+declared test symbol. `witnessed` means a finite structural/numerical witness with an acknowledged
+deferred side; it is not `covered`. Do not add hand-remembered subfield lists: extend the canonical
+outline and disposition every item.
+
+Before claiming coverage is complete, run
+`dotnet run --project DSAExperimentation.Learning -- field-coverage`. A zero exit is the only
+complete result; exit 1 reports a partial inventory and prints every open field, objective,
+candidate and outline item, and exit 2 is an invalid inventory. `FieldCoverageTests` audits from the
+outline into the repository and fails when an outline item lacks a disposition, evidence/test
+symbols are stale, a field status disagrees with its outline, or `complete` is claimed while any
+open entry remains.
 
 ## Working rules
 

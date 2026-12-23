@@ -1,1039 +1,1112 @@
 {
-    "schemaVersion":  1,
-    "claim":  "complete",
-    "notes":  "The field-coverage matrix is the source of truth for completeness claims. Do not claim complete while any field is partial, missing or deferred without explicit owner disposition.",
-    "objectives":  [
-                       {
-                           "source":  "Survey synthesis — the five composition patterns and the three amendments",
-                           "status":  "implemented",
-                           "notes":  "Synthesis recorded and every surveyed field note mapped in FIELD-COVERAGE.json; fields appear as provenance/witness rows."
-                       },
-                       {
-                           "source":  "XVPE residue — interval arithmetic, the Complex field, PRNGs, dimensional analysis, and fixed-point",
-                           "status":  "implemented",
-                           "notes":  "Recorded objective mapped by the field-coverage inventory."
-                       },
-                       {
-                           "source":  "Media — image and audio: color spaces, morphology, kernels, and the audio facts",
-                           "status":  "implemented",
-                           "notes":  "Recorded objective mapped by the field-coverage inventory."
-                       },
-                       {
-                           "source":  "UI layout math — Knuth–Plass, constraint layout, CSS specificity, and the bidi algorithm",
-                           "status":  "implemented",
-                           "notes":  "Recorded objective mapped by the field-coverage inventory."
-                       },
-                       {
-                           "source":  "Statistical learning theory — the VC dimension, PAC learning, the Sauer–Shelah lemma, and bias-variance",
-                           "status":  "implemented",
-                           "notes":  "Recorded objective mapped by the field-coverage inventory."
-                       },
-                       {
-                           "source":  "Machine learning algorithms — decision trees, k-means/EM, k-NN, and Naive Bayes",
-                           "status":  "implemented",
-                           "notes":  "Recorded objective mapped by the field-coverage inventory."
-                       },
-                       {
-                           "source":  "Gröbner bases and the algorithmic residue",
-                           "status":  "implemented",
-                           "notes":  "Recorded objective mapped by the field-coverage inventory."
-                       },
-                       {
-                           "source":  "Implementation audit — six residual strategy variants",
-                           "status":  "implemented",
-                           "notes":  "Jonker-Volgenant assignment, min-cost flow, transitive reduction, median-of-medians, IDA*, and weighted bidirectional Dijkstra/A* all shipped with tests."
-                       },
-                       {
-                           "source":  "The math problem corpus — a witness/invariant catalog",
-                           "status":  "implemented",
-                           "notes":  "InvariantCatalog snapshot lists concrete finite objects and known invariants; evidence: DSAExperimentation.Learning/Practice/InvariantCatalog.cs."
-                       },
-                       {
-                           "source":  "The study ladder — adaptive study from Study Lab\u0027s architecture",
-                           "status":  "implemented",
-                           "notes":  "Generated study ladder, study paths, blind lists, keys and progress views; evidence: DSAExperimentation.Learning/Pages/StudyPages.cs and Generated/Study/ladder.md."
-                       },
-                       {
-                           "source":  "The recognition objective — teach recognition, not just express generality",
-                           "status":  "implemented",
-                           "notes":  "Recognition stage linked to the all-families blind list, concept graph and transfer measure; evidence: StudyPages, BlindList, ProgressPage."
-                       },
-                       {
-                           "source":  "The six-stage learning interface — recognition as the capstone",
-                           "status":  "implemented",
-                           "notes":  "Six-stage ladder generated and linked from Study/README.md; evidence: StudyPages.cs, Generated/Study/ladder.md."
-                       },
-                       {
-                           "source":  "Learning-progress measurement and the phase-1 sequence",
-                           "status":  "implemented",
-                           "notes":  "Practice log columns and ProgressMeasures/ProgressPage report model naming, invariants, unaided solving, generality, complexity and transfer; evidence: DSAExperimentation.Learning/Practice."
-                       },
-                       {
-                           "source":  "External reviews reconciled",
-                           "status":  "implemented",
-                           "notes":  "Review findings reconciled; recognition/transfer experiment harness implemented in DSAExperimentation.Learning/Practice/RecognitionExperiment.cs over the owner practice log."
-                       },
-                       {
-                           "source":  "Circuits and EDA — structural, not behavioral",
-                           "status":  "implemented",
-                           "notes":  "Recorded objective mapped by the field-coverage inventory."
-                       },
-                       {
-                           "source":  "Conservative networks — one witness, not many fields",
-                           "status":  "implemented",
-                           "notes":  "Recorded objective mapped by the field-coverage inventory."
-                       },
-                       {
-                           "source":  "Logic semantics — the λ-calculus/Curry–Howard and Kripke frames",
-                           "status":  "implemented",
-                           "notes":  "Recorded objective mapped by the field-coverage inventory."
-                       },
-                       {
-                           "source":  "Program semantics — abstract interpretation and Hoare logic",
-                           "status":  "implemented",
-                           "notes":  "Recorded objective mapped by the field-coverage inventory."
-                       },
-                       {
-                           "source":  "Set theory — non-well-founded sets, bisimulation, and infinite combinatorics",
-                           "status":  "implemented",
-                           "notes":  "Recorded objective mapped by the field-coverage inventory."
-                       },
-                       {
-                           "source":  "Type theory — inductive/coinductive types, the lambda cube, parametricity, and HM inference",
-                           "status":  "implemented",
-                           "notes":  "Recorded objective mapped by the field-coverage inventory."
-                       },
-                       {
-                           "source":  "Recursion theory — Kolmogorov complexity, the arithmetical hierarchy, Turing degrees, and Rice\u0027s theorem",
-                           "status":  "implemented",
-                           "notes":  "Recorded objective mapped by the field-coverage inventory."
-                       },
-                       {
-                           "source":  "Complexity theory — descriptive, circuit, and interactive bridges",
-                           "status":  "implemented",
-                           "notes":  "Recorded objective mapped by the field-coverage inventory."
-                       },
-                       {
-                           "source":  "Information theory — mutual information, the data-processing inequality, channel capacity, and rate-distortion",
-                           "status":  "implemented",
-                           "notes":  "Recorded objective mapped by the field-coverage inventory."
-                       },
-                       {
-                           "source":  "Quantum information theory — von Neumann entropy, CPTP channels, Bell/nonlocal games, and QEC",
-                           "status":  "implemented",
-                           "notes":  "Recorded objective mapped by the field-coverage inventory."
-                       },
-                       {
-                           "source":  "Quantum computing — Shor/Grover, the QFT, quantum circuits, gate sets, and BQP/QMA",
-                           "status":  "implemented",
-                           "notes":  "Recorded objective mapped by the field-coverage inventory."
-                       },
-                       {
-                           "source":  "Probability theory — concentration inequalities, limit theorems, and Bayes\u0027 rule",
-                           "status":  "implemented",
-                           "notes":  "Recorded objective mapped by the field-coverage inventory."
-                       },
-                       {
-                           "source":  "Mathematical statistics — the Cramér–Rao bound, hypothesis testing, sufficient statistics, and least squares",
-                           "status":  "implemented",
-                           "notes":  "Recorded objective mapped by the field-coverage inventory."
-                       },
-                       {
-                           "source":  "Microeconomics — Arrow\u0027s theorem, mechanism design, the welfare theorems, and revealed preference",
-                           "status":  "implemented",
-                           "notes":  "Recorded objective mapped by the field-coverage inventory."
-                       },
-                       {
-                           "source":  "Macroeconomics — the Solow model, OLG, the multiplier, and macro DP",
-                           "status":  "implemented",
-                           "notes":  "Recorded objective mapped by the field-coverage inventory."
-                       },
-                       {
-                           "source":  "Finance — the time value of money, the FTAP, the binomial model, and risk measures",
-                           "status":  "implemented",
-                           "notes":  "Recorded objective mapped by the field-coverage inventory."
-                       },
-                       {
-                           "source":  "Game theory — the Shapley value, surreal numbers, and replicator dynamics",
-                           "status":  "implemented",
-                           "notes":  "Recorded objective mapped by the field-coverage inventory."
-                       },
-                       {
-                           "source":  "Decision theory — the vNM theorem, maximin/minimax regret, and prospect theory",
-                           "status":  "implemented",
-                           "notes":  "Recorded objective mapped by the field-coverage inventory."
-                       },
-                       {
-                           "source":  "Cellular automata — elementary CA, subshifts of finite type, the Wolfram classification, and reversible CA",
-                           "status":  "implemented",
-                           "notes":  "Recorded objective mapped by the field-coverage inventory."
-                       },
-                       {
-                           "source":  "Automata theory — pushdown automata, Büchi automata, weighted automata, and the Chomsky hierarchy",
-                           "status":  "implemented",
-                           "notes":  "Recorded objective mapped by the field-coverage inventory."
-                       },
-                       {
-                           "source":  "Formal languages — the syntactic monoid, closure properties, the pumping lemmas, and decidability",
-                           "status":  "implemented",
-                           "notes":  "Recorded objective mapped by the field-coverage inventory."
-                       },
-                       {
-                           "source":  "Control and communication residue",
-                           "status":  "implemented",
-                           "notes":  "Added BPSK/QPSK/square-QAM modulation and BPSK AWGN error probability; BCH(15,7,5), LDPC bit-flipping and turbo BCJR codes; transfer functions, state-space controllability/observability, Bode/Nyquist/root-locus and a 1D Kalman filter with tests."
-                       }
-                   ],
-    "fields":  [
-                   {
-                       "id":  "mathematics",
-                       "domain":  "Formal sciences",
-                       "status":  "implemented",
-                       "evidence":  [
-                                        "DSAExperimentation/Domain/Mathematics",
-                                        "DSAExperimentation.Tests/Domain/Mathematics"
-                                    ],
-                       "notes":  "U1-U56 lattice, fields, sets, orders, maps and worked witnesses."
-                   },
-                   {
-                       "id":  "logic",
-                       "domain":  "Formal sciences",
-                       "status":  "implemented",
-                       "evidence":  [
-                                        "DSAExperimentation/Domain/Mathematics/Category/SimplyTypedLambda.cs",
-                                        "DSAExperimentation/Domain/Mathematics/Category/SystemF.cs",
-                                        "DSAExperimentation/Domain/Mathematics/Category/DependentTypes.cs",
-                                        "DSAExperimentation/Domain/Mathematics/Category/HilbertLogic.cs",
-                                        "DSAExperimentation/Domain/Mathematics/Category/NaturalDeduction.cs",
-                                        "DSAExperimentation.Tests/Domain/Mathematics/Category"
-                                    ],
-                       "notes":  "STLC, System F, MLTT fragment, Hilbert, natural deduction, Kripke frames, AGM, Presburger one-variable."
-                   },
-                   {
-                       "id":  "theoretical_computer_science",
-                       "domain":  "Formal sciences",
-                       "status":  "implemented",
-                       "evidence":  [
-                                        "DSAExperimentation/Domain/Mathematics/Category/AutomataTheory.cs",
-                                        "DSAExperimentation/Domain/Mathematics/Category/ComplexityBridges.cs",
-                                        "DSAExperimentation/Domain/Mathematics/Category/RecursionTheory.cs",
-                                        "DSAExperimentation/Domain/Mathematics/Category/InteractiveProofs.cs",
-                                        "DSAExperimentation.Tests/Domain/Mathematics/Category"
-                                    ],
-                       "notes":  "Automata, formal languages, recursion, complexity, interactive proofs, oracle trees."
-                   },
-                   {
-                       "id":  "statistics",
-                       "domain":  "Formal sciences",
-                       "status":  "implemented",
-                       "evidence":  [
-                                        "DSAExperimentation/Domain/Mathematics/Measure/StatisticalInference.cs",
-                                        "DSAExperimentation/Domain/Mathematics/Measure/MathematicalStatistics.cs",
-                                        "DSAExperimentation/Domain/Mathematics/Measure/ProbabilityLaws.cs",
-                                        "DSAExperimentation.Tests/Domain/Mathematics/Measure"
-                                    ],
-                       "notes":  "Concentration, Bayes, Cramer-Rao, sufficiency, testing, least squares."
-                   },
-                   {
-                       "id":  "information_theory",
-                       "domain":  "Formal sciences",
-                       "status":  "implemented",
-                       "evidence":  [
-                                        "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/InformationTheory.cs",
-                                        "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/Modulation.cs",
-                                        "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/AdvancedCodes.cs",
-                                        "DSAExperimentation.Tests/Domain/Mathematics/Algebra/LinearCode/InformationTheoryTests.cs",
-                                        "DSAExperimentation.Tests/Domain/Mathematics/Algebra/LinearCode/ModulationTests.cs",
-                                        "DSAExperimentation.Tests/Domain/Mathematics/Algebra/LinearCode/AdvancedCodesTests.cs"
-                                    ],
-                       "notes":  "Entropy, mutual information, DPI, BSC/BEC capacity, rate-distortion, BPSK/QPSK/QAM modulation and BCH/LDPC/turbo codes."
-                   },
-                   {
-                       "id":  "physics",
-                       "domain":  "Physical sciences",
-                       "status":  "implemented",
-                       "evidence":  [
-                                        "DSAExperimentation/Domain/Mathematics/Algebra/Representations/FundamentalPhysics.cs",
-                                        "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumMechanics.cs",
-                                        "DSAExperimentation/Domain/Mathematics/Algebra/Representations/SolidStatePhysics.cs",
-                                        "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumComputing.cs",
-                                        "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumInformation.cs",
-                                        "DSAExperimentation/Domain/Science/Physics/ClassicalPhysics.cs",
-                                        "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations",
-                                        "DSAExperimentation.Tests/Domain/Science/Physics"
-                                    ],
-                       "notes":  "Finite structural QM/GR/EM/SM, solid-state, quantum-information and classical thermodynamics/optics/waves/mechanics witnesses; numerical continuum and empirical physics remain deferred with W12."
-                   },
-                   {
-                       "id":  "chemistry",
-                       "domain":  "Physical sciences",
-                       "status":  "implemented",
-                       "evidence":  [
-                                        "DSAExperimentation/Domain/Science/Chemistry",
-                                        "DSAExperimentation.Tests/Domain/Science/Chemistry"
-                                    ],
-                       "notes":  "118-element periodic table, nested chemical-formula parser, equation balancing and tests."
-                   },
-                   {
-                       "id":  "astronomy",
-                       "domain":  "Physical sciences",
-                       "status":  "implemented",
-                       "evidence":  [
-                                        "DSAExperimentation/Domain/Science/Astronomy/AstronomyFacts.cs",
-                                        "DSAExperimentation.Tests/Domain/Science/Astronomy/AstronomyTests.cs"
-                                    ],
-                       "notes":  "Kepler third law, circular orbital speed, Hubble recession speed and stellar luminosity."
-                   },
-                   {
-                       "id":  "earth_and_planetary_sciences",
-                       "domain":  "Physical sciences",
-                       "status":  "implemented",
-                       "evidence":  [
-                                        "DSAExperimentation/Domain/Science/Earth/EarthSciences.cs",
-                                        "DSAExperimentation.Tests/Domain/Science/Earth/EarthTests.cs"
-                                    ],
-                       "notes":  "Great-circle haversine distance and seismic-energy relations as finite earth-science witnesses."
-                   },
-                   {
-                       "id":  "materials_science",
-                       "domain":  "Physical sciences",
-                       "status":  "implemented",
-                       "evidence":  [
-                                        "DSAExperimentation/Domain/Mathematics/Algebra/Representations/SolidStatePhysics.cs",
-                                        "DSAExperimentation/Domain/Science/Materials/Crystallography.cs",
-                                        "DSAExperimentation.Tests/Domain/Science/Earth/EarthTests.cs"
-                                    ],
-                       "notes":  "Solid-state tight-binding/Ising/Chern models plus crystallographic Bragg and cubic plane-spacing facts."
-                   },
-                   {
-                       "id":  "biology",
-                       "domain":  "Life sciences",
-                       "status":  "implemented",
-                       "evidence":  [
-                                        "DSAExperimentation/Domain/Science/Dna",
-                                        "DSAExperimentation/Domain/Science/Biology/MolecularBiology.cs",
-                                        "DSAExperimentation/DataStructures/Sequences/Text/BurrowsWheeler.cs",
-                                        "DSAExperimentation.Tests/Domain/Science/Biology",
-                                        "DSAExperimentation.Tests/DataStructures/Sequences/Text/W18BioinformaticsTests.cs"
-                                    ],
-                       "notes":  "DNA bases, central dogma, population genetics and W18 bioinformatics; no cell biology or physiology."
-                   },
-                   {
-                       "id":  "genetics_and_genomics",
-                       "domain":  "Life sciences",
-                       "status":  "implemented",
-                       "evidence":  [
-                                        "DSAExperimentation/Domain/Science/Dna",
-                                        "DSAExperimentation/Domain/Science/Biology/MolecularBiology.cs",
-                                        "DSAExperimentation/DataStructures/Sequences/Text/BurrowsWheeler.cs",
-                                        "DSAExperimentation.Tests/Domain/Science/Biology/BiologyTests.cs"
-                                    ],
-                       "notes":  "DNA complement/transcription/translation, Hardy-Weinberg, sequence assembly and indexing; no gene-regulation models."
-                   },
-                   {
-                       "id":  "biochemistry",
-                       "domain":  "Life sciences",
-                       "status":  "implemented",
-                       "evidence":  [
-                                        "DSAExperimentation/Domain/Science/Biochemistry/EnzymeKinetics.cs",
-                                        "DSAExperimentation.Tests/Domain/Science/Biology/BiologyTests.cs"
-                                    ],
-                       "notes":  "Michaelis-Menten kinetics, competitive inhibition, first-order pharmacokinetics and Fick oxygen consumption."
-                   },
-                   {
-                       "id":  "ecology_and_evolution",
-                       "domain":  "Life sciences",
-                       "status":  "implemented",
-                       "evidence":  [
-                                        "DSAExperimentation/Domain/Science/Ecology/EcologyModels.cs",
-                                        "DSAExperimentation.Tests/Domain/Science/Ecology/EcologyTests.cs"
-                                    ],
-                       "notes":  "Logistic growth, Lotka-Volterra predator-prey step and viability-selection allele recursion."
-                   },
-                   {
-                       "id":  "neuroscience",
-                       "domain":  "Life sciences",
-                       "status":  "implemented",
-                       "evidence":  [
-                                        "DSAExperimentation/Domain/Science/Neuroscience/NeuronModels.cs",
-                                        "DSAExperimentation.Tests/Domain/Science/Neuroscience/NeuroscienceTests.cs"
-                                    ],
-                       "notes":  "Leaky integrate-and-fire neuron and discrete SIR epidemic dynamics as finite models."
-                   },
-                   {
-                       "id":  "medicine",
-                       "domain":  "Life sciences",
-                       "status":  "implemented",
-                       "evidence":  [
-                                        "DSAExperimentation/Domain/Science/Biochemistry/EnzymeKinetics.cs",
-                                        "DSAExperimentation/Domain/Science/Neuroscience/NeuronModels.cs",
-                                        "DSAExperimentation.Tests/Domain/Science/Neuroscience/NeuroscienceTests.cs"
-                                    ],
-                       "notes":  "Pharmacokinetic half-life clearance, Fick oxygen consumption and SIR epidemiology; clinical content stays modeled."
-                   },
-                   {
-                       "id":  "computer_engineering",
-                       "domain":  "Engineering",
-                       "status":  "implemented",
-                       "evidence":  [
-                                        "DSAExperimentation/Domain/Computing/Circuits",
-                                        "DSAExperimentation/Algorithms/EDA",
-                                        "DSAExperimentation.Tests/Domain/Computing/Circuits",
-                                        "DSAExperimentation.Tests/Algorithms/EDA"
-                                    ],
-                       "notes":  "Structural circuits, adders, HLS, BDD, QMC, ATPG, placement/floorplanning/routing/bisection; behavioral simulation out of scope."
-                   },
-                   {
-                       "id":  "electrical_engineering",
-                       "domain":  "Engineering",
-                       "status":  "implemented",
-                       "evidence":  [
-                                        "DSAExperimentation/Domain/Computing/Circuits/AnalogCircuits.cs",
-                                        "DSAExperimentation/Domain/Mathematics/Algebra/Representations/ControlSystems.cs",
-                                        "DSAExperimentation/Domain/Science/Engineering/EngineeringFacts.cs",
-                                        "DSAExperimentation.Tests/Domain/Computing/Circuits/CircuitTests.cs",
-                                        "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/ControlSystemsTests.cs",
-                                        "DSAExperimentation.Tests/Domain/Science/Engineering/EngineeringTests.cs"
-                                    ],
-                       "notes":  "Nodal analysis, Mobius/Smith chart, symmetrical components, transfer matrices, AC series-RLC impedance and classical transfer-function/state-space/Kalman control analysis."
-                   },
-                   {
-                       "id":  "mechanical_engineering",
-                       "domain":  "Engineering",
-                       "status":  "implemented",
-                       "evidence":  [
-                                        "DSAExperimentation/Domain/Science/Engineering/EngineeringFacts.cs",
-                                        "DSAExperimentation/Domain/Mathematics/Topology/ConservativeNetwork.cs",
-                                        "DSAExperimentation.Tests/Domain/Science/Engineering/EngineeringTests.cs"
-                                    ],
-                       "notes":  "Spring combinations, beam reactions and conservative-network force balance; FEM/CFD remain W12."
-                   },
-                   {
-                       "id":  "civil_and_structural_engineering",
-                       "domain":  "Engineering",
-                       "status":  "implemented",
-                       "evidence":  [
-                                        "DSAExperimentation/Domain/Science/Engineering/EngineeringFacts.cs",
-                                        "DSAExperimentation/Domain/Mathematics/Topology/ConservativeNetwork.cs",
-                                        "DSAExperimentation.Tests/Domain/Science/Engineering/EngineeringTests.cs"
-                                    ],
-                       "notes":  "Simply-supported beam reactions and conservation-law truss/graph modelling; full structural analysis stays modeled."
-                   },
-                   {
-                       "id":  "chemical_engineering",
-                       "domain":  "Engineering",
-                       "status":  "implemented",
-                       "evidence":  [
-                                        "DSAExperimentation/Domain/Science/Engineering/EngineeringFacts.cs",
-                                        "DSAExperimentation/Domain/Mathematics/Topology/ConservativeNetwork.cs",
-                                        "DSAExperimentation.Tests/Domain/Science/Engineering/EngineeringTests.cs"
-                                    ],
-                       "notes":  "CSTR conversion, residence time and conservation-law network structure; transport and process simulation stay W12."
-                   },
-                   {
-                       "id":  "biomedical_engineering",
-                       "domain":  "Engineering",
-                       "status":  "implemented",
-                       "evidence":  [
-                                        "DSAExperimentation/Domain/Science/Engineering/EngineeringFacts.cs",
-                                        "DSAExperimentation.Tests/Domain/Science/Engineering/EngineeringTests.cs"
-                                    ],
-                       "notes":  "Du Bois body surface area, clearance, Fick oxygen consumption and pharmacokinetics."
-                   },
-                   {
-                       "id":  "aerospace_engineering",
-                       "domain":  "Engineering",
-                       "status":  "implemented",
-                       "evidence":  [
-                                        "DSAExperimentation/Domain/Science/Engineering/AerospaceEnvironmentalNuclear.cs",
-                                        "DSAExperimentation.Tests/Domain/Science/Engineering/AerospaceEnvironmentalNuclearTests.cs"
-                                    ],
-                       "notes":  "Rocket equation, lift formula and thrust-to-weight ratio."
-                   },
-                   {
-                       "id":  "industrial_and_operations_research",
-                       "domain":  "Engineering",
-                       "status":  "implemented",
-                       "evidence":  [
-                                        "DSAExperimentation/Domain/Science/Engineering/EngineeringFacts.cs",
-                                        "DSAExperimentation/Algorithms/Graphs/Flow",
-                                        "DSAExperimentation/Algorithms/Graphs/Matching",
-                                        "DSAExperimentation/Algorithms/Learning",
-                                        "DSAExperimentation.Tests/Domain/Science/Engineering/EngineeringTests.cs"
-                                    ],
-                       "notes":  "EOQ, M/M/1 queue, Little law, flow/matching/LP and optimization/learning engines."
-                   },
-                   {
-                       "id":  "environmental_engineering",
-                       "domain":  "Engineering",
-                       "status":  "implemented",
-                       "evidence":  [
-                                        "DSAExperimentation/Domain/Science/Engineering/AerospaceEnvironmentalNuclear.cs",
-                                        "DSAExperimentation.Tests/Domain/Science/Engineering/AerospaceEnvironmentalNuclearTests.cs"
-                                    ],
-                       "notes":  "Flow mixing, BOD decay and removal efficiency."
-                   },
-                   {
-                       "id":  "nuclear_engineering",
-                       "domain":  "Engineering",
-                       "status":  "implemented",
-                       "evidence":  [
-                                        "DSAExperimentation/Domain/Science/Engineering/AerospaceEnvironmentalNuclear.cs",
-                                        "DSAExperimentation.Tests/Domain/Science/Engineering/AerospaceEnvironmentalNuclearTests.cs"
-                                    ],
-                       "notes":  "Radioactive decay, activity and mass-energy release."
-                   },
-                   {
-                       "id":  "media_and_audio_engineering",
-                       "domain":  "Engineering",
-                       "status":  "implemented",
-                       "evidence":  [
-                                        "DSAExperimentation/Domain/Media",
-                                        "DSAExperimentation/Algorithms/Media",
-                                        "DSAExperimentation.Tests/Domain/Media",
-                                        "DSAExperimentation.Tests/Algorithms/Media"
-                                    ],
-                       "notes":  "Colour spaces, morphology, kernels, DCT, audio encodings and image algorithms."
-                   },
-                   {
-                       "id":  "machine_learning",
-                       "domain":  "Computing and interdisciplinary",
-                       "status":  "implemented",
-                       "evidence":  [
-                                        "DSAExperimentation/Algorithms/Learning",
-                                        "DSAExperimentation.Tests/Algorithms/Learning"
-                                    ],
-                       "notes":  "Classic ML algorithms, statistical learning theory and kernels; neural/deep learning out of scope."
-                   },
-                   {
-                       "id":  "economics",
-                       "domain":  "Social sciences",
-                       "status":  "implemented",
-                       "evidence":  [
-                                        "DSAExperimentation/Domain/Mathematics/Relation/Preference/Microeconomics.cs",
-                                        "DSAExperimentation/Domain/Mathematics/Relation/Preference/Macroeconomics.cs",
-                                        "DSAExperimentation/Domain/Mathematics/Relation/Preference/MicroeconomicTheorems.cs",
-                                        "DSAExperimentation.Tests/Domain/Mathematics/Relation/Preference"
-                                    ],
-                       "notes":  "Micro/macro theorems and finite witnesses; DSGE numerical side deferred."
-                   },
-                   {
-                       "id":  "finance",
-                       "domain":  "Social sciences",
-                       "status":  "implemented",
-                       "evidence":  [
-                                        "DSAExperimentation/Domain/Mathematics/Measure/Finance.cs",
-                                        "DSAExperimentation.Tests/Domain/Mathematics/Measure/FinanceAndDecisionTests.cs"
-                                    ],
-                       "notes":  "Time value, binomial pricing, FTAP martingale and risk measures; Black-Scholes stays modeled."
-                   },
-                   {
-                       "id":  "game_theory",
-                       "domain":  "Social sciences",
-                       "status":  "implemented",
-                       "evidence":  [
-                                        "DSAExperimentation/Domain/Mathematics/Algebra/Game",
-                                        "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Game"
-                                    ],
-                       "notes":  "Normal-form Nash/minimax, Shapley, partizan games, replicator dynamics, Bayesian games."
-                   },
-                   {
-                       "id":  "decision_theory",
-                       "domain":  "Social sciences",
-                       "status":  "implemented",
-                       "evidence":  [
-                                        "DSAExperimentation/Domain/Mathematics/Measure/DecisionTheory.cs",
-                                        "DSAExperimentation.Tests/Domain/Mathematics/Measure/FinanceAndDecisionTests.cs"
-                                    ],
-                       "notes":  "Expected utility, maximin, minimax regret, Allais and Ellsberg witnesses."
-                   }
-               ],
-    "physicsSubfields":  [
-                             {
-                                 "id":  "quantum_mechanics",
-                                 "status":  "implemented",
-                                 "evidence":  [
-                                                  "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumMechanics.cs",
-                                                  "DSAExperimentation/Domain/Science/Physics/QuantumModels.cs",
-                                                  "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations",
-                                                  "DSAExperimentation.Tests/Domain/Science/Physics"
-                                              ],
-                                 "notes":  "Qubits, Pauli, Hadamard, Born rule, well/hydrogen/de Broglie/photoelectric models."
-                             },
-                             {
-                                 "id":  "quantum_information",
-                                 "status":  "implemented",
-                                 "evidence":  [
-                                                  "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumInformation.cs",
-                                                  "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumChannels.cs",
-                                                  "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations"
-                                              ],
-                                 "notes":  "Von Neumann entropy, depolarizing/Kraus channels, CHSH, bit-flip QEC."
-                             },
-                             {
-                                 "id":  "quantum_computing",
-                                 "status":  "implemented",
-                                 "evidence":  [
-                                                  "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumCircuits.cs",
-                                                  "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumComputing.cs",
-                                                  "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations"
-                                              ],
-                                 "notes":  "Circuit DAG, QFT, Grover, Deutsch-Jozsa, Simon, Shor reduction, universal gates."
-                             },
-                             {
-                                 "id":  "electromagnetism",
-                                 "status":  "implemented",
-                                 "evidence":  [
-                                                  "DSAExperimentation/Domain/Mathematics/Algebra/Representations/FundamentalPhysics.cs",
-                                                  "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/FundamentalPhysicsTests.cs"
-                                              ],
-                                 "notes":  "U(1) connection, field tensor and gauge invariance."
-                             },
-                             {
-                                 "id":  "special_relativity",
-                                 "status":  "implemented",
-                                 "evidence":  [
-                                                  "DSAExperimentation/Domain/Mathematics/Algebra/Representations/SpecialRelativity.cs",
-                                                  "DSAExperimentation/Domain/Mathematics/Algebra/Representations/FundamentalPhysics.cs",
-                                                  "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/ModernPhysicsTests.cs"
-                                              ],
-                                 "notes":  "Lorentz boost, gamma, dilation/contraction, velocity addition, interval, E=mc^2, Minkowski metric."
-                             },
-                             {
-                                 "id":  "general_relativity",
-                                 "status":  "implemented",
-                                 "evidence":  [
-                                                  "DSAExperimentation/Domain/Mathematics/Algebra/Representations/FundamentalPhysics.cs",
-                                                  "DSAExperimentation/Domain/Mathematics/Algebra/Representations/GeneralRelativityModels.cs",
-                                                  "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations"
-                                              ],
-                                 "notes":  "Static sphere and Minkowski metrics, Einstein divergence, free fall, Schwarzschild radius, redshift."
-                             },
-                             {
-                                 "id":  "standard_model",
-                                 "status":  "implemented",
-                                 "evidence":  [
-                                                  "DSAExperimentation/Domain/Mathematics/Algebra/Representations/FundamentalPhysics.cs",
-                                                  "DSAExperimentation/Domain/Mathematics/Algebra/Representations/StandardModelContent.cs",
-                                                  "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations"
-                                              ],
-                                 "notes":  "Gauge group, spin-half, Higgs, S3 characters and one-generation charge content."
-                             },
-                             {
-                                 "id":  "optics",
-                                 "status":  "implemented",
-                                 "evidence":  [
-                                                  "DSAExperimentation/Domain/Science/Physics/ClassicalPhysics.cs",
-                                                  "DSAExperimentation/Domain/Science/Physics/QuantumModels.cs",
-                                                  "DSAExperimentation/Domain/Science/Materials/Crystallography.cs",
-                                                  "DSAExperimentation.Tests/Domain/Science/Physics"
-                                              ],
-                                 "notes":  "Snell/critical angle, lenses/mirrors, double/single-slit, grating, Rayleigh, photon energy and Bragg diffraction."
-                             },
-                             {
-                                 "id":  "thermodynamics",
-                                 "status":  "implemented",
-                                 "evidence":  [
-                                                  "DSAExperimentation/Domain/Science/Physics/ClassicalPhysics.cs",
-                                                  "DSAExperimentation.Tests/Domain/Science/Physics/ClassicalPhysicsTests.cs"
-                                              ],
-                                 "notes":  "Ideal gas law and Carnot efficiency."
-                             },
-                             {
-                                 "id":  "waves",
-                                 "status":  "implemented",
-                                 "evidence":  [
-                                                  "DSAExperimentation/Domain/Science/Physics/ClassicalPhysics.cs",
-                                                  "DSAExperimentation.Tests/Domain/Science/Physics/ClassicalPhysicsTests.cs"
-                                              ],
-                                 "notes":  "Wave speed and harmonic period."
-                             },
-                             {
-                                 "id":  "classical_mechanics",
-                                 "status":  "implemented",
-                                 "evidence":  [
-                                                  "DSAExperimentation/Domain/Science/Physics/ClassicalPhysics.cs",
-                                                  "DSAExperimentation/Domain/Science/Engineering/EngineeringFacts.cs",
-                                                  "DSAExperimentation.Tests/Domain/Science/Physics/ClassicalPhysicsTests.cs"
-                                              ],
-                                 "notes":  "Harmonic period, springs, beam reactions and energy relations."
-                             },
-                             {
-                                 "id":  "solid_state",
-                                 "status":  "implemented",
-                                 "evidence":  [
-                                                  "DSAExperimentation/Domain/Mathematics/Algebra/Representations/SolidStatePhysics.cs",
-                                                  "DSAExperimentation/Domain/Science/Materials/Crystallography.cs",
-                                                  "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations"
-                                              ],
-                                 "notes":  "Tight-binding, Bloch band, Ising partition, Chern number and crystallography."
-                             }
-                         ],
-    "secondaryCandidates":  [
-                                {
-                                    "id":  "context_free_parsing",
-                                    "status":  "implemented",
-                                    "evidence":  [
-                                                     "DSAExperimentation/Algorithms/Automata/ContextFreeParsing.cs",
-                                                     "DSAExperimentation.Tests/Algorithms/Automata/ContextFreeParsingTests.cs"
-                                                 ],
-                                    "notes":  "CYK and Earley parsers for context-free grammars."
-                                },
-                                {
-                                    "id":  "graph_coloring_and_register_allocation",
-                                    "status":  "implemented",
-                                    "evidence":  [
-                                                     "DSAExperimentation/Algorithms/Graphs/Coloring/GraphColoring.cs",
-                                                     "DSAExperimentation.Tests/Algorithms/Graphs/Coloring/GraphColoringTests.cs"
-                                                 ],
-                                    "notes":  "Greedy colouring and Chaitin-style simplify/select register allocation."
-                                },
-                                {
-                                    "id":  "forward_error_correction",
-                                    "status":  "implemented",
-                                    "evidence":  [
-                                                     "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/ReedSolomon.cs",
-                                                     "DSAExperimentation.Tests/Domain/Mathematics/Algebra/LinearCode/ReedSolomonTests.cs"
-                                                 ],
-                                    "notes":  "Six-symbol Reed-Solomon code over F_7 correcting one error."
-                                },
-                                {
-                                    "id":  "branch_prediction",
-                                    "status":  "implemented",
-                                    "evidence":  [
-                                                     "DSAExperimentation/Domain/Computing/Prediction/BranchPredictors.cs",
-                                                     "DSAExperimentation.Tests/Domain/Computing/Prediction/BranchPredictorsTests.cs"
-                                                 ],
-                                    "notes":  "Two-bit saturating, gshare, perceptron and tournament predictors."
-                                },
-                                {
-                                    "id":  "byte_pair_tokenization",
-                                    "status":  "implemented",
-                                    "evidence":  [
-                                                     "DSAExperimentation/Algorithms/Sequences/Text/BytePairEncoding.cs",
-                                                     "DSAExperimentation.Tests/Algorithms/Sequences/Text/BytePairEncodingTests.cs"
-                                                 ],
-                                    "notes":  "Iterative frequent-pair merge training and encoding."
-                                },
-                                {
-                                    "id":  "expression_evaluation_strategies",
-                                    "status":  "implemented",
-                                    "evidence":  [
-                                                     "DSAExperimentation/Algorithms/Languages/ExpressionEvaluator.cs",
-                                                     "DSAExperimentation.Tests/Algorithms/Languages/ExpressionEvaluatorTests.cs"
-                                                 ],
-                                    "notes":  "Tree-walk evaluator and compiled stack-machine bytecode agreeing on shared trees."
-                                },
-                                {
-                                    "id":  "content_addressed_storage",
-                                    "status":  "implemented",
-                                    "evidence":  [
-                                                     "DSAExperimentation/Mechanisms/Storage/ContentAddressedStore.cs",
-                                                     "DSAExperimentation.Tests/Mechanisms/Storage/ContentAddressedStoreTests.cs"
-                                                 ],
-                                    "notes":  "SHA-256 content-addressed in-memory blob store with integrity verification."
-                                }
-                            ],
-    "subjectSubfields":  {
-                             "signal":  [
-                                            {
-                                                "id":  "fourier_fft",
-                                                "status":  "implemented",
-                                                "evidence":  [
-                                                                 "DSAExperimentation/Domain/Mathematics/Algebra/Harmonic/FiniteFourier.cs",
-                                                                 "DSAExperimentation/Domain/Mathematics/Algebra/Harmonic/SignalAnalysis.cs",
-                                                                 "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Harmonic/FiniteFourierTests.cs",
-                                                                 "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Harmonic/SignalAnalysisTests.cs"
-                                                             ],
-                                                "notes":  "Finite-field DFT and radix-2 complex FFT with round-trip and naive-DFT comparison."
-                                            },
-                                            {
-                                                "id":  "convolution",
-                                                "status":  "implemented",
-                                                "evidence":  [
-                                                                 "DSAExperimentation/Domain/Mathematics/Algebra/Harmonic/FiniteFourier.cs",
-                                                                 "DSAExperimentation/Domain/Mathematics/Algebra/Harmonic/SignalAnalysis.cs",
-                                                                 "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Harmonic/SignalAnalysisTests.cs"
-                                                             ],
-                                                "notes":  "Cyclic finite-field convolution and zero-padded FFT linear convolution."
-                                            },
-                                            {
-                                                "id":  "dct",
-                                                "status":  "implemented",
-                                                "evidence":  [
-                                                                 "DSAExperimentation/Domain/Mathematics/Algebra/Harmonic/DiscreteCosineTransform.cs",
-                                                                 "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Harmonic/DiscreteCosineTransformTests.cs"
-                                                             ],
-                                                "notes":  "Orthonormal DCT-II and inverse DCT-III."
-                                            },
-                                            {
-                                                "id":  "wavelets",
-                                                "status":  "implemented",
-                                                "evidence":  [
-                                                                 "DSAExperimentation/Domain/Mathematics/Algebra/Harmonic/SignalAnalysis.cs",
-                                                                 "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Harmonic/SignalAnalysisTests.cs"
-                                                             ],
-                                                "notes":  "Orthonormal Haar multiresolution forward/inverse transform with energy preservation."
-                                            },
-                                            {
-                                                "id":  "sampling_nyquist",
-                                                "status":  "implemented",
-                                                "evidence":  [
-                                                                 "DSAExperimentation/Domain/Mathematics/Algebra/Harmonic/SignalAnalysis.cs",
-                                                                 "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Harmonic/SignalAnalysisTests.cs"
-                                                             ],
-                                                "notes":  "Nyquist rate, sample determination threshold, alias folding and DFT bin spacing."
-                                            },
-                                            {
-                                                "id":  "z_transform",
-                                                "status":  "implemented",
-                                                "evidence":  [
-                                                                 "DSAExperimentation/Domain/Mathematics/Algebra/Harmonic/SignalAnalysis.cs",
-                                                                 "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Harmonic/SignalAnalysisTests.cs"
-                                                             ],
-                                                "notes":  "One-sided z-transform evaluation and unit-circle rational frequency response."
-                                            },
-                                            {
-                                                "id":  "uncertainty_principle",
-                                                "status":  "implemented",
-                                                "evidence":  [
-                                                                 "DSAExperimentation/Domain/Mathematics/Algebra/Harmonic/SignalAnalysis.cs",
-                                                                 "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Harmonic/SignalAnalysisTests.cs"
-                                                             ],
-                                                "notes":  "Discrete support-product and entropic time-frequency uncertainty bounds."
-                                            },
-                                            {
-                                                "id":  "compressed_sensing",
-                                                "status":  "implemented",
-                                                "evidence":  [
-                                                                 "DSAExperimentation/Domain/Mathematics/Algebra/Harmonic/SignalAnalysis.cs",
-                                                                 "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Harmonic/SignalAnalysisTests.cs"
-                                                             ],
-                                                "notes":  "Basis-pursuit minimum-L1 sparse recovery by basic-solution enumeration."
-                                            },
-                                            {
-                                                "id":  "analytic_signal",
-                                                "status":  "implemented",
-                                                "evidence":  [
-                                                                 "DSAExperimentation/Domain/Mathematics/Algebra/Harmonic/SignalAnalysis.cs",
-                                                                 "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Harmonic/SignalAnalysisTests.cs"
-                                                             ],
-                                                "notes":  "Hilbert/analytic signal by one-sided spectral doubling and inverse FFT."
-                                            }
-                                        ],
-                             "communication":  [
-                                                   {
-                                                       "id":  "channel_models",
-                                                       "status":  "implemented",
-                                                       "evidence":  [
-                                                                        "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/CommunicationTheory.cs",
-                                                                        "DSAExperimentation.Tests/Domain/Mathematics/Algebra/LinearCode/CommunicationTheoryTests.cs"
-                                                                    ],
-                                                       "notes":  "BSC, BEC and AWGN transition kernels plus AWGN capacity and stochasticity checks."
-                                                   },
-                                                   {
-                                                       "id":  "source_and_capacity",
-                                                       "status":  "implemented",
-                                                       "evidence":  [
-                                                                        "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/InformationTheory.cs",
-                                                                        "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/CommunicationTheory.cs",
-                                                                        "DSAExperimentation.Tests/Domain/Mathematics/Algebra/LinearCode/InformationTheoryTests.cs"
-                                                                    ],
-                                                       "notes":  "Entropy, mutual information, BSC/BEC capacity, rate-distortion and AWGN capacity."
-                                                   },
-                                                   {
-                                                       "id":  "modulation",
-                                                       "status":  "implemented",
-                                                       "evidence":  [
-                                                                        "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/Modulation.cs",
-                                                                        "DSAExperimentation.Tests/Domain/Mathematics/Algebra/LinearCode/ModulationTests.cs"
-                                                                    ],
-                                                       "notes":  "BPSK, Gray QPSK, square QAM, nearest-symbol demapping and BPSK error probability."
-                                                   },
-                                                   {
-                                                       "id":  "error_correcting_codes",
-                                                       "status":  "implemented",
-                                                       "evidence":  [
-                                                                        "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/HammingCode.cs",
-                                                                        "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/SyndromeDecoder.cs",
-                                                                        "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/ReedSolomon.cs",
-                                                                        "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/AdvancedCodes.cs",
-                                                                        "DSAExperimentation.Tests/Domain/Mathematics/Algebra/LinearCode/ReedSolomonTests.cs",
-                                                                        "DSAExperimentation.Tests/Domain/Mathematics/Algebra/LinearCode/AdvancedCodesTests.cs"
-                                                                    ],
-                                                       "notes":  "Hamming, syndrome decoding, Reed-Solomon, BCH, LDPC and turbo codes."
-                                                   },
-                                                   {
-                                                       "id":  "matched_filter_detection",
-                                                       "status":  "implemented",
-                                                       "evidence":  [
-                                                                        "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/CommunicationTheory.cs",
-                                                                        "DSAExperimentation/Domain/Mathematics/Measure/MathematicalStatistics.cs",
-                                                                        "DSAExperimentation.Tests/Domain/Mathematics/Algebra/LinearCode/CommunicationTheoryTests.cs",
-                                                                        "DSAExperimentation.Tests/Domain/Mathematics/Measure/ProbabilityAndStatisticsTests.cs"
-                                                                    ],
-                                                       "notes":  "Correlation detector, output SNR, ML/MAP decisions and Neyman-Pearson likelihood ratio."
-                                                   },
-                                                   {
-                                                       "id":  "multiple_access",
-                                                       "status":  "implemented",
-                                                       "evidence":  [
-                                                                        "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/CommunicationTheory.cs",
-                                                                        "DSAExperimentation.Tests/Domain/Mathematics/Algebra/LinearCode/CommunicationTheoryTests.cs"
-                                                                    ],
-                                                       "notes":  "Sylvester Hadamard/Walsh CDMA spreading and despreading, and FFT-based OFDM."
-                                                   }
-                                               ],
-                             "control":  [
-                                             {
-                                                 "id":  "transfer_functions",
-                                                 "status":  "implemented",
-                                                 "evidence":  [
-                                                                  "DSAExperimentation/Domain/Mathematics/Algebra/Representations/ControlSystems.cs",
-                                                                  "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/ControlSystemsTests.cs"
-                                                              ],
-                                                 "notes":  "Rational transfer functions, poles, stability, series and negative feedback."
-                                             },
-                                             {
-                                                 "id":  "state_space",
-                                                 "status":  "implemented",
-                                                 "evidence":  [
-                                                                  "DSAExperimentation/Domain/Mathematics/Algebra/Representations/ControlSystems.cs",
-                                                                  "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/ControlSystemsTests.cs"
-                                                              ],
-                                                 "notes":  "Discrete state-space stepping plus controllability and observability matrix rank."
-                                             },
-                                             {
-                                                 "id":  "frequency_domain",
-                                                 "status":  "implemented",
-                                                 "evidence":  [
-                                                                  "DSAExperimentation/Domain/Mathematics/Algebra/Representations/ControlSystems.cs",
-                                                                  "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/ControlSystemsTests.cs"
-                                                              ],
-                                                 "notes":  "Bode magnitude/phase, Nyquist points and root-locus closed-loop poles."
-                                             },
-                                             {
-                                                 "id":  "kalman_filter",
-                                                 "status":  "implemented",
-                                                 "evidence":  [
-                                                                  "DSAExperimentation/Domain/Mathematics/Algebra/Representations/ControlSystems.cs",
-                                                                  "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/ControlSystemsTests.cs"
-                                                              ],
-                                                 "notes":  "Scalar predict/update Kalman filter with gain and variance updates."
-                                             },
-                                             {
-                                                 "id":  "stability_laws",
-                                                 "status":  "implemented",
-                                                 "evidence":  [
-                                                                  "DSAExperimentation/Domain/Mathematics/Topology/VariationalCalculus.cs",
-                                                                  "DSAExperimentation.Tests/Domain/Mathematics/Topology/VariationalCalculusTests.cs"
-                                                              ],
-                                                 "notes":  "PID/euler-lagrange and Lyapunov stability laws."
-                                             },
-                                             {
-                                                 "id":  "signal_flow_graphs",
-                                                 "status":  "implemented",
-                                                 "evidence":  [
-                                                                  "DSAExperimentation/Domain/Mathematics/Algebra/Representations/SignalFlowGraph.cs",
-                                                                  "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/SignalFlowGraphTests.cs"
-                                                              ],
-                                                 "notes":  "Mason's gain formula over paths and non-touching elementary cycles."
-                                             }
-                                         ],
-                             "learning_theory":  [
-                                                     {
-                                                         "id":  "statistical_learning_bounds",
-                                                         "status":  "implemented",
-                                                         "evidence":  [
-                                                                          "DSAExperimentation/Domain/Mathematics/Measure/StatisticalLearning.cs",
-                                                                          "DSAExperimentation/Domain/Mathematics/Measure/ProbabilityLaws.cs",
-                                                                          "DSAExperimentation.Tests/Domain/Mathematics/Measure/StatisticalLearningTests.cs",
-                                                                          "DSAExperimentation.Tests/Domain/Mathematics/Measure/ProbabilityAndStatisticsTests.cs"
-                                                                      ],
-                                                         "notes":  "VC dimension, Sauer-Shelah, PAC sample bound, bias-variance, Rademacher complexity and Hoeffding/chernoff concentration."
-                                                     },
-                                                     {
-                                                         "id":  "mistake_bound_halving",
-                                                         "status":  "implemented",
-                                                         "evidence":  [
-                                                                          "DSAExperimentation/Algorithms/Online/LearningTheory.cs",
-                                                                          "DSAExperimentation.Tests/Algorithms/Online/LearningTheoryTests.cs"
-                                                                      ],
-                                                         "notes":  "Halving learner version-space elimination over a finite concept class."
-                                                     },
-                                                     {
-                                                         "id":  "automata_learning",
-                                                         "status":  "implemented",
-                                                         "evidence":  [
-                                                                          "DSAExperimentation/Algorithms/Automata/DfaLearning.cs",
-                                                                          "DSAExperimentation.Tests/Algorithms/Automata/DfaLearningTests.cs"
-                                                                      ],
-                                                         "notes":  "Angluin L* observation-table DFA learning and Gold candidate elimination."
-                                                     },
-                                                     {
-                                                         "id":  "boosting",
-                                                         "status":  "implemented",
-                                                         "evidence":  [
-                                                                          "DSAExperimentation/Algorithms/Online/LearningTheory.cs",
-                                                                          "DSAExperimentation.Tests/Algorithms/Online/LearningTheoryTests.cs"
-                                                                      ],
-                                                         "notes":  "Discrete AdaBoost over threshold stumps."
-                                                     },
-                                                     {
-                                                         "id":  "bandits",
-                                                         "status":  "implemented",
-                                                         "evidence":  [
-                                                                          "DSAExperimentation/Algorithms/Online/LearningTheory.cs",
-                                                                          "DSAExperimentation.Tests/Algorithms/Online/LearningTheoryTests.cs"
-                                                                      ],
-                                                         "notes":  "UCB1 multi-armed bandit policy."
-                                                     },
-                                                     {
-                                                         "id":  "online_experts",
-                                                         "status":  "implemented",
-                                                         "evidence":  [
-                                                                          "DSAExperimentation/Algorithms/Online/OnlineAlgorithms.cs",
-                                                                          "DSAExperimentation.Tests/Algorithms/Online/OnlineAlgorithmTests.cs"
-                                                                      ],
-                                                         "notes":  "Multiplicative-weights/hedge online experts with best-expert loss comparison."
-                                                     }
-                                                 ]
-                         },
-    "missedGapsAudit":  [
-                            {
-                                "gap":  "signal/communication/control/learning-theory subject audit (FFT algorithm, Nyquist sampling, z-transform, uncertainty principle, compressed sensing, wavelets, analytic signal, BSC/BEC/AWGN transition matrices, matched filter, MAP/ML detection, CDMA/OFDM, Mason signal-flow graphs)",
-                                "why":  "The newly recorded control/communication note asserted that learning theory and signal processing were complete (Fourier/FFT/convolution/DCT/wavelet), but that prose was not checked against files: only a finite O(n^2) DFT, DCT and image convolution existed, the only Wavelet hit was a WaveletTree data structure, and sampling/z-transform/uncertainty/compressed-sensing/analytic-signal, channel transition models, matched filter, MAP/ML detection, CDMA/OFDM and signal-flow graphs were absent. Earlier loop stops trusted the note and had no per-subject subfield checklist, so these gaps stayed hidden.",
-                                "correction":  "Implemented all listed signal, communication and control facts with tests, mapped learning-theory evidence explicitly, and added subjectSubfields to FIELD-COVERAGE.json with a FieldCoverageTests guard and report counts."
-                            },
-                            {
-                                "gap":  "control and communication residue (modulation, advanced codes, transfer functions, state-space, frequency-domain analysis, Kalman filter)",
-                                "why":  "Earlier inventory passes treated communication as covered by source coding, channel capacity and Hamming/Reed-Solomon, and control as covered by the PID/Lyapunov laws in VariationalCalculus, without a subfield checklist for modulation, advanced codes or the control-analysis stack. The newly recorded objective was not present during those loop stops; the dynamic recorded-objective mapping guard only caught it once recorded.",
-                                "correction":  "Implemented modulation (BPSK/QPSK/square QAM), advanced codes (BCH, LDPC, turbo BCJR), and control analysis (transfer functions, state-space controllability/observability, Bode/Nyquist/root-locus, 1D Kalman filter) with tests."
-                            },
-                            {
-                                "gap":  "non-itemized Program W secondary candidates (context-free parsing, register allocation, forward error correction, branch prediction, tokenization, expression evaluation, content-addressed storage)",
-                                "why":  "Program W recorded these only as secondary candidate notes rather than itemized worklist objectives, so the objective loop and the field-coverage guard never required a disposition for them; earlier loop stops checked what was itemized and the 32-field taxonomy and did not audit the candidate note list.",
-                                "correction":  "Implemented each candidate with tests and added a secondaryCandidates section to FIELD-COVERAGE.json with evidence and a FieldCoverageTests guard."
-                            },
-                            {
-                                "gap":  "special_relativity, optics, standard-model content and extended GR/QM models",
-                                "why":  "The coverage inventory tracked physics as one implemented field, so thin subfields were hidden under the field-level status. Earlier loop stops also treated recorded survey notes and generic structural reductions as field coverage instead of checking the physics subfield list; green tests only verified the witnesses that existed.",
-                                "correction":  "Added explicit physicsSubfields with evidence, implemented SR/optics/SM/GR/QM models, and required subfield checks in FieldCoverageTests."
-                            },
-                            {
-                                "gap":  "other scientific fields (chemistry, biology, earth, materials, engineering)",
-                                "why":  "The field survey (~40 notes) omitted or only reduced them, and previous sessions equated the recorded survey notes with all science fields without a taxonomy guard.",
-                                "correction":  "Added the 32-field taxonomy in FIELD-COVERAGE.json and the field-coverage guard/CLI before claiming completeness."
-                            },
-                            {
-                                "gap":  "astronomy, ecology/evolution, aerospace, environmental and nuclear engineering",
-                                "why":  "They were previously marked out-of-scope or deferred because the field survey only noted them as reductions/ODE instances and the coarse field inventory had no required witnesses for them; the loop stopped on the earlier field list.",
-                                "correction":  "Added dedicated finite witnesses and tests for each field and updated FIELD-COVERAGE statuses to implemented."
-                            },
-                            {
-                                "gap":  "recognition/transfer experiment",
-                                "why":  "It was treated as owner practice outside code and left deferred; the log and measures existed but no experiment runner consumed them.",
-                                "correction":  "Added the RecognitionExperiment runner and tests over ProgressAttempt/progress log."
-                            }
-                        ]
+  "schemaVersion": 2,
+  "claim": "partial",
+  "notes": "Canonical field and subject outlines live in COVERAGE-OUTLINES.json. Every outline item, recorded objective, field and secondary candidate needs a disposition; covered/witnessed claims require a concrete source symbol and test symbol checked from the outline into the repository. claim may be complete only when no outline item, field, objective or candidate remains witnessed/deferred/partial/missing; the CLI prints every open item.",
+  "objectives": [
+    {
+      "source": "Survey synthesis — the five composition patterns and the three amendments",
+      "status": "implemented",
+      "notes": "Field coverage inventory, CLI report and FieldCoverageTests guard enforce the synthesis.",
+      "evidence": [
+        "DSAExperimentation.Learning/Documentation/FieldCoverage.cs"
+      ],
+      "symbol": "FieldCoverageReport",
+      "tests": [
+        "DSAExperimentation.Tests/Architecture/FieldCoverageTests.cs"
+      ],
+      "testSymbol": "FieldCoverageTests"
+    },
+    {
+      "source": "XVPE residue — interval arithmetic, the Complex field, PRNGs, dimensional analysis, and fixed-point",
+      "status": "implemented",
+      "notes": "Interval arithmetic, complex field, PRNGs, SI dimension vectors and fixed-point arithmetic shipped with tests.",
+      "evidence": [
+        "DSAExperimentation/Domain/Mathematics/Relation/Intervals.cs",
+        "DSAExperimentation/Domain/Mathematics/Algebra/Rings/Complex.cs",
+        "DSAExperimentation/Domain/Computing/Pseudorandom/Pcg32.cs",
+        "DSAExperimentation/Domain/Mathematics/Algebra/Modules/DimensionVector.cs",
+        "DSAExperimentation/Domain/Computing/FixedPointArithmetic/FixedPoint.cs"
+      ],
+      "symbol": "Interval",
+      "tests": [
+        "DSAExperimentation.Tests/Domain/Mathematics/Relation/IntervalTests.cs"
+      ],
+      "testSymbol": "IntervalTests"
+    },
+    {
+      "source": "Media — image and audio: color spaces, morphology, kernels, and the audio facts",
+      "status": "implemented",
+      "notes": "Image colour/kernels/morphology and audio encoding/equal-temperament facts shipped with tests.",
+      "evidence": [
+        "DSAExperimentation/Domain/Media/Image/ColorSpaces.cs",
+        "DSAExperimentation/Domain/Media/Image/ConvolutionKernels.cs",
+        "DSAExperimentation/Domain/Media/Image/Morphology.cs",
+        "DSAExperimentation/Domain/Media/Audio/AmplitudeEncoding.cs",
+        "DSAExperimentation/Domain/Media/Audio/EqualTemperament.cs"
+      ],
+      "symbol": "Rgb",
+      "tests": [
+        "DSAExperimentation.Tests/Domain/Media/Image/MediaImageTests.cs"
+      ],
+      "testSymbol": "MediaImageTests"
+    },
+    {
+      "source": "UI layout math — Knuth–Plass, constraint layout, CSS specificity, and the bidi algorithm",
+      "status": "implemented",
+      "notes": "Knuth-Plass, constraint layout, CSS specificity and bidi algorithm shipped with tests.",
+      "evidence": [
+        "DSAExperimentation/Algorithms/Layout/KnuthPlass.cs",
+        "DSAExperimentation/Algorithms/Layout/ConstraintLayout.cs",
+        "DSAExperimentation/Domain/Computing/Layout/CssSpecificity.cs",
+        "DSAExperimentation/Algorithms/Sequences/Text/BidirectionalText.cs"
+      ],
+      "symbol": "KnuthPlass",
+      "tests": [
+        "DSAExperimentation.Tests/Algorithms/Layout/LayoutTests.cs"
+      ],
+      "testSymbol": "LayoutTests"
+    },
+    {
+      "source": "Statistical learning theory — the VC dimension, PAC learning, the Sauer–Shelah lemma, and bias-variance",
+      "status": "implemented",
+      "notes": "VC dimension, PAC bound, Sauer-Shelah, bias-variance, Rademacher and concentration laws shipped with tests.",
+      "evidence": [
+        "DSAExperimentation/Domain/Mathematics/Measure/StatisticalLearning.cs",
+        "DSAExperimentation/Domain/Mathematics/Measure/ProbabilityLaws.cs"
+      ],
+      "symbol": "VcDimension",
+      "tests": [
+        "DSAExperimentation.Tests/Domain/Mathematics/Measure/StatisticalLearningTests.cs"
+      ],
+      "testSymbol": "StatisticalLearningTests"
+    },
+    {
+      "source": "Machine learning algorithms — decision trees, k-means/EM, k-NN, and Naive Bayes",
+      "status": "implemented",
+      "notes": "Decision trees, k-means/EM, k-NN, Naive Bayes and clustering shipped with tests.",
+      "evidence": [
+        "DSAExperimentation/Algorithms/Learning/ClassicLearning.cs"
+      ],
+      "symbol": "SplitCriterion",
+      "tests": [
+        "DSAExperimentation.Tests/Algorithms/Learning/ClassicLearningTests.cs"
+      ],
+      "testSymbol": "ClassicLearningTests"
+    },
+    {
+      "source": "Gröbner bases and the algorithmic residue",
+      "status": "implemented",
+      "notes": "Buchberger/Groebner basis implementation and polynomial companions shipped with tests.",
+      "evidence": [
+        "DSAExperimentation/Domain/Mathematics/Algebra/Polynomials/GroebnerBasis.cs"
+      ],
+      "symbol": "PolynomialTerm",
+      "tests": [
+        "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Polynomials/GroebnerBasisTests.cs"
+      ],
+      "testSymbol": "GroebnerBasisTests"
+    },
+    {
+      "source": "Implementation audit — six residual strategy variants",
+      "status": "implemented",
+      "notes": "Jonker-Volgenant, min-cost flow, transitive reduction, median-of-medians, IDA* and weighted bidirectional search shipped with tests.",
+      "evidence": [
+        "DSAExperimentation/Algorithms/Graphs/Matching/JonkerVolgenantAssignment.cs",
+        "DSAExperimentation/Algorithms/Graphs/Flow/MinCostFlow.cs",
+        "DSAExperimentation/Algorithms/Graphs/Closure/TransitiveClosure.cs",
+        "DSAExperimentation/Algorithms/Sequences/Selection/MedianOfMedians.cs",
+        "DSAExperimentation/Algorithms/Graphs/ShortestPaths/IdaStar.cs",
+        "DSAExperimentation/Algorithms/Graphs/ShortestPaths/BidirectionalWeightedSearch.cs"
+      ],
+      "symbol": "JonkerVolgenantAssignment",
+      "tests": [
+        "DSAExperimentation.Tests/Algorithms/Graphs/Matching/JonkerVolgenantTests.cs"
+      ],
+      "testSymbol": "JonkerVolgenantTests"
+    },
+    {
+      "source": "The math problem corpus — a witness/invariant catalog",
+      "status": "implemented",
+      "notes": "InvariantCatalog snapshot lists concrete finite objects and known invariants.",
+      "evidence": [
+        "DSAExperimentation.Learning/Practice/InvariantCatalog.cs"
+      ],
+      "symbol": "InvariantRecord",
+      "tests": [
+        "DSAExperimentation.Learning.Tests/InvariantCatalogTests.cs"
+      ],
+      "testSymbol": "InvariantCatalogTests"
+    },
+    {
+      "source": "The study ladder — adaptive study from Study Lab's architecture",
+      "status": "implemented",
+      "notes": "Generated study ladder, paths, blind lists, keys and progress views.",
+      "evidence": [
+        "DSAExperimentation.Learning/Pages/StudyPages.cs",
+        "DSAExperimentation.Learning/Generated/Study/ladder.md"
+      ],
+      "symbol": "StudyPages",
+      "tests": [
+        "DSAExperimentation.Learning.Tests/StudyPagesTests.cs"
+      ],
+      "testSymbol": "StudyPagesTests"
+    },
+    {
+      "source": "The recognition objective — teach recognition, not just express generality",
+      "status": "implemented",
+      "notes": "Recognition stage linked to all-families blind list, concept graph and transfer measure.",
+      "evidence": [
+        "DSAExperimentation.Learning/Pages/StudyPages.cs",
+        "DSAExperimentation.Learning/Pages/BlindList.cs",
+        "DSAExperimentation.Learning/Pages/ProgressPage.cs"
+      ],
+      "symbol": "StudyPages",
+      "tests": [
+        "DSAExperimentation.Learning.Tests/BlindListTests.cs"
+      ],
+      "testSymbol": "BlindListTests"
+    },
+    {
+      "source": "The six-stage learning interface — recognition as the capstone",
+      "status": "implemented",
+      "notes": "Six-stage ladder generated and linked from Study/README.md.",
+      "evidence": [
+        "DSAExperimentation.Learning/Pages/StudyPages.cs",
+        "DSAExperimentation.Learning/Generated/Study/ladder.md"
+      ],
+      "symbol": "StudyPages",
+      "tests": [
+        "DSAExperimentation.Learning.Tests/StudyPagesTests.cs"
+      ],
+      "testSymbol": "StudyPagesTests"
+    },
+    {
+      "source": "Learning-progress measurement and the phase-1 sequence",
+      "status": "implemented",
+      "notes": "Practice log columns and ProgressMeasures/ProgressPage report model naming, invariants, unaided solving, generality, complexity and transfer.",
+      "evidence": [
+        "DSAExperimentation.Learning/Practice",
+        "DSAExperimentation.Learning/Pages/ProgressPage.cs"
+      ],
+      "symbol": "ConceptProgress",
+      "tests": [
+        "DSAExperimentation.Learning.Tests/ProgressPageTests.cs"
+      ],
+      "testSymbol": "ProgressPageTests"
+    },
+    {
+      "source": "External reviews reconciled",
+      "status": "implemented",
+      "notes": "Recognition/transfer experiment harness over the owner practice log.",
+      "evidence": [
+        "DSAExperimentation.Learning/Practice/RecognitionExperiment.cs"
+      ],
+      "symbol": "RecognitionExperimentResult",
+      "tests": [
+        "DSAExperimentation.Learning.Tests/RecognitionExperimentTests.cs"
+      ],
+      "testSymbol": "RecognitionExperimentTests"
+    },
+    {
+      "source": "Circuits and EDA — structural, not behavioral",
+      "status": "implemented",
+      "notes": "Structural circuits, adders, HLS, BDD, QMC, ATPG, placement/floorplanning/routing/bisection shipped with tests.",
+      "evidence": [
+        "DSAExperimentation/Domain/Computing/Circuits",
+        "DSAExperimentation/Algorithms/EDA"
+      ],
+      "symbol": "NodalAnalysis",
+      "tests": [
+        "DSAExperimentation.Tests/Domain/Computing/Circuits/CircuitTests.cs"
+      ],
+      "testSymbol": "CircuitTests"
+    },
+    {
+      "source": "Conservative networks — one witness, not many fields",
+      "status": "implemented",
+      "notes": "Conservative-network witness implemented and tested.",
+      "evidence": [
+        "DSAExperimentation/Domain/Mathematics/Topology/ConservativeNetwork.cs"
+      ],
+      "symbol": "ConservativeNetwork",
+      "tests": [
+        "DSAExperimentation.Tests/Domain/Mathematics/Topology/ConservativeNetworkTests.cs"
+      ],
+      "testSymbol": "ConservativeNetworkTests"
+    },
+    {
+      "source": "Logic semantics — the λ-calculus/Curry–Howard and Kripke frames",
+      "status": "implemented",
+      "notes": "STLC, System F, MLTT fragment, Hilbert, natural deduction, Kripke frames, AGM and Presburger shipped with tests.",
+      "evidence": [
+        "DSAExperimentation/Domain/Mathematics/Category/SimplyTypedLambda.cs",
+        "DSAExperimentation/Domain/Mathematics/Category/SystemF.cs",
+        "DSAExperimentation/Domain/Mathematics/Category/DependentTypes.cs",
+        "DSAExperimentation/Domain/Mathematics/Category/HilbertLogic.cs",
+        "DSAExperimentation/Domain/Mathematics/Category/NaturalDeduction.cs"
+      ],
+      "symbol": "SimpleType",
+      "tests": [
+        "DSAExperimentation.Tests/Domain/Mathematics/Category/SimplyTypedLambdaTests.cs"
+      ],
+      "testSymbol": "SimplyTypedLambdaTests"
+    },
+    {
+      "source": "Program semantics — abstract interpretation and Hoare logic",
+      "status": "implemented",
+      "notes": "Abstract interpretation and Hoare-style program semantics shipped with tests.",
+      "evidence": [
+        "DSAExperimentation/Domain/Mathematics/Relation/ProgramSemantics.cs"
+      ],
+      "symbol": "IntervalAbstraction",
+      "tests": [
+        "DSAExperimentation.Tests/Domain/Mathematics/Relation/ProgramSemanticsTests.cs"
+      ],
+      "testSymbol": "ProgramSemanticsTests"
+    },
+    {
+      "source": "Set theory — non-well-founded sets, bisimulation, and infinite combinatorics",
+      "status": "implemented",
+      "notes": "Non-well-founded sets, bisimulation and infinite combinatorics shipped with tests.",
+      "evidence": [
+        "DSAExperimentation/Domain/Mathematics/Relation/NonWellFoundedSets.cs"
+      ],
+      "symbol": "SetGraph",
+      "tests": [
+        "DSAExperimentation.Tests/Domain/Mathematics/Relation/NonWellFoundedSetsTests.cs"
+      ],
+      "testSymbol": "NonWellFoundedSetsTests"
+    },
+    {
+      "source": "Type theory — inductive/coinductive types, the lambda cube, parametricity, and HM inference",
+      "status": "implemented",
+      "notes": "Inductive/coinductive types, lambda cube, parametricity and HM inference shipped with tests.",
+      "evidence": [
+        "DSAExperimentation/Domain/Mathematics/Category/TypeTheory.cs",
+        "DSAExperimentation/Domain/Mathematics/Category/SimplyTypedLambda.cs",
+        "DSAExperimentation/Domain/Mathematics/Category/SystemF.cs",
+        "DSAExperimentation/Domain/Mathematics/Category/DependentTypes.cs"
+      ],
+      "symbol": "LambdaCube",
+      "tests": [
+        "DSAExperimentation.Tests/Domain/Mathematics/Category/TypeTheoryTests.cs"
+      ],
+      "testSymbol": "TypeTheoryTests"
+    },
+    {
+      "source": "Recursion theory — Kolmogorov complexity, the arithmetical hierarchy, Turing degrees, and Rice's theorem",
+      "status": "implemented",
+      "notes": "Kolmogorov complexity, arithmetical hierarchy, Turing degrees and Rice's theorem shipped with tests.",
+      "evidence": [
+        "DSAExperimentation/Domain/Mathematics/Category/RecursionTheory.cs",
+        "DSAExperimentation/Domain/Mathematics/Category/KolmogorovComplexity.cs"
+      ],
+      "symbol": "ArithmeticalKind",
+      "tests": [
+        "DSAExperimentation.Tests/Domain/Mathematics/Category/RecursionTheoryTests.cs"
+      ],
+      "testSymbol": "RecursionTheoryTests"
+    },
+    {
+      "source": "Complexity theory — descriptive, circuit, and interactive bridges",
+      "status": "implemented",
+      "notes": "Descriptive, circuit and interactive complexity bridges shipped with tests.",
+      "evidence": [
+        "DSAExperimentation/Domain/Mathematics/Category/ComplexityBridges.cs",
+        "DSAExperimentation/Domain/Mathematics/Category/ComplexityLaws.cs",
+        "DSAExperimentation/Domain/Mathematics/Category/InteractiveProofs.cs"
+      ],
+      "symbol": "PolynomialKind",
+      "tests": [
+        "DSAExperimentation.Tests/Domain/Mathematics/Category/ComplexityBridgesTests.cs"
+      ],
+      "testSymbol": "ComplexityBridgesTests"
+    },
+    {
+      "source": "Information theory — mutual information, the data-processing inequality, channel capacity, and rate-distortion",
+      "status": "implemented",
+      "notes": "Mutual information, DPI, channel capacity, rate-distortion, channel models and modulation/coding shipped with tests.",
+      "evidence": [
+        "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/InformationTheory.cs",
+        "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/CommunicationTheory.cs",
+        "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/Modulation.cs",
+        "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/AdvancedCodes.cs"
+      ],
+      "symbol": "InformationTheory",
+      "tests": [
+        "DSAExperimentation.Tests/Domain/Mathematics/Algebra/LinearCode/InformationTheoryTests.cs"
+      ],
+      "testSymbol": "InformationTheoryTests"
+    },
+    {
+      "source": "Quantum information theory — von Neumann entropy, CPTP channels, Bell/nonlocal games, and QEC",
+      "status": "implemented",
+      "notes": "Von Neumann entropy, CPTP channels, Bell/nonlocal games and QEC shipped with tests.",
+      "evidence": [
+        "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumInformation.cs",
+        "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumChannels.cs"
+      ],
+      "symbol": "QuantumInformation",
+      "tests": [
+        "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/QuantumInformationAndComputingTests.cs"
+      ],
+      "testSymbol": "QuantumInformationAndComputingTests"
+    },
+    {
+      "source": "Quantum computing — Shor/Grover, the QFT, quantum circuits, gate sets, and BQP/QMA",
+      "status": "implemented",
+      "notes": "Shor/Grover, QFT, quantum circuits, gate sets and BQP/QMA shipped with tests.",
+      "evidence": [
+        "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumComputing.cs",
+        "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumCircuits.cs"
+      ],
+      "symbol": "QuantumComputing",
+      "tests": [
+        "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/QuantumCircuitsTests.cs"
+      ],
+      "testSymbol": "QuantumCircuitsTests"
+    },
+    {
+      "source": "Probability theory — concentration inequalities, limit theorems, and Bayes' rule",
+      "status": "implemented",
+      "notes": "Concentration inequalities, limit theorems and Bayes' rule shipped with tests.",
+      "evidence": [
+        "DSAExperimentation/Domain/Mathematics/Measure/ProbabilityLaws.cs"
+      ],
+      "symbol": "Concentration",
+      "tests": [
+        "DSAExperimentation.Tests/Domain/Mathematics/Measure/ProbabilityAndStatisticsTests.cs"
+      ],
+      "testSymbol": "ProbabilityAndStatisticsTests"
+    },
+    {
+      "source": "Mathematical statistics — the Cramér–Rao bound, hypothesis testing, sufficient statistics, and least squares",
+      "status": "implemented",
+      "notes": "Cramer-Rao, hypothesis testing, sufficient statistics and least squares shipped with tests.",
+      "evidence": [
+        "DSAExperimentation/Domain/Mathematics/Measure/MathematicalStatistics.cs",
+        "DSAExperimentation/Domain/Mathematics/Measure/StatisticalInference.cs"
+      ],
+      "symbol": "NeymanPearson",
+      "tests": [
+        "DSAExperimentation.Tests/Domain/Mathematics/Measure/StatisticalInferenceTests.cs"
+      ],
+      "testSymbol": "StatisticalInferenceTests"
+    },
+    {
+      "source": "Microeconomics — Arrow's theorem, mechanism design, the welfare theorems, and revealed preference",
+      "status": "implemented",
+      "notes": "Arrow, mechanism design, welfare theorems and revealed preference shipped with tests.",
+      "evidence": [
+        "DSAExperimentation/Domain/Mathematics/Relation/Preference/Microeconomics.cs",
+        "DSAExperimentation/Domain/Mathematics/Relation/Preference/MicroeconomicTheorems.cs"
+      ],
+      "symbol": "QuadraticProductionCost",
+      "tests": [
+        "DSAExperimentation.Tests/Domain/Mathematics/Relation/Preference/MicroeconomicsTests.cs"
+      ],
+      "testSymbol": "MicroeconomicsTests"
+    },
+    {
+      "source": "Macroeconomics — the Solow model, OLG, the multiplier, and macro DP",
+      "status": "implemented",
+      "notes": "Solow model, OLG, multiplier and macro DP shipped with tests.",
+      "evidence": [
+        "DSAExperimentation/Domain/Mathematics/Relation/Preference/Macroeconomics.cs"
+      ],
+      "symbol": "SolowModel",
+      "tests": [
+        "DSAExperimentation.Tests/Domain/Mathematics/Relation/Preference/EconomicsTests.cs"
+      ],
+      "testSymbol": "EconomicsTests"
+    },
+    {
+      "source": "Finance — the time value of money, the FTAP, the binomial model, and risk measures",
+      "status": "implemented",
+      "notes": "Time value, binomial pricing, FTAP and risk measures shipped with tests.",
+      "evidence": [
+        "DSAExperimentation/Domain/Mathematics/Measure/Finance.cs"
+      ],
+      "symbol": "TimeValue",
+      "tests": [
+        "DSAExperimentation.Tests/Domain/Mathematics/Measure/FinanceAndDecisionTests.cs"
+      ],
+      "testSymbol": "FinanceAndDecisionTests"
+    },
+    {
+      "source": "Game theory — the Shapley value, surreal numbers, and replicator dynamics",
+      "status": "implemented",
+      "notes": "Normal-form Nash/minimax, Shapley, partizan games, replicator dynamics and Bayesian games shipped with tests.",
+      "evidence": [
+        "DSAExperimentation/Domain/Mathematics/Algebra/Game/NormalFormGames.cs",
+        "DSAExperimentation/Domain/Mathematics/Algebra/Game/PartizanGames.cs",
+        "DSAExperimentation/Domain/Mathematics/Algebra/Game/BayesianGames.cs"
+      ],
+      "symbol": "NormalFormGames",
+      "tests": [
+        "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Game/NormalFormGameTests.cs"
+      ],
+      "testSymbol": "NormalFormGameTests"
+    },
+    {
+      "source": "Decision theory — the vNM theorem, maximin/minimax regret, and prospect theory",
+      "status": "implemented",
+      "notes": "Expected utility, maximin, minimax regret, Allais and Ellsberg witnesses shipped with tests.",
+      "evidence": [
+        "DSAExperimentation/Domain/Mathematics/Measure/DecisionTheory.cs"
+      ],
+      "symbol": "ExpectedUtility",
+      "tests": [
+        "DSAExperimentation.Tests/Domain/Mathematics/Measure/FinanceAndDecisionTests.cs"
+      ],
+      "testSymbol": "FinanceAndDecisionTests"
+    },
+    {
+      "source": "Cellular automata — elementary CA, subshifts of finite type, the Wolfram classification, and reversible CA",
+      "status": "implemented",
+      "notes": "Elementary CA, subshifts, Wolfram classification and reversible CA shipped with tests.",
+      "evidence": [
+        "DSAExperimentation/Domain/Computing/CellularAutomata/ElementaryAutomata.cs"
+      ],
+      "symbol": "WolframClass",
+      "tests": [
+        "DSAExperimentation.Tests/Domain/Computing/CellularAutomata/ElementaryAutomataTests.cs"
+      ],
+      "testSymbol": "ElementaryAutomataTests"
+    },
+    {
+      "source": "Automata theory — pushdown automata, Büchi automata, weighted automata, and the Chomsky hierarchy",
+      "status": "implemented",
+      "notes": "Pushdown, Buchi, weighted automata and Chomsky hierarchy shipped with tests.",
+      "evidence": [
+        "DSAExperimentation/Domain/Mathematics/Category/AutomataTheory.cs"
+      ],
+      "symbol": "PushdownTransition",
+      "tests": [
+        "DSAExperimentation.Tests/Domain/Mathematics/Category/AutomataTheoryTests.cs"
+      ],
+      "testSymbol": "AutomataTheoryTests"
+    },
+    {
+      "source": "Formal languages — the syntactic monoid, closure properties, the pumping lemmas, and decidability",
+      "status": "implemented",
+      "notes": "Syntactic monoid, closure properties, pumping lemmas and decidability shipped with tests.",
+      "evidence": [
+        "DSAExperimentation/Domain/Mathematics/Category/RegularLanguageClosure.cs",
+        "DSAExperimentation/Domain/Mathematics/Category/AutomataTheory.cs"
+      ],
+      "symbol": "RegularLanguageClosure",
+      "tests": [
+        "DSAExperimentation.Tests/Domain/Mathematics/Category/RegularLanguageClosureTests.cs"
+      ],
+      "testSymbol": "RegularLanguageClosureTests"
+    },
+    {
+      "source": "Control and communication residue",
+      "status": "implemented",
+      "notes": "Modulation, advanced codes, signal analysis, communication channels, control systems and signal-flow graphs shipped with tests.",
+      "evidence": [
+        "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/Modulation.cs",
+        "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/AdvancedCodes.cs",
+        "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/CommunicationTheory.cs",
+        "DSAExperimentation/Domain/Mathematics/Algebra/Harmonic/SignalAnalysis.cs",
+        "DSAExperimentation/Domain/Mathematics/Algebra/Representations/ControlSystems.cs",
+        "DSAExperimentation/Domain/Mathematics/Algebra/Representations/SignalFlowGraph.cs"
+      ],
+      "symbol": "ConstellationPoint",
+      "tests": [
+        "DSAExperimentation.Tests/Domain/Mathematics/Algebra/LinearCode/ModulationTests.cs"
+      ],
+      "testSymbol": "ModulationTests"
+    }
+  ],
+  "fields": [
+    {
+      "id": "mathematics",
+      "domain": "Formal sciences",
+      "status": "witnessed",
+      "evidence": [
+        "DSAExperimentation/Domain/Mathematics",
+        "DSAExperimentation.Tests/Domain/Mathematics"
+      ],
+      "notes": "U1-U56 lattice, fields, sets, orders, maps and worked witnesses.",
+      "tests": [
+        "DSAExperimentation.Tests/Domain/Mathematics/Algebra/CStar/CStarAlgebraTests.cs",
+        "DSAExperimentation.Tests/Domain/Mathematics/Relation/FixedPointLawTests.cs",
+        "DSAExperimentation.Tests/Domain/Mathematics/Topology/AngleUnitsTests.cs",
+        "DSAExperimentation.Tests/Domain/Mathematics/Measure/FinanceAndDecisionTests.cs",
+        "DSAExperimentation.Tests/Domain/Mathematics/Category/AutomataTheoryTests.cs"
+      ]
+    },
+    {
+      "id": "logic",
+      "domain": "Formal sciences",
+      "status": "witnessed",
+      "evidence": [
+        "DSAExperimentation/Domain/Mathematics/Category/SimplyTypedLambda.cs",
+        "DSAExperimentation/Domain/Mathematics/Category/SystemF.cs",
+        "DSAExperimentation/Domain/Mathematics/Category/DependentTypes.cs",
+        "DSAExperimentation/Domain/Mathematics/Category/HilbertLogic.cs",
+        "DSAExperimentation/Domain/Mathematics/Category/NaturalDeduction.cs",
+        "DSAExperimentation.Tests/Domain/Mathematics/Category"
+      ],
+      "notes": "STLC, System F, MLTT fragment, Hilbert, natural deduction, Kripke frames, AGM, Presburger one-variable.",
+      "tests": [
+        "DSAExperimentation.Tests/Domain/Mathematics/Category/HilbertLogicTests.cs",
+        "DSAExperimentation.Tests/Domain/Mathematics/Category/SubstructuralLogicTests.cs",
+        "DSAExperimentation.Tests/Domain/Mathematics/Category/SimplyTypedLambdaTests.cs"
+      ]
+    },
+    {
+      "id": "theoretical_computer_science",
+      "domain": "Formal sciences",
+      "status": "witnessed",
+      "evidence": [
+        "DSAExperimentation/Domain/Mathematics/Category/AutomataTheory.cs",
+        "DSAExperimentation/Domain/Mathematics/Category/ComplexityBridges.cs",
+        "DSAExperimentation/Domain/Mathematics/Category/RecursionTheory.cs",
+        "DSAExperimentation/Domain/Mathematics/Category/InteractiveProofs.cs",
+        "DSAExperimentation.Tests/Domain/Mathematics/Category"
+      ],
+      "notes": "Automata, formal languages, recursion, complexity, interactive proofs, oracle trees.",
+      "tests": [
+        "DSAExperimentation.Tests/Domain/Mathematics/Category/AutomataTheoryTests.cs",
+        "DSAExperimentation.Tests/Domain/Mathematics/Category/RecursionTheoryTests.cs",
+        "DSAExperimentation.Tests/Domain/Mathematics/Category/ComplexityBridgesTests.cs"
+      ]
+    },
+    {
+      "id": "statistics",
+      "domain": "Formal sciences",
+      "status": "witnessed",
+      "evidence": [
+        "DSAExperimentation/Domain/Mathematics/Measure/StatisticalInference.cs",
+        "DSAExperimentation/Domain/Mathematics/Measure/MathematicalStatistics.cs",
+        "DSAExperimentation/Domain/Mathematics/Measure/ProbabilityLaws.cs",
+        "DSAExperimentation.Tests/Domain/Mathematics/Measure"
+      ],
+      "notes": "Concentration, Bayes, Cramer-Rao, sufficiency, testing, least squares.",
+      "tests": [
+        "DSAExperimentation.Tests/Domain/Mathematics/Measure/ProbabilityAndStatisticsTests.cs",
+        "DSAExperimentation.Tests/Domain/Mathematics/Measure/FinanceAndDecisionTests.cs"
+      ]
+    },
+    {
+      "id": "information_theory",
+      "domain": "Formal sciences",
+      "status": "witnessed",
+      "evidence": [
+        "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/InformationTheory.cs",
+        "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/Modulation.cs",
+        "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/AdvancedCodes.cs",
+        "DSAExperimentation.Tests/Domain/Mathematics/Algebra/LinearCode/InformationTheoryTests.cs",
+        "DSAExperimentation.Tests/Domain/Mathematics/Algebra/LinearCode/ModulationTests.cs",
+        "DSAExperimentation.Tests/Domain/Mathematics/Algebra/LinearCode/AdvancedCodesTests.cs"
+      ],
+      "notes": "Entropy, mutual information, DPI, BSC/BEC capacity, rate-distortion, BPSK/QPSK/QAM modulation and BCH/LDPC/turbo codes.",
+      "tests": [
+        "DSAExperimentation.Tests/Domain/Mathematics/Algebra/LinearCode/InformationTheoryTests.cs",
+        "DSAExperimentation.Tests/Domain/Mathematics/Algebra/LinearCode/CommunicationTheoryTests.cs"
+      ]
+    },
+    {
+      "id": "physics",
+      "domain": "Physical sciences",
+      "status": "witnessed",
+      "evidence": [
+        "DSAExperimentation/Domain/Mathematics/Algebra/Representations/FundamentalPhysics.cs",
+        "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumMechanics.cs",
+        "DSAExperimentation/Domain/Mathematics/Algebra/Representations/SolidStatePhysics.cs",
+        "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumComputing.cs",
+        "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumInformation.cs",
+        "DSAExperimentation/Domain/Science/Physics/ClassicalPhysics.cs",
+        "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations",
+        "DSAExperimentation.Tests/Domain/Science/Physics"
+      ],
+      "notes": "Finite structural QM/GR/EM/SM, solid-state, quantum-information and classical thermodynamics/optics/waves/mechanics witnesses; numerical continuum and empirical physics remain deferred with W12.",
+      "tests": [
+        "DSAExperimentation.Tests/Domain/Science/Physics/ClassicalPhysicsTests.cs",
+        "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/FundamentalPhysicsTests.cs",
+        "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/ModernPhysicsTests.cs",
+        "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/ChernNumberTests.cs",
+        "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/QuantumChannelsTests.cs"
+      ]
+    },
+    {
+      "id": "chemistry",
+      "domain": "Physical sciences",
+      "status": "witnessed",
+      "evidence": [
+        "DSAExperimentation/Domain/Science/Chemistry",
+        "DSAExperimentation.Tests/Domain/Science/Chemistry"
+      ],
+      "notes": "118-element periodic table, nested chemical-formula parser, equation balancing and tests.",
+      "tests": [
+        "DSAExperimentation.Tests/Domain/Science/Chemistry/ChemistryTests.cs"
+      ]
+    },
+    {
+      "id": "astronomy",
+      "domain": "Physical sciences",
+      "status": "witnessed",
+      "evidence": [
+        "DSAExperimentation/Domain/Science/Astronomy/AstronomyFacts.cs",
+        "DSAExperimentation.Tests/Domain/Science/Astronomy/AstronomyTests.cs"
+      ],
+      "notes": "Kepler third law, circular orbital speed, Hubble recession speed and stellar luminosity.",
+      "tests": [
+        "DSAExperimentation.Tests/Domain/Science/Astronomy/AstronomyTests.cs"
+      ]
+    },
+    {
+      "id": "earth_and_planetary_sciences",
+      "domain": "Physical sciences",
+      "status": "witnessed",
+      "evidence": [
+        "DSAExperimentation/Domain/Science/Earth/EarthSciences.cs",
+        "DSAExperimentation.Tests/Domain/Science/Earth/EarthTests.cs"
+      ],
+      "notes": "Great-circle haversine distance and seismic-energy relations as finite earth-science witnesses.",
+      "tests": [
+        "DSAExperimentation.Tests/Domain/Science/Earth/EarthTests.cs"
+      ]
+    },
+    {
+      "id": "materials_science",
+      "domain": "Physical sciences",
+      "status": "witnessed",
+      "evidence": [
+        "DSAExperimentation/Domain/Mathematics/Algebra/Representations/SolidStatePhysics.cs",
+        "DSAExperimentation/Domain/Science/Materials/Crystallography.cs",
+        "DSAExperimentation.Tests/Domain/Science/Earth/EarthTests.cs"
+      ],
+      "notes": "Solid-state tight-binding/Ising/Chern models plus crystallographic Bragg and cubic plane-spacing facts.",
+      "tests": [
+        "DSAExperimentation.Tests/Domain/Science/Earth/EarthTests.cs"
+      ]
+    },
+    {
+      "id": "biology",
+      "domain": "Life sciences",
+      "status": "witnessed",
+      "evidence": [
+        "DSAExperimentation/Domain/Science/Dna",
+        "DSAExperimentation/Domain/Science/Biology/MolecularBiology.cs",
+        "DSAExperimentation/DataStructures/Sequences/Text/BurrowsWheeler.cs",
+        "DSAExperimentation.Tests/Domain/Science/Biology",
+        "DSAExperimentation.Tests/DataStructures/Sequences/Text/W18BioinformaticsTests.cs"
+      ],
+      "notes": "DNA bases, central dogma, population genetics and W18 bioinformatics; no cell biology or physiology.",
+      "tests": [
+        "DSAExperimentation.Tests/Domain/Science/Biology/BiologyTests.cs",
+        "DSAExperimentation.Tests/DataStructures/Sequences/Text/W18BioinformaticsTests.cs"
+      ]
+    },
+    {
+      "id": "genetics_and_genomics",
+      "domain": "Life sciences",
+      "status": "witnessed",
+      "evidence": [
+        "DSAExperimentation/Domain/Science/Dna",
+        "DSAExperimentation/Domain/Science/Biology/MolecularBiology.cs",
+        "DSAExperimentation/DataStructures/Sequences/Text/BurrowsWheeler.cs",
+        "DSAExperimentation.Tests/Domain/Science/Biology/BiologyTests.cs"
+      ],
+      "notes": "DNA complement/transcription/translation, Hardy-Weinberg, sequence assembly and indexing; no gene-regulation models.",
+      "tests": [
+        "DSAExperimentation.Tests/Domain/Science/Biology/BiologyTests.cs"
+      ]
+    },
+    {
+      "id": "biochemistry",
+      "domain": "Life sciences",
+      "status": "witnessed",
+      "evidence": [
+        "DSAExperimentation/Domain/Science/Biochemistry/EnzymeKinetics.cs",
+        "DSAExperimentation.Tests/Domain/Science/Biology/BiologyTests.cs"
+      ],
+      "notes": "Michaelis-Menten kinetics, competitive inhibition, first-order pharmacokinetics and Fick oxygen consumption.",
+      "tests": [
+        "DSAExperimentation.Tests/Domain/Science/Biology/BiologyTests.cs"
+      ]
+    },
+    {
+      "id": "ecology_and_evolution",
+      "domain": "Life sciences",
+      "status": "witnessed",
+      "evidence": [
+        "DSAExperimentation/Domain/Science/Ecology/EcologyModels.cs",
+        "DSAExperimentation.Tests/Domain/Science/Ecology/EcologyTests.cs"
+      ],
+      "notes": "Logistic growth, Lotka-Volterra predator-prey step and viability-selection allele recursion.",
+      "tests": [
+        "DSAExperimentation.Tests/Domain/Science/Ecology/EcologyTests.cs"
+      ]
+    },
+    {
+      "id": "neuroscience",
+      "domain": "Life sciences",
+      "status": "witnessed",
+      "evidence": [
+        "DSAExperimentation/Domain/Science/Neuroscience/NeuronModels.cs",
+        "DSAExperimentation.Tests/Domain/Science/Neuroscience/NeuroscienceTests.cs"
+      ],
+      "notes": "Leaky integrate-and-fire neuron and discrete SIR epidemic dynamics as finite models.",
+      "tests": [
+        "DSAExperimentation.Tests/Domain/Science/Neuroscience/NeuroscienceTests.cs"
+      ]
+    },
+    {
+      "id": "medicine",
+      "domain": "Life sciences",
+      "status": "witnessed",
+      "evidence": [
+        "DSAExperimentation/Domain/Science/Biochemistry/EnzymeKinetics.cs",
+        "DSAExperimentation/Domain/Science/Neuroscience/NeuronModels.cs",
+        "DSAExperimentation.Tests/Domain/Science/Neuroscience/NeuroscienceTests.cs"
+      ],
+      "notes": "Pharmacokinetic half-life clearance, Fick oxygen consumption and SIR epidemiology; clinical content stays modeled.",
+      "tests": [
+        "DSAExperimentation.Tests/Domain/Science/Neuroscience/NeuroscienceTests.cs"
+      ]
+    },
+    {
+      "id": "computer_engineering",
+      "domain": "Engineering",
+      "status": "witnessed",
+      "evidence": [
+        "DSAExperimentation/Domain/Computing/Circuits",
+        "DSAExperimentation/Algorithms/EDA",
+        "DSAExperimentation.Tests/Domain/Computing/Circuits",
+        "DSAExperimentation.Tests/Algorithms/EDA"
+      ],
+      "notes": "Structural circuits, adders, HLS, BDD, QMC, ATPG, placement/floorplanning/routing/bisection; behavioral simulation out of scope.",
+      "tests": [
+        "DSAExperimentation.Tests/Domain/Computing/Circuits/CircuitTests.cs"
+      ]
+    },
+    {
+      "id": "electrical_engineering",
+      "domain": "Engineering",
+      "status": "witnessed",
+      "evidence": [
+        "DSAExperimentation/Domain/Computing/Circuits/AnalogCircuits.cs",
+        "DSAExperimentation/Domain/Mathematics/Algebra/Representations/ControlSystems.cs",
+        "DSAExperimentation/Domain/Science/Engineering/EngineeringFacts.cs",
+        "DSAExperimentation.Tests/Domain/Computing/Circuits/CircuitTests.cs",
+        "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/ControlSystemsTests.cs",
+        "DSAExperimentation.Tests/Domain/Science/Engineering/EngineeringTests.cs"
+      ],
+      "notes": "Nodal analysis, Mobius/Smith chart, symmetrical components, transfer matrices, AC series-RLC impedance and classical transfer-function/state-space/Kalman control analysis.",
+      "tests": [
+        "DSAExperimentation.Tests/Domain/Computing/Circuits/CircuitTests.cs"
+      ]
+    },
+    {
+      "id": "mechanical_engineering",
+      "domain": "Engineering",
+      "status": "witnessed",
+      "evidence": [
+        "DSAExperimentation/Domain/Science/Engineering/EngineeringFacts.cs",
+        "DSAExperimentation/Domain/Mathematics/Topology/ConservativeNetwork.cs",
+        "DSAExperimentation.Tests/Domain/Science/Engineering/EngineeringTests.cs"
+      ],
+      "notes": "Spring combinations, beam reactions and conservative-network force balance; FEM/CFD remain W12.",
+      "tests": [
+        "DSAExperimentation.Tests/Domain/Science/Engineering/EngineeringTests.cs"
+      ]
+    },
+    {
+      "id": "civil_and_structural_engineering",
+      "domain": "Engineering",
+      "status": "witnessed",
+      "evidence": [
+        "DSAExperimentation/Domain/Science/Engineering/EngineeringFacts.cs",
+        "DSAExperimentation/Domain/Mathematics/Topology/ConservativeNetwork.cs",
+        "DSAExperimentation.Tests/Domain/Science/Engineering/EngineeringTests.cs"
+      ],
+      "notes": "Simply-supported beam reactions and conservation-law truss/graph modelling; full structural analysis stays modeled.",
+      "tests": [
+        "DSAExperimentation.Tests/Domain/Science/Engineering/EngineeringTests.cs"
+      ]
+    },
+    {
+      "id": "chemical_engineering",
+      "domain": "Engineering",
+      "status": "witnessed",
+      "evidence": [
+        "DSAExperimentation/Domain/Science/Engineering/EngineeringFacts.cs",
+        "DSAExperimentation/Domain/Mathematics/Topology/ConservativeNetwork.cs",
+        "DSAExperimentation.Tests/Domain/Science/Engineering/EngineeringTests.cs"
+      ],
+      "notes": "CSTR conversion, residence time and conservation-law network structure; transport and process simulation stay W12.",
+      "tests": [
+        "DSAExperimentation.Tests/Domain/Science/Engineering/EngineeringTests.cs"
+      ]
+    },
+    {
+      "id": "biomedical_engineering",
+      "domain": "Engineering",
+      "status": "witnessed",
+      "evidence": [
+        "DSAExperimentation/Domain/Science/Engineering/EngineeringFacts.cs",
+        "DSAExperimentation.Tests/Domain/Science/Engineering/EngineeringTests.cs"
+      ],
+      "notes": "Du Bois body surface area, clearance, Fick oxygen consumption and pharmacokinetics.",
+      "tests": [
+        "DSAExperimentation.Tests/Domain/Science/Engineering/EngineeringTests.cs"
+      ]
+    },
+    {
+      "id": "aerospace_engineering",
+      "domain": "Engineering",
+      "status": "witnessed",
+      "evidence": [
+        "DSAExperimentation/Domain/Science/Engineering/AerospaceEnvironmentalNuclear.cs",
+        "DSAExperimentation.Tests/Domain/Science/Engineering/AerospaceEnvironmentalNuclearTests.cs"
+      ],
+      "notes": "Rocket equation, lift formula and thrust-to-weight ratio.",
+      "tests": [
+        "DSAExperimentation.Tests/Domain/Science/Engineering/AerospaceEnvironmentalNuclearTests.cs"
+      ]
+    },
+    {
+      "id": "industrial_and_operations_research",
+      "domain": "Engineering",
+      "status": "witnessed",
+      "evidence": [
+        "DSAExperimentation/Domain/Science/Engineering/EngineeringFacts.cs",
+        "DSAExperimentation/Algorithms/Graphs/Flow",
+        "DSAExperimentation/Algorithms/Graphs/Matching",
+        "DSAExperimentation/Algorithms/Learning",
+        "DSAExperimentation.Tests/Domain/Science/Engineering/EngineeringTests.cs"
+      ],
+      "notes": "EOQ, M/M/1 queue, Little law, flow/matching/LP and optimization/learning engines.",
+      "tests": [
+        "DSAExperimentation.Tests/Domain/Science/Engineering/EngineeringTests.cs",
+        "DSAExperimentation.Tests/Algorithms/Graphs/Flow/FlowAndMatchingTests.cs"
+      ]
+    },
+    {
+      "id": "environmental_engineering",
+      "domain": "Engineering",
+      "status": "witnessed",
+      "evidence": [
+        "DSAExperimentation/Domain/Science/Engineering/AerospaceEnvironmentalNuclear.cs",
+        "DSAExperimentation.Tests/Domain/Science/Engineering/AerospaceEnvironmentalNuclearTests.cs"
+      ],
+      "notes": "Flow mixing, BOD decay and removal efficiency.",
+      "tests": [
+        "DSAExperimentation.Tests/Domain/Science/Engineering/AerospaceEnvironmentalNuclearTests.cs"
+      ]
+    },
+    {
+      "id": "nuclear_engineering",
+      "domain": "Engineering",
+      "status": "witnessed",
+      "evidence": [
+        "DSAExperimentation/Domain/Science/Engineering/AerospaceEnvironmentalNuclear.cs",
+        "DSAExperimentation.Tests/Domain/Science/Engineering/AerospaceEnvironmentalNuclearTests.cs"
+      ],
+      "notes": "Radioactive decay, activity and mass-energy release.",
+      "tests": [
+        "DSAExperimentation.Tests/Domain/Science/Engineering/AerospaceEnvironmentalNuclearTests.cs"
+      ]
+    },
+    {
+      "id": "media_and_audio_engineering",
+      "domain": "Engineering",
+      "status": "witnessed",
+      "evidence": [
+        "DSAExperimentation/Domain/Media",
+        "DSAExperimentation/Algorithms/Media",
+        "DSAExperimentation.Tests/Domain/Media",
+        "DSAExperimentation.Tests/Algorithms/Media"
+      ],
+      "notes": "Colour spaces, morphology, kernels, DCT, audio encodings and image algorithms.",
+      "tests": [
+        "DSAExperimentation.Tests/Domain/Media/Image/MediaImageTests.cs",
+        "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Harmonic/DiscreteCosineTransformTests.cs"
+      ]
+    },
+    {
+      "id": "machine_learning",
+      "domain": "Computing and interdisciplinary",
+      "status": "witnessed",
+      "evidence": [
+        "DSAExperimentation/Algorithms/Learning",
+        "DSAExperimentation.Tests/Algorithms/Learning"
+      ],
+      "notes": "Classic ML algorithms, statistical learning theory and kernels; neural/deep learning out of scope.",
+      "tests": [
+        "DSAExperimentation.Tests/Algorithms/Learning/ClassicLearningTests.cs",
+        "DSAExperimentation.Tests/Domain/Mathematics/Measure/StatisticalLearningTests.cs",
+        "DSAExperimentation.Tests/Algorithms/Learning/MlExtensionsTests.cs"
+      ]
+    },
+    {
+      "id": "economics",
+      "domain": "Social sciences",
+      "status": "witnessed",
+      "evidence": [
+        "DSAExperimentation/Domain/Mathematics/Relation/Preference/Microeconomics.cs",
+        "DSAExperimentation/Domain/Mathematics/Relation/Preference/Macroeconomics.cs",
+        "DSAExperimentation/Domain/Mathematics/Relation/Preference/MicroeconomicTheorems.cs",
+        "DSAExperimentation.Tests/Domain/Mathematics/Relation/Preference"
+      ],
+      "notes": "Micro/macro theorems and finite witnesses; DSGE numerical side deferred.",
+      "tests": [
+        "DSAExperimentation.Tests/Domain/Mathematics/Relation/Preference/MicroeconomicsTests.cs",
+        "DSAExperimentation.Tests/Domain/Mathematics/Relation/Preference/EconomicsTests.cs"
+      ]
+    },
+    {
+      "id": "finance",
+      "domain": "Social sciences",
+      "status": "witnessed",
+      "evidence": [
+        "DSAExperimentation/Domain/Mathematics/Measure/Finance.cs",
+        "DSAExperimentation.Tests/Domain/Mathematics/Measure/FinanceAndDecisionTests.cs"
+      ],
+      "notes": "Time value, binomial pricing, FTAP martingale and risk measures; Black-Scholes stays modeled.",
+      "tests": [
+        "DSAExperimentation.Tests/Domain/Mathematics/Measure/FinanceAndDecisionTests.cs"
+      ]
+    },
+    {
+      "id": "game_theory",
+      "domain": "Social sciences",
+      "status": "witnessed",
+      "evidence": [
+        "DSAExperimentation/Domain/Mathematics/Algebra/Game",
+        "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Game"
+      ],
+      "notes": "Normal-form Nash/minimax, Shapley, partizan games, replicator dynamics, Bayesian games.",
+      "tests": [
+        "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Game/NormalFormGameTests.cs",
+        "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Game/PartizanAndReplicatorTests.cs",
+        "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Game/BayesianGamesTests.cs"
+      ]
+    },
+    {
+      "id": "decision_theory",
+      "domain": "Social sciences",
+      "status": "witnessed",
+      "evidence": [
+        "DSAExperimentation/Domain/Mathematics/Measure/DecisionTheory.cs",
+        "DSAExperimentation.Tests/Domain/Mathematics/Measure/FinanceAndDecisionTests.cs"
+      ],
+      "notes": "Expected utility, maximin, minimax regret, Allais and Ellsberg witnesses.",
+      "tests": [
+        "DSAExperimentation.Tests/Domain/Mathematics/Measure/FinanceAndDecisionTests.cs"
+      ]
+    }
+  ],
+  "secondaryCandidates": [
+    {
+      "id": "context_free_parsing",
+      "status": "implemented",
+      "evidence": [
+        "DSAExperimentation/Algorithms/Automata/ContextFreeParsing.cs",
+        "DSAExperimentation.Tests/Algorithms/Automata/ContextFreeParsingTests.cs"
+      ],
+      "notes": "CYK and Earley parsers for context-free grammars."
+    },
+    {
+      "id": "graph_coloring_and_register_allocation",
+      "status": "implemented",
+      "evidence": [
+        "DSAExperimentation/Algorithms/Graphs/Coloring/GraphColoring.cs",
+        "DSAExperimentation.Tests/Algorithms/Graphs/Coloring/GraphColoringTests.cs"
+      ],
+      "notes": "Greedy colouring and Chaitin-style simplify/select register allocation."
+    },
+    {
+      "id": "forward_error_correction",
+      "status": "implemented",
+      "evidence": [
+        "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/ReedSolomon.cs",
+        "DSAExperimentation.Tests/Domain/Mathematics/Algebra/LinearCode/ReedSolomonTests.cs"
+      ],
+      "notes": "Six-symbol Reed-Solomon code over F_7 correcting one error."
+    },
+    {
+      "id": "branch_prediction",
+      "status": "implemented",
+      "evidence": [
+        "DSAExperimentation/Domain/Computing/Prediction/BranchPredictors.cs",
+        "DSAExperimentation.Tests/Domain/Computing/Prediction/BranchPredictorsTests.cs"
+      ],
+      "notes": "Two-bit saturating, gshare, perceptron and tournament predictors."
+    },
+    {
+      "id": "byte_pair_tokenization",
+      "status": "implemented",
+      "evidence": [
+        "DSAExperimentation/Algorithms/Sequences/Text/BytePairEncoding.cs",
+        "DSAExperimentation.Tests/Algorithms/Sequences/Text/BytePairEncodingTests.cs"
+      ],
+      "notes": "Iterative frequent-pair merge training and encoding."
+    },
+    {
+      "id": "expression_evaluation_strategies",
+      "status": "implemented",
+      "evidence": [
+        "DSAExperimentation/Algorithms/Languages/ExpressionEvaluator.cs",
+        "DSAExperimentation.Tests/Algorithms/Languages/ExpressionEvaluatorTests.cs"
+      ],
+      "notes": "Tree-walk evaluator and compiled stack-machine bytecode agreeing on shared trees."
+    },
+    {
+      "id": "content_addressed_storage",
+      "status": "implemented",
+      "evidence": [
+        "DSAExperimentation/Mechanisms/Storage/ContentAddressedStore.cs",
+        "DSAExperimentation.Tests/Mechanisms/Storage/ContentAddressedStoreTests.cs"
+      ],
+      "notes": "SHA-256 content-addressed in-memory blob store with integrity verification."
+    }
+  ],
+  "missedGapsAudit": [
+    {
+      "gap": "signal/communication/control/learning-theory subject audit (FFT algorithm, Nyquist sampling, z-transform, uncertainty principle, compressed sensing, wavelets, analytic signal, BSC/BEC/AWGN transition matrices, matched filter, MAP/ML detection, CDMA/OFDM, Mason signal-flow graphs)",
+      "why": "The newly recorded control/communication note asserted that learning theory and signal processing were complete (Fourier/FFT/convolution/DCT/wavelet), but that prose was not checked against files: only a finite O(n^2) DFT, DCT and image convolution existed, the only Wavelet hit was a WaveletTree data structure, and sampling/z-transform/uncertainty/compressed-sensing/analytic-signal, channel transition models, matched filter, MAP/ML detection, CDMA/OFDM and signal-flow graphs were absent. Earlier loop stops trusted the note and had no per-subject subfield checklist, so these gaps stayed hidden.",
+      "correction": "Implemented all listed signal, communication and control facts with tests, mapped learning-theory evidence explicitly, and added subjectSubfields to FIELD-COVERAGE.json with a FieldCoverageTests guard and report counts."
+    },
+    {
+      "gap": "control and communication residue (modulation, advanced codes, transfer functions, state-space, frequency-domain analysis, Kalman filter)",
+      "why": "Earlier inventory passes treated communication as covered by source coding, channel capacity and Hamming/Reed-Solomon, and control as covered by the PID/Lyapunov laws in VariationalCalculus, without a subfield checklist for modulation, advanced codes or the control-analysis stack. The newly recorded objective was not present during those loop stops; the dynamic recorded-objective mapping guard only caught it once recorded.",
+      "correction": "Implemented modulation (BPSK/QPSK/square QAM), advanced codes (BCH, LDPC, turbo BCJR), and control analysis (transfer functions, state-space controllability/observability, Bode/Nyquist/root-locus, 1D Kalman filter) with tests."
+    },
+    {
+      "gap": "non-itemized Program W secondary candidates (context-free parsing, register allocation, forward error correction, branch prediction, tokenization, expression evaluation, content-addressed storage)",
+      "why": "Program W recorded these only as secondary candidate notes rather than itemized worklist objectives, so the objective loop and the field-coverage guard never required a disposition for them; earlier loop stops checked what was itemized and the 32-field taxonomy and did not audit the candidate note list.",
+      "correction": "Implemented each candidate with tests and added a secondaryCandidates section to FIELD-COVERAGE.json with evidence and a FieldCoverageTests guard."
+    },
+    {
+      "gap": "special_relativity, optics, standard-model content and extended GR/QM models",
+      "why": "The coverage inventory tracked physics as one implemented field, so thin subfields were hidden under the field-level status. Earlier loop stops also treated recorded survey notes and generic structural reductions as field coverage instead of checking the physics subfield list; green tests only verified the witnesses that existed.",
+      "correction": "Added explicit physicsSubfields with evidence, implemented SR/optics/SM/GR/QM models, and required subfield checks in FieldCoverageTests."
+    },
+    {
+      "gap": "other scientific fields (chemistry, biology, earth, materials, engineering)",
+      "why": "The field survey (~40 notes) omitted or only reduced them, and previous sessions equated the recorded survey notes with all science fields without a taxonomy guard.",
+      "correction": "Added the 32-field taxonomy in FIELD-COVERAGE.json and the field-coverage guard/CLI before claiming completeness."
+    },
+    {
+      "gap": "astronomy, ecology/evolution, aerospace, environmental and nuclear engineering",
+      "why": "They were previously marked out-of-scope or deferred because the field survey only noted them as reductions/ODE instances and the coarse field inventory had no required witnesses for them; the loop stopped on the earlier field list.",
+      "correction": "Added dedicated finite witnesses and tests for each field and updated FIELD-COVERAGE statuses to implemented."
+    },
+    {
+      "gap": "recognition/transfer experiment",
+      "why": "It was treated as owner practice outside code and left deferred; the log and measures existed but no experiment runner consumed them.",
+      "correction": "Added the RecognitionExperiment runner and tests over ProgressAttempt/progress log."
+    },
+    {
+      "gap": "structural completeness guard (generic objective notes, hand-written subfield lists, witness-vs-covered status conflation, outline-to-repo audit, honest partial claim)",
+      "why": "The guard validated the inventory against itself: 27 of 36 objectives had only a generic note and no evidence path, subfield lists were written after each challenge, and all 32 fields were marked implemented from finite witnesses despite notes admitting deferred numerical/empirical sides. No checked-in canonical outline existed, so unseen omissions could not fail the guard.",
+      "correction": "Added COVERAGE-OUTLINES.json with canonical field and subject outlines and per-item dispositions, required evidence+test symbols for implemented objectives and outline items, changed field status to covered/witnessed/partial based on outline dispositions, set claim to partial, and updated FieldCoverageTests/field-coverage to audit from the outline into the repository and report open items."
+    }
+  ]
 }

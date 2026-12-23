@@ -1,0 +1,1673 @@
+{
+  "schemaVersion": 2,
+  "notes": "Canonical per-field and per-subject outlines. Every outline item needs an explicit disposition. covered/witnessed items are verified against a concrete public symbol in the evidence path and a named test symbol in the test file. deferred/partial/missing are open gaps; out-of-scope needs an explicit note. Do not add a hand-remembered subfield list: extend this outline and disposition every item.",
+  "fields": {
+    "mathematics": {
+      "canonicalSource": "Standard mathematics taxonomy (algebra, number theory, combinatorics, order, topology/geometry, analysis, measure/probability, logic/category/type theory).",
+      "items": [
+        {
+          "id": "algebra_and_number_theory",
+          "topic": "Algebra, rings, fields, groups and number theory",
+          "status": "witnessed",
+          "notes": "Finite algebraic structures and number-theory witnesses are implemented; infinite/analytic algebra remains modeled.",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Algebra/"
+          ],
+          "symbol": "ICStarAlgebra",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/CStar/CStarAlgebraTests.cs"
+          ],
+          "testSymbol": "CStarAlgebraTests"
+        },
+        {
+          "id": "order_and_lattices",
+          "topic": "Order theory, lattices and fixed points",
+          "status": "witnessed",
+          "notes": "Finite lattice and fixed-point laws are implemented; continuous domain theory is not.",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Relation/AscendingFixedPoint.cs",
+            "DSAExperimentation/Domain/Mathematics/Relation/DescendingFixedPoint.cs"
+          ],
+          "symbol": "AscendingFixedPoint",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Relation/FixedPointLawTests.cs"
+          ],
+          "testSymbol": "FixedPointLawTests"
+        },
+        {
+          "id": "topology_and_homology",
+          "topic": "Geometry, topology, homology and higher categories",
+          "status": "witnessed",
+          "notes": "Finite simplicial, gluings, metric and homology witnesses are implemented; continuous topology is not.",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Topology",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Homology"
+          ],
+          "symbol": "AngleUnits",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Topology/AngleUnitsTests.cs"
+          ],
+          "testSymbol": "AngleUnitsTests"
+        },
+        {
+          "id": "measure_probability_and_statistics",
+          "topic": "Measure, probability and statistics",
+          "status": "witnessed",
+          "notes": "Finite measures, concentration, sampling and statistical facts are implemented; continuum analysis remains W12.",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Measure/"
+          ],
+          "symbol": "ExpectedUtility",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Measure/FinanceAndDecisionTests.cs"
+          ],
+          "testSymbol": "FinanceAndDecisionTests"
+        },
+        {
+          "id": "category_type_and_logic",
+          "topic": "Category theory, type theory and logic",
+          "status": "witnessed",
+          "notes": "Finite category, topos, type and proof witnesses are implemented; large-scale category theory is not.",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Category/"
+          ],
+          "symbol": "PushdownTransition",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Category/AutomataTheoryTests.cs"
+          ],
+          "testSymbol": "AutomataTheoryTests"
+        },
+        {
+          "id": "continuous_real_and_functional_analysis",
+          "topic": "Real, complex and functional analysis",
+          "status": "deferred",
+          "notes": "No continuous real/functional analysis; only finite algebraic/measure witnesses; numerical continuum wing deferred with W12."
+        }
+      ]
+    },
+    "logic": {
+      "canonicalSource": "Standard logic outline: propositional, predicate, modal, substructural, proof theory, type-theoretic logic, computability.",
+      "items": [
+        {
+          "id": "propositional_proof_systems",
+          "topic": "Propositional Hilbert and natural-deduction proof systems",
+          "status": "covered",
+          "notes": "Hilbert axioms K/S and natural deduction are checked by tests.",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Category/HilbertLogic.cs",
+            "DSAExperimentation/Domain/Mathematics/Category/NaturalDeduction.cs"
+          ],
+          "symbol": "PropositionalFormula",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Category/HilbertLogicTests.cs"
+          ],
+          "testSymbol": "HilbertLogicTests"
+        },
+        {
+          "id": "substructural_modal_and_agm",
+          "topic": "Substructural, modal and belief-revision logics",
+          "status": "witnessed",
+          "notes": "Finite substructural/provability/AGM witnesses are implemented; general modal completeness is not.",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Category/SubstructuralLogic.cs",
+            "DSAExperimentation/Domain/Mathematics/Relation/Provability/ProvabilityLogic.cs"
+          ],
+          "symbol": "StructuralRules",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Category/SubstructuralLogicTests.cs"
+          ],
+          "testSymbol": "SubstructuralLogicTests"
+        },
+        {
+          "id": "lambda_calculus_and_curry_howard",
+          "topic": "STLC, System F, dependent types and Curry-Howard",
+          "status": "covered",
+          "notes": "Type checking and normalization witnesses are implemented and tested.",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Category/SimplyTypedLambda.cs",
+            "DSAExperimentation/Domain/Mathematics/Category/SystemF.cs",
+            "DSAExperimentation/Domain/Mathematics/Category/DependentTypes.cs"
+          ],
+          "symbol": "SimpleType",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Category/SimplyTypedLambdaTests.cs"
+          ],
+          "testSymbol": "SimplyTypedLambdaTests"
+        },
+        {
+          "id": "first_order_model_theory_completeness",
+          "topic": "First-order model theory and completeness",
+          "status": "deferred",
+          "notes": "Finite Kripke/model-theory witnesses exist, but general first-order completeness and compactness are not implemented."
+        }
+      ]
+    },
+    "theoretical_computer_science": {
+      "canonicalSource": "Standard TCS outline: automata/languages, computability, complexity, interactive proofs, algorithms theory.",
+      "items": [
+        {
+          "id": "automata_and_formal_languages",
+          "topic": "Automata, pumping lemmas and formal-language closure",
+          "status": "covered",
+          "notes": "Pushdown/Buchi/weighted automata and language closure are implemented with tests.",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Category/AutomataTheory.cs",
+            "DSAExperimentation/Domain/Mathematics/Category/RegularLanguageClosure.cs"
+          ],
+          "symbol": "PushdownTransition",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Category/AutomataTheoryTests.cs"
+          ],
+          "testSymbol": "AutomataTheoryTests"
+        },
+        {
+          "id": "computability_and_recursion_theory",
+          "topic": "Kolmogorov complexity, hierarchy, degrees and Rice's theorem",
+          "status": "covered",
+          "notes": "Finite recursion-theory witnesses and laws are implemented.",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Category/RecursionTheory.cs",
+            "DSAExperimentation/Domain/Mathematics/Category/KolmogorovComplexity.cs"
+          ],
+          "symbol": "ArithmeticalKind",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Category/RecursionTheoryTests.cs"
+          ],
+          "testSymbol": "RecursionTheoryTests"
+        },
+        {
+          "id": "complexity_and_interactive_proofs",
+          "topic": "Descriptive/circuit complexity and interactive proofs",
+          "status": "covered",
+          "notes": "Finite complexity bridges and interactive-proof witnesses are implemented.",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Category/ComplexityBridges.cs",
+            "DSAExperimentation/Domain/Mathematics/Category/ComplexityLaws.cs",
+            "DSAExperimentation/Domain/Mathematics/Category/InteractiveProofs.cs"
+          ],
+          "symbol": "PolynomialKind",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Category/ComplexityBridgesTests.cs"
+          ],
+          "testSymbol": "ComplexityBridgesTests"
+        },
+        {
+          "id": "approximation_and_randomized_algorithms_theory",
+          "topic": "Approximation-ratio and randomized algorithm theory",
+          "status": "deferred",
+          "notes": "No dedicated approximation-ratio or randomized-complexity theory beyond finite witnesses."
+        }
+      ]
+    },
+    "statistics": {
+      "canonicalSource": "Standard statistics outline: probability laws, estimation, hypothesis testing, regression, stochastic processes.",
+      "items": [
+        {
+          "id": "probability_and_concentration",
+          "topic": "Probability laws and concentration inequalities",
+          "status": "witnessed",
+          "notes": "Concentration, Bayes and limit-theorem facts are implemented; general measure theory is not.",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Measure/ProbabilityLaws.cs",
+            "DSAExperimentation/Domain/Mathematics/Measure/DistributionSamplers.cs"
+          ],
+          "symbol": "Concentration",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Measure/ProbabilityAndStatisticsTests.cs"
+          ],
+          "testSymbol": "ProbabilityAndStatisticsTests"
+        },
+        {
+          "id": "estimation_and_hypothesis_testing",
+          "topic": "Cramer-Rao, sufficiency, testing and least squares",
+          "status": "covered",
+          "notes": "Finite statistical inference and testing witnesses are implemented.",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Measure/MathematicalStatistics.cs",
+            "DSAExperimentation/Domain/Mathematics/Measure/StatisticalInference.cs"
+          ],
+          "symbol": "NeymanPearson",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Measure/ProbabilityAndStatisticsTests.cs"
+          ],
+          "testSymbol": "ProbabilityAndStatisticsTests"
+        },
+        {
+          "id": "stochastic_processes_and_markov_chains",
+          "topic": "Markov chains, martingales and decision processes",
+          "status": "witnessed",
+          "notes": "Finite Markov/martingale/MDP witnesses exist; continuous-time stochastic calculus is not.",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Measure/"
+          ],
+          "symbol": "ExpectedUtility",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Measure/FinanceAndDecisionTests.cs"
+          ],
+          "testSymbol": "FinanceAndDecisionTests"
+        },
+        {
+          "id": "multivariate_and_high_dimensional_statistics",
+          "topic": "Multivariate and high-dimensional statistical methods",
+          "status": "deferred",
+          "notes": "No multivariate/high-dimensional inference or asymptotic statistics beyond finite least-squares/estimation witnesses."
+        }
+      ]
+    },
+    "information_theory": {
+      "canonicalSource": "Standard information and communication theory outline.",
+      "items": [
+        {
+          "id": "entropy_and_mutual_information",
+          "topic": "Entropy, mutual information and data processing",
+          "status": "covered",
+          "notes": "Entropy, mutual information and DPI witnesses are implemented.",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/InformationTheory.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/ShannonEntropy.cs"
+          ],
+          "symbol": "InformationTheory",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/LinearCode/InformationTheoryTests.cs"
+          ],
+          "testSymbol": "InformationTheoryTests"
+        },
+        {
+          "id": "channel_capacity_and_rate_distortion",
+          "topic": "Channel capacity and rate-distortion",
+          "status": "covered",
+          "notes": "BSC/BEC/AWGN capacities and binary rate-distortion are implemented.",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/InformationTheory.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/CommunicationTheory.cs"
+          ],
+          "symbol": "InformationTheory",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/LinearCode/InformationTheoryTests.cs"
+          ],
+          "testSymbol": "InformationTheoryTests"
+        },
+        {
+          "id": "channel_models_modulation_and_codes",
+          "topic": "Channel models, modulation and error-correcting codes",
+          "status": "witnessed",
+          "notes": "Finite BSC/BEC/AWGN, QAM/PSK, Hamming/RS/BCH/LDPC/turbo witnesses are implemented; large-block codes remain finite models.",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/CommunicationTheory.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/Modulation.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/AdvancedCodes.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/HammingCode.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/ReedSolomon.cs"
+          ],
+          "symbol": "CommunicationChannels",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/LinearCode/CommunicationTheoryTests.cs"
+          ],
+          "testSymbol": "CommunicationTheoryTests"
+        },
+        {
+          "id": "matched_filter_detection_and_multiple_access",
+          "topic": "Matched filtering, detection and multiple access",
+          "status": "covered",
+          "notes": "Correlation detector, ML/MAP/NP rules, Walsh CDMA and OFDM are implemented.",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/CommunicationTheory.cs",
+            "DSAExperimentation/Domain/Mathematics/Measure/MathematicalStatistics.cs"
+          ],
+          "symbol": "CommunicationChannels",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/LinearCode/CommunicationTheoryTests.cs"
+          ],
+          "testSymbol": "CommunicationTheoryTests"
+        },
+        {
+          "id": "network_information_theory",
+          "topic": "Network and multi-terminal information theory",
+          "status": "deferred",
+          "notes": "No network information theory, distributed coding, or multi-user capacity region."
+        }
+      ]
+    },
+    "physics": {
+      "canonicalSource": "Standard physics taxonomy: classical mechanics, thermodynamics, waves, optics, electromagnetism, relativity, quantum mechanics, quantum information/computing, standard model, solid state.",
+      "items": [
+        {
+          "id": "classical_mechanics_and_thermodynamics",
+          "topic": "Classical mechanics, thermodynamics and waves",
+          "status": "witnessed",
+          "notes": "Finite harmonic/carnot/ideal-gas/wave/spring/beam witnesses exist; continuum mechanics is deferred.",
+          "evidence": [
+            "DSAExperimentation/Domain/Science/Physics/ClassicalPhysics.cs",
+            "DSAExperimentation/Domain/Science/Engineering/EngineeringFacts.cs"
+          ],
+          "symbol": "ClassicalPhysics",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Science/Physics/ClassicalPhysicsTests.cs"
+          ],
+          "testSymbol": "ClassicalPhysicsTests"
+        },
+        {
+          "id": "optics_and_waves",
+          "topic": "Optics and wave phenomena",
+          "status": "witnessed",
+          "notes": "Ray optics, interference, diffraction and photon-energy models exist; numerical electromagnetics is deferred.",
+          "evidence": [
+            "DSAExperimentation/Domain/Science/Physics/ClassicalPhysics.cs",
+            "DSAExperimentation/Domain/Science/Physics/QuantumModels.cs"
+          ],
+          "symbol": "ClassicalPhysics",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Science/Physics/ClassicalPhysicsTests.cs"
+          ],
+          "testSymbol": "ClassicalPhysicsTests"
+        },
+        {
+          "id": "electromagnetism",
+          "topic": "Electromagnetism and gauge fields",
+          "status": "witnessed",
+          "notes": "Finite U(1) gauge/field-tensor witnesses exist; full Maxwell dynamics is not.",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/FundamentalPhysics.cs"
+          ],
+          "symbol": "StaticSphereSpacetimeMetric",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/FundamentalPhysicsTests.cs"
+          ],
+          "testSymbol": "FundamentalPhysicsTests"
+        },
+        {
+          "id": "special_and_general_relativity",
+          "topic": "Special and general relativity",
+          "status": "witnessed",
+          "notes": "Lorentz, Schwarzschild, redshift and interval models exist; numerical GR is deferred.",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/SpecialRelativity.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/GeneralRelativityModels.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/FundamentalPhysics.cs"
+          ],
+          "symbol": "SpecialRelativity",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/ModernPhysicsTests.cs"
+          ],
+          "testSymbol": "ModernPhysicsTests"
+        },
+        {
+          "id": "quantum_mechanics",
+          "topic": "Quantum mechanics and quantum models",
+          "status": "witnessed",
+          "notes": "Finite state-space, well/hydrogen/de Broglie models exist; continuum QM is deferred.",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumMechanics.cs",
+            "DSAExperimentation/Domain/Science/Physics/QuantumModels.cs"
+          ],
+          "symbol": "ComplexField",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/ChernNumberTests.cs"
+          ],
+          "testSymbol": "ChernNumberTests"
+        },
+        {
+          "id": "quantum_information_and_computing",
+          "topic": "Quantum information and quantum computing",
+          "status": "witnessed",
+          "notes": "Finite channels, circuits, QFT, Grover/Shor-reduction witnesses exist; physical hardware/error-threshold numerics are deferred.",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumInformation.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumChannels.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumComputing.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumCircuits.cs"
+          ],
+          "symbol": "QuantumInformation",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/QuantumChannelsTests.cs"
+          ],
+          "testSymbol": "QuantumChannelsTests"
+        },
+        {
+          "id": "standard_model_and_solid_state",
+          "topic": "Standard model content and solid-state physics",
+          "status": "witnessed",
+          "notes": "Finite particle-content, charge-anomaly, tight-binding/Ising/Chern witnesses exist; continuum QFT is not.",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/StandardModelContent.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/SolidStatePhysics.cs"
+          ],
+          "symbol": "StandardModelParticle",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/ChernNumberTests.cs"
+          ],
+          "testSymbol": "ChernNumberTests"
+        },
+        {
+          "id": "numerical_continuum_and_empirical_physics",
+          "topic": "Numerical continuum methods and empirical physics",
+          "status": "deferred",
+          "notes": "Numerical PDE/ODE continuum methods and empirical/experimental physics remain deferred with W12."
+        }
+      ]
+    },
+    "chemistry": {
+      "canonicalSource": "Standard chemistry outline: periodic structure, bonding/quantum chemistry, stoichiometry, organic/inorganic, analytical/physical chemistry.",
+      "items": [
+        {
+          "id": "periodic_table_and_stoichiometry",
+          "topic": "Periodic table, formula parsing and equation balancing",
+          "status": "covered",
+          "notes": "118-element table, nested formula parser and balancing tests are implemented.",
+          "evidence": [
+            "DSAExperimentation/Domain/Science/Chemistry/ChemicalElements.cs",
+            "DSAExperimentation/Domain/Science/Chemistry/ChemicalFormula.cs"
+          ],
+          "symbol": "ChemicalElement",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Science/Chemistry/ChemistryTests.cs"
+          ],
+          "testSymbol": "ChemistryTests"
+        },
+        {
+          "id": "quantum_chemistry_and_bonding",
+          "topic": "Quantum chemistry and chemical bonding",
+          "status": "deferred",
+          "notes": "No molecular-orbital, bonding or spectroscopic models beyond element/formula data."
+        },
+        {
+          "id": "organic_inorganic_and_physical_chemistry",
+          "topic": "Organic, inorganic, analytical and physical chemistry",
+          "status": "deferred",
+          "notes": "No reaction mechanisms, thermodynamics/kinetics pathways or analytical chemistry models."
+        }
+      ]
+    },
+    "astronomy": {
+      "canonicalSource": "Standard astronomy outline: orbital mechanics, astrophysics, cosmology, observations.",
+      "items": [
+        {
+          "id": "orbital_mechanics_and_kepler",
+          "topic": "Orbital mechanics and Kepler laws",
+          "status": "witnessed",
+          "notes": "Kepler/orbital-speed/Hubble/luminosity formulas exist; numerical orbital dynamics is deferred.",
+          "evidence": [
+            "DSAExperimentation/Domain/Science/Astronomy/AstronomyFacts.cs"
+          ],
+          "symbol": "AstronomyFacts",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Science/Astronomy/AstronomyTests.cs"
+          ],
+          "testSymbol": "AstronomyTests"
+        },
+        {
+          "id": "astrophysics_cosmology_and_observations",
+          "topic": "Astrophysics, cosmology and observation",
+          "status": "deferred",
+          "notes": "Finite formula witnesses only; no stellar structure, cosmology or observational pipeline."
+        }
+      ]
+    },
+    "earth_and_planetary_sciences": {
+      "canonicalSource": "Standard Earth/planetary outline: geodesy, seismology, geodynamics, atmosphere/climate.",
+      "items": [
+        {
+          "id": "geodesy_and_seismology",
+          "topic": "Geodesy and seismology",
+          "status": "witnessed",
+          "notes": "Haversine distance and seismic-energy witnesses exist; full geodesy/seismology is deferred.",
+          "evidence": [
+            "DSAExperimentation/Domain/Science/Earth/EarthSciences.cs"
+          ],
+          "symbol": "EarthSciences",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Science/Earth/EarthTests.cs"
+          ],
+          "testSymbol": "EarthTests"
+        },
+        {
+          "id": "climate_atmosphere_and_geodynamics",
+          "topic": "Atmospheric, climate and geodynamic modeling",
+          "status": "deferred",
+          "notes": "No climate, atmospheric, geodynamic or planetary-interior numerical models."
+        }
+      ]
+    },
+    "materials_science": {
+      "canonicalSource": "Standard materials science outline: crystallography, solid-state models, thermodynamics/microstructure.",
+      "items": [
+        {
+          "id": "crystallography_and_solid_state",
+          "topic": "Crystallography and solid-state models",
+          "status": "witnessed",
+          "notes": "Bragg/plane-spacing and tight-binding/Ising/Chern witnesses exist; continuum materials modeling is deferred.",
+          "evidence": [
+            "DSAExperimentation/Domain/Science/Materials/Crystallography.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/SolidStatePhysics.cs"
+          ],
+          "symbol": "Crystallography",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Science/Earth/EarthTests.cs"
+          ],
+          "testSymbol": "EarthTests"
+        },
+        {
+          "id": "materials_thermodynamics_and_microstructure",
+          "topic": "Materials thermodynamics, mechanics and microstructure",
+          "status": "deferred",
+          "notes": "No phase-diagram, diffusion, microstructure or mechanical-behavior models."
+        }
+      ]
+    },
+    "biology": {
+      "canonicalSource": "Standard biology outline: molecular/cell biology, physiology, genetics, evolution/ecology, bioinformatics.",
+      "items": [
+        {
+          "id": "molecular_biology_and_central_dogma",
+          "topic": "Molecular biology and central dogma",
+          "status": "witnessed",
+          "notes": "Complement/transcription/translation and population-genetics witnesses exist; cell biology is absent.",
+          "evidence": [
+            "DSAExperimentation/Domain/Science/Biology/MolecularBiology.cs"
+          ],
+          "symbol": "MolecularBiology",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Science/Biology/BiologyTests.cs"
+          ],
+          "testSymbol": "BiologyTests"
+        },
+        {
+          "id": "bioinformatics_sequence_algorithms",
+          "topic": "Sequence indexing and bioinformatics structures",
+          "status": "witnessed",
+          "notes": "BWT/FM-index/de Bruijn witnesses exist; no read mapper or assembler host.",
+          "evidence": [
+            "DSAExperimentation/DataStructures/Sequences/Text/BurrowsWheeler.cs",
+            "DSAExperimentation/Domain/Science/Biology/MolecularBiology.cs"
+          ],
+          "symbol": "BurrowsWheeler",
+          "tests": [
+            "DSAExperimentation.Tests/DataStructures/Sequences/Text/W18BioinformaticsTests.cs"
+          ],
+          "testSymbol": "W18BioinformaticsTests"
+        },
+        {
+          "id": "cell_physiology_and_developmental_biology",
+          "topic": "Cell biology, physiology and developmental biology",
+          "status": "deferred",
+          "notes": "No cell biology, physiology or developmental models; recorded as out of current witness scope."
+        }
+      ]
+    },
+    "genetics_and_genomics": {
+      "canonicalSource": "Standard genetics outline: molecular genetics, population genetics, genomics/regulation.",
+      "items": [
+        {
+          "id": "molecular_genetics_and_population_genetics",
+          "topic": "DNA operations and population genetics",
+          "status": "witnessed",
+          "notes": "Complement, transcription, translation and Hardy-Weinberg/selection witnesses exist.",
+          "evidence": [
+            "DSAExperimentation/Domain/Science/Biology/MolecularBiology.cs",
+            "DSAExperimentation/Domain/Science/Dna/DnaBases.cs"
+          ],
+          "symbol": "MolecularBiology",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Science/Biology/BiologyTests.cs"
+          ],
+          "testSymbol": "BiologyTests"
+        },
+        {
+          "id": "gene_regulation_and_genomics",
+          "topic": "Gene regulation, genomics and genomic analysis",
+          "status": "deferred",
+          "notes": "No gene-regulatory networks, GWAS or genomic-analysis pipelines."
+        }
+      ]
+    },
+    "biochemistry": {
+      "canonicalSource": "Standard biochemistry outline: enzyme kinetics, metabolism, structural biochemistry.",
+      "items": [
+        {
+          "id": "enzyme_and_drug_kinetics",
+          "topic": "Enzyme kinetics and pharmacokinetics",
+          "status": "witnessed",
+          "notes": "Michaelis-Menten, competitive inhibition and first-order pharmacokinetics models exist.",
+          "evidence": [
+            "DSAExperimentation/Domain/Science/Biochemistry/EnzymeKinetics.cs"
+          ],
+          "symbol": "EnzymeKinetics",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Science/Biology/BiologyTests.cs"
+          ],
+          "testSymbol": "BiologyTests"
+        },
+        {
+          "id": "metabolism_and_structural_biochemistry",
+          "topic": "Metabolism, structural and membrane biochemistry",
+          "status": "deferred",
+          "notes": "No metabolic networks, structural biology or membrane-transport models."
+        }
+      ]
+    },
+    "ecology_and_evolution": {
+      "canonicalSource": "Standard ecology/evolution outline: population dynamics, community/ecosystem ecology, evolutionary dynamics.",
+      "items": [
+        {
+          "id": "population_and_evolutionary_dynamics",
+          "topic": "Population and evolutionary dynamics",
+          "status": "witnessed",
+          "notes": "Logistic, Lotka-Volterra and viability-selection witnesses exist.",
+          "evidence": [
+            "DSAExperimentation/Domain/Science/Ecology/EcologyModels.cs"
+          ],
+          "symbol": "EcologyModels",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Science/Ecology/EcologyTests.cs"
+          ],
+          "testSymbol": "EcologyTests"
+        },
+        {
+          "id": "community_ecosystem_and_biodiversity",
+          "topic": "Community ecology, ecosystems and biodiversity",
+          "status": "deferred",
+          "notes": "No ecosystem, biodiversity or spatial ecology models."
+        }
+      ]
+    },
+    "neuroscience": {
+      "canonicalSource": "Standard neuroscience outline: neuron models, network models, cognitive/computational neuroscience.",
+      "items": [
+        {
+          "id": "neuron_and_epidemic_models",
+          "topic": "Neuron models and epidemic dynamics",
+          "status": "witnessed",
+          "notes": "Leaky integrate-and-fire and discrete SIR witnesses exist.",
+          "evidence": [
+            "DSAExperimentation/Domain/Science/Neuroscience/NeuronModels.cs"
+          ],
+          "symbol": "LeakyIntegrateAndFire",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Science/Neuroscience/NeuroscienceTests.cs"
+          ],
+          "testSymbol": "NeuroscienceTests"
+        },
+        {
+          "id": "network_cognitive_and_computational_neuroscience",
+          "topic": "Network, cognitive and computational neuroscience",
+          "status": "deferred",
+          "notes": "No synaptic-plasticity, network-field or cognitive-neuroscience models."
+        }
+      ]
+    },
+    "medicine": {
+      "canonicalSource": "Standard medicine outline: pharmacokinetics/physiology, epidemiology, clinical diagnostics/trials.",
+      "items": [
+        {
+          "id": "pharmacokinetics_physiology_and_epidemiology",
+          "topic": "Pharmacokinetics, oxygen physiology and epidemiology",
+          "status": "witnessed",
+          "notes": "Half-life/clearance, Fick oxygen and SIR witnesses exist.",
+          "evidence": [
+            "DSAExperimentation/Domain/Science/Biochemistry/EnzymeKinetics.cs",
+            "DSAExperimentation/Domain/Science/Neuroscience/NeuronModels.cs"
+          ],
+          "symbol": "EnzymeKinetics",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Science/Neuroscience/NeuroscienceTests.cs"
+          ],
+          "testSymbol": "NeuroscienceTests"
+        },
+        {
+          "id": "clinical_diagnostics_trials_and_pathology",
+          "topic": "Clinical diagnostics, trials and pathology",
+          "status": "deferred",
+          "notes": "Clinical content stays modeled; no diagnostics, trial design or pathology data."
+        }
+      ]
+    },
+    "computer_engineering": {
+      "canonicalSource": "Standard computer engineering outline: digital circuits, EDA/structural design, behavioral simulation.",
+      "items": [
+        {
+          "id": "digital_circuits_and_eda",
+          "topic": "Digital circuits, adders, BDD, ATPG, placement and routing",
+          "status": "witnessed",
+          "notes": "Structural circuits and EDA algorithms are implemented; behavioral simulation is out of scope.",
+          "evidence": [
+            "DSAExperimentation/Domain/Computing/Circuits",
+            "DSAExperimentation/Algorithms/EDA"
+          ],
+          "symbol": "NodalAnalysis",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Computing/Circuits/CircuitTests.cs"
+          ],
+          "testSymbol": "CircuitTests"
+        },
+        {
+          "id": "behavioral_circuit_simulation",
+          "topic": "Behavioral/analog circuit simulation",
+          "status": "out-of-scope",
+          "notes": "Explicitly out of scope per the field survey: structural circuits and EDA only."
+        }
+      ]
+    },
+    "electrical_engineering": {
+      "canonicalSource": "Standard electrical engineering outline: circuits and signals, control, power/RF/electromagnetics.",
+      "items": [
+        {
+          "id": "analog_circuits_and_control",
+          "topic": "Nodal analysis, AC circuits, signals and control analysis",
+          "status": "witnessed",
+          "notes": "Nodal/Mobius/Smith/sequences and RLC witnesses plus control analysis exist; power/RF design is deferred.",
+          "evidence": [
+            "DSAExperimentation/Domain/Computing/Circuits/AnalogCircuits.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/ControlSystems.cs",
+            "DSAExperimentation/Domain/Science/Engineering/EngineeringFacts.cs"
+          ],
+          "symbol": "NodalAnalysis",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Computing/Circuits/CircuitTests.cs"
+          ],
+          "testSymbol": "CircuitTests"
+        },
+        {
+          "id": "power_systems_rf_and_electromagnetics",
+          "topic": "Power systems, RF and electromagnetic devices",
+          "status": "deferred",
+          "notes": "No power-flow, RF/antenna or device-level electromagnetics models."
+        }
+      ]
+    },
+    "mechanical_engineering": {
+      "canonicalSource": "Standard mechanical engineering outline: statics/mechanics, dynamics, thermofluids, FEM/CFD.",
+      "items": [
+        {
+          "id": "statics_springs_and_beams",
+          "topic": "Statics, spring combinations and beam reactions",
+          "status": "witnessed",
+          "notes": "Finite spring/beam/conservative-network witnesses exist.",
+          "evidence": [
+            "DSAExperimentation/Domain/Science/Engineering/EngineeringFacts.cs",
+            "DSAExperimentation/Domain/Mathematics/Topology/ConservativeNetwork.cs"
+          ],
+          "symbol": "MechanicalEngineering",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Science/Engineering/EngineeringTests.cs"
+          ],
+          "testSymbol": "EngineeringTests"
+        },
+        {
+          "id": "dynamics_thermofluids_fem_and_cfd",
+          "topic": "Dynamics, thermofluids, FEM and CFD",
+          "status": "deferred",
+          "notes": "FEM/CFD and continuum dynamics remain deferred with W12."
+        }
+      ]
+    },
+    "civil_and_structural_engineering": {
+      "canonicalSource": "Standard civil/structural outline: statics, structural analysis, seismic/geotechnical.",
+      "items": [
+        {
+          "id": "beam_reactions_and_conservative_trusses",
+          "topic": "Beam reactions and conservative network trusses",
+          "status": "witnessed",
+          "notes": "Simply-supported beam reactions and conservation-law truss witnesses exist.",
+          "evidence": [
+            "DSAExperimentation/Domain/Science/Engineering/EngineeringFacts.cs",
+            "DSAExperimentation/Domain/Mathematics/Topology/ConservativeNetwork.cs"
+          ],
+          "symbol": "MechanicalEngineering",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Science/Engineering/EngineeringTests.cs"
+          ],
+          "testSymbol": "EngineeringTests"
+        },
+        {
+          "id": "structural_analysis_seismic_and_geotechnical",
+          "topic": "Structural analysis, seismic design and geotechnical engineering",
+          "status": "deferred",
+          "notes": "No full structural-matrix analysis, seismic or geotechnical models."
+        }
+      ]
+    },
+    "chemical_engineering": {
+      "canonicalSource": "Standard chemical engineering outline: reactors, transport, process simulation.",
+      "items": [
+        {
+          "id": "reactors_and_residence_time",
+          "topic": "CSTR conversion, residence time and reactor networks",
+          "status": "witnessed",
+          "notes": "CSTR/residence-time and conservation-network witnesses exist.",
+          "evidence": [
+            "DSAExperimentation/Domain/Science/Engineering/EngineeringFacts.cs",
+            "DSAExperimentation/Domain/Mathematics/Topology/ConservativeNetwork.cs"
+          ],
+          "symbol": "MechanicalEngineering",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Science/Engineering/EngineeringTests.cs"
+          ],
+          "testSymbol": "EngineeringTests"
+        },
+        {
+          "id": "transport_and_process_simulation",
+          "topic": "Transport phenomena and process simulation",
+          "status": "deferred",
+          "notes": "Transport and process simulation remain deferred with W12."
+        }
+      ]
+    },
+    "biomedical_engineering": {
+      "canonicalSource": "Standard biomedical engineering outline: physiological modeling, biomechanics, imaging, biomaterials.",
+      "items": [
+        {
+          "id": "surface_area_clearance_and_oxygenation",
+          "topic": "Body-surface area, clearance and oxygen consumption",
+          "status": "witnessed",
+          "notes": "Du Bois, clearance, Fick oxygen and pharmacokinetics witnesses exist.",
+          "evidence": [
+            "DSAExperimentation/Domain/Science/Engineering/EngineeringFacts.cs",
+            "DSAExperimentation/Domain/Science/Biochemistry/EnzymeKinetics.cs"
+          ],
+          "symbol": "MechanicalEngineering",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Science/Engineering/EngineeringTests.cs"
+          ],
+          "testSymbol": "EngineeringTests"
+        },
+        {
+          "id": "biomedical_imaging_biomaterials_and_physiology",
+          "topic": "Biomedical imaging, biomaterials and physiological systems",
+          "status": "deferred",
+          "notes": "No imaging physics, biomaterials or multi-compartment physiological models."
+        }
+      ]
+    },
+    "aerospace_engineering": {
+      "canonicalSource": "Standard aerospace outline: propulsion/lift, aerodynamics, structures, orbital mechanics.",
+      "items": [
+        {
+          "id": "rocket_lift_and_thrust",
+          "topic": "Rocket equation, lift and thrust-to-weight",
+          "status": "witnessed",
+          "notes": "Finite rocket/lift/thrust formulas exist.",
+          "evidence": [
+            "DSAExperimentation/Domain/Science/Engineering/AerospaceEnvironmentalNuclear.cs"
+          ],
+          "symbol": "AerospaceEngineering",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Science/Engineering/AerospaceEnvironmentalNuclearTests.cs"
+          ],
+          "testSymbol": "AerospaceEnvironmentalNuclearTests"
+        },
+        {
+          "id": "aerodynamics_structures_and_orbital_dynamics",
+          "topic": "Aerodynamics, structures and orbital dynamics",
+          "status": "deferred",
+          "notes": "No aerodynamic solvers, structural analysis or orbital propagation numerics."
+        }
+      ]
+    },
+    "industrial_and_operations_research": {
+      "canonicalSource": "Standard operations research outline: inventory/queues, scheduling, network optimization, nonlinear/DP optimization.",
+      "items": [
+        {
+          "id": "eoq_queues_and_little_law",
+          "topic": "EOQ, M/M/1 queues and Little's law",
+          "status": "witnessed",
+          "notes": "Finite inventory/queue formulas exist.",
+          "evidence": [
+            "DSAExperimentation/Domain/Science/Engineering/EngineeringFacts.cs"
+          ],
+          "symbol": "MechanicalEngineering",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Science/Engineering/EngineeringTests.cs"
+          ],
+          "testSymbol": "EngineeringTests"
+        },
+        {
+          "id": "flow_matching_lp_and_optimization",
+          "topic": "Flow, matching, LP and optimization engines",
+          "status": "witnessed",
+          "notes": "Finite network/LP/matching/learning engines exist; scheduling/nonlinear optimization is deferred.",
+          "evidence": [
+            "DSAExperimentation/Algorithms/Graphs/Flow",
+            "DSAExperimentation/Algorithms/Graphs/Matching",
+            "DSAExperimentation/Algorithms/Learning"
+          ],
+          "symbol": "EdmondsKarpMaxFlow",
+          "tests": [
+            "DSAExperimentation.Tests/Algorithms/Graphs/Flow/FlowAndMatchingTests.cs"
+          ],
+          "testSymbol": "FlowAndMatchingTests"
+        },
+        {
+          "id": "scheduling_and_nonlinear_optimization",
+          "topic": "Job-shop scheduling and general nonlinear optimization",
+          "status": "deferred",
+          "notes": "No general scheduling or nonlinear convex/NLP solver beyond finite LP/flow/matching engines."
+        }
+      ]
+    },
+    "environmental_engineering": {
+      "canonicalSource": "Standard environmental engineering outline: flow mixing, BOD/removal, transport/risk.",
+      "items": [
+        {
+          "id": "mixing_bod_and_removal",
+          "topic": "Flow mixing, BOD decay and removal efficiency",
+          "status": "witnessed",
+          "notes": "Finite mixing/BOD/removal formulas exist.",
+          "evidence": [
+            "DSAExperimentation/Domain/Science/Engineering/AerospaceEnvironmentalNuclear.cs"
+          ],
+          "symbol": "AerospaceEngineering",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Science/Engineering/AerospaceEnvironmentalNuclearTests.cs"
+          ],
+          "testSymbol": "AerospaceEnvironmentalNuclearTests"
+        },
+        {
+          "id": "transport_dispersion_and_risk_assessment",
+          "topic": "Transport, dispersion and risk assessment",
+          "status": "deferred",
+          "notes": "No pollutant-transport, dispersion or environmental risk models."
+        }
+      ]
+    },
+    "nuclear_engineering": {
+      "canonicalSource": "Standard nuclear engineering outline: decay/activity, reactor physics, radiation transport.",
+      "items": [
+        {
+          "id": "decay_activity_and_mass_energy",
+          "topic": "Radioactive decay, activity and mass-energy release",
+          "status": "witnessed",
+          "notes": "Finite decay/activity/mass-energy formulas exist.",
+          "evidence": [
+            "DSAExperimentation/Domain/Science/Engineering/AerospaceEnvironmentalNuclear.cs"
+          ],
+          "symbol": "AerospaceEngineering",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Science/Engineering/AerospaceEnvironmentalNuclearTests.cs"
+          ],
+          "testSymbol": "AerospaceEnvironmentalNuclearTests"
+        },
+        {
+          "id": "reactor_physics_and_radiation_transport",
+          "topic": "Reactor physics, neutronics and radiation transport",
+          "status": "deferred",
+          "notes": "No reactor-physics, neutronics or radiation-transport models."
+        }
+      ]
+    },
+    "media_and_audio_engineering": {
+      "canonicalSource": "Standard media/audio outline: image processing, transforms, audio coding, video/rendering.",
+      "items": [
+        {
+          "id": "color_image_morphology_and_kernels",
+          "topic": "Colour spaces, morphology, kernels and image algorithms",
+          "status": "witnessed",
+          "notes": "Finite colour/morphology/convolution/resampling/algorithms exist; video/rendering is deferred.",
+          "evidence": [
+            "DSAExperimentation/Domain/Media",
+            "DSAExperimentation/Algorithms/Media"
+          ],
+          "symbol": "LinearPcm",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Media/Image/MediaImageTests.cs"
+          ],
+          "testSymbol": "MediaImageTests"
+        },
+        {
+          "id": "dct_and_audio_encoding",
+          "topic": "DCT and audio encoding/equal temperament",
+          "status": "covered",
+          "notes": "DCT-II/III, PCM/mu-law/A-law and pitch facts are implemented with tests.",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Algebra/Harmonic/DiscreteCosineTransform.cs",
+            "DSAExperimentation/Domain/Media/Audio/AmplitudeEncoding.cs",
+            "DSAExperimentation/Domain/Media/Audio/EqualTemperament.cs"
+          ],
+          "symbol": "DiscreteCosineTransform",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Harmonic/DiscreteCosineTransformTests.cs"
+          ],
+          "testSymbol": "DiscreteCosineTransformTests"
+        },
+        {
+          "id": "video_codecs_and_rendering",
+          "topic": "Video codecs, 3D rendering and mesh pipelines",
+          "status": "deferred",
+          "notes": "No video codec or renderer/mesh pipeline; hosts own these."
+        }
+      ]
+    },
+    "machine_learning": {
+      "canonicalSource": "Standard machine learning outline: classic algorithms, statistical learning theory, kernels/optimization, deep learning.",
+      "items": [
+        {
+          "id": "classic_learning_algorithms",
+          "topic": "Decision trees, k-means/EM, k-NN, Naive Bayes and clustering",
+          "status": "covered",
+          "notes": "Classic ML algorithms are implemented with tests.",
+          "evidence": [
+            "DSAExperimentation/Algorithms/Learning/ClassicLearning.cs"
+          ],
+          "symbol": "SplitCriterion",
+          "tests": [
+            "DSAExperimentation.Tests/Algorithms/Learning/ClassicLearningTests.cs"
+          ],
+          "testSymbol": "ClassicLearningTests"
+        },
+        {
+          "id": "statistical_learning_theory",
+          "topic": "VC dimension, PAC, Sauer-Shelah, bias-variance and Rademacher",
+          "status": "covered",
+          "notes": "Finite statistical learning theory is implemented with tests.",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Measure/StatisticalLearning.cs",
+            "DSAExperimentation/Domain/Mathematics/Measure/ProbabilityLaws.cs"
+          ],
+          "symbol": "VcDimension",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Measure/StatisticalLearningTests.cs"
+          ],
+          "testSymbol": "StatisticalLearningTests"
+        },
+        {
+          "id": "kernels_and_optimization",
+          "topic": "Kernels and optimization extensions",
+          "status": "witnessed",
+          "notes": "Finite ML extensions/optimization helpers exist; deep learning is out of scope.",
+          "evidence": [
+            "DSAExperimentation/Algorithms/Learning/MlExtensions.cs"
+          ],
+          "symbol": "Kernels",
+          "tests": [
+            "DSAExperimentation.Tests/Algorithms/Learning/MlExtensionsTests.cs"
+          ],
+          "testSymbol": "MlExtensionsTests"
+        },
+        {
+          "id": "neural_networks_and_deep_learning",
+          "topic": "Neural networks and deep learning",
+          "status": "out-of-scope",
+          "notes": "Explicitly out of scope per the field note: classic ML and statistical learning theory only."
+        }
+      ]
+    },
+    "economics": {
+      "canonicalSource": "Standard economics outline: microeconomics, macroeconomics, econometrics and numerical DSGE.",
+      "items": [
+        {
+          "id": "microeconomic_theory",
+          "topic": "Arrow, mechanism design, welfare theorems and revealed preference",
+          "status": "covered",
+          "notes": "Finite microeconomic theorems and witnesses are implemented.",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Relation/Preference/Microeconomics.cs",
+            "DSAExperimentation/Domain/Mathematics/Relation/Preference/MicroeconomicTheorems.cs"
+          ],
+          "symbol": "QuadraticProductionCost",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Relation/Preference/MicroeconomicsTests.cs"
+          ],
+          "testSymbol": "MicroeconomicsTests"
+        },
+        {
+          "id": "macroeconomic_models",
+          "topic": "Solow, OLG, multiplier and macro DP",
+          "status": "witnessed",
+          "notes": "Finite macro model witnesses exist; numerical DSGE is deferred.",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Relation/Preference/Macroeconomics.cs"
+          ],
+          "symbol": "SolowModel",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Relation/Preference/EconomicsTests.cs"
+          ],
+          "testSymbol": "EconomicsTests"
+        },
+        {
+          "id": "econometrics_and_dsge",
+          "topic": "Econometrics and numerical DSGE",
+          "status": "deferred",
+          "notes": "DSGE numerical side and econometrics remain deferred."
+        }
+      ]
+    },
+    "finance": {
+      "canonicalSource": "Standard finance outline: time value, binomial/FTAP, risk measures, continuous-time models.",
+      "items": [
+        {
+          "id": "time_value_binomial_and_risk",
+          "topic": "Time value, binomial pricing, FTAP and risk measures",
+          "status": "witnessed",
+          "notes": "Finite time-value/binomial/FTAP/risk witnesses exist; Black-Scholes stays modeled.",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Measure/Finance.cs"
+          ],
+          "symbol": "TimeValue",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Measure/FinanceAndDecisionTests.cs"
+          ],
+          "testSymbol": "FinanceAndDecisionTests"
+        },
+        {
+          "id": "continuous_time_and_stochastic_finance",
+          "topic": "Continuous-time stochastic finance and derivatives",
+          "status": "deferred",
+          "notes": "No continuous-time stochastic calculus, Black-Scholes PDE or market-calibration models."
+        }
+      ]
+    },
+    "game_theory": {
+      "canonicalSource": "Standard game theory outline: normal-form/Bayesian games, cooperative/partizan games, dynamic games.",
+      "items": [
+        {
+          "id": "normal_form_and_minimax",
+          "topic": "Normal-form games, Nash and minimax",
+          "status": "covered",
+          "notes": "Normal-form and minimax finite games are implemented.",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Algebra/Game/NormalFormGames.cs"
+          ],
+          "symbol": "NormalFormGames",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Game/NormalFormGameTests.cs"
+          ],
+          "testSymbol": "NormalFormGameTests"
+        },
+        {
+          "id": "partizan_replicator_and_cooperative_games",
+          "topic": "Partizan games, surreal values, Shapley and replicator dynamics",
+          "status": "witnessed",
+          "notes": "Finite partizan/surreal/replicator/Shapley witnesses exist.",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Algebra/Game/PartizanGames.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Game/MinimumExcludant.cs"
+          ],
+          "symbol": "PartizanOutcome",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Game/PartizanAndReplicatorTests.cs"
+          ],
+          "testSymbol": "PartizanAndReplicatorTests"
+        },
+        {
+          "id": "bayesian_and_incomplete_information_games",
+          "topic": "Bayesian and incomplete-information games",
+          "status": "witnessed",
+          "notes": "Finite Bayesian-game witnesses exist; continuous/dynamic game numerics are deferred.",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Algebra/Game/BayesianGames.cs"
+          ],
+          "symbol": "BayesianGame",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Game/BayesianGamesTests.cs"
+          ],
+          "testSymbol": "BayesianGamesTests"
+        },
+        {
+          "id": "dynamic_and_continuous_game_numerics",
+          "topic": "Dynamic and continuous-time game numerics",
+          "status": "deferred",
+          "notes": "No dynamic/continuous-time equilibrium solvers."
+        }
+      ]
+    },
+    "decision_theory": {
+      "canonicalSource": "Standard decision theory outline: expected utility/vNM, maximin/regret, prospect/ambiguity, multi-attribute.",
+      "items": [
+        {
+          "id": "expected_utility_and_vnm",
+          "topic": "Expected utility and von Neumann-Morgenstern axioms",
+          "status": "witnessed",
+          "notes": "Finite expected-utility/vNM witnesses exist.",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Measure/DecisionTheory.cs"
+          ],
+          "symbol": "ExpectedUtility",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Measure/FinanceAndDecisionTests.cs"
+          ],
+          "testSymbol": "FinanceAndDecisionTests"
+        },
+        {
+          "id": "maximin_minimax_regret",
+          "topic": "Maximin and minimax regret",
+          "status": "witnessed",
+          "notes": "Finite maximin/regret witnesses exist.",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Measure/DecisionTheory.cs"
+          ],
+          "symbol": "ExpectedUtility",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Measure/FinanceAndDecisionTests.cs"
+          ],
+          "testSymbol": "FinanceAndDecisionTests"
+        },
+        {
+          "id": "prospect_ambiguity_and_behavioural_decision",
+          "topic": "Prospect theory, Allais/Ellsberg and behavioural decision",
+          "status": "witnessed",
+          "notes": "Finite Allais/Ellsberg/prospect witnesses exist.",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Measure/DecisionTheory.cs"
+          ],
+          "symbol": "ExpectedUtility",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Measure/FinanceAndDecisionTests.cs"
+          ],
+          "testSymbol": "FinanceAndDecisionTests"
+        },
+        {
+          "id": "multiattribute_and_normative_decision",
+          "topic": "Multi-attribute utility and normative group decision",
+          "status": "deferred",
+          "notes": "No multi-attribute utility or group-decision aggregation beyond finite witnesses."
+        }
+      ]
+    }
+  },
+  "subjects": {
+    "signal": {
+      "canonicalSource": "Standard signal processing outline: Fourier/FFT, convolution, DCT, wavelets, sampling, z-transform, uncertainty, compressed sensing, analytic signal.",
+      "items": [
+        {
+          "id": "fourier_fft",
+          "topic": "Fourier transform and radix-2 FFT",
+          "status": "covered",
+          "notes": "Finite-field DFT and radix-2 complex FFT with naive comparison and round-trip tests.",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Algebra/Harmonic/FiniteFourier.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Harmonic/SignalAnalysis.cs"
+          ],
+          "symbol": "FiniteFourier",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Harmonic/FiniteFourierTests.cs"
+          ],
+          "testSymbol": "FiniteFourierTests"
+        },
+        {
+          "id": "convolution",
+          "topic": "Cyclic and linear convolution",
+          "status": "covered",
+          "notes": "Finite-field cyclic convolution and FFT zero-padded linear convolution.",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Algebra/Harmonic/FiniteFourier.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Harmonic/SignalAnalysis.cs"
+          ],
+          "symbol": "FiniteFourier",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Harmonic/SignalAnalysisTests.cs"
+          ],
+          "testSymbol": "SignalAnalysisTests"
+        },
+        {
+          "id": "dct",
+          "topic": "Discrete cosine transform",
+          "status": "covered",
+          "notes": "Orthonormal DCT-II and inverse DCT-III.",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Algebra/Harmonic/DiscreteCosineTransform.cs"
+          ],
+          "symbol": "DiscreteCosineTransform",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Harmonic/DiscreteCosineTransformTests.cs"
+          ],
+          "testSymbol": "DiscreteCosineTransformTests"
+        },
+        {
+          "id": "wavelets",
+          "topic": "Wavelet multiresolution transform",
+          "status": "witnessed",
+          "notes": "Orthonormal Haar transform only; general wavelet families/continuous transforms are not implemented.",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Algebra/Harmonic/SignalAnalysis.cs"
+          ],
+          "symbol": "FastFourierTransform",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Harmonic/SignalAnalysisTests.cs"
+          ],
+          "testSymbol": "SignalAnalysisTests"
+        },
+        {
+          "id": "sampling_nyquist",
+          "topic": "Nyquist sampling and aliasing",
+          "status": "covered",
+          "notes": "Nyquist rate, sample determination, alias folding and bin spacing.",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Algebra/Harmonic/SignalAnalysis.cs"
+          ],
+          "symbol": "FastFourierTransform",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Harmonic/SignalAnalysisTests.cs"
+          ],
+          "testSymbol": "SignalAnalysisTests"
+        },
+        {
+          "id": "z_transform",
+          "topic": "Z-transform and frequency response",
+          "status": "witnessed",
+          "notes": "Finite one-sided sequence evaluation and unit-circle rational response only.",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Algebra/Harmonic/SignalAnalysis.cs"
+          ],
+          "symbol": "FastFourierTransform",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Harmonic/SignalAnalysisTests.cs"
+          ],
+          "testSymbol": "SignalAnalysisTests"
+        },
+        {
+          "id": "uncertainty_principle",
+          "topic": "Discrete time-frequency uncertainty",
+          "status": "covered",
+          "notes": "Support-product and entropic uncertainty bounds.",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Algebra/Harmonic/SignalAnalysis.cs"
+          ],
+          "symbol": "FastFourierTransform",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Harmonic/SignalAnalysisTests.cs"
+          ],
+          "testSymbol": "SignalAnalysisTests"
+        },
+        {
+          "id": "compressed_sensing",
+          "topic": "Compressed sensing / L1 sparse recovery",
+          "status": "witnessed",
+          "notes": "Basis pursuit by basic-solution enumeration for small dimensions only.",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Algebra/Harmonic/SignalAnalysis.cs"
+          ],
+          "symbol": "FastFourierTransform",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Harmonic/SignalAnalysisTests.cs"
+          ],
+          "testSymbol": "SignalAnalysisTests"
+        },
+        {
+          "id": "analytic_signal",
+          "topic": "Hilbert/analytic signal decomposition",
+          "status": "covered",
+          "notes": "One-sided spectral doubling and inverse FFT analytic signal.",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Algebra/Harmonic/SignalAnalysis.cs"
+          ],
+          "symbol": "FastFourierTransform",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Harmonic/SignalAnalysisTests.cs"
+          ],
+          "testSymbol": "SignalAnalysisTests"
+        }
+      ]
+    },
+    "communication": {
+      "canonicalSource": "Standard communication theory outline: channel models, source/capacity, modulation, coding, matched filtering/detection, multiple access.",
+      "items": [
+        {
+          "id": "channel_models",
+          "topic": "BSC, BEC and AWGN channel models",
+          "status": "witnessed",
+          "notes": "Finite transition matrices and AWGN density/capacity exist; physical channel modeling is not.",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/CommunicationTheory.cs"
+          ],
+          "symbol": "CommunicationChannels",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/LinearCode/CommunicationTheoryTests.cs"
+          ],
+          "testSymbol": "CommunicationTheoryTests"
+        },
+        {
+          "id": "source_and_capacity",
+          "topic": "Entropy, source coding, capacity and rate-distortion",
+          "status": "covered",
+          "notes": "Entropy, mutual information/DPI, BSC/BEC/AWGN capacity and rate-distortion.",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/InformationTheory.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/CommunicationTheory.cs"
+          ],
+          "symbol": "InformationTheory",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/LinearCode/InformationTheoryTests.cs"
+          ],
+          "testSymbol": "InformationTheoryTests"
+        },
+        {
+          "id": "modulation",
+          "topic": "BPSK, QPSK and square QAM constellations",
+          "status": "witnessed",
+          "notes": "Finite BPSK/QPSK/square-QAM constellations and nearest-symbol decoding.",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/Modulation.cs"
+          ],
+          "symbol": "ConstellationPoint",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/LinearCode/ModulationTests.cs"
+          ],
+          "testSymbol": "ModulationTests"
+        },
+        {
+          "id": "error_correcting_codes",
+          "topic": "Hamming, Reed-Solomon, BCH, LDPC and turbo codes",
+          "status": "witnessed",
+          "notes": "Small finite codes only; large-block/industrial code performance is not modeled.",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/HammingCode.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/ReedSolomon.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/AdvancedCodes.cs"
+          ],
+          "symbol": "HammingCode",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/LinearCode/AdvancedCodesTests.cs"
+          ],
+          "testSymbol": "AdvancedCodesTests"
+        },
+        {
+          "id": "matched_filter_detection",
+          "topic": "Matched filter, ML/MAP and Neyman-Pearson detection",
+          "status": "covered",
+          "notes": "Correlation detector, output SNR, ML/MAP and Neyman-Pearson rules.",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/CommunicationTheory.cs",
+            "DSAExperimentation/Domain/Mathematics/Measure/MathematicalStatistics.cs"
+          ],
+          "symbol": "CommunicationChannels",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/LinearCode/CommunicationTheoryTests.cs"
+          ],
+          "testSymbol": "CommunicationTheoryTests"
+        },
+        {
+          "id": "multiple_access",
+          "topic": "CDMA Walsh codes and FFT-based OFDM",
+          "status": "witnessed",
+          "notes": "Sylvester Hadamard/Walsh CDMA and FFT OFDM finite witnesses; standards/multiuser capacity are not modeled.",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/CommunicationTheory.cs"
+          ],
+          "symbol": "CommunicationChannels",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/LinearCode/CommunicationTheoryTests.cs"
+          ],
+          "testSymbol": "CommunicationTheoryTests"
+        }
+      ]
+    },
+    "control": {
+      "canonicalSource": "Standard control theory outline: transfer functions, state space, frequency domain, Kalman filtering, stability, signal-flow graphs.",
+      "items": [
+        {
+          "id": "transfer_functions",
+          "topic": "Transfer functions, series and feedback",
+          "status": "witnessed",
+          "notes": "Rational transfer functions with degree-at-most-two root solving; general polynomial root finding is not.",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/ControlSystems.cs"
+          ],
+          "symbol": "PolynomialRoots",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/ControlSystemsTests.cs"
+          ],
+          "testSymbol": "ControlSystemsTests"
+        },
+        {
+          "id": "state_space",
+          "topic": "State-space stepping and controllability/observability",
+          "status": "witnessed",
+          "notes": "Discrete matrix stepping and rank tests; continuous-time matrix exponentials are not.",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/ControlSystems.cs"
+          ],
+          "symbol": "PolynomialRoots",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/ControlSystemsTests.cs"
+          ],
+          "testSymbol": "ControlSystemsTests"
+        },
+        {
+          "id": "frequency_domain",
+          "topic": "Bode, Nyquist and root locus",
+          "status": "witnessed",
+          "notes": "Samples and low-degree root-locus poles; full Nyquist encirclement counting is not.",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/ControlSystems.cs"
+          ],
+          "symbol": "PolynomialRoots",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/ControlSystemsTests.cs"
+          ],
+          "testSymbol": "ControlSystemsTests"
+        },
+        {
+          "id": "kalman_filter",
+          "topic": "Scalar Kalman filter",
+          "status": "witnessed",
+          "notes": "Scalar predict/update only; multivariate Kalman filtering is not.",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/ControlSystems.cs"
+          ],
+          "symbol": "PolynomialRoots",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/ControlSystemsTests.cs"
+          ],
+          "testSymbol": "ControlSystemsTests"
+        },
+        {
+          "id": "stability_laws",
+          "topic": "Lyapunov stability and variational laws",
+          "status": "witnessed",
+          "notes": "Finite Lyapunov/euler-lagrange check witnesses; general stability analysis is not.",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Topology/VariationalCalculus.cs"
+          ],
+          "symbol": "VariationalCalculus",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Topology/VariationalCalculusTests.cs"
+          ],
+          "testSymbol": "VariationalCalculusTests"
+        },
+        {
+          "id": "signal_flow_graphs",
+          "topic": "Signal-flow graphs and Mason's gain formula",
+          "status": "witnessed",
+          "notes": "Finite simple-path/cycle Mason formula; large sparse graphs are not optimized.",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/SignalFlowGraph.cs"
+          ],
+          "symbol": "SignalFlowGraph",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/SignalFlowGraphTests.cs"
+          ],
+          "testSymbol": "SignalFlowGraphTests"
+        }
+      ]
+    },
+    "learning_theory": {
+      "canonicalSource": "Standard statistical/algorithmic learning theory outline: bounds, mistake-bound, automata learning, boosting, bandits, online experts.",
+      "items": [
+        {
+          "id": "statistical_learning_bounds",
+          "topic": "VC, Sauer-Shelah, PAC, bias-variance, Rademacher and concentration",
+          "status": "covered",
+          "notes": "Finite combinatorial/PAC/concentration witnesses are implemented.",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Measure/StatisticalLearning.cs",
+            "DSAExperimentation/Domain/Mathematics/Measure/ProbabilityLaws.cs"
+          ],
+          "symbol": "VcDimension",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Measure/StatisticalLearningTests.cs"
+          ],
+          "testSymbol": "StatisticalLearningTests"
+        },
+        {
+          "id": "mistake_bound_halving",
+          "topic": "Mistake-bound halving learner",
+          "status": "covered",
+          "notes": "Finite concept-class halving version space is implemented.",
+          "evidence": [
+            "DSAExperimentation/Algorithms/Online/LearningTheory.cs"
+          ],
+          "symbol": "HalvingLearner",
+          "tests": [
+            "DSAExperimentation.Tests/Algorithms/Online/LearningTheoryTests.cs"
+          ],
+          "testSymbol": "LearningTheoryTests"
+        },
+        {
+          "id": "automata_learning",
+          "topic": "L* DFA learning and Gold candidate elimination",
+          "status": "witnessed",
+          "notes": "Finite observation-table/candidate elimination witnesses; general active-learning theory is not.",
+          "evidence": [
+            "DSAExperimentation/Algorithms/Automata/DfaLearning.cs"
+          ],
+          "symbol": "LearnedDfa",
+          "tests": [
+            "DSAExperimentation.Tests/Algorithms/Automata/DfaLearningTests.cs"
+          ],
+          "testSymbol": "DfaLearningTests"
+        },
+        {
+          "id": "boosting",
+          "topic": "AdaBoost boosting",
+          "status": "witnessed",
+          "notes": "Discrete threshold-stump AdaBoost only.",
+          "evidence": [
+            "DSAExperimentation/Algorithms/Online/LearningTheory.cs"
+          ],
+          "symbol": "HalvingLearner",
+          "tests": [
+            "DSAExperimentation.Tests/Algorithms/Online/LearningTheoryTests.cs"
+          ],
+          "testSymbol": "LearningTheoryTests"
+        },
+        {
+          "id": "bandits",
+          "topic": "UCB1 multi-armed bandit",
+          "status": "witnessed",
+          "notes": "Deterministic UCB1 policy; contextual/adversarial bandit theory is not.",
+          "evidence": [
+            "DSAExperimentation/Algorithms/Online/LearningTheory.cs"
+          ],
+          "symbol": "HalvingLearner",
+          "tests": [
+            "DSAExperimentation.Tests/Algorithms/Online/LearningTheoryTests.cs"
+          ],
+          "testSymbol": "LearningTheoryTests"
+        },
+        {
+          "id": "online_experts",
+          "topic": "Multiplicative weights / hedge online experts",
+          "status": "covered",
+          "notes": "Hedge/MWU online expert loss comparison is implemented.",
+          "evidence": [
+            "DSAExperimentation/Algorithms/Online/OnlineAlgorithms.cs"
+          ],
+          "symbol": "PagingAlgorithms",
+          "tests": [
+            "DSAExperimentation.Tests/Algorithms/Online/OnlineAlgorithmTests.cs"
+          ],
+          "testSymbol": "OnlineAlgorithmTests"
+        }
+      ]
+    }
+  }
+}
