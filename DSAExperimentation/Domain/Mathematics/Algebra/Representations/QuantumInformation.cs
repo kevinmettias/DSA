@@ -102,4 +102,22 @@ public static class BitFlipCode
 
         return codeword.Count(bit => bit) >= 2;
     }
+
+    /// <summary>The two stabilizer syndrome bits Z₁Z₂ and Z₂Z₃.</summary>
+    /// <param name="codeword">The three physical bits.</param>
+    /// <returns>The syndrome bits; both zero on a valid codeword with at most one error.</returns>
+    public static int[] Syndrome(IReadOnlyList<bool> codeword)
+    {
+        ArgumentNullException.ThrowIfNull(codeword);
+        if (codeword.Count != 3)
+        {
+            throw new ArgumentException("The repetition code has three physical bits.", nameof(codeword));
+        }
+
+        return
+        [
+            (codeword[0] ^ codeword[1]) ? 1 : 0,
+            (codeword[1] ^ codeword[2]) ? 1 : 0,
+        ];
+    }
 }

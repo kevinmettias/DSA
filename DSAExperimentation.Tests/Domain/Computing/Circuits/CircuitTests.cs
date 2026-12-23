@@ -111,6 +111,20 @@ public sealed class CircuitTests
         Assert.Equal(0.5, inverted.Real, 12);
         Assert.Equal(-0.5, inverted.Imaginary, 12);
 
+        Complex[][] identity =
+        [
+            [Complex.One, Complex.Zero],
+            [Complex.Zero, Complex.One],
+        ];
+        Complex[][] matrix =
+        [
+            [new Complex(1.0, 1.0), new Complex(2.0, 0.0)],
+            [new Complex(0.0, -1.0), new Complex(3.0, 0.0)],
+        ];
+        var cascade = TransferMatrixCascade.Multiply(matrix, identity);
+        Assert.Equal(matrix[0][0], cascade[0][0]);
+        Assert.Equal(matrix[1][1], cascade[1][1]);
+
         var a = new Complex(-0.5, Math.Sqrt(3.0) / 2.0);
         var components = SymmetricalComponents.Transform([Complex.One, a * a, a]);
         Assert.Equal(0.0, components[0].Magnitude, 9);

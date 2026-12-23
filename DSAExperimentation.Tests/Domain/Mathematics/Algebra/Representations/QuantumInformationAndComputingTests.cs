@@ -23,6 +23,10 @@ public sealed class QuantumInformationAndComputingTests
         Assert.True(ChshGame.QuantumValue > ChshGame.ClassicalValue);
         Assert.Equal(0.75, ChshGame.ClassicalValue, 12);
 
+        Assert.Equal([0, 0], BitFlipCode.Syndrome(BitFlipCode.Encode(true)));
+        Assert.Equal([1, 0], BitFlipCode.Syndrome([false, true, true]));
+        Assert.Equal([0, 1], BitFlipCode.Syndrome([true, true, false]));
+
         foreach (var logical in new[] { false, true })
         {
             var encoded = BitFlipCode.Encode(logical);
