@@ -29169,6 +29169,20 @@
       "source": "declaration: implemented interface"
     },
     {
+      "from": "DSAExperimentation.Domain.Computing.Layout.CssSpecificity",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Relation.IPartialOrder\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Computing.Layout.CssSpecificity",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Relation.ITotalOrder\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
       "from": "DSAExperimentation.Domain.Computing.Paths.DomainNames",
       "kind": "implements",
       "to": "DSAExperimentation.Domain.Computing.Paths.IPathNotation",
