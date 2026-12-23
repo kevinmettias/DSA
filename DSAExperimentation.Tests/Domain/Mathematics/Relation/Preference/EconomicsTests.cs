@@ -42,5 +42,7 @@ public sealed class EconomicsTests
         Assert.Equal(steadyState, SolowModel.NextCapital(steadyState, 0.2, 0.1, 0.5), 12);
         Assert.Equal(200.0, KeynesianMultiplier.Output(100.0, 0.5), 12);
         Assert.Equal(2.0, KeynesianMultiplier.Multiplier(0.5), 12);
+        Assert.Equal(0.5, OverlappingGenerations.SavingRate(1.0), 12);
+        Assert.Equal(50.0, OverlappingGenerations.Saving(100.0, 1.0), 12);
     }
 }

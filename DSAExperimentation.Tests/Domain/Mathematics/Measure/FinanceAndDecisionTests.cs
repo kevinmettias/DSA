@@ -37,6 +37,10 @@ public sealed class FinanceAndDecisionTests
         Assert.False(AllaisParadox.PrefersTenPercentFiveMillion(1.0, 1.05));
         Assert.True(AllaisParadox.PrefersTenPercentFiveMillion(1.0, 1.2));
         Assert.False(AllaisParadox.PrefersCertaintyAboveGamble(1.0, 1.2));
+        Assert.True(EllsbergParadox.KnownUrnPreferredForBothColours(0.5));
+        Assert.False(EllsbergParadox.KnownUrnPreferredForBothColours(0.3));
+        Assert.False(EllsbergParadox.KnownUrnPreferredForBothColours(0.7));
+
         foreach (var ratio in new[] { 0.5, 1.05, 1.1, 1.2, 2.0 })
         {
             Assert.False(
