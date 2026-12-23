@@ -145,7 +145,7 @@
     {
       "source": "Recursion/complexity and economics/language residue",
       "status": "partial",
-      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 5 requirements — 0 covered, 2 witnessed, 2 partial, 0 deferred, 1 context, 4 open.",
+      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 5 requirements — 0 covered, 4 witnessed, 0 partial, 0 deferred, 1 context, 4 open.",
       "evidence": [
         "DSAExperimentation/Domain/Mathematics/Category/RecursionTheory.cs",
         "DSAExperimentation/Domain/Mathematics/Relation/Preference/Microeconomics.cs"
@@ -342,7 +342,7 @@
     {
       "source": "Recursion theory — Kolmogorov complexity, the arithmetical hierarchy, Turing degrees, and Rice's theorem",
       "status": "partial",
-      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 12 requirements — 7 covered, 0 witnessed, 4 partial, 0 deferred, 1 context, 4 open.",
+      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 12 requirements — 7 covered, 4 witnessed, 0 partial, 0 deferred, 1 context, 4 open.",
       "evidence": [
         "DSAExperimentation/Domain/Mathematics/Category/RecursionTheory.cs",
         "DSAExperimentation/Domain/Mathematics/Category/KolmogorovComplexity.cs"
@@ -356,7 +356,7 @@
     {
       "source": "Complexity theory — descriptive, circuit, and interactive bridges",
       "status": "partial",
-      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 8 requirements — 0 covered, 6 witnessed, 2 partial, 0 deferred, 0 context, 8 open.",
+      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 8 requirements — 0 covered, 8 witnessed, 0 partial, 0 deferred, 0 context, 8 open.",
       "evidence": [
         "DSAExperimentation/Domain/Mathematics/Category/ComplexityBridges.cs",
         "DSAExperimentation/Domain/Mathematics/Category/ComplexityLaws.cs",
@@ -588,7 +588,7 @@
     {
       "id": "theoretical_computer_science",
       "domain": "Formal sciences",
-      "status": "partial",
+      "status": "witnessed",
       "evidence": [
         "DSAExperimentation/Domain/Mathematics/Category/AutomataTheory.cs",
         "DSAExperimentation/Domain/Mathematics/Category/ComplexityBridges.cs",

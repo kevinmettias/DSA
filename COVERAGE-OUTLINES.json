@@ -212,8 +212,16 @@
         {
           "id": "arithmetical_hierarchy_and_rice_witness",
           "topic": "Arithmetical hierarchy and Rice's theorem witness",
-          "status": "partial",
-          "notes": "Worklist audit records the arithmetical hierarchy and Rice's theorem as missing beyond documented strings/class-order; needs a real construction."
+          "status": "witnessed",
+          "notes": "Finite arithmetical quantifier evaluation/classification and the halting-to-property Rice reduction witness are implemented; the general undecidability theorem remains documented.",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Category/ArithmeticalHierarchy.cs"
+          ],
+          "symbol": "ArithmeticalHierarchy",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Category/ArithmeticalHierarchyTests.cs"
+          ],
+          "testSymbol": "ArithmeticalHierarchyTests"
         },
         {
           "id": "pumping_lemma_witness",
@@ -2023,14 +2031,32 @@
         {
           "id": "zero_knowledge_proofs",
           "topic": "Zero-knowledge interactive proofs",
-          "status": "partial",
-          "notes": "Worklist audit records zero-knowledge proofs as missing; the existing interactive proof is only a finite 3-colouring commitment protocol."
+          "status": "witnessed",
+          "notes": "Finite graph-isomorphism zero-knowledge protocol with witness prover, verifier and public-only simulator; general ZK/argument systems and soundness error bounds remain deferred.",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Category/ZeroKnowledge.cs"
+          ],
+          "symbol": "GraphIsomorphismZeroKnowledge",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Category/ZeroKnowledgeTests.cs"
+          ],
+          "testSymbol": "ZeroKnowledgeTests"
         },
         {
           "id": "descriptive_complexity_witness",
           "topic": "Descriptive complexity (Fagin's theorem)",
-          "status": "partial",
-          "notes": "Only a finite 3-colouring existential second-order witness and documented Fagin statement exist; the worklist audit records descriptive complexity as missing beyond that witness."
+          "status": "witnessed",
+          "notes": "Finite first-order and monadic second-order model checker with FO triangle detection and ESO 3-colourability; Fagin's theorem statement and finite graph witnesses exist, while general logic-capture proofs remain deferred.",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Category/FiniteModelTheory.cs",
+            "DSAExperimentation/Domain/Mathematics/Category/ComplexityBridges.cs"
+          ],
+          "symbol": "FiniteModelTheory",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Category/FiniteModelTheoryTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Category/ComplexityBridgesTests.cs"
+          ],
+          "testSymbol": "FiniteModelTheoryTests"
         }
       ]
     },

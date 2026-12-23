@@ -1190,16 +1190,34 @@
         {
           "id": "r087",
           "sourceText": "Type-level audit of the field notes against the code — checking each outlined concept, not the field-level status — found these missing: recursion theory — the arithmetical hierarchy and Rice's theorem (Kolmogorov complexity and Turing degrees shipped)",
-          "status": "partial",
-          "notes": "Worklist requirement mapped to field/theoretical_computer_science/arithmetical_hierarchy_and_rice_witness: Worklist audit records the arithmetical hierarchy and Rice's theorem as missing beyond documented strings/class-order; needs a real construction.",
-          "outlineRef": "field/theoretical_computer_science/arithmetical_hierarchy_and_rice_witness"
+          "status": "witnessed",
+          "notes": "Worklist requirement mapped to field/theoretical_computer_science/arithmetical_hierarchy_and_rice_witness: Finite arithmetical quantifier evaluation/classification and the halting-to-property Rice reduction witness are implemented; the general undecidability theorem remains documented.",
+          "outlineRef": "field/theoretical_computer_science/arithmetical_hierarchy_and_rice_witness",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Category/ArithmeticalHierarchy.cs"
+          ],
+          "symbol": "ArithmeticalHierarchy",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Category/ArithmeticalHierarchyTests.cs"
+          ],
+          "testSymbol": "ArithmeticalHierarchyTests"
         },
         {
           "id": "r088",
           "sourceText": "complexity theory — descriptive complexity and zero-knowledge proofs (circuit and interactive bridges shipped)",
-          "status": "partial",
-          "notes": "Worklist requirement mapped to subject/computational_complexity/descriptive_complexity_witness: Only a finite 3-colouring existential second-order witness and documented Fagin statement exist; the worklist audit records descriptive complexity as missing beyond that witness.",
-          "outlineRef": "subject/computational_complexity/descriptive_complexity_witness"
+          "status": "witnessed",
+          "notes": "Worklist requirement mapped to subject/computational_complexity/descriptive_complexity_witness: Finite first-order and monadic second-order model checker with FO triangle detection and ESO 3-colourability; Fagin's theorem statement and finite graph witnesses exist, while general logic-capture proofs remain deferred.",
+          "outlineRef": "subject/computational_complexity/descriptive_complexity_witness",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Category/FiniteModelTheory.cs",
+            "DSAExperimentation/Domain/Mathematics/Category/ComplexityBridges.cs"
+          ],
+          "symbol": "FiniteModelTheory",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Category/FiniteModelTheoryTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Category/ComplexityBridgesTests.cs"
+          ],
+          "testSymbol": "FiniteModelTheoryTests"
         },
         {
           "id": "r089",
@@ -2817,9 +2835,17 @@
         {
           "id": "r209",
           "sourceText": "the arithmetical hierarchy",
-          "status": "partial",
-          "notes": "Worklist requirement mapped to field/theoretical_computer_science/arithmetical_hierarchy_and_rice_witness: Worklist audit records the arithmetical hierarchy and Rice's theorem as missing beyond documented strings/class-order; needs a real construction.",
-          "outlineRef": "field/theoretical_computer_science/arithmetical_hierarchy_and_rice_witness"
+          "status": "witnessed",
+          "notes": "Worklist requirement mapped to field/theoretical_computer_science/arithmetical_hierarchy_and_rice_witness: Finite arithmetical quantifier evaluation/classification and the halting-to-property Rice reduction witness are implemented; the general undecidability theorem remains documented.",
+          "outlineRef": "field/theoretical_computer_science/arithmetical_hierarchy_and_rice_witness",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Category/ArithmeticalHierarchy.cs"
+          ],
+          "symbol": "ArithmeticalHierarchy",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Category/ArithmeticalHierarchyTests.cs"
+          ],
+          "testSymbol": "ArithmeticalHierarchyTests"
         },
         {
           "id": "r210",
@@ -2838,9 +2864,17 @@
         {
           "id": "r211",
           "sourceText": "Rice's theorem",
-          "status": "partial",
-          "notes": "Worklist requirement mapped to field/theoretical_computer_science/arithmetical_hierarchy_and_rice_witness: Worklist audit records the arithmetical hierarchy and Rice's theorem as missing beyond documented strings/class-order; needs a real construction.",
-          "outlineRef": "field/theoretical_computer_science/arithmetical_hierarchy_and_rice_witness"
+          "status": "witnessed",
+          "notes": "Worklist requirement mapped to field/theoretical_computer_science/arithmetical_hierarchy_and_rice_witness: Finite arithmetical quantifier evaluation/classification and the halting-to-property Rice reduction witness are implemented; the general undecidability theorem remains documented.",
+          "outlineRef": "field/theoretical_computer_science/arithmetical_hierarchy_and_rice_witness",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Category/ArithmeticalHierarchy.cs"
+          ],
+          "symbol": "ArithmeticalHierarchy",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Category/ArithmeticalHierarchyTests.cs"
+          ],
+          "testSymbol": "ArithmeticalHierarchyTests"
         },
         {
           "id": "r212",
@@ -2867,9 +2901,17 @@
         {
           "id": "r214",
           "sourceText": "the arithmetical hierarchy — the quantifier-complexity stratification of the undecidable, the recursion-theory analog of U27's polynomial hierarchy (the halting problem Σ⁰₁-complete)",
-          "status": "partial",
-          "notes": "Worklist requirement mapped to field/theoretical_computer_science/arithmetical_hierarchy_and_rice_witness: Worklist audit records the arithmetical hierarchy and Rice's theorem as missing beyond documented strings/class-order; needs a real construction.",
-          "outlineRef": "field/theoretical_computer_science/arithmetical_hierarchy_and_rice_witness"
+          "status": "witnessed",
+          "notes": "Worklist requirement mapped to field/theoretical_computer_science/arithmetical_hierarchy_and_rice_witness: Finite arithmetical quantifier evaluation/classification and the halting-to-property Rice reduction witness are implemented; the general undecidability theorem remains documented.",
+          "outlineRef": "field/theoretical_computer_science/arithmetical_hierarchy_and_rice_witness",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Category/ArithmeticalHierarchy.cs"
+          ],
+          "symbol": "ArithmeticalHierarchy",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Category/ArithmeticalHierarchyTests.cs"
+          ],
+          "testSymbol": "ArithmeticalHierarchyTests"
         },
         {
           "id": "r215",
@@ -2888,9 +2930,17 @@
         {
           "id": "r216",
           "sourceText": "Rice's theorem — every nontrivial semantic property is undecidable.",
-          "status": "partial",
-          "notes": "Worklist requirement mapped to field/theoretical_computer_science/arithmetical_hierarchy_and_rice_witness: Worklist audit records the arithmetical hierarchy and Rice's theorem as missing beyond documented strings/class-order; needs a real construction.",
-          "outlineRef": "field/theoretical_computer_science/arithmetical_hierarchy_and_rice_witness"
+          "status": "witnessed",
+          "notes": "Worklist requirement mapped to field/theoretical_computer_science/arithmetical_hierarchy_and_rice_witness: Finite arithmetical quantifier evaluation/classification and the halting-to-property Rice reduction witness are implemented; the general undecidability theorem remains documented.",
+          "outlineRef": "field/theoretical_computer_science/arithmetical_hierarchy_and_rice_witness",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Category/ArithmeticalHierarchy.cs"
+          ],
+          "symbol": "ArithmeticalHierarchy",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Category/ArithmeticalHierarchyTests.cs"
+          ],
+          "testSymbol": "ArithmeticalHierarchyTests"
         },
         {
           "id": "r217",
@@ -2944,9 +2994,19 @@
         {
           "id": "r220",
           "sourceText": "descriptive",
-          "status": "partial",
-          "notes": "Worklist requirement mapped to subject/computational_complexity/descriptive_complexity_witness: Only a finite 3-colouring existential second-order witness and documented Fagin statement exist; the worklist audit records descriptive complexity as missing beyond that witness.",
-          "outlineRef": "subject/computational_complexity/descriptive_complexity_witness"
+          "status": "witnessed",
+          "notes": "Worklist requirement mapped to subject/computational_complexity/descriptive_complexity_witness: Finite first-order and monadic second-order model checker with FO triangle detection and ESO 3-colourability; Fagin's theorem statement and finite graph witnesses exist, while general logic-capture proofs remain deferred.",
+          "outlineRef": "subject/computational_complexity/descriptive_complexity_witness",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Category/FiniteModelTheory.cs",
+            "DSAExperimentation/Domain/Mathematics/Category/ComplexityBridges.cs"
+          ],
+          "symbol": "FiniteModelTheory",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Category/FiniteModelTheoryTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Category/ComplexityBridgesTests.cs"
+          ],
+          "testSymbol": "FiniteModelTheoryTests"
         },
         {
           "id": "r221",
@@ -2998,9 +3058,19 @@
         {
           "id": "r224",
           "sourceText": "The genuine additions are the bridges to other wings: descriptive complexity (Fagin's theorem) — NP is existential second-order logic, a complexity class as a logic fragment, bridging U32's model theory and second-order logic with U27",
-          "status": "partial",
-          "notes": "Worklist requirement mapped to subject/computational_complexity/descriptive_complexity_witness: Only a finite 3-colouring existential second-order witness and documented Fagin statement exist; the worklist audit records descriptive complexity as missing beyond that witness.",
-          "outlineRef": "subject/computational_complexity/descriptive_complexity_witness"
+          "status": "witnessed",
+          "notes": "Worklist requirement mapped to subject/computational_complexity/descriptive_complexity_witness: Finite first-order and monadic second-order model checker with FO triangle detection and ESO 3-colourability; Fagin's theorem statement and finite graph witnesses exist, while general logic-capture proofs remain deferred.",
+          "outlineRef": "subject/computational_complexity/descriptive_complexity_witness",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Category/FiniteModelTheory.cs",
+            "DSAExperimentation/Domain/Mathematics/Category/ComplexityBridges.cs"
+          ],
+          "symbol": "FiniteModelTheory",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Category/FiniteModelTheoryTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Category/ComplexityBridgesTests.cs"
+          ],
+          "testSymbol": "FiniteModelTheoryTests"
         },
         {
           "id": "r225",
