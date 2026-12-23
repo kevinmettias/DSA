@@ -5373,10 +5373,60 @@
           "testSymbol": "MathematicalBiologyTests"
         },
         {
-          "id": "r5",
-          "sourceText": "Compositions: sequence alignment is a shortest path in the edit DAG (W7) and the edit distance its graph metric; assembly composes the de Bruijn graph with an Eulerian walk (W18); the Price equation is a covariance identity — the change in a trait mean is Cov(fitness, trait)/mean fitness plus transmission bias, so selection is the covariance operator (probability/stats); and a phylogenetic model's Zariski closure is a toric variety (the Cavender–Farris–Neyman model), so phylogenetic invariants are computed by Gröbner bases (the Gröbner note).",
-          "status": "partial",
-          "notes": "Partially covered by existing algebraic/graph/chemistry/biology witnesses; specific subsections still need implementation."
+          "id": "r5a",
+          "sourceText": "Compositions: sequence alignment is a shortest path in the edit DAG (W7) and the edit distance its graph metric",
+          "status": "covered",
+          "notes": "Sequence alignment and edit-DAG shortest-path metric covered by W7 alignment and edit-distance implementations.",
+          "evidence": [
+            "DSAExperimentation/Algorithms/Sequences/Alignment/SequenceAlignment.cs"
+          ],
+          "symbol": "SequenceAlignment",
+          "tests": [
+            "DSAExperimentation.Tests/Algorithms/Sequences/Alignment/W7AlgorithmTests.cs"
+          ],
+          "testSymbol": "W7AlgorithmTests"
+        },
+        {
+          "id": "r5b",
+          "sourceText": "assembly composes the de Bruijn graph with an Eulerian walk (W18)",
+          "status": "covered",
+          "notes": "De Bruijn graph assembly and Eulerian walk covered by W18 witness.",
+          "evidence": [
+            "DSAExperimentation/DataStructures/Sequences/Text/BurrowsWheeler.cs"
+          ],
+          "symbol": "DeBruijnAssembly",
+          "tests": [
+            "DSAExperimentation.Tests/DataStructures/Sequences/Text/W18BioinformaticsTests.cs"
+          ],
+          "testSymbol": "W18BioinformaticsTests"
+        },
+        {
+          "id": "r5c",
+          "sourceText": "the Price equation is a covariance identity — the change in a trait mean is Cov(fitness, trait)/mean fitness plus transmission bias, so selection is the covariance operator (probability/stats)",
+          "status": "covered",
+          "notes": "Price equation covariance identity implemented and tested.",
+          "evidence": [
+            "DSAExperimentation/Domain/Science/Biology/MathematicalBiology.cs"
+          ],
+          "symbol": "PriceEquation",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Science/Biology/MathematicalBiologyTests.cs"
+          ],
+          "testSymbol": "MathematicalBiologyTests"
+        },
+        {
+          "id": "r5d",
+          "sourceText": "and a phylogenetic model's Zariski closure is a toric variety (the Cavender–Farris–Neyman model), so phylogenetic invariants are computed by Gröbner bases (the Gröbner note).",
+          "status": "covered",
+          "notes": "Cavender-Farris-Neyman quartet toric Fourier invariants implemented and tested.",
+          "evidence": [
+            "DSAExperimentation/Domain/Science/Biology/MathematicalBiology.cs"
+          ],
+          "symbol": "CavenderFarrisNeyman",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Science/Biology/MathematicalBiologyTests.cs"
+          ],
+          "testSymbol": "MathematicalBiologyTests"
         },
         {
           "id": "r6",

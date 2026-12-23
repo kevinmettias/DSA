@@ -109,4 +109,14 @@ public sealed class MathematicalBiologyTests
         Assert.Equal(1, TopologicalLinking.LinkingNumber([(0, 1, 1), (0, 1, 1)]));
         Assert.Equal(0, TopologicalLinking.LinkingNumber([(0, 1, 1), (0, 1, -1)]));
     }
+
+    [Fact]
+    public void CavenderFarrisNeyman_QuartetHasToricBinomialInvariants()
+    {
+        var probabilities = CavenderFarrisNeyman.QuartetPatternProbabilities(0.3, 0.5, 0.2, 0.6, 0.4);
+        Assert.Equal(1.0, probabilities.Sum(), 9);
+        Assert.True(CavenderFarrisNeyman.FourierCoordinates(probabilities)[3] > 0);
+        Assert.True(CavenderFarrisNeyman.QuartetInvariantsHold(0.3, 0.5, 0.2, 0.6, 0.4));
+        Assert.True(CavenderFarrisNeyman.QuartetInvariantsHold(-0.2, 0.1, 0.7, -0.4, 0.3));
+    }
 }

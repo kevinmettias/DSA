@@ -1,3 +1,5 @@
+using System.Numerics;
+
 namespace DSAExperimentation.Domain.Science.Biology;
 
 /// <summary>Finite continuous-time substitution models and exponentials of rate generators.</summary>
@@ -571,6 +573,102 @@ public static class PhylogeneticLikelihood
 
         return Math.Log(Math.Max(1e-300, likelihood / 4.0));
     }
+}
+
+/// <summary>Finite Cavender-Farris-Neyman quartet model and toric binomial invariants.</summary>
+public static class CavenderFarrisNeyman
+{
+    /// <summary>The sixteen leaf-pattern probabilities on the quartet ((0,1),(2,3)).</summary>
+    /// <param name="leftFirst">First left-branch overlap r in [-1,1].</param>
+    /// <param name="leftSecond">Second left-branch overlap r in [-1,1].</param>
+    /// <param name="rightFirst">First right-branch overlap r in [-1,1].</param>
+    /// <param name="rightSecond">Second right-branch overlap r in [-1,1].</param>
+    /// <param name="central">Central-branch overlap r in [-1,1].</param>
+    /// <returns>Probabilities indexed by the four-bit pattern mask.</returns>
+    public static double[] QuartetPatternProbabilities(
+        double leftFirst, double leftSecond, double rightFirst, double rightSecond, double central)
+    {
+        var parameters = new[] { leftFirst, leftSecond, rightFirst, rightSecond, central };
+        if (parameters.Any(value => value < -1 || value > 1 || double.IsNaN(value)))
+        {
+            throw new ArgumentOutOfRangeException(nameof(leftFirst));
+        }
+
+        var probabilities = new double[16];
+        for (var mask = 0; mask < 16; mask++)
+        {
+            var state0 = (mask >> 0) & 1;
+            var state1 = (mask >> 1) & 1;
+            var state2 = (mask >> 2) & 1;
+            var state3 = (mask >> 3) & 1;
+            var total = 0.0;
+            for (var left = 0; left < 2; left++)
+            {
+                for (var right = 0; right < 2; right++)
+                {
+                    total += 0.5
+                        * OverlapProbability(left, state0, leftFirst)
+                        * OverlapProbability(left, state1, leftSecond)
+                        * OverlapProbability(left, right, central)
+                        * OverlapProbability(right, state2, rightFirst)
+                        * OverlapProbability(right, state3, rightSecond);
+                }
+            }
+
+            probabilities[mask] = total;
+        }
+
+        return probabilities;
+    }
+
+    /// <summary>Walsh-Fourier coordinates q_S of a sixteen-pattern distribution.</summary>
+    /// <param name="probabilities">The pattern probabilities indexed by mask.</param>
+    /// <returns>The Fourier coordinates.</returns>
+    public static double[] FourierCoordinates(IReadOnlyList<double> probabilities)
+    {
+        ArgumentNullException.ThrowIfNull(probabilities);
+        if (probabilities.Count != 16)
+        {
+            throw new ArgumentException("Sixteen quartet pattern probabilities are required.", nameof(probabilities));
+        }
+
+        var coordinates = new double[16];
+        for (var character = 0; character < 16; character++)
+        {
+            var sum = 0.0;
+            for (var mask = 0; mask < 16; mask++)
+            {
+                var sign = (BitOperations.PopCount((uint)(character & mask)) & 1) == 0 ? 1 : -1;
+                sum += sign * probabilities[mask];
+            }
+
+            coordinates[character] = sum;
+        }
+
+        return coordinates;
+    }
+
+    /// <summary>Checks the two toric binomial quartet invariants in Fourier coordinates.</summary>
+    /// <param name="leftFirst">First left-branch overlap.</param>
+    /// <param name="leftSecond">Second left-branch overlap.</param>
+    /// <param name="rightFirst">First right-branch overlap.</param>
+    /// <param name="rightSecond">Second right-branch overlap.</param>
+    /// <param name="central">Central-branch overlap.</param>
+    /// <param name="tolerance">The numerical tolerance.</param>
+    /// <returns>True when both binomial relations vanish.</returns>
+    public static bool QuartetInvariantsHold(
+        double leftFirst, double leftSecond, double rightFirst, double rightSecond, double central,
+        double tolerance = 1e-9)
+    {
+        var coordinates = FourierCoordinates(
+            QuartetPatternProbabilities(leftFirst, leftSecond, rightFirst, rightSecond, central));
+        var first = (coordinates[3] * coordinates[12]) - coordinates[15];
+        var second = (coordinates[5] * coordinates[10]) - (coordinates[9] * coordinates[6]);
+        return Math.Abs(first) <= tolerance && Math.Abs(second) <= tolerance;
+    }
+
+    private static double OverlapProbability(int source, int target, double overlap) =>
+        source == target ? (1 + overlap) / 2 : (1 - overlap) / 2;
 }
 
 /// <summary>Four-point condition for finite additive tree metrics.</summary>
