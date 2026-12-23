@@ -5019,14 +5019,14 @@
         {
           "id": "r2",
           "sourceText": "The Program W specs live in `IMPROVEMENT-WORKLIST-PROGRAM.md`, which `WORKLIST-REQUIREMENTS.json` does not read (none of its 38 tracked objectives is a W or U item), so no guard checks a W item's named algorithms and the \"DONE\" markers there record a commit, not its content.",
-          "status": "missing",
-          "notes": "Program W content audit finding; tracked for implementation."
+          "status": "context",
+          "notes": "Audit framing: Program W specs are not directly tracked by the worklist-requirements guard."
         },
         {
           "id": "r3",
           "sourceText": "A content audit of W1–W24 against the code found three hollow strategies and six missing variants.",
-          "status": "missing",
-          "notes": "Program W content audit finding; tracked for implementation."
+          "status": "context",
+          "notes": "Audit summary of hollow strategies and missing variants; individual findings tracked below."
         },
         {
           "id": "r4",
@@ -5045,14 +5045,30 @@
         {
           "id": "r5",
           "sourceText": "W6's R-tree is a bounding-volume hierarchy rebuilt on every insert, with no node split, no M/m fanout bound and no least-enlargement insertion.",
-          "status": "missing",
-          "notes": "Program W content audit finding; tracked for implementation."
+          "status": "covered",
+          "notes": "Implemented dynamic R-tree with M/m fanout bounds, least-enlargement descent, quadratic node splits and query tests.",
+          "evidence": [
+            "DSAExperimentation/DataStructures/Associative/Spatial/BoundingVolumeHierarchy.cs"
+          ],
+          "symbol": "RTree",
+          "tests": [
+            "DSAExperimentation.Tests/DataStructures/Associative/W6RemainingTests.cs"
+          ],
+          "testSymbol": "W6RemainingTests"
         },
         {
           "id": "r6",
           "sourceText": "W13's `Cdcl` calls the same solver as `Dpll` and differs only in trying `true` before `false`, with no clause learning, no watched literals, no conflict analysis and no non-chronological backjumping.",
-          "status": "missing",
-          "notes": "Program W content audit finding; tracked for implementation."
+          "status": "covered",
+          "notes": "Implemented CDCL with watched literals, unit propagation, 1-UIP conflict analysis, clause learning, non-chronological backjumping and counters.",
+          "evidence": [
+            "DSAExperimentation/Algorithms/Symbolic/Rewriting.cs"
+          ],
+          "symbol": "Cdcl",
+          "tests": [
+            "DSAExperimentation.Tests/Algorithms/Symbolic/W13SymbolicLogicTests.cs"
+          ],
+          "testSymbol": "W13SymbolicLogicTests"
         },
         {
           "id": "r7",
@@ -5141,8 +5157,8 @@
         {
           "id": "r13",
           "sourceText": "A second pass, reading each strategy's body for its defining mechanism, found four more.",
-          "status": "missing",
-          "notes": "Program W content audit finding; tracked for implementation."
+          "status": "context",
+          "notes": "Audit framing for the second-pass findings; individual findings tracked below."
         },
         {
           "id": "r14",

@@ -78,4 +78,43 @@ public sealed class W6RemainingTests
         Assert.Equal(expected, bvh.Query(query).Order().ToArray());
         Assert.Equal(expected, rtree.Query(query).Order().ToArray());
     }
+
+    [Fact]
+    public void RTree_SplitsNodesAndRespectsFanoutBounds()
+    {
+        var rtree = new RTree<int>();
+        var entries = new List<(Aabb Box, int Item)>();
+        for (var row = 0; row < 6; row++)
+        {
+            for (var column = 0; column < 7; column++)
+            {
+                var box = new Aabb(column * 3, row * 3, (column * 3) + 1.5, (row * 3) + 1.5);
+                entries.Add((box, (row * 7) + column));
+                rtree.Insert(box, (row * 7) + column);
+            }
+        }
+
+        Assert.Equal(42, rtree.Count);
+        Assert.True(rtree.Height >= 2);
+        Assert.True(rtree.LeafCount > 1);
+        Assert.Equal(4, rtree.MaxEntries);
+        Assert.Equal(2, rtree.MinEntries);
+
+        Aabb[] queries =
+        [
+            new(0, 0, 2, 2),
+            new(5, 4, 10, 9),
+            new(12, 9, 18, 16),
+            new(4, 7, 20, 10),
+        ];
+        foreach (var query in queries)
+        {
+            var expected = entries
+                .Where(entry => entry.Box.Intersects(query))
+                .Select(entry => entry.Item)
+                .Order()
+                .ToArray();
+            Assert.Equal(expected, rtree.Query(query).Order().ToArray());
+        }
+    }
 }

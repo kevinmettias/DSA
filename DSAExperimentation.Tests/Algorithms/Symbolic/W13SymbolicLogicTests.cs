@@ -69,4 +69,27 @@ public sealed class W13SymbolicLogicTests
         Assert.False(CnfSat.Dpll(unsatisfiable).Satisfiable);
         Assert.False(CnfSat.Cdcl(unsatisfiable).Satisfiable);
     }
+
+    [Fact]
+    public void Cdcl_LearnsClausesAndBackjumpsOnPigeonholeConflict()
+    {
+        // Three pigeons, two holes: variables p*2+h+1.
+        int[][] clauses =
+        [
+            [1, 2], [3, 4], [5, 6],
+            [-1, -3], [-1, -5], [-3, -5],
+            [-2, -4], [-2, -6], [-4, -6],
+        ];
+        var result = CnfSat.Cdcl(clauses);
+
+        Assert.False(result.Satisfiable);
+        Assert.True(result.Conflicts > 0);
+        Assert.True(result.LearnedClauses > 0);
+        Assert.True(result.Backjumps > 0);
+
+        var satisfiable = CnfSat.Cdcl([[1, 2], [-1, 2], [1, -2], [3]]);
+        Assert.True(satisfiable.Satisfiable);
+        Assert.True(satisfiable.Assignment[2]);
+        Assert.True(satisfiable.Assignment[3]);
+    }
 }

@@ -113,23 +113,70 @@ public sealed class BoundingVolumeHierarchy<TItem>
     }
 }
 
-/// <summary>A small R-tree-style box index backed by a bounding-volume hierarchy rebuild on insert.</summary>
+/// <summary>A dynamic R-tree box index with M/m fanout, least-enlargement insertion and quadratic splits.</summary>
 /// <typeparam name="TItem">The payload type.</typeparam>
 public sealed class RTree<TItem>
 {
-    private readonly List<(Aabb Box, TItem Item)> _entries = [];
-    private BoundingVolumeHierarchy<TItem>? _index;
+    private readonly int _maxEntries;
+    private readonly int _minEntries;
+    private RTreeNode? _root;
+    private int _height;
+    private int _leafCount;
+
+    /// <summary>Builds an R-tree with maximum and minimum node occupancies.</summary>
+    /// <param name="maxEntries">The maximum entries per node, at least 4.</param>
+    /// <param name="minEntries">The minimum entries per non-root node, at least 2 and at most maxEntries/2.</param>
+    public RTree(int maxEntries = 4, int minEntries = 2)
+    {
+        if (maxEntries < 4 || minEntries < 2 || maxEntries < minEntries * 2)
+        {
+            throw new ArgumentOutOfRangeException(nameof(maxEntries));
+        }
+
+        _maxEntries = maxEntries;
+        _minEntries = minEntries;
+    }
 
     /// <summary>The number of indexed entries.</summary>
-    public int Count => _entries.Count;
+    public int Count { get; private set; }
 
-    /// <summary>Inserts a boxed item.</summary>
+    /// <summary>The maximum fanout bound M.</summary>
+    public int MaxEntries => _maxEntries;
+
+    /// <summary>The minimum fanout bound m for non-root nodes.</summary>
+    public int MinEntries => _minEntries;
+
+    /// <summary>The current tree height in node levels, zero when empty.</summary>
+    public int Height => _height;
+
+    /// <summary>The number of leaf nodes.</summary>
+    public int LeafCount => _leafCount;
+
+    /// <summary>Inserts a boxed item using least-enlargement descent and node splitting.</summary>
     /// <param name="box">The item's bounding box.</param>
     /// <param name="item">The payload.</param>
     public void Insert(Aabb box, TItem item)
     {
-        _entries.Add((box, item));
-        _index = null;
+        Count++;
+        if (_root is null)
+        {
+            _root = new RTreeNode(bounds: box, leaf: true);
+            _root.Items!.Add((box, item));
+            _height = 1;
+            _leafCount = 1;
+            return;
+        }
+
+        var (updated, split) = InsertNode(_root, box, item);
+        _root = updated;
+        if (split is not null)
+        {
+            var newRoot = new RTreeNode(bounds: updated.Bounds.Union(split.Bounds), leaf: false);
+            newRoot.Children!.Add(updated);
+            newRoot.Children.Add(split);
+            _root = newRoot;
+            _height++;
+        }
     }
 
     /// <summary>Queries overlapping entries.</summary>
@@ -137,7 +184,232 @@ public sealed class RTree<TItem>
     /// <returns>Overlapping payloads.</returns>
     public IReadOnlyList<TItem> Query(Aabb query)
     {
-        _index ??= new BoundingVolumeHierarchy<TItem>(_entries);
-        return _index.Query(query);
+        var result = new List<TItem>();
+        QueryNode(_root, query, result);
+        return result;
+    }
+
+    private (RTreeNode Node, RTreeNode? Split) InsertNode(RTreeNode node, Aabb box, TItem item)
+    {
+        if (node.IsLeaf)
+        {
+            node.Items!.Add((box, item));
+            node.Bounds = ComputeLeafBounds(node.Items);
+            if (node.Items.Count <= _maxEntries)
+            {
+                return (node, null);
+            }
+
+            var (left, right) = SplitLeaf(node.Items);
+            _leafCount++;
+            return (new RTreeNode(ComputeLeafBounds(left), leaf: true) { Items = left },
+                new RTreeNode(ComputeLeafBounds(right), leaf: true) { Items = right });
+        }
+
+        RTreeNode bestChild = node.Children![0];
+        var bestEnlargement = double.PositiveInfinity;
+        var bestArea = double.PositiveInfinity;
+        foreach (var child in node.Children)
+        {
+            var enlargement = Area(child.Bounds.Union(box)) - Area(child.Bounds);
+            var area = Area(child.Bounds);
+            if (enlargement < bestEnlargement - 1e-12
+                || (Math.Abs(enlargement - bestEnlargement) <= 1e-12 && area < bestArea))
+            {
+                bestEnlargement = enlargement;
+                bestArea = area;
+                bestChild = child;
+            }
+        }
+
+        var (updatedChild, split) = InsertNode(bestChild, box, item);
+        var index = node.Children.IndexOf(bestChild);
+        node.Children[index] = updatedChild;
+        if (split is not null)
+        {
+            node.Children.Add(split);
+        }
+
+        node.Bounds = ComputeChildBounds(node.Children);
+        if (node.Children.Count <= _maxEntries)
+        {
+            return (node, null);
+        }
+
+        var (leftChildren, rightChildren) = SplitInternal(node.Children);
+        return (new RTreeNode(ComputeChildBounds(leftChildren), leaf: false) { Children = leftChildren },
+            new RTreeNode(ComputeChildBounds(rightChildren), leaf: false) { Children = rightChildren });
+    }
+
+    private (List<(Aabb Box, TItem Item)> Left, List<(Aabb Box, TItem Item)> Right) SplitLeaf(
+        List<(Aabb Box, TItem Item)> items)
+    {
+        var seedFirst = 0;
+        var seedSecond = 1;
+        var worstWaste = double.NegativeInfinity;
+        for (var first = 0; first < items.Count; first++)
+        {
+            for (var second = first + 1; second < items.Count; second++)
+            {
+                var waste = Area(items[first].Box.Union(items[second].Box))
+                    - Area(items[first].Box) - Area(items[second].Box);
+                if (waste > worstWaste)
+                {
+                    worstWaste = waste;
+                    seedFirst = first;
+                    seedSecond = second;
+                }
+            }
+        }
+
+        var left = new List<(Aabb Box, TItem Item)> { items[seedFirst] };
+        var right = new List<(Aabb Box, TItem Item)> { items[seedSecond] };
+        var leftBounds = items[seedFirst].Box;
+        var rightBounds = items[seedSecond].Box;
+        for (var index = 0; index < items.Count; index++)
+        {
+            if (index == seedFirst || index == seedSecond)
+            {
+                continue;
+            }
+
+            var item = items[index];
+            var remaining = items.Count - index;
+            var leftEnlargement = Area(leftBounds.Union(item.Box)) - Area(leftBounds);
+            var rightEnlargement = Area(rightBounds.Union(item.Box)) - Area(rightBounds);
+            var chooseLeft = left.Count < _minEntries
+                || (right.Count >= _minEntries && leftEnlargement < rightEnlargement - 1e-12)
+                || (right.Count >= _minEntries && Math.Abs(leftEnlargement - rightEnlargement) <= 1e-12
+                    && Area(leftBounds) < Area(rightBounds));
+            if (chooseLeft && left.Count < _maxEntries)
+            {
+                left.Add(item);
+                leftBounds = leftBounds.Union(item.Box);
+            }
+            else
+            {
+                right.Add(item);
+                rightBounds = rightBounds.Union(item.Box);
+            }
+
+            _ = remaining;
+        }
+
+        return (left, right);
+    }
+
+    private (List<RTreeNode> Left, List<RTreeNode> Right) SplitInternal(List<RTreeNode> children)
+    {
+        var seedFirst = 0;
+        var seedSecond = 1;
+        var worstWaste = double.NegativeInfinity;
+        for (var first = 0; first < children.Count; first++)
+        {
+            for (var second = first + 1; second < children.Count; second++)
+            {
+                var waste = Area(children[first].Bounds.Union(children[second].Bounds))
+                    - Area(children[first].Bounds) - Area(children[second].Bounds);
+                if (waste > worstWaste)
+                {
+                    worstWaste = waste;
+                    seedFirst = first;
+                    seedSecond = second;
+                }
+            }
+        }
+
+        var left = new List<RTreeNode> { children[seedFirst] };
+        var right = new List<RTreeNode> { children[seedSecond] };
+        var leftBounds = children[seedFirst].Bounds;
+        var rightBounds = children[seedSecond].Bounds;
+        for (var index = 0; index < children.Count; index++)
+        {
+            if (index == seedFirst || index == seedSecond)
+            {
+                continue;
+            }
+
+            var child = children[index];
+            var leftEnlargement = Area(leftBounds.Union(child.Bounds)) - Area(leftBounds);
+            var rightEnlargement = Area(rightBounds.Union(child.Bounds)) - Area(rightBounds);
+            var chooseLeft = left.Count < _minEntries
+                || (right.Count >= _minEntries && leftEnlargement < rightEnlargement - 1e-12)
+                || (right.Count >= _minEntries && Math.Abs(leftEnlargement - rightEnlargement) <= 1e-12
+                    && Area(leftBounds) < Area(rightBounds));
+            if (chooseLeft && left.Count < _maxEntries)
+            {
+                left.Add(child);
+                leftBounds = leftBounds.Union(child.Bounds);
+            }
+            else
+            {
+                right.Add(child);
+                rightBounds = rightBounds.Union(child.Bounds);
+            }
+        }
+
+        return (left, right);
+    }
+
+    private static void QueryNode(RTreeNode? node, Aabb query, List<TItem> result)
+    {
+        if (node is null || !node.Bounds.Intersects(query))
+        {
+            return;
+        }
+
+        if (node.IsLeaf)
+        {
+            foreach (var (box, item) in node.Items!)
+            {
+                if (box.Intersects(query))
+                {
+                    result.Add(item);
+                }
+            }
+
+            return;
+        }
+
+        foreach (var child in node.Children!)
+        {
+            QueryNode(child, query, result);
+        }
+    }
+
+    private static Aabb ComputeLeafBounds(List<(Aabb Box, TItem Item)> items)
+    {
+        var bounds = items[0].Box;
+        for (var index = 1; index < items.Count; index++)
+        {
+            bounds = bounds.Union(items[index].Box);
+        }
+
+        return bounds;
+    }
+
+    private static Aabb ComputeChildBounds(List<RTreeNode> children)
+    {
+        var bounds = children[0].Bounds;
+        for (var index = 1; index < children.Count; index++)
+        {
+            bounds = bounds.Union(children[index].Bounds);
+        }
+
+        return bounds;
+    }
+
+    private static double Area(Aabb box) =>
+        Math.Max(0, box.MaxX - box.MinX) * Math.Max(0, box.MaxY - box.MinY);
+
+    private sealed class RTreeNode(Aabb bounds, bool leaf)
+    {
+        public Aabb Bounds { get; set; } = bounds;
+
+        public bool IsLeaf { get; } = leaf;
+
+        public List<(Aabb Box, TItem Item)>? Items { get; init; } = leaf ? [] : null;
+
+        public List<RTreeNode>? Children { get; init; } = leaf ? null : [];
     }
 }

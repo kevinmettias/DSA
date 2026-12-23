@@ -109,10 +109,18 @@ public sealed class RewriteSystem
 /// <summary>A DPLL/CDCL surface for finite CNF satisfiability.</summary>
 public static class CnfSat
 {
-    /// <summary>A satisfiability result with a model when satisfiable.</summary>
+    /// <summary>A satisfiability result with a model when satisfiable and CDCL counters.</summary>
     /// <param name="Satisfiable">Whether the formula is satisfiable.</param>
     /// <param name="Assignment">A satisfying assignment when satisfiable.</param>
-    public sealed record Result(bool Satisfiable, IReadOnlyDictionary<int, bool> Assignment);
+    /// <param name="Conflicts">The number of conflicts encountered by CDCL.</param>
+    /// <param name="LearnedClauses">The number of learned clauses in CDCL.</param>
+    /// <param name="Backjumps">The number of non-chronological backjumps in CDCL.</param>
+    public sealed record Result(
+        bool Satisfiable,
+        IReadOnlyDictionary<int, bool> Assignment,
+        int Conflicts = 0,
+        int LearnedClauses = 0,
+        int Backjumps = 0);
 
     /// <summary>Decides CNF satisfiability by DPLL unit propagation and backtracking.</summary>
     /// <param name="clauses">Clauses of signed integer literals.</param>
@@ -120,11 +128,405 @@ public static class CnfSat
     public static Result Dpll(IReadOnlyList<int[]> clauses) =>
         Solve(clauses, new Dictionary<int, bool>(), useCdclOrder: false);
 
-    /// <summary>Decides CNF satisfiability by the CDCL strategy surface.</summary>
+    /// <summary>Decides CNF satisfiability by CDCL with watched literals, clause learning and backjumping.</summary>
     /// <param name="clauses">Clauses of signed integer literals.</param>
     /// <returns>The satisfiability result.</returns>
-    public static Result Cdcl(IReadOnlyList<int[]> clauses) =>
-        Solve(clauses, new Dictionary<int, bool>(), useCdclOrder: true);
+    public static Result Cdcl(IReadOnlyList<int[]> clauses)
+    {
+        ArgumentNullException.ThrowIfNull(clauses);
+        return new CdclSolver(clauses).Solve();
+    }
+
+    private sealed class CdclSolver
+    {
+        private readonly List<int[]> _clauses = [];
+        private readonly Dictionary<int, List<int>> _watches = [];
+        private readonly int[] _value;
+        private readonly int[] _level;
+        private readonly int[] _reason;
+        private readonly List<int> _trail = [];
+        private readonly List<int> _trailLimits = [0];
+        private readonly int _maxVariable;
+        private int _currentLevel;
+        private int _conflicts;
+        private int _learnedCount;
+        private int _backjumps;
+
+        public CdclSolver(IReadOnlyList<int[]> clauses)
+        {
+            _maxVariable = clauses.SelectMany(clause => clause).Select(Math.Abs).DefaultIfEmpty(0).Max();
+            _value = new int[_maxVariable + 1];
+            _level = new int[_maxVariable + 1];
+            _reason = Enumerable.Repeat(-1, _maxVariable + 1).ToArray();
+            foreach (var clause in clauses)
+            {
+                ArgumentNullException.ThrowIfNull(clause);
+                _clauses.Add((int[])clause.Clone());
+            }
+
+            for (var index = 0; index < _clauses.Count; index++)
+            {
+                AddWatches(index);
+            }
+        }
+
+        public Result Solve()
+        {
+            if (_clauses.Any(clause => clause.Length == 0))
+            {
+                return Unsat();
+            }
+
+            for (var index = 0; index < _clauses.Count; index++)
+            {
+                if (_clauses[index].Length == 1
+                    && !Assign(_clauses[index][0], index, 0))
+                {
+                    return Unsat();
+                }
+            }
+
+            if (Propagate() >= 0)
+            {
+                return Unsat();
+            }
+
+            while (true)
+            {
+                var conflictClause = Propagate();
+                if (conflictClause >= 0)
+                {
+                    _conflicts++;
+                    if (_currentLevel == 0)
+                    {
+                        return Unsat();
+                    }
+
+                    var (learned, backLevel) = Analyze(conflictClause);
+                    var previousLevel = _currentLevel;
+                    CancelUntil(backLevel);
+                    _clauses.Add([.. learned]);
+                    var learnedIndex = _clauses.Count - 1;
+                    AddWatches(learnedIndex);
+                    _learnedCount++;
+                    if (backLevel < previousLevel)
+                    {
+                        _backjumps++;
+                    }
+
+                    if (!Assign(learned[0], learnedIndex, _currentLevel))
+                    {
+                        return Unsat();
+                    }
+
+                    continue;
+                }
+
+                var openLiteral = FindOpenLiteral();
+                if (openLiteral == 0)
+                {
+                    return Satisfied();
+                }
+
+                _currentLevel++;
+                _trailLimits.Add(_trail.Count);
+                if (!Assign(openLiteral, -1, _currentLevel))
+                {
+                    return Unsat();
+                }
+            }
+        }
+
+        private void AddWatches(int clauseIndex)
+        {
+            var clause = _clauses[clauseIndex];
+            if (clause.Length == 0)
+            {
+                return;
+            }
+
+            Watch(clause[0], clauseIndex);
+            if (clause.Length >= 2)
+            {
+                Watch(clause[1], clauseIndex);
+            }
+        }
+
+        private void Watch(int literal, int clauseIndex)
+        {
+            if (!_watches.TryGetValue(literal, out var watchers))
+            {
+                watchers = [];
+                _watches[literal] = watchers;
+            }
+
+            watchers.Add(clauseIndex);
+        }
+
+        private bool Assign(int literal, int reason, int level)
+        {
+            var variable = Math.Abs(literal);
+            var value = literal > 0 ? 1 : -1;
+            if (_value[variable] != 0)
+            {
+                return _value[variable] == value;
+            }
+
+            _value[variable] = value;
+            _level[variable] = level;
+            _reason[variable] = reason;
+            _trail.Add(literal);
+            return true;
+        }
+
+        private int Propagate()
+        {
+            var head = 0;
+            while (head < _trail.Count)
+            {
+                var trueLiteral = _trail[head++];
+                var falseLiteral = -trueLiteral;
+                if (!_watches.TryGetValue(falseLiteral, out var watchers))
+                {
+                    continue;
+                }
+
+                var kept = new List<int>();
+                for (var index = 0; index < watchers.Count; index++)
+                {
+                    var clauseIndex = watchers[index];
+                    var clause = _clauses[clauseIndex];
+                    if (clause.Length == 1)
+                    {
+                        kept.Add(clauseIndex);
+                        if (clause[0] == falseLiteral)
+                        {
+                            RestoreWatchers(falseLiteral, kept, watchers, index);
+                            return clauseIndex;
+                        }
+
+                        continue;
+                    }
+
+                    if (clause[0] != falseLiteral)
+                    {
+                        if (clause[1] == falseLiteral)
+                        {
+                            (clause[0], clause[1]) = (clause[1], clause[0]);
+                        }
+                        else
+                        {
+                            kept.Add(clauseIndex);
+                            continue;
+                        }
+                    }
+
+                    var other = clause[1];
+                    if (IsTrue(other))
+                    {
+                        kept.Add(clauseIndex);
+                        continue;
+                    }
+
+                    var moved = false;
+                    for (var candidate = 2; candidate < clause.Length; candidate++)
+                    {
+                        if (!IsFalse(clause[candidate]))
+                        {
+                            (clause[0], clause[candidate]) = (clause[candidate], clause[0]);
+                            Watch(clause[0], clauseIndex);
+                            moved = true;
+                            break;
+                        }
+                    }
+
+                    if (moved)
+                    {
+                        continue;
+                    }
+
+                    kept.Add(clauseIndex);
+                    if (IsFalse(other))
+                    {
+                        RestoreWatchers(falseLiteral, kept, watchers, index);
+                        return clauseIndex;
+                    }
+
+                    if (!IsTrue(other) && !Assign(other, clauseIndex, _currentLevel))
+                    {
+                        RestoreWatchers(falseLiteral, kept, watchers, index);
+                        return clauseIndex;
+                    }
+                }
+
+                if (kept.Count > 0)
+                {
+                    _watches[falseLiteral] = kept;
+                }
+                else
+                {
+                    _watches.Remove(falseLiteral);
+                }
+            }
+
+            return -1;
+        }
+
+        private void RestoreWatchers(int literal, List<int> kept, List<int> watchers, int processedIndex)
+        {
+            kept.AddRange(watchers.Skip(processedIndex + 1));
+            if (kept.Count > 0)
+            {
+                _watches[literal] = kept;
+            }
+            else
+            {
+                _watches.Remove(literal);
+            }
+        }
+
+        private (List<int> Learned, int BackLevel) Analyze(int conflictClause)
+        {
+            var learned = new List<int>();
+            var seen = new bool[_maxVariable + 1];
+            var pathCount = 0;
+            var resolved = 0;
+            var clauseIndex = conflictClause;
+            var trailIndex = _trail.Count - 1;
+            while (true)
+            {
+                var clause = _clauses[clauseIndex];
+                foreach (var literal in clause)
+                {
+                    var variable = Math.Abs(literal);
+                    if (variable == resolved)
+                    {
+                        continue;
+                    }
+
+                    if (seen[variable] || _level[variable] == 0)
+                    {
+                        continue;
+                    }
+
+                    seen[variable] = true;
+                    if (_level[variable] >= _currentLevel)
+                    {
+                        pathCount++;
+                    }
+                    else
+                    {
+                        learned.Add(literal);
+                    }
+                }
+
+                while (trailIndex >= 0 && !seen[Math.Abs(_trail[trailIndex])])
+                {
+                    trailIndex--;
+                }
+
+                var pivot = _trail[trailIndex];
+                trailIndex--;
+                resolved = Math.Abs(pivot);
+                seen[resolved] = false;
+                pathCount--;
+                if (pathCount <= 0)
+                {
+                    var asserting = -pivot;
+                    var result = new List<int> { asserting };
+                    result.AddRange(learned);
+                    var backLevel = 0;
+                    foreach (var literal in learned)
+                    {
+                        backLevel = Math.Max(backLevel, _level[Math.Abs(literal)]);
+                    }
+
+                    return (result, backLevel);
+                }
+
+                clauseIndex = _reason[resolved];
+            }
+        }
+
+        private void CancelUntil(int level)
+        {
+            var target = level + 1 < _trailLimits.Count ? _trailLimits[level + 1] : _trail.Count;
+            for (var index = _trail.Count - 1; index >= target; index--)
+            {
+                var variable = Math.Abs(_trail[index]);
+                _value[variable] = 0;
+                _level[variable] = 0;
+                _reason[variable] = -1;
+            }
+
+            if (target < _trail.Count)
+            {
+                _trail.RemoveRange(target, _trail.Count - target);
+            }
+
+            if (_trailLimits.Count > level + 1)
+            {
+                _trailLimits.RemoveRange(level + 1, _trailLimits.Count - (level + 1));
+            }
+
+            _currentLevel = level;
+        }
+
+        private int FindOpenLiteral()
+        {
+            foreach (var clause in _clauses)
+            {
+                var satisfied = false;
+                var unassigned = 0;
+                foreach (var literal in clause)
+                {
+                    if (IsTrue(literal))
+                    {
+                        satisfied = true;
+                        break;
+                    }
+
+                    if (!IsFalse(literal))
+                    {
+                        unassigned = literal;
+                    }
+                }
+
+                if (!satisfied && unassigned != 0)
+                {
+                    return unassigned;
+                }
+            }
+
+            return 0;
+        }
+
+        private bool IsTrue(int literal)
+        {
+            var value = _value[Math.Abs(literal)];
+            return value != 0 && ((literal > 0 && value > 0) || (literal < 0 && value < 0));
+        }
+
+        private bool IsFalse(int literal)
+        {
+            var value = _value[Math.Abs(literal)];
+            return value != 0 && ((literal > 0 && value < 0) || (literal < 0 && value > 0));
+        }
+
+        private Result Satisfied()
+        {
+            var assignment = new Dictionary<int, bool>();
+            for (var variable = 1; variable <= _maxVariable; variable++)
+            {
+                assignment[variable] = _value[variable] > 0;
+            }
+
+            return new Result(true, assignment, _conflicts, _learnedCount, _backjumps);
+        }
+
+        private Result Unsat() =>
+            new(false, new Dictionary<int, bool>(), _conflicts, _learnedCount, _backjumps);
+    }
 
     private static Result Solve(IReadOnlyList<int[]> clauses, Dictionary<int, bool> assignment, bool useCdclOrder)
     {
