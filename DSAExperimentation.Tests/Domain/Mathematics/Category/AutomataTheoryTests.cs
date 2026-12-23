@@ -50,6 +50,23 @@ public sealed class AutomataTheoryTests
     }
 
     [Fact]
+    public void TreeAutomaton_AcceptsTheLeafInternalLanguage()
+    {
+        var automaton = new TreeAutomaton(
+            (label, children) => (label, children.Count) switch
+            {
+                ("leaf", 0) => "L",
+                ("node", var count) when count >= 1 && children.All(state => state == "L" || state == "I") => "I",
+                _ => null,
+            },
+            new HashSet<string> { "L", "I" });
+
+        Assert.True(automaton.Accepts(new TreeTerm("leaf", [])));
+        Assert.True(automaton.Accepts(new TreeTerm("node", [new TreeTerm("leaf", [])])));
+        Assert.False(automaton.Accepts(new TreeTerm("node", [])));
+    }
+
+    [Fact]
     public void ChomskyHierarchy_OrdersTheFourClasses()
     {
         Assert.True(FormalLanguageFacts.IsContainedIn(ChomskyClass.Regular, ChomskyClass.ContextFree));

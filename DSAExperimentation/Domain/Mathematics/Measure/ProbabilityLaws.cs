@@ -27,6 +27,25 @@ public static class Concentration
         return Math.Min(1.0, variance / (deviation * deviation));
     }
 
+    /// <summary>The Chernoff upper tail exp(−n D(p + δ ‖ p)) for the empirical mean of Bernoulli(p).</summary>
+    /// <param name="samples">The number of trials.</param>
+    /// <param name="probability">The success probability in (0, 1).</param>
+    /// <param name="deviation">The positive deviation in (0, 1 − p).</param>
+    /// <returns>The upper-tail bound.</returns>
+    public static double ChernoffBernoulli(int samples, double probability, double deviation)
+    {
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(samples);
+        if (probability <= 0.0 || probability >= 1.0 || deviation <= 0.0 || probability + deviation >= 1.0)
+        {
+            throw new ArgumentOutOfRangeException(nameof(deviation));
+        }
+
+        var shifted = probability + deviation;
+        var divergence = (shifted * Math.Log(shifted / probability))
+            + ((1.0 - shifted) * Math.Log((1.0 - shifted) / (1.0 - probability)));
+        return Math.Min(1.0, Math.Exp(-samples * divergence));
+    }
+
     /// <summary>Hoeffding's bound 2 exp(−2 n δ² / range²) for the sample mean of bounded variables.</summary>
     /// <param name="samples">The sample count.</param>
     /// <param name="rangeWidth">The range width b − a.</param>
