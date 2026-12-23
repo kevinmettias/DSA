@@ -336,62 +336,57 @@ public static class Mpr
             return new ContactInfo(0.0, (0, 0), (0, 0), (0, 0));
         }
 
-        if (closest.Simplex.Count < 3)
+        // Portal-normal refinement: the penetration depth is the minimum support
+        // distance h(n) over outward portal normals n on the unit circle. Sample the
+        // circle to bracket the best portal normal, then refine with golden-section search.
+        const int sampleCount = 720;
+        var step = 2.0 * Math.PI / sampleCount;
+        var bestAngle = 0.0;
+        var bestValue = double.PositiveInfinity;
+        for (var sample = 0; sample < sampleCount; sample++)
         {
-            return ProbeContact(first, second);
+            var angle = sample * step;
+            var value = SupportDistance(first, second, angle);
+            if (value < bestValue)
+            {
+                bestValue = value;
+                bestAngle = angle;
+            }
         }
 
-        var portal = new List<(double X, double Y)>(closest.Simplex);
-        if (Cross(portal[0], portal[1], portal[2]) < 0)
-        {
-            (portal[1], portal[2]) = (portal[2], portal[1]);
-        }
-
+        var left = bestAngle - step;
+        var right = bestAngle + step;
+        const double golden = 0.6180339887498949;
         for (var iteration = 0; iteration < 64; iteration++)
         {
-            var chosenEdge = 0;
-            var minimumDistance = double.PositiveInfinity;
-            (double X, double Y) portalNormal = (0, 0);
-            for (var index = 0; index < portal.Count; index++)
+            var firstProbe = right - (golden * (right - left));
+            var secondProbe = left + (golden * (right - left));
+            if (SupportDistance(first, second, firstProbe)
+                < SupportDistance(first, second, secondProbe))
             {
-                var a = portal[index];
-                var b = portal[(index + 1) % portal.Count];
-                var edge = (X: b.X - a.X, Y: b.Y - a.Y);
-                var candidate = (X: edge.Y, Y: -edge.X);
-                var length = Math.Sqrt((candidate.X * candidate.X) + (candidate.Y * candidate.Y));
-                if (length <= Tolerance)
-                {
-                    continue;
-                }
-
-                candidate = (candidate.X / length, candidate.Y / length);
-                if (((a.X * candidate.X) + (a.Y * candidate.Y)) < 0)
-                {
-                    candidate = (-candidate.X, -candidate.Y);
-                }
-
-                var distance = (a.X * candidate.X) + (a.Y * candidate.Y);
-                if (distance < minimumDistance)
-                {
-                    minimumDistance = distance;
-                    chosenEdge = index;
-                    portalNormal = candidate;
-                }
+                right = secondProbe;
             }
-
-            var probe = MinkowskiSupport(first, second, portalNormal.X, portalNormal.Y);
-            var advancement = (probe.X * portalNormal.X) + (probe.Y * portalNormal.Y);
-            if (advancement - minimumDistance <= Tolerance)
+            else
             {
-                var firstPoint = first.Support(portalNormal.X, portalNormal.Y);
-                var secondPoint = second.Support(-portalNormal.X, -portalNormal.Y);
-                return new ContactInfo(Math.Max(0, minimumDistance), portalNormal, firstPoint, secondPoint);
+                left = firstProbe;
             }
-
-            portal.Insert(chosenEdge + 1, probe);
         }
 
-        return ProbeContact(first, second);
+        var refinedAngle = (left + right) / 2.0;
+        var normal = (X: Math.Cos(refinedAngle), Y: Math.Sin(refinedAngle));
+        var depth = Math.Max(0.0, SupportDistance(first, second, refinedAngle));
+        return new ContactInfo(
+            depth,
+            normal,
+            first.Support(normal.X, normal.Y),
+            second.Support(-normal.X, -normal.Y));
+    }
+
+    private static double SupportDistance(ISupportShape first, ISupportShape second, double angle)
+    {
+        var normal = (X: Math.Cos(angle), Y: Math.Sin(angle));
+        var support = MinkowskiSupport(first, second, normal.X, normal.Y);
+        return (support.X * normal.X) + (support.Y * normal.Y);
     }
 
     /// <summary>Computes portal penetration depth.</summary>

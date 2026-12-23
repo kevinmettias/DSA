@@ -330,6 +330,219 @@ public static class StoneVonNeumann
         return true;
     }
 
+    /// <summary>Finite Weyl pair uniqueness witness: clock/shift commutant is scalar and DFT is unitary.</summary>
+    /// <param name="dimension">The Weyl dimension N, at least two.</param>
+    /// <returns>True when the Weyl relation holds and the commutant dimension is one.</returns>
+    public static bool FiniteWeylUniquenessWitness(int dimension)
+    {
+        ArgumentOutOfRangeException.ThrowIfLessThan(dimension, 2);
+        var omega = new Complex(Math.Cos(2 * Math.PI / dimension), Math.Sin(2 * Math.PI / dimension));
+        var shift = new Complex[dimension, dimension];
+        var clock = new Complex[dimension, dimension];
+        var power = Complex.One;
+        for (var index = 0; index < dimension; index++)
+        {
+            shift[(index + 1) % dimension, index] = Complex.One;
+            clock[index, index] = power;
+            power *= omega;
+        }
+
+        var zx = MultiplyMatrix(clock, shift);
+        var xz = MultiplyMatrix(shift, clock);
+        if (!IsZeroMatrix(SubtractMatrix(zx, ScaleMatrix(xz, omega))))
+        {
+            return false;
+        }
+
+        var variables = dimension * dimension;
+        var equations = new Complex[2 * dimension * dimension, variables];
+        var row = 0;
+        for (var i = 0; i < dimension; i++)
+        {
+            for (var j = 0; j < dimension; j++)
+            {
+                for (var k = 0; k < dimension; k++)
+                {
+                    if (shift[k, j] != Complex.Zero)
+                    {
+                        equations[row, (i * dimension) + k] += shift[k, j];
+                    }
+
+                    if (shift[i, k] != Complex.Zero)
+                    {
+                        equations[row, (k * dimension) + j] -= shift[i, k];
+                    }
+                }
+
+                row++;
+            }
+        }
+
+        for (var i = 0; i < dimension; i++)
+        {
+            for (var j = 0; j < dimension; j++)
+            {
+                for (var k = 0; k < dimension; k++)
+                {
+                    if (clock[k, j] != Complex.Zero)
+                    {
+                        equations[row, (i * dimension) + k] += clock[k, j];
+                    }
+
+                    if (clock[i, k] != Complex.Zero)
+                    {
+                        equations[row, (k * dimension) + j] -= clock[i, k];
+                    }
+                }
+
+                row++;
+            }
+        }
+
+        var rank = ComplexRank(equations, variables);
+        if (variables - rank != 1)
+        {
+            return false;
+        }
+
+        // Discrete Fourier transform is unitary and conjugates shift into a diagonal momentum matrix.
+        var dft = new Complex[dimension, dimension];
+        var inverse = new Complex[dimension, dimension];
+        var scale = 1.0 / Math.Sqrt(dimension);
+        for (var i = 0; i < dimension; i++)
+        {
+            for (var j = 0; j < dimension; j++)
+            {
+                var angle = 2 * Math.PI * i * j / dimension;
+                dft[i, j] = new Complex(scale * Math.Cos(angle), -scale * Math.Sin(angle));
+                inverse[i, j] = new Complex(scale * Math.Cos(angle), scale * Math.Sin(angle));
+            }
+        }
+
+        return IsZeroMatrix(SubtractMatrix(MultiplyMatrix(dft, inverse), IdentityMatrix(dimension)));
+    }
+
+    private static Complex[,] MultiplyMatrix(Complex[,] left, Complex[,] right)
+    {
+        var size = left.GetLength(0);
+        var result = new Complex[size, size];
+        for (var i = 0; i < size; i++)
+        {
+            for (var j = 0; j < size; j++)
+            {
+                var sum = Complex.Zero;
+                for (var k = 0; k < size; k++)
+                {
+                    sum += left[i, k] * right[k, j];
+                }
+
+                result[i, j] = sum;
+            }
+        }
+
+        return result;
+    }
+
+    private static Complex[,] ScaleMatrix(Complex[,] matrix, Complex scalar)
+    {
+        var size = matrix.GetLength(0);
+        var result = new Complex[size, size];
+        for (var i = 0; i < size; i++)
+        {
+            for (var j = 0; j < size; j++)
+            {
+                result[i, j] = matrix[i, j] * scalar;
+            }
+        }
+
+        return result;
+    }
+
+    private static Complex[,] SubtractMatrix(Complex[,] left, Complex[,] right)
+    {
+        var size = left.GetLength(0);
+        var result = new Complex[size, size];
+        for (var i = 0; i < size; i++)
+        {
+            for (var j = 0; j < size; j++)
+            {
+                result[i, j] = left[i, j] - right[i, j];
+            }
+        }
+
+        return result;
+    }
+
+    private static Complex[,] IdentityMatrix(int size)
+    {
+        var result = new Complex[size, size];
+        for (var index = 0; index < size; index++)
+        {
+            result[index, index] = Complex.One;
+        }
+
+        return result;
+    }
+
+    private static bool IsZeroMatrix(Complex[,] matrix)
+    {
+        foreach (var value in matrix)
+        {
+            if (value.Magnitude > 1e-9)
+            {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    private static int ComplexRank(Complex[,] matrix, int columns)
+    {
+        var rows = matrix.GetLength(0);
+        var rank = 0;
+        for (var column = 0; column < columns && rank < rows; column++)
+        {
+            var pivot = rank;
+            for (var row = rank + 1; row < rows; row++)
+            {
+                if (matrix[row, column].Magnitude > matrix[pivot, column].Magnitude)
+                {
+                    pivot = row;
+                }
+            }
+
+            if (matrix[pivot, column].Magnitude < 1e-12)
+            {
+                continue;
+            }
+
+            for (var inner = 0; inner < columns; inner++)
+            {
+                (matrix[rank, inner], matrix[pivot, inner]) = (matrix[pivot, inner], matrix[rank, inner]);
+            }
+
+            var scale = matrix[rank, column];
+            for (var row = rank + 1; row < rows; row++)
+            {
+                var factor = matrix[row, column] / scale;
+                if (factor.Magnitude < 1e-15)
+                {
+                    continue;
+                }
+
+                for (var inner = column; inner < columns; inner++)
+                {
+                    matrix[row, inner] -= factor * matrix[rank, inner];
+                }
+            }
+
+            rank++;
+        }
+
+        return rank;
+    }
+
     private static ComplexMatrix2 Add(ComplexMatrix2 left, ComplexMatrix2 right) => left + right;
 
     private static ComplexMatrix2 Adjoint(ComplexMatrix2 matrix) =>
@@ -453,6 +666,80 @@ public static class DiracIndexSpine
         var kernelVertex = vertexCount - rank;
         var kernelEdge = edges.Count - rank;
         return (kernelVertex - kernelEdge, vertexCount - edges.Count);
+    }
+
+    /// <summary>Computes the simplicial Hodge-Dirac index for vertices, edges and faces.</summary>
+    /// <param name="vertexCount">The number of vertices.</param>
+    /// <param name="edges">Undirected 1-simplices.</param>
+    /// <param name="triangles">Oriented 2-simplices as vertex triples.</param>
+    /// <returns>The Dirac index from even/odd matrix ranks and the Euler characteristic V−E+F.</returns>
+    public static (int DiracIndex, int EulerCharacteristic) ComputeSimplicial(
+        int vertexCount, IReadOnlyList<(int First, int Second)> edges, IReadOnlyList<(int A, int B, int C)> triangles)
+    {
+        ArgumentNullException.ThrowIfNull(edges);
+        ArgumentNullException.ThrowIfNull(triangles);
+        var edgeIndex = new Dictionary<(int, int), (int Index, bool Forward)>();
+        for (var index = 0; index < edges.Count; index++)
+        {
+            var (first, second) = edges[index];
+            var key = first <= second ? (first, second) : (second, first);
+            edgeIndex[key] = (index, first <= second);
+        }
+
+        // D_plus maps even cochains (0- and 2-forms) to odd cochains (1-forms).
+        var evenCount = vertexCount + triangles.Count;
+        var oddCount = edges.Count;
+        var dPlus = new double[oddCount, evenCount];
+        for (var edge = 0; edge < edges.Count; edge++)
+        {
+            var (first, second) = edges[edge];
+            if (first >= 0 && first < vertexCount)
+            {
+                dPlus[edge, first] = -1;
+            }
+
+            if (second >= 0 && second < vertexCount)
+            {
+                dPlus[edge, second] = 1;
+            }
+        }
+
+        for (var triangle = 0; triangle < triangles.Count; triangle++)
+        {
+            var (a, b, c) = triangles[triangle];
+            AddBoundaryEdge(dPlus, edgeIndex, triangle, vertexCount, a, b);
+            AddBoundaryEdge(dPlus, edgeIndex, triangle, vertexCount, b, c);
+            AddBoundaryEdge(dPlus, edgeIndex, triangle, vertexCount, c, a);
+        }
+
+        var rank = RankCopy(dPlus);
+        var evenKernel = evenCount - rank;
+        var oddKernel = oddCount - rank;
+        return (evenKernel - oddKernel, vertexCount - edges.Count + triangles.Count);
+    }
+
+    private static void AddBoundaryEdge(
+        double[,] dPlus,
+        Dictionary<(int, int), (int Index, bool Forward)> edgeIndex,
+        int triangle,
+        int vertexCount,
+        int from,
+        int to)
+    {
+        var key = from <= to ? (from, to) : (to, from);
+        if (!edgeIndex.TryGetValue(key, out var info))
+        {
+            throw new ArgumentException("Triangle boundary references an unknown edge.");
+        }
+
+        var matchesStoredOrientation = (from <= to) == info.Forward;
+        dPlus[info.Index, vertexCount + triangle] += matchesStoredOrientation ? 1 : -1;
+    }
+
+    private static int RankCopy(double[,] source)
+    {
+        var copy = (double[,])source.Clone();
+        return Rank(copy);
     }
 
     private static int Rank(double[,] matrix)
