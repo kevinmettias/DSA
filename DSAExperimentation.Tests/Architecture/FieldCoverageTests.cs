@@ -144,6 +144,67 @@ public sealed class FieldCoverageTests
     }
 
     [Fact]
+    public void SubjectSubfields_AreAllImplementedWithExistingEvidence()
+    {
+        var root = RepositoryFiles.Root();
+        var document = Json(root).RootElement;
+        var subjects = document.GetProperty("subjectSubfields");
+        var required = new Dictionary<string, string[]>(StringComparer.Ordinal)
+        {
+            ["signal"] =
+            [
+                "fourier_fft", "convolution", "dct", "wavelets", "sampling_nyquist",
+                "z_transform", "uncertainty_principle", "compressed_sensing", "analytic_signal",
+            ],
+            ["communication"] =
+            [
+                "channel_models", "source_and_capacity", "modulation",
+                "error_correcting_codes", "matched_filter_detection", "multiple_access",
+            ],
+            ["control"] =
+            [
+                "transfer_functions", "state_space", "frequency_domain",
+                "kalman_filter", "stability_laws", "signal_flow_graphs",
+            ],
+            ["learning_theory"] =
+            [
+                "statistical_learning_bounds", "mistake_bound_halving", "automata_learning",
+                "boosting", "bandits", "online_experts",
+            ],
+        };
+
+        foreach (var (subjectName, requiredIds) in required)
+        {
+            Assert.True(subjects.TryGetProperty(subjectName, out var entriesElement), $"Missing subject: {subjectName}");
+            var entries = entriesElement.EnumerateArray().ToList();
+            var ids = entries.Select(item => item.GetProperty("id").GetString() ?? string.Empty).ToList();
+            Assert.Equal(ids.Count, ids.Distinct(StringComparer.Ordinal).Count());
+            foreach (var requiredId in requiredIds)
+            {
+                Assert.True(ids.Contains(requiredId), $"{subjectName} missing subfield: {requiredId}");
+            }
+
+            foreach (var entry in entries)
+            {
+                var id = entry.GetProperty("id").GetString();
+                Assert.Equal("implemented", entry.GetProperty("status").GetString());
+                var evidence = entry.GetProperty("evidence").EnumerateArray()
+                    .Select(item => item.GetString())
+                    .Where(path => !string.IsNullOrWhiteSpace(path))
+                    .Select(path => path!)
+                    .ToList();
+                Assert.NotEmpty(evidence);
+                foreach (var path in evidence)
+                {
+                    Assert.True(
+                        File.Exists(Path.Combine(root, path)) || Directory.Exists(Path.Combine(root, path)),
+                        $"{subjectName}/{id}: evidence does not exist: {path}");
+                }
+            }
+        }
+    }
+
+    [Fact]
     public void RequiredFields_AreAllInventoriedWithHonestEvidenceAndClaimConsistency()
     {
         var root = RepositoryFiles.Root();

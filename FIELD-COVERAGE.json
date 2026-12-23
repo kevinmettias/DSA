@@ -734,7 +734,277 @@
                                     "notes":  "SHA-256 content-addressed in-memory blob store with integrity verification."
                                 }
                             ],
+    "subjectSubfields":  {
+                             "signal":  [
+                                            {
+                                                "id":  "fourier_fft",
+                                                "status":  "implemented",
+                                                "evidence":  [
+                                                                 "DSAExperimentation/Domain/Mathematics/Algebra/Harmonic/FiniteFourier.cs",
+                                                                 "DSAExperimentation/Domain/Mathematics/Algebra/Harmonic/SignalAnalysis.cs",
+                                                                 "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Harmonic/FiniteFourierTests.cs",
+                                                                 "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Harmonic/SignalAnalysisTests.cs"
+                                                             ],
+                                                "notes":  "Finite-field DFT and radix-2 complex FFT with round-trip and naive-DFT comparison."
+                                            },
+                                            {
+                                                "id":  "convolution",
+                                                "status":  "implemented",
+                                                "evidence":  [
+                                                                 "DSAExperimentation/Domain/Mathematics/Algebra/Harmonic/FiniteFourier.cs",
+                                                                 "DSAExperimentation/Domain/Mathematics/Algebra/Harmonic/SignalAnalysis.cs",
+                                                                 "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Harmonic/SignalAnalysisTests.cs"
+                                                             ],
+                                                "notes":  "Cyclic finite-field convolution and zero-padded FFT linear convolution."
+                                            },
+                                            {
+                                                "id":  "dct",
+                                                "status":  "implemented",
+                                                "evidence":  [
+                                                                 "DSAExperimentation/Domain/Mathematics/Algebra/Harmonic/DiscreteCosineTransform.cs",
+                                                                 "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Harmonic/DiscreteCosineTransformTests.cs"
+                                                             ],
+                                                "notes":  "Orthonormal DCT-II and inverse DCT-III."
+                                            },
+                                            {
+                                                "id":  "wavelets",
+                                                "status":  "implemented",
+                                                "evidence":  [
+                                                                 "DSAExperimentation/Domain/Mathematics/Algebra/Harmonic/SignalAnalysis.cs",
+                                                                 "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Harmonic/SignalAnalysisTests.cs"
+                                                             ],
+                                                "notes":  "Orthonormal Haar multiresolution forward/inverse transform with energy preservation."
+                                            },
+                                            {
+                                                "id":  "sampling_nyquist",
+                                                "status":  "implemented",
+                                                "evidence":  [
+                                                                 "DSAExperimentation/Domain/Mathematics/Algebra/Harmonic/SignalAnalysis.cs",
+                                                                 "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Harmonic/SignalAnalysisTests.cs"
+                                                             ],
+                                                "notes":  "Nyquist rate, sample determination threshold, alias folding and DFT bin spacing."
+                                            },
+                                            {
+                                                "id":  "z_transform",
+                                                "status":  "implemented",
+                                                "evidence":  [
+                                                                 "DSAExperimentation/Domain/Mathematics/Algebra/Harmonic/SignalAnalysis.cs",
+                                                                 "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Harmonic/SignalAnalysisTests.cs"
+                                                             ],
+                                                "notes":  "One-sided z-transform evaluation and unit-circle rational frequency response."
+                                            },
+                                            {
+                                                "id":  "uncertainty_principle",
+                                                "status":  "implemented",
+                                                "evidence":  [
+                                                                 "DSAExperimentation/Domain/Mathematics/Algebra/Harmonic/SignalAnalysis.cs",
+                                                                 "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Harmonic/SignalAnalysisTests.cs"
+                                                             ],
+                                                "notes":  "Discrete support-product and entropic time-frequency uncertainty bounds."
+                                            },
+                                            {
+                                                "id":  "compressed_sensing",
+                                                "status":  "implemented",
+                                                "evidence":  [
+                                                                 "DSAExperimentation/Domain/Mathematics/Algebra/Harmonic/SignalAnalysis.cs",
+                                                                 "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Harmonic/SignalAnalysisTests.cs"
+                                                             ],
+                                                "notes":  "Basis-pursuit minimum-L1 sparse recovery by basic-solution enumeration."
+                                            },
+                                            {
+                                                "id":  "analytic_signal",
+                                                "status":  "implemented",
+                                                "evidence":  [
+                                                                 "DSAExperimentation/Domain/Mathematics/Algebra/Harmonic/SignalAnalysis.cs",
+                                                                 "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Harmonic/SignalAnalysisTests.cs"
+                                                             ],
+                                                "notes":  "Hilbert/analytic signal by one-sided spectral doubling and inverse FFT."
+                                            }
+                                        ],
+                             "communication":  [
+                                                   {
+                                                       "id":  "channel_models",
+                                                       "status":  "implemented",
+                                                       "evidence":  [
+                                                                        "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/CommunicationTheory.cs",
+                                                                        "DSAExperimentation.Tests/Domain/Mathematics/Algebra/LinearCode/CommunicationTheoryTests.cs"
+                                                                    ],
+                                                       "notes":  "BSC, BEC and AWGN transition kernels plus AWGN capacity and stochasticity checks."
+                                                   },
+                                                   {
+                                                       "id":  "source_and_capacity",
+                                                       "status":  "implemented",
+                                                       "evidence":  [
+                                                                        "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/InformationTheory.cs",
+                                                                        "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/CommunicationTheory.cs",
+                                                                        "DSAExperimentation.Tests/Domain/Mathematics/Algebra/LinearCode/InformationTheoryTests.cs"
+                                                                    ],
+                                                       "notes":  "Entropy, mutual information, BSC/BEC capacity, rate-distortion and AWGN capacity."
+                                                   },
+                                                   {
+                                                       "id":  "modulation",
+                                                       "status":  "implemented",
+                                                       "evidence":  [
+                                                                        "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/Modulation.cs",
+                                                                        "DSAExperimentation.Tests/Domain/Mathematics/Algebra/LinearCode/ModulationTests.cs"
+                                                                    ],
+                                                       "notes":  "BPSK, Gray QPSK, square QAM, nearest-symbol demapping and BPSK error probability."
+                                                   },
+                                                   {
+                                                       "id":  "error_correcting_codes",
+                                                       "status":  "implemented",
+                                                       "evidence":  [
+                                                                        "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/HammingCode.cs",
+                                                                        "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/SyndromeDecoder.cs",
+                                                                        "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/ReedSolomon.cs",
+                                                                        "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/AdvancedCodes.cs",
+                                                                        "DSAExperimentation.Tests/Domain/Mathematics/Algebra/LinearCode/ReedSolomonTests.cs",
+                                                                        "DSAExperimentation.Tests/Domain/Mathematics/Algebra/LinearCode/AdvancedCodesTests.cs"
+                                                                    ],
+                                                       "notes":  "Hamming, syndrome decoding, Reed-Solomon, BCH, LDPC and turbo codes."
+                                                   },
+                                                   {
+                                                       "id":  "matched_filter_detection",
+                                                       "status":  "implemented",
+                                                       "evidence":  [
+                                                                        "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/CommunicationTheory.cs",
+                                                                        "DSAExperimentation/Domain/Mathematics/Measure/MathematicalStatistics.cs",
+                                                                        "DSAExperimentation.Tests/Domain/Mathematics/Algebra/LinearCode/CommunicationTheoryTests.cs",
+                                                                        "DSAExperimentation.Tests/Domain/Mathematics/Measure/ProbabilityAndStatisticsTests.cs"
+                                                                    ],
+                                                       "notes":  "Correlation detector, output SNR, ML/MAP decisions and Neyman-Pearson likelihood ratio."
+                                                   },
+                                                   {
+                                                       "id":  "multiple_access",
+                                                       "status":  "implemented",
+                                                       "evidence":  [
+                                                                        "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/CommunicationTheory.cs",
+                                                                        "DSAExperimentation.Tests/Domain/Mathematics/Algebra/LinearCode/CommunicationTheoryTests.cs"
+                                                                    ],
+                                                       "notes":  "Sylvester Hadamard/Walsh CDMA spreading and despreading, and FFT-based OFDM."
+                                                   }
+                                               ],
+                             "control":  [
+                                             {
+                                                 "id":  "transfer_functions",
+                                                 "status":  "implemented",
+                                                 "evidence":  [
+                                                                  "DSAExperimentation/Domain/Mathematics/Algebra/Representations/ControlSystems.cs",
+                                                                  "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/ControlSystemsTests.cs"
+                                                              ],
+                                                 "notes":  "Rational transfer functions, poles, stability, series and negative feedback."
+                                             },
+                                             {
+                                                 "id":  "state_space",
+                                                 "status":  "implemented",
+                                                 "evidence":  [
+                                                                  "DSAExperimentation/Domain/Mathematics/Algebra/Representations/ControlSystems.cs",
+                                                                  "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/ControlSystemsTests.cs"
+                                                              ],
+                                                 "notes":  "Discrete state-space stepping plus controllability and observability matrix rank."
+                                             },
+                                             {
+                                                 "id":  "frequency_domain",
+                                                 "status":  "implemented",
+                                                 "evidence":  [
+                                                                  "DSAExperimentation/Domain/Mathematics/Algebra/Representations/ControlSystems.cs",
+                                                                  "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/ControlSystemsTests.cs"
+                                                              ],
+                                                 "notes":  "Bode magnitude/phase, Nyquist points and root-locus closed-loop poles."
+                                             },
+                                             {
+                                                 "id":  "kalman_filter",
+                                                 "status":  "implemented",
+                                                 "evidence":  [
+                                                                  "DSAExperimentation/Domain/Mathematics/Algebra/Representations/ControlSystems.cs",
+                                                                  "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/ControlSystemsTests.cs"
+                                                              ],
+                                                 "notes":  "Scalar predict/update Kalman filter with gain and variance updates."
+                                             },
+                                             {
+                                                 "id":  "stability_laws",
+                                                 "status":  "implemented",
+                                                 "evidence":  [
+                                                                  "DSAExperimentation/Domain/Mathematics/Topology/VariationalCalculus.cs",
+                                                                  "DSAExperimentation.Tests/Domain/Mathematics/Topology/VariationalCalculusTests.cs"
+                                                              ],
+                                                 "notes":  "PID/euler-lagrange and Lyapunov stability laws."
+                                             },
+                                             {
+                                                 "id":  "signal_flow_graphs",
+                                                 "status":  "implemented",
+                                                 "evidence":  [
+                                                                  "DSAExperimentation/Domain/Mathematics/Algebra/Representations/SignalFlowGraph.cs",
+                                                                  "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/SignalFlowGraphTests.cs"
+                                                              ],
+                                                 "notes":  "Mason's gain formula over paths and non-touching elementary cycles."
+                                             }
+                                         ],
+                             "learning_theory":  [
+                                                     {
+                                                         "id":  "statistical_learning_bounds",
+                                                         "status":  "implemented",
+                                                         "evidence":  [
+                                                                          "DSAExperimentation/Domain/Mathematics/Measure/StatisticalLearning.cs",
+                                                                          "DSAExperimentation/Domain/Mathematics/Measure/ProbabilityLaws.cs",
+                                                                          "DSAExperimentation.Tests/Domain/Mathematics/Measure/StatisticalLearningTests.cs",
+                                                                          "DSAExperimentation.Tests/Domain/Mathematics/Measure/ProbabilityAndStatisticsTests.cs"
+                                                                      ],
+                                                         "notes":  "VC dimension, Sauer-Shelah, PAC sample bound, bias-variance, Rademacher complexity and Hoeffding/chernoff concentration."
+                                                     },
+                                                     {
+                                                         "id":  "mistake_bound_halving",
+                                                         "status":  "implemented",
+                                                         "evidence":  [
+                                                                          "DSAExperimentation/Algorithms/Online/LearningTheory.cs",
+                                                                          "DSAExperimentation.Tests/Algorithms/Online/LearningTheoryTests.cs"
+                                                                      ],
+                                                         "notes":  "Halving learner version-space elimination over a finite concept class."
+                                                     },
+                                                     {
+                                                         "id":  "automata_learning",
+                                                         "status":  "implemented",
+                                                         "evidence":  [
+                                                                          "DSAExperimentation/Algorithms/Automata/DfaLearning.cs",
+                                                                          "DSAExperimentation.Tests/Algorithms/Automata/DfaLearningTests.cs"
+                                                                      ],
+                                                         "notes":  "Angluin L* observation-table DFA learning and Gold candidate elimination."
+                                                     },
+                                                     {
+                                                         "id":  "boosting",
+                                                         "status":  "implemented",
+                                                         "evidence":  [
+                                                                          "DSAExperimentation/Algorithms/Online/LearningTheory.cs",
+                                                                          "DSAExperimentation.Tests/Algorithms/Online/LearningTheoryTests.cs"
+                                                                      ],
+                                                         "notes":  "Discrete AdaBoost over threshold stumps."
+                                                     },
+                                                     {
+                                                         "id":  "bandits",
+                                                         "status":  "implemented",
+                                                         "evidence":  [
+                                                                          "DSAExperimentation/Algorithms/Online/LearningTheory.cs",
+                                                                          "DSAExperimentation.Tests/Algorithms/Online/LearningTheoryTests.cs"
+                                                                      ],
+                                                         "notes":  "UCB1 multi-armed bandit policy."
+                                                     },
+                                                     {
+                                                         "id":  "online_experts",
+                                                         "status":  "implemented",
+                                                         "evidence":  [
+                                                                          "DSAExperimentation/Algorithms/Online/OnlineAlgorithms.cs",
+                                                                          "DSAExperimentation.Tests/Algorithms/Online/OnlineAlgorithmTests.cs"
+                                                                      ],
+                                                         "notes":  "Multiplicative-weights/hedge online experts with best-expert loss comparison."
+                                                     }
+                                                 ]
+                         },
     "missedGapsAudit":  [
+                            {
+                                "gap":  "signal/communication/control/learning-theory subject audit (FFT algorithm, Nyquist sampling, z-transform, uncertainty principle, compressed sensing, wavelets, analytic signal, BSC/BEC/AWGN transition matrices, matched filter, MAP/ML detection, CDMA/OFDM, Mason signal-flow graphs)",
+                                "why":  "The newly recorded control/communication note asserted that learning theory and signal processing were complete (Fourier/FFT/convolution/DCT/wavelet), but that prose was not checked against files: only a finite O(n^2) DFT, DCT and image convolution existed, the only Wavelet hit was a WaveletTree data structure, and sampling/z-transform/uncertainty/compressed-sensing/analytic-signal, channel transition models, matched filter, MAP/ML detection, CDMA/OFDM and signal-flow graphs were absent. Earlier loop stops trusted the note and had no per-subject subfield checklist, so these gaps stayed hidden.",
+                                "correction":  "Implemented all listed signal, communication and control facts with tests, mapped learning-theory evidence explicitly, and added subjectSubfields to FIELD-COVERAGE.json with a FieldCoverageTests guard and report counts."
+                            },
                             {
                                 "gap":  "control and communication residue (modulation, advanced codes, transfer functions, state-space, frequency-domain analysis, Kalman filter)",
                                 "why":  "Earlier inventory passes treated communication as covered by source coding, channel capacity and Hamming/Reed-Solomon, and control as covered by the PID/Lyapunov laws in VariationalCalculus, without a subfield checklist for modulation, advanced codes or the control-analysis stack. The newly recorded objective was not present during those loop stops; the dynamic recorded-objective mapping guard only caught it once recorded.",

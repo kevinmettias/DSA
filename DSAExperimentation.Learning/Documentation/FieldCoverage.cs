@@ -25,11 +25,18 @@ internal static class FieldCoverageReport
         var openSecondary = secondaryCandidates
             .Where(candidate => candidate.GetProperty("status").GetString() is "partial" or "missing" or "recorded")
             .ToList();
+        var subjectSubfields = entry.TryGetProperty("subjectSubfields", out var subjects)
+            ? subjects.EnumerateObject().SelectMany(subject => subject.Value.EnumerateArray()).ToList()
+            : [];
+        var openSubjectSubfields = subjectSubfields
+            .Where(subfield => subfield.GetProperty("status").GetString() is "partial" or "missing" or "recorded")
+            .ToList();
 
         Console.WriteLine($"Field coverage claim: {claim}");
         Console.WriteLine($"Fields: {fields.Count} total, {openFields.Count} partial/missing");
         Console.WriteLine($"Objectives: {objectives.Count} total, {recordedObjectives.Count} partial/recorded");
         Console.WriteLine($"Secondary candidates: {secondaryCandidates.Count} total, {openSecondary.Count} partial/missing/recorded");
+        Console.WriteLine($"Subject subfields: {subjectSubfields.Count} total, {openSubjectSubfields.Count} partial/missing/recorded");
 
         foreach (var field in openFields)
         {
@@ -50,9 +57,18 @@ internal static class FieldCoverageReport
                 $"  RECORDED {candidate.GetProperty("id").GetString()} [{candidate.GetProperty("status").GetString()}]");
         }
 
-        if (claim == "complete" && (openFields.Count > 0 || recordedObjectives.Count > 0 || openSecondary.Count > 0))
+        foreach (var subfield in openSubjectSubfields)
         {
-            Console.Error.WriteLine("Invalid inventory: claim complete while open fields, objectives or candidates remain.");
+            Console.WriteLine(
+                $"  RECORDED {subfield.GetProperty("id").GetString()} [{subfield.GetProperty("status").GetString()}]");
+        }
+
+        if (claim == "complete"
+            && (openFields.Count > 0 || recordedObjectives.Count > 0 || openSecondary.Count > 0
+                || openSubjectSubfields.Count > 0))
+        {
+            Console.Error.WriteLine(
+                "Invalid inventory: claim complete while open fields, objectives, candidates or subject subfields remain.");
             return 2;
         }
 
