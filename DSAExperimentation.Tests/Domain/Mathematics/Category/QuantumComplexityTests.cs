@@ -39,6 +39,26 @@ public sealed class QuantumComplexityTests
     }
 
     [Fact]
+    public void QuantumInteractiveProof_EvaluatesOneRoundTranscript()
+    {
+        Complex[] zero = [Complex.One, Complex.Zero];
+        Complex[] one = [Complex.Zero, Complex.One];
+        Complex[][] projectZero =
+        [
+            [Complex.One, Complex.Zero],
+            [Complex.Zero, Complex.Zero],
+        ];
+
+        var accepted = QuantumInteractiveProof.RunOneRound(zero, projectZero);
+        var rejected = QuantumInteractiveProof.RunOneRound(one, projectZero);
+
+        Assert.True(accepted.Accepted);
+        Assert.Equal(1, accepted.AcceptanceProbability, 12);
+        Assert.False(rejected.Accepted);
+        Assert.Equal(0, rejected.AcceptanceProbability, 12);
+    }
+
+    [Fact]
     public void QuantumQuerySeparations_ContrastClassicalAndQuantumCounts()
     {
         Assert.Equal(1, QuantumQueryComplexity.QuantumDeutschJozsaQueries);

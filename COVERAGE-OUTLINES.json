@@ -358,8 +358,16 @@
         {
           "id": "general_undecidability_proofs",
           "topic": "General undecidability and arithmetical-hierarchy proofs",
-          "status": "deferred",
-          "notes": "Finite quantifier evaluation/classification and the Rice reduction witness are implemented; general undecidability/completeness proofs over arbitrary programs are deferred."
+          "status": "witnessed",
+          "notes": "Finite diagonal halting-table and nontrivial Rice reduction witnesses are implemented and tested; general undecidability proofs over arbitrary program models remain deferred.",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Category/UndecidabilityModels.cs"
+          ],
+          "symbol": "UndecidabilityModels",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Category/UndecidabilityModelsTests.cs"
+          ],
+          "testSymbol": "UndecidabilityModelsTests"
         },
         {
           "id": "context_free_pumping_lemma_proofs",
@@ -2423,8 +2431,16 @@
         {
           "id": "quantum_lower_bound_and_protocol_proofs",
           "topic": "Quantum lower bounds, QCMA/QMA separations and quantum interactive-proof protocols",
-          "status": "deferred",
-          "notes": "General QMA/QCMA completeness reductions, adversary/polynomial-method lower-bound proofs and general QIP/QIP(2) protocol constructions are deferred; finite local-Hamiltonian, adversary-matrix, query-count and class-relation witnesses are covered in sibling items."
+          "status": "witnessed",
+          "notes": "Finite one-round quantum-message verifier transcripts are implemented and tested; general QMA/QCMA completeness reductions, polynomial-method/adversary lower-bound proofs and general QIP/QIP(2) protocol constructions remain deferred.",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Category/QuantumInteractiveProof.cs"
+          ],
+          "symbol": "QuantumInteractiveProof",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Category/QuantumComplexityTests.cs"
+          ],
+          "testSymbol": "QuantumComplexityTests"
         },
         {
           "id": "local_hamiltonian_witness",
