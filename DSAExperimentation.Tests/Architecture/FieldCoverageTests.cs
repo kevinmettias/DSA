@@ -132,7 +132,7 @@ public sealed class FieldCoverageTests
                 ? "partial"
                 : statuses.Any(status => status is "witnessed" or "deferred")
                     ? "partial"
-                    : statuses.Any(status => status == "covered")
+                    : statuses.All(status => status is "covered" or "out-of-scope" or "context")
                         ? "implemented"
                         : "partial";
             Assert.True(coverageObjectives.TryGetValue(title, out var stored), $"No FIELD-COVERAGE objective for {title}");

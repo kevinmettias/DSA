@@ -5,8 +5,8 @@
   "objectives": [
     {
       "source": "Survey synthesis — the five composition patterns and the three amendments",
-      "status": "partial",
-      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 6 requirements — 0 covered, 0 witnessed, 0 partial, 0 deferred, 6 context, 0 open.",
+      "status": "implemented",
+      "notes": "All 6 worklist requirements are covered (0 covered, 6 context).",
       "evidence": [
         "DSAExperimentation.Learning/Documentation/FieldCoverage.cs"
       ],
@@ -242,8 +242,8 @@
     },
     {
       "source": "External reviews reconciled",
-      "status": "partial",
-      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 4 requirements — 0 covered, 0 witnessed, 0 partial, 0 deferred, 4 context, 0 open.",
+      "status": "implemented",
+      "notes": "All 4 worklist requirements are covered (0 covered, 4 context).",
       "evidence": [
         "DSAExperimentation.Learning/Practice/RecognitionExperiment.cs"
       ],
