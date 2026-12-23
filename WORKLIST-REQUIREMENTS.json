@@ -3365,17 +3365,17 @@
         {
           "id": "r240",
           "sourceText": "QEC",
-          "status": "witnessed",
-          "notes": "Worklist requirement mapped to subject/quantum_information/quantum_error_correction: Three-qubit bit-flip repetition code/syndrome only; stabilizer formalism, Shor/Steane/surface codes and decoders are not implemented.",
-          "outlineRef": "subject/quantum_information/quantum_error_correction",
+          "status": "covered",
+          "notes": "Worklist requirement mapped to subject/quantum_information/stabilizer_codes: Finite Pauli stabilizer codes with syndromes and decoding for the three-qubit bit-flip and phase-flip codes; Shor/Steane/surface codes and fault-tolerant thresholds are deferred.",
+          "outlineRef": "subject/quantum_information/stabilizer_codes",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumInformation.cs"
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/StabilizerCodes.cs"
           ],
-          "symbol": "QuantumInformation",
+          "symbol": "StabilizerCode",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/QuantumInformationAndComputingTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/StabilizerCodesTests.cs"
           ],
-          "testSymbol": "QuantumInformationAndComputingTests"
+          "testSymbol": "StabilizerCodesTests"
         },
         {
           "id": "r241",
@@ -3444,17 +3444,17 @@
         {
           "id": "r245",
           "sourceText": "quantum error correction (stabilizer codes) — U5's noncommutative cousin.",
-          "status": "witnessed",
-          "notes": "Worklist requirement mapped to subject/quantum_information/quantum_error_correction: Three-qubit bit-flip repetition code/syndrome only; stabilizer formalism, Shor/Steane/surface codes and decoders are not implemented.",
-          "outlineRef": "subject/quantum_information/quantum_error_correction",
+          "status": "covered",
+          "notes": "Worklist requirement mapped to subject/quantum_information/stabilizer_codes: Finite Pauli stabilizer codes with syndromes and decoding for the three-qubit bit-flip and phase-flip codes; Shor/Steane/surface codes and fault-tolerant thresholds are deferred.",
+          "outlineRef": "subject/quantum_information/stabilizer_codes",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumInformation.cs"
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/StabilizerCodes.cs"
           ],
-          "symbol": "QuantumInformation",
+          "symbol": "StabilizerCode",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/QuantumInformationAndComputingTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/StabilizerCodesTests.cs"
           ],
-          "testSymbol": "QuantumInformationAndComputingTests"
+          "testSymbol": "StabilizerCodesTests"
         },
         {
           "id": "r246",

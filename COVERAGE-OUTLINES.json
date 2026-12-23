@@ -1791,7 +1791,7 @@
           "id": "quantum_error_correction",
           "topic": "Quantum error-correcting codes",
           "status": "witnessed",
-          "notes": "Three-qubit bit-flip repetition code/syndrome only; stabilizer formalism, Shor/Steane/surface codes and decoders are not implemented.",
+          "notes": "Bit-flip repetition code and finite three-qubit stabilizer codes are implemented (see stabilizer_codes); Shor/Steane/surface codes, full stabilizer tableaus and decoders remain deferred.",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumInformation.cs"
           ],
@@ -1820,6 +1820,20 @@
           ],
           "testSymbol": "QuantumFoundationsTests",
           "notes": "Classical CHSH bound 2, Tsirelson bound 2√2 and a finite linearity-gap witness forbidding cloning are implemented and tested."
+        },
+        {
+          "id": "stabilizer_codes",
+          "topic": "Stabilizer codes, syndromes and single-qubit error decoding",
+          "status": "covered",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/StabilizerCodes.cs"
+          ],
+          "symbol": "StabilizerCode",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/StabilizerCodesTests.cs"
+          ],
+          "testSymbol": "StabilizerCodesTests",
+          "notes": "Finite Pauli stabilizer codes with syndromes and decoding for the three-qubit bit-flip and phase-flip codes; Shor/Steane/surface codes and fault-tolerant thresholds are deferred."
         }
       ]
     },
