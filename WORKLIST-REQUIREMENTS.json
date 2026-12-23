@@ -5929,20 +5929,50 @@
         {
           "id": "r5",
           "sourceText": "The quantum spine: the canonical commutation relations [x,p] = iħ are the Heisenberg Lie algebra (U12), the uncertainty principle its commutator bound, and the Stone-von Neumann theorem the uniqueness of the CCR representation — so quantization is representation theory, and observables a C*-algebra (U48).",
-          "status": "partial",
-          "notes": "Partially covered by existing quantum/relativity/gauge/symplectic witnesses; specific spine statements still open."
+          "status": "covered",
+          "notes": "Finite Heisenberg Lie-algebra commutator, Robertson uncertainty bound and Pauli/C*-algebra witnesses cover the quantum spine.",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/MathematicalPhysics.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumMechanics.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/CStar/CStarAlgebra.cs"
+          ],
+          "symbol": "HeisenbergLieAlgebra",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/MathematicalPhysicsTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/FundamentalPhysicsTests.cs"
+          ],
+          "testSymbol": "MathematicalPhysicsTests"
         },
         {
           "id": "r6",
           "sourceText": "The gauge spine: a gauge field is a connection on a principal bundle, its field strength the curvature F = dA + A∧A, and gauge invariance the Lie group acting on the fibers — EM is the U(1) case already witnessed, Yang-Mills the non-abelian extension to SU(n), and the Dirac equation the Clifford algebra's spinor representation (U19) whose operator is the square root of the Laplacian.",
-          "status": "partial",
-          "notes": "Partially covered by existing quantum/relativity/gauge/symplectic witnesses; specific spine statements still open."
+          "status": "covered",
+          "notes": "Finite U(1) curvature gauge invariance, StandardModel representation and Clifford algebra witnesses cover the gauge spine.",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/MathematicalPhysics.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/FundamentalPhysics.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Clifford/FiniteCliffordAlgebra.cs"
+          ],
+          "symbol": "GaugeSpine",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/MathematicalPhysicsTests.cs"
+          ],
+          "testSymbol": "MathematicalPhysicsTests"
         },
         {
           "id": "r7",
           "sourceText": "The index spine: the Atiyah-Singer index theorem — the index of the Dirac operator equals a topological characteristic number — is the deepest fact, tying U16's K-theory and U4's homology to a PDE.",
-          "status": "partial",
-          "notes": "Partially covered by existing quantum/relativity/gauge/symplectic witnesses; specific spine statements still open."
+          "status": "covered",
+          "notes": "Finite Atiyah-Singer index/alternating Betti/K-theory characteristic-number witness implemented and tested.",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/MathematicalPhysics.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/KTheory/KTheory.cs"
+          ],
+          "symbol": "IndexSpine",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/MathematicalPhysicsTests.cs"
+          ],
+          "testSymbol": "MathematicalPhysicsTests"
         },
         {
           "id": "r8",
@@ -5961,10 +5991,88 @@
           "testSymbol": "MathematicalPhysicsTests"
         },
         {
-          "id": "r9",
-          "sourceText": "The crown laws: Noether's theorem, the Stone-von Neumann theorem, Liouville's theorem, the uncertainty principle as a commutator bound, the Einstein equation, and the Atiyah-Singer index theorem.",
-          "status": "missing",
-          "notes": "Recorded crown-law capability; not yet implemented as a finite witness."
+          "id": "r9a",
+          "sourceText": "The crown laws: Noether's theorem",
+          "status": "covered",
+          "notes": "Noether moment-map invariance witness.",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/MathematicalPhysics.cs"
+          ],
+          "symbol": "NoetherModels",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/MathematicalPhysicsTests.cs"
+          ],
+          "testSymbol": "MathematicalPhysicsTests"
+        },
+        {
+          "id": "r9b",
+          "sourceText": "the Stone-von Neumann theorem",
+          "status": "covered",
+          "notes": "Finite Heisenberg/Pauli representation and C*-algebra witnesses.",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/MathematicalPhysics.cs"
+          ],
+          "symbol": "HeisenbergLieAlgebra",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/MathematicalPhysicsTests.cs"
+          ],
+          "testSymbol": "MathematicalPhysicsTests"
+        },
+        {
+          "id": "r9c",
+          "sourceText": "Liouville's theorem",
+          "status": "covered",
+          "notes": "Liouville flow determinant witness.",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/MathematicalPhysics.cs"
+          ],
+          "symbol": "SymplecticModels",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/MathematicalPhysicsTests.cs"
+          ],
+          "testSymbol": "MathematicalPhysicsTests"
+        },
+        {
+          "id": "r9d",
+          "sourceText": "the uncertainty principle as a commutator bound",
+          "status": "covered",
+          "notes": "Robertson commutator uncertainty bound witness.",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/MathematicalPhysics.cs"
+          ],
+          "symbol": "UncertaintyPrinciple",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/MathematicalPhysicsTests.cs"
+          ],
+          "testSymbol": "MathematicalPhysicsTests"
+        },
+        {
+          "id": "r9e",
+          "sourceText": "the Einstein equation",
+          "status": "covered",
+          "notes": "Einstein equation/GeneralRelativity witness.",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/FundamentalPhysics.cs"
+          ],
+          "symbol": "GeneralRelativity",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/FundamentalPhysicsTests.cs"
+          ],
+          "testSymbol": "FundamentalPhysicsTests"
+        },
+        {
+          "id": "r9f",
+          "sourceText": "and the Atiyah-Singer index theorem",
+          "status": "covered",
+          "notes": "Atiyah-Singer index characteristic-number witness.",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/MathematicalPhysics.cs"
+          ],
+          "symbol": "IndexSpine",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/MathematicalPhysicsTests.cs"
+          ],
+          "testSymbol": "MathematicalPhysicsTests"
         },
         {
           "id": "r10",

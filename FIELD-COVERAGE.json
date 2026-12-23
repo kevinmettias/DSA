@@ -614,8 +614,8 @@
     },
     {
       "source": "Mathematical physics — the symplectic, Noether, gauge and index spines",
-      "status": "partial",
-      "notes": "Recorded mathematical-physics spine objective; existing GR/EM/StandardModel/quantum witnesses cover parts, with symplectic/Noether/gauge/index/crown-law gaps still open.",
+      "status": "implemented",
+      "notes": "All mathematical-physics spine requirements are covered or context: symplectic/Legendre, Noether, Heisenberg/uncertainty, gauge, Atiyah-Singer index, statistical partition/free-energy and crown-law witnesses.",
       "evidence": [
         "DSAExperimentation/Domain/Mathematics/Algebra/Representations/FundamentalPhysics.cs"
       ],

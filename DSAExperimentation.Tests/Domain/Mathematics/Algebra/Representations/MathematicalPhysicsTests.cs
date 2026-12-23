@@ -27,4 +27,24 @@ public sealed class MathematicalPhysicsTests
         Assert.Equal(1.5, partition, 9);
         Assert.Equal(-Math.Log(1.5), StatisticalMechanicsSpine.FreeEnergy(1.5, 1.0), 9);
     }
+
+    [Fact]
+    public void HeisenbergUncertaintyGaugeAndIndexSpines_Hold()
+    {
+        Assert.True(HeisenbergLieAlgebra.SatisfiesLieAxioms());
+        var commutator = HeisenbergLieAlgebra.Commutator(0, 1);
+        Assert.Equal(0.0, commutator.Real, 12);
+        Assert.Equal(1.0, commutator.Imaginary, 12);
+        Assert.Equal(0.5, UncertaintyPrinciple.Bound(1.0), 12);
+        Assert.True(UncertaintyPrinciple.SatisfiesRobertson(1.0, 1.0, 2.0));
+        Assert.False(UncertaintyPrinciple.SatisfiesRobertson(0.5, 0.5, 2.0));
+
+        var connection = Electromagnetism.UniformMagnetic(2.0);
+        Assert.Equal(2.0, GaugeSpine.Curvature(connection, 0.2, 0.3), 6);
+        Assert.True(GaugeSpine.GaugeShiftPreservesCurvature(
+            connection, (_, y) => y, (x, _) => x, 0.2, 0.3));
+
+        Assert.Equal(1, IndexSpine.AtiyahSingerWitness([2, 1]));
+        Assert.True(IndexSpine.MatchesTopologicalIndex(2, 1, [2, 1]));
+    }
 }

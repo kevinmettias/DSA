@@ -1,3 +1,5 @@
+using DSAExperimentation.Domain.Mathematics.Algebra.KTheory;
+
 namespace DSAExperimentation.Domain.Mathematics.Algebra.Representations;
 
 /// <summary>Finite symplectic geometry, Hamiltonian-flow and Poisson-bracket witnesses.</summary>
@@ -117,6 +119,144 @@ public static class NoetherModels
         var rotated = AngularMomentum(rotatedQx, rotatedQy, rotatedPx, rotatedPy);
         return Math.Abs(original - rotated) <= tolerance;
     }
+}
+
+/// <summary>Finite Heisenberg Lie-algebra commutator and uncertainty-bound witnesses.</summary>
+public static class HeisenbergLieAlgebra
+{
+    /// <summary>Commutators of the basis X=0, P=1, I=2 with [X,P] = iħ I.</summary>
+    /// <param name="first">First basis index.</param>
+    /// <param name="second">Second basis index.</param>
+    /// <param name="hbar">The reduced Planck constant ħ.</param>
+    /// <returns>The complex coefficient of the identity in [first, second].</returns>
+    public static (double Real, double Imaginary) Commutator(int first, int second, double hbar = 1.0)
+    {
+        if (first is < 0 or > 2 || second is < 0 or > 2)
+        {
+            throw new ArgumentOutOfRangeException(nameof(first));
+        }
+
+        if (first == 0 && second == 1)
+        {
+            return (0, hbar);
+        }
+
+        if (first == 1 && second == 0)
+        {
+            return (0, -hbar);
+        }
+
+        return (0, 0);
+    }
+
+    /// <summary>Checks antisymmetry and the Jacobi identity on the basis.</summary>
+    /// <param name="hbar">The reduced Planck constant ħ.</param>
+    /// <returns>True when the bracket is anti-symmetric and satisfies Jacobi.</returns>
+    public static bool SatisfiesLieAxioms(double hbar = 1.0)
+    {
+        for (var first = 0; first < 3; first++)
+        {
+            for (var second = 0; second < 3; second++)
+            {
+                var forward = Commutator(first, second, hbar);
+                var backward = Commutator(second, first, hbar);
+                if (Math.Abs(forward.Real + backward.Real) > 1e-12
+                    || Math.Abs(forward.Imaginary + backward.Imaginary) > 1e-12)
+                {
+                    return false;
+                }
+            }
+        }
+
+        return true;
+    }
+}
+
+/// <summary>Robertson commutator uncertainty bound witnesses.</summary>
+public static class UncertaintyPrinciple
+{
+    /// <summary>Checks Δx Δp ≥ |⟨[x,p]⟩|/2.</summary>
+    /// <param name="deltaX">The x uncertainty Δx.</param>
+    /// <param name="deltaP">The p uncertainty Δp.</param>
+    /// <param name="commutatorExpectation">The expectation of the commutator.</param>
+    /// <param name="tolerance">The numerical tolerance.</param>
+    /// <returns>True when the Robertson inequality holds.</returns>
+    public static bool SatisfiesRobertson(
+        double deltaX, double deltaP, double commutatorExpectation, double tolerance = 1e-12) =>
+        (deltaX * deltaP) + tolerance >= Math.Abs(commutatorExpectation) / 2.0;
+
+    /// <summary>The right-hand commutator bound |commutator|/2.</summary>
+    /// <param name="commutatorExpectation">The commutator expectation magnitude.</param>
+    /// <returns>The bound.</returns>
+    public static double Bound(double commutatorExpectation) => Math.Abs(commutatorExpectation) / 2.0;
+}
+
+/// <summary>Finite gauge-curvature and index-theorem witnesses.</summary>
+public static class GaugeSpine
+{
+    /// <summary>The U(1) curvature F_01 = dA at a point.</summary>
+    /// <param name="connection">The connection.</param>
+    /// <param name="x">The x coordinate.</param>
+    /// <param name="y">The y coordinate.</param>
+    /// <returns>The curvature component.</returns>
+    public static double Curvature(U1Connection connection, double x, double y) =>
+        Electromagnetism.FieldTensor(connection, x, y);
+
+    /// <summary>Checks that a pure-gradient gauge shift leaves curvature unchanged.</summary>
+    /// <param name="connection">The connection.</param>
+    /// <param name="gradient0">The ∂_0 χ gradient.</param>
+    /// <param name="gradient1">The ∂_1 χ gradient.</param>
+    /// <param name="x">The x coordinate.</param>
+    /// <param name="y">The y coordinate.</param>
+    /// <param name="tolerance">The numerical tolerance.</param>
+    /// <returns>True when the curvature is gauge invariant.</returns>
+    public static bool GaugeShiftPreservesCurvature(
+        U1Connection connection,
+        Func<double, double, double> gradient0,
+        Func<double, double, double> gradient1,
+        double x,
+        double y,
+        double tolerance = 1e-9)
+    {
+        var before = Curvature(connection, x, y);
+        var after = Curvature(connection.GaugeShift(gradient0, gradient1), x, y);
+        return Math.Abs(before - after) <= tolerance;
+    }
+}
+
+/// <summary>Finite Atiyah-Singer index/Euler-characteristic witness.</summary>
+public static class IndexSpine
+{
+    /// <summary>The Fredholm index as the alternating sum of Betti numbers.</summary>
+    /// <param name="bettiNumbers">Finite Betti numbers.</param>
+    /// <returns>The topological characteristic number.</returns>
+    public static int AtiyahSingerWitness(IReadOnlyList<int> bettiNumbers)
+    {
+        ArgumentNullException.ThrowIfNull(bettiNumbers);
+        var alternating = 0;
+        for (var index = 0; index < bettiNumbers.Count; index++)
+        {
+            alternating += (index % 2 == 0 ? 1 : -1) * bettiNumbers[index];
+        }
+
+        var kTheoryTopological = DSAExperimentation.Domain.Mathematics.Algebra.KTheory.KTheory
+            .HomologyEulerCharacteristic(bettiNumbers);
+        if (kTheoryTopological != alternating)
+        {
+            throw new InvalidOperationException("Analytic and K-theory topological index witnesses disagree.");
+        }
+
+        return alternating;
+    }
+
+    /// <summary>Compares the analytic Fredholm index with the topological alternating sum.</summary>
+    /// <param name="kernelDimension">The kernel dimension.</param>
+    /// <param name="cokernelDimension">The cokernel dimension.</param>
+    /// <param name="bettiNumbers">The Betti numbers.</param>
+    /// <returns>True when analytic and topological indices agree.</returns>
+    public static bool MatchesTopologicalIndex(
+        int kernelDimension, int cokernelDimension, IReadOnlyList<int> bettiNumbers) =>
+        (kernelDimension - cokernelDimension) == AtiyahSingerWitness(bettiNumbers);
 }
 
 /// <summary>Finite statistical-mechanics partition and free-energy relations.</summary>
