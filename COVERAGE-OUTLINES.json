@@ -2585,8 +2585,16 @@
         {
           "id": "pcp_and_hardness_of_approximation",
           "topic": "PCP theorem verifiers and hardness of approximation",
-          "status": "deferred",
-          "notes": "No PCP verifier construction, gap amplification or hardness-of-approximation reductions."
+          "status": "witnessed",
+          "notes": "Finite local edge-query PCP-style verifier for graph 3-colouring with deterministic sampling and acceptance fraction is implemented and tested; full PCP theorem construction, gap amplification and hardness-of-approximation reductions remain deferred.",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Category/PcpVerifier.cs"
+          ],
+          "symbol": "PcpVerifier",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Category/PcpVerifierTests.cs"
+          ],
+          "testSymbol": "PcpVerifierTests"
         },
         {
           "id": "logic_capture_and_fagin_proofs",
