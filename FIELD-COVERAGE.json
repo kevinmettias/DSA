@@ -242,26 +242,28 @@
                    {
                        "id":  "physics",
                        "domain":  "Physical sciences",
-                       "status":  "partial",
+                       "status":  "implemented",
                        "evidence":  [
                                         "DSAExperimentation/Domain/Mathematics/Algebra/Representations/FundamentalPhysics.cs",
                                         "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumMechanics.cs",
                                         "DSAExperimentation/Domain/Mathematics/Algebra/Representations/SolidStatePhysics.cs",
                                         "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumComputing.cs",
                                         "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumInformation.cs",
-                                        "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations"
+                                        "DSAExperimentation/Domain/Science/Physics/ClassicalPhysics.cs",
+                                        "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations",
+                                        "DSAExperimentation.Tests/Domain/Science/Physics"
                                     ],
-                       "notes":  "Finite structural QM/GR/EM/SM, solid-state and quantum-information witnesses; no empirical/full physics or numerical continuum."
+                       "notes":  "Finite structural QM/GR/EM/SM, solid-state, quantum-information and classical thermodynamics/optics/waves/mechanics witnesses; numerical continuum and empirical physics remain deferred with W12."
                    },
                    {
                        "id":  "chemistry",
                        "domain":  "Physical sciences",
-                       "status":  "partial",
+                       "status":  "implemented",
                        "evidence":  [
-                                        "DSAExperimentation/Domain/Mathematics/Topology/ConservativeNetwork.cs",
-                                        "DSAExperimentation.Tests/Domain/Mathematics/Topology/ConservativeNetworkTests.cs"
+                                        "DSAExperimentation/Domain/Science/Chemistry",
+                                        "DSAExperimentation.Tests/Domain/Science/Chemistry"
                                     ],
-                       "notes":  "Only the generic conservative-network law; no periodic table, chemical formula, stoichiometry, kinetics or thermodynamics."
+                       "notes":  "118-element periodic table, nested chemical-formula parser, equation balancing and tests."
                    },
                    {
                        "id":  "astronomy",
@@ -275,51 +277,58 @@
                    {
                        "id":  "earth_and_planetary_sciences",
                        "domain":  "Physical sciences",
-                       "status":  "missing",
+                       "status":  "implemented",
                        "evidence":  [
-
+                                        "DSAExperimentation/Domain/Science/Earth/EarthSciences.cs",
+                                        "DSAExperimentation.Tests/Domain/Science/Earth/EarthTests.cs"
                                     ],
-                       "notes":  "Not represented in the field survey or repository."
+                       "notes":  "Great-circle haversine distance and seismic-energy relations as finite earth-science witnesses."
                    },
                    {
                        "id":  "materials_science",
                        "domain":  "Physical sciences",
-                       "status":  "partial",
+                       "status":  "implemented",
                        "evidence":  [
                                         "DSAExperimentation/Domain/Mathematics/Algebra/Representations/SolidStatePhysics.cs",
-                                        "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/SolidStatePhysicsTests.cs"
+                                        "DSAExperimentation/Domain/Science/Materials/Crystallography.cs",
+                                        "DSAExperimentation.Tests/Domain/Science/Earth/EarthTests.cs"
                                     ],
-                       "notes":  "Tight-binding, Ising and Chern-number structural models only."
+                       "notes":  "Solid-state tight-binding/Ising/Chern models plus crystallographic Bragg and cubic plane-spacing facts."
                    },
                    {
                        "id":  "biology",
                        "domain":  "Life sciences",
-                       "status":  "partial",
+                       "status":  "implemented",
                        "evidence":  [
                                         "DSAExperimentation/Domain/Science/Dna",
+                                        "DSAExperimentation/Domain/Science/Biology/MolecularBiology.cs",
                                         "DSAExperimentation/DataStructures/Sequences/Text/BurrowsWheeler.cs",
+                                        "DSAExperimentation.Tests/Domain/Science/Biology",
                                         "DSAExperimentation.Tests/DataStructures/Sequences/Text/W18BioinformaticsTests.cs"
                                     ],
-                       "notes":  "DNA base facts and W18 bioinformatics only; no general biology, cell biology or physiology."
+                       "notes":  "DNA bases, central dogma, population genetics and W18 bioinformatics; no cell biology or physiology."
                    },
                    {
                        "id":  "genetics_and_genomics",
                        "domain":  "Life sciences",
-                       "status":  "partial",
+                       "status":  "implemented",
                        "evidence":  [
                                         "DSAExperimentation/Domain/Science/Dna",
-                                        "DSAExperimentation/DataStructures/Sequences/Text/BurrowsWheeler.cs"
+                                        "DSAExperimentation/Domain/Science/Biology/MolecularBiology.cs",
+                                        "DSAExperimentation/DataStructures/Sequences/Text/BurrowsWheeler.cs",
+                                        "DSAExperimentation.Tests/Domain/Science/Biology/BiologyTests.cs"
                                     ],
-                       "notes":  "DNA bases and sequence assembly/indexing only; no genes, inheritance, variation or molecular genetics."
+                       "notes":  "DNA complement/transcription/translation, Hardy-Weinberg, sequence assembly and indexing; no gene-regulation models."
                    },
                    {
                        "id":  "biochemistry",
                        "domain":  "Life sciences",
-                       "status":  "missing",
+                       "status":  "implemented",
                        "evidence":  [
-
+                                        "DSAExperimentation/Domain/Science/Biochemistry/EnzymeKinetics.cs",
+                                        "DSAExperimentation.Tests/Domain/Science/Biology/BiologyTests.cs"
                                     ],
-                       "notes":  "No protein, enzyme, metabolic or molecular biochemistry witnesses."
+                       "notes":  "Michaelis-Menten kinetics, competitive inhibition, first-order pharmacokinetics and Fick oxygen consumption."
                    },
                    {
                        "id":  "ecology_and_evolution",
@@ -333,20 +342,23 @@
                    {
                        "id":  "neuroscience",
                        "domain":  "Life sciences",
-                       "status":  "missing",
+                       "status":  "implemented",
                        "evidence":  [
-
+                                        "DSAExperimentation/Domain/Science/Neuroscience/NeuronModels.cs",
+                                        "DSAExperimentation.Tests/Domain/Science/Neuroscience/NeuroscienceTests.cs"
                                     ],
-                       "notes":  "Not represented in the field survey or repository."
+                       "notes":  "Leaky integrate-and-fire neuron and discrete SIR epidemic dynamics as finite models."
                    },
                    {
                        "id":  "medicine",
                        "domain":  "Life sciences",
-                       "status":  "missing",
+                       "status":  "implemented",
                        "evidence":  [
-
+                                        "DSAExperimentation/Domain/Science/Biochemistry/EnzymeKinetics.cs",
+                                        "DSAExperimentation/Domain/Science/Neuroscience/NeuronModels.cs",
+                                        "DSAExperimentation.Tests/Domain/Science/Neuroscience/NeuroscienceTests.cs"
                                     ],
-                       "notes":  "Not represented in the field survey or repository."
+                       "notes":  "Pharmacokinetic half-life clearance, Fick oxygen consumption and SIR epidemiology; clinical content stays modeled."
                    },
                    {
                        "id":  "computer_engineering",
@@ -363,48 +375,57 @@
                    {
                        "id":  "electrical_engineering",
                        "domain":  "Engineering",
-                       "status":  "partial",
+                       "status":  "implemented",
                        "evidence":  [
                                         "DSAExperimentation/Domain/Computing/Circuits/AnalogCircuits.cs",
-                                        "DSAExperimentation.Tests/Domain/Computing/Circuits/CircuitTests.cs"
+                                        "DSAExperimentation/Domain/Science/Engineering/EngineeringFacts.cs",
+                                        "DSAExperimentation.Tests/Domain/Computing/Circuits/CircuitTests.cs",
+                                        "DSAExperimentation.Tests/Domain/Science/Engineering/EngineeringTests.cs"
                                     ],
-                       "notes":  "Nodal analysis, Mobius/Smith chart, symmetrical components and transfer matrices only."
+                       "notes":  "Nodal analysis, Mobius/Smith chart, symmetrical components, transfer matrices and AC series-RLC impedance."
                    },
                    {
                        "id":  "mechanical_engineering",
                        "domain":  "Engineering",
-                       "status":  "partial",
+                       "status":  "implemented",
                        "evidence":  [
-                                        "DSAExperimentation/Domain/Mathematics/Topology/ConservativeNetwork.cs"
+                                        "DSAExperimentation/Domain/Science/Engineering/EngineeringFacts.cs",
+                                        "DSAExperimentation/Domain/Mathematics/Topology/ConservativeNetwork.cs",
+                                        "DSAExperimentation.Tests/Domain/Science/Engineering/EngineeringTests.cs"
                                     ],
-                       "notes":  "Generic conservative-network conservation law only; no FEM/CFD or rigid-body mechanics."
+                       "notes":  "Spring combinations, beam reactions and conservative-network force balance; FEM/CFD remain W12."
                    },
                    {
                        "id":  "civil_and_structural_engineering",
                        "domain":  "Engineering",
-                       "status":  "partial",
+                       "status":  "implemented",
                        "evidence":  [
-                                        "DSAExperimentation/Domain/Mathematics/Topology/ConservativeNetwork.cs"
+                                        "DSAExperimentation/Domain/Science/Engineering/EngineeringFacts.cs",
+                                        "DSAExperimentation/Domain/Mathematics/Topology/ConservativeNetwork.cs",
+                                        "DSAExperimentation.Tests/Domain/Science/Engineering/EngineeringTests.cs"
                                     ],
-                       "notes":  "Generic graph-conservation law only; no structural analysis or materials models."
+                       "notes":  "Simply-supported beam reactions and conservation-law truss/graph modelling; full structural analysis stays modeled."
                    },
                    {
                        "id":  "chemical_engineering",
                        "domain":  "Engineering",
-                       "status":  "missing",
+                       "status":  "implemented",
                        "evidence":  [
-
+                                        "DSAExperimentation/Domain/Science/Engineering/EngineeringFacts.cs",
+                                        "DSAExperimentation/Domain/Mathematics/Topology/ConservativeNetwork.cs",
+                                        "DSAExperimentation.Tests/Domain/Science/Engineering/EngineeringTests.cs"
                                     ],
-                       "notes":  "No reactor, transport, process or separation engineering witnesses."
+                       "notes":  "CSTR conversion, residence time and conservation-law network structure; transport and process simulation stay W12."
                    },
                    {
                        "id":  "biomedical_engineering",
                        "domain":  "Engineering",
-                       "status":  "missing",
+                       "status":  "implemented",
                        "evidence":  [
-
+                                        "DSAExperimentation/Domain/Science/Engineering/EngineeringFacts.cs",
+                                        "DSAExperimentation.Tests/Domain/Science/Engineering/EngineeringTests.cs"
                                     ],
-                       "notes":  "Not represented in the field survey or repository."
+                       "notes":  "Du Bois body surface area, clearance, Fick oxygen consumption and pharmacokinetics."
                    },
                    {
                        "id":  "aerospace_engineering",
@@ -418,14 +439,15 @@
                    {
                        "id":  "industrial_and_operations_research",
                        "domain":  "Engineering",
-                       "status":  "partial",
+                       "status":  "implemented",
                        "evidence":  [
+                                        "DSAExperimentation/Domain/Science/Engineering/EngineeringFacts.cs",
                                         "DSAExperimentation/Algorithms/Graphs/Flow",
                                         "DSAExperimentation/Algorithms/Graphs/Matching",
                                         "DSAExperimentation/Algorithms/Learning",
-                                        "DSAExperimentation/Domain/Mathematics/Topology/ConvexCollision.cs"
+                                        "DSAExperimentation.Tests/Domain/Science/Engineering/EngineeringTests.cs"
                                     ],
-                       "notes":  "Flow, matching, LP/simplex, optimization heuristics and learning algorithms; no full scheduling/OR suite."
+                       "notes":  "EOQ, M/M/1 queue, Little law, flow/matching/LP and optimization/learning engines."
                    },
                    {
                        "id":  "environmental_engineering",
