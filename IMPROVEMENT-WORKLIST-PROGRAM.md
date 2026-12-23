@@ -3894,6 +3894,19 @@ depth:
 The result is a legible tree: five flat primitive roots, sub-folders only where composition earns them, the
 refinement spine carried by the interfaces and the concept index, and the engines in `Algorithms/`.
 
+**V4 follow-up corrections — executable (owner, 2026-12-22).** The placement ruling's two real corrections, with
+the mechanism settled:
+
+1. `Topology/ConvexHull.cs`, `Topology/Delaunay.cs`, `Topology/SimplexSolver.cs` → move to a new
+   `Algorithms/Geometry/` folder (subject-named, matching `Algorithms/Networking` and `Algorithms/Scheduling`);
+   update each file's namespace to `DSAExperimentation.Algorithms.Geometry`, the layout guards' paths, and any
+   references. Pure re-location — no semantics change.
+2. `Relation/IBooleanAlgebra.cs` + `Relation/IHeytingAlgebra.cs` → stay in Relation; add a `[Represents(...)]` (or a
+   `// algebra-dimension:` header line) declaring the algebraic reading (a Boolean algebra as an idempotent
+   commutative ring, a Heyting algebra as its intuitionistic variant). Declaration, not a move.
+
+Both must keep the law suites and the full test run green — they are re-location + declaration only.
+
 **V4 re-route annex — the five primitives and the field re-route table.**
 
 The roots are the five genuinely-independent ways of adding structure to a carrier, named by the
