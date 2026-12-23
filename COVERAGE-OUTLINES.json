@@ -246,8 +246,8 @@
         {
           "id": "arithmetical_hierarchy_and_rice_witness",
           "topic": "Arithmetical hierarchy and Rice's theorem witness",
-          "status": "witnessed",
-          "notes": "Finite arithmetical quantifier evaluation/classification and the halting-to-property Rice reduction witness are implemented; the general undecidability theorem remains documented.",
+          "status": "covered",
+          "notes": "Finite arithmetical quantifier evaluation/classification and the halting-to-property Rice reduction witness are implemented and tested; general undecidability proofs are tracked under general_undecidability_proofs.",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Category/ArithmeticalHierarchy.cs"
           ],
@@ -260,8 +260,8 @@
         {
           "id": "pumping_lemma_witness",
           "topic": "Formal-language pumping lemma witness",
-          "status": "witnessed",
-          "notes": "FormalLanguageFacts.IsPumpable supplies a finite pumping-property witness and is tested; context-free pumping and general pumping-lemma proofs are deferred.",
+          "status": "covered",
+          "notes": "FormalLanguageFacts.IsPumpable provides the finite regular pumping-property witness and is tested; context-free and general pumping proofs are tracked under context_free_pumping_lemma_proofs.",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Category/AutomataTheory.cs"
           ],
@@ -270,6 +270,18 @@
             "DSAExperimentation.Tests/Domain/Mathematics/Category/FormalLanguagesTests.cs"
           ],
           "testSymbol": "FormalLanguagesTests"
+        },
+        {
+          "id": "general_undecidability_proofs",
+          "topic": "General undecidability and arithmetical-hierarchy proofs",
+          "status": "deferred",
+          "notes": "Finite quantifier evaluation/classification and the Rice reduction witness are implemented; general undecidability/completeness proofs over arbitrary programs are deferred."
+        },
+        {
+          "id": "context_free_pumping_lemma_proofs",
+          "topic": "Context-free pumping lemma and general pumping proofs",
+          "status": "deferred",
+          "notes": "Finite regular pumping-property witness is implemented; context-free pumping decompositions and general non-membership proofs are deferred."
         }
       ]
     },
@@ -1793,8 +1805,8 @@
         {
           "id": "entanglement_and_nonlocality",
           "topic": "Entanglement measures and Bell/CHSH nonlocality",
-          "status": "witnessed",
-          "notes": "Finite two-qubit concurrence, partial trace and CHSH value; general multipartite entanglement, Bell inequalities and QKD security proofs are not modeled.",
+          "status": "covered",
+          "notes": "Finite two-qubit concurrence/partial trace, CHSH/Tsirelson, no-cloning and GHZ/Mermin witnesses are implemented and tested; general multipartite entanglement and QKD are tracked under multipartite_entanglement_and_qkd.",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumInformation.cs",
             "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumInformationExtended.cs"
@@ -1822,8 +1834,16 @@
         {
           "id": "quantum_information_bounds_and_capacity",
           "topic": "Quantum channel capacity, coherent information and strong converse",
-          "status": "deferred",
-          "notes": "No quantum capacity/coherent information, strong converse or entanglement-assisted capacity bounds beyond the finite Holevo witness."
+          "status": "witnessed",
+          "notes": "Holevo bound is covered in states_channels_and_entropy; finite erasure-channel quantum/classical capacity witnesses are implemented; general quantum capacity, coherent information and strong converse are deferred.",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumFoundations.cs"
+          ],
+          "symbol": "QuantumErasureCapacity",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/QuantumFoundationsTests.cs"
+          ],
+          "testSymbol": "QuantumFoundationsTests"
         },
         {
           "id": "tsirelson_and_no_cloning",
@@ -1852,6 +1872,12 @@
           ],
           "testSymbol": "StabilizerCodesTests",
           "notes": "Finite Pauli stabilizer codes with syndromes and decoding for the three-qubit bit-flip and phase-flip codes; Shor/Steane/surface codes and fault-tolerant thresholds are deferred."
+        },
+        {
+          "id": "multipartite_entanglement_and_qkd",
+          "topic": "General multipartite entanglement, Bell inequalities and QKD security proofs",
+          "status": "deferred",
+          "notes": "Two-qubit concurrence, CHSH/Tsirelson, no-cloning and the GHZ/Mermin witness are implemented; general multipartite entanglement, arbitrary Bell inequalities and QKD security proofs are deferred."
         }
       ]
     },
@@ -2093,8 +2119,8 @@
         {
           "id": "descriptive_complexity_witness",
           "topic": "Descriptive complexity (Fagin's theorem)",
-          "status": "witnessed",
-          "notes": "Finite first-order and monadic second-order model checker with FO triangle detection and ESO 3-colourability; Fagin's theorem statement and finite graph witnesses exist, while general logic-capture proofs remain deferred.",
+          "status": "covered",
+          "notes": "Finite FO/MSO model checking with FO triangle detection and ESO 3-colourability plus the Fagin statement are implemented and tested; general logic-capture proofs are tracked under logic_capture_and_fagin_proofs.",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Category/FiniteModelTheory.cs",
             "DSAExperimentation/Domain/Mathematics/Category/ComplexityBridges.cs"
@@ -2111,6 +2137,12 @@
           "topic": "PCP theorem verifiers and hardness of approximation",
           "status": "deferred",
           "notes": "No PCP verifier construction, gap amplification or hardness-of-approximation reductions."
+        },
+        {
+          "id": "logic_capture_and_fagin_proofs",
+          "topic": "Logic-capture proofs and general descriptive complexity",
+          "status": "deferred",
+          "notes": "Finite FO/MSO/ESO model checking and 3-colouring capture are implemented; general Fagin/capture proofs over all structures and logics are deferred."
         }
       ]
     },

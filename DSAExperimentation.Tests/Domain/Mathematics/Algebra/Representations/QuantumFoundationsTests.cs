@@ -35,4 +35,16 @@ public sealed class QuantumFoundationsTests
         Assert.NotNull(twentyOne);
         Assert.Equal(21, twentyOne!.Value.First * twentyOne.Value.Second);
     }
+
+    [Fact]
+    public void GhzMerminAndErasureCapacity_HoldTheirBounds()
+    {
+        Assert.Equal(4, GhzNonlocality.MerminExpectation(), 9);
+        Assert.True(GhzNonlocality.QuantumValue > GhzNonlocality.ClassicalBound);
+        Assert.Equal(1.0 / Math.Sqrt(2), Math.Abs(GhzNonlocality.GhzState()[0].Real), 12);
+
+        Assert.Equal(0.8, QuantumErasureCapacity.QuantumCapacity(0.1), 12);
+        Assert.Equal(0, QuantumErasureCapacity.QuantumCapacity(0.6), 12);
+        Assert.Equal(0.9, QuantumErasureCapacity.ClassicalCapacity(0.1), 12);
+    }
 }

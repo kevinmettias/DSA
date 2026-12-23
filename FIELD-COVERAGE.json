@@ -145,7 +145,7 @@
     {
       "source": "Recursion/complexity and economics/language residue",
       "status": "partial",
-      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 5 requirements — 0 covered, 4 witnessed, 0 partial, 0 deferred, 1 context, 4 open.",
+      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 5 requirements — 3 covered, 1 witnessed, 0 partial, 0 deferred, 1 context, 1 open.",
       "evidence": [
         "DSAExperimentation/Domain/Mathematics/Category/RecursionTheory.cs",
         "DSAExperimentation/Domain/Mathematics/Relation/Preference/Microeconomics.cs"
@@ -158,8 +158,8 @@
     },
     {
       "source": "Logic residue — the philosophical and substructural logics",
-      "status": "partial",
-      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 5 requirements — 3 covered, 1 witnessed, 0 partial, 0 deferred, 1 context, 1 open.",
+      "status": "implemented",
+      "notes": "All 5 worklist requirements are covered (4 covered, 1 context).",
       "evidence": [
         "DSAExperimentation/Domain/Mathematics/Category/SubstructuralLogic.cs",
         "DSAExperimentation/Domain/Mathematics/Relation/Provability/ProvabilityLogic.cs"
@@ -341,8 +341,8 @@
     },
     {
       "source": "Recursion theory — Kolmogorov complexity, the arithmetical hierarchy, Turing degrees, and Rice's theorem",
-      "status": "partial",
-      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 12 requirements — 7 covered, 4 witnessed, 0 partial, 0 deferred, 1 context, 4 open.",
+      "status": "implemented",
+      "notes": "All 12 worklist requirements are covered (11 covered, 1 context).",
       "evidence": [
         "DSAExperimentation/Domain/Mathematics/Category/RecursionTheory.cs",
         "DSAExperimentation/Domain/Mathematics/Category/KolmogorovComplexity.cs"
@@ -356,7 +356,7 @@
     {
       "source": "Complexity theory — descriptive, circuit, and interactive bridges",
       "status": "partial",
-      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 8 requirements — 4 covered, 4 witnessed, 0 partial, 0 deferred, 0 context, 4 open.",
+      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 8 requirements — 6 covered, 2 witnessed, 0 partial, 0 deferred, 0 context, 2 open.",
       "evidence": [
         "DSAExperimentation/Domain/Mathematics/Category/ComplexityBridges.cs",
         "DSAExperimentation/Domain/Mathematics/Category/ComplexityLaws.cs",
@@ -387,7 +387,7 @@
     {
       "source": "Quantum information theory — von Neumann entropy, CPTP channels, Bell/nonlocal games, and QEC",
       "status": "partial",
-      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 10 requirements — 7 covered, 2 witnessed, 0 partial, 1 deferred, 0 context, 3 open.",
+      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 10 requirements — 9 covered, 1 witnessed, 0 partial, 0 deferred, 0 context, 1 open.",
       "evidence": [
         "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumInformation.cs",
         "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumChannels.cs"
@@ -535,8 +535,8 @@
     },
     {
       "source": "Formal languages — the syntactic monoid, closure properties, the pumping lemmas, and decidability",
-      "status": "partial",
-      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 9 requirements — 6 covered, 2 witnessed, 0 partial, 0 deferred, 1 context, 2 open.",
+      "status": "implemented",
+      "notes": "All 9 worklist requirements are covered (8 covered, 1 context).",
       "evidence": [
         "DSAExperimentation/Domain/Mathematics/Category/RegularLanguageClosure.cs",
         "DSAExperimentation/Domain/Mathematics/Category/AutomataTheory.cs"

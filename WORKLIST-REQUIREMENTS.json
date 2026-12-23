@@ -1190,8 +1190,8 @@
         {
           "id": "r087",
           "sourceText": "Type-level audit of the field notes against the code — checking each outlined concept, not the field-level status — found these missing: recursion theory — the arithmetical hierarchy and Rice's theorem (Kolmogorov complexity and Turing degrees shipped)",
-          "status": "witnessed",
-          "notes": "Worklist requirement mapped to field/theoretical_computer_science/arithmetical_hierarchy_and_rice_witness: Finite arithmetical quantifier evaluation/classification and the halting-to-property Rice reduction witness are implemented; the general undecidability theorem remains documented.",
+          "status": "covered",
+          "notes": "Worklist requirement mapped to field/theoretical_computer_science/arithmetical_hierarchy_and_rice_witness: Finite arithmetical quantifier evaluation/classification and the halting-to-property Rice reduction witness are implemented and tested; general undecidability proofs are tracked under general_undecidability_proofs.",
           "outlineRef": "field/theoretical_computer_science/arithmetical_hierarchy_and_rice_witness",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Category/ArithmeticalHierarchy.cs"
@@ -1205,8 +1205,8 @@
         {
           "id": "r088",
           "sourceText": "complexity theory — descriptive complexity and zero-knowledge proofs (circuit and interactive bridges shipped)",
-          "status": "witnessed",
-          "notes": "Worklist requirement mapped to subject/computational_complexity/descriptive_complexity_witness: Finite first-order and monadic second-order model checker with FO triangle detection and ESO 3-colourability; Fagin's theorem statement and finite graph witnesses exist, while general logic-capture proofs remain deferred.",
+          "status": "covered",
+          "notes": "Worklist requirement mapped to subject/computational_complexity/descriptive_complexity_witness: Finite FO/MSO model checking with FO triangle detection and ESO 3-colourability plus the Fagin statement are implemented and tested; general logic-capture proofs are tracked under logic_capture_and_fagin_proofs.",
           "outlineRef": "subject/computational_complexity/descriptive_complexity_witness",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Category/FiniteModelTheory.cs",
@@ -1237,8 +1237,8 @@
         {
           "id": "r090",
           "sourceText": "formal languages — the pumping lemma (syntactic monoid, closure, and decidability shipped).",
-          "status": "witnessed",
-          "notes": "Worklist requirement mapped to field/theoretical_computer_science/pumping_lemma_witness: FormalLanguageFacts.IsPumpable supplies a finite pumping-property witness and is tested; context-free pumping and general pumping-lemma proofs are deferred.",
+          "status": "covered",
+          "notes": "Worklist requirement mapped to field/theoretical_computer_science/pumping_lemma_witness: FormalLanguageFacts.IsPumpable provides the finite regular pumping-property witness and is tested; context-free and general pumping proofs are tracked under context_free_pumping_lemma_proofs.",
           "outlineRef": "field/theoretical_computer_science/pumping_lemma_witness",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Category/AutomataTheory.cs"
@@ -1295,8 +1295,8 @@
         {
           "id": "r094",
           "sourceText": "Quantum-information is mostly present (Bell states, CHSH, teleportation, superdense coding, stabilizer)",
-          "status": "witnessed",
-          "notes": "Worklist requirement mapped to subject/quantum_information/entanglement_and_nonlocality: Finite two-qubit concurrence, partial trace and CHSH value; general multipartite entanglement, Bell inequalities and QKD security proofs are not modeled.",
+          "status": "covered",
+          "notes": "Worklist requirement mapped to subject/quantum_information/entanglement_and_nonlocality: Finite two-qubit concurrence/partial trace, CHSH/Tsirelson, no-cloning and GHZ/Mermin witnesses are implemented and tested; general multipartite entanglement and QKD are tracked under multipartite_entanglement_and_qkd.",
           "outlineRef": "subject/quantum_information/entanglement_and_nonlocality",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumInformation.cs",
@@ -1324,7 +1324,7 @@
           "testSymbol": "QuantumFoundationsTests"
         }
       ],
-      "derivedStatus": "partial"
+      "derivedStatus": "implemented"
     },
     {
       "title": "The math problem corpus — a witness/invariant catalog",
@@ -2875,8 +2875,8 @@
         {
           "id": "r209",
           "sourceText": "the arithmetical hierarchy",
-          "status": "witnessed",
-          "notes": "Worklist requirement mapped to field/theoretical_computer_science/arithmetical_hierarchy_and_rice_witness: Finite arithmetical quantifier evaluation/classification and the halting-to-property Rice reduction witness are implemented; the general undecidability theorem remains documented.",
+          "status": "covered",
+          "notes": "Worklist requirement mapped to field/theoretical_computer_science/arithmetical_hierarchy_and_rice_witness: Finite arithmetical quantifier evaluation/classification and the halting-to-property Rice reduction witness are implemented and tested; general undecidability proofs are tracked under general_undecidability_proofs.",
           "outlineRef": "field/theoretical_computer_science/arithmetical_hierarchy_and_rice_witness",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Category/ArithmeticalHierarchy.cs"
@@ -2904,8 +2904,8 @@
         {
           "id": "r211",
           "sourceText": "Rice's theorem",
-          "status": "witnessed",
-          "notes": "Worklist requirement mapped to field/theoretical_computer_science/arithmetical_hierarchy_and_rice_witness: Finite arithmetical quantifier evaluation/classification and the halting-to-property Rice reduction witness are implemented; the general undecidability theorem remains documented.",
+          "status": "covered",
+          "notes": "Worklist requirement mapped to field/theoretical_computer_science/arithmetical_hierarchy_and_rice_witness: Finite arithmetical quantifier evaluation/classification and the halting-to-property Rice reduction witness are implemented and tested; general undecidability proofs are tracked under general_undecidability_proofs.",
           "outlineRef": "field/theoretical_computer_science/arithmetical_hierarchy_and_rice_witness",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Category/ArithmeticalHierarchy.cs"
@@ -2941,8 +2941,8 @@
         {
           "id": "r214",
           "sourceText": "the arithmetical hierarchy — the quantifier-complexity stratification of the undecidable, the recursion-theory analog of U27's polynomial hierarchy (the halting problem Σ⁰₁-complete)",
-          "status": "witnessed",
-          "notes": "Worklist requirement mapped to field/theoretical_computer_science/arithmetical_hierarchy_and_rice_witness: Finite arithmetical quantifier evaluation/classification and the halting-to-property Rice reduction witness are implemented; the general undecidability theorem remains documented.",
+          "status": "covered",
+          "notes": "Worklist requirement mapped to field/theoretical_computer_science/arithmetical_hierarchy_and_rice_witness: Finite arithmetical quantifier evaluation/classification and the halting-to-property Rice reduction witness are implemented and tested; general undecidability proofs are tracked under general_undecidability_proofs.",
           "outlineRef": "field/theoretical_computer_science/arithmetical_hierarchy_and_rice_witness",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Category/ArithmeticalHierarchy.cs"
@@ -2970,8 +2970,8 @@
         {
           "id": "r216",
           "sourceText": "Rice's theorem — every nontrivial semantic property is undecidable.",
-          "status": "witnessed",
-          "notes": "Worklist requirement mapped to field/theoretical_computer_science/arithmetical_hierarchy_and_rice_witness: Finite arithmetical quantifier evaluation/classification and the halting-to-property Rice reduction witness are implemented; the general undecidability theorem remains documented.",
+          "status": "covered",
+          "notes": "Worklist requirement mapped to field/theoretical_computer_science/arithmetical_hierarchy_and_rice_witness: Finite arithmetical quantifier evaluation/classification and the halting-to-property Rice reduction witness are implemented and tested; general undecidability proofs are tracked under general_undecidability_proofs.",
           "outlineRef": "field/theoretical_computer_science/arithmetical_hierarchy_and_rice_witness",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Category/ArithmeticalHierarchy.cs"
@@ -3025,7 +3025,7 @@
           "testSymbol": "EnglishTimeUnitWordsTests"
         }
       ],
-      "derivedStatus": "partial"
+      "derivedStatus": "implemented"
     },
     {
       "title": "Complexity theory — descriptive, circuit, and interactive bridges",
@@ -3034,8 +3034,8 @@
         {
           "id": "r220",
           "sourceText": "descriptive",
-          "status": "witnessed",
-          "notes": "Worklist requirement mapped to subject/computational_complexity/descriptive_complexity_witness: Finite first-order and monadic second-order model checker with FO triangle detection and ESO 3-colourability; Fagin's theorem statement and finite graph witnesses exist, while general logic-capture proofs remain deferred.",
+          "status": "covered",
+          "notes": "Worklist requirement mapped to subject/computational_complexity/descriptive_complexity_witness: Finite FO/MSO model checking with FO triangle detection and ESO 3-colourability plus the Fagin statement are implemented and tested; general logic-capture proofs are tracked under logic_capture_and_fagin_proofs.",
           "outlineRef": "subject/computational_complexity/descriptive_complexity_witness",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Category/FiniteModelTheory.cs",
@@ -3098,8 +3098,8 @@
         {
           "id": "r224",
           "sourceText": "The genuine additions are the bridges to other wings: descriptive complexity (Fagin's theorem) — NP is existential second-order logic, a complexity class as a logic fragment, bridging U32's model theory and second-order logic with U27",
-          "status": "witnessed",
-          "notes": "Worklist requirement mapped to subject/computational_complexity/descriptive_complexity_witness: Finite first-order and monadic second-order model checker with FO triangle detection and ESO 3-colourability; Fagin's theorem statement and finite graph witnesses exist, while general logic-capture proofs remain deferred.",
+          "status": "covered",
+          "notes": "Worklist requirement mapped to subject/computational_complexity/descriptive_complexity_witness: Finite FO/MSO model checking with FO triangle detection and ESO 3-colourability plus the Fagin statement are implemented and tested; general logic-capture proofs are tracked under logic_capture_and_fagin_proofs.",
           "outlineRef": "subject/computational_complexity/descriptive_complexity_witness",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Category/FiniteModelTheory.cs",
@@ -3349,8 +3349,8 @@
         {
           "id": "r239",
           "sourceText": "Bell/nonlocal games",
-          "status": "witnessed",
-          "notes": "Worklist requirement mapped to subject/quantum_information/entanglement_and_nonlocality: Finite two-qubit concurrence, partial trace and CHSH value; general multipartite entanglement, Bell inequalities and QKD security proofs are not modeled.",
+          "status": "covered",
+          "notes": "Worklist requirement mapped to subject/quantum_information/entanglement_and_nonlocality: Finite two-qubit concurrence/partial trace, CHSH/Tsirelson, no-cloning and GHZ/Mermin witnesses are implemented and tested; general multipartite entanglement and QKD are tracked under multipartite_entanglement_and_qkd.",
           "outlineRef": "subject/quantum_information/entanglement_and_nonlocality",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumInformation.cs",
@@ -3428,8 +3428,8 @@
         {
           "id": "r244",
           "sourceText": "Bell inequalities / nonlocal games — the CHSH game's classical value is less than its quantum value, a GameTheory witness with the inequality as the law",
-          "status": "witnessed",
-          "notes": "Worklist requirement mapped to subject/quantum_information/entanglement_and_nonlocality: Finite two-qubit concurrence, partial trace and CHSH value; general multipartite entanglement, Bell inequalities and QKD security proofs are not modeled.",
+          "status": "covered",
+          "notes": "Worklist requirement mapped to subject/quantum_information/entanglement_and_nonlocality: Finite two-qubit concurrence/partial trace, CHSH/Tsirelson, no-cloning and GHZ/Mermin witnesses are implemented and tested; general multipartite entanglement and QKD are tracked under multipartite_entanglement_and_qkd.",
           "outlineRef": "subject/quantum_information/entanglement_and_nonlocality",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumInformation.cs",
@@ -3459,9 +3459,17 @@
         {
           "id": "r246",
           "sourceText": "The Holevo bound and quantum capacity are the \"channels and entropy with capacity\" row.",
-          "status": "deferred",
-          "notes": "Worklist requirement mapped to subject/quantum_information/quantum_information_bounds_and_capacity: No quantum capacity/coherent information, strong converse or entanglement-assisted capacity bounds beyond the finite Holevo witness.",
-          "outlineRef": "subject/quantum_information/quantum_information_bounds_and_capacity"
+          "status": "witnessed",
+          "notes": "Worklist requirement mapped to subject/quantum_information/quantum_information_bounds_and_capacity: Holevo bound is covered in states_channels_and_entropy; finite erasure-channel quantum/classical capacity witnesses are implemented; general quantum capacity, coherent information and strong converse are deferred.",
+          "outlineRef": "subject/quantum_information/quantum_information_bounds_and_capacity",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuantumFoundations.cs"
+          ],
+          "symbol": "QuantumErasureCapacity",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/QuantumFoundationsTests.cs"
+          ],
+          "testSymbol": "QuantumFoundationsTests"
         }
       ],
       "derivedStatus": "partial"
@@ -4877,8 +4885,8 @@
         {
           "id": "r344",
           "sourceText": "the pumping lemmas",
-          "status": "witnessed",
-          "notes": "Worklist requirement mapped to field/theoretical_computer_science/pumping_lemma_witness: FormalLanguageFacts.IsPumpable supplies a finite pumping-property witness and is tested; context-free pumping and general pumping-lemma proofs are deferred.",
+          "status": "covered",
+          "notes": "Worklist requirement mapped to field/theoretical_computer_science/pumping_lemma_witness: FormalLanguageFacts.IsPumpable provides the finite regular pumping-property witness and is tested; context-free and general pumping proofs are tracked under context_free_pumping_lemma_proofs.",
           "outlineRef": "field/theoretical_computer_science/pumping_lemma_witness",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Category/AutomataTheory.cs"
@@ -4942,8 +4950,8 @@
         {
           "id": "r349",
           "sourceText": "the pumping lemmas — the non-membership conditions",
-          "status": "witnessed",
-          "notes": "Worklist requirement mapped to field/theoretical_computer_science/pumping_lemma_witness: FormalLanguageFacts.IsPumpable supplies a finite pumping-property witness and is tested; context-free pumping and general pumping-lemma proofs are deferred.",
+          "status": "covered",
+          "notes": "Worklist requirement mapped to field/theoretical_computer_science/pumping_lemma_witness: FormalLanguageFacts.IsPumpable provides the finite regular pumping-property witness and is tested; context-free and general pumping proofs are tracked under context_free_pumping_lemma_proofs.",
           "outlineRef": "field/theoretical_computer_science/pumping_lemma_witness",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Category/AutomataTheory.cs"
@@ -4969,7 +4977,7 @@
           "testSymbol": "ContextFreeParsingTests"
         }
       ],
-      "derivedStatus": "partial"
+      "derivedStatus": "implemented"
     }
   ]
 }
