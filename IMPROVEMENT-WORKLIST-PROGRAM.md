@@ -3404,7 +3404,7 @@ precede this subsection with their full specifications.
   - Must not: build derived deformation theory, the governing dg-Lie algebra beyond first order, or
     formal moduli (modeled/documented); reimplement Tor/Ext (U45).
 
-- **U51. Riemannian geometry — the metric, Levi-Civita connection and curvature as laws.**
+- **U51. Riemannian geometry — the metric, Levi-Civita connection and curvature as laws — DONE** (`77f97de2e`).
   - Change: add `IRiemannianMetric` (a symmetric positive-definite 2-tensor on the `IManifold` the
     "Later" note names), the Levi-Civita connection as the unique connection that is torsion-free and
     metric-compatible (`∇g = 0`), the Christoffel-symbol formula as a documented identity, the
@@ -3423,7 +3423,7 @@ precede this subsection with their full specifications.
     computed); reimplement the smooth-manifold atlas (that is the "Later" note's `IManifold`, modeled);
     claim results for Lorentzian or spin geometry (the physics-side relativity is out of scope).
 
-- **U52. Fundamental physics as witnesses of the lattice — QM, GR, EM and the standard model.**
+- **U52. Fundamental physics as witnesses of the lattice — QM, GR, EM and the standard model — DONE** (`06c5a9b25`).
   - Change: add the four theories as *witnesses* over the lattice already built or planned, never new
     structures. QM — the state as a ray in a Hilbert space (`IVectorSpace` plus an inner-product law),
     observables as self-adjoint operators on a C*-algebra (U48), the Born rule as a probability law
@@ -3453,7 +3453,7 @@ precede this subsection with their full specifications.
     the structures M₂(ℂ), ℂ² and the S₃ character table are not); state a physics fact as a documented law
     on a contract, never as a `string` member.
 
-- **U53. Matroids and the background-free core of geometry.**
+- **U53. Matroids and the background-free core of geometry — DONE** (`297004bfb`).
   - Change: add the combinatorial core that strips geometry of its metric, topological and coordinate
     assumptions. A matroid — a ground set with a rank/independence law, nothing else — is "linear
     dependence, forgetting the field"; a vector matroid reduces to U1's vector spaces (the dependence of a
@@ -3478,7 +3478,7 @@ precede this subsection with their full specifications.
     the point — the contracts state only incidence and dependence); build the full oriented-matroid theory
     or real/projective geometry (U28's side, modeled not computed).
 
-- **U54. The boundary of geometry and topology — sheaves, locales, Finsler/conformal, and SDG.**
+- **U54. The boundary of geometry and topology — sheaves, locales, Finsler/conformal, and SDG — DONE** (`65246b7bd`).
   - Change: add the structures that push geometry and topology to their boundary, two "down" directions.
     Sheaves — the local-to-global law (a presheaf whose sections that agree on overlaps glue uniquely), the
     concrete engine of "a space is what its sheaves are", bridging topology and algebra and the abstract
@@ -3502,7 +3502,7 @@ precede this subsection with their full specifications.
     boundary being pushed); build the full topos-theoretic or higher-stack theory (the ∞-completion note's
     side, modeled not computed).
 
-- **U55. Up-to-homotopy algebra — A∞/L∞, enriched categories, Morita, and TQFTs.**
+- **U55. Up-to-homotopy algebra — A∞/L∞, enriched categories, Morita, and TQFTs — DONE** (`5b4240fe0`).
   - Change: add the up-to-homotopy tier that weakens the strict algebra, the algebra analog of the
     geometry down-stack. A∞-algebras — associative only up to homotopy (the higher Massey products), the
     strip-away of U45's strict dg-algebra associativity. L∞-algebras — Lie only up to homotopy, the
@@ -3525,7 +3525,7 @@ precede this subsection with their full specifications.
     reduce to them); build the (∞,1)-forms (the ∞-completion note's side, modeled not computed); claim
     Morita or TQFT facts beyond the finite/computable witnesses.
 
-- **U56. Higher dimensional algebra — 2-categories, bicategories, and double categories.**
+- **U56. Higher dimensional algebra — 2-categories, bicategories, and double categories — DONE** (`1b22339c6`).
   - Change: add the dimension-up step, distinct from U55's weakness direction. A 2-category — objects,
     1-morphisms, and 2-morphisms with the interchange law; a bicategory — the weak form (associativity and
     identity only up to coherent isomorphism, the pentagonator); a double category — two kinds of
@@ -4000,7 +4000,7 @@ strategy versus implementation-variation-as-representation (§21.2), and placeme
 every port below is expressed that way rather than as a translation of a Rust trait. The gaps were
 confirmed empty by name in the library before being recorded. The families, in priority order:
 
-- **W1. Max-flow, min-cut and matching.**
+- **W1. Max-flow, min-cut and matching — DONE** (`08558a43e`).
   - Change: add `IMaxFlow` (operations: augment along a residual path, report the residual graph;
     laws: flow conservation at every internal node, the capacity bound, and the max-flow/min-cut
     duality); strategy surface with Dinic, Edmonds-Karp and push-relabel as semantic variation; a
@@ -4017,7 +4017,7 @@ confirmed empty by name in the library before being recorded. The families, in p
   - Must not: build general LP or multicommodity flow; invent a graph representation (reuse
     adjacency/compressed); claim polynomial guarantees a strategy does not meet.
 
-- **W2. Probabilistic membership, cardinality, frequency and quantiles.**
+- **W2. Probabilistic membership, cardinality, frequency and quantiles — DONE** (`dcdfe2046`, `0ccb7f68e`).
   - Change: add `IMembershipFilter` (law: no false negatives, bounded false-positive rate) with Bloom,
     counting Bloom and cuckoo filters; `ICardinalityEstimator` (HyperLogLog); `ICountMin`/`ICountSketch`
     frequency sketches; frequent-item strategies (Misra-Gries, space-saving); `IQuantileSketch`
@@ -4035,7 +4035,7 @@ confirmed empty by name in the library before being recorded. The families, in p
   - Must not: build cryptographic hashing (reuse the deterministic hashers); promise exactness (the
     contracts are approximate by definition); claim bounds beyond what the analysis proves.
 
-- **W3. Persistent, structural-sharing structures.**
+- **W3. Persistent, structural-sharing structures — DONE** (`99352247f`).
   - Change: add a HAMT (hash array-mapped trie) and an RRB (relaxed-radix-balanced) vector, each over
     a path-copying representation whose law is "a prior version remains valid after an update"; an
     update returns a new version that shares unmodified subtrees with the old.
@@ -4047,7 +4047,7 @@ confirmed empty by name in the library before being recorded. The families, in p
   - Must not: add transient mutability escapes; reimplement `HashMap`/`DynamicArray` where the law
     allows composition; build a full persistent-queue/treap catalogue.
 
-- **W4. Approximation and combinatorial optimization.**
+- **W4. Approximation and combinatorial optimization — DONE** (`de7d592fb`).
   - Change: add exact and FPTAS knapsack, greedy set cover with its `ln n` guarantee, 2-approximate
     vertex cover via maximal matching, bin-packing heuristics (first/best/next-fit), k-center, and TSP
     via MST-double and Christofides; each states its ratio guarantee as a law ("≤ α·OPT") and is
@@ -4062,7 +4062,7 @@ confirmed empty by name in the library before being recorded. The families, in p
   - Must not: build a general ILP solver; claim a ratio where the analysis is only asymptotic; conflate
     a problem model with a LeetCode formulation.
 
-- **W5. Online algorithms and competitive analysis.**
+- **W5. Online algorithms and competitive analysis — DONE** (`e0ae906d3`).
   - Change: add paging (Belady's optimal as the offline oracle; LRU/FIFO/LFU/marking), move-to-front
     list update, ski rental (break-even and randomized), k-server (double coverage, work function), the
     secretary problem, and multiplicative-weights experts; each states its competitive ratio as the
@@ -4076,7 +4076,7 @@ confirmed empty by name in the library before being recorded. The families, in p
     `Mechanisms/Caches` eviction strategies (see W9) — paging is the abstract optimum comparison, not
     the concrete cache.
 
-- **W6. The classic structure gaps.**
+- **W6. The classic structure gaps — DONE** (`1deda0c11`, `3aa7fac2a`).
   - Change: add the Fibonacci heap (decrease-key amortization stated as the law); a B-tree (node size
     and the IO-cost model as its reason to exist, §8); an R-tree and a BVH beside the existing
     kd-tree/quadtree; a succinct rank/select bit vector and the wavelet tree that *composes* it
@@ -4092,7 +4092,7 @@ confirmed empty by name in the library before being recorded. The families, in p
   - Must not: import a library for any of these (they are the study); claim IO-cost laws the managed
     runtime cannot honor (state them as the model, per §8).
 
-- **W7. The classic algorithm gaps.**
+- **W7. The classic algorithm gaps — DONE** (`acce880aa`).
   - Change: add the sequence-alignment family (Needleman-Wunsch global, Smith-Waterman local, and
     Hirschberg's linear-space variant) plus edit distance/Levenshtein — one DP recurrence specialized
     global, local and unit-cost — and matrix-chain multiplication; centrality (betweenness, closeness,
@@ -4104,7 +4104,7 @@ confirmed empty by name in the library before being recorded. The families, in p
   - Must not: expand centrality into full network-science metrics; reimplement the DP memo/tabulation
     machinery (reuse the `Search/DynamicProgramming` tier).
 
-- **W8. Small sharp additions.**
+- **W8. Small sharp additions — DONE** (`f49968131`, `2309087fc`).
   - Change: add Boyer-Moore majority vote, Welford's online variance, and quickselect (median-of-medians
     as a second strategy); robin-hood hashing and a sparse set as *additional representations* of the
     existing map/set contracts (§21.2); weighted interval scheduling and EDF/Hu/Coffman-Graham/HEFT
@@ -4123,7 +4123,7 @@ confirmed empty by name in the library before being recorded. The families, in p
   - Must not: change an existing contract to admit a new representation (the representation conforms,
     not the contract); reimplement the grid A* engines.
 
-- **W9. The shortest-path and spanning-tree strategy surfaces.**
+- **W9. The shortest-path and spanning-tree strategy surfaces — DONE** (`c15e09657`).
   - Change: DSA holds one representative for several graph families, and this item adds the strategy
     surface: contraction hierarchies (a preprocessing shortcut hierarchy with an upward/Dijkstra query —
     the one genuinely new *structure* here); Johnson's all-pairs shortest paths (reweighting plus
@@ -4143,7 +4143,7 @@ confirmed empty by name in the library before being recorded. The families, in p
     strategies conform, not the contract); port the road-network preprocessing as a benchmark-only
     harness (the structure itself is the study).
 
-- **W10. Allocation and storage primitives — buddy allocator, segregated free lists, slot map.**
+- **W10. Allocation and storage primitives — buddy allocator, segregated free lists, slot map — DONE** (`244410d62`).
   - Change: extend the existing `Mechanisms/Allocation/` family (which already has first/best/
     smallest-fit contiguous allocators, free-list and generational arenas, and segment pools) with the
     two classic allocators it lacks — a buddy allocator (powers-of-two splitting with coalescing) and
@@ -4190,7 +4190,7 @@ confirmed empty by name in the library before being recorded. The families, in p
   - Must not: begin implementing before the decision; port xvpe's engine plumbing (SIMD intrinsics,
     texture/color utilities) — only the mathematical algorithm cores would be in scope.
 
-- **W13. Symbolic logic — terms, unification, term rewriting, and SAT solving.**
+- **W13. Symbolic logic — terms, unification, term rewriting, and SAT solving — DONE** (`a6d36b049`).
   - Change: add the four-layer symbolic-logic stack found in xvpe's `foundations/logic/` crates. Terms
     (a term arena, symbol table, substitution and renaming) as the `DataStructures`-side representation;
     unification — Robinson's algorithm (most-general-unifier with the occurs check) and a union-find
@@ -4209,7 +4209,7 @@ confirmed empty by name in the library before being recorded. The families, in p
     computed); reimplement `DisjointSet` (union-find unification composes it); move the abstract logic
     contracts out of U31–U35.
 
-- **W14. Mechanisms: derived state — deterministic replay and change propagation.**
+- **W14. Mechanisms: derived state — deterministic replay and change propagation — DONE** (`c7af64398`).
   - Change: add the two general derived-state mechanisms, each the §17.6b form of a rule the caller
     observes. Deterministic replay/rollback owns a checkpoint plus an input/event log, and on divergence
     restores the checkpoint and re-simulates — state is a fold (catamorphism) of the log, determinism
@@ -4228,7 +4228,7 @@ confirmed empty by name in the library before being recorded. The families, in p
     the fold or topological-sort engines (compose them); open the concurrency wing (W11) — these are
     single-threaded mechanisms.
 
-- **W15. Storage-engine fundamentals: the log, the LSM tree, and columnar component storage.**
+- **W15. Storage-engine fundamentals: the log, the LSM tree, and columnar component storage — DONE** (`1927eb484`).
   - Change: add the first-principles storage layer. A write-ahead/event log (append-only; state is rebuilt
     by folding the log — W14's replay as durability). An LSM-tree key-value store: an in-memory sorted
     memtable, on-disk sorted runs (SSTables), and compaction by k-way merge (the existing
@@ -4249,7 +4249,7 @@ confirmed empty by name in the library before being recorded. The families, in p
     xvpe's netcode or ECS framework (those are hosts, and the ECS core here is only the storage half);
     reimplement the arena/merge/bloom primitives.
 
-- **W16. Convex collision geometry — GJK, EPA, MPR, and sweep-and-prune.**
+- **W16. Convex collision geometry — GJK, EPA, MPR, and sweep-and-prune — DONE** (`c2d0c7a0c`).
   - Change: add the canonical convex-collision algorithms beside `ConvexHull`/`Delaunay`. GJK — the
     distance between two convex shapes is the distance from the origin to their Minkowski difference,
     found by simplex descent over a support function; EPA — the expanding-polytope refinement that turns
@@ -4267,7 +4267,7 @@ confirmed empty by name in the library before being recorded. The families, in p
     pipeline (those are hosts); reimplement `ConvexHull` (compose it); claim a penetration depth where the
     shapes are not intersecting.
 
-- **W17. Reclamation: mark-sweep, reference counting, and generational collection.**
+- **W17. Reclamation: mark-sweep, reference counting, and generational collection — DONE** (`05fa15fbb`).
   - Change: add reclamation as the sibling of allocation — the mechanism that *takes back* what no
     reachable path still names, where allocation hands out identities. Mark-sweep: traverse the object
     graph from the roots (the existing graph reachability and traversal engines) and drop what the
@@ -4286,7 +4286,7 @@ confirmed empty by name in the library before being recorded. The families, in p
     (compose the graph engines); claim generational collection is correct without the young-objects-die
     law it assumes.
 
-- **W18. Bioinformatics structures: the Burrows–Wheeler transform and FM-index, and de Bruijn assembly.**
+- **W18. Bioinformatics structures: the Burrows–Wheeler transform and FM-index, and de Bruijn assembly — DONE** (`724c5c73d`).
   - Change: add the two bioinformatics-motivated structures over the biology facts already in
     `Domain/Science`. The Burrows–Wheeler transform and its FM-index — a compressed full-text index that
     composes the existing rank/select (`Domain/Computing/Binary/RankSelect`) and the suffix-array
@@ -4305,7 +4305,7 @@ confirmed empty by name in the library before being recorded. The families, in p
     array (compose them); conflate the BWT (a transform) with the FM-index (the search structure built on
     it).
 
-- **W19. Information-theory engines: Huffman, arithmetic coding, and LZW.**
+- **W19. Information-theory engines: Huffman, arithmetic coding, and LZW — DONE** (`cb5f94d3d`).
   - Change: add the compression engines over the existing entropy fact (`Codes/ShannonEntropy`). Huffman
     coding — a greedy algorithm over a priority queue that builds the optimal prefix-free tree (the
     existing heap and binary-tree machinery); arithmetic coding — the interval-narrowing coder that
@@ -4331,7 +4331,7 @@ confirmed empty by name in the library before being recorded. The families, in p
     entropy (compose them); claim arithmetic coding reaches the entropy bound without stating its
     finite-precision law.
 
-- **W20. Compilers and OS: SSA/dominators, dataflow, disk scheduling, and deadlock detection.**
+- **W20. Compilers and OS: SSA/dominators, dataflow, disk scheduling, and deadlock detection — DONE** (`919f20fd4`).
   - Change: add the four OS/compiler threads as algorithms and mechanisms over existing machinery. SSA
     form and dominators — a dominator is the graph relation "d dominates n iff every path from entry to n
     passes through d", yielding the dominator tree (Lengauer–Tarjan), dominance frontiers, and φ-placement
@@ -4353,7 +4353,7 @@ confirmed empty by name in the library before being recorded. The families, in p
   - Must not: build a compiler front end or a full OS (those are hosts); reimplement the fixed-point,
     lattice, or cycle-detection machinery (compose them); conflate disk scheduling with process scheduling.
 
-- **W21. Networking: consistent hashing, CRC, CIDR addressing, and sliding-window protocols.**
+- **W21. Networking: consistent hashing, CRC, CIDR addressing, and sliding-window protocols — DONE** (`3d4e13ce0`).
   - Change: add the four networking threads over existing primitives. Consistent hashing — rendezvous and
     ring-based consistent hashing (Maglev as a variant) over `Domain/Computing/Hashing`: map keys to nodes
     so a node add/remove moves only ~1/n of the keys. CRC — the cyclic redundancy check as a polynomial
@@ -4374,7 +4374,7 @@ confirmed empty by name in the library before being recorded. The families, in p
     polynomial, code, sliding-window, or timing machinery (compose them); conflate the sliding-window
     protocol (a mechanism) with the sliding-window algorithm (a sequence view).
 
-- **W22. Databases: join algorithms, MVCC, serializability, and join ordering.**
+- **W22. Databases: join algorithms, MVCC, serializability, and join ordering — DONE** (`81bcad69f`).
   - Change: add the query-processing and transaction side of databases, over the storage-engine half
     already in W15. Join algorithms — nested-loop, hash join, and merge join — composing the merge sort,
     `HashMap`, and iterators, with the join choice as a §8 cost law. MVCC — multiversion concurrency
@@ -4394,7 +4394,7 @@ confirmed empty by name in the library before being recorded. The families, in p
     the sort, hash, DP, or cycle-detection machinery (compose them); conflate MVCC (a mechanism) with the
     versioned store's data structure.
 
-- **W23. Data engineering: external merge sort, columnar encodings, stream windowing, and roaring bitmaps.**
+- **W23. Data engineering: external merge sort, columnar encodings, stream windowing, and roaring bitmaps — DONE** (`102b394d0`).
   - Change: add the four data-engineering threads over the primitives already recorded (W2's sketches,
     W15's storage, W22's joins, W14's change propagation). External merge sort — the external-memory
     k-way merge (run generation plus spill), a distinct algorithm from the in-memory `MergeSort`, with the
@@ -4416,7 +4416,7 @@ confirmed empty by name in the library before being recorded. The families, in p
     hosts); reimplement the merge, bitwise, or window machinery (compose them); conflate columnar
     encodings (structural) with W19's entropy coding (statistical).
 
-- **W24. Curve and surface mathematics — Bézier/de Casteljau, B-splines, barycentric coordinates, and implicit surfaces.**
+- **W24. Curve and surface mathematics — Bézier/de Casteljau, B-splines, barycentric coordinates, and implicit surfaces — DONE** (`cd6c2eac0`).
   - Change: add the curve/surface half of the math graphics runs on, beside `ConvexHull`/`Delaunay`/W16.
     Bézier curves — a control polygon plus the Bernstein basis, evaluated by de Casteljau (a
     linear-interpolation recurrence), with the convex-hull property tying the curve to its control
