@@ -296,6 +296,10 @@ internal static class ReferenceDocuments
             .Append('\n');
         text.Append("the closed phase ledgers and loop decisions with their item ids and headings unchanged.")
             .Append('\n');
+        text.Append("An item id may have more than one entry: every bullet carrying it is indexed by file and")
+            .Append('\n');
+        text.Append("line, because a summary and a detailed record can both restate the same id.")
+            .Append('\n');
         text.Append("Repository-wide documentation map: [DOCUMENTS.md](DOCUMENTS.md).")
             .Append('\n').Append('\n');
 

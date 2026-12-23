@@ -136,6 +136,26 @@ public sealed class ReferenceDocumentsTests
     }
 
     [Fact]
+    public void WorklistReference_IndexesProgrammeItemIds()
+    {
+        var reference = Normalized(ReferenceDocuments.WorklistReference(TestRepository.Root()));
+
+        Assert.Contains("## Programme item index", reference, StringComparison.Ordinal);
+        Assert.Contains("- **P5.3** — ", reference, StringComparison.Ordinal);
+        Assert.Contains("An item id may have more than one entry", reference, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void WorklistReference_ListsEveryOccurrenceOfARepeatedItemId()
+    {
+        var reference = Normalized(ReferenceDocuments.WorklistReference(TestRepository.Root()));
+
+        Assert.True(
+            reference.Split("- **V1** — ", StringSplitOptions.None).Length - 1 >= 2,
+            "A repeated item id should have one index entry per occurrence.");
+    }
+
+    [Fact]
     public void WorklistReference_IndexesHistoricalItemIds()
     {
         var reference = Normalized(ReferenceDocuments.WorklistReference(TestRepository.Root()));
@@ -163,6 +183,7 @@ public sealed class ReferenceDocumentsTests
         Assert.Contains(sections, section => section.GetProperty("section").GetString() == "17.9"
             && section.GetProperty("path").GetString() == "ARCHITECTURE-RATIONALE.md");
         Assert.Contains(entry.GetProperty("activeItems").EnumerateArray(), item => item.GetProperty("id").GetString() == "L1");
+        Assert.Contains(entry.GetProperty("programmeItems").EnumerateArray(), item => item.GetProperty("id").GetString() == "P5.3");
         Assert.Contains(entry.GetProperty("historicalItems").EnumerateArray(), item => item.GetProperty("id").GetString() == "P0.1");
         Assert.Contains(entry.GetProperty("commands").EnumerateArray(), command => command.GetProperty("command").GetString() == ReferenceDocuments.RefreshCommand);
         Assert.Contains(entry.GetProperty("routes").EnumerateArray(), route => route.GetProperty("topic").GetString() == "a rule, law or invariant");

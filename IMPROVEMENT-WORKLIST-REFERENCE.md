@@ -7,12 +7,14 @@ The active ledger, detailed programme records and closed history are kept apart:
 [IMPROVEMENT-WORKLIST-PROGRAM.md](IMPROVEMENT-WORKLIST-PROGRAM.md) keeps detailed specifications 
 and decision records, and [IMPROVEMENT-WORKLIST-HISTORY.md](IMPROVEMENT-WORKLIST-HISTORY.md) keeps 
 the closed phase ledgers and loop decisions with their item ids and headings unchanged.
+An item id may have more than one entry: every bullet carrying it is indexed by file and
+line, because a summary and a detailed record can both restate the same id.
 Repository-wide documentation map: [DOCUMENTS.md](DOCUMENTS.md).
 
 ## Documents
 
 - [IMPROVEMENT-WORKLIST.md](IMPROVEMENT-WORKLIST.md) — Active ledger: open work, owner queue, open programmes and recorded objectives (2772 lines).
-- [IMPROVEMENT-WORKLIST-PROGRAM.md](IMPROVEMENT-WORKLIST-PROGRAM.md) — Programme records: detailed programme specifications and decision records (4424 lines).
+- [IMPROVEMENT-WORKLIST-PROGRAM.md](IMPROVEMENT-WORKLIST-PROGRAM.md) — Programme records: detailed programme specifications and decision records (4444 lines).
 - [IMPROVEMENT-WORKLIST-HISTORY.md](IMPROVEMENT-WORKLIST-HISTORY.md) — History: closed phase ledgers and loop decisions (20780 lines).
 
 ## Active worklist
@@ -229,7 +231,7 @@ Repository-wide documentation map: [DOCUMENTS.md](DOCUMENTS.md).
 - [Program T: sequences as rooted functional graphs (2026-12-21)](IMPROVEMENT-WORKLIST-PROGRAM.md#program-t-sequences-as-rooted-functional-graphs-2026-12-21) (line 2653)
 - [Program U: the algebraic and categorical lattice (2026-12-22)](IMPROVEMENT-WORKLIST-PROGRAM.md#program-u-the-algebraic-and-categorical-lattice-2026-12-22) (line 2754)
 - [Program V: the layout's real primitives — contract, witness, interpretation, computation (2026-12-22)](IMPROVEMENT-WORKLIST-PROGRAM.md#program-v-the-layouts-real-primitives--contract-witness-interpretation-computation-2026-12-22) (line 3603)
-- [Program W: the unentered algorithm families — flow and matching, probabilistic structures, persistence, approximation, online (2026-12-22)](IMPROVEMENT-WORKLIST-PROGRAM.md#program-w-the-unentered-algorithm-families--flow-and-matching-probabilistic-structures-persistence-approximation-online-2026-12-22) (line 3954)
+- [Program W: the unentered algorithm families — flow and matching, probabilistic structures, persistence, approximation, online (2026-12-22)](IMPROVEMENT-WORKLIST-PROGRAM.md#program-w-the-unentered-algorithm-families--flow-and-matching-probabilistic-structures-persistence-approximation-online-2026-12-22) (line 3974)
 
 ## Programme item index
 
@@ -353,30 +355,30 @@ Repository-wide documentation map: [DOCUMENTS.md](DOCUMENTS.md).
 - **V2** — The mathematics contract/engine boundary — ruled (owner, 2026-12-22): the hybrid. (line 3674)
 - **V3** — Generalize the layout guards to state the rule. (line 3698)
 - **V4** — Execute the boundary: the structural tree. (line 3710)
-- **W1** — Max-flow, min-cut and matching. (line 3970)
-- **W2** — Probabilistic membership, cardinality, frequency and quantiles. (line 3987)
-- **W3** — Persistent, structural-sharing structures. (line 4005)
-- **W4** — Approximation and combinatorial optimization. (line 4017)
-- **W5** — Online algorithms and competitive analysis. (line 4032)
-- **W6** — The classic structure gaps. (line 4046)
-- **W7** — The classic algorithm gaps. (line 4062)
-- **W8** — Small sharp additions. (line 4074)
-- **W9** — The shortest-path and spanning-tree strategy surfaces. (line 4093)
-- **W10** — Allocation and storage primitives — buddy allocator, segregated free lists, slot map. (line 4113)
-- **W11** — Deferred pending an owner decision — the concurrency wing and cache eviction. (line 4129)
-- **W12** — Deferred pending an owner decision — the numerical-analysis wing. (line 4144)
-- **W13** — Symbolic logic — terms, unification, term rewriting, and SAT solving. (line 4160)
-- **W14** — Mechanisms: derived state — deterministic replay and change propagation. (line 4179)
-- **W15** — Storage-engine fundamentals: the log, the LSM tree, and columnar component storage. (line 4198)
-- **W16** — Convex collision geometry — GJK, EPA, MPR, and sweep-and-prune. (line 4219)
-- **W17** — Reclamation: mark-sweep, reference counting, and generational collection. (line 4237)
-- **W18** — Bioinformatics structures: the Burrows–Wheeler transform and FM-index, and de Bruijn assembly. (line 4256)
-- **W19** — Information-theory engines: Huffman, arithmetic coding, and LZW. (line 4275)
-- **W20** — Compilers and OS: SSA/dominators, dataflow, disk scheduling, and deadlock detection. (line 4301)
-- **W21** — Networking: consistent hashing, CRC, CIDR addressing, and sliding-window protocols. (line 4323)
-- **W22** — Databases: join algorithms, MVCC, serializability, and join ordering. (line 4344)
-- **W23** — Data engineering: external merge sort, columnar encodings, stream windowing, and roaring bitmaps. (line 4364)
-- **W24** — Curve and surface mathematics — Bézier/de Casteljau, B-splines, barycentric coordinates, and implicit surfaces. (line 4386)
+- **W1** — Max-flow, min-cut and matching. (line 3990)
+- **W2** — Probabilistic membership, cardinality, frequency and quantiles. (line 4007)
+- **W3** — Persistent, structural-sharing structures. (line 4025)
+- **W4** — Approximation and combinatorial optimization. (line 4037)
+- **W5** — Online algorithms and competitive analysis. (line 4052)
+- **W6** — The classic structure gaps. (line 4066)
+- **W7** — The classic algorithm gaps. (line 4082)
+- **W8** — Small sharp additions. (line 4094)
+- **W9** — The shortest-path and spanning-tree strategy surfaces. (line 4113)
+- **W10** — Allocation and storage primitives — buddy allocator, segregated free lists, slot map. (line 4133)
+- **W11** — Deferred pending an owner decision — the concurrency wing and cache eviction. (line 4149)
+- **W12** — Deferred pending an owner decision — the numerical-analysis wing. (line 4164)
+- **W13** — Symbolic logic — terms, unification, term rewriting, and SAT solving. (line 4180)
+- **W14** — Mechanisms: derived state — deterministic replay and change propagation. (line 4199)
+- **W15** — Storage-engine fundamentals: the log, the LSM tree, and columnar component storage. (line 4218)
+- **W16** — Convex collision geometry — GJK, EPA, MPR, and sweep-and-prune. (line 4239)
+- **W17** — Reclamation: mark-sweep, reference counting, and generational collection. (line 4257)
+- **W18** — Bioinformatics structures: the Burrows–Wheeler transform and FM-index, and de Bruijn assembly. (line 4276)
+- **W19** — Information-theory engines: Huffman, arithmetic coding, and LZW. (line 4295)
+- **W20** — Compilers and OS: SSA/dominators, dataflow, disk scheduling, and deadlock detection. (line 4321)
+- **W21** — Networking: consistent hashing, CRC, CIDR addressing, and sliding-window protocols. (line 4343)
+- **W22** — Databases: join algorithms, MVCC, serializability, and join ordering. (line 4364)
+- **W23** — Data engineering: external merge sort, columnar encodings, stream windowing, and roaring bitmaps. (line 4384)
+- **W24** — Curve and surface mathematics — Bézier/de Casteljau, B-splines, barycentric coordinates, and implicit surfaces. (line 4406)
 
 ## Closed history
 
