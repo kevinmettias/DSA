@@ -177,6 +177,11 @@
                            "source":  "Formal languages — the syntactic monoid, closure properties, the pumping lemmas, and decidability",
                            "status":  "implemented",
                            "notes":  "Recorded objective mapped by the field-coverage inventory."
+                       },
+                       {
+                           "source":  "Control and communication residue",
+                           "status":  "implemented",
+                           "notes":  "Added BPSK/QPSK/square-QAM modulation and BPSK AWGN error probability; BCH(15,7,5), LDPC bit-flipping and turbo BCJR codes; transfer functions, state-space controllability/observability, Bode/Nyquist/root-locus and a 1D Kalman filter with tests."
                        }
                    ],
     "fields":  [
@@ -235,9 +240,13 @@
                        "status":  "implemented",
                        "evidence":  [
                                         "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/InformationTheory.cs",
-                                        "DSAExperimentation.Tests/Domain/Mathematics/Algebra/LinearCode/InformationTheoryTests.cs"
+                                        "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/Modulation.cs",
+                                        "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/AdvancedCodes.cs",
+                                        "DSAExperimentation.Tests/Domain/Mathematics/Algebra/LinearCode/InformationTheoryTests.cs",
+                                        "DSAExperimentation.Tests/Domain/Mathematics/Algebra/LinearCode/ModulationTests.cs",
+                                        "DSAExperimentation.Tests/Domain/Mathematics/Algebra/LinearCode/AdvancedCodesTests.cs"
                                     ],
-                       "notes":  "Entropy, mutual information, DPI, BSC/BEC capacity, rate-distortion."
+                       "notes":  "Entropy, mutual information, DPI, BSC/BEC capacity, rate-distortion, BPSK/QPSK/QAM modulation and BCH/LDPC/turbo codes."
                    },
                    {
                        "id":  "physics",
@@ -380,11 +389,13 @@
                        "status":  "implemented",
                        "evidence":  [
                                         "DSAExperimentation/Domain/Computing/Circuits/AnalogCircuits.cs",
+                                        "DSAExperimentation/Domain/Mathematics/Algebra/Representations/ControlSystems.cs",
                                         "DSAExperimentation/Domain/Science/Engineering/EngineeringFacts.cs",
                                         "DSAExperimentation.Tests/Domain/Computing/Circuits/CircuitTests.cs",
+                                        "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/ControlSystemsTests.cs",
                                         "DSAExperimentation.Tests/Domain/Science/Engineering/EngineeringTests.cs"
                                     ],
-                       "notes":  "Nodal analysis, Mobius/Smith chart, symmetrical components, transfer matrices and AC series-RLC impedance."
+                       "notes":  "Nodal analysis, Mobius/Smith chart, symmetrical components, transfer matrices, AC series-RLC impedance and classical transfer-function/state-space/Kalman control analysis."
                    },
                    {
                        "id":  "mechanical_engineering",
@@ -658,7 +669,82 @@
                                  "notes":  "Tight-binding, Bloch band, Ising partition, Chern number and crystallography."
                              }
                          ],
+    "secondaryCandidates":  [
+                                {
+                                    "id":  "context_free_parsing",
+                                    "status":  "implemented",
+                                    "evidence":  [
+                                                     "DSAExperimentation/Algorithms/Automata/ContextFreeParsing.cs",
+                                                     "DSAExperimentation.Tests/Algorithms/Automata/ContextFreeParsingTests.cs"
+                                                 ],
+                                    "notes":  "CYK and Earley parsers for context-free grammars."
+                                },
+                                {
+                                    "id":  "graph_coloring_and_register_allocation",
+                                    "status":  "implemented",
+                                    "evidence":  [
+                                                     "DSAExperimentation/Algorithms/Graphs/Coloring/GraphColoring.cs",
+                                                     "DSAExperimentation.Tests/Algorithms/Graphs/Coloring/GraphColoringTests.cs"
+                                                 ],
+                                    "notes":  "Greedy colouring and Chaitin-style simplify/select register allocation."
+                                },
+                                {
+                                    "id":  "forward_error_correction",
+                                    "status":  "implemented",
+                                    "evidence":  [
+                                                     "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/ReedSolomon.cs",
+                                                     "DSAExperimentation.Tests/Domain/Mathematics/Algebra/LinearCode/ReedSolomonTests.cs"
+                                                 ],
+                                    "notes":  "Six-symbol Reed-Solomon code over F_7 correcting one error."
+                                },
+                                {
+                                    "id":  "branch_prediction",
+                                    "status":  "implemented",
+                                    "evidence":  [
+                                                     "DSAExperimentation/Domain/Computing/Prediction/BranchPredictors.cs",
+                                                     "DSAExperimentation.Tests/Domain/Computing/Prediction/BranchPredictorsTests.cs"
+                                                 ],
+                                    "notes":  "Two-bit saturating, gshare, perceptron and tournament predictors."
+                                },
+                                {
+                                    "id":  "byte_pair_tokenization",
+                                    "status":  "implemented",
+                                    "evidence":  [
+                                                     "DSAExperimentation/Algorithms/Sequences/Text/BytePairEncoding.cs",
+                                                     "DSAExperimentation.Tests/Algorithms/Sequences/Text/BytePairEncodingTests.cs"
+                                                 ],
+                                    "notes":  "Iterative frequent-pair merge training and encoding."
+                                },
+                                {
+                                    "id":  "expression_evaluation_strategies",
+                                    "status":  "implemented",
+                                    "evidence":  [
+                                                     "DSAExperimentation/Algorithms/Languages/ExpressionEvaluator.cs",
+                                                     "DSAExperimentation.Tests/Algorithms/Languages/ExpressionEvaluatorTests.cs"
+                                                 ],
+                                    "notes":  "Tree-walk evaluator and compiled stack-machine bytecode agreeing on shared trees."
+                                },
+                                {
+                                    "id":  "content_addressed_storage",
+                                    "status":  "implemented",
+                                    "evidence":  [
+                                                     "DSAExperimentation/Mechanisms/Storage/ContentAddressedStore.cs",
+                                                     "DSAExperimentation.Tests/Mechanisms/Storage/ContentAddressedStoreTests.cs"
+                                                 ],
+                                    "notes":  "SHA-256 content-addressed in-memory blob store with integrity verification."
+                                }
+                            ],
     "missedGapsAudit":  [
+                            {
+                                "gap":  "control and communication residue (modulation, advanced codes, transfer functions, state-space, frequency-domain analysis, Kalman filter)",
+                                "why":  "Earlier inventory passes treated communication as covered by source coding, channel capacity and Hamming/Reed-Solomon, and control as covered by the PID/Lyapunov laws in VariationalCalculus, without a subfield checklist for modulation, advanced codes or the control-analysis stack. The newly recorded objective was not present during those loop stops; the dynamic recorded-objective mapping guard only caught it once recorded.",
+                                "correction":  "Implemented modulation (BPSK/QPSK/square QAM), advanced codes (BCH, LDPC, turbo BCJR), and control analysis (transfer functions, state-space controllability/observability, Bode/Nyquist/root-locus, 1D Kalman filter) with tests."
+                            },
+                            {
+                                "gap":  "non-itemized Program W secondary candidates (context-free parsing, register allocation, forward error correction, branch prediction, tokenization, expression evaluation, content-addressed storage)",
+                                "why":  "Program W recorded these only as secondary candidate notes rather than itemized worklist objectives, so the objective loop and the field-coverage guard never required a disposition for them; earlier loop stops checked what was itemized and the 32-field taxonomy and did not audit the candidate note list.",
+                                "correction":  "Implemented each candidate with tests and added a secondaryCandidates section to FIELD-COVERAGE.json with evidence and a FieldCoverageTests guard."
+                            },
                             {
                                 "gap":  "special_relativity, optics, standard-model content and extended GR/QM models",
                                 "why":  "The coverage inventory tracked physics as one implemented field, so thin subfields were hidden under the field-level status. Earlier loop stops also treated recorded survey notes and generic structural reductions as field coverage instead of checking the physics subfield list; green tests only verified the witnesses that existed.",

@@ -106,6 +106,44 @@ public sealed class FieldCoverageTests
     }
 
     [Fact]
+    public void SecondaryCandidates_AreDispositionedWithExistingEvidence()
+    {
+        var root = RepositoryFiles.Root();
+        var document = Json(root).RootElement;
+        var candidates = document.GetProperty("secondaryCandidates").EnumerateArray().ToList();
+        Assert.NotEmpty(candidates);
+
+        var ids = candidates.Select(item => item.GetProperty("id").GetString() ?? string.Empty).ToList();
+        Assert.Equal(ids.Count, ids.Distinct(StringComparer.Ordinal).Count());
+
+        foreach (var candidate in candidates)
+        {
+            var id = candidate.GetProperty("id").GetString();
+            var status = candidate.GetProperty("status").GetString() ?? string.Empty;
+            Assert.Contains(status, FieldStatuses);
+            var evidence = candidate.GetProperty("evidence").EnumerateArray()
+                .Select(item => item.GetString())
+                .Where(path => !string.IsNullOrWhiteSpace(path))
+                .Select(path => path!)
+                .ToList();
+            Assert.NotEmpty(evidence);
+            foreach (var path in evidence)
+            {
+                Assert.True(
+                    File.Exists(Path.Combine(root, path)) || Directory.Exists(Path.Combine(root, path)),
+                    $"{id}: secondary-candidate evidence does not exist: {path}");
+            }
+        }
+
+        var claim = document.GetProperty("claim").GetString();
+        if (claim == "complete")
+        {
+            Assert.All(candidates, candidate =>
+                Assert.Equal("implemented", candidate.GetProperty("status").GetString()));
+        }
+    }
+
+    [Fact]
     public void RequiredFields_AreAllInventoriedWithHonestEvidenceAndClaimConsistency()
     {
         var root = RepositoryFiles.Root();
