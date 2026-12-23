@@ -3919,6 +3919,12 @@ formal-concept lattice over Relation; finite model theory is Relation/model theo
 arithmetical hierarchy are Category/complexity witnesses. Each is a file named for its primary type beside the
 contract it witnesses or computes over — not a subject folder.
 
+**Refined (owner, 2026-12-23): a name stays when it is the name of the structure itself.** `TemporalLogic`,
+`DynamicLogic` or `DescriptionLogic` names a language with its operators or its decision procedure, which is the
+structure; `Finance`, `ModelTheory` or `BayesianEpistemology` names only the field the content came from, and goes.
+`ProgramVLayoutTests` holds file and top-level type names in the mathematics tree to this, with the kept names
+declared there.
+
 **V4 follow-up corrections — executable (owner, 2026-12-22).** The placement ruling's two real corrections, with
 the mechanism settled:
 

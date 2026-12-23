@@ -1572,25 +1572,25 @@
         },
         {
           "text": "Programme records",
-          "line": 255,
+          "line": 254,
           "anchor": "programme-records",
           "section": null
         },
         {
           "text": "Programme item index",
-          "line": 267,
+          "line": 266,
           "anchor": "programme-item-index",
           "section": null
         },
         {
           "text": "Closed history",
-          "line": 414,
+          "line": 413,
           "anchor": "closed-history",
           "section": null
         },
         {
           "text": "Closed item index",
-          "line": 429,
+          "line": 428,
           "anchor": "closed-item-index",
           "section": null
         }
@@ -1693,145 +1693,145 @@
         },
         {
           "text": "L12 continuous operation (owner, 2026-12-03)",
-          "line": 1088,
+          "line": 1086,
           "anchor": "l12-continuous-operation-owner-2026-12-03",
           "section": null
         },
         {
           "text": "L12 owner queue",
-          "line": 1119,
+          "line": 1117,
           "anchor": "l12-owner-queue",
           "section": null
         },
         {
           "text": "L12 recorded objectives (not yet specified or authorized)",
-          "line": 1680,
+          "line": 1678,
           "anchor": "l12-recorded-objectives-not-yet-specified-or-authorized",
           "section": null
         },
         {
           "text": "Testing",
-          "line": 2395,
+          "line": 2393,
           "anchor": "testing",
           "section": null
         },
         {
           "text": "The solution-tier waiver hid real gaps \u2014 FIXED",
-          "line": 2397,
+          "line": 2395,
           "anchor": "the-solution-tier-waiver-hid-real-gaps--fixed",
           "section": null
         },
         {
           "text": "P2 was half a rename job \u2014 DONE",
-          "line": 2430,
+          "line": 2428,
           "anchor": "p2-was-half-a-rename-job--done",
           "section": null
         },
         {
           "text": "The two test projects \u2014 DONE (\u0060b1939cc8\u0060)",
-          "line": 2439,
+          "line": 2437,
           "anchor": "the-two-test-projects--done-b1939cc8",
           "section": null
         },
         {
           "text": "Answer equality \u2014 DONE",
-          "line": 2444,
+          "line": 2442,
           "anchor": "answer-equality--done",
           "section": null
         },
         {
           "text": "List/tree builder copies \u2014 DONE",
-          "line": 2453,
+          "line": 2451,
           "anchor": "listtree-builder-copies--done",
           "section": null
         },
         {
           "text": "Redundant agreement theories \u2014 DONE (\u00605fdbd84c\u0060)",
-          "line": 2466,
+          "line": 2464,
           "anchor": "redundant-agreement-theories--done-5fdbd84c",
           "section": null
         },
         {
           "text": "Architecture tests \u2014 DONE (\u0060cd71ef9e\u0060)",
-          "line": 2471,
+          "line": 2469,
           "anchor": "architecture-tests--done-cd71ef9e",
           "section": null
         },
         {
           "text": "Benchmarking",
-          "line": 2481,
+          "line": 2479,
           "anchor": "benchmarking",
           "section": null
         },
         {
           "text": "Arms return the full answer \u2014 DONE",
-          "line": 2483,
+          "line": 2481,
           "anchor": "arms-return-the-full-answer--done",
           "section": null
         },
         {
           "text": "Measured code is tested code \u2014 DONE",
-          "line": 2516,
+          "line": 2514,
           "anchor": "measured-code-is-tested-code--done",
           "section": null
         },
         {
           "text": "Sizes that can show scaling \u2014 DONE where the problem leaves room",
-          "line": 2523,
+          "line": 2521,
           "anchor": "sizes-that-can-show-scaling--done-where-the-problem-leaves-room",
           "section": null
         },
         {
           "text": "Tiny examples and timed rebuilds \u2014 DONE",
-          "line": 2578,
+          "line": 2576,
           "anchor": "tiny-examples-and-timed-rebuilds--done",
           "section": null
         },
         {
           "text": "Every benchmark inside LeetCode\u0027s constraints \u2014 DONE",
-          "line": 2600,
+          "line": 2598,
           "anchor": "every-benchmark-inside-leetcodes-constraints--done",
           "section": null
         },
         {
           "text": "Shared generators \u2014 DONE",
-          "line": 2633,
+          "line": 2631,
           "anchor": "shared-generators--done",
           "section": null
         },
         {
           "text": "Registry harness \u2014 RETIRED (\u0060527a541d\u0060), resolving P1",
-          "line": 2642,
+          "line": 2640,
           "anchor": "registry-harness--retired-527a541d-resolving-p1",
           "section": null
         },
         {
           "text": "Categories \u2014 DONE (\u006067f48363\u0060)",
-          "line": 2648,
+          "line": 2646,
           "anchor": "categories--done-67f48363",
           "section": null
         },
         {
           "text": "Per-class boilerplate \u2014 DONE (\u0060da0c03f5\u0060)",
-          "line": 2653,
+          "line": 2651,
           "anchor": "per-class-boilerplate--done-da0c03f5",
           "section": null
         },
         {
           "text": "Found along the way",
-          "line": 2660,
+          "line": 2658,
           "anchor": "found-along-the-way",
           "section": null
         },
         {
           "text": "Earlier items",
-          "line": 2810,
+          "line": 2808,
           "anchor": "earlier-items",
           "section": null
         },
         {
           "text": "What is healthy",
-          "line": 2849,
+          "line": 2847,
           "anchor": "what-is-healthy",
           "section": null
         }
@@ -1892,7 +1892,7 @@
         },
         {
           "text": "Program W: the unentered algorithm families \u2014 flow and matching, probabilistic structures, persistence, approximation, online (2026-12-22)",
-          "line": 4012,
+          "line": 4018,
           "anchor": "program-w-the-unentered-algorithm-families--flow-and-matching-probabilistic-structures-persistence-approximation-online-2026-12-22",
           "section": null
         }
@@ -7029,34 +7029,28 @@
       "line": 1081
     },
     {
-      "id": "N134",
-      "label": "A layer\u0027s fact is supplied by its default provider, never re-implemented \u2014 provider inversion as a rule (requested 2026-12-23).",
-      "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 1083
-    },
-    {
       "id": "D15",
       "label": "\u2014 retire free mutation from the binary and rooted tree nodes?",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 1142
+      "line": 1140
     },
     {
       "id": "P2",
       "label": "8a\u0027s \u0060OutOfBounds\u0060 migration: 301 promise types, or one harness-applied bounds promise?",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 1167
+      "line": 1165
     },
     {
       "id": "P2",
       "label": "8b\u0027s \u0060NotOfDeclaredType\u0060 cases cannot be carried by a typed promise \u2014 drop them, or widen\r\n  the promise mechanism?",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 1184
+      "line": 1182
     },
     {
       "id": "D35",
       "label": "\u2014 how does a child-slot view over a dense value vertex state an empty slot, and may\r\n  \u0060IChildSlots\u0060 change?",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 1216
+      "line": 1214
     }
   ],
   "programmeItems": [
@@ -7754,145 +7748,145 @@
       "id": "W1",
       "label": "Max-flow, min-cut and matching \u2014 DONE",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 4028
+      "line": 4034
     },
     {
       "id": "W2",
       "label": "Probabilistic membership, cardinality, frequency and quantiles \u2014 partly done",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 4045
+      "line": 4051
     },
     {
       "id": "W3",
       "label": "Persistent, structural-sharing structures \u2014 partly done",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 4063
+      "line": 4069
     },
     {
       "id": "W4",
       "label": "Approximation and combinatorial optimization \u2014 DONE",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 4075
+      "line": 4081
     },
     {
       "id": "W5",
       "label": "Online algorithms and competitive analysis \u2014 partly done",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 4090
+      "line": 4096
     },
     {
       "id": "W6",
       "label": "The classic structure gaps \u2014 partly done",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 4104
+      "line": 4110
     },
     {
       "id": "W7",
       "label": "The classic algorithm gaps \u2014 partly done",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 4120
+      "line": 4126
     },
     {
       "id": "W8",
       "label": "Small sharp additions \u2014 DONE",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 4132
+      "line": 4138
     },
     {
       "id": "W9",
       "label": "The shortest-path and spanning-tree strategy surfaces \u2014 DONE",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 4151
+      "line": 4157
     },
     {
       "id": "W10",
       "label": "Allocation and storage primitives \u2014 buddy allocator, segregated free lists, slot map \u2014 DONE",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 4171
+      "line": 4177
     },
     {
       "id": "W11",
       "label": "Deferred pending an owner decision \u2014 the concurrency wing and cache eviction.",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 4187
+      "line": 4193
     },
     {
       "id": "W12",
       "label": "Deferred pending an owner decision \u2014 the numerical-analysis wing.",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 4202
+      "line": 4208
     },
     {
       "id": "W13",
       "label": "Symbolic logic \u2014 terms, unification, term rewriting, and SAT solving \u2014 partly done",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 4218
+      "line": 4224
     },
     {
       "id": "W14",
       "label": "Mechanisms: derived state \u2014 deterministic replay and change propagation \u2014 DONE",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 4237
+      "line": 4243
     },
     {
       "id": "W15",
       "label": "Storage-engine fundamentals: the log, the LSM tree, and columnar component storage \u2014 DONE",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 4256
+      "line": 4262
     },
     {
       "id": "W16",
       "label": "Convex collision geometry \u2014 GJK, EPA, MPR, and sweep-and-prune \u2014 partly done",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 4277
+      "line": 4283
     },
     {
       "id": "W17",
       "label": "Reclamation: mark-sweep, reference counting, and generational collection \u2014 partly done",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 4295
+      "line": 4301
     },
     {
       "id": "W18",
       "label": "Bioinformatics structures: the Burrows\u2013Wheeler transform and FM-index, and de Bruijn assembly \u2014 DONE",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 4314
+      "line": 4320
     },
     {
       "id": "W19",
       "label": "Information-theory engines: Huffman, arithmetic coding, and LZW \u2014 DONE",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 4333
+      "line": 4339
     },
     {
       "id": "W20",
       "label": "Compilers and OS: SSA/dominators, dataflow, disk scheduling, and deadlock detection \u2014 partly done",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 4359
+      "line": 4365
     },
     {
       "id": "W21",
       "label": "Networking: consistent hashing, CRC, CIDR addressing, and sliding-window protocols \u2014 partly done",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 4381
+      "line": 4387
     },
     {
       "id": "W22",
       "label": "Databases: join algorithms, MVCC, serializability, and join ordering \u2014 partly done",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 4402
+      "line": 4408
     },
     {
       "id": "W23",
       "label": "Data engineering: external merge sort, columnar encodings, stream windowing, and roaring bitmaps \u2014 partly done",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 4422
+      "line": 4428
     },
     {
       "id": "W24",
       "label": "Curve and surface mathematics \u2014 B\u00E9zier/de Casteljau, B-splines, barycentric coordinates, and implicit surfaces \u2014 DONE",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 4444
+      "line": 4450
     }
   ],
   "historicalItems": [

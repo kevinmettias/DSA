@@ -13,8 +13,8 @@ Repository-wide documentation map: [DOCUMENTS.md](DOCUMENTS.md).
 
 ## Documents
 
-- [IMPROVEMENT-WORKLIST.md](IMPROVEMENT-WORKLIST.md) — Active ledger: open work, owner queue, open programmes and recorded objectives (2863 lines).
-- [IMPROVEMENT-WORKLIST-PROGRAM.md](IMPROVEMENT-WORKLIST-PROGRAM.md) — Programme records: detailed programme specifications and decision records (4482 lines).
+- [IMPROVEMENT-WORKLIST.md](IMPROVEMENT-WORKLIST.md) — Active ledger: open work, owner queue, open programmes and recorded objectives (2861 lines).
+- [IMPROVEMENT-WORKLIST-PROGRAM.md](IMPROVEMENT-WORKLIST-PROGRAM.md) — Programme records: detailed programme specifications and decision records (4488 lines).
 - [IMPROVEMENT-WORKLIST-HISTORY.md](IMPROVEMENT-WORKLIST-HISTORY.md) — History: closed phase ledgers and loop decisions (20780 lines).
 
 ## Active worklist
@@ -34,30 +34,30 @@ Repository-wide documentation map: [DOCUMENTS.md](DOCUMENTS.md).
 - [Program V: the layout's real primitives — contract, witness, interpretation, computation (2026-12-22)](IMPROVEMENT-WORKLIST.md#program-v-the-layouts-real-primitives--contract-witness-interpretation-computation-2026-12-22) (line 478)
 - [Program W: the unentered algorithm families — flow and matching, probabilistic structures, persistence, approximation, online (2026-12-22)](IMPROVEMENT-WORKLIST.md#program-w-the-unentered-algorithm-families--flow-and-matching-probabilistic-structures-persistence-approximation-online-2026-12-22) (line 483)
 - [Nomos tooling issues, for Nomos's own track (recorded 2026-12-08)](IMPROVEMENT-WORKLIST.md#nomos-tooling-issues-for-nomoss-own-track-recorded-2026-12-08) (line 486)
-- [L12 continuous operation (owner, 2026-12-03)](IMPROVEMENT-WORKLIST.md#l12-continuous-operation-owner-2026-12-03) (line 1088)
-- [L12 owner queue](IMPROVEMENT-WORKLIST.md#l12-owner-queue) (line 1119)
-- [L12 recorded objectives (not yet specified or authorized)](IMPROVEMENT-WORKLIST.md#l12-recorded-objectives-not-yet-specified-or-authorized) (line 1680)
-- [Testing](IMPROVEMENT-WORKLIST.md#testing) (line 2395)
-- [The solution-tier waiver hid real gaps — FIXED](IMPROVEMENT-WORKLIST.md#the-solution-tier-waiver-hid-real-gaps--fixed) (line 2397)
-- [P2 was half a rename job — DONE](IMPROVEMENT-WORKLIST.md#p2-was-half-a-rename-job--done) (line 2430)
-- [The two test projects — DONE (`b1939cc8`)](IMPROVEMENT-WORKLIST.md#the-two-test-projects--done-b1939cc8) (line 2439)
-- [Answer equality — DONE](IMPROVEMENT-WORKLIST.md#answer-equality--done) (line 2444)
-- [List/tree builder copies — DONE](IMPROVEMENT-WORKLIST.md#listtree-builder-copies--done) (line 2453)
-- [Redundant agreement theories — DONE (`5fdbd84c`)](IMPROVEMENT-WORKLIST.md#redundant-agreement-theories--done-5fdbd84c) (line 2466)
-- [Architecture tests — DONE (`cd71ef9e`)](IMPROVEMENT-WORKLIST.md#architecture-tests--done-cd71ef9e) (line 2471)
-- [Benchmarking](IMPROVEMENT-WORKLIST.md#benchmarking) (line 2481)
-- [Arms return the full answer — DONE](IMPROVEMENT-WORKLIST.md#arms-return-the-full-answer--done) (line 2483)
-- [Measured code is tested code — DONE](IMPROVEMENT-WORKLIST.md#measured-code-is-tested-code--done) (line 2516)
-- [Sizes that can show scaling — DONE where the problem leaves room](IMPROVEMENT-WORKLIST.md#sizes-that-can-show-scaling--done-where-the-problem-leaves-room) (line 2523)
-- [Tiny examples and timed rebuilds — DONE](IMPROVEMENT-WORKLIST.md#tiny-examples-and-timed-rebuilds--done) (line 2578)
-- [Every benchmark inside LeetCode's constraints — DONE](IMPROVEMENT-WORKLIST.md#every-benchmark-inside-leetcodes-constraints--done) (line 2600)
-- [Shared generators — DONE](IMPROVEMENT-WORKLIST.md#shared-generators--done) (line 2633)
-- [Registry harness — RETIRED (`527a541d`), resolving P1](IMPROVEMENT-WORKLIST.md#registry-harness--retired-527a541d-resolving-p1) (line 2642)
-- [Categories — DONE (`67f48363`)](IMPROVEMENT-WORKLIST.md#categories--done-67f48363) (line 2648)
-- [Per-class boilerplate — DONE (`da0c03f5`)](IMPROVEMENT-WORKLIST.md#per-class-boilerplate--done-da0c03f5) (line 2653)
-- [Found along the way](IMPROVEMENT-WORKLIST.md#found-along-the-way) (line 2660)
-- [Earlier items](IMPROVEMENT-WORKLIST.md#earlier-items) (line 2810)
-- [What is healthy](IMPROVEMENT-WORKLIST.md#what-is-healthy) (line 2849)
+- [L12 continuous operation (owner, 2026-12-03)](IMPROVEMENT-WORKLIST.md#l12-continuous-operation-owner-2026-12-03) (line 1086)
+- [L12 owner queue](IMPROVEMENT-WORKLIST.md#l12-owner-queue) (line 1117)
+- [L12 recorded objectives (not yet specified or authorized)](IMPROVEMENT-WORKLIST.md#l12-recorded-objectives-not-yet-specified-or-authorized) (line 1678)
+- [Testing](IMPROVEMENT-WORKLIST.md#testing) (line 2393)
+- [The solution-tier waiver hid real gaps — FIXED](IMPROVEMENT-WORKLIST.md#the-solution-tier-waiver-hid-real-gaps--fixed) (line 2395)
+- [P2 was half a rename job — DONE](IMPROVEMENT-WORKLIST.md#p2-was-half-a-rename-job--done) (line 2428)
+- [The two test projects — DONE (`b1939cc8`)](IMPROVEMENT-WORKLIST.md#the-two-test-projects--done-b1939cc8) (line 2437)
+- [Answer equality — DONE](IMPROVEMENT-WORKLIST.md#answer-equality--done) (line 2442)
+- [List/tree builder copies — DONE](IMPROVEMENT-WORKLIST.md#listtree-builder-copies--done) (line 2451)
+- [Redundant agreement theories — DONE (`5fdbd84c`)](IMPROVEMENT-WORKLIST.md#redundant-agreement-theories--done-5fdbd84c) (line 2464)
+- [Architecture tests — DONE (`cd71ef9e`)](IMPROVEMENT-WORKLIST.md#architecture-tests--done-cd71ef9e) (line 2469)
+- [Benchmarking](IMPROVEMENT-WORKLIST.md#benchmarking) (line 2479)
+- [Arms return the full answer — DONE](IMPROVEMENT-WORKLIST.md#arms-return-the-full-answer--done) (line 2481)
+- [Measured code is tested code — DONE](IMPROVEMENT-WORKLIST.md#measured-code-is-tested-code--done) (line 2514)
+- [Sizes that can show scaling — DONE where the problem leaves room](IMPROVEMENT-WORKLIST.md#sizes-that-can-show-scaling--done-where-the-problem-leaves-room) (line 2521)
+- [Tiny examples and timed rebuilds — DONE](IMPROVEMENT-WORKLIST.md#tiny-examples-and-timed-rebuilds--done) (line 2576)
+- [Every benchmark inside LeetCode's constraints — DONE](IMPROVEMENT-WORKLIST.md#every-benchmark-inside-leetcodes-constraints--done) (line 2598)
+- [Shared generators — DONE](IMPROVEMENT-WORKLIST.md#shared-generators--done) (line 2631)
+- [Registry harness — RETIRED (`527a541d`), resolving P1](IMPROVEMENT-WORKLIST.md#registry-harness--retired-527a541d-resolving-p1) (line 2640)
+- [Categories — DONE (`67f48363`)](IMPROVEMENT-WORKLIST.md#categories--done-67f48363) (line 2646)
+- [Per-class boilerplate — DONE (`da0c03f5`)](IMPROVEMENT-WORKLIST.md#per-class-boilerplate--done-da0c03f5) (line 2651)
+- [Found along the way](IMPROVEMENT-WORKLIST.md#found-along-the-way) (line 2658)
+- [Earlier items](IMPROVEMENT-WORKLIST.md#earlier-items) (line 2808)
+- [What is healthy](IMPROVEMENT-WORKLIST.md#what-is-healthy) (line 2847)
 
 ## Active item index
 
@@ -244,13 +244,12 @@ Repository-wide documentation map: [DOCUMENTS.md](DOCUMENTS.md).
 - **N131** — A fact table's alternate access paths are derived indices over one store, never hand-maintained parallel collections (requested 2026-12-23). (line 1077)
 - **N132** — Near-duplicate methods collapse into one parameterized method, but only when the merge is lossless (requested 2026-12-23). (line 1079)
 - **N133** — A computation shared across fields is one structure with the fields as witnesses, not duplicated field-named code (requested 2026-12-23). (line 1081)
-- **N134** — A layer's fact is supplied by its default provider, never re-implemented — provider inversion as a rule (requested 2026-12-23). (line 1083)
-- **D15** — — retire free mutation from the binary and rooted tree nodes? (line 1142)
-- **P2** — 8a's `OutOfBounds` migration: 301 promise types, or one harness-applied bounds promise? (line 1167)
+- **D15** — — retire free mutation from the binary and rooted tree nodes? (line 1140)
+- **P2** — 8a's `OutOfBounds` migration: 301 promise types, or one harness-applied bounds promise? (line 1165)
 - **P2** — 8b's `NotOfDeclaredType` cases cannot be carried by a typed promise — drop them, or widen
-  the promise mechanism? (line 1184)
+  the promise mechanism? (line 1182)
 - **D35** — — how does a child-slot view over a dense value vertex state an empty slot, and may
-  `IChildSlots` change? (line 1216)
+  `IChildSlots` change? (line 1214)
 
 ## Programme records
 
@@ -262,7 +261,7 @@ Repository-wide documentation map: [DOCUMENTS.md](DOCUMENTS.md).
 - [Program T: sequences as rooted functional graphs (2026-12-21)](IMPROVEMENT-WORKLIST-PROGRAM.md#program-t-sequences-as-rooted-functional-graphs-2026-12-21) (line 2653)
 - [Program U: the algebraic and categorical lattice (2026-12-22)](IMPROVEMENT-WORKLIST-PROGRAM.md#program-u-the-algebraic-and-categorical-lattice-2026-12-22) (line 2754)
 - [Program V: the layout's real primitives — contract, witness, interpretation, computation (2026-12-22)](IMPROVEMENT-WORKLIST-PROGRAM.md#program-v-the-layouts-real-primitives--contract-witness-interpretation-computation-2026-12-22) (line 3603)
-- [Program W: the unentered algorithm families — flow and matching, probabilistic structures, persistence, approximation, online (2026-12-22)](IMPROVEMENT-WORKLIST-PROGRAM.md#program-w-the-unentered-algorithm-families--flow-and-matching-probabilistic-structures-persistence-approximation-online-2026-12-22) (line 4012)
+- [Program W: the unentered algorithm families — flow and matching, probabilistic structures, persistence, approximation, online (2026-12-22)](IMPROVEMENT-WORKLIST-PROGRAM.md#program-w-the-unentered-algorithm-families--flow-and-matching-probabilistic-structures-persistence-approximation-online-2026-12-22) (line 4018)
 
 ## Programme item index
 
@@ -386,30 +385,30 @@ Repository-wide documentation map: [DOCUMENTS.md](DOCUMENTS.md).
 - **V2** — The mathematics contract/engine boundary — ruled (owner, 2026-12-22): the hybrid. (line 3674)
 - **V3** — Generalize the layout guards to state the rule. (line 3698)
 - **V4** — Execute the boundary: the structural tree. (line 3710)
-- **W1** — Max-flow, min-cut and matching — DONE (line 4028)
-- **W2** — Probabilistic membership, cardinality, frequency and quantiles — partly done (line 4045)
-- **W3** — Persistent, structural-sharing structures — partly done (line 4063)
-- **W4** — Approximation and combinatorial optimization — DONE (line 4075)
-- **W5** — Online algorithms and competitive analysis — partly done (line 4090)
-- **W6** — The classic structure gaps — partly done (line 4104)
-- **W7** — The classic algorithm gaps — partly done (line 4120)
-- **W8** — Small sharp additions — DONE (line 4132)
-- **W9** — The shortest-path and spanning-tree strategy surfaces — DONE (line 4151)
-- **W10** — Allocation and storage primitives — buddy allocator, segregated free lists, slot map — DONE (line 4171)
-- **W11** — Deferred pending an owner decision — the concurrency wing and cache eviction. (line 4187)
-- **W12** — Deferred pending an owner decision — the numerical-analysis wing. (line 4202)
-- **W13** — Symbolic logic — terms, unification, term rewriting, and SAT solving — partly done (line 4218)
-- **W14** — Mechanisms: derived state — deterministic replay and change propagation — DONE (line 4237)
-- **W15** — Storage-engine fundamentals: the log, the LSM tree, and columnar component storage — DONE (line 4256)
-- **W16** — Convex collision geometry — GJK, EPA, MPR, and sweep-and-prune — partly done (line 4277)
-- **W17** — Reclamation: mark-sweep, reference counting, and generational collection — partly done (line 4295)
-- **W18** — Bioinformatics structures: the Burrows–Wheeler transform and FM-index, and de Bruijn assembly — DONE (line 4314)
-- **W19** — Information-theory engines: Huffman, arithmetic coding, and LZW — DONE (line 4333)
-- **W20** — Compilers and OS: SSA/dominators, dataflow, disk scheduling, and deadlock detection — partly done (line 4359)
-- **W21** — Networking: consistent hashing, CRC, CIDR addressing, and sliding-window protocols — partly done (line 4381)
-- **W22** — Databases: join algorithms, MVCC, serializability, and join ordering — partly done (line 4402)
-- **W23** — Data engineering: external merge sort, columnar encodings, stream windowing, and roaring bitmaps — partly done (line 4422)
-- **W24** — Curve and surface mathematics — Bézier/de Casteljau, B-splines, barycentric coordinates, and implicit surfaces — DONE (line 4444)
+- **W1** — Max-flow, min-cut and matching — DONE (line 4034)
+- **W2** — Probabilistic membership, cardinality, frequency and quantiles — partly done (line 4051)
+- **W3** — Persistent, structural-sharing structures — partly done (line 4069)
+- **W4** — Approximation and combinatorial optimization — DONE (line 4081)
+- **W5** — Online algorithms and competitive analysis — partly done (line 4096)
+- **W6** — The classic structure gaps — partly done (line 4110)
+- **W7** — The classic algorithm gaps — partly done (line 4126)
+- **W8** — Small sharp additions — DONE (line 4138)
+- **W9** — The shortest-path and spanning-tree strategy surfaces — DONE (line 4157)
+- **W10** — Allocation and storage primitives — buddy allocator, segregated free lists, slot map — DONE (line 4177)
+- **W11** — Deferred pending an owner decision — the concurrency wing and cache eviction. (line 4193)
+- **W12** — Deferred pending an owner decision — the numerical-analysis wing. (line 4208)
+- **W13** — Symbolic logic — terms, unification, term rewriting, and SAT solving — partly done (line 4224)
+- **W14** — Mechanisms: derived state — deterministic replay and change propagation — DONE (line 4243)
+- **W15** — Storage-engine fundamentals: the log, the LSM tree, and columnar component storage — DONE (line 4262)
+- **W16** — Convex collision geometry — GJK, EPA, MPR, and sweep-and-prune — partly done (line 4283)
+- **W17** — Reclamation: mark-sweep, reference counting, and generational collection — partly done (line 4301)
+- **W18** — Bioinformatics structures: the Burrows–Wheeler transform and FM-index, and de Bruijn assembly — DONE (line 4320)
+- **W19** — Information-theory engines: Huffman, arithmetic coding, and LZW — DONE (line 4339)
+- **W20** — Compilers and OS: SSA/dominators, dataflow, disk scheduling, and deadlock detection — partly done (line 4365)
+- **W21** — Networking: consistent hashing, CRC, CIDR addressing, and sliding-window protocols — partly done (line 4387)
+- **W22** — Databases: join algorithms, MVCC, serializability, and join ordering — partly done (line 4408)
+- **W23** — Data engineering: external merge sort, columnar encodings, stream windowing, and roaring bitmaps — partly done (line 4428)
+- **W24** — Curve and surface mathematics — Bézier/de Casteljau, B-splines, barycentric coordinates, and implicit surfaces — DONE (line 4450)
 
 ## Closed history
 

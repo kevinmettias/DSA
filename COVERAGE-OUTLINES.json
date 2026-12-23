@@ -59,9 +59,9 @@
           ],
           "symbol": "ExpectedUtility",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Measure/FinanceAndDecisionTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Measure/ExpectedUtilityTests.cs"
           ],
-          "testSymbol": "FinanceAndDecisionTests"
+          "testSymbol": "ExpectedUtilityTests"
         },
         {
           "id": "category_type_and_logic",
@@ -73,9 +73,9 @@
           ],
           "symbol": "PushdownTransition",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Category/AutomataTheoryTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Category/PushdownAutomatonTests.cs"
           ],
-          "testSymbol": "AutomataTheoryTests"
+          "testSymbol": "PushdownAutomatonTests"
         },
         {
           "id": "continuous_real_and_functional_analysis",
@@ -136,14 +136,15 @@
           "status": "covered",
           "notes": "Hilbert axioms K/S and natural deduction are checked by tests.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Category/HilbertLogic.cs",
+            "DSAExperimentation/Domain/Mathematics/Category/PropositionalFormula.cs",
+            "DSAExperimentation/Domain/Mathematics/Category/HilbertSystem.cs",
             "DSAExperimentation/Domain/Mathematics/Category/NaturalDeduction.cs"
           ],
           "symbol": "PropositionalFormula",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Category/HilbertLogicTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Category/HilbertSystemTests.cs"
           ],
-          "testSymbol": "HilbertLogicTests"
+          "testSymbol": "HilbertSystemTests"
         },
         {
           "id": "substructural_modal_and_agm",
@@ -152,7 +153,9 @@
           "notes": "Finite Kripke/modal, deontic, doxastic, dynamic, counterfactual, default, temporal, substructural/provability and AGM witnesses are implemented and tested; general modal completeness is tracked under general_modal_completeness.",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Category/StructuralRules.cs",
-            "DSAExperimentation/Domain/Mathematics/Relation/Provability/ProvabilityLogic.cs"
+            "DSAExperimentation/Domain/Mathematics/Relation/Provability/GlDecision.cs",
+            "DSAExperimentation/Domain/Mathematics/Relation/Provability/ModalFormula.cs",
+            "DSAExperimentation/Domain/Mathematics/Relation/Provability/ProvabilityTheorems.cs"
           ],
           "symbol": "StructuralRules",
           "tests": [
@@ -196,13 +199,35 @@
           "status": "covered",
           "notes": "Finite witnesses exist for Belnap paraconsistent, deontic/doxastic, dynamic, counterfactual/conditional, default, infinitary, free, spatial/topological, Lukasiewicz fuzzy, temporal and independence-friendly logics; proof calculi/completeness are tracked under philosophical_logic_proof_theories.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Relation/BelnapValue.cs"
+            "DSAExperimentation/Domain/Mathematics/Relation/BelnapLogic.cs",
+            "DSAExperimentation/Domain/Mathematics/Relation/DeonticLogic.cs",
+            "DSAExperimentation/Domain/Mathematics/Relation/DoxasticLogic.cs",
+            "DSAExperimentation/Domain/Mathematics/Relation/DynamicLogic.cs",
+            "DSAExperimentation/Domain/Mathematics/Relation/CounterfactualLogic.cs",
+            "DSAExperimentation/Domain/Mathematics/Relation/DefaultLogic.cs",
+            "DSAExperimentation/Domain/Mathematics/Relation/InfinitaryLogic.cs",
+            "DSAExperimentation/Domain/Mathematics/Relation/FreeLogic.cs",
+            "DSAExperimentation/Domain/Mathematics/Relation/TemporalLogic.cs",
+            "DSAExperimentation/Domain/Mathematics/Relation/IndependenceFriendlyLogic.cs",
+            "DSAExperimentation/Domain/Mathematics/Topology/FiniteTopology.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Fuzzy/LukasiewiczConnectives.cs"
           ],
-          "symbol": "ParaconsistentLogic",
+          "symbol": "BelnapLogic",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Relation/BelnapValueTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Relation/BelnapLogicTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Relation/DeonticLogicTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Relation/DoxasticLogicTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Relation/DynamicLogicTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Relation/CounterfactualLogicTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Relation/DefaultLogicTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Relation/InfinitaryLogicTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Relation/FreeLogicTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Relation/TemporalLogicTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Relation/IndependenceFriendlyLogicTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Topology/FiniteTopologyTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Fuzzy/LukasiewiczConnectivesTests.cs"
           ],
-          "testSymbol": "BelnapValueTests"
+          "testSymbol": "BelnapLogicTests"
         },
         {
           "id": "substructural_linear_affine_relevance_logics",
@@ -238,13 +263,16 @@
           "status": "witnessed",
           "notes": "Finite implication-sequent proof checking and cut elimination are implemented and tested; general proof nets, cut-elimination normalization and monoidal-category completeness remain deferred.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Relation/ProofTheory.cs"
+            "DSAExperimentation/Domain/Mathematics/Relation/ProofChecker.cs",
+            "DSAExperimentation/Domain/Mathematics/Relation/ImplicationProofSystem.cs",
+            "DSAExperimentation/Domain/Mathematics/Relation/ProofNode.cs",
+            "DSAExperimentation/Domain/Mathematics/Relation/Sequent.cs"
           ],
           "symbol": "ProofChecker",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Relation/ProofTheoryLawTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Relation/ProofCheckerTests.cs"
           ],
-          "testSymbol": "ProofTheoryLawTests"
+          "testSymbol": "ProofCheckerTests"
         },
         {
           "id": "philosophical_logic_proof_theories",
@@ -252,13 +280,14 @@
           "status": "witnessed",
           "notes": "Finite Hilbert K/S proof checking and semantic witnesses for philosophical logics are implemented and tested; full proof calculi, completeness and model theory for each logic remain deferred.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Category/HilbertLogic.cs"
+            "DSAExperimentation/Domain/Mathematics/Category/HilbertSystem.cs",
+            "DSAExperimentation/Domain/Mathematics/Category/PropositionalFormula.cs"
           ],
           "symbol": "HilbertSystem",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Category/HilbertLogicTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Category/HilbertSystemTests.cs"
           ],
-          "testSymbol": "HilbertLogicTests"
+          "testSymbol": "HilbertSystemTests"
         }
       ]
     },
@@ -271,14 +300,23 @@
           "status": "covered",
           "notes": "Pushdown/Buchi/weighted automata and language closure are implemented with tests.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Category/AutomataTheory.cs",
+            "DSAExperimentation/Domain/Mathematics/Category/PushdownAutomaton.cs",
+            "DSAExperimentation/Domain/Mathematics/Category/BuchiAutomaton.cs",
+            "DSAExperimentation/Domain/Mathematics/Category/WeightedAutomaton.cs",
+            "DSAExperimentation/Domain/Mathematics/Category/TreeAutomaton.cs",
+            "DSAExperimentation/Domain/Mathematics/Category/ChomskyClass.cs",
+            "DSAExperimentation/Domain/Mathematics/Category/FormalLanguageFacts.cs",
             "DSAExperimentation/Domain/Mathematics/Category/RegularLanguageClosure.cs"
           ],
           "symbol": "PushdownTransition",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Category/AutomataTheoryTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Category/PushdownAutomatonTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Category/TreeAutomatonTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Category/ChomskyClassTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Category/BuchiAutomatonTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Category/WeightedAutomatonTests.cs"
           ],
-          "testSymbol": "AutomataTheoryTests"
+          "testSymbol": "PushdownAutomatonTests"
         },
         {
           "id": "computability_and_recursion_theory",
@@ -286,14 +324,19 @@
           "status": "covered",
           "notes": "Finite recursion-theory witnesses and laws are implemented.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Category/RecursionTheory.cs",
+            "DSAExperimentation/Domain/Mathematics/Category/ArithmeticalClass.cs",
+            "DSAExperimentation/Domain/Mathematics/Category/TuringDegree.cs",
+            "DSAExperimentation/Domain/Mathematics/Category/OracleDecisionTree.cs",
+            "DSAExperimentation/Domain/Mathematics/Category/UndecidabilityTheorems.cs",
             "DSAExperimentation/Domain/Mathematics/Category/KolmogorovComplexity.cs"
           ],
           "symbol": "ArithmeticalKind",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Category/RecursionTheoryTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Category/ArithmeticalClassTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Category/TuringDegreeTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Category/OracleDecisionTreeTests.cs"
           ],
-          "testSymbol": "RecursionTheoryTests"
+          "testSymbol": "ArithmeticalClassTests"
         },
         {
           "id": "complexity_and_interactive_proofs",
@@ -347,13 +390,18 @@
           "status": "covered",
           "notes": "FormalLanguageFacts.IsPumpable provides the finite regular pumping-property witness and is tested; context-free and general pumping proofs are tracked under context_free_pumping_lemma_proofs.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Category/AutomataTheory.cs"
+            "DSAExperimentation/Domain/Mathematics/Category/FormalLanguageFacts.cs",
+            "DSAExperimentation/Domain/Mathematics/Category/PushdownAutomaton.cs",
+            "DSAExperimentation/Domain/Mathematics/Category/BuchiAutomaton.cs",
+            "DSAExperimentation/Domain/Mathematics/Category/WeightedAutomaton.cs",
+            "DSAExperimentation/Domain/Mathematics/Category/TreeAutomaton.cs",
+            "DSAExperimentation/Domain/Mathematics/Category/ChomskyClass.cs"
           ],
           "symbol": "FormalLanguageFacts",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Category/FormalLanguagesTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Category/FormalLanguageFactsTests.cs"
           ],
-          "testSymbol": "FormalLanguagesTests"
+          "testSymbol": "FormalLanguageFactsTests"
         },
         {
           "id": "general_undecidability_proofs",
@@ -399,9 +447,9 @@
           ],
           "symbol": "Concentration",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Measure/ProbabilityAndStatisticsTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Measure/ConcentrationTests.cs"
           ],
-          "testSymbol": "ProbabilityAndStatisticsTests"
+          "testSymbol": "ConcentrationTests"
         },
         {
           "id": "estimation_and_hypothesis_testing",
@@ -409,14 +457,16 @@
           "status": "covered",
           "notes": "Finite statistical inference and testing witnesses are implemented.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Measure/MathematicalStatistics.cs",
+            "DSAExperimentation/Domain/Mathematics/Measure/NeymanPearson.cs",
+            "DSAExperimentation/Domain/Mathematics/Measure/LeastSquares.cs",
             "DSAExperimentation/Domain/Mathematics/Measure/StatisticalInference.cs"
           ],
           "symbol": "NeymanPearson",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Measure/ProbabilityAndStatisticsTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Measure/NeymanPearsonTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Measure/LeastSquaresTests.cs"
           ],
-          "testSymbol": "ProbabilityAndStatisticsTests"
+          "testSymbol": "NeymanPearsonTests"
         },
         {
           "id": "stochastic_processes_and_markov_chains",
@@ -428,9 +478,9 @@
           ],
           "symbol": "ExpectedUtility",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Measure/FinanceAndDecisionTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Measure/ExpectedUtilityTests.cs"
           ],
-          "testSymbol": "FinanceAndDecisionTests"
+          "testSymbol": "ExpectedUtilityTests"
         },
         {
           "id": "multivariate_and_high_dimensional_statistics",
@@ -438,13 +488,13 @@
           "status": "witnessed",
           "notes": "Finite sample covariance, multivariate OLS normal equations and 2D leading principal component are implemented and tested; high-dimensional/asymptotic statistics remain deferred.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Measure/MultivariateStatistics.cs"
+            "DSAExperimentation/Domain/Mathematics/Measure/SecondMomentEstimators.cs"
           ],
-          "symbol": "MultivariateStatistics",
+          "symbol": "SecondMomentEstimators",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Measure/MultivariateStatisticsTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Measure/SecondMomentEstimatorsTests.cs"
           ],
-          "testSymbol": "MultivariateStatisticsTests"
+          "testSymbol": "SecondMomentEstimatorsTests"
         },
         {
           "id": "monte_carlo_and_mcmc",
@@ -473,14 +523,14 @@
           "status": "covered",
           "notes": "Entropy, mutual information and DPI witnesses are implemented.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/InformationTheory.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/InformationMeasures.cs",
             "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/ShannonEntropy.cs"
           ],
-          "symbol": "InformationTheory",
+          "symbol": "InformationMeasures",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/LinearCode/InformationTheoryTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/LinearCode/InformationMeasuresTests.cs"
           ],
-          "testSymbol": "InformationTheoryTests"
+          "testSymbol": "InformationMeasuresTests"
         },
         {
           "id": "channel_capacity_and_rate_distortion",
@@ -488,14 +538,15 @@
           "status": "covered",
           "notes": "BSC/BEC/AWGN capacities and binary rate-distortion are implemented.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/InformationTheory.cs",
-            "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/CommunicationTheory.cs"
+            "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/InformationMeasures.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/CommunicationChannels.cs"
           ],
-          "symbol": "InformationTheory",
+          "symbol": "InformationMeasures",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/LinearCode/InformationTheoryTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/LinearCode/InformationMeasuresTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/LinearCode/CommunicationChannelsTests.cs"
           ],
-          "testSymbol": "InformationTheoryTests"
+          "testSymbol": "InformationMeasuresTests"
         },
         {
           "id": "channel_models_modulation_and_codes",
@@ -503,7 +554,11 @@
           "status": "witnessed",
           "notes": "Finite BSC/BEC/AWGN, QAM/PSK, Hamming/RS/BCH/LDPC/turbo witnesses are implemented; large-block codes remain finite models.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/CommunicationTheory.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/CommunicationChannels.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/MatchedFilter.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/Detection.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/WalshCodes.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/Ofdm.cs",
             "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/Modulation.cs",
             "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/AdvancedCodes.cs",
             "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/HammingCode.cs",
@@ -511,9 +566,13 @@
           ],
           "symbol": "CommunicationChannels",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/LinearCode/CommunicationTheoryTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/LinearCode/CommunicationChannelsTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/LinearCode/MatchedFilterTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/LinearCode/DetectionTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/LinearCode/WalshCodesTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/LinearCode/OfdmTests.cs"
           ],
-          "testSymbol": "CommunicationTheoryTests"
+          "testSymbol": "CommunicationChannelsTests"
         },
         {
           "id": "matched_filter_detection_and_multiple_access",
@@ -521,14 +580,21 @@
           "status": "covered",
           "notes": "Correlation detector, ML/MAP/NP rules, Walsh CDMA and OFDM are implemented.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/CommunicationTheory.cs",
-            "DSAExperimentation/Domain/Mathematics/Measure/MathematicalStatistics.cs"
+            "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/MatchedFilter.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/Detection.cs",
+            "DSAExperimentation/Domain/Mathematics/Measure/NeymanPearson.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/WalshCodes.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/Ofdm.cs"
           ],
-          "symbol": "CommunicationChannels",
+          "symbol": "MatchedFilter",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/LinearCode/CommunicationTheoryTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/LinearCode/MatchedFilterTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/LinearCode/DetectionTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Measure/NeymanPearsonTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/LinearCode/WalshCodesTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/LinearCode/OfdmTests.cs"
           ],
-          "testSymbol": "CommunicationTheoryTests"
+          "testSymbol": "MatchedFilterTests"
         },
         {
           "id": "network_information_theory",
@@ -585,13 +651,14 @@
           "status": "witnessed",
           "notes": "Finite U(1) gauge/field-tensor witnesses exist; full Maxwell dynamics is not.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/FundamentalPhysics.cs"
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/U1FieldStrength.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/U1Connection.cs"
           ],
-          "symbol": "StaticSphereSpacetimeMetric",
+          "symbol": "U1FieldStrength",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/FundamentalPhysicsTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/U1FieldStrengthTests.cs"
           ],
-          "testSymbol": "FundamentalPhysicsTests"
+          "testSymbol": "U1FieldStrengthTests"
         },
         {
           "id": "special_and_general_relativity",
@@ -599,15 +666,21 @@
           "status": "witnessed",
           "notes": "Lorentz, Schwarzschild, redshift and interval models exist; numerical GR is deferred.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/SpecialRelativity.cs",
-            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/GeneralRelativityModels.cs",
-            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/FundamentalPhysics.cs"
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/LorentzTransformation.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/SchwarzschildGeometry.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/StaticSphereSpacetimeMetric.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/MinkowskiMetric.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/SpacetimeLaws.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/U1Connection.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/U1FieldStrength.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/StandardModel.cs"
           ],
-          "symbol": "SpecialRelativity",
+          "symbol": "LorentzTransformation",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/ModernPhysicsTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/LorentzTransformationTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/SchwarzschildGeometryTests.cs"
           ],
-          "testSymbol": "ModernPhysicsTests"
+          "testSymbol": "LorentzTransformationTests"
         },
         {
           "id": "quantum_mechanics",
@@ -652,7 +725,11 @@
           "notes": "Finite particle-content, charge-anomaly, tight-binding/Ising/Chern witnesses exist; continuum QFT is not.",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Algebra/Representations/StandardModelContent.cs",
-            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/SolidStatePhysics.cs"
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/TightBinding.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/BlochBand.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/IsingModel.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/ChernNumber.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/Polarization.cs"
           ],
           "symbol": "StandardModelParticle",
           "tests": [
@@ -800,7 +877,11 @@
           "notes": "Bragg/plane-spacing and tight-binding/Ising/Chern witnesses exist; continuum materials modeling is deferred.",
           "evidence": [
             "DSAExperimentation/Domain/Science/Materials/Crystallography.cs",
-            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/SolidStatePhysics.cs"
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/TightBinding.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/BlochBand.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/IsingModel.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/ChernNumber.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/Polarization.cs"
           ],
           "symbol": "Crystallography",
           "tests": [
@@ -1472,14 +1553,22 @@
           "status": "covered",
           "notes": "Finite statistical learning theory is implemented with tests.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Measure/StatisticalLearning.cs",
+            "DSAExperimentation/Domain/Mathematics/Measure/VcDimension.cs",
+            "DSAExperimentation/Domain/Mathematics/Measure/SauerShelah.cs",
+            "DSAExperimentation/Domain/Mathematics/Measure/PacLearning.cs",
+            "DSAExperimentation/Domain/Mathematics/Measure/BiasVariance.cs",
+            "DSAExperimentation/Domain/Mathematics/Measure/RademacherComplexity.cs",
             "DSAExperimentation/Domain/Mathematics/Measure/ProbabilityLaws.cs"
           ],
           "symbol": "VcDimension",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Measure/StatisticalLearningTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Measure/VcDimensionTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Measure/SauerShelahTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Measure/PacLearningTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Measure/BiasVarianceTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Measure/RademacherComplexityTests.cs"
           ],
-          "testSymbol": "StatisticalLearningTests"
+          "testSymbol": "VcDimensionTests"
         },
         {
           "id": "kernels_and_optimization",
@@ -1512,14 +1601,19 @@
           "status": "covered",
           "notes": "Finite microeconomic theorems and witnesses are implemented.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Relation/Preference/Microeconomics.cs",
-            "DSAExperimentation/Domain/Mathematics/Relation/Preference/MicroeconomicTheorems.cs"
+            "DSAExperimentation/Domain/Mathematics/Relation/Preference/QuadraticProductionCost.cs",
+            "DSAExperimentation/Domain/Mathematics/Relation/Preference/ConsumerProducerOptima.cs",
+            "DSAExperimentation/Domain/Mathematics/Relation/Preference/SocialChoice.cs",
+            "DSAExperimentation/Domain/Mathematics/Relation/Preference/VickreyAuction.cs",
+            "DSAExperimentation/Domain/Mathematics/Relation/Preference/RevealedPreference.cs",
+            "DSAExperimentation/Domain/Mathematics/Relation/Preference/ParetoEfficiency.cs",
+            "DSAExperimentation/Domain/Mathematics/Relation/Preference/WelfareTheorems.cs"
           ],
           "symbol": "QuadraticProductionCost",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Relation/Preference/MicroeconomicsTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Relation/Preference/ConsumerProducerOptimaTests.cs"
           ],
-          "testSymbol": "MicroeconomicsTests"
+          "testSymbol": "ConsumerProducerOptimaTests"
         },
         {
           "id": "macroeconomic_models",
@@ -1527,13 +1621,18 @@
           "status": "covered",
           "notes": "Solow growth, OLG saving, Keynesian multiplier and macro/Bellman fixed-point witnesses are implemented and tested; numerical DSGE is the separate deferred item.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Relation/Preference/Macroeconomics.cs"
+            "DSAExperimentation/Domain/Mathematics/Relation/Preference/SolowModel.cs",
+            "DSAExperimentation/Domain/Mathematics/Relation/Preference/KeynesianMultiplier.cs",
+            "DSAExperimentation/Domain/Mathematics/Relation/Preference/OverlappingGenerations.cs",
+            "DSAExperimentation/Domain/Mathematics/Relation/Preference/IntertemporalTheorems.cs"
           ],
           "symbol": "SolowModel",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Relation/Preference/EconomicsTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Relation/Preference/SolowModelTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Relation/Preference/KeynesianMultiplierTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Relation/Preference/OverlappingGenerationsTests.cs"
           ],
-          "testSymbol": "EconomicsTests"
+          "testSymbol": "SolowModelTests"
         },
         {
           "id": "econometrics_and_dsge",
@@ -1541,13 +1640,13 @@
           "status": "witnessed",
           "notes": "Finite OLS regression, AR(1) steady-state and log-log elasticity are implemented and tested; DSGE numerical solution and calibrated macroeconomic estimation remain deferred.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Relation/Preference/EconometricsModels.cs"
+            "DSAExperimentation/Domain/Mathematics/Relation/Preference/RegressionEstimators.cs"
           ],
-          "symbol": "EconometricsModels",
+          "symbol": "RegressionEstimators",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Relation/Preference/EconometricsModelsTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Relation/Preference/RegressionEstimatorsTests.cs"
           ],
-          "testSymbol": "EconometricsModelsTests"
+          "testSymbol": "RegressionEstimatorsTests"
         },
         {
           "id": "arrow_social_choice_theorem",
@@ -1588,13 +1687,19 @@
           "status": "covered",
           "notes": "Time value, binomial pricing, FTAP/arbitrage and risk measures are implemented and tested; continuous-time stochastic finance is the separate deferred item.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Measure/Finance.cs"
+            "DSAExperimentation/Domain/Mathematics/Measure/TimeValue.cs",
+            "DSAExperimentation/Domain/Mathematics/Measure/BinomialOptionPricing.cs",
+            "DSAExperimentation/Domain/Mathematics/Measure/AssetPricing.cs",
+            "DSAExperimentation/Domain/Mathematics/Measure/RiskMeasures.cs"
           ],
           "symbol": "TimeValue",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Measure/FinanceAndDecisionTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Measure/TimeValueTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Measure/BinomialOptionPricingTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Measure/AssetPricingTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Measure/RiskMeasuresTests.cs"
           ],
-          "testSymbol": "FinanceAndDecisionTests"
+          "testSymbol": "TimeValueTests"
         },
         {
           "id": "continuous_time_and_stochastic_finance",
@@ -1602,13 +1707,13 @@
           "status": "witnessed",
           "notes": "Finite closed-form Black-Scholes call/put pricing and put-call parity are implemented and tested; stochastic-calculus derivations, PDE solvers and market calibration remain deferred.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Measure/Finance.cs"
+            "DSAExperimentation/Domain/Mathematics/Measure/BlackScholes.cs"
           ],
           "symbol": "BlackScholes",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Measure/BlackScholesAndMautTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Measure/BlackScholesTests.cs"
           ],
-          "testSymbol": "BlackScholesAndMautTests"
+          "testSymbol": "BlackScholesTests"
         }
       ]
     },
@@ -1683,13 +1788,13 @@
           "status": "covered",
           "notes": "Finite expected-utility/vNM witnesses are implemented and tested.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Measure/DecisionTheory.cs"
+            "DSAExperimentation/Domain/Mathematics/Measure/ExpectedUtility.cs"
           ],
           "symbol": "ExpectedUtility",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Measure/FinanceAndDecisionTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Measure/ExpectedUtilityTests.cs"
           ],
-          "testSymbol": "FinanceAndDecisionTests"
+          "testSymbol": "ExpectedUtilityTests"
         },
         {
           "id": "maximin_minimax_regret",
@@ -1697,13 +1802,13 @@
           "status": "covered",
           "notes": "Finite maximin and minimax-regret witnesses are implemented and tested.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Measure/DecisionTheory.cs"
+            "DSAExperimentation/Domain/Mathematics/Measure/UncertaintyDecision.cs"
           ],
-          "symbol": "ExpectedUtility",
+          "symbol": "UncertaintyDecision",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Measure/FinanceAndDecisionTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Measure/UncertaintyDecisionTests.cs"
           ],
-          "testSymbol": "FinanceAndDecisionTests"
+          "testSymbol": "UncertaintyDecisionTests"
         },
         {
           "id": "prospect_ambiguity_and_behavioural_decision",
@@ -1711,13 +1816,17 @@
           "status": "covered",
           "notes": "Finite prospect/Allais/Ellsberg behavioural witnesses are implemented and tested.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Measure/DecisionTheory.cs"
+            "DSAExperimentation/Domain/Mathematics/Measure/AllaisParadox.cs",
+            "DSAExperimentation/Domain/Mathematics/Measure/EllsbergParadox.cs",
+            "DSAExperimentation/Domain/Mathematics/Measure/ExpectedUtility.cs"
           ],
-          "symbol": "ExpectedUtility",
+          "symbol": "AllaisParadox",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Measure/FinanceAndDecisionTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Measure/AllaisParadoxTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Measure/EllsbergParadoxTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Measure/ExpectedUtilityTests.cs"
           ],
-          "testSymbol": "FinanceAndDecisionTests"
+          "testSymbol": "AllaisParadoxTests"
         },
         {
           "id": "multiattribute_and_normative_decision",
@@ -1725,13 +1834,13 @@
           "status": "witnessed",
           "notes": "Finite normalized weighted-sum scoring, Pareto dominance and Pareto-front extraction are implemented and tested; normative group-decision aggregation remains deferred.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Measure/Finance.cs"
+            "DSAExperimentation/Domain/Mathematics/Measure/MultiAttributeDecision.cs"
           ],
           "symbol": "MultiAttributeDecision",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Measure/BlackScholesAndMautTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Measure/MultiAttributeDecisionTests.cs"
           ],
-          "testSymbol": "BlackScholesAndMautTests"
+          "testSymbol": "MultiAttributeDecisionTests"
         }
       ]
     }
@@ -1893,13 +2002,13 @@
           "status": "witnessed",
           "notes": "Finite transition matrices and AWGN density/capacity exist; physical channel modeling is not.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/CommunicationTheory.cs"
+            "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/CommunicationChannels.cs"
           ],
           "symbol": "CommunicationChannels",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/LinearCode/CommunicationTheoryTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/LinearCode/CommunicationChannelsTests.cs"
           ],
-          "testSymbol": "CommunicationTheoryTests"
+          "testSymbol": "CommunicationChannelsTests"
         },
         {
           "id": "source_and_capacity",
@@ -1907,14 +2016,15 @@
           "status": "covered",
           "notes": "Entropy, mutual information/DPI, BSC/BEC/AWGN capacity and rate-distortion.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/InformationTheory.cs",
-            "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/CommunicationTheory.cs"
+            "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/InformationMeasures.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/CommunicationChannels.cs"
           ],
-          "symbol": "InformationTheory",
+          "symbol": "InformationMeasures",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/LinearCode/InformationTheoryTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/LinearCode/InformationMeasuresTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/LinearCode/CommunicationChannelsTests.cs"
           ],
-          "testSymbol": "InformationTheoryTests"
+          "testSymbol": "InformationMeasuresTests"
         },
         {
           "id": "modulation",
@@ -1952,14 +2062,17 @@
           "status": "covered",
           "notes": "Correlation detector, output SNR, ML/MAP and Neyman-Pearson rules.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/CommunicationTheory.cs",
-            "DSAExperimentation/Domain/Mathematics/Measure/MathematicalStatistics.cs"
+            "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/MatchedFilter.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/Detection.cs",
+            "DSAExperimentation/Domain/Mathematics/Measure/NeymanPearson.cs"
           ],
-          "symbol": "CommunicationChannels",
+          "symbol": "MatchedFilter",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/LinearCode/CommunicationTheoryTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/LinearCode/MatchedFilterTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/LinearCode/DetectionTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Measure/NeymanPearsonTests.cs"
           ],
-          "testSymbol": "CommunicationTheoryTests"
+          "testSymbol": "MatchedFilterTests"
         },
         {
           "id": "multiple_access",
@@ -1967,13 +2080,15 @@
           "status": "witnessed",
           "notes": "Sylvester Hadamard/Walsh CDMA and FFT OFDM finite witnesses; standards/multiuser capacity are not modeled.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/CommunicationTheory.cs"
+            "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/WalshCodes.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/Ofdm.cs"
           ],
-          "symbol": "CommunicationChannels",
+          "symbol": "WalshCodes",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/LinearCode/CommunicationTheoryTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/LinearCode/WalshCodesTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/LinearCode/OfdmTests.cs"
           ],
-          "testSymbol": "CommunicationTheoryTests"
+          "testSymbol": "WalshCodesTests"
         }
       ]
     },
@@ -2094,14 +2209,22 @@
           "status": "covered",
           "notes": "Finite combinatorial/PAC/concentration witnesses are implemented.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Measure/StatisticalLearning.cs",
+            "DSAExperimentation/Domain/Mathematics/Measure/VcDimension.cs",
+            "DSAExperimentation/Domain/Mathematics/Measure/SauerShelah.cs",
+            "DSAExperimentation/Domain/Mathematics/Measure/PacLearning.cs",
+            "DSAExperimentation/Domain/Mathematics/Measure/BiasVariance.cs",
+            "DSAExperimentation/Domain/Mathematics/Measure/RademacherComplexity.cs",
             "DSAExperimentation/Domain/Mathematics/Measure/ProbabilityLaws.cs"
           ],
           "symbol": "VcDimension",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Measure/StatisticalLearningTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Measure/VcDimensionTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Measure/SauerShelahTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Measure/PacLearningTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Measure/BiasVarianceTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Measure/RademacherComplexityTests.cs"
           ],
-          "testSymbol": "StatisticalLearningTests"
+          "testSymbol": "VcDimensionTests"
         },
         {
           "id": "mistake_bound_halving",
@@ -2868,15 +2991,19 @@
           "status": "covered",
           "notes": "Finite prior/likelihood conditionalization with normalization; Jeffrey conditioning and higher-order uncertainty are deferred.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Relation/BayesianEpistemology.cs",
+            "DSAExperimentation/Domain/Mathematics/Relation/BayesianConditioning.cs",
             "DSAExperimentation/Domain/Mathematics/Measure/ProbabilityLaws.cs"
           ],
-          "symbol": "BayesianEpistemology",
+          "symbol": "BayesianConditioning",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Relation/BayesianEpistemologyTests.cs",
-            "DSAExperimentation.Tests/Domain/Mathematics/Measure/ProbabilityAndStatisticsTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Relation/BayesianConditioningTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Measure/LeastSquaresTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Measure/ConcentrationTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Measure/LimitTheoremsTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Measure/BayesRuleTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Measure/NeymanPearsonTests.cs"
           ],
-          "testSymbol": "BayesianEpistemologyTests"
+          "testSymbol": "BayesianConditioningTests"
         },
         {
           "id": "confirmation_theory_and_science_epistemology",
@@ -2974,12 +3101,20 @@
           "notes": "Finite mistake-bound Halving, AdaBoost, UCB1 and VC/PAC concentration witnesses; general online/statistical learning theory is deferred to the learning_theory subject.",
           "evidence": [
             "DSAExperimentation/Algorithms/Online/LearningTheory.cs",
-            "DSAExperimentation/Domain/Mathematics/Measure/StatisticalLearning.cs"
+            "DSAExperimentation/Domain/Mathematics/Measure/VcDimension.cs",
+            "DSAExperimentation/Domain/Mathematics/Measure/SauerShelah.cs",
+            "DSAExperimentation/Domain/Mathematics/Measure/PacLearning.cs",
+            "DSAExperimentation/Domain/Mathematics/Measure/BiasVariance.cs",
+            "DSAExperimentation/Domain/Mathematics/Measure/RademacherComplexity.cs"
           ],
           "symbol": "HalvingLearner",
           "tests": [
             "DSAExperimentation.Tests/Algorithms/Online/LearningTheoryTests.cs",
-            "DSAExperimentation.Tests/Domain/Mathematics/Measure/StatisticalLearningTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Measure/VcDimensionTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Measure/SauerShelahTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Measure/PacLearningTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Measure/BiasVarianceTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Measure/RademacherComplexityTests.cs"
           ],
           "testSymbol": "LearningTheoryTests"
         },

@@ -51,20 +51,20 @@ public sealed class U55UpToHomotopyTests
     public void Morita_BimoduleAndSmallModuleCategoryEquivalenceWitness()
     {
         var bimodule = default(MatrixRingBimodule<Field2>);
-        var left = MoritaTheory.MatrixUnit<Field2>(2, 0, 1);
-        var right = MoritaTheory.MatrixUnit<Field2>(2, 1, 0);
+        var left = MoritaEquivalence.MatrixUnit<Field2>(2, 0, 1);
+        var right = MoritaEquivalence.MatrixUnit<Field2>(2, 1, 0);
         long[] vector = [1, 0];
 
-        var product = MoritaTheory.MultiplyMatrix<Field2>(left, right);
+        var product = MoritaEquivalence.MultiplyMatrix<Field2>(left, right);
         var actedByProduct = bimodule.LeftAct(product, vector);
         var actedSequentially = bimodule.LeftAct(left, bimodule.LeftAct(right, vector));
         Assert.Equal(actedByProduct, actedSequentially);
         Assert.Equal(bimodule.LeftAct(left, vector), bimodule.RightAct(bimodule.LeftAct(left, vector), 1));
         Assert.Equal(new long[] { 1, 0 }, bimodule.RightAct(vector, 1));
 
-        Assert.Equal(2, MoritaTheory.TensorWithBimoduleDimension(1));
-        Assert.Equal(1, MoritaTheory.HomInverseDimension(2));
-        Assert.True(MoritaTheory.EquivalentModuleCategoriesOnSmallExample<Field2>());
+        Assert.Equal(2, MoritaEquivalence.TensorWithBimoduleDimension(1));
+        Assert.Equal(1, MoritaEquivalence.HomInverseDimension(2));
+        Assert.True(MoritaEquivalence.EquivalentModuleCategoriesOnSmallExample<Field2>());
     }
 
     [Fact]

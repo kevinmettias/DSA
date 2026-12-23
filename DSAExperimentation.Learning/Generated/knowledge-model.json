@@ -33222,7 +33222,7 @@
       "source": "declaration: generic constraint"
     },
     {
-      "from": "DSAExperimentation.Domain.Mathematics.Category.MoritaTheory",
+      "from": "DSAExperimentation.Domain.Mathematics.Category.MoritaEquivalence",
       "kind": "requires",
       "to": "DSAExperimentation.Domain.Mathematics.Algebra.Modulus.IPrimeModulus",
       "evidence": "Declared",

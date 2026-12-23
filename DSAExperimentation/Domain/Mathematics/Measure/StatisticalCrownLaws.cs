@@ -149,7 +149,7 @@ public static class GaussMarkov
     {
         ArgumentNullException.ThrowIfNull(features);
         ArgumentNullException.ThrowIfNull(response);
-        var coefficients = MultivariateStatistics.OlsWithIntercept(features, response);
+        var coefficients = SecondMomentEstimators.OlsWithIntercept(features, response);
         var residuals = new double[response.Count];
         for (var sample = 0; sample < response.Count; sample++)
         {

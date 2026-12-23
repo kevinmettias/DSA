@@ -4698,7 +4698,7 @@ DSAExperimentation.Domain.Mathematics.Category.MonoidalCategoryAsBicategory`3	im
 DSAExperimentation.Domain.Mathematics.Category.MonoidalCategoryAsBicategory`3	requires	DSAExperimentation.Domain.Mathematics.Category.IMonoidalCategory`2	Declared	declaration: generic constraint
 DSAExperimentation.Domain.Mathematics.Category.MonoidalFunctorLaws	requires	DSAExperimentation.Domain.Mathematics.Category.IMonoidalCategory`2	Declared	declaration: generic constraint
 DSAExperimentation.Domain.Mathematics.Category.MonoidalFunctorLaws	requires	DSAExperimentation.Domain.Mathematics.Category.ISymmetricMonoidalFunctor`6	Declared	declaration: generic constraint
-DSAExperimentation.Domain.Mathematics.Category.MoritaTheory	requires	DSAExperimentation.Domain.Mathematics.Algebra.Modulus.IPrimeModulus	Declared	declaration: generic constraint
+DSAExperimentation.Domain.Mathematics.Category.MoritaEquivalence	requires	DSAExperimentation.Domain.Mathematics.Algebra.Modulus.IPrimeModulus	Declared	declaration: generic constraint
 DSAExperimentation.Domain.Mathematics.Category.NaturalNumberTwoCategory	implements	DSAExperimentation.Domain.Mathematics.Category.ITwoCategory`3	Declared	declaration: implemented interface
 DSAExperimentation.Domain.Mathematics.Category.NerveSimplicialSet	implements	DSAExperimentation.Domain.Mathematics.Category.ISimplicialSet	Declared	declaration: implemented interface
 DSAExperimentation.Domain.Mathematics.Category.OptionMonad`1	implements	DSAExperimentation.Domain.Mathematics.Category.IMonad`2	Declared	declaration: implemented interface

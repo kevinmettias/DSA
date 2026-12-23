@@ -575,13 +575,13 @@
           "status": "covered",
           "notes": "Worklist requirement matched globally to PacLearning and test StatisticalLearningTests.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Measure/StatisticalLearning.cs"
+            "DSAExperimentation/Domain/Mathematics/Measure/PacLearning.cs"
           ],
           "symbol": "PacLearning",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Measure/StatisticalLearningTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Measure/PacLearningTests.cs"
           ],
-          "testSymbol": "StatisticalLearningTests"
+          "testSymbol": "PacLearningTests"
         },
         {
           "id": "r043",
@@ -589,13 +589,13 @@
           "status": "covered",
           "notes": "Worklist requirement matched globally to SauerShelah and test StatisticalLearningTests.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Measure/StatisticalLearning.cs"
+            "DSAExperimentation/Domain/Mathematics/Measure/SauerShelah.cs"
           ],
           "symbol": "SauerShelah",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Measure/StatisticalLearningTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Measure/SauerShelahTests.cs"
           ],
-          "testSymbol": "StatisticalLearningTests"
+          "testSymbol": "SauerShelahTests"
         },
         {
           "id": "r044",
@@ -603,13 +603,13 @@
           "status": "covered",
           "notes": "Worklist requirement matched globally to BiasVariance and test StatisticalLearningTests.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Measure/StatisticalLearning.cs"
+            "DSAExperimentation/Domain/Mathematics/Measure/BiasVariance.cs"
           ],
           "symbol": "BiasVariance",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Measure/StatisticalLearningTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Measure/BiasVarianceTests.cs"
           ],
-          "testSymbol": "StatisticalLearningTests"
+          "testSymbol": "BiasVarianceTests"
         },
         {
           "id": "r045",
@@ -638,14 +638,22 @@
           "notes": "Worklist requirement mapped to subject/learning_theory/statistical_learning_bounds: Finite combinatorial/PAC/concentration witnesses are implemented.",
           "outlineRef": "subject/learning_theory/statistical_learning_bounds",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Measure/StatisticalLearning.cs",
+            "DSAExperimentation/Domain/Mathematics/Measure/VcDimension.cs",
+            "DSAExperimentation/Domain/Mathematics/Measure/SauerShelah.cs",
+            "DSAExperimentation/Domain/Mathematics/Measure/PacLearning.cs",
+            "DSAExperimentation/Domain/Mathematics/Measure/BiasVariance.cs",
+            "DSAExperimentation/Domain/Mathematics/Measure/RademacherComplexity.cs",
             "DSAExperimentation/Domain/Mathematics/Measure/ProbabilityLaws.cs"
           ],
           "symbol": "VcDimension",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Measure/StatisticalLearningTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Measure/VcDimensionTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Measure/SauerShelahTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Measure/PacLearningTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Measure/BiasVarianceTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Measure/RademacherComplexityTests.cs"
           ],
-          "testSymbol": "StatisticalLearningTests"
+          "testSymbol": "VcDimensionTests"
         },
         {
           "id": "r048",
@@ -654,14 +662,22 @@
           "notes": "Worklist requirement mapped to field/machine_learning/statistical_learning_theory: Finite statistical learning theory is implemented with tests.",
           "outlineRef": "field/machine_learning/statistical_learning_theory",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Measure/StatisticalLearning.cs",
+            "DSAExperimentation/Domain/Mathematics/Measure/VcDimension.cs",
+            "DSAExperimentation/Domain/Mathematics/Measure/SauerShelah.cs",
+            "DSAExperimentation/Domain/Mathematics/Measure/PacLearning.cs",
+            "DSAExperimentation/Domain/Mathematics/Measure/BiasVariance.cs",
+            "DSAExperimentation/Domain/Mathematics/Measure/RademacherComplexity.cs",
             "DSAExperimentation/Domain/Mathematics/Measure/ProbabilityLaws.cs"
           ],
           "symbol": "VcDimension",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Measure/StatisticalLearningTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Measure/VcDimensionTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Measure/SauerShelahTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Measure/PacLearningTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Measure/BiasVarianceTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Measure/RademacherComplexityTests.cs"
           ],
-          "testSymbol": "StatisticalLearningTests"
+          "testSymbol": "VcDimensionTests"
         },
         {
           "id": "r049",
@@ -670,14 +686,22 @@
           "notes": "Worklist requirement mapped to field/machine_learning/statistical_learning_theory: Finite statistical learning theory is implemented with tests.",
           "outlineRef": "field/machine_learning/statistical_learning_theory",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Measure/StatisticalLearning.cs",
+            "DSAExperimentation/Domain/Mathematics/Measure/VcDimension.cs",
+            "DSAExperimentation/Domain/Mathematics/Measure/SauerShelah.cs",
+            "DSAExperimentation/Domain/Mathematics/Measure/PacLearning.cs",
+            "DSAExperimentation/Domain/Mathematics/Measure/BiasVariance.cs",
+            "DSAExperimentation/Domain/Mathematics/Measure/RademacherComplexity.cs",
             "DSAExperimentation/Domain/Mathematics/Measure/ProbabilityLaws.cs"
           ],
           "symbol": "VcDimension",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Measure/StatisticalLearningTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Measure/VcDimensionTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Measure/SauerShelahTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Measure/PacLearningTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Measure/BiasVarianceTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Measure/RademacherComplexityTests.cs"
           ],
-          "testSymbol": "StatisticalLearningTests"
+          "testSymbol": "VcDimensionTests"
         },
         {
           "id": "r050",
@@ -832,9 +856,9 @@
           ],
           "symbol": "BayesRule",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Measure/ProbabilityAndStatisticsTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Measure/BayesRuleTests.cs"
           ],
-          "testSymbol": "ProbabilityAndStatisticsTests"
+          "testSymbol": "BayesRuleTests"
         },
         {
           "id": "r061",
@@ -1227,13 +1251,18 @@
           "notes": "Worklist requirement mapped to field/theoretical_computer_science/pumping_lemma_witness: FormalLanguageFacts.IsPumpable provides the finite regular pumping-property witness and is tested; context-free and general pumping proofs are tracked under context_free_pumping_lemma_proofs.",
           "outlineRef": "field/theoretical_computer_science/pumping_lemma_witness",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Category/AutomataTheory.cs"
+            "DSAExperimentation/Domain/Mathematics/Category/FormalLanguageFacts.cs",
+            "DSAExperimentation/Domain/Mathematics/Category/PushdownAutomaton.cs",
+            "DSAExperimentation/Domain/Mathematics/Category/BuchiAutomaton.cs",
+            "DSAExperimentation/Domain/Mathematics/Category/WeightedAutomaton.cs",
+            "DSAExperimentation/Domain/Mathematics/Category/TreeAutomaton.cs",
+            "DSAExperimentation/Domain/Mathematics/Category/ChomskyClass.cs"
           ],
           "symbol": "FormalLanguageFacts",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Category/FormalLanguagesTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Category/FormalLanguageFactsTests.cs"
           ],
-          "testSymbol": "FormalLanguagesTests"
+          "testSymbol": "FormalLanguageFactsTests"
         },
         {
           "id": "rec-resolved",
@@ -1261,13 +1290,35 @@
           "outlineRef": "field/logic/philosophical_logics",
           "notes": "Worklist requirement mapped to field/logic/philosophical_logics: Finite witnesses exist for Belnap paraconsistent, deontic/doxastic, dynamic, counterfactual/conditional, default, infinitary, free, spatial/topological, Lukasiewicz fuzzy, temporal and independence-friendly logics; proof calculi/completeness are tracked under philosophical_logic_proof_theories.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Relation/BelnapValue.cs"
+            "DSAExperimentation/Domain/Mathematics/Relation/BelnapLogic.cs",
+            "DSAExperimentation/Domain/Mathematics/Relation/DeonticLogic.cs",
+            "DSAExperimentation/Domain/Mathematics/Relation/DoxasticLogic.cs",
+            "DSAExperimentation/Domain/Mathematics/Relation/DynamicLogic.cs",
+            "DSAExperimentation/Domain/Mathematics/Relation/CounterfactualLogic.cs",
+            "DSAExperimentation/Domain/Mathematics/Relation/DefaultLogic.cs",
+            "DSAExperimentation/Domain/Mathematics/Relation/InfinitaryLogic.cs",
+            "DSAExperimentation/Domain/Mathematics/Relation/FreeLogic.cs",
+            "DSAExperimentation/Domain/Mathematics/Relation/TemporalLogic.cs",
+            "DSAExperimentation/Domain/Mathematics/Relation/IndependenceFriendlyLogic.cs",
+            "DSAExperimentation/Domain/Mathematics/Topology/FiniteTopology.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Fuzzy/LukasiewiczConnectives.cs"
           ],
-          "symbol": "ParaconsistentLogic",
+          "symbol": "BelnapLogic",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Relation/BelnapValueTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Relation/BelnapLogicTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Relation/DeonticLogicTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Relation/DoxasticLogicTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Relation/DynamicLogicTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Relation/CounterfactualLogicTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Relation/DefaultLogicTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Relation/InfinitaryLogicTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Relation/FreeLogicTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Relation/TemporalLogicTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Relation/IndependenceFriendlyLogicTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Topology/FiniteTopologyTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Fuzzy/LukasiewiczConnectivesTests.cs"
           ],
-          "testSymbol": "BelnapValueTests"
+          "testSymbol": "BelnapLogicTests"
         },
         {
           "id": "logic-audit",
@@ -1282,13 +1333,35 @@
           "outlineRef": "field/logic/philosophical_logics",
           "notes": "Resolution note: PhilosophicalLogics.cs and SubstructuralLogic.cs implement the named semantic/proof witnesses.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Relation/BelnapValue.cs"
+            "DSAExperimentation/Domain/Mathematics/Relation/BelnapLogic.cs",
+            "DSAExperimentation/Domain/Mathematics/Relation/DeonticLogic.cs",
+            "DSAExperimentation/Domain/Mathematics/Relation/DoxasticLogic.cs",
+            "DSAExperimentation/Domain/Mathematics/Relation/DynamicLogic.cs",
+            "DSAExperimentation/Domain/Mathematics/Relation/CounterfactualLogic.cs",
+            "DSAExperimentation/Domain/Mathematics/Relation/DefaultLogic.cs",
+            "DSAExperimentation/Domain/Mathematics/Relation/InfinitaryLogic.cs",
+            "DSAExperimentation/Domain/Mathematics/Relation/FreeLogic.cs",
+            "DSAExperimentation/Domain/Mathematics/Relation/TemporalLogic.cs",
+            "DSAExperimentation/Domain/Mathematics/Relation/IndependenceFriendlyLogic.cs",
+            "DSAExperimentation/Domain/Mathematics/Topology/FiniteTopology.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Fuzzy/LukasiewiczConnectives.cs"
           ],
-          "symbol": "ParaconsistentLogic",
+          "symbol": "BelnapLogic",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Relation/BelnapValueTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Relation/BelnapLogicTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Relation/DeonticLogicTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Relation/DoxasticLogicTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Relation/DynamicLogicTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Relation/CounterfactualLogicTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Relation/DefaultLogicTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Relation/InfinitaryLogicTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Relation/FreeLogicTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Relation/TemporalLogicTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Relation/IndependenceFriendlyLogicTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Topology/FiniteTopologyTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Fuzzy/LukasiewiczConnectivesTests.cs"
           ],
-          "testSymbol": "BelnapValueTests"
+          "testSymbol": "BelnapLogicTests"
         },
         {
           "id": "logic-tail",
@@ -1297,13 +1370,35 @@
           "outlineRef": "field/logic/philosophical_logics",
           "notes": "Fuzzy, default, ordered and IFL finite witnesses are covered by the philosophical/substructural items.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Relation/BelnapValue.cs"
+            "DSAExperimentation/Domain/Mathematics/Relation/BelnapLogic.cs",
+            "DSAExperimentation/Domain/Mathematics/Relation/DeonticLogic.cs",
+            "DSAExperimentation/Domain/Mathematics/Relation/DoxasticLogic.cs",
+            "DSAExperimentation/Domain/Mathematics/Relation/DynamicLogic.cs",
+            "DSAExperimentation/Domain/Mathematics/Relation/CounterfactualLogic.cs",
+            "DSAExperimentation/Domain/Mathematics/Relation/DefaultLogic.cs",
+            "DSAExperimentation/Domain/Mathematics/Relation/InfinitaryLogic.cs",
+            "DSAExperimentation/Domain/Mathematics/Relation/FreeLogic.cs",
+            "DSAExperimentation/Domain/Mathematics/Relation/TemporalLogic.cs",
+            "DSAExperimentation/Domain/Mathematics/Relation/IndependenceFriendlyLogic.cs",
+            "DSAExperimentation/Domain/Mathematics/Topology/FiniteTopology.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Fuzzy/LukasiewiczConnectives.cs"
           ],
-          "symbol": "ParaconsistentLogic",
+          "symbol": "BelnapLogic",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Relation/BelnapValueTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Relation/BelnapLogicTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Relation/DeonticLogicTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Relation/DoxasticLogicTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Relation/DynamicLogicTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Relation/CounterfactualLogicTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Relation/DefaultLogicTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Relation/InfinitaryLogicTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Relation/FreeLogicTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Relation/TemporalLogicTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Relation/IndependenceFriendlyLogicTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Topology/FiniteTopologyTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Fuzzy/LukasiewiczConnectivesTests.cs"
           ],
-          "testSymbol": "BelnapValueTests"
+          "testSymbol": "BelnapLogicTests"
         },
         {
           "id": "logic-u51",
@@ -1831,13 +1926,13 @@
           "status": "covered",
           "notes": "Worklist requirement matched globally to PacLearning and test StatisticalLearningTests.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Measure/StatisticalLearning.cs"
+            "DSAExperimentation/Domain/Mathematics/Measure/PacLearning.cs"
           ],
           "symbol": "PacLearning",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Measure/StatisticalLearningTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Measure/PacLearningTests.cs"
           ],
-          "testSymbol": "StatisticalLearningTests"
+          "testSymbol": "PacLearningTests"
         }
       ],
       "derivedStatus": "implemented"
@@ -2215,13 +2310,19 @@
           "notes": "Worklist requirement mapped to field/finance/time_value_binomial_and_risk: Time value, binomial pricing, FTAP/arbitrage and risk measures are implemented and tested; continuous-time stochastic finance is the separate deferred item.",
           "outlineRef": "field/finance/time_value_binomial_and_risk",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Measure/Finance.cs"
+            "DSAExperimentation/Domain/Mathematics/Measure/TimeValue.cs",
+            "DSAExperimentation/Domain/Mathematics/Measure/BinomialOptionPricing.cs",
+            "DSAExperimentation/Domain/Mathematics/Measure/AssetPricing.cs",
+            "DSAExperimentation/Domain/Mathematics/Measure/RiskMeasures.cs"
           ],
           "symbol": "TimeValue",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Measure/FinanceAndDecisionTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Measure/TimeValueTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Measure/BinomialOptionPricingTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Measure/AssetPricingTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Measure/RiskMeasuresTests.cs"
           ],
-          "testSymbol": "FinanceAndDecisionTests"
+          "testSymbol": "TimeValueTests"
         },
         {
           "id": "r164",
@@ -2278,7 +2379,7 @@
           "status": "covered",
           "notes": "Worklist requirement matched globally to ChernNumber and test ChernNumberTests.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/SolidStatePhysics.cs"
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/ChernNumber.cs"
           ],
           "symbol": "ChernNumber",
           "tests": [
@@ -2329,7 +2430,9 @@
           "outlineRef": "field/logic/substructural_modal_and_agm",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Category/StructuralRules.cs",
-            "DSAExperimentation/Domain/Mathematics/Relation/Provability/ProvabilityLogic.cs"
+            "DSAExperimentation/Domain/Mathematics/Relation/Provability/GlDecision.cs",
+            "DSAExperimentation/Domain/Mathematics/Relation/Provability/ModalFormula.cs",
+            "DSAExperimentation/Domain/Mathematics/Relation/Provability/ProvabilityTheorems.cs"
           ],
           "symbol": "StructuralRules",
           "tests": [
@@ -2349,13 +2452,13 @@
           "status": "covered",
           "notes": "Worklist requirement matched globally to IProof and test ProofTheoryLawTests.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Relation/ProofTheory.cs"
+            "DSAExperimentation/Domain/Mathematics/Relation/IProof.cs"
           ],
           "symbol": "IProof",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Relation/ProofTheoryLawTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Relation/ProofCheckerTests.cs"
           ],
-          "testSymbol": "ProofTheoryLawTests"
+          "testSymbol": "ProofCheckerTests"
         },
         {
           "id": "r174",
@@ -2382,7 +2485,9 @@
           "outlineRef": "field/logic/substructural_modal_and_agm",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Category/StructuralRules.cs",
-            "DSAExperimentation/Domain/Mathematics/Relation/Provability/ProvabilityLogic.cs"
+            "DSAExperimentation/Domain/Mathematics/Relation/Provability/GlDecision.cs",
+            "DSAExperimentation/Domain/Mathematics/Relation/Provability/ModalFormula.cs",
+            "DSAExperimentation/Domain/Mathematics/Relation/Provability/ProvabilityTheorems.cs"
           ],
           "symbol": "StructuralRules",
           "tests": [
@@ -2419,7 +2524,9 @@
           "outlineRef": "field/logic/substructural_modal_and_agm",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Category/StructuralRules.cs",
-            "DSAExperimentation/Domain/Mathematics/Relation/Provability/ProvabilityLogic.cs"
+            "DSAExperimentation/Domain/Mathematics/Relation/Provability/GlDecision.cs",
+            "DSAExperimentation/Domain/Mathematics/Relation/Provability/ModalFormula.cs",
+            "DSAExperimentation/Domain/Mathematics/Relation/Provability/ProvabilityTheorems.cs"
           ],
           "symbol": "StructuralRules",
           "tests": [
@@ -2464,7 +2571,9 @@
           "outlineRef": "field/logic/substructural_modal_and_agm",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Category/StructuralRules.cs",
-            "DSAExperimentation/Domain/Mathematics/Relation/Provability/ProvabilityLogic.cs"
+            "DSAExperimentation/Domain/Mathematics/Relation/Provability/GlDecision.cs",
+            "DSAExperimentation/Domain/Mathematics/Relation/Provability/ModalFormula.cs",
+            "DSAExperimentation/Domain/Mathematics/Relation/Provability/ProvabilityTheorems.cs"
           ],
           "symbol": "StructuralRules",
           "tests": [
@@ -2494,14 +2603,15 @@
           "notes": "Worklist requirement mapped to field/logic/propositional_proof_systems: Hilbert axioms K/S and natural deduction are checked by tests.",
           "outlineRef": "field/logic/propositional_proof_systems",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Category/HilbertLogic.cs",
+            "DSAExperimentation/Domain/Mathematics/Category/PropositionalFormula.cs",
+            "DSAExperimentation/Domain/Mathematics/Category/HilbertSystem.cs",
             "DSAExperimentation/Domain/Mathematics/Category/NaturalDeduction.cs"
           ],
           "symbol": "PropositionalFormula",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Category/HilbertLogicTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Category/HilbertSystemTests.cs"
           ],
-          "testSymbol": "HilbertLogicTests"
+          "testSymbol": "HilbertSystemTests"
         },
         {
           "id": "r184",
@@ -2609,14 +2719,15 @@
           "notes": "Worklist requirement mapped to field/logic/propositional_proof_systems: Hilbert axioms K/S and natural deduction are checked by tests.",
           "outlineRef": "field/logic/propositional_proof_systems",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Category/HilbertLogic.cs",
+            "DSAExperimentation/Domain/Mathematics/Category/PropositionalFormula.cs",
+            "DSAExperimentation/Domain/Mathematics/Category/HilbertSystem.cs",
             "DSAExperimentation/Domain/Mathematics/Category/NaturalDeduction.cs"
           ],
           "symbol": "PropositionalFormula",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Category/HilbertLogicTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Category/HilbertSystemTests.cs"
           ],
-          "testSymbol": "HilbertLogicTests"
+          "testSymbol": "HilbertSystemTests"
         },
         {
           "id": "r191",
@@ -2763,9 +2874,9 @@
           ],
           "symbol": "DependentTerm",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Category/TypeTheoryTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Category/DependentTypesTests.cs"
           ],
-          "testSymbol": "TypeTheoryTests"
+          "testSymbol": "DependentTypesTests"
         },
         {
           "id": "r200",
@@ -2773,13 +2884,13 @@
           "status": "covered",
           "notes": "Worklist requirement matched globally to LambdaCube and test TypeTheoryTests.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Category/TypeTheory.cs"
+            "DSAExperimentation/Domain/Mathematics/Category/LambdaCube.cs"
           ],
           "symbol": "LambdaCube",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Category/TypeTheoryTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Category/LambdaCubeTests.cs"
           ],
-          "testSymbol": "TypeTheoryTests"
+          "testSymbol": "LambdaCubeTests"
         },
         {
           "id": "r201",
@@ -2787,13 +2898,13 @@
           "status": "covered",
           "notes": "Worklist requirement matched globally to Parametricity and test TypeTheoryTests.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Category/TypeTheory.cs"
+            "DSAExperimentation/Domain/Mathematics/Category/Parametricity.cs"
           ],
           "symbol": "Parametricity",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Category/TypeTheoryTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Category/ParametricityTests.cs"
           ],
-          "testSymbol": "TypeTheoryTests"
+          "testSymbol": "ParametricityTests"
         },
         {
           "id": "r202",
@@ -2836,9 +2947,9 @@
           ],
           "symbol": "DependentTypeChecker",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Category/TypeTheoryTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Category/DependentTypesTests.cs"
           ],
-          "testSymbol": "TypeTheoryTests"
+          "testSymbol": "DependentTypesTests"
         },
         {
           "id": "r205",
@@ -2846,13 +2957,13 @@
           "status": "covered",
           "notes": "Worklist requirement matched globally to LambdaCube and test TypeTheoryTests.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Category/TypeTheory.cs"
+            "DSAExperimentation/Domain/Mathematics/Category/LambdaCube.cs"
           ],
           "symbol": "LambdaCube",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Category/TypeTheoryTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Category/LambdaCubeTests.cs"
           ],
-          "testSymbol": "TypeTheoryTests"
+          "testSymbol": "LambdaCubeTests"
         },
         {
           "id": "r206",
@@ -2874,13 +2985,13 @@
           "status": "covered",
           "notes": "Worklist requirement matched globally to HindleyMilner and test TypeTheoryTests.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Category/TypeTheory.cs"
+            "DSAExperimentation/Domain/Mathematics/Category/HindleyMilner.cs"
           ],
           "symbol": "HindleyMilner",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Category/TypeTheoryTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Category/HindleyMilnerTests.cs"
           ],
-          "testSymbol": "TypeTheoryTests"
+          "testSymbol": "HindleyMilnerTests"
         }
       ],
       "derivedStatus": "implemented"
@@ -2960,14 +3071,19 @@
           "notes": "Worklist requirement mapped to field/theoretical_computer_science/computability_and_recursion_theory: Finite recursion-theory witnesses and laws are implemented.",
           "outlineRef": "field/theoretical_computer_science/computability_and_recursion_theory",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Category/RecursionTheory.cs",
+            "DSAExperimentation/Domain/Mathematics/Category/ArithmeticalClass.cs",
+            "DSAExperimentation/Domain/Mathematics/Category/TuringDegree.cs",
+            "DSAExperimentation/Domain/Mathematics/Category/OracleDecisionTree.cs",
+            "DSAExperimentation/Domain/Mathematics/Category/UndecidabilityTheorems.cs",
             "DSAExperimentation/Domain/Mathematics/Category/KolmogorovComplexity.cs"
           ],
           "symbol": "ArithmeticalKind",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Category/RecursionTheoryTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Category/ArithmeticalClassTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Category/TuringDegreeTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Category/OracleDecisionTreeTests.cs"
           ],
-          "testSymbol": "RecursionTheoryTests"
+          "testSymbol": "ArithmeticalClassTests"
         },
         {
           "id": "r214",
@@ -3196,13 +3312,13 @@
           "status": "covered",
           "notes": "Worklist requirement matched globally to InformationTheory and test InformationTheoryTests.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/InformationTheory.cs"
+            "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/InformationMeasures.cs"
           ],
-          "symbol": "InformationTheory",
+          "symbol": "InformationMeasures",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/LinearCode/InformationTheoryTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/LinearCode/InformationMeasuresTests.cs"
           ],
-          "testSymbol": "InformationTheoryTests"
+          "testSymbol": "InformationMeasuresTests"
         },
         {
           "id": "r229",
@@ -3210,13 +3326,13 @@
           "status": "covered",
           "notes": "Verified against concrete source symbol InformationTheory and test InformationTheoryTests.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/InformationTheory.cs"
+            "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/InformationMeasures.cs"
           ],
-          "symbol": "InformationTheory",
+          "symbol": "InformationMeasures",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/LinearCode/InformationTheoryTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/LinearCode/InformationMeasuresTests.cs"
           ],
-          "testSymbol": "InformationTheoryTests"
+          "testSymbol": "InformationMeasuresTests"
         },
         {
           "id": "r230",
@@ -3238,13 +3354,13 @@
           "status": "covered",
           "notes": "Verified against concrete source symbol InformationTheory and test InformationTheoryTests.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/InformationTheory.cs"
+            "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/InformationMeasures.cs"
           ],
-          "symbol": "InformationTheory",
+          "symbol": "InformationMeasures",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/LinearCode/InformationTheoryTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/LinearCode/InformationMeasuresTests.cs"
           ],
-          "testSymbol": "InformationTheoryTests"
+          "testSymbol": "InformationMeasuresTests"
         },
         {
           "id": "r232",
@@ -3259,14 +3375,14 @@
           "notes": "Worklist requirement mapped to field/information_theory/entropy_and_mutual_information: Entropy, mutual information and DPI witnesses are implemented.",
           "outlineRef": "field/information_theory/entropy_and_mutual_information",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/InformationTheory.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/InformationMeasures.cs",
             "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/ShannonEntropy.cs"
           ],
-          "symbol": "InformationTheory",
+          "symbol": "InformationMeasures",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/LinearCode/InformationTheoryTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/LinearCode/InformationMeasuresTests.cs"
           ],
-          "testSymbol": "InformationTheoryTests"
+          "testSymbol": "InformationMeasuresTests"
         },
         {
           "id": "r234",
@@ -3275,14 +3391,14 @@
           "notes": "Worklist requirement mapped to field/information_theory/entropy_and_mutual_information: Entropy, mutual information and DPI witnesses are implemented.",
           "outlineRef": "field/information_theory/entropy_and_mutual_information",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/InformationTheory.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/InformationMeasures.cs",
             "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/ShannonEntropy.cs"
           ],
-          "symbol": "InformationTheory",
+          "symbol": "InformationMeasures",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/LinearCode/InformationTheoryTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/LinearCode/InformationMeasuresTests.cs"
           ],
-          "testSymbol": "InformationTheoryTests"
+          "testSymbol": "InformationMeasuresTests"
         },
         {
           "id": "r235",
@@ -3305,14 +3421,15 @@
           "notes": "Worklist requirement mapped to subject/communication/source_and_capacity: Entropy, mutual information/DPI, BSC/BEC/AWGN capacity and rate-distortion.",
           "outlineRef": "subject/communication/source_and_capacity",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/InformationTheory.cs",
-            "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/CommunicationTheory.cs"
+            "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/InformationMeasures.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/CommunicationChannels.cs"
           ],
-          "symbol": "InformationTheory",
+          "symbol": "InformationMeasures",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/LinearCode/InformationTheoryTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/LinearCode/InformationMeasuresTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/LinearCode/CommunicationChannelsTests.cs"
           ],
-          "testSymbol": "InformationTheoryTests"
+          "testSymbol": "InformationMeasuresTests"
         }
       ],
       "derivedStatus": "implemented"
@@ -3413,13 +3530,13 @@
           "status": "covered",
           "notes": "Worklist requirement matched globally to InformationTheory and test InformationTheoryTests.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/InformationTheory.cs"
+            "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/InformationMeasures.cs"
           ],
-          "symbol": "InformationTheory",
+          "symbol": "InformationMeasures",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/LinearCode/InformationTheoryTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/LinearCode/InformationMeasuresTests.cs"
           ],
-          "testSymbol": "InformationTheoryTests"
+          "testSymbol": "InformationMeasuresTests"
         },
         {
           "id": "r242",
@@ -3860,9 +3977,9 @@
           ],
           "symbol": "LimitTheorems",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Measure/ProbabilityAndStatisticsTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Measure/LimitTheoremsTests.cs"
           ],
-          "testSymbol": "ProbabilityAndStatisticsTests"
+          "testSymbol": "LimitTheoremsTests"
         },
         {
           "id": "r264",
@@ -3874,9 +3991,9 @@
           ],
           "symbol": "BayesRule",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Measure/ProbabilityAndStatisticsTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Measure/BayesRuleTests.cs"
           ],
-          "testSymbol": "ProbabilityAndStatisticsTests"
+          "testSymbol": "BayesRuleTests"
         },
         {
           "id": "r265",
@@ -3896,9 +4013,9 @@
           ],
           "symbol": "Concentration",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Measure/ProbabilityAndStatisticsTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Measure/ConcentrationTests.cs"
           ],
-          "testSymbol": "ProbabilityAndStatisticsTests"
+          "testSymbol": "ConcentrationTests"
         },
         {
           "id": "r267",
@@ -3912,9 +4029,9 @@
           ],
           "symbol": "Concentration",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Measure/ProbabilityAndStatisticsTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Measure/ConcentrationTests.cs"
           ],
-          "testSymbol": "ProbabilityAndStatisticsTests"
+          "testSymbol": "ConcentrationTests"
         },
         {
           "id": "r268",
@@ -3926,9 +4043,9 @@
           ],
           "symbol": "BayesRule",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Measure/ProbabilityAndStatisticsTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Measure/BayesRuleTests.cs"
           ],
-          "testSymbol": "ProbabilityAndStatisticsTests"
+          "testSymbol": "BayesRuleTests"
         }
       ],
       "derivedStatus": "implemented"
@@ -3958,14 +4075,16 @@
           "notes": "Worklist requirement mapped to field/statistics/estimation_and_hypothesis_testing: Finite statistical inference and testing witnesses are implemented.",
           "outlineRef": "field/statistics/estimation_and_hypothesis_testing",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Measure/MathematicalStatistics.cs",
+            "DSAExperimentation/Domain/Mathematics/Measure/NeymanPearson.cs",
+            "DSAExperimentation/Domain/Mathematics/Measure/LeastSquares.cs",
             "DSAExperimentation/Domain/Mathematics/Measure/StatisticalInference.cs"
           ],
           "symbol": "NeymanPearson",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Measure/ProbabilityAndStatisticsTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Measure/NeymanPearsonTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Measure/LeastSquaresTests.cs"
           ],
-          "testSymbol": "ProbabilityAndStatisticsTests"
+          "testSymbol": "NeymanPearsonTests"
         },
         {
           "id": "r271",
@@ -3974,14 +4093,16 @@
           "notes": "Worklist requirement mapped to field/statistics/estimation_and_hypothesis_testing: Finite statistical inference and testing witnesses are implemented.",
           "outlineRef": "field/statistics/estimation_and_hypothesis_testing",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Measure/MathematicalStatistics.cs",
+            "DSAExperimentation/Domain/Mathematics/Measure/NeymanPearson.cs",
+            "DSAExperimentation/Domain/Mathematics/Measure/LeastSquares.cs",
             "DSAExperimentation/Domain/Mathematics/Measure/StatisticalInference.cs"
           ],
           "symbol": "NeymanPearson",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Measure/ProbabilityAndStatisticsTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Measure/NeymanPearsonTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Measure/LeastSquaresTests.cs"
           ],
-          "testSymbol": "ProbabilityAndStatisticsTests"
+          "testSymbol": "NeymanPearsonTests"
         },
         {
           "id": "r272",
@@ -3989,13 +4110,13 @@
           "status": "covered",
           "notes": "Worklist requirement matched globally to LeastSquares and test ProbabilityAndStatisticsTests.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Measure/MathematicalStatistics.cs"
+            "DSAExperimentation/Domain/Mathematics/Measure/LeastSquares.cs"
           ],
           "symbol": "LeastSquares",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Measure/ProbabilityAndStatisticsTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Measure/LeastSquaresTests.cs"
           ],
-          "testSymbol": "ProbabilityAndStatisticsTests"
+          "testSymbol": "LeastSquaresTests"
         },
         {
           "id": "r273",
@@ -4024,14 +4145,16 @@
           "notes": "Worklist requirement mapped to field/statistics/estimation_and_hypothesis_testing: Finite statistical inference and testing witnesses are implemented.",
           "outlineRef": "field/statistics/estimation_and_hypothesis_testing",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Measure/MathematicalStatistics.cs",
+            "DSAExperimentation/Domain/Mathematics/Measure/NeymanPearson.cs",
+            "DSAExperimentation/Domain/Mathematics/Measure/LeastSquares.cs",
             "DSAExperimentation/Domain/Mathematics/Measure/StatisticalInference.cs"
           ],
           "symbol": "NeymanPearson",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Measure/ProbabilityAndStatisticsTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Measure/NeymanPearsonTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Measure/LeastSquaresTests.cs"
           ],
-          "testSymbol": "ProbabilityAndStatisticsTests"
+          "testSymbol": "NeymanPearsonTests"
         },
         {
           "id": "r276",
@@ -4040,14 +4163,16 @@
           "notes": "Worklist requirement mapped to field/statistics/estimation_and_hypothesis_testing: Finite statistical inference and testing witnesses are implemented.",
           "outlineRef": "field/statistics/estimation_and_hypothesis_testing",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Measure/MathematicalStatistics.cs",
+            "DSAExperimentation/Domain/Mathematics/Measure/NeymanPearson.cs",
+            "DSAExperimentation/Domain/Mathematics/Measure/LeastSquares.cs",
             "DSAExperimentation/Domain/Mathematics/Measure/StatisticalInference.cs"
           ],
           "symbol": "NeymanPearson",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Measure/ProbabilityAndStatisticsTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Measure/NeymanPearsonTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Measure/LeastSquaresTests.cs"
           ],
-          "testSymbol": "ProbabilityAndStatisticsTests"
+          "testSymbol": "NeymanPearsonTests"
         },
         {
           "id": "r277",
@@ -4092,14 +4217,19 @@
           "notes": "Worklist requirement mapped to field/economics/microeconomic_theory: Finite microeconomic theorems and witnesses are implemented.",
           "outlineRef": "field/economics/microeconomic_theory",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Relation/Preference/Microeconomics.cs",
-            "DSAExperimentation/Domain/Mathematics/Relation/Preference/MicroeconomicTheorems.cs"
+            "DSAExperimentation/Domain/Mathematics/Relation/Preference/QuadraticProductionCost.cs",
+            "DSAExperimentation/Domain/Mathematics/Relation/Preference/ConsumerProducerOptima.cs",
+            "DSAExperimentation/Domain/Mathematics/Relation/Preference/SocialChoice.cs",
+            "DSAExperimentation/Domain/Mathematics/Relation/Preference/VickreyAuction.cs",
+            "DSAExperimentation/Domain/Mathematics/Relation/Preference/RevealedPreference.cs",
+            "DSAExperimentation/Domain/Mathematics/Relation/Preference/ParetoEfficiency.cs",
+            "DSAExperimentation/Domain/Mathematics/Relation/Preference/WelfareTheorems.cs"
           ],
           "symbol": "QuadraticProductionCost",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Relation/Preference/MicroeconomicsTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Relation/Preference/ConsumerProducerOptimaTests.cs"
           ],
-          "testSymbol": "MicroeconomicsTests"
+          "testSymbol": "ConsumerProducerOptimaTests"
         },
         {
           "id": "r280",
@@ -4107,13 +4237,15 @@
           "status": "covered",
           "notes": "Verified against concrete source symbol MicroeconomicTheorems and test MicroeconomicsTests.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Relation/Preference/MicroeconomicTheorems.cs"
+            "DSAExperimentation/Domain/Mathematics/Relation/Preference/WelfareTheorems.cs"
           ],
-          "symbol": "MicroeconomicTheorems",
+          "symbol": "WelfareTheorems",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Relation/Preference/MicroeconomicsTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Relation/Preference/ConsumerProducerOptimaTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Relation/Preference/WalrasianEquilibriumTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Relation/Preference/UtilityPreferenceTests.cs"
           ],
-          "testSymbol": "MicroeconomicsTests"
+          "testSymbol": "ConsumerProducerOptimaTests"
         },
         {
           "id": "r281",
@@ -4121,13 +4253,13 @@
           "status": "covered",
           "notes": "Worklist requirement matched globally to RevealedPreference and test EconomicsTests.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Relation/Preference/MicroeconomicTheorems.cs"
+            "DSAExperimentation/Domain/Mathematics/Relation/Preference/RevealedPreference.cs"
           ],
           "symbol": "RevealedPreference",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Relation/Preference/EconomicsTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Relation/Preference/RevealedPreferenceTests.cs"
           ],
-          "testSymbol": "EconomicsTests"
+          "testSymbol": "RevealedPreferenceTests"
         },
         {
           "id": "r282",
@@ -4157,14 +4289,19 @@
           "notes": "Worklist requirement mapped to field/economics/microeconomic_theory: Finite microeconomic theorems and witnesses are implemented.",
           "outlineRef": "field/economics/microeconomic_theory",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Relation/Preference/Microeconomics.cs",
-            "DSAExperimentation/Domain/Mathematics/Relation/Preference/MicroeconomicTheorems.cs"
+            "DSAExperimentation/Domain/Mathematics/Relation/Preference/QuadraticProductionCost.cs",
+            "DSAExperimentation/Domain/Mathematics/Relation/Preference/ConsumerProducerOptima.cs",
+            "DSAExperimentation/Domain/Mathematics/Relation/Preference/SocialChoice.cs",
+            "DSAExperimentation/Domain/Mathematics/Relation/Preference/VickreyAuction.cs",
+            "DSAExperimentation/Domain/Mathematics/Relation/Preference/RevealedPreference.cs",
+            "DSAExperimentation/Domain/Mathematics/Relation/Preference/ParetoEfficiency.cs",
+            "DSAExperimentation/Domain/Mathematics/Relation/Preference/WelfareTheorems.cs"
           ],
           "symbol": "QuadraticProductionCost",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Relation/Preference/MicroeconomicsTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Relation/Preference/ConsumerProducerOptimaTests.cs"
           ],
-          "testSymbol": "MicroeconomicsTests"
+          "testSymbol": "ConsumerProducerOptimaTests"
         },
         {
           "id": "r285",
@@ -4172,13 +4309,13 @@
           "status": "covered",
           "notes": "Worklist requirement matched globally to ParetoEfficiency and test EconomicsTests.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Relation/Preference/MicroeconomicTheorems.cs"
+            "DSAExperimentation/Domain/Mathematics/Relation/Preference/ParetoEfficiency.cs"
           ],
           "symbol": "ParetoEfficiency",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Relation/Preference/EconomicsTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Relation/Preference/ParetoEfficiencyTests.cs"
           ],
-          "testSymbol": "EconomicsTests"
+          "testSymbol": "ParetoEfficiencyTests"
         },
         {
           "id": "r286",
@@ -4186,13 +4323,13 @@
           "status": "covered",
           "notes": "Worklist requirement matched globally to RevealedPreference and test EconomicsTests.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Relation/Preference/MicroeconomicTheorems.cs"
+            "DSAExperimentation/Domain/Mathematics/Relation/Preference/RevealedPreference.cs"
           ],
           "symbol": "RevealedPreference",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Relation/Preference/EconomicsTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Relation/Preference/RevealedPreferenceTests.cs"
           ],
-          "testSymbol": "EconomicsTests"
+          "testSymbol": "RevealedPreferenceTests"
         }
       ],
       "derivedStatus": "implemented"
@@ -4207,13 +4344,13 @@
           "status": "covered",
           "notes": "Worklist requirement matched globally to SolowModel and test EconomicsTests.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Relation/Preference/Macroeconomics.cs"
+            "DSAExperimentation/Domain/Mathematics/Relation/Preference/SolowModel.cs"
           ],
           "symbol": "SolowModel",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Relation/Preference/EconomicsTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Relation/Preference/SolowModelTests.cs"
           ],
-          "testSymbol": "EconomicsTests"
+          "testSymbol": "SolowModelTests"
         },
         {
           "id": "r288",
@@ -4222,13 +4359,18 @@
           "notes": "Worklist requirement mapped to field/economics/macroeconomic_models: Solow growth, OLG saving, Keynesian multiplier and macro/Bellman fixed-point witnesses are implemented and tested; numerical DSGE is the separate deferred item.",
           "outlineRef": "field/economics/macroeconomic_models",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Relation/Preference/Macroeconomics.cs"
+            "DSAExperimentation/Domain/Mathematics/Relation/Preference/SolowModel.cs",
+            "DSAExperimentation/Domain/Mathematics/Relation/Preference/KeynesianMultiplier.cs",
+            "DSAExperimentation/Domain/Mathematics/Relation/Preference/OverlappingGenerations.cs",
+            "DSAExperimentation/Domain/Mathematics/Relation/Preference/IntertemporalTheorems.cs"
           ],
           "symbol": "SolowModel",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Relation/Preference/EconomicsTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Relation/Preference/SolowModelTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Relation/Preference/KeynesianMultiplierTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Relation/Preference/OverlappingGenerationsTests.cs"
           ],
-          "testSymbol": "EconomicsTests"
+          "testSymbol": "SolowModelTests"
         },
         {
           "id": "r289",
@@ -4237,13 +4379,18 @@
           "notes": "Worklist requirement mapped to field/economics/macroeconomic_models: Solow growth, OLG saving, Keynesian multiplier and macro/Bellman fixed-point witnesses are implemented and tested; numerical DSGE is the separate deferred item.",
           "outlineRef": "field/economics/macroeconomic_models",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Relation/Preference/Macroeconomics.cs"
+            "DSAExperimentation/Domain/Mathematics/Relation/Preference/SolowModel.cs",
+            "DSAExperimentation/Domain/Mathematics/Relation/Preference/KeynesianMultiplier.cs",
+            "DSAExperimentation/Domain/Mathematics/Relation/Preference/OverlappingGenerations.cs",
+            "DSAExperimentation/Domain/Mathematics/Relation/Preference/IntertemporalTheorems.cs"
           ],
           "symbol": "SolowModel",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Relation/Preference/EconomicsTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Relation/Preference/SolowModelTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Relation/Preference/KeynesianMultiplierTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Relation/Preference/OverlappingGenerationsTests.cs"
           ],
-          "testSymbol": "EconomicsTests"
+          "testSymbol": "SolowModelTests"
         },
         {
           "id": "r290",
@@ -4252,13 +4399,18 @@
           "notes": "Worklist requirement mapped to field/economics/macroeconomic_models: Solow growth, OLG saving, Keynesian multiplier and macro/Bellman fixed-point witnesses are implemented and tested; numerical DSGE is the separate deferred item.",
           "outlineRef": "field/economics/macroeconomic_models",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Relation/Preference/Macroeconomics.cs"
+            "DSAExperimentation/Domain/Mathematics/Relation/Preference/SolowModel.cs",
+            "DSAExperimentation/Domain/Mathematics/Relation/Preference/KeynesianMultiplier.cs",
+            "DSAExperimentation/Domain/Mathematics/Relation/Preference/OverlappingGenerations.cs",
+            "DSAExperimentation/Domain/Mathematics/Relation/Preference/IntertemporalTheorems.cs"
           ],
           "symbol": "SolowModel",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Relation/Preference/EconomicsTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Relation/Preference/SolowModelTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Relation/Preference/KeynesianMultiplierTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Relation/Preference/OverlappingGenerationsTests.cs"
           ],
-          "testSymbol": "EconomicsTests"
+          "testSymbol": "SolowModelTests"
         },
         {
           "id": "r291",
@@ -4281,13 +4433,18 @@
           "notes": "Worklist requirement mapped to field/economics/macroeconomic_models: Solow growth, OLG saving, Keynesian multiplier and macro/Bellman fixed-point witnesses are implemented and tested; numerical DSGE is the separate deferred item.",
           "outlineRef": "field/economics/macroeconomic_models",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Relation/Preference/Macroeconomics.cs"
+            "DSAExperimentation/Domain/Mathematics/Relation/Preference/SolowModel.cs",
+            "DSAExperimentation/Domain/Mathematics/Relation/Preference/KeynesianMultiplier.cs",
+            "DSAExperimentation/Domain/Mathematics/Relation/Preference/OverlappingGenerations.cs",
+            "DSAExperimentation/Domain/Mathematics/Relation/Preference/IntertemporalTheorems.cs"
           ],
           "symbol": "SolowModel",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Relation/Preference/EconomicsTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Relation/Preference/SolowModelTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Relation/Preference/KeynesianMultiplierTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Relation/Preference/OverlappingGenerationsTests.cs"
           ],
-          "testSymbol": "EconomicsTests"
+          "testSymbol": "SolowModelTests"
         },
         {
           "id": "r293",
@@ -4295,13 +4452,13 @@
           "status": "covered",
           "notes": "Worklist requirement matched globally to OverlappingGenerations and test EconomicsTests.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Relation/Preference/Macroeconomics.cs"
+            "DSAExperimentation/Domain/Mathematics/Relation/Preference/OverlappingGenerations.cs"
           ],
           "symbol": "OverlappingGenerations",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Relation/Preference/EconomicsTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Relation/Preference/OverlappingGenerationsTests.cs"
           ],
-          "testSymbol": "EconomicsTests"
+          "testSymbol": "OverlappingGenerationsTests"
         },
         {
           "id": "r294",
@@ -4310,13 +4467,18 @@
           "notes": "Worklist requirement mapped to field/economics/macroeconomic_models: Solow growth, OLG saving, Keynesian multiplier and macro/Bellman fixed-point witnesses are implemented and tested; numerical DSGE is the separate deferred item.",
           "outlineRef": "field/economics/macroeconomic_models",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Relation/Preference/Macroeconomics.cs"
+            "DSAExperimentation/Domain/Mathematics/Relation/Preference/SolowModel.cs",
+            "DSAExperimentation/Domain/Mathematics/Relation/Preference/KeynesianMultiplier.cs",
+            "DSAExperimentation/Domain/Mathematics/Relation/Preference/OverlappingGenerations.cs",
+            "DSAExperimentation/Domain/Mathematics/Relation/Preference/IntertemporalTheorems.cs"
           ],
           "symbol": "SolowModel",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Relation/Preference/EconomicsTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Relation/Preference/SolowModelTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Relation/Preference/KeynesianMultiplierTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Relation/Preference/OverlappingGenerationsTests.cs"
           ],
-          "testSymbol": "EconomicsTests"
+          "testSymbol": "SolowModelTests"
         },
         {
           "id": "r295",
@@ -4373,13 +4535,13 @@
           "status": "covered",
           "notes": "Worklist requirement matched globally to TimeValue and test FinanceAndDecisionTests.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Measure/Finance.cs"
+            "DSAExperimentation/Domain/Mathematics/Measure/TimeValue.cs"
           ],
           "symbol": "TimeValue",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Measure/FinanceAndDecisionTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Measure/TimeValueTests.cs"
           ],
-          "testSymbol": "FinanceAndDecisionTests"
+          "testSymbol": "TimeValueTests"
         },
         {
           "id": "r299",
@@ -4388,13 +4550,19 @@
           "notes": "Worklist requirement mapped to field/finance/time_value_binomial_and_risk: Time value, binomial pricing, FTAP/arbitrage and risk measures are implemented and tested; continuous-time stochastic finance is the separate deferred item.",
           "outlineRef": "field/finance/time_value_binomial_and_risk",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Measure/Finance.cs"
+            "DSAExperimentation/Domain/Mathematics/Measure/TimeValue.cs",
+            "DSAExperimentation/Domain/Mathematics/Measure/BinomialOptionPricing.cs",
+            "DSAExperimentation/Domain/Mathematics/Measure/AssetPricing.cs",
+            "DSAExperimentation/Domain/Mathematics/Measure/RiskMeasures.cs"
           ],
           "symbol": "TimeValue",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Measure/FinanceAndDecisionTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Measure/TimeValueTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Measure/BinomialOptionPricingTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Measure/AssetPricingTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Measure/RiskMeasuresTests.cs"
           ],
-          "testSymbol": "FinanceAndDecisionTests"
+          "testSymbol": "TimeValueTests"
         },
         {
           "id": "r300",
@@ -4416,13 +4584,13 @@
           "status": "covered",
           "notes": "Worklist requirement matched globally to RiskMeasures and test FinanceAndDecisionTests.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Measure/Finance.cs"
+            "DSAExperimentation/Domain/Mathematics/Measure/RiskMeasures.cs"
           ],
           "symbol": "RiskMeasures",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Measure/FinanceAndDecisionTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Measure/RiskMeasuresTests.cs"
           ],
-          "testSymbol": "FinanceAndDecisionTests"
+          "testSymbol": "RiskMeasuresTests"
         },
         {
           "id": "r302",
@@ -4444,13 +4612,13 @@
           "status": "covered",
           "notes": "Worklist requirement matched globally to TimeValue and test FinanceAndDecisionTests.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Measure/Finance.cs"
+            "DSAExperimentation/Domain/Mathematics/Measure/TimeValue.cs"
           ],
           "symbol": "TimeValue",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Measure/FinanceAndDecisionTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Measure/TimeValueTests.cs"
           ],
-          "testSymbol": "FinanceAndDecisionTests"
+          "testSymbol": "TimeValueTests"
         },
         {
           "id": "r304",
@@ -4458,13 +4626,13 @@
           "status": "covered",
           "notes": "Worklist requirement matched globally to AssetPricing and test FinanceAndDecisionTests.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Measure/Finance.cs"
+            "DSAExperimentation/Domain/Mathematics/Measure/AssetPricing.cs"
           ],
           "symbol": "AssetPricing",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Measure/FinanceAndDecisionTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Measure/AssetPricingTests.cs"
           ],
-          "testSymbol": "FinanceAndDecisionTests"
+          "testSymbol": "AssetPricingTests"
         },
         {
           "id": "r305",
@@ -4486,13 +4654,13 @@
           "status": "covered",
           "notes": "Worklist requirement matched globally to RiskMeasures and test FinanceAndDecisionTests.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Measure/Finance.cs"
+            "DSAExperimentation/Domain/Mathematics/Measure/RiskMeasures.cs"
           ],
           "symbol": "RiskMeasures",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Measure/FinanceAndDecisionTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Measure/RiskMeasuresTests.cs"
           ],
-          "testSymbol": "FinanceAndDecisionTests"
+          "testSymbol": "RiskMeasuresTests"
         },
         {
           "id": "r307",
@@ -4501,13 +4669,19 @@
           "notes": "Worklist requirement mapped to field/finance/time_value_binomial_and_risk: Time value, binomial pricing, FTAP/arbitrage and risk measures are implemented and tested; continuous-time stochastic finance is the separate deferred item.",
           "outlineRef": "field/finance/time_value_binomial_and_risk",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Measure/Finance.cs"
+            "DSAExperimentation/Domain/Mathematics/Measure/TimeValue.cs",
+            "DSAExperimentation/Domain/Mathematics/Measure/BinomialOptionPricing.cs",
+            "DSAExperimentation/Domain/Mathematics/Measure/AssetPricing.cs",
+            "DSAExperimentation/Domain/Mathematics/Measure/RiskMeasures.cs"
           ],
           "symbol": "TimeValue",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Measure/FinanceAndDecisionTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Measure/TimeValueTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Measure/BinomialOptionPricingTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Measure/AssetPricingTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Measure/RiskMeasuresTests.cs"
           ],
-          "testSymbol": "FinanceAndDecisionTests"
+          "testSymbol": "TimeValueTests"
         }
       ],
       "derivedStatus": "implemented"
@@ -4637,13 +4811,13 @@
           "status": "covered",
           "notes": "Verified against concrete source symbol ExpectedUtility and test FinanceAndDecisionTests.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Measure/DecisionTheory.cs"
+            "DSAExperimentation/Domain/Mathematics/Measure/ExpectedUtility.cs"
           ],
           "symbol": "ExpectedUtility",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Measure/FinanceAndDecisionTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Measure/ExpectedUtilityTests.cs"
           ],
-          "testSymbol": "FinanceAndDecisionTests"
+          "testSymbol": "ExpectedUtilityTests"
         },
         {
           "id": "r317",
@@ -4652,13 +4826,13 @@
           "notes": "Worklist requirement mapped to field/decision_theory/maximin_minimax_regret: Finite maximin and minimax-regret witnesses are implemented and tested.",
           "outlineRef": "field/decision_theory/maximin_minimax_regret",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Measure/DecisionTheory.cs"
+            "DSAExperimentation/Domain/Mathematics/Measure/UncertaintyDecision.cs"
           ],
-          "symbol": "ExpectedUtility",
+          "symbol": "UncertaintyDecision",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Measure/FinanceAndDecisionTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Measure/UncertaintyDecisionTests.cs"
           ],
-          "testSymbol": "FinanceAndDecisionTests"
+          "testSymbol": "UncertaintyDecisionTests"
         },
         {
           "id": "r318",
@@ -4695,13 +4869,13 @@
           "notes": "Worklist requirement mapped to field/decision_theory/expected_utility_and_vnm: Finite expected-utility/vNM witnesses are implemented and tested.",
           "outlineRef": "field/decision_theory/expected_utility_and_vnm",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Measure/DecisionTheory.cs"
+            "DSAExperimentation/Domain/Mathematics/Measure/ExpectedUtility.cs"
           ],
           "symbol": "ExpectedUtility",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Measure/FinanceAndDecisionTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Measure/ExpectedUtilityTests.cs"
           ],
-          "testSymbol": "FinanceAndDecisionTests"
+          "testSymbol": "ExpectedUtilityTests"
         },
         {
           "id": "r321",
@@ -4710,13 +4884,13 @@
           "notes": "Worklist requirement mapped to field/decision_theory/maximin_minimax_regret: Finite maximin and minimax-regret witnesses are implemented and tested.",
           "outlineRef": "field/decision_theory/maximin_minimax_regret",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Measure/DecisionTheory.cs"
+            "DSAExperimentation/Domain/Mathematics/Measure/UncertaintyDecision.cs"
           ],
-          "symbol": "ExpectedUtility",
+          "symbol": "UncertaintyDecision",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Measure/FinanceAndDecisionTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Measure/UncertaintyDecisionTests.cs"
           ],
-          "testSymbol": "FinanceAndDecisionTests"
+          "testSymbol": "UncertaintyDecisionTests"
         },
         {
           "id": "r322",
@@ -4725,13 +4899,17 @@
           "notes": "Worklist requirement mapped to field/decision_theory/prospect_ambiguity_and_behavioural_decision: Finite prospect/Allais/Ellsberg behavioural witnesses are implemented and tested.",
           "outlineRef": "field/decision_theory/prospect_ambiguity_and_behavioural_decision",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Measure/DecisionTheory.cs"
+            "DSAExperimentation/Domain/Mathematics/Measure/AllaisParadox.cs",
+            "DSAExperimentation/Domain/Mathematics/Measure/EllsbergParadox.cs",
+            "DSAExperimentation/Domain/Mathematics/Measure/ExpectedUtility.cs"
           ],
-          "symbol": "ExpectedUtility",
+          "symbol": "AllaisParadox",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Measure/FinanceAndDecisionTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Measure/AllaisParadoxTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Measure/EllsbergParadoxTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Measure/ExpectedUtilityTests.cs"
           ],
-          "testSymbol": "FinanceAndDecisionTests"
+          "testSymbol": "AllaisParadoxTests"
         }
       ],
       "derivedStatus": "implemented"
@@ -5011,14 +5189,23 @@
           "notes": "Worklist requirement mapped to field/theoretical_computer_science/automata_and_formal_languages: Pushdown/Buchi/weighted automata and language closure are implemented with tests.",
           "outlineRef": "field/theoretical_computer_science/automata_and_formal_languages",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Category/AutomataTheory.cs",
+            "DSAExperimentation/Domain/Mathematics/Category/PushdownAutomaton.cs",
+            "DSAExperimentation/Domain/Mathematics/Category/BuchiAutomaton.cs",
+            "DSAExperimentation/Domain/Mathematics/Category/WeightedAutomaton.cs",
+            "DSAExperimentation/Domain/Mathematics/Category/TreeAutomaton.cs",
+            "DSAExperimentation/Domain/Mathematics/Category/ChomskyClass.cs",
+            "DSAExperimentation/Domain/Mathematics/Category/FormalLanguageFacts.cs",
             "DSAExperimentation/Domain/Mathematics/Category/RegularLanguageClosure.cs"
           ],
           "symbol": "PushdownTransition",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Category/AutomataTheoryTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Category/PushdownAutomatonTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Category/TreeAutomatonTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Category/ChomskyClassTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Category/BuchiAutomatonTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Category/WeightedAutomatonTests.cs"
           ],
-          "testSymbol": "AutomataTheoryTests"
+          "testSymbol": "PushdownAutomatonTests"
         },
         {
           "id": "r343",
@@ -5041,13 +5228,18 @@
           "notes": "Worklist requirement mapped to field/theoretical_computer_science/pumping_lemma_witness: FormalLanguageFacts.IsPumpable provides the finite regular pumping-property witness and is tested; context-free and general pumping proofs are tracked under context_free_pumping_lemma_proofs.",
           "outlineRef": "field/theoretical_computer_science/pumping_lemma_witness",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Category/AutomataTheory.cs"
+            "DSAExperimentation/Domain/Mathematics/Category/FormalLanguageFacts.cs",
+            "DSAExperimentation/Domain/Mathematics/Category/PushdownAutomaton.cs",
+            "DSAExperimentation/Domain/Mathematics/Category/BuchiAutomaton.cs",
+            "DSAExperimentation/Domain/Mathematics/Category/WeightedAutomaton.cs",
+            "DSAExperimentation/Domain/Mathematics/Category/TreeAutomaton.cs",
+            "DSAExperimentation/Domain/Mathematics/Category/ChomskyClass.cs"
           ],
           "symbol": "FormalLanguageFacts",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Category/FormalLanguagesTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Category/FormalLanguageFactsTests.cs"
           ],
-          "testSymbol": "FormalLanguagesTests"
+          "testSymbol": "FormalLanguageFactsTests"
         },
         {
           "id": "r345",
@@ -5055,13 +5247,13 @@
           "status": "covered",
           "notes": "Worklist requirement matched globally to Decidability and test FormalLanguagesTests.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Category/AutomataTheory.cs"
+            "DSAExperimentation/Domain/Mathematics/Category/FormalLanguageFacts.cs"
           ],
           "symbol": "Decidability",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Category/FormalLanguagesTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Category/FormalLanguageFactsTests.cs"
           ],
-          "testSymbol": "FormalLanguagesTests"
+          "testSymbol": "FormalLanguageFactsTests"
         },
         {
           "id": "r346",
@@ -5076,14 +5268,23 @@
           "notes": "Worklist requirement mapped to field/theoretical_computer_science/automata_and_formal_languages: Pushdown/Buchi/weighted automata and language closure are implemented with tests.",
           "outlineRef": "field/theoretical_computer_science/automata_and_formal_languages",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Category/AutomataTheory.cs",
+            "DSAExperimentation/Domain/Mathematics/Category/PushdownAutomaton.cs",
+            "DSAExperimentation/Domain/Mathematics/Category/BuchiAutomaton.cs",
+            "DSAExperimentation/Domain/Mathematics/Category/WeightedAutomaton.cs",
+            "DSAExperimentation/Domain/Mathematics/Category/TreeAutomaton.cs",
+            "DSAExperimentation/Domain/Mathematics/Category/ChomskyClass.cs",
+            "DSAExperimentation/Domain/Mathematics/Category/FormalLanguageFacts.cs",
             "DSAExperimentation/Domain/Mathematics/Category/RegularLanguageClosure.cs"
           ],
           "symbol": "PushdownTransition",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Category/AutomataTheoryTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Category/PushdownAutomatonTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Category/TreeAutomatonTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Category/ChomskyClassTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Category/BuchiAutomatonTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Category/WeightedAutomatonTests.cs"
           ],
-          "testSymbol": "AutomataTheoryTests"
+          "testSymbol": "PushdownAutomatonTests"
         },
         {
           "id": "r348",
@@ -5106,13 +5307,18 @@
           "notes": "Worklist requirement mapped to field/theoretical_computer_science/pumping_lemma_witness: FormalLanguageFacts.IsPumpable provides the finite regular pumping-property witness and is tested; context-free and general pumping proofs are tracked under context_free_pumping_lemma_proofs.",
           "outlineRef": "field/theoretical_computer_science/pumping_lemma_witness",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Category/AutomataTheory.cs"
+            "DSAExperimentation/Domain/Mathematics/Category/FormalLanguageFacts.cs",
+            "DSAExperimentation/Domain/Mathematics/Category/PushdownAutomaton.cs",
+            "DSAExperimentation/Domain/Mathematics/Category/BuchiAutomaton.cs",
+            "DSAExperimentation/Domain/Mathematics/Category/WeightedAutomaton.cs",
+            "DSAExperimentation/Domain/Mathematics/Category/TreeAutomaton.cs",
+            "DSAExperimentation/Domain/Mathematics/Category/ChomskyClass.cs"
           ],
           "symbol": "FormalLanguageFacts",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Category/FormalLanguagesTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Category/FormalLanguageFactsTests.cs"
           ],
-          "testSymbol": "FormalLanguagesTests"
+          "testSymbol": "FormalLanguageFactsTests"
         },
         {
           "id": "r350",
@@ -5840,13 +6046,13 @@
           "status": "covered",
           "notes": "Finite Walrasian/Nash best-response and Bellman contraction fixed-point witnesses implemented and tested.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Relation/Preference/MathematicalEconomics.cs"
+            "DSAExperimentation/Domain/Mathematics/Relation/Preference/NashEquilibrium.cs"
           ],
           "symbol": "NashEquilibrium",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Relation/Preference/MathematicalEconomicsTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Relation/Preference/NashEquilibriumTests.cs"
           ],
-          "testSymbol": "MathematicalEconomicsTests"
+          "testSymbol": "NashEquilibriumTests"
         },
         {
           "id": "r4",
@@ -5854,13 +6060,13 @@
           "status": "covered",
           "notes": "Finite profit/expenditure/support-function Legendre duality and minimax witnesses implemented and tested.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Relation/Preference/MathematicalEconomics.cs"
+            "DSAExperimentation/Domain/Mathematics/Relation/Preference/DualitySpine.cs"
           ],
           "symbol": "DualitySpine",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Relation/Preference/MathematicalEconomicsTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Relation/Preference/DualitySpineTests.cs"
           ],
-          "testSymbol": "MathematicalEconomicsTests"
+          "testSymbol": "DualitySpineTests"
         },
         {
           "id": "r5a",
@@ -5868,13 +6074,13 @@
           "status": "covered",
           "notes": "Finite envelope value-function derivative and Shephard/Hotelling/Roy/Myerson corollary witnesses implemented and tested.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Relation/Preference/MathematicalEconomics.cs"
+            "DSAExperimentation/Domain/Mathematics/Relation/Preference/EnvelopeTheorem.cs"
           ],
           "symbol": "EnvelopeTheorem",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Relation/Preference/MathematicalEconomicsTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Relation/Preference/EnvelopeTheoremTests.cs"
           ],
-          "testSymbol": "MathematicalEconomicsTests"
+          "testSymbol": "EnvelopeTheoremTests"
         },
         {
           "id": "r5b",
@@ -5882,13 +6088,13 @@
           "status": "covered",
           "notes": "Finite two-by-two zero-sum minimax/duality value witness implemented and tested.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Relation/Preference/MathematicalEconomics.cs"
+            "DSAExperimentation/Domain/Mathematics/Relation/Preference/ZeroSumGame.cs"
           ],
           "symbol": "ZeroSumGame",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Relation/Preference/MathematicalEconomicsTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Relation/Preference/ZeroSumGameTests.cs"
           ],
-          "testSymbol": "MathematicalEconomicsTests"
+          "testSymbol": "ZeroSumGameTests"
         },
         {
           "id": "r5c",
@@ -5900,9 +6106,9 @@
           ],
           "symbol": "WalrasianEquilibrium",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Relation/Preference/MicroeconomicsTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Relation/Preference/WalrasianEquilibriumTests.cs"
           ],
-          "testSymbol": "MicroeconomicsTests"
+          "testSymbol": "WalrasianEquilibriumTests"
         },
         {
           "id": "r6",
@@ -6028,13 +6234,13 @@
           "status": "covered",
           "notes": "Finite canonical symplectic form, Liouville flow determinant, Poisson bracket and Legendre Hamiltonian witnesses implemented and tested.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/MathematicalPhysics.cs"
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/SymplecticModels.cs"
           ],
           "symbol": "SymplecticModels",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/MathematicalPhysicsTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/SymplecticModelsTests.cs"
           ],
-          "testSymbol": "MathematicalPhysicsTests"
+          "testSymbol": "SymplecticModelsTests"
         },
         {
           "id": "r4",
@@ -6042,13 +6248,13 @@
           "status": "covered",
           "notes": "Finite rotation moment-map angular momentum and invariance witness implemented and tested.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/MathematicalPhysics.cs"
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/NoetherModels.cs"
           ],
           "symbol": "NoetherModels",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/MathematicalPhysicsTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/NoetherModelsTests.cs"
           ],
-          "testSymbol": "MathematicalPhysicsTests"
+          "testSymbol": "NoetherModelsTests"
         },
         {
           "id": "r5",
@@ -6056,13 +6262,13 @@
           "status": "covered",
           "notes": "Finite Heisenberg commutator, Robertson uncertainty and Weyl clock/shift uniqueness (scalar commutant) witnesses cover the quantum/Stone-von Neumann requirement in finite dimension.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/MathematicalPhysics.cs"
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/StoneVonNeumann.cs"
           ],
           "symbol": "StoneVonNeumann",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/MathematicalPhysicsTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/StoneVonNeumannTests.cs"
           ],
-          "testSymbol": "MathematicalPhysicsTests"
+          "testSymbol": "StoneVonNeumannTests"
         },
         {
           "id": "r6",
@@ -6070,14 +6276,19 @@
           "status": "covered",
           "notes": "Finite U(1) curvature and non-abelian SU(2) Yang-Mills F=dA+[A,A] with derivative and commutator terms, plus SU(2) gauge covariance/StandardModel witnesses.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/MathematicalPhysics.cs",
-            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/FundamentalPhysics.cs"
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/YangMills.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/StaticSphereSpacetimeMetric.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/MinkowskiMetric.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/SpacetimeLaws.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/U1Connection.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/U1FieldStrength.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/StandardModel.cs"
           ],
           "symbol": "YangMills",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/MathematicalPhysicsTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/YangMillsTests.cs"
           ],
-          "testSymbol": "MathematicalPhysicsTests"
+          "testSymbol": "YangMillsTests"
         },
         {
           "id": "r7",
@@ -6085,13 +6296,13 @@
           "status": "covered",
           "notes": "Combinatorial Hodge-Dirac matrix index on graphs and 2-simplicial complexes (rank/nullity) equals topological Euler characteristic.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/MathematicalPhysics.cs"
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/DiracIndexSpine.cs"
           ],
           "symbol": "DiracIndexSpine",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/MathematicalPhysicsTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/DiracIndexSpineTests.cs"
           ],
-          "testSymbol": "MathematicalPhysicsTests"
+          "testSymbol": "DiracIndexSpineTests"
         },
         {
           "id": "r8",
@@ -6099,15 +6310,19 @@
           "status": "covered",
           "notes": "Finite partition function from density of states, free energy -kT log Z and existing Ising model witnesses cover the statistical spine.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/MathematicalPhysics.cs",
-            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/SolidStatePhysics.cs"
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/PartitionFunction.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/TightBinding.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/BlochBand.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/IsingModel.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/ChernNumber.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/Polarization.cs"
           ],
-          "symbol": "StatisticalMechanicsSpine",
+          "symbol": "PartitionFunction",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/MathematicalPhysicsTests.cs",
-            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/SolidStatePhysicsTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/PartitionFunctionTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/IsingModelTests.cs"
           ],
-          "testSymbol": "MathematicalPhysicsTests"
+          "testSymbol": "PartitionFunctionTests"
         },
         {
           "id": "r9a",
@@ -6115,13 +6330,13 @@
           "status": "covered",
           "notes": "Noether moment-map invariance witness.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/MathematicalPhysics.cs"
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/NoetherModels.cs"
           ],
           "symbol": "NoetherModels",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/MathematicalPhysicsTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/NoetherModelsTests.cs"
           ],
-          "testSymbol": "MathematicalPhysicsTests"
+          "testSymbol": "NoetherModelsTests"
         },
         {
           "id": "r9b",
@@ -6129,13 +6344,13 @@
           "status": "covered",
           "notes": "Finite Heisenberg commutator, Robertson uncertainty and Weyl clock/shift uniqueness (scalar commutant) witnesses cover the quantum/Stone-von Neumann requirement in finite dimension.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/MathematicalPhysics.cs"
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/StoneVonNeumann.cs"
           ],
           "symbol": "StoneVonNeumann",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/MathematicalPhysicsTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/StoneVonNeumannTests.cs"
           ],
-          "testSymbol": "MathematicalPhysicsTests"
+          "testSymbol": "StoneVonNeumannTests"
         },
         {
           "id": "r9c",
@@ -6143,13 +6358,13 @@
           "status": "covered",
           "notes": "Liouville flow determinant witness.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/MathematicalPhysics.cs"
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/SymplecticModels.cs"
           ],
           "symbol": "SymplecticModels",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/MathematicalPhysicsTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/SymplecticModelsTests.cs"
           ],
-          "testSymbol": "MathematicalPhysicsTests"
+          "testSymbol": "SymplecticModelsTests"
         },
         {
           "id": "r9d",
@@ -6157,13 +6372,13 @@
           "status": "covered",
           "notes": "Robertson commutator uncertainty bound witness.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/MathematicalPhysics.cs"
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/UncertaintyPrinciple.cs"
           ],
           "symbol": "UncertaintyPrinciple",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/MathematicalPhysicsTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/UncertaintyPrincipleTests.cs"
           ],
-          "testSymbol": "MathematicalPhysicsTests"
+          "testSymbol": "UncertaintyPrincipleTests"
         },
         {
           "id": "r9e",
@@ -6171,13 +6386,13 @@
           "status": "covered",
           "notes": "Einstein equation/GeneralRelativity witness.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/FundamentalPhysics.cs"
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/SpacetimeLaws.cs"
           ],
-          "symbol": "GeneralRelativity",
+          "symbol": "SpacetimeLaws",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/FundamentalPhysicsTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/SpacetimeLawsTests.cs"
           ],
-          "testSymbol": "FundamentalPhysicsTests"
+          "testSymbol": "SpacetimeLawsTests"
         },
         {
           "id": "r9f",
@@ -6185,13 +6400,13 @@
           "status": "covered",
           "notes": "Combinatorial Hodge-Dirac matrix index on graphs and 2-simplicial complexes (rank/nullity) equals topological Euler characteristic.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/MathematicalPhysics.cs"
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/DiracIndexSpine.cs"
           ],
           "symbol": "DiracIndexSpine",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/MathematicalPhysicsTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/DiracIndexSpineTests.cs"
           ],
-          "testSymbol": "MathematicalPhysicsTests"
+          "testSymbol": "DiracIndexSpineTests"
         },
         {
           "id": "r10",
@@ -6222,13 +6437,13 @@
           "status": "covered",
           "notes": "Finite Weyl clock/shift uniqueness witness with scalar commutant implemented and tested.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/MathematicalPhysics.cs"
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/StoneVonNeumann.cs"
           ],
           "symbol": "StoneVonNeumann",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/MathematicalPhysicsTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/StoneVonNeumannTests.cs"
           ],
-          "testSymbol": "MathematicalPhysicsTests"
+          "testSymbol": "StoneVonNeumannTests"
         },
         {
           "id": "r4",
@@ -6236,13 +6451,13 @@
           "status": "covered",
           "notes": "Finite non-abelian SU(2) F=dA+A∧A curvature with derivative/commutator terms implemented and tested.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/MathematicalPhysics.cs"
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/YangMills.cs"
           ],
           "symbol": "YangMills",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/MathematicalPhysicsTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/YangMillsTests.cs"
           ],
-          "testSymbol": "MathematicalPhysicsTests"
+          "testSymbol": "YangMillsTests"
         },
         {
           "id": "r5",
@@ -6250,13 +6465,13 @@
           "status": "covered",
           "notes": "Simplicial Hodge-Dirac index computation on graphs/2-complexes implemented and tested against Euler characteristic.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/MathematicalPhysics.cs"
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/DiracIndexSpine.cs"
           ],
           "symbol": "DiracIndexSpine",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/MathematicalPhysicsTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/DiracIndexSpineTests.cs"
           ],
-          "testSymbol": "MathematicalPhysicsTests"
+          "testSymbol": "DiracIndexSpineTests"
         },
         {
           "id": "r6",

@@ -6,8 +6,9 @@ namespace DSAExperimentation.Tests.Architecture;
 
 // Program V's structural-tree rules, made executable: the mathematics tree has the five primitive
 // roots (Algebra, Category, Measure, Relation, Topology), dissolved field names never return as
-// folders, no subject or contract is duplicated between Domain/Mathematics and Algorithms, and a
-// cross-structure relation uses an interface witness rather than subclassing another folder's class.
+// folders, no file or type is named for a field instead of for what it is, no subject or contract is
+// duplicated between Domain/Mathematics and Algorithms, and a cross-structure relation uses an
+// interface witness rather than subclassing another folder's class.
 public sealed class ProgramVLayoutTests
 {
     private static readonly string[] PrimitiveRoots = ["Algebra", "Category", "Measure", "Relation", "Topology"];
@@ -19,6 +20,28 @@ public sealed class ProgramVLayoutTests
         "ModelTheory", "Modular", "NumberSystems", "NumberTheory", "Numerals", "Optimization", "Order",
         "Polyominoes", "Probability", "ProofTheory", "SetTheory", "Surfaces", "Symmetry",
     ];
+
+    // A name that ends in a field of study, alone or as the holder of that field's facts. A file or a type
+    // named this way says which subject its content came from, not what it is.
+    private static readonly Regex FieldName = new(
+        @"(?:Theory|Theories|Logics?|Epistemology|Physics|Mechanics|Relativity|Electromagnetism|[Ee]conomics?"
+        + @"|Econometrics|Statistics|Finance|Ontology)(?:Theorems|Facts|Models|Laws|Spine)?$",
+        RegexOptions.Compiled | RegexOptions.CultureInvariant);
+
+    // The owner's exception (2026-12-23): a name stays when it is the name of the structure itself. A logic is
+    // a language with its semantics or its decision procedure; a Lawvere theory, a topological field theory
+    // and an RDF ontology are objects; K-theory is the invariant its type computes; a homotopy is a map.
+    private static readonly string[] StructureNames =
+    [
+        "BelnapLogic", "CounterfactualLogic", "DefaultLogic", "DeonticLogic", "DescriptionLogic", "DoxasticLogic",
+        "DynamicLogic", "EpistemicLogic", "FreeLogic", "GroupTheory", "HoareLogic", "Homotopy", "ILawvereTheory",
+        "IndependenceFriendlyLogic", "InfinitaryLogic", "KTheory", "LawvereTheory", "MonoidTheory", "RdfOntology",
+        "TemporalLogic", "TopologicalFieldTheory",
+    ];
+
+    private static readonly Regex TopLevelType = new(
+        @"^(?:public|internal)\s+(?:[a-z]+\s+)*?(?:record\s+struct|record|class|struct|interface|enum)\s+(\w+)",
+        RegexOptions.Compiled | RegexOptions.CultureInvariant | RegexOptions.Multiline);
 
     private static readonly Regex InterfaceDeclaration = new(
         @"\bpublic\s+(?:sealed\s+)?interface\s+(\w+)",
@@ -43,6 +66,22 @@ public sealed class ProgramVLayoutTests
         Assert.True(offences.Count == 0, string.Join(Environment.NewLine, offences));
         Assert.NotEmpty(FieldFolderOffencesFor(["Algebra", "Geometry"]));
         Assert.NotEmpty(FieldFolderOffencesFor(["Algebra", "Rings", "NumberTheory"]));
+    }
+
+    [Fact]
+    public void FieldNames_DoNotNameMathematicsFilesOrTypes()
+    {
+        var root = Path.Combine(RepositoryFiles.Root(), RepositoryCompilation.FrameworkProject, "Domain", "Mathematics");
+        var names = MathematicsNames(root);
+        var offences = FieldNamed(names);
+
+        Assert.True(
+            offences.Count == 0,
+            "Named for a field rather than for what it is: " + string.Join(", ", offences));
+        Assert.All(StructureNames, name => Assert.Contains(name, names));
+        Assert.Equal(
+            ["Economics", "MathematicalPhysics", "ModelTheoryTheorems", "ProofTheory"],
+            FieldNamed(["Economics", "MathematicalPhysics", "ModelTheoryTheorems", "ProofTheory", "TemporalLogic", "ProofChecker"]));
     }
 
     [Fact]
@@ -104,6 +143,30 @@ public sealed class ProgramVLayoutTests
 
         Assert.True(offences.Count == 0, string.Join(Environment.NewLine, offences));
     }
+
+    private static IReadOnlySet<string> MathematicsNames(string mathematicsRoot)
+    {
+        var names = new HashSet<string>(StringComparer.Ordinal);
+
+        foreach (var file in RepositoryFiles.SourceFilesIn(mathematicsRoot))
+        {
+            names.Add(Path.GetFileNameWithoutExtension(file.Path));
+
+            foreach (Match match in TopLevelType.Matches(RepositoryFiles.CodeOf(File.ReadAllText(file.Path))))
+            {
+                names.Add(match.Groups[1].Value);
+            }
+        }
+
+        return names;
+    }
+
+    private static IReadOnlyList<string> FieldNamed(IEnumerable<string> names) =>
+        names
+            .Where(name => FieldName.IsMatch(name) || DissolvedFieldNames.Contains(name, StringComparer.Ordinal))
+            .Except(StructureNames, StringComparer.Ordinal)
+            .Order(StringComparer.Ordinal)
+            .ToList();
 
     private static IReadOnlyList<string> TopLevelDirectoriesWithSources(string directory) =>
         Directory.EnumerateDirectories(directory)
