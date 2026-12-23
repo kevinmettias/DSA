@@ -97,6 +97,63 @@ public static class CooperativeGame
     }
 }
 
+/// <summary>A finite dyadic surreal number numerator / 2^denominatorExponent.</summary>
+/// <param name="Numerator">The numerator.</param>
+/// <param name="DenominatorExponent">The nonnegative exponent of two in the denominator.</param>
+public readonly record struct SurrealNumber(long Numerator, int DenominatorExponent) : IComparable<SurrealNumber>
+{
+    /// <summary>The zero surreal number.</summary>
+    public static SurrealNumber Zero => new(0, 0);
+
+    /// <summary>The surreal number one.</summary>
+    public static SurrealNumber One => new(1, 0);
+
+    /// <summary>Builds a normalized dyadic surreal number.</summary>
+    /// <param name="numerator">The numerator.</param>
+    /// <param name="denominatorExponent">The denominator exponent of two, at least zero.</param>
+    /// <returns>The normalized value.</returns>
+    public static SurrealNumber Create(long numerator, int denominatorExponent)
+    {
+        ArgumentOutOfRangeException.ThrowIfNegative(denominatorExponent);
+
+        while (denominatorExponent > 0 && numerator % 2 == 0)
+        {
+            numerator /= 2;
+            denominatorExponent--;
+        }
+
+        return new SurrealNumber(numerator, denominatorExponent);
+    }
+
+    /// <summary>Adds two dyadic surreal numbers.</summary>
+    /// <param name="left">One summand.</param>
+    /// <param name="right">The other summand.</param>
+    /// <returns>Their sum.</returns>
+    public static SurrealNumber operator +(SurrealNumber left, SurrealNumber right)
+    {
+        var exponent = Math.Max(left.DenominatorExponent, right.DenominatorExponent);
+        var leftScaled = checked(left.Numerator << (exponent - left.DenominatorExponent));
+        var rightScaled = checked(right.Numerator << (exponent - right.DenominatorExponent));
+        return Create(checked(leftScaled + rightScaled), exponent);
+    }
+
+    /// <summary>Negates a dyadic surreal number.</summary>
+    /// <param name="value">The value.</param>
+    /// <returns>Its negation.</returns>
+    public static SurrealNumber operator -(SurrealNumber value) => new(-value.Numerator, value.DenominatorExponent);
+
+    /// <summary>Multiplies two dyadic surreal numbers.</summary>
+    /// <param name="left">One factor.</param>
+    /// <param name="right">The other factor.</param>
+    /// <returns>Their product.</returns>
+    public static SurrealNumber operator *(SurrealNumber left, SurrealNumber right) =>
+        Create(checked(left.Numerator * right.Numerator), checked(left.DenominatorExponent + right.DenominatorExponent));
+
+    /// <inheritdoc/>
+    public int CompareTo(SurrealNumber other) =>
+        ((Int128)Numerator << other.DenominatorExponent).CompareTo((Int128)other.Numerator << DenominatorExponent);
+}
+
 /// <summary>Replicator dynamics for an evolutionary game with a payoff matrix.</summary>
 public static class ReplicatorDynamics
 {

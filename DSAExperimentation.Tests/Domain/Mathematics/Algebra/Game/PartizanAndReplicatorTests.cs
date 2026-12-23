@@ -16,6 +16,18 @@ public sealed class PartizanAndReplicatorTests
     }
 
     [Fact]
+    public void SurrealNumbers_DoDyadicArithmeticAndOrdering()
+    {
+        var half = SurrealNumber.Create(1, 1);
+        var one = SurrealNumber.One;
+
+        Assert.Equal(one, half + half);
+        Assert.True(half.CompareTo(one) < 0);
+        Assert.Equal(SurrealNumber.Create(3, 0), half * SurrealNumber.Create(6, 0));
+        Assert.Equal(SurrealNumber.Create(-1, 1), -half);
+    }
+
+    [Fact]
     public void CooperativeCore_AdmitsOnlyCoalitionProofAllocations()
     {
         double[] value = [0.0, 1.0, 1.0, 2.0];

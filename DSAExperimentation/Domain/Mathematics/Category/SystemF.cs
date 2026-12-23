@@ -1,0 +1,162 @@
+namespace DSAExperimentation.Domain.Mathematics.Category;
+
+/// <summary>A System F type: variables, constants, arrows and universal quantification.</summary>
+public abstract record PolyType;
+
+/// <summary>A type variable bound by a type abstraction or ∀.</summary>
+/// <param name="Name">The variable name.</param>
+public sealed record PolyVariable(string Name) : PolyType;
+
+/// <summary>A base type constant.</summary>
+/// <param name="Name">The constant name.</param>
+public sealed record PolyConstant(string Name) : PolyType;
+
+/// <summary>A function type A → B.</summary>
+/// <param name="Domain">The argument type.</param>
+/// <param name="Codomain">The result type.</param>
+public sealed record PolyArrow(PolyType Domain, PolyType Codomain) : PolyType;
+
+/// <summary>A universally quantified type ∀X. A.</summary>
+/// <param name="Variable">The bound type variable.</param>
+/// <param name="Body">The quantified body.</param>
+public sealed record PolyForall(string Variable, PolyType Body) : PolyType;
+
+/// <summary>A System F term with type abstraction and type application.</summary>
+public abstract record PolyTerm;
+
+/// <summary>A term variable.</summary>
+/// <param name="Name">The variable name.</param>
+public sealed record PolyVar(string Name) : PolyTerm;
+
+/// <summary>A term abstraction λx:A. body.</summary>
+/// <param name="Parameter">The bound variable.</param>
+/// <param name="ParameterType">The parameter type.</param>
+/// <param name="Body">The body.</param>
+public sealed record PolyAbs(string Parameter, PolyType ParameterType, PolyTerm Body) : PolyTerm;
+
+/// <summary>A term application.</summary>
+/// <param name="Function">The function term.</param>
+/// <param name="Argument">The argument term.</param>
+public sealed record PolyApp(PolyTerm Function, PolyTerm Argument) : PolyTerm;
+
+/// <summary>A type abstraction ΛX. body.</summary>
+/// <param name="TypeVariable">The bound type variable.</param>
+/// <param name="Body">The body term.</param>
+public sealed record PolyTypeAbs(string TypeVariable, PolyTerm Body) : PolyTerm;
+
+/// <summary>A type application term τ @T.</summary>
+/// <param name="Term">The polymorphic term.</param>
+/// <param name="TypeArgument">The type argument.</param>
+public sealed record PolyTypeApp(PolyTerm Term, PolyType TypeArgument) : PolyTerm;
+
+// System F, the second rung after the simply-typed lambda calculus: type abstraction and type
+// application make polymorphism explicit, and checking is syntax-directed over the term.
+/// <summary>Type checking for System F with explicit type abstraction and application.</summary>
+public static class SystemF
+{
+    /// <summary>Checks a term and returns its type.</summary>
+    /// <param name="environment">The term-variable typing environment.</param>
+    /// <param name="term">The System F term.</param>
+    /// <returns>The well-typed type.</returns>
+    public static PolyType Infer(IReadOnlyDictionary<string, PolyType> environment, PolyTerm term)
+    {
+        ArgumentNullException.ThrowIfNull(environment);
+        ArgumentNullException.ThrowIfNull(term);
+
+        return term switch
+        {
+            PolyVar variable => environment.TryGetValue(variable.Name, out var type)
+                ? type
+                : throw new InvalidOperationException($"Unbound term variable {variable.Name}."),
+            PolyAbs abstraction => new PolyArrow(
+                abstraction.ParameterType,
+                Infer(Extended(environment, abstraction.Parameter, abstraction.ParameterType), abstraction.Body)),
+            PolyApp application => Apply(application, environment),
+            PolyTypeAbs abstraction => new PolyForall(
+                abstraction.TypeVariable,
+                Infer(environment, abstraction.Body)),
+            PolyTypeApp application => Instantiate(
+                Infer(environment, application.Term), application.TypeArgument),
+            _ => throw new InvalidOperationException("Unknown System F term."),
+        };
+    }
+
+    private static PolyType Apply(PolyApp application, IReadOnlyDictionary<string, PolyType> environment)
+    {
+        var functionType = Infer(environment, application.Function);
+        var argumentType = Infer(environment, application.Argument);
+
+        if (functionType is not PolyArrow arrow || !Equals(arrow.Domain, argumentType))
+        {
+            throw new InvalidOperationException("Application needs a matching function type.");
+        }
+
+        return arrow.Codomain;
+    }
+
+    private static PolyType Instantiate(PolyType type, PolyType argument)
+    {
+        if (type is not PolyForall forall)
+        {
+            throw new InvalidOperationException("Type application needs a universally quantified type.");
+        }
+
+        return Substitute(forall.Body, forall.Variable, argument);
+    }
+
+    private static IReadOnlyDictionary<string, PolyType> Extended(
+        IReadOnlyDictionary<string, PolyType> environment, string name, PolyType type)
+    {
+        var extended = new Dictionary<string, PolyType>(environment, StringComparer.Ordinal)
+        {
+            [name] = type,
+        };
+        return extended;
+    }
+
+    private static PolyType Substitute(PolyType body, string variable, PolyType replacement)
+    {
+        return body switch
+        {
+            PolyVariable name when name.Name == variable => replacement,
+            PolyVariable name when FreeVariables(replacement).Contains(name.Name) => new PolyForall(
+                Fresh(name.Name),
+                Substitute(
+                    SubstituteRecursive(body, name.Name, new PolyVariable(Fresh(name.Name))),
+                    variable,
+                    replacement)),
+            PolyArrow arrow => new PolyArrow(
+                Substitute(arrow.Domain, variable, replacement),
+                Substitute(arrow.Codomain, variable, replacement)),
+            PolyForall forall when forall.Variable == variable => forall,
+            PolyForall forall => new PolyForall(
+                forall.Variable,
+                Substitute(forall.Body, variable, replacement)),
+            _ => body,
+        };
+    }
+
+    private static PolyType SubstituteRecursive(PolyType body, string variable, PolyType replacement) =>
+        body switch
+        {
+            PolyVariable name when name.Name == variable => replacement,
+            PolyArrow arrow => new PolyArrow(
+                SubstituteRecursive(arrow.Domain, variable, replacement),
+                SubstituteRecursive(arrow.Codomain, variable, replacement)),
+            PolyForall forall when forall.Variable != variable => new PolyForall(
+                forall.Variable,
+                SubstituteRecursive(forall.Body, variable, replacement)),
+            _ => body,
+        };
+
+    private static HashSet<string> FreeVariables(PolyType type) =>
+        type switch
+        {
+            PolyVariable variable => new HashSet<string>([variable.Name], StringComparer.Ordinal),
+            PolyArrow arrow => [.. FreeVariables(arrow.Domain).Concat(FreeVariables(arrow.Codomain))],
+            PolyForall forall => FreeVariables(forall.Body).Where(name => name != forall.Variable).ToHashSet(StringComparer.Ordinal),
+            _ => new HashSet<string>(StringComparer.Ordinal),
+        };
+
+    private static string Fresh(string baseName) => baseName + "'";
+}
