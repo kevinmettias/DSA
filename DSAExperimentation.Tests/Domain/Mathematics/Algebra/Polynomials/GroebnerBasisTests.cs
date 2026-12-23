@@ -1,0 +1,35 @@
+using DSAExperimentation.Domain.Mathematics.Algebra.Modulus;
+using DSAExperimentation.Domain.Mathematics.Algebra.Polynomials;
+
+namespace DSAExperimentation.Tests.Domain.Mathematics.Algebra.Polynomials;
+
+// Buchberger's algorithm over F_5: the Groebner basis reduces both generators and their products to
+// zero while a non-member constant remains nonzero.
+public sealed class GroebnerBasisTests
+{
+    [Fact]
+    public void Buchberger_ReducesTheIdealGeneratorsToZero()
+    {
+        var x = MultivariatePolynomial<ModFive>.Variable(0, 2);
+        var y = MultivariatePolynomial<ModFive>.Variable(1, 2);
+        var first = MultivariatePolynomial<ModFive>.Subtract(
+            MultivariatePolynomial<ModFive>.Multiply(x, x), y);
+        var second = MultivariatePolynomial<ModFive>.Subtract(
+            MultivariatePolynomial<ModFive>.Multiply(x, y), MultivariatePolynomial<ModFive>.Constant(1, 2));
+
+        var basis = GroebnerBasis<ModFive>.Compute([first, second], 2);
+
+        Assert.True(basis.Count >= 2);
+        Assert.True(GroebnerBasis<ModFive>.Reduce(first, basis).IsZero);
+        Assert.True(GroebnerBasis<ModFive>.Reduce(second, basis).IsZero);
+        Assert.True(GroebnerBasis<ModFive>.Reduce(
+            MultivariatePolynomial<ModFive>.Multiply(first, second), basis).IsZero);
+        Assert.False(GroebnerBasis<ModFive>.Reduce(
+            MultivariatePolynomial<ModFive>.Constant(1, 2), basis).IsZero);
+    }
+
+    private readonly struct ModFive : IPrimeModulus
+    {
+        public static long Value => 5;
+    }
+}
