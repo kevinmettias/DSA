@@ -18,6 +18,10 @@ public sealed class FinanceAndDecisionTests
         double[] returns = [-0.2, -0.1, 0.0, 0.1, 0.2, 0.3];
         Assert.Equal(-0.1, RiskMeasures.ValueAtRisk(returns, 0.8), 12);
         Assert.Equal(-0.15, RiskMeasures.ConditionalValueAtRisk(returns, 0.8), 12);
+
+        Assert.Equal(0.75, AssetPricing.RiskNeutralProbability(1.1, 0.9, 0.05), 12);
+        Assert.True(AssetPricing.IsArbitrageFree(100.0, 1.1, 0.9, 0.05));
+        Assert.False(AssetPricing.IsArbitrageFree(100.0, 1.0, 0.9, 0.05));
     }
 
     [Fact]

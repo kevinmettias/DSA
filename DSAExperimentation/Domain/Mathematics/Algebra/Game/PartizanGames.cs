@@ -58,6 +58,45 @@ public sealed class PartizanGame(IReadOnlyList<PartizanGame> leftOptions, IReadO
     }
 }
 
+/// <summary>The core of a finite cooperative game.</summary>
+public static class CooperativeGame
+{
+    /// <summary>Whether an allocation lies in the core of a transferable-utility game.</summary>
+    /// <param name="allocation">One payoff per player.</param>
+    /// <param name="value">The characteristic function indexed by coalition bit mask.</param>
+    /// <param name="tolerance">The numeric slack allowed in core inequalities.</param>
+    /// <returns>True when total value is distributed and no coalition improves on its value.</returns>
+    public static bool IsInCore(double[] allocation, IReadOnlyList<double> value, double tolerance = 1e-9)
+    {
+        ArgumentNullException.ThrowIfNull(allocation);
+        ArgumentNullException.ThrowIfNull(value);
+        var players = allocation.Length;
+        if (value.Count != 1 << players || Math.Abs(allocation.Sum() - value[^1]) > tolerance)
+        {
+            return false;
+        }
+
+        for (var coalition = 0; coalition < value.Count - 1; coalition++)
+        {
+            var coalitionValue = 0.0;
+            for (var player = 0; player < players; player++)
+            {
+                if ((coalition & (1 << player)) != 0)
+                {
+                    coalitionValue += allocation[player];
+                }
+            }
+
+            if (coalitionValue < value[coalition] - tolerance)
+            {
+                return false;
+            }
+        }
+
+        return true;
+    }
+}
+
 /// <summary>Replicator dynamics for an evolutionary game with a payoff matrix.</summary>
 public static class ReplicatorDynamics
 {

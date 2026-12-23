@@ -16,6 +16,15 @@ public sealed class PartizanAndReplicatorTests
     }
 
     [Fact]
+    public void CooperativeCore_AdmitsOnlyCoalitionProofAllocations()
+    {
+        double[] value = [0.0, 1.0, 1.0, 2.0];
+
+        Assert.True(CooperativeGame.IsInCore([1.0, 1.0], value));
+        Assert.False(CooperativeGame.IsInCore([0.5, 1.5], value));
+    }
+
+    [Fact]
     public void ReplicatorDynamics_FavoursTheDominantStrategy()
     {
         double[][] payoffs = [[1.0, 1.0], [0.0, 0.0]];
