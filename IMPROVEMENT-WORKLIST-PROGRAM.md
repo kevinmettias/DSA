@@ -3602,7 +3602,7 @@ second unit.
 
 ### Program V: the layout's real primitives — contract, witness, interpretation, computation (2026-12-22)
 
-Active ledger: [IMPROVEMENT-WORKLIST.md](IMPROVEMENT-WORKLIST.md#program-v-the-layouts-real-primitives-contract-witness-interpretation-computation-2026-12-22).
+Active ledger: [IMPROVEMENT-WORKLIST.md](IMPROVEMENT-WORKLIST.md#program-v-the-layouts-real-primitives--contract-witness-interpretation-computation-2026-12-22).
 
 Origin and decision record. The owner's review of 2026-12-22 (the same note that opened Program T and
 Program U) asked whether the sequences/graphs, DataStructures/Algorithms and mathematics/algorithm
@@ -3953,7 +3953,7 @@ folders.
 
 ### Program W: the unentered algorithm families — flow and matching, probabilistic structures, persistence, approximation, online (2026-12-22)
 
-Active ledger: [IMPROVEMENT-WORKLIST.md](IMPROVEMENT-WORKLIST.md#program-w-the-unentered-algorithm-families-flow-and-matching-probabilistic-structures-persistence-approximation-online-2026-12-22).
+Active ledger: [IMPROVEMENT-WORKLIST.md](IMPROVEMENT-WORKLIST.md#program-w-the-unentered-algorithm-families--flow-and-matching-probabilistic-structures-persistence-approximation-online-2026-12-22).
 
 Origin and decision record. Surveyed xvpe's `collections` and `algorithms` crate families
 (`crates/foundations/data/collections/xvpe-collections-*` and `…/algorithms/xvpe-algorithms-*`)
