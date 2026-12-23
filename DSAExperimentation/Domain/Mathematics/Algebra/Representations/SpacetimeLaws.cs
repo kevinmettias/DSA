@@ -19,7 +19,7 @@ public static class SpacetimeLaws
     /// <param name="tolerance">The tolerance for ∇G.</param>
     /// <returns>True when the contracted Bianchi divergence vanishes.</returns>
     public static bool EinsteinTensorDivergenceVanishes(double radius, double tolerance = 1e-3) =>
-        RiemannianGeometry.IsEinsteinDivergenceFree(
+        RiemannianCurvature.IsEinsteinDivergenceFree(
             new StaticSphereSpacetimeMetric(radius),
             [0.0, 1.0, 0.0],
             tolerance);
@@ -27,5 +27,5 @@ public static class SpacetimeLaws
     /// <summary>Checks free fall in flat spacetime.</summary>
     /// <returns>True when the Minkowski straight line is a geodesic.</returns>
     public static bool FlatFreeFallIsStraight() =>
-        RiemannianGeometry.IsGeodesic(new MinkowskiMetric(), [0.0, 0.0, 0.0], [1.0, 0.0, 0.0], [0.0, 0.0, 0.0]);
+        RiemannianCurvature.IsGeodesic(new MinkowskiMetric(), [0.0, 0.0, 0.0], [1.0, 0.0, 0.0], [0.0, 0.0, 0.0]);
 }

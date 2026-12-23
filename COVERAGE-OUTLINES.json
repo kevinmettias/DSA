@@ -83,13 +83,15 @@
           "status": "witnessed",
           "notes": "Finite-dimensional L2 inner products/norms, Cauchy-Schwarz checks and contraction iteration are implemented and tested; continuous real/functional analysis and numerical continuum methods remain deferred with W12.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Measure/FiniteAnalysis.cs"
+            "DSAExperimentation/Domain/Mathematics/Measure/EuclideanInnerProduct.cs",
+            "DSAExperimentation/Domain/Mathematics/Measure/ContractionIteration.cs"
           ],
-          "symbol": "FiniteAnalysis",
+          "symbol": "EuclideanInnerProduct",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Measure/FiniteAnalysisTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Measure/EuclideanInnerProductTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Measure/ContractionIterationTests.cs"
           ],
-          "testSymbol": "FiniteAnalysisTests"
+          "testSymbol": "EuclideanInnerProductTests"
         },
         {
           "id": "set_theory_and_infinite_combinatorics",
@@ -442,7 +444,8 @@
           "status": "covered",
           "notes": "Concentration inequalities, Bayes rule and limit-theorem facts are implemented and tested; general measure theory/continuous analysis is tracked under mathematics/continuous_real_and_functional_analysis.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Measure/ProbabilityLaws.cs",
+            "DSAExperimentation/Domain/Mathematics/Measure/Concentration.cs",
+            "DSAExperimentation/Domain/Mathematics/Measure/LimitTheorems.cs",
             "DSAExperimentation/Domain/Mathematics/Measure/DistributionSamplers.cs"
           ],
           "symbol": "Concentration",
@@ -459,7 +462,9 @@
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Measure/NeymanPearson.cs",
             "DSAExperimentation/Domain/Mathematics/Measure/LeastSquares.cs",
-            "DSAExperimentation/Domain/Mathematics/Measure/StatisticalInference.cs"
+            "DSAExperimentation/Domain/Mathematics/Measure/SampleLikelihood.cs",
+            "DSAExperimentation/Domain/Mathematics/Measure/AdmissibleDecisionRules.cs",
+            "DSAExperimentation/Domain/Mathematics/Measure/CramerRao.cs"
           ],
           "symbol": "NeymanPearson",
           "tests": [
@@ -1155,7 +1160,8 @@
           "status": "covered",
           "notes": "Nodal analysis, Mobius/Smith/sequences, RLC and finite control-analysis witnesses are implemented and tested; power/RF and device electromagnetics are the separate deferred item.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/ControlAnalysis.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/OpenLoopResponse.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/RootLocus.cs",
             "DSAExperimentation/Domain/Mathematics/Algebra/Representations/TransferFunction.cs",
             "DSAExperimentation/Domain/Computing/Circuits/AnalogCircuits.cs",
             "DSAExperimentation/Domain/Science/Engineering/EngineeringFacts.cs"
@@ -1558,7 +1564,7 @@
             "DSAExperimentation/Domain/Mathematics/Measure/PacLearning.cs",
             "DSAExperimentation/Domain/Mathematics/Measure/BiasVariance.cs",
             "DSAExperimentation/Domain/Mathematics/Measure/RademacherComplexity.cs",
-            "DSAExperimentation/Domain/Mathematics/Measure/ProbabilityLaws.cs"
+            "DSAExperimentation/Domain/Mathematics/Measure/Concentration.cs"
           ],
           "symbol": "VcDimension",
           "tests": [
@@ -1856,7 +1862,7 @@
           "notes": "Finite-field DFT and radix-2 complex FFT with naive comparison and round-trip tests.",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Algebra/Harmonic/FiniteFourier.cs",
-            "DSAExperimentation/Domain/Mathematics/Algebra/Harmonic/SignalAnalysis.cs"
+            "DSAExperimentation/Domain/Mathematics/Algebra/Harmonic/FastFourierTransform.cs"
           ],
           "symbol": "FiniteFourier",
           "tests": [
@@ -1871,13 +1877,13 @@
           "notes": "Finite-field cyclic convolution and FFT zero-padded linear convolution.",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Algebra/Harmonic/FiniteFourier.cs",
-            "DSAExperimentation/Domain/Mathematics/Algebra/Harmonic/SignalAnalysis.cs"
+            "DSAExperimentation/Domain/Mathematics/Algebra/Harmonic/FastFourierTransform.cs"
           ],
           "symbol": "FiniteFourier",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Harmonic/SignalAnalysisTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Harmonic/FastFourierTransformTests.cs"
           ],
-          "testSymbol": "SignalAnalysisTests"
+          "testSymbol": "FastFourierTransformTests"
         },
         {
           "id": "dct",
@@ -1899,13 +1905,15 @@
           "status": "covered",
           "notes": "Orthonormal Haar and Daubechies-4 multiresolution wavelet transforms are implemented and tested; continuous/general wavelet analysis is tracked under continuous_wavelet_analysis.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Algebra/Harmonic/SignalAnalysis.cs"
+            "DSAExperimentation/Domain/Mathematics/Algebra/Harmonic/HaarWavelet.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Harmonic/Daubechies4Wavelet.cs"
           ],
-          "symbol": "FastFourierTransform",
+          "symbol": "HaarWavelet",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Harmonic/SignalAnalysisTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Harmonic/HaarWaveletTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Harmonic/Daubechies4WaveletTests.cs"
           ],
-          "testSymbol": "SignalAnalysisTests"
+          "testSymbol": "HaarWaveletTests"
         },
         {
           "id": "sampling_nyquist",
@@ -1913,13 +1921,13 @@
           "status": "covered",
           "notes": "Nyquist rate, sample determination, alias folding and bin spacing.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Algebra/Harmonic/SignalAnalysis.cs"
+            "DSAExperimentation/Domain/Mathematics/Algebra/Harmonic/NyquistSampling.cs"
           ],
-          "symbol": "FastFourierTransform",
+          "symbol": "NyquistSampling",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Harmonic/SignalAnalysisTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Harmonic/NyquistSamplingTests.cs"
           ],
-          "testSymbol": "SignalAnalysisTests"
+          "testSymbol": "NyquistSamplingTests"
         },
         {
           "id": "z_transform",
@@ -1927,13 +1935,13 @@
           "status": "witnessed",
           "notes": "Finite one-sided sequence evaluation and unit-circle rational response only.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Algebra/Harmonic/SignalAnalysis.cs"
+            "DSAExperimentation/Domain/Mathematics/Algebra/Harmonic/ZTransform.cs"
           ],
-          "symbol": "FastFourierTransform",
+          "symbol": "ZTransform",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Harmonic/SignalAnalysisTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Harmonic/ZTransformTests.cs"
           ],
-          "testSymbol": "SignalAnalysisTests"
+          "testSymbol": "ZTransformTests"
         },
         {
           "id": "uncertainty_principle",
@@ -1941,13 +1949,13 @@
           "status": "covered",
           "notes": "Support-product and entropic uncertainty bounds.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Algebra/Harmonic/SignalAnalysis.cs"
+            "DSAExperimentation/Domain/Mathematics/Algebra/Harmonic/UncertaintyPrinciple.cs"
           ],
-          "symbol": "FastFourierTransform",
+          "symbol": "UncertaintyPrinciple",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Harmonic/SignalAnalysisTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Harmonic/UncertaintyPrincipleTests.cs"
           ],
-          "testSymbol": "SignalAnalysisTests"
+          "testSymbol": "UncertaintyPrincipleTests"
         },
         {
           "id": "compressed_sensing",
@@ -1955,13 +1963,13 @@
           "status": "witnessed",
           "notes": "Basis pursuit by basic-solution enumeration for small dimensions only.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Algebra/Harmonic/SignalAnalysis.cs"
+            "DSAExperimentation/Domain/Mathematics/Algebra/Harmonic/BasisPursuit.cs"
           ],
-          "symbol": "FastFourierTransform",
+          "symbol": "BasisPursuit",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Harmonic/SignalAnalysisTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Harmonic/BasisPursuitTests.cs"
           ],
-          "testSymbol": "SignalAnalysisTests"
+          "testSymbol": "BasisPursuitTests"
         },
         {
           "id": "analytic_signal",
@@ -1969,13 +1977,13 @@
           "status": "covered",
           "notes": "One-sided spectral doubling and inverse FFT analytic signal.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Algebra/Harmonic/SignalAnalysis.cs"
+            "DSAExperimentation/Domain/Mathematics/Algebra/Harmonic/AnalyticSignal.cs"
           ],
-          "symbol": "FastFourierTransform",
+          "symbol": "AnalyticSignal",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Harmonic/SignalAnalysisTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Harmonic/AnalyticSignalTests.cs"
           ],
-          "testSymbol": "SignalAnalysisTests"
+          "testSymbol": "AnalyticSignalTests"
         },
         {
           "id": "continuous_wavelet_analysis",
@@ -1983,13 +1991,13 @@
           "status": "witnessed",
           "notes": "Finite Mexican-hat continuous-wavelet samples are implemented and tested; arbitrary continuous wavelet families, inversion formulas and filter-bank design remain deferred.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Algebra/Harmonic/SignalAnalysis.cs"
+            "DSAExperimentation/Domain/Mathematics/Algebra/Harmonic/ContinuousWaveletTransform.cs"
           ],
           "symbol": "ContinuousWaveletTransform",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Harmonic/SignalAnalysisTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Harmonic/ContinuousWaveletTransformTests.cs"
           ],
-          "testSymbol": "SignalAnalysisTests"
+          "testSymbol": "ContinuousWaveletTransformTests"
         }
       ]
     },
@@ -2132,15 +2140,17 @@
           "status": "covered",
           "notes": "Bode magnitude/phase samples, Nyquist points and root-locus poles (with general polynomial roots) are implemented and tested; full Nyquist encirclement and multivariable control are tracked under nyquist_encirclement_and_multivariable_control.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/ControlAnalysis.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/OpenLoopResponse.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/RootLocus.cs",
             "DSAExperimentation/Domain/Mathematics/Algebra/Representations/PolynomialRoots.cs"
           ],
-          "symbol": "ControlAnalysis",
+          "symbol": "OpenLoopResponse",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/ControlAnalysisTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/OpenLoopResponseTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/RootLocusTests.cs",
             "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/PolynomialRootsTests.cs"
           ],
-          "testSymbol": "ControlAnalysisTests"
+          "testSymbol": "OpenLoopResponseTests"
         },
         {
           "id": "kalman_filter",
@@ -2162,13 +2172,15 @@
           "status": "witnessed",
           "notes": "Finite Lyapunov/euler-lagrange check witnesses; general stability analysis is not.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Topology/VariationalCalculus.cs"
+            "DSAExperimentation/Domain/Mathematics/Topology/LyapunovFunction.cs",
+            "DSAExperimentation/Domain/Mathematics/Topology/EulerLagrange.cs"
           ],
-          "symbol": "VariationalCalculus",
+          "symbol": "LyapunovFunction",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Topology/VariationalCalculusTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Topology/LyapunovFunctionTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Topology/EulerLagrangeTests.cs"
           ],
-          "testSymbol": "VariationalCalculusTests"
+          "testSymbol": "LyapunovFunctionTests"
         },
         {
           "id": "signal_flow_graphs",
@@ -2190,13 +2202,13 @@
           "status": "witnessed",
           "notes": "Finite Nyquist encirclement counting by sampled winding is implemented and tested; robust control, multivariable Kalman/LQR and full Nyquist contour theory remain deferred.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/ControlAnalysis.cs"
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/OpenLoopResponse.cs"
           ],
-          "symbol": "ControlAnalysis",
+          "symbol": "OpenLoopResponse",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/ControlAnalysisTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/OpenLoopResponseTests.cs"
           ],
-          "testSymbol": "ControlAnalysisTests"
+          "testSymbol": "OpenLoopResponseTests"
         }
       ]
     },
@@ -2214,7 +2226,7 @@
             "DSAExperimentation/Domain/Mathematics/Measure/PacLearning.cs",
             "DSAExperimentation/Domain/Mathematics/Measure/BiasVariance.cs",
             "DSAExperimentation/Domain/Mathematics/Measure/RademacherComplexity.cs",
-            "DSAExperimentation/Domain/Mathematics/Measure/ProbabilityLaws.cs"
+            "DSAExperimentation/Domain/Mathematics/Measure/Concentration.cs"
           ],
           "symbol": "VcDimension",
           "tests": [
@@ -2900,26 +2912,26 @@
           "status": "witnessed",
           "notes": "Finite RDFS/OWL-Lite closure with disjointness consistency checks is implemented and tested; full RDF/OWL parsing, OWL DL/QL reasoners, upper ontology libraries and alignment remain deferred.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Category/OntologyReasoner.cs"
+            "DSAExperimentation/Domain/Mathematics/Category/RdfOntology.cs"
           ],
           "symbol": "RdfOntology",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Category/OntologyReasonerTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Category/RdfOntologyTests.cs"
           ],
-          "testSymbol": "OntologyReasonerTests"
+          "testSymbol": "RdfOntologyTests"
         },
         {
           "id": "rdf_owl_lite_reasoner",
           "topic": "RDFS/OWL-Lite triple closure and entailment",
           "status": "covered",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Category/OntologyReasoner.cs"
+            "DSAExperimentation/Domain/Mathematics/Category/RdfOntology.cs"
           ],
           "symbol": "RdfOntology",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Category/OntologyReasonerTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Category/RdfOntologyTests.cs"
           ],
-          "testSymbol": "OntologyReasonerTests",
+          "testSymbol": "RdfOntologyTests",
           "notes": "Finite RDFS/OWL-Lite triple closure covers subclass transitivity/type propagation, subproperties, domain/range, transitive/symmetric/inverse properties; full RDF/OWL parsers and OWL DL/QL reasoners remain deferred."
         }
       ]
@@ -2992,7 +3004,7 @@
           "notes": "Finite prior/likelihood conditionalization with normalization; Jeffrey conditioning and higher-order uncertainty are deferred.",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Relation/BayesianConditioning.cs",
-            "DSAExperimentation/Domain/Mathematics/Measure/ProbabilityLaws.cs"
+            "DSAExperimentation/Domain/Mathematics/Measure/BayesRule.cs"
           ],
           "symbol": "BayesianConditioning",
           "tests": [
@@ -3138,13 +3150,15 @@
           "status": "witnessed",
           "notes": "Finite EX/BC/Fin inference criteria, mind-change counting and a least-consistent positive-data learner over finite language classes are implemented and tested; general tell-tale characterizations and language-learning negative results are deferred.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Measure/InductiveInference.cs"
+            "DSAExperimentation/Domain/Mathematics/Measure/IdentificationInTheLimit.cs",
+            "DSAExperimentation/Domain/Mathematics/Measure/FiniteLanguageLearner.cs"
           ],
-          "symbol": "InductiveInferenceCriteria",
+          "symbol": "IdentificationInTheLimit",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Measure/InductiveInferenceTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Measure/IdentificationInTheLimitTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Measure/FiniteLanguageLearnerTests.cs"
           ],
-          "testSymbol": "InductiveInferenceTests"
+          "testSymbol": "IdentificationInTheLimitTests"
         },
         {
           "id": "finite_solomonoff_prediction",

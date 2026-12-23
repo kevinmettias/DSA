@@ -76,7 +76,7 @@
         "DSAExperimentation/Domain/Mathematics/Measure/PacLearning.cs",
         "DSAExperimentation/Domain/Mathematics/Measure/BiasVariance.cs",
         "DSAExperimentation/Domain/Mathematics/Measure/RademacherComplexity.cs",
-        "DSAExperimentation/Domain/Mathematics/Measure/ProbabilityLaws.cs"
+        "DSAExperimentation/Domain/Mathematics/Measure/Concentration.cs"
       ],
       "symbol": "VcDimension",
       "tests": [
@@ -144,9 +144,11 @@
         "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/Detection.cs",
         "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/WalshCodes.cs",
         "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/Ofdm.cs",
-        "DSAExperimentation/Domain/Mathematics/Algebra/Harmonic/SignalAnalysis.cs",
+        "DSAExperimentation/Domain/Mathematics/Algebra/Representations/OpenLoopResponse.cs",
+        "DSAExperimentation/Domain/Mathematics/Algebra/Representations/RootLocus.cs",
+        "DSAExperimentation/Domain/Mathematics/Algebra/Harmonic/NyquistSampling.cs",
+        "DSAExperimentation/Domain/Mathematics/Algebra/Harmonic/FastFourierTransform.cs",
         "DSAExperimentation/Domain/Mathematics/Algebra/Representations/TransferFunction.cs",
-        "DSAExperimentation/Domain/Mathematics/Algebra/Representations/ControlAnalysis.cs",
         "DSAExperimentation/Domain/Mathematics/Algebra/Representations/StateSpaceModel.cs",
         "DSAExperimentation/Domain/Mathematics/Algebra/Representations/KalmanFilter1D.cs",
         "DSAExperimentation/Domain/Mathematics/Algebra/Representations/SignalFlowGraph.cs"
@@ -467,7 +469,9 @@
       "status": "implemented",
       "notes": "All 7 worklist requirements are covered (6 covered, 1 context).",
       "evidence": [
-        "DSAExperimentation/Domain/Mathematics/Measure/ProbabilityLaws.cs"
+        "DSAExperimentation/Domain/Mathematics/Measure/Concentration.cs",
+        "DSAExperimentation/Domain/Mathematics/Measure/LimitTheorems.cs",
+        "DSAExperimentation/Domain/Mathematics/Measure/BayesRule.cs"
       ],
       "symbol": "Concentration",
       "tests": [
@@ -482,13 +486,17 @@
       "evidence": [
         "DSAExperimentation/Domain/Mathematics/Measure/NeymanPearson.cs",
         "DSAExperimentation/Domain/Mathematics/Measure/LeastSquares.cs",
-        "DSAExperimentation/Domain/Mathematics/Measure/StatisticalInference.cs"
+        "DSAExperimentation/Domain/Mathematics/Measure/SampleLikelihood.cs",
+        "DSAExperimentation/Domain/Mathematics/Measure/AdmissibleDecisionRules.cs",
+        "DSAExperimentation/Domain/Mathematics/Measure/CramerRao.cs"
       ],
-      "symbol": "NeymanPearson",
+      "symbol": "CramerRao",
       "tests": [
-        "DSAExperimentation.Tests/Domain/Mathematics/Measure/StatisticalInferenceTests.cs"
+        "DSAExperimentation.Tests/Domain/Mathematics/Measure/CramerRaoTests.cs",
+        "DSAExperimentation.Tests/Domain/Mathematics/Measure/SampleLikelihoodTests.cs",
+        "DSAExperimentation.Tests/Domain/Mathematics/Measure/AdmissibleDecisionRulesTests.cs"
       ],
-      "testSymbol": "StatisticalInferenceTests"
+      "testSymbol": "CramerRaoTests"
     },
     {
       "source": "Microeconomics — Arrow's theorem, mechanism design, the welfare theorems, and revealed preference",
@@ -694,13 +702,15 @@
       "status": "implemented",
       "notes": "All exponential-family/Fisher-metric spine requirements are covered or context: log-partition gradient/Legendre duality, Fisher metric/Cramer-Rao, Rao-Blackwell, Cramer and Gauss-Markov witnesses.",
       "evidence": [
-        "DSAExperimentation/Domain/Mathematics/Measure/InformationGeometry.cs"
+        "DSAExperimentation/Domain/Mathematics/Measure/BernoulliFamily.cs",
+        "DSAExperimentation/Domain/Mathematics/Measure/RelativeEntropy.cs"
       ],
-      "symbol": "InformationGeometry",
+      "symbol": "BernoulliFamily",
       "tests": [
-        "DSAExperimentation.Tests/Domain/Mathematics/Measure/InformationGeometryTests.cs"
+        "DSAExperimentation.Tests/Domain/Mathematics/Measure/BernoulliFamilyTests.cs",
+        "DSAExperimentation.Tests/Domain/Mathematics/Measure/RelativeEntropyTests.cs"
       ],
-      "testSymbol": "InformationGeometryTests"
+      "testSymbol": "BernoulliFamilyTests"
     },
     {
       "source": "Mathematical physics — the symplectic, Noether, gauge and index spines",
@@ -841,10 +851,14 @@
       "domain": "Formal sciences",
       "status": "witnessed",
       "evidence": [
-        "DSAExperimentation/Domain/Mathematics/Measure/StatisticalInference.cs",
+        "DSAExperimentation/Domain/Mathematics/Measure/SampleLikelihood.cs",
+        "DSAExperimentation/Domain/Mathematics/Measure/AdmissibleDecisionRules.cs",
+        "DSAExperimentation/Domain/Mathematics/Measure/CramerRao.cs",
+        "DSAExperimentation/Domain/Mathematics/Measure/Concentration.cs",
+        "DSAExperimentation/Domain/Mathematics/Measure/LimitTheorems.cs",
+        "DSAExperimentation/Domain/Mathematics/Measure/BayesRule.cs",
         "DSAExperimentation/Domain/Mathematics/Measure/LeastSquares.cs",
         "DSAExperimentation/Domain/Mathematics/Measure/NeymanPearson.cs",
-        "DSAExperimentation/Domain/Mathematics/Measure/ProbabilityLaws.cs",
         "DSAExperimentation.Tests/Domain/Mathematics/Measure"
       ],
       "notes": "Concentration, Bayes, Cramer-Rao, sufficiency, testing, least squares.",
@@ -1088,13 +1102,15 @@
       "evidence": [
         "DSAExperimentation/Domain/Computing/Circuits/AnalogCircuits.cs",
         "DSAExperimentation/Domain/Mathematics/Algebra/Representations/TransferFunction.cs",
-        "DSAExperimentation/Domain/Mathematics/Algebra/Representations/ControlAnalysis.cs",
+        "DSAExperimentation/Domain/Mathematics/Algebra/Representations/OpenLoopResponse.cs",
+        "DSAExperimentation/Domain/Mathematics/Algebra/Representations/RootLocus.cs",
         "DSAExperimentation/Domain/Mathematics/Algebra/Representations/StateSpaceModel.cs",
         "DSAExperimentation/Domain/Mathematics/Algebra/Representations/KalmanFilter1D.cs",
         "DSAExperimentation/Domain/Science/Engineering/EngineeringFacts.cs",
         "DSAExperimentation.Tests/Domain/Computing/Circuits/CircuitTests.cs",
         "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/TransferFunctionTests.cs",
-        "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/ControlAnalysisTests.cs",
+        "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/OpenLoopResponseTests.cs",
+        "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/RootLocusTests.cs",
         "DSAExperimentation.Tests/Domain/Science/Engineering/EngineeringTests.cs"
       ],
       "notes": "Nodal analysis, Mobius/Smith chart, symmetrical components, transfer matrices, AC series-RLC impedance and classical transfer-function/state-space/Kalman control analysis.",

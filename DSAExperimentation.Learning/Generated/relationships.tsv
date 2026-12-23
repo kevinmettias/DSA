@@ -4882,7 +4882,7 @@ DSAExperimentation.Domain.Mathematics.Topology.Tilings.PolyformTiling`2	requires
 DSAExperimentation.Domain.Mathematics.Topology.Tilings.PolyformTiling`2	requires	DSAExperimentation.Domain.Mathematics.Topology.IPolyformCells`1	Declared	declaration: generic constraint
 DSAExperimentation.Domain.Mathematics.Topology.Tilings.PolyformTiling`2	requires	DSAExperimentation.Domain.Mathematics.Topology.Tilings.IPieceSupply	Declared	declaration: generic constraint
 DSAExperimentation.Domain.Mathematics.Topology.Torus	implements	DSAExperimentation.Domain.Mathematics.Topology.ISurface	Declared	declaration: implemented interface
-DSAExperimentation.Domain.Mathematics.Topology.TropicalGeometry	requires	DSAExperimentation.Domain.Mathematics.Algebra.Semirings.ISelectiveSemiring`1	Declared	declaration: generic constraint
+DSAExperimentation.Domain.Mathematics.Topology.TropicalPolynomial	requires	DSAExperimentation.Domain.Mathematics.Algebra.Semirings.ISelectiveSemiring`1	Declared	declaration: generic constraint
 DSAExperimentation.Domain.Mathematics.Topology.VectorMatroid`1	implements	DSAExperimentation.Domain.Mathematics.Topology.IMatroid`1	Declared	declaration: implemented interface
 DSAExperimentation.Domain.Mathematics.Topology.VectorMatroid`1	requires	DSAExperimentation.Domain.Mathematics.Algebra.Rings.IField`1	Declared	declaration: generic constraint
 DSAExperimentation.Domain.Science.Chemistry.MassActionEquilibrium	requires	DSAExperimentation.Domain.Mathematics.Algebra.Modulus.IPrimeModulus	Declared	declaration: generic constraint

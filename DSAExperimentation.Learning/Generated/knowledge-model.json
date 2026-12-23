@@ -34510,7 +34510,7 @@
       "source": "declaration: implemented interface"
     },
     {
-      "from": "DSAExperimentation.Domain.Mathematics.Topology.TropicalGeometry",
+      "from": "DSAExperimentation.Domain.Mathematics.Topology.TropicalPolynomial",
       "kind": "requires",
       "to": "DSAExperimentation.Domain.Mathematics.Algebra.Semirings.ISelectiveSemiring\u00601",
       "evidence": "Declared",

@@ -643,7 +643,7 @@
             "DSAExperimentation/Domain/Mathematics/Measure/PacLearning.cs",
             "DSAExperimentation/Domain/Mathematics/Measure/BiasVariance.cs",
             "DSAExperimentation/Domain/Mathematics/Measure/RademacherComplexity.cs",
-            "DSAExperimentation/Domain/Mathematics/Measure/ProbabilityLaws.cs"
+            "DSAExperimentation/Domain/Mathematics/Measure/Concentration.cs"
           ],
           "symbol": "VcDimension",
           "tests": [
@@ -667,7 +667,7 @@
             "DSAExperimentation/Domain/Mathematics/Measure/PacLearning.cs",
             "DSAExperimentation/Domain/Mathematics/Measure/BiasVariance.cs",
             "DSAExperimentation/Domain/Mathematics/Measure/RademacherComplexity.cs",
-            "DSAExperimentation/Domain/Mathematics/Measure/ProbabilityLaws.cs"
+            "DSAExperimentation/Domain/Mathematics/Measure/Concentration.cs"
           ],
           "symbol": "VcDimension",
           "tests": [
@@ -691,7 +691,7 @@
             "DSAExperimentation/Domain/Mathematics/Measure/PacLearning.cs",
             "DSAExperimentation/Domain/Mathematics/Measure/BiasVariance.cs",
             "DSAExperimentation/Domain/Mathematics/Measure/RademacherComplexity.cs",
-            "DSAExperimentation/Domain/Mathematics/Measure/ProbabilityLaws.cs"
+            "DSAExperimentation/Domain/Mathematics/Measure/Concentration.cs"
           ],
           "symbol": "VcDimension",
           "tests": [
@@ -852,7 +852,7 @@
           "status": "covered",
           "notes": "Worklist requirement matched globally to BayesRule and test ProbabilityAndStatisticsTests.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Measure/ProbabilityLaws.cs"
+            "DSAExperimentation/Domain/Mathematics/Measure/BayesRule.cs"
           ],
           "symbol": "BayesRule",
           "tests": [
@@ -1130,13 +1130,15 @@
           "notes": "Worklist requirement mapped to subject/signal/wavelets: Orthonormal Haar and Daubechies-4 multiresolution wavelet transforms are implemented and tested; continuous/general wavelet analysis is tracked under continuous_wavelet_analysis.",
           "outlineRef": "subject/signal/wavelets",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Algebra/Harmonic/SignalAnalysis.cs"
+            "DSAExperimentation/Domain/Mathematics/Algebra/Harmonic/HaarWavelet.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Harmonic/Daubechies4Wavelet.cs"
           ],
-          "symbol": "FastFourierTransform",
+          "symbol": "HaarWavelet",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Harmonic/SignalAnalysisTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Harmonic/HaarWaveletTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Harmonic/Daubechies4WaveletTests.cs"
           ],
-          "testSymbol": "SignalAnalysisTests"
+          "testSymbol": "HaarWaveletTests"
         },
         {
           "id": "r082",
@@ -1157,15 +1159,17 @@
           "notes": "Worklist requirement mapped to subject/control/frequency_domain: Bode magnitude/phase samples, Nyquist points and root-locus poles (with general polynomial roots) are implemented and tested; full Nyquist encirclement and multivariable control are tracked under nyquist_encirclement_and_multivariable_control.",
           "outlineRef": "subject/control/frequency_domain",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/ControlAnalysis.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/OpenLoopResponse.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/RootLocus.cs",
             "DSAExperimentation/Domain/Mathematics/Algebra/Representations/PolynomialRoots.cs"
           ],
-          "symbol": "ControlAnalysis",
+          "symbol": "OpenLoopResponse",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/ControlAnalysisTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/OpenLoopResponseTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/RootLocusTests.cs",
             "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/PolynomialRootsTests.cs"
           ],
-          "testSymbol": "ControlAnalysisTests"
+          "testSymbol": "OpenLoopResponseTests"
         },
         {
           "id": "r085",
@@ -2154,7 +2158,8 @@
           "notes": "Worklist requirement mapped to field/electrical_engineering/analog_circuits_and_control: Nodal analysis, Mobius/Smith/sequences, RLC and finite control-analysis witnesses are implemented and tested; power/RF and device electromagnetics are the separate deferred item.",
           "outlineRef": "field/electrical_engineering/analog_circuits_and_control",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/ControlAnalysis.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/OpenLoopResponse.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/RootLocus.cs",
             "DSAExperimentation/Domain/Mathematics/Algebra/Representations/TransferFunction.cs",
             "DSAExperimentation/Domain/Computing/Circuits/AnalogCircuits.cs",
             "DSAExperimentation/Domain/Science/Engineering/EngineeringFacts.cs"
@@ -2173,7 +2178,7 @@
           "outlineRef": "subject/signal/fourier_fft",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Algebra/Harmonic/FiniteFourier.cs",
-            "DSAExperimentation/Domain/Mathematics/Algebra/Harmonic/SignalAnalysis.cs"
+            "DSAExperimentation/Domain/Mathematics/Algebra/Harmonic/FastFourierTransform.cs"
           ],
           "symbol": "FiniteFourier",
           "tests": [
@@ -3959,13 +3964,13 @@
           "status": "covered",
           "notes": "Worklist requirement matched globally to InformationInequalities and test InformationGeometryTests.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Measure/InformationGeometry.cs"
+            "DSAExperimentation/Domain/Mathematics/Measure/Concentration.cs"
           ],
-          "symbol": "InformationInequalities",
+          "symbol": "Concentration",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Measure/InformationGeometryTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Measure/ConcentrationTests.cs"
           ],
-          "testSymbol": "InformationGeometryTests"
+          "testSymbol": "ConcentrationTests"
         },
         {
           "id": "r263",
@@ -3973,7 +3978,7 @@
           "status": "covered",
           "notes": "Worklist requirement matched globally to LimitTheorems and test ProbabilityAndStatisticsTests.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Measure/ProbabilityLaws.cs"
+            "DSAExperimentation/Domain/Mathematics/Measure/LimitTheorems.cs"
           ],
           "symbol": "LimitTheorems",
           "tests": [
@@ -3987,7 +3992,7 @@
           "status": "covered",
           "notes": "Worklist requirement matched globally to BayesRule and test ProbabilityAndStatisticsTests.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Measure/ProbabilityLaws.cs"
+            "DSAExperimentation/Domain/Mathematics/Measure/BayesRule.cs"
           ],
           "symbol": "BayesRule",
           "tests": [
@@ -4008,7 +4013,8 @@
           "notes": "Worklist requirement mapped to field/statistics/probability_and_concentration: Concentration inequalities, Bayes rule and limit-theorem facts are implemented and tested; general measure theory/continuous analysis is tracked under mathematics/continuous_real_and_functional_analysis.",
           "outlineRef": "field/statistics/probability_and_concentration",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Measure/ProbabilityLaws.cs",
+            "DSAExperimentation/Domain/Mathematics/Measure/Concentration.cs",
+            "DSAExperimentation/Domain/Mathematics/Measure/LimitTheorems.cs",
             "DSAExperimentation/Domain/Mathematics/Measure/DistributionSamplers.cs"
           ],
           "symbol": "Concentration",
@@ -4024,7 +4030,8 @@
           "notes": "Worklist requirement mapped to field/statistics/probability_and_concentration: Concentration inequalities, Bayes rule and limit-theorem facts are implemented and tested; general measure theory/continuous analysis is tracked under mathematics/continuous_real_and_functional_analysis.",
           "outlineRef": "field/statistics/probability_and_concentration",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Measure/ProbabilityLaws.cs",
+            "DSAExperimentation/Domain/Mathematics/Measure/Concentration.cs",
+            "DSAExperimentation/Domain/Mathematics/Measure/LimitTheorems.cs",
             "DSAExperimentation/Domain/Mathematics/Measure/DistributionSamplers.cs"
           ],
           "symbol": "Concentration",
@@ -4039,7 +4046,7 @@
           "status": "covered",
           "notes": "Worklist requirement matched globally to BayesRule and test ProbabilityAndStatisticsTests.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Measure/ProbabilityLaws.cs"
+            "DSAExperimentation/Domain/Mathematics/Measure/BayesRule.cs"
           ],
           "symbol": "BayesRule",
           "tests": [
@@ -4077,7 +4084,9 @@
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Measure/NeymanPearson.cs",
             "DSAExperimentation/Domain/Mathematics/Measure/LeastSquares.cs",
-            "DSAExperimentation/Domain/Mathematics/Measure/StatisticalInference.cs"
+            "DSAExperimentation/Domain/Mathematics/Measure/SampleLikelihood.cs",
+            "DSAExperimentation/Domain/Mathematics/Measure/AdmissibleDecisionRules.cs",
+            "DSAExperimentation/Domain/Mathematics/Measure/CramerRao.cs"
           ],
           "symbol": "NeymanPearson",
           "tests": [
@@ -4095,7 +4104,9 @@
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Measure/NeymanPearson.cs",
             "DSAExperimentation/Domain/Mathematics/Measure/LeastSquares.cs",
-            "DSAExperimentation/Domain/Mathematics/Measure/StatisticalInference.cs"
+            "DSAExperimentation/Domain/Mathematics/Measure/SampleLikelihood.cs",
+            "DSAExperimentation/Domain/Mathematics/Measure/AdmissibleDecisionRules.cs",
+            "DSAExperimentation/Domain/Mathematics/Measure/CramerRao.cs"
           ],
           "symbol": "NeymanPearson",
           "tests": [
@@ -4147,7 +4158,9 @@
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Measure/NeymanPearson.cs",
             "DSAExperimentation/Domain/Mathematics/Measure/LeastSquares.cs",
-            "DSAExperimentation/Domain/Mathematics/Measure/StatisticalInference.cs"
+            "DSAExperimentation/Domain/Mathematics/Measure/SampleLikelihood.cs",
+            "DSAExperimentation/Domain/Mathematics/Measure/AdmissibleDecisionRules.cs",
+            "DSAExperimentation/Domain/Mathematics/Measure/CramerRao.cs"
           ],
           "symbol": "NeymanPearson",
           "tests": [
@@ -4165,7 +4178,9 @@
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Measure/NeymanPearson.cs",
             "DSAExperimentation/Domain/Mathematics/Measure/LeastSquares.cs",
-            "DSAExperimentation/Domain/Mathematics/Measure/StatisticalInference.cs"
+            "DSAExperimentation/Domain/Mathematics/Measure/SampleLikelihood.cs",
+            "DSAExperimentation/Domain/Mathematics/Measure/AdmissibleDecisionRules.cs",
+            "DSAExperimentation/Domain/Mathematics/Measure/CramerRao.cs"
           ],
           "symbol": "NeymanPearson",
           "tests": [
@@ -5572,13 +5587,13 @@
           "status": "covered",
           "notes": "Implemented general n-dimensional Weyl tensor; verified nonzero trace-free Weyl curvature and symmetries on a 4D product-sphere metric.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Topology/Riemannian.cs"
+            "DSAExperimentation/Domain/Mathematics/Topology/RiemannianCurvature.cs"
           ],
           "symbol": "WeylTensor",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Topology/RiemannianGeometryTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Topology/RiemannianCurvatureTests.cs"
           ],
-          "testSymbol": "RiemannianGeometryTests"
+          "testSymbol": "RiemannianCurvatureTests"
         },
         {
           "id": "r19",
@@ -6139,13 +6154,13 @@
           "status": "covered",
           "notes": "Finite Bernoulli log-partition, gradient mean and Legendre conjugate witnesses implemented and tested.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Measure/StatisticalCrownLaws.cs"
+            "DSAExperimentation/Domain/Mathematics/Measure/ExponentialFamilies.cs"
           ],
           "symbol": "ExponentialFamilies",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Measure/StatisticalCrownLawsTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Measure/ExponentialFamiliesTests.cs"
           ],
-          "testSymbol": "StatisticalCrownLawsTests"
+          "testSymbol": "ExponentialFamiliesTests"
         },
         {
           "id": "r4",
@@ -6153,15 +6168,15 @@
           "status": "covered",
           "notes": "Fisher information metric, Cramer-Rao bound and Riemannian geometry witnesses cover the Fisher-metric spine.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Measure/InformationGeometry.cs",
-            "DSAExperimentation/Domain/Mathematics/Measure/StatisticalInference.cs"
+            "DSAExperimentation/Domain/Mathematics/Measure/BernoulliFamily.cs",
+            "DSAExperimentation/Domain/Mathematics/Measure/CramerRao.cs"
           ],
-          "symbol": "InformationGeometry",
+          "symbol": "BernoulliFamily",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Measure/InformationGeometryTests.cs",
-            "DSAExperimentation.Tests/Domain/Mathematics/Measure/StatisticalInferenceTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Measure/BernoulliFamilyTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Measure/CramerRaoTests.cs"
           ],
-          "testSymbol": "InformationGeometryTests"
+          "testSymbol": "BernoulliFamilyTests"
         },
         {
           "id": "r5a",
@@ -6169,13 +6184,13 @@
           "status": "covered",
           "notes": "Finite Rao-Blackwell variance reduction and Lehmann-Scheffe conditional expectation witnesses implemented and tested.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Measure/StatisticalCrownLaws.cs"
+            "DSAExperimentation/Domain/Mathematics/Measure/RaoBlackwell.cs"
           ],
           "symbol": "RaoBlackwell",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Measure/StatisticalCrownLawsTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Measure/RaoBlackwellTests.cs"
           ],
-          "testSymbol": "StatisticalCrownLawsTests"
+          "testSymbol": "RaoBlackwellTests"
         },
         {
           "id": "r5b",
@@ -6183,13 +6198,13 @@
           "status": "covered",
           "notes": "Cramer large-deviation Legendre rate function check implemented and tested.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Measure/StatisticalCrownLaws.cs"
+            "DSAExperimentation/Domain/Mathematics/Measure/LargeDeviations.cs"
           ],
           "symbol": "LargeDeviations",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Measure/StatisticalCrownLawsTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Measure/LargeDeviationsTests.cs"
           ],
-          "testSymbol": "StatisticalCrownLawsTests"
+          "testSymbol": "LargeDeviationsTests"
         },
         {
           "id": "r5c",
@@ -6197,13 +6212,13 @@
           "status": "covered",
           "notes": "Gauss-Markov OLS residual orthogonality and projection witness implemented and tested.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Measure/StatisticalCrownLaws.cs"
+            "DSAExperimentation/Domain/Mathematics/Measure/GaussMarkov.cs"
           ],
           "symbol": "GaussMarkov",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Measure/StatisticalCrownLawsTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Measure/GaussMarkovTests.cs"
           ],
-          "testSymbol": "StatisticalCrownLawsTests"
+          "testSymbol": "GaussMarkovTests"
         },
         {
           "id": "r6",

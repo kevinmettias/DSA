@@ -53,10 +53,10 @@ public sealed class U54BoundaryGeometryTopologyTests
         var riemannian = new RiemannianFinslerMetric(new EuclideanRiemannianMetric());
         var randers = new RandersFinslerMetric();
 
-        Assert.True(FinslerGeometry.SatisfiesNormLaws(riemannian, points, directions, scales));
-        Assert.True(FinslerGeometry.SatisfiesNormLaws(randers, points, directions, scales));
+        Assert.True(FinslerNormLaws.SatisfiesNormLaws(riemannian, points, directions, scales));
+        Assert.True(FinslerNormLaws.SatisfiesNormLaws(randers, points, directions, scales));
         Assert.NotEqual(randers.Norm(points, [1.0, 0.0]), randers.Norm(points, [-1.0, 0.0]));
-        Assert.False(FinslerGeometry.SatisfiesTriangleInequality(new NonTriangleNorm(), points, directions));
+        Assert.False(FinslerNormLaws.SatisfiesTriangleInequality(new NonTriangleNorm(), points, directions));
     }
 
     [Fact]
@@ -68,34 +68,34 @@ public sealed class U54BoundaryGeometryTopologyTests
         double[] left = [1.0, 0.0];
         double[] right = [1.0, 1.0];
 
-        Assert.True(ConformalGeometry.IsConformal(euclidean, scaled, point));
+        Assert.True(ConformalEquivalence.IsConformal(euclidean, scaled, point));
         Assert.Equal(
-            ConformalGeometry.Angle(euclidean, point, left, right),
-            ConformalGeometry.Angle(scaled, point, left, right),
+            ConformalEquivalence.Angle(euclidean, point, left, right),
+            ConformalEquivalence.Angle(scaled, point, left, right),
             9);
-        Assert.False(ConformalGeometry.IsConformal(euclidean, new AnisotropicMetric(), point));
+        Assert.False(ConformalEquivalence.IsConformal(euclidean, new AnisotropicMetric(), point));
     }
 
     [Fact]
     public void SyntheticDifferential_InfinitesimalSquaresToZeroAndComputesDerivative()
     {
-        Assert.True(SyntheticDifferentialGeometry.SatisfiesNilpotentAxiom);
-        Assert.True(SyntheticDifferentialGeometry.IsNilpotent(DualNumber.Epsilon));
-        Assert.False(SyntheticDifferentialGeometry.IsNilpotent(DualNumber.One));
+        Assert.True(NilpotentInfinitesimal.SatisfiesNilpotentAxiom);
+        Assert.True(NilpotentInfinitesimal.IsNilpotent(DualNumber.Epsilon));
+        Assert.False(NilpotentInfinitesimal.IsNilpotent(DualNumber.One));
 
-        var evaluated = SyntheticDifferentialGeometry.Evaluate(value => DualNumber.Multiply(value, value), 3.0);
+        var evaluated = NilpotentInfinitesimal.Evaluate(value => DualNumber.Multiply(value, value), 3.0);
         Assert.Equal(9.0, evaluated.Real);
         Assert.Equal(6.0, evaluated.Infinitesimal);
-        Assert.Equal(6.0, SyntheticDifferentialGeometry.Derivative(value => DualNumber.Multiply(value, value), 3.0));
+        Assert.Equal(6.0, NilpotentInfinitesimal.Derivative(value => DualNumber.Multiply(value, value), 3.0));
     }
 
     [Fact]
     public void Tropical_EvaluatesPolynomialAndTropicalLineIsAMetricGraph()
     {
-        var value = TropicalGeometry.EvaluatePolynomial<MinPlus<long>, long>([3L, 2L, 1L], 4L);
+        var value = TropicalPolynomial.EvaluatePolynomial<MinPlus<long>, long>([3L, 2L, 1L], 4L);
         Assert.Equal(3L, value);
 
-        var line = TropicalGeometry.TropicalLine(2.0);
+        var line = TropicalCurve.TropicalLine(2.0);
         Assert.Equal(4, line.VertexCount);
         Assert.Equal(4.0, line.ShortestDistance(1, 2), 9);
         Assert.Equal(2.0, line.ShortestDistance(0, 1), 9);

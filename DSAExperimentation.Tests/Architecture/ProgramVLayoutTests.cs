@@ -25,18 +25,21 @@ public sealed class ProgramVLayoutTests
     // named this way says which subject its content came from, not what it is.
     private static readonly Regex FieldName = new(
         @"(?:Theory|Theories|Logics?|Epistemology|Physics|Mechanics|Relativity|Electromagnetism|[Ee]conomics?"
-        + @"|Econometrics|Statistics|Finance|Ontology)(?:Theorems|Facts|Models|Laws|Spine)?$",
+        + @"|Econometrics|Statistics|Finance|Ontology|Geometry|Calculus|Analysis|Inference|Probability)"
+        + @"(?:Theorems|Facts|Models|Laws|Spine|Contracts|Verification)?$",
         RegexOptions.Compiled | RegexOptions.CultureInvariant);
 
     // The owner's exception (2026-12-23): a name stays when it is the name of the structure itself. A logic is
-    // a language with its semantics or its decision procedure; a Lawvere theory, a topological field theory
-    // and an RDF ontology are objects; K-theory is the invariant its type computes; a homotopy is a map.
+    // a language with its semantics or its decision procedure; a sequent calculus is a proof system; a Lawvere
+    // theory, a topological field theory, an RDF ontology, an incidence geometry and one spacetime's geometry
+    // are objects; K-theory is the invariant its type computes; a homotopy is a map.
     private static readonly string[] StructureNames =
     [
         "BelnapLogic", "CounterfactualLogic", "DefaultLogic", "DeonticLogic", "DescriptionLogic", "DoxasticLogic",
         "DynamicLogic", "EpistemicLogic", "FreeLogic", "GroupTheory", "HoareLogic", "Homotopy", "ILawvereTheory",
-        "IndependenceFriendlyLogic", "InfinitaryLogic", "KTheory", "LawvereTheory", "MonoidTheory", "RdfOntology",
-        "TemporalLogic", "TopologicalFieldTheory",
+        "IncidenceGeometryLaws", "IndependenceFriendlyLogic", "InfinitaryLogic", "KTheory", "LawvereTheory",
+        "LinearSequentCalculus", "MonoidTheory", "RdfOntology", "SchwarzschildGeometry", "TemporalLogic",
+        "TopologicalFieldTheory",
     ];
 
     private static readonly Regex TopLevelType = new(
@@ -80,8 +83,8 @@ public sealed class ProgramVLayoutTests
             "Named for a field rather than for what it is: " + string.Join(", ", offences));
         Assert.All(StructureNames, name => Assert.Contains(name, names));
         Assert.Equal(
-            ["Economics", "MathematicalPhysics", "ModelTheoryTheorems", "ProofTheory"],
-            FieldNamed(["Economics", "MathematicalPhysics", "ModelTheoryTheorems", "ProofTheory", "TemporalLogic", "ProofChecker"]));
+            ["Economics", "GeometryContracts", "MathematicalPhysics", "ModelTheoryTheorems", "ProofTheory"],
+            FieldNamed(["Economics", "GeometryContracts", "MathematicalPhysics", "ModelTheoryTheorems", "ProofTheory", "TemporalLogic", "ProofChecker"]));
     }
 
     [Fact]
