@@ -29,6 +29,161 @@ public static class SubstitutionModels
 
         return matrix;
     }
+
+    /// <summary>The zero-row-sum Jukes-Cantor rate generator Q.</summary>
+    /// <param name="states">The alphabet size, at least two.</param>
+    /// <returns>The generator matrix.</returns>
+    public static double[,] JukesCantorGenerator(int states)
+    {
+        ArgumentOutOfRangeException.ThrowIfLessThan(states, 2);
+        var generator = new double[states, states];
+        var offDiagonal = 1.0 / (states - 1.0);
+        for (var row = 0; row < states; row++)
+        {
+            for (var column = 0; column < states; column++)
+            {
+                generator[row, column] = row == column ? -1.0 : offDiagonal;
+            }
+        }
+
+        return generator;
+    }
+
+    /// <summary>Computes exp(M t) by scaling-and-Taylor matrix exponential.</summary>
+    /// <param name="matrix">The square matrix M.</param>
+    /// <param name="time">The nonnegative time.</param>
+    /// <returns>The matrix exponential.</returns>
+    public static double[,] MatrixExponential(double[,] matrix, double time)
+    {
+        ArgumentNullException.ThrowIfNull(matrix);
+        var size = matrix.GetLength(0);
+        if (size == 0 || matrix.GetLength(1) != size || time < 0)
+        {
+            throw new ArgumentException("A square matrix and nonnegative time are required.");
+        }
+
+        var scaled = new double[size, size];
+        for (var row = 0; row < size; row++)
+        {
+            for (var column = 0; column < size; column++)
+            {
+                scaled[row, column] = matrix[row, column] * time;
+            }
+        }
+
+        var result = new double[size, size];
+        var term = new double[size, size];
+        for (var index = 0; index < size; index++)
+        {
+            result[index, index] = 1.0;
+            term[index, index] = 1.0;
+        }
+
+        for (var order = 1; order <= 40; order++)
+        {
+            term = Multiply(term, scaled);
+            var maximum = 0.0;
+            for (var row = 0; row < size; row++)
+            {
+                for (var column = 0; column < size; column++)
+                {
+                    term[row, column] /= order;
+                    result[row, column] += term[row, column];
+                    maximum = Math.Max(maximum, Math.Abs(term[row, column]));
+                }
+            }
+
+            if (maximum < 1e-15)
+            {
+                break;
+            }
+        }
+
+        return result;
+    }
+
+    /// <summary>The Kimura two-parameter transition matrix between A, G, C and T.</summary>
+    /// <param name="branchLength">The branch length t.</param>
+    /// <param name="kappa">The transition/transversion ratio κ.</param>
+    /// <returns>The four-by-four transition matrix.</returns>
+    public static double[,] KimuraTransition(double branchLength, double kappa)
+    {
+        if (branchLength < 0 || kappa <= 0)
+        {
+            throw new ArgumentOutOfRangeException(nameof(kappa));
+        }
+
+        var beta = 1.0 / (kappa + 2.0);
+        var alpha = kappa * beta;
+        var decayTransversion = Math.Exp(-4 * beta * branchLength);
+        var decayAll = Math.Exp(-2 * (alpha + beta) * branchLength);
+        var same = 0.25 + (0.25 * decayTransversion) + (0.5 * decayAll);
+        var transition = 0.25 + (0.25 * decayTransversion) - (0.5 * decayAll);
+        var transversion = 0.25 - (0.25 * decayTransversion);
+        var matrix = new double[4, 4];
+        // States are ordered A, G, C, T; A<->G and C<->T are transitions.
+        bool IsTransition(int first, int second) =>
+            (first, second) is (0, 1) or (1, 0) or (2, 3) or (3, 2);
+        for (var row = 0; row < 4; row++)
+        {
+            for (var column = 0; column < 4; column++)
+            {
+                matrix[row, column] = row == column
+                    ? same
+                    : IsTransition(row, column) ? transition : transversion;
+            }
+        }
+
+        return matrix;
+    }
+
+    /// <summary>The Felsenstein F81 transition matrix with unequal base frequencies.</summary>
+    /// <param name="frequencies">The stationary base frequencies.</param>
+    /// <param name="branchLength">The branch length t.</param>
+    /// <returns>The transition matrix.</returns>
+    public static double[,] FelsensteinTransition(double[] frequencies, double branchLength)
+    {
+        ArgumentNullException.ThrowIfNull(frequencies);
+        if (frequencies.Length == 0 || Math.Abs(frequencies.Sum() - 1.0) > 1e-9 || branchLength < 0)
+        {
+            throw new ArgumentException("Frequencies must sum to one and branch length be nonnegative.");
+        }
+
+        var decay = Math.Exp(-branchLength);
+        var size = frequencies.Length;
+        var matrix = new double[size, size];
+        for (var row = 0; row < size; row++)
+        {
+            for (var column = 0; column < size; column++)
+            {
+                matrix[row, column] = ((row == column ? decay : 0.0)
+                    + ((1 - decay) * frequencies[column]));
+            }
+        }
+
+        return matrix;
+    }
+
+    private static double[,] Multiply(double[,] first, double[,] second)
+    {
+        var size = first.GetLength(0);
+        var result = new double[size, size];
+        for (var row = 0; row < size; row++)
+        {
+            for (var column = 0; column < size; column++)
+            {
+                var sum = 0.0;
+                for (var inner = 0; inner < size; inner++)
+                {
+                    sum += first[row, inner] * second[inner, column];
+                }
+
+                result[row, column] = sum;
+            }
+        }
+
+        return result;
+    }
 }
 
 /// <summary>Walsh-Hadamard Fourier analysis on the genotype hypercube.</summary>
@@ -134,6 +289,130 @@ public static class RnaSecondaryStructure
 
     private static bool CanPair(char left, char right) =>
         (left, right) is ('A', 'U') or ('U', 'A') or ('G', 'C') or ('C', 'G') or ('G', 'U') or ('U', 'G');
+}
+
+/// <summary>Population-genetics fixed points, Wright-Fisher transition and coalescent rates.</summary>
+public static class PopulationGeneticsModels
+{
+    /// <summary>Iterates selection with symmetric mutation to a single-allele fixed point.</summary>
+    /// <param name="initialFrequency">The initial allele frequency in [0, 1].</param>
+    /// <param name="selectionCoefficient">The selection coefficient s.</param>
+    /// <param name="mutationRate">The symmetric mutation rate u in [0, 1].</param>
+    /// <param name="steps">The number of recurrence steps, positive.</param>
+    /// <returns>The allele frequency after the recurrence.</returns>
+    public static double SelectionMutationBalance(
+        double initialFrequency, double selectionCoefficient, double mutationRate, int steps = 10_000)
+    {
+        if (initialFrequency < 0 || initialFrequency > 1)
+        {
+            throw new ArgumentOutOfRangeException(nameof(initialFrequency));
+        }
+
+        if (mutationRate < 0 || mutationRate > 1)
+        {
+            throw new ArgumentOutOfRangeException(nameof(mutationRate));
+        }
+
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(steps);
+        var frequency = initialFrequency;
+        for (var step = 0; step < steps; step++)
+        {
+            var selected = frequency * (1 + selectionCoefficient) / (1 + (selectionCoefficient * frequency));
+            frequency = selected + (mutationRate * (1 - (2 * selected)));
+        }
+
+        return frequency;
+    }
+
+    /// <summary>The binomial Wright-Fisher distribution for one generation.</summary>
+    /// <param name="populationSize">The diploid/allele copy number N, positive.</param>
+    /// <param name="alleleCount">The current allele count in 0..N.</param>
+    /// <returns>Probabilities for allele counts 0..N in the next generation.</returns>
+    public static double[] WrightFisherTransition(int populationSize, int alleleCount)
+    {
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(populationSize);
+        if (alleleCount < 0 || alleleCount > populationSize)
+        {
+            throw new ArgumentOutOfRangeException(nameof(alleleCount));
+        }
+
+        var probability = alleleCount / (double)populationSize;
+        var distribution = new double[populationSize + 1];
+        for (var next = 0; next <= populationSize; next++)
+        {
+            distribution[next] = BinomialProbability(populationSize, next)
+                * Math.Pow(probability, next)
+                * Math.Pow(1 - probability, populationSize - next);
+        }
+
+        return distribution;
+    }
+
+    private static double BinomialProbability(int n, int k)
+    {
+        var result = 1.0;
+        for (var index = 1; index <= k; index++)
+        {
+            result = result * (n - index + 1) / index;
+        }
+
+        return result;
+    }
+}
+
+/// <summary>Kingman coalescent pairwise coalescence rates.</summary>
+public static class Coalescent
+{
+    /// <summary>The pairwise coalescence probability 1/(2N) per generation.</summary>
+    /// <param name="diploidPopulationSize">The effective population size N, positive.</param>
+    /// <returns>The coalescence probability.</returns>
+    public static double PairwiseCoalescenceProbability(int diploidPopulationSize)
+    {
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(diploidPopulationSize);
+        return 1.0 / (2.0 * diploidPopulationSize);
+    }
+
+    /// <summary>The expected pairwise time to coalescence 2N generations.</summary>
+    /// <param name="diploidPopulationSize">The effective population size N, positive.</param>
+    /// <returns>The expected number of generations.</returns>
+    public static double PairwiseExpectedGenerations(int diploidPopulationSize)
+    {
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(diploidPopulationSize);
+        return 2.0 * diploidPopulationSize;
+    }
+}
+
+/// <summary>Finite topological link and catenane linking-number witnesses.</summary>
+public static class TopologicalLinking
+{
+    /// <summary>The linking number: half the signed crossings between distinct components.</summary>
+    /// <param name="crossings">Crossings as (componentA, componentB, sign).</param>
+    /// <returns>The integer linking number.</returns>
+    public static int LinkingNumber(
+        IReadOnlyList<(int FirstComponent, int SecondComponent, int Sign)> crossings)
+    {
+        ArgumentNullException.ThrowIfNull(crossings);
+        var sum = 0;
+        foreach (var crossing in crossings)
+        {
+            if (crossing.Sign is not (1 or -1))
+            {
+                throw new ArgumentException("Crossing signs must be ±1.", nameof(crossings));
+            }
+
+            if (crossing.FirstComponent != crossing.SecondComponent)
+            {
+                sum += crossing.Sign;
+            }
+        }
+
+        if (sum % 2 != 0)
+        {
+            throw new ArgumentException("Linking crossing sum must be even.", nameof(crossings));
+        }
+
+        return sum / 2;
+    }
 }
 
 /// <summary>Topological DNA linking-number identity Lk = Tw + Wr.</summary>

@@ -73,4 +73,40 @@ public sealed class MathematicalBiologyTests
         Assert.True(double.IsFinite(identical));
         Assert.True(identical > mixed);
     }
+
+    [Fact]
+    public void SubstitutionExponentialsAndPopulationModels_Hold()
+    {
+        var generator = SubstitutionModels.JukesCantorGenerator(4);
+        var exponential = SubstitutionModels.MatrixExponential(generator, 0.3);
+        var direct = SubstitutionModels.JukesCantor(4, 0.3);
+        for (var row = 0; row < 4; row++)
+        {
+            for (var column = 0; column < 4; column++)
+            {
+                Assert.Equal(direct[row, column], exponential[row, column], 9);
+            }
+        }
+
+        var kimura = SubstitutionModels.KimuraTransition(0.2, 2.0);
+        Assert.Equal(1.0, kimura.GetLength(0) == 4 ? kimura[0, 0] + kimura[0, 1] + kimura[0, 2] + kimura[0, 3] : 0, 12);
+
+        var felsenstein = SubstitutionModels.FelsensteinTransition([0.4, 0.3, 0.2, 0.1], 0.5);
+        Assert.Equal(1.0, felsenstein[2, 0] + felsenstein[2, 1] + felsenstein[2, 2] + felsenstein[2, 3], 12);
+
+        var balance = PopulationGeneticsModels.SelectionMutationBalance(0.2, 0.5, 0.01);
+        Assert.InRange(balance, 0.0, 1.0);
+        Assert.InRange(PopulationGeneticsModels.SelectionMutationBalance(balance, 0.5, 0.01), balance - 1e-6, balance + 1e-6);
+
+        var wrightFisher = PopulationGeneticsModels.WrightFisherTransition(10, 3);
+        Assert.Equal(11, wrightFisher.Length);
+        Assert.Equal(1.0, wrightFisher.Sum(), 9);
+        var fixedState = PopulationGeneticsModels.WrightFisherTransition(5, 5);
+        Assert.Equal(1.0, fixedState[5], 12);
+
+        Assert.Equal(0.5, Coalescent.PairwiseCoalescenceProbability(1), 12);
+        Assert.Equal(200.0, Coalescent.PairwiseExpectedGenerations(100), 12);
+        Assert.Equal(1, TopologicalLinking.LinkingNumber([(0, 1, 1), (0, 1, 1)]));
+        Assert.Equal(0, TopologicalLinking.LinkingNumber([(0, 1, 1), (0, 1, -1)]));
+    }
 }

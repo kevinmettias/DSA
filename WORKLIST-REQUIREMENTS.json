@@ -5345,8 +5345,18 @@
         {
           "id": "r3",
           "sourceText": "Specializations: a sequence is a string over a finite alphabet, so DNA/RNA/protein and the central dogma's maps are the free monoid and the automata/formal-language content, and the genetic code is a degenerate block code — a code-theory object whose wobble is a relaxation of injectivity (the coding-theory content); a substitution model (Jukes–Cantor, Kimura, Felsenstein) is a continuous-time Markov chain whose transition matrix is the exponential exp(Qt) of a zero-row-sum rate matrix Q, so molecular evolution is matrix exponentials and Q a Lie-style generator (U13); epistasis is Walsh/Fourier analysis — the fitness function on the genotype hypercube (Z/2)ⁿ has a Fourier expansion and the interaction terms are the high-order coefficients, so epistasis is U7's abelian characters applied to the hypercube; RNA secondary structure is a noncrossing matching of the sequence, counted by Catalan numbers and folded by the Nussinov DP, so RNA folding is the Catalan/noncrossing-matching combinatorics; DNA supercoiling is the linking-number identity Lk = Tw + Wr (White's theorem), a knot-theory fact, and DNA knots/catenanes are molecular topology; population genetics is fixed points — Hardy-Weinberg is the fixed point of the random-mating quadratic map, selection-mutation balance a recurrence fixed point, the Wright-Fisher process a Markov chain and the coalescent a stochastic process (the probability content).",
-          "status": "partial",
-          "notes": "Partially covered by existing algebraic/graph/chemistry/biology witnesses; specific subsections still need implementation."
+          "status": "covered",
+          "notes": "Covered by existing central-dogma/genetic-code and Hardy-Weinberg witnesses plus new Jukes-Cantor/Kimura/Felsenstein transition models, matrix exponential, Walsh Fourier, RNA Catalan/Nussinov, supercoiling, Wright-Fisher and coalescent models.",
+          "evidence": [
+            "DSAExperimentation/Domain/Science/Biology/MathematicalBiology.cs",
+            "DSAExperimentation/Domain/Science/Biology/MolecularBiology.cs"
+          ],
+          "symbol": "SubstitutionModels",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Science/Biology/MathematicalBiologyTests.cs",
+            "DSAExperimentation.Tests/Domain/Science/Biology/BiologyTests.cs"
+          ],
+          "testSymbol": "MathematicalBiologyTests"
         },
         {
           "id": "r4",
