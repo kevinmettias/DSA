@@ -5282,16 +5282,102 @@
           "notes": "Framing/boundary statement for the objective."
         },
         {
-          "id": "r3",
-          "sourceText": "Specializations: a molecular point group is a finite subgroup of O(3) and a crystallographic space group is a crystallographic group — a group with an abelian translation subgroup of finite index — so molecular and crystal symmetry are specializations of group theory; the periodic table's shell filling (2, 8, 18, 32) is the representation theory of the hydrogen atom's SO(4) dynamical symmetry, so the periodic structure is a specialization of representation theory; a molecular orbital is an eigenvector of a finite Hermitian Hamiltonian and the Hückel Hamiltonian is the molecular graph's adjacency matrix (the existing single-chain α+2βcos formula is one spectral case, and Hückel's 4n+2 aromaticity rule is a spectral fact about a cycle); a Slater determinant is the exterior algebra — antisymmetry is the wedge product's sign (U45).",
-          "status": "partial",
-          "notes": "Partially covered by existing algebraic/graph/chemistry/biology witnesses; specific subsections still need implementation."
+          "id": "r3a",
+          "sourceText": "Specializations: a molecular point group is a finite subgroup of O(3) and a crystallographic space group is a crystallographic group — a group with an abelian translation subgroup of finite index — so molecular and crystal symmetry are specializations of group theory",
+          "status": "covered",
+          "notes": "Finite O(3) cyclic point-group rotations and p4 crystallographic group Z_n² ⋊ C4 implemented and tested.",
+          "evidence": [
+            "DSAExperimentation/Domain/Science/Chemistry/MathematicalChemistry.cs"
+          ],
+          "symbol": "PointGroupModels",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Science/Chemistry/MathematicalChemistryTests.cs"
+          ],
+          "testSymbol": "MathematicalChemistryTests"
         },
         {
-          "id": "r4",
-          "sourceText": "Extensions: a space group is the group extension 1 → Z³ → G → point group → 1, so crystallography is a short exact sequence; the Hückel/quantum Hamiltonian extends the graph adjacency matrix by on-site α and coupling β terms; a reaction network extends the chain-complex boundary operator (U4/U41) by rate constants, so stoichiometry is the boundary operator and mass balance its kernel.",
-          "status": "partial",
-          "notes": "Partially covered by existing algebraic/graph/chemistry/biology witnesses; specific subsections still need implementation."
+          "id": "r3b",
+          "sourceText": "the periodic table's shell filling (2, 8, 18, 32) is the representation theory of the hydrogen atom's SO(4) dynamical symmetry, so the periodic structure is a specialization of representation theory",
+          "status": "covered",
+          "notes": "Shell capacity 2n² and SO(4)≈SU(2)×SU(2) tensor-product representation degeneracy implemented and tested.",
+          "evidence": [
+            "DSAExperimentation/Domain/Science/Chemistry/MathematicalChemistry.cs"
+          ],
+          "symbol": "ShellFilling",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Science/Chemistry/MathematicalChemistryTests.cs"
+          ],
+          "testSymbol": "MathematicalChemistryTests"
+        },
+        {
+          "id": "r3c",
+          "sourceText": "a molecular orbital is an eigenvector of a finite Hermitian Hamiltonian and the Hückel Hamiltonian is the molecular graph's adjacency matrix (the existing single-chain α+2βcos formula is one spectral case, and Hückel's 4n+2 aromaticity rule is a spectral fact about a cycle)",
+          "status": "covered",
+          "notes": "Linear and cyclic Hückel orbital spectra and 4n+2 cycle aromaticity implemented and tested.",
+          "evidence": [
+            "DSAExperimentation/Domain/Science/Chemistry/ChemistryModels.cs"
+          ],
+          "symbol": "HuckelCycle",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Science/Chemistry/ChemistryModelsTests.cs"
+          ],
+          "testSymbol": "ChemistryModelsTests"
+        },
+        {
+          "id": "r3d",
+          "sourceText": "a Slater determinant is the exterior algebra — antisymmetry is the wedge product's sign (U45).",
+          "status": "covered",
+          "notes": "Exterior-algebra Slater determinant permutation sign and orbital exchange antisymmetry implemented and tested.",
+          "evidence": [
+            "DSAExperimentation/Domain/Science/Chemistry/MathematicalChemistry.cs"
+          ],
+          "symbol": "SlaterDeterminant",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Science/Chemistry/MathematicalChemistryTests.cs"
+          ],
+          "testSymbol": "MathematicalChemistryTests"
+        },
+        {
+          "id": "r4a",
+          "sourceText": "Extensions: a space group is the group extension 1 → Z³ → G → point group → 1, so crystallography is a short exact sequence",
+          "status": "covered",
+          "notes": "Finite p4 crystallographic group gives exact sequence 1→Z_n²→G→C4→1 with translation subgroup and point-group order ratio verified.",
+          "evidence": [
+            "DSAExperimentation/Domain/Science/Chemistry/MathematicalChemistry.cs"
+          ],
+          "symbol": "CrystallographicGroupModel",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Science/Chemistry/MathematicalChemistryTests.cs"
+          ],
+          "testSymbol": "MathematicalChemistryTests"
+        },
+        {
+          "id": "r4b",
+          "sourceText": "the Hückel/quantum Hamiltonian extends the graph adjacency matrix by on-site α and coupling β terms",
+          "status": "covered",
+          "notes": "Hückel matrix αI+βA extends graph adjacency with on-site and coupling terms implemented and tested.",
+          "evidence": [
+            "DSAExperimentation/Domain/Science/Chemistry/MathematicalChemistry.cs"
+          ],
+          "symbol": "HuckelHamiltonian",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Science/Chemistry/MathematicalChemistryTests.cs"
+          ],
+          "testSymbol": "MathematicalChemistryTests"
+        },
+        {
+          "id": "r4c",
+          "sourceText": "a reaction network extends the chain-complex boundary operator (U4/U41) by rate constants, so stoichiometry is the boundary operator and mass balance its kernel.",
+          "status": "covered",
+          "notes": "Stoichiometric boundary matrix and mass-balance kernel check implemented and tested.",
+          "evidence": [
+            "DSAExperimentation/Domain/Science/Chemistry/MathematicalChemistry.cs"
+          ],
+          "symbol": "ReactionBoundary",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Science/Chemistry/MathematicalChemistryTests.cs"
+          ],
+          "testSymbol": "MathematicalChemistryTests"
         },
         {
           "id": "r5",

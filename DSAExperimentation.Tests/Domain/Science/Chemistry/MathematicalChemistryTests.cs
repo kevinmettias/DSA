@@ -21,4 +21,33 @@ public sealed class MathematicalChemistryTests
         Assert.Equal(1, ThermodynamicCrownLaws.PhaseRuleDegreesOfFreedom(1, 2));
         Assert.Equal(0, ThermodynamicCrownLaws.PathEnthalpy([5.0, -3.0, -2.0]), 12);
     }
+
+    [Fact]
+    public void SymmetryShellsDeterminantsAndReactionBoundary_Hold()
+    {
+        Assert.True(PointGroupModels.IsOrthogonalCyclicSubgroup(4));
+        Assert.True(PointGroupModels.IsOrthogonalCyclicSubgroup(6));
+
+        var p4 = new CrystallographicGroupModel(3);
+        Assert.Equal(36, p4.Order);
+        Assert.Equal(9, p4.TranslationSubgroupSize);
+        Assert.True(p4.IsShortExactExtension());
+        Assert.Equal((2, 1, 1), p4.Multiply((1, 1, 1), (0, 2, 0)));
+
+        Assert.Equal([2, 8, 18, 32], Enumerable.Range(1, 4).Select(ShellFilling.Capacity).ToArray());
+        Assert.Equal([2, 8, 18, 32], Enumerable.Range(1, 4).Select(ShellFilling.RepresentationDegeneracy).ToArray());
+        Assert.Equal(1, SlaterDeterminant.PermutationSign([0, 1, 2]));
+        Assert.Equal(-1, SlaterDeterminant.PermutationSign([1, 0, 2]));
+
+        double[,] adjacency = { { 0, 1 }, { 1, 0 } };
+        var hamiltonian = HuckelHamiltonian.Matrix(adjacency, alpha: 1, beta: -2);
+        Assert.Equal(1, hamiltonian[0, 0], 12);
+        Assert.Equal(-2, hamiltonian[0, 1], 12);
+
+        var reaction = ReactionBoundary.StoichiometricMatrix(2, [([0], [1]), ([1], [0])]);
+        Assert.Equal(-1, reaction[0, 0], 12);
+        Assert.Equal(1, reaction[1, 0], 12);
+        Assert.True(ReactionBoundary.IsMassBalanced(reaction, [2, 2]));
+        Assert.False(ReactionBoundary.IsMassBalanced(reaction, [1, 0]));
+    }
 }
