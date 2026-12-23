@@ -10,9 +10,45 @@ public sealed class ChemistryTests
     {
         Assert.Equal(118, ChemicalElements.All.Count);
         Assert.Equal("Carbon", ChemicalElements.BySymbol("C")?.Name);
-        Assert.Equal(26, ChemicalElements.ByAtomicNumber(26)?.AtomicNumber);
+        Assert.Equal(26, ChemicalElements.ByAtomicNumber(new AtomicNumber(26)).AtomicNumber.Value);
         Assert.Equal("Gold", ChemicalElements.ByName("GOLD")?.Name);
         Assert.Null(ChemicalElements.BySymbol("Xx"));
+    }
+
+    [Fact]
+    public void AtomicNumber_EnforcesItsRangeAtConstruction()
+    {
+        Assert.Equal(1, new AtomicNumber(AtomicNumber.Min).Value);
+        Assert.Equal(118, new AtomicNumber(AtomicNumber.Max).Value);
+        Assert.Throws<ArgumentOutOfRangeException>(() => new AtomicNumber(0));
+        Assert.Throws<ArgumentOutOfRangeException>(() => new AtomicNumber(119));
+
+        Assert.True(AtomicNumber.TryFrom(26, out var iron) && iron.Value == 26);
+        Assert.False(AtomicNumber.TryFrom(0, out _));
+        Assert.False(AtomicNumber.TryFrom(119, out _));
+    }
+
+    [Fact]
+    public void Elements_ArePinnedByTheirIdentityLaw()
+    {
+        // The atomic number is the identity key and the array index is the position: they must agree,
+        // so a hand-typed entry that drifts (a wrong symbol or name with the right number) cannot ship.
+        var all = ChemicalElements.All;
+
+        for (var index = 0; index < all.Count; index++)
+        {
+            Assert.Equal(index + 1, all[index].AtomicNumber.Value);
+        }
+
+        Assert.Equal(118, all.Select(element => element.Symbol).Distinct(StringComparer.Ordinal).Count());
+        Assert.Equal(118, all.Select(element => element.Name).Distinct(StringComparer.OrdinalIgnoreCase).Count());
+
+        foreach (var element in all)
+        {
+            Assert.Same(element, ChemicalElements.BySymbol(element.Symbol));
+            Assert.Same(element, ChemicalElements.ByAtomicNumber(element.AtomicNumber));
+            Assert.Same(element, ChemicalElements.ByName(element.Name));
+        }
     }
 
     [Fact]

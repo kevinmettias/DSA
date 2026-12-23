@@ -13,10 +13,7 @@ public static class SynapticModels
     public static double HebbianUpdate(
         double weight, double presynaptic, double postsynaptic, double learningRate, double decay = 0)
     {
-        if (learningRate < 0 || decay < 0)
-        {
-            throw new ArgumentOutOfRangeException(nameof(learningRate));
-        }
+        ValidateNonNegativeRates(learningRate, decay);
 
         return weight + (learningRate * presynaptic * postsynaptic) - (decay * weight);
     }
@@ -31,11 +28,21 @@ public static class SynapticModels
     public static double OjaUpdate(
         double weight, double presynaptic, double postsynaptic, double learningRate, double output)
     {
-        if (learningRate < 0)
-        {
-            throw new ArgumentOutOfRangeException(nameof(learningRate));
-        }
+        ValidateNonNegativeRate(learningRate);
 
         return weight + (learningRate * ((presynaptic * postsynaptic) - (output * output * weight)));
+    }
+
+    /// <summary>Guards the Hebbian rates, each throwing for its own parameter.</summary>
+    private static void ValidateNonNegativeRates(double learningRate, double decay)
+    {
+        ArgumentOutOfRangeException.ThrowIfNegative(learningRate);
+        ArgumentOutOfRangeException.ThrowIfNegative(decay);
+    }
+
+    /// <summary>Guards the Oja learning rate.</summary>
+    private static void ValidateNonNegativeRate(double learningRate)
+    {
+        ArgumentOutOfRangeException.ThrowIfNegative(learningRate);
     }
 }
