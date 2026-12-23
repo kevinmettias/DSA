@@ -1150,6 +1150,11 @@
       "gap": "worklist requirements were prose-only and not the driving checklist",
       "why": "The guard parsed objective headings and matched them to one inventory record, so documented subclaims and newly recorded objectives could be marked implemented or missed without per-requirement evidence. The worklist requirements were not extracted verbatim, and objective status was not derived from them.",
       "correction": "Added WORKLIST-REQUIREMENTS.json generated from verbatim worklist objective text; every sentence clause/title capability is a requirement with a disposition, every capability acronym/backticked token must occur in a requirement, objective status is derived from requirement statuses, and the guard checks requirement text against the worklist, outline references and source/test symbols."
+    },
+    {
+      "gap": "formal ontology, formal epistemology and computational epistemology",
+      "why": "Formal ontology and computational epistemology were not recorded in the worklist objective paragraphs at all, and formal epistemology appeared only as one sentence inside Logic semantics naming AGM/Aumann/Dutch-book as thin facts. The canonical outline had been built from existing files, so subjects absent from both code and worklist were invisible; Aumann agreement, Dutch-book coherence and Bayesian conditioning were missing from code despite the formal-epistemology note.",
+      "correction": "Added dedicated canonical subjects formal_ontology, formal_epistemology and computational_epistemology with symbol-verified dispositions; implemented finite ALC description logic/tableau subsumption, formal concept analysis, mereology, Bayesian conditionalization, Aumann posterior/common-knowledge checks, Dutch-book coherence, S5 epistemic logic, finite identification-in-the-limit/mind-change accounting and no-free-lunch witnesses; remapped the worklist formal-epistemology requirement and listed deferred areas explicitly."
     }
   ]
 }

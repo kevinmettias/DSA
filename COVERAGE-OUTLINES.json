@@ -1987,6 +1987,207 @@
           "notes": "Only a finite 3-colouring existential second-order witness and documented Fagin statement exist; the worklist audit records descriptive complexity as missing beyond that witness."
         }
       ]
+    },
+    "formal_ontology": {
+      "canonicalSource": "Standard formal ontology and knowledge-representation outline: description logics, formal concept analysis, mereology, ontology languages/upper ontologies, automated reasoning.",
+      "items": [
+        {
+          "id": "description_logic_alc",
+          "topic": "ALC description-logic concept satisfiability and subsumption",
+          "status": "covered",
+          "notes": "Finite ALC tableau for concept satisfiability and subsumption over the tree-model fragment; no TBox/ABox or role hierarchies.",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Category/FormalOntology.cs"
+          ],
+          "symbol": "DescriptionLogic",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Category/FormalOntologyTests.cs"
+          ],
+          "testSymbol": "FormalOntologyTests"
+        },
+        {
+          "id": "formal_concept_analysis",
+          "topic": "Galois connections, closures and formal concept lattices",
+          "status": "covered",
+          "notes": "Finite binary contexts compute derived attributes/objects, closures and all formal concepts.",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Category/FormalOntology.cs"
+          ],
+          "symbol": "FormalContext",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Category/FormalOntologyTests.cs"
+          ],
+          "testSymbol": "FormalOntologyTests"
+        },
+        {
+          "id": "mereology",
+          "topic": "Strict part-of relations, overlap and atoms",
+          "status": "covered",
+          "notes": "Finite strict-part partial-order validation, overlap and atom checks.",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Category/FormalOntology.cs"
+          ],
+          "symbol": "Mereology",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Category/FormalOntologyTests.cs"
+          ],
+          "testSymbol": "FormalOntologyTests"
+        },
+        {
+          "id": "ontology_languages_and_upper_ontologies",
+          "topic": "RDF/OWL ontology languages, TBox/ABox reasoning and upper ontologies",
+          "status": "deferred",
+          "notes": "No RDF/OWL parser, TBox/ABox reasoner, role hierarchies, upper ontology library or ontology alignment."
+        }
+      ]
+    },
+    "formal_epistemology": {
+      "canonicalSource": "Standard formal epistemology outline: AGM belief revision, epistemic/doxastic logic, Bayesian conditioning, Aumann agreement, Dutch-book coherence, confirmation theory.",
+      "items": [
+        {
+          "id": "agm_belief_revision",
+          "topic": "AGM belief revision over finite plausibility rankings",
+          "status": "witnessed",
+          "notes": "Finite plausibility-ranking revision and belief-world extraction; full AGM postulates, contraction and iterated revision are not implemented.",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Relation/AgmBeliefRevision.cs"
+          ],
+          "symbol": "AgmBeliefRevision",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Relation/AgmAndPresburgerTests.cs"
+          ],
+          "testSymbol": "AgmAndPresburgerTests"
+        },
+        {
+          "id": "epistemic_models_s5",
+          "topic": "S5 epistemic models, knowledge and common knowledge",
+          "status": "covered",
+          "notes": "Finite S5 equivalence checks, knowledge at a world, common-knowledge reachability and Kripke modal frames.",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Relation/FormalEpistemology.cs",
+            "DSAExperimentation/Domain/Mathematics/Relation/KripkeSemantics.cs"
+          ],
+          "symbol": "EpistemicLogic",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Relation/FormalEpistemologyTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Relation/KripkeSemanticsTests.cs"
+          ],
+          "testSymbol": "FormalEpistemologyTests"
+        },
+        {
+          "id": "aumann_agreement",
+          "topic": "Aumann agreement theorem on finite information partitions",
+          "status": "covered",
+          "notes": "Finite priors, partition posteriors, common-knowledge components and common-knowledge posterior checks.",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Relation/FormalEpistemology.cs"
+          ],
+          "symbol": "AumannAgreement",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Relation/FormalEpistemologyTests.cs"
+          ],
+          "testSymbol": "FormalEpistemologyTests"
+        },
+        {
+          "id": "dutch_book_coherence",
+          "topic": "Dutch-book coherence for finite priced bets",
+          "status": "covered",
+          "notes": "Bounded integer-stake search detects sure-loss bets and accepts coherent complementary prices.",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Relation/FormalEpistemology.cs"
+          ],
+          "symbol": "DutchBook",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Relation/FormalEpistemologyTests.cs"
+          ],
+          "testSymbol": "FormalEpistemologyTests"
+        },
+        {
+          "id": "bayesian_credence_update",
+          "topic": "Bayesian conditionalization of finite credences",
+          "status": "covered",
+          "notes": "Finite prior/likelihood conditionalization with normalization; Jeffrey conditioning and higher-order uncertainty are deferred.",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Relation/FormalEpistemology.cs",
+            "DSAExperimentation/Domain/Mathematics/Measure/ProbabilityLaws.cs"
+          ],
+          "symbol": "BayesianEpistemology",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Relation/FormalEpistemologyTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Measure/ProbabilityAndStatisticsTests.cs"
+          ],
+          "testSymbol": "FormalEpistemologyTests"
+        },
+        {
+          "id": "confirmation_theory_and_science_epistemology",
+          "topic": "Confirmation measures, theory choice and epistemology of science",
+          "status": "deferred",
+          "notes": "No confirmation measures (Bayesian or hypothetico-deductive), theory-choice dynamics or scientific-epistemology models."
+        }
+      ]
+    },
+    "computational_epistemology": {
+      "canonicalSource": "Standard computational epistemology outline: identification in the limit, mind-change complexity, algorithmic learning theory, no-free-lunch, inductive inference criteria, algorithmic probability.",
+      "items": [
+        {
+          "id": "identification_in_the_limit",
+          "topic": "Finite identification in the limit and mind-change accounting",
+          "status": "witnessed",
+          "notes": "Finite hypothesis-class identification and mind-change count plus Gold candidate elimination/L* DFA learning; general EX/BC inference criteria are deferred.",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Measure/ComputationalEpistemology.cs",
+            "DSAExperimentation/Algorithms/Automata/DfaLearning.cs"
+          ],
+          "symbol": "FiniteIdentification",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Measure/ComputationalEpistemologyTests.cs",
+            "DSAExperimentation.Tests/Algorithms/Automata/DfaLearningTests.cs"
+          ],
+          "testSymbol": "ComputationalEpistemologyTests"
+        },
+        {
+          "id": "mind_change_and_no_free_lunch",
+          "topic": "Mind-change complexity and no-free-lunch expected accuracy",
+          "status": "covered",
+          "notes": "Uniform-average accuracy over all binary labelings is one half for any deterministic learner; finite mind-change accounting is tested.",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Measure/ComputationalEpistemology.cs"
+          ],
+          "symbol": "NoFreeLunch",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Measure/ComputationalEpistemologyTests.cs"
+          ],
+          "testSymbol": "ComputationalEpistemologyTests"
+        },
+        {
+          "id": "algorithmic_learning_theory",
+          "topic": "Halving, boosting, bandits and statistical learning bounds",
+          "status": "witnessed",
+          "notes": "Finite mistake-bound Halving, AdaBoost, UCB1 and VC/PAC concentration witnesses; general online/statistical learning theory is deferred to the learning_theory subject.",
+          "evidence": [
+            "DSAExperimentation/Algorithms/Online/LearningTheory.cs",
+            "DSAExperimentation/Domain/Mathematics/Measure/StatisticalLearning.cs"
+          ],
+          "symbol": "HalvingLearner",
+          "tests": [
+            "DSAExperimentation.Tests/Algorithms/Online/LearningTheoryTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Measure/StatisticalLearningTests.cs"
+          ],
+          "testSymbol": "LearningTheoryTests"
+        },
+        {
+          "id": "algorithmic_probability_and_solomonoff",
+          "topic": "Algorithmic probability, Solomonoff induction and universal prediction",
+          "status": "deferred",
+          "notes": "No algorithmic-probability, Solomonoff prior, universal semimeasure or compression-based induction models."
+        },
+        {
+          "id": "recursive_inductive_inference_criteria",
+          "topic": "Recursive inductive inference: EX/BC/Fin learning criteria and tell-tales",
+          "status": "deferred",
+          "notes": "No general recursive inference criteria, tell-tale characterizations or language-learning negative results beyond finite witnesses."
+        }
+      ]
     }
   }
 }

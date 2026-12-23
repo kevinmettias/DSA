@@ -2427,17 +2427,16 @@
           "id": "r186",
           "sourceText": "Formal epistemology: AGM belief revision is the belief-change axiom system (a mechanism over the Kripke-frame knowledge/belief logic), with Aumann's agreement theorem and the Dutch-book coherence as thin facts.",
           "status": "witnessed",
-          "notes": "Worklist requirement mapped to field/logic/substructural_modal_and_agm: Finite substructural/provability/AGM witnesses are implemented; general modal completeness is not.",
-          "outlineRef": "field/logic/substructural_modal_and_agm",
+          "notes": "Worklist requirement mapped to subject/formal_epistemology/agm_belief_revision: AGM finite revision is implemented; Aumann agreement, Dutch-book coherence, Bayesian conditioning and S5 epistemic logic are covered by sibling formal_epistemology items.",
+          "outlineRef": "subject/formal_epistemology/agm_belief_revision",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Category/SubstructuralLogic.cs",
-            "DSAExperimentation/Domain/Mathematics/Relation/Provability/ProvabilityLogic.cs"
+            "DSAExperimentation/Domain/Mathematics/Relation/AgmBeliefRevision.cs"
           ],
-          "symbol": "StructuralRules",
+          "symbol": "AgmBeliefRevision",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Category/SubstructuralLogicTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Relation/AgmAndPresburgerTests.cs"
           ],
-          "testSymbol": "SubstructuralLogicTests"
+          "testSymbol": "AgmAndPresburgerTests"
         }
       ],
       "derivedStatus": "partial"

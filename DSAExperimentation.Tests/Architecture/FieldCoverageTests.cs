@@ -24,6 +24,7 @@ public sealed class FieldCoverageTests
     [
         "signal", "communication", "control", "learning_theory",
         "quantum_information", "quantum_computing", "quantum_complexity", "computational_complexity",
+        "formal_ontology", "formal_epistemology", "computational_epistemology",
     ];
 
     private static readonly HashSet<string> FieldStatuses =
