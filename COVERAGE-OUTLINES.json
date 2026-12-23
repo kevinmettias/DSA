@@ -275,7 +275,7 @@
           "id": "approximation_and_randomized_algorithms_theory",
           "topic": "Approximation-ratio and randomized algorithm theory",
           "status": "deferred",
-          "notes": "No dedicated approximation-ratio or randomized-complexity theory beyond finite witnesses."
+          "notes": "Approximation-ratio algorithm witnesses are covered in computational_complexity/approximation_algorithms_and_ratios; dedicated randomized-complexity and hardness-of-approximation theory remain deferred."
         },
         {
           "id": "arithmetical_hierarchy_and_rice_witness",
@@ -2216,7 +2216,7 @@
           "id": "randomized_and_approximation_complexity",
           "topic": "Randomized complexity constructions, approximation ratios and hardness of approximation",
           "status": "deferred",
-          "notes": "No approximation-ratio theory, PCP-based hardness, or probabilistic complexity constructions beyond class inclusion facts."
+          "notes": "Approximation-ratio algorithms and exact-oracle bounds are covered in approximation_algorithms_and_ratios; PCP-based hardness and randomized complexity constructions remain deferred."
         },
         {
           "id": "counting_and_algebraic_complexity",
@@ -2277,6 +2277,20 @@
           "topic": "Time/space hierarchy constructions and diagonalization",
           "status": "deferred",
           "notes": "Known complexity-class inclusion lookup/closure is implemented; explicit time/space hierarchy diagonalization constructions are deferred."
+        },
+        {
+          "id": "approximation_algorithms_and_ratios",
+          "topic": "Approximation-ratio algorithms and exact oracles",
+          "status": "covered",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Topology/Approximation/ApproximationAlgorithms.cs"
+          ],
+          "symbol": "ExactOracles",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Topology/Approximation/ApproximationTests.cs"
+          ],
+          "testSymbol": "ApproximationTests",
+          "notes": "Exact oracles, knapsack FPTAS, greedy set cover, 2-approx vertex cover, bin-packing heuristics, 2-approx farthest-first k-center and 2x/1.5x TSP witnesses are implemented and tested."
         }
       ]
     },
