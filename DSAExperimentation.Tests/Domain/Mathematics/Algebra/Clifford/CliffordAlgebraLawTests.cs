@@ -55,11 +55,32 @@ public sealed class CliffordAlgebraLawTests
     [Fact]
     public void Spin2_IsTheOneDimensionalZeroBracketWitness()
     {
-        var group = typeof(Spin2MatrixLieGroup<PrimeField<ModulusSeven>>);
-        Assert.Equal(2, Spin2MatrixLieGroup<PrimeField<ModulusSeven>>.MatrixSize);
-        Assert.Single(Spin2MatrixLieGroup<PrimeField<ModulusSeven>>.Basis);
-        Assert.Equal(0, Spin2MatrixLieGroup<PrimeField<ModulusSeven>>.StructureConstants[0][0][0]);
-        Assert.NotNull(group);
+        var algebra = FiniteLieAlgebra<long, PrimeField<ModulusSeven>>.Spanned(
+            Spin2MatrixLieGroup<long, PrimeField<ModulusSeven>>.Basis, Spin2MatrixLieGroup<long, PrimeField<ModulusSeven>>.MatrixSize);
+
+        Assert.Equal(1, algebra.Dimension);
+        Assert.Single(algebra.Center());
+    }
+
+    // The even units of the Clifford algebra of the plane: the ones the matrix group holds are those with a² + b² = 1.
+    // Over F_7 there are 8, since the solutions of a² + b² = 1 number 7 + 1 when −1 is not a square.
+    [Fact]
+    public void Spin2_IsTheUnitEvenElements()
+    {
+        var plane = new FiniteCliffordAlgebra<PrimeField<ModulusSeven>>([1, 1]);
+        var members = 0;
+
+        for (var a = 0L; a < 7; a++)
+        {
+            for (var b = 0L; b < 7; b++)
+            {
+                var isUnit = plane.Multiply([a, 0, 0, b], [a, 0, 0, (7 - b) % 7]).SequenceEqual(new long[] { 1, 0, 0, 0 });
+                Assert.Equal(isUnit, Spin2MatrixLieGroup<long, PrimeField<ModulusSeven>>.Contains([a, (7 - b) % 7, b, a]));
+                members += isUnit ? 1 : 0;
+            }
+        }
+
+        Assert.Equal(8, members);
     }
 
     private static long[] Basis(int length, int index)

@@ -45,6 +45,14 @@ public sealed class SemiringLawTests
     [Fact]
     public void MaxTimes_SatisfiesTheSemiringLaws() => AssertLaws<MaxTimes<double>, double>([0, 0.25, 0.5, 0.75, 1]);
 
+    // Dyadic numbers again, whose sums and products are exact.
+    [Fact]
+    public void PlusTimes_SatisfiesTheSemiringLaws()
+    {
+        AssertLaws<PlusTimes<long>, long>([-3, 0, 1, 2, 7]);
+        AssertLaws<PlusTimes<double>, double>([-1.5, 0, 0.25, 1, 6]);
+    }
+
     [Fact]
     public void BooleanSemiring_SatisfiesTheSemiringLaws() => AssertLaws<BooleanSemiring, bool>(BoolValues);
 

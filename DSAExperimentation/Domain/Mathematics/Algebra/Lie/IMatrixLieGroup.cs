@@ -2,22 +2,31 @@ using DSAExperimentation.Domain.Mathematics.Algebra.Rings;
 
 namespace DSAExperimentation.Domain.Mathematics.Algebra.Lie;
 
-// A matrix Lie group's finite classical shadow over a field witness: the matrix size, a basis of its
-// Lie algebra as flattened square matrices, and the structure constants c^k_ij with
-// [basis_i, basis_j] = sum_k c^k_ij basis_k. The witnesses GL2, SO2, SU2 and Sp2 state their classical
-// Lie algebras; the exponential map for nilpotent matrices is the algebraic shadow of the Lie
-// correspondence. The abstract smooth Lie group over a manifold remains modeled outside this folder.
-/// <summary>A matrix Lie group's Lie algebra basis and structure constants.</summary>
-/// <typeparam name="TField">The coefficient field witness.</typeparam>
-public interface IMatrixLieGroup<TField>
-    where TField : struct, IField<long>
+// A group of invertible matrices cut out by equations, and its Lie algebra: the matrices X for which I + tX satisfies the
+// equations to first order in t. The two are tied by the exponential, which takes the algebra into the group; over any
+// field that can be computed for the nilpotent elements, whose series ends. The structure constants follow from the
+// basis (FiniteLieAlgebra.Spanned), so a group does not state them. The smooth group over a manifold is ILieGroup.
+/// <summary>A group of matrices and a basis of its Lie algebra.</summary>
+/// <typeparam name="TElement">The entries.</typeparam>
+/// <typeparam name="TField">Their field.</typeparam>
+public interface IMatrixLieGroup<TElement, TField>
+    where TField : struct, IField<TElement>
 {
-    /// <summary>The matrix size n for n by n matrices.</summary>
+    /// <summary>The number of rows of the matrices.</summary>
     static abstract int MatrixSize { get; }
 
-    /// <summary>The flattened basis matrices of the Lie algebra.</summary>
-    static abstract long[][] Basis { get; }
+    /// <summary>The basis matrices of the Lie algebra, each held row after row.</summary>
+    static abstract TElement[][] Basis { get; }
 
-    /// <summary>The structure constants indexed [left basis][right basis][result basis].</summary>
-    static abstract long[][][] StructureConstants { get; }
+    /// <summary>Decides whether a matrix belongs to the group.</summary>
+    /// <param name="matrix">A square matrix of the group's size, held row after row.</param>
+    /// <returns>True for a member.</returns>
+    static abstract bool Contains(TElement[] matrix);
+}
+
+/// <summary>A number of rows as a type, so that matrices of different sizes have different types.</summary>
+public interface IMatrixSize
+{
+    /// <summary>The number of rows, at least 1.</summary>
+    static abstract int Size { get; }
 }

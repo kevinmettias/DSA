@@ -2,58 +2,62 @@ using DSAExperimentation.Domain.Mathematics.Algebra.Rings;
 
 namespace DSAExperimentation.Domain.Mathematics.Algebra.Lie;
 
-// Matrix arithmetic for the finite Lie summaries: flattened matrix multiplication and commutator over
-// a field witness, and the exponential series for a nilpotent matrix (the series terminates because
-// some power is zero, so no truncation approximation is involved). All arithmetic routes through the
-// field witness rather than repeating finite-field operations.
-/// <summary>Flattened matrix commutator, exponential series and structure-constant helpers.</summary>
-public static class MatrixLieAlgebra<TField>
-    where TField : struct, IField<long>
+// Matrix arithmetic for matrix Lie algebras: products and commutators of square matrices held row after row, and the
+// exponential series of a nilpotent matrix, which ends because some power is zero. All arithmetic goes through the field.
+/// <summary>Products, commutators and nilpotent exponentials of square matrices held row after row.</summary>
+/// <typeparam name="TElement">The entries.</typeparam>
+/// <typeparam name="TField">Their field.</typeparam>
+public static class MatrixLieAlgebra<TElement, TField>
+    where TField : struct, IField<TElement>
 {
-    /// <summary>Multiplies two flattened square matrices.</summary>
+    /// <summary>The identity matrix.</summary>
+    /// <param name="size">The number of rows.</param>
+    /// <returns>1 on the diagonal and 0 elsewhere.</returns>
+    public static TElement[] Identity(int size) =>
+        [.. Enumerable.Range(0, size * size).Select(index => index % (size + 1) == 0 ? TField.One : TField.Identity)];
+
+    /// <summary>Multiplies two square matrices.</summary>
     /// <param name="left">The first matrix.</param>
     /// <param name="right">The second matrix.</param>
     /// <param name="size">The matrix size.</param>
     /// <returns>The matrix product.</returns>
-    public static long[] Multiply(long[] left, long[] right, int size)
+    public static TElement[] Multiply(TElement[] left, TElement[] right, int size)
     {
-        var result = new long[size * size];
+        ArgumentNullException.ThrowIfNull(left);
+        ArgumentNullException.ThrowIfNull(right);
+        var result = Enumerable.Repeat(TField.Identity, size * size).ToArray();
 
         for (var row = 0; row < size; row++)
         {
-            for (var column = 0; column < size; column++)
+            for (var inner = 0; inner < size; inner++)
             {
-                var sum = TField.Identity;
+                var factor = left[(row * size) + inner];
 
-                for (var inner = 0; inner < size; inner++)
+                for (var column = 0; column < size && !IsZero(factor); column++)
                 {
-                    sum = TField.Combine(sum, TField.Multiply(left[row * size + inner], right[inner * size + column]));
+                    ref var entry = ref result[(row * size) + column];
+                    entry = TField.Combine(entry, TField.Multiply(factor, right[(inner * size) + column]));
                 }
-
-                result[row * size + column] = sum;
             }
         }
 
         return result;
     }
 
-    /// <summary>Computes the commutator left*right - right*left.</summary>
+    /// <summary>Exchanges rows and columns.</summary>
+    /// <param name="matrix">The matrix.</param>
+    /// <param name="size">The matrix size.</param>
+    /// <returns>The transpose.</returns>
+    public static TElement[] Transpose(TElement[] matrix, int size) =>
+        [.. Enumerable.Range(0, size * size).Select(index => matrix[(index % size * size) + (index / size)])];
+
+    /// <summary>Computes the commutator left·right − right·left.</summary>
     /// <param name="left">The first matrix.</param>
     /// <param name="right">The second matrix.</param>
     /// <param name="size">The matrix size.</param>
     /// <returns>The bracket.</returns>
-    public static long[] Bracket(long[] left, long[] right, int size)
-    {
-        var product = Multiply(left, right, size);
-        var reverse = Multiply(right, left, size);
-
-        for (var index = 0; index < product.Length; index++)
-        {
-            product[index] = TField.Combine(product[index], TField.Invert(reverse[index]));
-        }
-
-        return product;
-    }
+    public static TElement[] Bracket(TElement[] left, TElement[] right, int size) =>
+        [.. Multiply(left, right, size).Zip(Multiply(right, left, size), (there, back) => TField.Combine(there, TField.Invert(back)))];
 
     // The term of order k divides by k!, which is 0 from the field's characteristic on. A nilpotent matrix has no more
     // than size - 1 nonzero powers, so a nonzero power of that order shows that the matrix is not one.
@@ -64,7 +68,7 @@ public static class MatrixLieAlgebra<TField>
     /// <exception cref="ArgumentException">
     /// The matrix is not nilpotent, or its power of the field's characteristic is not zero, so that a term divides by zero.
     /// </exception>
-    public static long[] ExponentialOfNilpotent(long[] matrix, int size)
+    public static TElement[] ExponentialOfNilpotent(TElement[] matrix, int size)
     {
         var result = Identity(size);
         var power = Identity(size);
@@ -74,7 +78,7 @@ public static class MatrixLieAlgebra<TField>
         {
             power = Multiply(power, matrix, size);
 
-            if (power.All(entry => entry == TField.Identity))
+            if (power.All(IsZero))
             {
                 return result;
             }
@@ -86,49 +90,15 @@ public static class MatrixLieAlgebra<TField>
 
             factor = TField.Combine(factor, TField.One);
 
-            if (factor == TField.Identity)
+            if (IsZero(factor))
             {
                 throw new ArgumentException("A nonzero term of the series divides by the field's characteristic.", nameof(matrix));
             }
 
             coefficient = TField.Multiply(coefficient, TField.MultiplicativeInverse(factor));
-
-            for (var index = 0; index < result.Length; index++)
-            {
-                result[index] = TField.Combine(result[index], TField.Multiply(coefficient, power[index]));
-            }
+            result = [.. result.Zip(power, (sum, entry) => TField.Combine(sum, TField.Multiply(coefficient, entry)))];
         }
     }
 
-    /// <summary>Allocates a zero structure-constant table of a given Lie algebra dimension.</summary>
-    /// <param name="dimension">The basis size.</param>
-    /// <returns>Zero constants indexed [left][right][result].</returns>
-    public static long[][][] ZeroStructureConstants(int dimension)
-    {
-        var constants = new long[dimension][][];
-
-        for (var left = 0; left < dimension; left++)
-        {
-            constants[left] = new long[dimension][];
-
-            for (var right = 0; right < dimension; right++)
-            {
-                constants[left][right] = new long[dimension];
-            }
-        }
-
-        return constants;
-    }
-
-    private static long[] Identity(int size)
-    {
-        var identity = new long[size * size];
-
-        for (var index = 0; index < size; index++)
-        {
-            identity[index * size + index] = TField.One;
-        }
-
-        return identity;
-    }
+    private static bool IsZero(TElement value) => EqualityComparer<TElement>.Default.Equals(value, TField.Identity);
 }

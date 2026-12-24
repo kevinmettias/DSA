@@ -1,161 +1,61 @@
 using DSAExperimentation.Domain.Mathematics.Algebra.Lie;
-using DSAExperimentation.Domain.Mathematics.Algebra.Rings;
 using DSAExperimentation.Domain.Mathematics.Algebra.Modulus;
+using DSAExperimentation.Domain.Mathematics.Algebra.Rings;
+using DSAExperimentation.Tests.Domain.Mathematics.Algebra.Homology.Fixtures;
 
 namespace DSAExperimentation.Tests.Domain.Mathematics.Algebra.Lie;
 
-// Lie algebra laws over F_7 matrices: sl_2 and gl_2 brackets are alternating and satisfy the Jacobi
-// identity on every basis triple, and the A_3 Dynkin diagram is the path graph over ISuccessors.
 public sealed class LieAlgebraLawTests
 {
-    private static readonly long[][] Gl2Basis =
-    [
-        [1, 0, 0, 0],
-        [0, 1, 0, 0],
-        [0, 0, 1, 0],
-        [0, 0, 0, 1],
-    ];
-
-    private static readonly long[][] Sl2Basis =
-    [
-        [0, 1, 0, 0],
-        [0, 0, 1, 0],
-        [1, 0, 0, 6],
-    ];
-
     [Fact]
-    public void Gl2_SatisfiesAlternatingAndJacobiLaws() => AssertLieLaws<ModulusSeven, Gl2MatrixAlgebra>(Gl2Basis);
-
-    [Fact]
-    public void Sl2_SatisfiesAlternatingAndJacobiLaws() => AssertLieLaws<ModulusSeven, Sl2MatrixAlgebra>(Sl2Basis);
-
-    [Fact]
-    public void DynkinDiagramA3_IsThePathGraph()
+    public void Commutator_SatisfiesTheLieLaws()
     {
-        var diagram = new DynkinDiagramA(3);
-
-        Assert.Equal([1], Children(diagram, 0));
-        Assert.Equal([0, 2], Children(diagram, 1));
-        Assert.Equal([1], Children(diagram, 2));
+        AssertLieLaws<long, PrimeField<ModuloSeven>, long[], CommutatorAlgebra<long, PrimeField<ModuloSeven>, Two>>(
+            [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]], [0, 0, 0, 0],
+            (left, right) => [.. left.Zip(right, PrimeField<ModuloSeven>.Combine)], (left, right) => left.SequenceEqual(right));
     }
 
-    private static void AssertLieLaws<TModulus, TAlgebra>(long[][] basis)
-        where TModulus : struct, IPrimeModulus
-        where TAlgebra : ILieAlgebra<PrimeField<TModulus>, long[]>
+    [Fact]
+    public void CrossProduct_SatisfiesTheLieLaws()
     {
-        var zero = new long[] { 0, 0, 0, 0 };
+        AssertLieLaws<Rational, Rational, (Rational X, Rational Y, Rational Z), CrossProductAlgebra<Rational, Rational>>(
+            [(1, 0, 0), (0, 1, 0), (0, 0, 1), (2, 3, 5)], (0, 0, 0),
+            (left, right) => (left.X + right.X, left.Y + right.Y, left.Z + right.Z), (left, right) => left == right);
+        Assert.Equal((-3, 6, -3), CrossProductAlgebra<Rational, Rational>.Bracket((1, 2, 3), (4, 5, 6)));
+    }
 
-        foreach (var left in basis)
+    // Antisymmetric matrices of size 3 with the commutator are space with the cross product, up to the sign of the basis.
+    [Fact]
+    public void CrossProduct_HasTheStructureConstantsOfTheRotations()
+    {
+        Rational[][] basis = [[0, 0, 0, 0, 0, -1, 0, 1, 0], [0, 0, 1, 0, 0, 0, -1, 0, 0], [0, -1, 0, 1, 0, 0, 0, 0, 0]];
+        var rotations = FiniteLieAlgebra<Rational, Rational>.Spanned(basis, 3);
+
+        Assert.Equal([-3, 6, -3], rotations.Bracket([1, 2, 3], [4, 5, 6]));
+    }
+
+    private static void AssertLieLaws<TElement, TField, TVector, TAlgebra>(
+        TVector[] elements, TVector zero, Func<TVector, TVector, TVector> add, Func<TVector, TVector, bool> same)
+        where TField : struct, IField<TElement>
+        where TVector : notnull
+        where TAlgebra : struct, ILieAlgebra<TElement, TField, TVector>
+    {
+        foreach (var x in elements)
         {
-            Assert.Equal(zero, TAlgebra.Bracket(left, left));
+            Assert.True(same(zero, TAlgebra.Bracket(x, x)));
 
-            foreach (var right in basis)
+            foreach (var y in elements)
             {
-                Assert.Equal(
-                    Negate<TModulus>(TAlgebra.Bracket(right, left)),
-                    TAlgebra.Bracket(left, right));
-
-                foreach (var third in basis)
-                {
-                    var jacobi = Add<TModulus>(
-                        TAlgebra.Bracket(left, TAlgebra.Bracket(right, third)),
-                        Add<TModulus>(
-                            TAlgebra.Bracket(right, TAlgebra.Bracket(third, left)),
-                            TAlgebra.Bracket(third, TAlgebra.Bracket(left, right))));
-                    Assert.Equal(zero, jacobi);
-                }
+                Assert.True(same(zero, add(TAlgebra.Bracket(x, y), TAlgebra.Bracket(y, x))));
+                Assert.All(elements, z => Assert.True(same(zero, add(
+                    TAlgebra.Bracket(x, TAlgebra.Bracket(y, z)),
+                    add(TAlgebra.Bracket(y, TAlgebra.Bracket(z, x)), TAlgebra.Bracket(z, TAlgebra.Bracket(x, y)))))));
             }
         }
     }
 
-    private static List<int> Children(DynkinDiagramA diagram, int vertex)
+    private readonly struct Two : IMatrixSize
     {
-        var children = diagram.Successors(vertex);
-        var list = new List<int>();
-
-        for (var index = 0; index < children.Count; index++)
-        {
-            list.Add(children.Get(index));
-        }
-
-        return list;
-    }
-
-    private static long[] Negate<TModulus>(long[] matrix)
-        where TModulus : struct, IPrimeModulus
-    {
-        var result = new long[matrix.Length];
-
-        for (var index = 0; index < matrix.Length; index++)
-        {
-            result[index] = PrimeField<TModulus>.Invert(matrix[index]);
-        }
-
-        return result;
-    }
-
-    private static long[] Add<TModulus>(long[] left, long[] right)
-        where TModulus : struct, IPrimeModulus
-    {
-        var result = new long[left.Length];
-
-        for (var index = 0; index < left.Length; index++)
-        {
-            result[index] = PrimeField<TModulus>.Combine(left[index], right[index]);
-        }
-
-        return result;
-    }
-
-    private static long[] Commutator<TModulus>(long[] left, long[] right)
-        where TModulus : struct, IPrimeModulus
-    {
-        var product = Multiply<TModulus>(left, right);
-        var reverse = Multiply<TModulus>(right, left);
-
-        return Add<TModulus>(product, Negate<TModulus>(reverse));
-    }
-
-    private static long[] Multiply<TModulus>(long[] left, long[] right)
-        where TModulus : struct, IPrimeModulus
-    {
-        long[][] matrices = [left, right];
-        var result = new long[4];
-
-        for (var row = 0; row < 2; row++)
-        {
-            for (var column = 0; column < 2; column++)
-            {
-                var sum = PrimeField<TModulus>.Identity;
-
-                for (var inner = 0; inner < 2; inner++)
-                {
-                    sum = PrimeField<TModulus>.Combine(
-                        sum,
-                        PrimeField<TModulus>.Multiply(
-                            matrices[0][row * 2 + inner],
-                            matrices[1][inner * 2 + column]));
-                }
-
-                result[row * 2 + column] = sum;
-            }
-        }
-
-        return result;
-    }
-
-    private readonly struct ModulusSeven : IPrimeModulus
-    {
-        public static long Value => 7;
-    }
-
-    private readonly struct Gl2MatrixAlgebra : ILieAlgebra<PrimeField<ModulusSeven>, long[]>
-    {
-        public static long[] Bracket(long[] left, long[] right) => Commutator<ModulusSeven>(left, right);
-    }
-
-    private readonly struct Sl2MatrixAlgebra : ILieAlgebra<PrimeField<ModulusSeven>, long[]>
-    {
-        public static long[] Bracket(long[] left, long[] right) => Commutator<ModulusSeven>(left, right);
+        public static int Size => 2;
     }
 }

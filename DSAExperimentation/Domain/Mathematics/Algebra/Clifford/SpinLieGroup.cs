@@ -3,21 +3,26 @@ using DSAExperimentation.Domain.Mathematics.Algebra.Rings;
 
 namespace DSAExperimentation.Domain.Mathematics.Algebra.Clifford;
 
-// The Spin(2) classical witness for U13's matrix Lie group contract: its Lie algebra is the same
-// one-dimensional rotation algebra as SO(2), with the single generator J and zero structure constants.
-/// <summary>The Spin(2) matrix Lie group's one-dimensional Lie algebra.</summary>
-public readonly struct Spin2MatrixLieGroup<TField> : IMatrixLieGroup<TField>
-    where TField : struct, IField<long>
+// Spin(2) is the unit elements a + b·e₁e₂ of the even part of the Clifford algebra of the plane. Since e₁e₂ squares to −1,
+// multiplying by one is the matrix ((a, −b), (b, a)) with a² + b² = 1, a rotation. So Spin(2) is SO(2) as a group; what makes
+// it the spin group is how it acts on vectors, x to s·x·s⁻¹, which turns them by twice the angle.
+/// <summary>Spin(2) by the matrices of multiplying even elements.</summary>
+/// <typeparam name="TElement">The entries.</typeparam>
+/// <typeparam name="TField">Their field, in which 2 is not 0.</typeparam>
+public readonly struct Spin2MatrixLieGroup<TElement, TField> : IMatrixLieGroup<TElement, TField>
+    where TField : struct, IField<TElement>
 {
-    private static readonly long[][] BasisMatrices = [[0, TField.Invert(TField.One), TField.One, 0]];
-    private static readonly long[][][] Constants = MatrixLieAlgebra<TField>.ZeroStructureConstants(1);
+    /// <inheritdoc/>
+    public static int MatrixSize => SpecialOrthogonalGroup<TElement, TField, Plane>.MatrixSize;
 
     /// <inheritdoc/>
-    public static int MatrixSize => 2;
+    public static TElement[][] Basis => SpecialOrthogonalGroup<TElement, TField, Plane>.Basis;
 
     /// <inheritdoc/>
-    public static long[][] Basis => BasisMatrices;
+    public static bool Contains(TElement[] matrix) => SpecialOrthogonalGroup<TElement, TField, Plane>.Contains(matrix);
 
-    /// <inheritdoc/>
-    public static long[][][] StructureConstants => Constants;
+    private readonly struct Plane : IMatrixSize
+    {
+        public static int Size => 2;
+    }
 }

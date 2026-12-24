@@ -63,24 +63,13 @@ public sealed class DifferentialModelsTests
         Assert.Equal(0.1, step[1], 12);
         Assert.Equal(1.0, step[0] + step[1], 12);
 
-        IMarkovChain<RealSemiring, double> chain = new TwoStateChain(0.9, 0.1);
-        var viaEngine = MarkovChains.Step<RealSemiring, double>(chain, distribution);
+        IMarkovChain<PlusTimes<double>, double> chain = new TwoStateChain(0.9, 0.1);
+        var viaEngine = MarkovChains.Step<PlusTimes<double>, double>(chain, distribution);
         Assert.Equal(viaEngine[0], step[0], 12);
         Assert.Equal(viaEngine[1], step[1], 12);
     }
 
-    private readonly struct RealSemiring : ISemiring<double>
-    {
-        public static double Zero => 0.0;
-
-        public static double One => 1.0;
-
-        public static double Add(double left, double right) => left + right;
-
-        public static double Multiply(double left, double right) => left * right;
-    }
-
-    private sealed class TwoStateChain(double stay, double move) : IMarkovChain<RealSemiring, double>
+    private sealed class TwoStateChain(double stay, double move) : IMarkovChain<PlusTimes<double>, double>
     {
         public int StateCount => 2;
 

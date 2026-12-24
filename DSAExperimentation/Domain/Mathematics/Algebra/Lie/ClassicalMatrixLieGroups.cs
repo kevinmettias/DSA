@@ -1,149 +1,203 @@
+using DSAExperimentation.Domain.Mathematics.Algebra.Modules;
 using DSAExperimentation.Domain.Mathematics.Algebra.Rings;
 
 namespace DSAExperimentation.Domain.Mathematics.Algebra.Lie;
 
-// The four classical 2 by 2 matrix Lie groups' finite Lie algebras over a field: GL2 has the full
-// four-dimensional E_ij basis; SO2 is the one-dimensional rotation algebra; SU2 and Sp2 have the
-// three-dimensional sl2 basis (E01, E10, E00-E11) and share its brackets. Structure constants are
-// stated for the four classical 2 by 2 Lie algebras over a field witness.
-/// <summary>The GL_2 matrix Lie group's Lie algebra over a field witness.</summary>
-public readonly struct Gl2MatrixLieGroup<TField> : IMatrixLieGroup<TField>
-    where TField : struct, IField<long>
+// The classical groups at every size and over every field: all invertible matrices, those of determinant 1, and those
+// that keep a symmetric, a Hermitian or an alternating form. The unitary ones have complex entries a + bi, written as the
+// real blocks ((a, −b), (b, a)), so that they too are matrices over the field.
+/// <summary>GL(n): the invertible matrices.</summary>
+/// <typeparam name="TElement">The entries.</typeparam>
+/// <typeparam name="TField">Their field.</typeparam>
+/// <typeparam name="TSize">The size n.</typeparam>
+public readonly struct GeneralLinearGroup<TElement, TField, TSize> : IMatrixLieGroup<TElement, TField>
+    where TField : struct, IField<TElement>
+    where TSize : struct, IMatrixSize
 {
-    private static readonly long[][] BasisMatrices =
-    [
-        [1, 0, 0, 0],
-        [0, 1, 0, 0],
-        [0, 0, 1, 0],
-        [0, 0, 0, 1],
-    ];
-
-    private static readonly long[][][] Constants = BuildConstants();
-
-    private static long[][][] BuildConstants()
-    {
-        var constants = MatrixLieAlgebra<TField>.ZeroStructureConstants(4);
-        var one = TField.One;
-        var minusOne = TField.Invert(one);
-
-        constants[0][1][1] = one;
-        constants[0][2][2] = minusOne;
-        constants[1][0][1] = minusOne;
-        constants[1][2][0] = one;
-        constants[1][2][3] = minusOne;
-        constants[1][3][1] = one;
-        constants[2][0][2] = one;
-        constants[2][1][0] = minusOne;
-        constants[2][1][3] = one;
-        constants[2][3][2] = minusOne;
-        constants[3][1][1] = minusOne;
-        constants[3][2][2] = one;
-        return constants;
-    }
+    /// <inheritdoc/>
+    public static int MatrixSize => TSize.Size;
 
     /// <inheritdoc/>
-    public static int MatrixSize => 2;
+    public static TElement[][] Basis { get; } =
+        [.. Pairs().Select(at => ClassicalMatrices<TElement, TField>.With(TSize.Size, (at.Row, at.Column, TField.One)))];
 
     /// <inheritdoc/>
-    public static long[][] Basis => BasisMatrices;
+    public static bool Contains(TElement[] matrix) =>
+        !EqualityComparer<TElement>.Default.Equals(RingDeterminant<TElement, TField>.Of(matrix, TSize.Size), TField.Identity);
 
-    /// <inheritdoc/>
-    public static long[][][] StructureConstants => Constants;
+    private static IEnumerable<(int Row, int Column)> Pairs() =>
+        from row in Enumerable.Range(0, TSize.Size) from column in Enumerable.Range(0, TSize.Size) select (row, column);
 }
 
-/// <summary>The SO_2 matrix Lie group's one-dimensional rotation algebra.</summary>
-public readonly struct So2MatrixLieGroup<TField> : IMatrixLieGroup<TField>
-    where TField : struct, IField<long>
+/// <summary>SL(n): the matrices of determinant 1. Its algebra is that of the matrices with trace 0.</summary>
+/// <typeparam name="TElement">The entries.</typeparam>
+/// <typeparam name="TField">Their field.</typeparam>
+/// <typeparam name="TSize">The size n.</typeparam>
+public readonly struct SpecialLinearGroup<TElement, TField, TSize> : IMatrixLieGroup<TElement, TField>
+    where TField : struct, IField<TElement>
+    where TSize : struct, IMatrixSize
 {
-    private static readonly long[][] BasisMatrices = [[0, TField.Invert(TField.One), TField.One, 0]];
-    private static readonly long[][][] Constants = MatrixLieAlgebra<TField>.ZeroStructureConstants(1);
+    /// <inheritdoc/>
+    public static int MatrixSize => TSize.Size;
 
     /// <inheritdoc/>
-    public static int MatrixSize => 2;
-
-    /// <inheritdoc/>
-    public static long[][] Basis => BasisMatrices;
-
-    /// <inheritdoc/>
-    public static long[][][] StructureConstants => Constants;
-}
-
-/// <summary>The SU_2 matrix Lie group's sl_2 Lie algebra.</summary>
-public readonly struct Su2MatrixLieGroup<TField> : IMatrixLieGroup<TField>
-    where TField : struct, IField<long>
-{
-    private static readonly long[][] BasisMatrices =
+    public static TElement[][] Basis { get; } =
     [
-        [0, 1, 0, 0],
-        [0, 0, 1, 0],
-        [1, 0, 0, TField.Invert(TField.One)],
+        .. from row in Enumerable.Range(0, TSize.Size)
+           from column in Enumerable.Range(0, TSize.Size)
+           where row != column
+           select ClassicalMatrices<TElement, TField>.With(TSize.Size, (row, column, TField.One)),
+        .. Enumerable.Range(1, TSize.Size - 1).Select(row => ClassicalMatrices<TElement, TField>.With(
+            TSize.Size, (row - 1, row - 1, TField.One), (row, row, TField.Invert(TField.One)))),
     ];
 
-    private static readonly long[][][] Constants = BuildSl2Constants();
-
-    private static long[][][] BuildSl2Constants()
-    {
-        var constants = MatrixLieAlgebra<TField>.ZeroStructureConstants(3);
-        var one = TField.One;
-        var minusOne = TField.Invert(one);
-        var two = TField.Combine(one, one);
-        var minusTwo = TField.Invert(two);
-
-        constants[0][1][2] = one;
-        constants[1][0][2] = minusOne;
-        constants[2][0][0] = two;
-        constants[2][1][1] = minusTwo;
-        constants[0][2][0] = minusTwo;
-        constants[1][2][1] = two;
-        return constants;
-    }
-
     /// <inheritdoc/>
-    public static int MatrixSize => 2;
-
-    /// <inheritdoc/>
-    public static long[][] Basis => BasisMatrices;
-
-    /// <inheritdoc/>
-    public static long[][][] StructureConstants => Constants;
+    public static bool Contains(TElement[] matrix) =>
+        EqualityComparer<TElement>.Default.Equals(RingDeterminant<TElement, TField>.Of(matrix, TSize.Size), TField.One);
 }
 
-/// <summary>The Sp_2 matrix Lie group's sl_2 Lie algebra.</summary>
-public readonly struct Sp2MatrixLieGroup<TField> : IMatrixLieGroup<TField>
-    where TField : struct, IField<long>
+/// <summary>SO(n): the rotations, matrices of determinant 1 whose transpose is their inverse. Its algebra is that of the antisymmetric matrices.</summary>
+/// <typeparam name="TElement">The entries.</typeparam>
+/// <typeparam name="TField">Their field, in which 2 is not 0.</typeparam>
+/// <typeparam name="TSize">The size n.</typeparam>
+public readonly struct SpecialOrthogonalGroup<TElement, TField, TSize> : IMatrixLieGroup<TElement, TField>
+    where TField : struct, IField<TElement>
+    where TSize : struct, IMatrixSize
 {
-    private static readonly long[][] BasisMatrices =
+    /// <inheritdoc/>
+    public static int MatrixSize => TSize.Size;
+
+    /// <inheritdoc/>
+    public static TElement[][] Basis { get; } =
     [
-        [0, 1, 0, 0],
-        [0, 0, 1, 0],
-        [1, 0, 0, TField.Invert(TField.One)],
+        .. from row in Enumerable.Range(0, TSize.Size)
+           from column in Enumerable.Range(0, row)
+           select ClassicalMatrices<TElement, TField>.With(
+               TSize.Size, (row, column, TField.One), (column, row, TField.Invert(TField.One))),
     ];
 
-    private static readonly long[][][] Constants = BuildSl2Constants();
+    /// <inheritdoc/>
+    public static bool Contains(TElement[] matrix) =>
+        ClassicalMatrices<TElement, TField>.Keeps(matrix, MatrixLieAlgebra<TElement, TField>.Identity(TSize.Size), TSize.Size)
+        && EqualityComparer<TElement>.Default.Equals(RingDeterminant<TElement, TField>.Of(matrix, TSize.Size), TField.One);
+}
 
-    private static long[][][] BuildSl2Constants()
+/// <summary>SU(n): the complex matrices of determinant 1 whose conjugate transpose is their inverse, as real matrices of twice the size.</summary>
+/// <typeparam name="TElement">The real and imaginary parts of the entries.</typeparam>
+/// <typeparam name="TField">Their field, in which 2 is not 0.</typeparam>
+/// <typeparam name="TSize">The size n.</typeparam>
+public readonly struct SpecialUnitaryGroup<TElement, TField, TSize> : IMatrixLieGroup<TElement, TField>
+    where TField : struct, IField<TElement>
+    where TSize : struct, IMatrixSize
+{
+    /// <inheritdoc/>
+    public static int MatrixSize => 2 * TSize.Size;
+
+    // The matrices a + bi with a antisymmetric, and b symmetric with trace 0.
+    /// <inheritdoc/>
+    public static TElement[][] Basis { get; } =
+    [
+        .. from row in Enumerable.Range(0, TSize.Size)
+           from column in Enumerable.Range(0, row)
+           from isReal in new[] { true, false }
+           select Blocks((row, column, TField.One, isReal), (column, row, isReal ? TField.Invert(TField.One) : TField.One, isReal)),
+        .. Enumerable.Range(1, TSize.Size - 1).Select(row =>
+            Blocks((row - 1, row - 1, TField.One, false), (row, row, TField.Invert(TField.One), false))),
+    ];
+
+    /// <inheritdoc/>
+    public static bool Contains(TElement[] matrix)
     {
-        var constants = MatrixLieAlgebra<TField>.ZeroStructureConstants(3);
-        var one = TField.One;
-        var minusOne = TField.Invert(one);
-        var two = TField.Combine(one, one);
-        var minusTwo = TField.Invert(two);
+        ArgumentNullException.ThrowIfNull(matrix);
+        var size = TSize.Size;
+        (TElement Real, TElement Imaginary)[] entries =
+        [
+            .. from row in Enumerable.Range(0, size)
+               from column in Enumerable.Range(0, size)
+               select (matrix[(row * 2 * size) + column], matrix[((row + size) * 2 * size) + column]),
+        ];
 
-        constants[0][1][2] = one;
-        constants[1][0][2] = minusOne;
-        constants[2][0][0] = two;
-        constants[2][1][1] = minusTwo;
-        constants[0][2][0] = minusTwo;
-        constants[1][2][1] = two;
-        return constants;
+        return matrix.SequenceEqual(Blocks([.. entries.SelectMany((entry, index) => new[]
+            {
+                (index / size, index % size, entry.Real, true), (index / size, index % size, entry.Imaginary, false),
+            })]))
+            && ClassicalMatrices<TElement, TField>.Keeps(matrix, MatrixLieAlgebra<TElement, TField>.Identity(2 * size), 2 * size)
+            && RingDeterminant<(TElement, TElement), GaussianExtension<TElement, TField>>.Of(entries, size)
+                .Equals(GaussianExtension<TElement, TField>.One);
     }
 
-    /// <inheritdoc/>
-    public static int MatrixSize => 2;
+    private static TElement[] Blocks(params (int Row, int Column, TElement Value, bool IsReal)[] entries) =>
+        ClassicalMatrices<TElement, TField>.With(2 * TSize.Size, [.. entries.SelectMany(entry => entry.IsReal
+            ? new[] { (entry.Row, entry.Column, entry.Value), (entry.Row + TSize.Size, entry.Column + TSize.Size, entry.Value) }
+            : [(entry.Row + TSize.Size, entry.Column, entry.Value), (entry.Row, entry.Column + TSize.Size, TField.Invert(entry.Value))])]);
+}
+
+/// <summary>Sp(2n): the matrices that keep the alternating form J = ((0, I), (−I, 0)).</summary>
+/// <typeparam name="TElement">The entries.</typeparam>
+/// <typeparam name="TField">Their field.</typeparam>
+/// <typeparam name="TSize">The size n of each block.</typeparam>
+public readonly struct SymplecticGroup<TElement, TField, TSize> : IMatrixLieGroup<TElement, TField>
+    where TField : struct, IField<TElement>
+    where TSize : struct, IMatrixSize
+{
+    private static readonly TElement[] Form = ClassicalMatrices<TElement, TField>.With(
+        2 * TSize.Size, [.. Enumerable.Range(0, TSize.Size).SelectMany(row => new[]
+        {
+            (row, row + TSize.Size, TField.One), (row + TSize.Size, row, TField.Invert(TField.One)),
+        })]);
 
     /// <inheritdoc/>
-    public static long[][] Basis => BasisMatrices;
+    public static int MatrixSize => 2 * TSize.Size;
+
+    // The blocks ((a, b), (c, −aᵀ)) with b and c symmetric.
+    /// <inheritdoc/>
+    public static TElement[][] Basis { get; } =
+    [
+        .. from row in Enumerable.Range(0, TSize.Size)
+           from column in Enumerable.Range(0, TSize.Size)
+           select ClassicalMatrices<TElement, TField>.With(
+               2 * TSize.Size, (row, column, TField.One), (column + TSize.Size, row + TSize.Size, TField.Invert(TField.One))),
+        .. from row in Enumerable.Range(0, TSize.Size)
+           from column in Enumerable.Range(0, row + 1)
+           from isUpper in new[] { true, false }
+           select ClassicalMatrices<TElement, TField>.With(2 * TSize.Size, [.. new[] { (row, column), (column, row) }.Distinct()
+               .Select(at => isUpper ? (at.Item1, at.Item2 + TSize.Size, TField.One) : (at.Item1 + TSize.Size, at.Item2, TField.One))]),
+    ];
 
     /// <inheritdoc/>
-    public static long[][][] StructureConstants => Constants;
+    public static bool Contains(TElement[] matrix) => ClassicalMatrices<TElement, TField>.Keeps(matrix, Form, 2 * TSize.Size);
+}
+
+/// <summary>The two steps the classical groups share.</summary>
+/// <typeparam name="TElement">The entries.</typeparam>
+/// <typeparam name="TField">Their field.</typeparam>
+internal static class ClassicalMatrices<TElement, TField>
+    where TField : struct, IField<TElement>
+{
+    /// <summary>The matrix with some entries, and 0 elsewhere.</summary>
+    /// <param name="size">The number of rows.</param>
+    /// <param name="entries">The entries.</param>
+    /// <returns>The matrix, row after row.</returns>
+    public static TElement[] With(int size, params (int Row, int Column, TElement Value)[] entries)
+    {
+        var matrix = Enumerable.Repeat(TField.Identity, size * size).ToArray();
+
+        foreach (var (row, column, value) in entries)
+        {
+            matrix[(row * size) + column] = value;
+        }
+
+        return matrix;
+    }
+
+    /// <summary>Whether MᵀFM = F.</summary>
+    /// <param name="matrix">M.</param>
+    /// <param name="form">F.</param>
+    /// <param name="size">The number of rows of both.</param>
+    /// <returns>True when M keeps the form F.</returns>
+    public static bool Keeps(TElement[] matrix, TElement[] form, int size) =>
+        MatrixLieAlgebra<TElement, TField>.Multiply(
+            MatrixLieAlgebra<TElement, TField>.Transpose(matrix, size),
+            MatrixLieAlgebra<TElement, TField>.Multiply(form, matrix, size),
+            size).SequenceEqual(form);
 }

@@ -60,25 +60,14 @@ public sealed class MarkovChainTests
         Assert.Equal(0.75, MarkovChains.AbsorptionProbability(chain, [0.0, 1.0], 0, 2), 12);
     }
 
-    private readonly struct RealSemiring : ISemiring<double>
-    {
-        public static double Zero => 0.0;
-
-        public static double One => 1.0;
-
-        public static double Add(double left, double right) => left + right;
-
-        public static double Multiply(double left, double right) => left * right;
-    }
-
-    private sealed class TableChain(double[][] rows) : IMarkovChain<RealSemiring, double>
+    private sealed class TableChain(double[][] rows) : IMarkovChain<PlusTimes<double>, double>
     {
         public int StateCount => rows.Length;
 
         public double Transition(int from, int to) => rows[from][to];
     }
 
-    private readonly struct TwoStateChain : IMarkovChain<RealSemiring, double>
+    private readonly struct TwoStateChain : IMarkovChain<PlusTimes<double>, double>
     {
         public int StateCount => 2;
 
@@ -92,7 +81,7 @@ public sealed class MarkovChainTests
         };
     }
 
-    private readonly struct AbsorbingChain : IMarkovChain<RealSemiring, double>
+    private readonly struct AbsorbingChain : IMarkovChain<PlusTimes<double>, double>
     {
         public int StateCount => 2;
 

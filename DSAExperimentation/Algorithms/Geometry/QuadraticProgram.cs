@@ -113,36 +113,10 @@ public static class QuadraticProgram
             throw new ArgumentException("The matrices do not have an entry for each variable.", nameof(quadratic));
         }
 
-        if (!IsPositiveDefinite(quadratic))
+        if (!DefiniteForm.IsPositiveDefinite(quadratic))
         {
             throw new ArgumentException("The quadratic form must be symmetric and positive definite.", nameof(quadratic));
         }
-    }
-
-    // A symmetric matrix is positive definite when elimination without exchanging rows meets only positive pivots.
-    private static bool IsPositiveDefinite(Rational[][] matrix)
-    {
-        Rational[][] rows = [.. matrix.Select(row => (Rational[])[.. row])];
-
-        for (var pivot = 0; pivot < rows.Length; pivot++)
-        {
-            if (rows[pivot][pivot].Sign <= 0 || matrix[pivot].Where((entry, column) => entry != matrix[column][pivot]).Any())
-            {
-                return false;
-            }
-
-            foreach (var row in rows.Skip(pivot + 1))
-            {
-                var factor = row[pivot] / rows[pivot][pivot];
-
-                for (var column = pivot; column < row.Length; column++)
-                {
-                    row[column] -= factor * rows[pivot][column];
-                }
-            }
-        }
-
-        return true;
     }
 }
 
