@@ -307,6 +307,13 @@ internal static class FieldCoverageReport
             return false;
         }
 
+        // A symbol that its own tests never name was matched by a word and not read.
+        if (!EvidenceContains(root, tests, symbol))
+        {
+            errors.Add($"{label}: no listed test uses the symbol '{symbol}'");
+            return false;
+        }
+
         return true;
     }
 

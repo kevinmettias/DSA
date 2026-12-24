@@ -1,6 +1,6 @@
 namespace DSAExperimentation.Domain.Mathematics.Measure;
 
-/// <summary>Concentration inequalities: Markov, Chebyshev and Hoeffding bounds.</summary>
+/// <summary>Concentration inequalities: Markov, Chebyshev, Chernoff and Hoeffding bounds.</summary>
 public static class Concentration
 {
     /// <summary>Markov's inequality P(X ≥ a) ≤ E[X]/a for nonnegative X.</summary>

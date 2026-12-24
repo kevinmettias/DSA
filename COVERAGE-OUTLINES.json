@@ -11,19 +11,19 @@
           "status": "witnessed",
           "notes": "Finite algebraic structures and number-theory witnesses are implemented; infinite/analytic algebra remains modeled.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Algebra/"
+            "DSAExperimentation/Domain/Mathematics/Algebra/Groups/FiniteGroup.cs"
           ],
-          "symbol": "ICStarAlgebra",
+          "symbol": "FiniteGroup",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/CStar/CStarAlgebraTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Groups/FiniteGroupTests.cs"
           ],
-          "testSymbol": "CStarAlgebraTests"
+          "testSymbol": "FiniteGroupTests"
         },
         {
           "id": "order_and_lattices",
           "topic": "Order theory, lattices and fixed points",
           "status": "covered",
-          "notes": "Finite lattice, order-law and fixed-point witnesses are implemented and tested; continuous domain theory is tracked separately under continuous_real_and_functional_analysis.",
+          "notes": "Least and greatest fixed points of monotone maps on finite lattices, and the order laws. Continuous domains are not modelled.",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Relation/AscendingFixedPoint.cs",
             "DSAExperimentation/Domain/Mathematics/Relation/DescendingFixedPoint.cs"
@@ -40,14 +40,15 @@
           "status": "witnessed",
           "notes": "Finite simplicial, gluings, metric and homology witnesses are implemented; continuous topology is not.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Topology",
-            "DSAExperimentation/Domain/Mathematics/Algebra/Homology"
+            "DSAExperimentation/Domain/Mathematics/Algebra/Homology/SimplicialHomology.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Homology/FiniteChainHomology.cs"
           ],
-          "symbol": "AngleUnits",
+          "symbol": "SimplicialHomology",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Topology/AngleUnitsTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Homology/SimplicialComplexTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Homology/FiniteChainHomologyTests.cs"
           ],
-          "testSymbol": "AngleUnitsTests"
+          "testSymbol": "SimplicialComplexTests"
         },
         {
           "id": "measure_probability_and_statistics",
@@ -55,13 +56,13 @@
           "status": "witnessed",
           "notes": "Finite measures, concentration, sampling and statistical facts are implemented; continuum analysis remains W12.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Measure/"
+            "DSAExperimentation/Domain/Mathematics/Measure/Concentration.cs"
           ],
-          "symbol": "ExpectedUtility",
+          "symbol": "Concentration",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Measure/ExpectedUtilityTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Measure/ConcentrationTests.cs"
           ],
-          "testSymbol": "ExpectedUtilityTests"
+          "testSymbol": "ConcentrationTests"
         },
         {
           "id": "category_type_and_logic",
@@ -69,13 +70,13 @@
           "status": "witnessed",
           "notes": "Finite category, topos, type and proof witnesses are implemented; large-scale category theory is not.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Category/"
+            "DSAExperimentation/Domain/Mathematics/Category/SimplicialSet.cs"
           ],
-          "symbol": "PushdownTransition",
+          "symbol": "FiniteCategory",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Category/PushdownAutomatonTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Category/SimplicialSetTests.cs"
           ],
-          "testSymbol": "PushdownAutomatonTests"
+          "testSymbol": "SimplicialSetTests"
         },
         {
           "id": "continuous_real_and_functional_analysis",
@@ -96,7 +97,7 @@
         {
           "id": "set_theory_and_infinite_combinatorics",
           "topic": "Non-well-founded sets, ordinals/cardinals, forcing and infinite combinatorics",
-          "status": "covered",
+          "status": "partial",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Relation/NonWellFoundedSets.cs",
             "DSAExperimentation/Domain/Mathematics/Relation/Cardinal.cs",
@@ -111,7 +112,7 @@
             "DSAExperimentation.Tests/Domain/Mathematics/Relation/ForcingTests.cs"
           ],
           "testSymbol": "NonWellFoundedSetsTests",
-          "notes": "AFA non-well-founded sets/bisimulation, ordinals/cardinals, forcing and Ramsey/tree-property infinite-combinatorics witnesses are implemented and tested."
+          "notes": "Bisimilarity of finite set graphs, finite Ramsey numbers and branches of finite trees. Stationary and club sets and diamond are absent."
         },
         {
           "id": "conservative_networks",
@@ -136,23 +137,23 @@
           "id": "propositional_proof_systems",
           "topic": "Propositional Hilbert and natural-deduction proof systems",
           "status": "covered",
-          "notes": "Hilbert axioms K/S and natural deduction are checked by tests.",
+          "notes": "Checkers for Hilbert proofs and natural deduction in the implicational fragment.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Category/PropositionalFormula.cs",
             "DSAExperimentation/Domain/Mathematics/Category/HilbertSystem.cs",
             "DSAExperimentation/Domain/Mathematics/Category/NaturalDeduction.cs"
           ],
-          "symbol": "PropositionalFormula",
+          "symbol": "HilbertSystem",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Category/HilbertSystemTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Category/HilbertSystemTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Category/NaturalDeductionTests.cs"
           ],
           "testSymbol": "HilbertSystemTests"
         },
         {
           "id": "substructural_modal_and_agm",
           "topic": "Substructural, modal and belief-revision logics",
-          "status": "covered",
-          "notes": "Finite Kripke/modal, deontic, doxastic, dynamic, counterfactual, default, temporal, substructural/provability and AGM witnesses are implemented and tested; general modal completeness is tracked under general_modal_completeness.",
+          "status": "witnessed",
+          "notes": "Each logic is evaluated on finite models. Belief revision is one ranking operator, and the modal logics have no proof systems.",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Category/StructuralRules.cs",
             "DSAExperimentation/Domain/Mathematics/Relation/Provability/GlDecision.cs",
@@ -168,16 +169,16 @@
         {
           "id": "lambda_calculus_and_curry_howard",
           "topic": "STLC, System F, dependent types and Curry-Howard",
-          "status": "covered",
-          "notes": "Type checking and normalization witnesses are implemented and tested.",
+          "status": "witnessed",
+          "notes": "Type inference and normalization, and a proof checker for the same fragment. No function turns a term into a proof or back.",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Category/SimplyTypedLambda.cs",
-            "DSAExperimentation/Domain/Mathematics/Category/SystemF.cs",
-            "DSAExperimentation/Domain/Mathematics/Category/DependentTypes.cs"
+            "DSAExperimentation/Domain/Mathematics/Category/NaturalDeduction.cs"
           ],
-          "symbol": "SimpleType",
+          "symbol": "SimplyTypedLambda",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Category/SimplyTypedLambdaTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Category/SimplyTypedLambdaTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Category/NaturalDeductionTests.cs"
           ],
           "testSymbol": "SimplyTypedLambdaTests"
         },
@@ -198,8 +199,8 @@
         {
           "id": "philosophical_logics",
           "topic": "Paraconsistent, deontic, doxastic, counterfactual, conditional, dynamic, default and infinitary logics",
-          "status": "covered",
-          "notes": "Finite witnesses exist for Belnap paraconsistent, deontic/doxastic, dynamic, counterfactual/conditional, default, infinitary, free, spatial/topological, Lukasiewicz fuzzy, temporal and independence-friendly logics; proof calculi/completeness are tracked under philosophical_logic_proof_theories.",
+          "status": "witnessed",
+          "notes": "Each named logic is evaluated on finite models. Dynamic logic has a single program and no operations on programs, and none has a proof system.",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Relation/BelnapLogic.cs",
             "DSAExperimentation/Domain/Mathematics/Relation/DeonticLogic.cs",
@@ -299,8 +300,8 @@
         {
           "id": "automata_and_formal_languages",
           "topic": "Automata, pumping lemmas and formal-language closure",
-          "status": "covered",
-          "notes": "Pushdown/Buchi/weighted automata and language closure are implemented with tests.",
+          "status": "partial",
+          "notes": "Pushdown, Buechi, weighted and tree automata run on finite inputs. Transducers and a decision of the equivalence of regular languages are absent.",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Category/PushdownAutomaton.cs",
             "DSAExperimentation/Domain/Mathematics/Category/BuchiAutomaton.cs",
@@ -310,21 +311,23 @@
             "DSAExperimentation/Domain/Mathematics/Category/FormalLanguageFacts.cs",
             "DSAExperimentation/Domain/Mathematics/Category/RegularLanguageClosure.cs"
           ],
-          "symbol": "PushdownTransition",
+          "symbol": "PushdownAutomaton",
           "tests": [
             "DSAExperimentation.Tests/Domain/Mathematics/Category/PushdownAutomatonTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Category/BuchiAutomatonTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Category/WeightedAutomatonTests.cs",
             "DSAExperimentation.Tests/Domain/Mathematics/Category/TreeAutomatonTests.cs",
             "DSAExperimentation.Tests/Domain/Mathematics/Category/ChomskyClassTests.cs",
-            "DSAExperimentation.Tests/Domain/Mathematics/Category/BuchiAutomatonTests.cs",
-            "DSAExperimentation.Tests/Domain/Mathematics/Category/WeightedAutomatonTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Category/FormalLanguageFactsTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Category/RegularLanguageClosureTests.cs"
           ],
           "testSymbol": "PushdownAutomatonTests"
         },
         {
           "id": "computability_and_recursion_theory",
           "topic": "Kolmogorov complexity, hierarchy, degrees and Rice's theorem",
-          "status": "covered",
-          "notes": "Finite recursion-theory witnesses and laws are implemented.",
+          "status": "partial",
+          "notes": "Levels of quantifier prefixes, finite oracle trees and a finite description machine. Kleene's O, infinite-time machines and computation over the reals are absent.",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Category/ArithmeticalClass.cs",
             "DSAExperimentation/Domain/Mathematics/Category/TuringDegree.cs",
@@ -343,8 +346,8 @@
         {
           "id": "complexity_and_interactive_proofs",
           "topic": "Descriptive/circuit complexity and interactive proofs",
-          "status": "covered",
-          "notes": "Finite complexity bridges and interactive-proof witnesses are implemented.",
+          "status": "partial",
+          "notes": "An interactive proof for three-colouring and a parameterized vertex cover. BPP and RP occur only as names, and the W-hierarchy is absent.",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Category/ComplexityBridges.cs",
             "DSAExperimentation/Domain/Mathematics/Category/ComplexityLaws.cs",
@@ -375,8 +378,8 @@
         {
           "id": "arithmetical_hierarchy_and_rice_witness",
           "topic": "Arithmetical hierarchy and Rice's theorem witness",
-          "status": "covered",
-          "notes": "Finite arithmetical quantifier evaluation and classification, and the reduction from halting to any property that separates two programs; general undecidability proofs are tracked under general_undecidability_proofs.",
+          "status": "witnessed",
+          "notes": "The level of a quantifier prefix, its truth over a finite domain, and the reduction behind Rice's theorem run on given machines. No set is placed in the hierarchy.",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Category/QuantifierPrefix.cs"
           ],
@@ -389,8 +392,8 @@
         {
           "id": "pumping_lemma_witness",
           "topic": "Formal-language pumping lemma witness",
-          "status": "covered",
-          "notes": "FormalLanguageFacts.IsPumpable provides the finite regular pumping-property witness and is tested; context-free and general pumping proofs are tracked under context_free_pumping_lemma_proofs.",
+          "status": "witnessed",
+          "notes": "Whether one word can be pumped, by trying every split and up to four repetitions.",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Category/FormalLanguageFacts.cs",
             "DSAExperimentation/Domain/Mathematics/Category/PushdownAutomaton.cs",
@@ -441,8 +444,8 @@
         {
           "id": "probability_and_concentration",
           "topic": "Probability laws and concentration inequalities",
-          "status": "covered",
-          "notes": "Concentration inequalities, Bayes rule and limit-theorem facts are implemented and tested; general measure theory/continuous analysis is tracked under mathematics/continuous_real_and_functional_analysis.",
+          "status": "witnessed",
+          "notes": "Markov's, Chebyshev's, Hoeffding's and Chernoff's bounds are compared with exact binomial tails. Bayes' rule handles two hypotheses, and the limit theorems are shown on examples.",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Measure/Concentration.cs",
             "DSAExperimentation/Domain/Mathematics/Measure/LimitTheorems.cs",
@@ -457,8 +460,8 @@
         {
           "id": "estimation_and_hypothesis_testing",
           "topic": "Cramer-Rao, sufficiency, testing and least squares",
-          "status": "covered",
-          "notes": "Finite statistical inference and testing witnesses are implemented.",
+          "status": "witnessed",
+          "notes": "The Neyman-Pearson test between two simple hypotheses and the information bound of the Bernoulli family; other tests and families are absent.",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Measure/NeymanPearson.cs",
             "DSAExperimentation/Domain/Mathematics/Measure/LeastSquares.cs",
@@ -479,13 +482,15 @@
           "status": "witnessed",
           "notes": "Finite Markov/martingale/MDP witnesses exist; continuous-time stochastic calculus is not.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Measure/"
+            "DSAExperimentation/Domain/Mathematics/Measure/Martingales.cs",
+            "DSAExperimentation/Domain/Mathematics/Measure/MarkovDecisionProcess.cs"
           ],
-          "symbol": "ExpectedUtility",
+          "symbol": "Martingales",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Measure/ExpectedUtilityTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Measure/MartingaleLawTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Measure/MarkovDecisionProcessTests.cs"
           ],
-          "testSymbol": "ExpectedUtilityTests"
+          "testSymbol": "MartingaleLawTests"
         },
         {
           "id": "multivariate_and_high_dimensional_statistics",
@@ -526,7 +531,7 @@
           "id": "entropy_and_mutual_information",
           "topic": "Entropy, mutual information and data processing",
           "status": "covered",
-          "notes": "Entropy, mutual information and DPI witnesses are implemented.",
+          "notes": "Entropy and mutual information of any finite joint distribution, and the loss of information through a channel.",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/InformationMeasures.cs",
             "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/ShannonEntropy.cs"
@@ -540,8 +545,8 @@
         {
           "id": "channel_capacity_and_rate_distortion",
           "topic": "Channel capacity and rate-distortion",
-          "status": "covered",
-          "notes": "BSC/BEC/AWGN capacities and binary rate-distortion are implemented.",
+          "status": "witnessed",
+          "notes": "Closed forms for the binary symmetric, erasure and Gaussian channels and for the fair binary source. The capacity of an arbitrary channel is absent.",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/InformationMeasures.cs",
             "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/CommunicationChannels.cs"
@@ -693,16 +698,13 @@
           "status": "witnessed",
           "notes": "Finite state-space, well/hydrogen/de Broglie models exist; continuum QM is deferred.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/ComplexField.cs",
-            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QubitVectorSpace.cs",
-            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QubitOperations.cs",
             "DSAExperimentation/Domain/Science/Physics/QuantumModels.cs"
           ],
-          "symbol": "ComplexField",
+          "symbol": "QuantumModels",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/ChernNumberTests.cs"
+            "DSAExperimentation.Tests/Domain/Science/Physics/QuantumModelsTests.cs"
           ],
-          "testSymbol": "ChernNumberTests"
+          "testSymbol": "QuantumModelsTests"
         },
         {
           "id": "quantum_information_and_computing",
@@ -729,18 +731,17 @@
           "status": "witnessed",
           "notes": "Particle content, the exact cancellation of the gauge anomalies of one generation, and finite tight-binding, Ising and Chern-number models exist; continuum QFT does not.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/StandardModelContent.cs",
-            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/TightBinding.cs",
-            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/BlochBand.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/StandardModel.cs",
             "DSAExperimentation/Domain/Mathematics/Algebra/Representations/IsingModel.cs",
-            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/ChernNumber.cs",
-            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/Polarization.cs"
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/ChernNumber.cs"
           ],
-          "symbol": "StandardModelParticle",
+          "symbol": "StandardModel",
           "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/StandardModelTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/IsingModelTests.cs",
             "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/ChernNumberTests.cs"
           ],
-          "testSymbol": "ChernNumberTests"
+          "testSymbol": "StandardModelTests"
         },
         {
           "id": "numerical_continuum_and_empirical_physics",
@@ -765,12 +766,12 @@
           "id": "periodic_table_and_stoichiometry",
           "topic": "Periodic table, formula parsing and equation balancing",
           "status": "covered",
-          "notes": "118-element table, nested formula parser and balancing tests are implemented.",
+          "notes": "The 118 elements, a parser for nested formulas and a check that an equation is balanced; coefficients are not solved for.",
           "evidence": [
-            "DSAExperimentation/Domain/Science/Chemistry/ChemicalElements.cs",
-            "DSAExperimentation/Domain/Science/Chemistry/ChemicalFormula.cs"
+            "DSAExperimentation/Domain/Science/Chemistry/ChemicalFormula.cs",
+            "DSAExperimentation/Domain/Science/Chemistry/ChemicalElements.cs"
           ],
-          "symbol": "ChemicalElement",
+          "symbol": "ChemicalFormula",
           "tests": [
             "DSAExperimentation.Tests/Domain/Science/Chemistry/ChemistryTests.cs"
           ],
@@ -1103,11 +1104,12 @@
             "DSAExperimentation/Domain/Science/Biochemistry/EnzymeKinetics.cs",
             "DSAExperimentation/Domain/Science/Neuroscience/NeuronModels.cs"
           ],
-          "symbol": "EnzymeKinetics",
+          "symbol": "Pharmacokinetics",
           "tests": [
+            "DSAExperimentation.Tests/Domain/Science/Biology/BiologyTests.cs",
             "DSAExperimentation.Tests/Domain/Science/Neuroscience/NeuroscienceTests.cs"
           ],
-          "testSymbol": "NeuroscienceTests"
+          "testSymbol": "BiologyTests"
         },
         {
           "id": "clinical_diagnostics_trials_and_pathology",
@@ -1131,15 +1133,16 @@
         {
           "id": "digital_circuits_and_eda",
           "topic": "Digital circuits, adders, BDD, ATPG, placement and routing",
-          "status": "covered",
-          "notes": "Structural circuits, adders, BDD, ATPG and EDA placement/routing/partitioning algorithms are implemented and tested; behavioral simulation is the separate out-of-scope item.",
+          "status": "partial",
+          "notes": "Adders, decision diagrams, fault simulation, placement, routing and partitioning. The D-algorithm, PODEM, scan chains, bounded model checking, simulated annealing and Fiduccia-Mattheyses are absent.",
           "evidence": [
-            "DSAExperimentation/Domain/Computing/Circuits",
-            "DSAExperimentation/Algorithms/EDA"
+            "DSAExperimentation/Domain/Computing/Circuits/Bdd.cs",
+            "DSAExperimentation/Algorithms/EDA/AtpgAndFloorplanning.cs"
           ],
-          "symbol": "NodalAnalysis",
+          "symbol": "BddManager",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Computing/Circuits/CircuitTests.cs"
+            "DSAExperimentation.Tests/Domain/Computing/Circuits/CircuitTests.cs",
+            "DSAExperimentation.Tests/Algorithms/EDA/AtpgAndFloorplanTests.cs"
           ],
           "testSymbol": "CircuitTests"
         },
@@ -1157,18 +1160,20 @@
         {
           "id": "analog_circuits_and_control",
           "topic": "Nodal analysis, AC circuits, signals and control analysis",
-          "status": "covered",
-          "notes": "Nodal analysis, Mobius/Smith/sequences, RLC and finite control-analysis witnesses are implemented and tested; power/RF and device electromagnetics are the separate deferred item.",
+          "status": "partial",
+          "notes": "Nodal analysis of resistive networks, the impedance of a series circuit, and frequency response. The operational amplifier and nodal analysis with alternating current are absent.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/OpenLoopResponse.cs",
-            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/RootLocus.cs",
-            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/TransferFunction.cs",
             "DSAExperimentation/Domain/Computing/Circuits/AnalogCircuits.cs",
-            "DSAExperimentation/Domain/Science/Engineering/EngineeringFacts.cs"
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/TransferFunction.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/OpenLoopResponse.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/RootLocus.cs"
           ],
           "symbol": "NodalAnalysis",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Computing/Circuits/CircuitTests.cs"
+            "DSAExperimentation.Tests/Domain/Computing/Circuits/CircuitTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/TransferFunctionTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/OpenLoopResponseTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/RootLocusTests.cs"
           ],
           "testSymbol": "CircuitTests"
         },
@@ -1265,10 +1270,9 @@
           "status": "witnessed",
           "notes": "CSTR/residence-time and conservation-network witnesses exist.",
           "evidence": [
-            "DSAExperimentation/Domain/Science/Engineering/EngineeringFacts.cs",
-            "DSAExperimentation/Domain/Mathematics/Topology/ConservativeNetwork.cs"
+            "DSAExperimentation/Domain/Science/Engineering/EngineeringFacts.cs"
           ],
-          "symbol": "MechanicalEngineering",
+          "symbol": "ChemicalEngineering",
           "tests": [
             "DSAExperimentation.Tests/Domain/Science/Engineering/EngineeringTests.cs"
           ],
@@ -1299,10 +1303,9 @@
           "status": "witnessed",
           "notes": "Du Bois, clearance, Fick oxygen and pharmacokinetics witnesses exist.",
           "evidence": [
-            "DSAExperimentation/Domain/Science/Engineering/EngineeringFacts.cs",
-            "DSAExperimentation/Domain/Science/Biochemistry/EnzymeKinetics.cs"
+            "DSAExperimentation/Domain/Science/Engineering/EngineeringFacts.cs"
           ],
-          "symbol": "MechanicalEngineering",
+          "symbol": "BiomedicalEngineering",
           "tests": [
             "DSAExperimentation.Tests/Domain/Science/Engineering/EngineeringTests.cs"
           ],
@@ -1368,7 +1371,7 @@
           "evidence": [
             "DSAExperimentation/Domain/Science/Engineering/EngineeringFacts.cs"
           ],
-          "symbol": "MechanicalEngineering",
+          "symbol": "OperationsResearch",
           "tests": [
             "DSAExperimentation.Tests/Domain/Science/Engineering/EngineeringTests.cs"
           ],
@@ -1431,7 +1434,7 @@
           "evidence": [
             "DSAExperimentation/Domain/Science/Engineering/AerospaceEnvironmentalNuclear.cs"
           ],
-          "symbol": "AerospaceEngineering",
+          "symbol": "EnvironmentalEngineering",
           "tests": [
             "DSAExperimentation.Tests/Domain/Science/Engineering/AerospaceEnvironmentalNuclearTests.cs"
           ],
@@ -1464,7 +1467,7 @@
           "evidence": [
             "DSAExperimentation/Domain/Science/Engineering/AerospaceEnvironmentalNuclear.cs"
           ],
-          "symbol": "AerospaceEngineering",
+          "symbol": "NuclearEngineering",
           "tests": [
             "DSAExperimentation.Tests/Domain/Science/Engineering/AerospaceEnvironmentalNuclearTests.cs"
           ],
@@ -1492,15 +1495,18 @@
         {
           "id": "color_image_morphology_and_kernels",
           "topic": "Colour spaces, morphology, kernels and image algorithms",
-          "status": "covered",
-          "notes": "Finite colour, morphology, convolution, resampling and image algorithm witnesses are implemented and tested; video codecs/rendering are the separate deferred item.",
+          "status": "witnessed",
+          "notes": "Colour conversions, morphology, convolution and the named image algorithms. Resampling is linear interpolation only.",
           "evidence": [
-            "DSAExperimentation/Domain/Media",
-            "DSAExperimentation/Algorithms/Media"
+            "DSAExperimentation/Domain/Media/Image/ColorSpaces.cs",
+            "DSAExperimentation/Domain/Media/Image/Morphology.cs",
+            "DSAExperimentation/Domain/Media/Image/ConvolutionKernels.cs",
+            "DSAExperimentation/Algorithms/Media/Resampling.cs"
           ],
-          "symbol": "LinearPcm",
+          "symbol": "ColorSpaces",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Media/Image/MediaImageTests.cs"
+            "DSAExperimentation.Tests/Domain/Media/Image/MediaImageTests.cs",
+            "DSAExperimentation.Tests/Algorithms/Media/MediaAlgorithmsTests.cs"
           ],
           "testSymbol": "MediaImageTests"
         },
@@ -1542,8 +1548,8 @@
         {
           "id": "classic_learning_algorithms",
           "topic": "Decision trees, k-means/EM, k-NN, Naive Bayes and clustering",
-          "status": "covered",
-          "notes": "Classic ML algorithms are implemented with tests.",
+          "status": "witnessed",
+          "notes": "Decision trees, k-means, mixtures, naive Bayes and nearest neighbours on small data. The neighbour search does not use a spatial tree.",
           "evidence": [
             "DSAExperimentation/Algorithms/Learning/ClassicLearning.cs"
           ],
@@ -1557,7 +1563,7 @@
           "id": "statistical_learning_theory",
           "topic": "VC dimension, PAC, Sauer-Shelah, bias-variance and Rademacher",
           "status": "covered",
-          "notes": "Finite statistical learning theory is implemented with tests.",
+          "notes": "VC dimension, trace bound, sample size, Rademacher complexity and the split of squared error, each for any finite class or sample.",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Measure/VcDimension.cs",
             "DSAExperimentation/Domain/Mathematics/Measure/SauerShelah.cs",
@@ -1579,8 +1585,8 @@
         {
           "id": "kernels_and_optimization",
           "topic": "Kernels and optimization extensions",
-          "status": "covered",
-          "notes": "Finite ML extensions and optimization helpers are implemented and tested; deep learning is the separate out-of-scope item.",
+          "status": "partial",
+          "notes": "Linear, polynomial and Gaussian kernels, a kernel perceptron and random forests. There is no support vector machine.",
           "evidence": [
             "DSAExperimentation/Algorithms/Learning/MlExtensions.cs"
           ],
@@ -1604,28 +1610,29 @@
         {
           "id": "microeconomic_theory",
           "topic": "Arrow, mechanism design, welfare theorems and revealed preference",
-          "status": "covered",
-          "notes": "Finite microeconomic theorems and witnesses are implemented.",
+          "status": "partial",
+          "notes": "Arrow's search over three alternatives, the Vickrey auction, revealed preference and efficient allocations. The welfare theorems are only text.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Relation/Preference/QuadraticProductionCost.cs",
-            "DSAExperimentation/Domain/Mathematics/Relation/Preference/ConsumerProducerOptima.cs",
-            "DSAExperimentation/Domain/Mathematics/Relation/Preference/SocialChoice.cs",
+            "DSAExperimentation/Domain/Mathematics/Relation/Preference/SocialChoiceAxioms.cs",
             "DSAExperimentation/Domain/Mathematics/Relation/Preference/VickreyAuction.cs",
             "DSAExperimentation/Domain/Mathematics/Relation/Preference/RevealedPreference.cs",
             "DSAExperimentation/Domain/Mathematics/Relation/Preference/ParetoEfficiency.cs",
             "DSAExperimentation/Domain/Mathematics/Relation/Preference/WelfareTheorems.cs"
           ],
-          "symbol": "QuadraticProductionCost",
+          "symbol": "SocialChoiceAxioms",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Relation/Preference/ConsumerProducerOptimaTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Relation/Preference/SocialChoiceAxiomsTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Relation/Preference/VickreyAuctionTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Relation/Preference/RevealedPreferenceTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Relation/Preference/ParetoEfficiencyTests.cs"
           ],
-          "testSymbol": "ConsumerProducerOptimaTests"
+          "testSymbol": "SocialChoiceAxiomsTests"
         },
         {
           "id": "macroeconomic_models",
           "topic": "Solow, OLG, multiplier and macro DP",
-          "status": "covered",
-          "notes": "Solow growth, OLG saving, Keynesian multiplier and macro/Bellman fixed-point witnesses are implemented and tested; numerical DSGE is the separate deferred item.",
+          "status": "witnessed",
+          "notes": "Solow growth, the multiplier and Bellman iteration in general form; overlapping generations for one utility only.",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Relation/Preference/SolowModel.cs",
             "DSAExperimentation/Domain/Mathematics/Relation/Preference/KeynesianMultiplier.cs",
@@ -1657,8 +1664,8 @@
         {
           "id": "arrow_social_choice_theorem",
           "topic": "Arrow impossibility theorem witness",
-          "status": "covered",
-          "notes": "Unanimity, independence, dictatorship and the Condorcet cycle are checked on profiles, and every rule over three alternatives that satisfies unanimity and independence is searched for one to three voters: only the dictatorships never cycle. The theorem for any number of voters and alternatives is tracked under general_arrow_social_choice_theory.",
+          "status": "witnessed",
+          "notes": "Every unanimous and independent rule over three alternatives and up to three voters is searched. The theorem for any number is not proved.",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Relation/Preference/SocialChoiceAxioms.cs"
           ],
@@ -1690,8 +1697,8 @@
         {
           "id": "time_value_binomial_and_risk",
           "topic": "Time value, binomial pricing, FTAP and risk measures",
-          "status": "covered",
-          "notes": "Time value, binomial pricing, FTAP/arbitrage and risk measures are implemented and tested; continuous-time stochastic finance is the separate deferred item.",
+          "status": "witnessed",
+          "notes": "Discounting, binomial pricing and risk measures in general form. The theorem on arbitrage is shown for one period with one stock.",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Measure/TimeValue.cs",
             "DSAExperimentation/Domain/Mathematics/Measure/BinomialOptionPricing.cs",
@@ -1729,22 +1736,24 @@
         {
           "id": "normal_form_and_minimax",
           "topic": "Normal-form games, Nash and minimax",
-          "status": "covered",
-          "notes": "Normal-form and minimax finite games are implemented.",
+          "status": "witnessed",
+          "notes": "Minimax values of any zero-sum matrix by the simplex solver, and pure equilibria of any table. Mixed equilibria only for two-by-two games.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Algebra/Game/NormalFormGames.cs"
+            "DSAExperimentation/Domain/Mathematics/Algebra/Game/NormalFormGames.cs",
+            "DSAExperimentation/Domain/Mathematics/Relation/Preference/NashEquilibrium.cs"
           ],
           "symbol": "NormalFormGames",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Game/NormalFormGameTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Game/NormalFormGameTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Relation/Preference/NashEquilibriumTests.cs"
           ],
           "testSymbol": "NormalFormGameTests"
         },
         {
           "id": "partizan_replicator_and_cooperative_games",
           "topic": "Partizan games, surreal values, Shapley and replicator dynamics",
-          "status": "covered",
-          "notes": "Finite partizan/surreal/replicator/Shapley witnesses are implemented and tested; dynamic/continuous game numerics are the separate deferred item.",
+          "status": "witnessed",
+          "notes": "Finite partizan games, replicator steps and Shapley values. The surreal numbers stop at the dyadic ones.",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Algebra/Game/PartizanGames.cs",
             "DSAExperimentation/Domain/Mathematics/Algebra/Game/MinimumExcludant.cs"
@@ -1758,8 +1767,8 @@
         {
           "id": "bayesian_and_incomplete_information_games",
           "topic": "Bayesian and incomplete-information games",
-          "status": "covered",
-          "notes": "Finite Bayesian-game witnesses are implemented and tested; dynamic/continuous game numerics are the separate deferred item.",
+          "status": "witnessed",
+          "notes": "The best replies of a small game with types; repeated and stochastic games are absent.",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Algebra/Game/BayesianGames.cs"
           ],
@@ -1791,8 +1800,8 @@
         {
           "id": "expected_utility_and_vnm",
           "topic": "Expected utility and von Neumann-Morgenstern axioms",
-          "status": "covered",
-          "notes": "Expected utility of finite lotteries, and the independence axiom checked over given lotteries.",
+          "status": "witnessed",
+          "notes": "Expected utility of finite lotteries, and the independence axiom checked over given lotteries. The representation theorem is not shown.",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Measure/ExpectedUtility.cs"
           ],
@@ -1806,7 +1815,7 @@
           "id": "maximin_minimax_regret",
           "topic": "Maximin and minimax regret",
           "status": "covered",
-          "notes": "Finite maximin and minimax-regret witnesses are implemented and tested.",
+          "notes": "The maximin payoff and the least maximal regret of any finite table of payoffs.",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Measure/UncertaintyDecision.cs"
           ],
@@ -1819,8 +1828,8 @@
         {
           "id": "prospect_ambiguity_and_behavioural_decision",
           "topic": "Prospect theory, Allais/Ellsberg and behavioural decision",
-          "status": "covered",
-          "notes": "Finite prospect/Allais/Ellsberg behavioural witnesses are implemented and tested.",
+          "status": "partial",
+          "notes": "The Allais and Ellsberg choices, which no expected utility explains. Prospect theory itself is absent.",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Measure/AllaisParadox.cs",
             "DSAExperimentation/Domain/Mathematics/Measure/EllsbergParadox.cs",
@@ -1876,12 +1885,13 @@
           "status": "covered",
           "notes": "Finite-field cyclic convolution and FFT zero-padded linear convolution.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Algebra/Harmonic/FiniteFourier.cs",
-            "DSAExperimentation/Domain/Mathematics/Algebra/Harmonic/FastFourierTransform.cs"
+            "DSAExperimentation/Domain/Mathematics/Algebra/Harmonic/FastFourierTransform.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Harmonic/FiniteFourier.cs"
           ],
-          "symbol": "FiniteFourier",
+          "symbol": "FastFourierTransform",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Harmonic/FastFourierTransformTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Harmonic/FastFourierTransformTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Harmonic/FiniteFourierTests.cs"
           ],
           "testSymbol": "FastFourierTransformTests"
         },
@@ -1902,8 +1912,8 @@
         {
           "id": "wavelets",
           "topic": "Wavelet multiresolution transform",
-          "status": "covered",
-          "notes": "Orthonormal Haar and Daubechies-4 multiresolution wavelet transforms are implemented and tested; continuous/general wavelet analysis is tracked under continuous_wavelet_analysis.",
+          "status": "witnessed",
+          "notes": "The orthonormal Haar and Daubechies-4 transforms and their inverses; other families are absent.",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Algebra/Harmonic/HaarWavelet.cs",
             "DSAExperimentation/Domain/Mathematics/Algebra/Harmonic/Daubechies4Wavelet.cs"
@@ -2021,8 +2031,8 @@
         {
           "id": "source_and_capacity",
           "topic": "Entropy, source coding, capacity and rate-distortion",
-          "status": "covered",
-          "notes": "Entropy, mutual information/DPI, BSC/BEC/AWGN capacity and rate-distortion.",
+          "status": "witnessed",
+          "notes": "Entropy and mutual information of any finite joint distribution, and closed forms for three channels and one source.",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/InformationMeasures.cs",
             "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/CommunicationChannels.cs"
@@ -2054,13 +2064,13 @@
           "status": "witnessed",
           "notes": "Small finite codes only; large-block/industrial code performance is not modeled.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/HammingCode.cs",
-            "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/ReedSolomon.cs",
-            "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/AdvancedCodes.cs"
+            "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/AdvancedCodes.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/HammingCode.cs"
           ],
-          "symbol": "HammingCode",
+          "symbol": "Bch15Code",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/LinearCode/AdvancedCodesTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/LinearCode/AdvancedCodesTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/LinearCode/LinearCodeLawTests.cs"
           ],
           "testSymbol": "AdvancedCodesTests"
         },
@@ -2218,7 +2228,7 @@
           "id": "statistical_learning_bounds",
           "topic": "VC, Sauer-Shelah, PAC, bias-variance, Rademacher and concentration",
           "status": "covered",
-          "notes": "Finite combinatorial/PAC/concentration witnesses are implemented.",
+          "notes": "The VC dimension and the trace bound of any finite class, the sample size from the Vapnik-Chervonenkis inequality, and concentration bounds.",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Measure/VcDimension.cs",
             "DSAExperimentation/Domain/Mathematics/Measure/SauerShelah.cs",
@@ -2241,7 +2251,7 @@
           "id": "mistake_bound_halving",
           "topic": "Mistake-bound halving learner",
           "status": "covered",
-          "notes": "Finite concept-class halving version space is implemented.",
+          "notes": "The halving learner for any finite class of hypotheses on a finite domain.",
           "evidence": [
             "DSAExperimentation/Algorithms/Online/LearningTheory.cs"
           ],
@@ -2273,7 +2283,7 @@
           "evidence": [
             "DSAExperimentation/Algorithms/Online/LearningTheory.cs"
           ],
-          "symbol": "HalvingLearner",
+          "symbol": "AdaBoostClassifier",
           "tests": [
             "DSAExperimentation.Tests/Algorithms/Online/LearningTheoryTests.cs"
           ],
@@ -2287,7 +2297,7 @@
           "evidence": [
             "DSAExperimentation/Algorithms/Online/LearningTheory.cs"
           ],
-          "symbol": "HalvingLearner",
+          "symbol": "Ucb1",
           "tests": [
             "DSAExperimentation.Tests/Algorithms/Online/LearningTheoryTests.cs"
           ],
@@ -2297,11 +2307,11 @@
           "id": "online_experts",
           "topic": "Multiplicative weights / hedge online experts",
           "status": "covered",
-          "notes": "Hedge/MWU online expert loss comparison is implemented.",
+          "notes": "The multiplicative-weights rule for any table of expert losses, compared with the best expert.",
           "evidence": [
             "DSAExperimentation/Algorithms/Online/OnlineAlgorithms.cs"
           ],
-          "symbol": "PagingAlgorithms",
+          "symbol": "MultiplicativeWeights",
           "tests": [
             "DSAExperimentation.Tests/Algorithms/Online/OnlineAlgorithmTests.cs"
           ],
@@ -2315,8 +2325,8 @@
         {
           "id": "states_channels_and_entropy",
           "topic": "Density matrices, von Neumann entropy, CPTP channels and amplitude damping",
-          "status": "covered",
-          "notes": "Two-level density matrices, von Neumann entropy, depolarizing/Kraus channels, Holevo bound, purity, partial trace, fidelity, trace distance and amplitude damping are implemented and tested.",
+          "status": "witnessed",
+          "notes": "Density matrices of two levels and channels on one qubit; larger systems are absent.",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Algebra/Representations/DensityMatrixOperations.cs",
             "DSAExperimentation/Domain/Mathematics/Algebra/Representations/DensityMatrix.cs",
@@ -2337,8 +2347,8 @@
         {
           "id": "entanglement_and_nonlocality",
           "topic": "Entanglement measures and Bell/CHSH nonlocality",
-          "status": "covered",
-          "notes": "Finite two-qubit concurrence/partial trace, CHSH/Tsirelson, no-cloning and GHZ/Mermin witnesses are implemented and tested; general multipartite entanglement and QKD are tracked under multipartite_entanglement_and_qkd.",
+          "status": "witnessed",
+          "notes": "Two-qubit concurrence, the CHSH game and the Mermin inequality; other games are absent.",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Algebra/Representations/ChshGame.cs",
             "DSAExperimentation/Domain/Mathematics/Algebra/Representations/Entanglement.cs",
@@ -2416,7 +2426,7 @@
             "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/StabilizerCodeTests.cs"
           ],
           "testSymbol": "StabilizerCodeTests",
-          "notes": "Finite Pauli stabilizer codes with syndromes and decoding for the three-qubit bit-flip and phase-flip codes; Shor/Steane/surface codes and fault-tolerant thresholds are deferred."
+          "notes": "Codes from any commuting Pauli generators, with syndromes and the correction of errors on one qubit. The three-qubit codes are the examples."
         },
         {
           "id": "multipartite_entanglement_and_qkd",
@@ -2435,7 +2445,7 @@
         {
           "id": "holevo_and_erasure_capacity",
           "topic": "Holevo bound and erasure-channel quantum capacity",
-          "status": "covered",
+          "status": "witnessed",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Algebra/Representations/HolevoBound.cs",
             "DSAExperimentation/Domain/Mathematics/Algebra/Representations/ErasureCapacity.cs"
@@ -2446,7 +2456,7 @@
             "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/ErasureCapacityTests.cs"
           ],
           "testSymbol": "HolevoBoundTests",
-          "notes": "Holevo bound and erasure-channel quantum/classical capacity finite witnesses are implemented and tested; general channel capacity/coherent information/strong converse stay tracked in quantum_information_bounds_and_capacity."
+          "notes": "The Holevo bound for states of one qubit and the closed-form capacities of the erasure channel."
         }
       ]
     },
@@ -2456,8 +2466,8 @@
         {
           "id": "circuits_gates_and_qft",
           "topic": "Reversible circuit DAGs, gates, QFT and universal gate sets",
-          "status": "covered",
-          "notes": "State-vector H/X/CNOT circuits, QFT, Simon distribution, Clifford+T gate set, ZYZ single-qubit synthesis and finite Clifford+T word approximation are implemented and tested; multi-qubit/compilation scaling is tracked under asymptotic_quantum_compilation.",
+          "status": "witnessed",
+          "notes": "Circuits as graphs of gates, the Fourier transform on any register, and words in Clifford+T that approximate a one-qubit gate. The general approximation theorem is not shown.",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Algebra/Representations/GateCircuit.cs",
             "DSAExperimentation/Domain/Mathematics/Algebra/Representations/CircuitGate.cs",
@@ -2534,17 +2544,18 @@
           "id": "shor_period_finding",
           "topic": "Shor period-finding circuit",
           "status": "covered",
-          "notes": "Classical multiplicative-order finding, order-based factorization reduction and finite state-vector quantum order-finding with inverse QFT are implemented and tested; large-scale fault-tolerant Shor is tracked under fault_tolerance_and_quantum_hardware.",
+          "notes": "Shor's factoring for numbers up to 63 from simulated measurements of the order-finding circuit, and the classical reduction from an order to a factor.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/ShorsAlgorithm.cs",
-            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/OrderFindingCircuit.cs"
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/ShorReduction.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/OrderFindingCircuit.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/ShorsAlgorithm.cs"
           ],
-          "symbol": "ShorsAlgorithm",
+          "symbol": "ShorReduction",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/ShorsAlgorithmTests.cs",
-            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/OrderFindingCircuitTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/ShorReductionTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/ShorsAlgorithmTests.cs"
           ],
-          "testSymbol": "ShorsAlgorithmTests"
+          "testSymbol": "ShorReductionTests"
         },
         {
           "id": "asymptotic_quantum_compilation",
@@ -2568,8 +2579,8 @@
         {
           "id": "quantum_complexity_classes",
           "topic": "P/BPP/BQP/QCMA/QMA/PP/PSPACE inclusions, QIP = PSPACE and QMA-complete local Hamiltonian",
-          "status": "covered",
-          "notes": "Finite P/BPP/BQP/QCMA/QMA/PP/PSPACE inclusion hierarchy and documented QIP/local-Hamiltonian facts are implemented and tested; separation/lower-bound/protocol proofs are tracked under quantum_lower_bound_and_protocol_proofs.",
+          "status": "witnessed",
+          "notes": "The known inclusions between the classes, as a table of names; nothing is computed about a class.",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Category/InteractiveProofs.cs"
           ],
@@ -2625,7 +2636,7 @@
         {
           "id": "local_hamiltonian_witness",
           "topic": "Finite local-Hamiltonian matrix and exact ground-energy witness",
-          "status": "covered",
+          "status": "witnessed",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Algebra/Representations/LocalHamiltonian.cs"
           ],
@@ -2634,7 +2645,7 @@
             "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/LocalHamiltonianTests.cs"
           ],
           "testSymbol": "LocalHamiltonianTests",
-          "notes": "One/two-qubit Pauli Hamiltonian matrix construction and exact 1/2-qubit ground energy are implemented; Kitaev QMA-completeness reduction proofs remain in quantum_lower_bound_and_protocol_proofs."
+          "notes": "The exact ground energy of a Hamiltonian on one or two qubits. That the problem is complete for QMA is not shown."
         },
         {
           "id": "quantum_adversary_method",
@@ -2658,8 +2669,8 @@
         {
           "id": "classes_and_inclusions",
           "topic": "Standard complexity-class hierarchy and known inclusions",
-          "status": "covered",
-          "notes": "Standard complexity classes and transitive-closure known inclusions are implemented and tested; diagonalization/hierarchy constructions are tracked under time_space_hierarchy_and_diagonalization.",
+          "status": "witnessed",
+          "notes": "The known inclusions between the classes, as a table of names closed under transitivity; nothing is computed about a class.",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Category/ComplexityLaws.cs",
             "DSAExperimentation/Domain/Mathematics/Category/ComplexityBridges.cs",
@@ -2704,8 +2715,8 @@
         {
           "id": "circuits_interactive_proofs_and_pcp",
           "topic": "Circuit classes and finite interactive proofs",
-          "status": "covered",
-          "notes": "Finite circuit-class ordering and 3-colouring interactive proof witnesses are implemented and tested; PCP verifiers are tracked under pcp_and_hardness_of_approximation.",
+          "status": "witnessed",
+          "notes": "The order of the circuit classes as names, and an interactive proof for three-colouring.",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Category/InteractiveProofs.cs",
             "DSAExperimentation/Domain/Mathematics/Category/ComplexityBridges.cs"
@@ -2789,8 +2800,8 @@
         {
           "id": "descriptive_complexity_witness",
           "topic": "Descriptive complexity (Fagin's theorem)",
-          "status": "covered",
-          "notes": "Finite FO/MSO model checking with FO triangle detection and ESO 3-colourability plus the Fagin statement are implemented and tested; general logic-capture proofs are tracked under logic_capture_and_fagin_proofs.",
+          "status": "witnessed",
+          "notes": "First-order and monadic second-order formulas evaluated on finite graphs. Fagin's theorem is only stated.",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Relation/FiniteModelChecking.cs",
             "DSAExperimentation/Domain/Mathematics/Category/ComplexityBridges.cs"
@@ -2856,7 +2867,7 @@
             "DSAExperimentation.Tests/Domain/Mathematics/Topology/Approximation/ApproximationTests.cs"
           ],
           "testSymbol": "ApproximationTests",
-          "notes": "Exact oracles, knapsack FPTAS, greedy set cover, 2-approx vertex cover, bin-packing heuristics, 2-approx farthest-first k-center and 2x/1.5x TSP witnesses are implemented and tested."
+          "notes": "The named algorithms, each compared with an exact answer on small inputs."
         }
       ]
     },
@@ -2941,8 +2952,8 @@
         {
           "id": "agm_belief_revision",
           "topic": "AGM belief revision over finite plausibility rankings",
-          "status": "covered",
-          "notes": "Finite plausibility-ranking revision and belief-world extraction are implemented and tested; contraction/iterated revision are tracked under iterated_agm_and_contraction.",
+          "status": "witnessed",
+          "notes": "One operator, lexicographic revision of a ranking of finite worlds. The postulates are not checked.",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Relation/AgmBeliefRevision.cs"
           ],
@@ -2985,8 +2996,8 @@
         {
           "id": "dutch_book_coherence",
           "topic": "Dutch-book coherence for finite priced bets",
-          "status": "covered",
-          "notes": "Bounded integer-stake search detects sure-loss bets and accepts coherent complementary prices.",
+          "status": "witnessed",
+          "notes": "A search for a sure loss among whole-number stakes up to a bound; a loss that needs other stakes is missed.",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Relation/DutchBook.cs"
           ],
@@ -3061,7 +3072,7 @@
         {
           "id": "agm_contraction",
           "topic": "AGM contraction over finite plausibility rankings",
-          "status": "covered",
+          "status": "witnessed",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Relation/AgmBeliefRevision.cs"
           ],
@@ -3070,7 +3081,7 @@
             "DSAExperimentation.Tests/Domain/Mathematics/Relation/AgmAndPresburgerTests.cs"
           ],
           "testSymbol": "AgmAndPresburgerTests",
-          "notes": "Finite ranking contraction removes an entailed formula by promoting the closest counterexample worlds; full AGM postulates and iterated contraction remain deferred."
+          "notes": "One operator, contraction by the closest counterexamples in a ranking. The postulates are not checked."
         }
       ]
     },
@@ -3162,7 +3173,7 @@
         {
           "id": "finite_solomonoff_prediction",
           "topic": "Finite periodic-program Solomonoff mixture prediction",
-          "status": "covered",
+          "status": "witnessed",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Measure/SolomonoffPrediction.cs"
           ],
@@ -3171,7 +3182,7 @@
             "DSAExperimentation.Tests/Domain/Mathematics/Measure/SolomonoffPredictionTests.cs"
           ],
           "testSymbol": "SolomonoffPredictionTests",
-          "notes": "Finite weighted periodic-program mixture with posterior next-bit prediction is implemented and tested; universal/limit algorithmic probability remains deferred."
+          "notes": "A mixture over periodic programs up to a given period, in place of all programs."
         }
       ]
     }

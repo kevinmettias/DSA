@@ -342,6 +342,7 @@ public sealed class FieldCoverageTests
         var testText = EvidenceText(root, tests);
         Assert.Matches(new Regex(@"\[(?:Fact|Theory)"), testText);
         Assert.True(ContainsSymbol(testText, testSymbol), $"{label}: test symbol '{testSymbol}' not found in test files");
+        Assert.True(ContainsSymbol(testText, symbol), $"{label}: no listed test uses the symbol '{symbol}'");
     }
 
     private static string EvidenceText(string root, IEnumerable<string> paths)

@@ -6,26 +6,22 @@
     {
       "source": "Survey synthesis — the five composition patterns and the three amendments",
       "status": "implemented",
-      "notes": "All 6 worklist requirements are covered (0 covered, 6 context).",
+      "notes": "All 6 worklist requirements are closed (0 covered, 6 context, 0 out of scope). The one amendment about code, that least and greatest fixed points are dual, is in AscendingFixedPoint and DescendingFixedPoint.",
       "evidence": [
-        "DSAExperimentation.Learning/Documentation/FieldCoverage.cs"
+        "DSAExperimentation/Domain/Mathematics/Relation/DescendingFixedPoint.cs"
       ],
-      "symbol": "FieldCoverageReport",
+      "symbol": "DescendingFixedPoint",
       "tests": [
-        "DSAExperimentation.Tests/Architecture/FieldCoverageTests.cs"
+        "DSAExperimentation.Tests/Domain/Mathematics/Relation/GreatestFixedPointTests.cs"
       ],
-      "testSymbol": "FieldCoverageTests"
+      "testSymbol": "GreatestFixedPointTests"
     },
     {
       "source": "XVPE residue — interval arithmetic, the Complex field, PRNGs, dimensional analysis, and fixed-point",
       "status": "implemented",
-      "notes": "All 10 worklist requirements are covered (10 covered, 0 context).",
+      "notes": "All 10 worklist requirements are closed (10 covered, 0 context, 0 out of scope).",
       "evidence": [
-        "DSAExperimentation/Domain/Mathematics/Relation/Intervals.cs",
-        "DSAExperimentation/Domain/Mathematics/Algebra/Rings/Complex.cs",
-        "DSAExperimentation/Domain/Computing/Pseudorandom/Pcg32.cs",
-        "DSAExperimentation/Domain/Mathematics/Algebra/Modules/DimensionVector.cs",
-        "DSAExperimentation/Domain/Computing/FixedPointArithmetic/FixedPoint.cs"
+        "DSAExperimentation/Domain/Mathematics/Relation/Intervals.cs"
       ],
       "symbol": "Interval",
       "tests": [
@@ -35,16 +31,12 @@
     },
     {
       "source": "Media — image and audio: color spaces, morphology, kernels, and the audio facts",
-      "status": "implemented",
-      "notes": "All 15 worklist requirements are covered (15 covered, 0 context).",
+      "status": "partial",
+      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 15 requirements — 12 covered, 1 witnessed, 0 partial, 0 missing, 0 deferred, 2 context, 0 out of scope. Open: r028.",
       "evidence": [
-        "DSAExperimentation/Domain/Media/Image/ColorSpaces.cs",
-        "DSAExperimentation/Domain/Media/Image/ConvolutionKernels.cs",
-        "DSAExperimentation/Domain/Media/Image/Morphology.cs",
-        "DSAExperimentation/Domain/Media/Audio/AmplitudeEncoding.cs",
-        "DSAExperimentation/Domain/Media/Audio/EqualTemperament.cs"
+        "DSAExperimentation/Domain/Media/Image/ColorSpaces.cs"
       ],
-      "symbol": "Rgb",
+      "symbol": "ColorSpaces",
       "tests": [
         "DSAExperimentation.Tests/Domain/Media/Image/MediaImageTests.cs"
       ],
@@ -53,12 +45,9 @@
     {
       "source": "UI layout math — Knuth–Plass, constraint layout, CSS specificity, and the bidi algorithm",
       "status": "implemented",
-      "notes": "All 9 worklist requirements are covered (8 covered, 1 context).",
+      "notes": "All 9 worklist requirements are closed (8 covered, 1 context, 0 out of scope).",
       "evidence": [
-        "DSAExperimentation/Algorithms/Layout/KnuthPlass.cs",
-        "DSAExperimentation/Algorithms/Layout/ConstraintLayout.cs",
-        "DSAExperimentation/Domain/Computing/Layout/CssSpecificity.cs",
-        "DSAExperimentation/Algorithms/Sequences/Text/BidirectionalText.cs"
+        "DSAExperimentation/Algorithms/Layout/KnuthPlass.cs"
       ],
       "symbol": "KnuthPlass",
       "tests": [
@@ -68,34 +57,25 @@
     },
     {
       "source": "Statistical learning theory — the VC dimension, PAC learning, the Sauer–Shelah lemma, and bias-variance",
-      "status": "implemented",
-      "notes": "All 11 worklist requirements are covered (10 covered, 1 context).",
+      "status": "partial",
+      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 11 requirements — 8 covered, 2 witnessed, 0 partial, 0 missing, 0 deferred, 1 context, 0 out of scope. Open: r050, r051.",
       "evidence": [
-        "DSAExperimentation/Domain/Mathematics/Measure/VcDimension.cs",
-        "DSAExperimentation/Domain/Mathematics/Measure/SauerShelah.cs",
-        "DSAExperimentation/Domain/Mathematics/Measure/PacLearning.cs",
-        "DSAExperimentation/Domain/Mathematics/Measure/BiasVariance.cs",
-        "DSAExperimentation/Domain/Mathematics/Measure/RademacherComplexity.cs",
-        "DSAExperimentation/Domain/Mathematics/Measure/Concentration.cs"
+        "DSAExperimentation/Domain/Mathematics/Measure/VcDimension.cs"
       ],
       "symbol": "VcDimension",
       "tests": [
-        "DSAExperimentation.Tests/Domain/Mathematics/Measure/VcDimensionTests.cs",
-        "DSAExperimentation.Tests/Domain/Mathematics/Measure/SauerShelahTests.cs",
-        "DSAExperimentation.Tests/Domain/Mathematics/Measure/PacLearningTests.cs",
-        "DSAExperimentation.Tests/Domain/Mathematics/Measure/BiasVarianceTests.cs",
-        "DSAExperimentation.Tests/Domain/Mathematics/Measure/RademacherComplexityTests.cs"
+        "DSAExperimentation.Tests/Domain/Mathematics/Measure/VcDimensionTests.cs"
       ],
       "testSymbol": "VcDimensionTests"
     },
     {
       "source": "Machine learning algorithms — decision trees, k-means/EM, k-NN, and Naive Bayes",
-      "status": "implemented",
-      "notes": "All 13 worklist requirements are covered (12 covered, 1 context).",
+      "status": "partial",
+      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 13 requirements — 10 covered, 1 witnessed, 1 partial, 0 missing, 0 deferred, 1 context, 0 out of scope. Open: r059, r061.",
       "evidence": [
         "DSAExperimentation/Algorithms/Learning/ClassicLearning.cs"
       ],
-      "symbol": "SplitCriterion",
+      "symbol": "DecisionTree",
       "tests": [
         "DSAExperimentation.Tests/Algorithms/Learning/ClassicLearningTests.cs"
       ],
@@ -104,11 +84,11 @@
     {
       "source": "Gröbner bases and the algorithmic residue",
       "status": "partial",
-      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 7 requirements — 5 covered, 1 witnessed, 0 partial, 0 deferred, 1 context, 1 open.",
+      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 7 requirements — 3 covered, 3 witnessed, 0 partial, 0 missing, 0 deferred, 1 context, 0 out of scope. Open: r068, r070, r071.",
       "evidence": [
         "DSAExperimentation/Domain/Mathematics/Algebra/Polynomials/GroebnerBasis.cs"
       ],
-      "symbol": "PolynomialTerm",
+      "symbol": "GroebnerBasis",
       "tests": [
         "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Polynomials/GroebnerBasisTests.cs"
       ],
@@ -117,94 +97,93 @@
     {
       "source": "Implementation audit — six residual strategy variants",
       "status": "implemented",
-      "notes": "All 7 worklist requirements are covered (5 covered, 2 context).",
+      "notes": "All 7 worklist requirements are closed (5 covered, 2 context, 0 out of scope).",
       "evidence": [
         "DSAExperimentation/Algorithms/Graphs/Matching/JonkerVolgenantAssignment.cs",
         "DSAExperimentation/Algorithms/Graphs/Flow/MinCostFlow.cs",
-        "DSAExperimentation/Algorithms/Graphs/Closure/TransitiveClosure.cs",
         "DSAExperimentation/Algorithms/Sequences/Selection/MedianOfMedians.cs",
         "DSAExperimentation/Algorithms/Graphs/ShortestPaths/IdaStar.cs",
-        "DSAExperimentation/Algorithms/Graphs/ShortestPaths/BidirectionalWeightedSearch.cs"
+        "DSAExperimentation/Algorithms/Graphs/ShortestPaths/BidirectionalWeightedSearch.cs",
+        "DSAExperimentation/Algorithms/Graphs/Closure/TransitiveClosure.cs"
       ],
       "symbol": "JonkerVolgenantAssignment",
       "tests": [
-        "DSAExperimentation.Tests/Algorithms/Graphs/Matching/JonkerVolgenantTests.cs"
+        "DSAExperimentation.Tests/Algorithms/Graphs/Matching/JonkerVolgenantTests.cs",
+        "DSAExperimentation.Tests/Algorithms/Graphs/Flow/MinCostFlowTests.cs",
+        "DSAExperimentation.Tests/Algorithms/Sequences/Selection/MedianOfMediansTests.cs",
+        "DSAExperimentation.Tests/Algorithms/Graphs/ShortestPaths/IdaStarTests.cs",
+        "DSAExperimentation.Tests/Algorithms/Graphs/ShortestPaths/BidirectionalWeightedSearchTests.cs",
+        "DSAExperimentation.Tests/Algorithms/Graphs/ShortestPaths/ShortestPathGapTests.cs"
       ],
       "testSymbol": "JonkerVolgenantTests"
     },
     {
       "source": "Control and communication residue",
       "status": "implemented",
-      "notes": "All 7 worklist requirements are covered (3 covered, 4 context).",
+      "notes": "All 7 worklist requirements are closed (1 covered, 6 context, 0 out of scope).",
       "evidence": [
+        "DSAExperimentation/Domain/Mathematics/Algebra/Representations/TransferFunction.cs",
         "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/Modulation.cs",
         "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/AdvancedCodes.cs",
-        "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/CommunicationChannels.cs",
-        "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/MatchedFilter.cs",
-        "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/Detection.cs",
-        "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/WalshCodes.cs",
-        "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/Ofdm.cs",
+        "DSAExperimentation/Domain/Mathematics/Algebra/Representations/StateSpaceModel.cs",
         "DSAExperimentation/Domain/Mathematics/Algebra/Representations/OpenLoopResponse.cs",
         "DSAExperimentation/Domain/Mathematics/Algebra/Representations/RootLocus.cs",
-        "DSAExperimentation/Domain/Mathematics/Algebra/Harmonic/NyquistSampling.cs",
-        "DSAExperimentation/Domain/Mathematics/Algebra/Harmonic/FastFourierTransform.cs",
-        "DSAExperimentation/Domain/Mathematics/Algebra/Representations/TransferFunction.cs",
-        "DSAExperimentation/Domain/Mathematics/Algebra/Representations/StateSpaceModel.cs",
-        "DSAExperimentation/Domain/Mathematics/Algebra/Representations/KalmanFilter1D.cs",
-        "DSAExperimentation/Domain/Mathematics/Algebra/Representations/SignalFlowGraph.cs"
+        "DSAExperimentation/Domain/Mathematics/Algebra/Representations/KalmanFilter1D.cs"
       ],
-      "symbol": "ConstellationPoint",
+      "symbol": "TransferFunction",
       "tests": [
-        "DSAExperimentation.Tests/Domain/Mathematics/Algebra/LinearCode/ModulationTests.cs"
+        "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/TransferFunctionTests.cs",
+        "DSAExperimentation.Tests/Domain/Mathematics/Algebra/LinearCode/ModulationTests.cs",
+        "DSAExperimentation.Tests/Domain/Mathematics/Algebra/LinearCode/AdvancedCodesTests.cs",
+        "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/StateSpaceModelTests.cs",
+        "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/OpenLoopResponseTests.cs",
+        "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/RootLocusTests.cs",
+        "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/KalmanFilter1DTests.cs"
       ],
-      "testSymbol": "ModulationTests"
+      "testSymbol": "TransferFunctionTests"
     },
     {
       "source": "Recursion/complexity and economics/language residue",
-      "status": "implemented",
-      "notes": "All 7 worklist requirements are covered (4 covered, 3 context).",
+      "status": "partial",
+      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 7 requirements — 0 covered, 4 witnessed, 0 partial, 0 missing, 0 deferred, 3 context, 0 out of scope. Open: r087, r088, r089, r090.",
       "evidence": [
-        "DSAExperimentation/Domain/Mathematics/Category/ArithmeticalClass.cs",
-        "DSAExperimentation/Domain/Mathematics/Category/TuringDegree.cs",
-        "DSAExperimentation/Domain/Mathematics/Category/OracleDecisionTree.cs",
-        "DSAExperimentation/Domain/Mathematics/Category/UndecidabilityTheorems.cs",
-        "DSAExperimentation/Domain/Mathematics/Relation/Preference/ConsumerProducerOptima.cs",
-        "DSAExperimentation/Domain/Mathematics/Relation/Preference/QuadraticProductionCost.cs"
+        "DSAExperimentation/Domain/Mathematics/Category/QuantifierPrefix.cs",
+        "DSAExperimentation/Domain/Mathematics/Category/RiceReduction.cs"
       ],
-      "symbol": "ArithmeticalKind",
+      "symbol": "QuantifierPrefix",
       "tests": [
-        "DSAExperimentation.Tests/Domain/Mathematics/Category/ArithmeticalClassTests.cs",
-        "DSAExperimentation.Tests/Domain/Mathematics/Category/TuringDegreeTests.cs",
-        "DSAExperimentation.Tests/Domain/Mathematics/Category/OracleDecisionTreeTests.cs"
+        "DSAExperimentation.Tests/Domain/Mathematics/Category/QuantifierPrefixTests.cs",
+        "DSAExperimentation.Tests/Domain/Mathematics/Category/RiceReductionTests.cs"
       ],
-      "testSymbol": "ArithmeticalClassTests"
+      "testSymbol": "QuantifierPrefixTests"
     },
     {
       "source": "Logic residue — the philosophical and substructural logics",
-      "status": "implemented",
-      "notes": "All 7 worklist requirements are covered (5 covered, 2 context).",
+      "status": "partial",
+      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 7 requirements — 2 covered, 3 witnessed, 0 partial, 0 missing, 0 deferred, 2 context, 0 out of scope. Open: logic-title, logic-resolved, logic-tail.",
       "evidence": [
-        "DSAExperimentation/Domain/Mathematics/Category/StructuralRules.cs",
-        "DSAExperimentation/Domain/Mathematics/Category/LinearSequentCalculus.cs",
-        "DSAExperimentation/Domain/Mathematics/Relation/Provability/GlDecision.cs",
-        "DSAExperimentation/Domain/Mathematics/Relation/Provability/ModalFormula.cs",
-        "DSAExperimentation/Domain/Mathematics/Relation/Provability/ProvabilityTheorems.cs"
+        "DSAExperimentation/Domain/Mathematics/Algebra/Representations/ShorReduction.cs",
+        "DSAExperimentation/Domain/Mathematics/Algebra/Representations/TsirelsonBound.cs",
+        "DSAExperimentation/Domain/Mathematics/Algebra/Representations/NoCloning.cs",
+        "DSAExperimentation/Domain/Mathematics/Measure/MetropolisHastings.cs"
       ],
-      "symbol": "StructuralRules",
+      "symbol": "ShorReduction",
       "tests": [
-        "DSAExperimentation.Tests/Domain/Mathematics/Category/StructuralRuleSpectrumTests.cs",
-        "DSAExperimentation.Tests/Domain/Mathematics/Category/LinearSequentCalculusTests.cs"
+        "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/ShorReductionTests.cs",
+        "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/TsirelsonBoundTests.cs",
+        "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/NoCloningTests.cs",
+        "DSAExperimentation.Tests/Domain/Mathematics/Measure/MetropolisHastingsTests.cs"
       ],
-      "testSymbol": "StructuralRuleSpectrumTests"
+      "testSymbol": "ShorReductionTests"
     },
     {
       "source": "The math problem corpus — a witness/invariant catalog",
-      "status": "implemented",
-      "notes": "All 8 worklist requirements are covered (6 covered, 2 context).",
+      "status": "partial",
+      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 8 requirements — 3 covered, 0 witnessed, 0 partial, 2 missing, 0 deferred, 3 context, 0 out of scope. Open: r101, r103.",
       "evidence": [
         "DSAExperimentation.Learning/Practice/InvariantCatalog.cs"
       ],
-      "symbol": "InvariantRecord",
+      "symbol": "InvariantCatalog",
       "tests": [
         "DSAExperimentation.Learning.Tests/InvariantCatalogTests.cs"
       ],
@@ -212,11 +191,10 @@
     },
     {
       "source": "The study ladder — adaptive study from Study Lab's architecture",
-      "status": "implemented",
-      "notes": "All 13 worklist requirements are covered (12 covered, 1 context).",
+      "status": "partial",
+      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 13 requirements — 6 covered, 0 witnessed, 1 partial, 3 missing, 0 deferred, 3 context, 0 out of scope. Open: r104, r113, r114, r116.",
       "evidence": [
-        "DSAExperimentation.Learning/Pages/StudyPages.cs",
-        "DSAExperimentation.Learning/Generated/Study/ladder.md"
+        "DSAExperimentation.Learning/Pages/StudyPages.cs"
       ],
       "symbol": "StudyPages",
       "tests": [
@@ -227,13 +205,11 @@
     {
       "source": "The recognition objective — teach recognition, not just express generality",
       "status": "implemented",
-      "notes": "All 7 worklist requirements are covered (5 covered, 2 context).",
+      "notes": "All 7 worklist requirements are closed (2 covered, 5 context, 0 out of scope).",
       "evidence": [
-        "DSAExperimentation.Learning/Pages/StudyPages.cs",
-        "DSAExperimentation.Learning/Pages/BlindList.cs",
-        "DSAExperimentation.Learning/Pages/ProgressPage.cs"
+        "DSAExperimentation.Learning/Pages/BlindList.cs"
       ],
-      "symbol": "StudyPages",
+      "symbol": "BlindList",
       "tests": [
         "DSAExperimentation.Learning.Tests/BlindListTests.cs"
       ],
@@ -242,10 +218,9 @@
     {
       "source": "The six-stage learning interface — recognition as the capstone",
       "status": "implemented",
-      "notes": "All 10 worklist requirements are covered (6 covered, 4 context).",
+      "notes": "All 10 worklist requirements are closed (6 covered, 4 context, 0 out of scope).",
       "evidence": [
-        "DSAExperimentation.Learning/Pages/StudyPages.cs",
-        "DSAExperimentation.Learning/Generated/Study/ladder.md"
+        "DSAExperimentation.Learning/Pages/StudyPages.cs"
       ],
       "symbol": "StudyPages",
       "tests": [
@@ -256,25 +231,26 @@
     {
       "source": "Learning-progress measurement and the phase-1 sequence",
       "status": "implemented",
-      "notes": "All 4 worklist requirements are covered (3 covered, 1 context).",
+      "notes": "All 4 worklist requirements are closed (2 covered, 2 context, 0 out of scope).",
       "evidence": [
-        "DSAExperimentation.Learning/Practice",
-        "DSAExperimentation.Learning/Pages/ProgressPage.cs"
+        "DSAExperimentation.Learning/Practice/ProgressSummary.cs",
+        "DSAExperimentation.Learning/Practice/RecognitionExperiment.cs"
       ],
-      "symbol": "ConceptProgress",
+      "symbol": "ProgressSummary",
       "tests": [
-        "DSAExperimentation.Learning.Tests/ProgressPageTests.cs"
+        "DSAExperimentation.Learning.Tests/ProgressSummaryTests.cs",
+        "DSAExperimentation.Learning.Tests/RecognitionExperimentTests.cs"
       ],
-      "testSymbol": "ProgressPageTests"
+      "testSymbol": "ProgressSummaryTests"
     },
     {
       "source": "External reviews reconciled",
       "status": "implemented",
-      "notes": "All 4 worklist requirements are covered (0 covered, 4 context).",
+      "notes": "All 4 worklist requirements are closed (0 covered, 4 context, 0 out of scope).",
       "evidence": [
         "DSAExperimentation.Learning/Practice/RecognitionExperiment.cs"
       ],
-      "symbol": "RecognitionExperimentResult",
+      "symbol": "RecognitionExperiment",
       "tests": [
         "DSAExperimentation.Learning.Tests/RecognitionExperimentTests.cs"
       ],
@@ -282,13 +258,12 @@
     },
     {
       "source": "Circuits and EDA — structural, not behavioral",
-      "status": "implemented",
-      "notes": "All 15 worklist requirements are covered (11 covered, 1 context).",
+      "status": "partial",
+      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 15 requirements — 6 covered, 0 witnessed, 4 partial, 0 missing, 0 deferred, 3 context, 2 out of scope. Open: r149, r151, r155, r156.",
       "evidence": [
-        "DSAExperimentation/Domain/Computing/Circuits",
-        "DSAExperimentation/Algorithms/EDA"
+        "DSAExperimentation/Domain/Computing/Circuits/CircuitDag.cs"
       ],
-      "symbol": "NodalAnalysis",
+      "symbol": "BooleanCircuit",
       "tests": [
         "DSAExperimentation.Tests/Domain/Computing/Circuits/CircuitTests.cs"
       ],
@@ -297,7 +272,7 @@
     {
       "source": "Conservative networks — one witness, not many fields",
       "status": "partial",
-      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 14 requirements — 9 covered, 1 witnessed, 0 partial, 0 deferred, 4 context, 1 open.",
+      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 14 requirements — 4 covered, 3 witnessed, 1 partial, 2 missing, 0 deferred, 4 context, 0 out of scope. Open: r163, r164, r165, r166, r169, r170.",
       "evidence": [
         "DSAExperimentation/Domain/Mathematics/Topology/ConservativeNetwork.cs"
       ],
@@ -309,30 +284,27 @@
     },
     {
       "source": "Logic semantics — the λ-calculus/Curry–Howard and Kripke frames",
-      "status": "implemented",
-      "notes": "All 16 worklist requirements are covered (14 covered, 1 context).",
+      "status": "partial",
+      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 16 requirements — 7 covered, 5 witnessed, 1 partial, 0 missing, 0 deferred, 2 context, 1 out of scope. Open: r174, r177, r180, r182, r184, r186.",
       "evidence": [
-        "DSAExperimentation/Domain/Mathematics/Category/SimplyTypedLambda.cs",
-        "DSAExperimentation/Domain/Mathematics/Category/SystemF.cs",
-        "DSAExperimentation/Domain/Mathematics/Category/DependentTypes.cs",
-        "DSAExperimentation/Domain/Mathematics/Category/HilbertSystem.cs",
-        "DSAExperimentation/Domain/Mathematics/Category/PropositionalFormula.cs",
-        "DSAExperimentation/Domain/Mathematics/Category/NaturalDeduction.cs"
+        "DSAExperimentation/Domain/Mathematics/Relation/KripkeSemantics.cs",
+        "DSAExperimentation/Domain/Mathematics/Category/SimplyTypedLambda.cs"
       ],
-      "symbol": "SimpleType",
+      "symbol": "KripkeModel",
       "tests": [
+        "DSAExperimentation.Tests/Domain/Mathematics/Relation/KripkeSemanticsTests.cs",
         "DSAExperimentation.Tests/Domain/Mathematics/Category/SimplyTypedLambdaTests.cs"
       ],
-      "testSymbol": "SimplyTypedLambdaTests"
+      "testSymbol": "KripkeSemanticsTests"
     },
     {
       "source": "Program semantics — abstract interpretation and Hoare logic",
-      "status": "implemented",
-      "notes": "All 5 worklist requirements are covered (5 covered, 0 context).",
+      "status": "partial",
+      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 5 requirements — 3 covered, 1 witnessed, 0 partial, 0 missing, 0 deferred, 1 context, 0 out of scope. Open: r191.",
       "evidence": [
         "DSAExperimentation/Domain/Mathematics/Relation/ProgramSemantics.cs"
       ],
-      "symbol": "IntervalAbstraction",
+      "symbol": "HoareLogic",
       "tests": [
         "DSAExperimentation.Tests/Domain/Mathematics/Relation/ProgramSemanticsTests.cs"
       ],
@@ -340,8 +312,8 @@
     },
     {
       "source": "Set theory — non-well-founded sets, bisimulation, and infinite combinatorics",
-      "status": "implemented",
-      "notes": "All 7 worklist requirements are covered (7 covered, 0 context).",
+      "status": "partial",
+      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 7 requirements — 4 covered, 0 witnessed, 2 partial, 0 missing, 0 deferred, 1 context, 0 out of scope. Open: r194, r198.",
       "evidence": [
         "DSAExperimentation/Domain/Mathematics/Relation/NonWellFoundedSets.cs"
       ],
@@ -353,73 +325,49 @@
     },
     {
       "source": "Type theory — inductive/coinductive types, the lambda cube, parametricity, and HM inference",
-      "status": "implemented",
-      "notes": "All 9 worklist requirements are covered (9 covered, 0 context).",
+      "status": "partial",
+      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 9 requirements — 2 covered, 4 witnessed, 2 partial, 0 missing, 0 deferred, 1 context, 0 out of scope. Open: r199, r200, r201, r204, r205, r206.",
       "evidence": [
-        "DSAExperimentation/Domain/Mathematics/Category/LambdaCube.cs",
-        "DSAExperimentation/Domain/Mathematics/Category/HindleyMilner.cs",
-        "DSAExperimentation/Domain/Mathematics/Category/HmType.cs",
-        "DSAExperimentation/Domain/Mathematics/Category/HmTerm.cs",
-        "DSAExperimentation/Domain/Mathematics/Category/Parametricity.cs",
-        "DSAExperimentation/Domain/Mathematics/Category/SimplyTypedLambda.cs",
-        "DSAExperimentation/Domain/Mathematics/Category/SystemF.cs",
-        "DSAExperimentation/Domain/Mathematics/Category/DependentTypes.cs"
+        "DSAExperimentation/Domain/Mathematics/Category/HindleyMilner.cs"
       ],
-      "symbol": "LambdaCube",
+      "symbol": "HindleyMilner",
       "tests": [
-        "DSAExperimentation.Tests/Domain/Mathematics/Category/LambdaCubeTests.cs",
-        "DSAExperimentation.Tests/Domain/Mathematics/Category/HindleyMilnerTests.cs",
-        "DSAExperimentation.Tests/Domain/Mathematics/Category/ParametricityTests.cs"
+        "DSAExperimentation.Tests/Domain/Mathematics/Category/HindleyMilnerTests.cs"
       ],
-      "testSymbol": "LambdaCubeTests"
+      "testSymbol": "HindleyMilnerTests"
     },
     {
       "source": "Recursion theory — Kolmogorov complexity, the arithmetical hierarchy, Turing degrees, and Rice's theorem",
-      "status": "implemented",
-      "notes": "All 12 worklist requirements are covered (11 covered, 1 context).",
+      "status": "partial",
+      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 12 requirements — 0 covered, 9 witnessed, 0 partial, 2 missing, 0 deferred, 1 context, 0 out of scope. Open: r208, r209, r210, r211, r213, r214, r215, r216, r217, r218, r219.",
       "evidence": [
-        "DSAExperimentation/Domain/Mathematics/Category/ArithmeticalClass.cs",
-        "DSAExperimentation/Domain/Mathematics/Category/TuringDegree.cs",
-        "DSAExperimentation/Domain/Mathematics/Category/OracleDecisionTree.cs",
-        "DSAExperimentation/Domain/Mathematics/Category/UndecidabilityTheorems.cs",
         "DSAExperimentation/Domain/Mathematics/Category/KolmogorovComplexity.cs"
       ],
-      "symbol": "ArithmeticalKind",
+      "symbol": "FiniteDescriptionMachine",
       "tests": [
-        "DSAExperimentation.Tests/Domain/Mathematics/Category/ArithmeticalClassTests.cs",
-        "DSAExperimentation.Tests/Domain/Mathematics/Category/TuringDegreeTests.cs",
-        "DSAExperimentation.Tests/Domain/Mathematics/Category/OracleDecisionTreeTests.cs"
+        "DSAExperimentation.Tests/Domain/Mathematics/Category/KolmogorovComplexityTests.cs"
       ],
-      "testSymbol": "ArithmeticalClassTests"
+      "testSymbol": "KolmogorovComplexityTests"
     },
     {
       "source": "Complexity theory — descriptive, circuit, and interactive bridges",
-      "status": "implemented",
-      "notes": "All 8 worklist requirements are covered (7 covered, 1 context).",
+      "status": "partial",
+      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 8 requirements — 0 covered, 6 witnessed, 1 partial, 0 missing, 0 deferred, 1 context, 0 out of scope. Open: r220, r221, r222, r224, r225, r226, r227.",
       "evidence": [
-        "DSAExperimentation/Domain/Mathematics/Category/ComplexityBridges.cs",
-        "DSAExperimentation/Domain/Mathematics/Category/ComplexityLaws.cs",
-        "DSAExperimentation/Domain/Mathematics/Category/InteractiveProofs.cs"
+        "DSAExperimentation/Domain/Mathematics/Relation/FiniteModelChecking.cs"
       ],
-      "symbol": "PolynomialKind",
+      "symbol": "FiniteModelChecking",
       "tests": [
-        "DSAExperimentation.Tests/Domain/Mathematics/Category/ComplexityBridgesTests.cs"
+        "DSAExperimentation.Tests/Domain/Mathematics/Relation/FiniteModelCheckingTests.cs"
       ],
-      "testSymbol": "ComplexityBridgesTests"
+      "testSymbol": "FiniteModelCheckingTests"
     },
     {
       "source": "Information theory — mutual information, the data-processing inequality, channel capacity, and rate-distortion",
-      "status": "implemented",
-      "notes": "All 9 worklist requirements are covered (8 covered, 1 context).",
+      "status": "partial",
+      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 9 requirements — 4 covered, 4 witnessed, 0 partial, 0 missing, 0 deferred, 1 context, 0 out of scope. Open: r230, r231, r235, r236.",
       "evidence": [
-        "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/InformationMeasures.cs",
-        "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/CommunicationChannels.cs",
-        "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/MatchedFilter.cs",
-        "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/Detection.cs",
-        "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/WalshCodes.cs",
-        "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/Ofdm.cs",
-        "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/Modulation.cs",
-        "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/AdvancedCodes.cs"
+        "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/InformationMeasures.cs"
       ],
       "symbol": "InformationMeasures",
       "tests": [
@@ -429,49 +377,38 @@
     },
     {
       "source": "Quantum information theory — von Neumann entropy, CPTP channels, Bell/nonlocal games, and QEC",
-      "status": "implemented",
-      "notes": "All 10 worklist requirements are covered (10 covered, 0 context).",
+      "status": "partial",
+      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 10 requirements — 3 covered, 6 witnessed, 0 partial, 0 missing, 0 deferred, 1 context, 0 out of scope. Open: r237, r238, r239, r242, r243, r246.",
       "evidence": [
-        "DSAExperimentation/Domain/Mathematics/Algebra/Representations/DensityMatrixOperations.cs",
-        "DSAExperimentation/Domain/Mathematics/Algebra/Representations/ChshGame.cs",
-        "DSAExperimentation/Domain/Mathematics/Algebra/Representations/BitFlipCode.cs",
-        "DSAExperimentation/Domain/Mathematics/Algebra/Representations/KrausChannel.cs",
-        "DSAExperimentation/Domain/Mathematics/Algebra/Representations/HolevoBound.cs"
+        "DSAExperimentation/Domain/Mathematics/Algebra/Representations/StabilizerCode.cs"
       ],
-      "symbol": "DensityMatrixOperations",
+      "symbol": "StabilizerCode",
       "tests": [
-        "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/DensityMatrixOperationsTests.cs",
-        "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/ChshGameTests.cs",
-        "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/BitFlipCodeTests.cs"
+        "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/StabilizerCodeTests.cs"
       ],
-      "testSymbol": "DensityMatrixOperationsTests"
+      "testSymbol": "StabilizerCodeTests"
     },
     {
       "source": "Quantum computing — Shor/Grover, the QFT, quantum circuits, gate sets, and BQP/QMA",
-      "status": "implemented",
-      "notes": "All 15 worklist requirements are covered (14 covered, 1 context).",
+      "status": "partial",
+      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 15 requirements — 8 covered, 6 witnessed, 0 partial, 0 missing, 0 deferred, 1 context, 0 out of scope. Open: r251, r256, r257, r258, r260, r261.",
       "evidence": [
-        "DSAExperimentation/Domain/Mathematics/Algebra/Representations/StateVectorSimulation.cs",
-        "DSAExperimentation/Domain/Mathematics/Algebra/Representations/GateCircuit.cs",
-        "DSAExperimentation/Domain/Mathematics/Algebra/Representations/FourierTransformCircuit.cs",
-        "DSAExperimentation/Domain/Mathematics/Algebra/Representations/UniversalGateSets.cs"
+        "DSAExperimentation/Domain/Mathematics/Algebra/Representations/ShorReduction.cs",
+        "DSAExperimentation/Domain/Mathematics/Algebra/Representations/StateVectorSimulation.cs"
       ],
-      "symbol": "GateCircuit",
+      "symbol": "ShorReduction",
       "tests": [
-        "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/GateCircuitTests.cs",
-        "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/FourierTransformCircuitTests.cs",
-        "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/UniversalGateSetsTests.cs"
+        "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/ShorReductionTests.cs",
+        "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/StateVectorSimulationTests.cs"
       ],
-      "testSymbol": "GateCircuitTests"
+      "testSymbol": "ShorReductionTests"
     },
     {
       "source": "Probability theory — concentration inequalities, limit theorems, and Bayes' rule",
-      "status": "implemented",
-      "notes": "All 7 worklist requirements are covered (6 covered, 1 context).",
+      "status": "partial",
+      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 7 requirements — 2 covered, 4 witnessed, 0 partial, 0 missing, 0 deferred, 1 context, 0 out of scope. Open: r263, r264, r267, r268.",
       "evidence": [
-        "DSAExperimentation/Domain/Mathematics/Measure/Concentration.cs",
-        "DSAExperimentation/Domain/Mathematics/Measure/LimitTheorems.cs",
-        "DSAExperimentation/Domain/Mathematics/Measure/BayesRule.cs"
+        "DSAExperimentation/Domain/Mathematics/Measure/Concentration.cs"
       ],
       "symbol": "Concentration",
       "tests": [
@@ -481,89 +418,62 @@
     },
     {
       "source": "Mathematical statistics — the Cramér–Rao bound, hypothesis testing, sufficient statistics, and least squares",
-      "status": "implemented",
-      "notes": "All 9 worklist requirements are covered (8 covered, 1 context).",
+      "status": "partial",
+      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 9 requirements — 4 covered, 4 witnessed, 0 partial, 0 missing, 0 deferred, 1 context, 0 out of scope. Open: r269, r270, r274, r275.",
       "evidence": [
-        "DSAExperimentation/Domain/Mathematics/Measure/NeymanPearson.cs",
-        "DSAExperimentation/Domain/Mathematics/Measure/LeastSquares.cs",
-        "DSAExperimentation/Domain/Mathematics/Measure/SampleLikelihood.cs",
-        "DSAExperimentation/Domain/Mathematics/Measure/AdmissibleDecisionRules.cs",
-        "DSAExperimentation/Domain/Mathematics/Measure/CramerRao.cs"
+        "DSAExperimentation/Domain/Mathematics/Measure/SampleLikelihood.cs"
       ],
-      "symbol": "CramerRao",
+      "symbol": "SampleLikelihood",
       "tests": [
-        "DSAExperimentation.Tests/Domain/Mathematics/Measure/CramerRaoTests.cs",
-        "DSAExperimentation.Tests/Domain/Mathematics/Measure/SampleLikelihoodTests.cs",
-        "DSAExperimentation.Tests/Domain/Mathematics/Measure/AdmissibleDecisionRulesTests.cs"
+        "DSAExperimentation.Tests/Domain/Mathematics/Measure/SampleLikelihoodTests.cs"
       ],
-      "testSymbol": "CramerRaoTests"
+      "testSymbol": "SampleLikelihoodTests"
     },
     {
       "source": "Microeconomics — Arrow's theorem, mechanism design, the welfare theorems, and revealed preference",
-      "status": "implemented",
-      "notes": "All 9 worklist requirements are covered (8 covered, 1 context).",
+      "status": "partial",
+      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 9 requirements — 3 covered, 3 witnessed, 2 partial, 0 missing, 0 deferred, 1 context, 0 out of scope. Open: r278, r280, r283, r284, r285.",
       "evidence": [
-        "DSAExperimentation/Domain/Mathematics/Relation/Preference/QuadraticProductionCost.cs",
-        "DSAExperimentation/Domain/Mathematics/Relation/Preference/ConsumerProducerOptima.cs",
-        "DSAExperimentation/Domain/Mathematics/Relation/Preference/SocialChoice.cs",
-        "DSAExperimentation/Domain/Mathematics/Relation/Preference/VickreyAuction.cs",
-        "DSAExperimentation/Domain/Mathematics/Relation/Preference/RevealedPreference.cs",
-        "DSAExperimentation/Domain/Mathematics/Relation/Preference/ParetoEfficiency.cs",
-        "DSAExperimentation/Domain/Mathematics/Relation/Preference/WelfareTheorems.cs"
+        "DSAExperimentation/Domain/Mathematics/Relation/Preference/SingleParameterMechanism.cs"
       ],
-      "symbol": "QuadraticProductionCost",
+      "symbol": "SingleParameterMechanism",
       "tests": [
-        "DSAExperimentation.Tests/Domain/Mathematics/Relation/Preference/ConsumerProducerOptimaTests.cs"
+        "DSAExperimentation.Tests/Domain/Mathematics/Relation/Preference/SingleParameterMechanismTests.cs"
       ],
-      "testSymbol": "ConsumerProducerOptimaTests"
+      "testSymbol": "SingleParameterMechanismTests"
     },
     {
       "source": "Macroeconomics — the Solow model, OLG, the multiplier, and macro DP",
-      "status": "implemented",
-      "notes": "All 11 worklist requirements are covered (11 covered, 0 context).",
+      "status": "partial",
+      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 11 requirements — 6 covered, 2 witnessed, 1 partial, 0 missing, 0 deferred, 2 context, 0 out of scope. Open: r288, r293, r297.",
       "evidence": [
-        "DSAExperimentation/Domain/Mathematics/Relation/Preference/SolowModel.cs",
-        "DSAExperimentation/Domain/Mathematics/Relation/Preference/KeynesianMultiplier.cs",
-        "DSAExperimentation/Domain/Mathematics/Relation/Preference/OverlappingGenerations.cs",
-        "DSAExperimentation/Domain/Mathematics/Relation/Preference/IntertemporalTheorems.cs"
+        "DSAExperimentation/Domain/Mathematics/Relation/Preference/SolowModel.cs"
       ],
       "symbol": "SolowModel",
       "tests": [
-        "DSAExperimentation.Tests/Domain/Mathematics/Relation/Preference/SolowModelTests.cs",
-        "DSAExperimentation.Tests/Domain/Mathematics/Relation/Preference/KeynesianMultiplierTests.cs",
-        "DSAExperimentation.Tests/Domain/Mathematics/Relation/Preference/OverlappingGenerationsTests.cs"
+        "DSAExperimentation.Tests/Domain/Mathematics/Relation/Preference/SolowModelTests.cs"
       ],
       "testSymbol": "SolowModelTests"
     },
     {
       "source": "Finance — the time value of money, the FTAP, the binomial model, and risk measures",
-      "status": "implemented",
-      "notes": "All 10 worklist requirements are covered (10 covered, 0 context).",
+      "status": "partial",
+      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 10 requirements — 6 covered, 2 witnessed, 0 partial, 0 missing, 0 deferred, 2 context, 0 out of scope. Open: r299, r304.",
       "evidence": [
-        "DSAExperimentation/Domain/Mathematics/Measure/TimeValue.cs",
-        "DSAExperimentation/Domain/Mathematics/Measure/BinomialOptionPricing.cs",
-        "DSAExperimentation/Domain/Mathematics/Measure/AssetPricing.cs",
-        "DSAExperimentation/Domain/Mathematics/Measure/BlackScholes.cs",
-        "DSAExperimentation/Domain/Mathematics/Measure/MultiAttributeDecision.cs",
-        "DSAExperimentation/Domain/Mathematics/Measure/RiskMeasures.cs"
+        "DSAExperimentation/Domain/Mathematics/Measure/TimeValue.cs"
       ],
       "symbol": "TimeValue",
       "tests": [
-        "DSAExperimentation.Tests/Domain/Mathematics/Measure/TimeValueTests.cs",
-        "DSAExperimentation.Tests/Domain/Mathematics/Measure/BinomialOptionPricingTests.cs",
-        "DSAExperimentation.Tests/Domain/Mathematics/Measure/RiskMeasuresTests.cs",
-        "DSAExperimentation.Tests/Domain/Mathematics/Measure/AssetPricingTests.cs"
+        "DSAExperimentation.Tests/Domain/Mathematics/Measure/TimeValueTests.cs"
       ],
       "testSymbol": "TimeValueTests"
     },
     {
       "source": "Game theory — the Shapley value, surreal numbers, and replicator dynamics",
-      "status": "implemented",
-      "notes": "All 8 worklist requirements are covered (7 covered, 1 context).",
+      "status": "partial",
+      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 8 requirements — 5 covered, 2 witnessed, 0 partial, 0 missing, 0 deferred, 1 context, 0 out of scope. Open: r309, r315.",
       "evidence": [
-        "DSAExperimentation/Domain/Mathematics/Algebra/Game/NormalFormGames.cs",
-        "DSAExperimentation/Domain/Mathematics/Algebra/Game/PartizanGames.cs",
-        "DSAExperimentation/Domain/Mathematics/Algebra/Game/BayesianGames.cs"
+        "DSAExperimentation/Domain/Mathematics/Algebra/Game/NormalFormGames.cs"
       ],
       "symbol": "NormalFormGames",
       "tests": [
@@ -573,31 +483,25 @@
     },
     {
       "source": "Decision theory — the vNM theorem, maximin/minimax regret, and prospect theory",
-      "status": "implemented",
-      "notes": "All 7 worklist requirements are covered (7 covered, 0 context).",
+      "status": "partial",
+      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 7 requirements — 2 covered, 2 witnessed, 2 partial, 0 missing, 0 deferred, 1 context, 0 out of scope. Open: r316, r318, r320, r322.",
       "evidence": [
-        "DSAExperimentation/Domain/Mathematics/Measure/ExpectedUtility.cs",
-        "DSAExperimentation/Domain/Mathematics/Measure/AllaisParadox.cs",
-        "DSAExperimentation/Domain/Mathematics/Measure/EllsbergParadox.cs",
         "DSAExperimentation/Domain/Mathematics/Measure/UncertaintyDecision.cs"
       ],
-      "symbol": "ExpectedUtility",
+      "symbol": "UncertaintyDecision",
       "tests": [
-        "DSAExperimentation.Tests/Domain/Mathematics/Measure/ExpectedUtilityTests.cs",
-        "DSAExperimentation.Tests/Domain/Mathematics/Measure/UncertaintyDecisionTests.cs",
-        "DSAExperimentation.Tests/Domain/Mathematics/Measure/AllaisParadoxTests.cs",
-        "DSAExperimentation.Tests/Domain/Mathematics/Measure/EllsbergParadoxTests.cs"
+        "DSAExperimentation.Tests/Domain/Mathematics/Measure/UncertaintyDecisionTests.cs"
       ],
-      "testSymbol": "ExpectedUtilityTests"
+      "testSymbol": "UncertaintyDecisionTests"
     },
     {
       "source": "Cellular automata — elementary CA, subshifts of finite type, the Wolfram classification, and reversible CA",
-      "status": "implemented",
-      "notes": "All 9 worklist requirements are covered (8 covered, 1 context).",
+      "status": "partial",
+      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 9 requirements — 3 covered, 5 witnessed, 0 partial, 0 missing, 0 deferred, 1 context, 0 out of scope. Open: r324, r326, r328, r329, r331.",
       "evidence": [
         "DSAExperimentation/Domain/Computing/CellularAutomata/ElementaryAutomata.cs"
       ],
-      "symbol": "WolframClass",
+      "symbol": "ElementaryAutomaton",
       "tests": [
         "DSAExperimentation.Tests/Domain/Computing/CellularAutomata/ElementaryAutomataTests.cs"
       ],
@@ -605,49 +509,34 @@
     },
     {
       "source": "Automata theory — pushdown automata, Büchi automata, weighted automata, and the Chomsky hierarchy",
-      "status": "implemented",
-      "notes": "All 10 worklist requirements are covered (9 covered, 1 context).",
+      "status": "partial",
+      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 10 requirements — 6 covered, 3 witnessed, 0 partial, 0 missing, 0 deferred, 1 context, 0 out of scope. Open: r335, r339, r340.",
       "evidence": [
-        "DSAExperimentation/Domain/Mathematics/Category/PushdownAutomaton.cs",
-        "DSAExperimentation/Domain/Mathematics/Category/BuchiAutomaton.cs",
-        "DSAExperimentation/Domain/Mathematics/Category/WeightedAutomaton.cs",
-        "DSAExperimentation/Domain/Mathematics/Category/TreeAutomaton.cs",
-        "DSAExperimentation/Domain/Mathematics/Category/ChomskyClass.cs",
-        "DSAExperimentation/Domain/Mathematics/Category/FormalLanguageFacts.cs"
+        "DSAExperimentation/Domain/Mathematics/Category/PushdownAutomaton.cs"
       ],
-      "symbol": "PushdownTransition",
+      "symbol": "PushdownAutomaton",
       "tests": [
-        "DSAExperimentation.Tests/Domain/Mathematics/Category/PushdownAutomatonTests.cs",
-        "DSAExperimentation.Tests/Domain/Mathematics/Category/TreeAutomatonTests.cs",
-        "DSAExperimentation.Tests/Domain/Mathematics/Category/ChomskyClassTests.cs",
-        "DSAExperimentation.Tests/Domain/Mathematics/Category/BuchiAutomatonTests.cs",
-        "DSAExperimentation.Tests/Domain/Mathematics/Category/WeightedAutomatonTests.cs"
+        "DSAExperimentation.Tests/Domain/Mathematics/Category/PushdownAutomatonTests.cs"
       ],
       "testSymbol": "PushdownAutomatonTests"
     },
     {
       "source": "Formal languages — the syntactic monoid, closure properties, the pumping lemmas, and decidability",
-      "status": "implemented",
-      "notes": "All 9 worklist requirements are covered (8 covered, 1 context).",
+      "status": "partial",
+      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 9 requirements — 3 covered, 3 witnessed, 2 partial, 0 missing, 0 deferred, 1 context, 0 out of scope. Open: r344, r345, r348, r349, r350.",
       "evidence": [
-        "DSAExperimentation/Domain/Mathematics/Category/RegularLanguageClosure.cs",
-        "DSAExperimentation/Domain/Mathematics/Category/PushdownAutomaton.cs",
-        "DSAExperimentation/Domain/Mathematics/Category/BuchiAutomaton.cs",
-        "DSAExperimentation/Domain/Mathematics/Category/WeightedAutomaton.cs",
-        "DSAExperimentation/Domain/Mathematics/Category/TreeAutomaton.cs",
-        "DSAExperimentation/Domain/Mathematics/Category/ChomskyClass.cs",
-        "DSAExperimentation/Domain/Mathematics/Category/FormalLanguageFacts.cs"
+        "DSAExperimentation/Algorithms/Automata/AutomataAlgorithms.cs"
       ],
-      "symbol": "RegularLanguageClosure",
+      "symbol": "SyntacticMonoid",
       "tests": [
-        "DSAExperimentation.Tests/Domain/Mathematics/Category/RegularLanguageClosureTests.cs"
+        "DSAExperimentation.Tests/DataStructures/Graphs/Automata/AutomataLawTests.cs"
       ],
-      "testSymbol": "RegularLanguageClosureTests"
+      "testSymbol": "AutomataLawTests"
     },
     {
       "source": "Program W content audit — hollow strategies and missing variants",
-      "status": "implemented",
-      "notes": "Program W audit objective fully covered/context: W16 MPR is a portal search of its own, with contact normals, depths and points tested.",
+      "status": "partial",
+      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 21 requirements — 14 covered, 2 witnessed, 0 partial, 0 missing, 0 deferred, 5 context, 0 out of scope. Open: r15, r17b.",
       "evidence": [
         "DSAExperimentation/DataStructures/Associative/Probabilistic/Quantiles.cs"
       ],
@@ -660,137 +549,106 @@
     {
       "source": "Mathematical chemistry — natural structures as compositions, extensions and specializations of advanced algebra",
       "status": "partial",
-      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 23 requirements — 19 covered, 1 witnessed, 0 partial, 0 deferred, 3 context, 1 open. Open: topological chirality beyond the linking number of a directed two-ring catenane.",
+      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 23 requirements — 5 covered, 12 witnessed, 3 partial, 0 missing, 0 deferred, 3 context, 0 out of scope. Open: r3a, r3b, r3c, r3d, r4a, r5a, r5b, r5c, r6, r7b, r7c, r7d, r7e, r7f, r7g.",
       "evidence": [
-        "DSAExperimentation/Domain/Science/Chemistry/ChemistryModels.cs"
+        "DSAExperimentation/Domain/Science/Chemistry/MathematicalChemistry.cs"
       ],
-      "symbol": "HuckelChain",
+      "symbol": "HuckelHamiltonian",
       "tests": [
-        "DSAExperimentation.Tests/Domain/Science/Chemistry/ChemistryModelsTests.cs"
+        "DSAExperimentation.Tests/Domain/Science/Chemistry/MathematicalChemistryTests.cs"
       ],
-      "testSymbol": "ChemistryModelsTests"
+      "testSymbol": "MathematicalChemistryTests"
     },
     {
       "source": "Mathematical and computational biology — sequences, evolution and structure as compositions, extensions and specializations",
-      "status": "implemented",
-      "notes": "All biology composition requirements are covered or context: central dogma/genetic code, substitution models, Walsh Fourier epistasis, RNA Catalan/Nussinov, supercoiling/linking, population genetics/coalescent, HMM/phylogenetic likelihood, alignment/de Bruijn, Price equation and CFN toric invariants.",
+      "status": "partial",
+      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 10 requirements — 2 covered, 5 witnessed, 0 partial, 0 missing, 0 deferred, 3 context, 0 out of scope. Open: r3, r4, r5c, r5d, r6.",
       "evidence": [
-        "DSAExperimentation/Domain/Science/Biology/MolecularBiology.cs"
+        "DSAExperimentation/Algorithms/Sequences/Alignment/SequenceAlignment.cs"
       ],
-      "symbol": "GeneticCode",
+      "symbol": "SequenceAlignment",
       "tests": [
-        "DSAExperimentation.Tests/Domain/Science/Biology/BiologyTests.cs"
+        "DSAExperimentation.Tests/Algorithms/Sequences/Alignment/W7AlgorithmTests.cs"
       ],
-      "testSymbol": "BiologyTests"
+      "testSymbol": "W7AlgorithmTests"
     },
     {
       "source": "Mathematical economics — the fixed-point and duality spines",
-      "status": "implemented",
-      "notes": "All mathematical-economics spine requirements are covered or context: Walrasian/Nash/Bellman fixed points, cost/profit/expenditure/support dualities, envelope/corollary, minimax and Arrow-Debreu witnesses.",
+      "status": "partial",
+      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 8 requirements — 1 covered, 4 witnessed, 0 partial, 0 missing, 0 deferred, 3 context, 0 out of scope. Open: r3, r4, r5b, r5c.",
       "evidence": [
-        "DSAExperimentation/Domain/Mathematics/Relation/Preference/ConsumerProducerOptima.cs",
-        "DSAExperimentation/Domain/Mathematics/Relation/Preference/QuadraticProductionCost.cs"
+        "DSAExperimentation/Domain/Mathematics/Relation/Preference/EnvelopeTheorem.cs"
       ],
-      "symbol": "ConsumerProducerOptima",
+      "symbol": "EnvelopeTheorem",
       "tests": [
-        "DSAExperimentation.Tests/Domain/Mathematics/Relation/Preference/ConsumerProducerOptimaTests.cs"
+        "DSAExperimentation.Tests/Domain/Mathematics/Relation/Preference/EnvelopeTheoremTests.cs"
       ],
-      "testSymbol": "ConsumerProducerOptimaTests"
+      "testSymbol": "EnvelopeTheoremTests"
     },
     {
       "source": "Mathematical statistics — the exponential-family and Fisher-metric spines",
-      "status": "implemented",
-      "notes": "All exponential-family/Fisher-metric spine requirements are covered or context: log-partition gradient/Legendre duality, Fisher metric/Cramer-Rao, Rao-Blackwell, Cramer and Gauss-Markov witnesses.",
+      "status": "partial",
+      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 8 requirements — 0 covered, 5 witnessed, 0 partial, 0 missing, 0 deferred, 3 context, 0 out of scope. Open: r3, r4, r5a, r5b, r5c.",
       "evidence": [
-        "DSAExperimentation/Domain/Mathematics/Measure/BernoulliFamily.cs",
-        "DSAExperimentation/Domain/Mathematics/Measure/RelativeEntropy.cs"
+        "DSAExperimentation/Domain/Mathematics/Measure/ExponentialFamilies.cs"
       ],
-      "symbol": "BernoulliFamily",
+      "symbol": "ExponentialFamilies",
       "tests": [
-        "DSAExperimentation.Tests/Domain/Mathematics/Measure/BernoulliFamilyTests.cs",
-        "DSAExperimentation.Tests/Domain/Mathematics/Measure/RelativeEntropyTests.cs"
+        "DSAExperimentation.Tests/Domain/Mathematics/Measure/ExponentialFamiliesTests.cs"
       ],
-      "testSymbol": "BernoulliFamilyTests"
+      "testSymbol": "ExponentialFamiliesTests"
     },
     {
       "source": "Mathematical physics — the symplectic, Noether, gauge and index spines",
-      "status": "implemented",
-      "notes": "All mathematical-physics spine requirements covered/context: symplectic/Legendre, Noether, finite Heisenberg/Weyl uniqueness/uncertainty, SU(2) Yang-Mills curvature, simplicial Dirac index, statistical partition/free-energy and crown-law witnesses.",
+      "status": "partial",
+      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 15 requirements — 1 covered, 11 witnessed, 0 partial, 0 missing, 0 deferred, 3 context, 0 out of scope. Open: r3, r4, r5, r6, r7, r8, r9a, r9b, r9c, r9d, r9f.",
       "evidence": [
-        "DSAExperimentation/Domain/Mathematics/Algebra/Representations/StandardModel.cs",
-        "DSAExperimentation/Domain/Mathematics/Algebra/Representations/StaticSphereSpacetimeMetric.cs",
-        "DSAExperimentation/Domain/Mathematics/Algebra/Representations/MinkowskiMetric.cs",
-        "DSAExperimentation/Domain/Mathematics/Algebra/Representations/SpacetimeLaws.cs",
-        "DSAExperimentation/Domain/Mathematics/Algebra/Representations/U1Connection.cs",
-        "DSAExperimentation/Domain/Mathematics/Algebra/Representations/U1FieldStrength.cs"
+        "DSAExperimentation/Domain/Mathematics/Algebra/Representations/SpacetimeLaws.cs"
       ],
-      "symbol": "StandardModel",
+      "symbol": "SpacetimeLaws",
       "tests": [
-        "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/StandardModelTests.cs",
-        "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/SpacetimeLawsTests.cs",
-        "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/U1FieldStrengthTests.cs"
+        "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/SpacetimeLawsTests.cs"
       ],
-      "testSymbol": "StandardModelTests"
+      "testSymbol": "SpacetimeLawsTests"
     },
     {
       "source": "Mathematical physics spine — three over-claimed crown laws",
-      "status": "implemented",
-      "notes": "Audit correction closed: finite Weyl uniqueness, SU(2) non-abelian Yang-Mills curvature and simplicial Hodge-Dirac index witnesses implemented and tested.",
+      "status": "partial",
+      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 6 requirements — 0 covered, 3 witnessed, 0 partial, 0 missing, 0 deferred, 3 context, 0 out of scope. Open: r3, r4, r5.",
       "evidence": [
-        "DSAExperimentation/Domain/Mathematics/Algebra/Representations/IndexSpine.cs",
-        "DSAExperimentation/Domain/Mathematics/Algebra/Representations/SymplecticModels.cs",
-        "DSAExperimentation/Domain/Mathematics/Algebra/Representations/NoetherModels.cs",
-        "DSAExperimentation/Domain/Mathematics/Algebra/Representations/HeisenbergLieAlgebra.cs",
-        "DSAExperimentation/Domain/Mathematics/Algebra/Representations/UncertaintyPrinciple.cs",
-        "DSAExperimentation/Domain/Mathematics/Algebra/Representations/GaugeSpine.cs",
-        "DSAExperimentation/Domain/Mathematics/Algebra/Representations/StoneVonNeumann.cs",
-        "DSAExperimentation/Domain/Mathematics/Algebra/Representations/YangMills.cs",
-        "DSAExperimentation/Domain/Mathematics/Algebra/Representations/DiracIndexSpine.cs",
-        "DSAExperimentation/Domain/Mathematics/Algebra/Representations/PartitionFunction.cs"
+        "DSAExperimentation/Domain/Mathematics/Algebra/Representations/StoneVonNeumann.cs"
       ],
-      "symbol": "IndexSpine",
+      "symbol": "StoneVonNeumann",
       "tests": [
-        "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/IndexSpineTests.cs",
-        "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/SymplecticModelsTests.cs",
-        "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/NoetherModelsTests.cs",
-        "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/PartitionFunctionTests.cs",
-        "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/HeisenbergLieAlgebraTests.cs",
-        "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/UncertaintyPrincipleTests.cs",
-        "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/GaugeSpineTests.cs",
-        "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/StoneVonNeumannTests.cs",
-        "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/YangMillsTests.cs",
-        "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/DiracIndexSpineTests.cs"
+        "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/StoneVonNeumannTests.cs"
       ],
-      "testSymbol": "IndexSpineTests"
+      "testSymbol": "StoneVonNeumannTests"
     }
   ],
   "fields": [
     {
       "id": "mathematics",
       "domain": "Formal sciences",
-      "status": "witnessed",
+      "status": "partial",
       "evidence": [
         "DSAExperimentation/Domain/Mathematics",
         "DSAExperimentation.Tests/Domain/Mathematics"
       ],
       "notes": "U1-U56 lattice, fields, sets, orders, maps and worked witnesses.",
       "tests": [
-        "DSAExperimentation.Tests/Domain/Mathematics/Algebra/CStar/CStarAlgebraTests.cs",
+        "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Groups/FiniteGroupTests.cs",
         "DSAExperimentation.Tests/Domain/Mathematics/Relation/FixedPointLawTests.cs",
-        "DSAExperimentation.Tests/Domain/Mathematics/Topology/AngleUnitsTests.cs",
-        "DSAExperimentation.Tests/Domain/Mathematics/Measure/TimeValueTests.cs",
-        "DSAExperimentation.Tests/Domain/Mathematics/Measure/BinomialOptionPricingTests.cs",
-        "DSAExperimentation.Tests/Domain/Mathematics/Measure/RiskMeasuresTests.cs",
-        "DSAExperimentation.Tests/Domain/Mathematics/Measure/AssetPricingTests.cs",
-        "DSAExperimentation.Tests/Domain/Mathematics/Measure/ExpectedUtilityTests.cs",
-        "DSAExperimentation.Tests/Domain/Mathematics/Measure/UncertaintyDecisionTests.cs",
-        "DSAExperimentation.Tests/Domain/Mathematics/Measure/AllaisParadoxTests.cs",
-        "DSAExperimentation.Tests/Domain/Mathematics/Measure/EllsbergParadoxTests.cs",
-        "DSAExperimentation.Tests/Domain/Mathematics/Category/PushdownAutomatonTests.cs",
-        "DSAExperimentation.Tests/Domain/Mathematics/Category/TreeAutomatonTests.cs",
-        "DSAExperimentation.Tests/Domain/Mathematics/Category/ChomskyClassTests.cs",
-        "DSAExperimentation.Tests/Domain/Mathematics/Category/BuchiAutomatonTests.cs",
-        "DSAExperimentation.Tests/Domain/Mathematics/Category/WeightedAutomatonTests.cs"
+        "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Homology/SimplicialComplexTests.cs",
+        "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Homology/FiniteChainHomologyTests.cs",
+        "DSAExperimentation.Tests/Domain/Mathematics/Measure/ConcentrationTests.cs",
+        "DSAExperimentation.Tests/Domain/Mathematics/Category/SimplicialSetTests.cs",
+        "DSAExperimentation.Tests/Domain/Mathematics/Measure/EuclideanInnerProductTests.cs",
+        "DSAExperimentation.Tests/Domain/Mathematics/Measure/ContractionIterationTests.cs",
+        "DSAExperimentation.Tests/Domain/Mathematics/Relation/NonWellFoundedSetsTests.cs",
+        "DSAExperimentation.Tests/Domain/Mathematics/Relation/CardinalTests.cs",
+        "DSAExperimentation.Tests/Domain/Mathematics/Relation/OrdinalTests.cs",
+        "DSAExperimentation.Tests/Domain/Mathematics/Relation/ForcingTests.cs",
+        "DSAExperimentation.Tests/Domain/Mathematics/Topology/ConservativeNetworkTests.cs"
       ]
     },
     {
@@ -809,15 +667,31 @@
       "notes": "STLC, System F, MLTT fragment, Hilbert, natural deduction, Kripke frames, AGM, Presburger one-variable.",
       "tests": [
         "DSAExperimentation.Tests/Domain/Mathematics/Category/HilbertSystemTests.cs",
+        "DSAExperimentation.Tests/Domain/Mathematics/Category/NaturalDeductionTests.cs",
         "DSAExperimentation.Tests/Domain/Mathematics/Category/StructuralRuleSpectrumTests.cs",
+        "DSAExperimentation.Tests/Domain/Mathematics/Category/SimplyTypedLambdaTests.cs",
+        "DSAExperimentation.Tests/Domain/Mathematics/Relation/FiniteModelCheckingTests.cs",
+        "DSAExperimentation.Tests/Domain/Mathematics/Relation/BelnapLogicTests.cs",
+        "DSAExperimentation.Tests/Domain/Mathematics/Relation/DeonticLogicTests.cs",
+        "DSAExperimentation.Tests/Domain/Mathematics/Relation/DoxasticLogicTests.cs",
+        "DSAExperimentation.Tests/Domain/Mathematics/Relation/DynamicLogicTests.cs",
+        "DSAExperimentation.Tests/Domain/Mathematics/Relation/CounterfactualLogicTests.cs",
+        "DSAExperimentation.Tests/Domain/Mathematics/Relation/DefaultLogicTests.cs",
+        "DSAExperimentation.Tests/Domain/Mathematics/Relation/InfinitaryLogicTests.cs",
+        "DSAExperimentation.Tests/Domain/Mathematics/Relation/FreeLogicTests.cs",
+        "DSAExperimentation.Tests/Domain/Mathematics/Relation/TemporalLogicTests.cs",
+        "DSAExperimentation.Tests/Domain/Mathematics/Relation/IndependenceFriendlyLogicTests.cs",
+        "DSAExperimentation.Tests/Domain/Mathematics/Topology/FiniteTopologyTests.cs",
+        "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Fuzzy/LukasiewiczConnectivesTests.cs",
         "DSAExperimentation.Tests/Domain/Mathematics/Category/LinearSequentCalculusTests.cs",
-        "DSAExperimentation.Tests/Domain/Mathematics/Category/SimplyTypedLambdaTests.cs"
+        "DSAExperimentation.Tests/Domain/Mathematics/Relation/KripkeSemanticsTests.cs",
+        "DSAExperimentation.Tests/Domain/Mathematics/Relation/ProofCheckerTests.cs"
       ]
     },
     {
       "id": "theoretical_computer_science",
       "domain": "Formal sciences",
-      "status": "witnessed",
+      "status": "partial",
       "evidence": [
         "DSAExperimentation/Domain/Mathematics/Category/PushdownAutomaton.cs",
         "DSAExperimentation/Domain/Mathematics/Category/BuchiAutomaton.cs",
@@ -836,14 +710,21 @@
       "notes": "Automata, formal languages, recursion, complexity, interactive proofs, oracle trees.",
       "tests": [
         "DSAExperimentation.Tests/Domain/Mathematics/Category/PushdownAutomatonTests.cs",
-        "DSAExperimentation.Tests/Domain/Mathematics/Category/TreeAutomatonTests.cs",
-        "DSAExperimentation.Tests/Domain/Mathematics/Category/ChomskyClassTests.cs",
         "DSAExperimentation.Tests/Domain/Mathematics/Category/BuchiAutomatonTests.cs",
         "DSAExperimentation.Tests/Domain/Mathematics/Category/WeightedAutomatonTests.cs",
+        "DSAExperimentation.Tests/Domain/Mathematics/Category/TreeAutomatonTests.cs",
+        "DSAExperimentation.Tests/Domain/Mathematics/Category/ChomskyClassTests.cs",
+        "DSAExperimentation.Tests/Domain/Mathematics/Category/FormalLanguageFactsTests.cs",
+        "DSAExperimentation.Tests/Domain/Mathematics/Category/RegularLanguageClosureTests.cs",
         "DSAExperimentation.Tests/Domain/Mathematics/Category/ArithmeticalClassTests.cs",
         "DSAExperimentation.Tests/Domain/Mathematics/Category/TuringDegreeTests.cs",
         "DSAExperimentation.Tests/Domain/Mathematics/Category/OracleDecisionTreeTests.cs",
-        "DSAExperimentation.Tests/Domain/Mathematics/Category/ComplexityBridgesTests.cs"
+        "DSAExperimentation.Tests/Domain/Mathematics/Category/ComplexityBridgesTests.cs",
+        "DSAExperimentation.Tests/Domain/Mathematics/Topology/Approximation/ApproximationTests.cs",
+        "DSAExperimentation.Tests/Algorithms/Graphs/Cuts/KargerMinCutTests.cs",
+        "DSAExperimentation.Tests/Domain/Mathematics/Category/QuantifierPrefixTests.cs",
+        "DSAExperimentation.Tests/Domain/Mathematics/Category/UndecidabilityModelsTests.cs",
+        "DSAExperimentation.Tests/Domain/Mathematics/Category/PumpingLemmasTests.cs"
       ]
     },
     {
@@ -863,16 +744,14 @@
       ],
       "notes": "Concentration, Bayes, Cramer-Rao, sufficiency, testing, least squares.",
       "tests": [
-        "DSAExperimentation.Tests/Domain/Mathematics/Measure/LeastSquaresTests.cs",
+        "DSAExperimentation.Tests/Domain/Mathematics/Measure/ConcentrationTests.cs",
         "DSAExperimentation.Tests/Domain/Mathematics/Measure/NeymanPearsonTests.cs",
-        "DSAExperimentation.Tests/Domain/Mathematics/Measure/TimeValueTests.cs",
-        "DSAExperimentation.Tests/Domain/Mathematics/Measure/BinomialOptionPricingTests.cs",
-        "DSAExperimentation.Tests/Domain/Mathematics/Measure/RiskMeasuresTests.cs",
-        "DSAExperimentation.Tests/Domain/Mathematics/Measure/AssetPricingTests.cs",
-        "DSAExperimentation.Tests/Domain/Mathematics/Measure/ExpectedUtilityTests.cs",
-        "DSAExperimentation.Tests/Domain/Mathematics/Measure/UncertaintyDecisionTests.cs",
-        "DSAExperimentation.Tests/Domain/Mathematics/Measure/AllaisParadoxTests.cs",
-        "DSAExperimentation.Tests/Domain/Mathematics/Measure/EllsbergParadoxTests.cs"
+        "DSAExperimentation.Tests/Domain/Mathematics/Measure/LeastSquaresTests.cs",
+        "DSAExperimentation.Tests/Domain/Mathematics/Measure/MartingaleLawTests.cs",
+        "DSAExperimentation.Tests/Domain/Mathematics/Measure/MarkovDecisionProcessTests.cs",
+        "DSAExperimentation.Tests/Domain/Mathematics/Measure/SecondMomentEstimatorsTests.cs",
+        "DSAExperimentation.Tests/Domain/Mathematics/Measure/SampleMeanEstimatorTests.cs",
+        "DSAExperimentation.Tests/Domain/Mathematics/Measure/MetropolisHastingsTests.cs"
       ]
     },
     {
@@ -894,7 +773,9 @@
         "DSAExperimentation.Tests/Domain/Mathematics/Algebra/LinearCode/MatchedFilterTests.cs",
         "DSAExperimentation.Tests/Domain/Mathematics/Algebra/LinearCode/DetectionTests.cs",
         "DSAExperimentation.Tests/Domain/Mathematics/Algebra/LinearCode/WalshCodesTests.cs",
-        "DSAExperimentation.Tests/Domain/Mathematics/Algebra/LinearCode/OfdmTests.cs"
+        "DSAExperimentation.Tests/Domain/Mathematics/Algebra/LinearCode/OfdmTests.cs",
+        "DSAExperimentation.Tests/Domain/Mathematics/Measure/NeymanPearsonTests.cs",
+        "DSAExperimentation.Tests/Domain/Mathematics/Algebra/LinearCode/NetworkInformationModelsTests.cs"
       ]
     },
     {
@@ -926,16 +807,17 @@
       "notes": "Finite structural QM/GR/EM/SM, solid-state, quantum-information and classical thermodynamics/optics/waves/mechanics witnesses; numerical continuum and empirical physics remain deferred with W12.",
       "tests": [
         "DSAExperimentation.Tests/Domain/Science/Physics/ClassicalPhysicsTests.cs",
-        "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/QubitOperationsTests.cs",
-        "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/SpacetimeLawsTests.cs",
         "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/U1FieldStrengthTests.cs",
-        "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/StandardModelTests.cs",
         "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/LorentzTransformationTests.cs",
         "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/SchwarzschildGeometryTests.cs",
-        "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/StandardModelContentTests.cs",
-        "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/ChernNumberTests.cs",
+        "DSAExperimentation.Tests/Domain/Science/Physics/QuantumModelsTests.cs",
         "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/KrausChannelTests.cs",
-        "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/HolevoBoundTests.cs"
+        "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/StateVectorSimulationTests.cs",
+        "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/GateCircuitTests.cs",
+        "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/StandardModelTests.cs",
+        "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/IsingModelTests.cs",
+        "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/ChernNumberTests.cs",
+        "DSAExperimentation.Tests/Domain/Mathematics/Topology/Approximation/FiniteNumericalWitnessTests.cs"
       ]
     },
     {
@@ -948,7 +830,8 @@
       ],
       "notes": "118-element periodic table, nested chemical-formula parser, equation balancing and tests.",
       "tests": [
-        "DSAExperimentation.Tests/Domain/Science/Chemistry/ChemistryTests.cs"
+        "DSAExperimentation.Tests/Domain/Science/Chemistry/ChemistryTests.cs",
+        "DSAExperimentation.Tests/Domain/Science/Chemistry/ChemistryModelsTests.cs"
       ]
     },
     {
@@ -961,7 +844,8 @@
       ],
       "notes": "Kepler third law, circular orbital speed, Hubble recession speed and stellar luminosity.",
       "tests": [
-        "DSAExperimentation.Tests/Domain/Science/Astronomy/AstronomyTests.cs"
+        "DSAExperimentation.Tests/Domain/Science/Astronomy/AstronomyTests.cs",
+        "DSAExperimentation.Tests/Domain/Science/Astronomy/AstrophysicsModelsTests.cs"
       ]
     },
     {
@@ -974,7 +858,8 @@
       ],
       "notes": "Great-circle haversine distance and seismic-energy relations as finite earth-science witnesses.",
       "tests": [
-        "DSAExperimentation.Tests/Domain/Science/Earth/EarthTests.cs"
+        "DSAExperimentation.Tests/Domain/Science/Earth/EarthTests.cs",
+        "DSAExperimentation.Tests/Domain/Science/Earth/ClimateModelsTests.cs"
       ]
     },
     {
@@ -992,7 +877,8 @@
       ],
       "notes": "Solid-state tight-binding/Ising/Chern models plus crystallographic Bragg and cubic plane-spacing facts.",
       "tests": [
-        "DSAExperimentation.Tests/Domain/Science/Earth/EarthTests.cs"
+        "DSAExperimentation.Tests/Domain/Science/Earth/EarthTests.cs",
+        "DSAExperimentation.Tests/Domain/Science/Materials/MaterialsTransportTests.cs"
       ]
     },
     {
@@ -1009,7 +895,8 @@
       "notes": "DNA bases, central dogma, population genetics and W18 bioinformatics; no cell biology or physiology.",
       "tests": [
         "DSAExperimentation.Tests/Domain/Science/Biology/BiologyTests.cs",
-        "DSAExperimentation.Tests/DataStructures/Sequences/Text/W18BioinformaticsTests.cs"
+        "DSAExperimentation.Tests/DataStructures/Sequences/Text/W18BioinformaticsTests.cs",
+        "DSAExperimentation.Tests/Domain/Science/Biology/CellAndGeneModelsTests.cs"
       ]
     },
     {
@@ -1024,7 +911,8 @@
       ],
       "notes": "DNA complement/transcription/translation, Hardy-Weinberg, sequence assembly and indexing; no gene-regulation models.",
       "tests": [
-        "DSAExperimentation.Tests/Domain/Science/Biology/BiologyTests.cs"
+        "DSAExperimentation.Tests/Domain/Science/Biology/BiologyTests.cs",
+        "DSAExperimentation.Tests/Domain/Science/Biology/CellAndGeneModelsTests.cs"
       ]
     },
     {
@@ -1037,7 +925,8 @@
       ],
       "notes": "Michaelis-Menten kinetics, competitive inhibition, first-order pharmacokinetics and Fick oxygen consumption.",
       "tests": [
-        "DSAExperimentation.Tests/Domain/Science/Biology/BiologyTests.cs"
+        "DSAExperimentation.Tests/Domain/Science/Biology/BiologyTests.cs",
+        "DSAExperimentation.Tests/Domain/Science/Biochemistry/MetabolicModelsTests.cs"
       ]
     },
     {
@@ -1050,7 +939,8 @@
       ],
       "notes": "Logistic growth, Lotka-Volterra predator-prey step and viability-selection allele recursion.",
       "tests": [
-        "DSAExperimentation.Tests/Domain/Science/Ecology/EcologyTests.cs"
+        "DSAExperimentation.Tests/Domain/Science/Ecology/EcologyTests.cs",
+        "DSAExperimentation.Tests/Domain/Science/Ecology/BiodiversityModelsTests.cs"
       ]
     },
     {
@@ -1063,7 +953,8 @@
       ],
       "notes": "Leaky integrate-and-fire neuron and discrete SIR epidemic dynamics as finite models.",
       "tests": [
-        "DSAExperimentation.Tests/Domain/Science/Neuroscience/NeuroscienceTests.cs"
+        "DSAExperimentation.Tests/Domain/Science/Neuroscience/NeuroscienceTests.cs",
+        "DSAExperimentation.Tests/Domain/Science/Neuroscience/SynapticModelsTests.cs"
       ]
     },
     {
@@ -1077,13 +968,15 @@
       ],
       "notes": "Pharmacokinetic half-life clearance, Fick oxygen consumption and SIR epidemiology; clinical content stays modeled.",
       "tests": [
-        "DSAExperimentation.Tests/Domain/Science/Neuroscience/NeuroscienceTests.cs"
+        "DSAExperimentation.Tests/Domain/Science/Biology/BiologyTests.cs",
+        "DSAExperimentation.Tests/Domain/Science/Neuroscience/NeuroscienceTests.cs",
+        "DSAExperimentation.Tests/Domain/Science/Medicine/ClinicalMetricsTests.cs"
       ]
     },
     {
       "id": "computer_engineering",
       "domain": "Engineering",
-      "status": "covered",
+      "status": "partial",
       "evidence": [
         "DSAExperimentation/Domain/Computing/Circuits",
         "DSAExperimentation/Algorithms/EDA",
@@ -1092,13 +985,14 @@
       ],
       "notes": "Structural circuits, adders, HLS, BDD, QMC, ATPG, placement/floorplanning/routing/bisection; behavioral simulation out of scope.",
       "tests": [
-        "DSAExperimentation.Tests/Domain/Computing/Circuits/CircuitTests.cs"
+        "DSAExperimentation.Tests/Domain/Computing/Circuits/CircuitTests.cs",
+        "DSAExperimentation.Tests/Algorithms/EDA/AtpgAndFloorplanTests.cs"
       ]
     },
     {
       "id": "electrical_engineering",
       "domain": "Engineering",
-      "status": "witnessed",
+      "status": "partial",
       "evidence": [
         "DSAExperimentation/Domain/Computing/Circuits/AnalogCircuits.cs",
         "DSAExperimentation/Domain/Mathematics/Algebra/Representations/TransferFunction.cs",
@@ -1115,7 +1009,11 @@
       ],
       "notes": "Nodal analysis, Mobius/Smith chart, symmetrical components, transfer matrices, AC series-RLC impedance and classical transfer-function/state-space/Kalman control analysis.",
       "tests": [
-        "DSAExperimentation.Tests/Domain/Computing/Circuits/CircuitTests.cs"
+        "DSAExperimentation.Tests/Domain/Computing/Circuits/CircuitTests.cs",
+        "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/TransferFunctionTests.cs",
+        "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/OpenLoopResponseTests.cs",
+        "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/RootLocusTests.cs",
+        "DSAExperimentation.Tests/Domain/Science/Engineering/ElectricalAndStructuralModelsTests.cs"
       ]
     },
     {
@@ -1129,7 +1027,8 @@
       ],
       "notes": "Spring combinations, beam reactions and conservative-network force balance; FEM/CFD remain W12.",
       "tests": [
-        "DSAExperimentation.Tests/Domain/Science/Engineering/EngineeringTests.cs"
+        "DSAExperimentation.Tests/Domain/Science/Engineering/EngineeringTests.cs",
+        "DSAExperimentation.Tests/Domain/Science/Engineering/AppliedEngineeringModelsTests.cs"
       ]
     },
     {
@@ -1143,7 +1042,8 @@
       ],
       "notes": "Simply-supported beam reactions and conservation-law truss/graph modelling; full structural analysis stays modeled.",
       "tests": [
-        "DSAExperimentation.Tests/Domain/Science/Engineering/EngineeringTests.cs"
+        "DSAExperimentation.Tests/Domain/Science/Engineering/EngineeringTests.cs",
+        "DSAExperimentation.Tests/Domain/Science/Engineering/ElectricalAndStructuralModelsTests.cs"
       ]
     },
     {
@@ -1157,7 +1057,8 @@
       ],
       "notes": "CSTR conversion, residence time and conservation-law network structure; transport and process simulation stay W12.",
       "tests": [
-        "DSAExperimentation.Tests/Domain/Science/Engineering/EngineeringTests.cs"
+        "DSAExperimentation.Tests/Domain/Science/Engineering/EngineeringTests.cs",
+        "DSAExperimentation.Tests/Domain/Science/Engineering/AppliedEngineeringModelsTests.cs"
       ]
     },
     {
@@ -1170,7 +1071,8 @@
       ],
       "notes": "Du Bois body surface area, clearance, Fick oxygen consumption and pharmacokinetics.",
       "tests": [
-        "DSAExperimentation.Tests/Domain/Science/Engineering/EngineeringTests.cs"
+        "DSAExperimentation.Tests/Domain/Science/Engineering/EngineeringTests.cs",
+        "DSAExperimentation.Tests/Domain/Science/Engineering/AppliedEngineeringModelsTests.cs"
       ]
     },
     {
@@ -1183,7 +1085,8 @@
       ],
       "notes": "Rocket equation, lift formula and thrust-to-weight ratio.",
       "tests": [
-        "DSAExperimentation.Tests/Domain/Science/Engineering/AerospaceEnvironmentalNuclearTests.cs"
+        "DSAExperimentation.Tests/Domain/Science/Engineering/AerospaceEnvironmentalNuclearTests.cs",
+        "DSAExperimentation.Tests/Domain/Science/Engineering/AerospaceModelsTests.cs"
       ]
     },
     {
@@ -1200,7 +1103,9 @@
       "notes": "EOQ, M/M/1 queue, Little law, flow/matching/LP and optimization/learning engines.",
       "tests": [
         "DSAExperimentation.Tests/Domain/Science/Engineering/EngineeringTests.cs",
-        "DSAExperimentation.Tests/Algorithms/Graphs/Flow/FlowAndMatchingTests.cs"
+        "DSAExperimentation.Tests/Algorithms/Graphs/Flow/FlowAndMatchingTests.cs",
+        "DSAExperimentation.Tests/Algorithms/Scheduling/JohnsonFlowShopTests.cs",
+        "DSAExperimentation.Tests/Domain/Mathematics/Topology/Approximation/FiniteNumericalWitnessTests.cs"
       ]
     },
     {
@@ -1213,7 +1118,8 @@
       ],
       "notes": "Flow mixing, BOD decay and removal efficiency.",
       "tests": [
-        "DSAExperimentation.Tests/Domain/Science/Engineering/AerospaceEnvironmentalNuclearTests.cs"
+        "DSAExperimentation.Tests/Domain/Science/Engineering/AerospaceEnvironmentalNuclearTests.cs",
+        "DSAExperimentation.Tests/Domain/Science/Engineering/AppliedEngineeringModelsTests.cs"
       ]
     },
     {
@@ -1226,13 +1132,14 @@
       ],
       "notes": "Radioactive decay, activity and mass-energy release.",
       "tests": [
-        "DSAExperimentation.Tests/Domain/Science/Engineering/AerospaceEnvironmentalNuclearTests.cs"
+        "DSAExperimentation.Tests/Domain/Science/Engineering/AerospaceEnvironmentalNuclearTests.cs",
+        "DSAExperimentation.Tests/Domain/Science/Engineering/AppliedEngineeringModelsTests.cs"
       ]
     },
     {
       "id": "media_and_audio_engineering",
       "domain": "Engineering",
-      "status": "covered",
+      "status": "witnessed",
       "evidence": [
         "DSAExperimentation/Domain/Media",
         "DSAExperimentation/Algorithms/Media",
@@ -1242,13 +1149,15 @@
       "notes": "Colour spaces, morphology, kernels, DCT, audio encodings and image algorithms.",
       "tests": [
         "DSAExperimentation.Tests/Domain/Media/Image/MediaImageTests.cs",
-        "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Harmonic/DiscreteCosineTransformTests.cs"
+        "DSAExperimentation.Tests/Algorithms/Media/MediaAlgorithmsTests.cs",
+        "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Harmonic/DiscreteCosineTransformTests.cs",
+        "DSAExperimentation.Tests/Architecture/FieldCoverageTests.cs"
       ]
     },
     {
       "id": "machine_learning",
       "domain": "Computing and interdisciplinary",
-      "status": "covered",
+      "status": "partial",
       "evidence": [
         "DSAExperimentation/Algorithms/Learning",
         "DSAExperimentation.Tests/Algorithms/Learning"
@@ -1267,7 +1176,7 @@
     {
       "id": "economics",
       "domain": "Social sciences",
-      "status": "witnessed",
+      "status": "partial",
       "evidence": [
         "DSAExperimentation/Domain/Mathematics/Relation/Preference/ConsumerProducerOptima.cs",
         "DSAExperimentation/Domain/Mathematics/Relation/Preference/QuadraticProductionCost.cs",
@@ -1284,14 +1193,14 @@
       ],
       "notes": "Micro/macro theorems and finite witnesses; DSGE numerical side deferred.",
       "tests": [
-        "DSAExperimentation.Tests/Domain/Mathematics/Relation/Preference/ConsumerProducerOptimaTests.cs",
-        "DSAExperimentation.Tests/Domain/Mathematics/Relation/Preference/SocialChoiceTests.cs",
+        "DSAExperimentation.Tests/Domain/Mathematics/Relation/Preference/SocialChoiceAxiomsTests.cs",
         "DSAExperimentation.Tests/Domain/Mathematics/Relation/Preference/VickreyAuctionTests.cs",
-        "DSAExperimentation.Tests/Domain/Mathematics/Relation/Preference/ParetoEfficiencyTests.cs",
         "DSAExperimentation.Tests/Domain/Mathematics/Relation/Preference/RevealedPreferenceTests.cs",
+        "DSAExperimentation.Tests/Domain/Mathematics/Relation/Preference/ParetoEfficiencyTests.cs",
         "DSAExperimentation.Tests/Domain/Mathematics/Relation/Preference/SolowModelTests.cs",
         "DSAExperimentation.Tests/Domain/Mathematics/Relation/Preference/KeynesianMultiplierTests.cs",
-        "DSAExperimentation.Tests/Domain/Mathematics/Relation/Preference/OverlappingGenerationsTests.cs"
+        "DSAExperimentation.Tests/Domain/Mathematics/Relation/Preference/OverlappingGenerationsTests.cs",
+        "DSAExperimentation.Tests/Domain/Mathematics/Relation/Preference/RegressionEstimatorsTests.cs"
       ]
     },
     {
@@ -1318,8 +1227,9 @@
       "tests": [
         "DSAExperimentation.Tests/Domain/Mathematics/Measure/TimeValueTests.cs",
         "DSAExperimentation.Tests/Domain/Mathematics/Measure/BinomialOptionPricingTests.cs",
+        "DSAExperimentation.Tests/Domain/Mathematics/Measure/AssetPricingTests.cs",
         "DSAExperimentation.Tests/Domain/Mathematics/Measure/RiskMeasuresTests.cs",
-        "DSAExperimentation.Tests/Domain/Mathematics/Measure/AssetPricingTests.cs"
+        "DSAExperimentation.Tests/Domain/Mathematics/Measure/BlackScholesTests.cs"
       ]
     },
     {
@@ -1333,14 +1243,16 @@
       "notes": "Normal-form Nash/minimax, Shapley, partizan games, replicator dynamics, Bayesian games.",
       "tests": [
         "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Game/NormalFormGameTests.cs",
+        "DSAExperimentation.Tests/Domain/Mathematics/Relation/Preference/NashEquilibriumTests.cs",
         "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Game/PartizanAndReplicatorTests.cs",
-        "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Game/BayesianGamesTests.cs"
+        "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Game/BayesianGamesTests.cs",
+        "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Game/ExtensiveGamesTests.cs"
       ]
     },
     {
       "id": "decision_theory",
       "domain": "Social sciences",
-      "status": "witnessed",
+      "status": "partial",
       "evidence": [
         "DSAExperimentation/Domain/Mathematics/Measure/ExpectedUtility.cs",
         "DSAExperimentation/Domain/Mathematics/Measure/AllaisParadox.cs",
@@ -1360,7 +1272,8 @@
         "DSAExperimentation.Tests/Domain/Mathematics/Measure/ExpectedUtilityTests.cs",
         "DSAExperimentation.Tests/Domain/Mathematics/Measure/UncertaintyDecisionTests.cs",
         "DSAExperimentation.Tests/Domain/Mathematics/Measure/AllaisParadoxTests.cs",
-        "DSAExperimentation.Tests/Domain/Mathematics/Measure/EllsbergParadoxTests.cs"
+        "DSAExperimentation.Tests/Domain/Mathematics/Measure/EllsbergParadoxTests.cs",
+        "DSAExperimentation.Tests/Domain/Mathematics/Measure/MultiAttributeDecisionTests.cs"
       ]
     }
   ],
@@ -1489,6 +1402,11 @@
       "gap": "formal ontology, formal epistemology and computational epistemology",
       "why": "Formal ontology and computational epistemology were not recorded in the worklist objective paragraphs at all, and formal epistemology appeared only as one sentence inside Logic semantics naming AGM/Aumann/Dutch-book as thin facts. The canonical outline had been built from existing files, so subjects absent from both code and worklist were invisible; Aumann agreement, Dutch-book coherence and Bayesian conditioning were missing from code despite the formal-epistemology note.",
       "correction": "Added dedicated canonical subjects formal_ontology, formal_epistemology and computational_epistemology with symbol-verified dispositions; implemented finite ALC description logic/tableau subsumption, formal concept analysis, mereology, Bayesian conditionalization, Aumann posterior/common-knowledge checks, Dutch-book coherence, S5 epistemic logic, finite identification-in-the-limit/mind-change accounting and no-free-lunch witnesses; remapped the worklist formal-epistemology requirement and listed deferred areas explicitly."
+    },
+    {
+      "gap": "requirements and outline items marked covered on a word match (item X4)",
+      "why": "An earlier pass gave 154 requirements a symbol by searching the repository for words of their text, so an entry could name a type of another subject. Its rules only asked that the symbol and the test exist.",
+      "correction": "Every covered entry was read against its symbol and test on 2026-12-24. An entry is covered when the type computes the named thing for any finite input of its kind, witnessed when only an instance, a table or a small case exists, partial when a named part is absent, and missing when nothing is there. The notes say what is absent, and the outline agrees with the weaker status."
     }
   ]
 }
