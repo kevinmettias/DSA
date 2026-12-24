@@ -11,50 +11,16 @@ public static class NashEquilibrium
     {
         ArgumentNullException.ThrowIfNull(rowPayoffs);
         ArgumentNullException.ThrowIfNull(columnPayoffs);
-        var rows = rowPayoffs.GetLength(0);
-        var columns = rowPayoffs.GetLength(1);
-        if (rows == 0 || columns == 0
-            || columnPayoffs.GetLength(0) != rows || columnPayoffs.GetLength(1) != columns)
+        var rows = Enumerable.Range(0, rowPayoffs.GetLength(0)).ToArray();
+        var columns = Enumerable.Range(0, rowPayoffs.GetLength(1)).ToArray();
+        if (rowPayoffs.Length == 0
+            || columnPayoffs.GetLength(0) != rows.Length || columnPayoffs.GetLength(1) != columns.Length)
         {
             throw new ArgumentException("Payoff matrices must be nonempty and dimensionally equal.");
         }
 
-        for (var row = 0; row < rows; row++)
-        {
-            for (var column = 0; column < columns; column++)
-            {
-                var rowBest = true;
-                for (var alternative = 0; alternative < rows; alternative++)
-                {
-                    if (rowPayoffs[alternative, column] > rowPayoffs[row, column] + 1e-12)
-                    {
-                        rowBest = false;
-                        break;
-                    }
-                }
-
-                if (!rowBest)
-                {
-                    continue;
-                }
-
-                var columnBest = true;
-                for (var alternative = 0; alternative < columns; alternative++)
-                {
-                    if (columnPayoffs[row, alternative] > columnPayoffs[row, column] + 1e-12)
-                    {
-                        columnBest = false;
-                        break;
-                    }
-                }
-
-                if (columnBest)
-                {
-                    return true;
-                }
-            }
-        }
-
-        return false;
+        return rows.Any(row => columns.Any(column =>
+            rows.All(other => rowPayoffs[other, column] <= rowPayoffs[row, column])
+            && columns.All(other => columnPayoffs[row, other] <= columnPayoffs[row, column])));
     }
 }

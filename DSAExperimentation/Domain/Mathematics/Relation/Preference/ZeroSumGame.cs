@@ -1,36 +1,27 @@
+using DSAExperimentation.Domain.Mathematics.Algebra.Game;
+
 namespace DSAExperimentation.Domain.Mathematics.Relation.Preference;
 
-/// <summary>Finite two-by-two zero-sum minimax value and mixed-strategy saddle witness.</summary>
+/// <summary>The minimax value of a zero-sum game.</summary>
 public static class ZeroSumGame
 {
-    /// <summary>Computes the minimax value of a two-by-two zero-sum payoff matrix.</summary>
-    /// <param name="payoff">The two-by-two row-player payoff matrix.</param>
+    /// <summary>Computes what the row player can be sure of and the column player can hold it to.</summary>
+    /// <param name="payoff">The row player's payoffs, which the column player pays.</param>
     /// <returns>The game value.</returns>
     public static double MinimaxValue(double[,] payoff)
     {
         ArgumentNullException.ThrowIfNull(payoff);
-        if (payoff.GetLength(0) != 2 || payoff.GetLength(1) != 2)
+
+        if (payoff.Length == 0)
         {
-            throw new ArgumentException("Only two-by-two zero-sum payoff matrices are supported.", nameof(payoff));
+            throw new ArgumentException("Both players need a strategy.", nameof(payoff));
         }
 
-        var a = payoff[0, 0];
-        var b = payoff[0, 1];
-        var c = payoff[1, 0];
-        var d = payoff[1, 1];
-        var lower = Math.Max(Math.Min(a, b), Math.Min(c, d));
-        var upper = Math.Min(Math.Max(a, c), Math.Max(b, d));
-        if (Math.Abs(upper - lower) <= 1e-12)
-        {
-            return lower;
-        }
-
-        var denominator = a - b - c + d;
-        if (Math.Abs(denominator) <= 1e-12)
-        {
-            throw new InvalidOperationException("Game has no unique mixed saddle.");
-        }
-
-        return ((a * d) - (b * c)) / denominator;
+        double[][] rows =
+        [
+            .. Enumerable.Range(0, payoff.GetLength(0)).Select(row =>
+                Enumerable.Range(0, payoff.GetLength(1)).Select(column => payoff[row, column]).ToArray()),
+        ];
+        return NormalFormGames.Maximin(new MatrixGame(rows, [.. rows.Select(row => row.Select(value => -value).ToArray())]));
     }
 }

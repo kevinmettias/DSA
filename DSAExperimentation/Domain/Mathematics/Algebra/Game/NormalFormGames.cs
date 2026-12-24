@@ -1,8 +1,11 @@
 using DSAExperimentation.Algorithms.Geometry;
+using DSAExperimentation.Domain.Computing.FloatingPoint;
+using DSAExperimentation.Domain.Mathematics.Algebra.Modules;
+using DSAExperimentation.Domain.Mathematics.Algebra.Rings;
 
 namespace DSAExperimentation.Domain.Mathematics.Algebra.Game;
 
-// Finite two-player game engines: Nash equilibrium by support enumeration for two-by-two games,
+// Finite two-player game engines: the Nash equilibria of any two payoff matrices by enumerating corners,
 // the zero-sum maximin/minimax values computed through U21's simplex engine (the minimax theorem is
 // the strong-duality equality of the two linear programs), iterated elimination of pure strategies that
 // another pure strategy strictly dominates, and the Shapley value from marginal contributions.
@@ -11,47 +14,92 @@ public static class NormalFormGames
 {
     private const double Tolerance = 1e-9;
 
-    /// <summary>Finds a Nash equilibrium of a two-by-two normal-form game by support enumeration.</summary>
-    /// <param name="game">A two-by-two game.</param>
-    /// <returns>A pure or fully mixed equilibrium.</returns>
-    public static NashEquilibrium NashEquilibrium2x2(INormalFormGame game)
+    // Payoffs can be moved and scaled until all are positive without changing any best reply. The strategies of a player,
+    // each divided by the most the opponent can win against it, then fill a polytope: no coordinate is negative, and no
+    // reply wins more than 1. A pair of its points is an equilibrium when every pure strategy is either left out or wins
+    // that 1, a best reply. This only depends on which bounds are tight, so every equilibrium is a mixture of those at the
+    // corners, and with rational payoffs the corners are rational. There are about C(m + n, m) corners to try.
+    /// <summary>Finds the Nash equilibria that no mixture of others gives, exactly.</summary>
+    /// <param name="game">A game with at least one strategy for each player.</param>
+    /// <returns>All of them, at least one; a game with ties can have segments of further equilibria between them.</returns>
+    public static IReadOnlyList<NashEquilibrium> ExtremeEquilibria(INormalFormGame game)
     {
         ArgumentNullException.ThrowIfNull(game);
 
-        if (game.RowCount != 2 || game.ColumnCount != 2)
+        if (game.RowCount == 0 || game.ColumnCount == 0)
         {
-            throw new ArgumentException("The support-enumeration witness handles two-by-two games.", nameof(game));
+            throw new ArgumentException("Both players need a strategy.", nameof(game));
         }
 
-        for (var row = 0; row < 2; row++)
-        {
-            for (var column = 0; column < 2; column++)
-            {
-                var rowBest = game.RowPayoff(row, column) >= game.RowPayoff(1 - row, column) - Tolerance;
-                var columnBest = game.ColumnPayoff(row, column) >= game.ColumnPayoff(row, 1 - column) - Tolerance;
+        var ofRows = PositiveMultiples(game.RowCount, game.ColumnCount, game.RowPayoff);
+        var ofColumns = PositiveMultiples(game.ColumnCount, game.RowCount, (column, row) => game.ColumnPayoff(row, column));
+        var rowCorners = Corners(ofColumns, game.RowCount);
+        var columnCorners = Corners(ofRows, game.ColumnCount);
 
-                if (rowBest && columnBest)
-                {
-                    var rowStrategy = new double[2];
-                    rowStrategy[row] = 1.0;
-                    var columnStrategy = new double[2];
-                    columnStrategy[column] = 1.0;
-                    return new NashEquilibrium(rowStrategy, columnStrategy);
-                }
+        return
+        [
+            .. from row in rowCorners
+               from column in columnCorners
+               where row.IsLeftOut.Zip(column.IsBestReply, (left, best) => left || best).All(settled => settled)
+                   && column.IsLeftOut.Zip(row.IsBestReply, (left, best) => left || best).All(settled => settled)
+               select new NashEquilibrium(Normalized(row.Point), Normalized(column.Point)),
+        ];
+    }
+
+    // The payoffs of one player, a row for each of its strategies, as whole numbers of at least 1 in the same order.
+    private static Rational[][] PositiveMultiples(int own, int opposing, Func<int, int, double> payoff)
+    {
+        var multiples = CommonIntegerMultiple.Of(
+            [.. from strategy in Enumerable.Range(0, own) from reply in Enumerable.Range(0, opposing) select payoff(strategy, reply)]);
+        var least = multiples.Min();
+        return [.. multiples.Select(value => new Rational(value - least + 1, 1)).Chunk(opposing)];
+    }
+
+    // The corners but 0 of the points z ≥ 0 with row·z ≤ 1 for each row, with the coordinates that are 0 and the rows that
+    // are 1 there. A corner lies on as many independent bounds as it has coordinates, so all choices of that many are tried.
+    private static List<(Rational[] Point, bool[] IsLeftOut, bool[] IsBestReply)> Corners(Rational[][] rows, int size)
+    {
+        Rational[][] bounds =
+        [
+            .. Enumerable.Range(0, size).Select(axis =>
+                Enumerable.Range(0, size).Select(other => other == axis ? Rational.One : Rational.Identity).ToArray()),
+            .. rows,
+        ];
+        var corners = new Dictionary<string, (Rational[] Point, bool[] IsLeftOut, bool[] IsBestReply)>();
+
+        foreach (var tight in Choices(bounds.Length, size))
+        {
+            Rational[] right = [.. tight.Select(bound => bound < size ? Rational.Identity : Rational.One)];
+            Rational[][] equations = [.. tight.Select(bound => bounds[bound])];
+
+            if (FieldElimination<Rational, Rational>.Rank(equations) < size)
+            {
+                continue;
+            }
+
+            var point = FieldElimination<Rational, Rational>.Solve(equations, right, size)!;
+            Rational[] wins = [.. rows.Select(row => row.Zip(point, (payoff, weight) => payoff * weight).Aggregate((sum, term) => sum + term))];
+
+            if (point.All(weight => weight.Sign >= 0) && point.Any(weight => weight.Sign > 0) && wins.All(win => win <= Rational.One))
+            {
+                corners[string.Join(' ', point)] =
+                    (point, [.. point.Select(weight => weight.Sign == 0)], [.. wins.Select(win => win == Rational.One)]);
             }
         }
 
-        var columnDenominator = game.ColumnPayoff(0, 0) - game.ColumnPayoff(1, 0)
-            - game.ColumnPayoff(0, 1) + game.ColumnPayoff(1, 1);
-        var rowProbability = (game.ColumnPayoff(1, 1) - game.ColumnPayoff(1, 0)) / columnDenominator;
+        return [.. corners.Values];
+    }
 
-        var rowDenominator = game.RowPayoff(0, 0) - game.RowPayoff(0, 1)
-            - game.RowPayoff(1, 0) + game.RowPayoff(1, 1);
-        var columnProbability = (game.RowPayoff(1, 1) - game.RowPayoff(0, 1)) / rowDenominator;
+    private static IEnumerable<int[]> Choices(int count, int size, int from = 0) =>
+        size == 0
+            ? [[]]
+            : Enumerable.Range(from, Math.Max(0, count - from - size + 1))
+                .SelectMany(first => Choices(count, size - 1, first + 1), (first, rest) => (int[])[first, .. rest]);
 
-        return new NashEquilibrium(
-            [rowProbability, 1.0 - rowProbability],
-            [columnProbability, 1.0 - columnProbability]);
+    private static Rational[] Normalized(Rational[] weights)
+    {
+        var total = weights.Aggregate((sum, weight) => sum + weight);
+        return [.. weights.Select(weight => weight / total)];
     }
 
     /// <summary>Computes the row player's maximin value of a zero-sum game via U21's simplex solver.</summary>

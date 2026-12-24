@@ -1,3 +1,5 @@
+using DSAExperimentation.Domain.Mathematics.Algebra.Rings;
+
 namespace DSAExperimentation.Domain.Mathematics.Algebra.Game;
 
 // A finite two-player normal-form game: two finite strategy sets and a payoff for each player at
@@ -43,7 +45,7 @@ public sealed class MatrixGame(double[][] rowMatrix, double[][] columnMatrix) : 
     public double ColumnPayoff(int row, int column) => columnMatrix[row][column];
 }
 
-/// <summary>A mixed-strategy equilibrium: probability vectors over rows and columns.</summary>
+/// <summary>A mixed-strategy equilibrium: exact probability vectors over rows and columns.</summary>
 /// <param name="RowStrategy">The row player's mixed strategy.</param>
 /// <param name="ColumnStrategy">The column player's mixed strategy.</param>
-public sealed record NashEquilibrium(double[] RowStrategy, double[] ColumnStrategy);
+public sealed record NashEquilibrium(Rational[] RowStrategy, Rational[] ColumnStrategy);
