@@ -20,6 +20,11 @@ up.
 
 - [the ladder](ladder.md) maps the six stages from general structure to unseen-problem recognition onto the generated study artifacts.
 
+## What next
+
+- [the study plan](next.md) names the concept to study next, from what the practice log shows and what each concept needs, and the days to review the others.
+- [the exercises over known invariants](corpus.md) ask for a value, the law behind it and the reason for one of its hypotheses, and grade the three apart.
+
 ## Families
 
 - [Frontier exploration](path-frontier-exploration.md) - [blind](blind-frontier-exploration.md), [key](blind-frontier-exploration-key.md)

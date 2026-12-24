@@ -32,12 +32,5 @@ internal static class RecognitionExperiment
             count == 0 ? null : transferred / (double)count);
     }
 
-    internal static RecognitionExperimentResult RunForRepository(string root)
-    {
-        var path = Path.Combine(root, ProgressLog.RelativePath);
-        var attempts = File.Exists(path)
-            ? ProgressLog.Parse(File.ReadAllText(path))
-            : [];
-        return Run(attempts);
-    }
+    internal static RecognitionExperimentResult RunForRepository(string root) => Run(ProgressLog.ReadIn(root));
 }

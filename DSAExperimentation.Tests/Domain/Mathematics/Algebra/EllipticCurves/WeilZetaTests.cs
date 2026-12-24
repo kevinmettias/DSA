@@ -1,3 +1,5 @@
+using System.Numerics;
+
 using DSAExperimentation.Domain.Mathematics.Algebra.EllipticCurves;
 
 namespace DSAExperimentation.Tests.Domain.Mathematics.Algebra.EllipticCurves;
@@ -27,4 +29,13 @@ public sealed class WeilZetaTests
             [2, -2, -6, 22],
             EllipticCurveZeta.FrobeniusPowerSums(Curve, 3).Select(value => (int)value));
     }
+
+    // The power sums pass 2^63 near degree 54. The expected values come from the trace of a power of the
+    // matrix [t, -p; 1, 0], worked out apart from this code.
+    [Theory]
+    [InlineData(40, "9094947017729100370214054400")]
+    [InlineData(64, "542101086242752217003734355842576753157898240")]
+    [InlineData(100, "7888609052210118054117285652827862425595358170808079943878402856336000")]
+    public void ExtensionPointCounts_StayExactAtLargeDegrees(int degree, string expected) =>
+        Assert.Equal(BigInteger.Parse(expected), EllipticCurveZeta.PointCountOverExtension(Curve, degree));
 }

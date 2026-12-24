@@ -1,8 +1,8 @@
 namespace DSAExperimentation.Learning.Practice;
 
 // The owner's practice log (ARCHITECTURE 21.7, P1.6): tab-separated, one row per attempt, the header
-// row naming the columns. Only the progress renderer reads it; nothing generates or edits it. Parsing
-// is lenient about a malformed cell - an unreadable minute is treated as not recorded - but a model
+// row naming the columns. The progress page and the study plan read it; nothing generates or edits it. Parsing
+// is lenient about a malformed cell - an unreadable minute or date is treated as not recorded - but a model
 // that names no concept is kept, not dropped, so the summary can report it with its line number.
 internal static class ProgressLog
 {
@@ -20,6 +20,10 @@ internal static class ProgressLog
     private const char SplitLineFeed = '\n';
 
     private const string Yes = "yes";
+
+    private const string DateFormat = "yyyy-MM-dd";
+
+    private const int DateColumn = 0;
 
     private const int ModelColumn = 3;
 
@@ -39,6 +43,13 @@ internal static class ProgressLog
 
     private const int TransferColumn = 10;
 
+    // The attempts of the log in a repository; none when it has no log.
+    internal static IReadOnlyList<ProgressAttempt> ReadIn(string repositoryRoot)
+    {
+        var path = Path.Combine(repositoryRoot, RelativePath);
+        return File.Exists(path) ? Parse(File.ReadAllText(path)) : [];
+    }
+
     internal static IReadOnlyList<ProgressAttempt> Parse(string text)
     {
         var normalized = text.Replace(CarriageReturnLineFeed, LineFeed, StringComparison.Ordinal);
@@ -54,6 +65,7 @@ internal static class ProgressLog
             }
 
             var fields = lines[index].Split(Tab);
+            var date = Field(fields, DateColumn);
             var model = Field(fields, ModelColumn);
             var minutesToName = Field(fields, MinutesToNameColumn);
             var modelCorrect = Field(fields, ModelCorrectColumn);
@@ -66,6 +78,7 @@ internal static class ProgressLog
 
             attempts.Add(new ProgressAttempt(
                 LineNumber: index + 1,
+                Date: Day(date),
                 Model: model,
                 MinutesToName: Minutes(minutesToName),
                 ModelCorrect: IsYes(modelCorrect),
@@ -86,6 +99,16 @@ internal static class ProgressLog
     private static int? Minutes(string text) =>
         int.TryParse(text, System.Globalization.NumberStyles.None, System.Globalization.CultureInfo.InvariantCulture, out var value)
             ? value
+            : null;
+
+    private static DateOnly? Day(string text) =>
+        DateOnly.TryParseExact(
+            text,
+            DateFormat,
+            System.Globalization.CultureInfo.InvariantCulture,
+            System.Globalization.DateTimeStyles.None,
+            out var day)
+            ? day
             : null;
 
     private static bool IsYes(string text) => string.Equals(text, Yes, StringComparison.Ordinal);

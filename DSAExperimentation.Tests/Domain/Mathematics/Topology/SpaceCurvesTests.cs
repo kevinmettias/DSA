@@ -52,6 +52,27 @@ public sealed class SpaceCurvesTests
         Assert.Throws<ArgumentException>(() => new SpaceCurves([(0, 0, 0)]));
     }
 
+    // Every corner is shared here, so no corner lies inside a piece: out and straight back, and two open curves with both
+    // ends in common, run the same way and the opposite way.
+    [Fact]
+    public void PiecesThatCoverEachOther_AreRefused()
+    {
+        Assert.Throws<ArgumentException>(() => new SpaceCurves([(0, 0, 0), (4, 1, 2), (0, 0, 0)]));
+        Assert.Throws<ArgumentException>(() => new SpaceCurves([(0, 0, 0), (4, 1, 2)], [(0, 0, 0), (4, 1, 2)]));
+        Assert.Throws<ArgumentException>(() => new SpaceCurves([(0, 0, 0), (4, 1, 2)], [(4, 1, 2), (0, 0, 0)]));
+        Assert.Throws<ArgumentException>(() => new SpaceCurves([(0, 0, 0), (0, 0, 9)], [(0, 0, 0), (0, 0, 9)]));
+    }
+
+    // No side shows such a curve as more than a point, so the search for a good drawing would not end.
+    [Fact]
+    public async Task ACurveThatStaysAtOnePoint_IsRefused()
+    {
+        var made = Task.Run(() => Record.Exception(() => new SpaceCurves([(0, 0, 0), (0, 0, 0)])));
+
+        Assert.Same(made, await Task.WhenAny(made, Task.Delay(TimeSpan.FromSeconds(5))));
+        Assert.IsType<ArgumentException>(await made);
+    }
+
     [Fact]
     public void OpenCurves_MayMeetAtTheirEnds()
     {

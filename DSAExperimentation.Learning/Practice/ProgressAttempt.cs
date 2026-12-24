@@ -5,9 +5,11 @@ namespace DSAExperimentation.Learning.Practice;
 // model was right, whether the problem was solved unaided, how long that took, whether the invariant
 // was stated, whether generality and alternatives were explained, whether complexity and performance
 // were predicted, and whether an unfamiliar application transferred a studied concept. LineNumber is
-// the row's line in the log, so an unrecognized model is reported where the owner can find it.
+// the row's line in the log, so an unrecognized model is reported where the owner can find it. Date is
+// the day of the attempt, null when the cell holds no date written as 2026-12-24.
 internal sealed record ProgressAttempt(
     int LineNumber,
+    DateOnly? Date,
     string Model,
     int? MinutesToName,
     bool ModelCorrect,

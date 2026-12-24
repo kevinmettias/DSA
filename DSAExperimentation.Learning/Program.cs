@@ -1,6 +1,9 @@
+using System.Globalization;
 using System.Text;
 
 using DSAExperimentation.Learning;
+using DSAExperimentation.Learning.Corpus.Grading;
+using DSAExperimentation.Learning.Corpus.Sync;
 using DSAExperimentation.Learning.Documentation;
 using DSAExperimentation.Learning.Export;
 using DSAExperimentation.Learning.Index;
@@ -10,14 +13,20 @@ using DSAExperimentation.Learning.Pages;
 // The learning program (ARCHITECTURE 21.4, 21.7): the concept index's model, and the commands that
 // write the index and the study views. `index` writes the derived relationship file (P1.2); `pages`
 // writes a page for every concept and the families README (P1.5); `study` writes the concept-first
-// paths, the blind practice lists with their keys, and the progress summary (P1.6); `export` writes
-// the connected knowledge model JSON for Study Lab and KWS (§21.8). An unknown command is refused
-// rather than silently ignored.
+// paths, the blind practice lists with their keys, the progress summary and the study plan (P1.6);
+// `next` prints what is due for review today, or on the day it is given, and what to study next;
+// `grade` grades a file of answers to the exercises over the math problem corpus; `sync-corpus` asks
+// LMFDB and the Manifold Page for that corpus and is the only command that uses the network; `export`
+// writes the connected knowledge model JSON for Study Lab and KWS (§21.8). An unknown command is refused rather than silently ignored.
 const int NoCommandExitCode = 2;
+const int NotAllRightExitCode = 1;
 const string IndexCommand = "index";
 const string PagesCommand = "pages";
 const string ProblemsCommand = "problems";
 const string StudyCommand = "study";
+const string NextCommand = "next";
+const string SyncCorpusCommand = "sync-corpus";
+const string GradeCommand = "grade";
 const string ExportCommand = "export";
 const string DocsCommand = "docs";
 const string FieldCoverageCommand = "field-coverage";
@@ -94,6 +103,59 @@ if (args is [StudyCommand])
     }
 
     return 0;
+}
+
+if (args is [NextCommand] or [NextCommand, _])
+{
+    var day = DateOnly.FromDateTime(DateTime.Now);
+
+    if (args is [_, var text]
+        && !DateOnly.TryParseExact(text, "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out day))
+    {
+        Console.Error.WriteLine($"'{text}' is no date written as 2026-12-24.");
+        return NoCommandExitCode;
+    }
+
+    Console.Write(NextPage.RenderFor(day, Repository.Root()));
+    return 0;
+}
+
+if (args is [SyncCorpusCommand])
+{
+    using var client = new HttpClient();
+    var sync = new CorpusSync(client, Task.Delay);
+
+    foreach (var line in await sync.RunAsync(Repository.Root(), DateOnly.FromDateTime(DateTime.Now)))
+    {
+        Console.WriteLine($"Wrote {line}.");
+    }
+
+    return 0;
+}
+
+if (args is [GradeCommand, var file])
+{
+    if (!File.Exists(file))
+    {
+        Console.Error.WriteLine($"There is no file '{file}'.");
+        return NoCommandExitCode;
+    }
+
+    try
+    {
+        CorpusGrade[] grades =
+        [
+            .. CorpusAnswer.Parse(File.ReadAllText(file)).Select(answer => CorpusGrader.Grade(CorpusExercises.Find(answer.Exercise), answer)),
+        ];
+
+        Console.Write(CorpusPage.Report(grades));
+        return grades.All(grade => grade.Right == CorpusGrade.Parts) ? 0 : NotAllRightExitCode;
+    }
+    catch (FormatException fault)
+    {
+        Console.Error.WriteLine(fault.Message);
+        return NoCommandExitCode;
+    }
 }
 
 if (args is [ExportCommand])

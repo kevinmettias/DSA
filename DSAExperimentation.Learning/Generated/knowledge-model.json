@@ -162526,6 +162526,48 @@
       "source": "declaration: implemented interface"
     },
     {
+      "from": "DSAExperimentation.Mechanisms.Scheduling.LeitnerBoxes",
+      "kind": "implements",
+      "to": "DSAExperimentation.Mechanisms.Scheduling.IReviewRule\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Mechanisms.Scheduling.ReviewQueue\u00605",
+      "kind": "requires",
+      "to": "DSAExperimentation.Mechanisms.Scheduling.IReviewRule\u00602",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Mechanisms.Scheduling.ReviewQueue\u00605",
+      "kind": "requires",
+      "to": "DSAExperimentation.Mechanisms.Timed.IDeadlineQueue\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Mechanisms.Scheduling.ReviewQueue\u00605\u002BCard",
+      "kind": "requires",
+      "to": "DSAExperimentation.Mechanisms.Scheduling.IReviewRule\u00602",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Mechanisms.Scheduling.ReviewQueue\u00605\u002BCard",
+      "kind": "requires",
+      "to": "DSAExperimentation.Mechanisms.Timed.IDeadlineQueue\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Mechanisms.Scheduling.SuperMemoTwo",
+      "kind": "implements",
+      "to": "DSAExperimentation.Mechanisms.Scheduling.IReviewRule\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
       "from": "DSAExperimentation.Mechanisms.Timed.BucketedDeadlineQueue\u00601",
       "kind": "implements",
       "to": "DSAExperimentation.Mechanisms.Timed.IDeadlineQueue\u00601",

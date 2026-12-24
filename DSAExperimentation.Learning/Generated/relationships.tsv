@@ -23170,6 +23170,12 @@ DSAExperimentation.Mechanisms.RateLimiters.SlidingWindowLogLimiter`1	implements	
 DSAExperimentation.Mechanisms.RateLimiters.SlidingWindowLogLimiter`1	requires	DSAExperimentation.DataStructures.Sequences.Deques.Queues.IBoundedQueue`1	Declared	declaration: generic constraint
 DSAExperimentation.Mechanisms.RateLimiters.TokenBucketLimiter	implements	DSAExperimentation.Mechanisms.RateLimiters.IRateLimiter	Declared	declaration: implemented interface
 DSAExperimentation.Mechanisms.RateLimiters.TokenBucketLimiter	implements	DSAExperimentation.Mechanisms.RateLimiters.ITokenBucketLimiter	Declared	declaration: implemented interface
+DSAExperimentation.Mechanisms.Scheduling.LeitnerBoxes	implements	DSAExperimentation.Mechanisms.Scheduling.IReviewRule`2	Declared	declaration: implemented interface
+DSAExperimentation.Mechanisms.Scheduling.ReviewQueue`5	requires	DSAExperimentation.Mechanisms.Scheduling.IReviewRule`2	Declared	declaration: generic constraint
+DSAExperimentation.Mechanisms.Scheduling.ReviewQueue`5	requires	DSAExperimentation.Mechanisms.Timed.IDeadlineQueue`1	Declared	declaration: generic constraint
+DSAExperimentation.Mechanisms.Scheduling.ReviewQueue`5+Card	requires	DSAExperimentation.Mechanisms.Scheduling.IReviewRule`2	Declared	declaration: generic constraint
+DSAExperimentation.Mechanisms.Scheduling.ReviewQueue`5+Card	requires	DSAExperimentation.Mechanisms.Timed.IDeadlineQueue`1	Declared	declaration: generic constraint
+DSAExperimentation.Mechanisms.Scheduling.SuperMemoTwo	implements	DSAExperimentation.Mechanisms.Scheduling.IReviewRule`2	Declared	declaration: implemented interface
 DSAExperimentation.Mechanisms.Timed.BucketedDeadlineQueue`1	implements	DSAExperimentation.Mechanisms.Timed.IDeadlineQueue`1	Declared	declaration: implemented interface
 DSAExperimentation.Mechanisms.Timed.DeadlineOrder`1	implements	DSAExperimentation.DataStructures.Capabilities.PriorityQueues.IHeapOrder`1	Declared	declaration: implemented interface
 DSAExperimentation.Mechanisms.Timed.DeadlineQueue`1	implements	DSAExperimentation.Mechanisms.Timed.IDeadlineQueue`1	Declared	declaration: implemented interface

@@ -1403,7 +1403,11 @@ configuration beside it: a read restarts the life, so an entry lapses only after
 without a use, a set restarts it too, and a lapsed entry is forgotten rather than hidden. `SlidingWindowLimiter` is the rate limiter's sliding-window
 configuration: at most a fixed number of admissions in any window of a fixed length, counted at the
 caller's moment. `LeaseSet` grants one holder per key: acquiring is a presence
-check followed by a TTL cache set, renewing restarts the life, and releasing frees the key early. `SmallestFreeAllocator` is
+check followed by a TTL cache set, renewing restarts the life, and releasing frees the key early.
+`ReviewQueue` is spaced repetition over any `IDeadlineQueue`: an item handed out for review comes
+back on a day the caller never named, because an `IReviewRule` works it out from the answers so far.
+`SuperMemoTwo`, the published SM-2 rule, and `LeitnerBoxes`, Leitner's card boxes, are its two rules.
+`SmallestFreeAllocator` is
 the line's other side: `Allocate` hands out the smallest number not
 currently held, a value the caller never stored, and `TryRelease` takes back only a number it holds.
 A counter stands for every number never issued, so only released numbers take space: a min-heap
@@ -1436,10 +1440,12 @@ test of one repeats. Randomness enters as a seeded `Random` the caller passes in
 problems that draw at random, from `ShuffleAnArray` to `RandomPickWithWeight`, takes one from its
 caller, as a constructor or method argument, and its tests and benchmarks seed it.
 
-The two places that do touch the machine are harness tools, and each keeps its I/O apart from its
-logic: the benchmark baseline tool (`BaselineCommand`'s files, clock and exit code around a pure
-comparison) and the LeetCode catalog (`LeetCodeApiClient`'s network and `LeetCodeQuestionCache`'s
-disk around pure records, mapping and validation). `Tests/Architecture/MachineAccessTests.cs` scans
+The places that do touch the machine are tools outside those tiers, and each keeps its I/O apart from
+its logic: the benchmark baseline tool (`BaselineCommand`'s files, clock and exit code around a pure
+comparison), the LeetCode catalog (`LeetCodeApiClient`'s network and `LeetCodeQuestionCache`'s
+disk around pure records, mapping and validation), and the learning program, which reads and writes
+its pages and whose `sync-corpus` command asks the sources of the math problem corpus (`CorpusSync`'s
+network around pure parsers, §21.7). `Tests/Architecture/MachineAccessTests.cs` scans
 `DSAExperimentation` and `DSAExperimentation.LeetCode.Solutions`, with comments and strings blanked, and fails
 on any of those accesses.
 
@@ -2599,6 +2605,30 @@ and its progress view are interim (owner, 2026-12-03): phase 1 builds them here,
 Study Lab with the study order; the connected knowledge model is now exported as
 `DSAExperimentation.Learning/Generated/knowledge-model.json` by the Learning program's `export`
 command (§21.8), so the export exists while the move itself remains Study Lab's.
+
+What to study next is worked out from the same log (`StudyPlan`, shown by `Generated/Study/next.md`).
+A concept is ready once every concept it requires, refines, composes or represents is mastered, and of
+the ready ones the plan starts with the one that the most others wait for. An attempt is graded from
+the log's answers, and the SM-2 rule of `Mechanisms/Scheduling/` turns the grades into the day the
+concept comes back. Two passes on different days, the last a good one, make a concept mastered; a
+failed review takes that away again, and closes the concepts behind it. The page names days and never
+says what is overdue, so that it is the same whenever it is generated. The `next` command does.
+
+**The math problem corpus** is to the mathematics what the LeetCode catalog (§17.12) is to the
+solutions: what a public source says about finite objects, as JSON under
+`DSAExperimentation.Learning/Corpus/Snapshot/`, each file with its source, its licence, its requests
+and the day it was retrieved. It has the elliptic curves over the fields with up to 13 elements and
+the characters of seven groups from LMFDB, and 77 triangulated surfaces from the Manifold Page. The
+`sync-corpus` command is its only writer and is run by hand. `InvariantCatalogTests` computes the
+values again with the library's engines, and fails when a file is not byte for byte what the sync
+would write.
+
+`Generated/Study/corpus.md` sets exercises over the corpus, and the `grade` command grades their three
+parts apart: the value of one object, the law that gives it for every object, and the reason for a
+hypothesis. The value is held against the source. The law is an equation, tried on every object of
+the corpus, and it must fail when the asked quantity is changed a little, so that it settles the
+quantity. The reason is an object the learner makes, which lacks one hypothesis and no other and for
+which the law fails.
 
 The workflow they serve, for each family: study the concept and its library implementation; survey
 its problems by variation and the C# implementations of their strategies; reconstruct the family's

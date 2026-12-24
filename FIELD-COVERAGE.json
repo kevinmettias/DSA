@@ -178,29 +178,31 @@
     },
     {
       "source": "The math problem corpus — a witness/invariant catalog",
-      "status": "partial",
-      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 8 requirements — 3 covered, 0 witnessed, 0 partial, 2 missing, 0 deferred, 3 context, 0 out of scope. Open: r101, r103.",
+      "status": "implemented",
+      "notes": "All 8 worklist requirements are closed (5 covered, 3 context, 0 out of scope).",
       "evidence": [
-        "DSAExperimentation.Learning/Practice/InvariantCatalog.cs"
+        "DSAExperimentation.Learning/Corpus/InvariantCatalog.cs"
       ],
       "symbol": "InvariantCatalog",
       "tests": [
-        "DSAExperimentation.Learning.Tests/InvariantCatalogTests.cs"
+        "DSAExperimentation.Learning.Tests/Corpus/InvariantCatalogTests.cs"
       ],
       "testSymbol": "InvariantCatalogTests"
     },
     {
       "source": "The study ladder — adaptive study from Study Lab's architecture",
       "status": "partial",
-      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 13 requirements — 6 covered, 0 witnessed, 1 partial, 3 missing, 0 deferred, 3 context, 0 out of scope. Open: r104, r113, r114, r116.",
+      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 13 requirements — 9 covered, 1 witnessed, 0 partial, 0 missing, 0 deferred, 3 context, 0 out of scope. Open: r114.",
       "evidence": [
-        "DSAExperimentation.Learning/Pages/StudyPages.cs"
+        "DSAExperimentation.Learning/Practice/StudyPlan.cs",
+        "DSAExperimentation.Learning/Pages/NextPage.cs"
       ],
-      "symbol": "StudyPages",
+      "symbol": "StudyPlan",
       "tests": [
-        "DSAExperimentation.Learning.Tests/StudyPagesTests.cs"
+        "DSAExperimentation.Learning.Tests/StudyPlanTests.cs",
+        "DSAExperimentation.Learning.Tests/NextPageTests.cs"
       ],
-      "testSymbol": "StudyPagesTests"
+      "testSymbol": "StudyPlanTests"
     },
     {
       "source": "The recognition objective — teach recognition, not just express generality",

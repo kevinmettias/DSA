@@ -1406,13 +1406,13 @@
           "id": "r096",
           "sourceText": "a witness/invariant catalog",
           "status": "covered",
-          "notes": "A list of finite objects with their known invariants; the test computes each one with an engine of the library.",
+          "notes": "Records of finite objects with their invariants as public databases give them: classes of elliptic curves with point counts, group characters, and triangulated surfaces with homology. The tests compute every value again with the engines of the library.",
           "evidence": [
-            "DSAExperimentation.Learning/Practice/InvariantCatalog.cs"
+            "DSAExperimentation.Learning/Corpus/InvariantCatalog.cs"
           ],
           "symbol": "InvariantCatalog",
           "tests": [
-            "DSAExperimentation.Learning.Tests/InvariantCatalogTests.cs"
+            "DSAExperimentation.Learning.Tests/Corpus/InvariantCatalogTests.cs"
           ],
           "testSymbol": "InvariantCatalogTests"
         },
@@ -1426,13 +1426,13 @@
           "id": "r098",
           "sourceText": "the math tier's sibling is a *witness/invariant corpus*: a concrete finite object (S₃, the torus, a specific elliptic curve) paired with its known invariant (character table, homology groups, point count).",
           "status": "covered",
-          "notes": "A list of finite objects with their known invariants; the test computes each one with an engine of the library.",
+          "notes": "Records of finite objects with their invariants as public databases give them: classes of elliptic curves with point counts, group characters, and triangulated surfaces with homology. The tests compute every value again with the engines of the library.",
           "evidence": [
-            "DSAExperimentation.Learning/Practice/InvariantCatalog.cs"
+            "DSAExperimentation.Learning/Corpus/InvariantCatalog.cs"
           ],
           "symbol": "InvariantCatalog",
           "tests": [
-            "DSAExperimentation.Learning.Tests/InvariantCatalogTests.cs"
+            "DSAExperimentation.Learning.Tests/Corpus/InvariantCatalogTests.cs"
           ],
           "testSymbol": "InvariantCatalogTests"
         },
@@ -1440,13 +1440,13 @@
           "id": "r099",
           "sourceText": "Where a LeetCode harness holds an algorithm to the judge's answer, the math harness holds an engine to the known invariant, and the law suite holds the contract to the witness (mutation-killed, as now).",
           "status": "covered",
-          "notes": "A list of finite objects with their known invariants; the test computes each one with an engine of the library.",
+          "notes": "Records of finite objects with their invariants as public databases give them: classes of elliptic curves with point counts, group characters, and triangulated surfaces with homology. The tests compute every value again with the engines of the library.",
           "evidence": [
-            "DSAExperimentation.Learning/Practice/InvariantCatalog.cs"
+            "DSAExperimentation.Learning/Corpus/InvariantCatalog.cs"
           ],
           "symbol": "InvariantCatalog",
           "tests": [
-            "DSAExperimentation.Learning.Tests/InvariantCatalogTests.cs"
+            "DSAExperimentation.Learning.Tests/Corpus/InvariantCatalogTests.cs"
           ],
           "testSymbol": "InvariantCatalogTests"
         },
@@ -1459,8 +1459,18 @@
         {
           "id": "r101",
           "sourceText": "The corpus lands as the math sibling of the LeetCode catalog (§17.12): a checked-in \"what the source says about each object\", written only by a sync tool and read only by harnesses.",
-          "status": "missing",
-          "notes": "The invariants are written into InvariantCatalog.cs by hand. No tool fetches them from a source, and the entries name none."
+          "status": "covered",
+          "notes": "The sync-corpus command is the only writer of the files under Corpus/Snapshot, each of which names its source, licence, requests and date. A test fails when a file is not byte for byte what the sync would write.",
+          "evidence": [
+            "DSAExperimentation.Learning/Corpus/Sync/CorpusSync.cs",
+            "DSAExperimentation.Learning/Corpus/InvariantCatalog.cs"
+          ],
+          "symbol": "CorpusSync",
+          "tests": [
+            "DSAExperimentation.Learning.Tests/Corpus/CorpusSyncTests.cs",
+            "DSAExperimentation.Learning.Tests/Corpus/InvariantCatalogTests.cs"
+          ],
+          "testSymbol": "CorpusSyncTests"
         },
         {
           "id": "r102",
@@ -1471,11 +1481,22 @@
         {
           "id": "r103",
           "sourceText": "U44 (elliptic curves over finite fields) is the natural first family to wire to LMFDB.",
-          "status": "missing",
-          "notes": "One elliptic curve over F5 is in the catalog, entered by hand. Nothing is wired to LMFDB."
+          "status": "covered",
+          "notes": "All 91 isogeny classes of elliptic curves over the fields with up to 13 elements come from LMFDB, and the characters of seven groups too.",
+          "evidence": [
+            "DSAExperimentation.Learning/Corpus/Sync/LmfdbSource.cs",
+            "DSAExperimentation.Learning/Corpus/Sync/CorpusSync.cs",
+            "DSAExperimentation.Learning/Corpus/IsogenyClass.cs"
+          ],
+          "symbol": "LmfdbSource",
+          "tests": [
+            "DSAExperimentation.Learning.Tests/Corpus/CorpusSyncTests.cs",
+            "DSAExperimentation.Learning.Tests/Corpus/InvariantCatalogTests.cs"
+          ],
+          "testSymbol": "CorpusSyncTests"
         }
       ],
-      "derivedStatus": "partial"
+      "derivedStatus": "implemented"
     },
     {
       "title": "The study ladder — adaptive study from Study Lab's architecture",
@@ -1484,8 +1505,18 @@
         {
           "id": "r104",
           "sourceText": "adaptive study from Study Lab's architecture",
-          "status": "partial",
-          "notes": "The study pages follow the ladder. Nothing adapts them to what a learner has already mastered."
+          "status": "covered",
+          "notes": "The plan follows the owner's practice log: what is mastered opens the concepts that build on it, and a failed review closes them again.",
+          "evidence": [
+            "DSAExperimentation.Learning/Practice/StudyPlan.cs",
+            "DSAExperimentation.Learning/Pages/NextPage.cs"
+          ],
+          "symbol": "StudyPlan",
+          "tests": [
+            "DSAExperimentation.Learning.Tests/StudyPlanTests.cs",
+            "DSAExperimentation.Learning.Tests/NextPageTests.cs"
+          ],
+          "testSymbol": "StudyPlanTests"
         },
         {
           "id": "r105",
@@ -1586,14 +1617,37 @@
         {
           "id": "r113",
           "sourceText": "Two companions: adaptive prerequisite-ordered study — layer a mastery/progress notion over the existing `requires` edges so the study view answers \"what next\" rather than a fixed list",
-          "status": "missing",
-          "notes": "The requires edges exist. There is no notion of mastery and no view that says what to study next."
+          "status": "covered",
+          "notes": "Two passes on different days, the last a good one, make a concept mastered. A concept is ready once all it builds on is mastered, and the plan starts with the ready one that most others wait for.",
+          "evidence": [
+            "DSAExperimentation.Learning/Practice/StudyPlan.cs",
+            "DSAExperimentation.Learning/Practice/ConceptPrerequisites.cs",
+            "DSAExperimentation.Learning/Practice/ConceptStanding.cs"
+          ],
+          "symbol": "StudyPlan",
+          "tests": [
+            "DSAExperimentation.Learning.Tests/StudyPlanTests.cs",
+            "DSAExperimentation.Learning.Tests/ConceptPrerequisitesTests.cs"
+          ],
+          "testSymbol": "StudyPlanTests"
         },
         {
           "id": "r114",
           "sourceText": "multi-dimensional grading for the math wing — the witness/invariant corpus grades \"reproduce the invariant + state the law + explain why\", which the U-items' law suites already check mechanically.",
-          "status": "missing",
-          "notes": "The catalog grades only whether the invariant is reproduced. Stating the law and explaining why are not graded."
+          "status": "witnessed",
+          "notes": "Value, law and reason are graded apart, for four exercises. The law is an equation tried on every object of the corpus. The reason is an object that lacks one hypothesis and for which the law fails; an explanation in words is not graded.",
+          "evidence": [
+            "DSAExperimentation.Learning/Corpus/Grading/CorpusGrader.cs",
+            "DSAExperimentation.Learning/Corpus/Grading/StatedLaw.cs",
+            "DSAExperimentation.Learning/Corpus/Grading/CorpusExercises.cs"
+          ],
+          "symbol": "CorpusGrader",
+          "tests": [
+            "DSAExperimentation.Learning.Tests/Corpus/Grading/CorpusGraderTests.cs",
+            "DSAExperimentation.Learning.Tests/Corpus/Grading/StatedLawTests.cs",
+            "DSAExperimentation.Learning.Tests/Corpus/Grading/CorpusExercisesTests.cs"
+          ],
+          "testSymbol": "CorpusGraderTests"
         },
         {
           "id": "r115",
@@ -1604,8 +1658,22 @@
         {
           "id": "r116",
           "sourceText": "Spaced repetition is the one non-DSA piece worth taking: the \"when to review next\" rule is a `Mechanisms/` scheduling family over `Timed/` and W8.",
-          "status": "missing",
-          "notes": "There is no rule for when to review an item again."
+          "status": "covered",
+          "notes": "ReviewQueue runs any review rule over any deadline queue of Mechanisms/Timed. SM-2 and the Leitner boxes are its two rules.",
+          "evidence": [
+            "DSAExperimentation/Mechanisms/Scheduling/ReviewQueue.cs",
+            "DSAExperimentation/Mechanisms/Scheduling/IReviewRule.cs",
+            "DSAExperimentation/Mechanisms/Scheduling/SuperMemoTwo.cs",
+            "DSAExperimentation/Mechanisms/Scheduling/LeitnerBoxes.cs"
+          ],
+          "symbol": "ReviewQueue",
+          "tests": [
+            "DSAExperimentation.Tests/Mechanisms/Scheduling/ReviewQueueTests.cs",
+            "DSAExperimentation.Tests/Mechanisms/Scheduling/SuperMemoTwoTests.cs",
+            "DSAExperimentation.Tests/Mechanisms/Scheduling/LeitnerBoxesTests.cs",
+            "DSAExperimentation.Tests/Mechanisms/Scheduling/ReviewRuleLawTests.cs"
+          ],
+          "testSymbol": "ReviewQueueTests"
         }
       ],
       "derivedStatus": "partial"

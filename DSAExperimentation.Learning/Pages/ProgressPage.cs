@@ -33,19 +33,8 @@ internal static class ProgressPage
         return text.ToString();
     }
 
-    private static ProgressSummary SummaryOf(string repositoryRoot)
-    {
-        var logPath = Path.Combine(repositoryRoot, ProgressLog.RelativePath);
-        IReadOnlyList<ProgressAttempt> attempts = [];
-
-        if (File.Exists(logPath))
-        {
-            var log = File.ReadAllText(logPath);
-            attempts = ProgressLog.Parse(log);
-        }
-
-        return ProgressSummary.Of(attempts, ConceptSet.TypesIn(typeof(Concept).Assembly));
-    }
+    private static ProgressSummary SummaryOf(string repositoryRoot) =>
+        ProgressSummary.Of(ProgressLog.ReadIn(repositoryRoot), ConceptSet.TypesIn(typeof(Concept).Assembly));
 
     private static void AppendSections(StringBuilder text, ProgressSummary summary, string refreshCommand)
     {

@@ -2,12 +2,13 @@ using System.Text;
 
 using DSAExperimentation.LeetCode.Catalog;
 using DSAExperimentation.Learning.Model;
+using DSAExperimentation.Learning.Practice;
 
 namespace DSAExperimentation.Learning.Pages;
 
 // The `study` command's output (ARCHITECTURE 21.7, P1.6): for every family with a definition, a
 // concept-first path and a blind list with its key, then the all-families blind list and its key, then
-// the progress summary. Generation returns the pages as data so the freshness test compares them with
+// the progress summary and the study plan. Generation returns the pages as data so the freshness test compares them with
 // the committed files without touching the tree, and writing them is the command's only side effect.
 internal static class StudyPages
 {
@@ -29,6 +30,10 @@ internal static class StudyPages
     internal static string ReadmePath => Path.Combine(StudyDirectory, ReadmeFileName);
 
     internal static string LadderPath => Path.Combine(StudyDirectory, "ladder.md");
+
+    internal static string NextPath => Path.Combine(StudyDirectory, NextPage.FileName);
+
+    internal static string CorpusPath => Path.Combine(StudyDirectory, CorpusPage.FileName);
 
 
     internal static string AllBlindPagePath => Path.Combine(StudyDirectory, $"blind-{AllLabel}.md");
@@ -55,6 +60,8 @@ internal static class StudyPages
         pages.Add(new GeneratedPage(AllBlindPagePath, allList.Render(RefreshCommand)));
         pages.Add(new GeneratedPage(AllBlindKeyPath, allList.RenderKey(RefreshCommand)));
         pages.Add(new GeneratedPage(ProgressPath, ProgressPage.Render(root, RefreshCommand)));
+        pages.Add(new GeneratedPage(NextPath, NextPage.Render(root, RefreshCommand)));
+        pages.Add(new GeneratedPage(CorpusPath, CorpusPage.Render(RefreshCommand)));
         pages.Add(new GeneratedPage(LadderPath, RenderLadder()));
         pages.Add(new GeneratedPage(ReadmePath, RenderReadme(definitions)));
 
@@ -176,6 +183,12 @@ internal static class StudyPages
         text.Append("- [the ladder](ladder.md) maps the six stages from general structure to unseen-problem recognition onto the generated study artifacts.")
             .Append(LearningConstants.LineFeed).Append(LearningConstants.LineFeed);
 
+        text.Append("## What next").Append(LearningConstants.LineFeed).Append(LearningConstants.LineFeed);
+        text.Append("- [the study plan](next.md) names the concept to study next, from what the practice log shows and what each concept needs, and the days to review the others.")
+            .Append(LearningConstants.LineFeed);
+        text.Append("- [the exercises over known invariants](corpus.md) ask for a value, the law behind it and the reason for one of its hypotheses, and grade the three apart.")
+            .Append(LearningConstants.LineFeed).Append(LearningConstants.LineFeed);
+
         text.Append("## Families").Append(LearningConstants.LineFeed).Append(LearningConstants.LineFeed);
 
         foreach (var definition in definitions)
@@ -202,12 +215,12 @@ internal static class StudyPages
         text.Append("The six-stage interface moves from general structure to recognition on unseen problems.")
             .Append(LearningConstants.LineFeed).Append(LearningConstants.LineFeed);
 
-        AppendMode(text, "01 Understand the general structure", "[the concept index](../README.md), each concept page and [the study paths](path-boundary-maintenance.md).");
-        AppendMode(text, "02 Derive the algorithm", "the concept's authored derivation and its [specializations](../Specializations/README.md).");
-        AppendMode(text, "03 Explore the variation space", "each concept's variations and [the concept graph](../Relationships/README.md).");
-        AppendMode(text, "04 Compare problem reductions", "[the problem index](../Problems/README.md) and [the all-families key](blind-all-key.md).");
-        AppendMode(text, "05 Implement without the library", "the owner's practice log and [the progress page](progress.md) (standalone reconstruction and generalization).");
-        AppendMode(text, "06 Solve unseen, unclassified problems", "[the all-families blind list](blind-all.md) and the transfer measure on [the progress page](progress.md).");
+        AppendMode(text, LadderRung.All[0].Label, "[the concept index](../README.md), each concept page and [the study paths](path-boundary-maintenance.md).");
+        AppendMode(text, LadderRung.All[1].Label, "the concept's authored derivation and its [specializations](../Specializations/README.md).");
+        AppendMode(text, LadderRung.All[2].Label, "each concept's variations and [the concept graph](../Relationships/README.md).");
+        AppendMode(text, LadderRung.All[3].Label, "[the problem index](../Problems/README.md) and [the all-families key](blind-all-key.md).");
+        AppendMode(text, LadderRung.All[4].Label, "the owner's practice log and [the progress page](progress.md) (standalone reconstruction and generalization).");
+        AppendMode(text, LadderRung.All[5].Label, "[the all-families blind list](blind-all.md) and the transfer measure on [the progress page](progress.md).");
         return text.ToString();
     }
 

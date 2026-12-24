@@ -10,8 +10,8 @@ public sealed class RecognitionExperimentTests
     {
         ProgressAttempt[] attempts =
         [
-            new(2, "Model", 3, true, true, 10, true, true, true, true),
-            new(3, "Model", 4, false, false, 20, false, false, false, false),
+            new(2, null, "Model", 3, true, true, 10, true, true, true, true),
+            new(3, null, "Model", 4, false, false, 20, false, false, false, false),
         ];
 
         var result = RecognitionExperiment.Run(attempts);

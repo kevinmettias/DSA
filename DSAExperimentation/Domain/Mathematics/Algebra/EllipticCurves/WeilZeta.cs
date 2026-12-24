@@ -27,25 +27,7 @@ public static class EllipticCurveZeta
     public static BigInteger PointCountOverExtension(EllipticCurve curve, int degree)
     {
         ArgumentOutOfRangeException.ThrowIfLessThan(degree, 1);
-        var trace = FrobeniusTrace(curve);
-        var powerSum = (long)trace;
-
-        if (degree >= 2)
-        {
-            var previousPrevious = 2L;
-            var previous = (long)trace;
-
-            for (var step = 2; step <= degree; step++)
-            {
-                var current = ((long)trace * previous) - ((long)curve.P * previousPrevious);
-                previousPrevious = previous;
-                previous = current;
-            }
-
-            powerSum = previous;
-        }
-
-        return BigInteger.Pow(curve.P, degree) + 1 - powerSum;
+        return BigInteger.Pow(curve.P, degree) + 1 - FrobeniusPowerSums(curve, degree)[degree];
     }
 
     /// <summary>The Frobenius power sums s_n = α^n + β^n for n = 0 through maxDegree.</summary>
@@ -55,21 +37,18 @@ public static class EllipticCurveZeta
     public static BigInteger[] FrobeniusPowerSums(EllipticCurve curve, int maxDegree)
     {
         ArgumentOutOfRangeException.ThrowIfNegative(maxDegree);
+        var trace = FrobeniusTrace(curve);
         var sums = new BigInteger[maxDegree + 1];
-
-        if (maxDegree >= 0)
-        {
-            sums[0] = 2;
-        }
+        sums[0] = 2;
 
         if (maxDegree >= 1)
         {
-            sums[1] = FrobeniusTrace(curve);
+            sums[1] = trace;
         }
 
         for (var degree = 2; degree <= maxDegree; degree++)
         {
-            sums[degree] = (FrobeniusTrace(curve) * sums[degree - 1]) - (curve.P * sums[degree - 2]);
+            sums[degree] = (trace * sums[degree - 1]) - (curve.P * sums[degree - 2]);
         }
 
         return sums;

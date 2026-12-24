@@ -28,7 +28,7 @@ public sealed class SpaceCurves
 
     /// <summary>Initializes a new instance of the <see cref="SpaceCurves"/> class.</summary>
     /// <param name="curves">The corners of each curve in order. A curve is closed when its first point is repeated at its end.</param>
-    /// <exception cref="ArgumentException">Curves touch elsewhere than at the ends of open curves.</exception>
+    /// <exception cref="ArgumentException">Curves touch elsewhere than at the ends of open curves, or a curve stays at one point.</exception>
     public SpaceCurves(params IReadOnlyList<IReadOnlyList<(int X, int Y, int Z)>> curves)
     {
         ArgumentNullException.ThrowIfNull(curves);
@@ -42,7 +42,14 @@ public sealed class SpaceCurves
         var inner = _curves.SelectMany((curve, index) => IsClosed(index) ? curve[1..] : curve[1..^1]).ToArray();
         if (inner.Distinct().Count() < inner.Length || inner.Any(ends.Contains))
         {
-            throw new ArgumentException("Curves meet only at the ends of open curves.", nameof(curves));
+            throw Touching();
+        }
+
+        // Two pieces with the same two ends cover each other, and a piece with one end is no piece.
+        var spans = _curves.SelectMany(curve => curve.Zip(curve.Skip(1), (from, to) => from.CompareTo(to) < 0 ? (from, to) : (to, from))).ToArray();
+        if (spans.Distinct().Count() < spans.Length || spans.Any(span => span.Item1 == span.Item2))
+        {
+            throw Touching();
         }
 
         Crossings = Enumerable.Range(0, int.MaxValue).Select(Drawing).First(drawing => drawing is not null)!;

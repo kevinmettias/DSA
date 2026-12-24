@@ -4,8 +4,8 @@ using DSAExperimentation.Learning.Pages;
 namespace DSAExperimentation.Learning.Tests;
 
 // The generated study pages (ARCHITECTURE 21.7, P1.6): the committed files are regenerated and
-// compared, so a stale page fails rather than being trusted; the progress page is exempt because the
-// owner's log changes without running a command. The file names are fixed by the family's kebab-case
+// compared, so a stale page fails rather than being trusted; the progress page and the study plan are
+// exempt because the owner's log changes without running a command. The file names are fixed by the family's kebab-case
 // element, the same one its definition uses.
 public sealed partial class StudyPagesTests
 {
@@ -13,7 +13,7 @@ public sealed partial class StudyPagesTests
     public void GeneratedStudyPages_MatchTheCode()
     {
         var stale = StudyPageSet.Pages
-            .Where(page => page.RelativePath != StudyPages.ProgressPath)
+            .Where(page => page.RelativePath != StudyPages.ProgressPath && page.RelativePath != StudyPages.NextPath)
             .Where(page => Normalized(Committed(page.RelativePath)) != Normalized(page.Content))
             .Select(page => page.RelativePath)
             .ToList();
@@ -28,7 +28,7 @@ public sealed partial class StudyPagesTests
     {
         var definitions = FamilySet.All();
 
-        Assert.Equal(definitions.Count * 3 + 5, StudyPageSet.Pages.Count);
+        Assert.Equal(definitions.Count * 3 + 7, StudyPageSet.Pages.Count);
         Assert.All(definitions, definition =>
         {
             Assert.Contains(StudyPageSet.Pages, page => page.RelativePath == StudyPages.PathPagePath(definition.Family));
@@ -44,6 +44,8 @@ public sealed partial class StudyPagesTests
         Assert.Contains(StudyPageSet.Pages, page => page.RelativePath == StudyPages.AllBlindKeyPath);
         Assert.Contains(StudyPageSet.Pages, page => page.RelativePath == StudyPages.ProgressPath);
         Assert.Contains(StudyPageSet.Pages, page => page.RelativePath == StudyPages.LadderPath);
+        Assert.Contains(StudyPageSet.Pages, page => page.RelativePath == StudyPages.NextPath);
+        Assert.Contains(StudyPageSet.Pages, page => page.RelativePath == StudyPages.CorpusPath);
     }
 
     [Fact]

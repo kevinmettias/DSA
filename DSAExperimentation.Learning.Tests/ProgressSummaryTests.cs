@@ -59,8 +59,8 @@ public sealed partial class ProgressSummaryTests
     {
         ProgressAttempt[] attempts =
         [
-            new(2, "MonotoneBoundarySearch", 4, ModelCorrect: true, SolvedUnaided: true, MinutesToSolve: null, StatedInvariant: false, ExplainedGenerality: false, PredictedComplexity: false, Transfer: false),
-            new(3, "MonotoneBoundarySearch", 8, ModelCorrect: true, SolvedUnaided: true, MinutesToSolve: null, StatedInvariant: false, ExplainedGenerality: false, PredictedComplexity: false, Transfer: false),
+            new(2, null, "MonotoneBoundarySearch", 4, ModelCorrect: true, SolvedUnaided: true, MinutesToSolve: null, StatedInvariant: false, ExplainedGenerality: false, PredictedComplexity: false, Transfer: false),
+            new(3, null, "MonotoneBoundarySearch", 8, ModelCorrect: true, SolvedUnaided: true, MinutesToSolve: null, StatedInvariant: false, ExplainedGenerality: false, PredictedComplexity: false, Transfer: false),
         ];
 
         Assert.Equal(6.0, ProgressSummary.MeasuresOf(attempts).MedianMinutesToName.GetValueOrDefault(), precision: 10);
