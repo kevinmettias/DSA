@@ -1,4 +1,5 @@
 using DSAExperimentation.DataStructures.Associative;
+using DSAExperimentation.Domain.Computing.TextEncodings;
 
 namespace DSAExperimentation.LeetCode.Solutions.LongestNiceSubstring;
 
@@ -18,16 +19,12 @@ internal static class LongestNiceSubstringSolution
     // beside it - so anything shorter than this is answered with the empty string.
     private const int MinimumNiceSubstringLength = 2;
 
-    // The presence table the baseline rebuilds per substring, wide enough for the
-    // ASCII letters LC 1763's inputs are restricted to.
-    private const int AsciiTableSize = 128;
-
     // The textbook answer: enumerate every substring longest-useful-first by
     // tracking the best length seen, and re-derive "is this one nice" from
     // scratch each time by filling a fresh presence table and rescanning it.
     // O(n^3) overall. Deliberately written with a BCL bool[] and nothing from
-    // this repo - it is the arm the divide-and-conquer strategy below has to
-    // justify itself against.
+    // this repo but ASCII's size - it is the arm the divide-and-conquer strategy
+    // below has to justify itself against.
     public static string FindLongestNiceSubstringByBruteForceSubstrings(string text)
     {
         var best = string.Empty;
@@ -60,7 +57,8 @@ internal static class LongestNiceSubstringSolution
 
     private static bool IsNice(string text, int start, int end)
     {
-        var present = new bool[AsciiTableSize];
+        // As wide as the letters LC 1763's inputs are restricted to.
+        var present = new bool[Ascii.Count];
 
         for (var i = start; i <= end; i++)
         {

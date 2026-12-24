@@ -1,4 +1,5 @@
 using DSAExperimentation.Algorithms.Geometry;
+using DSAExperimentation.Domain.Mathematics.Algebra.Modules;
 
 namespace DSAExperimentation.Tests.Algorithms.Geometry;
 
@@ -33,7 +34,7 @@ public sealed partial class LatticeIsometriesTests
         var maps = LatticeIsometries.Between(wide, narrow).ToList();
 
         Assert.Equal(12, maps.Count);
-        Assert.All(maps, map => Assert.Equal(-1, ShortVectors.Product(narrow, map[0], map[1])));
+        Assert.All(maps, map => Assert.Equal(-1, GramMatrix.Product(narrow, map[0], map[1])));
     }
 
     [Fact]

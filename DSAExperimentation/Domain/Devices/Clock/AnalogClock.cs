@@ -1,5 +1,6 @@
 using DSAExperimentation.Domain.Mathematics.Algebra.Rings;
 using DSAExperimentation.Domain.Mathematics.Topology;
+using DSAExperimentation.Domain.Science.Time;
 
 namespace DSAExperimentation.Domain.Devices.Clock;
 
@@ -11,14 +12,9 @@ namespace DSAExperimentation.Domain.Devices.Clock;
 /// <summary>An analog clock's face: where its hands point at a minute of the half day.</summary>
 public static class AnalogClock
 {
-    /// <summary>The hours marked round the dial.</summary>
-    public const int HoursOnDial = 12;
-
-    /// <summary>The minutes the minute hand takes to go round.</summary>
-    public const int MinutesPerHour = 60;
-
-    /// <summary>The minutes after which the face shows the same again.</summary>
-    public const int MinutesOnDial = HoursOnDial * MinutesPerHour;
+    private const int HoursOnDial = 12;
+    private const long MinutesPerHour = TimeUnit.Hour.Ticks / TimeUnit.Minute.Ticks;
+    private const long MinutesOnDial = HoursOnDial * MinutesPerHour;
 
     /// <summary>Finds where the hour hand points.</summary>
     /// <param name="minute">Minutes since twelve o'clock, whole or not; a later half day shows the same.</param>

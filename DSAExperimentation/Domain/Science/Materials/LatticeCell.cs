@@ -1,4 +1,5 @@
 using System.Collections.Immutable;
+using DSAExperimentation.Domain.Mathematics.Algebra.Modules;
 
 namespace DSAExperimentation.Domain.Science.Materials;
 
@@ -9,8 +10,6 @@ namespace DSAExperimentation.Domain.Science.Materials;
 /// <summary>The cells of each lattice system, and the edges of a lattice within them.</summary>
 public static class LatticeCell
 {
-    private const int Dimensions = 3;
-
     // Primitive edges in halves of the cell's: along, half along and half back.
     private static readonly ImmutableArray<int[]> Primitive = [[2, 0, 0], [0, 2, 0], [0, 0, 2]];
     private static readonly ImmutableArray<int[]> BaseCentered = [[1, 1, 0], [-1, 1, 0], [0, 0, 2]];
@@ -68,21 +67,7 @@ public static class LatticeCell
     /// <param name="metric">The cell's metric.</param>
     /// <param name="centering">Where the cell has points.</param>
     /// <returns>Four times the products of <see cref="PrimitiveEdges"/> with one another, so that halves are whole.</returns>
-    public static long[,] FourfoldMetric(long[,] metric, LatticeCentering centering)
-    {
-        var edges = PrimitiveEdges(centering);
-        var products = new long[Dimensions, Dimensions];
-
-        for (var entry = 0; entry < products.Length * products.Length; entry++)
-        {
-            // Every pair of new edges against every pair of old ones.
-            var (pair, parts) = Math.DivRem(entry, products.Length);
-            var ((row, column), (one, other)) = (Math.DivRem(pair, Dimensions), Math.DivRem(parts, Dimensions));
-            products[row, column] += edges[row][one] * metric[one, other] * edges[column][other];
-        }
-
-        return products;
-    }
+    public static long[,] FourfoldMetric(long[,] metric, LatticeCentering centering) => GramMatrix.Of(metric, PrimitiveEdges(centering).AsSpan());
 
     private static long HalfOf(long square) =>
         long.IsEvenInteger(square) ? square / 2 : throw new ArgumentException("A hexagonal cell's a squared must be even.", nameof(square));

@@ -1,3 +1,4 @@
+using DSAExperimentation.Domain.Mathematics.Algebra.Modules;
 using DSAExperimentation.Domain.Mathematics.Category;
 
 namespace DSAExperimentation.Algorithms.Geometry;
@@ -42,7 +43,7 @@ public static class LatticeIsometries
 
         foreach (var candidate in candidates[next])
         {
-            var agrees = Enumerable.Range(0, next).All(sent => ShortVectors.Product(target, images[sent], candidate) == source[sent, next]);
+            var agrees = Enumerable.Range(0, next).All(sent => GramMatrix.Product(target, images[sent], candidate) == source[sent, next]);
 
             if (!agrees)
             {

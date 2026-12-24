@@ -50,11 +50,12 @@ public sealed partial class TwoPhaseCubeSolverTests
     }
 
     [Fact]
-    public void TrySolve_WithoutALimitWorthTheName_SolvesAnyPosition()
+    public void Solve_AScrambledPosition_TakesAtMostThirtyMoves()
     {
         var position = Scrambled(60, new Random(Seed + 1));
+        var solution = Solver.Value.Solve(position);
 
-        Assert.True(Solver.Value.TrySolve(position, TwoPhaseCubeSolver.EnoughForAny, out var solution));
+        Assert.InRange(solution.Length, 1, 30);
         Assert.Equal(Permutation.Identity(54), Played(position, solution));
     }
 

@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using DSAExperimentation.Domain.Games.TwistyPuzzles;
 using DSAExperimentation.Domain.Mathematics.Algebra.Game;
 using DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.Permutations;
@@ -24,9 +25,8 @@ namespace DSAExperimentation.Algorithms.Search.GameSearch.TwistyPuzzles;
 /// <summary>Solves the 3x3x3 cube in at most a given number of face turns, by way of a subgroup.</summary>
 public sealed class TwoPhaseCubeSolver
 {
-    /// <summary>A length no position needs more than: 12 moves for the first phase and 18 for the second.</summary>
-    public const int EnoughForAny = 30;
-
+    // No position needs more: 12 moves for the first phase and 18 for the second.
+    private const int EnoughForAny = 30;
     private const int Side = 3;
     private const int MostQuarterTurns = 3;
     private const int NoFace = -1;
@@ -65,6 +65,13 @@ public sealed class TwoPhaseCubeSolver
             new(Painted(facelet => IsMiddleEdge(facelet) ? PieceNumber(facelet) : 0), innerTurns),
             [.. _innerMoves.Select(move => (int)move.Face)]);
     }
+
+    /// <summary>Finds a solution, short but not the shortest.</summary>
+    /// <param name="position">The stickers' arrangement, a product of face turns of a RubiksCube of side 3.</param>
+    /// <returns>The moves, first to last, at most 30.</returns>
+    /// <exception cref="ArgumentException">The arrangement is not one face turns reach.</exception>
+    public FaceMove[] Solve(Permutation position) =>
+        TrySolve(position, EnoughForAny, out var solution) ? solution : throw new UnreachableException();
 
     /// <summary>Finds a solution of at most a number of moves.</summary>
     /// <param name="position">The stickers' arrangement, a product of face turns of a RubiksCube of side 3.</param>

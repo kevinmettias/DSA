@@ -1,3 +1,5 @@
+using DSAExperimentation.Domain.Mathematics.Algebra.Modules;
+
 namespace DSAExperimentation.Algorithms.Geometry;
 
 // Finds a lattice's vectors of one length (Fincke and Pohst, 1985). The lattice is given by its Gram
@@ -27,31 +29,11 @@ public static class ShortVectors
         return found;
     }
 
-    /// <summary>Multiplies two vectors of a lattice.</summary>
-    /// <param name="gram">The products of the basis vectors.</param>
-    /// <param name="left">One vector's coordinates.</param>
-    /// <param name="right">The other's.</param>
-    /// <returns>Their product.</returns>
-    public static long Product(long[,] gram, ReadOnlySpan<int> left, ReadOnlySpan<int> right)
-    {
-        var product = 0L;
-
-        for (var row = 0; row < left.Length; row++)
-        {
-            for (var column = 0; column < right.Length && left[row] != 0; column++)
-            {
-                product += left[row] * gram[row, column] * right[column];
-            }
-        }
-
-        return product;
-    }
-
     private static void Search(Target target, int[] vector, int coordinate, double left)
     {
         if (coordinate < 0)
         {
-            if (Product(target.Gram, vector, vector) == target.SquaredLength)
+            if (GramMatrix.Product(target.Gram, vector, vector) == target.SquaredLength)
             {
                 target.Found.Add([.. vector]);
             }

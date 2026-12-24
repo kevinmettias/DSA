@@ -5,7 +5,7 @@ using DSAExperimentation.Domain.Games.Hex;
 namespace DSAExperimentation.Algorithms.Search.GameSearch.Hex;
 
 /// <summary>Finds a Hex move after which the mover's sides are joined whatever the opponent does.</summary>
-/// <param name="side">The board's side, 1 to <see cref="HexCells.MaxSide"/>.</param>
+/// <param name="side">The board's side, 1 to 8.</param>
 /// <param name="mostPerPair">How many carriers to keep for a pair of points, at least 1.</param>
 public readonly struct WinByConnection(int side, int mostPerPair) : IForcedWin<HexPosition>
 {

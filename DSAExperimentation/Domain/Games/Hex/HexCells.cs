@@ -6,16 +6,15 @@ namespace DSAExperimentation.Domain.Games.Hex;
 /// <summary>Hex's cells as bit masks: neighbors and sides, on a board of at most 64 cells.</summary>
 public readonly struct HexCells
 {
-    /// <summary>The largest side whose cells fit one word.</summary>
-    public const int MaxSide = 8;
-
+    // The largest side whose cells fit one word.
+    private const int MaxSide = 8;
     private const int WordBits = 64;
 
     private readonly ulong _firstColumn;
     private readonly ulong _lastColumn;
 
     /// <summary>Initializes the masks of a board.</summary>
-    /// <param name="side">The rhombus's side, 1 to <see cref="MaxSide"/>.</param>
+    /// <param name="side">The rhombus's side, 1 to 8.</param>
     public HexCells(int side)
     {
         ArgumentOutOfRangeException.ThrowIfLessThan(side, 1);

@@ -13,7 +13,7 @@ namespace DSAExperimentation.Domain.Computing.TextEncodings;
 //
 // Only the shortest form is allowed, and no surrogate, so after some leading bytes the second byte has
 // a narrower range. A reader passes over the longest run of bytes that could have begun a character and
-// did not, as the Unicode Standard recommends (section 3.9), so what follows is still read.
+// did not, as the Unicode Standard recommends, so what follows is still read.
 /// <summary>UTF-8: one to four bytes a scalar, ASCII unchanged.</summary>
 public readonly struct Utf8 : ITextEncoding
 {

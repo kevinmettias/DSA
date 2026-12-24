@@ -8,7 +8,7 @@ namespace DSAExperimentation.Tests.Domain.Games.Hex;
 // two sides against the rows and columns they are.
 public sealed partial class HexCellsTests
 {
-    public static TheoryData<int> Sides => [.. Enumerable.Range(1, HexCells.MaxSide)];
+    public static TheoryData<int> Sides => [.. Enumerable.Range(1, 8)];
 
     [Theory]
     [MemberData(nameof(Sides))]

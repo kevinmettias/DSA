@@ -8,7 +8,7 @@ namespace DSAExperimentation.Algorithms.Search.GameSearch.Hex;
 // needs fewer is ahead. With 0 and 1 as the only costs the path is found in rounds, each adding the
 // empty cells next to what was reached and then every own stone joined to them, all of it on bit masks.
 /// <summary>Estimates a Hex position by how many fewer stones the player to move needs than the opponent.</summary>
-/// <param name="side">The board's side, 1 to <see cref="HexCells.MaxSide"/>.</param>
+/// <param name="side">The board's side, 1 to 8.</param>
 public readonly struct ConnectionLead(int side) : IStaticEvaluation<HexPosition, int>
 {
     /// <summary>What a win should be worth beside this estimate: more than any lead.</summary>
