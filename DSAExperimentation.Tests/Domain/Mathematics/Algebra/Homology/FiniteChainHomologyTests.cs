@@ -78,4 +78,23 @@ public sealed class FiniteChainHomologyTests
             _ => throw new ArgumentOutOfRangeException(nameof(degree)),
         };
     }
+
+    // d1 d2 = 1, so this is no complex, though the image of d2 has two elements, as many as the kernel of d1.
+    [Fact]
+    public void Orders_BoundariesThatDoNotComposeToZero_AreRefused()
+        => Assert.Throws<InvalidOperationException>(() => FiniteChainHomology.Orders<ModuloTwo>(new NotAComplex()));
+
+    private readonly struct NotAComplex : IChainComplex<ModuloTwo>
+    {
+        public int DegreeCount => 3;
+
+        public int RankAt(int degree) => degree == 1 ? 2 : 1;
+
+        public long[][] BoundaryAt(int degree) => degree switch
+        {
+            0 => [],
+            1 => [[1, 0]],
+            _ => [[1], [0]],
+        };
+    }
 }

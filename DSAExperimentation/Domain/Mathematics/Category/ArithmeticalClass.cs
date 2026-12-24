@@ -5,22 +5,38 @@ namespace DSAExperimentation.Domain.Mathematics.Category;
 /// <summary>The quantifier prefix kind of an arithmetical hierarchy class.</summary>
 public enum ArithmeticalKind
 {
+    /// <summary>Decidable Δ.</summary>
+    Delta,
+
     /// <summary>Existential prefix Σ.</summary>
     Sigma,
 
     /// <summary>Universal prefix Π.</summary>
     Pi,
-
-    /// <summary>Decidable Δ.</summary>
-    Delta,
 }
 
+// With no quantifier the three kinds name one class, the decidable sets, and Δ₁ is that class again (Post), so
+// all four spellings are stored as Δ₀: classes that are equal compare equal.
 /// <summary>A class of the arithmetical hierarchy with its inclusion order.</summary>
-/// <param name="Kind">The quantifier kind.</param>
-/// <param name="Level">The alternation level.</param>
-public readonly record struct ArithmeticalClass(ArithmeticalKind Kind, int Level)
-    : IPartialOrder<ArithmeticalClass>
+public readonly record struct ArithmeticalClass : IPartialOrder<ArithmeticalClass>
 {
+    /// <summary>Names a class of the hierarchy.</summary>
+    /// <param name="kind">The quantifier kind.</param>
+    /// <param name="level">The number of alternating quantifier blocks, from 0.</param>
+    public ArithmeticalClass(ArithmeticalKind kind, int level)
+    {
+        ArgumentOutOfRangeException.ThrowIfNegative(level);
+        var isDecidable = level == 0 || (level == 1 && kind == ArithmeticalKind.Delta);
+        Kind = isDecidable ? ArithmeticalKind.Delta : kind;
+        Level = isDecidable ? 0 : level;
+    }
+
+    /// <summary>The quantifier kind; Δ for the decidable class.</summary>
+    public ArithmeticalKind Kind { get; }
+
+    /// <summary>The alternation level; 0 for the decidable class.</summary>
+    public int Level { get; }
+
     /// <summary>The decidable class Δ₀.</summary>
     public static ArithmeticalClass Decidable => new(ArithmeticalKind.Delta, 0);
 

@@ -13,4 +13,11 @@ public sealed class SocialChoiceTests
         Assert.True(SocialChoice.HasCycle(SocialChoice.MajorityRelation(cyclic, 3)));
         Assert.False(SocialChoice.HasCycle(SocialChoice.MajorityRelation(unanimous, 3)));
     }
+
+    [Fact]
+    public void MajorityRelation_ABallotThatDoesNotRankEveryAlternative_IsRefused()
+    {
+        Assert.Throws<ArgumentException>(() => SocialChoice.MajorityRelation([[0], [0], [0]], 2));
+        Assert.Throws<ArgumentException>(() => SocialChoice.MajorityRelation([[0, 0]], 2));
+    }
 }

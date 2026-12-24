@@ -196,6 +196,12 @@ public sealed class ForcingPoset
     }
 }
 
+// The strong forcing relation: p ⊩ φ exactly when φ is true in every generic extension by a filter that
+// contains p. A generic filter meets every set dense below any of its members, so a statement that some
+// condition below each q <= p makes true is already true at p. The atom clause is that: p forces A when the
+// conditions lying under one that puts A in are dense below p. So is the disjunction clause, since p may
+// force A or not-A without forcing either. A negation asks that nothing below p forces the formula, and an
+// implication that nothing below p forces the left side without the right.
 /// <summary>Forcing relation p ⊩ φ over a finite forcing poset.</summary>
 public static class ForcingRelation
 {
@@ -203,7 +209,7 @@ public static class ForcingRelation
     /// <param name="formula">The formula.</param>
     /// <param name="condition">The condition p.</param>
     /// <param name="poset">The forcing poset.</param>
-    /// <param name="atomic">Atomic forcing predicates per atom name.</param>
+    /// <param name="atomic">For each atom's name, the conditions that put it in: it holds in the extension by a filter that contains one.</param>
     /// <returns>True when p forces the formula.</returns>
     public static bool Forces(
         BooleanFormula formula,
@@ -217,15 +223,56 @@ public static class ForcingRelation
 
         return formula switch
         {
-            BooleanAtom atom => atomic[atom.Name](condition),
+            BooleanAtom atom => IsDenseBelow(condition, poset, stronger => IsUnderOneThatPutsIn(atomic[atom.Name], stronger, poset)),
             BooleanNot negation => NoStrongerForces(negation.Inner, condition, poset, atomic),
             BooleanAnd conjunction => Forces(conjunction.Left, condition, poset, atomic)
                 && Forces(conjunction.Right, condition, poset, atomic),
-            BooleanOr disjunction => Forces(disjunction.Left, condition, poset, atomic)
-                || Forces(disjunction.Right, condition, poset, atomic),
+            BooleanOr disjunction => IsDenseBelow(
+                condition,
+                poset,
+                stronger => Forces(disjunction.Left, stronger, poset, atomic) || Forces(disjunction.Right, stronger, poset, atomic)),
             BooleanImply implication => ImplicationHolds(implication, condition, poset, atomic),
             _ => throw new InvalidOperationException("Unsupported forcing formula."),
         };
+    }
+
+    private static bool IsDenseBelow(int condition, ForcingPoset poset, Func<int, bool> holds)
+    {
+        for (var stronger = 0; stronger < poset.Count; stronger++)
+        {
+            if (poset.StrongerOrEqual(stronger, condition) && !SomeStrongerHolds(stronger, poset, holds))
+            {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    private static bool SomeStrongerHolds(int condition, ForcingPoset poset, Func<int, bool> holds)
+    {
+        for (var stronger = 0; stronger < poset.Count; stronger++)
+        {
+            if (poset.StrongerOrEqual(stronger, condition) && holds(stronger))
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    private static bool IsUnderOneThatPutsIn(Func<int, bool> putsIn, int condition, ForcingPoset poset)
+    {
+        for (var weaker = 0; weaker < poset.Count; weaker++)
+        {
+            if (poset.StrongerOrEqual(condition, weaker) && putsIn(weaker))
+            {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     private static bool NoStrongerForces(

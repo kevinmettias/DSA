@@ -7,9 +7,13 @@ namespace DSAExperimentation.Algorithms.Geometry;
 public sealed record LinearProgramResult(double Objective, double[] Primal, double[] Dual);
 
 // A tableau simplex solver for max c^T x subject to A x <= b, x >= 0 with b >= 0: slack columns
-// supply an initial basis, pivoting selects the first negative reduced cost and the minimum-ratio
-// leaving row, and at optimality the slack-column coefficients of the objective row are the dual
-// shadow prices, allowing the strong-duality check b^T y = c^T x and A^T y >= c directly.
+// supply an initial basis, and at optimality the slack-column coefficients of the objective row are the
+// dual shadow prices, allowing the strong-duality check b^T y = c^T x and A^T y >= c directly.
+//
+// Pivoting is Bland's: the entering column is the lowest with a negative reduced cost, and of the rows
+// tied for the least ratio the one leaving is the one whose basic column is lowest. Either choice alone
+// can bring a basis round again and never end; both together cannot. The basis is kept as it changes,
+// since a column that looks like a unit vector need not be a basic one.
 /// <summary>Tableau simplex solver returning primal and dual optima.</summary>
 public static class SimplexSolver
 {
@@ -69,6 +73,8 @@ public static class SimplexSolver
             tableau[rows][column] = -objective[column];
         }
 
+        var basis = Enumerable.Range(variables, rows).ToArray();
+
         while (true)
         {
             var entering = -1;
@@ -96,9 +102,10 @@ public static class SimplexSolver
                 {
                     var ratio = tableau[row][columns] / tableau[row][entering];
 
-                    if (ratio < bestRatio - Tolerance)
+                    if (ratio < bestRatio - Tolerance
+                        || (ratio <= bestRatio + Tolerance && basis[row] < basis[leaving]))
                     {
-                        bestRatio = ratio;
+                        bestRatio = Math.Min(ratio, bestRatio);
                         leaving = row;
                     }
                 }
@@ -110,42 +117,16 @@ public static class SimplexSolver
             }
 
             Pivot(tableau, leaving, entering, columns);
+            basis[leaving] = entering;
         }
 
         var primal = new double[variables];
-        var basis = new int[rows];
 
         for (var row = 0; row < rows; row++)
         {
-            var basic = -1;
-
-            for (var column = 0; column < columns; column++)
+            if (basis[row] < variables)
             {
-                if (Math.Abs(tableau[row][column] - 1.0) <= Tolerance)
-                {
-                    var isOtherwiseZero = true;
-
-                    for (var other = 0; other < rows; other++)
-                    {
-                        if (other != row && Math.Abs(tableau[other][column]) > Tolerance)
-                        {
-                            isOtherwiseZero = false;
-                        }
-                    }
-
-                    if (isOtherwiseZero)
-                    {
-                        basic = column;
-                        break;
-                    }
-                }
-            }
-
-            basis[row] = basic;
-
-            if (basic < variables)
-            {
-                primal[basic] = tableau[row][columns];
+                primal[basis[row]] = tableau[row][columns];
             }
         }
 

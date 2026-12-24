@@ -32,11 +32,11 @@ public static class IntervalAbstraction
         }
 
         var values = new List<int>();
-        for (var value = minimum; value <= maximum; value++)
+        for (long value = minimum; value <= maximum; value++)
         {
             if (interval.Contains(value))
             {
-                values.Add(value);
+                values.Add((int)value);
             }
         }
 

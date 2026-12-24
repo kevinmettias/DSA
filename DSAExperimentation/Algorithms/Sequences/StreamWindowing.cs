@@ -44,42 +44,32 @@ public sealed class EventTimeWatermark
     public bool IsLate(long timestamp) => _hasObserved && timestamp < _maximumTimestamp - _allowedLateness;
 }
 
+// Windows start at every multiple of the slide, below zero as well as above it, and the window that starts
+// at s holds the times s <= t < s + span. An event is therefore in the windows starting at the last multiple
+// not after it and at each earlier one still less than a span away: about span / slide of them, however far
+// from zero its timestamp is. A tumbling window is the case where the slide is the span.
 /// <summary>Tumbling, sliding and session event-time windowing.</summary>
 public static class StreamWindowing
 {
     /// <summary>Partitions events into fixed-size tumbling windows by timestamp.</summary>
     /// <param name="events">The events.</param>
     /// <param name="size">The window size.</param>
-    /// <returns>Windows keyed by their start timestamp.</returns>
+    /// <returns>Windows keyed by their start timestamp, a multiple of the size.</returns>
     public static IReadOnlyDictionary<long, IReadOnlyList<StreamEvent>> Tumbling(
         IReadOnlyList<StreamEvent> events,
         long size)
     {
         ArgumentNullException.ThrowIfNull(events);
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(size);
-        var windows = new Dictionary<long, List<StreamEvent>>();
-
-        foreach (var streamEvent in events)
-        {
-            var start = streamEvent.Timestamp / size * size;
-
-            if (!windows.TryGetValue(start, out var window))
-            {
-                window = [];
-                windows[start] = window;
-            }
-
-            window.Add(streamEvent);
-        }
-
-        return windows.ToDictionary(pair => pair.Key, pair => (IReadOnlyList<StreamEvent>)pair.Value);
+        return Sliding(events, size, size);
     }
 
     /// <summary>Builds sliding windows over a fixed span and slide.</summary>
     /// <param name="events">The events.</param>
     /// <param name="span">The window span.</param>
-    /// <param name="slide">The slide step.</param>
-    /// <returns>Window starts with events inside each window.</returns>
+    /// <param name="slide">The slide step; a step longer than the span leaves times in no window.</param>
+    /// <returns>Every window that holds an event, keyed by its start timestamp, a multiple of the slide.</returns>
+    /// <exception cref="OverflowException">An event is within a span of the smallest timestamp.</exception>
     public static IReadOnlyDictionary<long, IReadOnlyList<StreamEvent>> Sliding(
         IReadOnlyList<StreamEvent> events,
         long span,
@@ -92,20 +82,22 @@ public static class StreamWindowing
 
         foreach (var streamEvent in events)
         {
-            for (var start = 0L; start + span <= streamEvent.Timestamp + span; start += slide)
-            {
-                if (streamEvent.Timestamp >= start && streamEvent.Timestamp < start + span)
-                {
-                    if (!result.TryGetValue(start, out var window))
-                    {
-                        window = [];
-                        result[start] = window;
-                    }
+            var remainder = streamEvent.Timestamp % slide;
+            var sinceLastStart = remainder < 0 ? remainder + slide : remainder;
 
-                    window.Add(streamEvent);
+            for (var elapsed = sinceLastStart; elapsed < span; elapsed += slide)
+            {
+                var start = checked(streamEvent.Timestamp - elapsed);
+
+                if (!result.TryGetValue(start, out var window))
+                {
+                    window = [];
+                    result[start] = window;
                 }
 
-                if (start > streamEvent.Timestamp)
+                window.Add(streamEvent);
+
+                if (slide >= span - elapsed)
                 {
                     break;
                 }

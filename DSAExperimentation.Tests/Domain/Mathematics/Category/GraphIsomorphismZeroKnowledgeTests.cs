@@ -45,4 +45,18 @@ public sealed class GraphIsomorphismZeroKnowledgeTests
             new GraphIsomorphismTranscript(
                 [new GraphIsomorphismRound(Triangle, 0, [0, 1, 2])])));
     }
+
+    // A prover may answer with anything; an answer that is no permutation fails the round.
+    [Fact]
+    public void Verify_AResponseThatIsNoPermutation_IsRejected()
+    {
+        bool[][] path = [[false, true, false], [true, false, true], [false, true, false]];
+
+        foreach (var response in new int[][] { [0, 0, 1], [0, 1, 3], [0, 1, -1], [0, 1] })
+        {
+            var transcript = new GraphIsomorphismTranscript([new GraphIsomorphismRound(path, 0, response)]);
+
+            Assert.False(GraphIsomorphismZeroKnowledge.Verify(path, path, transcript));
+        }
+    }
 }

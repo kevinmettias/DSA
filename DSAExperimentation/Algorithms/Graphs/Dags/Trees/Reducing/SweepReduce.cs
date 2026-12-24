@@ -30,6 +30,12 @@ public static class SweepReduce
         EnterOnlyOrder.Admit<TVertex, TState, TAlgebra>();
 
         var stops = TAlgebra.StopsEarly;
+
+        if (stops && TAlgebra.IsDone(seed))
+        {
+            return seed;
+        }
+
         var state = TAlgebra.Enter(seed, root, 0);
 
         if (stops && TAlgebra.IsDone(state))

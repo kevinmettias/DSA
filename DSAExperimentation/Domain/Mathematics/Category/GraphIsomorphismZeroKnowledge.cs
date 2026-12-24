@@ -121,8 +121,8 @@ public static class GraphIsomorphismZeroKnowledge
     /// <summary>Verifies every round of a graph-isomorphism transcript.</summary>
     /// <param name="first">The first graph.</param>
     /// <param name="second">The second graph.</param>
-    /// <param name="transcript">The transcript.</param>
-    /// <returns>True when all rounds verify.</returns>
+    /// <param name="transcript">The transcript, as the prover sent it.</param>
+    /// <returns>True when all rounds verify; an answer of the wrong shape fails its round.</returns>
     public static bool Verify(bool[][] first, bool[][] second, GraphIsomorphismTranscript transcript)
     {
         ArgumentNullException.ThrowIfNull(transcript);
@@ -133,7 +133,10 @@ public static class GraphIsomorphismZeroKnowledge
 
         foreach (var round in transcript.Rounds)
         {
-            if (round.Challenge is not (0 or 1) || round.ChallengeGraph is null || round.Response is null)
+            if (round.Challenge is not (0 or 1)
+                || !IsGraph(round.ChallengeGraph)
+                || !IsPermutation(round.Response, round.ChallengeGraph.Length)
+                || round.ChallengeGraph.Length != first.Length)
             {
                 return false;
             }
@@ -233,7 +236,7 @@ public static class GraphIsomorphismZeroKnowledge
     private static void ValidateGraph(bool[][] graph)
     {
         ArgumentNullException.ThrowIfNull(graph);
-        if (graph.Length == 0 || graph.Any(row => row.Length != graph.Length))
+        if (!IsGraph(graph))
         {
             throw new ArgumentException("Graph must be a nonempty square adjacency matrix.", nameof(graph));
         }
@@ -242,10 +245,18 @@ public static class GraphIsomorphismZeroKnowledge
     private static void ValidatePermutation(int[] permutation, int size)
     {
         ArgumentNullException.ThrowIfNull(permutation);
-        if (permutation.Length != size || permutation.Distinct().Count() != size
-            || permutation.Any(value => value < 0 || value >= size))
+        if (!IsPermutation(permutation, size))
         {
             throw new ArgumentException("Permutation has the wrong shape.", nameof(permutation));
         }
     }
+
+    private static bool IsGraph(bool[][]? graph) =>
+        graph is { Length: > 0 } && graph.All(row => row is not null && row.Length == graph.Length);
+
+    private static bool IsPermutation(int[]? permutation, int size) =>
+        permutation is not null
+        && permutation.Length == size
+        && permutation.Distinct().Count() == size
+        && permutation.All(value => value >= 0 && value < size);
 }

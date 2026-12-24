@@ -1,3 +1,5 @@
+using System.Numerics;
+using DSAExperimentation.Domain.Mathematics.Algebra.Rings;
 using DSAExperimentation.Domain.Mathematics.Relation;
 
 namespace DSAExperimentation.Tests.Domain.Mathematics.Relation;
@@ -86,5 +88,69 @@ public sealed class IntervalTests
         }
 
         Assert.True(current.IsSubsetOf(Interval.Of(1.0, 2.1)));
+    }
+
+    // Zero times any real number is zero, however long the other interval is.
+    [Fact]
+    public void Multiply_ByAnUnboundedInterval_TakesZeroTimesItsPointsAsZero()
+    {
+        var unbounded = Interval.Of(1.0, double.PositiveInfinity);
+
+        Assert.Equal(Interval.Of(0.0, double.PositiveInfinity), Interval.Multiply(Interval.Of(0.0, 1.0), unbounded));
+        Assert.Equal(Interval.Singleton(0.0), Interval.Scale(unbounded, 0.0));
+        Assert.Equal(Interval.Of(double.NegativeInfinity, -2.0), Interval.Scale(unbounded, -2.0));
+    }
+
+    // 10^16 + 1 is not a double, so a sum rounded to the nearest one would leave the exact answer outside.
+    [Fact]
+    public void Operations_ThatRound_StillEncloseTheExactResult()
+    {
+        var sum = Interval.Add(Interval.Add(Interval.Singleton(1e16), Interval.Singleton(1.0)), Interval.Singleton(-1e16));
+
+        Assert.True(sum.Contains(1.0));
+        Assert.Equal(Interval.Singleton(3.0), Interval.Add(Interval.Singleton(1.0), Interval.Singleton(2.0)));
+        Assert.Equal(Interval.Singleton(6.0), Interval.Multiply(Interval.Singleton(2.0), Interval.Singleton(3.0)));
+
+        var random = new Random(20261224);
+
+        for (var round = 0; round < 2_000; round++)
+        {
+            var left = random.NextDouble() * Math.Pow(10.0, random.Next(-20, 20));
+            var right = (random.NextDouble() - 0.5) * Math.Pow(10.0, random.Next(-20, 20));
+
+            AssertEncloses(Exact(left) + Exact(right), Interval.Add(Interval.Singleton(left), Interval.Singleton(right)));
+            AssertEncloses(Exact(left) - Exact(right), Interval.Subtract(Interval.Singleton(left), Interval.Singleton(right)));
+            AssertEncloses(Exact(left) * Exact(right), Interval.Multiply(Interval.Singleton(left), Interval.Singleton(right)));
+            AssertEncloses(Exact(left) * Exact(right), Interval.Scale(Interval.Singleton(left), right));
+        }
+    }
+
+    // The product of two tiny numbers is below every positive double and not zero.
+    [Fact]
+    public void Multiply_BelowTheSmallestDouble_StillEnclosesTheProduct()
+    {
+        var product = Interval.Multiply(Interval.Singleton(1e-200), Interval.Singleton(1e-200));
+
+        Assert.True(product.Low >= 0.0 && product.High > 0.0);
+    }
+
+    private static void AssertEncloses(Rational exact, Interval interval)
+    {
+        Assert.True(Exact(interval.Low).CompareTo(exact) <= 0);
+        Assert.True(exact.CompareTo(Exact(interval.High)) <= 0);
+        Assert.True(interval.High <= Math.BitIncrement(interval.Low));
+    }
+
+    // Every double is an integer times a power of two, so its exact value is a fraction.
+    private static Rational Exact(double value)
+    {
+        var bits = BitConverter.DoubleToInt64Bits(value);
+        var exponent = (int)((bits >> 52) & 0x7FF);
+        var mantissa = bits & 0xFFFFFFFFFFFFF;
+        var scaled = exponent == 0 ? mantissa : mantissa | 0x10000000000000;
+        var shift = Math.Max(exponent, 1) - 1075;
+        var signed = new BigInteger(bits < 0 ? -scaled : scaled);
+
+        return shift >= 0 ? new Rational(signed << shift, 1) : new Rational(signed, BigInteger.One << -shift);
     }
 }

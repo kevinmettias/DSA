@@ -71,4 +71,13 @@ public sealed class ProgramSemanticsTests
         Assert.Equal(3, result["x"]);
         Assert.Throws<NotSupportedException>(() => HoareLogic.WeakestPrecondition(loop, post));
     }
+
+    [Fact(Timeout = 10_000)]
+    public async Task Gamma_UpToTheLargestInt_Ends()
+    {
+        var values = await Task.Run(() => IntervalAbstraction.Gamma(
+            Interval.Of(int.MaxValue - 1.0, int.MaxValue), int.MaxValue - 3, int.MaxValue));
+
+        Assert.Equal([int.MaxValue - 1, int.MaxValue], values);
+    }
 }

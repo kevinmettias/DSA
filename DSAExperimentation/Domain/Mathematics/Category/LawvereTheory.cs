@@ -197,11 +197,11 @@ public sealed class LawvereModel<TElement>
 /// <summary>Checks Lawvere equations on finite models and provides the free monoid/group witnesses.</summary>
 public static class LawvereModels
 {
-    /// <summary>Checks every equation of a theory on every assignment over a finite model.</summary>
+    /// <summary>Checks that a finite model's operations stay in its carrier and satisfy every equation of a theory.</summary>
     /// <typeparam name="TElement">The carrier element type.</typeparam>
     /// <param name="theory">The theory.</param>
     /// <param name="model">The finite model.</param>
-    /// <returns>True when all equations hold on all assignments.</returns>
+    /// <returns>True when every operation maps the carrier to itself and all equations hold on all assignments.</returns>
     public static bool Satisfies<TElement>(ILawvereTheory theory, LawvereModel<TElement> model)
     {
         ArgumentNullException.ThrowIfNull(theory);
@@ -212,11 +212,45 @@ public static class LawvereModels
             return false;
         }
 
+        var carrier = model.Domain.ToHashSet();
+
+        for (var index = 0; index < theory.Operations.Count; index++)
+        {
+            if (!StaysIn(carrier, model.Operations[index], new TElement[theory.Operations[index].Arity], 0))
+            {
+                return false;
+            }
+        }
+
         foreach (var equation in theory.Equations)
         {
             var variables = Math.Max(equation.Left.VariableCount, equation.Right.VariableCount);
             var assignment = new TElement[variables];
             if (!CheckAssignment(equation, model, assignment, 0, variables))
+            {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    private static bool StaysIn<TElement>(
+        HashSet<TElement> carrier,
+        Func<TElement[], TElement> operation,
+        TElement[] arguments,
+        int position)
+    {
+        if (position == arguments.Length)
+        {
+            return carrier.Contains(operation([.. arguments]));
+        }
+
+        foreach (var value in carrier)
+        {
+            arguments[position] = value;
+
+            if (!StaysIn(carrier, operation, arguments, position + 1))
             {
                 return false;
             }

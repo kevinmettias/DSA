@@ -98,28 +98,22 @@ public static class KripkeValidity
 
         var atoms = new List<string>();
         CollectAtoms(formula, atoms);
+        if (maximumStates * atoms.Count > 62)
+        {
+            throw new ArgumentException("The formula has too many atoms to try every valuation.", nameof(formula));
+        }
+
+        // The valuations are the outer loop: a formula refuted at all is mostly refuted by an early valuation on
+        // some frame, and the frames are few.
         for (var states = 1; states <= maximumStates; states++)
         {
-            var relations = 1 << (states * states);
-            for (var relationMask = 0; relationMask < relations; relationMask++)
+            var frames = Enumerable.Range(0, 1 << (states * states)).Select(relation => Accessibility(states, relation)).ToArray();
+            var valuationCount = 1L << (states * atoms.Count);
+            for (var valuationMask = 0L; valuationMask < valuationCount; valuationMask++)
             {
-                var accessibility = new int[states][];
-                for (var state = 0; state < states; state++)
-                {
-                    var successors = new List<int>();
-                    for (var target = 0; target < states; target++)
-                    {
-                        if ((relationMask & (1 << ((state * states) + target))) != 0)
-                        {
-                            successors.Add(target);
-                        }
-                    }
+                var valuation = valuationMask;
 
-                    accessibility[state] = [.. successors];
-                }
-
-                var valuationCount = 1 << (states * atoms.Count);
-                for (var valuationMask = 0; valuationMask < valuationCount; valuationMask++)
+                foreach (var accessibility in frames)
                 {
                     var model = new KripkeModel(
                         accessibility,
@@ -127,7 +121,7 @@ public static class KripkeValidity
                         {
                             var atomIndex = atoms.IndexOf(atom);
                             return atomIndex >= 0
-                                && ((valuationMask >> ((state * atoms.Count) + atomIndex)) & 1) != 0;
+                                && ((valuation >> ((state * atoms.Count) + atomIndex)) & 1) != 0;
                         });
                     if (!model.IsValid(formula))
                     {
@@ -139,6 +133,10 @@ public static class KripkeValidity
 
         return true;
     }
+
+    private static int[][] Accessibility(int states, int relationMask) =>
+        [.. Enumerable.Range(0, states).Select(state =>
+            Enumerable.Range(0, states).Where(target => (relationMask & (1 << ((state * states) + target))) != 0).ToArray())];
 
     private static void CollectAtoms(ModalFormula formula, List<string> atoms)
     {

@@ -47,4 +47,15 @@ public sealed class SpeciesTests
         Assert.Equal(1, cycleIndex.TermCounts["1,2"]);
         Assert.Equal(6.0, cycleIndex.Evaluate([2.0, 3.0, 4.0]), 12);
     }
+
+    // One set per size, so the coefficients are those of e^x: 1/n!, and 21! no longer fits a long.
+    [Fact]
+    public void ExponentialCoefficients_OfSets_AreInverseFactorialsPastTwentyOne()
+    {
+        var coefficients = SpeciesGeneratingFunctions.ExponentialCoefficients(Enumerable.Repeat(1, 26).ToArray());
+
+        Assert.Equal(1.0, coefficients[21] / 1.9572941063391263e-20, 12);
+        Assert.Equal(1.0, coefficients[25] / 6.4469502843844734e-26, 12);
+        Assert.Equal(Math.E, coefficients.Sum(), 12);
+    }
 }

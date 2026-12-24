@@ -4,13 +4,20 @@ namespace DSAExperimentation.Domain.Mathematics.Relation.Preference;
 public static class SocialChoice
 {
     /// <summary>Builds the pairwise majority relation over alternatives.</summary>
-    /// <param name="voters">Each voter's ranking from most to least preferred.</param>
+    /// <param name="voters">Each voter's ranking from most to least preferred, every alternative once.</param>
     /// <param name="alternativeCount">The number of alternatives.</param>
     /// <returns>Beats[a, b] is true when a is majority-preferred to b.</returns>
+    /// <exception cref="ArgumentException">A ballot leaves out an alternative, repeats one or names one there is not.</exception>
     public static bool[,] MajorityRelation(IReadOnlyList<int[]> voters, int alternativeCount)
     {
         ArgumentNullException.ThrowIfNull(voters);
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(alternativeCount);
+
+        if (voters.Any(ranking => !ranking.Order().SequenceEqual(Enumerable.Range(0, alternativeCount))))
+        {
+            throw new ArgumentException("Every ballot must rank each alternative exactly once.", nameof(voters));
+        }
+
         var beats = new bool[alternativeCount, alternativeCount];
 
         for (var first = 0; first < alternativeCount; first++)

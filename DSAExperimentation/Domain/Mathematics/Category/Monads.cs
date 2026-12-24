@@ -1,6 +1,7 @@
 namespace DSAExperimentation.Domain.Mathematics.Category;
 
-// A monoidal category extends a U3 category with a bifunctor tensor, a unit object and unitors.
+// A monoidal category extends a U3 category with a bifunctor tensor and a unit object. The tensor is strict:
+// Unit ⊗ X is X and (X ⊗ Y) ⊗ Z is X ⊗ (Y ⊗ Z) on the nose, so there are no unitors or associators to carry.
 // A Kleisli-presented monad supplies Return and Bind on a carrier; the three monad laws are
 // left identity, right identity and associativity. OptionMonad is the finite Maybe witness and
 // FiniteSetCategory is the cartesian monoidal category of finite sets and functions.
@@ -82,6 +83,31 @@ public sealed record FiniteFunction(int SourceSize, int TargetSize, Func<int, in
     /// <param name="value">A source element.</param>
     /// <returns>The image.</returns>
     public int Apply(int value) => Map(value);
+
+    /// <summary>Whether two functions have the same endpoints and the same value at every element.</summary>
+    /// <param name="other">The other function.</param>
+    /// <returns>True when the two are the same function, whichever delegates compute them.</returns>
+    public bool Equals(FiniteFunction? other) =>
+        ReferenceEquals(this, other)
+        || (other is not null
+            && SourceSize == other.SourceSize
+            && TargetSize == other.TargetSize
+            && Enumerable.Range(0, SourceSize).All(element => Apply(element) == other.Apply(element)));
+
+    /// <inheritdoc/>
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(SourceSize);
+        hash.Add(TargetSize);
+
+        for (var element = 0; element < SourceSize; element++)
+        {
+            hash.Add(Apply(element));
+        }
+
+        return hash.ToHashCode();
+    }
 }
 
 /// <summary>The cartesian monoidal category of finite sets and total functions.</summary>

@@ -57,4 +57,13 @@ public sealed class CantorNormalFormTests
             VeblenHierarchy.PhiZero(OrdinalCnF.Omega)
                 .CompareTo(OrdinalCnF.OmegaPower(OrdinalCnF.Omega)));
     }
+
+    [Fact]
+    public void Arithmetic_PastTheLargestCoefficient_IsRefused()
+    {
+        var large = OrdinalCnF.Finite(int.MaxValue);
+
+        Assert.Throws<OverflowException>(() => OrdinalCnF.Add(large, OrdinalCnF.Finite(1)));
+        Assert.Throws<OverflowException>(() => OrdinalCnF.Multiply(OrdinalCnF.Finite(65_536), OrdinalCnF.Finite(65_536)));
+    }
 }

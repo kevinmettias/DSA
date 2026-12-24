@@ -10,9 +10,10 @@ public sealed record ResolutionStep(int FirstClause, int SecondClause, int[] Res
 public static class ResolutionProof
 {
     /// <summary>Checks that every step is a valid resolution and the final clause set derives empty.</summary>
-    /// <param name="clauses">The initial clauses as signed literals.</param>
+    /// <param name="clauses">The initial clauses as signed literals: n for a variable and -n for its negation, never 0.</param>
     /// <param name="steps">The resolution steps.</param>
     /// <returns>True when the proof derives the empty clause.</returns>
+    /// <exception cref="ArgumentException">There is no clause, or a literal has no negation.</exception>
     public static bool Verify(IReadOnlyList<int[]> clauses, IReadOnlyList<ResolutionStep> steps)
     {
         ArgumentNullException.ThrowIfNull(clauses);
@@ -20,6 +21,11 @@ public static class ResolutionProof
         if (clauses.Count == 0)
         {
             throw new ArgumentException("At least one initial clause is required.", nameof(clauses));
+        }
+
+        if (clauses.Any(HasALiteralWithoutNegation) || steps.Any(step => HasALiteralWithoutNegation(step.Resolvent)))
+        {
+            throw new ArgumentException("A literal must be a nonzero number whose negative is another.");
         }
 
         var proof = clauses.Select(clause => clause.ToArray()).ToList();
@@ -58,18 +64,15 @@ public static class ResolutionProof
 
             var merged = firstSet.Where(literal => literal != pivot)
                 .Concat(secondSet.Where(literal => literal != -pivot))
-                .Distinct()
                 .ToArray();
-            if (merged.Any(literal => merged.Contains(-literal)))
-            {
-                continue;
-            }
-
             results.Add(Normalize(merged));
         }
 
         return results;
     }
+
+    private static bool HasALiteralWithoutNegation(int[] clause) =>
+        clause.Any(literal => literal is 0 or int.MinValue);
 
     private static int[] Normalize(int[] clause) =>
         clause.Distinct().Order().ToArray();

@@ -13,7 +13,9 @@ public readonly struct DepthFirstReduceOrder<TNode> : IReduceOrderStrategy<TNode
     {
         if (TAlgebra.StopsEarly)
         {
-            return DepthFirstWalk.Walk<TNode, TSuccessors, TChildren, TOrder, TOrderedChildren, TGuard, TAlgebra, TState, AlgebraStopCheck>(root, 0, seed, successors, guard);
+            return TAlgebra.IsDone(seed)
+                ? seed
+                : DepthFirstWalk.Walk<TNode, TSuccessors, TChildren, TOrder, TOrderedChildren, TGuard, TAlgebra, TState, AlgebraStopCheck>(root, 0, seed, successors, guard);
         }
 
         return DepthFirstWalk.Walk<TNode, TSuccessors, TChildren, TOrder, TOrderedChildren, TGuard, TAlgebra, TState, NoStopCheck>(root, 0, seed, successors, guard);
@@ -24,7 +26,9 @@ public readonly struct DepthFirstReduceOrder<TNode> : IReduceOrderStrategy<TNode
     {
         if (TAlgebra.StopsEarly)
         {
-            return DepthFirstWalk.WalkEach<TNode, TSuccessors, TChildren, TOrder, TOrderedChildren, TGuard, TAlgebra, TState, AlgebraStopCheck>(roots, seed, successors, guard);
+            return TAlgebra.IsDone(seed)
+                ? seed
+                : DepthFirstWalk.WalkEach<TNode, TSuccessors, TChildren, TOrder, TOrderedChildren, TGuard, TAlgebra, TState, AlgebraStopCheck>(roots, seed, successors, guard);
         }
 
         return DepthFirstWalk.WalkEach<TNode, TSuccessors, TChildren, TOrder, TOrderedChildren, TGuard, TAlgebra, TState, NoStopCheck>(roots, seed, successors, guard);

@@ -72,4 +72,15 @@ public sealed class CctWitnessesTests
         Assert.False(SavitchReachability.Reachable(chain, 3, 0));
         Assert.False(SavitchReachability.Reachable(chain, 0, 0) && !SavitchReachability.Reachable(chain, 0, 1));
     }
+
+    // Sipser-Gacs-Lautemann puts BPP in the second level of the polynomial hierarchy; Gill put NP in PP, and
+    // coNP follows because PP is closed under complement.
+    [Fact]
+    public void KnownInclusions_HoldForSipserGacsLautemannAndGill()
+    {
+        Assert.True(KnownComplexityInclusions.IsContainedIn(StandardComplexityClass.Bpp, StandardComplexityClass.PolynomialHierarchy));
+        Assert.True(KnownComplexityInclusions.IsContainedIn(StandardComplexityClass.NondeterministicPolynomialTime, StandardComplexityClass.Pp));
+        Assert.True(KnownComplexityInclusions.IsContainedIn(StandardComplexityClass.CoNondeterministicPolynomialTime, StandardComplexityClass.Pp));
+        Assert.False(KnownComplexityInclusions.IsContainedIn(StandardComplexityClass.Bqp, StandardComplexityClass.PolynomialHierarchy));
+    }
 }

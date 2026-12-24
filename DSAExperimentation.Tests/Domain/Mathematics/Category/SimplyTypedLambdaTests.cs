@@ -39,4 +39,31 @@ public sealed class SimplyTypedLambdaTests
         Assert.NotEqual("y", abstraction.Parameter);
         Assert.Equal(new Variable("y"), abstraction.Body);
     }
+
+    // (λx1.λx.x) x drops its argument, so the free x may not end up in the body and the inner function stays
+    // the identity. Renaming the bound x must not pick x1, the variable being replaced.
+    [Fact]
+    public void Step_RenamingABoundVariable_AvoidsTheVariableBeingReplaced()
+    {
+        var first = new BaseType("A");
+        var second = new BaseType("B");
+        var term = new Application(
+            new Abstraction("x1", first, new Abstraction("x", second, new Variable("x"))),
+            new Variable("x"));
+        var context = new Dictionary<string, SimpleType> { ["x"] = first };
+
+        var reduced = Assert.IsType<Abstraction>(SimplyTypedLambda.Step(term));
+
+        Assert.Equal(new Variable(reduced.Parameter), reduced.Body);
+        Assert.Equal(SimplyTypedLambda.Infer(context, term), SimplyTypedLambda.Infer(context, reduced));
+    }
+
+    // (λx.xx)(λx.xx) reduces to itself, so it has a step at every point and no normal form.
+    [Fact]
+    public void Normalize_ATermThatReducesToItself_IsNotCalledNormal()
+    {
+        var half = new Abstraction("x", new BaseType("A"), new Application(new Variable("x"), new Variable("x")));
+
+        Assert.Throws<InvalidOperationException>(() => SimplyTypedLambda.Normalize(new Application(half, half)));
+    }
 }

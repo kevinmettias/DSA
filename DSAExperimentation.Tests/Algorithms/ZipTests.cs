@@ -94,4 +94,38 @@ public sealed partial class ZipTests
 
         public static bool IsDone(string state) => state.Length >= NamesWanted;
     }
+
+    // An algebra that has its answer before the first node - a count that wants none - is entered nowhere, alone or
+    // in a pair, whatever the order: a walk would otherwise hand it the root it no longer asks for.
+    [Fact]
+    public void Reduce_ZipWithAHalfDoneAtItsSeed_GivesTheHalfWhatItGivesAlone()
+    {
+        AssertEqualAlone<DepthFirstReduceOrder<TestNode>>();
+        AssertEqualAlone<BreadthFirstReduceOrder<TestNode>>();
+
+        static void AssertEqualAlone<TOrder>()
+            where TOrder : struct, IReduceOrderStrategy<TestNode>
+        {
+            var root = TestTrees.NArySample();
+            var alone = Reduce.Tree<TestNode, TestTopology, ListChildren<TestNode>, TOrder, NoneWanted, string>(root);
+            var (count, paired) = Reduce.Tree<
+                TestNode, TestTopology, ListChildren<TestNode>, TOrder,
+                ZipReduceAlgebra<TestNode, int, string, CountNodesReduceAlgebra, NoneWanted>, (int, string)>(root);
+
+            Assert.Equal("", alone);
+            Assert.Equal(alone, paired);
+            Assert.Equal(7, count);
+        }
+    }
+
+    private readonly struct NoneWanted : IReduceAlgebra<TestNode, string>
+    {
+        public static string Seed => "";
+
+        public static bool StopsEarly => true;
+
+        public static string Enter(string state, TestNode node, int depth) => $"{state}{node.Name}";
+
+        public static bool IsDone(string state) => state.Length >= 0;
+    }
 }

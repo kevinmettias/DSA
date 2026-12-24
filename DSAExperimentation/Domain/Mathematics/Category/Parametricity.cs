@@ -1,5 +1,8 @@
 namespace DSAExperimentation.Domain.Mathematics.Category;
 
+// Preserving a relation R means that R(a, b) implies R(f(a), f(b)). A relation is the union of its pairs, and a
+// union of preserved relations is preserved, so f preserves every relation exactly when it preserves every
+// relation of one pair: size² of them instead of 2^(size²).
 /// <summary>Reynolds parametricity: a relation-preserving function on a finite type.</summary>
 public static class Parametricity
 {
@@ -11,24 +14,14 @@ public static class Parametricity
     {
         ArgumentNullException.ThrowIfNull(function);
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(size);
-        var relationCount = 1 << (size * size);
 
-        for (var mask = 0; mask < relationCount; mask++)
+        for (var first = 0; first < size; first++)
         {
-            for (var first = 0; first < size; first++)
+            for (var second = 0; second < size; second++)
             {
-                for (var second = 0; second < size; second++)
+                if ((function(first), function(second)) != (first, second))
                 {
-                    if ((mask & (1 << ((first * size) + second))) == 0)
-                    {
-                        continue;
-                    }
-
-                    var mappedPair = (function(first) * size) + function(second);
-                    if ((mask & (1 << mappedPair)) == 0)
-                    {
-                        return false;
-                    }
+                    return false;
                 }
             }
         }

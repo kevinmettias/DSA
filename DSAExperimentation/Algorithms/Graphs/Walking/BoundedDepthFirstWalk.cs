@@ -36,6 +36,11 @@ internal static class BoundedDepthFirstWalk
     {
         var stopsEarly = TStep.StopsEarly;
 
+        if (stopsEarly && TStep.IsDone(state))
+        {
+            return new BoundedRun<TState>(RunOutcome.Completed, state);
+        }
+
         if (!frames.TryPush(new WalkFrame<TVertex, TCursor>(root, 0, TCursor.Open(successors, root))))
         {
             return new BoundedRun<TState>(RunOutcome.FramesExhausted, state);

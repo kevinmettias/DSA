@@ -5,22 +5,38 @@ namespace DSAExperimentation.Domain.Mathematics.Category;
 /// <summary>The quantifier kind of a polynomial-hierarchy class.</summary>
 public enum PolynomialKind
 {
+    /// <summary>Deterministic Δ.</summary>
+    Delta,
+
     /// <summary>Existential Σ.</summary>
     Sigma,
 
     /// <summary>Universal Π.</summary>
     Pi,
-
-    /// <summary>Deterministic Δ.</summary>
-    Delta,
 }
 
+// Level 0 is P whichever kind it is asked for as, and Δ₁ is P with an oracle in P, which is P again; all four
+// spellings are stored as Δ₀, so classes that are equal compare equal.
 /// <summary>A polynomial-hierarchy class with its inclusion order.</summary>
-/// <param name="Kind">The quantifier kind.</param>
-/// <param name="Level">The alternation level; Δ₀ is P.</param>
-public readonly record struct PolynomialHierarchyClass(PolynomialKind Kind, int Level)
-    : IPartialOrder<PolynomialHierarchyClass>
+public readonly record struct PolynomialHierarchyClass : IPartialOrder<PolynomialHierarchyClass>
 {
+    /// <summary>Names a class of the hierarchy.</summary>
+    /// <param name="kind">The quantifier kind.</param>
+    /// <param name="level">The number of alternating quantifier blocks, from 0.</param>
+    public PolynomialHierarchyClass(PolynomialKind kind, int level)
+    {
+        ArgumentOutOfRangeException.ThrowIfNegative(level);
+        var isDeterministic = level == 0 || (level == 1 && kind == PolynomialKind.Delta);
+        Kind = isDeterministic ? PolynomialKind.Delta : kind;
+        Level = isDeterministic ? 0 : level;
+    }
+
+    /// <summary>The quantifier kind; Δ for P.</summary>
+    public PolynomialKind Kind { get; }
+
+    /// <summary>The alternation level; 0 for P.</summary>
+    public int Level { get; }
+
     /// <summary>P, the deterministic class Δ₀.</summary>
     public static PolynomialHierarchyClass Deterministic => new(PolynomialKind.Delta, 0);
 
@@ -94,7 +110,7 @@ public static class FptVertexCover
 public static class DescriptiveColouring
 {
     /// <summary>Searches for three unary colour relations partitioning the vertices.</summary>
-    /// <param name="adjacency">The graph adjacency matrix.</param>
+    /// <param name="adjacency">The graph adjacency matrix; an edge may be marked in either direction, and a loop leaves no colour for its vertex.</param>
     /// <returns>True when a proper three-colouring exists.</returns>
     public static bool IsThreeColorable(bool[][] adjacency)
     {
@@ -111,12 +127,17 @@ public static class DescriptiveColouring
             return true;
         }
 
+        if (adjacency[vertex][vertex])
+        {
+            return false;
+        }
+
         for (var color = 0; color < 3; color++)
         {
             var valid = true;
             for (var other = 0; other < vertex; other++)
             {
-                if (adjacency[vertex][other] && colors[other] == color)
+                if ((adjacency[vertex][other] || adjacency[other][vertex]) && colors[other] == color)
                 {
                     valid = false;
                     break;

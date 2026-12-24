@@ -25,6 +25,7 @@ public static class FiniteChainHomology
         where TModule : struct, IModulus
     {
         ArgumentNullException.ThrowIfNull(complex);
+        ThrowUnlessBoundariesCompose(complex);
 
         var degreeCount = complex.DegreeCount;
         var kernels = new BigInteger[degreeCount + 1];
@@ -42,12 +43,6 @@ public static class FiniteChainHomology
         {
             var nextRank = degree + 1 < degreeCount ? complex.RankAt(degree + 1) : 0;
             var imageSize = BigInteger.Pow(new BigInteger(TModule.Value), nextRank) / kernels[degree + 1];
-
-            if (imageSize == BigInteger.Zero || kernels[degree] % imageSize != BigInteger.Zero)
-            {
-                throw new InvalidOperationException(ChainLawViolated);
-            }
-
             orders[degree] = kernels[degree] / imageSize;
         }
 
@@ -85,6 +80,36 @@ public static class FiniteChainHomology
         }
 
         return betti;
+    }
+
+    // Every image must lie in the next kernel. Its size dividing the kernel's is not enough: two lines in a
+    // plane have the same size.
+    private static void ThrowUnlessBoundariesCompose<TModule>(IChainComplex<TModule> complex)
+        where TModule : struct, IModulus
+    {
+        for (var degree = 2; degree < complex.DegreeCount; degree++)
+        {
+            var lower = complex.BoundaryAt(degree - 1);
+            var upper = complex.BoundaryAt(degree);
+
+            for (var row = 0; row < lower.Length; row++)
+            {
+                for (var column = 0; column < complex.RankAt(degree); column++)
+                {
+                    var sum = 0L;
+
+                    for (var inner = 0; inner < upper.Length; inner++)
+                    {
+                        sum = (sum + (lower[row][inner] % TModule.Value * (upper[inner][column] % TModule.Value) % TModule.Value)) % TModule.Value;
+                    }
+
+                    if (sum != 0)
+                    {
+                        throw new InvalidOperationException(ChainLawViolated);
+                    }
+                }
+            }
+        }
     }
 
     private static BigInteger KernelSize<TModule>(IChainComplex<TModule> complex, int degree)

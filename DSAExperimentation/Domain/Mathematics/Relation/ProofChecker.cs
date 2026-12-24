@@ -21,8 +21,7 @@ public static class ProofChecker
         }
 
         var premiseConclusions = proof.Premises.Select(premise => premise.Conclusion).ToList();
-        return system.IsValidRule(proof.Rule, premiseConclusions, proof.Conclusion)
-            && (proof.Rule != "identity" || proof.Conclusion is Sequent);
+        return system.IsValidRule(proof.Rule, premiseConclusions, proof.Conclusion);
     }
 
     /// <summary>Removes every cut node, producing a cut-free proof of the same sequent.</summary>

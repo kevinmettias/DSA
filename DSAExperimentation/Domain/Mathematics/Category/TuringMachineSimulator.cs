@@ -47,12 +47,9 @@ public static class TuringMachineSimulator
 
         for (var position = leftmost; position <= rightmost; position++)
         {
-            if (tape.TryGetValue(position, out var symbol) && symbol != machine.Blank)
-            {
-                builder.Append(symbol);
-            }
+            builder.Append(tape.TryGetValue(position, out var symbol) ? symbol : machine.Blank);
         }
 
-        return new TuringMachineRun(builder.ToString(), state, machine.IsHalting(state), steps);
+        return new TuringMachineRun(builder.ToString().Trim(machine.Blank), state, machine.IsHalting(state), steps);
     }
 }

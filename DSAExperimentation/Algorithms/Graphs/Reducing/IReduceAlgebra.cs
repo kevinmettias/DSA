@@ -17,8 +17,9 @@ namespace DSAExperimentation.Algorithms.Graphs.Reducing;
 //
 // IsDone is how a reduce stops early, and it belongs to the state because the state is
 // what knows: a search that has found its target, a count that has reached k. A walk asks
-// it after each event and, once it answers true, makes no further Enter or Exit call and
-// hands the state back as it stands. It asks only when the algebra's StopsEarly says to:
+// it of the seed and after each event and, once it answers true, makes no further Enter or
+// Exit call and hands the state back as it stands: a count that wants none enters nothing,
+// alone or as half of a pair. It asks only when the algebra's StopsEarly says to:
 // every node type here is a reference type, so a walk runs as shared generic code where a
 // call to TAlgebra's static members is a runtime lookup, and asking IsDone at every node
 // measured 14% on a walk that never stops (OperationsOnTree). StopsEarly is read once per
@@ -66,7 +67,7 @@ public interface IReduceAlgebra<TNode, TState>
         => false;
 
     /// <summary>Whether the reduce has its answer, so the walk can stop before its next event.</summary>
-    /// <param name="state">The state after the event just folded in.</param>
+    /// <param name="state">The seed, or the state after the event just folded in.</param>
     /// <returns>True to end the walk with <paramref name="state"/>; the default never ends it early.</returns>
     static virtual bool IsDone(TState state)
         => false;

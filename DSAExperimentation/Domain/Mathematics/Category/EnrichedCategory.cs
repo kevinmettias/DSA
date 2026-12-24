@@ -3,8 +3,9 @@ namespace DSAExperimentation.Domain.Mathematics.Category;
 // An enriched category is U3's category with its hom-sets replaced by objects of a U42 monoidal category:
 // Hom(source,target) is an object of the enriching category, identity is a morphism from the monoidal
 // unit to Hom(a,a), and composition is a morphism Hom(middle,target) ⊗ Hom(source,middle) -> Hom(source,target).
-// The law suite checks the endpoints and associativity as morphisms in the enriching category; the
-// finite-set-enriched witness is the two-object discrete category with a two-element monoid hom.
+// The law suite checks the endpoints, both unit laws and associativity as morphisms in the enriching category,
+// whose tensor is strict here, so Unit ⊗ X is X itself; the finite-set-enriched witness is the two-object
+// discrete category with a two-element monoid hom.
 /// <summary>A category enriched over a U42 monoidal category.</summary>
 /// <typeparam name="TMonoidalCategory">The enriching monoidal category witness.</typeparam>
 /// <typeparam name="THomObject">The type of hom objects in the enriching category.</typeparam>
@@ -32,10 +33,10 @@ public interface IEnrichedCategory<TMonoidalCategory, THomObject, THomMorphism, 
     static abstract THomMorphism ComposeMorphism(TObject source, TObject middle, TObject target);
 }
 
-/// <summary>Endpoint and associativity law checks for enriched categories.</summary>
+/// <summary>Endpoint, unit and associativity law checks for enriched categories.</summary>
 public static class EnrichedCategoryLaws
 {
-    /// <summary>Checks that identity, composition and associativity are morphisms of the enriching category.</summary>
+    /// <summary>Checks the endpoints of identities and composites, that identities are neutral, and associativity.</summary>
     /// <typeparam name="TEnriched">The enriched category witness.</typeparam>
     /// <typeparam name="TMonoidalCategory">The enriching monoidal category witness.</typeparam>
     /// <typeparam name="THomObject">The hom-object type.</typeparam>
@@ -43,7 +44,7 @@ public static class EnrichedCategoryLaws
     /// <typeparam name="TObject">The enriched object type.</typeparam>
     /// <param name="objects">The finite set of objects to check.</param>
     /// <param name="morphismComparer">Optional equality for morphisms; default equality when omitted.</param>
-    /// <returns>True when all identity, endpoint and associativity laws hold.</returns>
+    /// <returns>True when all endpoint, unit and associativity laws hold.</returns>
     public static bool SatisfiesLaws<TEnriched, TMonoidalCategory, THomObject, THomMorphism, TObject>(
         IReadOnlyList<TObject> objects,
         IEqualityComparer<THomMorphism>? morphismComparer = null)
@@ -65,25 +66,10 @@ public static class EnrichedCategoryLaws
             }
         }
 
-        foreach (var source in objects)
+        if (!SatisfiesEndpoints<TEnriched, TMonoidalCategory, THomObject, THomMorphism, TObject>(objects, objectComparer)
+            || !SatisfiesUnitLaws<TEnriched, TMonoidalCategory, THomObject, THomMorphism, TObject>(objects, morphismComparer))
         {
-            foreach (var middle in objects)
-            {
-                foreach (var target in objects)
-                {
-                    var composition = TEnriched.ComposeMorphism(source, middle, target);
-                    var expectedSource = TMonoidalCategory.TensorObject(
-                        TEnriched.Hom(middle, target),
-                        TEnriched.Hom(source, middle));
-                    var expectedTarget = TEnriched.Hom(source, target);
-
-                    if (!objectComparer.Equals(TMonoidalCategory.Source(composition), expectedSource)
-                        || !objectComparer.Equals(TMonoidalCategory.Target(composition), expectedTarget))
-                    {
-                        return false;
-                    }
-                }
-            }
+            return false;
         }
 
         foreach (var source in objects)
@@ -110,6 +96,65 @@ public static class EnrichedCategoryLaws
                             return false;
                         }
                     }
+                }
+            }
+        }
+
+        return true;
+    }
+
+    private static bool SatisfiesEndpoints<TEnriched, TMonoidalCategory, THomObject, THomMorphism, TObject>(
+        IReadOnlyList<TObject> objects,
+        EqualityComparer<THomObject> objectComparer)
+        where TEnriched : struct, IEnrichedCategory<TMonoidalCategory, THomObject, THomMorphism, TObject>
+        where TMonoidalCategory : struct, IMonoidalCategory<THomObject, THomMorphism>
+    {
+        foreach (var source in objects)
+        {
+            foreach (var middle in objects)
+            {
+                foreach (var target in objects)
+                {
+                    var composition = TEnriched.ComposeMorphism(source, middle, target);
+                    var expectedSource = TMonoidalCategory.TensorObject(
+                        TEnriched.Hom(middle, target),
+                        TEnriched.Hom(source, middle));
+                    var expectedTarget = TEnriched.Hom(source, target);
+
+                    if (!objectComparer.Equals(TMonoidalCategory.Source(composition), expectedSource)
+                        || !objectComparer.Equals(TMonoidalCategory.Target(composition), expectedTarget))
+                    {
+                        return false;
+                    }
+                }
+            }
+        }
+
+        return true;
+    }
+
+    // Composing with an identity on either side is the identity of the hom object: M (j ⊗ 1) = 1 = M (1 ⊗ j).
+    private static bool SatisfiesUnitLaws<TEnriched, TMonoidalCategory, THomObject, THomMorphism, TObject>(
+        IReadOnlyList<TObject> objects,
+        IEqualityComparer<THomMorphism> morphismComparer)
+        where TEnriched : struct, IEnrichedCategory<TMonoidalCategory, THomObject, THomMorphism, TObject>
+        where TMonoidalCategory : struct, IMonoidalCategory<THomObject, THomMorphism>
+    {
+        foreach (var source in objects)
+        {
+            foreach (var target in objects)
+            {
+                var unchanged = TMonoidalCategory.Identity(TEnriched.Hom(source, target));
+                var identityAfter = TMonoidalCategory.Compose(
+                    TEnriched.ComposeMorphism(source, target, target),
+                    TMonoidalCategory.TensorMorphism(TEnriched.IdentityMorphism(target), unchanged));
+                var identityBefore = TMonoidalCategory.Compose(
+                    TEnriched.ComposeMorphism(source, source, target),
+                    TMonoidalCategory.TensorMorphism(unchanged, TEnriched.IdentityMorphism(source)));
+
+                if (!morphismComparer.Equals(identityAfter, unchanged) || !morphismComparer.Equals(identityBefore, unchanged))
+                {
+                    return false;
                 }
             }
         }

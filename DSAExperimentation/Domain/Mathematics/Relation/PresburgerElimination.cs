@@ -14,6 +14,6 @@ public static class PresburgerElimination
             return constant == 0;
         }
 
-        return constant % coefficient == 0;
+        return (long)constant % coefficient == 0;
     }
 }

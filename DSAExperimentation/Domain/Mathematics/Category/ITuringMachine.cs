@@ -32,16 +32,16 @@ public interface ITuringMachine
 }
 
 /// <summary>The result of a bounded Turing-machine simulation.</summary>
-/// <param name="Tape">The non-blank tape prefix in head-relative order.</param>
+/// <param name="Tape">The tape from its first non-blank symbol to its last; blanks between them are kept.</param>
 /// <param name="FinalState">The state at the end of the simulation.</param>
 /// <param name="Halted">Whether a halting state was reached.</param>
 /// <param name="Steps">The number of transitions executed.</param>
 public sealed record TuringMachineRun(string Tape, int FinalState, bool Halted, int Steps);
 
 // The arithmetical and analytical definability chain as a U8 partial order: decidable, recursively
-// enumerable/Σ1, higher arithmetical levels, analytical and hyperarithmetical levels are arranged by
-// increasing definability strength. This is a documented hierarchy, not a decision engine for the
-// undecidable levels.
+// enumerable/Σ1, higher arithmetical levels, the hyperarithmetical sets and the analytical levels are arranged
+// by increasing definability strength: the hyperarithmetical sets are Δ¹₁ (Kleene), the bottom of the analytical
+// hierarchy. This is a documented hierarchy, not a decision engine for the undecidable levels.
 /// <summary>Levels of the definability hierarchy ordered by strength.</summary>
 public enum DefinabilityLevel
 {
@@ -54,11 +54,11 @@ public enum DefinabilityLevel
     /// <summary>Second arithmetical level, Σ2.</summary>
     ArithmeticalTwo = 2,
 
-    /// <summary>Analytical hierarchy levels.</summary>
-    Analytical = 3,
+    /// <summary>Hyperarithmetical sets, Δ¹₁.</summary>
+    Hyperarithmetical = 3,
 
-    /// <summary>Hyperarithmetical levels.</summary>
-    Hyperarithmetical = 4,
+    /// <summary>Analytical hierarchy levels.</summary>
+    Analytical = 4,
 }
 
 /// <summary>The U8 partial order on definability levels.</summary>

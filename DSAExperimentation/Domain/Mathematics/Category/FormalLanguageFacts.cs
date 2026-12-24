@@ -12,16 +12,20 @@ public static class FormalLanguageFacts
 
     /// <summary>
     /// Tests the pumping property for a finite word and pumping length: the word splits into xyz with y nonempty and
-    /// xy no longer than the pumping length, such that xyⁱz is in the language for every i from 0 to 4.
+    /// xy no longer than the pumping length, such that xyⁱz is in the language for every i up to a bound, as in
+    /// <see cref="ContextFreePumpingLemma"/>.
     /// </summary>
     /// <param name="language">The language membership predicate.</param>
     /// <param name="word">The word to pump.</param>
     /// <param name="pumpingLength">The pumping length p.</param>
+    /// <param name="maximumRepetitions">The largest i tried; one more than the word's length when omitted.</param>
     /// <returns>True when some split xyz satisfies the pumping condition.</returns>
-    public static bool IsPumpable(Func<string, bool> language, string word, int pumpingLength)
+    public static bool IsPumpable(Func<string, bool> language, string word, int pumpingLength, int? maximumRepetitions = null)
     {
         ArgumentNullException.ThrowIfNull(language);
         ArgumentNullException.ThrowIfNull(word);
+        var lastRepetition = maximumRepetitions ?? word.Length + 1;
+        ArgumentOutOfRangeException.ThrowIfNegative(lastRepetition, nameof(maximumRepetitions));
         if (word.Length < pumpingLength)
         {
             return false;
@@ -36,7 +40,7 @@ public static class FormalLanguageFacts
                 var suffix = word[(split + yLength)..];
                 var pumped = true;
 
-                for (var repetition = 0; repetition <= 4 && pumped; repetition++)
+                for (var repetition = 0; repetition <= lastRepetition && pumped; repetition++)
                 {
                     var candidate = prefix + string.Concat(Enumerable.Repeat(middle, repetition)) + suffix;
                     pumped = language(candidate);

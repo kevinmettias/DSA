@@ -79,8 +79,7 @@ public static class SimplyTypedLambda
         ArgumentNullException.ThrowIfNull(term);
         for (var step = 0; step < maximumSteps; step++)
         {
-            var next = Step(term);
-            if (next == term)
+            if (!TryStep(term, out var next))
             {
                 return term;
             }
@@ -97,19 +96,30 @@ public static class SimplyTypedLambda
     public static LambdaTerm Step(LambdaTerm term)
     {
         ArgumentNullException.ThrowIfNull(term);
+        return TryStep(term, out var reduced) ? reduced : term;
+    }
 
-        return term switch
+    // Whether there was a redex, not whether the term changed: (λx.xx)(λx.xx) reduces to itself.
+    private static bool TryStep(LambdaTerm term, out LambdaTerm reduced)
+    {
+        switch (term)
         {
-            Application(Abstraction abstraction, var argument) =>
-                Substitute(abstraction.Body, abstraction.Parameter, argument),
-            Application(var function, var argument) =>
-                Step(function) is { } reducedFunction && reducedFunction != function
-                    ? new Application(reducedFunction, argument)
-                    : new Application(function, Step(argument)),
-            Abstraction(var parameter, var type, var body) =>
-                new Abstraction(parameter, type, Step(body)),
-            _ => term,
-        };
+            case Application(Abstraction abstraction, var argument):
+                reduced = Substitute(abstraction.Body, abstraction.Parameter, argument);
+                return true;
+            case Application(var function, var argument) when TryStep(function, out var reducedFunction):
+                reduced = new Application(reducedFunction, argument);
+                return true;
+            case Application(var function, var argument) when TryStep(argument, out var reducedArgument):
+                reduced = new Application(function, reducedArgument);
+                return true;
+            case Abstraction(var parameter, var type, var body) when TryStep(body, out var reducedBody):
+                reduced = new Abstraction(parameter, type, reducedBody);
+                return true;
+            default:
+                reduced = term;
+                return false;
+        }
     }
 
     private static LambdaTerm Substitute(LambdaTerm term, string name, LambdaTerm replacement)
@@ -131,11 +141,13 @@ public static class SimplyTypedLambda
         };
     }
 
+    // The new name may not be the variable being replaced either: the body's own occurrences would then be
+    // replaced with it.
     private static LambdaTerm RenameAndSubstitute(
         string parameter, SimpleType type, LambdaTerm body, string name, LambdaTerm replacement)
     {
         var replacementFree = FreeVariables(replacement);
-        var taken = replacementFree.Concat(FreeVariables(body)).Append(parameter);
+        var taken = replacementFree.Concat(FreeVariables(body)).Append(parameter).Append(name);
         var fresh = Fresh(parameter, taken);
         var renamed = Substitute(body, parameter, new Variable(fresh));
         return new Abstraction(fresh, type, Substitute(renamed, name, replacement));

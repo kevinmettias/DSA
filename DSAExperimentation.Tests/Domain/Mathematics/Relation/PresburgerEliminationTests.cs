@@ -13,4 +13,8 @@ public sealed class PresburgerEliminationTests
         Assert.True(PresburgerElimination.ExistsSolution(0, 0));
         Assert.False(PresburgerElimination.ExistsSolution(0, 1));
     }
+
+    [Fact]
+    public void ExistsSolution_ForMinusOneAndTheSmallestInt_IsTrue()
+        => Assert.True(PresburgerElimination.ExistsSolution(-1, int.MinValue));
 }

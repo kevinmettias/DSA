@@ -83,7 +83,7 @@ public sealed class OrdinalCnF : IComparable<OrdinalCnF>
         if (leftIndex < left._terms.Length
             && left._terms[leftIndex].Exponent.CompareTo(leadingExponent) == 0)
         {
-            coefficient += left._terms[leftIndex].Coefficient;
+            coefficient = checked(coefficient + left._terms[leftIndex].Coefficient);
         }
 
         result.Add(new OrdinalTerm(leadingExponent, coefficient));

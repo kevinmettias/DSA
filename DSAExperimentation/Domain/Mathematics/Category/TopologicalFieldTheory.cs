@@ -4,18 +4,13 @@ using DSAExperimentation.Domain.Mathematics.Algebra.Modulus;
 namespace DSAExperimentation.Domain.Mathematics.Category;
 
 // A topological field theory is a symmetric monoidal functor from a cobordism category to vector
-// spaces; the finite computable witness is a 0+1-dimensional cobordism category (natural-number
-// boundaries plus closed circles) mapped to finite-dimensional F_p vector spaces (U1 arithmetic,
-// U42's monoidal content). The functor sends n boundary points to the dimension 2^n state space;
-// a cobordism with no closed circle acts as the identity and one with a circle acts as the zero
-// linear map, both compatible with composition and tensor product.
-/// <summary>A cobordism from a source boundary with closed circles to a target boundary.</summary>
-/// <param name="SourceBoundary">The number of source boundary components.</param>
-/// <param name="TargetBoundary">The number of target boundary components.</param>
-/// <param name="ClosedCircles">The number of closed circle components.</param>
-public readonly record struct CobordismMorphism(int SourceBoundary, int TargetBoundary, int ClosedCircles);
-
-/// <summary>The monoidal category of one-dimensional cobordisms: boundaries add under tensor, circles add.</summary>
+// spaces; the finite computable witness is the unoriented 0+1-dimensional one, whose cobordisms are arcs and
+// circles, mapped to finite-dimensional F_p vector spaces (U1 arithmetic, U42's monoidal content). Such a
+// theory is a space V with a symmetric nondegenerate pairing: a point is V, an arc read as two points coming
+// in is the pairing, and read as two points going out is its inverse. Here V is F_p^2 with the dot product, so
+// n points have the 2^n-dimensional state space V ⊗ ... ⊗ V, an arc makes its two ends agree, and a circle,
+// the pairing after its inverse, multiplies by the dimension of V.
+/// <summary>The monoidal category of one-dimensional cobordisms: gluing composes and disjoint union is the tensor.</summary>
 public readonly struct FiniteCobordismCategory : IMonoidalCategory<int, CobordismMorphism>
 {
     /// <inheritdoc/>
@@ -28,28 +23,24 @@ public readonly struct FiniteCobordismCategory : IMonoidalCategory<int, Cobordis
     public static int Target(CobordismMorphism morphism) => morphism.TargetBoundary;
 
     /// <inheritdoc/>
-    public static CobordismMorphism Identity(int value) => new(value, value, 0);
+    public static CobordismMorphism Identity(int value) => CobordismMorphism.Identity(value);
 
     /// <inheritdoc/>
     public static CobordismMorphism Compose(CobordismMorphism after, CobordismMorphism before)
     {
-        if (before.TargetBoundary != after.SourceBoundary)
-        {
-            throw new ArgumentException("Cobordism boundaries are not composable.");
-        }
-
-        return new(before.SourceBoundary, after.TargetBoundary, before.ClosedCircles + after.ClosedCircles);
+        ArgumentNullException.ThrowIfNull(before);
+        return before.Then(after);
     }
 
     /// <inheritdoc/>
     public static int TensorObject(int left, int right) => left + right;
 
     /// <inheritdoc/>
-    public static CobordismMorphism TensorMorphism(CobordismMorphism left, CobordismMorphism right) =>
-        new(
-            left.SourceBoundary + right.SourceBoundary,
-            left.TargetBoundary + right.TargetBoundary,
-            left.ClosedCircles + right.ClosedCircles);
+    public static CobordismMorphism TensorMorphism(CobordismMorphism left, CobordismMorphism right)
+    {
+        ArgumentNullException.ThrowIfNull(left);
+        return left.Beside(right);
+    }
 }
 
 /// <summary>A finite matrix over the prime field, with target rows and source columns.</summary>
@@ -349,21 +340,39 @@ public readonly struct CobordismVectorTqft<TModulus>
         return 1 << value;
     }
 
+    // A basis vector of V ⊗ ... ⊗ V is a bit for each point, the first point's the most significant, as the
+    // tensor of two matrices orders its rows and columns.
     /// <inheritdoc/>
     public static FiniteFieldMatrix MapMorphism(CobordismMorphism value)
     {
-        if (value.SourceBoundary != value.TargetBoundary)
+        ArgumentNullException.ThrowIfNull(value);
+        var points = value.SourceBoundary + value.TargetBoundary;
+        ArgumentOutOfRangeException.ThrowIfGreaterThan(points, 24, nameof(value));
+        var rows = MapObject(value.TargetBoundary);
+        var columns = MapObject(value.SourceBoundary);
+        var entries = new long[rows * columns];
+        var circles = PrimeField<TModulus>.One;
+
+        for (var circle = 0; circle < value.ClosedCircles; circle++)
         {
-            throw new ArgumentException("The finite vector TQFT maps square-boundary cobordisms.", nameof(value));
+            circles = PrimeField<TModulus>.Combine(circles, circles);
         }
 
-        var size = MapObject(value.SourceBoundary);
-
-        if (value.ClosedCircles == 0)
+        for (var row = 0; row < rows; row++)
         {
-            return FiniteFieldVectorCategory<TModulus>.Identity(size);
+            for (var column = 0; column < columns; column++)
+            {
+                var states = ((long)column << value.TargetBoundary) | (long)row;
+
+                if (Enumerable.Range(0, points).All(point => StateAt(states, point) == StateAt(states, value.Partners[point])))
+                {
+                    entries[(row * columns) + column] = circles;
+                }
+            }
         }
 
-        return new FiniteFieldMatrix(size, size, new long[size * size]);
+        return new FiniteFieldMatrix(rows, columns, entries);
+
+        long StateAt(long states, int point) => (states >> (points - 1 - point)) & 1;
     }
 }

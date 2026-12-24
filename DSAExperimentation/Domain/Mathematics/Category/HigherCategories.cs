@@ -1,7 +1,7 @@
 namespace DSAExperimentation.Domain.Mathematics.Category;
 
 // Higher-dimensional algebra in the dimension-up direction: a bicategory weakens U3's strict
-// composition only up to coherent associator and unitor 2-cells (the pentagonator coherence is
+// composition only up to coherent associator and unitor 2-cells (the pentagon and the triangle are
 // checked by BicategoryLaws); a double category has horizontal and vertical 1-morphisms plus
 // 2-cells commuting squares. MonoidalCategoryAsBicategory composes U42: a monoidal category is a
 // one-object bicategory with 1-morphisms its objects and 2-cells its morphisms. The non-strict
@@ -81,14 +81,14 @@ public interface IBicategory<TObject, TOneMorphism, TTwoCell>
 /// <summary>Coherence law checks for bicategories.</summary>
 public static class BicategoryLaws
 {
-    /// <summary>Checks associator and unitor endpoints plus the pentagonator coherence.</summary>
+    /// <summary>Checks associator and unitor endpoints, the triangle and the pentagon on every path the samples form.</summary>
     /// <typeparam name="TBicategory">The bicategory witness.</typeparam>
     /// <typeparam name="TObject">The object type.</typeparam>
     /// <typeparam name="TOneMorphism">The 1-morphism type.</typeparam>
     /// <typeparam name="TTwoCell">The 2-cell type.</typeparam>
-    /// <param name="oneMorphisms">Sample 1-morphisms closed under needed composites.</param>
+    /// <param name="oneMorphisms">Sample 1-morphisms; two are composed only where one ends at the object the other starts from.</param>
     /// <param name="comparer">Optional 2-cell equality; default equality when omitted.</param>
-    /// <returns>True when the endpoints and pentagonator hold.</returns>
+    /// <returns>True when the endpoints, the triangle and the pentagon hold.</returns>
     public static bool SatisfiesLaws<TBicategory, TObject, TOneMorphism, TTwoCell>(
         IReadOnlyList<TOneMorphism> oneMorphisms,
         IEqualityComparer<TTwoCell>? comparer = null)
@@ -97,6 +97,7 @@ public static class BicategoryLaws
         ArgumentNullException.ThrowIfNull(oneMorphisms);
         comparer ??= EqualityComparer<TTwoCell>.Default;
         var oneComparer = EqualityComparer<TOneMorphism>.Default;
+        var after = oneMorphisms.Select(first => oneMorphisms.Where(second => Follows(second, first)).ToArray()).ToArray();
 
         foreach (var f in oneMorphisms)
         {
@@ -117,11 +118,18 @@ public static class BicategoryLaws
             }
         }
 
-        foreach (var f in oneMorphisms)
+        for (var index = 0; index < oneMorphisms.Count; index++)
         {
-            foreach (var g in oneMorphisms)
+            var f = oneMorphisms[index];
+
+            foreach (var g in after[index])
             {
-                foreach (var h in oneMorphisms)
+                if (!SatisfiesTriangle(f, g))
+                {
+                    return false;
+                }
+
+                foreach (var h in oneMorphisms.Where(next => Follows(next, g)))
                 {
                     var associator = TBicategory.Associator(f, g, h);
 
@@ -138,13 +146,15 @@ public static class BicategoryLaws
             }
         }
 
-        foreach (var a in oneMorphisms)
+        for (var index = 0; index < oneMorphisms.Count; index++)
         {
-            foreach (var b in oneMorphisms)
+            var a = oneMorphisms[index];
+
+            foreach (var b in after[index])
             {
-                foreach (var c in oneMorphisms)
+                foreach (var c in oneMorphisms.Where(next => Follows(next, b)))
                 {
-                    foreach (var d in oneMorphisms)
+                    foreach (var d in oneMorphisms.Where(next => Follows(next, c)))
                     {
                         var move1 = TBicategory.HorizontalCompose(
                             TBicategory.Associator(b, c, d),
@@ -171,6 +181,21 @@ public static class BicategoryLaws
         }
 
         return true;
+
+        static bool Follows(TOneMorphism second, TOneMorphism first) =>
+            EqualityComparer<TObject>.Default.Equals(TBicategory.OneSource(second), TBicategory.OneTarget(first));
+
+        // (g ∘ I) ∘ f reaches g ∘ f by the right unitor of g, or by the associator and then the left unitor of f.
+        bool SatisfiesTriangle(TOneMorphism f, TOneMorphism g)
+        {
+            var identity = TBicategory.OneIdentity(TBicategory.OneTarget(f));
+            var around = TBicategory.VerticalCompose(
+                TBicategory.HorizontalCompose(TBicategory.TwoIdentity(g), TBicategory.LeftUnitor(f)),
+                TBicategory.Associator(f, identity, g));
+            var direct = TBicategory.HorizontalCompose(TBicategory.RightUnitor(g), TBicategory.TwoIdentity(f));
+
+            return comparer.Equals(around, direct);
+        }
     }
 }
 
@@ -478,23 +503,7 @@ public readonly struct FiniteFunctionDoubleCategory : IDoubleCategory<int, Finit
     /// <param name="left">The first function.</param>
     /// <param name="right">The second function.</param>
     /// <returns>True when both functions have the same endpoints and values.</returns>
-    public static bool SameFunction(FiniteFunction left, FiniteFunction right)
-    {
-        if (left.SourceSize != right.SourceSize || left.TargetSize != right.TargetSize)
-        {
-            return false;
-        }
-
-        for (var element = 0; element < left.SourceSize; element++)
-        {
-            if (left.Apply(element) != right.Apply(element))
-            {
-                return false;
-            }
-        }
-
-        return true;
-    }
+    public static bool SameFunction(FiniteFunction left, FiniteFunction right) => left.Equals(right);
 
     /// <summary>Compares two squares by their four boundary functions.</summary>
     /// <param name="left">The first square.</param>

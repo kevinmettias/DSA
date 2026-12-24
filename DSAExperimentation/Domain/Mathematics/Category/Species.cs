@@ -143,7 +143,7 @@ public static class SpeciesGeneratingFunctions
     {
         ArgumentNullException.ThrowIfNull(labeledCounts);
         var coefficients = new double[labeledCounts.Count];
-        var factorial = 1L;
+        var factorial = 1.0;
 
         for (var degree = 0; degree < labeledCounts.Count; degree++)
         {
@@ -152,7 +152,7 @@ public static class SpeciesGeneratingFunctions
                 factorial *= degree;
             }
 
-            coefficients[degree] = (double)labeledCounts[degree] / factorial;
+            coefficients[degree] = labeledCounts[degree] / factorial;
         }
 
         return coefficients;

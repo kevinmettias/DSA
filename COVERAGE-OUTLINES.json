@@ -159,7 +159,7 @@
           "id": "substructural_modal_and_agm",
           "topic": "Substructural, modal and belief-revision logics",
           "status": "witnessed",
-          "notes": "Each logic is evaluated on finite models. Belief revision is one ranking operator, and the modal logics have no proof systems.",
+          "notes": "Each logic is evaluated on finite models. Belief revision is one ranking operator, and of the modal logics only provability logic has a proof search.",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Category/StructuralRules.cs",
             "DSAExperimentation/Domain/Mathematics/Relation/Provability/GlDecision.cs",
@@ -3052,11 +3052,11 @@
           "status": "witnessed",
           "notes": "A search for a sure loss among whole-number stakes up to a bound; a loss that needs other stakes is missed.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Relation/DutchBook.cs"
+            "DSAExperimentation/Domain/Mathematics/Measure/DutchBook.cs"
           ],
           "symbol": "DutchBook",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Relation/DutchBookTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Measure/DutchBookTests.cs"
           ],
           "testSymbol": "DutchBookTests"
         },

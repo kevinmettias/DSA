@@ -2545,13 +2545,13 @@
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Relation/AgmBeliefRevision.cs",
             "DSAExperimentation/Domain/Mathematics/Relation/AumannAgreement.cs",
-            "DSAExperimentation/Domain/Mathematics/Relation/DutchBook.cs"
+            "DSAExperimentation/Domain/Mathematics/Measure/DutchBook.cs"
           ],
           "symbol": "AgmBeliefRevision",
           "tests": [
             "DSAExperimentation.Tests/Domain/Mathematics/Relation/AgmAndPresburgerTests.cs",
             "DSAExperimentation.Tests/Domain/Mathematics/Relation/AumannAgreementTests.cs",
-            "DSAExperimentation.Tests/Domain/Mathematics/Relation/DutchBookTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Measure/DutchBookTests.cs"
           ],
           "testSymbol": "AgmAndPresburgerTests"
         }

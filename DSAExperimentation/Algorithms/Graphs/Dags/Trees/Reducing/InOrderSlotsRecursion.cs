@@ -30,7 +30,9 @@ internal static class InOrderSlotsRecursion<TVertex, TSlots>
 
         if (TAlgebra.StopsEarly)
         {
-            return Visit<TSource, TGuard, TAlgebra, TState, AlgebraStopCheck>(root, 0, seed, source, guard);
+            return TAlgebra.IsDone(seed)
+                ? seed
+                : Visit<TSource, TGuard, TAlgebra, TState, AlgebraStopCheck>(root, 0, seed, source, guard);
         }
 
         return Visit<TSource, TGuard, TAlgebra, TState, NoStopCheck>(root, 0, seed, source, guard);
@@ -46,7 +48,9 @@ internal static class InOrderSlotsRecursion<TVertex, TSlots>
 
         if (TAlgebra.StopsEarly)
         {
-            return VisitEach<TSource, TGuard, TAlgebra, TState, AlgebraStopCheck>(roots, seed, source, guard);
+            return TAlgebra.IsDone(seed)
+                ? seed
+                : VisitEach<TSource, TGuard, TAlgebra, TState, AlgebraStopCheck>(roots, seed, source, guard);
         }
 
         return VisitEach<TSource, TGuard, TAlgebra, TState, NoStopCheck>(roots, seed, source, guard);

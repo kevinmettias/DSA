@@ -1,3 +1,5 @@
+using System.Numerics;
+
 namespace DSAExperimentation.Domain.Mathematics.Category;
 
 /// <summary>Finite counting and algebraic-complexity witnesses: #SAT, permanent and determinant.</summary>
@@ -68,6 +70,7 @@ public static class CountingComplexity
     /// <summary>The permanent of a square integer matrix by permutation expansion.</summary>
     /// <param name="matrix">The square matrix of size at most eight.</param>
     /// <returns>The permanent.</returns>
+    /// <exception cref="OverflowException">The permanent, or a partial sum of it, does not fit a long.</exception>
     public static long Permanent(IReadOnlyList<int[]> matrix)
     {
         ArgumentNullException.ThrowIfNull(matrix);
@@ -81,9 +84,12 @@ public static class CountingComplexity
         return PermanentSearch(matrix, 0, columns);
     }
 
+    // Bareiss divides exactly, but it multiplies two minors before it does, so the products are longer than any
+    // determinant they lead to; they are kept in full and only the answer has to fit.
     /// <summary>The determinant of a square integer matrix by the fraction-free Bareiss algorithm.</summary>
     /// <param name="matrix">The square matrix of size at most eight.</param>
     /// <returns>The determinant.</returns>
+    /// <exception cref="OverflowException">The determinant does not fit a long.</exception>
     public static long Determinant(IReadOnlyList<int[]> matrix)
     {
         ArgumentNullException.ThrowIfNull(matrix);
@@ -93,9 +99,9 @@ public static class CountingComplexity
             throw new ArgumentException("Matrix must be nonempty, square and at most 8x8.", nameof(matrix));
         }
 
-        var values = matrix.Select(row => row.Select(value => (long)value).ToArray()).ToArray();
-        long sign = 1;
-        long previousPivot = 1;
+        var values = matrix.Select(row => row.Select(value => (BigInteger)value).ToArray()).ToArray();
+        var sign = 1;
+        var previousPivot = BigInteger.One;
         for (var pivot = 0; pivot < size - 1; pivot++)
         {
             if (values[pivot][pivot] == 0)
@@ -133,7 +139,7 @@ public static class CountingComplexity
             previousPivot = pivotValue;
         }
 
-        return sign * values[size - 1][size - 1];
+        return checked((long)(sign * values[size - 1][size - 1]));
     }
 
     private static long PermanentSearch(IReadOnlyList<int[]> matrix, int row, bool[] columns)
@@ -152,7 +158,7 @@ public static class CountingComplexity
             }
 
             columns[column] = true;
-            total += matrix[row][column] * PermanentSearch(matrix, row + 1, columns);
+            total = checked(total + (matrix[row][column] * PermanentSearch(matrix, row + 1, columns)));
             columns[column] = false;
         }
 

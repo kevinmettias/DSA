@@ -62,8 +62,6 @@ public sealed class U55UpToHomotopyTests
         Assert.Equal(bimodule.LeftAct(left, vector), bimodule.RightAct(bimodule.LeftAct(left, vector), 1));
         Assert.Equal(new long[] { 1, 0 }, bimodule.RightAct(vector, 1));
 
-        Assert.Equal(2, MoritaEquivalence.TensorWithBimoduleDimension(1));
-        Assert.Equal(1, MoritaEquivalence.HomInverseDimension(2));
         Assert.True(MoritaEquivalence.EquivalentModuleCategoriesOnSmallExample<Field2>());
     }
 
@@ -72,13 +70,15 @@ public sealed class U55UpToHomotopyTests
     {
         CobordismMorphism[] morphisms =
         [
-            new(0, 0, 0),
-            new(1, 1, 0),
-            new(2, 2, 0),
-            new(0, 0, 1),
-            new(1, 1, 1),
-            new(2, 2, 1),
-            new(1, 1, 2),
+            CobordismMorphism.Identity(0),
+            CobordismMorphism.Identity(1),
+            CobordismMorphism.Identity(2),
+            CobordismMorphism.Circle,
+            CobordismMorphism.Cap,
+            CobordismMorphism.Cup,
+            CobordismMorphism.Swap,
+            CobordismMorphism.Cap.Then(CobordismMorphism.Cup),
+            CobordismMorphism.Identity(1).Beside(CobordismMorphism.Circle),
         ];
 
         Assert.True(MonoidalFunctorLaws.Satisfies<
@@ -91,9 +91,8 @@ public sealed class U55UpToHomotopyTests
             FiniteFieldVectorCategory<Field2>>([0, 1, 2], morphisms));
 
         Assert.Equal(4, CobordismVectorTqft<Field2>.MapObject(2));
-        var loop = CobordismVectorTqft<Field2>.MapMorphism(new(1, 1, 1));
-        Assert.Equal(2, loop.Rows);
-        Assert.Equal(0L, loop[0, 0]);
+        Assert.Equal(0L, CobordismVectorTqft<Field2>.MapMorphism(CobordismMorphism.Circle)[0, 0]);
+        Assert.Equal(2L, CobordismVectorTqft<Field3>.MapMorphism(CobordismMorphism.Circle)[0, 0]);
     }
 
     private readonly struct Field2 : IPrimeModulus

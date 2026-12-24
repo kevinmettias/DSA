@@ -104,4 +104,35 @@ public sealed class ComputabilityLawTests
     {
         public static int Apply(int value) => Math.Min(3, value + 1);
     }
+
+    // The hyperarithmetical sets are the level Delta-1-1 (Kleene), the bottom of the analytical hierarchy.
+    [Fact]
+    public void DefinabilityOrder_PutsTheHyperarithmeticalSetsBelowTheAnalyticalOnes()
+    {
+        Assert.True(DefinabilityOrder.LessThanOrEqual(DefinabilityLevel.Hyperarithmetical, DefinabilityLevel.Analytical));
+        Assert.False(DefinabilityOrder.LessThanOrEqual(DefinabilityLevel.Analytical, DefinabilityLevel.Hyperarithmetical));
+        Assert.True(DefinabilityOrder.LessThanOrEqual(DefinabilityLevel.ArithmeticalTwo, DefinabilityLevel.Hyperarithmetical));
+    }
+
+    // Only the blanks outside the written part belong to the empty tape; one between two symbols is written on it.
+    [Fact]
+    public void Run_ATapeWithABlankInside_KeepsIt()
+    {
+        var run = TuringMachineSimulator.Run(new HaltedMachine(), "_a_b_", 10);
+
+        Assert.True(run.Halted);
+        Assert.Equal("a_b", run.Tape);
+        Assert.Equal(0, run.Steps);
+    }
+
+    private sealed class HaltedMachine : ITuringMachine
+    {
+        public char Blank => '_';
+
+        public int StartState => 0;
+
+        public bool IsHalting(int state) => true;
+
+        public TuringTransition Transition(int state, char symbol) => throw new InvalidOperationException("The machine has halted.");
+    }
 }

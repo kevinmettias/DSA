@@ -44,4 +44,21 @@ public sealed class KripkeSemanticsTests
         Assert.False(KripkeValidity.IsValidOnAllSmallFrames(
             new ModalImplies(new ModalBox(p), p), 1));
     }
+
+    // A frame with two successors where p differs refutes the first conjunct; the others are tautologies that
+    // only add atoms, and with 16 of them the valuations no longer fit an int.
+    [Fact]
+    public void IsValidOnAllSmallFrames_WithSixteenAtoms_StillFindsTheCountermodel()
+    {
+        var first = new ModalAtom("p0");
+        ModalFormula formula = new ModalImplies(new ModalDiamond(first), new ModalBox(first));
+
+        for (var index = 1; index < 16; index++)
+        {
+            var atom = new ModalAtom($"p{index}");
+            formula = new ModalAnd(formula, new ModalImplies(atom, atom));
+        }
+
+        Assert.False(KripkeValidity.IsValidOnAllSmallFrames(formula));
+    }
 }

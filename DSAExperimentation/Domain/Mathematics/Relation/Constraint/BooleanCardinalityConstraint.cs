@@ -37,8 +37,35 @@ public readonly struct BooleanCardinalityConstraint
     /// <summary>Gets the most of the members that may be true.</summary>
     public int Upper { get; }
 
+    // The counts an assignment can reach are the subset sums of how often each variable is listed: every count up
+    // to the members' number when none repeats, and only 0 and 2 for one variable listed twice.
     /// <summary>Gets whether some assignment of the members meets the bounds.</summary>
-    public bool IsSatisfiable => Lower <= Upper && Lower <= Members.Length && Upper >= 0;
+    public bool IsSatisfiable
+    {
+        get
+        {
+            var reachable = new bool[Members.Length + 1];
+            reachable[0] = true;
+
+            foreach (var multiplicity in _members.CountBy(member => member).Select(pair => pair.Value))
+            {
+                for (var count = Members.Length; count >= multiplicity; count--)
+                {
+                    reachable[count] |= reachable[count - multiplicity];
+                }
+            }
+
+            for (var count = Math.Max(Lower, 0); count <= Math.Min(Upper, Members.Length); count++)
+            {
+                if (reachable[count])
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+    }
 
     /// <summary>The constraint that exactly a number of the members are true.</summary>
     /// <param name="members">The variables counted, each from 0.</param>

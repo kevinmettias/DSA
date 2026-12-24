@@ -57,4 +57,18 @@ public sealed class ProofCheckerTests
             new Sequent(["A", "B"], "B"),
             [left, right]);
     }
+
+    // The rules read a sequent through ISequent, so any implementation of it may stand in a proof.
+    [Fact]
+    public void Check_AnIdentityOverAnotherSequentType_IsAccepted()
+    {
+        Assert.True(ProofChecker.Check(System, new ProofNode("identity", new OneFormulaSequent("A"), [])));
+    }
+
+    private sealed class OneFormulaSequent(string formula) : ISequent
+    {
+        public IReadOnlyList<string> Antecedents { get; } = [formula];
+
+        public string Consequent { get; } = formula;
+    }
 }

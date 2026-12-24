@@ -58,4 +58,28 @@ public sealed class BooleanCardinalityConstraintTests
     [Fact]
     public void Exactly_ANegativeMember_IsRefused() =>
         Assert.Throws<ArgumentOutOfRangeException>(() => BooleanCardinalityConstraint.Exactly([0, -1], 1));
+
+    // A member listed twice adds 0 or 2, never 1; every small constraint is compared with trying each assignment.
+    [Fact]
+    public void IsSatisfiable_WithRepeatedMembers_MatchesTryingEveryAssignment()
+    {
+        Assert.False(BooleanCardinalityConstraint.Exactly([0, 0], 1).IsSatisfiable);
+
+        int[][] memberships = [[], [0], [0, 0], [0, 1], [0, 0, 1], [0, 0, 1, 1], [0, 0, 0, 1, 1], [0, 0, 0, 1, 1, 2, 2, 2]];
+
+        foreach (var members in memberships)
+        {
+            for (var lower = -1; lower <= members.Length + 1; lower++)
+            {
+                for (var upper = -1; upper <= members.Length + 1; upper++)
+                {
+                    var constraint = BooleanCardinalityConstraint.Between(members, lower, upper);
+                    var expected = Enumerable.Range(0, 8).Any(mask =>
+                        constraint.IsSatisfiedBy([(mask & 1) != 0, (mask & 2) != 0, (mask & 4) != 0]));
+
+                    Assert.Equal(expected, constraint.IsSatisfiable);
+                }
+            }
+        }
+    }
 }

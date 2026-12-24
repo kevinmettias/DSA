@@ -15,7 +15,9 @@ public readonly struct BreadthFirstReduceOrder<TNode> : IReduceOrderStrategy<TNo
 
         if (TAlgebra.StopsEarly)
         {
-            return BreadthFirstWalk.Walk<TNode, TSuccessors, TChildren, TOrder, TOrderedChildren, TGuard, TAlgebra, TState, AlgebraStopCheck>(root, seed, successors, guard);
+            return TAlgebra.IsDone(seed)
+                ? seed
+                : BreadthFirstWalk.Walk<TNode, TSuccessors, TChildren, TOrder, TOrderedChildren, TGuard, TAlgebra, TState, AlgebraStopCheck>(root, seed, successors, guard);
         }
 
         return BreadthFirstWalk.Walk<TNode, TSuccessors, TChildren, TOrder, TOrderedChildren, TGuard, TAlgebra, TState, NoStopCheck>(root, seed, successors, guard);
@@ -28,7 +30,9 @@ public readonly struct BreadthFirstReduceOrder<TNode> : IReduceOrderStrategy<TNo
 
         if (TAlgebra.StopsEarly)
         {
-            return BreadthFirstWalk.WalkFrom<TNode, TSuccessors, TChildren, TOrder, TOrderedChildren, TGuard, TAlgebra, TState, AlgebraStopCheck>(roots, seed, successors, guard);
+            return TAlgebra.IsDone(seed)
+                ? seed
+                : BreadthFirstWalk.WalkFrom<TNode, TSuccessors, TChildren, TOrder, TOrderedChildren, TGuard, TAlgebra, TState, AlgebraStopCheck>(roots, seed, successors, guard);
         }
 
         return BreadthFirstWalk.WalkFrom<TNode, TSuccessors, TChildren, TOrder, TOrderedChildren, TGuard, TAlgebra, TState, NoStopCheck>(roots, seed, successors, guard);
