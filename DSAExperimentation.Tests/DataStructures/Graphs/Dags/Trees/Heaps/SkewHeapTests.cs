@@ -92,4 +92,25 @@ public sealed partial class SkewHeapTests
 
         return drained;
     }
+
+    // Each pair of pushes adds one node to the right spine, which nothing has shortened when the last push walks all of it.
+    [Fact]
+    public void Push_PastASpineAsLongAsTheHeap_KeepsTheOrder()
+    {
+        const int Pairs = 20_000;
+        const int Late = 10_000_000;
+        var heap = new SkewHeap<int, MinHeapOrder<int>>();
+
+        for (var value = Pairs; value >= 1; value--)
+        {
+            heap.Push(value);
+            heap.Push(Late + value);
+        }
+
+        heap.Push(2 * Late);
+
+        Assert.Equal(
+            [.. Enumerable.Range(1, Pairs), .. Enumerable.Range(Late + 1, Pairs), 2 * Late],
+            Drain(heap));
+    }
 }

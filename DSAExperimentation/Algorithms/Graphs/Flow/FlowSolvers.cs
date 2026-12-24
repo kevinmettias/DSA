@@ -212,7 +212,7 @@ internal static class FlowAlgorithms
         int source,
         int sink)
     {
-        var residual = ResidualNetwork.Build(network, vertexCount);
+        var residual = ResidualNetwork.Build(network, vertexCount, source, sink);
         long total = 0;
 
         while (true)
@@ -264,7 +264,7 @@ internal static class FlowAlgorithms
         int source,
         int sink)
     {
-        var residual = ResidualNetwork.Build(network, vertexCount);
+        var residual = ResidualNetwork.Build(network, vertexCount, source, sink);
         long total = 0;
 
         while (true)
@@ -298,7 +298,7 @@ internal static class FlowAlgorithms
 
             while (true)
             {
-                var pushed = SendFlow(residual.Adjacency, level, next, source, sink, long.MaxValue);
+                var pushed = SendFlow(residual.Adjacency, level, next, source, sink);
 
                 if (pushed == 0)
                 {
@@ -318,7 +318,7 @@ internal static class FlowAlgorithms
         int source,
         int sink)
     {
-        var residual = ResidualNetwork.Build(network, vertexCount);
+        var residual = ResidualNetwork.Build(network, vertexCount, source, sink);
         var excess = new long[vertexCount];
         var height = new int[vertexCount];
         height[source] = vertexCount;
@@ -383,40 +383,50 @@ internal static class FlowAlgorithms
         return visited;
     }
 
-    private static long SendFlow(
-        List<ResidualEdge>[] adjacency,
-        int[] level,
-        int[] next,
-        int vertex,
-        int sink,
-        long pushed)
+    // Goes a level down at a time along edges with room, back from a dead end, and never again along an edge that led to
+    // one; then sends what the narrowest edge of the way takes. The way may be as long as the network has vertices.
+    private static long SendFlow(List<ResidualEdge>[] adjacency, int[] level, int[] next, int source, int sink)
     {
-        if (vertex == sink || pushed == 0)
-        {
-            return pushed;
-        }
+        var way = new List<ResidualEdge>();
+        var vertex = source;
 
-        while (next[vertex] < adjacency[vertex].Count)
+        while (vertex != sink)
         {
-            var edge = adjacency[vertex][next[vertex]];
-
-            if (edge.Capacity > 0
-                && level[edge.Target] == level[vertex] + 1)
+            if (next[vertex] < adjacency[vertex].Count)
             {
-                var sent = SendFlow(adjacency, level, next, edge.Target, sink, Math.Min(pushed, edge.Capacity));
+                var edge = adjacency[vertex][next[vertex]];
 
-                if (sent > 0)
+                if (edge.Capacity > 0 && level[edge.Target] == level[vertex] + 1)
                 {
-                    edge.Capacity -= sent;
-                    edge.Reverse!.Capacity += sent;
-                    return sent;
+                    way.Add(edge);
+                    vertex = edge.Target;
+                }
+                else
+                {
+                    next[vertex]++;
                 }
             }
-
-            next[vertex]++;
+            else if (way.Count == 0)
+            {
+                return 0;
+            }
+            else
+            {
+                vertex = way[^1].Reverse!.Target;
+                way.RemoveAt(way.Count - 1);
+                next[vertex]++;
+            }
         }
 
-        return 0;
+        var sent = way.Min(edge => edge.Capacity);
+
+        foreach (var edge in way)
+        {
+            edge.Capacity -= sent;
+            edge.Reverse!.Capacity += sent;
+        }
+
+        return sent;
     }
 
     private static void Discharge(
@@ -519,7 +529,19 @@ internal sealed class ResidualNetwork
 
     public List<ResidualEdge>[] Adjacency { get; }
 
+    // The amount that can stay where it is has no largest value, and a search for it would not end.
     public static ResidualNetwork Build(
+        IWeightedSuccessors<int, ListEdges<int, long>, long> network,
+        int vertexCount,
+        int source,
+        int sink)
+    {
+        ArgumentOutOfRangeException.ThrowIfEqual(sink, source);
+
+        return Build(network, vertexCount);
+    }
+
+    private static ResidualNetwork Build(
         IWeightedSuccessors<int, ListEdges<int, long>, long> network,
         int vertexCount)
     {

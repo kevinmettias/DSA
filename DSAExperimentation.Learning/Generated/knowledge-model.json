@@ -1969,7 +1969,7 @@
     {
       "from": "DSAExperimentation.Algorithms.Graphs.Paths.AlgebraicPathClosure",
       "kind": "requires",
-      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Semirings.ISemiring\u00601",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Semirings.IIdempotentSemiring\u00601",
       "evidence": "Declared",
       "source": "declaration: generic constraint"
     },
@@ -24383,6 +24383,13 @@
     {
       "from": "DSAExperimentation.DataStructures.Graphs.Automata.RegexKleeneAlgebra",
       "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Semirings.IIdempotentSemiring\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.DataStructures.Graphs.Automata.RegexKleeneAlgebra",
+      "kind": "implements",
       "to": "DSAExperimentation.Domain.Mathematics.Algebra.Semirings.IKleeneAlgebra\u00601",
       "evidence": "Declared",
       "source": "declaration: implemented interface"
@@ -34589,6 +34596,13 @@
     {
       "from": "DSAExperimentation.Domain.Mathematics.Algebra.Semirings.BooleanSemiring",
       "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Semirings.IIdempotentSemiring\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Semirings.BooleanSemiring",
+      "kind": "implements",
       "to": "DSAExperimentation.Domain.Mathematics.Algebra.Semirings.ISelectiveSemiring\u00601",
       "evidence": "Declared",
       "source": "declaration: implemented interface"
@@ -34603,6 +34617,13 @@
     {
       "from": "DSAExperimentation.Domain.Mathematics.Algebra.Semirings.CheckedMinPlus\u00601",
       "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Semirings.IIdempotentSemiring\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Semirings.CheckedMinPlus\u00601",
+      "kind": "implements",
       "to": "DSAExperimentation.Domain.Mathematics.Algebra.Semirings.ISelectiveSemiring\u00601",
       "evidence": "Declared",
       "source": "declaration: implemented interface"
@@ -34617,6 +34638,13 @@
     {
       "from": "DSAExperimentation.Domain.Mathematics.Algebra.Semirings.ExtendedMinPlus\u00601",
       "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Semirings.IIdempotentSemiring\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Semirings.ExtendedMinPlus\u00601",
+      "kind": "implements",
       "to": "DSAExperimentation.Domain.Mathematics.Algebra.Semirings.ISelectiveSemiring\u00601",
       "evidence": "Declared",
       "source": "declaration: implemented interface"
@@ -34631,6 +34659,13 @@
     {
       "from": "DSAExperimentation.Domain.Mathematics.Algebra.Semirings.FloatingMinPlus\u00601",
       "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Semirings.IIdempotentSemiring\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Semirings.FloatingMinPlus\u00601",
+      "kind": "implements",
       "to": "DSAExperimentation.Domain.Mathematics.Algebra.Semirings.ISelectiveSemiring\u00601",
       "evidence": "Declared",
       "source": "declaration: implemented interface"
@@ -34639,6 +34674,20 @@
       "from": "DSAExperimentation.Domain.Mathematics.Algebra.Semirings.FloatingMinPlus\u00601",
       "kind": "implements",
       "to": "DSAExperimentation.Domain.Mathematics.Algebra.Semirings.ISemiring\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Semirings.IIdempotentSemiring\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Semirings.ISemiring\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Semirings.IKleeneAlgebra\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Semirings.IIdempotentSemiring\u00601",
       "evidence": "Declared",
       "source": "declaration: implemented interface"
     },
@@ -34652,7 +34701,21 @@
     {
       "from": "DSAExperimentation.Domain.Mathematics.Algebra.Semirings.ISelectiveSemiring\u00601",
       "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Semirings.IIdempotentSemiring\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Semirings.ISelectiveSemiring\u00601",
+      "kind": "implements",
       "to": "DSAExperimentation.Domain.Mathematics.Algebra.Semirings.ISemiring\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Semirings.LexicographicProduct\u00604",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Semirings.IIdempotentSemiring\u00601",
       "evidence": "Declared",
       "source": "declaration: implemented interface"
     },
@@ -34680,6 +34743,13 @@
     {
       "from": "DSAExperimentation.Domain.Mathematics.Algebra.Semirings.MaxMin\u00601",
       "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Semirings.IIdempotentSemiring\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Semirings.MaxMin\u00601",
+      "kind": "implements",
       "to": "DSAExperimentation.Domain.Mathematics.Algebra.Semirings.ISelectiveSemiring\u00601",
       "evidence": "Declared",
       "source": "declaration: implemented interface"
@@ -34694,6 +34764,13 @@
     {
       "from": "DSAExperimentation.Domain.Mathematics.Algebra.Semirings.MaxTimes\u00601",
       "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Semirings.IIdempotentSemiring\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Semirings.MaxTimes\u00601",
+      "kind": "implements",
       "to": "DSAExperimentation.Domain.Mathematics.Algebra.Semirings.ISelectiveSemiring\u00601",
       "evidence": "Declared",
       "source": "declaration: implemented interface"
@@ -34702,6 +34779,13 @@
       "from": "DSAExperimentation.Domain.Mathematics.Algebra.Semirings.MaxTimes\u00601",
       "kind": "implements",
       "to": "DSAExperimentation.Domain.Mathematics.Algebra.Semirings.ISemiring\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Semirings.MinPlus\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Semirings.IIdempotentSemiring\u00601",
       "evidence": "Declared",
       "source": "declaration: implemented interface"
     },
@@ -34916,6 +35000,13 @@
       "source": "declaration: implemented interface"
     },
     {
+      "from": "DSAExperimentation.Domain.Mathematics.Category.IOracleMachine",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Category.ITuringMachine",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
       "from": "DSAExperimentation.Domain.Mathematics.Category.ISymmetricMonoidalFunctor\u00606",
       "kind": "implements",
       "to": "DSAExperimentation.Domain.Mathematics.Category.IFunctor\u00604",
@@ -35047,6 +35138,13 @@
       "to": "DSAExperimentation.Domain.Mathematics.Relation.IPartialOrder\u00601",
       "evidence": "Declared",
       "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Category.QuantifierProtocol\u00601",
+      "kind": "requires",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Modulus.IPrimeModulus",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
     },
     {
       "from": "DSAExperimentation.Domain.Mathematics.Category.ReductionCategory",

@@ -28,13 +28,14 @@ namespace DSAExperimentation.Domain.Science.Chemistry;
 // chain), chosen to exercise every filter. DecayMode is simplified to the PRIMARY decay mode here;
 // the full table records the set of decay branches.
 
-/// <summary>A mass number: the count of protons plus neutrons (a positive integer).</summary>
+// Kept as the distance from the smallest, so that the default value of the type is a mass number too.
+/// <summary>A mass number: the count of protons plus neutrons (a positive integer); 1 by default.</summary>
 public readonly struct MassNumber : IEquatable<MassNumber>, IComparable<MassNumber>
 {
     /// <summary>The smallest mass number.</summary>
     public const int Min = 1;
 
-    private readonly int _value;
+    private readonly int _aboveMin;
 
     /// <summary>Creates a mass number, refusing anything below one.</summary>
     /// <param name="value">The mass number A.</param>
@@ -46,26 +47,26 @@ public readonly struct MassNumber : IEquatable<MassNumber>, IComparable<MassNumb
             throw new ArgumentOutOfRangeException(nameof(value), value, $"A mass number is at least {Min}.");
         }
 
-        _value = value;
+        _aboveMin = value - Min;
     }
 
     /// <summary>The mass number A.</summary>
-    public int Value => _value;
+    public int Value => _aboveMin + Min;
 
     /// <inheritdoc />
-    public bool Equals(MassNumber other) => _value == other._value;
+    public bool Equals(MassNumber other) => _aboveMin == other._aboveMin;
 
     /// <inheritdoc />
     public override bool Equals(object? obj) => obj is MassNumber other && Equals(other);
 
     /// <inheritdoc />
-    public override int GetHashCode() => _value;
+    public override int GetHashCode() => Value;
 
     /// <inheritdoc />
-    public int CompareTo(MassNumber other) => _value.CompareTo(other._value);
+    public int CompareTo(MassNumber other) => _aboveMin.CompareTo(other._aboveMin);
 
     /// <inheritdoc />
-    public override string ToString() => _value.ToString();
+    public override string ToString() => Value.ToString();
 
     public static bool operator ==(MassNumber left, MassNumber right) => left.Equals(right);
 
@@ -76,7 +77,8 @@ public readonly struct MassNumber : IEquatable<MassNumber>, IComparable<MassNumb
 /// <remarks>
 /// A quantity with units, not a closed-range type (N129): any positive duration is a valid half-life,
 /// and "stable" is <see cref="Stability.Stable"/>, never an infinite value here. The unit factories
-/// keep the data readable ("1.25 billion years") without a unit enum.
+/// keep the data readable ("1.25 billion years") without a unit enum. No duration stands out as the usual one, so the
+/// default value of the type is none, and says so when it is read or compared.
 /// </remarks>
 public readonly struct HalfLife : IEquatable<HalfLife>, IComparable<HalfLife>
 {
@@ -98,10 +100,13 @@ public readonly struct HalfLife : IEquatable<HalfLife>, IComparable<HalfLife>
     }
 
     /// <summary>The half-life in seconds.</summary>
-    public double TotalSeconds => _seconds;
+    /// <exception cref="InvalidOperationException">This is the type's default value, which has no duration.</exception>
+    public double TotalSeconds => _seconds > 0
+        ? _seconds
+        : throw new InvalidOperationException("This half-life has no duration: make one with FromSeconds, FromDays or FromYears.");
 
     /// <summary>The half-life in Julian years.</summary>
-    public double TotalYears => _seconds / SecondsPerYear;
+    public double TotalYears => TotalSeconds / SecondsPerYear;
 
     /// <summary>A half-life given in seconds.</summary>
     public static HalfLife FromSeconds(double seconds) => new(seconds);
@@ -122,10 +127,10 @@ public readonly struct HalfLife : IEquatable<HalfLife>, IComparable<HalfLife>
     public override int GetHashCode() => _seconds.GetHashCode();
 
     /// <inheritdoc />
-    public int CompareTo(HalfLife other) => _seconds.CompareTo(other._seconds);
+    public int CompareTo(HalfLife other) => TotalSeconds.CompareTo(other.TotalSeconds);
 
     /// <inheritdoc />
-    public override string ToString() => $"{_seconds:g}s";
+    public override string ToString() => _seconds > 0 ? $"{_seconds:g}s" : "none";
 
     public static bool operator ==(HalfLife left, HalfLife right) => left.Equals(right);
 

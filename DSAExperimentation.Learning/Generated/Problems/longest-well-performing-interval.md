@@ -24,7 +24,7 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 | --- | --- |
 | Computational model | Precomputed or running partial aggregation |
 | Mathematical operation | Accumulate prefix totals, balances, or differences while scanning |
-| Structural restriction | Static finite sequence of group-valued or balance-changing entries |
+| Structural restriction | Static finite sequence whose entries combine associatively into a running total, balance or state |
 | Further restriction | State updates are local and recorded prefix states can be matched or compared |
 | Algebra | Day score is +1 above eight hours and -1 otherwise; an interval is positive when its later prefix score exceeds its earlier prefix score |
 | Representation | Running prefix balance (score +1, other -1) with earliest index map |

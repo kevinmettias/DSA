@@ -25,7 +25,7 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 | --- | --- |
 | Computational model | Precomputed or running partial aggregation |
 | Mathematical operation | Accumulate prefix totals, balances, or differences while scanning |
-| Structural restriction | Static finite sequence of group-valued or balance-changing entries |
+| Structural restriction | Static finite sequence whose entries combine associatively into a running total, balance or state |
 | Further restriction | State updates are local and recorded prefix states can be matched or compared |
 | Algebra | Track running nesting depth and emit only characters whose depth after the opener or before the closer is positive, dropping each primitive's outer pair |
 | Representation | Primitive balance counter skipping outermost characters |

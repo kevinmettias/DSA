@@ -83,4 +83,17 @@ public sealed class AdaptiveQuadratureTests
         "bell" => at => Math.Exp(-at * at),
         _ => throw new ArgumentOutOfRangeException(nameof(name)),
     };
+
+    // The first width is beyond the largest number, and half of the second is below the smallest.
+    [Fact]
+    public void Integrate_OverTheWidestAndTheNarrowestRange_IsTheWidthTimesTheHeight()
+    {
+        var wide = AdaptiveQuadrature.Integrate(_ => 1e-308, double.MinValue, double.MaxValue);
+        var narrow = AdaptiveQuadrature.Integrate(_ => 1, double.Epsilon, 2 * double.Epsilon);
+
+        Assert.True(wide.HasConverged);
+        Assert.Equal(2 * (double.MaxValue * 1e-308), wide.Value, 1e-14);
+        Assert.True(narrow.HasConverged);
+        Assert.Equal(double.Epsilon, narrow.Value);
+    }
 }

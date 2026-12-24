@@ -110,4 +110,35 @@ public sealed class BracketedRootTests
         "lopsided" => at => Math.Exp(at) - 0.01,
         _ => throw new ArgumentOutOfRangeException(nameof(name)),
     };
+
+    // The width of this range is beyond the largest number.
+    [Fact]
+    public void Find_BetweenTheNumbersFarthestApart_FindsTheRoot()
+    {
+        Assert.Equal(new RootEstimate(0, 0, 3, HasConverged: true), BracketedRoot.Find(at => at, double.MinValue, double.MaxValue));
+
+        AssertFar(BracketedRoot.Find(at => at - 1e300, double.MinValue, double.MaxValue));
+        AssertFar(BracketedRoot.Find(at => at - 1e300, double.MaxValue, double.MinValue));
+        AssertFar(BracketedRoot.Find(at => at - 1e300, double.MinValue, double.MaxValue, default(MiddleStep)));
+        AssertFar(BracketedRoot.Find(at => at - 1e300, double.MinValue, double.MaxValue, default(InterpolateTruncateProjectStep)));
+        AssertFar(BracketedRoot.Find(at => at - 1e300, double.MinValue, double.MaxValue, new TangentStep(_ => 1)));
+
+        // As near as four roundings of the ends allow.
+        static void AssertFar(RootEstimate estimate)
+        {
+            Assert.True(estimate.HasConverged);
+            Assert.True(estimate.Width <= 4 * Math.ScaleB(double.MaxValue, -52), $"{estimate.Width}");
+            Assert.InRange(estimate.Value, 1e300 - estimate.Width, 1e300 + estimate.Width);
+        }
+    }
+
+    // No number lies between these two, so the sign changes from one to the other and there is nothing left to look at.
+    [Fact]
+    public void Find_BetweenTheTwoSmallestNumbers_IsDoneAtOnce()
+    {
+        var estimate = BracketedRoot.Find(at => at > double.Epsilon ? 1 : -1, double.Epsilon, 2 * double.Epsilon);
+
+        Assert.True(estimate.HasConverged);
+        Assert.Equal((2, double.Epsilon), (estimate.Evaluations, estimate.Width));
+    }
 }

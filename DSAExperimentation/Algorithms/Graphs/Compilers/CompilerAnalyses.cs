@@ -1,25 +1,25 @@
 namespace DSAExperimentation.Algorithms.Graphs.Compilers;
 
+// A node dominates another when every way from the entry to that one passes it. The sets here come straight from that: a
+// node is dominated by itself and by what dominates every node before it, so they are the largest sets for which this
+// holds, found by taking away until nothing changes. LengauerTarjan finds the nearest dominators much faster by another way.
 /// <summary>Dominator sets, immediate dominators and dominance frontiers for finite CFGs.</summary>
 public static class Dominators
 {
     /// <summary>Computes the dominator set of each node from entry 0.</summary>
     /// <param name="nodeCount">The number of CFG nodes.</param>
     /// <param name="edges">Directed CFG edges (from, to).</param>
-    /// <returns>One bitset (ulong) per node for small CFGs up to 64 nodes.</returns>
-    public static ulong[] Compute(int nodeCount, IReadOnlyList<(int From, int To)> edges)
+    /// <returns>The dominators per node, itself included; none for a node the entry does not reach.</returns>
+    public static IReadOnlySet<int>[] Compute(int nodeCount, IReadOnlyList<(int From, int To)> edges)
     {
-        if (nodeCount > 64)
-        {
-            throw new ArgumentOutOfRangeException(nameof(nodeCount));
-        }
-
-        var all = nodeCount == 64 ? ulong.MaxValue : (1UL << nodeCount) - 1;
-        var dominators = new ulong[nodeCount];
-        Array.Fill(dominators, all);
-        dominators[0] = 1UL;
         var predecessors = Predecessors(nodeCount, edges);
-        var changed = true;
+        var dominators = new HashSet<int>?[nodeCount];
+        var changed = nodeCount > 0;
+
+        if (changed)
+        {
+            dominators[0] = [0];
+        }
 
         while (changed)
         {
@@ -27,107 +27,79 @@ public static class Dominators
 
             for (var node = 1; node < nodeCount; node++)
             {
-                ulong intersection = all;
+                // A node before this one without a set yet takes nothing away.
+                var known = predecessors[node].Select(before => dominators[before]).OfType<HashSet<int>>().ToArray();
 
-                foreach (var predecessor in predecessors[node])
+                if (known.Length == 0)
                 {
-                    intersection &= dominators[predecessor];
+                    continue;
                 }
 
-                var updated = intersection | (1UL << node);
+                var shared = known[0].ToHashSet();
 
-                if (updated != dominators[node])
+                foreach (var other in known.Skip(1))
                 {
-                    dominators[node] = updated;
+                    shared.IntersectWith(other);
+                }
+
+                shared.Add(node);
+
+                if (dominators[node]?.Count != shared.Count)
+                {
+                    dominators[node] = shared;
                     changed = true;
                 }
             }
         }
 
-        return dominators;
+        return [.. dominators.Select(set => set ?? [])];
     }
 
-    /// <summary>Computes immediate dominators for each node, with -1 for the entry.</summary>
+    /// <summary>Computes immediate dominators for each node.</summary>
     /// <param name="nodeCount">The number of CFG nodes.</param>
     /// <param name="edges">Directed CFG edges.</param>
-    /// <returns>The immediate dominator per node.</returns>
-    public static int[] ImmediateDominators(int nodeCount, IReadOnlyList<(int From, int To)> edges)
-    {
-        var dominators = Compute(nodeCount, edges);
-        var immediate = Enumerable.Repeat(-1, nodeCount).ToArray();
+    /// <returns>The immediate dominator per node, with -1 for the entry and unreachable nodes.</returns>
+    public static int[] ImmediateDominators(int nodeCount, IReadOnlyList<(int From, int To)> edges) =>
+        ImmediateDominators(Compute(nodeCount, edges));
 
-        for (var node = 1; node < nodeCount; node++)
-        {
-            var candidates = dominators[node] & ~(1UL << node);
-            var best = -1;
-            var bestSize = -1;
+    // The dominators of a node dominate each other in a row, so the nearest is the one with the most dominators itself.
+    private static int[] ImmediateDominators(IReadOnlySet<int>[] dominators) =>
+        [.. dominators.Select((set, node) => set.Where(other => other != node).DefaultIfEmpty(-1).MaxBy(other => other < 0 ? 0 : dominators[other].Count))];
 
-            for (var candidate = 0; candidate < nodeCount; candidate++)
-            {
-                if ((candidates & (1UL << candidate)) == 0)
-                {
-                    continue;
-                }
-
-                var size = System.Numerics.BitOperations.PopCount(dominators[candidate]);
-
-                if (size > bestSize)
-                {
-                    bestSize = size;
-                    best = candidate;
-                }
-            }
-
-            immediate[node] = best;
-        }
-
-        return immediate;
-    }
-
-    /// <summary>Computes dominance frontiers for all nodes.</summary>
+    /// <summary>Computes dominance frontiers for all nodes: the first nodes on every way that a node no longer dominates.</summary>
     /// <param name="nodeCount">The number of CFG nodes.</param>
     /// <param name="edges">Directed CFG edges.</param>
-    /// <returns>One frontier bitset per node.</returns>
-    public static ulong[] DominanceFrontiers(int nodeCount, IReadOnlyList<(int From, int To)> edges)
+    /// <returns>The frontier per node.</returns>
+    public static IReadOnlySet<int>[] DominanceFrontiers(int nodeCount, IReadOnlyList<(int From, int To)> edges)
     {
         var dominators = Compute(nodeCount, edges);
-        var immediate = ImmediateDominators(nodeCount, edges);
-        var frontiers = new ulong[nodeCount];
-        var predecessors = Predecessors(nodeCount, edges);
+        var immediate = ImmediateDominators(dominators);
+        var frontiers = Enumerable.Range(0, nodeCount).Select(_ => new HashSet<int>()).ToArray();
 
-        for (var node = 0; node < nodeCount; node++)
+        foreach (var (from, to) in edges.Where(edge => dominators[edge.From].Count > 0))
         {
-            if (predecessors[node].Count < 2)
+            for (var runner = from; runner >= 0 && runner != immediate[to]; runner = immediate[runner])
             {
-                continue;
-            }
-
-            foreach (var predecessor in predecessors[node])
-            {
-                var runner = predecessor;
-
-                while (runner >= 0 && runner != immediate[node])
-                {
-                    frontiers[runner] |= 1UL << node;
-                    runner = immediate[runner];
-                }
+                frontiers[runner].Add(to);
             }
         }
 
         return frontiers;
     }
 
-    private static List<int>[] Predecessors(int nodeCount, IReadOnlyList<(int From, int To)> edges)
+    internal static List<int>[] Predecessors(int nodeCount, IReadOnlyList<(int From, int To)> edges)
     {
-        var predecessors = new List<int>[nodeCount];
-
-        for (var node = 0; node < nodeCount; node++)
-        {
-            predecessors[node] = [];
-        }
+        ArgumentOutOfRangeException.ThrowIfNegative(nodeCount);
+        ArgumentNullException.ThrowIfNull(edges);
+        var predecessors = Enumerable.Range(0, nodeCount).Select(_ => new List<int>()).ToArray();
 
         foreach (var (from, to) in edges)
         {
+            if (from < 0 || from >= nodeCount || to < 0 || to >= nodeCount)
+            {
+                throw new ArgumentOutOfRangeException(nameof(edges));
+            }
+
             predecessors[to].Add(from);
         }
 
@@ -181,25 +153,35 @@ public static class LengauerTarjan
 
         var count = 0;
 
-        void Dfs(int node)
+        var open = new Stack<int>();
+        var next = new int[nodeCount];
+        Number(0, 0);
+
+        while (open.TryPeek(out var node))
+        {
+            if (next[node] == successors[node].Count)
+            {
+                open.Pop();
+                continue;
+            }
+
+            var successor = successors[node][next[node]++];
+            if (dfsNumber[successor] == 0)
+            {
+                Number(successor, dfsNumber[node]);
+            }
+        }
+
+        void Number(int node, int parentNumber)
         {
             count++;
             dfsNumber[node] = count;
             vertex[count] = node;
             semi[count] = count;
             label[count] = count;
-
-            foreach (var successor in successors[node])
-            {
-                if (dfsNumber[successor] == 0)
-                {
-                    Dfs(successor);
-                    parent[dfsNumber[successor]] = dfsNumber[node];
-                }
-            }
+            parent[count] = parentNumber;
+            open.Push(node);
         }
-
-        Dfs(0);
 
         var predecessors = new List<int>[count + 1];
         for (var index = 0; index <= count; index++)
@@ -215,20 +197,23 @@ public static class LengauerTarjan
             }
         }
 
+        // Hangs every vertex between v and the root of its tree under that root, from the top down.
         void Compress(int v)
         {
-            if (ancestor[ancestor[v]] == 0)
+            for (; ancestor[ancestor[v]] != 0; v = ancestor[v])
             {
-                return;
+                open.Push(v);
             }
 
-            Compress(ancestor[v]);
-            if (semi[label[ancestor[v]]] < semi[label[v]])
+            while (open.TryPop(out var below))
             {
-                label[v] = label[ancestor[v]];
-            }
+                if (semi[label[ancestor[below]]] < semi[label[below]])
+                {
+                    label[below] = label[ancestor[below]];
+                }
 
-            ancestor[v] = ancestor[ancestor[v]];
+                ancestor[below] = ancestor[ancestor[below]];
+            }
         }
 
         int Eval(int v)
@@ -286,107 +271,72 @@ public static class LengauerTarjan
 /// <summary>Reaching-definitions dataflow analysis as a least fixed point.</summary>
 public static class ReachingDefinitions
 {
-    /// <summary>Computes reaching-definition bitsets for a small set of definition bits per node.</summary>
+    /// <summary>Finds the definitions that hold when each node is left: made there, or reaching it and not killed.</summary>
     /// <param name="nodeCount">The number of CFG nodes.</param>
     /// <param name="edges">Directed CFG edges.</param>
-    /// <param name="generated">Definitions generated at each node.</param>
-    /// <param name="killed">Definitions killed at each node.</param>
-    /// <returns>The least fixed-point reaching definitions.</returns>
-    public static ulong[] Analyze(
+    /// <param name="generated">The definitions made at each node, by any numbers.</param>
+    /// <param name="killed">The definitions each node ends.</param>
+    /// <returns>The smallest sets for which this holds, one per node.</returns>
+    public static IReadOnlySet<int>[] Analyze(
         int nodeCount,
         IReadOnlyList<(int From, int To)> edges,
-        IReadOnlyList<ulong> generated,
-        IReadOnlyList<ulong> killed)
+        IReadOnlyList<IReadOnlyCollection<int>> generated,
+        IReadOnlyList<IReadOnlyCollection<int>> killed)
     {
-        var predecessors = new List<int>[nodeCount];
+        ArgumentNullException.ThrowIfNull(generated);
+        ArgumentNullException.ThrowIfNull(killed);
+        var predecessors = Dominators.Predecessors(nodeCount, edges);
+        var leaving = generated.Take(nodeCount).Select(made => made.ToHashSet()).ToArray();
 
-        for (var node = 0; node < nodeCount; node++)
-        {
-            predecessors[node] = [];
-        }
-
-        foreach (var (from, to) in edges)
-        {
-            predecessors[to].Add(from);
-        }
-
-        var incoming = new ulong[nodeCount];
-        var changed = true;
-
-        while (changed)
+        // Definitions only spread, so a node has news exactly when its set grows.
+        for (var changed = true; changed;)
         {
             changed = false;
 
             for (var node = 0; node < nodeCount; node++)
             {
-                var input = 0UL;
-
-                foreach (var predecessor in predecessors[node])
-                {
-                    input |= incoming[predecessor];
-                }
-
-                var updated = (input & ~killed[node]) | generated[node];
-
-                if (updated != incoming[node])
-                {
-                    incoming[node] = updated;
-                    changed = true;
-                }
+                var before = leaving[node].Count;
+                leaving[node].UnionWith(predecessors[node].SelectMany(other => leaving[other]).Except(killed[node]).ToArray());
+                changed |= leaving[node].Count > before;
             }
         }
 
-        return incoming;
+        return leaving;
     }
 }
 
 /// <summary>Deadlock detection as directed-cycle reachability over a resource allocation graph.</summary>
 public static class DeadlockDetection
 {
+    // Whatever waits for nothing finishes, and what waited for it then waits for one thing less. What never finishes waits
+    // in a circle, or for something that does.
     /// <summary>Says whether a cycle exists in the wait-for graph, indicating deadlock.</summary>
     /// <param name="nodeCount">The number of processes/resources.</param>
     /// <param name="edges">Directed wait-for edges (from, to).</param>
     /// <returns>True when a cycle exists.</returns>
     public static bool HasDeadlock(int nodeCount, IReadOnlyList<(int From, int To)> edges)
     {
-        var adjacency = new List<int>[nodeCount];
+        var waiting = Dominators.Predecessors(nodeCount, edges);
+        var waitsFor = new int[nodeCount];
 
-        for (var node = 0; node < nodeCount; node++)
+        foreach (var (from, _) in edges)
         {
-            adjacency[node] = [];
+            waitsFor[from]++;
         }
 
-        foreach (var (from, to) in edges)
-        {
-            adjacency[from].Add(to);
-        }
+        var free = new Stack<int>(Enumerable.Range(0, nodeCount).Where(node => waitsFor[node] == 0));
+        var finished = 0;
 
-        var state = new int[nodeCount];
-
-        for (var node = 0; node < nodeCount; node++)
+        while (free.TryPop(out var node))
         {
-            if (state[node] == 0 && HasCycle(node, adjacency, state))
+            finished++;
+
+            foreach (var other in waiting[node].Where(other => --waitsFor[other] == 0))
             {
-                return true;
+                free.Push(other);
             }
         }
 
-        return false;
-    }
-
-    private static bool HasCycle(int node, List<int>[] adjacency, int[] state)
-    {
-        state[node] = 1;
-
-        foreach (var next in adjacency[node])
-        {
-            if (state[next] == 1 || (state[next] == 0 && HasCycle(next, adjacency, state)))
-            {
-                return true;
-            }
-        }
-
-        state[node] = 2;
-        return false;
+        return finished < nodeCount;
     }
 }

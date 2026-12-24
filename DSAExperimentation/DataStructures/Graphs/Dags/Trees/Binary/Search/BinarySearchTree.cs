@@ -57,9 +57,8 @@ public sealed class BinarySearchTree<TValue> : IRemovableOrderedSet<TValue>
 
     public BinarySearchTree(IComparer<TValue> comparer) => _comparer = comparer;
 
-    // Iterative, not recursive like TryDelete: BinaryTreeNode is a reference type, so
-    // node.Left.Left = ... mutation is already visible through the held reference -
-    // recursion here would add stack frames for zero benefit.
+    // A loop, like every operation here: the tree keeps no balance, so values added in order
+    // make it as deep as it is large, and a call for each level would run out of stack.
     /// <summary>Adds a value, unless the tree already holds one its comparer finds equal.</summary>
     /// <param name="value">The value to add.</param>
     public void Insert(TValue value)
@@ -152,9 +151,9 @@ public sealed class BinarySearchTree<TValue> : IRemovableOrderedSet<TValue>
         return false;
     }
 
-    // Check-then-act rather than threading a found/not-found result out of the
-    // recursion - the same "redundant lookup for clarity" shape Set.TryAdd already
-    // uses (HasKey then Set).
+    // A node with at most one child gives its place to that child. One with two takes the value of
+    // its in-order successor, the least of the right subtree, which has no left child and is
+    // removed in its stead.
     /// <summary>Removes the value its comparer finds equal to a given one, if the tree holds one.</summary>
     /// <param name="value">The value to remove.</param>
     /// <returns>
@@ -162,75 +161,65 @@ public sealed class BinarySearchTree<TValue> : IRemovableOrderedSet<TValue>
     /// </returns>
     public bool TryDelete(TValue value)
     {
-        if (!Has(value))
+        var (parent, node) = Find(value);
+
+        if (node is null)
         {
             return false;
         }
 
-        _root = DeleteRecursive(_root, value);
+        if (node.Left is not null && node.Right is not null)
+        {
+            var emptied = node;
+            (parent, node) = (node, node.Right);
+
+            while (node.Left is not null)
+            {
+                (parent, node) = (node, node.Left);
+            }
+
+            emptied.Value = node.Value;
+        }
+
+        PutInPlaceOf(node, parent, node.Left ?? node.Right);
         _count--;
         return true;
     }
 
-    // Recursive: the "return the replacement subtree root, caller reassigns
-    // node.Left/node.Right" shape is what makes root-replacement and re-parenting
-    // fall out for free with no manual parent pointers - same convention TreeFold/
-    // LowestCommonAncestor/InOrderTraversal already use.
-    private BinaryTreeNode<TValue>? DeleteRecursive(BinaryTreeNode<TValue>? node, TValue value)
+    private (BinaryTreeNode<TValue>? Parent, BinaryTreeNode<TValue>? Node) Find(TValue value)
     {
-        if (node is null)
+        BinaryTreeNode<TValue>? parent = null;
+        var node = _root;
+
+        while (node is not null)
         {
-            return null;
+            var comparison = _comparer.Compare(value, node.Value);
+
+            if (comparison == 0)
+            {
+                break;
+            }
+
+            (parent, node) = (node, NextStep(node, comparison).Next);
         }
 
-        var comparison = _comparer.Compare(value, node.Value);
-
-        if (comparison < 0)
-        {
-            node.Left = DeleteRecursive(node.Left, value);
-            return node;
-        }
-
-        if (comparison > 0)
-        {
-            node.Right = DeleteRecursive(node.Right, value);
-            return node;
-        }
-
-        return DeleteFoundNode(node);
+        return (parent, node);
     }
 
-    // The found node: leaf/right-only collapse to "return the surviving child"
-    // (null for a leaf); left-only mirrors it. Two children promote the in-order
-    // successor's value (the minimum of the right subtree, which by construction
-    // has no left child, so removing it always lands in the leaf/one-child case
-    // above and the recursion terminates in exactly one more step).
-    private BinaryTreeNode<TValue>? DeleteFoundNode(BinaryTreeNode<TValue> node)
+    private void PutInPlaceOf(BinaryTreeNode<TValue> node, BinaryTreeNode<TValue>? parent, BinaryTreeNode<TValue>? child)
     {
-        if (node.Left is null)
+        if (parent is null)
         {
-            return node.Right;
+            _root = child;
         }
-
-        if (node.Right is null)
+        else if (parent.Left == node)
         {
-            return node.Left;
+            parent.Left = child;
         }
-
-        var successor = FindMin(node.Right);
-        node.Value = successor.Value;
-        node.Right = DeleteRecursive(node.Right, successor.Value);
-        return node;
-    }
-
-    private static BinaryTreeNode<TValue> FindMin(BinaryTreeNode<TValue> node)
-    {
-        while (node.Left is not null)
+        else
         {
-            node = node.Left;
+            parent.Right = child;
         }
-
-        return node;
     }
 
     /// <inheritdoc/>

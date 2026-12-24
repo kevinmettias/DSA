@@ -1,3 +1,5 @@
+using DSAExperimentation.Domain.Computing.FloatingPoint;
+
 namespace DSAExperimentation.Algorithms.RealFunctions.Roots;
 
 /// <summary>Two points between which a function changes sign, and what a step may know of how they were reached.</summary>
@@ -18,7 +20,7 @@ public readonly record struct RootBracket(
     public double Width => Math.Abs(Opposite - Latest);
 
     /// <summary>The point halfway.</summary>
-    public double Middle => Latest + ((Opposite - Latest) / 2);
+    public double Middle => Binary64.Midpoint(Latest, Opposite);
 
     /// <summary>Whether the function is nearer 0 at the latest end than at the other.</summary>
     public bool IsLatestNearer => Math.Abs(LatestValue) <= Math.Abs(OppositeValue);

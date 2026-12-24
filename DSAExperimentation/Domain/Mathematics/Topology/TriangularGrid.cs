@@ -9,6 +9,7 @@ namespace DSAExperimentation.Domain.Mathematics.Topology;
 // the five along its base in the row on that side, and the three around its apex in the row on the
 // other, twelve. A bounded grid ends at its edges; a torus wraps rows and columns, and needs an even
 // number of each so a cell points the same way seen across the wrap. The cells are numbered row by row.
+// The rows and columns are kept less one, so the default value of the type is the grid of one triangle.
 /// <summary>A grid of the triangular tiling, bounded or wrapped into a torus, and each triangle's edge and vertex neighbors.</summary>
 public readonly struct TriangularGrid
 {
@@ -21,6 +22,9 @@ public readonly struct TriangularGrid
         (0, -2), (0, -1), (0, 1), (0, 2),
         (1, -2), (1, -1), (1, 0), (1, 1), (1, 2),
     ];
+
+    private readonly int _rowsLessOne;
+    private readonly int _columnsLessOne;
 
     /// <summary>Initializes a grid.</summary>
     /// <param name="rows">How many rows of triangles; at least one, and even on a torus.</param>
@@ -38,16 +42,16 @@ public readonly struct TriangularGrid
             throw new ArgumentException("A triangular torus needs an even number of rows and of columns, so a cell points the same way across the wrap.");
         }
 
-        Rows = rows;
-        Columns = columns;
+        _rowsLessOne = rows - 1;
+        _columnsLessOne = columns - 1;
         Wraps = wraps;
     }
 
     /// <summary>Gets how many rows of triangles the grid has.</summary>
-    public int Rows { get; }
+    public int Rows => _rowsLessOne + 1;
 
     /// <summary>Gets how many triangles each row holds.</summary>
-    public int Columns { get; }
+    public int Columns => _columnsLessOne + 1;
 
     /// <summary>Gets whether the grid wraps into a torus.</summary>
     public bool Wraps { get; }

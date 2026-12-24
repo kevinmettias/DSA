@@ -27,6 +27,8 @@ public sealed class FibonacciHeap<TKey, TValue>
 
         internal Node? Parent { get; set; }
 
+        internal FibonacciHeap<TKey, TValue>? Heap { get; set; }
+
         internal List<Node> Children { get; } = [];
     }
 
@@ -48,7 +50,7 @@ public sealed class FibonacciHeap<TKey, TValue>
     /// <returns>The node handle for later decrease-key.</returns>
     public Node Add(TKey key, TValue value)
     {
-        var node = new Node(key, value);
+        var node = new Node(key, value) { Heap = this };
         _roots.Add(node);
 
         if (_minimum is null || node.Key.CompareTo(_minimum.Key) < 0)
@@ -63,9 +65,15 @@ public sealed class FibonacciHeap<TKey, TValue>
     /// <summary>Lowers a node's key in place.</summary>
     /// <param name="node">The node handle.</param>
     /// <param name="newKey">The smaller key.</param>
+    /// <exception cref="ArgumentException">The key is larger, or the node is in another heap or was extracted.</exception>
     public void DecreaseKey(Node node, TKey newKey)
     {
         ArgumentNullException.ThrowIfNull(node);
+
+        if (node.Heap != this)
+        {
+            throw new ArgumentException("The node is not in this heap.", nameof(node));
+        }
 
         if (newKey.CompareTo(node.Key) > 0)
         {
@@ -111,6 +119,8 @@ public sealed class FibonacciHeap<TKey, TValue>
         }
 
         minimum.Children.Clear();
+        minimum.Degree = 0;
+        minimum.Heap = null;
         Count--;
 
         if (_roots.Count == 0)
@@ -138,21 +148,20 @@ public sealed class FibonacciHeap<TKey, TValue>
         CutCount++;
     }
 
-    private void CascadingCut(Node parent)
+    // A node below another may lose one child, which marks it; at the second it is cut off itself, and the node above it
+    // has then lost a child in turn. The node above is read first, since a cut forgets it.
+    private void CascadingCut(Node node)
     {
-        if (parent.Parent is null)
+        while (node.Parent is { } above)
         {
-            return;
-        }
+            if (!node.Marked)
+            {
+                node.Marked = true;
+                return;
+            }
 
-        if (!parent.Marked)
-        {
-            parent.Marked = true;
-        }
-        else
-        {
-            Cut(parent);
-            CascadingCut(parent.Parent);
+            Cut(node);
+            node = above;
         }
     }
 

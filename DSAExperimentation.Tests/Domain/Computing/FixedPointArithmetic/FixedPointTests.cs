@@ -40,6 +40,8 @@ public sealed class FixedPointTests
         Assert.Throws<DivideByZeroException>(() => FixedPoint.Divide(FixedPoint.FromInt(1, 8), FixedPoint.Zero(8)));
         Assert.Throws<ArgumentOutOfRangeException>(() => FixedPoint.FromRaw(0, -1));
         Assert.Throws<ArgumentOutOfRangeException>(() => FixedPoint.FromRaw(0, FixedPoint.MaxFractionalBits + 1));
+        Assert.Throws<ArgumentOutOfRangeException>(() => FixedPoint.Zero(-1));
+        Assert.Throws<ArgumentOutOfRangeException>(() => FixedPoint.Zero(FixedPoint.MaxFractionalBits + 1));
     }
 
     // 2^40 * 2^32 = 2^72 does not fit in 64 bits; -2 * 2^62 = -2^63 is the last value that does.

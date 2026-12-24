@@ -3602,17 +3602,21 @@
         {
           "id": "r256",
           "sourceText": "universal gate sets and Solovay–Kitaev are the compilation facts",
-          "status": "witnessed",
-          "notes": "Longer words over H and T come closer to a target; the word is found by search. The recursion of Solovay and Kitaev is absent.",
+          "status": "covered",
+          "notes": "The recursion of Solovay and Kitaev turns any one-qubit gate into a word over H, S and T, whose length grows as a power of the logarithm of the wanted precision, from words found by exhausting the short ones. UniversalGateSets counts what a gate set reaches.",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Algebra/Representations/UniversalGateSets.cs",
-            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/SingleQubitSynthesis.cs"
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/SingleQubitSynthesis.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/SolovayKitaevCompiler.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/CliffordTWords.cs"
           ],
-          "symbol": "UniversalGateSets",
+          "symbol": "SolovayKitaevCompiler",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/UniversalGateSetsTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/UniversalGateSetsTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/SolovayKitaevCompilerTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/CliffordTWordsTests.cs"
           ],
-          "testSymbol": "UniversalGateSetsTests"
+          "testSymbol": "SolovayKitaevCompilerTests"
         },
         {
           "id": "r257",

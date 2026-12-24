@@ -49,6 +49,19 @@ public readonly struct Binary64 : IBinaryFloatFormat
     /// </summary>
     public static double SmallestNormal => BinaryFloat<Binary64>.SmallestNormal;
 
+    // The sum is rounded once and halving it is exact, except among the subnormals, where the sum is exact and the half is
+    // rounded once. Two numbers whose sum is beyond the largest one are large enough for both halves to be exact.
+    /// <summary>The number halfway between two, rounded once; it lies between them however large or small they are.</summary>
+    /// <param name="first">One finite number.</param>
+    /// <param name="second">The other.</param>
+    /// <returns>Half their sum.</returns>
+    public static double Midpoint(double first, double second)
+    {
+        var sum = first + second;
+
+        return double.IsFinite(sum) ? sum / 2 : (first / 2) + (second / 2);
+    }
+
     /// <summary>Sorts a double into its IEEE 754 class.</summary>
     /// <param name="value">The double to classify.</param>
     /// <returns>Its class: a NaN by its quiet bit, otherwise its kind and sign.</returns>

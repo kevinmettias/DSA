@@ -157,4 +157,60 @@ public sealed partial class BinarySearchTreeTests
 
         Assert.Equal(expected, root.Value);
     }
+
+    // Values added in order make every node the right child of the one before. The nodes are linked here by hand, since
+    // adding them one by one would walk the whole chain each time.
+    [Fact]
+    public void TryDelete_FromATreeAsDeepAsItIsLarge_RemovesTheDeepestValues()
+    {
+        const int Last = 100_000;
+        var tree = new BinarySearchTree<int>();
+        tree.Insert(0);
+        var deepest = Assert.IsType<BinaryTreeNode<int>>(tree.Root);
+
+        for (var value = 1; value <= Last; value++)
+        {
+            deepest = deepest.Right = new BinaryTreeNode<int>(value);
+        }
+
+        Assert.True(tree.TryDelete(Last));
+        Assert.True(tree.TryDelete(Last - 2));
+
+        Assert.False(tree.Has(Last));
+        Assert.False(tree.Has(Last - 2));
+        Assert.True(tree.Has(Last - 1));
+    }
+
+    // Against a sorted set, over every shape small trees take.
+    [Fact]
+    public void TryDelete_InAnyOrder_AgreesWithASortedSet()
+    {
+        var random = new Random(20261224);
+
+        for (var round = 0; round < 300; round++)
+        {
+            var (tree, expected) = (new BinarySearchTree<int>(), new SortedSet<int>());
+
+            for (var step = 0; step < 40; step++)
+            {
+                var value = random.Next(16);
+
+                if (random.Next(2) == 0)
+                {
+                    tree.Insert(value);
+                    expected.Add(value);
+                }
+                else
+                {
+                    Assert.Equal(expected.Remove(value), tree.TryDelete(value));
+                }
+
+                Assert.Equal(expected.Count, tree.Count);
+                Assert.Equal(expected, InOrder(tree.Root));
+            }
+        }
+
+        static IEnumerable<int> InOrder(BinaryTreeNode<int>? node) =>
+            node is null ? [] : [.. InOrder(node.Left), node.Value, .. InOrder(node.Right)];
+    }
 }

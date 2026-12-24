@@ -68,4 +68,14 @@ public sealed class IdaStarTests
 
         return distances;
     }
+
+    // An exact estimate leads straight to the target, along as many edges as there are vertices.
+    [Fact]
+    public void ShortestDistance_AlongAPathThroughEveryVertex_IsItsLength()
+    {
+        const int Last = 100_000;
+        var edges = Enumerable.Range(0, Last).Select(from => (from, from + 1, 2)).ToArray();
+
+        Assert.Equal(2 * Last, IdaStar.ShortestDistance(Last + 1, edges, 0, Last, vertex => 2 * (Last - vertex)));
+    }
 }

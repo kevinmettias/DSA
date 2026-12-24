@@ -27,7 +27,7 @@ public interface IMaxFlow
     /// <param name="network">The directed capacity network as weighted successors.</param>
     /// <param name="vertexCount">The number of vertices.</param>
     /// <param name="source">The source vertex.</param>
-    /// <param name="sink">The sink vertex.</param>
+    /// <param name="sink">The sink vertex, not the source.</param>
     /// <returns>The flow value, residual graph and edge flows.</returns>
     FlowResult Compute(
         IWeightedSuccessors<int, ListEdges<int, long>, long> network,

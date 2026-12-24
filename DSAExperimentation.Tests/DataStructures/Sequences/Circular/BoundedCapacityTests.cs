@@ -18,4 +18,12 @@ public sealed partial class BoundedCapacityTests
 
     [Fact]
     public void IsFullAt_TheBound_ReturnsTrue() => Assert.True(new BoundedCapacity(Capacity).IsFullAt(Capacity));
+
+    [Fact]
+    public void Capacity_ByDefault_IsOne()
+    {
+        Assert.Equal(1, default(BoundedCapacity).Capacity);
+        Assert.False(default(BoundedCapacity).IsFullAt(0));
+        Assert.True(default(BoundedCapacity).IsFullAt(1));
+    }
 }

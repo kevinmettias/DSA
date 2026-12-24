@@ -1,6 +1,8 @@
 namespace DSAExperimentation.Domain.Science.Chemistry;
 
-/// <summary>An atomic number: an integer in the inclusive range 1..118.</summary>
+// Kept as the distance from hydrogen's, so that the default value of the type is hydrogen's number and every value there can
+// be names an element.
+/// <summary>An atomic number: an integer in the inclusive range 1..118; 1 by default.</summary>
 public readonly struct AtomicNumber : IEquatable<AtomicNumber>, IComparable<AtomicNumber>
 {
     /// <summary>The smallest atomic number (hydrogen).</summary>
@@ -9,7 +11,7 @@ public readonly struct AtomicNumber : IEquatable<AtomicNumber>, IComparable<Atom
     /// <summary>The largest atomic number (oganesson).</summary>
     public const int Max = 118;
 
-    private readonly int _value;
+    private readonly int _aboveMin;
 
     /// <summary>Creates an atomic number, refusing anything outside 1..118.</summary>
     /// <param name="value">The atomic number Z.</param>
@@ -21,11 +23,11 @@ public readonly struct AtomicNumber : IEquatable<AtomicNumber>, IComparable<Atom
             throw new ArgumentOutOfRangeException(nameof(value), value, $"An atomic number is {Min}..{Max}.");
         }
 
-        _value = value;
+        _aboveMin = value - Min;
     }
 
     /// <summary>The atomic number Z.</summary>
-    public int Value => _value;
+    public int Value => _aboveMin + Min;
 
     /// <summary>Tries to make an atomic number, returning false when the value is outside 1..118.</summary>
     /// <param name="value">The candidate atomic number.</param>
@@ -44,19 +46,19 @@ public readonly struct AtomicNumber : IEquatable<AtomicNumber>, IComparable<Atom
     }
 
     /// <inheritdoc />
-    public bool Equals(AtomicNumber other) => _value == other._value;
+    public bool Equals(AtomicNumber other) => _aboveMin == other._aboveMin;
 
     /// <inheritdoc />
     public override bool Equals(object? obj) => obj is AtomicNumber other && Equals(other);
 
     /// <inheritdoc />
-    public override int GetHashCode() => _value;
+    public override int GetHashCode() => Value;
 
     /// <inheritdoc />
-    public int CompareTo(AtomicNumber other) => _value.CompareTo(other._value);
+    public int CompareTo(AtomicNumber other) => _aboveMin.CompareTo(other._aboveMin);
 
     /// <inheritdoc />
-    public override string ToString() => _value.ToString();
+    public override string ToString() => Value.ToString();
 
     public static bool operator ==(AtomicNumber left, AtomicNumber right) => left.Equals(right);
 

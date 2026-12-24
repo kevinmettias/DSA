@@ -50,27 +50,36 @@ public static class BracketedRoot
         var bracket = new RootBracket(high, highValue, low, lowValue, low, lowValue, Math.Abs(high - low), tolerance + (rounding / 2), 0);
         var evaluations = 2;
 
+        // The steps compute with widths. That of a bracket wider than the largest number is none, and either half's is one.
+        if (double.IsInfinity(bracket.FirstWidth) && evaluations < mostEvaluations)
+        {
+            var half = LookAt(bracket.Middle);
+            bracket = half with { Replaced = half.Opposite, ReplacedValue = half.OppositeValue, FirstWidth = half.Width, Steps = 0 };
+        }
+
         while (!IsDone(bracket, enough) && evaluations < mostEvaluations)
         {
-            var point = MovedIn(step.Choose(bracket), bracket);
-            var value = function(point);
-            evaluations++;
-
-            if (double.IsNaN(value))
-            {
-                throw new InvalidOperationException($"The function is not a number at {point}.");
-            }
-
-            bracket = Next(bracket, point, value);
+            bracket = LookAt(MovedIn(step.Choose(bracket), bracket));
         }
 
         var isExact = bracket.LatestValue == 0 || bracket.OppositeValue == 0;
 
         return new(bracket.IsLatestNearer ? bracket.Latest : bracket.Opposite, isExact ? 0 : bracket.Width, evaluations, IsDone(bracket, enough));
+
+        RootBracket LookAt(double point)
+        {
+            var value = function(point);
+            evaluations++;
+
+            return double.IsNaN(value)
+                ? throw new InvalidOperationException($"The function is not a number at {point}.")
+                : Next(bracket, point, value);
+        }
     }
 
+    // The last of these is for ends so near 0 that they are next to each other and the rounding of their size is none.
     private static bool IsDone(in RootBracket bracket, double enough) =>
-        bracket.Width <= enough || bracket.LatestValue == 0 || bracket.OppositeValue == 0;
+        bracket.Width <= enough || bracket.LatestValue == 0 || bracket.OppositeValue == 0 || !bracket.Holds(bracket.Middle);
 
     // Half the resolution in from either end at least. A step that has all but found the root from one side lands
     // just past it that way, and the far end follows.

@@ -2543,8 +2543,8 @@
         {
           "id": "circuits_gates_and_qft",
           "topic": "Reversible circuit DAGs, gates, QFT and universal gate sets",
-          "status": "witnessed",
-          "notes": "Circuits as graphs of gates, the Fourier transform on any register, and words in Clifford+T that approximate a one-qubit gate. The general approximation theorem is not shown.",
+          "status": "covered",
+          "notes": "Circuits as graphs of gates, the Fourier transform on any register, and the compilation of any one-qubit gate into Clifford+T to any precision by the recursion of Solovay and Kitaev.",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Algebra/Representations/GateCircuit.cs",
             "DSAExperimentation/Domain/Mathematics/Algebra/Representations/CircuitGate.cs",
@@ -2553,7 +2553,9 @@
             "DSAExperimentation/Domain/Mathematics/Algebra/Representations/UniversalGateSets.cs",
             "DSAExperimentation/Domain/Mathematics/Algebra/Representations/SimonAlgorithm.cs",
             "DSAExperimentation/Domain/Mathematics/Algebra/Representations/ShorReduction.cs",
-            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/SingleQubitSynthesis.cs"
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/SingleQubitSynthesis.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/SolovayKitaevCompiler.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/CliffordTWords.cs"
           ],
           "symbol": "GateCircuit",
           "tests": [
@@ -2563,7 +2565,9 @@
             "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/UniversalGateSetsTests.cs",
             "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/SimonAlgorithmTests.cs",
             "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/ShorReductionTests.cs",
-            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/SingleQubitSynthesisTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/SingleQubitSynthesisTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/SolovayKitaevCompilerTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/CliffordTWordsTests.cs"
           ],
           "testSymbol": "GateCircuitTests"
         },
@@ -2638,15 +2642,17 @@
           "id": "asymptotic_quantum_compilation",
           "topic": "Multi-qubit transpilation and asymptotically efficient Solovay-Kitaev compilation",
           "status": "witnessed",
-          "notes": "Finite local H/X/CNOT involution cancellation is implemented and tested; multi-qubit transpilation, deeper circuit optimization and asymptotically efficient Solovay-Kitaev compilation remain deferred.",
+          "notes": "The recursion of Solovay and Kitaev for one qubit, and the cancellation of neighbouring gates in a circuit. The routing of circuits of many qubits onto a machine that couples only some of them is absent.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/CircuitOptimizer.cs"
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/CircuitOptimizer.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/SolovayKitaevCompiler.cs"
           ],
-          "symbol": "CircuitOptimizer",
+          "symbol": "SolovayKitaevCompiler",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/CircuitOptimizerTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/CircuitOptimizerTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/SolovayKitaevCompilerTests.cs"
           ],
-          "testSymbol": "CircuitOptimizerTests"
+          "testSymbol": "SolovayKitaevCompilerTests"
         }
       ]
     },

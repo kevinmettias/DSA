@@ -63,4 +63,7 @@ public sealed partial class CellsNearStonesTests
     private static int StepsBetween(int cell, int other) => Math.Max(
         Math.Abs((cell / GomokuBoard.Size) - (other / GomokuBoard.Size)),
         Math.Abs((cell % GomokuBoard.Size) - (other % GomokuBoard.Size)));
+
+    [Fact]
+    public void Reach_ByDefault_IsOne() => Assert.Equal(1, default(CellsNearStones<GomokuBoard, KOrMore>).Reach);
 }

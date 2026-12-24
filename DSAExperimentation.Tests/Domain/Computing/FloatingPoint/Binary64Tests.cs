@@ -131,4 +131,38 @@ public sealed partial class Binary64Tests
 
     private static double AsDouble(AffinelyExtendedReal<long> limit) =>
         limit.TryGetFinite(out var finite) ? finite : double.PositiveInfinity;
+
+    [Fact]
+    public void Midpoint_IsHalfTheSumRoundedOnceHoweverLargeOrSmall()
+    {
+        Assert.Equal(1.5, Binary64.Midpoint(1, 2));
+        Assert.Equal(double.MaxValue, Binary64.Midpoint(double.MaxValue, double.MaxValue));
+        Assert.Equal(0, Binary64.Midpoint(double.MinValue, double.MaxValue));
+        Assert.Equal(2 * double.Epsilon, Binary64.Midpoint(double.Epsilon, 3 * double.Epsilon));
+        Assert.Equal(double.Epsilon, Binary64.Midpoint(double.Epsilon, double.Epsilon));
+        Assert.Equal(2 * double.Epsilon, Binary64.Midpoint(double.Epsilon, 2 * double.Epsilon));
+    }
+
+    // Numbers of every size.
+    [Fact]
+    public void Midpoint_OfAnyTwoNumbers_LiesBetweenThemWhicheverIsFirst()
+    {
+        var random = new Random(20261224);
+
+        for (var pair = 0; pair < 10_000; pair++)
+        {
+            var (first, second) = (Any(), Any());
+            var middle = Binary64.Midpoint(first, second);
+
+            Assert.InRange(middle, Math.Min(first, second), Math.Max(first, second));
+            Assert.Equal(middle, Binary64.Midpoint(second, first));
+        }
+
+        double Any()
+        {
+            var value = BitConverter.Int64BitsToDouble(random.NextInt64(long.MinValue, long.MaxValue));
+
+            return double.IsFinite(value) ? value : 0;
+        }
+    }
 }

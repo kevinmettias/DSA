@@ -27,4 +27,19 @@ public sealed class ExpressionEvaluatorTests
         Assert.Throws<DivideByZeroException>(() => ExpressionEvaluator.EvaluateTree(tree));
         Assert.Throws<DivideByZeroException>(() => ExpressionEvaluator.Execute(program));
     }
+
+    // 1 + 1 + … + 1 from the left: each sum is the left part of the next.
+    [Fact]
+    public void Compile_ATreeAsDeepAsItIsLarge_GivesAProgramForIt()
+    {
+        const int Sums = 100_000;
+        ExpressionNode tree = new NumberNode(1);
+
+        for (var sum = 0; sum < Sums; sum++)
+        {
+            tree = new BinaryNode(BinaryOperator.Add, tree, new NumberNode(1));
+        }
+
+        Assert.Equal(Sums + 1, ExpressionEvaluator.Execute(ExpressionEvaluator.Compile(tree)));
+    }
 }

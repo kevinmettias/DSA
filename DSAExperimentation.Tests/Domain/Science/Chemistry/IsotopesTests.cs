@@ -88,4 +88,19 @@ public sealed class IsotopesTests
         Assert.True(HalfLife.FromYears(1).TotalSeconds > HalfLife.FromDays(1).TotalSeconds);
         Assert.Throws<ArgumentOutOfRangeException>(() => HalfLife.FromYears(-1));
     }
+
+    // A mass number no one has set is the smallest one. A half-life no one has set is none, and is not taken for a short one.
+    [Fact]
+    public void DefaultValues_AreAMassNumberAndNoHalfLife()
+    {
+        Assert.Equal(1, default(MassNumber).Value);
+        Assert.Equal(new MassNumber(1), default);
+        Assert.Equal("H-1", Isotopes.ByElementAndMass(default, default)?.Notation);
+
+        Assert.Throws<InvalidOperationException>(() => default(HalfLife).TotalSeconds);
+        Assert.Throws<InvalidOperationException>(() => default(HalfLife).TotalYears);
+        Assert.Throws<InvalidOperationException>(() => HalfLife.FromDays(1).CompareTo(default));
+        Assert.Throws<InvalidOperationException>(() => Isotopes.ByHalfLifeAtLeast(default));
+        Assert.NotEqual(HalfLife.FromDays(1), default);
+    }
 }

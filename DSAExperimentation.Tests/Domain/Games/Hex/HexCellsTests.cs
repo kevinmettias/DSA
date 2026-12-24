@@ -59,4 +59,15 @@ public sealed partial class HexCellsTests
     [InlineData(9)]
     public void Constructor_ASideNoWordHolds_Throws(int side) =>
         Assert.Throws<ArgumentOutOfRangeException>(() => new HexCells(side));
+
+    [Fact]
+    public void DefaultValue_IsTheBoardOfOneCell()
+    {
+        var cells = default(HexCells);
+
+        Assert.Equal((1, 1UL), (cells.Side, cells.All));
+        Assert.Equal(0UL, cells.Around(1));
+        Assert.All([HexPlayer.Vertical, HexPlayer.Horizontal], player => Assert.Equal((1UL, 1UL), (cells.NearSide(player), cells.FarSide(player))));
+        Assert.Equal(new HexCells(1), cells);
+    }
 }

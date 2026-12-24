@@ -15,9 +15,9 @@ public sealed class W20CompilerOsTests
         var frontiers = Dominators.DominanceFrontiers(5, edges);
 
         Assert.Equal([-1, 0, 0, 0, 3], immediate);
-        Assert.Equal(1UL << 3, frontiers[1]);
-        Assert.Equal(1UL << 3, frontiers[2]);
-        Assert.Equal(0UL, frontiers[3]);
+        Assert.Equal([3], frontiers[1]);
+        Assert.Equal([3], frontiers[2]);
+        Assert.Empty(frontiers[3]);
 
         Assert.Equal(immediate, LengauerTarjan.ImmediateDominators(5, edges));
         (int From, int To)[] loop = [(0, 1), (1, 2), (2, 3), (3, 1), (2, 4)];
@@ -34,11 +34,11 @@ public sealed class W20CompilerOsTests
     public void ReachingDefinitions_AndDeadlockDetection_Hold()
     {
         (int From, int To)[] edges = [(0, 1), (1, 2)];
-        var defs = ReachingDefinitions.Analyze(3, edges, [1UL, 2UL, 0UL], [0UL, 0UL, 0UL]);
+        var defs = ReachingDefinitions.Analyze(3, edges, [[0], [1], []], [[], [], []]);
 
-        Assert.Equal(1UL, defs[0]);
-        Assert.Equal(3UL, defs[1]);
-        Assert.Equal(3UL, defs[2]);
+        Assert.Equal([0], defs[0]);
+        Assert.Equal([0, 1], defs[1].Order());
+        Assert.Equal([0, 1], defs[2].Order());
 
         Assert.True(DeadlockDetection.HasDeadlock(3, [(0, 1), (1, 2), (2, 0)]));
         Assert.False(DeadlockDetection.HasDeadlock(3, [(0, 1), (1, 2)]));

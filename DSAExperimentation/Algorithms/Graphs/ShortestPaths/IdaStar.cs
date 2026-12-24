@@ -2,7 +2,8 @@ namespace DSAExperimentation.Algorithms.Graphs.ShortestPaths;
 
 // A shortest path over nonnegative weights never needs a vertex twice, so the search skips the vertices already on
 // its path. That leaves finitely many paths, and an unreachable target is reported once no estimate is left to raise
-// the threshold to. It keeps no other memory, so the time can be exponential in the number of vertices.
+// the threshold to. It keeps no memory but the path, so the time can be exponential in the number of vertices; with an
+// exact estimate it is not, and the path may then have as many edges as there are vertices.
 /// <summary>Iterative deepening A* (IDA*) for weighted shortest paths.</summary>
 public static class IdaStar
 {
@@ -48,10 +49,10 @@ public static class IdaStar
         long threshold = heuristic(source);
         while (threshold < long.MaxValue)
         {
-            var next = long.MaxValue;
-            if (Search(source, 0, ref next) is { } distance)
+            var (distance, next) = Search();
+            if (distance is { } found)
             {
-                return checked((int)distance);
+                return checked((int)found);
             }
 
             threshold = next;
@@ -60,31 +61,48 @@ public static class IdaStar
         return int.MaxValue;
 
         // The distance when the target is within the threshold, otherwise null and the least estimate beyond it.
-        long? Search(int current, long cost, ref long nextThreshold)
+        (long? Distance, long Next) Search()
         {
-            var estimate = cost + heuristic(current);
-            if (estimate > threshold)
-            {
-                nextThreshold = Math.Min(nextThreshold, estimate);
-                return null;
-            }
+            var next = long.MaxValue;
+            var path = new Stack<(int Vertex, long Cost, int Tried)>([(source, 0, 0)]);
 
-            if (current == target)
+            while (path.TryPop(out var at))
             {
-                return cost;
-            }
-
-            onPath[current] = true;
-            foreach (var (next, weight) in adjacency[current])
-            {
-                if (!onPath[next] && Search(next, cost + weight, ref nextThreshold) is { } distance)
+                var (current, cost, tried) = at;
+                if (tried == 0)
                 {
-                    return distance;
+                    var estimate = cost + heuristic(current);
+                    if (estimate > threshold)
+                    {
+                        next = Math.Min(next, estimate);
+                        continue;
+                    }
+
+                    if (current == target)
+                    {
+                        return (cost, next);
+                    }
+
+                    onPath[current] = true;
                 }
+
+                while (tried < adjacency[current].Count && onPath[adjacency[current][tried].To])
+                {
+                    tried++;
+                }
+
+                if (tried == adjacency[current].Count)
+                {
+                    onPath[current] = false;
+                    continue;
+                }
+
+                var (to, weight) = adjacency[current][tried];
+                path.Push((current, cost, tried + 1));
+                path.Push((to, cost + weight, 0));
             }
 
-            onPath[current] = false;
-            return null;
+            return (null, next);
         }
     }
 }

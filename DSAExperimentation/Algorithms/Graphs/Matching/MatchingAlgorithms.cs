@@ -3,55 +3,25 @@ using DSAExperimentation.DataStructures.Capabilities.Matching;
 namespace DSAExperimentation.Algorithms.Graphs.Matching;
 
 // Bipartite maximum matching (Kuhn augmenting paths and Hopcroft-Karp layers), weighted square
-// assignment (Hungarian potentials), exact general-graph maximum matching for small finite
-// witnesses, and stable marriage (Gale-Shapley with its stability law).
+// assignment (Hungarian potentials), and stable marriage (Gale-Shapley with its stability law).
 /// <summary>Bipartite maximum matching by Kuhn augmenting paths.</summary>
 public readonly struct KuhnMatching : IMatching
 {
     /// <inheritdoc/>
     public int[] MaximumMatching(int leftCount, int rightCount, IReadOnlyList<(int Left, int Right)> edges)
     {
-        var adjacency = BuildAdjacency(leftCount, rightCount, edges);
-        var rightMatch = new int[rightCount];
-        Array.Fill(rightMatch, -1);
-        var leftMatch = new int[leftCount];
-        Array.Fill(leftMatch, -1);
+        var paths = new AlternatingPaths(BuildAdjacency(leftCount, rightCount, edges), rightCount);
 
         for (var left = 0; left < leftCount; left++)
         {
-            var visited = new bool[rightCount];
-            TryAugment(left, adjacency, rightMatch, leftMatch, visited);
-        }
-
-        return leftMatch;
-    }
-
-    private static bool TryAugment(
-        int left,
-        List<int>[] adjacency,
-        int[] rightMatch,
-        int[] leftMatch,
-        bool[] visited)
-    {
-        foreach (var right in adjacency[left])
-        {
-            if (visited[right])
+            // What a search in vain has looked at leads nowhere until the matching changes.
+            if (paths.TryAugment(left))
             {
-                continue;
-            }
-
-            visited[right] = true;
-
-            if (rightMatch[right] < 0
-                || TryAugment(rightMatch[right], adjacency, rightMatch, leftMatch, visited))
-            {
-                rightMatch[right] = left;
-                leftMatch[left] = right;
-                return true;
+                paths.Forget();
             }
         }
 
-        return false;
+        return paths.LeftMatch;
     }
 
     internal static List<int>[] BuildAdjacency(
@@ -81,6 +51,8 @@ public readonly struct KuhnMatching : IMatching
     }
 }
 
+// Every phase takes shortest paths that share no vertex until none is left, and the shortest path is longer after it. So
+// there are at most about 2√V phases, and each looks at every edge a few times.
 /// <summary>Bipartite maximum matching by Hopcroft-Karp breadth-first layers and DFS.</summary>
 public readonly struct HopcroftKarpMatching : IMatching
 {
@@ -88,94 +60,50 @@ public readonly struct HopcroftKarpMatching : IMatching
     public int[] MaximumMatching(int leftCount, int rightCount, IReadOnlyList<(int Left, int Right)> edges)
     {
         var adjacency = KuhnMatching.BuildAdjacency(leftCount, rightCount, edges);
-        var leftMatch = new int[leftCount];
-        var rightMatch = new int[rightCount];
-        Array.Fill(leftMatch, -1);
-        Array.Fill(rightMatch, -1);
+        var paths = new AlternatingPaths(adjacency, rightCount);
 
-        while (true)
+        while (Layers(adjacency, paths) is { } layers)
         {
-            var distance = new int[leftCount];
-            Array.Fill(distance, -1);
-            var queue = new Queue<int>();
+            paths.Forget();
 
             for (var left = 0; left < leftCount; left++)
             {
-                if (leftMatch[left] < 0)
+                if (paths.LeftMatch[left] < 0)
                 {
-                    distance[left] = 0;
-                    queue.Enqueue(left);
-                }
-            }
-
-            var found = false;
-
-            while (queue.Count > 0)
-            {
-                var left = queue.Dequeue();
-
-                foreach (var right in adjacency[left])
-                {
-                    var next = rightMatch[right];
-
-                    if (next < 0)
-                    {
-                        found = true;
-                    }
-                    else if (distance[next] < 0)
-                    {
-                        distance[next] = distance[left] + 1;
-                        queue.Enqueue(next);
-                    }
-                }
-            }
-
-            if (!found)
-            {
-                break;
-            }
-
-            for (var left = 0; left < leftCount; left++)
-            {
-                if (leftMatch[left] < 0)
-                {
-                    var visited = new bool[rightCount];
-                    TryLayeredAugment(left, adjacency, rightMatch, leftMatch, distance, visited);
+                    paths.TryAugment(left, layers);
                 }
             }
         }
 
-        return leftMatch;
+        return paths.LeftMatch;
     }
 
-    private static bool TryLayeredAugment(
-        int left,
-        List<int>[] adjacency,
-        int[] rightMatch,
-        int[] leftMatch,
-        int[] distance,
-        bool[] visited)
+    // How many matched edges lie between each left vertex and the nearest free one, up to the first layer with a free right
+    // vertex beside it, and -1 beyond it; or null when no layer has one, since the matching is then a largest one.
+    private static int[]? Layers(List<int>[] adjacency, AlternatingPaths paths)
     {
-        foreach (var right in adjacency[left])
+        var layers = new int[adjacency.Length];
+        Array.Fill(layers, -1);
+        var layer = Enumerable.Range(0, adjacency.Length).Where(left => paths.LeftMatch[left] < 0).ToList();
+
+        for (var depth = 0; layer.Count > 0; depth++)
         {
-            if (visited[right])
+            foreach (var left in layer)
             {
-                continue;
+                layers[left] = depth;
             }
 
-            visited[right] = true;
-            var next = rightMatch[right];
+            var reached = layer.SelectMany(left => adjacency[left]).Select(right => paths.RightMatch[right]).ToList();
 
-            if (next < 0 || (distance[next] == distance[left] + 1
-                && TryLayeredAugment(next, adjacency, rightMatch, leftMatch, distance, visited)))
+            if (reached.Contains(-1))
             {
-                rightMatch[right] = left;
-                leftMatch[left] = right;
-                return true;
+                return layers;
             }
+
+            layer = reached.Where(left => layers[left] < 0).Distinct().ToList();
         }
 
-        return false;
+        return null;
     }
 }
 
@@ -276,90 +204,6 @@ public static class HungarianAssignment
         }
 
         return assignment;
-    }
-}
-
-/// <summary>Exact general-graph maximum matching for small finite witnesses (odd cycles included).</summary>
-public static class GeneralMatching
-{
-    /// <summary>Finds a maximum matching of a general undirected graph by exact search.</summary>
-    /// <param name="vertexCount">The number of vertices.</param>
-    /// <param name="edges">The undirected edges.</param>
-    /// <returns>The mate per vertex, or -1 for unmatched.</returns>
-    public static int[] MaximumMatching(int vertexCount, IReadOnlyList<(int First, int Second)> edges)
-    {
-        var adjacency = new bool[vertexCount, vertexCount];
-
-        foreach (var (first, second) in edges)
-        {
-            if (first < 0 || first >= vertexCount || second < 0 || second >= vertexCount || first == second)
-            {
-                throw new ArgumentOutOfRangeException(nameof(edges));
-            }
-
-            adjacency[first, second] = true;
-            adjacency[second, first] = true;
-        }
-
-        var best = new int[vertexCount];
-        Array.Fill(best, -1);
-        var current = new int[vertexCount];
-        Array.Fill(current, -1);
-        Search(0, adjacency, current, best, vertexCount);
-        return best;
-    }
-
-    private static void Search(int start, bool[,] adjacency, int[] current, int[] best, int vertexCount)
-    {
-        var vertex = -1;
-
-        for (var index = start; index < vertexCount; index++)
-        {
-            if (current[index] < 0)
-            {
-                vertex = index;
-                break;
-            }
-        }
-
-        if (vertex < 0)
-        {
-            if (MatchingSize(current) > MatchingSize(best))
-            {
-                Array.Copy(current, best, current.Length);
-            }
-
-            return;
-        }
-
-        for (var other = vertex + 1; other < vertexCount; other++)
-        {
-            if (current[other] < 0 && adjacency[vertex, other])
-            {
-                current[vertex] = other;
-                current[other] = vertex;
-                Search(vertex + 1, adjacency, current, best, vertexCount);
-                current[vertex] = -1;
-                current[other] = -1;
-            }
-        }
-
-        Search(vertex + 1, adjacency, current, best, vertexCount);
-    }
-
-    private static int MatchingSize(int[] matching)
-    {
-        var count = 0;
-
-        for (var index = 0; index < matching.Length; index++)
-        {
-            if (matching[index] > index)
-            {
-                count++;
-            }
-        }
-
-        return count;
     }
 }
 

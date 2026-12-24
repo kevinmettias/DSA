@@ -68,6 +68,16 @@ public sealed partial class TriangularGridTests
     public void Constructor_ATorusWithAnOddSide_Throws(int rows, int columns) =>
         Assert.Throws<ArgumentException>(() => new TriangularGrid(rows, columns, wraps: true));
 
+    [Fact]
+    public void DefaultValue_IsTheGridOfOneTriangle()
+    {
+        var grid = default(TriangularGrid);
+
+        Assert.Equal((1, 1, 1, false), (grid.Rows, grid.Columns, grid.CellCount, grid.Wraps));
+        Assert.True(grid.PointsUp(0));
+        Assert.Empty(Neighbors(grid, 0, TriangleAdjacency.Vertex));
+    }
+
     private static List<int> Neighbors(TriangularGrid grid, int cell, TriangleAdjacency adjacency)
     {
         var neighbors = new List<int>();

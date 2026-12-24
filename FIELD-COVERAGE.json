@@ -395,7 +395,7 @@
     {
       "source": "Quantum computing — Shor/Grover, the QFT, quantum circuits, gate sets, and BQP/QMA",
       "status": "partial",
-      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 15 requirements — 8 covered, 6 witnessed, 0 partial, 0 missing, 0 deferred, 1 context, 0 out of scope. Open: r251, r256, r257, r258, r260, r261.",
+      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 15 requirements — 9 covered, 5 witnessed, 0 partial, 0 missing, 0 deferred, 1 context, 0 out of scope. Open: r251, r257, r258, r260, r261.",
       "evidence": [
         "DSAExperimentation/Domain/Mathematics/Algebra/Representations/ShorReduction.cs",
         "DSAExperimentation/Domain/Mathematics/Algebra/Representations/StateVectorSimulation.cs"

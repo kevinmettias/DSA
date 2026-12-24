@@ -22,9 +22,9 @@ public readonly record struct FixedPoint
     public int FractionalBits { get; }
 
     /// <summary>The additive identity, zero raw with the given fractional bits.</summary>
-    /// <param name="fractionalBits">The number of fractional bits.</param>
+    /// <param name="fractionalBits">The number of fractional bits, from zero to 62.</param>
     /// <returns>Zero in that format.</returns>
-    public static FixedPoint Zero(int fractionalBits) => new(0, fractionalBits);
+    public static FixedPoint Zero(int fractionalBits) => FromRaw(0, fractionalBits);
 
     /// <summary>Makes a value from its raw integer representation.</summary>
     /// <param name="raw">The scaled integer.</param>

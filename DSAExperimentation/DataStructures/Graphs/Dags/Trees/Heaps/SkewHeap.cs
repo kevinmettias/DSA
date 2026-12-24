@@ -78,27 +78,41 @@ public sealed class SkewHeap<Element, TOrder> : IMeldablePriorityQueue<Element, 
     }
 
     // The higher-priority root stands above; its right spine merges with the other heap, and the
-    // children swap unconditionally - the swap, not a stored rank, is the balance.
+    // children swap unconditionally - the swap, not a stored rank, is the balance. Only the average
+    // merge is short: one may walk a spine as long as the heap is large, so the walk goes down the
+    // spine in a loop and hangs each root where the swap would have put it, on the left of the last one.
     private static Node? Merge(Node? left, Node? right)
     {
-        if (left is null)
+        Node? root = null;
+        Node? last = null;
+
+        while (left is not null && right is not null)
         {
-            return right;
+            if (TOrder.HasPriority(right.Value, left.Value))
+            {
+                (left, right) = (right, left);
+            }
+
+            Hang(left);
+            last = left;
+            left = last.Right;
+            last.Right = last.Left;
         }
 
-        if (right is null)
-        {
-            return left;
-        }
+        Hang(left ?? right);
+        return root;
 
-        if (TOrder.HasPriority(right.Value, left.Value))
+        void Hang(Node? node)
         {
-            (left, right) = (right, left);
+            if (last is null)
+            {
+                root = node;
+            }
+            else
+            {
+                last.Left = node;
+            }
         }
-
-        left.Right = Merge(left.Right, right);
-        (left.Left, left.Right) = (left.Right, left.Left);
-        return left;
     }
 
     private sealed class Node(Element value)

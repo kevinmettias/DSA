@@ -7,15 +7,21 @@ public sealed class ComputationGraph
     private readonly Dictionary<int, List<int>> _dependents = [];
     private readonly List<int> _lastOrder = [];
 
-    /// <summary>Adds a computation node.</summary>
+    /// <summary>Adds a computation node, which the next recomputation evaluates.</summary>
     /// <param name="id">The node id.</param>
-    /// <param name="dependencies">The prerequisite node ids.</param>
-    /// <param name="evaluate">The evaluator over dependency values.</param>
+    /// <param name="dependencies">The prerequisite node ids, which may be added later.</param>
+    /// <param name="evaluate">The evaluator over dependency values; for a node without any, its value until an input is set.</param>
+    /// <exception cref="ArgumentException">There is a node with this id already.</exception>
     public void AddNode(int id, IReadOnlyList<int> dependencies, Func<IReadOnlyList<double>, double> evaluate)
     {
         ArgumentNullException.ThrowIfNull(dependencies);
         ArgumentNullException.ThrowIfNull(evaluate);
-        _nodes[id] = new Node(id, [.. dependencies], evaluate);
+
+        if (!_nodes.TryAdd(id, new Node(id, [.. dependencies], evaluate) { Dirty = true }))
+        {
+            throw new ArgumentException($"There is a node {id} already.", nameof(id));
+        }
+
         _dependents.TryAdd(id, []);
 
         foreach (var dependency in dependencies)
@@ -58,46 +64,24 @@ public sealed class ComputationGraph
         }
 
         node.InputValue = value;
-        MarkDirty(id, new HashSet<int>());
+        MarkDirty(id);
     }
 
     /// <summary>Re-evaluates only dirty nodes in a valid topological order.</summary>
     public void RecomputeDirty()
     {
         _lastOrder.Clear();
-        var order = TopologicalOrder(X => _nodes[X].Dependencies);
 
-        foreach (var id in order)
+        foreach (var id in TopologicalOrder())
         {
             var node = _nodes[id];
 
-            if (!node.InputValue.HasValue && !node.Dirty)
+            if (!node.Dirty)
             {
                 continue;
             }
 
-            if (node.Dependencies.Count == 0)
-            {
-                if (!node.Dirty)
-                {
-                    continue;
-                }
-
-                node.Value = node.InputValue ?? 0.0;
-                node.HasValue = true;
-                node.Dirty = false;
-                node.EvaluationCount++;
-                _lastOrder.Add(id);
-                continue;
-            }
-
-            if (!node.Dirty && node.HasValue)
-            {
-                continue;
-            }
-
-            var inputs = node.Dependencies.Select(dependency => _nodes[dependency].Value).ToArray();
-            node.Value = node.Evaluate(inputs);
+            node.Value = node.InputValue ?? node.Evaluate([.. node.Dependencies.Select(dependency => _nodes[dependency].Value)]);
             node.HasValue = true;
             node.Dirty = false;
             node.EvaluationCount++;
@@ -105,29 +89,31 @@ public sealed class ComputationGraph
         }
     }
 
-    private void MarkDirty(int node, HashSet<int> visited)
+    // What depends on a dirty node is dirty already, so the marking stops there. A chain of nodes can be as long as the
+    // graph is large, so the nodes still to mark wait in a list and not in calls.
+    private void MarkDirty(int changed)
     {
-        if (!visited.Add(node))
-        {
-            return;
-        }
+        _nodes[changed].Dirty = true;
+        var marked = new Stack<int>([changed]);
 
-        _nodes[node].Dirty = true;
-
-        if (!_dependents.TryGetValue(node, out var dependents))
+        while (marked.TryPop(out var node))
         {
-            return;
-        }
-
-        foreach (var dependent in dependents)
-        {
-            MarkDirty(dependent, visited);
+            foreach (var dependent in _dependents[node].Where(dependent => !_nodes[dependent].Dirty))
+            {
+                _nodes[dependent].Dirty = true;
+                marked.Push(dependent);
+            }
         }
     }
 
-    private List<int> TopologicalOrder(Func<int, IReadOnlyList<int>> dependencies)
+    private List<int> TopologicalOrder()
     {
-        var inDegree = _nodes.Keys.ToDictionary(id => id, id => dependencies(id).Count);
+        if (_dependents.Keys.Where(id => !_nodes.ContainsKey(id)).ToArray() is [var missing, ..])
+        {
+            throw new InvalidOperationException($"A node depends on node {missing}, which was never added.");
+        }
+
+        var inDegree = _nodes.ToDictionary(pair => pair.Key, pair => pair.Value.Dependencies.Count);
         var queue = new Queue<int>(_nodes.Keys.Where(id => inDegree[id] == 0).Order());
         var order = new List<int>();
 

@@ -25,7 +25,7 @@ Repository-wide documentation map: [DOCUMENTS.md](../../../DOCUMENTS.md).
 | --- | --- |
 | Computational model | Precomputed or running partial aggregation |
 | Mathematical operation | Accumulate prefix totals, balances, or differences while scanning |
-| Structural restriction | Static finite sequence of group-valued or balance-changing entries |
+| Structural restriction | Static finite sequence whose entries combine associatively into a running total, balance or state |
 | Further restriction | State updates are local and recorded prefix states can be matched or compared |
 | Algebra | Prefix products before each index and suffix products after it multiply to every other element without division |
 | Representation | Left prefix product and right suffix product arrays |

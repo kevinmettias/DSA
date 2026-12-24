@@ -13,7 +13,7 @@ not yet configured. ARCHITECTURE 21.10.
 Representations:
 
 - General graph — an arbitrary graph over vertices and successors
-- Validated DAG — a graph with unique ancestry and acyclicity checked at construction
+- Validated DAG — a graph whose acyclicity is checked at construction; descendants may be shared
 - Validated tree — a tree with one root and a unique parent for every other vertex
 - Binary tree — a tree whose vertices have at most two ordered child slots
 

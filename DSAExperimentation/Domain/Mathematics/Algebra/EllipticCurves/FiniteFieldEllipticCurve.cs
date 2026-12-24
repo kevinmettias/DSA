@@ -22,10 +22,13 @@ public readonly record struct EllipticPoint(bool IsInfinity, int X, int Y)
 // (4a³ + 27b² ≠ 0 mod p). Point addition uses the chord/tangent formulas with modular inverses,
 // and scalar multiplication is double-and-add; the group laws and Hasse's point-count bound are
 // checked on small fields. A residue has up to 31 bits, so a product of two fits a long and a product of
-// three does not: every product is reduced before the next.
+// three does not: every product is reduced before the next. No curve stands out as the usual one, so the default value of
+// the type has no field, and says so when it is used.
 /// <summary>An elliptic curve over the prime field F_p with its point group operations.</summary>
 public readonly struct EllipticCurve
 {
+    private readonly int _prime;
+
     /// <summary>Builds the curve y² = x³ + a x + b over F_p.</summary>
     /// <param name="prime">The prime field modulus.</param>
     /// <param name="a">The x coefficient modulo p.</param>
@@ -37,7 +40,7 @@ public readonly struct EllipticCurve
             throw new ArgumentOutOfRangeException(nameof(prime));
         }
 
-        P = prime;
+        _prime = prime;
         A = (int)Mod(a, prime);
         B = (int)Mod(b, prime);
         var cube = Mod(Mod((long)A * A, prime) * A, prime);
@@ -50,7 +53,10 @@ public readonly struct EllipticCurve
     }
 
     /// <summary>The prime field modulus p.</summary>
-    public int P { get; }
+    /// <exception cref="InvalidOperationException">This is the type's default value, which is no curve.</exception>
+    public int P => _prime != 0
+        ? _prime
+        : throw new InvalidOperationException("This is no curve yet: give the constructor a prime and two coefficients.");
 
     /// <summary>The curve coefficient a modulo p.</summary>
     public int A { get; }

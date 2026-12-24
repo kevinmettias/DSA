@@ -40,4 +40,14 @@ public sealed partial class ScaledGameTests
     [InlineData(-1)]
     public void Constructor_AFactorNotAboveZero_Throws(int factor) =>
         Assert.Throws<ArgumentOutOfRangeException>(() => new ScaledGame<TakeAwayGame, int, int>(new(3), factor));
+
+    [Fact]
+    public void Factor_ByDefault_IsOne()
+    {
+        var scaled = default(ScaledGame<TakeAwayGame, int, int>);
+
+        Assert.Equal(1, scaled.Factor);
+        Assert.Equal(default(TakeAwayGame).ValueWhenOver(0), scaled.ValueWhenOver(0));
+        Assert.NotEqual(0, scaled.ValueWhenOver(0));
+    }
 }

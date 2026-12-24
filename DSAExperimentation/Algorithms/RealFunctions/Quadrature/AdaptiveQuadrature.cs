@@ -69,7 +69,7 @@ public static class AdaptiveQuadrature
         while (!IsEnough() && evaluations + (2 * rule.Nodes.Length) <= mostEvaluations
             && panels.TryPop(out var worst))
         {
-            var middle = worst.Low + ((worst.High - worst.Low) / 2);
+            var middle = Binary64.Midpoint(worst.Low, worst.High);
             var (left, right) = (PanelOf(folded, worst.Low, middle, rule), PanelOf(folded, middle, worst.High, rule));
             panels.Push(left);
             panels.Push(right);
@@ -102,7 +102,11 @@ public static class AdaptiveQuadrature
     private static Panel PanelOf<TRule>(Func<double, double> function, double low, double high, TRule rule)
         where TRule : struct, INestedQuadratureRule
     {
-        var (half, middle) = ((high - low) / 2, low + ((high - low) / 2));
+        // Half the width is the weights' scale. The width of the widest range is beyond the largest number and its half is
+        // not; half of the smallest width is rounded and the width is not. So the width is halved with the sum if there is one.
+        var width = high - low;
+        var (length, share) = double.IsFinite(width) ? (width, 0.5) : ((high / 2) - (low / 2), 1.0);
+        var (middle, half) = (Binary64.Midpoint(low, high), length * share);
         var (fine, coarse) = (0.0, 0.0);
 
         for (var index = 0; index < rule.Nodes.Length; index++)
@@ -113,7 +117,7 @@ public static class AdaptiveQuadrature
         }
 
         return double.IsFinite(fine)
-            ? new(low, high, half * fine, half * Math.Abs(fine - coarse))
+            ? new(low, high, length * (share * fine), length * (share * Math.Abs(fine - coarse)))
             : throw new InvalidOperationException("The function is infinite or not a number inside the range.");
     }
 

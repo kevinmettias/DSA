@@ -30,7 +30,7 @@ public readonly record struct Instruction(int Code, int Value);
 /// <summary>Evaluates arithmetic expressions by tree-walk and by compiled bytecode.</summary>
 public static class ExpressionEvaluator
 {
-    /// <summary>Evaluates a syntax tree directly by recursion.</summary>
+    /// <summary>Evaluates a syntax tree directly by recursion, one call for each level; the compiled program needs none.</summary>
     /// <param name="node">The expression root.</param>
     /// <returns>The value.</returns>
     public static int EvaluateTree(ExpressionNode node)
@@ -51,7 +51,29 @@ public static class ExpressionEvaluator
     {
         ArgumentNullException.ThrowIfNull(node);
         var instructions = new List<Instruction>();
-        Emit(node, instructions);
+        var open = new Stack<(ExpressionNode Node, bool HasParts)>([(node, false)]);
+
+        // An operation comes after both its operands, so it goes back on the stack below them.
+        while (open.TryPop(out var next))
+        {
+            switch (next)
+            {
+                case (NumberNode number, _):
+                    instructions.Add(new Instruction(0, number.Value));
+                    break;
+                case (BinaryNode binary, false):
+                    open.Push((binary, true));
+                    open.Push((binary.Right, false));
+                    open.Push((binary.Left, false));
+                    break;
+                case (BinaryNode binary, true):
+                    instructions.Add(new Instruction((int)binary.Operator + 1, 0));
+                    break;
+                default:
+                    throw new NotSupportedException("Unknown expression node.");
+            }
+        }
+
         return instructions;
     }
 
@@ -82,23 +104,6 @@ public static class ExpressionEvaluator
         }
 
         return stack.Pop();
-    }
-
-    private static void Emit(ExpressionNode node, List<Instruction> instructions)
-    {
-        switch (node)
-        {
-            case NumberNode number:
-                instructions.Add(new Instruction(0, number.Value));
-                break;
-            case BinaryNode binary:
-                Emit(binary.Left, instructions);
-                Emit(binary.Right, instructions);
-                instructions.Add(new Instruction((int)binary.Operator + 1, 0));
-                break;
-            default:
-                throw new NotSupportedException("Unknown expression node.");
-        }
     }
 
     private static int Apply(BinaryOperator operation, int left, int right)

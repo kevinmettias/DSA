@@ -82,4 +82,14 @@ public sealed class EllipticCurveTests
     [Fact]
     public void Curve_OverACompositeModulus_IsRefused()
         => Assert.Throws<ArgumentOutOfRangeException>(() => new EllipticCurve(15, 1, 1));
+
+    [Fact]
+    public void Curve_ThatWasNeverMade_SaysSo()
+    {
+        var curve = default(EllipticCurve);
+
+        Assert.Contains("no curve", Assert.Throws<InvalidOperationException>(() => curve.Order()).Message, StringComparison.Ordinal);
+        Assert.Throws<InvalidOperationException>(() => curve.IsOnCurve(EllipticPoint.Finite(0, 0)));
+        Assert.Throws<InvalidOperationException>(() => curve.Add(EllipticPoint.Finite(0, 0), EllipticPoint.Finite(1, 1)));
+    }
 }

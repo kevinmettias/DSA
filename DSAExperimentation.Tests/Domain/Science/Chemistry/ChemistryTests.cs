@@ -20,6 +20,8 @@ public sealed class ChemistryTests
     {
         Assert.Equal(1, new AtomicNumber(AtomicNumber.Min).Value);
         Assert.Equal(118, new AtomicNumber(AtomicNumber.Max).Value);
+        Assert.Equal(new AtomicNumber(1), default);
+        Assert.Equal("H", ChemicalElements.ByAtomicNumber(default).Symbol);
         Assert.Throws<ArgumentOutOfRangeException>(() => new AtomicNumber(0));
         Assert.Throws<ArgumentOutOfRangeException>(() => new AtomicNumber(119));
 
