@@ -1,4 +1,5 @@
-using DSAExperimentation.Domain.Mathematics.Algebra.Rings;
+using System.Numerics;
+using Complex = DSAExperimentation.Domain.Mathematics.Algebra.Rings.Complex;
 
 namespace DSAExperimentation.Domain.Mathematics.Algebra.Representations;
 
@@ -13,9 +14,8 @@ public static class StateVectorSimulation
     /// <returns>The new state vector.</returns>
     public static Complex[] Hadamard(Complex[] state, int qubit)
     {
-        ArgumentNullException.ThrowIfNull(state);
+        var bit = BitOf(state, qubit, nameof(qubit));
         var result = (Complex[])state.Clone();
-        var bit = 1 << qubit;
 
         for (var index = 0; index < state.Length; index++)
         {
@@ -39,9 +39,8 @@ public static class StateVectorSimulation
     /// <returns>The new state vector.</returns>
     public static Complex[] PauliX(Complex[] state, int qubit)
     {
-        ArgumentNullException.ThrowIfNull(state);
+        var bit = BitOf(state, qubit, nameof(qubit));
         var result = (Complex[])state.Clone();
-        var bit = 1 << qubit;
 
         for (var index = 0; index < state.Length; index++)
         {
@@ -58,14 +57,18 @@ public static class StateVectorSimulation
     /// <summary>Applies a controlled-NOT gate.</summary>
     /// <param name="state">The state vector.</param>
     /// <param name="control">The control qubit.</param>
-    /// <param name="target">The target qubit.</param>
+    /// <param name="target">The target qubit, another one.</param>
     /// <returns>The new state vector.</returns>
     public static Complex[] Cnot(Complex[] state, int control, int target)
     {
-        ArgumentNullException.ThrowIfNull(state);
+        var controlBit = BitOf(state, control, nameof(control));
+        var targetBit = BitOf(state, target, nameof(target));
+        if (control == target)
+        {
+            throw new ArgumentException("A qubit cannot control itself.", nameof(target));
+        }
+
         var result = (Complex[])state.Clone();
-        var controlBit = 1 << control;
-        var targetBit = 1 << target;
 
         for (var index = 0; index < state.Length; index++)
         {
@@ -161,5 +164,19 @@ public static class StateVectorSimulation
     {
         ArgumentNullException.ThrowIfNull(state);
         return state[index].SquaredMagnitude;
+    }
+
+    private static int BitOf(Complex[] state, int qubit, string name)
+    {
+        ArgumentNullException.ThrowIfNull(state);
+        if (!BitOperations.IsPow2(state.Length))
+        {
+            throw new ArgumentException("A register of n qubits has 2^n amplitudes.", nameof(state));
+        }
+
+        ArgumentOutOfRangeException.ThrowIfNegative(qubit, name);
+        ArgumentOutOfRangeException.ThrowIfGreaterThanOrEqual(qubit, BitOperations.Log2((uint)state.Length), name);
+
+        return 1 << qubit;
     }
 }

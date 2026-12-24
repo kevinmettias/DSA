@@ -1,38 +1,41 @@
-using DSAExperimentation.Domain.Mathematics.Algebra.KTheory;
+using DSAExperimentation.Domain.Mathematics.Algebra.Homology;
 
 namespace DSAExperimentation.Domain.Mathematics.Algebra.Representations;
 
-/// <summary>Finite Atiyah-Singer index/Euler-characteristic witness.</summary>
+// The index theorem for the Hodge-Dirac operator, the one that Chern, Gauss and Bonnet also describe. One side solves
+// equations: it counts the forms that the operator from the even forms to the odd ones sends to zero, and those that its
+// adjoint does. The other side solves none: it only counts the faces of the space. The kernels change with the space in
+// ways the count of faces does not show, but their difference does not.
+/// <summary>The index of the Hodge-Dirac operator, from its kernels and from the shape of the space.</summary>
 public static class IndexSpine
 {
-    /// <summary>The Fredholm index as the alternating sum of Betti numbers.</summary>
-    /// <param name="bettiNumbers">Finite Betti numbers.</param>
-    /// <returns>The topological characteristic number.</returns>
-    public static int AtiyahSingerWitness(IReadOnlyList<int> bettiNumbers)
+    /// <summary>The kernels of the operator from the even forms to the odd ones and of its adjoint.</summary>
+    /// <param name="complex">The simplicial complex.</param>
+    /// <returns>The dimensions of the kernel and of the cokernel.</returns>
+    public static (int Kernel, int Cokernel) AnalyticIndex(ISimplicialComplex complex)
     {
-        ArgumentNullException.ThrowIfNull(bettiNumbers);
-        var alternating = 0;
-        for (var index = 0; index < bettiNumbers.Count; index++)
-        {
-            alternating += (index % 2 == 0 ? 1 : -1) * bettiNumbers[index];
-        }
+        var harmonic = DiracIndexSpine.HarmonicDimensions(complex);
 
-        var kTheoryTopological = DSAExperimentation.Domain.Mathematics.Algebra.KTheory.KTheory
-            .HomologyEulerCharacteristic(bettiNumbers);
-        if (kTheoryTopological != alternating)
-        {
-            throw new InvalidOperationException("Analytic and K-theory topological index witnesses disagree.");
-        }
-
-        return alternating;
+        return (harmonic.Where((_, degree) => degree % 2 == 0).Sum(), harmonic.Where((_, degree) => degree % 2 != 0).Sum());
     }
 
-    /// <summary>Compares the analytic Fredholm index with the topological alternating sum.</summary>
-    /// <param name="kernelDimension">The kernel dimension.</param>
-    /// <param name="cokernelDimension">The cokernel dimension.</param>
-    /// <param name="bettiNumbers">The Betti numbers.</param>
-    /// <returns>True when analytic and topological indices agree.</returns>
-    public static bool MatchesTopologicalIndex(
-        int kernelDimension, int cokernelDimension, IReadOnlyList<int> bettiNumbers) =>
-        (kernelDimension - cokernelDimension) == AtiyahSingerWitness(bettiNumbers);
+    /// <summary>The Euler characteristic: the faces of even dimension less those of odd dimension.</summary>
+    /// <param name="complex">The simplicial complex.</param>
+    /// <returns>The topological index.</returns>
+    public static int TopologicalIndex(ISimplicialComplex complex)
+    {
+        ArgumentNullException.ThrowIfNull(complex);
+
+        return complex.Faces.Sum(face => face.Length % 2 != 0 ? 1 : -1);
+    }
+
+    /// <summary>Compares the analytic index with the topological one.</summary>
+    /// <param name="complex">The simplicial complex.</param>
+    /// <returns>True when they are equal, as the index theorem says they always are.</returns>
+    public static bool MatchesTopologicalIndex(ISimplicialComplex complex)
+    {
+        var (kernel, cokernel) = AnalyticIndex(complex);
+
+        return kernel - cokernel == TopologicalIndex(complex);
+    }
 }

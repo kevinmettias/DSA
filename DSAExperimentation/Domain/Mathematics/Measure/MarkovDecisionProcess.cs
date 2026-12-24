@@ -1,3 +1,5 @@
+using DSAExperimentation.Domain.Computing.FloatingPoint;
+
 namespace DSAExperimentation.Domain.Mathematics.Measure;
 
 /// <summary>A finite-state, finite-action discounted Markov decision process.</summary>
@@ -16,7 +18,7 @@ public sealed record MarkovDecisionProcess(
     /// <summary>Whether the process's dimensions and probabilities are well formed.</summary>
     public bool IsWellFormed()
     {
-        if (StateCount <= 0 || ActionCount <= 0 || Discount < 0.0 || Discount >= 1.0)
+        if (StateCount <= 0 || ActionCount <= 0 || !(Discount >= 0.0 && Discount < 1.0))
         {
             return false;
         }
@@ -36,8 +38,9 @@ public sealed record MarkovDecisionProcess(
             for (var action = 0; action < ActionCount; action++)
             {
                 if (Transitions[state][action].Length != StateCount
-                    || Transitions[state][action].Any(probability => probability < 0.0)
-                    || Math.Abs(Transitions[state][action].Sum() - 1.0) > 1e-9)
+                    || !Transitions[state][action].All(probability => probability >= 0.0)
+                    || !(Math.Abs(Transitions[state][action].Sum() - 1.0) <= 1e-9)
+                    || !double.IsFinite(Rewards[state][action]))
                 {
                     return false;
                 }
@@ -51,12 +54,17 @@ public sealed record MarkovDecisionProcess(
 /// <summary>Bellman value iteration as the least fixed point of the Bellman optimality operator.</summary>
 public static class BellmanValueIteration
 {
+    private const double RoundingUnits = 4 * Binary64.MachineEpsilon;
+
     /// <summary>Computes the optimal state values by synchronous Bellman iteration.</summary>
     /// <param name="process">The Markov decision process.</param>
-    /// <param name="tolerance">The convergence tolerance.</param>
-    /// <param name="maximumIterations">The iteration guard.</param>
+    /// <param name="tolerance">The accepted error, as a fraction of the largest value.</param>
+    /// <param name="maximumIterations">
+    /// The iteration guard. The number of iterations that are needed grows as 1/(1 - discount).
+    /// </param>
     /// <returns>The optimal value of each state.</returns>
-    public static double[] Solve(MarkovDecisionProcess process, double tolerance = 1e-12, int maximumIterations = 10_000)
+    public static double[] Solve(
+        MarkovDecisionProcess process, double tolerance = 1e-12, int maximumIterations = int.MaxValue)
     {
         ArgumentNullException.ThrowIfNull(process);
         if (!process.IsWellFormed())
@@ -92,7 +100,13 @@ public static class BellmanValueIteration
             }
 
             values = nextValues;
-            if (difference <= tolerance)
+            var largest = values.Max(Math.Abs);
+
+            // Every further change is smaller by the discount, so all of them together are at most
+            // difference·γ/(1-γ). Rounding keeps the change from vanishing, so one of a few units in the last place
+            // is as far as the iteration can get.
+            if (difference * process.Discount <= tolerance * largest * (1 - process.Discount)
+                || difference <= RoundingUnits * largest)
             {
                 return values;
             }

@@ -30,32 +30,19 @@ public static class GaussMarkov
     /// <summary>Checks that residuals are orthogonal to intercept and every design column.</summary>
     /// <param name="features">Feature rows.</param>
     /// <param name="response">Response values.</param>
-    /// <param name="tolerance">The numerical tolerance.</param>
+    /// <param name="tolerance">The numerical tolerance, as a fraction of the length of a column times that of the response.</param>
     /// <returns>True when Xᵀr = 0 including the intercept column.</returns>
     public static bool ResidualsOrthogonalToDesign(
         IReadOnlyList<double[]> features, IReadOnlyList<double> response, double tolerance = 1e-9)
     {
         var residuals = Residuals(features, response);
-        if (Math.Abs(residuals.Sum()) > tolerance)
-        {
-            return false;
-        }
+        var length = EuclideanInnerProduct.L2Norm(response);
+        double[] intercept = [.. response.Select(_ => 1.0)];
 
-        var width = features[0].Length;
-        for (var column = 0; column < width; column++)
-        {
-            var dot = 0.0;
-            for (var sample = 0; sample < residuals.Length; sample++)
-            {
-                dot += features[sample][column] * residuals[sample];
-            }
-
-            if (Math.Abs(dot) > tolerance)
-            {
-                return false;
-            }
-        }
-
-        return true;
+        return Enumerable.Range(0, features[0].Length)
+            .Select(column => features.Select(row => row[column]).ToArray())
+            .Append(intercept)
+            .All(column => Math.Abs(EuclideanInnerProduct.InnerProduct(column, residuals))
+                <= tolerance * EuclideanInnerProduct.L2Norm(column) * length);
     }
 }

@@ -36,4 +36,29 @@ public sealed class StabilizerCodeTests
         Assert.Equal(PauliOperator.Z, correction!.Operators[1]);
         Assert.True(code.FindSingleQubitCorrection(PauliString.IdentityString(3))!.IsIdentity);
     }
+
+    // The generators must have a common eigenvector to encode in, so they commute; one that is a product of the others
+    // checks nothing new.
+    [Fact]
+    public void Generators_MustCommuteAndBeIndependent()
+    {
+        PauliString x = new([PauliOperator.X, PauliOperator.Identity]);
+        PauliString z = new([PauliOperator.Z, PauliOperator.Identity]);
+        PauliString xx = new([PauliOperator.X, PauliOperator.X]);
+        PauliString zz = new([PauliOperator.Z, PauliOperator.Z]);
+        PauliString yy = new([PauliOperator.Y, PauliOperator.Y]);
+
+        Assert.Throws<ArgumentException>(() => new StabilizerCode(2, [x, z]));
+        Assert.Throws<ArgumentException>(() => new StabilizerCode(2, [xx, zz, yy]));
+        Assert.Throws<ArgumentException>(() => new StabilizerCode(2, [PauliString.IdentityString(2)]));
+        Assert.Equal(2, new StabilizerCode(2, [xx, zz]).GeneratorCount);
+    }
+
+    [Fact]
+    public void PauliStrings_WithTheSameOperators_AreEqual()
+    {
+        Assert.Equal(PauliString.Single(3, 1, PauliOperator.X), PauliString.Single(3, 1, PauliOperator.X));
+        Assert.NotEqual(PauliString.Single(3, 1, PauliOperator.X), PauliString.Single(3, 1, PauliOperator.Y));
+        Assert.Single(new HashSet<PauliString> { PauliString.IdentityString(2), PauliString.IdentityString(2) });
+    }
 }

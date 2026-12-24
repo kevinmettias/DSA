@@ -11,6 +11,7 @@ public static class ChernNumber
     /// <param name="dz">The d_z component.</param>
     /// <param name="gridSize">The Brillouin-zone grid size per direction.</param>
     /// <returns>The discrete Chern number.</returns>
+    /// <exception cref="ArgumentException">d vanishes at a grid point: the bands touch, and neither has a Chern number.</exception>
     public static double Of(
         Func<double, double, double> dx,
         Func<double, double, double> dy,
@@ -61,15 +62,20 @@ public static class ChernNumber
 
     private static (Complex First, Complex Second) LowerBandVector(double dx, double dy, double dz)
     {
-        var radius = Math.Sqrt((dx * dx) + (dy * dy) + (dz * dz));
-        if (radius < 1e-12)
+        // Only the direction of d matters. Divided by its largest component, its square neither vanishes nor overflows.
+        var largest = Math.Max(Math.Abs(dx), Math.Max(Math.Abs(dy), Math.Abs(dz)));
+        if (!(largest > 0.0 && double.IsFinite(largest)))
         {
-            return (Complex.One, Complex.Zero);
+            throw new ArgumentException("The bands touch at a grid point, so neither has a Chern number.");
         }
 
-        var (first, second) = radius + dz > 1e-8
-            ? (new Complex(dx, -dy), new Complex(-(dz + radius), 0.0))
-            : (new Complex(dz - radius, 0.0), new Complex(dx, dy));
+        var (x, y, z) = (dx / largest, dy / largest, dz / largest);
+        var radius = Math.Sqrt((x * x) + (y * y) + (z * z));
+
+        // Two formulas for the same state, and each vanishes in one direction of d.
+        var (first, second) = z >= 0.0
+            ? (new Complex(x, -y), new Complex(-(z + radius), 0.0))
+            : (new Complex(z - radius, 0.0), new Complex(x, y));
         var norm = Math.Sqrt(first.SquaredMagnitude + second.SquaredMagnitude);
         return (first / norm, second / norm);
     }

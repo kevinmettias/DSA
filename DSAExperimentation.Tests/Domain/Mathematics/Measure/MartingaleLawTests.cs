@@ -54,4 +54,18 @@ public sealed class MartingaleLawTests
             _ => throw new ArgumentOutOfRangeException(nameof(atom)),
         };
     }
+
+    [Fact]
+    public void AProcessThatIsNotANumber_OrDriftsByLittle_IsNoMartingale()
+    {
+        Assert.False(Martingales.IsMartingale(Filtration, new Drifting(double.NaN)));
+        Assert.False(Martingales.IsMartingale(Filtration, new Drifting(1e-12)));
+        Assert.True(Martingales.IsMartingale(Filtration, new Drifting(0.0)));
+    }
+
+    // Worth the same whatever happened, plus a drift with time.
+    private readonly struct Drifting(double drift) : IMartingale<int, double>
+    {
+        public double ValueAt(int time, int atom) => drift * time;
+    }
 }

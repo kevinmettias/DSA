@@ -175,4 +175,29 @@ public sealed class RiemannianCurvatureTests
             return 0.0;
         }
     }
+
+    [Fact]
+    public void AMetricWhoseDerivativeIsWrong_IsNotCompatibleWithItsConnection()
+    {
+        Assert.True(RiemannianCurvature.IsMetricCompatible(new Stretched(2.0), [1.5, 0.3]));
+        Assert.False(RiemannianCurvature.IsMetricCompatible(new Stretched(1.9), [1.5, 0.3]));
+    }
+
+    // ds² = x² dx² + dy², whose first component has the derivative 2x.
+    private sealed class Stretched(double slope) : IRiemannianMetric
+    {
+        public IManifold UnderlyingManifold => new EuclideanManifold(2);
+
+        public int Dimension => 2;
+
+        public double Component(int first, int second, double[] point) => (first, second) switch
+        {
+            (0, 0) => point[0] * point[0],
+            (1, 1) => 1.0,
+            _ => 0.0,
+        };
+
+        public double Derivative(int first, int second, int direction, double[] point) =>
+            (first, second, direction) == (0, 0, 0) ? slope * point[0] : 0.0;
+    }
 }

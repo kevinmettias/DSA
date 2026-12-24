@@ -13,14 +13,19 @@ public static class BernoulliFamily
     /// <summary>The Bernoulli log-partition function A(theta) = log(1 + e^theta).</summary>
     /// <param name="theta">The natural parameter.</param>
     /// <returns>The log partition.</returns>
-    public static double BernoulliLogPartition(double theta) => Math.Log(1.0 + Math.Exp(theta));
+    public static double BernoulliLogPartition(double theta)
+    {
+        // log(1 + e^x) = x + log(1 + e^-x), so the exponential is never larger than 1. When it is so small that adding
+        // it to 1 changes nothing, the logarithm is the exponential itself.
+        var smaller = Math.Exp(-Math.Abs(theta));
+        var sum = 1.0 + smaller;
+
+        return Math.Max(theta, 0.0) + (sum > 1.0 ? Math.Log(sum) : smaller);
+    }
 
     /// <summary>The Bernoulli Fisher information matrix in the natural parameter: [[p(1-p)]].</summary>
     /// <param name="theta">The natural parameter.</param>
     /// <returns>The one-by-one Fisher matrix.</returns>
-    public static double[][] BernoulliFisherInformation(double theta)
-    {
-        var probability = BernoulliProbability(theta);
-        return [[probability * (1.0 - probability)]];
-    }
+    public static double[][] BernoulliFisherInformation(double theta) =>
+        [[BernoulliProbability(theta) * BernoulliProbability(-theta)]];
 }

@@ -3,8 +3,10 @@ namespace DSAExperimentation.Domain.Mathematics.Measure;
 /// <summary>The empirical Rademacher complexity of a finite class of real-valued hypotheses.</summary>
 public static class RademacherComplexity
 {
+    private const int LargestSample = 30;
+
     /// <summary>Computes the empirical Rademacher complexity exactly over signs.</summary>
-    /// <param name="hypothesisValues">One value vector per hypothesis over the sample.</param>
+    /// <param name="hypothesisValues">One value vector per hypothesis over the sample, which has at most 30 points.</param>
     /// <returns>The empirical Rademacher complexity.</returns>
     public static double Empirical(IReadOnlyList<double[]> hypothesisValues)
     {
@@ -18,6 +20,12 @@ public static class RademacherComplexity
         if (samples == 0 || hypothesisValues.Any(values => values.Length != samples))
         {
             throw new ArgumentException("Every hypothesis must have the same nonzero sample length.", nameof(hypothesisValues));
+        }
+
+        if (samples > LargestSample)
+        {
+            throw new ArgumentException(
+                $"Every pattern of signs is tried, so the sample may have at most {LargestSample} points.", nameof(hypothesisValues));
         }
 
         var signCount = 1 << samples;

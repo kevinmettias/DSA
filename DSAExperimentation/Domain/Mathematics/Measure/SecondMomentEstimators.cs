@@ -59,10 +59,13 @@ public static class SecondMomentEstimators
         return covariance;
     }
 
+    // The means are taken off first. The fitted plane passes through them, which gives the intercept, and what is left
+    // is the spread of each predictor, which its square would hide when the predictor is far from zero.
     /// <summary>Solves least squares with an intercept by normal equations.</summary>
     /// <param name="features">Feature rows, each with at least one predictor.</param>
     /// <param name="responses">The response values.</param>
     /// <returns>Coefficients [intercept, β₁, ...].</returns>
+    /// <exception cref="InvalidOperationException">A predictor is constant or a combination of the others.</exception>
     public static double[] OlsWithIntercept(
         IReadOnlyList<double[]> features, IReadOnlyList<double> responses)
     {
@@ -74,30 +77,39 @@ public static class SecondMomentEstimators
         }
 
         var predictors = features[0].Length;
-        var width = predictors + 1;
         if (features.Any(row => row.Length != predictors))
         {
             throw new ArgumentException("Feature rows must have equal length.", nameof(features));
         }
 
-        var normal = new double[width, width];
-        var rhs = new double[width];
+        var columns = Enumerable.Range(0, predictors).ToArray();
+        if (Array.Exists(columns, column => features.All(row => row[column].Equals(features[0][column]))))
+        {
+            throw new InvalidOperationException("A constant predictor cannot be told from the intercept.");
+        }
+
+        double[] means = [.. columns.Select(column => features.Average(row => row[column]))];
+        double[] spreads = [.. columns.Select(column => features.Max(row => Math.Abs(row[column] - means[column])))];
+        var meanResponse = responses.Average();
+        var normal = new double[predictors, predictors];
+        var rhs = new double[predictors];
         for (var sample = 0; sample < features.Count; sample++)
         {
-            var row = new double[width];
-            row[0] = 1;
-            Array.Copy(features[sample], 0, row, 1, predictors);
-            for (var first = 0; first < width; first++)
+            double[] row = [.. columns.Select(column => (features[sample][column] - means[column]) / spreads[column])];
+            foreach (var first in columns)
             {
-                rhs[first] += row[first] * responses[sample];
-                for (var second = 0; second < width; second++)
+                rhs[first] += row[first] * (responses[sample] - meanResponse);
+                foreach (var second in columns)
                 {
                     normal[first, second] += row[first] * row[second];
                 }
             }
         }
 
-        return LinearSystem.Solve(normal, rhs) ?? throw new InvalidOperationException("Normal equations are singular.");
+        var solution = LinearSystem.Solve(normal, rhs) ?? throw new InvalidOperationException("Normal equations are singular.");
+        double[] slopes = [.. columns.Select(column => solution[column] / spreads[column])];
+
+        return [meanResponse - EuclideanInnerProduct.InnerProduct(slopes, means), .. slopes];
     }
 
     /// <summary>The leading unit eigenvector of a 2x2 symmetric covariance matrix.</summary>
@@ -113,7 +125,7 @@ public static class SecondMomentEstimators
         var a = covariance[0, 0];
         var b = covariance[0, 1];
         var d = covariance[1, 1];
-        if (Math.Abs(b) < 1e-12)
+        if (b == 0.0)
         {
             return a >= d ? [1, 0] : [0, 1];
         }

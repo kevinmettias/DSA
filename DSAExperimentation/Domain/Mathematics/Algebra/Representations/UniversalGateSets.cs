@@ -43,9 +43,19 @@ public static class UniversalGateSets
         return reached.Count;
     }
 
-    // Two unitary matrices agree up to a phase exactly when |Tr(A†B)| has its greatest value, 2.
-    private static bool IsSameRotation(ComplexMatrix2 left, ComplexMatrix2 right) =>
-        SingleQubitSynthesis.Distance(Rows(left), Rows(right)) < SameRotation;
+    // Two unitary matrices agree up to a phase exactly when A†B is a multiple of the identity. How far it is from one
+    // grows as the angle between the rotations. The trace of A†B only shrinks as the square of that angle, and rounding
+    // would hide a small one.
+    private static bool IsSameRotation(ComplexMatrix2 left, ComplexMatrix2 right)
+    {
+        var turn = new ComplexMatrix2(
+            Rings.Complex.Conjugate(left.A),
+            Rings.Complex.Conjugate(left.C),
+            Rings.Complex.Conjugate(left.B),
+            Rings.Complex.Conjugate(left.D)) * right;
 
-    private static Rings.Complex[][] Rows(ComplexMatrix2 matrix) => [[matrix.A, matrix.B], [matrix.C, matrix.D]];
+        return turn.B.Magnitude < SameRotation
+            && turn.C.Magnitude < SameRotation
+            && (turn.A - turn.D).Magnitude < SameRotation;
+    }
 }

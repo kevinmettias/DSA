@@ -31,11 +31,11 @@ public static class EuclideanInnerProduct
     /// <summary>Checks the Cauchy-Schwarz inequality on two finite vectors.</summary>
     /// <param name="left">The first vector.</param>
     /// <param name="right">The second vector.</param>
-    /// <param name="tolerance">The numerical tolerance.</param>
-    /// <returns>True when |⟨x,y⟩| ≤ ‖x‖‖y‖ + tolerance.</returns>
+    /// <param name="tolerance">The numerical tolerance, as a fraction of the bound.</param>
+    /// <returns>True when |⟨x,y⟩| ≤ ‖x‖‖y‖(1 + tolerance).</returns>
     public static bool SatisfiesCauchySchwarz(
         IReadOnlyList<double> left, IReadOnlyList<double> right, double tolerance = 1e-9) =>
-        Math.Abs(InnerProduct(left, right)) <= (L2Norm(left) * L2Norm(right)) + tolerance;
+        Math.Abs(InnerProduct(left, right)) <= L2Norm(left) * L2Norm(right) * (1 + tolerance);
 
     private static void ValidatePair(IReadOnlyList<double> left, IReadOnlyList<double> right)
     {

@@ -51,4 +51,25 @@ public sealed class FiniteMeasureTests
     {
         public double Measure(int set) => set == 1 ? 2.0 : 1.0;
     }
+
+    [Fact]
+    public void FiniteAdditivity_RefusesWhatIsNotANumberAndKeepsToTheScaleOfTheMeasure()
+    {
+        var sets = Enumerable.Range(0, 8).ToArray();
+
+        Assert.False(FiniteMeasureLaw.IsFinitelyAdditive<PowerSetBooleanAlgebra3, int>(new Scaled(double.NaN), sets));
+        Assert.True(FiniteMeasureLaw.IsFinitelyAdditive<PowerSetBooleanAlgebra3, int>(new Scaled(0.1e15), sets));
+        Assert.False(FiniteMeasureLaw.IsFinitelyAdditive<PowerSetBooleanAlgebra3, int>(new Squared(1e-12), sets));
+    }
+
+    private readonly struct Scaled(double unit) : IFiniteMeasure<int>
+    {
+        public double Measure(int set) =>
+            (0.7 * unit * (set & 1)) + (1.7 * unit * (set >> 1 & 1)) + (2.7 * unit * (set >> 2 & 1));
+    }
+
+    private readonly struct Squared(double unit) : IFiniteMeasure<int>
+    {
+        public double Measure(int set) => unit * Math.Pow(System.Numerics.BitOperations.PopCount((uint)set), 2);
+    }
 }

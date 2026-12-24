@@ -1,3 +1,5 @@
+using System.Numerics;
+
 namespace DSAExperimentation.Domain.Mathematics.Algebra.Representations;
 
 /// <summary>A finite stabilizer code over Pauli generators with syndrome decoding.</summary>
@@ -7,7 +9,7 @@ public sealed class StabilizerCode
 
     /// <summary>Creates a stabilizer code from its independent generators.</summary>
     /// <param name="qubitCount">The number of physical qubits.</param>
-    /// <param name="generators">The stabilizer generators.</param>
+    /// <param name="generators">The stabilizer generators, which commute and of which none is a product of others.</param>
     public StabilizerCode(int qubitCount, IReadOnlyList<PauliString> generators)
     {
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(qubitCount);
@@ -20,6 +22,16 @@ public sealed class StabilizerCode
         if (generators.Any(generator => generator.Operators.Length != qubitCount))
         {
             throw new ArgumentException("Every generator must act on all qubits.", nameof(generators));
+        }
+
+        if (generators.Any(first => generators.Any(second => !first.CommutesWith(second))))
+        {
+            throw new ArgumentException("Generators that do not commute leave no state unchanged.", nameof(generators));
+        }
+
+        if (!AreIndependent(generators))
+        {
+            throw new ArgumentException("A generator that is a product of others checks nothing new.", nameof(generators));
         }
 
         _generators = [.. generators];
@@ -45,22 +57,7 @@ public sealed class StabilizerCode
             throw new ArgumentException("Error acts on the wrong number of qubits.", nameof(error));
         }
 
-        var syndrome = new int[GeneratorCount];
-        for (var generator = 0; generator < GeneratorCount; generator++)
-        {
-            var parity = 0;
-            for (var qubit = 0; qubit < QubitCount; qubit++)
-            {
-                if (Anticommute(_generators[generator].Operators[qubit], error.Operators[qubit]))
-                {
-                    parity ^= 1;
-                }
-            }
-
-            syndrome[generator] = parity;
-        }
-
-        return syndrome;
+        return [.. _generators.Select(generator => generator.CommutesWith(error) ? 0 : 1)];
     }
 
     /// <summary>Finds a single-qubit Pauli correction matching the error syndrome.</summary>
@@ -108,8 +105,34 @@ public sealed class StabilizerCode
             new PauliString([PauliOperator.Identity, PauliOperator.X, PauliOperator.X]),
         ]);
 
-    private static bool Anticommute(PauliOperator first, PauliOperator second) =>
-        first != PauliOperator.Identity
-        && second != PauliOperator.Identity
-        && first != second;
+    // Two bits describe the operator on a qubit, one for X and one for Z, and Y has both. A product of Pauli strings then
+    // adds their bits modulo 2, up to a phase. Each string is reduced by the earlier ones, and only a product of them
+    // leaves nothing.
+    private static bool AreIndependent(IEnumerable<PauliString> generators)
+    {
+        var reduced = new List<BigInteger>();
+
+        foreach (var generator in generators)
+        {
+            var bits = generator.Operators.Aggregate(BigInteger.Zero, (sum, @operator) => (sum << 2) + BitsOf(@operator));
+            bits = reduced.Aggregate(bits, (rest, earlier) => BigInteger.Min(rest, rest ^ earlier));
+
+            if (bits.IsZero)
+            {
+                return false;
+            }
+
+            reduced.Add(bits);
+        }
+
+        return true;
+    }
+
+    private static int BitsOf(PauliOperator @operator) => @operator switch
+    {
+        PauliOperator.X => 0b01,
+        PauliOperator.Z => 0b10,
+        PauliOperator.Y => 0b11,
+        _ => 0b00,
+    };
 }

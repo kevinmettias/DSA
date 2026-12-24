@@ -14,4 +14,8 @@ public sealed class ExponentialFamiliesTests
         Assert.Equal(ExponentialFamilies.BernoulliMean(theta), derivative, 8);
         Assert.Equal(Math.Log(2), -ExponentialFamilies.LegendreConjugate(0.5), 12);
     }
+
+    [Fact]
+    public void LogPartition_StaysFiniteForALargeParameter() =>
+        Assert.Equal(1000.0, ExponentialFamilies.BernoulliLogPartition(1000.0), 9);
 }

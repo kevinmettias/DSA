@@ -136,7 +136,14 @@ public static class StoneVonNeumann
             }
         }
 
-        return IsZeroMatrix(SubtractMatrix(MultiplyMatrix(dft, inverse), IdentityMatrix(dimension)));
+        var momentum = new Complex[dimension, dimension];
+        for (var index = 0; index < dimension; index++)
+        {
+            momentum[index, index] = Complex.Conjugate(clock[index, index]);
+        }
+
+        return IsZeroMatrix(SubtractMatrix(MultiplyMatrix(dft, inverse), IdentityMatrix(dimension)))
+            && IsZeroMatrix(SubtractMatrix(MultiplyMatrix(MultiplyMatrix(dft, shift), inverse), momentum));
     }
 
     private static Complex[,] MultiplyMatrix(Complex[,] left, Complex[,] right)

@@ -10,4 +10,12 @@ public sealed class CramerRaoTests
     {
         Assert.Equal(4.0, CramerRao.BernoulliCramerRaoBound(0.0), 12);
     }
+
+    [Theory]
+    [InlineData(40.0)]
+    [InlineData(-40.0)]
+    [InlineData(2.0)]
+    public void BernoulliBound_IsTheReciprocalOfTheInformationAtAnyParameter(double parameter) =>
+        Assert.Equal(
+            1.0, CramerRao.BernoulliCramerRaoBound(parameter) / (2.0 + Math.Exp(parameter) + Math.Exp(-parameter)), 9);
 }

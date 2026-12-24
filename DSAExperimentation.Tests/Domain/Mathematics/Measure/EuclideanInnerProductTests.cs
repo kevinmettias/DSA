@@ -14,4 +14,15 @@ public sealed class EuclideanInnerProductTests
         Assert.True(EuclideanInnerProduct.SatisfiesCauchySchwarz(x, y));
         Assert.False(EuclideanInnerProduct.SatisfiesCauchySchwarz([2, 0], [3, 0], tolerance: -0.5));
     }
+
+    // For parallel vectors the two sides are equal, and rounding grows with them.
+    [Fact]
+    public void CauchySchwarz_HoldsForLongParallelVectors()
+    {
+        for (var scale = 1; scale <= 200; scale++)
+        {
+            double[] vector = [.. Enumerable.Range(1, 5).Select(index => scale * 1e7 / (index + 0.3))];
+            Assert.True(EuclideanInnerProduct.SatisfiesCauchySchwarz(vector, [.. vector.Select(value => value * 1.7)]));
+        }
+    }
 }

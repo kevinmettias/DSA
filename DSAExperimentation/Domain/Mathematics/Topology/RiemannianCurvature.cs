@@ -5,6 +5,7 @@ public static class RiemannianCurvature
 {
     private const double Tolerance = 1e-5;
     private const double FiniteDifferenceStep = 1e-5;
+    private const double RoundingPerSquaredSpeed = 1e-9;
 
     /// <summary>Computes the Levi-Civita Christoffel symbols Γ^k_ij at a point.</summary>
     /// <param name="metric">The Riemannian metric.</param>
@@ -15,15 +16,7 @@ public static class RiemannianCurvature
         ArgumentNullException.ThrowIfNull(metric);
         ArgumentNullException.ThrowIfNull(point);
         var dimension = metric.Dimension;
-        var metricValues = new double[dimension, dimension];
-
-        for (var first = 0; first < dimension; first++)
-        {
-            for (var second = 0; second < dimension; second++)
-            {
-                metricValues[first, second] = metric.Component(first, second, point);
-            }
-        }
+        var metricValues = Components(metric, point);
 
         var inverse = Invert(metricValues);
         var gamma = new double[dimension, dimension, dimension];
@@ -78,6 +71,8 @@ public static class RiemannianCurvature
         return true;
     }
 
+    // The connection is built from the derivatives that the metric states. Those cancel here whatever they are, so the
+    // components are differentiated numerically instead, which finds a stated derivative that is wrong.
     /// <summary>Checks metric compatibility ∇_k g_ij = 0 at a point.</summary>
     /// <param name="metric">The Riemannian metric.</param>
     /// <param name="point">The coordinate point.</param>
@@ -88,21 +83,30 @@ public static class RiemannianCurvature
         var gamma = Christoffel(metric, point);
         var dimension = metric.Dimension;
 
+        var values = Components(metric, point);
+        var largest = values.Cast<double>().Max(Math.Abs);
+
         for (var coordinate = 0; coordinate < dimension; coordinate++)
         {
+            var plus = (double[])point.Clone();
+            var minus = (double[])point.Clone();
+            plus[coordinate] += FiniteDifferenceStep;
+            minus[coordinate] -= FiniteDifferenceStep;
+
             for (var first = 0; first < dimension; first++)
             {
                 for (var second = 0; second < dimension; second++)
                 {
-                    var covariant = metric.Derivative(first, second, coordinate, point);
+                    var covariant = (metric.Component(first, second, plus) - metric.Component(first, second, minus))
+                        / (2.0 * FiniteDifferenceStep);
 
                     for (var middle = 0; middle < dimension; middle++)
                     {
-                        covariant -= gamma[middle, coordinate, first] * metric.Component(middle, second, point);
-                        covariant -= gamma[middle, coordinate, second] * metric.Component(first, middle, point);
+                        covariant -= gamma[middle, coordinate, first] * values[middle, second];
+                        covariant -= gamma[middle, coordinate, second] * values[first, middle];
                     }
 
-                    if (Math.Abs(covariant) > Tolerance)
+                    if (!(Math.Abs(covariant) <= Tolerance * largest))
                     {
                         return false;
                     }
@@ -207,15 +211,7 @@ public static class RiemannianCurvature
     {
         var riemann = RiemannTensor(metric, point);
         var dimension = metric.Dimension;
-        var metricValues = new double[dimension, dimension];
-
-        for (var first = 0; first < dimension; first++)
-        {
-            for (var second = 0; second < dimension; second++)
-            {
-                metricValues[first, second] = metric.Component(first, second, point);
-            }
-        }
+        var metricValues = Components(metric, point);
 
         var inverse = Invert(metricValues);
         var ricci = new double[dimension, dimension];
@@ -249,15 +245,7 @@ public static class RiemannianCurvature
     {
         var ricci = RicciTensor(metric, point);
         var dimension = metric.Dimension;
-        var metricValues = new double[dimension, dimension];
-
-        for (var first = 0; first < dimension; first++)
-        {
-            for (var second = 0; second < dimension; second++)
-            {
-                metricValues[first, second] = metric.Component(first, second, point);
-            }
-        }
+        var metricValues = Components(metric, point);
 
         var inverse = Invert(metricValues);
         var sum = 0.0;
@@ -313,14 +301,7 @@ public static class RiemannianCurvature
         var riemann = RiemannTensor(metric, point);
         var ricci = RicciTensor(metric, point);
         var scalar = ScalarCurvature(metric, point);
-        var metricValues = new double[dimension, dimension];
-        for (var first = 0; first < dimension; first++)
-        {
-            for (var second = 0; second < dimension; second++)
-            {
-                metricValues[first, second] = metric.Component(first, second, point);
-            }
-        }
+        var metricValues = Components(metric, point);
 
         var result = new double[dimension, dimension, dimension, dimension];
         var firstFactor = 1.0 / (dimension - 2);
@@ -409,45 +390,66 @@ public static class RiemannianCurvature
     /// <summary>Checks the Bianchi law ∇_i G^{i j} = 0 numerically at a point.</summary>
     /// <param name="metric">The metric.</param>
     /// <param name="point">The coordinate point.</param>
-    /// <param name="tolerance">The absolute tolerance per divergence component.</param>
+    /// <param name="tolerance">
+    /// The tolerance per divergence component, absolute while the curvature is at most 1 and in proportion above that.
+    /// </param>
     /// <returns>True when every component vanishes within tolerance.</returns>
     public static bool IsEinsteinDivergenceFree(IRiemannianMetric metric, double[] point, double tolerance = 1e-3)
     {
         var divergence = EinsteinDivergence(metric, point);
-        return divergence.All(component => Math.Abs(component) <= tolerance);
+        var values = Components(metric, point);
+        var inverse = Invert(values);
+        var raised = RaisedEinstein(metric, point);
+        var all = Enumerable.Range(0, metric.Dimension).ToArray();
+
+        // With one index up and one down the tensor is a curvature, one over the square of a length. A divergence is that
+        // over one more length, and a component along a coordinate has the unit of that coordinate on top.
+        var curvature = all.Max(row => all.Max(column =>
+            Math.Abs(all.Sum(middle => raised[row, middle] * values[middle, column]))));
+
+        return Array.TrueForAll(all, component => Math.Abs(divergence[component])
+            <= tolerance * (1.0 + (Math.Pow(curvature, 1.5) * Math.Sqrt(Math.Abs(inverse[component, component])))));
     }
 
+    // Every term grows with the square of the speed, and so does the accepted error: how fast the parameter runs along the
+    // curve does not matter.
     /// <summary>Checks the geodesic equation γ'' + Γ(γ', γ') = 0 at a point.</summary>
     /// <param name="metric">The Riemannian metric.</param>
     /// <param name="point">The coordinate point.</param>
     /// <param name="velocity">The coordinate velocity.</param>
     /// <param name="acceleration">The coordinate acceleration.</param>
+    /// <param name="accelerationError">How far the stated acceleration may be from the true one.</param>
     /// <returns>True when the residual vanishes.</returns>
     public static bool IsGeodesic(
         IRiemannianMetric metric,
         double[] point,
         double[] velocity,
-        double[] acceleration)
+        double[] acceleration,
+        double accelerationError = 0.0)
     {
         ArgumentNullException.ThrowIfNull(metric);
         ArgumentNullException.ThrowIfNull(velocity);
         ArgumentNullException.ThrowIfNull(acceleration);
         var gamma = Christoffel(metric, point);
         var dimension = metric.Dimension;
+        var squaredSpeed = velocity.Sum(component => component * component);
 
         for (var upper = 0; upper < dimension; upper++)
         {
             var residual = acceleration[upper];
+            var size = Math.Abs(acceleration[upper]);
 
             for (var first = 0; first < dimension; first++)
             {
                 for (var second = 0; second < dimension; second++)
                 {
-                    residual += gamma[upper, first, second] * velocity[first] * velocity[second];
+                    var term = gamma[upper, first, second] * velocity[first] * velocity[second];
+                    residual += term;
+                    size += Math.Abs(term);
                 }
             }
 
-            if (Math.Abs(residual) > Tolerance)
+            if (!(Math.Abs(residual) <= (Tolerance * size) + (RoundingPerSquaredSpeed * squaredSpeed) + accelerationError))
             {
                 return false;
             }
@@ -456,19 +458,26 @@ public static class RiemannianCurvature
         return true;
     }
 
+    private static double[,] Components(IRiemannianMetric metric, double[] point)
+    {
+        var values = new double[metric.Dimension, metric.Dimension];
+
+        for (var first = 0; first < metric.Dimension; first++)
+        {
+            for (var second = 0; second < metric.Dimension; second++)
+            {
+                values[first, second] = metric.Component(first, second, point);
+            }
+        }
+
+        return values;
+    }
+
     private static double[,] RaisedEinstein(IRiemannianMetric metric, double[] point)
     {
         var einstein = EinsteinTensor(metric, point);
         var dimension = metric.Dimension;
-        var metricValues = new double[dimension, dimension];
-
-        for (var first = 0; first < dimension; first++)
-        {
-            for (var second = 0; second < dimension; second++)
-            {
-                metricValues[first, second] = metric.Component(first, second, point);
-            }
-        }
+        var metricValues = Components(metric, point);
 
         var inverse = Invert(metricValues);
         var raised = new double[dimension, dimension];

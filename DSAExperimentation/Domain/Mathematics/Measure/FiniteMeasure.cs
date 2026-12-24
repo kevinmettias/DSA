@@ -1,5 +1,4 @@
 using DSAExperimentation.Domain.Mathematics.Relation;
-using DSAExperimentation.Domain.Mathematics.Measure;
 
 namespace DSAExperimentation.Domain.Mathematics.Measure;
 
@@ -44,7 +43,9 @@ public static class FiniteMeasureLaw
 {
     private const double Tolerance = 1e-9;
 
-    /// <summary>Checks normalization, nonnegativity and additivity over disjoint pairs.</summary>
+    /// <summary>
+    /// Checks normalization, nonnegativity and additivity over disjoint pairs, up to a billionth of the largest measure.
+    /// </summary>
     /// <typeparam name="TAlgebra">The Boolean algebra witness.</typeparam>
     /// <typeparam name="TElement">The measurable element type.</typeparam>
     /// <param name="measure">The candidate measure.</param>
@@ -58,14 +59,17 @@ public static class FiniteMeasureLaw
         ArgumentNullException.ThrowIfNull(measure);
         ArgumentNullException.ThrowIfNull(sets);
 
-        if (Math.Abs(measure.Measure(TAlgebra.Bottom)) > Tolerance)
+        var tolerance = Tolerance * sets.Select(measure.Measure).Append(0.0).Max(Math.Abs);
+
+        // Written so that a measure that is not a number fails.
+        if (!(Math.Abs(measure.Measure(TAlgebra.Bottom)) <= tolerance))
         {
             return false;
         }
 
         foreach (var set in sets)
         {
-            if (measure.Measure(set) < -Tolerance)
+            if (!(measure.Measure(set) >= -tolerance))
             {
                 return false;
             }
@@ -78,7 +82,7 @@ public static class FiniteMeasureLaw
                     var unionMeasure = measure.Measure(TAlgebra.Join(set, other));
                     var sum = measure.Measure(set) + measure.Measure(other);
 
-                    if (Math.Abs(unionMeasure - sum) > Tolerance)
+                    if (!(Math.Abs(unionMeasure - sum) <= tolerance))
                     {
                         return false;
                     }

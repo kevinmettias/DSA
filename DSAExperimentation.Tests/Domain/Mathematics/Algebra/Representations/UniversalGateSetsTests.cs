@@ -48,4 +48,20 @@ public sealed class UniversalGateSetsTests
         Assert.True(errors[1] >= errors[2]);
         Assert.True(errors[2] > 0);
     }
+
+    // Ten turns by a small angle and none are eleven rotations.
+    [Theory]
+    [InlineData(1e-2)]
+    [InlineData(1e-5)]
+    [InlineData(1e-7)]
+    public void SmallTurns_AreDifferentRotations(double angle)
+    {
+        var turn = new ComplexMatrix2(
+            new(Math.Cos(angle / 2), -Math.Sin(angle / 2)),
+            Complex.Zero,
+            Complex.Zero,
+            new(Math.Cos(angle / 2), Math.Sin(angle / 2)));
+
+        Assert.Equal(11, UniversalGateSets.ReachableRotations([turn], 10));
+    }
 }

@@ -1,6 +1,6 @@
 namespace DSAExperimentation.Domain.Mathematics.Algebra.Representations;
 
-/// <summary>Finite gauge-curvature and index-theorem witnesses.</summary>
+/// <summary>The curvature of a U(1) connection and its gauge invariance.</summary>
 public static class GaugeSpine
 {
     /// <summary>The U(1) curvature F_01 = dA at a point.</summary>
@@ -17,7 +17,7 @@ public static class GaugeSpine
     /// <param name="gradient1">The ∂_1 χ gradient.</param>
     /// <param name="x">The x coordinate.</param>
     /// <param name="y">The y coordinate.</param>
-    /// <param name="tolerance">The numerical tolerance.</param>
+    /// <param name="tolerance">The numerical tolerance, as a fraction of the largest potential when that is above 1.</param>
     /// <returns>True when the curvature is gauge invariant.</returns>
     public static bool GaugeShiftPreservesCurvature(
         U1Connection connection,
@@ -27,8 +27,14 @@ public static class GaugeSpine
         double y,
         double tolerance = 1e-9)
     {
-        var before = Curvature(connection, x, y);
-        var after = Curvature(connection.GaugeShift(gradient0, gradient1), x, y);
-        return Math.Abs(before - after) <= tolerance;
+        ArgumentNullException.ThrowIfNull(connection);
+        var shifted = connection.GaugeShift(gradient0, gradient1);
+
+        // The curvature is a difference of potentials at neighbouring points, so its rounding error grows with them.
+        var largest = new[] { connection, shifted }
+            .SelectMany(gauge => new[] { gauge.Component(0, x, y), gauge.Component(1, x, y) })
+            .Max(Math.Abs);
+
+        return Math.Abs(Curvature(connection, x, y) - Curvature(shifted, x, y)) <= tolerance * Math.Max(1.0, largest);
     }
 }

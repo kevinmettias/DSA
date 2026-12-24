@@ -8,7 +8,7 @@ public static class MeanVariancePortfolio
     /// <summary>The weights that minimize half the variance less the risk tolerance times the mean.</summary>
     /// <param name="means">The mean return of each asset.</param>
     /// <param name="covariance">The covariance matrix of the returns.</param>
-    /// <param name="riskTolerance">How much variance one unit of mean is worth; 0 gives the least variance of all.</param>
+    /// <param name="riskTolerance">Half the variance that one unit of mean is worth; 0 gives the least variance of all.</param>
     /// <returns>Weights that are not negative and add up to 1.</returns>
     public static double[] Choose(double[] means, double[][] covariance, double riskTolerance)
     {

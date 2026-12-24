@@ -24,7 +24,7 @@ public static class BitFlipCode
 
     /// <summary>The two stabilizer syndrome bits Z₁Z₂ and Z₂Z₃.</summary>
     /// <param name="codeword">The three physical bits.</param>
-    /// <returns>The syndrome bits; both zero on a valid codeword with at most one error.</returns>
+    /// <returns>The syndrome bits; both zero exactly when the three bits are equal, as they are without errors.</returns>
     public static int[] Syndrome(IReadOnlyList<bool> codeword)
     {
         ArgumentNullException.ThrowIfNull(codeword);

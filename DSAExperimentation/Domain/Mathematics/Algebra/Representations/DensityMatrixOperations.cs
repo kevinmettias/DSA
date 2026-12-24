@@ -10,12 +10,7 @@ public static class DensityMatrixOperations
     /// <returns>The entropy in bits.</returns>
     public static double VonNeumannEntropy(Complex[][] density)
     {
-        ArgumentNullException.ThrowIfNull(density);
-        if (density.Length != 2 || density[0].Length != 2 || density[1].Length != 2)
-        {
-            throw new ArgumentException("This finite witness evaluates a two-by-two density matrix.", nameof(density));
-        }
-
+        RequireOneQubit(density);
         var diagonal = density[0][0].Real + density[1][1].Real;
         var determinant = (density[0][0].Real * density[1][1].Real) - density[0][1].SquaredMagnitude;
         var discriminant = Math.Max(0.0, (diagonal * diagonal) - (4.0 * determinant));
@@ -36,13 +31,13 @@ public static class DensityMatrixOperations
     }
 
     /// <summary>The depolarizing channel ρ ↦ (1 − p)ρ + p I/2.</summary>
-    /// <param name="density">The input density matrix.</param>
+    /// <param name="density">The two-by-two density matrix.</param>
     /// <param name="probability">The depolarizing probability in [0, 1].</param>
     /// <returns>The output density matrix.</returns>
     public static Complex[][] Depolarizing(Complex[][] density, double probability)
     {
-        ArgumentNullException.ThrowIfNull(density);
-        if (probability < 0.0 || probability > 1.0)
+        RequireOneQubit(density);
+        if (!(probability >= 0.0 && probability <= 1.0))
         {
             throw new ArgumentOutOfRangeException(nameof(probability), probability, "Probability must be in [0, 1].");
         }
@@ -69,4 +64,13 @@ public static class DensityMatrixOperations
         [Complex.One, Complex.Zero],
         [Complex.Zero, Complex.Zero],
     ];
+
+    private static void RequireOneQubit(Complex[][] density)
+    {
+        ArgumentNullException.ThrowIfNull(density);
+        if (density.Length != 2 || density[0].Length != 2 || density[1].Length != 2)
+        {
+            throw new ArgumentException("The density matrix of one qubit is two by two.", nameof(density));
+        }
+    }
 }

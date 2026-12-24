@@ -14,4 +14,14 @@ public sealed class GaussMarkovTests
         Assert.True(GaussMarkov.ResidualsOrthogonalToDesign(features, response));
         Assert.Equal(0.0, residuals.Sum(), 9);
     }
+
+    [Fact]
+    public void Residuals_OfAYearlySeries_AreOrthogonalToTheDesign()
+    {
+        double[][] features = [.. Enumerable.Range(1990, 31).Select(year => new double[] { year })];
+        double[] response = [.. Enumerable.Range(0, 31).Select(index => 1e4 + (37.0 * index) + (100 * Math.Sin(index)))];
+
+        Assert.True(GaussMarkov.ResidualsOrthogonalToDesign(features, response));
+        Assert.Equal(0.0, GaussMarkov.Residuals(features, response).Sum(), 6);
+    }
 }

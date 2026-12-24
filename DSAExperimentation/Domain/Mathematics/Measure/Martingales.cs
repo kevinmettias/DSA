@@ -30,14 +30,18 @@ public static class Martingales
             foreach (var atom in frontier)
             {
                 var expected = 0.0;
+                var size = 0.0;
 
                 foreach (var child in filtration.ChildrenOf(atom))
                 {
-                    expected += filtration.TransitionProbability(atom, child) * process.ValueAt(time + 1, child);
+                    var term = filtration.TransitionProbability(atom, child) * process.ValueAt(time + 1, child);
+                    expected += term;
+                    size += Math.Abs(term);
                     next.Add(child);
                 }
 
-                if (Math.Abs(expected - process.ValueAt(time, atom)) > Tolerance)
+                // A billionth of the terms that were added, and a value that is not a number fails.
+                if (!(Math.Abs(expected - process.ValueAt(time, atom)) <= Tolerance * size))
                 {
                     return false;
                 }

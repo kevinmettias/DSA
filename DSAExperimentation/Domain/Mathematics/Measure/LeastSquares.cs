@@ -16,6 +16,12 @@ public static class LeastSquares
             throw new ArgumentException("Need at least two paired observations.");
         }
 
+        // Tested on the predictors themselves: rounding of their mean gives equal ones a spread that is not zero.
+        if (xs.All(x => x.Equals(xs[0])))
+        {
+            throw new ArgumentException("The predictors must not all be equal.", nameof(xs));
+        }
+
         var count = xs.Count;
         var meanX = xs.Average();
         var meanY = ys.Average();
@@ -27,11 +33,6 @@ public static class LeastSquares
             var dx = xs[index] - meanX;
             covariance += dx * (ys[index] - meanY);
             variance += dx * dx;
-        }
-
-        if (variance == 0.0)
-        {
-            throw new ArgumentException("The predictors must not all be equal.", nameof(xs));
         }
 
         var slope = covariance / variance;

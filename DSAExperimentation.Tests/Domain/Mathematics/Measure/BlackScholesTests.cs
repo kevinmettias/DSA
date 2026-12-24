@@ -16,4 +16,14 @@ public sealed class BlackScholesTests
         Assert.InRange(put, 5.5, 5.65);
         Assert.Equal(0, call - put - (100 - (100 * Math.Exp(-0.05))), 3);
     }
+
+    // Reference values of the normal distribution to more digits than a rational approximation gives.
+    [Theory]
+    [InlineData(1.0, 0.84134474606854293)]
+    [InlineData(1.96, 0.97500210485177952)]
+    [InlineData(-3.0, 1.3498980316300945e-3)]
+    [InlineData(-6.0, 9.8658764503769814e-10)]
+    [InlineData(-10.0, 7.6198530241605261e-24)]
+    public void NormalCdf_IsAccurateAlsoInTheTail(double value, double expected) =>
+        Assert.Equal(1.0, BlackScholes.NormalCdf(value) / expected, 12);
 }

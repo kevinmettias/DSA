@@ -7,7 +7,7 @@ public static class UncertaintyPrinciple
 {
     /// <summary>Computes the product of time and frequency support sizes.</summary>
     /// <param name="signal">The nonzero finite signal.</param>
-    /// <param name="tolerance">The magnitude threshold below which an entry counts as zero.</param>
+    /// <param name="tolerance">The fraction of the largest magnitude up to which an entry counts as zero.</param>
     /// <returns>The support product, at least the transform length.</returns>
     public static int SupportProduct(IReadOnlyList<Complex> signal, double tolerance = 1e-9)
     {
@@ -18,10 +18,12 @@ public static class UncertaintyPrinciple
         }
 
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(tolerance);
-        var timeSupport = signal.Count(value => value.Magnitude > tolerance);
-        var spectrum = FastFourierTransform.Forward(signal);
-        var frequencySupport = spectrum.Count(value => value.Magnitude > tolerance);
-        return timeSupport * frequencySupport;
+        if (signal.All(value => value == Complex.Zero))
+        {
+            throw new ArgumentException("The signal must have positive energy.", nameof(signal));
+        }
+
+        return Support(signal, tolerance) * Support(FastFourierTransform.Forward(signal), tolerance);
     }
 
     /// <summary>Computes the sum of time and frequency Shannon entropies of the energy distribution.</summary>
@@ -46,6 +48,13 @@ public static class UncertaintyPrinciple
         var timeEntropy = Entropy(signal.Select(value => value.Magnitude * value.Magnitude / timeEnergy));
         var frequencyEntropy = Entropy(spectrum.Select(value => value.Magnitude * value.Magnitude / frequencyEnergy));
         return timeEntropy + frequencyEntropy;
+    }
+
+    private static int Support(IReadOnlyList<Complex> values, double tolerance)
+    {
+        var threshold = tolerance * values.Max(value => value.Magnitude);
+
+        return values.Count(value => value.Magnitude > threshold);
     }
 
     private static double Entropy(IEnumerable<double> probabilities)

@@ -1,7 +1,7 @@
 namespace DSAExperimentation.Domain.Mathematics.Algebra.Representations;
 
 /// <summary>The result of an Ising-model partition sum.</summary>
-/// <param name="PartitionFunction">The partition function Z.</param>
+/// <param name="PartitionFunction">The partition function Z, infinite when it is larger than any double.</param>
 /// <param name="Magnetization">The expected total magnetization.</param>
 /// <param name="Energy">The expected energy.</param>
 public sealed record IsingResult(double PartitionFunction, double Magnetization, double Energy);
@@ -24,32 +24,36 @@ public static class IsingModel
         ArgumentNullException.ThrowIfNull(bonds);
         ArgumentOutOfRangeException.ThrowIfNegative(inverseTemperature);
         var configurations = 1 << sites;
-        var partition = 0.0;
-        var magnetizationSum = 0.0;
-        var energySum = 0.0;
-        var spins = new int[sites];
+        var energies = new double[configurations];
 
         for (var configuration = 0; configuration < configurations; configuration++)
         {
-            var totalSpin = 0;
-            for (var site = 0; site < sites; site++)
-            {
-                spins[site] = ((configuration >> site) & 1) == 0 ? -1 : 1;
-                totalSpin += spins[site];
-            }
-
-            var energy = -(field * totalSpin);
+            energies[configuration] = -(field * TotalSpin(sites, configuration));
             foreach (var (from, to) in bonds)
             {
-                energy -= coupling * spins[from] * spins[to];
+                var areAlike = ((configuration >> from) & 1) == ((configuration >> to) & 1);
+                energies[configuration] -= areAlike ? coupling : -coupling;
             }
-
-            var weight = Math.Exp(-inverseTemperature * energy);
-            partition += weight;
-            magnetizationSum += totalSpin * weight;
-            energySum += energy * weight;
         }
 
-        return new IsingResult(partition, magnetizationSum / partition, energySum / partition);
+        // Weights relative to the ground state are between 0 and 1 at any temperature, and the averages need no others.
+        var ground = energies.Min();
+        var partition = 0.0;
+        var magnetizationSum = 0.0;
+        var energySum = 0.0;
+
+        for (var configuration = 0; configuration < configurations; configuration++)
+        {
+            var weight = Math.Exp(-inverseTemperature * (energies[configuration] - ground));
+            partition += weight;
+            magnetizationSum += TotalSpin(sites, configuration) * weight;
+            energySum += energies[configuration] * weight;
+        }
+
+        return new IsingResult(
+            partition * Math.Exp(-inverseTemperature * ground), magnetizationSum / partition, energySum / partition);
     }
+
+    private static int TotalSpin(int sites, int configuration) =>
+        (2 * System.Numerics.BitOperations.PopCount((uint)configuration)) - sites;
 }

@@ -20,4 +20,17 @@ public sealed class StateVectorSimulationTests
         Assert.True(StateVectorSimulation.DeutschJozsaIsConstant(_ => false));
         Assert.False(StateVectorSimulation.DeutschJozsaIsConstant(x => x == 1));
     }
+
+    [Fact]
+    public void AGate_OnAQubitThatIsNotThere_IsRefused()
+    {
+        var bell = StateVectorSimulation.BellState();
+
+        Assert.Throws<ArgumentException>(() => StateVectorSimulation.Cnot(bell, 1, 1));
+        Assert.Throws<ArgumentOutOfRangeException>(() => StateVectorSimulation.Cnot(bell, 0, 2));
+        Assert.Throws<ArgumentOutOfRangeException>(() => StateVectorSimulation.Cnot(bell, 2, 0));
+        Assert.Throws<ArgumentOutOfRangeException>(() => StateVectorSimulation.Hadamard(bell, 2));
+        Assert.Throws<ArgumentOutOfRangeException>(() => StateVectorSimulation.PauliX(bell, -1));
+        Assert.Throws<ArgumentException>(() => StateVectorSimulation.Hadamard([Complex.One, Complex.Zero, Complex.Zero], 0));
+    }
 }

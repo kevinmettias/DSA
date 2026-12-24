@@ -57,4 +57,37 @@ public sealed class SpacetimeLawsTests
 
     [Fact]
     public void Energy_IsConserved() => Assert.True(SpacetimeLaws.ConservesEnergy(Sphere, [0, 1.0, 0], 1e-2));
+
+    // Einstein's tensor of any metric has no divergence, so neither a small sphere nor a point near its pole breaks it.
+    [Theory]
+    [InlineData(0.1, 0.5)]
+    [InlineData(0.01, 1.0)]
+    [InlineData(100.0, 1.0)]
+    [InlineData(1.0, 0.1)]
+    public void Energy_IsConservedOnEverySphere(double radius, double polarAngle) =>
+        Assert.True(SpacetimeLaws.ConservesEnergy(new StaticSphereSpacetimeMetric(radius), [0, polarAngle, 0]));
+
+    // How fast the parameter runs along a path does not decide whether the path is in free fall.
+    [Theory]
+    [InlineData(0.1)]
+    [InlineData(5.0)]
+    public void FreeFall_DoesNotDependOnTheUnitOfTheParameter(double speed)
+    {
+        const double Tilt = 0.7;
+
+        Assert.True(SpacetimeLaws.IsFreeFall(
+            Sphere,
+            s =>
+            [
+                3 * speed * s,
+                Math.Acos(Math.Sin(Tilt) * Math.Sin(speed * s)),
+                Math.Atan2(Math.Cos(Tilt) * Math.Sin(speed * s), Math.Cos(speed * s)),
+            ],
+            0.4 / speed));
+        Assert.False(SpacetimeLaws.IsFreeFall(Sphere, s => [speed * s, 1.0, speed * s], 0.4));
+    }
+
+    [Fact]
+    public void ASlightAcceleration_IsNotFreeFall() =>
+        Assert.False(SpacetimeLaws.IsFreeFall(new MinkowskiMetric(), s => [s, 4e-6 * s * s, 0], 0.7));
 }

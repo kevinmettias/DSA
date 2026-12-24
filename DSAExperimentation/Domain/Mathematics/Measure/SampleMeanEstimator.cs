@@ -14,29 +14,25 @@ public static class SampleMeanEstimator
     /// <param name="draw">The sampler receiving the deterministic generator by reference.</param>
     /// <param name="samples">The number of independent draws, positive.</param>
     /// <param name="seed">The deterministic seed.</param>
-    /// <returns>The sample mean and standard error of the mean.</returns>
+    /// <returns>The sample mean and standard error of the mean, which is not a number for a single draw.</returns>
     public static (double Mean, double StandardError) Estimate(
         Sampler draw, int samples, ulong seed = 1)
     {
         ArgumentNullException.ThrowIfNull(draw);
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(samples);
         var generator = new Pcg32(seed);
-        var sum = 0.0;
-        var sumSquares = 0.0;
-        for (var index = 0; index < samples; index++)
+        var mean = 0.0;
+        var squaredDeviations = 0.0;
+
+        // The deviations are from the running mean, so a mean that is large beside them takes no digits from them.
+        for (var count = 1; count <= samples; count++)
         {
             var value = draw(ref generator);
-            sum += value;
-            sumSquares += value * value;
+            var deviation = value - mean;
+            mean += deviation / count;
+            squaredDeviations += deviation * (value - mean);
         }
 
-        var mean = sum / samples;
-        if (samples == 1)
-        {
-            return (mean, 0);
-        }
-
-        var variance = Math.Max(0, (sumSquares - (samples * mean * mean)) / (samples - 1));
-        return (mean, Math.Sqrt(variance / samples));
+        return (mean, samples == 1 ? double.NaN : Math.Sqrt(squaredDeviations / (samples - 1) / samples));
     }
 }

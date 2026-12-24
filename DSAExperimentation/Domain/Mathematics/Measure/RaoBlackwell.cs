@@ -1,110 +1,73 @@
 namespace DSAExperimentation.Domain.Mathematics.Measure;
 
+// The number of successes is a sufficient statistic: once it is known, every arrangement of the successes among the
+// observations is equally likely, whatever the success probability is. So the conditional expectation of an estimator is
+// its plain average over the arrangements. The variance of the estimator is the average of its variances within those
+// classes plus the variance of the class averages, and conditioning removes the first part.
 /// <summary>Finite Rao-Blackwell variance reduction and Lehmann-Scheffe conditional averages.</summary>
 public static class RaoBlackwell
 {
+    private const int LargestSample = 30;
+
     /// <summary>Computes original and conditioned estimator variances for Bernoulli samples.</summary>
-    /// <param name="observations">The number of Bernoulli observations, at least one.</param>
+    /// <param name="observations">The number of Bernoulli observations, from 1 to 30.</param>
     /// <param name="probability">The success probability in [0, 1].</param>
     /// <param name="estimator">The estimator as a function of the 0/1 sample vector.</param>
     /// <returns>The original and sufficient-statistic-conditioned variances.</returns>
     public static (double OriginalVariance, double ConditionedVariance) Variances(
         int observations, double probability, Func<int[], double> estimator)
     {
-        ArgumentNullException.ThrowIfNull(estimator);
-        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(observations);
-        if (probability < 0 || probability > 1)
-        {
-            throw new ArgumentOutOfRangeException(nameof(probability));
-        }
+        var classes = ByNumberOfSuccesses(observations, probability, estimator);
+        double[] chances =
+        [
+            .. classes.Select((samples, successes) =>
+                samples.Count * Math.Pow(probability, successes) * Math.Pow(1 - probability, observations - successes)),
+        ];
+        var mean = classes.Zip(chances, (samples, chance) => chance * samples.Mean).Sum();
+        var within = classes.Zip(chances, (samples, chance) => chance * samples.SquaredDeviations / samples.Count).Sum();
+        var between = classes.Zip(chances, (samples, chance) => chance * Math.Pow(samples.Mean - mean, 2)).Sum();
 
-        var count = 1 << observations;
-        var weights = new double[count];
-        var values = new double[count];
-        var sums = new int[count];
-        for (var mask = 0; mask < count; mask++)
-        {
-            var sample = new int[observations];
-            var successes = 0;
-            for (var index = 0; index < observations; index++)
-            {
-                sample[index] = (mask >> index) & 1;
-                successes += sample[index];
-            }
-
-            sums[mask] = successes;
-            weights[mask] = Math.Pow(probability, successes) * Math.Pow(1 - probability, observations - successes);
-            values[mask] = estimator(sample);
-        }
-
-        var originalMean = weights.Zip(values, (weight, value) => weight * value).Sum();
-        var originalVariance = weights
-            .Zip(values, (weight, value) => weight * Math.Pow(value - originalMean, 2))
-            .Sum();
-
-        var conditional = new Dictionary<int, (double WeightedSum, double Weight)>();
-        for (var mask = 0; mask < count; mask++)
-        {
-            conditional.TryGetValue(sums[mask], out var current);
-            conditional[sums[mask]] = (
-                current.WeightedSum + (weights[mask] * values[mask]),
-                current.Weight + weights[mask]);
-        }
-
-        var conditionedValues = new double[count];
-        for (var mask = 0; mask < count; mask++)
-        {
-            var bucket = conditional[sums[mask]];
-            conditionedValues[mask] = bucket.Weight <= 0 ? 0 : bucket.WeightedSum / bucket.Weight;
-        }
-
-        var conditionedMean = weights.Zip(conditionedValues, (weight, value) => weight * value).Sum();
-        var conditionedVariance = weights
-            .Zip(conditionedValues, (weight, value) => weight * Math.Pow(value - conditionedMean, 2))
-            .Sum();
-        return (originalVariance, conditionedVariance);
+        return (within + between, between);
     }
 
     /// <summary>Returns the Lehmann-Scheffe conditional expectation for each sufficient-statistic value.</summary>
-    /// <param name="observations">The number of observations.</param>
-    /// <param name="probability">The success probability.</param>
+    /// <param name="observations">The number of observations, from 1 to 30.</param>
+    /// <param name="probability">The success probability, on which the result does not depend.</param>
     /// <param name="estimator">The estimator.</param>
     /// <returns>Unique conditional expectations indexed by the success count.</returns>
     public static double[] ConditionalExpectations(
+        int observations, double probability, Func<int[], double> estimator) =>
+        [.. ByNumberOfSuccesses(observations, probability, estimator).Select(samples => samples.Mean)];
+
+    private static (long Count, double Mean, double SquaredDeviations)[] ByNumberOfSuccesses(
         int observations, double probability, Func<int[], double> estimator)
     {
         ArgumentNullException.ThrowIfNull(estimator);
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(observations);
-        if (probability < 0 || probability > 1)
+        ArgumentOutOfRangeException.ThrowIfGreaterThan(observations, LargestSample);
+        if (!(probability >= 0 && probability <= 1))
         {
             throw new ArgumentOutOfRangeException(nameof(probability));
         }
 
-        var count = 1 << observations;
-        var weighted = new double[observations + 1];
-        var weights = new double[observations + 1];
-        for (var mask = 0; mask < count; mask++)
+        var classes = new (long Count, double Mean, double SquaredDeviations)[observations + 1];
+
+        for (var mask = 0; mask < 1 << observations; mask++)
         {
             var sample = new int[observations];
-            var successes = 0;
             for (var index = 0; index < observations; index++)
             {
                 sample[index] = (mask >> index) & 1;
-                successes += sample[index];
             }
 
-            var weight = Math.Pow(probability, successes)
-                * Math.Pow(1 - probability, observations - successes);
-            weighted[successes] += weight * estimator(sample);
-            weights[successes] += weight;
+            var value = estimator(sample);
+            ref var samples = ref classes[System.Numerics.BitOperations.PopCount((uint)mask)];
+            var deviation = value - samples.Mean;
+            samples.Count++;
+            samples.Mean += deviation / samples.Count;
+            samples.SquaredDeviations += deviation * (value - samples.Mean);
         }
 
-        var result = new double[observations + 1];
-        for (var successes = 0; successes <= observations; successes++)
-        {
-            result[successes] = weights[successes] <= 0 ? 0 : weighted[successes] / weights[successes];
-        }
-
-        return result;
+        return classes;
     }
 }

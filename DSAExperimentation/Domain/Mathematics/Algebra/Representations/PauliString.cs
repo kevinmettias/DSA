@@ -28,6 +28,40 @@ public sealed record PauliString(PauliOperator[] Operators)
     public static PauliString IdentityString(int qubitCount) =>
         new(Enumerable.Repeat(PauliOperator.Identity, qubitCount).ToArray());
 
+    /// <summary>Checks whether this Pauli string commutes with another on the same qubits.</summary>
+    /// <param name="other">The other Pauli string.</param>
+    /// <returns>True when the two differ, without either being I, on an even number of qubits.</returns>
+    public bool CommutesWith(PauliString other)
+    {
+        ArgumentNullException.ThrowIfNull(other);
+        if (other.Operators.Length != Operators.Length)
+        {
+            throw new ArgumentException("The Pauli strings must act on the same qubits.", nameof(other));
+        }
+
+        return Operators.Zip(other.Operators).Count(pair =>
+            pair.First != PauliOperator.Identity
+            && pair.Second != PauliOperator.Identity
+            && pair.First != pair.Second) % 2 == 0;
+    }
+
+    /// <summary>Two Pauli strings are equal when they have the same operator on every qubit.</summary>
+    /// <param name="other">The other Pauli string.</param>
+    /// <returns>True when they are the same tensor product.</returns>
+    public bool Equals(PauliString? other) => other is not null && Operators.AsSpan().SequenceEqual(other.Operators);
+
+    /// <inheritdoc/>
+    public override int GetHashCode()
+    {
+        var hash = default(HashCode);
+        foreach (var @operator in Operators)
+        {
+            hash.Add(@operator);
+        }
+
+        return hash.ToHashCode();
+    }
+
     /// <summary>Checks whether this Pauli string is the identity.</summary>
     /// <returns>True when every qubit carries I.</returns>
     public bool IsIdentity => Operators.All(value => value == PauliOperator.Identity);

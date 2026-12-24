@@ -1,26 +1,47 @@
+using DSAExperimentation.Domain.Computing.FloatingPoint;
+
 namespace DSAExperimentation.Domain.Mathematics.Measure;
 
-/// <summary>Value-at-risk and conditional value-at-risk from finite returns.</summary>
 /// <summary>Closed-form Black-Scholes call/put pricing and put-call parity.</summary>
 public static class BlackScholes
 {
+    private const double TailStart = 3.0;
+    private const int TailTerms = 100;
+
+    // Near the middle the density times x + x³/3 + x⁵/(3·5) + ... is the area from 0 to x. In the tails that would be the
+    // difference of two numbers close to one half, so there Laplace's continued fraction gives the small area directly.
     /// <summary>The standard normal cumulative distribution function.</summary>
     /// <param name="value">The z-score.</param>
-    /// <returns>Φ(value).</returns>
+    /// <returns>Φ(value), with a small relative error also when it is close to 0.</returns>
     public static double NormalCdf(double value)
     {
-        const double p = 0.3275911;
-        const double a1 = 0.254829592;
-        const double a2 = -0.284496736;
-        const double a3 = 1.421413741;
-        const double a4 = -1.453152027;
-        const double a5 = 1.061405429;
-        var sign = value < 0 ? -1.0 : 1.0;
-        var x = Math.Abs(value) / Math.Sqrt(2.0);
-        var t = 1.0 / (1.0 + (p * x));
-        var polynomial = (((((a5 * t) + a4) * t) + a3) * t + a2) * t + a1;
-        var erf = 1.0 - (polynomial * t * Math.Exp(-x * x));
-        return 0.5 * (1.0 + (sign * erf));
+        if (double.IsNaN(value))
+        {
+            return value;
+        }
+
+        var distance = Math.Abs(value);
+        var density = Math.Exp(-value * value / 2) / Math.Sqrt(2 * Math.PI);
+
+        if (distance >= TailStart)
+        {
+            var fraction = distance;
+            for (var term = TailTerms; term > 0; term--)
+            {
+                fraction = distance + (term / fraction);
+            }
+
+            return value < 0 ? density / fraction : 1 - (density / fraction);
+        }
+
+        var (sum, power) = (value, value);
+        for (var odd = 3; Math.Abs(power) > Binary64.MachineEpsilon * Math.Abs(sum); odd += 2)
+        {
+            power *= value * value / odd;
+            sum += power;
+        }
+
+        return 0.5 + (density * sum);
     }
 
     /// <summary>The Black-Scholes European call value.</summary>
@@ -54,10 +75,10 @@ public static class BlackScholes
     private static (double D1, double D2) Parameters(
         double spot, double strike, double rate, double volatility, double time)
     {
-        if (spot <= 0 || strike <= 0 || volatility <= 0 || time <= 0)
-        {
-            throw new ArgumentOutOfRangeException(nameof(spot));
-        }
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(spot);
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(strike);
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(volatility);
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(time);
 
         var d1 = (Math.Log(spot / strike) + ((rate + (0.5 * volatility * volatility)) * time))
             / (volatility * Math.Sqrt(time));

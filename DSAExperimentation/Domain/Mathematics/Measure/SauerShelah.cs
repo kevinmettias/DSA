@@ -1,3 +1,5 @@
+using System.Numerics;
+
 namespace DSAExperimentation.Domain.Mathematics.Measure;
 
 /// <summary>The Sauer-Shelah growth bound on the number of distinct traces of a hypothesis class.</summary>
@@ -7,29 +9,21 @@ public static class SauerShelah
     /// <param name="points">The number of points.</param>
     /// <param name="vcDimension">The VC dimension of the class.</param>
     /// <returns>The Sauer-Shelah bound.</returns>
+    /// <exception cref="OverflowException">The bound is larger than a long.</exception>
     public static long Bound(int points, int vcDimension)
     {
         ArgumentOutOfRangeException.ThrowIfNegative(points);
         ArgumentOutOfRangeException.ThrowIfNegative(vcDimension);
-        var limit = Math.Min(points, vcDimension);
-        long total = 0;
+        var subsets = BigInteger.One;
+        var total = BigInteger.One;
 
-        for (var index = 0; index <= limit; index++)
+        // Each number of subsets comes from the one before, and a sum past the largest long only grows.
+        for (var size = 1; size <= Math.Min(points, vcDimension) && total <= long.MaxValue; size++)
         {
-            total += Choose(points, index);
+            subsets = subsets * (points - size + 1) / size;
+            total += subsets;
         }
 
-        return total;
-    }
-
-    private static long Choose(int n, int k)
-    {
-        var result = 1L;
-        for (var index = 1; index <= k; index++)
-        {
-            result = result * (n - index + 1) / index;
-        }
-
-        return result;
+        return (long)total;
     }
 }

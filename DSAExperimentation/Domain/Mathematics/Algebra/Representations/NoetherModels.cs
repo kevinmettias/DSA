@@ -18,7 +18,7 @@ public static class NoetherModels
     /// <param name="px">The p_x momentum.</param>
     /// <param name="py">The p_y momentum.</param>
     /// <param name="angle">The rotation angle.</param>
-    /// <param name="tolerance">The numerical tolerance.</param>
+    /// <param name="tolerance">The numerical tolerance, as a fraction of the length of q times that of p.</param>
     /// <returns>True when the moment map is invariant.</returns>
     public static bool AngularMomentumIsRotationInvariant(
         double qx, double qy, double px, double py, double angle, double tolerance = 1e-9)
@@ -31,6 +31,8 @@ public static class NoetherModels
         var rotatedPy = (sine * px) + (cosine * py);
         var original = AngularMomentum(qx, qy, px, py);
         var rotated = AngularMomentum(rotatedQx, rotatedQy, rotatedPx, rotatedPy);
-        return Math.Abs(original - rotated) <= tolerance;
+        var size = Math.Sqrt((qx * qx) + (qy * qy)) * Math.Sqrt((px * px) + (py * py));
+
+        return Math.Abs(original - rotated) <= tolerance * size;
     }
 }
