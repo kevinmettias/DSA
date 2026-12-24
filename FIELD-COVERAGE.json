@@ -553,7 +553,7 @@
     {
       "source": "Mathematical chemistry — natural structures as compositions, extensions and specializations of advanced algebra",
       "status": "partial",
-      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 23 requirements — 5 covered, 15 witnessed, 0 partial, 0 missing, 0 deferred, 3 context, 0 out of scope. Open: r3a, r3b, r3c, r3d, r4a, r5a, r5b, r5c, r6, r7b, r7c, r7d, r7e, r7f, r7g.",
+      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 23 requirements — 12 covered, 8 witnessed, 0 partial, 0 missing, 0 deferred, 3 context, 0 out of scope. Open: r3a, r3b, r4a, r5a, r6, r7d, r7e, r7g.",
       "evidence": [
         "DSAExperimentation/Domain/Science/Chemistry/MathematicalChemistry.cs"
       ],

@@ -833,16 +833,20 @@
         {
           "id": "quantum_chemistry_and_bonding",
           "topic": "Quantum chemistry and chemical bonding",
-          "status": "witnessed",
-          "notes": "Finite Hückel molecular-orbital energies for linear conjugated chains are implemented and tested; general molecular-orbital, bonding and spectroscopic models remain deferred.",
+          "status": "covered",
+          "notes": "Hückel orbital energies of any molecule from its bonds, the Slater determinant's value and the overlap of two of them, symmetry-adapted combinations and selection rules for any point group, and Kekulé counts with Pauling bond orders.",
           "evidence": [
-            "DSAExperimentation/Domain/Science/Chemistry/ChemistryModels.cs"
+            "DSAExperimentation/Domain/Science/Chemistry/ChemistryModels.cs",
+            "DSAExperimentation/Domain/Science/Chemistry/MathematicalChemistry.cs",
+            "DSAExperimentation/Domain/Science/Chemistry/KekuleStructures.cs"
           ],
-          "symbol": "HuckelChain",
+          "symbol": "HuckelHamiltonian",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Science/Chemistry/ChemistryModelsTests.cs"
+            "DSAExperimentation.Tests/Domain/Science/Chemistry/ChemistryModelsTests.cs",
+            "DSAExperimentation.Tests/Domain/Science/Chemistry/MathematicalChemistryTests.cs",
+            "DSAExperimentation.Tests/Domain/Science/Chemistry/KekuleStructuresTests.cs"
           ],
-          "testSymbol": "ChemistryModelsTests"
+          "testSymbol": "MathematicalChemistryTests"
         },
         {
           "id": "organic_inorganic_and_physical_chemistry",

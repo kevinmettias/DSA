@@ -1,3 +1,4 @@
+using DSAExperimentation.Algorithms.Matrices.Spectra;
 using DSAExperimentation.Algorithms.Graphs.ShortestPaths;
 using DSAExperimentation.DataStructures.Graphs;
 using DSAExperimentation.Domain.Mathematics.Algebra.Harmonic;
@@ -206,7 +207,11 @@ public static class ShellFilling
         Subshells(shellNumber).Sum(angularMomentum => SpinStates * SpinDecomposition.Weights(2 * angularMomentum).Count);
 }
 
-/// <summary>Exterior-algebra sign of a Slater determinant orbital ordering.</summary>
+// Electrons cannot be told apart and no two of them share a state, so a state of several of them changes sign when two are
+// exchanged: it is a wedge product of one-electron orbitals, which is 0 as soon as an orbital is repeated. Written out, that
+// wedge is the determinant of the orbitals at the electrons' places, the determinant of Slater. Two such states overlap by
+// the determinant of the overlaps of their orbitals, one entry for each pair, which is the determinant of Loewdin.
+/// <summary>A state of several electrons as the wedge product of the orbitals they fill.</summary>
 public static class SlaterDeterminant
 {
     /// <summary>The permutation sign of an orbital ordering.</summary>
@@ -217,9 +222,47 @@ public static class SlaterDeterminant
         ArgumentNullException.ThrowIfNull(orbitalOrder);
         return PermutationCycles.Sign(Permutation.FromImages([.. orbitalOrder]));
     }
+
+    /// <summary>The value of the state at given places of the electrons, without its normalizing factor.</summary>
+    /// <param name="orbitals">The orbitals the electrons fill, as many as there are electrons.</param>
+    /// <param name="places">Where each electron is, as many as there are orbitals.</param>
+    /// <returns>The determinant of the orbitals at the places, which is 0 when two orbitals or two places are the same.</returns>
+    public static double ValueAt(IReadOnlyList<Func<double[], double>> orbitals, IReadOnlyList<double[]> places)
+    {
+        ArgumentNullException.ThrowIfNull(orbitals);
+        ArgumentNullException.ThrowIfNull(places);
+
+        if (orbitals.Count != places.Count)
+        {
+            throw new ArgumentException("There must be as many places as orbitals.", nameof(places));
+        }
+
+        return RealMatrix.Determinant(
+            RealMatrix.Tabulate(orbitals.Count, orbitals.Count, (orbital, electron) => orbitals[orbital](places[electron])));
+    }
+
+    /// <summary>How far two such states overlap, from the overlaps of the orbitals they fill.</summary>
+    /// <param name="overlaps">The overlap of each orbital of the one state with each orbital of the other.</param>
+    /// <returns>The determinant of those overlaps; 0 when the states are orthogonal.</returns>
+    public static double Overlap(IReadOnlyList<double[]> overlaps)
+    {
+        ArgumentNullException.ThrowIfNull(overlaps);
+        var electrons = overlaps.Count;
+
+        if (overlaps.Any(row => row.Length != electrons))
+        {
+            throw new ArgumentException("Both states must hold the same number of electrons.", nameof(overlaps));
+        }
+
+        return RealMatrix.Determinant(RealMatrix.Tabulate(electrons, electrons, (own, other) => overlaps[own][other]));
+    }
 }
 
-/// <summary>Hückel Hamiltonian and reaction-network stoichiometric boundary witnesses.</summary>
+// An electron of the conjugated system is written as a combination of one orbital per atom, which the Hamiltonian takes to the
+// same energy on each atom and to a fixed coupling along each bond. The orbitals of the molecule and their energies are then
+// the axes and eigenvalues of that matrix, whatever the shape of the molecule. The chain and the ring have them in closed
+// form, which is what HuckelChain and HuckelCycle give.
+/// <summary>The energies of the orbitals of a conjugated molecule, from its bonds alone.</summary>
 public static class HuckelHamiltonian
 {
     /// <summary>Builds the Hückel matrix αI + βA from a molecular adjacency matrix.</summary>
@@ -237,6 +280,60 @@ public static class HuckelHamiltonian
         }
 
         return RealMatrix.Tabulate(size, size, (row, column) => (row == column ? alpha : 0.0) + (beta * adjacency[row, column]));
+    }
+
+    /// <summary>Builds the Hückel matrix of a molecule given by its bonds.</summary>
+    /// <param name="atomCount">The number of atoms of the conjugated system, positive.</param>
+    /// <param name="bonds">The bonds, each pair of atoms at most once.</param>
+    /// <param name="alpha">The Coulomb integral α.</param>
+    /// <param name="beta">The resonance integral β.</param>
+    /// <returns>The symmetric Hückel Hamiltonian.</returns>
+    public static double[,] Of(int atomCount, IReadOnlyList<(int First, int Second)> bonds, double alpha = 0.0, double beta = -1.0)
+    {
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(atomCount);
+        ArgumentNullException.ThrowIfNull(bonds);
+
+        if (bonds.Any(bond => bond.First == bond.Second || (uint)bond.First >= atomCount || (uint)bond.Second >= atomCount))
+        {
+            throw new ArgumentException("Every bond joins two different atoms of the molecule.", nameof(bonds));
+        }
+
+        var joined = bonds.ToHashSet();
+
+        return Matrix(
+            RealMatrix.Tabulate(atomCount, atomCount, (row, column) => joined.Contains((row, column)) || joined.Contains((column, row)) ? 1 : 0),
+            alpha,
+            beta);
+    }
+
+    /// <summary>The energies of the orbitals of a molecule.</summary>
+    /// <param name="atomCount">The number of atoms of the conjugated system, positive.</param>
+    /// <param name="bonds">The bonds, each pair of atoms at most once.</param>
+    /// <param name="alpha">The Coulomb integral α.</param>
+    /// <param name="beta">The resonance integral β.</param>
+    /// <returns>The energies, the lowest first, each as often as there are orbitals of it.</returns>
+    public static double[] Energies(int atomCount, IReadOnlyList<(int First, int Second)> bonds, double alpha = 0.0, double beta = -1.0) =>
+        [.. SymmetricEigenbasis.Of(Of(atomCount, bonds, alpha, beta)).Values];
+
+    /// <summary>The energy of the electrons of a molecule, two in each of the lowest orbitals.</summary>
+    /// <param name="atomCount">The number of atoms of the conjugated system, positive.</param>
+    /// <param name="bonds">The bonds, each pair of atoms at most once.</param>
+    /// <param name="electronCount">The number of electrons of the conjugated system, even and at most twice the atoms.</param>
+    /// <param name="alpha">The Coulomb integral α.</param>
+    /// <param name="beta">The resonance integral β.</param>
+    /// <returns>The total energy.</returns>
+    public static double TotalEnergy(
+        int atomCount, IReadOnlyList<(int First, int Second)> bonds, int electronCount, double alpha = 0.0, double beta = -1.0)
+    {
+        ArgumentOutOfRangeException.ThrowIfNegative(electronCount);
+        ArgumentOutOfRangeException.ThrowIfGreaterThan(electronCount, 2 * atomCount);
+
+        if (electronCount % 2 != 0)
+        {
+            throw new ArgumentException("An orbital holds two electrons, so a closed shell has an even number.", nameof(electronCount));
+        }
+
+        return 2 * Energies(atomCount, bonds, alpha, beta).Take(electronCount / 2).Sum();
     }
 }
 
@@ -265,38 +362,49 @@ public static class ReactionBoundary
         MetabolicModels.IsSteadyState(stoichiometry, fluxes, tolerance);
 }
 
-/// <summary>Representation-theory selection rule via irrep tensor-product fusion.</summary>
+// The integral of the product of the two states and the dipole operator is taken over all of space, so a symmetry of the
+// molecule leaves it as it is. Whatever changes under some symmetry therefore integrates to 0, and only the part of the
+// product that no symmetry changes can be left: the number of such parts is the pairing of the product's character with the
+// trivial one. The characters are those of the operations one by one, in the same order, not of the classes.
+/// <summary>Which transitions the symmetry of a molecule allows.</summary>
 public static class SelectionRules
 {
-    private static readonly S3Representation[] Irreps =
-    [
-        new(1, 0, 0),
-        new(0, 1, 0),
-        new(0, 0, 1),
-    ];
-
-    /// <summary>Checks whether Γ_first ⊗ Γ_second ⊗ Γ_dipole contains the trivial irrep.</summary>
-    /// <param name="firstIrrep">Integral irrep index 0 (trivial), 1 (sign) or 2 (standard).</param>
-    /// <param name="secondIrrep">The second irrep index.</param>
-    /// <param name="dipoleIrrep">The dipole operator irrep index.</param>
-    /// <returns>True when the transition is symmetry-allowed.</returns>
-    public static bool Allows(int firstIrrep, int secondIrrep, int dipoleIrrep)
+    /// <summary>How many parts of the product of two states and the dipole operator no symmetry changes.</summary>
+    /// <param name="first">The character of one state, its value at each operation.</param>
+    /// <param name="second">The character of the other, over the same operations in the same order.</param>
+    /// <param name="dipole">The character of the dipole operator, over the same operations.</param>
+    /// <returns>The number of such parts, a whole number up to rounding.</returns>
+    public static double TrivialParts(IReadOnlyList<double> first, IReadOnlyList<double> second, IReadOnlyList<double> dipole)
     {
-        Validate(firstIrrep);
-        Validate(secondIrrep);
-        Validate(dipoleIrrep);
-        var fused = S3RepresentationRing.TensorProduct(
-            S3RepresentationRing.TensorProduct(Irreps[firstIrrep], Irreps[secondIrrep]),
-            Irreps[dipoleIrrep]);
-        return fused.Trivial > 0;
+        ArgumentNullException.ThrowIfNull(first);
+        ArgumentNullException.ThrowIfNull(second);
+        ArgumentNullException.ThrowIfNull(dipole);
+
+        if (first.Count != second.Count || first.Count != dipole.Count)
+        {
+            throw new ArgumentException("The characters must list the same operations in the same order.", nameof(dipole));
+        }
+
+        return RealCharacter.Pairing([.. first.Zip(second, (left, right) => left * right).Zip(dipole, (product, moment) => product * moment)], [.. first.Select(_ => 1.0)]);
     }
 
-    private static void Validate(int irrep)
+    /// <summary>Whether the symmetry of a molecule lets a transition happen at all.</summary>
+    /// <param name="first">The character of one state, its value at each operation.</param>
+    /// <param name="second">The character of the other, over the same operations in the same order.</param>
+    /// <param name="dipole">The character of the dipole operator, over the same operations.</param>
+    /// <returns>True when the integral need not vanish by symmetry.</returns>
+    public static bool Allows(IReadOnlyList<double> first, IReadOnlyList<double> second, IReadOnlyList<double> dipole) =>
+        Math.Round(TrivialParts(first, second, dipole)) > 0;
+
+    /// <summary>The character of the dipole operator: how the three directions of space turn into one another.</summary>
+    /// <param name="operations">The molecule's point group, as three-by-three matrices.</param>
+    /// <returns>The trace of each operation.</returns>
+    /// <exception cref="ArgumentException">The operations are no point group.</exception>
+    public static double[] DipoleCharacter(IReadOnlyList<double[,]> operations)
     {
-        if (irrep < 0 || irrep >= Irreps.Length)
-        {
-            throw new ArgumentOutOfRangeException(nameof(irrep));
-        }
+        PointGroupModels.RequirePointGroup(operations);
+
+        return [.. operations.Select(operation => Enumerable.Range(0, PointGroupModels.SpatialDimension).Sum(axis => operation[axis, axis]))];
     }
 }
 
@@ -361,47 +469,78 @@ public static class MassActionEquilibrium
             speciesCount);
 }
 
-/// <summary>Symmetry-adapted linear combinations via S3 character projection operators.</summary>
+// A symmetry of a molecule carries each atom to an atom, so it permutes the orbitals that sit on them, and the combinations
+// of those orbitals split into the parts belonging to the symmetry types. The part of a combination in one type is found by
+// the projection of that type's character, and such a combination is what spectroscopy calls symmetry-adapted.
+/// <summary>Combinations of the orbitals of a molecule that belong to one symmetry type.</summary>
 public static class SymmetryAdaptedLinearCombination
 {
-    // S3 as every ordering of the three orbitals.
-    private static readonly Permutation[] OrbitalOrders =
-    [
-        Permutation.Identity(3),
-        Permutation.FromCycles(3, [0, 1]),
-        Permutation.FromCycles(3, [1, 2]),
-        Permutation.FromCycles(3, [0, 2]),
-        Permutation.FromCycles(3, [0, 1, 2]),
-        Permutation.FromCycles(3, [0, 2, 1]),
-    ];
+    private const double Tolerance = 1e-9;
 
-    // The standard representation is the permutation one less a trivial part, so its character is the fixed points less one.
-    private static readonly Func<Permutation, int>[] Characters =
-    [
-        _ => 1,
-        PermutationCycles.Sign,
-        order => PermutationCycles.Of(order).Count(cycle => cycle.Length == 1) - 1,
-    ];
-
-    /// <summary>Projects a three-orbital basis onto an S3 irreducible representation.</summary>
-    /// <param name="orbitals">The three basis coefficients.</param>
-    /// <param name="irrep">0 trivial, 1 sign or 2 standard.</param>
-    /// <returns>The projected symmetry-adapted coefficients.</returns>
-    public static double[] ProjectS3(double[] orbitals, int irrep)
+    /// <summary>How the operations of a point group permute the atoms of a molecule.</summary>
+    /// <param name="operations">The point group, as three-by-three matrices.</param>
+    /// <param name="atoms">The atoms' positions, about a point that the operations fix.</param>
+    /// <returns>For each operation, where it sends each atom.</returns>
+    /// <exception cref="ArgumentException">The operations are no point group, or one moves an atom to an empty place.</exception>
+    public static Permutation[] AtomOrders(IReadOnlyList<double[,]> operations, IReadOnlyList<double[]> atoms)
     {
-        ArgumentNullException.ThrowIfNull(orbitals);
-        if (orbitals.Length != 3 || irrep is < 0 or > 2)
+        PointGroupModels.RequirePointGroup(operations);
+        ArgumentNullException.ThrowIfNull(atoms);
+
+        return [.. operations.Select(operation => Permutation.FromImages([.. atoms.Select(atom => Image(operation, atom, atoms))]))];
+    }
+
+    /// <summary>Projects a combination of orbitals onto one symmetry type.</summary>
+    /// <param name="orders">How each operation permutes the atoms, from AtomOrders.</param>
+    /// <param name="character">The symmetry type's real character, its value at each operation in the same order.</param>
+    /// <param name="orbitals">The weight of the orbital on each atom.</param>
+    /// <returns>The part of the combination that belongs to that type.</returns>
+    public static double[] Project(
+        IReadOnlyList<Permutation> orders, IReadOnlyList<double> character, IReadOnlyList<double> orbitals)
+    {
+        ArgumentNullException.ThrowIfNull(orders);
+        ArgumentNullException.ThrowIfNull(character);
+
+        if (orders.Count != character.Count)
         {
-            throw new ArgumentException("Three orbitals and an irrep index 0..2 are required.");
+            throw new ArgumentException("The character must have a value at each operation.", nameof(character));
         }
 
-        return CharacterProjection.Project(OrbitalOrders, Characters[irrep], orbitals);
+        var at = new Dictionary<Permutation, double>();
+
+        foreach (var (order, value) in orders.Zip(character))
+        {
+            at[order] = value;
+        }
+
+        return CharacterProjection.Project([.. orders], order => (int)Math.Round(at[order]), orbitals);
+    }
+
+    private static int Image(double[,] operation, double[] atom, IReadOnlyList<double[]> atoms)
+    {
+        double[] moved = [.. Enumerable.Range(0, PointGroupModels.SpatialDimension).Select(row =>
+            Enumerable.Range(0, PointGroupModels.SpatialDimension).Sum(column => operation[row, column] * atom[column]))];
+        var image = atoms.Count == 0 ? -1 : Enumerable.Range(0, atoms.Count).FirstOrDefault(
+            other => moved.Zip(atoms[other], (own, there) => Math.Abs(own - there)).Max() <= Tolerance, -1);
+
+        if (image < 0)
+        {
+            throw new ArgumentException("Every operation must carry each atom to the place of an atom.", nameof(atoms));
+        }
+
+        return image;
     }
 }
 
 /// <summary>Crystallographic reciprocal-space structure-factor character sum.</summary>
 public static class Crystallography
 {
+    /// <summary>The basis of the reciprocal lattice, whose points are the reflections a crystal can give.</summary>
+    /// <param name="basis">The basis of the crystal's lattice, one vector a row.</param>
+    /// <returns>The reciprocal basis, one vector a row.</returns>
+    /// <exception cref="ArgumentException">The basis is not square, or its vectors lie in fewer dimensions.</exception>
+    public static double[][] ReciprocalBasis(IReadOnlyList<double[]> basis) => DualLattice.Of(basis);
+
     /// <summary>Computes the structure factor F(hkl) = Σ occupancy·exp(2πi(hx+ky+lz)).</summary>
     /// <param name="atoms">Atoms as (x, y, z, occupancy).</param>
     /// <param name="h">First Miller index.</param>
@@ -466,6 +605,11 @@ public static class SynthesisPlanning
     }
 }
 
+// The intensive state of a mixture is the temperature, the pressure and one chemical potential for each component: C + 2
+// numbers. Each phase present ties them by its own Gibbs-Duhem relation, s dT - v dp + Σ x dμ = 0, so what is left free is
+// C + 2 less the number of independent relations. For phases that differ that number is the number of phases, which is the
+// rule of Gibbs; where two phases agree in composition and density, as at an azeotrope, one relation is lost and a freedom
+// is gained, which the rank says and the formula does not.
 /// <summary>Gibbs phase-rule and Hess's-law finite relations.</summary>
 public static class ThermodynamicCrownLaws
 {
@@ -478,6 +622,27 @@ public static class ThermodynamicCrownLaws
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(components);
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(phases);
         return components - phases + 2;
+    }
+
+    /// <summary>How much of the intensive state is left free by the phases present.</summary>
+    /// <param name="phases">
+    /// For each phase its Gibbs-Duhem relation: the entropy, then minus the volume, then the amount of each component, all
+    /// for the same amount of matter.
+    /// </param>
+    /// <param name="components">The number of components, positive.</param>
+    /// <returns>The degrees of freedom: C + 2 less the number of independent relations, never below 0.</returns>
+    /// <exception cref="ArgumentException">A relation does not give an entropy, a volume and an amount of each component.</exception>
+    public static int DegreesOfFreedom(IReadOnlyList<double[]> phases, int components)
+    {
+        ArgumentNullException.ThrowIfNull(phases);
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(components);
+
+        if (phases.Any(relation => relation.Length != components + 2))
+        {
+            throw new ArgumentException("Every relation holds an entropy, a volume and an amount of each component.", nameof(phases));
+        }
+
+        return Math.Max(0, components + 2 - MatrixRank.Of(phases));
     }
 
     /// <summary>Hess's-law enthalpy as the sum of a reaction path's edge changes.</summary>

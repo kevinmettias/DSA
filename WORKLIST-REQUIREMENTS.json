@@ -5285,13 +5285,13 @@
         {
           "id": "r3c",
           "sourceText": "a molecular orbital is an eigenvector of a finite Hermitian Hamiltonian and the Hückel Hamiltonian is the molecular graph's adjacency matrix (the existing single-chain α+2βcos formula is one spectral case, and Hückel's 4n+2 aromaticity rule is a spectral fact about a cycle)",
-          "status": "witnessed",
-          "notes": "The orbital energies of chains and rings in closed form, and the 4n + 2 rule, tested against the energies. The orbitals of other molecules are not computed.",
+          "status": "covered",
+          "notes": "The Hückel Hamiltonian of any molecule from its bonds, its orbital energies and the energy of its electrons, tested against the closed forms of chains and rings and against benzene's 4n + 2 stability.",
           "evidence": [
             "DSAExperimentation/Domain/Science/Chemistry/ChemistryModels.cs",
             "DSAExperimentation/Domain/Science/Chemistry/MathematicalChemistry.cs"
           ],
-          "symbol": "HuckelCycle",
+          "symbol": "HuckelHamiltonian",
           "tests": [
             "DSAExperimentation.Tests/Domain/Science/Chemistry/ChemistryModelsTests.cs",
             "DSAExperimentation.Tests/Domain/Science/Chemistry/MathematicalChemistryTests.cs"
@@ -5301,8 +5301,8 @@
         {
           "id": "r3d",
           "sourceText": "a Slater determinant is the exterior algebra — antisymmetry is the wedge product's sign (U45).",
-          "status": "witnessed",
-          "notes": "The sign that a reordering of the orbitals gives the determinant; the determinant itself is not evaluated.",
+          "status": "covered",
+          "notes": "The sign of a reordering of the orbitals, the determinant of the orbitals at the electrons' places, and the overlap of two determinants as the determinant of the orbital overlaps.",
           "evidence": [
             "DSAExperimentation/Domain/Science/Chemistry/MathematicalChemistry.cs"
           ],
@@ -5371,22 +5371,24 @@
         {
           "id": "r5b",
           "sourceText": "a molecular orbital is the linear combination of atomic orbitals, a composition in the vector-space category (U1)",
-          "status": "witnessed",
-          "notes": "Linear combinations in a coordinate vector space; no molecular orbital is built from them.",
+          "status": "covered",
+          "notes": "A molecular orbital as a combination of atomic ones: the permutation of atoms each symmetry gives, and the combination that a character projects out, for any point group.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Topology/Matroids.cs"
+            "DSAExperimentation/Domain/Mathematics/Topology/Matroids.cs",
+            "DSAExperimentation/Domain/Science/Chemistry/MathematicalChemistry.cs"
           ],
-          "symbol": "CoordinateVectorSpace",
+          "symbol": "SymmetryAdaptedLinearCombination",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Topology/U53MatroidGeometryTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Topology/U53MatroidGeometryTests.cs",
+            "DSAExperimentation.Tests/Domain/Science/Chemistry/MathematicalChemistryTests.cs"
           ],
-          "testSymbol": "U53MatroidGeometryTests"
+          "testSymbol": "MathematicalChemistryTests"
         },
         {
           "id": "r5c",
           "sourceText": "a selection rule is the fusion of irreducible representations — a transition is allowed iff Γᵢ ⊗ Γⱼ ⊗ Γ_dipole contains the trivial representation (Clebsch–Gordan, U16/U17)",
-          "status": "witnessed",
-          "notes": "Whether the product of three irreducible representations of S3 contains the trivial one; other groups are absent.",
+          "status": "covered",
+          "notes": "Whether the product of three characters of any finite group contains the trivial one, with how often it does, and the character of the dipole from the operations themselves.",
           "evidence": [
             "DSAExperimentation/Domain/Science/Chemistry/MathematicalChemistry.cs"
           ],
@@ -5460,30 +5462,36 @@
         {
           "id": "r7b",
           "sourceText": "crystallographic diffraction is the abelian Fourier transform — the reciprocal lattice is the Pontryagin dual and the structure factor a character sum, so X-ray diffraction is U7's characters applied to the lattice",
-          "status": "witnessed",
-          "notes": "The structure factor as a sum of characters over any finite set of atoms; the reciprocal lattice is not computed.",
+          "status": "covered",
+          "notes": "The dual lattice of any lattice, which is the reciprocal lattice of a crystal, together with the structure factor as a sum of characters over any finite set of atoms.",
           "evidence": [
-            "DSAExperimentation/Domain/Science/Chemistry/MathematicalChemistry.cs"
+            "DSAExperimentation/Domain/Science/Chemistry/MathematicalChemistry.cs",
+            "DSAExperimentation/Domain/Mathematics/Topology/DualLattice.cs"
           ],
           "symbol": "Crystallography",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Science/Chemistry/MathematicalChemistryTests.cs"
+            "DSAExperimentation.Tests/Domain/Science/Chemistry/MathematicalChemistryTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Topology/DualLatticeTests.cs"
           ],
           "testSymbol": "MathematicalChemistryTests"
         },
         {
           "id": "r7c",
           "sourceText": "a Kekulé/resonance structure is a perfect matching of the molecular graph and its count the permanent, so resonance theory is the matching content (W1) and aromaticity its even–odd matching law",
-          "status": "witnessed",
-          "notes": "The permanent, which counts the perfect matchings of a bipartite graph; no molecule and no resonance structure appears.",
+          "status": "covered",
+          "notes": "A Kekulé structure is a perfect matching of the molecular graph: the structures of any molecule are counted and each bond's Pauling order is the share of the structures using it, checked against benzene, naphthalene, the ladders and the carbon cage of sixty atoms.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Category/CountingComplexity.cs"
+            "DSAExperimentation/Domain/Mathematics/Category/CountingComplexity.cs",
+            "DSAExperimentation/Algorithms/Graphs/Matching/PerfectMatchings.cs",
+            "DSAExperimentation/Domain/Science/Chemistry/KekuleStructures.cs"
           ],
-          "symbol": "CountingComplexity",
+          "symbol": "PerfectMatchings",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Category/CountingComplexityTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Category/CountingComplexityTests.cs",
+            "DSAExperimentation.Tests/Algorithms/Graphs/Matching/PerfectMatchingsTests.cs",
+            "DSAExperimentation.Tests/Domain/Science/Chemistry/KekuleStructuresTests.cs"
           ],
-          "testSymbol": "CountingComplexityTests"
+          "testSymbol": "KekuleStructuresTests"
         },
         {
           "id": "r7d",
@@ -5524,16 +5532,18 @@
         {
           "id": "r7f",
           "sourceText": "chemical thermodynamics is convex analysis — the Gibbs free-energy minimum is a Legendre transform and the phase rule a rank-nullity fact (U21)",
-          "status": "witnessed",
-          "notes": "The Legendre-Fenchel conjugate on a grid, and the phase rule as the formula C - P + 2; the rank argument behind the rule is absent.",
+          "status": "covered",
+          "notes": "The Legendre-Fenchel conjugate on a grid, and what the phases present leave free as the rank of their Gibbs-Duhem relations, which gives C - P + 2 for phases that differ and one freedom more where two agree.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Topology/ConvexityLaw.cs"
+            "DSAExperimentation/Domain/Mathematics/Topology/ConvexityLaw.cs",
+            "DSAExperimentation/Domain/Science/Chemistry/MathematicalChemistry.cs"
           ],
-          "symbol": "ConvexityLaw",
+          "symbol": "ThermodynamicCrownLaws",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Topology/ConvexityLawTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Topology/ConvexityLawTests.cs",
+            "DSAExperimentation.Tests/Domain/Science/Chemistry/MathematicalChemistryTests.cs"
           ],
-          "testSymbol": "ConvexityLawTests"
+          "testSymbol": "MathematicalChemistryTests"
         },
         {
           "id": "r7g",

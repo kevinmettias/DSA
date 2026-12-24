@@ -26,6 +26,16 @@ public sealed partial class MathematicalChemistryTests
         });
 
         Assert.Equal(1, ThermodynamicCrownLaws.PhaseRuleDegreesOfFreedom(1, 2));
+
+        // Water as ice, liquid and steam: each phase its own entropy and volume per mole, one component, one mole each. Two
+        // phases leave one freedom, all three none, and the rank says so. Two phases that agree in both leave one more.
+        double[][] water = [[41, -19.6e-6, 1], [70, -18.1e-6, 1], [189, -22_400e-6, 1]];
+        Assert.Equal([2, 1, 0], Enumerable.Range(1, 3).Select(count => ThermodynamicCrownLaws.DegreesOfFreedom(water[..count], 1)).ToArray());
+        Assert.Equal(1, ThermodynamicCrownLaws.DegreesOfFreedom([water[0], water[1], water[0]], 1));
+        Assert.All(Enumerable.Range(1, 3), components => Assert.All(Enumerable.Range(1, 3), phases => Assert.Equal(
+            ThermodynamicCrownLaws.PhaseRuleDegreesOfFreedom(components, phases),
+            ThermodynamicCrownLaws.DegreesOfFreedom(Distinct(components, phases), components))));
+        Assert.Throws<ArgumentException>(() => ThermodynamicCrownLaws.DegreesOfFreedom([[1, 2]], 1));
         Assert.Equal(0, ThermodynamicCrownLaws.PathEnthalpy([5.0, -3.0, -2.0]), 12);
     }
 
@@ -41,6 +51,23 @@ public sealed partial class MathematicalChemistryTests
         Assert.Equal(1, SlaterDeterminant.PermutationSign([1, 2, 0]));
         Assert.Equal(-1, SlaterDeterminant.PermutationSign([2, 1, 0]));
         Assert.Throws<ArgumentException>(() => SlaterDeterminant.PermutationSign([0, 0, 2]));
+
+        // Two electrons in the orbitals 1 and x: the state is x of the second less x of the first, and it vanishes where both
+        // electrons sit at the same place. Orbitals that are the same, or an orbital filled twice, give no state at all.
+        Func<double[], double>[] orbitals = [place => 1, place => place[0]];
+        Assert.Equal(1, SlaterDeterminant.ValueAt(orbitals, [[0], [1]]), 12);
+        Assert.Equal(-1, SlaterDeterminant.ValueAt(orbitals, [[1], [0]]), 12);
+        Assert.Equal(0, SlaterDeterminant.ValueAt(orbitals, [[2], [2]]), 12);
+        Assert.Equal(0, SlaterDeterminant.ValueAt([orbitals[1], orbitals[1]], [[0], [1]]), 12);
+        Assert.Throws<ArgumentException>(() => SlaterDeterminant.ValueAt(orbitals, [[0]]));
+
+        // Two states that fill the same orthonormal orbitals overlap fully; one orbital exchanged for another turns the sign,
+        // and one replaced by an orbital of its own leaves nothing.
+        Assert.Equal(1, SlaterDeterminant.Overlap([[1, 0], [0, 1]]), 12);
+        Assert.Equal(-1, SlaterDeterminant.Overlap([[0, 1], [1, 0]]), 12);
+        Assert.Equal(0, SlaterDeterminant.Overlap([[1, 0], [0, 0]]), 12);
+        Assert.Equal(0.75, SlaterDeterminant.Overlap([[1, 0], [0.5, 0.75]]), 12);
+        Assert.Throws<ArgumentException>(() => SlaterDeterminant.Overlap([[1, 0]]));
 
         double[,] adjacency = { { 0, 1 }, { 1, 0 } };
         var hamiltonian = HuckelHamiltonian.Matrix(adjacency, alpha: 1, beta: -2);
@@ -119,9 +146,34 @@ public sealed partial class MathematicalChemistryTests
     [Fact]
     public void SelectionRulesAndGroebnerMassActionSteadyState_Hold()
     {
-        Assert.True(SelectionRules.Allows(0, 0, 0));
-        Assert.True(SelectionRules.Allows(2, 2, 0));
-        Assert.False(SelectionRules.Allows(1, 2, 0));
+        // Water: the state of the molecule is symmetric, and a transition reaches a state of the symmetry of x, y or z.
+        var water = Generated(PointGroupModels.CyclicRotation(2, 1), XzMirror);
+        double[] symmetric = [.. water.Select(Trivial)];
+        double[] alongZ = [.. water.Select(g => (double)g[2, 2])];
+        double[] alongX = [.. water.Select(g => (double)g[0, 0])];
+        double[] turning = [.. water.Select(Pseudoscalar)];
+        var dipole = SelectionRules.DipoleCharacter(water);
+
+        Assert.Equal([3, -1, 1, 1], dipole);
+        Assert.True(SelectionRules.Allows(symmetric, alongZ, dipole));
+        Assert.True(SelectionRules.Allows(symmetric, alongX, dipole));
+        Assert.False(SelectionRules.Allows(symmetric, turning, dipole));
+        Assert.Equal(1, SelectionRules.TrivialParts(symmetric, alongZ, dipole), 9);
+        Assert.Equal(3, SelectionRules.TrivialParts(dipole, dipole, symmetric), 9);
+        Assert.Throws<ArgumentException>(() => SelectionRules.Allows(symmetric, alongZ, [1, 1]));
+
+        // The three equivalent orbitals of S3 hold the symmetric combination and the degenerate pair.
+        var threefold = Generated(PointGroupModels.CyclicRotation(3, 1), XzMirror);
+        double[][] ring = [.. Enumerable.Range(0, 3).Select(atom => 2 * Math.PI * atom / 3).Select(angle => new[] { Math.Cos(angle), Math.Sin(angle), 0.0 })];
+        var orders = SymmetryAdaptedLinearCombination.AtomOrders(threefold, ring);
+        double[] sign = [.. threefold.Select(Pseudoscalar)];
+        double[] pair = [.. threefold.Select(AcrossTheAxis)];
+
+        Assert.Equal([2, 2, 2], Round(SymmetryAdaptedLinearCombination.Project(orders, [.. threefold.Select(Trivial)], [1, 2, 3])));
+        Assert.Equal([0, 0, 0], Round(SymmetryAdaptedLinearCombination.Project(orders, sign, [1, 2, 3])));
+        Assert.Equal([-1, 0, 1], Round(SymmetryAdaptedLinearCombination.Project(orders, pair, [1, 2, 3])));
+        Assert.Throws<ArgumentException>(() => SymmetryAdaptedLinearCombination.Project(orders, [1, 1], [1, 2, 3]));
+        Assert.Throws<ArgumentException>(() => SymmetryAdaptedLinearCombination.AtomOrders(threefold, [.. ring.Take(2)]));
 
         var equations = MassActionEquilibrium.SteadyStatePolynomials<ModFive>(
             2, [([0], [1], 1), ([1], [0], 2)]);
@@ -149,11 +201,6 @@ public sealed partial class MathematicalChemistryTests
     [Fact]
     public void SalcDiffractionChiralityAndSynthesisPlanning_Hold()
     {
-        // Three equivalent orbitals hold the symmetric combination and the degenerate pair, and no antisymmetric one.
-        Assert.Equal([2, 2, 2], Salc([1, 2, 3], 0));
-        Assert.Equal([0, 0, 0], Salc([1, 2, 3], 1));
-        Assert.Equal([-1, 0, 1], Salc([1, 2, 3], 2));
-
         var origin = Crystallography.StructureFactor([(0, 0, 0, 1.0)], 1, 2, 3);
         Assert.Equal(1.0, origin.Real, 12);
         Assert.Equal(0.0, origin.Imaginary, 12);
@@ -174,8 +221,12 @@ public sealed partial class MathematicalChemistryTests
         Assert.Empty(SynthesisPlanning.FindPath([("C", "A")], "A", "C"));
     }
 
-    private static double[] Salc(double[] orbitals, int irrep) =>
-        [.. SymmetryAdaptedLinearCombination.ProjectS3(orbitals, irrep).Select(value => Math.Round(value, 9) + 0.0)];
+    // One relation per phase, which no other phase's relations add up to.
+    private static double[][] Distinct(int components, int phases) =>
+        [.. Enumerable.Range(1, phases).Select(phase => Enumerable.Range(0, components + 2)
+            .Select(place => Math.Pow(phase, place) + (place == components + 1 ? 1 : 0)).ToArray())];
+
+    private static double[] Round(IReadOnlyList<double> values) => [.. values.Select(value => Math.Round(value, 9) + 0.0)];
 
     private static long Coefficient(MultivariatePolynomial<ModFive> polynomial, params int[] exponents) =>
         polynomial.Terms.Single(term => term.Exponents.SequenceEqual(exponents)).Coefficient;
