@@ -5,13 +5,16 @@ namespace DSAExperimentation.Domain.Mathematics.Relation;
 /// <summary>AGM belief revision over finite worlds with a plausibility ranking.</summary>
 public static class AgmBeliefRevision
 {
+    // Darwiche and Pearl's concrete operator ("On the logic of iterated belief revision", Artificial Intelligence 89,
+    // 1997, section 4). Removing the other worlds instead would leave nothing to believe when later evidence contradicts
+    // this one.
     /// <summary>
-    /// Revises a finite plausibility ranking by evidence: worlds failing the evidence are removed and
-    /// the remaining worlds keep their relative ranks.
+    /// Revises a finite plausibility ranking by evidence: the most plausible evidence worlds move to rank 0, the others
+    /// one rank away from the evidence, and each group keeps its relative ranks.
     /// </summary>
     /// <param name="plausibilityRanks">The rank of each world, lower being more plausible.</param>
     /// <param name="evidence">Whether each world satisfies the new evidence.</param>
-    /// <returns>The revised revision: updated ranks, with removed worlds at <see cref="int.MaxValue"/>.</returns>
+    /// <returns>The revised ranks, every world still ranked.</returns>
     public static int[] Revise(int[] plausibilityRanks, bool[] evidence)
     {
         ArgumentNullException.ThrowIfNull(plausibilityRanks);
@@ -26,13 +29,12 @@ public static class AgmBeliefRevision
             throw new ArgumentException("Revision requires at least one world satisfying the evidence.", nameof(evidence));
         }
 
-        var revised = new int[plausibilityRanks.Length];
-        for (var world = 0; world < revised.Length; world++)
-        {
-            revised[world] = evidence[world] ? plausibilityRanks[world] : int.MaxValue;
-        }
-
-        return revised;
+        var least = plausibilityRanks.Min();
+        var leastEvidence = plausibilityRanks.Where((_, world) => evidence[world]).Min();
+        return
+        [
+            .. plausibilityRanks.Select((rank, world) => checked(evidence[world] ? rank - leastEvidence : rank - least + 1)),
+        ];
     }
 
     /// <summary>The belief set: worlds at the minimum plausibility rank.</summary>

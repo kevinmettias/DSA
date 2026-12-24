@@ -6,34 +6,59 @@ namespace DSAExperimentation.Domain.Mathematics.Relation;
 /// <param name="Conclusion">The concluded fact.</param>
 public sealed record DefaultRule(string Prerequisite, string BlockedBy, string Conclusion);
 
-/// <summary>Finite default-logic forward fixed-point extension.</summary>
+// Reiter, "A logic for default reasoning", Artificial Intelligence 13 (1980): an extension is a set of facts that the
+// initial ones generate through exactly the rules it does not block. Whether a rule may fire depends on the finished set,
+// so the search guesses which blocking facts end up in it and keeps a guess the resulting closure bears out.
+/// <summary>Finite default-logic extensions.</summary>
 public static class DefaultLogic
 {
-    /// <summary>Computes the least default extension by the blocking fixed point.</summary>
+    /// <summary>
+    /// Finds an extension: a set that equals the facts closed under the rules the set does not block. Where rules block
+    /// each other the earliest rules win. The time is exponential in the number of distinct blocking facts.
+    /// </summary>
     /// <param name="facts">The initial facts.</param>
     /// <param name="defaults">The default rules.</param>
-    /// <returns>The extension facts.</returns>
-    public static IReadOnlySet<string> Extension(
+    /// <returns>The extension facts, or null when the theory has no extension.</returns>
+    public static IReadOnlySet<string>? Extension(
         IEnumerable<string> facts, IReadOnlyList<DefaultRule> defaults)
     {
         ArgumentNullException.ThrowIfNull(facts);
         ArgumentNullException.ThrowIfNull(defaults);
-        var extension = new HashSet<string>(facts, StringComparer.Ordinal);
-        var changed = true;
-        while (changed)
+        string[] blockers = [.. defaults.Select(rule => rule.BlockedBy).Distinct(StringComparer.Ordinal)];
+
+        return Search([.. facts], defaults, blockers, [], []);
+    }
+
+    private static HashSet<string>? Search(
+        string[] facts, IReadOnlyList<DefaultRule> defaults, string[] undecided, HashSet<string> absent, HashSet<string> present)
+    {
+        // Undecided blockers count as present for the least the guess can derive, and as absent for the most.
+        var least = Closure(facts, defaults.Where(rule => absent.Contains(rule.BlockedBy)));
+        var most = Closure(facts, defaults.Where(rule => !present.Contains(rule.BlockedBy)));
+        if (least.Overlaps(absent) || !present.IsSubsetOf(most))
         {
-            changed = false;
-            foreach (var rule in defaults)
+            return null;
+        }
+
+        return undecided is [var blocker, .. var rest]
+            ? Search(facts, defaults, rest, [.. absent, blocker], present) ?? Search(facts, defaults, rest, absent, [.. present, blocker])
+            : least;
+    }
+
+    private static HashSet<string> Closure(string[] facts, IEnumerable<DefaultRule> rules)
+    {
+        var closure = new HashSet<string>(facts, StringComparer.Ordinal);
+        DefaultRule[] unblocked = [.. rules];
+        var grew = true;
+        while (grew)
+        {
+            grew = false;
+            foreach (var rule in unblocked)
             {
-                if (extension.Contains(rule.Prerequisite)
-                    && !extension.Contains(rule.BlockedBy)
-                    && extension.Add(rule.Conclusion))
-                {
-                    changed = true;
-                }
+                grew |= closure.Contains(rule.Prerequisite) && closure.Add(rule.Conclusion);
             }
         }
 
-        return extension;
+        return closure;
     }
 }

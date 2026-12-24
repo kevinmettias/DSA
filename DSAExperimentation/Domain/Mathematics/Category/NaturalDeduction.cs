@@ -11,63 +11,58 @@ public sealed record NaturalDeductionLine(
     IReadOnlyList<int> Premises,
     int? Discharged = null);
 
+// Each line carries the assumption lines it rests on. An assumption rests on itself, an elimination on what both its
+// premises rest on, and an introduction on what its premise rests on less the assumption it discharges.
 /// <summary>A natural-deduction checker for the implicational fragment.</summary>
 public static class NaturalDeduction
 {
-    /// <summary>Verifies a proof by checking each rule application against earlier lines.</summary>
+    private const string Assume = "assume";
+    private const string Elimination = "impElim";
+    private const string Introduction = "impIntro";
+
+    /// <summary>Verifies a proof: every line follows its rule, and the last line rests on no assumption.</summary>
     /// <param name="lines">The proof lines in order.</param>
-    /// <returns>True when every line is valid.</returns>
-    public static bool Verify(IReadOnlyList<NaturalDeductionLine> lines)
+    /// <returns>True when the lines prove the last line's formula.</returns>
+    public static bool Verify(IReadOnlyList<NaturalDeductionLine> lines) => OpenAssumptions(lines) is { Count: 0 };
+
+    /// <summary>The assumptions the last line's formula is derived from.</summary>
+    /// <param name="lines">The derivation lines in order.</param>
+    /// <returns>The undischarged assumption lines, or null when a line breaks its rule or there are no lines.</returns>
+    public static IReadOnlySet<int>? OpenAssumptions(IReadOnlyList<NaturalDeductionLine> lines)
     {
         ArgumentNullException.ThrowIfNull(lines);
-        var discharged = new HashSet<int>();
-
-        for (var index = 0; index < lines.Count; index++)
+        var open = new List<HashSet<int>>();
+        foreach (var line in lines)
         {
-            var line = lines[index];
-            if (line.Premises.Any(premise => premise < 0 || premise >= index))
+            if (line.Premises.Any(premise => premise < 0 || premise >= open.Count)
+                || OpenAfter(line, lines, open) is not { } assumptions)
             {
-                return false;
+                return null;
             }
 
-            switch (line.Rule)
-            {
-                case "assume":
-                    if (line.Premises.Count != 0 || line.Discharged.HasValue)
-                    {
-                        return false;
-                    }
-
-                    break;
-                case "impElim":
-                    if (line.Premises.Count != 2
-                        || lines[line.Premises[0]].Formula is not PropositionalImplies implication
-                        || !Equals(implication.Left, lines[line.Premises[1]].Formula)
-                        || !Equals(implication.Right, line.Formula))
-                    {
-                        return false;
-                    }
-
-                    break;
-                case "impIntro":
-                    if (line.Discharged is not { } assumption || assumption >= index
-                        || !discharged.Add(assumption)
-                        || lines[assumption].Rule != "assume"
-                        || line.Premises.Count != 1
-                        || lines[line.Premises[0]].Formula is not { } body
-                        || line.Formula is not PropositionalImplies resultImplication
-                        || !Equals(resultImplication.Left, lines[assumption].Formula)
-                        || !Equals(resultImplication.Right, body))
-                    {
-                        return false;
-                    }
-
-                    break;
-                default:
-                    return false;
-            }
+            open.Add(assumptions);
         }
 
-        return true;
+        return open.LastOrDefault();
+    }
+
+    // What the line at the end of the checked ones rests on, or null when it does not follow from them.
+    private static HashSet<int>? OpenAfter(
+        NaturalDeductionLine line, IReadOnlyList<NaturalDeductionLine> lines, List<HashSet<int>> open)
+    {
+        switch (line.Rule)
+        {
+            case Assume when line is { Premises: [], Discharged: null }:
+                return [open.Count];
+            case Elimination when line is { Premises: [var function, var argument], Discharged: null }
+                && lines[function].Formula.Equals(new PropositionalImplies(lines[argument].Formula, line.Formula)):
+                return [.. open[function], .. open[argument]];
+            case Introduction when line is { Premises: [var body], Discharged: { } discharged }
+                && lines.Take(open.Count).ElementAtOrDefault(discharged)?.Rule == Assume
+                && line.Formula.Equals(new PropositionalImplies(lines[discharged].Formula, lines[body].Formula)):
+                return [.. open[body].Where(assumption => assumption != discharged)];
+            default:
+                return null;
+        }
     }
 }

@@ -12,7 +12,7 @@ public sealed class AgmAndPresburgerTests
         bool[] evidence = [false, true, true];
         var revised = AgmBeliefRevision.Revise(ranks, evidence);
 
-        Assert.Equal(int.MaxValue, revised[0]);
+        Assert.Equal([1, 0, 1], revised);
         Assert.Equal([1], AgmBeliefRevision.BeliefWorlds(revised));
         Assert.Equal([0], AgmBeliefRevision.BeliefWorlds(ranks));
     }
@@ -45,5 +45,43 @@ public sealed class AgmAndPresburgerTests
         Assert.False(PresburgerArithmetic.Satisfiable([(1, 1), (-1, -2)]));
         Assert.False(PresburgerArithmetic.Satisfiable([(0, -1)]));
         Assert.True(PresburgerArithmetic.Satisfiable([(0, 1), (1, 1)]));
+    }
+
+    [Fact]
+    public void Revise_EvidenceContradictsEveryWorldStillPossible_BelievesTheEvidence()
+    {
+        bool[] formula = [true, true, false, false];
+        bool[] negation = [false, false, true, true];
+
+        var revised = AgmBeliefRevision.Revise(AgmBeliefRevision.Revise([0, 1, 1, 2], formula), negation);
+
+        Assert.True(AgmBeliefRevision.Entails(revised, negation));
+        Assert.False(AgmBeliefRevision.Entails(revised, formula));
+    }
+
+    // Two of the AGM postulates, at every step of a revision sequence. Success: the evidence is believed. Vacuity with
+    // inclusion: evidence some believed world satisfies only narrows the beliefs to those worlds.
+    [Fact]
+    public void Revise_RandomSequences_MeetsSuccessAndVacuity()
+    {
+        var random = new Random(20261223);
+        for (var round = 0; round < 500; round++)
+        {
+            var ranks = Enumerable.Range(0, 5).Select(_ => random.Next(4)).ToArray();
+            for (var step = 0; step < 5; step++)
+            {
+                var evidence = ranks.Select(_ => random.Next(2) == 0).ToArray();
+                evidence[random.Next(evidence.Length)] = true;
+                int[] agreeing = [.. AgmBeliefRevision.BeliefWorlds(ranks).Where(world => evidence[world])];
+
+                ranks = AgmBeliefRevision.Revise(ranks, evidence);
+
+                Assert.True(AgmBeliefRevision.Entails(ranks, evidence));
+                if (agreeing.Length > 0)
+                {
+                    Assert.Equal(agreeing, AgmBeliefRevision.BeliefWorlds(ranks));
+                }
+            }
+        }
     }
 }

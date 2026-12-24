@@ -28,4 +28,50 @@ public sealed class SystemFTests
         Assert.Throws<InvalidOperationException>(() =>
             SystemF.Infer(new Dictionary<string, PolyType>(), term));
     }
+
+    [Fact]
+    public void Infer_TheTypeArgumentIsFreeElsewhereInTheBody_LeavesThatOccurrenceAlone()
+    {
+        var typeY = new PolyVariable("Y");
+        var environment = new Dictionary<string, PolyType> { ["y"] = typeY };
+        var constant = new PolyTypeAbs("X", new PolyAbs("x", new PolyVariable("X"), new PolyVar("y")));
+
+        Assert.Equal(new PolyArrow(typeY, typeY), SystemF.Infer(environment, new PolyTypeApp(constant, typeY)));
+    }
+
+    // (forall X. forall Y. X -> Y -> X) @ Y is forall Z. Y -> Z -> Y: the argument's Y must not become the bound one.
+    [Fact]
+    public void Infer_TheTypeArgumentIsNamedLikeAnInnerBinder_RenamesTheBinder()
+    {
+        var typeX = new PolyVariable("X");
+        var typeY = new PolyVariable("Y");
+        var first = new PolyTypeAbs("X", new PolyTypeAbs("Y", new PolyAbs(
+            "x", typeX, new PolyAbs("y", typeY, new PolyVar("x")))));
+
+        var instantiated = Assert.IsType<PolyForall>(
+            SystemF.Infer(new Dictionary<string, PolyType>(), new PolyTypeApp(first, typeY)));
+
+        var bound = new PolyVariable(instantiated.Variable);
+        Assert.NotEqual(typeY, bound);
+        Assert.Equal(new PolyArrow(typeY, new PolyArrow(bound, typeY)), instantiated.Body);
+    }
+
+    [Fact]
+    public void Infer_AnArgumentTypeThatDiffersOnlyInItsBoundName_IsAccepted()
+    {
+        var integer = new PolyConstant("Int");
+        var environment = new Dictionary<string, PolyType>
+        {
+            ["use"] = new PolyArrow(IdentityType("A"), integer),
+            ["identity"] = IdentityType("B"),
+            ["constant"] = new PolyForall("B", new PolyArrow(new PolyVariable("B"), new PolyVariable("A"))),
+        };
+
+        Assert.Equal(integer, SystemF.Infer(environment, new PolyApp(new PolyVar("use"), new PolyVar("identity"))));
+        Assert.Throws<InvalidOperationException>(() =>
+            SystemF.Infer(environment, new PolyApp(new PolyVar("use"), new PolyVar("constant"))));
+    }
+
+    private static PolyForall IdentityType(string variable) =>
+        new(variable, new PolyArrow(new PolyVariable(variable), new PolyVariable(variable)));
 }

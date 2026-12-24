@@ -5,12 +5,14 @@ namespace DSAExperimentation.Domain.Mathematics.Category;
 /// <summary>Finite probabilistically-checkable local verifier for graph 3-colouring.</summary>
 public static class PcpVerifier
 {
+    private const int ColourCount = 3;
+
     /// <summary>Runs a local edge-query verifier against a candidate coloring proof.</summary>
     /// <param name="proof">The coloring witnesses indexed by vertex.</param>
     /// <param name="edges">The graph edges.</param>
     /// <param name="rounds">The number of random edge queries, positive.</param>
     /// <param name="seed">The deterministic generator seed.</param>
-    /// <returns>True when every sampled edge has differently coloured endpoints.</returns>
+    /// <returns>True when every sampled edge has two different colours of the three at its ends.</returns>
     public static bool VerifyColoring(
         IReadOnlyList<int> proof,
         IReadOnlyList<(int First, int Second)> edges,
@@ -22,8 +24,7 @@ public static class PcpVerifier
         var generator = new SplitMix64(seed);
         for (var round = 0; round < rounds; round++)
         {
-            var edge = edges[(int)(generator.Next() % (ulong)edges.Count)];
-            if (proof[edge.First] == proof[edge.Second])
+            if (!Accepts(proof, edges[(int)(generator.Next() % (ulong)edges.Count)]))
             {
                 return false;
             }
@@ -40,9 +41,16 @@ public static class PcpVerifier
         IReadOnlyList<int> proof, IReadOnlyList<(int First, int Second)> edges)
     {
         Validate(proof, edges);
-        var accepted = edges.Count(edge => proof[edge.First] != proof[edge.Second]);
+        var accepted = edges.Count(edge => Accepts(proof, edge));
         return accepted / (double)edges.Count;
     }
+
+    // The verifier reads two colours, and they are all it knows of the proof, so it checks both that they are colours and
+    // that they differ.
+    private static bool Accepts(IReadOnlyList<int> proof, (int First, int Second) edge) =>
+        IsColour(proof[edge.First]) && IsColour(proof[edge.Second]) && proof[edge.First] != proof[edge.Second];
+
+    private static bool IsColour(int value) => value is >= 0 and < ColourCount;
 
     private static void Validate(IReadOnlyList<int> proof, IReadOnlyList<(int First, int Second)> edges)
     {

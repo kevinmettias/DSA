@@ -1,5 +1,3 @@
-using System.Text;
-
 namespace DSAExperimentation.Algorithms.Automata;
 
 /// <summary>A production rule: a nonterminal rewriting to a sequence of grammar symbols.</summary>
@@ -23,65 +21,70 @@ public sealed class ContextFreeGrammar(string start, IReadOnlySet<string> nonter
     public IReadOnlyList<GrammarRule> Rules => rules;
 }
 
-/// <summary>The Cocke-Younger-Kasami parser for rules in binary or unit form.</summary>
+/// <summary>The Cocke-Younger-Kasami parser for rules of one or two symbols.</summary>
 public static class CykParser
 {
-    /// <summary>Decides whether a grammar in binary/terminal form generates the input.</summary>
+    /// <summary>Decides whether a grammar whose rules have one or two symbols generates the input.</summary>
     /// <param name="grammar">The grammar.</param>
     /// <param name="input">The input string.</param>
-    /// <returns>True when the start symbol derives the input.</returns>
+    /// <returns>True when the start symbol derives the input. Such a grammar never derives the empty string.</returns>
+    /// <exception cref="ArgumentException">A rule has no symbols, or more than two.</exception>
     public static bool Accepts(ContextFreeGrammar grammar, string input)
     {
         ArgumentNullException.ThrowIfNull(grammar);
         ArgumentNullException.ThrowIfNull(input);
+        if (grammar.Rules.Any(rule => rule.Right.Length is not (1 or 2)))
+        {
+            throw new ArgumentException("Every rule needs one or two symbols on its right.", nameof(grammar));
+        }
+
         if (input.Length == 0)
         {
             return false;
         }
 
+        // Each cell holds the symbols that derive its span, a terminal deriving itself.
         var count = input.Length;
         var table = new HashSet<string>[count, count];
-
         for (var length = 1; length <= count; length++)
         {
             for (var start = 0; start + length <= count; start++)
             {
                 var end = start + length - 1;
-                table[start, end] = [];
-                if (length == 1)
+                var cell = new HashSet<string>();
+                if (length == 1 && !grammar.Nonterminals.Contains(input[start].ToString()))
                 {
-                    foreach (var rule in grammar.Rules)
-                    {
-                        if (rule.Right == input[start].ToString())
-                        {
-                            table[start, end].Add(rule.Left);
-                        }
-                    }
-
-                    continue;
+                    cell.Add(input[start].ToString());
                 }
 
                 for (var split = start; split < end; split++)
                 {
-                    foreach (var rule in grammar.Rules)
-                    {
-                        if (rule.Right.Length != 2)
-                        {
-                            continue;
-                        }
-
-                        var first = rule.Right[0].ToString();
-                        var second = rule.Right[1].ToString();
-                        if (table[start, split].Contains(first) && table[split + 1, end].Contains(second))
-                        {
-                            table[start, end].Add(rule.Left);
-                        }
-                    }
+                    cell.UnionWith(grammar.Rules
+                        .Where(rule => rule.Right.Length == 2
+                            && table[start, split].Contains(rule.Right[0].ToString())
+                            && table[split + 1, end].Contains(rule.Right[1].ToString()))
+                        .Select(rule => rule.Left));
                 }
+
+                CloseUnderUnitRules(grammar, cell);
+                table[start, end] = cell;
             }
         }
 
         return table[0, count - 1].Contains(grammar.Start);
+    }
+
+    private static void CloseUnderUnitRules(ContextFreeGrammar grammar, HashSet<string> cell)
+    {
+        var grew = true;
+        while (grew)
+        {
+            grew = false;
+            foreach (var rule in grammar.Rules.Where(rule => rule.Right.Length == 1))
+            {
+                grew |= cell.Contains(rule.Right) && cell.Add(rule.Left);
+            }
+        }
     }
 }
 
@@ -107,6 +110,7 @@ public static class EarleyParser
         }
 
         chart[0].Add((rules.Count - 1, 0, 0));
+        var nullable = Nullable(rules);
 
         for (var position = 0; position <= input.Length; position++)
         {
@@ -148,20 +152,38 @@ public static class EarleyParser
                             pending.Enqueue((candidateIndex, 0, position));
                         }
                     }
+
+                    // An empty completion can precede the items that wait for it, so prediction steps over a nullable
+                    // symbol itself (Aycock and Horspool, "Practical Earley Parsing", 2002).
+                    if (nullable.Contains(next) && chart[position].Add((ruleIndex, dot + 1, origin)))
+                    {
+                        pending.Enqueue((ruleIndex, dot + 1, origin));
+                    }
                 }
                 else if (position < input.Length && next == input[position].ToString())
                 {
-                    if (chart[position + 1].Add((ruleIndex, dot + 1, origin)))
-                    {
-                        if (position + 1 < chart.Count)
-                        {
-                            // Chart[position + 1] will be drained by its own loop iteration.
-                        }
-                    }
+                    chart[position + 1].Add((ruleIndex, dot + 1, origin));
                 }
             }
         }
 
         return chart[input.Length].Contains((rules.Count - 1, 1, 0));
+    }
+
+    // The nonterminals that derive the empty string: every symbol of one of their rules does.
+    private static HashSet<string> Nullable(List<GrammarRule> rules)
+    {
+        var nullable = new HashSet<string>();
+        var grew = true;
+        while (grew)
+        {
+            grew = false;
+            foreach (var rule in rules)
+            {
+                grew |= rule.Right.All(symbol => nullable.Contains(symbol.ToString())) && nullable.Add(rule.Left);
+            }
+        }
+
+        return nullable;
     }
 }

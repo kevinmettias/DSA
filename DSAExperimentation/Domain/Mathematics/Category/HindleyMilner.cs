@@ -9,7 +9,9 @@ public static class HindleyMilner
     public static HmType Infer(HmTerm term)
     {
         ArgumentNullException.ThrowIfNull(term);
-        return new Inference().InferType(new Dictionary<string, Scheme>(), term);
+        var inference = new Inference();
+        var type = inference.InferType(new Dictionary<string, Scheme>(), term);
+        return inference.Resolve(type);
     }
 
     private sealed record Scheme(IReadOnlyList<int> Quantified, HmType Type);
@@ -54,7 +56,7 @@ public static class HindleyMilner
 
         private HmType Fresh() => new HmVariable(_nextVariable++);
 
-        private HmType Resolve(HmType type)
+        public HmType Resolve(HmType type)
         {
             return type switch
             {
@@ -130,7 +132,7 @@ public static class HindleyMilner
             var freeInEnvironment = new HashSet<int>();
             foreach (var scheme in environment.Values)
             {
-                var free = FreeVariables(scheme.Type);
+                var free = FreeVariables(Resolve(scheme.Type));
                 free.ExceptWith(scheme.Quantified);
                 freeInEnvironment.UnionWith(free);
             }

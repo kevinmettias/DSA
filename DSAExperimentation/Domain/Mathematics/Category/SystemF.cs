@@ -86,7 +86,7 @@ public static class SystemF
         var functionType = Infer(environment, application.Function);
         var argumentType = Infer(environment, application.Argument);
 
-        if (functionType is not PolyArrow arrow || !Equals(arrow.Domain, argumentType))
+        if (functionType is not PolyArrow arrow || !SameType(arrow.Domain, argumentType))
         {
             throw new InvalidOperationException("Application needs a matching function type.");
         }
@@ -119,16 +119,12 @@ public static class SystemF
         return body switch
         {
             PolyVariable name when name.Name == variable => replacement,
-            PolyVariable name when FreeVariables(replacement).Contains(name.Name) => new PolyForall(
-                Fresh(name.Name),
-                Substitute(
-                    SubstituteRecursive(body, name.Name, new PolyVariable(Fresh(name.Name))),
-                    variable,
-                    replacement)),
             PolyArrow arrow => new PolyArrow(
                 Substitute(arrow.Domain, variable, replacement),
                 Substitute(arrow.Codomain, variable, replacement)),
             PolyForall forall when forall.Variable == variable => forall,
+            PolyForall forall when FreeVariables(replacement).Contains(forall.Variable) =>
+                SubstituteUnderFreshBinder(forall, variable, replacement),
             PolyForall forall => new PolyForall(
                 forall.Variable,
                 Substitute(forall.Body, variable, replacement)),
@@ -136,18 +132,30 @@ public static class SystemF
         };
     }
 
-    private static PolyType SubstituteRecursive(PolyType body, string variable, PolyType replacement) =>
-        body switch
+    // The replacement's own free variable must not fall under a binder that happens to have its name.
+    private static PolyForall SubstituteUnderFreshBinder(PolyForall forall, string variable, PolyType replacement)
+    {
+        var binder = Fresh(forall.Variable, [variable, .. FreeVariables(replacement), .. FreeVariables(forall.Body)]);
+        return new PolyForall(binder, Substitute(Renamed(forall, binder), variable, replacement));
+    }
+
+    // Two quantified types are one type when a common name for their binders makes their bodies one.
+    private static bool SameType(PolyType first, PolyType second)
+    {
+        switch (first, second)
         {
-            PolyVariable name when name.Name == variable => replacement,
-            PolyArrow arrow => new PolyArrow(
-                SubstituteRecursive(arrow.Domain, variable, replacement),
-                SubstituteRecursive(arrow.Codomain, variable, replacement)),
-            PolyForall forall when forall.Variable != variable => new PolyForall(
-                forall.Variable,
-                SubstituteRecursive(forall.Body, variable, replacement)),
-            _ => body,
-        };
+            case (PolyArrow left, PolyArrow right):
+                return SameType(left.Domain, right.Domain) && SameType(left.Codomain, right.Codomain);
+            case (PolyForall left, PolyForall right):
+                var binder = Fresh(left.Variable, [.. FreeVariables(left.Body), .. FreeVariables(right.Body)]);
+                return SameType(Renamed(left, binder), Renamed(right, binder));
+            default:
+                return Equals(first, second);
+        }
+    }
+
+    private static PolyType Renamed(PolyForall forall, string binder) =>
+        Substitute(forall.Body, forall.Variable, new PolyVariable(binder));
 
     private static HashSet<string> FreeVariables(PolyType type) =>
         type switch
@@ -158,5 +166,14 @@ public static class SystemF
             _ => new HashSet<string>(StringComparer.Ordinal),
         };
 
-    private static string Fresh(string baseName) => baseName + "'";
+    private static string Fresh(string baseName, HashSet<string> taken)
+    {
+        var name = baseName;
+        while (taken.Contains(name))
+        {
+            name += "'";
+        }
+
+        return name;
+    }
 }
