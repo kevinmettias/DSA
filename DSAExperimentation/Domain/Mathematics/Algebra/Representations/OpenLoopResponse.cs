@@ -1,4 +1,6 @@
 using System.Numerics;
+using DSAExperimentation.Domain.Computing.FloatingPoint;
+using DSAExperimentation.Domain.Mathematics.Algebra.Polynomials;
 
 namespace DSAExperimentation.Domain.Mathematics.Algebra.Representations;
 
@@ -46,51 +48,102 @@ public static class OpenLoopResponse
         return function.Evaluate(new Complex(0, omega));
     }
 
-    /// <summary>Counts Nyquist encirclements of −1 by sampling the open-loop imaginary-axis response.</summary>
-    /// <param name="openLoop">The open-loop transfer function.</param>
-    /// <param name="maximumOmega">The positive frequency half-range.</param>
-    /// <param name="samples">The number of interval samples, at least four.</param>
-    /// <returns>The signed winding number of 1 + G(jω) around the origin.</returns>
-    public static int NyquistEncirclements(
-        TransferFunction openLoop, double maximumOmega = 1000.0, int samples = 20_000)
+    /// <summary>
+    /// Counts the counterclockwise turns the Nyquist curve makes around −1. The contour passes a pole at the
+    /// origin on its right, so that pole counts as stable.
+    /// </summary>
+    /// <param name="openLoop">A proper open-loop transfer function.</param>
+    /// <returns>The winding number: open-loop less closed-loop poles in the right half-plane.</returns>
+    /// <exception cref="ArgumentException">The numerator has the higher degree, so the curve is unbounded.</exception>
+    /// <exception cref="InvalidOperationException">
+    /// The curve runs through −1 or a pole lies on the imaginary axis away from the origin, so there is no
+    /// winding number.
+    /// </exception>
+    public static int NyquistEncirclements(TransferFunction openLoop)
     {
         ArgumentNullException.ThrowIfNull(openLoop);
-        if (maximumOmega <= 0 || samples < 4)
+        var exact = CommonIntegerMultiple.Of([.. openLoop.Numerator, .. openLoop.Denominator]);
+        var numerator = WithoutLeadingZeros(exact[..openLoop.Numerator.Count]);
+        var denominator = WithoutLeadingZeros(exact[openLoop.Numerator.Count..]);
+
+        if (numerator.Length == 0)
         {
-            throw new ArgumentOutOfRangeException(nameof(maximumOmega));
+            return 0;
         }
 
-        var totalTurn = 0.0;
-        double? previousAngle = null;
-        for (var index = 0; index <= samples; index++)
+        if (numerator.Length > denominator.Length)
         {
-            var omega = -maximumOmega + (2 * maximumOmega * index / samples);
-            var value = openLoop.Evaluate(new Complex(0, omega)) + 1;
-            if (value.Magnitude < 1e-10)
-            {
-                continue;
-            }
-
-            var angle = Math.Atan2(value.Imaginary, value.Real);
-            if (previousAngle.HasValue)
-            {
-                var delta = angle - previousAngle.Value;
-                while (delta > Math.PI)
-                {
-                    delta -= 2 * Math.PI;
-                }
-
-                while (delta < -Math.PI)
-                {
-                    delta += 2 * Math.PI;
-                }
-
-                totalTurn += delta;
-            }
-
-            previousAngle = angle;
+            throw new ArgumentException("The transfer function must be proper.", nameof(openLoop));
         }
 
-        return (int)Math.Round(totalTurn / (2 * Math.PI));
+        var zeros = Array.FindIndex(numerator, coefficient => !coefficient.IsZero);
+        var poles = Array.FindIndex(denominator, coefficient => !coefficient.IsZero);
+        var shared = Math.Min(zeros, poles);
+        var closed = denominator[shared..];
+
+        for (var power = shared; power < numerator.Length; power++)
+        {
+            closed[power - shared] += numerator[power];
+        }
+
+        return WindingOfQuotient(closed, AwayFromTheOrigin(denominator[poles..], poles - shared));
+    }
+
+    private static BigInteger[] WithoutLeadingZeros(BigInteger[] coefficients) =>
+        coefficients[..(Array.FindLastIndex(coefficients, coefficient => !coefficient.IsZero) + 1)];
+
+    // Along the indented contour s turns by half a circle, exactly as s + 1 does along the axis itself, so
+    // each pole at the origin can be moved to -1 without changing the count.
+    private static BigInteger[] AwayFromTheOrigin(BigInteger[] denominator, int poles)
+    {
+        var moved = denominator;
+
+        for (var pole = 0; pole < poles; pole++)
+        {
+            BigInteger[] next = [.. moved, BigInteger.Zero];
+            for (var power = 0; power < moved.Length; power++)
+            {
+                next[power + 1] += moved[power];
+            }
+
+            moved = next;
+        }
+
+        return moved;
+    }
+
+    // 1 + G = p/q turns as p(jw) times the conjugate of q(jw) does, and that is X(w) + jY(w) for two
+    // integer polynomials. Y/X is the tangent of the angle: a counterclockwise half-turn takes it once from
+    // +infinity to -infinity, so the turns are half the negated Cauchy index. Nothing is sampled, so a slow
+    // or lightly damped mode cannot fall between samples.
+    private static int WindingOfQuotient(BigInteger[] numerator, BigInteger[] denominator)
+    {
+        var parts = (Real: new BigInteger[2 * numerator.Length], Imaginary: new BigInteger[2 * numerator.Length]);
+
+        for (var first = 0; first < numerator.Length; first++)
+        {
+            for (var second = 0; second < denominator.Length; second++)
+            {
+                // The factor is j^first times (-j)^second.
+                var quarterTurns = (first - second) & 3;
+                var part = int.IsEvenInteger(quarterTurns) ? parts.Real : parts.Imaginary;
+                var product = numerator[first] * denominator[second];
+                part[first + second] += quarterTurns < 2 ? product : -product;
+            }
+        }
+
+        if (numerator[^1].IsZero)
+        {
+            throw new InvalidOperationException("The curve runs through -1 at infinite frequency.");
+        }
+
+        var chain = SturmChain.Of(parts.Real, parts.Imaginary);
+
+        if (SturmChain.DistinctRealRoots(chain.CommonDivisor) > 0)
+        {
+            throw new InvalidOperationException("The curve runs through -1 or a pole lies on the imaginary axis.");
+        }
+
+        return -chain.CauchyIndex / 2;
     }
 }

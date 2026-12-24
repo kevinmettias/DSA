@@ -72,8 +72,8 @@ public static class GhzNonlocality
                         result[index | bit] += zero;
                         break;
                     case PauliOperator.Y:
-                        result[index] += new Complex(0, 1) * one;
-                        result[index | bit] += new Complex(0, -1) * zero;
+                        result[index] += new Complex(0, -1) * one;
+                        result[index | bit] += new Complex(0, 1) * zero;
                         break;
                     case PauliOperator.Z:
                         result[index] += zero;

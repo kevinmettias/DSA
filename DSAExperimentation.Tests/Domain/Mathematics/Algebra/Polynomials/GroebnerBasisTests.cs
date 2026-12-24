@@ -32,4 +32,20 @@ public sealed class GroebnerBasisTests
     {
         public static long Value => 5;
     }
+
+    // Modulo y^2 - 1 the normal form of x + y^2 is x + 1: x cannot be reduced, but y^2 below it can.
+    [Fact]
+    public void Reduce_ReducesTheTermsBelowAnIrreducibleLeadingTerm()
+    {
+        var x = MultivariatePolynomial<ModFive>.Variable(0, 2);
+        var y = MultivariatePolynomial<ModFive>.Variable(1, 2);
+        var one = MultivariatePolynomial<ModFive>.Constant(1, 2);
+        var ySquared = MultivariatePolynomial<ModFive>.Multiply(y, y);
+        var divisor = MultivariatePolynomial<ModFive>.Subtract(ySquared, one);
+
+        var normalForm = GroebnerBasis<ModFive>.Reduce(MultivariatePolynomial<ModFive>.Add(x, ySquared), [divisor]);
+
+        Assert.True(MultivariatePolynomial<ModFive>.Subtract(
+            normalForm, MultivariatePolynomial<ModFive>.Add(x, one)).IsZero);
+    }
 }

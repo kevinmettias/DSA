@@ -4,8 +4,8 @@ using DSAExperimentation.Domain.Computing.FloatingPoint;
 namespace DSAExperimentation.Domain.Mathematics.Algebra.Representations;
 
 // Stability is a question of signs, and a computed root near the imaginary axis has a sign that is
-// rounding noise. Every finite double is an integer times a power of two, so the Routh array is built
-// here in integers and its signs are exact for the coefficients given.
+// rounding noise. The Routh array is therefore built from integer multiples of the coefficients, and its
+// signs are exact for the coefficients given.
 /// <summary>The Routh-Hurwitz criterion: which polynomials have every root in the open left half-plane.</summary>
 public static class RouthHurwitzCriterion
 {
@@ -15,7 +15,7 @@ public static class RouthHurwitzCriterion
     public static bool HasOnlyLeftHalfPlaneRoots(IReadOnlyList<double> coefficients)
     {
         ArgumentNullException.ThrowIfNull(coefficients);
-        var exact = IntegerMultiple(coefficients);
+        var exact = CommonIntegerMultiple.Of(coefficients);
         var degree = Array.FindLastIndex(exact, coefficient => !coefficient.IsZero);
 
         if (degree < 0)
@@ -69,27 +69,5 @@ public static class RouthHurwitzCriterion
         }
 
         return divisor.IsZero ? row : Array.ConvertAll(row, entry => entry / divisor);
-    }
-
-    private static BigInteger[] IntegerMultiple(IReadOnlyList<double> coefficients)
-    {
-        var exponents = coefficients.Select(ExponentOfLastBit).ToArray();
-        var smallest = exponents.DefaultIfEmpty().Min();
-
-        return
-        [
-            .. coefficients.Select((coefficient, index) =>
-                new BigInteger(Math.ScaleB(coefficient, -exponents[index])) << (exponents[index] - smallest)),
-        ];
-    }
-
-    private static int ExponentOfLastBit(double coefficient)
-    {
-        if (!double.IsFinite(coefficient))
-        {
-            throw new ArgumentException("Every coefficient must be finite.", nameof(coefficient));
-        }
-
-        return coefficient == 0 ? 0 : Math.ILogB(coefficient) - Binary64.FractionBits;
     }
 }

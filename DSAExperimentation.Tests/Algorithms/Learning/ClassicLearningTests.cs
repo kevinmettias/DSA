@@ -112,4 +112,18 @@ public sealed class ClassicLearningTests
         Assert.NotEqual(clusters[0], clusters[3]);
         Assert.Equal(-1, clusters[5]);
     }
+
+    // No single feature of XOR lowers the impurity, so a constant column ties with the useful ones.
+    [Theory]
+    [InlineData(SplitCriterion.InformationGain)]
+    [InlineData(SplitCriterion.GainRatio)]
+    [InlineData(SplitCriterion.Gini)]
+    public void DecisionTree_FitsXorBesideAConstantColumn(SplitCriterion criterion)
+    {
+        int[][] samples = [[5, 0, 0], [5, 0, 1], [5, 1, 0], [5, 1, 1]];
+        int[] labels = [0, 1, 1, 0];
+        var tree = DecisionTree.Train(samples, labels, 3, criterion: criterion);
+
+        Assert.Equal(labels, samples.Select(tree.Predict));
+    }
 }

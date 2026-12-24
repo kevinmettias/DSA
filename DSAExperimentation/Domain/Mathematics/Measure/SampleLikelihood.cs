@@ -2,7 +2,8 @@ namespace DSAExperimentation.Domain.Mathematics.Measure;
 
 // Likelihood is the product of observation probabilities, maximum likelihood selects the maximizing
 // parameter, the likelihood-ratio statistic doubles the log-likelihood gap between the full and restricted
-// families, and sufficiency compares likelihood ratios across equal-statistic samples.
+// families, and sufficiency compares likelihood ratios across equal-statistic samples. Every comparison is
+// made on logarithms, because a product of a few thousand probabilities is below the smallest double.
 /// <summary>The likelihood of a finite sample: maximum likelihood, likelihood ratio and sufficiency.</summary>
 public static class SampleLikelihood
 {
@@ -32,6 +33,23 @@ public static class SampleLikelihood
         return likelihood;
     }
 
+    /// <summary>Computes the natural logarithm of a sample's likelihood without forming the product.</summary>
+    /// <typeparam name="TParameter">The parameter type.</typeparam>
+    /// <param name="experiment">The experiment.</param>
+    /// <param name="parameter">The parameter values.</param>
+    /// <param name="sample">The observed outcomes.</param>
+    /// <returns>The log-likelihood, negative infinity when the parameter rules the sample out.</returns>
+    public static double LogLikelihood<TParameter>(
+        IStatisticalExperiment<TParameter> experiment,
+        TParameter parameter,
+        IReadOnlyList<int> sample)
+    {
+        ArgumentNullException.ThrowIfNull(experiment);
+        ArgumentNullException.ThrowIfNull(sample);
+        var distribution = experiment.DistributionAt(parameter);
+        return sample.Sum(observation => Math.Log(ProbabilityOfOutcome(distribution, observation)));
+    }
+
     /// <summary>Finds the parameter maximizing the sample likelihood.</summary>
     /// <typeparam name="TParameter">The parameter type.</typeparam>
     /// <param name="experiment">The experiment.</param>
@@ -43,12 +61,12 @@ public static class SampleLikelihood
     {
         ArgumentNullException.ThrowIfNull(experiment);
         var best = experiment.Parameters[0];
-        var bestLikelihood = Likelihood(experiment, best, sample);
+        var bestLikelihood = LogLikelihood(experiment, best, sample);
 
         for (var index = 1; index < experiment.Parameters.Count; index++)
         {
             var candidate = experiment.Parameters[index];
-            var likelihood = Likelihood(experiment, candidate, sample);
+            var likelihood = LogLikelihood(experiment, candidate, sample);
 
             if (likelihood > bestLikelihood)
             {
@@ -76,15 +94,15 @@ public static class SampleLikelihood
         ArgumentNullException.ThrowIfNull(experiment);
         ArgumentNullException.ThrowIfNull(fullParameters);
         ArgumentNullException.ThrowIfNull(restrictedParameters);
-        var full = fullParameters.Max(parameter => Likelihood(experiment, parameter, sample));
-        var restricted = restrictedParameters.Max(parameter => Likelihood(experiment, parameter, sample));
+        var full = fullParameters.Max(parameter => LogLikelihood(experiment, parameter, sample));
+        var restricted = restrictedParameters.Max(parameter => LogLikelihood(experiment, parameter, sample));
 
-        if (full <= 0 || restricted <= 0)
+        if (double.IsNegativeInfinity(full) || double.IsNegativeInfinity(restricted))
         {
             throw new InvalidOperationException("Likelihood-ratio requires positive likelihoods.");
         }
 
-        return 2.0 * (Math.Log(full) - Math.Log(restricted));
+        return 2.0 * (full - restricted);
     }
 
     /// <summary>Checks whether a statistic is sufficient on the supplied samples.</summary>
@@ -106,24 +124,41 @@ public static class SampleLikelihood
         {
             for (var right = left + 1; right < samples.Count; right++)
             {
-                if (Math.Abs(statistic(samples[left]) - statistic(samples[right])) > Tolerance)
+                if (Math.Abs(statistic(samples[left]) - statistic(samples[right])) <= Tolerance
+                    && !HasConstantRatio(experiment, samples[left], samples[right]))
                 {
-                    continue;
+                    return false;
                 }
+            }
+        }
 
-                var baseline = Likelihood(experiment, experiment.Parameters[0], samples[left])
-                    / Likelihood(experiment, experiment.Parameters[0], samples[right]);
+        return true;
+    }
 
-                for (var parameter = 1; parameter < experiment.Parameters.Count; parameter++)
-                {
-                    var ratio = Likelihood(experiment, experiment.Parameters[parameter], samples[left])
-                        / Likelihood(experiment, experiment.Parameters[parameter], samples[right]);
+    // A parameter that rules both samples out gives 0/0, which is no ratio, so it is passed over. One that
+    // rules out a single sample gives a ratio of 0 or infinity, which only the same ratio can match.
+    private static bool HasConstantRatio<TParameter>(
+        IStatisticalExperiment<TParameter> experiment, IReadOnlyList<int> left, IReadOnlyList<int> right)
+    {
+        double? baseline = null;
 
-                    if (Math.Abs(ratio - baseline) > Tolerance)
-                    {
-                        return false;
-                    }
-                }
+        foreach (var parameter in experiment.Parameters)
+        {
+            var leftLog = LogLikelihood(experiment, parameter, left);
+            var rightLog = LogLikelihood(experiment, parameter, right);
+
+            if (double.IsNegativeInfinity(leftLog) && double.IsNegativeInfinity(rightLog))
+            {
+                continue;
+            }
+
+            var logRatio = leftLog - rightLog;
+            baseline ??= logRatio;
+            var rounding = double.IsFinite(logRatio) ? Tolerance * (1 + Math.Abs(leftLog) + Math.Abs(rightLog)) : 0;
+
+            if (!logRatio.Equals(baseline.Value) && !(Math.Abs(logRatio - baseline.Value) <= rounding))
+            {
+                return false;
             }
         }
 

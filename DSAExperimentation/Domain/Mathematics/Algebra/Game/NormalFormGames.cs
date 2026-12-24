@@ -4,8 +4,8 @@ namespace DSAExperimentation.Domain.Mathematics.Algebra.Game;
 
 // Finite two-player game engines: Nash equilibrium by support enumeration for two-by-two games,
 // the zero-sum maximin/minimax values computed through U21's simplex engine (the minimax theorem is
-// the strong-duality equality of the two linear programs), strict Pareto dominance for iterated
-// elimination of dominated strategies, and the Shapley value from marginal contributions.
+// the strong-duality equality of the two linear programs), iterated elimination of pure strategies that
+// another pure strategy strictly dominates, and the Shapley value from marginal contributions.
 /// <summary>Nash, minimax, dominance and Shapley computations on finite games.</summary>
 public static class NormalFormGames
 {
@@ -111,47 +111,29 @@ public static class NormalFormGames
         return -Maximin(transposed);
     }
 
-    /// <summary>Returns row indices not strictly dominated by another row.</summary>
+    /// <summary>
+    /// Finds the rows that survive iterated elimination of strictly dominated pure strategies, in which both
+    /// players drop theirs round after round until none is left to drop.
+    /// </summary>
     /// <param name="game">The game.</param>
-    /// <returns>Surviving row indices after one elimination round.</returns>
+    /// <returns>The surviving row indices in ascending order; the order of elimination does not affect them.</returns>
     public static int[] IteratedRowElimination(INormalFormGame game)
     {
         ArgumentNullException.ThrowIfNull(game);
-        var surviving = new List<int>();
+        var rows = Enumerable.Range(0, game.RowCount).ToList();
+        var columns = Enumerable.Range(0, game.ColumnCount).ToList();
 
-        for (var row = 0; row < game.RowCount; row++)
+        while (RemoveDominated(rows, columns, game.RowPayoff)
+            || RemoveDominated(columns, rows, (column, row) => game.ColumnPayoff(row, column)))
         {
-            var dominated = false;
-
-            for (var other = 0; other < game.RowCount && !dominated; other++)
-            {
-                if (other == row)
-                {
-                    continue;
-                }
-
-                var atLeast = true;
-                var better = false;
-
-                for (var column = 0; column < game.ColumnCount; column++)
-                {
-                    var otherPayoff = game.RowPayoff(other, column);
-                    var payoff = game.RowPayoff(row, column);
-                    atLeast &= otherPayoff >= payoff - Tolerance;
-                    better |= otherPayoff > payoff + Tolerance;
-                }
-
-                dominated = atLeast && better;
-            }
-
-            if (!dominated)
-            {
-                surviving.Add(row);
-            }
         }
 
-        return [.. surviving];
+        return [.. rows];
     }
+
+    private static bool RemoveDominated(List<int> own, List<int> opposing, Func<int, int, double> payoff) =>
+        own.RemoveAll(strategy => own.Any(other => opposing.All(
+            reply => payoff(other, reply) > payoff(strategy, reply) + Tolerance))) > 0;
 
     /// <summary>Computes the Shapley value of a finite cooperative game.</summary>
     /// <param name="value">Characteristic function indexed by coalition bit mask.</param>

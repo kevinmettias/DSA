@@ -1,8 +1,11 @@
+using DSAExperimentation.Domain.Computing.FloatingPoint;
+
 namespace DSAExperimentation.Domain.Mathematics.Algebra.Representations;
 
 /// <summary>A discrete-time linear state-space model.</summary>
 public sealed class StateSpaceModel
 {
+    private const double RoundingFactor = 8;
     private readonly double[][] _a;
     private readonly double[][] _b;
     private readonly double[][] _c;
@@ -103,75 +106,72 @@ public sealed class StateSpaceModel
         return (nextState, output);
     }
 
-    /// <summary>Tests controllability from the rank of the controllability matrix.</summary>
-    /// <returns>True when [B, AB, ..., A^(n-1)B] has full row rank.</returns>
-    public bool IsControllable()
+    /// <summary>Tests whether some input sequence drives the model from any state to any other.</summary>
+    /// <returns>True when the columns of B, AB, ..., A^(n-1)B span the state space.</returns>
+    public bool IsControllable() => ReachableDimension(_a, _b) == StateCount;
+
+    /// <summary>Tests whether the outputs of finitely many steps determine the initial state.</summary>
+    /// <returns>True when the rows of C, CA, ..., CA^(n-1) span the state space: the dual of controllability.</returns>
+    public bool IsObservable() => ReachableDimension(Transpose(_a), Transpose(_c)) == StateCount;
+
+    // The powers of A line up with its dominant eigenvector, so the matrix [B, AB, ...] looks rank-deficient
+    // long before it is. Its column space is built from an orthonormal basis instead: each new direction is
+    // multiplied by A and only the part outside the basis is kept, unless that part is rounding noise.
+    private static int ReachableDimension(double[][] a, double[][] b)
     {
-        var n = StateCount;
-        var m = InputCount;
-        var matrix = new double[n][];
-        for (var row = 0; row < n; row++)
+        var basis = new List<double[]>();
+
+        foreach (var column in Transpose(b))
         {
-            matrix[row] = new double[n * m];
+            Extend(basis, column, Norm(column));
         }
 
-        var block = new double[n][];
-        for (var row = 0; row < n; row++)
+        for (var index = 0; index < basis.Count; index++)
         {
-            block[row] = _b[row].ToArray();
-            Array.Copy(block[row], 0, matrix[row], 0, m);
+            var direction = basis[index];
+            var image = a.Select(row => row.Zip(direction, (entry, part) => entry * part).Sum()).ToArray();
+            var size = a.Select(row => row.Zip(direction, (entry, part) => Math.Abs(entry * part)).Sum()).ToArray();
+            Extend(basis, image, Norm(size));
         }
 
-        for (var power = 1; power < n; power++)
-        {
-            var nextBlock = new double[n][];
-            for (var row = 0; row < n; row++)
-            {
-                nextBlock[row] = new double[m];
-                for (var sourceRow = 0; sourceRow < n; sourceRow++)
-                {
-                    for (var column = 0; column < m; column++)
-                    {
-                        nextBlock[row][column] += _a[row][sourceRow] * block[sourceRow][column];
-                    }
-                }
-
-                Array.Copy(nextBlock[row], 0, matrix[row], power * m, m);
-            }
-
-            block = nextBlock;
-        }
-
-        return MatrixRank.Of(matrix) == n;
+        return basis.Count;
     }
 
-    /// <summary>Tests observability from the rank of the observability matrix.</summary>
-    /// <returns>True when [C; CA; ...; CA^(n-1)] has full column rank.</returns>
-    public bool IsObservable()
+    private static void Extend(List<double[]> basis, double[] vector, double size)
     {
-        var n = StateCount;
-        var p = OutputCount;
-        var rows = new List<double[]>();
-        var block = _c.Select(row => row.ToArray()).ToArray();
-        for (var power = 0; power < n; power++)
+        if (size == 0 || basis.Count == vector.Length)
         {
-            rows.AddRange(block.Select(row => row.ToArray()));
-            var nextBlock = new double[p][];
-            for (var row = 0; row < p; row++)
-            {
-                nextBlock[row] = new double[n];
-                for (var sourceRow = 0; sourceRow < n; sourceRow++)
-                {
-                    for (var column = 0; column < n; column++)
-                    {
-                        nextBlock[row][column] += block[row][sourceRow] * _a[sourceRow][column];
-                    }
-                }
-            }
-
-            block = nextBlock;
+            return;
         }
 
-        return MatrixRank.Of(rows) == n;
+        var residue = vector.Select(entry => entry / size).ToArray();
+
+        // The second pass removes what rounding leaves of the first.
+        for (var pass = 0; pass < 2; pass++)
+        {
+            foreach (var direction in basis)
+            {
+                var projection = residue.Zip(direction, (first, second) => first * second).Sum();
+                for (var index = 0; index < residue.Length; index++)
+                {
+                    residue[index] -= projection * direction[index];
+                }
+            }
+        }
+
+        var remaining = Norm(residue);
+        if (remaining > RoundingFactor * vector.Length * Binary64.MachineEpsilon)
+        {
+            basis.Add([.. residue.Select(entry => entry / remaining)]);
+        }
     }
+
+    private static double Norm(double[] vector)
+    {
+        var largest = vector.Max(Math.Abs);
+        return largest == 0 ? 0 : largest * Math.Sqrt(vector.Sum(entry => entry / largest * (entry / largest)));
+    }
+
+    private static double[][] Transpose(double[][] matrix) =>
+        [.. matrix[0].Select((_, column) => matrix.Select(row => row[column]).ToArray())];
 }

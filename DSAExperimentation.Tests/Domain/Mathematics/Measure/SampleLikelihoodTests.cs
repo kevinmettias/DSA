@@ -44,4 +44,42 @@ public sealed class SampleLikelihoodTests
 
         Assert.True(statistic > 0);
     }
+
+    // With p in {0, 1/2, 3/4} the likelihoods of (1,0) and (1,1) are 0, 1/4, 3/16 and 0, 1/4, 9/16. Their
+    // ratio is 1 at one parameter and 1/3 at another, so a constant statistic is not sufficient; p = 0
+    // rules both samples out and says nothing about the ratio.
+    [Fact]
+    public void Sufficiency_IsNotDecidedByAParameterThatRulesBothSamplesOut()
+    {
+        var experiment = new BernoulliExperiment([0.0, 0.5, 0.75]);
+        IReadOnlyList<IReadOnlyList<int>> samples = [[1, 0], [1, 1]];
+
+        Assert.False(SampleLikelihood.IsSufficient(experiment, _ => 0, samples));
+    }
+
+    // p = 1 allows (1,1) and rules (1,0) out, so no constant relates their likelihoods.
+    [Fact]
+    public void Sufficiency_FailsWhenAParameterRulesOutOnlyOneSample()
+    {
+        var experiment = new BernoulliExperiment([1.0, 0.5]);
+        IReadOnlyList<IReadOnlyList<int>> samples = [[1, 0], [1, 1]];
+
+        Assert.False(SampleLikelihood.IsSufficient(experiment, _ => 0, samples));
+        Assert.True(SampleLikelihood.IsSufficient(experiment, sample => sample.Sum(), [[1, 0], [0, 1]]));
+    }
+
+    // (1/2)^4000 and (3/4)^4000 are both below the smallest double, but their logarithms are not.
+    [Fact]
+    public void LargeSamples_DoNotUnderflow()
+    {
+        int[] ones = [.. Enumerable.Repeat(1, 4000)];
+
+        Assert.Equal(0.75, SampleLikelihood.MaximumLikelihood(Experiment, ones), 12);
+        Assert.Equal(
+            8000 * Math.Log(1.5),
+            SampleLikelihood.LikelihoodRatioStatistic(Experiment, Experiment.Parameters, [0.5], ones),
+            6);
+        Assert.False(SampleLikelihood.IsSufficient(
+            Experiment, _ => 0, [ones, [.. Enumerable.Repeat(0, 4000)]]));
+    }
 }

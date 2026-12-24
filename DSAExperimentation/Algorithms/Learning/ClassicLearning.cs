@@ -96,6 +96,13 @@ public sealed class DecisionTree
             }
 
             var groups = indices.GroupBy(index => samples[index][feature]).ToArray();
+
+            // A feature that leaves the examples together also has gain 0, but XOR needs the other ties.
+            if (groups.Length == 1)
+            {
+                continue;
+            }
+
             var weighted = groups.Sum(group => (group.Count() / (double)indices.Length)
                 * Impurity(criterion, labels, [.. group]));
             var gain = parentImpurity - weighted;
@@ -107,7 +114,7 @@ public sealed class DecisionTree
                     var probability = group.Count() / (double)indices.Length;
                     return probability > 0.0 ? -probability * Math.Log2(probability) : 0.0;
                 });
-                gain = splitInformation > 0.0 ? gain / splitInformation : 0.0;
+                gain /= splitInformation;
             }
 
             if (gain > bestGain)
@@ -117,7 +124,7 @@ public sealed class DecisionTree
             }
         }
 
-        if (bestFeature < 0 || (bestGain <= 0.0 && indices.All(index => samples[index][bestFeature] == samples[indices[0]][bestFeature])))
+        if (bestFeature < 0)
         {
             return new Node(-1, majority, new Dictionary<int, Node>());
         }

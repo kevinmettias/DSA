@@ -1,5 +1,3 @@
-using DSAExperimentation.Algorithms.Graphs.Laplacian;
-
 namespace DSAExperimentation.Domain.Mathematics.Algebra.Representations;
 
 /// <summary>The tight-binding Hamiltonian on a finite lattice graph.</summary>
@@ -45,5 +43,5 @@ public static class TightBinding
     /// <returns>The eigenvalues ascending.</returns>
     public static double[] Spectrum(
         int sites, IReadOnlyList<(int From, int To)> bonds, double hopping, double onsite) =>
-        GraphLaplacian.Spectrum(Hamiltonian(sites, bonds, hopping, onsite));
+        SymmetricSpectrum.Of(Hamiltonian(sites, bonds, hopping, onsite));
 }

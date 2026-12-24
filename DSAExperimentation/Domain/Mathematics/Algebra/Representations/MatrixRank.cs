@@ -1,6 +1,11 @@
+using DSAExperimentation.Domain.Computing.FloatingPoint;
+
 namespace DSAExperimentation.Domain.Mathematics.Algebra.Representations;
 
-/// <summary>The rank of a real matrix computed by Gaussian elimination.</summary>
+// Elimination leaves rounding noise where exact arithmetic would leave 0, and the noise is as large as the
+// matrix is. The largest remaining entry is taken as the pivot each time, and the rank is the number of
+// pivots above the unit roundoff times the matrix's own largest entry and its longer side.
+/// <summary>The rank of a real matrix computed by Gaussian elimination with complete pivoting.</summary>
 public static class MatrixRank
 {
     /// <summary>Computes the numeric rank of a rectangular matrix.</summary>
@@ -20,46 +25,67 @@ public static class MatrixRank
             throw new ArgumentException("Matrix rows must have equal length.", nameof(matrix));
         }
 
-        var copy = matrix.Select(row => row.ToArray()).ToArray();
+        var work = matrix.Select(row => row.ToArray()).ToArray();
+        var limit = Math.Min(work.Length, columns);
+        var negligible = 0.0;
         var rank = 0;
-        for (var column = 0; column < columns && rank < copy.Length; column++)
+
+        while (rank < limit)
         {
-            var pivotRow = rank;
-            var pivotMagnitude = Math.Abs(copy[rank][column]);
-            for (var row = rank + 1; row < copy.Length; row++)
+            var (pivotRow, pivotColumn) = LargestEntry(work, rank);
+            var pivot = Math.Abs(work[pivotRow][pivotColumn]);
+
+            if (rank == 0)
             {
-                var magnitude = Math.Abs(copy[row][column]);
-                if (magnitude > pivotMagnitude)
-                {
-                    pivotMagnitude = magnitude;
-                    pivotRow = row;
-                }
+                negligible = Math.Max(work.Length, columns) * Binary64.MachineEpsilon * pivot;
             }
 
-            if (pivotMagnitude < 1e-12)
+            if (pivot <= negligible)
             {
-                continue;
+                break;
             }
 
-            (copy[rank], copy[pivotRow]) = (copy[pivotRow], copy[rank]);
-            var pivot = copy[rank][column];
-            for (var row = rank + 1; row < copy.Length; row++)
+            (work[rank], work[pivotRow]) = (work[pivotRow], work[rank]);
+            foreach (var row in work)
             {
-                var factor = copy[row][column] / pivot;
-                if (Math.Abs(factor) < 1e-15)
-                {
-                    continue;
-                }
-
-                for (var inner = column; inner < columns; inner++)
-                {
-                    copy[row][inner] -= factor * copy[rank][inner];
-                }
+                (row[rank], row[pivotColumn]) = (row[pivotColumn], row[rank]);
             }
 
+            Eliminate(work, rank);
             rank++;
         }
 
         return rank;
+    }
+
+    private static (int Row, int Column) LargestEntry(double[][] work, int from)
+    {
+        var best = (Row: from, Column: from);
+
+        for (var row = from; row < work.Length; row++)
+        {
+            for (var column = from; column < work[row].Length; column++)
+            {
+                if (Math.Abs(work[row][column]) > Math.Abs(work[best.Row][best.Column]))
+                {
+                    best = (row, column);
+                }
+            }
+        }
+
+        return best;
+    }
+
+    private static void Eliminate(double[][] work, int pivot)
+    {
+        for (var row = pivot + 1; row < work.Length; row++)
+        {
+            var factor = work[row][pivot] / work[pivot][pivot];
+
+            for (var column = pivot; column < work[row].Length; column++)
+            {
+                work[row][column] -= factor * work[pivot][column];
+            }
+        }
     }
 }

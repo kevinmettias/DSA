@@ -2123,10 +2123,9 @@
           "id": "state_space",
           "topic": "State-space stepping and controllability/observability",
           "status": "witnessed",
-          "notes": "Discrete matrix stepping and rank tests; continuous-time matrix exponentials are not.",
+          "notes": "Discrete matrix stepping, and controllability and observability from the dimension of the reachable space; continuous-time matrix exponentials are not.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/StateSpaceModel.cs",
-            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/MatrixRank.cs"
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/StateSpaceModel.cs"
           ],
           "symbol": "StateSpaceModel",
           "tests": [
@@ -2200,7 +2199,7 @@
           "id": "nyquist_encirclement_and_multivariable_control",
           "topic": "Nyquist encirclement counting, robust and multivariable control",
           "status": "witnessed",
-          "notes": "Finite Nyquist encirclement counting by sampled winding is implemented and tested; robust control, multivariable Kalman/LQR and full Nyquist contour theory remain deferred.",
+          "notes": "Nyquist encirclement counting, exact from a Sturm chain and indented past a pole at the origin, is implemented and tested; robust control, multivariable Kalman/LQR and full Nyquist contour theory remain deferred.",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Algebra/Representations/OpenLoopResponse.cs"
           ],

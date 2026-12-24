@@ -29,4 +29,15 @@ public sealed class FiniteNumericalWitnessTests
         Assert.Equal(0.125, solution[4], 2);
         Assert.True(Math.Abs(solution[4] - exactMidpoint) < 0.01);
     }
+
+    // The negated all-ones matrix has eigenvalues -4, 0, 0, 0, and the identity has 1 four times.
+    [Fact]
+    public void MaxLinearTraceOne_IsAccurateForRepeatedEigenvalues()
+    {
+        double[][] negatedOnes = [.. Enumerable.Repeat(0, 4).Select(_ => new double[] { -1, -1, -1, -1 })];
+        double[][] identity = [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]];
+
+        Assert.Equal(0, SemidefiniteProgramming.MaxLinearTraceOne(negatedOnes), 12);
+        Assert.Equal(1, SemidefiniteProgramming.MaxLinearTraceOne(identity), 12);
+    }
 }

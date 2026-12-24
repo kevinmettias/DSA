@@ -66,4 +66,29 @@ public sealed class GraphLaplacianTests
             _ => [0, 1],
         });
     }
+
+    // The cycle on n vertices has eigenvalues 2 - 2 cos(2 pi k / n).
+    [Fact]
+    public void Cycle24_MatchesItsClosedFormSpectrum()
+    {
+        const int Size = 24;
+        var laplacian = Enumerable.Range(0, Size).Select(_ => new double[Size]).ToArray();
+        for (var vertex = 0; vertex < Size; vertex++)
+        {
+            var next = (vertex + 1) % Size;
+            laplacian[vertex][vertex] = 2;
+            laplacian[vertex][next] = laplacian[next][vertex] = -1;
+        }
+
+        var expected = Enumerable.Range(0, Size)
+            .Select(index => 2 - (2 * Math.Cos(2 * Math.PI * index / Size)))
+            .Order()
+            .ToArray();
+        var spectrum = GraphLaplacian.Spectrum(laplacian);
+
+        for (var index = 0; index < Size; index++)
+        {
+            Assert.Equal(expected[index], spectrum[index], 12);
+        }
+    }
 }

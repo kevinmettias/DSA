@@ -273,50 +273,44 @@ public static class GroebnerBasis<TModulus>
         return basis;
     }
 
-    /// <summary>Reduces a polynomial modulo a list of polynomials.</summary>
+    /// <summary>Reduces a polynomial modulo a list of polynomials until no term can be reduced.</summary>
     /// <param name="polynomial">The polynomial to reduce.</param>
     /// <param name="basis">The reducing polynomials.</param>
-    /// <returns>The remainder.</returns>
+    /// <returns>
+    /// A remainder none of whose terms is divisible by a leading term of <paramref name="basis"/>; it is the
+    /// unique normal form when the basis is a Gröbner basis.
+    /// </returns>
     public static MultivariatePolynomial<TModulus> Reduce(
         MultivariatePolynomial<TModulus> polynomial, IReadOnlyList<MultivariatePolynomial<TModulus>> basis)
     {
         ArgumentNullException.ThrowIfNull(polynomial);
         ArgumentNullException.ThrowIfNull(basis);
-        var remainder = polynomial;
+        var remaining = polynomial;
+        var irreducible = new List<PolynomialTerm>();
 
-        while (remainder.LeadingTerm is { } leading)
+        while (remaining.LeadingTerm is { } leading)
         {
-            var reduced = false;
+            var divisor = basis.FirstOrDefault(candidate =>
+                candidate.LeadingTerm is { } lead && Divides(lead.Exponents, leading.Exponents));
 
-            foreach (var divisor in basis)
+            if (divisor?.LeadingTerm is not { } divisorLeading)
             {
-                if (divisor.IsZero || divisor.LeadingTerm is not { } divisorLeading
-                    || !Divides(divisorLeading.Exponents, leading.Exponents))
-                {
-                    continue;
-                }
-
-                var factorExponents = new int[leading.Exponents.Length];
-                for (var index = 0; index < factorExponents.Length; index++)
-                {
-                    factorExponents[index] = leading.Exponents[index] - divisorLeading.Exponents[index];
-                }
-
-                var factorCoefficient = checked(leading.Coefficient * Inverse(divisorLeading.Coefficient) % TModulus.Value);
-                remainder = MultivariatePolynomial<TModulus>.Subtract(
-                    remainder,
-                    MultivariatePolynomial<TModulus>.MultiplyByMonomial(divisor, factorExponents, factorCoefficient));
-                reduced = true;
-                break;
+                irreducible.Add(leading);
+                remaining = MultivariatePolynomial<TModulus>.FromTerms(
+                    polynomial.VariableCount, remaining.Terms.Skip(1));
+                continue;
             }
 
-            if (!reduced)
-            {
-                break;
-            }
+            var factorExponents = leading.Exponents
+                .Zip(divisorLeading.Exponents, (exponent, divided) => exponent - divided)
+                .ToArray();
+            var factorCoefficient = checked(leading.Coefficient * Inverse(divisorLeading.Coefficient) % TModulus.Value);
+            remaining = MultivariatePolynomial<TModulus>.Subtract(
+                remaining,
+                MultivariatePolynomial<TModulus>.MultiplyByMonomial(divisor, factorExponents, factorCoefficient));
         }
 
-        return remainder;
+        return MultivariatePolynomial<TModulus>.FromTerms(polynomial.VariableCount, irreducible);
     }
 
     private static MultivariatePolynomial<TModulus> SamplePolynomial(
