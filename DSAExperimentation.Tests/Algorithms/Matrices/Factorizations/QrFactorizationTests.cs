@@ -59,6 +59,19 @@ public sealed class QrFactorizationTests
         Assert.All(Enumerable.Range(0, columns).SelectMany(row => Enumerable.Range(0, row).Select(column => upper[row, column])), entry => Assert.Equal(0, entry));
     }
 
+    // Mirrored onto the axis it all but lies on, a column would leave a difference of two equal numbers.
+    [Theory]
+    [InlineData(1)]
+    [InlineData(-1)]
+    public void Orthonormal_TimesUpperIsTheMatrixWhereAColumnAllButLiesOnTheAxis(double along)
+    {
+        double[,] matrix = { { along, 2 }, { 1e-9, 3 }, { 2e-9, 4 } };
+        var factorization = QrFactorization.Of(matrix);
+
+        AssertOrthonormalColumns(factorization.Orthonormal());
+        Assert.True(Distance(matrix, Product(factorization.Orthonormal(), factorization.Upper())) <= 4 * Roundoff);
+    }
+
     // What is left over stands at right angles to every column, which is what makes the fit the best one.
     [Fact]
     public void SolveLeastSquares_LeavesAMisfitAtRightAnglesToEveryColumn()

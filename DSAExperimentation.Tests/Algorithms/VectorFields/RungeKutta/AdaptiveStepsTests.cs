@@ -69,15 +69,22 @@ public sealed class AdaptiveStepsTests
         Assert.Equal(1, path.Times[^1], 6);
     }
 
-    // The root of a negative number is none: a step that goes too far is taken back.
+    // y' = -√y from 1 is (1 - t/2)², all but gone at the end. Steps chosen roughly look below 0, where there is no root,
+    // and are taken back.
     [Fact]
     public void Integrate_TakesBackAStepOutOfTheFieldsDomain()
     {
-        var emptying = new FieldOf(1, (_, state, velocity) => velocity[0] = -Math.Sqrt(state[0]));
-        var path = AdaptiveSteps.Integrate<DormandPrinceTableau, FieldOf>(emptying, 0, [1], 1.9);
+        var looksOutside = 0;
+        var emptying = new FieldOf(1, (_, state, velocity) =>
+        {
+            looksOutside += state[0] >= 0 ? 0 : 1;
+            velocity[0] = -Math.Sqrt(state[0]);
+        });
+        var path = AdaptiveSteps.Integrate<DormandPrinceTableau, FieldOf>(emptying, 0, [1], 1.9, 1e-3, 1e-3);
 
+        Assert.True(looksOutside > 0);
         Assert.True(path.HasArrived);
-        Assert.Equal(0.0025, path.End[0], 7);
+        Assert.InRange(path.End[0], 0.0024, 0.0028);
     }
 
     [Fact]

@@ -11,7 +11,8 @@ namespace DSAExperimentation.Mechanisms.Caches;
 // trial hand ends trials when too many names are kept. A trial won means cold keys were given too little
 // time, so their share of the cache grows by one entry; one that runs out shrinks it.
 //
-// The circle is a list here with the hot hand at its back: what that hand passes goes to the front.
+// The circle is a list here with the hot hand at its back: what that hand passes goes to the front. Another hand it
+// catches up with is not passed but pushed along, so a key is seen by the cold hand before the hot hand comes again.
 //
 // A struct whose state lives in the circle it references, so a copy shares one history. The default value
 // has none and is not a usable policy.

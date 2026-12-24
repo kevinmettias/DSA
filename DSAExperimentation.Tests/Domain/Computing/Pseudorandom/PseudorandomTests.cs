@@ -27,6 +27,17 @@ public sealed class PseudorandomTests
         Assert.Equal(0xCBED606Eu, generator.NextUInt32());
     }
 
+    // The same words as above, as parts of 2³².
+    [Fact]
+    public void Pcg32_NextFractionIsTheWordAsAPartOfAllWords()
+    {
+        var generator = new Pcg32(42, 54);
+
+        Assert.Equal(0xA15C02B7u / 4294967296.0, generator.NextFraction());
+        Assert.Equal(0x7B47F409u / 4294967296.0, generator.NextFraction());
+        Assert.Equal(0xBA1D3330u / 4294967296.0, generator.NextFraction());
+    }
+
     [Fact]
     public void Xoshiro256StarStar_IsDeterministicAndSeedSeparated()
     {

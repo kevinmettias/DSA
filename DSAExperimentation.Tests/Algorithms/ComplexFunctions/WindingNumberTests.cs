@@ -32,6 +32,7 @@ public sealed class WindingNumberTests
     public void AroundCircle_LooksCloserWhereTheValueTurnsQuickly()
     {
         Assert.Equal(30, WindingNumber.AroundCircle(z => Complex.Pow(z, 30), 0, 1));
+        Assert.Equal(200, WindingNumber.AroundCircle(z => Complex.Pow(z, 200), 0, 1, 256));
         Assert.Equal(1, WindingNumber.AroundCircle(z => z - 0.999, 0, 1));
         Assert.Equal(0, WindingNumber.AroundCircle(z => z - 1.001, 0, 1));
     }

@@ -15,6 +15,19 @@ public sealed partial class ClockEvictionPolicyTests
     [Fact]
     public void SelectVictim_OnAnyTrace_HitsNoMoreThanForesight() => EvictionPolicyLaws.HitsNoMoreThanForesight(Create);
 
+    [Fact]
+    public void OnRemove_AUsedKey_ForgetsItsUse()
+    {
+        var policy = new ClockEvictionPolicy<int>();
+        policy.OnInsert(1);
+        policy.OnAccess(1);
+        policy.OnRemove(1);
+        policy.OnInsert(1);
+        policy.OnInsert(2);
+
+        Assert.Equal(1, policy.SelectVictim(newcomer: 3));
+    }
+
     // The clock as drawn: a fixed ring of slots, a use bit each, and a hand.
     private sealed class Paper(int capacity) : EvictionPolicyLaws.IPaperRule
     {
