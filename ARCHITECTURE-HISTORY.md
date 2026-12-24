@@ -3868,6 +3868,42 @@ values unless that measures slower than making and unmaking moves. The foundatio
   introduces the contract and witnesses, T3 generalizes the parent-chain and cycle walks, T4 records
   the linked identity in the concept index without moving folders, and T5 verifies and measures.
 
+- **The computation beneath the games, and the facts nothing held (L2, L3, L7 and L12's rows, 2026-12-24).**
+  The owner asked for the plan's remaining gaps. L3's direction decided how: no game was added, and each
+  search takes what a game can promise.
+  - *Search.* `MonteCarloTreeSearch` needs only the rules of a game, so it plays what no evaluation
+    describes. `CandidateGame` is a game with fewer moves, so pruning composes with every search and none
+    changed. `IForcedWin` proves wins: at once, by threats (`ContinuousThreats`, any threat over any proof
+    of winning) or by Hex's virtual connections; `ProvedGame` ends a line where one is found. Passing is a
+    capability of its own (`IPassing`), since only some games have a null move. Evaluations are in units of
+    the game's own score (`ScaledGame`), so a won game outweighs any estimate. Pentago needed no evaluation: the
+    open lines of its board serve. Code-breaking rules are one family, an objective over how a guess splits
+    the candidates; Knuth's minimax is one of four, each held to its published total.
+  - *Permutation puzzles.* `GeneratorWords` writes any element of a permutation group as a product of its
+    generators (Minkwitz), which solves a cube of any side with nothing said about cubes, in many moves. Few
+    moves take distance tables over two orbits at a time and iterative deepening (`FewestMoves`), as
+    Kociemba's two phases do for the 3x3x3.
+  - *Tetris.* A rotation system is a witness: turning about a corner, or the Guideline's five offsets per
+    orientation, from which its published kick tables follow. A player ranks the places a piece can come to
+    rest, those reached only by a kick among them.
+  - *Winning rows.* `LatticeLines` builds them on a box of Z^n, flat or with its edges joined. `MnkGame` keeps
+    its own generator, whose static shape folds.
+  - *Bytes.* A float format is two widths, and one engine decodes and rounds; `Binary64` became a preset of it
+    and keeps its constants. An encoding reads one character or says how many bytes the ill-formed start
+    takes, so replacing them is the codec's choice and agrees with Unicode's recommended practice.
+  - *Language.* Inflection is spelling rules over a word's last letters and closed lists of exceptions.
+    Stress decides a doubled consonant and spelling does not show it, so longer words that double are listed.
+  - *Lattices.* The fourteen Bravais lattices are data. `LatticeIsometries` finds the maps between two lattices
+    from their Gram matrices, so a test counts each one's symmetries and shows that the other fourteen pairs of
+    cell and centering are listed lattices or less symmetric.
+  - *Caches.* `WeighedCache` composes eviction, admission and weight. It is no `ICache`, whose `Set` promises to
+    store. Several victims in a row is a promise MRU does not keep, so it is a contract of its own
+    (`IVictimSequence`) that the cache asks for. `PolicyCache` stays: it is the case of unit weights and no
+    admission rule, without their cost. TinyLFU and the other algorithms W11 names were left to the owner.
+  - *Proof.* Expected values come from outside: published totals and kick tables, .NET's encodings and float
+    types, exhaustive search on small games, group orders. Twenty-four mistakes planted one to a file each failed
+    a test. No benchmark was run, by the owner's directive of 2026-12-04, so no speed is claimed.
+
 Deferred by the owner: generalizing beyond what is exact, such as geometry on surfaces of varying
 curvature. This waits until the architecture is stable, and then happens only if it helps.
 
