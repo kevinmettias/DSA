@@ -1,6 +1,7 @@
 using DSAExperimentation.Algorithms.Sequences.Decoding;
 using DSAExperimentation.Algorithms.Sequences.Matching;
 using DSAExperimentation.Domain.Mathematics.Algebra.Harmonic;
+using DSAExperimentation.Domain.Mathematics.Algebra.Representations;
 using DSAExperimentation.Domain.Mathematics.Algebra.Rings;
 using DSAExperimentation.Domain.Mathematics.Measure;
 
@@ -24,7 +25,7 @@ public static class SubstitutionModels
         var decay = Math.Exp(-(states * distance) / (states - 1.0));
         var same = (1.0 / states) + ((1.0 - (1.0 / states)) * decay);
         var different = (1.0 - decay) / states;
-        return Table(states, (from, to) => from == to ? same : different);
+        return RealMatrix.Tabulate(states, states, (from, to) => from == to ? same : different);
     }
 
     /// <summary>The zero-row-sum Jukes-Cantor rate generator Q.</summary>
@@ -34,7 +35,7 @@ public static class SubstitutionModels
     {
         ArgumentOutOfRangeException.ThrowIfLessThan(states, 2);
         var offDiagonal = 1.0 / (states - 1.0);
-        return Table(states, (from, to) => from == to ? -1.0 : offDiagonal);
+        return RealMatrix.Tabulate(states, states, (from, to) => from == to ? -1.0 : offDiagonal);
     }
 
     /// <summary>The Kimura two-parameter transition matrix between A, G, C and T.</summary>
@@ -58,7 +59,7 @@ public static class SubstitutionModels
         // States are ordered A, G, C, T; A<->G and C<->T are transitions.
         static bool IsTransition(int first, int second) =>
             (first, second) is (0, 1) or (1, 0) or (2, 3) or (3, 2);
-        return Table(4, (from, to) => from == to ? same : IsTransition(from, to) ? transition : transversion);
+        return RealMatrix.Tabulate(4, 4, (from, to) => from == to ? same : IsTransition(from, to) ? transition : transversion);
     }
 
     /// <summary>The Felsenstein F81 transition matrix with unequal base frequencies.</summary>
@@ -74,22 +75,7 @@ public static class SubstitutionModels
         }
 
         var decay = Math.Exp(-branchLength);
-        return Table(frequencies.Length, (from, to) => (from == to ? decay : 0.0) + ((1 - decay) * frequencies[to]));
-    }
-
-    // A model is its closed-form entry; this writes the entries out as a matrix, a row per state left.
-    private static double[,] Table(int states, Func<int, int, double> entry)
-    {
-        var table = new double[states, states];
-        for (var from = 0; from < states; from++)
-        {
-            for (var to = 0; to < states; to++)
-            {
-                table[from, to] = entry(from, to);
-            }
-        }
-
-        return table;
+        return RealMatrix.Tabulate(frequencies.Length, frequencies.Length, (from, to) => (from == to ? decay : 0.0) + ((1 - decay) * frequencies[to]));
     }
 }
 

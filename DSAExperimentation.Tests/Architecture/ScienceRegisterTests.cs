@@ -1,4 +1,5 @@
 using Microsoft.CodeAnalysis;
+using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 
 namespace DSAExperimentation.Tests.Architecture;
@@ -10,10 +11,10 @@ namespace DSAExperimentation.Tests.Architecture;
 // the criterion (does it teach something real, is it a *thin* witness) stays human. The portable half
 // of the same design (N122, N124, N129-N133) lives in nomos.
 //
-// The two stay-cases, made mechanical: a Science file with NO loop is a closed-form fact; a Science
-// file that references one of the repository's structure namespaces is a witness, and may compute
-// itself — its loop is the application, not a new algorithm. A Science file that loops WITHOUT
-// referencing those structures is a self-contained algorithm, which belongs in Algorithms/ or nowhere.
+// The two stay-cases, made mechanical, member by member: a member with NO loop is a closed-form fact; a
+// member that names a type or member of the repository's structure namespaces is a witness, and may compute
+// itself — its loop is the application, not a new algorithm. A member that loops WITHOUT naming one is a
+// self-contained algorithm, which belongs in Algorithms/ or nowhere, whatever the rest of its file uses.
 public sealed class ScienceRegisterTests
 {
     private static readonly string[] RepoStructureNamespaces =
@@ -40,9 +41,38 @@ public sealed class ScienceRegisterTests
         return Path.GetRelativePath(framework, path).Replace(Path.DirectorySeparatorChar, '/');
     }
 
-    private static bool ReferencesAStructure(string path) =>
-        RepoStructureNamespaces.Any(ns =>
-            RepositoryFiles.CodeOf(File.ReadAllText(path)).Contains(ns, StringComparison.Ordinal));
+    private static bool IsLoop(SyntaxNode node) =>
+        node is ForStatementSyntax or CommonForEachStatementSyntax or WhileStatementSyntax or DoStatementSyntax;
+
+    // Whether anything the member's signature or body names binds to a symbol of a structure namespace.
+    private static bool NamesAStructure(MemberDeclarationSyntax member, SemanticModel model) =>
+        member.DescendantNodes().OfType<SimpleNameSyntax>()
+            .Select(name => model.GetSymbolInfo(name).Symbol)
+            .Any(symbol => symbol is not null and not INamespaceSymbol && IsInAStructureNamespace(symbol));
+
+    private static bool IsInAStructureNamespace(ISymbol symbol)
+    {
+        var space = symbol.ContainingNamespace?.ToDisplayString() ?? string.Empty;
+
+        return RepoStructureNamespaces.Any(structure =>
+            space.Equals(structure, StringComparison.Ordinal) || space.StartsWith(structure + ".", StringComparison.Ordinal));
+    }
+
+    // The members that hold a loop of their own and name no structure, each once.
+    private static IEnumerable<MemberDeclarationSyntax> SelfContainedAlgorithms(SyntaxTree tree, SemanticModel model) =>
+        tree.GetRoot().DescendantNodes()
+            .Where(IsLoop)
+            .Select(loop => loop.Ancestors().OfType<MemberDeclarationSyntax>().First())
+            .Distinct()
+            .Where(member => !NamesAStructure(member, model));
+
+    private static string NameOf(MemberDeclarationSyntax member) => member switch
+    {
+        MethodDeclarationSyntax method => method.Identifier.Text,
+        PropertyDeclarationSyntax property => property.Identifier.Text,
+        ConstructorDeclarationSyntax constructor => constructor.Identifier.Text,
+        _ => member.Kind().ToString(),
+    };
 
     [Fact]
     public void ScienceRegister_HoldsNoMutableState()
@@ -78,39 +108,66 @@ public sealed class ScienceRegisterTests
     [Fact]
     public void ScienceRegister_ComputesNoAlgorithm()
     {
-        var offences = new List<string>();
+        var offences =
+            from tree in ScienceTrees()
+            from member in SelfContainedAlgorithms(tree, RepositoryCompilation.Framework.GetSemanticModel(tree))
+            let line = member.GetLocation().GetLineSpan().StartLinePosition.Line + 1
+            select $"{RelativeTo(tree.FilePath)}:{line}: {NameOf(member)} loops and names no structure of the repository — a self-contained algorithm, not a fact or a witness";
 
-        foreach (var tree in ScienceTrees())
-        {
-            var file = RelativeTo(tree.FilePath);
+        Assert.True(!offences.Any(), string.Join(Environment.NewLine, offences));
+    }
 
-            // A witness of the repository's structures may compute itself: its loop is the application,
-            // not a new algorithm, so only a file that references no structure is judged for its loops.
-            if (ReferencesAStructure(tree.FilePath))
+    // The rule judges a member by what it names itself: neither a neighbour's structure nor a using covers it.
+    [Fact]
+    public void SelfContainedAlgorithms_JudgesEachMemberByItsOwnNames()
+    {
+        var probe = CSharpSyntaxTree.ParseText(
+            """
+            using DSAExperimentation.DataStructures.Sequences.Deques.Stacks;
+
+            namespace DSAExperimentation.Domain.Science.Probe;
+
+            public static class ScienceProbe
             {
-                continue;
-            }
+                public static int Fact(int value) => value * value;
 
-            foreach (var node in tree.GetRoot().DescendantNodes())
-            {
-                if (node is not (ForStatementSyntax or ForEachStatementSyntax
-                    or WhileStatementSyntax or DoStatementSyntax))
+                public static int Witness(int[] values)
                 {
-                    continue;
+                    var stack = new DSAExperimentation.DataStructures.Sequences.Deques.Stacks.Stack<int>();
+                    foreach (var value in values)
+                    {
+                        stack.Push(value);
+                    }
+
+                    return stack.Count;
                 }
 
-                var line = node.GetLocation().GetLineSpan().StartLinePosition.Line + 1;
-                var kind = node switch
+                public static int Algorithm(int[] values)
                 {
-                    ForStatementSyntax => "for",
-                    ForEachStatementSyntax => "foreach",
-                    WhileStatementSyntax => "while",
-                    _ => "do",
-                };
-                offences.Add($"{file}:{line}: {kind} loop — a self-contained algorithm, not a fact or a witness of the repository's structures");
-            }
-        }
+                    var total = 0;
+                    for (var index = 0; index < values.Length; index++)
+                    {
+                        total += values[index];
+                    }
 
-        Assert.True(offences.Count == 0, string.Join(Environment.NewLine, offences));
+                    return total;
+                }
+
+                public static int Pairs((int Left, int Right)[] pairs)
+                {
+                    var total = 0;
+                    foreach (var (left, right) in pairs)
+                    {
+                        total += left * right;
+                    }
+
+                    return total;
+                }
+            }
+            """,
+            (CSharpParseOptions)RepositoryCompilation.Framework.SyntaxTrees.First().Options);
+        var model = RepositoryCompilation.Framework.AddSyntaxTrees(probe).GetSemanticModel(probe);
+
+        Assert.Equal(["Algorithm", "Pairs"], SelfContainedAlgorithms(probe, model).Select(NameOf));
     }
 }

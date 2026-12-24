@@ -1,7 +1,15 @@
 using System.Numerics;
+using DSAExperimentation.Algorithms.Graphs.ShortestPaths;
+using DSAExperimentation.DataStructures.Graphs;
+using DSAExperimentation.Domain.Mathematics.Algebra.Groups;
+using DSAExperimentation.Domain.Mathematics.Algebra.Harmonic;
+using DSAExperimentation.Domain.Mathematics.Algebra.Lie;
 using DSAExperimentation.Domain.Mathematics.Algebra.Modulus;
+using DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.Permutations;
 using DSAExperimentation.Domain.Mathematics.Algebra.Polynomials;
 using DSAExperimentation.Domain.Mathematics.Algebra.Representations;
+using DSAExperimentation.Domain.Mathematics.Topology;
+using DSAExperimentation.Domain.Science.Biochemistry;
 
 namespace DSAExperimentation.Domain.Science.Chemistry;
 
@@ -69,6 +77,8 @@ public static class JahnTeller
 /// <summary>Finite molecular point-group and crystallographic space-group models.</summary>
 public static class PointGroupModels
 {
+    private const int SpatialDimension = 3;
+
     /// <summary>Builds the 3D rotation matrix for a cyclic point-group element.</summary>
     /// <param name="order">The cyclic group order, at least three.</param>
     /// <param name="generatorPower">The generator exponent.</param>
@@ -87,36 +97,23 @@ public static class PointGroupModels
         };
     }
 
-    /// <summary>Checks that cyclic rotation powers form a finite subgroup of O(3).</summary>
-    /// <param name="order">The cyclic order.</param>
-    /// <param name="tolerance">The numerical tolerance.</param>
-    /// <returns>True when powers close and are orthogonal.</returns>
-    public static bool IsOrthogonalCyclicSubgroup(int order, double tolerance = 1e-9)
+    /// <summary>The cyclic point group C_n, every rotation by a multiple of 2π/n about one axis.</summary>
+    /// <param name="order">The cyclic order, at least two.</param>
+    /// <returns>The group's rotation matrices.</returns>
+    public static IReadOnlyList<double[,]> Cyclic(int order)
     {
         ArgumentOutOfRangeException.ThrowIfLessThan(order, 2);
-        for (var power = 0; power < order; power++)
-        {
-            var matrix = CyclicRotation(order, power);
-            for (var row = 0; row < 3; row++)
-            {
-                for (var column = 0; column < 3; column++)
-                {
-                    var dot = 0.0;
-                    for (var inner = 0; inner < 3; inner++)
-                    {
-                        dot += matrix[row, inner] * matrix[column, inner];
-                    }
+        return [.. Enumerable.Range(0, order).Select(power => CyclicRotation(order, power))];
+    }
 
-                    var expected = row == column ? 1.0 : 0.0;
-                    if (Math.Abs(dot - expected) > tolerance)
-                    {
-                        return false;
-                    }
-                }
-            }
-        }
-
-        return true;
+    /// <summary>Checks that symmetry operations form a point group: a finite subgroup of O(3).</summary>
+    /// <param name="operations">The operations as three-by-three matrices.</param>
+    /// <param name="tolerance">The numerical tolerance.</param>
+    /// <returns>True when each operation is orthogonal and the product of any two is among them.</returns>
+    public static bool IsPointGroup(IReadOnlyList<double[,]> operations, double tolerance = 1e-9)
+    {
+        ArgumentNullException.ThrowIfNull(operations);
+        return operations.All(operation => operation.GetLength(0) == SpatialDimension) && OrthogonalGroup.IsFiniteSubgroup(operations, tolerance);
     }
 }
 
@@ -143,6 +140,18 @@ public sealed class CrystallographicGroupModel
     /// <summary>The total group order 4 n².</summary>
     public int Order => TranslationSubgroupSize * PointGroupOrder;
 
+    /// <summary>The whole group: every translation of the torus with every quarter turn.</summary>
+    public FiniteGroup<(int X, int Y, int Rotation)> Group => new(
+        [.. Translations.Elements.SelectMany(translation => QuarterTurns.Elements.Select(turns => (translation.X, translation.Y, turns)))],
+        Multiply);
+
+    // The translations Z_n² and the point group C4, each under its own addition.
+    private FiniteGroup<(int X, int Y)> Translations => new(
+        [.. Enumerable.Range(0, LatticeSize).SelectMany(x => Enumerable.Range(0, LatticeSize).Select(y => (x, y)))],
+        (left, right) => (Mod(left.X + right.X), Mod(left.Y + right.Y)));
+
+    private FiniteGroup<int> QuarterTurns => new([.. Enumerable.Range(0, PointGroupOrder)], (left, right) => TurnsModuloFour(left + right));
+
     /// <summary>Multiplies two (x, y, rotation) group elements modulo the torus.</summary>
     /// <param name="left">The left element.</param>
     /// <param name="right">The right element.</param>
@@ -153,31 +162,26 @@ public sealed class CrystallographicGroupModel
         var (rotatedX, rotatedY) = Rotate(right.X, right.Y, left.Rotation);
         var x = Mod(left.X + rotatedX);
         var y = Mod(left.Y + rotatedY);
-        var rotation = (left.Rotation + right.Rotation) % PointGroupOrder;
+        var rotation = TurnsModuloFour(left.Rotation + right.Rotation);
         return (x, y, rotation);
     }
 
-    /// <summary>Tests whether the exact sequence 1 → Z_n² → G → C4 → 1 has the expected factor order.</summary>
-    /// <returns>True when the kernel has index four and translations are abelian.</returns>
-    public bool IsShortExactExtension()
+    // A quarter turn sends (x, y) to (-y, x), and four of them are none.
+    private (int X, int Y) Rotate(int x, int y, int rotation) => TurnsModuloFour(rotation) switch
     {
-        if (Order != TranslationSubgroupSize * PointGroupOrder)
-        {
-            return false;
-        }
+        0 => (Mod(x), Mod(y)),
+        1 => (Mod(-y), Mod(x)),
+        2 => (Mod(-x), Mod(-y)),
+        _ => (Mod(y), Mod(-x)),
+    };
 
-        return Multiply((1, 0, 0), (0, 1, 0)).Equals(Multiply((0, 1, 0), (1, 0, 0)));
-    }
+    // The low two bits, which read a negative number of turns the right way round.
+    private static int TurnsModuloFour(int turns) => turns & 3;
 
-    private (int X, int Y) Rotate(int x, int y, int rotation)
-    {
-        for (var step = 0; step < rotation; step++)
-        {
-            (x, y) = (-y, x);
-        }
-
-        return (Mod(x), Mod(y));
-    }
+    /// <summary>Checks that 1 → Z_n² → G → C4 → 1 is a short exact sequence.</summary>
+    /// <returns>True when the translations are the kernel of the map to the quarter turns, and it reaches all four.</returns>
+    public bool IsShortExactExtension() => ShortExactSequence.IsExact(
+        Translations, Group, QuarterTurns, translation => (translation.X, translation.Y, Rotation: 0), element => element.Rotation);
 
     private int Mod(int value)
     {
@@ -214,25 +218,13 @@ public static class ShellFilling
 /// <summary>Exterior-algebra sign of a Slater determinant orbital ordering.</summary>
 public static class SlaterDeterminant
 {
-    /// <summary>The permutation sign from the inversion count of an orbital ordering.</summary>
+    /// <summary>The permutation sign of an orbital ordering.</summary>
     /// <param name="orbitalOrder">A permutation of orbital indices.</param>
     /// <returns>+1 or -1 under antisymmetric orbital exchange.</returns>
     public static int PermutationSign(IReadOnlyList<int> orbitalOrder)
     {
         ArgumentNullException.ThrowIfNull(orbitalOrder);
-        var inversions = 0;
-        for (var first = 0; first < orbitalOrder.Count; first++)
-        {
-            for (var second = first + 1; second < orbitalOrder.Count; second++)
-            {
-                if (orbitalOrder[first] > orbitalOrder[second])
-                {
-                    inversions++;
-                }
-            }
-        }
-
-        return inversions % 2 == 0 ? 1 : -1;
+        return PermutationCycles.Sign(Permutation.FromImages([.. orbitalOrder]));
     }
 }
 
@@ -253,16 +245,7 @@ public static class HuckelHamiltonian
             throw new ArgumentException("Adjacency must be a nonempty square matrix.", nameof(adjacency));
         }
 
-        var matrix = new double[size, size];
-        for (var row = 0; row < size; row++)
-        {
-            for (var column = 0; column < size; column++)
-            {
-                matrix[row, column] = (row == column ? alpha : 0.0) + (beta * adjacency[row, column]);
-            }
-        }
-
-        return matrix;
+        return RealMatrix.Tabulate(size, size, (row, column) => (row == column ? alpha : 0.0) + (beta * adjacency[row, column]));
     }
 }
 
@@ -277,22 +260,8 @@ public static class ReactionBoundary
         int speciesCount, IReadOnlyList<(int[] Reactants, int[] Products)> reactions)
     {
         ArgumentNullException.ThrowIfNull(reactions);
-        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(speciesCount);
-        var matrix = new double[speciesCount, reactions.Count];
-        for (var column = 0; column < reactions.Count; column++)
-        {
-            foreach (var reactant in reactions[column].Reactants)
-            {
-                matrix[reactant, column] -= 1.0;
-            }
-
-            foreach (var product in reactions[column].Products)
-            {
-                matrix[product, column] += 1.0;
-            }
-        }
-
-        return matrix;
+        var net = SignedIncidence.Of(speciesCount, reactions);
+        return RealMatrix.Tabulate(speciesCount, reactions.Count, (species, reaction) => net[species, reaction]);
     }
 
     /// <summary>Checks whether a flux vector lies in the mass-balance kernel S·v = 0.</summary>
@@ -301,32 +270,8 @@ public static class ReactionBoundary
     /// <param name="tolerance">The numerical tolerance.</param>
     /// <returns>True when every species balance vanishes.</returns>
     public static bool IsMassBalanced(
-        double[,] stoichiometry, IReadOnlyList<double> fluxes, double tolerance = 1e-9)
-    {
-        ArgumentNullException.ThrowIfNull(fluxes);
-        var rows = stoichiometry.GetLength(0);
-        var columns = stoichiometry.GetLength(1);
-        if (rows == 0 || columns != fluxes.Count)
-        {
-            throw new ArgumentException("Stoichiometric matrix and flux dimensions disagree.");
-        }
-
-        for (var row = 0; row < rows; row++)
-        {
-            var balance = 0.0;
-            for (var column = 0; column < columns; column++)
-            {
-                balance += stoichiometry[row, column] * fluxes[column];
-            }
-
-            if (Math.Abs(balance) > tolerance)
-            {
-                return false;
-            }
-        }
-
-        return true;
-    }
+        double[,] stoichiometry, IReadOnlyList<double> fluxes, double tolerance = 1e-9) =>
+        MetabolicModels.IsSteadyState(stoichiometry, fluxes, tolerance);
 }
 
 /// <summary>Representation-theory selection rule via irrep tensor-product fusion.</summary>
@@ -378,15 +323,16 @@ public static class MassActionEquilibrium
         where TModulus : struct, IPrimeModulus
     {
         ArgumentNullException.ThrowIfNull(reactions);
-        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(speciesCount);
+        var net = SignedIncidence.Of(speciesCount, [.. reactions.Select(reaction => (reaction.Reactants, reaction.Products))]);
         var equations = new MultivariatePolynomial<TModulus>[speciesCount];
         for (var species = 0; species < speciesCount; species++)
         {
             equations[species] = MultivariatePolynomial<TModulus>.Zero(speciesCount);
         }
 
-        foreach (var reaction in reactions)
+        for (var index = 0; index < reactions.Count; index++)
         {
+            var reaction = reactions[index];
             var exponents = new int[speciesCount];
             foreach (var reactant in reaction.Reactants)
             {
@@ -395,15 +341,14 @@ public static class MassActionEquilibrium
 
             for (var species = 0; species < speciesCount; species++)
             {
-                var stoichiometry = -Count(reaction.Reactants, species) + Count(reaction.Products, species);
-                if (stoichiometry == 0)
+                if (net[species, index] == 0)
                 {
                     continue;
                 }
 
                 var term = MultivariatePolynomial<TModulus>.FromTerms(
                     speciesCount,
-                    [new PolynomialTerm(exponents, reaction.Rate * stoichiometry)]);
+                    [new PolynomialTerm(exponents, (long)reaction.Rate * net[species, index])]);
                 equations[species] = MultivariatePolynomial<TModulus>.Add(equations[species], term);
             }
         }
@@ -423,31 +368,29 @@ public static class MassActionEquilibrium
         GroebnerBasis<TModulus>.Compute(
             SteadyStatePolynomials<TModulus>(speciesCount, reactions),
             speciesCount);
-
-    private static int Count(int[] indices, int species)
-    {
-        var count = 0;
-        foreach (var value in indices)
-        {
-            if (value == species)
-            {
-                count++;
-            }
-        }
-
-        return count;
-    }
 }
 
 /// <summary>Symmetry-adapted linear combinations via S3 character projection operators.</summary>
 public static class SymmetryAdaptedLinearCombination
 {
-    private static readonly int[][] S3Permutations =
+    // S3 as every ordering of the three orbitals.
+    private static readonly Permutation[] OrbitalOrders =
     [
-        [0, 1, 2], [1, 0, 2], [0, 2, 1], [2, 1, 0], [1, 2, 0], [2, 0, 1],
+        Permutation.Identity(3),
+        Permutation.FromCycles(3, [0, 1]),
+        Permutation.FromCycles(3, [1, 2]),
+        Permutation.FromCycles(3, [0, 2]),
+        Permutation.FromCycles(3, [0, 1, 2]),
+        Permutation.FromCycles(3, [0, 2, 1]),
     ];
 
-    private static readonly int[] S3Signs = [1, -1, -1, -1, 1, 1];
+    // The standard representation is the permutation one less a trivial part, so its character is the fixed points less one.
+    private static readonly Func<Permutation, int>[] Characters =
+    [
+        _ => 1,
+        PermutationCycles.Sign,
+        order => PermutationCycles.Of(order).Count(cycle => cycle.Length == 1) - 1,
+    ];
 
     /// <summary>Projects a three-orbital basis onto an S3 irreducible representation.</summary>
     /// <param name="orbitals">The three basis coefficients.</param>
@@ -461,32 +404,7 @@ public static class SymmetryAdaptedLinearCombination
             throw new ArgumentException("Three orbitals and an irrep index 0..2 are required.");
         }
 
-        var dimension = irrep == 2 ? 2 : 1;
-        var result = new double[3];
-        for (var permutationIndex = 0; permutationIndex < S3Permutations.Length; permutationIndex++)
-        {
-            var character = irrep switch
-            {
-                0 => 1.0,
-                1 => S3Signs[permutationIndex],
-                _ => S3Signs[permutationIndex] == 1
-                    ? (permutationIndex is 0 ? 2.0 : -1.0)
-                    : 0.0,
-            };
-            var factor = dimension * character / S3Permutations.Length;
-            if (factor == 0)
-            {
-                continue;
-            }
-
-            var permutation = S3Permutations[permutationIndex];
-            for (var index = 0; index < 3; index++)
-            {
-                result[index] += factor * orbitals[permutation[index]];
-            }
-        }
-
-        return result;
+        return CharacterProjection.Project(OrbitalOrders, Characters[irrep], orbitals);
     }
 }
 
@@ -503,16 +421,7 @@ public static class Crystallography
         IReadOnlyList<(double X, double Y, double Z, double Occupancy)> atoms, int h, int k, int l)
     {
         ArgumentNullException.ThrowIfNull(atoms);
-        var real = 0.0;
-        var imaginary = 0.0;
-        foreach (var atom in atoms)
-        {
-            var phase = 2.0 * Math.PI * ((h * atom.X) + (k * atom.Y) + (l * atom.Z));
-            real += atom.Occupancy * Math.Cos(phase);
-            imaginary += atom.Occupancy * Math.Sin(phase);
-        }
-
-        return new Complex(real, imaginary);
+        return ExponentialSum.Of(atoms.Select(atom => ((h * atom.X) + (k * atom.Y) + (l * atom.Z), atom.Occupancy)));
     }
 }
 
@@ -524,10 +433,15 @@ public static class ChiralityModels
     /// <returns>True when the point group is chiral.</returns>
     public static bool IsChiral(bool containsImproperRotation) => !containsImproperRotation;
 
-    /// <summary>Whether a non-zero topological linking witnesses topological chirality.</summary>
-    /// <param name="linkingNumber">The catenane/link linking number.</param>
-    /// <returns>True when the linking number is non-zero.</returns>
-    public static bool IsTopologicallyChiral(int linkingNumber) => linkingNumber != 0;
+    // A mirror image negates the linking number, and so does reversing one ring. A ring with no direction of its own can be
+    // read either way, so its mirror image may be the same catenane: the plain two-ring link is. With both rings directed
+    // nothing can undo the sign. A zero settles nothing, because a chiral link may have it.
+    /// <summary>Whether the linking number alone shows that a two-ring catenane is topologically chiral.</summary>
+    /// <param name="linkingNumber">The catenane's linking number.</param>
+    /// <param name="bothRingsDirected">Whether each ring has a direction, as one of unsymmetrical sequence does.</param>
+    /// <returns>True when it shows chirality; false when the linking number does not decide it.</returns>
+    public static bool LinkingNumberShowsChirality(int linkingNumber, bool bothRingsDirected) =>
+        linkingNumber != 0 && bothRingsDirected;
 }
 
 /// <summary>Inverse synthesis planning as a graph search over term/rule transitions.</summary>
@@ -544,42 +458,14 @@ public static class SynthesisPlanning
         ArgumentNullException.ThrowIfNull(rules);
         ArgumentNullException.ThrowIfNull(start);
         ArgumentNullException.ThrowIfNull(goal);
-        if (start == goal)
-        {
-            return [start];
-        }
+        return BreadthFirstPath.Between<Rewrites, string, ListChildren<string>>(new(rules), start, goal);
+    }
 
-        var queue = new Queue<string>();
-        var previous = new Dictionary<string, string?>(StringComparer.Ordinal) { [start] = null };
-        queue.Enqueue(start);
-        while (queue.Count > 0)
-        {
-            var current = queue.Dequeue();
-            foreach (var (from, to) in rules)
-            {
-                if (from != current || previous.ContainsKey(to))
-                {
-                    continue;
-                }
-
-                previous[to] = current;
-                if (to == goal)
-                {
-                    var path = new List<string>();
-                    for (string? step = goal; step is not null; step = previous[step])
-                    {
-                        path.Add(step);
-                    }
-
-                    path.Reverse();
-                    return path;
-                }
-
-                queue.Enqueue(to);
-            }
-        }
-
-        return [];
+    // A molecule's successors are what the rules turn it into, in the rules' order.
+    private readonly struct Rewrites(IReadOnlyList<(string From, string To)> rules) : ISuccessors<string, ListChildren<string>>
+    {
+        public ListChildren<string> Successors(string molecule) =>
+            new([.. rules.Where(rule => rule.From == molecule).Select(rule => rule.To)]);
     }
 }
 

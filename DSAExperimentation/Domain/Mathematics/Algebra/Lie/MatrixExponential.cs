@@ -1,3 +1,5 @@
+using DSAExperimentation.Domain.Mathematics.Algebra.Representations;
+
 namespace DSAExperimentation.Domain.Mathematics.Algebra.Lie;
 
 // The exponential of a real square matrix, the map from a matrix Lie algebra to its group and the
@@ -38,7 +40,7 @@ public static class MatrixExponential
 
         for (var squaring = 0; squaring < squarings; squaring++)
         {
-            result = Product(result, result);
+            result = RealMatrix.Product(result, result);
         }
 
         return result;
@@ -65,7 +67,7 @@ public static class MatrixExponential
 
         for (var order = 1; RowSumNorm(term) > NegligibleTerm; order++)
         {
-            var next = Product(term, scaled);
+            var next = RealMatrix.Product(term, scaled);
             term = Scaled(next, 1.0 / order);
 
             for (var row = 0; row < size; row++)
@@ -126,24 +128,5 @@ public static class MatrixExponential
         }
 
         return scaled;
-    }
-
-    private static double[,] Product(double[,] left, double[,] right)
-    {
-        var size = left.GetLength(0);
-        var product = new double[size, size];
-
-        for (var row = 0; row < size; row++)
-        {
-            for (var inner = 0; inner < size; inner++)
-            {
-                for (var column = 0; column < size; column++)
-                {
-                    product[row, column] += left[row, inner] * right[inner, column];
-                }
-            }
-        }
-
-        return product;
     }
 }
