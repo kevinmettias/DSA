@@ -572,7 +572,7 @@ Rules for every item: start each fix with a test that fails on the current code 
     - **Fixed 2026-12-23.** A duplicate `AddReference` leaked in `ReferenceCountingCollector`. A freed object also kept its references, and removing a root that was none lowered a count.
     - **Fixed 2026-12-23.** `InteractiveProofs` denied AC⊆NC.
 
-- **X3. Replace or remove the hollow stand-ins and the tests that cannot fail (done except for four entries, 2026-12-24).** These returned a constant, repeat their input or compute one side twice, so a covered topic has no implementation behind it. Done when each type computes what it claims or is gone, and each listed test fails if its subject is broken on purpose.
+- **X3. Replace or remove the hollow stand-ins and the tests that cannot fail (done, 2026-12-24).** These returned a constant, repeated their input or computed one side twice, so a covered topic has no implementation behind it. Done when each type computes what it claims or is gone, and each listed test fails if its subject is broken on purpose.
   - Each entry gives what was wrong and the answers its tests now expect. Afterwards 107 deliberate faults were put into the new code, one at a time. The tests caught 104, and a case was added for each of the other three.
   - Learning, choice and economics:
     - **Fixed 2026-12-24.** `NoFreeLunch.ExpectedAccuracy` ignored the prediction. It now runs a learner on every labelling of six points with three of them known: majority, minority and nearest-neighbour learners all give 1/2. Over the two constant labellings the majority learner gives 1 and the minority learner 0.
@@ -616,11 +616,12 @@ Rules for every item: start each fix with a test that fails on the current code 
     - **Fixed 2026-12-23.** `IsShortExactExtension` was always true. It now asks `ShortExactSequence.IsExact` about the whole group, and is true for tori of side 2, 3 and 4. For C2 → C4 → C2 with `value % 2` as the second map, `IsExact` is true when the first map is `2 * value` and false when it is `value`.
     - **Fixed 2026-12-23.** `ChiralityModels.LinkingNumberShowsChirality` replaces `IsTopologicallyChiral`. Linking number 1 or −1 with both rings directed gives true; 1 without directed rings, and 0, give false, which means only that the linking number does not decide it.
     - **Fixed 2026-12-23.** `MathematicalChemistryTests` states expected values: projecting (1, 2, 3) onto the three irreducible representations of S3 gives (2, 2, 2), (0, 0, 0) and (−1, 0, 1). Breaking its subjects on purpose, one change at a time, fails a test each time.
-  - Still open, found while the entries above were checked, all in `MathematicalChemistry.cs`. The session that fixed the four entries before them has taken these.
-    - `ChiralityModels.IsChiral` takes a flag and returns its negation.
-    - `ReactionNetworkCrownLaws.Deficiency` and `HasUniqueStableEquilibrium` are given every fact by the caller.
-    - `JahnTeller.PredictsDistortion` takes two flags and returns `a && !b`.
-    - `ShellFilling.RepresentationDegeneracy` is the same formula as `Capacity`.
+  - Found while the entries above were checked, and fixed in `c5d830d13`. 35 deliberate faults were put into the new code, and the tests caught each one.
+    - **Fixed 2026-12-24.** `ChiralityModels.IsChiral` took a flag and returned its negation. It takes the point group: true for the identity alone, C3 and the twelve rotations of the tetrahedron; false with a mirror, an inversion, or the fourfold rotation-reflection S4, whose group has neither.
+    - **Fixed 2026-12-24.** `ReactionNetworkCrownLaws` was given every fact by the caller. `Deficiency` and `IsWeaklyReversible` read the network: A ⇌ 2B with A + C ⇌ D → B + E → A + C has deficiency 0 and is weakly reversible, and without its last reaction it is not. 2X ⇌ 3X with X ⇌ 0 has deficiency 1. `GuaranteesUniqueStableEquilibrium` replaces `HasUniqueStableEquilibrium`, because false means only that the theorem does not promise one.
+    - **Fixed 2026-12-24.** `JahnTeller.PredictsDistortion` took two flags and returned `a && !b`. It works out the vibrations from the atoms and the point group and looks for one that lowers the symmetry and couples to the state: true for the degenerate states of a ring of three or four atoms, methane and SF6, false for their non-degenerate ones and for every state tried of CO2 and HCN. `MolecularVibrations` gives A1 + E + 2T2 for methane and four modes for CO2.
+    - **Fixed 2026-12-24.** `ShellFilling.RepresentationDegeneracy` was the same formula as `Capacity`, and is gone. `Subshells` splits the SO(4) representation of a shell under the rotations, which gives 0 to n − 1, and `Capacity` adds those up: 2, 8, 18, 32.
+    - **Fixed 2026-12-24.** `CrystallographicRestriction.IsAllowed` looked an order up in a fixed list. It now asks whether Euler's totient is at most 2, and agrees with the trace being whole for every order up to 60.
   - Left as they are:
     - Theorems kept as text, which compute nothing and are tested by nothing: `ComplexityBridges`, `FormalLanguageFacts.Decidability`, `UndecidabilityTheorems`, `ProofTheorems`, `FirstOrderTheorems`, `ProvabilityTheorems`, `WelfareTheorems`, `IntertemporalTheorems` and `ComplexityTheorems`. No requirement may count one as its implementation (X4).
     - The message of `6aa36a822` says that `RegistrationLawTests` hung and was not checked. The machine's virus scanner was holding up every process; run again on that commit, the tests passed in 8 seconds.
@@ -636,13 +637,13 @@ Rules for every item: start each fix with a test that fails on the current code 
     - The tests of `Concentration` compared formulas with themselves. All four bounds are now compared with exact binomial tails in 2,700 cases.
   - Left as they are: `StandardModel` still describes its groups in strings, 49 older files of the mathematics tree are named for none of their types, and the learning index does not say where a concept came from.
 
-- **X5. Implement what X4 found missing (not started, 2026-12-24).** The 9 missing and 23 partial requirements name about 30 topics that no code computes. Each becomes a structure or an algorithm filed by what it is, not by its field, with expected values from outside the implementation. Done when each requirement below is `covered` or `witnessed` for what the code really does, or is struck because the owner does not want it.
+- **X5. Implement what X4 found missing (not started, 2026-12-24).** The 9 missing and 21 partial requirements name about 30 topics that no code computes. Each becomes a structure or an algorithm filed by what it is, not by its field, with expected values from outside the implementation. Done when each requirement below is `covered` or `witnessed` for what the code really does, or is struck because the owner does not want it.
   - Decisions and fixed points: the equivalence of regular languages (r345, r350), Q-learning (r297), the value function and probability weighting of prospect theory (r318, r322), the first welfare theorem checked on an economy (r280, r285), portfolio choice by mean and variance (r163), and a support vector machine (r061).
   - Networks, linear maps and spectra: the pose of a linked arm (r164), the frequencies of a string or a membrane from a Laplacian (r170), and the ideal operational amplifier in nodal analysis (r151).
   - Circuits: simulated annealing, quadratic and min-cut placement and Fiduccia-Mattheyses (r149), bounded model checking (r155), and PODEM with scan chains (r156).
   - Logic, types and computability: separation logic (r182), inductive and coinductive types (r199, r204), club and stationary sets and diamond (r194, r198), Kleene's O (r217), infinite-time machines and computation over the reals (r219), and BPP, RP and the W-hierarchy as more than names (r227).
   - Study: what to study next from what is mastered (r104, r113), when to review again (r116), grading the law and the explanation as well as the invariant (r114), and a catalog that is synced from its sources, LMFDB first (r101, r103).
-  - The four open entries of X3 hold back three more, r3b, r6 and r7e of the chemistry objective.
+  - Topology: the chirality of knots and of Möbius molecules, which a linking number does not reach (r7e of the chemistry objective).
 
 ### Nomos tooling issues, for Nomos's own track (recorded 2026-12-08)
 

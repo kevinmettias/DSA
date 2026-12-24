@@ -11,11 +11,11 @@
           "status": "witnessed",
           "notes": "Finite algebraic structures and number-theory witnesses are implemented; infinite/analytic algebra remains modeled.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Algebra/Groups/FiniteGroup.cs"
+            "DSAExperimentation/Domain/Mathematics/Algebra/Monoids/Groups/FiniteGroup.cs"
           ],
           "symbol": "FiniteGroup",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Groups/FiniteGroupTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Monoids/Groups/FiniteGroupTests.cs"
           ],
           "testSymbol": "FiniteGroupTests"
         },

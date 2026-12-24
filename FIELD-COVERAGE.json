@@ -549,7 +549,7 @@
     {
       "source": "Mathematical chemistry — natural structures as compositions, extensions and specializations of advanced algebra",
       "status": "partial",
-      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 23 requirements — 5 covered, 12 witnessed, 3 partial, 0 missing, 0 deferred, 3 context, 0 out of scope. Open: r3a, r3b, r3c, r3d, r4a, r5a, r5b, r5c, r6, r7b, r7c, r7d, r7e, r7f, r7g.",
+      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 23 requirements — 5 covered, 14 witnessed, 1 partial, 0 missing, 0 deferred, 3 context, 0 out of scope. Open: r3a, r3b, r3c, r3d, r4a, r5a, r5b, r5c, r6, r7b, r7c, r7d, r7e, r7f, r7g.",
       "evidence": [
         "DSAExperimentation/Domain/Science/Chemistry/MathematicalChemistry.cs"
       ],
@@ -636,7 +636,7 @@
       ],
       "notes": "U1-U56 lattice, fields, sets, orders, maps and worked witnesses.",
       "tests": [
-        "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Groups/FiniteGroupTests.cs",
+        "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Monoids/Groups/FiniteGroupTests.cs",
         "DSAExperimentation.Tests/Domain/Mathematics/Relation/FixedPointLawTests.cs",
         "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Homology/SimplicialComplexTests.cs",
         "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Homology/FiniteChainHomologyTests.cs",

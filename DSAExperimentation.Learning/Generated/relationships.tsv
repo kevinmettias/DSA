@@ -4895,6 +4895,7 @@ DSAExperimentation.Domain.Science.Biology.HiddenMarkov+HiddenStates	implements	D
 DSAExperimentation.Domain.Science.Biology.RnaSecondaryStructure+BasePairing	implements	DSAExperimentation.Algorithms.Sequences.Matching.IPairing`1	Declared	declaration: implemented interface
 DSAExperimentation.Domain.Science.Chemistry.ChemicalFormula+ElementSymbols	implements	DSAExperimentation.Algorithms.Symbolic.ISymbolLexer	Declared	declaration: implemented interface
 DSAExperimentation.Domain.Science.Chemistry.MassActionEquilibrium	requires	DSAExperimentation.Domain.Mathematics.Algebra.Modulus.IPrimeModulus	Declared	declaration: generic constraint
+DSAExperimentation.Domain.Science.Chemistry.ReactionNetworkCrownLaws+ComplexGraph	implements	DSAExperimentation.DataStructures.Graphs.ISuccessors`2	Declared	declaration: implemented interface
 DSAExperimentation.Domain.Science.Chemistry.SynthesisPlanning+Rewrites	implements	DSAExperimentation.DataStructures.Graphs.ISuccessors`2	Declared	declaration: implemented interface
 DSAExperimentation.Domain.Science.Dna.DnaBases	implements	DSAExperimentation.DataStructures.Associative.Alphabets.IAlphabet	Declared	declaration: implemented interface
 DSAExperimentation.Domain.Science.Time.Calendars.Calendar`1	requires	DSAExperimentation.Domain.Science.Time.Calendars.ICalendar	Declared	declaration: generic constraint

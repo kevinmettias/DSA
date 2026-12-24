@@ -34601,6 +34601,13 @@
       "source": "declaration: generic constraint"
     },
     {
+      "from": "DSAExperimentation.Domain.Science.Chemistry.ReactionNetworkCrownLaws\u002BComplexGraph",
+      "kind": "implements",
+      "to": "DSAExperimentation.DataStructures.Graphs.ISuccessors\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
       "from": "DSAExperimentation.Domain.Science.Chemistry.SynthesisPlanning\u002BRewrites",
       "kind": "implements",
       "to": "DSAExperimentation.DataStructures.Graphs.ISuccessors\u00602",

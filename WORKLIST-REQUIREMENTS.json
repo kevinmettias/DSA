@@ -4894,8 +4894,17 @@
         {
           "id": "r3b",
           "sourceText": "the periodic table's shell filling (2, 8, 18, 32) is the representation theory of the hydrogen atom's SO(4) dynamical symmetry, so the periodic structure is a specialization of representation theory",
-          "status": "partial",
-          "notes": "ShellFilling.Capacity gives 2n². Nothing derives it from SO(4): RepresentationDegeneracy is the same formula, which X3 lists as open."
+          "status": "witnessed",
+          "notes": "Subshells splits the shell's irreducible representation of SO(4), spin (n - 1)/2 of each SU(2), under the rotations, and Capacity adds up the parts. That the hydrogen atom has this symmetry is assumed, and the order in which atoms fill their subshells is absent.",
+          "evidence": [
+            "DSAExperimentation/Domain/Science/Chemistry/MathematicalChemistry.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/SpinDecomposition.cs"
+          ],
+          "symbol": "ShellFilling",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Science/Chemistry/MathematicalChemistryTests.cs"
+          ],
+          "testSymbol": "MathematicalChemistryTests"
         },
         {
           "id": "r3c",
@@ -5042,8 +5051,19 @@
         {
           "id": "r6",
           "sourceText": "The crown laws: the deficiency-zero theorem (complexes minus linkage classes minus the rank of the stoichiometric matrix, a graph invariant whose zero plus weak reversibility forces a unique stable equilibrium), the crystallographic restriction (only 1-, 2-, 3-, 4-, 6-fold rotation in a lattice), and the Jahn–Teller theorem (a nonlinear molecule in a degenerate electronic state distorts, an irreps fact).",
-          "status": "partial",
-          "notes": "The allowed orders of rotation are a fixed list, tested with two traces. ReactionNetworkCrownLaws and JahnTeller are given every fact by the caller, which X3 lists as open."
+          "status": "witnessed",
+          "notes": "Deficiency and weak reversibility are computed for any reaction network, but the theorem's conclusion, one stable equilibrium, is quoted and not derived. The allowed rotations follow from Euler's totient. The Jahn-Teller search is made for one molecule and state at a time, without half-integer spin.",
+          "evidence": [
+            "DSAExperimentation/Domain/Science/Chemistry/ReactionNetworkCrownLaws.cs",
+            "DSAExperimentation/Domain/Science/Chemistry/JahnTeller.cs",
+            "DSAExperimentation/Domain/Science/Chemistry/MathematicalChemistry.cs"
+          ],
+          "symbol": "ReactionNetworkCrownLaws",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Science/Chemistry/MathematicalChemistryTests.Molecules.cs",
+            "DSAExperimentation.Tests/Domain/Science/Chemistry/MathematicalChemistryTests.cs"
+          ],
+          "testSymbol": "MathematicalChemistryTests"
         },
         {
           "id": "r7a",
@@ -5109,7 +5129,7 @@
           "id": "r7e",
           "sourceText": "chirality is an orientation fact — a molecule is chiral iff its point group contains no improper rotation — and topological chirality (Möbius molecules, knots, catenanes) is knot theory",
           "status": "partial",
-          "notes": "IsChiral negates the flag it is given, which X3 lists as open. A linking number other than 0 shows chirality only for two rings that are both directed. Knots and Moebius molecules are absent."
+          "notes": "IsChiral looks for an improper operation in any point group. A linking number other than 0 shows topological chirality only for two rings that are both directed. Knots and Moebius molecules are absent."
         },
         {
           "id": "r7f",
