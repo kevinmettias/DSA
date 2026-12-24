@@ -2,42 +2,38 @@ using DSAExperimentation.Domain.Mathematics.Algebra.Rings;
 
 namespace DSAExperimentation.Domain.Mathematics.Algebra.Representations;
 
-/// <summary>The Holevo capacity bound of an ensemble of quantum states.</summary>
+/// <summary>The Holevo bound: how many bits a measurement can at most learn about which of several states was sent.</summary>
 public static class HolevoBound
 {
-    /// <summary>Computes χ = S(Σ p_i ρ_i) − Σ p_i S(ρ_i) for two-level states.</summary>
-    /// <param name="probabilities">The ensemble probabilities summing to one.</param>
-    /// <param name="states">The corresponding two-by-two density matrices.</param>
-    /// <returns>The Holevo quantity in bits.</returns>
+    private const double Rounding = 1e-9;
+
+    /// <summary>Computes χ = S(Σ pᵢρᵢ) − Σ pᵢS(ρᵢ).</summary>
+    /// <param name="probabilities">How likely each state is sent; they add up to 1.</param>
+    /// <param name="states">The density matrices of the states, all of one system.</param>
+    /// <returns>The Holevo quantity in bits, at most the logarithm of the number of levels.</returns>
+    /// <exception cref="ArgumentException">The probabilities are none, or the states are not as many or not of one system.</exception>
     public static double Of(IReadOnlyList<double> probabilities, IReadOnlyList<Complex[][]> states)
     {
         ArgumentNullException.ThrowIfNull(probabilities);
         ArgumentNullException.ThrowIfNull(states);
-        if (probabilities.Count != states.Count || probabilities.Count == 0)
+
+        if (probabilities.Count != states.Count || probabilities.Count == 0
+            || probabilities.Any(probability => !(probability >= 0)) || Math.Abs(probabilities.Sum() - 1) > Rounding)
         {
-            throw new ArgumentException("Probabilities and states must be nonempty and equally sized.");
+            throw new ArgumentException("There must be one probability for each state, and they must add up to 1.", nameof(probabilities));
         }
 
-        var average = new Complex[2][];
-        for (var row = 0; row < 2; row++)
+        var size = states[0].Length;
+
+        if (states.Any(state => state.Length != size || state.Any(row => row.Length != size)))
         {
-            average[row] = [Complex.Zero, Complex.Zero];
+            throw new ArgumentException("The states must be of one system.", nameof(states));
         }
 
-        var conditional = 0.0;
-        for (var index = 0; index < probabilities.Count; index++)
-        {
-            for (var row = 0; row < 2; row++)
-            {
-                for (var column = 0; column < 2; column++)
-                {
-                    average[row][column] += states[index][row][column] * probabilities[index];
-                }
-            }
+        Complex[][] average = [.. Enumerable.Range(0, size).Select(row => Enumerable.Range(0, size).Select(column =>
+            states.Zip(probabilities, (state, probability) => state[row][column] * probability).Aggregate(Complex.Zero, (sum, part) => sum + part)).ToArray())];
 
-            conditional += probabilities[index] * DensityMatrixOperations.VonNeumannEntropy(states[index]);
-        }
-
-        return DensityMatrixOperations.VonNeumannEntropy(average) - conditional;
+        return DensityMatrixOperations.VonNeumannEntropy(average)
+            - states.Zip(probabilities, (state, probability) => probability * DensityMatrixOperations.VonNeumannEntropy(state)).Sum();
     }
 }

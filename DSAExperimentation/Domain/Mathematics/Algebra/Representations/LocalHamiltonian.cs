@@ -1,5 +1,5 @@
 using System.Numerics;
-using DSAExperimentation.Algorithms.Matrices.Spectra;
+using Complex = DSAExperimentation.Domain.Mathematics.Algebra.Rings.Complex;
 
 namespace DSAExperimentation.Domain.Mathematics.Algebra.Representations;
 
@@ -8,82 +8,70 @@ namespace DSAExperimentation.Domain.Mathematics.Algebra.Representations;
 /// <param name="Operators">One Pauli operator per qubit.</param>
 public sealed record PauliTerm(double Coefficient, PauliOperator[] Operators);
 
-/// <summary>Finite local-Hamiltonian matrix construction and ground-energy evaluation.</summary>
+// A sum of terms that each touch only a few qubits, though its matrix has a row for every one of the 2^n basis states. A product of
+// Pauli operators sends each basis state to one other, with a factor of 1, -1, i or -i, so a term fills one entry in each column.
+//
+// Finding the least eigenvalue is as hard as anything a quantum computer can check (Kitaev), so no short way is to be had in general:
+// this one works out the whole spectrum, in time 8^n.
+/// <summary>Energies of a register of qubits given as a sum of products of Pauli operators.</summary>
 public static class LocalHamiltonian
 {
-    /// <summary>Builds the matrix of a one- or two-qubit local Hamiltonian.</summary>
-    /// <param name="qubitCount">The number of qubits, at most two.</param>
-    /// <param name="terms">The Pauli terms.</param>
-    /// <returns>The Hermitian matrix in computational basis order.</returns>
+    private const int MostQubits = 10;
+
+    /// <summary>Builds the matrix.</summary>
+    /// <param name="qubitCount">The number of qubits, from 1 to 10.</param>
+    /// <param name="terms">The terms, each with an operator for every qubit.</param>
+    /// <returns>The Hermitian matrix, qubit q being bit q of a basis state's number.</returns>
+    /// <exception cref="ArgumentException">A term does not have an operator for every qubit.</exception>
     public static Complex[][] BuildMatrix(int qubitCount, IReadOnlyList<PauliTerm> terms)
     {
-        if (qubitCount < 1 || qubitCount > 2)
+        ArgumentOutOfRangeException.ThrowIfLessThan(qubitCount, 1);
+        ArgumentOutOfRangeException.ThrowIfGreaterThan(qubitCount, MostQubits);
+        ArgumentNullException.ThrowIfNull(terms);
+
+        if (terms.Any(term => term.Operators.Length != qubitCount))
         {
-            throw new ArgumentOutOfRangeException(nameof(qubitCount));
+            throw new ArgumentException("Every term must have an operator for every qubit.", nameof(terms));
         }
 
-        ArgumentNullException.ThrowIfNull(terms);
         var size = 1 << qubitCount;
-        var matrix = new Complex[size][];
-        for (var row = 0; row < size; row++)
-        {
-            matrix[row] = new Complex[size];
-        }
+        Complex[][] matrix = [.. Enumerable.Range(0, size).Select(_ => new Complex[size])];
 
         foreach (var term in terms)
         {
-            if (term.Operators.Length != qubitCount)
+            var flips = Mask(term, PauliOperator.X) | Mask(term, PauliOperator.Y);
+            var signs = Mask(term, PauliOperator.Z) | Mask(term, PauliOperator.Y);
+            var turn = (BitOperations.PopCount((uint)Mask(term, PauliOperator.Y)) % 4) switch
             {
-                throw new ArgumentException("Every Pauli term must act on all qubits.", nameof(terms));
-            }
+                0 => Complex.One,
+                1 => Complex.ImaginaryOne,
+                2 => -Complex.One,
+                _ => -Complex.ImaginaryOne,
+            };
 
-            for (var column = 0; column < size; column++)
+            for (var state = 0; state < size; state++)
             {
-                var state = column;
-                var phase = Complex.One;
-                for (var qubit = 0; qubit < qubitCount; qubit++)
-                {
-                    var bit = (column >> qubit) & 1;
-                    switch (term.Operators[qubit])
-                    {
-                        case PauliOperator.X:
-                            state ^= 1 << qubit;
-                            break;
-                        case PauliOperator.Y:
-                            state ^= 1 << qubit;
-                            phase *= bit == 0 ? Complex.ImaginaryOne : -Complex.ImaginaryOne;
-                            break;
-                        case PauliOperator.Z:
-                            if (bit == 1)
-                            {
-                                phase = -phase;
-                            }
-
-                            break;
-                    }
-                }
-
-                matrix[state][column] += term.Coefficient * phase;
+                var isNegative = BitOperations.PopCount((uint)(state & signs)) % 2 == 1;
+                matrix[state ^ flips][state] += (isNegative ? -term.Coefficient : term.Coefficient) * turn;
             }
         }
 
         return matrix;
     }
 
-    /// <summary>Computes the minimum eigenvalue of a one- or two-qubit local Hamiltonian.</summary>
-    /// <param name="qubitCount">The number of qubits, at most two.</param>
-    /// <param name="terms">The Pauli terms.</param>
-    /// <returns>The ground-state energy.</returns>
-    public static double GroundEnergy(int qubitCount, IReadOnlyList<PauliTerm> terms)
-    {
-        // A + iB is Hermitian exactly when [[A, -B], [B, A]] is symmetric, and the second matrix has the
-        // eigenvalues of the first, each twice.
-        var matrix = BuildMatrix(qubitCount, terms);
-        double[][] real =
-        [
-            .. matrix.Select(row => row.Select(entry => entry.Real).Concat(row.Select(entry => -entry.Imaginary)).ToArray()),
-            .. matrix.Select(row => row.Select(entry => entry.Imaginary).Concat(row.Select(entry => entry.Real)).ToArray()),
-        ];
-        return SymmetricEigenbasis.Of(real).Values[0];
-    }
+    /// <summary>Finds every energy.</summary>
+    /// <param name="qubitCount">The number of qubits, from 1 to 10.</param>
+    /// <param name="terms">The terms, each with an operator for every qubit.</param>
+    /// <returns>The eigenvalues, the least first, each as often as it occurs.</returns>
+    public static double[] Energies(int qubitCount, IReadOnlyList<PauliTerm> terms) => HermitianSpectrum.Of(BuildMatrix(qubitCount, terms));
+
+    /// <summary>Finds the energy of the ground state.</summary>
+    /// <param name="qubitCount">The number of qubits, from 1 to 10.</param>
+    /// <param name="terms">The terms, each with an operator for every qubit.</param>
+    /// <returns>The least eigenvalue.</returns>
+    public static double GroundEnergy(int qubitCount, IReadOnlyList<PauliTerm> terms) => Energies(qubitCount, terms)[0];
+
+    // The qubits that a term puts an operator on, as bits.
+    private static int Mask(PauliTerm term, PauliOperator @operator) =>
+        term.Operators.Select((given, qubit) => given == @operator ? 1 << qubit : 0).Sum();
 }

@@ -1,5 +1,6 @@
 using System.Numerics;
 using DSAExperimentation.Domain.Computing.FloatingPoint;
+using DSAExperimentation.Domain.Mathematics.Algebra.Lie;
 
 namespace DSAExperimentation.Domain.Mathematics.Algebra.Representations;
 
@@ -45,6 +46,39 @@ public sealed class StateSpaceModel
         _b = b.Select(row => row.ToArray()).ToArray();
         _c = c.Select(row => row.ToArray()).ToArray();
         _d = d.Select(row => row.ToArray()).ToArray();
+    }
+
+    // While the input u stays the same, the pair (x, u) follows the linear equation (x, u)' = (Ax + Bu, 0), whose flow is the
+    // exponential of one matrix. Its upper rows are the two matrices wanted, so no inverse of A is needed.
+    /// <summary>Samples the model x' = Ax + Bu of continuous time at regular moments, the input being held in between.</summary>
+    /// <param name="a">The matrix A of the state's own change.</param>
+    /// <param name="b">The input matrix.</param>
+    /// <param name="c">The output matrix.</param>
+    /// <param name="d">The feedthrough matrix.</param>
+    /// <param name="interval">The time from one sample to the next, positive.</param>
+    /// <returns>The model in discrete time that agrees with it at every sample, but for rounding.</returns>
+    public static StateSpaceModel Sampled(
+        IReadOnlyList<double[]> a,
+        IReadOnlyList<double[]> b,
+        IReadOnlyList<double[]> c,
+        IReadOnlyList<double[]> d,
+        double interval)
+    {
+        if (!(interval > 0) || !double.IsFinite(interval))
+        {
+            throw new ArgumentOutOfRangeException(nameof(interval));
+        }
+
+        var model = new StateSpaceModel(a, b, c, d);
+        var (states, size) = (model.StateCount, model.StateCount + model.InputCount);
+        var flow = MatrixExponential.Of(
+            RealMatrix.Tabulate(size, size, (row, column) => row >= states ? 0 : column < states ? a[row][column] : b[row][column - states]),
+            interval);
+
+        return new(Part(0, states), Part(states, model.InputCount), c, d);
+
+        double[][] Part(int first, int count) =>
+            [.. Enumerable.Range(0, states).Select(row => Enumerable.Range(first, count).Select(column => flow[row, column]).ToArray())];
     }
 
     /// <summary>The number of states.</summary>

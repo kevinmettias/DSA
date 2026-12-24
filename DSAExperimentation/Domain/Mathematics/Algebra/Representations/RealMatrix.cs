@@ -1,3 +1,5 @@
+using DSAExperimentation.Algorithms.Matrices;
+
 namespace DSAExperimentation.Domain.Mathematics.Algebra.Representations;
 
 // The dense real matrix as this library holds it, a double[,] of rows by columns, with the operations its consumers
@@ -59,6 +61,60 @@ public static class RealMatrix
         }
 
         return product;
+    }
+
+    /// <summary>Adds two matrices of one shape.</summary>
+    /// <param name="left">The first matrix.</param>
+    /// <param name="right">The second matrix.</param>
+    /// <returns>The sum.</returns>
+    /// <exception cref="ArgumentException">The shapes differ.</exception>
+    public static double[,] Sum(double[,] left, double[,] right)
+    {
+        ArgumentNullException.ThrowIfNull(left);
+        ArgumentNullException.ThrowIfNull(right);
+
+        return left.GetLength(0) == right.GetLength(0) && left.GetLength(1) == right.GetLength(1)
+            ? Tabulate(left.GetLength(0), left.GetLength(1), (row, column) => left[row, column] + right[row, column])
+            : throw new ArgumentException("Only matrices of one shape can be added.", nameof(right));
+    }
+
+    /// <summary>Replaces each entry of a square matrix by the mean of it and its mirror image, which rounding has made differ.</summary>
+    /// <param name="matrix">A square matrix that is symmetric up to rounding.</param>
+    /// <returns>The symmetric matrix nearest to it.</returns>
+    public static double[,] Symmetrized(double[,] matrix)
+    {
+        ArgumentNullException.ThrowIfNull(matrix);
+
+        return Tabulate(matrix.GetLength(0), matrix.GetLength(1), (row, column) => (matrix[row, column] / 2) + (matrix[column, row] / 2));
+    }
+
+    /// <summary>Solves AX = B for every column of B.</summary>
+    /// <param name="solver">The solver for A.</param>
+    /// <param name="right">The right-hand sides B, one a column.</param>
+    /// <returns>The solutions X, one a column.</returns>
+    public static double[,] Solve(ILinearSolver solver, double[,] right)
+    {
+        ArgumentNullException.ThrowIfNull(solver);
+        ArgumentNullException.ThrowIfNull(right);
+        var solution = new double[right.GetLength(0), right.GetLength(1)];
+        var values = new double[right.GetLength(0)];
+
+        for (var column = 0; column < right.GetLength(1); column++)
+        {
+            for (var row = 0; row < values.Length; row++)
+            {
+                values[row] = right[row, column];
+            }
+
+            solver.Solve(values, values);
+
+            for (var row = 0; row < values.Length; row++)
+            {
+                solution[row, column] = values[row];
+            }
+        }
+
+        return solution;
     }
 
     /// <summary>Swaps a matrix's rows and columns.</summary>

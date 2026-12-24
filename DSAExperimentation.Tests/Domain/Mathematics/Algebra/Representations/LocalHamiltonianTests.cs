@@ -1,3 +1,4 @@
+using DSAExperimentation.Algorithms.Matrices.Spectra;
 using DSAExperimentation.Domain.Mathematics.Algebra.Representations;
 
 namespace DSAExperimentation.Tests.Domain.Mathematics.Algebra.Representations;
@@ -45,4 +46,57 @@ public sealed class LocalHamiltonianTests
             new PauliTerm(1, [PauliOperator.X, PauliOperator.Identity]),
         ]), 12);
     }
+
+    // An open chain of n spins with coupling J along Z and a field h along X turns into n free particles (Lieb, Schultz and Mattis;
+    // Pfeuty), whose energies are the singular values of the matrix with h on its diagonal and J beneath it.
+    [Theory]
+    [InlineData(2, 1.0, 1.0)]
+    [InlineData(5, 1.0, 0.4)]
+    [InlineData(7, 0.7, 1.3)]
+    public void AChainInATransverseField_HasTheEnergyOfFreeParticles(int spins, double coupling, double field)
+    {
+        PauliTerm[] terms =
+        [
+            .. Enumerable.Range(0, spins).Select(spin => On(spins, -field, PauliOperator.X, spin)),
+            .. Enumerable.Range(0, spins - 1).Select(spin => On(spins, -coupling, PauliOperator.Z, spin, spin + 1)),
+        ];
+        var free = SingularValues.Of(RealMatrix.Tabulate(spins, spins, (row, column) => row == column ? field : row == column + 1 ? coupling : 0));
+
+        Assert.Equal(-free.Values.Sum(), LocalHamiltonian.GroundEnergy(spins, terms), 10);
+    }
+
+    // Rings of four and six spins with equal coupling in all directions; -8 is exact, and the longer ring's energy is 1 + √13 pairs.
+    [Theory]
+    [InlineData(4, -8.0)]
+    [InlineData(6, -11.211102550927978)]
+    public void ARingWithExchange_HasItsKnownEnergy(int spins, double expected)
+    {
+        PauliTerm[] terms = [.. Enumerable.Range(0, spins).SelectMany(spin => new[] { PauliOperator.X, PauliOperator.Y, PauliOperator.Z }
+            .Select(axis => On(spins, 1, axis, spin, (spin + 1) % spins)))];
+
+        Assert.Equal(expected, LocalHamiltonian.GroundEnergy(spins, terms), 10);
+    }
+
+    // XY - YX on two spins and XYZ on three have complex matrices. The first has the levels -2, 0, 0 and 2, and any product of Pauli
+    // operators has -1 and 1 equally often.
+    [Fact]
+    public void Energies_OfTermsWithComplexEntries_AreReal()
+    {
+        AssertLevels([-2, 0, 0, 2], LocalHamiltonian.Energies(2,
+        [
+            new PauliTerm(1, [PauliOperator.X, PauliOperator.Y]),
+            new PauliTerm(-1, [PauliOperator.Y, PauliOperator.X]),
+        ]));
+        AssertLevels([-1, -1, -1, -1, 1, 1, 1, 1], LocalHamiltonian.Energies(3, [new PauliTerm(1, [PauliOperator.X, PauliOperator.Y, PauliOperator.Z])]));
+        Assert.Throws<ArgumentException>(() => LocalHamiltonian.Energies(3, [new PauliTerm(1, [PauliOperator.X])]));
+
+        static void AssertLevels(double[] expected, double[] actual)
+        {
+            Assert.Equal(expected.Length, actual.Length);
+            Assert.All(expected.Zip(actual), pair => Assert.Equal(pair.First, pair.Second, 12));
+        }
+    }
+
+    private static PauliTerm On(int qubitCount, double coefficient, PauliOperator @operator, params int[] qubits) =>
+        new(coefficient, [.. Enumerable.Range(0, qubitCount).Select(qubit => qubits.Contains(qubit) ? @operator : PauliOperator.Identity)]);
 }

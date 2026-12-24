@@ -2203,8 +2203,8 @@
         {
           "id": "state_space",
           "topic": "State-space stepping and controllability/observability",
-          "status": "witnessed",
-          "notes": "Discrete matrix stepping, and controllability and observability from the dimension of the reachable space; continuous-time matrix exponentials are not.",
+          "status": "covered",
+          "notes": "Stepping in discrete time, sampling a system in continuous time through the matrix exponential, and controllability and observability from the dimension of the reachable space.",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Algebra/Representations/StateSpaceModel.cs"
           ],
@@ -2234,17 +2234,17 @@
         },
         {
           "id": "kalman_filter",
-          "topic": "Scalar Kalman filter",
-          "status": "witnessed",
-          "notes": "Scalar predict/update only; multivariate Kalman filtering is not.",
+          "topic": "Kalman filter",
+          "status": "covered",
+          "notes": "Prediction and update for any number of states and measurements, compared with least squares over all measurements at once.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/KalmanFilter1D.cs"
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/KalmanFilter.cs"
           ],
-          "symbol": "KalmanFilter1D",
+          "symbol": "KalmanFilter",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/KalmanFilter1DTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/KalmanFilterTests.cs"
           ],
-          "testSymbol": "KalmanFilter1DTests"
+          "testSymbol": "KalmanFilterTests"
         },
         {
           "id": "stability_laws",
@@ -2280,13 +2280,17 @@
           "id": "nyquist_encirclement_and_multivariable_control",
           "topic": "Nyquist encirclement counting, robust and multivariable control",
           "status": "witnessed",
-          "notes": "Nyquist encirclement counting, exact from a Sturm chain and indented past a pole at the origin, is implemented and tested; robust control, multivariable Kalman/LQR and full Nyquist contour theory remain deferred.",
+          "notes": "Nyquist encirclement counting, exact from a Sturm chain and indented past a pole at the origin, the Kalman filter, and the linear regulator of least quadratic cost for several states and inputs. Robust control is absent.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/OpenLoopResponse.cs"
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/OpenLoopResponse.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/KalmanFilter.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/QuadraticRegulator.cs"
           ],
           "symbol": "OpenLoopResponse",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/OpenLoopResponseTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/OpenLoopResponseTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/KalmanFilterTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/QuadraticRegulatorTests.cs"
           ],
           "testSymbol": "OpenLoopResponseTests"
         }
@@ -2396,8 +2400,8 @@
         {
           "id": "states_channels_and_entropy",
           "topic": "Density matrices, von Neumann entropy, CPTP channels and amplitude damping",
-          "status": "witnessed",
-          "notes": "Density matrices of two levels and channels on one qubit; larger systems are absent.",
+          "status": "covered",
+          "notes": "Density matrices of any size with their entropy, partial trace and trace distance, and channels between systems of any size given by Kraus operators that preserve the trace.",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Algebra/Representations/DensityMatrixOperations.cs",
             "DSAExperimentation/Domain/Mathematics/Algebra/Representations/DensityMatrix.cs",
@@ -2503,7 +2507,7 @@
           "id": "multipartite_entanglement_and_qkd",
           "topic": "General multipartite entanglement, Bell inequalities and QKD security proofs",
           "status": "witnessed",
-          "notes": "Finite GHZ/W reduced-state entanglement entropy and BB84 sifting/error-rate witnesses are implemented and tested; general multipartite entanglement, arbitrary Bell inequalities and QKD security proofs remain deferred.",
+          "notes": "GHZ and W states of any number of qubits, the entropy of any part of a pure state, and BB84 sifting with its error rate. Bell inequalities in general and security proofs are absent.",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Algebra/Representations/MultipartiteEntanglement.cs"
           ],
@@ -2516,7 +2520,7 @@
         {
           "id": "holevo_and_erasure_capacity",
           "topic": "Holevo bound and erasure-channel quantum capacity",
-          "status": "witnessed",
+          "status": "covered",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Algebra/Representations/HolevoBound.cs",
             "DSAExperimentation/Domain/Mathematics/Algebra/Representations/ErasureCapacity.cs"
@@ -2527,7 +2531,7 @@
             "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/ErasureCapacityTests.cs"
           ],
           "testSymbol": "HolevoBoundTests",
-          "notes": "The Holevo bound for states of one qubit and the closed-form capacities of the erasure channel."
+          "notes": "The Holevo bound for any ensemble of states of any size, and the capacities of the erasure channel."
         }
       ]
     },
@@ -2716,7 +2720,7 @@
             "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/LocalHamiltonianTests.cs"
           ],
           "testSymbol": "LocalHamiltonianTests",
-          "notes": "The exact ground energy of a Hamiltonian on one or two qubits. That the problem is complete for QMA is not shown."
+          "notes": "The exact ground energy and all levels of a Hamiltonian on up to ten qubits, given by its local terms. That the problem is complete for QMA is not shown."
         },
         {
           "id": "quantum_adversary_method",

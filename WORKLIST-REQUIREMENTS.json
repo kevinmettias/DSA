@@ -1129,7 +1129,7 @@
           "id": "r085",
           "sourceText": "Resolved `104210bc5` (2026-12-22): modulation (QAM/PSK), BCH/LDPC/turbo codes, transfer functions, state-space, Bode/Nyquist/root-locus, and the Kalman filter all shipped (`Modulation.cs`, `AdvancedCodes.cs`, `ControlSystems.cs`).",
           "status": "covered",
-          "notes": "Every named method exists: modulation, the three codes, transfer functions, state space, Bode, Nyquist and root locus, and a scalar Kalman filter. The BCH code has length 15.",
+          "notes": "Every named method exists: modulation, the three codes, transfer functions, state space, Bode, Nyquist and root locus, and the Kalman filter. The BCH code has length 15.",
           "outlineRef": "subject/control/transfer_functions",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Algebra/Representations/TransferFunction.cs",
@@ -1138,7 +1138,7 @@
             "DSAExperimentation/Domain/Mathematics/Algebra/Representations/StateSpaceModel.cs",
             "DSAExperimentation/Domain/Mathematics/Algebra/Representations/OpenLoopResponse.cs",
             "DSAExperimentation/Domain/Mathematics/Algebra/Representations/RootLocus.cs",
-            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/KalmanFilter1D.cs"
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/KalmanFilter.cs"
           ],
           "symbol": "TransferFunction",
           "tests": [
@@ -1148,7 +1148,7 @@
             "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/StateSpaceModelTests.cs",
             "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/OpenLoopResponseTests.cs",
             "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/RootLocusTests.cs",
-            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/KalmanFilter1DTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/KalmanFilterTests.cs"
           ],
           "testSymbol": "TransferFunctionTests"
         }
@@ -3305,8 +3305,8 @@
         {
           "id": "r237",
           "sourceText": "von Neumann entropy",
-          "status": "witnessed",
-          "notes": "The von Neumann entropy of a two-level density matrix; larger matrices are absent.",
+          "status": "covered",
+          "notes": "The entropy of a density matrix of any size, from its eigenvalues.",
           "outlineRef": "subject/quantum_information/states_channels_and_entropy",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Algebra/Representations/DensityMatrixOperations.cs"
@@ -3320,8 +3320,8 @@
         {
           "id": "r238",
           "sourceText": "CPTP channels",
-          "status": "witnessed",
-          "notes": "Any channel on one qubit given by its Kraus operators, which must preserve the trace; channels on larger systems are absent.",
+          "status": "covered",
+          "notes": "Channels between systems of any size given by their Kraus operators, which must preserve the trace. Amplitude damping, depolarizing and the partial trace are examples.",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Algebra/Representations/KrausChannel.cs",
             "DSAExperimentation/Domain/Mathematics/Algebra/Representations/AmplitudeDamping.cs",
@@ -3376,8 +3376,8 @@
         {
           "id": "r242",
           "sourceText": "The genuine additions are the noncommutative reading: von Neumann entropy — S(ρ) = −Tr(ρ log ρ) over density matrices (positive trace-one operators in U48), Shannon's noncommutative cousin",
-          "status": "witnessed",
-          "notes": "The von Neumann entropy of a two-level density matrix; larger matrices are absent.",
+          "status": "covered",
+          "notes": "The entropy of a density matrix of any size, from its eigenvalues.",
           "outlineRef": "subject/quantum_information/states_channels_and_entropy",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Algebra/Representations/DensityMatrixOperations.cs"
@@ -3391,8 +3391,8 @@
         {
           "id": "r243",
           "sourceText": "quantum channels (CPTP) — completely-positive trace-preserving maps, the positive-map analog of the classical channels",
-          "status": "witnessed",
-          "notes": "Any channel on one qubit given by its Kraus operators, which must preserve the trace; channels on larger systems are absent.",
+          "status": "covered",
+          "notes": "Channels between systems of any size given by their Kraus operators, which must preserve the trace. Amplitude damping, depolarizing and the partial trace are examples.",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Algebra/Representations/KrausChannel.cs",
             "DSAExperimentation/Domain/Mathematics/Algebra/Representations/AmplitudeDamping.cs",
@@ -3442,7 +3442,7 @@
           "id": "r246",
           "sourceText": "The Holevo bound and quantum capacity are the \"channels and entropy with capacity\" row.",
           "status": "witnessed",
-          "notes": "The Holevo bound for states of one qubit, and the closed-form capacities of the erasure channel; the capacity of other channels is absent.",
+          "notes": "The Holevo bound for any ensemble of states of any size, and the capacities of the erasure channel. The quantum capacity of other channels is absent.",
           "outlineRef": "subject/quantum_information/holevo_and_erasure_capacity",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Algebra/Representations/HolevoBound.cs",
@@ -3623,7 +3623,7 @@
           "id": "r258",
           "sourceText": "Quantum complexity theory, over those classes: QMA-completeness of the local Hamiltonian (Kitaev's theorem) is the quantum Cook–Levin, the quantum analog of SAT's NP-completeness (W13)",
           "status": "witnessed",
-          "notes": "The exact ground energy of a Hamiltonian on one or two qubits, and the classical theorem of Cook and Levin as clauses for the run of a machine. That the quantum problem is complete for QMA is not shown.",
+          "notes": "The exact ground energy of a Hamiltonian on up to ten qubits, given by its local terms, and the classical theorem of Cook and Levin as clauses for the run of a machine. That the quantum problem is complete for QMA is not shown.",
           "outlineRef": "subject/quantum_complexity/local_hamiltonian_witness",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Algebra/Representations/LocalHamiltonian.cs",

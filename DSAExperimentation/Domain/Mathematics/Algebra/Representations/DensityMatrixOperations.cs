@@ -2,56 +2,45 @@ using DSAExperimentation.Domain.Mathematics.Algebra.Rings;
 
 namespace DSAExperimentation.Domain.Mathematics.Algebra.Representations;
 
-/// <summary>Quantum information facts: von Neumann entropy, depolarizing channel, CHSH and bit-flip QEC.</summary>
+/// <summary>The entropy of quantum states and the channel that replaces a state by noise.</summary>
 public static class DensityMatrixOperations
 {
-    /// <summary>The von Neumann entropy S(ρ) = −Tr(ρ log₂ ρ) of a two-level density matrix.</summary>
-    /// <param name="density">The two-by-two density matrix.</param>
-    /// <returns>The entropy in bits.</returns>
+    private const double Rounding = 1e-9;
+
+    /// <summary>The von Neumann entropy S(ρ) = −Tr(ρ log₂ ρ) of a density matrix.</summary>
+    /// <param name="density">The density matrix.</param>
+    /// <returns>The entropy in bits, from 0 to the logarithm of the number of levels.</returns>
+    /// <exception cref="ArgumentException">The matrix is no state: not Hermitian, of a trace other than 1, or negative in some direction.</exception>
     public static double VonNeumannEntropy(Complex[][] density)
     {
-        RequireOneQubit(density);
-        var diagonal = density[0][0].Real + density[1][1].Real;
-        var determinant = (density[0][0].Real * density[1][1].Real) - density[0][1].SquaredMagnitude;
-        var discriminant = Math.Max(0.0, (diagonal * diagonal) - (4.0 * determinant));
-        var root = Math.Sqrt(discriminant);
-        var first = Math.Max(0.0, (diagonal + root) / 2.0);
-        var second = Math.Max(0.0, (diagonal - root) / 2.0);
-        var entropy = 0.0;
+        DensityMatrix.RequireSquare(density);
+        var shares = HermitianSpectrum.Of(density);
 
-        foreach (var eigenvalue in new[] { first, second })
-        {
-            if (eigenvalue > 1e-15)
-            {
-                entropy -= eigenvalue * Math.Log2(eigenvalue);
-            }
-        }
-
-        return entropy;
+        return shares[0] < -Rounding || Math.Abs(shares.Sum() - 1) > Rounding
+            ? throw new ArgumentException("The eigenvalues of a state are nonnegative and add up to 1.", nameof(density))
+            : shares.Where(share => share > 0).Sum(share => -share * Math.Log2(share));
     }
 
-    /// <summary>The depolarizing channel ρ ↦ (1 − p)ρ + p I/2.</summary>
-    /// <param name="density">The two-by-two density matrix.</param>
+    /// <summary>The depolarizing channel ρ ↦ (1 − p)ρ + p·I/d, for a system of d levels.</summary>
+    /// <param name="density">The density matrix.</param>
     /// <param name="probability">The depolarizing probability in [0, 1].</param>
     /// <returns>The output density matrix.</returns>
     public static Complex[][] Depolarizing(Complex[][] density, double probability)
     {
-        RequireOneQubit(density);
+        DensityMatrix.RequireSquare(density);
+
         if (!(probability >= 0.0 && probability <= 1.0))
         {
             throw new ArgumentOutOfRangeException(nameof(probability), probability, "Probability must be in [0, 1].");
         }
 
-        var scale = 1.0 - probability;
-        var halfProbability = probability / 2.0;
-        return
-        [
-            [new Complex((scale * density[0][0].Real) + halfProbability, 0.0), scale * density[0][1]],
-            [scale * density[1][0], new Complex((scale * density[1][1].Real) + halfProbability, 0.0)],
-        ];
+        var share = probability * density.Select((row, index) => row[index].Real).Sum() / density.Length;
+
+        return [.. density.Select((row, first) => row.Select((entry, second) =>
+            ((1 - probability) * entry) + (first == second ? share : 0)).ToArray())];
     }
 
-    /// <summary>The identity density matrix I/2.</summary>
+    /// <summary>The state I/2 of one qubit about which nothing is known.</summary>
     public static Complex[][] MaximallyMixed =>
     [
         [new Complex(0.5, 0.0), Complex.Zero],
@@ -64,13 +53,4 @@ public static class DensityMatrixOperations
         [Complex.One, Complex.Zero],
         [Complex.Zero, Complex.Zero],
     ];
-
-    private static void RequireOneQubit(Complex[][] density)
-    {
-        ArgumentNullException.ThrowIfNull(density);
-        if (density.Length != 2 || density[0].Length != 2 || density[1].Length != 2)
-        {
-            throw new ArgumentException("The density matrix of one qubit is two by two.", nameof(density));
-        }
-    }
 }

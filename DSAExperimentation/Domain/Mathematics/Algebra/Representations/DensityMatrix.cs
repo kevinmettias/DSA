@@ -2,7 +2,7 @@ using DSAExperimentation.Domain.Mathematics.Algebra.Rings;
 
 namespace DSAExperimentation.Domain.Mathematics.Algebra.Representations;
 
-/// <summary>Density-matrix, partial-trace and distinguishability operations for finite qubit states.</summary>
+/// <summary>States of finite quantum systems as density matrices, their parts, and how far two of them are apart.</summary>
 public static class DensityMatrix
 {
     /// <summary>Builds the rank-one density matrix |ψ⟩⟨ψ|.</summary>
@@ -11,36 +11,76 @@ public static class DensityMatrix
     public static Complex[][] FromPure(IReadOnlyList<Complex> pureState)
     {
         ArgumentNullException.ThrowIfNull(pureState);
-        if (pureState.Count == 0)
+
+        return pureState.Count == 0
+            ? throw new ArgumentException("A state vector must be nonempty.", nameof(pureState))
+            : [.. pureState.Select(row => pureState.Select(column => row * Complex.Conjugate(column)).ToArray())];
+    }
+
+    // An index of the whole is one index into each part, written like a number with a digit for each part. Two entries belong to the
+    // same entry of what is kept when they differ in no digit of the traced.
+    /// <summary>Forgets some parts of a composite system.</summary>
+    /// <param name="density">The density matrix of the whole.</param>
+    /// <param name="sizes">The number of levels of each part, the part whose index changes slowest first.</param>
+    /// <param name="kept">Which parts to keep, in ascending order.</param>
+    /// <returns>The density matrix of the kept parts, in the same order.</returns>
+    /// <exception cref="ArgumentException">The sizes do not multiply to the size of the matrix, or a kept part is not there or out of order.</exception>
+    public static Complex[][] PartialTrace(Complex[][] density, IReadOnlyList<int> sizes, IReadOnlyList<int> kept)
+    {
+        RequireSquare(density);
+        ArgumentNullException.ThrowIfNull(sizes);
+        ArgumentNullException.ThrowIfNull(kept);
+
+        if (sizes.Any(size => size < 1) || sizes.Aggregate(1L, (product, size) => product * size) != density.Length)
         {
-            throw new ArgumentException("A state vector must be nonempty.", nameof(pureState));
+            throw new ArgumentException("The sizes of the parts must multiply to the size of the whole.", nameof(sizes));
         }
 
-        var size = pureState.Count;
-        var density = new Complex[size][];
-        for (var row = 0; row < size; row++)
+        if (kept.Where((part, index) => part < 0 || part >= sizes.Count || (index > 0 && part <= kept[index - 1])).Any())
         {
-            density[row] = new Complex[size];
-            for (var column = 0; column < size; column++)
+            throw new ArgumentException("The kept parts must be parts of the whole, in ascending order.", nameof(kept));
+        }
+
+        var places = Enumerable.Range(0, density.Length).Select(PlaceOf).ToArray();
+        var size = kept.Aggregate(1, (product, part) => product * sizes[part]);
+        Complex[][] reduced = [.. Enumerable.Range(0, size).Select(_ => new Complex[size])];
+
+        for (var row = 0; row < density.Length; row++)
+        {
+            for (var column = 0; column < density.Length; column++)
             {
-                density[row][column] = pureState[row] * Complex.Conjugate(pureState[column]);
+                if (places[row].Traced == places[column].Traced)
+                {
+                    reduced[places[row].Kept][places[column].Kept] += density[row][column];
+                }
             }
         }
 
-        return density;
-    }
+        return reduced;
 
-    /// <summary>Traces out the second qubit of a two-qubit density matrix.</summary>
-    /// <param name="density">The four-by-four density matrix in |q0 q1⟩ order.</param>
-    /// <returns>The two-by-two reduced density matrix of the first qubit.</returns>
-    public static Complex[][] PartialTraceSecondQubit(Complex[][] density)
-    {
-        ValidateSquare(density, 4);
-        return
-        [
-            [density[0][0] + density[1][1], density[0][2] + density[1][3]],
-            [density[2][0] + density[3][1], density[2][2] + density[3][3]],
-        ];
+        (int Kept, int Traced) PlaceOf(int index)
+        {
+            var (inKept, inRest, keptScale, restScale) = (0, 0, 1, 1);
+
+            for (var part = sizes.Count - 1; part >= 0; part--)
+            {
+                var digit = index % sizes[part];
+                index /= sizes[part];
+
+                if (kept.Contains(part))
+                {
+                    inKept += digit * keptScale;
+                    keptScale *= sizes[part];
+                }
+                else
+                {
+                    inRest += digit * restScale;
+                    restScale *= sizes[part];
+                }
+            }
+
+            return (inKept, inRest);
+        }
     }
 
     /// <summary>The purity Tr(ρ²) of a density matrix.</summary>
@@ -48,48 +88,30 @@ public static class DensityMatrix
     /// <returns>The purity, one for pure states and less than one for mixed states.</returns>
     public static double Purity(Complex[][] density)
     {
-        ArgumentNullException.ThrowIfNull(density);
-        var size = density.Length;
-        if (size == 0 || density.Any(row => row.Length != size))
-        {
-            throw new ArgumentException("The density matrix must be nonempty and square.", nameof(density));
-        }
+        RequireSquare(density);
 
-        var purity = 0.0;
-        for (var row = 0; row < size; row++)
-        {
-            for (var column = 0; column < size; column++)
-            {
-                purity += (density[row][column] * density[column][row]).Real;
-            }
-        }
-
-        return purity;
+        return density.Select((row, first) => row.Select((entry, second) => (entry * density[second][first]).Real).Sum()).Sum();
     }
 
-    /// <summary>The trace distance 1/2 ||ρ − σ||_1 of two two-level density matrices.</summary>
+    /// <summary>
+    /// The trace distance ½‖ρ − σ‖₁ of two states of the same system: the most by which any measurement can tell them apart.
+    /// </summary>
     /// <param name="first">The first density matrix.</param>
     /// <param name="second">The second density matrix.</param>
     /// <returns>The trace distance in [0, 1].</returns>
+    /// <exception cref="ArgumentException">The sizes differ, or a matrix is not Hermitian.</exception>
     public static double TraceDistance(Complex[][] first, Complex[][] second)
     {
-        ValidateSquare(first, 2);
-        ValidateSquare(second, 2);
-        var difference = new Complex[2][];
-        for (var row = 0; row < 2; row++)
+        RequireSquare(first);
+        RequireSquare(second);
+
+        if (first.Length != second.Length)
         {
-            difference[row] = new Complex[2];
-            for (var column = 0; column < 2; column++)
-            {
-                difference[row][column] = first[row][column] - second[row][column];
-            }
+            throw new ArgumentException("The states must be of the same system.", nameof(second));
         }
 
-        var trace = (difference[0][0] + difference[1][1]).Real;
-        var determinant = (difference[0][0].Real * difference[1][1].Real) - difference[0][1].SquaredMagnitude;
-        var discriminant = Math.Max(0.0, (trace * trace) - (4.0 * determinant));
-        var root = Math.Sqrt(discriminant);
-        return 0.5 * (Math.Abs((trace + root) / 2.0) + Math.Abs((trace - root) / 2.0));
+        return HermitianSpectrum.Of([.. first.Zip(second, (left, right) => left.Zip(right, (one, other) => one - other).ToArray())])
+            .Sum(Math.Abs) / 2;
     }
 
     /// <summary>The squared overlap |⟨a|b⟩|² of two normalized pure states.</summary>
@@ -100,26 +122,19 @@ public static class DensityMatrix
     {
         ArgumentNullException.ThrowIfNull(first);
         ArgumentNullException.ThrowIfNull(second);
-        if (first.Count == 0 || first.Count != second.Count)
-        {
-            throw new ArgumentException("Pure states must be nonempty and equally sized.");
-        }
 
-        var overlap = Complex.Zero;
-        for (var index = 0; index < first.Count; index++)
-        {
-            overlap += Complex.Conjugate(first[index]) * second[index];
-        }
-
-        return overlap.SquaredMagnitude;
+        return first.Count == 0 || first.Count != second.Count
+            ? throw new ArgumentException("Pure states must be nonempty and equally sized.")
+            : first.Zip(second, (left, right) => Complex.Conjugate(left) * right).Aggregate(Complex.Zero, (sum, part) => sum + part).SquaredMagnitude;
     }
 
-    private static void ValidateSquare(Complex[][] matrix, int size)
+    internal static void RequireSquare(Complex[][] matrix)
     {
         ArgumentNullException.ThrowIfNull(matrix);
-        if (matrix.Length != size || matrix.Any(row => row.Length != size))
+
+        if (matrix.Length == 0 || matrix.Any(row => row.Length != matrix.Length))
         {
-            throw new ArgumentException($"Expected a {size}-by-{size} matrix.", nameof(matrix));
+            throw new ArgumentException("The matrix must be nonempty and square.", nameof(matrix));
         }
     }
 }

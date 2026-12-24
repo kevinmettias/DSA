@@ -1,59 +1,48 @@
-using DSAExperimentation.Domain.Mathematics.Algebra.Rings;
+using System.Numerics;
+using Complex = DSAExperimentation.Domain.Mathematics.Algebra.Rings.Complex;
 
 namespace DSAExperimentation.Domain.Mathematics.Algebra.Representations;
 
-/// <summary>Finite three-qubit entanglement measures for GHZ and W states.</summary>
+/// <summary>How much some qubits of a register in a pure state know about the others.</summary>
 public static class MultipartiteEntanglement
 {
-    /// <summary>The W state (|001⟩+|010⟩+|100⟩)/√3 in qubit-0-least-significant indexing.</summary>
-    /// <returns>The eight-component state vector.</returns>
-    public static Complex[] WState()
+    /// <summary>The state in which exactly one of n qubits is 1, each with the same amplitude 1/√n.</summary>
+    /// <param name="qubitCount">The number of qubits, from 1 to 20.</param>
+    /// <returns>The state vector, qubit q being bit q of a basis state's number.</returns>
+    public static Complex[] WState(int qubitCount = 3)
     {
-        var amplitude = 1.0 / Math.Sqrt(3.0);
-        return
-        [
-            Complex.Zero, new(amplitude, 0), new(amplitude, 0), Complex.Zero,
-            new(amplitude, 0), Complex.Zero, Complex.Zero, Complex.Zero,
-        ];
+        ArgumentOutOfRangeException.ThrowIfLessThan(qubitCount, 1);
+        ArgumentOutOfRangeException.ThrowIfGreaterThan(qubitCount, 20);
+
+        return [.. Enumerable.Range(0, 1 << qubitCount)
+            .Select(basis => BitOperations.PopCount((uint)basis) == 1 ? new Complex(1 / Math.Sqrt(qubitCount), 0) : Complex.Zero)];
     }
 
-    /// <summary>Traces out qubits 1 and 2, returning the two-by-two reduced density matrix of qubit 0.</summary>
-    /// <param name="state">The eight-component three-qubit pure state.</param>
-    /// <returns>The reduced density matrix.</returns>
-    public static Complex[][] ReducedQubitZero(IReadOnlyList<Complex> state)
+    /// <summary>
+    /// The entropy of some qubits of a register in a pure state. It is 0 when they have nothing to do with the others, and the others
+    /// always have the same entropy.
+    /// </summary>
+    /// <param name="state">The state vector, qubit q being bit q of a basis state's number.</param>
+    /// <param name="qubits">The qubits, each once.</param>
+    /// <returns>The von Neumann entropy in bits, at most the number of qubits given and at most the number of the others.</returns>
+    /// <exception cref="ArgumentException">The state's length is no power of two, or a qubit is not there or given twice.</exception>
+    public static double EntanglementEntropy(IReadOnlyList<Complex> state, params int[] qubits)
     {
         ArgumentNullException.ThrowIfNull(state);
-        if (state.Count != 8)
+        ArgumentNullException.ThrowIfNull(qubits);
+
+        if (!BitOperations.IsPow2(state.Count))
         {
-            throw new ArgumentException("The state must be a three-qubit state vector.", nameof(state));
+            throw new ArgumentException("The state must be one of a register of qubits.", nameof(state));
         }
 
-        var reduced = new Complex[2][]
-        {
-            [Complex.Zero, Complex.Zero],
-            [Complex.Zero, Complex.Zero],
-        };
-        for (var rest = 0; rest < 4; rest++)
-        {
-            for (var first = 0; first < 2; first++)
-            {
-                for (var second = 0; second < 2; second++)
-                {
-                    var left = state[(rest << 1) | first];
-                    var right = state[(rest << 1) | second];
-                    reduced[first][second] += left * Complex.Conjugate(right);
-                }
-            }
-        }
+        // A density matrix counts its parts from the one whose index changes slowest, which is the last qubit.
+        var count = BitOperations.Log2((uint)state.Count);
+        int[] sizes = [.. Enumerable.Repeat(2, count)];
+        int[] kept = [.. qubits.Select(qubit => count - 1 - qubit).Order()];
 
-        return reduced;
+        return DensityMatrixOperations.VonNeumannEntropy(DensityMatrix.PartialTrace(DensityMatrix.FromPure(state), sizes, kept));
     }
-
-    /// <summary>The entanglement entropy of qubit 0 against the other two qubits.</summary>
-    /// <param name="state">The three-qubit pure state.</param>
-    /// <returns>The von Neumann entropy in bits.</returns>
-    public static double QubitEntanglementEntropy(Complex[] state) =>
-        DensityMatrixOperations.VonNeumannEntropy(ReducedQubitZero(state));
 }
 
 /// <summary>Finite BB84 key sifting and error-rate witnesses.</summary>

@@ -128,7 +128,7 @@
         "DSAExperimentation/Domain/Mathematics/Algebra/Representations/StateSpaceModel.cs",
         "DSAExperimentation/Domain/Mathematics/Algebra/Representations/OpenLoopResponse.cs",
         "DSAExperimentation/Domain/Mathematics/Algebra/Representations/RootLocus.cs",
-        "DSAExperimentation/Domain/Mathematics/Algebra/Representations/KalmanFilter1D.cs"
+        "DSAExperimentation/Domain/Mathematics/Algebra/Representations/KalmanFilter.cs"
       ],
       "symbol": "TransferFunction",
       "tests": [
@@ -138,7 +138,7 @@
         "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/StateSpaceModelTests.cs",
         "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/OpenLoopResponseTests.cs",
         "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/RootLocusTests.cs",
-        "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/KalmanFilter1DTests.cs"
+        "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/KalmanFilterTests.cs"
       ],
       "testSymbol": "TransferFunctionTests"
     },
@@ -382,7 +382,7 @@
     {
       "source": "Quantum information theory — von Neumann entropy, CPTP channels, Bell/nonlocal games, and QEC",
       "status": "partial",
-      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 10 requirements — 3 covered, 6 witnessed, 0 partial, 0 missing, 0 deferred, 1 context, 0 out of scope. Open: r237, r238, r239, r242, r243, r246.",
+      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 10 requirements — 7 covered, 2 witnessed, 0 partial, 0 missing, 0 deferred, 1 context, 0 out of scope. Open: r239, r246.",
       "evidence": [
         "DSAExperimentation/Domain/Mathematics/Algebra/Representations/StabilizerCode.cs"
       ],
@@ -1019,7 +1019,7 @@
         "DSAExperimentation/Domain/Mathematics/Algebra/Representations/OpenLoopResponse.cs",
         "DSAExperimentation/Domain/Mathematics/Algebra/Representations/RootLocus.cs",
         "DSAExperimentation/Domain/Mathematics/Algebra/Representations/StateSpaceModel.cs",
-        "DSAExperimentation/Domain/Mathematics/Algebra/Representations/KalmanFilter1D.cs",
+        "DSAExperimentation/Domain/Mathematics/Algebra/Representations/KalmanFilter.cs",
         "DSAExperimentation/Domain/Science/Engineering/EngineeringFacts.cs",
         "DSAExperimentation.Tests/Domain/Computing/Circuits/CircuitTests.cs",
         "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/TransferFunctionTests.cs",

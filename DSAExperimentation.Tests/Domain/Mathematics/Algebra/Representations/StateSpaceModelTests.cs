@@ -125,4 +125,26 @@ public sealed class StateSpaceModelTests
 
     private static double[][] Scaled(double[][] matrix, int exponent) =>
         [.. matrix.Select(row => row.Select(entry => Math.ScaleB(entry, exponent)).ToArray())];
+
+    // A pushed mass gains h²/2 of position and h of speed from one unit of force held for h, and a mass on a spring turns.
+    [Theory]
+    [InlineData(0.1)]
+    [InlineData(2.0)]
+    public void Sampled_FollowsMotionsWithKnownSolutions(double interval)
+    {
+        var mass = StateSpaceModel.Sampled([[0, 1], [0, 0]], [[0], [1]], [[1, 0]], [[0]], interval).Step([3, 5], [2]).NextState;
+        Assert.Equal(3 + (5 * interval) + (interval * interval), mass[0], 12);
+        Assert.Equal(5 + (2 * interval), mass[1], 12);
+
+        var spring = StateSpaceModel.Sampled([[0, 1], [-1, 0]], [[0], [1]], [[1, 0]], [[0]], interval).Step([1, 0], [3]).NextState;
+        Assert.Equal(Math.Cos(interval) + (3 * (1 - Math.Cos(interval))), spring[0], 12);
+        Assert.Equal(-Math.Sin(interval) + (3 * Math.Sin(interval)), spring[1], 12);
+    }
+
+    [Fact]
+    public void Sampled_RefusesATimeThatIsNotPositive()
+    {
+        Assert.Throws<ArgumentOutOfRangeException>(() => StateSpaceModel.Sampled([[0]], [[1]], [[1]], [[0]], 0));
+        Assert.Throws<ArgumentOutOfRangeException>(() => StateSpaceModel.Sampled([[0]], [[1]], [[1]], [[0]], double.NaN));
+    }
 }
