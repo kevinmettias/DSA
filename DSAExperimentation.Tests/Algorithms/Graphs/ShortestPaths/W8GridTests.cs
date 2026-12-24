@@ -40,12 +40,11 @@ public sealed class W8GridTests
     [Fact]
     public void Schedulers_RespectPrecedence()
     {
-        (string Name, int ProcessingTime)[] tasks = [("a", 3), ("b", 2), ("c", 1)];
-        (string Before, string After)[] precedence = [("a", "b"), ("b", "c")];
-        var coffman = SchedulingAlgorithms.CoffmanGrahamSchedule(tasks, precedence);
-        var heft = SchedulingAlgorithms.HeftSchedule(tasks, precedence);
+        var coffman = PrecedenceSchedules.CoffmanGraham(["a", "b", "c"], [("a", "b"), ("b", "c")], 2);
+        var heft = PrecedenceSchedules.Heft([("a", [3.0]), ("b", [2.0]), ("c", [1.0])], [("a", "b", 5.0), ("b", "c", 5.0)]);
 
-        Assert.True(coffman.ToList().IndexOf("a") < coffman.ToList().IndexOf("b"));
-        Assert.True(heft.ToList().IndexOf("b") < heft.ToList().IndexOf("c"));
+        Assert.Equal(["a", "b", "c"], coffman.SelectMany(step => step));
+        Assert.Equal(["a", "b", "c"], heft.Select(placement => placement.Task));
+        Assert.Equal(6.0, heft[^1].Finish);
     }
 }

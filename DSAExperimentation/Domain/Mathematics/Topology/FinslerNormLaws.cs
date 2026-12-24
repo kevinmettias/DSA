@@ -1,6 +1,6 @@
 namespace DSAExperimentation.Domain.Mathematics.Topology;
 
-/// <summary>Finsler norm laws: positivity, positive homogeneity and the triangle inequality.</summary>
+/// <summary>Finsler norm laws: positivity in every direction but 0, positive homogeneity and the triangle inequality.</summary>
 public static class FinslerNormLaws
 {
     private const double Tolerance = 1e-9;
@@ -38,7 +38,7 @@ public static class FinslerNormLaws
                 var leftNorm = metric.Norm(point, left);
                 var rightNorm = metric.Norm(point, right);
 
-                if (metric.Norm(point, sum) > leftNorm + rightNorm + Tolerance)
+                if (!(metric.Norm(point, sum) <= (leftNorm + rightNorm) * (1.0 + Tolerance)))
                 {
                     return false;
                 }
@@ -68,8 +68,9 @@ public static class FinslerNormLaws
         foreach (var direction in directions)
         {
             var norm = metric.Norm(point, direction);
+            var isZero = direction.All(component => component == 0.0);
 
-            if (norm < -Tolerance || direction.All(component => component == 0.0) && Math.Abs(norm) > Tolerance)
+            if (isZero ? norm != 0.0 : !(norm > 0.0))
             {
                 return false;
             }
@@ -84,7 +85,7 @@ public static class FinslerNormLaws
                 var scaled = direction.Select(component => component * scale).ToArray();
                 var scaledNorm = metric.Norm(point, scaled);
 
-                if (Math.Abs(scaledNorm - (scale * norm)) > Tolerance)
+                if (!(Math.Abs(scaledNorm - (scale * norm)) <= Tolerance * scale * norm))
                 {
                     return false;
                 }

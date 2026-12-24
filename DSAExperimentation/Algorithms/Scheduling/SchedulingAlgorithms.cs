@@ -1,21 +1,17 @@
 namespace DSAExperimentation.Algorithms.Scheduling;
 
-/// <summary>Weighted interval scheduling and simple list schedulers.</summary>
+/// <summary>Weighted interval scheduling and the earliest-deadline order.</summary>
 public static class SchedulingAlgorithms
 {
-    /// <summary>Maximum total weight of pairwise non-overlapping intervals.</summary>
+    /// <summary>Maximum total weight of pairwise non-overlapping intervals; one may start where another ends.</summary>
     /// <param name="intervals">The intervals as (start, end, weight).</param>
     /// <returns>The maximum weight.</returns>
     public static int WeightedIntervalScheduling(IReadOnlyList<(int Start, int End, int Weight)> intervals)
     {
         ArgumentNullException.ThrowIfNull(intervals);
 
-        if (intervals.Count == 0)
-        {
-            return 0;
-        }
-
-        var sorted = intervals.OrderBy(interval => interval.End).ToArray();
+        // An interval of no length comes after the ones that end where it stands, so equal ends go by their starts.
+        var sorted = intervals.OrderBy(interval => interval.End).ThenBy(interval => interval.Start).ToArray();
         var dp = new int[sorted.Length + 1];
 
         for (var index = 1; index <= sorted.Length; index++)
@@ -44,105 +40,51 @@ public static class SchedulingAlgorithms
     public static IReadOnlyList<string> EarliestDeadlineFirst(
         IReadOnlyList<(string Name, int Deadline, int Weight)> tasks) =>
         [.. tasks.OrderBy(task => task.Deadline).Select(task => task.Name)];
-
-    /// <summary>Longest-processing-time-first ordering of tasks.</summary>
-    /// <param name="tasks">The tasks as (name, processing time).</param>
-    /// <returns>Task names in descending processing time.</returns>
-    public static IReadOnlyList<string> HuSchedule(IReadOnlyList<(string Name, int ProcessingTime)> tasks) =>
-        [.. tasks.OrderByDescending(task => task.ProcessingTime).Select(task => task.Name)];
-
-    /// <summary>Coffman-Graham style precedence-respecting level ordering.</summary>
-    /// <param name="tasks">The tasks with processing times.</param>
-    /// <param name="precedence">Directed prerequisite pairs (before, after).</param>
-    /// <returns>A topological ordering preferring heavier tasks at each level.</returns>
-    public static IReadOnlyList<string> CoffmanGrahamSchedule(
-        IReadOnlyList<(string Name, int ProcessingTime)> tasks,
-        IReadOnlyList<(string Before, string After)> precedence)
-    {
-        var remaining = tasks.ToDictionary(task => task.Name, task => task.ProcessingTime);
-        var prerequisites = tasks.ToDictionary(
-            task => task.Name,
-            task => precedence.Where(edge => edge.After == task.Name).Select(edge => edge.Before).ToHashSet());
-        var ordered = new List<string>();
-
-        while (remaining.Count > 0)
-        {
-            var ready = remaining
-                .Where(pair => prerequisites[pair.Key].All(before => !remaining.ContainsKey(before)))
-                .OrderByDescending(pair => pair.Value)
-                .ThenBy(pair => pair.Key, StringComparer.Ordinal)
-                .FirstOrDefault();
-
-            if (ready.Key is null)
-            {
-                throw new InvalidOperationException("The precedence graph contains a cycle.");
-            }
-
-            ordered.Add(ready.Key);
-            remaining.Remove(ready.Key);
-        }
-
-        return ordered;
-    }
-
-    /// <summary>HEFT style ready-task priority ordering by upward weight.</summary>
-    /// <param name="tasks">The tasks with processing times.</param>
-    /// <param name="precedence">Directed prerequisite pairs (before, after).</param>
-    /// <returns>A precedence-respecting priority ordering.</returns>
-    public static IReadOnlyList<string> HeftSchedule(
-        IReadOnlyList<(string Name, int ProcessingTime)> tasks,
-        IReadOnlyList<(string Before, string After)> precedence) =>
-        CoffmanGrahamSchedule(tasks, precedence);
 }
 
 /// <summary>Freivalds randomized matrix-product verification.</summary>
 public static class Freivalds
 {
-    /// <summary>Verifies A·B = C by one seeded 0/1 vector projection.</summary>
+    private const int Trials = 16;
+
+    // Where the claim D = A·B − C is not 0 it has a row that is not, and a random vector of zeros and ones is orthogonal to
+    // that row at most half the time. The vectors are independent, so all of them miss with probability 2^-16 at most.
+    /// <summary>Verifies A·B = C by comparing both sides on random vectors of zeros and ones.</summary>
     /// <param name="first">The left matrix.</param>
-    /// <param name="second">The right matrix.</param>
+    /// <param name="second">The right matrix, with a row for each column of the left one.</param>
     /// <param name="product">The claimed product.</param>
     /// <param name="seed">The deterministic seed.</param>
-    /// <returns>True when the projection agrees.</returns>
+    /// <returns>False when the product is certainly wrong, and true when no vector tells the two sides apart.</returns>
     public static bool Verify(int[][] first, int[][] second, int[][] product, int seed)
     {
         ArgumentNullException.ThrowIfNull(first);
         ArgumentNullException.ThrowIfNull(second);
         ArgumentNullException.ThrowIfNull(product);
-        var n = first.Length;
+        var columns = second.Length == 0 ? 0 : second[0].Length;
 
-        for (var trial = 0; trial < 16; trial++)
+        if (first.Any(row => row.Length != second.Length)
+            || second.Any(row => row.Length != columns)
+            || product.Length != first.Length
+            || product.Any(row => row.Length != columns))
         {
-            var random = new Random(seed + (trial * 7919));
-            var vector = Enumerable.Range(0, n).Select(_ => random.Next(2)).ToArray();
-            var right = MultiplyVector(second, vector, n);
-            var left = MultiplyVector(first, right, n);
-            var claimed = MultiplyVector(product, vector, n);
+            throw new ArgumentException("The shapes of the matrices do not fit a product.", nameof(product));
+        }
 
-            for (var index = 0; index < n; index++)
+        var random = new Random(seed);
+
+        for (var trial = 0; trial < Trials; trial++)
+        {
+            Int128[] vector = [.. Enumerable.Range(0, columns).Select(_ => (Int128)random.Next(2))];
+
+            if (!Apply(first, Apply(second, vector)).SequenceEqual(Apply(product, vector)))
             {
-                if (left[index] != claimed[index])
-                {
-                    return false;
-                }
+                return false;
             }
         }
 
         return true;
     }
 
-    private static int[] MultiplyVector(int[][] matrix, int[] vector, int n)
-    {
-        var result = new int[n];
-
-        for (var row = 0; row < n; row++)
-        {
-            for (var column = 0; column < n; column++)
-            {
-                result[row] += matrix[row][column] * vector[column];
-            }
-        }
-
-        return result;
-    }
+    private static Int128[] Apply(int[][] matrix, Int128[] vector) =>
+        [.. matrix.Select(row => row.Zip(vector).Aggregate(Int128.Zero, (sum, pair) => sum + (pair.First * pair.Second)))];
 }

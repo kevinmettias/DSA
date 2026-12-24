@@ -62,11 +62,7 @@ public static class SheafAndLocaleLaws
         comparer ??= EqualityComparer<TValue>.Default;
         var cover = sheaf.Cover(open);
 
-        if (cover.Count == 0)
-        {
-            return false;
-        }
-
+        // An empty family covers the empty open. Its one matching family is the empty one, so exactly one section is due.
         var choices = cover.Select(sheaf.Sections).ToList();
         var selected = new TValue[cover.Count];
         return EnumerateGluing(sheaf, open, cover, choices, selected, 0, comparer);
@@ -212,7 +208,7 @@ public interface IFrame<T> : ICompleteLattice<T>
 /// <summary>Law checks for frames and their points.</summary>
 public static class FrameLaws
 {
-    /// <summary>Checks the complete-lattice, finite-distributivity and join-all laws.</summary>
+    /// <summary>Checks the lattice laws, that a family has the join of its members, and that meets distribute over it.</summary>
     /// <typeparam name="TFrame">The frame witness.</typeparam>
     /// <typeparam name="T">The frame element type.</typeparam>
     /// <param name="samples">The finite lattice samples.</param>
@@ -261,9 +257,29 @@ public static class FrameLaws
             }
         }
 
+        foreach (var first in samples)
+        {
+            foreach (var second in samples)
+            {
+                foreach (var third in samples)
+                {
+                    if (!comparer.Equals(TFrame.Meet(TFrame.Meet(first, second), third), TFrame.Meet(first, TFrame.Meet(second, third)))
+                        || !comparer.Equals(TFrame.Join(TFrame.Join(first, second), third), TFrame.Join(first, TFrame.Join(second, third))))
+                    {
+                        return false;
+                    }
+                }
+            }
+        }
+
         foreach (var subset in subsets)
         {
             var joinAll = TFrame.JoinAll(subset);
+
+            if (!comparer.Equals(joinAll, subset.Aggregate(TFrame.Bottom, TFrame.Join)))
+            {
+                return false;
+            }
 
             foreach (var value in samples)
             {

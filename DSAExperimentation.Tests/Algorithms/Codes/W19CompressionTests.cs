@@ -46,4 +46,46 @@ public sealed class W19CompressionTests
 
         Assert.Equal(text, CompressionAlgorithms.LzwDecode(codes, "TOBEORN"));
     }
+
+    // 1,200 letters of one bit each: a fixed interval of 1,024 bits runs out before the end of the text.
+    [Fact]
+    public void ArithmeticCoding_RoundTripsATextLongerThanAnyFixedPrecision()
+    {
+        var text = string.Concat(Enumerable.Repeat("ab", 600));
+        var frequencies = new Dictionary<char, int> { ['a'] = 1, ['b'] = 1 };
+        var code = CompressionAlgorithms.ArithmeticalEncode(text, frequencies);
+
+        Assert.Equal(text, CompressionAlgorithms.ArithmeticDecode(code, text.Length, frequencies));
+    }
+
+    // The point of the code: within two bits of the information in the text, however uneven the letters are.
+    [Fact]
+    public void ArithmeticCoding_SpendsAtMostTwoBitsMoreThanTheInformation()
+    {
+        var text = new string('a', 300) + "b" + new string('a', 300);
+        var frequencies = new Dictionary<char, int> { ['a'] = 600, ['b'] = 1 };
+        var code = CompressionAlgorithms.ArithmeticalEncode(text, frequencies);
+        var information = text.Sum(letter => -Math.Log2(frequencies[letter] / 601.0));
+
+        Assert.Equal(text, CompressionAlgorithms.ArithmeticDecode(code, text.Length, frequencies));
+        Assert.InRange(code.PrecisionBits, information, information + 2.0);
+    }
+
+    [Fact]
+    public void Huffman_WithOneSymbol_SpendsABitOnEachLetter()
+    {
+        var codebook = CompressionAlgorithms.BuildHuffman(new Dictionary<char, int> { ['z'] = 4 });
+
+        Assert.Equal("0000", codebook.Encode("zzzz"));
+        Assert.Equal("zzzz", codebook.Decode("0000"));
+    }
+
+    [Fact]
+    public void Huffman_RefusesBitsThatEndInsideACode()
+    {
+        var codebook = CompressionAlgorithms.BuildHuffman(new Dictionary<char, int> { ['a'] = 5, ['b'] = 1, ['c'] = 1 });
+        var bits = codebook.Encode("ab");
+
+        Assert.Throws<ArgumentException>(() => codebook.Decode(bits[..^1]));
+    }
 }

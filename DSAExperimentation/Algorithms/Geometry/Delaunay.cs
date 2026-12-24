@@ -1,63 +1,79 @@
+using System.Numerics;
+using DSAExperimentation.Domain.Computing.FloatingPoint;
 using DSAExperimentation.Domain.Mathematics.Topology;
 
 namespace DSAExperimentation.Algorithms.Geometry;
 
-// Planar Delaunay triangulation by the finite empty-circumcircle characterization: every
-// non-collinear triple whose circumcircle contains no other site strictly inside is a Delaunay
-// triangle. This is the exact finite witness for small point sets; Voronoi nearest-site queries are
-// provided beside it on the same sites.
+// Planar Delaunay triangulation by the empty-circumcircle characterization: a circle through three sites with no site
+// strictly inside belongs to the triangulation. Usually it holds only those three, but more sites can lie on it, as at the
+// corners of a square, and then the polygon they form is cut into triangles once rather than once for each triple. Which
+// side of a line or a circle a site is on is the sign of a determinant, and it is worked out in integers in the same
+// proportions as the coordinates, so neither rounding nor the unit of length can change it. It tries every triple, which
+// is for small sets; Voronoi nearest-site queries are provided beside it on the same sites.
 /// <summary>Finite Delaunay triangulation and Voronoi nearest-site queries.</summary>
 public static class Delaunay
 {
-    private const double Tolerance = 1e-9;
-
-    /// <summary>Finds all Delaunay triangles of a small planar point set.</summary>
-    /// <param name="points">The sites.</param>
-    /// <returns>The empty-circumcircle triangles.</returns>
+    /// <summary>Triangulates a small planar point set.</summary>
+    /// <param name="points">The sites; of sites in one place only the first is used.</param>
+    /// <returns>Triangles with empty circumcircles that cover the convex hull once, or none when all sites are on a line.</returns>
     public static IReadOnlyList<Triangle> Triangulate(IReadOnlyList<PlanarPoint> points)
     {
         ArgumentNullException.ThrowIfNull(points);
+        var coordinates = CommonIntegerMultiple.Of([.. points.SelectMany(point => new[] { point.X, point.Y })]);
+        var sites = coordinates.Chunk(2).Select((pair, index) => new Site(index, pair[0], pair[1]))
+            .DistinctBy(site => (site.X, site.Y)).ToArray();
         var triangles = new List<Triangle>();
 
-        for (var first = 0; first < points.Count; first++)
+        for (var first = 0; first < sites.Length; first++)
         {
-            for (var second = first + 1; second < points.Count; second++)
+            for (var second = first + 1; second < sites.Length; second++)
             {
-                for (var third = second + 1; third < points.Count; third++)
+                for (var third = second + 1; third < sites.Length; third++)
                 {
-                    if (!TryCircumcircle(points[first], points[second], points[third], out var centerX, out var centerY, out var radiusSquared))
-                    {
-                        continue;
-                    }
-
-                    var empty = true;
-
-                    for (var other = 0; other < points.Count; other++)
-                    {
-                        if (other == first || other == second || other == third)
-                        {
-                            continue;
-                        }
-
-                        var dx = points[other].X - centerX;
-                        var dy = points[other].Y - centerY;
-
-                        if (dx * dx + dy * dy < radiusSquared - Tolerance)
-                        {
-                            empty = false;
-                            break;
-                        }
-                    }
-
-                    if (empty)
-                    {
-                        triangles.Add(OrientCounterClockwise(points, first, second, third));
-                    }
+                    AddPolygon(sites, first, second, third, triangles);
                 }
             }
         }
 
         return triangles;
+    }
+
+    // Adds the triangles of the circle through three sites, if it is empty and they are the first three sites on it.
+    private static void AddPolygon(Site[] sites, int first, int second, int third, List<Triangle> triangles)
+    {
+        var turn = Turn(sites[first], sites[second], sites[third]);
+
+        if (turn == 0)
+        {
+            return;
+        }
+
+        var onTheCircle = new List<Site> { sites[second], sites[third] };
+
+        for (var other = 0; other < sites.Length; other++)
+        {
+            if (other == first || other == second || other == third)
+            {
+                continue;
+            }
+
+            var side = turn * SideOfCircle(sites[first], sites[second], sites[third], sites[other]);
+
+            if (side > 0 || (side == 0 && other < third))
+            {
+                return;
+            }
+
+            if (side == 0)
+            {
+                onTheCircle.Add(sites[other]);
+            }
+        }
+
+        // Seen from one corner of a convex polygon the others lie within a half turn, so turning left orders them.
+        onTheCircle.Sort((left, right) => -Turn(sites[first], left, right));
+        triangles.AddRange(onTheCircle.Zip(onTheCircle.Skip(1), (left, right) =>
+            new Triangle(sites[first].Index, left.Index, right.Index)));
     }
 
     /// <summary>Returns the index of the nearest site to a query point.</summary>
@@ -92,50 +108,27 @@ public static class Delaunay
         return best;
     }
 
-    private static bool TryCircumcircle(
-        PlanarPoint first,
-        PlanarPoint second,
-        PlanarPoint third,
-        out double centerX,
-        out double centerY,
-        out double radiusSquared)
+    // 1 when the three sites turn left, −1 when they turn right and 0 when they are on a line.
+    private static int Turn(Site first, Site second, Site third) =>
+        (((second.X - first.X) * (third.Y - first.Y)) - ((second.Y - first.Y) * (third.X - first.X))).Sign;
+
+    // For three sites that turn left: 1 when the other is inside their circle, −1 outside and 0 on it. The points of a
+    // circle lie in a plane once each is raised to the square of its distance from the other site, and this is the side of
+    // that plane on which the other site stays behind.
+    private static int SideOfCircle(Site first, Site second, Site third, Site other)
     {
-        var denominator = 2.0 * (first.X * (second.Y - third.Y)
-            + second.X * (third.Y - first.Y)
-            + third.X * (first.Y - second.Y));
-
-        if (Math.Abs(denominator) <= Tolerance)
-        {
-            centerX = 0;
-            centerY = 0;
-            radiusSquared = 0;
-            return false;
-        }
-
-        var firstSquared = first.X * first.X + first.Y * first.Y;
-        var secondSquared = second.X * second.X + second.Y * second.Y;
-        var thirdSquared = third.X * third.X + third.Y * third.Y;
-        centerX = (firstSquared * (second.Y - third.Y)
-            + secondSquared * (third.Y - first.Y)
-            + thirdSquared * (first.Y - second.Y)) / denominator;
-        centerY = (firstSquared * (third.X - second.X)
-            + secondSquared * (first.X - third.X)
-            + thirdSquared * (second.X - first.X)) / denominator;
-        var dx = first.X - centerX;
-        var dy = first.Y - centerY;
-        radiusSquared = dx * dx + dy * dy;
-        return true;
+        var (a, b, c) = (first.From(other), second.From(other), third.From(other));
+        return ((a.Square * ((b.X * c.Y) - (b.Y * c.X)))
+            - (b.Square * ((a.X * c.Y) - (a.Y * c.X)))
+            + (c.Square * ((a.X * b.Y) - (a.Y * b.X)))).Sign;
     }
 
-    private static Triangle OrientCounterClockwise(
-        IReadOnlyList<PlanarPoint> points,
-        int first,
-        int second,
-        int third)
+    private readonly record struct Site(int Index, BigInteger X, BigInteger Y)
     {
-        var cross = (points[second].X - points[first].X) * (points[third].Y - points[first].Y)
-            - (points[second].Y - points[first].Y) * (points[third].X - points[first].X);
-
-        return cross >= 0 ? new Triangle(first, second, third) : new Triangle(first, third, second);
+        public (BigInteger X, BigInteger Y, BigInteger Square) From(Site other)
+        {
+            var (x, y) = (X - other.X, Y - other.Y);
+            return (x, y, (x * x) + (y * y));
+        }
     }
 }

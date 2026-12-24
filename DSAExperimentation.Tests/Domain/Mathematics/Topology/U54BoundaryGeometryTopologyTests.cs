@@ -191,4 +191,65 @@ public sealed class U54BoundaryGeometryTopologyTests
 
         public double Derivative(int first, int second, int direction, double[] point) => 0.0;
     }
+
+    // A frame whose join of a family is always the bottom keeps the distributive law, 0 = 0, but joins nothing.
+    [Fact]
+    public void Frame_JoinOfAFamilyIsTheJoinOfItsMembers()
+    {
+        Assert.False(FrameLaws.SatisfiesFrameLaws<ForgetfulFrame, int>([.. Enumerable.Range(0, 8)]));
+    }
+
+    // The empty family covers the empty open, and its only matching family is the empty one, so it has exactly one section.
+    [Fact]
+    public void Sheaf_HasOneSectionOverTheEmptyOpen()
+    {
+        Assert.True(SheafAndLocaleLaws.HasUniqueGluing(new EmptyCoverSheaf([0]), 0));
+        Assert.False(SheafAndLocaleLaws.HasUniqueGluing(new EmptyCoverSheaf([0, 1]), 0));
+        Assert.False(SheafAndLocaleLaws.HasUniqueGluing(new EmptyCoverSheaf([]), 0));
+    }
+
+    [Fact]
+    public void Finsler_RefusesANormThatIsZeroInSomeDirection()
+    {
+        Assert.False(FinslerNormLaws.IsPositivelyHomogeneous(new FirstCoordinateNorm(), [0.0, 0.0], [[0.0, 1.0]], [2.0]));
+        Assert.True(FinslerNormLaws.IsPositivelyHomogeneous(new FirstCoordinateNorm(), [0.0, 0.0], [[1.0, 1.0], [0.0, 0.0]], [2.0]));
+    }
+
+    [Fact]
+    public void TropicalCurve_IsAMetricSpaceOnlyWhenConnectedWithEdgesOfPositiveLength()
+    {
+        Assert.False(new TropicalCurve.MetricGraph(2, []).SatisfiesMetricAxioms());
+        Assert.ThrowsAny<ArgumentException>(() => new TropicalCurve.MetricGraph(2, [new TropicalCurve.MetricEdge(0, 1, 0.0)]));
+        Assert.ThrowsAny<ArgumentException>(() => new TropicalCurve.MetricGraph(2, [new TropicalCurve.MetricEdge(0, 1, double.NaN)]));
+        Assert.True(TropicalCurve.TropicalLine(1e9).SatisfiesMetricAxioms());
+    }
+
+    private readonly struct ForgetfulFrame : IFrame<int>
+    {
+        public static int Top => PowerSetFrame.Top;
+
+        public static int Bottom => PowerSetFrame.Bottom;
+
+        public static int Meet(int left, int right) => PowerSetFrame.Meet(left, right);
+
+        public static int Join(int left, int right) => PowerSetFrame.Join(left, right);
+
+        public static int JoinAll(IReadOnlyList<int> elements) => PowerSetFrame.Bottom;
+    }
+
+    private sealed class EmptyCoverSheaf(IReadOnlyList<int> sections) : ISheaf<int, int>
+    {
+        public IReadOnlyList<int> Sections(int open) => sections;
+
+        public int Restrict(int from, int to, int section) => section;
+
+        public IReadOnlyList<int> Cover(int open) => [];
+
+        public int Overlap(int left, int right) => 0;
+    }
+
+    private readonly struct FirstCoordinateNorm : IFinslerMetric
+    {
+        public double Norm(double[] point, double[] direction) => Math.Abs(direction[0]);
+    }
 }

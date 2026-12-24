@@ -6,7 +6,7 @@ namespace DSAExperimentation.Domain.Mathematics.Topology;
 /// <summary>A tropical curve as a metric graph, with the truncated tropical line.</summary>
 public static class TropicalCurve
 {
-    /// <summary>A finite tropical metric graph: nonnegative weighted edges and shortest-path distances.</summary>
+    /// <summary>A finite tropical metric graph: edges of positive length and shortest-path distances.</summary>
     public sealed class MetricGraph
     {
         private readonly int _vertexCount;
@@ -24,9 +24,10 @@ public static class TropicalCurve
 
             foreach (var edge in edges)
             {
-                if (edge.Length < 0.0)
+                // Two vertices joined by an edge of length 0 would be one point under two names.
+                if (!(edge.Length > 0.0 && double.IsFinite(edge.Length)))
                 {
-                    throw new ArgumentOutOfRangeException(nameof(edges), "Metric graph edges have nonnegative length.");
+                    throw new ArgumentOutOfRangeException(nameof(edges), "Metric graph edges have a positive, finite length.");
                 }
 
                 if (edge.First < 0 || edge.First >= vertexCount || edge.Second < 0 || edge.Second >= vertexCount)
@@ -92,45 +93,28 @@ public static class TropicalCurve
             return distance[to];
         }
 
-        /// <summary>Checks symmetry, nonnegativity, identity and the triangle inequality for the distance.</summary>
-        /// <returns>True when the shortest-path distance is a metric on every triple.</returns>
+        /// <summary>Checks that distances are finite, positive between two vertices, symmetric and keep the triangle inequality.</summary>
+        /// <returns>True when the shortest-path distance is a metric, for which the graph has to be connected.</returns>
         public bool SatisfiesMetricAxioms()
         {
-            for (var first = 0; first < _vertexCount; first++)
+            const double Rounding = 1e-12;
+            var vertices = Enumerable.Range(0, _vertexCount).ToArray();
+            var distances = vertices.Select(from => vertices.Select(to => ShortestDistance(from, to)).ToArray()).ToArray();
+
+            return vertices.All(first => vertices.All(second =>
             {
-                if (Math.Abs(ShortestDistance(first, first)) > 1e-12)
-                {
-                    return false;
-                }
-
-                for (var second = 0; second < _vertexCount; second++)
-                {
-                    var forward = ShortestDistance(first, second);
-                    var backward = ShortestDistance(second, first);
-
-                    if (forward < 0.0 || Math.Abs(forward - backward) > 1e-12)
-                    {
-                        return false;
-                    }
-
-                    for (var third = 0; third < _vertexCount; third++)
-                    {
-                        if (forward > ShortestDistance(first, third) + ShortestDistance(third, second) + 1e-12)
-                        {
-                            return false;
-                        }
-                    }
-                }
-            }
-
-            return true;
+                var distance = distances[first][second];
+                return (first == second ? distance == 0.0 : distance > 0.0 && double.IsFinite(distance))
+                    && Math.Abs(distance - distances[second][first]) <= Rounding * distance
+                    && vertices.All(third => distance <= (distances[first][third] + distances[third][second]) * (1.0 + Rounding));
+            }));
         }
     }
 
     /// <summary>A weighted edge of a tropical metric graph.</summary>
     /// <param name="First">The first endpoint.</param>
     /// <param name="Second">The second endpoint.</param>
-    /// <param name="Length">The nonnegative edge length.</param>
+    /// <param name="Length">The positive edge length.</param>
     public readonly record struct MetricEdge(int First, int Second, double Length);
 
     /// <summary>Builds the truncated tropical line: three rays of the given length meeting at one vertex.</summary>

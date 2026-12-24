@@ -45,17 +45,7 @@ public static class PersistenceEngine
 
             foreach (var (boundaryCell, coefficient) in complex.BoundaryOf(cell))
             {
-                var row = position[boundaryCell];
-                var value = ((coefficient % modulus) + modulus) % modulus;
-
-                if (value == 0)
-                {
-                    continue;
-                }
-
-                reduced[row] = reduced.TryGetValue(row, out var current)
-                    ? (current + value) % modulus
-                    : value;
+                Add(reduced, position[boundaryCell], coefficient, modulus);
             }
 
             while (reduced.Count > 0)
@@ -70,7 +60,7 @@ public static class PersistenceEngine
                 var factor = PrimeField<TModulus>.Multiply(
                     reduced[pivot],
                     PrimeField<TModulus>.MultiplicativeInverse(pivotColumn[pivot]));
-                Subtract(reduced, pivotColumn, factor, modulus);
+                Subtract<TModulus>(reduced, pivotColumn, factor, modulus);
             }
 
             if (reduced.Count == 0)
@@ -81,13 +71,7 @@ public static class PersistenceEngine
             isBoundaryColumn[columnIndex] = true;
             var pivotRow = reduced.Keys.Max();
             var pivotCell = order[pivotRow];
-
-            if (pairedRows.Contains(pivotRow))
-            {
-                continue;
-            }
-
-            pivotToColumn[pivotRow] = ToArray(reduced, modulus);
+            pivotToColumn[pivotRow] = ToArray(reduced);
             pairedRows.Add(pivotRow);
             intervals.Add(new PersistenceInterval(
                 complex.Dimension(pivotCell),
@@ -110,27 +94,31 @@ public static class PersistenceEngine
         return [.. intervals.OrderBy(interval => interval.Dimension).ThenBy(interval => interval.Birth)];
     }
 
-    private static void Subtract(
+    private static void Subtract<TModulus>(
         Dictionary<int, long> reduced,
         long[] pivotColumn,
         long factor,
         long modulus)
+        where TModulus : struct, IPrimeModulus
     {
         foreach (var (row, value) in Enumerate(pivotColumn))
         {
-            var subtraction = PrimeFieldMod(factor * value, modulus);
+            Add(reduced, row, -PrimeField<TModulus>.Multiply(factor, value), modulus);
+        }
+    }
 
-            reduced.TryGetValue(row, out var current);
-            var next = PrimeFieldMod(current - subtraction, modulus);
+    // A column holds only the rows that are not 0, so that its last row is a pivot and a column of zeros is empty.
+    private static void Add(Dictionary<int, long> column, int row, long value, long modulus)
+    {
+        var sum = PrimeFieldMod(column.GetValueOrDefault(row) + PrimeFieldMod(value, modulus), modulus);
 
-            if (next == 0)
-            {
-                reduced.Remove(row);
-            }
-            else
-            {
-                reduced[row] = next;
-            }
+        if (sum == 0)
+        {
+            column.Remove(row);
+        }
+        else
+        {
+            column[row] = sum;
         }
     }
 
@@ -145,7 +133,7 @@ public static class PersistenceEngine
         }
     }
 
-    private static long[] ToArray(Dictionary<int, long> reduced, long modulus)
+    private static long[] ToArray(Dictionary<int, long> reduced)
     {
         var size = reduced.Count == 0 ? 0 : reduced.Keys.Max() + 1;
         var column = new long[size];

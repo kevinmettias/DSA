@@ -110,4 +110,21 @@ public sealed class W22DatabaseTests
         Assert.True(manager.TryAcquire("T2", "A", exclusive: false));
         Assert.Throws<InvalidOperationException>(() => manager.TryAcquire("T1", "C", exclusive: false));
     }
+
+    // The first join reads 100,000 · 100,000 pairs, which no 32-bit number holds.
+    [Fact]
+    public void JoinOrdering_CountsPairsBeyondThirtyTwoBits()
+    {
+        Assert.Equal(10_000_100_000L, JoinAlgorithms.BruteForceJoinCost([100_000, 100_000]));
+
+        int[] sizes = [300_000, 100_000, 200_000, 70_000];
+        Assert.Equal(JoinAlgorithms.BruteForceJoinCost(sizes), JoinAlgorithms.OptimalJoinCost(sizes));
+    }
+
+    [Fact]
+    public void JoinOrdering_RefusesNoRelations()
+    {
+        Assert.Throws<ArgumentException>(() => JoinAlgorithms.BruteForceJoinCost([]));
+        Assert.Throws<ArgumentException>(() => JoinAlgorithms.OptimalJoinCost([]));
+    }
 }

@@ -82,4 +82,76 @@ public sealed class ApproximationTests
         Assert.True(doubled <= (2.0 * optimum) + 1e-9);
         Assert.True(christofides <= (1.5 * optimum) + 1e-9);
     }
+
+    // The item of weight 100 does not fit, so its value must not set the rounding of the others. The best that fits is 9 + 9.
+    [Fact]
+    public void Knapsack_FptasIgnoresItemsThatDoNotFit()
+    {
+        var instance = new KnapsackInstance([100, 4, 2, 2], [400, 11, 9, 9], 4);
+
+        Assert.Equal(18, ExactOracles.Knapsack(instance));
+        Assert.InRange(KnapsackApproximation.Fptas(instance, 0.1), 16.2, 18.0);
+        Assert.Equal(0, KnapsackApproximation.Fptas(new KnapsackInstance([5], [7], 4), 0.1));
+        Assert.Equal(0, KnapsackApproximation.Fptas(new KnapsackInstance([], [], 4), 0.1));
+
+        // Polynomial in the number of items, so a capacity of two thousand million is no harder than one of four.
+        var large = new KnapsackInstance([1_000_000_000, 500_000_000, 500_000_000], [11, 9, 9], 1_000_000_000);
+        Assert.Equal(18, KnapsackApproximation.Fptas(large, 0.1));
+    }
+
+    [Fact]
+    public void Knapsack_FptasKeepsItsBoundOnRandomInstances()
+    {
+        var random = new Random(12);
+        for (var trial = 0; trial < 200; trial++)
+        {
+            var weights = Enumerable.Range(0, 8).Select(_ => random.Next(1, 40)).ToArray();
+            var values = Enumerable.Range(0, 8).Select(_ => random.Next(0, 1_000)).ToArray();
+            var instance = new KnapsackInstance(weights, values, random.Next(1, 100));
+            var optimum = ExactOracles.Knapsack(instance);
+
+            Assert.InRange(KnapsackApproximation.Fptas(instance, 0.25), 0.75 * optimum, optimum);
+        }
+    }
+
+    // Without the matching the tour is the walk round the tree, which is only within twice the optimum.
+    [Fact]
+    public void Christofides_KeepsItsBoundWhereTheTreeAloneDoesNot()
+    {
+        var distances = DistancesBetween([new(12, 1), new(3, 3), new(5, 1), new(9, 2), new(15, 0), new(2, 0), new(14, 3)]);
+        var optimum = TravelingSalesmanApproximation.Exact(distances);
+
+        Assert.Equal(30.831, optimum, 1e-3);
+        Assert.InRange(TravelingSalesmanApproximation.Christofides(distances), optimum - 1e-9, (1.5 * optimum) + 1e-9);
+    }
+
+    [Fact]
+    public void Tours_KeepTheirBoundsOnRandomSites()
+    {
+        var random = new Random(31);
+        for (var trial = 0; trial < 150; trial++)
+        {
+            var distances = DistancesBetween(
+                [.. Enumerable.Range(0, 3 + (trial % 7)).Select(_ => new PlanarSite(random.Next(20), random.Next(5)))]);
+            var optimum = TravelingSalesmanApproximation.Exact(distances);
+
+            Assert.InRange(TravelingSalesmanApproximation.MstDouble(distances), optimum - 1e-9, (2.0 * optimum) + 1e-9);
+            Assert.InRange(TravelingSalesmanApproximation.Christofides(distances), optimum - 1e-9, (1.5 * optimum) + 1e-9);
+        }
+    }
+
+    [Fact]
+    public void Tour_OfOneCityCostsNothing()
+    {
+        double[][] alone = [[0.0]];
+        double[][] pair = [[0.0, 3.0], [3.0, 0.0]];
+
+        Assert.Equal(0.0, TravelingSalesmanApproximation.Exact(alone));
+        Assert.Equal(0.0, TravelingSalesmanApproximation.Christofides(alone));
+        Assert.Equal(6.0, TravelingSalesmanApproximation.Exact(pair));
+        Assert.Equal(6.0, TravelingSalesmanApproximation.Christofides(pair));
+    }
+
+    private static double[][] DistancesBetween(PlanarSite[] sites) =>
+        [.. sites.Select(first => sites.Select(second => double.Hypot(first.X - second.X, first.Y - second.Y)).ToArray())];
 }

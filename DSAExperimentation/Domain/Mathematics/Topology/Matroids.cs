@@ -1,4 +1,6 @@
+using System.Numerics;
 using DSAExperimentation.DataStructures.Graphs;
+using DSAExperimentation.Domain.Computing.FloatingPoint;
 using DSAExperimentation.Domain.Mathematics.Algebra.Modules;
 using DSAExperimentation.Domain.Mathematics.Algebra.Rings;
 
@@ -422,10 +424,14 @@ public sealed class VectorMatroid<TField> : IMatroid<int>
     }
 }
 
+// A chirotope keeps only the sign of the determinant of every triple. Its laws are those of determinants with the numbers
+// forgotten: exchanging two vectors turns the sign, and the three products in each relation of Grassmann and Plücker,
+// which add up to 0, must be able to do so, that is they are all 0 or two of them have opposite signs. The sign is worked
+// out in integers in the same proportions as the coordinates, so it is that of the vectors as given, however short.
 /// <summary>A rank-3 oriented matroid chirotope realized by finite vectors.</summary>
 public sealed class OrientedMatroid
 {
-    private readonly double[][] _vectors;
+    private readonly BigInteger[][] _vectors;
     private readonly int[] _orientationSigns;
 
     /// <summary>Builds an oriented matroid from vectors in R^3.</summary>
@@ -438,11 +444,11 @@ public sealed class OrientedMatroid
             throw new ArgumentException("At least three 3D vectors are required.", nameof(vectors));
         }
 
-        _vectors = vectors.Select(vector => (double[])vector.Clone()).ToArray();
+        _vectors = vectors.Select(CommonIntegerMultiple.Of).ToArray();
         _orientationSigns = Enumerable.Repeat(1, _vectors.Length).ToArray();
     }
 
-    private OrientedMatroid(double[][] vectors, int[] orientationSigns)
+    private OrientedMatroid(BigInteger[][] vectors, int[] orientationSigns)
     {
         _vectors = vectors;
         _orientationSigns = orientationSigns;
@@ -461,9 +467,8 @@ public sealed class OrientedMatroid
         ValidateIndex(first);
         ValidateIndex(second);
         ValidateIndex(third);
-        var determinant = Determinant(_vectors[first], _vectors[second], _vectors[third]);
-        var sign = Math.Abs(determinant) < 1e-9 ? 0 : Math.Sign(determinant);
-        return sign * _orientationSigns[first] * _orientationSigns[second] * _orientationSigns[third];
+        return Determinant(_vectors[first], _vectors[second], _vectors[third]).Sign
+            * _orientationSigns[first] * _orientationSigns[second] * _orientationSigns[third];
     }
 
     /// <summary>Returns a reoriented copy flipping the sign on triples containing the element.</summary>
@@ -479,43 +484,49 @@ public sealed class OrientedMatroid
 
     /// <summary>Checks the alternating chirotope law.</summary>
     /// <returns>True when swapping two arguments reverses the sign.</returns>
-    public bool IsAlternating()
-    {
-        for (var first = 0; first < ElementCount; first++)
-        {
-            for (var second = 0; second < ElementCount; second++)
-            {
-                for (var third = 0; third < ElementCount; third++)
-                {
-                    if (Chirotope(first, second, third) != -Chirotope(second, first, third))
-                    {
-                        return false;
-                    }
-                }
-            }
-        }
+    public bool IsAlternating() => IsAlternating(ElementCount, Chirotope);
 
-        return true;
+    /// <summary>Checks the alternating law on any assignment of signs to triples.</summary>
+    /// <param name="elementCount">The number of ground-set elements.</param>
+    /// <param name="sign">The sign of an ordered triple of elements.</param>
+    /// <returns>True when swapping two arguments reverses the sign.</returns>
+    public static bool IsAlternating(int elementCount, Func<int, int, int, int> sign)
+    {
+        ArgumentNullException.ThrowIfNull(sign);
+        var elements = Enumerable.Range(0, elementCount).ToArray();
+        return elements.All(first => elements.All(second => elements.All(third =>
+            sign(first, second, third) == -sign(second, first, third)
+            && sign(first, second, third) == -sign(first, third, second))));
     }
 
-    /// <summary>Checks the three-term Grassmann-Plücker relation on every five-element subset.</summary>
-    /// <returns>True when every bracket relation vanishes.</returns>
-    public bool SatisfiesGrassmannPlucker()
+    /// <summary>Checks the signs of the three-term Grassmann-Plücker relations.</summary>
+    /// <returns>True when the three products of every relation can add up to 0.</returns>
+    public bool SatisfiesGrassmannPlucker() => SatisfiesGrassmannPlucker(ElementCount, Chirotope);
+
+    /// <summary>Checks the Grassmann-Plücker relations on any alternating assignment of signs to triples.</summary>
+    /// <param name="elementCount">The number of ground-set elements.</param>
+    /// <param name="sign">The sign of an ordered triple of elements.</param>
+    /// <returns>True when the three products of every relation can add up to 0, which makes the signs an oriented matroid.</returns>
+    public static bool SatisfiesGrassmannPlucker(int elementCount, Func<int, int, int, int> sign)
     {
-        for (var a = 0; a < ElementCount; a++)
+        ArgumentNullException.ThrowIfNull(sign);
+
+        for (var a = 0; a < elementCount; a++)
         {
-            for (var b = a + 1; b < ElementCount; b++)
+            for (var b = 0; b < elementCount; b++)
             {
-                for (var c = b + 1; c < ElementCount; c++)
+                for (var c = b + 1; c < elementCount; c++)
                 {
-                    for (var d = c + 1; d < ElementCount; d++)
+                    for (var d = c + 1; d < elementCount; d++)
                     {
-                        for (var e = d + 1; e < ElementCount; e++)
+                        for (var e = d + 1; e < elementCount; e++)
                         {
-                            var value = (Chirotope(a, b, c) * Chirotope(a, d, e))
-                                - (Chirotope(a, b, d) * Chirotope(a, c, e))
-                                + (Chirotope(a, b, e) * Chirotope(a, c, d));
-                            if (value != 0)
+                            var first = sign(a, b, c) * sign(a, d, e);
+                            var second = -sign(a, b, d) * sign(a, c, e);
+                            var third = sign(a, b, e) * sign(a, c, d);
+                            var canVanish = Math.Min(first, Math.Min(second, third)) == -Math.Max(first, Math.Max(second, third));
+
+                            if (!canVanish)
                             {
                                 return false;
                             }
@@ -528,7 +539,7 @@ public sealed class OrientedMatroid
         return true;
     }
 
-    private static double Determinant(double[] first, double[] second, double[] third) =>
+    private static BigInteger Determinant(BigInteger[] first, BigInteger[] second, BigInteger[] third) =>
         (first[0] * ((second[1] * third[2]) - (second[2] * third[1])))
         - (first[1] * ((second[0] * third[2]) - (second[2] * third[0])))
         + (first[2] * ((second[0] * third[1]) - (second[1] * third[0])));

@@ -212,4 +212,63 @@ public sealed class U53MatroidGeometryTests
             return OrderBetweenness<NaturalIntegerOrder, int>.Between(first, middle, last);
         }
     }
+
+    // Five vectors in general position: each relation has two terms of one sign and one of the other, and their sum is not 0.
+    [Fact]
+    public void OrientedMatroid_InGeneralPositionSatisfiesPluckerInSigns()
+    {
+        double[][] vectors = [.. Enumerable.Range(0, 5).Select(point => new[] { 1.0, point, point * point })];
+        var oriented = new OrientedMatroid(vectors);
+
+        Assert.True(oriented.SatisfiesGrassmannPlucker());
+        Assert.True(oriented.Reorient(2).SatisfiesGrassmannPlucker());
+    }
+
+    [Theory]
+    [InlineData(5e-4)]
+    [InlineData(1e-60)]
+    [InlineData(1e60)]
+    public void OrientedMatroid_DoesNotDependOnTheLengthOfItsVectors(double length)
+    {
+        double[][] vectors = [[length, 0.0, 0.0], [0.0, length, 0.0], [0.0, 0.0, length], [length, length, 0.0]];
+        var oriented = new OrientedMatroid(vectors);
+
+        Assert.Equal(1, oriented.Chirotope(0, 1, 2));
+        Assert.Equal(-1, oriented.Chirotope(1, 0, 2));
+        Assert.Equal(0, oriented.Chirotope(0, 1, 3));
+    }
+
+    // The plane over the field of two elements: four points, and each of the six pairs is a line.
+    [Fact]
+    public void SmallestAffinePlane_SatisfiesAffineLaws()
+    {
+        Assert.True(IncidenceGeometryLaws.SatisfiesAffinePlane(new PairsAsLines(4)));
+        Assert.False(IncidenceGeometryLaws.SatisfiesAffinePlane(new PairsAsLines(5)));
+    }
+
+    private sealed class PairsAsLines(int points) : IAffinePlane<int, (int First, int Second)>
+    {
+        public IReadOnlyList<int> Points { get; } = [.. Enumerable.Range(0, points)];
+
+        public IReadOnlyList<(int First, int Second)> Lines { get; } =
+            [.. from first in Enumerable.Range(0, points) from second in Enumerable.Range(first + 1, points - first - 1) select (first, second)];
+
+        public bool IsIncident(int point, (int First, int Second) line) => point == line.First || point == line.Second;
+    }
+
+    // Turning only the triple 0, 2, 4 of five points in convex position leaves three products of one sign, which cannot
+    // add up to 0. Turning 0, 1, 2 moves a corner over the line of its neighbors, which five other points could do.
+    [Fact]
+    public void OrientedMatroid_SignsOfNoVectorsAreRefused()
+    {
+        double[][] vectors = [.. Enumerable.Range(0, 5).Select(point => new[] { 1.0, point, point * point })];
+        var oriented = new OrientedMatroid(vectors);
+        int Turned(int[] triple, int first, int second, int third) =>
+            oriented.Chirotope(first, second, third) * (triple.Contains(first) && triple.Contains(second) && triple.Contains(third) ? -1 : 1);
+
+        Assert.True(OrientedMatroid.IsAlternating(5, (first, second, third) => Turned([0, 2, 4], first, second, third)));
+        Assert.False(OrientedMatroid.SatisfiesGrassmannPlucker(5, (first, second, third) => Turned([0, 2, 4], first, second, third)));
+        Assert.True(OrientedMatroid.SatisfiesGrassmannPlucker(5, (first, second, third) => Turned([0, 1, 2], first, second, third)));
+        Assert.False(OrientedMatroid.IsAlternating(3, (_, _, _) => 1));
+    }
 }

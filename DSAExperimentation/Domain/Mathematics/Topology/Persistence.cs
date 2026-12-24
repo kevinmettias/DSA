@@ -69,35 +69,29 @@ public sealed class FilteredComplex : IFilteredChainComplex
 /// <summary>Discrete Morse matching and critical-cell reduction over U41's finite simplicial complex.</summary>
 public static class DiscreteMorse
 {
-    /// <summary>Builds a greedy matching between incident faces of adjacent dimensions.</summary>
+    // Matching a face with one of its facets collapses both, and the collapses can be carried out one after the other only
+    // when no path of them returns to where it began. So a pair is left out when it would close such a path, and the cells
+    // that stay unmatched then build a space of the same homotopy type.
+    /// <summary>Builds a greedy acyclic matching between incident faces of adjacent dimensions.</summary>
     /// <param name="complex">The finite simplicial complex.</param>
     /// <returns>A map from matched lower-dimension face indices to upper-dimension face indices.</returns>
     public static IReadOnlyDictionary<int, int> GreedyMatching(ISimplicialComplex complex)
     {
         ArgumentNullException.ThrowIfNull(complex);
+        var facets = Enumerable.Range(0, complex.Faces.Count).Select(upper => FacetsOf(complex, upper)).ToArray();
         var matched = new Dictionary<int, int>();
         var used = new HashSet<int>();
 
-        foreach (var upper in Enumerable.Range(0, complex.Faces.Count)
-                     .OrderByDescending(index => complex.Faces[index].Length)
-                     .ThenBy(index => index))
+        foreach (var upper in Enumerable.Range(0, complex.Faces.Count).OrderByDescending(index => complex.Faces[index].Length))
         {
-            if (used.Contains(upper) || complex.Faces[upper].Length < 2)
+            if (used.Contains(upper))
             {
                 continue;
             }
 
-            var upperVertices = complex.Faces[upper].ToHashSet();
-
-            for (var lower = 0; lower < complex.Faces.Count; lower++)
+            foreach (var lower in facets[upper])
             {
-                if (used.Contains(lower)
-                    || complex.Faces[lower].Length != complex.Faces[upper].Length - 1)
-                {
-                    continue;
-                }
-
-                if (complex.Faces[lower].All(upperVertices.Contains))
+                if (!used.Contains(lower) && !Leads(upper, lower))
                 {
                     matched[lower] = upper;
                     used.Add(lower);
@@ -108,6 +102,41 @@ public static class DiscreteMorse
         }
 
         return matched;
+
+        // Whether a path of matched pairs that leaves through another facet of the face comes back to this one.
+        bool Leads(int upper, int lower)
+        {
+            var seen = new HashSet<int> { upper };
+            var pending = new Stack<int>(facets[upper].Where(facet => facet != lower));
+
+            while (pending.TryPop(out var facet))
+            {
+                if (facet == lower)
+                {
+                    return true;
+                }
+
+                if (matched.TryGetValue(facet, out var next) && seen.Add(next))
+                {
+                    foreach (var other in facets[next].Where(other => other != facet))
+                    {
+                        pending.Push(other);
+                    }
+                }
+            }
+
+            return false;
+        }
+    }
+
+    private static int[] FacetsOf(ISimplicialComplex complex, int upper)
+    {
+        var vertices = complex.Faces[upper].ToHashSet();
+        return
+        [
+            .. Enumerable.Range(0, complex.Faces.Count).Where(lower =>
+                complex.Faces[lower].Length == vertices.Count - 1 && complex.Faces[lower].All(vertices.Contains)),
+        ];
     }
 
     /// <summary>The cell indices left critical by a matching (neither matched below nor above).</summary>

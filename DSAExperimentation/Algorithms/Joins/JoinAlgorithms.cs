@@ -128,7 +128,7 @@ public static class JoinAlgorithms
     /// <returns>The minimum cost over all permutations.</returns>
     public static long BruteForceJoinCost(IReadOnlyList<int> sizes)
     {
-        ArgumentNullException.ThrowIfNull(sizes);
+        RequireRelations(sizes);
         return Permutations(sizes.ToArray(), 0).Min(order => LeftDeepCost(order));
     }
 
@@ -137,7 +137,7 @@ public static class JoinAlgorithms
     /// <returns>The optimal left-deep cost.</returns>
     public static long OptimalJoinCost(IReadOnlyList<int> sizes)
     {
-        ArgumentNullException.ThrowIfNull(sizes);
+        RequireRelations(sizes);
         var n = sizes.Count;
         var dp = new long[1 << n];
         Array.Fill(dp, long.MaxValue);
@@ -165,10 +165,20 @@ public static class JoinAlgorithms
         return dp[(1 << n) - 1];
     }
 
+    private static void RequireRelations(IReadOnlyList<int> sizes)
+    {
+        ArgumentNullException.ThrowIfNull(sizes);
+
+        if (sizes.Count == 0)
+        {
+            throw new ArgumentException("A join needs at least one relation.", nameof(sizes));
+        }
+    }
+
     private static long LeftDeepCost(int[] order)
     {
         long cost = order[0];
-        var resultSize = order[0];
+        long resultSize = order[0];
 
         for (var index = 1; index < order.Length; index++)
         {

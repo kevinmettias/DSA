@@ -103,6 +103,9 @@ public static class KnapsackApproximation
     /// <returns>The optimum value.</returns>
     public static int Exact(KnapsackInstance instance) => ExactOracles.Knapsack(instance);
 
+    // Rounding each value down to a multiple of ε·max/n loses at most ε·max in all, and the most valuable item that fits
+    // is itself a choice, so that is at most ε of the optimum. The rounded values add up to at most n²/ε, and the table
+    // holds the least weight for each sum, so the work is polynomial in n and 1/ε whatever the weights and capacity are.
     /// <summary>FPTAS for 0/1 knapsack with guarantee at least (1 − epsilon) OPT.</summary>
     /// <param name="instance">The instance.</param>
     /// <param name="epsilon">The relative error bound in (0, 1].</param>
@@ -116,48 +119,35 @@ public static class KnapsackApproximation
             throw new ArgumentOutOfRangeException(nameof(epsilon));
         }
 
-        var maximum = instance.Values.Max();
-        var scale = epsilon * maximum / Math.Max(1, instance.Count);
-        var dpScaled = new long[instance.Capacity + 1];
-        var dpActual = new int[instance.Capacity + 1];
-        Array.Fill(dpScaled, long.MinValue);
-        dpScaled[0] = 0;
+        // An item that does not fit alone is in no solution, and its value must not make the rounding coarser.
+        var items = instance.Weights.Zip(instance.Values, (weight, value) => (Weight: (long)weight, Value: value))
+            .Where(item => item.Weight <= instance.Capacity && item.Value > 0).ToArray();
 
-        for (var item = 0; item < instance.Count; item++)
+        if (items.Length == 0)
         {
-            var scaledValue = (long)Math.Floor(instance.Values[item] / scale);
-            var weight = instance.Weights[item];
+            return 0;
+        }
 
-            for (var capacity = instance.Capacity; capacity >= weight; capacity--)
+        var scale = Math.Max(1.0, epsilon * items.Max(item => item.Value) / items.Length);
+        var rounded = items.Select(item => (int)(item.Value / scale)).ToArray();
+        var lightest = new (long Weight, int Value)[rounded.Sum() + 1];
+        Array.Fill(lightest, (long.MaxValue, 0));
+        lightest[0] = (0, 0);
+
+        for (var item = 0; item < items.Length; item++)
+        {
+            for (var sum = lightest.Length - 1; sum >= rounded[item]; sum--)
             {
-                if (dpScaled[capacity - weight] == long.MinValue)
-                {
-                    continue;
-                }
+                var (weight, value) = lightest[sum - rounded[item]];
 
-                var candidateScaled = dpScaled[capacity - weight] + scaledValue;
-                var candidateActual = dpActual[capacity - weight] + instance.Values[item];
-
-                if (candidateScaled > dpScaled[capacity]
-                    || (candidateScaled == dpScaled[capacity] && candidateActual > dpActual[capacity]))
+                if (weight != long.MaxValue && weight + items[item].Weight < lightest[sum].Weight)
                 {
-                    dpScaled[capacity] = candidateScaled;
-                    dpActual[capacity] = candidateActual;
+                    lightest[sum] = (weight + items[item].Weight, value + items[item].Value);
                 }
             }
         }
 
-        var best = 0;
-
-        for (var capacity = 0; capacity <= instance.Capacity; capacity++)
-        {
-            if (dpScaled[capacity] != long.MinValue)
-            {
-                best = Math.Max(best, dpActual[capacity]);
-            }
-        }
-
-        return best;
+        return lightest.Where(choice => choice.Weight <= instance.Capacity).Max(choice => choice.Value);
     }
 }
 
@@ -429,6 +419,12 @@ public static class TravelingSalesmanApproximation
     {
         ArgumentNullException.ThrowIfNull(distances);
         var n = distances.Length;
+
+        if (n <= 1)
+        {
+            return 0.0;
+        }
+
         var dp = new double[1 << n, n];
 
         for (var mask = 0; mask < 1 << n; mask++)
@@ -484,6 +480,8 @@ public static class TravelingSalesmanApproximation
         return TourCost(order, distances);
     }
 
+    // The tree costs less than the optimal tour, and a matching of its vertices of odd degree at most half of it. Together
+    // they have even degrees, so one closed walk uses every edge once, and leaving out repeated vertices only shortens it.
     /// <summary>Christofides TSP tour cost, within 1.5·OPT for metric instances.</summary>
     /// <param name="distances">The symmetric distance matrix.</param>
     /// <returns>The shortcut tour cost.</returns>
@@ -491,32 +489,17 @@ public static class TravelingSalesmanApproximation
     {
         var (adjacency, degree) = BuildMst(distances);
         var odd = Enumerable.Range(0, distances.Length).Where(vertex => degree[vertex] % 2 == 1).ToList();
-        var matching = MinimumPerfectMatching(odd, distances);
         var graph = adjacency.Select(list => new List<int>(list)).ToArray();
 
-        for (var index = 0; index < odd.Count; index += 2)
+        foreach (var (first, second) in MinimumPerfectMatching(odd, distances))
         {
-            var first = odd[index];
-            var second = odd[index + 1];
             graph[first].Add(second);
             graph[second].Add(first);
         }
 
         var order = new List<int>();
-        var used = new bool[graph.Length];
-        Euler(graph, 0, order, used);
-        var seen = new HashSet<int>();
-        var tour = new List<int>();
-
-        foreach (var vertex in order)
-        {
-            if (seen.Add(vertex))
-            {
-                tour.Add(vertex);
-            }
-        }
-
-        return TourCost(tour, distances);
+        Euler(graph, 0, order);
+        return TourCost([.. order.Distinct()], distances);
     }
 
     private static (List<int>[] Adjacency, int[] Degree) BuildMst(double[][] distances)
@@ -570,7 +553,7 @@ public static class TravelingSalesmanApproximation
         return (adjacency, degree);
     }
 
-    private static void Euler(List<int>[] graph, int vertex, List<int> order, bool[] used)
+    private static void Euler(List<int>[] graph, int vertex, List<int> order)
     {
         while (graph[vertex].Count > 0)
         {
@@ -583,7 +566,7 @@ public static class TravelingSalesmanApproximation
                 graph[target].RemoveAt(reverse);
             }
 
-            Euler(graph, target, order, used);
+            Euler(graph, target, order);
         }
 
         order.Add(vertex);
@@ -621,23 +604,43 @@ public static class TravelingSalesmanApproximation
         return cost;
     }
 
-    private static double MinimumPerfectMatching(List<int> odd, double[][] distances)
+    // By the set of vertices still to be matched: the first of them is matched with each of the others in turn. The table
+    // has 2^count entries, which is for the few vertices of odd degree of a small instance.
+    private static List<(int First, int Second)> MinimumPerfectMatching(List<int> odd, double[][] distances)
     {
-        if (odd.Count == 0)
+        var costs = new double[1 << odd.Count];
+        var partners = new int[1 << odd.Count];
+
+        for (var set = 1; set < costs.Length; set++)
         {
-            return 0.0;
+            costs[set] = double.PositiveInfinity;
+            var first = System.Numerics.BitOperations.TrailingZeroCount(set);
+
+            for (var second = first + 1; second < odd.Count; second++)
+            {
+                if ((set & (1 << second)) == 0)
+                {
+                    continue;
+                }
+
+                var cost = costs[set & ~(1 << first) & ~(1 << second)] + distances[odd[first]][odd[second]];
+
+                if (cost < costs[set])
+                {
+                    (costs[set], partners[set]) = (cost, second);
+                }
+            }
         }
 
-        var first = odd[0];
-        var best = double.PositiveInfinity;
+        var pairs = new List<(int First, int Second)>();
 
-        for (var index = 1; index < odd.Count; index++)
+        for (var set = costs.Length - 1; set > 0;)
         {
-            var second = odd[index];
-            var remaining = odd.Where((_, position) => position != 0 && position != index).ToList();
-            best = Math.Min(best, distances[first][second] + MinimumPerfectMatching(remaining, distances));
+            var first = System.Numerics.BitOperations.TrailingZeroCount(set);
+            pairs.Add((odd[first], odd[partners[set]]));
+            set &= ~(1 << first) & ~(1 << partners[set]);
         }
 
-        return best;
+        return pairs;
     }
 }

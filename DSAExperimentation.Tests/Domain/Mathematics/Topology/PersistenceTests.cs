@@ -80,4 +80,52 @@ public sealed class PersistenceTests
             && Math.Abs(interval.Birth - birth) < 1e-9
             && interval.Death is null);
     }
+
+    // An edge from a point to itself has the boundary p − p = 0, so it closes a loop and joins nothing.
+    [Fact]
+    public void Loops_AtOnePointHaveNoBoundary()
+    {
+        var circle = new FilteredComplex();
+        circle.AddCell(0, 0);
+        circle.AddCell(1, 1, (0, 1), (0, -1));
+
+        Assert.Equal(
+            [new PersistenceInterval(0, 0, null), new PersistenceInterval(1, 1, null)],
+            PersistenceEngine.Compute<ModuloThree>(circle));
+
+        circle.AddCell(1, 2, (0, 1), (0, -1));
+        Assert.Equal(
+            [new PersistenceInterval(0, 0, null), new PersistenceInterval(1, 1, null), new PersistenceInterval(1, 2, null)],
+            PersistenceEngine.Compute<ModuloThree>(circle));
+    }
+
+    // A matching without closed paths leaves at least as many cells of each dimension as there is homology in it.
+    [Fact]
+    public void DiscreteMorse_KeepsTheInequalitiesOfMorse()
+    {
+        int[][] projectivePlane =
+            [[0, 1, 2], [0, 2, 3], [0, 3, 4], [0, 4, 5], [0, 1, 5], [1, 2, 4], [2, 4, 5], [2, 3, 5], [1, 3, 5], [1, 3, 4]];
+        FiniteSimplicialComplex[] complexes =
+        [
+            FiniteSimplicialComplex.FromMaximalFaces([[0, 1], [1, 2], [0, 2]]),
+            FiniteSimplicialComplex.FromMaximalFaces([[0, 1, 2], [0, 1, 3], [0, 2, 3], [1, 2, 3]]),
+            FiniteSimplicialComplex.FromMaximalFaces(projectivePlane),
+        ];
+
+        foreach (var complex in complexes)
+        {
+            var matching = DiscreteMorse.GreedyMatching(complex);
+            var critical = DiscreteMorse.CriticalCells(complex, matching);
+            var betti = SimplicialHomology.BettiNumbers<ModuloTwo>(complex);
+            var counts = betti.Select((_, dimension) => critical.Count(cell => complex.Faces[cell].Length == dimension + 1)).ToArray();
+
+            Assert.True(DiscreteMorse.IsAcyclic(complex, matching));
+            Assert.All(counts.Zip(betti), pair => Assert.True(pair.First >= pair.Second));
+            Assert.Equal(
+                betti.Select((count, dimension) => dimension % 2 == 0 ? count : -count).Sum(),
+                counts.Select((count, dimension) => dimension % 2 == 0 ? count : -count).Sum());
+        }
+
+        Assert.Equal(2, DiscreteMorse.CriticalCells(complexes[0], DiscreteMorse.GreedyMatching(complexes[0])).Count);
+    }
 }

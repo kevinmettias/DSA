@@ -133,4 +133,32 @@ public sealed class StandingWavesTests
         Assert.Equal(expected.Length, actual.Length);
         Assert.All(expected.Zip(actual), pair => Assert.Equal(pair.First, pair.Second, 1e-9));
     }
+
+    // Lamé: the lowest wave of an equilateral triangle of side 1 has the wavenumber 4π/√3. In a grid of small triangles it
+    // is N·√(16/3)·sin(π/N) with N steps to a side, which tends to that.
+    [Theory]
+    [InlineData(6)]
+    [InlineData(12)]
+    public void ATriangularDrum_HasTheWavenumberOfLame(int steps)
+    {
+        (int, int)[] inside =
+            [.. from first in Enumerable.Range(1, steps - 1) from second in Enumerable.Range(1, steps - 1) where first + second < steps select (first, second)];
+        var wavenumbers = StandingWaves.Wavenumbers(inside, AroundATriangleCorner, 1.0 / steps, dimensions: 2);
+
+        Assert.Equal(steps * Math.Sqrt(16.0 / 3.0) * Math.Sin(Math.PI / steps), wavenumbers[0], 1e-9);
+        Assert.Equal(4.0 * Math.PI / Math.Sqrt(3.0), wavenumbers[0], 12.0 / (steps * steps));
+    }
+
+    [Fact]
+    public void ANumberOfDimensions_ChangesNothingInAGridOfSquares()
+    {
+        var region = Rectangle(4, 3);
+
+        AssertClose(
+            StandingWaves.Wavenumbers(region, InThePlane, 0.5), StandingWaves.Wavenumbers(region, InThePlane, 0.5, dimensions: 2));
+        Assert.Throws<ArgumentException>(() => StandingWaves.Wavenumbers([0, 1], point => Enumerable.Range(5, point + 1), 1.0));
+    }
+
+    private static IEnumerable<(int, int)> AroundATriangleCorner((int First, int Second) point) =>
+        [.. InThePlane(point), (point.First + 1, point.Second - 1), (point.First - 1, point.Second + 1)];
 }

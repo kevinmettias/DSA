@@ -38,4 +38,18 @@ public sealed class ManifoldLieGroupTests
             }
         }
     }
+
+    // A small matrix is as invertible as a large one: only the size of the determinant against its terms says otherwise.
+    [Fact]
+    public void Gl2RealLieGroup_InvertsSmallMatricesAndRefusesSingularOnes()
+    {
+        var group = new Gl2RealLieGroup();
+        var inverse = group.Inverse(new Matrix2(1e-7, 0.0, 0.0, 1e-7));
+
+        Assert.Equal(1e7, inverse.A, 1e-6);
+        Assert.Equal(1e7, inverse.D, 1e-6);
+        Assert.Throws<InvalidOperationException>(() => group.Inverse(new Matrix2(1.0, 2.0, 2.0, 4.0)));
+        Assert.Throws<InvalidOperationException>(() => group.Inverse(new Matrix2(0.1e9, 0.3e9, 0.3e9, 0.9e9)));
+        Assert.Throws<InvalidOperationException>(() => group.Inverse(new Matrix2(0.0, 0.0, 0.0, 0.0)));
+    }
 }

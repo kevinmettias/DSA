@@ -146,6 +146,8 @@ public static class ListUpdateAlgorithms
         return cost;
     }
 
+    // The costs are those of Sleator and Tarjan: an access costs the place of the item, after it the item may move forward
+    // to any place for nothing, or stay, and every other exchange of two neighbors costs 1.
     /// <summary>Exact offline list-update optimum by DP over list permutations.</summary>
     /// <param name="initial">The initial list.</param>
     /// <param name="requests">The request sequence.</param>
@@ -160,42 +162,35 @@ public static class ListUpdateAlgorithms
             index[Key(permutations[position])] = position;
         }
 
-        var dp = Enumerable.Repeat(int.MaxValue, permutations.Count).ToArray();
-        dp[index[Key(initial.ToArray())]] = 0;
+        var exchanges = permutations.Select(from => permutations.Select(to => Distance(from, to)).ToArray()).ToArray();
+        var best = exchanges[index[Key(initial.ToArray())]];
 
         foreach (var request in requests)
         {
-            var next = Enumerable.Repeat(int.MaxValue, permutations.Count).ToArray();
+            // best[state] is the least cost of standing in a list before this access, paid exchanges included.
+            var after = Enumerable.Repeat(int.MaxValue, permutations.Count).ToArray();
 
             for (var state = 0; state < permutations.Count; state++)
             {
-                if (dp[state] == int.MaxValue)
-                {
-                    continue;
-                }
+                var list = permutations[state];
+                var access = Array.IndexOf(list, request);
 
-                for (var before = 0; before < permutations.Count; before++)
+                for (var place = 0; place <= access; place++)
                 {
-                    var access = Array.IndexOf(permutations[before], request);
-                    var updated = MoveToFront(permutations[before], request);
-                    var target = index[Key(updated)];
-                    var candidate = dp[state] + Distance(permutations[state], permutations[before]) + access + 1;
-                    next[target] = Math.Min(next[target], candidate);
+                    var target = index[Key(MoveForward(list, access, place))];
+                    after[target] = Math.Min(after[target], best[state] + access + 1);
                 }
             }
 
-            dp = next;
+            best = [.. permutations.Select((_, to) =>
+                after.Select((cost, from) => cost == int.MaxValue ? cost : cost + exchanges[from][to]).Min())];
         }
 
-        return dp.Min();
+        return best.Min();
     }
 
-    private static int[] MoveToFront(int[] list, int item)
-    {
-        var result = new List<int> { item };
-        result.AddRange(list.Where(value => value != item));
-        return [.. result];
-    }
+    private static int[] MoveForward(int[] list, int from, int to) =>
+        [.. list[..to], list[from], .. list[to..from], .. list[(from + 1)..]];
 
     private static int Distance(int[] from, int[] to)
     {
@@ -312,6 +307,8 @@ public static class SkiRental
 /// <summary>Double coverage and exact work-function k-server on a line.</summary>
 public static class LineKServers
 {
+    // A request beyond both servers is served by the nearer one alone. Between them both set out towards it at the same
+    // speed until one arrives.
     /// <summary>Double coverage for two servers on an integer line.</summary>
     /// <param name="initial">The two initial positions, sorted.</param>
     /// <param name="requests">The request positions.</param>
@@ -326,35 +323,20 @@ public static class LineKServers
         {
             if (request <= first)
             {
-                var distance = first - request;
-                cost += 2 * distance;
+                cost += first - request;
                 first = request;
-                second = Math.Max(request, second - distance);
             }
             else if (request >= second)
             {
-                var distance = request - second;
-                cost += 2 * distance;
+                cost += request - second;
                 second = request;
-                first = Math.Min(second, first + distance);
             }
             else
             {
-                var left = request - first;
-                var right = second - request;
-
-                if (left <= right)
-                {
-                    cost += 2 * left;
-                    first = request;
-                    second -= left;
-                }
-                else
-                {
-                    cost += 2 * right;
-                    second = request;
-                    first += right;
-                }
+                var step = Math.Min(request - first, second - request);
+                cost += 2 * step;
+                first += step;
+                second -= step;
             }
         }
 
@@ -364,9 +346,8 @@ public static class LineKServers
     /// <summary>Exact work-function offline optimum for two servers on a line.</summary>
     /// <param name="initial">The initial positions.</param>
     /// <param name="requests">The request positions.</param>
-    /// <param name="maxPosition">The inclusive maximum line position.</param>
     /// <returns>The minimum total movement.</returns>
-    public static int WorkFunctionOptimal(int[] initial, IReadOnlyList<int> requests, int maxPosition)
+    public static int WorkFunctionOptimal(int[] initial, IReadOnlyList<int> requests)
     {
         var dp = new Dictionary<(int First, int Second), int>
         {
@@ -393,9 +374,8 @@ public static class LineKServers
     /// <summary>Two-server work-function online algorithm minimizing work function plus move distance.</summary>
     /// <param name="initial">The initial server positions.</param>
     /// <param name="requests">The online request sequence.</param>
-    /// <param name="maxPosition">The inclusive maximum line position.</param>
     /// <returns>The total online movement cost.</returns>
-    public static int WorkFunctionOnline(int[] initial, IReadOnlyList<int> requests, int maxPosition)
+    public static int WorkFunctionOnline(int[] initial, IReadOnlyList<int> requests)
     {
         ArgumentNullException.ThrowIfNull(initial);
         ArgumentNullException.ThrowIfNull(requests);
@@ -467,13 +447,21 @@ public static class Secretary
 
     /// <summary>Sample-then-pick threshold strategy.</summary>
     /// <param name="values">The candidate values in arrival order.</param>
-    /// <param name="sampleSize">The initial sample size.</param>
-    /// <returns>The selected value, or zero if none selected.</returns>
+    /// <param name="sampleSize">How many candidates are only looked at.</param>
+    /// <returns>The first later value above the whole sample, or the last value, with which the rule is left if there is none.</returns>
     public static int ThresholdStrategy(IReadOnlyList<int> values, int sampleSize)
     {
+        ArgumentNullException.ThrowIfNull(values);
+        ArgumentOutOfRangeException.ThrowIfNegative(sampleSize);
+
+        if (values.Count == 0)
+        {
+            throw new ArgumentException("There is no candidate to select.", nameof(values));
+        }
+
         if (sampleSize >= values.Count)
         {
-            return values.Count == 0 ? 0 : values[^1];
+            return values[^1];
         }
 
         var threshold = values.Take(sampleSize).DefaultIfEmpty(int.MinValue).Max();

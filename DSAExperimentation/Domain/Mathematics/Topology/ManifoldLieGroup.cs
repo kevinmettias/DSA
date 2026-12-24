@@ -1,3 +1,5 @@
+using DSAExperimentation.Domain.Computing.FloatingPoint;
+
 namespace DSAExperimentation.Domain.Mathematics.Topology;
 
 /// <summary>A finite-dimensional manifold, represented by its dimension contract.</summary>
@@ -74,18 +76,19 @@ public readonly struct Gl2RealLieGroup : ILieGroup<Matrix2>
     /// <inheritdoc/>
     public Matrix2 Inverse(Matrix2 value)
     {
-        var determinant = value.Determinant;
+        // Dividing by the largest entry leaves the group element the same up to a scale, so the size of the determinant
+        // then says how far the matrix is from singular and not in which unit it was written.
+        var size = Math.Max(Math.Max(Math.Abs(value.A), Math.Abs(value.B)), Math.Max(Math.Abs(value.C), Math.Abs(value.D)));
+        var (a, b, c, d) = (value.A / size, value.B / size, value.C / size, value.D / size);
+        var determinant = (a * d) - (b * c);
 
-        if (Math.Abs(determinant) < 1e-12)
+        if (!(Math.Abs(determinant) > 4.0 * Binary64.MachineEpsilon))
         {
             throw new InvalidOperationException("A singular matrix has no inverse in GL_2(R).");
         }
 
-        return new Matrix2(
-            value.D / determinant,
-            -value.B / determinant,
-            -value.C / determinant,
-            value.A / determinant);
+        var scale = determinant * size;
+        return new Matrix2(d / scale, -b / scale, -c / scale, a / scale);
     }
 }
 
