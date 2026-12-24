@@ -19,7 +19,7 @@ you need; the generated indexes join the authored documents without replacing th
 - [ARCHITECTURE-EXAMPLES.md](ARCHITECTURE-EXAMPLES.md) — Worked examples: the worked examples linked from the active rules (920 lines).
 - [ARCHITECTURE-INVENTORY.md](ARCHITECTURE-INVENTORY.md) — Inventory: the folder and type inventories (256 lines).
 - [IMPROVEMENT-WORKLIST-REFERENCE.md](IMPROVEMENT-WORKLIST-REFERENCE.md) — Generated worklist index: active, programme and historical worklist headings (918 lines).
-- [IMPROVEMENT-WORKLIST.md](IMPROVEMENT-WORKLIST.md) — Active ledger: open work, owner queue, open programmes and recorded objectives (2975 lines).
+- [IMPROVEMENT-WORKLIST.md](IMPROVEMENT-WORKLIST.md) — Active ledger: open work, owner queue, open programmes and recorded objectives (3012 lines).
 - [IMPROVEMENT-WORKLIST-PROGRAM.md](IMPROVEMENT-WORKLIST-PROGRAM.md) — Programme records: detailed programme specifications and decision records (4491 lines).
 - [IMPROVEMENT-WORKLIST-HISTORY.md](IMPROVEMENT-WORKLIST-HISTORY.md) — History: closed phase ledgers and loop decisions (20780 lines).
 - [DSAExperimentation.Learning/Generated/README.md](DSAExperimentation.Learning/Generated/README.md) — Learning front door: concepts grouped by family and study path (115 lines).
@@ -29,7 +29,7 @@ you need; the generated indexes join the authored documents without replacing th
 - [DSAExperimentation.Learning/Generated/Specializations/README.md](DSAExperimentation.Learning/Generated/Specializations/README.md) — Specialization index: every specialization record and its implementations (34 lines).
 - [DSAExperimentation.Learning/Generated/Specializations/Matrices.md](DSAExperimentation.Learning/Generated/Specializations/Matrices.md) — Specialization matrices: representation-by-algorithm experiment matrices (210 lines).
 - [DSAExperimentation.Learning/Generated/Study/README.md](DSAExperimentation.Learning/Generated/Study/README.md) — Study views: study paths, blind lists, keys and progress (40 lines).
-- [DSAExperimentation.Learning/Generated/knowledge-model.json](DSAExperimentation.Learning/Generated/knowledge-model.json) — Machine-readable knowledge model: concepts, relationships, specializations and invariant assurances for external tools (162935 lines).
+- [DSAExperimentation.Learning/Generated/knowledge-model.json](DSAExperimentation.Learning/Generated/knowledge-model.json) — Machine-readable knowledge model: concepts, relationships, specializations and invariant assurances for external tools (162942 lines).
 
 ## Quick routes
 

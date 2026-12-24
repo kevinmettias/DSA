@@ -34,36 +34,51 @@ public sealed class CircuitTests
         }
     }
 
-    [Fact]
-    public void HighLevelSynthesis_LowersAdditionToItsDeclaredFunction()
+    private static readonly ArithmeticExpression X = new ArithmeticExpression.Variable(0);
+    private static readonly ArithmeticExpression Y = new ArithmeticExpression.Variable(1);
+    private static readonly ArithmeticExpression Z = new ArithmeticExpression.Variable(2);
+
+    public static TheoryData<ArithmeticExpression, Func<int, int, int, int>> Descriptions => new()
     {
-        var circuit = HighLevelSynthesis.LowerAddition(3);
+        { X + Y, (x, y, _) => x + y },
+        { X - Y, (x, y, _) => x - y },
+        { X * Y, (x, y, _) => x * y },
+        { (X * Y) + Z, (x, y, z) => (x * y) + z },
+        { (X - Y) * (X + Y), (x, y, _) => (x * x) - (y * y) },
+        { (Number(5) * X) - Number(3), (x, _, _) => (5 * x) - 3 },
+        { Number(-1) * Z, (_, _, z) => -z },
+        { X - X, (_, _, _) => 0 },
+        { (Number(0) * X) + Number(6), (_, _, _) => 6 },
+    };
 
-        for (var a = 0; a < 8; a++)
+    // The circuit has to compute what the description says on every input, here for all words of four bits.
+    [Theory]
+    [MemberData(nameof(Descriptions))]
+    public void HighLevelSynthesis_ComputesTheDescription(
+        ArithmeticExpression description, Func<int, int, int, int> meaning)
+    {
+        var circuit = HighLevelSynthesis.Lower(description, 4);
+
+        for (var assignment = 0; assignment < 1 << 12; assignment++)
         {
-            for (var b = 0; b < 8; b++)
-            {
-                for (var carry = 0; carry < 2; carry++)
-                {
-                    var input = new bool[7];
-                    for (var bit = 0; bit < 3; bit++)
-                    {
-                        input[bit] = ((a >> bit) & 1) != 0;
-                        input[3 + bit] = ((b >> bit) & 1) != 0;
-                    }
+            var input = Enumerable.Range(0, circuit.InputCount).Select(bit => ((assignment >> bit) & 1) != 0).ToArray();
+            var output = circuit.Evaluate(input).Select((bit, index) => bit ? 1 << index : 0).Sum();
 
-                    input[6] = carry != 0;
-                    var output = circuit.Evaluate(input);
-                    var value = (a + b + carry);
-                    for (var bit = 0; bit < 3; bit++)
-                    {
-                        Assert.Equal(((value >> bit) & 1) != 0, output[bit]);
-                    }
-
-                    Assert.Equal(value >= 8, output[3]);
-                }
-            }
+            Assert.Equal(meaning(assignment & 15, (assignment >> 4) & 15, assignment >> 8) & 15, output);
         }
+    }
+
+    // Multiplying by four only moves the wires, and the two empty places share one gate that gives zero. A product
+    // that is used twice is built once, so squaring it costs one more multiplier and not two.
+    [Fact]
+    public void HighLevelSynthesis_BuildsNoGatesItDoesNotNeed()
+    {
+        var multiplier = HighLevelSynthesis.Lower(X * Y, 6).GateCount;
+
+        Assert.Equal(1, HighLevelSynthesis.Lower(Number(4) * X, 6).GateCount);
+        Assert.InRange(HighLevelSynthesis.Lower((X * Y) * (X * Y), 6).GateCount, multiplier + 1, 2 * multiplier);
+        Assert.InRange(HighLevelSynthesis.Lower((X * Y) * (Y * X), 6).GateCount, (2 * multiplier) + 1, 3 * multiplier);
+        Assert.Throws<ArgumentException>(() => HighLevelSynthesis.Lower(Number(4), 6));
     }
 
     [Fact]
@@ -131,4 +146,6 @@ public sealed class CircuitTests
         Assert.Equal(1.0, components[1].Magnitude, 9);
         Assert.Equal(0.0, components[2].Magnitude, 9);
     }
+
+    private static ArithmeticExpression Number(long value) => new ArithmeticExpression.Constant(value);
 }

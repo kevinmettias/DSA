@@ -198,7 +198,7 @@ public static class CnfSat
     /// <param name="Assignment">A satisfying assignment when satisfiable.</param>
     /// <param name="Conflicts">The number of conflicts encountered by CDCL.</param>
     /// <param name="LearnedClauses">The number of learned clauses in CDCL.</param>
-    /// <param name="Backjumps">The number of non-chronological backjumps in CDCL.</param>
+    /// <param name="Backjumps">The number of conflicts after which CDCL undid more than one decision.</param>
     public sealed record Result(
         bool Satisfiable,
         IReadOnlyDictionary<int, bool> Assignment,
@@ -293,7 +293,9 @@ public static class CnfSat
                     var learnedIndex = _clauses.Count - 1;
                     AddWatches(learnedIndex);
                     _learnedCount++;
-                    if (backLevel < previousLevel)
+
+                    // Going back one level is what plain backtracking does. A backjump skips a decision.
+                    if (backLevel < previousLevel - 1)
                     {
                         _backjumps++;
                     }

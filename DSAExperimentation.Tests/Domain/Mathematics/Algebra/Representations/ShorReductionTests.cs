@@ -4,7 +4,55 @@ namespace DSAExperimentation.Tests.Domain.Mathematics.Algebra.Representations;
 
 public sealed class ShorReductionTests
 {
-[Fact]
-    public void ShorFactor_UsesExistingFactorization() =>
-        Assert.Equal([3L, 5L], ShorReduction.Factor(15));
+    // 7 has order 4 modulo 15, so the 256 outcomes peak at multiples of 64. A quarter and three quarters reveal the 4;
+    // zero and a half do not. 2 has order 6 modulo 21: 43/256 is near 1/6, and 85/256 is near 2/6, which reads as 1/3.
+    // 4 has order 2 modulo 15. A quarter gives the denominator 4, which is a multiple of the order and not the order.
+    [Theory]
+    [InlineData(64, 7, 15, 4)]
+    [InlineData(192, 7, 15, 4)]
+    [InlineData(0, 7, 15, null)]
+    [InlineData(128, 7, 15, null)]
+    [InlineData(64, 4, 15, 2)]
+    [InlineData(43, 2, 21, 6)]
+    [InlineData(213, 2, 21, 6)]
+    [InlineData(85, 2, 21, null)]
+    public void OneOutcome_RevealsTheOrderOrNothing(int outcome, int a, int modulus, int? expected) =>
+        Assert.Equal(expected, ShorReduction.OrderFromOutcome(outcome, 8, a, modulus));
+
+    // Half of the measurements of the order 4 succeed, so it takes two on average.
+    [Fact]
+    public void Order_IsFoundFromAFewMeasurements()
+    {
+        var runs = Enumerable.Range(0, 40).Select(seed => ShorReduction.FindOrder(7, 15, (ulong)seed)).ToArray();
+
+        Assert.All(runs, run => Assert.Equal(4, run.Order));
+        Assert.InRange(runs.Average(run => run.Measurements), 1.3, 2.9);
+    }
+
+    [Theory]
+    [InlineData(2, 21, 6)]
+    [InlineData(2, 33, 10)]
+    [InlineData(3, 35, 12)]
+    [InlineData(4, 33, 5)]
+    public void Order_MatchesRepeatedMultiplication(int a, int modulus, int expected)
+    {
+        Assert.Equal(expected, ShorReduction.FindOrder(a, modulus).Order);
+        Assert.Equal(expected, ShorsAlgorithm.FindOrder(a, modulus));
+    }
+
+    [Theory]
+    [InlineData(15, 3, 5)]
+    [InlineData(21, 3, 7)]
+    [InlineData(33, 3, 11)]
+    [InlineData(35, 5, 7)]
+    [InlineData(22, 2, 11)]
+    public void Composite_IsFactored(int composite, int first, int second) =>
+        Assert.Equal((first, second), ShorReduction.Factor(composite));
+
+    // Modulo a prime or a power of an odd prime only 1 and -1 square to 1, so no order gives a factor.
+    [Theory]
+    [InlineData(7)]
+    [InlineData(13)]
+    [InlineData(9)]
+    public void PrimeAndPrimePower_GiveNoFactor(int value) => Assert.Null(ShorReduction.Factor(value));
 }

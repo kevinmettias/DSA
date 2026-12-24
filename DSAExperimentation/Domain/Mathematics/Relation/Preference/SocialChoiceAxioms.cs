@@ -1,6 +1,6 @@
 namespace DSAExperimentation.Domain.Mathematics.Relation.Preference;
 
-/// <summary>Finite social-choice axiom witnesses (Arrow's theorem, Condorcet cycles).</summary>
+/// <summary>Checks of the axioms of Arrow's theorem on finite sets of profiles, and Condorcet cycles.</summary>
 public static class SocialChoiceAxioms
 {
     /// <summary>Checks that majority rule satisfies unanimity on every pair of alternatives.</summary>
@@ -128,4 +128,44 @@ public static class SocialChoiceAxioms
 
         return true;
     }
+
+    /// <summary>
+    /// Checks independence of irrelevant alternatives: when two profiles agree, voter by voter, on the order of two
+    /// alternatives, the rule must put those two in the same order for both.
+    /// </summary>
+    /// <param name="rule">The social welfare rule returning a full ranking.</param>
+    /// <param name="profiles">The profiles to compare, over the same voters and alternatives.</param>
+    /// <returns>True when no pair of profiles contradicts independence.</returns>
+    public static bool RespectsIndependence(
+        Func<IReadOnlyList<int[]>, int[]> rule, IReadOnlyList<IReadOnlyList<int[]>> profiles)
+    {
+        ArgumentNullException.ThrowIfNull(rule);
+        ArgumentNullException.ThrowIfNull(profiles);
+        var decisions = new Dictionary<(int First, int Second, string Supporters), bool>();
+
+        foreach (var profile in profiles)
+        {
+            var social = rule(profile);
+
+            for (var first = 0; first < social.Length; first++)
+            {
+                for (var second = first + 1; second < social.Length; second++)
+                {
+                    var supporters = string.Concat(profile.Select(ranking => Precedes(ranking, first, second) ? '1' : '0'));
+                    var decision = Precedes(social, first, second);
+
+                    if (!decisions.TryAdd((first, second, supporters), decision)
+                        && decisions[(first, second, supporters)] != decision)
+                    {
+                        return false;
+                    }
+                }
+            }
+        }
+
+        return true;
+    }
+
+    private static bool Precedes(int[] ranking, int first, int second) =>
+        Array.IndexOf(ranking, first) < Array.IndexOf(ranking, second);
 }

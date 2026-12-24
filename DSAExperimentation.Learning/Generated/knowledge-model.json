@@ -33019,6 +33019,13 @@
       "source": "declaration: generic constraint"
     },
     {
+      "from": "DSAExperimentation.Domain.Mathematics.Category.ColoringProver",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Category.IColoringProver",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
       "from": "DSAExperimentation.Domain.Mathematics.Category.ComplexityClassOrder",
       "kind": "implements",
       "to": "DSAExperimentation.Domain.Mathematics.Relation.IPartialOrder\u00601",

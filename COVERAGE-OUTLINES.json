@@ -376,7 +376,7 @@
           "id": "arithmetical_hierarchy_and_rice_witness",
           "topic": "Arithmetical hierarchy and Rice's theorem witness",
           "status": "covered",
-          "notes": "Finite arithmetical quantifier evaluation/classification and the halting-to-property Rice reduction witness are implemented and tested; general undecidability proofs are tracked under general_undecidability_proofs.",
+          "notes": "Finite arithmetical quantifier evaluation and classification, and the reduction from halting to any property that separates two programs; general undecidability proofs are tracked under general_undecidability_proofs.",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Category/QuantifierPrefix.cs"
           ],
@@ -409,7 +409,7 @@
           "id": "general_undecidability_proofs",
           "topic": "General undecidability and arithmetical-hierarchy proofs",
           "status": "witnessed",
-          "notes": "Finite diagonal halting-table and nontrivial Rice reduction witnesses are implemented and tested; general undecidability proofs over arbitrary program models remain deferred.",
+          "notes": "The diagonal of a halting table filled by running Turing machines, and the reduction from halting to any property of programs, run on given machines. Proofs about all programs remain deferred.",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Category/UndecidabilityModels.cs"
           ],
@@ -727,7 +727,7 @@
           "id": "standard_model_and_solid_state",
           "topic": "Standard model content and solid-state physics",
           "status": "witnessed",
-          "notes": "Finite particle-content, charge-anomaly, tight-binding/Ising/Chern witnesses exist; continuum QFT is not.",
+          "notes": "Particle content, the exact cancellation of the gauge anomalies of one generation, and finite tight-binding, Ising and Chern-number models exist; continuum QFT does not.",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Algebra/Representations/StandardModelContent.cs",
             "DSAExperimentation/Domain/Mathematics/Algebra/Representations/TightBinding.cs",
@@ -1658,7 +1658,7 @@
           "id": "arrow_social_choice_theorem",
           "topic": "Arrow impossibility theorem witness",
           "status": "covered",
-          "notes": "Majority-unanimity and Condorcet-cycle witnesses plus the classic profile and mechanism/Vickrey/revealed-preference facts are implemented and tested; general Arrow proof is tracked under general_arrow_social_choice_theory.",
+          "notes": "Unanimity, independence, dictatorship and the Condorcet cycle are checked on profiles, and every rule over three alternatives that satisfies unanimity and independence is searched for one to three voters: only the dictatorships never cycle. The theorem for any number of voters and alternatives is tracked under general_arrow_social_choice_theory.",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Relation/Preference/SocialChoiceAxioms.cs"
           ],
@@ -1672,7 +1672,7 @@
           "id": "general_arrow_social_choice_theory",
           "topic": "General Arrow impossibility proof and social-choice theory",
           "status": "witnessed",
-          "notes": "Finite Condorcet-cycle, unanimity, dictatorship and profile-sample axiom checks are implemented and tested; a general social-welfare-function impossibility proof remains deferred.",
+          "notes": "The search over all unanimous and independent rules covers three alternatives and up to three voters; an impossibility proof for any number of either remains deferred.",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Relation/Preference/SocialChoiceAxioms.cs"
           ],
@@ -1792,7 +1792,7 @@
           "id": "expected_utility_and_vnm",
           "topic": "Expected utility and von Neumann-Morgenstern axioms",
           "status": "covered",
-          "notes": "Finite expected-utility/vNM witnesses are implemented and tested.",
+          "notes": "Expected utility of finite lotteries, and the independence axiom checked over given lotteries.",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Measure/ExpectedUtility.cs"
           ],
@@ -2169,7 +2169,7 @@
           "id": "stability_laws",
           "topic": "Lyapunov stability and variational laws",
           "status": "witnessed",
-          "notes": "Finite Lyapunov/euler-lagrange check witnesses; general stability analysis is not.",
+          "notes": "A Lyapunov function is checked on given states of a discrete map, including that it is positive away from the equilibrium; general stability analysis is not.",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Topology/LyapunovFunction.cs",
             "DSAExperimentation/Domain/Mathematics/Topology/EulerLagrange.cs"
@@ -2400,7 +2400,7 @@
             "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/NoCloningTests.cs"
           ],
           "testSymbol": "TsirelsonBoundTests",
-          "notes": "Classical CHSH bound 2, Tsirelson bound 2√2 and a finite linearity-gap witness forbidding cloning are implemented and tested."
+          "notes": "The classical bound 2 and the quantum bound 2√2, reached by a Bell pair at the best angles and exceeded by no angles on a grid, and a finite linearity-gap witness forbidding cloning."
         },
         {
           "id": "stabilizer_codes",
@@ -2457,7 +2457,7 @@
           "id": "circuits_gates_and_qft",
           "topic": "Reversible circuit DAGs, gates, QFT and universal gate sets",
           "status": "covered",
-          "notes": "State-vector H/X/CNOT circuits, QFT, Simon distribution, Shor reduction, Clifford+T gate set, ZYZ single-qubit synthesis and finite Clifford+T word approximation are implemented and tested; multi-qubit/compilation scaling is tracked under asymptotic_quantum_compilation.",
+          "notes": "State-vector H/X/CNOT circuits, QFT, Simon distribution, Clifford+T gate set, ZYZ single-qubit synthesis and finite Clifford+T word approximation are implemented and tested; multi-qubit/compilation scaling is tracked under asymptotic_quantum_compilation.",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Algebra/Representations/GateCircuit.cs",
             "DSAExperimentation/Domain/Mathematics/Algebra/Representations/CircuitGate.cs",
@@ -2500,7 +2500,7 @@
           "id": "quantum_algorithms",
           "topic": "Deutsch-Jozsa, Simon, Grover, Shor and phase-estimation algorithms",
           "status": "witnessed",
-          "notes": "Finite state-vector implementations; Shor is a reduction to classical factorization rather than full reversible modular exponentiation.",
+          "notes": "Finite state-vector implementations. Shor's algorithm measures the order for moduli up to 63, with modular multiplication applied as a table and not as a reversible circuit.",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Algebra/Representations/StateVectorSimulation.cs",
             "DSAExperimentation/Domain/Mathematics/Algebra/Representations/SimonAlgorithm.cs",
@@ -2612,7 +2612,7 @@
           "id": "quantum_lower_bound_and_protocol_proofs",
           "topic": "Quantum lower bounds, QCMA/QMA separations and quantum interactive-proof protocols",
           "status": "witnessed",
-          "notes": "Finite one-round quantum-message verifier transcripts are implemented and tested; general QMA/QCMA completeness reductions, polynomial-method/adversary lower-bound proofs and general QIP/QIP(2) protocol constructions remain deferred.",
+          "notes": "A one-message quantum proof that tells two given states apart, with its best measurement and success probability. QMA and QCMA completeness reductions, polynomial-method and general adversary lower bounds, and general QIP protocols remain deferred.",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Category/QuantumInteractiveProof.cs"
           ],
@@ -2648,7 +2648,7 @@
             "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/AdversaryMethodTests.cs"
           ],
           "testSymbol": "AdversaryMethodTests",
-          "notes": "Finite OR adversary matrices and spectral-norm power iteration are implemented; general adversary/polynomial-method lower-bound proofs remain in quantum_lower_bound_and_protocol_proofs."
+          "notes": "The adversary bound of any function on listed inputs and any adversary matrix, with the or of n bits giving the square root of n and parity giving n. General lower-bound proofs remain in quantum_lower_bound_and_protocol_proofs."
         }
       ]
     },
@@ -3095,7 +3095,7 @@
           "id": "mind_change_and_no_free_lunch",
           "topic": "Mind-change complexity and no-free-lunch expected accuracy",
           "status": "covered",
-          "notes": "Uniform-average accuracy over all binary labelings is one half for any deterministic learner; finite mind-change accounting is tested.",
+          "notes": "Any learner is run on every labelling of a finite domain and is right on half of the untrained points; finite mind-change accounting is tested.",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Measure/NoFreeLunch.cs"
           ],

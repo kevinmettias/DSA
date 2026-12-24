@@ -1,36 +1,70 @@
 namespace DSAExperimentation.Domain.Mathematics.Measure;
 
-/// <summary>No-free-lunch expected accuracy over all binary training/held-out labelings.</summary>
+// The theorem is about the points a learner was not trained on. Averaged over every labelling of the domain, any
+// learner is right there half the time, because the labels it saw say nothing about the others. Over a smaller
+// family of labellings that fails: a learner whose guesses suit the family does better, and its opposite worse.
+/// <summary>The accuracy of a learner on the points it was not trained on, averaged over labellings.</summary>
 public static class NoFreeLunch
 {
-    /// <summary>Computes average accuracy of any deterministic learner over all labelings.</summary>
-    /// <param name="learner">A learner mapping training labels to a held-out prediction.</param>
-    /// <param name="trainingSamples">The number of training labels, at most 16.</param>
-    /// <returns>The average accuracy, exactly one half for any deterministic learner.</returns>
-    public static double ExpectedAccuracy(Func<IReadOnlyList<bool>, bool> learner, int trainingSamples)
+    private const int MaximumDomainSize = 16;
+
+    /// <summary>Averages the accuracy over every binary labelling of the domain.</summary>
+    /// <param name="learner">Predicts the label of a point from the labelled training points.</param>
+    /// <param name="trainingPoints">The points whose labels the learner sees.</param>
+    /// <param name="domainSize">The number of points in the domain, at most 16.</param>
+    /// <returns>The mean fraction of untrained points predicted correctly.</returns>
+    public static double ExpectedAccuracy(
+        Func<IReadOnlyList<(int Point, bool Label)>, int, bool> learner,
+        IReadOnlyList<int> trainingPoints,
+        int domainSize)
+    {
+        ArgumentOutOfRangeException.ThrowIfGreaterThan(domainSize, MaximumDomainSize);
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(domainSize);
+        return AccuracyOver(learner, trainingPoints, domainSize, Enumerable.Range(0, 1 << domainSize));
+    }
+
+    /// <summary>Averages the accuracy over a family of binary labellings of the domain.</summary>
+    /// <param name="learner">Predicts the label of a point from the labelled training points.</param>
+    /// <param name="trainingPoints">The points whose labels the learner sees.</param>
+    /// <param name="domainSize">The number of points in the domain, at most 16.</param>
+    /// <param name="labellings">The labellings, each with bit p set when point p is labelled true.</param>
+    /// <returns>The mean fraction of untrained points predicted correctly.</returns>
+    public static double AccuracyOver(
+        Func<IReadOnlyList<(int Point, bool Label)>, int, bool> learner,
+        IReadOnlyList<int> trainingPoints,
+        int domainSize,
+        IEnumerable<int> labellings)
     {
         ArgumentNullException.ThrowIfNull(learner);
-        if (trainingSamples < 0 || trainingSamples > 16)
+        ArgumentNullException.ThrowIfNull(trainingPoints);
+        ArgumentNullException.ThrowIfNull(labellings);
+        ArgumentOutOfRangeException.ThrowIfGreaterThan(domainSize, MaximumDomainSize);
+
+        if (trainingPoints.Any(point => point < 0 || point >= domainSize))
         {
-            throw new ArgumentOutOfRangeException(nameof(trainingSamples));
+            throw new ArgumentException("Every training point must lie in the domain.", nameof(trainingPoints));
         }
 
-        var correct = 0;
-        var total = 0;
-        for (var mask = 0; mask < (1 << trainingSamples); mask++)
-        {
-            var labels = new bool[trainingSamples];
-            for (var bit = 0; bit < trainingSamples; bit++)
-            {
-                labels[bit] = ((mask >> bit) & 1) == 1;
-            }
+        var untrained = Enumerable.Range(0, domainSize).Except(trainingPoints).ToArray();
 
-            _ = learner(labels);
-            // Over the two equally likely held-out labels, any fixed prediction is right once.
-            correct++;
-            total += 2;
+        if (untrained.Length == 0)
+        {
+            throw new ArgumentException("At least one point must be left out of training.", nameof(trainingPoints));
         }
 
-        return correct / (double)total;
+        var (correct, total) = (0L, 0L);
+
+        foreach (var labelling in labellings)
+        {
+            var sample = trainingPoints.Select(point => (Point: point, Label: LabelOf(labelling, point))).ToArray();
+            correct += untrained.Count(point => learner(sample, point) == LabelOf(labelling, point));
+            total += untrained.Length;
+        }
+
+        return total == 0
+            ? throw new ArgumentException("At least one labelling is required.", nameof(labellings))
+            : correct / (double)total;
     }
+
+    private static bool LabelOf(int labelling, int point) => ((labelling >> point) & 1) == 1;
 }

@@ -1,3 +1,4 @@
+using System.Security.Cryptography;
 using DSAExperimentation.Domain.Computing.Pseudorandom;
 using DSAExperimentation.Domain.Mathematics.Algebra.Rings;
 
@@ -167,55 +168,68 @@ public static class QuantumQueryComplexity
     }
 }
 
-/// <summary>A finite deterministic-commitment interactive proof for graph 3-colouring.</summary>
+// The prover commits to a colour for every vertex before it learns which edge the verifier will look at. A commitment
+// is a hash of the colour and a nonce, so changing the colour afterwards takes a collision in SHA-256. A graph that
+// has no 3-colouring leaves at least one bad edge in every round, and repeating rounds makes hitting one likely.
+/// <summary>The commit-and-open interactive proof that a graph can be coloured with three colours.</summary>
 public static class ColoringInteractiveProof
 {
-    private const int CommitmentModulus = 101;
-    private const int ColorFactor = 37;
-    private const int NonceFactor = 17;
+    /// <summary>The number of colours.</summary>
+    internal const int ColorCount = 3;
 
-    /// <summary>Runs the commitment-and-challenge protocol over a number of rounds.</summary>
+    // Any fixed value that separates the prover's random choices from the verifier's.
+    private const ulong ProverSeedMask = 0x9E3779B97F4A7C15;
+
+    /// <summary>Commits to a colour.</summary>
+    /// <param name="color">The colour, 0, 1 or 2.</param>
+    /// <param name="nonce">Random bytes that keep the colour from being guessed.</param>
+    /// <returns>The SHA-256 digest of the colour followed by the nonce.</returns>
+    public static byte[] Commitment(int color, ReadOnlySpan<byte> nonce)
+    {
+        ArgumentOutOfRangeException.ThrowIfNegative(color);
+        ArgumentOutOfRangeException.ThrowIfGreaterThanOrEqual(color, ColorCount);
+        return SHA256.HashData([(byte)color, .. nonce]);
+    }
+
+    /// <summary>Runs the protocol with an honest prover that holds a candidate colouring.</summary>
     /// <param name="coloring">A candidate three-colouring, one colour per vertex.</param>
     /// <param name="edges">The graph edges.</param>
     /// <param name="rounds">The number of challenge rounds.</param>
-    /// <param name="seed">The deterministic verifier/prover seed.</param>
+    /// <param name="seed">The seed of both sides' random choices.</param>
     /// <returns>True when every challenge round accepts.</returns>
-    public static bool Run(int[] coloring, IReadOnlyList<(int First, int Second)> edges, int rounds, ulong seed = 1)
+    public static bool Run(int[] coloring, IReadOnlyList<(int First, int Second)> edges, int rounds, ulong seed = 1) =>
+        Run(new ColoringProver(coloring, seed ^ ProverSeedMask), edges, rounds, seed);
+
+    /// <summary>Runs the protocol against any prover.</summary>
+    /// <param name="prover">The prover.</param>
+    /// <param name="edges">The graph edges.</param>
+    /// <param name="rounds">The number of challenge rounds.</param>
+    /// <param name="seed">The seed of the verifier's choice of edges.</param>
+    /// <returns>True when every opened pair matches its commitments and has two different colours.</returns>
+    public static bool Run(
+        IColoringProver prover, IReadOnlyList<(int First, int Second)> edges, int rounds, ulong seed = 1)
     {
-        ArgumentNullException.ThrowIfNull(coloring);
+        ArgumentNullException.ThrowIfNull(prover);
         ArgumentNullException.ThrowIfNull(edges);
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(rounds);
+
         if (edges.Count == 0)
         {
             throw new ArgumentException("The graph needs at least one edge.", nameof(edges));
         }
 
-        if (coloring.Any(color => color is < 0 or > 2))
-        {
-            throw new ArgumentException("Colours must be 0, 1 or 2.", nameof(coloring));
-        }
-
-        var mixer = new SplitMix64(seed);
+        var random = new SplitMix64(seed);
 
         for (var round = 0; round < rounds; round++)
         {
-            var permutation = PermutedColors(ref mixer);
-            var nonces = new int[coloring.Length];
-            var commitments = new int[coloring.Length];
+            var commitments = prover.Commit();
+            var (first, second) = edges[(int)(random.Next() % (ulong)edges.Count)];
+            var firstOpening = prover.Open(first);
+            var secondOpening = prover.Open(second);
 
-            for (var vertex = 0; vertex < coloring.Length; vertex++)
-            {
-                nonces[vertex] = (int)(mixer.Next() % CommitmentModulus);
-                commitments[vertex] = Commit(permutation[coloring[vertex]], nonces[vertex]);
-            }
-
-            var edge = edges[(int)(mixer.Next() % (ulong)edges.Count)];
-            var firstColor = permutation[coloring[edge.First]];
-            var secondColor = permutation[coloring[edge.Second]];
-
-            if (Commit(firstColor, nonces[edge.First]) != commitments[edge.First]
-                || Commit(secondColor, nonces[edge.Second]) != commitments[edge.Second]
-                || firstColor == secondColor)
+            if (!IsCommitted(firstOpening, commitments[first])
+                || !IsCommitted(secondOpening, commitments[second])
+                || firstOpening.Color == secondOpening.Color)
             {
                 return false;
             }
@@ -224,18 +238,7 @@ public static class ColoringInteractiveProof
         return true;
     }
 
-    private static int[] PermutedColors(ref SplitMix64 mixer)
-    {
-        var permutation = new[] { 0, 1, 2 };
-        for (var index = permutation.Length - 1; index > 0; index--)
-        {
-            var swap = (int)(mixer.Next() % (ulong)(index + 1));
-            (permutation[index], permutation[swap]) = (permutation[swap], permutation[index]);
-        }
-
-        return permutation;
-    }
-
-    private static int Commit(int color, int nonce) =>
-        ((color * ColorFactor) + (nonce * NonceFactor) + 11) % CommitmentModulus;
+    private static bool IsCommitted((int Color, byte[] Nonce) opening, byte[] commitment) =>
+        opening.Color is >= 0 and < ColorCount
+        && Commitment(opening.Color, opening.Nonce).AsSpan().SequenceEqual(commitment);
 }

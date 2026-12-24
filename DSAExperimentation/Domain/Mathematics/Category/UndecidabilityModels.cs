@@ -1,18 +1,31 @@
 namespace DSAExperimentation.Domain.Mathematics.Category;
 
-/// <summary>Finite diagonalization and reduction witnesses behind undecidability arguments.</summary>
+/// <summary>The table of which machines halt on which words, and the program that its diagonal rules out.</summary>
 public static class UndecidabilityModels
 {
-    /// <summary>Constructs the diagonal row differing from every program table row.</summary>
-    /// <param name="haltingTable">A square finite program/input table.</param>
-    /// <returns>The flipped diagonal row.</returns>
+    /// <summary>Runs every machine on every word.</summary>
+    /// <param name="machines">The machines, one per row.</param>
+    /// <param name="words">The words, one per column.</param>
+    /// <param name="stepLimit">The steps after which a run counts as not halting.</param>
+    /// <returns>Entry [i][j] says whether machine i halts on word j within the limit.</returns>
+    public static bool[][] HaltingTable(
+        IReadOnlyList<ITuringMachine> machines, IReadOnlyList<string> words, int stepLimit)
+    {
+        ArgumentNullException.ThrowIfNull(machines);
+        ArgumentNullException.ThrowIfNull(words);
+        return
+        [
+            .. machines.Select(machine =>
+                words.Select(word => TuringMachineSimulator.Run(machine, word, stepLimit).Halted).ToArray()),
+        ];
+    }
+
+    /// <summary>
+    /// The halting behaviour of the program that halts on word i exactly when machine i does not. No listed machine
+    /// behaves this way, which is why no machine can decide halting for all of them.
+    /// </summary>
+    /// <param name="haltingTable">A square halting table.</param>
+    /// <returns>Whether the diagonal program halts on each word.</returns>
     public static bool[] DiagonalRow(IReadOnlyList<bool[]> haltingTable) =>
         Diagonalization.CantorDiagonal(haltingTable);
-
-    /// <summary>Checks that a Rice semantic-property reduction is nontrivial.</summary>
-    /// <param name="propertyOnHalting">The property value when the inner program halts.</param>
-    /// <param name="propertyOnDiverging">The property value when it diverges.</param>
-    /// <returns>True when the property distinguishes the two behaviors.</returns>
-    public static bool IsNontrivialRiceReduction(bool propertyOnHalting, bool propertyOnDiverging) =>
-        new RiceReduction(propertyOnHalting, propertyOnDiverging).IsNontrivial;
 }

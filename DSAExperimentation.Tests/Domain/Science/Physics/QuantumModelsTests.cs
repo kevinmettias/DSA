@@ -23,11 +23,25 @@ public sealed class QuantumModelsTests
     {
         var ground = QuantumModels.InfiniteWellEnergy(1, 9.109e-31, 1.0e-9);
         var excited = QuantumModels.InfiniteWellEnergy(2, 9.109e-31, 1.0e-9);
-        Assert.True(ground > 0.0);
+        AssertRelative(6.0247e-20, ground);
         Assert.Equal(4.0, excited / ground, 9);
         Assert.Equal(-13.6, QuantumModels.HydrogenEnergyEv(1), 12);
         Assert.Equal(-3.4, QuantumModels.HydrogenEnergyEv(2), 12);
-        Assert.Equal(6.62607015e-34, QuantumModels.DeBroglieWavelength(1.0), 15);
-        Assert.True(QuantumModels.ThresholdFrequency(1.0) > 0.0);
+        AssertRelative(2.417989e14, QuantumModels.ThresholdFrequency(1.0));
+        AssertRelative(2 * 2.417989e14, QuantumModels.ThresholdFrequency(2.0));
     }
+
+    // An electron that crossed 100 volts has the wavelength 1.2264e-10 m (12.264 Å over the root of the voltage).
+    [Fact]
+    public void DeBroglieWavelength_MatchesElectronDiffraction()
+    {
+        var momentum = Math.Sqrt(2 * 9.1093837e-31 * 100 * 1.602176634e-19);
+
+        AssertRelative(1.2264e-10, QuantumModels.DeBroglieWavelength(momentum));
+        AssertRelative(2.4529e-10, QuantumModels.DeBroglieWavelength(momentum / 2));
+    }
+
+    // Such small and large numbers have to be compared by their ratio.
+    private static void AssertRelative(double expected, double actual) =>
+        Assert.InRange(actual / expected, 0.9999, 1.0001);
 }

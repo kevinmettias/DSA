@@ -11,6 +11,5 @@ public sealed class TuringDegreeTests
         Assert.True(TuringDegree.LessThanOrEqual(zero, zero.Jump));
         Assert.True(TuringDegree.LessThanOrEqual(zero.Jump, zero.Jump.Jump));
         Assert.False(TuringDegree.LessThanOrEqual(zero.Jump, zero));
-        Assert.Contains("undecidable", UndecidabilityTheorems.Rice, StringComparison.OrdinalIgnoreCase);
     }
 }

@@ -2,30 +2,61 @@ using DSAExperimentation.Domain.Mathematics.Topology;
 
 namespace DSAExperimentation.Domain.Mathematics.Algebra.Representations;
 
-/// <summary>General-relativity facts: Lorentzian spacetime, free fall and the contracted Bianchi law.</summary>
+/// <summary>Free fall, the Einstein equation and energy conservation for a given spacetime metric.</summary>
 public static class SpacetimeLaws
 {
-    /// <summary>The spacetime signature statement.</summary>
-    public static string Spacetime => "Spacetime is a Lorentzian pseudo-Riemannian manifold.";
+    private const double DifferenceStep = 1e-2;
 
-    /// <summary>Free fall is the geodesic equation ∇_{γ'} γ' = 0.</summary>
-    public static string FreeFall => "Free fall follows the geodesic equation ∇_{γ'} γ' = 0.";
+    /// <summary>Checks that a path satisfies the geodesic equation at a parameter: nothing but gravity acts on it.</summary>
+    /// <param name="metric">The spacetime metric.</param>
+    /// <param name="path">The coordinates of the path as a function of an affine parameter.</param>
+    /// <param name="parameter">The parameter at which to check.</param>
+    /// <returns>True when the path is in free fall there.</returns>
+    public static bool IsFreeFall(IRiemannianMetric metric, Func<double, double[]> path, double parameter)
+    {
+        ArgumentNullException.ThrowIfNull(metric);
+        ArgumentNullException.ThrowIfNull(path);
+        double[][] samples = [.. Enumerable.Range(-2, 5).Select(step => path(parameter + (step * DifferenceStep)))];
+        var coordinates = Enumerable.Range(0, metric.Dimension).ToArray();
 
-    /// <summary>The Einstein equation relates the Einstein tensor to stress-energy.</summary>
-    public static string EinsteinEquation => "G_μν = 8π G T_μν up to geometrized units.";
+        // Five-point differences, whose error is of the fourth order in the step.
+        double[] velocity = [.. coordinates.Select(index =>
+            ((8 * (samples[3][index] - samples[1][index])) - (samples[4][index] - samples[0][index]))
+            / (12 * DifferenceStep))];
+        double[] acceleration = [.. coordinates.Select(index =>
+            ((16 * (samples[1][index] + samples[3][index])) - (samples[0][index] + samples[4][index])
+                - (30 * samples[2][index]))
+            / (12 * DifferenceStep * DifferenceStep))];
 
-    /// <summary>Checks that the static sphere metric is vacuum-divergence-free in its Einstein tensor.</summary>
-    /// <param name="radius">The sphere radius.</param>
-    /// <param name="tolerance">The tolerance for ∇G.</param>
-    /// <returns>True when the contracted Bianchi divergence vanishes.</returns>
-    public static bool EinsteinTensorDivergenceVanishes(double radius, double tolerance = 1e-3) =>
-        RiemannianCurvature.IsEinsteinDivergenceFree(
-            new StaticSphereSpacetimeMetric(radius),
-            [0.0, 1.0, 0.0],
-            tolerance);
+        return RiemannianCurvature.IsGeodesic(metric, samples[2], velocity, acceleration);
+    }
 
-    /// <summary>Checks free fall in flat spacetime.</summary>
-    /// <returns>True when the Minkowski straight line is a geodesic.</returns>
-    public static bool FlatFreeFallIsStraight() =>
-        RiemannianCurvature.IsGeodesic(new MinkowskiMetric(), [0.0, 0.0, 0.0], [1.0, 0.0, 0.0], [0.0, 0.0, 0.0]);
+    /// <summary>
+    /// Solves the Einstein equation G = 8πT for the matter that a geometry needs, in units where G and c are one.
+    /// </summary>
+    /// <param name="metric">The spacetime metric, with time as coordinate zero.</param>
+    /// <param name="point">The point.</param>
+    /// <returns>The stress-energy tensor; entry [0,0] is the energy density of matter at rest.</returns>
+    public static double[,] StressEnergy(IRiemannianMetric metric, double[] point)
+    {
+        var tensor = RiemannianCurvature.EinsteinTensor(metric, point);
+
+        for (var row = 0; row < tensor.GetLength(0); row++)
+        {
+            for (var column = 0; column < tensor.GetLength(1); column++)
+            {
+                tensor[row, column] /= 8 * Math.PI;
+            }
+        }
+
+        return tensor;
+    }
+
+    /// <summary>Checks that energy and momentum are conserved: the Einstein tensor has no divergence.</summary>
+    /// <param name="metric">The spacetime metric.</param>
+    /// <param name="point">The point.</param>
+    /// <param name="tolerance">The largest accepted absolute divergence.</param>
+    /// <returns>True when the contracted Bianchi identity holds there.</returns>
+    public static bool ConservesEnergy(IRiemannianMetric metric, double[] point, double tolerance = 1e-3) =>
+        RiemannianCurvature.IsEinsteinDivergenceFree(metric, point, tolerance);
 }

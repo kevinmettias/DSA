@@ -1,77 +1,80 @@
 namespace DSAExperimentation.Domain.Mathematics.Algebra.Representations;
 
-/// <summary>Finite Heisenberg Lie-algebra commutator and uncertainty-bound witnesses.</summary>
+// Position X, momentum P and a central element Z, with [X,P] = Z and every other bracket of them zero. Quantum
+// mechanics is a representation in which Z acts as the number iħ.
+/// <summary>The Heisenberg Lie algebra on the basis X, P, Z, and the Lie laws for a table of structure constants.</summary>
 public static class HeisenbergLieAlgebra
 {
-    /// <summary>Commutators of the basis X=0, P=1, I=2 with [X,P] = iħ I.</summary>
-    /// <param name="first">First basis index.</param>
-    /// <param name="second">Second basis index.</param>
-    /// <param name="hbar">The reduced Planck constant ħ.</param>
-    /// <returns>The complex coefficient of the identity in [first, second].</returns>
-    public static (double Real, double Imaginary) Commutator(int first, int second, double hbar = 1.0)
+    /// <summary>The structure constants: entry [i][j][k] is the coefficient of basis element k in [i, j].</summary>
+    /// <returns>A new table.</returns>
+    public static long[][][] StructureConstants() =>
+    [
+        [[0, 0, 0], [0, 0, 1], [0, 0, 0]],
+        [[0, 0, -1], [0, 0, 0], [0, 0, 0]],
+        [[0, 0, 0], [0, 0, 0], [0, 0, 0]],
+    ];
+
+    /// <summary>Extends a table of structure constants to a bracket of any two elements.</summary>
+    /// <param name="constants">The structure constants.</param>
+    /// <param name="left">The coefficients of the first element.</param>
+    /// <param name="right">The coefficients of the second element.</param>
+    /// <returns>The coefficients of [left, right].</returns>
+    public static long[] Bracket(long[][][] constants, IReadOnlyList<long> left, IReadOnlyList<long> right)
     {
-        if (first is < 0 or > 2 || second is < 0 or > 2)
-        {
-            throw new ArgumentOutOfRangeException(nameof(first));
-        }
+        ArgumentNullException.ThrowIfNull(constants);
+        ArgumentNullException.ThrowIfNull(left);
+        ArgumentNullException.ThrowIfNull(right);
+        var result = new long[constants.Length];
 
-        if (first == 0 && second == 1)
+        for (var first = 0; first < constants.Length; first++)
         {
-            return (0, hbar);
-        }
-
-        if (first == 1 && second == 0)
-        {
-            return (0, -hbar);
-        }
-
-        return (0, 0);
-    }
-
-    /// <summary>Checks antisymmetry and the Jacobi identity on the basis.</summary>
-    /// <param name="hbar">The reduced Planck constant ħ.</param>
-    /// <returns>True when the bracket is anti-symmetric and satisfies Jacobi.</returns>
-    public static bool SatisfiesLieAxioms(double hbar = 1.0)
-    {
-        for (var first = 0; first < 3; first++)
-        {
-            for (var second = 0; second < 3; second++)
+            for (var second = 0; second < constants.Length; second++)
             {
-                var forward = Commutator(first, second, hbar);
-                var backward = Commutator(second, first, hbar);
-                if (Math.Abs(forward.Real + backward.Real) > 1e-12
-                    || Math.Abs(forward.Imaginary + backward.Imaginary) > 1e-12)
+                for (var target = 0; target < constants.Length; target++)
                 {
-                    return false;
+                    result[target] += left[first] * right[second] * constants[first][second][target];
                 }
             }
         }
 
-        for (var first = 0; first < 3; first++)
-        {
-            for (var second = 0; second < 3; second++)
-            {
-                for (var third = 0; third < 3; third++)
-                {
-                    // The commutator lies in the central span{I}; nested brackets therefore
-                    // vanish and the Jacobi sum is zero, but check the centrality explicitly.
-                    var firstTerm = Multiply(Commutator(second, third, hbar), Commutator(first, 2, hbar));
-                    var secondTerm = Multiply(Commutator(third, first, hbar), Commutator(second, 2, hbar));
-                    var thirdTerm = Multiply(Commutator(first, second, hbar), Commutator(third, 2, hbar));
-                    if (Math.Abs(firstTerm.Real + secondTerm.Real + thirdTerm.Real) > 1e-12
-                        || Math.Abs(firstTerm.Imaginary + secondTerm.Imaginary + thirdTerm.Imaginary) > 1e-12)
-                    {
-                        return false;
-                    }
-                }
-            }
-        }
-
-        return true;
+        return result;
     }
 
-    private static (double Real, double Imaginary) Multiply(
-        (double Real, double Imaginary) left, (double Real, double Imaginary) right) =>
-        ((left.Real * right.Real) - (left.Imaginary * right.Imaginary),
-            (left.Real * right.Imaginary) + (left.Imaginary * right.Real));
+    /// <summary>Checks that a table is antisymmetric and satisfies [x,[y,z]] + [y,[z,x]] + [z,[x,y]] = 0.</summary>
+    /// <param name="constants">The structure constants.</param>
+    /// <returns>True when they define a Lie algebra.</returns>
+    public static bool SatisfiesLieAxioms(long[][][] constants)
+    {
+        ArgumentNullException.ThrowIfNull(constants);
+        long[][] basis =
+            [.. constants.Select((_, index) => constants.Select((_, other) => other == index ? 1L : 0L).ToArray())];
+
+        // The bracket is linear in each argument, so both laws hold everywhere when they hold on the basis.
+        return basis.All(first => basis.All(second =>
+            Sum(Of(first, second), Of(second, first)).All(entry => entry == 0)
+            && basis.All(third => Sum(
+                Of(first, Of(second, third)),
+                Of(second, Of(third, first)),
+                Of(third, Of(first, second))).All(entry => entry == 0))));
+
+        long[] Of(long[] left, long[] right) => Bracket(constants, left, right);
+
+        static long[] Sum(params long[][] terms) =>
+            [.. terms[0].Select((_, index) => terms.Sum(term => term[index]))];
+    }
+
+    /// <summary>Represents xX + pP + zZ as a strictly upper triangular matrix, where the bracket is the commutator.</summary>
+    /// <param name="element">The coefficients x, p and z.</param>
+    /// <returns>The rows of the 3×3 matrix.</returns>
+    public static long[][] Matrix(IReadOnlyList<long> element)
+    {
+        ArgumentNullException.ThrowIfNull(element);
+
+        if (element.Count != 3)
+        {
+            throw new ArgumentException("An element has three coefficients.", nameof(element));
+        }
+
+        return [[0, element[0], element[2]], [0, 0, element[1]], [0, 0, 0]];
+    }
 }

@@ -2,7 +2,7 @@ using DSAExperimentation.Domain.Mathematics.Category;
 
 namespace DSAExperimentation.Tests.Domain.Mathematics.Category;
 
-// The pumping property and formal-language decidability facts.
+// The pumping property of formal languages.
 public sealed class FormalLanguageFactsTests
 {
     [Fact]
@@ -24,8 +24,6 @@ public sealed class FormalLanguageFactsTests
 
         Assert.True(FormalLanguageFacts.IsPumpable(ContainsA, "aa", 2));
         Assert.False(FormalLanguageFacts.IsPumpable(EqualAsAndBs, "aabb", 2));
-        Assert.NotEmpty(FormalLanguageFacts.Decidability.RegularEquivalence);
-        Assert.NotEmpty(FormalLanguageFacts.Decidability.ContextFreeEquivalence);
     }
 
     // Two letters or more is a regular language, and 2 is too short a pumping length for it: whichever part of

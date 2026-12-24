@@ -33,13 +33,18 @@ public static class HuckelCycle
             .Order()];
     }
 
-    /// <summary>Checks the Hückel 4n+2 closed-shell aromatic electron count for a ring.</summary>
-    /// <param name="ringSize">The number of conjugated ring atoms.</param>
-    /// <returns>True when the ring has 4n+2 pi electrons.</returns>
-    public static bool IsAromatic(int ringSize)
+    // The lowest orbital of a ring stands alone and the ones above it come in pairs of equal energy, so 2, 6, 10, ...
+    // electrons fill whole levels. The electrons count, not the atoms: an ion has more or fewer of them than atoms.
+    /// <summary>Checks Hückel's rule: a planar conjugated ring is aromatic with 4n+2 pi electrons.</summary>
+    /// <param name="atomCount">The number of conjugated ring atoms, at least three.</param>
+    /// <param name="electronCount">The number of pi electrons.</param>
+    /// <returns>True when there are 4n+2 electrons and they leave some orbital empty.</returns>
+    public static bool IsAromatic(int atomCount, int electronCount)
     {
-        ArgumentOutOfRangeException.ThrowIfLessThan(ringSize, 3);
-        return ringSize % 4 == 2;
+        ArgumentOutOfRangeException.ThrowIfLessThan(atomCount, 3);
+        ArgumentOutOfRangeException.ThrowIfNegative(electronCount);
+        ArgumentOutOfRangeException.ThrowIfGreaterThan(electronCount, 2 * atomCount);
+        return electronCount % 4 == 2 && electronCount < 2 * atomCount;
     }
 
     /// <summary>Sums the lowest orbital energies occupied by spin-paired electrons.</summary>

@@ -2,7 +2,7 @@ using DSAExperimentation.Domain.Mathematics.Category;
 
 namespace DSAExperimentation.Tests.Domain.Mathematics.Category;
 
-// Polynomial-hierarchy inclusion order, FPT vertex cover, descriptive 3-colouring and documented laws.
+// Polynomial-hierarchy inclusion order, FPT vertex cover and descriptive 3-colouring.
 public sealed class ComplexityBridgesTests
 {
     [Fact]
@@ -41,7 +41,5 @@ public sealed class ComplexityBridgesTests
 
         Assert.True(DescriptiveColouring.IsThreeColorable(triangle));
         Assert.False(DescriptiveColouring.IsThreeColorable(clique4));
-        Assert.NotEmpty(ComplexityBridges.Fagin);
-        Assert.NotEmpty(ComplexityBridges.InteractiveAndRandomized);
     }
 }

@@ -4669,6 +4669,7 @@ DSAExperimentation.Domain.Mathematics.Category.BicategoryLaws	requires	DSAExperi
 DSAExperimentation.Domain.Mathematics.Category.CobordismVectorTqft`1	implements	DSAExperimentation.Domain.Mathematics.Category.IFunctor`4	Declared	declaration: implemented interface
 DSAExperimentation.Domain.Mathematics.Category.CobordismVectorTqft`1	implements	DSAExperimentation.Domain.Mathematics.Category.ISymmetricMonoidalFunctor`6	Declared	declaration: implemented interface
 DSAExperimentation.Domain.Mathematics.Category.CobordismVectorTqft`1	requires	DSAExperimentation.Domain.Mathematics.Algebra.Modulus.IPrimeModulus	Declared	declaration: generic constraint
+DSAExperimentation.Domain.Mathematics.Category.ColoringProver	implements	DSAExperimentation.Domain.Mathematics.Category.IColoringProver	Declared	declaration: implemented interface
 DSAExperimentation.Domain.Mathematics.Category.ComplexityClassOrder	implements	DSAExperimentation.Domain.Mathematics.Relation.IPartialOrder`1	Declared	declaration: implemented interface
 DSAExperimentation.Domain.Mathematics.Category.DefinabilityOrder	implements	DSAExperimentation.Domain.Mathematics.Relation.IPartialOrder`1	Declared	declaration: implemented interface
 DSAExperimentation.Domain.Mathematics.Category.EnrichedCategoryLaws	requires	DSAExperimentation.Domain.Mathematics.Category.IEnrichedCategory`4	Declared	declaration: generic constraint

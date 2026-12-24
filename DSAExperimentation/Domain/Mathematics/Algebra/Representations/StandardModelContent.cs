@@ -1,13 +1,13 @@
 namespace DSAExperimentation.Domain.Mathematics.Algebra.Representations;
 
-/// <summary>One standard-model particle multiplet with its electric charge and colour multiplicity.</summary>
+/// <summary>One standard-model particle with its electric charge, colour multiplicity and spin.</summary>
 /// <param name="Name">The particle name.</param>
 /// <param name="ElectricCharge">The electric charge in units of e.</param>
 /// <param name="ColourMultiplicity">The number of colour states under SU(3).</param>
-/// <param name="Spin">The spin numerator in units of 1/2.</param>
-public sealed record StandardModelParticle(string Name, double ElectricCharge, int ColourMultiplicity, int Spin);
+/// <param name="TwiceSpin">Twice the spin: 1 for a fermion, 2 for a gauge boson and 0 for the Higgs.</param>
+public sealed record StandardModelParticle(string Name, double ElectricCharge, int ColourMultiplicity, int TwiceSpin);
 
-/// <summary>Finite standard-model particle content and one-generation anomaly parity.</summary>
+/// <summary>The particles of the standard model and the gauge multiplets of its first generation.</summary>
 public static class StandardModelContent
 {
     /// <summary>One generation's particle content (quarks and leptons) plus gauge bosons and Higgs.</summary>
@@ -24,16 +24,13 @@ public static class StandardModelContent
         new("Higgs", 0.0, 1, 0),
     ];
 
-    /// <summary>The sum of electric charges over one generation with colour multiplicity.</summary>
-    /// <returns>The anomaly-cancelling charge sum (zero).</returns>
-    public static double FirstGenerationChargeSum() =>
-        Particles.Take(4).Sum(particle => particle.ElectricCharge * particle.ColourMultiplicity);
-
-    /// <summary>Whether the gauge group dimensions match the fundamental representations.</summary>
-    /// <returns>True for SU(3) colour 3, SU(2) weak 2 and U(1) hypercharge 1.</returns>
-    public static bool GaugeGroupHasFundamentalDimensions() =>
-        StandardModel.GaugeGroup.Contains("SU(3)", StringComparison.Ordinal)
-        && StandardModel.GaugeGroup.Contains("SU(2)", StringComparison.Ordinal)
-        && StandardModel.GaugeGroup.Contains("U(1)", StringComparison.Ordinal)
-        && StandardModel.Irreps.Count == 3;
+    /// <summary>The left-handed multiplets of the first generation.</summary>
+    public static IReadOnlyList<FermionMultiplet> FirstGeneration { get; } =
+    [
+        new("quark doublet", 3, 2, 1),
+        new("up antiquark", -3, 1, -4),
+        new("down antiquark", -3, 1, 2),
+        new("lepton doublet", 1, 2, -3),
+        new("positron", 1, 1, 6),
+    ];
 }

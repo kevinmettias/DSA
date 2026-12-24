@@ -14,8 +14,6 @@ public sealed class QuantumComplexityTests
         Assert.True(QuantumComplexity.IsContainedIn(QuantumComplexityClass.Qma, QuantumComplexityClass.Pp));
         Assert.True(QuantumComplexity.IsContainedIn(QuantumComplexityClass.Pp, QuantumComplexityClass.Pspace));
         Assert.False(QuantumComplexity.IsContainedIn(QuantumComplexityClass.Bqp, QuantumComplexityClass.Bpp));
-        Assert.Contains("QIP = PSPACE", QuantumComplexity.Hierarchy);
-        Assert.NotEmpty(QuantumComplexity.LocalHamiltonianComplete);
     }
 
     [Fact]
@@ -38,24 +36,60 @@ public sealed class QuantumComplexityTests
         Assert.Equal(1, QmaVerifier.AcceptanceProbability(zeroZero, projectZeroZero), 12);
     }
 
+    // Orthogonal states are told apart for certain and equal ones only by guessing. For |0> and |+> the overlap squared
+    // is 1/2, so the best chance is 1/2 + √(1/2)/2.
     [Fact]
-    public void QuantumInteractiveProof_EvaluatesOneRoundTranscript()
+    public void QuantumInteractiveProof_IsAsGoodAsTheStatesAreFarApart()
     {
+        var root = 1.0 / Math.Sqrt(2);
         Complex[] zero = [Complex.One, Complex.Zero];
         Complex[] one = [Complex.Zero, Complex.One];
-        Complex[][] projectZero =
-        [
-            [Complex.One, Complex.Zero],
-            [Complex.Zero, Complex.Zero],
-        ];
+        Complex[] plus = [new(root, 0), new(root, 0)];
+        Complex[] turned = [new(root, 0), new(0, root)];
 
-        var accepted = QuantumInteractiveProof.RunOneRound(zero, projectZero);
-        var rejected = QuantumInteractiveProof.RunOneRound(one, projectZero);
+        AssertBest(1.0, zero, one);
+        AssertBest(0.5, plus, plus);
+        AssertBest(0.8535533905932737, zero, plus);
+        AssertBest(0.8535533905932737, plus, turned);
+    }
 
-        Assert.True(accepted.Accepted);
-        Assert.Equal(1, accepted.AcceptanceProbability, 12);
-        Assert.False(rejected.Accepted);
-        Assert.Equal(0, rejected.AcceptanceProbability, 12);
+    // No measurement along any of these axes beats the bound, and guessing alone gives one half.
+    [Fact]
+    public void QuantumInteractiveProof_NoOtherMeasurementDoesBetter()
+    {
+        Complex[] first = [new(0.6, 0), new(0, 0.8)];
+        Complex[] second = [new(0.8, 0), new(0.6, 0)];
+        var best = QuantumInteractiveProof.BestAcceptance(first, second);
+
+        Assert.Equal(0.5, QuantumInteractiveProof.AcceptanceProbability(
+            first, second, [[Complex.Zero, Complex.Zero], [Complex.Zero, Complex.Zero]]), 12);
+
+        for (var tilt = 0; tilt <= 40; tilt++)
+        {
+            for (var phase = 0; phase < 40; phase++)
+            {
+                var cosine = Math.Cos(tilt * Math.PI / 80);
+                var sine = Math.Sin(tilt * Math.PI / 80);
+                var turn = new Complex(Math.Cos(phase * Math.PI / 20), Math.Sin(phase * Math.PI / 20));
+                Complex[][] projector =
+                [
+                    [new(cosine * cosine, 0), cosine * sine * Complex.Conjugate(turn)],
+                    [cosine * sine * turn, new(sine * sine, 0)],
+                ];
+
+                Assert.True(QuantumInteractiveProof.AcceptanceProbability(first, second, projector) <= best + 1e-12);
+            }
+        }
+    }
+
+    private static void AssertBest(double expected, Complex[] first, Complex[] second)
+    {
+        Assert.Equal(expected, QuantumInteractiveProof.BestAcceptance(first, second), 12);
+        Assert.Equal(
+            expected,
+            QuantumInteractiveProof.AcceptanceProbability(
+                first, second, QuantumInteractiveProof.BestMeasurement(first, second)),
+            12);
     }
 
     [Fact]

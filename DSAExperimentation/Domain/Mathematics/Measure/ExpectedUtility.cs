@@ -25,9 +25,34 @@ public static class ExpectedUtility
         return total;
     }
 
-    /// <summary>The vNM theorem: rational lottery preferences maximise expected utility.</summary>
-    public const string Theorem = "A preference over lotteries satisfying the vNM axioms is expected-utility maximization.";
+    // Independence is the axiom that separates expected utility from other rankings of lotteries: mixing the same third
+    // lottery into both sides, at the same chance, may not change which side is preferred.
+    /// <summary>Checks the independence axiom of a preference on every triple of the listed lotteries.</summary>
+    /// <param name="prefers">Whether the first lottery is at least as good as the second.</param>
+    /// <param name="lotteries">Lotteries over the same outcomes, each a list of probabilities.</param>
+    /// <param name="weight">The chance, strictly between zero and one, of the lottery that is compared.</param>
+    /// <returns>True when no mixture reverses a preference.</returns>
+    public static bool SatisfiesIndependence(
+        Func<IReadOnlyList<double>, IReadOnlyList<double>, bool> prefers,
+        IReadOnlyList<IReadOnlyList<double>> lotteries,
+        double weight)
+    {
+        ArgumentNullException.ThrowIfNull(prefers);
+        ArgumentNullException.ThrowIfNull(lotteries);
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(weight);
+        ArgumentOutOfRangeException.ThrowIfGreaterThanOrEqual(weight, 1.0);
 
-    /// <summary>Prospect theory and the Allais/Ellsberg paradoxes are behavioral counterexamples.</summary>
-    public const string ProspectTheory = "Expected utility fails descriptively (Allais and Ellsberg paradoxes).";
+        return lotteries.All(first => lotteries.All(second => lotteries.All(third =>
+            prefers(first, second) == prefers(Mix(first, third, weight), Mix(second, third, weight)))));
+    }
+
+    private static double[] Mix(IReadOnlyList<double> lottery, IReadOnlyList<double> other, double weight)
+    {
+        if (lottery.Count != other.Count)
+        {
+            throw new ArgumentException("The lotteries must share their outcomes.", nameof(other));
+        }
+
+        return [.. lottery.Zip(other, (left, right) => (weight * left) + ((1 - weight) * right))];
+    }
 }

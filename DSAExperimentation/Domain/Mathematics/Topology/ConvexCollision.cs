@@ -3,8 +3,8 @@ using DSAExperimentation.DataStructures.Associative.Spatial;
 namespace DSAExperimentation.Domain.Mathematics.Topology;
 
 // W16 convex collision geometry over ISupportShape: GJK closest-distance descent on the
-// Minkowski difference, EPA penetration refinement from an inscribed polygon, MPR agreement
-// surface, and sweep-and-prune broad-phase box overlap detection.
+// Minkowski difference, EPA penetration refinement from an inscribed polygon, MPR portal refinement
+// along a ray, and sweep-and-prune broad-phase box overlap detection.
 /// <summary>GJK distance and intersection over support-function convex shapes.</summary>
 public static class Gjk
 {
@@ -287,244 +287,107 @@ public static class Epa
     }
 }
 
-/// <summary>MPR portal refinement with its own support-space closest and portal expansion.</summary>
+// Walk from a point inside the Minkowski difference through the origin. A portal is a segment between two points of the
+// difference that the walk crosses. The farthest point beyond the portal replaces one of its ends, so the portal moves
+// out until it lies on the boundary, where the walk leaves. If the origin is ever beyond the farthest point, it is
+// outside and the shapes are apart. The side found this way is where the walk leaves, which need not be the side
+// nearest the origin: moving the shapes apart along it always works, but EPA may find a shorter way.
+/// <summary>Minkowski portal refinement: overlap and a contact from a few support points.</summary>
 public static class Mpr
 {
-    private const double Tolerance = 1e-9;
+    private const double Tolerance = 1e-12;
+    private const int MaximumIterations = 128;
 
-    /// <summary>Computes the separation distance by MPR support-space closest search.</summary>
+    /// <summary>Says whether two convex shapes intersect.</summary>
     /// <param name="first">The first shape.</param>
     /// <param name="second">The second shape.</param>
-    /// <returns>The distance.</returns>
-    public static double Distance(ISupportShape first, ISupportShape second)
-    {
-        var closest = Closest(first, second);
-        return Math.Sqrt(closest.DistanceSquared);
-    }
+    /// <returns>True when they share a point.</returns>
+    public static bool Intersects(ISupportShape first, ISupportShape second) => RefinePortal(first, second) is not null;
 
-    /// <summary>Computes portal penetration and contact information.</summary>
+    /// <summary>Computes how far to move the shapes apart along the portal's normal.</summary>
     /// <param name="first">The first shape.</param>
     /// <param name="second">The second shape.</param>
-    /// <returns>The contact information.</returns>
-    public static ContactInfo ComputeContact(ISupportShape first, ISupportShape second)
-    {
-        ArgumentNullException.ThrowIfNull(first);
-        ArgumentNullException.ThrowIfNull(second);
-        var closest = Closest(first, second);
-        if (closest.DistanceSquared > 1e-12)
-        {
-            return new ContactInfo(0.0, (0, 0), (0, 0), (0, 0));
-        }
-
-        // Portal-normal refinement: the penetration depth is the minimum support
-        // distance h(n) over outward portal normals n on the unit circle. Sample the
-        // circle to bracket the best portal normal, then refine with golden-section search.
-        const int sampleCount = 720;
-        var step = 2.0 * Math.PI / sampleCount;
-        var bestAngle = 0.0;
-        var bestValue = double.PositiveInfinity;
-        for (var sample = 0; sample < sampleCount; sample++)
-        {
-            var angle = sample * step;
-            var value = SupportDistance(first, second, angle);
-            if (value < bestValue)
-            {
-                bestValue = value;
-                bestAngle = angle;
-            }
-        }
-
-        var left = bestAngle - step;
-        var right = bestAngle + step;
-        const double golden = 0.6180339887498949;
-        for (var iteration = 0; iteration < 64; iteration++)
-        {
-            var firstProbe = right - (golden * (right - left));
-            var secondProbe = left + (golden * (right - left));
-            if (SupportDistance(first, second, firstProbe)
-                < SupportDistance(first, second, secondProbe))
-            {
-                right = secondProbe;
-            }
-            else
-            {
-                left = firstProbe;
-            }
-        }
-
-        var refinedAngle = (left + right) / 2.0;
-        var normal = (X: Math.Cos(refinedAngle), Y: Math.Sin(refinedAngle));
-        var depth = Math.Max(0.0, SupportDistance(first, second, refinedAngle));
-        return new ContactInfo(
-            depth,
-            normal,
-            first.Support(normal.X, normal.Y),
-            second.Support(-normal.X, -normal.Y));
-    }
-
-    private static double SupportDistance(ISupportShape first, ISupportShape second, double angle)
-    {
-        var normal = (X: Math.Cos(angle), Y: Math.Sin(angle));
-        var support = MinkowskiSupport(first, second, normal.X, normal.Y);
-        return (support.X * normal.X) + (support.Y * normal.Y);
-    }
-
-    /// <summary>Computes portal penetration depth.</summary>
-    /// <param name="first">The first shape.</param>
-    /// <param name="second">The second shape.</param>
-    /// <returns>The penetration depth.</returns>
+    /// <returns>A depth no less than the least penetration depth, or 0 when disjoint.</returns>
     public static double PenetrationDepth(ISupportShape first, ISupportShape second) =>
         ComputeContact(first, second).Depth;
 
-    private static (double DistanceSquared, List<(double X, double Y)> Simplex) Closest(
-        ISupportShape first, ISupportShape second)
+    /// <summary>Computes the contact at the portal.</summary>
+    /// <param name="first">The first shape.</param>
+    /// <param name="second">The second shape.</param>
+    /// <returns>The contact information, with depth 0 and no normal when disjoint.</returns>
+    public static ContactInfo ComputeContact(ISupportShape first, ISupportShape second) =>
+        RefinePortal(first, second) is var (depth, normal)
+            ? new ContactInfo(
+                depth, normal, first.Support(normal.X, normal.Y), second.Support(-normal.X, -normal.Y))
+            : new ContactInfo(0.0, (0, 0), (0, 0), (0, 0));
+
+    private static (double Depth, (double X, double Y) Normal)? RefinePortal(ISupportShape first, ISupportShape second)
     {
         ArgumentNullException.ThrowIfNull(first);
         ArgumentNullException.ThrowIfNull(second);
-        var simplex = new List<(double X, double Y)>();
-        var closest = MinkowskiSupport(first, second, 1.0, 0.0);
-        simplex.Add(closest);
-        var nearest = closest;
+        var interior = InteriorPoint(first, second);
+        var ray = Unit(-interior.X, -interior.Y) ?? (1.0, 0.0);
+        var ahead = Gjk.MinkowskiSupport(first, second, ray.X, ray.Y);
 
-        for (var iteration = 0; iteration < 64; iteration++)
+        if (Dot(ahead, ray) < 0)
         {
-            var dx = -nearest.X;
-            var dy = -nearest.Y;
-            var length = Math.Sqrt((dx * dx) + (dy * dy));
-            if (length <= Tolerance)
+            return null;
+        }
+
+        // The other end of the portal has to be on the other side of the ray.
+        var aheadIsLeft = SideOfRay(ahead) > 0;
+        var aside = aheadIsLeft
+            ? Gjk.MinkowskiSupport(first, second, ray.Y, -ray.X)
+            : Gjk.MinkowskiSupport(first, second, -ray.Y, ray.X);
+        var (right, left) = aheadIsLeft ? (aside, ahead) : (ahead, aside);
+        var portal = (Depth: 0.0, Normal: ray);
+
+        for (var iteration = 0; iteration < MaximumIterations; iteration++)
+        {
+            // Without a portal the difference is flat and lies along the ray, so it has no depth across it.
+            var normal = Unit(left.Y - right.Y, right.X - left.X) ?? (-ray.Y, ray.X);
+            var support = Gjk.MinkowskiSupport(first, second, normal.X, normal.Y);
+            portal = (Dot(support, normal), normal);
+
+            if (portal.Depth < 0)
             {
-                return (0.0, simplex);
+                return null;
             }
 
-            var support = MinkowskiSupport(first, second, dx / length, dy / length);
-            var progress = ((support.X - nearest.X) * dx) + ((support.Y - nearest.Y) * dy);
-            if (progress <= Tolerance * Math.Max(1.0, length))
+            if (portal.Depth - Dot(right, normal) <= Tolerance)
             {
                 break;
             }
 
-            simplex.Add(support);
-            (nearest, simplex) = NearestToOrigin(simplex);
-            if ((nearest.X * nearest.X) + (nearest.Y * nearest.Y) <= 1e-12)
-            {
-                return (0.0, simplex);
-            }
+            (right, left) = SideOfRay(support) > 0 ? (right, support) : (support, left);
         }
 
-        return ((nearest.X * nearest.X) + (nearest.Y * nearest.Y), simplex);
+        return portal;
+
+        double SideOfRay((double X, double Y) point) =>
+            (ray.X * (point.Y - interior.Y)) - (ray.Y * (point.X - interior.X));
     }
 
-    private static ((double X, double Y) Nearest, List<(double X, double Y)> Simplex) NearestToOrigin(
-        List<(double X, double Y)> points)
+    // The mean of the ends of the difference along a line and of its farthest points on both sides of that line. One of
+    // the latter is off the line unless the difference is flat, so the mean is not on the boundary.
+    private static (double X, double Y) InteriorPoint(ISupportShape first, ISupportShape second)
     {
-        if (points.Count == 1)
-        {
-            return (points[0], [points[0]]);
-        }
-
-        if (points.Count == 2)
-        {
-            return SegmentNearest(points[0], points[1]);
-        }
-
-        var (a, b, c) = (points[0], points[1], points[2]);
-        if (ContainsOrigin(a, b, c))
-        {
-            return ((0, 0), [a, b, c]);
-        }
-
-        var best = SegmentNearest(a, b);
-        var bestDistance = (best.Nearest.X * best.Nearest.X) + (best.Nearest.Y * best.Nearest.Y);
-        var edge = SegmentNearest(b, c);
-        var edgeDistance = (edge.Nearest.X * edge.Nearest.X) + (edge.Nearest.Y * edge.Nearest.Y);
-        if (edgeDistance < bestDistance)
-        {
-            best = edge;
-            bestDistance = edgeDistance;
-        }
-
-        edge = SegmentNearest(c, a);
-        edgeDistance = (edge.Nearest.X * edge.Nearest.X) + (edge.Nearest.Y * edge.Nearest.Y);
-        if (edgeDistance < bestDistance)
-        {
-            best = edge;
-        }
-
-        return best;
+        var right = Gjk.MinkowskiSupport(first, second, 1.0, 0.0);
+        var left = Gjk.MinkowskiSupport(first, second, -1.0, 0.0);
+        var across = Unit(left.Y - right.Y, right.X - left.X) ?? (0.0, 1.0);
+        var above = Gjk.MinkowskiSupport(first, second, across.X, across.Y);
+        var below = Gjk.MinkowskiSupport(first, second, -across.X, -across.Y);
+        return ((right.X + left.X + above.X + below.X) / 4.0, (right.Y + left.Y + above.Y + below.Y) / 4.0);
     }
 
-    private static ((double X, double Y) Nearest, List<(double X, double Y)> Simplex) SegmentNearest(
-        (double X, double Y) first, (double X, double Y) second)
+    private static (double X, double Y)? Unit(double x, double y)
     {
-        var dx = second.X - first.X;
-        var dy = second.Y - first.Y;
-        var denominator = (dx * dx) + (dy * dy);
-        if (denominator <= 1e-18)
-        {
-            return (first, [first]);
-        }
-
-        var t = Math.Clamp(-((first.X * dx) + (first.Y * dy)) / denominator, 0.0, 1.0);
-        var nearest = (first.X + (t * dx), first.Y + (t * dy));
-        if (t <= 0)
-        {
-            return (nearest, [first]);
-        }
-
-        if (t >= 1)
-        {
-            return (nearest, [second]);
-        }
-
-        return (nearest, [first, second]);
+        var length = Math.Sqrt((x * x) + (y * y));
+        return length > 0 ? (x / length, y / length) : null;
     }
 
-    private static bool ContainsOrigin(
-        (double X, double Y) first, (double X, double Y) second, (double X, double Y) third)
-    {
-        var firstCross = Cross2(first, second);
-        var secondCross = Cross2(second, third);
-        var thirdCross = Cross2(third, first);
-        return (firstCross >= 0 && secondCross >= 0 && thirdCross >= 0)
-            || (firstCross <= 0 && secondCross <= 0 && thirdCross <= 0);
-    }
-
-    private static double Cross2((double X, double Y) first, (double X, double Y) second) =>
-        (first.X * second.Y) - (first.Y * second.X);
-
-    private static ContactInfo ProbeContact(ISupportShape first, ISupportShape second)
-    {
-        var minimum = double.PositiveInfinity;
-        var bestDirection = (1.0, 0.0);
-        foreach (var (dx, dy) in new[] { (1.0, 0.0), (-1.0, 0.0), (0.0, 1.0), (0.0, -1.0) })
-        {
-            var support = MinkowskiSupport(first, second, dx, dy);
-            var depth = Math.Abs((support.X * dx) + (support.Y * dy));
-            if (depth < minimum)
-            {
-                minimum = depth;
-                bestDirection = (dx, dy);
-            }
-        }
-
-        return new ContactInfo(
-            minimum,
-            bestDirection,
-            first.Support(bestDirection.Item1, bestDirection.Item2),
-            second.Support(-bestDirection.Item1, -bestDirection.Item2));
-    }
-
-    private static (double X, double Y) MinkowskiSupport(
-        ISupportShape first, ISupportShape second, double directionX, double directionY)
-    {
-        var left = first.Support(directionX, directionY);
-        var right = second.Support(-directionX, -directionY);
-        return (left.X - right.X, left.Y - right.Y);
-    }
-
-    private static double Cross(
-        (double X, double Y) first, (double X, double Y) second, (double X, double Y) third) =>
-        ((second.X - first.X) * (third.Y - first.Y)) - ((second.Y - first.Y) * (third.X - first.X));
+    private static double Dot((double X, double Y) left, (double X, double Y) right) =>
+        (left.X * right.X) + (left.Y * right.Y);
 }
 
 /// <summary>Sweep-and-prune broad-phase box overlap detection.</summary>

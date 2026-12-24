@@ -239,7 +239,7 @@ public sealed class BooleanCircuit
 
     private readonly record struct Gate(LogicGate Kind, int[] Inputs);
 
-    private sealed class Builder
+    internal sealed class Builder
     {
         private readonly List<Gate> _gates = [];
         private readonly List<int> _depths = [];
@@ -272,13 +272,4 @@ public sealed class BooleanCircuit
         public BooleanCircuit Build(int[] outputs) =>
             new(InputCount, [.. _gates], [.. outputs], [.. _depths]);
     }
-}
-
-/// <summary>High-level synthesis lowering declared arithmetic descriptions to structural circuits.</summary>
-public static class HighLevelSynthesis
-{
-    /// <summary>Lowers an N-bit unsigned addition declaration to its ripple-carry realization.</summary>
-    /// <param name="bits">The operand width.</param>
-    /// <returns>The structural circuit.</returns>
-    public static BooleanCircuit LowerAddition(int bits) => BooleanCircuit.RippleCarryAdder(bits);
 }

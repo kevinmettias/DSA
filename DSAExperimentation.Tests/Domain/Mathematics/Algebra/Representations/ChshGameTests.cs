@@ -7,7 +7,8 @@ public sealed class ChshGameTests
     [Fact]
     public void ChshGame_SeparatesQuantumFromClassicalValue()
     {
-        Assert.True(ChshGame.QuantumValue > ChshGame.ClassicalValue);
         Assert.Equal(0.75, ChshGame.ClassicalValue, 12);
+        Assert.Equal(Math.Pow(Math.Cos(Math.PI / 8), 2), ChshGame.QuantumValue, 12);
+        Assert.Equal(0.5 + (TsirelsonBound.ClassicalValue / 8), ChshGame.ClassicalValue, 12);
     }
 }

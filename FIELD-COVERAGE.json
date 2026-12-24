@@ -647,7 +647,7 @@
     {
       "source": "Program W content audit — hollow strategies and missing variants",
       "status": "implemented",
-      "notes": "Program W audit objective fully covered/context: W16 MPR uses angular portal-normal support refinement distinct from EPA, with contact normals/points tested.",
+      "notes": "Program W audit objective fully covered/context: W16 MPR is a portal search of its own, with contact normals, depths and points tested.",
       "evidence": [
         "DSAExperimentation/DataStructures/Associative/Probabilistic/Quantiles.cs"
       ],

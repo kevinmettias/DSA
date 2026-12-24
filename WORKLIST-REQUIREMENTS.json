@@ -1272,13 +1272,13 @@
           "id": "rec-resolved",
           "sourceText": "Resolved `b6e0bbac0` + `dee79cb3a` (2026-12-23): arithmetical hierarchy, descriptive complexity (finite model theory), zero-knowledge, Arrow's theorem, and the pumping lemma all shipped; Rice's theorem shipped too as `RiceReduction` (in `ArithmeticalHierarchy.cs`).",
           "status": "context",
-          "notes": "Resolution note: RiceReduction is implemented in ArithmeticalHierarchy.cs and tested."
+          "notes": "Resolution note: RiceReduction and QuantifierPrefix are implemented and tested."
         },
         {
           "id": "rec-resolved",
           "sourceText": "All six resolved.",
           "status": "context",
-          "notes": "Resolution note: RiceReduction is implemented in ArithmeticalHierarchy.cs and tested."
+          "notes": "Resolution note: RiceReduction and QuantifierPrefix are implemented and tested."
         }
       ],
       "derivedStatus": "implemented"
@@ -5509,7 +5509,7 @@
           "id": "r14",
           "sourceText": "W16's `Mpr` is a pure alias whose `Distance` returns `Gjk.Distance` and whose `PenetrationDepth` returns `Epa.PenetrationDepth`, so no portal refinement exists and its agreement test cannot fail; W16's EPA also returns only a depth, with no contact normal or contact points.",
           "status": "covered",
-          "notes": "EPA/MPR contact normal/support points implemented; MPR now uses distinct angular portal-normal support refinement rather than EPA triangle expansion.",
+          "notes": "EPA and MPR give the contact normal, depth and support points. MPR is a portal search along a ray from the centre of the Minkowski difference, and its depth is the overlap along the normal of the side it ends on.",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Topology/ConvexCollision.cs"
           ],
@@ -6073,7 +6073,7 @@
           "id": "r4",
           "sourceText": "The duality spine: profit is the Legendre–Fenchel conjugate of cost (already in `Microeconomics.cs`), the expenditure function is the conjugate of utility, and a support function is the conjugate of a convex set — so micro's cost/profit/expenditure triple is U21's convex duality, the same Legendre transform chemical thermodynamics and information geometry use; von Neumann's minimax is LP duality / the separating hyperplane, the game-theoretic form of the same spine.",
           "status": "covered",
-          "notes": "Finite profit/expenditure/support-function Legendre duality and minimax witnesses implemented and tested.",
+          "notes": "Conjugate cost and profit, expenditure and indirect utility over given choices, support functions, and the minimax value of two-by-two games.",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Relation/Preference/DualitySpine.cs"
           ],
@@ -6087,7 +6087,7 @@
           "id": "r5a",
           "sourceText": "The crown laws still to state explicitly: the envelope theorem — the derivative of the value function equals the Lagrangian's partial derivative, of which Shephard's lemma, Hotelling's lemma, Roy's identity and Myerson's revenue equivalence are corollaries",
           "status": "covered",
-          "notes": "Finite envelope value-function derivative and Shephard/Hotelling/Roy/Myerson corollary witnesses implemented and tested.",
+          "notes": "The derivative of a value function by optimizing at nearby parameters, Shephard, Hotelling and Roy from it, and Myerson's payments and virtual values in SingleParameterMechanism.",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Relation/Preference/EnvelopeTheorem.cs"
           ],
@@ -6289,7 +6289,7 @@
           "id": "r6",
           "sourceText": "The gauge spine: a gauge field is a connection on a principal bundle, its field strength the curvature F = dA + A∧A, and gauge invariance the Lie group acting on the fibers — EM is the U(1) case already witnessed, Yang-Mills the non-abelian extension to SU(n), and the Dirac equation the Clifford algebra's spinor representation (U19) whose operator is the square root of the Laplacian.",
           "status": "covered",
-          "notes": "Finite U(1) curvature and non-abelian SU(2) Yang-Mills F=dA+[A,A] with derivative and commutator terms, plus SU(2) gauge covariance/StandardModel witnesses.",
+          "notes": "The curvature dA + [A, A] of matrix-valued potentials, zero for a pure gauge and conjugated by a change of frame.",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Algebra/Representations/YangMills.cs",
             "DSAExperimentation/Domain/Mathematics/Algebra/Representations/StaticSphereSpacetimeMetric.cs",
@@ -6309,7 +6309,7 @@
           "id": "r7",
           "sourceText": "The index spine: the Atiyah-Singer index theorem — the index of the Dirac operator equals a topological characteristic number — is the deepest fact, tying U16's K-theory and U4's homology to a PDE.",
           "status": "covered",
-          "notes": "Combinatorial Hodge-Dirac matrix index on graphs and 2-simplicial complexes (rank/nullity) equals topological Euler characteristic.",
+          "notes": "The kernel of the Hodge-Dirac matrix d + d* of a finite simplicial complex, degree by degree; its index equals the Euler characteristic.",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Algebra/Representations/DiracIndexSpine.cs"
           ],
@@ -6399,7 +6399,7 @@
           "id": "r9e",
           "sourceText": "the Einstein equation",
           "status": "covered",
-          "notes": "Einstein equation/GeneralRelativity witness.",
+          "notes": "Free fall along geodesics, the stress-energy a metric needs by Einstein's equation, and its conservation, for flat and spherical spacetimes.",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Algebra/Representations/SpacetimeLaws.cs"
           ],
@@ -6413,7 +6413,7 @@
           "id": "r9f",
           "sourceText": "and the Atiyah-Singer index theorem",
           "status": "covered",
-          "notes": "Combinatorial Hodge-Dirac matrix index on graphs and 2-simplicial complexes (rank/nullity) equals topological Euler characteristic.",
+          "notes": "The kernel of the Hodge-Dirac matrix d + d* of a finite simplicial complex, degree by degree; its index equals the Euler characteristic.",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Algebra/Representations/DiracIndexSpine.cs"
           ],
@@ -6464,7 +6464,7 @@
           "id": "r4",
           "sourceText": "Non-abelian Yang-Mills is absent — the code has only U(1) EM curvature, and the one \"non-abelian\" mention is an exclusion comment; the note named \"Yang-Mills the non-abelian extension to SU(n)\" but nothing implements `F = dA + A∧A` for a non-abelian gauge group, so it is `missing` (or `witnessed` by U(1)), not `covered`.",
           "status": "covered",
-          "notes": "Finite non-abelian SU(2) F=dA+A∧A curvature with derivative/commutator terms implemented and tested.",
+          "notes": "The curvature dA + [A, A] of matrix-valued potentials, zero for a pure gauge and conjugated by a change of frame.",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Algebra/Representations/YangMills.cs"
           ],
@@ -6478,7 +6478,7 @@
           "id": "r5",
           "sourceText": "The Atiyah-Singer theorem is present only as the finite Euler-characteristic witness (Fredholm index = alternating sum of Betti numbers), not the Dirac-operator/characteristic-class form, so it is `witnessed`, not `covered`.",
           "status": "covered",
-          "notes": "Simplicial Hodge-Dirac index computation on graphs/2-complexes implemented and tested against Euler characteristic.",
+          "notes": "The kernel of the Hodge-Dirac matrix d + d* of a finite simplicial complex, degree by degree; its index equals the Euler characteristic.",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Algebra/Representations/DiracIndexSpine.cs"
           ],

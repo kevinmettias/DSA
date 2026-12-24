@@ -71,7 +71,7 @@ public sealed class W13SymbolicLogicTests
     }
 
     [Fact]
-    public void Cdcl_LearnsClausesAndBackjumpsOnPigeonholeConflict()
+    public void Cdcl_LearnsClausesOnPigeonholeConflict()
     {
         // Three pigeons, two holes: variables p*2+h+1.
         int[][] clauses =
@@ -85,11 +85,28 @@ public sealed class W13SymbolicLogicTests
         Assert.False(result.Satisfiable);
         Assert.True(result.Conflicts > 0);
         Assert.True(result.LearnedClauses > 0);
-        Assert.True(result.Backjumps > 0);
+
+        // The first decision already leads to the conflict, so there is no second one to skip.
+        Assert.Equal(0, result.Backjumps);
 
         var satisfiable = CnfSat.Cdcl([[1, 2], [-1, 2], [1, -2], [3]]);
         Assert.True(satisfiable.Satisfiable);
         Assert.True(satisfiable.Assignment[2]);
         Assert.True(satisfiable.Assignment[3]);
+    }
+
+    // The solver sets 1 and 3 and then finds that 4 can be neither true nor false. When it set 2 in between, which has
+    // nothing to do with that, it goes back past 2 to the choice of 1. Without the clause for 2 there is nothing to skip.
+    [Fact]
+    public void Cdcl_CountsABackjumpOnlyWhenItSkipsADecision()
+    {
+        var skipping = CnfSat.Cdcl([[7, 1], [8, 2], [9, 3], [-1, -3, 4], [-1, -3, -4]]);
+        var stepping = CnfSat.Cdcl([[7, 1], [9, 3], [-1, -3, 4], [-1, -3, -4]]);
+
+        Assert.True(skipping.Satisfiable);
+        Assert.True(stepping.Satisfiable);
+        Assert.False(skipping.Assignment[3]);
+        Assert.Equal((1, 1, 1), (skipping.Conflicts, skipping.LearnedClauses, skipping.Backjumps));
+        Assert.Equal((1, 1, 0), (stepping.Conflicts, stepping.LearnedClauses, stepping.Backjumps));
     }
 }

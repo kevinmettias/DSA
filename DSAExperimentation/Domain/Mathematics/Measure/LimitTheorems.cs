@@ -2,9 +2,11 @@ using DSAExperimentation.Domain.Computing.Pseudorandom;
 
 namespace DSAExperimentation.Domain.Mathematics.Measure;
 
-/// <summary>The law of large numbers and central limit theorem as convergence facts.</summary>
+/// <summary>How the mean of independent trials approaches its expectation and the normal law, exactly and by simulation.</summary>
 public static class LimitTheorems
 {
+    private const double CountTolerance = 1e-9;
+
     /// <summary>The standard error of a Bernoulli sample mean: sqrt(p(1−p)/n).</summary>
     /// <param name="probability">The success probability in [0, 1].</param>
     /// <param name="samples">The sample count.</param>
@@ -88,9 +90,67 @@ public static class LimitTheorems
         return (mean, (square / repetitions) - (mean * mean));
     }
 
-    /// <summary>The law of large numbers: the sample mean converges in probability to the expectation.</summary>
-    public const string LawOfLargeNumbers = "The sample mean converges in probability to the expectation.";
+    /// <summary>
+    /// The chance that a sample mean misses its expectation by at least a margin. The law of large numbers says that it
+    /// goes to zero as the sample grows.
+    /// </summary>
+    /// <param name="probability">The success probability, strictly between zero and one.</param>
+    /// <param name="samples">The number of trials.</param>
+    /// <param name="margin">The positive margin.</param>
+    /// <returns>The exact binomial probability P(|X/n − p| ≥ margin).</returns>
+    public static double DeviationProbability(double probability, int samples, double margin)
+    {
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(margin);
+        return BinomialProbabilities(probability, samples)
+            .Where((_, successes) => Math.Abs(successes - (samples * probability)) >= (samples * margin) - CountTolerance)
+            .Sum();
+    }
 
-    /// <summary>The central limit theorem: the normalized sum converges to the standard normal law.</summary>
-    public const string CentralLimitTheorem = "The normalized sum converges in distribution to N(0, 1).";
+    /// <summary>
+    /// The greatest gap between the distribution of the standardized number of successes and the standard normal law.
+    /// The central limit theorem says that it goes to zero as the number of trials grows.
+    /// </summary>
+    /// <param name="probability">The success probability, strictly between zero and one.</param>
+    /// <param name="samples">The number of trials.</param>
+    /// <returns>The supremum of |P(Z ≤ x) − Φ(x)|.</returns>
+    public static double DistanceToNormal(double probability, int samples)
+    {
+        var scale = Math.Sqrt(samples * probability * (1.0 - probability));
+        var (greatest, below) = (0.0, 0.0);
+        var successes = 0;
+
+        // The distribution only jumps at whole counts, so the supremum is on one side of a jump.
+        foreach (var mass in BinomialProbabilities(probability, samples))
+        {
+            var normal = BlackScholes.NormalCdf((successes - (samples * probability)) / scale);
+            greatest = Math.Max(greatest, Math.Max(Math.Abs(below - normal), Math.Abs(below + mass - normal)));
+            below += mass;
+            successes++;
+        }
+
+        return greatest;
+    }
+
+    // Logarithms keep the first terms from underflowing when there are many trials.
+    private static double[] BinomialProbabilities(double probability, int samples)
+    {
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(samples);
+
+        if (!(probability is > 0.0 and < 1.0))
+        {
+            throw new ArgumentOutOfRangeException(nameof(probability));
+        }
+
+        var masses = new double[samples + 1];
+        var logarithm = samples * Math.Log(1.0 - probability);
+        var logarithmOfOdds = Math.Log(probability) - Math.Log(1.0 - probability);
+
+        for (var successes = 0; successes <= samples; successes++)
+        {
+            masses[successes] = Math.Exp(logarithm);
+            logarithm += Math.Log(samples - successes) - Math.Log(successes + 1) + logarithmOfOdds;
+        }
+
+        return masses;
+    }
 }
