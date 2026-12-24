@@ -1,34 +1,5 @@
 namespace DSAExperimentation.Domain.Mathematics.Relation;
 
-/// <summary>A modal formula over atomic propositions.</summary>
-public abstract record ModalFormula;
-
-/// <summary>An atomic proposition.</summary>
-/// <param name="Name">The proposition name.</param>
-public sealed record ModalAtom(string Name) : ModalFormula;
-
-/// <summary>Negation.</summary>
-/// <param name="Inner">The negated formula.</param>
-public sealed record ModalNot(ModalFormula Inner) : ModalFormula;
-
-/// <summary>Conjunction.</summary>
-/// <param name="Left">The left conjunct.</param>
-/// <param name="Right">The right conjunct.</param>
-public sealed record ModalAnd(ModalFormula Left, ModalFormula Right) : ModalFormula;
-
-/// <summary>Material implication.</summary>
-/// <param name="Left">The antecedent.</param>
-/// <param name="Right">The consequent.</param>
-public sealed record ModalImplies(ModalFormula Left, ModalFormula Right) : ModalFormula;
-
-/// <summary>Necessity □φ: φ holds at every accessible state.</summary>
-/// <param name="Inner">The necessitated formula.</param>
-public sealed record ModalBox(ModalFormula Inner) : ModalFormula;
-
-/// <summary>Possibility ◇φ: φ holds at some accessible state.</summary>
-/// <param name="Inner">The possible formula.</param>
-public sealed record ModalDiamond(ModalFormula Inner) : ModalFormula;
-
 /// <summary>A finite Kripke model: states, an accessibility relation and an atomic valuation.</summary>
 /// <param name="accessibility">For each state, the list of accessible states.</param>
 /// <param name="valuation">Whether an atomic proposition holds at a state.</param>
@@ -49,13 +20,12 @@ public sealed class KripkeModel(
 
         return formula switch
         {
+            ModalTrue => true,
             ModalAtom atom => valuation(state, atom.Name),
             ModalNot not => !Forces(state, not.Inner),
             ModalAnd and => Forces(state, and.Left) && Forces(state, and.Right),
-            ModalImplies implies => !Forces(state, implies.Left) || Forces(state, implies.Right),
-            ModalBox box => accessibility[state].All(successor => Forces(successor, box.Inner)),
-            ModalDiamond diamond => accessibility[state].Any(successor => Forces(successor, diamond.Inner)),
-            _ => false,
+            ModalBox box => Array.TrueForAll(accessibility[state], successor => Forces(successor, box.Inner)),
+            _ => throw new ArgumentException("Unknown modal formula.", nameof(formula)),
         };
     }
 
@@ -73,11 +43,11 @@ public static class KripkeSemantics
     /// <returns>The formula.</returns>
     public static ModalFormula DistributionAxiom()
     {
-        var p = new ModalAtom("p");
-        var q = new ModalAtom("q");
-        return new ModalImplies(
-            new ModalBox(new ModalImplies(p, q)),
-            new ModalImplies(new ModalBox(p), new ModalBox(q)));
+        var p = ModalFormula.Atom("p");
+        var q = ModalFormula.Atom("q");
+        return ModalFormula.Imply(
+            ModalFormula.Box(ModalFormula.Imply(p, q)),
+            ModalFormula.Imply(ModalFormula.Box(p), ModalFormula.Box(q)));
     }
 }
 
@@ -96,8 +66,7 @@ public static class KripkeValidity
             throw new ArgumentOutOfRangeException(nameof(maximumStates));
         }
 
-        var atoms = new List<string>();
-        CollectAtoms(formula, atoms);
+        var atoms = formula.Atoms();
         if (maximumStates * atoms.Count > 62)
         {
             throw new ArgumentException("The formula has too many atoms to try every valuation.", nameof(formula));
@@ -109,24 +78,11 @@ public static class KripkeValidity
         {
             var frames = Enumerable.Range(0, 1 << (states * states)).Select(relation => Accessibility(states, relation)).ToArray();
             var valuationCount = 1L << (states * atoms.Count);
-            for (var valuationMask = 0L; valuationMask < valuationCount; valuationMask++)
+            for (var valuation = 0L; valuation < valuationCount; valuation++)
             {
-                var valuation = valuationMask;
-
-                foreach (var accessibility in frames)
+                if (!Array.TrueForAll(frames, accessibility => ModelOf(accessibility, atoms, valuation).IsValid(formula)))
                 {
-                    var model = new KripkeModel(
-                        accessibility,
-                        (state, atom) =>
-                        {
-                            var atomIndex = atoms.IndexOf(atom);
-                            return atomIndex >= 0
-                                && ((valuation >> ((state * atoms.Count) + atomIndex)) & 1) != 0;
-                        });
-                    if (!model.IsValid(formula))
-                    {
-                        return false;
-                    }
+                    return false;
                 }
             }
         }
@@ -138,34 +94,15 @@ public static class KripkeValidity
         [.. Enumerable.Range(0, states).Select(state =>
             Enumerable.Range(0, states).Where(target => (relationMask & (1 << ((state * states) + target))) != 0).ToArray())];
 
-    private static void CollectAtoms(ModalFormula formula, List<string> atoms)
+    /// <summary>The model on a frame whose valuation is written as a number: a bit for each atom, state by state.</summary>
+    /// <param name="accessibility">For each state, the states it reaches.</param>
+    /// <param name="atoms">The atoms, in the order of their bits.</param>
+    /// <param name="valuation">The number, with no more than 63 bits used.</param>
+    /// <returns>The model.</returns>
+    internal static KripkeModel ModelOf(int[][] accessibility, IReadOnlyList<string> atoms, long valuation)
     {
-        switch (formula)
-        {
-            case ModalAtom atom:
-                if (!atoms.Contains(atom.Name))
-                {
-                    atoms.Add(atom.Name);
-                }
+        var positions = atoms.Select((name, position) => (name, position)).ToDictionary(pair => pair.name, pair => pair.position);
 
-                break;
-            case ModalNot negation:
-                CollectAtoms(negation.Inner, atoms);
-                break;
-            case ModalAnd conjunction:
-                CollectAtoms(conjunction.Left, atoms);
-                CollectAtoms(conjunction.Right, atoms);
-                break;
-            case ModalImplies implication:
-                CollectAtoms(implication.Left, atoms);
-                CollectAtoms(implication.Right, atoms);
-                break;
-            case ModalBox box:
-                CollectAtoms(box.Inner, atoms);
-                break;
-            case ModalDiamond diamond:
-                CollectAtoms(diamond.Inner, atoms);
-                break;
-        }
+        return new KripkeModel(accessibility, (state, name) => (valuation >> ((state * atoms.Count) + positions[name]) & 1) != 0);
     }
 }

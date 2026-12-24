@@ -13,8 +13,8 @@ public sealed class KripkeSemanticsTests
             [[1], []],
             (state, name) => name == "p" && state == 1);
 
-        var box = new ModalBox(new ModalAtom("p"));
-        var diamond = new ModalDiamond(new ModalAtom("p"));
+        var box = ModalFormula.Box(ModalFormula.Atom("p"));
+        var diamond = ModalFormula.Diamond(ModalFormula.Atom("p"));
 
         Assert.True(model.Forces(0, box));
         Assert.True(model.Forces(1, box));
@@ -29,8 +29,8 @@ public sealed class KripkeSemanticsTests
         var model = new KripkeModel(
             [[1, 2], [3], [4], [], []],
             (state, name) => name == "p" && state is 1 or 2 or 3);
-        var p = new ModalAtom("p");
-        var four = new ModalImplies(new ModalBox(p), new ModalBox(new ModalBox(p)));
+        var p = ModalFormula.Atom("p");
+        var four = ModalFormula.Imply(ModalFormula.Box(p), ModalFormula.Box(ModalFormula.Box(p)));
 
         Assert.False(model.IsValid(four));
         Assert.False(model.Forces(0, four));
@@ -40,9 +40,9 @@ public sealed class KripkeSemanticsTests
     public void KripkeValidity_EnumeratesSmallFramesAndRejectsNonReflexiveT()
     {
         Assert.True(KripkeValidity.IsValidOnAllSmallFrames(KripkeSemantics.DistributionAxiom(), 2));
-        var p = new ModalAtom("p");
+        var p = ModalFormula.Atom("p");
         Assert.False(KripkeValidity.IsValidOnAllSmallFrames(
-            new ModalImplies(new ModalBox(p), p), 1));
+            ModalFormula.Imply(ModalFormula.Box(p), p), 1));
     }
 
     // A frame with two successors where p differs refutes the first conjunct; the others are tautologies that
@@ -50,13 +50,13 @@ public sealed class KripkeSemanticsTests
     [Fact]
     public void IsValidOnAllSmallFrames_WithSixteenAtoms_StillFindsTheCountermodel()
     {
-        var first = new ModalAtom("p0");
-        ModalFormula formula = new ModalImplies(new ModalDiamond(first), new ModalBox(first));
+        var first = ModalFormula.Atom("p0");
+        ModalFormula formula = ModalFormula.Imply(ModalFormula.Diamond(first), ModalFormula.Box(first));
 
         for (var index = 1; index < 16; index++)
         {
-            var atom = new ModalAtom($"p{index}");
-            formula = new ModalAnd(formula, new ModalImplies(atom, atom));
+            var atom = ModalFormula.Atom($"p{index}");
+            formula = ModalFormula.And(formula, ModalFormula.Imply(atom, atom));
         }
 
         Assert.False(KripkeValidity.IsValidOnAllSmallFrames(formula));

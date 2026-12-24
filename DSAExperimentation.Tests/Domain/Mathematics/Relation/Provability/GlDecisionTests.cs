@@ -1,3 +1,4 @@
+using DSAExperimentation.Domain.Mathematics.Relation;
 using DSAExperimentation.Domain.Mathematics.Relation.Provability;
 
 namespace DSAExperimentation.Tests.Domain.Mathematics.Relation.Provability;

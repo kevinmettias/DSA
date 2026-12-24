@@ -22,7 +22,7 @@ public static class ModalFixedPoint
         ArgumentNullException.ThrowIfNull(formula);
         ArgumentNullException.ThrowIfNull(atom);
 
-        var boxes = new List<BoxModal>();
+        var boxes = new List<ModalBox>();
         CollectOutermostBoxes(formula, atom, boxes);
 
         if (boxes.Count == 0)
@@ -41,32 +41,32 @@ public static class ModalFixedPoint
         return MapOutermostBoxes(formula, atom, box => solved[box]);
     }
 
-    private static void CollectOutermostBoxes(ModalFormula formula, string atom, List<BoxModal> boxes)
+    private static void CollectOutermostBoxes(ModalFormula formula, string atom, List<ModalBox> boxes)
     {
         switch (formula)
         {
-            case AtomModal own when own.Name == atom:
+            case ModalAtom own when own.Name == atom:
                 throw new ArgumentException($"The atom {atom} occurs outside every box.", nameof(formula));
-            case NotModal negation:
+            case ModalNot negation:
                 CollectOutermostBoxes(negation.Inner, atom, boxes);
                 break;
-            case AndModal conjunction:
+            case ModalAnd conjunction:
                 CollectOutermostBoxes(conjunction.Left, atom, boxes);
                 CollectOutermostBoxes(conjunction.Right, atom, boxes);
                 break;
-            case BoxModal box when box.Mentions(atom) && !boxes.Contains(box):
+            case ModalBox box when box.Mentions(atom) && !boxes.Contains(box):
                 boxes.Add(box);
                 break;
         }
     }
 
-    private static ModalFormula MapOutermostBoxes(ModalFormula formula, string atom, Func<BoxModal, ModalFormula> map) => formula switch
+    private static ModalFormula MapOutermostBoxes(ModalFormula formula, string atom, Func<ModalBox, ModalFormula> map) => formula switch
     {
-        NotModal negation => ModalFormula.Not(MapOutermostBoxes(negation.Inner, atom, map)),
-        AndModal conjunction => ModalFormula.And(
+        ModalNot negation => ModalFormula.Not(MapOutermostBoxes(negation.Inner, atom, map)),
+        ModalAnd conjunction => ModalFormula.And(
             MapOutermostBoxes(conjunction.Left, atom, map),
             MapOutermostBoxes(conjunction.Right, atom, map)),
-        BoxModal box when box.Mentions(atom) => map(box),
+        ModalBox box when box.Mentions(atom) => map(box),
         _ => formula,
     };
 }

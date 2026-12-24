@@ -163,7 +163,7 @@
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Category/StructuralRules.cs",
             "DSAExperimentation/Domain/Mathematics/Relation/Provability/GlDecision.cs",
-            "DSAExperimentation/Domain/Mathematics/Relation/Provability/ModalFormula.cs",
+            "DSAExperimentation/Domain/Mathematics/Relation/ModalFormula.cs",
             "DSAExperimentation/Domain/Mathematics/Relation/Provability/ProvabilityTheorems.cs"
           ],
           "symbol": "StructuralRules",

@@ -27,9 +27,7 @@ public static class GlDecision
     public static bool IsValid(ModalFormula formula, int maxStates = 3)
     {
         ArgumentNullException.ThrowIfNull(formula);
-        var atoms = new List<string>();
-        CollectAtoms(formula, atoms);
-        atoms.Sort(StringComparer.Ordinal);
+        var atoms = formula.Atoms();
 
         if ((long)maxStates * atoms.Count > 62 || (long)maxStates * (maxStates - 1) / 2 > 62)
         {
@@ -49,16 +47,15 @@ public static class GlDecision
                     continue;
                 }
 
+                int[][] accessibility = [.. Enumerable.Range(0, states).Select(world =>
+                    Enumerable.Range(0, states).Where(target => relation[world, target]).ToArray())];
                 var valuationCount = 1L << (states * atoms.Count);
 
-                for (var valuationMask = 0L; valuationMask < valuationCount; valuationMask++)
+                for (var valuation = 0L; valuation < valuationCount; valuation++)
                 {
-                    for (var world = 0; world < states; world++)
+                    if (!KripkeValidity.ModelOf(accessibility, atoms, valuation).IsValid(formula))
                     {
-                        if (!Evaluate(formula, relation, valuationMask, atoms, world))
-                        {
-                            return false;
-                        }
+                        return false;
                     }
                 }
             }
@@ -76,18 +73,18 @@ public static class GlDecision
         {
             switch (next.Formula)
             {
-                case TrueModal when next.IsAssumed:
+                case ModalTrue when next.IsAssumed:
                     break;
-                case TrueModal:
+                case ModalTrue:
                     return true;
-                case NotModal negation:
+                case ModalNot negation:
                     pending.Push((negation.Inner, !next.IsAssumed));
                     break;
-                case AndModal conjunction when next.IsAssumed:
+                case ModalAnd conjunction when next.IsAssumed:
                     pending.Push((conjunction.Left, true));
                     pending.Push((conjunction.Right, true));
                     break;
-                case AndModal conjunction:
+                case ModalAnd conjunction:
                     return ProvesWith(conjunction.Left) && ProvesWith(conjunction.Right);
                 default:
                     if ((next.IsAssumed ? goals : assumed).Contains(next.Formula))
@@ -100,85 +97,23 @@ public static class GlDecision
             }
         }
 
-        return goals.OfType<BoxModal>().Any(goal => ProvesUnderTheBox(goal, assumed));
+        return goals.OfType<ModalBox>().Any(goal => ProvesUnderTheBox(goal, assumed));
 
         bool ProvesWith(ModalFormula goal) =>
             Proves(new Stack<(ModalFormula, bool)>(pending.Reverse().Append((goal, false))), [.. assumed], [.. goals]);
     }
 
-    private static bool ProvesUnderTheBox(BoxModal goal, HashSet<ModalFormula> assumed)
+    private static bool ProvesUnderTheBox(ModalBox goal, HashSet<ModalFormula> assumed)
     {
         var pending = new Stack<(ModalFormula, bool)>([(goal, true), (goal.Inner, false)]);
 
-        foreach (var box in assumed.OfType<BoxModal>())
+        foreach (var box in assumed.OfType<ModalBox>())
         {
             pending.Push((box, true));
             pending.Push((box.Inner, true));
         }
 
         return Proves(pending, [], []);
-    }
-
-    private static bool Evaluate(
-        ModalFormula formula,
-        bool[,] relation,
-        long valuationMask,
-        List<string> atoms,
-        int world)
-    {
-        switch (formula)
-        {
-            case TrueModal:
-                return true;
-            case AtomModal atom:
-                return (valuationMask & (1L << ((world * atoms.Count) + atoms.IndexOf(atom.Name)))) != 0;
-            case NotModal negation:
-                return !Evaluate(negation.Inner, relation, valuationMask, atoms, world);
-            case AndModal conjunction:
-                return Evaluate(conjunction.Left, relation, valuationMask, atoms, world)
-                    && Evaluate(conjunction.Right, relation, valuationMask, atoms, world);
-            case BoxModal box:
-            {
-                var states = relation.GetLength(0);
-
-                for (var target = 0; target < states; target++)
-                {
-                    if (relation[world, target]
-                        && !Evaluate(box.Inner, relation, valuationMask, atoms, target))
-                    {
-                        return false;
-                    }
-                }
-
-                return true;
-            }
-            default:
-                throw new InvalidOperationException("Unsupported modal formula.");
-        }
-    }
-
-    private static void CollectAtoms(ModalFormula formula, List<string> atoms)
-    {
-        switch (formula)
-        {
-            case AtomModal atom:
-                if (!atoms.Contains(atom.Name))
-                {
-                    atoms.Add(atom.Name);
-                }
-
-                break;
-            case NotModal negation:
-                CollectAtoms(negation.Inner, atoms);
-                break;
-            case AndModal conjunction:
-                CollectAtoms(conjunction.Left, atoms);
-                CollectAtoms(conjunction.Right, atoms);
-                break;
-            case BoxModal box:
-                CollectAtoms(box.Inner, atoms);
-                break;
-        }
     }
 
     // A finite transitive irreflexive relation can have its worlds numbered so that it only leads upwards, and
