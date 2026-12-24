@@ -71,7 +71,7 @@
     {
       "source": "Machine learning algorithms — decision trees, k-means/EM, k-NN, and Naive Bayes",
       "status": "partial",
-      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 13 requirements — 10 covered, 1 witnessed, 1 partial, 0 missing, 0 deferred, 1 context, 0 out of scope. Open: r059, r061.",
+      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 13 requirements — 11 covered, 1 witnessed, 0 partial, 0 missing, 0 deferred, 1 context, 0 out of scope. Open: r059.",
       "evidence": [
         "DSAExperimentation/Algorithms/Learning/ClassicLearning.cs"
       ],
@@ -258,8 +258,8 @@
     },
     {
       "source": "Circuits and EDA — structural, not behavioral",
-      "status": "partial",
-      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 15 requirements — 6 covered, 0 witnessed, 4 partial, 0 missing, 0 deferred, 3 context, 2 out of scope. Open: r149, r151, r155, r156.",
+      "status": "implemented",
+      "notes": "All 15 worklist requirements are closed (10 covered, 3 context, 2 out of scope).",
       "evidence": [
         "DSAExperimentation/Domain/Computing/Circuits/CircuitDag.cs"
       ],
@@ -272,7 +272,7 @@
     {
       "source": "Conservative networks — one witness, not many fields",
       "status": "partial",
-      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 14 requirements — 4 covered, 3 witnessed, 1 partial, 2 missing, 0 deferred, 4 context, 0 out of scope. Open: r163, r164, r165, r166, r169, r170.",
+      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 14 requirements — 7 covered, 3 witnessed, 0 partial, 0 missing, 0 deferred, 4 context, 0 out of scope. Open: r165, r166, r169.",
       "evidence": [
         "DSAExperimentation/Domain/Mathematics/Topology/ConservativeNetwork.cs"
       ],
@@ -432,7 +432,7 @@
     {
       "source": "Microeconomics — Arrow's theorem, mechanism design, the welfare theorems, and revealed preference",
       "status": "partial",
-      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 9 requirements — 3 covered, 3 witnessed, 2 partial, 0 missing, 0 deferred, 1 context, 0 out of scope. Open: r278, r280, r283, r284, r285.",
+      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 9 requirements — 3 covered, 5 witnessed, 0 partial, 0 missing, 0 deferred, 1 context, 0 out of scope. Open: r278, r280, r283, r284, r285.",
       "evidence": [
         "DSAExperimentation/Domain/Mathematics/Relation/Preference/SingleParameterMechanism.cs"
       ],
@@ -445,7 +445,7 @@
     {
       "source": "Macroeconomics — the Solow model, OLG, the multiplier, and macro DP",
       "status": "partial",
-      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 11 requirements — 6 covered, 2 witnessed, 1 partial, 0 missing, 0 deferred, 2 context, 0 out of scope. Open: r288, r293, r297.",
+      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 11 requirements — 7 covered, 2 witnessed, 0 partial, 0 missing, 0 deferred, 2 context, 0 out of scope. Open: r288, r293.",
       "evidence": [
         "DSAExperimentation/Domain/Mathematics/Relation/Preference/SolowModel.cs"
       ],
@@ -484,7 +484,7 @@
     {
       "source": "Decision theory — the vNM theorem, maximin/minimax regret, and prospect theory",
       "status": "partial",
-      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 7 requirements — 2 covered, 2 witnessed, 2 partial, 0 missing, 0 deferred, 1 context, 0 out of scope. Open: r316, r318, r320, r322.",
+      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 7 requirements — 3 covered, 3 witnessed, 0 partial, 0 missing, 0 deferred, 1 context, 0 out of scope. Open: r316, r320, r322.",
       "evidence": [
         "DSAExperimentation/Domain/Mathematics/Measure/UncertaintyDecision.cs"
       ],
@@ -523,7 +523,7 @@
     {
       "source": "Formal languages — the syntactic monoid, closure properties, the pumping lemmas, and decidability",
       "status": "partial",
-      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 9 requirements — 3 covered, 3 witnessed, 2 partial, 0 missing, 0 deferred, 1 context, 0 out of scope. Open: r344, r345, r348, r349, r350.",
+      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 9 requirements — 4 covered, 3 witnessed, 1 partial, 0 missing, 0 deferred, 1 context, 0 out of scope. Open: r344, r348, r349, r350.",
       "evidence": [
         "DSAExperimentation/Algorithms/Automata/AutomataAlgorithms.cs"
       ],
@@ -716,6 +716,7 @@
         "DSAExperimentation.Tests/Domain/Mathematics/Category/ChomskyClassTests.cs",
         "DSAExperimentation.Tests/Domain/Mathematics/Category/FormalLanguageFactsTests.cs",
         "DSAExperimentation.Tests/Domain/Mathematics/Category/RegularLanguageClosureTests.cs",
+        "DSAExperimentation.Tests/Algorithms/Automata/LanguageEquivalenceTests.cs",
         "DSAExperimentation.Tests/Domain/Mathematics/Category/ArithmeticalClassTests.cs",
         "DSAExperimentation.Tests/Domain/Mathematics/Category/TuringDegreeTests.cs",
         "DSAExperimentation.Tests/Domain/Mathematics/Category/OracleDecisionTreeTests.cs",
@@ -976,7 +977,7 @@
     {
       "id": "computer_engineering",
       "domain": "Engineering",
-      "status": "partial",
+      "status": "covered",
       "evidence": [
         "DSAExperimentation/Domain/Computing/Circuits",
         "DSAExperimentation/Algorithms/EDA",
@@ -986,13 +987,19 @@
       "notes": "Structural circuits, adders, HLS, BDD, QMC, ATPG, placement/floorplanning/routing/bisection; behavioral simulation out of scope.",
       "tests": [
         "DSAExperimentation.Tests/Domain/Computing/Circuits/CircuitTests.cs",
-        "DSAExperimentation.Tests/Algorithms/EDA/AtpgAndFloorplanTests.cs"
+        "DSAExperimentation.Tests/Algorithms/EDA/AtpgAndFloorplanTests.cs",
+        "DSAExperimentation.Tests/Algorithms/Graphs/Cuts/HypergraphBisectionTests.cs",
+        "DSAExperimentation.Tests/Algorithms/Graphs/Cuts/MinCutPlacementTests.cs",
+        "DSAExperimentation.Tests/Algorithms/Graphs/Laplacian/QuadraticPlacementTests.cs",
+        "DSAExperimentation.Tests/Algorithms/EDA/PathOrientedTestGenerationTests.cs",
+        "DSAExperimentation.Tests/Domain/Computing/Circuits/ScanChainTests.cs",
+        "DSAExperimentation.Tests/Algorithms/Symbolic/BoundedModelCheckingTests.cs"
       ]
     },
     {
       "id": "electrical_engineering",
       "domain": "Engineering",
-      "status": "partial",
+      "status": "witnessed",
       "evidence": [
         "DSAExperimentation/Domain/Computing/Circuits/AnalogCircuits.cs",
         "DSAExperimentation/Domain/Mathematics/Algebra/Representations/TransferFunction.cs",
@@ -1013,6 +1020,7 @@
         "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/TransferFunctionTests.cs",
         "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/OpenLoopResponseTests.cs",
         "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/RootLocusTests.cs",
+        "DSAExperimentation.Tests/Domain/Computing/Circuits/AmplifierNetworkTests.cs",
         "DSAExperimentation.Tests/Domain/Science/Engineering/ElectricalAndStructuralModelsTests.cs"
       ]
     },
@@ -1157,7 +1165,7 @@
     {
       "id": "machine_learning",
       "domain": "Computing and interdisciplinary",
-      "status": "partial",
+      "status": "witnessed",
       "evidence": [
         "DSAExperimentation/Algorithms/Learning",
         "DSAExperimentation.Tests/Algorithms/Learning"
@@ -1170,13 +1178,15 @@
         "DSAExperimentation.Tests/Domain/Mathematics/Measure/PacLearningTests.cs",
         "DSAExperimentation.Tests/Domain/Mathematics/Measure/BiasVarianceTests.cs",
         "DSAExperimentation.Tests/Domain/Mathematics/Measure/RademacherComplexityTests.cs",
-        "DSAExperimentation.Tests/Algorithms/Learning/MlExtensionsTests.cs"
+        "DSAExperimentation.Tests/Algorithms/Learning/MlExtensionsTests.cs",
+        "DSAExperimentation.Tests/Algorithms/Learning/SupportVectorMachineTests.cs",
+        "DSAExperimentation.Tests/Algorithms/Geometry/PairwiseQuadraticMinimizerTests.cs"
       ]
     },
     {
       "id": "economics",
       "domain": "Social sciences",
-      "status": "partial",
+      "status": "witnessed",
       "evidence": [
         "DSAExperimentation/Domain/Mathematics/Relation/Preference/ConsumerProducerOptima.cs",
         "DSAExperimentation/Domain/Mathematics/Relation/Preference/QuadraticProductionCost.cs",
@@ -1197,6 +1207,7 @@
         "DSAExperimentation.Tests/Domain/Mathematics/Relation/Preference/VickreyAuctionTests.cs",
         "DSAExperimentation.Tests/Domain/Mathematics/Relation/Preference/RevealedPreferenceTests.cs",
         "DSAExperimentation.Tests/Domain/Mathematics/Relation/Preference/ParetoEfficiencyTests.cs",
+        "DSAExperimentation.Tests/Domain/Mathematics/Relation/Preference/ExchangeEconomyTests.cs",
         "DSAExperimentation.Tests/Domain/Mathematics/Relation/Preference/SolowModelTests.cs",
         "DSAExperimentation.Tests/Domain/Mathematics/Relation/Preference/KeynesianMultiplierTests.cs",
         "DSAExperimentation.Tests/Domain/Mathematics/Relation/Preference/OverlappingGenerationsTests.cs",
@@ -1252,7 +1263,7 @@
     {
       "id": "decision_theory",
       "domain": "Social sciences",
-      "status": "partial",
+      "status": "witnessed",
       "evidence": [
         "DSAExperimentation/Domain/Mathematics/Measure/ExpectedUtility.cs",
         "DSAExperimentation/Domain/Mathematics/Measure/AllaisParadox.cs",
@@ -1273,6 +1284,7 @@
         "DSAExperimentation.Tests/Domain/Mathematics/Measure/UncertaintyDecisionTests.cs",
         "DSAExperimentation.Tests/Domain/Mathematics/Measure/AllaisParadoxTests.cs",
         "DSAExperimentation.Tests/Domain/Mathematics/Measure/EllsbergParadoxTests.cs",
+        "DSAExperimentation.Tests/Domain/Mathematics/Measure/ProspectPreferenceTests.cs",
         "DSAExperimentation.Tests/Domain/Mathematics/Measure/MultiAttributeDecisionTests.cs"
       ]
     }

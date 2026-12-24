@@ -816,8 +816,20 @@
         {
           "id": "r061",
           "sourceText": "SVM/the kernel trick (the inner product, U2) and random forests are thin.",
-          "status": "partial",
-          "notes": "KernelPerceptron and RandomForest are implemented and tested (MlExtensionsTests). There is no support vector machine."
+          "status": "covered",
+          "notes": "SupportVectorMachine finds the widest margin over any kernel, with a price for examples inside it. KernelPerceptron and RandomForest are in MlExtensions.",
+          "evidence": [
+            "DSAExperimentation/Algorithms/Learning/SupportVectorMachine.cs",
+            "DSAExperimentation/Algorithms/Geometry/PairwiseQuadraticMinimizer.cs",
+            "DSAExperimentation/Algorithms/Learning/MlExtensions.cs"
+          ],
+          "symbol": "SupportVectorMachine",
+          "tests": [
+            "DSAExperimentation.Tests/Algorithms/Learning/SupportVectorMachineTests.cs",
+            "DSAExperimentation.Tests/Algorithms/Geometry/PairwiseQuadraticMinimizerTests.cs",
+            "DSAExperimentation.Tests/Algorithms/Learning/MlExtensionsTests.cs"
+          ],
+          "testSymbol": "SupportVectorMachineTests"
         },
         {
           "id": "r062",
@@ -1943,8 +1955,29 @@
         {
           "id": "r149",
           "sourceText": "(3) EDA algorithms land beside existing machinery: floorplanning (slicing trees, sequence pairs, simulated annealing), placement (force-directed, quadratic, min-cut), routing (Lee's maze routing is grid BFS/`A*`, channel routing), partitioning (Kernighan–Lin / Fiduccia–Mattheyses is graph bisection = min-cut, W1), and Quine–McCluskey logic minimization reduces to exact cover.",
-          "status": "partial",
-          "notes": "Slicing trees, sequence pairs, force-directed placement, maze and channel routing, Kernighan-Lin partitioning and Quine-McCluskey are implemented. Simulated annealing, quadratic and min-cut placement and Fiduccia-Mattheyses are not."
+          "status": "covered",
+          "notes": "Every named algorithm is computed: slicing trees, sequence pairs and annealing over them, force-directed, quadratic and min-cut placement, maze and channel routing, Kernighan-Lin and Fiduccia-Mattheyses, and Quine-McCluskey.",
+          "evidence": [
+            "DSAExperimentation/Algorithms/Graphs/Cuts/HypergraphBisection.cs",
+            "DSAExperimentation/Algorithms/Graphs/Cuts/MinCutPlacement.cs",
+            "DSAExperimentation/Algorithms/Graphs/Laplacian/QuadraticPlacement.cs",
+            "DSAExperimentation/Algorithms/Search/LocalSearch/SimulatedAnnealing.cs",
+            "DSAExperimentation/Algorithms/EDA/FloorplanAnnealing.cs",
+            "DSAExperimentation/Algorithms/EDA/PlacementAndRouting.cs",
+            "DSAExperimentation/Algorithms/EDA/PlacementAndSequencePair.cs",
+            "DSAExperimentation/Algorithms/EDA/AtpgAndFloorplanning.cs",
+            "DSAExperimentation/Algorithms/EDA/ChannelRouting.cs",
+            "DSAExperimentation/Domain/Computing/Circuits/LogicMinimization.cs"
+          ],
+          "symbol": "HypergraphBisection",
+          "tests": [
+            "DSAExperimentation.Tests/Algorithms/Graphs/Cuts/HypergraphBisectionTests.cs",
+            "DSAExperimentation.Tests/Algorithms/Graphs/Cuts/MinCutPlacementTests.cs",
+            "DSAExperimentation.Tests/Algorithms/Graphs/Laplacian/QuadraticPlacementTests.cs",
+            "DSAExperimentation.Tests/Algorithms/Search/LocalSearch/SimulatedAnnealingTests.cs",
+            "DSAExperimentation.Tests/Algorithms/EDA/FloorplanAnnealingTests.cs"
+          ],
+          "testSymbol": "HypergraphBisectionTests"
         },
         {
           "id": "r150",
@@ -1965,8 +1998,20 @@
         {
           "id": "r151",
           "sourceText": "nodal analysis reduces to solving the weighted Laplacian (`GraphLaplacian` + `ModularLinearSystem`), and the passives (R/L/C impedances) plus the ideal op-amp's virtual-ground rule are the small facts",
-          "status": "partial",
-          "notes": "NodalAnalysis solves any resistive network through its grounded Laplacian, and ElectricalEngineering has the impedance of a series circuit of resistor, coil and capacitor. The operational amplifier is absent."
+          "status": "covered",
+          "notes": "NodalAnalysis solves a resistive network through its grounded Laplacian. AmplifierNetwork solves any network of resistors, coils, capacitors and ideal operational amplifiers at one frequency.",
+          "evidence": [
+            "DSAExperimentation/Domain/Computing/Circuits/AmplifierNetwork.cs",
+            "DSAExperimentation/Domain/Computing/Circuits/AnalogCircuits.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/LinearSystem.cs"
+          ],
+          "symbol": "AmplifierNetwork",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Computing/Circuits/AmplifierNetworkTests.cs",
+            "DSAExperimentation.Tests/Domain/Computing/Circuits/CircuitTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/LinearSystemTests.cs"
+          ],
+          "testSymbol": "AmplifierNetworkTests"
         },
         {
           "id": "r152",
@@ -1997,17 +2042,44 @@
         {
           "id": "r155",
           "sourceText": "Verification: the BDD is the canonical Boolean-function DAG (over U2's algebra), with equivalence checking, bounded model checking, and ATPG as the SAT-based companions (W13)",
-          "status": "partial",
-          "notes": "BddManager gives canonical decision diagrams and so equivalence checking. Bounded model checking is absent."
+          "status": "covered",
+          "notes": "BddManager gives canonical decision diagrams. CircuitEncoding turns circuits into clauses, which decide equivalence and find tests for stuck gates, and BoundedModelChecking finds a shortest run of a clocked circuit.",
+          "evidence": [
+            "DSAExperimentation/Algorithms/Symbolic/BoundedModelChecking.cs",
+            "DSAExperimentation/Algorithms/Symbolic/CircuitEncoding.cs",
+            "DSAExperimentation/Domain/Computing/Circuits/SequentialCircuit.cs",
+            "DSAExperimentation/Domain/Computing/Circuits/Bdd.cs"
+          ],
+          "symbol": "BoundedModelChecking",
+          "tests": [
+            "DSAExperimentation.Tests/Algorithms/Symbolic/BoundedModelCheckingTests.cs",
+            "DSAExperimentation.Tests/Algorithms/Symbolic/CircuitEncodingTests.cs",
+            "DSAExperimentation.Tests/Domain/Computing/Circuits/CircuitTests.cs"
+          ],
+          "testSymbol": "BoundedModelCheckingTests"
         },
         {
           "id": "r156",
           "sourceText": "ATPG's search is the D-algorithm/PODEM over the circuit DAG, with fault simulation, scan-chain DFT, and fault collapsing as its techniques.",
-          "status": "partial",
-          "notes": "FaultSimulation finds a test by trying every input, and compares faults by their outputs. The D-algorithm, PODEM and scan chains are absent."
+          "status": "covered",
+          "notes": "PathOrientedTestGeneration is PODEM over any circuit. ScanChain adds and works the chain, FaultSimulation runs a fault on an input, and CircuitEncoding decides whether two faults are equivalent.",
+          "evidence": [
+            "DSAExperimentation/Algorithms/EDA/PathOrientedTestGeneration.cs",
+            "DSAExperimentation/Domain/Computing/Circuits/ScanChain.cs",
+            "DSAExperimentation/Algorithms/Symbolic/CircuitEncoding.cs",
+            "DSAExperimentation/Algorithms/EDA/AtpgAndFloorplanning.cs"
+          ],
+          "symbol": "PathOrientedTestGeneration",
+          "tests": [
+            "DSAExperimentation.Tests/Algorithms/EDA/PathOrientedTestGenerationTests.cs",
+            "DSAExperimentation.Tests/Domain/Computing/Circuits/ScanChainTests.cs",
+            "DSAExperimentation.Tests/Algorithms/Symbolic/CircuitEncodingTests.cs",
+            "DSAExperimentation.Tests/Algorithms/EDA/AtpgAndFloorplanTests.cs"
+          ],
+          "testSymbol": "PathOrientedTestGenerationTests"
         }
       ],
-      "derivedStatus": "partial"
+      "derivedStatus": "implemented"
     },
     {
       "title": "Conservative networks — one witness, not many fields",
@@ -2077,14 +2149,32 @@
         {
           "id": "r163",
           "sourceText": "The remaining disciplines are instances of already-recorded patterns, not new fields: finance (Black–Scholes is an SDE, Markowitz is quadratic programming, the binomial model a recombining lattice) over the probability/SDE/optimization content",
-          "status": "partial",
-          "notes": "BlackScholes and BinomialOptionPricing are implemented. Portfolio optimization after Markowitz is not."
+          "status": "covered",
+          "notes": "MeanVariancePortfolio solves the quadratic program of Markowitz for any means and covariances, without short sales. BlackScholes and BinomialOptionPricing were there before.",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Measure/MeanVariancePortfolio.cs",
+            "DSAExperimentation/Algorithms/Geometry/PairwiseQuadraticMinimizer.cs"
+          ],
+          "symbol": "MeanVariancePortfolio",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Measure/MeanVariancePortfolioTests.cs"
+          ],
+          "testSymbol": "MeanVariancePortfolioTests"
         },
         {
           "id": "r164",
           "sourceText": "robotics kinematics over the matrix/geometry content",
-          "status": "missing",
-          "notes": "Nothing computes the pose of a linked arm from its joints."
+          "status": "covered",
+          "notes": "ScrewChain gives the pose of an arm with any joints as a product of exponentials, how the pose changes with each joint, and joint amounts that reach a pose.",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Algebra/Lie/ScrewChain.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Lie/Screw.cs"
+          ],
+          "symbol": "ScrewChain",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Lie/ScrewChainTests.cs"
+          ],
+          "testSymbol": "ScrewChainTests"
         },
         {
           "id": "r165",
@@ -2154,8 +2244,16 @@
         {
           "id": "r170",
           "sourceText": "the Helmholtz equation makes sound the Laplacian's spectrum (U14).",
-          "status": "missing",
-          "notes": "No code relates the Helmholtz equation or sound to the spectrum of a Laplacian."
+          "status": "covered",
+          "notes": "StandingWaves gives the wavenumbers and frequencies that fit in any region of a grid, from the spectrum of its Laplacian, with the edge held or free.",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Topology/StandingWaves.cs"
+          ],
+          "symbol": "StandingWaves",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Topology/StandingWavesTests.cs"
+          ],
+          "testSymbol": "StandingWavesTests"
         }
       ],
       "derivedStatus": "partial"
@@ -3679,8 +3777,17 @@
         {
           "id": "r280",
           "sourceText": "the welfare theorems",
-          "status": "partial",
-          "notes": "ParetoEfficiency finds the efficient allocations and WalrasianEquilibrium the clearing prices. Nothing shows that the equilibrium is efficient; WelfareTheorems holds only text."
+          "status": "witnessed",
+          "notes": "ExchangeEconomy decides equilibrium and efficiency by listing all allocations of a finite economy, so the first welfare theorem is checked on examples, with the case where it fails. The second theorem is only text.",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Relation/Preference/ExchangeEconomy.cs",
+            "DSAExperimentation/Domain/Mathematics/Relation/Preference/ParetoEfficiency.cs"
+          ],
+          "symbol": "ExchangeEconomy",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Relation/Preference/ExchangeEconomyTests.cs"
+          ],
+          "testSymbol": "ExchangeEconomyTests"
         },
         {
           "id": "r281",
@@ -3738,8 +3845,17 @@
         {
           "id": "r285",
           "sourceText": "the welfare theorems — a competitive equilibrium is Pareto efficient, tying U24's equilibrium to efficiency",
-          "status": "partial",
-          "notes": "ParetoEfficiency finds the efficient allocations and WalrasianEquilibrium the clearing prices. Nothing shows that the equilibrium is efficient; WelfareTheorems holds only text."
+          "status": "witnessed",
+          "notes": "ExchangeEconomy decides equilibrium and efficiency by listing all allocations of a finite economy, so the theorem is checked on examples and not proved.",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Relation/Preference/ExchangeEconomy.cs",
+            "DSAExperimentation/Domain/Mathematics/Relation/Preference/ParetoEfficiency.cs"
+          ],
+          "symbol": "ExchangeEconomy",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Relation/Preference/ExchangeEconomyTests.cs"
+          ],
+          "testSymbol": "ExchangeEconomyTests"
         },
         {
           "id": "r286",
@@ -3890,8 +4006,17 @@
         {
           "id": "r297",
           "sourceText": "RL's core is the same Bellman fixed point: MDPs as the Markov-chain + actions model (U6), and value iteration / Q-learning as its synchronous/asynchronous fixed-point iterations (U9).",
-          "status": "partial",
-          "notes": "BellmanValueIteration solves finite Markov decision processes. Q-learning is absent."
+          "status": "covered",
+          "notes": "BellmanValueIteration solves finite Markov decision processes, and QLearning reaches the same values from samples alone.",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Measure/QLearning.cs",
+            "DSAExperimentation/Domain/Mathematics/Measure/MarkovDecisionProcess.cs"
+          ],
+          "symbol": "QLearning",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Measure/QLearningTests.cs"
+          ],
+          "testSymbol": "QLearningTests"
         }
       ],
       "derivedStatus": "partial"
@@ -4178,8 +4303,16 @@
         {
           "id": "r318",
           "sourceText": "prospect theory",
-          "status": "partial",
-          "notes": "AllaisParadox and EllsbergParadox show that expected utility fails. Prospect theory itself, with its value function and probability weighting, is absent."
+          "status": "covered",
+          "notes": "ProspectPreference values any gamble with the value function and the cumulative probability weighting of prospect theory.",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Measure/ProspectPreference.cs"
+          ],
+          "symbol": "ProspectPreference",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Measure/ProspectPreferenceTests.cs"
+          ],
+          "testSymbol": "ProspectPreferenceTests"
         },
         {
           "id": "r319",
@@ -4220,8 +4353,20 @@
         {
           "id": "r322",
           "sourceText": "prospect theory with the Allais/Ellsberg paradoxes — the behavioral facts (expected utility fails descriptively).",
-          "status": "partial",
-          "notes": "AllaisParadox and EllsbergParadox show that expected utility fails. Prospect theory itself, with its value function and probability weighting, is absent."
+          "status": "witnessed",
+          "notes": "ProspectPreference values any gamble and makes the choices of Allais. The two paradoxes themselves are single cases.",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Measure/ProspectPreference.cs",
+            "DSAExperimentation/Domain/Mathematics/Measure/AllaisParadox.cs",
+            "DSAExperimentation/Domain/Mathematics/Measure/EllsbergParadox.cs"
+          ],
+          "symbol": "ProspectPreference",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Measure/ProspectPreferenceTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Measure/AllaisParadoxTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Measure/EllsbergParadoxTests.cs"
+          ],
+          "testSymbol": "ProspectPreferenceTests"
         }
       ],
       "derivedStatus": "partial"
@@ -4542,8 +4687,16 @@
         {
           "id": "r345",
           "sourceText": "decidability",
-          "status": "partial",
-          "notes": "The equivalence of regular languages is only text (FormalLanguageFacts.Decidability); no code decides it, although Minimize would allow it."
+          "status": "covered",
+          "notes": "LanguageEquivalence decides whether two finite automata accept the same words, and gives a shortest word that tells them apart.",
+          "evidence": [
+            "DSAExperimentation/Algorithms/Automata/LanguageEquivalence.cs"
+          ],
+          "symbol": "LanguageEquivalence",
+          "tests": [
+            "DSAExperimentation.Tests/Algorithms/Automata/LanguageEquivalenceTests.cs"
+          ],
+          "testSymbol": "LanguageEquivalenceTests"
         },
         {
           "id": "r346",
@@ -4598,7 +4751,15 @@
           "id": "r350",
           "sourceText": "decidability results — regular equivalence decidable, context-free equivalence undecidable, over U26's computability.",
           "status": "partial",
-          "notes": "The equivalence of regular languages is only text (FormalLanguageFacts.Decidability); no code decides it, although Minimize would allow it."
+          "notes": "LanguageEquivalence decides the equivalence of regular languages. That the equivalence of context-free languages is undecidable is only text (FormalLanguageFacts.Decidability).",
+          "evidence": [
+            "DSAExperimentation/Algorithms/Automata/LanguageEquivalence.cs"
+          ],
+          "symbol": "LanguageEquivalence",
+          "tests": [
+            "DSAExperimentation.Tests/Algorithms/Automata/LanguageEquivalenceTests.cs"
+          ],
+          "testSymbol": "LanguageEquivalenceTests"
         }
       ],
       "derivedStatus": "partial"

@@ -1,3 +1,4 @@
+using DSAExperimentation.Domain.Mathematics.Algebra.Representations;
 using DSAExperimentation.Domain.Mathematics.Algebra.Rings;
 
 namespace DSAExperimentation.Domain.Computing.Circuits;
@@ -76,7 +77,9 @@ public static class NodalAnalysis
             }
         }
 
-        var reducedVoltages = SolveLinear(laplacian, currents);
+        var reducedVoltages = LinearSystem.Solve(
+            RealMatrix.Tabulate(currents.Length, currents.Length, (row, column) => laplacian[row][column]), currents)
+            ?? throw new InvalidOperationException("The nodal Laplacian is singular.");
         var voltages = new double[vertexCount];
 
         for (var node = 0; node < vertexCount; node++)
@@ -88,60 +91,6 @@ public static class NodalAnalysis
     }
 
     private static int ToReduced(int node, int ground) => node < ground ? node : node - 1;
-
-    private static double[] SolveLinear(double[][] matrix, double[] rhs)
-    {
-        var size = rhs.Length;
-        var work = new double[size][];
-
-        for (var row = 0; row < size; row++)
-        {
-            work[row] = new double[size + 1];
-            Array.Copy(matrix[row], work[row], size);
-            work[row][size] = rhs[row];
-        }
-
-        for (var column = 0; column < size; column++)
-        {
-            var pivot = column;
-            for (var row = column + 1; row < size; row++)
-            {
-                if (Math.Abs(work[row][column]) > Math.Abs(work[pivot][column]))
-                {
-                    pivot = row;
-                }
-            }
-
-            if (Math.Abs(work[pivot][column]) < 1e-12)
-            {
-                throw new InvalidOperationException("The nodal Laplacian is singular.");
-            }
-
-            (work[column], work[pivot]) = (work[pivot], work[column]);
-            var divisor = work[column][column];
-
-            for (var value = column; value <= size; value++)
-            {
-                work[column][value] /= divisor;
-            }
-
-            for (var row = 0; row < size; row++)
-            {
-                if (row == column)
-                {
-                    continue;
-                }
-
-                var factor = work[row][column];
-                for (var value = column; value <= size; value++)
-                {
-                    work[row][value] -= factor * work[column][value];
-                }
-            }
-        }
-
-        return [.. Enumerable.Range(0, size).Select(row => work[row][size])];
-    }
 }
 
 /// <summary>The Möbius transformation action of PSL(2, C) on the complex plane.</summary>

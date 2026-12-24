@@ -1,3 +1,5 @@
+using DSAExperimentation.Domain.Mathematics.Algebra.Representations;
+
 namespace DSAExperimentation.Domain.Mathematics.Algebra.Harmonic;
 
 /// <summary>A tiny basis-pursuit solver minimizing the L1 norm over measurement constraints.</summary>
@@ -27,13 +29,8 @@ public static class BasisPursuit
         var bestNorm = double.PositiveInfinity;
         foreach (var subset in Combinations(columns, rows))
         {
-            var square = new double[rows][];
-            for (var row = 0; row < rows; row++)
-            {
-                square[row] = subset.Select(column => matrix[row][column]).ToArray();
-            }
-
-            var solution = SolveSquare(square, measurements);
+            var solution = LinearSystem.Solve(
+                RealMatrix.Tabulate(rows, rows, (row, column) => matrix[row][subset[column]]), measurements);
             if (solution is null)
             {
                 continue;
@@ -78,66 +75,5 @@ public static class BasisPursuit
                 }
             }
         }
-    }
-
-    private static double[]? SolveSquare(double[][] matrix, IReadOnlyList<double> right)
-    {
-        var size = matrix.Length;
-        var augmented = new double[size][];
-        for (var row = 0; row < size; row++)
-        {
-            augmented[row] = new double[size + 1];
-            Array.Copy(matrix[row], augmented[row], size);
-            augmented[row][size] = right[row];
-        }
-
-        for (var column = 0; column < size; column++)
-        {
-            var pivotRow = column;
-            var pivotMagnitude = Math.Abs(augmented[column][column]);
-            for (var row = column + 1; row < size; row++)
-            {
-                var magnitude = Math.Abs(augmented[row][column]);
-                if (magnitude > pivotMagnitude)
-                {
-                    pivotMagnitude = magnitude;
-                    pivotRow = row;
-                }
-            }
-
-            if (pivotMagnitude < 1e-12)
-            {
-                return null;
-            }
-
-            (augmented[column], augmented[pivotRow]) = (augmented[pivotRow], augmented[column]);
-            var pivot = augmented[column][column];
-            for (var inner = column; inner <= size; inner++)
-            {
-                augmented[column][inner] /= pivot;
-            }
-
-            for (var row = 0; row < size; row++)
-            {
-                if (row == column)
-                {
-                    continue;
-                }
-
-                var factor = augmented[row][column];
-                for (var inner = column; inner <= size; inner++)
-                {
-                    augmented[row][inner] -= factor * augmented[column][inner];
-                }
-            }
-        }
-
-        var result = new double[size];
-        for (var index = 0; index < size; index++)
-        {
-            result[index] = augmented[index][size];
-        }
-
-        return result;
     }
 }

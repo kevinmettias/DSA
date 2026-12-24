@@ -300,8 +300,8 @@
         {
           "id": "automata_and_formal_languages",
           "topic": "Automata, pumping lemmas and formal-language closure",
-          "status": "partial",
-          "notes": "Pushdown, Buechi, weighted and tree automata run on finite inputs. Transducers and a decision of the equivalence of regular languages are absent.",
+          "status": "witnessed",
+          "notes": "Pushdown, Buechi, weighted and tree automata run on finite inputs, and LanguageEquivalence decides the equivalence of regular languages. The pumping lemmas are checked on given words. Transducers are absent.",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Category/PushdownAutomaton.cs",
             "DSAExperimentation/Domain/Mathematics/Category/BuchiAutomaton.cs",
@@ -309,7 +309,8 @@
             "DSAExperimentation/Domain/Mathematics/Category/TreeAutomaton.cs",
             "DSAExperimentation/Domain/Mathematics/Category/ChomskyClass.cs",
             "DSAExperimentation/Domain/Mathematics/Category/FormalLanguageFacts.cs",
-            "DSAExperimentation/Domain/Mathematics/Category/RegularLanguageClosure.cs"
+            "DSAExperimentation/Domain/Mathematics/Category/RegularLanguageClosure.cs",
+            "DSAExperimentation/Algorithms/Automata/LanguageEquivalence.cs"
           ],
           "symbol": "PushdownAutomaton",
           "tests": [
@@ -319,7 +320,8 @@
             "DSAExperimentation.Tests/Domain/Mathematics/Category/TreeAutomatonTests.cs",
             "DSAExperimentation.Tests/Domain/Mathematics/Category/ChomskyClassTests.cs",
             "DSAExperimentation.Tests/Domain/Mathematics/Category/FormalLanguageFactsTests.cs",
-            "DSAExperimentation.Tests/Domain/Mathematics/Category/RegularLanguageClosureTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Category/RegularLanguageClosureTests.cs",
+            "DSAExperimentation.Tests/Algorithms/Automata/LanguageEquivalenceTests.cs"
           ],
           "testSymbol": "PushdownAutomatonTests"
         },
@@ -1133,16 +1135,29 @@
         {
           "id": "digital_circuits_and_eda",
           "topic": "Digital circuits, adders, BDD, ATPG, placement and routing",
-          "status": "partial",
-          "notes": "Adders, decision diagrams, fault simulation, placement, routing and partitioning. The D-algorithm, PODEM, scan chains, bounded model checking, simulated annealing and Fiduccia-Mattheyses are absent.",
+          "status": "covered",
+          "notes": "Adders, decision diagrams, placement, routing, partitioning, test generation, scan chains and bounded model checking, each for any circuit or netlist.",
           "evidence": [
             "DSAExperimentation/Domain/Computing/Circuits/Bdd.cs",
-            "DSAExperimentation/Algorithms/EDA/AtpgAndFloorplanning.cs"
+            "DSAExperimentation/Algorithms/EDA/AtpgAndFloorplanning.cs",
+            "DSAExperimentation/Algorithms/Graphs/Cuts/HypergraphBisection.cs",
+            "DSAExperimentation/Algorithms/Graphs/Cuts/MinCutPlacement.cs",
+            "DSAExperimentation/Algorithms/Graphs/Laplacian/QuadraticPlacement.cs",
+            "DSAExperimentation/Algorithms/EDA/PathOrientedTestGeneration.cs",
+            "DSAExperimentation/Domain/Computing/Circuits/ScanChain.cs",
+            "DSAExperimentation/Algorithms/Symbolic/BoundedModelChecking.cs",
+            "DSAExperimentation/Algorithms/EDA/PlacementAndRouting.cs"
           ],
           "symbol": "BddManager",
           "tests": [
             "DSAExperimentation.Tests/Domain/Computing/Circuits/CircuitTests.cs",
-            "DSAExperimentation.Tests/Algorithms/EDA/AtpgAndFloorplanTests.cs"
+            "DSAExperimentation.Tests/Algorithms/EDA/AtpgAndFloorplanTests.cs",
+            "DSAExperimentation.Tests/Algorithms/Graphs/Cuts/HypergraphBisectionTests.cs",
+            "DSAExperimentation.Tests/Algorithms/Graphs/Cuts/MinCutPlacementTests.cs",
+            "DSAExperimentation.Tests/Algorithms/Graphs/Laplacian/QuadraticPlacementTests.cs",
+            "DSAExperimentation.Tests/Algorithms/EDA/PathOrientedTestGenerationTests.cs",
+            "DSAExperimentation.Tests/Domain/Computing/Circuits/ScanChainTests.cs",
+            "DSAExperimentation.Tests/Algorithms/Symbolic/BoundedModelCheckingTests.cs"
           ],
           "testSymbol": "CircuitTests"
         },
@@ -1160,20 +1175,22 @@
         {
           "id": "analog_circuits_and_control",
           "topic": "Nodal analysis, AC circuits, signals and control analysis",
-          "status": "partial",
-          "notes": "Nodal analysis of resistive networks, the impedance of a series circuit, and frequency response. The operational amplifier and nodal analysis with alternating current are absent.",
+          "status": "witnessed",
+          "notes": "Networks of resistors, coils, capacitors and ideal operational amplifiers at any frequency, and the frequency response and root locus of a transfer function. Signals are finite sequences.",
           "evidence": [
             "DSAExperimentation/Domain/Computing/Circuits/AnalogCircuits.cs",
             "DSAExperimentation/Domain/Mathematics/Algebra/Representations/TransferFunction.cs",
             "DSAExperimentation/Domain/Mathematics/Algebra/Representations/OpenLoopResponse.cs",
-            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/RootLocus.cs"
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/RootLocus.cs",
+            "DSAExperimentation/Domain/Computing/Circuits/AmplifierNetwork.cs"
           ],
           "symbol": "NodalAnalysis",
           "tests": [
             "DSAExperimentation.Tests/Domain/Computing/Circuits/CircuitTests.cs",
             "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/TransferFunctionTests.cs",
             "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/OpenLoopResponseTests.cs",
-            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/RootLocusTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/RootLocusTests.cs",
+            "DSAExperimentation.Tests/Domain/Computing/Circuits/AmplifierNetworkTests.cs"
           ],
           "testSymbol": "CircuitTests"
         },
@@ -1585,14 +1602,18 @@
         {
           "id": "kernels_and_optimization",
           "topic": "Kernels and optimization extensions",
-          "status": "partial",
-          "notes": "Linear, polynomial and Gaussian kernels, a kernel perceptron and random forests. There is no support vector machine.",
+          "status": "covered",
+          "notes": "Linear, polynomial and Gaussian kernels, a kernel perceptron, random forests and a support vector machine over any kernel.",
           "evidence": [
-            "DSAExperimentation/Algorithms/Learning/MlExtensions.cs"
+            "DSAExperimentation/Algorithms/Learning/MlExtensions.cs",
+            "DSAExperimentation/Algorithms/Learning/SupportVectorMachine.cs",
+            "DSAExperimentation/Algorithms/Geometry/PairwiseQuadraticMinimizer.cs"
           ],
           "symbol": "Kernels",
           "tests": [
-            "DSAExperimentation.Tests/Algorithms/Learning/MlExtensionsTests.cs"
+            "DSAExperimentation.Tests/Algorithms/Learning/MlExtensionsTests.cs",
+            "DSAExperimentation.Tests/Algorithms/Learning/SupportVectorMachineTests.cs",
+            "DSAExperimentation.Tests/Algorithms/Geometry/PairwiseQuadraticMinimizerTests.cs"
           ],
           "testSymbol": "MlExtensionsTests"
         },
@@ -1610,21 +1631,23 @@
         {
           "id": "microeconomic_theory",
           "topic": "Arrow, mechanism design, welfare theorems and revealed preference",
-          "status": "partial",
-          "notes": "Arrow's search over three alternatives, the Vickrey auction, revealed preference and efficient allocations. The welfare theorems are only text.",
+          "status": "witnessed",
+          "notes": "Arrow's search over three alternatives, the Vickrey auction, revealed preference and efficient allocations. The first welfare theorem is checked on finite economies; the second is only text.",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Relation/Preference/SocialChoiceAxioms.cs",
             "DSAExperimentation/Domain/Mathematics/Relation/Preference/VickreyAuction.cs",
             "DSAExperimentation/Domain/Mathematics/Relation/Preference/RevealedPreference.cs",
             "DSAExperimentation/Domain/Mathematics/Relation/Preference/ParetoEfficiency.cs",
-            "DSAExperimentation/Domain/Mathematics/Relation/Preference/WelfareTheorems.cs"
+            "DSAExperimentation/Domain/Mathematics/Relation/Preference/WelfareTheorems.cs",
+            "DSAExperimentation/Domain/Mathematics/Relation/Preference/ExchangeEconomy.cs"
           ],
           "symbol": "SocialChoiceAxioms",
           "tests": [
             "DSAExperimentation.Tests/Domain/Mathematics/Relation/Preference/SocialChoiceAxiomsTests.cs",
             "DSAExperimentation.Tests/Domain/Mathematics/Relation/Preference/VickreyAuctionTests.cs",
             "DSAExperimentation.Tests/Domain/Mathematics/Relation/Preference/RevealedPreferenceTests.cs",
-            "DSAExperimentation.Tests/Domain/Mathematics/Relation/Preference/ParetoEfficiencyTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Relation/Preference/ParetoEfficiencyTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Relation/Preference/ExchangeEconomyTests.cs"
           ],
           "testSymbol": "SocialChoiceAxiomsTests"
         },
@@ -1828,18 +1851,20 @@
         {
           "id": "prospect_ambiguity_and_behavioural_decision",
           "topic": "Prospect theory, Allais/Ellsberg and behavioural decision",
-          "status": "partial",
-          "notes": "The Allais and Ellsberg choices, which no expected utility explains. Prospect theory itself is absent.",
+          "status": "witnessed",
+          "notes": "ProspectPreference values any gamble with the value function and probability weighting of prospect theory. The Allais and Ellsberg choices are single cases.",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Measure/AllaisParadox.cs",
             "DSAExperimentation/Domain/Mathematics/Measure/EllsbergParadox.cs",
-            "DSAExperimentation/Domain/Mathematics/Measure/ExpectedUtility.cs"
+            "DSAExperimentation/Domain/Mathematics/Measure/ExpectedUtility.cs",
+            "DSAExperimentation/Domain/Mathematics/Measure/ProspectPreference.cs"
           ],
           "symbol": "AllaisParadox",
           "tests": [
             "DSAExperimentation.Tests/Domain/Mathematics/Measure/AllaisParadoxTests.cs",
             "DSAExperimentation.Tests/Domain/Mathematics/Measure/EllsbergParadoxTests.cs",
-            "DSAExperimentation.Tests/Domain/Mathematics/Measure/ExpectedUtilityTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Measure/ExpectedUtilityTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Measure/ProspectPreferenceTests.cs"
           ],
           "testSymbol": "AllaisParadoxTests"
         },

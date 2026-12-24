@@ -637,13 +637,14 @@ Rules for every item: start each fix with a test that fails on the current code 
     - The tests of `Concentration` compared formulas with themselves. All four bounds are now compared with exact binomial tails in 2,700 cases.
   - Left as they are: `StandardModel` still describes its groups in strings, 49 older files of the mathematics tree are named for none of their types, and the learning index does not say where a concept came from.
 
-- **X5. Implement what X4 found missing (not started, 2026-12-24).** The 9 missing and 21 partial requirements name about 30 topics that no code computes. Each becomes a structure or an algorithm filed by what it is, not by its field, with expected values from outside the implementation. Done when each requirement below is `covered` or `witnessed` for what the code really does, or is struck because the owner does not want it.
-  - Decisions and fixed points: the equivalence of regular languages (r345, r350), Q-learning (r297), the value function and probability weighting of prospect theory (r318, r322), the first welfare theorem checked on an economy (r280, r285), portfolio choice by mean and variance (r163), and a support vector machine (r061).
-  - Networks, linear maps and spectra: the pose of a linked arm (r164), the frequencies of a string or a membrane from a Laplacian (r170), and the ideal operational amplifier in nodal analysis (r151).
-  - Circuits: simulated annealing, quadratic and min-cut placement and Fiduccia-Mattheyses (r149), bounded model checking (r155), and PODEM with scan chains (r156).
-  - Logic, types and computability: separation logic (r182), inductive and coinductive types (r199, r204), club and stationary sets and diamond (r194, r198), Kleene's O (r217), infinite-time machines and computation over the reals (r219), and BPP, RP and the W-hierarchy as more than names (r227).
-  - Study: what to study next from what is mastered (r104, r113), when to review again (r116), grading the law and the explanation as well as the invariant (r114), and a catalog that is synced from its sources, LMFDB first (r101, r103).
-  - Topology: the chirality of knots and of Möbius molecules, which a linking number does not reach (r7e of the chemistry objective).
+- **X5. Implement what X4 found missing (in progress, 2026-12-24).** X4 left 9 missing and 21 partial requirements, about 30 topics that no code computed. Each becomes a structure or an algorithm filed by what it is, not by its field, with expected values from outside the implementation. Done when each requirement below is `covered` or `witnessed` for what the code really does, or is struck because the owner does not want it.
+  - Decisions and fixed points, done: `LanguageEquivalence` (r345, r350), `QLearning` (r297), `ProspectPreference` (r318, r322), `ExchangeEconomy` (r280, r285), `MeanVariancePortfolio` (r163) and `SupportVectorMachine` (r061). The last two are one quadratic program, `PairwiseQuadraticMinimizer`.
+  - Networks, linear maps and spectra, done: `ScrewChain` (r164), `StandingWaves` (r170) and `AmplifierNetwork` (r151). `LinearSystem` replaces three private copies of Gaussian elimination.
+  - Circuits, done: `SimulatedAnnealing` with `FloorplanAnnealing`, `QuadraticPlacement`, `MinCutPlacement` and `HypergraphBisection` (r149), `BoundedModelChecking` over `CircuitEncoding` (r155), and `PathOrientedTestGeneration` with `ScanChain` (r156).
+  - Context-free grammars, open: that no algorithm decides their equivalence is only text (the other half of r350).
+  - Logic, types and computability, open: separation logic (r182), inductive and coinductive types (r199, r204), club and stationary sets and diamond (r194, r198), Kleene's O (r217), infinite-time machines and computation over the reals (r219), and BPP, RP and the W-hierarchy as more than names (r227).
+  - Study, open: what to study next from what is mastered (r104, r113), when to review again (r116), grading the law and the explanation as well as the invariant (r114), and a catalog that is synced from its sources, LMFDB first (r101, r103).
+  - Topology, open: the chirality of knots and of Möbius molecules, which a linking number does not reach (r7e of the chemistry objective).
 
 ### Nomos tooling issues, for Nomos's own track (recorded 2026-12-08)
 

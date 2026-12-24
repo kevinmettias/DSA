@@ -1,3 +1,5 @@
+using DSAExperimentation.Domain.Mathematics.Algebra.Representations;
+
 namespace DSAExperimentation.Domain.Mathematics.Measure;
 
 /// <summary>Finite multivariate covariance, OLS and 2D principal-component witnesses.</summary>
@@ -95,7 +97,7 @@ public static class SecondMomentEstimators
             }
         }
 
-        return Solve(normal, rhs);
+        return LinearSystem.Solve(normal, rhs) ?? throw new InvalidOperationException("Normal equations are singular.");
     }
 
     /// <summary>The leading unit eigenvector of a 2x2 symmetric covariance matrix.</summary>
@@ -118,73 +120,5 @@ public static class SecondMomentEstimators
 
         var angle = 0.5 * Math.Atan2(2 * b, a - d);
         return [Math.Cos(angle), Math.Sin(angle)];
-    }
-
-    private static double[] Solve(double[,] matrix, double[] rhs)
-    {
-        var size = rhs.Length;
-        var augmented = new double[size, size + 1];
-        for (var row = 0; row < size; row++)
-        {
-            for (var column = 0; column < size; column++)
-            {
-                augmented[row, column] = matrix[row, column];
-            }
-
-            augmented[row, size] = rhs[row];
-        }
-
-        for (var column = 0; column < size; column++)
-        {
-            var pivot = column;
-            for (var row = column + 1; row < size; row++)
-            {
-                if (Math.Abs(augmented[row, column]) > Math.Abs(augmented[pivot, column]))
-                {
-                    pivot = row;
-                }
-            }
-
-            if (Math.Abs(augmented[pivot, column]) < 1e-12)
-            {
-                throw new InvalidOperationException("Normal equations are singular.");
-            }
-
-            if (pivot != column)
-            {
-                for (var inner = 0; inner <= size; inner++)
-                {
-                    (augmented[column, inner], augmented[pivot, inner]) = (augmented[pivot, inner], augmented[column, inner]);
-                }
-            }
-
-            var scale = augmented[column, column];
-            for (var inner = column; inner <= size; inner++)
-            {
-                augmented[column, inner] /= scale;
-            }
-
-            for (var row = 0; row < size; row++)
-            {
-                if (row == column)
-                {
-                    continue;
-                }
-
-                var factor = augmented[row, column];
-                for (var inner = column; inner <= size; inner++)
-                {
-                    augmented[row, inner] -= factor * augmented[column, inner];
-                }
-            }
-        }
-
-        var result = new double[size];
-        for (var index = 0; index < size; index++)
-        {
-            result[index] = augmented[index, size];
-        }
-
-        return result;
     }
 }

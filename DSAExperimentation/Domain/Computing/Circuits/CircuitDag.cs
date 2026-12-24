@@ -32,6 +32,7 @@ public sealed class BooleanCircuit
         _gates = gates;
         _outputs = outputs;
         _depths = depths;
+        Gates = [.. gates.Select(gate => (gate.Kind, (IReadOnlyList<int>)gate.Inputs))];
     }
 
     /// <summary>The number of primary inputs.</summary>
@@ -39,6 +40,12 @@ public sealed class BooleanCircuit
 
     /// <summary>The gate count (the combinational area).</summary>
     public int GateCount => _gates.Length;
+
+    /// <summary>The gates in an order in which each reads only nodes before it. Nodes are numbered from the inputs on.</summary>
+    public IReadOnlyList<(LogicGate Kind, IReadOnlyList<int> Inputs)> Gates { get; }
+
+    /// <summary>The node of each output.</summary>
+    public IReadOnlyList<int> Outputs => _outputs;
 
     /// <summary>The critical-path gate depth.</summary>
     public int Depth => _outputs.Length == 0 ? 0 : _outputs.Max(output => _depths[output]);
@@ -89,6 +96,37 @@ public sealed class BooleanCircuit
         }
 
         return [.. _outputs.Select(output => values[output])];
+    }
+
+    /// <summary>Builds a circuit from its gates.</summary>
+    /// <param name="inputCount">The number of primary inputs, which are the first nodes.</param>
+    /// <param name="gates">The gates in order, each a node of its own that reads nodes before it.</param>
+    /// <param name="outputs">The node of each output.</param>
+    /// <returns>The circuit.</returns>
+    public static BooleanCircuit FromGates(
+        int inputCount, IEnumerable<(LogicGate Kind, int[] Inputs)> gates, IReadOnlyList<int> outputs)
+    {
+        ArgumentOutOfRangeException.ThrowIfNegative(inputCount);
+        ArgumentNullException.ThrowIfNull(gates);
+        ArgumentNullException.ThrowIfNull(outputs);
+        var builder = new Builder(inputCount);
+        var nodes = inputCount;
+        foreach (var (kind, inputs) in gates)
+        {
+            if (inputs.Length != (kind == LogicGate.Not ? 1 : 2))
+            {
+                throw new ArgumentException("A negation reads one node and every other gate two.", nameof(gates));
+            }
+
+            nodes = builder.Add(kind, inputs) + 1;
+        }
+
+        if (outputs.Any(output => output < 0 || output >= nodes))
+        {
+            throw new ArgumentOutOfRangeException(nameof(outputs), "Every output must be a node of the circuit.");
+        }
+
+        return builder.Build([.. outputs]);
     }
 
     /// <summary>A half adder: inputs a, b; outputs sum and carry.</summary>
