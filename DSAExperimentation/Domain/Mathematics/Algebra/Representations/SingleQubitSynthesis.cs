@@ -9,21 +9,9 @@ namespace DSAExperimentation.Domain.Mathematics.Algebra.Representations;
 /// <param name="GlobalPhase">The global phase offset.</param>
 public readonly record struct EulerAngles(double Alpha, double Beta, double Gamma, double GlobalPhase);
 
-/// <summary>Single-qubit unitary synthesis and finite Clifford+T gate approximation.</summary>
+/// <summary>Writes a unitary of one qubit as three rotations about axes and a phase.</summary>
 public static class SingleQubitSynthesis
 {
-    private static readonly Complex[][] HadamardMatrix =
-    [
-        [new Complex(1.0 / Math.Sqrt(2.0), 0), new Complex(1.0 / Math.Sqrt(2.0), 0)],
-        [new Complex(1.0 / Math.Sqrt(2.0), 0), new Complex(-1.0 / Math.Sqrt(2.0), 0)],
-    ];
-
-    private static readonly Complex[][] TMatrix =
-    [
-        [Complex.One, Complex.Zero],
-        [Complex.Zero, new Complex(Math.Cos(Math.PI / 4), Math.Sin(Math.PI / 4))],
-    ];
-
     /// <summary>Builds the Z-rotation matrix exp(-i α Z / 2).</summary>
     /// <param name="angle">The rotation angle in radians.</param>
     /// <returns>The two-by-two unitary matrix.</returns>
@@ -128,80 +116,6 @@ public static class SingleQubitSynthesis
 
         return 1.0 - Math.Min(1.0, trace.Magnitude / 2.0);
     }
-
-    /// <summary>Applies a word over gates H and T to the identity matrix.</summary>
-    /// <param name="word">A word over the characters H and T, applied left to right.</param>
-    /// <returns>The resulting unitary matrix.</returns>
-    public static Complex[][] ApplyWord(string word)
-    {
-        ArgumentNullException.ThrowIfNull(word);
-        var matrix = Identity();
-        foreach (var symbol in word)
-        {
-            matrix = symbol switch
-            {
-                'H' => Multiply(HadamardMatrix, matrix),
-                'T' => Multiply(TMatrix, matrix),
-                _ => throw new ArgumentException($"Unknown gate symbol '{symbol}'.", nameof(word)),
-            };
-        }
-
-        return matrix;
-    }
-
-    /// <summary>Searches Clifford+T words up to a length for the closest approximation to a target.</summary>
-    /// <param name="target">The target unitary.</param>
-    /// <param name="maximumLength">The maximum word length, between 0 and 14.</param>
-    /// <returns>The best word and its phase-invariant distance.</returns>
-    public static (string Word, double Distance) ApproximateCliffordT(Complex[][] target, int maximumLength)
-    {
-        ValidateUnitary(target);
-        if (maximumLength < 0 || maximumLength > 14)
-        {
-            throw new ArgumentOutOfRangeException(nameof(maximumLength));
-        }
-
-        var bestWord = string.Empty;
-        var bestDistance = Distance(Identity(), target);
-        if (bestDistance < 1e-12)
-        {
-            return (bestWord, 0);
-        }
-
-        for (var length = 1; length <= maximumLength; length++)
-        {
-            var total = 1 << length;
-            for (var mask = 0; mask < total; mask++)
-            {
-                var buffer = new char[length];
-                for (var index = 0; index < length; index++)
-                {
-                    buffer[index] = ((mask >> index) & 1) == 0 ? 'H' : 'T';
-                }
-
-                var word = new string(buffer);
-                var distance = Distance(ApplyWord(word), target);
-                if (distance < bestDistance)
-                {
-                    bestDistance = distance;
-                    bestWord = word;
-                }
-
-                if (bestDistance < 1e-12)
-                {
-                    return (bestWord, bestDistance);
-                }
-            }
-        }
-
-        return (bestWord, bestDistance);
-    }
-
-    private static Complex[][] Identity() =>
-    [
-        [Complex.One, Complex.Zero],
-        [Complex.Zero, Complex.One],
-    ];
 
     private static Complex[][] Multiply(Complex[][] left, Complex[][] right) =>
     [

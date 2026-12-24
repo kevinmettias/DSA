@@ -22,19 +22,4 @@ public sealed class SingleQubitSynthesisTests
             Assert.True(SingleQubitSynthesis.Distance(matrix, reconstructed) < 1e-8);
         }
     }
-
-    [Fact]
-    public void CliffordTApproximation_FindsExactSmallGateWords()
-    {
-        var hth = SingleQubitSynthesis.ApplyWord("HTH");
-        var (word, distance) = SingleQubitSynthesis.ApproximateCliffordT(hth, maximumLength: 3);
-        Assert.True(distance < 1e-9);
-        Assert.Contains(word, new[] { "HTH", "THH", "HHT" });
-
-        var tt = SingleQubitSynthesis.ApplyWord("TT");
-        var phase = SingleQubitSynthesis.ApplyWord("TTTTTTTT");
-        Assert.True(SingleQubitSynthesis.Distance(phase, SingleQubitSynthesis.ApplyWord("")) < 1e-9);
-        var result = SingleQubitSynthesis.ApproximateCliffordT(tt, maximumLength: 2);
-        Assert.True(result.Distance < 1e-9);
-    }
 }

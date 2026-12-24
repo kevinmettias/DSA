@@ -31,24 +31,6 @@ public sealed class UniversalGateSetsTests
         Assert.True(counts[^1] > 4 * 24);
     }
 
-    // A turn by 0.3 about the z axis is no product of H and T. Longer words come closer to it.
-    [Fact]
-    public void LongerWords_ApproximateATargetBetter()
-    {
-        Complex[][] target =
-        [
-            [new(Math.Cos(0.15), -Math.Sin(0.15)), Complex.Zero],
-            [Complex.Zero, new(Math.Cos(0.15), Math.Sin(0.15))],
-        ];
-        double[] errors =
-            [.. new[] { 0, 8, 13 }.Select(length => SingleQubitSynthesis.ApproximateCliffordT(target, length).Distance)];
-
-        Assert.Equal(1 - Math.Cos(0.15), errors[0], 12);
-        Assert.True(errors[2] < errors[0]);
-        Assert.True(errors[1] >= errors[2]);
-        Assert.True(errors[2] > 0);
-    }
-
     // Ten turns by a small angle and none are eleven rotations.
     [Theory]
     [InlineData(1e-2)]
