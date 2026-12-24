@@ -13,6 +13,11 @@ namespace DSAExperimentation.Benchmarks.Tests.Baseline;
 internal static class ReportText
 {
     public const string PinnedJob = "(IterationCount=15, LaunchCount=1, WarmupCount=6)";
+    public const string Processor = "Test Processor";
+
+    // What BenchmarkDotNet writes for every machine whose processor it cannot name.
+    public const string UnnamedProcessor = "Unknown processor";
+    public const string Runtime = ".NET 10.0.0";
     public const string FirstHash = "Job-ABCDEF";
     public const string SecondHash = "Job-ZYXWVU";
 
@@ -54,14 +59,18 @@ internal static class ReportText
             ["Title"] = "DSAExperimentation.Benchmarks",
             ["HostEnvironmentInfo"] = new Dictionary<string, object?>
             {
-                ["ProcessorName"] = "Test Processor",
-                ["RuntimeVersion"] = ".NET 10.0.0",
+                ["ProcessorName"] = Processor,
+                ["RuntimeVersion"] = Runtime,
             },
             ["Benchmarks"] = benchmarks,
         };
 
         return JsonSerializer.Serialize(report);
     }
+
+    // The same report as another machine or runtime writes it.
+    public static string From(string processor, string runtime, string report) =>
+        report.Replace(Processor, processor, StringComparison.Ordinal).Replace(Runtime, runtime, StringComparison.Ordinal);
 
     // BenchmarkDotNet names a benchmark twice, differently, and the difference is the whole
     // reason this helper composes the two fields separately. FullName carries the parameters

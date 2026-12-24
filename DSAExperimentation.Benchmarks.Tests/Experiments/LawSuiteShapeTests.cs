@@ -24,6 +24,22 @@ public sealed partial class LawSuiteShapeTests
         Assert.Null(LawSuiteShape.Find(compilation, ExperimentsProbeConstants.LawHolderClass));
     }
 
+    // A second abstract class of the suite's name, in another namespace, leaves open which one is meant. The marked class
+    // becomes an error that names both.
+    [Fact]
+    public void Find_TwoSuitesOfOneName_IsNoneAndTheGeneratorNamesBoth()
+    {
+        const string Other = $"namespace Elsewhere {{ public abstract class {ExperimentsProbeConstants.SuiteName}<T> {{ protected abstract T Create(int first); }} }}";
+        var compilation = ExperimentsGeneratorProbe.Compiled(ExperimentsProbeConstants.LawHolder, Other);
+        var text = ExperimentsGeneratorProbe.GeneratedText(ExperimentsProbeConstants.LawHolder, Other);
+
+        Assert.Null(LawSuiteShape.Find(compilation, ExperimentsProbeConstants.SuiteName));
+        Assert.Contains("#error", text, StringComparison.Ordinal);
+        Assert.Contains($"Elsewhere.{ExperimentsProbeConstants.SuiteName}<T>", text, StringComparison.Ordinal);
+        Assert.Contains($"{ExperimentsProbeConstants.LawHolderNamespace}.{ExperimentsProbeConstants.SuiteName}<", text, StringComparison.Ordinal);
+        Assert.DoesNotContain("#error", ExperimentsGeneratorProbe.GeneratedText(ExperimentsProbeConstants.LawHolder), StringComparison.Ordinal);
+    }
+
     [Fact]
     public void DerivedFor_ClosesTheSuiteOverTheFactorysReturnType()
     {

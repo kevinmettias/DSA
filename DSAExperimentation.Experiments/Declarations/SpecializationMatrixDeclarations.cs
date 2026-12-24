@@ -27,7 +27,7 @@ public static class SpecializationMatrixDeclarations
             "Binary tree",
             [
                 Representation("General graph", "an arbitrary graph over vertices and successors"),
-                Representation("Validated DAG", "a graph with unique ancestry and acyclicity checked at construction"),
+                Representation("Validated DAG", "a graph whose acyclicity is checked at construction; descendants may be shared"),
                 Representation("Validated tree", "a tree with one root and a unique parent for every other vertex"),
                 Representation("Binary tree", "a tree whose vertices have at most two ordered child slots"),
             ],

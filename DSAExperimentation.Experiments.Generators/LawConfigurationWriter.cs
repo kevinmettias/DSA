@@ -41,9 +41,8 @@ internal static class LawConfigurationWriter
 
         if (lawSuite is null || LawSuiteShape.Find(compilation, lawSuite) is not { } suite)
         {
-            return LawText.Refusal(holder, $"names {family.Name}, whose law suite '{lawSuite}' is no abstract class declaring an abstract Create here");
+            return LawText.Refusal(holder, $"names {family.Name}, whose law suite '{lawSuite}' {LawSuiteShape.WhyNone(compilation, lawSuite)}");
         }
-
 
         var configurations = new List<string>();
 
@@ -58,7 +57,7 @@ internal static class LawConfigurationWriter
             {
                 return LawText.Refusal(
                     holder,
-                    $"names {family.Name}, whose configuration {DeclarationReader.NameOf(declared.Factory, declared.Facts)} names law suite '{configurationSuiteName}', which is no abstract class here");
+                    $"names {family.Name}, whose configuration {DeclarationReader.NameOf(declared.Factory, declared.Facts)} names law suite '{configurationSuiteName}', which {LawSuiteShape.WhyNone(compilation, configurationSuiteName)}");
             }
 
             var extra = DeclarationReader.LawSuiteArgumentsOf(declared.Facts);

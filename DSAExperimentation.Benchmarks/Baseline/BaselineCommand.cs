@@ -75,6 +75,12 @@ internal static class BaselineCommand
         {
             var run = BenchmarkBaseline.Merge(ReportTexts(options, output).Select(BenchmarkBaseline.Read));
 
+            // A report that already existed may be from any machine. Only what was run just now is from this one.
+            if (options.Report is null)
+            {
+                run = run.MeasuredOn(MachineProcessor.Name());
+            }
+
             return options.Recording
                 ? Record(options, baselinePath, run, output)
                 : Compare(options, baselinePath, run, output);
@@ -130,6 +136,20 @@ internal static class BaselineCommand
             output.WriteLine(
                 $"{Name}: the two runs used different jobs, so their numbers measure the job as much as the "
                 + "code. Re-record the baseline under this job, or run the comparison without one.");
+        }
+
+        if (!comparison.HostsMatch || !comparison.ProcessorsMatch)
+        {
+            output.WriteLine($"{Name}: the baseline is from {comparison.BaselineHost}, this run from {comparison.CurrentHost}.");
+            output.WriteLine(comparison switch
+            {
+                { ProcessorsAreNamed: false } =>
+                    $"{Name}: a machine whose processor is not named cannot be identified, so nothing shows that both runs are "
+                    + "from the same one. Record and compare without --report, which adds the name of this machine's.",
+                { ProcessorsMatch: true } =>
+                    $"{Name}: the processor is the same, so the numbers are compared, but a difference can be the runtime's.",
+                _ => $"{Name}: another processor measures itself as much as the code. Re-record the baseline on this machine.",
+            });
         }
 
         foreach (var name in comparison.Missing)

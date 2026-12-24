@@ -32,11 +32,12 @@ internal static class ExperimentsGeneratorProbe
     }
 
     // Everything the generators wrote, as one text.
-    public static string GeneratedText(string holder) =>
-        string.Concat(Driver().RunGenerators(Compiled(holder)).GetRunResult().GeneratedTrees.Select(tree => tree.ToString()));
+    public static string GeneratedText(string holder, params string[] others) =>
+        string.Concat(Driver().RunGenerators(Compiled(holder, others)).GetRunResult().GeneratedTrees.Select(tree => tree.ToString()));
 
-    // The consuming assembly before generation, referencing the family's assembly as an image.
-    public static CSharpCompilation Compiled(string holder)
+    // The consuming assembly before generation, with any other sources of its own, referencing the family's assembly as an
+    // image.
+    public static CSharpCompilation Compiled(string holder, params string[] others)
     {
         var family = CSharpCompilation.Create(
             FamiliesAssembly, [CSharpSyntaxTree.ParseText(ExperimentsProbeConstants.Family)], Platform.Value, Library);
@@ -47,7 +48,7 @@ internal static class ExperimentsGeneratorProbe
 
         return CSharpCompilation.Create(
             ConsumerAssembly,
-            [CSharpSyntaxTree.ParseText(ExperimentsProbeConstants.Suite), CSharpSyntaxTree.ParseText(holder)],
+            [CSharpSyntaxTree.ParseText(ExperimentsProbeConstants.Suite), .. others.Prepend(holder).Select(source => CSharpSyntaxTree.ParseText(source))],
             [.. Platform.Value, MetadataReference.CreateFromImage(image.ToArray())],
             Library);
     }

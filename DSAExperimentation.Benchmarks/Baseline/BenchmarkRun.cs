@@ -10,4 +10,25 @@ namespace DSAExperimentation.Benchmarks.Baseline;
 internal sealed record BenchmarkRun(
     string Job,
     string Host,
-    IReadOnlyList<BenchmarkReading> Readings);
+    IReadOnlyList<BenchmarkReading> Readings)
+{
+    // Between the processor and the runtime in Host.
+    public const string HostSeparator = " | ";
+
+    // What the processor of a report is called when BenchmarkDotNet could not name it, or wrote nothing about it.
+    private const string UnnamedPrefix = "unknown";
+
+    // The processor of a host, or null when it has no name. Two unnamed processors are not known to be the same.
+    public static string? ProcessorOf(string host)
+    {
+        var processor = host.Split(HostSeparator)[0];
+
+        return processor.StartsWith(UnnamedPrefix, StringComparison.OrdinalIgnoreCase) ? null : processor;
+    }
+
+    // This run with a name for its processor, if the report has none and one is given.
+    public BenchmarkRun MeasuredOn(string? processor) =>
+        processor is null || ProcessorOf(Host) is not null
+            ? this
+            : this with { Host = string.Join(HostSeparator, Host.Split(HostSeparator).Skip(1).Prepend(processor)) };
+}

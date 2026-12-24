@@ -10453,7 +10453,7 @@ internal static class ProblemSpecializations
             PrefixScanChain,
             "Precomputed or running partial aggregation",
             "Accumulate prefix totals, balances, or differences while scanning",
-            "Static finite sequence of group-valued or balance-changing entries",
+            "Static finite sequence whose entries combine associatively into a running total, balance or state",
             "State updates are local and recorded prefix states can be matched or compared",
             algebra,
             representation,

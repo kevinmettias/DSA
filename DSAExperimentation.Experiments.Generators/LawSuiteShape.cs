@@ -36,16 +36,33 @@ internal sealed class LawSuiteShape(INamedTypeSymbol suite, IMethodSymbol? creat
         : string.Join(GeneratorConstants.ListSeparator, create.Parameters.Select(
             parameter => $"{parameter.Type.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat)} {parameter.Name}"));
 
-    /// <summary>The abstract suite named <paramref name="name"/> in the compilation, or none; its abstract Create or Build
-    /// is found when one exists, and a suite without one is closed over its configuration type alone.</summary>
+    /// <summary>The one abstract suite named <paramref name="name"/> in the compilation; none when no class or several have
+    /// the name, which <see cref="WhyNone"/> tells apart. Its abstract Create or Build is found when one exists, and a suite
+    /// without one is closed over its configuration type alone.</summary>
     public static LawSuiteShape? Find(Compilation compilation, string name)
     {
-        var suite = compilation.GetSymbolsWithName(name, SymbolFilter.Type).OfType<INamedTypeSymbol>()
-            .FirstOrDefault(type => type is { IsAbstract: true });
-        var create = AbstractMethodOf(suite, CreateName) ?? AbstractMethodOf(suite, BuildName);
+        var suites = AbstractClassesNamed(compilation, name);
 
-        return suite is not null ? new LawSuiteShape(suite, create) : null;
+        return suites.Count == 1
+            ? new LawSuiteShape(suites[0], AbstractMethodOf(suites[0], CreateName) ?? AbstractMethodOf(suites[0], BuildName))
+            : null;
     }
+
+    /// <summary>Why <see cref="Find"/> gives nothing for a name, as the end of a sentence that starts with the name.</summary>
+    public static string WhyNone(Compilation compilation, string? name)
+    {
+        var suites = name is null ? [] : AbstractClassesNamed(compilation, name);
+
+        return suites.Count > 1
+            ? $"is the name of {suites.Count} abstract classes here: {string.Join(GeneratorConstants.ListSeparator, suites.Select(suite => suite.ToDisplayString()))}"
+            : "is no abstract class here";
+    }
+
+    // A declaration gives a suite's bare name, so classes of that name in different namespaces cannot be told apart.
+    private static List<INamedTypeSymbol> AbstractClassesNamed(Compilation compilation, string name) =>
+        [.. compilation.GetSymbolsWithName(name, SymbolFilter.Type).OfType<INamedTypeSymbol>()
+            .Where(type => type is { IsAbstract: true, TypeKind: TypeKind.Class })
+            .OrderBy(type => type.ToDisplayString(), System.StringComparer.Ordinal)];
 
     // The abstract method of the suite or one of its bases.
     private static IMethodSymbol? AbstractMethodOf(INamedTypeSymbol? type, string name)

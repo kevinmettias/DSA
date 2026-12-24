@@ -233,6 +233,8 @@ internal static class BenchmarkBaseline
         return new BaselineComparison(
             baseline.Job,
             current.Job,
+            baseline.Host,
+            current.Host,
             regressions,
             improvements,
             missing,
@@ -360,7 +362,7 @@ internal static class BenchmarkBaseline
             return Unknown;
         }
 
-        return $"{Optional(host, "ProcessorName")} | {Optional(host, "RuntimeVersion")}";
+        return $"{Optional(host, "ProcessorName")}{BenchmarkRun.HostSeparator}{Optional(host, "RuntimeVersion")}";
     }
 
     private static string Required(JsonElement element, string property) =>

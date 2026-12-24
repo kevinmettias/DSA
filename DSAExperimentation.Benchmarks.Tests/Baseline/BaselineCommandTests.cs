@@ -103,6 +103,26 @@ public sealed partial class BaselineCommandTests
         Assert.Contains("NO VERDICT", output, StringComparison.Ordinal);
     }
 
+    // A report given as a file is never given this machine's name, since it may come from another.
+    [Fact]
+    public void Run_Compare_ReportsThatNameNoProcessor_SaysTheMachineCannotBeIdentified()
+    {
+        using var scratch = new ScratchDirectory();
+        var baseline = scratch.At("baseline.tsv");
+        var report = scratch.Write(
+            "unnamed-report-full.json",
+            ReportText.From(ReportText.UnnamedProcessor, ReportText.Runtime, ReportText.Of((Slow, OneMillisecond, 64))));
+
+        Assert.Equal(Success, Run("baseline", "record", "--report", report, "--baseline", baseline).Code);
+
+        var (code, output, _) = Run("baseline", "compare", "--report", report, "--baseline", baseline);
+
+        Assert.Equal(Refused, code);
+        Assert.Contains("cannot be identified", output, StringComparison.Ordinal);
+        Assert.DoesNotContain("another processor", output, StringComparison.Ordinal);
+        Assert.Contains("NO VERDICT", output, StringComparison.Ordinal);
+    }
+
     [Fact]
     public void Run_Compare_ABaselineArmMissingFromTheRun_RefusesRatherThanCompares()
     {

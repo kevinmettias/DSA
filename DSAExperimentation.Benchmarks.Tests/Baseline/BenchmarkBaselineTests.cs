@@ -299,6 +299,53 @@ public sealed partial class BenchmarkBaselineTests
         Assert.False(comparison.Regressed);
     }
 
+    // Another machine is no verdict about the code, however much slower it is. A newer runtime on the same machine still is
+    // one, and the difference between the two is kept for the reader.
+    [Fact]
+    public void Compare_ARunOnAnotherMachine_IsNotComparable()
+    {
+        var before = ReportText.Of((Slow, OneMillisecond, 64));
+        var after = ReportText.Of((Slow, 3 * OneMillisecond, 64));
+        var elsewhere = Compared(before, ReportText.From("Another Processor", ReportText.Runtime, after));
+        var updated = Compared(before, ReportText.From(ReportText.Processor, ".NET 10.0.1", after));
+
+        Assert.False(elsewhere.ProcessorsMatch);
+        Assert.False(elsewhere.IsUsable);
+        Assert.True(updated.ProcessorsMatch);
+        Assert.False(updated.HostsMatch);
+        Assert.True(updated is { IsUsable: true, Regressed: true });
+        Assert.True(Compared(before, after).HostsMatch);
+    }
+
+    // Two machines whose processors have no name look alike, and that does not make them one machine.
+    [Fact]
+    public void Compare_TwoUnnamedProcessors_IsNotComparable()
+    {
+        var report = ReportText.From(ReportText.UnnamedProcessor, ReportText.Runtime, ReportText.Of((Slow, OneMillisecond, 64)));
+        var comparison = Compared(report, report);
+
+        Assert.True(comparison.HostsMatch);
+        Assert.False(comparison.ProcessorsAreNamed);
+        Assert.False(comparison.ProcessorsMatch);
+        Assert.False(comparison.IsUsable);
+        Assert.False(Compared(ReportText.Of((Slow, OneMillisecond, 64)), report).IsUsable);
+    }
+
+    // The name that the machine gives fills in for one that is missing, survives the file, and never replaces one.
+    [Fact]
+    public void MeasuredOn_NamesOnlyAProcessorWithoutAName()
+    {
+        var unnamed = BenchmarkBaseline.Read(
+            ReportText.From(ReportText.UnnamedProcessor, ReportText.Runtime, ReportText.Of((Slow, OneMillisecond, 64))));
+        var named = unnamed.MeasuredOn("This Processor");
+        var recorded = BenchmarkBaseline.Parse(BenchmarkBaseline.Record(named, "*", new DateOnly(2026, 12, 24)));
+
+        Assert.Equal($"This Processor | {ReportText.Runtime}", named.Host);
+        Assert.True(BenchmarkBaseline.Compare(recorded, named, Tolerance).IsUsable);
+        Assert.Same(unnamed, unnamed.MeasuredOn(null));
+        Assert.Equal(named.Host, named.MeasuredOn("Another Processor").Host);
+    }
+
     // Every arm of the baseline lands in exactly one bucket. Without this a comparison could
     // stop counting arms - by a reader that skipped a row, say - and still report "no
     // regression" over the ones it never looked at.
