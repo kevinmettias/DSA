@@ -1,4 +1,6 @@
-using DSAExperimentation.Domain.Mathematics.Algebra.Rings;
+using System.Numerics;
+using DSAExperimentation.Domain.Mathematics.Algebra.Harmonic;
+using Complex = DSAExperimentation.Domain.Mathematics.Algebra.Rings.Complex;
 
 namespace DSAExperimentation.Domain.Mathematics.Algebra.Representations;
 
@@ -19,8 +21,14 @@ public static class FourierTransformCircuit
     {
         ArgumentNullException.ThrowIfNull(state);
         var count = state.Length;
-        var result = new Complex[count];
         var scale = 1.0 / Math.Sqrt(count);
+
+        if (BitOperations.IsPow2(count))
+        {
+            return FastTransform(state, forward, scale);
+        }
+
+        var result = new Complex[count];
         var sign = forward ? 1.0 : -1.0;
 
         for (var output = 0; output < count; output++)
@@ -37,5 +45,14 @@ public static class FourierTransformCircuit
         }
 
         return result;
+    }
+
+    // The quantum transform turns the other way from the classical one, whose inverse also divides by the size.
+    private static Complex[] FastTransform(Complex[] state, bool forward, double scale)
+    {
+        var samples = Array.ConvertAll(state, amplitude => new System.Numerics.Complex(amplitude.Real, amplitude.Imaginary));
+        var turned = forward ? FastFourierTransform.Inverse(samples) : FastFourierTransform.Forward(samples);
+        var factor = forward ? scale * state.Length : scale;
+        return Array.ConvertAll(turned, value => new Complex(value.Real * factor, value.Imaginary * factor));
     }
 }

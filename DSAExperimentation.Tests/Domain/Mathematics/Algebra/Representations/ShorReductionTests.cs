@@ -1,3 +1,4 @@
+using System.Numerics;
 using DSAExperimentation.Domain.Mathematics.Algebra.Representations;
 
 namespace DSAExperimentation.Tests.Domain.Mathematics.Algebra.Representations;
@@ -19,6 +20,30 @@ public sealed class ShorReductionTests
     public void OneOutcome_RevealsTheOrderOrNothing(int outcome, int a, int modulus, int? expected) =>
         Assert.Equal(expected, ShorReduction.OrderFromOutcome(outcome, 8, a, modulus));
 
+    // For every base and modulus the circuit accepts, some outcome of nine bits reads as the order and none as anything
+    // else. Eight bits are too few: no outcome of 256 reads as the order 40 modulo 41.
+    [Fact]
+    public void SomeOutcome_RevealsTheOrderOfEveryBase()
+    {
+        const int PrecisionBits = 9;
+
+        for (var modulus = 2; modulus <= 63; modulus++)
+        {
+            foreach (var a in Enumerable.Range(1, modulus - 1).Where(a => BigInteger.GreatestCommonDivisor(a, modulus) == 1))
+            {
+                var readings = Enumerable.Range(0, 1 << PrecisionBits)
+                    .Select(outcome => ShorReduction.OrderFromOutcome(outcome, PrecisionBits, a, modulus))
+                    .OfType<int>()
+                    .Distinct();
+
+                Assert.Equal([ShorsAlgorithm.FindOrder(a, modulus)], readings);
+            }
+        }
+
+        Assert.DoesNotContain(
+            Enumerable.Range(0, 256), outcome => ShorReduction.OrderFromOutcome(outcome, 8, 6, 41) is not null);
+    }
+
     // Half of the measurements of the order 4 succeed, so it takes two on average.
     [Fact]
     public void Order_IsFoundFromAFewMeasurements()
@@ -34,6 +59,10 @@ public sealed class ShorReductionTests
     [InlineData(2, 33, 10)]
     [InlineData(3, 35, 12)]
     [InlineData(4, 33, 5)]
+    [InlineData(6, 41, 40)]
+    [InlineData(2, 53, 52)]
+    [InlineData(3, 58, 28)]
+    [InlineData(2, 61, 60)]
     public void Order_MatchesRepeatedMultiplication(int a, int modulus, int expected)
     {
         Assert.Equal(expected, ShorReduction.FindOrder(a, modulus).Order);
@@ -54,5 +83,8 @@ public sealed class ShorReductionTests
     [InlineData(7)]
     [InlineData(13)]
     [InlineData(9)]
+    [InlineData(41)]
+    [InlineData(53)]
+    [InlineData(61)]
     public void PrimeAndPrimePower_GiveNoFactor(int value) => Assert.Null(ShorReduction.Factor(value));
 }

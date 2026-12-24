@@ -8,7 +8,7 @@ public static class OrderFindingCircuit
     /// <summary>Runs the controlled modular-exponentiation and inverse-QFT circuit.</summary>
     /// <param name="a">The base coprime to the modulus.</param>
     /// <param name="modulus">The modulus greater than one.</param>
-    /// <param name="precisionBits">The number of phase/control qubits, between 2 and 8.</param>
+    /// <param name="precisionBits">The number of phase/control qubits, between 2 and 9.</param>
     /// <returns>The final joint state over control and work registers.</returns>
     public static Complex[] Run(int a, int modulus, int precisionBits = 4)
     {
@@ -22,7 +22,7 @@ public static class OrderFindingCircuit
             throw new ArgumentOutOfRangeException(nameof(a));
         }
 
-        if (precisionBits < 2 || precisionBits > 8)
+        if (precisionBits < 2 || precisionBits > 9)
         {
             throw new ArgumentOutOfRangeException(nameof(precisionBits));
         }

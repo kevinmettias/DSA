@@ -590,6 +590,9 @@ Rules for every item: start each fix with a test that fails on the current code 
     - **Fixed 2026-12-24.** The commitment in `InteractiveProofs` was compared with itself. The prover now commits before it sees the challenge, and a prover that names another colour when it opens is rejected. A bad 3-colouring of K4 passes one round with probability 5/6.
   - Quantum and physics:
     - **Fixed 2026-12-24.** `ShorReduction` was trial division. It now measures the order: for 7 modulo 15 the outcomes 64 and 192 of 256 give 4, and 0 and 128 give nothing. 15, 21, 33, 35 and 22 are factored; 7, 9 and 13 give no factor.
+      - Reopened and fixed 2026-12-24. It accepts a modulus up to 63 but measured 8 bits, and for 76 pairs of base and modulus no outcome of 8 bits gives the order. `Factor(41)`, `Factor(53)` and `Factor(61)` threw instead of giving no factor. It now measures 9 bits.
+      - A test reads all 512 outcomes for every base and modulus up to 63: some outcome gives the order and none gives anything else. The order of 6 modulo 41 is 40, and no outcome of 8 bits gives it.
+      - The transform of a register whose size is a power of two now uses `FastFourierTransform`, tested against the matrix entry by entry.
     - **Fixed 2026-12-24.** `AdversaryMethod.OrSpectralBound` gave 32 for ten bits, and its test expected that. The bound is √n for the or of n bits and n for their parity.
     - **Fixed 2026-12-24.** `StandardModelContent.GaugeGroupHasFundamentalDimensions` looked for substrings, and its test expected that. `GaugeAnomalies` sums the charges of the five multiplets exactly: all sums are 0, and leaving out a multiplet or moving any hypercharge by 1/6 breaks one.
     - **Fixed 2026-12-24.** `DiracIndexSpine` computed one sum twice. It now counts the kernel of d + d* in each degree: (1,1) for a circle, (1,0,1) for a sphere and (1,2,1) for the torus with seven vertices.

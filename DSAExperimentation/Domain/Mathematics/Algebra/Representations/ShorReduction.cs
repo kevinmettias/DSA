@@ -6,10 +6,11 @@ namespace DSAExperimentation.Domain.Mathematics.Algebra.Representations;
 // and the continued fraction of that number over 2^t then has a denominator that divides r. Some outcomes give too
 // small a denominator, so the circuit is measured again until a power of a confirms the answer. An even order whose
 // half power is not -1 gives a square root of 1 other than ±1, and that shares a factor with the composite.
+// Nine bits read every order modulo 63 or less. Eight do not: no outcome of 256 reads as the order 40 modulo 41.
 /// <summary>Shor's reduction of factoring to order finding, run on the simulated order-finding circuit.</summary>
 public static class ShorReduction
 {
-    private const int PrecisionBits = 8;
+    private const int PrecisionBits = 9;
     private const int LargestComposite = 63;
     private const int MeasurementLimit = 1000;
 
