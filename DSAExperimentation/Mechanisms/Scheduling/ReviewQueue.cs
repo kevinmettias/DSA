@@ -9,7 +9,7 @@ namespace DSAExperimentation.Mechanisms.Scheduling;
 //
 // A rule may ask for a weak answer to be repeated on the same day. Only the first answer of such a day
 // changes what is known of the item and when it is due; the repeats decide only when it stops coming
-// back that day.
+// back that day. An item that was not repeated by then is reviewed afresh on the next day it is taken.
 /// <summary>Items to review, each handed out again on the day a review rule names from the answers so far.</summary>
 /// <typeparam name="TItem">The items to review.</typeparam>
 /// <typeparam name="TMemory">What the rule keeps about one item.</typeparam>
@@ -63,7 +63,7 @@ public sealed class ReviewQueue<TItem, TMemory, TGrade, TRule, TQueue>
         }
 
         _waiting.Schedule(item, now, now);
-        _cards.Set(item, new(_rule.Fresh, InHand: false, DueAfterRepeats: null));
+        _cards.Set(item, new(_rule.Fresh, InHand: false, Weak: null));
     }
 
     /// <summary>Hands out the item that has been due the longest.</summary>
@@ -97,13 +97,14 @@ public sealed class ReviewQueue<TItem, TMemory, TGrade, TRule, TQueue>
             throw new InvalidOperationException(NotInHandMessage);
         }
 
-        var memory = card.DueAfterRepeats is null ? _rule.After(card.Memory, grade) : card.Memory;
-        var due = card.DueAfterRepeats ?? checked(now + _rule.IntervalOf(memory));
+        var isRepeat = card.Weak?.Day == now;
+        var memory = isRepeat ? card.Memory : _rule.After(card.Memory, grade);
+        var due = isRepeat ? card.Weak!.Value.Due : checked(now + _rule.IntervalOf(memory));
         var asksAgain = _rule.AsksAgain(grade);
         var next = asksAgain ? now : due;
 
         _waiting.Schedule(item, next, now);
-        _cards.Set(item, new(memory, InHand: false, DueAfterRepeats: asksAgain ? due : null));
+        _cards.Set(item, new(memory, InHand: false, asksAgain ? new WeakAnswer(now, due) : null));
         return next;
     }
 
@@ -116,6 +117,9 @@ public sealed class ReviewQueue<TItem, TMemory, TGrade, TRule, TQueue>
     private Card CardOf(TItem item) =>
         _cards.TryGetValue(item, out var card) ? card : throw new KeyNotFoundException(NotHeldMessage);
 
-    // DueAfterRepeats is the day the first answer named, kept while the item is still asked again.
-    private readonly record struct Card(TMemory Memory, bool InHand, int? DueAfterRepeats);
+    // Weak is there while the item is still asked again.
+    private readonly record struct Card(TMemory Memory, bool InHand, WeakAnswer? Weak);
+
+    // The day of the first answer, and the day that answer named.
+    private readonly record struct WeakAnswer(int Day, int Due);
 }

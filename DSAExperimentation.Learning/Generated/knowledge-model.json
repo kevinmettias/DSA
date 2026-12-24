@@ -162561,6 +162561,20 @@
       "source": "declaration: generic constraint"
     },
     {
+      "from": "DSAExperimentation.Mechanisms.Scheduling.ReviewQueue\u00605\u002BWeakAnswer",
+      "kind": "requires",
+      "to": "DSAExperimentation.Mechanisms.Scheduling.IReviewRule\u00602",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Mechanisms.Scheduling.ReviewQueue\u00605\u002BWeakAnswer",
+      "kind": "requires",
+      "to": "DSAExperimentation.Mechanisms.Timed.IDeadlineQueue\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
       "from": "DSAExperimentation.Mechanisms.Scheduling.SuperMemoTwo",
       "kind": "implements",
       "to": "DSAExperimentation.Mechanisms.Scheduling.IReviewRule\u00602",

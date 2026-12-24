@@ -82,6 +82,39 @@ public sealed class ReviewQueueTests
         Assert.Equal(21, queue.Grade("a", 5, now: 7));
     }
 
+    // The learner may stop before repeating. What comes on a later day is no repeat but a review of its own, whether the day
+    // that the weak answer named has passed or is still to come.
+    [Fact]
+    public void AWeakAnswerThatIsNotRepeatedTheSameDay_IsReviewedAgainOnTheNext()
+    {
+        Check(new DeadlineQueue<string>());
+        Check(new BucketedDeadlineQueue<string>(horizon: 20));
+        Check(new ScanDeadlineQueue<string>());
+
+        static void Check<TQueue>(TQueue waiting)
+            where TQueue : class, IDeadlineQueue<string>
+        {
+            var queue = new ReviewQueue<string, SuperMemoTwoMemory, int, SuperMemoTwo, TQueue>(default, waiting);
+            queue.Add("a", now: 0);
+            Assert.Equal(["a"], TakeAll(queue, 0));
+            Assert.Equal(0, queue.Grade("a", 2, now: 0));
+
+            // A two starts again and leaves the factor at 2.50. The five on day 5 is the first pass, so one day and 2.60.
+            Assert.Equal(["a"], TakeAll(queue, 5));
+            Assert.Equal(6, queue.Grade("a", 5, now: 5));
+            Assert.Equal(new SuperMemoTwoMemory(Passes: 1, Interval: 1, EasinessPercent: 260), queue.MemoryOf("a"));
+            Assert.Empty(TakeAll(queue, 5));
+
+            // The three on day 6 is the second pass, so six days, to day 12, and 2.46. It is answered again on day 7 only:
+            // the third pass, 6 times 2.46, which is 14.76.
+            Assert.Equal(["a"], TakeAll(queue, 6));
+            Assert.Equal(6, queue.Grade("a", 3, now: 6));
+            Assert.Equal(["a"], TakeAll(queue, 7));
+            Assert.Equal(22, queue.Grade("a", 4, now: 7));
+            Assert.Equal(new SuperMemoTwoMemory(Passes: 3, Interval: 15, EasinessPercent: 246), queue.MemoryOf("a"));
+        }
+    }
+
     [Fact]
     public void AQueueThatHoldsItemsAlready_IsRefused()
     {

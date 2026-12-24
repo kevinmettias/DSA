@@ -282,6 +282,8 @@ commit beside it, as the rest of this file does.
   close it as noise.
 - **D4.** The one trie's `Count`: a write through `TrieNode.HasValue`'s public setter leaves it
   stale. Give the trie a node-level write that keeps it, or document that it counts `Set` keys only.
+  **DONE** (2026-12-24): documented and held by a test. Three solutions write nodes themselves to keep
+  something of their own along a path, so a node's value is not always a key.
 - **D5.** Engine conversions: retry BalancedBinaryTree and BinaryTreeMaximumPathSum on the span
   fold.
 - **D6.** Benchmark comments that contradict their data — **DONE except the baseline** (`fa7daad7`).
@@ -315,7 +317,9 @@ commit beside it, as the rest of this file does.
   projections of today, projected child views read without copying, incremental combination where
   the algebras allow it, a binary fold combining two child results directly, and a hand-fused
   product algebra. It is to be specified with phase 3 or the computation family in L12's recorded
-  objectives.
+  objectives. The allocation is **DONE** (`89e622fe7`): the two buffers are rented. The five ways exist
+  as arms of `BinaryTreeFoldFormBenchmarks`. Left: measuring them and choosing one, which is P3.3-W2,
+  deferred by the owner on 2026-12-04.
 - **D11.** `IReduceAlgebra` exposes `Enter` and `Exit`, but `BreadthFirstWalk` calls only `Enter`.
   This is by design and documented on both: breadth-first search has no subtree-completion moment.
   The gap is in the contract, so it limits what the contract can express rather than being a bug:
@@ -336,25 +340,32 @@ commit beside it, as the rest of this file does.
     record, and only `CountAlive` dequeues. Renewals with no count between them therefore grow the
     queue by one record each, however few keys are alive. LC 1797's limit of 2,000 calls caps it
     there.
+  - **DONE**, both. An expiry past `int.MaxValue` ends there (`bd55e5970`). Starting a life also lets the
+    ended ones go once the queue has doubled (2026-12-24), so a caller that never counts keeps at most
+    16 lives, or twice as many as one time-to-live has seen started.
 - **D13.** `SmallestFreeAllocator`
   (`DSAExperimentation/Mechanisms/Allocation/SmallestFreeAllocator.cs`) has no
   exhaustion rule. `Allocate` returns `_nextFresh++`, unchecked. After `int.MaxValue - first + 1`
   allocations with no release, the counter wraps, and the next allocation returns `int.MinValue`, a
   number `IsIssued` then disowns, so `TryRelease` refuses it. That cannot happen under LeetCode
   (LC 1845: n at most 10^5; LC 2336: at most 1,000 calls). The general contract needs a rule: refuse
-  past a bound, or widen the identifier.
+  past a bound, or widen the identifier. **DONE** (`8fd208043`): the counter is wider than the numbers,
+  and `Allocate` refuses once every number through `int.MaxValue` is held.
 - **D14.** Seat Reservation Manager (LC 1845): `CreateBySmallestFreeAllocator(seatCount)` never uses
   `seatCount`. With every seat reserved, `Reserve` would return `seatCount + 1` rather than refusing.
   LeetCode guarantees a free seat at every `reserve`, so the strategy is correct for the question.
   The gap is a missing capability, a bounded resource universe (L12's recorded objectives,
-  Mechanisms), not a solution bug to patch locally.
+  Mechanisms), not a solution bug to patch locally. **DONE** (`471f3bd64`): `BoundedAllocator` is that
+  universe. The solution stays as it is.
 - **D15.** `BinaryTreeNode`'s `Left` and `Right` are public setters, so a caller can share a node or
   make a cycle, while `BinaryTreeTopology` implements `ITreeTopology`, whose guarantee is acyclicity
   and unique ancestry. Phase 2's explicit invariant assurance decides how the guarantee is kept: a
   construction that ensures it, or a contract test over what each caller builds. `RootedTreeNode`'s
   public `Children` list puts `RootedTreeTopology` in the same position for a hand-built tree (found
   2026-12-06 classifying each witness's realization, ARCHITECTURE.md §21.7); its comment now says so,
-  and the same decision covers both.
+  and the same decision covers both. **Decided** (P2.5, 2026-12-03): the promise stays the caller's
+  precondition, the contract suite holds the library's own builders to it, and `ParentArrayTree.Build`
+  validates. Whether the setters should go is a question for the owner.
 - **D16-D34, benchmark workloads built over hash tables.** P0.6-W3's two-process fingerprint found
   sixteen hand-written benchmark classes whose prepared state differs between processes, and phase 2's
   arm passes added D32 to D34 beside them. D35 is not one of these classes: it is the owner queue's
@@ -648,6 +659,7 @@ Rules for every item: start each fix with a test that fails on the current code 
   - Words, done: `PostCorrespondence` carries the halting of a machine over to tiles and to a pushdown automaton, which is why no algorithm decides whether two context-free grammars have the same words (r350). `WeightedTransducer` composes over any semiring (r339).
   - Study, done. The math problem corpus is synced: the `sync-corpus` command writes 91 classes of elliptic curves and the characters of seven groups from LMFDB, and 77 surfaces from the Manifold Page, and the tests compute them again (r101, r103). Two engines were missing for that: `SymmetricGroupCharacters` and `GluedTriangles`. Exercises over the corpus are graded in three parts, value, law and reason (r114). `StudyPlan` says what to study next from the practice log and the concept graph (r104, r113), and `ReviewQueue` with `SuperMemoTwo` or `LeitnerBoxes` when to review again (r116).
   - Three faults found on the way and fixed: `EllipticCurveZeta` counted points wrongly over extension fields of large degree, from about 54 for a curve over 5 elements, because its power sums overflowed 64 bits. `SpaceCurves` accepted pieces that cover each other, and never answered for a curve that stays at one point (both found by a second session).
+  - A fault in this item's own code, found by the second session after it was committed and fixed on 2026-12-24: `ReviewQueue` took an answer on a later day for a repeat of an earlier weak one, so it named a day in the past, or threw with a bucketed queue.
   - The count is now 201 covered, 143 witnessed, 98 context and 3 out of scope; nothing is partial or missing. The 143 witnessed ones, r114 among them, compute an instance, a table or a small case, and each note says what is absent.
   - Topology, done: `SpaceCurves` finds the crossings of curves in space. `JonesPolynomial` shows the chirality of knots and catenanes, though not of every chiral one, and `MobiusLadder` that of Möbius molecules by Simon's number (r7e of the chemistry objective). Adding that number up over neighbouring rungs gives Flapan's theorem for every odd number of rungs.
 

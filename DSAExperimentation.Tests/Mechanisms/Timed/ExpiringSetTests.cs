@@ -1,3 +1,5 @@
+using System.Runtime.CompilerServices;
+
 using DSAExperimentation.Mechanisms.Timed;
 
 namespace DSAExperimentation.Tests.Mechanisms.Timed;
@@ -5,6 +7,8 @@ namespace DSAExperimentation.Tests.Mechanisms.Timed;
 public sealed partial class ExpiringSetTests
 {
     private const int TimeToLive = 5;
+    private const int Moments = 1_000;
+    private const int MostHeld = 16;
 
     [Fact]
     public void Constructor_TimeToLiveBelowOne_ThrowsArgumentOutOfRangeException() =>
@@ -85,6 +89,52 @@ public sealed partial class ExpiringSetTests
         var set = SetHolding(("a", 4));
 
         Assert.Throws<ArgumentOutOfRangeException>(() => set.CountAlive(3));
+    }
+
+    // A caller that never counts must not make the set keep every key it was ever given. One life starts at
+    // each moment, so no more than 5 are ever alive.
+    [Fact]
+    public void Set_WithNoCountBetween_KeepsFewLapsedKeys()
+    {
+        var set = new ExpiringSet<object>(TimeToLive);
+        var keys = Enumerable.Range(0, Moments).Select(now => SetNewKey(set, now)).ToList();
+
+        Assert.InRange(CountHeld(keys), TimeToLive, MostHeld);
+        Assert.Equal(TimeToLive, set.CountAlive(Moments - 1));
+        Assert.Equal(TimeToLive, CountHeld(keys));
+        GC.KeepAlive(set);
+    }
+
+    [Fact]
+    public void TryRenew_WithNoCountBetween_KeepsNoLapsedKey()
+    {
+        var set = new ExpiringSet<object>(TimeToLive);
+        var lapsed = SetNewKey(set, 0);
+        var renewed = new object();
+        set.Set(renewed, 0);
+
+        for (var now = 1; now < Moments; now++)
+        {
+            Assert.True(set.TryRenew(renewed, now));
+        }
+
+        Assert.Equal(0, CountHeld([lapsed]));
+        Assert.Equal(1, set.CountAlive(Moments));
+    }
+
+    // In a method of its own, so that no local of the test holds the key.
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    private static WeakReference SetNewKey(ExpiringSet<object> set, int now)
+    {
+        var key = new object();
+        set.Set(key, now);
+        return new WeakReference(key);
+    }
+
+    private static int CountHeld(IReadOnlyList<WeakReference> keys)
+    {
+        GC.Collect();
+        return keys.Count(key => key.IsAlive);
     }
 
     private static ExpiringSet<string> SetHolding(params (string Key, int Start)[] lives)

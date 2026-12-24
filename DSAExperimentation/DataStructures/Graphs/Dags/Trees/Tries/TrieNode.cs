@@ -15,7 +15,7 @@ public sealed class TrieNode<TStore, TValue> : ITrieNode<TrieNode<TStore, TValue
     /// <inheritdoc/>
     public ref TStore Children => ref _children;
 
-    /// <summary>Gets or sets whether a key ends at this node.</summary>
+    /// <summary>Gets or sets whether a key ends at this node; writing it here leaves the trie's own count of keys as it was.</summary>
     public bool HasValue { get; set; }
 
     // presumption: allow -- Value is only meaningful once HasValue is true (set by Trie.Set); every

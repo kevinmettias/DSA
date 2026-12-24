@@ -10,14 +10,24 @@ namespace DSAExperimentation.Mechanisms.Timed;
 // any a later Set or renewal has replaced, and lets their keys go - amortized O(1) per call and no
 // allocation, where reading every key's expiry costs O(n). A key is alive while its expiry is later
 // than now, so a life ending at t is over for any call at t.
+//
+// A caller may start lives and never count. So a start lets the ended lives go too, whenever the queue
+// has doubled since a start last did. The queue then never holds more than 16 lives, or twice as many as
+// were started within some one time-to-live. Doing it at every call would hold fewer, and measured 4%
+// to 30% slower on a script of sets, renewals and counts; this measured the same as never (2026-12-24).
 /// <summary>A set of keys that each lapse a fixed time after their life last started.</summary>
 public sealed class ExpiringSet<TKey> : IExpiringSet<TKey>
     where TKey : notnull
 {
+    private const int FewestCrowded = 16;
+
     private readonly HashMap<TKey, int> _expiryByKey = new();
     private readonly DataStructures.Sequences.Deques.Queues.Queue<(TKey Key, int Expiry)> _livesByExpiry = new();
     private readonly int _timeToLive;
     private int _latest = int.MinValue;
+
+    // How many lives the queue holds when the next start lets the ended ones go.
+    private int _crowded = FewestCrowded;
 
     /// <summary>Creates an empty set whose keys each live for a fixed time.</summary>
     /// <param name="timeToLive">How long a key lives after its life starts, at least 1.</param>
@@ -63,17 +73,7 @@ public sealed class ExpiringSet<TKey> : IExpiringSet<TKey>
     public int CountAlive(int now)
     {
         Advance(now);
-
-        while (_livesByExpiry.TryPeek(out var life) && life.Expiry <= now)
-        {
-            _livesByExpiry.TryDequeue(out _);
-
-            if (_expiryByKey.TryGetValue(life.Key, out var expiry) && expiry == life.Expiry)
-            {
-                _expiryByKey.TryRemove(life.Key);
-            }
-        }
-
+        LetEndedLivesGo(now);
         return _expiryByKey.Count;
     }
 
@@ -89,8 +89,27 @@ public sealed class ExpiringSet<TKey> : IExpiringSet<TKey>
         _latest = now;
     }
 
+    private void LetEndedLivesGo(int now)
+    {
+        while (_livesByExpiry.TryPeek(out var life) && life.Expiry <= now)
+        {
+            _livesByExpiry.TryDequeue(out _);
+
+            if (_expiryByKey.TryGetValue(life.Key, out var expiry) && expiry == life.Expiry)
+            {
+                _expiryByKey.TryRemove(life.Key);
+            }
+        }
+    }
+
     private void StartLife(TKey key, int now)
     {
+        if (_livesByExpiry.Count >= _crowded)
+        {
+            LetEndedLivesGo(now);
+            _crowded = Math.Max(FewestCrowded, 2 * _livesByExpiry.Count);
+        }
+
         var expiry = ExpiryTimes.After(now, _timeToLive);
 
         _expiryByKey.Set(key, expiry);

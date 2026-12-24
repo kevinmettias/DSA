@@ -44,6 +44,20 @@ public sealed partial class TrieTests
         Assert.Same(map.Root, map.Root);
     }
 
+    // What the documentation of Count and of the root says about an algorithm that writes nodes itself.
+    [Fact]
+    public void Count_ValueWrittenIntoANode_CountsOnlyWhatSetStored()
+    {
+        var map = new Trie<HashedChildren<int>, int>();
+        var node = map.Root.Children.GetOrAddChildFor('a');
+        (node.HasValue, node.Value) = (true, 7);
+
+        Assert.Equal((0, true, false), (map.Count, map.HasKey("a"), map.HasPrefix("")));
+
+        map.Set("b", 1);
+        Assert.Equal((1, true), (map.Count, map.HasPrefix("")));
+    }
+
     // "Cat" and "cat" are one key once case is folded, so the second Set overwrites the first, and a
     // lookup in a third spelling finds it.
     [Fact]

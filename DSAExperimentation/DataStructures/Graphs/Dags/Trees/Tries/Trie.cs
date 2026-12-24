@@ -27,9 +27,13 @@ public abstract class Trie<TKey, TLetter, TStore, TValue>
 {
     private readonly TrieNode<TStore, TValue> _root = new();
 
-    /// <summary>Gets how many distinct keys are stored.</summary>
+    /// <summary>Gets how many distinct keys <see cref="Set"/> has stored.</summary>
+    /// <remarks>A value written straight into a node reached from <see cref="Root"/> is not counted.</remarks>
     public int Count { get; private set; }
 
+    // An algorithm that keeps something of its own at every node of a path - a running count, the
+    // shortest word so far - walks from here and writes the nodes itself. Such a node has no way back to
+    // its trie, so Count, and with it the prefix of no letters, knows only the keys Set stored.
     /// <summary>Gets the root, the node the empty key ends on.</summary>
     public TrieNode<TStore, TValue> Root => _root;
 
@@ -80,7 +84,7 @@ public abstract class Trie<TKey, TLetter, TStore, TValue>
 
     /// <summary>Reports whether any stored key starts with every letter of a prefix.</summary>
     /// <param name="prefix">The prefix to look for; every key starts with a prefix of no letters.</param>
-    /// <returns>True when some stored key starts with the prefix, so a prefix of no letters asks whether any key is stored.</returns>
+    /// <returns>True when some stored key starts with the prefix, so a prefix of no letters asks whether <see cref="Set"/> has stored any key.</returns>
     public bool HasPrefix(TKey prefix) => IsPrefix(prefix);
 
     // The first letters of a key are a key of their own, KeyPrefix, so a prefix query walks them as
