@@ -14,7 +14,7 @@ Repository-wide documentation map: [DOCUMENTS.md](DOCUMENTS.md).
 ## Documents
 
 - [IMPROVEMENT-WORKLIST.md](IMPROVEMENT-WORKLIST.md) — Active ledger: open work, owner queue, open programmes and recorded objectives (3059 lines).
-- [IMPROVEMENT-WORKLIST-PROGRAM.md](IMPROVEMENT-WORKLIST-PROGRAM.md) — Programme records: detailed programme specifications and decision records (4491 lines).
+- [IMPROVEMENT-WORKLIST-PROGRAM.md](IMPROVEMENT-WORKLIST-PROGRAM.md) — Programme records: detailed programme specifications and decision records (4497 lines).
 - [IMPROVEMENT-WORKLIST-HISTORY.md](IMPROVEMENT-WORKLIST-HISTORY.md) — History: closed phase ledgers and loop decisions (20780 lines).
 
 ## Active worklist
@@ -404,20 +404,20 @@ Repository-wide documentation map: [DOCUMENTS.md](DOCUMENTS.md).
 - **W8** — Small sharp additions — DONE (line 4141)
 - **W9** — The shortest-path and spanning-tree strategy surfaces — DONE (line 4160)
 - **W10** — Allocation and storage primitives — buddy allocator, segregated free lists, slot map — DONE (line 4180)
-- **W11** — Deferred pending an owner decision — the concurrency wing and cache eviction. (line 4196)
-- **W12** — Deferred pending an owner decision — the numerical-analysis wing. (line 4211)
-- **W13** — Symbolic logic — terms, unification, term rewriting, and SAT solving — partly done (line 4227)
-- **W14** — Mechanisms: derived state — deterministic replay and change propagation — DONE (line 4246)
-- **W15** — Storage-engine fundamentals: the log, the LSM tree, and columnar component storage — DONE (line 4265)
-- **W16** — Convex collision geometry — GJK, EPA, MPR, and sweep-and-prune — partly done (line 4286)
-- **W17** — Reclamation: mark-sweep, reference counting, and generational collection — partly done (line 4304)
-- **W18** — Bioinformatics structures: the Burrows–Wheeler transform and FM-index, and de Bruijn assembly — DONE (line 4323)
-- **W19** — Information-theory engines: Huffman, arithmetic coding, and LZW — DONE (line 4342)
-- **W20** — Compilers and OS: SSA/dominators, dataflow, disk scheduling, and deadlock detection — partly done (line 4368)
-- **W21** — Networking: consistent hashing, CRC, CIDR addressing, and sliding-window protocols — partly done (line 4390)
-- **W22** — Databases: join algorithms, MVCC, serializability, and join ordering — partly done (line 4411)
-- **W23** — Data engineering: external merge sort, columnar encodings, stream windowing, and roaring bitmaps — partly done (line 4431)
-- **W24** — Curve and surface mathematics — Bézier/de Casteljau, B-splines, barycentric coordinates, and implicit surfaces — DONE (line 4453)
+- **W11** — The concurrency wing — deferred pending an owner decision; cache eviction — DONE (line 4196)
+- **W12** — The numerical-analysis wing — DONE (line 4214)
+- **W13** — Symbolic logic — terms, unification, term rewriting, and SAT solving — partly done (line 4233)
+- **W14** — Mechanisms: derived state — deterministic replay and change propagation — DONE (line 4252)
+- **W15** — Storage-engine fundamentals: the log, the LSM tree, and columnar component storage — DONE (line 4271)
+- **W16** — Convex collision geometry — GJK, EPA, MPR, and sweep-and-prune — partly done (line 4292)
+- **W17** — Reclamation: mark-sweep, reference counting, and generational collection — partly done (line 4310)
+- **W18** — Bioinformatics structures: the Burrows–Wheeler transform and FM-index, and de Bruijn assembly — DONE (line 4329)
+- **W19** — Information-theory engines: Huffman, arithmetic coding, and LZW — DONE (line 4348)
+- **W20** — Compilers and OS: SSA/dominators, dataflow, disk scheduling, and deadlock detection — partly done (line 4374)
+- **W21** — Networking: consistent hashing, CRC, CIDR addressing, and sliding-window protocols — partly done (line 4396)
+- **W22** — Databases: join algorithms, MVCC, serializability, and join ordering — partly done (line 4417)
+- **W23** — Data engineering: external merge sort, columnar encodings, stream windowing, and roaring bitmaps — partly done (line 4437)
+- **W24** — Curve and surface mathematics — Bézier/de Casteljau, B-splines, barycentric coordinates, and implicit surfaces — DONE (line 4459)
 
 ## Closed history
 

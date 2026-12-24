@@ -4193,36 +4193,42 @@ confirmed empty by name in the library before being recorded. The families, in p
     them); claim allocator performance without a benchmark (the laws are correctness, §8 states the cost
     model).
 
-- **W11. Deferred pending an owner decision — the concurrency wing and cache eviction.**
+- **W11. The concurrency wing — deferred pending an owner decision; cache eviction — DONE** (`8d6da5957`, opened by the owner 2026-12-24).
   - Change: record, not authorize, the lock-free family found in xvpe — Treiber stack, Michael-Scott
     queue, Chase-Lev work-stealing deque, hazard pointers/RCU, and Blelloch parallel scan — as a new
     wing DSA does not have. Opening it is a cross-cutting decision (C# `Interlocked`/volatile
     discipline, a concurrency test strategy such as stress/loom-style checks where deterministic replay
-    does not apply), not a routine item. Separately, xvpe's cache-eviction strategy surface (ARC, LIRS,
-    2Q, S3-FIFO, TinyLFU, Clock-Pro) is worth revisiting only after `Mechanisms/Caches/` has been
-    surveyed against it.
+    does not apply), not a routine item. Separately, cache eviction by policies that remember keys they
+    gave up: ARC, LIRS, 2Q, S3-FIFO, W-TinyLFU and CLOCK-Pro in `Mechanisms/Caches/`, with the segmented
+    LRU and CLOCK they build on.
   - Territory: a new `DataStructures/Concurrent/` (or `Mechanisms/`) family and a concurrency test
-    policy; unspecified until the owner rules.
-  - Done when: the owner decides whether the wing opens and at what scope; until then this item is a
-    placeholder, not work.
+    policy; unspecified until the owner rules. Eviction: `Mechanisms/Caches/` and
+    `DataStructures/Associative/KeyedSegments.cs`.
+  - Done when: the owner decides whether the concurrency wing opens and at what scope; until then that
+    half is a placeholder, not work. Eviction, met: each policy gives up what a slow model of its paper
+    gives up on every trace, hits no more often than the best possible choice (`CacheReadings.MostHits`),
+    and names only keys the cache holds under any sets, reads and removals.
   - Must not: begin implementing before the decision; port xvpe's engine plumbing (backoff/clock/
     Disruptor strategies) — only the algorithmic core would be in scope.
 
-- **W12. Deferred pending an owner decision — the numerical-analysis wing.**
-  - Change: record, not authorize, the applied-math/numerical wing found in xvpe's `foundations/math/`
+- **W12. The numerical-analysis wing — DONE** (`900dc20ed`, `2ef9dba35`, `c8a50a7cf`, `15a14b718`, opened by the owner 2026-12-24).
+  - Change: add the applied-math/numerical wing found in xvpe's `foundations/math/`
     crates — numerical linear algebra (SVD, eigen/Arnoldi, PCA), the FFT and DSP, splines and
     interpolation, numerical ODE/PDE (Runge-Kutta, finite-difference, sparse solvers), float root-finding,
-    complex-analysis numerics, and statistics estimators. DSA's mathematics is exact and structural (laws
-    hold as identities); floating-point solvers carry no such law (rounding is not an identity), so this
-    wing is a cross-cutting decision of the same shape as W11's concurrency deferral, not a routine
-    Program-W family. The formula-bearing structural half (Riemannian metric/connection/curvature) is
+    complex-analysis numerics, and statistics estimators. The rest of the mathematics is exact and
+    structural (laws hold as identities); floating-point solvers carry no such law, so their tests claim
+    what ARCHITECTURE §18.6 says they may. The formula-bearing structural half (Riemannian metric/connection/curvature) is
     recorded as U51, not here.
-  - Territory: unspecified until the owner rules; if opened, a numerical family under `Mechanisms/` or
-    `Domain/Mathematics/` with its own verification policy (tolerance-based, not law-based).
-  - Done when: the owner decides whether the wing opens and at what scope; until then this item is a
-    placeholder, not work.
-  - Must not: begin implementing before the decision; port xvpe's engine plumbing (SIMD intrinsics,
-    texture/color utilities) — only the mathematical algorithm cores would be in scope.
+  - Territory: `Algorithms/Matrices/`, `Algorithms/RealFunctions/`, `Algorithms/VectorFields/`,
+    `Algorithms/ComplexFunctions/`, `Algorithms/Sequences/{Filtering,Statistics}/`,
+    `Domain/Mathematics/Algebra/Harmonic/` and `Domain/Mathematics/Topology/GridLaplacian.cs`. None is
+    under `Mechanisms/`: these are computations, with no rule of their own that a caller observes.
+  - Done when: every family named above is computed by an engine whose choices are type arguments, held to
+    §18.6; the library's own numerical one-offs read those engines. Met. B-splines were already in
+    `CurveSurfaces`.
+  - Must not: port xvpe's engine plumbing (SIMD intrinsics, texture/color utilities); take over the
+    boundary other items draw with this one's name, which is empirical data and whole simulations (CFD,
+    device physics, lattice gauge theory, DSGE estimation) and stays outside; claim a speed.
 
 - **W13. Symbolic logic — terms, unification, term rewriting, and SAT solving — partly done** (`a6d36b049`); CDCL is DPLL with a different branch order (see the worklist's Program W content audit).
   - Change: add the four-layer symbolic-logic stack found in xvpe's `foundations/logic/` crates. Terms

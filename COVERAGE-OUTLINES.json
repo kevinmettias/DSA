@@ -54,9 +54,11 @@
           "id": "measure_probability_and_statistics",
           "topic": "Measure, probability and statistics",
           "status": "witnessed",
-          "notes": "Finite measures, concentration, sampling and statistical facts are implemented; continuum analysis remains W12.",
+          "notes": "Finite measures, concentration, sampling and statistical facts are implemented, and estimates from samples: moments, quantiles, the bootstrap and kernel densities; measures on a continuum are not.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Measure/Concentration.cs"
+            "DSAExperimentation/Domain/Mathematics/Measure/Concentration.cs",
+            "DSAExperimentation/Algorithms/Sequences/Statistics/KernelDensity.cs",
+            "DSAExperimentation/Algorithms/Sequences/Statistics/Bootstrap.cs"
           ],
           "symbol": "Concentration",
           "tests": [
@@ -82,10 +84,13 @@
           "id": "continuous_real_and_functional_analysis",
           "topic": "Real, complex and functional analysis",
           "status": "witnessed",
-          "notes": "Finite-dimensional L2 inner products/norms, Cauchy-Schwarz checks and contraction iteration are implemented and tested; continuous real/functional analysis and numerical continuum methods remain deferred with W12.",
+          "notes": "Finite-dimensional L2 inner products/norms, Cauchy-Schwarz checks and contraction iteration are implemented and tested, and real and complex functions by computation: quadrature, interpolation, differential equations, contour integrals and Pade approximants; function spaces of infinite dimension are not.",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Measure/EuclideanInnerProduct.cs",
-            "DSAExperimentation/Domain/Mathematics/Measure/ContractionIteration.cs"
+            "DSAExperimentation/Domain/Mathematics/Measure/ContractionIteration.cs",
+            "DSAExperimentation/Algorithms/RealFunctions/Quadrature/AdaptiveQuadrature.cs",
+            "DSAExperimentation/Algorithms/VectorFields/RungeKutta/AdaptiveSteps.cs",
+            "DSAExperimentation/Algorithms/ComplexFunctions/ContourIntegral.cs"
           ],
           "symbol": "EuclideanInnerProduct",
           "tests": [
@@ -769,9 +774,11 @@
           "id": "numerical_continuum_and_empirical_physics",
           "topic": "Numerical continuum methods and empirical physics",
           "status": "witnessed",
-          "notes": "One-dimensional linear finite-element Dirichlet Poisson witness is implemented and tested; continuum CFD, aerodynamics, device physics and empirical physics remain deferred with W12.",
+          "notes": "Linear finite elements for Poisson's problem on a segment, and finite differences for heat and waves on grids of any dimension, are implemented and tested; fluid dynamics, aerodynamics, device physics and empirical physics are not.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Topology/Approximation/FiniteElement1D.cs"
+            "DSAExperimentation/Domain/Mathematics/Topology/Approximation/FiniteElement1D.cs",
+            "DSAExperimentation/Domain/Mathematics/Topology/GridLaplacian.cs",
+            "DSAExperimentation/Algorithms/VectorFields/Implicit/ImplicitMapSteps.cs"
           ],
           "symbol": "FiniteElement1D",
           "tests": [
@@ -1456,7 +1463,7 @@
             "DSAExperimentation.Tests/Domain/Mathematics/Topology/Approximation/FiniteNumericalWitnessTests.cs"
           ],
           "testSymbol": "FiniteNumericalWitnessTests",
-          "notes": "Finite all-principal-minor PSD checks and 2x2/3x3/4x4 trace-one SDP largest-eigenvalue witnesses are implemented and tested; large-scale numerical SDP remains deferred with W12."
+          "notes": "Finite all-principal-minor PSD checks and 2x2/3x3/4x4 trace-one SDP largest-eigenvalue witnesses are implemented and tested; semidefinite programs of any size and constraints are not."
         }
       ]
     },

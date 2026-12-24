@@ -3904,6 +3904,40 @@ values unless that measures slower than making and unmaking moves. The foundatio
     types, exhaustive search on small games, group orders. Twenty-four mistakes planted one to a file each failed
     a test. No benchmark was run, by the owner's directive of 2026-12-04, so no speed is claimed.
 
+- **Eviction that remembers, and arithmetic that rounds (W11's eviction half and W12, 2026-12-24).** The
+  owner opened both. W11's other half, lock-free structures, stays closed.
+  - *Eviction.* A policy that learns from the keys it gave up has to know which key is coming, so
+    `IEvictionPolicy.SelectVictim` is told the newcomer. ARC, 2Q, S3-FIFO and segmented LRU are rules over
+    one structure, `KeyedSegments`: ordered lists that together hold each key once. W-TinyLFU takes its main
+    part as a type argument, which has to show its next victim before giving it up (`IVictimPreview`). LIRS
+    remembers a bounded number of names where its paper lets the stack grow. CLOCK-Pro's hot hand pushes the
+    other hands along, which the paper leaves open.
+  - *What a policy is held to.* A slow model of its paper, step by step on the same traces, and Belady's
+    choice, which knows the future: `CacheReadings.MostHits` counts the most hits any policy could have. Over
+    200 entries and 200,000 requests that follow a Zipf law, that is 61.2 percent; LRU gets 39.9, LFU 50.0
+    and the six from 48.3 to 51.2. On a loop of 260 keys LRU, LFU and ARC get none, and LIRS 76.1 of a
+    possible 76.7. When the favorites change, LFU falls to 9.9 while the six hold 47.2 to 49.0. These are
+    counts, not times.
+  - *Where the numerical engines went.* By what they compute on, as everything else is placed: matrices, real
+    functions, vector fields, complex functions, sequences. There is no folder for the subject. A choice that
+    has alternatives is a type argument: the preconditioner, the tableau, the splitting, the quadrature rule,
+    the slope rule, the window, the kernel. A linear map is what `Apply` does (`ILinearMap`), so conjugate
+    gradients, GMRES, Arnoldi and the implicit time steps take a dense matrix, a sparse one and a grid's
+    Laplacian alike.
+  - *What gave way.* `SymmetricSpectrum` returned only eigenvalues; `SymmetricEigenbasis` finds the axes too, and
+    the graph, quantum and semidefinite code reads it. Least squares by the normal equations lost twice the
+    digits; `SecondMomentEstimators` now fits by QR, and its first principal component takes any number of
+    columns. The fast Fourier transform multiplied its way round the roots of unity and drifted; it reads a
+    table. `LimitTheorems` and `MetropolisHastings` divided a random word by its largest value, so a fraction
+    could be 1; `Pcg32.NextFraction` cannot.
+  - *What stayed.* `MatrixRank`, `LinearSystem`, `PolynomialRoots` and `LeastSquares.FitLine` answer other
+    questions (a rank under complete pivoting, whether a system can be solved, every root at once, a line in
+    closed form), so they are not second copies of an engine.
+  - *Proof.* What a test of rounded arithmetic may claim is §18.6. The outside values include NIST's certified
+    regression on Longley's data, Rosser's matrix, Arenstorf's orbit, Robertson's stiff reaction, Harris's
+    table of windows and Padé's table. Some seventy planted mistakes each fail a test, except two that change
+    no answer. No benchmark was run.
+
 Deferred by the owner: generalizing beyond what is exact, such as geometry on surfaces of varying
 curvature. This waits until the architecture is stable, and then happens only if it helps.
 

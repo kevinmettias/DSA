@@ -2153,6 +2153,27 @@ unbound name answers with an error symbol and hides the reference a rule asked a
 
 Every harness file is in scope of the witness rule.
 
+### 18.6 Rounded arithmetic: what a test may claim
+
+A law of the reals does not hold as an identity between `double`s, so a test of an engine that rounds
+claims one of the things rounding leaves standing, and its name or comment says which:
+
+- **A small error in the question.** A direct method (a factorization, a decomposition) solves exactly a
+  problem close to the one it was given. The test bounds the residual by a small multiple of the size, the
+  magnitudes and `Binary64.MachineEpsilon`. How far the answer itself may then lie is the problem's
+  condition, not the method's fault, and is claimed only for a problem whose condition is known.
+- **The order.** A method with a step gains by the power of the step it promises. The test measures the
+  error at two steps or more and bounds the ratio from both sides, so that a method of a lower order fails.
+- **The cases done exactly.** A quadrature rule integrates polynomials up to its degree, a splitting keeps
+  its invariant, a transform followed by its inverse is the identity, each up to rounding.
+- **A value from outside.** A certified data set, a published table, a closed form: never a number the
+  engine printed.
+
+A tolerance is a bound with a reason, not the number of decimals that happened to pass. A method that
+iterates returns what it measured, its residual or estimated error, and whether it got where it was asked
+to; it does not return an answer it knows to be short as though it were one. Exact arithmetic stays where the
+question is exact: nothing here replaces a residue, a rational or an integer.
+
 ## 19. The pieces the solutions kept writing
 This detailed rationale is in [ARCHITECTURE-RATIONALE.md](ARCHITECTURE-RATIONALE.md#19-the-pieces-the-solutions-kept-writing).
 

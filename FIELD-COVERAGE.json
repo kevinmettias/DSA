@@ -818,7 +818,7 @@
         "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations",
         "DSAExperimentation.Tests/Domain/Science/Physics"
       ],
-      "notes": "Finite structural QM/GR/EM/SM, solid-state, quantum-information and classical thermodynamics/optics/waves/mechanics witnesses; numerical continuum and empirical physics remain deferred with W12.",
+      "notes": "Finite structural QM/GR/EM/SM, solid-state, quantum-information and classical thermodynamics/optics/waves/mechanics witnesses, with heat and waves followed on grids; fluid dynamics, other whole simulations and empirical physics are not implemented.",
       "tests": [
         "DSAExperimentation.Tests/Domain/Science/Physics/ClassicalPhysicsTests.cs",
         "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/U1FieldStrengthTests.cs",
@@ -1046,7 +1046,7 @@
         "DSAExperimentation/Domain/Mathematics/Topology/ConservativeNetwork.cs",
         "DSAExperimentation.Tests/Domain/Science/Engineering/EngineeringTests.cs"
       ],
-      "notes": "Spring combinations, beam reactions and conservative-network force balance; FEM/CFD remain W12.",
+      "notes": "Spring combinations, beam reactions and conservative-network force balance; finite elements beyond one dimension and fluid dynamics are not implemented.",
       "tests": [
         "DSAExperimentation.Tests/Domain/Science/Engineering/EngineeringTests.cs",
         "DSAExperimentation.Tests/Domain/Science/Engineering/AppliedEngineeringModelsTests.cs"
@@ -1076,7 +1076,7 @@
         "DSAExperimentation/Domain/Mathematics/Topology/ConservativeNetwork.cs",
         "DSAExperimentation.Tests/Domain/Science/Engineering/EngineeringTests.cs"
       ],
-      "notes": "CSTR conversion, residence time and conservation-law network structure; transport and process simulation stay W12.",
+      "notes": "CSTR conversion, residence time and conservation-law network structure; transport and process simulation are not implemented.",
       "tests": [
         "DSAExperimentation.Tests/Domain/Science/Engineering/EngineeringTests.cs",
         "DSAExperimentation.Tests/Domain/Science/Engineering/AppliedEngineeringModelsTests.cs"
