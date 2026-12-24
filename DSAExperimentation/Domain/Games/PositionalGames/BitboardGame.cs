@@ -2,6 +2,7 @@ using System.Collections.Immutable;
 using System.Numerics;
 using DSAExperimentation.Domain.Computing.Binary;
 using DSAExperimentation.Domain.Mathematics.Algebra;
+using DSAExperimentation.Domain.Mathematics.Algebra.Game;
 
 namespace DSAExperimentation.Domain.Games.PositionalGames;
 
@@ -24,7 +25,8 @@ namespace DSAExperimentation.Domain.Games.PositionalGames;
 /// game over bit-mask positions.
 /// </summary>
 /// <typeparam name="TPlacement">Which cell a choice claims, read on a bit mask.</typeparam>
-public readonly struct BitboardGame<TPlacement> : IBitboardGame<BitboardPosition>
+public readonly struct BitboardGame<TPlacement>
+    : IBitboardGame<BitboardPosition>, IPassing<BitboardPosition>
     where TPlacement : struct, IBitboardPlacement
 {
     /// <summary>What a win is worth before one is taken off for each claimed cell.</summary>
@@ -120,6 +122,9 @@ public readonly struct BitboardGame<TPlacement> : IBitboardGame<BitboardPosition
 
         return Claim(position, choice);
     }
+
+    /// <inheritdoc/>
+    public BitboardPosition Pass(BitboardPosition state) => new(state.Opponent, state.Mover, state.IsLost);
 
     /// <inheritdoc/>
     public int Gain(BitboardPosition position, int move) => 0;

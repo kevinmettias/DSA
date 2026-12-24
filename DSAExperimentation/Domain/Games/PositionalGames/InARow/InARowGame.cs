@@ -1,3 +1,5 @@
+using DSAExperimentation.Domain.Mathematics.Algebra.Game;
+
 namespace DSAExperimentation.Domain.Games.PositionalGames.InARow;
 
 // An m,n,k game as the game contract sees it, on a board of up to 256 cells: Gomoku's 225 and any
@@ -18,7 +20,8 @@ namespace DSAExperimentation.Domain.Games.PositionalGames.InARow;
 /// </summary>
 /// <typeparam name="TShape">The board's columns and rows, and how many in a row win.</typeparam>
 /// <typeparam name="TOverline">Whether a run longer than k wins.</typeparam>
-public readonly struct InARowGame<TShape, TOverline> : IBitboardGame<Bitboard256Position>
+public readonly struct InARowGame<TShape, TOverline>
+    : IBitboardGame<Bitboard256Position>, IPassing<Bitboard256Position>
     where TShape : struct, IMnkShape
     where TOverline : struct, IOverlineRule
 {
@@ -104,6 +107,9 @@ public readonly struct InARowGame<TShape, TOverline> : IBitboardGame<Bitboard256
 
         return Claim(position, bit);
     }
+
+    /// <inheritdoc/>
+    public Bitboard256Position Pass(Bitboard256Position state) => new(state.Opponent, state.Mover, state.IsLost);
 
     /// <inheritdoc/>
     public int Gain(Bitboard256Position position, int move) => 0;
