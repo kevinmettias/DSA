@@ -97,9 +97,9 @@ public static class EnglishMathematicalReadings<TScale>
     /// <returns>Such as "seven", "aleph-null" or "beth one".</returns>
     public static string Transfinite(Cardinal cardinal)
     {
-        if (cardinal.IsFinite)
+        if (cardinal.TryGetCount(out var count))
         {
-            return EnglishNumberNames<TScale>.Cardinal(cardinal.Count);
+            return EnglishNumberNames<TScale>.Cardinal(count);
         }
 
         if (cardinal == Cardinal.AlephNull)
@@ -107,8 +107,9 @@ public static class EnglishMathematicalReadings<TScale>
             return EnglishMathematicalWords.AlephNull;
         }
 
-        var index = EnglishNumberNames<TScale>.Cardinal(cardinal.BethIndex);
-        return string.Join(Space, Beth, index);
+        // The index of a beth is an ordinal of its own, so beth ω reads as the ordinal does.
+        cardinal.TryGetBethIndex(out var index);
+        return string.Join(Space, Beth, Transfinite(index));
     }
 
     /// <summary>Reads a number of the affinely extended reals.</summary>

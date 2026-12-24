@@ -11,31 +11,35 @@ namespace DSAExperimentation.Domain.Mathematics.Relation;
 // (ZFC) neither prove nor refute (Gödel 1940, Cohen 1963), so the continuum is named as a beth,
 // where it is exact, and not as an aleph.
 //
+// A cardinal is an ordinal (Ordinal) that forgets the order inside the set. The sizes in their own
+// order are 0, 1, 2, ... and then the beths, so one ordinal gives the position of a size in that
+// order: a count n sits at n, and the beth of index b at ω + b. The index is itself an ordinal, so
+// beth ω, the first size above every beth of a finite index, has a position of its own at ω·2.
+// Every position is some size, so the value C# makes without a constructor, position 0, is the size
+// of the empty set.
+//
 // The arithmetic is ZFC's, with choice: a sum or product of two sizes, either infinite, is the
 // larger of them (a product with zero is zero), so ℵ0 + 1 = 1 + ℵ0 = ℵ0. Adding one element to an
-// infinite set does not change its size, which is where cardinals part from ordinals (Ordinal): ω +
-// 1 is a longer order than ω, though both have ℵ0 elements.
+// infinite set does not change its size, which is where cardinals part from ordinals: ω + 1 is a
+// longer order than ω, though both have ℵ0 elements.
 /// <summary>
 /// A cardinal number: a finite count, or an infinite beth number such as ℵ0 or the continuum.
 /// </summary>
 public readonly record struct Cardinal : IComparable<Cardinal>
 {
-    private const string InfiniteCountMessage = "An infinite cardinal has no count.";
-    private const string FiniteBethMessage = "A finite cardinal is no beth number.";
     private const string PowerTooLargeMessage = "2 to this count does not fit a long.";
     private const string FiniteFormat = "Cardinal {{ Count = {0} }}";
     private const string BethFormat = "Cardinal {{ BethIndex = {0} }}";
-
-    // The finite count, when the cardinal is finite; zero otherwise.
-    private readonly long _count;
-
-    // The beth index plus one, so that zero, the default, is a finite cardinal.
-    private readonly int _bethPlusOne;
+    private const string OmegasFormat = "\u03c9\u00b7{0}";
+    private const string OmegasAndMoreFormat = "\u03c9\u00b7{0}+{1}";
 
     // The largest power of two a long holds, read from long's own largest value: 2^62.
     private static readonly int LargestPowerOfTwoExponent = (int)long.Log2(long.MaxValue);
 
-    private bool IsZero => IsFinite && _count == 0;
+    // Where the size stands in the order of sizes: the count itself, or ω plus the beth index.
+    private readonly Ordinal _position;
+
+    private Cardinal(Ordinal position) => _position = position;
 
     /// <summary>Gets ℵ0, the size of the naturals, the smallest infinite cardinal.</summary>
     public static Cardinal AlephNull { get; } = Beth(0);
@@ -44,45 +48,9 @@ public readonly record struct Cardinal : IComparable<Cardinal>
     public static Cardinal Continuum { get; } = Beth(1);
 
     /// <summary>Gets a value indicating whether the cardinal is a finite count.</summary>
-    public bool IsFinite => _bethPlusOne == 0;
+    public bool IsFinite => _position.IsFinite;
 
-    /// <summary>Gets the count of a finite cardinal.</summary>
-    /// <exception cref="InvalidOperationException">The cardinal is infinite.</exception>
-    public long Count
-    {
-        get
-        {
-            if (!IsFinite)
-            {
-                throw new InvalidOperationException(InfiniteCountMessage);
-            }
-
-            return _count;
-        }
-    }
-
-    /// <summary>
-    /// Gets the beth index of an infinite cardinal: 0 for ℵ0, 1 for the continuum.
-    /// </summary>
-    /// <exception cref="InvalidOperationException">The cardinal is finite.</exception>
-    public int BethIndex
-    {
-        get
-        {
-            if (IsFinite)
-            {
-                throw new InvalidOperationException(FiniteBethMessage);
-            }
-
-            return _bethPlusOne - 1;
-        }
-    }
-
-    private Cardinal(long count, int bethPlusOne)
-    {
-        _count = count;
-        _bethPlusOne = bethPlusOne;
-    }
+    private bool IsZero => _position == Ordinal.Zero;
 
     /// <summary>The size of a finite set.</summary>
     /// <param name="count">The number of elements, at least zero.</param>
@@ -93,21 +61,49 @@ public readonly record struct Cardinal : IComparable<Cardinal>
     public static Cardinal Finite(long count)
     {
         ArgumentOutOfRangeException.ThrowIfNegative(count);
-        return new(count, 0);
+
+        return new(Ordinal.Finite(count));
     }
 
     /// <summary>
-    /// The beth number of an index: ℵ0 at 0, and each next one 2 to the previous one's power.
+    /// The beth number of a finite index: ℵ0 at 0, and each next one 2 to the previous one's power.
     /// </summary>
     /// <param name="index">The beth index, at least zero.</param>
     /// <returns>The infinite cardinal.</returns>
     /// <exception cref="ArgumentOutOfRangeException">
     /// <paramref name="index"/> is negative.
     /// </exception>
-    public static Cardinal Beth(int index)
+    public static Cardinal Beth(long index)
     {
         ArgumentOutOfRangeException.ThrowIfNegative(index);
-        return new(0, index + 1);
+
+        return Beth(Ordinal.Finite(index));
+    }
+
+    /// <summary>The beth number of an index that may itself be infinite, such as beth ω.</summary>
+    /// <param name="index">The beth index as an ordinal.</param>
+    /// <returns>The infinite cardinal at ω + <paramref name="index"/>.</returns>
+    public static Cardinal Beth(Ordinal index) => new(Ordinal.Omega.Plus(index));
+
+    /// <summary>Reads the count of a finite cardinal.</summary>
+    /// <param name="count">The number of elements, or 0 when the cardinal is infinite.</param>
+    /// <returns>True when the cardinal is a finite count.</returns>
+    public bool TryGetCount(out long count)
+    {
+        count = IsFinite ? _position.FinitePart : 0;
+
+        return IsFinite;
+    }
+
+    /// <summary>Reads the beth index of an infinite cardinal: 0 for ℵ0, 1 for the continuum.</summary>
+    /// <param name="index">The beth index, or 0 when the cardinal is finite.</param>
+    /// <returns>True when the cardinal is infinite.</returns>
+    public bool TryGetBethIndex(out Ordinal index)
+    {
+        // A beth stands at ω plus its index, so the index is the position less one copy of ω.
+        index = IsFinite ? Ordinal.Zero : Ordinal.Of(_position.OmegaCoefficient - 1, _position.FinitePart);
+
+        return !IsFinite;
     }
 
     /// <summary>The size of the union of two disjoint sets of these sizes.</summary>
@@ -117,7 +113,7 @@ public readonly record struct Cardinal : IComparable<Cardinal>
     {
         if (IsFinite && other.IsFinite)
         {
-            return Finite(checked(_count + other._count));
+            return Finite(checked(_position.FinitePart + other._position.FinitePart));
         }
 
         return Max(this, other);
@@ -130,7 +126,7 @@ public readonly record struct Cardinal : IComparable<Cardinal>
     {
         if (IsFinite && other.IsFinite)
         {
-            return Finite(checked(_count * other._count));
+            return Finite(checked(_position.FinitePart * other._position.FinitePart));
         }
 
         if (IsZero || other.IsZero)
@@ -150,48 +146,60 @@ public readonly record struct Cardinal : IComparable<Cardinal>
     /// </exception>
     public Cardinal PowerSet()
     {
-        if (IsFinite)
+        if (!IsFinite)
         {
-            if (_count > LargestPowerOfTwoExponent)
-            {
-                throw new InvalidOperationException(PowerTooLargeMessage);
-            }
-
-            return Finite(1L << (int)_count);
+            // The next size up is the next position, whatever the index is: beth ω's power set is
+            // beth ω + 1, which no index of a finite beth reaches.
+            return new(_position.Successor());
         }
 
-        return Beth(_bethPlusOne);
+        if (_position.FinitePart > LargestPowerOfTwoExponent)
+        {
+            throw new InvalidOperationException(PowerTooLargeMessage);
+        }
+
+        return Finite(1L << (int)_position.FinitePart);
     }
 
     /// <summary>Compares two sizes: every finite cardinal is below every infinite one.</summary>
     /// <param name="other">The size to compare with.</param>
     /// <returns>Negative, zero or positive as this size is smaller, equal or larger.</returns>
-    public int CompareTo(Cardinal other)
-    {
-        if (_bethPlusOne != other._bethPlusOne)
-        {
-            return _bethPlusOne.CompareTo(other._bethPlusOne);
-        }
+    public int CompareTo(Cardinal other) => _position.CompareTo(other._position);
 
-        return _count.CompareTo(other._count);
-    }
-
-    // A record prints every public property, and one of Count and BethIndex throws, so the cardinal
-    // prints the one that holds.
+    // A size is read as a count or as a beth, so the cardinal prints the one that holds. An index
+    // past every finite one prints as the ordinal it is.
     /// <inheritdoc/>
     public override string ToString()
     {
-        if (IsFinite)
+        if (TryGetCount(out var count))
         {
-            return string.Format(CultureInfo.InvariantCulture, FiniteFormat, _count);
+            return string.Format(CultureInfo.InvariantCulture, FiniteFormat, count);
         }
 
-        return string.Format(CultureInfo.InvariantCulture, BethFormat, _bethPlusOne - 1);
+        TryGetBethIndex(out var index);
+
+        return string.Format(CultureInfo.InvariantCulture, BethFormat, TextOf(index));
+    }
+
+    // An index of its own order prints in Cantor normal form, so that beth \u03c9 is told from beth 1.
+    private static string TextOf(Ordinal index)
+    {
+        if (index.IsFinite)
+        {
+            return index.FinitePart.ToString(CultureInfo.InvariantCulture);
+        }
+
+        return string.Format(
+            CultureInfo.InvariantCulture,
+            index.FinitePart == 0 ? OmegasFormat : OmegasAndMoreFormat,
+            index.OmegaCoefficient,
+            index.FinitePart);
     }
 
     private static Cardinal Max(Cardinal first, Cardinal second)
     {
         var isFirstLarger = first.CompareTo(second) >= 0;
+
         return isFirstLarger ? first : second;
     }
 }

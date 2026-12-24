@@ -65,20 +65,57 @@ public sealed partial class CardinalTests
     [Fact]
     public void AlephNull_IsBethZeroAndInfinite()
     {
-        Assert.Equal(0, Cardinal.AlephNull.BethIndex);
+        Assert.True(Cardinal.AlephNull.TryGetBethIndex(out var index));
+        Assert.Equal(Ordinal.Zero, index);
         Assert.False(Cardinal.AlephNull.IsFinite);
     }
 
     [Fact]
-    public void Count_OfAFiniteCardinal_IsItsCount() => Assert.Equal(9, Cardinal.Finite(9).Count);
+    public void TryGetCount_OfAFiniteCardinal_IsItsCount()
+    {
+        Assert.True(Cardinal.Finite(9).TryGetCount(out var count));
+        Assert.Equal(9, count);
+    }
 
     [Fact]
-    public void Count_OfAnInfiniteCardinal_Throws() =>
-        Assert.Throws<InvalidOperationException>(() => Cardinal.AlephNull.Count);
+    public void TryGetCount_OfAnInfiniteCardinal_IsNoCount()
+    {
+        Assert.False(Cardinal.AlephNull.TryGetCount(out var count));
+        Assert.Equal(0, count);
+    }
 
     [Fact]
-    public void BethIndex_OfAFiniteCardinal_Throws() =>
-        Assert.Throws<InvalidOperationException>(() => Cardinal.Finite(1).BethIndex);
+    public void TryGetBethIndex_OfAFiniteCardinal_IsNoBeth()
+    {
+        Assert.False(Cardinal.Finite(1).TryGetBethIndex(out var index));
+        Assert.Equal(Ordinal.Zero, index);
+    }
+
+    // The index of a beth is an ordinal, so beth omega stands above every beth of a finite index,
+    // and its own power set above it.
+    [Fact]
+    public void Beth_OfOmega_IsAboveEveryBethOfAFiniteIndex()
+    {
+        var bethOmega = Cardinal.Beth(Ordinal.Omega);
+
+        Assert.All(Enumerable.Range(0, 40), index => Assert.True(Cardinal.Beth(index).CompareTo(bethOmega) < 0));
+        Assert.True(bethOmega.TryGetBethIndex(out var omega));
+        Assert.Equal(Ordinal.Omega, omega);
+        Assert.False(bethOmega.IsFinite);
+        Assert.Equal(bethOmega, Cardinal.Beth(Ordinal.Omega));
+    }
+
+    [Fact]
+    public void PowerSet_OfBethOmega_IsTheBethOfOmegaPlusOne()
+    {
+        var bethOmega = Cardinal.Beth(Ordinal.Omega);
+
+        Assert.Equal(Cardinal.Beth(Ordinal.Omega.Successor()), bethOmega.PowerSet());
+        Assert.True(bethOmega.PowerSet().CompareTo(bethOmega) > 0);
+        Assert.Equal(bethOmega, bethOmega.Plus(Cardinal.Finite(1)));
+        Assert.Equal(bethOmega, bethOmega.Times(Cardinal.Continuum));
+        Assert.Equal(Cardinal.Finite(0), bethOmega.Times(Cardinal.Finite(0)));
+    }
 
     [Fact]
     public void Finite_NegativeCount_Throws() => Assert.Throws<ArgumentOutOfRangeException>(() => Cardinal.Finite(-1));
@@ -90,13 +127,23 @@ public sealed partial class CardinalTests
     public void CompareTo_EveryFiniteCountIsBelowAlephNull() =>
         Assert.True(Cardinal.Finite(long.MaxValue).CompareTo(Cardinal.AlephNull) < 0);
 
+    // Every position the storage can hold is a size, so the value C# makes without a constructor is one.
     [Fact]
-    public void Default_IsTheEmptySetsSize() => Assert.Equal(Cardinal.Finite(0), default);
+    public void Default_IsTheEmptySetsSize()
+    {
+        Assert.Equal(Cardinal.Finite(0), default);
+        Assert.True(default(Cardinal).TryGetCount(out var count));
+        Assert.Equal(0, count);
+        Assert.Equal(Cardinal.Finite(1), default(Cardinal).PowerSet());
+        Assert.True(default(Cardinal).CompareTo(Cardinal.Finite(1)) < 0);
+    }
 
     [Fact]
     public void ToString_PrintsTheCountOrTheBethIndexThatHolds()
     {
         Assert.Equal("Cardinal { Count = 5 }", Cardinal.Finite(5).ToString());
         Assert.Equal("Cardinal { BethIndex = 1 }", Cardinal.Continuum.ToString());
+        Assert.Equal("Cardinal { BethIndex = \u03c9\u00b71 }", Cardinal.Beth(Ordinal.Omega).ToString());
+        Assert.Equal("Cardinal { BethIndex = \u03c9\u00b71+2 }", Cardinal.Beth(Ordinal.Of(1, 2)).ToString());
     }
 }
