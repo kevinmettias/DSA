@@ -106,6 +106,18 @@ public sealed class CountMinSketch<TItem> : IFrequencySketch<TItem>
         return minimum;
     }
 
+    /// <summary>Halves every counter, rounding down, so that what was added long ago counts for less.</summary>
+    public void Halve()
+    {
+        foreach (var row in _counters)
+        {
+            for (var bucket = 0; bucket < row.Length; bucket++)
+            {
+                row[bucket] /= 2;
+            }
+        }
+    }
+
     private int Bucket(TItem item, int row)
     {
         var first = StableHash.Of(item);

@@ -29,13 +29,13 @@ public sealed partial class RandomEvictionPolicyTests
         policy.OnInsert("b");
         policy.OnInsert("c");
 
-        var victim = policy.SelectVictim();
+        var victim = policy.SelectVictim(newcomer: "z");
         var remaining = new List<string>();
         while (true)
         {
             try
             {
-                remaining.Add(policy.SelectVictim());
+                remaining.Add(policy.SelectVictim(newcomer: "z"));
             }
             catch (InvalidOperationException)
             {
@@ -53,7 +53,7 @@ public sealed partial class RandomEvictionPolicyTests
     {
         var policy = new RandomEvictionPolicy<string>(new Random(1));
 
-        Assert.Throws<InvalidOperationException>(() => policy.SelectVictim());
+        Assert.Throws<InvalidOperationException>(() => policy.SelectVictim(newcomer: "z"));
     }
 
     [Fact]

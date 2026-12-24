@@ -106,4 +106,16 @@ public sealed partial class DoublyLinkedListTests
         Assert.Equal(1, list.Count);
         Assert.Equal(2, list.PopBack().Value);
     }
+
+    [Fact]
+    public void Front_AndBack_AreTheEndsAndStayLinked()
+    {
+        var list = new DoublyLinkedList<int>();
+        list.AddFront(new() { Value = 1 });
+        Assert.Same(list.Front, list.Back);
+
+        list.AddFront(new() { Value = 2 });
+
+        Assert.Equal((2, 1, 2), (list.Front.Value, list.Back.Value, list.Count));
+    }
 }

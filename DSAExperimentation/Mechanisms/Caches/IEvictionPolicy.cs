@@ -12,9 +12,11 @@ namespace DSAExperimentation.Mechanisms.Caches;
 // call the JIT can inline - compile-time policy composition, not a virtual call through an interface
 // field (the review's mechanisms discussion favours the former where performance matters).
 //
-// The lifecycle law that keeps policy and contents in step: the keys a policy knows are exactly the keys
-// the cache holds. OnInsert adds a key, and SelectVictim and OnRemove forget one - SelectVictim the key
-// it names, OnRemove a key the cache's caller removed. PolicyCache only asks for a victim when it is
+// The lifecycle law that keeps policy and contents in step: the keys a policy may name are exactly the keys
+// the cache holds. OnInsert adds a key, and SelectVictim and OnRemove take one away - SelectVictim the key
+// it names, OnRemove a key the cache's caller removed. A policy may remember by name keys that have left, as
+// ARC, 2Q, LIRS and their kin do, a bounded number of them; what it remembers of the newcomer may decide who
+// makes room for it, so SelectVictim is told who that is. PolicyCache only asks for a victim when it is
 // full and always inserts the new key straight after, which a policy may rely on (MRU's O(1) end-swap
 // does). PolicyCacheLifecycleTests holds every shipped policy to the law under random sets, reads and
 // removals.
@@ -34,7 +36,8 @@ public interface IEvictionPolicy<TKey>
     /// <param name="key">The key that was removed.</param>
     void OnRemove(TKey key);
 
-    /// <summary>Names the key to evict, forgetting it so the next choice starts from the remaining entries.</summary>
-    /// <returns>The key whose entry makes room for a new one.</returns>
-    TKey SelectVictim();
+    /// <summary>Names the key to evict; from then on the cache no longer holds it.</summary>
+    /// <param name="newcomer">The key that will take the room.</param>
+    /// <returns>The key whose entry makes room, one the cache holds.</returns>
+    TKey SelectVictim(TKey newcomer);
 }

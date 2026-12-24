@@ -44,9 +44,10 @@ public readonly struct FifoEvictionPolicy<TKey> : IVictimSequence<TKey>
     public void OnRemove(TKey key) => _ledger.CurrentStamp.Remove(key);
 
     /// <summary>Names the earliest inserted key still present, forgetting it.</summary>
+    /// <param name="newcomer">The key that will take the room, which this rule does not read.</param>
     /// <returns>The key whose entry makes room for a new one.</returns>
     /// <exception cref="InvalidOperationException">The policy holds no key to give up.</exception>
-    public TKey SelectVictim()
+    public TKey SelectVictim(TKey newcomer)
     {
         while (_ledger.InsertionOrder.TryDequeue(out var entry))
         {

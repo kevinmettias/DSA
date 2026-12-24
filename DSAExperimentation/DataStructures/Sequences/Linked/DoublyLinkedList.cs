@@ -27,6 +27,12 @@ public sealed class DoublyLinkedList<TValue>
     /// <summary>The number of nodes linked into the list.</summary>
     public int Count { get; private set; }
 
+    /// <summary>The node at the front of the list, which must not be empty.</summary>
+    public DoublyLinkedListNode<TValue> Front => _head.Next!;
+
+    /// <summary>The node at the back of the list, which must not be empty.</summary>
+    public DoublyLinkedListNode<TValue> Back => _tail.Previous!;
+
     public DoublyLinkedList()
     {
         _head.Next = _tail;

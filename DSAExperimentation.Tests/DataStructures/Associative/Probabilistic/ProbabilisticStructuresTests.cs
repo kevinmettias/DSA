@@ -209,4 +209,21 @@ public sealed class ProbabilisticStructuresTests
         Assert.All(first, item => Assert.Contains(item, stream));
         Assert.Equal(50, ReservoirSampler.Sample(stream, 100, seed: 1).Length);
     }
+
+    [Fact]
+    public void Halve_CountedItems_CountHalfAsMuchRoundedDown()
+    {
+        var sketch = new CountMinSketch<int>(512, 4);
+
+        for (var time = 0; time < 7; time++)
+        {
+            sketch.Add(1);
+        }
+
+        sketch.Add(2);
+        sketch.Halve();
+
+        Assert.Equal(3, sketch.Estimate(1));
+        Assert.Equal(0, sketch.Estimate(2));
+    }
 }

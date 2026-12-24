@@ -9,7 +9,7 @@ namespace DSAExperimentation.Tests.Mechanisms.Caches;
 public sealed partial class StampedLruPolicyTests
 {
     [Fact]
-    public void SelectVictim_AfterInserts_IsTheEarliest() => Assert.Equal(1, Inserted(1, 2, 3).SelectVictim());
+    public void SelectVictim_AfterInserts_IsTheEarliest() => Assert.Equal(1, Inserted(1, 2, 3).SelectVictim(newcomer: 100));
 
     [Fact]
     public void OnAccess_TheEarliest_MakesTheNextTheVictim()
@@ -18,7 +18,7 @@ public sealed partial class StampedLruPolicyTests
 
         policy.OnAccess(1);
 
-        Assert.Equal(2, policy.SelectVictim());
+        Assert.Equal(2, policy.SelectVictim(newcomer: 100));
     }
 
     [Fact]
@@ -36,16 +36,16 @@ public sealed partial class StampedLruPolicyTests
     public void OnInsert_AfterEveryKeyLeft_IsTheOnlyVictim()
     {
         var policy = Inserted(1);
-        policy.SelectVictim();
+        policy.SelectVictim(newcomer: 100);
 
         policy.OnInsert(5);
 
-        Assert.Equal(5, policy.SelectVictim());
+        Assert.Equal(5, policy.SelectVictim(newcomer: 100));
     }
 
     [Fact]
     public void SelectVictim_NoKeyHeld_IsRefused() =>
-        Assert.Throws<InvalidOperationException>(() => new StampedLruPolicy<int, AvlTree<long>>(new AvlTree<long>()).SelectVictim());
+        Assert.Throws<InvalidOperationException>(() => new StampedLruPolicy<int, AvlTree<long>>(new AvlTree<long>()).SelectVictim(newcomer: 100));
 
     [Fact]
     public void Constructor_ASetHoldingAStamp_Throws()

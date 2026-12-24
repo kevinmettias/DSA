@@ -9,7 +9,7 @@ namespace DSAExperimentation.Tests.Mechanisms.Caches;
 public sealed partial class RankedLfuPolicyTests
 {
     [Fact]
-    public void SelectVictim_EqualCounts_IsTheLeastRecent() => Assert.Equal(1, Inserted(new(), 1, 2).SelectVictim());
+    public void SelectVictim_EqualCounts_IsTheLeastRecent() => Assert.Equal(1, Inserted(new(), 1, 2).SelectVictim(newcomer: 100));
 
     [Fact]
     public void OnAccess_TheLeastRecent_MakesTheOtherTheVictim()
@@ -18,7 +18,7 @@ public sealed partial class RankedLfuPolicyTests
 
         policy.OnAccess(1);
 
-        Assert.Equal(2, policy.SelectVictim());
+        Assert.Equal(2, policy.SelectVictim(newcomer: 100));
     }
 
     [Fact]
@@ -36,16 +36,16 @@ public sealed partial class RankedLfuPolicyTests
     public void OnInsert_AfterEveryKeyLeft_IsTheOnlyVictim()
     {
         var policy = Inserted(new(), 1);
-        policy.SelectVictim();
+        policy.SelectVictim(newcomer: 100);
 
         policy.OnInsert(5);
 
-        Assert.Equal(5, policy.SelectVictim());
+        Assert.Equal(5, policy.SelectVictim(newcomer: 100));
     }
 
     [Fact]
     public void SelectVictim_NoKeyHeld_IsRefused() =>
-        Assert.Throws<InvalidOperationException>(() => new RankedLfuPolicy<int, AvlTree<(long Count, long Tick)>>(new()).SelectVictim());
+        Assert.Throws<InvalidOperationException>(() => new RankedLfuPolicy<int, AvlTree<(long Count, long Tick)>>(new()).SelectVictim(newcomer: 100));
 
     [Fact]
     public void Constructor_ASetHoldingARank_Throws()

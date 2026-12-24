@@ -121,7 +121,7 @@ public sealed partial class PolicyCacheTests
             _keys.Remove(key);
         }
 
-        public string SelectVictim()
+        public string SelectVictim(string newcomer)
         {
             Counter.Count(nameof(SelectVictim));
             var victim = _keys[0];

@@ -98,7 +98,7 @@ public sealed class PolicyCache<TKey, TValue, TPolicy> : ICache<TKey, TValue>
 
         if (_values.Count == _capacity)
         {
-            _values.TryRemove(_eviction.SelectVictim());
+            _values.TryRemove(_eviction.SelectVictim(key));
         }
 
         _values.Set(key, value);

@@ -11,7 +11,7 @@ public sealed partial class LruEvictionPolicyTests
     {
         var policy = Inserted(1, 2, 3);
 
-        Assert.Equal(1, policy.SelectVictim());
+        Assert.Equal(1, policy.SelectVictim(newcomer: 100));
     }
 
     [Fact]
@@ -21,7 +21,7 @@ public sealed partial class LruEvictionPolicyTests
 
         policy.OnAccess(1);
 
-        Assert.Equal(2, policy.SelectVictim());
+        Assert.Equal(2, policy.SelectVictim(newcomer: 100));
     }
 
     [Fact]
@@ -31,22 +31,22 @@ public sealed partial class LruEvictionPolicyTests
 
         policy.OnRemove(1);
 
-        Assert.Equal(2, policy.SelectVictim());
+        Assert.Equal(2, policy.SelectVictim(newcomer: 100));
     }
 
     [Fact]
     public void OnInsert_AfterEveryKeyLeft_IsTheOnlyVictim()
     {
         var policy = Inserted(1);
-        policy.SelectVictim();
+        policy.SelectVictim(newcomer: 100);
 
         policy.OnInsert(5);
 
-        Assert.Equal(5, policy.SelectVictim());
+        Assert.Equal(5, policy.SelectVictim(newcomer: 100));
     }
 
     [Fact]
-    public void SelectVictim_NoKeyHeld_IsRefused() => Assert.Throws<InvalidOperationException>(() => new LruEvictionPolicy<int>().SelectVictim());
+    public void SelectVictim_NoKeyHeld_IsRefused() => Assert.Throws<InvalidOperationException>(() => new LruEvictionPolicy<int>().SelectVictim(newcomer: 100));
 
     private static LruEvictionPolicy<int> Inserted(params int[] keys)
     {
@@ -58,5 +58,19 @@ public sealed partial class LruEvictionPolicyTests
         }
 
         return policy;
+    }
+
+    [Fact]
+    public void NextVictim_TheKeyShown_IsTheOneNamed()
+    {
+        Assert.True(new LruEvictionPolicy<int>().IsEmpty);
+        Assert.Throws<InvalidOperationException>(() => new LruEvictionPolicy<int>().NextVictim);
+        var policy = Inserted(1, 2, 3);
+        policy.OnAccess(1);
+
+        Assert.Equal((2, 2), (policy.NextVictim, policy.NextVictim));
+        Assert.Equal(2, policy.SelectVictim(newcomer: 100));
+        Assert.Equal(3, policy.NextVictim);
+        Assert.False(policy.IsEmpty);
     }
 }

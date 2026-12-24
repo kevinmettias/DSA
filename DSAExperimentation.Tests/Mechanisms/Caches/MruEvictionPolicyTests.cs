@@ -8,16 +8,16 @@ public sealed partial class MruEvictionPolicyTests
 {
     [Fact]
     public void SelectVictim_AnEmptyPolicy_Throws() =>
-        Assert.Throws<InvalidOperationException>(() => new MruEvictionPolicy<int>().SelectVictim());
+        Assert.Throws<InvalidOperationException>(() => new MruEvictionPolicy<int>().SelectVictim(newcomer: 100));
 
     [Fact]
     public void SelectVictim_WithNoUses_GivesUpTheNewestInsertFirst()
     {
         var policy = PolicyAfterInserting(1, 2, 3);
 
-        Assert.Equal(3, policy.SelectVictim());
-        Assert.Equal(2, policy.SelectVictim());
-        Assert.Equal(1, policy.SelectVictim());
+        Assert.Equal(3, policy.SelectVictim(newcomer: 100));
+        Assert.Equal(2, policy.SelectVictim(newcomer: 100));
+        Assert.Equal(1, policy.SelectVictim(newcomer: 100));
     }
 
     [Fact]
@@ -25,8 +25,8 @@ public sealed partial class MruEvictionPolicyTests
     {
         var policy = PolicyAfterUsing(1, 2, used: 1);
 
-        Assert.Equal(1, policy.SelectVictim());
-        Assert.Equal(2, policy.SelectVictim());
+        Assert.Equal(1, policy.SelectVictim(newcomer: 100));
+        Assert.Equal(2, policy.SelectVictim(newcomer: 100));
     }
 
     [Fact]
@@ -36,7 +36,7 @@ public sealed partial class MruEvictionPolicyTests
         policy.OnInsert(1);
         policy.OnAccess(99);
 
-        Assert.Equal(1, policy.SelectVictim());
+        Assert.Equal(1, policy.SelectVictim(newcomer: 100));
     }
 
     private static MruEvictionPolicy<int> PolicyAfterInserting(params int[] keys)

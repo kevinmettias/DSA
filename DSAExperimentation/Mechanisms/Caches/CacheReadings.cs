@@ -1,3 +1,6 @@
+using DSAExperimentation.DataStructures.Associative;
+using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search;
+
 namespace DSAExperimentation.Mechanisms.Caches;
 
 // The consumer the cache contract is written for (program S), kept beside the caches because the Algorithms tier may
@@ -36,5 +39,55 @@ public static class CacheReadings
         }
 
         return hits;
+    }
+
+    // Belady's rule (1966): give up the entry whose next use is furthest away. It needs the whole trace
+    // beforehand, so no policy can follow it, and none that stores what it misses can hit more often.
+    /// <summary>The most requests any cache could answer without loading, were the trace known in advance.</summary>
+    /// <typeparam name="TKey">The key type.</typeparam>
+    /// <param name="requests">The keys requested, in order.</param>
+    /// <param name="capacity">The most entries held at once, at least 1.</param>
+    /// <returns>The number of hits, a bound for every eviction policy.</returns>
+    public static int MostHits<TKey>(IReadOnlyList<TKey> requests, int capacity)
+        where TKey : notnull
+    {
+        ArgumentNullException.ThrowIfNull(requests);
+        ArgumentOutOfRangeException.ThrowIfLessThan(capacity, 1);
+        var nextUses = NextUses(requests);
+        var held = new AvlTree<int>();
+        var hits = 0;
+
+        // An entry is known by its next use, which no two share; one never used again gets a place past the end.
+        for (var now = 0; now < requests.Count; now++)
+        {
+            if (held.TryDelete(now))
+            {
+                hits++;
+            }
+            else if (held.Count == capacity)
+            {
+                held.TryGetMaximum(out var furthest);
+                held.TryDelete(furthest);
+            }
+
+            held.Insert(nextUses[now]);
+        }
+
+        return hits;
+    }
+
+    private static int[] NextUses<TKey>(IReadOnlyList<TKey> requests)
+        where TKey : notnull
+    {
+        var nextUses = new int[requests.Count];
+        var soonest = new HashMap<TKey, int>();
+
+        for (var now = requests.Count - 1; now >= 0; now--)
+        {
+            nextUses[now] = soonest.TryGetValue(requests[now], out var next) ? next : requests.Count + now;
+            soonest.Set(requests[now], now);
+        }
+
+        return nextUses;
     }
 }

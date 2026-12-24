@@ -17,11 +17,17 @@ namespace DSAExperimentation.Mechanisms.Caches;
 // the same shape FifoEvictionPolicy and MruEvictionPolicy take.
 /// <summary>An eviction policy that gives up the key used least recently, a rewrite counting as a use.</summary>
 /// <typeparam name="TKey">The key type.</typeparam>
-public readonly struct LruEvictionPolicy<TKey> : IVictimSequence<TKey>
+public readonly struct LruEvictionPolicy<TKey> : IVictimPreview<TKey>
     where TKey : notnull
 {
     private readonly DoublyLinkedList<TKey> _order = new();
     private readonly HashMap<TKey, DoublyLinkedListNode<TKey>> _nodes = new();
+
+    /// <inheritdoc/>
+    public bool IsEmpty => _order.Count == 0;
+
+    /// <inheritdoc/>
+    public TKey NextVictim => IsEmpty ? throw new InvalidOperationException(CacheConstants.NoVictimMessage) : _order.Back.Value;
 
     /// <summary>Creates a policy with no key recorded.</summary>
     public LruEvictionPolicy()
@@ -60,9 +66,10 @@ public readonly struct LruEvictionPolicy<TKey> : IVictimSequence<TKey>
     }
 
     /// <summary>Names the key at the back, the least recently used, forgetting it.</summary>
+    /// <param name="newcomer">The key that will take the room, which this rule does not read.</param>
     /// <returns>The key whose entry makes room for a new one.</returns>
     /// <exception cref="InvalidOperationException">The policy holds no key to give up.</exception>
-    public TKey SelectVictim()
+    public TKey SelectVictim(TKey newcomer)
     {
         if (_order.Count == 0)
         {

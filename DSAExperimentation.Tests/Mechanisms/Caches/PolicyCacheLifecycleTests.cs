@@ -126,8 +126,8 @@ public sealed class PolicyCacheLifecycleTests
             policy.OnRemove(key);
         }
 
-        Assert.Equal(Survivor, policy.SelectVictim());
-        Assert.Throws<InvalidOperationException>(() => policy.SelectVictim());
+        Assert.Equal(Survivor, policy.SelectVictim(newcomer: 100));
+        Assert.Throws<InvalidOperationException>(() => policy.SelectVictim(newcomer: 100));
     }
 
     private static void AssertFollowsModel<TPolicy>(PolicyCache<int, int, TPolicy> cache, IEvictionModel model)

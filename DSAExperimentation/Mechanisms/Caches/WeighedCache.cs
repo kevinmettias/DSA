@@ -98,7 +98,7 @@ public sealed class WeighedCache<TKey, TValue, TEviction, TAdmission, TWeight>
         _entries.Set(key, (value, weight));
         _eviction.OnAccess(key);
         Weight += weight - old.Weight;
-        EvictDownTo(Capacity);
+        EvictDownTo(Capacity, key);
 
         return _entries.TryGetValue(key, out _);
     }
@@ -126,7 +126,7 @@ public sealed class WeighedCache<TKey, TValue, TEviction, TAdmission, TWeight>
             return false;
         }
 
-        EvictDownTo(Capacity - weight);
+        EvictDownTo(Capacity - weight, key);
         _entries.Set(key, (value, weight));
         _eviction.OnInsert(key);
         Weight += weight;
@@ -134,11 +134,11 @@ public sealed class WeighedCache<TKey, TValue, TEviction, TAdmission, TWeight>
         return true;
     }
 
-    private void EvictDownTo(long weight)
+    private void EvictDownTo(long weight, TKey newcomer)
     {
         while (Weight > weight)
         {
-            var victim = _eviction.SelectVictim();
+            var victim = _eviction.SelectVictim(newcomer);
             _entries.TryGetValue(victim, out var entry);
             Forget(victim, entry.Weight);
         }
