@@ -246,7 +246,7 @@ public sealed class SemiringPathSearchTests
     }
 
     private static int[,] ClosureOf<TSemiring>(List<(int Weight, int Target)>[] adjacency)
-        where TSemiring : struct, ISemiring<int>
+        where TSemiring : struct, IIdempotentSemiring<int>
     {
         var matrix = new int[VertexCount, VertexCount];
 

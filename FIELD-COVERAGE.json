@@ -287,7 +287,7 @@
     {
       "source": "Logic semantics — the λ-calculus/Curry–Howard and Kripke frames",
       "status": "partial",
-      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 16 requirements — 7 covered, 6 witnessed, 0 partial, 0 missing, 0 deferred, 2 context, 1 out of scope. Open: r174, r177, r180, r182, r184, r186.",
+      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 16 requirements — 10 covered, 3 witnessed, 0 partial, 0 missing, 0 deferred, 2 context, 1 out of scope. Open: r177, r182, r184.",
       "evidence": [
         "DSAExperimentation/Domain/Mathematics/Relation/KripkeSemantics.cs",
         "DSAExperimentation/Domain/Mathematics/Category/SimplyTypedLambda.cs"
@@ -368,8 +368,8 @@
     },
     {
       "source": "Information theory — mutual information, the data-processing inequality, channel capacity, and rate-distortion",
-      "status": "partial",
-      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 9 requirements — 4 covered, 4 witnessed, 0 partial, 0 missing, 0 deferred, 1 context, 0 out of scope. Open: r230, r231, r235, r236.",
+      "status": "implemented",
+      "notes": "All 9 worklist requirements are closed (8 covered, 1 context, 0 out of scope).",
       "evidence": [
         "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/InformationMeasures.cs"
       ],
@@ -461,8 +461,8 @@
     },
     {
       "source": "Finance — the time value of money, the FTAP, the binomial model, and risk measures",
-      "status": "partial",
-      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 10 requirements — 6 covered, 2 witnessed, 0 partial, 0 missing, 0 deferred, 2 context, 0 out of scope. Open: r299, r304.",
+      "status": "implemented",
+      "notes": "All 10 worklist requirements are closed (8 covered, 2 context, 0 out of scope).",
       "evidence": [
         "DSAExperimentation/Domain/Mathematics/Measure/TimeValue.cs"
       ],
@@ -475,7 +475,7 @@
     {
       "source": "Game theory — the Shapley value, surreal numbers, and replicator dynamics",
       "status": "partial",
-      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 8 requirements — 5 covered, 2 witnessed, 0 partial, 0 missing, 0 deferred, 1 context, 0 out of scope. Open: r309, r315.",
+      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 8 requirements — 6 covered, 1 witnessed, 0 partial, 0 missing, 0 deferred, 1 context, 0 out of scope. Open: r309.",
       "evidence": [
         "DSAExperimentation/Domain/Mathematics/Algebra/Game/NormalFormGames.cs"
       ],
@@ -579,7 +579,7 @@
     {
       "source": "Mathematical economics — the fixed-point and duality spines",
       "status": "partial",
-      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 8 requirements — 1 covered, 4 witnessed, 0 partial, 0 missing, 0 deferred, 3 context, 0 out of scope. Open: r3, r4, r5b, r5c.",
+      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 8 requirements — 2 covered, 3 witnessed, 0 partial, 0 missing, 0 deferred, 3 context, 0 out of scope. Open: r3, r4, r5c.",
       "evidence": [
         "DSAExperimentation/Domain/Mathematics/Relation/Preference/EnvelopeTheorem.cs"
       ],
@@ -592,7 +592,7 @@
     {
       "source": "Mathematical statistics — the exponential-family and Fisher-metric spines",
       "status": "partial",
-      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 8 requirements — 0 covered, 5 witnessed, 0 partial, 0 missing, 0 deferred, 3 context, 0 out of scope. Open: r3, r4, r5a, r5b, r5c.",
+      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 8 requirements — 2 covered, 3 witnessed, 0 partial, 0 missing, 0 deferred, 3 context, 0 out of scope. Open: r4, r5a, r5c.",
       "evidence": [
         "DSAExperimentation/Domain/Mathematics/Measure/ExponentialFamily.cs"
       ],
@@ -681,7 +681,7 @@
         "DSAExperimentation.Tests/Domain/Mathematics/Relation/BelnapLogicTests.cs",
         "DSAExperimentation.Tests/Domain/Mathematics/Relation/DeonticLogicTests.cs",
         "DSAExperimentation.Tests/Domain/Mathematics/Relation/DoxasticLogicTests.cs",
-        "DSAExperimentation.Tests/Domain/Mathematics/Relation/DynamicLogicTests.cs",
+        "DSAExperimentation.Tests/Domain/Mathematics/Relation/DynamicModelTests.cs",
         "DSAExperimentation.Tests/Domain/Mathematics/Relation/CounterfactualLogicTests.cs",
         "DSAExperimentation.Tests/Domain/Mathematics/Relation/DefaultLogicTests.cs",
         "DSAExperimentation.Tests/Domain/Mathematics/Relation/InfinitaryLogicTests.cs",

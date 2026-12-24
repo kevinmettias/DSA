@@ -70,6 +70,44 @@ public sealed class ScanTests
         Assert.Equal(Enumerable.Range(0, values.Length + 1).Select(start => Fold<TMonoid, Element>(values[start..])), fromRight);
     }
 
+    // Values and totals in one buffer, at every distance from each other. Each scan gives the same totals as in separate memory, or
+    // refuses. It accepts the places where the totals replace the values from the side the scan starts at.
+    [Fact]
+    public void Scans_InOneBuffer_GiveTheTotalsOrRefuse()
+    {
+        string[] words = ["a", "b", "c", "d"];
+
+        for (var offset = -6; offset <= 6; offset++)
+        {
+            AssertInOneBuffer(offset, words.Length, offset <= 0, Scan.Inclusive<Concatenation, string>);
+            AssertInOneBuffer(offset, words.Length + 1, offset <= 0, Scan.Exclusive<Concatenation, string>);
+            AssertInOneBuffer(offset, words.Length + 1, offset >= -1, Scan.ExclusiveFromRight<Concatenation, string>);
+        }
+
+        void AssertInOneBuffer(int offset, int length, bool isAccepted, Scanning scan)
+        {
+            const int Start = 8;
+            var expected = new string[length];
+            var buffer = new string[24];
+            scan(words, expected);
+            words.CopyTo(buffer, Start);
+            var overlaps = offset < words.Length && offset + length > 0;
+
+            if (isAccepted || !overlaps)
+            {
+                scan(buffer.AsSpan(Start, words.Length), buffer.AsSpan(Start + offset, length));
+                Assert.Equal(expected, buffer[(Start + offset)..(Start + offset + length)]);
+            }
+            else
+            {
+                Assert.Throws<ArgumentException>(() => scan(buffer.AsSpan(Start, words.Length), buffer.AsSpan(Start + offset, length)));
+                Assert.Equal(words, buffer[Start..(Start + words.Length)]);
+            }
+        }
+    }
+
+    private delegate void Scanning(ReadOnlySpan<string> values, Span<string> totals);
+
     private static void AssertExceptSelf<TMonoid, Element>(Element[] values)
         where TMonoid : struct, IMonoid<Element>
     {

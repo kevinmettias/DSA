@@ -10,6 +10,9 @@ public sealed class KripkeModel(
     /// <summary>The number of states.</summary>
     public int StateCount => accessibility.Count;
 
+    /// <summary>For each state, the states it reaches.</summary>
+    public IReadOnlyList<int[]> Accessibility => accessibility;
+
     /// <summary>Whether a formula is forced at a state.</summary>
     /// <param name="state">The state index.</param>
     /// <param name="formula">The modal formula.</param>
@@ -34,6 +37,44 @@ public sealed class KripkeModel(
     /// <returns>True when every state forces it.</returns>
     public bool IsValid(ModalFormula formula) =>
         Enumerable.Range(0, StateCount).All(state => Forces(state, formula));
+
+    // States start in one class for each valuation. A class is split while some of its states reach classes that others do not.
+    // In the end two states share a class exactly when they are bisimilar, and then no formula tells them apart.
+    /// <summary>Merges the states that agree on every formula over some atoms.</summary>
+    /// <param name="atoms">The atoms.</param>
+    /// <returns>The smallest model with the same truths, and the state of it that each state becomes.</returns>
+    public (KripkeModel Model, int[] StateOf) Quotient(IReadOnlyList<string> atoms)
+    {
+        ArgumentNullException.ThrowIfNull(atoms);
+        var classes = Numbered([.. Enumerable.Range(0, StateCount).Select(state => string.Concat(atoms.Select(atom => valuation(state, atom) ? '1' : '0')))]);
+
+        while (true)
+        {
+            var known = classes;
+            var next = Numbered([.. Enumerable.Range(0, StateCount).Select(state =>
+                $"{known[state]}:{string.Join(',', accessibility[state].Select(reached => known[reached]).Distinct().Order())}")]);
+
+            if (next.Max() == classes.Max())
+            {
+                break;
+            }
+
+            classes = next;
+        }
+
+        int[] first = [.. Enumerable.Range(0, classes.Max() + 1).Select(number => Array.IndexOf(classes, number))];
+        return (
+            new KripkeModel(
+                [.. first.Select(state => accessibility[state].Select(reached => classes[reached]).Distinct().Order().ToArray())],
+                (state, atom) => valuation(first[state], atom)),
+            classes);
+    }
+
+    private static int[] Numbered(string[] descriptions)
+    {
+        var numbers = new Dictionary<string, int>(StringComparer.Ordinal);
+        return [.. descriptions.Select(description => numbers.TryAdd(description, numbers.Count) ? numbers.Count - 1 : numbers[description])];
+    }
 }
 
 /// <summary>Kripke-frame validity checks for the modal K axiom.</summary>

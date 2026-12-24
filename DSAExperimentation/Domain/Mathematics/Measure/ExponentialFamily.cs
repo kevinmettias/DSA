@@ -1,3 +1,4 @@
+using DSAExperimentation.Algorithms.Geometry;
 using DSAExperimentation.Domain.Mathematics.Algebra.Representations;
 
 namespace DSAExperimentation.Domain.Mathematics.Measure;
@@ -11,6 +12,7 @@ public sealed class ExponentialFamily
 {
     private const int MaxSteps = 200;
     private const double Tolerance = 1e-13;
+    private const double Outside = 1e-9;
 
     private readonly double[][] _statistics;
     private readonly double[] _logWeights;
@@ -46,13 +48,18 @@ public sealed class ExponentialFamily
         return largest + Math.Log(logarithms.Sum(logarithm => Math.Exp(logarithm - largest)));
     }
 
+    // Dividing by the sum keeps the probabilities adding up to 1 at any parameter. A(θ) itself is no help there: far out it is so
+    // large that rounding loses the part that several outcomes with the same exponent add to it.
     /// <summary>The probabilities of the outcomes.</summary>
     /// <param name="parameter">The natural parameter.</param>
     /// <returns>One probability for each outcome.</returns>
     public double[] Distribution(IReadOnlyList<double> parameter)
     {
-        var total = LogPartition(parameter);
-        return [.. Logarithms(parameter).Select(logarithm => Math.Exp(logarithm - total))];
+        var logarithms = Logarithms(parameter);
+        var largest = logarithms.Max();
+        double[] sizes = [.. logarithms.Select(logarithm => Math.Exp(logarithm - largest))];
+        var total = sizes.Sum();
+        return [.. sizes.Select(size => size / total)];
     }
 
     /// <summary>The mean of each statistic, which is the gradient of A.</summary>
@@ -92,17 +99,24 @@ public sealed class ExponentialFamily
         - Mean(reference).Select((mean, place) => mean * (other[place] - reference[place])).Sum();
 
     // The parameter maximizes θ·μ − A(θ), which is concave. Newton's step is halved as long as it does not gain a fair part of
-    // what the slope promises, so that a start far away cannot make it jump back and forth.
+    // what the slope promises, so that a start far away cannot make it jump back and forth. For a mean on the edge the steps would
+    // go on for ever, with members that come as close as one likes, so it is refused before.
     /// <summary>The member whose statistics have given means. These are the likeliest parameters for a sample with those averages.</summary>
     /// <param name="mean">The mean of each statistic.</param>
     /// <returns>The natural parameter.</returns>
     /// <exception cref="ArgumentException">
-    /// No member has these means, as they are not strictly inside what the outcomes span, or a statistic is a combination of the
-    /// others, so that many parameters give the same member.
+    /// No member has these means, as they are not strictly inside what the outcomes span, or closer to its edge than one part in
+    /// 10⁹, or a statistic is a combination of the others, so that many parameters give the same member.
     /// </exception>
     public double[] ParameterOf(IReadOnlyList<double> mean)
     {
         ArgumentNullException.ThrowIfNull(mean);
+
+        if (mean.Count != _statistics[0].Length || !IsStrictlyInside(mean))
+        {
+            throw new ArgumentException("No member of the family has these means.", nameof(mean));
+        }
+
         var parameter = new double[mean.Count];
         double Gain(double[] at) => at.Zip(mean, (own, wanted) => own * wanted).Sum() - LogPartition(at);
 
@@ -110,14 +124,15 @@ public sealed class ExponentialFamily
         {
             double[] slope = [.. mean.Zip(Mean(parameter), (wanted, own) => wanted - own)];
 
-            if (slope.All(entry => Math.Abs(entry) <= Tolerance * (1 + _statistics.Max(row => row.Max(Math.Abs)))))
-            {
-                return parameter;
-            }
-
+            // Without an answer here, some direction changes the parameter and not the member.
             if (LinearSystem.Solve(FisherInformation(parameter), slope) is not { } direction)
             {
                 break;
+            }
+
+            if (slope.All(entry => Math.Abs(entry) <= Tolerance * (1 + _statistics.Max(row => row.Max(Math.Abs)))))
+            {
+                return parameter;
             }
 
             var (promised, gain, length) = (slope.Zip(direction, (left, right) => left * right).Sum(), Gain(parameter), 1.0);
@@ -142,6 +157,24 @@ public sealed class ExponentialFamily
     {
         var parameter = ParameterOf(mean);
         return parameter.Zip(mean, (own, wanted) => own * wanted).Sum() - LogPartition(parameter);
+    }
+
+    // A point is not strictly inside when some direction leads from it to no outcome, but away from at least one. The linear program
+    // looks for the direction, with entries between -1 and 1, that adds up the most distance away.
+    private bool IsStrictlyInside(IReadOnlyList<double> mean)
+    {
+        var count = mean.Count;
+        double[] sizes = [.. Enumerable.Range(0, count).Select(place => _statistics.Max(row => Math.Abs(row[place] - mean[place]))).Select(size => size > 0 ? size : 1)];
+        double[][] ahead = [.. _statistics.Select(row => Signed([.. row.Select((value, place) => (value - mean[place]) / sizes[place])]))];
+        double[][] box = [.. Enumerable.Range(0, 2 * count).Select(place => Enumerable.Range(0, 2 * count).Select(own => own == place ? 1.0 : 0.0).ToArray())];
+
+        return SimplexSolver.Maximize(
+            [.. ahead, .. box],
+            [.. ahead.Select(_ => 0.0), .. box.Select(_ => 1.0)],
+            [.. Enumerable.Range(0, 2 * count).Select(place => -ahead.Sum(row => row[place]))]).Objective <= Outside;
+
+        // The program's unknowns are not negative, so a direction is the difference of two.
+        static double[] Signed(double[] row) => [.. row, .. row.Select(value => -value)];
     }
 
     private double[] Logarithms(IReadOnlyList<double> parameter)

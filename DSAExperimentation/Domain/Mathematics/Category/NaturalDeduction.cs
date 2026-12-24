@@ -16,9 +16,9 @@ public sealed record NaturalDeductionLine(
 /// <summary>A natural-deduction checker for the implicational fragment.</summary>
 public static class NaturalDeduction
 {
-    private const string Assume = "assume";
-    private const string Elimination = "impElim";
-    private const string Introduction = "impIntro";
+    internal const string Assume = "assume";
+    internal const string Elimination = "impElim";
+    internal const string Introduction = "impIntro";
 
     /// <summary>Verifies a proof: every line follows its rule, and the last line rests on no assumption.</summary>
     /// <param name="lines">The proof lines in order.</param>

@@ -10,7 +10,7 @@ namespace DSAExperimentation.Domain.Mathematics.Algebra.Semirings;
 // Laws, unenforced like IMonoid's: Add is a commutative monoid with identity Zero; Multiply is a monoid
 // with identity One; Multiply distributes over Add on both sides; Multiply by Zero gives Zero. A
 // path-closure consumer may state further laws it needs (idempotent Add, cycles that cannot improve a
-// path), as AlgebraicPathClosure does.
+// path), as AlgebraicPathClosure does: the first is IIdempotentSemiring's, the second is about its input.
 //
 // A witness's laws hold on a numeric domain, which it states: finite arithmetic wraps, saturates or
 // rounds, and a law true of the integers or the reals can fail at the type's edges (the external

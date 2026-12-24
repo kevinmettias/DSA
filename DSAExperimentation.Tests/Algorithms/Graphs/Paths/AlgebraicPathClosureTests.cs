@@ -230,7 +230,7 @@ public sealed class AlgebraicPathClosureTests
         => Assert.Throws<ArgumentException>(() => AlgebraicPathClosure.Close<BooleanSemiring, bool>(new bool[2, 3]));
 
     private static Element[,] Matrix<TSemiring, Element>(Dictionary<(int, int), int> edges, Func<int, int, Element> value)
-        where TSemiring : struct, ISemiring<Element>
+        where TSemiring : struct, IIdempotentSemiring<Element>
     {
         var matrix = new Element[VertexCount, VertexCount];
 

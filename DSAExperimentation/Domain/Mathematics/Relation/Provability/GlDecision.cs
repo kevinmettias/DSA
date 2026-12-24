@@ -1,12 +1,8 @@
 namespace DSAExperimentation.Domain.Mathematics.Relation.Provability;
 
-// GL, the logic of provability, decided two ways that check each other. Its theorems are the formulas true at
-// every world of every finite transitive irreflexive frame (Segerberg), so a search through small frames
-// refutes a formula by finding a countermodel, and can only say that none is small. A search for a proof
-// settles the question: a sequent of assumptions and goals is broken up until only atoms and boxes are left,
-// and then one boxed goal □A is proved by proving A from the boxed assumptions, from what they box, and from
-// □A itself, which is Löb's rule. Each such step adds a box the assumptions did not have, and the boxes are
-// subformulas of the question, so the search ends.
+// GL, the logic of provability, decided two ways that check each other. Its theorems are the formulas true at every world of
+// every finite transitive irreflexive frame (Segerberg), so trying all small frames can refute a formula, and otherwise only says
+// that no small one does. The search of ModalDecision settles the question, with Löb's rule for the frames where paths end.
 /// <summary>Decides provability logic GL by proof search, and looks for countermodels on small frames.</summary>
 public static class GlDecision
 {
@@ -15,8 +11,7 @@ public static class GlDecision
     /// <returns>True when GL proves it, which is when every finite transitive irreflexive frame makes it true.</returns>
     public static bool IsTheorem(ModalFormula formula)
     {
-        ArgumentNullException.ThrowIfNull(formula);
-        return Proves(new Stack<(ModalFormula, bool)>([(formula, false)]), [], []);
+        return ModalDecision.IsTheorem(formula, FrameProperties.Transitive | FrameProperties.WellFounded);
     }
 
     /// <summary>Decides validity on all finite irreflexive transitive Kripke frames up to a state bound.</summary>
@@ -62,58 +57,6 @@ public static class GlDecision
         }
 
         return true;
-    }
-
-    private static bool Proves(
-        Stack<(ModalFormula Formula, bool IsAssumed)> pending,
-        HashSet<ModalFormula> assumed,
-        HashSet<ModalFormula> goals)
-    {
-        while (pending.TryPop(out var next))
-        {
-            switch (next.Formula)
-            {
-                case ModalTrue when next.IsAssumed:
-                    break;
-                case ModalTrue:
-                    return true;
-                case ModalNot negation:
-                    pending.Push((negation.Inner, !next.IsAssumed));
-                    break;
-                case ModalAnd conjunction when next.IsAssumed:
-                    pending.Push((conjunction.Left, true));
-                    pending.Push((conjunction.Right, true));
-                    break;
-                case ModalAnd conjunction:
-                    return ProvesWith(conjunction.Left) && ProvesWith(conjunction.Right);
-                default:
-                    if ((next.IsAssumed ? goals : assumed).Contains(next.Formula))
-                    {
-                        return true;
-                    }
-
-                    (next.IsAssumed ? assumed : goals).Add(next.Formula);
-                    break;
-            }
-        }
-
-        return goals.OfType<ModalBox>().Any(goal => ProvesUnderTheBox(goal, assumed));
-
-        bool ProvesWith(ModalFormula goal) =>
-            Proves(new Stack<(ModalFormula, bool)>(pending.Reverse().Append((goal, false))), [.. assumed], [.. goals]);
-    }
-
-    private static bool ProvesUnderTheBox(ModalBox goal, HashSet<ModalFormula> assumed)
-    {
-        var pending = new Stack<(ModalFormula, bool)>([(goal, true), (goal.Inner, false)]);
-
-        foreach (var box in assumed.OfType<ModalBox>())
-        {
-            pending.Push((box, true));
-            pending.Push((box.Inner, true));
-        }
-
-        return Proves(pending, [], []);
     }
 
     // A finite transitive irreflexive relation can have its worlds numbered so that it only leads upwards, and

@@ -164,15 +164,17 @@
           "id": "substructural_modal_and_agm",
           "topic": "Substructural, modal and belief-revision logics",
           "status": "witnessed",
-          "notes": "Each logic is evaluated on finite models. Belief revision is one ranking operator, and of the modal logics only provability logic has a proof search.",
+          "notes": "The structural rules decide what linear, affine, relevant and ordered logic prove. ModalDecision decides the theorems of K, D, T, K4, D4, S4 and GL and gives countermodels. Belief revision by plausibility rankings meets all postulates of Alchourron, Gardenfors and Makinson. Categorical models of the substructural logics are finite.",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Category/StructuralRules.cs",
             "DSAExperimentation/Domain/Mathematics/Relation/Provability/GlDecision.cs",
-            "DSAExperimentation/Domain/Mathematics/Relation/ModalFormula.cs"
+            "DSAExperimentation/Domain/Mathematics/Relation/ModalFormula.cs",
+            "DSAExperimentation/Domain/Mathematics/Relation/ModalDecision.cs"
           ],
           "symbol": "StructuralRules",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Category/StructuralRuleSpectrumTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Category/StructuralRuleSpectrumTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Relation/ModalDecisionTests.cs"
           ],
           "testSymbol": "StructuralRuleSpectrumTests"
         },
@@ -180,15 +182,17 @@
           "id": "lambda_calculus_and_curry_howard",
           "topic": "STLC, System F, dependent types and Curry-Howard",
           "status": "witnessed",
-          "notes": "Type inference and normalization, and a proof checker for the same fragment. No function turns a term into a proof or back.",
+          "notes": "Type inference and normalization, a proof checker, and ProofTerms, which turns each term into a proof and back. System F and dependent types are vertices of the lambda cube by name.",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Category/SimplyTypedLambda.cs",
-            "DSAExperimentation/Domain/Mathematics/Category/NaturalDeduction.cs"
+            "DSAExperimentation/Domain/Mathematics/Category/NaturalDeduction.cs",
+            "DSAExperimentation/Domain/Mathematics/Category/ProofTerms.cs"
           ],
           "symbol": "SimplyTypedLambda",
           "tests": [
             "DSAExperimentation.Tests/Domain/Mathematics/Category/SimplyTypedLambdaTests.cs",
-            "DSAExperimentation.Tests/Domain/Mathematics/Category/NaturalDeductionTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Category/NaturalDeductionTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Category/ProofTermsTests.cs"
           ],
           "testSymbol": "SimplyTypedLambdaTests"
         },
@@ -210,12 +214,12 @@
           "id": "philosophical_logics",
           "topic": "Paraconsistent, deontic, doxastic, counterfactual, conditional, dynamic, default and infinitary logics",
           "status": "witnessed",
-          "notes": "Each named logic is evaluated on finite models. Dynamic logic has a single program and no operations on programs, and none has a proof system.",
+          "notes": "Each named logic is evaluated on finite models. Dynamic logic has sequences, choices, tests and iteration of programs. ModalDecision decides the deontic system D; the other logics have no proof system.",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Relation/BelnapLogic.cs",
             "DSAExperimentation/Domain/Mathematics/Relation/DeonticLogic.cs",
             "DSAExperimentation/Domain/Mathematics/Relation/DoxasticLogic.cs",
-            "DSAExperimentation/Domain/Mathematics/Relation/DynamicLogic.cs",
+            "DSAExperimentation/Domain/Mathematics/Relation/DynamicModel.cs",
             "DSAExperimentation/Domain/Mathematics/Relation/CounterfactualLogic.cs",
             "DSAExperimentation/Domain/Mathematics/Relation/DefaultLogic.cs",
             "DSAExperimentation/Domain/Mathematics/Relation/InfinitaryLogic.cs",
@@ -223,14 +227,15 @@
             "DSAExperimentation/Domain/Mathematics/Relation/TemporalLogic.cs",
             "DSAExperimentation/Domain/Mathematics/Relation/IndependenceFriendlyLogic.cs",
             "DSAExperimentation/Domain/Mathematics/Topology/FiniteTopology.cs",
-            "DSAExperimentation/Domain/Mathematics/Algebra/Fuzzy/LukasiewiczConnectives.cs"
+            "DSAExperimentation/Domain/Mathematics/Algebra/Fuzzy/LukasiewiczConnectives.cs",
+            "DSAExperimentation/Domain/Mathematics/Relation/ModalDecision.cs"
           ],
           "symbol": "BelnapLogic",
           "tests": [
             "DSAExperimentation.Tests/Domain/Mathematics/Relation/BelnapLogicTests.cs",
             "DSAExperimentation.Tests/Domain/Mathematics/Relation/DeonticLogicTests.cs",
             "DSAExperimentation.Tests/Domain/Mathematics/Relation/DoxasticLogicTests.cs",
-            "DSAExperimentation.Tests/Domain/Mathematics/Relation/DynamicLogicTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Relation/DynamicModelTests.cs",
             "DSAExperimentation.Tests/Domain/Mathematics/Relation/CounterfactualLogicTests.cs",
             "DSAExperimentation.Tests/Domain/Mathematics/Relation/DefaultLogicTests.cs",
             "DSAExperimentation.Tests/Domain/Mathematics/Relation/InfinitaryLogicTests.cs",
@@ -238,7 +243,8 @@
             "DSAExperimentation.Tests/Domain/Mathematics/Relation/TemporalLogicTests.cs",
             "DSAExperimentation.Tests/Domain/Mathematics/Relation/IndependenceFriendlyLogicTests.cs",
             "DSAExperimentation.Tests/Domain/Mathematics/Topology/FiniteTopologyTests.cs",
-            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Fuzzy/LukasiewiczConnectivesTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Fuzzy/LukasiewiczConnectivesTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Relation/ModalDecisionTests.cs"
           ],
           "testSymbol": "BelnapLogicTests"
         },
@@ -260,13 +266,15 @@
           "id": "general_modal_completeness",
           "topic": "General modal completeness and arbitrary frame classes",
           "status": "witnessed",
-          "notes": "Finite frame/valuation enumeration for modal validity is implemented and tested; general modal completeness proofs and bisimulation minimization remain deferred.",
+          "notes": "ModalDecision decides whether a formula holds on all serial, reflexive or transitive frames, with their combinations, and on transitive frames without infinite paths, and gives a finite countermodel when it does not. Models are minimized by bisimulation. Symmetric, euclidean and other frame classes are absent.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Relation/KripkeSemantics.cs"
+            "DSAExperimentation/Domain/Mathematics/Relation/KripkeSemantics.cs",
+            "DSAExperimentation/Domain/Mathematics/Relation/ModalDecision.cs"
           ],
           "symbol": "KripkeValidity",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Relation/KripkeSemanticsTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Relation/KripkeSemanticsTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Relation/ModalDecisionTests.cs"
           ],
           "testSymbol": "KripkeSemanticsTests"
         },
@@ -274,16 +282,18 @@
           "id": "proof_nets_and_cut_elimination",
           "topic": "Cut elimination, proof nets and categorical completeness for substructural logics",
           "status": "witnessed",
-          "notes": "Proof checking, proof search and Gentzen's cut elimination are implemented and tested for the classical propositional sequent calculus; proof nets and completeness for substructural logics remain deferred.",
+          "notes": "Gentzen's cut elimination and proof search for the classical propositional sequent calculus, and proof nets of multiplicative linear logic with the criterion of Danos and Regnier and their cut elimination. Categorical completeness is absent.",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Relation/ProofChecker.cs",
             "DSAExperimentation/Domain/Mathematics/Relation/CutElimination.cs",
             "DSAExperimentation/Domain/Mathematics/Relation/SequentSearch.cs",
-            "DSAExperimentation/Domain/Mathematics/Relation/Sequent.cs"
+            "DSAExperimentation/Domain/Mathematics/Relation/Sequent.cs",
+            "DSAExperimentation/Domain/Mathematics/Category/ProofNet.cs"
           ],
           "symbol": "ProofChecker",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Relation/ProofCheckerTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Relation/ProofCheckerTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Category/ProofNetTests.cs"
           ],
           "testSymbol": "ProofCheckerTests"
         },
@@ -291,14 +301,16 @@
           "id": "philosophical_logic_proof_theories",
           "topic": "Proof calculi and completeness for philosophical logics",
           "status": "witnessed",
-          "notes": "Finite Hilbert K/S proof checking and semantic witnesses for philosophical logics are implemented and tested; full proof calculi, completeness and model theory for each logic remain deferred.",
+          "notes": "Hilbert proofs are checked in K and S, and ModalDecision decides seven modal systems. Proof calculi for the other logics are absent.",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Category/HilbertSystem.cs",
-            "DSAExperimentation/Domain/Mathematics/Category/PropositionalFormula.cs"
+            "DSAExperimentation/Domain/Mathematics/Category/PropositionalFormula.cs",
+            "DSAExperimentation/Domain/Mathematics/Relation/ModalDecision.cs"
           ],
           "symbol": "HilbertSystem",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Category/HilbertSystemTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Category/HilbertSystemTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Relation/ModalDecisionTests.cs"
           ],
           "testSymbol": "HilbertSystemTests"
         }
@@ -573,16 +585,18 @@
         {
           "id": "channel_capacity_and_rate_distortion",
           "topic": "Channel capacity and rate-distortion",
-          "status": "witnessed",
-          "notes": "Closed forms for the binary symmetric, erasure and Gaussian channels and for the fair binary source. The capacity of an arbitrary channel is absent.",
+          "status": "covered",
+          "notes": "Capacity of any channel with finitely many inputs and outputs, and the rate-distortion curve of any finite source, by the iterations of Blahut and Arimoto, compared with the closed forms.",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/InformationMeasures.cs",
-            "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/CommunicationChannels.cs"
+            "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/CommunicationChannels.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/BlahutArimoto.cs"
           ],
           "symbol": "InformationMeasures",
           "tests": [
             "DSAExperimentation.Tests/Domain/Mathematics/Algebra/LinearCode/InformationMeasuresTests.cs",
-            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/LinearCode/CommunicationChannelsTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/LinearCode/CommunicationChannelsTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/LinearCode/BlahutArimotoTests.cs"
           ],
           "testSymbol": "InformationMeasuresTests"
         },
@@ -1746,20 +1760,22 @@
         {
           "id": "time_value_binomial_and_risk",
           "topic": "Time value, binomial pricing, FTAP and risk measures",
-          "status": "witnessed",
-          "notes": "Discounting, binomial pricing and risk measures in general form. The theorem on arbitrage is shown for one period with one stock.",
+          "status": "covered",
+          "notes": "Discounting, binomial pricing and risk measures in general form. In any market with finitely many assets and outcomes, a linear program finds either an arbitrage or positive state prices, never both.",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Measure/TimeValue.cs",
             "DSAExperimentation/Domain/Mathematics/Measure/BinomialOptionPricing.cs",
             "DSAExperimentation/Domain/Mathematics/Measure/AssetPricing.cs",
-            "DSAExperimentation/Domain/Mathematics/Measure/RiskMeasures.cs"
+            "DSAExperimentation/Domain/Mathematics/Measure/RiskMeasures.cs",
+            "DSAExperimentation/Domain/Mathematics/Measure/FiniteMarket.cs"
           ],
           "symbol": "TimeValue",
           "tests": [
             "DSAExperimentation.Tests/Domain/Mathematics/Measure/TimeValueTests.cs",
             "DSAExperimentation.Tests/Domain/Mathematics/Measure/BinomialOptionPricingTests.cs",
             "DSAExperimentation.Tests/Domain/Mathematics/Measure/AssetPricingTests.cs",
-            "DSAExperimentation.Tests/Domain/Mathematics/Measure/RiskMeasuresTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Measure/RiskMeasuresTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Measure/FiniteMarketTests.cs"
           ],
           "testSymbol": "TimeValueTests"
         },
@@ -1785,8 +1801,8 @@
         {
           "id": "normal_form_and_minimax",
           "topic": "Normal-form games, Nash and minimax",
-          "status": "witnessed",
-          "notes": "Minimax values of any zero-sum matrix by the simplex solver, and pure equilibria of any table. Mixed equilibria only for two-by-two games.",
+          "status": "covered",
+          "notes": "All equilibria of any matrix game, pure and mixed, and the value and optimal strategies of any zero-sum matrix by the simplex solver.",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Algebra/Game/NormalFormGames.cs",
             "DSAExperimentation/Domain/Mathematics/Relation/Preference/NashEquilibrium.cs"
@@ -1816,8 +1832,8 @@
         {
           "id": "bayesian_and_incomplete_information_games",
           "topic": "Bayesian and incomplete-information games",
-          "status": "witnessed",
-          "notes": "The best replies of a small game with types; repeated and stochastic games are absent.",
+          "status": "covered",
+          "notes": "All pure equilibria of a finite game with types, and its normal form, whose equilibria include the mixed ones.",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Algebra/Game/BayesianGames.cs"
           ],
@@ -1831,13 +1847,15 @@
           "id": "dynamic_and_continuous_game_numerics",
           "topic": "Dynamic and continuous-time game numerics",
           "status": "witnessed",
-          "notes": "Finite perfect-information extensive-game backward induction is implemented and tested; continuous-time/dynamic equilibrium numerics remain deferred.",
+          "notes": "Backward induction for finite games of perfect information, and Shapley's stochastic games by value iteration. Games in continuous time are absent.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Algebra/Game/ExtensiveGames.cs"
+            "DSAExperimentation/Domain/Mathematics/Algebra/Game/ExtensiveGames.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Game/StochasticGame.cs"
           ],
           "symbol": "ExtensiveGames",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Game/ExtensiveGamesTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Game/ExtensiveGamesTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Game/StochasticGameTests.cs"
           ],
           "testSymbol": "ExtensiveGamesTests"
         }
@@ -2021,14 +2039,14 @@
         {
           "id": "compressed_sensing",
           "topic": "Compressed sensing / L1 sparse recovery",
-          "status": "witnessed",
-          "notes": "Basis pursuit by basic-solution enumeration for small dimensions only.",
+          "status": "covered",
+          "notes": "Basis pursuit for any matrix, as a linear program.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Algebra/Harmonic/BasisPursuit.cs"
+            "DSAExperimentation/Algorithms/Geometry/BasisPursuit.cs"
           ],
           "symbol": "BasisPursuit",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Harmonic/BasisPursuitTests.cs"
+            "DSAExperimentation.Tests/Algorithms/Geometry/BasisPursuitTests.cs"
           ],
           "testSymbol": "BasisPursuitTests"
         },
@@ -2082,16 +2100,18 @@
         {
           "id": "source_and_capacity",
           "topic": "Entropy, source coding, capacity and rate-distortion",
-          "status": "witnessed",
-          "notes": "Entropy and mutual information of any finite joint distribution, and closed forms for three channels and one source.",
+          "status": "covered",
+          "notes": "Entropy and mutual information of any finite joint distribution. Capacity of any channel with finitely many inputs and outputs, and the rate-distortion curve of any finite source, by the iterations of Blahut and Arimoto, compared with the closed forms.",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/InformationMeasures.cs",
-            "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/CommunicationChannels.cs"
+            "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/CommunicationChannels.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/BlahutArimoto.cs"
           ],
           "symbol": "InformationMeasures",
           "tests": [
             "DSAExperimentation.Tests/Domain/Mathematics/Algebra/LinearCode/InformationMeasuresTests.cs",
-            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/LinearCode/CommunicationChannelsTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/LinearCode/CommunicationChannelsTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/LinearCode/BlahutArimotoTests.cs"
           ],
           "testSymbol": "InformationMeasuresTests"
         },
@@ -2420,8 +2440,8 @@
         {
           "id": "quantum_error_correction",
           "topic": "Quantum error-correcting codes",
-          "status": "witnessed",
-          "notes": "Bit-flip repetition code and finite three-qubit stabilizer codes are implemented (see stabilizer_codes); Shor/Steane/surface codes, full stabilizer tableaus and decoders remain deferred.",
+          "status": "covered",
+          "notes": "Stabilizer codes of any size: the codes of Shor and Steane, the five-qubit code and the toric code, with their distances and the likeliest error behind a syndrome.",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Algebra/Representations/BitFlipCode.cs",
             "DSAExperimentation/Domain/Mathematics/Algebra/Representations/StabilizerCode.cs"
@@ -2477,7 +2497,7 @@
             "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/StabilizerCodeTests.cs"
           ],
           "testSymbol": "StabilizerCodeTests",
-          "notes": "Codes from any commuting Pauli generators, with syndromes and the correction of errors on one qubit. The three-qubit codes are the examples."
+          "notes": "Codes from any commuting Pauli generators, with their distance, the syndromes and the lightest error for each. Shor, Steane, five-qubit and toric codes are the examples."
         },
         {
           "id": "multipartite_entanglement_and_qkd",
@@ -2736,16 +2756,18 @@
         {
           "id": "reductions_and_certificates",
           "topic": "Many-one reductions, NP certificate verifiers and vertex-cover/independent-set reduction",
-          "status": "witnessed",
-          "notes": "Finite CNF/colouring/cover/independent-set verifiers and cover-to-independent-set reduction; full Cook-Levin and general problem reductions are not implemented.",
+          "status": "covered",
+          "notes": "Verifiers for four problems, the reductions between them, and the theorem of Cook and Levin: the run of any nondeterministic machine within a time bound becomes clauses that hold exactly when it accepts.",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Category/IReduction.cs",
             "DSAExperimentation/Domain/Mathematics/Category/ReductionVerification.cs",
-            "DSAExperimentation/Domain/Mathematics/Category/CctWitnesses.cs"
+            "DSAExperimentation/Domain/Mathematics/Category/CctWitnesses.cs",
+            "DSAExperimentation/Domain/Mathematics/Category/MachineRunClauses.cs"
           ],
           "symbol": "IDecisionProblem",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Category/ComplexityLawTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Category/ComplexityLawTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Category/MachineRunClausesTests.cs"
           ],
           "testSymbol": "ComplexityLawTests"
         },
@@ -3008,16 +3030,17 @@
         {
           "id": "agm_belief_revision",
           "topic": "AGM belief revision over finite plausibility rankings",
-          "status": "witnessed",
-          "notes": "One operator, lexicographic revision of a ranking of finite worlds. The postulates are not checked.",
+          "status": "covered",
+          "notes": "Revision and contraction of finite plausibility rankings meet every postulate of Alchourron, Gardenfors and Makinson and those of Darwiche and Pearl for iterated revision, checked for all rankings of a few worlds.",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Relation/AgmBeliefRevision.cs"
           ],
           "symbol": "AgmBeliefRevision",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Relation/AgmAndPresburgerTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Relation/AgmAndPresburgerTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Relation/AgmBeliefRevisionTests.cs"
           ],
-          "testSymbol": "AgmAndPresburgerTests"
+          "testSymbol": "AgmBeliefRevisionTests"
         },
         {
           "id": "epistemic_models_s5",
@@ -3052,8 +3075,8 @@
         {
           "id": "dutch_book_coherence",
           "topic": "Dutch-book coherence for finite priced bets",
-          "status": "witnessed",
-          "notes": "A search for a sure loss among whole-number stakes up to a bound; a loss that needs other stakes is missed.",
+          "status": "covered",
+          "notes": "A linear program finds stakes with a sure loss, or a probability that explains the prices, for any finite list of bets.",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Measure/DutchBook.cs"
           ],
@@ -3100,16 +3123,17 @@
         {
           "id": "iterated_agm_and_contraction",
           "topic": "AGM contraction, postulates and iterated belief revision",
-          "status": "witnessed",
-          "notes": "Finite ranking contraction and lexicographic revision are implemented and tested; full AGM postulate verification and further iterated-revision rules remain deferred.",
+          "status": "covered",
+          "notes": "Revision and contraction of finite plausibility rankings meet every postulate of Alchourron, Gardenfors and Makinson and those of Darwiche and Pearl for iterated revision, checked for all rankings of a few worlds.",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Relation/AgmBeliefRevision.cs"
           ],
           "symbol": "AgmBeliefRevision",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Relation/AgmAndPresburgerTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Relation/AgmAndPresburgerTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Relation/AgmBeliefRevisionTests.cs"
           ],
-          "testSymbol": "AgmAndPresburgerTests"
+          "testSymbol": "AgmBeliefRevisionTests"
         },
         {
           "id": "confirmation_measures",
@@ -3128,16 +3152,17 @@
         {
           "id": "agm_contraction",
           "topic": "AGM contraction over finite plausibility rankings",
-          "status": "witnessed",
+          "status": "covered",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Relation/AgmBeliefRevision.cs"
           ],
           "symbol": "AgmBeliefRevision",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Relation/AgmAndPresburgerTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Relation/AgmAndPresburgerTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Relation/AgmBeliefRevisionTests.cs"
           ],
-          "testSymbol": "AgmAndPresburgerTests",
-          "notes": "One operator, contraction by the closest counterexamples in a ranking. The postulates are not checked."
+          "testSymbol": "AgmBeliefRevisionTests",
+          "notes": "Revision and contraction of finite plausibility rankings meet every postulate of Alchourron, Gardenfors and Makinson and those of Darwiche and Pearl for iterated revision, checked for all rankings of a few worlds."
         }
       ]
     },

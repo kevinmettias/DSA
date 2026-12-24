@@ -105,7 +105,23 @@ public static class NormalFormGames
     /// <summary>Computes the row player's maximin value of a zero-sum game via U21's simplex solver.</summary>
     /// <param name="game">The row payoff matrix of a zero-sum game.</param>
     /// <returns>The maximin value.</returns>
-    public static double Maximin(INormalFormGame game)
+    public static double Maximin(INormalFormGame game) => Safest(game).Value;
+
+    /// <summary>The mixed strategy with which the row player of a zero-sum game wins at least the maximin value.</summary>
+    /// <param name="game">The row payoff matrix of a zero-sum game.</param>
+    /// <returns>The probability of each row.</returns>
+    public static double[] MaximinStrategy(INormalFormGame game) => Safest(game).Strategy;
+
+    /// <summary>The mixed strategy with which the column player of a zero-sum game loses at most the minimax value.</summary>
+    /// <param name="game">The row payoff matrix of a zero-sum game.</param>
+    /// <returns>The probability of each column.</returns>
+    public static double[] MinimaxStrategy(INormalFormGame game)
+    {
+        ArgumentNullException.ThrowIfNull(game);
+        return Safest(new NegatedTransposeGame(game)).Strategy;
+    }
+
+    private static (double Value, double[] Strategy) Safest(INormalFormGame game)
     {
         ArgumentNullException.ThrowIfNull(game);
         var minimum = double.PositiveInfinity;
@@ -146,7 +162,7 @@ public static class NormalFormGames
         var objective = new double[game.RowCount + 1];
         objective[game.RowCount] = 1.0;
         var result = SimplexSolver.Maximize(constraints, bounds, objective);
-        return result.Objective - shift;
+        return (result.Objective - shift, result.Primal[..game.RowCount]);
     }
 
     /// <summary>Computes the column player's minimax value of a zero-sum game.</summary>

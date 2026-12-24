@@ -1254,27 +1254,28 @@
           "id": "logic-title",
           "sourceText": "the philosophical and substructural logics",
           "status": "witnessed",
-          "notes": "Each named logic is evaluated on finite models. Dynamic logic has a single program and no operations on programs, and the philosophical logics have no proof systems.",
+          "notes": "Each named logic is evaluated on finite models. Dynamic logic has sequences, choices, tests and iteration of programs, and ModalDecision decides seven modal systems. The remaining philosophical logics have no proof systems.",
           "outlineRef": "field/logic/philosophical_logics",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Relation/BelnapLogic.cs",
             "DSAExperimentation/Domain/Mathematics/Relation/DeonticLogic.cs",
             "DSAExperimentation/Domain/Mathematics/Relation/DoxasticLogic.cs",
-            "DSAExperimentation/Domain/Mathematics/Relation/DynamicLogic.cs",
+            "DSAExperimentation/Domain/Mathematics/Relation/DynamicModel.cs",
             "DSAExperimentation/Domain/Mathematics/Relation/CounterfactualLogic.cs",
             "DSAExperimentation/Domain/Mathematics/Relation/DefaultLogic.cs",
             "DSAExperimentation/Domain/Mathematics/Relation/InfinitaryLogic.cs",
             "DSAExperimentation/Domain/Mathematics/Relation/FreeLogic.cs",
             "DSAExperimentation/Domain/Mathematics/Algebra/Fuzzy/LukasiewiczConnectives.cs",
             "DSAExperimentation/Domain/Mathematics/Relation/TemporalLogic.cs",
-            "DSAExperimentation/Domain/Mathematics/Category/LinearSequentCalculus.SemilatticeModel.cs"
+            "DSAExperimentation/Domain/Mathematics/Category/LinearSequentCalculus.SemilatticeModel.cs",
+            "DSAExperimentation/Domain/Mathematics/Relation/ModalDecision.cs"
           ],
           "symbol": "BelnapLogic",
           "tests": [
             "DSAExperimentation.Tests/Domain/Mathematics/Relation/BelnapLogicTests.cs",
             "DSAExperimentation.Tests/Domain/Mathematics/Relation/DeonticLogicTests.cs",
             "DSAExperimentation.Tests/Domain/Mathematics/Relation/DoxasticLogicTests.cs",
-            "DSAExperimentation.Tests/Domain/Mathematics/Relation/DynamicLogicTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Relation/DynamicModelTests.cs",
             "DSAExperimentation.Tests/Domain/Mathematics/Relation/CounterfactualLogicTests.cs",
             "DSAExperimentation.Tests/Domain/Mathematics/Relation/DefaultLogicTests.cs",
             "DSAExperimentation.Tests/Domain/Mathematics/Relation/InfinitaryLogicTests.cs",
@@ -1282,7 +1283,8 @@
             "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Fuzzy/LukasiewiczConnectivesTests.cs",
             "DSAExperimentation.Tests/Domain/Mathematics/Relation/TemporalLogicTests.cs",
             "DSAExperimentation.Tests/Domain/Mathematics/Category/LinearSequentCalculusTests.Oracles.cs",
-            "DSAExperimentation.Tests/Domain/Mathematics/Category/LinearSequentCalculusTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Category/LinearSequentCalculusTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Relation/ModalDecisionTests.cs"
           ],
           "testSymbol": "BelnapLogicTests"
         },
@@ -1296,27 +1298,28 @@
           "id": "logic-resolved",
           "sourceText": "Resolved `418b70440` (2026-12-23): `PhilosophicalLogics.cs` ships paraconsistent (Belnap), deontic+doxastic, dynamic, counterfactual, conditional, default, infinitary, free, spatial, fuzzy, and temporal (LTL) logic, and `SubstructuralLogic.cs` ships linear/affine/relevance.",
           "status": "witnessed",
-          "notes": "Each named logic is evaluated on finite models. Dynamic logic has a single program and no operations on programs, and the philosophical logics have no proof systems.",
+          "notes": "Each named logic is evaluated on finite models. Dynamic logic has sequences, choices, tests and iteration of programs, and ModalDecision decides seven modal systems. The remaining philosophical logics have no proof systems.",
           "outlineRef": "field/logic/philosophical_logics",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Relation/BelnapLogic.cs",
             "DSAExperimentation/Domain/Mathematics/Relation/DeonticLogic.cs",
             "DSAExperimentation/Domain/Mathematics/Relation/DoxasticLogic.cs",
-            "DSAExperimentation/Domain/Mathematics/Relation/DynamicLogic.cs",
+            "DSAExperimentation/Domain/Mathematics/Relation/DynamicModel.cs",
             "DSAExperimentation/Domain/Mathematics/Relation/CounterfactualLogic.cs",
             "DSAExperimentation/Domain/Mathematics/Relation/DefaultLogic.cs",
             "DSAExperimentation/Domain/Mathematics/Relation/InfinitaryLogic.cs",
             "DSAExperimentation/Domain/Mathematics/Relation/FreeLogic.cs",
             "DSAExperimentation/Domain/Mathematics/Algebra/Fuzzy/LukasiewiczConnectives.cs",
             "DSAExperimentation/Domain/Mathematics/Relation/TemporalLogic.cs",
-            "DSAExperimentation/Domain/Mathematics/Category/LinearSequentCalculus.SemilatticeModel.cs"
+            "DSAExperimentation/Domain/Mathematics/Category/LinearSequentCalculus.SemilatticeModel.cs",
+            "DSAExperimentation/Domain/Mathematics/Relation/ModalDecision.cs"
           ],
           "symbol": "BelnapLogic",
           "tests": [
             "DSAExperimentation.Tests/Domain/Mathematics/Relation/BelnapLogicTests.cs",
             "DSAExperimentation.Tests/Domain/Mathematics/Relation/DeonticLogicTests.cs",
             "DSAExperimentation.Tests/Domain/Mathematics/Relation/DoxasticLogicTests.cs",
-            "DSAExperimentation.Tests/Domain/Mathematics/Relation/DynamicLogicTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Relation/DynamicModelTests.cs",
             "DSAExperimentation.Tests/Domain/Mathematics/Relation/CounterfactualLogicTests.cs",
             "DSAExperimentation.Tests/Domain/Mathematics/Relation/DefaultLogicTests.cs",
             "DSAExperimentation.Tests/Domain/Mathematics/Relation/InfinitaryLogicTests.cs",
@@ -1324,7 +1327,8 @@
             "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Fuzzy/LukasiewiczConnectivesTests.cs",
             "DSAExperimentation.Tests/Domain/Mathematics/Relation/TemporalLogicTests.cs",
             "DSAExperimentation.Tests/Domain/Mathematics/Category/LinearSequentCalculusTests.Oracles.cs",
-            "DSAExperimentation.Tests/Domain/Mathematics/Category/LinearSequentCalculusTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Category/LinearSequentCalculusTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Relation/ModalDecisionTests.cs"
           ],
           "testSymbol": "BelnapLogicTests"
         },
@@ -2361,18 +2365,20 @@
         {
           "id": "r174",
           "sourceText": "(1) The simply-typed λ-calculus and the Curry–Howard correspondence: propositions are types, proofs are terms, βη-reduction is proof normalization — the concrete engine bridging U33's proof theory and U36/U42's categorical content, and the type-as-carrier vocabulary the \"Types and categories\" row names.",
-          "status": "witnessed",
-          "notes": "Type inference and normalization of terms, and a proof checker for the same implicational fragment. No function turns a term into a proof or back.",
+          "status": "covered",
+          "notes": "Type inference and normalization of terms, a checker for natural deduction, and ProofTerms, which turns every term into a proof and back, so that normalizing one normalizes the other.",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Category/SimplyTypedLambda.cs",
-            "DSAExperimentation/Domain/Mathematics/Category/NaturalDeduction.cs"
+            "DSAExperimentation/Domain/Mathematics/Category/NaturalDeduction.cs",
+            "DSAExperimentation/Domain/Mathematics/Category/ProofTerms.cs"
           ],
-          "symbol": "SimplyTypedLambda",
+          "symbol": "ProofTerms",
           "tests": [
             "DSAExperimentation.Tests/Domain/Mathematics/Category/SimplyTypedLambdaTests.cs",
-            "DSAExperimentation.Tests/Domain/Mathematics/Category/NaturalDeductionTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Category/NaturalDeductionTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Category/ProofTermsTests.cs"
           ],
-          "testSymbol": "SimplyTypedLambdaTests"
+          "testSymbol": "ProofTermsTests"
         },
         {
           "id": "r175",
@@ -2447,16 +2453,16 @@
         {
           "id": "r180",
           "sourceText": "dynamic logic is a Kripke frame over a program's transition relation.",
-          "status": "witnessed",
-          "notes": "Box and diamond over the relation of one program; sequences, choices, tests and iteration of programs are absent.",
+          "status": "covered",
+          "notes": "Box and diamond over programs made by sequence, choice, test and iteration, on any finite set of states.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Relation/DynamicLogic.cs"
+            "DSAExperimentation/Domain/Mathematics/Relation/DynamicModel.cs"
           ],
-          "symbol": "DynamicLogic",
+          "symbol": "DynamicModel",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Relation/DynamicLogicTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Relation/DynamicModelTests.cs"
           ],
-          "testSymbol": "DynamicLogicTests"
+          "testSymbol": "DynamicModelTests"
         },
         {
           "id": "r181",
@@ -2539,8 +2545,8 @@
         {
           "id": "r186",
           "sourceText": "Formal epistemology: AGM belief revision is the belief-change axiom system (a mechanism over the Kripke-frame knowledge/belief logic), with Aumann's agreement theorem and the Dutch-book coherence as thin facts.",
-          "status": "witnessed",
-          "notes": "Revision and contraction on finite plausibility rankings, agreement on finite partitions and Dutch books over bounded stakes; the AGM representation theorem is absent.",
+          "status": "covered",
+          "notes": "Revision and contraction of finite plausibility rankings meet every postulate of Alchourron, Gardenfors and Makinson and those of Darwiche and Pearl for iterated revision, checked for all rankings of a few worlds. Agreement on finite partitions, and Dutch books by a linear program.",
           "outlineRef": "subject/formal_epistemology/agm_belief_revision",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Relation/AgmBeliefRevision.cs",
@@ -2551,9 +2557,10 @@
           "tests": [
             "DSAExperimentation.Tests/Domain/Mathematics/Relation/AgmAndPresburgerTests.cs",
             "DSAExperimentation.Tests/Domain/Mathematics/Relation/AumannAgreementTests.cs",
-            "DSAExperimentation.Tests/Domain/Mathematics/Measure/DutchBookTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Measure/DutchBookTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Relation/AgmBeliefRevisionTests.cs"
           ],
-          "testSymbol": "AgmAndPresburgerTests"
+          "testSymbol": "AgmBeliefRevisionTests"
         }
       ],
       "derivedStatus": "partial"
@@ -3190,30 +3197,34 @@
         {
           "id": "r230",
           "sourceText": "channel capacity",
-          "status": "witnessed",
-          "notes": "Closed forms for the binary symmetric and the binary erasure channel; the supremum over input distributions is not computed.",
+          "status": "covered",
+          "notes": "The supremum over the input distributions of any channel with finitely many inputs and outputs, by the iteration of Blahut and Arimoto.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/InformationMeasures.cs"
+            "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/InformationMeasures.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/BlahutArimoto.cs"
           ],
-          "symbol": "InformationMeasures",
+          "symbol": "BlahutArimoto",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/LinearCode/InformationMeasuresTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/LinearCode/InformationMeasuresTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/LinearCode/BlahutArimotoTests.cs"
           ],
-          "testSymbol": "InformationMeasuresTests"
+          "testSymbol": "BlahutArimotoTests"
         },
         {
           "id": "r231",
           "sourceText": "rate-distortion",
-          "status": "witnessed",
-          "notes": "The closed form for a fair binary source under Hamming distortion; other sources are absent.",
+          "status": "covered",
+          "notes": "Points of the rate-distortion curve of any finite source and distortion, by the iteration of Blahut and Arimoto.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/InformationMeasures.cs"
+            "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/InformationMeasures.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/BlahutArimoto.cs"
           ],
-          "symbol": "InformationMeasures",
+          "symbol": "BlahutArimoto",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/LinearCode/InformationMeasuresTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/LinearCode/InformationMeasuresTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/LinearCode/BlahutArimotoTests.cs"
           ],
-          "testSymbol": "InformationMeasuresTests"
+          "testSymbol": "BlahutArimotoTests"
         },
         {
           "id": "r232",
@@ -3254,34 +3265,38 @@
         {
           "id": "r235",
           "sourceText": "channel capacity — the supremum over input distributions, the \"capacity as a supremum law\" made concrete and the bridge from entropy to the codes",
-          "status": "witnessed",
-          "notes": "Closed forms for the binary symmetric and the binary erasure channel; the supremum over input distributions is not computed.",
+          "status": "covered",
+          "notes": "The supremum over the input distributions of any channel with finitely many inputs and outputs, by the iteration of Blahut and Arimoto.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/InformationMeasures.cs"
+            "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/InformationMeasures.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/BlahutArimoto.cs"
           ],
-          "symbol": "InformationMeasures",
+          "symbol": "BlahutArimoto",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/LinearCode/InformationMeasuresTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/LinearCode/InformationMeasuresTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/LinearCode/BlahutArimotoTests.cs"
           ],
-          "testSymbol": "InformationMeasuresTests"
+          "testSymbol": "BlahutArimotoTests"
         },
         {
           "id": "r236",
           "sourceText": "rate-distortion — lossy compression's tradeoff, tying W4's approximation to the entropy fact.",
-          "status": "witnessed",
-          "notes": "The closed form for a fair binary source under Hamming distortion; other sources are absent.",
+          "status": "covered",
+          "notes": "Points of the rate-distortion curve of any finite source and distortion, by the iteration of Blahut and Arimoto.",
           "outlineRef": "subject/communication/source_and_capacity",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/InformationMeasures.cs"
+            "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/InformationMeasures.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/LinearCode/BlahutArimoto.cs"
           ],
-          "symbol": "InformationMeasures",
+          "symbol": "BlahutArimoto",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/LinearCode/InformationMeasuresTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/LinearCode/InformationMeasuresTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/LinearCode/BlahutArimotoTests.cs"
           ],
-          "testSymbol": "InformationMeasuresTests"
+          "testSymbol": "BlahutArimotoTests"
         }
       ],
-      "derivedStatus": "partial"
+      "derivedStatus": "implemented"
     },
     {
       "title": "Quantum information theory — von Neumann entropy, CPTP channels, Bell/nonlocal games, and QEC",
@@ -3341,7 +3356,7 @@
           "id": "r240",
           "sourceText": "QEC",
           "status": "covered",
-          "notes": "Codes from any commuting Pauli generators, with syndromes and the correction of errors on one qubit. The three-qubit codes are the examples.",
+          "notes": "Codes from any commuting Pauli generators, with their distance, the syndromes and the lightest error for each. Shor, Steane, five-qubit and toric codes are the examples.",
           "outlineRef": "subject/quantum_information/stabilizer_codes",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Algebra/Representations/StabilizerCode.cs"
@@ -3412,7 +3427,7 @@
           "id": "r245",
           "sourceText": "quantum error correction (stabilizer codes) — U5's noncommutative cousin.",
           "status": "covered",
-          "notes": "Codes from any commuting Pauli generators, with syndromes and the correction of errors on one qubit. The three-qubit codes are the examples.",
+          "notes": "Codes from any commuting Pauli generators, with their distance, the syndromes and the lightest error for each. Shor, Steane, five-qubit and toric codes are the examples.",
           "outlineRef": "subject/quantum_information/stabilizer_codes",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Algebra/Representations/StabilizerCode.cs"
@@ -3608,14 +3623,16 @@
           "id": "r258",
           "sourceText": "Quantum complexity theory, over those classes: QMA-completeness of the local Hamiltonian (Kitaev's theorem) is the quantum Cook–Levin, the quantum analog of SAT's NP-completeness (W13)",
           "status": "witnessed",
-          "notes": "The exact ground energy of a Hamiltonian on one or two qubits. That the problem is complete for QMA is not shown.",
+          "notes": "The exact ground energy of a Hamiltonian on one or two qubits, and the classical theorem of Cook and Levin as clauses for the run of a machine. That the quantum problem is complete for QMA is not shown.",
           "outlineRef": "subject/quantum_complexity/local_hamiltonian_witness",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/LocalHamiltonian.cs"
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/LocalHamiltonian.cs",
+            "DSAExperimentation/Domain/Mathematics/Category/MachineRunClauses.cs"
           ],
           "symbol": "LocalHamiltonian",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/LocalHamiltonianTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Representations/LocalHamiltonianTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Category/MachineRunClausesTests.cs"
           ],
           "testSymbol": "LocalHamiltonianTests"
         },
@@ -4197,16 +4214,18 @@
         {
           "id": "r299",
           "sourceText": "the FTAP",
-          "status": "witnessed",
-          "notes": "No arbitrage exactly when a risk-neutral probability exists, for one period with two outcomes; the theorem for more is absent.",
+          "status": "covered",
+          "notes": "In any market with finitely many assets and outcomes, a linear program finds either an arbitrage or positive state prices, never both.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Measure/AssetPricing.cs"
+            "DSAExperimentation/Domain/Mathematics/Measure/AssetPricing.cs",
+            "DSAExperimentation/Domain/Mathematics/Measure/FiniteMarket.cs"
           ],
-          "symbol": "AssetPricing",
+          "symbol": "FiniteMarket",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Measure/AssetPricingTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Measure/AssetPricingTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Measure/FiniteMarketTests.cs"
           ],
-          "testSymbol": "AssetPricingTests"
+          "testSymbol": "FiniteMarketTests"
         },
         {
           "id": "r300",
@@ -4259,16 +4278,18 @@
         {
           "id": "r304",
           "sourceText": "the fundamental theorem of asset pricing — no-arbitrage iff a risk-neutral measure exists, and risk-neutral means prices are a martingale (U15)",
-          "status": "witnessed",
-          "notes": "No arbitrage exactly when a risk-neutral probability exists, for one period with two outcomes; the theorem for more is absent.",
+          "status": "covered",
+          "notes": "In any market with finitely many assets and outcomes, a linear program finds either an arbitrage or positive state prices, never both.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Measure/AssetPricing.cs"
+            "DSAExperimentation/Domain/Mathematics/Measure/AssetPricing.cs",
+            "DSAExperimentation/Domain/Mathematics/Measure/FiniteMarket.cs"
           ],
-          "symbol": "AssetPricing",
+          "symbol": "FiniteMarket",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Measure/AssetPricingTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Measure/AssetPricingTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Measure/FiniteMarketTests.cs"
           ],
-          "testSymbol": "AssetPricingTests"
+          "testSymbol": "FiniteMarketTests"
         },
         {
           "id": "r305",
@@ -4305,7 +4326,7 @@
           "notes": "Says what stays out. BlackScholes has the closed formula; r163 records that portfolio optimization is absent."
         }
       ],
-      "derivedStatus": "partial"
+      "derivedStatus": "implemented"
     },
     {
       "title": "Game theory — the Shapley value, surreal numbers, and replicator dynamics",
@@ -4406,16 +4427,18 @@
         {
           "id": "r315",
           "sourceText": "Repeated, Bayesian, and stochastic games are thin companions over the Markov/probability content.",
-          "status": "witnessed",
-          "notes": "Pure equilibria of two-player Bayesian games and discounted repeated payoffs; stochastic games are absent.",
+          "status": "covered",
+          "notes": "Equilibria of finite games with types, discounted repeated payoffs, and the value and strategies of discounted stochastic games.",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Algebra/Game/BayesianGames.cs",
-            "DSAExperimentation/Domain/Mathematics/Algebra/Game/PartizanGames.cs"
+            "DSAExperimentation/Domain/Mathematics/Algebra/Game/PartizanGames.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Game/StochasticGame.cs"
           ],
           "symbol": "BayesianGame",
           "tests": [
             "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Game/BayesianGamesTests.cs",
-            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Game/PartizanAndReplicatorTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Game/PartizanAndReplicatorTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Game/StochasticGameTests.cs"
           ],
           "testSymbol": "BayesianGamesTests"
         }
@@ -5642,7 +5665,7 @@
           "id": "r3",
           "sourceText": "The fixed-point spine: a Walrasian equilibrium is a fixed point of the excess-demand/tâtonnement correspondence (`WalrasianEquilibrium` already finds it by ascending fixed-point iteration over the price lattice, U9), a Nash equilibrium is a fixed point of the best-response correspondence, and the Bellman/value-function equation is a contraction fixed point — so Walrasian, Nash and Bellman are three witnesses of one U9 structure, and the Arrow–Debreu existence theorem is the fixed-point plus separating-hyperplane argument behind them.",
           "status": "witnessed",
-          "notes": "Prices and Bellman values by iterating to a fixed point, and pure Nash equilibria by checking every best response; the existence theorem is absent.",
+          "notes": "Exact prices for any economy whose traders spend fixed shares of their income, Bellman values by a contraction, and pure Nash equilibria as the profiles that are their own best responses. The existence theorem in general is absent.",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Relation/Preference/WalrasianEquilibrium.cs",
             "DSAExperimentation/Domain/Mathematics/Measure/MarkovDecisionProcess.cs",
@@ -5687,16 +5710,18 @@
         {
           "id": "r5b",
           "sourceText": "the min-max theorem as duality",
-          "status": "witnessed",
-          "notes": "The value of two-by-two zero-sum games by minimax; larger games and duality of the two programs are absent.",
+          "status": "covered",
+          "notes": "The value of any zero-sum matrix from a linear program, whose dual gives the other player the same value.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Relation/Preference/ZeroSumGame.cs"
+            "DSAExperimentation/Domain/Mathematics/Relation/Preference/ZeroSumGame.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Game/NormalFormGames.cs"
           ],
-          "symbol": "ZeroSumGame",
+          "symbol": "NormalFormGames",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Relation/Preference/ZeroSumGameTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Relation/Preference/ZeroSumGameTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Game/NormalFormGameTests.cs"
           ],
-          "testSymbol": "ZeroSumGameTests"
+          "testSymbol": "NormalFormGameTests"
         },
         {
           "id": "r5c",
@@ -5738,8 +5763,8 @@
         {
           "id": "r3",
           "sourceText": "The exponential-family spine: a natural exponential family is its log-partition function A(θ), the cumulant generating function, and the mean parameter is its gradient μ = ∇A(θ) — so the mean and natural parameters are Legendre conjugates and the exponential family is U21's convex duality wearing a statistician's hat, the same Legendre transform chemistry thermodynamics, economics and U20's information geometry all use (the Bernoulli family in `InformationGeometry` already computes A(θ) = log(1+e^θ)).",
-          "status": "witnessed",
-          "notes": "The log-partition function of the Bernoulli family, its mean as the derivative, and the conjugate; other exponential families are absent.",
+          "status": "covered",
+          "notes": "Any family with finitely many outcomes and any number of statistics: the log-partition function, its gradient as the means, its conjugate, and the parameters that give wanted means.",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Measure/ExponentialFamily.cs"
           ],
@@ -5780,8 +5805,8 @@
         {
           "id": "r5b",
           "sourceText": "Cramér's theorem — the large-deviations rate function is the Legendre transform of the log-moment-generating function, so the asymptotics of concentration is the same convex duality",
-          "status": "witnessed",
-          "notes": "The rate function of the Bernoulli law as a supremum over a grid, equal to the relative entropy; other laws and the limit are absent.",
+          "status": "covered",
+          "notes": "The rate function of any law with finitely many values as the conjugate of its log moment generating function, compared with exact tails.",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Measure/LargeDeviations.cs"
           ],

@@ -36,7 +36,7 @@ public sealed class ProgramVLayoutTests
     private static readonly string[] StructureNames =
     [
         "BelnapLogic", "CounterfactualLogic", "DefaultLogic", "DeonticLogic", "DescriptionLogic", "DoxasticLogic",
-        "DynamicLogic", "EpistemicLogic", "FreeLogic", "GroupTheory", "HoareLogic", "Homotopy", "ILawvereTheory",
+        "EpistemicLogic", "FreeLogic", "GroupTheory", "HoareLogic", "Homotopy", "ILawvereTheory",
         "IncidenceGeometryLaws", "IndependenceFriendlyLogic", "InfinitaryLogic", "KTheory", "LawvereTheory",
         "LinearSequentCalculus", "MonoidTheory", "RdfOntology", "SchwarzschildGeometry", "TemporalLogic",
         "TopologicalFieldTheory",

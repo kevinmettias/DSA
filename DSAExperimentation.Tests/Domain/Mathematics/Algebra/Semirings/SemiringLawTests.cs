@@ -253,6 +253,25 @@ public sealed class SemiringLawTests
         Assert.True(associativityMissedExactly > 0, "random doubles should show associativity holding only up to rounding");
     }
 
+    // The law that the interface adds holds for each semiring that claims it, and PlusTimes, which does not keep it, does not claim it.
+    [Fact]
+    public void Add_OfEveryIdempotentSemiring_LeavesAValueAddedToItself()
+    {
+        AssertIdempotent<MinPlus<int>, int>(IntValues);
+        AssertIdempotent<CheckedMinPlus<int>, int>(NonNegativeThroughSaturation);
+        AssertIdempotent<FloatingMinPlus<double>, double>([-1.5, 0, 0.1, double.PositiveInfinity]);
+        AssertIdempotent<MaxMin<int>, int>(CapacityValues);
+        AssertIdempotent<MaxTimes<double>, double>([0, 0.1, 1]);
+        AssertIdempotent<BooleanSemiring, bool>(BoolValues);
+
+        Assert.False(typeof(IIdempotentSemiring<long>).IsAssignableFrom(typeof(PlusTimes<long>)));
+        Assert.Equal(2, PlusTimes<long>.Add(1, 1));
+    }
+
+    private static void AssertIdempotent<TSemiring, Element>(Element[] values)
+        where TSemiring : struct, IIdempotentSemiring<Element> =>
+        Assert.All(values, value => Assert.Equal(value, TSemiring.Add(value, value)));
+
     private static void AssertLaws<TSemiring, Element>(Element[] values)
         where TSemiring : struct, ISemiring<Element>
     {

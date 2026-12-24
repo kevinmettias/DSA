@@ -76,6 +76,51 @@ public sealed class ExponentialFamilyTests
         Assert.Throws<ArgumentException>(() => new ExponentialFamily([[0], [1]], [1, 0]));
     }
 
+    // Two outcomes share the largest value, so far out each has half of the probability.
+    [Fact]
+    public void Distribution_AtAHugeParameter_AddsUpToOne()
+    {
+        var family = new ExponentialFamily([[0], [1], [1]]);
+
+        Assert.Equal([0, 0.5, 0.5], family.Distribution([1e30]));
+        Assert.Equal([1, 0, 0], family.Distribution([-1e30]));
+        Assert.Equal([1.0], family.Mean([1e30]));
+        Assert.All((double[])[-1, 0, 1, 2], mean => Assert.Throws<ArgumentException>(() => family.ParameterOf([mean])));
+    }
+
+    // Points of a grid in the plane. One is strictly inside the others exactly when each line through it and another one has some
+    // of them on both sides.
+    [Fact]
+    public void ParameterOf_MeansOnAGrid_ExistsExactlyStrictlyInside()
+    {
+        var random = new Random(30);
+        var (inside, outside) = (0, 0);
+
+        for (var trial = 0; trial < 3000; trial++)
+        {
+            double[][] outcomes = [.. Enumerable.Range(0, random.Next(1, 8)).Select(_ => new double[] { random.Next(5), random.Next(5) })];
+            double[] mean = [random.Next(9) / 2.0, random.Next(9) / 2.0];
+            (double X, double Y)[] seen = [.. outcomes.Select(outcome => (outcome[0] - mean[0], outcome[1] - mean[1]))];
+            var others = seen.Where(point => point != (0, 0)).ToArray();
+            var expected = others.Length > 0 && others.All(line =>
+                seen.Any(point => (line.X * point.Y) - (line.Y * point.X) > 0) && seen.Any(point => (line.X * point.Y) - (line.Y * point.X) < 0));
+            var family = new ExponentialFamily(outcomes);
+
+            if (expected)
+            {
+                inside++;
+                Assert.All(mean.Zip(family.Mean(family.ParameterOf(mean))), pair => Assert.Equal(pair.First, pair.Second, 1e-9));
+            }
+            else
+            {
+                outside++;
+                Assert.Throws<ArgumentException>(() => family.ParameterOf(mean));
+            }
+        }
+
+        Assert.True(inside > 300 && outside > 300, $"{inside} and {outside}");
+    }
+
     // Far from the start, where a plain Newton step would overshoot.
     [Fact]
     public void ParameterOf_AMeanNearTheEdge_IsFound()

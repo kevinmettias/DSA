@@ -1,4 +1,5 @@
 using DSAExperimentation.Domain.Mathematics.Algebra.Game;
+using DSAExperimentation.Domain.Mathematics.Algebra.Rings;
 
 namespace DSAExperimentation.Tests.Domain.Mathematics.Algebra.Game;
 
@@ -57,6 +58,72 @@ public sealed class BayesianGamesTests
             }
         }
     }
+
+    // Player one wants to meet player two, who wants to meet in one half of the cases and to avoid in the other. Both know this,
+    // but only player two knows the case (Osborne, An Introduction to Game Theory, example 273.1). The one equilibrium without
+    // mixing is that one goes to B and two goes to B when wanting to meet and to S when not.
+    [Fact]
+    public void Equilibria_MeetingOrAvoiding_AreTheOnesOfOsborne()
+    {
+        double[][] one = [[2, 0], [0, 1]];
+        var game = new BayesianGame([1.0], [0.5, 0.5], [[one, one]], [[[[1, 0], [0, 2]], [[0, 2], [1, 0]]]]);
+        var (first, second) = Assert.Single(game.PureEquilibria());
+
+        Assert.Equal([0], first);
+        Assert.Equal([0, 1], second);
+
+        // Two is only willing to mix when wanting to meet if one goes to B with chance 2/3, and when wanting to avoid if with 1/3.
+        var mixed = NormalFormGames.ExtremeEquilibria(game.ToNormalForm());
+        Assert.Equal([1.0 / 3, 2.0 / 3, 1], mixed.Select(equilibrium => ToDouble(equilibrium.RowStrategy[0])).Distinct().Order());
+    }
+
+    // Each equilibrium of the game of plans gives every type a chance for each action, and no type can then do better.
+    [Fact]
+    public void ToNormalForm_RandomGames_HasTheEquilibriaOfTheTypes()
+    {
+        var random = new Random(1967);
+        var mixtures = 0;
+
+        for (var round = 0; round < 60; round++)
+        {
+            var (typesOne, typesTwo) = (random.Next(1, 3), random.Next(1, 3));
+            var one = Payoffs(typesOne, typesTwo, 2, 2, (_, _, _, _) => random.Next(-4, 5));
+            var two = Payoffs(typesOne, typesTwo, 2, 2, (_, _, _, _) => random.Next(-4, 5));
+            double[] Priors(int types) => types == 1 ? [1.0] : [0.25, 0.75];
+            var game = new BayesianGame(Priors(typesOne), Priors(typesTwo), one, two);
+            var normal = game.ToNormalForm();
+            var pure = Enumerable.Range(0, normal.RowCount * normal.ColumnCount).Count(pair =>
+            {
+                var (row, column) = (pair / normal.ColumnCount, pair % normal.ColumnCount);
+                return Enumerable.Range(0, normal.RowCount).All(other => normal.RowPayoff(other, column) <= normal.RowPayoff(row, column) + 1e-12)
+                    && Enumerable.Range(0, normal.ColumnCount).All(other => normal.ColumnPayoff(row, other) <= normal.ColumnPayoff(row, column) + 1e-12);
+            });
+            Assert.Equal(pure, game.PureEquilibria().Count);
+
+            foreach (var equilibrium in NormalFormGames.ExtremeEquilibria(normal))
+            {
+                double[] Plays(IEnumerable<double> plans, int types) => [.. Enumerable.Range(0, types)
+                    .Select(type => plans.Where((_, plan) => ((plan >> (types - 1 - type)) & 1) == 0).Sum())];
+                var (first, second) = (Plays(equilibrium.RowStrategy.Select(ToDouble), typesOne), Plays(equilibrium.ColumnStrategy.Select(ToDouble), typesTwo));
+                mixtures += first.Any(share => share is > 0 and < 1) ? 1 : 0;
+
+                AssertBest(first, Priors(typesTwo), second, (own, other, action, reply) => one[own][other][action][reply]);
+                AssertBest(second, Priors(typesOne), first, (own, other, action, reply) => two[other][own][reply][action]);
+            }
+        }
+
+        Assert.True(mixtures > 20, $"{mixtures}");
+
+        // The shares are those of action 0; action 1 has the rest.
+        static void AssertBest(double[] own, double[] priors, double[] others, Func<int, int, int, int, double> payoff) => Assert.All(Enumerable.Range(0, own.Length), type =>
+        {
+            double Mean(int action) => priors.Select((prior, other) =>
+                prior * ((others[other] * payoff(type, other, action, 0)) + ((1 - others[other]) * payoff(type, other, action, 1)))).Sum();
+            Assert.Equal(Math.Max(Mean(0), Mean(1)), (own[type] * Mean(0)) + ((1 - own[type]) * Mean(1)), 1e-9);
+        });
+    }
+
+    private static double ToDouble(Rational value) => (double)value.Numerator / (double)value.Denominator;
 
     private static double[][][][] Payoffs(
         int typesOne, int typesTwo, int actionsOne, int actionsTwo, Func<int, int, int, int, double> payoff) =>

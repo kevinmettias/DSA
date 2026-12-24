@@ -64,6 +64,33 @@ public sealed class BayesianGame(
         return true;
     }
 
+    /// <summary>Lists the equilibria in which no player mixes.</summary>
+    /// <returns>For each, the action of each type of player one and of player two.</returns>
+    public IReadOnlyList<(int[] PlayerOne, int[] PlayerTwo)> PureEquilibria() =>
+    [
+        .. from first in Plans(playerOnePriors.Length, playerOnePayoffs[0][0].Length)
+           from second in Plans(playerTwoPriors.Length, playerOnePayoffs[0][0][0].Length)
+           where IsPureEquilibrium(first, second)
+           select (first, second),
+    ];
+
+    // Before the types are drawn a player can only choose a plan, which has an action for each type. As a game of plans this is an
+    // ordinary one, and its equilibria are those of this game, also the mixed ones (Harsanyi 1967).
+    /// <summary>The game in which each player chooses an action for every type at once.</summary>
+    /// <returns>The game of the mean payoffs. The plans are counted like numbers whose first digit is the first type's action.</returns>
+    public MatrixGame ToNormalForm()
+    {
+        int[][] first = [.. Plans(playerOnePriors.Length, playerOnePayoffs[0][0].Length)];
+        int[][] second = [.. Plans(playerTwoPriors.Length, playerOnePayoffs[0][0][0].Length)];
+
+        return new MatrixGame(
+            [.. first.Select(own => second.Select(other => own.Select((action, type) => playerOnePriors[type] * ExpectedPayoffOne(action, other, type)).Sum()).ToArray())],
+            [.. first.Select(other => second.Select(own => own.Select((action, type) => playerTwoPriors[type] * ExpectedPayoffTwo(other, action, type)).Sum()).ToArray())]);
+    }
+
+    private static IEnumerable<int[]> Plans(int types, int actions) => Enumerable.Range(0, types).Aggregate(
+        (IEnumerable<int[]>)[[]], (plans, _) => plans.SelectMany(_ => Enumerable.Range(0, actions), (plan, action) => (int[])[.. plan, action]));
+
     private double ExpectedPayoffOne(int actionOne, int[] playerTwoStrategy, int typeOne)
     {
         var total = 0.0;
