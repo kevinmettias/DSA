@@ -125,6 +125,16 @@ public sealed class ReferenceDocumentsTests
         Assert.Contains("(ARCHITECTURE-EVIDENCE.md#2123-", reference, StringComparison.Ordinal);
     }
 
+    // The line break of a label would be that of the checkout, so that the index would be stale on every other system.
+    [Fact]
+    public void DocumentationIndex_KeepsNoLineBreakInsideAText()
+    {
+        var index = ReferenceDocuments.Render(TestRepository.Root()).Single(document => document.RelativePath == "DOCUMENTATION-INDEX.json");
+
+        Assert.DoesNotContain("\\n", index.Content, StringComparison.Ordinal);
+        Assert.DoesNotContain("\\r", index.Content, StringComparison.Ordinal);
+    }
+
     [Fact]
     public void WorklistReference_IndexesActiveItemIds()
     {

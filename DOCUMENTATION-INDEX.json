@@ -1578,25 +1578,25 @@
         },
         {
           "text": "Programme records",
-          "line": 263,
+          "line": 251,
           "anchor": "programme-records",
           "section": null
         },
         {
           "text": "Programme item index",
-          "line": 275,
+          "line": 263,
           "anchor": "programme-item-index",
           "section": null
         },
         {
           "text": "Closed history",
-          "line": 422,
+          "line": 405,
           "anchor": "closed-history",
           "section": null
         },
         {
           "text": "Closed item index",
-          "line": 437,
+          "line": 420,
           "anchor": "closed-item-index",
           "section": null
         }
@@ -6366,7 +6366,7 @@
     },
     {
       "id": "N10",
-      "label": "\u0060check-dependency-direction\u0060 cannot see intra-assembly namespace layering \u2014 the C# unit is the\r\n  assembly, not a namespace prefix (requested 2026-12-22).",
+      "label": "\u0060check-dependency-direction\u0060 cannot see intra-assembly namespace layering \u2014 the C# unit is the assembly, not a namespace prefix (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
       "line": 754
     },
@@ -6378,7 +6378,7 @@
     },
     {
       "id": "N12",
-      "label": "No check detects a contract answered by more than one shape \u2014 the fact that moves a shape-owned\r\n  contract into \u0060Capabilities/\u0060 (requested 2026-12-22).",
+      "label": "No check detects a contract answered by more than one shape \u2014 the fact that moves a shape-owned contract into \u0060Capabilities/\u0060 (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
       "line": 775
     },
@@ -6420,7 +6420,7 @@
     },
     {
       "id": "N19",
-      "label": "No check forbids a field or subject name as a folder, file or type name (requested 2026-12-22; extended\r\n  2026-12-23).",
+      "label": "No check forbids a field or subject name as a folder, file or type name (requested 2026-12-22; extended 2026-12-23).",
       "path": "IMPROVEMENT-WORKLIST.md",
       "line": 830
     },
@@ -6450,7 +6450,7 @@
     },
     {
       "id": "N24",
-      "label": "No check forbids composing a reference-object contract into a generic structure \u2014 the hybrid\u0027s reverse (requested\r\n  2026-12-22).",
+      "label": "No check forbids composing a reference-object contract into a generic structure \u2014 the hybrid\u0027s reverse (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
       "line": 861
     },
@@ -6468,7 +6468,7 @@
     },
     {
       "id": "N27",
-      "label": "No check requires a value-witness type parameter to be constrained as a struct \u2014 the precise zero-cost rule\r\n  (requested 2026-12-22).",
+      "label": "No check requires a value-witness type parameter to be constrained as a struct \u2014 the precise zero-cost rule (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
       "line": 877
     },
@@ -6618,7 +6618,7 @@
     },
     {
       "id": "N52",
-      "label": "No check detects or declares a derivation \u2014 specialization, generalization, or extension (requested\r\n  2026-12-22).",
+      "label": "No check detects or declares a derivation \u2014 specialization, generalization, or extension (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
       "line": 1025
     },
@@ -6630,13 +6630,13 @@
     },
     {
       "id": "N54",
-      "label": "No check judges whether a folder\u0027s depth is earned \u2014 each level a refinement or composition, never length\r\n  (requested 2026-12-22).",
+      "label": "No check judges whether a folder\u0027s depth is earned \u2014 each level a refinement or composition, never length (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
       "line": 1044
     },
     {
       "id": "N55",
-      "label": "The tree reveals composition density and extension \u2014 a learning map, not just a correct layout (requested\r\n  2026-12-22).",
+      "label": "The tree reveals composition density and extension \u2014 a learning map, not just a correct layout (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
       "line": 1053
     },
@@ -6648,7 +6648,7 @@
     },
     {
       "id": "N57",
-      "label": "A file holds one subject, so the declared tree can place it \u2014 file-splitting as the prerequisite of tree\r\n  organization (requested 2026-12-22).",
+      "label": "A file holds one subject, so the declared tree can place it \u2014 file-splitting as the prerequisite of tree organization (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
       "line": 1068
     },
@@ -6936,7 +6936,7 @@
     },
     {
       "id": "N105",
-      "label": "No check enforces the surface test \u2014 a structure primitive holds contracts, not engines (requested\r\n  2026-12-22).",
+      "label": "No check enforces the surface test \u2014 a structure primitive holds contracts, not engines (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
       "line": 1209
     },
@@ -7140,13 +7140,13 @@
     },
     {
       "id": "P2",
-      "label": "8b\u0027s \u0060NotOfDeclaredType\u0060 cases cannot be carried by a typed promise \u2014 drop them, or widen\r\n  the promise mechanism?",
+      "label": "8b\u0027s \u0060NotOfDeclaredType\u0060 cases cannot be carried by a typed promise \u2014 drop them, or widen the promise mechanism?",
       "path": "IMPROVEMENT-WORKLIST.md",
       "line": 1380
     },
     {
       "id": "D35",
-      "label": "\u2014 how does a child-slot view over a dense value vertex state an empty slot, and may\r\n  \u0060IChildSlots\u0060 change?",
+      "label": "\u2014 how does a child-slot view over a dense value vertex state an empty slot, and may \u0060IChildSlots\u0060 change?",
       "path": "IMPROVEMENT-WORKLIST.md",
       "line": 1412
     }
@@ -7262,7 +7262,7 @@
     },
     {
       "id": "P2.8f",
-      "label": "Keep each excluded dataset case\u0027s source record and reason \u2014 SPECIFIED (2026-12-06), DEFERRED\r\n  with the LeetCode tiers by the 2026-12-04 directive.",
+      "label": "Keep each excluded dataset case\u0027s source record and reason \u2014 SPECIFIED (2026-12-06), DEFERRED with the LeetCode tiers by the 2026-12-04 directive.",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
       "line": 481
     },
@@ -7340,7 +7340,7 @@
     },
     {
       "id": "AR2.1",
-      "label": "The d-ary heap\u0027s implicit successor topology \u2014 DONE (2026-12-06), approved by the owner\r\n  the same day with further tests.",
+      "label": "The d-ary heap\u0027s implicit successor topology \u2014 DONE (2026-12-06), approved by the owner the same day with further tests.",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
       "line": 643
     },
@@ -7388,7 +7388,7 @@
     },
     {
       "id": "C2",
-      "label": "Bounded execution for recursive algorithms (program C; specification authorized\r\n  2026-12-07).",
+      "label": "Bounded execution for recursive algorithms (program C; specification authorized 2026-12-07).",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
       "line": 1750
     },
@@ -7610,7 +7610,7 @@
     },
     {
       "id": "U25",
-      "label": "Algebraic automata theory: Kleene algebra, regular languages, and the Myhill\u2013Nerode\r\n  correspondence.",
+      "label": "Algebraic automata theory: Kleene algebra, regular languages, and the Myhill\u2013Nerode correspondence.",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
       "line": 3063
     },
@@ -7808,7 +7808,7 @@
     },
     {
       "id": "V2",
-      "label": "The mathematics contract/engine split across \u0060Domain/Mathematics/\u0060 and \u0060Algorithms/\u0060 is the\r\n  flaky boundary the review named.",
+      "label": "The mathematics contract/engine split across \u0060Domain/Mathematics/\u0060 and \u0060Algorithms/\u0060 is the flaky boundary the review named.",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
       "line": 3648
     },
@@ -8020,13 +8020,13 @@
     },
     {
       "id": "P0.6",
-      "label": "What a measurement records \u2014 DONE (split 2026-12-03 into P0.6-W1, P0.6-W2 and\r\n  P0.6-W3).",
+      "label": "What a measurement records \u2014 DONE (split 2026-12-03 into P0.6-W1, P0.6-W2 and P0.6-W3).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 997
     },
     {
       "id": "P0.6-W1",
-      "label": "The report\u0027s A/A judgment and environment block \u2014 DONE (2026-12-03, landed as\r\n  \u0060d4a75e92e\u0060).",
+      "label": "The report\u0027s A/A judgment and environment block \u2014 DONE (2026-12-03, landed as \u0060d4a75e92e\u0060).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 1005
     },
@@ -8062,7 +8062,7 @@
     },
     {
       "id": "P1.4",
-      "label": "Specialization records, for the two slices \u2014 DONE (split 2026-12-03 into P1.4-W1 and\r\n  P1.4-W2; W1 landed as \u00600a340017b\u0060 and W2 as \u00608eb19026d\u0060).",
+      "label": "Specialization records, for the two slices \u2014 DONE (split 2026-12-03 into P1.4-W1 and P1.4-W2; W1 landed as \u00600a340017b\u0060 and W2 as \u00608eb19026d\u0060).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 1580
     },
@@ -8128,1189 +8128,1189 @@
     },
     {
       "id": "P2.2",
-      "label": "Value vertices and the successor capability \u2014 DONE (2026-12-04; split 2026-12-03 into\r\n  P2.2-W1 and P2.2-W2, landed as \u0060a402eebf\u0060 and \u00603a0ba653\u0060; runs after P2.1).",
+      "label": "Value vertices and the successor capability \u2014 DONE (2026-12-04; split 2026-12-03 into P2.2-W1 and P2.2-W2, landed as \u0060a402eebf\u0060 and \u00603a0ba653\u0060; runs after P2.1).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 2776
     },
     {
       "id": "P2.2-W1",
-      "label": "The successor contract and the engines on one body \u2014 DONE (2026-12-03; first of\r\n  P2.2\u0027s two passes; runs after P2.1).",
+      "label": "The successor contract and the engines on one body \u2014 DONE (2026-12-03; first of P2.2\u0027s two passes; runs after P2.1).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 2802
     },
     {
       "id": "P2.2-W2",
-      "label": "The value-vertex witness and its evidence \u2014 DONE (2026-12-04; second of P2.2\u0027s two\r\n  passes; runs after P2.2-W1).",
+      "label": "The value-vertex witness and its evidence \u2014 DONE (2026-12-04; second of P2.2\u0027s two passes; runs after P2.2-W1).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 2878
     },
     {
       "id": "P2.3",
-      "label": "The vertex universe and dense identity \u2014 DONE (2026-12-04, landed as \u0060bc403b79f\u0060; runs\r\n  after P2.2-W2).",
+      "label": "The vertex universe and dense identity \u2014 DONE (2026-12-04, landed as \u0060bc403b79f\u0060; runs after P2.2-W2).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 2975
     },
     {
       "id": "P2.4",
-      "label": "The optional capabilities \u2014 DONE (2026-12-04; split 2026-12-04 into P2.4-W1, P2.4-W2\r\n  and P2.4-W3, landed as \u0060562d6741\u0060, \u0060d4d2cfa7\u0060 and \u006042504110\u0060; runs after P2.3).",
+      "label": "The optional capabilities \u2014 DONE (2026-12-04; split 2026-12-04 into P2.4-W1, P2.4-W2 and P2.4-W3, landed as \u0060562d6741\u0060, \u0060d4d2cfa7\u0060 and \u006042504110\u0060; runs after P2.3).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 3118
     },
     {
       "id": "P2.4-W1",
-      "label": "The capability contracts and their witnesses \u2014 DONE (2026-12-04; first of P2.4\u0027s\r\n  three passes; runs after P2.3).",
+      "label": "The capability contracts and their witnesses \u2014 DONE (2026-12-04; first of P2.4\u0027s three passes; runs after P2.3).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 3150
     },
     {
       "id": "P2.4-W2",
-      "label": "The weighted algorithms on the instance shape \u2014 DONE (2026-12-04; second of\r\n  P2.4\u0027s three passes; runs after P2.4-W1).",
+      "label": "The weighted algorithms on the instance shape \u2014 DONE (2026-12-04; second of P2.4\u0027s three passes; runs after P2.4-W1).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 3251
     },
     {
       "id": "P2.4-W3",
-      "label": "The connectivity algorithms on the instance shape \u2014 DONE (2026-12-04; third of\r\n  P2.4\u0027s three passes; runs after P2.4-W1).",
+      "label": "The connectivity algorithms on the instance shape \u2014 DONE (2026-12-04; third of P2.4\u0027s three passes; runs after P2.4-W1).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 3320
     },
     {
       "id": "P2.5",
-      "label": "Explicit invariant assurance \u2014 DONE (2026-12-04; split 2026-12-04 into P2.5-W1 and\r\n  P2.5-W2, and P2.5-W1\u0027s array validation split out as P2.5-W3 on 2026-12-04, where it waited on\r\n  the owner until the same day\u0027s ruling and landed as \u00607eb6e2e1\u0060; runs\r\n  after P2.4-W2 and P2.4-W3).",
+      "label": "Explicit invariant assurance \u2014 DONE (2026-12-04; split 2026-12-04 into P2.5-W1 and P2.5-W2, and P2.5-W1\u0027s array validation split out as P2.5-W3 on 2026-12-04, where it waited on the owner until the same day\u0027s ruling and landed as \u00607eb6e2e1\u0060; runs after P2.4-W2 and P2.4-W3).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 3377
     },
     {
       "id": "P2.5-W1",
-      "label": "The contract suites and the existing witnesses\u0027 assurance \u2014 DONE (2026-12-04; first of\r\n  P2.5\u0027s passes; runs after P2.4-W2 and P2.4-W3; split 2026-12-04, its array-validation half moving\r\n  to P2.5-W3 when that could not land without the owner).",
+      "label": "The contract suites and the existing witnesses\u0027 assurance \u2014 DONE (2026-12-04; first of P2.5\u0027s passes; runs after P2.4-W2 and P2.4-W3; split 2026-12-04, its array-validation half moving to P2.5-W3 when that could not land without the owner).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 3400
     },
     {
       "id": "P2.5-W2",
-      "label": "The construction-guaranteed solution witnesses \u2014 DONE (2026-12-04; second of P2.5\u0027s\r\n  passes; runs after P2.5-W1).",
+      "label": "The construction-guaranteed solution witnesses \u2014 DONE (2026-12-04; second of P2.5\u0027s passes; runs after P2.5-W1).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 3484
     },
     {
       "id": "P2.5-W3",
-      "label": "The root-array validation \u2014 DONE (owner answered 2026-12-04; split from P2.5-W1\r\n  when its contract-suite half landed as \u006041e3c4b5\u0060; gates nothing else).",
+      "label": "The root-array validation \u2014 DONE (owner answered 2026-12-04; split from P2.5-W1 when its contract-suite half landed as \u006041e3c4b5\u0060; gates nothing else).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 3546
     },
     {
       "id": "P2.6",
-      "label": "Array-and-index tree witnesses \u2014 DONE (2026-12-04; split 2026-12-04 into P2.6-W1 and\r\n  P2.6-W2, and its W1 into P2.6-W1a and P2.6-W1b; ran after P2.5-W2).",
+      "label": "Array-and-index tree witnesses \u2014 DONE (2026-12-04; split 2026-12-04 into P2.6-W1 and P2.6-W2, and its W1 into P2.6-W1a and P2.6-W1b; ran after P2.5-W2).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 3614
     },
     {
       "id": "P2",
-      "label": "6-W1a The five array-and-index witnesses \u2014 DONE (2026-12-04; first of P2.6\u0027s three\r\n  passes; ran after P2.5-W2).",
+      "label": "6-W1a The five array-and-index witnesses \u2014 DONE (2026-12-04; first of P2.6\u0027s three passes; ran after P2.5-W2).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 3634
     },
     {
       "id": "P2",
-      "label": "6-W1b The heap array\u0027s slot view in D35\u0027s shape \u2014 DONE (2026-12-04; second of P2.6\u0027s\r\n  three passes; ran after P2.6-W1a and, as D35 settled, after P2.6-W2 had landed; it gated\r\n  nothing, so P2.7\u0027s arm passes ran without it and the phase\u0027s measurement runs without it).",
+      "label": "6-W1b The heap array\u0027s slot view in D35\u0027s shape \u2014 DONE (2026-12-04; second of P2.6\u0027s three passes; ran after P2.6-W1a and, as D35 settled, after P2.6-W2 had landed; it gated nothing, so P2.7\u0027s arm passes ran without it and the phase\u0027s measurement runs without it).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 3708
     },
     {
       "id": "P2.6-W2",
-      "label": "The heap on the general walk \u2014 DONE (2026-12-04; third of P2.6\u0027s three passes;\r\n  ran after P2.6-W1a; landed in \u0060Algorithms/Graphs/Dags/Trees/Sifting/\u0060, since composing an \u0060Algorithms/\u0060 engine moves\r\n  the type up to that tier by \u00A713.5\u0027s override).",
+      "label": "The heap on the general walk \u2014 DONE (2026-12-04; third of P2.6\u0027s three passes; ran after P2.6-W1a; landed in \u0060Algorithms/Graphs/Dags/Trees/Sifting/\u0060, since composing an \u0060Algorithms/\u0060 engine moves the type up to that tier by \u00A713.5\u0027s override).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 3763
     },
     {
       "id": "P2.7-W1",
-      "label": "The consumer arms \u2014 DONE (2026-12-04; split 2026-12-04 into P2.7-W1a, P2.7-W1b\r\n  and P2.7-W1c, its W1c into P2.7-W1d, P2.7-W1e and P2.7-W1f, and its W1a into P2.7-W1g,\r\n  P2.7-W1h and P2.7-W1i; ran after P2.6).",
+      "label": "The consumer arms \u2014 DONE (2026-12-04; split 2026-12-04 into P2.7-W1a, P2.7-W1b and P2.7-W1c, its W1c into P2.7-W1d, P2.7-W1e and P2.7-W1f, and its W1a into P2.7-W1g, P2.7-W1h and P2.7-W1i; ran after P2.6).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 3818
     },
     {
       "id": "P2",
-      "label": "7-W1g The grid-search arm \u2014 DONE (2026-12-04; first of P2.7-W1\u0027s seven passes; split\r\n  out of P2.7-W1a on 2026-12-04; ran after P2.6-W2; owns the value-vertex \u0060BreadthFirstDistances\u0060\r\n  overloads W1h and W1i consume).",
+      "label": "7-W1g The grid-search arm \u2014 DONE (2026-12-04; first of P2.7-W1\u0027s seven passes; split out of P2.7-W1a on 2026-12-04; ran after P2.6-W2; owns the value-vertex \u0060BreadthFirstDistances\u0060 overloads W1h and W1i consume).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 3871
     },
     {
       "id": "P2",
-      "label": "7-W1h The Hamming arm \u2014 DONE (2026-12-04, landed as \u006049ecf346\u0060; second of P2.7-W1\u0027s\r\n  seven passes; split out of P2.7-W1a on 2026-12-04; runs after P2.6-W2 and P2.7-W1g, whose\r\n  value-vertex distance overloads its \u0060To\u0060 and generated-mutation arms consume, committed\r\n  2026-12-04).",
+      "label": "7-W1h The Hamming arm \u2014 DONE (2026-12-04, landed as \u006049ecf346\u0060; second of P2.7-W1\u0027s seven passes; split out of P2.7-W1a on 2026-12-04; runs after P2.6-W2 and P2.7-W1g, whose value-vertex distance overloads its \u0060To\u0060 and generated-mutation arms consume, committed 2026-12-04).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 3966
     },
     {
       "id": "P2",
-      "label": "7-W1i The state-graph arm \u2014 DONE (2026-12-04; third of P2.7-W1\u0027s seven passes; split\r\n  out of P2.7-W1a on 2026-12-04; ran after P2.6-W2 and P2.7-W1g, whose value-vertex distance\r\n  overloads its \u0060From\u0060 and \u0060To\u0060 arms consume).",
+      "label": "7-W1i The state-graph arm \u2014 DONE (2026-12-04; third of P2.7-W1\u0027s seven passes; split out of P2.7-W1a on 2026-12-04; ran after P2.6-W2 and P2.7-W1g, whose value-vertex distance overloads its \u0060From\u0060 and \u0060To\u0060 arms consume).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 4017
     },
     {
       "id": "P2",
-      "label": "7-W1b The predecessor arms \u2014 DONE (2026-12-04; fourth of P2.7-W1\u0027s seven passes; ran before\r\n  P2.7-W1h and P2.7-W1i landed because its three arms read only P2.4\u0027s landed contracts and share\r\n  no file with either pass \u2014 the reason is recorded in \u0022L12 loop decisions\u0022).",
+      "label": "7-W1b The predecessor arms \u2014 DONE (2026-12-04; fourth of P2.7-W1\u0027s seven passes; ran before P2.7-W1h and P2.7-W1i landed because its three arms read only P2.4\u0027s landed contracts and share no file with either pass \u2014 the reason is recorded in \u0022L12 loop decisions\u0022).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 4067
     },
     {
       "id": "P2",
-      "label": "7-W1d The unit-weight grid solution arms \u2014 DONE (2026-12-04; fifth of P2.7-W1\u0027s seven\r\n  passes and first of P2.7-W1c\u0027s three; ran after P2.7-W1g and P2.7-W1h, with P2.7-W1i still in\r\n  flight, since the arms touch no library code and the shared pending list union-merges).",
+      "label": "7-W1d The unit-weight grid solution arms \u2014 DONE (2026-12-04; fifth of P2.7-W1\u0027s seven passes and first of P2.7-W1c\u0027s three; ran after P2.7-W1g and P2.7-W1h, with P2.7-W1i still in flight, since the arms touch no library code and the shared pending list union-merges).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 4147
     },
     {
       "id": "P2",
-      "label": "7-W1c The node-per-cell solution arms \u2014 DONE (2026-12-04; split the same day into\r\n  P2.7-W1d, P2.7-W1e and P2.7-W1f, which carry the arms; this item records the measured candidate\r\n  inventory and assigns each of the eighteen folders to exactly one of them).",
+      "label": "7-W1c The node-per-cell solution arms \u2014 DONE (2026-12-04; split the same day into P2.7-W1d, P2.7-W1e and P2.7-W1f, which carry the arms; this item records the measured candidate inventory and assigns each of the eighteen folders to exactly one of them).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 4198
     },
     {
       "id": "P2",
-      "label": "7-W1e The cost-bearing grid solution arms \u2014 DONE (2026-12-04; sixth of P2.7-W1\u0027s seven\r\n  passes and second of P2.7-W1c\u0027s three; runs after P2.7-W1g to P2.7-W1i).",
+      "label": "7-W1e The cost-bearing grid solution arms \u2014 DONE (2026-12-04; sixth of P2.7-W1\u0027s seven passes and second of P2.7-W1c\u0027s three; runs after P2.7-W1g to P2.7-W1i).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 4253
     },
     {
       "id": "P2",
-      "label": "7-W1f The candidates that stay on the reference node \u2014 DONE (2026-12-04; seventh of\r\n  P2.7-W1\u0027s seven passes and third of P2.7-W1c\u0027s three; its text places it after P2.7-W1g to\r\n  P2.7-W1i, and it ran before P2.7-W1h, P2.7-W1i, P2.7-W1b, P2.7-W1d and P2.7-W1e landed because\r\n  its eight drops (re-read at HEAD \u006050310264\u0060) change no solution, test, benchmark class or\r\n  pending-list entry, W1g\u0027s overloads being its only code dependency \u2014 the reason is recorded in\r\n  \u0022L12 loop decisions\u0022).",
+      "label": "7-W1f The candidates that stay on the reference node \u2014 DONE (2026-12-04; seventh of P2.7-W1\u0027s seven passes and third of P2.7-W1c\u0027s three; its text places it after P2.7-W1g to P2.7-W1i, and it ran before P2.7-W1h, P2.7-W1i, P2.7-W1b, P2.7-W1d and P2.7-W1e landed because its eight drops (re-read at HEAD \u006050310264\u0060) change no solution, test, benchmark class or pending-list entry, W1g\u0027s overloads being its only code dependency \u2014 the reason is recorded in \u0022L12 loop decisions\u0022).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 4333
     },
     {
       "id": "P2",
-      "label": "7-M The phase-2 measurement \u2014 SPECIFIED (2026-12-04; the phase\u0027s measurement pass, split on\r\n  2026-12-04 into four parts in two methods, then into sub-passes that each fit one pass \u2014 one\r\n  class each in M1a and M1b, at most two in M2a and M2b; runs after the seven arm passes and before\r\n  P2.7-W2 and the phase-2 audit; each pass claims \u0060measure-phase-2\u0060). Deferred this round by the\r\n  owner\u0027s 2026-12-04 directive (the phase-2 preamble): no BenchmarkDotNet run of any kind, so no\r\n  sub-pass runs and no pass claims \u0060measure-phase-2\u0060 until the owner reopens the round.",
+      "label": "7-M The phase-2 measurement \u2014 SPECIFIED (2026-12-04; the phase\u0027s measurement pass, split on 2026-12-04 into four parts in two methods, then into sub-passes that each fit one pass \u2014 one class each in M1a and M1b, at most two in M2a and M2b; runs after the seven arm passes and before P2.7-W2 and the phase-2 audit; each pass claims \u0060measure-phase-2\u0060). Deferred this round by the owner\u0027s 2026-12-04 directive (the phase-2 preamble): no BenchmarkDotNet run of any kind, so no sub-pass runs and no pass claims \u0060measure-phase-2\u0060 until the owner reopens the round.",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 4421
     },
     {
       "id": "P2.7-W2",
-      "label": "The consumer selection \u2014 SPECIFIED (2026-12-03; split 2026-12-04 into P2.7-W2a to\r\n  P2.7-W2d, one per P2.7-M part; P2.7\u0027s selection, after its seven arm passes).",
+      "label": "The consumer selection \u2014 SPECIFIED (2026-12-03; split 2026-12-04 into P2.7-W2a to P2.7-W2d, one per P2.7-M part; P2.7\u0027s selection, after its seven arm passes).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 5184
     },
     {
       "id": "P2",
-      "label": "7-W2a The engine retarget selection \u2014 DONE (2026-12-04; first of P2.7-W2\u0027s four\r\n  passes; runs after P2.7-M1a; seventeen candidates kept, two moved).",
+      "label": "7-W2a The engine retarget selection \u2014 DONE (2026-12-04; first of P2.7-W2\u0027s four passes; runs after P2.7-M1a; seventeen candidates kept, two moved).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 5196
     },
     {
       "id": "P2",
-      "label": "7-W2b The algorithm retarget selection \u2014 SPECIFIED (2026-12-04; second of P2.7-W2\u0027s four\r\n  passes; runs after P2.7-M1b; deferred this round with P2.7-M by the owner\u0027s 2026-12-04 directive,\r\n  which allows no BenchmarkDotNet run, so the rows it reads are not taken until the owner reopens\r\n  the round).",
+      "label": "7-W2b The algorithm retarget selection \u2014 SPECIFIED (2026-12-04; second of P2.7-W2\u0027s four passes; runs after P2.7-M1b; deferred this round with P2.7-M by the owner\u0027s 2026-12-04 directive, which allows no BenchmarkDotNet run, so the rows it reads are not taken until the owner reopens the round).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 5362
     },
     {
       "id": "P2",
-      "label": "7-W2c The library-arm selection \u2014 SPECIFIED (2026-12-04; third of P2.7-W2\u0027s four passes;\r\n  runs after P2.7-M2a and after the post-P2.9 measurement of the workloads P2.9 fixes; deferred this\r\n  round with P2.7-M by the owner\u0027s 2026-12-04 directive, which allows no BenchmarkDotNet run, so the\r\n  rows it reads are not taken until the owner reopens the round).",
+      "label": "7-W2c The library-arm selection \u2014 SPECIFIED (2026-12-04; third of P2.7-W2\u0027s four passes; runs after P2.7-M2a and after the post-P2.9 measurement of the workloads P2.9 fixes; deferred this round with P2.7-M by the owner\u0027s 2026-12-04 directive, which allows no BenchmarkDotNet run, so the rows it reads are not taken until the owner reopens the round).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 5413
     },
     {
       "id": "P2",
-      "label": "7-W2d The solution-arm selection \u2014 SPECIFIED (2026-12-04; fourth of P2.7-W2\u0027s four passes;\r\n  runs after P2.7-M2b; deferred this round with P2.7-M by the owner\u0027s 2026-12-04 directive, which\r\n  allows no BenchmarkDotNet run, so the rows it reads are not taken until the owner reopens the\r\n  round).",
+      "label": "7-W2d The solution-arm selection \u2014 SPECIFIED (2026-12-04; fourth of P2.7-W2\u0027s four passes; runs after P2.7-M2b; deferred this round with P2.7-M by the owner\u0027s 2026-12-04 directive, which allows no BenchmarkDotNet run, so the rows it reads are not taken until the owner reopens the round).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 5476
     },
     {
       "id": "P2.8",
-      "label": "Dataset drops back as promised cases \u2014 SPECIFIED (2026-12-04, owner; independent of the\r\n  other phase-2 items; split the same day into P2.8a to P2.8e, each part its own claim \u2014 P2.8a\r\n  (\u006061c45fb1\u0060), P2.8c (\u0060d24badfb\u0060 and \u0060d2862194f\u0060), P2.8d (\u0060efc1c0e5\u0060) and P2.8e (\u006084dad124\u0060) are\r\n  DONE (2026-12-04), and P2.8b waits on the owner queue).",
+      "label": "Dataset drops back as promised cases \u2014 SPECIFIED (2026-12-04, owner; independent of the other phase-2 items; split the same day into P2.8a to P2.8e, each part its own claim \u2014 P2.8a (\u006061c45fb1\u0060), P2.8c (\u0060d24badfb\u0060 and \u0060d2862194f\u0060), P2.8d (\u0060efc1c0e5\u0060) and P2.8e (\u006084dad124\u0060) are DONE (2026-12-04), and P2.8b waits on the owner queue).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 5587
     },
     {
       "id": "P2.9",
-      "label": "The hash-backed workloads\u0027 process-independent identity \u2014 DONE (2026-12-04; specified the\r\n  same day; the first fix of the D16-D34 block and phase 2\u0027s own share of it; ran after the seven\r\n  arm passes, needed no measurement part, and precedes P2.7-W2c\u0027s Hamming selection and the\r\n  phase-2 audit).",
+      "label": "The hash-backed workloads\u0027 process-independent identity \u2014 DONE (2026-12-04; specified the same day; the first fix of the D16-D34 block and phase 2\u0027s own share of it; ran after the seven arm passes, needed no measurement part, and precedes P2.7-W2c\u0027s Hamming selection and the phase-2 audit).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 6276
     },
     {
       "id": "P2.10",
-      "label": "The neutral sequence and endpoint capabilities \u2014 DONE (2026-12-04; the owner\u0027s\r\n  architectural-stabilization round, taken independently of the phase-2 audit; no timed code\r\n  changes).",
+      "label": "The neutral sequence and endpoint capabilities \u2014 DONE (2026-12-04; the owner\u0027s architectural-stabilization round, taken independently of the phase-2 audit; no timed code changes).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 6378
     },
     {
       "id": "P2.11",
-      "label": "The linked witnesses for the endpoint capabilities \u2014 DONE (2026-12-04; the owner\u0027s\r\n  architectural-stabilization round; no timed code changes).",
+      "label": "The linked witnesses for the endpoint capabilities \u2014 DONE (2026-12-04; the owner\u0027s architectural-stabilization round; no timed code changes).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 6435
     },
     {
       "id": "P2.12",
-      "label": "The priority-queue capability and the d-ary heap \u2014 DONE (2026-12-04; the owner\u0027s\r\n  architectural-stabilization round; no timed code changes).",
+      "label": "The priority-queue capability and the d-ary heap \u2014 DONE (2026-12-04; the owner\u0027s architectural-stabilization round; no timed code changes).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 6478
     },
     {
       "id": "P2.13",
-      "label": "Separate trie child enumeration from alphabetic ordering \u2014 DONE (2026-12-04; the\r\n  owner\u0027s architectural-stabilization round; no timed code changes).",
+      "label": "Separate trie child enumeration from alphabetic ordering \u2014 DONE (2026-12-04; the owner\u0027s architectural-stabilization round; no timed code changes).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 6534
     },
     {
       "id": "P2.14",
-      "label": "Expose a linked list\u0027s forward path as a tree topology \u2014 DONE (2026-12-04; the owner\u0027s\r\n  architectural-stabilization round; no timed code changes).",
+      "label": "Expose a linked list\u0027s forward path as a tree topology \u2014 DONE (2026-12-04; the owner\u0027s architectural-stabilization round; no timed code changes).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 6570
     },
     {
       "id": "P2.15",
-      "label": "The shared binary-tree rotations \u2014 DONE (2026-12-04; the owner\u0027s\r\n  architectural-stabilization round; no timed code changes).",
+      "label": "The shared binary-tree rotations \u2014 DONE (2026-12-04; the owner\u0027s architectural-stabilization round; no timed code changes).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 6611
     },
     {
       "id": "P2.16",
-      "label": "Separate the commutative monoid from the abelian group \u2014 DONE (2026-12-04; the owner\u0027s\r\n  architectural-stabilization round; no timed code changes).",
+      "label": "Separate the commutative monoid from the abelian group \u2014 DONE (2026-12-04; the owner\u0027s architectural-stabilization round; no timed code changes).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 6652
     },
     {
       "id": "P2.17",
-      "label": "Compose a cache\u0027s eviction policy instead of hardwiring it \u2014 DONE (2026-12-04; the\r\n  owner\u0027s architectural-stabilization round; no timed code changes).",
+      "label": "Compose a cache\u0027s eviction policy instead of hardwiring it \u2014 DONE (2026-12-04; the owner\u0027s architectural-stabilization round; no timed code changes).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 6695
     },
     {
       "id": "P2.18",
-      "label": "The deadline family\u0027s heap configuration \u2014 DONE (2026-12-04; the owner\u0027s\r\n  architectural-stabilization round; no timed code changes).",
+      "label": "The deadline family\u0027s heap configuration \u2014 DONE (2026-12-04; the owner\u0027s architectural-stabilization round; no timed code changes).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 6738
     },
     {
       "id": "P2.19",
-      "label": "The deadline family\u0027s bucketed configuration \u2014 DONE (2026-12-04; the owner\u0027s\r\n  architectural-stabilization round; no timed code changes).",
+      "label": "The deadline family\u0027s bucketed configuration \u2014 DONE (2026-12-04; the owner\u0027s architectural-stabilization round; no timed code changes).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 6784
     },
     {
       "id": "P2.20",
-      "label": "State the allocation relation and its bounded universe \u2014 DONE (2026-12-04; the\r\n  owner\u0027s architectural-stabilization round; no timed code changes).",
+      "label": "State the allocation relation and its bounded universe \u2014 DONE (2026-12-04; the owner\u0027s architectural-stabilization round; no timed code changes).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 6818
     },
     {
       "id": "P2.21",
-      "label": "State the transition capability the game contracts share \u2014 DONE (2026-12-04; the\r\n  owner\u0027s architectural-stabilization round; no timed code changes).",
+      "label": "State the transition capability the game contracts share \u2014 DONE (2026-12-04; the owner\u0027s architectural-stabilization round; no timed code changes).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 6867
     },
     {
       "id": "P2.22",
-      "label": "State the rotation canonical-form capability \u2014 DONE (2026-12-04; the owner\u0027s\r\n  architectural-stabilization round; no timed code changes).",
+      "label": "State the rotation canonical-form capability \u2014 DONE (2026-12-04; the owner\u0027s architectural-stabilization round; no timed code changes).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 6909
     },
     {
       "id": "P2.23",
-      "label": "State the all-different constraint capability \u2014 DONE (2026-12-04; the owner\u0027s\r\n  architectural-stabilization round; no timed code changes).",
+      "label": "State the all-different constraint capability \u2014 DONE (2026-12-04; the owner\u0027s architectural-stabilization round; no timed code changes).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 6957
     },
     {
       "id": "P2.24",
-      "label": "The TTL cache, composing the map with the deadline queue \u2014 DONE (2026-12-05; the\r\n  owner\u0027s architectural-stabilization round; no timed code changes).",
+      "label": "The TTL cache, composing the map with the deadline queue \u2014 DONE (2026-12-05; the owner\u0027s architectural-stabilization round; no timed code changes).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 7001
     },
     {
       "id": "P2.25",
-      "label": "The sliding-window rate limiter \u2014 DONE (2026-12-05; the owner\u0027s\r\n  architectural-stabilization round; no timed code changes).",
+      "label": "The sliding-window rate limiter \u2014 DONE (2026-12-05; the owner\u0027s architectural-stabilization round; no timed code changes).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 7040
     },
     {
       "id": "P2.26",
-      "label": "The lease set \u2014 DONE (2026-12-05; the owner\u0027s architectural-stabilization round; no timed\r\n  code changes).",
+      "label": "The lease set \u2014 DONE (2026-12-05; the owner\u0027s architectural-stabilization round; no timed code changes).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 7099
     },
     {
       "id": "P2.27",
-      "label": "The sorted trie child capability \u2014 DONE (2026-12-05; the owner\u0027s\r\n  architectural-stabilization round; no timed code changes).",
+      "label": "The sorted trie child capability \u2014 DONE (2026-12-05; the owner\u0027s architectural-stabilization round; no timed code changes).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 7145
     },
     {
       "id": "P2.28",
-      "label": "The doubly linked list\u0027s reverse path as its own topology \u2014 DONE (2026-12-05; the\r\n  owner\u0027s architectural-stabilization round; no timed code changes).",
+      "label": "The doubly linked list\u0027s reverse path as its own topology \u2014 DONE (2026-12-05; the owner\u0027s architectural-stabilization round; no timed code changes).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 7190
     },
     {
       "id": "P2.29",
-      "label": "The random-pointer list\u0027s reference edges as a graph-tier topology \u2014 DONE (2026-12-05;\r\n  the owner\u0027s architectural-stabilization round; no timed code changes).",
+      "label": "The random-pointer list\u0027s reference edges as a graph-tier topology \u2014 DONE (2026-12-05; the owner\u0027s architectural-stabilization round; no timed code changes).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 7232
     },
     {
       "id": "P2.30",
-      "label": "Extract the neutral growable-buffer storage contract \u2014 DONE (2026-12-05; the owner\u0027s\r\n  architectural-stabilization round; no timed code changes).",
+      "label": "Extract the neutral growable-buffer storage contract \u2014 DONE (2026-12-05; the owner\u0027s architectural-stabilization round; no timed code changes).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 7285
     },
     {
       "id": "P2.31",
-      "label": "The shared labeled-transition lookup \u2014 DONE (2026-12-05; the owner\u0027s\r\n  architectural-stabilization round; no timed code changes).",
+      "label": "The shared labeled-transition lookup \u2014 DONE (2026-12-05; the owner\u0027s architectural-stabilization round; no timed code changes).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 7330
     },
     {
       "id": "P2.32",
-      "label": "The permutation-equivalence relation \u2014 DONE (2026-12-05; the owner\u0027s\r\n  architectural-stabilization round; no timed code changes).",
+      "label": "The permutation-equivalence relation \u2014 DONE (2026-12-05; the owner\u0027s architectural-stabilization round; no timed code changes).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 7378
     },
     {
       "id": "P2.33",
-      "label": "The bounded deque capability \u2014 DONE (2026-12-05; the owner\u0027s\r\n  architectural-stabilization round; no timed code changes; landed as \u0060d50b8854c\u0060).",
+      "label": "The bounded deque capability \u2014 DONE (2026-12-05; the owner\u0027s architectural-stabilization round; no timed code changes; landed as \u0060d50b8854c\u0060).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 7424
     },
     {
       "id": "P2.34",
-      "label": "The contiguous-allocation contract \u2014 DONE (2026-12-05; the owner\u0027s\r\n  architectural-stabilization round; no timed code changes).",
+      "label": "The contiguous-allocation contract \u2014 DONE (2026-12-05; the owner\u0027s architectural-stabilization round; no timed code changes).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 7447
     },
     {
       "id": "P2.35",
-      "label": "The permutation-parity capability \u2014 DONE (2026-12-05; the owner\u0027s\r\n  architectural-stabilization round; no timed code changes).",
+      "label": "The permutation-parity capability \u2014 DONE (2026-12-05; the owner\u0027s architectural-stabilization round; no timed code changes).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 7502
     },
     {
       "id": "P2.36",
-      "label": "The range-query contract \u2014 DONE (2026-12-05; the owner\u0027s\r\n  architectural-stabilization round; no timed code changes).",
+      "label": "The range-query contract \u2014 DONE (2026-12-05; the owner\u0027s architectural-stabilization round; no timed code changes).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 7553
     },
     {
       "id": "P2.37",
-      "label": "The linked deque witness \u2014 DONE (2026-12-05; the owner\u0027s\r\n  architectural-stabilization round; no timed code changes).",
+      "label": "The linked deque witness \u2014 DONE (2026-12-05; the owner\u0027s architectural-stabilization round; no timed code changes).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 7598
     },
     {
       "id": "P2.38",
-      "label": "The random eviction policy \u2014 DONE (2026-12-05; the owner\u0027s\r\n  architectural-stabilization round; no timed code changes).",
+      "label": "The random eviction policy \u2014 DONE (2026-12-05; the owner\u0027s architectural-stabilization round; no timed code changes).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 7628
     },
     {
       "id": "P2.39",
-      "label": "The cursor-access capability \u2014 DONE (2026-12-05; the owner\u0027s\r\n  architectural-stabilization round; no timed code changes).",
+      "label": "The cursor-access capability \u2014 DONE (2026-12-05; the owner\u0027s architectural-stabilization round; no timed code changes).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 7683
     },
     {
       "id": "P2.40",
-      "label": "The permutation canonical form under relabelling \u2014 DONE (2026-12-05; the owner\u0027s\r\n  architectural-stabilization round; no timed code changes; landed as \u006071827f106\u0060).",
+      "label": "The permutation canonical form under relabelling \u2014 DONE (2026-12-05; the owner\u0027s architectural-stabilization round; no timed code changes; landed as \u006071827f106\u0060).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 7737
     },
     {
       "id": "P2.41",
-      "label": "Generalize the rotations over the binary-link contract \u2014 DONE (2026-12-05; the\r\n  owner\u0027s architectural-stabilization round; no timed code changes).",
+      "label": "Generalize the rotations over the binary-link contract \u2014 DONE (2026-12-05; the owner\u0027s architectural-stabilization round; no timed code changes).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 7795
     },
     {
       "id": "P2.42",
-      "label": "The treap, the rotations\u0027 first consumer \u2014 DONE (2026-12-05; the owner\u0027s\r\n  architectural-stabilization round; no timed code changes).",
+      "label": "The treap, the rotations\u0027 first consumer \u2014 DONE (2026-12-05; the owner\u0027s architectural-stabilization round; no timed code changes).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 7843
     },
     {
       "id": "P2.43",
-      "label": "The order-statistic treap \u2014 DONE (2026-12-05; the owner\u0027s\r\n  architectural-stabilization round; no timed code changes).",
+      "label": "The order-statistic treap \u2014 DONE (2026-12-05; the owner\u0027s architectural-stabilization round; no timed code changes).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 7886
     },
     {
       "id": "P2.44",
-      "label": "The AVL configuration of the search tree \u2014 DONE (2026-12-05; the owner\u0027s\r\n  architectural-stabilization round; no timed code changes; the records pass reopened it for the\r\n  double rotation\u0027s stale demoted node, and the redo closes it).",
+      "label": "The AVL configuration of the search tree \u2014 DONE (2026-12-05; the owner\u0027s architectural-stabilization round; no timed code changes; the records pass reopened it for the double rotation\u0027s stale demoted node, and the redo closes it).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 7936
     },
     {
       "id": "P2.45",
-      "label": "The sparse table and the idempotent-monoid law \u2014 DONE (2026-12-05; the owner\u0027s\r\n  architectural-stabilization round; no timed code changes).",
+      "label": "The sparse table and the idempotent-monoid law \u2014 DONE (2026-12-05; the owner\u0027s architectural-stabilization round; no timed code changes).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 8023
     },
     {
       "id": "P2.46",
-      "label": "The expiring-set capability and its two configurations \u2014 DONE (2026-12-05; the\r\n  owner\u0027s architectural-stabilization round; no timed code changes).",
+      "label": "The expiring-set capability and its two configurations \u2014 DONE (2026-12-05; the owner\u0027s architectural-stabilization round; no timed code changes).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 8083
     },
     {
       "id": "P2.47",
-      "label": "Prefix sums as the range-query family\u0027s prefix-interval decomposition \u2014 DONE (2026-12-05;\r\n  the owner\u0027s architectural-stabilization round; no timed code changes).",
+      "label": "Prefix sums as the range-query family\u0027s prefix-interval decomposition \u2014 DONE (2026-12-05; the owner\u0027s architectural-stabilization round; no timed code changes).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 8128
     },
     {
       "id": "P2.48",
-      "label": "The labeled-transition store capability \u2014 DONE (2026-12-05; the owner\u0027s\r\n  architectural-stabilization round; no timed code changes).",
+      "label": "The labeled-transition store capability \u2014 DONE (2026-12-05; the owner\u0027s architectural-stabilization round; no timed code changes).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 8184
     },
     {
       "id": "P2.49",
-      "label": "The interval search tree \u2014 DONE (2026-12-05; the owner\u0027s\r\n  architectural-stabilization round; no timed code changes).",
+      "label": "The interval search tree \u2014 DONE (2026-12-05; the owner\u0027s architectural-stabilization round; no timed code changes).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 8233
     },
     {
       "id": "P2.50",
-      "label": "The left-leaning red-black configuration \u2014 DONE (2026-12-05; the owner\u0027s\r\n  architectural-stabilization round; no timed code changes).",
+      "label": "The left-leaning red-black configuration \u2014 DONE (2026-12-05; the owner\u0027s architectural-stabilization round; no timed code changes).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 8284
     },
     {
       "id": "P2.51",
-      "label": "The mergeable leftist-heap configuration \u2014 DONE (2026-12-05; the owner\u0027s\r\n  architectural-stabilization round; no timed code changes).",
+      "label": "The mergeable leftist-heap configuration \u2014 DONE (2026-12-05; the owner\u0027s architectural-stabilization round; no timed code changes).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 8337
     },
     {
       "id": "P2.52",
-      "label": "The second mergeable configuration, the skew heap \u2014 DONE (2026-12-05; the owner\u0027s\r\n  architectural-stabilization round; no timed code changes).",
+      "label": "The second mergeable configuration, the skew heap \u2014 DONE (2026-12-05; the owner\u0027s architectural-stabilization round; no timed code changes).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 8390
     },
     {
       "id": "P2.53",
-      "label": "The token-bucket rate limiter \u2014 DONE (2026-12-05; the owner\u0027s\r\n  architectural-stabilization round; no timed code changes).",
+      "label": "The token-bucket rate limiter \u2014 DONE (2026-12-05; the owner\u0027s architectural-stabilization round; no timed code changes).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 8448
     },
     {
       "id": "P2.54",
-      "label": "The cardinality constraint, of which all-different is the limit-one case \u2014 DONE\r\n  (2026-12-05; the owner\u0027s architectural-stabilization round; no timed code changes).",
+      "label": "The cardinality constraint, of which all-different is the limit-one case \u2014 DONE (2026-12-05; the owner\u0027s architectural-stabilization round; no timed code changes).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 8523
     },
     {
       "id": "P2.55",
-      "label": "The incremental-aggregation family\u0027s first curation \u2014 DONE (2026-12-05; the owner\u0027s\r\n  architectural-stabilization round; no timed code changes).",
+      "label": "The incremental-aggregation family\u0027s first curation \u2014 DONE (2026-12-05; the owner\u0027s architectural-stabilization round; no timed code changes).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 8552
     },
     {
       "id": "P2.56",
-      "label": "The frontier-exploration family\u0027s first curation \u2014 DONE (2026-12-05; the owner\u0027s\r\n  architectural-stabilization round; no timed code changes).",
+      "label": "The frontier-exploration family\u0027s first curation \u2014 DONE (2026-12-05; the owner\u0027s architectural-stabilization round; no timed code changes).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 8627
     },
     {
       "id": "P2.57",
-      "label": "The candidate-dominance family\u0027s curation \u2014 DONE (2026-12-05; the owner\u0027s\r\n  architectural-stabilization round; no timed code changes).",
+      "label": "The candidate-dominance family\u0027s curation \u2014 DONE (2026-12-05; the owner\u0027s architectural-stabilization round; no timed code changes).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 8702
     },
     {
       "id": "P2.58",
-      "label": "The equivalence-relations family\u0027s curation \u2014 DONE (2026-12-05; the owner\u0027s\r\n  architectural-stabilization round; no timed code changes).",
+      "label": "The equivalence-relations family\u0027s curation \u2014 DONE (2026-12-05; the owner\u0027s architectural-stabilization round; no timed code changes).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 8730
     },
     {
       "id": "P2.59",
-      "label": "The constraint-satisfaction family\u0027s curation \u2014 DONE (2026-12-05; the owner\u0027s\r\n  architectural-stabilization round; no timed code changes).",
+      "label": "The constraint-satisfaction family\u0027s curation \u2014 DONE (2026-12-05; the owner\u0027s architectural-stabilization round; no timed code changes).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 8760
     },
     {
       "id": "P2.60",
-      "label": "The prefix-and-suffix-indexing family\u0027s curation \u2014 DONE (2026-12-05; the owner\u0027s\r\n  architectural-stabilization round; no timed code changes).",
+      "label": "The prefix-and-suffix-indexing family\u0027s curation \u2014 DONE (2026-12-05; the owner\u0027s architectural-stabilization round; no timed code changes).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 8787
     },
     {
       "id": "P2.61",
-      "label": "The adversarial-search family\u0027s curation \u2014 DONE (2026-12-05; the owner\u0027s\r\n  architectural-stabilization round; no timed code changes).",
+      "label": "The adversarial-search family\u0027s curation \u2014 DONE (2026-12-05; the owner\u0027s architectural-stabilization round; no timed code changes).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 8815
     },
     {
       "id": "P2.62",
-      "label": "The state-space-optimization family\u0027s curation \u2014 DONE (2026-12-05; the owner\u0027s\r\n  architectural-stabilization round; no timed code changes).",
+      "label": "The state-space-optimization family\u0027s curation \u2014 DONE (2026-12-05; the owner\u0027s architectural-stabilization round; no timed code changes).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 8843
     },
     {
       "id": "P2.63",
-      "label": "The concept graph\u0027s alternative and composition relationships \u2014 DONE (2026-12-05; the\r\n  owner\u0027s architectural-stabilization round; no timed code changes).",
+      "label": "The concept graph\u0027s alternative and composition relationships \u2014 DONE (2026-12-05; the owner\u0027s architectural-stabilization round; no timed code changes).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 8872
     },
     {
       "id": "P2.64",
-      "label": "The implementations a concept page names \u2014 DONE (2026-12-05; the owner\u0027s\r\n  architectural-stabilization round; no timed code changes).",
+      "label": "The implementations a concept page names \u2014 DONE (2026-12-05; the owner\u0027s architectural-stabilization round; no timed code changes).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 8901
     },
     {
       "id": "P2.65",
-      "label": "The Pareto frontier, the candidate-dominance family\u0027s partial-order member \u2014 DONE\r\n  (2026-12-05; the owner\u0027s architectural-stabilization round; no timed code changes).",
+      "label": "The Pareto frontier, the candidate-dominance family\u0027s partial-order member \u2014 DONE (2026-12-05; the owner\u0027s architectural-stabilization round; no timed code changes).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 8934
     },
     {
       "id": "P2.66",
-      "label": "Tabulation, the recurrence\u0027s explicit evaluation order \u2014 DONE (2026-12-05; the owner\u0027s\r\n  architectural-stabilization round; no timed code changes).",
+      "label": "Tabulation, the recurrence\u0027s explicit evaluation order \u2014 DONE (2026-12-05; the owner\u0027s architectural-stabilization round; no timed code changes).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 8966
     },
     {
       "id": "P2.67",
-      "label": "The most-recently-used eviction policy \u2014 DONE (2026-12-05; the owner\u0027s\r\n  architectural-stabilization round; no timed code changes).",
+      "label": "The most-recently-used eviction policy \u2014 DONE (2026-12-05; the owner\u0027s architectural-stabilization round; no timed code changes).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 9002
     },
     {
       "id": "P2.68",
-      "label": "The idle-expiration cache \u2014 DONE (2026-12-05; the owner\u0027s architectural-stabilization\r\n  round; no timed code changes).",
+      "label": "The idle-expiration cache \u2014 DONE (2026-12-05; the owner\u0027s architectural-stabilization round; no timed code changes).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 9028
     },
     {
       "id": "P2.69",
-      "label": "The problem index, the bidirectional index\u0027s other side \u2014 DONE (2026-12-05; the owner\u0027s\r\n  architectural-stabilization round; no timed code changes).",
+      "label": "The problem index, the bidirectional index\u0027s other side \u2014 DONE (2026-12-05; the owner\u0027s architectural-stabilization round; no timed code changes).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 9059
     },
     {
       "id": "P2.70",
-      "label": "Branch and bound, the exploration table\u0027s pruning family \u2014 DONE (2026-12-05; the owner\u0027s\r\n  architectural-stabilization round; no timed code changes).",
+      "label": "Branch and bound, the exploration table\u0027s pruning family \u2014 DONE (2026-12-05; the owner\u0027s architectural-stabilization round; no timed code changes).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 9089
     },
     {
       "id": "P2.71",
-      "label": "The bounded optimization concept\u0027s curation \u2014 DONE (2026-12-05; the owner\u0027s\r\n  architectural-stabilization round; no timed code changes).",
+      "label": "The bounded optimization concept\u0027s curation \u2014 DONE (2026-12-05; the owner\u0027s architectural-stabilization round; no timed code changes).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 9119
     },
     {
       "id": "P2.72",
-      "label": "Rolling tabulation, the recurrence\u0027s windowed storage \u2014 DONE (2026-12-05; the owner\u0027s\r\n  architectural-stabilization round; no timed code changes).",
+      "label": "Rolling tabulation, the recurrence\u0027s windowed storage \u2014 DONE (2026-12-05; the owner\u0027s architectural-stabilization round; no timed code changes).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 9148
     },
     {
       "id": "P2.73",
-      "label": "Differential proofs for the round\u0027s new engines \u2014 DONE (2026-12-05; the owner\u0027s\r\n  architectural-stabilization round; tests only, no timed code changes).",
+      "label": "Differential proofs for the round\u0027s new engines \u2014 DONE (2026-12-05; the owner\u0027s architectural-stabilization round; tests only, no timed code changes).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 9180
     },
     {
       "id": "P2.74",
-      "label": "The sliding-window sweeps, the boundary-maintenance family\u0027s window \u2014 DONE (2026-12-05;\r\n  the owner\u0027s architectural-stabilization round; no timed code changes).",
+      "label": "The sliding-window sweeps, the boundary-maintenance family\u0027s window \u2014 DONE (2026-12-05; the owner\u0027s architectural-stabilization round; no timed code changes).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 9206
     },
     {
       "id": "P2.75",
-      "label": "The sliding-window concept\u0027s curation \u2014 DONE (2026-12-05; the owner\u0027s\r\n  architectural-stabilization round; no timed code changes).",
+      "label": "The sliding-window concept\u0027s curation \u2014 DONE (2026-12-05; the owner\u0027s architectural-stabilization round; no timed code changes).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 9236
     },
     {
       "id": "P2.76",
-      "label": "Navigation between the index\u0027s two directions \u2014 DONE (2026-12-05; the owner\u0027s\r\n  architectural-stabilization round; no timed code changes).",
+      "label": "Navigation between the index\u0027s two directions \u2014 DONE (2026-12-05; the owner\u0027s architectural-stabilization round; no timed code changes).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 9263
     },
     {
       "id": "P2.77",
-      "label": "Navigation from the README and study paths, and the index\u0027s shape in ARCHITECTURE \u2014 DONE\r\n  (2026-12-05; the owner\u0027s architectural-stabilization round; no timed code changes).",
+      "label": "Navigation from the README and study paths, and the index\u0027s shape in ARCHITECTURE \u2014 DONE (2026-12-05; the owner\u0027s architectural-stabilization round; no timed code changes).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 9290
     },
     {
       "id": "P2.78",
-      "label": "One timed-entry store behind the TTL and idle caches \u2014 DONE (2026-12-05; the owner\u0027s\r\n  architectural-stabilization round; internal refactor only).",
+      "label": "One timed-entry store behind the TTL and idle caches \u2014 DONE (2026-12-05; the owner\u0027s architectural-stabilization round; internal refactor only).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 9315
     },
     {
       "id": "P2.79",
-      "label": "Predecessors beside the distances, the exploration matrix\u0027s state row \u2014 DONE\r\n  (2026-12-05; the owner\u0027s architectural-stabilization round; the shared relaxation body gained a\r\n  nullable search-state field and one test per successful relaxation, so its timing classes are\r\n  pending below; P2.84 and P2.86 later split the overloads into \u0060ShortestPath.Dijkstra.cs\u0060 and\r\n  \u0060ShortestPath.AStar.cs\u0060 and added two more predecessor tests).",
+      "label": "Predecessors beside the distances, the exploration matrix\u0027s state row \u2014 DONE (2026-12-05; the owner\u0027s architectural-stabilization round; the shared relaxation body gained a nullable search-state field and one test per successful relaxation, so its timing classes are pending below; P2.84 and P2.86 later split the overloads into \u0060ShortestPath.Dijkstra.cs\u0060 and \u0060ShortestPath.AStar.cs\u0060 and added two more predecessor tests).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 9341
     },
     {
       "id": "P2.80",
-      "label": "Proposed applications, the index\u0027s fifth evidence class \u2014 DONE (2026-12-05; the owner\u0027s\r\n  architectural-stabilization round; no timed code changes).",
+      "label": "Proposed applications, the index\u0027s fifth evidence class \u2014 DONE (2026-12-05; the owner\u0027s architectural-stabilization round; no timed code changes).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 9413
     },
     {
       "id": "P2.81",
-      "label": "The three specialization pages\u0027 twelve authored sections \u2014 DONE (2026-12-05; the owner\u0027s\r\n  architectural-stabilization round; authored prose only).",
+      "label": "The three specialization pages\u0027 twelve authored sections \u2014 DONE (2026-12-05; the owner\u0027s architectural-stabilization round; authored prose only).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 9446
     },
     {
       "id": "P2.82",
-      "label": "A records pass over the round\u0027s items P2.65 to P2.81 \u2014 DONE (2026-12-05; the owner\u0027s\r\n  architectural-stabilization round; records only).",
+      "label": "A records pass over the round\u0027s items P2.65 to P2.81 \u2014 DONE (2026-12-05; the owner\u0027s architectural-stabilization round; records only).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 9475
     },
     {
       "id": "P2.83",
-      "label": "The study views\u0027 own index \u2014 DONE (2026-12-05; the owner\u0027s architectural-stabilization\r\n  round; no timed code changes).",
+      "label": "The study views\u0027 own index \u2014 DONE (2026-12-05; the owner\u0027s architectural-stabilization round; no timed code changes).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 9498
     },
     {
       "id": "P2.84",
-      "label": "The topology-shaped predecessor overloads \u2014 DONE (2026-12-05; the owner\u0027s\r\n  architectural-stabilization round; no timed code changes).",
+      "label": "The topology-shaped predecessor overloads \u2014 DONE (2026-12-05; the owner\u0027s architectural-stabilization round; no timed code changes).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 9523
     },
     {
       "id": "P2.85",
-      "label": "Explicit cleanup for the timed caches \u2014 DONE (2026-12-05; the owner\u0027s\r\n  architectural-stabilization round; no timed code changes).",
+      "label": "Explicit cleanup for the timed caches \u2014 DONE (2026-12-05; the owner\u0027s architectural-stabilization round; no timed code changes).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 9548
     },
     {
       "id": "P2.87",
-      "label": "The DP family\u0027s equivalence as one law \u2014 DONE (2026-12-05; the owner\u0027s\r\n  architectural-stabilization round; tests only).",
+      "label": "The DP family\u0027s equivalence as one law \u2014 DONE (2026-12-05; the owner\u0027s architectural-stabilization round; tests only).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 9602
     },
     {
       "id": "P2.88",
-      "label": "The round\u0027s files through the changed-file lint gate \u2014 DONE (2026-12-05; the owner\u0027s\r\n  architectural-stabilization round; conformance fixes, no behaviour changes).",
+      "label": "The round\u0027s files through the changed-file lint gate \u2014 DONE (2026-12-05; the owner\u0027s architectural-stabilization round; conformance fixes, no behaviour changes).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 9624
     },
     {
       "id": "P2.89",
-      "label": "The Learning project through the changed-file lint gate \u2014 DONE (2026-12-05; the owner\u0027s\r\n  architectural-stabilization round; conformance fixes, no output change).",
+      "label": "The Learning project through the changed-file lint gate \u2014 DONE (2026-12-05; the owner\u0027s architectural-stabilization round; conformance fixes, no output change).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 9658
     },
     {
       "id": "P2.90",
-      "label": "The round\u0027s tests through the changed-file lint gate \u2014 DONE (2026-12-05; the owner\u0027s\r\n  architectural-stabilization round; conformance fixes in tests only).",
+      "label": "The round\u0027s tests through the changed-file lint gate \u2014 DONE (2026-12-05; the owner\u0027s architectural-stabilization round; conformance fixes in tests only).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 9682
     },
     {
       "id": "P2.91",
-      "label": "The round\u0027s acceptance state, measured \u2014 DONE (2026-12-05; the owner\u0027s\r\n  architectural-stabilization round; verification and records only).",
+      "label": "The round\u0027s acceptance state, measured \u2014 DONE (2026-12-05; the owner\u0027s architectural-stabilization round; verification and records only).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 9711
     },
     {
       "id": "P2.92",
-      "label": "The five oversized test classes split by responsibility \u2014 DONE (2026-12-05; the owner\u0027s\r\n  architectural-stabilization round; test organization only).",
+      "label": "The five oversized test classes split by responsibility \u2014 DONE (2026-12-05; the owner\u0027s architectural-stabilization round; test organization only).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 9739
     },
     {
       "id": "P2.93",
-      "label": "The index\u0027s own integrity checks \u2014 DONE (2026-12-05; the owner\u0027s\r\n  architectural-stabilization round; tests only).",
+      "label": "The index\u0027s own integrity checks \u2014 DONE (2026-12-05; the owner\u0027s architectural-stabilization round; tests only).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 9765
     },
     {
       "id": "P2.94",
-      "label": "The study paths reach the generated problem pages \u2014 DONE (2026-12-05; the owner\u0027s\r\n  architectural-stabilization round; no timed code changes).",
+      "label": "The study paths reach the generated problem pages \u2014 DONE (2026-12-05; the owner\u0027s architectural-stabilization round; no timed code changes).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 9789
     },
     {
       "id": "P2.95",
-      "label": "The concept graph\u0027s own links, and the proposed problems\u0027 \u2014 DONE (2026-12-05; the owner\u0027s\r\n  architectural-stabilization round; no timed code changes).",
+      "label": "The concept graph\u0027s own links, and the proposed problems\u0027 \u2014 DONE (2026-12-05; the owner\u0027s architectural-stabilization round; no timed code changes).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 9813
     },
     {
       "id": "P2.96",
-      "label": "The frontier and predecessor axes composed \u2014 DONE (2026-12-05; the owner\u0027s\r\n  architectural-stabilization round; no timed code changes).",
+      "label": "The frontier and predecessor axes composed \u2014 DONE (2026-12-05; the owner\u0027s architectural-stabilization round; no timed code changes).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 10257
     },
     {
       "id": "P2.97",
-      "label": "The combined search setting, within the parameter limit \u2014 DONE (2026-12-05; the owner\u0027s\r\n  architectural-stabilization round; API shape only).",
+      "label": "The combined search setting, within the parameter limit \u2014 DONE (2026-12-05; the owner\u0027s architectural-stabilization round; API shape only).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 10283
     },
     {
       "id": "P2.98",
-      "label": "The topology shape\u0027s frontier, and the overload files split by shape \u2014 DONE (2026-12-05;\r\n  the owner\u0027s architectural-stabilization round; no timed code changes).",
+      "label": "The topology shape\u0027s frontier, and the overload files split by shape \u2014 DONE (2026-12-05; the owner\u0027s architectural-stabilization round; no timed code changes).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 10310
     },
     {
       "id": "P2.99",
-      "label": "The blind key reaches the generated problem page, the blind list does not \u2014 DONE\r\n  (2026-12-05; the owner\u0027s architectural-stabilization round; no timed code changes).",
+      "label": "The blind key reaches the generated problem page, the blind list does not \u2014 DONE (2026-12-05; the owner\u0027s architectural-stabilization round; no timed code changes).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 10339
     },
     {
       "id": "P2.100",
-      "label": "The configurable frontier for branch and bound \u2014 DONE (2026-12-05; the owner\u0027s\r\n  architectural-stabilization round; no timed code changes).",
+      "label": "The configurable frontier for branch and bound \u2014 DONE (2026-12-05; the owner\u0027s architectural-stabilization round; no timed code changes).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 10365
     },
     {
       "id": "P2.101",
-      "label": "The concept index\u0027s front door links each family\u0027s study path \u2014 DONE (2026-12-05; the\r\n  owner\u0027s architectural-stabilization round; no timed code changes).",
+      "label": "The concept index\u0027s front door links each family\u0027s study path \u2014 DONE (2026-12-05; the owner\u0027s architectural-stabilization round; no timed code changes).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 10390
     },
     {
       "id": "P2.102",
-      "label": "The problem index\u0027s entries link their pages \u2014 DONE (2026-12-05; the owner\u0027s\r\n  architectural-stabilization round; no timed code changes).",
+      "label": "The problem index\u0027s entries link their pages \u2014 DONE (2026-12-05; the owner\u0027s architectural-stabilization round; no timed code changes).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 10410
     },
     {
       "id": "P2.103",
-      "label": "Walking a recorded predecessor map into its path \u2014 DONE (2026-12-05; the owner\u0027s\r\n  architectural-stabilization round; no timed code changes).",
+      "label": "Walking a recorded predecessor map into its path \u2014 DONE (2026-12-05; the owner\u0027s architectural-stabilization round; no timed code changes).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 10430
     },
     {
       "id": "P2.104",
-      "label": "The shortest-path documentation catches up with its surface \u2014 DONE (2026-12-05; the\r\n  owner\u0027s architectural-stabilization round; comments and one concept page only).",
+      "label": "The shortest-path documentation catches up with its surface \u2014 DONE (2026-12-05; the owner\u0027s architectural-stabilization round; comments and one concept page only).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 10455
     },
     {
       "id": "P2.105",
-      "label": "The concept README names families by their titles \u2014 DONE (2026-12-05; the owner\u0027s\r\n  architectural-stabilization round; no timed code changes).",
+      "label": "The concept README names families by their titles \u2014 DONE (2026-12-05; the owner\u0027s architectural-stabilization round; no timed code changes).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 10476
     },
     {
       "id": "P2.106",
-      "label": "The acceptance state re-measured at a5381b606 \u2014 DONE (2026-12-05; the owner\u0027s\r\n  architectural-stabilization round; verification and records only).",
+      "label": "The acceptance state re-measured at a5381b606 \u2014 DONE (2026-12-05; the owner\u0027s architectural-stabilization round; verification and records only).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 10495
     },
     {
       "id": "P2.107",
-      "label": "The constraint rule and its strategies in the index \u2014 DONE (2026-12-05; the owner\u0027s\r\n  architectural-stabilization round; no timed code changes).",
+      "label": "The constraint rule and its strategies in the index \u2014 DONE (2026-12-05; the owner\u0027s architectural-stabilization round; no timed code changes).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 10522
     },
     {
       "id": "P2.108",
-      "label": "The algebraic law and its witnesses in the index \u2014 DONE (2026-12-05; the owner\u0027s\r\n  architectural-stabilization round; no timed code changes).",
+      "label": "The algebraic law and its witnesses in the index \u2014 DONE (2026-12-05; the owner\u0027s architectural-stabilization round; no timed code changes).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 10551
     },
     {
       "id": "P2.109",
-      "label": "The concept-level requirement, and the aggregation\u0027s law \u2014 DONE (2026-12-05; the\r\n  owner\u0027s architectural-stabilization round; no timed code changes).",
+      "label": "The concept-level requirement, and the aggregation\u0027s law \u2014 DONE (2026-12-05; the owner\u0027s architectural-stabilization round; no timed code changes).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 10577
     },
     {
       "id": "P2.110",
-      "label": "The guided key\u0027s concepts, linked \u2014 DONE (2026-12-05; the owner\u0027s\r\n  architectural-stabilization round; no timed code changes).",
+      "label": "The guided key\u0027s concepts, linked \u2014 DONE (2026-12-05; the owner\u0027s architectural-stabilization round; no timed code changes).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 10600
     },
     {
       "id": "P2.111",
-      "label": "The study path\u0027s practice \u2014 DONE (2026-12-05; the owner\u0027s\r\n  architectural-stabilization round; no timed code changes).",
+      "label": "The study path\u0027s practice \u2014 DONE (2026-12-05; the owner\u0027s architectural-stabilization round; no timed code changes).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 10621
     },
     {
       "id": "P2.112",
-      "label": "The concept graph on one page \u2014 DONE (2026-12-05; the owner\u0027s\r\n  architectural-stabilization round; no timed code changes).",
+      "label": "The concept graph on one page \u2014 DONE (2026-12-05; the owner\u0027s architectural-stabilization round; no timed code changes).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 10642
     },
     {
       "id": "P2.113",
-      "label": "The problem index names what its problems take \u2014 DONE (2026-12-05; the\r\n  owner\u0027s architectural-stabilization round; no timed code changes).",
+      "label": "The problem index names what its problems take \u2014 DONE (2026-12-05; the owner\u0027s architectural-stabilization round; no timed code changes).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 10665
     },
     {
       "id": "P2.114",
-      "label": "The equivalence the index names but never stated \u2014 DONE (2026-12-05; the\r\n  owner\u0027s architectural-stabilization round; no timed code changes).",
+      "label": "The equivalence the index names but never stated \u2014 DONE (2026-12-05; the owner\u0027s architectural-stabilization round; no timed code changes).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 10687
     },
     {
       "id": "P2.115",
-      "label": "The answer search\u0027s stated refinement \u2014 DONE (2026-12-05; the owner\u0027s\r\n  architectural-stabilization round; no timed code changes).",
+      "label": "The answer search\u0027s stated refinement \u2014 DONE (2026-12-05; the owner\u0027s architectural-stabilization round; no timed code changes).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 10711
     },
     {
       "id": "P2.116",
-      "label": "The practice summary reaches what it summarizes \u2014 DONE (2026-12-05; the\r\n  owner\u0027s architectural-stabilization round; no timed code changes).",
+      "label": "The practice summary reaches what it summarizes \u2014 DONE (2026-12-05; the owner\u0027s architectural-stabilization round; no timed code changes).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 10736
     },
     {
       "id": "P2.117",
-      "label": "Every concept page is complete and reaches the whole graph \u2014 DONE (2026-12-05;\r\n  the owner\u0027s architectural-stabilization round; no timed code changes).",
+      "label": "Every concept page is complete and reaches the whole graph \u2014 DONE (2026-12-05; the owner\u0027s architectural-stabilization round; no timed code changes).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 10756
     },
     {
       "id": "P2.118",
-      "label": "The concept index reads in the studied order \u2014 DONE (2026-12-05; the\r\n  owner\u0027s architectural-stabilization round; no timed code changes).",
+      "label": "The concept index reads in the studied order \u2014 DONE (2026-12-05; the owner\u0027s architectural-stabilization round; no timed code changes).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 10777
     },
     {
       "id": "P2.119",
-      "label": "The guided key\u0027s family reaches its path \u2014 DONE (2026-12-05; the\r\n  owner\u0027s architectural-stabilization round; no timed code changes).",
+      "label": "The guided key\u0027s family reaches its path \u2014 DONE (2026-12-05; the owner\u0027s architectural-stabilization round; no timed code changes).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 10796
     },
     {
       "id": "P2.120",
-      "label": "The front door reaches every generated view \u2014 DONE (2026-12-05; the\r\n  owner\u0027s architectural-stabilization round; no timed code changes).",
+      "label": "The front door reaches every generated view \u2014 DONE (2026-12-05; the owner\u0027s architectural-stabilization round; no timed code changes).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 10817
     },
     {
       "id": "P2.121",
-      "label": "The binary-tree fold names what realizes it \u2014 DONE (2026-12-05; the\r\n  owner\u0027s architectural-stabilization round; no timed code changes).",
+      "label": "The binary-tree fold names what realizes it \u2014 DONE (2026-12-05; the owner\u0027s architectural-stabilization round; no timed code changes).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 10841
     },
     {
       "id": "P2.122",
-      "label": "The architecture states the views it now generates \u2014 DONE (2026-12-05; the\r\n  owner\u0027s architectural-stabilization round; no timed code changes).",
+      "label": "The architecture states the views it now generates \u2014 DONE (2026-12-05; the owner\u0027s architectural-stabilization round; no timed code changes).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 10862
     },
     {
       "id": "P2.123",
-      "label": "Dynamic programming states its dependency-DAG composition \u2014 DONE (2026-12-05;\r\n  the owner\u0027s architectural-stabilization round; no timed code changes).",
+      "label": "Dynamic programming states its dependency-DAG composition \u2014 DONE (2026-12-05; the owner\u0027s architectural-stabilization round; no timed code changes).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 10883
     },
     {
       "id": "P2.124",
-      "label": "Every concept names its families \u2014 DONE (2026-12-05; the owner\u0027s\r\n  architectural-stabilization round; no timed code changes).",
+      "label": "Every concept names its families \u2014 DONE (2026-12-05; the owner\u0027s architectural-stabilization round; no timed code changes).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 10905
     },
     {
       "id": "P2.125",
-      "label": "The specialization-study mode has its index \u2014 DONE (2026-12-05; the\r\n  owner\u0027s architectural-stabilization round; no timed code changes).",
+      "label": "The specialization-study mode has its index \u2014 DONE (2026-12-05; the owner\u0027s architectural-stabilization round; no timed code changes).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 10927
     },
     {
       "id": "P2.126",
-      "label": "The specialization index states what it pairs, and the records keep their headings \u2014 DONE\r\n  (2026-12-05; the owner\u0027s architectural-stabilization round; no timed code changes).",
+      "label": "The specialization index states what it pairs, and the records keep their headings \u2014 DONE (2026-12-05; the owner\u0027s architectural-stabilization round; no timed code changes).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 10950
     },
     {
       "id": "P2.127",
-      "label": "Propose the canonical applications the slice left out \u2014 DONE (2026-12-05; the\r\n  owner\u0027s architectural-stabilization round; no timed code changes).",
+      "label": "Propose the canonical applications the slice left out \u2014 DONE (2026-12-05; the owner\u0027s architectural-stabilization round; no timed code changes).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 10971
     },
     {
       "id": "P2.128",
-      "label": "The problem index names the proposed applications \u2014 DONE (2026-12-05; the\r\n  owner\u0027s architectural-stabilization round; no timed code changes).",
+      "label": "The problem index names the proposed applications \u2014 DONE (2026-12-05; the owner\u0027s architectural-stabilization round; no timed code changes).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 10993
     },
     {
       "id": "P2.129",
-      "label": "Propose the weighted-search questions \u2014 DONE (2026-12-05; the owner\u0027s\r\n  architectural-stabilization round; no timed code changes).",
+      "label": "Propose the weighted-search questions \u2014 DONE (2026-12-05; the owner\u0027s architectural-stabilization round; no timed code changes).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 11014
     },
     {
       "id": "P2.130",
-      "label": "Propose the canonical combinations and DP questions \u2014 DONE (2026-12-05; the\r\n  owner\u0027s architectural-stabilization round; no timed code changes).",
+      "label": "Propose the canonical combinations and DP questions \u2014 DONE (2026-12-05; the owner\u0027s architectural-stabilization round; no timed code changes).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 11033
     },
     {
       "id": "P2.131",
-      "label": "Withdraw the proposed applications the code already implements \u2014 DONE (corrective;\r\n  2026-12-05; the owner\u0027s architectural-stabilization round; no timed code changes).",
+      "label": "Withdraw the proposed applications the code already implements \u2014 DONE (corrective; 2026-12-05; the owner\u0027s architectural-stabilization round; no timed code changes).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 11054
     },
     {
       "id": "P2.132",
-      "label": "Curated implementations state their derived reach \u2014 DONE (2026-12-05; the\r\n  owner\u0027s architectural-stabilization round; no timed code changes).",
+      "label": "Curated implementations state their derived reach \u2014 DONE (2026-12-05; the owner\u0027s architectural-stabilization round; no timed code changes).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 11080
     },
     {
       "id": "P2.133",
-      "label": "The implementation evidence is explained where it is shown \u2014 DONE (2026-12-05; the\r\n  owner\u0027s architectural-stabilization round; no timed code changes).",
+      "label": "The implementation evidence is explained where it is shown \u2014 DONE (2026-12-05; the owner\u0027s architectural-stabilization round; no timed code changes).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 11106
     },
     {
       "id": "P2.134",
-      "label": "Every index page reaches the front door \u2014 DONE (2026-12-05; the owner\u0027s\r\n  architectural-stabilization round; no timed code changes).",
+      "label": "Every index page reaches the front door \u2014 DONE (2026-12-05; the owner\u0027s architectural-stabilization round; no timed code changes).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 11129
     },
     {
       "id": "P2.135",
-      "label": "The lower bound states its refinement beside its equivalence \u2014 DONE (2026-12-05; the\r\n  owner\u0027s architectural-stabilization round; no timed code changes).",
+      "label": "The lower bound states its refinement beside its equivalence \u2014 DONE (2026-12-05; the owner\u0027s architectural-stabilization round; no timed code changes).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 11148
     },
     {
       "id": "P2.136",
-      "label": "The shipped algebras are held to their laws \u2014 DONE (2026-12-05; the owner\u0027s\r\n  architectural-stabilization round; no timed code changes).",
+      "label": "The shipped algebras are held to their laws \u2014 DONE (2026-12-05; the owner\u0027s architectural-stabilization round; no timed code changes).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 11171
     },
     {
       "id": "P2.137",
-      "label": "The range actions are held to their laws \u2014 DONE (2026-12-05; the owner\u0027s\r\n  architectural-stabilization round; no timed code changes).",
+      "label": "The range actions are held to their laws \u2014 DONE (2026-12-05; the owner\u0027s architectural-stabilization round; no timed code changes).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 11193
     },
     {
       "id": "P2.138",
-      "label": "The law tests are load-bearing \u2014 mutation-proved \u2014 DONE (2026-12-05; the owner\u0027s\r\n  architectural-stabilization round; no timed code changes; proof only, with one test addition).",
+      "label": "The law tests are load-bearing \u2014 mutation-proved \u2014 DONE (2026-12-05; the owner\u0027s architectural-stabilization round; no timed code changes; proof only, with one test addition).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 11216
     },
     {
       "id": "P2.139",
-      "label": "The learning index\u0027s new guards are load-bearing \u2014 mutation-proved \u2014 DONE (2026-12-05;\r\n  the owner\u0027s architectural-stabilization round; no timed code changes; proof only).",
+      "label": "The learning index\u0027s new guards are load-bearing \u2014 mutation-proved \u2014 DONE (2026-12-05; the owner\u0027s architectural-stabilization round; no timed code changes; proof only).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 11239
     },
     {
       "id": "P2.140",
-      "label": "The product monoid and the min-max duality are held to their laws \u2014 DONE (2026-12-05;\r\n  the owner\u0027s architectural-stabilization round; no timed code changes).",
+      "label": "The product monoid and the min-max duality are held to their laws \u2014 DONE (2026-12-05; the owner\u0027s architectural-stabilization round; no timed code changes).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 11260
     },
     {
       "id": "P2.141",
-      "label": "The learning index re-measured against the review\u0027s list \u2014 DONE (2026-12-05; the\r\n  owner\u0027s architectural-stabilization round; measurement only, no code change).",
+      "label": "The learning index re-measured against the review\u0027s list \u2014 DONE (2026-12-05; the owner\u0027s architectural-stabilization round; measurement only, no code change).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 11280
     },
     {
       "id": "P2.142",
-      "label": "An empty practice list says so \u2014 DONE (2026-12-05; the owner\u0027s\r\n  architectural-stabilization round; no timed code changes).",
+      "label": "An empty practice list says so \u2014 DONE (2026-12-05; the owner\u0027s architectural-stabilization round; no timed code changes).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 11309
     },
     {
       "id": "P2.143",
-      "label": "The curated equivalence is proved on the code it names \u2014 DONE (2026-12-05; the\r\n  owner\u0027s architectural-stabilization round; no timed code changes).",
+      "label": "The curated equivalence is proved on the code it names \u2014 DONE (2026-12-05; the owner\u0027s architectural-stabilization round; no timed code changes).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 11329
     },
     {
       "id": "P2.144",
-      "label": "The permutation equivalences are held to the relation laws \u2014 DONE (2026-12-05; the\r\n  owner\u0027s architectural-stabilization round; no timed code changes).",
+      "label": "The permutation equivalences are held to the relation laws \u2014 DONE (2026-12-05; the owner\u0027s architectural-stabilization round; no timed code changes).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 11350
     },
     {
       "id": "P2.145",
-      "label": "The expiration caches agree with a model of their rules \u2014 DONE (2026-12-05; the\r\n  owner\u0027s architectural-stabilization round; no timed code changes).",
+      "label": "The expiration caches agree with a model of their rules \u2014 DONE (2026-12-05; the owner\u0027s architectural-stabilization round; no timed code changes).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 11371
     },
     {
       "id": "P2.146",
-      "label": "The expiring set agrees with a model of its rule \u2014 DONE (2026-12-05; the owner\u0027s\r\n  architectural-stabilization round; no timed code changes).",
+      "label": "The expiring set agrees with a model of its rule \u2014 DONE (2026-12-05; the owner\u0027s architectural-stabilization round; no timed code changes).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 11391
     },
     {
       "id": "P2.147",
-      "label": "The fast-path eviction caches agree with models of their rules \u2014 DONE (2026-12-05; the\r\n  owner\u0027s architectural-stabilization round; no timed code changes).",
+      "label": "The fast-path eviction caches agree with models of their rules \u2014 DONE (2026-12-05; the owner\u0027s architectural-stabilization round; no timed code changes).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 11411
     },
     {
       "id": "P2.148",
-      "label": "The arbitrary-deadline queue agrees with a model of its rule \u2014 DONE (2026-12-05; the\r\n  owner\u0027s architectural-stabilization round; no timed code changes).",
+      "label": "The arbitrary-deadline queue agrees with a model of its rule \u2014 DONE (2026-12-05; the owner\u0027s architectural-stabilization round; no timed code changes).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 11431
     },
     {
       "id": "P2.149",
-      "label": "The smallest-free allocator agrees with a model of its rule \u2014 DONE (2026-12-05; the\r\n  owner\u0027s architectural-stabilization round; no timed code changes).",
+      "label": "The smallest-free allocator agrees with a model of its rule \u2014 DONE (2026-12-05; the owner\u0027s architectural-stabilization round; no timed code changes).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 11450
     },
     {
       "id": "P2.150",
-      "label": "The leases agree with a model of their rule \u2014 DONE (2026-12-05; the owner\u0027s\r\n  architectural-stabilization round; no timed code changes).",
+      "label": "The leases agree with a model of their rule \u2014 DONE (2026-12-05; the owner\u0027s architectural-stabilization round; no timed code changes).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 11471
     },
     {
       "id": "P2.151",
-      "label": "The bucketed deadline queue agrees with the same model \u2014 DONE (2026-12-05; the\r\n  owner\u0027s architectural-stabilization round; no timed code changes).",
+      "label": "The bucketed deadline queue agrees with the same model \u2014 DONE (2026-12-05; the owner\u0027s architectural-stabilization round; no timed code changes).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 11491
     },
     {
       "id": "P2.152",
-      "label": "The contiguous strategies agree with models of their rules \u2014 DONE (2026-12-05; the\r\n  owner\u0027s architectural-stabilization round; no timed code changes).",
+      "label": "The contiguous strategies agree with models of their rules \u2014 DONE (2026-12-05; the owner\u0027s architectural-stabilization round; no timed code changes).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 11511
     },
     {
       "id": "P2.153",
-      "label": "The bounded allocator agrees with a model of its rule \u2014 DONE (2026-12-05; the owner\u0027s\r\n  architectural-stabilization round; no timed code changes).",
+      "label": "The bounded allocator agrees with a model of its rule \u2014 DONE (2026-12-05; the owner\u0027s architectural-stabilization round; no timed code changes).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 11534
     },
     {
       "id": "P2.154",
-      "label": "Every curated concept edge is stated on both of its pages \u2014 DONE (2026-12-05; the\r\n  owner\u0027s architectural-stabilization round; no timed code changes; guard and its mutation proof).",
+      "label": "Every curated concept edge is stated on both of its pages \u2014 DONE (2026-12-05; the owner\u0027s architectural-stabilization round; no timed code changes; guard and its mutation proof).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 11553
     },
     {
       "id": "P2.155",
-      "label": "Curated facts reach both views their readers use \u2014 DONE (2026-12-05; the owner\u0027s\r\n  architectural-stabilization round; no timed code changes; guards and one mutation proof).",
+      "label": "Curated facts reach both views their readers use \u2014 DONE (2026-12-05; the owner\u0027s architectural-stabilization round; no timed code changes; guards and one mutation proof).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 11571
     },
     {
       "id": "P2.156",
-      "label": "The dependency-evaluation engines agree with the plain recursion \u2014 DONE (2026-12-05; the\r\n  owner\u0027s architectural-stabilization round; no timed code changes).",
+      "label": "The dependency-evaluation engines agree with the plain recursion \u2014 DONE (2026-12-05; the owner\u0027s architectural-stabilization round; no timed code changes).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 11590
     },
     {
       "id": "P2.157",
-      "label": "The token bucket agrees with a model of its rule \u2014 DONE (2026-12-05; the owner\u0027s\r\n  architectural-stabilization round; no timed code changes).",
+      "label": "The token bucket agrees with a model of its rule \u2014 DONE (2026-12-05; the owner\u0027s architectural-stabilization round; no timed code changes).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 11613
     },
     {
       "id": "P2.158",
-      "label": "The merge sort is held to its postcondition and stability \u2014 DONE (2026-12-05; the\r\n  owner\u0027s architectural-stabilization round; no timed code changes).",
+      "label": "The merge sort is held to its postcondition and stability \u2014 DONE (2026-12-05; the owner\u0027s architectural-stabilization round; no timed code changes).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 11633
     },
     {
       "id": "P2.159",
-      "label": "The number-theory family is cross-checked on random inputs \u2014 DONE (2026-12-05; the\r\n  owner\u0027s architectural-stabilization round; no timed code changes).",
+      "label": "The number-theory family is cross-checked on random inputs \u2014 DONE (2026-12-05; the owner\u0027s architectural-stabilization round; no timed code changes).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 11651
     },
     {
       "id": "P2.160",
-      "label": "The string-matching routines are cross-checked on random texts \u2014 DONE (2026-12-05; the\r\n  owner\u0027s architectural-stabilization round; no timed code changes).",
+      "label": "The string-matching routines are cross-checked on random texts \u2014 DONE (2026-12-05; the owner\u0027s architectural-stabilization round; no timed code changes).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 11674
     },
     {
       "id": "P2.161",
-      "label": "Algorithm X agrees with the exhaustive rule on random problems \u2014 DONE (2026-12-05; the\r\n  owner\u0027s architectural-stabilization round; no timed code changes; one contract boundary\r\n  observed).",
+      "label": "Algorithm X agrees with the exhaustive rule on random problems \u2014 DONE (2026-12-05; the owner\u0027s architectural-stabilization round; no timed code changes; one contract boundary observed).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 11695
     },
     {
       "id": "P2.162",
-      "label": "The search\u0027s covers are a subset of the rule\u0027s \u2014 the boundary becomes a law \u2014 DONE\r\n  (2026-12-05; the owner\u0027s architectural-stabilization round; no timed code changes).",
+      "label": "The search\u0027s covers are a subset of the rule\u0027s \u2014 the boundary becomes a law \u2014 DONE (2026-12-05; the owner\u0027s architectural-stabilization round; no timed code changes).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 11723
     },
     {
       "id": "P2.163",
-      "label": "The bipartite check agrees with an exhaustive colouring \u2014 DONE (2026-12-05; the owner\u0027s\r\n  architectural-stabilization round; no timed code changes).",
+      "label": "The bipartite check agrees with an exhaustive colouring \u2014 DONE (2026-12-05; the owner\u0027s architectural-stabilization round; no timed code changes).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 11743
     },
     {
       "id": "P2.164",
-      "label": "Both retrograde solvers agree with a fixed-point model \u2014 DONE (2026-12-05; the owner\u0027s\r\n  architectural-stabilization round; no timed code changes).",
+      "label": "Both retrograde solvers agree with a fixed-point model \u2014 DONE (2026-12-05; the owner\u0027s architectural-stabilization round; no timed code changes).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 11763
     },
     {
       "id": "P2.165",
-      "label": "The scoring engines agree with the game\u0027s plain definition \u2014 DONE (2026-12-05; the\r\n  owner\u0027s architectural-stabilization round; no timed code changes).",
+      "label": "The scoring engines agree with the game\u0027s plain definition \u2014 DONE (2026-12-05; the owner\u0027s architectural-stabilization round; no timed code changes).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 11785
     },
     {
       "id": "P2.166",
-      "label": "The Grundy numbers agree with the reverse-order mex \u2014 DONE (2026-12-05; the owner\u0027s\r\n  architectural-stabilization round; no timed code changes).",
+      "label": "The Grundy numbers agree with the reverse-order mex \u2014 DONE (2026-12-05; the owner\u0027s architectural-stabilization round; no timed code changes).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 11806
     },
     {
       "id": "P2.167",
-      "label": "The backtracking engine enumerates exactly the exhaustive solutions \u2014 DONE\r\n  (2026-12-05; the owner\u0027s architectural-stabilization round; no timed code changes).",
+      "label": "The backtracking engine enumerates exactly the exhaustive solutions \u2014 DONE (2026-12-05; the owner\u0027s architectural-stabilization round; no timed code changes).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 11827
     },
     {
       "id": "P2.168",
-      "label": "Two semantic questions from the hardening pass \u2014 OPEN (owner decision; written\r\n  2026-12-05; no code changes).",
+      "label": "Two semantic questions from the hardening pass \u2014 OPEN (owner decision; written 2026-12-05; no code changes).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 11849
     },
     {
       "id": "P3.1",
-      "label": "The neutral binary tree and its four derivations \u2014 DONE (2026-12-04, both passes; split\r\n  2026-12-04 into P3.1-W1 and P3.1-W2; runs first in phase 3).",
+      "label": "The neutral binary tree and its four derivations \u2014 DONE (2026-12-04, both passes; split 2026-12-04 into P3.1-W1 and P3.1-W2; runs first in phase 3).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 11916
     },
     {
       "id": "P3.1-W1",
-      "label": "The form, its universe and the adapters \u2014 DONE (2026-12-04, the owner\u0027s session, before phase 2\u0027s audit by the owner\u0027s exception in \u0022L12 loop decisions\u0022; first of P3.1\u0027s two\r\n  passes; runs first in phase 3; \u00600f9ee6207\u0060).",
+      "label": "The form, its universe and the adapters \u2014 DONE (2026-12-04, the owner\u0027s session, before phase 2\u0027s audit by the owner\u0027s exception in \u0022L12 loop decisions\u0022; first of P3.1\u0027s two passes; runs first in phase 3; \u00600f9ee6207\u0060).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 11940
     },
     {
       "id": "P3.1-W2",
-      "label": "The form\u0027s slot view and its three successor witnesses \u2014 DONE (2026-12-04, the owner\u0027s\r\n  session, by the owner\u0027s exception in \u0022L12 loop decisions\u0022; second of P3.1\u0027s two passes; D35 settled\r\n  as presence beside the read, and runs after P3.1-W1; \u006022f40f2af\u0060).",
+      "label": "The form\u0027s slot view and its three successor witnesses \u2014 DONE (2026-12-04, the owner\u0027s session, by the owner\u0027s exception in \u0022L12 loop decisions\u0022; second of P3.1\u0027s two passes; D35 settled as presence beside the read, and runs after P3.1-W1; \u006022f40f2af\u0060).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 12014
     },
     {
       "id": "P3.2",
-      "label": "The binary-tree tier and its laws \u2014 DONE (2026-12-04, the owner\u0027s session, by the owner\u0027s\r\n  exception in \u0022L12 loop decisions\u0022; runs after P3.1-W2; \u0060dbe8bc6af\u0060).",
+      "label": "The binary-tree tier and its laws \u2014 DONE (2026-12-04, the owner\u0027s session, by the owner\u0027s exception in \u0022L12 loop decisions\u0022; runs after P3.1-W2; \u0060dbe8bc6af\u0060).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 12064
     },
     {
       "id": "P3.3-W1",
-      "label": "The experiment arms \u2014 DONE (2026-12-04, both passes; split 2026-12-04 into P3.3-W1a and\r\n  P3.3-W1b, one benchmark class to a pass; P3.3\u0027s two arm passes, which run after P3.2).",
+      "label": "The experiment arms \u2014 DONE (2026-12-04, both passes; split 2026-12-04 into P3.3-W1a and P3.3-W1b, one benchmark class to a pass; P3.3\u0027s two arm passes, which run after P3.2).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 12157
     },
     {
       "id": "P3",
-      "label": "3-W1a The representation experiment \u2014 DONE (2026-12-04, the owner\u0027s session, by the owner\u0027s\r\n  exception in \u0022L12 loop decisions\u0022; first of P3.3-W1\u0027s two passes, runs after P3.2; \u0060d08da8c9\u0060).",
+      "label": "3-W1a The representation experiment \u2014 DONE (2026-12-04, the owner\u0027s session, by the owner\u0027s exception in \u0022L12 loop decisions\u0022; first of P3.3-W1\u0027s two passes, runs after P3.2; \u0060d08da8c9\u0060).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 12177
     },
     {
       "id": "P3",
-      "label": "3-W1b The fold-form experiment \u2014 DONE (2026-12-04, the owner\u0027s session, by the owner\u0027s\r\n  exception in \u0022L12 loop decisions\u0022; second of P3.3-W1\u0027s two passes, runs after P3.3-W1a;\r\n  \u0060dcb167ea\u0060).",
+      "label": "3-W1b The fold-form experiment \u2014 DONE (2026-12-04, the owner\u0027s session, by the owner\u0027s exception in \u0022L12 loop decisions\u0022; second of P3.3-W1\u0027s two passes, runs after P3.3-W1a; \u0060dcb167ea\u0060).",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 12228
     },
@@ -9322,25 +9322,25 @@
     },
     {
       "id": "P3.4",
-      "label": "The phase-3 measurement \u2014 SPECIFIED (2026-12-04; the phase\u0027s measurement pass, in two\r\n  sub-passes of one class each; runs after P3.3-W1b and before P3.3-W2; P3.4-2 recorded 2026-12-04,\r\n  P3.4-1 unmeasured). Deferred this round by the owner\u0027s 2026-12-04 directive (the phase-2\r\n  preamble): no BenchmarkDotNet run of any kind, so no sub-pass runs and no pass claims\r\n  \u0060measure-phase-3\u0060 until the owner reopens the round.",
+      "label": "The phase-3 measurement \u2014 SPECIFIED (2026-12-04; the phase\u0027s measurement pass, in two sub-passes of one class each; runs after P3.3-W1b and before P3.3-W2; P3.4-2 recorded 2026-12-04, P3.4-1 unmeasured). Deferred this round by the owner\u0027s 2026-12-04 directive (the phase-2 preamble): no BenchmarkDotNet run of any kind, so no sub-pass runs and no pass claims \u0060measure-phase-3\u0060 until the owner reopens the round.",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 12319
     },
     {
       "id": "P4.1",
-      "label": "The neutral tree case and the representation registry \u2014 SPECIFIED (2026-12-04; first of\r\n  phase 4\u0027s three passes). Deferred this round by the owner\u0027s 2026-12-04 directive (the phase-2\r\n  preamble): the LeetCode tiers are not corrected this round, so it stays specified and\r\n  unclaimed.",
+      "label": "The neutral tree case and the representation registry \u2014 SPECIFIED (2026-12-04; first of phase 4\u0027s three passes). Deferred this round by the owner\u0027s 2026-12-04 directive (the phase-2 preamble): the LeetCode tiers are not corrected this round, so it stays specified and unclaimed.",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 12597
     },
     {
       "id": "P4.2",
-      "label": "LC 104\u0027s four derivations and the direct solution \u2014 SPECIFIED (2026-12-04; second of\r\n  phase 4\u0027s three passes; runs after P4.1). Deferred this round by the owner\u0027s 2026-12-04\r\n  directive (the phase-2 preamble): the LeetCode tiers are not corrected this round, so it stays\r\n  specified and unclaimed.",
+      "label": "LC 104\u0027s four derivations and the direct solution \u2014 SPECIFIED (2026-12-04; second of phase 4\u0027s three passes; runs after P4.1). Deferred this round by the owner\u0027s 2026-12-04 directive (the phase-2 preamble): the LeetCode tiers are not corrected this round, so it stays specified and unclaimed.",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 12676
     },
     {
       "id": "P4.3",
-      "label": "The registration law and its proof \u2014 SPECIFIED (2026-12-04; third of phase 4\u0027s three\r\n  passes; runs after P4.2). Deferred this round by the owner\u0027s 2026-12-04 directive (the phase-2\r\n  preamble): the LeetCode tiers are not corrected this round, so it stays specified and\r\n  unclaimed.",
+      "label": "The registration law and its proof \u2014 SPECIFIED (2026-12-04; third of phase 4\u0027s three passes; runs after P4.2). Deferred this round by the owner\u0027s 2026-12-04 directive (the phase-2 preamble): the LeetCode tiers are not corrected this round, so it stays specified and unclaimed.",
       "path": "IMPROVEMENT-WORKLIST-HISTORY.md",
       "line": 12736
     }

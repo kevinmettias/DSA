@@ -42,6 +42,10 @@ internal static class ReferenceDocuments
     private static readonly Regex WorklistItem =
         new(@"^- \*\*(?<label>[^*]+)\*\*", RegexOptions.Multiline | RegexOptions.CultureInvariant);
 
+    // A label may run over two lines. Kept as it is, the line break would be the one of the checkout, and the same commit would
+    // give one index on Windows and another on Linux.
+    private static readonly Regex LineBreakInLabel = new(@"\s*\r?\n\s*", RegexOptions.CultureInvariant);
+
     private static readonly Regex WorklistItemId =
         new(@"^(?<id>[A-Z]+\d+(?:\.\d+)?[a-z]?(?:-W\d+)?)[.\s]", RegexOptions.CultureInvariant);
 
@@ -414,7 +418,7 @@ internal static class ReferenceDocuments
 
         foreach (Match match in WorklistItem.Matches(content))
         {
-            var label = match.Groups["label"].Value.Trim();
+            var label = LineBreakInLabel.Replace(match.Groups["label"].Value.Trim(), " ");
             var id = WorklistItemId.Match(label);
 
             if (!id.Success)
