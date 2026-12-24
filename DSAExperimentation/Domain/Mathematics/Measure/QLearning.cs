@@ -9,8 +9,6 @@ namespace DSAExperimentation.Domain.Mathematics.Measure;
 /// <summary>Learns the value of every action of a decision process from sampled transitions.</summary>
 public static class QLearning
 {
-    private const double UnitsInARandomWord = 4294967296.0;
-
     /// <summary>Updates the table along random state and action pairs.</summary>
     /// <param name="process">The process to sample.</param>
     /// <param name="samples">The number of transitions to sample.</param>
@@ -44,7 +42,7 @@ public static class QLearning
         return values;
     }
 
-    private static double Fraction(ref Pcg32 random) => random.NextUInt32() / UnitsInARandomWord;
+    private static double Fraction(ref Pcg32 random) => random.NextFraction();
 
     // The last state with any probability takes what rounding leaves over.
     private static int Next(double[] probabilities, double fraction)

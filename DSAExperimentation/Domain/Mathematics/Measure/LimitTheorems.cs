@@ -40,7 +40,7 @@ public static class LimitTheorems
 
         for (var index = 0; index < samples; index++)
         {
-            if (generator.NextUInt32() / (double)uint.MaxValue < probability)
+            if (generator.NextFraction() < probability)
             {
                 successes++;
             }
@@ -75,7 +75,7 @@ public static class LimitTheorems
             var successes = 0;
             for (var trial = 0; trial < trials; trial++)
             {
-                if (generator.NextUInt32() / (double)uint.MaxValue < probability)
+                if (generator.NextFraction() < probability)
                 {
                     successes++;
                 }

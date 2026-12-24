@@ -9,8 +9,6 @@ namespace DSAExperimentation.Algorithms.Search.LocalSearch;
 /// <summary>A search for a cheap state that goes uphill less and less often.</summary>
 public static class SimulatedAnnealing
 {
-    private const double UnitsInARandomWord = 4294967296.0;
-
     /// <summary>Walks from a state and returns the cheapest one met.</summary>
     /// <typeparam name="TState">The states, which the walk does not change.</typeparam>
     /// <param name="start">The first state.</param>
@@ -46,7 +44,7 @@ public static class SimulatedAnnealing
 
         return best;
 
-        double Fraction() => random.NextUInt32() / UnitsInARandomWord;
+        double Fraction() => random.NextFraction();
 
         int Below(int bound) => (int)(Fraction() * bound);
     }

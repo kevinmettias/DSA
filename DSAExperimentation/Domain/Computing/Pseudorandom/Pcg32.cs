@@ -5,6 +5,7 @@ namespace DSAExperimentation.Domain.Computing.Pseudorandom;
 public struct Pcg32
 {
     private const ulong Multiplier = 6364136223846793005UL;
+    private const double ValuesInAWord = 1.0 + uint.MaxValue;
 
     private ulong _state;
     private readonly ulong _increment;
@@ -37,4 +38,8 @@ public struct Pcg32
             return (shifted >> rotation) | (shifted << ((-rotation) & 31));
         }
     }
+
+    /// <summary>Advances the state and returns the next value as a fraction.</summary>
+    /// <returns>A multiple of 2 to the power -32, from 0 up to but not 1.</returns>
+    public double NextFraction() => NextUInt32() / ValuesInAWord;
 }

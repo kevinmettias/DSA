@@ -104,21 +104,20 @@ public static class FastFourierTransform
             }
         }
 
+        // Each root of one is worked out by itself. Made by multiplying the last by a step they would carry the rounding
+        // of all before them, and the error of the transform would grow with its length instead of with its logarithm.
+        Complex[] roots = [.. Enumerable.Range(0, length / 2).Select(index => Complex.FromPolarCoordinates(1, (inverse ? 2 : -2) * Math.PI * index / length))];
         for (var block = 2; block <= length; block <<= 1)
         {
-            var angle = (inverse ? 2 : -2) * Math.PI / block;
-            var twiddleStep = Complex.FromPolarCoordinates(1, angle);
+            var half = block / 2;
             for (var start = 0; start < length; start += block)
             {
-                var twiddle = Complex.One;
-                var half = block / 2;
                 for (var offset = 0; offset < half; offset++)
                 {
                     var even = values[start + offset];
-                    var odd = values[start + offset + half] * twiddle;
+                    var odd = values[start + offset + half] * roots[offset * (length / block)];
                     values[start + offset] = even + odd;
                     values[start + offset + half] = even - odd;
-                    twiddle *= twiddleStep;
                 }
             }
         }

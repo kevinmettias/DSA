@@ -47,7 +47,7 @@ public static class MetropolisHastings
         {
             var direction = (generator.NextUInt32() & 1) == 0 ? 1 : count - 1;
             var proposal = (state + direction) % count;
-            var uniform = generator.NextUInt32() / (double)uint.MaxValue;
+            var uniform = generator.NextFraction();
             if (uniform <= AcceptanceProbability(target[state], target[proposal]))
             {
                 state = proposal;
