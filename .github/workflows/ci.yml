@@ -2,6 +2,11 @@
 # architecture rules are tests, so this is also where they are enforced; warnings fail
 # the build through Directory.Build.props, and the SDK is the one global.json pins.
 #
+# The tests run in parts, each on a machine of its own, because together they need more
+# than twenty minutes on one. The filters of a project's parts must leave out no test:
+# each pair of them says the opposite about one name. The last part runs every test
+# project that no other part names, so a new project is tested without a change here.
+#
 # Nomos is not run here yet. The BenchmarkDotNet entry-point exemption it needs is still
 # uncommitted in nomos (IMPROVEMENT-WORKLIST.md, P6), so committed nomos would judge this
 # tree differently from the binary the gates were last run with.
@@ -24,6 +29,27 @@ jobs:
   build-and-test:
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - part: library
+            project: DSAExperimentation.Tests
+          - part: learning
+            project: DSAExperimentation.Learning.Tests
+          - part: solutions
+            project: DSAExperimentation.LeetCode.Solutions.Tests
+          - part: benchmark arms rebuilt
+            project: DSAExperimentation.Benchmarks.Tests
+            filter: FullyQualifiedName~BenchmarkArmsTests.Arms_RebuiltHarness
+          - part: benchmark arms otherwise
+            project: DSAExperimentation.Benchmarks.Tests
+            filter: FullyQualifiedName~BenchmarkArmsTests&FullyQualifiedName!~BenchmarkArmsTests.Arms_RebuiltHarness
+          - part: benchmarks
+            project: DSAExperimentation.Benchmarks.Tests
+            filter: FullyQualifiedName!~BenchmarkArmsTests
+          - part: every other project
+    name: ${{ matrix.part }}
 
     steps:
       - uses: actions/checkout@v7
@@ -39,4 +65,19 @@ jobs:
         run: dotnet build DSA.slnx --no-restore
 
       - name: Test
-        run: dotnet test DSA.slnx --no-build
+        if: matrix.project
+        env:
+          PROJECT: ${{ matrix.project }}
+          FILTER: ${{ matrix.filter }}
+        run: dotnet test "$PROJECT" --no-build ${FILTER:+--filter "$FILTER"}
+
+      - name: Test every project that no other part names
+        if: "!matrix.project"
+        run: |
+          failed=0
+          for project in *.Tests; do
+            if ! grep -qF "project: $project" .github/workflows/ci.yml; then
+              dotnet test "$project" --no-build || failed=1
+            fi
+          done
+          exit $failed
