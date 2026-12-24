@@ -2,60 +2,32 @@ using System.Text.RegularExpressions;
 
 namespace DSAExperimentation.Tests.Architecture;
 
-// Enforces ARCHITECTURE.md section 17.2's tier order, which is otherwise only a
-// convention the file tree implies: a tier reads only the tiers Readable names, and the
-// three peer tiers that read one another form no cycle of folders between them.
+// Enforces ARCHITECTURE.md section 17.2: the library's families - DataStructures, Algorithms,
+// Domain and Mechanisms - read one another, and their folders form no cycle across families. A
+// folder that reads itself back through another family has split one subject in two, and neither
+// half is the family the other reads.
 //
-// This is the guard a project-per-tier split would have bought from the compiler.
-// It is deliberately a test instead, for two reasons the split could not answer:
-// several designs depend on single-assembly encapsulation - the walk engines and
-// visit guards stay `internal` behind public entry points (see IVisitGuard's own
-// doc comment) - and one upward edge is
-// genuinely intended - IntervalSet composes BinarySearch rather than duplicating
-// its bisection loop, and PositionalDag composes TopologicalSort rather than
-// duplicating Kahn's peeling. A ProjectReference cannot say "this one edge, for this
-// reason"; the allow-list below can.
+// One read sits below as a named rule of its own, because the owner has not yet decided it: nothing
+// reads a mechanism. The matrix of permitted reads that preceded all this is in
+// ARCHITECTURE-HISTORY.md section 17.2.
+//
+// This is a test and not a project-per-family split for two reasons the split could not answer:
+// several designs depend on single-assembly encapsulation - the walk engines and visit guards stay
+// `internal` behind public entry points (see IVisitGuard's own doc comment) - and a project
+// reference would have to be cut and restored for each edge the families make.
 public sealed partial class LayeringTests
 {
-    // Lowest tier first, LeetCode last: the tier folders a framework file may sit in, and the tier
-    // names a reference can name. Mechanisms has no number of its own (section 17.6b), so the tier
-    // numbers code cites keep their meaning.
-    private static readonly string[] Tiers = ["DataStructures", "Algorithms", "Domain", "Mechanisms", "LeetCode"];
+    // The family folders a framework file may sit in, and the family names a reference can name.
+    // The LeetCode solutions are not among them: they are a project of their own, which the library
+    // cannot see, and LeetCodeSolutions_LiveInTheirOwnProject keeps them out of these folders.
+    private static readonly string[] Families = ["DataStructures", "Algorithms", "Domain", "Mechanisms"];
 
-    // The tiers each framework tier may read besides its own. DataStructures, Algorithms and
-    // Domain are peers (section 17.2), save that DataStructures still reads no algorithm beyond the
-    // edges AllowedInversions sanctions, and PeerTiers_FormNoCycleOfFoldersAcrossTiers keeps peers
-    // from reading one another in a loop. Mechanisms reads all three, and none of them reads it.
-    // No tier reads LeetCode.
-    private static readonly Dictionary<string, string[]> Readable = new()
-    {
-        ["DataStructures"] = ["Domain"],
-        ["Algorithms"] = ["DataStructures", "Domain"],
-        ["Domain"] = ["DataStructures", "Algorithms"],
-        ["Mechanisms"] = ["DataStructures", "Algorithms", "Domain"],
-    };
-
-    // Reads of a tier Readable withholds that are deliberate, each with the reason it is allowed.
-    // An entry names the file and the one namespace it may reach, so it sanctions that edge and no
-    // other: a second such reference from the same file still fails.
-    private static readonly Dictionary<AllowedInversion, string> AllowedInversions = new()
-    {
-        [new("DataStructures/Associative/Intervals/IntervalSet.cs", "DSAExperimentation.Algorithms.Sequences.Searching")] =
-            "IntervalSet keeps its intervals sorted and locates candidates with BinarySearch.LowerBound "
-            + "through a private IRandomAccessSequence view, rather than carrying a second bisection loop. "
-            + "Documented in the type's own doc comment.",
-        [new("DataStructures/Graphs/Dags/Positional/PositionalDag.cs", "DSAExperimentation.Algorithms.Graphs.TopologicalSort")] =
-            "PositionalDag proves its graph acyclic with TopologicalSort.TrySort, Kahn's peeling over the graph's "
-            + "successors, rather than carrying a second acyclicity check beside the library's. Documented in the "
-            + "type's own doc comment.",
-    };
-
-    // A name in a tier namespace, wherever code writes one: in a using directive of any kind, or
+    // A name in a family namespace, wherever code writes one: in a using directive of any kind, or
     // inline as a qualified name. The root qualifier is optional because inside any
     // DSAExperimentation namespace `Algorithms.Sequences.Searching.BinarySearch` resolves exactly as the
     // fully qualified name does, with no using at all.
     private static readonly Regex Reference = new(
-        $@"(?<![\w.])(?<qualifier>{RootNamespace}\.)?(?<tier>{string.Join('|', Tiers)})\b(?<rest>(?:\.\w+)*)");
+        $@"(?<![\w.])(?<qualifier>{RootNamespace}\.)?(?<family>{string.Join('|', Families)})\b(?<rest>(?:\.\w+)*)");
 
     // The two spellings of a global using: a directive in a source file, and a <Using> item in a
     // build file.
@@ -63,39 +35,52 @@ public sealed partial class LayeringTests
     private static readonly Regex UsingItem = new(@"<Using\b[^>]*\bInclude\s*=\s*""(?<name>[^""]*)""");
     private static readonly Regex XmlComment = new("<!--.*?-->", RegexOptions.Singleline);
 
-    // The one project laid out in tier folders. DSAExperimentation.LeetCode.Solutions is the top
-    // tier in a project of its own, so nothing it could reference sits above it - a row
-    // for it here could never fail, and the boundary it does have is the compiler's.
+    // The one project laid out in family folders. DSAExperimentation.LeetCode.Solutions is a project
+    // of its own, so nothing it could reference sits in the library beside it - a row for it here
+    // could never fail, and the boundary it does have is the compiler's.
     private const string FrameworkProject = "DSAExperimentation";
 
     private const string RootNamespace = "DSAExperimentation";
 
-    [Fact]
-    public void EveryFile_ReferencesOnlyTiersItsOwnMayRead()
-    {
-        var offences = Inversions();
-        var report = string.Join(Environment.NewLine, offences);
+    // The one read the families do not make, pending the owner's decision: nothing reads a
+    // mechanism. A mechanism composes any structure, algorithm or domain fact (section 17.6b), and
+    // nothing reads one back, so that opening this later deletes one rule and nothing else.
+    private const string ReadByNobody = "Mechanisms";
 
-        Assert.True(offences.Count == 0, report);
-    }
-
-    // DataStructures, Algorithms and Domain may read one another, which leaves a loop between them
-    // to rule out: a folder that reads itself back through another tier has split one subject
-    // across two tiers, and neither half is the peer the other may read.
+    // DataStructures, Algorithms, Domain and Mechanisms read one another, which leaves a loop
+    // between them to rule out: a folder that reads itself back through another family has split
+    // one subject across two families, and neither half is the family the other reads.
     [Fact]
-    public void PeerTiers_FormNoCycleOfFoldersAcrossTiers()
+    public void Families_FormNoCycleOfFolders()
     {
-        var cycles = FolderCycles.AcrossTiers(FolderReads()).ToList();
+        var cycles = FolderCycles.AcrossFamilies(FolderReads()).ToList();
         var report = string.Join(Environment.NewLine, cycles);
 
         Assert.True(cycles.Count == 0, report);
     }
 
-    // A global using puts its namespace in scope for every file in the project, so a file could
-    // read that tier with nothing in its own code to show it: a read neither the tier rule nor the
-    // cycle check could see. It may name no tier, and no allow-list entry can sanction one.
+    // The rule beside the cycle check, while the owner has it open: a mechanism applies a rule of
+    // its own whose effect the caller observes, and a structure, an algorithm or a domain fact that
+    // read one would carry that effect into a family whose types do not have it.
     [Fact]
-    public void GlobalUsings_NameNoTier()
+    public void NoFamily_ReadsAMechanism()
+    {
+        var offences = FamilyFiles()
+            .Where(file => file.Family != ReadByNobody)
+            .SelectMany(file => ReferencesIn(RepositoryFiles.CodeOf(File.ReadAllText(file.FullPath)))
+                .Where(reference => reference.Family == ReadByNobody)
+                .Select(reference =>
+                    $"{file.RelativePath}: {file.Family} references {reference.Target}, and nothing reads a mechanism (ARCHITECTURE.md section 17.2)."))
+            .ToList();
+
+        Assert.True(offences.Count == 0, string.Join(Environment.NewLine, offences));
+    }
+
+    // A global using puts its namespace in scope for every file in the project, so a file could
+    // read that family with nothing in its own code to show it: a read neither the cycle check nor
+    // the rule above could see.
+    [Fact]
+    public void GlobalUsings_NameNoFamily()
     {
         var offences = GlobalUsingLeaks().ToList();
         var report = string.Join(Environment.NewLine, offences);
@@ -103,42 +88,42 @@ public sealed partial class LayeringTests
         Assert.True(offences.Count == 0, report);
     }
 
-    // A sweep that found no tiered file would report no inversions while checking nothing.
+    // A sweep that found no family file would report nothing while checking nothing.
     [Fact]
-    public void TierSweep_OverTheFrameworkProject_FindsFilesInEveryLowerTier()
+    public void FamilySweep_OverTheFrameworkProject_FindsFilesInEveryFamily()
     {
         var root = RepositoryFiles.Root();
-        var tiersFound = RepositoryFiles.SourceFilesIn(Path.Combine(root, FrameworkProject))
-            .Select(file => TierOf(RepositoryFiles.PathFromRoot(root, file)))
+        var familiesFound = RepositoryFiles.SourceFilesIn(Path.Combine(root, FrameworkProject))
+            .Select(file => FamilyOf(RepositoryFiles.PathFromRoot(root, file)))
             .OfType<string>()
             .ToHashSet();
 
-        Assert.Equal(Tiers[..^1], Tiers.Where(tiersFound.Contains));
+        Assert.Equal(Families, Families.Where(familiesFound.Contains));
     }
 
-    // The framework project holds the tiers below LeetCode and nothing else. A file outside their
-    // folders - a loose file at the project root, a folder no tier names - would be judged by no
+    // The framework project holds the families below LeetCode and nothing else. A file outside their
+    // folders - a loose file at the project root, a folder no family names - would be judged by no
     // rule above, so it fails here instead.
     [Fact]
-    public void EveryFrameworkFile_SitsInATierFolder()
+    public void EveryFrameworkFile_SitsInAFamilyFolder()
     {
         var root = RepositoryFiles.Root();
-        var untiered = RepositoryFiles.SourceFilesIn(Path.Combine(root, FrameworkProject))
+        var unplaced = RepositoryFiles.SourceFilesIn(Path.Combine(root, FrameworkProject))
             .Select(file => RepositoryFiles.PathFromRoot(root, file))
-            .Where(relative => !Tiers[..^1].Contains(TierOf(relative)))
+            .Where(relative => !Families.Contains(FamilyOf(relative)))
             .ToList();
 
-        Assert.True(untiered.Count == 0, string.Join(Environment.NewLine, untiered));
+        Assert.True(unplaced.Count == 0, string.Join(Environment.NewLine, unplaced));
     }
 
-    // The scans above read a tier off the namespace a name is written in, so they hold only while
-    // every file declares its types inside its own tier. A type an Algorithms file declared in a
+    // The scans above read a family off the namespace a name is written in, so they hold only while
+    // every file declares its types inside its own family. A type an Algorithms file declared in a
     // DataStructures namespace, or in the root one, would reach DataStructures files under a name
     // no scan reads as Algorithms.
     [Fact]
-    public void DeclaredNamespaces_StayInsideTheTierOfTheirFile()
+    public void DeclaredNamespaces_StayInsideTheFamilyOfTheirFile()
     {
-        var offences = TieredFiles().SelectMany(NamespaceEscapesIn).ToList();
+        var offences = FamilyFiles().SelectMany(NamespaceEscapesIn).ToList();
         var report = string.Join(Environment.NewLine, offences);
 
         Assert.True(offences.Count == 0, report);
@@ -158,7 +143,7 @@ public sealed partial class LayeringTests
             "var at = Algorithms.Sequences.Searching.BinarySearch.LowerBound(keys, key);",
         };
 
-    public static TheoryData<string> LookalikesOfATierName =>
+    public static TheoryData<string> LookalikesOfAFamilyName =>
         new()
         {
             "// composes DSAExperimentation.Algorithms.Sequences.Searching.BinarySearch",
@@ -183,100 +168,54 @@ public sealed partial class LayeringTests
             { "Directory.Build.props", "<!-- <Using Include=\"DSAExperimentation.Algorithms.Sequences.Searching\" /> -->" },
         };
 
-    public static TheoryData<string, bool> TargetsToWhetherSearchingCoversThem =>
-        new()
-        {
-            { "DSAExperimentation.Algorithms.Sequences.Searching", true },
-            { "DSAExperimentation.Algorithms.Sequences.Searching.BinarySearch.LowerBound", true },
-            { "DSAExperimentation.Algorithms.SearchingTrees", false },
-            { "DSAExperimentation.Algorithms.Sequences.Sorting.MergeSort", false },
-        };
-
-    // Who may read whom, stated as cases: the peers each way and Mechanisms over them, then the
-    // reads the table withholds.
-    public static TheoryData<string, string> PermittedReadsByTier =>
-        new()
-        {
-            { "DataStructures", "Domain" },
-            { "Algorithms", "Domain" },
-            { "Domain", "DataStructures" },
-            { "Domain", "Algorithms" },
-            { "Mechanisms", "Domain" },
-        };
-
-    public static TheoryData<string, string> WithheldReadsByTier =>
-        new()
-        {
-            { "DataStructures", "Algorithms" },
-            { "Domain", "Mechanisms" },
-            { "Algorithms", "Mechanisms" },
-            { "Mechanisms", "LeetCode" },
-        };
-
     [Theory]
     [MemberData(nameof(SpellingsOfAnAlgorithmsReference))]
-    public void ReferencesIn_FindsAHigherTierHoweverItIsNamed(string source)
-        => Assert.Contains(ReferencesIn(RepositoryFiles.CodeOf(source)), reference => reference.Tier == "Algorithms");
+    public void ReferencesIn_FindsAFamilyHoweverItIsNamed(string source)
+        => Assert.Contains(ReferencesIn(RepositoryFiles.CodeOf(source)), reference => reference.Family == "Algorithms");
 
     [Theory]
-    [MemberData(nameof(LookalikesOfATierName))]
-    public void ReferencesIn_IgnoresWhatOnlyLooksLikeATierName(string source)
+    [MemberData(nameof(LookalikesOfAFamilyName))]
+    public void ReferencesIn_IgnoresWhatOnlyLooksLikeAFamilyName(string source)
         => Assert.Empty(ReferencesIn(RepositoryFiles.CodeOf(source)));
+
+    // NoFamily_ReadsAMechanism reports nothing today, so one case states what it would report.
+    [Fact]
+    public void ReferencesIn_FindsAReadOfAMechanism()
+        => Assert.Contains(
+            ReferencesIn(RepositoryFiles.CodeOf("var cache = new DSAExperimentation.Mechanisms.Caches.LruCache<int, int>(2);")),
+            reference => reference.Family == ReadByNobody);
 
     [Theory]
     [MemberData(nameof(GlobalUsingsByFile))]
     public void GlobalImportsIn_FindsAGlobalUsingInASourceOrBuildFile(string fileName, string text)
-        => Assert.Contains(GlobalImportsIn(fileName, text), reference => reference.Tier == "Algorithms");
+        => Assert.Contains(GlobalImportsIn(fileName, text), reference => reference.Family == "Algorithms");
 
     [Theory]
     [MemberData(nameof(ImportsThatAreNotGlobalByFile))]
     public void GlobalImportsIn_IgnoresWhatIsNotAGlobalUsing(string fileName, string text)
         => Assert.Empty(GlobalImportsIn(fileName, text));
 
-    // An entry covers its namespace and everything inside it, and stops at the namespace's own
-    // boundary: a sibling that merely shares its prefix is a different edge.
-    [Theory]
-    [MemberData(nameof(TargetsToWhetherSearchingCoversThem))]
-    public void AllowedInversion_CoversItsNamespaceAndNothingBesideIt(string target, bool covered)
-    {
-        var edge = new AllowedInversion("DataStructures/Associative/Intervals/IntervalSet.cs", "DSAExperimentation.Algorithms.Sequences.Searching");
-
-        Assert.Equal(covered, edge.Covers(new TierReference("Algorithms", target)));
-    }
-
-    [Theory]
-    [MemberData(nameof(PermittedReadsByTier))]
-    public void CanRead_LetsPeersAndMechanismsReadTheTier(string readerTier, string readTier)
-        => Assert.True(CanRead(readerTier, readTier));
-
-    [Theory]
-    [MemberData(nameof(WithheldReadsByTier))]
-    public void CanRead_WithholdsEveryReadTheTableLeavesOut(string readerTier, string readTier)
-        => Assert.False(CanRead(readerTier, readTier));
-
-    private static List<string> Inversions() => TieredFiles().SelectMany(InversionsIn).ToList();
-
-    // Every framework file under a tier folder, with the tier its location puts it in. A file
-    // outside them is EveryFrameworkFile_SitsInATierFolder's to report.
-    private static IEnumerable<TieredFile> TieredFiles()
+    // Every framework file under a family folder, with the family its location puts it in. A file
+    // outside them is EveryFrameworkFile_SitsInAFamilyFolder's to report.
+    private static IEnumerable<FamilyFile> FamilyFiles()
     {
         var root = RepositoryFiles.Root();
 
         foreach (var file in RepositoryFiles.SourceFilesIn(Path.Combine(root, FrameworkProject)))
         {
             var relative = RepositoryFiles.PathFromRoot(root, file);
-            var tier = TierOf(relative);
+            var family = FamilyOf(relative);
 
-            if (tier is not null)
+            if (family is not null)
             {
-                yield return new TieredFile(file, relative, tier);
+                yield return new FamilyFile(file, relative, family);
             }
         }
     }
 
-    // Every global using the framework project sees that names a tier: a directive in any of its
-    // files - tiered or not, since one at the project root reaches every tier just the same - or a
-    // <Using> item in a build file MSBuild may import into it.
+    // Every global using the framework project sees that names a family: a directive in any of its
+    // files - in a family folder or not, since one at the project root reaches every family just the
+    // same - or a <Using> item in a build file MSBuild may import into it.
     private static IEnumerable<string> GlobalUsingLeaks()
     {
         var root = RepositoryFiles.Root();
@@ -287,7 +226,7 @@ public sealed partial class LayeringTests
         return files.SelectMany(file => GlobalImportsIn(file, File.ReadAllText(file))
             .Select(reference =>
                 $"{Path.GetRelativePath(root, file).Replace(Path.DirectorySeparatorChar, '/')}: a global using of "
-                + $"{reference.Target} puts {reference.Tier} in scope for every file, with no code of theirs to show it."));
+                + $"{reference.Target} puts {reference.Family} in scope for every file, with no code of theirs to show it."));
     }
 
     // The framework project's own project file, which must exist, and whichever of the files
@@ -306,28 +245,7 @@ public sealed partial class LayeringTests
     }
 
     [Fact]
-    public void AllowedInversions_AreAllStillPresent()
-    {
-        // A stale entry would silently widen the rule; delete it once the edge is gone. The edge,
-        // not the file: a file that survives but no longer names the namespace is just as stale.
-        var root = RepositoryFiles.Root();
-
-        foreach (var edge in AllowedInversions.Keys)
-        {
-            var full = Path.Combine(root, FrameworkProject, edge.PathInProject.Replace('/', Path.DirectorySeparatorChar));
-
-            Assert.True(File.Exists(full), $"{edge.PathInProject} is allow-listed as a deliberate tier inversion but no longer exists.");
-
-            var references = ReferencesIn(RepositoryFiles.CodeOf(File.ReadAllText(full)));
-
-            Assert.True(
-                references.Any(edge.Covers),
-                $"{edge.PathInProject} is allow-listed as reaching up into {edge.Namespace}, but its code no longer names it.");
-        }
-    }
-
-    [Fact]
-    public void LeetCodeTier_LivesInItsOwnProject()
+    public void LeetCodeSolutions_LiveInTheirOwnProject()
     {
         // The one boundary that IS compiler-enforced: nothing in the framework
         // project may depend on a LeetCode solution, because it cannot see one.
@@ -339,12 +257,31 @@ public sealed partial class LayeringTests
             "LeetCode solutions belong in DSAExperimentation.LeetCode.Solutions, not the framework project.");
     }
 
-    // The tier folder a framework file's path names directly, or null when it names none.
-    private static string? TierOf(string relative)
+    // The boundary the families' freedom leaves alone: every name the library can write is its own.
+    // The rules above read a family off the namespace a name sits in, so anything the library took
+    // from outside itself - a package, or a project of this repository that does not reference the
+    // library back, which is the only direction MSBuild allows - would arrive under a name no rule
+    // reads. The nine projects that reference the library cannot be referenced back: a reference to
+    // the benchmarks is refused as a circular dependency (MSB4006), checked on 2026-12-24.
+    [Fact]
+    public void TheLibrary_DependsOnNoProjectOrPackage()
+    {
+        var outsideDependencies = BuildFilesOf(RepositoryFiles.Root())
+            .Select(file => (Name: Path.GetFileName(file), Text: File.ReadAllText(file)))
+            .SelectMany(file => new[] { "ProjectReference", "PackageReference" }
+                .Where(item => file.Text.Contains(item, StringComparison.Ordinal))
+                .Select(item => $"{file.Name} adds a {item} to the library, whose names no family rule reads."))
+            .ToList();
+
+        Assert.True(outsideDependencies.Count == 0, string.Join(Environment.NewLine, outsideDependencies));
+    }
+
+    // The family folder a framework file's path names directly, or null when it names none.
+    private static string? FamilyOf(string relative)
     {
         var segments = relative[(FrameworkProject.Length + 1)..].Split('/');
 
-        if (segments.Length <= 1 || !Tiers.Contains(segments[0]))
+        if (segments.Length <= 1 || !Families.Contains(segments[0]))
         {
             return null;
         }
@@ -352,31 +289,11 @@ public sealed partial class LayeringTests
         return segments[0];
     }
 
-    private static IEnumerable<string> InversionsIn(TieredFile file)
-    {
-        var pathInProject = TrimProject(file.RelativePath);
-        var code = RepositoryFiles.CodeOf(File.ReadAllText(file.FullPath));
-
-        foreach (var reference in ReferencesIn(code))
-        {
-            var sanctioned = AllowedInversions.Keys
-                .Any(edge => edge.PathInProject == pathInProject && edge.Covers(reference));
-
-            if (!CanRead(file.Tier, reference.Tier) && !sanctioned)
-            {
-                yield return $"{file.RelativePath}: {file.Tier} references {reference.Target}, in {reference.Tier}, which {file.Tier} may not read.";
-            }
-        }
-    }
-
-    private static bool CanRead(string readerTier, string readTier)
-        => readerTier == readTier || Readable[readerTier].Contains(readTier);
-
-    // Each folder's reads of another, off the same references the tier rule reads, each name turned
+    // Each folder's reads of another, off the same references the rules above read, each name turned
     // into a path inside the project.
     private static List<FolderGraph.FolderRead> FolderReads()
     {
-        var files = TieredFiles().ToList();
+        var files = FamilyFiles().ToList();
         var folders = files.Select(FolderOf).ToHashSet();
 
         return files
@@ -388,27 +305,27 @@ public sealed partial class LayeringTests
             .ToList();
     }
 
-    private static string FolderOf(TieredFile file)
+    private static string FolderOf(FamilyFile file)
     {
         var pathInProject = TrimProject(file.RelativePath);
 
         return pathInProject[..pathInProject.LastIndexOf('/')];
     }
 
-    // Every tier namespace the code names, each written out in full. An unqualified match counts
+    // Every family namespace the code names, each written out in full. An unqualified match counts
     // only once something is reached through it: a bare `Algorithms` is far likelier a property or
     // a local than a namespace.
-    private static IEnumerable<TierReference> ReferencesIn(string code)
+    private static IEnumerable<FamilyReference> ReferencesIn(string code)
         => Reference.Matches(code)
             .Where(match => match.Groups["qualifier"].Success || match.Groups["rest"].Length > 0)
-            .Select(match => new TierReference(
-                match.Groups["tier"].Value,
-                $"{RootNamespace}.{match.Groups["tier"].Value}{match.Groups["rest"].Value}"))
+            .Select(match => new FamilyReference(
+                match.Groups["family"].Value,
+                $"{RootNamespace}.{match.Groups["family"].Value}{match.Groups["rest"].Value}"))
             .Distinct();
 
-    // The tier namespaces a file imports for the whole project, read as C# from a source file and
+    // The family namespaces a file imports for the whole project, read as C# from a source file and
     // as MSBuild from anything else.
-    private static IEnumerable<TierReference> GlobalImportsIn(string fileName, string text)
+    private static IEnumerable<FamilyReference> GlobalImportsIn(string fileName, string text)
     {
         if (fileName.EndsWith(".cs", StringComparison.Ordinal))
         {
@@ -432,32 +349,22 @@ public sealed partial class LayeringTests
         return relative[(slash + 1)..];
     }
 
-    // The namespaces one file declares outside its tier, each stated as a finding.
-    private static IEnumerable<string> NamespaceEscapesIn(TieredFile file)
+    // The namespaces one file declares outside its family, each stated as a finding.
+    private static IEnumerable<string> NamespaceEscapesIn(FamilyFile file)
     {
         var code = RepositoryFiles.CodeOf(File.ReadAllText(file.FullPath));
-        var tierNamespace = $"{RootNamespace}.{file.Tier}";
+        var familyNamespace = $"{RootNamespace}.{file.Family}";
 
-        return NamespaceDeclarations.OutsideOf(tierNamespace, code)
-            .Select(name => $"{file.RelativePath}: declares {name}, outside {tierNamespace}.");
+        return NamespaceDeclarations.OutsideOf(familyNamespace, code)
+            .Select(name => $"{file.RelativePath}: declares {name}, outside {familyNamespace}.");
     }
 
-    // One source file under a tier project, named three ways: the absolute path to read, the
-    // root-relative path a finding states it by, and the tier its location puts it in. Three
+    // One source file under a family folder, named three ways: the absolute path to read, the
+    // root-relative path a finding states it by, and the family its location puts it in. Three
     // adjacent strings would let a call site transpose them and still compile.
-    public readonly record struct TieredFile(string FullPath, string RelativePath, string Tier);
+    public readonly record struct FamilyFile(string FullPath, string RelativePath, string Family);
 
-    // A name a file reaches for, written out from the root namespace, and the tier that name
+    // A name a file reaches for, written out from the root namespace, and the family that name
     // sits in.
-    public readonly record struct TierReference(string Tier, string Target);
-
-    // One deliberate upward edge: a file, as a path inside the framework project, and the
-    // namespace it may reach into. A reference falls inside that namespace when it names the
-    // namespace itself or anything declared within it.
-    public readonly record struct AllowedInversion(string PathInProject, string Namespace)
-    {
-        public bool Covers(TierReference reference)
-            => reference.Target == Namespace
-                || reference.Target.StartsWith($"{Namespace}.", StringComparison.Ordinal);
-    }
+    public readonly record struct FamilyReference(string Family, string Target);
 }

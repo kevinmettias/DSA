@@ -2,21 +2,21 @@ using static DSAExperimentation.Tests.Architecture.FolderCycles;
 
 namespace DSAExperimentation.Tests.Architecture;
 
-// What FolderCycles reads as a cycle across tiers, stated as cases. The layering test passes the
-// peer tiers only when this finds none in the framework project.
+// What FolderCycles reads as a cycle across families, stated as cases. The layering test passes the
+// families only when this finds none in the framework project.
 public sealed partial class FolderCyclesTests
 {
     [Fact]
-    public void AcrossTiers_IgnoresACycleInsideOneTier()
-        => Assert.Empty(AcrossTiers(
+    public void AcrossFamilies_IgnoresACycleInsideOneFamily()
+        => Assert.Empty(AcrossFamilies(
         [
             new("Algorithms/Graphs/Walking", "Algorithms/Graphs/Reducing"),
             new("Algorithms/Graphs/Reducing", "Algorithms/Graphs/Walking"),
         ]));
 
     [Fact]
-    public void AcrossTiers_IgnoresReadsAcrossTiersThatNeverComeBack()
-        => Assert.Empty(AcrossTiers(
+    public void AcrossFamilies_IgnoresReadsAcrossFamiliesThatNeverComeBack()
+        => Assert.Empty(AcrossFamilies(
         [
             new("Domain/Games/Life", "DataStructures/Graph"),
             new("Algorithms/Sequences/Searching", "DataStructures/Graph"),
@@ -24,22 +24,34 @@ public sealed partial class FolderCyclesTests
         ]));
 
     [Fact]
-    public void AcrossTiers_FindsTwoFoldersReadingEachOtherAcrossTiers()
+    public void AcrossFamilies_FindsTwoFoldersReadingEachOtherAcrossFamilies()
         => Assert.Contains(
             "Domain/Games/Life -> DataStructures/Graph -> Domain/Games/Life",
-            AcrossTiers(
+            AcrossFamilies(
             [
                 new("Domain/Games/Life", "DataStructures/Graph"),
                 new("DataStructures/Graph", "Domain/Games/Life"),
             ]));
 
-    // The way back runs through a second folder of the read tier, so no single pair of folders
+    // The read a structure is free to make since Program Y, closing a cycle: the cycle check is
+    // what the withdrawn matrix leaves behind, so this is the case it has to catch.
+    [Fact]
+    public void AcrossFamilies_FindsACycleThroughTheReadAStructureIsNowFreeToMake()
+        => Assert.Contains(
+            "DataStructures/Associative/Intervals -> Algorithms/Sequences/Searching -> DataStructures/Associative/Intervals",
+            AcrossFamilies(
+            [
+                new("DataStructures/Associative/Intervals", "Algorithms/Sequences/Searching"),
+                new("Algorithms/Sequences/Searching", "DataStructures/Associative/Intervals"),
+            ]));
+
+    // The way back runs through a second folder of the read family, so no single pair of folders
     // reads each other.
     [Fact]
-    public void AcrossTiers_FindsACycleThatReturnsThroughAnotherFolder()
+    public void AcrossFamilies_FindsACycleThatReturnsThroughAnotherFolder()
         => Assert.Equal(
             ["Domain/Games/Life -> DataStructures/Graph -> DataStructures/Graphs/Grids -> Domain/Games/Life"],
-            AcrossTiers(
+            AcrossFamilies(
             [
                 new("Domain/Games/Life", "DataStructures/Graph"),
                 new("DataStructures/Graph", "DataStructures/Graphs/Grids"),

@@ -9,7 +9,7 @@ namespace DSAExperimentation.Domain.Mathematics.Algebra.Monoids;
 // The review's algebra discussion asks for scans as their own computation rather than a loop each
 // structure rewrites: PrefixSums builds its table with Exclusive, and ExceptSelf combines one prefix and
 // one suffix scan. It lives beside the monoids because a running combination is a fact about the
-// algebra, which every tier may read - DataStructures included, which may not read Algorithms.
+// algebra, and the algebra is what defines it (N149).
 //
 // Each scan reads a value before it writes the total that goes there, so the totals may replace the values
 // they are made from. Spans that overlap so that a total would replace a value not read yet are refused.

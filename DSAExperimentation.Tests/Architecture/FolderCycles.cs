@@ -2,28 +2,28 @@ using FolderRead = DSAExperimentation.Tests.Architecture.FolderGraph.FolderRead;
 
 namespace DSAExperimentation.Tests.Architecture;
 
-// The cycles FolderGraph's reads form across tiers. DataStructures, Algorithms and Domain may read
-// one another (ARCHITECTURE.md section 17.2); what keeps them peers rather than one tangle is that
-// no folder reads itself back through another tier. A cycle inside one tier is not this rule's
-// business: Algorithms' walks, traversals and reductions form one today.
+// The cycles FolderGraph's reads form across families. The library's families read one another
+// (ARCHITECTURE.md section 17.2); what keeps them families rather than one tangle is that no folder
+// reads itself back through another family. A cycle inside one family is not this rule's business:
+// Algorithms' walks, traversals and reductions form one today.
 internal static class FolderCycles
 {
-    // Every read that crosses a tier and closes a cycle, each stated as that cycle, from the
-    // reading folder around to it again. Any cycle across tiers holds at least one such read, so a
-    // graph where none closes one has no cycle across tiers.
-    public static IEnumerable<string> AcrossTiers(IReadOnlyCollection<FolderRead> reads)
+    // Every read that crosses a family and closes a cycle, each stated as that cycle, from the
+    // reading folder around to it again. Any cycle across families holds at least one such read, so
+    // a graph where none closes one has no cycle across families.
+    public static IEnumerable<string> AcrossFamilies(IReadOnlyCollection<FolderRead> reads)
     {
         var readsOf = reads.ToLookup(read => read.Reader, read => read.Read);
 
         return reads
             .Distinct()
-            .Where(read => TierOf(read.Reader) != TierOf(read.Read))
+            .Where(read => FamilyOf(read.Reader) != FamilyOf(read.Read))
             .Select(read => CycleThrough(readsOf, read))
             .OfType<List<string>>()
             .Select(cycle => string.Join(" -> ", cycle));
     }
 
-    private static string TierOf(string folder) => folder.Split('/')[0];
+    private static string FamilyOf(string folder) => folder.Split('/')[0];
 
     // The shortest cycle through one read: its reader, the folder it reads, and the shortest chain
     // of reads from there back to the reader. Null when the read folder never reaches the reader.

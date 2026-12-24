@@ -269,6 +269,29 @@ existed:
 
 The pilot migration alone took `TwoSum`, `AddBinary` and `OpenTheLock` from 4 assertions to 28.
 
+### §17.2 The matrix of permitted reads, and the two edges that crossed it
+
+Active rule: [ARCHITECTURE.md](ARCHITECTURE.md#172-the-tiers).
+
+Until 2026-12-24 the library's four families were an order of reading. A matrix said which family may
+read which: DataStructures read no algorithm, Algorithms and Domain read structures and each other,
+and Mechanisms read all three while none of them read a mechanism. `LayeringTests` held every file
+of the project to its row.
+
+Two edges crossed it and were allowed by name, each entry giving the file and the one namespace it
+could reach: `IntervalSet.cs` reaching `Algorithms.Sequences.Searching`, because `IntervalSet`
+composes `BinarySearch.LowerBound` through a private `IRandomAccessSequence` view rather than
+carrying a second bisection loop, and `PositionalDag.cs` reaching
+`Algorithms.Graphs.TopologicalSort`, because it proves its graph acyclic with `TopologicalSort.TrySort`
+rather than carrying a second Kahn peeling (program S's DAG-derived arm, 2026-12-08). A companion
+test failed once a file's code no longer named its namespace, so an entry could not outlive its edge.
+
+Program Y withdrew the matrix (owner, 2026-12-24): a structure defined by what sets it apart from its
+parent uses that parent wherever the parent sits, so both edges are ordinary uses and the exception
+list is gone. What the matrix refused and the cycle check that replaced it does not is exactly that
+read, from DataStructures to Algorithms. One row of the matrix survives as a rule of its own, because
+the owner has not yet decided it: nothing reads a mechanism.
+
 ### §17.6 The criterion that first got `Domain/` wrong
 
 Active rule: [ARCHITECTURE.md](ARCHITECTURE.md#176-tier-3-what-a-problem-says-about-its-world).
@@ -313,7 +336,7 @@ problem folders carry; §17.10 records the plan.
 
 ### §17.6a How the tier order came to be enforced
 
-Active rule: [ARCHITECTURE.md](ARCHITECTURE.md#176a-how-the-tier-order-is-enforced).
+Active rule: [ARCHITECTURE.md](ARCHITECTURE.md#176a-how-the-boundaries-are-enforced).
 
 The tiers were a convention the file tree implied and nothing checked, and four files under
 `DataStructures/` were reaching up into `Algorithms/` unnoticed. Three only wanted

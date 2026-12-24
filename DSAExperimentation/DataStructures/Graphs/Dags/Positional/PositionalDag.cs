@@ -9,7 +9,7 @@ namespace DSAExperimentation.DataStructures.Graphs.Dags.Positional;
 // cycle. What the guarantee buys is downstream: a DAG-tier engine skips the recursion-stack check the graph tier
 // keeps, and a tree configured from the DAG skips the reachability walk a tree configured from a bare graph must
 // make. Shared descendants stay allowed; that is the DAG's difference from a tree. The sort is the one
-// upward reference this file makes, sanctioned in LayeringTests' allow-list (ARCHITECTURE 17.6a): composing
+// reference this file makes into Algorithms/ (ARCHITECTURE 17.6a): composing
 // the library's Kahn peeling rather than carrying a second acyclicity check beside it.
 // Realization (ARCHITECTURE.md §21.7): validated at construction; the wrapped PositionalGraph exposes no
 // mutation, so the acyclicity check lasts for the DAG's lifetime.

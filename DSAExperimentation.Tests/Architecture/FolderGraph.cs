@@ -1,8 +1,8 @@
 namespace DSAExperimentation.Tests.Architecture;
 
 // Which folder of the framework project reads which. A folder is named by its path inside the
-// project, written with '/', so its first segment is its tier. FolderCycles reads the graph for
-// cycles across tiers.
+// project, written with '/', so its first segment is its family. FolderCycles reads the graph for
+// cycles across families.
 internal static class FolderGraph
 {
     // The folders one folder's files read: each name they write, resolved to the deepest folder
@@ -37,7 +37,7 @@ internal static class FolderGraph
         return path;
     }
 
-    // The folders that enclose one, nearest first, down to its tier's own folder.
+    // The folders that enclose one, nearest first, down to its family's own folder.
     public static IEnumerable<string> EnclosingFolders(string folder)
     {
         for (var slash = folder.LastIndexOf('/'); slash > 0; slash = folder.LastIndexOf('/', slash - 1))

@@ -1,7 +1,7 @@
 namespace DSAExperimentation.Mechanisms.Allocation;
 
-// The consumer the smallest-free rule is measured under (program S), kept beside the mechanisms because the Algorithms
-// tier may not read Mechanisms: a seat manager (LC 1845) replaying reservations and releases through any allocator, the
+// The consumer the smallest-free rule is measured under (program S), kept beside the mechanisms because no family reads
+// Mechanisms, the one read ARCHITECTURE.md section 17.2 still withholds: a seat manager (LC 1845) replaying reservations and releases through any allocator, the
 // reserved numbers answered in order - written once against ISmallestFreeAllocator and run unchanged over the heaps,
 // the ordered sets and the scanned flags. It asks for the refinement, not IAllocator, because the seat it reports is
 // the lowest free one, and the benchmark's arms agree only because every arm hands out that same seat.
