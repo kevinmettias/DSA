@@ -29,14 +29,17 @@ public readonly struct Polynomial<TField> : IUnivariatePolynomial<TField>, IEqua
     public static Polynomial<TField> FromCoefficients(params long[] coefficients)
     {
         ArgumentNullException.ThrowIfNull(coefficients);
-        var length = coefficients.Length;
 
-        while (length > 0 && EqualityComparer<long>.Default.Equals(coefficients[length - 1], TField.Identity))
+        // Adding the field's zero turns any integer into the residue that the field's own operations return.
+        var residues = Array.ConvertAll(coefficients, coefficient => TField.Combine(coefficient, TField.Identity));
+        var length = residues.Length;
+
+        while (length > 0 && residues[length - 1] == TField.Identity)
         {
             length--;
         }
 
-        return new Polynomial<TField>(coefficients[..length]);
+        return new Polynomial<TField>(residues[..length]);
     }
 
     /// <inheritdoc/>

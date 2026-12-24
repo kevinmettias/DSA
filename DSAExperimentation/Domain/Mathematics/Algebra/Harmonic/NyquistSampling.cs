@@ -3,7 +3,7 @@ namespace DSAExperimentation.Domain.Mathematics.Algebra.Harmonic;
 /// <summary>Nyquist sampling facts: rate requirement, aliasing and bin spacing.</summary>
 public static class NyquistSampling
 {
-    /// <summary>The minimum sample rate for a band-limited signal of the given bandwidth.</summary>
+    /// <summary>The rate that sampling must exceed for a band-limited signal of the given bandwidth.</summary>
     /// <param name="bandwidth">The one-sided bandwidth.</param>
     /// <returns>Twice the bandwidth.</returns>
     public static double NyquistRate(double bandwidth)
@@ -16,10 +16,11 @@ public static class NyquistSampling
         return 2 * bandwidth;
     }
 
+    // At the Nyquist rate itself, a sine at the highest frequency of the band is 0 at every sample.
     /// <summary>Returns whether a sample rate determines a band-limited signal uniquely.</summary>
-    /// <param name="bandwidth">The one-sided bandwidth.</param>
+    /// <param name="bandwidth">The one-sided bandwidth: the highest frequency the signal may contain.</param>
     /// <param name="sampleRate">The sampling rate, positive.</param>
-    /// <returns>True when the sample rate is at least the Nyquist rate.</returns>
+    /// <returns>True when the sample rate is above the Nyquist rate.</returns>
     public static bool IsDeterminedBySamples(double bandwidth, double sampleRate)
     {
         if (double.IsNaN(sampleRate) || sampleRate <= 0)
@@ -27,7 +28,7 @@ public static class NyquistSampling
             throw new ArgumentOutOfRangeException(nameof(sampleRate));
         }
 
-        return sampleRate >= NyquistRate(bandwidth);
+        return sampleRate > NyquistRate(bandwidth);
     }
 
     /// <summary>Folds a frequency into the principal alias interval [0, sampleRate/2].</summary>

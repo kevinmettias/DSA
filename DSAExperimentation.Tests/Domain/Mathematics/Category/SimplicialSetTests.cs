@@ -45,4 +45,27 @@ public sealed class SimplicialSetTests
         Assert.Equal(2, nerve.Count(2));
         Assert.Equal([2, 0, 0], SimplicialSetHomology.BettiNumbers<ModuloTwo>(nerve));
     }
+
+    // The interval is contractible although each of its represented degrees holds degenerate simplices.
+    [Fact]
+    public void ArrowCategoryNerve_IsContractibleInEveryRepresentedDegree()
+    {
+        var arrow = new FiniteCategory(2, [0, 1, 0], [0, 1, 1], [0, 1], new[,] { { 0, -1, -1 }, { -1, 1, 2 }, { 2, -1, -1 } });
+        ISimplicialSet nerve = new NerveSimplicialSet(arrow, 2);
+
+        Assert.True(SimplicialSetLaws.SatisfiesIdentities(nerve));
+        Assert.Equal([1, 0, 0], SimplicialSetHomology.BettiNumbers<ModuloTwo>(nerve));
+    }
+
+    // The nerve of the two-element group is infinite projective space with one cell in each dimension, so what its first
+    // three degrees generate is projective 3-space.
+    [Fact]
+    public void TwoElementGroupNerve_ThroughDegreeThree_IsProjectiveThreeSpace()
+    {
+        var group = new FiniteCategory(1, [0, 0], [0, 0], [0], new[,] { { 0, 1 }, { 1, 0 } });
+        ISimplicialSet nerve = new NerveSimplicialSet(group, 3);
+
+        Assert.Equal([1, 1, 1, 1], SimplicialSetHomology.BettiNumbers<ModuloTwo>(nerve));
+        Assert.Equal([1, 0, 0, 1], SimplicialSetHomology.BettiNumbers<ModuloThree>(nerve));
+    }
 }

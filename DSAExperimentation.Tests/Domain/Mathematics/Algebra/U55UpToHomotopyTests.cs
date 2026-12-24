@@ -12,25 +12,21 @@ namespace DSAExperimentation.Tests.Domain.Mathematics.Algebra;
 public sealed class U55UpToHomotopyTests
 {
     [Fact]
-    public void AInfinity_HigherAssociativityHoldsThroughArityFiveAndFailsInCharacteristicFive()
+    public void AInfinity_HigherAssociativityHoldsWithANonzeroProductOfThree()
     {
-        var algebra = default(OneDimensionalAInfinityAlgebra<Field3>);
-        var wrongField = default(OneDimensionalAInfinityAlgebra<Field5>);
+        var algebra = new MasseyAInfinityAlgebra<Field5>(3);
 
-        Assert.Equal(PrimeField<Field3>.One, algebra.Coefficient(3, [0, 0, 0], 0));
+        Assert.Equal(PrimeField<Field5>.One, algebra.Coefficient(3, [1, 1, 1], 2));
         Assert.True(AInfinityLaws.SatisfiesRelations(algebra, 5));
-        Assert.False(AInfinityLaws.SatisfiesRelations(wrongField, 4));
     }
 
     [Fact]
-    public void LInfinity_HigherJacobiHoldsThroughArityFiveAndFailsInCharacteristicFive()
+    public void LInfinity_HigherJacobiHoldsWithANonzeroBracketOfThree()
     {
-        var algebra = default(TwoDimensionalLInfinityAlgebra<Field3>);
-        var wrongField = default(TwoDimensionalLInfinityAlgebra<Field5>);
+        var algebra = new StringLieTwoAlgebra<Field5>(1);
 
-        Assert.Equal(PrimeField<Field3>.One, algebra.Coefficient(3, [0, 0, 0], 0));
+        Assert.Equal(PrimeField<Field5>.One, algebra.Coefficient(3, [0, 1, 2], 3));
         Assert.True(LInfinityLaws.SatisfiesRelations(algebra, 5));
-        Assert.False(LInfinityLaws.SatisfiesRelations(wrongField, 5));
     }
 
     [Fact]

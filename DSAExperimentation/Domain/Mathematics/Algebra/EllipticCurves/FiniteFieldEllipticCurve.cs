@@ -1,3 +1,5 @@
+using DSAExperimentation.Domain.Mathematics.Algebra.Rings;
+
 namespace DSAExperimentation.Domain.Mathematics.Algebra.EllipticCurves;
 
 /// <summary>A point on an elliptic curve over F_p, or the point at infinity.</summary>
@@ -19,7 +21,8 @@ public readonly record struct EllipticPoint(bool IsInfinity, int X, int Y)
 // The finite-field elliptic curve y² = x³ + a x + b over F_p with p prime, nonsingular
 // (4a³ + 27b² ≠ 0 mod p). Point addition uses the chord/tangent formulas with modular inverses,
 // and scalar multiplication is double-and-add; the group laws and Hasse's point-count bound are
-// checked on small fields.
+// checked on small fields. A residue has up to 31 bits, so a product of two fits a long and a product of
+// three does not: every product is reduced before the next.
 /// <summary>An elliptic curve over the prime field F_p with its point group operations.</summary>
 public readonly struct EllipticCurve
 {
@@ -29,7 +32,7 @@ public readonly struct EllipticCurve
     /// <param name="b">The constant coefficient modulo p.</param>
     public EllipticCurve(int prime, int a, int b)
     {
-        if (prime < 3)
+        if (prime < 3 || !Primality.IsPrime(prime))
         {
             throw new ArgumentOutOfRangeException(nameof(prime));
         }
@@ -37,7 +40,8 @@ public readonly struct EllipticCurve
         P = prime;
         A = (int)Mod(a, prime);
         B = (int)Mod(b, prime);
-        var discriminant = Mod(4L * A * A * A + 27L * B * B, prime);
+        var cube = Mod(Mod((long)A * A, prime) * A, prime);
+        var discriminant = Mod(4 * cube + 27 * Mod((long)B * B, prime), prime);
 
         if (discriminant == 0)
         {
@@ -64,9 +68,7 @@ public readonly struct EllipticCurve
             return true;
         }
 
-        var left = Mod((long)point.Y * point.Y, P);
-        var right = Mod((long)point.X * point.X * point.X + (long)A * point.X + B, P);
-        return left == right;
+        return Mod((long)point.Y * point.Y, P) == RightSide(point.X);
     }
 
     /// <summary>The group inverse -P: reflect the y-coordinate.</summary>
@@ -95,26 +97,18 @@ public readonly struct EllipticCurve
 
         if (left.X == right.X)
         {
-            if (Mod(left.Y + right.Y, P) == 0)
+            if (Mod((long)left.Y + right.Y, P) == 0)
             {
                 return EllipticPoint.Infinity;
             }
 
-            var numerator = Mod(3L * left.X * left.X + A, P);
-            var denominator = Mod(2L * left.Y, P);
-
-            if (denominator == 0)
-            {
-                return EllipticPoint.Infinity;
-            }
-
-            slope = Mod(numerator * Inverse(denominator, P), P);
+            var numerator = Mod(3 * Mod((long)left.X * left.X, P) + A, P);
+            slope = Mod(numerator * Inverse(2L * left.Y, P), P);
         }
         else
         {
-            var numerator = Mod(right.Y - left.Y, P);
-            var denominator = Mod(right.X - left.X, P);
-            slope = Mod(numerator * Inverse(denominator, P), P);
+            var numerator = Mod((long)right.Y - left.Y, P);
+            slope = Mod(numerator * Inverse((long)right.X - left.X, P), P);
         }
 
         var x = Mod(slope * slope - left.X - right.X, P);
@@ -154,7 +148,7 @@ public readonly struct EllipticCurve
 
         for (var x = 0; x < P; x++)
         {
-            var right = Mod((long)x * x * x + (long)A * x + B, P);
+            var right = RightSide(x);
 
             for (var y = 0; y < P; y++)
             {
@@ -172,6 +166,9 @@ public readonly struct EllipticCurve
     /// <summary>The number of points on the curve including infinity.</summary>
     /// <returns>The group order.</returns>
     public int Order() => Points().Count;
+
+    // x³ + a x + b as (x² + a) x + b.
+    private long RightSide(int x) => Mod(Mod((long)x * x + A, P) * x + B, P);
 
     private static long Mod(long value, int modulus)
     {

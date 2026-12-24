@@ -6,27 +6,24 @@ namespace DSAExperimentation.Domain.Mathematics.Algebra.Polynomials;
 // Factorization of a monic polynomial over the finite field F_p: long division by monic candidate
 // divisors in increasing degree, counting repeated factors, using only PrimeField's field operations.
 // For small finite fields and degrees this exact trial division is sufficient; no integer or
-// multivariate factorization is attempted here. The returned factors are monic and their product
-// with multiplicities equals the input.
+// multivariate factorization is attempted here. To find an irreducible factor of degree d it may try all p^d
+// monic polynomials of that degree. The returned factors are monic and their product
+// with multiplicities equals the input, so the constant 1 has none.
 /// <summary>Exact trial factorization of small monic polynomials over a finite prime field.</summary>
 public static class PolynomialFactorization
 {
     /// <summary>Factors a monic polynomial over F_p into monic irreducible factors with multiplicities.</summary>
     /// <typeparam name="TModulus">The prime modulus.</typeparam>
     /// <param name="polynomial">A monic polynomial over the field.</param>
-    /// <returns>Each irreducible factor and its multiplicity.</returns>
+    /// <returns>Each irreducible factor and its multiplicity; empty for the constant 1.</returns>
+    /// <exception cref="ArgumentException">The polynomial is zero or its leading coefficient is not 1.</exception>
     public static List<(Polynomial<PrimeField<TModulus>> Factor, int Multiplicity)> FactorMonic<TModulus>(
         Polynomial<PrimeField<TModulus>> polynomial)
         where TModulus : struct, IPrimeModulus
     {
-        if (polynomial.Degree < 0)
+        if (polynomial.Degree < 0 || polynomial.CoefficientAt(polynomial.Degree) != PrimeField<TModulus>.One)
         {
-            return [];
-        }
-
-        if (polynomial.Degree == 0)
-        {
-            return [(polynomial, 1)];
+            throw new ArgumentException("The polynomial is not monic.", nameof(polynomial));
         }
 
         return FactorRemaining(polynomial);
@@ -74,15 +71,15 @@ public static class PolynomialFactorization
     private static IEnumerable<Polynomial<PrimeField<TModulus>>> MonicPolynomials<TModulus>(int degree)
         where TModulus : struct, IPrimeModulus
     {
-        var count = 1;
-        var modulus = (int)TModulus.Value;
+        var count = 1L;
+        var modulus = TModulus.Value;
 
         for (var index = 0; index < degree; index++)
         {
-            count *= modulus;
+            count = checked(count * modulus);
         }
 
-        for (var code = 0; code < count; code++)
+        for (var code = 0L; code < count; code++)
         {
             var coefficients = new long[degree + 1];
             var rest = code;

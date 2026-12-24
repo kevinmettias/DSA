@@ -95,4 +95,15 @@ public sealed class FuzzyLawTests
         Assert.Equal(4, complement.Complement().Membership(1));
         Assert.Equal(1, complement.Complement().Membership(2));
     }
+
+    // An element outside a set belongs to its complement, whether or not the set ever named it.
+    [Fact]
+    public void FuzzyComplement_OfAnElementNeverNamed_IsFullMembership()
+    {
+        var complement = new FuzzySet5(new Dictionary<int, int> { [1] = 4 }).Complement();
+
+        Assert.Equal(4, complement.Membership(7));
+        Assert.Equal(0, complement.Complement().Membership(7));
+        Assert.Throws<ArgumentOutOfRangeException>(() => new FuzzySet5(new Dictionary<int, int> { [1] = 5 }));
+    }
 }

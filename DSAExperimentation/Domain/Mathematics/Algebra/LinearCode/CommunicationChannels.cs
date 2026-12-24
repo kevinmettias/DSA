@@ -54,9 +54,11 @@ public static class CommunicationChannels
             / Math.Sqrt(2 * Math.PI * noiseVariance);
     }
 
+    // A row is the densities divided by their sum, and only their ratios matter. Each is taken relative to the level
+    // nearest the input, whose own is then 1, because far from every level all the densities round to 0.
     /// <summary>Builds a row-stochastic quantization of the AWGN kernel over finite output points.</summary>
-    /// <param name="inputs">The transmitted amplitudes.</param>
-    /// <param name="outputs">The received quantized levels.</param>
+    /// <param name="inputs">The transmitted amplitudes, all finite.</param>
+    /// <param name="outputs">The received quantized levels, all finite.</param>
     /// <param name="noiseVariance">The positive Gaussian noise variance.</param>
     /// <returns>The transition matrix with one row per input.</returns>
     public static double[][] AwgnQuantizedTransition(
@@ -69,24 +71,27 @@ public static class CommunicationChannels
             throw new ArgumentException("Inputs and outputs must be nonempty.");
         }
 
-        var matrix = new double[inputs.Count][];
-        for (var row = 0; row < inputs.Count; row++)
+        if (!inputs.Concat(outputs).All(double.IsFinite))
         {
-            matrix[row] = new double[outputs.Count];
-            var total = 0.0;
-            for (var column = 0; column < outputs.Count; column++)
-            {
-                matrix[row][column] = AwgnDensity(inputs[row], outputs[column], noiseVariance);
-                total += matrix[row][column];
-            }
-
-            for (var column = 0; column < outputs.Count; column++)
-            {
-                matrix[row][column] /= total;
-            }
+            throw new ArgumentException("Inputs and outputs must be finite.");
         }
 
-        return matrix;
+        if (double.IsNaN(noiseVariance) || noiseVariance <= 0)
+        {
+            throw new ArgumentOutOfRangeException(nameof(noiseVariance));
+        }
+
+        return [.. inputs.Select(Row)];
+
+        double[] Row(double input)
+        {
+            var nearest = outputs.Min(output => Math.Abs(output - input));
+            var weights = outputs.Select(output => Math.Exp(
+                -(Math.Abs(output - input) - nearest) * (Math.Abs(output - input) + nearest) / (2 * noiseVariance))).ToArray();
+            var total = weights.Sum();
+
+            return [.. weights.Select(weight => weight / total)];
+        }
     }
 
     /// <summary>The Shannon capacity of the real AWGN channel in bits per use.</summary>

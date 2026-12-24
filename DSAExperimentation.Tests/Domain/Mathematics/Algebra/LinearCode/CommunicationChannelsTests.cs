@@ -21,4 +21,14 @@ public sealed class CommunicationChannelsTests
         Assert.Equal(0, bec[0][1], 12);
         Assert.Equal(0.5, CommunicationChannels.AwgnCapacity(1), 12);
     }
+
+    // Every density here is too small for a double, yet their ratio e^(1005) decides the row.
+    [Fact]
+    public void AwgnQuantizedTransition_LevelsFarFromTheInput_StillSumToOne()
+    {
+        var channel = CommunicationChannels.AwgnQuantizedTransition([0], [101, 100], 0.1);
+
+        Assert.True(CommunicationChannels.IsStochastic(channel));
+        Assert.Equal(1, channel[0][1], 12);
+    }
 }

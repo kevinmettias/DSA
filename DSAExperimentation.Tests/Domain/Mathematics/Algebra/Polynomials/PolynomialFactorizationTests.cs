@@ -52,4 +52,39 @@ public sealed class PolynomialFactorizationTests
     {
         public static long Value => 2;
     }
+
+    // Both quadratics have discriminant 3, a non-residue modulo the Fermat prime 65,537, so neither has a root; there are
+    // more quadratics over this field than an int counts.
+    [Fact]
+    public void TwoQuadraticsOverALargeField_AreFoundPastAnIntsCount()
+    {
+        var first = Polynomial<PrimeField<FermatPrime>>.FromCoefficients(32_774, 5, 1);
+        var second = Polynomial<PrimeField<FermatPrime>>.FromCoefficients(32_780, 7, 1);
+        var factors = PolynomialFactorization.FactorMonic<FermatPrime>(Polynomial<PrimeField<FermatPrime>>.Multiply(first, second));
+
+        Assert.Equal([(first, 1), (second, 1)], factors);
+    }
+
+    [Fact]
+    public void ConstantOneAndOtherwise_HaveNoFactorsOrAreRefused()
+    {
+        Assert.Empty(PolynomialFactorization.FactorMonic<FermatPrime>(Polynomial<PrimeField<FermatPrime>>.One));
+        Assert.Throws<ArgumentException>(() => PolynomialFactorization.FactorMonic<FermatPrime>(Polynomial<PrimeField<FermatPrime>>.Zero));
+        Assert.Throws<ArgumentException>(() => PolynomialFactorization.FactorMonic<FermatPrime>(Polynomial<PrimeField<FermatPrime>>.FromCoefficients(1, 2)));
+    }
+
+    // Coefficients that differ by the modulus are one field element, so the leading 2 is no term over two elements.
+    [Fact]
+    public void FromCoefficients_ReducesToTheFieldsResidues()
+    {
+        var reduced = Polynomial<PrimeField<ModulusTwo>>.FromCoefficients(-1, 3, 2);
+
+        Assert.Equal(Polynomial<PrimeField<ModulusTwo>>.FromCoefficients(1, 1), reduced);
+        Assert.Equal(1, reduced.Degree);
+    }
+
+    private readonly struct FermatPrime : IPrimeModulus
+    {
+        public static long Value => 65_537;
+    }
 }

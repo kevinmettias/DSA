@@ -121,4 +121,32 @@ public sealed partial class FactorialTableTests
     {
         public static long Value => 7;
     }
+
+    // Past the prime a factorial is 0 and has no inverse, but the binomial coefficient still has a residue.
+    [Fact]
+    public void Choose_PastThePrime_MatchesPascalsTriangle()
+    {
+        const int Rows = 120;
+        var table = FactorialTable<ModuloSeven>.Build(Rows - 1);
+        var row = new long[] { 1 };
+
+        for (var total = 0; total < Rows; total++)
+        {
+            for (var chosen = 0; chosen <= total; chosen++)
+            {
+                Assert.Equal(row[chosen], table.Choose(total, chosen));
+            }
+
+            row = [1, .. Enumerable.Range(1, total).Select(index => (row[index - 1] + row[index]) % 7), 1];
+        }
+
+        Assert.Equal(720 % 7, table.Factorial(6));
+        Assert.Equal(0, table.Factorial(7));
+        Assert.Throws<ArgumentOutOfRangeException>(() => table.InverseFactorial(7));
+    }
+
+    private readonly struct ModuloSeven : IPrimeModulus
+    {
+        public static long Value => 7;
+    }
 }

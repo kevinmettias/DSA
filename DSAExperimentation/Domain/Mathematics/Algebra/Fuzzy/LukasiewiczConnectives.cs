@@ -1,6 +1,6 @@
 namespace DSAExperimentation.Domain.Mathematics.Algebra.Fuzzy;
 
-/// <summary>Lukasiewicz fuzzy connectives and De Morgan checks.</summary>
+/// <summary>The Lukasiewicz conjunction, disjunction and negation of truth degrees between 0 and 1.</summary>
 public static class LukasiewiczConnectives
 {
     /// <summary>Lukasiewicz t-norm max(0, a + b − 1).</summary>

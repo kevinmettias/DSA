@@ -1,93 +1,70 @@
-using DSAExperimentation.Domain.Mathematics.Algebra.Rings;
+using System.Numerics;
+using DSAExperimentation.Domain.Mathematics.Algebra.Modules;
 using DSAExperimentation.Domain.Mathematics.Algebra.Modulus;
+using DSAExperimentation.Domain.Mathematics.Algebra.Rings;
 
 namespace DSAExperimentation.Domain.Mathematics.Algebra.Lie;
 
-// L∞-algebras weaken U12's strict Jacobi identity: a graded vector space carries alternating higher
-// brackets l_k whose homotopy-Jacobi (Stasheff) compositions vanish. The law suite checks the relations
-// through a stated arity; the two-dimensional witness over F_3 has l2 = 0 and l3(e0,e0,e0) = e0, so the
-// arity-five l3∘l3 composition is 3·e0 = 0 in characteristic three while the lower relations are exact.
-/// <summary>A finite truncated L∞-algebra over a prime field witness.</summary>
+// An L-infinity algebra weakens the Jacobi identity of a Lie algebra to one up to homotopy. Its brackets l_k, of arity k
+// and degree 2 - k, are graded antisymmetric, and satisfy for each n
+//
+//     sum over i + j = n + 1 and over the (i, n - i) unshuffles of
+//         (-1)^(i (j - 1)) chi l_j(l_i(x_s(1), ..., x_s(i)), x_s(i+1), ..., x_s(n)) = 0,
+//
+// where an unshuffle s picks which i inputs go into the inner bracket and keeps both groups in order, and chi is the sign
+// of s times -1 for each pair of odd inputs it exchanges. For n = 3 and l1 = 0 this is the Jacobi identity.
+/// <summary>A finite L-infinity algebra with brackets up to one arity, over a field witness.</summary>
 /// <typeparam name="TField">The coefficient field witness.</typeparam>
-public interface ILInfinityAlgebra<TField>
-    where TField : struct, IField<long>
-{
-    /// <summary>The highest bracket arity; higher brackets are zero.</summary>
-    int MaxOrder { get; }
+public interface ILInfinityAlgebra<TField> : IGradedOperations<TField>
+    where TField : struct, IField<long>;
 
-    /// <summary>The dimension of the graded vector space.</summary>
-    int Dimension { get; }
-
-    /// <summary>The cohomological degree of a basis element.</summary>
-    /// <param name="basis">The basis index.</param>
-    /// <returns>The degree.</returns>
-    int BasisDegree(int basis);
-
-    /// <summary>The coefficient of output in the arity-order bracket.</summary>
-    /// <param name="order">The bracket arity k of l_k.</param>
-    /// <param name="inputs">The k input basis indices.</param>
-    /// <param name="output">The output basis index.</param>
-    /// <returns>The field coefficient.</returns>
-    long Coefficient(int order, IReadOnlyList<int> inputs, int output);
-}
-
-/// <summary>Checks the homotopy-Jacobi L∞ relations over all basis tuples through a stated arity.</summary>
+/// <summary>Checks the antisymmetry and the higher Jacobi relations of an L-infinity algebra on every tuple of basis elements.</summary>
 public static class LInfinityLaws
 {
-    /// <summary>Checks every L∞ relation for arities from one through <paramref name="maxArity"/>.</summary>
+    /// <summary>
+    /// Checks the degrees and the antisymmetry of the brackets, and every relation on one through <paramref name="maxArity"/> inputs.
+    /// </summary>
     /// <typeparam name="TField">The coefficient field witness.</typeparam>
-    /// <param name="algebra">The L∞ algebra candidate.</param>
-    /// <param name="maxArity">The largest number of inputs whose relation is checked.</param>
-    /// <returns>True when every homotopy-Jacobi composition vanishes in the field.</returns>
+    /// <param name="algebra">The algebra candidate.</param>
+    /// <param name="maxArity">
+    /// The largest number of inputs whose relation is checked. The relations past twice the algebra's highest order less
+    /// one hold whatever the brackets, because every composite in them has a zero bracket.
+    /// </param>
+    /// <returns>True when each bracket has its degree and its symmetry and every relation holds in the field.</returns>
     public static bool SatisfiesRelations<TField>(ILInfinityAlgebra<TField> algebra, int maxArity)
         where TField : struct, IField<long>
     {
         ArgumentNullException.ThrowIfNull(algebra);
         ArgumentOutOfRangeException.ThrowIfNegative(maxArity);
 
-        for (var arity = 1; arity <= maxArity; arity++)
+        return GradedOperations.AreHomogeneous(algebra)
+            && AreAntisymmetric(algebra)
+            && Enumerable.Range(1, maxArity).All(arity =>
+                GradedOperations.BasisTuples(algebra.Dimension, arity).All(inputs => RelationHolds(algebra, inputs)));
+    }
+
+    // Exchanging neighbours is enough, since every permutation is a product of such exchanges.
+    private static bool AreAntisymmetric<TField>(ILInfinityAlgebra<TField> algebra)
+        where TField : struct, IField<long>
+    {
+        for (var order = 2; order <= algebra.MaxOrder; order++)
         {
-            var tuples = BasisTuples(algebra.Dimension, arity);
-
-            foreach (var inputs in tuples)
+            foreach (var inputs in GradedOperations.BasisTuples(algebra.Dimension, order))
             {
-                for (var output = 0; output < algebra.Dimension; output++)
+                for (var position = 0; position + 1 < order; position++)
                 {
-                    var sum = TField.Identity;
+                    int[] exchanged = [.. inputs];
+                    (exchanged[position], exchanged[position + 1]) = (inputs[position + 1], inputs[position]);
+                    var isNegative = ExchangeIsNegative(algebra, inputs[position], inputs[position + 1]);
 
-                    for (var innerOrder = 1; innerOrder <= arity; innerOrder++)
+                    for (var output = 0; output < algebra.Dimension; output++)
                     {
-                        var outerOrder = arity - innerOrder + 1;
+                        var expected = algebra.Coefficient(order, exchanged, output);
 
-                        if (innerOrder > algebra.MaxOrder || outerOrder > algebra.MaxOrder)
+                        if (algebra.Coefficient(order, inputs, output) != (isNegative ? TField.Invert(expected) : expected))
                         {
-                            continue;
+                            return false;
                         }
-
-                        for (var position = 0; position <= arity - innerOrder; position++)
-                        {
-                            var prefixDegree = 0;
-
-                            for (var index = 0; index < position; index++)
-                            {
-                                prefixDegree += algebra.BasisDegree(inputs[index]);
-                            }
-
-                            var term = Compose(algebra, outerOrder, innerOrder, inputs, position, output);
-                            var odd = (((innerOrder - 1) * (position + prefixDegree)) & 1) != 0;
-
-                            if (odd)
-                            {
-                                term = TField.Invert(term);
-                            }
-
-                            sum = TField.Combine(sum, term);
-                        }
-                    }
-
-                    if (sum != TField.Identity)
-                    {
-                        return false;
                     }
                 }
             }
@@ -96,104 +73,70 @@ public static class LInfinityLaws
         return true;
     }
 
-    private static long Compose<TField>(
-        ILInfinityAlgebra<TField> algebra,
-        int outerOrder,
-        int innerOrder,
-        int[] inputs,
-        int position,
-        int output)
+    private static bool RelationHolds<TField>(ILInfinityAlgebra<TField> algebra, int[] inputs)
         where TField : struct, IField<long>
     {
-        var innerInputs = new int[innerOrder];
+        var sum = new long[algebra.Dimension];
 
-        for (var index = 0; index < innerOrder; index++)
+        for (var chosen = 1u; chosen < 1u << inputs.Length; chosen++)
         {
-            innerInputs[index] = inputs[position + index];
+            var innerOrder = BitOperations.PopCount(chosen);
+            var outerOrder = inputs.Length + 1 - innerOrder;
+            var (inner, rest) = (new List<int>(innerOrder), new List<int>(outerOrder));
+            var isNegative = (innerOrder * (outerOrder - 1) & 1) != 0;
+
+            for (var position = 0; position < inputs.Length; position++)
+            {
+                if ((chosen >> position & 1) == 0)
+                {
+                    rest.Add(inputs[position]);
+                    continue;
+                }
+
+                inner.Add(inputs[position]);
+
+                foreach (var passed in rest)
+                {
+                    isNegative ^= ExchangeIsNegative(algebra, passed, inputs[position]);
+                }
+            }
+
+            GradedOperations.AddComposite(algebra, [], [.. inner], [.. rest], isNegative, sum);
         }
 
-        var result = TField.Identity;
-
-        for (var intermediate = 0; intermediate < algebra.Dimension; intermediate++)
-        {
-            var innerCoefficient = algebra.Coefficient(innerOrder, innerInputs, intermediate);
-
-            if (innerCoefficient == TField.Identity)
-            {
-                continue;
-            }
-
-            var outerInputs = new int[outerOrder];
-            var cursor = 0;
-
-            for (var index = 0; index < position; index++)
-            {
-                outerInputs[cursor++] = inputs[index];
-            }
-
-            outerInputs[cursor++] = intermediate;
-
-            for (var index = position + innerOrder; index < inputs.Length; index++)
-            {
-                outerInputs[cursor++] = inputs[index];
-            }
-
-            var outerCoefficient = algebra.Coefficient(outerOrder, outerInputs, output);
-            result = TField.Combine(result, TField.Multiply(innerCoefficient, outerCoefficient));
-        }
-
-        return result;
+        return sum.All(coefficient => coefficient == TField.Identity);
     }
 
-    private static IReadOnlyList<int[]> BasisTuples(int dimension, int arity)
-    {
-        var count = 1;
-
-        for (var index = 0; index < arity; index++)
-        {
-            count *= dimension;
-        }
-
-        var tuples = new List<int[]>(count);
-
-        for (var value = 0; value < count; value++)
-        {
-            var tuple = new int[arity];
-            var remaining = value;
-
-            for (var index = 0; index < arity; index++)
-            {
-                tuple[index] = remaining % dimension;
-                remaining /= dimension;
-            }
-
-            tuples.Add(tuple);
-        }
-
-        return tuples;
-    }
+    // Two inputs change sign when they are exchanged, unless both are odd.
+    private static bool ExchangeIsNegative<TField>(ILInfinityAlgebra<TField> algebra, int left, int right)
+        where TField : struct, IField<long>
+        => (algebra.BasisDegree(left) & algebra.BasisDegree(right) & 1) == 0;
 }
 
-/// <summary>The two-dimensional truncated L∞-algebra with l2 = 0 and nonzero l3(e0,e0,e0) = e0.</summary>
-/// <typeparam name="TModulus">The prime modulus; characteristic three makes the arity-five relation vanish.</typeparam>
-public readonly struct TwoDimensionalLInfinityAlgebra<TModulus> : ILInfinityAlgebra<PrimeField<TModulus>>
+// Three elements of degree 0 with the cross product as bracket, which is the Lie algebra so(3), and one element of
+// degree -1 with l3(x, y, z) = level <x, [y, z]>. The invariance of the inner product makes that a 3-cocycle, which is
+// the relation on four inputs, and it bounds nothing, so no level but 0 is equivalent to the plain Lie algebra.
+/// <summary>The string Lie 2-algebra of so(3): its bracket, and the invariant 3-cocycle as a bracket of three.</summary>
+/// <typeparam name="TModulus">The prime modulus of the coefficients.</typeparam>
+/// <param name="level">The multiple of the cocycle, an integer.</param>
+public sealed class StringLieTwoAlgebra<TModulus>(long level) : ILInfinityAlgebra<PrimeField<TModulus>>
     where TModulus : struct, IPrimeModulus
 {
+    private const int CentralElement = 3;
+
     /// <inheritdoc/>
     public int MaxOrder => 3;
 
     /// <inheritdoc/>
-    public int Dimension => 2;
+    public int Dimension => 4;
 
     /// <inheritdoc/>
     public int BasisDegree(int basis)
     {
-        if (basis is < 0 or > 1)
-        {
-            throw new ArgumentOutOfRangeException(nameof(basis));
-        }
+        ArgumentOutOfRangeException.ThrowIfNegative(basis);
+        ArgumentOutOfRangeException.ThrowIfGreaterThan(basis, CentralElement);
 
-        return 0;
+        return basis == CentralElement ? -1 : 0;
     }
 
     /// <inheritdoc/>
@@ -201,13 +144,20 @@ public readonly struct TwoDimensionalLInfinityAlgebra<TModulus> : ILInfinityAlge
     {
         ArgumentNullException.ThrowIfNull(inputs);
 
-        if (order != 3 || inputs.Count != 3 || output != 0)
+        if (inputs.Contains(CentralElement))
         {
             return PrimeField<TModulus>.Identity;
         }
 
-        return inputs[0] == 0 && inputs[1] == 0 && inputs[2] == 0
-            ? PrimeField<TModulus>.One
-            : PrimeField<TModulus>.Identity;
+        return (order, output) switch
+        {
+            (2, < CentralElement) => PrimeField<TModulus>.Combine(OrientedVolume(inputs[0], inputs[1], output), PrimeField<TModulus>.Identity),
+            (3, CentralElement) => PrimeField<TModulus>.Multiply(level % TModulus.Value, OrientedVolume(inputs[0], inputs[1], inputs[2])),
+            _ => PrimeField<TModulus>.Identity,
+        };
     }
+
+    // The sign of (first, second, third) as an ordering of 0, 1 and 2, and 0 when two are equal.
+    private static long OrientedVolume(int first, int second, int third)
+        => (second - first) * (third - first) * (third - second) / 2;
 }

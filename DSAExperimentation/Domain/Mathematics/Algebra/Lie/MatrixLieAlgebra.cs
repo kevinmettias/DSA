@@ -55,37 +55,49 @@ public static class MatrixLieAlgebra<TField>
         return product;
     }
 
+    // The term of order k divides by k!, which is 0 from the field's characteristic on. A nilpotent matrix has no more
+    // than size - 1 nonzero powers, so a nonzero power of that order shows that the matrix is not one.
     /// <summary>Computes the exponential series of a nilpotent matrix, summing until the power is zero.</summary>
     /// <param name="matrix">The nilpotent matrix.</param>
     /// <param name="size">The matrix size.</param>
     /// <returns>The exponential in the field.</returns>
+    /// <exception cref="ArgumentException">
+    /// The matrix is not nilpotent, or its power of the field's characteristic is not zero, so that a term divides by zero.
+    /// </exception>
     public static long[] ExponentialOfNilpotent(long[] matrix, int size)
     {
-        var result = new long[size * size];
+        var result = Identity(size);
         var power = Identity(size);
-        var coefficient = TField.One;
+        var (coefficient, factor) = (TField.One, TField.Identity);
 
-        for (var term = 0; term < size; term++)
+        for (var term = 1; ; term++)
         {
-            if (term > 0)
+            power = Multiply(power, matrix, size);
+
+            if (power.All(entry => entry == TField.Identity))
             {
-                var factor = Scalar(term);
-                coefficient = TField.Multiply(coefficient, TField.MultiplicativeInverse(factor));
-                power = Multiply(power, matrix, size);
+                return result;
             }
+
+            if (term >= size)
+            {
+                throw new ArgumentException("The matrix is not nilpotent, so its series does not end.", nameof(matrix));
+            }
+
+            factor = TField.Combine(factor, TField.One);
+
+            if (factor == TField.Identity)
+            {
+                throw new ArgumentException("A nonzero term of the series divides by the field's characteristic.", nameof(matrix));
+            }
+
+            coefficient = TField.Multiply(coefficient, TField.MultiplicativeInverse(factor));
 
             for (var index = 0; index < result.Length; index++)
             {
                 result[index] = TField.Combine(result[index], TField.Multiply(coefficient, power[index]));
             }
-
-            if (power.All(entry => EqualityComparer<long>.Default.Equals(entry, TField.Identity)))
-            {
-                break;
-            }
         }
-
-        return result;
     }
 
     /// <summary>Allocates a zero structure-constant table of a given Lie algebra dimension.</summary>
@@ -118,17 +130,5 @@ public static class MatrixLieAlgebra<TField>
         }
 
         return identity;
-    }
-
-    private static long Scalar(int value)
-    {
-        var result = TField.Identity;
-
-        for (var step = 0; step < value; step++)
-        {
-            result = TField.Combine(result, TField.One);
-        }
-
-        return result;
     }
 }

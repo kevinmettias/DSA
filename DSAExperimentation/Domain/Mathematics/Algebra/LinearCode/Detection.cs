@@ -6,7 +6,7 @@ public static class Detection
     /// <summary>Maximum-likelihood decision between two hypotheses.</summary>
     /// <param name="likelihoodZero">The likelihood under hypothesis zero.</param>
     /// <param name="likelihoodOne">The likelihood under hypothesis one.</param>
-    /// <returns>One when hypothesis one has the larger likelihood, otherwise zero.</returns>
+    /// <returns>One when the likelihood under hypothesis one is at least that under zero, otherwise zero.</returns>
     public static int MaximumLikelihood(double likelihoodZero, double likelihoodOne)
     {
         ValidateLikelihood(likelihoodZero, nameof(likelihoodZero));

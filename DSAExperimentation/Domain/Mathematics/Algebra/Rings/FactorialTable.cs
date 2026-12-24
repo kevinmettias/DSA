@@ -13,10 +13,14 @@ namespace DSAExperimentation.Domain.Mathematics.Algebra.Rings;
 // inverses downward, since 1/(i)! = (i + 1) * 1/(i + 1)!. The two halves are exposed beside Choose
 // because most callers want a product: a multinomial coefficient is one factorial times one inverse
 // factorial per bucket.
+//
+// From the prime itself on, every factorial is 0 and has no inverse, so the inverses stop below it. A
+// binomial coefficient still has a residue there, and Choose finds it by Lucas's theorem: the product of
+// the coefficients of the two numbers' digits in base p.
 /// <summary>Factorials, their inverses and binomial coefficients modulo a prime, prepared up to a fixed n.</summary>
 /// <typeparam name="TModulus">The prime modulus the table reports in.</typeparam>
 /// <param name="factorial">The factorials 0! through n!, each modulo the prime.</param>
-/// <param name="inverseFactorial">The modular inverses of those factorials, in the same order.</param>
+/// <param name="inverseFactorial">The modular inverses of the factorials of the arguments below the prime, in the same order.</param>
 public sealed class FactorialTable<TModulus>(long[] factorial, long[] inverseFactorial)
     where TModulus : struct, IPrimeModulus
 {
@@ -26,7 +30,7 @@ public sealed class FactorialTable<TModulus>(long[] factorial, long[] inverseFac
     public static FactorialTable<TModulus> Build(int maxN)
     {
         var factorial = new long[maxN + 1];
-        var inverseFactorial = new long[maxN + 1];
+        var inverseFactorial = new long[Math.Min(maxN + 1, TModulus.Value)];
         factorial[0] = 1;
 
         for (var i = 1; i <= maxN; i++)
@@ -34,9 +38,9 @@ public sealed class FactorialTable<TModulus>(long[] factorial, long[] inverseFac
             factorial[i] = factorial[i - 1] * i % TModulus.Value;
         }
 
-        inverseFactorial[maxN] = ModularInverse.ByFermat<TModulus>(factorial[maxN]);
+        inverseFactorial[^1] = ModularInverse.ByFermat<TModulus>(factorial[inverseFactorial.Length - 1]);
 
-        for (var i = maxN - 1; i >= 0; i--)
+        for (var i = inverseFactorial.Length - 2; i >= 0; i--)
         {
             inverseFactorial[i] = inverseFactorial[i + 1] * (i + 1) % TModulus.Value;
         }
@@ -50,9 +54,14 @@ public sealed class FactorialTable<TModulus>(long[] factorial, long[] inverseFac
     public long Factorial(int argument) => factorial[argument];
 
     /// <summary>Reads the modular inverse of one factorial from the table.</summary>
-    /// <param name="argument">The number whose factorial is inverted, from 0 through the table's maxN.</param>
+    /// <param name="argument">The number whose factorial is inverted, from 0 through the table's maxN and below the prime.</param>
     /// <returns>The inverse of the argument's factorial, modulo the prime.</returns>
-    public long InverseFactorial(int argument) => inverseFactorial[argument];
+    /// <exception cref="ArgumentOutOfRangeException">
+    /// The argument is outside the table, or is not below the prime, so that its factorial is 0.
+    /// </exception>
+    public long InverseFactorial(int argument) => (uint)argument < (uint)inverseFactorial.Length
+        ? inverseFactorial[argument]
+        : throw new ArgumentOutOfRangeException(nameof(argument));
 
     /// <summary>Counts the ways to choose some items from a set, modulo the prime.</summary>
     /// <param name="totalCount">How many items there are, at most the table's maxN.</param>
@@ -68,9 +77,28 @@ public sealed class FactorialTable<TModulus>(long[] factorial, long[] inverseFac
             return 0;
         }
 
+        if (totalCount >= TModulus.Value)
+        {
+            return ChooseByDigits(totalCount, chosenCount);
+        }
+
         var withChosen = factorial[totalCount] * inverseFactorial[chosenCount] % TModulus.Value;
 
         return withChosen * inverseFactorial[totalCount - chosenCount] % TModulus.Value;
+    }
+
+    private long ChooseByDigits(long totalCount, long chosenCount)
+    {
+        var product = 1L;
+
+        while (chosenCount > 0 && product != 0)
+        {
+            product = product * Choose((int)(totalCount % TModulus.Value), (int)(chosenCount % TModulus.Value)) % TModulus.Value;
+            totalCount /= TModulus.Value;
+            chosenCount /= TModulus.Value;
+        }
+
+        return product;
     }
 
     // nCr counts subsets of `chosenCount` taken from `totalCount`, so a negative total or chosen count,

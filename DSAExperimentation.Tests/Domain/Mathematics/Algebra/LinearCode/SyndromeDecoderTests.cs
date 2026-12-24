@@ -52,4 +52,47 @@ public sealed class SyndromeDecoderTests
             Assert.Equal(codeword, decoded);
         }
     }
+
+    // Over three symbols an error has a size as well as a place: the ternary [4, 2, 3] Hamming code.
+    [Fact]
+    public void EverySingleErrorOverThreeSymbols_IsCorrected()
+    {
+        foreach (var codeword in TernaryHammingCode.Codewords)
+        {
+            for (var position = 0; position < TernaryHammingCode.Length; position++)
+            {
+                for (var error = 1; error < 3; error++)
+                {
+                    var corrupted = (long[])codeword.Clone();
+                    corrupted[position] = (corrupted[position] + error) % 3;
+
+                    Assert.Equal(codeword, SyndromeDecoder.Decode<PrimeField<ThreeSymbols>, long, TernaryHammingCode>(corrupted));
+                }
+            }
+        }
+    }
+
+    private readonly struct ThreeSymbols : DSAExperimentation.Domain.Mathematics.Algebra.Modulus.IPrimeModulus
+    {
+        public static long Value => 3;
+    }
+
+    private readonly struct TernaryHammingCode : ILinearCode<PrimeField<ThreeSymbols>, long>
+    {
+        public static int Length => 4;
+
+        public static int Dimension => 2;
+
+        public static int MinimumDistance => 3;
+
+        public static long[][] ParityCheckMatrix => [[2, 2, 1, 0], [2, 1, 0, 1]];
+
+        public static IReadOnlyList<long[]> Codewords =>
+            [.. Enumerable.Range(0, 9).Select(message => Encode([message / 3, message % 3]))];
+
+        public static long[] Encode(long[] message) =>
+            [message[0], message[1], (message[0] + message[1]) % 3, (message[0] + 2 * message[1]) % 3];
+
+        public static bool Contains(long[] word) => word.SequenceEqual(Encode(word[..2]));
+    }
 }

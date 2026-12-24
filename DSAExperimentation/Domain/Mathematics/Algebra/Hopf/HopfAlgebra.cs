@@ -87,11 +87,11 @@ public readonly struct C2HopfAlgebra : IHopfAlgebra<C2HopfElement, C2HopfTensor>
         new(tensor.EE + tensor.EG, tensor.GE + tensor.GG);
 }
 
+// Both are polynomials in q with nonnegative integer coefficients, and are evaluated as such. The familiar quotients by
+// q - 1 and by products of q^i - 1 are 0 over 0 at the roots of unity and lose their digits near them.
 /// <summary>Finite q-integers and Gaussian binomial coefficients.</summary>
 public static class QuantumIntegers
 {
-    private const double Tolerance = 1e-12;
-
     /// <summary>Computes [n]_q = 1 + q + ... + q^(n-1).</summary>
     /// <param name="n">The nonnegative integer n.</param>
     /// <param name="q">The deformation parameter.</param>
@@ -100,12 +100,14 @@ public static class QuantumIntegers
     {
         ArgumentOutOfRangeException.ThrowIfNegative(n);
 
-        if (Math.Abs(q - 1.0) <= Tolerance)
+        var sum = 0.0;
+
+        for (var term = 0; term < n; term++)
         {
-            return n;
+            sum = sum * q + 1.0;
         }
 
-        return (Math.Pow(q, n) - 1.0) / (q - 1.0);
+        return sum;
     }
 
     /// <summary>Computes the Gaussian binomial coefficient [n choose k]_q.</summary>
@@ -122,27 +124,24 @@ public static class QuantumIntegers
 
         k = Math.Min(k, n - k);
 
-        if (Math.Abs(q - 1.0) <= Tolerance)
-        {
-            double result = 1.0;
-
-            for (var index = 1; index <= k; index++)
-            {
-                result = result * (n - k + index) / index;
-            }
-
-            return result;
-        }
-
-        var numerator = 1.0;
-        var denominator = 1.0;
+        // Pascal's rule for q: [m, j] = [m - 1, j - 1] + q^j [m - 1, j].
+        var powers = new double[k + 1];
+        var row = new double[k + 1];
+        powers[0] = row[0] = 1.0;
 
         for (var index = 1; index <= k; index++)
         {
-            numerator *= Math.Pow(q, n - k + index) - 1.0;
-            denominator *= Math.Pow(q, index) - 1.0;
+            powers[index] = powers[index - 1] * q;
         }
 
-        return numerator / denominator;
+        for (var total = 1; total <= n; total++)
+        {
+            for (var chosen = Math.Min(total, k); chosen > 0; chosen--)
+            {
+                row[chosen] = row[chosen - 1] + powers[chosen] * row[chosen];
+            }
+        }
+
+        return row[k];
     }
 }

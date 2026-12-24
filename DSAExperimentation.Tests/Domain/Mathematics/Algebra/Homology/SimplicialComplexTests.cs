@@ -37,4 +37,8 @@ public sealed class SimplicialComplexTests
         Assert.False(disk.ContainsFace([0, 1, 3]));
         Assert.False(disk.ContainsFace([0, 0]));
     }
+
+    [Fact]
+    public void FromMaximalFaces_AFaceWithTooManySubsets_IsRefused()
+        => Assert.Throws<ArgumentException>(() => FiniteSimplicialComplex.FromMaximalFaces([[.. Enumerable.Range(0, 32)]]));
 }

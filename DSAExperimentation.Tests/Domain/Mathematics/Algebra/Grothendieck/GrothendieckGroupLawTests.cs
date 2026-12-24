@@ -1,5 +1,6 @@
 using DSAExperimentation.Domain.Mathematics.Algebra.Grothendieck;
 using DSAExperimentation.Domain.Mathematics.Algebra.Homology;
+using DSAExperimentation.Domain.Mathematics.Algebra.Monoids;
 using DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups;
 
 namespace DSAExperimentation.Tests.Domain.Mathematics.Algebra.Grothendieck;
@@ -55,6 +56,31 @@ public sealed class GrothendieckGroupLawTests
         Assert.Equal(0, Addition<int>.Combine(Map(Invert(left), x => x), Map(left, x => x)));
     }
 
+    // A pair stands for its class: a - a is the identity though its pair is not (0, 0).
+    [Fact]
+    public void AreEquivalent_ComparesDifferencesAndNotPairs()
+    {
+        foreach (var left in Sample)
+        {
+            Assert.True(GrothendieckGroup<Addition<int>, int>.AreEquivalent(Identity, Combine(left, Invert(left))));
+
+            foreach (var right in Sample)
+            {
+                Assert.Equal(
+                    left.Positive - left.Negative == right.Positive - right.Negative,
+                    GrothendieckGroup<Addition<int>, int>.AreEquivalent(left, right));
+            }
+        }
+    }
+
+    // Under maximum the largest element absorbs every other, so the whole completion is one class.
+    [Fact]
+    public void AreEquivalent_InAMonoidWithoutCancellation_NeedsASummand()
+    {
+        Assert.False(GrothendieckGroup<SmallMaximum, int>.AreEquivalent((3, 1), (0, 0)));
+        Assert.True(GrothendieckGroup<SmallMaximum, int>.AreEquivalent((3, 1), (0, 0), 9));
+    }
+
     [Fact]
     public void EulerCharacteristic_IsTheAlternatingRankSum()
     {
@@ -79,6 +105,13 @@ public sealed class GrothendieckGroupLawTests
 
     private static int Map((int Positive, int Negative) value, Func<int, int> homomorphism) =>
         GrothendieckGroup<Addition<int>, int>.Map<int, Addition<int>>(value, homomorphism);
+
+    private readonly struct SmallMaximum : ICommutativeMonoid<int>
+    {
+        public static int Identity => 0;
+
+        public static int Combine(int left, int right) => Math.Max(left, right);
+    }
 
     private readonly struct TriangleComplex : IChainComplex<int>
     {

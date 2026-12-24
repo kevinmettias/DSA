@@ -70,4 +70,21 @@ public sealed class MatrixLieGroupLawTests
     {
         public static long Value => 7;
     }
+
+    // The series divides by 2!, which has no inverse modulo 2; and a matrix with no zero power has no finite series.
+    [Fact]
+    public void NilpotentExponential_WhereTheSeriesHasNoValue_IsRefused()
+    {
+        long[] shift = [0, 1, 0, 0, 0, 1, 0, 0, 0];
+
+        Assert.Throws<ArgumentException>(() => MatrixLieAlgebra<PrimeField<ModulusTwo>>.ExponentialOfNilpotent(shift, 3));
+        Assert.Throws<ArgumentException>(() => MatrixLieAlgebra<PrimeField<ModulusSeven>>.ExponentialOfNilpotent([1, 0, 0, 1], 2));
+        Assert.Equal([1, 1, 4, 0, 1, 1, 0, 0, 1], MatrixLieAlgebra<PrimeField<ModulusSeven>>.ExponentialOfNilpotent(shift, 3));
+        Assert.Equal([1, 1, 0, 1], MatrixLieAlgebra<PrimeField<ModulusTwo>>.ExponentialOfNilpotent([0, 1, 0, 0], 2));
+    }
+
+    private readonly struct ModulusTwo : IPrimeModulus
+    {
+        public static long Value => 2;
+    }
 }

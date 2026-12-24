@@ -1,3 +1,4 @@
+using System.Numerics;
 using DSAExperimentation.Domain.Mathematics.Algebra.EllipticCurves;
 
 namespace DSAExperimentation.Tests.Domain.Mathematics.Algebra.EllipticCurves;
@@ -54,4 +55,31 @@ public sealed class EllipticCurveTests
         Assert.Equal(EllipticPoint.Infinity, Curve.Multiply(point, 4));
         Assert.Equal(EllipticPoint.Infinity, Curve.Multiply(EllipticPoint.Finite(0, 0), 2));
     }
+
+    // Expected values by exact integer arithmetic: a curve over the largest prime an int holds, through a chosen point.
+    [Fact]
+    public void GroupLaw_OverAPrimeNearAnIntsLimit_StaysOnTheCurve()
+    {
+        const int Prime = int.MaxValue;
+        const int X = 2_000_000_000;
+        const int Y = 1_999_999_999;
+        const int A = 2_100_000_000;
+        var b = (int)(BigInteger.Remainder((BigInteger)Y * Y - (BigInteger)X * X * X - (BigInteger)A * X, Prime) + Prime);
+        var curve = new EllipticCurve(Prime, A, b % Prime);
+        var point = EllipticPoint.Finite(X, Y);
+        var twice = curve.Add(point, point);
+
+        Assert.True(curve.IsOnCurve(point));
+        Assert.True(IsOnCurveExactly(twice));
+        Assert.True(IsOnCurveExactly(curve.Add(twice, point)));
+        Assert.Equal(curve.Add(twice, twice), curve.Add(curve.Add(twice, point), point));
+        Assert.Equal(EllipticPoint.Infinity, curve.Add(point, curve.Negate(point)));
+
+        bool IsOnCurveExactly(EllipticPoint candidate)
+            => ((BigInteger)candidate.Y * candidate.Y - (BigInteger)candidate.X * candidate.X * candidate.X - (BigInteger)A * candidate.X - b) % Prime == 0;
+    }
+
+    [Fact]
+    public void Curve_OverACompositeModulus_IsRefused()
+        => Assert.Throws<ArgumentOutOfRangeException>(() => new EllipticCurve(15, 1, 1));
 }

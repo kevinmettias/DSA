@@ -62,7 +62,7 @@ public static class WeilTheorems
     public const string Rationality = "The zeta function of a curve over F_q is a rational function with a quadratic numerator.";
 
     /// <summary>The functional equation pairs T with 1/(qT).</summary>
-    public const string FunctionalEquation = "The zeta numerator satisfies the functional equation with roots closed under q/T.";
+    public const string FunctionalEquation = "The zeta numerator satisfies the functional equation, with roots closed under T to 1/(qT).";
 
     /// <summary>The Riemann hypothesis places all numerator roots on |T| = q^(-1/2).</summary>
     public const string RiemannHypothesis = "All Frobenius eigenvalues have absolute value sqrt(q).";

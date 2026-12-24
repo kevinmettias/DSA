@@ -25,7 +25,7 @@ public static class Mobius
 
         foreach (var prime in PrimeFactorization.Distinct(value))
         {
-            if (value % (prime * prime) == 0)
+            if (value / prime % prime == 0)
             {
                 return 0;
             }

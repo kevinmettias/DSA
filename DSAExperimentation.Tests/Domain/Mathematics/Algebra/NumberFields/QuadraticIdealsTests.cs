@@ -53,4 +53,22 @@ public sealed class QuadraticIdealsTests
         Assert.Equal(2, BinaryQuadraticForms.ClassNumber(-20));
         Assert.Equal(1, BinaryQuadraticForms.ClassNumber(-4));
     }
+
+    // The norm of a principal ideal is the generator's norm x^2 + 5y^2, here past an int.
+    [Fact]
+    public void Norms_PastAnInt_AreExact()
+    {
+        Assert.Equal(60_000L * 60_000 + 5 * 7 * 7, Ring.Principal(60_000, 7).Norm);
+        Assert.Equal(4L * 40_000 * 40_000, Ring.Multiply(Ring.Principal(40_000, 0), Ring.Principal(2, 0)).Norm);
+        Assert.Equal(new QuadraticIdeal(9 * 77_777, 0, 9 * 77_777), Ring.Multiply(Ring.Principal(77_777, 0), Ring.Principal(9, 0)));
+        Assert.True(Ring.Principal(50_000, 0).Contains(0, 1_000_000_000));
+        Assert.Equal(-4_294_967_296, new QuadraticForm(1, 0, 1 << 30).Discriminant);
+    }
+
+    [Fact]
+    public void ClassNumber_OfADiscriminantThatNoFormHas_IsRefused()
+    {
+        Assert.Equal([1, 3, 5, 7], new[] { -163, -23, -47, -71 }.Select(BinaryQuadraticForms.ClassNumber));
+        Assert.Throws<ArgumentOutOfRangeException>(() => BinaryQuadraticForms.ClassNumber(-6));
+    }
 }
