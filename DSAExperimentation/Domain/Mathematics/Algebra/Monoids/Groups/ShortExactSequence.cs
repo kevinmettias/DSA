@@ -1,4 +1,4 @@
-namespace DSAExperimentation.Domain.Mathematics.Algebra.Groups;
+namespace DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups;
 
 // 1 -> N -> G -> Q -> 1: G is an extension of Q by N. The first map is an injective homomorphism, the second a surjective
 // one, and what the second sends to Q's identity is exactly the first one's image, which is therefore normal in G with

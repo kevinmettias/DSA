@@ -6,6 +6,7 @@ namespace DSAExperimentation.Domain.Mathematics.Algebra.Representations;
 public static class RealMatrix
 {
     private const string DifferentInnerSizes = "The left matrix's columns and the right matrix's rows differ in number.";
+    private const string NotSquare = "Only a square matrix has a determinant.";
 
     /// <summary>Writes a closed-form entry out as a matrix.</summary>
     /// <param name="rows">How many rows it has.</param>
@@ -68,6 +69,62 @@ public static class RealMatrix
         ArgumentNullException.ThrowIfNull(matrix);
 
         return Tabulate(matrix.GetLength(1), matrix.GetLength(0), (row, column) => matrix[column, row]);
+    }
+
+    // Elimination with the largest entry of each column as its pivot. A row swap changes the sign, and adding a multiple of
+    // one row to another changes nothing, so the pivots' product is the determinant up to the swaps.
+    /// <summary>Computes the determinant, the factor by which the map scales signed volume.</summary>
+    /// <param name="matrix">A square matrix.</param>
+    /// <returns>Its determinant; 1 when it has no rows.</returns>
+    /// <exception cref="ArgumentException">The matrix is not square.</exception>
+    public static double Determinant(double[,] matrix)
+    {
+        ArgumentNullException.ThrowIfNull(matrix);
+        var size = matrix.GetLength(0);
+
+        if (matrix.GetLength(1) != size)
+        {
+            throw new ArgumentException(NotSquare, nameof(matrix));
+        }
+
+        var work = (double[,])matrix.Clone();
+        var determinant = 1.0;
+
+        for (var pivot = 0; pivot < size; pivot++)
+        {
+            var largest = Enumerable.Range(pivot, size - pivot).MaxBy(row => Math.Abs(work[row, pivot]));
+
+            if (work[largest, pivot] == 0)
+            {
+                return 0;
+            }
+
+            determinant *= largest == pivot ? work[pivot, pivot] : -work[largest, pivot];
+            Eliminate(work, pivot, largest);
+        }
+
+        return determinant;
+    }
+
+    // Swaps the chosen row into place and clears the pivot's column beneath it.
+    private static void Eliminate(double[,] work, int pivot, int chosen)
+    {
+        var size = work.GetLength(0);
+
+        for (var column = pivot; column < size; column++)
+        {
+            (work[pivot, column], work[chosen, column]) = (work[chosen, column], work[pivot, column]);
+        }
+
+        for (var row = pivot + 1; row < size; row++)
+        {
+            var factor = work[row, pivot] / work[pivot, pivot];
+
+            for (var column = pivot; column < size; column++)
+            {
+                work[row, column] -= factor * work[pivot, column];
+            }
+        }
     }
 
     /// <summary>Tells whether two matrices have the same shape and agree entry by entry.</summary>

@@ -1,28 +1,38 @@
-using System.Numerics;
 using DSAExperimentation.Algorithms.Graphs.ShortestPaths;
 using DSAExperimentation.DataStructures.Graphs;
-using DSAExperimentation.Domain.Mathematics.Algebra.Groups;
 using DSAExperimentation.Domain.Mathematics.Algebra.Harmonic;
 using DSAExperimentation.Domain.Mathematics.Algebra.Lie;
 using DSAExperimentation.Domain.Mathematics.Algebra.Modulus;
+using DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups;
 using DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.Permutations;
 using DSAExperimentation.Domain.Mathematics.Algebra.Polynomials;
 using DSAExperimentation.Domain.Mathematics.Algebra.Representations;
+using DSAExperimentation.Domain.Mathematics.Algebra.Rings;
 using DSAExperimentation.Domain.Mathematics.Topology;
 using DSAExperimentation.Domain.Science.Biochemistry;
+using Complex = System.Numerics.Complex;
 
 namespace DSAExperimentation.Domain.Science.Chemistry;
 
+// A rotation that maps a lattice to itself is an integer matrix in a basis of the lattice, so a rotation of order n in the
+// plane needs an integer two-by-two matrix whose eigenvalues are primitive n-th roots of unity. Their least polynomial has
+// the totient of n as its degree, so the totient must be at most two. In space the axis is a lattice direction and the
+// plane across it holds a lattice of its own, which gives the same orders.
 /// <summary>The crystallographic restriction on allowed lattice rotation orders.</summary>
 public static class CrystallographicRestriction
 {
-    /// <summary>The allowed lattice rotation orders 1, 2, 3, 4 and 6.</summary>
-    public static IReadOnlyList<int> AllowedRotationOrders { get; } = [1, 2, 3, 4, 6];
+    private const int PlaneDimension = 2;
+
+    // The totient of n is at least the square root of n/2, so no order above 8 has a totient of two or less.
+    private const int LargestCandidate = 2 * PlaneDimension * PlaneDimension;
+
+    /// <summary>The rotation orders a lattice in the plane or in space allows, ascending.</summary>
+    public static IReadOnlyList<int> AllowedRotationOrders { get; } = [.. Enumerable.Range(1, LargestCandidate).Where(IsAllowed)];
 
     /// <summary>Whether a rotation order is permitted in a lattice.</summary>
     /// <param name="order">The rotation order.</param>
-    /// <returns>True for 1, 2, 3, 4 or 6.</returns>
-    public static bool IsAllowed(int order) => AllowedRotationOrders.Contains(order);
+    /// <returns>True when an integer matrix of the plane has that order.</returns>
+    public static bool IsAllowed(int order) => order > 0 && EulerTotient.Of(order) <= PlaneDimension;
 
     /// <summary>The trace 2 cos(2π/order) of a rotation by 2π/order.</summary>
     /// <param name="order">The positive rotation order.</param>
@@ -34,50 +44,12 @@ public static class CrystallographicRestriction
     }
 }
 
-/// <summary>Chemical reaction-network deficiency and equilibrium-obstruction laws.</summary>
-public static class ReactionNetworkCrownLaws
-{
-    /// <summary>The deficiency δ = complexes − linkage classes − rank of the stoichiometric matrix.</summary>
-    /// <param name="complexCount">The number of reaction complexes.</param>
-    /// <param name="linkageClassCount">The number of linkage classes.</param>
-    /// <param name="stoichiometricRank">The stoichiometric matrix rank.</param>
-    /// <returns>The nonnegative network deficiency.</returns>
-    public static int Deficiency(int complexCount, int linkageClassCount, int stoichiometricRank)
-    {
-        ArgumentOutOfRangeException.ThrowIfNegative(complexCount);
-        ArgumentOutOfRangeException.ThrowIfNegative(linkageClassCount);
-        ArgumentOutOfRangeException.ThrowIfNegative(stoichiometricRank);
-        if (linkageClassCount > complexCount)
-        {
-            throw new ArgumentException("Linkage classes cannot exceed complexes.", nameof(linkageClassCount));
-        }
-
-        return complexCount - linkageClassCount - stoichiometricRank;
-    }
-
-    /// <summary>Whether deficiency zero plus weak reversibility forces a unique stable equilibrium.</summary>
-    /// <param name="deficiency">The network deficiency.</param>
-    /// <param name="weaklyReversible">Whether every reaction has a directed path back.</param>
-    /// <returns>True for deficiency zero and weak reversibility.</returns>
-    public static bool HasUniqueStableEquilibrium(int deficiency, bool weaklyReversible) =>
-        deficiency == 0 && weaklyReversible;
-}
-
-/// <summary>Jahn-Teller symmetry-breaking criterion for nonlinear molecules.</summary>
-public static class JahnTeller
-{
-    /// <summary>Whether a degenerate electronic state is predicted to distort.</summary>
-    /// <param name="degenerateElectronicState">Whether the electronic state is degenerate.</param>
-    /// <param name="isLinear">Whether the molecule is linear.</param>
-    /// <returns>True for a nonlinear molecule in a degenerate state.</returns>
-    public static bool PredictsDistortion(bool degenerateElectronicState, bool isLinear) =>
-        degenerateElectronicState && !isLinear;
-}
-
 /// <summary>Finite molecular point-group and crystallographic space-group models.</summary>
 public static class PointGroupModels
 {
-    private const int SpatialDimension = 3;
+    internal const int SpatialDimension = 3;
+    private const double ProductTolerance = 1e-9;
+    private const string NotAPointGroup = "The operations do not form a point group.";
 
     /// <summary>Builds the 3D rotation matrix for a cyclic point-group element.</summary>
     /// <param name="order">The cyclic group order, at least three.</param>
@@ -114,6 +86,23 @@ public static class PointGroupModels
     {
         ArgumentNullException.ThrowIfNull(operations);
         return operations.All(operation => operation.GetLength(0) == SpatialDimension) && OrthogonalGroup.IsFiniteSubgroup(operations, tolerance);
+    }
+
+    // For each operation of a point group, the index of the operation that doing it twice amounts to.
+    internal static int[] SquareOf(IReadOnlyList<double[,]> operations)
+    {
+        double[][,] listed = [.. operations];
+
+        return [.. listed.Select(operation => RealMatrix.Product(operation, operation))
+            .Select(square => Array.FindIndex(listed, other => RealMatrix.AreClose(square, other, ProductTolerance)))];
+    }
+
+    internal static void RequirePointGroup(IReadOnlyList<double[,]> operations)
+    {
+        if (!IsPointGroup(operations))
+        {
+            throw new ArgumentException(NotAPointGroup, nameof(operations));
+        }
     }
 }
 
@@ -190,29 +179,31 @@ public sealed class CrystallographicGroupModel
     }
 }
 
-/// <summary>Electron shell capacities 2n² and Slater determinant antisymmetry.</summary>
+// The hydrogen atom has a symmetry larger than the rotations, SO(4), which is two copies of SU(2) up to sign. The orbitals
+// of shell n are one irreducible representation of it, spin (n − 1)/2 of each copy, and a rotation in space acts on both
+// copies at once. Splitting that product under the rotations gives the subshells s, p, d, ... of the shell. That the atom has
+// this symmetry is taken from physics and not derived.
+/// <summary>Electron shells and their capacities, from the hydrogen atom's symmetry.</summary>
 public static class ShellFilling
 {
-    /// <summary>The electron capacity 2n² of shell n.</summary>
-    /// <param name="shellNumber">The principal shell number, positive.</param>
-    /// <returns>The shell capacity.</returns>
-    public static int Capacity(int shellNumber)
+    private const int SpinStates = 2;
+
+    /// <summary>The angular momenta of a shell's subshells.</summary>
+    /// <param name="shellNumber">The principal shell number n, positive.</param>
+    /// <returns>The angular momenta, ascending: 0 for s, 1 for p, 2 for d.</returns>
+    public static IReadOnlyList<int> Subshells(int shellNumber)
     {
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(shellNumber);
-        return 2 * shellNumber * shellNumber;
+        var twiceSpin = shellNumber - 1;
+
+        return [.. SpinDecomposition.OfProduct(twiceSpin, twiceSpin).Select(twiceMomentum => twiceMomentum / 2)];
     }
 
-    /// <summary>Hydrogen-shell degeneracy from the SO(4) ≈ SU(2)×SU(2) tensor product.</summary>
-    /// <param name="principalQuantumNumber">The principal shell number n, positive.</param>
-    /// <returns>The spin-orbital degeneracy 2·n·n.</returns>
-    public static int RepresentationDegeneracy(int principalQuantumNumber)
-    {
-        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(principalQuantumNumber);
-        var spinHalf = (principalQuantumNumber - 1) / 2.0;
-        var leftDimension = (int)((2 * spinHalf) + 1);
-        var rightDimension = leftDimension;
-        return 2 * leftDimension * rightDimension;
-    }
+    /// <summary>The electron capacity of a shell, added up over its subshells.</summary>
+    /// <param name="shellNumber">The principal shell number n, positive.</param>
+    /// <returns>Two electrons for each of a subshell's 2l + 1 orbitals.</returns>
+    public static int Capacity(int shellNumber) =>
+        Subshells(shellNumber).Sum(angularMomentum => SpinStates * SpinDecomposition.Weights(2 * angularMomentum).Count);
 }
 
 /// <summary>Exterior-algebra sign of a Slater determinant orbital ordering.</summary>
@@ -428,10 +419,16 @@ public static class Crystallography
 /// <summary>Orientation and topological chirality criteria.</summary>
 public static class ChiralityModels
 {
-    /// <summary>Whether a molecular point group without improper rotations is chiral.</summary>
-    /// <param name="containsImproperRotation">Whether an improper rotation is present.</param>
-    /// <returns>True when the point group is chiral.</returns>
-    public static bool IsChiral(bool containsImproperRotation) => !containsImproperRotation;
+    /// <summary>Whether a rigid molecule with a point group differs from its mirror image.</summary>
+    /// <param name="operations">The molecule's whole point group, as three-by-three matrices.</param>
+    /// <returns>True when every operation is a rotation: no mirror, no inversion and no rotation-reflection.</returns>
+    /// <exception cref="ArgumentException">The operations are no point group.</exception>
+    public static bool IsChiral(IReadOnlyList<double[,]> operations)
+    {
+        PointGroupModels.RequirePointGroup(operations);
+
+        return operations.All(operation => OrthogonalGroup.IsRotation(operation));
+    }
 
     // A mirror image negates the linking number, and so does reversing one ring. A ring with no direction of its own can be
     // read either way, so its mirror image may be the same catenane: the plain two-ring link is. With both rings directed

@@ -24,6 +24,13 @@ public static class OrthogonalGroup
                 tolerance);
     }
 
+    /// <summary>Tells whether a matrix is a rotation: orthogonal, and keeping left and right apart.</summary>
+    /// <param name="matrix">The matrix.</param>
+    /// <param name="tolerance">How far an entry of the product with the transpose may be from the identity's.</param>
+    /// <returns><see langword="true"/> when it is orthogonal and its determinant is 1 rather than -1.</returns>
+    public static bool IsRotation(double[,] matrix, double tolerance = 1e-9) =>
+        Contains(matrix, tolerance) && RealMatrix.Determinant(matrix) > 0;
+
     /// <summary>Tells whether a finite set of matrices is a subgroup of the orthogonal group.</summary>
     /// <param name="elements">The matrices, all of one size.</param>
     /// <param name="tolerance">How far apart the entries of two equal matrices may be.</param>

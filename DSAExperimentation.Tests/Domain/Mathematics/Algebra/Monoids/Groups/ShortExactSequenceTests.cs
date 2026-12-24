@@ -1,6 +1,6 @@
-using DSAExperimentation.Domain.Mathematics.Algebra.Groups;
+using DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups;
 
-namespace DSAExperimentation.Tests.Domain.Mathematics.Algebra.Groups;
+namespace DSAExperimentation.Tests.Domain.Mathematics.Algebra.Monoids.Groups;
 
 // The two extensions of C2 by C2, and one sequence broken at each place exactness can fail.
 public sealed partial class ShortExactSequenceTests

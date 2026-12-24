@@ -1,4 +1,4 @@
-namespace DSAExperimentation.Domain.Mathematics.Algebra.Groups;
+namespace DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups;
 
 // A finite group whose elements and operation are known only at run time, such as the symmetries of a lattice whose size
 // is a constructor argument. IGroup is the contract where the group is fixed by a type. Nothing here assumes the laws:

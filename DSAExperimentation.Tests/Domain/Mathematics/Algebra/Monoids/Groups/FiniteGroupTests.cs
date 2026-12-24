@@ -1,6 +1,6 @@
-using DSAExperimentation.Domain.Mathematics.Algebra.Groups;
+using DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups;
 
-namespace DSAExperimentation.Tests.Domain.Mathematics.Algebra.Groups;
+namespace DSAExperimentation.Tests.Domain.Mathematics.Algebra.Monoids.Groups;
 
 public sealed partial class FiniteGroupTests
 {

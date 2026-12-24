@@ -20,6 +20,15 @@ public sealed partial class OrthogonalGroupTests
     }
 
     [Fact]
+    public void IsRotation_OnlyOrthogonalMatricesThatKeepOrientation()
+    {
+        Assert.All([Identity, QuarterTurn, HalfTurn, ThreeQuarterTurn], matrix => Assert.True(OrthogonalGroup.IsRotation(matrix)));
+        Assert.False(OrthogonalGroup.IsRotation(Reflection));
+        Assert.False(OrthogonalGroup.IsRotation(new double[,] { { -1, 0, 0 }, { 0, -1, 0 }, { 0, 0, -1 } }));
+        Assert.False(OrthogonalGroup.IsRotation(new double[,] { { 2, 0 }, { 0, 0.5 } }));
+    }
+
+    [Fact]
     public void IsFiniteSubgroup_WhenEveryProductIsAMember()
     {
         Assert.True(OrthogonalGroup.IsFiniteSubgroup([Identity]));
