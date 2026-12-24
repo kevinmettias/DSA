@@ -142,19 +142,17 @@ public static class AutomataAlgorithms
         return new Dfa([.. alphabet], transitions, accepting, groups[dfa.StartState]);
     }
 
-    /// <summary>Computes the syntactic monoid of a minimal DFA's language.</summary>
-    /// <param name="dfa">The deterministic automaton.</param>
-    /// <returns>The number of distinct word-induced transformations.</returns>
+    // Two words act alike when they can replace each other in every word of the language, and that is when they move
+    // the states of the minimal automaton alike. The empty language keeps a start state that accepts nothing, which is
+    // as good as no state, so it counts as one that every word has already fallen off.
+    /// <summary>Computes the syntactic monoid of a DFA's language.</summary>
+    /// <param name="dfa">The deterministic automaton, minimal or not.</param>
+    /// <returns>The number of classes of words that act differently on the language.</returns>
     public static SyntacticMonoid SyntacticMonoid(IDeterministicFiniteAutomaton dfa)
     {
-        ArgumentNullException.ThrowIfNull(dfa);
+        dfa = Minimize(dfa);
         var alphabet = dfa.Alphabet;
-        var identity = new int[dfa.StateCount];
-
-        for (var state = 0; state < dfa.StateCount; state++)
-        {
-            identity[state] = state;
-        }
+        int[] identity = [.. UsefulStates(dfa).Select((useful, state) => useful ? state : -1)];
 
         var seen = new Dictionary<string, int> { [TransformKey(identity)] = 0 };
         var queue = new Queue<int[]>();

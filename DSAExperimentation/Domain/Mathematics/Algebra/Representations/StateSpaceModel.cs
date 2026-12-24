@@ -1,3 +1,4 @@
+using System.Numerics;
 using DSAExperimentation.Domain.Computing.FloatingPoint;
 
 namespace DSAExperimentation.Domain.Mathematics.Algebra.Representations;
@@ -5,7 +6,6 @@ namespace DSAExperimentation.Domain.Mathematics.Algebra.Representations;
 /// <summary>A discrete-time linear state-space model.</summary>
 public sealed class StateSpaceModel
 {
-    private const double RoundingFactor = 8;
     private readonly double[][] _a;
     private readonly double[][] _b;
     private readonly double[][] _c;
@@ -106,70 +106,71 @@ public sealed class StateSpaceModel
         return (nextState, output);
     }
 
-    /// <summary>Tests whether some input sequence drives the model from any state to any other.</summary>
+    /// <summary>
+    /// Tests whether some input sequence drives the model from any state to any other. The answer is exact for the
+    /// entries as they are stored, and as stored 0.1 + 0.2 is not 0.3. A system that is uncontrollable on paper is
+    /// therefore usually reported as controllable when its entries were rounded; scale such a system to integers first.
+    /// </summary>
     /// <returns>True when the columns of B, AB, ..., A^(n-1)B span the state space.</returns>
     public bool IsControllable() => ReachableDimension(_a, _b) == StateCount;
 
-    /// <summary>Tests whether the outputs of finitely many steps determine the initial state.</summary>
+    /// <summary>
+    /// Tests whether the outputs of finitely many steps determine the initial state. The answer is exact for the entries
+    /// as they are stored, so <see cref="IsControllable"/>'s warning about rounded entries applies here too.
+    /// </summary>
     /// <returns>True when the rows of C, CA, ..., CA^(n-1) span the state space: the dual of controllability.</returns>
     public bool IsObservable() => ReachableDimension(Transpose(_a), Transpose(_c)) == StateCount;
 
-    // The powers of A line up with its dominant eigenvector, so the matrix [B, AB, ...] looks rank-deficient
-    // long before it is. Its column space is built from an orthonormal basis instead: each new direction is
-    // multiplied by A and only the part outside the basis is kept, unless that part is rounding noise.
+    // Whether a direction is new depends on whether what is left of it is zero, and rounding cannot tell that from a small
+    // remainder in every system. So the space is spanned in integers: scaling A as a whole, or an input by itself, does
+    // not change it. Each new vector is multiplied by A once, and only its part outside the span so far is kept.
     private static int ReachableDimension(double[][] a, double[][] b)
     {
-        var basis = new List<double[]>();
+        var size = a.Length;
+        var matrix = CommonIntegerMultiple.Of([.. a.SelectMany(row => row)]).Chunk(size).ToArray();
+        var basis = new List<(int Pivot, BigInteger[] Vector)>();
 
         foreach (var column in Transpose(b))
         {
-            Extend(basis, column, Norm(column));
+            Extend(basis, CommonIntegerMultiple.Of(column));
         }
 
-        for (var index = 0; index < basis.Count; index++)
+        for (var index = 0; index < basis.Count && basis.Count < size; index++)
         {
-            var direction = basis[index];
-            var image = a.Select(row => row.Zip(direction, (entry, part) => entry * part).Sum()).ToArray();
-            var size = a.Select(row => row.Zip(direction, (entry, part) => Math.Abs(entry * part)).Sum()).ToArray();
-            Extend(basis, image, Norm(size));
+            var vector = basis[index].Vector;
+            Extend(basis, [.. matrix.Select(row =>
+                row.Zip(vector, (entry, part) => entry * part).Aggregate(BigInteger.Zero, BigInteger.Add))]);
         }
 
         return basis.Count;
     }
 
-    private static void Extend(List<double[]> basis, double[] vector, double size)
+    // Each vector is zero at the pivots of the ones before it, so clearing the pivots in order clears them all.
+    private static void Extend(List<(int Pivot, BigInteger[] Vector)> basis, BigInteger[] vector)
     {
-        if (size == 0 || basis.Count == vector.Length)
+        foreach (var (pivot, other) in basis)
         {
-            return;
-        }
+            var factor = vector[pivot];
 
-        var residue = vector.Select(entry => entry / size).ToArray();
-
-        // The second pass removes what rounding leaves of the first.
-        for (var pass = 0; pass < 2; pass++)
-        {
-            foreach (var direction in basis)
+            if (!factor.IsZero)
             {
-                var projection = residue.Zip(direction, (first, second) => first * second).Sum();
-                for (var index = 0; index < residue.Length; index++)
-                {
-                    residue[index] -= projection * direction[index];
-                }
+                vector = WithoutCommonFactor(
+                    [.. vector.Zip(other, (entry, part) => (entry * other[pivot]) - (part * factor))]);
             }
         }
 
-        var remaining = Norm(residue);
-        if (remaining > RoundingFactor * vector.Length * Binary64.MachineEpsilon)
+        var first = Array.FindIndex(vector, entry => !entry.IsZero);
+
+        if (first >= 0)
         {
-            basis.Add([.. residue.Select(entry => entry / remaining)]);
+            basis.Add((first, WithoutCommonFactor(vector)));
         }
     }
 
-    private static double Norm(double[] vector)
+    private static BigInteger[] WithoutCommonFactor(BigInteger[] vector)
     {
-        var largest = vector.Max(Math.Abs);
-        return largest == 0 ? 0 : largest * Math.Sqrt(vector.Sum(entry => entry / largest * (entry / largest)));
+        var divisor = vector.Aggregate(BigInteger.Zero, BigInteger.GreatestCommonDivisor);
+        return divisor <= BigInteger.One ? vector : [.. vector.Select(entry => entry / divisor)];
     }
 
     private static double[][] Transpose(double[][] matrix) =>

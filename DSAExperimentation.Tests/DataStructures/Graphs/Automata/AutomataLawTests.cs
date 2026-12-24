@@ -131,4 +131,49 @@ public sealed class AutomataLawTests
 
         Assert.Equal(3, AutomataAlgorithms.SyntacticMonoid(minimized).Size);
     }
+
+    // Every word acts alike on a language that contains no word, and on one that contains every word.
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void SyntacticMonoid_OfTheEmptyAndTheFullLanguage_IsTrivial(bool full)
+    {
+        RegexNode language = full ? RegexNode.Star(RegexNode.Literal('a')) : RegexNode.Empty;
+        var dfa = AutomataAlgorithms.DfaFromRegex(language, ['a']);
+
+        Assert.Equal(1, AutomataAlgorithms.SyntacticMonoid(AutomataAlgorithms.Minimize(dfa)).Size);
+        Assert.Equal(1, AutomataAlgorithms.SyntacticMonoid(dfa).Size);
+    }
+
+    // The monoid belongs to the language, so an automaton with states to spare gives the same one. Two words act
+    // alike when they are accepted in the same contexts; short contexts tell all the classes of these languages apart.
+    [Fact]
+    public void SyntacticMonoid_CountsTheWordsThatDifferInSomeContext()
+    {
+        RegexNode[] languages =
+        [
+            RegexNode.Empty,
+            RegexNode.Literal('a'),
+            RegexNode.Star(RegexNode.Concat(RegexNode.Literal('a'), RegexNode.Literal('b'))),
+            RegexNode.Concat(RegexNode.Star(RegexNode.Union(RegexNode.Literal('a'), RegexNode.Literal('b'))), RegexNode.Literal('a')),
+        ];
+        string[] words = [.. WordsUpTo(4)];
+        string[] contexts = [.. WordsUpTo(3)];
+
+        Assert.All(languages, language =>
+        {
+            var dfa = AutomataAlgorithms.DfaFromRegex(language, Alphabet);
+            var classes = words
+                .Select(word => string.Concat(contexts.SelectMany(before => contexts.Select(after =>
+                    dfa.Contains(before + word + after) ? '1' : '0'))))
+                .Distinct()
+                .Count();
+
+            Assert.Equal(classes, AutomataAlgorithms.SyntacticMonoid(dfa).Size);
+        });
+    }
+
+    private static IEnumerable<string> WordsUpTo(int length) =>
+        Enumerable.Range(0, length + 1).SelectMany(size => Enumerable.Range(0, 1 << size)
+            .Select(bits => string.Concat(Enumerable.Range(0, size).Select(index => ((bits >> index) & 1) == 0 ? 'a' : 'b'))));
 }
