@@ -12,11 +12,11 @@ Repository-wide documentation map: [DOCUMENTS.md](DOCUMENTS.md).
 
 - [ARCHITECTURE.md](ARCHITECTURE.md) — Active rules: the rules in force, with every stable section number (3151 lines).
 - [ARCHITECTURE-RATIONALE.md](ARCHITECTURE-RATIONALE.md) — Rationale: detailed operational notes, migration status and case studies (585 lines).
-- [ARCHITECTURE-HISTORY.md](ARCHITECTURE-HISTORY.md) — History: how the rules changed and the migration decision log (4286 lines).
+- [ARCHITECTURE-HISTORY.md](ARCHITECTURE-HISTORY.md) — History: how the rules changed and the migration decision log (4322 lines).
 - [ARCHITECTURE-EVIDENCE.md](ARCHITECTURE-EVIDENCE.md) — Evidence: measurements, run logs and generated-code inspections (596 lines).
 - [ARCHITECTURE-REPRESENTATIONS.md](ARCHITECTURE-REPRESENTATIONS.md) — Decisions: the detailed representation-decision rationale (1041 lines).
 - [ARCHITECTURE-EXAMPLES.md](ARCHITECTURE-EXAMPLES.md) — Worked examples: the worked examples linked from the active rules (920 lines).
-- [ARCHITECTURE-INVENTORY.md](ARCHITECTURE-INVENTORY.md) — Inventory: the folder and type inventories (257 lines).
+- [ARCHITECTURE-INVENTORY.md](ARCHITECTURE-INVENTORY.md) — Inventory: the folder and type inventories (264 lines).
 
 ## Stable section map
 
@@ -94,7 +94,7 @@ carrying the number is listed under it.
 - `17.3` — [17.3 Tier 4: a solution class holds *every* strategy, not just the good one](ARCHITECTURE.md#173-tier-4-a-solution-class-holds-every-strategy-not-just-the-good-one) (Active rules, line 1018)
 - `17.4` — [17.4 The hoisted-overload rule](ARCHITECTURE.md#174-the-hoisted-overload-rule) (Active rules, line 1070)
 - `17.5` — [17.5 What a baseline arm may use](ARCHITECTURE.md#175-what-a-baseline-arm-may-use) (Active rules, line 1096)
-- `17.6` — [17.6 Tier 3: what a problem says about its world](ARCHITECTURE.md#176-tier-3-what-a-problem-says-about-its-world) (Active rules, line 1211); [§17.6 The criterion that first got `Domain/` wrong](ARCHITECTURE-HISTORY.md#176-the-criterion-that-first-got-domain-wrong) (History, line 272); [17.6 Domain models](ARCHITECTURE-INVENTORY.md#176-domain-models) (Inventory, line 197)
+- `17.6` — [17.6 Tier 3: what a problem says about its world](ARCHITECTURE.md#176-tier-3-what-a-problem-says-about-its-world) (Active rules, line 1211); [§17.6 The criterion that first got `Domain/` wrong](ARCHITECTURE-HISTORY.md#176-the-criterion-that-first-got-domain-wrong) (History, line 272); [17.6 Domain models](ARCHITECTURE-INVENTORY.md#176-domain-models) (Inventory, line 204)
 - `17.6a` — [17.6a How the tier order is enforced](ARCHITECTURE.md#176a-how-the-tier-order-is-enforced) (Active rules, line 1297); [§17.6a How the tier order came to be enforced](ARCHITECTURE-HISTORY.md#176a-how-the-tier-order-came-to-be-enforced) (History, line 314)
 - `17.6b` — [17.6b Mechanisms: a rule of their own that the caller observes](ARCHITECTURE.md#176b-mechanisms-a-rule-of-their-own-that-the-caller-observes) (Active rules, line 1377)
 - `17.6c` — [17.6c Nothing below the harness touches the machine](ARCHITECTURE.md#176c-nothing-below-the-harness-touches-the-machine) (Active rules, line 1435)
@@ -104,7 +104,7 @@ carrying the number is listed under it.
 - `17.10` — [17.10 Migration status](ARCHITECTURE.md#1710-migration-status) (Active rules, line 1534); [17.10 Migration status](ARCHITECTURE-RATIONALE.md#1710-migration-status) (Rationale, line 162); [17.10 Migration status and decision log](ARCHITECTURE-HISTORY.md#1710-migration-status-and-decision-log) (History, line 412)
 - `17.11` — [17.11 What every harness shares: LeetCode's conventions, a project of their own](ARCHITECTURE.md#1711-what-every-harness-shares-leetcodes-conventions-a-project-of-their-own) (Active rules, line 1537); [§17.11 The registry harness](ARCHITECTURE-HISTORY.md#1711-the-registry-harness) (History, line 360)
 - `17.12` — [17.12 The LeetCode catalog: what LeetCode says, and the cases a harness runs](ARCHITECTURE.md#1712-the-leetcode-catalog-what-leetcode-says-and-the-cases-a-harness-runs) (Active rules, line 1574)
-- `17.13` — [17.13 The catalog harness: generated benchmarks and one test, not a class per problem](ARCHITECTURE.md#1713-the-catalog-harness-generated-benchmarks-and-one-test-not-a-class-per-problem) (Active rules, line 1656); [17.13 Enrollment history](ARCHITECTURE-HISTORY.md#1713-enrollment-history) (History, line 3880)
+- `17.13` — [17.13 The catalog harness: generated benchmarks and one test, not a class per problem](ARCHITECTURE.md#1713-the-catalog-harness-generated-benchmarks-and-one-test-not-a-class-per-problem) (Active rules, line 1656); [17.13 Enrollment history](ARCHITECTURE-HISTORY.md#1713-enrollment-history) (History, line 3916)
 - `18` — [18. Testing policy: every tier tests itself](ARCHITECTURE.md#18-testing-policy-every-tier-tests-itself) (Active rules, line 2018); [§18 The coverage pass](ARCHITECTURE-HISTORY.md#18-the-coverage-pass) (History, line 378)
 - `18.1` — [18.1 What "direct unit test" means here](ARCHITECTURE.md#181-what-direct-unit-test-means-here) (Active rules, line 2028)
 - `18.2` — [18.2 Why the naming rule is load-bearing, not cosmetic](ARCHITECTURE.md#182-why-the-naming-rule-is-load-bearing-not-cosmetic) (Active rules, line 2042)
@@ -319,7 +319,7 @@ carrying the number is listed under it.
 - [§17.11 The registry harness](ARCHITECTURE-HISTORY.md#1711-the-registry-harness) (line 360)
 - [§18 The coverage pass](ARCHITECTURE-HISTORY.md#18-the-coverage-pass) (line 378)
 - [17.10 Migration status and decision log](ARCHITECTURE-HISTORY.md#1710-migration-status-and-decision-log) (line 412)
-- [17.13 Enrollment history](ARCHITECTURE-HISTORY.md#1713-enrollment-history) (line 3880)
+- [17.13 Enrollment history](ARCHITECTURE-HISTORY.md#1713-enrollment-history) (line 3916)
 
 ### ARCHITECTURE-EVIDENCE.md — Evidence
 
@@ -395,6 +395,6 @@ carrying the number is listed under it.
 - [13.3 Algorithms folders and types](ARCHITECTURE-INVENTORY.md#133-algorithms-folders-and-types) (line 70)
 - [13.3 Mechanisms folders and types](ARCHITECTURE-INVENTORY.md#133-mechanisms-folders-and-types) (line 120)
 - [13.3 Domain folders and types](ARCHITECTURE-INVENTORY.md#133-domain-folders-and-types) (line 134)
-- [17.6 Domain models](ARCHITECTURE-INVENTORY.md#176-domain-models) (line 197)
+- [17.6 Domain models](ARCHITECTURE-INVENTORY.md#176-domain-models) (line 204)
 
 The active rules: [ARCHITECTURE.md](ARCHITECTURE.md).

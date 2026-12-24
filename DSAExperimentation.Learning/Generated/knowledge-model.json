@@ -385,6 +385,20 @@
       "source": "declaration: generic constraint"
     },
     {
+      "from": "DSAExperimentation.Algorithms.Codes.ByteOrderMarks",
+      "kind": "requires",
+      "to": "DSAExperimentation.Domain.Computing.TextEncodings.ITextEncoding",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Algorithms.Codes.TextCodec\u00601",
+      "kind": "requires",
+      "to": "DSAExperimentation.Domain.Computing.TextEncodings.ITextEncoding",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
       "from": "DSAExperimentation.Algorithms.Graphs.Bipartiteness.BipartiteCheck",
       "kind": "requires",
       "to": "DSAExperimentation.DataStructures.Graphs.IChildOrder\u00603",
@@ -3549,6 +3563,62 @@
       "source": "declaration: generic constraint"
     },
     {
+      "from": "DSAExperimentation.Algorithms.Search.GameSearch.CandidateGame\u00604",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Game.IAlternatingGame\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Algorithms.Search.GameSearch.CandidateGame\u00604",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Game.ITransition\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Algorithms.Search.GameSearch.CandidateGame\u00604",
+      "kind": "requires",
+      "to": "DSAExperimentation.Algorithms.Search.GameSearch.ICandidateMoves\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Algorithms.Search.GameSearch.CandidateGame\u00604",
+      "kind": "requires",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Game.IAlternatingGame\u00602",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Algorithms.Search.GameSearch.CandidateOrdering\u00604",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Game.IMoveOrdering\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Algorithms.Search.GameSearch.CandidateOrdering\u00604",
+      "kind": "requires",
+      "to": "DSAExperimentation.Algorithms.Search.GameSearch.ICandidateMoves\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Algorithms.Search.GameSearch.CandidateOrdering\u00604",
+      "kind": "requires",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Game.IMoveOrdering\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Algorithms.Search.GameSearch.CandidateOrdering\u00604",
+      "kind": "requires",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Game.ITransition\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
       "from": "DSAExperimentation.Algorithms.Search.GameSearch.CodeBreaking.CodeBreaker\u00602",
       "kind": "requires",
       "to": "DSAExperimentation.Algorithms.Search.GameSearch.CodeBreaking.IGuessStrategy",
@@ -3568,6 +3638,13 @@
       "to": "DSAExperimentation.Domain.Games.CodeBreaking.IFeedbackRule",
       "evidence": "Declared",
       "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Algorithms.Search.GameSearch.CodeBreaking.ExpectedClassSize",
+      "kind": "implements",
+      "to": "DSAExperimentation.Algorithms.Search.GameSearch.CodeBreaking.IPartitionObjective",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
     },
     {
       "from": "DSAExperimentation.Algorithms.Search.GameSearch.CodeBreaking.FirstConsistentGuess",
@@ -3624,6 +3701,55 @@
       "to": "DSAExperimentation.Domain.Games.CodeBreaking.IFeedbackRule",
       "evidence": "Declared",
       "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Algorithms.Search.GameSearch.CodeBreaking.LargestClass",
+      "kind": "implements",
+      "to": "DSAExperimentation.Algorithms.Search.GameSearch.CodeBreaking.IPartitionObjective",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Algorithms.Search.GameSearch.CodeBreaking.MostClasses",
+      "kind": "implements",
+      "to": "DSAExperimentation.Algorithms.Search.GameSearch.CodeBreaking.IPartitionObjective",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Algorithms.Search.GameSearch.CodeBreaking.PartitionGuess\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.Algorithms.Search.GameSearch.CodeBreaking.IGuessStrategy",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Algorithms.Search.GameSearch.CodeBreaking.PartitionGuess\u00601",
+      "kind": "requires",
+      "to": "DSAExperimentation.Algorithms.Search.GameSearch.CodeBreaking.IPartitionObjective",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Algorithms.Search.GameSearch.CodeBreaking.PartitionGuess\u00601",
+      "kind": "requires",
+      "to": "DSAExperimentation.Domain.Games.CodeBreaking.ICodeSpace",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Algorithms.Search.GameSearch.CodeBreaking.PartitionGuess\u00601",
+      "kind": "requires",
+      "to": "DSAExperimentation.Domain.Games.CodeBreaking.IFeedbackRule",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Algorithms.Search.GameSearch.CodeBreaking.RemainingEntropy",
+      "kind": "implements",
+      "to": "DSAExperimentation.Algorithms.Search.GameSearch.CodeBreaking.IPartitionObjective",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
     },
     {
       "from": "DSAExperimentation.Algorithms.Search.GameSearch.DeeperReplaces",
@@ -3668,6 +3794,41 @@
       "source": "declaration: generic constraint"
     },
     {
+      "from": "DSAExperimentation.Algorithms.Search.GameSearch.Draughts.MaterialAndAdvance\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Game.IStaticEvaluation\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Algorithms.Search.GameSearch.Draughts.MaterialAndAdvance\u00601",
+      "kind": "requires",
+      "to": "DSAExperimentation.Domain.Games.Draughts.IDraughtsRules",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Algorithms.Search.GameSearch.EvenEstimate\u00602",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Game.IStaticEvaluation\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Algorithms.Search.GameSearch.FewestMoves",
+      "kind": "requires",
+      "to": "DSAExperimentation.Algorithms.Search.GameSearch.IMovesLeft\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Algorithms.Search.GameSearch.FewestMoves",
+      "kind": "requires",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Game.ITransition\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
       "from": "DSAExperimentation.Algorithms.Search.GameSearch.GameTreeSearch",
       "kind": "requires",
       "to": "DSAExperimentation.Algorithms.Search.GameSearch.ICutoffRule\u00601",
@@ -3701,6 +3862,125 @@
       "to": "DSAExperimentation.Domain.Mathematics.Algebra.Game.IStaticEvaluation\u00602",
       "evidence": "Declared",
       "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Algorithms.Search.GameSearch.Go.AreaLead\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Game.IStaticEvaluation\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Algorithms.Search.GameSearch.Go.AreaLead\u00601",
+      "kind": "requires",
+      "to": "DSAExperimentation.Domain.Games.Go.IGoRules",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Algorithms.Search.GameSearch.Go.KeepOwnEyes\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.Algorithms.Search.GameSearch.MonteCarlo.IPlayoutPolicy\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Algorithms.Search.GameSearch.Go.KeepOwnEyes\u00601",
+      "kind": "requires",
+      "to": "DSAExperimentation.Domain.Games.Go.IGoRules",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Algorithms.Search.GameSearch.Go.PassFirst",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Game.IMoveOrdering\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Algorithms.Search.GameSearch.Hex.ConnectionLead",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Game.IStaticEvaluation\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Algorithms.Search.GameSearch.Hex.WinByConnection",
+      "kind": "implements",
+      "to": "DSAExperimentation.Algorithms.Search.GameSearch.Threats.IForcedWin\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Algorithms.Search.GameSearch.MonteCarlo.MonteCarloTreeSearch",
+      "kind": "requires",
+      "to": "DSAExperimentation.Algorithms.Search.GameSearch.MonteCarlo.IPlayoutPolicy\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Algorithms.Search.GameSearch.MonteCarlo.MonteCarloTreeSearch",
+      "kind": "requires",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Game.IAlternatingGame\u00602",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Algorithms.Search.GameSearch.MonteCarlo.MonteCarloTreeSearch",
+      "kind": "requires",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Game.IStaticEvaluation\u00602",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Algorithms.Search.GameSearch.MonteCarlo.MonteCarloTreeSearch\u002BTree\u00605",
+      "kind": "requires",
+      "to": "DSAExperimentation.Algorithms.Search.GameSearch.MonteCarlo.IPlayoutPolicy\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Algorithms.Search.GameSearch.MonteCarlo.MonteCarloTreeSearch\u002BTree\u00605",
+      "kind": "requires",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Game.IAlternatingGame\u00602",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Algorithms.Search.GameSearch.MonteCarlo.MonteCarloTreeSearch\u002BTree\u00605",
+      "kind": "requires",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Game.IStaticEvaluation\u00602",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Algorithms.Search.GameSearch.MonteCarlo.MonteCarloTreeSearch\u002BTree\u00605\u002BNode",
+      "kind": "requires",
+      "to": "DSAExperimentation.Algorithms.Search.GameSearch.MonteCarlo.IPlayoutPolicy\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Algorithms.Search.GameSearch.MonteCarlo.MonteCarloTreeSearch\u002BTree\u00605\u002BNode",
+      "kind": "requires",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Game.IAlternatingGame\u00602",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Algorithms.Search.GameSearch.MonteCarlo.MonteCarloTreeSearch\u002BTree\u00605\u002BNode",
+      "kind": "requires",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Game.IStaticEvaluation\u00602",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Algorithms.Search.GameSearch.MonteCarlo.UniformPlayout\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.Algorithms.Search.GameSearch.MonteCarlo.IPlayoutPolicy\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
     },
     {
       "from": "DSAExperimentation.Algorithms.Search.GameSearch.MoveNumberOrder\u00601",
@@ -3769,6 +4049,27 @@
       "from": "DSAExperimentation.Algorithms.Search.GameSearch.OctalGames.OctalPlay\u00601",
       "kind": "requires",
       "to": "DSAExperimentation.Domain.Games.OctalGames.IOctalCode",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Algorithms.Search.GameSearch.PositionalGames.CellsNearStones\u00602",
+      "kind": "implements",
+      "to": "DSAExperimentation.Algorithms.Search.GameSearch.ICandidateMoves\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Algorithms.Search.GameSearch.PositionalGames.CellsNearStones\u00602",
+      "kind": "requires",
+      "to": "DSAExperimentation.Domain.Games.PositionalGames.InARow.IMnkShape",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Algorithms.Search.GameSearch.PositionalGames.CellsNearStones\u00602",
+      "kind": "requires",
+      "to": "DSAExperimentation.Domain.Games.PositionalGames.InARow.IOverlineRule",
       "evidence": "Declared",
       "source": "declaration: generic constraint"
     },
@@ -3864,6 +4165,27 @@
       "source": "declaration: generic constraint"
     },
     {
+      "from": "DSAExperimentation.Algorithms.Search.GameSearch.PositionalGames.WinByFours\u00602",
+      "kind": "implements",
+      "to": "DSAExperimentation.Algorithms.Search.GameSearch.Threats.IForcedWin\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Algorithms.Search.GameSearch.PositionalGames.WinByFours\u00602",
+      "kind": "requires",
+      "to": "DSAExperimentation.Domain.Games.PositionalGames.InARow.IMnkShape",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Algorithms.Search.GameSearch.PositionalGames.WinByFours\u00602",
+      "kind": "requires",
+      "to": "DSAExperimentation.Domain.Games.PositionalGames.InARow.IOverlineRule",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
       "from": "DSAExperimentation.Algorithms.Search.GameSearch.PropertyMapTranspositionTable\u00603",
       "kind": "implements",
       "to": "DSAExperimentation.Algorithms.Search.GameSearch.ITranspositionTable\u00602",
@@ -3948,6 +4270,20 @@
       "source": "declaration: generic constraint"
     },
     {
+      "from": "DSAExperimentation.Algorithms.Search.GameSearch.Reversi.CornersAndMobility",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Game.IStaticEvaluation\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Algorithms.Search.GameSearch.Reversi.CornersFirst",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Game.IMoveOrdering\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
       "from": "DSAExperimentation.Algorithms.Search.GameSearch.SpragueGrundy",
       "kind": "requires",
       "to": "DSAExperimentation.Domain.Mathematics.Algebra.Game.IImpartialGame\u00601",
@@ -3997,6 +4333,118 @@
       "source": "declaration: generic constraint"
     },
     {
+      "from": "DSAExperimentation.Algorithms.Search.GameSearch.Tetris.FallingPiece\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Game.ITransition\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Algorithms.Search.GameSearch.Tetris.FallingPiece\u00601",
+      "kind": "requires",
+      "to": "DSAExperimentation.Domain.Games.Tetris.IRotationSystem",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Algorithms.Search.GameSearch.Tetris.RestingPlacements",
+      "kind": "requires",
+      "to": "DSAExperimentation.Domain.Games.Tetris.IRotationSystem",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Algorithms.Search.GameSearch.Tetris.TetrisPlayer\u00602",
+      "kind": "requires",
+      "to": "DSAExperimentation.Algorithms.Search.GameSearch.Tetris.IPlacementRating",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Algorithms.Search.GameSearch.Tetris.TetrisPlayer\u00602",
+      "kind": "requires",
+      "to": "DSAExperimentation.Domain.Games.Tetris.IRotationSystem",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Algorithms.Search.GameSearch.Tetris.WellShapeRating",
+      "kind": "implements",
+      "to": "DSAExperimentation.Algorithms.Search.GameSearch.Tetris.IPlacementRating",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Algorithms.Search.GameSearch.Threats.ContinuousThreats\u00605",
+      "kind": "implements",
+      "to": "DSAExperimentation.Algorithms.Search.GameSearch.Threats.IForcedWin\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Algorithms.Search.GameSearch.Threats.ContinuousThreats\u00605",
+      "kind": "requires",
+      "to": "DSAExperimentation.Algorithms.Search.GameSearch.Threats.IForcedWin\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Algorithms.Search.GameSearch.Threats.ContinuousThreats\u00605",
+      "kind": "requires",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Game.IAlternatingGame\u00602",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Algorithms.Search.GameSearch.Threats.ContinuousThreats\u00605",
+      "kind": "requires",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Game.IPassing\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Algorithms.Search.GameSearch.Threats.ProvedGame\u00604",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Game.IAlternatingGame\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Algorithms.Search.GameSearch.Threats.ProvedGame\u00604",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Game.ITransition\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Algorithms.Search.GameSearch.Threats.ProvedGame\u00604",
+      "kind": "requires",
+      "to": "DSAExperimentation.Algorithms.Search.GameSearch.Threats.IForcedWin\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Algorithms.Search.GameSearch.Threats.ProvedGame\u00604",
+      "kind": "requires",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Game.IAlternatingGame\u00602",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Algorithms.Search.GameSearch.Threats.WinAtOnce\u00603",
+      "kind": "implements",
+      "to": "DSAExperimentation.Algorithms.Search.GameSearch.Threats.IForcedWin\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Algorithms.Search.GameSearch.Threats.WinAtOnce\u00603",
+      "kind": "requires",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Game.IAlternatingGame\u00602",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
       "from": "DSAExperimentation.Algorithms.Search.GameSearch.TransitionChildren\u00602",
       "kind": "implements",
       "to": "DSAExperimentation.DataStructures.Graphs.IChildren\u00601",
@@ -4028,6 +4476,20 @@
       "from": "DSAExperimentation.Algorithms.Search.GameSearch.TranspositionTable\u00602",
       "kind": "implements",
       "to": "DSAExperimentation.Algorithms.Search.GameSearch.ITranspositionTable\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Algorithms.Search.GameSearch.TwistyPuzzles.TwoPhaseCubeSolver\u002BInnerOrbits",
+      "kind": "implements",
+      "to": "DSAExperimentation.Algorithms.Search.GameSearch.IMovesLeft\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Algorithms.Search.GameSearch.TwistyPuzzles.TwoPhaseCubeSolver\u002BInnerOrbits",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Game.ITransition\u00601",
       "evidence": "Declared",
       "source": "declaration: implemented interface"
     },
@@ -29211,6 +29673,62 @@
       "source": "declaration: implemented interface"
     },
     {
+      "from": "DSAExperimentation.Domain.Computing.Binary.BigEndian",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Computing.Binary.IByteOrder",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Computing.Binary.ByteOrder\u00601",
+      "kind": "requires",
+      "to": "DSAExperimentation.Domain.Computing.Binary.IByteOrder",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Computing.Binary.LittleEndian",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Computing.Binary.IByteOrder",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Computing.FloatingPoint.Binary16",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Computing.FloatingPoint.IBinaryFloatFormat",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Computing.FloatingPoint.Binary32",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Computing.FloatingPoint.IBinaryFloatFormat",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Computing.FloatingPoint.Binary64",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Computing.FloatingPoint.IBinaryFloatFormat",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Computing.FloatingPoint.BinaryFloat\u00601",
+      "kind": "requires",
+      "to": "DSAExperimentation.Domain.Computing.FloatingPoint.IBinaryFloatFormat",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Computing.FloatingPoint.BrainFloat16",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Computing.FloatingPoint.IBinaryFloatFormat",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
       "from": "DSAExperimentation.Domain.Computing.Layout.CssSpecificity",
       "kind": "implements",
       "to": "DSAExperimentation.Domain.Mathematics.Relation.IPartialOrder\u00601",
@@ -29260,6 +29778,76 @@
       "source": "declaration: implemented interface"
     },
     {
+      "from": "DSAExperimentation.Domain.Computing.TextEncodings.Ascii",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Computing.TextEncodings.ISingleByteEncoding",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Computing.TextEncodings.Latin1",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Computing.TextEncodings.ISingleByteEncoding",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Computing.TextEncodings.SingleByte\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Computing.TextEncodings.ITextEncoding",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Computing.TextEncodings.SingleByte\u00601",
+      "kind": "requires",
+      "to": "DSAExperimentation.Domain.Computing.TextEncodings.ISingleByteEncoding",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Computing.TextEncodings.Utf16\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Computing.TextEncodings.ITextEncoding",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Computing.TextEncodings.Utf16\u00601",
+      "kind": "requires",
+      "to": "DSAExperimentation.Domain.Computing.Binary.IByteOrder",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Computing.TextEncodings.Utf32\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Computing.TextEncodings.ITextEncoding",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Computing.TextEncodings.Utf32\u00601",
+      "kind": "requires",
+      "to": "DSAExperimentation.Domain.Computing.Binary.IByteOrder",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Computing.TextEncodings.Utf8",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Computing.TextEncodings.ITextEncoding",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Computing.TextEncodings.Windows1252",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Computing.TextEncodings.ISingleByteEncoding",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
       "from": "DSAExperimentation.Domain.Devices.Compass.CompassRose\u00601",
       "kind": "requires",
       "to": "DSAExperimentation.Domain.Devices.Compass.ICompassPoints",
@@ -29291,6 +29879,13 @@
       "from": "DSAExperimentation.Domain.Devices.Compass.ThirtyTwoPointRose",
       "kind": "implements",
       "to": "DSAExperimentation.Domain.Devices.Compass.ICompassPoints",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Devices.Jugs.MeasuringJugs",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Game.ITransition\u00601",
       "evidence": "Declared",
       "source": "declaration: implemented interface"
     },
@@ -29377,6 +29972,34 @@
       "to": "DSAExperimentation.Domain.Devices.Telephone.IKeypadLayout",
       "evidence": "Declared",
       "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Games.Cards.CardDeck\u00601",
+      "kind": "requires",
+      "to": "DSAExperimentation.Domain.Games.Cards.ICardDeck",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Games.Cards.PinochleDeck",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Games.Cards.ICardDeck",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Games.Cards.PiquetDeck",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Games.Cards.ICardDeck",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Games.Cards.StandardDeck",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Games.Cards.ICardDeck",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
     },
     {
       "from": "DSAExperimentation.Domain.Games.Chess.NQueensCover",
@@ -29638,6 +30261,34 @@
       "source": "declaration: generic constraint"
     },
     {
+      "from": "DSAExperimentation.Domain.Games.Go.GoPlay\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Game.IAlternatingGame\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Games.Go.GoPlay\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Game.IPassing\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Games.Go.GoPlay\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Game.ITransition\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Games.Go.GoPlay\u00601",
+      "kind": "requires",
+      "to": "DSAExperimentation.Domain.Games.Go.IGoRules",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
       "from": "DSAExperimentation.Domain.Games.Go.SimpleKoRules",
       "kind": "implements",
       "to": "DSAExperimentation.Domain.Games.Go.IGoRules",
@@ -29794,6 +30445,13 @@
     {
       "from": "DSAExperimentation.Domain.Games.PositionalGames.BitboardGame\u00601",
       "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Game.IPassing\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Games.PositionalGames.BitboardGame\u00601",
+      "kind": "implements",
       "to": "DSAExperimentation.Domain.Mathematics.Algebra.Game.ITransition\u00601",
       "evidence": "Declared",
       "source": "declaration: implemented interface"
@@ -29921,6 +30579,13 @@
       "from": "DSAExperimentation.Domain.Games.PositionalGames.InARow.InARowGame\u00602",
       "kind": "implements",
       "to": "DSAExperimentation.Domain.Mathematics.Algebra.Game.IAlternatingGame\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Games.PositionalGames.InARow.InARowGame\u00602",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Game.IPassing\u00601",
       "evidence": "Declared",
       "source": "declaration: implemented interface"
     },
@@ -30385,6 +31050,20 @@
       "to": "DSAExperimentation.Domain.Games.TakeAndBreak.ITakeAndBreakRule",
       "evidence": "Declared",
       "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Games.Tetris.CornerRotation",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Games.Tetris.IRotationSystem",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Games.Tetris.SuperRotation",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Games.Tetris.IRotationSystem",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
     },
     {
       "from": "DSAExperimentation.Domain.Games.Turns.FourPlayers",
@@ -31122,6 +31801,27 @@
       "source": "declaration: implemented interface"
     },
     {
+      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Game.ScaledGame\u00603",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Game.IAlternatingGame\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Game.ScaledGame\u00603",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Game.ITransition\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Game.ScaledGame\u00603",
+      "kind": "requires",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Game.IAlternatingGame\u00602",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
       "from": "DSAExperimentation.Domain.Mathematics.Algebra.Grothendieck.GrothendieckGroup\u00602",
       "kind": "implements",
       "to": "DSAExperimentation.Domain.Mathematics.Algebra.Grothendieck.IGrothendieckGroup\u00601",
@@ -31309,6 +32009,27 @@
       "to": "DSAExperimentation.Domain.Mathematics.Algebra.Homology.ISimplicialComplex",
       "evidence": "Declared",
       "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Homology.FreeResolution",
+      "kind": "requires",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Modulus.IModulus",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Homology.FreeResolution\u002BMatrixComplex\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Homology.IChainComplex\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Homology.FreeResolution\u002BMatrixComplex\u00601",
+      "kind": "requires",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Modulus.IModulus",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
     },
     {
       "from": "DSAExperimentation.Domain.Mathematics.Algebra.Homology.IAInfinityAlgebra\u00601",
@@ -33915,27 +34636,6 @@
       "source": "declaration: implemented interface"
     },
     {
-      "from": "DSAExperimentation.Domain.Mathematics.Relation.Provability.GlDecision\u002BDiagonalMap",
-      "kind": "implements",
-      "to": "DSAExperimentation.Domain.Mathematics.Relation.IMonotoneMap\u00601",
-      "evidence": "Declared",
-      "source": "declaration: implemented interface"
-    },
-    {
-      "from": "DSAExperimentation.Domain.Mathematics.Relation.Provability.GlDecision\u002BTwoPointLattice",
-      "kind": "implements",
-      "to": "DSAExperimentation.Domain.Mathematics.Relation.ICompleteLattice\u00601",
-      "evidence": "Declared",
-      "source": "declaration: implemented interface"
-    },
-    {
-      "from": "DSAExperimentation.Domain.Mathematics.Relation.Provability.GlDecision\u002BTwoPointLattice",
-      "kind": "implements",
-      "to": "DSAExperimentation.Domain.Mathematics.Relation.ILattice\u00601",
-      "evidence": "Declared",
-      "source": "declaration: implemented interface"
-    },
-    {
       "from": "DSAExperimentation.Domain.Mathematics.Relation.RelationFormula",
       "kind": "implements",
       "to": "DSAExperimentation.Domain.Mathematics.Relation.IFormula",
@@ -34746,6 +35446,13 @@
       "to": "DSAExperimentation.Domain.Mathematics.Algebra.Rings.IField\u00601",
       "evidence": "Declared",
       "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Science.Biochemistry.AminoAcids",
+      "kind": "implements",
+      "to": "DSAExperimentation.DataStructures.Associative.Alphabets.IAlphabet",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
     },
     {
       "from": "DSAExperimentation.Domain.Science.Biology.HiddenMarkov\u002BHiddenStates",
@@ -162302,6 +163009,27 @@
       "source": "declaration: implemented interface"
     },
     {
+      "from": "DSAExperimentation.Mechanisms.Caches.AdmitAll\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.Mechanisms.Caches.IAdmissionPolicy\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Mechanisms.Caches.AdmitOnSecondOffer\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.Mechanisms.Caches.IAdmissionPolicy\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Mechanisms.Caches.AdmitUpTo\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.Mechanisms.Caches.IAdmissionPolicy\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
       "from": "DSAExperimentation.Mechanisms.Caches.CacheReadings",
       "kind": "requires",
       "to": "DSAExperimentation.Mechanisms.Caches.ICache\u00602",
@@ -162310,6 +163038,20 @@
     },
     {
       "from": "DSAExperimentation.Mechanisms.Caches.FifoEvictionPolicy\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.Mechanisms.Caches.IEvictionPolicy\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Mechanisms.Caches.FifoEvictionPolicy\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.Mechanisms.Caches.IVictimSequence\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Mechanisms.Caches.IVictimSequence\u00601",
       "kind": "implements",
       "to": "DSAExperimentation.Mechanisms.Caches.IEvictionPolicy\u00601",
       "evidence": "Declared",
@@ -162330,6 +163072,13 @@
       "source": "declaration: implemented interface"
     },
     {
+      "from": "DSAExperimentation.Mechanisms.Caches.LfuEvictionPolicy\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.Mechanisms.Caches.IVictimSequence\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
       "from": "DSAExperimentation.Mechanisms.Caches.LruCache\u00602",
       "kind": "implements",
       "to": "DSAExperimentation.Mechanisms.Caches.ICache\u00602",
@@ -162340,6 +163089,13 @@
       "from": "DSAExperimentation.Mechanisms.Caches.LruEvictionPolicy\u00601",
       "kind": "implements",
       "to": "DSAExperimentation.Mechanisms.Caches.IEvictionPolicy\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Mechanisms.Caches.LruEvictionPolicy\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.Mechanisms.Caches.IVictimSequence\u00601",
       "evidence": "Declared",
       "source": "declaration: implemented interface"
     },
@@ -162372,9 +163128,23 @@
       "source": "declaration: implemented interface"
     },
     {
+      "from": "DSAExperimentation.Mechanisms.Caches.RandomEvictionPolicy\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.Mechanisms.Caches.IVictimSequence\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
       "from": "DSAExperimentation.Mechanisms.Caches.RankedLfuPolicy\u00602",
       "kind": "implements",
       "to": "DSAExperimentation.Mechanisms.Caches.IEvictionPolicy\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Mechanisms.Caches.RankedLfuPolicy\u00602",
+      "kind": "implements",
+      "to": "DSAExperimentation.Mechanisms.Caches.IVictimSequence\u00601",
       "evidence": "Declared",
       "source": "declaration: implemented interface"
     },
@@ -162415,6 +163185,13 @@
     },
     {
       "from": "DSAExperimentation.Mechanisms.Caches.StampedLruPolicy\u00602",
+      "kind": "implements",
+      "to": "DSAExperimentation.Mechanisms.Caches.IVictimSequence\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Mechanisms.Caches.StampedLruPolicy\u00602",
       "kind": "requires",
       "to": "DSAExperimentation.DataStructures.Capabilities.OrderedSets.IRemovableOrderedSet\u00601",
       "evidence": "Declared",
@@ -162424,6 +163201,34 @@
       "from": "DSAExperimentation.Mechanisms.Caches.StampedLruPolicy\u00602\u002BLedger",
       "kind": "requires",
       "to": "DSAExperimentation.DataStructures.Capabilities.OrderedSets.IRemovableOrderedSet\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Mechanisms.Caches.UnitWeight\u00602",
+      "kind": "implements",
+      "to": "DSAExperimentation.Mechanisms.Caches.IEntryWeight\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Mechanisms.Caches.WeighedCache\u00605",
+      "kind": "requires",
+      "to": "DSAExperimentation.Mechanisms.Caches.IAdmissionPolicy\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Mechanisms.Caches.WeighedCache\u00605",
+      "kind": "requires",
+      "to": "DSAExperimentation.Mechanisms.Caches.IEntryWeight\u00602",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Mechanisms.Caches.WeighedCache\u00605",
+      "kind": "requires",
+      "to": "DSAExperimentation.Mechanisms.Caches.IVictimSequence\u00601",
       "evidence": "Declared",
       "source": "declaration: generic constraint"
     },
