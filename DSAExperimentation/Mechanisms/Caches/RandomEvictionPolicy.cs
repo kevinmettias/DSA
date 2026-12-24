@@ -18,7 +18,7 @@ namespace DSAExperimentation.Mechanisms.Caches;
 // but never about the eviction it asks for; a swap-remove keeps the list dense.
 /// <summary>Gives up a uniformly random entry, drawing from a caller-supplied random stream.</summary>
 /// <typeparam name="TKey">The key type the cache is keyed by.</typeparam>
-public readonly struct RandomEvictionPolicy<TKey> : IEvictionPolicy<TKey>
+public readonly struct RandomEvictionPolicy<TKey> : IVictimSequence<TKey>
     where TKey : notnull
 {
     private readonly Random _random;
@@ -48,9 +48,6 @@ public readonly struct RandomEvictionPolicy<TKey> : IEvictionPolicy<TKey>
         _keys.Add(key);
     }
 
-    /// <summary>Draws a victim uniformly from the keys inserted, forgetting it.</summary>
-    /// <returns>The key whose entry makes room for a new one.</returns>
-    /// <exception cref="InvalidOperationException">The policy holds no key to give up.</exception>
     /// <summary>Forgets a key the cache removed, keeping the presence list dense.</summary>
     /// <param name="key">The key that was removed.</param>
     public void OnRemove(TKey key)
@@ -61,6 +58,9 @@ public readonly struct RandomEvictionPolicy<TKey> : IEvictionPolicy<TKey>
         }
     }
 
+    /// <summary>Draws a victim uniformly from the keys inserted, forgetting it.</summary>
+    /// <returns>The key whose entry makes room for a new one.</returns>
+    /// <exception cref="InvalidOperationException">The policy holds no key to give up.</exception>
     public TKey SelectVictim()
     {
         if (_keys.Count == 0)

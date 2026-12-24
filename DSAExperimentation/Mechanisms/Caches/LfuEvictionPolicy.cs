@@ -17,7 +17,7 @@ namespace DSAExperimentation.Mechanisms.Caches;
 // FifoEvictionPolicy and MruEvictionPolicy take.
 /// <summary>An eviction policy that gives up the key used least often, the least recent among equal counts.</summary>
 /// <typeparam name="TKey">The key type.</typeparam>
-public readonly struct LfuEvictionPolicy<TKey> : IEvictionPolicy<TKey>
+public readonly struct LfuEvictionPolicy<TKey> : IVictimSequence<TKey>
     where TKey : notnull
 {
     private readonly Ledger _ledger = new();

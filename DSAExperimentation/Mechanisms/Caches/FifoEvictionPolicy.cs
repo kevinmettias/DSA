@@ -14,7 +14,7 @@ namespace DSAExperimentation.Mechanisms.Caches;
 // PolicyCache can take it as a type argument. Build it with new(): the default value holds no ledger.
 /// <summary>An eviction policy that gives up the key inserted earliest, ignoring later uses.</summary>
 /// <typeparam name="TKey">The key type the cache is keyed by.</typeparam>
-public readonly struct FifoEvictionPolicy<TKey> : IEvictionPolicy<TKey>
+public readonly struct FifoEvictionPolicy<TKey> : IVictimSequence<TKey>
     where TKey : notnull
 {
     private readonly Ledger _ledger = new();

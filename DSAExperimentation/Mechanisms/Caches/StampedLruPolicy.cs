@@ -16,7 +16,7 @@ namespace DSAExperimentation.Mechanisms.Caches;
 /// <summary>An eviction policy that gives up the key used least recently, its uses stamped in any ordered set.</summary>
 /// <typeparam name="TKey">The key type.</typeparam>
 /// <typeparam name="TStamps">The ordered set holding one stamp per key.</typeparam>
-public readonly struct StampedLruPolicy<TKey, TStamps> : IEvictionPolicy<TKey>
+public readonly struct StampedLruPolicy<TKey, TStamps> : IVictimSequence<TKey>
     where TKey : notnull
     where TStamps : class, IRemovableOrderedSet<long>
 {

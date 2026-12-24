@@ -17,7 +17,7 @@ namespace DSAExperimentation.Mechanisms.Caches;
 // the same shape FifoEvictionPolicy and MruEvictionPolicy take.
 /// <summary>An eviction policy that gives up the key used least recently, a rewrite counting as a use.</summary>
 /// <typeparam name="TKey">The key type.</typeparam>
-public readonly struct LruEvictionPolicy<TKey> : IEvictionPolicy<TKey>
+public readonly struct LruEvictionPolicy<TKey> : IVictimSequence<TKey>
     where TKey : notnull
 {
     private readonly DoublyLinkedList<TKey> _order = new();

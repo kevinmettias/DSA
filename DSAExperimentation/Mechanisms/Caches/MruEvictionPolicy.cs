@@ -67,9 +67,6 @@ public readonly struct MruEvictionPolicy<TKey> : IEvictionPolicy<TKey>
         _recency.Add(key);
     }
 
-    /// <summary>Names the most recently used key, forgetting it.</summary>
-    /// <returns>The key whose entry makes room for a new one.</returns>
-    /// <exception cref="InvalidOperationException">The policy holds no key to give up.</exception>
     /// <summary>Forgets a key the cache removed, keeping the recency list dense.</summary>
     /// <param name="key">The key that was removed.</param>
     public void OnRemove(TKey key)
@@ -87,6 +84,9 @@ public readonly struct MruEvictionPolicy<TKey> : IEvictionPolicy<TKey>
         _indexByKey.TryRemove(key);
     }
 
+    /// <summary>Names the most recently used key, forgetting it.</summary>
+    /// <returns>The key whose entry makes room for a new one.</returns>
+    /// <exception cref="InvalidOperationException">The policy holds no key to give up.</exception>
     public TKey SelectVictim()
     {
         if (_recency.Count == 0)

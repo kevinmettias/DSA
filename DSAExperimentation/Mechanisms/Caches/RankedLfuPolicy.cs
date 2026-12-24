@@ -15,7 +15,7 @@ namespace DSAExperimentation.Mechanisms.Caches;
 /// <summary>An eviction policy that gives up the key used least often, its ranks kept in any ordered set.</summary>
 /// <typeparam name="TKey">The key type.</typeparam>
 /// <typeparam name="TRanks">The ordered set holding one (count, tick) rank per key.</typeparam>
-public readonly struct RankedLfuPolicy<TKey, TRanks> : IEvictionPolicy<TKey>
+public readonly struct RankedLfuPolicy<TKey, TRanks> : IVictimSequence<TKey>
     where TKey : notnull
     where TRanks : class, IRemovableOrderedSet<(long Count, long Tick)>
 {
