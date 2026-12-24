@@ -130,4 +130,30 @@ public sealed partial class TetrisWellTests
         well.Drop(Tetrominoes.I, 4);
         return well;
     }
+
+    [Fact]
+    public void Lock_UnderAnOverhang_FillsAndClearsAsADropDoes()
+    {
+        // Two wells of four columns: an O locked where it would land is the O dropped.
+        var (locked, dropped) = (new TetrisWell(4, 6), new TetrisWell(4, 6));
+        locked.Lock(Tetrominoes.O, 4, 0);
+        dropped.Drop(Tetrominoes.O, 0);
+
+        Assert.Equal(2, locked.Lock(Tetrominoes.O, 4, 2));
+        Assert.Equal(2, dropped.Drop(Tetrominoes.O, 2));
+        Assert.All(Enumerable.Range(0, 6), row => Assert.Equal(dropped.FilledColumns(row), locked.FilledColumns(row)));
+        Assert.Throws<ArgumentException>(() => locked.Lock(Tetrominoes.O, 5, 0));
+    }
+
+    [Fact]
+    public void Copy_ChangedAfterwards_LeavesTheWellAsItWas()
+    {
+        var well = new TetrisWell(4, 4);
+        well.Drop(Tetrominoes.O, 1);
+        var copy = well.Copy();
+        copy.Drop(Tetrominoes.O, 1);
+
+        Assert.Equal([0UL, 0UL, 0b0110UL, 0b0110UL], Enumerable.Range(0, 4).Select(well.FilledColumns));
+        Assert.Equal([0b0110UL, 0b0110UL, 0b0110UL, 0b0110UL], Enumerable.Range(0, 4).Select(copy.FilledColumns));
+    }
 }

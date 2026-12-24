@@ -8,9 +8,8 @@ namespace DSAExperimentation.Domain.Games.Tetris;
 // of its filled columns, so at most 64 columns. A piece is placed by the top-left corner of the box
 // around its cells; it falls straight down until a cell below it is filled or it reaches the floor,
 // locks there, and every row it fills vanishes, the rows above moving down. A piece that does not fit
-// where it enters, at the top, ends the game. Rotation is the polyomino's quarter turn
-// (Polyform.Turned) about its box, with no wall kicks; the guideline games' kick tables are a
-// rotation system of their own and are not modelled.
+// where it enters, at the top, ends the game. How a piece turns on its way down is a rotation system's
+// to say (IRotationSystem), and a piece turned or slid into place locks wherever it rests (Lock).
 /// <summary>Tetris's well: where a piece lands, locking it, and clearing the rows it fills.</summary>
 public sealed class TetrisWell
 {
@@ -99,9 +98,20 @@ public sealed class TetrisWell
     {
         var row = LandingRow(piece, column);
 
-        if (row < 0)
+        return row < 0 ? -1 : Lock(piece, row, column);
+    }
+
+    /// <summary>Locks a piece where it stands and clears the rows it fills.</summary>
+    /// <param name="piece">The piece in its current orientation.</param>
+    /// <param name="row">The box's top row.</param>
+    /// <param name="column">The box's left column.</param>
+    /// <returns>How many rows vanished, from 0.</returns>
+    /// <exception cref="ArgumentException">The piece does not fit there.</exception>
+    public int Lock(Polyform<GridStep, SquareCells> piece, int row, int column)
+    {
+        if (!Fits(piece, row, column))
         {
-            return -1;
+            throw new ArgumentException("The piece does not fit there.", nameof(piece));
         }
 
         foreach (var (cellRow, cellColumn) in CellsOf(piece, row, column))
@@ -110,6 +120,20 @@ public sealed class TetrisWell
         }
 
         return ClearFullRows();
+    }
+
+    /// <summary>Reads a row's filled cells.</summary>
+    /// <param name="row">The row, from 0 at the top.</param>
+    /// <returns>The filled columns as a bit mask, bit c for column c.</returns>
+    public ulong FilledColumns(int row) => _rows[row];
+
+    /// <summary>Makes a well with the same cells filled, for trying a placement out.</summary>
+    /// <returns>The copy; neither changes with the other.</returns>
+    public TetrisWell Copy()
+    {
+        var copy = new TetrisWell(Columns, Rows);
+        _rows.CopyTo(copy._rows, 0);
+        return copy;
     }
 
     // Removes every full row, moving the rows above down, and returns how many went.
