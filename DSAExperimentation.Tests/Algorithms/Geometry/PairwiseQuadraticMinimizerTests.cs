@@ -31,6 +31,17 @@ public sealed class PairwiseQuadraticMinimizerTests
         Assert.Equal(2.0, point[1], 9);
     }
 
+    // On x = y the sum 0.7(x - 3)² + 0.9(y - 1)² is least at (2.1 + 0.9)/1.6. The way there from 10¹⁴ costs many digits.
+    [Fact]
+    public void AStartFarAway_LosesNothing()
+    {
+        var point = PairwiseQuadraticMinimizer.Minimize(
+            [[0.7, 0.0], [0.0, 0.9]], [-2.1, -0.9], [1.0, -1.0], [double.PositiveInfinity, double.PositiveInfinity], [1e14, 1e14]);
+
+        Assert.Equal(1.875, point[0], 1e-9);
+        Assert.Equal(1.875, point[1], 1e-9);
+    }
+
     [Fact]
     public void AFlatObjective_GoesToTheCorner()
     {
@@ -46,6 +57,36 @@ public sealed class PairwiseQuadraticMinimizerTests
         Assert.Throws<ArgumentException>(() => PairwiseQuadraticMinimizer.Minimize(
             [[0.0, 0.0], [0.0, 0.0]], [-1.0, -1.0], [1.0, -1.0],
             [double.PositiveInfinity, double.PositiveInfinity], [0.0, 0.0]));
+    }
+
+    // Multiplying by a power of two rounds nothing, so the unit of the objective may not change a single bit.
+    [Theory]
+    [InlineData(-60)]
+    [InlineData(-20)]
+    [InlineData(20)]
+    [InlineData(60)]
+    public void TheUnitOfTheObjective_ChangesNothing(int exponent)
+    {
+        var (random, unit) = (new Random(41), Math.ScaleB(1.0, exponent));
+        for (var round = 0; round < 100; round++)
+        {
+            var size = random.Next(2, 8);
+            var factor = Enumerable.Range(0, size).Select(_ => Enumerable.Range(0, size).Select(_ => random.NextDouble() - 0.5).ToArray()).ToArray();
+            var quadratic = Enumerable.Range(0, size)
+                .Select(row => Enumerable.Range(0, size).Select(column => factor.Sum(line => line[row] * line[column])).ToArray()).ToArray();
+            double[] linear = [.. Enumerable.Range(0, size).Select(_ => random.NextDouble() - 0.5)];
+            double[] ones = [.. Enumerable.Repeat(1.0, size)];
+            double[] start = [1.0, .. Enumerable.Repeat(0.0, size - 1)];
+            var point = PairwiseQuadraticMinimizer.Minimize(quadratic, linear, ones, ones, start);
+            var scaled = PairwiseQuadraticMinimizer.Minimize(
+                [.. quadratic.Select(row => row.Select(entry => entry * unit).ToArray())], [.. linear.Select(entry => entry * unit)], ones, ones, start);
+
+            Assert.Equal(point, scaled);
+
+            // At a minimum every coordinate above 0 has the least slope there is.
+            var slopes = PairwiseQuadraticMinimizer.Gradient(quadratic, linear, point);
+            Assert.All(point.Zip(slopes), pair => Assert.True(pair.First == 0.0 || pair.Second <= slopes.Min() + 1e-10));
+        }
     }
 
     [Fact]

@@ -3,7 +3,8 @@ namespace DSAExperimentation.Algorithms.Geometry;
 // Minimizes a convex quadratic over a box cut by one linear equation. No coordinate can move alone without leaving
 // the equation, so each step moves two of them along it: the pair whose slopes differ the most, to the lowest point
 // the box allows. This is sequential minimal optimization, which trains a support vector machine and chooses a
-// portfolio without borrowing. At a minimum no pair has a slope left to follow.
+// portfolio without borrowing. At a minimum no pair has a slope left to follow. Slopes are sums that rounding blurs in
+// proportion to their terms, so how nearly two of them must agree is measured against those terms.
 /// <summary>Minimizes a convex quadratic over a box and one linear equation, two coordinates at a time.</summary>
 public static class PairwiseQuadraticMinimizer
 {
@@ -15,10 +16,10 @@ public static class PairwiseQuadraticMinimizer
     /// <param name="normal">The vector a, with no entry equal to 0.</param>
     /// <param name="upper">The upper bounds u, which may be infinite.</param>
     /// <param name="start">A point s of the box, which fixes the right-hand side of the equation.</param>
-    /// <param name="tolerance">How far the slopes of two coordinates may still differ at the end.</param>
+    /// <param name="tolerance">How far the slopes of two coordinates may still differ at the end, as a share of their terms.</param>
     /// <returns>A minimizer.</returns>
     public static double[] Minimize(
-        double[][] quadratic, double[] linear, double[] normal, double[] upper, double[] start, double tolerance = 1e-11)
+        double[][] quadratic, double[] linear, double[] normal, double[] upper, double[] start, double tolerance = 1e-12)
     {
         Validate(quadratic, linear, normal, upper, start);
         var point = (double[])start.Clone();
@@ -27,9 +28,15 @@ public static class PairwiseQuadraticMinimizer
         for (var step = 0; step < MaximumSteps; step++)
         {
             var (raised, lowered) = SteepestPair(gradient, normal, upper, point);
-            if (raised < 0 || lowered < 0 || Slope(raised) - Slope(lowered) <= tolerance)
+            if (raised < 0 || lowered < 0 || Settled(raised, lowered))
             {
-                return point;
+                // The updates add up their own rounding, so the end is only believed of a gradient computed afresh.
+                gradient = Gradient(quadratic, linear, point);
+                (raised, lowered) = SteepestPair(gradient, normal, upper, point);
+                if (raised < 0 || lowered < 0 || Settled(raised, lowered))
+                {
+                    return point;
+                }
             }
 
             Move(quadratic, normal, upper, point, gradient, raised, lowered);
@@ -37,7 +44,13 @@ public static class PairwiseQuadraticMinimizer
 
         throw new InvalidOperationException("The slopes did not settle within the allowed number of steps.");
 
+        bool Settled(int raised, int lowered) =>
+            Slope(raised) - Slope(lowered) <= tolerance * (Terms(raised) + Terms(lowered));
+
         double Slope(int index) => -gradient[index] / normal[index];
+
+        double Terms(int index) =>
+            (Math.Abs(linear[index]) + quadratic[index].Zip(point, (entry, value) => Math.Abs(entry) * value).Sum()) / Math.Abs(normal[index]);
     }
 
     /// <summary>The gradient Qx + c of the objective.</summary>

@@ -22,6 +22,24 @@ public sealed class MeanVariancePortfolioTests
         Assert.Equal(third, weights[2], 8);
     }
 
+    // Returns may be written in percent or in millionths; the best mixture is the same.
+    [Theory]
+    [InlineData(1e-9)]
+    [InlineData(1e-6)]
+    [InlineData(1e6)]
+    [InlineData(1e12)]
+    public void TheUnitOfTheReturns_ChangesNothing(double unit)
+    {
+        var weights = MeanVariancePortfolio.Choose(
+            [.. Means.Select(mean => mean * unit)],
+            [.. Covariance.Select(row => row.Select(entry => entry * unit * unit).ToArray())],
+            riskTolerance: unit);
+
+        Assert.Equal(17.0 / 184.0, weights[0], 8);
+        Assert.Equal(47.0 / 92.0, weights[1], 8);
+        Assert.Equal(73.0 / 184.0, weights[2], 8);
+    }
+
     [Fact]
     public void TheLeastVariance_IsBelowThatOfEveryAsset()
     {

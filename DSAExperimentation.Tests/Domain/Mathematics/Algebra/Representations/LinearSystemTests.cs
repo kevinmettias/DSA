@@ -1,3 +1,4 @@
+using System.Numerics;
 using DSAExperimentation.Domain.Mathematics.Algebra.Representations;
 
 namespace DSAExperimentation.Tests.Domain.Mathematics.Algebra.Representations;
@@ -24,6 +25,20 @@ public sealed class LinearSystemTests
     public void TheUnitOfAnEquation_ChangesNothing(double first, double second) => AssertClose(
         [2.0, 3.0],
         LinearSystem.Solve(new[,] { { 2.0 * first, first }, { second, -second } }, [7.0 * first, -second]));
+
+    // The same unknowns in very large and very small units.
+    [Theory]
+    [InlineData(1e-150, 1e150)]
+    [InlineData(1.0, 1e-20)]
+    [InlineData(1e-20, 1.0)]
+    [InlineData(1e20, 1.0)]
+    public void TheUnitOfAnUnknown_ChangesNothing(double first, double second)
+    {
+        var solution = LinearSystem.Solve(new[,] { { 2.0 * first, second }, { first, -second } }, [7.0, -1.0]);
+
+        Assert.NotNull(solution);
+        AssertClose([2.0, 3.0], [solution[0] * first, solution[1] * second]);
+    }
 
     // Whole numbers have an exact determinant, which says whether there is exactly one solution.
     [Fact]
@@ -70,21 +85,58 @@ public sealed class LinearSystemTests
         Assert.InRange(singular, 1_000, 3_500);
     }
 
+    // A matrix that goes through fewer dimensions than it has is singular. Elimination can blow up what rounding leaves
+    // of that a thousand times, and it still must not pass for a pivot. The regular matrices are of the same kind.
+    [Theory]
+    [InlineData(5)]
+    [InlineData(100)]
+    public void AMatrixThroughFewerDimensions_IsSingular(int largest)
+    {
+        var random = new Random(largest);
+        for (var round = 0; round < 3_000; round++)
+        {
+            var size = random.Next(3, 15);
+            var (tall, wide) = (Whole(size, size - 1), Whole(size - 1, size));
+            var singular = RealMatrix.Tabulate(size, size, (row, column) =>
+                Enumerable.Range(0, size - 1).Sum(inner => (double)(tall[row, inner] * wide[inner, column])));
+            var other = Whole(size, size);
+
+            Assert.Null(LinearSystem.Solve(singular, new double[size]));
+            Assert.Equal(Determinant(other) == 0, LinearSystem.Solve(RealMatrix.Tabulate(size, size, (row, column) => other[row, column]), new double[size]) is null);
+        }
+
+        long[,] Whole(int rows, int columns)
+        {
+            var whole = new long[rows, columns];
+            for (var entry = 0; entry < whole.Length; entry++)
+            {
+                whole[entry / columns, entry % columns] = random.Next(-largest, largest + 1);
+            }
+
+            return whole;
+        }
+    }
+
     [Fact]
     public void AMissingEquation_IsRefused() =>
         Assert.Throws<ArgumentException>(() => LinearSystem.Solve(new[,] { { 1.0, 2.0 } }, [1.0, 2.0]));
 
     // Bareiss: every division is exact, so the last pivot is the determinant.
-    private static long Determinant(long[,] matrix)
+    private static BigInteger Determinant(long[,] matrix)
     {
-        var work = (long[,])matrix.Clone();
-        var (size, sign, previous) = (work.GetLength(0), 1L, 1L);
+        var (size, sign, previous) = (matrix.GetLength(0), 1, BigInteger.One);
+        var work = new BigInteger[size, size];
+        for (var entry = 0; entry < work.Length; entry++)
+        {
+            work[entry / size, entry % size] = matrix[entry / size, entry % size];
+        }
+
         for (var step = 0; step < size - 1; step++)
         {
             var pivot = Enumerable.Range(step, size - step).FirstOrDefault(row => work[row, step] != 0, -1);
             if (pivot < 0)
             {
-                return 0;
+                return BigInteger.Zero;
             }
 
             if (pivot != step)

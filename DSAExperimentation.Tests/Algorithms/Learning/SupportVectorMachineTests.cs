@@ -71,7 +71,7 @@ public sealed class SupportVectorMachineTests
             var margin = 1.0 / Math.Sqrt(machine.Multipliers.Sum());
             var widest = CandidateAngles(features, labels).Max(candidate => Gap(features, labels, candidate));
 
-            Assert.Equal(widest, margin, 9);
+            Assert.Equal(widest, margin, 1e-9);
             Assert.All(features.Zip(labels), pair => Assert.True(pair.Second * machine.Score(pair.First) >= 1.0 - 1e-7));
         }
     }
