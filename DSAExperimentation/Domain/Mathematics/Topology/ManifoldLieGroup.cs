@@ -91,10 +91,3 @@ public readonly struct Gl2RealLieGroup : ILieGroup<Matrix2>
         return new Matrix2(d / scale, -b / scale, -c / scale, a / scale);
     }
 }
-
-/// <summary>Documented smooth-Lie-group laws outside the finite matrix shadow.</summary>
-public static class LieGroupTheorems
-{
-    /// <summary>Smoothness of multiplication and inversion is documented, not checked by finite code.</summary>
-    public const string Smoothness = "Multiplication and inversion of a Lie group are smooth maps of the underlying manifold.";
-}

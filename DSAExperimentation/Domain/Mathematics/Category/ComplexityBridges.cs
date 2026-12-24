@@ -159,19 +159,3 @@ public static class DescriptiveColouring
         return false;
     }
 }
-
-/// <summary>Documented complexity-theory bridges.</summary>
-public static class ComplexityBridges
-{
-    /// <summary>Fagin's theorem: NP is existential second-order logic.</summary>
-    public const string Fagin = "NP = existential second-order logic (Fagin's theorem).";
-
-    /// <summary>The polynomial hierarchy is the feasible analog of the arithmetical hierarchy.</summary>
-    public const string PolynomialHierarchy = "The polynomial hierarchy extends NP by alternating quantifiers.";
-
-    /// <summary>IP = PSPACE, and randomized classes BPP and RP are probabilistic-time classes.</summary>
-    public const string InteractiveAndRandomized = "IP = PSPACE; BPP and RP are bounded-error probabilistic classes.";
-
-    /// <summary>Parameterized complexity: FPT admits f(k) n^O(1) algorithms; W[1] is its hierarchy.</summary>
-    public const string Parameterized = "FPT algorithms run in f(k) n^O(1); W[1] is the parameterized hierarchy.";
-}

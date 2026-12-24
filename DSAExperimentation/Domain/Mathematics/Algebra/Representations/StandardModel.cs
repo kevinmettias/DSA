@@ -1,58 +1,47 @@
+using DSAExperimentation.Domain.Mathematics.Algebra.Lie;
+using DSAExperimentation.Domain.Mathematics.Algebra.Rings;
+
 namespace DSAExperimentation.Domain.Mathematics.Algebra.Representations;
 
-/// <summary>A character row for one S_3 irreducible representation.</summary>
-/// <param name="Name">The representation name.</param>
-/// <param name="Dimension">Its dimension.</param>
-/// <param name="Values">Character values on the three conjugacy classes.</param>
-public sealed record S3Irrep(string Name, int Dimension, IReadOnlyList<int> Values);
-
-/// <summary>The character table of the small gauge-group witness S_3 and standard-model facts.</summary>
+// SU(2) × U(1) acts on the Higgs doublet (φ⁺, φ⁰), written here as the four real numbers Re φ⁺, Im φ⁺, Re φ⁰, Im φ⁰, by the
+// matrices i·T₁, i·T₂, i·T₃ and i·Y, where T_a is half a Pauli matrix and Y is 1/2. In empty space the field is not 0 but has a
+// constant neutral part. One combination of the four leaves that alone, T₃ + Y, and it is the electric charge: its field, the
+// photon, stays without mass. The other three get masses from how far they move the constant part.
+/// <summary>The symmetry of the electroweak forces and how the Higgs field breaks it.</summary>
 public static class StandardModel
 {
-    /// <summary>The gauge group statement.</summary>
-    public static string GaugeGroup => "SU(3) × SU(2) × U(1)";
+    private static readonly Rational Half = new(1, 2);
 
-    /// <summary>The spin-half particle statement.</summary>
-    public static string SpinHalf => "A spin-½ particle carries the two-dimensional irreducible representation of SU(2).";
-
-    /// <summary>The symmetry-breaking pattern statement.</summary>
-    public static string HiggsBreaking => "The Higgs field breaks SU(2) × U(1) to U(1).";
-
-    /// <summary>Conjugacy-class sizes of S_3: identity, transpositions and 3-cycles.</summary>
-    public static IReadOnlyList<int> ClassSizes => [1, 3, 2];
-
-    /// <summary>The three irreducible characters of S_3.</summary>
-    public static IReadOnlyList<S3Irrep> Irreps { get; } =
+    /// <summary>The matrices of T₁, T₂, T₃ and Y on the Higgs doublet, each times i, row after row.</summary>
+    public static IReadOnlyList<Rational[]> ElectroweakGenerators { get; } =
     [
-        new("trivial", 1, [1, 1, 1]),
-        new("sign", 1, [1, -1, 1]),
-        new("standard", 2, [2, 0, -1]),
+        [0, 0, 0, -Half, 0, 0, Half, 0, 0, -Half, 0, 0, Half, 0, 0, 0],
+        [0, 0, Half, 0, 0, 0, 0, Half, -Half, 0, 0, 0, 0, -Half, 0, 0],
+        [0, -Half, 0, 0, Half, 0, 0, 0, 0, 0, 0, Half, 0, 0, -Half, 0],
+        [0, -Half, 0, 0, Half, 0, 0, 0, 0, 0, 0, -Half, 0, 0, Half, 0],
     ];
 
-    /// <summary>Checks character orthogonality Σ_classes |C| χ_i(C) χ_j(C) = |G| δ_ij.</summary>
-    /// <returns>True when the character rows are orthonormal.</returns>
-    public static bool CharactersAreOrthonormal()
+    /// <summary>The value of the Higgs field in empty space, in units of its size.</summary>
+    public static IReadOnlyList<Rational> HiggsVacuum { get; } = [0, 0, 1, 0];
+
+    /// <summary>The combinations of T₁, T₂, T₃ and Y that leave empty space as it is.</summary>
+    /// <returns>A basis of the Lie algebra of the symmetry that is left.</returns>
+    public static List<Rational[]> UnbrokenGenerators() =>
+        MatrixLieAlgebra<Rational, Rational>.StabilizerOf(ElectroweakGenerators, HiggsVacuum);
+
+    /// <summary>The squared masses of the four fields before they are mixed into W, Z and photon.</summary>
+    /// <param name="weak">The coupling g of the first three.</param>
+    /// <param name="hypercharge">The coupling g′ of the fourth.</param>
+    /// <returns>The symmetric matrix, in units of the squared vacuum value v² with φ⁰ = v/√2.</returns>
+    public static Rational[][] SquaredMasses(Rational weak, Rational hypercharge)
     {
-        for (var first = 0; first < Irreps.Count; first++)
-        {
-            for (var second = 0; second < Irreps.Count; second++)
-            {
-                var sum = 0;
+        Rational[][] moved =
+        [
+            .. ElectroweakGenerators.Select((matrix, index) => Enumerable.Range(0, HiggsVacuum.Count).Select(row => (index < 3 ? weak : hypercharge)
+                * HiggsVacuum.Select((entry, column) => matrix[(row * HiggsVacuum.Count) + column] * entry).Aggregate((Rational)0, Rational.Combine)).ToArray()),
+        ];
 
-                for (var index = 0; index < ClassSizes.Count; index++)
-                {
-                    sum += ClassSizes[index] * Irreps[first].Values[index] * Irreps[second].Values[index];
-                }
-
-                var expected = first == second ? 6 : 0;
-
-                if (sum != expected)
-                {
-                    return false;
-                }
-            }
-        }
-
-        return true;
+        // The energy |Dφ|² is half the squared mass for each real field, and |φ|² is half of v².
+        return [.. moved.Select(left => moved.Select(right => left.Zip(right, Rational.Multiply).Aggregate((Rational)0, Rational.Combine)).ToArray())];
     }
 }

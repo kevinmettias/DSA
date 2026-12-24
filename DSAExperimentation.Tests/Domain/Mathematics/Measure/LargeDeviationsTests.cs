@@ -30,4 +30,28 @@ public sealed class LargeDeviationsTests
     [Fact]
     public void LogMomentGenerator_StaysFiniteForALargeTilt() =>
         Assert.Equal(800 - Math.Log(2), LargeDeviations.LogMomentGenerator(800, 0.5), 9);
+
+    // The theorem itself, on the exact chances that n dice show 4.5 or more on average: they are never above exp(−nI), and the
+    // rate that they fall at comes as close to I as log(n)/n.
+    [Fact]
+    public void Rate_IsHowFastTheExactChancesOfAnAverageFall()
+    {
+        (double Value, double Probability)[] die = [.. Enumerable.Range(1, 6).Select(face => ((double)face, 1.0 / 6))];
+        var rate = LargeDeviations.Rate(die, 4.5);
+        double[] sums = [1];
+
+        for (var dice = 1; dice <= 400; dice++)
+        {
+            sums = [.. Enumerable.Range(0, (6 * dice) + 1).Select(sum => Enumerable.Range(1, 6)
+                .Where(face => sum - face >= 0 && sum - face < sums.Length).Sum(face => sums[sum - face]) / 6)];
+
+            var observed = -Math.Log(sums.Skip((int)Math.Ceiling(4.5 * dice)).Sum()) / dice;
+            Assert.True(observed >= rate - 1e-12);
+            Assert.True(dice < 10 || observed - rate < Math.Log(dice) / dice);
+        }
+
+        Assert.Equal(0, LargeDeviations.Rate(die, 3.5), 12);
+        Assert.Equal(LargeDeviations.RateFunction(0.3, 0.5), LargeDeviations.Rate([(0, 0.5), (1, 0.5)], 0.3), 12);
+        Assert.Throws<ArgumentException>(() => LargeDeviations.Rate(die, 7));
+    }
 }

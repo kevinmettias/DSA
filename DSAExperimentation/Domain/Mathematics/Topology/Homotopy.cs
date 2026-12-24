@@ -85,13 +85,3 @@ public static class HomotopyGroups
         return edges - vertices + components;
     }
 }
-
-/// <summary>Documented homotopy laws and limits.</summary>
-public static class HomotopyTheorems
-{
-    /// <summary>Univalence is recorded as substitutability of equivalent types, not checked at runtime.</summary>
-    public const string Univalence = "Equivalent types are interchangeable (univalence as substitutability).";
-
-    /// <summary>Freudenthal suspension and Bott periodicity describe the stable range left modeled.</summary>
-    public const string StableRange = "The Freudenthal suspension bridge leads to U16 Bott periodicity in the stable range.";
-}

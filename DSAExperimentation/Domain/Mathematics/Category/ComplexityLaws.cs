@@ -55,18 +55,3 @@ public readonly struct ReductionCategory : ICategory<ComplexityClass, ProblemRed
     public static ProblemReduction Compose(ProblemReduction after, ProblemReduction before) =>
         new(before.Source, after.Target, instance => after.Map(before.Map(instance)));
 }
-
-// Cook-Levin (SAT is NP-complete), the time and space hierarchy theorems, and the unresolved
-// P versus NP question are documented laws/open problems: no engine decides them.
-/// <summary>Documented Cook-Levin, hierarchy and P-versus-NP statements.</summary>
-public static class ComplexityTheorems
-{
-    /// <summary>Cook-Levin: Boolean satisfiability is NP-complete.</summary>
-    public const string CookLevin = "Boolean satisfiability is NP-complete under polynomial-time many-one reductions.";
-
-    /// <summary>P versus NP remains open.</summary>
-    public const string PvsNPOpen = "The strict separation P != NP is open.";
-
-    /// <summary>Time and space hierarchy theorems separate deterministic classes by resource bounds.</summary>
-    public const string Hierarchy = "Deterministic time and space hierarchies are strict.";
-}

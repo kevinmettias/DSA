@@ -1,3 +1,4 @@
+using DSAExperimentation.Domain.Mathematics.Algebra.Modules;
 using DSAExperimentation.Domain.Mathematics.Algebra.Rings;
 
 namespace DSAExperimentation.Domain.Mathematics.Algebra.Lie;
@@ -50,6 +51,23 @@ public static class MatrixLieAlgebra<TElement, TField>
     /// <returns>The transpose.</returns>
     public static TElement[] Transpose(TElement[] matrix, int size) =>
         [.. Enumerable.Range(0, size * size).Select(index => matrix[(index % size * size) + (index / size)])];
+
+    // These combinations form a Lie algebra of their own: if A and B take v to 0, so does AB − BA. It says which symmetries are
+    // left once v has been singled out.
+    /// <summary>The combinations of some matrices that take a vector to 0.</summary>
+    /// <param name="matrices">The matrices.</param>
+    /// <param name="vector">The vector, whose length is the matrix size.</param>
+    /// <returns>A basis, each member as one coefficient for each matrix.</returns>
+    public static List<TElement[]> StabilizerOf(IReadOnlyList<TElement[]> matrices, IReadOnlyList<TElement> vector)
+    {
+        ArgumentNullException.ThrowIfNull(matrices);
+        ArgumentNullException.ThrowIfNull(vector);
+        return FieldElimination<TElement, TField>.NullSpace(
+            [.. Enumerable.Range(0, vector.Count).Select(row => matrices.Select(matrix => vector
+                .Select((entry, column) => TField.Multiply(matrix[(row * vector.Count) + column], entry))
+                .Aggregate(TField.Identity, TField.Combine)).ToArray())],
+            matrices.Count);
+    }
 
     /// <summary>Computes the commutator left·right − right·left.</summary>
     /// <param name="left">The first matrix.</param>

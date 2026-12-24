@@ -594,13 +594,13 @@
       "status": "partial",
       "notes": "Derived from WORKLIST-REQUIREMENTS.json: 8 requirements — 0 covered, 5 witnessed, 0 partial, 0 missing, 0 deferred, 3 context, 0 out of scope. Open: r3, r4, r5a, r5b, r5c.",
       "evidence": [
-        "DSAExperimentation/Domain/Mathematics/Measure/ExponentialFamilies.cs"
+        "DSAExperimentation/Domain/Mathematics/Measure/ExponentialFamily.cs"
       ],
-      "symbol": "ExponentialFamilies",
+      "symbol": "ExponentialFamily",
       "tests": [
-        "DSAExperimentation.Tests/Domain/Mathematics/Measure/ExponentialFamiliesTests.cs"
+        "DSAExperimentation.Tests/Domain/Mathematics/Measure/ExponentialFamilyTests.cs"
       ],
-      "testSymbol": "ExponentialFamiliesTests"
+      "testSymbol": "ExponentialFamilyTests"
     },
     {
       "source": "Mathematical physics — the symplectic, Noether, gauge and index spines",
@@ -710,7 +710,6 @@
         "DSAExperimentation/Domain/Mathematics/Category/ArithmeticalClass.cs",
         "DSAExperimentation/Domain/Mathematics/Category/TuringDegree.cs",
         "DSAExperimentation/Domain/Mathematics/Category/OracleDecisionTree.cs",
-        "DSAExperimentation/Domain/Mathematics/Category/UndecidabilityTheorems.cs",
         "DSAExperimentation/Domain/Mathematics/Category/InteractiveProofs.cs",
         "DSAExperimentation.Tests/Domain/Mathematics/Category"
       ],
@@ -1207,12 +1206,11 @@
         "DSAExperimentation/Domain/Mathematics/Relation/Preference/SolowModel.cs",
         "DSAExperimentation/Domain/Mathematics/Relation/Preference/KeynesianMultiplier.cs",
         "DSAExperimentation/Domain/Mathematics/Relation/Preference/OverlappingGenerations.cs",
-        "DSAExperimentation/Domain/Mathematics/Relation/Preference/IntertemporalTheorems.cs",
         "DSAExperimentation/Domain/Mathematics/Relation/Preference/SocialChoice.cs",
         "DSAExperimentation/Domain/Mathematics/Relation/Preference/VickreyAuction.cs",
         "DSAExperimentation/Domain/Mathematics/Relation/Preference/RevealedPreference.cs",
         "DSAExperimentation/Domain/Mathematics/Relation/Preference/ParetoEfficiency.cs",
-        "DSAExperimentation/Domain/Mathematics/Relation/Preference/WelfareTheorems.cs",
+        "DSAExperimentation/Domain/Mathematics/Relation/Preference/SupportingPrices.cs",
         "DSAExperimentation.Tests/Domain/Mathematics/Relation/Preference"
       ],
       "notes": "Micro/macro theorems and finite witnesses; DSGE numerical side deferred.",

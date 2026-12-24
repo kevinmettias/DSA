@@ -1,5 +1,4 @@
 using DSAExperimentation.Domain.Mathematics.Algebra.Groups;
-using DSAExperimentation.Domain.Mathematics.Algebra.Representations;
 using DSAExperimentation.Domain.Mathematics.Category;
 
 namespace DSAExperimentation.Tests.Domain.Mathematics.Algebra.Groups;
@@ -15,7 +14,7 @@ public sealed class SymmetricGroupCharactersTests
         int[][] shapes = [[3], [1, 1, 1], [2, 1]];
 
         Assert.Equal(
-            StandardModel.Irreps.Select(irrep => irrep.Values.Select(value => (long)value)),
+            [[1, 1, 1], [1, -1, 1], [2, 0, -1]],
             shapes.Select(shape => classes.Select(cycles => SymmetricGroupCharacters.Value(shape, cycles))));
     }
 

@@ -1,8 +1,22 @@
 namespace DSAExperimentation.Domain.Mathematics.Measure;
 
-/// <summary>Bernoulli large-deviation rate function as the Legendre transform of the log-MGF.</summary>
+// The chance that the average of n independent draws is x or beyond, on the side away from the mean, falls like exp(−n·I(x)).
+// Cramér (1938) found I: multiply each probability by exp(θv) for the value v, choose θ so that the mean becomes x, and take
+// θx less the logarithm of what the products add up to. That is the conjugate of A for the exponential family of the law.
+/// <summary>How fast the chances of unusual averages fall: the rate function of any finite law, and of a coin directly.</summary>
 public static class LargeDeviations
 {
+    /// <summary>The rate function of a law with finitely many values.</summary>
+    /// <param name="law">The values with their probabilities, which are above 0.</param>
+    /// <param name="average">An average strictly between the least and the largest value.</param>
+    /// <returns>The rate, which is 0 at the mean of the law only.</returns>
+    public static double Rate(IReadOnlyList<(double Value, double Probability)> law, double average)
+    {
+        ArgumentNullException.ThrowIfNull(law);
+        return new ExponentialFamily([.. law.Select(outcome => new[] { outcome.Value })], [.. law.Select(outcome => outcome.Probability)])
+            .Conjugate([average]);
+    }
+
     /// <summary>The Bernoulli log moment-generating function log(1 − p + p e^θ).</summary>
     /// <param name="theta">The tilting parameter θ.</param>
     /// <param name="probability">The success probability p in (0, 1).</param>

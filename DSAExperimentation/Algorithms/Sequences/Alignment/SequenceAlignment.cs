@@ -1,203 +1,100 @@
 namespace DSAExperimentation.Algorithms.Sequences.Alignment;
 
-// Needleman-Wunsch global alignment (match +1, mismatch -1, gap -1) and Hirschberg's linear-space
-// divide-and-conquer reconstruction that returns the same score; matrix-chain multiplication DP.
+/// <summary>What one column of an alignment is worth.</summary>
+/// <param name="Match">Two equal characters.</param>
+/// <param name="Mismatch">Two different characters.</param>
+/// <param name="Gap">A character with nothing opposite it, which must be worth less than nothing.</param>
+public readonly record struct AlignmentScores(int Match, int Mismatch, int Gap)
+{
+    /// <summary>One for a match and minus one for anything else.</summary>
+    public static AlignmentScores Unit => new(1, -1, -1);
+
+    /// <summary>Nothing for a match and minus one for each edit, so that the score is minus the number of edits.</summary>
+    public static AlignmentScores Edits => new(0, -1, -1);
+}
+
 /// <summary>An alignment score and its two gapped aligned strings.</summary>
 /// <param name="Score">The optimal alignment score.</param>
 /// <param name="First">The gapped first string.</param>
 /// <param name="Second">The gapped second string.</param>
 public readonly record struct AlignmentResult(int Score, string First, string Second);
 
-/// <summary>Needleman-Wunsch, Hirschberg and matrix-chain dynamic programs.</summary>
+// Everything here is one recurrence: the best alignment of two prefixes ends in a pair of characters, a character of the first
+// string over a gap, or a gap over a character of the second. Over whole strings its last entry is the score of Needleman and
+// Wunsch, and with the scores of single edits it is the edit distance. If an alignment may also start anew at every entry, the
+// largest entry is the score of Smith and Waterman, for the best pair of substrings.
+//
+// The scores need one row at a time. Hirschberg found the alignment itself without keeping more: it passes the middle of the
+// first string at some place of the second, which is where the scores from the front and from the back add up to the most, and
+// on either side of it the problem is the same again.
+/// <summary>Global and local alignment, edit distance and matrix-chain dynamic programs.</summary>
 public static class SequenceAlignment
 {
-    /// <summary>Needleman-Wunsch alignment score with match +1, mismatch -1 and gap -1.</summary>
+    /// <summary>The score of the best alignment of two whole strings.</summary>
     /// <param name="first">The first string.</param>
     /// <param name="second">The second string.</param>
+    /// <param name="scores">What each column is worth; left out, <see cref="AlignmentScores.Unit"/>.</param>
     /// <returns>The optimal alignment score.</returns>
-    public static int NeedlemanWunsch(string first, string second)
-    {
-        ArgumentNullException.ThrowIfNull(first);
-        ArgumentNullException.ThrowIfNull(second);
-        var previous = new int[second.Length + 1];
+    public static int NeedlemanWunsch(string first, string second, AlignmentScores? scores = null) =>
+        Rows(first, second, scores ?? AlignmentScores.Unit, false).Last()[^1];
 
-        for (var column = 0; column <= second.Length; column++)
-        {
-            previous[column] = -column;
-        }
-
-        for (var row = 1; row <= first.Length; row++)
-        {
-            var current = new int[second.Length + 1];
-            current[0] = -row;
-
-            for (var column = 1; column <= second.Length; column++)
-            {
-                var diagonal = previous[column - 1] + (first[row - 1] == second[column - 1] ? 1 : -1);
-                current[column] = Math.Max(diagonal, Math.Max(previous[column] - 1, current[column - 1] - 1));
-            }
-
-            previous = current;
-        }
-
-        return previous[second.Length];
-    }
-
-    /// <summary>Hirschberg linear-space alignment score equivalent to Needleman-Wunsch.</summary>
+    /// <summary>The best alignment of two whole strings, found in space for a few rows.</summary>
     /// <param name="first">The first string.</param>
     /// <param name="second">The second string.</param>
-    /// <returns>The optimal alignment score.</returns>
-    public static int Hirschberg(string first, string second)
-    {
-        ArgumentNullException.ThrowIfNull(first);
-        ArgumentNullException.ThrowIfNull(second);
-
-        if (first.Length == 0)
-        {
-            return -second.Length;
-        }
-
-        if (second.Length == 0)
-        {
-            return -first.Length;
-        }
-
-        if (first.Length == 1)
-        {
-            return SingleCharacterScore(first[0], second);
-        }
-
-        var middle = first.Length / 2;
-        var left = first[..middle];
-        var right = first[middle..];
-        var forward = PrefixScores(left, second);
-        var backward = PrefixScores(Reverse(right), Reverse(second));
-        var best = int.MinValue;
-        var split = 0;
-
-        for (var column = 0; column <= second.Length; column++)
-        {
-            var score = forward[column] + backward[second.Length - column];
-
-            if (score > best)
-            {
-                best = score;
-                split = column;
-            }
-        }
-
-        return Hirschberg(left, second[..split]) + Hirschberg(right, second[split..]);
-    }
-
-    /// <summary>Hirschberg linear-space global alignment reconstruction.</summary>
-    /// <param name="first">The first string.</param>
-    /// <param name="second">The second string.</param>
+    /// <param name="scores">What each column is worth; left out, <see cref="AlignmentScores.Unit"/>.</param>
     /// <returns>The optimal score and the two gapped aligned strings.</returns>
-    public static AlignmentResult HirschbergAlignment(string first, string second)
+    public static AlignmentResult HirschbergAlignment(string first, string second, AlignmentScores? scores = null)
     {
         ArgumentNullException.ThrowIfNull(first);
         ArgumentNullException.ThrowIfNull(second);
-        if (first.Length == 0)
-        {
-            return new AlignmentResult(
-                -second.Length,
-                new string('-', second.Length),
-                second);
-        }
+        var worth = scores ?? AlignmentScores.Unit;
 
-        if (second.Length == 0)
+        if (first.Length <= 1 || second.Length == 0)
         {
-            return new AlignmentResult(
-                -first.Length,
-                first,
-                new string('-', first.Length));
-        }
-
-        if (first.Length == 1)
-        {
-            return AlignSingleCharacter(first[0], second);
+            return AlignAtMostOne(first, second, worth);
         }
 
         var middle = first.Length / 2;
-        var left = first[..middle];
-        var right = first[middle..];
-        var forward = PrefixScores(left, second);
-        var backward = PrefixScores(Reverse(right), Reverse(second));
-        var best = int.MinValue;
-        var split = 0;
-        for (var column = 0; column <= second.Length; column++)
-        {
-            var score = forward[column] + backward[second.Length - column];
-            if (score > best)
-            {
-                best = score;
-                split = column;
-            }
-        }
-
-        var leftAlignment = HirschbergAlignment(left, second[..split]);
-        var rightAlignment = HirschbergAlignment(right, second[split..]);
-        return new AlignmentResult(
-            leftAlignment.Score + rightAlignment.Score,
-            leftAlignment.First + rightAlignment.First,
-            leftAlignment.Second + rightAlignment.Second);
+        var (left, right) = (first[..middle], first[middle..]);
+        var forward = Rows(left, second, worth, false).Last();
+        var backward = Rows(Reversed(right), Reversed(second), worth, false).Last();
+        var split = Enumerable.Range(0, second.Length + 1).MaxBy(column => forward[column] + backward[second.Length - column]);
+        var before = HirschbergAlignment(left, second[..split], worth);
+        var after = HirschbergAlignment(right, second[split..], worth);
+        return new(before.Score + after.Score, before.First + after.First, before.Second + after.Second);
     }
 
-    /// <summary>Smith-Waterman local alignment score with match +1, mismatch -1 and gap -1.</summary>
+    /// <summary>The score of the best alignment of any two substrings.</summary>
     /// <param name="first">The first string.</param>
     /// <param name="second">The second string.</param>
+    /// <param name="scores">What each column is worth; left out, <see cref="AlignmentScores.Unit"/>.</param>
     /// <returns>The best local alignment score, at least zero.</returns>
-    public static int SmithWaterman(string first, string second)
+    public static int SmithWaterman(string first, string second, AlignmentScores? scores = null) =>
+        Rows(first, second, scores ?? AlignmentScores.Unit, true).Max(row => row.Max());
+
+    // The largest entry tells where the two substrings end. Read backwards from there, the first entry of the global scores that
+    // is as large tells where they start, and between the two the alignment is a global one.
+    /// <summary>The best alignment of any two substrings, found in space for a few rows.</summary>
+    /// <param name="first">The first string.</param>
+    /// <param name="second">The second string.</param>
+    /// <param name="scores">What each column is worth; left out, <see cref="AlignmentScores.Unit"/>.</param>
+    /// <returns>The alignment, and where its substrings start in the two strings. Without a common character it is empty.</returns>
+    public static (AlignmentResult Alignment, int FirstStart, int SecondStart) SmithWatermanAlignment(
+        string first, string second, AlignmentScores? scores = null)
     {
-        ArgumentNullException.ThrowIfNull(first);
-        ArgumentNullException.ThrowIfNull(second);
-        var previous = new int[second.Length + 1];
-        var best = 0;
-        for (var row = 1; row <= first.Length; row++)
-        {
-            var current = new int[second.Length + 1];
-            for (var column = 1; column <= second.Length; column++)
-            {
-                var diagonal = previous[column - 1] + (first[row - 1] == second[column - 1] ? 1 : -1);
-                current[column] = Math.Max(0, Math.Max(diagonal, Math.Max(previous[column] - 1, current[column - 1] - 1)));
-                best = Math.Max(best, current[column]);
-            }
-
-            previous = current;
-        }
-
-        return best;
+        var worth = scores ?? AlignmentScores.Unit;
+        var (best, firstEnd, secondEnd) = FirstLargest(Rows(first, second, worth, true));
+        var (head, other) = (first[..firstEnd], second[..secondEnd]);
+        var (_, firstLength, secondLength) = FirstLargest(Rows(Reversed(head), Reversed(other), worth, false).Select(row => row.Select(score => Math.Min(score, best)).ToArray()));
+        var (firstStart, secondStart) = (firstEnd - firstLength, secondEnd - secondLength);
+        return (HirschbergAlignment(head[firstStart..], other[secondStart..], worth), firstStart, secondStart);
     }
 
     /// <summary>Unit-cost Levenshtein edit distance with insert, delete and substitute.</summary>
     /// <param name="first">The first string.</param>
     /// <param name="second">The second string.</param>
     /// <returns>The minimum edit count.</returns>
-    public static int UnitCostEditDistance(string first, string second)
-    {
-        ArgumentNullException.ThrowIfNull(first);
-        ArgumentNullException.ThrowIfNull(second);
-        var previous = new int[second.Length + 1];
-        for (var column = 0; column <= second.Length; column++)
-        {
-            previous[column] = column;
-        }
-
-        for (var row = 1; row <= first.Length; row++)
-        {
-            var current = new int[second.Length + 1];
-            current[0] = row;
-            for (var column = 1; column <= second.Length; column++)
-            {
-                var substitution = previous[column - 1] + (first[row - 1] == second[column - 1] ? 0 : 1);
-                current[column] = Math.Min(substitution, Math.Min(previous[column] + 1, current[column - 1] + 1));
-            }
-
-            previous = current;
-        }
-
-        return previous[second.Length];
-    }
+    public static int UnitCostEditDistance(string first, string second) => -NeedlemanWunsch(first, second, AlignmentScores.Edits);
 
     /// <summary>Matrix-chain minimum scalar multiplications by interval DP.</summary>
     /// <param name="dimensions">Chain dimensions p_0..p_n.</param>
@@ -233,78 +130,61 @@ public static class SequenceAlignment
         return dp[0, n - 1];
     }
 
-    private static AlignmentResult AlignSingleCharacter(char character, string second)
+    // One row for each prefix of the first string, the empty one included. An entry belongs to a prefix of the second string.
+    private static IEnumerable<int[]> Rows(string first, string second, AlignmentScores scores, bool canStartAnywhere)
     {
-        var bestScore = -1 - second.Length;
-        var bestColumn = -1;
-        for (var column = 0; column < second.Length; column++)
+        ArgumentNullException.ThrowIfNull(first);
+        ArgumentNullException.ThrowIfNull(second);
+        ArgumentOutOfRangeException.ThrowIfGreaterThanOrEqual(scores.Gap, 0);
+        return All();
+
+        IEnumerable<int[]> All()
         {
-            var candidate = -column + (second[column] == character ? 1 : -1) - (second.Length - column - 1);
-            if (candidate > bestScore)
+            int[] row = [.. Enumerable.Range(0, second.Length + 1).Select(column => canStartAnywhere ? 0 : column * scores.Gap)];
+            yield return row;
+
+            foreach (var character in first)
             {
-                bestScore = candidate;
-                bestColumn = column;
+                var next = new int[row.Length];
+                next[0] = canStartAnywhere ? 0 : row[0] + scores.Gap;
+
+                for (var column = 1; column < next.Length; column++)
+                {
+                    var pair = row[column - 1] + (character == second[column - 1] ? scores.Match : scores.Mismatch);
+                    var best = Math.Max(pair, Math.Max(row[column], next[column - 1]) + scores.Gap);
+                    next[column] = canStartAnywhere ? Math.Max(0, best) : best;
+                }
+
+                row = next;
+                yield return row;
             }
         }
-
-        if (bestColumn < 0)
-        {
-            return new AlignmentResult(
-                bestScore,
-                character + new string('-', second.Length),
-                "-" + second);
-        }
-
-        return new AlignmentResult(
-            bestScore,
-            new string('-', bestColumn) + character + new string('-', second.Length - bestColumn - 1),
-            second);
     }
 
-    private static int SingleCharacterScore(char character, string second)
+    private static (int Score, int Row, int Column) FirstLargest(IEnumerable<int[]> rows) => rows
+        .Select((row, place) => (Score: row.Max(), Row: place, Column: Array.IndexOf(row, row.Max())))
+        .Aggregate((best, next) => next.Score > best.Score ? next : best);
+
+    // The one character stands opposite one of the others, or everything stands opposite gaps.
+    private static AlignmentResult AlignAtMostOne(string first, string second, AlignmentScores scores)
     {
-        var score = -second.Length;
-        var best = int.MinValue;
+        var apart = new AlignmentResult(
+            (first.Length + second.Length) * scores.Gap, first + new string('-', second.Length), new string('-', first.Length) + second);
 
-        for (var column = 0; column < second.Length; column++)
+        if (first.Length != 1 || second.Length == 0)
         {
-            var candidate = -column + (second[column] == character ? 1 : -1) - (second.Length - column - 1);
-            best = Math.Max(best, candidate);
+            return apart;
         }
 
-        return Math.Max(score, best);
+        var place = Math.Max(0, second.IndexOf(first[0], StringComparison.Ordinal));
+        var score = (first[0] == second[place] ? scores.Match : scores.Mismatch) + ((second.Length - 1) * scores.Gap);
+        return score < apart.Score ? apart : new(score, new string('-', place) + first + new string('-', second.Length - place - 1), second);
     }
 
-    private static int[] PrefixScores(string first, string second)
-    {
-        var previous = new int[second.Length + 1];
-
-        for (var column = 0; column <= second.Length; column++)
-        {
-            previous[column] = -column;
-        }
-
-        for (var row = 1; row <= first.Length; row++)
-        {
-            var current = new int[second.Length + 1];
-            current[0] = -row;
-
-            for (var column = 1; column <= second.Length; column++)
-            {
-                var diagonal = previous[column - 1] + (first[row - 1] == second[column - 1] ? 1 : -1);
-                current[column] = Math.Max(diagonal, Math.Max(previous[column] - 1, current[column - 1] - 1));
-            }
-
-            previous = current;
-        }
-
-        return previous;
-    }
-
-    private static string Reverse(string value)
+    private static string Reversed(string value)
     {
         var characters = value.ToCharArray();
         Array.Reverse(characters);
-        return new string(characters);
+        return new(characters);
     }
 }

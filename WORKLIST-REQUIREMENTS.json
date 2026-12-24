@@ -5741,13 +5741,13 @@
           "status": "witnessed",
           "notes": "The log-partition function of the Bernoulli family, its mean as the derivative, and the conjugate; other exponential families are absent.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Measure/ExponentialFamilies.cs"
+            "DSAExperimentation/Domain/Mathematics/Measure/ExponentialFamily.cs"
           ],
-          "symbol": "ExponentialFamilies",
+          "symbol": "ExponentialFamily",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Measure/ExponentialFamiliesTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Measure/ExponentialFamilyTests.cs"
           ],
-          "testSymbol": "ExponentialFamiliesTests"
+          "testSymbol": "ExponentialFamilyTests"
         },
         {
           "id": "r4",

@@ -200,4 +200,50 @@ public sealed class RiemannianCurvatureTests
         public double Derivative(int first, int second, int direction, double[] point) =>
             (first, second, direction) == (0, 0, 0) ? slope * point[0] : 0.0;
     }
+
+    // For a product of two spheres with curvatures K and L, measured along unit vectors: (K + L)/3 in the plane of either sphere
+    // and −(K + L)/6 in a plane with one direction of each.
+    [Fact]
+    public void WeylTensor_OfAProductOfSpheres_HasTheKnownValues()
+    {
+        var metric = new ProductSphereMetric(2.0, 3.0);
+        double[] point = [1.0, 0.5, 1.2, 0.4];
+        var weyl = RiemannianCurvature.WeylTensor(metric, point);
+        var sum = (1 / 4.0) + (1 / 9.0);
+        double Along(int first, int second) => weyl[first, second, first, second]
+            / (metric.Component(first, first, point) * metric.Component(second, second, point));
+
+        Assert.Equal(sum / 3, Along(0, 1), 5);
+        Assert.Equal(sum / 3, Along(2, 3), 5);
+        Assert.All(from first in (int[])[0, 1] from second in (int[])[2, 3] select Along(first, second), value => Assert.Equal(-sum / 6, value, 5));
+    }
+
+    // What the tensor is for: it is 0 for a metric that is flat but for a scale which changes from place to place.
+    [Fact]
+    public void WeylTensor_OfARescaledFlatMetric_IsZeroThoughItIsCurved()
+    {
+        double[] point = [0.3, -0.2, 0.5, 0.1];
+
+        Assert.True(Math.Abs(RiemannianCurvature.ScalarCurvature(new Rescaled(), point)) > 0.1);
+        Assert.All(RiemannianCurvature.WeylTensor(new Rescaled(), point).Cast<double>(), value => Assert.Equal(0, value, 5));
+    }
+
+    // e^(2f) times the flat metric with f = sin(x)·y + z·w².
+    private sealed class Rescaled : IRiemannianMetric
+    {
+        public IManifold UnderlyingManifold => new EuclideanManifold(4);
+
+        public int Dimension => 4;
+
+        public double Component(int first, int second, double[] point) =>
+            first == second ? Math.Exp(2 * ((Math.Sin(point[0]) * point[1]) + (point[2] * point[3] * point[3]))) : 0;
+
+        public double Derivative(int first, int second, int direction, double[] point) => 2 * Component(first, second, point) * direction switch
+        {
+            0 => Math.Cos(point[0]) * point[1],
+            1 => Math.Sin(point[0]),
+            2 => point[3] * point[3],
+            _ => 2 * point[2] * point[3],
+        };
+    }
 }

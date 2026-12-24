@@ -163,8 +163,7 @@
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Category/StructuralRules.cs",
             "DSAExperimentation/Domain/Mathematics/Relation/Provability/GlDecision.cs",
-            "DSAExperimentation/Domain/Mathematics/Relation/ModalFormula.cs",
-            "DSAExperimentation/Domain/Mathematics/Relation/Provability/ProvabilityTheorems.cs"
+            "DSAExperimentation/Domain/Mathematics/Relation/ModalFormula.cs"
           ],
           "symbol": "StructuralRules",
           "tests": [
@@ -344,7 +343,6 @@
             "DSAExperimentation/Domain/Mathematics/Category/ArithmeticalClass.cs",
             "DSAExperimentation/Domain/Mathematics/Category/TuringDegree.cs",
             "DSAExperimentation/Domain/Mathematics/Category/OracleDecisionTree.cs",
-            "DSAExperimentation/Domain/Mathematics/Category/UndecidabilityTheorems.cs",
             "DSAExperimentation/Domain/Mathematics/Category/KolmogorovComplexity.cs",
             "DSAExperimentation/Domain/Mathematics/Relation/KleeneNotation.cs",
             "DSAExperimentation/Domain/Mathematics/Category/InfiniteTimeMachine.cs",
@@ -707,8 +705,7 @@
             "DSAExperimentation/Domain/Mathematics/Algebra/Representations/MinkowskiMetric.cs",
             "DSAExperimentation/Domain/Mathematics/Algebra/Representations/SpacetimeLaws.cs",
             "DSAExperimentation/Domain/Mathematics/Algebra/Representations/U1Connection.cs",
-            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/U1FieldStrength.cs",
-            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/StandardModel.cs"
+            "DSAExperimentation/Domain/Mathematics/Algebra/Representations/U1FieldStrength.cs"
           ],
           "symbol": "LorentzTransformation",
           "tests": [
@@ -754,7 +751,7 @@
           "id": "standard_model_and_solid_state",
           "topic": "Standard model content and solid-state physics",
           "status": "witnessed",
-          "notes": "Particle content, the exact cancellation of the gauge anomalies of one generation, and finite tight-binding, Ising and Chern-number models exist; continuum QFT does not.",
+          "notes": "Particle content, the exact cancellation of the gauge anomalies of one generation, the breaking of the electroweak symmetry with the masses it gives, and finite tight-binding, Ising and Chern-number models exist; continuum QFT does not.",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Algebra/Representations/StandardModel.cs",
             "DSAExperimentation/Domain/Mathematics/Algebra/Representations/IsingModel.cs",
@@ -1655,13 +1652,13 @@
           "id": "microeconomic_theory",
           "topic": "Arrow, mechanism design, welfare theorems and revealed preference",
           "status": "witnessed",
-          "notes": "Arrow's search over three alternatives, the Vickrey auction, revealed preference and efficient allocations. The first welfare theorem is checked on finite economies; the second is only text.",
+          "notes": "Arrow's search over three alternatives, the Vickrey auction, revealed preference and efficient allocations. The first welfare theorem is checked on finite economies, and the second for agents with linear utilities, whose supporting prices a linear program finds.",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Relation/Preference/SocialChoiceAxioms.cs",
             "DSAExperimentation/Domain/Mathematics/Relation/Preference/VickreyAuction.cs",
             "DSAExperimentation/Domain/Mathematics/Relation/Preference/RevealedPreference.cs",
             "DSAExperimentation/Domain/Mathematics/Relation/Preference/ParetoEfficiency.cs",
-            "DSAExperimentation/Domain/Mathematics/Relation/Preference/WelfareTheorems.cs",
+            "DSAExperimentation/Domain/Mathematics/Relation/Preference/SupportingPrices.cs",
             "DSAExperimentation/Domain/Mathematics/Relation/Preference/ExchangeEconomy.cs"
           ],
           "symbol": "SocialChoiceAxioms",
@@ -1682,8 +1679,7 @@
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Relation/Preference/SolowModel.cs",
             "DSAExperimentation/Domain/Mathematics/Relation/Preference/KeynesianMultiplier.cs",
-            "DSAExperimentation/Domain/Mathematics/Relation/Preference/OverlappingGenerations.cs",
-            "DSAExperimentation/Domain/Mathematics/Relation/Preference/IntertemporalTheorems.cs"
+            "DSAExperimentation/Domain/Mathematics/Relation/Preference/OverlappingGenerations.cs"
           ],
           "symbol": "SolowModel",
           "tests": [

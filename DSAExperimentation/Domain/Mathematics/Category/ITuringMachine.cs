@@ -67,19 +67,3 @@ public readonly struct DefinabilityOrder : Relation.IPartialOrder<DefinabilityLe
     /// <inheritdoc/>
     public static bool LessThanOrEqual(DefinabilityLevel left, DefinabilityLevel right) => (int)left <= (int)right;
 }
-
-// Church-Turing thesis, the undecidability of halting and Rice's theorem are documented laws: no
-// engine computes them. The finite Turing-machine simulator and the least-fixed-point recursion
-// witness are the computable shadow.
-/// <summary>Documented Church-Turing, halting and Rice laws.</summary>
-public static class ComputabilityTheorems
-{
-    /// <summary>A documented statement: every effective computation is simulated by a Turing machine.</summary>
-    public const string ChurchTuring = "Every effective computation is simulated by a Turing machine.";
-
-    /// <summary>A documented statement: halting is undecidable.</summary>
-    public const string HaltingUndecidable = "No Turing machine decides whether an arbitrary Turing machine halts.";
-
-    /// <summary>A documented statement: every nontrivial semantic property is undecidable.</summary>
-    public const string Rice = "Every nontrivial semantic property of programs is undecidable.";
-}

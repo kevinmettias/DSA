@@ -1,6 +1,6 @@
 namespace DSAExperimentation.Domain.Mathematics.Category;
 
-/// <summary>Closure properties, pumping and decidability facts for formal languages.</summary>
+/// <summary>The inclusions of the Chomsky classes and the pumping property of a word.</summary>
 public static class FormalLanguageFacts
 {
     /// <summary>Whether one Chomsky class is contained in another.</summary>
@@ -54,21 +54,5 @@ public static class FormalLanguageFacts
         }
 
         return false;
-    }
-
-    /// <summary>Decidability facts for formal languages.</summary>
-    public static class Decidability
-    {
-        /// <summary>Equivalence of regular languages is decidable.</summary>
-        public const string RegularEquivalence = "Equivalence of regular languages is decidable.";
-
-        /// <summary>Equivalence of context-free grammars is undecidable.</summary>
-        public const string ContextFreeEquivalence = "Equivalence of context-free grammars is undecidable.";
-
-        /// <summary>Regular languages are closed under Boolean operations; context-free languages are not closed under intersection.</summary>
-        public const string Closure = "Regular languages are closed under Boolean operations; context-free languages are not closed under intersection.";
-
-        /// <summary>Rule 110 is Turing-complete; the Wolfram classification is qualitative.</summary>
-        public const string Wolfram = "Rule 110 is Turing-complete; Wolfram's four classes are qualitative.";
     }
 }

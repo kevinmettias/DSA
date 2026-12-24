@@ -225,13 +225,3 @@ public static class ForcingRelation
         return true;
     }
 }
-
-/// <summary>Documented forcing theorems and independence limits.</summary>
-public static class ForcingTheorems
-{
-    /// <summary>The forcing theorem relates generic extensions to Boolean-valued truth.</summary>
-    public const string ForcingTheorem = "The forcing theorem connects generic filters with Boolean-valued truth.";
-
-    /// <summary>CH and its negation are independent of ZFC.</summary>
-    public const string ContinuumIndependence = "CH and ¬CH are independent of ZFC by forcing.";
-}

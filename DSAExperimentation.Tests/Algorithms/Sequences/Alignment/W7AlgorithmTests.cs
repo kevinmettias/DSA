@@ -15,9 +15,7 @@ public sealed class W7AlgorithmTests
         Assert.Equal(2, SequenceAlignment.NeedlemanWunsch("AC", "AC"));
         Assert.Equal(-1, SequenceAlignment.NeedlemanWunsch("A", "B"));
         Assert.Equal(-3, SequenceAlignment.NeedlemanWunsch("ABC", ""));
-        Assert.Equal(
-            SequenceAlignment.NeedlemanWunsch("GATTACA", "GCATGCU"),
-            SequenceAlignment.Hirschberg("GATTACA", "GCATGCU"));
+        Assert.Equal(0, SequenceAlignment.NeedlemanWunsch("GATTACA", "GCATGCU"));
         Assert.Equal(18000, SequenceAlignment.MatrixChain([10, 20, 30, 40]));
         Assert.Equal(4, SequenceAlignment.SmithWaterman("GATTACA", "TTAC"));
         Assert.Equal(0, SequenceAlignment.SmithWaterman("ABC", "XYZ"));

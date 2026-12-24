@@ -23,7 +23,7 @@ public enum CircuitClass
     PolynomialSize = 4,
 }
 
-/// <summary>Circuit complexity containment facts.</summary>
+/// <summary>The known inclusions AC0 ⊆ NC1 ⊆ NC = AC ⊆ P/poly.</summary>
 public static class CircuitComplexity
 {
     /// <summary>Whether one circuit class is contained in another by the known hierarchy.</summary>
@@ -32,9 +32,6 @@ public static class CircuitComplexity
     /// <returns>True when the inclusion is known.</returns>
     public static bool IsContainedIn(CircuitClass smaller, CircuitClass larger) =>
         Rank(smaller) <= Rank(larger);
-
-    /// <summary>The standard circuit class embedding: AC0 ⊆ NC1 ⊆ NC = AC ⊆ P/poly.</summary>
-    public const string Hierarchy = "AC0 ⊆ NC1 ⊆ NC = AC ⊆ P/poly.";
 
     // A gate over polynomially many wires is a tree of two-input gates of logarithmic depth, so one more
     // logarithmic factor of depth pays for unbounded fan-in and the two unions over all depths are equal.
@@ -67,7 +64,7 @@ public enum QuantumComplexityClass
     Pspace = 6,
 }
 
-/// <summary>Quantum complexity containment facts.</summary>
+/// <summary>The known inclusions P ⊆ BPP ⊆ BQP ⊆ QCMA ⊆ QMA ⊆ PP ⊆ PSPACE.</summary>
 public static class QuantumComplexity
 {
     /// <summary>Whether one quantum complexity class is contained in another.</summary>
@@ -76,12 +73,6 @@ public static class QuantumComplexity
     /// <returns>True when the inclusion holds.</returns>
     public static bool IsContainedIn(QuantumComplexityClass smaller, QuantumComplexityClass larger) =>
         (int)smaller <= (int)larger;
-
-    /// <summary>The standard chain P ⊆ BPP ⊆ BQP ⊆ QCMA ⊆ QMA ⊆ PP ⊆ PSPACE.</summary>
-    public const string Hierarchy = "P ⊆ BPP ⊆ BQP ⊆ QCMA ⊆ QMA ⊆ PP ⊆ PSPACE; QIP = PSPACE.";
-
-    /// <summary>The QMA-complete local-Hamiltonian statement.</summary>
-    public const string LocalHamiltonianComplete = "The 2-local Hamiltonian problem is QMA-complete.";
 }
 
 /// <summary>A finite QMA-style verifier evaluated by an observable expectation value.</summary>

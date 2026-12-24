@@ -2,10 +2,8 @@ using System.Numerics;
 
 namespace DSAExperimentation.Domain.Mathematics.Algebra.EllipticCurves;
 
-// The Hasse-Weil zeta shadow of an elliptic curve over F_p: the Frobenius trace t = p + 1 - #E(F_p),
-// the Hasse bound |t| ≤ 2√p, and extension point counts N_n = p^n + 1 - (α^n + β^n) via the
-// Newton recurrence s_n = t s_{n-1} - p s_{n-2}. Rationality, the functional equation and the
-// Riemann hypothesis for the zeta function are recorded as documented laws.
+// A curve of genus 1 has one number to its zeta function: the trace t = p + 1 − #E(F_p) of the Frobenius map, whose eigenvalues
+// are the two roots of x² − tx + p. The points over larger fields follow from it as for any curve.
 /// <summary>Frobenius trace, Hasse bound and extension point counts for an elliptic curve over F_p.</summary>
 public static class EllipticCurveZeta
 {
@@ -20,15 +18,12 @@ public static class EllipticCurveZeta
     public static bool SatisfiesHasseBound(EllipticCurve curve) =>
         Math.Abs(FrobeniusTrace(curve)) <= (2.0 * Math.Sqrt(curve.P)) + 1e-9;
 
-    /// <summary>Computes #E(F_{p^n}) via the Frobenius power-sum recurrence.</summary>
+    /// <summary>Computes #E(F_{p^n}) from the zeta function of the curve.</summary>
     /// <param name="curve">The elliptic curve over F_p.</param>
     /// <param name="degree">The extension degree n ≥ 1.</param>
     /// <returns>The number of F_{p^n}-points including infinity.</returns>
-    public static BigInteger PointCountOverExtension(EllipticCurve curve, int degree)
-    {
-        ArgumentOutOfRangeException.ThrowIfLessThan(degree, 1);
-        return BigInteger.Pow(curve.P, degree) + 1 - FrobeniusPowerSums(curve, degree)[degree];
-    }
+    public static BigInteger PointCountOverExtension(EllipticCurve curve, int degree) =>
+        new CurveZeta(curve.P, [curve.Order()]).PointCount(degree);
 
     /// <summary>The Frobenius power sums s_n = α^n + β^n for n = 0 through maxDegree.</summary>
     /// <param name="curve">The elliptic curve.</param>
@@ -37,33 +32,7 @@ public static class EllipticCurveZeta
     public static BigInteger[] FrobeniusPowerSums(EllipticCurve curve, int maxDegree)
     {
         ArgumentOutOfRangeException.ThrowIfNegative(maxDegree);
-        var trace = FrobeniusTrace(curve);
-        var sums = new BigInteger[maxDegree + 1];
-        sums[0] = 2;
-
-        if (maxDegree >= 1)
-        {
-            sums[1] = trace;
-        }
-
-        for (var degree = 2; degree <= maxDegree; degree++)
-        {
-            sums[degree] = (trace * sums[degree - 1]) - (curve.P * sums[degree - 2]);
-        }
-
-        return sums;
+        var zeta = new CurveZeta(curve.P, [curve.Order()]);
+        return [.. Enumerable.Range(0, maxDegree + 1).Select(degree => degree == 0 ? 2 : BigInteger.Pow(curve.P, degree) + 1 - zeta.PointCount(degree))];
     }
-}
-
-/// <summary>Documented Weil conjectures for curves over finite fields.</summary>
-public static class WeilTheorems
-{
-    /// <summary>Rationality: Z(E/F_p, T) = P(T)/((1-T)(1-pT)) with P quadratic.</summary>
-    public const string Rationality = "The zeta function of a curve over F_q is a rational function with a quadratic numerator.";
-
-    /// <summary>The functional equation pairs T with 1/(qT).</summary>
-    public const string FunctionalEquation = "The zeta numerator satisfies the functional equation, with roots closed under T to 1/(qT).";
-
-    /// <summary>The Riemann hypothesis places all numerator roots on |T| = q^(-1/2).</summary>
-    public const string RiemannHypothesis = "All Frobenius eigenvalues have absolute value sqrt(q).";
 }
