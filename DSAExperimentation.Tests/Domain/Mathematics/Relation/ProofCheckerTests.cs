@@ -2,73 +2,51 @@ using DSAExperimentation.Domain.Mathematics.Relation;
 
 namespace DSAExperimentation.Tests.Domain.Mathematics.Relation;
 
-// The implication-identity system accepts a valid cut proof and rejects a malformed one; cut
-// elimination turns A⊢A and A,B⊢B into a cut-free A,B⊢B proof; and the checker rejects an identity
-// with a mismatched antecedent.
 public sealed class ProofCheckerTests
 {
-    private static readonly ImplicationProofSystem System = new();
+    private static readonly BooleanFormula A = BooleanFormula.Atom("A");
+    private static readonly BooleanFormula B = BooleanFormula.Atom("B");
 
     [Fact]
-    public void ValidProofTree_IsAccepted_AndInvalidProofRejected()
+    public void Check_AProofOfTheExcludedMiddle_IsAccepted()
     {
-        var valid = ValidCutProof();
-        Assert.True(ProofChecker.Check(System, valid));
+        var either = BooleanFormula.Or(A, BooleanFormula.Not(A));
+        var identity = new SequentProof(SequentRule.Identity, A, new([A], [A]));
+        var negation = new SequentProof(SequentRule.RightNot, BooleanFormula.Not(A), new([], [A, BooleanFormula.Not(A)]), identity);
 
-        var invalid = new ProofNode(
-            "identity",
-            new Sequent(["A"], "B"),
-            []);
-        Assert.False(ProofChecker.Check(System, invalid));
-
-        var malformedCut = new ProofNode(
-            "cut",
-            new Sequent(["A", "B"], "B"),
-            [
-                new ProofNode("identity", new Sequent(["A"], "A"), []),
-                new ProofNode("identity", new Sequent(["B"], "B"), []),
-            ]);
-        Assert.False(ProofChecker.Check(System, malformedCut));
+        Assert.True(ProofChecker.Check(new(SequentRule.RightOr, either, new([], [either]), negation)));
+        Assert.False(ProofChecker.Check(new(SequentRule.RightOr, either, new([], [A]), negation)));
+        Assert.False(ProofChecker.Check(new(SequentRule.LeftOr, either, new([], [either]), negation)));
     }
 
     [Fact]
-    public void CutElimination_ProducesCutFreeProofOfSameSequent()
+    public void Check_ATreeWithAWrongStep_IsRejected()
     {
-        var withCut = ValidCutProof();
-        Assert.True(ProofChecker.ContainsCut(withCut));
+        var identity = new SequentProof(SequentRule.Identity, A, new([A], [A]));
+        var both = BooleanFormula.And(A, B);
 
-        var cutFree = ProofChecker.EliminateCuts(withCut);
-        Assert.False(ProofChecker.ContainsCut(cutFree));
-        Assert.True(ProofChecker.Check(System, cutFree));
-        Assert.True(((Sequent)withCut.Conclusion).SameAs(cutFree.Conclusion));
-        Assert.Equal(["A", "B"], cutFree.Conclusion.Antecedents);
-        Assert.Equal("B", cutFree.Conclusion.Consequent);
+        Assert.True(ProofChecker.Check(identity));
+        Assert.False(ProofChecker.Check(new(SequentRule.Identity, A, new([A], [B]))));
+        Assert.False(ProofChecker.Check(new(SequentRule.Identity, A, new([A], [A]), identity)));
+
+        // A conjunction needs a proof of each part, and both have to be right.
+        var second = new SequentProof(SequentRule.Identity, B, new([B], [B]));
+        Assert.True(ProofChecker.Check(new(SequentRule.RightAnd, both, new([A, B], [both]), identity, second)));
+        Assert.False(ProofChecker.Check(new(SequentRule.RightAnd, both, new([A, B], [both]), identity)));
+        Assert.False(ProofChecker.Check(new(SequentRule.RightAnd, both, new([A, B], [both]), second, identity)));
+        Assert.False(ProofChecker.Check(new(SequentRule.RightAnd, both, new([A], [both]), identity, second)));
+        Assert.False(ProofChecker.Check(new(SequentRule.LeftAnd, A, new([A], [A]), identity)));
     }
 
-    private static IProof ValidCutProof()
-    {
-        var left = new ProofNode("identity", new Sequent(["A"], "A"), []);
-        var right = new ProofNode(
-            "weakening",
-            new Sequent(["A", "B"], "B"),
-            [new ProofNode("identity", new Sequent(["B"], "B"), [])]);
-        return new ProofNode(
-            "cut",
-            new Sequent(["A", "B"], "B"),
-            [left, right]);
-    }
-
-    // The rules read a sequent through ISequent, so any implementation of it may stand in a proof.
     [Fact]
-    public void Check_AnIdentityOverAnotherSequentType_IsAccepted()
+    public void Check_ACut_NeedsTheFormulaOnBothSides()
     {
-        Assert.True(ProofChecker.Check(System, new ProofNode("identity", new OneFormulaSequent("A"), [])));
-    }
+        var proving = new SequentProof(SequentRule.Identity, A, new([A], [A]));
+        var using_ = new SequentProof(SequentRule.Identity, B, new([A, B], [B]));
 
-    private sealed class OneFormulaSequent(string formula) : ISequent
-    {
-        public IReadOnlyList<string> Antecedents { get; } = [formula];
-
-        public string Consequent { get; } = formula;
+        Assert.True(ProofChecker.Check(new(SequentRule.Cut, A, new([A, B], [B]), proving, using_)));
+        Assert.False(ProofChecker.Check(new(SequentRule.Cut, B, new([A], [B]), proving, using_)));
+        Assert.True(ProofChecker.ContainsCut(new(SequentRule.Cut, A, new([A, B], [B]), proving, using_)));
+        Assert.False(ProofChecker.ContainsCut(using_));
     }
 }

@@ -1,56 +1,74 @@
 namespace DSAExperimentation.Domain.Mathematics.Relation;
 
-/// <summary>One Cantor-normal-form term ω^exponent * coefficient.</summary>
-/// <param name="Exponent">The exponent ordinal.</param>
+/// <summary>One term φ_level(argument) · coefficient of an ordinal's normal form.</summary>
+/// <param name="Level">Which function of the Veblen hierarchy it is a value of: 0 for the powers of ω.</param>
+/// <param name="Argument">Where that function is taken. It is never a fixed point of the function.</param>
 /// <param name="Coefficient">The positive finite coefficient.</param>
-public sealed record OrdinalTerm(OrdinalCnF Exponent, int Coefficient);
+public sealed record OrdinalTerm(OrdinalCnF Level, OrdinalCnF Argument, int Coefficient)
+{
+    /// <summary>The exponent of ω that gives the same value. Above level 0 that is the value itself, since ω^ε = ε there.</summary>
+    public OrdinalCnF Exponent => Level.IsZero ? Argument : OrdinalCnF.Veblen(Level, Argument);
+}
 
+// Every ordinal is a sum of powers of ω that do not increase (Cantor, 1897), so an ordinal can be written down as soon as the
+// exponents can. Below ε₀, the first ordinal with ω^ε = ε, the exponents are smaller and this comes to an end. To go on, the
+// fixed points of φ_0(x) = ω^x are listed by a second function φ_1, so that ε₀ = φ_1(0), the fixed points of that by φ_2, and
+// so on; φ_a lists the common fixed points of all earlier ones (Veblen, 1908). Every power of ω below Γ₀, the first ordinal
+// with φ_Γ(0) = Γ, is φ_a(b) for just one pair in which b is no fixed point of φ_a, with a and b smaller than the value.
 /// <summary>
-/// Ordinals below epsilon-zero in Cantor normal form, extending the omega-squared Ordinal with
-/// recursive exponents, decidable comparison, addition, multiplication and fundamental sequences.
+/// The ordinals below Γ₀ in normal form, with comparison, addition, multiplication and a sequence that climbs to each limit.
 /// </summary>
-public sealed class OrdinalCnF : IComparable<OrdinalCnF>
+public sealed class OrdinalCnF : IComparable<OrdinalCnF>, IEquatable<OrdinalCnF>
 {
     private readonly OrdinalTerm[] _terms;
 
-    private OrdinalCnF(OrdinalTerm[] terms) => _terms = terms;
+    private OrdinalCnF(params OrdinalTerm[] terms) => _terms = terms;
 
-    /// <summary>The zero ordinal.</summary>
-    public static OrdinalCnF Zero { get; } = new([]);
+    /// <summary>The ordinal 0.</summary>
+    public static OrdinalCnF Zero { get; } = new();
 
-    /// <summary>The ordinal omega.</summary>
+    /// <summary>The first infinite ordinal, ω.</summary>
     public static OrdinalCnF Omega { get; } = OmegaPower(Finite(1));
 
-    /// <summary>The nonzero terms in strictly descending exponent order.</summary>
+    /// <summary>The terms, from the largest to the smallest, without two of the same value.</summary>
     public IReadOnlyList<OrdinalTerm> Terms => _terms;
 
-    /// <summary>Whether this is the zero ordinal.</summary>
+    /// <summary>Whether this is 0.</summary>
     public bool IsZero => _terms.Length == 0;
 
-    /// <summary>Whether this is a limit ordinal (nonzero with positive trailing exponent).</summary>
-    public bool IsLimit => _terms.Length > 0 && !_terms[^1].Exponent.IsZero;
+    /// <summary>Whether this is a limit: neither 0 nor one more than another ordinal.</summary>
+    public bool IsLimit => _terms.Length > 0 && !IsOne(_terms[^1]);
 
-    /// <summary>The finite ordinal n = ω^0 * n.</summary>
-    /// <param name="value">A nonnegative natural number.</param>
+    /// <summary>A natural number as an ordinal.</summary>
+    /// <param name="value">The number, at least 0.</param>
     /// <returns>The finite ordinal.</returns>
     public static OrdinalCnF Finite(int value)
     {
         ArgumentOutOfRangeException.ThrowIfNegative(value);
-        return value == 0 ? Zero : new([new(Zero, value)]);
+        return value == 0 ? Zero : new(new OrdinalTerm(Zero, Zero, value));
     }
 
-    /// <summary>The power ω^exponent.</summary>
-    /// <param name="exponent">The exponent ordinal.</param>
-    /// <returns>ω^exponent.</returns>
-    public static OrdinalCnF OmegaPower(OrdinalCnF exponent)
+    /// <summary>A power of ω.</summary>
+    /// <param name="exponent">The exponent.</param>
+    /// <returns>ω to that power, which is the exponent itself when that is one of the fixed points.</returns>
+    public static OrdinalCnF OmegaPower(OrdinalCnF exponent) => Veblen(Zero, exponent);
+
+    /// <summary>A value of the Veblen hierarchy.</summary>
+    /// <param name="level">Which function: 0 for x ↦ ω^x, and otherwise the one that lists the common fixed points of all earlier ones.</param>
+    /// <param name="argument">Where to take it.</param>
+    /// <returns>φ_level(argument), which is the argument itself when that is a value of a later function.</returns>
+    public static OrdinalCnF Veblen(OrdinalCnF level, OrdinalCnF argument)
     {
-        ArgumentNullException.ThrowIfNull(exponent);
-        return exponent.IsZero ? Finite(1) : new([new(exponent, 1)]);
+        ArgumentNullException.ThrowIfNull(level);
+        ArgumentNullException.ThrowIfNull(argument);
+        return argument._terms is [{ Coefficient: 1 } only] && only.Level.CompareTo(level) > 0
+            ? argument
+            : new(new OrdinalTerm(level, argument, 1));
     }
 
-    /// <summary>The ordinal sum left + right.</summary>
-    /// <param name="left">The left summand.</param>
-    /// <param name="right">The right summand.</param>
+    /// <summary>The sum: the first ordinal and then the second. A term is lost before a larger one.</summary>
+    /// <param name="left">The first summand.</param>
+    /// <param name="right">The second summand.</param>
     /// <returns>The ordinal sum.</returns>
     public static OrdinalCnF Add(OrdinalCnF left, OrdinalCnF right)
     {
@@ -62,76 +80,44 @@ public sealed class OrdinalCnF : IComparable<OrdinalCnF>
             return left;
         }
 
-        if (left.IsZero)
-        {
-            return right;
-        }
-
-        var leadingExponent = right._terms[0].Exponent;
-        var result = new List<OrdinalTerm>();
-        var leftIndex = 0;
-
-        while (leftIndex < left._terms.Length
-            && left._terms[leftIndex].Exponent.CompareTo(leadingExponent) > 0)
-        {
-            result.Add(left._terms[leftIndex]);
-            leftIndex++;
-        }
-
-        var coefficient = right._terms[0].Coefficient;
-
-        if (leftIndex < left._terms.Length
-            && left._terms[leftIndex].Exponent.CompareTo(leadingExponent) == 0)
-        {
-            coefficient = checked(coefficient + left._terms[leftIndex].Coefficient);
-        }
-
-        result.Add(new OrdinalTerm(leadingExponent, coefficient));
-
-        for (var index = 1; index < right._terms.Length; index++)
-        {
-            result.Add(right._terms[index]);
-        }
-
-        return new OrdinalCnF([.. result]);
+        var leading = right._terms[0];
+        var kept = left._terms.TakeWhile(term => CompareValues(term, leading) > 0).ToArray();
+        var merged = kept.Length < left._terms.Length && CompareValues(left._terms[kept.Length], leading) == 0
+            ? leading with { Coefficient = checked(left._terms[kept.Length].Coefficient + leading.Coefficient) }
+            : leading;
+        return new([.. kept, merged, .. right._terms[1..]]);
     }
 
-    /// <summary>The ordinal product left * right.</summary>
-    /// <param name="left">The left factor.</param>
-    /// <param name="right">The right factor.</param>
+    /// <summary>The product: as many copies of the first ordinal in a row as the second counts.</summary>
+    /// <param name="left">The ordinal that is repeated.</param>
+    /// <param name="right">How often.</param>
     /// <returns>The ordinal product.</returns>
     public static OrdinalCnF Multiply(OrdinalCnF left, OrdinalCnF right)
     {
         ArgumentNullException.ThrowIfNull(left);
         ArgumentNullException.ThrowIfNull(right);
 
-        if (left.IsZero || right.IsZero)
+        if (left.IsZero)
         {
             return Zero;
         }
 
-        var result = Zero;
-
-        foreach (var term in right._terms)
-        {
-            var power = MultiplyByOmegaPower(left, term.Exponent);
-
-            for (var repeat = 0; repeat < term.Coefficient; repeat++)
-            {
-                result = Add(result, power);
-            }
-        }
-
-        return result;
+        // A finite number of copies multiplies the leading coefficient, as each copy swallows the smaller terms of the one
+        // before. With ω^e copies only the leading exponent matters.
+        var leading = left._terms[0];
+        return right._terms.Aggregate(Zero, (sum, term) => Add(sum, IsOne(term)
+            ? new([leading with { Coefficient = checked(leading.Coefficient * term.Coefficient) }, .. left._terms[1..]])
+            : new(OmegaPower(Add(leading.Exponent, term.Exponent))._terms[0] with { Coefficient = term.Coefficient })));
     }
 
-    /// <summary>The successor ordinal this + 1.</summary>
-    /// <returns>The successor.</returns>
+    /// <summary>The next ordinal.</summary>
+    /// <returns>This one plus 1.</returns>
     public OrdinalCnF Successor() => Add(this, Finite(1));
 
-    /// <summary>Computes the nth fundamental-sequence approximant of a limit ordinal &lt; ε0.</summary>
-    /// <param name="index">The nonnegative approximant index.</param>
-    /// <returns>λ[n] with λ[0] &lt; λ[1] &lt; ... &lt; λ.</returns>
+    /// <summary>One place of a sequence that climbs to this limit.</summary>
+    /// <param name="index">The place, from 0.</param>
+    /// <returns>An ordinal below this one. They increase with the place, and nothing below the limit is above all of them.</returns>
+    /// <exception cref="InvalidOperationException">This ordinal is not a limit.</exception>
     public OrdinalCnF FundamentalSequence(int index)
     {
         ArgumentOutOfRangeException.ThrowIfNegative(index);
@@ -142,31 +128,8 @@ public sealed class OrdinalCnF : IComparable<OrdinalCnF>
         }
 
         var last = _terms[^1];
-        var prefix = _terms[..^1];
-
-        if (!last.Exponent.IsLimit)
-        {
-            var predecessor = last.Exponent.Predecessor();
-            var terms = new List<OrdinalTerm>(prefix);
-
-            if (last.Coefficient > 1)
-            {
-                terms.Add(new OrdinalTerm(last.Exponent, last.Coefficient - 1));
-            }
-
-            terms.Add(new OrdinalTerm(predecessor, index + 1));
-            return new OrdinalCnF([.. terms]);
-        }
-
-        var limitTerms = new List<OrdinalTerm>(prefix);
-
-        if (last.Coefficient > 1)
-        {
-            limitTerms.Add(new OrdinalTerm(last.Exponent, last.Coefficient - 1));
-        }
-
-        limitTerms.Add(new OrdinalTerm(last.Exponent.FundamentalSequence(index), 1));
-        return new OrdinalCnF([.. limitTerms]);
+        var before = new OrdinalCnF(last.Coefficient == 1 ? _terms[..^1] : [.. _terms[..^1], last with { Coefficient = last.Coefficient - 1 }]);
+        return Add(before, SequenceOf(last.Level, last.Argument, index));
     }
 
     /// <inheritdoc/>
@@ -177,22 +140,14 @@ public sealed class OrdinalCnF : IComparable<OrdinalCnF>
             return 1;
         }
 
-        var shared = Math.Min(_terms.Length, other._terms.Length);
-
-        for (var index = 0; index < shared; index++)
+        foreach (var (own, their) in _terms.Zip(other._terms))
         {
-            var exponentOrder = _terms[index].Exponent.CompareTo(other._terms[index].Exponent);
+            var order = CompareValues(own, their);
+            order = order == 0 ? own.Coefficient.CompareTo(their.Coefficient) : order;
 
-            if (exponentOrder != 0)
+            if (order != 0)
             {
-                return exponentOrder;
-            }
-
-            var coefficientOrder = _terms[index].Coefficient.CompareTo(other._terms[index].Coefficient);
-
-            if (coefficientOrder != 0)
-            {
-                return coefficientOrder;
+                return order;
             }
         }
 
@@ -200,51 +155,74 @@ public sealed class OrdinalCnF : IComparable<OrdinalCnF>
     }
 
     /// <inheritdoc/>
-    public override string ToString()
-    {
-        if (IsZero)
+    public bool Equals(OrdinalCnF? other) => other is not null && _terms.SequenceEqual(other._terms);
+
+    /// <inheritdoc/>
+    public override bool Equals(object? obj) => Equals(obj as OrdinalCnF);
+
+    /// <inheritdoc/>
+    public override int GetHashCode() => _terms.Aggregate(0, HashCode.Combine);
+
+    /// <inheritdoc/>
+    public override string ToString() => IsZero
+        ? "0"
+        : string.Join(" + ", _terms.Select(term => (term.Level, IsOne(term)) switch
         {
-            return "0";
+            (_, true) => string.Create(System.Globalization.CultureInfo.InvariantCulture, $"{term.Coefficient}"),
+            ({ IsZero: true }, _) => $"ω^({term.Argument})*{term.Coefficient}",
+            _ => $"φ_({term.Level})({term.Argument})*{term.Coefficient}",
+        }));
+
+    private static bool IsOne(OrdinalTerm term) => term.Level.IsZero && term.Argument.IsZero;
+
+    // Compares φ_a(b) with φ_c(d). For a < c the second is a fixed point of φ_a, so it is φ_a of itself, and as φ_a keeps
+    // order only b and the second value have to be compared.
+    private static int CompareValues(OrdinalTerm left, OrdinalTerm right) => left.Level.CompareTo(right.Level) switch
+    {
+        0 => left.Argument.CompareTo(right.Argument),
+        < 0 => left.Argument.CompareTo(new(right with { Coefficient = 1 })),
+        _ => new OrdinalCnF(left with { Coefficient = 1 }).CompareTo(right.Argument),
+    };
+
+    // A limit argument is approached by its own sequence, as every φ_a is continuous. Otherwise φ_a(b) is the next common
+    // fixed point after φ_a(b - 1), or the first one: ω^b is reached by multiples of ω^(b - 1), and at higher levels it is
+    // reached by applying the function of the level before again and again, or those of the levels that climb to a.
+    private static OrdinalCnF SequenceOf(OrdinalCnF level, OrdinalCnF argument, int index)
+    {
+        if (argument.IsLimit)
+        {
+            return Veblen(level, argument.FundamentalSequence(index));
         }
 
-        return string.Join(" + ", _terms.Select(term =>
-            term.Exponent.IsZero
-                ? term.Coefficient.ToString(System.Globalization.CultureInfo.InvariantCulture)
-                : $"ω^{term.Exponent}*{term.Coefficient}"));
+        if (level.IsZero)
+        {
+            return Multiply(OmegaPower(argument.Predecessor()), Finite(checked(index + 1)));
+        }
+
+        var start = argument.IsZero ? Zero : Veblen(level, argument.Predecessor()).Successor();
+
+        if (level.IsLimit)
+        {
+            return Veblen(level.FundamentalSequence(index), start);
+        }
+
+        var before = level.Predecessor();
+
+        for (var count = 0; count <= index; count++)
+        {
+            start = Veblen(before, start);
+        }
+
+        return start;
     }
 
-    private OrdinalCnF Predecessor()
-    {
-        if (_terms.Length == 0 || !_terms[^1].Exponent.IsZero)
-        {
-            throw new InvalidOperationException("The ordinal has no predecessor.");
-        }
-
-        var last = _terms[^1];
-
-        if (last.Coefficient > 1)
-        {
-            var terms = _terms.ToArray();
-            terms[^1] = new OrdinalTerm(Zero, last.Coefficient - 1);
-            return new OrdinalCnF(terms);
-        }
-
-        return new OrdinalCnF(_terms[..^1]);
-    }
-
-    private static OrdinalCnF MultiplyByOmegaPower(OrdinalCnF left, OrdinalCnF exponent)
-    {
-        if (exponent.IsZero)
-        {
-            return left;
-        }
-
-        var leadingExponent = left._terms[0].Exponent;
-        return new OrdinalCnF([new OrdinalTerm(Add(leadingExponent, exponent), 1)]);
-    }
+    // What this successor comes right after.
+    private OrdinalCnF Predecessor() => _terms[^1].Coefficient > 1
+        ? new([.. _terms[..^1], _terms[^1] with { Coefficient = _terms[^1].Coefficient - 1 }])
+        : new(_terms[..^1]);
 }
 
-/// <summary>The finite Veblen hierarchy's zeroth function and documented Gamma_0 boundary.</summary>
+/// <summary>The functions of the Veblen hierarchy that have names of their own.</summary>
 public static class VeblenHierarchy
 {
     /// <summary>φ_0(β) = ω^β.</summary>
@@ -252,6 +230,17 @@ public static class VeblenHierarchy
     /// <returns>ω^argument.</returns>
     public static OrdinalCnF PhiZero(OrdinalCnF argument) => OrdinalCnF.OmegaPower(argument);
 
-    /// <summary>Γ_0 is the least fixed point of α ↦ φ_α(0), beyond this finite CNF engine.</summary>
-    public const string GammaZero = "Γ0 is the least fixed point of α ↦ φ_α(0).";
+    /// <summary>φ_1, which lists the ordinals with ω^ε = ε: ε₀ for 0, ε₁ for 1, and so on.</summary>
+    /// <param name="index">Which one.</param>
+    /// <returns>The epsilon number.</returns>
+    public static OrdinalCnF Epsilon(OrdinalCnF index) => OrdinalCnF.Veblen(OrdinalCnF.Finite(1), index);
+
+    /// <summary>One place of the sequence φ_0(0), φ_(φ_0(0))(0), ... that climbs to Γ₀, which itself has no notation here.</summary>
+    /// <param name="index">The place, from 0.</param>
+    /// <returns>1, then ε₀, then φ_ε₀(0), and so on.</returns>
+    public static OrdinalCnF TowardsGammaZero(int index)
+    {
+        ArgumentOutOfRangeException.ThrowIfNegative(index);
+        return Enumerable.Range(0, index + 1).Aggregate(OrdinalCnF.Zero, (level, _) => OrdinalCnF.Veblen(level, OrdinalCnF.Zero));
+    }
 }

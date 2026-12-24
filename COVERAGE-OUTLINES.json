@@ -270,11 +270,11 @@
           "id": "proof_nets_and_cut_elimination",
           "topic": "Cut elimination, proof nets and categorical completeness for substructural logics",
           "status": "witnessed",
-          "notes": "Finite implication-sequent proof checking and cut elimination are implemented and tested; general proof nets, cut-elimination normalization and monoidal-category completeness remain deferred.",
+          "notes": "Proof checking, proof search and Gentzen's cut elimination are implemented and tested for the classical propositional sequent calculus; proof nets and completeness for substructural logics remain deferred.",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Relation/ProofChecker.cs",
-            "DSAExperimentation/Domain/Mathematics/Relation/ImplicationProofSystem.cs",
-            "DSAExperimentation/Domain/Mathematics/Relation/ProofNode.cs",
+            "DSAExperimentation/Domain/Mathematics/Relation/CutElimination.cs",
+            "DSAExperimentation/Domain/Mathematics/Relation/SequentSearch.cs",
             "DSAExperimentation/Domain/Mathematics/Relation/Sequent.cs"
           ],
           "symbol": "ProofChecker",
