@@ -3,7 +3,7 @@ namespace DSAExperimentation.Domain.Mathematics.Algebra.LinearCode;
 /// <summary>Finite network-information capacity and cut-set witnesses.</summary>
 public static class NetworkInformationModels
 {
-    /// <summary>The Gaussian multiple-access sum capacity 1/2 log₂(1 + (√P₁+√P₂)²/N).</summary>
+    /// <summary>The Gaussian multiple-access sum capacity 1/2 log₂(1 + (P₁+P₂)/N) of independent users.</summary>
     /// <param name="firstPower">User 1 power, nonnegative.</param>
     /// <param name="secondPower">User 2 power, nonnegative.</param>
     /// <param name="noiseVariance">Noise variance, positive.</param>
@@ -16,8 +16,7 @@ public static class NetworkInformationModels
             throw new ArgumentOutOfRangeException(nameof(noiseVariance));
         }
 
-        var amplitude = Math.Sqrt(firstPower) + Math.Sqrt(secondPower);
-        return 0.5 * Math.Log2(1 + (amplitude * amplitude) / noiseVariance);
+        return 0.5 * Math.Log2(1 + ((firstPower + secondPower) / noiseVariance));
     }
 
     /// <summary>The single-user corner rate 1/2 log₂(1 + P/N) of a Gaussian MAC.</summary>

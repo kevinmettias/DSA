@@ -66,18 +66,75 @@ public static class SymplecticModels
         return (dqFirst * dpSecond) - (dpFirst * dqSecond);
     }
 
-    /// <summary>Computes the Legendre transform H(p) = sup_v (p v − L(v)) on a finite velocity grid.</summary>
-    /// <param name="lagrangian">The Lagrangian L(v).</param>
+    /// <summary>Computes the Legendre transform H(p) = sup_v (p v − L(v)) of a convex Lagrangian.</summary>
+    /// <param name="lagrangian">
+    /// The convex Lagrangian L(v), finite at rest; NaN or positive infinity marks a velocity outside its domain.
+    /// </param>
     /// <param name="momentum">The momentum p.</param>
-    /// <returns>The Hamiltonian value.</returns>
+    /// <returns>The Hamiltonian value, positive infinity when the supremum is unbounded.</returns>
     public static double LegendreHamiltonian(Func<double, double> lagrangian, double momentum)
     {
         ArgumentNullException.ThrowIfNull(lagrangian);
-        var best = double.NegativeInfinity;
-        for (var step = -4000; step <= 4000; step++)
+
+        double Along(double velocity)
         {
-            var velocity = step / 1000.0;
-            best = Math.Max(best, (momentum * velocity) - lagrangian(velocity));
+            var value = (momentum * velocity) - lagrangian(velocity);
+            return double.IsNaN(value) ? double.NegativeInfinity : value;
+        }
+
+        if (double.IsNegativeInfinity(Along(0)))
+        {
+            throw new ArgumentException("The Lagrangian must be finite at zero velocity.", nameof(lagrangian));
+        }
+
+        // p v − L(v) is concave, so it rises on at most one side of rest: face that side.
+        var direction = Along(1) > Along(-1) ? 1.0 : -1.0;
+        return MaximumOfConcave(speed => Along(direction * speed));
+    }
+
+    // The maximum of a concave function that does not rise from 0 towards -1. Doubling finds
+    // low < middle < high with the middle value at least both ends, and each golden-section probe of
+    // the longer side keeps that property, so the maximum stays inside the shrinking bracket.
+    private static double MaximumOfConcave(Func<double, double> function)
+    {
+        const double LargestArgument = 1e150;
+        const int Refinements = 200;
+        var goldenFraction = (3 - Math.Sqrt(5)) / 2;
+        var (low, middle, high) = (-1.0, 0.0, 1.0);
+        var best = function(middle);
+
+        for (var ahead = function(high); ahead > best; ahead = function(high))
+        {
+            if (high > LargestArgument)
+            {
+                return double.PositiveInfinity;
+            }
+
+            best = ahead;
+            (low, middle, high) = (middle, high, 2 * high);
+        }
+
+        for (var refinement = 0; refinement < Refinements; refinement++)
+        {
+            var probe = high - middle > middle - low
+                ? middle + (goldenFraction * (high - middle))
+                : middle - (goldenFraction * (middle - low));
+            var value = function(probe);
+            var isBetter = value > best;
+
+            if (probe > middle == isBetter)
+            {
+                low = isBetter ? middle : probe;
+            }
+            else
+            {
+                high = isBetter ? middle : probe;
+            }
+
+            if (isBetter)
+            {
+                (middle, best) = (probe, value);
+            }
         }
 
         return best;

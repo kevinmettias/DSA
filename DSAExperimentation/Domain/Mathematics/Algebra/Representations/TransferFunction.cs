@@ -75,8 +75,11 @@ public sealed class TransferFunction
     /// <summary>The poles of the transfer function.</summary>
     public Complex[] Poles => PolynomialRoots.Of(_denominator);
 
-    /// <summary>True when every pole lies strictly in the open left half-plane.</summary>
-    public bool IsStable => Poles.All(pole => pole.Real < 0);
+    /// <summary>
+    /// True when every pole lies strictly in the open left half-plane, decided from the denominator's
+    /// coefficients rather than from the rounded <see cref="Poles"/>.
+    /// </summary>
+    public bool IsStable => RouthHurwitzCriterion.HasOnlyLeftHalfPlaneRoots(_denominator);
 
     /// <summary>Connects two systems in series.</summary>
     /// <param name="first">The first system.</param>

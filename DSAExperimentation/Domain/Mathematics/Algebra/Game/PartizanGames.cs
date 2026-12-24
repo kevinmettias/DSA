@@ -115,14 +115,7 @@ public readonly record struct SurrealNumber(long Numerator, int DenominatorExpon
     public static SurrealNumber Create(long numerator, int denominatorExponent)
     {
         ArgumentOutOfRangeException.ThrowIfNegative(denominatorExponent);
-
-        while (denominatorExponent > 0 && numerator % 2 == 0)
-        {
-            numerator /= 2;
-            denominatorExponent--;
-        }
-
-        return new SurrealNumber(numerator, denominatorExponent);
+        return Normalized(numerator, denominatorExponent);
     }
 
     /// <summary>Adds two dyadic surreal numbers.</summary>
@@ -132,26 +125,71 @@ public readonly record struct SurrealNumber(long Numerator, int DenominatorExpon
     public static SurrealNumber operator +(SurrealNumber left, SurrealNumber right)
     {
         var exponent = Math.Max(left.DenominatorExponent, right.DenominatorExponent);
-        var leftScaled = checked(left.Numerator << (exponent - left.DenominatorExponent));
-        var rightScaled = checked(right.Numerator << (exponent - right.DenominatorExponent));
-        return Create(checked(leftScaled + rightScaled), exponent);
+        return Normalized(left.NumeratorOver(exponent) + right.NumeratorOver(exponent), exponent);
     }
 
     /// <summary>Negates a dyadic surreal number.</summary>
     /// <param name="value">The value.</param>
     /// <returns>Its negation.</returns>
-    public static SurrealNumber operator -(SurrealNumber value) => new(-value.Numerator, value.DenominatorExponent);
+    public static SurrealNumber operator -(SurrealNumber value) =>
+        new(checked(-value.Numerator), value.DenominatorExponent);
 
     /// <summary>Multiplies two dyadic surreal numbers.</summary>
     /// <param name="left">One factor.</param>
     /// <param name="right">The other factor.</param>
     /// <returns>Their product.</returns>
     public static SurrealNumber operator *(SurrealNumber left, SurrealNumber right) =>
-        Create(checked(left.Numerator * right.Numerator), checked(left.DenominatorExponent + right.DenominatorExponent));
+        Normalized(
+            (Int128)left.Numerator * right.Numerator,
+            checked(left.DenominatorExponent + right.DenominatorExponent));
 
     /// <inheritdoc/>
     public int CompareTo(SurrealNumber other) =>
-        ((Int128)Numerator << other.DenominatorExponent).CompareTo((Int128)other.Numerator << DenominatorExponent);
+        DenominatorExponent <= other.DenominatorExponent
+            ? CompareScaled(Numerator, other.DenominatorExponent - DenominatorExponent, other.Numerator)
+            : -CompareScaled(other.Numerator, DenominatorExponent - other.DenominatorExponent, Numerator);
+
+    // Compares scaled * 2^shift with plain. Past 64 places a nonzero left side outweighs any long.
+    private static int CompareScaled(long scaled, int shift, long plain)
+    {
+        if (shift <= 64)
+        {
+            return ((Int128)scaled << shift).CompareTo(plain);
+        }
+
+        return scaled == 0 ? 0L.CompareTo(plain) : Math.Sign(scaled);
+    }
+
+    // Lowest terms first, then the range check, so a value that fits is never refused.
+    private static SurrealNumber Normalized(Int128 numerator, int denominatorExponent)
+    {
+        if (numerator == 0)
+        {
+            return Zero;
+        }
+
+        while (denominatorExponent > 0 && Int128.IsEvenInteger(numerator))
+        {
+            numerator /= 2;
+            denominatorExponent--;
+        }
+
+        return new SurrealNumber(checked((long)numerator), denominatorExponent);
+    }
+
+    // This value's numerator over 2^exponent. Past 63 places a nonzero numerator exceeds a long by more
+    // than any other summand can take back.
+    private Int128 NumeratorOver(int exponent)
+    {
+        var shift = exponent - DenominatorExponent;
+
+        if (Numerator != 0 && shift > 63)
+        {
+            throw new OverflowException("The sum has no 64-bit dyadic numerator.");
+        }
+
+        return Numerator == 0 ? 0 : (Int128)Numerator << shift;
+    }
 }
 
 /// <summary>Discounted payoffs in a repeated game.</summary>

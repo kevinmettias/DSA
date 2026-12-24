@@ -63,7 +63,7 @@ public sealed class WeightedDistribution<TOutcome> : IDistribution<TOutcome>
     public double ProbabilityOf(Func<TOutcome, bool> predicate)
     {
         ArgumentNullException.ThrowIfNull(predicate);
-        var sum = 0;
+        var sum = 0L;
 
         for (var index = 0; index < _outcomes.Length; index++)
         {

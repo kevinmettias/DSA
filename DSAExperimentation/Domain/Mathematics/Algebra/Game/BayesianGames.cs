@@ -33,17 +33,16 @@ public sealed class BayesianGame(
             return false;
         }
 
-        var actionCount = playerOneStrategy.Length > 0 && playerTwoStrategy.Length > 0
-            ? playerOnePayoffs[0][0].Length
-            : 0;
-        var secondActionCount = actionCount > 0 ? playerOnePayoffs[0][0][0].Length : 0;
+        var hasTypes = playerOneStrategy.Length > 0 && playerTwoStrategy.Length > 0;
+        var firstActionCount = hasTypes ? playerOnePayoffs[0][0].Length : 0;
+        var secondActionCount = firstActionCount > 0 ? playerOnePayoffs[0][0][0].Length : 0;
 
         for (var typeOne = 0; typeOne < playerOnePriors.Length; typeOne++)
         {
-            var chosen = ExpectedPayoffOne(playerOneStrategy[typeOne], playerOneStrategy.Length, playerTwoStrategy, playerOnePayoffs, 1);
-            for (var alternative = 0; alternative < actionCount; alternative++)
+            var chosen = ExpectedPayoffOne(playerOneStrategy[typeOne], playerTwoStrategy, typeOne);
+            for (var alternative = 0; alternative < firstActionCount; alternative++)
             {
-                if (ExpectedPayoffOne(alternative, playerOneStrategy.Length, playerTwoStrategy, playerOnePayoffs, typeOne) > chosen + tolerance)
+                if (ExpectedPayoffOne(alternative, playerTwoStrategy, typeOne) > chosen + tolerance)
                 {
                     return false;
                 }
@@ -52,10 +51,10 @@ public sealed class BayesianGame(
 
         for (var typeTwo = 0; typeTwo < playerTwoPriors.Length; typeTwo++)
         {
-            var chosen = ExpectedPayoffTwo(playerOneStrategy, playerTwoStrategy[typeTwo], playerTwoPayoffs, typeTwo);
-            for (var alternative = 0; alternative < actionCount; alternative++)
+            var chosen = ExpectedPayoffTwo(playerOneStrategy, playerTwoStrategy[typeTwo], typeTwo);
+            for (var alternative = 0; alternative < secondActionCount; alternative++)
             {
-                if (ExpectedPayoffTwo(playerOneStrategy, alternative, playerTwoPayoffs, typeTwo) > chosen + tolerance)
+                if (ExpectedPayoffTwo(playerOneStrategy, alternative, typeTwo) > chosen + tolerance)
                 {
                     return false;
                 }
@@ -65,25 +64,23 @@ public sealed class BayesianGame(
         return true;
     }
 
-    private double ExpectedPayoffOne(
-        int actionOne, int playerOneTypeCount, int[] playerTwoStrategy, double[][][][] payoffs, int typeOne)
+    private double ExpectedPayoffOne(int actionOne, int[] playerTwoStrategy, int typeOne)
     {
         var total = 0.0;
         for (var typeTwo = 0; typeTwo < playerTwoPriors.Length; typeTwo++)
         {
-            total += playerTwoPriors[typeTwo] * payoffs[typeOne][typeTwo][actionOne][playerTwoStrategy[typeTwo]];
+            total += playerTwoPriors[typeTwo] * playerOnePayoffs[typeOne][typeTwo][actionOne][playerTwoStrategy[typeTwo]];
         }
 
         return total;
     }
 
-    private double ExpectedPayoffTwo(
-        int[] playerOneStrategy, int actionTwo, double[][][][] payoffs, int typeTwo)
+    private double ExpectedPayoffTwo(int[] playerOneStrategy, int actionTwo, int typeTwo)
     {
         var total = 0.0;
         for (var typeOne = 0; typeOne < playerOnePriors.Length; typeOne++)
         {
-            total += playerOnePriors[typeOne] * payoffs[typeOne][typeTwo][playerOneStrategy[typeOne]][actionTwo];
+            total += playerOnePriors[typeOne] * playerTwoPayoffs[typeOne][typeTwo][playerOneStrategy[typeOne]][actionTwo];
         }
 
         return total;

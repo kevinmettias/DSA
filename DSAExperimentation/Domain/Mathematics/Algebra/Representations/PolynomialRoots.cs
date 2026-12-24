@@ -34,16 +34,7 @@ public static class PolynomialRoots
 
         if (degree == 2)
         {
-            var a = coefficients[2];
-            var b = coefficients[1];
-            var c = coefficients[0];
-            var discriminant = new Complex((b * b) - (4 * a * c), 0);
-            var root = Complex.Sqrt(discriminant);
-            return
-            [
-                (-b + root) / (2 * a),
-                (-b - root) / (2 * a),
-            ];
+            return OfQuadratic(coefficients[2], coefficients[1], coefficients[0]);
         }
 
         if (degree > 16)
@@ -97,6 +88,23 @@ public static class PolynomialRoots
         }
 
         return roots;
+    }
+
+    // -b and the square root cancel in one of the two real roots, which can lose all of its digits. The
+    // other root adds them, and the product of the roots, c / a, then gives the first.
+    private static Complex[] OfQuadratic(double a, double b, double c)
+    {
+        var discriminant = (b * b) - (4 * a * c);
+
+        if (discriminant < 0 || b == 0)
+        {
+            var root = Complex.Sqrt(new Complex(discriminant, 0));
+            return [(-b + root) / (2 * a), (-b - root) / (2 * a)];
+        }
+
+        var sum = -(b + Math.CopySign(Math.Sqrt(discriminant), b)) / 2;
+        var (larger, smaller) = (new Complex(sum / a, 0), new Complex(c / sum, 0));
+        return b > 0 ? [smaller, larger] : [larger, smaller];
     }
 
     private static Complex Evaluate(IReadOnlyList<double> coefficients, int degree, Complex value)

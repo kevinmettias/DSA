@@ -17,14 +17,18 @@ public static class InformationInequalities
         && entropyXY >= entropyY - Tolerance
         && entropyX + entropyY >= entropyXY - Tolerance;
 
-    /// <summary>Checks the Ingleton inequality I(A;B|C) ≤ I(A;B|D) + I(A;B|C,D).</summary>
-    /// <param name="conditionalMutualInformationABC">I(A;B|C).</param>
-    /// <param name="conditionalMutualInformationABD">I(A;B|D).</param>
-    /// <param name="conditionalMutualInformationABCD">I(A;B|C,D).</param>
+    /// <summary>Checks the Ingleton inequality I(A;B) ≤ I(A;B|C) + I(A;B|D) + I(C;D).</summary>
+    /// <remarks>Entropies of linear random variables satisfy it; entropies in general need not.</remarks>
+    /// <param name="mutualInformationAB">I(A;B).</param>
+    /// <param name="mutualInformationABGivenC">I(A;B|C).</param>
+    /// <param name="mutualInformationABGivenD">I(A;B|D).</param>
+    /// <param name="mutualInformationCD">I(C;D).</param>
     /// <returns>True when the Ingleton inequality holds.</returns>
     public static bool Ingleton(
-        double conditionalMutualInformationABC,
-        double conditionalMutualInformationABD,
-        double conditionalMutualInformationABCD) =>
-        conditionalMutualInformationABC <= conditionalMutualInformationABD + conditionalMutualInformationABCD + Tolerance;
+        double mutualInformationAB,
+        double mutualInformationABGivenC,
+        double mutualInformationABGivenD,
+        double mutualInformationCD) =>
+        mutualInformationAB
+            <= mutualInformationABGivenC + mutualInformationABGivenD + mutualInformationCD + Tolerance;
 }

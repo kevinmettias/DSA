@@ -90,4 +90,42 @@ public sealed class S3RepresentationRingTests
         public long[][] BoundaryAt(int degree) =>
             degree == 0 ? [] : new long[3][];
     }
+
+    // (trivial - sign)^2 = trivial - 2 sign + trivial.
+    [Fact]
+    public void TensorProductFormal_KeepsTheCrossTermsOfASquare()
+    {
+        var (positive, negative) = S3RepresentationRing.TensorProductFormal((Trivial, Sign), (Trivial, Sign));
+
+        Assert.Equal(2, positive.Trivial - negative.Trivial);
+        Assert.Equal(-2, positive.Sign - negative.Sign);
+        Assert.Equal(0, positive.Standard - negative.Standard);
+    }
+
+    // A character is a ring homomorphism, so each column of the S_3 character table (identity,
+    // transposition, 3-cycle) must multiply over formal differences.
+    [Theory]
+    [InlineData(1, 1, 2)]
+    [InlineData(1, -1, 0)]
+    [InlineData(1, 1, -1)]
+    public void TensorProductFormal_MultipliesEveryCharacter(int trivial, int sign, int standard)
+    {
+        S3Representation[] parts = [Trivial, Sign, Standard, new(2, 1, 3)];
+        var differences = parts.SelectMany(_ => parts, (positive, negative) => (positive, negative)).ToArray();
+
+        int Character((S3Representation Positive, S3Representation Negative) difference) =>
+            (trivial * (difference.Positive.Trivial - difference.Negative.Trivial))
+            + (sign * (difference.Positive.Sign - difference.Negative.Sign))
+            + (standard * (difference.Positive.Standard - difference.Negative.Standard));
+
+        foreach (var left in differences)
+        {
+            foreach (var right in differences)
+            {
+                Assert.Equal(
+                    Character(left) * Character(right),
+                    Character(S3RepresentationRing.TensorProductFormal(left, right)));
+            }
+        }
+    }
 }

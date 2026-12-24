@@ -46,7 +46,9 @@ public sealed class SignalFlowGraph
     /// <summary>Computes the source-to-sink transfer gain by Mason's gain formula.</summary>
     /// <param name="source">The source node.</param>
     /// <param name="sink">The sink node.</param>
-    /// <returns>The transfer gain.</returns>
+    /// <returns>
+    /// The transfer gain; when the source is the sink, the gain of the empty path as fed back by the loops.
+    /// </returns>
     public double MasonGain(int source, int sink)
     {
         if (source < 0 || source >= _nodeCount)
@@ -57,11 +59,6 @@ public sealed class SignalFlowGraph
         if (sink < 0 || sink >= _nodeCount)
         {
             throw new ArgumentOutOfRangeException(nameof(sink));
-        }
-
-        if (source == sink)
-        {
-            return 1.0;
         }
 
         var cycles = FindCycles();

@@ -43,7 +43,9 @@ public readonly record struct FixedPoint
     public static FixedPoint FromInt(long value, int fractionalBits)
     {
         RequireFractionalBits(fractionalBits);
-        return new FixedPoint(checked(value << fractionalBits), fractionalBits);
+
+        // checked does not cover a shift, which would drop the high bits silently.
+        return new FixedPoint(checked(value * (1L << fractionalBits)), fractionalBits);
     }
 
     /// <summary>Converts a double to the format, rounding to the nearest raw unit.</summary>

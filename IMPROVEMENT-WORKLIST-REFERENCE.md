@@ -102,7 +102,7 @@ Repository-wide documentation map: [DOCUMENTS.md](DOCUMENTS.md).
 - **O11** —  (line 442)
 - **O12** — — DONE (line 447)
 - **V5** — Re-file the subject-named content in the mathematics tree (done, 2026-12-23). (line 481)
-- **X1** — Fix the confirmed wrong results (not started, 2026-12-23). (line 492)
+- **X1** — Fix the confirmed wrong results (in progress, 2026-12-23). (line 492)
 - **X2** — Reproduce, then fix, the reported wrong results (not started, 2026-12-23). (line 531)
 - **X3** — Replace or remove the hollow stand-ins and the tests that cannot fail (not started, 2026-12-23). (line 539)
 - **X4** — Reset the coverage claims that were matched by word (not started, 2026-12-23). (line 547)

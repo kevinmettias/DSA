@@ -35,7 +35,10 @@ public static class Modulation
         return new ConstellationPoint(bit == 0 ? 1 : -1, 0);
     }
 
-    /// <summary>Maps a Gray-coded QPSK symbol index to its constellation point.</summary>
+    /// <summary>
+    /// Maps a Gray-coded QPSK symbol index to its constellation point: each bit signs one axis, so the
+    /// labels of neighbouring points differ in one bit.
+    /// </summary>
     /// <param name="symbolIndex">The two-bit symbol index in 0..3.</param>
     /// <returns>The QPSK point.</returns>
     public static ConstellationPoint Qpsk(int symbolIndex)
@@ -46,7 +49,7 @@ public static class Modulation
         }
 
         var inPhaseBit = (symbolIndex >> 1) & 1;
-        var quadratureBit = (symbolIndex >> 1) ^ (symbolIndex & 1);
+        var quadratureBit = symbolIndex & 1;
         return new ConstellationPoint(
             inPhaseBit == 0 ? 1 : -1,
             quadratureBit == 0 ? 1 : -1);

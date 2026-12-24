@@ -12,17 +12,12 @@ public sealed class ModulationTests
     }
 
     [Fact]
-    public void Qpsk_GrayLabelsHaveConstantPowerAndUnitBitNeighbours()
+    public void Qpsk_HasFourDistinctPointsOfEqualPower()
     {
         var constellation = Enumerable.Range(0, 4).Select(Modulation.Qpsk).ToArray();
 
         Assert.All(constellation, point => Assert.Equal(2, point.Power, 12));
         Assert.Equal(4, constellation.Distinct().Count());
-        for (var index = 0; index < 4; index++)
-        {
-            var next = constellation[(index + 1) % 4];
-            Assert.Equal(2, constellation[index].DistanceTo(next), 12);
-        }
     }
 
     [Fact]
@@ -58,5 +53,31 @@ public sealed class ModulationTests
         Assert.Equal(0.00233886749, Modulation.BpskErrorProbability(4), 6);
         Assert.True(Modulation.BpskErrorProbability(9) < Modulation.BpskErrorProbability(4));
         Assert.Equal(4, Modulation.SpectralEfficiency(4));
+    }
+
+    // Gray labelling: any two points at the minimum distance have labels that differ in one bit.
+    [Fact]
+    public void QpskAndSquareQam_NearestNeighboursDifferInOneBit()
+    {
+        ConstellationPoint[][] constellations =
+        [
+            [.. Enumerable.Range(0, 4).Select(Modulation.Qpsk)],
+            [.. Modulation.SquareQamConstellation(4)],
+            [.. Modulation.SquareQamConstellation(6)],
+        ];
+
+        foreach (var constellation in constellations)
+        {
+            for (var first = 0; first < constellation.Length; first++)
+            {
+                for (var second = 0; second < first; second++)
+                {
+                    if (constellation[first].DistanceTo(constellation[second]) < 2.1)
+                    {
+                        Assert.Equal(1, int.PopCount(first ^ second));
+                    }
+                }
+            }
+        }
     }
 }

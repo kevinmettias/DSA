@@ -21,7 +21,7 @@ public static class BinomialOptionPricing
         }
 
         var probability = (1.0 + riskFreeRate - downFactor) / (upFactor - downFactor);
-        if (probability < 0.0 || probability > 1.0)
+        if (probability <= 0.0 || probability >= 1.0)
         {
             throw new ArgumentException("The no-arbitrage condition fails for these parameters.");
         }

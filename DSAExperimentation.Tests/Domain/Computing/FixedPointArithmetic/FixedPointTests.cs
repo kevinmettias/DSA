@@ -41,4 +41,15 @@ public sealed class FixedPointTests
         Assert.Throws<ArgumentOutOfRangeException>(() => FixedPoint.FromRaw(0, -1));
         Assert.Throws<ArgumentOutOfRangeException>(() => FixedPoint.FromRaw(0, FixedPoint.MaxFractionalBits + 1));
     }
+
+    // 2^40 * 2^32 = 2^72 does not fit in 64 bits; -2 * 2^62 = -2^63 is the last value that does.
+    [Fact]
+    public void FromInt_ThrowsExactlyWhenTheScaledValueLeavesTheRawRange()
+    {
+        Assert.Throws<OverflowException>(() => FixedPoint.FromInt(1L << 40, 32));
+        Assert.Throws<OverflowException>(() => FixedPoint.FromInt(2, FixedPoint.MaxFractionalBits));
+        Assert.Throws<OverflowException>(() => FixedPoint.FromInt(-3, FixedPoint.MaxFractionalBits));
+        Assert.Equal(1L << 62, FixedPoint.FromInt(1, FixedPoint.MaxFractionalBits).Raw);
+        Assert.Equal(long.MinValue, FixedPoint.FromInt(-2, FixedPoint.MaxFractionalBits).Raw);
+    }
 }

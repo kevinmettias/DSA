@@ -489,7 +489,7 @@ Origin: a review of the code DeepSeek wrote for this repository up to 2026-12-23
 
 Rules for every item: start each fix with a test that fails on the current code and takes its expected value from outside the implementation (a hand-worked case, a brute-force check or a cited result). Fix the algorithm, not the test's expectation, unless the entry says the test is what is wrong. If a type cannot be made to do what its name and doc comment claim, rename it to what it does or delete it, and correct its coverage entry in the same change. DeepSeek does not do this work.
 
-- **X1. Fix the confirmed wrong results (not started, 2026-12-23).** Done when each case below is a passing test that failed before the fix.
+- **X1. Fix the confirmed wrong results (in progress, 2026-12-23).** Done when each case below is a passing test that failed before the fix.
   - Graphs and search:
     - `JonkerVolgenantAssignment.Solve` on `[[1,2],[1,100]]` costs 101; the optimum is 3. The potentials are never updated and only free columns seed the search.
     - `KargerMinCut` on a 5-cycle returns 0; the answer is 2. It counts distinct parent pointers instead of roots.
@@ -511,28 +511,28 @@ Rules for every item: start each fix with a test that fails on the current code 
     - `PcpVerifier.VerifyColoring` does not check the colour range: K4 coloured 0,1,2,3 passes as a 3-colouring.
     - `AgmBeliefRevision.Revise` by p and then by ¬p does not entail ¬p.
   - Games, economics and probability:
-    - `BayesianGame.IsPureEquilibrium` uses type index `1` where it means `typeOne`, and loops over player one's action count for player two. It rejects a strictly dominant profile.
-    - `AssetPricing.IsArbitrageFree` accepts a risk-neutral probability of 0 or 1: u=1.2, d=1.0, r=0 returns true.
-    - `RiskMeasures.ValueAtRisk` rounds `Floor((1−c)·n)` wrongly in floating point: 10 returns at 90% pick the worst one, and 20 at 95% pick the second worst. CVaR inherits it.
-    - `BellmanContraction.Solve` at discount 0.999 throws after 10,000 iterations; v = 1 + 0.999v has the answer 1000.
-    - `WeightedDistribution` sums its weights in `int`: two weights of `int.MaxValue` give total probability −4.7e-10.
+    - **Fixed 2026-12-23.** `BayesianGame.IsPureEquilibrium` uses type index `1` where it means `typeOne`, and loops over player one's action count for player two. It rejects a strictly dominant profile.
+    - **Fixed 2026-12-23.** `AssetPricing.IsArbitrageFree` accepts a risk-neutral probability of 0 or 1: u=1.2, d=1.0, r=0 returns true. `BinomialOptionPricing.CallValue` accepted the same boundary and now refuses it.
+    - **Fixed 2026-12-23.** `RiskMeasures.ValueAtRisk` rounds `Floor((1−c)·n)` wrongly in floating point: 10 returns at 90% pick the worst one, and 20 at 95% pick the second worst. CVaR inherits it. Both tails hold exactly one observation, so both now give the second worst: the smallest loss l with P(L > l) ≤ 1 − c. Only the first of the two outputs was wrong.
+    - **Fixed 2026-12-23.** `BellmanContraction.Solve` at discount 0.999 throws after 10,000 iterations; v = 1 + 0.999v has the answer 1000. It also stopped on a small step rather than a small error; both bounds now come from the discount.
+    - **Fixed 2026-12-23.** `WeightedDistribution` sums its weights in `int`: two weights of `int.MaxValue` give total probability −4.7e-10.
   - Information, coding and control:
-    - `NetworkInformationModels.GaussianMacSumCapacity` uses (√P₁+√P₂)²: P₁=P₂=N=1 gives 1.161; it should be 0.792. Its test asserts the wrong value.
-    - `InformationInequalities.Ingleton` tests a different inequality. It should be I(A;B) ≤ I(A;B|C) + I(A;B|D) + I(C;D).
-    - `Modulation.Qpsk` says it is Gray-coded, but some neighbouring points differ in two bits.
-    - `TransferFunction.IsStable` calls (s²+3)(s+5) stable, although it has poles on the imaginary axis, and s²+10⁹s+1 unstable, although both poles are negative. The root finder's rounding decides the answer.
-    - `SignalFlowGraph.MasonGain` returns 1 whenever source and sink are the same node; a self-loop of 0.5 should give 2.
+    - **Fixed 2026-12-23.** `NetworkInformationModels.GaussianMacSumCapacity` uses (√P₁+√P₂)²: P₁=P₂=N=1 gives 1.161; it should be 0.792. Its test asserts the wrong value.
+    - **Fixed 2026-12-23.** `InformationInequalities.Ingleton` tests a different inequality. It should be I(A;B) ≤ I(A;B|C) + I(A;B|D) + I(C;D).
+    - **Fixed 2026-12-23.** `Modulation.Qpsk` says it is Gray-coded, but some neighbouring points differ in two bits.
+    - **Fixed 2026-12-23.** `TransferFunction.IsStable` calls (s²+3)(s+5) stable, although it has poles on the imaginary axis, and s²+10⁹s+1 unstable, although both poles are negative. The root finder's rounding decides the answer. `RouthHurwitzCriterion` now decides it exactly from the coefficients, and `PolynomialRoots` keeps the small root of a widely split quadratic.
+    - **Fixed 2026-12-23.** `SignalFlowGraph.MasonGain` returns 1 whenever source and sink are the same node; a self-loop of 0.5 should give 2.
   - Algebra, geometry and numerics:
     - **Fixed in `f8b77bf30`.** `SubstitutionModels.MatrixExponential` said it used scaling but was a plain 40-term Taylor series: the Jukes-Cantor exp(Q·15) had diagonal 3331.776 instead of 0.25. `MatrixExponential.Of` replaces it and matches the closed form to 1e-13 for times from 0.1 to 200.
-    - `S3RepresentationRing.TensorProductFormal` drops the cross terms, so (trivial − sign)² is 0; it should be 2·trivial − 2·sign.
-    - `SymplecticModels.LegendreHamiltonian` searches velocities only up to 4: v²/2 at p=10 gives 32; it should be 50.
-    - `FixedPoint.FromInt(2^40, 32)` returns 0 instead of throwing, because `checked` does not cover `<<`. The surreal-number code in `PartizanGames` is reported to have the same fault.
+    - **Fixed 2026-12-23.** `S3RepresentationRing.TensorProductFormal` drops the cross terms, so (trivial − sign)² is 0; it should be 2·trivial − 2·sign.
+    - **Fixed 2026-12-23.** `SymplecticModels.LegendreHamiltonian` searches velocities only up to 4: v²/2 at p=10 gives 32; it should be 50.
+    - **Fixed 2026-12-23.** `FixedPoint.FromInt(2^40, 32)` returns 0 instead of throwing, because `checked` does not cover `<<`. The surreal-number code in `PartizanGames` had the same fault in addition, and `1` compared equal to `1/2^128`; both are fixed.
 
 - **X2. Reproduce, then fix, the reported wrong results (not started, 2026-12-23).** Done when each entry is either a failing test followed by a fix, or struck with the output that disproves it.
   - Logic, types and rewriting: `DependentTypeChecker` (no capture avoidance, unchecked lambda domains, alpha-equivalent terms not convertible); `SystemF` (ΛX does not check that X is free in the environment); `UnionFindUnifier` (succeeds on `a=b` and on `{x=a, y=b, x=y}`); `RewriteSystem` (outermost normalization never rechecks the root, `IsConfluentOn` is wrong in both directions, f(?x)→g(?x) recurses forever); `OntologyReasoner` (`inverseOf` works one way only).
   - Automata: the regex compiler (the empty regex accepts the empty string); `RegularLanguageClosure` (union and complement are wrong for partial DFAs); `PushdownAutomaton` (does not terminate on a Z→ZZ ε-loop); `FormalLanguageFacts` (never pumps down); `ElementaryAutomata` (labels 224 rules "Complex"); parsers with multi-character nonterminals.
   - Graphs, search and geometry: `KargerMinCut` on `(3, [(0,0)])` never ends; `IdaStar` never reports "unreachable" when it can reach a cycle; `MinCostFlow` loops on negative cycles; the EPA depth in `ConvexCollision` (two identical unit diamonds give 2.0, not 1.414); `Morphology` dilation does not reflect the structuring element; `ConvolutionKernels` computes correlation.
-  - Statistics, sketches and learning: `IsSufficient` treats 0/0 as equal; `MaximumLikelihood` underflows with many observations; `GreenwaldKhannaSketch` exceeds its own `RankErrorBound`; `TDigestSketch` has its scale limit inverted; `CountSketch` takes its sign from bit 63 of a 32-bit hash; the decision tree in `ClassicLearning` collapses XOR plus a constant column; "iterated strict dominance" in `NormalFormGames` is one pass of weak dominance.
+  - Statistics, sketches and learning: `IsSufficient` treats 0/0 as equal; `MaximumLikelihood` underflows with many observations; `GreenwaldKhannaSketch` exceeds its own `RankErrorBound`; `TDigestSketch` has its scale limit inverted; `CountSketch` takes its sign from bit 63 of a 32-bit hash; the decision tree in `ClassicLearning` collapses XOR plus a constant column; "iterated strict dominance" in `NormalFormGames` is one pass of weak dominance; `RiskMeasures.ConditionalValueAtRisk` is the tail conditional expectation, not expected shortfall (six returns at 80% give −0.15 where Rockafellar and Uryasev's definition gives −0.183), and its test asserts the first.
   - Linear algebra, control and physics: matrix rank uses an absolute 1e-12 tolerance, so `IsControllable` is often wrong; `NyquistEncirclements` throws for integrators and misses slow dynamics; `GroundEnergy` and `SemidefiniteProgramming` are inaccurate with repeated eigenvalues; `GroebnerBasis.Reduce` reduces leading terms only; `GhzNonlocality` applies −Y.
   - Systems and text: `BidirectionalText` misorders digits after Hebrew, and its test asserts the wrong order (check against UAX #9); `MvccStore` has no write-write conflict check; the R-tree's "quadratic" split is not quadratic; `RrbVector` reaches depth 997 after 1000 appends; a duplicate `AddReference` leaks in `ModeledCollectors`; `InteractiveProofs` denies AC⊆NC.
 

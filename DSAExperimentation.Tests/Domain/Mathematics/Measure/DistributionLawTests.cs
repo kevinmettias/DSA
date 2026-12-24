@@ -74,4 +74,13 @@ public sealed class DistributionLawTests
         Assert.Equal([3, 6, 9], aliasCounts);
         Assert.Equal([1, 2, 3], prefixCounts);
     }
+
+    [Fact]
+    public void EventProbability_HoldsWhenTheWeightsSumPastAnInt()
+    {
+        var heavy = new WeightedDistribution<string>(["a", "b"], [int.MaxValue, int.MaxValue]);
+
+        Assert.Equal(1.0, heavy.ProbabilityOf(_ => true), 12);
+        Assert.Equal(0.5, heavy.ProbabilityOf(outcome => outcome == "a"), 12);
+    }
 }

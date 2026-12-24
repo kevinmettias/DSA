@@ -47,14 +47,21 @@ public static class S3RepresentationRing
             (a * f) + (b * f) + (c * d) + (c * e) + (c * f));
     }
 
-    /// <summary>The tensor product extended linearly to signed formal differences.</summary>
+    /// <summary>
+    /// The tensor product extended bilinearly to formal differences:
+    /// (a - b)(c - d) = (ac + bd) - (ad + bc).
+    /// </summary>
     /// <param name="left">The left formal difference.</param>
     /// <param name="right">The right formal difference.</param>
-    /// <returns>The formal difference of tensor products.</returns>
+    /// <returns>The product as a formal difference.</returns>
     public static (S3Representation Positive, S3Representation Negative) TensorProductFormal(
         (S3Representation Positive, S3Representation Negative) left,
         (S3Representation Positive, S3Representation Negative) right) =>
         (
-            TensorProduct(left.Positive, right.Positive),
-            TensorProduct(left.Negative, right.Negative));
+            S3RepresentationMonoid.Combine(
+                TensorProduct(left.Positive, right.Positive),
+                TensorProduct(left.Negative, right.Negative)),
+            S3RepresentationMonoid.Combine(
+                TensorProduct(left.Positive, right.Negative),
+                TensorProduct(left.Negative, right.Positive)));
 }

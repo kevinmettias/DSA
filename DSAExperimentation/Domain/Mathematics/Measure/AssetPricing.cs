@@ -11,23 +11,27 @@ public static class AssetPricing
     public static double RiskNeutralProbability(double upFactor, double downFactor, double riskFreeRate) =>
         (1.0 + riskFreeRate - downFactor) / (upFactor - downFactor);
 
-    /// <summary>Whether the discounted price process is a martingale under the risk-neutral measure.</summary>
-    /// <param name="spot">The current price.</param>
+    /// <summary>Whether no portfolio of the stock and the bond can win without a chance of losing.</summary>
+    /// <remarks>
+    /// One share bought with borrowed money gains spot·(u − (1 + r)) or spot·(d − (1 + r)). Arbitrage is
+    /// absent when those gains have opposite signs, which puts the risk-neutral probability strictly
+    /// between 0 and 1, or when both are zero, where the stock is the bond.
+    /// </remarks>
+    /// <param name="spot">The current price, positive.</param>
     /// <param name="upFactor">The up multiplier.</param>
     /// <param name="downFactor">The down multiplier.</param>
     /// <param name="riskFreeRate">The risk-free rate.</param>
-    /// <param name="tolerance">The equality tolerance.</param>
-    /// <returns>True when no arbitrage holds in the one-step model.</returns>
+    /// <param name="tolerance">The gain per unit of price that counts as zero.</param>
+    /// <returns>True when no arbitrage exists in the one-step model.</returns>
     public static bool IsArbitrageFree(
         double spot, double upFactor, double downFactor, double riskFreeRate, double tolerance = 1e-12)
     {
-        var probability = RiskNeutralProbability(upFactor, downFactor, riskFreeRate);
-        if (probability < 0.0 || probability > 1.0)
-        {
-            return false;
-        }
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(spot);
+        var upGain = spot * (upFactor - (1.0 + riskFreeRate));
+        var downGain = spot * (downFactor - (1.0 + riskFreeRate));
+        var isUpZero = Math.Abs(upGain) <= tolerance * spot;
+        var isDownZero = Math.Abs(downGain) <= tolerance * spot;
 
-        var expected = probability * spot * upFactor + (1.0 - probability) * spot * downFactor;
-        return Math.Abs((expected / (1.0 + riskFreeRate)) - spot) <= tolerance;
+        return isUpZero || isDownZero ? isUpZero && isDownZero : upGain > 0 != downGain > 0;
     }
 }
