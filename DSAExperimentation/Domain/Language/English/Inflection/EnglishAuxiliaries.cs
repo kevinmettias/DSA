@@ -13,7 +13,7 @@ public static class EnglishAuxiliaries
     private const string Ending = "n't";
 
     // The forms that take the ending as they are.
-    private static readonly FrozenSet<string> s_unchanged =
+    private static readonly FrozenSet<string> Unchanged =
         WordTable.WordsOf("are is was were have has had do does did could might must need dare ought should would");
 
     /// <summary>The modal verbs' presents, each with its past, empty for the two that have none.</summary>
@@ -31,7 +31,7 @@ public static class EnglishAuxiliaries
             "can" => "can't",
             "shall" => "shan't",
             "will" => "won't",
-            _ => s_unchanged.Contains(form) ? form + Ending : "",
+            _ => Unchanged.Contains(form) ? form + Ending : "",
         };
 
         return negative.Length > 0;

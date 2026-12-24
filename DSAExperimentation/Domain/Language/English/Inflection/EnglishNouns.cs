@@ -14,7 +14,7 @@ public static class EnglishNouns
     private const string GreekEnding = "sis";
     private const int ShortestGreek = 5;
 
-    private static readonly FrozenDictionary<string, string> s_irregular = WordTable.EntriesOf("""
+    private static readonly FrozenDictionary<string, string> Irregular = WordTable.EntriesOf("""
         child children|die dice|foot feet|goose geese|louse lice|man men|mouse mice|ox oxen|person people|tooth teeth
         woman women
         calf calves|elf elves|half halves|hoof hooves|knife knives|leaf leaves|life lives|loaf loaves|scarf scarves
@@ -28,10 +28,10 @@ public static class EnglishNouns
         """).ToFrozenDictionary(pair => pair[0], pair => pair[1], StringComparer.Ordinal);
 
     // Words long enough to know at the end of a compound; "woman" stands before the "man" in it.
-    private static readonly string[] s_heads =
+    private static readonly string[] Heads =
         ["woman", "man", "child", "person", "tooth", "mouse", "foot", "wife", "knife", "leaf", "shelf", "self", "wolf", "loaf"];
 
-    private static readonly FrozenSet<string> s_notCompounds =
+    private static readonly FrozenSet<string> NotCompounds =
         WordTable.WordsOf("ataman brahman caiman cayman german human norman ottoman roman shaman talisman");
 
     /// <summary>Finds a noun's plural.</summary>
@@ -41,7 +41,7 @@ public static class EnglishNouns
     {
         ArgumentException.ThrowIfNullOrEmpty(noun);
 
-        if (s_irregular.TryGetValue(noun, out var plural))
+        if (Irregular.TryGetValue(noun, out var plural))
         {
             return plural;
         }
@@ -57,8 +57,8 @@ public static class EnglishNouns
             return noun;
         }
 
-        var head = s_notCompounds.Contains(noun) ? null : Array.Find(s_heads, word => noun.EndsWith(word, StringComparison.Ordinal));
+        var head = NotCompounds.Contains(noun) ? null : Array.Find(Heads, word => noun.EndsWith(word, StringComparison.Ordinal));
 
-        return head is null ? SuffixSpelling.WithS(noun) : noun[..^head.Length] + s_irregular[head];
+        return head is null ? SuffixSpelling.WithS(noun) : noun[..^head.Length] + Irregular[head];
     }
 }

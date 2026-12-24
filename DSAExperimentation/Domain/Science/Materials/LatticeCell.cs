@@ -12,10 +12,10 @@ public static class LatticeCell
     private const int Dimensions = 3;
 
     // Primitive edges in halves of the cell's: along, half along and half back.
-    private static readonly ImmutableArray<int[]> s_primitive = [[2, 0, 0], [0, 2, 0], [0, 0, 2]];
-    private static readonly ImmutableArray<int[]> s_baseCentered = [[1, 1, 0], [-1, 1, 0], [0, 0, 2]];
-    private static readonly ImmutableArray<int[]> s_bodyCentered = [[-1, 1, 1], [1, -1, 1], [1, 1, -1]];
-    private static readonly ImmutableArray<int[]> s_faceCentered = [[0, 1, 1], [1, 0, 1], [1, 1, 0]];
+    private static readonly ImmutableArray<int[]> Primitive = [[2, 0, 0], [0, 2, 0], [0, 0, 2]];
+    private static readonly ImmutableArray<int[]> BaseCentered = [[1, 1, 0], [-1, 1, 0], [0, 0, 2]];
+    private static readonly ImmutableArray<int[]> BodyCentered = [[-1, 1, 1], [1, -1, 1], [1, 1, -1]];
+    private static readonly ImmutableArray<int[]> FaceCentered = [[0, 1, 1], [1, 0, 1], [1, 1, 0]];
 
     /// <summary>Counts the numbers a system's cell is given by.</summary>
     /// <param name="system">The system.</param>
@@ -58,10 +58,10 @@ public static class LatticeCell
     /// <returns>The edges, each by its parts along a, b and c in halves of those.</returns>
     public static ImmutableArray<int[]> PrimitiveEdges(LatticeCentering centering) => centering switch
     {
-        LatticeCentering.BaseCentered => s_baseCentered,
-        LatticeCentering.BodyCentered => s_bodyCentered,
-        LatticeCentering.FaceCentered => s_faceCentered,
-        _ => s_primitive,
+        LatticeCentering.BaseCentered => BaseCentered,
+        LatticeCentering.BodyCentered => BodyCentered,
+        LatticeCentering.FaceCentered => FaceCentered,
+        _ => Primitive,
     };
 
     /// <summary>Finds the products of a centered lattice's own edges.</summary>

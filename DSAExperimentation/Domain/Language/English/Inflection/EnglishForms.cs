@@ -24,14 +24,22 @@ public static class EnglishForms
     }
 
     // The present before the past, and in each the singular's persons before the plural's.
-    private static IEnumerable<string> FormsOfVerb(string verb, EnglishVariety variety) =>
-    [
-        verb,
-        .. from tense in Enum.GetValues<GrammaticalTense>()
-           from number in Enum.GetValues<GrammaticalNumber>()
-           from person in Enum.GetValues<GrammaticalPerson>()
-           select EnglishVerbs.Finite(verb, tense, person, number, variety),
-        EnglishVerbs.PartsOf(verb, variety).PastParticiple,
-        EnglishVerbs.PresentParticiple(verb, variety),
-    ];
+    private static IEnumerable<string> FormsOfVerb(string verb, EnglishVariety variety)
+    {
+        yield return verb;
+
+        foreach (var tense in Enum.GetValues<GrammaticalTense>())
+        {
+            foreach (var number in Enum.GetValues<GrammaticalNumber>())
+            {
+                foreach (var person in Enum.GetValues<GrammaticalPerson>())
+                {
+                    yield return EnglishVerbs.Finite(verb, tense, person, number, variety);
+                }
+            }
+        }
+
+        yield return EnglishVerbs.PartsOf(verb, variety).PastParticiple;
+        yield return EnglishVerbs.PresentParticiple(verb, variety);
+    }
 }

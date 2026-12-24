@@ -27,6 +27,15 @@ public sealed class WeighedCache<TKey, TValue, TEviction, TAdmission, TWeight>
     private TEviction _eviction;
     private TAdmission _admission;
 
+    /// <summary>The most the entries may weigh together.</summary>
+    public long Capacity { get; }
+
+    /// <summary>What the entries weigh together, never more than <see cref="Capacity"/>.</summary>
+    public long Weight { get; private set; }
+
+    /// <summary>The number of entries the cache holds.</summary>
+    public int Count => _entries.Count;
+
     /// <summary>Creates an empty cache.</summary>
     /// <param name="capacity">The most its entries may weigh together, at least 1.</param>
     /// <param name="eviction">Chooses what leaves; it must know no key yet and serve this cache alone.</param>
@@ -45,15 +54,6 @@ public sealed class WeighedCache<TKey, TValue, TEviction, TAdmission, TWeight>
         _admission = admission;
         _weight = weight;
     }
-
-    /// <summary>The most the entries may weigh together.</summary>
-    public long Capacity { get; }
-
-    /// <summary>What the entries weigh together, never more than <see cref="Capacity"/>.</summary>
-    public long Weight { get; private set; }
-
-    /// <summary>The number of entries the cache holds.</summary>
-    public int Count => _entries.Count;
 
     /// <summary>Looks up a key, counting a hit as a use the eviction policy sees.</summary>
     /// <param name="key">The key to look up.</param>

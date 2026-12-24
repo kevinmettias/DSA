@@ -12,10 +12,9 @@ public static class CardDeck<TDeck>
     /// <summary>Every card, copy by copy, by suit and then by rank.</summary>
     public static ImmutableArray<PlayingCard> Cards { get; } =
     [
-        .. from copy in Enumerable.Range(0, TDeck.Copies)
-           from suit in Enum.GetValues<CardSuit>()
-           from rank in TDeck.Ranks
-           select new PlayingCard(rank, suit),
+        .. Enumerable.Range(0, TDeck.Copies)
+            .SelectMany(_ => Enum.GetValues<CardSuit>())
+            .SelectMany(suit => TDeck.Ranks.Select(rank => new PlayingCard(rank, suit))),
     ];
 
     /// <summary>How many cards the pack has.</summary>

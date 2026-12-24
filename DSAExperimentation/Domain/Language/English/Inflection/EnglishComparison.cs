@@ -13,15 +13,15 @@ public static class EnglishComparison
     private const int TwoSyllables = 2;
 
     // Two syllables with another end, and the -ly that is the adjective's own: "cleverer", "earlier".
-    private static readonly FrozenSet<string> s_takingEnding = WordTable.WordsOf("""
+    private static readonly FrozenSet<string> TakingEnding = WordTable.WordsOf("""
         clever stupid tender
         costly curly deadly early friendly holy likely lively lonely lovely oily silly ugly
         """);
 
     // Short, but compared by the word: "more real".
-    private static readonly FrozenSet<string> s_takingWord = WordTable.WordsOf("fun just like real right worn worth wrong");
+    private static readonly FrozenSet<string> TakingWord = WordTable.WordsOf("fun just like real right worn worth wrong");
 
-    private static readonly FrozenDictionary<string, (string Comparative, string Superlative)> s_irregular =
+    private static readonly FrozenDictionary<string, (string Comparative, string Superlative)> Irregular =
         WordTable.EntriesOf("""
             good better best|well better best|bad worse worst|badly worse worst|ill worse worst|far further furthest
             little less least|many more most|much more most
@@ -43,7 +43,7 @@ public static class EnglishComparison
 
         var isComparative = degree == ComparisonDegree.Comparative;
 
-        if (s_irregular.TryGetValue(word, out var forms))
+        if (Irregular.TryGetValue(word, out var forms))
         {
             return isComparative ? forms.Comparative : forms.Superlative;
         }
@@ -55,9 +55,9 @@ public static class EnglishComparison
 
     private static bool TakesEnding(string word)
     {
-        if (s_takingEnding.Contains(word) || s_takingWord.Contains(word))
+        if (TakingEnding.Contains(word) || TakingWord.Contains(word))
         {
-            return s_takingEnding.Contains(word);
+            return TakingEnding.Contains(word);
         }
 
         var endsInLe = word.EndsWith("le", StringComparison.Ordinal);

@@ -21,13 +21,12 @@ public static class LatticeLines
         ArgumentNullException.ThrowIfNull(steps);
         ArgumentOutOfRangeException.ThrowIfLessThan(length, 1);
 
-        var rows = from cell in Enumerable.Range(0, board.CellCount)
-                   from step in steps
-                   let row = RowFrom(board, cell, step, length)
-                   where row.Length == length
-                   select row;
+        var rows = Enumerable.Range(0, board.CellCount)
+            .SelectMany(cell => steps.Select(step => RowFrom(board, cell, step, length)))
+            .Where(row => row.Length == length)
+            .DistinctBy(row => string.Join(' ', row.Order()));
 
-        return new(board.CellCount, [.. rows.DistinctBy(row => string.Join(' ', row.Order()))]);
+        return new(board.CellCount, [.. rows]);
     }
 
     /// <summary>Lists every row along a board's lines and diagonals of all dimensions.</summary>

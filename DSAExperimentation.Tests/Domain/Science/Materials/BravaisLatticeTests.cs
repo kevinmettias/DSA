@@ -59,6 +59,24 @@ public sealed partial class BravaisLatticeTests
         Assert.Empty(LatticeIsometries.Between(faced, primitive));
     }
 
+    [Fact]
+    public void FourfoldMetric_AMonoclinicCellCenteredInItsBodyOrFaces_IsTheBaseCenteredLattice()
+    {
+        const long A = 104, B = 143, C = 200, AByC = 24;
+        var cell = LatticeCell.Metric(LatticeSystem.Monoclinic, A, B, C, AByC);
+
+        // The edges a + c, b and c have the body's center on their base.
+        var sheared = LatticeCell.Metric(LatticeSystem.Monoclinic, A + AByC + AByC + C, B, C, AByC + C);
+        var bodied = LatticeCell.FourfoldMetric(cell, LatticeCentering.BodyCentered);
+        Assert.Equal(4, LatticeIsometries.Between(bodied, LatticeCell.FourfoldMetric(sheared, LatticeCentering.BaseCentered)).Count());
+
+        // So have a, b and the half of a + c, which the faces' centers make an edge.
+        var halved = LatticeCell.Metric(LatticeSystem.Monoclinic, A, B, (A + AByC + AByC + C) / 4, (A + AByC) / 2);
+        var faced = LatticeCell.FourfoldMetric(cell, LatticeCentering.FaceCentered);
+        Assert.Equal(4, LatticeIsometries.Between(faced, LatticeCell.FourfoldMetric(halved, LatticeCentering.BaseCentered)).Count());
+        Assert.Empty(LatticeIsometries.Between(faced, bodied));
+    }
+
     [Theory]
     [InlineData(LatticeSystem.Cubic, LatticeCentering.BaseCentered, 16)]
     [InlineData(LatticeSystem.Hexagonal, LatticeCentering.BaseCentered, 8)]
@@ -71,11 +89,18 @@ public sealed partial class BravaisLatticeTests
         Assert.Equal(symmetries, LatticeIsometries.SymmetryCount(Generic(system, centering)));
     }
 
+    // One lattice has these systems' symmetry, so what keeps the symmetry is that lattice.
     [Theory]
-    [InlineData(LatticeCentering.BodyCentered)]
-    [InlineData(LatticeCentering.FaceCentered)]
-    public void FourfoldMetric_ARhombohedralCellCentered_IsRhombohedralStill(LatticeCentering centering) =>
-        Assert.Equal(12, LatticeIsometries.SymmetryCount(Generic(LatticeSystem.Rhombohedral, centering)));
+    [InlineData(LatticeSystem.Triclinic, LatticeCentering.BaseCentered)]
+    [InlineData(LatticeSystem.Triclinic, LatticeCentering.BodyCentered)]
+    [InlineData(LatticeSystem.Triclinic, LatticeCentering.FaceCentered)]
+    [InlineData(LatticeSystem.Rhombohedral, LatticeCentering.BodyCentered)]
+    [InlineData(LatticeSystem.Rhombohedral, LatticeCentering.FaceCentered)]
+    public void FourfoldMetric_ACenteringThatKeepsAllSymmetry_IsTheSystemsOneLattice(LatticeSystem system, LatticeCentering centering)
+    {
+        var only = Assert.Single(BravaisLattice.All, lattice => lattice.System == system);
+        Assert.Equal(only.PointSymmetries, LatticeIsometries.SymmetryCount(Generic(system, centering)));
+    }
 
     [Fact]
     public void Metric_WrongNumbers_Throws()

@@ -11,7 +11,7 @@ namespace DSAExperimentation.Domain.Language.English.Inflection;
 /// <summary>English's irregular verbs by their principal parts, in each variety.</summary>
 public static class IrregularVerbs
 {
-    private static readonly ImmutableArray<VerbParts> s_common = PartsOf("""
+    private static readonly ImmutableArray<VerbParts> Common = PartsOf("""
         arise arose arisen|awake awoke awoken|babysit babysat babysat|be was been|bear bore borne|beat beat beaten
         become became become|begin began begun|bend bent bent|bet bet bet|bid bid bid|bind bound bound|bite bit bitten
         bleed bled bled|blow blew blown|break broke broken|breed bred bred|bring brought brought
@@ -45,32 +45,32 @@ public static class IrregularVerbs
         wring wrung wrung|write wrote written
         """);
 
-    private static readonly ImmutableArray<VerbParts> s_british = PartsOf("""
+    private static readonly ImmutableArray<VerbParts> British = PartsOf("""
         burn burnt burnt|dream dreamt dreamt|get got got|lean leant leant|leap leapt leapt|learn learnt learnt
         smell smelt smelt|spell spelt spelt|spill spilt spilt|spit spat spat|spoil spoilt spoilt
         """);
 
-    private static readonly ImmutableArray<VerbParts> s_american = PartsOf("""
+    private static readonly ImmutableArray<VerbParts> American = PartsOf("""
         dive dove dived|fit fit fit|get got gotten|sneak snuck snuck|spit spit spit
         """);
 
-    private static readonly FrozenDictionary<(string Plain, EnglishVariety Variety), VerbParts> s_byPlain =
-        (from variety in Enum.GetValues<EnglishVariety>()
-         from parts in In(variety)
-         select (variety, parts)).ToFrozenDictionary(entry => (entry.parts.Plain, entry.variety), entry => entry.parts);
+    private static readonly FrozenDictionary<(string Plain, EnglishVariety Variety), VerbParts> ByPlain =
+        Enum.GetValues<EnglishVariety>()
+            .SelectMany(variety => In(variety).Select(parts => (Variety: variety, Parts: parts)))
+            .ToFrozenDictionary(entry => (entry.Parts.Plain, entry.Variety), entry => entry.Parts);
 
     /// <summary>Lists a variety's irregular verbs.</summary>
     /// <param name="variety">Whose verbs.</param>
     /// <returns>Their principal parts, those both varieties share first.</returns>
     public static ImmutableArray<VerbParts> In(EnglishVariety variety) =>
-        [.. s_common, .. variety == EnglishVariety.British ? s_british : s_american];
+        [.. Common, .. variety == EnglishVariety.British ? British : American];
 
     /// <summary>Finds a verb's principal parts if it is irregular.</summary>
     /// <param name="verb">The verb's plain form, lowercase.</param>
     /// <param name="variety">In whose English.</param>
     /// <param name="parts">Its parts, when it is.</param>
     /// <returns>Whether it is irregular there.</returns>
-    public static bool TryFind(string verb, EnglishVariety variety, out VerbParts parts) => s_byPlain.TryGetValue((verb, variety), out parts);
+    public static bool TryFind(string verb, EnglishVariety variety, out VerbParts parts) => ByPlain.TryGetValue((verb, variety), out parts);
 
     private static ImmutableArray<VerbParts> PartsOf(string table) =>
         [.. WordTable.EntriesOf(table).Select(words => new VerbParts(words[0], words[1], words[2]))];

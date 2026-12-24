@@ -117,9 +117,18 @@ public sealed class FalseCoinPlan
         return null;
     }
 
-    private static IEnumerable<PanLoad> Loads(int either, int heavy, int light) =>
-        from first in Enumerable.Range(0, either + 1)
-        from second in Enumerable.Range(0, heavy + 1)
-        from third in Enumerable.Range(0, light + 1)
-        select new PanLoad(first, second, third, 0);
+    // Every choice of so many coins of each kind at most, none of them known good.
+    private static IEnumerable<PanLoad> Loads(int either, int heavy, int light)
+    {
+        for (var first = 0; first <= either; first++)
+        {
+            for (var second = 0; second <= heavy; second++)
+            {
+                for (var third = 0; third <= light; third++)
+                {
+                    yield return new(first, second, third, 0);
+                }
+            }
+        }
+    }
 }

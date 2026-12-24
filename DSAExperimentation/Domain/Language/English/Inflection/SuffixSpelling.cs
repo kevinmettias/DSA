@@ -16,7 +16,7 @@ public static class SuffixSpelling
     private const char LetterY = 'y';
 
     // Longer words whose last syllable is stressed, or that double in spite of it.
-    private static readonly FrozenSet<string> s_doubling = WordTable.WordsOf("""
+    private static readonly FrozenSet<string> Doubling = WordTable.WordsOf("""
         abet abhor abut acquit admit allot babysit begin commit compel concur confer control corral debar defer deter
         dispel emit enrol equip excel expel extol forbid forget format fulfil handicap humbug impel incur infer input
         inter kidnap leapfrog occur omit outfit output outrun overlap overrun patrol permit prefer program propel rebel
@@ -25,20 +25,20 @@ public static class SuffixSpelling
         """);
 
     // An o after a consonant takes -s, "photos", but for these.
-    private static readonly FrozenSet<string> s_esAfterO = WordTable.WordsOf("""
+    private static readonly FrozenSet<string> EsAfterO = WordTable.WordsOf("""
         buffalo do domino echo embargo forgo go hero mango mosquito outdo outgo overdo potato redo tomato torpedo
         undergo undo veto volcano
         """);
 
     // Their ch is a k, so it is no sibilant.
-    private static readonly FrozenSet<string> s_hardCh =
+    private static readonly FrozenSet<string> HardCh =
         WordTable.WordsOf("conch epoch eunuch loch matriarch monarch oligarch patriarch stomach tech triptych");
 
     // The e stays before -ing to keep the g soft, and "singeing" apart from "singing".
-    private static readonly FrozenSet<string> s_keepingE = WordTable.WordsOf("binge singe swinge tinge whinge");
+    private static readonly FrozenSet<string> KeepingE = WordTable.WordsOf("binge singe swinge tinge whinge");
 
     // The y stays before -er.
-    private static readonly FrozenSet<string> s_keepingY = WordTable.WordsOf("shy sly spry wry");
+    private static readonly FrozenSet<string> KeepingY = WordTable.WordsOf("shy sly spry wry");
 
     /// <summary>Joins the ending of plural nouns and of verbs in the third person singular.</summary>
     /// <param name="word">The word, lowercase.</param>
@@ -60,9 +60,9 @@ public static class SuffixSpelling
 
         var hisses = word[^1] is 's' or 'x' or 'z'
             || word.EndsWith("sh", StringComparison.Ordinal)
-            || (word.EndsWith("ch", StringComparison.Ordinal) && !s_hardCh.Contains(word));
+            || (word.EndsWith("ch", StringComparison.Ordinal) && !HardCh.Contains(word));
 
-        return word + (hisses || s_esAfterO.Contains(word) ? "es" : "s");
+        return word + (hisses || EsAfterO.Contains(word) ? "es" : "s");
     }
 
     /// <summary>Joins the ending of the regular past.</summary>
@@ -77,7 +77,7 @@ public static class SuffixSpelling
     /// <param name="variety">Whose spelling.</param>
     /// <returns>The word with it: "taller", "nicest", "happier", "biggest".</returns>
     public static string WithComparison(string word, string ending, EnglishVariety variety) =>
-        s_keepingY.Contains(word) ? word + ending : WithVowelEnding(word, ending, variety);
+        KeepingY.Contains(word) ? word + ending : WithVowelEnding(word, ending, variety);
 
     /// <summary>Joins the ending of the present participle.</summary>
     /// <param name="word">The word, lowercase.</param>
@@ -94,7 +94,7 @@ public static class SuffixSpelling
         }
 
         // The e of "be" is its vowel, and those of "see", "hoe" and "dye" belong to theirs.
-        var dropsE = word.Length > 2 && word[^1] == SilentE && word[^2] is not (SilentE or 'o' or LetterY) && !s_keepingE.Contains(word);
+        var dropsE = word.Length > 2 && word[^1] == SilentE && word[^2] is not (SilentE or 'o' or LetterY) && !KeepingE.Contains(word);
 
         return (dropsE ? word[..^1] : Lengthened(word, variety)) + Ending;
     }
@@ -147,7 +147,7 @@ public static class SuffixSpelling
 
     private static bool Doubles(string word, EnglishVariety variety)
     {
-        if (s_doubling.Contains(word) || (EndsInOneVowelAndAConsonant(word) && VowelGroups(word) == 1))
+        if (Doubling.Contains(word) || (EndsInOneVowelAndAConsonant(word) && VowelGroups(word) == 1))
         {
             return true;
         }
