@@ -9,7 +9,7 @@ you need; the generated indexes join the authored documents without replacing th
 
 - [README.md](README.md) — Repository front door: the library idea, problem corpus, layout and try-it commands (178 lines).
 - [AGENTS.md](AGENTS.md) — Agent entry point: where agents start and which documents hold rules, evidence and work (85 lines).
-- [DOCUMENTATION-INDEX.json](DOCUMENTATION-INDEX.json) — Machine-readable document index: documents, headings, stable sections and work-item ids (9470 lines).
+- [DOCUMENTATION-INDEX.json](DOCUMENTATION-INDEX.json) — Machine-readable document index: documents, headings, stable sections and work-item ids (9764 lines).
 - [ARCHITECTURE-REFERENCE.md](ARCHITECTURE-REFERENCE.md) — Generated architecture index: every architecture heading and its companion document (402 lines).
 - [ARCHITECTURE.md](ARCHITECTURE.md) — Active rules: the architectural rules in force, with stable section numbers (3172 lines).
 - [ARCHITECTURE-RATIONALE.md](ARCHITECTURE-RATIONALE.md) — Rationale: detailed operational notes, migration status and case studies (585 lines).
@@ -18,9 +18,9 @@ you need; the generated indexes join the authored documents without replacing th
 - [ARCHITECTURE-REPRESENTATIONS.md](ARCHITECTURE-REPRESENTATIONS.md) — Decisions: the detailed representation-decision rationale (1041 lines).
 - [ARCHITECTURE-EXAMPLES.md](ARCHITECTURE-EXAMPLES.md) — Worked examples: the worked examples linked from the active rules (920 lines).
 - [ARCHITECTURE-INVENTORY.md](ARCHITECTURE-INVENTORY.md) — Inventory: the folder and type inventories (280 lines).
-- [IMPROVEMENT-WORKLIST-REFERENCE.md](IMPROVEMENT-WORKLIST-REFERENCE.md) — Generated worklist index: active, programme and historical worklist headings (649 lines).
-- [IMPROVEMENT-WORKLIST.md](IMPROVEMENT-WORKLIST.md) — Active ledger: open work, owner queue, open programmes and recorded objectives (3059 lines).
-- [IMPROVEMENT-WORKLIST-PROGRAM.md](IMPROVEMENT-WORKLIST-PROGRAM.md) — Programme records: detailed programme specifications and decision records (4497 lines).
+- [IMPROVEMENT-WORKLIST-REFERENCE.md](IMPROVEMENT-WORKLIST-REFERENCE.md) — Generated worklist index: active, programme and historical worklist headings (698 lines).
+- [IMPROVEMENT-WORKLIST.md](IMPROVEMENT-WORKLIST.md) — Active ledger: open work, owner queue, open programmes and recorded objectives (3108 lines).
+- [IMPROVEMENT-WORKLIST-PROGRAM.md](IMPROVEMENT-WORKLIST-PROGRAM.md) — Programme records: detailed programme specifications and decision records (4929 lines).
 - [IMPROVEMENT-WORKLIST-HISTORY.md](IMPROVEMENT-WORKLIST-HISTORY.md) — History: closed phase ledgers and loop decisions (20780 lines).
 - [DSAExperimentation.Learning/Generated/README.md](DSAExperimentation.Learning/Generated/README.md) — Learning front door: concepts grouped by family and study path (115 lines).
 - [DSAExperimentation.Learning/Generated/Problems/README.md](DSAExperimentation.Learning/Generated/Problems/README.md) — Problem index: all 1,105 problems grouped by specialization chain (2536 lines).

@@ -4495,3 +4495,435 @@ covered by the existing bucket-queue machinery (`BucketQueue`/`PriorityBucketKey
 recorded. Recommended first batch: W1 alone, since it is the largest missing classical family,
 decomposes into capabilities that exercise §5/§8/§21 cleanly, and pulls W6's Fibonacci heap in as its
 natural decrease-key dependency.
+
+### Program Y: one compositional system (owner, 2026-12-24)
+
+Active ledger: [IMPROVEMENT-WORKLIST.md](IMPROVEMENT-WORKLIST.md#program-y-one-compositional-system-owner-2026-12-24).
+
+**The outcome.** Mathematics, data structures and algorithms stop being separate parts of the library. Every
+structure is defined by what sets it apart from its parent, and at least one version of it is really built from
+that parent. More specialized versions stand beside it and pass the same tests. The folder tree shows what is
+built from what, and nomos checks that the tree and the declarations are true.
+
+Origin: the owner's discussion of the recursive strategy pattern, reviewed against `ee592022f`. The owner's own
+words in it set the direction: a structure's definition holds only its distinguishing properties; one strategy is
+recursive and several others are specialized to different degrees; most mathematics is interfaces; the split
+between mathematics, data structures and algorithms goes against the goal; and domain fields add only their own
+laws. Two more parts were added the same day: number types are built from parts like any other structure, and types
+carry guarantees so that nothing is checked twice. xvpe's share is its program
+`docs/plans/programs/compositional-structure`, and nomos's is on nomos's board.
+
+#### What this replaces
+
+| Earlier ruling | Now |
+| --- | --- |
+| §17.2: which of DataStructures, Algorithms, Domain and Mechanisms may read which | Any family may read any other. No cycle between families. |
+| `LayeringTests`: two named exceptions, for `IntervalSet` and `PositionalDag` | Both are ordinary uses, and the exception list goes. |
+| §13.3: `DataStructures/` and `Algorithms/` are two trees with the same nesting | One tree with that nesting. The rest of the ruling of 2026-12-05 stays: a structure lives under the shape it is defined by, and a question that several shapes answer is filed apart from them. |
+| Program V, folder organization: "pure refinement does not nest", five flat primitive roots, engines in `Algorithms/` | Refinement nests, under the seven roots below. A computation lives with its contract. |
+| N105: no engine inside a structure | Withdrawn. |
+| N104: placement by the primary dimension | Placement by what a type is built from, and by its contract when it is built from no shape (N149). Its other roles are recorded, not foldered. |
+
+These stay as they are: one home for each type; names that say what a thing is and never its field; Value-witness
+and Reference-object roles; no slot where only one implementation exists (§21.9); nothing below the harness
+touches the machine (§17.6c); and the boundaries between the library and the solutions, tests, benchmarks,
+experiments and learning program.
+
+#### The tree
+
+```text
+Values/            identity, quantities with units
+  Numbers/         integers → rationals → reals, and how each is stored
+Products/          positions, arity, pairs, indexed sequences
+Relations/
+  Orders/          orders → lattices; what an ordered set and a priority queue must answer
+  Equivalences/    partitions, disjoint sets
+  Graphs/          adjacency, weights, labels
+    Acyclic/       the DAG contract, topological sort, ready frontiers
+      Forests/     at most one parent
+        Trees/     exactly one root
+          Binary/  two named child positions → search trees, segment trees
+  Spaces/          distance, neighbourhoods, incidence
+Operations/
+  Monoids/         → Groups/
+  Semirings/       → Rings/ → Fields/
+  Modules/
+  Aggregation/     reduction, scan; what a range query must answer
+Transformations/   permutations → sorting, linear maps
+Transitions/       state machines, retention, allocation, scheduling
+Recursion/         shapes, folds, unfolds, evaluation
+```
+
+1. **A structure lives under the shape it is built from** (§13.3, owner ruling 2026-12-05, unchanged). `AvlTree` is a
+   binary search tree that adds balance, so it lives there. `FenwickTree` lives with the forests it is made of. The
+   contract that several shapes answer lives with the question: `IRemovableOrderedSet` in `Orders/`, the range-query
+   contracts in `Aggregation/`. A type built from no shape lives with the contract it implements. A contract that a
+   type implements about its own values does not decide its home: `Rational` is a field, and lives with the numbers.
+   Which structures can replace each other is a generated view, because one folder cannot show both.
+2. **A computation lives with the contract it establishes**, or else with the weakest contract it requires.
+   `TopologicalSort` establishes acyclicity, so it lives in `Acyclic/`.
+3. **A refinement gets a folder once it has implementations of its own.** Until then it is a file beside its
+   parent. This keeps paths short, and it holds for numbers too: no folder is made for a format nobody has written.
+4. **Every other way to find something is a generated view**: by structure, field, capability, composition and
+   problem. A view never decides who may use what.
+
+`Domain/` keeps games, language, science, devices, media and computing, because facts about the world are a real
+boundary. Batch 5 reduces it to those facts and laws.
+
+Measured at `b96620fdf` by reading declarations, so approximate. Outside those domain folders the library has
+2,161 public types, and 329 of them are contracts. 680 types implement a contract, and 659 of those implement
+exactly one. Leaving out 24 that describe their own values, 460 sit at or below that contract. Of the other 175, 110
+implement a contract filed in `Capabilities/` and are where rule 1 wants them if their shape is right. The remaining
+65 are the ones to look at first. 202 static classes name a contract. **918 types and static classes name none**, so
+these rules cannot place them until someone says what they are. Drafting that is the first job for AI (below).
+
+Not settled: where `Measure/`, `Topology/` and `Category/` go. The first proposal is probability with
+`Operations/`, topology in `Relations/Spaces/`, and categories in `Relations/Graphs/` as graphs whose arrows
+compose. Batch 4 decides this from the contracts in those folders. None of the six proofs depends on it.
+
+#### Words
+
+- **Strategy**: one interchangeable way to supply something. **Policy**: a decision a computation leaves open.
+  Both are roles within one composition. An ordering is a policy inside a heap, and the heap is a strategy inside
+  a scheduler.
+- **Mechanism** is never used alone. *Shared mechanism*: the common procedure of a family. *Operational
+  mechanism*: state run by a rule of its own (§17.6b). *Modelled mechanism*: a part of the world being described.
+- Interchangeable things differ in one of three ways, and each says which:
+
+| Difference | Example | What a test may expect |
+| --- | --- | --- |
+| Model | Newtonian and relativistic motion | Each satisfies its own laws |
+| Approximation | two step sizes of an integrator | Agreement within a stated error |
+| Implementation | dense and sparse storage | The same answer |
+
+#### Numbers
+
+- **A computation asks only for the operations and laws it uses.** `PlusTimes` uses 0, 1, + and ×, but demands all of
+  C#'s `INumber`. `Rational`, `Complex`, `DualNumber` and `FixedPoint` do not provide that, so the library's own exact
+  numbers cannot be used in its own algebra of sums and products. In 23 of the 59 files that take an `INumber`, the
+  code never compares, divides, or asks for anything beyond 0 and 1 (read from text, so approximate). Use C#'s own
+  small operator interfaces where they say enough, and add contracts only for laws.
+- **Having an operation is not having its laws.** In 32-bit floating point, 16,777,216 + 1 − 16,777,216 is 0 or 1
+  depending on which part is done first. A number type says which laws hold exactly, which only up to rounding, and
+  which not at all.
+- **A number type says what happens at its limits**: overflow, rounding and division by zero. A conversion says what
+  it keeps: the exact value, a rounded one, a limited one, or a refusal.
+- **The running total may have another type than the items.** A sum of small integers needs a wider total.
+- **Each computation picks its own number type.** The library has no single one. An index stays an `int`.
+
+This continues the research objective of 2026-12-06 on number representations. Its rule stays: no general framework
+for arithmetic policies until these proofs need one.
+
+#### Guarantees carried by types
+
+Establish a guarantee at the first point where it can be established, keep it in a type for as long as it is true, and
+let everything after rely on it. §21.7's three ways of holding one stay: the representation cannot break it, a check
+established it, or the caller promises it.
+
+| Make a type when | Keep an ordinary check when |
+| --- | --- |
+| Two meanings can be confused: units, identities, coordinate systems | It relates the arguments of one call |
+| The value has a law of its own and is used in several places | Something outside can change it: an open file, an index into a list that shrinks |
+| The check is expensive and its result stays true: sorted, acyclic | It is only known while running, such as the size of a loaded matrix; one checked type then holds it |
+| Two values have a law together, such as low ≤ high, and travel together | It is one of many independent yes-or-no states |
+
+Too far looks like this: a type for each combination of properties, a wrapper that adds no law or meaning, or a
+measured growth in generated code. Then share one plain computation underneath and keep the types at the edges.
+
+**One value is one quantity.** A type that keeps one value as two fields, of which only one ever counts, is rebuilt
+(N165). `Cardinal` is the first case: a finite count or a beth index becomes one position in the order of sizes, an
+`Ordinal`. Where the cases share no quantity, as in a formula, they are a closed set of cases (N167).
+
+Two traps:
+- **C# makes a struct without calling its constructor**, as `default` and in every new array. Fourteen public
+  structs had a default value that their own constructors refuse and nothing reported. Nine were repaired in `07f150691`
+  in two ways: the value is stored less its smallest, so the default is the smallest legal one, as `Rational` does with
+  its denominator; or using the default says that nothing was set. The other five were repaired in `68fcaa4e0`.
+- **A valid input does not make every operation on it safe.** The midpoint of the widest range of doubles overflows if
+  it is computed from the width.
+
+#### Defects found on the way
+
+Each was run on 2026-12-24 against the built library. Repaired in `07f150691`, each with a test that failed before, and
+checked again from outside the repository: `FixedPoint.Zero` accepting 100 fractional bits; nine silent defaults; the
+midpoint of the widest range in `BracketedRoot` and `AdaptiveQuadrature`; and the recursion as deep as the input in
+`SkewHeap`, `KuhnMatching`, `HopcroftKarpMatching` and seven more.
+
+Repaired in `68fcaa4e0`, each with a test that failed before:
+
+- `BracketedRoot` took its allowance from the ends it was given and not from the bracket it had narrowed to. For `x - 3`
+  between -1e100 and 1e100 it answered 0 with a width of 2.2e84 and said that it had converged.
+- Five more defaults broke the rule their constructor checks, and nothing reported it: `GaussLegendreRule` integrated
+  everything to 0, `DaryHeapIndex` had no children per node, `QuadraticIntegerRing` had `D` = 0, and `RoundSphereMetric`
+  and `StaticSphereSpacetimeMetric` had a radius of 0.
+- `PanelQuadrature` computed the width of the whole range, which overflows for the widest one.
+
+#### Batch 1: take down the walls
+
+Replace the tier matrix with one check for cycles between families, and rewrite §2, §17.2 and §17.6b to match. No
+file moves.
+
+Done when both former exceptions pass without a list; a planted cycle between two families fails; and a planted
+use of the benchmarks from the library still fails.
+
+#### Batch 2: prove it six times
+
+New code goes straight into the new tree. Existing dedicated versions stay and pass the same law suites.
+
+**A. From a graph to a binary tree.** One type for each step, taking the step before it and adding one condition:
+graph, acyclic, at most one parent, one root, at most two children, named positions, right child first. Today
+`PositionalDagAsRightToLeftBinaryTree` takes the last five steps at once; it stays, as a partly specialized
+version.
+
+Done when:
+- the 4,096 loop-free directed graphs on four labelled vertices reduce to 543, 125, 64 and 60 as the conditions
+  are added (checked independently on 2026-12-24);
+- a vertex with two parents passes as a DAG and fails as a forest;
+- a tree with three children is usable before the limit of two is applied;
+- a parent that counts its calls shows that each step uses the one before it.
+
+**B. One weighted step.** `y[v]` combines `x[u] ⊗ w(u,v)` over the edges into `v`, for any semiring. Graph search,
+matrix application and Markov chains supply the edges and the algebra. `MarkovChains.Step` becomes a caller, and
+only the Markov chain requires each row to add up to one. Today it asks for every pair of states even when almost
+none are connected.
+
+Done when:
+- dense and sparse versions agree on exact inputs, including two edges between the same vertices;
+- on a chain of `V` states, the sparse version reads a number of edges proportional to `V`, not `V²`;
+- `Rational` can be used as the number, and gives exact answers;
+- from (1/2, 1/4, 1/4), with edges 0→1 twice at 1/4, 0→2 at 1/2, 1→2 at 1 and 2→2 at 1, one step gives
+  (0, 1/4, 3/4).
+
+**C. From recomputing to keeping results.** Direct fold, prefix sums, Fenwick tree, segment tree and sparse table
+become versions of one question that differ in what they keep. *What is kept* becomes a declared strategy
+dimension: recompute, remember on request, compute ahead, keep some, update in place, update late, keep old
+versions. The fold itself is separated from what it combines.
+
+Done when:
+- after any sequence of updates, each version that supports updates answers as a rebuilt one does;
+- joining strings, where order matters, works in the versions that need only a monoid, and the types refuse it in
+  those that need an inverse or idempotence.
+
+**D. One merge for three heaps.** `LeftistHeap`, `SkewHeap` and `RandomizedMeldableHeap` each contain the same
+merge. They differ in which child they descend into (right, or a coin toss) and in the repair afterwards (swap by
+rank, always swap, none). One shared merge takes those two choices.
+
+Done when:
+- each composed heap gives the same results and the same tree shape as its dedicated class for the same
+  operations and seed;
+- the skew heap still stores no rank;
+- melding still empties the other heap and refuses the heap itself.
+
+**E. Numbers from parts.** An integer of any size is built from an indexed sequence of machine words. `Rational` is
+built from any integer type that states the needed laws, instead of only `BigInteger`. Both then go into proof B.
+
+Done when:
+- the integer agrees with `BigInteger` around every word boundary and on generated values;
+- `Rational` over 8-bit integers is tried on all 65,280 pairs with a nonzero denominator, and each gives the right value
+  in lowest terms or is refused;
+- the same chain computed with fractions and with doubles agrees within a stated error.
+
+**F. One guarantee, obtained several ways.** Binary search needs sorted input. It can be checked on every call, checked
+once and kept in a type, created by sorting, maintained through every change, or promised by the caller. LeetCode
+problems usually promise it, so their shortest solution and the library's can share the search.
+
+Done when:
+- all five use the same search;
+- an unsorted sequence cannot become a sorted view, and a change to the data cannot leave a view that still claims it;
+- the cost of establishing the guarantee is measured apart from the cost of searching.
+
+#### Batch 3: make nomos see it
+
+- One graph of relationships, compared with the code. DSA already declares 13 kinds (`RelationshipKind`). Missing
+  are *provides*, *establishes*, *preserves*, *keeps results of*, *maintains* and *verified by*. The compiler
+  supplies the observed side: calls, type arguments and construction.
+- Rules N147 to N168, tried first on the six proofs, each with a case that must fail.
+- Each law records how strongly it is supported: stated, tried on examples, tried on generated cases, tried on
+  every case of a finite domain, proved, or refuted. This extends N113.
+
+#### Batch 4: move one family at a time
+
+Declare the 918 types without a contract, settle the three open roots, then move a family once its composed
+version works. Look for a shared mechanism in each family first, starting with: stacks, queues and deques; array
+lists; linked lists; binary heaps; search trees; hash tables; caches; disjoint sets; tries; graph traversal;
+shortest paths; sorting; dynamic programming; and spatial partitions.
+
+Done for a family when nothing depends on its old paths, the generated pages are fresh and the full gate passes.
+
+#### Batch 5: domains, views and measurement
+
+- **Domains add only their own laws.** Start with quantities and units: adding metres to seconds does not compile,
+  and energy and torque stay different although their units agree. Then one flow network shared by electrical,
+  thermal and hydraulic models. Assumptions and measured values are kept apart from laws.
+- **Coordinate systems and identities get types** where two could be confused. A probability gets one too: 29 checks
+  that a number lies between 0 and 1 are spread over 17 files.
+- **A formula is data only where it has two uses**, such as evaluating it and differentiating it.
+- Split `StrategyDimensionDeclarations.cs` (7,152 lines) by family and generate the combined list.
+- Time construction, traversal, conversion and output separately in the tree benchmarks.
+- Generate the views named under *The tree*.
+
+#### How progress is counted
+
+Four counts, never merged into one score: steps built from their parent; steps usable on their own; parts swapped
+in a test; and composed versions compared with a dedicated one. The number of configurations does not count.
+
+#### Where AI fits
+
+A rule that asks for a statement is worth having when something compares the statement with the code. Otherwise it
+always passes. Every such rule works in three steps:
+
+1. **Draft.** nomos reports what is missing. The coding agent working on the repository writes it in a
+   form that names real types, never as a comment. Whether that is typed code or a file beside the code is decided
+   in `P545` on nomos's board.
+2. **Check.** nomos compares the draft with calls, type arguments, tests or a swapped part. A draft that nothing
+   confirms is reported as unconfirmed and satisfies no rule. A confirmation lapses when the code it rests on
+   changes.
+3. **Judge.** What code cannot show, such as whether a name fits or an abstraction earns its place, goes to a
+   model under nomos's record OD-ANALYSIS-023: five independent answers, at least four agreeing, reported for
+   review and never blocking. The judge is not the model that wrote the draft.
+
+A person approves anything that loosens a rule. A kind of judgement may move up from *review* to *advice* only
+after people have marked at least 40 of its findings, and it agreed with them at least 90% of the time.
+
+What exists in nomos: the model connections, consent for what may be sent to a model, and one judged check
+(whether names show where code lives). What is missing: marking findings right or wrong
+(`P245-A-FINDING-CANNOT-BE-LABELLED-AND-NO-LABEL-IS-READ`, ready to start) and the drafting step (N155).
+
+#### Where each proposed rule went
+
+The discussion proposes 620 rules and its companion document 30 more. This table gives each of the 650 one home, so that
+none is lost and none is built twice. 36 numbers are used for two different rules, so none of the numbers is adopted.
+Each home was chosen from the one-line text of the rule. Whoever builds an N-rule reads its sources again, and may
+move one.
+
+| Home | Rules | Meaning |
+| --- | --- | --- |
+| N1–N146 | 272 | An N-rule that existed before this discussion covers it |
+| N147–N164 | 198 | One of the eighteen rules this discussion added |
+| T | 13 | The compiler or an established tool checks it; nomos runs the tool |
+| J | 27 | Code cannot answer it. A judged question under N156 |
+| M | 21 | Measured and reported. It becomes a rule when a repository sets a limit |
+| W | 110 | About one pattern. It applies where a repository says it uses the pattern, and is built when the first one does |
+| P | 9 | A statement, not a rule. It is in the text above |
+
+`REC@1263` is the family REC that starts at line 1263 of the discussion, because some names are used twice. Numbers are
+the rule numbers within the family.
+
+| Subject | Family | Homes |
+| --- | --- | --- |
+| Strategies, families, specialization, references | RSC@373 | 1 → N38; 2–3 → N140; 4 → J; 5 → N140; 6 → N145; 7 → N154; 8 → N27; 9 → N140; 10 → N22; 11 → N140; 12 → N30; 13–14 → N49 |
+| Strategies, families, specialization, references | FAM@633 | 1 → N38; 2 → N154; 3 → N116 |
+| Strategies, families, specialization, references | REF@636 | 1 → N154; 2 → J; 3 → N154 |
+| Strategies, families, specialization, references | CTT@641 | 1–2 → N30; 3 → N73 |
+| Strategies, families, specialization, references | DIF@644 | 1 → N60; 2–3 → N154 |
+| Strategies, families, specialization, references | FUS@519 | 1 → N154; 2 → N140; 3 → N161; 4 → N61; 5 → N60 |
+| Strategies, families, specialization, references | SPC@524 | 1 → N145; 2 → N44; 3 → N122; 4 → N41 |
+| Strategies, families, specialization, references | SPC@4155 | 1 → N46; 2–3 → N41; 4 → N44; 5 → N30; 6 → N60; 7 → N47; 8 → M; 9 → N152 |
+| Strategies, families, specialization, references | REF@4130 | 1 → N52; 2 → N45; 3–5 → N147; 6 → N30; 7 → N158; 8 → N32 |
+| Strategies, families, specialization, references | REAL@7624 | 1 → N38; 2 → N46; 3 → N148; 4 → N44; 5 → N30; 6–7 → N154; 8 → N60; 9 → N152; 10 → N154 |
+| Strategies, families, specialization, references | NREP@10256 | 1 → N14; 2 → N140; 3 → N154; 4 → N30; 5 → N154; 6–7 → N85; 8 → N79 |
+| Policies, mechanisms, roles | POL@409 | 1–2 → N140; 3 → N28; 4 → N118; 5 → N28; 6 → N73 |
+| Policies, mechanisms, roles | POL@8458 | 1–2 → N140; 3 → N118; 4 → N36; 5 → N30; 6 → N157; 7 → N44; 8 → N73 |
+| Policies, mechanisms, roles | MEC@4143 | 1 → N132; 2 → N133; 3 → N140; 4 → N50; 5 → N145; 6 → N157; 7 → N32 |
+| Policies, mechanisms, roles | MECH@8445 | 1 → P; 2–4 → N148; 5 → N32; 6 → J; 7 → N163; 8 → N155 |
+| Contracts, generic code, too much abstraction | CAP@462 | 1 → N19; 2 → N28; 3 → N14; 4–5 → N28; 6 → N45 |
+| Contracts, generic code, too much abstraction | ISP@470 | 1–4 → N28 |
+| Contracts, generic code, too much abstraction | GEN@493 | 1 → N159; 2 → J; 3 → N47; 4–5 → J |
+| Contracts, generic code, too much abstraction | BRG@488 | 1 → N49; 2 → N46; 3 → N154 |
+| Contracts, generic code, too much abstraction | TER@500 | 1 → N27; 2 → N14; 3 → N140; 4 → M; 5 → N61 |
+| Contracts, generic code, too much abstraction | ABS@671 | 1–3 → J; 4 → N47; 5 → N49; 6 → P; 7 → N45; 8 → N145; 9 → N126 |
+| Contracts, generic code, too much abstraction | TCOST@11513 | 1 → N129; 2 → M; 3 → N158; 4 → N61; 5 → J; 6 → N61; 7 → M; 8 → P |
+| Laws, functions, folds, rewriting | ALG@937 | 1 → N152; 2 → N159; 3 → N30; 4–7 → N152; 8 → N160; 9 → N146; 10 → N154 |
+| Laws, functions, folds, rewriting | ALG@4169 | 1 → N149; 2–3 → N159; 4 → N14; 5 → N145; 6 → N150; 7 → N160; 8 → N154 |
+| Laws, functions, folds, rewriting | FUN@1116 | 1 → T; 2 → N36; 3 → N31; 4 → T; 5 → N35; 6 → M; 7 → N154; 8 → N162 |
+| Laws, functions, folds, rewriting | REC@1263 | 1 → N140; 2 → N162; 3 → N30; 4–5 → N162; 6 → N154; 7 → N152; 8 → N35 |
+| Laws, functions, folds, rewriting | CAT@1376 | 1 → N30 |
+| Laws, functions, folds, rewriting | FTR@1377 | 1–2 → N30 |
+| Laws, functions, folds, rewriting | APP@1379 | 1 → N30; 2 → N35 |
+| Laws, functions, folds, rewriting | MND@1381 | 1 → N30; 2 → N35 |
+| Laws, functions, folds, rewriting | NAT@1383 | 1 → N30 |
+| Laws, functions, folds, rewriting | CTX@1384 | 1 → W |
+| Laws, functions, folds, rewriting | EQN@1734 | 1 → N152; 2 → N154; 3 → N160; 4–5 → W; 6 → N61; 7 → N64; 8 → W |
+| Laws, functions, folds, rewriting | TRN@2644 | 1–2 → N152; 3 → N154; 4 → N161; 5 → N162; 6–7 → N154; 8 → N44 |
+| Laws, functions, folds, rewriting | INT@1630 | 1 → N140; 2 → N154; 3 → N39; 4 → N77; 5 → N152; 6–7 → W |
+| Laws, functions, folds, rewriting | OPT@1539 | 1–3 → W |
+| Laws, functions, folds, rewriting | ZIP@1542 | 1 → W |
+| Laws, functions, folds, rewriting | PST@1537 | 1 → N30; 2 → N127 |
+| Laws, functions, folds, rewriting | FCS@1534 | 1 → N36; 2 → N32; 3 → N90 |
+| Data types, guarantees, lifecycles | ADT@1039 | 1–2 → N129; 3 → J; 4 → T; 5 → N39; 6–7 → N129 |
+| Data types, guarantees, lifecycles | TST@508 | 1 → N129; 2 → N122; 3 → N157; 4 → N158; 5 → T |
+| Data types, guarantees, lifecycles | TYPE@11461 | 1 → N129; 2 → J; 3–7 → N129; 8 → N158 |
+| Data types, guarantees, lifecycles | INV@11474 | 1 → N14; 2–4 → N157; 5 → N32; 6 → N127; 7 → N157; 8 → N113; 9 → N158; 10 → N157 |
+| Data types, guarantees, lifecycles | VAL@11489 | 1–5 → N158; 6 → N122; 7 → N130; 8 → N158 |
+| Data types, guarantees, lifecycles | STATE@11502 | 1–2 → J; 3 → N129; 4 → N32; 5 → T; 6 → N99 |
+| Data types, guarantees, lifecycles | BLD@626 | 1–2 → N157 |
+| Numbers | NUM@10204 | 1 → N159; 2 → N145; 3 → N14; 4 → N39; 5 → N160; 6–8 → N159 |
+| Numbers | ARITH@10217 | 1–4 → N160; 5–6 → N152; 7–8 → N160 |
+| Numbers | CONV@10230 | 1–3 → N160; 4 → N129; 5 → N160; 6 → N157; 7 → N160; 8 → N98 |
+| Numbers | PREC@10243 | 1–2 → N154; 3 → N160; 4 → N162; 5 → N154; 6 → N62; 7 → N154; 8 → N34 |
+| Numbers | NEXP@10552 | 1 → N160; 2 → N46; 3 → N140; 4 → N154; 5–6 → N85; 7 → N157; 8 → N79; 9 → N44; 10 → N154 |
+| The tree and its foundations | TREE@5630 | 1 → N17; 2–3 → N13; 4 → N49; 5 → N133; 6 → N147; 7 → N44; 8 → N45; 9 → N148; 10 → N149; 11 → N39; 12 → N116; 13 → N18; 14 → N57; 15 → N149; 16 → N148 |
+| The tree and its foundations | PRIM@6613 | 1 → J; 2 → N52; 3 → N148; 4 → N18; 5 → P; 6 → N52 |
+| The tree and its foundations | REC@6624 | 1–2 → N147; 3 → P; 4–5 → N147; 6 → N140; 7 → P; 8 → N44 |
+| The tree and its foundations | ORG@6637 | 1–2 → J; 3 → N13; 4 → N149; 5 → P; 6 → N149; 7 → N17; 8 → N56 |
+| The tree and its foundations | CROSS@6650 | 1 → N133; 2 → N154; 3 → N18; 4 → P; 5 → N56; 6 → N148 |
+| Domains, units, formulas, models | SEM@7572 | 1 → N52; 2–3 → N45; 4 → N49; 5 → N145; 6 → N154; 7 → J; 8 → N149 |
+| Domains, units, formulas, models | DOM@7585 | 1 → N118; 2 → N45; 3 → N133; 4 → N128; 5 → N145; 6 → N56; 7–8 → N155 |
+| Domains, units, formulas, models | DIM@7598 | 1–3 → N129; 4 → N160; 5–7 → N129; 8 → N154 |
+| Domains, units, formulas, models | FORM@7611 | 1 → J; 2 → N133; 3 → N152; 4 → N160; 5 → N44; 6–7 → W; 8 → N133 |
+| Domains, units, formulas, models | MODEL@8484 | 1–4 → N155; 5 → N154; 6 → N146; 7–8 → N155; 9 → N113; 10 → N154 |
+| Benchmarks, instruments, replay, faults | BMK@649 | 1 → N62; 2–3 → N60; 4 → N88; 5 → N60; 6 → N154; 7 → N59 |
+| Benchmarks, instruments, replay, faults | INS@656 | 1 → W; 2 → N154; 3 → N60 |
+| Benchmarks, instruments, replay, faults | RPL@661 | 1 → N76; 2 → N77 |
+| Benchmarks, instruments, replay, faults | FLT@663 | 1–3 → W |
+| Resources, effects, platform, composition root | EFF@1441 | 1 → N31; 2 → N36; 3 → T; 4 → N163; 5 → N35; 6 → N34; 7 → N33; 8 → M |
+| Resources, effects, platform, composition root | ENV@9296 | 1–5 → N163; 6 → N76; 7 → N33; 8–9 → N163; 10 → T |
+| Resources, effects, platform, composition root | ARCH@9339 | 1 → N163; 2 → N148; 3 → N142; 4 → N163; 5 → N31; 6 → N163; 7 → N22; 8 → N164 |
+| Resources, effects, platform, composition root | DIP@477 | 1 → N10; 2 → N134; 3 → N10; 4 → N31; 5 → N22 |
+| Resources, effects, platform, composition root | ADP@484 | 1 → N134; 2 → N163; 3 → N160; 4 → J |
+| Resources, effects, platform, composition root | CRT@597 | 1–2 → N163; 3 → N31; 4 → T; 5 → J; 6 → N163 |
+| Resources, effects, platform, composition root | RES@605 | 1 → N163; 2 → N33; 3 → N99; 4 → N33; 5–6 → N163 |
+| Resources, effects, platform, composition root | NSD@613 | 1 → T; 2 → N108; 3–4 → N163; 5 → N31; 6 → N163; 7–8 → T |
+| Resources, effects, platform, composition root | DIN@624 | 1 → T; 2 → N31 |
+| Resources, effects, platform, composition root | FAC@625 | 1 → T; 2 → W |
+| Resources, effects, platform, composition root | CFG@627 | 1 → N157; 2 → J |
+| Resources, effects, platform, composition root | PAD@628 | 1 → N10; 2 → N163 |
+| Subsystems, presentation, interaction, state run over time | SYS@9283 | 1 → N148; 2 → N118; 3 → P; 4–5 → N163; 6 → N140; 7 → N10; 8 → N44 |
+| Subsystems, presentation, interaction, state run over time | PROJ@9313 | 1 → J; 2 → N142; 3 → N163; 4 → J; 5 → N140; 6–7 → J; 8 → N163 |
+| Subsystems, presentation, interaction, state run over time | INT@9326 | 1 → W; 2 → N163; 3 → W; 4 → N32; 5–6 → W; 7 → N163; 8 → W |
+| Subsystems, presentation, interaction, state run over time | OPM@8471 | 1–3 → N32; 4 → N33; 5 → N31; 6 → N90; 7 → N154; 8 → J |
+| Compiled code and memory layout | MON@530 | 1–6 → M |
+| Compiled code and memory layout | DOD@539 | 1–5 → M |
+| Compiled code and memory layout | PEV@546 | 1–2 → M |
+| Compiled code and memory layout | HCP@547 | 1–2 → M |
+| Named patterns | PIP@417 | 1–5 → W; 6 → N154; 7 → W |
+| Named patterns | DFG@426 | 1–6 → W; 7 → N151; 8 → W |
+| Named patterns | INC@553 | 1–3 → N151 |
+| Named patterns | CMP@436, DEC@442, ARN@548, POLR@549, BAT@550, FLY@551, LAZ@552, FSM@557, HSM@558, CMD@559, EVS@560, OBS@561, PUB@562, RED@563, MEM@564, BHT@565, PRC@570, FRK@571, SCG@572, STL@573, ACT@574, REA@575, PRO@576, BKP@577, STC@578, SWR@579, RCU@580, PAR@581, SHD@582 | all → W |
+| Not in a named family | Review of DSA, line 3528 (rules without numbers) | 1 → N152; 2 → N30; 3 → N160; 4 → N153; 5 → N116; 6 → N148; 7 → N154; 8 → N45; 9 → N88; 10 → N60; 11 → N148; 12 → N20; 13 → N113; 14 → N116 |
+| Not in a named family | Companion document, UNI | 1 → N17; 2 → N149; 3 → N18; 4 → N22; 5 → N51; 6 → N133 |
+| Not in a named family | Companion document, DER | 1 → N45; 2 → N30; 3–5 → N147; 6 → N158; 7 → N147; 8 → N148 |
+| Not in a named family | Companion document, CAP | 1–2 → N152; 3–4 → N18; 5 → N160; 6 → N151; 7 → N150; 8 → N28 |
+| Not in a named family | Companion document, STR | 1 → N44; 2 → N46; 3 → N140; 4 → N30; 5 → N44; 6 → N60; 7 → N116; 8 → N113 |
+
+N-rules by how many proposals they absorb: N154 38, N163 29, N160 22, N129 20, N140 20, N30 20, N152 18, N148 13, N157 13, N147 12, N158 12, N44 12, N28 10, N32 10, N60 10, N155 9, N45 9, N145 8, N159 8, N31 8, N133 7, N149 7, N14 6, N162 6, N18 6, N49 6, N116 5, N151 5, N33 5, N35 5, N46 5, N61 5, N10 4, N113 4, N118 4, N22 4, N36 4, N39 4, N52 4, N85 4, N122 3, N13 3, N17 3, N38 3, N41 3, N47 3, N56 3, N73 3, N127 2, N134 2, N142 2, N146 2, N150 2, N161 2, N27 2, N34 2, N62 2, N76 2, N77 2, N79 2, N88 2, N90 2, N99 2, N108 1, N126 1, N128 1, N130 1, N132 1, N153 1, N164 1, N19 1, N20 1, N50 1, N51 1, N57 1, N59 1, N64 1, N98 1.
+
+#### Where this plan departs from the discussion
+
+These are recommendations of the review, put to the owner on 2026-12-24 and **not decided yet**. The plan follows them
+until the owner decides otherwise; whoever takes a batch checks this table first. The numbers are the ones the owner was
+given.
+
+| # | The discussion proposes | This plan | Why | If the owner decides for the discussion |
+| --- | --- | --- | --- | --- |
+| 1 | Dissolve xvpe's tiers now | Separate the code first, and remove the tiers when a new check refuses everything the old one does | Otherwise nothing guards the order in between | xvpe's step 5 starts at once, and about 50 crates move |
+| 2 | Rename xvpe's `mechanisms/` to `operational/` | Not done | It touches 96 crates, and step 5 may dissolve the folder | One rename in xvpe, before other work there |
+| 3 | About forty small number traits, and one type parameter for each arithmetic decision | Split only where code needs less than it asks for. Two choices become slots, how infinity is stored and what overflow does, beside the four dedicated versions | Most combinations mean nothing, and §21.9 refuses a slot with one implementation | The numbers part and proof E grow, and §21.9 needs an exception |
+| 4 | A general `Refined<T, Property>` type, and types for lifecycle states everywhere | One experiment with the first; named types elsewhere. Lifecycle types only in xvpe | C# cannot stop a caller from keeping the object in its old state, and DSA has few lifecycles | The type joins the library, and proof F is built on it |
+| 5 | Describe every component by hand along thirteen dimensions | nomos reads what the code shows; people state only intent and ownership | A description written by hand goes stale, and repeats what the code already says | Every family gets the full description in batch 4 |
+| 6 | Build the 110 rules about one pattern now | Each waits until a repository says it uses the pattern | With no real case, a rule cannot be tuned | They join batch 3, with planted cases only |
+| 7 | Formulas as data, automatic rewriting and a category theory framework | Each is added when something needs it | No code here would use them yet | Each gets a proof of its own in batch 2 |
+
+One more departure follows from the folder tree the owner approved: there is no top level of values, products, sums,
+functions and recursion. About 87% of the general library would sit under functions, so that level would tell a reader
+nothing.
