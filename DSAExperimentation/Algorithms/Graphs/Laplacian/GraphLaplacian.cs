@@ -1,5 +1,5 @@
+using DSAExperimentation.Algorithms.Matrices.Spectra;
 using DSAExperimentation.DataStructures.Graphs;
-using DSAExperimentation.Domain.Mathematics.Algebra.Representations;
 
 namespace DSAExperimentation.Algorithms.Graphs.Laplacian;
 
@@ -60,7 +60,7 @@ public static class GraphLaplacian
     /// <summary>Computes the real eigenvalues of a symmetric matrix, sorted ascending.</summary>
     /// <param name="matrix">The symmetric matrix with equal row and column counts.</param>
     /// <returns>The eigenvalues ascending.</returns>
-    public static double[] Spectrum(double[][] matrix) => SymmetricSpectrum.Of(matrix);
+    public static double[] Spectrum(double[][] matrix) => [.. SymmetricEigenbasis.Of(matrix).Values];
 
     /// <summary>Advances temperatures by one explicit heat step T' = T - dt L T.</summary>
     /// <param name="laplacian">The graph Laplacian.</param>

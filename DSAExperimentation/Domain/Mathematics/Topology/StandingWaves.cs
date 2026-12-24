@@ -1,4 +1,4 @@
-using DSAExperimentation.Domain.Mathematics.Algebra.Representations;
+using DSAExperimentation.Algorithms.Matrices.Spectra;
 
 namespace DSAExperimentation.Domain.Mathematics.Topology;
 
@@ -61,7 +61,7 @@ public static class StandingWaves
         var share = dimensions is { } count ? counts.FirstOrDefault() / (2.0 * count) : 1.0;
 
         // The lowest eigenvalue of a free region is 0, which rounding can put just below.
-        return [.. SymmetricSpectrum.Of(laplacian).Select(value => Math.Sqrt(Math.Max(value, 0.0) / share) / spacing)];
+        return [.. SymmetricEigenbasis.Of(laplacian).Values.Select(value => Math.Sqrt(Math.Max(value, 0.0) / share) / spacing)];
     }
 
     /// <summary>How often a standing wave swings in a unit of time.</summary>

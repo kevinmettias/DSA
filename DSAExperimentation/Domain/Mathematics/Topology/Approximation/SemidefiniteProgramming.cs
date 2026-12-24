@@ -1,4 +1,4 @@
-using DSAExperimentation.Domain.Mathematics.Algebra.Representations;
+using DSAExperimentation.Algorithms.Matrices.Spectra;
 
 namespace DSAExperimentation.Domain.Mathematics.Topology.Approximation;
 
@@ -64,7 +64,7 @@ public static class SemidefiniteProgramming
             }
         }
 
-        return SymmetricSpectrum.Of(cost)[^1];
+        return SymmetricEigenbasis.Of(cost).Values[^1];
     }
 
     private static double Determinant(double[][] matrix)

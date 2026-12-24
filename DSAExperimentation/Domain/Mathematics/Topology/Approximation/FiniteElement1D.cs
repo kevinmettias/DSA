@@ -1,3 +1,5 @@
+using DSAExperimentation.Algorithms.Matrices.Factorizations;
+
 namespace DSAExperimentation.Domain.Mathematics.Topology.Approximation;
 
 /// <summary>A one-dimensional linear finite-element solver for the Dirichlet Poisson problem.</summary>
@@ -20,29 +22,10 @@ public static class FiniteElement1D
         }
 
         // Tridiagonal stiffness K = (1/h) tridiag(-1, 2, -1), load = source*h on every interior node.
-        var lower = -1.0 / step;
-        var upper = -1.0 / step;
-        var diagonal = Enumerable.Repeat(2.0 / step, interior).ToArray();
-        var rhs = Enumerable.Repeat(source * step, interior).ToArray();
-
-        for (var index = 1; index < interior; index++)
-        {
-            var factor = lower / diagonal[index - 1];
-            diagonal[index] -= factor * upper;
-            rhs[index] -= factor * rhs[index - 1];
-        }
-
-        var values = new double[interior];
-        values[^1] = rhs[^1] / diagonal[^1];
-        for (var index = interior - 2; index >= 0; index--)
-        {
-            values[index] = (rhs[index] - (upper * values[index + 1])) / diagonal[index];
-        }
-
-        for (var index = 0; index < interior; index++)
-        {
-            solution[index + 1] = values[index];
-        }
+        double[] beside = [.. Enumerable.Repeat(-1.0 / step, interior - 1)];
+        double[] diagonal = [.. Enumerable.Repeat(2.0 / step, interior)];
+        double[] load = [.. Enumerable.Repeat(source * step, interior)];
+        new TridiagonalFactorization(beside, diagonal, beside).Solve(load, solution.AsSpan(1, interior));
 
         return solution;
     }

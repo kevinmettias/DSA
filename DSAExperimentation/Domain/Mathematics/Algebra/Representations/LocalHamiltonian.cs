@@ -1,4 +1,5 @@
 using System.Numerics;
+using DSAExperimentation.Algorithms.Matrices.Spectra;
 
 namespace DSAExperimentation.Domain.Mathematics.Algebra.Representations;
 
@@ -83,6 +84,6 @@ public static class LocalHamiltonian
             .. matrix.Select(row => row.Select(entry => entry.Real).Concat(row.Select(entry => -entry.Imaginary)).ToArray()),
             .. matrix.Select(row => row.Select(entry => entry.Imaginary).Concat(row.Select(entry => entry.Real)).ToArray()),
         ];
-        return SymmetricSpectrum.Of(real)[0];
+        return SymmetricEigenbasis.Of(real).Values[0];
     }
 }

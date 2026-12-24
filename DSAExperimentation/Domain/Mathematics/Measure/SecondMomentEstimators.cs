@@ -1,8 +1,10 @@
+using DSAExperimentation.Algorithms.Matrices.Factorizations;
+using DSAExperimentation.Algorithms.Matrices.Spectra;
 using DSAExperimentation.Domain.Mathematics.Algebra.Representations;
 
 namespace DSAExperimentation.Domain.Mathematics.Measure;
 
-/// <summary>Finite multivariate covariance, OLS and 2D principal-component witnesses.</summary>
+/// <summary>Finite multivariate covariance, OLS and the leading principal component.</summary>
 public static class SecondMomentEstimators
 {
     /// <summary>The sample covariance matrix of paired dimensional observations.</summary>
@@ -60,8 +62,9 @@ public static class SecondMomentEstimators
     }
 
     // The means are taken off first. The fitted plane passes through them, which gives the intercept, and what is left
-    // is the spread of each predictor, which its square would hide when the predictor is far from zero.
-    /// <summary>Solves least squares with an intercept by normal equations.</summary>
+    // is the spread of each predictor, which its square would hide when the predictor is far from zero. Orthogonal columns
+    // then give the slopes; the normal equations would square how nearly the predictors depend on one another.
+    /// <summary>Solves least squares with an intercept.</summary>
     /// <param name="features">Feature rows, each with at least one predictor.</param>
     /// <param name="responses">The response values.</param>
     /// <returns>Coefficients [intercept, β₁, ...].</returns>
@@ -82,6 +85,11 @@ public static class SecondMomentEstimators
             throw new ArgumentException("Feature rows must have equal length.", nameof(features));
         }
 
+        if (features.Count <= predictors)
+        {
+            throw new InvalidOperationException("The coefficients need at least as many observations as there are of them.");
+        }
+
         var columns = Enumerable.Range(0, predictors).ToArray();
         if (Array.Exists(columns, column => features.All(row => row[column].Equals(features[0][column]))))
         {
@@ -91,46 +99,29 @@ public static class SecondMomentEstimators
         double[] means = [.. columns.Select(column => features.Average(row => row[column]))];
         double[] spreads = [.. columns.Select(column => features.Max(row => Math.Abs(row[column] - means[column])))];
         var meanResponse = responses.Average();
-        var normal = new double[predictors, predictors];
-        var rhs = new double[predictors];
+        var centered = new double[features.Count, predictors];
         for (var sample = 0; sample < features.Count; sample++)
         {
-            double[] row = [.. columns.Select(column => (features[sample][column] - means[column]) / spreads[column])];
-            foreach (var first in columns)
+            foreach (var column in columns)
             {
-                rhs[first] += row[first] * (responses[sample] - meanResponse);
-                foreach (var second in columns)
-                {
-                    normal[first, second] += row[first] * row[second];
-                }
+                centered[sample, column] = (features[sample][column] - means[column]) / spreads[column];
             }
         }
 
-        var solution = LinearSystem.Solve(normal, rhs) ?? throw new InvalidOperationException("Normal equations are singular.");
+        var solution = QrFactorization.Of(centered).SolveLeastSquares([.. responses.Select(response => response - meanResponse)], out _);
         double[] slopes = [.. columns.Select(column => solution[column] / spreads[column])];
 
         return [meanResponse - EuclideanInnerProduct.InnerProduct(slopes, means), .. slopes];
     }
 
-    /// <summary>The leading unit eigenvector of a 2x2 symmetric covariance matrix.</summary>
-    /// <param name="covariance">The 2x2 symmetric covariance matrix.</param>
-    /// <returns>The leading principal-component direction.</returns>
+    /// <summary>The direction in which the variables vary most.</summary>
+    /// <param name="covariance">A symmetric covariance matrix.</param>
+    /// <returns>The leading eigenvector, of length 1, its largest entry positive.</returns>
     public static double[] FirstPrincipalComponent(double[,] covariance)
     {
-        if (covariance.GetLength(0) != 2 || covariance.GetLength(1) != 2)
-        {
-            throw new ArgumentException("Only 2x2 covariance matrices are supported.", nameof(covariance));
-        }
+        var axis = SymmetricEigenbasis.Of(covariance).Axis(^1);
+        var sign = Math.Sign(axis.MaxBy(Math.Abs));
 
-        var a = covariance[0, 0];
-        var b = covariance[0, 1];
-        var d = covariance[1, 1];
-        if (b == 0.0)
-        {
-            return a >= d ? [1, 0] : [0, 1];
-        }
-
-        var angle = 0.5 * Math.Atan2(2 * b, a - d);
-        return [Math.Cos(angle), Math.Sin(angle)];
+        return [.. axis.Select(entry => sign * entry)];
     }
 }

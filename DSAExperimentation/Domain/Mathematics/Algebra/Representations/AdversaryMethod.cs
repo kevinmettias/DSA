@@ -1,3 +1,5 @@
+using DSAExperimentation.Algorithms.Matrices.Spectra;
+
 namespace DSAExperimentation.Domain.Mathematics.Algebra.Representations;
 
 // An adversary matrix weighs pairs of inputs on which the function differs. One query to input bit i can only make
@@ -65,8 +67,8 @@ public static class AdversaryMethod
     /// <returns>The largest absolute eigenvalue.</returns>
     public static double SpectralNorm(IReadOnlyList<double[]> matrix)
     {
-        var spectrum = SymmetricSpectrum.Of(matrix);
-        return spectrum.Length == 0
+        var spectrum = SymmetricEigenbasis.Of(matrix).Values;
+        return spectrum.Count == 0
             ? throw new ArgumentException("The matrix must not be empty.", nameof(matrix))
             : Math.Max(Math.Abs(spectrum[0]), Math.Abs(spectrum[^1]));
     }
