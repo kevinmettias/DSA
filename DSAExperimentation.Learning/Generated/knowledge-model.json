@@ -32179,6 +32179,55 @@
       "source": "declaration: generic constraint"
     },
     {
+      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Polynomials.LaurentPolynomial",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.IAbelianGroup\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Polynomials.LaurentPolynomial",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.IGroup\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Polynomials.LaurentPolynomial",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.ICommutativeMonoid\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Polynomials.LaurentPolynomial",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.IMonoid\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Polynomials.LaurentPolynomial",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.ISemigroup\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Polynomials.LaurentPolynomial",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Rings.ICommutativeRing\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Polynomials.LaurentPolynomial",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Rings.IRing\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
       "from": "DSAExperimentation.Domain.Mathematics.Algebra.Polynomials.MultivariatePolynomial\u00601",
       "kind": "requires",
       "to": "DSAExperimentation.Domain.Mathematics.Algebra.Modulus.IPrimeModulus",
@@ -32268,6 +32317,55 @@
       "to": "DSAExperimentation.Domain.Mathematics.Algebra.Rings.IField\u00601",
       "evidence": "Declared",
       "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Polynomials.RationalPolynomial",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.IAbelianGroup\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Polynomials.RationalPolynomial",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.IGroup\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Polynomials.RationalPolynomial",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.ICommutativeMonoid\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Polynomials.RationalPolynomial",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.IMonoid\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Polynomials.RationalPolynomial",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.ISemigroup\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Polynomials.RationalPolynomial",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Rings.ICommutativeRing\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Polynomials.RationalPolynomial",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Rings.IRing\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
     },
     {
       "from": "DSAExperimentation.Domain.Mathematics.Algebra.RelationAlgebra.CylindricAlgebra2",
@@ -32844,6 +32942,62 @@
       "source": "declaration: generic constraint"
     },
     {
+      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Rings.Rational",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.IAbelianGroup\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Rings.Rational",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.IGroup\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Rings.Rational",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.ICommutativeMonoid\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Rings.Rational",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.IMonoid\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Rings.Rational",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Monoids.ISemigroup\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Rings.Rational",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Rings.ICommutativeRing\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Rings.Rational",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Rings.IField\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Algebra.Rings.Rational",
+      "kind": "implements",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Rings.IRing\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
       "from": "DSAExperimentation.Domain.Mathematics.Algebra.Rings.SquareExceeds",
       "kind": "implements",
       "to": "DSAExperimentation.Algorithms.Sequences.Searching.IMonotonePredicate\u00601",
@@ -33285,6 +33439,13 @@
       "source": "declaration: implemented interface"
     },
     {
+      "from": "DSAExperimentation.Domain.Mathematics.Category.OrderedRingMachine",
+      "kind": "requires",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Rings.ICommutativeRing\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
       "from": "DSAExperimentation.Domain.Mathematics.Category.PolynomialHierarchyClass",
       "kind": "implements",
       "to": "DSAExperimentation.Domain.Mathematics.Relation.IPartialOrder\u00601",
@@ -33307,6 +33468,13 @@
     },
     {
       "from": "DSAExperimentation.Domain.Mathematics.Category.WeightedAutomaton\u00602",
+      "kind": "requires",
+      "to": "DSAExperimentation.Domain.Mathematics.Algebra.Semirings.ISemiring\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Domain.Mathematics.Category.WeightedTransducer\u00602",
       "kind": "requires",
       "to": "DSAExperimentation.Domain.Mathematics.Algebra.Semirings.ISemiring\u00601",
       "evidence": "Declared",

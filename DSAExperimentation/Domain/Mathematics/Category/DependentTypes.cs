@@ -32,11 +32,11 @@ public sealed record DependentApply(DependentTerm Function, DependentTerm Argume
 
 // A compact Martin-Löf-style dependent type checker: universes, dependent products, lambda and
 // application, with beta-normalized conversion. It is the dependent rung between System F and the
-// modeled homotopy type theory; inductive/coinductive eliminators stay modeled.
+// modeled homotopy type theory. Inductive and coinductive types are in the other part of the class.
 // Terms carry names, so a binder is renamed whenever its name would capture a free variable, and terms that differ only
 // in the names of bound variables are convertible.
 /// <summary>Type checking and beta normalization for a small dependent type system.</summary>
-public static class DependentTypeChecker
+public static partial class DependentTypeChecker
 {
     /// <summary>Checks that a term has a type and returns its type in the context.</summary>
     /// <param name="context">The variable context mapping names to types.</param>
@@ -56,14 +56,15 @@ public static class DependentTypeChecker
             DependentPi pi => TypePi(context, pi),
             DependentLambda lambda => TypeLambda(context, lambda),
             DependentApply apply => TypeApply(context, apply),
+            FixedPointTerm fixedPoint => TypeFixedPoint(context, fixedPoint),
             _ => throw new InvalidOperationException("Unknown dependent term."),
         };
     }
 
     // The outermost redex goes first. That order finds the normal form whenever there is one.
-    /// <summary>Beta-normalizes a term.</summary>
+    /// <summary>Computes a term as far as it goes: beta steps, induction on constructors, and observations of unfoldings.</summary>
     /// <param name="term">The term. Every term that has a type has a normal form.</param>
-    /// <returns>The beta-normal form.</returns>
+    /// <returns>The normal form.</returns>
     public static DependentTerm Normalize(DependentTerm term)
     {
         ArgumentNullException.ThrowIfNull(term);
@@ -74,29 +75,33 @@ public static class DependentTypeChecker
                 new DependentPi(parameter, Normalize(domain), Normalize(codomain)),
             DependentLambda(var parameter, var domain, var body) =>
                 new DependentLambda(parameter, Normalize(domain), Normalize(body)),
+            FixedPointTerm fixedPoint => WithSignature(fixedPoint, fixedPoint.Self, fixedPoint.Constructors.Select(Normalize)),
             var other => other,
         };
     }
 
-    /// <summary>Whether two terms are convertible after beta normalization.</summary>
+    /// <summary>Whether two terms are convertible, that is, have the same normal form.</summary>
     /// <param name="left">One term.</param>
     /// <param name="right">The other term.</param>
     /// <returns>True when their normal forms differ at most in the names of bound variables.</returns>
     public static bool Convertible(DependentTerm left, DependentTerm right) =>
         AreEqual(Normalize(left), Normalize(right), []);
 
-    // Reduces until the term is no longer an application of a lambda.
+    // Reduces until the outermost application is one that cannot be computed.
     private static DependentTerm HeadNormalize(DependentTerm term)
     {
         while (term is DependentApply(var function, var argument))
         {
             function = HeadNormalize(function);
-            if (function is not DependentLambda lambda)
+            var next = function is DependentLambda lambda
+                ? Substitute(lambda.Body, lambda.Parameter, argument)
+                : Compute(function, argument);
+            if (next is null)
             {
                 return new DependentApply(function, argument);
             }
 
-            term = Substitute(lambda.Body, lambda.Parameter, argument);
+            term = next;
         }
 
         return term;
@@ -128,6 +133,11 @@ public static class DependentTypeChecker
             case (DependentApply first, DependentApply second):
                 return AreEqual(first.Function, second.Function, binders)
                     && AreEqual(first.Argument, second.Argument, binders);
+            case (FixedPointTerm first, FixedPointTerm second):
+                var inner = binders.Push((first.Self, second.Self));
+                return WithoutSignature(first) == WithoutSignature(second)
+                    && first.Constructors.Length == second.Constructors.Length
+                    && first.Constructors.Zip(second.Constructors).All(pair => AreEqual(pair.First, pair.Second, inner));
             default:
                 return left == right;
         }
@@ -208,6 +218,19 @@ public static class DependentTypeChecker
                 return new DependentApply(
                     Substitute(apply.Function, variable, replacement),
                     Substitute(apply.Argument, variable, replacement));
+            case FixedPointTerm fixedPoint when FreeVariables(fixedPoint).Contains(variable):
+            {
+                var (self, constructors) = (fixedPoint.Self, fixedPoint.Constructors.AsEnumerable());
+                var free = FreeVariables(replacement);
+                if (free.Contains(self))
+                {
+                    self = new Names([.. free, variable, .. constructors.SelectMany(FreeVariables)]).Fresh(self);
+                    constructors = constructors.Select(one => Substitute(one, fixedPoint.Self, new DependentVariable(self)));
+                }
+
+                return WithSignature(fixedPoint, self, constructors.Select(one => Substitute(one, variable, replacement)));
+            }
+
             default:
                 return term;
         }
@@ -252,6 +275,7 @@ public static class DependentTypeChecker
         DependentLambda(var parameter, var domain, var body) =>
             [.. FreeVariables(body).Where(name => name != parameter), .. FreeVariables(domain)],
         DependentApply(var function, var argument) => [.. FreeVariables(function), .. FreeVariables(argument)],
+        FixedPointTerm(var self, var constructors) => [.. constructors.SelectMany(FreeVariables).Where(name => name != self)],
         _ => [],
     };
 }

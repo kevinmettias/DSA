@@ -285,7 +285,7 @@
     {
       "source": "Logic semantics — the λ-calculus/Curry–Howard and Kripke frames",
       "status": "partial",
-      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 16 requirements — 7 covered, 5 witnessed, 1 partial, 0 missing, 0 deferred, 2 context, 1 out of scope. Open: r174, r177, r180, r182, r184, r186.",
+      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 16 requirements — 7 covered, 6 witnessed, 0 partial, 0 missing, 0 deferred, 2 context, 1 out of scope. Open: r174, r177, r180, r182, r184, r186.",
       "evidence": [
         "DSAExperimentation/Domain/Mathematics/Relation/KripkeSemantics.cs",
         "DSAExperimentation/Domain/Mathematics/Category/SimplyTypedLambda.cs"
@@ -313,7 +313,7 @@
     {
       "source": "Set theory — non-well-founded sets, bisimulation, and infinite combinatorics",
       "status": "partial",
-      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 7 requirements — 4 covered, 0 witnessed, 2 partial, 0 missing, 0 deferred, 1 context, 0 out of scope. Open: r194, r198.",
+      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 7 requirements — 4 covered, 2 witnessed, 0 partial, 0 missing, 0 deferred, 1 context, 0 out of scope. Open: r194, r198.",
       "evidence": [
         "DSAExperimentation/Domain/Mathematics/Relation/NonWellFoundedSets.cs"
       ],
@@ -326,20 +326,22 @@
     {
       "source": "Type theory — inductive/coinductive types, the lambda cube, parametricity, and HM inference",
       "status": "partial",
-      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 9 requirements — 2 covered, 4 witnessed, 2 partial, 0 missing, 0 deferred, 1 context, 0 out of scope. Open: r199, r200, r201, r204, r205, r206.",
+      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 9 requirements — 4 covered, 4 witnessed, 0 partial, 0 missing, 0 deferred, 1 context, 0 out of scope. Open: r200, r201, r205, r206.",
       "evidence": [
-        "DSAExperimentation/Domain/Mathematics/Category/HindleyMilner.cs"
+        "DSAExperimentation/Domain/Mathematics/Category/FixedPointTypes.cs",
+        "DSAExperimentation/Domain/Mathematics/Category/DependentTypes.cs",
+        "DSAExperimentation/Domain/Mathematics/Category/DependentTypeChecker.FixedPoints.cs"
       ],
-      "symbol": "HindleyMilner",
+      "symbol": "InductiveType",
       "tests": [
-        "DSAExperimentation.Tests/Domain/Mathematics/Category/HindleyMilnerTests.cs"
+        "DSAExperimentation.Tests/Domain/Mathematics/Category/FixedPointTypesTests.cs"
       ],
-      "testSymbol": "HindleyMilnerTests"
+      "testSymbol": "FixedPointTypesTests"
     },
     {
       "source": "Recursion theory — Kolmogorov complexity, the arithmetical hierarchy, Turing degrees, and Rice's theorem",
       "status": "partial",
-      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 12 requirements — 0 covered, 9 witnessed, 0 partial, 2 missing, 0 deferred, 1 context, 0 out of scope. Open: r208, r209, r210, r211, r213, r214, r215, r216, r217, r218, r219.",
+      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 12 requirements — 0 covered, 11 witnessed, 0 partial, 0 missing, 0 deferred, 1 context, 0 out of scope. Open: r208, r209, r210, r211, r213, r214, r215, r216, r217, r218, r219.",
       "evidence": [
         "DSAExperimentation/Domain/Mathematics/Category/KolmogorovComplexity.cs"
       ],
@@ -352,7 +354,7 @@
     {
       "source": "Complexity theory — descriptive, circuit, and interactive bridges",
       "status": "partial",
-      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 8 requirements — 0 covered, 6 witnessed, 1 partial, 0 missing, 0 deferred, 1 context, 0 out of scope. Open: r220, r221, r222, r224, r225, r226, r227.",
+      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 8 requirements — 0 covered, 7 witnessed, 0 partial, 0 missing, 0 deferred, 1 context, 0 out of scope. Open: r220, r221, r222, r224, r225, r226, r227.",
       "evidence": [
         "DSAExperimentation/Domain/Mathematics/Relation/FiniteModelChecking.cs"
       ],
@@ -510,7 +512,7 @@
     {
       "source": "Automata theory — pushdown automata, Büchi automata, weighted automata, and the Chomsky hierarchy",
       "status": "partial",
-      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 10 requirements — 6 covered, 3 witnessed, 0 partial, 0 missing, 0 deferred, 1 context, 0 out of scope. Open: r335, r339, r340.",
+      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 10 requirements — 7 covered, 2 witnessed, 0 partial, 0 missing, 0 deferred, 1 context, 0 out of scope. Open: r335, r340.",
       "evidence": [
         "DSAExperimentation/Domain/Mathematics/Category/PushdownAutomaton.cs"
       ],
@@ -523,7 +525,7 @@
     {
       "source": "Formal languages — the syntactic monoid, closure properties, the pumping lemmas, and decidability",
       "status": "partial",
-      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 9 requirements — 4 covered, 3 witnessed, 1 partial, 0 missing, 0 deferred, 1 context, 0 out of scope. Open: r344, r348, r349, r350.",
+      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 9 requirements — 4 covered, 4 witnessed, 0 partial, 0 missing, 0 deferred, 1 context, 0 out of scope. Open: r344, r348, r349, r350.",
       "evidence": [
         "DSAExperimentation/Algorithms/Automata/AutomataAlgorithms.cs"
       ],
@@ -549,7 +551,7 @@
     {
       "source": "Mathematical chemistry — natural structures as compositions, extensions and specializations of advanced algebra",
       "status": "partial",
-      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 23 requirements — 5 covered, 14 witnessed, 1 partial, 0 missing, 0 deferred, 3 context, 0 out of scope. Open: r3a, r3b, r3c, r3d, r4a, r5a, r5b, r5c, r6, r7b, r7c, r7d, r7e, r7f, r7g.",
+      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 23 requirements — 5 covered, 15 witnessed, 0 partial, 0 missing, 0 deferred, 3 context, 0 out of scope. Open: r3a, r3b, r3c, r3d, r4a, r5a, r5b, r5c, r6, r7b, r7c, r7d, r7e, r7f, r7g.",
       "evidence": [
         "DSAExperimentation/Domain/Science/Chemistry/MathematicalChemistry.cs"
       ],
@@ -629,7 +631,7 @@
     {
       "id": "mathematics",
       "domain": "Formal sciences",
-      "status": "partial",
+      "status": "witnessed",
       "evidence": [
         "DSAExperimentation/Domain/Mathematics",
         "DSAExperimentation.Tests/Domain/Mathematics"
@@ -648,6 +650,9 @@
         "DSAExperimentation.Tests/Domain/Mathematics/Relation/CardinalTests.cs",
         "DSAExperimentation.Tests/Domain/Mathematics/Relation/OrdinalTests.cs",
         "DSAExperimentation.Tests/Domain/Mathematics/Relation/ForcingTests.cs",
+        "DSAExperimentation.Tests/Domain/Mathematics/Relation/OrdinalWordTests.cs",
+        "DSAExperimentation.Tests/Domain/Mathematics/Relation/DiamondSequenceTests.cs",
+        "DSAExperimentation.Tests/Domain/Mathematics/Relation/KleeneNotationTests.cs",
         "DSAExperimentation.Tests/Domain/Mathematics/Topology/ConservativeNetworkTests.cs"
       ]
     },
@@ -691,7 +696,7 @@
     {
       "id": "theoretical_computer_science",
       "domain": "Formal sciences",
-      "status": "partial",
+      "status": "witnessed",
       "evidence": [
         "DSAExperimentation/Domain/Mathematics/Category/PushdownAutomaton.cs",
         "DSAExperimentation/Domain/Mathematics/Category/BuchiAutomaton.cs",
@@ -717,10 +722,17 @@
         "DSAExperimentation.Tests/Domain/Mathematics/Category/FormalLanguageFactsTests.cs",
         "DSAExperimentation.Tests/Domain/Mathematics/Category/RegularLanguageClosureTests.cs",
         "DSAExperimentation.Tests/Algorithms/Automata/LanguageEquivalenceTests.cs",
+        "DSAExperimentation.Tests/Domain/Mathematics/Category/WeightedTransducerTests.cs",
+        "DSAExperimentation.Tests/Domain/Mathematics/Category/PostCorrespondenceTests.cs",
         "DSAExperimentation.Tests/Domain/Mathematics/Category/ArithmeticalClassTests.cs",
         "DSAExperimentation.Tests/Domain/Mathematics/Category/TuringDegreeTests.cs",
         "DSAExperimentation.Tests/Domain/Mathematics/Category/OracleDecisionTreeTests.cs",
+        "DSAExperimentation.Tests/Domain/Mathematics/Relation/KleeneNotationTests.cs",
+        "DSAExperimentation.Tests/Domain/Mathematics/Category/InfiniteTimeMachineTests.cs",
+        "DSAExperimentation.Tests/Domain/Mathematics/Category/OrderedRingMachineTests.cs",
         "DSAExperimentation.Tests/Domain/Mathematics/Category/ComplexityBridgesTests.cs",
+        "DSAExperimentation.Tests/Domain/Mathematics/Category/RandomizedDeciderTests.cs",
+        "DSAExperimentation.Tests/Algorithms/Symbolic/WeightedSatisfiabilityTests.cs",
         "DSAExperimentation.Tests/Domain/Mathematics/Topology/Approximation/ApproximationTests.cs",
         "DSAExperimentation.Tests/Algorithms/Graphs/Cuts/KargerMinCutTests.cs",
         "DSAExperimentation.Tests/Domain/Mathematics/Category/QuantifierPrefixTests.cs",

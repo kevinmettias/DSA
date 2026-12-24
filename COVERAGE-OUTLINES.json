@@ -97,22 +97,28 @@
         {
           "id": "set_theory_and_infinite_combinatorics",
           "topic": "Non-well-founded sets, ordinals/cardinals, forcing and infinite combinatorics",
-          "status": "partial",
+          "status": "witnessed",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Relation/NonWellFoundedSets.cs",
             "DSAExperimentation/Domain/Mathematics/Relation/Cardinal.cs",
             "DSAExperimentation/Domain/Mathematics/Relation/Ordinal.cs",
-            "DSAExperimentation/Domain/Mathematics/Relation/Forcing.cs"
+            "DSAExperimentation/Domain/Mathematics/Relation/Forcing.cs",
+            "DSAExperimentation/Domain/Mathematics/Relation/OrdinalWord.cs",
+            "DSAExperimentation/Domain/Mathematics/Relation/DiamondSequence.cs",
+            "DSAExperimentation/Domain/Mathematics/Relation/KleeneNotation.cs"
           ],
           "symbol": "SetGraph",
           "tests": [
             "DSAExperimentation.Tests/Domain/Mathematics/Relation/NonWellFoundedSetsTests.cs",
             "DSAExperimentation.Tests/Domain/Mathematics/Relation/CardinalTests.cs",
             "DSAExperimentation.Tests/Domain/Mathematics/Relation/OrdinalTests.cs",
-            "DSAExperimentation.Tests/Domain/Mathematics/Relation/ForcingTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Relation/ForcingTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Relation/OrdinalWordTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Relation/DiamondSequenceTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Relation/KleeneNotationTests.cs"
           ],
           "testSymbol": "NonWellFoundedSetsTests",
-          "notes": "Bisimilarity of finite set graphs, finite Ramsey numbers and branches of finite trees. Stationary and club sets and diamond are absent."
+          "notes": "Bisimilarity of finite set graphs, finite Ramsey numbers and branches of finite trees. Club and stationary are decided for sets that a word with infinite repetitions describes. No sequence of guesses works on the natural numbers; diamond on an uncountable ordinal is out of reach."
         },
         {
           "id": "conservative_networks",
@@ -301,7 +307,7 @@
           "id": "automata_and_formal_languages",
           "topic": "Automata, pumping lemmas and formal-language closure",
           "status": "witnessed",
-          "notes": "Pushdown, Buechi, weighted and tree automata run on finite inputs, and LanguageEquivalence decides the equivalence of regular languages. The pumping lemmas are checked on given words. Transducers are absent.",
+          "notes": "Pushdown, Buechi, weighted and tree automata and weighted transducers run on finite inputs, and LanguageEquivalence decides the equivalence of regular languages. The pumping lemmas are checked on given words.",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Category/PushdownAutomaton.cs",
             "DSAExperimentation/Domain/Mathematics/Category/BuchiAutomaton.cs",
@@ -310,7 +316,9 @@
             "DSAExperimentation/Domain/Mathematics/Category/ChomskyClass.cs",
             "DSAExperimentation/Domain/Mathematics/Category/FormalLanguageFacts.cs",
             "DSAExperimentation/Domain/Mathematics/Category/RegularLanguageClosure.cs",
-            "DSAExperimentation/Algorithms/Automata/LanguageEquivalence.cs"
+            "DSAExperimentation/Algorithms/Automata/LanguageEquivalence.cs",
+            "DSAExperimentation/Domain/Mathematics/Category/WeightedTransducer.cs",
+            "DSAExperimentation/Domain/Mathematics/Category/PostCorrespondence.cs"
           ],
           "symbol": "PushdownAutomaton",
           "tests": [
@@ -321,43 +329,58 @@
             "DSAExperimentation.Tests/Domain/Mathematics/Category/ChomskyClassTests.cs",
             "DSAExperimentation.Tests/Domain/Mathematics/Category/FormalLanguageFactsTests.cs",
             "DSAExperimentation.Tests/Domain/Mathematics/Category/RegularLanguageClosureTests.cs",
-            "DSAExperimentation.Tests/Algorithms/Automata/LanguageEquivalenceTests.cs"
+            "DSAExperimentation.Tests/Algorithms/Automata/LanguageEquivalenceTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Category/WeightedTransducerTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Category/PostCorrespondenceTests.cs"
           ],
           "testSymbol": "PushdownAutomatonTests"
         },
         {
           "id": "computability_and_recursion_theory",
           "topic": "Kolmogorov complexity, hierarchy, degrees and Rice's theorem",
-          "status": "partial",
-          "notes": "Levels of quantifier prefixes, finite oracle trees and a finite description machine. Kleene's O, infinite-time machines and computation over the reals are absent.",
+          "status": "witnessed",
+          "notes": "Levels of quantifier prefixes, finite oracle trees and a finite description machine. Kleene's notations below the first epsilon number, infinite-time machines on a finite tape, machines over an ordered ring, and the halting problem as a tile problem.",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Category/ArithmeticalClass.cs",
             "DSAExperimentation/Domain/Mathematics/Category/TuringDegree.cs",
             "DSAExperimentation/Domain/Mathematics/Category/OracleDecisionTree.cs",
             "DSAExperimentation/Domain/Mathematics/Category/UndecidabilityTheorems.cs",
-            "DSAExperimentation/Domain/Mathematics/Category/KolmogorovComplexity.cs"
+            "DSAExperimentation/Domain/Mathematics/Category/KolmogorovComplexity.cs",
+            "DSAExperimentation/Domain/Mathematics/Relation/KleeneNotation.cs",
+            "DSAExperimentation/Domain/Mathematics/Category/InfiniteTimeMachine.cs",
+            "DSAExperimentation/Domain/Mathematics/Category/OrderedRingMachine.cs",
+            "DSAExperimentation/Domain/Mathematics/Category/PostCorrespondence.cs"
           ],
           "symbol": "ArithmeticalKind",
           "tests": [
             "DSAExperimentation.Tests/Domain/Mathematics/Category/ArithmeticalClassTests.cs",
             "DSAExperimentation.Tests/Domain/Mathematics/Category/TuringDegreeTests.cs",
-            "DSAExperimentation.Tests/Domain/Mathematics/Category/OracleDecisionTreeTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Category/OracleDecisionTreeTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Relation/KleeneNotationTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Category/InfiniteTimeMachineTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Category/OrderedRingMachineTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Category/PostCorrespondenceTests.cs"
           ],
           "testSymbol": "ArithmeticalClassTests"
         },
         {
           "id": "complexity_and_interactive_proofs",
           "topic": "Descriptive/circuit complexity and interactive proofs",
-          "status": "partial",
-          "notes": "An interactive proof for three-colouring and a parameterized vertex cover. BPP and RP occur only as names, and the W-hierarchy is absent.",
+          "status": "witnessed",
+          "notes": "An interactive proof for three-colouring and a parameterized vertex cover. The exact error of a randomized decider decides RP, coRP and BPP, and weighted satisfiability takes the first two levels of the W-hierarchy as circuits of weft 1 and 2.",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Category/ComplexityBridges.cs",
             "DSAExperimentation/Domain/Mathematics/Category/ComplexityLaws.cs",
-            "DSAExperimentation/Domain/Mathematics/Category/InteractiveProofs.cs"
+            "DSAExperimentation/Domain/Mathematics/Category/InteractiveProofs.cs",
+            "DSAExperimentation/Domain/Mathematics/Category/RandomizedDecider.cs",
+            "DSAExperimentation/Domain/Computing/Circuits/WeftCircuit.cs",
+            "DSAExperimentation/Algorithms/Symbolic/WeightedSatisfiability.cs"
           ],
           "symbol": "PolynomialKind",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Category/ComplexityBridgesTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Category/ComplexityBridgesTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Category/RandomizedDeciderTests.cs",
+            "DSAExperimentation.Tests/Algorithms/Symbolic/WeightedSatisfiabilityTests.cs"
           ],
           "testSymbol": "ComplexityBridgesTests"
         },
@@ -2756,13 +2779,16 @@
           "id": "parameterized_and_descriptive_complexity",
           "topic": "FPT vertex cover, W-hierarchy and Fagin descriptive complexity witnesses",
           "status": "witnessed",
-          "notes": "Bounded search-tree vertex cover and finite 3-colouring existential second-order witness; W[1] reductions and general model-theoretic capture are documented, not constructed.",
+          "notes": "A bounded search tree for vertex cover, and three-colouring as an existential second-order sentence on finite graphs. WeightedSatisfiability turns independent sets and dominating sets into circuits of weft 1 and 2. That these problems are complete for W[1] and W[2], and the capture theorems, are only text.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Category/ComplexityBridges.cs"
+            "DSAExperimentation/Domain/Mathematics/Category/ComplexityBridges.cs",
+            "DSAExperimentation/Algorithms/Symbolic/WeightedSatisfiability.cs",
+            "DSAExperimentation/Domain/Computing/Circuits/WeftCircuit.cs"
           ],
           "symbol": "PolynomialKind",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Category/ComplexityBridgesTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Category/ComplexityBridgesTests.cs",
+            "DSAExperimentation.Tests/Algorithms/Symbolic/WeightedSatisfiabilityTests.cs"
           ],
           "testSymbol": "ComplexityBridgesTests"
         },
@@ -2770,13 +2796,15 @@
           "id": "randomized_and_approximation_complexity",
           "topic": "Randomized complexity constructions, approximation ratios and hardness of approximation",
           "status": "witnessed",
-          "notes": "Deterministic-seeded randomized Karger contraction min-cut witnesses and approximation-ratio algorithms are implemented; PCP-based hardness and general randomized-complexity constructions remain deferred.",
+          "notes": "Karger contraction for minimum cuts, algorithms with approximation ratios, and RandomizedDecider, which gives the exact error of a decider, lowers it by repetition and finds coins that are right for all inputs of a size. Hardness of approximation is absent.",
           "evidence": [
-            "DSAExperimentation/Algorithms/Graphs/Cuts/KargerMinCut.cs"
+            "DSAExperimentation/Algorithms/Graphs/Cuts/KargerMinCut.cs",
+            "DSAExperimentation/Domain/Mathematics/Category/RandomizedDecider.cs"
           ],
           "symbol": "KargerMinCut",
           "tests": [
-            "DSAExperimentation.Tests/Algorithms/Graphs/Cuts/KargerMinCutTests.cs"
+            "DSAExperimentation.Tests/Algorithms/Graphs/Cuts/KargerMinCutTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Category/RandomizedDeciderTests.cs"
           ],
           "testSymbol": "KargerMinCutTests"
         },

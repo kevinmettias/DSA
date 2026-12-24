@@ -2407,8 +2407,17 @@
         {
           "id": "r182",
           "sourceText": "ordered logic adds the substructural exchange axis (a non-commutative monoidal category), separation logic is substructural over a heap monoid, and the fuzzy family (MVL/IFL/AFL) is U37.",
-          "status": "partial",
-          "notes": "LinearSequentCalculus has an ordered mode without exchange, and Lukasiewicz logic exists. Separation logic is absent."
+          "status": "witnessed",
+          "notes": "LinearSequentCalculus has an ordered mode without exchange. SeparationAlgebra decides separating conjunction, magic wand and the frame rule over any partial commutative monoid that is given as a finite table, so heaps are finite.",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Algebra/Monoids/SeparationAlgebra.cs",
+            "DSAExperimentation/Domain/Mathematics/Category/LinearSequentCalculus.cs"
+          ],
+          "symbol": "SeparationAlgebra",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Algebra/Monoids/SeparationAlgebraTests.cs"
+          ],
+          "testSymbol": "SeparationAlgebraTests"
         },
         {
           "id": "r183",
@@ -2585,8 +2594,20 @@
         {
           "id": "r194",
           "sourceText": "infinite combinatorics",
-          "status": "partial",
-          "notes": "A branch search in finite trees (TreeProperty) and small Ramsey numbers (RamseyFacts) exist. Stationary and club sets and diamond are absent."
+          "status": "witnessed",
+          "notes": "OrdinalWord decides closed, unbounded, club and stationary for the sets below countable and uncountable bounds that a word with infinite repetitions describes. Ramsey numbers and the tree property are finite searches.",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Relation/OrdinalWord.cs",
+            "DSAExperimentation/Domain/Mathematics/Relation/DiamondSequence.cs",
+            "DSAExperimentation/Domain/Mathematics/Relation/NonWellFoundedSets.cs"
+          ],
+          "symbol": "OrdinalWord",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Relation/OrdinalWordTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Relation/DiamondSequenceTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Relation/NonWellFoundedSetsTests.cs"
+          ],
+          "testSymbol": "OrdinalWordTests"
         },
         {
           "id": "r195",
@@ -2625,8 +2646,20 @@
         {
           "id": "r198",
           "sourceText": "infinite combinatorics — Ramsey's `κ → (λ)^μ`, the tree property, stationary/club sets, and diamond over U34's ordinals.",
-          "status": "partial",
-          "notes": "A branch search in finite trees (TreeProperty) and small Ramsey numbers (RamseyFacts) exist. Stationary and club sets and diamond are absent."
+          "status": "witnessed",
+          "notes": "OrdinalWord decides club and stationary for sets that a word with infinite repetitions describes. DiamondSequence shows only that no sequence of guesses works on the natural numbers: it is no diamond sequence on the first uncountable ordinal, whose existence the usual axioms leave open. Ramsey numbers and the tree property are finite searches.",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Relation/OrdinalWord.cs",
+            "DSAExperimentation/Domain/Mathematics/Relation/DiamondSequence.cs",
+            "DSAExperimentation/Domain/Mathematics/Relation/NonWellFoundedSets.cs"
+          ],
+          "symbol": "OrdinalWord",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Relation/OrdinalWordTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Relation/DiamondSequenceTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Relation/NonWellFoundedSetsTests.cs"
+          ],
+          "testSymbol": "OrdinalWordTests"
         }
       ],
       "derivedStatus": "partial"
@@ -2638,8 +2671,18 @@
         {
           "id": "r199",
           "sourceText": "inductive/coinductive types",
-          "status": "partial",
-          "notes": "Least and greatest fixed points of monotone maps on finite lattices exist (AscendingFixedPoint, DescendingFixedPoint). The dependent type checker has no inductive and no coinductive types."
+          "status": "covered",
+          "notes": "The dependent type checker takes any strictly positive signature and gives its inductive type with induction and its coinductive type with unfolding, with the rules by which both compute. Indexed families are absent.",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Category/FixedPointTypes.cs",
+            "DSAExperimentation/Domain/Mathematics/Category/DependentTypes.cs",
+            "DSAExperimentation/Domain/Mathematics/Category/DependentTypeChecker.FixedPoints.cs"
+          ],
+          "symbol": "InductiveType",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Category/FixedPointTypesTests.cs"
+          ],
+          "testSymbol": "FixedPointTypesTests"
         },
         {
           "id": "r200",
@@ -2692,8 +2735,18 @@
         {
           "id": "r204",
           "sourceText": "The genuine additions: inductive and coinductive types — an inductive type is a least fixed point (U9), a coinductive type a greatest fixed point (the bisimulation side), the type-theoretic reading of the induction/coinduction duality",
-          "status": "partial",
-          "notes": "Least and greatest fixed points of monotone maps on finite lattices exist (AscendingFixedPoint, DescendingFixedPoint). The dependent type checker has no inductive and no coinductive types."
+          "status": "covered",
+          "notes": "Any strictly positive signature has a least fixed point with induction and a greatest one with unfolding in the dependent type checker, and the rules of the two mirror each other. Indexed families are absent.",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Category/FixedPointTypes.cs",
+            "DSAExperimentation/Domain/Mathematics/Category/DependentTypes.cs",
+            "DSAExperimentation/Domain/Mathematics/Category/DependentTypeChecker.FixedPoints.cs"
+          ],
+          "symbol": "InductiveType",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Category/FixedPointTypesTests.cs"
+          ],
+          "testSymbol": "FixedPointTypesTests"
         },
         {
           "id": "r205",
@@ -2867,8 +2920,17 @@
         {
           "id": "r217",
           "sourceText": "Recursive ordinals and Kleene's O connect to U34.",
-          "status": "missing",
-          "notes": "CantorNormalForm gives ordinal notations. No notation in the sense of Kleene and no recursive ordinal exists."
+          "status": "witnessed",
+          "notes": "KleeneNotation has Kleene's notations with their order, made from Cantor normal forms for all ordinals below the first epsilon number. Whether something is a notation can only be refuted, so its searches take a bound.",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Relation/KleeneNotation.cs",
+            "DSAExperimentation/Domain/Mathematics/Relation/CantorNormalForm.cs"
+          ],
+          "symbol": "KleeneNotation",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Relation/KleeneNotationTests.cs"
+          ],
+          "testSymbol": "KleeneNotationTests"
         },
         {
           "id": "r218",
@@ -2887,8 +2949,19 @@
         {
           "id": "r219",
           "sourceText": "infinite-time and real/BSS computation are the transfinite/real variants.",
-          "status": "missing",
-          "notes": "There is no computation of infinite length and none over the real numbers."
+          "status": "witnessed",
+          "notes": "InfiniteTimeMachine runs a machine through all ordinals on a finite tape; the full machine has an infinite tape and can do much more. OrderedRingMachine is the machine of Blum, Shub and Smale with rational inputs, and gives the polynomial conditions on real inputs under which it halts within a number of steps.",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Category/InfiniteTimeMachine.cs",
+            "DSAExperimentation/Domain/Mathematics/Category/OrderedRingMachine.cs",
+            "DSAExperimentation/Domain/Mathematics/Algebra/Polynomials/RationalPolynomial.cs"
+          ],
+          "symbol": "InfiniteTimeMachine",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Category/InfiniteTimeMachineTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Category/OrderedRingMachineTests.cs"
+          ],
+          "testSymbol": "InfiniteTimeMachineTests"
         }
       ],
       "derivedStatus": "partial"
@@ -2994,8 +3067,22 @@
         {
           "id": "r227",
           "sourceText": "interactive proofs (IP = PSPACE), probabilistic classes (BPP, RP), and parameterized complexity (FPT, the W-hierarchy) — the game, probability, and parameter bridges.",
-          "status": "partial",
-          "notes": "An interactive proof for three-colouring and vertex cover by its parameter (FptVertexCover) exist. BPP and RP occur only as names, and the W-hierarchy is absent."
+          "status": "witnessed",
+          "notes": "RandomizedDecider gives the exact error of a decider, says which of RP, coRP and BPP it meets, and amplifies it. WeightedSatisfiability reduces independent sets to circuits of weft 1 and dominating sets to weft 2. The interactive proof is for three-colouring only, and IP = PSPACE is only text.",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Category/RandomizedDecider.cs",
+            "DSAExperimentation/Domain/Computing/Circuits/WeftCircuit.cs",
+            "DSAExperimentation/Algorithms/Symbolic/WeightedSatisfiability.cs",
+            "DSAExperimentation/Domain/Mathematics/Category/ComplexityBridges.cs",
+            "DSAExperimentation/Domain/Mathematics/Category/InteractiveProofs.cs"
+          ],
+          "symbol": "RandomizedDecider",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Category/RandomizedDeciderTests.cs",
+            "DSAExperimentation.Tests/Algorithms/Symbolic/WeightedSatisfiabilityTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Category/ComplexityBridgesTests.cs"
+          ],
+          "testSymbol": "RandomizedDeciderTests"
         }
       ],
       "derivedStatus": "partial"
@@ -4593,16 +4680,18 @@
         {
           "id": "r339",
           "sourceText": "weighted automata and transducers — semiring-weighted machines, a witness of U1's ISemiring",
-          "status": "witnessed",
-          "notes": "The weight of a word over any semiring; transducers are absent.",
+          "status": "covered",
+          "notes": "WeightedAutomaton weighs a word and WeightedTransducer a pair of words over any semiring, and transducers compose. Circles that read and write nothing and keep adding weight are refused.",
           "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Category/WeightedTransducer.cs",
             "DSAExperimentation/Domain/Mathematics/Category/WeightedAutomaton.cs"
           ],
-          "symbol": "WeightedAutomaton",
+          "symbol": "WeightedTransducer",
           "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Category/WeightedTransducerTests.cs",
             "DSAExperimentation.Tests/Domain/Mathematics/Category/WeightedAutomatonTests.cs"
           ],
-          "testSymbol": "WeightedAutomatonTests"
+          "testSymbol": "WeightedTransducerTests"
         },
         {
           "id": "r340",
@@ -4750,16 +4839,19 @@
         {
           "id": "r350",
           "sourceText": "decidability results — regular equivalence decidable, context-free equivalence undecidable, over U26's computability.",
-          "status": "partial",
-          "notes": "LanguageEquivalence decides the equivalence of regular languages. That the equivalence of context-free languages is undecidable is only text (FormalLanguageFacts.Decidability).",
+          "status": "witnessed",
+          "notes": "LanguageEquivalence decides the equivalence of regular languages. PostCorrespondence turns the halting of a machine into tiles and the tiles into a pushdown automaton that accepts every word unless the tiles can be matched, which is the reduction behind the undecidable half. It is checked on small machines and tiles.",
           "evidence": [
-            "DSAExperimentation/Algorithms/Automata/LanguageEquivalence.cs"
+            "DSAExperimentation/Domain/Mathematics/Category/PostCorrespondence.cs",
+            "DSAExperimentation/Algorithms/Automata/LanguageEquivalence.cs",
+            "DSAExperimentation/Domain/Mathematics/Category/PushdownAutomaton.cs"
           ],
-          "symbol": "LanguageEquivalence",
+          "symbol": "PostCorrespondence",
           "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Category/PostCorrespondenceTests.cs",
             "DSAExperimentation.Tests/Algorithms/Automata/LanguageEquivalenceTests.cs"
           ],
-          "testSymbol": "LanguageEquivalenceTests"
+          "testSymbol": "PostCorrespondenceTests"
         }
       ],
       "derivedStatus": "partial"
@@ -5289,8 +5381,22 @@
         {
           "id": "r7e",
           "sourceText": "chirality is an orientation fact — a molecule is chiral iff its point group contains no improper rotation — and topological chirality (Möbius molecules, knots, catenanes) is knot theory",
-          "status": "partial",
-          "notes": "IsChiral looks for an improper operation in any point group. A linking number other than 0 shows topological chirality only for two rings that are both directed. Knots and Moebius molecules are absent."
+          "status": "witnessed",
+          "notes": "IsChiral looks for an improper operation in any point group. JonesPolynomial shows the chirality of knots and catenanes in space when it differs from that of the mirror image, which is not always so. MobiusLadder shows that of Moebius molecules by Simon's number, for every ladder with an odd number of rungs.",
+          "evidence": [
+            "DSAExperimentation/Domain/Mathematics/Topology/JonesPolynomial.cs",
+            "DSAExperimentation/Domain/Mathematics/Topology/MobiusLadder.cs",
+            "DSAExperimentation/Domain/Mathematics/Topology/SpaceCurves.cs",
+            "DSAExperimentation/Domain/Science/Chemistry/MathematicalChemistry.cs"
+          ],
+          "symbol": "JonesPolynomial",
+          "tests": [
+            "DSAExperimentation.Tests/Domain/Mathematics/Topology/JonesPolynomialTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Topology/MobiusLadderTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Topology/SpaceCurvesTests.cs",
+            "DSAExperimentation.Tests/Domain/Science/Chemistry/MathematicalChemistryTests.cs"
+          ],
+          "testSymbol": "JonesPolynomialTests"
         },
         {
           "id": "r7f",
