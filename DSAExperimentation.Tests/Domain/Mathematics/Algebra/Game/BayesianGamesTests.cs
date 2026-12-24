@@ -132,4 +132,67 @@ public sealed class BayesianGamesTests
                 Enumerable.Range(0, actionsOne).Select(actionOne =>
                     Enumerable.Range(0, actionsTwo).Select(actionTwo =>
                         payoff(typeOne, typeTwo, actionOne, actionTwo)).ToArray()).ToArray()).ToArray())];
+
+    // A sealed bid of 0, 1 or 2 for something worth 0, 1 or 2 to each bidder, all as likely; the higher bid wins and pays itself,
+    // and a tie is broken by lot. For every equilibrium the truth is one of the revealing game and gives the same. The plans in
+    // which everyone bids the whole worth are none, and there a bidder would rather name a lower one.
+    [Fact]
+    public void Revealing_AnEquilibrium_MakesTheTruthOne()
+    {
+        const int Types = 3;
+        double[] even = [1.0 / 3, 1.0 / 3, 1.0 / 3];
+        int[] truth = [0, 1, 2];
+        var auction = new BayesianGame(
+            even,
+            even,
+            Tables((one, _, bid, other) => bid > other ? one - bid : bid == other ? (one - bid) / 2.0 : 0),
+            Tables((_, two, other, bid) => bid > other ? two - bid : bid == other ? (two - bid) / 2.0 : 0));
+        var equilibria = auction.PureEquilibria();
+
+        Assert.NotEmpty(equilibria);
+        Assert.All(equilibria, plans =>
+        {
+            var revealing = auction.Revealing(plans.PlayerOne, plans.PlayerTwo);
+
+            Assert.True(revealing.IsPureEquilibrium(truth, truth));
+            Assert.Equal(auction.ExpectedPayoffs(plans.PlayerOne, plans.PlayerTwo), revealing.ExpectedPayoffs(truth, truth));
+        });
+        Assert.False(auction.IsPureEquilibrium(truth, truth));
+        Assert.False(auction.Revealing(truth, truth).IsPureEquilibrium(truth, truth));
+
+        static double[][][][] Tables(Func<int, int, int, int, double> payoff) =>
+        [
+            .. Enumerable.Range(0, Types).Select(one => Enumerable.Range(0, Types).Select(two => Enumerable.Range(0, Types)
+                .Select(first => Enumerable.Range(0, Types).Select(second => payoff(one, two, first, second)).ToArray()).ToArray()).ToArray()),
+        ];
+    }
+
+    [Fact]
+    public void Revealing_InRandomGames_MakesTheTruthAnEquilibriumForEveryEquilibrium()
+    {
+        var random = new Random(20261224);
+        var found = 0;
+
+        for (var round = 0; round < 60; round++)
+        {
+            var game = new BayesianGame([0.3, 0.7], [0.6, 0.4], Payoffs(), Payoffs());
+
+            foreach (var (one, two) in game.PureEquilibria())
+            {
+                var revealing = game.Revealing(one, two);
+                found++;
+
+                Assert.True(revealing.IsPureEquilibrium([0, 1], [0, 1]));
+                Assert.Equal(game.ExpectedPayoffs(one, two), revealing.ExpectedPayoffs([0, 1], [0, 1]));
+            }
+        }
+
+        Assert.True(found > 20);
+
+        double[][][][] Payoffs() =>
+        [
+            .. Enumerable.Range(0, 2).Select(_ => Enumerable.Range(0, 2).Select(_ => Enumerable.Range(0, 3)
+                .Select(_ => Enumerable.Range(0, 3).Select(_ => (double)random.Next(10)).ToArray()).ToArray()).ToArray()),
+        ];
+    }
 }

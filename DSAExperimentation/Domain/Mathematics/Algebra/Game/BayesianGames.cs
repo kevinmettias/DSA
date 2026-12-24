@@ -64,6 +64,41 @@ public sealed class BayesianGame(
         return true;
     }
 
+    // Whatever two players reach by their plans, they also reach by telling a mediator their types and letting it act for them by
+    // the same plans. A lie then has the same effect as acting like another type, and at an equilibrium that does not pay. So
+    // whoever designs the rules loses nothing by asking for the types and making the truth the best answer (Myerson 1979).
+    /// <summary>The game in which each player only names a type, and the plans then choose the actions.</summary>
+    /// <param name="playerOneStrategy">The action that the plan of player one chooses for each type.</param>
+    /// <param name="playerTwoStrategy">The action that the plan of player two chooses for each type.</param>
+    /// <returns>A game whose actions are the types. Naming the own type gives everyone what the plans gave.</returns>
+    public BayesianGame Revealing(int[] playerOneStrategy, int[] playerTwoStrategy)
+    {
+        ArgumentNullException.ThrowIfNull(playerOneStrategy);
+        ArgumentNullException.ThrowIfNull(playerTwoStrategy);
+
+        return new(playerOnePriors, playerTwoPriors, Through(playerOnePayoffs), Through(playerTwoPayoffs));
+
+        double[][][][] Through(double[][][][] payoffs) =>
+        [
+            .. payoffs.Select(row => row.Select(table =>
+                playerOneStrategy.Select(one => playerTwoStrategy.Select(two => table[one][two]).ToArray()).ToArray()).ToArray()),
+        ];
+    }
+
+    /// <summary>What the players expect before their types are drawn.</summary>
+    /// <param name="playerOneStrategy">The action chosen for each of player one's types.</param>
+    /// <param name="playerTwoStrategy">The action chosen for each of player two's types.</param>
+    /// <returns>The mean payoff of each player.</returns>
+    public (double PlayerOne, double PlayerTwo) ExpectedPayoffs(int[] playerOneStrategy, int[] playerTwoStrategy)
+    {
+        ArgumentNullException.ThrowIfNull(playerOneStrategy);
+        ArgumentNullException.ThrowIfNull(playerTwoStrategy);
+
+        return (
+            playerOneStrategy.Select((action, type) => playerOnePriors[type] * ExpectedPayoffOne(action, playerTwoStrategy, type)).Sum(),
+            playerTwoStrategy.Select((action, type) => playerTwoPriors[type] * ExpectedPayoffTwo(playerOneStrategy, action, type)).Sum());
+    }
+
     /// <summary>Lists the equilibria in which no player mixes.</summary>
     /// <returns>For each, the action of each type of player one and of player two.</returns>
     public IReadOnlyList<(int[] PlayerOne, int[] PlayerTwo)> PureEquilibria() =>

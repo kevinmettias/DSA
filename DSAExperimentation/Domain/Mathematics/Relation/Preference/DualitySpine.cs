@@ -57,12 +57,10 @@ public static class DualitySpine
     }
 
     /// <summary>The support function max_{x∈S} x·d of a finite set, which is that of its convex hull.</summary>
-    /// <param name="points">The points of the set.</param>
-    /// <param name="directionX">The direction's x component.</param>
-    /// <param name="directionY">The direction's y component.</param>
+    /// <param name="points">The points of the set, each as a list of coordinates.</param>
+    /// <param name="direction">The direction, with as many coordinates.</param>
     /// <returns>The support value.</returns>
-    public static double SupportFunction(
-        IReadOnlyList<(double X, double Y)> points, double directionX, double directionY)
+    public static double SupportFunction(IReadOnlyList<double[]> points, IReadOnlyList<double> direction)
     {
         ArgumentNullException.ThrowIfNull(points);
 
@@ -71,7 +69,7 @@ public static class DualitySpine
             throw new ArgumentException("At least one point is required.", nameof(points));
         }
 
-        return points.Max(point => (point.X * directionX) + (point.Y * directionY));
+        return points.Max(point => Dot(direction, point));
     }
 
     private static double Conjugate(Func<double, double> function, double slope, IReadOnlyList<double> grid)

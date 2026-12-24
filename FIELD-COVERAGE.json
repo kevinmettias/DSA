@@ -409,8 +409,8 @@
     },
     {
       "source": "Probability theory — concentration inequalities, limit theorems, and Bayes' rule",
-      "status": "partial",
-      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 7 requirements — 2 covered, 4 witnessed, 0 partial, 0 missing, 0 deferred, 1 context, 0 out of scope. Open: r263, r264, r267, r268.",
+      "status": "implemented",
+      "notes": "All 7 worklist requirements are closed (6 covered, 1 context, 0 out of scope).",
       "evidence": [
         "DSAExperimentation/Domain/Mathematics/Measure/Concentration.cs"
       ],
@@ -422,8 +422,8 @@
     },
     {
       "source": "Mathematical statistics — the Cramér–Rao bound, hypothesis testing, sufficient statistics, and least squares",
-      "status": "partial",
-      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 9 requirements — 4 covered, 4 witnessed, 0 partial, 0 missing, 0 deferred, 1 context, 0 out of scope. Open: r269, r270, r274, r275.",
+      "status": "implemented",
+      "notes": "All 9 worklist requirements are closed (8 covered, 1 context, 0 out of scope).",
       "evidence": [
         "DSAExperimentation/Domain/Mathematics/Measure/SampleLikelihood.cs"
       ],
@@ -436,7 +436,7 @@
     {
       "source": "Microeconomics — Arrow's theorem, mechanism design, the welfare theorems, and revealed preference",
       "status": "partial",
-      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 9 requirements — 3 covered, 5 witnessed, 0 partial, 0 missing, 0 deferred, 1 context, 0 out of scope. Open: r278, r280, r283, r284, r285.",
+      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 9 requirements — 6 covered, 2 witnessed, 0 partial, 0 missing, 0 deferred, 1 context, 0 out of scope. Open: r278, r283.",
       "evidence": [
         "DSAExperimentation/Domain/Mathematics/Relation/Preference/SingleParameterMechanism.cs"
       ],
@@ -448,8 +448,8 @@
     },
     {
       "source": "Macroeconomics — the Solow model, OLG, the multiplier, and macro DP",
-      "status": "partial",
-      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 11 requirements — 7 covered, 2 witnessed, 0 partial, 0 missing, 0 deferred, 2 context, 0 out of scope. Open: r288, r293.",
+      "status": "implemented",
+      "notes": "All 11 worklist requirements are closed (9 covered, 2 context, 0 out of scope).",
       "evidence": [
         "DSAExperimentation/Domain/Mathematics/Relation/Preference/SolowModel.cs"
       ],
@@ -487,8 +487,8 @@
     },
     {
       "source": "Decision theory — the vNM theorem, maximin/minimax regret, and prospect theory",
-      "status": "partial",
-      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 7 requirements — 3 covered, 3 witnessed, 0 partial, 0 missing, 0 deferred, 1 context, 0 out of scope. Open: r316, r320, r322.",
+      "status": "implemented",
+      "notes": "All 7 worklist requirements are closed (6 covered, 1 context, 0 out of scope).",
       "evidence": [
         "DSAExperimentation/Domain/Mathematics/Measure/UncertaintyDecision.cs"
       ],
@@ -578,8 +578,8 @@
     },
     {
       "source": "Mathematical economics — the fixed-point and duality spines",
-      "status": "partial",
-      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 8 requirements — 2 covered, 3 witnessed, 0 partial, 0 missing, 0 deferred, 3 context, 0 out of scope. Open: r3, r4, r5c.",
+      "status": "implemented",
+      "notes": "All 8 worklist requirements are closed (5 covered, 3 context, 0 out of scope).",
       "evidence": [
         "DSAExperimentation/Domain/Mathematics/Relation/Preference/EnvelopeTheorem.cs"
       ],
@@ -591,8 +591,8 @@
     },
     {
       "source": "Mathematical statistics — the exponential-family and Fisher-metric spines",
-      "status": "partial",
-      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 8 requirements — 2 covered, 3 witnessed, 0 partial, 0 missing, 0 deferred, 3 context, 0 out of scope. Open: r4, r5a, r5c.",
+      "status": "implemented",
+      "notes": "All 8 worklist requirements are closed (5 covered, 3 context, 0 out of scope).",
       "evidence": [
         "DSAExperimentation/Domain/Mathematics/Measure/ExponentialFamily.cs"
       ],

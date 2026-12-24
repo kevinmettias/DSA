@@ -5,39 +5,25 @@ namespace DSAExperimentation.Tests.Domain.Mathematics.Measure;
 public sealed class AllaisParadoxTests
 {
     [Fact]
-    public void AllaisParadox_ExcludesBothPreferences()
+    public void Choices_TogetherHaveNoUtility_ThoughEachAloneHasOne()
     {
-        Assert.True(AllaisParadox.PrefersCertaintyAboveGamble(1.0, 1.05));
-        Assert.False(AllaisParadox.PrefersTenPercentFiveMillion(1.0, 1.05));
-        Assert.True(AllaisParadox.PrefersTenPercentFiveMillion(1.0, 1.2));
-        Assert.False(AllaisParadox.PrefersCertaintyAboveGamble(1.0, 1.2));
+        Assert.Null(RevealedExpectation.Utilities(AllaisParadox.Choices));
+        Assert.All(AllaisParadox.Choices, choice => Assert.NotNull(RevealedExpectation.Utilities([choice])));
+        Assert.NotNull(RevealedExpectation.Utilities([AllaisParadox.Choices[0], Reversed(AllaisParadox.Choices[1])]));
 
-        foreach (var ratio in new[] { 0.5, 1.05, 1.1, 1.2, 2.0 })
-        {
-            Assert.False(
-                AllaisParadox.PrefersCertaintyAboveGamble(1.0, ratio)
-                && AllaisParadox.PrefersTenPercentFiveMillion(1.0, ratio));
-        }
+        static (double[] Taken, double[] Left) Reversed((double[] Taken, double[] Left) choice) => (choice.Left, choice.Taken);
     }
 
-    // The expected utilities of the four lotteries written out in percent, for utilities that need not start at zero.
-    [Fact]
-    public void Preferences_AreThoseOfTheFourLotteries()
+    // With the chances distorted as in prospect theory, and utility that rises slowly, one chooser makes both choices.
+    [Theory]
+    [InlineData(0.61, true)]
+    [InlineData(1.0, false)]
+    public void Choices_AreMadeByAChooserWhoDistortsChances(double distortion, bool expected)
     {
-        for (var nothing = -3; nothing <= 3; nothing++)
-        {
-            for (var one = -3; one <= 3; one++)
-            {
-                for (var five = -3; five <= 3; five++)
-                {
-                    var certain = AllaisParadox.PrefersCertaintyAboveGamble(one, five, nothing);
-                    var gamble = AllaisParadox.PrefersTenPercentFiveMillion(one, five, nothing);
+        var chooser = new ProspectPreference(0.2, 1.0, distortion, distortion);
 
-                    Assert.Equal(100 * one > (10 * five) + (89 * one) + nothing, certain);
-                    Assert.Equal((10 * five) + (90 * nothing) > (11 * one) + (89 * nothing), gamble);
-                    Assert.False(certain && gamble);
-                }
-            }
-        }
+        Assert.Equal(expected, AllaisParadox.Choices.All(choice => Worth(choice.Taken) > Worth(choice.Left)));
+
+        double Worth(double[] chances) => chooser.Evaluate([.. AllaisParadox.Outcomes.Zip(chances)]);
     }
 }

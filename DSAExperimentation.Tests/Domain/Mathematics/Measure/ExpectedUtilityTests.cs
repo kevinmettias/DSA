@@ -59,4 +59,53 @@ public sealed class ExpectedUtilityTests
         static Rational Worth(IReadOnlyList<Rational> lottery) =>
             ExpectedUtility.Value(Utilities, lottery) + (lottery.Contains(Rational.One) ? 4 : 0);
     }
+
+    // The utilities are hidden behind the preference. What is found is the same up to where 0 and 1 are put, so it ranks every
+    // two lotteries alike.
+    [Fact]
+    public void UtilitiesOf_APreferenceWithHiddenUtilities_FindsThem()
+    {
+        var random = new Random(20261224);
+
+        for (var round = 0; round < 100; round++)
+        {
+            Rational[] hidden = [.. Enumerable.Range(0, 3).Select(_ => new Rational(random.Next(-20, 21), random.Next(1, 5)))];
+            var (least, most) = (hidden.Min(), hidden.Max());
+
+            var found = ExpectedUtility.UtilitiesOf(Prefers, 3, 100_000);
+
+            Assert.Equal(hidden.Select(utility => least == most ? 0 : (utility - least) / (most - least)), found);
+            Assert.All(Lotteries.Zip(Lotteries.Skip(1)), pair => Assert.Equal(
+                Prefers(pair.First, pair.Second),
+                ExpectedUtility.Value(found, pair.First) >= ExpectedUtility.Value(found, pair.Second)));
+
+            bool Prefers(IReadOnlyList<Rational> first, IReadOnlyList<Rational> second) =>
+                ExpectedUtility.Value(hidden, first) >= ExpectedUtility.Value(hidden, second);
+        }
+    }
+
+    // Someone who looks only at the worst that can happen finds no gamble on it as good as the middle outcome: continuity fails.
+    [Fact]
+    public void UtilitiesOf_APreferenceForTheBestWorstCase_DoNotExist()
+    {
+        Assert.Throws<ArgumentException>(() => ExpectedUtility.UtilitiesOf((first, second) => Worst(first) >= Worst(second), 3, 1000));
+
+        static int Worst(IReadOnlyList<Rational> lottery) => lottery.Index().First(outcome => outcome.Item.Sign > 0).Index;
+    }
+
+    // The bonus for certainty again. The utilities that the gambles give do not rank the other lotteries, so there are none.
+    [Fact]
+    public void UtilitiesOf_APreferenceThatIsNotIndependent_DoNotRankAllLotteries()
+    {
+        var found = ExpectedUtility.UtilitiesOf(Prefers, 3, 1000);
+
+        Assert.Contains(
+            Lotteries.SelectMany(first => Lotteries.Select(second => (first, second))),
+            pair => Prefers(pair.first, pair.second) != (ExpectedUtility.Value(found, pair.first) >= ExpectedUtility.Value(found, pair.second)));
+
+        static bool Prefers(IReadOnlyList<Rational> first, IReadOnlyList<Rational> second) => Worth(first) >= Worth(second);
+
+        static Rational Worth(IReadOnlyList<Rational> lottery) =>
+            ExpectedUtility.Value(Utilities, lottery) + (lottery.Contains(Rational.One) ? 2 : 0);
+    }
 }

@@ -486,35 +486,43 @@
         {
           "id": "probability_and_concentration",
           "topic": "Probability laws and concentration inequalities",
-          "status": "witnessed",
-          "notes": "Markov's, Chebyshev's, Hoeffding's and Chernoff's bounds are compared with exact binomial tails. Bayes' rule handles two hypotheses, and the limit theorems are shown on examples.",
+          "status": "covered",
+          "notes": "Markov's, Chebyshev's, Hoeffding's and Chernoff's bounds are compared with exact tails, Bayes' rule updates any list of hypotheses, and the laws of large numbers and of the normal limit are held to their bounds for any law on the whole numbers.",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Measure/Concentration.cs",
             "DSAExperimentation/Domain/Mathematics/Measure/LimitTheorems.cs",
-            "DSAExperimentation/Domain/Mathematics/Measure/DistributionSamplers.cs"
+            "DSAExperimentation/Domain/Mathematics/Measure/DistributionSamplers.cs",
+            "DSAExperimentation/Domain/Mathematics/Measure/BayesRule.cs"
           ],
           "symbol": "Concentration",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Measure/ConcentrationTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Measure/ConcentrationTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Measure/BayesRuleTests.cs"
           ],
           "testSymbol": "ConcentrationTests"
         },
         {
           "id": "estimation_and_hypothesis_testing",
           "topic": "Cramer-Rao, sufficiency, testing and least squares",
-          "status": "witnessed",
-          "notes": "The Neyman-Pearson test between two simple hypotheses and the information bound of the Bernoulli family; other tests and families are absent.",
+          "status": "covered",
+          "notes": "The most powerful test between two finite laws, the information bound for any finite family, the improvement of an estimate by a sufficient statistic, and the best linear unbiased estimates of a linear model with any covariance.",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Measure/NeymanPearson.cs",
             "DSAExperimentation/Domain/Mathematics/Measure/LeastSquares.cs",
             "DSAExperimentation/Domain/Mathematics/Measure/SampleLikelihood.cs",
             "DSAExperimentation/Domain/Mathematics/Measure/AdmissibleDecisionRules.cs",
-            "DSAExperimentation/Domain/Mathematics/Measure/CramerRao.cs"
+            "DSAExperimentation/Domain/Mathematics/Measure/CramerRao.cs",
+            "DSAExperimentation/Domain/Mathematics/Measure/RandomizedTest.cs",
+            "DSAExperimentation/Domain/Mathematics/Measure/RaoBlackwell.cs",
+            "DSAExperimentation/Domain/Mathematics/Measure/GaussMarkov.cs"
           ],
           "symbol": "NeymanPearson",
           "tests": [
             "DSAExperimentation.Tests/Domain/Mathematics/Measure/NeymanPearsonTests.cs",
-            "DSAExperimentation.Tests/Domain/Mathematics/Measure/LeastSquaresTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Measure/LeastSquaresTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Measure/RaoBlackwellTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Measure/GaussMarkovTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Measure/CramerRaoTests.cs"
           ],
           "testSymbol": "NeymanPearsonTests"
         },
@@ -1697,8 +1705,8 @@
         {
           "id": "macroeconomic_models",
           "topic": "Solow, OLG, multiplier and macro DP",
-          "status": "witnessed",
-          "notes": "Solow growth, the multiplier and Bellman iteration in general form; overlapping generations for one utility only.",
+          "status": "covered",
+          "notes": "Solow growth, the multiplier and Bellman iteration in general form, and overlapping generations with any constant relative risk aversion: the path of capital, its steady state and whether it is inefficient.",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Relation/Preference/SolowModel.cs",
             "DSAExperimentation/Domain/Mathematics/Relation/Preference/KeynesianMultiplier.cs",
@@ -1835,7 +1843,7 @@
           "id": "bayesian_and_incomplete_information_games",
           "topic": "Bayesian and incomplete-information games",
           "status": "covered",
-          "notes": "All pure equilibria of a finite game with types, and its normal form, whose equilibria include the mixed ones.",
+          "notes": "All pure equilibria of a finite game with types, its normal form, whose equilibria include the mixed ones, and the direct mechanism in which telling the truth is an equilibrium.",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Algebra/Game/BayesianGames.cs"
           ],
@@ -1869,14 +1877,16 @@
         {
           "id": "expected_utility_and_vnm",
           "topic": "Expected utility and von Neumann-Morgenstern axioms",
-          "status": "witnessed",
-          "notes": "Expected utility of finite lotteries, and the independence axiom checked over given lotteries. The representation theorem is not shown.",
+          "status": "covered",
+          "notes": "Expected utility, the independence axiom checked over given lotteries, and the utilities behind a preference found from it by asking which gambles are as good as each outcome. RevealedExpectation decides whether any utilities explain a list of choices.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Measure/ExpectedUtility.cs"
+            "DSAExperimentation/Domain/Mathematics/Measure/ExpectedUtility.cs",
+            "DSAExperimentation/Domain/Mathematics/Measure/RevealedExpectation.cs"
           ],
           "symbol": "ExpectedUtility",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Measure/ExpectedUtilityTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Measure/ExpectedUtilityTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Measure/RevealedExpectationTests.cs"
           ],
           "testSymbol": "ExpectedUtilityTests"
         },
@@ -1897,22 +1907,24 @@
         {
           "id": "prospect_ambiguity_and_behavioural_decision",
           "topic": "Prospect theory, Allais/Ellsberg and behavioural decision",
-          "status": "witnessed",
-          "notes": "ProspectPreference values any gamble with the value function and probability weighting of prospect theory. The Allais and Ellsberg choices are single cases.",
+          "status": "covered",
+          "notes": "ProspectPreference values any gamble with the value function and the weights of prospect theory. RevealedExpectation decides whether any utilities or any chances explain a list of choices: none explain those of Allais and of Ellsberg, which a chooser who distorts chances, or who expects the worst urn, does make.",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Measure/AllaisParadox.cs",
             "DSAExperimentation/Domain/Mathematics/Measure/EllsbergParadox.cs",
             "DSAExperimentation/Domain/Mathematics/Measure/ExpectedUtility.cs",
-            "DSAExperimentation/Domain/Mathematics/Measure/ProspectPreference.cs"
+            "DSAExperimentation/Domain/Mathematics/Measure/ProspectPreference.cs",
+            "DSAExperimentation/Domain/Mathematics/Measure/RevealedExpectation.cs"
           ],
-          "symbol": "AllaisParadox",
+          "symbol": "ProspectPreference",
           "tests": [
             "DSAExperimentation.Tests/Domain/Mathematics/Measure/AllaisParadoxTests.cs",
             "DSAExperimentation.Tests/Domain/Mathematics/Measure/EllsbergParadoxTests.cs",
             "DSAExperimentation.Tests/Domain/Mathematics/Measure/ExpectedUtilityTests.cs",
-            "DSAExperimentation.Tests/Domain/Mathematics/Measure/ProspectPreferenceTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Measure/ProspectPreferenceTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Measure/RevealedExpectationTests.cs"
           ],
-          "testSymbol": "AllaisParadoxTests"
+          "testSymbol": "ProspectPreferenceTests"
         },
         {
           "id": "multiattribute_and_normative_decision",

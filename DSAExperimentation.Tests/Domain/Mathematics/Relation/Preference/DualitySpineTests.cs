@@ -55,10 +55,13 @@ public sealed class DualitySpineTests
     [Fact]
     public void SupportFunction_IsTheFarthestPointInADirection()
     {
-        (double X, double Y)[] triangle = [(0, 0), (3, 0), (0, 2)];
+        double[][] triangle = [[0, 0], [3, 0], [0, 2]];
+        double[][] cross = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]];
 
-        Assert.Equal(3.0, DualitySpine.SupportFunction(triangle, 1, 1), 12);
-        Assert.Equal(4.0, DualitySpine.SupportFunction(triangle, 1, 2), 12);
-        Assert.Equal(0.0, DualitySpine.SupportFunction(triangle, -1, -1), 12);
+        Assert.Equal(3.0, DualitySpine.SupportFunction(triangle, [1, 1]));
+        Assert.Equal(4.0, DualitySpine.SupportFunction(triangle, [1, 2]));
+        Assert.Equal(0.0, DualitySpine.SupportFunction(triangle, [-1, -1]));
+        Assert.Equal(7.0, DualitySpine.SupportFunction(cross, [2, -7, 3]));
+        Assert.Throws<ArgumentException>(() => DualitySpine.SupportFunction(triangle, [1, 2, 3]));
     }
 }

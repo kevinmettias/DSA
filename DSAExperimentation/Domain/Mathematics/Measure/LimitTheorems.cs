@@ -7,6 +7,9 @@ public static class LimitTheorems
 {
     private const double CountTolerance = 1e-9;
 
+    // Shevtsova, 2011: the smallest factor proved so far for which the bound holds for every law.
+    private const double BerryEsseenFactor = 0.4748;
+
     /// <summary>The standard error of a Bernoulli sample mean: sqrt(p(1−p)/n).</summary>
     /// <param name="probability">The success probability in [0, 1].</param>
     /// <param name="samples">The sample count.</param>
@@ -101,9 +104,32 @@ public static class LimitTheorems
     public static double DeviationProbability(double probability, int samples, double margin)
     {
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(margin);
-        return BinomialProbabilities(probability, samples)
-            .Where((_, successes) => Math.Abs(successes - (samples * probability)) >= (samples * margin) - CountTolerance)
-            .Sum();
+        return Outside(BinomialProbabilities(probability, samples), samples * probability, samples * margin);
+    }
+
+    /// <summary>The chance that the mean of independent draws misses its expectation by at least a margin.</summary>
+    /// <param name="law">The chances of the values 0, 1, 2, … of one draw.</param>
+    /// <param name="samples">The number of draws.</param>
+    /// <param name="margin">The positive margin.</param>
+    /// <returns>The exact chance.</returns>
+    public static double DeviationProbability(IReadOnlyList<double> law, int samples, double margin)
+    {
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(margin);
+        return Outside(SumProbabilities(law, samples), samples * MomentsOf(law).Mean, samples * margin);
+    }
+
+    // The variance of the mean of n draws is σ²/n, and a miss by the margin adds at least its square to it. The bound goes to zero
+    // for every law, which is the law of large numbers.
+    /// <summary>Chebyshev's bound on the chance that the mean of independent draws misses its expectation by a margin.</summary>
+    /// <param name="law">The chances of the values 0, 1, 2, … of one draw.</param>
+    /// <param name="samples">The number of draws.</param>
+    /// <param name="margin">The positive margin.</param>
+    /// <returns>The variance of the mean over the square of the margin.</returns>
+    public static double ChebyshevBound(IReadOnlyList<double> law, int samples, double margin)
+    {
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(margin);
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(samples);
+        return MomentsOf(law).Variance / (samples * margin * margin);
     }
 
     /// <summary>
@@ -113,22 +139,98 @@ public static class LimitTheorems
     /// <param name="probability">The success probability, strictly between zero and one.</param>
     /// <param name="samples">The number of trials.</param>
     /// <returns>The supremum of |P(Z ≤ x) − Φ(x)|.</returns>
-    public static double DistanceToNormal(double probability, int samples)
-    {
-        var scale = Math.Sqrt(samples * probability * (1.0 - probability));
-        var (greatest, below) = (0.0, 0.0);
-        var successes = 0;
+    public static double DistanceToNormal(double probability, int samples) => DistanceToNormal(
+        BinomialProbabilities(probability, samples), samples * probability, samples * probability * (1.0 - probability));
 
-        // The distribution only jumps at whole counts, so the supremum is on one side of a jump.
-        foreach (var mass in BinomialProbabilities(probability, samples))
+    /// <summary>The greatest gap between the distribution of a standardized sum of independent draws and the standard normal law.</summary>
+    /// <param name="law">The chances of the values 0, 1, 2, … of one draw, more than one of them above zero.</param>
+    /// <param name="samples">The number of draws.</param>
+    /// <returns>The supremum of |P(Z ≤ x) − Φ(x)|.</returns>
+    public static double DistanceToNormal(IReadOnlyList<double> law, int samples)
+    {
+        var (mean, variance, _) = MomentsThatVary(law);
+        return DistanceToNormal(SumProbabilities(law, samples), samples * mean, samples * variance);
+    }
+
+    // The bound goes to zero for every law, which is the central limit theorem, and says how fast.
+    /// <summary>The bound of Berry and Esseen on the gap between a standardized sum of independent draws and the normal law.</summary>
+    /// <param name="law">The chances of the values 0, 1, 2, … of one draw, more than one of them above zero.</param>
+    /// <param name="samples">The number of draws.</param>
+    /// <returns>0.4748·ρ/(σ³√n), where ρ is the mean of |X − E X|³.</returns>
+    public static double BerryEsseenBound(IReadOnlyList<double> law, int samples)
+    {
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(samples);
+        var (_, variance, third) = MomentsThatVary(law);
+        return BerryEsseenFactor * third / (variance * Math.Sqrt(variance * samples));
+    }
+
+    private static double DistanceToNormal(double[] masses, double mean, double variance)
+    {
+        var (greatest, below) = (0.0, 0.0);
+
+        // The distribution only jumps at whole numbers, so the supremum is on one side of a jump.
+        for (var value = 0; value < masses.Length; value++)
         {
-            var normal = BlackScholes.NormalCdf((successes - (samples * probability)) / scale);
-            greatest = Math.Max(greatest, Math.Max(Math.Abs(below - normal), Math.Abs(below + mass - normal)));
-            below += mass;
-            successes++;
+            var normal = BlackScholes.NormalCdf((value - mean) / Math.Sqrt(variance));
+            greatest = Math.Max(greatest, Math.Max(Math.Abs(below - normal), Math.Abs(below + masses[value] - normal)));
+            below += masses[value];
         }
 
         return greatest;
+    }
+
+    private static double Outside(double[] masses, double mean, double margin) =>
+        masses.Where((_, value) => Math.Abs(value - mean) >= margin - CountTolerance).Sum();
+
+    private static (double Mean, double Variance, double Third) MomentsThatVary(IReadOnlyList<double> law)
+    {
+        var moments = MomentsOf(law);
+
+        return moments.Variance > 0 ? moments : throw new ArgumentException("A draw that is always the same has no normal limit.", nameof(law));
+    }
+
+    private static (double Mean, double Variance, double Third) MomentsOf(IReadOnlyList<double> law)
+    {
+        FiniteLaw.Require(law, nameof(law));
+        var mean = law.Select((chance, value) => chance * value).Sum();
+        double Moment(int power) => law.Select((chance, value) => chance * Math.Pow(Math.Abs(value - mean), power)).Sum();
+
+        return (mean, Moment(2), Moment(3));
+    }
+
+    // The law of a sum of two independent numbers holds, for each value, the products of the chances that lead to it. Doubling the
+    // number of draws takes few such steps. All terms are positive, so even the smallest chances keep their digits.
+    private static double[] SumProbabilities(IReadOnlyList<double> law, int samples)
+    {
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(samples);
+        double[] sum = [1.0];
+
+        for (var bit = int.Log2(samples); bit >= 0; bit--)
+        {
+            sum = Added(sum, sum);
+
+            if ((samples >> bit & 1) == 1)
+            {
+                sum = Added(sum, law);
+            }
+        }
+
+        return sum;
+
+        static double[] Added(double[] left, IReadOnlyList<double> right)
+        {
+            var added = new double[left.Length + right.Count - 1];
+
+            for (var value = 0; value < left.Length; value++)
+            {
+                for (var other = 0; other < right.Count; other++)
+                {
+                    added[value + other] += left[value] * right[other];
+                }
+            }
+
+            return added;
+        }
     }
 
     // Logarithms keep the first terms from underflowing when there are many trials.

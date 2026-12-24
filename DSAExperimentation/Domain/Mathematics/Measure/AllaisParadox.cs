@@ -1,27 +1,19 @@
 namespace DSAExperimentation.Domain.Mathematics.Measure;
 
-// First choice: one million for certain, or five million with chance 10%, one million with 89% and nothing with 1%.
-// Second choice: one million with chance 11%, or five million with 10%, and nothing otherwise. Most people take the
-// certainty and then the five millions. Taking the 89% that both sides share off each choice leaves the same comparison
-// twice, 11 u(1M) against 10 u(5M) + u(0), so whatever the utilities are, no one who maximizes expected utility does both.
-/// <summary>The Allais paradox: the observed preference pattern no expected-utility function can satisfy.</summary>
+// The first choice is between one million for certain, and five million with chance 10 %, one million with 89 % and nothing with
+// 1 %. The second is between five million with chance 10 % and one million with chance 11 %. Most people take the certainty and
+// then the five million. The 89 % of one million that both sides of the first choice share is 89 % of nothing in the second,
+// and without it both choices compare the same two lotteries, but the other way round.
+/// <summary>The two choices of Allais, which many people make and no expected utility explains.</summary>
 public static class AllaisParadox
 {
-    /// <summary>Whether a utility function prefers the certainty of 1M over the gamble with 1% of nothing.</summary>
-    /// <param name="utilityOneMillion">The utility of one million.</param>
-    /// <param name="utilityFiveMillion">The utility of five million.</param>
-    /// <param name="utilityOfNothing">The utility of nothing.</param>
-    /// <returns>True when the certainty is preferred.</returns>
-    public static bool PrefersCertaintyAboveGamble(
-        double utilityOneMillion, double utilityFiveMillion, double utilityOfNothing = 0.0) =>
-        11 * utilityOneMillion > (10 * utilityFiveMillion) + utilityOfNothing;
+    /// <summary>The amounts won, in millions.</summary>
+    public static IReadOnlyList<double> Outcomes { get; } = [0, 1, 5];
 
-    /// <summary>Whether a utility function prefers the 10% five-million gamble over the 11% one-million gamble.</summary>
-    /// <param name="utilityOneMillion">The utility of one million.</param>
-    /// <param name="utilityFiveMillion">The utility of five million.</param>
-    /// <param name="utilityOfNothing">The utility of nothing.</param>
-    /// <returns>True when the gamble on five million is preferred.</returns>
-    public static bool PrefersTenPercentFiveMillion(
-        double utilityOneMillion, double utilityFiveMillion, double utilityOfNothing = 0.0) =>
-        (10 * utilityFiveMillion) + utilityOfNothing > 11 * utilityOneMillion;
+    /// <summary>The chances of the amounts in the lottery that most people take, and in the one they leave.</summary>
+    public static IReadOnlyList<(double[] Taken, double[] Left)> Choices { get; } =
+    [
+        ([0, 1, 0], [0.01, 0.89, 0.10]),
+        ([0.90, 0, 0.10], [0.89, 0.11, 0]),
+    ];
 }
