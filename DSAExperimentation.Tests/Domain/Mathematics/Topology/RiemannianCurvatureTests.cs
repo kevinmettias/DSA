@@ -246,4 +246,15 @@ public sealed class RiemannianCurvatureTests
             _ => 2 * point[2] * point[3],
         };
     }
+
+    // The default value of the type is the sphere of radius one, not one of radius 0 on which every distance is 0.
+    [Fact]
+    public void RoundSphereMetric_ByDefault_IsTheSphereOfRadiusOne()
+    {
+        double[] point = [Math.PI / 3, 0.4];
+
+        Assert.Equal(1, default(RoundSphereMetric).Component(0, 0, point));
+        Assert.Equal(0.75, default(RoundSphereMetric).Component(1, 1, point), 1e-15);
+        Assert.Equal(new RoundSphereMetric(1).Derivative(1, 1, 0, point), default(RoundSphereMetric).Derivative(1, 1, 0, point));
+    }
 }

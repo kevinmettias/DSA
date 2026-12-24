@@ -90,4 +90,15 @@ public sealed class SpacetimeLawsTests
     [Fact]
     public void ASlightAcceleration_IsNotFreeFall() =>
         Assert.False(SpacetimeLaws.IsFreeFall(new MinkowskiMetric(), s => [s, 4e-6 * s * s, 0], 0.7));
+
+    // The default value of the type is the sphere of radius one, not one of radius 0 whose space part vanishes.
+    [Fact]
+    public void StaticSphereSpacetimeMetric_ByDefault_IsTheSphereOfRadiusOne()
+    {
+        double[] point = [1.2, Math.PI / 3, 0.4];
+
+        Assert.Equal(-1, default(StaticSphereSpacetimeMetric).Component(0, 0, point));
+        Assert.Equal(1, default(StaticSphereSpacetimeMetric).Component(1, 1, point));
+        Assert.Equal(0.75, default(StaticSphereSpacetimeMetric).Component(2, 2, point), 1e-15);
+    }
 }

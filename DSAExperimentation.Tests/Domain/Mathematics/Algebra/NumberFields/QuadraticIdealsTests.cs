@@ -71,4 +71,19 @@ public sealed class QuadraticIdealsTests
         Assert.Equal([1, 3, 5, 7], new[] { -163, -23, -47, -71 }.Select(BinaryQuadraticForms.ClassNumber));
         Assert.Throws<ArgumentOutOfRangeException>(() => BinaryQuadraticForms.ClassNumber(-6));
     }
+
+    // The default value of the type is no ring: with D = 0 the square root of -D is 0 and the ideals of Z remain, which
+    // are not those of any quadratic order. Every answer says so instead of standing for a ring that does not exist.
+    [Fact]
+    public void QuadraticIntegerRing_ByDefault_IsNoRing()
+    {
+        var ring = default(QuadraticIntegerRing);
+
+        Assert.Throws<InvalidOperationException>(() => _ = ring.D);
+        Assert.Throws<InvalidOperationException>(() => _ = ring.UnitIdeal);
+        Assert.Throws<InvalidOperationException>(() => ring.Principal(2, 1));
+        Assert.Throws<InvalidOperationException>(() => ring.FromGenerators((1, 0)));
+        Assert.Throws<InvalidOperationException>(() => ring.Multiply(new QuadraticIdeal(1, 0, 1), new QuadraticIdeal(1, 0, 1)));
+        Assert.Throws<InvalidOperationException>(() => ring.IdealsUpToNorm(4));
+    }
 }

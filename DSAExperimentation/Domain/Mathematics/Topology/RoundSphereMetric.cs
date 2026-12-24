@@ -6,6 +6,10 @@ public readonly struct RoundSphereMetric(double radius) : IRiemannianMetric
 {
     private readonly double _radius = radius > 0 ? radius : throw new ArgumentOutOfRangeException(nameof(radius));
 
+    // No radius stands out but one, so the default value of the type is the sphere of radius one, on which the distances
+    // are the angles themselves, and not a sphere of radius 0 on which every distance is 0.
+    private double Radius => _radius == 0 ? 1 : _radius;
+
     /// <inheritdoc/>
     public IManifold UnderlyingManifold => new EuclideanManifold(2);
 
@@ -19,13 +23,13 @@ public readonly struct RoundSphereMetric(double radius) : IRiemannianMetric
 
         if (first == 0 && second == 0)
         {
-            return _radius * _radius;
+            return Radius * Radius;
         }
 
         if (first == 1 && second == 1)
         {
             var sine = Math.Sin(point[0]);
-            return _radius * _radius * sine * sine;
+            return Radius * Radius * sine * sine;
         }
 
         return 0.0;
@@ -38,7 +42,7 @@ public readonly struct RoundSphereMetric(double radius) : IRiemannianMetric
 
         if (first == 1 && second == 1 && direction == 0)
         {
-            return 2.0 * _radius * _radius * Math.Sin(point[0]) * Math.Cos(point[0]);
+            return 2.0 * Radius * Radius * Math.Sin(point[0]) * Math.Cos(point[0]);
         }
 
         return 0.0;

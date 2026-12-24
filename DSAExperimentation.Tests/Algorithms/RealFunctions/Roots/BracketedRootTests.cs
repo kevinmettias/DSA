@@ -141,4 +141,28 @@ public sealed class BracketedRootTests
         Assert.True(estimate.HasConverged);
         Assert.Equal((2, double.Epsilon), (estimate.Evaluations, estimate.Width));
     }
+
+    // What the rounding of a point allows has to follow the bracket, not the ends it began with. Between the farthest
+    // numbers a bracket millions of times wider than the root itself would else count as narrow enough.
+    [Fact]
+    public void Find_BetweenEndsFarApart_FindsTheSameRootAsBetweenNearOnes()
+    {
+        var near = BracketedRoot.Find(at => (at * at * at) - 3, -10, 10);
+        var far = BracketedRoot.Find(at => (at * at * at) - 3, -1e10, 1e10);
+
+        Assert.Equal(Math.Cbrt(3), near.Value, 1e-15);
+        Assert.Equal(near.Value, far.Value, 1e-15);
+        Assert.True(far.HasConverged);
+    }
+
+    // The root of a straight line between the two numbers farthest apart, where the width of the bracket is no number.
+    [Fact]
+    public void Find_BetweenTheFarthestNumbers_FindsTheRootAndNotTheMiddle()
+    {
+        var estimate = BracketedRoot.Find(at => at - 3, -1e100, 1e100);
+
+        Assert.Equal(3, estimate.Value, 1e-12);
+        Assert.True(estimate.HasConverged);
+        Assert.True(estimate.Width <= 1e-9, $"the bracket is still {estimate.Width} wide");
+    }
 }

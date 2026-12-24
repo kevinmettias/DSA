@@ -16,12 +16,18 @@ public static class PanelQuadrature
     {
         ArgumentNullException.ThrowIfNull(function);
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(panels);
-        var half = (high - low) / panels / 2;
+        // The whole range may be wider than the largest number while each panel of it is not. Where that happens the width
+        // of a panel comes from the halves of the ends and each middle is stepped off from the edge before it; everywhere
+        // else the middle is multiplied out from the first end, which rounds the least.
+        var stepped = !double.IsFinite(high - low);
+        var half = stepped ? ((high / 2) - (low / 2)) / panels : (high - low) / panels / 2;
         var sum = 0.0;
+        var edge = low;
 
         for (var panel = 0; panel < panels; panel++)
         {
-            var middle = low + (((2 * panel) + 1) * half);
+            var middle = stepped ? edge + half : low + (((2 * panel) + 1) * half);
+            edge = middle + half;
 
             for (var index = 0; index < rule.Nodes.Length; index++)
             {

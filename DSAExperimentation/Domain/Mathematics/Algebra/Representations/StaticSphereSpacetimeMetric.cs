@@ -8,6 +8,10 @@ public readonly struct StaticSphereSpacetimeMetric(double radius) : IRiemannianM
 {
     private readonly double _radius = radius > 0 ? radius : throw new ArgumentOutOfRangeException(nameof(radius));
 
+    // As for the sphere itself, the default value of the type is the one of radius one, not a spacetime whose space part
+    // has vanished.
+    private double Radius => _radius == 0 ? 1 : _radius;
+
     /// <inheritdoc/>
     public IManifold UnderlyingManifold => new EuclideanManifold(3);
 
@@ -26,13 +30,13 @@ public readonly struct StaticSphereSpacetimeMetric(double radius) : IRiemannianM
 
         if (first == 1 && second == 1)
         {
-            return _radius * _radius;
+            return Radius * Radius;
         }
 
         if (first == 2 && second == 2)
         {
             var sine = Math.Sin(point[1]);
-            return _radius * _radius * sine * sine;
+            return Radius * Radius * sine * sine;
         }
 
         return 0.0;
@@ -45,7 +49,7 @@ public readonly struct StaticSphereSpacetimeMetric(double radius) : IRiemannianM
 
         if (first == 2 && second == 2 && direction == 1)
         {
-            return 2.0 * _radius * _radius * Math.Sin(point[1]) * Math.Cos(point[1]);
+            return 2.0 * Radius * Radius * Math.Sin(point[1]) * Math.Cos(point[1]);
         }
 
         return 0.0;

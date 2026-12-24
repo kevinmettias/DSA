@@ -25,4 +25,19 @@ public sealed class PanelQuadratureTests
     [Fact]
     public void Integrate_BackwardsChangesTheSign() =>
         Assert.Equal(-9, PanelQuadrature.Integrate(at => at * at, 3, 0, default(SimpsonRule)), 12);
+
+    // The whole range may be wider than the largest number while a panel of it is not. A constant's integral is its value
+    // times the width, however the panels are cut.
+    [Fact]
+    public void Integrate_OverARangeWiderThanTheLargestNumber_IsNotLost()
+    {
+        var expected = 2 * (1e-300 * double.MaxValue);
+
+        Assert.All(
+            new[] { 1, 2, 5 },
+            panels => Assert.Equal(
+                expected,
+                PanelQuadrature.Integrate(_ => 1e-300, -double.MaxValue, double.MaxValue, default(TrapezoidRule), panels),
+                expected * 1e-12));
+    }
 }

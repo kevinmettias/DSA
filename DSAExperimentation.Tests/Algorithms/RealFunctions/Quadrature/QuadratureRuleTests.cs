@@ -94,4 +94,16 @@ public sealed class QuadratureRuleTests
 
         return sum;
     }
+
+    // The default value of the type is the rule of one place, not an empty rule whose every integral is 0.
+    [Fact]
+    public void GaussLegendreRule_ByDefault_IsTheRuleOfOnePlace()
+    {
+        var rule = default(GaussLegendreRule);
+
+        Assert.Equal(new GaussLegendreRule(1).Nodes.ToArray(), rule.Nodes.ToArray());
+        Assert.Equal(new GaussLegendreRule(1).Weights.ToArray(), rule.Weights.ToArray());
+        Assert.Equal(1, PanelQuadrature.Integrate(_ => 1, 0, 1, rule), 1e-15);
+        Assert.Equal(0.5, PanelQuadrature.Integrate(at => at, 0, 1, rule), 1e-15);
+    }
 }

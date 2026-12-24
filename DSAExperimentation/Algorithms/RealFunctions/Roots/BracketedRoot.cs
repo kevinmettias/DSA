@@ -45,26 +45,37 @@ public static class BracketedRoot
             throw new ArgumentException("The function must have opposite signs at two finite points.", nameof(function));
         }
 
-        var rounding = Allowance * Math.Max(Math.Abs(low), Math.Abs(high));
-        var enough = tolerance + rounding;
-        var bracket = new RootBracket(high, highValue, low, lowValue, low, lowValue, Math.Abs(high - low), tolerance + (rounding / 2), 0);
+        var bracket = Narrowed(new RootBracket(high, highValue, low, lowValue, low, lowValue, Math.Abs(high - low), 0, 0));
         var evaluations = 2;
 
         // The steps compute with widths. That of a bracket wider than the largest number is none, and either half's is one.
         if (double.IsInfinity(bracket.FirstWidth) && evaluations < mostEvaluations)
         {
             var half = LookAt(bracket.Middle);
-            bracket = half with { Replaced = half.Opposite, ReplacedValue = half.OppositeValue, FirstWidth = half.Width, Steps = 0 };
+            bracket = Narrowed(half with { Replaced = half.Opposite, ReplacedValue = half.OppositeValue, FirstWidth = half.Width, Steps = 0 });
         }
 
-        while (!IsDone(bracket, enough) && evaluations < mostEvaluations)
+        while (!IsDone(bracket, Enough(bracket)) && evaluations < mostEvaluations)
         {
-            bracket = LookAt(MovedIn(step.Choose(bracket), bracket));
+            bracket = Narrowed(LookAt(MovedIn(step.Choose(bracket), bracket)));
         }
 
         var isExact = bracket.LatestValue == 0 || bracket.OppositeValue == 0;
 
-        return new(bracket.IsLatestNearer ? bracket.Latest : bracket.Opposite, isExact ? 0 : bracket.Width, evaluations, IsDone(bracket, enough));
+        return new(
+            bracket.IsLatestNearer ? bracket.Latest : bracket.Opposite,
+            isExact ? 0 : bracket.Width,
+            evaluations,
+            IsDone(bracket, Enough(bracket)));
+
+        // What the rounding of a point allows is read from the bracket as it stands, never once from the ends it began
+        // with: between the farthest numbers that allowance is itself astronomical, and the search would stop there.
+        double Rounding(in RootBracket narrowed) =>
+            Allowance * Math.Max(Math.Abs(narrowed.Latest), Math.Abs(narrowed.Opposite));
+
+        double Enough(in RootBracket narrowed) => tolerance + Rounding(narrowed);
+
+        RootBracket Narrowed(in RootBracket narrowed) => narrowed with { Resolution = tolerance + (Rounding(narrowed) / 2) };
 
         RootBracket LookAt(double point)
         {

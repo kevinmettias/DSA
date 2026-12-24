@@ -8,14 +8,19 @@ public readonly struct GaussLegendreRule : IQuadratureRule
 {
     private const int NewtonSteps = 6;
 
+    // The rule of one place, where the default value of the type has none: it is the middle of the panel, which is right
+    // for every straight line, and not an empty rule whose every integral is 0.
+    private static readonly double[] OnePlace = [0];
+    private static readonly double[] OneWeight = [2];
+
     private readonly double[] _nodes;
     private readonly double[] _weights;
 
     /// <inheritdoc/>
-    public ReadOnlySpan<double> Nodes => _nodes;
+    public ReadOnlySpan<double> Nodes => _nodes ?? OnePlace;
 
     /// <inheritdoc/>
-    public ReadOnlySpan<double> Weights => _weights;
+    public ReadOnlySpan<double> Weights => _weights ?? OneWeight;
 
     /// <summary>Works out the rule of a number of places.</summary>
     /// <param name="count">How many places.</param>
