@@ -96,7 +96,8 @@ public static class MarkSweepCollector
 public sealed class ReferenceCountingCollector
 {
     private readonly Dictionary<int, int> _counts = [];
-    private readonly Dictionary<int, HashSet<int>> _references = [];
+    private readonly Dictionary<int, int> _rootCounts = [];
+    private readonly Dictionary<int, List<int>> _references = [];
 
     /// <summary>Adds a modeled object with reference count zero.</summary>
     /// <param name="id">The object id.</param>
@@ -106,7 +107,10 @@ public sealed class ReferenceCountingCollector
         _references.TryAdd(id, []);
     }
 
-    /// <summary>Adds a counted reference from an object (or root) to a target.</summary>
+    /// <summary>
+    /// Adds a counted reference from an object to a target. An object may hold several references to one target,
+    /// and each is counted and has to be removed on its own.
+    /// </summary>
     /// <param name="from">The referencing object id.</param>
     /// <param name="to">The referenced object id.</param>
     public void AddReference(int from, int to)
@@ -139,13 +143,24 @@ public sealed class ReferenceCountingCollector
     {
         _counts.TryAdd(id, 0);
         _references.TryAdd(id, []);
+        _rootCounts[id] = _rootCounts.GetValueOrDefault(id) + 1;
         _counts[id]++;
     }
 
     /// <summary>Removes a root reference and cascades frees.</summary>
     /// <param name="id">The root object id.</param>
-    /// <returns>The objects freed by this decrement.</returns>
-    public IReadOnlyList<int> RemoveRoot(int id) => Decrement(id);
+    /// <returns>The objects freed by this decrement, none when the object is not a root.</returns>
+    public IReadOnlyList<int> RemoveRoot(int id)
+    {
+        var held = _rootCounts.GetValueOrDefault(id);
+        if (held == 0)
+        {
+            return [];
+        }
+
+        _rootCounts[id] = held - 1;
+        return Decrement(id);
+    }
 
     /// <summary>The current reference count of an object (0 after free).</summary>
     /// <param name="id">The object id.</param>
@@ -177,6 +192,9 @@ public sealed class ReferenceCountingCollector
                 {
                     pending.Enqueue(target);
                 }
+
+                // The freed object's references are gone with it, so none can be removed a second time.
+                _references[current].Clear();
             }
         }
 

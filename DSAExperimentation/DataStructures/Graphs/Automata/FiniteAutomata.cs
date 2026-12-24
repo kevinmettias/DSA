@@ -1,12 +1,12 @@
 namespace DSAExperimentation.DataStructures.Graphs.Automata;
 
-// Concrete automaton and regular-expression witnesses. Dfa is total over its alphabet and provides
+// Concrete automaton and regular-expression witnesses. Dfa rejects at a missing transition (-1) and provides
 // IRegularLanguage membership; Nfa gives a nondeterministic transition witness; RegexNode's AST is
 // matched directly by structural recursion with memoization-free finite splitting, small enough for
 // law fixtures and generating the NFA used by the determinization/minimization engines.
 /// <summary>A deterministic finite automaton over a fixed alphabet.</summary>
 /// <param name="alphabet">The ordered symbol alphabet.</param>
-/// <param name="transitions">The transition table [state][symbol index].</param>
+/// <param name="transitions">The transition table [state][symbol index], with -1 for a missing transition.</param>
 /// <param name="accepting">Whether each state is accepting.</param>
 /// <param name="startState">The start state.</param>
 public sealed class Dfa(
@@ -51,6 +51,26 @@ public sealed class Dfa(
         }
 
         return IsAccepting(state);
+    }
+
+    /// <summary>The same language with every transition present, missing ones leading to one more rejecting state.</summary>
+    /// <returns>This automaton when nothing is missing.</returns>
+    public Dfa Completed()
+    {
+        if (transitions.All(row => row.All(target => target >= 0)))
+        {
+            return this;
+        }
+
+        var sink = StateCount;
+        return new Dfa(
+            Alphabet,
+            [
+                .. transitions.Select(row => row.Select(target => target < 0 ? sink : target).ToArray()),
+                [.. Alphabet.Select(_ => sink)],
+            ],
+            [.. accepting, false],
+            StartState);
     }
 
     private int SymbolIndex(char symbol)

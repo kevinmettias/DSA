@@ -56,6 +56,38 @@ public sealed class SystemFTests
         Assert.Equal(new PolyArrow(typeY, new PolyArrow(bound, typeY)), instantiated.Body);
     }
 
+    // With x : X, the term ΛX. x is not of type ∀X. X, which would turn x into a value of every type. Its binder is
+    // another variable that happens to have the same name.
+    [Fact]
+    public void Infer_ATypeAbstractionNamedLikeAFreeTypeVariable_DoesNotGeneralizeIt()
+    {
+        var typeX = new PolyVariable("X");
+        var integer = new PolyConstant("Int");
+        var environment = new Dictionary<string, PolyType> { ["x"] = typeX };
+
+        Assert.Equal(typeX, SystemF.Infer(
+            environment, new PolyTypeApp(new PolyTypeAbs("X", new PolyVar("x")), integer)));
+        Assert.Equal(new PolyArrow(integer, typeX), SystemF.Infer(
+            environment,
+            new PolyTypeApp(new PolyTypeAbs("X", new PolyAbs("y", typeX, new PolyVar("x"))), integer)));
+    }
+
+    // λx : X. ΛX. ΛX'. λy : X. λz : X'. y has the type X -> ∀A. ∀B. A -> B -> A.
+    [Fact]
+    public void Infer_ARenamedTypeAbstraction_KeepsClearOfTheBindersInside()
+    {
+        var (typeX, prime) = (new PolyVariable("X"), new PolyVariable("X'"));
+        var term = new PolyAbs("x", typeX, new PolyTypeAbs("X", new PolyTypeAbs("X'", new PolyAbs(
+            "y", typeX, new PolyAbs("z", prime, new PolyVar("y"))))));
+        var (first, second) = (new PolyConstant("A"), new PolyConstant("B"));
+        var environment = new Dictionary<string, PolyType> { ["x"] = typeX };
+
+        var type = SystemF.Infer(
+            environment, new PolyTypeApp(new PolyTypeApp(new PolyApp(term, new PolyVar("x")), first), second));
+
+        Assert.Equal(new PolyArrow(first, new PolyArrow(second, first)), type);
+    }
+
     [Fact]
     public void Infer_AnArgumentTypeThatDiffersOnlyInItsBoundName_IsAccepted()
     {

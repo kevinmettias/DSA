@@ -2,6 +2,10 @@ using DSAExperimentation.DataStructures.Capabilities.Probabilistic;
 
 namespace DSAExperimentation.DataStructures.Associative.Probabilistic;
 
+// Every centroid takes up at most one unit of a scale that is steep near 0 and 1 (Dunning and Ertl, "Computing
+// Extremely Accurate Quantiles Using t-Digests"), so centroids are light at both ends and heavy in the middle. Two
+// neighbours together take up more than one unit, or they would have been merged. The whole scale is compression / 2
+// units long, which leaves at most as many centroids as the compression.
 /// <summary>A t-digest quantile sketch with scale-function-bounded centroid weights.</summary>
 public sealed class TDigestSketch : IQuantileSketch
 {
@@ -9,10 +13,16 @@ public sealed class TDigestSketch : IQuantileSketch
     private readonly int _maxCentroids;
     private readonly double _compression;
     private double _totalWeight;
+    private double _minimum = double.PositiveInfinity;
+    private double _maximum = double.NegativeInfinity;
 
     /// <summary>Builds a t-digest with centroid and compression bounds.</summary>
-    /// <param name="maxCentroids">The maximum retained centroid count, at least 4.</param>
-    /// <param name="compression">The scale-function compression parameter, positive.</param>
+    /// <param name="maxCentroids">
+    /// The maximum centroid count after a compression, at least 4. Up to as many values again wait for the next one.
+    /// </param>
+    /// <param name="compression">
+    /// The scale-function compression parameter, positive. It has no effect above the maximum centroid count.
+    /// </param>
     public TDigestSketch(int maxCentroids = 24, double compression = 50.0)
     {
         ArgumentOutOfRangeException.ThrowIfLessThan(maxCentroids, 4);
@@ -22,7 +32,7 @@ public sealed class TDigestSketch : IQuantileSketch
         }
 
         _maxCentroids = maxCentroids;
-        _compression = compression;
+        _compression = Math.Min(compression, maxCentroids);
     }
 
     /// <summary>The current centroid count.</summary>
@@ -39,6 +49,8 @@ public sealed class TDigestSketch : IQuantileSketch
     {
         _centroids.Add((value, 1));
         _totalWeight++;
+        _minimum = Math.Min(_minimum, value);
+        _maximum = Math.Max(_maximum, value);
         if (_centroids.Count > _maxCentroids * 2)
         {
             Compress();
@@ -69,7 +81,7 @@ public sealed class TDigestSketch : IQuantileSketch
             {
                 if (index == 0)
                 {
-                    return current.Mean;
+                    return _minimum + (target / center * (current.Mean - _minimum));
                 }
 
                 var previous = ordered[index - 1];
@@ -82,7 +94,9 @@ public sealed class TDigestSketch : IQuantileSketch
             cumulative += current.Weight;
         }
 
-        return ordered[^1].Mean;
+        var last = ordered[^1];
+        var beyond = (target - (_totalWeight - (last.Weight / 2))) / (last.Weight / 2);
+        return last.Mean + (Math.Min(1, beyond) * (_maximum - last.Mean));
     }
 
     private void Compress()
@@ -94,13 +108,9 @@ public sealed class TDigestSketch : IQuantileSketch
         for (var index = 1; index < ordered.Count; index++)
         {
             var next = ordered[index];
-            var quantile = (cumulative + current.Weight) / Math.Max(1, _totalWeight);
-            var limit = Math.Max(1.0, _totalWeight
-                * (_compression <= 1 ? 1 : (Scale(Math.Min(1, quantile + (0.5 / _compression)))
-                    - Scale(Math.Max(0, quantile - (0.5 / _compression))))));
-            if (current.Weight + next.Weight <= limit)
+            var weight = current.Weight + next.Weight;
+            if (ScaleUnits(cumulative, cumulative + weight) <= 1)
             {
-                var weight = current.Weight + next.Weight;
                 current = (((current.Mean * current.Weight) + (next.Mean * next.Weight)) / weight, weight);
             }
             else
@@ -112,30 +122,15 @@ public sealed class TDigestSketch : IQuantileSketch
         }
 
         _centroids.Add(current);
-        while (_centroids.Count > _maxCentroids)
-        {
-            var smallest = 0;
-            var smallestWeight = double.PositiveInfinity;
-            for (var index = 0; index + 1 < _centroids.Count; index++)
-            {
-                var weight = _centroids[index].Weight + _centroids[index + 1].Weight;
-                if (weight < smallestWeight)
-                {
-                    smallestWeight = weight;
-                    smallest = index;
-                }
-            }
-
-            var left = _centroids[smallest];
-            var right = _centroids[smallest + 1];
-            _centroids[smallest] = (
-                ((left.Mean * left.Weight) + (right.Mean * right.Weight)) / (left.Weight + right.Weight),
-                left.Weight + right.Weight);
-            _centroids.RemoveAt(smallest + 1);
-        }
     }
+
+    private double ScaleUnits(double fromWeight, double toWeight) =>
+        _compression / 2 * (Scale(toWeight / _totalWeight) - Scale(fromWeight / _totalWeight));
 }
 
+// A tuple covers the ranks after its predecessor's up to its own. Its own rank is known to be at least the sum of the
+// gaps so far, and at most delta more. No tuple's gap and delta together exceed 2 epsilon n, so for every rank there is
+// a tuple whose lowest and highest possible ranks are both within epsilon n of it.
 /// <summary>A Greenwald-Khanna sketch storing (v, g, delta) rank-error tuples.</summary>
 public sealed class GreenwaldKhannaSketch : IQuantileSketch
 {
@@ -158,8 +153,10 @@ public sealed class GreenwaldKhannaSketch : IQuantileSketch
     /// <summary>The number of retained tuples.</summary>
     public int TupleCount => _tuples.Count;
 
-    /// <summary>The current rank-error bound floor(2 epsilon n).</summary>
-    public int RankErrorBound => (int)Math.Floor(2 * _epsilon * _count);
+    /// <summary>The largest error a rank can have now, floor(epsilon n).</summary>
+    public int RankErrorBound => LargestSpread / 2;
+
+    private int LargestSpread => (int)Math.Floor(2 * _epsilon * _count);
 
     /// <inheritdoc/>
     public void Add(double value)
@@ -171,7 +168,10 @@ public sealed class GreenwaldKhannaSketch : IQuantileSketch
             insertion++;
         }
 
-        var delta = insertion == 0 || insertion == _tuples.Count ? 0 : RankErrorBound;
+        // An extreme value has a known rank. Any other comes at the latest just before its successor.
+        var delta = insertion == 0 || insertion == _tuples.Count
+            ? 0
+            : _tuples[insertion].Gap + _tuples[insertion].Delta - 1;
         _tuples.Insert(insertion, new GkTuple(value, 1, delta));
         Compress();
     }
@@ -189,24 +189,27 @@ public sealed class GreenwaldKhannaSketch : IQuantileSketch
             return double.NaN;
         }
 
-        var target = (int)Math.Ceiling(probability * _count);
-        var cumulative = 0;
+        var target = Math.Max(1, (int)Math.Ceiling(probability * _count));
+        var lowest = 0;
+        var (best, leastError) = (double.NaN, int.MaxValue);
         foreach (var tuple in _tuples)
         {
-            cumulative += tuple.Gap;
-            if (cumulative + tuple.Delta >= target)
+            lowest += tuple.Gap;
+            var error = Math.Max(target - lowest, lowest + tuple.Delta - target);
+            if (error < leastError)
             {
-                return tuple.Value;
+                (best, leastError) = (tuple.Value, error);
             }
         }
 
-        return _tuples[^1].Value;
+        return best;
     }
 
     private void Compress()
     {
-        var threshold = (int)Math.Floor(2 * _epsilon * _count);
-        for (var index = _tuples.Count - 1; index > 0; index--)
+        // The first tuple stays by itself, because it is the minimum.
+        var threshold = LargestSpread;
+        for (var index = _tuples.Count - 1; index > 1; index--)
         {
             var previous = _tuples[index - 1];
             var current = _tuples[index];

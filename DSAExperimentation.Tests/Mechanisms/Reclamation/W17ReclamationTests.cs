@@ -47,6 +47,48 @@ public sealed class W17ReclamationTests
     }
 
     [Fact]
+    public void ReferenceCounting_CountsEachOfTwoReferencesToOneTarget()
+    {
+        var collector = new ReferenceCountingCollector();
+        collector.AddRoot(1);
+        collector.AddReference(1, 2);
+        collector.AddReference(1, 2);
+
+        Assert.Equal(2, collector.CountOf(2));
+        Assert.Empty(collector.RemoveReference(1, 2));
+        Assert.Equal([2], collector.RemoveReference(1, 2));
+
+        collector.AddReference(1, 3);
+        collector.AddReference(1, 3);
+        Assert.Equal([1, 3], collector.RemoveRoot(1));
+    }
+
+    [Fact]
+    public void ReferenceCounting_KeepsARootedObjectWhenItsFreedReferrerIsClearedAgain()
+    {
+        var collector = new ReferenceCountingCollector();
+        collector.AddRoot(1);
+        collector.AddRoot(2);
+        collector.AddReference(1, 2);
+
+        Assert.Equal([1], collector.RemoveRoot(1));
+        Assert.Empty(collector.RemoveReference(1, 2));
+        Assert.Empty(collector.RemoveRoot(1));
+        Assert.Equal(1, collector.CountOf(2));
+    }
+
+    [Fact]
+    public void ReferenceCounting_IgnoresTheRemovalOfARootThatWasNeverAdded()
+    {
+        var collector = new ReferenceCountingCollector();
+        collector.AddRoot(1);
+        collector.AddReference(1, 2);
+
+        Assert.Empty(collector.RemoveRoot(2));
+        Assert.Equal(1, collector.CountOf(2));
+    }
+
+    [Fact]
     public void GenerationalCollector_ReclaimsNurseryWithoutTouchingOld()
     {
         var collector = new GenerationalCollector();

@@ -57,12 +57,12 @@ public sealed class RdfOntology
             changed = false;
             var snapshot = closure.ToList();
 
-            // Subclass transitivity.
-            foreach (var first in snapshot.Where(t => t.Predicate == SubClassOf))
+            // Subclass and subproperty transitivity.
+            foreach (var first in snapshot.Where(t => t.Predicate is SubClassOf or SubPropertyOf))
             {
-                foreach (var second in snapshot.Where(t => t.Predicate == SubClassOf && t.Subject == first.Object))
+                foreach (var second in snapshot.Where(t => t.Predicate == first.Predicate && t.Subject == first.Object))
                 {
-                    changed |= closure.Add((first.Subject, SubClassOf, second.Object));
+                    changed |= closure.Add((first.Subject, first.Predicate, second.Object));
                 }
             }
 
@@ -93,9 +93,18 @@ public sealed class RdfOntology
                     changed |= closure.Add((assertion.Object, Type, range.Object));
                 }
 
-                foreach (var inverse in snapshot.Where(t => t.Predicate == InverseOf && t.Subject == assertion.Predicate))
+                // Being inverse is symmetric, so the declaration is read from both sides.
+                foreach (var inverse in snapshot.Where(t => t.Predicate == InverseOf))
                 {
-                    changed |= closure.Add((assertion.Object, inverse.Object, assertion.Subject));
+                    if (inverse.Subject == assertion.Predicate)
+                    {
+                        changed |= closure.Add((assertion.Object, inverse.Object, assertion.Subject));
+                    }
+
+                    if (inverse.Object == assertion.Predicate)
+                    {
+                        changed |= closure.Add((assertion.Object, inverse.Subject, assertion.Subject));
+                    }
                 }
 
                 if (snapshot.Contains((assertion.Predicate, Type, SymmetricProperty)))

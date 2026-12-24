@@ -119,124 +119,55 @@ public static class Unifier
     }
 }
 
+// Without function symbols, terms are equal exactly when the equations connect them, so the classes of a disjoint set
+// are the whole answer. They fail to be a solution only when one class holds two constants.
 /// <summary>Union-find unification over flat variable/constant terms using the existing DisjointSet.</summary>
 public static class UnionFindUnifier
 {
-    /// <summary>Unifies flat terms by merging variable equivalence classes with a DisjointSet.</summary>
-    /// <param name="pairs">The term pairs to unify.</param>
+    /// <summary>Unifies flat terms by merging their equivalence classes with a DisjointSet.</summary>
+    /// <param name="pairs">The pairs of variables or constants to unify.</param>
     /// <returns>The representative substitution, or failure.</returns>
     public static UnificationResult Unify(IReadOnlyList<(Term First, Term Second)> pairs)
     {
         ArgumentNullException.ThrowIfNull(pairs);
-        var variables = new List<string>();
-        var variableIds = new Dictionary<string, int>(StringComparer.Ordinal);
-        var constants = new Dictionary<int, string>();
-
-        foreach (var (first, second) in pairs)
+        var terms = pairs.SelectMany(pair => new[] { pair.First, pair.Second }).Distinct().ToList();
+        if (terms.Any(term => term.Arguments.Count > 0))
         {
-            AddTerm(first);
-            AddTerm(second);
+            throw new ArgumentException("Only variables and constants can be unified by their classes.", nameof(pairs));
         }
 
-        if (variables.Count == 0)
-        {
-            return new UnificationResult(true, new Dictionary<string, Term>());
-        }
-
-        var sets = new DisjointSet(variables.Count);
-
+        var ids = Enumerable.Range(0, terms.Count).ToDictionary(id => terms[id]);
+        var sets = new DisjointSet(terms.Count);
         foreach (var (first, second) in pairs)
         {
-            if (first.IsVariable)
+            sets.Union(ids[first], ids[second]);
+        }
+
+        // A class is represented by its constant, or by its first variable when it has none.
+        var representatives = new Dictionary<int, Term>();
+        foreach (var term in terms)
+        {
+            var root = sets.Find(ids[term]);
+            if (!representatives.TryGetValue(root, out var current) || (current.IsVariable && !term.IsVariable))
             {
-                var id = variableIds[first.Symbol];
-
-                if (second.IsVariable)
-                {
-                    sets.Union(id, variableIds[second.Symbol]);
-                }
-                else
-                {
-                    var root = sets.Find(id);
-
-                    if (constants.TryGetValue(root, out var existing) && existing != second.Symbol)
-                    {
-                        return new UnificationResult(false, new Dictionary<string, Term>());
-                    }
-
-                    constants[root] = second.Symbol;
-                }
+                representatives[root] = term;
             }
-            else if (second.IsVariable)
-            {
-                var id = variableIds[second.Symbol];
-                var root = sets.Find(id);
-
-                if (constants.TryGetValue(root, out var existing) && existing != first.Symbol)
-                {
-                    return new UnificationResult(false, new Dictionary<string, Term>());
-                }
-
-                constants[root] = first.Symbol;
-            }
-            else if (first.Symbol != second.Symbol)
+            else if (!term.IsVariable)
             {
                 return new UnificationResult(false, new Dictionary<string, Term>());
             }
         }
 
-        for (var id = 0; id < variables.Count; id++)
-        {
-            var root = sets.Find(id);
-
-            if (constants.TryGetValue(root, out var constant))
-            {
-                constants[ConstantsOwner(root, variables, variableIds, sets)] = constant;
-            }
-        }
-
         var substitution = new Dictionary<string, Term>(StringComparer.Ordinal);
-
-        for (var index = 0; index < variables.Count; index++)
+        foreach (var term in terms.Where(term => term.IsVariable))
         {
-            var root = sets.Find(index);
-
-            if (constants.TryGetValue(root, out var constant))
+            var representative = representatives[sets.Find(ids[term])];
+            if (!representative.Equals(term))
             {
-                substitution[variables[index]] = Term.Constant(constant);
-            }
-            else if (root != index)
-            {
-                substitution[variables[index]] = Term.Variable(variables[root]);
+                substitution[term.Symbol] = representative;
             }
         }
 
         return new UnificationResult(true, substitution);
-
-        void AddTerm(Term term)
-        {
-            if (term.IsVariable && !variableIds.ContainsKey(term.Symbol))
-            {
-                variableIds[term.Symbol] = variables.Count;
-                variables.Add(term.Symbol);
-            }
-        }
-    }
-
-    private static int ConstantsOwner(
-        int root,
-        List<string> variables,
-        Dictionary<string, int> variableIds,
-        DisjointSet sets)
-    {
-        for (var index = 0; index < variables.Count; index++)
-        {
-            if (sets.Find(index) == root)
-            {
-                return index;
-            }
-        }
-
-        return root;
     }
 }

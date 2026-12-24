@@ -3,7 +3,7 @@ namespace DSAExperimentation.Domain.Media.Image;
 /// <summary>Two-dimensional convolution and the standard image kernels over it.</summary>
 public static class ConvolutionKernels
 {
-    /// <summary>The three-by-three Sobel horizontal-derivative kernel.</summary>
+    /// <summary>The three-by-three Sobel horizontal-derivative stencil, for <see cref="Correlate"/>.</summary>
     public static double[,] SobelX => new double[,]
     {
         { -1.0, 0.0, 1.0 },
@@ -11,7 +11,7 @@ public static class ConvolutionKernels
         { -1.0, 0.0, 1.0 },
     };
 
-    /// <summary>The three-by-three Sobel vertical-derivative kernel.</summary>
+    /// <summary>The three-by-three Sobel vertical-derivative stencil, for <see cref="Correlate"/>.</summary>
     public static double[,] SobelY => new double[,]
     {
         { -1.0, -2.0, -1.0 },
@@ -30,13 +30,42 @@ public static class ConvolutionKernels
     /// <summary>Convolves an image with a kernel, treating out-of-range cells as zero.</summary>
     /// <param name="image">The source image, indexed [row, column].</param>
     /// <param name="kernel">The odd-sized kernel, indexed [row, column] and centred.</param>
-    /// <returns>The convolved image of the same size.</returns>
+    /// <returns>The convolved image of the same size, in which each cell has spread out as a copy of the kernel.</returns>
     public static double[,] Convolve(double[,] image, double[,] kernel)
+    {
+        ArgumentNullException.ThrowIfNull(kernel);
+        var (rows, columns) = (kernel.GetLength(0), kernel.GetLength(1));
+        var turned = new double[rows, columns];
+
+        for (var row = 0; row < rows; row++)
+        {
+            for (var column = 0; column < columns; column++)
+            {
+                turned[row, column] = kernel[rows - 1 - row, columns - 1 - column];
+            }
+        }
+
+        return Correlate(image, turned);
+    }
+
+    /// <summary>
+    /// Correlates an image with a stencil, treating out-of-range cells as zero. This is convolution with the stencil
+    /// turned by half a turn, and the two agree for a stencil with that symmetry.
+    /// </summary>
+    /// <param name="image">The source image, indexed [row, column].</param>
+    /// <param name="kernel">The odd-sized stencil of weights, indexed [row, column] and centred.</param>
+    /// <returns>The image of the same size in which each cell is the weighted sum of its neighbourhood.</returns>
+    public static double[,] Correlate(double[,] image, double[,] kernel)
     {
         ArgumentNullException.ThrowIfNull(image);
         ArgumentNullException.ThrowIfNull(kernel);
         var kernelRows = kernel.GetLength(0);
         var kernelColumns = kernel.GetLength(1);
+        if (kernelRows % 2 == 0 || kernelColumns % 2 == 0)
+        {
+            throw new ArgumentException("A centred kernel needs odd dimensions.", nameof(kernel));
+        }
+
         var centreRow = kernelRows / 2;
         var centreColumn = kernelColumns / 2;
         var result = new double[image.GetLength(0), image.GetLength(1)];
@@ -118,12 +147,12 @@ public static class ConvolutionKernels
     /// <summary>Computes the horizontal Sobel derivative of an image.</summary>
     /// <param name="image">The source image.</param>
     /// <returns>The horizontal gradient image.</returns>
-    public static double[,] SobelHorizontal(double[,] image) => Convolve(image, SobelX);
+    public static double[,] SobelHorizontal(double[,] image) => Correlate(image, SobelX);
 
     /// <summary>Computes the vertical Sobel derivative of an image.</summary>
     /// <param name="image">The source image.</param>
     /// <returns>The vertical gradient image.</returns>
-    public static double[,] SobelVertical(double[,] image) => Convolve(image, SobelY);
+    public static double[,] SobelVertical(double[,] image) => Correlate(image, SobelY);
 
     /// <summary>Computes the discrete Laplacian of an image.</summary>
     /// <param name="image">The source image.</param>

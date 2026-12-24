@@ -86,11 +86,25 @@ public sealed class MvccStore
         _transactions[transactionId].Pending[key] = null;
     }
 
-    /// <summary>Commits a transaction at a new commit timestamp.</summary>
-    /// <param name="transactionId">The transaction id.</param>
-    public void Commit(long transactionId)
+    /// <summary>
+    /// Commits a transaction at a new commit timestamp unless it lost a write-write conflict: the first of two
+    /// concurrent writers of a key to commit wins, and the other is aborted so that no update is lost.
+    /// </summary>
+    /// <param name="transactionId">The transaction id, which is finished whatever the outcome.</param>
+    /// <returns>
+    /// True when the writes were installed; false when a key this transaction wrote was committed by another one
+    /// after this one began, in which case nothing was written and the work has to be redone on a new snapshot.
+    /// </returns>
+    public bool TryCommit(long transactionId)
     {
         var transaction = _transactions[transactionId];
+        _transactions.Remove(transactionId);
+
+        if (transaction.Pending.Keys.Any(key => LastCommitTime(key) > transaction.Snapshot))
+        {
+            return false;
+        }
+
         var commitTime = ++_commitClock;
 
         foreach (var (key, value) in transaction.Pending)
@@ -104,8 +118,11 @@ public sealed class MvccStore
             versions.Add(new Version(commitTime, value));
         }
 
-        _transactions.Remove(transactionId);
+        return true;
     }
+
+    private long LastCommitTime(string key) =>
+        _versions.TryGetValue(key, out var versions) ? versions[^1].CommitTime : 0;
 
     private sealed class Transaction(long snapshot)
     {

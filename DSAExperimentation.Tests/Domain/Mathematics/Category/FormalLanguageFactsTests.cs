@@ -27,4 +27,15 @@ public sealed class FormalLanguageFactsTests
         Assert.NotEmpty(FormalLanguageFacts.Decidability.RegularEquivalence);
         Assert.NotEmpty(FormalLanguageFacts.Decidability.ContextFreeEquivalence);
     }
+
+    // Two letters or more is a regular language, and 2 is too short a pumping length for it: whichever part of
+    // "aa" is repeated, leaving it out gives a word with fewer than two letters. From length 3 on it works.
+    [Fact]
+    public void PumpingLemma_AlsoLeavesTheMiddleOut()
+    {
+        static bool HasTwoLetters(string input) => input.Length >= 2;
+
+        Assert.False(FormalLanguageFacts.IsPumpable(HasTwoLetters, "aa", 2));
+        Assert.True(FormalLanguageFacts.IsPumpable(HasTwoLetters, "aaa", 3));
+    }
 }

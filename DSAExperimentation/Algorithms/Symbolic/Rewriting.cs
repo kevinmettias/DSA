@@ -7,16 +7,26 @@ namespace DSAExperimentation.Algorithms.Symbolic;
 /// <param name="Right">The replacement.</param>
 public sealed record RewriteRule(Term Left, Term Right);
 
+// A term can have many reducts: any rule may apply at any subterm. The two normalizers follow one path through them and
+// so return only when that path ends. Confluence is a statement about all of them.
 /// <summary>An innermost/outermost term-rewriting normalizer and confluence check.</summary>
 public sealed class RewriteSystem
 {
     private readonly IReadOnlyList<RewriteRule> _rules;
 
     /// <summary>Builds a rewrite system from ordered rules.</summary>
-    /// <param name="rules">The rewrite rules.</param>
+    /// <param name="rules">
+    /// The rewrite rules. A left side is not a bare variable and contains every variable of its right side.
+    /// </param>
     public RewriteSystem(IReadOnlyList<RewriteRule> rules)
     {
         ArgumentNullException.ThrowIfNull(rules);
+        if (rules.Any(rule => rule.Left.IsVariable || Variables(rule.Right).Except(Variables(rule.Left)).Any()))
+        {
+            throw new ArgumentException(
+                "A left side must not be a variable and must contain every variable of its right side.", nameof(rules));
+        }
+
         _rules = [.. rules];
     }
 
@@ -30,12 +40,7 @@ public sealed class RewriteSystem
             ? term
             : new Term(term.Symbol, normalizedArguments);
 
-        while (TryRewriteRoot(current, out var rewritten))
-        {
-            current = NormalizeInnermost(rewritten);
-        }
-
-        return current;
+        return RootReducts(current).FirstOrDefault() is { } rewritten ? NormalizeInnermost(rewritten) : current;
     }
 
     /// <summary>Normalizes a term with outermost-leftmost rewriting.</summary>
@@ -43,23 +48,96 @@ public sealed class RewriteSystem
     /// <returns>The normal form.</returns>
     public Term NormalizeOutermost(Term term)
     {
-        if (TryRewriteRoot(term, out var rewritten))
+        while (Reducts(term).FirstOrDefault() is { } rewritten)
         {
-            return NormalizeOutermost(rewritten);
+            term = rewritten;
         }
 
-        return term.Arguments.Count == 0
-            ? term
-            : new Term(term.Symbol, term.Arguments.Select(NormalizeOutermost).ToArray());
+        return term;
     }
 
-    /// <summary>Checks that innermost and outermost normalization agree (a confluence law witness).</summary>
+    /// <summary>
+    /// Decides whether any two terms that this one rewrites to can be rewritten to a common term, by any rules at any
+    /// subterms.
+    /// </summary>
     /// <param name="term">The term.</param>
-    /// <returns>True when both strategies reach the same normal form.</returns>
-    public bool IsConfluentOn(Term term) =>
-        NormalizeInnermost(term).Equals(NormalizeOutermost(term));
+    /// <param name="maximumTerms">The number of terms to visit before giving up.</param>
+    /// <returns>True when the system is confluent on the term.</returns>
+    /// <exception cref="InvalidOperationException">The term rewrites to more terms than the maximum.</exception>
+    public bool IsConfluentOn(Term term, int maximumTerms = 10_000)
+    {
+        ArgumentNullException.ThrowIfNull(term);
+        var sources = new Dictionary<Term, List<Term>> { [term] = [] };
+        var pending = new Queue<Term>([term]);
 
-    private bool TryRewriteRoot(Term term, out Term rewritten)
+        while (pending.TryDequeue(out var current))
+        {
+            foreach (var reduct in Reducts(current))
+            {
+                if (!sources.TryGetValue(reduct, out var known))
+                {
+                    if (sources.Count >= maximumTerms)
+                    {
+                        throw new InvalidOperationException($"The term rewrites to more than {maximumTerms} terms.");
+                    }
+
+                    sources[reduct] = known = [];
+                    pending.Enqueue(reduct);
+                }
+
+                known.Add(current);
+            }
+        }
+
+        // Among finitely many terms, any two can meet exactly when all can reach one and the same term. Suppose there
+        // is such a term. The walk backwards that first finds it started at a term it rewrites to, which all can
+        // reach as well. That walk covers everything, so it is the last one.
+        var walked = new HashSet<Term>();
+        var last = term;
+        foreach (var start in sources.Keys.Where(start => !walked.Contains(start)))
+        {
+            WalkBack(start, walked);
+            last = start;
+        }
+
+        return WalkBack(last, []).Count == sources.Count;
+
+        HashSet<Term> WalkBack(Term start, HashSet<Term> seen)
+        {
+            var open = new Stack<Term>([start]);
+            while (open.TryPop(out var current))
+            {
+                if (seen.Add(current))
+                {
+                    foreach (var source in sources[current])
+                    {
+                        open.Push(source);
+                    }
+                }
+            }
+
+            return seen;
+        }
+    }
+
+    // Every result of one step, the outermost and leftmost first.
+    private IEnumerable<Term> Reducts(Term term)
+    {
+        foreach (var rewritten in RootReducts(term))
+        {
+            yield return rewritten;
+        }
+
+        for (var index = 0; index < term.Arguments.Count; index++)
+        {
+            foreach (var argument in Reducts(term.Arguments[index]))
+            {
+                yield return new Term(term.Symbol, [.. term.Arguments.Take(index), argument, .. term.Arguments.Skip(index + 1)]);
+            }
+        }
+    }
+
+    private IEnumerable<Term> RootReducts(Term term)
     {
         foreach (var rule in _rules)
         {
@@ -67,14 +145,20 @@ public sealed class RewriteSystem
 
             if (TryMatch(rule.Left, term, substitution))
             {
-                rewritten = Unifier.Apply(rule.Right, substitution);
-                return true;
+                yield return Instantiate(rule.Right, substitution);
             }
         }
-
-        rewritten = term;
-        return false;
     }
+
+    // Replaces the rule's variables once. The terms put in their place may have variables of the same names, which
+    // belong to the rewritten term and stay as they are.
+    private static Term Instantiate(Term pattern, Dictionary<string, Term> substitution) =>
+        pattern.IsVariable
+            ? substitution[pattern.Symbol]
+            : new Term(pattern.Symbol, [.. pattern.Arguments.Select(argument => Instantiate(argument, substitution))]);
+
+    private static IEnumerable<string> Variables(Term term) =>
+        term.IsVariable ? [term.Symbol] : term.Arguments.SelectMany(Variables);
 
     private static bool TryMatch(Term pattern, Term term, Dictionary<string, Term> substitution)
     {

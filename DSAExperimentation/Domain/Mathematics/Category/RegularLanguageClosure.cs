@@ -2,6 +2,8 @@ using DSAExperimentation.DataStructures.Graphs.Automata;
 
 namespace DSAExperimentation.Domain.Mathematics.Category;
 
+// A word can leave one automaton and still be accepted by the other, or by the complement, so every operation starts
+// from complete automata.
 /// <summary>Closure of regular languages under the Boolean operations via product DFAs.</summary>
 public static class RegularLanguageClosure
 {
@@ -17,28 +19,20 @@ public static class RegularLanguageClosure
     /// <returns>A DFA accepting the intersection.</returns>
     public static Dfa Intersection(Dfa left, Dfa right) => Product(left, right, (first, second) => first && second);
 
-    /// <summary>The complement of a complete DFA over its alphabet.</summary>
+    /// <summary>The complement of a DFA's language among the words over its alphabet.</summary>
     /// <param name="dfa">The automaton.</param>
     /// <returns>A DFA accepting the complement language.</returns>
     public static Dfa Complement(Dfa dfa)
     {
         ArgumentNullException.ThrowIfNull(dfa);
-        var transitions = new int[dfa.StateCount][];
-        var accepting = new bool[dfa.StateCount];
+        var complete = dfa.Completed();
 
-        for (var state = 0; state < dfa.StateCount; state++)
-        {
-            transitions[state] = new int[dfa.Alphabet.Count];
-            for (var symbol = 0; symbol < dfa.Alphabet.Count; symbol++)
-            {
-                var target = dfa.Transition(state, dfa.Alphabet[symbol]);
-                transitions[state][symbol] = target < 0 ? state : target;
-            }
-
-            accepting[state] = !dfa.IsAccepting(state);
-        }
-
-        return new Dfa(dfa.Alphabet, transitions, accepting, dfa.StartState);
+        return new Dfa(
+            complete.Alphabet,
+            [.. Enumerable.Range(0, complete.StateCount).Select(state =>
+                complete.Alphabet.Select(symbol => complete.Transition(state, symbol)).ToArray())],
+            [.. Enumerable.Range(0, complete.StateCount).Select(state => !complete.IsAccepting(state))],
+            complete.StartState);
     }
 
     private static Dfa Product(Dfa left, Dfa right, Func<bool, bool, bool> acceptingRule)
@@ -50,6 +44,7 @@ public static class RegularLanguageClosure
             throw new ArgumentException("Product automata need the same alphabet.", nameof(right));
         }
 
+        (left, right) = (left.Completed(), right.Completed());
         var stateCount = left.StateCount * right.StateCount;
         var transitions = new int[stateCount][];
         var accepting = new bool[stateCount];
@@ -64,9 +59,7 @@ public static class RegularLanguageClosure
                 {
                     var firstTarget = left.Transition(first, left.Alphabet[symbol]);
                     var secondTarget = right.Transition(second, right.Alphabet[symbol]);
-                    transitions[state][symbol] = firstTarget < 0 || secondTarget < 0
-                        ? -1
-                        : (firstTarget * right.StateCount) + secondTarget;
+                    transitions[state][symbol] = (firstTarget * right.StateCount) + secondTarget;
                 }
 
                 accepting[state] = acceptingRule(left.IsAccepting(first), right.IsAccepting(second));

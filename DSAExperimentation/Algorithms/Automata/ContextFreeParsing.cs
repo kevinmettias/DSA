@@ -2,8 +2,19 @@ namespace DSAExperimentation.Algorithms.Automata;
 
 /// <summary>A production rule: a nonterminal rewriting to a sequence of grammar symbols.</summary>
 /// <param name="Left">The left-hand nonterminal.</param>
-/// <param name="Right">The right-hand symbol sequence; terminals are one-character symbols not in the nonterminal set.</param>
-public sealed record GrammarRule(string Left, string Right);
+/// <param name="Right">
+/// The right-hand symbols. Each is the name of a nonterminal, or a terminal of one character that names none.
+/// </param>
+public sealed record GrammarRule(string Left, IReadOnlyList<string> Right)
+{
+    /// <summary>Builds a rule whose right-hand symbols are single characters.</summary>
+    /// <param name="left">The left-hand nonterminal.</param>
+    /// <param name="right">The right-hand symbols, one for each character.</param>
+    public GrammarRule(string left, string right)
+        : this(left, [.. right.Select(symbol => symbol.ToString())])
+    {
+    }
+}
 
 /// <summary>A context-free grammar whose nonterminals are named symbols and terminals are characters.</summary>
 /// <param name="start">The start nonterminal.</param>
@@ -33,7 +44,7 @@ public static class CykParser
     {
         ArgumentNullException.ThrowIfNull(grammar);
         ArgumentNullException.ThrowIfNull(input);
-        if (grammar.Rules.Any(rule => rule.Right.Length is not (1 or 2)))
+        if (grammar.Rules.Any(rule => rule.Right.Count is not (1 or 2)))
         {
             throw new ArgumentException("Every rule needs one or two symbols on its right.", nameof(grammar));
         }
@@ -60,9 +71,9 @@ public static class CykParser
                 for (var split = start; split < end; split++)
                 {
                     cell.UnionWith(grammar.Rules
-                        .Where(rule => rule.Right.Length == 2
-                            && table[start, split].Contains(rule.Right[0].ToString())
-                            && table[split + 1, end].Contains(rule.Right[1].ToString()))
+                        .Where(rule => rule.Right.Count == 2
+                            && table[start, split].Contains(rule.Right[0])
+                            && table[split + 1, end].Contains(rule.Right[1]))
                         .Select(rule => rule.Left));
                 }
 
@@ -80,9 +91,9 @@ public static class CykParser
         while (grew)
         {
             grew = false;
-            foreach (var rule in grammar.Rules.Where(rule => rule.Right.Length == 1))
+            foreach (var rule in grammar.Rules.Where(rule => rule.Right.Count == 1))
             {
-                grew |= cell.Contains(rule.Right) && cell.Add(rule.Left);
+                grew |= cell.Contains(rule.Right[0]) && cell.Add(rule.Left);
             }
         }
     }
@@ -100,8 +111,8 @@ public static class EarleyParser
         ArgumentNullException.ThrowIfNull(grammar);
         ArgumentNullException.ThrowIfNull(input);
         var rules = grammar.Rules.ToList();
-        var start = $"__START__";
-        rules.Add(new GrammarRule(start, grammar.Start));
+        var start = "__START__";
+        rules.Add(new GrammarRule(start, [grammar.Start]));
 
         var chart = new List<HashSet<(int Rule, int Dot, int Origin)>>();
         for (var index = 0; index <= input.Length; index++)
@@ -121,17 +132,17 @@ public static class EarleyParser
                 var item = pending.Dequeue();
                 var (ruleIndex, dot, origin) = item;
                 var rule = rules[ruleIndex];
-                if (dot == rule.Right.Length)
+                if (dot == rule.Right.Count)
                 {
                     foreach (var predicate in chart[origin].ToArray())
                     {
                         var predicateRule = rules[predicate.Rule];
-                        if (predicate.Dot >= predicateRule.Right.Length)
+                        if (predicate.Dot >= predicateRule.Right.Count)
                         {
                             continue;
                         }
 
-                        var symbol = predicateRule.Right[predicate.Dot].ToString();
+                        var symbol = predicateRule.Right[predicate.Dot];
                         if (grammar.Nonterminals.Contains(symbol) && symbol == rule.Left
                             && chart[position].Add((predicate.Rule, predicate.Dot + 1, predicate.Origin)))
                         {
@@ -142,7 +153,7 @@ public static class EarleyParser
                     continue;
                 }
 
-                var next = rule.Right[dot].ToString();
+                var next = rule.Right[dot];
                 if (grammar.Nonterminals.Contains(next))
                 {
                     foreach (var (candidateIndex, candidate) in rules.Select((candidate, index) => (index, candidate)))
@@ -180,7 +191,7 @@ public static class EarleyParser
             grew = false;
             foreach (var rule in rules)
             {
-                grew |= rule.Right.All(symbol => nullable.Contains(symbol.ToString())) && nullable.Add(rule.Left);
+                grew |= rule.Right.All(symbol => nullable.Contains(symbol)) && nullable.Add(rule.Left);
             }
         }
 

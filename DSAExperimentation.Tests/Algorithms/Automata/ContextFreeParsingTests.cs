@@ -29,6 +29,28 @@ public sealed class ContextFreeParsingTests
     }
 
     [Fact]
+    public void Parsers_ReadNonterminalsWithLongNames()
+    {
+        var grammar = new ContextFreeGrammar(
+            "Sum",
+            new HashSet<string> { "Sum", "Rest", "Plus" },
+            [
+                new GrammarRule("Sum", ["Sum", "Rest"]),
+                new GrammarRule("Sum", "a"),
+                new GrammarRule("Rest", ["Plus", "Sum"]),
+                new GrammarRule("Plus", "+"),
+            ]);
+
+        foreach (var accepts in new[] { CykParser.Accepts, EarleyParser.Accepts })
+        {
+            Assert.True(accepts(grammar, "a"));
+            Assert.True(accepts(grammar, "a+a+a"));
+            Assert.False(accepts(grammar, "a+"));
+            Assert.False(accepts(grammar, "Sum"));
+        }
+    }
+
+    [Fact]
     public void CykParser_AUnitRule_CarriesWhatItsNonterminalDerives()
     {
         var grammar = new ContextFreeGrammar("S", Nonterminals, [new("S", "A"), new("A", "a")]);
@@ -77,14 +99,22 @@ public sealed class ContextFreeParsingTests
                     string.Concat(Enumerable.Range(0, random.Next(shortestRule, longestRule + 1)).Select(_ => "SABab"[random.Next(5)])))),
             ];
             var grammar = new ContextFreeGrammar("S", Nonterminals, rules);
+            var renamed = new ContextFreeGrammar(
+                LongName("S"),
+                Nonterminals.Select(LongName).ToHashSet(),
+                [.. rules.Select(rule => new GrammarRule(LongName(rule.Left), [.. rule.Right.Select(LongName)]))]);
+            var language = Language(rules);
 
-            Assert.Equal(Language(rules).Order(StringComparer.Ordinal), words.Where(word => accepts(grammar, word)).Order(StringComparer.Ordinal));
+            Assert.All(words, word => Assert.Equal(language.Contains(word), accepts(grammar, word)));
+            Assert.All(words, word => Assert.Equal(language.Contains(word), accepts(renamed, word)));
         }
     }
 
+    private static string LongName(string symbol) => Nonterminals.Contains(symbol) ? $"{symbol}ab" : symbol;
+
     private static HashSet<string> Language(GrammarRule[] rules)
     {
-        var languages = Nonterminals.ToDictionary(nonterminal => nonterminal[0], _ => new HashSet<string>());
+        var languages = Nonterminals.ToDictionary(nonterminal => nonterminal, _ => new HashSet<string>());
         var grew = true;
         while (grew)
         {
@@ -94,18 +124,18 @@ public sealed class ContextFreeParsingTests
                 IEnumerable<string> derived = [""];
                 foreach (var symbol in rule.Right)
                 {
-                    string[] next = languages.TryGetValue(symbol, out var words) ? [.. words] : [symbol.ToString()];
+                    string[] next = languages.TryGetValue(symbol, out var words) ? [.. words] : [symbol];
                     derived = [.. from word in derived from tail in next where word.Length + tail.Length <= LongestWord select word + tail];
                 }
 
                 foreach (var word in derived)
                 {
-                    grew |= languages[rule.Left[0]].Add(word);
+                    grew |= languages[rule.Left].Add(word);
                 }
             }
         }
 
-        return languages['S'];
+        return languages["S"];
     }
 
     private static IEnumerable<string> Words(string alphabet, int length) => length == 0

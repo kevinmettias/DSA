@@ -10,7 +10,10 @@ public static class FormalLanguageFacts
     public static bool IsContainedIn(ChomskyClass smaller, ChomskyClass larger) =>
         (int)smaller <= (int)larger;
 
-    /// <summary>Tests the pumping property for a finite word and pumping length.</summary>
+    /// <summary>
+    /// Tests the pumping property for a finite word and pumping length: the word splits into xyz with y nonempty and
+    /// xy no longer than the pumping length, such that xyⁱz is in the language for every i from 0 to 4.
+    /// </summary>
     /// <param name="language">The language membership predicate.</param>
     /// <param name="word">The word to pump.</param>
     /// <param name="pumpingLength">The pumping length p.</param>
@@ -33,7 +36,7 @@ public static class FormalLanguageFacts
                 var suffix = word[(split + yLength)..];
                 var pumped = true;
 
-                for (var repetition = 2; repetition <= 4 && pumped; repetition++)
+                for (var repetition = 0; repetition <= 4 && pumped; repetition++)
                 {
                     var candidate = prefix + string.Concat(Enumerable.Repeat(middle, repetition)) + suffix;
                     pumped = language(candidate);

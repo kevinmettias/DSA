@@ -3,7 +3,7 @@ using DSAExperimentation.DataStructures.Associative.Spatial;
 namespace DSAExperimentation.Domain.Mathematics.Topology;
 
 // W16 convex collision geometry over ISupportShape: GJK closest-distance descent on the
-// Minkowski difference, EPA penetration refinement from the enclosing simplex, MPR agreement
+// Minkowski difference, EPA penetration refinement from an inscribed polygon, MPR agreement
 // surface, and sweep-and-prune broad-phase box overlap detection.
 /// <summary>GJK distance and intersection over support-function convex shapes.</summary>
 public static class Gjk
@@ -181,10 +181,17 @@ public readonly record struct ContactInfo(
     (double X, double Y) FirstPoint,
     (double X, double Y) SecondPoint);
 
+// The depth is the least distance from the origin to the boundary of the Minkowski difference, which contains it.
+// A convex polygon with its corners on that boundary is grown at the side nearest the origin. That side bounds the
+// depth from below, or lies on the wrong side of the origin and has to grow; the difference's extent along any normal
+// bounds the depth from above and is a translation that separates the shapes. The two meet at the answer.
 /// <summary>EPA penetration depth refinement for intersecting support shapes.</summary>
 public static class Epa
 {
     private const double Tolerance = 1e-9;
+    private const int MaximumIterations = 256;
+
+    private static readonly (double X, double Y)[] AxisDirections = [(1.0, 0.0), (0.0, 1.0), (-1.0, 0.0), (0.0, -1.0)];
 
     /// <summary>Computes penetration depth for intersecting convex shapes.</summary>
     /// <param name="first">The first shape.</param>
@@ -208,85 +215,64 @@ public static class Epa
             return new ContactInfo(0.0, (0, 0), (0, 0), (0, 0));
         }
 
-        if (closest.Simplex.Count < 3)
+        // The farthest points right, up, left and down, in counterclockwise order.
+        var polygon = AxisDirections
+            .Select(direction => Gjk.MinkowskiSupport(first, second, direction.X, direction.Y))
+            .Distinct()
+            .ToList();
+
+        if (polygon.Count == 1)
         {
-            return ProbeContact(first, second);
+            // Both shapes are points, and they coincide.
+            return BuildContact(first, second, 0.0, AxisDirections[0]);
         }
 
-        var simplex = new List<(double X, double Y)>(closest.Simplex);
+        var leastDepth = double.PositiveInfinity;
+        (double X, double Y) leastNormal = (0.0, 0.0);
 
-        if (Cross(simplex[0], simplex[1], simplex[2]) < 0)
+        for (var iteration = 0; iteration < MaximumIterations; iteration++)
         {
-            (simplex[1], simplex[2]) = (simplex[2], simplex[1]);
-        }
+            var (edge, distance, normal) = NearestEdge(polygon);
+            var support = Gjk.MinkowskiSupport(first, second, normal.X, normal.Y);
+            var depth = (support.X * normal.X) + (support.Y * normal.Y);
 
-        for (var iteration = 0; iteration < 64; iteration++)
-        {
-            var bestEdge = 0;
-            var bestDistance = double.PositiveInfinity;
-            (double X, double Y) bestNormal = (0.0, 0.0);
-
-            for (var index = 0; index < simplex.Count; index++)
+            if (depth < leastDepth)
             {
-                var a = simplex[index];
-                var b = simplex[(index + 1) % simplex.Count];
-                var edge = (X: b.X - a.X, Y: b.Y - a.Y);
-                (double X, double Y) normal = (edge.Y, -edge.X);
-                var length = Math.Sqrt((normal.X * normal.X) + (normal.Y * normal.Y));
-
-                if (length <= Tolerance)
-                {
-                    continue;
-                }
-
-                normal = (X: normal.X / length, Y: normal.Y / length);
-
-                if (((a.X * normal.X) + (a.Y * normal.Y)) < 0)
-                {
-                    normal = (X: -normal.X, Y: -normal.Y);
-                }
-
-                var distance = (a.X * normal.X) + (a.Y * normal.Y);
-
-                if (distance < bestDistance)
-                {
-                    bestDistance = distance;
-                    bestEdge = index;
-                    bestNormal = normal;
-                }
+                (leastDepth, leastNormal) = (depth, normal);
             }
 
-            var support = Gjk.MinkowskiSupport(first, second, bestNormal.X, bestNormal.Y);
-            var projection = (support.X * bestNormal.X) + (support.Y * bestNormal.Y);
-
-            if (projection - bestDistance <= Tolerance)
+            if (leastDepth - distance <= Tolerance || depth - distance <= Tolerance)
             {
-                var depth = Math.Max(0.0, bestDistance);
-                return BuildContact(first, second, depth, bestNormal);
+                break;
             }
 
-            simplex.Insert(bestEdge + 1, support);
+            polygon.Insert(edge + 1, support);
         }
 
-        return ProbeContact(first, second);
+        return BuildContact(first, second, Math.Max(0.0, leastDepth), leastNormal);
     }
 
-    private static ContactInfo ProbeContact(ISupportShape first, ISupportShape second)
+    // The side whose outward normal has the least distance from the origin, negative when the origin is outside it.
+    private static (int Edge, double Distance, (double X, double Y) Normal) NearestEdge(
+        List<(double X, double Y)> polygon)
     {
-        var minimum = double.PositiveInfinity;
-        var bestDirection = (1.0, 0.0);
-        foreach (var (dx, dy) in new[] { (1.0, 0.0), (-1.0, 0.0), (0.0, 1.0), (0.0, -1.0) })
+        var nearest = (Edge: 0, Distance: double.PositiveInfinity, Normal: (X: 0.0, Y: 0.0));
+
+        for (var index = 0; index < polygon.Count; index++)
         {
-            var support = Gjk.MinkowskiSupport(first, second, dx, dy);
-            var depth = Math.Abs((support.X * dx) + (support.Y * dy));
-            if (depth < minimum)
+            var (a, b) = (polygon[index], polygon[(index + 1) % polygon.Count]);
+            var (x, y) = (b.Y - a.Y, a.X - b.X);
+            var length = Math.Sqrt((x * x) + (y * y));
+            var normal = (X: x / length, Y: y / length);
+            var distance = (a.X * normal.X) + (a.Y * normal.Y);
+
+            if (distance < nearest.Distance)
             {
-                minimum = depth;
-                bestDirection = (dx, dy);
+                nearest = (index, distance, normal);
             }
         }
 
-        return BuildContact(first, second, minimum, bestDirection);
+        return nearest;
     }
 
     private static ContactInfo BuildContact(
@@ -299,12 +285,6 @@ public static class Epa
         var secondPoint = second.Support(-normal.X, -normal.Y);
         return new ContactInfo(depth, normal, firstPoint, secondPoint);
     }
-
-    private static double Cross(
-        (double X, double Y) first,
-        (double X, double Y) second,
-        (double X, double Y) third) =>
-        ((second.X - first.X) * (third.Y - first.Y)) - ((second.Y - first.Y) * (third.X - first.X));
 }
 
 /// <summary>MPR portal refinement with its own support-space closest and portal expansion.</summary>

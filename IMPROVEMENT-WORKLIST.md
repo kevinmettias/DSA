@@ -528,22 +528,49 @@ Rules for every item: start each fix with a test that fails on the current code 
     - **Fixed 2026-12-23.** `SymplecticModels.LegendreHamiltonian` searches velocities only up to 4: v²/2 at p=10 gives 32; it should be 50.
     - **Fixed 2026-12-23.** `FixedPoint.FromInt(2^40, 32)` returns 0 instead of throwing, because `checked` does not cover `<<`. The surreal-number code in `PartizanGames` had the same fault in addition, and `1` compared equal to `1/2^128`; both are fixed.
 
-- **X2. Reproduce, then fix, the reported wrong results (in progress, 2026-12-23).** Done when each entry is either a failing test followed by a fix, or struck with the output that disproves it.
-  - Logic, types and rewriting: `DependentTypeChecker` (no capture avoidance, unchecked lambda domains, alpha-equivalent terms not convertible); `SystemF` (ΛX does not check that X is free in the environment); `UnionFindUnifier` (succeeds on `a=b` and on `{x=a, y=b, x=y}`); `RewriteSystem` (outermost normalization never rechecks the root, `IsConfluentOn` is wrong in both directions, f(?x)→g(?x) recurses forever); `OntologyReasoner` (`inverseOf` works one way only).
-  - Automata: the regex compiler (the empty regex accepts the empty string); `RegularLanguageClosure` (union and complement are wrong for partial DFAs); `PushdownAutomaton` (does not terminate on a Z→ZZ ε-loop); `FormalLanguageFacts` (never pumps down); `ElementaryAutomata` (labels 224 rules "Complex"); parsers with multi-character nonterminals.
-  - Graphs, search and geometry: `KargerMinCut` on `(3, [(0,0)])` never ends (fixed with X1 in `a2dbbc6bc`: it returns 0); `IdaStar` never reports "unreachable" when it can reach a cycle; `MinCostFlow` loops on negative cycles; the EPA depth in `ConvexCollision` (two identical unit diamonds give 2.0, not 1.414); `Morphology` dilation does not reflect the structuring element; `ConvolutionKernels` computes correlation.
+- **X2. Reproduce, then fix, the reported wrong results (done, 2026-12-23).** Done when each entry is either a failing test followed by a fix, or struck with the output that disproves it. Every entry pointed at a real defect. Two described it wrongly and are marked corrected.
+  - Logic, types and rewriting:
+    - **Fixed 2026-12-23.** `DependentTypeChecker` had no capture avoidance, did not check that a lambda's domain is a type, and did not convert terms that differ in bound names. It also skipped the domain of a binder that shadows the substituted variable, and confused an outer variable with a binder of the same name. Random terms now agree with an evaluator that never substitutes.
+    - **Fixed 2026-12-23.** `SystemF` let ΛX quantify over an X that is free in the environment, so `(ΛX. x)@Int` with `x : X` had type `Int`. The binder is now renamed, and the type is `X`.
+    - **Fixed 2026-12-23.** `UnionFindUnifier` succeeded on `a=b` and on `{x=a, y=b, x=y}`. It also ignored arguments, so `f(a)=f(b)` succeeded; it now refuses terms that are not flat.
+    - **Fixed 2026-12-23.** `RewriteSystem`: outermost normalization never rechecked the root, `IsConfluentOn` was wrong in both directions, and f(?x)→g(?x) recursed forever. Confluence is now decided over all reducts, and `IsConfluentOn` throws when there are more than its limit.
+    - **Fixed 2026-12-23.** **Corrected:** the type is `RdfOntology`, not `OntologyReasoner`. Its `inverseOf` worked one way only, and `subPropertyOf` was not transitive.
+  - Automata:
+    - **Fixed 2026-12-23.** The regex compiler gave the empty regex the empty string. `Minimize` also kept unreachable and dead states, and `SyntacticMonoid` threw on automata with missing transitions.
+    - **Fixed 2026-12-23.** `RegularLanguageClosure`: union and complement were wrong for partial DFAs. They now start from `Dfa.Completed`.
+    - **Fixed 2026-12-23.** `PushdownAutomaton` did not terminate on a Z→ZZ ε-loop. It now tabulates where each stack symbol can be popped, which is finite.
+    - **Fixed 2026-12-23.** `FormalLanguageFacts` never pumped down.
+    - **Fixed 2026-12-23.** `ElementaryAutomata` labelled 224 rules "Complex". Every rule now has the class of its family in table 2 of Martínez, "A Note on Elementary Cellular Automata Classification" (arXiv:1306.5577).
+    - **Fixed 2026-12-23.** The parsers could not read nonterminals with more than one character. `GrammarRule.Right` is now a list of symbols.
+  - Graphs, search and geometry:
+    - **Fixed with X1 in `a2dbbc6bc`.** `KargerMinCut` on `(3, [(0,0)])` never ended; it returns 0.
+    - **Fixed 2026-12-23.** `IdaStar` never reported "unreachable" when it could reach a cycle; it overflowed the stack.
+    - **Fixed 2026-12-23.** `MinCostFlow` looped on negative cycles. It fills them first, and matches every integral flow on small random networks.
+    - **Fixed 2026-12-23.** `Epa` in `ConvexCollision` gave 2.0 for two identical unit diamonds; it gives √2. Random triangles match the separating-axis depth.
+    - **Fixed 2026-12-23.** `Morphology.Dilate` did not reflect the structuring element, so it was not adjoint to erosion.
+    - **Fixed 2026-12-23.** `ConvolutionKernels.Convolve` computed correlation. It now convolves, and `Correlate` does what it did before; the Sobel and Laplacian stencils use that.
   - Statistics, learning and games:
     - **Fixed 2026-12-23.** `SampleLikelihood.IsSufficient` treated 0/0 as equal, and `MaximumLikelihood` and `LikelihoodRatioStatistic` underflowed with many observations. All three now compare logarithms.
     - **Fixed 2026-12-23.** The decision tree in `ClassicLearning` collapsed XOR plus a constant column, because the constant column ties with the useful ones.
     - **Fixed 2026-12-23.** "Iterated strict dominance" in `NormalFormGames` was one pass of weak dominance over rows only.
-  - Statistics and sketches: `GreenwaldKhannaSketch` exceeds its own `RankErrorBound`; `TDigestSketch` has its scale limit inverted; `CountSketch` takes its sign from bit 63 of a 32-bit hash; `RiskMeasures.ConditionalValueAtRisk` is the tail conditional expectation, not expected shortfall (six returns at 80% give −0.15 where Rockafellar and Uryasev's definition gives −0.183), and its test asserts the first.
+  - Statistics and sketches:
+    - **Fixed 2026-12-23.** **Corrected:** `GreenwaldKhannaSketch` did not exceed its own `RankErrorBound`, because that bound was 2εn. Its error did reach 2.00 εn, twice the εn that Greenwald and Khanna guarantee and that its parameter names, and it lost the minimum. The bound is now εn, and it holds.
+    - **Fixed 2026-12-23.** `TDigestSketch` had its scale limit inverted, so its centroids were heaviest at the two ends, where they should be lightest.
+    - **Fixed 2026-12-23.** `CountSketch` took its sign from bit 63 of a 32-bit hash, so all items of a row had the same sign and errors never cancelled.
+    - **Fixed 2026-12-23.** `RiskMeasures.ConditionalValueAtRisk` was the tail conditional expectation, not expected shortfall, and its test asserted the first. Six returns at 80% gave −0.15; Rockafellar and Uryasev's definition gives −0.183.
   - Linear algebra, control and physics:
     - **Fixed 2026-12-23.** `MatrixRank` used an absolute 1e-12 tolerance, so `StateSpaceModel.IsControllable` was often wrong. The rank is now relative to the matrix, and controllability and observability share an orthonormal basis of the reachable space.
     - **Fixed 2026-12-23.** `OpenLoopResponse.NyquistEncirclements` threw for integrators and missed slow dynamics. It now counts the turns exactly with `SturmChain` and samples nothing, so its range and sample-count parameters are gone.
     - **Fixed 2026-12-23.** `GroundEnergy` and `SemidefiniteProgramming` were inaccurate with repeated eigenvalues. Both use `SymmetricSpectrum`, which `GraphLaplacian.Spectrum` now shares; that method stopped after 100 rotations whether or not it had converged.
     - **Fixed 2026-12-23.** `GroebnerBasis.Reduce` reduced leading terms only.
     - **Corrected 2026-12-23.** `GhzNonlocality` applied −Y. No output was wrong: Y occurs in pairs in every term, so the sign cancels and no test can tell the two apart.
-  - Systems and text: `BidirectionalText` misorders digits after Hebrew, and its test asserts the wrong order (check against UAX #9); `MvccStore` has no write-write conflict check; the R-tree's "quadratic" split is not quadratic; `RrbVector` reaches depth 997 after 1000 appends; a duplicate `AddReference` leaks in `ModeledCollectors`; `InteractiveProofs` denies AC⊆NC.
+  - Systems and text:
+    - **Fixed 2026-12-23.** `BidirectionalText` misordered digits after Hebrew, and its test asserted the wrong order. It now follows rules W1 to W7, N1, N2, I1, I2, L1 and L2 of UAX #9. A one-time run over Unicode's `BidiTest.txt` gave 0 wrong results in the 45,292 cases without embedding controls, paragraph separators or boundary neutrals, which it does not implement.
+    - **Fixed 2026-12-23.** `MvccStore` had no write-write conflict check. `TryCommit` lets the first committer win.
+    - **Fixed 2026-12-23.** The R-tree's "quadratic" split was not Guttman's quadratic split.
+    - **Fixed 2026-12-23.** `RrbVector` reached depth 997 after 1000 appends. It is now a relaxed radix tree whose leaves are all equally deep.
+    - **Fixed 2026-12-23.** A duplicate `AddReference` leaked in `ReferenceCountingCollector`. A freed object also kept its references, and removing a root that was none lowered a count.
+    - **Fixed 2026-12-23.** `InteractiveProofs` denied AC⊆NC.
 
 - **X3. Replace or remove the hollow stand-ins and the tests that cannot fail (not started, 2026-12-23).** These return a constant, repeat their input or compute one side twice, so a covered topic has no implementation behind it. Done when each type computes what it claims or is gone, and each listed test fails if its subject is broken on purpose.
   - Read and confirmed: `NoFreeLunch.ExpectedAccuracy` ignores the prediction and always gives 0.5; `EnvelopeCorollaries` returns `utility`, `price/2`, `income/price` and `a*b` for four named theorems; `RiceReduction` is `halts ? a : b`.
@@ -551,7 +578,7 @@ Rules for every item: start each fix with a test that fails on the current code 
   - Reported constants and strings presented as results: `TsirelsonBound.Correlator`, `UniversalGateSets.SolovayKitaev`, `ExpectedUtility.Theorem`, `LimitTheorems`, `SpacetimeLaws`, `YangMills.AbelianFieldsCommute`.
   - Reported names that claim more than the code does: `CircuitDag` "high-level synthesis" is a ripple-carry adder; the CDCL solver counts one-level backjumps as non-chronological; "MPR" is angle sampling; linking number is presented as topological chirality.
   - Tests that cannot fail: `QuantumModelsTests` compares a value near 1e-34 to 15 decimal places; `Assert.NotEmpty` on theorem strings; and the tests for `EnvelopeTheorem`, `EnvelopeCorollaries`, `RiceReduction`, `InfinitaryLogic`, `NoFreeLunch`, `DiracIndexSpine`, `TsirelsonBound`, ATPG and floorplanning, and `MathematicalChemistry`.
-  - Tests that lock in a wrong value: the ones for `NetworkInformationModels`, `AdversaryMethod`, `StandardModelContent` and `BidirectionalText`.
+  - Tests that lock in a wrong value: the ones for `AdversaryMethod` and `StandardModelContent`. Those for `NetworkInformationModels` and `BidirectionalText` were corrected with X1 and X2.
 
 - **X4. Reset the coverage claims that were matched by word (not started, 2026-12-23).** 364 of the 445 requirements in [WORKLIST-REQUIREMENTS.json](WORKLIST-REQUIREMENTS.json) say `covered`. 154 of those carry the note "Worklist requirement matched globally to …": `d3d935aff` gave them evidence by matching words, not by checking the code. By reading, about 67 are plainly wrong: Hindley-Milner inference is matched to Minesweeper inference, the Chomsky hierarchy to a bounding-volume hierarchy, prospect theory to K-theory, the Shapley value to Hamming distances, channel capacity to channel routing, and Cramér–Rao to branch and bound. `FieldCoverageTests` cannot catch this, because it checks only that the named symbol and test exist.
   - Set all 154 to an unverified status first, then restore each one only after someone has read the symbol and its test against the requirement text. Most of the topics are implemented under another type, so most need the right symbol rather than new code.

@@ -1,7 +1,8 @@
 namespace DSAExperimentation.Domain.Media.Image;
 
-// Binary morphology over a finite rectangular image grid: dilation is the max-filter (join over the
-// structuring element) and erosion the min-filter (meet over it), and opening/closing compose them.
+// Binary morphology over a finite rectangular image grid. Dilation is the join over the reflected structuring element
+// (the Minkowski sum) and erosion the meet over the element itself. That makes the two adjoint, so that opening never
+// adds a cell and closing never removes one.
 /// <summary>Binary morphology: dilation, erosion, opening and closing.</summary>
 public static class Morphology
 {
@@ -19,7 +20,10 @@ public static class Morphology
         (-1, 1), (0, 1), (1, 1),
     ];
 
-    /// <summary>Dilates a binary image: a cell is set when any structuring-element neighbour is set.</summary>
+    /// <summary>
+    /// Dilates a binary image: the structuring element is stamped on every set cell, so a cell is set when stepping
+    /// back from it by some offset reaches a set cell.
+    /// </summary>
     /// <param name="image">The source image, indexed [row, column].</param>
     /// <param name="structuringElement">The relative neighbourhood offsets.</param>
     /// <returns>The dilated image of the same size.</returns>
@@ -35,8 +39,8 @@ public static class Morphology
             {
                 foreach (var (dx, dy) in neighbourhood)
                 {
-                    var sourceRow = row + dy;
-                    var sourceColumn = column + dx;
+                    var sourceRow = row - dy;
+                    var sourceColumn = column - dx;
 
                     if (sourceRow >= 0 && sourceRow < image.GetLength(0)
                         && sourceColumn >= 0 && sourceColumn < image.GetLength(1)

@@ -152,6 +152,17 @@ public sealed class RTree<TItem>
     /// <summary>The number of leaf nodes.</summary>
     public int LeafCount => _leafCount;
 
+    /// <summary>The bounding boxes of the leaf nodes in tree order.</summary>
+    public IReadOnlyList<Aabb> LeafBounds
+    {
+        get
+        {
+            var bounds = new List<Aabb>();
+            CollectLeafBounds(_root, bounds);
+            return bounds;
+        }
+    }
+
     /// <summary>Inserts a boxed item using least-enlargement descent and node splitting.</summary>
     /// <param name="box">The item's bounding box.</param>
     /// <param name="item">The payload.</param>
@@ -200,10 +211,10 @@ public sealed class RTree<TItem>
                 return (node, null);
             }
 
-            var (left, right) = SplitLeaf(node.Items);
+            var (left, right) = SplitQuadratic(node.Items, entry => entry.Box);
             _leafCount++;
-            return (new RTreeNode(ComputeLeafBounds(left), leaf: true) { Items = left },
-                new RTreeNode(ComputeLeafBounds(right), leaf: true) { Items = right });
+            return (new RTreeNode(left.Bounds, leaf: true) { Items = left.Entries },
+                new RTreeNode(right.Bounds, leaf: true) { Items = right.Entries });
         }
 
         RTreeNode bestChild = node.Children![0];
@@ -236,119 +247,67 @@ public sealed class RTree<TItem>
             return (node, null);
         }
 
-        var (leftChildren, rightChildren) = SplitInternal(node.Children);
-        return (new RTreeNode(ComputeChildBounds(leftChildren), leaf: false) { Children = leftChildren },
-            new RTreeNode(ComputeChildBounds(rightChildren), leaf: false) { Children = rightChildren });
+        var (leftChildren, rightChildren) = SplitQuadratic(node.Children, child => child.Bounds);
+        return (new RTreeNode(leftChildren.Bounds, leaf: false) { Children = leftChildren.Entries },
+            new RTreeNode(rightChildren.Bounds, leaf: false) { Children = rightChildren.Entries });
     }
 
-    private (List<(Aabb Box, TItem Item)> Left, List<(Aabb Box, TItem Item)> Right) SplitLeaf(
-        List<(Aabb Box, TItem Item)> items)
+    // Guttman's quadratic split. The two entries that would waste the most area together start the groups; then,
+    // one at a time, the entry with the strongest preference joins the group it enlarges less. A group that needs
+    // every remaining entry to reach the minimum takes them all.
+    private (SplitGroup<TEntry> Left, SplitGroup<TEntry> Right) SplitQuadratic<TEntry>(
+        List<TEntry> entries, Func<TEntry, Aabb> boxOf)
     {
-        var seedFirst = 0;
-        var seedSecond = 1;
-        var worstWaste = double.NegativeInfinity;
-        for (var first = 0; first < items.Count; first++)
+        var (first, second) = PickSeeds(entries, boxOf);
+        var left = new SplitGroup<TEntry>(entries[first], boxOf(entries[first]));
+        var right = new SplitGroup<TEntry>(entries[second], boxOf(entries[second]));
+        var rest = entries.Where((_, index) => index != first && index != second).ToList();
+
+        while (rest.Count > 0)
         {
-            for (var second = first + 1; second < items.Count; second++)
-            {
-                var waste = Area(items[first].Box.Union(items[second].Box))
-                    - Area(items[first].Box) - Area(items[second].Box);
-                if (waste > worstWaste)
-                {
-                    worstWaste = waste;
-                    seedFirst = first;
-                    seedSecond = second;
-                }
-            }
-        }
-
-        var left = new List<(Aabb Box, TItem Item)> { items[seedFirst] };
-        var right = new List<(Aabb Box, TItem Item)> { items[seedSecond] };
-        var leftBounds = items[seedFirst].Box;
-        var rightBounds = items[seedSecond].Box;
-        for (var index = 0; index < items.Count; index++)
-        {
-            if (index == seedFirst || index == seedSecond)
-            {
-                continue;
-            }
-
-            var item = items[index];
-            var remaining = items.Count - index;
-            var leftEnlargement = Area(leftBounds.Union(item.Box)) - Area(leftBounds);
-            var rightEnlargement = Area(rightBounds.Union(item.Box)) - Area(rightBounds);
-            var chooseLeft = left.Count < _minEntries
-                || (right.Count >= _minEntries && leftEnlargement < rightEnlargement - 1e-12)
-                || (right.Count >= _minEntries && Math.Abs(leftEnlargement - rightEnlargement) <= 1e-12
-                    && Area(leftBounds) < Area(rightBounds));
-            if (chooseLeft && left.Count < _maxEntries)
-            {
-                left.Add(item);
-                leftBounds = leftBounds.Union(item.Box);
-            }
-            else
-            {
-                right.Add(item);
-                rightBounds = rightBounds.Union(item.Box);
-            }
-
-            _ = remaining;
+            var starved = left.Entries.Count + rest.Count == _minEntries ? left
+                : right.Entries.Count + rest.Count == _minEntries ? right
+                : null;
+            var next = starved is null
+                ? rest.MaxBy(entry => Math.Abs(left.Enlargement(boxOf(entry)) - right.Enlargement(boxOf(entry))))!
+                : rest[0];
+            var group = starved ?? PreferredGroup(left, right, boxOf(next));
+            group.Add(next, boxOf(next));
+            rest.Remove(next);
         }
 
         return (left, right);
     }
 
-    private (List<RTreeNode> Left, List<RTreeNode> Right) SplitInternal(List<RTreeNode> children)
+    private static (int First, int Second) PickSeeds<TEntry>(List<TEntry> entries, Func<TEntry, Aabb> boxOf)
     {
-        var seedFirst = 0;
-        var seedSecond = 1;
+        var seeds = (First: 0, Second: 1);
         var worstWaste = double.NegativeInfinity;
-        for (var first = 0; first < children.Count; first++)
+
+        for (var first = 0; first < entries.Count; first++)
         {
-            for (var second = first + 1; second < children.Count; second++)
+            for (var second = first + 1; second < entries.Count; second++)
             {
-                var waste = Area(children[first].Bounds.Union(children[second].Bounds))
-                    - Area(children[first].Bounds) - Area(children[second].Bounds);
+                var (firstBox, secondBox) = (boxOf(entries[first]), boxOf(entries[second]));
+                var waste = Area(firstBox.Union(secondBox)) - Area(firstBox) - Area(secondBox);
                 if (waste > worstWaste)
                 {
                     worstWaste = waste;
-                    seedFirst = first;
-                    seedSecond = second;
+                    seeds = (first, second);
                 }
             }
         }
 
-        var left = new List<RTreeNode> { children[seedFirst] };
-        var right = new List<RTreeNode> { children[seedSecond] };
-        var leftBounds = children[seedFirst].Bounds;
-        var rightBounds = children[seedSecond].Bounds;
-        for (var index = 0; index < children.Count; index++)
-        {
-            if (index == seedFirst || index == seedSecond)
-            {
-                continue;
-            }
+        return seeds;
+    }
 
-            var child = children[index];
-            var leftEnlargement = Area(leftBounds.Union(child.Bounds)) - Area(leftBounds);
-            var rightEnlargement = Area(rightBounds.Union(child.Bounds)) - Area(rightBounds);
-            var chooseLeft = left.Count < _minEntries
-                || (right.Count >= _minEntries && leftEnlargement < rightEnlargement - 1e-12)
-                || (right.Count >= _minEntries && Math.Abs(leftEnlargement - rightEnlargement) <= 1e-12
-                    && Area(leftBounds) < Area(rightBounds));
-            if (chooseLeft && left.Count < _maxEntries)
-            {
-                left.Add(child);
-                leftBounds = leftBounds.Union(child.Bounds);
-            }
-            else
-            {
-                right.Add(child);
-                rightBounds = rightBounds.Union(child.Bounds);
-            }
-        }
-
-        return (left, right);
+    // The smaller enlargement wins, then the smaller area, then the fewer entries.
+    private static SplitGroup<TEntry> PreferredGroup<TEntry>(
+        SplitGroup<TEntry> left, SplitGroup<TEntry> right, Aabb box)
+    {
+        var leftCost = (left.Enlargement(box), Area(left.Bounds), left.Entries.Count);
+        var rightCost = (right.Enlargement(box), Area(right.Bounds), right.Entries.Count);
+        return leftCost.CompareTo(rightCost) <= 0 ? left : right;
     }
 
     private static void QueryNode(RTreeNode? node, Aabb query, List<TItem> result)
@@ -377,6 +336,25 @@ public sealed class RTree<TItem>
         }
     }
 
+    private static void CollectLeafBounds(RTreeNode? node, List<Aabb> bounds)
+    {
+        if (node is null)
+        {
+            return;
+        }
+
+        if (node.IsLeaf)
+        {
+            bounds.Add(node.Bounds);
+            return;
+        }
+
+        foreach (var child in node.Children!)
+        {
+            CollectLeafBounds(child, bounds);
+        }
+    }
+
     private static Aabb ComputeLeafBounds(List<(Aabb Box, TItem Item)> items)
     {
         var bounds = items[0].Box;
@@ -401,6 +379,21 @@ public sealed class RTree<TItem>
 
     private static double Area(Aabb box) =>
         Math.Max(0, box.MaxX - box.MinX) * Math.Max(0, box.MaxY - box.MinY);
+
+    private sealed class SplitGroup<TEntry>(TEntry seed, Aabb bounds)
+    {
+        public List<TEntry> Entries { get; } = [seed];
+
+        public Aabb Bounds { get; private set; } = bounds;
+
+        public double Enlargement(Aabb box) => Area(Bounds.Union(box)) - Area(Bounds);
+
+        public void Add(TEntry entry, Aabb box)
+        {
+            Entries.Add(entry);
+            Bounds = Bounds.Union(box);
+        }
+    }
 
     private sealed class RTreeNode(Aabb bounds, bool leaf)
     {

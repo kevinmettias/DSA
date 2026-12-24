@@ -1,3 +1,5 @@
+using System.Globalization;
+
 namespace DSAExperimentation.Algorithms.Sequences.Text;
 
 /// <summary>The paragraph base direction for bidirectional text.</summary>
@@ -10,69 +12,68 @@ public enum BidiBaseDirection
     RightToLeft,
 }
 
-/// <summary>The directional class of a character for the simplified bidi reordering.</summary>
+/// <summary>The bidirectional class of a character, with every neutral class merged into one.</summary>
 public enum BidiCharacterClass
 {
-    /// <summary>A left-to-right letter or other strongly LTR character.</summary>
+    /// <summary>A left-to-right letter or other strongly LTR character (L).</summary>
     LeftToRight,
 
-    /// <summary>A right-to-left letter such as Hebrew.</summary>
+    /// <summary>A right-to-left letter such as Hebrew (R).</summary>
     RightToLeft,
 
-    /// <summary>An Arabic letter treated as right-to-left.</summary>
+    /// <summary>An Arabic letter (AL): right-to-left, and it turns the digits after it into Arabic numbers.</summary>
     ArabicLetter,
 
-    /// <summary>A European decimal digit.</summary>
+    /// <summary>A European decimal digit (EN).</summary>
     EuropeanNumber,
 
-    /// <summary>An Arabic-Indic digit.</summary>
+    /// <summary>An Arabic-Indic digit (AN).</summary>
     ArabicNumber,
 
     /// <summary>Whitespace, punctuation or other neutral character.</summary>
     Neutral,
+
+    /// <summary>A plus or minus sign (ES), part of a number between two European digits.</summary>
+    EuropeanSeparator,
+
+    /// <summary>A currency, percent or degree sign (ET), part of a European number it touches.</summary>
+    EuropeanTerminator,
+
+    /// <summary>A comma, full stop, slash or colon (CS), part of a number between two digits of one kind.</summary>
+    CommonSeparator,
+
+    /// <summary>A combining mark (NSM), which takes the class of the character before it.</summary>
+    NonspacingMark,
 }
 
-// The Unicode bidirectional algorithm's core for plain text: classify strong, number and neutral
-// runs, resolve neutrals by their surrounding strong directions (falling back to the paragraph
-// direction), assign embedding levels, and apply rule L2's reversal from the highest level down.
-/// <summary>Reorders bidirectional text for display in storage order.</summary>
+// The Unicode Bidirectional Algorithm (UAX #9) for one paragraph whose base direction is given. Without
+// embedding, override and isolate controls the paragraph is a single run sequence with the base direction on
+// both sides, so the weak rules W1 to W7, the neutral rules N1 and N2, the implicit levels I1 and I2 and the
+// line rules L1 and L2 each run once over it. Not implemented: those controls, the bracket-pair rule N0, and the
+// removal of invisible characters such as the soft hyphen (X9), which are neutral here like every character
+// outside the basic plane.
+/// <summary>Reorders a paragraph of bidirectional text from logical to display order.</summary>
 public static class BidirectionalText
 {
-    private const int MaxLevel = 2;
-    private const char HebrewFirst = '\u0590';
-    private const char HebrewLast = '\u05FF';
-    private const char ArabicFirst = '\u0600';
-    private const char ArabicLast = '\u06FF';
-    private const char ArabicIndicZero = '\u0660';
-    private const char ArabicIndicNine = '\u0669';
+    private const int HighestLevel = 2;
 
     /// <summary>Classifies a character by its bidi role.</summary>
     /// <param name="character">The character.</param>
-    /// <returns>Its simplified bidi class.</returns>
-    public static BidiCharacterClass Classify(char character)
+    /// <returns>Its bidi class.</returns>
+    public static BidiCharacterClass Classify(char character) => character switch
     {
-        if (character is >= HebrewFirst and <= HebrewLast)
-        {
-            return BidiCharacterClass.RightToLeft;
-        }
-
-        if (character is >= ArabicIndicZero and <= ArabicIndicNine)
-        {
-            return BidiCharacterClass.ArabicNumber;
-        }
-
-        if (character is >= ArabicFirst and <= ArabicLast)
-        {
-            return BidiCharacterClass.ArabicLetter;
-        }
-
-        if (character is >= '0' and <= '9')
-        {
-            return BidiCharacterClass.EuropeanNumber;
-        }
-
-        return char.IsLetterOrDigit(character) ? BidiCharacterClass.LeftToRight : BidiCharacterClass.Neutral;
-    }
+        '+' or '-' => BidiCharacterClass.EuropeanSeparator,
+        ',' or '.' or '/' or ':' or '\u00A0' or '\u060C' => BidiCharacterClass.CommonSeparator,
+        '#' or '%' or '\u00B0' or '\u00B1' or '\u0609' or '\u060A' or '\u066A' =>
+            BidiCharacterClass.EuropeanTerminator,
+        (>= '0' and <= '9') or '\u00B2' or '\u00B3' or '\u00B9' or (>= '\u06F0' and <= '\u06F9') =>
+            BidiCharacterClass.EuropeanNumber,
+        (>= '\u0600' and <= '\u0605') or (>= '\u0660' and <= '\u0669') or '\u066B' or '\u066C' or '\u06DD' =>
+            BidiCharacterClass.ArabicNumber,
+        '\u0606' or '\u0607' or '\u060E' or '\u060F' or '\u06DE' or '\u06E9' => BidiCharacterClass.Neutral,
+        '\u060B' => BidiCharacterClass.ArabicLetter,
+        _ => ClassifyByCategory(character),
+    };
 
     /// <summary>Reorders a single paragraph for display, returning the visual-order characters.</summary>
     /// <param name="text">The logical-order paragraph.</param>
@@ -81,85 +82,219 @@ public static class BidirectionalText
     public static string Reorder(string text, BidiBaseDirection baseDirection = BidiBaseDirection.LeftToRight)
     {
         ArgumentNullException.ThrowIfNull(text);
-        if (text.Length == 0)
-        {
-            return text;
-        }
+        var (baseClass, baseLevel) = baseDirection == BidiBaseDirection.RightToLeft
+            ? (BidiCharacterClass.RightToLeft, 1)
+            : (BidiCharacterClass.LeftToRight, 0);
+        var classes = text.Select(Classify).ToArray();
 
-        var classes = new BidiCharacterClass[text.Length];
-        for (var index = 0; index < text.Length; index++)
-        {
-            classes[index] = Classify(text[index]);
-        }
+        ResolveMarksAndArabic(classes, baseClass);
+        ResolveNumberPunctuation(classes);
+        ResolveNumbersAfterLatin(classes, baseClass);
+        ResolveNeutrals(classes, baseClass);
 
-        ResolveNeutrals(classes, baseDirection);
-        var levels = AssignLevels(classes, baseDirection);
+        var levels = classes.Select(value => ImplicitLevel(value, baseLevel)).ToArray();
+        ResetSeparatorsAndTrailingSpace(text, levels, baseLevel);
+
         var characters = text.ToCharArray();
-        var highest = baseDirection == BidiBaseDirection.LeftToRight ? 1 : MaxLevel;
-
-        for (var level = highest; level >= 1; level--)
+        for (var level = HighestLevel; level >= 1; level--)
         {
             ReverseRunsAtLeast(characters, levels, level);
         }
 
+        RestoreSurrogatePairs(characters);
         return new string(characters);
     }
 
-    private static void ResolveNeutrals(BidiCharacterClass[] classes, BidiBaseDirection baseDirection)
+    private static BidiCharacterClass ClassifyByCategory(char character)
     {
-        var fallback = baseDirection == BidiBaseDirection.RightToLeft
-            ? BidiCharacterClass.RightToLeft
-            : BidiCharacterClass.LeftToRight;
+        switch (char.GetUnicodeCategory(character))
+        {
+            case UnicodeCategory.NonSpacingMark or UnicodeCategory.EnclosingMark:
+                return BidiCharacterClass.NonspacingMark;
+            case UnicodeCategory.CurrencySymbol:
+                return BidiCharacterClass.EuropeanTerminator;
+            case UnicodeCategory.Surrogate:
+                return BidiCharacterClass.Neutral;
+        }
+
+        switch (character)
+        {
+            case >= '\u0590' and <= '\u05FF':
+                return BidiCharacterClass.RightToLeft;
+            case >= '\u0600' and <= '\u06FF':
+                return BidiCharacterClass.ArabicLetter;
+        }
+
+        if (!char.IsLetterOrDigit(character)
+            && char.GetUnicodeCategory(character) is not (UnicodeCategory.SpacingCombiningMark
+                or UnicodeCategory.LetterNumber))
+        {
+            return BidiCharacterClass.Neutral;
+        }
+
+        return character switch
+        {
+            (>= '\u07C0' and <= '\u085F') or (>= '\uFB1D' and <= '\uFB4F') => BidiCharacterClass.RightToLeft,
+            (>= '\u0700' and <= '\u07BF') or (>= '\u0860' and <= '\u08FF') or (>= '\uFB50' and <= '\uFDFF')
+                or (>= '\uFE70' and <= '\uFEFF') => BidiCharacterClass.ArabicLetter,
+            _ => BidiCharacterClass.LeftToRight,
+        };
+    }
+
+    // W1: a mark takes the class before it. W2: a European digit whose last strong character is an Arabic
+    // letter is an Arabic number. W3: Arabic letters are then plain right-to-left.
+    private static void ResolveMarksAndArabic(BidiCharacterClass[] classes, BidiCharacterClass baseClass)
+    {
+        var previous = baseClass;
+        var afterArabicLetter = false;
 
         for (var index = 0; index < classes.Length; index++)
         {
-            if (classes[index] != BidiCharacterClass.Neutral)
+            if (classes[index] == BidiCharacterClass.NonspacingMark)
+            {
+                classes[index] = previous;
+            }
+
+            previous = classes[index];
+            switch (previous)
+            {
+                case BidiCharacterClass.LeftToRight or BidiCharacterClass.RightToLeft:
+                    afterArabicLetter = false;
+                    break;
+                case BidiCharacterClass.ArabicLetter:
+                    afterArabicLetter = true;
+                    classes[index] = BidiCharacterClass.RightToLeft;
+                    break;
+                case BidiCharacterClass.EuropeanNumber when afterArabicLetter:
+                    classes[index] = BidiCharacterClass.ArabicNumber;
+                    break;
+            }
+        }
+    }
+
+    // W4: one separator between two numbers of the same kind joins them (a sign only joins European ones).
+    // W5: terminators touching a European number join it. W6: whatever is left over is neutral.
+    private static void ResolveNumberPunctuation(BidiCharacterClass[] classes)
+    {
+        for (var index = 1; index < classes.Length - 1; index++)
+        {
+            var before = classes[index - 1];
+            var joins = classes[index] switch
+            {
+                BidiCharacterClass.EuropeanSeparator => before == BidiCharacterClass.EuropeanNumber,
+                BidiCharacterClass.CommonSeparator =>
+                    before is BidiCharacterClass.EuropeanNumber or BidiCharacterClass.ArabicNumber,
+                _ => false,
+            };
+
+            if (joins && classes[index + 1] == before)
+            {
+                classes[index] = before;
+            }
+        }
+
+        ReplaceRuns(classes, BidiCharacterClass.EuropeanTerminator, (before, after) =>
+            before == BidiCharacterClass.EuropeanNumber || after == BidiCharacterClass.EuropeanNumber
+                ? BidiCharacterClass.EuropeanNumber
+                : BidiCharacterClass.Neutral);
+
+        for (var index = 0; index < classes.Length; index++)
+        {
+            if (classes[index] is BidiCharacterClass.EuropeanSeparator or BidiCharacterClass.CommonSeparator)
+            {
+                classes[index] = BidiCharacterClass.Neutral;
+            }
+        }
+    }
+
+    // W7: a European number whose last strong character is left-to-right reads as part of that text.
+    private static void ResolveNumbersAfterLatin(BidiCharacterClass[] classes, BidiCharacterClass baseClass)
+    {
+        var strong = baseClass;
+
+        for (var index = 0; index < classes.Length; index++)
+        {
+            if (classes[index] is BidiCharacterClass.LeftToRight or BidiCharacterClass.RightToLeft)
+            {
+                strong = classes[index];
+            }
+            else if (classes[index] == BidiCharacterClass.EuropeanNumber
+                && strong == BidiCharacterClass.LeftToRight)
+            {
+                classes[index] = BidiCharacterClass.LeftToRight;
+            }
+        }
+    }
+
+    // N1: neutrals between two sides of one direction take it, and a number counts as right-to-left.
+    // N2: any other neutral takes the base direction.
+    private static void ResolveNeutrals(BidiCharacterClass[] classes, BidiCharacterClass baseClass)
+    {
+        ReplaceRuns(classes, BidiCharacterClass.Neutral, (before, after) =>
+            Side(before) == Side(after) ? Side(before) : baseClass);
+
+        BidiCharacterClass Side(BidiCharacterClass? neighbour) => neighbour switch
+        {
+            null => baseClass,
+            BidiCharacterClass.LeftToRight => BidiCharacterClass.LeftToRight,
+            _ => BidiCharacterClass.RightToLeft,
+        };
+    }
+
+    // Replaces each maximal run of one class by a class chosen from its neighbours, null at a paragraph end.
+    private static void ReplaceRuns(
+        BidiCharacterClass[] classes,
+        BidiCharacterClass target,
+        Func<BidiCharacterClass?, BidiCharacterClass?, BidiCharacterClass> replacement)
+    {
+        for (var start = 0; start < classes.Length; start++)
+        {
+            if (classes[start] != target)
             {
                 continue;
             }
 
-            var left = NearestStrong(classes, index, -1, fallback);
-            var right = NearestStrong(classes, index, 1, fallback);
-            classes[index] = Direction(left) == Direction(right) ? left : fallback;
+            var end = start;
+            while (end < classes.Length && classes[end] == target)
+            {
+                end++;
+            }
+
+            BidiCharacterClass? before = start == 0 ? null : classes[start - 1];
+            BidiCharacterClass? after = end == classes.Length ? null : classes[end];
+            Array.Fill(classes, replacement(before, after), start, end - start);
+            start = end - 1;
         }
     }
 
-    private static BidiCharacterClass NearestStrong(
-        BidiCharacterClass[] classes, int index, int step, BidiCharacterClass fallback)
+    // I1 and I2: even levels are left-to-right, so a number inside right-to-left text sits one level deeper.
+    private static int ImplicitLevel(BidiCharacterClass value, int baseLevel) => value switch
     {
-        for (var cursor = index + step; cursor >= 0 && cursor < classes.Length; cursor += step)
+        BidiCharacterClass.LeftToRight => 2 * baseLevel,
+        BidiCharacterClass.RightToLeft => 1,
+        _ => 2,
+    };
+
+    // L1: a separator, and the whitespace before it or at the end of the line, stays at the base level.
+    private static void ResetSeparatorsAndTrailingSpace(string text, int[] levels, int baseLevel)
+    {
+        var trailing = true;
+
+        for (var index = text.Length - 1; index >= 0; index--)
         {
-            if (classes[cursor] is not BidiCharacterClass.Neutral
-                && classes[cursor] is not BidiCharacterClass.EuropeanNumber
-                && classes[cursor] is not BidiCharacterClass.ArabicNumber)
+            var separator = text[index] is '\t' or '\n' or '\v' or '\r' or (>= '\u001C' and <= '\u001F')
+                or '\u0085' or '\u2029';
+            var space = char.IsWhiteSpace(text[index]) && text[index] is not ('\u00A0' or '\u202F');
+            trailing = separator || (trailing && space);
+
+            if (trailing)
             {
-                return classes[cursor];
+                levels[index] = baseLevel;
             }
         }
-
-        return fallback;
     }
 
-    private static BidiCharacterClass Direction(BidiCharacterClass value) =>
-        value is BidiCharacterClass.RightToLeft or BidiCharacterClass.ArabicLetter
-            ? BidiCharacterClass.RightToLeft
-            : BidiCharacterClass.LeftToRight;
-
-    private static int[] AssignLevels(BidiCharacterClass[] classes, BidiBaseDirection baseDirection)
-    {
-        var levels = new int[classes.Length];
-
-        for (var index = 0; index < classes.Length; index++)
-        {
-            var rtl = classes[index] is BidiCharacterClass.RightToLeft or BidiCharacterClass.ArabicLetter;
-            levels[index] = baseDirection == BidiBaseDirection.LeftToRight
-                ? (rtl ? 1 : 0)
-                : (rtl ? 1 : MaxLevel);
-        }
-
-        return levels;
-    }
-
+    // L2: from the highest level down, reverse every maximal run at that level or above.
     private static void ReverseRunsAtLeast(char[] characters, int[] levels, int level)
     {
         var start = 0;
@@ -177,12 +312,25 @@ public static class BidirectionalText
                 end++;
             }
 
-            if (end - start > 1)
-            {
-                Array.Reverse(characters, start, end - start);
-            }
-
+            Array.Reverse(characters, start, end - start);
             start = end;
+        }
+    }
+
+    // The reversal works on UTF-16 units, so it leaves each surrogate pair in a reversed run back to front.
+    private static void RestoreSurrogatePairs(char[] characters)
+    {
+        for (var index = 0; index < characters.Length - 1; index++)
+        {
+            if (char.IsLowSurrogate(characters[index]) && char.IsHighSurrogate(characters[index + 1]))
+            {
+                (characters[index], characters[index + 1]) = (characters[index + 1], characters[index]);
+                index++;
+            }
+            else if (char.IsSurrogatePair(characters[index], characters[index + 1]))
+            {
+                index++;
+            }
         }
     }
 }

@@ -54,15 +54,43 @@ public readonly record struct ElementaryAutomaton(int Rule)
         return next;
     }
 
-    /// <summary>The qualitative Wolfram class as a documented classification.</summary>
+    // Reflecting the row or exchanging the two colours does not change how a rule behaves, so the table lists one rule,
+    // the lowest, of each of the 88 families. It is table 2 of Martinez, "A Note on Elementary Cellular Automata
+    // Classification" (2013); the 65 families it does not name here are class II.
+    /// <summary>The qualitative class Wolfram gave the rule from its behaviour on random rows.</summary>
     /// <returns>The class.</returns>
-    public WolframClass Classification => Rule switch
+    public WolframClass Classification => FamilyRule() switch
     {
         0 or 8 or 32 or 40 or 128 or 136 or 160 or 168 => WolframClass.Homogeneous,
-        4 or 12 or 36 or 44 or 50 or 76 or 100 or 108 or 132 or 164 or 200 or 204 => WolframClass.Periodic,
-        30 or 45 or 60 or 75 or 86 or 89 or 90 or 101 or 105 or 135 or 149 or 150 => WolframClass.Chaotic,
-        _ => WolframClass.Complex,
+        18 or 22 or 30 or 45 or 60 or 90 or 105 or 122 or 126 or 146 or 150 => WolframClass.Chaotic,
+        41 or 54 or 106 or 110 => WolframClass.Complex,
+        _ => WolframClass.Periodic,
     };
+
+    private int FamilyRule() => Math.Min(
+        Math.Min(Equivalent(reflect: false, exchange: false), Equivalent(reflect: true, exchange: false)),
+        Math.Min(Equivalent(reflect: false, exchange: true), Equivalent(reflect: true, exchange: true)));
+
+    // The rule that does to the reflected or recoloured row what this one does to the row itself.
+    private int Equivalent(bool reflect, bool exchange)
+    {
+        var rule = 0;
+        for (var pattern = 0; pattern < 8; pattern++)
+        {
+            var (left, centre, right) = ((pattern & 4) != 0, (pattern & 2) != 0, (pattern & 1) != 0);
+            if (reflect)
+            {
+                (left, right) = (right, left);
+            }
+
+            if (Next(left ^ exchange, centre ^ exchange, right ^ exchange) ^ exchange)
+            {
+                rule |= 1 << pattern;
+            }
+        }
+
+        return rule;
+    }
 }
 
 /// <summary>Reversibility of an elementary cellular automaton on a finite cyclic row.</summary>

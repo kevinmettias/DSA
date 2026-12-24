@@ -1,3 +1,5 @@
+using System.Collections.Immutable;
+
 namespace DSAExperimentation.Domain.Mathematics.Category;
 
 /// <summary>A term in a small dependent type system with universes and Π types.</summary>
@@ -31,6 +33,8 @@ public sealed record DependentApply(DependentTerm Function, DependentTerm Argume
 // A compact Martin-Löf-style dependent type checker: universes, dependent products, lambda and
 // application, with beta-normalized conversion. It is the dependent rung between System F and the
 // modeled homotopy type theory; inductive/coinductive eliminators stay modeled.
+// Terms carry names, so a binder is renamed whenever its name would capture a free variable, and terms that differ only
+// in the names of bound variables are convertible.
 /// <summary>Type checking and beta normalization for a small dependent type system.</summary>
 public static class DependentTypeChecker
 {
@@ -49,51 +53,99 @@ public static class DependentTypeChecker
                 ? type
                 : throw new InvalidOperationException($"Unbound variable {variable.Name}."),
             Universe universe => new Universe(universe.Level + 1),
-            DependentPi pi => PiUniverse(
-                TypeOf(context, pi.Domain),
-                TypeOf(Extended(context, pi.Parameter, pi.Domain), pi.Codomain)),
+            DependentPi pi => TypePi(context, pi),
             DependentLambda lambda => TypeLambda(context, lambda),
             DependentApply apply => TypeApply(context, apply),
             _ => throw new InvalidOperationException("Unknown dependent term."),
         };
     }
 
+    // The outermost redex goes first. That order finds the normal form whenever there is one.
     /// <summary>Beta-normalizes a term.</summary>
-    /// <param name="term">The term.</param>
+    /// <param name="term">The term. Every term that has a type has a normal form.</param>
     /// <returns>The beta-normal form.</returns>
     public static DependentTerm Normalize(DependentTerm term)
     {
         ArgumentNullException.ThrowIfNull(term);
-        return term switch
+        return HeadNormalize(term) switch
         {
-            DependentApply(DependentLambda lambda, var argument) =>
-                Normalize(Substitute(lambda.Body, lambda.Parameter, Normalize(argument))),
-            DependentApply(var function, var argument) =>
-                new DependentApply(Normalize(function), Normalize(argument)) is var normalized
-                && normalized.Function is DependentLambda
-                    ? Normalize(normalized)
-                    : normalized,
+            DependentApply(var function, var argument) => new DependentApply(Normalize(function), Normalize(argument)),
             DependentPi(var parameter, var domain, var codomain) =>
                 new DependentPi(parameter, Normalize(domain), Normalize(codomain)),
             DependentLambda(var parameter, var domain, var body) =>
                 new DependentLambda(parameter, Normalize(domain), Normalize(body)),
-            _ => term,
+            var other => other,
         };
     }
 
     /// <summary>Whether two terms are convertible after beta normalization.</summary>
     /// <param name="left">One term.</param>
     /// <param name="right">The other term.</param>
-    /// <returns>True when their normal forms are structurally equal.</returns>
+    /// <returns>True when their normal forms differ at most in the names of bound variables.</returns>
     public static bool Convertible(DependentTerm left, DependentTerm right) =>
-        Normalize(left) == Normalize(right);
+        AreEqual(Normalize(left), Normalize(right), []);
 
-    private static DependentTerm TypeLambda(
-        IReadOnlyDictionary<string, DependentTerm> context, DependentLambda lambda)
+    // Reduces until the term is no longer an application of a lambda.
+    private static DependentTerm HeadNormalize(DependentTerm term)
     {
-        TypeOf(context, lambda.Domain);
-        var bodyType = TypeOf(Extended(context, lambda.Parameter, lambda.Domain), lambda.Body);
-        return new DependentPi(lambda.Parameter, lambda.Domain, bodyType);
+        while (term is DependentApply(var function, var argument))
+        {
+            function = HeadNormalize(function);
+            if (function is not DependentLambda lambda)
+            {
+                return new DependentApply(function, argument);
+            }
+
+            term = Substitute(lambda.Body, lambda.Parameter, argument);
+        }
+
+        return term;
+    }
+
+    // Two variables are equal when the same binder binds them, or when both are free and have one name. The binders
+    // around the two terms are listed in pairs, the innermost first.
+    private static bool AreEqual(
+        DependentTerm left, DependentTerm right, ImmutableStack<(string Left, string Right)> binders)
+    {
+        switch (left, right)
+        {
+            case (DependentVariable(var first), DependentVariable(var second)):
+                foreach (var binder in binders)
+                {
+                    if (binder.Left == first || binder.Right == second)
+                    {
+                        return binder.Left == first && binder.Right == second;
+                    }
+                }
+
+                return first == second;
+            case (DependentPi first, DependentPi second):
+                return AreEqual(first.Domain, second.Domain, binders)
+                    && AreEqual(first.Codomain, second.Codomain, binders.Push((first.Parameter, second.Parameter)));
+            case (DependentLambda first, DependentLambda second):
+                return AreEqual(first.Domain, second.Domain, binders)
+                    && AreEqual(first.Body, second.Body, binders.Push((first.Parameter, second.Parameter)));
+            case (DependentApply first, DependentApply second):
+                return AreEqual(first.Function, second.Function, binders)
+                    && AreEqual(first.Argument, second.Argument, binders);
+            default:
+                return left == right;
+        }
+    }
+
+    private static Universe TypePi(IReadOnlyDictionary<string, DependentTerm> context, DependentPi pi)
+    {
+        var domain = UniverseOf(context, pi.Domain);
+        var (name, codomain) = Enter(context, pi.Parameter, pi.Codomain);
+        return new Universe(Math.Max(
+            domain.Level, UniverseOf(Extended(context, name, pi.Domain), codomain).Level));
+    }
+
+    private static DependentPi TypeLambda(IReadOnlyDictionary<string, DependentTerm> context, DependentLambda lambda)
+    {
+        UniverseOf(context, lambda.Domain);
+        var (name, body) = Enter(context, lambda.Parameter, lambda.Body);
+        return new DependentPi(name, lambda.Domain, TypeOf(Extended(context, name, lambda.Domain), body));
     }
 
     private static DependentTerm TypeApply(
@@ -114,15 +166,15 @@ public static class DependentTypeChecker
         return Substitute(pi.Codomain, pi.Parameter, apply.Argument);
     }
 
-    private static DependentTerm PiUniverse(DependentTerm domainType, DependentTerm codomainType)
-    {
-        if (domainType is not Universe domainUniverse || codomainType is not Universe codomainUniverse)
-        {
-            throw new InvalidOperationException("The domain and codomain of a Π type must be universes.");
-        }
+    // The universe a type lives in. A term that lives in none is not a type.
+    private static Universe UniverseOf(IReadOnlyDictionary<string, DependentTerm> context, DependentTerm type) =>
+        Normalize(TypeOf(context, type)) as Universe
+        ?? throw new InvalidOperationException("The domain and the codomain of a binder must be types.");
 
-        return new Universe(Math.Max(domainUniverse.Level, codomainUniverse.Level));
-    }
+    // The types in the context may mention the context's names, so a binder may not reuse one of them.
+    private static (string Name, DependentTerm Body) Enter(
+        IReadOnlyDictionary<string, DependentTerm> context, string parameter, DependentTerm body) =>
+        context.ContainsKey(parameter) ? Rename(parameter, body, [.. context.Keys]) : (parameter, body);
 
     private static IReadOnlyDictionary<string, DependentTerm> Extended(
         IReadOnlyDictionary<string, DependentTerm> context, string name, DependentTerm type)
@@ -134,23 +186,72 @@ public static class DependentTypeChecker
         return extended;
     }
 
-    private static DependentTerm Substitute(DependentTerm term, string variable, DependentTerm replacement) =>
-        term switch
+    private static DependentTerm Substitute(DependentTerm term, string variable, DependentTerm replacement)
+    {
+        switch (term)
         {
-            DependentVariable name when name.Name == variable => replacement,
-            DependentPi pi when pi.Parameter == variable => pi,
-            DependentPi pi => new DependentPi(
-                pi.Parameter,
-                Substitute(pi.Domain, variable, replacement),
-                Substitute(pi.Codomain, variable, replacement)),
-            DependentLambda lambda when lambda.Parameter == variable => lambda,
-            DependentLambda lambda => new DependentLambda(
-                lambda.Parameter,
-                Substitute(lambda.Domain, variable, replacement),
-                Substitute(lambda.Body, variable, replacement)),
-            DependentApply apply => new DependentApply(
-                Substitute(apply.Function, variable, replacement),
-                Substitute(apply.Argument, variable, replacement)),
-            _ => term,
-        };
+            case DependentVariable(var name):
+                return name == variable ? replacement : term;
+            case DependentPi pi:
+            {
+                var (parameter, codomain) = Under(pi.Parameter, pi.Codomain);
+                return new DependentPi(parameter, Substitute(pi.Domain, variable, replacement), codomain);
+            }
+
+            case DependentLambda lambda:
+            {
+                var (parameter, body) = Under(lambda.Parameter, lambda.Body);
+                return new DependentLambda(parameter, Substitute(lambda.Domain, variable, replacement), body);
+            }
+
+            case DependentApply apply:
+                return new DependentApply(
+                    Substitute(apply.Function, variable, replacement),
+                    Substitute(apply.Argument, variable, replacement));
+            default:
+                return term;
+        }
+
+        // A binder of the same name hides the variable in its body. A binder whose name is free in the replacement
+        // makes way for it.
+        (string Parameter, DependentTerm Body) Under(string parameter, DependentTerm body)
+        {
+            if (parameter == variable || !FreeVariables(body).Contains(variable))
+            {
+                return (parameter, body);
+            }
+
+            var free = FreeVariables(replacement);
+            if (free.Contains(parameter))
+            {
+                (parameter, body) = Rename(parameter, body, [.. free, variable]);
+            }
+
+            return (parameter, Substitute(body, variable, replacement));
+        }
+    }
+
+    // Gives a binder a name that is neither taken nor free in its body.
+    private static (string Name, DependentTerm Body) Rename(string parameter, DependentTerm body, HashSet<string> taken)
+    {
+        taken.UnionWith(FreeVariables(body));
+        var name = parameter;
+        while (taken.Contains(name))
+        {
+            name += "'";
+        }
+
+        return (name, Substitute(body, parameter, new DependentVariable(name)));
+    }
+
+    private static HashSet<string> FreeVariables(DependentTerm term) => term switch
+    {
+        DependentVariable(var name) => [name],
+        DependentPi(var parameter, var domain, var codomain) =>
+            [.. FreeVariables(codomain).Where(name => name != parameter), .. FreeVariables(domain)],
+        DependentLambda(var parameter, var domain, var body) =>
+            [.. FreeVariables(body).Where(name => name != parameter), .. FreeVariables(domain)],
+        DependentApply(var function, var argument) => [.. FreeVariables(function), .. FreeVariables(argument)],
+        _ => [],
+    };
 }

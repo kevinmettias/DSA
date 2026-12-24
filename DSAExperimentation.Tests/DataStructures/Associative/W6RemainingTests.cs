@@ -79,6 +79,21 @@ public sealed class W6RemainingTests
         Assert.Equal(expected, rtree.Query(query).Order().ToArray());
     }
 
+    // Guttman's quadratic split worked by hand on unit squares at x = 0, 10, 11, 1 and 12. The squares at 0 and 12
+    // waste the most area together and start the groups. The square at 11 prefers its group most (10), then the one
+    // at 10 (9 against 9 for the one at 1, which comes later); the last one goes to the group that is short.
+    [Fact]
+    public void RTree_SplitGroupsNeighboursWhateverTheirInsertionOrder()
+    {
+        var rtree = new RTree<int>();
+        foreach (var x in new[] { 0, 10, 11, 1, 12 })
+        {
+            rtree.Insert(new Aabb(x, 0, x + 1, 1), x);
+        }
+
+        Assert.Equal([new Aabb(0, 0, 2, 1), new Aabb(10, 0, 13, 1)], rtree.LeafBounds);
+    }
+
     [Fact]
     public void RTree_SplitsNodesAndRespectsFanoutBounds()
     {

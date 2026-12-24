@@ -10,6 +10,11 @@ public sealed class InteractiveProofsTests
     {
         Assert.True(CircuitComplexity.IsContainedIn(CircuitClass.Ac0, CircuitClass.Nc1));
         Assert.True(CircuitComplexity.IsContainedIn(CircuitClass.Nc, CircuitClass.Ac));
+
+        // AC^i is inside NC^(i+1), so the unions over i are one class.
+        Assert.True(CircuitComplexity.IsContainedIn(CircuitClass.Ac, CircuitClass.Nc));
+        Assert.False(CircuitComplexity.IsContainedIn(CircuitClass.Ac, CircuitClass.Nc1));
+        Assert.True(CircuitComplexity.IsContainedIn(CircuitClass.Ac, CircuitClass.PolynomialSize));
         Assert.False(CircuitComplexity.IsContainedIn(CircuitClass.PolynomialSize, CircuitClass.Nc));
 
         Assert.True(QuantumComplexity.IsContainedIn(QuantumComplexityClass.Bpp, QuantumComplexityClass.Bqp));

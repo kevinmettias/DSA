@@ -72,14 +72,56 @@ public static class SystemF
                 abstraction.ParameterType,
                 Infer(Extended(environment, abstraction.Parameter, abstraction.ParameterType), abstraction.Body)),
             PolyApp application => Apply(application, environment),
-            PolyTypeAbs abstraction => new PolyForall(
-                abstraction.TypeVariable,
-                Infer(environment, abstraction.Body)),
+            PolyTypeAbs abstraction => Generalize(abstraction, environment),
             PolyTypeApp application => Instantiate(
                 Infer(environment, application.Term), application.TypeArgument),
             _ => throw new InvalidOperationException("Unknown System F term."),
         };
     }
+
+    // ΛX may quantify over X only when no variable in scope has a type that mentions X. When one does, that X is another
+    // variable with the same name, and the binder takes a new one.
+    private static PolyForall Generalize(PolyTypeAbs abstraction, IReadOnlyDictionary<string, PolyType> environment)
+    {
+        var (binder, body) = (abstraction.TypeVariable, abstraction.Body);
+        HashSet<string> inScope = [.. environment.Values.SelectMany(FreeVariables)];
+
+        if (inScope.Contains(binder))
+        {
+            var fresh = Fresh(binder, [.. inScope, .. TypeNames(body)]);
+            (binder, body) = (fresh, Renamed(body, binder, fresh));
+        }
+
+        return new PolyForall(binder, Infer(environment, body));
+    }
+
+    // The new name occurs nowhere in the term, so no binder inside can capture it.
+    private static PolyTerm Renamed(PolyTerm term, string variable, string name)
+    {
+        return term switch
+        {
+            PolyAbs abstraction => new PolyAbs(
+                abstraction.Parameter, InType(abstraction.ParameterType), Renamed(abstraction.Body, variable, name)),
+            PolyApp application => new PolyApp(
+                Renamed(application.Function, variable, name), Renamed(application.Argument, variable, name)),
+            PolyTypeAbs abstraction when abstraction.TypeVariable != variable => new PolyTypeAbs(
+                abstraction.TypeVariable, Renamed(abstraction.Body, variable, name)),
+            PolyTypeApp application => new PolyTypeApp(
+                Renamed(application.Term, variable, name), InType(application.TypeArgument)),
+            _ => term,
+        };
+
+        PolyType InType(PolyType type) => Substitute(type, variable, new PolyVariable(name));
+    }
+
+    private static HashSet<string> TypeNames(PolyTerm term) => term switch
+    {
+        PolyAbs abstraction => [.. FreeVariables(abstraction.ParameterType), .. TypeNames(abstraction.Body)],
+        PolyApp application => [.. TypeNames(application.Function), .. TypeNames(application.Argument)],
+        PolyTypeAbs abstraction => [abstraction.TypeVariable, .. TypeNames(abstraction.Body)],
+        PolyTypeApp application => [.. TypeNames(application.Term), .. FreeVariables(application.TypeArgument)],
+        _ => [],
+    };
 
     private static PolyType Apply(PolyApp application, IReadOnlyDictionary<string, PolyType> environment)
     {

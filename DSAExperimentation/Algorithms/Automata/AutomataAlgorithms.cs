@@ -58,17 +58,26 @@ public static class AutomataAlgorithms
 
     /// <summary>Minimizes a DFA by partition refinement of accepting and non-accepting states.</summary>
     /// <param name="dfa">The deterministic automaton.</param>
-    /// <returns>An equivalent minimal DFA.</returns>
+    /// <returns>
+    /// The equivalent DFA with the fewest states. A word that can no longer be accepted falls off at a missing
+    /// transition instead of using up a rejecting state.
+    /// </returns>
     public static Dfa Minimize(IDeterministicFiniteAutomaton dfa)
     {
         ArgumentNullException.ThrowIfNull(dfa);
         var alphabet = dfa.Alphabet;
         var stateCount = dfa.StateCount;
-        var groups = new int[stateCount];
+        var useful = UsefulStates(dfa);
 
+        if (!useful[dfa.StartState])
+        {
+            return new Dfa([.. alphabet], [[.. alphabet.Select(_ => -1)]], [false], 0);
+        }
+
+        var groups = new int[stateCount];
         for (var state = 0; state < stateCount; state++)
         {
-            groups[state] = dfa.IsAccepting(state) ? 1 : 0;
+            groups[state] = !useful[state] ? -1 : dfa.IsAccepting(state) ? 1 : 0;
         }
 
         while (true)
@@ -78,6 +87,12 @@ public static class AutomataAlgorithms
 
             for (var state = 0; state < stateCount; state++)
             {
+                if (!useful[state])
+                {
+                    next[state] = -1;
+                    continue;
+                }
+
                 var signature = BuildSignature(dfa, state, groups, alphabet);
 
                 if (!signatures.TryGetValue(signature, out var group))
@@ -99,7 +114,7 @@ public static class AutomataAlgorithms
 
         var representative = new Dictionary<int, int>();
 
-        for (var state = 0; state < stateCount; state++)
+        foreach (var state in Enumerable.Range(0, stateCount).Where(state => useful[state]))
         {
             representative.TryAdd(groups[state], state);
         }
@@ -115,6 +130,8 @@ public static class AutomataAlgorithms
             for (var symbolIndex = 0; symbolIndex < alphabet.Count; symbolIndex++)
             {
                 var target = dfa.Transition(state, alphabet[symbolIndex]);
+
+                // A useless target has group -1 as well.
                 row[symbolIndex] = target < 0 ? -1 : groups[target];
             }
 
@@ -153,7 +170,7 @@ public static class AutomataAlgorithms
 
                 for (var state = 0; state < dfa.StateCount; state++)
                 {
-                    next[state] = dfa.Transition(transform[state], symbol);
+                    next[state] = transform[state] < 0 ? -1 : dfa.Transition(transform[state], symbol);
                 }
 
                 var key = TransformKey(next);
@@ -199,6 +216,46 @@ public static class AutomataAlgorithms
         return index;
     }
 
+    // The states on some path from the start to an accepting state. No word needs any other state.
+    private static bool[] UsefulStates(IDeterministicFiniteAutomaton dfa)
+    {
+        var predecessors = Enumerable.Range(0, dfa.StateCount).Select(_ => new List<int>()).ToArray();
+        for (var state = 0; state < dfa.StateCount; state++)
+        {
+            foreach (var target in Successors(state))
+            {
+                predecessors[target].Add(state);
+            }
+        }
+
+        var reachable = Closure([dfa.StartState], Successors);
+        var productive = Closure(
+            Enumerable.Range(0, dfa.StateCount).Where(dfa.IsAccepting), state => predecessors[state]);
+        return [.. reachable.Zip(productive, (first, second) => first && second)];
+
+        IEnumerable<int> Successors(int state) =>
+            dfa.Alphabet.Select(symbol => dfa.Transition(state, symbol)).Where(target => target >= 0);
+
+        bool[] Closure(IEnumerable<int> seeds, Func<int, IEnumerable<int>> neighbours)
+        {
+            var seen = new bool[dfa.StateCount];
+            var pending = new Stack<int>(seeds);
+            while (pending.TryPop(out var state))
+            {
+                if (!seen[state])
+                {
+                    seen[state] = true;
+                    foreach (var neighbour in neighbours(state))
+                    {
+                        pending.Push(neighbour);
+                    }
+                }
+            }
+
+            return seen;
+        }
+    }
+
     private static string BuildSignature(
         IDeterministicFiniteAutomaton dfa,
         int state,
@@ -212,7 +269,7 @@ public static class AutomataAlgorithms
         {
             signature.Append(',');
             var target = dfa.Transition(state, symbol);
-            signature.Append(target < 0
+            signature.Append(target < 0 || groups[target] < 0
                 ? "-"
                 : groups[target].ToString(System.Globalization.CultureInfo.InvariantCulture));
         }
@@ -232,10 +289,8 @@ public static class AutomataAlgorithms
             switch (node)
             {
                 case EmptyRegex:
-                {
-                    var state = NewState();
-                    return (state, state);
-                }
+                    // Two states with no way from one to the other.
+                    return (NewState(), NewState());
                 case EpsilonRegex:
                 {
                     var (start, accept) = (NewState(), NewState());

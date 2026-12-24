@@ -28,17 +28,18 @@ public static class RiskMeasures
     }
 
     /// <summary>
-    /// The average of returns at or below the VaR threshold: the tail conditional expectation. It counts the
-    /// threshold observation in full, where expected shortfall counts only the part inside the tail.
+    /// Conditional value at risk as a return, also called expected shortfall: the mean of the worst 1 − confidence
+    /// of the probability. An observation on the edge of that tail counts only for the part inside it.
     /// </summary>
     /// <param name="returns">The observed returns.</param>
     /// <param name="confidence">The confidence level in (0, 1).</param>
-    /// <returns>The mean of the returns no better than the threshold.</returns>
+    /// <returns>The mean return over the tail, never better than the value at risk.</returns>
     public static double ConditionalValueAtRisk(IReadOnlyList<double> returns, double confidence)
     {
-        var threshold = ValueAtRisk(returns, confidence);
-        var tail = returns.Where(value => value <= threshold).ToArray();
-        return tail.Average();
+        var edge = ValueAtRisk(returns, confidence);
+        var tail = (1.0 - confidence) * returns.Count;
+        var shortfall = returns.Where(value => value < edge).Sum(value => edge - value);
+        return edge - (shortfall / tail);
     }
 
     // Rounding the confidence, its complement and the product moves the count by a few parts in 10^16 per

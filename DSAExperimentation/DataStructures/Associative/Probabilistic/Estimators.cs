@@ -1,6 +1,7 @@
 using System.Numerics;
 using DSAExperimentation.DataStructures.Capabilities.Probabilistic;
 using DSAExperimentation.Domain.Computing.Hashing;
+using DSAExperimentation.Domain.Computing.Pseudorandom;
 
 namespace DSAExperimentation.DataStructures.Associative.Probabilistic;
 
@@ -173,11 +174,10 @@ public sealed class CountSketch<TItem> : IFrequencySketch<TItem>
         return (int)((first + ((uint)row * second)) % (uint)_width);
     }
 
-    private static long Sign(TItem item, int row)
-    {
-        var hash = StableHash.Of(item) ^ ((ulong)(row + 1) * 0x9E3779B97F4A7C15UL);
-        return ((hash >> 63) & 1UL) == 0 ? 1 : -1;
-    }
+    // Items that share a bucket must be as likely to cancel as to add up, so the sign depends on the item and not
+    // only on the row.
+    private static long Sign(TItem item, int row) =>
+        (new SplitMix64(((ulong)row << 32) | StableHash.Of(item)).Next() & 1UL) == 0 ? 1 : -1;
 }
 
 /// <summary>Misra-Gries heavy-hitter summary with at most k-1 counters.</summary>

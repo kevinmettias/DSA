@@ -101,6 +101,25 @@ public sealed class ProbabilisticStructuresTests
         Assert.True(countSketch.Estimate(7) > countSketch.Estimate(99));
     }
 
+    // In a count sketch (Charikar, Chen and Farach-Colton) the other items of a bucket count up or down at random, so
+    // the estimate of an item is right on average and off by about the square root of (sum of squares / width). Here
+    // 6400 single items fall into 64 buckets, which gives a deviation of 10. If all signs were equal, each absent item
+    // would be estimated at 100.
+    [Fact]
+    public void CountSketch_ErrorsCancelAcrossTheItemsOfABucket()
+    {
+        var sketch = new CountSketch<int>(64, 1);
+        for (var item = 0; item < 6400; item++)
+        {
+            sketch.Add(item);
+        }
+
+        double[] estimates = [.. Enumerable.Range(10000, 4000).Select(item => (double)sketch.Estimate(item))];
+
+        Assert.InRange(estimates.Average(), -2.0, 2.0);
+        Assert.InRange(Math.Sqrt(estimates.Average(estimate => estimate * estimate)), 5.0, 20.0);
+    }
+
     [Fact]
     public void QuantileSketches_ApproximateMedianWithinBound()
     {

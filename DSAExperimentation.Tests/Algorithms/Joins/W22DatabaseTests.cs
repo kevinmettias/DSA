@@ -28,17 +28,49 @@ public sealed class W22DatabaseTests
         var store = new MvccStore();
         var writer = store.Begin();
         store.Set(writer, "k", "first");
-        store.Commit(writer);
+        Assert.True(store.TryCommit(writer));
         var reader = store.Begin();
         var later = store.Begin();
         store.Set(later, "k", "second");
-        store.Commit(later);
+        Assert.True(store.TryCommit(later));
 
         Assert.True(store.TryGet(reader, "k", out var value));
         Assert.Equal("first", value);
         var fresh = store.Begin();
         Assert.True(store.TryGet(fresh, "k", out var freshValue));
         Assert.Equal("second", freshValue);
+    }
+
+    // Two transactions each add one to a counter they both read as 10. Snapshot isolation has to refuse the
+    // second commit, since installing it would lose the first increment.
+    [Fact]
+    public void Mvcc_AbortsTheSecondOfTwoConcurrentWritersOfAKey()
+    {
+        var store = new MvccStore();
+        var setup = store.Begin();
+        store.Set(setup, "counter", "10");
+        store.Set(setup, "other", "0");
+        Assert.True(store.TryCommit(setup));
+
+        var first = store.Begin();
+        var second = store.Begin();
+        var elsewhere = store.Begin();
+        store.Set(first, "counter", "11");
+        store.Set(second, "counter", "11");
+        store.Set(second, "other", "1");
+        store.Set(elsewhere, "other", "2");
+
+        Assert.True(store.TryCommit(first));
+        Assert.False(store.TryCommit(second));
+        Assert.True(store.TryCommit(elsewhere));
+
+        var retry = store.Begin();
+        Assert.True(store.TryGet(retry, "counter", out var counter));
+        Assert.Equal("11", counter);
+        Assert.True(store.TryGet(retry, "other", out var other));
+        Assert.Equal("2", other);
+        store.Delete(retry, "counter");
+        Assert.True(store.TryCommit(retry));
     }
 
     [Fact]

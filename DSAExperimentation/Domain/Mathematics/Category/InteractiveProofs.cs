@@ -15,7 +15,7 @@ public enum CircuitClass
     /// <summary>Polylogarithmic-depth bounded-fan-in circuits.</summary>
     Nc = 2,
 
-    /// <summary>Polylogarithmic-depth unbounded-fan-in circuits.</summary>
+    /// <summary>Polylogarithmic-depth unbounded-fan-in circuits, the same class as <see cref="Nc"/>.</summary>
     Ac = 3,
 
     /// <summary>Polynomial-size circuits, not necessarily uniform.</summary>
@@ -30,10 +30,15 @@ public static class CircuitComplexity
     /// <param name="larger">The candidate superset class.</param>
     /// <returns>True when the inclusion is known.</returns>
     public static bool IsContainedIn(CircuitClass smaller, CircuitClass larger) =>
-        (int)smaller <= (int)larger;
+        Rank(smaller) <= Rank(larger);
 
-    /// <summary>The standard circuit class embedding: AC0 ⊆ NC1 ⊆ NC ⊆ AC ⊆ P/poly.</summary>
-    public const string Hierarchy = "AC0 ⊆ NC1 ⊆ NC ⊆ AC ⊆ P/poly.";
+    /// <summary>The standard circuit class embedding: AC0 ⊆ NC1 ⊆ NC = AC ⊆ P/poly.</summary>
+    public const string Hierarchy = "AC0 ⊆ NC1 ⊆ NC = AC ⊆ P/poly.";
+
+    // A gate over polynomially many wires is a tree of two-input gates of logarithmic depth, so one more
+    // logarithmic factor of depth pays for unbounded fan-in and the two unions over all depths are equal.
+    private static int Rank(CircuitClass value) =>
+        (int)(value == CircuitClass.Ac ? CircuitClass.Nc : value);
 }
 
 /// <summary>Quantum complexity classes ordered by known containment.</summary>

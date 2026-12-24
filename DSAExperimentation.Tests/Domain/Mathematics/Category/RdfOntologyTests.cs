@@ -43,4 +43,28 @@ public sealed class RdfOntologyTests
         ontology.Add("fido", RdfOntology.Type, "Machine");
         Assert.False(ontology.IsConsistent());
     }
+
+    // owl:inverseOf relates the two properties in both directions.
+    [Fact]
+    public void RdfOntology_ReadsAnInverseFromEitherSide()
+    {
+        var ontology = new RdfOntology();
+        ontology.Add("parentOf", RdfOntology.InverseOf, "childOf");
+        ontology.Add("bob", "childOf", "alice");
+
+        Assert.True(ontology.Entails("alice", "parentOf", "bob"));
+        Assert.False(ontology.Entails("bob", "parentOf", "alice"));
+    }
+
+    // Rule rdfs5 of RDF Schema: subproperties are transitive, whether or not a triple uses them.
+    [Fact]
+    public void RdfOntology_ClosesSubpropertiesTransitively()
+    {
+        var ontology = new RdfOntology();
+        ontology.Add("motherOf", RdfOntology.SubPropertyOf, "parentOf");
+        ontology.Add("parentOf", RdfOntology.SubPropertyOf, "ancestorOf");
+
+        Assert.True(ontology.Entails("motherOf", RdfOntology.SubPropertyOf, "ancestorOf"));
+        Assert.False(ontology.Entails("ancestorOf", RdfOntology.SubPropertyOf, "motherOf"));
+    }
 }

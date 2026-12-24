@@ -1,5 +1,8 @@
 namespace DSAExperimentation.Algorithms.Graphs.ShortestPaths;
 
+// A shortest path over nonnegative weights never needs a vertex twice, so the search skips the vertices already on
+// its path. That leaves finitely many paths, and an unreachable target is reported once no estimate is left to raise
+// the threshold to. It keeps no other memory, so the time can be exponential in the number of vertices.
 /// <summary>Iterative deepening A* (IDA*) for weighted shortest paths.</summary>
 public static class IdaStar
 {
@@ -41,58 +44,47 @@ public static class IdaStar
             adjacency[from].Add((to, weight));
         }
 
-        var threshold = heuristic(source);
-        while (threshold < int.MaxValue)
+        var onPath = new bool[vertexCount];
+        long threshold = heuristic(source);
+        while (threshold < long.MaxValue)
         {
-            var next = int.MaxValue;
-            var found = Search(adjacency, source, target, 0, threshold, heuristic, 0, ref next);
-            if (found >= 0)
+            var next = long.MaxValue;
+            if (Search(source, 0, ref next) is { } distance)
             {
-                return found;
+                return checked((int)distance);
             }
 
             threshold = next;
         }
 
         return int.MaxValue;
-    }
 
-    private static int Search(
-        List<(int To, int Weight)>[] adjacency,
-        int current,
-        int target,
-        int cost,
-        int threshold,
-        Func<int, int> heuristic,
-        int expansions,
-        ref int nextThreshold)
-    {
-        if (expansions > 1_000_000)
+        // The distance when the target is within the threshold, otherwise null and the least estimate beyond it.
+        long? Search(int current, long cost, ref long nextThreshold)
         {
-            throw new InvalidOperationException("IDA* exceeded the expansion guard.");
-        }
-
-        var estimate = cost + heuristic(current);
-        if (estimate > threshold)
-        {
-            nextThreshold = Math.Min(nextThreshold, estimate);
-            return -1;
-        }
-
-        if (current == target)
-        {
-            return cost;
-        }
-
-        foreach (var (next, weight) in adjacency[current])
-        {
-            var result = Search(adjacency, next, target, cost + weight, threshold, heuristic, expansions + 1, ref nextThreshold);
-            if (result >= 0)
+            var estimate = cost + heuristic(current);
+            if (estimate > threshold)
             {
-                return result;
+                nextThreshold = Math.Min(nextThreshold, estimate);
+                return null;
             }
-        }
 
-        return -1;
+            if (current == target)
+            {
+                return cost;
+            }
+
+            onPath[current] = true;
+            foreach (var (next, weight) in adjacency[current])
+            {
+                if (!onPath[next] && Search(next, cost + weight, ref nextThreshold) is { } distance)
+                {
+                    return distance;
+                }
+            }
+
+            onPath[current] = false;
+            return null;
+        }
     }
 }
