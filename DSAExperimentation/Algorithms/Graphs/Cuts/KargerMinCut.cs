@@ -5,6 +5,8 @@ namespace DSAExperimentation.Algorithms.Graphs.Cuts;
 /// <summary>Randomized Karger contraction for finite undirected min-cut witnesses.</summary>
 public static class KargerMinCut
 {
+    private const int SidesOfACut = 2;
+
     /// <summary>Repeats contraction trials and returns the smallest observed cut.</summary>
     /// <param name="vertexCount">The number of vertices.</param>
     /// <param name="edges">The undirected edges.</param>
@@ -36,11 +38,6 @@ public static class KargerMinCut
     {
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(vertexCount);
         ArgumentNullException.ThrowIfNull(edges);
-        if (edges.Count == 0)
-        {
-            return 0;
-        }
-
         if (edges.Any(edge =>
             edge.First < 0 || edge.First >= vertexCount || edge.Second < 0 || edge.Second >= vertexCount))
         {
@@ -49,32 +46,23 @@ public static class KargerMinCut
 
         var generator = new Pcg32(seed);
         var components = Enumerable.Range(0, vertexCount).ToArray();
-        var remainingEdges = edges.ToList();
-        while (remainingEdges.Count > 0)
+        var componentCount = vertexCount;
+        var remainingEdges = Crossing(components, edges);
+        while (remainingEdges.Count > 0 && componentCount > SidesOfACut)
         {
-            var componentCount = components.Distinct().Count();
-            if (componentCount <= 2)
-            {
-                break;
-            }
-
             var pick = (int)(generator.NextUInt32() % (uint)remainingEdges.Count);
             var (first, second) = remainingEdges[pick];
-            var firstComponent = Find(components, first);
-            var secondComponent = Find(components, second);
-            if (firstComponent == secondComponent)
-            {
-                continue;
-            }
-
-            components[secondComponent] = firstComponent;
-            remainingEdges = remainingEdges
-                .Where(edge => Find(components, edge.First) != Find(components, edge.Second))
-                .ToList();
+            components[Find(components, second)] = Find(components, first);
+            componentCount--;
+            remainingEdges = Crossing(components, remainingEdges);
         }
 
-        return remainingEdges.Count(edge => Find(components, edge.First) != Find(components, edge.Second));
+        return remainingEdges.Count;
     }
+
+    private static List<(int First, int Second)> Crossing(
+        int[] components, IReadOnlyList<(int First, int Second)> edges) =>
+        [.. edges.Where(edge => Find(components, edge.First) != Find(components, edge.Second))];
 
     private static int Find(int[] components, int vertex)
     {

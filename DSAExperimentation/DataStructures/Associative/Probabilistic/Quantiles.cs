@@ -2,109 +2,6 @@ using DSAExperimentation.DataStructures.Capabilities.Probabilistic;
 
 namespace DSAExperimentation.DataStructures.Associative.Probabilistic;
 
-/// <summary>A centroid-based approximate quantile sketch.</summary>
-public sealed class CentroidQuantileSketch : IQuantileSketch
-{
-    private readonly List<(double Mean, int Weight)> _centroids = [];
-    private readonly int _maxCentroids;
-
-    /// <summary>Builds a centroid sketch with the given centroid bound.</summary>
-    /// <param name="maxCentroids">The maximum number of centroids, at least 2.</param>
-    public CentroidQuantileSketch(int maxCentroids = 32)
-    {
-        ArgumentOutOfRangeException.ThrowIfLessThan(maxCentroids, 2);
-        _maxCentroids = maxCentroids;
-    }
-
-    /// <summary>The current centroid count.</summary>
-    public int CentroidCount => _centroids.Count;
-
-    /// <inheritdoc/>
-    public void Add(double value)
-    {
-        if (_centroids.Count == 0)
-        {
-            _centroids.Add((value, 1));
-            return;
-        }
-
-        var nearest = 0;
-        var bestDistance = double.PositiveInfinity;
-
-        for (var index = 0; index < _centroids.Count; index++)
-        {
-            var distance = Math.Abs(_centroids[index].Mean - value);
-
-            if (distance < bestDistance)
-            {
-                bestDistance = distance;
-                nearest = index;
-            }
-        }
-
-        var centroid = _centroids[nearest];
-        var weight = centroid.Weight + 1;
-        _centroids[nearest] = (((centroid.Mean * centroid.Weight) + value) / weight, weight);
-
-        if (_centroids.Count > _maxCentroids)
-        {
-            Compress();
-        }
-    }
-
-    /// <inheritdoc/>
-    public double Quantile(double probability)
-    {
-        if (probability < 0 || probability > 1)
-        {
-            throw new ArgumentOutOfRangeException(nameof(probability));
-        }
-
-        if (_centroids.Count == 0)
-        {
-            return double.NaN;
-        }
-
-        var ordered = _centroids.OrderBy(centroid => centroid.Mean).ToArray();
-        var total = ordered.Sum(centroid => centroid.Weight);
-        var target = probability * total;
-        var cumulative = 0;
-
-        foreach (var centroid in ordered)
-        {
-            cumulative += centroid.Weight;
-
-            if (cumulative >= target)
-            {
-                return centroid.Mean;
-            }
-        }
-
-        return ordered[^1].Mean;
-    }
-
-    private void Compress()
-    {
-        var ordered = _centroids.OrderBy(centroid => centroid.Mean).ToArray();
-        _centroids.Clear();
-
-        for (var index = 0; index < ordered.Length; index += 2)
-        {
-            if (index + 1 == ordered.Length)
-            {
-                _centroids.Add(ordered[index]);
-                continue;
-            }
-
-            var left = ordered[index];
-            var right = ordered[index + 1];
-            var weight = left.Weight + right.Weight;
-            var mean = ((left.Mean * left.Weight) + (right.Mean * right.Weight)) / weight;
-            _centroids.Add((mean, weight));
-        }
-    }
-}
-
 /// <summary>A t-digest quantile sketch with scale-function-bounded centroid weights.</summary>
 public sealed class TDigestSketch : IQuantileSketch
 {
@@ -436,6 +333,8 @@ public sealed class KllSketch : IQuantileSketch
             _levels.Add([]);
         }
 
+        // Every other item stands for its neighbour too, which holds only when neighbours are adjacent in rank.
+        source.Sort();
         var target = _levels[level + 1];
         for (var index = 0; index < evenCount; index++)
         {

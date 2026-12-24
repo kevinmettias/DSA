@@ -131,12 +131,11 @@ public sealed class MaglevHasher
 
         _nodes = [.. nodes.Distinct(StringComparer.Ordinal)];
         _table = new string[tableSize];
-        var next = new int[_nodes.Count];
-        var offsets = new int[_nodes.Count];
+        var preferred = new int[_nodes.Count];
         var skips = new int[_nodes.Count];
         for (var index = 0; index < _nodes.Count; index++)
         {
-            offsets[index] = (int)(StableHash.Of(_nodes[index]) % (ulong)tableSize);
+            preferred[index] = (int)(StableHash.Of(_nodes[index]) % (ulong)tableSize);
             skips[index] = (int)(StableHash.Of(_nodes[index] + "#skip") % (ulong)(tableSize - 1)) + 1;
         }
 
@@ -145,15 +144,12 @@ public sealed class MaglevHasher
         {
             for (var nodeIndex = 0; nodeIndex < _nodes.Count && filled < tableSize; nodeIndex++)
             {
-                var candidate = (offsets[nodeIndex] + (next[nodeIndex] * skips[nodeIndex])) % tableSize;
-                while (_table[candidate] is not null)
+                while (_table[preferred[nodeIndex]] is not null)
                 {
-                    next[nodeIndex]++;
-                    candidate = (offsets[nodeIndex] + (next[nodeIndex] * skips[nodeIndex])) % tableSize;
+                    preferred[nodeIndex] = (int)(((long)preferred[nodeIndex] + skips[nodeIndex]) % tableSize);
                 }
 
-                _table[candidate] = _nodes[nodeIndex];
-                next[nodeIndex]++;
+                _table[preferred[nodeIndex]] = _nodes[nodeIndex];
                 filled++;
             }
         }

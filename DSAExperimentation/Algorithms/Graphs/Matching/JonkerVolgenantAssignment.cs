@@ -1,10 +1,17 @@
 namespace DSAExperimentation.Algorithms.Graphs.Matching;
 
+// R. Jonker and A. Volgenant, "A shortest augmenting path algorithm for dense and sparse linear assignment problems",
+// Computing 38 (1987). Every column carries a price, and the matching always pairs a row with a column of least reduced
+// cost (cost minus price) for that row. Pricing each column at its cheapest row matches many rows at once; each row left
+// over then takes the cheapest alternating path to a free column, and repricing the columns on that path restores the
+// invariant.
 /// <summary>The Jonker-Volgenant shortest-augmenting-path linear assignment strategy.</summary>
 public static class JonkerVolgenantAssignment
 {
+    private const int Unassigned = -1;
+
     /// <summary>Finds a minimum-cost assignment of rows to columns.</summary>
-    /// <param name="cost">The square nonnegative cost matrix.</param>
+    /// <param name="cost">The square cost matrix.</param>
     /// <returns>The assigned column per row.</returns>
     public static int[] Solve(int[][] cost)
     {
@@ -15,118 +22,125 @@ public static class JonkerVolgenantAssignment
             throw new ArgumentException("The assignment cost matrix must be square and nonempty.", nameof(cost));
         }
 
-        var rowPotential = new int[size];
-        var columnPotential = new int[size];
-        var columnRow = new int[size];
-        var rowColumn = new int[size];
-        Array.Fill(columnRow, -1);
-        Array.Fill(rowColumn, -1);
-
+        var matching = new PricedMatching(cost);
+        matching.ReduceColumns();
         for (var row = 0; row < size; row++)
         {
-            rowPotential[row] = cost[row].Min();
+            if (matching.RowColumn[row] == Unassigned)
+            {
+                matching.Augment(row);
+            }
         }
 
-        for (var column = 0; column < size; column++)
-        {
-            columnPotential[column] = cost.Min(row => row[column]) - columnPotential.Min();
-        }
-
-        for (var row = 0; row < size; row++)
-        {
-            Augment(row, size, cost, rowPotential, columnPotential, columnRow, rowColumn);
-        }
-
-        return rowColumn;
+        return matching.RowColumn;
     }
 
-    private static void Augment(
-        int startRow,
-        int size,
-        int[][] cost,
-        int[] rowPotential,
-        int[] columnPotential,
-        int[] columnRow,
-        int[] rowColumn)
+    private sealed class PricedMatching(int[][] cost)
     {
-        var distance = new int[size];
-        var previous = new int[size];
-        var used = new bool[size];
-        Array.Fill(distance, int.MaxValue);
-        Array.Fill(previous, -1);
-        var currentColumn = -1;
+        private readonly long[] _price = new long[cost.Length];
+        private readonly int[] _columnRow = [.. Enumerable.Repeat(Unassigned, cost.Length)];
 
-        for (var column = 0; column < size; column++)
+        public int[] RowColumn { get; } = [.. Enumerable.Repeat(Unassigned, cost.Length)];
+
+        public void ReduceColumns()
         {
-            if (columnRow[column] < 0)
+            for (var column = 0; column < _price.Length; column++)
             {
-                var reduced = cost[startRow][column] - rowPotential[startRow] - columnPotential[column];
-                if (reduced < distance[column])
+                var cheapest = 0;
+                for (var row = 1; row < _price.Length; row++)
                 {
-                    distance[column] = reduced;
+                    if (cost[row][column] < cost[cheapest][column])
+                    {
+                        cheapest = row;
+                    }
+                }
+
+                _price[column] = cost[cheapest][column];
+                if (RowColumn[cheapest] == Unassigned)
+                {
+                    Assign(cheapest, column);
                 }
             }
         }
 
-        while (true)
+        public void Augment(int startRow)
         {
-            var bestColumn = -1;
-            var bestDistance = int.MaxValue;
+            var size = _price.Length;
+            var distance = new long[size];
+            var enteredFrom = new int[size];
+            var settled = new bool[size];
+            for (var column = 0; column < size; column++)
+            {
+                distance[column] = cost[startRow][column] - _price[column];
+                enteredFrom[column] = startRow;
+            }
+
+            var reached = Nearest(distance, settled);
+            while (_columnRow[reached] != Unassigned)
+            {
+                settled[reached] = true;
+                var row = _columnRow[reached];
+                var offset = distance[reached] - (cost[row][reached] - _price[reached]);
+                for (var column = 0; column < size; column++)
+                {
+                    var candidate = offset + cost[row][column] - _price[column];
+                    if (!settled[column] && candidate < distance[column])
+                    {
+                        distance[column] = candidate;
+                        enteredFrom[column] = row;
+                    }
+                }
+
+                reached = Nearest(distance, settled);
+            }
 
             for (var column = 0; column < size; column++)
             {
-                if (!used[column] && distance[column] < bestDistance)
+                if (settled[column])
                 {
-                    bestDistance = distance[column];
-                    bestColumn = column;
+                    _price[column] += distance[column] - distance[reached];
                 }
             }
 
-            if (bestColumn < 0)
-            {
-                break;
-            }
-
-            used[bestColumn] = true;
-            currentColumn = bestColumn;
-
-            if (columnRow[bestColumn] < 0)
-            {
-                break;
-            }
-
-            var matchedRow = columnRow[bestColumn];
-            for (var column = 0; column < size; column++)
-            {
-                if (used[column])
-                {
-                    continue;
-                }
-
-                var reduced = cost[matchedRow][column] - rowPotential[matchedRow] - columnPotential[column];
-                var candidate = bestDistance + reduced;
-
-                if (candidate < distance[column])
-                {
-                    distance[column] = candidate;
-                    previous[column] = bestColumn;
-                }
-            }
+            FlipPath(startRow, reached, enteredFrom);
         }
 
-        if (currentColumn < 0)
+        private static int Nearest(long[] distance, bool[] settled)
         {
-            return;
+            var nearest = Unassigned;
+            var least = long.MaxValue;
+            for (var column = 0; column < distance.Length; column++)
+            {
+                if (!settled[column] && distance[column] < least)
+                {
+                    nearest = column;
+                    least = distance[column];
+                }
+            }
+
+            return nearest;
         }
 
-        var reached = currentColumn;
-        while (reached >= 0)
+        // Each row on the path takes the column it entered the next one by, back to the row the path started from.
+        private void FlipPath(int startRow, int freeColumn, int[] enteredFrom)
         {
-            var row = previous[reached] >= 0 ? columnRow[previous[reached]] : startRow;
-            var prior = rowColumn[row];
-            columnRow[reached] = row;
-            rowColumn[row] = reached;
-            reached = previous[reached] < 0 ? -1 : prior;
+            var column = freeColumn;
+            var row = enteredFrom[column];
+            while (row != startRow)
+            {
+                var released = RowColumn[row];
+                Assign(row, column);
+                column = released;
+                row = enteredFrom[column];
+            }
+
+            Assign(startRow, column);
+        }
+
+        private void Assign(int row, int column)
+        {
+            RowColumn[row] = column;
+            _columnRow[column] = row;
         }
     }
 }

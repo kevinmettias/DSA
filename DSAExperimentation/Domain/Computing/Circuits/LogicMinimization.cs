@@ -1,3 +1,5 @@
+using System.Numerics;
+
 namespace DSAExperimentation.Domain.Computing.Circuits;
 
 /// <summary>An implicant: a cube over Boolean variables, with Mask marking the fixed bits.</summary>
@@ -14,7 +16,10 @@ public readonly record struct Implicant(int Value, int Mask)
 /// <summary>Quine-McCluskey two-level Boolean minimization.</summary>
 public static class QuineMcCluskey
 {
-    /// <summary>Finds a minimal sum-of-products cover of the given minterms.</summary>
+    /// <summary>
+    /// Finds a sum-of-products cover of the given minterms with the fewest products, and among those the fewest
+    /// literals. Choosing the cover is a set-cover problem, so its time is exponential in the worst case.
+    /// </summary>
     /// <param name="variableCount">The number of Boolean variables.</param>
     /// <param name="minterms">The on-set minterms.</param>
     /// <returns>The chosen prime implicants forming a minimal cover.</returns>
@@ -22,11 +27,12 @@ public static class QuineMcCluskey
     {
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(variableCount);
         ArgumentNullException.ThrowIfNull(minterms);
-        if (minterms.Count == 0)
-        {
-            return [];
-        }
 
+        return new SmallestCover(PrimeImplicants(variableCount, minterms)).Of([.. minterms.Distinct()]);
+    }
+
+    private static Implicant[] PrimeImplicants(int variableCount, IReadOnlyList<int> minterms)
+    {
         var fullMask = (1 << variableCount) - 1;
         var current = new HashSet<Implicant>(minterms.Select(minterm => new Implicant(minterm, fullMask)));
         var primes = new HashSet<Implicant>();
@@ -56,32 +62,56 @@ public static class QuineMcCluskey
                 }
             }
 
-            foreach (var prime in current.Where(candidate => !used.Contains(candidate)))
-            {
-                primes.Add(prime);
-            }
-
+            primes.UnionWith(current.Where(candidate => !used.Contains(candidate)));
             current = merged;
         }
 
-        var primeList = primes.OrderByDescending(prime => System.Numerics.BitOperations.PopCount((uint)prime.Mask)).ToList();
-        var chosen = new List<Implicant>();
-        var uncovered = new HashSet<int>(minterms);
+        return [.. primes];
+    }
 
-        while (uncovered.Count > 0)
+    // Some prime has to cover the uncovered minterm with the fewest choices, so the search branches on those choices.
+    // An essential prime is the branch of a minterm that has only one. All the primes together are the cover to beat.
+    private sealed class SmallestCover(Implicant[] candidates)
+    {
+        private readonly List<Implicant> _chosen = [];
+        private readonly Implicant[] _primes = candidates;
+        private Implicant[] _best = candidates;
+
+        public Implicant[] Of(int[] minterms)
         {
-            var best = primeList
-                .OrderByDescending(prime => uncovered.Count(prime.Covers))
-                .ThenByDescending(prime => System.Numerics.BitOperations.PopCount((uint)prime.Mask))
-                .First();
-            chosen.Add(best);
+            Search(minterms);
+            return _best;
+        }
 
-            foreach (var minterm in uncovered.Where(best.Covers).ToArray())
+        private void Search(int[] uncovered)
+        {
+            if (uncovered.Length == 0)
             {
-                uncovered.Remove(minterm);
+                if (Cost(_chosen).CompareTo(Cost(_best)) < 0)
+                {
+                    _best = [.. _chosen];
+                }
+
+                return;
+            }
+
+            var widest = _primes.Max(prime => uncovered.Count(prime.Covers));
+            var fewestMore = ((uncovered.Length - 1) / widest) + 1;
+            if (_chosen.Count + fewestMore > _best.Length)
+            {
+                return;
+            }
+
+            var hardest = uncovered.MinBy(minterm => _primes.Count(prime => prime.Covers(minterm)));
+            foreach (var prime in _primes.Where(prime => prime.Covers(hardest)).OrderByDescending(prime => uncovered.Count(prime.Covers)))
+            {
+                _chosen.Add(prime);
+                Search([.. uncovered.Where(minterm => !prime.Covers(minterm))]);
+                _chosen.RemoveAt(_chosen.Count - 1);
             }
         }
 
-        return chosen;
+        private static (int Products, int Literals) Cost(IReadOnlyCollection<Implicant> cover) =>
+            (cover.Count, cover.Sum(cube => BitOperations.PopCount((uint)cube.Mask)));
     }
 }

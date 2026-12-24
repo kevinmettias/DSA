@@ -73,6 +73,22 @@ public sealed class W21NetworkingTests
         Assert.All(nodes, node => Assert.Contains(node, maglev.Table));
     }
 
+    // Maglev's population gives each node one free entry a turn, so shares differ by at most one (Eisenbud et al.,
+    // "Maglev", NSDI 2016, section 3.4).
+    [Theory]
+    [InlineData(3)]
+    [InlineData(7)]
+    public void MaglevHasher_DefaultTableSize_SharesTheTableEvenly(int nodeCount)
+    {
+        string[] nodes = [.. Enumerable.Range(1, nodeCount).Select(index => $"node-{index}")];
+        var maglev = new MaglevHasher(nodes);
+
+        int[] shares = [.. nodes.Select(node => maglev.Table.Count(owner => owner == node))];
+
+        Assert.Equal(maglev.TableSize, shares.Sum());
+        Assert.InRange(shares.Max() - shares.Min(), 0, 1);
+    }
+
     [Fact]
     public void SelectiveRepeat_RetransmitsOnlyLostFrames()
     {
