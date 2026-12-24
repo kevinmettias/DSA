@@ -11,8 +11,8 @@ namespace DSAExperimentation.Algorithms.Graphs.Reducing;
 // topology the reduce entry point names unused beyond the tier it proves. The shared slots recursion
 // (InOrderSlotsRecursion) keeps the one body this order shares with InOrderSlotReduceOrder; this type
 // supplies BinaryTreeSlotsSource and the walk's visit guard. Enter fires at the in-order moment,
-// between the two subtrees, and Exit never, the way breadth-first fires Enter alone. A done state
-// stops the walk where it stands, so a search for the k-th key enters k nodes and no more.
+// between the two subtrees, and Exit never, the way breadth-first fires Enter alone, so both refuse an
+// algebra that needs Exit. A done state stops the walk where it stands, so a search for the k-th key enters k nodes and no more.
 //
 // DataStructures' InOrderTraversal walks the same order for BinarySearchTree's own use, and stays
 // there: the layering lets DataStructures read no Reducing type, and its hooks observe a whole walk.

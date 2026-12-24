@@ -8,7 +8,7 @@ namespace DSAExperimentation.Algorithms.Graphs.Dags.Trees.Reducing;
 // subtree, Enter firing between the two subtrees and Exit never. Both in-order orders run this body:
 // InOrderReduceOrder passes its BinaryTreeSlotsSource and the walk's visit guard, while
 // InOrderSlotReduceOrder passes the caller's slot source and UnguardedVisit because its contract is
-// tree-only. A done state stops the walk where it stands, so a search for the k-th key enters k nodes
+// tree-only. Each entry point refuses an algebra that needs Exit. A done state stops the walk where it stands, so a search for the k-th key enters k nodes
 // and no more.
 internal static class InOrderSlotsRecursion<TVertex, TSlots>
     where TVertex : notnull
@@ -26,6 +26,8 @@ internal static class InOrderSlotsRecursion<TVertex, TSlots>
         where TGuard : struct, IVisitGuard<TVertex>
         where TAlgebra : struct, IReduceAlgebra<TVertex, TState>
     {
+        EnterOnlyOrder.Admit<TVertex, TState, TAlgebra>();
+
         if (TAlgebra.StopsEarly)
         {
             return Visit<TSource, TGuard, TAlgebra, TState, AlgebraStopCheck>(root, 0, seed, source, guard);
@@ -40,6 +42,8 @@ internal static class InOrderSlotsRecursion<TVertex, TSlots>
         where TGuard : struct, IVisitGuard<TVertex>
         where TAlgebra : struct, IReduceAlgebra<TVertex, TState>
     {
+        EnterOnlyOrder.Admit<TVertex, TState, TAlgebra>();
+
         if (TAlgebra.StopsEarly)
         {
             return VisitEach<TSource, TGuard, TAlgebra, TState, AlgebraStopCheck>(roots, seed, source, guard);

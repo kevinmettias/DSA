@@ -536,6 +536,14 @@ already knew the answer:
   folds to a constant wherever the strategy inlines into a caller with exact types, as
   OperationsOnTree's does. Hooks still observe a whole walk: a `DepthFirstTraversal` or
   `InOrderTraversal` hook has no `IsDone`, and an arm that can stop uses a reduce.
+- **Needing Exit belongs to the algebra, and refusing it to the order** (2026-12-24, D11). Breadth-first
+  and in-order have no moment at which a subtree is finished, so they never call `Exit`, and an algebra
+  whose answer comes from it used to get its seed back from them. C# has no constraint for "leaves this
+  member at its default", and an algebra with an `Exit` would satisfy any contract asking for `Enter`
+  alone. So an algebra that overrides `Exit` says so through `NeedsExit`, in the shape of `StopsEarly`,
+  and those orders refuse it before they walk (`EnterOnlyOrder`). `ReduceAlgebraExitTests` holds every
+  algebra in the repository to saying so. The refusal is at run time: a compile-time one would need a
+  second contract and a second copy of each `Reduce` overload.
 - **Several roots belong to the order.** `Reduce.GraphFromAll` takes several roots, and each order
   strategy says what "at once" means through `EvaluateFrom`. Breadth-first puts every root at depth 0,
   one frontier, so a node's depth is its distance from the nearest root: the multi-source search.

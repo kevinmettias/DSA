@@ -26,18 +26,6 @@ public sealed partial class BreadthFirstReduceOrderTests
     }
 
     [Fact]
-    public void Evaluate_NeverCallsExit()
-    {
-        // A breadth-first walk has no moment at which a subtree is finished, so the
-        // algebra's Exit - which would close a bracket - is never reached.
-        var root = TestTrees.NArySample();
-
-        var walk = Evaluate(root, default(UnguardedVisit<TestNode>));
-
-        Assert.DoesNotContain(")", walk);
-    }
-
-    [Fact]
     public void Evaluate_DoesNotExpandAChildTheGuardRejects()
     {
         // B is already in the set, so B is never entered and its children E and F never
@@ -62,5 +50,5 @@ public sealed partial class BreadthFirstReduceOrderTests
         => TOrderStrategy.Evaluate<
             StaticTreeSuccessors<TestTopology, TestNode, ListChildren<TestNode>>, ListChildren<TestNode>,
             NaturalChildOrder<TestNode, ListChildren<TestNode>>, ListChildren<TestNode>,
-            TGuard, NestingReduceAlgebra, string>(root, NestingReduceAlgebra.Seed, default, guard);
+            TGuard, OpenedReduceAlgebra, string>(root, OpenedReduceAlgebra.Seed, default, guard);
 }

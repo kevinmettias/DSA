@@ -253,6 +253,8 @@ public sealed class BoundedReduceTests
 
         static List<(bool, int, int)> IReduceAlgebra<int, List<(bool, int, int)>>.Seed => [];
 
+        public static bool NeedsExit => true;
+
         static List<(bool, Node, int)> IReduceAlgebra<Node, List<(bool, Node, int)>>.Enter(List<(bool, Node, int)> state, Node node, int depth)
         {
             state.Add((true, node, depth));

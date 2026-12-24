@@ -22,6 +22,8 @@ internal readonly struct SubtreeWordCountAlgebra
 {
     public static Dictionary<PrefixNode, int> Seed => [];
 
+    public static bool NeedsExit => true;
+
     public static Dictionary<PrefixNode, int> Exit(
         Dictionary<PrefixNode, int> state, PrefixNode node, int depth)
     {

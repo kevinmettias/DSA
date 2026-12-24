@@ -11,6 +11,8 @@ internal readonly struct FirstThreeNamesReduceAlgebra : IReduceAlgebra<TestNode,
 
     public static string Seed => "";
 
+    public static bool NeedsExit => true;
+
     public static bool StopsEarly => true;
 
     public static string Enter(string state, TestNode node, int depth) => $"{state}{node.Name}";

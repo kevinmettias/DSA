@@ -10,7 +10,10 @@ namespace DSAExperimentation.Algorithms.Graphs.Reducing;
 // reduce, only Exit a post-order reduce, and both together lets a single reduce see
 // matched open/close events - e.g. tracking concurrently-open nodes, which no
 // single-event-per-node shape could express. Breadth-first has no Exit moment (see
-// IBreadthFirstHooks), so a breadth-first strategy simply never calls it.
+// IBreadthFirstHooks), and in-order gives it none, so those orders never call it. An
+// algebra that overrides Exit says so through NeedsExit, and they refuse it (see
+// EnterOnlyOrder): its answer would be missing every exit and still look like an answer.
+// EveryAlgebraWithAnExit_SaysItNeedsOne holds the two together.
 //
 // IsDone is how a reduce stops early, and it belongs to the state because the state is
 // what knows: a search that has found its target, a count that has reached k. A walk asks
@@ -40,7 +43,8 @@ public interface IReduceAlgebra<TNode, TState>
         => state;
 
     /// <summary>
-    /// Folds a node into the state as a depth-first walk leaves it; breadth-first walks never call it.
+    /// Folds a node into the state as a depth-first walk leaves it. An algebra that overrides it overrides
+    /// <c>NeedsExit</c> too, since breadth-first and in-order walks never call it.
     /// </summary>
     /// <param name="state">The state so far, after the node's whole subtree.</param>
     /// <param name="node">The node being left.</param>
@@ -50,6 +54,11 @@ public interface IReduceAlgebra<TNode, TState>
     /// </returns>
     static virtual TState Exit(TState state, TNode node, int depth)
         => state;
+
+    /// <summary>Whether the answer depends on <c>Exit</c>; read once per walk.</summary>
+    /// <returns>True for an algebra that overrides <c>Exit</c>, which an order that never calls it refuses.</returns>
+    static virtual bool NeedsExit
+        => false;
 
     /// <summary>Whether a walk should ask <c>IsDone</c> at all; read once per walk.</summary>
     /// <returns>True for an algebra that can stop early; the default never asks.</returns>

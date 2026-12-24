@@ -2219,6 +2219,13 @@
       "source": "declaration: implemented interface"
     },
     {
+      "from": "DSAExperimentation.Algorithms.Graphs.Reducing.EnterOnlyOrder",
+      "kind": "requires",
+      "to": "DSAExperimentation.Algorithms.Graphs.Reducing.IReduceAlgebra\u00602",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
       "from": "DSAExperimentation.Algorithms.Graphs.Reducing.IReduceOrderStrategy\u00601",
       "kind": "requires",
       "to": "DSAExperimentation.Algorithms.Graphs.Reducing.IReduceAlgebra\u00602",

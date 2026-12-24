@@ -9,8 +9,8 @@ namespace DSAExperimentation.Algorithms.Graphs.Dags.Trees.Reducing;
 // same nodes in the same order as Reduce.Tree's breadth-first order over the same view - the cursor's order
 // is the indexes' - and differs only in how children are read: k cursor steps per node where the indexed
 // walk makes k fetches, each of which may itself be a walk. Tree tier: unique ancestry is what lets it keep
-// no visited set. Breadth-first calls Enter only, as the indexed order does, and honours StopsEarly and
-// IsDone. Whether the sweep is faster is a measurement question, deferred; this is the correctness half.
+// no visited set. Breadth-first calls Enter only, as the indexed order does, so it refuses an algebra that
+// needs Exit, and it honours StopsEarly and IsDone. Whether the sweep is faster is a measurement question, deferred; this is the correctness half.
 /// <summary>A breadth-first reduce over a tree whose children views offer a one-pass cursor.</summary>
 public static class SweepReduce
 {
@@ -27,6 +27,8 @@ public static class SweepReduce
         where TCursor : IChildCursor<TVertex>, allows ref struct
         where TAlgebra : struct, IReduceAlgebra<TVertex, TState>
     {
+        EnterOnlyOrder.Admit<TVertex, TState, TAlgebra>();
+
         var stops = TAlgebra.StopsEarly;
         var state = TAlgebra.Enter(seed, root, 0);
 

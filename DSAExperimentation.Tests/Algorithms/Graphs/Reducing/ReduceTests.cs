@@ -59,7 +59,7 @@ public sealed partial class ReduceTests
     public void Tree_BreadthFirstAlgebraDone_StopsMidLevel()
         => Assert.Equal("ABC", Reduce.Tree<
             TestNode, TestTopology, ListChildren<TestNode>,
-            BreadthFirstReduceOrder<TestNode>, FirstThreeNamesReduceAlgebra, string>(TestTrees.NArySample()));
+            BreadthFirstReduceOrder<TestNode>, FirstThreeEnteredReduceAlgebra, string>(TestTrees.NArySample()));
 
     [Fact]
     public void Graph_DepthFirstAlgebraDone_StopsBeforeAnyFurtherEnterOrExit()

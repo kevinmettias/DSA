@@ -320,7 +320,13 @@ commit beside it, as the rest of this file does.
   objectives. The allocation is **DONE** (`89e622fe7`): the two buffers are rented. The five ways exist
   as arms of `BinaryTreeFoldFormBenchmarks`. Left: measuring them and choosing one, which is P3.3-W2,
   deferred by the owner on 2026-12-04.
-- **D11.** `IReduceAlgebra` exposes `Enter` and `Exit`, but `BreadthFirstWalk` calls only `Enter`.
+- **D11 — DONE** (2026-12-24). An algebra that overrides `Exit` says so through `NeedsExit`, and the
+  orders that never call it - breadth-first, in-order over nodes and over slots, and the swept
+  breadth-first - refuse it with an exception instead of answering wrongly (ARCHITECTURE-RATIONALE
+  19.10). `ReduceAlgebraExitTests` finds any algebra in the repository that overrides `Exit` and does not
+  say so. Found with it and fixed: `ZipReduceAlgebra` ignored `StopsEarly`, so a half that was done went
+  on receiving nodes and gave another answer than it gives alone, and two halves that stop never stopped
+  the walk. The entry as it stood: `IReduceAlgebra` exposes `Enter` and `Exit`, but `BreadthFirstWalk` calls only `Enter`.
   This is by design and documented on both: breadth-first search has no subtree-completion moment.
   The gap is in the contract, so it limits what the contract can express rather than being a bug:
   an algebra that depends on `Exit` satisfies the interface and still gives wrong results under

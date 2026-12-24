@@ -43,4 +43,55 @@ public sealed partial class ZipTests
         Assert.Equal(7, count);
         Assert.Equal("ABEFCDG", path);
     }
+
+    // The half that stops keeps the answer it stopped with - alone it is "ABE" too - while the other
+    // half walks on to the last node.
+    [Fact]
+    public void Reduce_ZipWithOneHalfThatStops_GivesEachHalfItsOwnAnswer()
+    {
+        var (count, names) = Reduce.Tree<
+            TestNode, TestTopology, ListChildren<TestNode>, DepthFirstReduceOrder<TestNode>,
+            ZipReduceAlgebra<TestNode, int, string, CountNodesReduceAlgebra, FirstThreeNamesReduceAlgebra>,
+            (int, string)>(TestTrees.NArySample());
+
+        Assert.Equal(7, count);
+        Assert.Equal("ABE", names);
+    }
+
+    // Done at the third node and at the fourth: the walk ends when the later half is done, so the sixth
+    // and seventh nodes are never entered.
+    [Fact]
+    public void Reduce_ZipOfTwoHalvesThatStop_StopsWhenBothAreDone()
+    {
+        FirstFourEntered.Entries = 0;
+
+        var (three, four) = Reduce.Tree<
+            TestNode, TestTopology, ListChildren<TestNode>, BreadthFirstReduceOrder<TestNode>,
+            ZipReduceAlgebra<TestNode, string, string, FirstThreeEnteredReduceAlgebra, FirstFourEntered>,
+            (string, string)>(TestTrees.NArySample());
+
+        Assert.Equal("ABC", three);
+        Assert.Equal("ABCD", four);
+        Assert.Equal(4, FirstFourEntered.Entries);
+    }
+
+    // Counts its own Enter calls, so a walk that went on after both halves were done would show.
+    private readonly struct FirstFourEntered : IReduceAlgebra<TestNode, string>
+    {
+        private const int NamesWanted = 4;
+
+        public static int Entries { get; set; }
+
+        public static string Seed => "";
+
+        public static bool StopsEarly => true;
+
+        public static string Enter(string state, TestNode node, int depth)
+        {
+            Entries++;
+            return $"{state}{node.Name}";
+        }
+
+        public static bool IsDone(string state) => state.Length >= NamesWanted;
+    }
 }

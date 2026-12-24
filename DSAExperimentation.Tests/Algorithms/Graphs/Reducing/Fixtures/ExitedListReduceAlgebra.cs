@@ -7,6 +7,8 @@ internal readonly struct ExitedListReduceAlgebra<TVertex> : IReduceAlgebra<TVert
 {
     public static List<TVertex> Seed => [];
 
+    public static bool NeedsExit => true;
+
     public static List<TVertex> Exit(List<TVertex> state, TVertex node, int depth)
     {
         state.Add(node);

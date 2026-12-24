@@ -17,6 +17,8 @@ internal readonly struct ClosedBeforeOpenReduceAlgebra<TMarker> : IReduceAlgebra
 
     public static int Seed => 0;
 
+    public static bool NeedsExit => true;
+
     public static int Enter(int closedSoFar, TestNode node, int depth)
     {
         Entries.Add((node.Name, closedSoFar));

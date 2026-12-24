@@ -268,6 +268,8 @@ public static class DepthFirstTraversal
     {
         public static THooks Seed => default;
 
+        public static bool NeedsExit => true;
+
         public static THooks Enter(THooks hooks, TNode node, int depth)
         {
             hooks.Enter(node, depth);
