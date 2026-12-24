@@ -1,0 +1,100 @@
+using DSAExperimentation.Algorithms.Geometry;
+using DSAExperimentation.Domain.Science.Materials;
+
+namespace DSAExperimentation.Tests.Domain.Science.Materials;
+
+// Bravais's theorem checked rather than quoted: the lattices are built from cells of general shape and
+// their symmetries counted by search. Each of the fourteen has the whole symmetry of its system, no two of
+// one system are the same, and each of the other fourteen pairs of cell and centering is one of those
+// already listed in another cell, or is less symmetric than its cell.
+public sealed partial class BravaisLatticeTests
+{
+    [Fact]
+    public void All_ThePearsonSymbols_AreTheFourteen() =>
+        Assert.Equal("aP mP mS oP oS oI oF tP tI hR hP cP cI cF", string.Join(' ', BravaisLattice.All));
+
+    [Fact]
+    public void PointSymmetries_EachLattice_AreThoseASearchCounts() =>
+        Assert.All(BravaisLattice.All, lattice => Assert.Equal(lattice.PointSymmetries, LatticeIsometries.SymmetryCount(Generic(lattice.System, lattice.Centering))));
+
+    [Fact]
+    public void PointsPerCell_EachCentering_IsTheCellsVolumeOverTheLattices()
+    {
+        foreach (var lattice in BravaisLattice.All)
+        {
+            var edges = LatticeCell.PrimitiveEdges(lattice.Centering);
+            var volume = DSAExperimentation.Domain.Mathematics.Category.CountingComplexity.Determinant(edges);
+
+            Assert.Equal(8, lattice.PointsPerCell * Math.Abs(volume));
+        }
+    }
+
+    [Fact]
+    public void Metric_ACubicCellsLattices_HaveSixEightAndTwelveNeighbors()
+    {
+        Assert.Equal((6, 400), Neighbors(LatticeCentering.Primitive));
+        Assert.Equal((8, 300), Neighbors(LatticeCentering.BodyCentered));
+        Assert.Equal((12, 200), Neighbors(LatticeCentering.FaceCentered));
+
+        static (int Count, long FourfoldSquare) Neighbors(LatticeCentering centering)
+        {
+            var gram = LatticeCell.FourfoldMetric(LatticeCell.Metric(LatticeSystem.Cubic, 100), centering);
+            var square = Enumerable.Range(1, 400).First(length => ShortVectors.OfSquaredLength(gram, length).Count > 0);
+
+            return (ShortVectors.OfSquaredLength(gram, square).Count, square);
+        }
+    }
+
+    [Fact]
+    public void FourfoldMetric_ATetragonalCellTurned_IsAListedLattice()
+    {
+        // Turned by 45 degrees about the square's axis, a base of twice the area holds the same points.
+        var based = LatticeCell.FourfoldMetric(LatticeCell.Metric(LatticeSystem.Tetragonal, 20, 34), LatticeCentering.BaseCentered);
+        var primitive = LatticeCell.FourfoldMetric(LatticeCell.Metric(LatticeSystem.Tetragonal, 10, 34), LatticeCentering.Primitive);
+        Assert.Equal(16, LatticeIsometries.Between(based, primitive).Count());
+
+        var faced = LatticeCell.FourfoldMetric(LatticeCell.Metric(LatticeSystem.Tetragonal, 20, 34), LatticeCentering.FaceCentered);
+        var bodied = LatticeCell.FourfoldMetric(LatticeCell.Metric(LatticeSystem.Tetragonal, 10, 34), LatticeCentering.BodyCentered);
+        Assert.Equal(16, LatticeIsometries.Between(faced, bodied).Count());
+        Assert.Empty(LatticeIsometries.Between(faced, primitive));
+    }
+
+    [Theory]
+    [InlineData(LatticeSystem.Cubic, LatticeCentering.BaseCentered, 16)]
+    [InlineData(LatticeSystem.Hexagonal, LatticeCentering.BaseCentered, 8)]
+    [InlineData(LatticeSystem.Hexagonal, LatticeCentering.BodyCentered, 8)]
+    [InlineData(LatticeSystem.Hexagonal, LatticeCentering.FaceCentered, 8)]
+    [InlineData(LatticeSystem.Rhombohedral, LatticeCentering.BaseCentered, 4)]
+    public void FourfoldMetric_ACenteringTheCellCannotCarry_LosesItsSymmetry(LatticeSystem system, LatticeCentering centering, int symmetries)
+    {
+        Assert.DoesNotContain(new BravaisLattice(system, centering), BravaisLattice.All);
+        Assert.Equal(symmetries, LatticeIsometries.SymmetryCount(Generic(system, centering)));
+    }
+
+    [Theory]
+    [InlineData(LatticeCentering.BodyCentered)]
+    [InlineData(LatticeCentering.FaceCentered)]
+    public void FourfoldMetric_ARhombohedralCellCentered_IsRhombohedralStill(LatticeCentering centering) =>
+        Assert.Equal(12, LatticeIsometries.SymmetryCount(Generic(LatticeSystem.Rhombohedral, centering)));
+
+    [Fact]
+    public void Metric_WrongNumbers_Throws()
+    {
+        Assert.Throws<ArgumentOutOfRangeException>(() => LatticeCell.Metric(LatticeSystem.Cubic, 1, 2));
+        Assert.Throws<ArgumentException>(() => LatticeCell.Metric(LatticeSystem.Hexagonal, 5, 2));
+    }
+
+    // Cells with no chance equality among their edges and angles.
+    private static long[,] Generic(LatticeSystem system, LatticeCentering centering) => LatticeCell.FourfoldMetric(
+        system switch
+        {
+            LatticeSystem.Triclinic => LatticeCell.Metric(system, 101, 143, 197, 17, 23, 31),
+            LatticeSystem.Monoclinic => LatticeCell.Metric(system, 101, 143, 197, 23),
+            LatticeSystem.Orthorhombic => LatticeCell.Metric(system, 101, 143, 197),
+            LatticeSystem.Tetragonal => LatticeCell.Metric(system, 101, 143),
+            LatticeSystem.Rhombohedral => LatticeCell.Metric(system, 101, 23),
+            LatticeSystem.Hexagonal => LatticeCell.Metric(system, 102, 143),
+            _ => LatticeCell.Metric(system, 101),
+        },
+        centering);
+}

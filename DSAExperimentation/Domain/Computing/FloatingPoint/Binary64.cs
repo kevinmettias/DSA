@@ -14,16 +14,16 @@ namespace DSAExperimentation.Domain.Computing.FloatingPoint;
 // tests hold them to double's own encoding. They are properties over private constants, since a
 // public constant of 52 or 1023 would be read as the one source of every solution's own
 // (SharedValueCopyTests).
+//
+// It is one of the formats BinaryFloat derives the rest from, beside Binary16 and Binary32, and keeps
+// its own names for what the library reads most.
 /// <summary>
 /// The IEEE 754 binary64 format: double's field widths, its epsilons and its classes.
 /// </summary>
-public static class Binary64
+public readonly struct Binary64 : IBinaryFloatFormat
 {
     private const int FractionBitCount = 52;
     private const int ExponentBitCount = 11;
-    private const int Bias = (1 << (ExponentBitCount - 1)) - 1;
-    private const long FractionMask = (1L << FractionBitCount) - 1;
-    private const long QuietBit = 1L << (FractionBitCount - 1);
 
     /// <summary>The gap between 1 and the next double, 2^-52: the machine epsilon.</summary>
     public const double MachineEpsilon = 1.0 / (1L << FractionBitCount);
@@ -37,7 +37,7 @@ public static class Binary64
     /// <summary>
     /// Gets the exponent bias, 1023: a normal number's exponent is its field less this.
     /// </summary>
-    public static int ExponentBias => Bias;
+    public static int ExponentBias => BinaryFloat<Binary64>.ExponentBias;
 
     /// <summary>
     /// Gets the smallest positive subnormal, 2^-1074, which .NET names double.Epsilon.
@@ -47,63 +47,11 @@ public static class Binary64
     /// <summary>
     /// Gets the smallest positive normal number, 2^-1022: an exponent field of one, no fraction.
     /// </summary>
-    public static double SmallestNormal { get; } = BitConverter.Int64BitsToDouble(FractionMask + 1);
+    public static double SmallestNormal => BinaryFloat<Binary64>.SmallestNormal;
 
     /// <summary>Sorts a double into its IEEE 754 class.</summary>
     /// <param name="value">The double to classify.</param>
     /// <returns>Its class: a NaN by its quiet bit, otherwise its kind and sign.</returns>
-    public static FloatingPointClass ClassOf(double value)
-    {
-        if (double.IsNaN(value))
-        {
-            return NaNClassOf(value);
-        }
-
-        if (double.IsNegative(value))
-        {
-            return NegativeClassOf(value);
-        }
-
-        return PositiveClassOf(value);
-    }
-
-    private static FloatingPointClass NaNClassOf(double value)
-    {
-        var isQuiet = (BitConverter.DoubleToInt64Bits(value) & QuietBit) != 0;
-        return isQuiet ? FloatingPointClass.QuietNaN : FloatingPointClass.SignalingNaN;
-    }
-
-    private static FloatingPointClass NegativeClassOf(double value)
-    {
-        if (double.IsInfinity(value))
-        {
-            return FloatingPointClass.NegativeInfinity;
-        }
-
-        if (value == 0)
-        {
-            return FloatingPointClass.NegativeZero;
-        }
-
-        return double.IsSubnormal(value)
-            ? FloatingPointClass.NegativeSubnormal
-            : FloatingPointClass.NegativeNormal;
-    }
-
-    private static FloatingPointClass PositiveClassOf(double value)
-    {
-        if (double.IsInfinity(value))
-        {
-            return FloatingPointClass.PositiveInfinity;
-        }
-
-        if (value == 0)
-        {
-            return FloatingPointClass.PositiveZero;
-        }
-
-        return double.IsSubnormal(value)
-            ? FloatingPointClass.PositiveSubnormal
-            : FloatingPointClass.PositiveNormal;
-    }
+    public static FloatingPointClass ClassOf(double value) =>
+        BinaryFloat<Binary64>.ClassOf(BitConverter.DoubleToUInt64Bits(value));
 }
