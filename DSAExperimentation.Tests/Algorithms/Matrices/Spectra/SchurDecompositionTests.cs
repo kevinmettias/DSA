@@ -30,6 +30,24 @@ public sealed class SchurDecompositionTests
         AssertSame(roots, SchurDecomposition.Of(shift).Eigenvalues, 1e-13);
     }
 
+    // Each word of a number of bits leads to the two that continue it, so after that many steps every word is reached from every
+    // other exactly once: the matrix has the eigenvalue 2 and otherwise only 0, whose vectors hang together in chains as long as the
+    // words. Chains of that length take rounding of one unit to its root of that degree.
+    [Theory]
+    [InlineData(3)]
+    [InlineData(4)]
+    [InlineData(5)]
+    [InlineData(6)]
+    public void Eigenvalues_OfTheGraphOfWordsAreTwoAndNothing(int length)
+    {
+        var count = 1 << length;
+        var graph = Tabulate(count, count, (row, column) => column >> 1 == row % (count / 2) ? 1 : 0);
+        var eigenvalues = SchurDecomposition.Of(graph).Eigenvalues.OrderByDescending(value => value.Magnitude).ToArray();
+
+        Assert.True((eigenvalues[0] - 2).Magnitude < 1e-13);
+        Assert.All(eigenvalues[1..], value => Assert.True(value.Magnitude < 2 * Math.Pow(count * Roundoff, 1.0 / length)));
+    }
+
     // x⁵ - 15x⁴ + 85x³ - 225x² + 274x - 120 has the roots 1 to 5.
     [Fact]
     public void Eigenvalues_OfACompanionMatrixAreTheRootsOfItsPolynomial()

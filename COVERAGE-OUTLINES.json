@@ -382,20 +382,22 @@
           "id": "complexity_and_interactive_proofs",
           "topic": "Descriptive/circuit complexity and interactive proofs",
           "status": "witnessed",
-          "notes": "An interactive proof for three-colouring and a parameterized vertex cover. The exact error of a randomized decider decides RP, coRP and BPP, and weighted satisfiability takes the first two levels of the W-hierarchy as circuits of weft 1 and 2.",
+          "notes": "Shamir's protocol for quantified statements, an interactive proof for three-colouring, and a parameterized vertex cover. The exact error of a randomized decider decides RP, coRP and BPP, and weighted satisfiability takes the first two levels of the W-hierarchy as circuits of weft 1 and 2. Descriptive complexity is absent.",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Category/ComplexityBridges.cs",
             "DSAExperimentation/Domain/Mathematics/Category/ComplexityLaws.cs",
             "DSAExperimentation/Domain/Mathematics/Category/InteractiveProofs.cs",
             "DSAExperimentation/Domain/Mathematics/Category/RandomizedDecider.cs",
             "DSAExperimentation/Domain/Computing/Circuits/WeftCircuit.cs",
-            "DSAExperimentation/Algorithms/Symbolic/WeightedSatisfiability.cs"
+            "DSAExperimentation/Algorithms/Symbolic/WeightedSatisfiability.cs",
+            "DSAExperimentation/Domain/Mathematics/Category/QuantifierProtocol.cs"
           ],
           "symbol": "PolynomialKind",
           "tests": [
             "DSAExperimentation.Tests/Domain/Mathematics/Category/ComplexityBridgesTests.cs",
             "DSAExperimentation.Tests/Domain/Mathematics/Category/RandomizedDeciderTests.cs",
-            "DSAExperimentation.Tests/Algorithms/Symbolic/WeightedSatisfiabilityTests.cs"
+            "DSAExperimentation.Tests/Algorithms/Symbolic/WeightedSatisfiabilityTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Category/QuantifierProtocolTests.cs"
           ],
           "testSymbol": "ComplexityBridgesTests"
         },
@@ -2655,7 +2657,7 @@
           "id": "quantum_complexity_classes",
           "topic": "P/BPP/BQP/QCMA/QMA/PP/PSPACE inclusions, QIP = PSPACE and QMA-complete local Hamiltonian",
           "status": "witnessed",
-          "notes": "The known inclusions between the classes, as a table of names; nothing is computed about a class.",
+          "notes": "The known inclusions between the classes and QIP = PSPACE, as a table of names; nothing is computed about a class.",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Category/InteractiveProofs.cs"
           ],
@@ -2793,14 +2795,16 @@
           "id": "circuits_interactive_proofs_and_pcp",
           "topic": "Circuit classes and finite interactive proofs",
           "status": "witnessed",
-          "notes": "The order of the circuit classes as names, and an interactive proof for three-colouring.",
+          "notes": "The order of the circuit classes as names, Shamir's protocol for quantified statements, and an interactive proof for three-colouring. The PCP theorem is absent.",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Category/InteractiveProofs.cs",
-            "DSAExperimentation/Domain/Mathematics/Category/ComplexityBridges.cs"
+            "DSAExperimentation/Domain/Mathematics/Category/ComplexityBridges.cs",
+            "DSAExperimentation/Domain/Mathematics/Category/QuantifierProtocol.cs"
           ],
           "symbol": "CircuitClass",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Category/InteractiveProofsTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Category/InteractiveProofsTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Category/QuantifierProtocolTests.cs"
           ],
           "testSymbol": "InteractiveProofsTests"
         },
@@ -3041,7 +3045,6 @@
           ],
           "symbol": "AgmBeliefRevision",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Relation/AgmAndPresburgerTests.cs",
             "DSAExperimentation.Tests/Domain/Mathematics/Relation/AgmBeliefRevisionTests.cs"
           ],
           "testSymbol": "AgmBeliefRevisionTests"
@@ -3134,7 +3137,6 @@
           ],
           "symbol": "AgmBeliefRevision",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Relation/AgmAndPresburgerTests.cs",
             "DSAExperimentation.Tests/Domain/Mathematics/Relation/AgmBeliefRevisionTests.cs"
           ],
           "testSymbol": "AgmBeliefRevisionTests"
@@ -3162,7 +3164,6 @@
           ],
           "symbol": "AgmBeliefRevision",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Relation/AgmAndPresburgerTests.cs",
             "DSAExperimentation.Tests/Domain/Mathematics/Relation/AgmBeliefRevisionTests.cs"
           ],
           "testSymbol": "AgmBeliefRevisionTests",

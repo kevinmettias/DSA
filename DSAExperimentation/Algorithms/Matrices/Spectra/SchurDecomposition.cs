@@ -78,9 +78,11 @@ public sealed class SchurDecomposition
             ClearBelow(work, basis, column);
         }
 
+        var largest = size == 0 ? 0 : LargestOf(work);
+
         for (var last = size - 1; last > 0; last--)
         {
-            Isolate(work, basis, last);
+            Isolate(work, basis, last, largest);
         }
 
         return new(work, basis);
@@ -194,12 +196,15 @@ public sealed class SchurDecomposition
         }
     }
 
-    // Rounds until nothing is left between the last row and the one above it.
-    private static void Isolate(Complex[,] work, Complex[,] basis, int last)
+    // Rounds until nothing is left between the last row and the one above it. At first an entry is negligible only beside the diagonal
+    // entries next to it, which keeps small eigenvalues exact. An eigenvalue 0 repeated many times is left as entries far smaller than
+    // the rounding of the large ones around them, and these can keep the entry below them from ever getting that small. After some rounds
+    // it is therefore enough that the entry is negligible beside the whole matrix, which costs no more than the rounding does.
+    private static void Isolate(Complex[,] work, Complex[,] basis, int last, double largest)
     {
         for (var round = 1; round <= MostRounds; round++)
         {
-            var first = StartOfBlock(work, last);
+            var first = StartOfBlock(work, last, round <= RoundsBeforeAnotherShift ? 0 : largest, largest);
 
             if (first == last)
             {
@@ -213,12 +218,12 @@ public sealed class SchurDecomposition
     }
 
     // Up from the last row to where the matrix falls apart, an entry below the diagonal being negligible.
-    private static int StartOfBlock(Complex[,] work, int last)
+    private static int StartOfBlock(Complex[,] work, int last, double least, double largest)
     {
         for (var row = last; row > 0; row--)
         {
             var beside = work[row - 1, row - 1].Magnitude + work[row, row].Magnitude;
-            beside = beside == 0 ? LargestOf(work) : beside;
+            beside = beside == 0 ? largest : Math.Max(beside, least);
 
             if (work[row, row - 1].Magnitude <= Binary64.MachineEpsilon * beside)
             {

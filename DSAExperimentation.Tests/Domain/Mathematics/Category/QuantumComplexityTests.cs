@@ -13,6 +13,8 @@ public sealed class QuantumComplexityTests
         Assert.True(QuantumComplexity.IsContainedIn(QuantumComplexityClass.Qcma, QuantumComplexityClass.Qma));
         Assert.True(QuantumComplexity.IsContainedIn(QuantumComplexityClass.Qma, QuantumComplexityClass.Pp));
         Assert.True(QuantumComplexity.IsContainedIn(QuantumComplexityClass.Pp, QuantumComplexityClass.Pspace));
+        Assert.True(QuantumComplexity.IsContainedIn(QuantumComplexityClass.Pspace, QuantumComplexityClass.Qip));
+        Assert.True(QuantumComplexity.IsContainedIn(QuantumComplexityClass.Qip, QuantumComplexityClass.Pspace));
         Assert.False(QuantumComplexity.IsContainedIn(QuantumComplexityClass.Bqp, QuantumComplexityClass.Bpp));
     }
 

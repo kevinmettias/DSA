@@ -2515,16 +2515,17 @@
         {
           "id": "r184",
           "sourceText": "Presburger arithmetic is the decidable fragment (integer addition, quantifier elimination) — the one computable logic with a runnable decision procedure.",
-          "status": "witnessed",
-          "notes": "A decision procedure for formulas in one integer variable; quantifier elimination over several is absent.",
+          "status": "covered",
+          "notes": "Decides every formula of addition and order over the integers, with any number of variables and quantifiers, by eliminating them (Cooper).",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Relation/AgmBeliefRevision.cs"
+            "DSAExperimentation/Domain/Mathematics/Relation/PresburgerArithmetic.cs",
+            "DSAExperimentation/Domain/Mathematics/Relation/PresburgerFormula.cs"
           ],
           "symbol": "PresburgerArithmetic",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Relation/AgmAndPresburgerTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Relation/PresburgerArithmeticTests.cs"
           ],
-          "testSymbol": "AgmAndPresburgerTests"
+          "testSymbol": "PresburgerArithmeticTests"
         },
         {
           "id": "r185",
@@ -2555,10 +2556,9 @@
           ],
           "symbol": "AgmBeliefRevision",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Relation/AgmAndPresburgerTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Relation/AgmBeliefRevisionTests.cs",
             "DSAExperimentation.Tests/Domain/Mathematics/Relation/AumannAgreementTests.cs",
-            "DSAExperimentation.Tests/Domain/Mathematics/Measure/DutchBookTests.cs",
-            "DSAExperimentation.Tests/Domain/Mathematics/Relation/AgmBeliefRevisionTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Measure/DutchBookTests.cs"
           ],
           "testSymbol": "AgmBeliefRevisionTests"
         }
@@ -2776,10 +2776,11 @@
         {
           "id": "r201",
           "sourceText": "parametricity",
-          "status": "witnessed",
-          "notes": "The free theorem of the identity type, checked over all relations on a small set; other types are absent.",
+          "status": "covered",
+          "notes": "Reynolds' relational reading of every type built from one type variable with functions and pairs, over finite sets. The families of values it allows are as many as the programs of the type.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Category/Parametricity.cs"
+            "DSAExperimentation/Domain/Mathematics/Category/Parametricity.cs",
+            "DSAExperimentation/Domain/Mathematics/Category/PolymorphicType.cs"
           ],
           "symbol": "Parametricity",
           "tests": [
@@ -2840,10 +2841,11 @@
         {
           "id": "r206",
           "sourceText": "parametricity — Reynolds' free theorems, the law that a polymorphic type constrains its inhabitants",
-          "status": "witnessed",
-          "notes": "The free theorem of the identity type, checked over all relations on a small set; other types are absent.",
+          "status": "covered",
+          "notes": "Reynolds' relational reading of every type built from one type variable with functions and pairs, over finite sets. The families of values it allows are as many as the programs of the type.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Category/Parametricity.cs"
+            "DSAExperimentation/Domain/Mathematics/Category/Parametricity.cs",
+            "DSAExperimentation/Domain/Mathematics/Category/PolymorphicType.cs"
           ],
           "symbol": "Parametricity",
           "tests": [
@@ -3010,16 +3012,19 @@
         {
           "id": "r218",
           "sourceText": "The oracle machine is the model behind the jump (a Turing machine with a halting-problem oracle)",
-          "status": "witnessed",
-          "notes": "A decision tree that asks an oracle; a Turing machine with an oracle is absent.",
+          "status": "covered",
+          "notes": "A Turing machine that asks an oracle whether the word it has written belongs to a set, for any set given as a function, and the diagonal argument run over a finite list of machines. Also a decision tree that asks an oracle.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Category/OracleDecisionTree.cs"
+            "DSAExperimentation/Domain/Mathematics/Category/OracleDecisionTree.cs",
+            "DSAExperimentation/Domain/Mathematics/Category/IOracleMachine.cs",
+            "DSAExperimentation/Domain/Mathematics/Category/TuringMachineSimulator.cs"
           ],
-          "symbol": "OracleDecisionTree",
+          "symbol": "IOracleMachine",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Category/OracleDecisionTreeTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Category/OracleDecisionTreeTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Category/OracleMachineTests.cs"
           ],
-          "testSymbol": "OracleDecisionTreeTests"
+          "testSymbol": "OracleMachineTests"
         },
         {
           "id": "r219",
@@ -3078,16 +3083,19 @@
         {
           "id": "r222",
           "sourceText": "interactive bridges",
-          "status": "witnessed",
-          "notes": "An interactive proof for three-colouring with commitments; no sum-check protocol, so nothing towards IP = PSPACE.",
+          "status": "covered",
+          "notes": "Shamir's protocol, by which a prover convinces a verifier of any true quantified statement, with its bound on the chance of a false one, and an interactive proof for three-colouring with commitments.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Category/InteractiveProofs.cs"
+            "DSAExperimentation/Domain/Mathematics/Category/InteractiveProofs.cs",
+            "DSAExperimentation/Domain/Mathematics/Category/QuantifierProtocol.cs",
+            "DSAExperimentation/Domain/Mathematics/Category/QuantifiedClauses.cs"
           ],
-          "symbol": "ColoringInteractiveProof",
+          "symbol": "QuantifierProtocol",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Category/InteractiveProofsTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Category/InteractiveProofsTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Category/QuantifierProtocolTests.cs"
           ],
-          "testSymbol": "InteractiveProofsTests"
+          "testSymbol": "QuantifierProtocolTests"
         },
         {
           "id": "r223",
@@ -3142,20 +3150,22 @@
         {
           "id": "r227",
           "sourceText": "interactive proofs (IP = PSPACE), probabilistic classes (BPP, RP), and parameterized complexity (FPT, the W-hierarchy) — the game, probability, and parameter bridges.",
-          "status": "witnessed",
-          "notes": "RandomizedDecider gives the exact error of a decider, says which of RP, coRP and BPP it meets, and amplifies it. WeightedSatisfiability reduces independent sets to circuits of weft 1 and dominating sets to weft 2. The interactive proof is for three-colouring only, and IP = PSPACE is only text.",
+          "status": "covered",
+          "notes": "Shamir's protocol proves any quantified statement, which is the hard half of IP = PSPACE, and a prover that bends every answer succeeds no more often than its bound. RandomizedDecider gives the exact error of a decider, says which of RP, coRP and BPP it meets, and amplifies it. WeightedSatisfiability reduces independent sets to circuits of weft 1 and dominating sets to weft 2.",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Category/RandomizedDecider.cs",
             "DSAExperimentation/Domain/Computing/Circuits/WeftCircuit.cs",
             "DSAExperimentation/Algorithms/Symbolic/WeightedSatisfiability.cs",
             "DSAExperimentation/Domain/Mathematics/Category/ComplexityBridges.cs",
-            "DSAExperimentation/Domain/Mathematics/Category/InteractiveProofs.cs"
+            "DSAExperimentation/Domain/Mathematics/Category/InteractiveProofs.cs",
+            "DSAExperimentation/Domain/Mathematics/Category/QuantifierProtocol.cs"
           ],
           "symbol": "RandomizedDecider",
           "tests": [
             "DSAExperimentation.Tests/Domain/Mathematics/Category/RandomizedDeciderTests.cs",
             "DSAExperimentation.Tests/Algorithms/Symbolic/WeightedSatisfiabilityTests.cs",
-            "DSAExperimentation.Tests/Domain/Mathematics/Category/ComplexityBridgesTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Category/ComplexityBridgesTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Category/QuantifierProtocolTests.cs"
           ],
           "testSymbol": "RandomizedDeciderTests"
         }
@@ -3525,7 +3535,7 @@
           "id": "r251",
           "sourceText": "BQP/QMA",
           "status": "witnessed",
-          "notes": "The known inclusions of the classes by name; no problem is placed in a class and QIP is not among them.",
+          "notes": "The known inclusions of the classes by name, with QIP equal to PSPACE; no problem is placed in a class.",
           "outlineRef": "subject/quantum_complexity/quantum_complexity_classes",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Category/InteractiveProofs.cs"
@@ -3608,7 +3618,7 @@
           "id": "r257",
           "sourceText": "BQP/QMA are the quantum complexity classes over U27's hierarchy.",
           "status": "witnessed",
-          "notes": "The known inclusions of the classes by name; no problem is placed in a class and QIP is not among them.",
+          "notes": "The known inclusions of the classes by name, with QIP equal to PSPACE; no problem is placed in a class.",
           "outlineRef": "subject/quantum_complexity/quantum_complexity_classes",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Category/InteractiveProofs.cs"
@@ -3655,7 +3665,7 @@
           "id": "r260",
           "sourceText": "the inclusion hierarchy is BPP ⊆ BQP ⊆ QMA ⊆ PSPACE",
           "status": "witnessed",
-          "notes": "The known inclusions of the classes by name; no problem is placed in a class and QIP is not among them.",
+          "notes": "The known inclusions of the classes by name, with QIP equal to PSPACE; no problem is placed in a class.",
           "outlineRef": "subject/quantum_complexity/quantum_complexity_classes",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Category/InteractiveProofs.cs"
@@ -3670,7 +3680,7 @@
           "id": "r261",
           "sourceText": "QIP = PSPACE is the quantum interactive-proofs analog.",
           "status": "witnessed",
-          "notes": "The known inclusions of the classes by name; no problem is placed in a class and QIP is not among them.",
+          "notes": "The known inclusions of the classes by name, with QIP equal to PSPACE; no problem is placed in a class.",
           "outlineRef": "subject/quantum_complexity/quantum_complexity_classes",
           "evidence": [
             "DSAExperimentation/Domain/Mathematics/Category/InteractiveProofs.cs"
@@ -4570,16 +4580,16 @@
         {
           "id": "r324",
           "sourceText": "subshifts of finite type",
-          "status": "witnessed",
-          "notes": "Finite binary words checked against forbidden pairs of neighbours; longer blocks, larger alphabets and infinite configurations are absent.",
+          "status": "covered",
+          "notes": "The rows over any finite alphabet that avoid any finite list of words, infinite both ways, as paths through a graph: whether there are any, which words occur, how many there are of each length, how many rows repeat, whether the shift is irreducible, and its entropy.",
           "evidence": [
-            "DSAExperimentation/Domain/Computing/CellularAutomata/ElementaryAutomata.cs"
+            "DSAExperimentation/Domain/Computing/CellularAutomata/SubshiftOfFiniteType.cs"
           ],
           "symbol": "SubshiftOfFiniteType",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Computing/CellularAutomata/ElementaryAutomataTests.cs"
+            "DSAExperimentation.Tests/Domain/Computing/CellularAutomata/SubshiftOfFiniteTypeTests.cs"
           ],
-          "testSymbol": "ElementaryAutomataTests"
+          "testSymbol": "SubshiftOfFiniteTypeTests"
         },
         {
           "id": "r325",
@@ -4598,16 +4608,16 @@
         {
           "id": "r326",
           "sourceText": "reversible CA",
-          "status": "witnessed",
-          "notes": "Whether an elementary rule permutes the cyclic rows of one length, up to twelve cells; reversibility on infinite rows is not decided.",
+          "status": "covered",
+          "notes": "Whether an elementary rule can be undone, and whether it reaches every row, on infinite rows and on rings of any length.",
           "evidence": [
-            "DSAExperimentation/Domain/Computing/CellularAutomata/ElementaryAutomata.cs"
+            "DSAExperimentation/Domain/Computing/CellularAutomata/ReversibleAutomaton.cs"
           ],
           "symbol": "ReversibleAutomaton",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Computing/CellularAutomata/ElementaryAutomataTests.cs"
+            "DSAExperimentation.Tests/Domain/Computing/CellularAutomata/ReversibleAutomatonTests.cs"
           ],
-          "testSymbol": "ElementaryAutomataTests"
+          "testSymbol": "ReversibleAutomatonTests"
         },
         {
           "id": "r327",
@@ -4632,16 +4642,16 @@
         {
           "id": "r329",
           "sourceText": "subshifts of finite type — a CA's configuration space is a shift space, the Sequences + topological reading",
-          "status": "witnessed",
-          "notes": "Finite binary words checked against forbidden pairs of neighbours; longer blocks, larger alphabets and infinite configurations are absent.",
+          "status": "covered",
+          "notes": "The rows over any finite alphabet that avoid any finite list of words, infinite both ways, as paths through a graph: whether there are any, which words occur, how many there are of each length, how many rows repeat, whether the shift is irreducible, and its entropy.",
           "evidence": [
-            "DSAExperimentation/Domain/Computing/CellularAutomata/ElementaryAutomata.cs"
+            "DSAExperimentation/Domain/Computing/CellularAutomata/SubshiftOfFiniteType.cs"
           ],
           "symbol": "SubshiftOfFiniteType",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Computing/CellularAutomata/ElementaryAutomataTests.cs"
+            "DSAExperimentation.Tests/Domain/Computing/CellularAutomata/SubshiftOfFiniteTypeTests.cs"
           ],
-          "testSymbol": "ElementaryAutomataTests"
+          "testSymbol": "SubshiftOfFiniteTypeTests"
         },
         {
           "id": "r330",
@@ -4660,16 +4670,16 @@
         {
           "id": "r331",
           "sourceText": "reversible cellular automata — the invertibility condition.",
-          "status": "witnessed",
-          "notes": "Whether an elementary rule permutes the cyclic rows of one length, up to twelve cells; reversibility on infinite rows is not decided.",
+          "status": "covered",
+          "notes": "Whether an elementary rule can be undone, and whether it reaches every row, on infinite rows and on rings of any length.",
           "evidence": [
-            "DSAExperimentation/Domain/Computing/CellularAutomata/ElementaryAutomata.cs"
+            "DSAExperimentation/Domain/Computing/CellularAutomata/ReversibleAutomaton.cs"
           ],
           "symbol": "ReversibleAutomaton",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Computing/CellularAutomata/ElementaryAutomataTests.cs"
+            "DSAExperimentation.Tests/Domain/Computing/CellularAutomata/ReversibleAutomatonTests.cs"
           ],
-          "testSymbol": "ElementaryAutomataTests"
+          "testSymbol": "ReversibleAutomatonTests"
         }
       ],
       "derivedStatus": "partial"
@@ -4723,16 +4733,18 @@
         {
           "id": "r335",
           "sourceText": "the Chomsky hierarchy",
-          "status": "witnessed",
-          "notes": "The four classes and their order by name; no grammar is classified.",
+          "status": "covered",
+          "notes": "The four classes with their order, and a grammar with any rules placed in the narrowest class whose rules have that form. Words are decided for the grammars whose rules never shorten.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Category/ChomskyClass.cs"
+            "DSAExperimentation/Domain/Mathematics/Category/ChomskyClass.cs",
+            "DSAExperimentation/Domain/Mathematics/Category/RewritingGrammar.cs"
           ],
-          "symbol": "ChomskyClass",
+          "symbol": "RewritingGrammar",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Category/ChomskyClassTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Category/ChomskyClassTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Category/RewritingGrammarTests.cs"
           ],
-          "testSymbol": "ChomskyClassTests"
+          "testSymbol": "RewritingGrammarTests"
         },
         {
           "id": "r336",
@@ -4787,16 +4799,18 @@
         {
           "id": "r340",
           "sourceText": "the Chomsky hierarchy — the four-level taxonomy (regular ⊆ context-free ⊆ context-sensitive ⊆ recursively enumerable).",
-          "status": "witnessed",
-          "notes": "The four classes and their order by name; no grammar is classified.",
+          "status": "covered",
+          "notes": "The four classes with their order, and a grammar with any rules placed in the narrowest class whose rules have that form. Words are decided for the grammars whose rules never shorten.",
           "evidence": [
-            "DSAExperimentation/Domain/Mathematics/Category/ChomskyClass.cs"
+            "DSAExperimentation/Domain/Mathematics/Category/ChomskyClass.cs",
+            "DSAExperimentation/Domain/Mathematics/Category/RewritingGrammar.cs"
           ],
-          "symbol": "ChomskyClass",
+          "symbol": "RewritingGrammar",
           "tests": [
-            "DSAExperimentation.Tests/Domain/Mathematics/Category/ChomskyClassTests.cs"
+            "DSAExperimentation.Tests/Domain/Mathematics/Category/ChomskyClassTests.cs",
+            "DSAExperimentation.Tests/Domain/Mathematics/Category/RewritingGrammarTests.cs"
           ],
-          "testSymbol": "ChomskyClassTests"
+          "testSymbol": "RewritingGrammarTests"
         },
         {
           "id": "r341",
@@ -4815,7 +4829,7 @@
           "testSymbol": "AutomataLawTests"
         }
       ],
-      "derivedStatus": "partial"
+      "derivedStatus": "implemented"
     },
     {
       "title": "Formal languages — the syntactic monoid, closure properties, the pumping lemmas, and decidability",

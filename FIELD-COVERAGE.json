@@ -287,7 +287,7 @@
     {
       "source": "Logic semantics — the λ-calculus/Curry–Howard and Kripke frames",
       "status": "partial",
-      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 16 requirements — 10 covered, 3 witnessed, 0 partial, 0 missing, 0 deferred, 2 context, 1 out of scope. Open: r177, r182, r184.",
+      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 16 requirements — 11 covered, 2 witnessed, 0 partial, 0 missing, 0 deferred, 2 context, 1 out of scope. Open: r177, r182.",
       "evidence": [
         "DSAExperimentation/Domain/Mathematics/Relation/KripkeSemantics.cs",
         "DSAExperimentation/Domain/Mathematics/Category/SimplyTypedLambda.cs"
@@ -328,7 +328,7 @@
     {
       "source": "Type theory — inductive/coinductive types, the lambda cube, parametricity, and HM inference",
       "status": "partial",
-      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 9 requirements — 4 covered, 4 witnessed, 0 partial, 0 missing, 0 deferred, 1 context, 0 out of scope. Open: r200, r201, r205, r206.",
+      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 9 requirements — 6 covered, 2 witnessed, 0 partial, 0 missing, 0 deferred, 1 context, 0 out of scope. Open: r200, r205.",
       "evidence": [
         "DSAExperimentation/Domain/Mathematics/Category/FixedPointTypes.cs",
         "DSAExperimentation/Domain/Mathematics/Category/DependentTypes.cs",
@@ -343,7 +343,7 @@
     {
       "source": "Recursion theory — Kolmogorov complexity, the arithmetical hierarchy, Turing degrees, and Rice's theorem",
       "status": "partial",
-      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 12 requirements — 0 covered, 11 witnessed, 0 partial, 0 missing, 0 deferred, 1 context, 0 out of scope. Open: r208, r209, r210, r211, r213, r214, r215, r216, r217, r218, r219.",
+      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 12 requirements — 1 covered, 10 witnessed, 0 partial, 0 missing, 0 deferred, 1 context, 0 out of scope. Open: r208, r209, r210, r211, r213, r214, r215, r216, r217, r219.",
       "evidence": [
         "DSAExperimentation/Domain/Mathematics/Category/KolmogorovComplexity.cs"
       ],
@@ -356,7 +356,7 @@
     {
       "source": "Complexity theory — descriptive, circuit, and interactive bridges",
       "status": "partial",
-      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 8 requirements — 0 covered, 7 witnessed, 0 partial, 0 missing, 0 deferred, 1 context, 0 out of scope. Open: r220, r221, r222, r224, r225, r226, r227.",
+      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 8 requirements — 2 covered, 5 witnessed, 0 partial, 0 missing, 0 deferred, 1 context, 0 out of scope. Open: r220, r221, r224, r225, r226.",
       "evidence": [
         "DSAExperimentation/Domain/Mathematics/Relation/FiniteModelChecking.cs"
       ],
@@ -501,7 +501,7 @@
     {
       "source": "Cellular automata — elementary CA, subshifts of finite type, the Wolfram classification, and reversible CA",
       "status": "partial",
-      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 9 requirements — 3 covered, 5 witnessed, 0 partial, 0 missing, 0 deferred, 1 context, 0 out of scope. Open: r324, r326, r328, r329, r331.",
+      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 9 requirements — 7 covered, 1 witnessed, 0 partial, 0 missing, 0 deferred, 1 context, 0 out of scope. Open: r328.",
       "evidence": [
         "DSAExperimentation/Domain/Computing/CellularAutomata/ElementaryAutomata.cs"
       ],
@@ -513,8 +513,8 @@
     },
     {
       "source": "Automata theory — pushdown automata, Büchi automata, weighted automata, and the Chomsky hierarchy",
-      "status": "partial",
-      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 10 requirements — 7 covered, 2 witnessed, 0 partial, 0 missing, 0 deferred, 1 context, 0 out of scope. Open: r335, r340.",
+      "status": "implemented",
+      "notes": "All 10 worklist requirements are closed (9 covered, 1 context, 0 out of scope).",
       "evidence": [
         "DSAExperimentation/Domain/Mathematics/Category/PushdownAutomaton.cs"
       ],
@@ -671,7 +671,7 @@
         "DSAExperimentation/Domain/Mathematics/Category/NaturalDeduction.cs",
         "DSAExperimentation.Tests/Domain/Mathematics/Category"
       ],
-      "notes": "STLC, System F, MLTT fragment, Hilbert, natural deduction, Kripke frames, AGM, Presburger one-variable.",
+      "notes": "STLC, System F, MLTT fragment, Hilbert, natural deduction, Kripke frames, AGM, Presburger arithmetic.",
       "tests": [
         "DSAExperimentation.Tests/Domain/Mathematics/Category/HilbertSystemTests.cs",
         "DSAExperimentation.Tests/Domain/Mathematics/Category/NaturalDeductionTests.cs",

@@ -62,9 +62,12 @@ public enum QuantumComplexityClass
 
     /// <summary>Polynomial space PSPACE.</summary>
     Pspace = 6,
+
+    /// <summary>Quantum interactive proofs QIP, the same class as <see cref="Pspace"/> (Jain, Ji, Upadhyay and Watrous, 2010).</summary>
+    Qip = 7,
 }
 
-/// <summary>The known inclusions P ⊆ BPP ⊆ BQP ⊆ QCMA ⊆ QMA ⊆ PP ⊆ PSPACE.</summary>
+/// <summary>The known inclusions P ⊆ BPP ⊆ BQP ⊆ QCMA ⊆ QMA ⊆ PP ⊆ PSPACE = QIP.</summary>
 public static class QuantumComplexity
 {
     /// <summary>Whether one quantum complexity class is contained in another.</summary>
@@ -72,7 +75,10 @@ public static class QuantumComplexity
     /// <param name="larger">The candidate superset class.</param>
     /// <returns>True when the inclusion holds.</returns>
     public static bool IsContainedIn(QuantumComplexityClass smaller, QuantumComplexityClass larger) =>
-        (int)smaller <= (int)larger;
+        Rank(smaller) <= Rank(larger);
+
+    private static int Rank(QuantumComplexityClass value) =>
+        (int)(value == QuantumComplexityClass.Qip ? QuantumComplexityClass.Pspace : value);
 }
 
 /// <summary>A finite QMA-style verifier evaluated by an observable expectation value.</summary>
