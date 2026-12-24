@@ -1,3 +1,4 @@
+using DSAExperimentation.Domain.Computing.Hashing;
 using DSAExperimentation.LeetCode.Solutions.SlidingPuzzle;
 using DSAExperimentation.DataStructures.Graphs.States;
 
@@ -22,7 +23,7 @@ public class SlidingPuzzleBenchmarks
     public string StartState { get; set; } = string.Empty;
 
     [GlobalSetup]
-    public void Setup() => _graph = SlidingPuzzleSolution.BuildPuzzleGraph();
+    public void Setup() => _graph = SlidingPuzzleSolution.BuildPuzzleGraph(ProcessIndependentStringComparer.Instance);
 
     [Benchmark(Baseline = true)]
     public int MutationQueueBfs() => SlidingPuzzleSolution.MinMovesByMutationQueue(StartState);

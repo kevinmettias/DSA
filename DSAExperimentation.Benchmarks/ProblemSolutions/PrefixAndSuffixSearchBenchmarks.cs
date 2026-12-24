@@ -1,3 +1,4 @@
+using DSAExperimentation.Domain.Computing.Hashing;
 using DSAExperimentation.Domain.Language.English;
 using DSAExperimentation.LeetCode.Solutions.PrefixAndSuffixSearch;
 using DSAExperimentation.DataStructures.Associative;
@@ -42,7 +43,8 @@ public class PrefixAndSuffixSearchBenchmarks
             .Select(_ => new string(Enumerable.Range(0, WordLength).Select(_ => (char)('a' + random.Next(EnglishLetters.Size))).ToArray()))
             .ToArray();
         _queries = _words.Select(word => (word[..QueryAffixLength], word[^QueryAffixLength..])).ToArray();
-        _index = PrefixAndSuffixSearchSolution.PrecomputedHashMap.BuildPrefixSuffixIndex(_words);
+        _index = PrefixAndSuffixSearchSolution.PrecomputedHashMap.BuildPrefixSuffixIndex(
+            _words, ProcessIndependentStringComparer.Instance);
         _answers = new int[_queries.Length];
     }
 

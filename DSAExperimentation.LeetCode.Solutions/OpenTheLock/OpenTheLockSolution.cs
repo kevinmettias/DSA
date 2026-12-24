@@ -135,5 +135,11 @@ internal static class OpenTheLockSolution
     // The composed arm's input: every live combination of a four-digit lock, joined to the live
     // ones one turn away. Public so a benchmark can build it outside the timed region (17.4).
     public static StateGraph<string> BuildLockGraph(IEnumerable<string> deadends)
-        => StateGraph<string>.Build(new LockTurns<FourDigitLock, DecimalDigits>(), new DeadendFilter(new Set<string>(deadends)));
+        => BuildLockGraph(deadends, EqualityComparer<string>.Default);
+
+    // The same graph with its combinations filed under a caller's comparer, for a benchmark whose
+    // workload must be the same in every process (ARCHITECTURE.md 21.5).
+    public static StateGraph<string> BuildLockGraph(IEnumerable<string> deadends, IEqualityComparer<string> comparer)
+        => StateGraph<string>.Build(
+            new LockTurns<FourDigitLock, DecimalDigits>(), new DeadendFilter(new Set<string>(deadends)), comparer);
 }

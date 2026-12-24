@@ -134,5 +134,11 @@ internal static class RaceCarSolution
     // 'R' commands that stay inside it. Public so a benchmark can build it outside the timed region
     // (ARCHITECTURE.md section 17.4).
     public static StateGraph<CarState> BuildCommandGraph(int target)
-        => StateGraph<CarState>.Build(new RaceCarCommands(RaceCarStateSpace.For(target)), new EveryState<CarState>());
+        => BuildCommandGraph(target, EqualityComparer<CarState>.Default);
+
+    // The same graph with its states filed under a caller's comparer, for a benchmark whose workload
+    // must be the same in every process (ARCHITECTURE.md 21.5).
+    public static StateGraph<CarState> BuildCommandGraph(int target, IEqualityComparer<CarState> comparer)
+        => StateGraph<CarState>.Build(
+            new RaceCarCommands(RaceCarStateSpace.For(target)), new EveryState<CarState>(), comparer);
 }

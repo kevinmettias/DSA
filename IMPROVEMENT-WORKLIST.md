@@ -378,42 +378,44 @@ commit beside it, as the rest of this file does.
   `HashMap.Values` (HammingGraph, StateGraph, the lock, race-car and sliding-puzzle graphs) the
   vertex and neighbour order is the workload itself, and two runs of the same arm then traverse
   different orders. Each class is listed in `WorkloadFingerprintTests.KnownProcessDependent` until a
-  fix removes it: an entry below marked DONE records that removal, and the register at HEAD holds
-  the rest. The fix direction is per class: order the build (a sorted or
+  fix removes it: an entry below marked DONE records that removal. **All DONE** (2026-12-24): the
+  thirteen left take `ProcessIndependentStringComparer`, or `ProcessIndependentPairComparer` where the
+  key is a pair of numbers, the register is empty, and two processes build one fingerprint for each of
+  the 2,591 preparations. The comparer changes the hash a timed lookup uses, so a row of these classes in
+  `baseline.tsv` taken before this is superseded and waits for D6's re-recording. The fix direction is per class: order the build (a sorted or
   insertion-ordered walk) so the workload is process-independent, or decide that an inert table's
   layout is outside the workload's identity and stop walking it. The parameter sets measured to
   differ:
-  - **D16.** Concatenated Words (`ConcatenatedWordsBenchmarks`), `Length` 6 and 30, from its
+  - **D16 — DONE.** Concatenated Words (`ConcatenatedWordsBenchmarks`), `Length` 6 and 30, from its
     `Set<string>`.
-  - **D17.** Design Movie Rental System (`DesignMovieRentalSystemBenchmarks`), `ShopsForTargetMovie`
+  - **D17 — DONE.** Design Movie Rental System (`DesignMovieRentalSystemBenchmarks`), `ShopsForTargetMovie`
     50 and 500, from the `HashMap`s in its binary-search-tree system.
-  - **D18.** Encode and Decode Tiny URL (`EncodeAndDecodeTinyURLBenchmarks`), `Length` 200 and 5,000,
+  - **D18 — DONE.** Encode and Decode Tiny URL (`EncodeAndDecodeTinyURLBenchmarks`), `Length` 200 and 5,000,
     from `CodecByHashMap`.
-  - **D19.** Escape a Large Maze (`EscapeALargeMazeBenchmarks`), `BlockedCount` 50 and 200, from its
+  - **D19 — DONE.** Escape a Large Maze (`EscapeALargeMazeBenchmarks`), `BlockedCount` 50 and 200, from its
     `HashSet<(int Row, int Col)>`.
-  - **D20.** Maximum Area Rectangle With Point Constraints I
+  - **D20 — DONE.** Maximum Area Rectangle With Point Constraints I
     (`MaximumAreaRectangleWithPointConstraintsIBenchmarks`), `GridSide` 2 and 3, from its
     `Set<(int X, int Y)>`.
   - **D21.** Minimum Genetic Mutation (`MinimumGeneticMutationBenchmarks`), `GeneCount` 3 and 10,
     from its `HammingGraph` — **DONE** (P2.9: the `Set<string>` and the `HammingGraph` take
     `ProcessIndependentStringComparer`).
-  - **D22.** Open the Lock (`OpenTheLockBenchmarks`), `DeadendCount` 50 and 500, from its
+  - **D22 — DONE.** Open the Lock (`OpenTheLockBenchmarks`), `DeadendCount` 50 and 500, from its
     `StateGraph` lock graph.
-  - **D23.** Prefix and Suffix Search (`PrefixAndSuffixSearchBenchmarks`), `WordCount` 200 and 2,000,
+  - **D23 — DONE.** Prefix and Suffix Search (`PrefixAndSuffixSearchBenchmarks`), `WordCount` 200 and 2,000,
     from its `HashMap<string, int>` index.
-  - **D24.** Race Car (`RaceCarBenchmarks`), `Target` 6 and 25, from its `StateGraph` command graph.
-  - **D25.** Selling Pieces of Wood (`SellingPiecesOfWoodBenchmarks`), `size` 4, 6, 20 and 80, from
+  - **D24 — DONE.** Race Car (`RaceCarBenchmarks`), `Target` 6 and 25, from its `StateGraph` command graph.
+  - **D25 — DONE.** Selling Pieces of Wood (`SellingPiecesOfWoodBenchmarks`), `size` 4, 6, 20 and 80, from
     its `Dictionary<int, HashMap<(int Height, int Width), int>>`.
-  - **D26.** Sliding Puzzle (`SlidingPuzzleBenchmarks`), both start states, from its `StateGraph`.
-  - **D27.** Time Based Key-Value Store (`TimeBasedKeyValueStoreBenchmarks`), `Length` 200 and 5,000,
+  - **D26 — DONE.** Sliding Puzzle (`SlidingPuzzleBenchmarks`), both start states, from its `StateGraph`.
+  - **D27 — DONE.** Time Based Key-Value Store (`TimeBasedKeyValueStoreBenchmarks`), `Length` 200 and 5,000,
     from the `HashMap<string, History>` system.
-  - **D28.** Tweet Counts Per Frequency (`TweetCountsPerFrequencyBenchmarks`), `TweetCount` 2,000 and
+  - **D28 — DONE.** Tweet Counts Per Frequency (`TweetCountsPerFrequencyBenchmarks`), `TweetCount` 2,000 and
     9,999, from the `HashMap`-grouped system.
-  - **D29.** Walking Robot Simulation (`WalkingRobotSimulationBenchmarks`), `ObstacleCount` 50 and
+  - **D29 — DONE.** Walking Robot Simulation (`WalkingRobotSimulationBenchmarks`), `ObstacleCount` 50 and
     2,000, from its `Set<(int X, int Y)>` (`WalkingRobotSimulationBenchmarks.cs:24`, built at
-    `:57-67`), not the Hamming graph an earlier record named. It stays in this block's remainder
-    with D16-D20 and D22-D28: its fix needs a process-independent tuple comparer, which P2.9 does
-    not add.
+    `:57-67`), not the Hamming graph an earlier record named. P2.9
+    left it, having no comparer for pairs.
   - **D30.** Word Ladder (`WordLadderBenchmarks`), `WordCount` 200 and 2,000, from its
     `HammingGraph` — **DONE** (P2.9: the `Set<string>` and the `HammingGraph` take
     `ProcessIndependentStringComparer`).

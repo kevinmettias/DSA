@@ -104,7 +104,17 @@ internal static class TweetCountsPerFrequencySolution
     // buckets each in-range one by straight division into the requested chunk.
     internal sealed class TweetCountsByHashMapGroupedByName : ITweetCountsStrategy
     {
-        private readonly HashMap<string, DynamicArray<int>> _timesByName = new();
+        private readonly HashMap<string, DynamicArray<int>> _timesByName;
+
+        public TweetCountsByHashMapGroupedByName()
+            : this(EqualityComparer<string>.Default)
+        {
+        }
+
+        // The comparer the names are filed under, for a benchmark whose workload must be the same in
+        // every process (ARCHITECTURE.md 21.5).
+        public TweetCountsByHashMapGroupedByName(IEqualityComparer<string> comparer) =>
+            _timesByName = new HashMap<string, DynamicArray<int>>(comparer);
 
         public void RecordTweet(string tweetName, int time)
         {

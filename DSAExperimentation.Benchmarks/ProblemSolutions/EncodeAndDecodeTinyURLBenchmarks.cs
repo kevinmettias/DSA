@@ -1,3 +1,4 @@
+using DSAExperimentation.Domain.Computing.Hashing;
 using DSAExperimentation.LeetCode.Solutions.EncodeAndDecodeTinyURL;
 
 namespace DSAExperimentation.Benchmarks.ProblemSolutions;
@@ -23,7 +24,7 @@ public class EncodeAndDecodeTinyURLBenchmarks
     public void Setup()
     {
         _linearScan = new EncodeAndDecodeTinyURLSolution.CodecByLinearScan();
-        _hashMap = new EncodeAndDecodeTinyURLSolution.CodecByHashMap();
+        _hashMap = new EncodeAndDecodeTinyURLSolution.CodecByHashMap(ProcessIndependentStringComparer.Instance);
 
         for (var i = 0; i < Length; i++)
         {

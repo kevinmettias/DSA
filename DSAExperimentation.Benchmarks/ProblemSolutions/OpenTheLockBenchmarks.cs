@@ -1,3 +1,4 @@
+using DSAExperimentation.Domain.Computing.Hashing;
 using DSAExperimentation.Benchmarks.Fixtures;
 using DSAExperimentation.LeetCode.Solutions.OpenTheLock;
 using DSAExperimentation.DataStructures.Associative;
@@ -25,8 +26,8 @@ public class OpenTheLockBenchmarks
     public void Setup()
     {
         var deadends = LockWorkloads.BuildDeadends(DeadendCount, seed: DeadendSeed);
-        _deadends = new Set<string>(deadends);
-        _graph = OpenTheLockSolution.BuildLockGraph(deadends);
+        _deadends = new Set<string>(deadends, ProcessIndependentStringComparer.Instance);
+        _graph = OpenTheLockSolution.BuildLockGraph(deadends, ProcessIndependentStringComparer.Instance);
     }
 
     [Benchmark(Baseline = true)]

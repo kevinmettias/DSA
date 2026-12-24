@@ -1,3 +1,4 @@
+using DSAExperimentation.Domain.Computing.Hashing;
 using DSAExperimentation.LeetCode.Solutions.MaximumAreaRectangleWithPointConstraintsI;
 using DSAExperimentation.DataStructures.Associative;
 
@@ -35,7 +36,7 @@ public class MaximumAreaRectangleWithPointConstraintsIBenchmarks
             }
         }
 
-        _corners = new Set<(int X, int Y)>(_points.Select(p => (p[0], p[1])));
+        _corners = new Set<(int X, int Y)>(_points.Select(p => (p[0], p[1])), ProcessIndependentPairComparer.Instance);
     }
 
     [Benchmark(Baseline = true)]

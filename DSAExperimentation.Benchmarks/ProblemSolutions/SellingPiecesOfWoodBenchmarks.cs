@@ -1,3 +1,4 @@
+using DSAExperimentation.Domain.Computing.Hashing;
 using DSAExperimentation.LeetCode.Solutions.SellingPiecesOfWood;
 using DSAExperimentation.DataStructures.Associative;
 
@@ -37,7 +38,7 @@ public class SellingPiecesOfWoodBenchmarks
     private static HashMap<(int Height, int Width), int> BuildPrices(int size)
     {
         var random = new Random(RandomSeed);
-        var prices = new HashMap<(int Height, int Width), int>();
+        var prices = new HashMap<(int Height, int Width), int>(ProcessIndependentPairComparer.Instance);
 
         for (var height = 1; height <= size; height++)
         {

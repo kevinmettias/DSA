@@ -1,3 +1,4 @@
+using DSAExperimentation.Domain.Computing.Hashing;
 using DSAExperimentation.LeetCode.Solutions.DesignMovieRentalSystem;
 
 namespace DSAExperimentation.Benchmarks.ProblemSolutions;
@@ -35,7 +36,8 @@ public class DesignMovieRentalSystemBenchmarks
         var shopCount = Math.Max(ShopsForTargetMovie, ShopsPerOtherMovie);
 
         _sortOnQuery = new DesignMovieRentalSystemSolution.MovieRentingSystemBySortOnQuery(shopCount, entries);
-        _binarySearchTree = new DesignMovieRentalSystemSolution.MovieRentingSystemByBinarySearchTree(shopCount, entries);
+        _binarySearchTree = new DesignMovieRentalSystemSolution.MovieRentingSystemByBinarySearchTree(
+            shopCount, entries, ProcessIndependentPairComparer.Instance);
     }
 
     // The queried movie is stocked by ShopsForTargetMovie shops; nineteen other

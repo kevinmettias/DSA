@@ -28,28 +28,12 @@ public sealed partial class WorkloadFingerprintTests
     private const int TimeoutMinutes = 15;
     private const int MillisecondsPerMinute = 60_000;
 
-    // Classes measured to build a different workload in each process. Each is a D item in
-    // IMPROVEMENT-WORKLIST.md; removing its entry is how a fix is proved. They share one cause: the
-    // prepared state holds a hash table - this repository's Set or HashMap, or a graph or design
-    // system built over one - whose bucket layout, and the order a bucket-chain walk yields it in,
-    // follows hash codes that .NET seeds afresh in every process.
+    // Classes known to build a different workload in each process, each with its reason. None is left: a
+    // table that a setup prepares takes a process-independent comparer (Domain/Computing/Hashing), so its
+    // bucket layout, and the order a walk over it yields, follow its contents alone. An entry here needs
+    // an item in IMPROVEMENT-WORKLIST.md that says why the workload cannot be made stable.
     private static readonly IReadOnlyDictionary<string, string> KnownProcessDependent =
-        new Dictionary<string, string>(StringComparer.Ordinal)
-        {
-            ["DSAExperimentation.Benchmarks.ProblemSolutions.ConcatenatedWordsBenchmarks"] = "D16: a Set<string>'s bucket layout",
-            ["DSAExperimentation.Benchmarks.ProblemSolutions.DesignMovieRentalSystemBenchmarks"] = "D17: a design system over HashMaps",
-            ["DSAExperimentation.Benchmarks.ProblemSolutions.EncodeAndDecodeTinyURLBenchmarks"] = "D18: a HashMap-backed codec",
-            ["DSAExperimentation.Benchmarks.ProblemSolutions.EscapeALargeMazeBenchmarks"] = "D19: a HashSet<(int, int)>'s bucket layout",
-            ["DSAExperimentation.Benchmarks.ProblemSolutions.MaximumAreaRectangleWithPointConstraintsIBenchmarks"] = "D20: a Set<(int, int)>'s bucket layout",
-            ["DSAExperimentation.Benchmarks.ProblemSolutions.OpenTheLockBenchmarks"] = "D22: a HashMap-backed lock graph",
-            ["DSAExperimentation.Benchmarks.ProblemSolutions.PrefixAndSuffixSearchBenchmarks"] = "D23: a HashMap-built prefix/suffix index",
-            ["DSAExperimentation.Benchmarks.ProblemSolutions.RaceCarBenchmarks"] = "D24: a HashMap-backed state graph",
-            ["DSAExperimentation.Benchmarks.ProblemSolutions.SellingPiecesOfWoodBenchmarks"] = "D25: HashMaps keyed by ValueTuples",
-            ["DSAExperimentation.Benchmarks.ProblemSolutions.SlidingPuzzleBenchmarks"] = "D26: a HashMap-backed state graph",
-            ["DSAExperimentation.Benchmarks.ProblemSolutions.TimeBasedKeyValueStoreBenchmarks"] = "D27: a design system over a HashMap",
-            ["DSAExperimentation.Benchmarks.ProblemSolutions.TweetCountsPerFrequencyBenchmarks"] = "D28: a design system over a HashMap",
-            ["DSAExperimentation.Benchmarks.ProblemSolutions.WalkingRobotSimulationBenchmarks"] = "D29: a Set<(int, int)>'s bucket layout",
-        };
+        new Dictionary<string, string>(StringComparer.Ordinal);
 
     // Classes whose prepared fields FingerprintWalk cannot read. Each is listed with the reason, so a
     // class is never silently unjudged.

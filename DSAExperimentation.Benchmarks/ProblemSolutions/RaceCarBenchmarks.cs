@@ -1,3 +1,4 @@
+using DSAExperimentation.Domain.Computing.Hashing;
 using DSAExperimentation.LeetCode.Solutions.RaceCar;
 using DSAExperimentation.DataStructures.Graphs.States;
 
@@ -25,7 +26,7 @@ public class RaceCarBenchmarks
     public void Setup()
     {
         _space = RaceCarStateSpace.For(Target);
-        _graph = RaceCarSolution.BuildCommandGraph(Target);
+        _graph = RaceCarSolution.BuildCommandGraph(Target, ProcessIndependentPairComparer.Instance);
     }
 
     [Benchmark(Baseline = true)]

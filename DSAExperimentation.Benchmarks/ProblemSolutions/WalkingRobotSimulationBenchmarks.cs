@@ -1,3 +1,4 @@
+using DSAExperimentation.Domain.Computing.Hashing;
 using DSAExperimentation.LeetCode.Solutions.WalkingRobotSimulation;
 using DSAExperimentation.DataStructures.Associative;
 
@@ -56,7 +57,7 @@ public class WalkingRobotSimulationBenchmarks
 
     private static Set<(int X, int Y)> BuildBlockedSet(int[][] obstacles)
     {
-        var blocked = new Set<(int X, int Y)>();
+        var blocked = new Set<(int X, int Y)>(ProcessIndependentPairComparer.Instance);
 
         foreach (var obstacle in obstacles)
         {

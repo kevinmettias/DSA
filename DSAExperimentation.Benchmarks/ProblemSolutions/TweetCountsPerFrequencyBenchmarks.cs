@@ -1,3 +1,4 @@
+using DSAExperimentation.Domain.Computing.Hashing;
 using DSAExperimentation.Benchmarks.Fixtures;
 using DSAExperimentation.LeetCode.Solutions.TweetCountsPerFrequency;
 
@@ -43,7 +44,8 @@ public class TweetCountsPerFrequencyBenchmarks
     {
         var random = new Random(RandomSeed);
         _flatList = new TweetCountsPerFrequencySolution.TweetCountsByFlatListFilter();
-        _grouped = new TweetCountsPerFrequencySolution.TweetCountsByHashMapGroupedByName();
+        _grouped = new TweetCountsPerFrequencySolution.TweetCountsByHashMapGroupedByName(
+            ProcessIndependentStringComparer.Instance);
 
         for (var i = 0; i < TweetCount; i++)
         {

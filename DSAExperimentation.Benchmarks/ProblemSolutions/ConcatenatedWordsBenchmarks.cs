@@ -1,3 +1,4 @@
+using DSAExperimentation.Domain.Computing.Hashing;
 using DSAExperimentation.LeetCode.Solutions.ConcatenatedWords;
 using DSAExperimentation.DataStructures.Associative;
 using WordTrie = DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.Trie<
@@ -36,7 +37,7 @@ public class ConcatenatedWordsBenchmarks
         var candidate = string.Concat(tiles);
         _words = [candidate, DictionaryWord];
 
-        _dictionary = new Set<string>(_words);
+        _dictionary = new Set<string>(_words, ProcessIndependentStringComparer.Instance);
 
         _trie = new WordTrie();
         foreach (var word in _words)

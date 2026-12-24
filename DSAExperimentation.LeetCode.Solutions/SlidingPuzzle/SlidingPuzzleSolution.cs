@@ -108,5 +108,10 @@ internal static class SlidingPuzzleSolution
     // The composed arm's input: all 720 arrangements of LC 773's board, each joined to those one
     // slide away. Public so a benchmark can build it outside the timed region (17.4).
     public static StateGraph<string> BuildPuzzleGraph()
-        => StateGraph<string>.Build(new PuzzleSlides<TwoByThreeBoard>(), new EveryState<string>());
+        => BuildPuzzleGraph(EqualityComparer<string>.Default);
+
+    // The same graph with its boards filed under a caller's comparer, for a benchmark whose workload
+    // must be the same in every process (ARCHITECTURE.md 21.5).
+    public static StateGraph<string> BuildPuzzleGraph(IEqualityComparer<string> comparer)
+        => StateGraph<string>.Build(new PuzzleSlides<TwoByThreeBoard>(), new EveryState<string>(), comparer);
 }

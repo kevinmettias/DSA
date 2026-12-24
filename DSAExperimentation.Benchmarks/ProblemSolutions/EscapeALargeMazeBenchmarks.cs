@@ -1,3 +1,4 @@
+using DSAExperimentation.Domain.Computing.Hashing;
 using DSAExperimentation.LeetCode.Solutions.EscapeALargeMaze;
 using DSAExperimentation.DataStructures.Associative;
 
@@ -34,8 +35,8 @@ public class EscapeALargeMazeBenchmarks
     {
         var random = new Random(RandomSeed);
         var window = WindowPerBlockedCell * BlockedCount;
-        var blocked = new Set<(int Row, int Col)>();
-        var blockedHashSet = new HashSet<(int Row, int Col)>();
+        var blocked = new Set<(int Row, int Col)>(ProcessIndependentPairComparer.Instance);
+        var blockedHashSet = new HashSet<(int Row, int Col)>(ProcessIndependentPairComparer.Instance);
 
         // Each draw lands in both sets, so the two arms search the identical board.
         while (blocked.Count < BlockedCount)

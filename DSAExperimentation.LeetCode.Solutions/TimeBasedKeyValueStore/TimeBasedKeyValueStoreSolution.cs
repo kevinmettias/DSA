@@ -28,7 +28,12 @@ internal static class TimeBasedKeyValueStoreSolution
 {
     // Real answer: parallel history columns plus BinarySearch.UpperBound.
     [StrategyRoles(StrategyRole.Reference)]
-    public static ITimeMap CreateByBinarySearchFloor() => new BinarySearchFloorTimeMap();
+    public static ITimeMap CreateByBinarySearchFloor() => CreateByBinarySearchFloor(EqualityComparer<string>.Default);
+
+    // The same store with its keys filed under a caller's comparer, for a benchmark whose workload must
+    // be the same in every process (ARCHITECTURE.md 21.5).
+    public static ITimeMap CreateByBinarySearchFloor(IEqualityComparer<string> comparer) =>
+        new BinarySearchFloorTimeMap(comparer);
 
     // The textbook answer: append to a flat list per key and scan it forward until
     // the timestamps overshoot the query. Deliberately written without this repo's
@@ -43,9 +48,9 @@ internal static class TimeBasedKeyValueStoreSolution
         string Get(string key, int timestamp);
     }
 
-    private sealed class BinarySearchFloorTimeMap : ITimeMap
+    private sealed class BinarySearchFloorTimeMap(IEqualityComparer<string> comparer) : ITimeMap
     {
-        private readonly HashMap<string, History> _histories = new();
+        private readonly HashMap<string, History> _histories = new(comparer);
 
         public void Set(string key, string value, int timestamp)
         {

@@ -96,13 +96,22 @@ internal static class DesignMovieRentalSystemSolution
     // (shop, movie).
     internal sealed class MovieRentingSystemByBinarySearchTree : IMovieRentingSystem
     {
-        private readonly HashMap<(int Shop, int Movie), int> _priceOf = new();
+        private readonly HashMap<(int Shop, int Movie), int> _priceOf;
         private readonly HashMap<int, BinarySearchTree<(int Price, int Shop)>> _unrentedByMovie = new();
         private readonly BinarySearchTree<(int Price, int Shop, int Movie)> _rented = new();
 
         public MovieRentingSystemByBinarySearchTree(int shopCount, int[][] entries)
+            : this(shopCount, entries, EqualityComparer<(int Shop, int Movie)>.Default)
+        {
+        }
+
+        // The comparer the price map files its pairs under, for a benchmark whose workload must be the
+        // same in every process (ARCHITECTURE.md 21.5).
+        public MovieRentingSystemByBinarySearchTree(
+            int shopCount, int[][] entries, IEqualityComparer<(int Shop, int Movie)> comparer)
         {
             _ = shopCount;
+            _priceOf = new HashMap<(int Shop, int Movie), int>(comparer);
 
             foreach (var entry in entries)
             {

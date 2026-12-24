@@ -84,9 +84,22 @@ internal static class EncodeAndDecodeTinyURLSolution
     // every pair recorded so far.
     internal sealed class CodecByHashMap : ICodecStrategy
     {
-        private readonly HashMap<string, string> _shortToLong = new();
-        private readonly HashMap<string, string> _longToShort = new();
+        private readonly HashMap<string, string> _shortToLong;
+        private readonly HashMap<string, string> _longToShort;
         private int _nextId;
+
+        public CodecByHashMap()
+            : this(EqualityComparer<string>.Default)
+        {
+        }
+
+        // The comparer both maps file urls under, for a benchmark whose workload must be the same in
+        // every process (ARCHITECTURE.md 21.5).
+        public CodecByHashMap(IEqualityComparer<string> comparer)
+        {
+            _shortToLong = new HashMap<string, string>(comparer);
+            _longToShort = new HashMap<string, string>(comparer);
+        }
 
         public string Encode(string longUrl)
         {

@@ -65,8 +65,13 @@ internal static class PrefixAndSuffixSearchSolution
                 : LeetCodeAnswer.None;
 
         public static HashMap<string, int> BuildPrefixSuffixIndex(string[] words)
+            => BuildPrefixSuffixIndex(words, EqualityComparer<string>.Default);
+
+        // The same index filed under a caller's comparer, for a benchmark whose workload must be the
+        // same in every process (ARCHITECTURE.md 21.5).
+        public static HashMap<string, int> BuildPrefixSuffixIndex(string[] words, IEqualityComparer<string> comparer)
         {
-            var indexByPrefixAndSuffix = new HashMap<string, int>();
+            var indexByPrefixAndSuffix = new HashMap<string, int>(comparer);
 
             for (var wordIndex = 0; wordIndex < words.Length; wordIndex++)
             {

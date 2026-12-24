@@ -1,3 +1,4 @@
+using DSAExperimentation.Domain.Computing.Hashing;
 using DSAExperimentation.LeetCode.Solutions.TimeBasedKeyValueStore;
 
 namespace DSAExperimentation.Benchmarks.ProblemSolutions;
@@ -25,7 +26,8 @@ public class TimeBasedKeyValueStoreBenchmarks
     public void Setup()
     {
         _linearFloorScan = Seed(TimeBasedKeyValueStoreSolution.CreateByLinearFloorScan());
-        _binarySearchFloor = Seed(TimeBasedKeyValueStoreSolution.CreateByBinarySearchFloor());
+        _binarySearchFloor = Seed(
+            TimeBasedKeyValueStoreSolution.CreateByBinarySearchFloor(ProcessIndependentStringComparer.Instance));
         _queryTimestamp = (Length * TimestampStep) + 1;
     }
 
