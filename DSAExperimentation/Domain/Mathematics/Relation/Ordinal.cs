@@ -1,3 +1,5 @@
+using System.Globalization;
+
 namespace DSAExperimentation.Domain.Mathematics.Relation;
 
 // An ordinal number, the length of a well-ordered list, here those below ω², each written in Cantor
@@ -16,6 +18,10 @@ namespace DSAExperimentation.Domain.Mathematics.Relation;
 /// <summary>An ordinal below ω², in Cantor normal form ω·a + b.</summary>
 public readonly record struct Ordinal : IComparable<Ordinal>
 {
+    // The two shapes a Cantor normal form takes once the finite ordinals are printed as numbers.
+    private const string OmegasFormat = "\u03c9\u00b7{0}";
+    private const string OmegasAndMoreFormat = "\u03c9\u00b7{0}+{1}";
+
     /// <summary>Gets the empty list's length, 0.</summary>
     public static Ordinal Zero { get; } = new(0, 0);
 
@@ -102,5 +108,23 @@ public readonly record struct Ordinal : IComparable<Ordinal>
         }
 
         return FinitePart.CompareTo(other.FinitePart);
+    }
+
+    // Cantor normal form, which is how this file's own comments write an ordinal, so that ω is told
+    // from 1 and ω·2 from ω. A record's generated text prints the two parts and the cardinality
+    // instead, which states the ordinal nowhere.
+    /// <inheritdoc/>
+    public override string ToString()
+    {
+        if (IsFinite)
+        {
+            return FinitePart.ToString(CultureInfo.InvariantCulture);
+        }
+
+        return string.Format(
+            CultureInfo.InvariantCulture,
+            FinitePart == 0 ? OmegasFormat : OmegasAndMoreFormat,
+            OmegaCoefficient,
+            FinitePart);
     }
 }

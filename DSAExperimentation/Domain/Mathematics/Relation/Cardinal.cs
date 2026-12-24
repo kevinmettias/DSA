@@ -30,8 +30,6 @@ public readonly record struct Cardinal : IComparable<Cardinal>
     private const string PowerTooLargeMessage = "2 to this count does not fit a long.";
     private const string FiniteFormat = "Cardinal {{ Count = {0} }}";
     private const string BethFormat = "Cardinal {{ BethIndex = {0} }}";
-    private const string OmegasFormat = "\u03c9\u00b7{0}";
-    private const string OmegasAndMoreFormat = "\u03c9\u00b7{0}+{1}";
 
     // The largest power of two a long holds, read from long's own largest value: 2^62.
     private static readonly int LargestPowerOfTwoExponent = (int)long.Log2(long.MaxValue);
@@ -167,7 +165,8 @@ public readonly record struct Cardinal : IComparable<Cardinal>
     public int CompareTo(Cardinal other) => _position.CompareTo(other._position);
 
     // A size is read as a count or as a beth, so the cardinal prints the one that holds. An index
-    // past every finite one prints as the ordinal it is.
+    // past every finite one prints as the ordinal it is, in Cantor normal form, so that beth ω is
+    // told from beth 1.
     /// <inheritdoc/>
     public override string ToString()
     {
@@ -178,22 +177,7 @@ public readonly record struct Cardinal : IComparable<Cardinal>
 
         TryGetBethIndex(out var index);
 
-        return string.Format(CultureInfo.InvariantCulture, BethFormat, TextOf(index));
-    }
-
-    // An index of its own order prints in Cantor normal form, so that beth \u03c9 is told from beth 1.
-    private static string TextOf(Ordinal index)
-    {
-        if (index.IsFinite)
-        {
-            return index.FinitePart.ToString(CultureInfo.InvariantCulture);
-        }
-
-        return string.Format(
-            CultureInfo.InvariantCulture,
-            index.FinitePart == 0 ? OmegasFormat : OmegasAndMoreFormat,
-            index.OmegaCoefficient,
-            index.FinitePart);
+        return string.Format(CultureInfo.InvariantCulture, BethFormat, index);
     }
 
     private static Cardinal Max(Cardinal first, Cardinal second)

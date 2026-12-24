@@ -98,6 +98,16 @@ public sealed partial class OrdinalTests
     public void Of_NegativePart_Throws() => Assert.Throws<ArgumentOutOfRangeException>(() => Ordinal.Of(0, -1));
 
     [Fact]
+    public void ToString_WritesCantorNormalForm()
+    {
+        Assert.Equal("0", Ordinal.Zero.ToString());
+        Assert.Equal("7", Ordinal.Finite(7).ToString());
+        Assert.Equal("ω·1", Ordinal.Omega.ToString());
+        Assert.Equal("ω·1+1", OmegaPlusOne.ToString());
+        Assert.Equal("ω·2+5", Ordinal.Of(2, 5).ToString());
+    }
+
+    [Fact]
     public void CompareTo_OrdersByOmegasThenFinitePart() =>
         Assert.Equal(
             [Ordinal.Zero, Ordinal.Finite(7), Ordinal.Omega, OmegaPlusOne, Ordinal.Of(2, 0)],
