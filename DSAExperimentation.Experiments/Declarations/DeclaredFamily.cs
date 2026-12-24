@@ -1,12 +1,17 @@
 namespace DSAExperimentation.Experiments.Declarations;
 
-// One declared family as the declaration readers see it (phase 5, P5.1): the declaring class, its family facts and its
-// configurations in declaration order.
-/// <summary>One declared family: its declaring class, its facts and its configurations.</summary>
+// One declared family as the declaration readers see it (phase 5, P5.1): the declaring class, its family facts, its
+// configurations in declaration order, and the configurations it names but has not built (P5.4).
+/// <summary>One declared family: its declaring class, its facts and its configurations, built and not.</summary>
 /// <param name="Declaration">The class that declares the family.</param>
 /// <param name="Facts">The family's facts: its contract, law suite and benchmark class.</param>
 /// <param name="Configurations">Its configurations, in declaration order.</param>
-public sealed record DeclaredFamily(Type Declaration, FamilyAttribute Facts, IReadOnlyList<DeclaredConfiguration> Configurations)
+/// <param name="Unbuilt">The configurations it names but has not built, ordered by name.</param>
+public sealed record DeclaredFamily(
+    Type Declaration,
+    FamilyAttribute Facts,
+    IReadOnlyList<DeclaredConfiguration> Configurations,
+    IReadOnlyList<UnbuiltConfigurationAttribute> Unbuilt)
 {
     /// <summary>Whether the configuration's closed type states the family's contract; an open generic contract
     /// definition matches every closed instantiation of it implemented by the type.</summary>

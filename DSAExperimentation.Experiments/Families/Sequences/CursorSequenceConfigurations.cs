@@ -7,6 +7,12 @@ namespace DSAExperimentation.Experiments.Families.Sequences;
 // CursorSequenceLawTests and the editing-session benchmark.
 /// <summary>The cursor sequence family's configurations.</summary>
 [Family(typeof(ICursorSequence<int>), LawSuite = "CursorSequenceLawTests", Benchmark = "CursorSequenceImplementationBenchmarks")]
+[UnbuiltConfiguration(
+    "OverRandomAccessStore",
+    Rung.Closed,
+    ConfigurationRole.General,
+    ConfigurationStatus.Possible,
+    "A form over any growable random-access sequence would vary the storage alone, and no measurement shows that the storage matters here.")]
 public static class CursorSequenceConfigurations
 {
     /// <summary>The two stacks.</summary>

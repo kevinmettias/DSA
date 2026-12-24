@@ -13,6 +13,12 @@ namespace DSAExperimentation.Experiments.Families.OrderedSets;
 // natural-order comparer, the two combinations the dedicated trees do not write.
 /// <summary>The order-statistic set family's configurations.</summary>
 [Family(typeof(IOrderStatisticSet<int>), LawSuite = "OrderStatisticSetContractTests", Benchmark = "OrderStatisticImplementationBenchmarks")]
+[UnbuiltConfiguration(
+    "ComposedSizeAndSum",
+    Rung.Closed,
+    ConfigurationRole.General,
+    ConfigurationStatus.Possible,
+    "A summary pairing the subtree size with a sum would count as `SubtreeSize` does, but no consumer asks for the sum.")]
 public static class OrderStatisticSetConfigurations
 {
     private const int Seed = 2026;

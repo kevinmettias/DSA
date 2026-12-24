@@ -168,7 +168,7 @@ public sealed partial class CoveragePageTests
     private static DeclaredConfigurationExport MeasuredConfiguration() =>
         Measured(MeasurementRun, MeasurementStanding.Established, MeasurementMetrics);
 
-    private static DeclaredFamilyExport FamilyWith(DeclaredConfigurationExport configuration) =>
+    private static DeclaredFamilyExport FamilyWith(DeclaredConfigurationExport configuration, params UnbuiltConfigurationExport[] unbuilt) =>
         new(
             "Example.FamilyConfigurations",
             "FamilyConfigurations",
@@ -177,7 +177,8 @@ public sealed partial class CoveragePageTests
             "FamilyBenchmarks",
             null,
             null,
-            [configuration]);
+            [configuration],
+            unbuilt);
 
     private static string? SectionOf(string content, string familyName)
     {

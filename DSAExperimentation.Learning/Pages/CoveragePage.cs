@@ -11,7 +11,8 @@ namespace DSAExperimentation.Learning.Pages;
 // frontier, composition, experimental and discovery - with each configuration's rung, role, status,
 // metric and measurement evidence. A measured configuration names its run, whether the run is
 // exploratory or established, and the metric it reports; a declaration claiming Measured without all
-// three is refused before a page is written.
+// three is refused before a page is written. A family that names configurations it has not built gets a
+// second table giving each one's reason, and no other count on the page includes them.
 internal static class CoveragePage
 {
     private const string Folder = "Coverage";
@@ -64,6 +65,11 @@ internal static class CoveragePage
             configuration.RequireMeasurementConsistent();
         }
 
+        foreach (var unbuilt in family.Unbuilt)
+        {
+            unbuilt.RequireUnbuilt();
+        }
+
         text.Append("## ").Append(family.Name).Append(LearningConstants.LineFeed).Append(LearningConstants.LineFeed);
         text.Append("| Level | Coverage |").Append(LearningConstants.LineFeed);
         text.Append("| --- | --- |").Append(LearningConstants.LineFeed);
@@ -80,6 +86,7 @@ internal static class CoveragePage
 
         AppendConfigurations(text, family);
         text.Append(LearningConstants.LineFeed);
+        AppendUnbuilt(text, family.Unbuilt);
     }
 
     private static void AppendRow(StringBuilder text, string level, string coverage) =>
@@ -194,6 +201,30 @@ internal static class CoveragePage
             .ToList();
 
         return counts.Count == 0 ? "none" : string.Join(", ", counts);
+    }
+
+    private static void AppendUnbuilt(StringBuilder text, IReadOnlyList<UnbuiltConfigurationExport> unbuilt)
+    {
+        if (unbuilt.Count == 0)
+        {
+            return;
+        }
+
+        text.Append("### Not built").Append(LearningConstants.LineFeed).Append(LearningConstants.LineFeed);
+        text.Append("| Configuration | Role | Rung | Status | Reason |").Append(LearningConstants.LineFeed);
+        text.Append("| --- | --- | --- | --- | --- |").Append(LearningConstants.LineFeed);
+
+        foreach (var configuration in unbuilt)
+        {
+            text.Append("| ").Append(configuration.Name)
+                .Append(" | ").Append(configuration.Role)
+                .Append(" | ").Append(configuration.Rung)
+                .Append(" | ").Append(configuration.Status)
+                .Append(" | ").Append(configuration.Reason)
+                .Append(" |").Append(LearningConstants.LineFeed);
+        }
+
+        text.Append(LearningConstants.LineFeed);
     }
 
     private static void AppendConfigurations(StringBuilder text, DeclaredFamilyExport family)

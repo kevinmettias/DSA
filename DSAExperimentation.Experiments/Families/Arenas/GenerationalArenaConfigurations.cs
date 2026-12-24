@@ -10,6 +10,12 @@ namespace DSAExperimentation.Experiments.Families.Arenas;
 // its scope from the caller.
 /// <summary>The generational arena family's configurations.</summary>
 [Family(typeof(IGenerationalArena<int>), LawSuite = "GenerationalArenaLawTests", Benchmark = "GenerationalArenaBenchmarks")]
+[UnbuiltConfiguration(
+    "WideGenerations",
+    Rung.Closed,
+    ConfigurationRole.General,
+    ConfigurationStatus.Excluded,
+    "A 64-bit generation widens every slot and handle by four bytes, and the permanent-handle arena already gives exact permanence without it.")]
 public static class GenerationalArenaConfigurations
 {
     /// <summary>The general arena over the smallest-free allocator, generations wrapping.</summary>

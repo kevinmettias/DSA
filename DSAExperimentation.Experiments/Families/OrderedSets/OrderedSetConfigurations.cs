@@ -12,6 +12,24 @@ namespace DSAExperimentation.Experiments.Families.OrderedSets;
 // with and without subtree sizes, each running OrderedSetContractTests or its removable refinement.
 /// <summary>The ordered set family's configurations.</summary>
 [Family(typeof(IOrderedSet<int>), LawSuite = "RemovableOrderedSetContractTests", Benchmark = "OrderedSetImplementationBenchmarks")]
+[UnbuiltConfiguration(
+    "ComposedRedBlackTree",
+    Rung.Closed,
+    ConfigurationRole.General,
+    ConfigurationStatus.Excluded,
+    "The left-leaning tree deletes top-down, but the composed tree repairs only on the way up, so a red-black policy could insert and not delete.")]
+[UnbuiltConfiguration(
+    "ComposedWeightBalancedTree",
+    Rung.Closed,
+    ConfigurationRole.General,
+    ConfigurationStatus.Excluded,
+    "Its balance reads the size summary, which couples the balance and augmentation dimensions, and nothing asks for it.")]
+[UnbuiltConfiguration(
+    "ComposedIntervalTree",
+    Rung.Closed,
+    ConfigurationRole.General,
+    ConfigurationStatus.Excluded,
+    "Duplicate starts and a payload per interval make it no ordered set, and `IIntervalOverlaps` already holds it.")]
 public static class OrderedSetConfigurations
 {
     /// <summary>The AVL tree over its runtime comparer.</summary>

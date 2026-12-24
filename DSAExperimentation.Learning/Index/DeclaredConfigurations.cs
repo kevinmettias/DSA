@@ -5,9 +5,10 @@ using DSAExperimentation.Learning.Model;
 namespace DSAExperimentation.Learning.Index;
 
 // Phase 5's declarations as the Learning project reads them (P5.4): each family's contract, law suite and
-// benchmark, and each configuration's closed type, rung, role, status and measurement evidence. The
-// declaration assembly is the authority; this projection adds nothing, and a configuration claiming
-// Measured must name its run and standing before either the index or the coverage page accepts it.
+// benchmark, each configuration's closed type, rung, role, status and measurement evidence, and each
+// configuration the family names but has not built, with its reason. The declaration assembly is the
+// authority; this projection adds nothing, and a configuration claiming Measured must name its run and
+// standing before either the index or the coverage page accepts it.
 internal sealed record DeclaredFamilyExport(
     string Declaration,
     string Name,
@@ -16,7 +17,31 @@ internal sealed record DeclaredFamilyExport(
     string? Benchmark,
     string? SecondBenchmark,
     string? Incomparable,
-    IReadOnlyList<DeclaredConfigurationExport> Configurations);
+    IReadOnlyList<DeclaredConfigurationExport> Configurations,
+    IReadOnlyList<UnbuiltConfigurationExport> Unbuilt);
+
+internal sealed record UnbuiltConfigurationExport(
+    string Name,
+    string Identity,
+    Rung Rung,
+    ConfigurationRole Role,
+    ConfigurationStatus Status,
+    string Reason)
+{
+    /// <summary>Refuses a status only a built configuration has, and a missing reason.</summary>
+    public void RequireUnbuilt()
+    {
+        if (Status is not (ConfigurationStatus.Possible or ConfigurationStatus.Compatible or ConfigurationStatus.Excluded))
+        {
+            throw new InvalidOperationException($"{Identity} is declared unbuilt with the status {Status}, which only a built configuration has.");
+        }
+
+        if (string.IsNullOrWhiteSpace(Reason))
+        {
+            throw new InvalidOperationException($"{Identity} is declared unbuilt without a reason.");
+        }
+    }
+}
 
 internal sealed record DeclaredConfigurationExport(
     string Family,
@@ -63,6 +88,7 @@ internal static class DeclaredConfigurations
     internal const string MeasuredRunKind = "configuration measured run";
     internal const string MeasurementStandingKind = "configuration measurement standing";
     internal const string MeasuredMetricsKind = "configuration measured metrics";
+    internal const string UnbuiltReasonKind = "configuration unbuilt reason";
     internal const string TemplateKind = "configuration template";
     internal const string TemplateRungKind = "configuration template rung";
     internal const string DimensionKind = "configuration dimension";
@@ -74,7 +100,8 @@ internal static class DeclaredConfigurations
         [.. FamilyDeclarations.All.Select(ExportOf)];
 
     // One row per configuration for each of status, rung and role, plus the run and standing of a
-    // configuration that claims Measured. A measured claim without both is refused by the projection.
+    // configuration that claims Measured, and the reason of one not built. A measured claim without its run
+    // and standing is refused by the projection, and so is an unbuilt one without its reason.
     internal static IReadOnlyList<IndexRow> Rows(IEnumerable<DeclaredFamilyExport> families)
     {
         var rows = new List<IndexRow>();
@@ -110,6 +137,15 @@ internal static class DeclaredConfigurations
                     }
                 }
             }
+
+            foreach (var unbuilt in family.Unbuilt)
+            {
+                unbuilt.RequireUnbuilt();
+                rows.Add(Fact(unbuilt.Identity, StatusKind, unbuilt.Status.ToString(), source));
+                rows.Add(Fact(unbuilt.Identity, RungKind, unbuilt.Rung.ToString(), source));
+                rows.Add(Fact(unbuilt.Identity, RoleKind, unbuilt.Role.ToString(), source));
+                rows.Add(Fact(unbuilt.Identity, UnbuiltReasonKind, unbuilt.Reason, source));
+            }
         }
 
         return rows;
@@ -120,7 +156,10 @@ internal static class DeclaredConfigurations
         string kind,
         string value,
         string source) =>
-        new(new IndexEnds(configuration.Identity, value), kind, EvidenceClass.Declared, source);
+        Fact(configuration.Identity, kind, value, source);
+
+    private static IndexRow Fact(string identity, string kind, string value, string source) =>
+        new(new IndexEnds(identity, value), kind, EvidenceClass.Declared, source);
 
     private static DeclaredFamilyExport ExportOf(DeclaredFamily family)
     {
@@ -151,6 +190,10 @@ internal static class DeclaredConfigurations
                     configuration.Facts.Baseline,
                     configuration.Facts.Comparable,
                     configuration.Facts.Reason)),
+            ],
+            [
+                .. family.Unbuilt.Select(unbuilt => new UnbuiltConfigurationExport(
+                    unbuilt.Name, $"{declaration}.{unbuilt.Name}", unbuilt.Rung, unbuilt.Role, unbuilt.Status, unbuilt.Reason)),
             ]);
     }
 

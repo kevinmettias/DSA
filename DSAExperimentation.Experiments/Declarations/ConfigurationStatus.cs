@@ -6,8 +6,8 @@ namespace DSAExperimentation.Experiments.Declarations;
 // it is exploratory or established, and the metric it reports (P5.4); it is either law-suite verified (no Reason) or
 // benchmark-only (its Reason says why no law suite runs it). The configurations of the reproduced runs 30 to 36 claim
 // it.
-// Possible, Compatible and Excluded name configurations not built, which have no factory method to carry a
-// declaration; how a family declares them is P5.4's, with the export that shows them.
+// Possible, Compatible and Excluded name configurations not built. They have no factory method to carry a declaration,
+// so a family's class declares them with UnbuiltConfigurationAttribute.
 /// <summary>A configuration's standing, ARCHITECTURE 21.10's seven statuses.</summary>
 public enum ConfigurationStatus
 {
