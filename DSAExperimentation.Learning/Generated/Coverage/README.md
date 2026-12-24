@@ -357,6 +357,12 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 | Indexed | `DSAExperimentation.DataStructures.Sequences.Cursors.ArrayCursorSequence<System.Int32>` | ProblemMinimal | ProblemMinimal | Verified | - | - | CursorSequence | Closed | Identity=integer values, Topology=linear sequence with a cursor, Storage=indexed array store, Access=cursor insert and delete at position, Workspace=cursor position and storage halves, Execution=cursor edit session |
 | GapBuffer | `DSAExperimentation.DataStructures.Sequences.Cursors.GapBufferCursorSequence<System.Int32>` | Dedicated | FullySpecialized | Verified | - | - | CursorSequence | Closed | Identity=integer values, Topology=linear sequence with a cursor, Storage=gap buffer, Access=cursor insert and delete at position, Workspace=cursor position and storage halves, Execution=cursor edit session |
 
+### Not built
+
+| Configuration | Role | Rung | Status | Reason |
+| --- | --- | --- | --- | --- |
+| OverRandomAccessStore | General | Closed | Possible | A form over any growable random-access sequence would vary the storage alone, and no measurement shows that the storage matters here. |
+
 ## DagSuccessorContractsConfigurations
 
 | Level | Coverage |
@@ -545,6 +551,12 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 | Dense | `DSAExperimentation.Mechanisms.Allocation.Arenas.DenseGenerationalArena<System.Int32, DSAExperimentation.Mechanisms.Allocation.SmallestFreeAllocator>` | General | Closed | Measured | ExecutionTime, AllocatedBytes | run 34 (Established) | DenseGenerationalArena | Closed | Identity=wrapping generation rule, Storage=densely packed values array, Access=handle to packed position, Workspace=packed arrays and inner arena, Execution=swap with last and repoint |
 | FreeList | `DSAExperimentation.Mechanisms.Allocation.Arenas.FreeListArena<System.Int32>` | Dedicated | FullySpecialized | Measured | ExecutionTime, AllocatedBytes | run 34 (Established) | FreeListArena | FullySpecialized | Identity=wrapping generation rule, Storage=fused free-list arrays, Access=handle slot and generation, Workspace=fused arrays, Execution=fused free-list operations |
 | PermanentHandles | `DSAExperimentation.Mechanisms.Allocation.Arenas.PermanentHandleArena<System.Int32, DSAExperimentation.Mechanisms.Allocation.SmallestFreeAllocator, DSAExperimentation.Mechanisms.Allocation.Arenas.RetiringGenerations>` | General | Closed | Verified | - | - | PermanentHandleArena | Closed | Identity=retiring generation rule, Storage=slot arrays, Access=handle slot and generation, Workspace=slot arrays and allocator, Execution=slot allocation and release |
+
+### Not built
+
+| Configuration | Role | Rung | Status | Reason |
+| --- | --- | --- | --- | --- |
+| WideGenerations | General | Closed | Excluded | A 64-bit generation widens every slot and handle by four bytes, and the permanent-handle arena already gives exact permanence without it. |
 
 ## GomokuSearchConfigurations
 
@@ -1001,6 +1013,12 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 | ComposedUnbalanced | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search.Composed.ComposedOrderStatisticTree<System.Int32, DSAExperimentation.DataStructures.Capabilities.OrderedSets.NaturalOrderComparer<System.Int32>, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search.Composed.NoBalance, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search.Composed.SubtreeSize<System.Int32>, System.Int32>` | General | Closed | Verified | - | - | ComposedOrderStatisticTree | StaticallyComposed | Topology=binary search tree, ChildOrder=in-order key order, Storage=linked tree nodes, Balance=no balance, Access=node navigation, Algebra=natural-order comparer, Augmentation=subtree size |
 | LeftLeaningRedBlack | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search.OrderStatisticLeftLeaningRedBlackTree<System.Int32>` | Dedicated | FullySpecialized | Verified | - | - | OrderStatisticLeftLeaningRedBlackTree | FullySpecialized | Topology=binary search tree, ChildOrder=in-order key order, Storage=linked tree nodes, Balance=red-black colour balance, Access=node navigation, Algebra=runtime comparer, Augmentation=subtree size |
 
+### Not built
+
+| Configuration | Role | Rung | Status | Reason |
+| --- | --- | --- | --- | --- |
+| ComposedSizeAndSum | General | Closed | Possible | A summary pairing the subtree size with a sum would count as `SubtreeSize` does, but no consumer asks for the sum. |
+
 ## OrderedSetConfigurations
 
 | Level | Coverage |
@@ -1031,6 +1049,14 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 | ComposedAvlSized | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search.Composed.ComposedSearchTree<System.Int32, DSAExperimentation.DataStructures.Capabilities.OrderedSets.NaturalOrderComparer<System.Int32>, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search.Composed.HeightBalance, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search.Composed.SubtreeSize<System.Int32>, System.Int32>` | General | Closed | Verified | - | - | ComposedSearchTree | StaticallyComposed | Topology=binary search tree, ChildOrder=in-order key order, Storage=linked tree nodes, Balance=height balance, Access=node navigation, Algebra=natural-order comparer, Augmentation=subtree size |
 | ComposedTreap | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search.Composed.ComposedSearchTree<System.Int32, DSAExperimentation.DataStructures.Capabilities.OrderedSets.RuntimeComparer<System.Int32>, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search.Composed.PriorityBalance, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search.Composed.NoAugmentation<System.Int32>, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search.Composed.EmptySummary>` | General | Closed | Verified | - | - | ComposedSearchTree | StaticallyComposed | Topology=binary search tree, ChildOrder=in-order key order, Storage=linked tree nodes, Balance=priority balance, Access=node navigation, Algebra=runtime comparer, Augmentation=none |
 | ComposedTreapSized | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search.Composed.ComposedSearchTree<System.Int32, DSAExperimentation.DataStructures.Capabilities.OrderedSets.NaturalOrderComparer<System.Int32>, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search.Composed.PriorityBalance, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search.Composed.SubtreeSize<System.Int32>, System.Int32>` | General | Closed | Verified | - | - | ComposedSearchTree | StaticallyComposed | Topology=binary search tree, ChildOrder=in-order key order, Storage=linked tree nodes, Balance=priority balance, Access=node navigation, Algebra=natural-order comparer, Augmentation=subtree size |
+
+### Not built
+
+| Configuration | Role | Rung | Status | Reason |
+| --- | --- | --- | --- | --- |
+| ComposedIntervalTree | General | Closed | Excluded | Duplicate starts and a payload per interval make it no ordered set, and `IIntervalOverlaps` already holds it. |
+| ComposedRedBlackTree | General | Closed | Excluded | The left-leaning tree deletes top-down, but the composed tree repairs only on the way up, so a red-black policy could insert and not delete. |
+| ComposedWeightBalancedTree | General | Closed | Excluded | Its balance reads the size summary, which couples the balance and augmentation dimensions, and nothing asks for it. |
 
 ## ParetoFrontierConfigurations
 

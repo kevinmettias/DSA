@@ -3073,7 +3073,9 @@ status and, when Measured, its run, standing and metric (execution time, allocat
 working set kept distinct, §21.14) into `relationships.tsv`, the `export` command writes the same connected model as
 `DSAExperimentation.Learning/Generated/knowledge-model.json`, and generates the per-family coverage table at
 `DSAExperimentation.Learning/Generated/Coverage/README.md` from the declarations, while the table above remains
-the overview of the levels. The configurations of the classes runs 30 to 36 reproduced under §21.5 declare `Measured`,
+the overview of the levels. A configuration a family names but has not built - possible, compatible or excluded - is
+declared with its reason by `UnbuiltConfigurationAttribute` on the family's class, exported beside the built ones and
+counted apart from them. The configurations of the classes runs 30 to 36 reproduced under §21.5 declare `Measured`,
 naming the run, `Established` standing and the execution-time and allocated-bytes metrics (§21.14): the 96 that a law
 suite also verifies carry no `Reason`, and the benchmark-only configurations those classes run - the meld strategies,
 the bounded allocator in the smallest-free family and the sliding window in the rate-limit policy family - carry the

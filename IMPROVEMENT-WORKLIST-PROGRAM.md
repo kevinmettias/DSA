@@ -137,11 +137,9 @@ second and third are written out by hand, once per consumer:
   - Done when: the generated table agrees with the declarations, and a configuration whose status
     claims "measured" names the run that measured it and whether that run is exploratory or established
     under §21.5 (§21.14's table; §21.16 to §21.18 record what runs 30 to 32 established).
-  - Open (found 2026-12-23): P5.1 left it to this item how a family declares a configuration it has not built. That was
-    not done. `ConfigurationStatus` has `Possible`, `Compatible` and `Excluded`, but `[Configuration]` sits on a factory
-    method, which an unbuilt configuration does not have, so no family can use them and the coverage table shows built
-    configurations only. An attribute on the family's class naming the configuration, its status and the reason would
-    close it.
+  - Completed 2026-12-23 (`c1e894a68`): P5.1 left it to this item how a family declares a configuration it has not built.
+    `UnbuiltConfigurationAttribute` on the family's class names it with its status and reason, and the index and the
+    coverage page show it. The six this ledger already recorded are declared.
 
 - **P5.5 The registration law for the library — BUILT 2026-12-18.**
   - Built: `RegistrationLawTests` builds a fixture family, its suite and its marked law and benchmark holders from

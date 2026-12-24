@@ -3686,6 +3686,15 @@ values unless that measures slower than making and unmaking moves. The foundatio
   `ConfigurationAttribute` gains `MeasuredRun` and `MeasuredStanding`; no configuration currently claims
   Measured, and the declaration tests hold the rule that a Measured claim names both. The overview table in
   §21.15 remains the explanation of the levels; the generated per-family page is the per-family export.
+- **Configurations not built, declared with their reasons (phase 5's P5.4, completed 2026-12-23).**
+  `UnbuiltConfigurationAttribute` sits on a family's class, since a configuration not built has no factory method, and
+  gives its name, rung, role, status (possible, compatible or excluded) and reason. `DeclaredFamily.Unbuilt` reads it;
+  the index writes its status, rung and role, and a `configuration unbuilt reason` row; the coverage page lists it in a
+  table of its own, outside every count of built configurations. The generators read only factory methods, so it gets
+  no law configuration and no arm. Six are declared, each already recorded in the worklist: the arena's 64-bit
+  generation, and the red-black, weight-balanced and interval forms of the composed search tree, all excluded; and the
+  composed order-statistic tree's size-and-sum summary and the cursor sequence over any random-access store, both
+  possible. None is compatible today.
 - **The registration law proved on a fixture configuration (phase 5's P5.5).** `RegistrationLawTests` compiles
   `ExperimentsProbeConstants`' fixture family twice against the same suite, marked law holder and marked benchmark
   holder, once as declared and once with one more `[Configuration]` factory in the family's declaration class alone.

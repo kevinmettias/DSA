@@ -2618,6 +2618,20 @@
       "source": "declaration: implemented interface"
     },
     {
+      "from": "DSAExperimentation.Algorithms.Graphs.ShortestPaths.BreadthFirstPath",
+      "kind": "requires",
+      "to": "DSAExperimentation.DataStructures.Graphs.IChildren\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Algorithms.Graphs.ShortestPaths.BreadthFirstPath",
+      "kind": "requires",
+      "to": "DSAExperimentation.DataStructures.Graphs.ISuccessors\u00602",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
       "from": "DSAExperimentation.Algorithms.Graphs.ShortestPaths.ChebyshevHeuristic",
       "kind": "implements",
       "to": "DSAExperimentation.Algorithms.Graphs.ShortestPaths.IPathHeuristic\u00602",
@@ -34580,6 +34594,13 @@
       "source": "declaration: generic constraint"
     },
     {
+      "from": "DSAExperimentation.Domain.Science.Chemistry.SynthesisPlanning\u002BRewrites",
+      "kind": "implements",
+      "to": "DSAExperimentation.DataStructures.Graphs.ISuccessors\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
       "from": "DSAExperimentation.Domain.Science.Dna.DnaBases",
       "kind": "implements",
       "to": "DSAExperimentation.DataStructures.Associative.Alphabets.IAlphabet",
@@ -37915,6 +37936,34 @@
       "from": "DSAExperimentation.Experiments.Families.Arenas.GenerationalArenaConfigurations.SmallestFreeSlots",
       "kind": "configuration template rung",
       "to": "StaticallyComposed",
+      "evidence": "Declared",
+      "source": "experiment declaration: DSAExperimentation.Experiments.Families.Arenas.GenerationalArenaConfigurations"
+    },
+    {
+      "from": "DSAExperimentation.Experiments.Families.Arenas.GenerationalArenaConfigurations.WideGenerations",
+      "kind": "configuration role",
+      "to": "General",
+      "evidence": "Declared",
+      "source": "experiment declaration: DSAExperimentation.Experiments.Families.Arenas.GenerationalArenaConfigurations"
+    },
+    {
+      "from": "DSAExperimentation.Experiments.Families.Arenas.GenerationalArenaConfigurations.WideGenerations",
+      "kind": "configuration rung",
+      "to": "Closed",
+      "evidence": "Declared",
+      "source": "experiment declaration: DSAExperimentation.Experiments.Families.Arenas.GenerationalArenaConfigurations"
+    },
+    {
+      "from": "DSAExperimentation.Experiments.Families.Arenas.GenerationalArenaConfigurations.WideGenerations",
+      "kind": "configuration status",
+      "to": "Excluded",
+      "evidence": "Declared",
+      "source": "experiment declaration: DSAExperimentation.Experiments.Families.Arenas.GenerationalArenaConfigurations"
+    },
+    {
+      "from": "DSAExperimentation.Experiments.Families.Arenas.GenerationalArenaConfigurations.WideGenerations",
+      "kind": "configuration unbuilt reason",
+      "to": "A 64-bit generation widens every slot and handle by four bytes, and the permanent-handle arena already gives exact permanence without it.",
       "evidence": "Declared",
       "source": "experiment declaration: DSAExperimentation.Experiments.Families.Arenas.GenerationalArenaConfigurations"
     },
@@ -44478,6 +44527,34 @@
       "source": "experiment declaration: DSAExperimentation.Experiments.Families.OrderedSets.OrderStatisticSetConfigurations"
     },
     {
+      "from": "DSAExperimentation.Experiments.Families.OrderedSets.OrderStatisticSetConfigurations.ComposedSizeAndSum",
+      "kind": "configuration role",
+      "to": "General",
+      "evidence": "Declared",
+      "source": "experiment declaration: DSAExperimentation.Experiments.Families.OrderedSets.OrderStatisticSetConfigurations"
+    },
+    {
+      "from": "DSAExperimentation.Experiments.Families.OrderedSets.OrderStatisticSetConfigurations.ComposedSizeAndSum",
+      "kind": "configuration rung",
+      "to": "Closed",
+      "evidence": "Declared",
+      "source": "experiment declaration: DSAExperimentation.Experiments.Families.OrderedSets.OrderStatisticSetConfigurations"
+    },
+    {
+      "from": "DSAExperimentation.Experiments.Families.OrderedSets.OrderStatisticSetConfigurations.ComposedSizeAndSum",
+      "kind": "configuration status",
+      "to": "Possible",
+      "evidence": "Declared",
+      "source": "experiment declaration: DSAExperimentation.Experiments.Families.OrderedSets.OrderStatisticSetConfigurations"
+    },
+    {
+      "from": "DSAExperimentation.Experiments.Families.OrderedSets.OrderStatisticSetConfigurations.ComposedSizeAndSum",
+      "kind": "configuration unbuilt reason",
+      "to": "A summary pairing the subtree size with a sum would count as \u0060SubtreeSize\u0060 does, but no consumer asks for the sum.",
+      "evidence": "Declared",
+      "source": "experiment declaration: DSAExperimentation.Experiments.Families.OrderedSets.OrderStatisticSetConfigurations"
+    },
+    {
       "from": "DSAExperimentation.Experiments.Families.OrderedSets.OrderStatisticSetConfigurations.ComposedTreap",
       "kind": "configuration dimension",
       "to": "Access=node navigation",
@@ -45283,6 +45360,62 @@
       "source": "experiment declaration: DSAExperimentation.Experiments.Families.OrderedSets.OrderedSetConfigurations"
     },
     {
+      "from": "DSAExperimentation.Experiments.Families.OrderedSets.OrderedSetConfigurations.ComposedIntervalTree",
+      "kind": "configuration role",
+      "to": "General",
+      "evidence": "Declared",
+      "source": "experiment declaration: DSAExperimentation.Experiments.Families.OrderedSets.OrderedSetConfigurations"
+    },
+    {
+      "from": "DSAExperimentation.Experiments.Families.OrderedSets.OrderedSetConfigurations.ComposedIntervalTree",
+      "kind": "configuration rung",
+      "to": "Closed",
+      "evidence": "Declared",
+      "source": "experiment declaration: DSAExperimentation.Experiments.Families.OrderedSets.OrderedSetConfigurations"
+    },
+    {
+      "from": "DSAExperimentation.Experiments.Families.OrderedSets.OrderedSetConfigurations.ComposedIntervalTree",
+      "kind": "configuration status",
+      "to": "Excluded",
+      "evidence": "Declared",
+      "source": "experiment declaration: DSAExperimentation.Experiments.Families.OrderedSets.OrderedSetConfigurations"
+    },
+    {
+      "from": "DSAExperimentation.Experiments.Families.OrderedSets.OrderedSetConfigurations.ComposedIntervalTree",
+      "kind": "configuration unbuilt reason",
+      "to": "Duplicate starts and a payload per interval make it no ordered set, and \u0060IIntervalOverlaps\u0060 already holds it.",
+      "evidence": "Declared",
+      "source": "experiment declaration: DSAExperimentation.Experiments.Families.OrderedSets.OrderedSetConfigurations"
+    },
+    {
+      "from": "DSAExperimentation.Experiments.Families.OrderedSets.OrderedSetConfigurations.ComposedRedBlackTree",
+      "kind": "configuration role",
+      "to": "General",
+      "evidence": "Declared",
+      "source": "experiment declaration: DSAExperimentation.Experiments.Families.OrderedSets.OrderedSetConfigurations"
+    },
+    {
+      "from": "DSAExperimentation.Experiments.Families.OrderedSets.OrderedSetConfigurations.ComposedRedBlackTree",
+      "kind": "configuration rung",
+      "to": "Closed",
+      "evidence": "Declared",
+      "source": "experiment declaration: DSAExperimentation.Experiments.Families.OrderedSets.OrderedSetConfigurations"
+    },
+    {
+      "from": "DSAExperimentation.Experiments.Families.OrderedSets.OrderedSetConfigurations.ComposedRedBlackTree",
+      "kind": "configuration status",
+      "to": "Excluded",
+      "evidence": "Declared",
+      "source": "experiment declaration: DSAExperimentation.Experiments.Families.OrderedSets.OrderedSetConfigurations"
+    },
+    {
+      "from": "DSAExperimentation.Experiments.Families.OrderedSets.OrderedSetConfigurations.ComposedRedBlackTree",
+      "kind": "configuration unbuilt reason",
+      "to": "The left-leaning tree deletes top-down, but the composed tree repairs only on the way up, so a red-black policy could insert and not delete.",
+      "evidence": "Declared",
+      "source": "experiment declaration: DSAExperimentation.Experiments.Families.OrderedSets.OrderedSetConfigurations"
+    },
+    {
       "from": "DSAExperimentation.Experiments.Families.OrderedSets.OrderedSetConfigurations.ComposedTreap",
       "kind": "configuration dimension",
       "to": "Access=node navigation",
@@ -45615,6 +45748,34 @@
       "from": "DSAExperimentation.Experiments.Families.OrderedSets.OrderedSetConfigurations.ComposedUnbalancedTree",
       "kind": "configuration template rung",
       "to": "StaticallyComposed",
+      "evidence": "Declared",
+      "source": "experiment declaration: DSAExperimentation.Experiments.Families.OrderedSets.OrderedSetConfigurations"
+    },
+    {
+      "from": "DSAExperimentation.Experiments.Families.OrderedSets.OrderedSetConfigurations.ComposedWeightBalancedTree",
+      "kind": "configuration role",
+      "to": "General",
+      "evidence": "Declared",
+      "source": "experiment declaration: DSAExperimentation.Experiments.Families.OrderedSets.OrderedSetConfigurations"
+    },
+    {
+      "from": "DSAExperimentation.Experiments.Families.OrderedSets.OrderedSetConfigurations.ComposedWeightBalancedTree",
+      "kind": "configuration rung",
+      "to": "Closed",
+      "evidence": "Declared",
+      "source": "experiment declaration: DSAExperimentation.Experiments.Families.OrderedSets.OrderedSetConfigurations"
+    },
+    {
+      "from": "DSAExperimentation.Experiments.Families.OrderedSets.OrderedSetConfigurations.ComposedWeightBalancedTree",
+      "kind": "configuration status",
+      "to": "Excluded",
+      "evidence": "Declared",
+      "source": "experiment declaration: DSAExperimentation.Experiments.Families.OrderedSets.OrderedSetConfigurations"
+    },
+    {
+      "from": "DSAExperimentation.Experiments.Families.OrderedSets.OrderedSetConfigurations.ComposedWeightBalancedTree",
+      "kind": "configuration unbuilt reason",
+      "to": "Its balance reads the size summary, which couples the balance and augmentation dimensions, and nothing asks for it.",
       "evidence": "Declared",
       "source": "experiment declaration: DSAExperimentation.Experiments.Families.OrderedSets.OrderedSetConfigurations"
     },
@@ -60308,6 +60469,34 @@
       "from": "DSAExperimentation.Experiments.Families.Sequences.CursorSequenceConfigurations.Indexed",
       "kind": "configuration template rung",
       "to": "Closed",
+      "evidence": "Declared",
+      "source": "experiment declaration: DSAExperimentation.Experiments.Families.Sequences.CursorSequenceConfigurations"
+    },
+    {
+      "from": "DSAExperimentation.Experiments.Families.Sequences.CursorSequenceConfigurations.OverRandomAccessStore",
+      "kind": "configuration role",
+      "to": "General",
+      "evidence": "Declared",
+      "source": "experiment declaration: DSAExperimentation.Experiments.Families.Sequences.CursorSequenceConfigurations"
+    },
+    {
+      "from": "DSAExperimentation.Experiments.Families.Sequences.CursorSequenceConfigurations.OverRandomAccessStore",
+      "kind": "configuration rung",
+      "to": "Closed",
+      "evidence": "Declared",
+      "source": "experiment declaration: DSAExperimentation.Experiments.Families.Sequences.CursorSequenceConfigurations"
+    },
+    {
+      "from": "DSAExperimentation.Experiments.Families.Sequences.CursorSequenceConfigurations.OverRandomAccessStore",
+      "kind": "configuration status",
+      "to": "Possible",
+      "evidence": "Declared",
+      "source": "experiment declaration: DSAExperimentation.Experiments.Families.Sequences.CursorSequenceConfigurations"
+    },
+    {
+      "from": "DSAExperimentation.Experiments.Families.Sequences.CursorSequenceConfigurations.OverRandomAccessStore",
+      "kind": "configuration unbuilt reason",
+      "to": "A form over any growable random-access sequence would vary the storage alone, and no measurement shows that the storage matters here.",
       "evidence": "Declared",
       "source": "experiment declaration: DSAExperimentation.Experiments.Families.Sequences.CursorSequenceConfigurations"
     },

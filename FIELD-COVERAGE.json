@@ -659,8 +659,8 @@
     },
     {
       "source": "Mathematical chemistry — natural structures as compositions, extensions and specializations of advanced algebra",
-      "status": "implemented",
-      "notes": "All mathematical-chemistry requirements are covered or context: point/space symmetry, shell representation degeneracy, Hückel orbitals/aromaticity, Slater antisymmetry, Hückel Hamiltonian, reaction boundaries, operadic/LCAO/selection/cycle-index/mass-action-Groebner compositions, SALC, diffraction, matching/permanent, Hess, chirality, convexity/phase rule and synthesis planning.",
+      "status": "partial",
+      "notes": "Derived from WORKLIST-REQUIREMENTS.json: 23 requirements — 19 covered, 1 witnessed, 0 partial, 0 deferred, 3 context, 1 open. Open: topological chirality beyond the linking number of a directed two-ring catenane.",
       "evidence": [
         "DSAExperimentation/Domain/Science/Chemistry/ChemistryModels.cs"
       ],

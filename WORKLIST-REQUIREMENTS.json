@@ -5630,7 +5630,7 @@
           "id": "r3a",
           "sourceText": "Specializations: a molecular point group is a finite subgroup of O(3) and a crystallographic space group is a crystallographic group — a group with an abelian translation subgroup of finite index — so molecular and crystal symmetry are specializations of group theory",
           "status": "covered",
-          "notes": "Finite O(3) cyclic point-group rotations and p4 crystallographic group Z_n² ⋊ C4 implemented and tested.",
+          "notes": "Finite subgroups of O(3) checked by orthogonality and closure, with the cyclic rotations as the example, and the p4 crystallographic group Z_n² ⋊ C4 checked as a short exact sequence.",
           "evidence": [
             "DSAExperimentation/Domain/Science/Chemistry/MathematicalChemistry.cs"
           ],
@@ -5869,8 +5869,8 @@
         {
           "id": "r7e",
           "sourceText": "chirality is an orientation fact — a molecule is chiral iff its point group contains no improper rotation — and topological chirality (Möbius molecules, knots, catenanes) is knot theory",
-          "status": "covered",
-          "notes": "Improper-rotation chirality and topological linking criteria implemented and tested.",
+          "status": "witnessed",
+          "notes": "The improper-rotation law is stated, and a nonzero linking number is read as showing chirality only for a two-ring catenane whose rings are both directed. Knots, Moebius molecules and catenanes that need a finer invariant are deferred.",
           "evidence": [
             "DSAExperimentation/Domain/Science/Chemistry/MathematicalChemistry.cs"
           ],

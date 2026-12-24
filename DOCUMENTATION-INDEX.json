@@ -851,55 +851,55 @@
         },
         {
           "text": "21.16 What reproduction says (run 30, 2026-12-10)",
-          "line": 3084,
+          "line": 3086,
           "anchor": "2116-what-reproduction-says-run-30-2026-12-10",
           "section": "21.16"
         },
         {
           "text": "21.17 What the rungs and the use-only twins say (run 31, 2026-12-10)",
-          "line": 3088,
+          "line": 3090,
           "anchor": "2117-what-the-rungs-and-the-use-only-twins-say-run-31-2026-12-10",
           "section": "21.17"
         },
         {
           "text": "21.18 What the border twins say (run 32, 2026-12-10)",
-          "line": 3092,
+          "line": 3094,
           "anchor": "2118-what-the-border-twins-say-run-32-2026-12-10",
           "section": "21.18"
         },
         {
           "text": "21.19 What the structures hold (retained size, 2026-12-10)",
-          "line": 3096,
+          "line": 3098,
           "anchor": "2119-what-the-structures-hold-retained-size-2026-12-10",
           "section": "21.19"
         },
         {
           "text": "21.20 Where a bound lives, and the open rows read again (runs 33 and 34, 2026-12-10)",
-          "line": 3100,
+          "line": 3102,
           "anchor": "2120-where-a-bound-lives-and-the-open-rows-read-again-runs-33-and-34-2026-12-10",
           "section": "21.20"
         },
         {
           "text": "21.21 The window over stacks, and what one call reaches (run 35 and the first peak readings, 2026-12-14)",
-          "line": 3104,
+          "line": 3106,
           "anchor": "2121-the-window-over-stacks-and-what-one-call-reaches-run-35-and-the-first-peak-readings-2026-12-14",
           "section": "21.21"
         },
         {
           "text": "21.22 The open rows in a third session (run 36, 2026-12-15)",
-          "line": 3108,
+          "line": 3110,
           "anchor": "2122-the-open-rows-in-a-third-session-run-36-2026-12-15",
           "section": "21.22"
         },
         {
           "text": "21.23 Generated-code inspection of the right-to-left readings and the representation matrix (2026-12-19)",
-          "line": 3112,
+          "line": 3114,
           "anchor": "2123-generated-code-inspection-of-the-right-to-left-readings-and-the-representation-matrix-2026-12-19",
           "section": "21.23"
         },
         {
           "text": "21.24 Generated-code inspection of the right-to-left construction arms, the window storages and the composed caches (2026-12-19)",
-          "line": 3116,
+          "line": 3118,
           "anchor": "2124-generated-code-inspection-of-the-right-to-left-construction-arms-the-window-storages-and-the-composed-caches-2026-12-19",
           "section": "21.24"
         }
@@ -1129,7 +1129,7 @@
         },
         {
           "text": "17.13 Enrollment history",
-          "line": 3871,
+          "line": 3880,
           "anchor": "1713-enrollment-history",
           "section": "17.13"
         }
@@ -1693,151 +1693,151 @@
         },
         {
           "text": "Nomos tooling issues, for Nomos\u0027s own track (recorded 2026-12-08)",
-          "line": 591,
+          "line": 596,
           "anchor": "nomos-tooling-issues-for-nomoss-own-track-recorded-2026-12-08",
           "section": null
         },
         {
           "text": "L12 continuous operation (owner, 2026-12-03)",
-          "line": 1195,
+          "line": 1200,
           "anchor": "l12-continuous-operation-owner-2026-12-03",
           "section": null
         },
         {
           "text": "L12 owner queue",
-          "line": 1226,
+          "line": 1231,
           "anchor": "l12-owner-queue",
           "section": null
         },
         {
           "text": "L12 recorded objectives (not yet specified or authorized)",
-          "line": 1787,
+          "line": 1792,
           "anchor": "l12-recorded-objectives-not-yet-specified-or-authorized",
           "section": null
         },
         {
           "text": "Testing",
-          "line": 2502,
+          "line": 2507,
           "anchor": "testing",
           "section": null
         },
         {
           "text": "The solution-tier waiver hid real gaps \u2014 FIXED",
-          "line": 2504,
+          "line": 2509,
           "anchor": "the-solution-tier-waiver-hid-real-gaps--fixed",
           "section": null
         },
         {
           "text": "P2 was half a rename job \u2014 DONE",
-          "line": 2537,
+          "line": 2542,
           "anchor": "p2-was-half-a-rename-job--done",
           "section": null
         },
         {
           "text": "The two test projects \u2014 DONE (\u0060b1939cc8\u0060)",
-          "line": 2546,
+          "line": 2551,
           "anchor": "the-two-test-projects--done-b1939cc8",
           "section": null
         },
         {
           "text": "Answer equality \u2014 DONE",
-          "line": 2551,
+          "line": 2556,
           "anchor": "answer-equality--done",
           "section": null
         },
         {
           "text": "List/tree builder copies \u2014 DONE",
-          "line": 2560,
+          "line": 2565,
           "anchor": "listtree-builder-copies--done",
           "section": null
         },
         {
           "text": "Redundant agreement theories \u2014 DONE (\u00605fdbd84c\u0060)",
-          "line": 2573,
+          "line": 2578,
           "anchor": "redundant-agreement-theories--done-5fdbd84c",
           "section": null
         },
         {
           "text": "Architecture tests \u2014 DONE (\u0060cd71ef9e\u0060)",
-          "line": 2578,
+          "line": 2583,
           "anchor": "architecture-tests--done-cd71ef9e",
           "section": null
         },
         {
           "text": "Benchmarking",
-          "line": 2588,
+          "line": 2593,
           "anchor": "benchmarking",
           "section": null
         },
         {
           "text": "Arms return the full answer \u2014 DONE",
-          "line": 2590,
+          "line": 2595,
           "anchor": "arms-return-the-full-answer--done",
           "section": null
         },
         {
           "text": "Measured code is tested code \u2014 DONE",
-          "line": 2623,
+          "line": 2628,
           "anchor": "measured-code-is-tested-code--done",
           "section": null
         },
         {
           "text": "Sizes that can show scaling \u2014 DONE where the problem leaves room",
-          "line": 2630,
+          "line": 2635,
           "anchor": "sizes-that-can-show-scaling--done-where-the-problem-leaves-room",
           "section": null
         },
         {
           "text": "Tiny examples and timed rebuilds \u2014 DONE",
-          "line": 2685,
+          "line": 2690,
           "anchor": "tiny-examples-and-timed-rebuilds--done",
           "section": null
         },
         {
           "text": "Every benchmark inside LeetCode\u0027s constraints \u2014 DONE",
-          "line": 2707,
+          "line": 2712,
           "anchor": "every-benchmark-inside-leetcodes-constraints--done",
           "section": null
         },
         {
           "text": "Shared generators \u2014 DONE",
-          "line": 2740,
+          "line": 2745,
           "anchor": "shared-generators--done",
           "section": null
         },
         {
           "text": "Registry harness \u2014 RETIRED (\u0060527a541d\u0060), resolving P1",
-          "line": 2749,
+          "line": 2754,
           "anchor": "registry-harness--retired-527a541d-resolving-p1",
           "section": null
         },
         {
           "text": "Categories \u2014 DONE (\u006067f48363\u0060)",
-          "line": 2755,
+          "line": 2760,
           "anchor": "categories--done-67f48363",
           "section": null
         },
         {
           "text": "Per-class boilerplate \u2014 DONE (\u0060da0c03f5\u0060)",
-          "line": 2760,
+          "line": 2765,
           "anchor": "per-class-boilerplate--done-da0c03f5",
           "section": null
         },
         {
           "text": "Found along the way",
-          "line": 2767,
+          "line": 2772,
           "anchor": "found-along-the-way",
           "section": null
         },
         {
           "text": "Earlier items",
-          "line": 2917,
+          "line": 2922,
           "anchor": "earlier-items",
           "section": null
         },
         {
           "text": "What is healthy",
-          "line": 2956,
+          "line": 2961,
           "anchor": "what-is-healthy",
           "section": null
         }
@@ -1856,49 +1856,49 @@
         },
         {
           "text": "L12 owner decisions of 2026-12-06: work items",
-          "line": 284,
+          "line": 282,
           "anchor": "l12-owner-decisions-of-2026-12-06-work-items",
           "section": null
         },
         {
           "text": "L12 arity research specification (written 2026-12-06 for the owner\u0027s review; not authorized)",
-          "line": 506,
+          "line": 504,
           "anchor": "l12-arity-research-specification-written-2026-12-06-for-the-owners-review-not-authorized",
           "section": null
         },
         {
           "text": "Program B continued: the owner\u0027s decisions after the review of cc92615f (2026-12-07)",
-          "line": 1689,
+          "line": 1687,
           "anchor": "program-b-continued-the-owners-decisions-after-the-review-of-cc92615f-2026-12-07",
           "section": null
         },
         {
           "text": "Program S: strategy surfaces and the specialization frontier (owner, 2026-12-08)",
-          "line": 1894,
+          "line": 1892,
           "anchor": "program-s-strategy-surfaces-and-the-specialization-frontier-owner-2026-12-08",
           "section": null
         },
         {
           "text": "Program T: sequences as rooted functional graphs (2026-12-21)",
-          "line": 2658,
+          "line": 2656,
           "anchor": "program-t-sequences-as-rooted-functional-graphs-2026-12-21",
           "section": null
         },
         {
           "text": "Program U: the algebraic and categorical lattice (2026-12-22)",
-          "line": 2759,
+          "line": 2757,
           "anchor": "program-u-the-algebraic-and-categorical-lattice-2026-12-22",
           "section": null
         },
         {
           "text": "Program V: the layout\u0027s real primitives \u2014 contract, witness, interpretation, computation (2026-12-22)",
-          "line": 3608,
+          "line": 3606,
           "anchor": "program-v-the-layouts-real-primitives--contract-witness-interpretation-computation-2026-12-22",
           "section": null
         },
         {
           "text": "Program W: the unentered algorithm families \u2014 flow and matching, probabilistic structures, persistence, approximation, online (2026-12-22)",
-          "line": 4023,
+          "line": 4021,
           "anchor": "program-w-the-unentered-algorithm-families--flow-and-matching-probabilistic-structures-persistence-approximation-online-2026-12-22",
           "section": null
         }
@@ -3306,758 +3306,782 @@
           "section": null
         },
         {
-          "text": "DagSuccessorContractsConfigurations",
+          "text": "Not built",
           "line": 360,
+          "anchor": "not-built",
+          "section": null
+        },
+        {
+          "text": "DagSuccessorContractsConfigurations",
+          "line": 366,
           "anchor": "dagsuccessorcontractsconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 372,
+          "line": 378,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "DeadlineQueueConfigurations",
-          "line": 380,
+          "line": 386,
           "anchor": "deadlinequeueconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 392,
+          "line": 398,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "DecreaseKeyFrontierConfigurations",
-          "line": 404,
+          "line": 410,
           "anchor": "decreasekeyfrontierconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 416,
+          "line": 422,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "DequeConfigurations",
-          "line": 426,
+          "line": 432,
           "anchor": "dequeconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 438,
+          "line": 444,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "DisjointSetsConfigurations",
-          "line": 451,
+          "line": 457,
           "anchor": "disjointsetsconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 463,
+          "line": 469,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "ExpiringSetConfigurations",
-          "line": 478,
+          "line": 484,
           "anchor": "expiringsetconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 490,
+          "line": 496,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "FoldTierConfigurations",
-          "line": 504,
+          "line": 510,
           "anchor": "foldtierconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 516,
+          "line": 522,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "GenerationalArenaConfigurations",
-          "line": 524,
+          "line": 530,
           "anchor": "generationalarenaconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 536,
+          "line": 542,
           "anchor": "configurations",
           "section": null
         },
         {
+          "text": "Not built",
+          "line": 555,
+          "anchor": "not-built",
+          "section": null
+        },
+        {
           "text": "GomokuSearchConfigurations",
-          "line": 549,
+          "line": 561,
           "anchor": "gomokusearchconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 561,
+          "line": 573,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "GridShortestPathConfigurations",
-          "line": 568,
+          "line": 580,
           "anchor": "gridshortestpathconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 580,
+          "line": 592,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "HammingMutationSearchConfigurations",
-          "line": 587,
+          "line": 599,
           "anchor": "hammingmutationsearchconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 599,
+          "line": 611,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "HammingValueDistanceConfigurations",
-          "line": 606,
+          "line": 618,
           "anchor": "hammingvaluedistanceconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 618,
+          "line": 630,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "HeapSiftConfigurations",
-          "line": 625,
+          "line": 637,
           "anchor": "heapsiftconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 637,
+          "line": 649,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "IndexedPriorityQueueConfigurations",
-          "line": 648,
+          "line": 660,
           "anchor": "indexedpriorityqueueconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 660,
+          "line": 672,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "IntervalOverlapConfigurations",
-          "line": 673,
+          "line": 685,
           "anchor": "intervaloverlapconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 685,
+          "line": 697,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "KeyedDisjointSetsConfigurations",
-          "line": 698,
+          "line": 710,
           "anchor": "keyeddisjointsetsconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 710,
+          "line": 722,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "KruskalPartitionConfigurations",
-          "line": 725,
+          "line": 737,
           "anchor": "kruskalpartitionconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 737,
+          "line": 749,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "LabeledTransitionTreeConfigurations",
-          "line": 748,
+          "line": 760,
           "anchor": "labeledtransitiontreeconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 760,
+          "line": 772,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "LfuCacheConfigurations",
-          "line": 767,
+          "line": 779,
           "anchor": "lfucacheconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 779,
+          "line": 791,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "LowestCommonAncestorConfigurations",
-          "line": 789,
+          "line": 801,
           "anchor": "lowestcommonancestorconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 801,
+          "line": 813,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "LruCacheConfigurations",
-          "line": 812,
+          "line": 824,
           "anchor": "lrucacheconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 824,
+          "line": 836,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "MaxXorSetConfigurations",
-          "line": 835,
+          "line": 847,
           "anchor": "maxxorsetconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 847,
+          "line": 859,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "MeldImplementationConfigurations",
-          "line": 856,
+          "line": 868,
           "anchor": "meldimplementationconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 868,
+          "line": 880,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "MeldablePriorityQueueConfigurations",
-          "line": 881,
+          "line": 893,
           "anchor": "meldablepriorityqueueconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 893,
+          "line": 905,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "MergeSortSequenceConfigurations",
-          "line": 914,
+          "line": 926,
           "anchor": "mergesortsequenceconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 926,
+          "line": 938,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "MultiPatternMatcherConfigurations",
-          "line": 936,
+          "line": 948,
           "anchor": "multipatternmatcherconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 948,
+          "line": 960,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "MutableSequenceConfigurations",
-          "line": 959,
+          "line": 971,
           "anchor": "mutablesequenceconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 971,
+          "line": 983,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "OrderStatisticSetConfigurations",
-          "line": 980,
+          "line": 992,
           "anchor": "orderstatisticsetconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 992,
+          "line": 1004,
           "anchor": "configurations",
           "section": null
         },
         {
+          "text": "Not built",
+          "line": 1016,
+          "anchor": "not-built",
+          "section": null
+        },
+        {
           "text": "OrderedSetConfigurations",
-          "line": 1004,
+          "line": 1022,
           "anchor": "orderedsetconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 1016,
+          "line": 1034,
           "anchor": "configurations",
           "section": null
         },
         {
+          "text": "Not built",
+          "line": 1053,
+          "anchor": "not-built",
+          "section": null
+        },
+        {
           "text": "ParetoFrontierConfigurations",
-          "line": 1035,
+          "line": 1061,
           "anchor": "paretofrontierconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 1047,
+          "line": 1073,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "PointAddRangeQueryConfigurations",
-          "line": 1054,
+          "line": 1080,
           "anchor": "pointaddrangequeryconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 1066,
+          "line": 1092,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "PointAddRectangleQueryConfigurations",
-          "line": 1078,
+          "line": 1104,
           "anchor": "pointaddrectanglequeryconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 1090,
+          "line": 1116,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "PointRectangleCountsConfigurations",
-          "line": 1102,
+          "line": 1128,
           "anchor": "pointrectanglecountsconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 1114,
+          "line": 1140,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "PredecessorsConfigurations",
-          "line": 1127,
+          "line": 1153,
           "anchor": "predecessorsconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 1139,
+          "line": 1165,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "PrefixAccumulationConfigurations",
-          "line": 1148,
+          "line": 1174,
           "anchor": "prefixaccumulationconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 1160,
+          "line": 1186,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "PrefixMapConfigurations",
-          "line": 1169,
+          "line": 1195,
           "anchor": "prefixmapconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 1181,
+          "line": 1207,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "PriorityQueueConfigurations",
-          "line": 1193,
+          "line": 1219,
           "anchor": "priorityqueueconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 1205,
+          "line": 1231,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "PropertyMapConfigurations",
-          "line": 1235,
+          "line": 1261,
           "anchor": "propertymapconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 1247,
+          "line": 1273,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "QueueConfigurations",
-          "line": 1258,
+          "line": 1284,
           "anchor": "queueconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 1270,
+          "line": 1296,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "RangeAddRangeQueryConfigurations",
-          "line": 1286,
+          "line": 1312,
           "anchor": "rangeaddrangequeryconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 1298,
+          "line": 1324,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "RateLimitPolicyConfigurations",
-          "line": 1310,
+          "line": 1336,
           "anchor": "ratelimitpolicyconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 1322,
+          "line": 1348,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "RectangleQueryConfigurations",
-          "line": 1330,
+          "line": 1356,
           "anchor": "rectanglequeryconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 1342,
+          "line": 1368,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "ReduceOrderConfigurations",
-          "line": 1357,
+          "line": 1383,
           "anchor": "reduceorderconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 1369,
+          "line": 1395,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "RetrogradeAnalysisConfigurations",
-          "line": 1376,
+          "line": 1402,
           "anchor": "retrogradeanalysisconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 1388,
+          "line": 1414,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "RightToLeftBinaryTreeConstructionConfigurations",
-          "line": 1395,
+          "line": 1421,
           "anchor": "righttoleftbinarytreeconstructionconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 1407,
+          "line": 1433,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "RightToLeftBinaryTreeContractsConfigurations",
-          "line": 1418,
+          "line": 1444,
           "anchor": "righttoleftbinarytreecontractsconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 1430,
+          "line": 1456,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "RightToLeftBinaryTreeReadingsConfigurations",
-          "line": 1441,
+          "line": 1467,
           "anchor": "righttoleftbinarytreereadingsconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 1453,
+          "line": 1479,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "ShortestPathHeuristicConfigurations",
-          "line": 1465,
+          "line": 1491,
           "anchor": "shortestpathheuristicconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 1477,
+          "line": 1503,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "SlidingWindowLimiterConfigurations",
-          "line": 1484,
+          "line": 1510,
           "anchor": "slidingwindowlimiterconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 1496,
+          "line": 1522,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "SmallestFreeAllocatorConfigurations",
-          "line": 1506,
+          "line": 1532,
           "anchor": "smallestfreeallocatorconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 1518,
+          "line": 1544,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "StackConfigurations",
-          "line": 1537,
+          "line": 1563,
           "anchor": "stackconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 1549,
+          "line": 1575,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "StateSpaceWalkConfigurations",
-          "line": 1564,
+          "line": 1590,
           "anchor": "statespacewalkconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 1576,
+          "line": 1602,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "SubstringIndexBenchmarkConfigurations",
-          "line": 1585,
+          "line": 1611,
           "anchor": "substringindexbenchmarkconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 1597,
+          "line": 1623,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "SubstringIndexConfigurations",
-          "line": 1606,
+          "line": 1632,
           "anchor": "substringindexconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 1618,
+          "line": 1644,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "TreeFoldEvaluationConfigurations",
-          "line": 1627,
+          "line": 1653,
           "anchor": "treefoldevaluationconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 1639,
+          "line": 1665,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "TreeSuccessorContractsConfigurations",
-          "line": 1646,
+          "line": 1672,
           "anchor": "treesuccessorcontractsconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 1658,
+          "line": 1684,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "TrieKeyConfigurations",
-          "line": 1674,
+          "line": 1700,
           "anchor": "triekeyconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 1686,
+          "line": 1712,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "UnweightedRepresentationConfigurations",
-          "line": 1697,
+          "line": 1723,
           "anchor": "unweightedrepresentationconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 1709,
+          "line": 1735,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "VisitGuardConfigurations",
-          "line": 1719,
+          "line": 1745,
           "anchor": "visitguardconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 1731,
+          "line": 1757,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "WeightedRepresentationConfigurations",
-          "line": 1738,
+          "line": 1764,
           "anchor": "weightedrepresentationconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 1750,
+          "line": 1776,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "WeightedSuccessorsConfigurations",
-          "line": 1759,
+          "line": 1785,
           "anchor": "weightedsuccessorsconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 1771,
+          "line": 1797,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "WindowAggregateConfigurations",
-          "line": 1778,
+          "line": 1804,
           "anchor": "windowaggregateconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 1790,
+          "line": 1816,
           "anchor": "configurations",
           "section": null
         },
         {
           "text": "XorMultisetConfigurations",
-          "line": 1803,
+          "line": 1829,
           "anchor": "xormultisetconfigurations",
           "section": null
         },
         {
           "text": "Configurations",
-          "line": 1815,
+          "line": 1841,
           "anchor": "configurations",
           "section": null
         }
@@ -5439,7 +5463,7 @@
       "path": "ARCHITECTURE-HISTORY.md",
       "role": "History",
       "text": "17.13 Enrollment history",
-      "line": 3871,
+      "line": 3880,
       "anchor": "1713-enrollment-history"
     },
     {
@@ -5863,7 +5887,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "21.16 What reproduction says (run 30, 2026-12-10)",
-      "line": 3084,
+      "line": 3086,
       "anchor": "2116-what-reproduction-says-run-30-2026-12-10"
     },
     {
@@ -5879,7 +5903,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "21.17 What the rungs and the use-only twins say (run 31, 2026-12-10)",
-      "line": 3088,
+      "line": 3090,
       "anchor": "2117-what-the-rungs-and-the-use-only-twins-say-run-31-2026-12-10"
     },
     {
@@ -5895,7 +5919,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "21.18 What the border twins say (run 32, 2026-12-10)",
-      "line": 3092,
+      "line": 3094,
       "anchor": "2118-what-the-border-twins-say-run-32-2026-12-10"
     },
     {
@@ -5911,7 +5935,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "21.19 What the structures hold (retained size, 2026-12-10)",
-      "line": 3096,
+      "line": 3098,
       "anchor": "2119-what-the-structures-hold-retained-size-2026-12-10"
     },
     {
@@ -5927,7 +5951,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "21.20 Where a bound lives, and the open rows read again (runs 33 and 34, 2026-12-10)",
-      "line": 3100,
+      "line": 3102,
       "anchor": "2120-where-a-bound-lives-and-the-open-rows-read-again-runs-33-and-34-2026-12-10"
     },
     {
@@ -5943,7 +5967,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "21.21 The window over stacks, and what one call reaches (run 35 and the first peak readings, 2026-12-14)",
-      "line": 3104,
+      "line": 3106,
       "anchor": "2121-the-window-over-stacks-and-what-one-call-reaches-run-35-and-the-first-peak-readings-2026-12-14"
     },
     {
@@ -5959,7 +5983,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "21.22 The open rows in a third session (run 36, 2026-12-15)",
-      "line": 3108,
+      "line": 3110,
       "anchor": "2122-the-open-rows-in-a-third-session-run-36-2026-12-15"
     },
     {
@@ -5975,7 +5999,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "21.23 Generated-code inspection of the right-to-left readings and the representation matrix (2026-12-19)",
-      "line": 3112,
+      "line": 3114,
       "anchor": "2123-generated-code-inspection-of-the-right-to-left-readings-and-the-representation-matrix-2026-12-19"
     },
     {
@@ -5991,7 +6015,7 @@
       "path": "ARCHITECTURE.md",
       "role": "Active rules",
       "text": "21.24 Generated-code inspection of the right-to-left construction arms, the window storages and the composed caches (2026-12-19)",
-      "line": 3116,
+      "line": 3118,
       "anchor": "2124-generated-code-inspection-of-the-right-to-left-construction-arms-the-window-storages-and-the-composed-caches-2026-12-19"
     }
   ],
@@ -6258,847 +6282,847 @@
       "id": "X4",
       "label": "Reset the coverage claims that were matched by word (not started, 2026-12-23).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 583
+      "line": 588
     },
     {
       "id": "N1",
       "label": "The C# grammar cannot read current C#, so five DSA files are unread.",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 598
+      "line": 603
     },
     {
       "id": "N2",
       "label": "Parse failure is not coverage failure, and the whole-tree refusal is right.",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 626
+      "line": 631
     },
     {
       "id": "N3",
       "label": "A scoped coverage run gives findings without saying its corpus is partial.",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 630
+      "line": 635
     },
     {
       "id": "N4",
       "label": "A per-file check with one unreadable file in a batch exits 0 with an empty findings array.",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 635
+      "line": 640
     },
     {
       "id": "N5",
       "label": "Constructor names are counted as a shared prefix.",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 640
+      "line": 645
     },
     {
       "id": "N6",
       "label": "Effective accessibility ignores an enclosing private type.",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 644
+      "line": 649
     },
     {
       "id": "N7",
       "label": "A guarded \u0060default!\u0060 in a \u0060Try\u0060 method is not understood.",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 647
+      "line": 652
     },
     {
       "id": "N8",
       "label": "A cursor that is mutable by contract looks like an accidentally mutable value object.",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 651
+      "line": 656
     },
     {
       "id": "N9",
       "label": "A comment inside a constants-only type counts as a member.",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 655
+      "line": 660
     },
     {
       "id": "N10",
-      "label": "\u0060check-dependency-direction\u0060 cannot see intra-assembly namespace layering \u2014 the C# unit is the\n  assembly, not a namespace prefix (requested 2026-12-22).",
+      "label": "\u0060check-dependency-direction\u0060 cannot see intra-assembly namespace layering \u2014 the C# unit is the\r\n  assembly, not a namespace prefix (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 665
+      "line": 670
     },
     {
       "id": "N11",
       "label": "No check ties a C# namespace to its folder path (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 679
+      "line": 684
     },
     {
       "id": "N12",
-      "label": "No check detects a contract answered by more than one shape \u2014 the fact that moves a shape-owned\n  contract into \u0060Capabilities/\u0060 (requested 2026-12-22).",
+      "label": "No check detects a contract answered by more than one shape \u2014 the fact that moves a shape-owned\r\n  contract into \u0060Capabilities/\u0060 (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 686
+      "line": 691
     },
     {
       "id": "N13",
       "label": "No check enforces \u0022a folder is a contract, a subfolder refines it\u0022 (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 697
+      "line": 702
     },
     {
       "id": "N14",
       "label": "No check requires a capability interface to state its law (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 703
+      "line": 708
     },
     {
       "id": "N15",
       "label": "No check requires a value witness to be a struct \u2014 the zero-cost rule (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 717
+      "line": 722
     },
     {
       "id": "N16",
       "label": "No check separates empirical facts from structural properties (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 723
+      "line": 728
     },
     {
       "id": "N17",
       "label": "No check enforces one primary home per subject (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 730
+      "line": 735
     },
     {
       "id": "N18",
       "label": "No check requires a cross-structure re-presentation to be declared (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 735
+      "line": 740
     },
     {
       "id": "N19",
-      "label": "No check forbids a field or subject name as a folder, file or type name (requested 2026-12-22; extended\n  2026-12-23).",
+      "label": "No check forbids a field or subject name as a folder, file or type name (requested 2026-12-22; extended\r\n  2026-12-23).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 741
+      "line": 746
     },
     {
       "id": "N20",
       "label": "No check requires a cost dependency to be stated (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 751
+      "line": 756
     },
     {
       "id": "N21",
       "label": "No check ties a declared strategy-surface dimension to a value-witness contract (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 756
+      "line": 761
     },
     {
       "id": "N22",
       "label": "No check enforces sibling independence \u2014 rule 2 (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 762
+      "line": 767
     },
     {
       "id": "N23",
       "label": "No check enforces contract-implementer co-location \u2014 rule 3 (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 767
+      "line": 772
     },
     {
       "id": "N24",
-      "label": "No check forbids composing a reference-object contract into a generic structure \u2014 the hybrid\u0027s reverse (requested\n  2026-12-22).",
+      "label": "No check forbids composing a reference-object contract into a generic structure \u2014 the hybrid\u0027s reverse (requested\r\n  2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 772
+      "line": 777
     },
     {
       "id": "N25",
       "label": "No check requires a witness to be a value \u2014 functional design (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 777
+      "line": 782
     },
     {
       "id": "N26",
       "label": "No check enforces composition over inheritance (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 782
+      "line": 787
     },
     {
       "id": "N27",
-      "label": "No check requires a value-witness type parameter to be constrained as a struct \u2014 the precise zero-cost rule\n  (requested 2026-12-22).",
+      "label": "No check requires a value-witness type parameter to be constrained as a struct \u2014 the precise zero-cost rule\r\n  (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 788
+      "line": 793
     },
     {
       "id": "N28",
       "label": "No check enforces interface segregation \u2014 one contract, one capability (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 793
+      "line": 798
     },
     {
       "id": "N29",
       "label": "No check requires a contract to state its cost obligation (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 797
+      "line": 802
     },
     {
       "id": "N30",
       "label": "No check requires a contract\u0027s laws to be mutation-tested (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 802
+      "line": 807
     },
     {
       "id": "N31",
       "label": "No check requires effects to be injected (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 829
+      "line": 834
     },
     {
       "id": "N32",
       "label": "No check requires a stateful type to state its invariant (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 833
+      "line": 838
     },
     {
       "id": "N33",
       "label": "No check requires a lifecycle law to be stated (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 837
+      "line": 842
     },
     {
       "id": "N34",
       "label": "No check requires determinism to be declared (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 841
+      "line": 846
     },
     {
       "id": "N35",
       "label": "No check requires an effect to state its law (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 844
+      "line": 849
     },
     {
       "id": "N36",
       "label": "No check requires impurity to be localized (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 847
+      "line": 852
     },
     {
       "id": "N37",
       "label": "No check separates command from query (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 851
+      "line": 856
     },
     {
       "id": "N38",
       "label": "No check requires alternative algorithms to declare their shared contract (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 860
+      "line": 865
     },
     {
       "id": "N39",
       "label": "No check requires alternative representations to declare their shared structure (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 864
+      "line": 869
     },
     {
       "id": "N40",
       "label": "No check requires a model of state, effect or concurrency to be co-fundamental (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 869
+      "line": 874
     },
     {
       "id": "N41",
       "label": "No check requires a specialization to declare its rung (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 877
+      "line": 882
     },
     {
       "id": "N42",
       "label": "No check requires a template to declare its dimensions (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 882
+      "line": 887
     },
     {
       "id": "N43",
       "label": "No check requires a configuration to link to its template (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 888
+      "line": 893
     },
     {
       "id": "N44",
       "label": "No check requires a specialization to be declared (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 893
+      "line": 898
     },
     {
       "id": "N45",
       "label": "No check requires a refinement to add a law (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 899
+      "line": 904
     },
     {
       "id": "N46",
       "label": "No check requires the specialization matrix\u0027s cells to be recorded (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 904
+      "line": 909
     },
     {
       "id": "N47",
       "label": "No check forbids a no-op dimension (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 908
+      "line": 913
     },
     {
       "id": "N48",
       "label": "No check requires an experiment to declare its arms and hypothesis (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 912
+      "line": 917
     },
     {
       "id": "N49",
       "label": "No check requires a strategy surface to expose one dimension (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 917
+      "line": 922
     },
     {
       "id": "N50",
       "label": "No check enforces placement by the minimum required contract (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 923
+      "line": 928
     },
     {
       "id": "N51",
       "label": "No check forbids a witness in the harness (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 929
+      "line": 934
     },
     {
       "id": "N52",
-      "label": "No check detects or declares a derivation \u2014 specialization, generalization, or extension (requested\n  2026-12-22).",
+      "label": "No check detects or declares a derivation \u2014 specialization, generalization, or extension (requested\r\n  2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 936
+      "line": 941
     },
     {
       "id": "N53",
       "label": "No check enforces a repository\u0027s declared folder tree (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 946
+      "line": 951
     },
     {
       "id": "N54",
-      "label": "No check judges whether a folder\u0027s depth is earned \u2014 each level a refinement or composition, never length\n  (requested 2026-12-22).",
+      "label": "No check judges whether a folder\u0027s depth is earned \u2014 each level a refinement or composition, never length\r\n  (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 955
+      "line": 960
     },
     {
       "id": "N55",
-      "label": "The tree reveals composition density and extension \u2014 a learning map, not just a correct layout (requested\n  2026-12-22).",
+      "label": "The tree reveals composition density and extension \u2014 a learning map, not just a correct layout (requested\r\n  2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 964
+      "line": 969
     },
     {
       "id": "N56",
       "label": "No check requires the knowledge model to be complete and legible (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 971
+      "line": 976
     },
     {
       "id": "N57",
-      "label": "A file holds one subject, so the declared tree can place it \u2014 file-splitting as the prerequisite of tree\n  organization (requested 2026-12-22).",
+      "label": "A file holds one subject, so the declared tree can place it \u2014 file-splitting as the prerequisite of tree\r\n  organization (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 979
+      "line": 984
     },
     {
       "id": "N58",
       "label": "No check requires a benchmark result to be a distribution, not a single number (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 988
+      "line": 993
     },
     {
       "id": "N59",
       "label": "No check requires statistical significance or effect size (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 992
+      "line": 997
     },
     {
       "id": "N60",
       "label": "No check requires strategy-swap benchmarks to share one workload (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 995
+      "line": 1000
     },
     {
       "id": "N61",
       "label": "No check requires an optimization claim to cite benchmark evidence (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 998
+      "line": 1003
     },
     {
       "id": "N62",
       "label": "No check requires benchmark metadata and environment to be recorded (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 1001
+      "line": 1006
     },
     {
       "id": "N63",
       "label": "No check requires a benchmark decision record to record supersession (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 1004
+      "line": 1009
     },
     {
       "id": "N64",
       "label": "No check requires a decision record\u0027s required fields (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 1007
+      "line": 1012
     },
     {
       "id": "N65",
       "label": "No check requires real alternatives to be recorded (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 1010
+      "line": 1015
     },
     {
       "id": "N66",
       "label": "No check requires history-that-constrains to be recorded (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 1012
+      "line": 1017
     },
     {
       "id": "N67",
       "label": "No check forbids context-free edits (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 1015
+      "line": 1020
     },
     {
       "id": "N68",
       "label": "No check requires rationale depth (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 1018
+      "line": 1023
     },
     {
       "id": "N69",
       "label": "No check requires a law suite\u0027s kill-rate to be measured (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 1020
+      "line": 1025
     },
     {
       "id": "N70",
       "label": "No check requires a surviving mutant to become a focused test (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 1023
+      "line": 1028
     },
     {
       "id": "N71",
       "label": "No check requires tests to be order-independent (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 1026
+      "line": 1031
     },
     {
       "id": "N72",
       "label": "No check requires reproducible failures (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 1028
+      "line": 1033
     },
     {
       "id": "N73",
       "label": "No check requires a unit test per logic unit (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 1031
+      "line": 1036
     },
     {
       "id": "N74",
       "label": "No check requires structure checks to carry regression tests (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 1034
+      "line": 1039
     },
     {
       "id": "N75",
       "label": "No check requires a duration or ordering from a monotonic clock (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 1037
+      "line": 1042
     },
     {
       "id": "N76",
       "label": "No check requires reproducibility-path randomness to be seeded and owned (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 1040
+      "line": 1045
     },
     {
       "id": "N77",
       "label": "No check requires a serialized format to be a versioned contract (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 1043
+      "line": 1048
     },
     {
       "id": "N78",
       "label": "No check requires unknown fields to survive decode\u2192reencode (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 1046
+      "line": 1051
     },
     {
       "id": "N79",
       "label": "No check forbids single-metric decisions (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 1049
+      "line": 1054
     },
     {
       "id": "N80",
       "label": "No check requires crossovers to be identified (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 1051
+      "line": 1056
     },
     {
       "id": "N81",
       "label": "No check requires a default selection to cite its benchmark (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 1053
+      "line": 1058
     },
     {
       "id": "N82",
       "label": "No check requires measuring before optimizing (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 1056
+      "line": 1061
     },
     {
       "id": "N83",
       "label": "No check requires benchmarks to be registered (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 1059
+      "line": 1064
     },
     {
       "id": "N84",
       "label": "No check forbids asymmetric reporting (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 1062
+      "line": 1067
     },
     {
       "id": "N85",
       "label": "No check requires adversarial and boundary workloads (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 1064
+      "line": 1069
     },
     {
       "id": "N86",
       "label": "No check requires regime sweeps (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 1067
+      "line": 1072
     },
     {
       "id": "N87",
       "label": "No check requires outliers to be reported (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 1070
+      "line": 1075
     },
     {
       "id": "N88",
       "label": "No check requires per-configuration baselines (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 1073
+      "line": 1078
     },
     {
       "id": "N89",
       "label": "No check forbids cross-test shared mutable state (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 1076
+      "line": 1081
     },
     {
       "id": "N90",
       "label": "No check requires state-determinism tests (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 1078
+      "line": 1083
     },
     {
       "id": "N91",
       "label": "No check requires an integration suite per surface (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 1080
+      "line": 1085
     },
     {
       "id": "N92",
       "label": "No check lets fuzzing substitute for focused tests (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 1082
+      "line": 1087
     },
     {
       "id": "N93",
       "label": "No check requires tests for pure-data units (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 1085
+      "line": 1090
     },
     {
       "id": "N94",
       "label": "No check requires adversarial input testing (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 1087
+      "line": 1092
     },
     {
       "id": "N95",
       "label": "No check requires file-level rationale (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 1089
+      "line": 1094
     },
     {
       "id": "N96",
       "label": "No check requires explicit inapplicability (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 1092
+      "line": 1097
     },
     {
       "id": "N97",
       "label": "No check requires hot-path risk escalation (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 1094
+      "line": 1099
     },
     {
       "id": "N98",
       "label": "No check lets a declared data contract drift (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 1096
+      "line": 1101
     },
     {
       "id": "N99",
       "label": "No check lets a failure cross as success (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 1098
+      "line": 1103
     },
     {
       "id": "N100",
       "label": "No check lets a boundary payload over-carry (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 1100
+      "line": 1105
     },
     {
       "id": "N101",
       "label": "No check lets a serialized collection cross bare (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 1103
+      "line": 1108
     },
     {
       "id": "N102",
       "label": "No check lets an at-least-once effect hide its guarantee (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 1106
+      "line": 1111
     },
     {
       "id": "N103",
       "label": "No check lets stable output derive from unordered iteration (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 1109
+      "line": 1114
     },
     {
       "id": "N104",
       "label": "No check enforces placement by the primary strategy-surface dimension (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 1113
+      "line": 1118
     },
     {
       "id": "N105",
-      "label": "No check enforces the surface test \u2014 a structure primitive holds contracts, not engines (requested\n  2026-12-22).",
+      "label": "No check enforces the surface test \u2014 a structure primitive holds contracts, not engines (requested\r\n  2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 1120
+      "line": 1125
     },
     {
       "id": "N106",
       "label": "No check forbids string-keyed strategy/config dispatch (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 1128
+      "line": 1133
     },
     {
       "id": "N107",
       "label": "No check lets domain behavior come from a compiled flag instead of declared data (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 1134
+      "line": 1139
     },
     {
       "id": "N108",
       "label": "No check lets a workspace dependency be unconditional instead of feature-gated (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 1139
+      "line": 1144
     },
     {
       "id": "N109",
       "label": "No check lets a guard entry be ambiguous or empty instead of flagged (requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 1144
+      "line": 1149
     },
     {
       "id": "N110",
       "label": "Rule-engine self-checks \u2014 \u0022providers classify, rules judge\u0022 (engine, requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 1149
+      "line": 1154
     },
     {
       "id": "N111",
       "label": "Profiles and reach \u2014 hardcoding is a last resort, not a first choice (engine, requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 1150
+      "line": 1155
     },
     {
       "id": "N112",
       "label": "Epistemic separation (engine, requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 1151
+      "line": 1156
     },
     {
       "id": "N113",
       "label": "Typed evidence and coverage (engine, requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 1152
+      "line": 1157
     },
     {
       "id": "N114",
       "label": "Authorization, not evidence (engine, requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 1153
+      "line": 1158
     },
     {
       "id": "N115",
       "label": "Persistent analysis, not caching (engine, requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 1154
+      "line": 1159
     },
     {
       "id": "N116",
       "label": "Relation and identity (engine, requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 1155
+      "line": 1160
     },
     {
       "id": "N117",
       "label": "Determinism and evaluation (engine, requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 1156
+      "line": 1161
     },
     {
       "id": "N118",
       "label": "Contracts and declarations (engine, requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 1157
+      "line": 1162
     },
     {
       "id": "N119",
       "label": "Applicability and lifecycle (engine, requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 1158
+      "line": 1163
     },
     {
       "id": "N120",
       "label": "Constraint conflict \u2014 contradictory rules and unsatisfiable sets escalate, not fail (engine, requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 1160
+      "line": 1165
     },
     {
       "id": "N121",
       "label": "Rule customization \u2014 exposed logic is copyable, features are internal (engine, requested 2026-12-22).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 1162
+      "line": 1167
     },
     {
       "id": "N122",
       "label": "Argument validation is extracted, and a guard names the parameter it judges (requested 2026-12-23; refined 2026-12-23).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 1164
+      "line": 1169
     },
     {
       "id": "N123",
       "label": "Bit operations are encapsulated in a function that names their semantic intent (requested 2026-12-23).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 1166
+      "line": 1171
     },
     {
       "id": "N124",
       "label": "A bounds/range predicate is a named function, not an inline comparison (requested 2026-12-23).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 1168
+      "line": 1173
     },
     {
       "id": "N125",
       "label": "A loop or branch body that computes a nameable result is a named function (requested 2026-12-23).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 1170
+      "line": 1175
     },
     {
       "id": "N126",
       "label": "A structure that naturally satisfies a contract it does not declare is surfaced \u2014 the missed-witness rule (requested 2026-12-23).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 1172
+      "line": 1177
     },
     {
       "id": "N127",
       "label": "A read-only surface does not leak a mutable collection (requested 2026-12-23).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 1174
+      "line": 1179
     },
     {
       "id": "N128",
       "label": "A position-keyed fact table is pinned by its identity law, and a table from an external authority carries its provenance (requested 2026-12-23).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 1176
+      "line": 1181
     },
     {
       "id": "N129",
       "label": "A domain value whose illegal state is meaningless everywhere is a type, not a validated primitive \u2014 make illegal states unrepresentable (requested 2026-12-23).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 1178
+      "line": 1183
     },
     {
       "id": "N130",
       "label": "A lookup keyed by a closed domain type is total \u2014 a nullable return on a closed-domain key is a smell (requested 2026-12-23).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 1180
+      "line": 1185
     },
     {
       "id": "N131",
       "label": "A fact table\u0027s alternate access paths are derived indices over one store, never hand-maintained parallel collections (requested 2026-12-23).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 1182
+      "line": 1187
     },
     {
       "id": "N132",
       "label": "Near-duplicate methods collapse into one parameterized method, but only when the merge is lossless (requested 2026-12-23).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 1184
+      "line": 1189
     },
     {
       "id": "N133",
       "label": "A computation shared across fields is one structure with the fields as witnesses, not duplicated field-named code (requested 2026-12-23).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 1186
+      "line": 1191
     },
     {
       "id": "N134",
       "label": "A layer\u0027s fact is supplied by its default provider, never re-implemented \u2014 provider inversion as a rule (requested 2026-12-23).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 1188
+      "line": 1193
     },
     {
       "id": "N135",
       "label": "The Go checker cannot read a \u0060naming\u0060 object in \u0060standards.json\u0060 (observed 2026-12-23).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 1189
+      "line": 1194
     },
     {
       "id": "N136",
       "label": "\u0060check-tuple-return\u0060 takes a tuple in a pattern match for a returned pair (observed 2026-12-23).",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 1190
+      "line": 1195
     },
     {
       "id": "D15",
       "label": "\u2014 retire free mutation from the binary and rooted tree nodes?",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 1249
+      "line": 1254
     },
     {
       "id": "P2",
       "label": "8a\u0027s \u0060OutOfBounds\u0060 migration: 301 promise types, or one harness-applied bounds promise?",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 1274
+      "line": 1279
     },
     {
       "id": "P2",
-      "label": "8b\u0027s \u0060NotOfDeclaredType\u0060 cases cannot be carried by a typed promise \u2014 drop them, or widen\n  the promise mechanism?",
+      "label": "8b\u0027s \u0060NotOfDeclaredType\u0060 cases cannot be carried by a typed promise \u2014 drop them, or widen\r\n  the promise mechanism?",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 1291
+      "line": 1296
     },
     {
       "id": "D35",
-      "label": "\u2014 how does a child-slot view over a dense value vertex state an empty slot, and may\n  \u0060IChildSlots\u0060 change?",
+      "label": "\u2014 how does a child-slot view over a dense value vertex state an empty slot, and may\r\n  \u0060IChildSlots\u0060 change?",
       "path": "IMPROVEMENT-WORKLIST.md",
-      "line": 1323
+      "line": 1328
     }
   ],
   "programmeItems": [
@@ -7136,805 +7160,805 @@
       "id": "P5.5",
       "label": "The registration law for the library \u2014 BUILT 2026-12-18.",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 146
+      "line": 144
     },
     {
       "id": "P5.6",
       "label": "Core DSA families declared \u2014 BUILT 2026-12-18",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 161
+      "line": 159
     },
     {
       "id": "O1",
       "label": "Fold \u0060IIndexedSequence\u0060 into \u0060IMutableRandomAccessSequence\u0060 \u2014 DONE (2026-12-06).",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 293
+      "line": 291
     },
     {
       "id": "O2",
       "label": "\u0060BipartiteCheck\u0060 and \u0060TopologicalSort\u0060 on the successor chain \u2014 DONE (2026-12-06).",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 307
+      "line": 305
     },
     {
       "id": "O3",
       "label": "\u0060IFoldEvaluationStrategy\u0060 on the successor chain \u2014 DONE (2026-12-06).",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 321
+      "line": 319
     },
     {
       "id": "O4",
       "label": "\u0060represents\u0060 in the concept index \u2014 DONE (2026-12-06), by the owner\u0027s second answer.",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 337
+      "line": 335
     },
     {
       "id": "O5",
       "label": "Measure the static adapters \u2014 RECORDED (2026-12-06) for the next measurement pass.",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 353
+      "line": 351
     },
     {
       "id": "O6",
       "label": "Move the eight graph algorithms to the tier they require \u2014 DONE (2026-12-06).",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 358
+      "line": 356
     },
     {
       "id": "O7",
       "label": "The constraint-placement test \u2014 DONE (2026-12-06).",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 381
+      "line": 379
     },
     {
       "id": "O8",
       "label": "Fold strategies over value vertices \u2014 DONE (2026-12-06).",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 388
+      "line": 386
     },
     {
       "id": "O9",
       "label": "One walk over the vertical slices \u2014 DONE (2026-12-06).",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 417
+      "line": 415
     },
     {
       "id": "O10",
       "label": "The exact-cover contracts, documented \u2014 DONE (2026-12-06).",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 445
+      "line": 443
     },
     {
       "id": "O11",
       "label": "Complexity records for the curated vertical slices \u2014 DONE (2026-12-06).",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 457
+      "line": 455
     },
     {
       "id": "P2.8f",
       "label": "Keep each excluded dataset case\u0027s source record and reason \u2014 SPECIFIED (2026-12-06), DEFERRED\r\n  with the LeetCode tiers by the 2026-12-04 directive.",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 483
+      "line": 481
     },
     {
       "id": "RQ1",
       "label": "Position.",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 568
+      "line": 566
     },
     {
       "id": "RQ2",
       "label": "Configuration.",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 572
+      "line": 570
     },
     {
       "id": "RQ3",
       "label": "Representation.",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 575
+      "line": 573
     },
     {
       "id": "RQ4",
       "label": "Occupancy.",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 577
+      "line": 575
     },
     {
       "id": "RQ5",
       "label": "Labeling.",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 580
+      "line": 578
     },
     {
       "id": "RQ6",
       "label": "Direction.",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 582
+      "line": 580
     },
     {
       "id": "RQ7",
       "label": "Mutation.",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 584
+      "line": 582
     },
     {
       "id": "AR1",
       "label": "The arity record.",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 588
+      "line": 586
     },
     {
       "id": "AR2",
       "label": "Candidate reuse, judged one at a time against evidence.",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 592
+      "line": 590
     },
     {
       "id": "AR3",
       "label": "Measurement.",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 598
+      "line": 596
     },
     {
       "id": "AR4",
       "label": "The decision record.",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 600
+      "line": 598
     },
     {
       "id": "AR1",
       "label": "The arity record \u2014 DONE (2026-12-06).",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 636
+      "line": 634
     },
     {
       "id": "AR2.1",
       "label": "The d-ary heap\u0027s implicit successor topology \u2014 DONE (2026-12-06), approved by the owner\r\n  the same day with further tests.",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 645
+      "line": 643
     },
     {
       "id": "AR2.2",
       "label": "General positional access \u2014 INVESTIGATED (2026-12-06), recorded for the owner\u0027s review.",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 709
+      "line": 707
     },
     {
       "id": "AR2.3",
       "label": "The binary slot contract made explicit \u2014 SPECIFIED (2026-12-06) for the owner\u0027s review.",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 778
+      "line": 776
     },
     {
       "id": "AR2.4",
       "label": "The quad tree\u0027s topology witness \u2014 SPECIFIED (2026-12-06) for the owner\u0027s review.",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 825
+      "line": 823
     },
     {
       "id": "RQ6",
       "label": "The parent direction, surveyed against \u0060IParentStep\u0060 (2026-12-07, round 7; read-only).",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 902
+      "line": 900
     },
     {
       "id": "RQ5",
       "label": "Labeled transitions, surveyed (2026-12-07, round 7; read-only).",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 943
+      "line": 941
     },
     {
       "id": "RQ3",
       "label": "The mask compaction, surveyed (2026-12-07, round 7; read-only).",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 981
+      "line": 979
     },
     {
       "id": "C1",
       "label": "Resumable access and cursors (program B; authorized 2026-12-07).",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 1722
+      "line": 1720
     },
     {
       "id": "C2",
       "label": "Bounded execution for recursive algorithms (program C; specification authorized\r\n  2026-12-07).",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 1752
+      "line": 1750
     },
     {
       "id": "B2",
       "label": "Identity and addressing (program B, the owner\u0027s development order item 02; 2026-12-07).",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 1785
+      "line": 1783
     },
     {
       "id": "B3",
       "label": "Storage and views (program B, the owner\u0027s development order item 03; 2026-12-07).",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 1818
+      "line": 1816
     },
     {
       "id": "B4",
       "label": "General property storage through non-graph consumers (program B, item 04; 2026-12-07).",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 1841
+      "line": 1839
     },
     {
       "id": "B6",
       "label": "Associative and ordered structures (program B, item 06; 2026-12-07; survey).",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 1861
+      "line": 1859
     },
     {
       "id": "S1",
       "label": "The inventory (read-only; started 2026-12-08).",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 1912
+      "line": 1910
     },
     {
       "id": "S1",
       "label": "findings (2026-12-08; four read-only surveys, their key claims spot-checked).",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 1916
+      "line": 1914
     },
     {
       "id": "S2",
       "label": "The heap family\u0027s frontier (next; \u00A721.10\u0027s worked example).",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 1987
+      "line": 1985
     },
     {
       "id": "T1",
       "label": "The reframe, recorded (no code).",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 2695
+      "line": 2693
     },
     {
       "id": "T2",
       "label": "\u0060ITrySuccessor\u0060, the functional-successor capability.",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 2707
+      "line": 2705
     },
     {
       "id": "T3",
       "label": "The walk family on \u0060ITrySuccessor\u0060.",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 2723
+      "line": 2721
     },
     {
       "id": "T4",
       "label": "Layout consequences: the concept index, no folder renames.",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 2736
+      "line": 2734
     },
     {
       "id": "T5",
       "label": "Verify and measure.",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 2747
+      "line": 2745
     },
     {
       "id": "U1",
       "label": "The ring, field and module lattice.",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 2773
+      "line": 2771
     },
     {
       "id": "U2",
       "label": "Lattices and order-theoretic algebra.",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 2791
+      "line": 2789
     },
     {
       "id": "U3",
       "label": "The categorical core.",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 2803
+      "line": 2801
     },
     {
       "id": "U4",
       "label": "Homological algebra over the module lattice.",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 2819
+      "line": 2817
     },
     {
       "id": "U5",
       "label": "Error-correcting codes and entropy.",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 2833
+      "line": 2831
     },
     {
       "id": "U6",
       "label": "Discrete probability and Markov chains.",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 2845
+      "line": 2843
     },
     {
       "id": "U7",
       "label": "Finite Fourier and characters.",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 2856
+      "line": 2854
     },
     {
       "id": "U8",
       "label": "Unified order theory.",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 2866
+      "line": 2864
     },
     {
       "id": "U9",
       "label": "Complete lattices and least fixed points.",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 2880
+      "line": 2878
     },
     {
       "id": "U10",
       "label": "Polynomial rings and factorization.",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 2893
+      "line": 2891
     },
     {
       "id": "U11",
       "label": "Dirichlet convolution as a ring.",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 2907
+      "line": 2905
     },
     {
       "id": "U12",
       "label": "Lie algebras.",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 2917
+      "line": 2915
     },
     {
       "id": "U13",
       "label": "Matrix Lie groups and the Lie correspondence.",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 2929
+      "line": 2927
     },
     {
       "id": "U14",
       "label": "The graph Laplacian and spectral graph theory.",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 2940
+      "line": 2938
     },
     {
       "id": "U15",
       "label": "Martingales and optional stopping.",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 2950
+      "line": 2948
     },
     {
       "id": "U16",
       "label": "The Grothendieck group and group completion.",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 2961
+      "line": 2959
     },
     {
       "id": "U17",
       "label": "The group algebra and the Wedderburn decomposition.",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 2972
+      "line": 2970
     },
     {
       "id": "U18",
       "label": "The Cayley graph and geometric group theory\u0027s finite core.",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 2984
+      "line": 2982
     },
     {
       "id": "U19",
       "label": "Clifford algebras and quadratic forms.",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 2994
+      "line": 2992
     },
     {
       "id": "U20",
       "label": "Information geometry\u0027s finite core and the information inequalities.",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 3005
+      "line": 3003
     },
     {
       "id": "U21",
       "label": "Convex analysis and linear programming.",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 3017
+      "line": 3015
     },
     {
       "id": "U22",
       "label": "Mathematical statistics: experiments, estimation and admissibility.",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 3030
+      "line": 3028
     },
     {
       "id": "U23",
       "label": "Classical game theory: normal-form games, Nash equilibrium, and the minimax theorem.",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 3041
+      "line": 3039
     },
     {
       "id": "U24",
       "label": "Formal microeconomics: preferences, choice, and general equilibrium.",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 3053
+      "line": 3051
     },
     {
       "id": "U25",
       "label": "Algebraic automata theory: Kleene algebra, regular languages, and the Myhill\u2013Nerode\r\n  correspondence.",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 3065
+      "line": 3063
     },
     {
       "id": "U26",
       "label": "Computability theory: Turing machines and the recursion theorem.",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 3080
+      "line": 3078
     },
     {
       "id": "U27",
       "label": "Computational complexity: reductions, NP-completeness, and the class hierarchy.",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 3094
+      "line": 3092
     },
     {
       "id": "U28",
       "label": "Algebraic and combinatorial geometry: affine, projective, symplectic, and incidence structures.",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 3105
+      "line": 3103
     },
     {
       "id": "U29",
       "label": "Computational and discrete geometry: Voronoi/Delaunay, polytopes, and lattices.",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 3118
+      "line": 3116
     },
     {
       "id": "U30",
       "label": "The homotopy-theoretic shadow: h-levels, \u03C0\u2080, \u03C0\u2081.",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 3130
+      "line": 3128
     },
     {
       "id": "U31",
       "label": "Algebraic logic: relation algebras, cylindric algebras, and the Lindenbaum\u2013Tarski construction.",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 3143
+      "line": 3141
     },
     {
       "id": "U32",
       "label": "Model theory: finite structures, satisfaction, and quantifier elimination.",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 3155
+      "line": 3153
     },
     {
       "id": "U33",
       "label": "Proof theory: proof systems, cut elimination, and normalization.",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 3167
+      "line": 3165
     },
     {
       "id": "U34",
       "label": "Ordinal notation systems.",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 3179
+      "line": 3177
     },
     {
       "id": "U35",
       "label": "Provability logic: GL, L\u00F6b\u0027s axiom, and the fixed-point lemma.",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 3190
+      "line": 3188
     },
     {
       "id": "U36",
       "label": "Lawvere theories.",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 3201
+      "line": 3199
     },
     {
       "id": "U37",
       "label": "Fuzzy sets and many-valued logic.",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 3211
+      "line": 3209
     },
     {
       "id": "U38",
       "label": "Forcing and Boolean-valued models.",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 3221
+      "line": 3219
     },
     {
       "id": "U39",
       "label": "Finite measure spaces.",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 3231
+      "line": 3229
     },
     {
       "id": "U40",
       "label": "Combinatorial species, cycle indices and generating functions.",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 3241
+      "line": 3239
     },
     {
       "id": "U41",
       "label": "Finite simplicial complexes and simplicial homology.",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 3254
+      "line": 3252
     },
     {
       "id": "U42",
       "label": "Monads and finite-set monoidal category laws.",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 3269
+      "line": 3267
     },
     {
       "id": "U43",
       "label": "Quadratic ideals and binary quadratic form class numbers.",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 3281
+      "line": 3279
     },
     {
       "id": "U44",
       "label": "Elliptic curves over finite fields.",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 3297
+      "line": 3295
     },
     {
       "id": "U45",
       "label": "The dg-algebra and the derived functors Tor/Ext.",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 3337
+      "line": 3335
     },
     {
       "id": "U46",
       "label": "The operad and algebras over it.",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 3353
+      "line": 3351
     },
     {
       "id": "U47",
       "label": "The simplicial set and the nerve.",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 3365
+      "line": 3363
     },
     {
       "id": "U48",
       "label": "The minimal model.",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 3377
+      "line": 3375
     },
     {
       "id": "U49",
       "label": "The persistence barcode and the discrete Morse matching.",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 3388
+      "line": 3386
     },
     {
       "id": "U50",
       "label": "The tangent complex and Hochschild cohomology.",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 3401
+      "line": 3399
     },
     {
       "id": "U51",
       "label": "Riemannian geometry \u2014 the metric, Levi-Civita connection and curvature as laws \u2014 partly done",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 3412
+      "line": 3410
     },
     {
       "id": "U52",
       "label": "Fundamental physics as witnesses of the lattice \u2014 QM, GR, EM and the standard model \u2014 DONE",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 3431
+      "line": 3429
     },
     {
       "id": "U53",
       "label": "Matroids and the background-free core of geometry \u2014 partly done",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 3461
+      "line": 3459
     },
     {
       "id": "U54",
       "label": "The boundary of geometry and topology \u2014 sheaves, locales, Finsler/conformal, and SDG \u2014 DONE",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 3486
+      "line": 3484
     },
     {
       "id": "U55",
       "label": "Up-to-homotopy algebra \u2014 A\u221E/L\u221E, enriched categories, Morita, and TQFTs \u2014 DONE",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 3510
+      "line": 3508
     },
     {
       "id": "U56",
       "label": "Higher dimensional algebra \u2014 2-categories, bicategories, and double categories \u2014 DONE",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 3533
+      "line": 3531
     },
     {
       "id": "V1",
       "label": "The multiplicative role is missing from the algebra lattice.",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 3644
+      "line": 3642
     },
     {
       "id": "V2",
       "label": "The mathematics contract/engine split across \u0060Domain/Mathematics/\u0060 and \u0060Algorithms/\u0060 is the\r\n  flaky boundary the review named.",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 3650
+      "line": 3648
     },
     {
       "id": "V3",
       "label": "The architecture guards do not state the rule.",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 3658
+      "line": 3656
     },
     {
       "id": "V1",
       "label": "Multiplicative role adapters over the ring/field lattice.",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 3664
+      "line": 3662
     },
     {
       "id": "V2",
       "label": "The mathematics contract/engine boundary \u2014 ruled (owner, 2026-12-22): the hybrid.",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 3679
+      "line": 3677
     },
     {
       "id": "V3",
       "label": "Generalize the layout guards to state the rule.",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 3703
+      "line": 3701
     },
     {
       "id": "V4",
       "label": "Execute the boundary: the structural tree.",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 3715
+      "line": 3713
     },
     {
       "id": "W1",
       "label": "Max-flow, min-cut and matching \u2014 DONE",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 4039
+      "line": 4037
     },
     {
       "id": "W2",
       "label": "Probabilistic membership, cardinality, frequency and quantiles \u2014 partly done",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 4056
+      "line": 4054
     },
     {
       "id": "W3",
       "label": "Persistent, structural-sharing structures \u2014 partly done",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 4074
+      "line": 4072
     },
     {
       "id": "W4",
       "label": "Approximation and combinatorial optimization \u2014 DONE",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 4086
+      "line": 4084
     },
     {
       "id": "W5",
       "label": "Online algorithms and competitive analysis \u2014 partly done",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 4101
+      "line": 4099
     },
     {
       "id": "W6",
       "label": "The classic structure gaps \u2014 partly done",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 4115
+      "line": 4113
     },
     {
       "id": "W7",
       "label": "The classic algorithm gaps \u2014 partly done",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 4131
+      "line": 4129
     },
     {
       "id": "W8",
       "label": "Small sharp additions \u2014 DONE",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 4143
+      "line": 4141
     },
     {
       "id": "W9",
       "label": "The shortest-path and spanning-tree strategy surfaces \u2014 DONE",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 4162
+      "line": 4160
     },
     {
       "id": "W10",
       "label": "Allocation and storage primitives \u2014 buddy allocator, segregated free lists, slot map \u2014 DONE",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 4182
+      "line": 4180
     },
     {
       "id": "W11",
       "label": "Deferred pending an owner decision \u2014 the concurrency wing and cache eviction.",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 4198
+      "line": 4196
     },
     {
       "id": "W12",
       "label": "Deferred pending an owner decision \u2014 the numerical-analysis wing.",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 4213
+      "line": 4211
     },
     {
       "id": "W13",
       "label": "Symbolic logic \u2014 terms, unification, term rewriting, and SAT solving \u2014 partly done",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 4229
+      "line": 4227
     },
     {
       "id": "W14",
       "label": "Mechanisms: derived state \u2014 deterministic replay and change propagation \u2014 DONE",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 4248
+      "line": 4246
     },
     {
       "id": "W15",
       "label": "Storage-engine fundamentals: the log, the LSM tree, and columnar component storage \u2014 DONE",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 4267
+      "line": 4265
     },
     {
       "id": "W16",
       "label": "Convex collision geometry \u2014 GJK, EPA, MPR, and sweep-and-prune \u2014 partly done",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 4288
+      "line": 4286
     },
     {
       "id": "W17",
       "label": "Reclamation: mark-sweep, reference counting, and generational collection \u2014 partly done",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 4306
+      "line": 4304
     },
     {
       "id": "W18",
       "label": "Bioinformatics structures: the Burrows\u2013Wheeler transform and FM-index, and de Bruijn assembly \u2014 DONE",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 4325
+      "line": 4323
     },
     {
       "id": "W19",
       "label": "Information-theory engines: Huffman, arithmetic coding, and LZW \u2014 DONE",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 4344
+      "line": 4342
     },
     {
       "id": "W20",
       "label": "Compilers and OS: SSA/dominators, dataflow, disk scheduling, and deadlock detection \u2014 partly done",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 4370
+      "line": 4368
     },
     {
       "id": "W21",
       "label": "Networking: consistent hashing, CRC, CIDR addressing, and sliding-window protocols \u2014 partly done",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 4392
+      "line": 4390
     },
     {
       "id": "W22",
       "label": "Databases: join algorithms, MVCC, serializability, and join ordering \u2014 partly done",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 4413
+      "line": 4411
     },
     {
       "id": "W23",
       "label": "Data engineering: external merge sort, columnar encodings, stream windowing, and roaring bitmaps \u2014 partly done",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 4433
+      "line": 4431
     },
     {
       "id": "W24",
       "label": "Curve and surface mathematics \u2014 B\u00E9zier/de Casteljau, B-splines, barycentric coordinates, and implicit surfaces \u2014 DONE",
       "path": "IMPROVEMENT-WORKLIST-PROGRAM.md",
-      "line": 4455
+      "line": 4453
     }
   ],
   "historicalItems": [
