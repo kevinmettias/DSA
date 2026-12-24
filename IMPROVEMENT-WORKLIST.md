@@ -483,6 +483,75 @@ This detailed programme record is in [IMPROVEMENT-WORKLIST-PROGRAM.md](IMPROVEME
 ### Program W: the unentered algorithm families — flow and matching, probabilistic structures, persistence, approximation, online (2026-12-22)
 This detailed programme record is in [IMPROVEMENT-WORKLIST-PROGRAM.md](IMPROVEMENT-WORKLIST-PROGRAM.md#program-w-the-unentered-algorithm-families--flow-and-matching-probabilistic-structures-persistence-approximation-online-2026-12-22). Surveyed from xvpe's collections and algorithms crates: DSA is already more complete on classical sequential DSA, so the value is whole families it has never entered (confirmed empty by name). W1 (max-flow, min-cut and matching) is the recommended first batch; W11 (the concurrency wing) is deferred pending an owner decision.
 
+### Program X: correct the bulk-written code and its coverage claims (2026-12-23)
+
+Origin: a review of the code DeepSeek wrote for this repository up to 2026-12-23. The build and the full test suite were green throughout, so neither is evidence for any item here. Entries name types, not paths, because files are still being re-filed. **Confirmed** means the compiled C# library was run and gave the wrong answer shown. **Reported** means a reviewer found it by reading the code or by running a Python port of it, so reproduce it on the library first and drop the entry if it does not reproduce.
+
+Rules for every item: start each fix with a test that fails on the current code and takes its expected value from outside the implementation (a hand-worked case, a brute-force check or a cited result). Fix the algorithm, not the test's expectation, unless the entry says the test is what is wrong. If a type cannot be made to do what its name and doc comment claim, rename it to what it does or delete it, and correct its coverage entry in the same change. DeepSeek does not do this work.
+
+- **X1. Fix the confirmed wrong results (not started, 2026-12-23).** Done when each case below is a passing test that failed before the fix.
+  - Graphs and search:
+    - `JonkerVolgenantAssignment.Solve` on `[[1,2],[1,100]]` costs 101; the optimum is 3. The potentials are never updated and only free columns seed the search.
+    - `KargerMinCut` on a 5-cycle returns 0; the answer is 2. It counts distinct parent pointers instead of roots.
+    - `BidirectionalWeightedSearch.AStar` with edges 0→1 (1), 0→2 (5), 1→2 (2) and heuristic (3,2,0) returns 5; the answer is 3. Its stopping rule is only valid without a heuristic.
+  - Hashing, sketches and circuits:
+    - `MaglevHasher` with `node-1`..`node-3` at the default table size 65537 throws `IndexOutOfRangeException`, because `next * skip` overflows `int`. Its test uses size 97.
+    - `KllSketch` never sorts before compacting: after 64 alternating 0s and 1s, `Quantile(0.99)` is 0.
+    - `CentroidQuantileSketch` always merges into one centroid, so every quantile is the mean. Nothing uses it; delete it or fix it.
+    - `QuineMcCluskey.Minimize` picks its cover greedily: minterms {0,1,3,4} over three variables give 3 terms, and 2 are enough.
+  - Logic, types and languages:
+    - `BelnapLogic`: True∧False gives Neither (should be False) and True∨False gives Both (should be True). The falsity markers are combined the wrong way round.
+    - `LinearSequentCalculus.Derivable` proves `A⊸B ⊢ B` and cannot prove `A, A⊸B ⊢ B` in linear mode.
+    - `HindleyMilner.Infer` generalizes variables that are still in the environment: `λx. let y = λz. x z in y` infers `(a→b)→(c→d)`; it should be `(a→b)→(a→b)`.
+    - `SystemF.Infer` gives `(ΛX.λx:X.y)@Y` with `y:Y` the type `Y→∀Y'.Y'`; it should be `Y→Y`.
+    - `NaturalDeduction.Verify` lets a discharged assumption be used again, so `assume P`, `P→P` discharging it, then `P` by elimination verifies as a proof of `P`. A bare `assume P` also verifies; the checker never reports open assumptions.
+    - `EarleyParser.Accepts` says it handles any context-free grammar but rejects the empty string for S→AA, A→ε. `CykParser.Accepts` says it handles unit rules but rejects `a` for S→A, A→a.
+    - `BuchiAutomaton.AcceptsUltimatelyPeriodic` walks the cycle once. On `a^ω` it accepts 0→1*→2→2 (the accepting state is left for good) and rejects 0→1→2*→0 (it is revisited forever).
+    - `DefaultLogic.Extension` with facts {a}, rule a:¬c/b, then rule a:¬z/c returns {a,b,c}; it should be {a,c}. It never rechecks a rule that has already fired.
+    - `PcpVerifier.VerifyColoring` does not check the colour range: K4 coloured 0,1,2,3 passes as a 3-colouring.
+    - `AgmBeliefRevision.Revise` by p and then by ¬p does not entail ¬p.
+  - Games, economics and probability:
+    - `BayesianGame.IsPureEquilibrium` uses type index `1` where it means `typeOne`, and loops over player one's action count for player two. It rejects a strictly dominant profile.
+    - `AssetPricing.IsArbitrageFree` accepts a risk-neutral probability of 0 or 1: u=1.2, d=1.0, r=0 returns true.
+    - `RiskMeasures.ValueAtRisk` rounds `Floor((1−c)·n)` wrongly in floating point: 10 returns at 90% pick the worst one, and 20 at 95% pick the second worst. CVaR inherits it.
+    - `BellmanContraction.Solve` at discount 0.999 throws after 10,000 iterations; v = 1 + 0.999v has the answer 1000.
+    - `WeightedDistribution` sums its weights in `int`: two weights of `int.MaxValue` give total probability −4.7e-10.
+  - Information, coding and control:
+    - `NetworkInformationModels.GaussianMacSumCapacity` uses (√P₁+√P₂)²: P₁=P₂=N=1 gives 1.161; it should be 0.792. Its test asserts the wrong value.
+    - `InformationInequalities.Ingleton` tests a different inequality. It should be I(A;B) ≤ I(A;B|C) + I(A;B|D) + I(C;D).
+    - `Modulation.Qpsk` says it is Gray-coded, but some neighbouring points differ in two bits.
+    - `TransferFunction.IsStable` calls (s²+3)(s+5) stable, although it has poles on the imaginary axis, and s²+10⁹s+1 unstable, although both poles are negative. The root finder's rounding decides the answer.
+    - `SignalFlowGraph.MasonGain` returns 1 whenever source and sink are the same node; a self-loop of 0.5 should give 2.
+  - Algebra, geometry and numerics:
+    - **Fixed in `f8b77bf30`.** `SubstitutionModels.MatrixExponential` said it used scaling but was a plain 40-term Taylor series: the Jukes-Cantor exp(Q·15) had diagonal 3331.776 instead of 0.25. `MatrixExponential.Of` replaces it and matches the closed form to 1e-13 for times from 0.1 to 200.
+    - `S3RepresentationRing.TensorProductFormal` drops the cross terms, so (trivial − sign)² is 0; it should be 2·trivial − 2·sign.
+    - `SymplecticModels.LegendreHamiltonian` searches velocities only up to 4: v²/2 at p=10 gives 32; it should be 50.
+    - `FixedPoint.FromInt(2^40, 32)` returns 0 instead of throwing, because `checked` does not cover `<<`. The surreal-number code in `PartizanGames` is reported to have the same fault.
+
+- **X2. Reproduce, then fix, the reported wrong results (not started, 2026-12-23).** Done when each entry is either a failing test followed by a fix, or struck with the output that disproves it.
+  - Logic, types and rewriting: `DependentTypeChecker` (no capture avoidance, unchecked lambda domains, alpha-equivalent terms not convertible); `SystemF` (ΛX does not check that X is free in the environment); `UnionFindUnifier` (succeeds on `a=b` and on `{x=a, y=b, x=y}`); `RewriteSystem` (outermost normalization never rechecks the root, `IsConfluentOn` is wrong in both directions, f(?x)→g(?x) recurses forever); `OntologyReasoner` (`inverseOf` works one way only).
+  - Automata: the regex compiler (the empty regex accepts the empty string); `RegularLanguageClosure` (union and complement are wrong for partial DFAs); `PushdownAutomaton` (does not terminate on a Z→ZZ ε-loop); `FormalLanguageFacts` (never pumps down); `ElementaryAutomata` (labels 224 rules "Complex"); parsers with multi-character nonterminals.
+  - Graphs, search and geometry: `KargerMinCut` on `(3, [(0,0)])` never ends; `IdaStar` never reports "unreachable" when it can reach a cycle; `MinCostFlow` loops on negative cycles; the EPA depth in `ConvexCollision` (two identical unit diamonds give 2.0, not 1.414); `Morphology` dilation does not reflect the structuring element; `ConvolutionKernels` computes correlation.
+  - Statistics, sketches and learning: `IsSufficient` treats 0/0 as equal; `MaximumLikelihood` underflows with many observations; `GreenwaldKhannaSketch` exceeds its own `RankErrorBound`; `TDigestSketch` has its scale limit inverted; `CountSketch` takes its sign from bit 63 of a 32-bit hash; the decision tree in `ClassicLearning` collapses XOR plus a constant column; "iterated strict dominance" in `NormalFormGames` is one pass of weak dominance.
+  - Linear algebra, control and physics: matrix rank uses an absolute 1e-12 tolerance, so `IsControllable` is often wrong; `NyquistEncirclements` throws for integrators and misses slow dynamics; `GroundEnergy` and `SemidefiniteProgramming` are inaccurate with repeated eigenvalues; `GroebnerBasis.Reduce` reduces leading terms only; `GhzNonlocality` applies −Y.
+  - Systems and text: `BidirectionalText` misorders digits after Hebrew, and its test asserts the wrong order (check against UAX #9); `MvccStore` has no write-write conflict check; the R-tree's "quadratic" split is not quadratic; `RrbVector` reaches depth 997 after 1000 appends; a duplicate `AddReference` leaks in `ModeledCollectors`; `InteractiveProofs` denies AC⊆NC.
+
+- **X3. Replace or remove the hollow stand-ins and the tests that cannot fail (not started, 2026-12-23).** These return a constant, repeat their input or compute one side twice, so a covered topic has no implementation behind it. Done when each type computes what it claims or is gone, and each listed test fails if its subject is broken on purpose.
+  - Read and confirmed: `NoFreeLunch.ExpectedAccuracy` ignores the prediction and always gives 0.5; `EnvelopeCorollaries` returns `utility`, `price/2`, `income/price` and `a*b` for four named theorems; `RiceReduction` is `halts ? a : b`.
+  - Reported types: `EnvelopeTheorem`, `DualitySpine`, `UndecidabilityModels`, `InfinitaryLogic.OmegaRule`, `QuantumInteractiveProof` (the same as `QmaVerifier`), the commitment in `InteractiveProofs` (compares with itself), `SocialChoiceAxioms` (no independence of irrelevant alternatives), `ShorReduction` (trial division), `AdversaryMethod.OrSpectralBound` (n=10 gives 32; √10 ≈ 3.16), `StandardModelContent.GaugeGroupHasFundamentalDimensions` (substring checks), `DiracIndexSpine` (one sum computed twice), `HeisenbergLieAlgebra` (Jacobi terms multiplied by 0), `VariationalCalculus.IsLyapunov` (accepts V≡0), `ChemistryModels.IsAromatic` (counts ring atoms, not π electrons), and `IsOrthogonalCyclicSubgroup` and `IsShortExactExtension` in `MathematicalChemistry` (always true).
+  - Reported constants and strings presented as results: `TsirelsonBound.Correlator`, `UniversalGateSets.SolovayKitaev`, `ExpectedUtility.Theorem`, `LimitTheorems`, `SpacetimeLaws`, `YangMills.AbelianFieldsCommute`.
+  - Reported names that claim more than the code does: `CircuitDag` "high-level synthesis" is a ripple-carry adder; the CDCL solver counts one-level backjumps as non-chronological; "MPR" is angle sampling; linking number is presented as topological chirality.
+  - Tests that cannot fail: `QuantumModelsTests` compares a value near 1e-34 to 15 decimal places; `Assert.NotEmpty` on theorem strings; and the tests for `EnvelopeTheorem`, `EnvelopeCorollaries`, `RiceReduction`, `InfinitaryLogic`, `NoFreeLunch`, `DiracIndexSpine`, `TsirelsonBound`, ATPG and floorplanning, and `MathematicalChemistry`.
+  - Tests that lock in a wrong value: the ones for `NetworkInformationModels`, `AdversaryMethod`, `StandardModelContent` and `BidirectionalText`.
+
+- **X4. Reset the coverage claims that were matched by word (not started, 2026-12-23).** 364 of the 445 requirements in [WORKLIST-REQUIREMENTS.json](WORKLIST-REQUIREMENTS.json) say `covered`. 154 of those carry the note "Worklist requirement matched globally to …": `d3d935aff` gave them evidence by matching words, not by checking the code. By reading, about 67 are plainly wrong: Hindley-Milner inference is matched to Minesweeper inference, the Chomsky hierarchy to a bounding-volume hierarchy, prospect theory to K-theory, the Shapley value to Hamming distances, channel capacity to channel routing, and Cramér–Rao to branch and bound. `FieldCoverageTests` cannot catch this, because it checks only that the named symbol and test exist.
+  - Set all 154 to an unverified status first, then restore each one only after someone has read the symbol and its test against the requirement text. Most of the topics are implemented under another type, so most need the right symbol rather than new code.
+  - At least five have no implementation: spaced repetition, adaptive study order, robotics kinematics, Kleene's O, and infinite-time or Blum-Shub-Smale computation. Mark them `missing`.
+  - Another 27 are `covered` while [COVERAGE-OUTLINES.json](COVERAGE-OUTLINES.json) calls the same symbol only `witnessed`; make the two agree at the weaker status.
+  - Sample the 111 whose note says "mapped to". Some are wrong as well: sufficient statistics is mapped to Neyman-Pearson, and mechanism design to a quadratic production cost.
+  - Requirements whose evidence is a type listed in X1 or X3 are not `covered` until that entry is fixed. `BelnapLogic`, `LinearSequentCalculus`, `BayesianGame`, `NoFreeLunch`, `EnvelopeCorollaries` and `AdversaryMethod` are `covered` today.
+  - Done when no `covered` entry rests on a word match, and the `field-coverage` command reports the lower, true count.
+
 ### Nomos tooling issues, for Nomos's own track (recorded 2026-12-08)
 
 Found while linting Program S and recorded at the owner's direction for Nomos's separate development
