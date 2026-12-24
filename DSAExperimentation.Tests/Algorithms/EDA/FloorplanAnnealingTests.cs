@@ -23,6 +23,12 @@ public sealed class FloorplanAnnealingTests
         }
     }
 
+    // Four dominoes around a unit block fill a square of side 3, a floorplan no straight cut takes apart. Its area is the sum of
+    // the five, and none can be smaller.
+    [Fact]
+    public void APinwheel_FillsItsSquare() =>
+        Assert.Equal(9.0, FloorplanAnnealing.Search([2.0, 1.0, 2.0, 1.0, 1.0], [1.0, 2.0, 1.0, 2.0, 1.0], 20_000, seed: 3).Area);
+
     [Fact]
     public void OneBlock_IsItsOwnFloorplan() =>
         Assert.Equal(12.0, FloorplanAnnealing.Search([3.0], [4.0], 10, seed: 1).Area);

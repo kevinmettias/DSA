@@ -62,8 +62,8 @@ public sealed partial class OrdinalTests
     [Fact]
     public void FiniteOrdinals_SumAsTheirCardinalsSum() =>
         Assert.Equal(
-            Cardinal.Finite(3).Plus(Cardinal.Finite(4)),
-            Ordinal.Finite(3).Plus(Ordinal.Finite(4)).Cardinality);
+            [Cardinal.Finite(7), Cardinal.Finite(7)],
+            [Ordinal.Finite(3).Plus(Ordinal.Finite(4)).Cardinality, Cardinal.Finite(3).Plus(Cardinal.Finite(4))]);
 
     [Fact]
     public void Successor_OfOmega_IsOmegaPlusOneAndNoLimit()

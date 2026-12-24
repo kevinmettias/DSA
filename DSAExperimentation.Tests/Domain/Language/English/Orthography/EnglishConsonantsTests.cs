@@ -17,7 +17,7 @@ public sealed partial class EnglishConsonantsTests
     public void Has_IsEveryEnglishLetterThatIsNoVowelForEveryChar() =>
         Assert.All(
             Enumerable.Range(char.MinValue, char.MaxValue + 1).Select(code => (char)code),
-            letter => Assert.Equal(IsEnglishLetter(letter) && !EnglishVowels.Has(letter), EnglishConsonants.Has(letter)));
+            letter => Assert.Equal(IsEnglishLetter(letter) && !"aeiouAEIOU".Contains(letter), EnglishConsonants.Has(letter)));
 
     private static bool IsEnglishLetter(char letter) => letter is >= 'A' and <= 'Z' or >= 'a' and <= 'z';
 }

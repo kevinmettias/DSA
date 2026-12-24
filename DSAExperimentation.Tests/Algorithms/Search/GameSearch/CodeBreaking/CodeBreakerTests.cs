@@ -19,7 +19,20 @@ public sealed partial class CodeBreakerTests
         var narrowed = CodeBreaker<ClassicMastermind, MastermindScoring>.Narrow(codes, 7, answer);
 
         Assert.Equal(codes.Where(secret => MastermindScoring.Score<ClassicMastermind>(7, secret) == answer), narrowed);
-        Assert.NotEmpty(narrowed);
+        Assert.Equal(114, narrowed.Count);
+    }
+
+    // Knuth 1977: after the guess 1122 the answers that can come leave these many of the 1296 codes, and always choosing the guess
+    // whose worst answer leaves fewest finds 1, 6, 62, 533 and 694 of them with one to five guesses.
+    [Fact]
+    public void GuessCounts_Knuth_AreThePublishedOnes()
+    {
+        var codes = CodeSpace<ClassicMastermind>.All();
+        int[] left = [.. codes.CountBy(secret => MastermindScoring.Score<ClassicMastermind>(7, secret)).Select(answer => answer.Value).OrderDescending()];
+        var counts = CodeBreaker<ClassicMastermind, MastermindScoring>.GuessCounts<KnuthMinimax>();
+
+        Assert.Equal([256, 256, 256, 208, 114, 96, 36, 32, 20, 16, 4, 1, 1], left);
+        Assert.Equal([1, 6, 62, 533, 694], codes.CountBy(secret => counts[secret]).OrderBy(guesses => guesses.Key).Select(guesses => guesses.Value));
     }
 
     [Fact]
