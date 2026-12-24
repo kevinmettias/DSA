@@ -1,24 +1,12 @@
+using System.Text.RegularExpressions;
+
 namespace DSAExperimentation.Learning.Tests;
 
 // Precondition-documentation guard for library APIs: an API whose capability does not carry a guarantee
 // must state that precondition in its own source documentation, keeping access capability separate
 // from the mathematical guarantee the algorithm needs.
-public sealed class LibraryPreconditionDocumentationTests
+public sealed partial class LibraryPreconditionDocumentationTests
 {
-    private static readonly string[] UncheckedPreconditionMarkers =
-    [
-        "trusted precondition",
-        "unchecked precondition",
-        "unenforced precondition",
-        "precondition is unenforced",
-        "precondition law",
-        "precondition law, unchecked",
-        "precondition, unchecked",
-        "caller's precondition",
-        "precondition:",
-        "precondition",
-    ];
-
     private static readonly Dictionary<string, string[]> ExpectedPreconditions = new(StringComparer.Ordinal)
     {
         ["DSAExperimentation/Algorithms/Graphs/Traversal/DepthFirst/DepthFirstSearch.cs"] =
@@ -219,12 +207,7 @@ public sealed class LibraryPreconditionDocumentationTests
             .SelectMany(directory => Directory.EnumerateFiles(directory, "*.cs", SearchOption.AllDirectories))
             .Where(path => !path.Contains($"{Path.DirectorySeparatorChar}obj{Path.DirectorySeparatorChar}", StringComparison.Ordinal))
             .Where(path => !path.Contains($"{Path.DirectorySeparatorChar}bin{Path.DirectorySeparatorChar}", StringComparison.Ordinal))
-            .Where(path =>
-            {
-                var text = File.ReadAllText(path);
-
-                return UncheckedPreconditionMarkers.Any(marker => text.Contains(marker, StringComparison.OrdinalIgnoreCase));
-            })
+            .Where(path => Precondition().IsMatch(File.ReadAllText(path)))
             .Select(path => Path.GetRelativePath(root, path).Replace('\\', '/'))
             .Where(relative => !ExpectedPreconditions.ContainsKey(relative))
             .OrderBy(relative => relative, StringComparer.Ordinal)
@@ -232,4 +215,8 @@ public sealed class LibraryPreconditionDocumentationTests
 
         Assert.True(unknown.Count == 0, $"Files documenting an unchecked precondition without a guard: {string.Join(", ", unknown)}.");
     }
+
+    // The whole word: a preconditioner is an approximate solver, and asks nothing of the caller.
+    [GeneratedRegex(@"\bpreconditions?\b", RegexOptions.IgnoreCase)]
+    private static partial Regex Precondition();
 }
