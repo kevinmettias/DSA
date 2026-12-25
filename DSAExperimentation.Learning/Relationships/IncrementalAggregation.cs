@@ -2,6 +2,7 @@ using DSAExperimentation.Learning.Concepts;
 using DSAExperimentation.Learning.Model;
 using DSAExperimentation.Operations.Monoids;
 using DSAExperimentation.Operations.Monoids.Groups;
+using DSAExperimentation.Relations.Graphs.Acyclic;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Fenwick;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Segment;
 
@@ -25,6 +26,11 @@ internal static class IncrementalAggregationRelationships
     private const string FenwickTreeSource =
         "DSAExperimentation/Relations/Graphs/Acyclic/Forests/Fenwick/FenwickTree.cs";
 
+    private const string AcyclicFolder = "DSAExperimentation/Relations/Graphs/Acyclic/";
+    private const string MaintainedFoldSource = $"{AcyclicFolder}Folding/Maintenance/MaintainedFold.cs";
+    private const string KeepChildTreeSource = $"{AcyclicFolder}Folding/Maintenance/KeepChildTree.cs";
+    private const string ComputationGraphSource = $"{AcyclicFolder}ComputationGraph.cs";
+
     private const string MonoidsFolder = "DSAExperimentation/Operations/Monoids/";
     private const string GroupsFolder = $"{MonoidsFolder}Groups/";
     private const string AdditionSource = $"{GroupsFolder}Addition.cs";
@@ -43,6 +49,16 @@ internal static class IncrementalAggregationRelationships
             SegmentTreeSource),
         Relationship.AlternativeImplementation(typeof(FenwickTree<,>), typeof(SegmentTree<,>), FenwickTreeSource),
         Relationship.Requires(typeof(RangeAggregation), typeof(AlgebraicLaw), AdditionSource),
+
+        // Results kept over any graph without cycles: one fold asked for again and again, and one of its repairs is a
+        // range aggregation over the children of a vertex.
+        Relationship.Requires(typeof(MaintainedFold), typeof(DagFold), MaintainedFoldSource),
+        Relationship.Composes(
+            typeof(MaintainedFold),
+            typeof(RangeAggregation),
+            MaintainedFold.TreeOverChildren,
+            KeepChildTreeSource),
+        Relationship.Implements(typeof(ComputationGraph<>), typeof(MaintainedFold), ComputationGraphSource),
 
         // The family's law and its witnesses, in Operations/Monoids and its Groups.
         Relationship.Implements(typeof(Addition<>), typeof(AlgebraicLaw), AdditionSource),

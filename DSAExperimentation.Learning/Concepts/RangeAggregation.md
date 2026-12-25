@@ -204,3 +204,62 @@ recursion, replaced by `BinaryCutFold`.
 
 Every node's result is kept, about 4n of them in the arena, in exchange for O(log n) queries and updates
 where a fold per query would cost O(n).
+
+## Specialization: Maintained fold to Range aggregation
+
+### The guarantee added
+
+The graph is one complete binary tree over a fixed number of leaves, only leaves have a value of their own,
+and only those values change. Every vertex has one parent, so a change goes up a single path.
+
+### The state and operations removed
+
+The rows, the parents by slot, the kept order and the schedule. A place in the array gives the parent and
+the two children by arithmetic, and going up from a leaf is already children first. What stays is the one
+result for each vertex and the combining of two of them.
+
+### The proof obligation
+
+Combining must be associative with an identity (`IMonoid`), so that a query may put together the results of
+subtrees that no vertex of the tree stands for. The maintained fold asks for no such law, because it only
+answers for vertices.
+
+### What fails when the guarantee is false
+
+An operation that is not associative still keeps each vertex right and gives wrong answers for ranges that
+are not one vertex. An added element does not fit the array, and the tree is built again.
+
+### The complexity changed
+
+An update stays O(log n), without the heap that orders the stale vertices and without the comparison that
+could end a change early. New is the query: a maintained fold answers for a vertex, a segment tree for any
+range, in O(log n).
+
+### The specialization mechanism
+
+A representation chosen: the shape of the graph is encoded in the places of an array.
+
+### How each property is realized
+
+By the arithmetic of the places in `BottomUpSegmentTree`, and by the split in the arena of `SegmentTree`.
+The monoid is a struct type argument in both.
+
+### The abstractions eliminated
+
+The editable graph with its order, the repair and the schedule as choices, and the settling of one vertex
+as a call between them.
+
+### The replaced contract
+
+`IMaintainedFold.ResultAt` at the root after `Refresh` of a leaf: `Update` of that leaf and `Query` over
+all of them give the same.
+
+### The dimensions bound and left open
+
+Bound: the graph, to a complete binary tree of fixed size, and the algebra, to a monoid over two children.
+Left open: the element, the monoid, and in `SegmentTree` an action on ranges.
+
+### The resource change
+
+From results, rows, parents and places for each vertex to about two results for each element. The other
+way round it is `KeepChildTree` that puts such a tree over the children of one vertex.

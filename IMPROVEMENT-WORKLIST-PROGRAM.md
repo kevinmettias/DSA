@@ -5468,6 +5468,23 @@ From the owner's discussion of 2026-12-25 about recursive strategies, refined wh
   hold them against the derivation. Two guards refuse a new pair that shares nothing or is not compared.
 - **A result follows a change of its input.** The original computation stays the definition. What keeps its result up to
   date is a strategy that can be exchanged, checked against the original and valued by measurement.
+
+  Built 2026-12-25 for folds over graphs without cycles. `EditableDag` is a graph whose rows can be edited; it refuses a
+  cycle and then has changed nothing. `MaintainedFold` keeps the results, and two parts of it are exchanged freely: which
+  vertices are repaired (`PushInOrder` all that a change reaches, `PullOnDemand` only what is asked for) and what is done
+  at one of them (`RecombineChildren` for any algebra, `AddDifferences` for a commutative group, `KeepChildTree` for a
+  monoid). `RecomputedFold` folds afresh and is what all six pairs are compared with. `ComputationGraph` is now one of
+  them with a formula at each vertex. Learning has the concept as "Maintained fold"; a segment tree is its special case.
+
+  Where the discussion's version looked only one step ahead: it checked the whole graph for cycles at each edit (here
+  only the places between the two ends of a new edge, `ShiftedOrder`); it copied whole columns to make an edit atomic
+  (here the edit itself is undone); it always repaired everything at once; and it gave a vertex two children at most.
+  Counting the unfinished children of each vertex, the usual third way to order the repairs, was looked at and left out:
+  the counts have to be set up over everything a change could reach, which gives up the saving of a change that ends
+  early.
+
+  Open: the timings (`FoldMaintenanceBenchmarks`) wait for a quiet machine. Keeping results of recurrences, whose states
+  are found on the way, is the next larger step and not this one.
 - **One derivative, stated by the function itself.** Metrics, Lagrangians and brackets state a function once, and its
   derivative follows from it.
 

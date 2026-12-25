@@ -2,6 +2,7 @@ using DSAExperimentation.Benchmarks.ProblemSolutions;
 using DSAExperimentation.Benchmarks.StrategySwaps;
 using DSAExperimentation.Learning.Model;
 using DSAExperimentation.Recursion.Recurrences;
+using DSAExperimentation.Relations.Graphs.Acyclic.Folding.Maintenance;
 
 namespace DSAExperimentation.Learning.Concepts;
 
@@ -50,4 +51,18 @@ internal sealed record DagFold : Concept
             ]),
         typeof(ClimbingStairsBenchmarks),
         SpecializationKind.Representation);
+
+    // The same fold asked for again and again while its graph changes. FoldMaintenanceBenchmarks has folding afresh as its
+    // baseline, so what is gained by keeping results, and on which shapes nothing is, can be read there.
+    public static SpecializationRecord ToMaintainedFold { get; } = new(
+        RelationshipEnd.Concept(typeof(DagFold)),
+        RelationshipEnd.Concept(typeof(MaintainedFold)),
+        new SpecializationImplementations(
+            [
+                RelationshipEnd.LibraryType(typeof(DSAExperimentation.Relations.Graphs.Acyclic.Folding.DagFold)),
+                RelationshipEnd.LibraryType(typeof(RecomputedFold<,>)),
+            ],
+            [RelationshipEnd.LibraryType(typeof(MaintainedFold<,,>))]),
+        typeof(FoldMaintenanceBenchmarks),
+        SpecializationKind.AlternativeImplementation);
 }

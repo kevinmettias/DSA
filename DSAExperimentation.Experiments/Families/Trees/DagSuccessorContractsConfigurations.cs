@@ -1,6 +1,7 @@
 using DSAExperimentation.Experiments.Declarations;
 using DSAExperimentation.Relations.Graphs;
 using DSAExperimentation.Relations.Graphs.Acyclic;
+using DSAExperimentation.Relations.Graphs.Acyclic.Editing;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary;
 using DSAExperimentation.Relations.Graphs.Acyclic.Positional;
@@ -9,7 +10,8 @@ using DSAExperimentation.Relations.Graphs.Positional;
 namespace DSAExperimentation.Experiments.Families.Trees;
 
 // The DAG-tier successor configurations (program S; phase 5): the static DAG witness over a shared diamond, the
-// positional DAG over the same diamond, and the binary-tree form derived as a DAG. Each runs
+// positional DAG over the same diamond, the binary-tree form derived as a DAG, and an editable graph read from both
+// ends. Each runs
 // DagSuccessorsContractTests, whose hook type supplies the witness and its roots over a fixture.
 /// <summary>The DAG successor contract family's configurations and their fixture hooks.</summary>
 [Family(typeof(IDagSuccessors<,>), LawSuite = "DagSuccessorsContractTests")]
@@ -57,6 +59,18 @@ public static class DagSuccessorContractsConfigurations
         LawSuiteArguments = new[] { typeof(int), typeof(ChildSlotsChildren<int, BinaryTreeFormSlots<int>>), typeof(FormAsDagHooks) })]
     public static BinaryTreeFormDagSuccessors<int> FormAsDag() => new(SampleForm());
 
+    /// <summary>An editable graph after two vertices have changed places.</summary>
+    /// <returns>The witness.</returns>
+    [Configuration("EditedDag", Rung.Closed, ConfigurationRole.General, ConfigurationStatus.Verified,
+        LawSuiteArguments = new[] { typeof(int), typeof(ListChildren<int>), typeof(EditedDagHooks) })]
+    public static DagRows EditedDag() => Exchanged().Rows;
+
+    /// <summary>The same graph from each vertex to its parents.</summary>
+    /// <returns>The witness.</returns>
+    [Configuration("EditedDagTurnedRound", Rung.Closed, ConfigurationRole.General, ConfigurationStatus.Verified,
+        LawSuiteArguments = new[] { typeof(int), typeof(ParentSlots), typeof(EditedDagTurnedRoundHooks) })]
+    public static DagReaders EditedDagTurnedRound() => Exchanged().Readers;
+
     /// <summary>The shared diamond hooks.</summary>
     public readonly struct SharedDiamondDagHooks
         : IDagSuccessorsHooks<StaticDagSuccessors<RootedTreeTopology, RootedTreeNode, ListChildren<RootedTreeNode>>, RootedTreeNode, ListChildren<RootedTreeNode>>
@@ -82,6 +96,26 @@ public static class DagSuccessorContractsConfigurations
 
             return root;
         }
+    }
+
+    /// <summary>The edited graph's hooks.</summary>
+    public readonly struct EditedDagHooks : IDagSuccessorsHooks<DagRows, int, ListChildren<int>>
+    {
+        /// <inheritdoc/>
+        public static DagRows Successors => Exchanged().Rows;
+
+        /// <inheritdoc/>
+        public static IReadOnlyList<int> Roots => [0, 1, 2, 3];
+    }
+
+    /// <summary>The hooks of the edited graph turned round.</summary>
+    public readonly struct EditedDagTurnedRoundHooks : IDagSuccessorsHooks<DagReaders, int, ParentSlots>
+    {
+        /// <inheritdoc/>
+        public static DagReaders Successors => Exchanged().Readers;
+
+        /// <inheritdoc/>
+        public static IReadOnlyList<int> Roots => [0, 1, 2, 3];
     }
 
     /// <summary>The positional diamond hooks.</summary>
@@ -119,4 +153,17 @@ public static class DagSuccessorContractsConfigurations
             [1, 2, 3, 4, 5, 6],
             [1, 3, Absent, Absent, Absent, Absent],
             [2, 4, 5, Absent, Absent, Absent]);
+
+    // A diamond whose top and one side have changed places.
+    private static EditableDag Exchanged()
+    {
+        var graph = new EditableDag();
+        var bottom = graph.AddVertex();
+        var left = graph.AddVertex(bottom);
+        var right = graph.AddVertex(bottom);
+        var top = graph.AddVertex(left, right);
+        graph.TryEdit(new(left, 0, 1, [top]), new(top, 0, 2, [right, bottom]));
+
+        return graph;
+    }
 }

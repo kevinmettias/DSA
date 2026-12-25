@@ -68,7 +68,10 @@ public static class Memoizer
     /// <summary>Runs a recurrence from a start state, caching results under a given equality.</summary>
     /// <param name="start">The state whose result is wanted.</param>
     /// <param name="recurrence">The recurrence to run; a cycle among its states overflows the stack.</param>
-    /// <param name="comparer">The equality under which two states share one cached result.</param>
+    /// <param name="comparer">
+    /// The equality under which two states share one cached result. It may only call two states equal that have the
+    /// same result; otherwise the answer depends on which of them is reached first.
+    /// </param>
     /// <returns>The result <paramref name="recurrence"/> gives for <paramref name="start"/>.</returns>
     public static TResult Memoize<TState, TResult>(
         TState start,

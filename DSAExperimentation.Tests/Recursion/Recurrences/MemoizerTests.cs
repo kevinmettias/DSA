@@ -61,6 +61,23 @@ public sealed partial class MemoizerTests
         Assert.Equal(2, recurrence.Calls);
     }
 
+    // What a comparer leaves out must not matter to the result. 0 leads to 3 directly and by way of 1 and 2, so the lengths
+    // are 1 and 3. When states are told apart by their vertex alone, 3 has the length of whichever way came first, and the
+    // sum is wrong in a different way for each order of the children.
+    [Fact]
+    public void Memoize_WithAComparerThatLeavesOutTooMuch_DependsOnTheOrder()
+    {
+        var byVertex = EqualityComparer<(int Vertex, int Length)>.Create(
+            (left, right) => left.Vertex == right.Vertex, state => state.Vertex);
+        var longWayFirst = new LengthsOfAllWaysDown([[1, 3], [2], [3], []]);
+        var shortWayFirst = new LengthsOfAllWaysDown([[3, 1], [2], [3], []]);
+
+        Assert.Equal(4, Memoizer.Memoize<(int Vertex, int Length), int>((0, 0), longWayFirst));
+        Assert.Equal(4, Memoizer.Memoize<(int Vertex, int Length), int>((0, 0), shortWayFirst));
+        Assert.Equal(6, Memoizer.Memoize<(int Vertex, int Length), int>((0, 0), longWayFirst, byVertex));
+        Assert.Equal(2, Memoizer.Memoize<(int Vertex, int Length), int>((0, 0), shortWayFirst, byVertex));
+    }
+
     [Fact]
     public void Memoize_StartStateIsBaseCase_ReturnsWithoutRecursing()
     {
