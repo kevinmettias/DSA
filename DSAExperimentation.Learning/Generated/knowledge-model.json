@@ -150383,12 +150383,33 @@
     {
       "from": "DSAExperimentation.Operations.Semirings.FloatingPlusTimes\u00601",
       "kind": "implements",
+      "to": "DSAExperimentation.Operations.Semirings.IArithmetic\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Operations.Semirings.FloatingPlusTimes\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.Operations.Semirings.ILawfulArithmetic\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Operations.Semirings.FloatingPlusTimes\u00601",
+      "kind": "implements",
       "to": "DSAExperimentation.Operations.Semirings.IRoundedSemiring\u00601",
       "evidence": "Declared",
       "source": "declaration: implemented interface"
     },
     {
       "from": "DSAExperimentation.Operations.Semirings.FloatingPlusTimes\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.Operations.Semirings.ISemiringOperations\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Operations.Semirings.IArithmetic\u00601",
       "kind": "implements",
       "to": "DSAExperimentation.Operations.Semirings.ISemiringOperations\u00601",
       "evidence": "Declared",
@@ -150454,6 +150475,27 @@
       "from": "DSAExperimentation.Operations.Semirings.IKleeneAlgebra\u00601",
       "kind": "implements",
       "to": "DSAExperimentation.Operations.Semirings.ISemiring\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Operations.Semirings.ILawfulArithmetic\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.Operations.Semirings.IArithmetic\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Operations.Semirings.ILawfulArithmetic\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.Operations.Semirings.IRoundedSemiring\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Operations.Semirings.ILawfulArithmetic\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.Operations.Semirings.ISemiringOperations\u00601",
       "evidence": "Declared",
       "source": "declaration: implemented interface"
     },
@@ -150843,6 +150885,48 @@
       "source": "declaration: implemented interface"
     },
     {
+      "from": "DSAExperimentation.Operations.Semirings.Rings.Fields.FieldArithmetic\u00602",
+      "kind": "implements",
+      "to": "DSAExperimentation.Operations.Semirings.IArithmetic\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Operations.Semirings.Rings.Fields.FieldArithmetic\u00602",
+      "kind": "implements",
+      "to": "DSAExperimentation.Operations.Semirings.ILawfulArithmetic\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Operations.Semirings.Rings.Fields.FieldArithmetic\u00602",
+      "kind": "implements",
+      "to": "DSAExperimentation.Operations.Semirings.IRoundedSemiring\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Operations.Semirings.Rings.Fields.FieldArithmetic\u00602",
+      "kind": "implements",
+      "to": "DSAExperimentation.Operations.Semirings.ISemiringOperations\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Operations.Semirings.Rings.Fields.FieldArithmetic\u00602",
+      "kind": "implements",
+      "to": "DSAExperimentation.Operations.Semirings.ISemiring\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Operations.Semirings.Rings.Fields.FieldArithmetic\u00602",
+      "kind": "requires",
+      "to": "DSAExperimentation.Operations.Semirings.Rings.Fields.IField\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
       "from": "DSAExperimentation.Operations.Semirings.Rings.Fields.IField\u00601",
       "kind": "implements",
       "to": "DSAExperimentation.Operations.Monoids.Groups.IAbelianGroup\u00601",
@@ -151240,6 +151324,48 @@
       "to": "DSAExperimentation.Operations.Monoids.IUnitalMagma\u00601",
       "evidence": "Declared",
       "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Operations.Semirings.Rings.IntegerArithmetic\u00602",
+      "kind": "implements",
+      "to": "DSAExperimentation.Operations.Semirings.IArithmetic\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Operations.Semirings.Rings.IntegerArithmetic\u00602",
+      "kind": "implements",
+      "to": "DSAExperimentation.Operations.Semirings.ILawfulArithmetic\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Operations.Semirings.Rings.IntegerArithmetic\u00602",
+      "kind": "implements",
+      "to": "DSAExperimentation.Operations.Semirings.IRoundedSemiring\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Operations.Semirings.Rings.IntegerArithmetic\u00602",
+      "kind": "implements",
+      "to": "DSAExperimentation.Operations.Semirings.ISemiringOperations\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Operations.Semirings.Rings.IntegerArithmetic\u00602",
+      "kind": "implements",
+      "to": "DSAExperimentation.Operations.Semirings.ISemiring\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Operations.Semirings.Rings.IntegerArithmetic\u00602",
+      "kind": "requires",
+      "to": "DSAExperimentation.Operations.Semirings.Rings.IEuclideanRing\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
     },
     {
       "from": "DSAExperimentation.Operations.Semirings.Rings.MultiplicativeCommutativeMonoid\u00602",
@@ -151707,6 +151833,55 @@
       "from": "DSAExperimentation.Operations.Semirings.Rings.Residues.PrimeField\u00601",
       "kind": "requires",
       "to": "DSAExperimentation.Operations.Semirings.Rings.Residues.IPrimeModulus",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Operations.Semirings.Rings.Residues.WrappedInteger\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.Operations.Semirings.IArithmetic\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Operations.Semirings.Rings.Residues.WrappedInteger\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.Operations.Semirings.ILawfulArithmetic\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Operations.Semirings.Rings.Residues.WrappedInteger\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.Operations.Semirings.IRoundedSemiring\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Operations.Semirings.Rings.Residues.WrappedInteger\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.Operations.Semirings.ISemiringOperations\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Operations.Semirings.Rings.Residues.WrappedInteger\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.Operations.Semirings.ISemiring\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Operations.Semirings.Rings.Residues.WrappedInteger\u00601",
+      "kind": "requires",
+      "to": "DSAExperimentation.Operations.Semirings.Rings.Residues.IWordWidth",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Operations.Semirings.Rings.RingInteger",
+      "kind": "requires",
+      "to": "DSAExperimentation.Operations.Semirings.Rings.IRing\u00601",
       "evidence": "Declared",
       "source": "declaration: generic constraint"
     },
@@ -153184,6 +153359,20 @@
       "from": "DSAExperimentation.Relations.Equivalences.QuickFind",
       "kind": "implements",
       "to": "DSAExperimentation.Relations.Equivalences.IDisjointSets",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Circuits.GateCost",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Arithmetic.IFormulaCost",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Circuits.HighLevelSynthesis\u002BLowering",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Arithmetic.ArithmeticExpression\u002BIReading\u00601",
       "evidence": "Declared",
       "source": "declaration: implemented interface"
     },
@@ -157059,6 +157248,209 @@
       "source": "declaration: generic constraint"
     },
     {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Arithmetic.ArithmeticExpression",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.INamedTerm\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Arithmetic.ArithmeticExpression",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.ITerm\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Arithmetic.ArithmeticExpression\u002BConstant",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.INamedTerm\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Arithmetic.ArithmeticExpression\u002BConstant",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.ITerm\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Arithmetic.ArithmeticExpression\u002BDifference",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.INamedTerm\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Arithmetic.ArithmeticExpression\u002BDifference",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.ITerm\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Arithmetic.ArithmeticExpression\u002BMapping\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Arithmetic.ArithmeticExpression\u002BIReading\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Arithmetic.ArithmeticExpression\u002BProduct",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.INamedTerm\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Arithmetic.ArithmeticExpression\u002BProduct",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.ITerm\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Arithmetic.ArithmeticExpression\u002BQuotient",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.INamedTerm\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Arithmetic.ArithmeticExpression\u002BQuotient",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.ITerm\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Arithmetic.ArithmeticExpression\u002BReader\u00601",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Folding.IFoldAlgebra\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Arithmetic.ArithmeticExpression\u002BRebuilder",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Arithmetic.ArithmeticExpression\u002BIReading\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Arithmetic.ArithmeticExpression\u002BSum",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.INamedTerm\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Arithmetic.ArithmeticExpression\u002BSum",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.ITerm\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Arithmetic.ArithmeticExpression\u002BVariable",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.INamedTerm\u00602",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Arithmetic.ArithmeticExpression\u002BVariable",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.ITerm\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Arithmetic.ArithmeticIdentity\u002BDegree",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Arithmetic.ArithmeticExpression\u002BIReading\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Arithmetic.ArithmeticIdentity\u002BUnreduced",
+      "kind": "implements",
+      "to": "DSAExperimentation.Operations.Semirings.IArithmetic\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Arithmetic.ArithmeticIdentity\u002BUnreduced",
+      "kind": "implements",
+      "to": "DSAExperimentation.Operations.Semirings.ISemiringOperations\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Arithmetic.ArithmeticRewriter\u00602",
+      "kind": "requires",
+      "to": "DSAExperimentation.Operations.Semirings.ILawfulArithmetic\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Arithmetic.ArithmeticRules",
+      "kind": "requires",
+      "to": "DSAExperimentation.Operations.Semirings.ILawfulArithmetic\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Arithmetic.Differentiation",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Arithmetic.ArithmeticExpression\u002BIReading\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Arithmetic.Evaluation\u00602",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Arithmetic.ArithmeticExpression\u002BIReading\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Arithmetic.Evaluation\u00602",
+      "kind": "requires",
+      "to": "DSAExperimentation.Operations.Semirings.IArithmetic\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Arithmetic.PricedOperations",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Arithmetic.IFormulaCost",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Arithmetic.Pricing",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Arithmetic.ArithmeticExpression\u002BIReading\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Arithmetic.StackProgram",
+      "kind": "requires",
+      "to": "DSAExperimentation.Operations.Semirings.IArithmetic\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Arithmetic.StackProgram\u002BCompilation",
+      "kind": "implements",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Arithmetic.ArithmeticExpression\u002BIReading\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
       "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.BooleanAnd",
       "kind": "implements",
       "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.INamedTerm\u00602",
@@ -157185,6 +157577,20 @@
       "source": "declaration: generic constraint"
     },
     {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.RewriteSystem\u00602",
+      "kind": "requires",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.INamedTerm\u00602",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.RewriteSystem\u00602\u002BStep",
+      "kind": "requires",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.INamedTerm\u00602",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
       "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Term",
       "kind": "implements",
       "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.INamedTerm\u00602",
@@ -157202,6 +157608,13 @@
       "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.TermLayer\u00602",
       "kind": "requires",
       "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.ITerm\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.TermMatching",
+      "kind": "requires",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.INamedTerm\u00602",
       "evidence": "Declared",
       "source": "declaration: generic constraint"
     },
@@ -157326,6 +157739,13 @@
     },
     {
       "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.TermParts\u00601",
+      "kind": "requires",
+      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.ITerm\u00601",
+      "evidence": "Declared",
+      "source": "declaration: generic constraint"
+    },
+    {
+      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.TermPosition\u00601",
       "kind": "requires",
       "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.ITerm\u00601",
       "evidence": "Declared",
@@ -158042,13 +158462,6 @@
       "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Typing.PolyVariable",
       "kind": "implements",
       "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.ITerm\u00601",
-      "evidence": "Declared",
-      "source": "declaration: implemented interface"
-    },
-    {
-      "from": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Typing.SystemF\u002BTypeNamesReading",
-      "kind": "implements",
-      "to": "DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Typing.PolyTerm\u002BIReading\u00601",
       "evidence": "Declared",
       "source": "declaration: implemented interface"
     },
@@ -168801,6 +169214,13 @@
       "from": "DSAExperimentation.Values.Numbers.ComplexNumbers.Complex",
       "kind": "implements",
       "to": "DSAExperimentation.Operations.Semirings.ISemiringOperations\u00601",
+      "evidence": "Declared",
+      "source": "declaration: implemented interface"
+    },
+    {
+      "from": "DSAExperimentation.Values.Numbers.DualNumbers.DualNumber",
+      "kind": "implements",
+      "to": "DSAExperimentation.Operations.Semirings.IArithmetic\u00601",
       "evidence": "Declared",
       "source": "declaration: implemented interface"
     },

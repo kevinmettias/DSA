@@ -5111,6 +5111,17 @@ Done when:
 - the derivative agrees with the one `DualNumber` gives;
 - a reading that lacks a case does not compile.
 
+Done 2026-12-25 (ARCHITECTURE.md §13.15). `ArithmeticExpression` is the one description, with quotients as well, and
+`ExpressionNode` is gone. Its readings are `Evaluation`, `StackProgram`, `Differentiation`, `Pricing` and
+`HighLevelSynthesis`, and a test reads from the source that none names another.
+
+What the plan did not have:
+- Proof E gives number types with a ring or a field, and a formula needs a quotient and the integers written in it too.
+  `IArithmetic` is that contract, with a witness for a ring that divides with a remainder and one for a field.
+- The gates compute on words that go around, and the library had no number type for those. `WrappedInteger` is one, so
+  the gates and the evaluation are compared as they are: every formula of one operation on every input of four bits,
+  and of two on every input of three.
+
 **I. Rewriting by laws.** `RewriteSystem` applies whatever rules it is given and takes them on trust. Here each rule
 names the law it rests on, and the law has the strength of proof E.
 
@@ -5122,6 +5133,23 @@ Done when:
   used;
 - a planted false rule, x − x → 1, is caught.
 
+Done 2026-12-25 (ARCHITECTURE.md §13.15). Numbers say of each `ArithmeticLaw` whether they keep it exactly, up to a
+stated error or not at all. `ArithmeticRules.KeptBy` gives the rules for one kind of numbers, and `ArithmeticRewriter`
+refuses any other. `Cheapest` compares the formulas that the rules reach and says how it chose.
+
+What changed on the way:
+- Evaluating both sides over fractions became a proof. Two formulas that agree on a grid with one point more than the
+  degree in each input are one fraction, and each rule is checked that way when it is made.
+- Equal values are not enough. x → x·y / y has the same value wherever both sides have one, and no value where y is 0.
+  A rule that brings in a new divisor is refused.
+- Fractions cannot tell whether a rule names the right law, because they keep all of them. The tests try each rule over
+  three-bit words and over integers, where a rule holds exactly when its law is kept.
+- `RewriteSystem`, and the matching under it, now works on any family of terms and not only on `Term`.
+
+Left open: the cost of a formula over doubles in time, which needs a quiet machine; the gates are a measured cost that
+does not. The search keeps every formula whole, so a sum of more than five or six terms has more ways to be written than
+the limit allows. The answer says when that happened.
+
 **J. Reading and changing one part of a nested value.** Describe the place once and get reading, replacing and undoing
 from it. Records in the library are changed with `with`, and changing a part deep inside takes one `with` for each
 level.
@@ -5131,6 +5159,16 @@ Done when:
   nothing, and putting twice equals putting once;
 - places compose, and a place that may be absent says so in its type;
 - proof G's description gives the places of a shape, and one real change to a nested value in the library uses them.
+
+Done 2026-12-25 (ARCHITECTURE.md §13.16). `Place` and `OptionalPlace` are in `Products/Places/`, and the generator of
+proof G writes a place for every case and every parameter of a family. System F's renaming of a type variable goes
+through them: the cases with a type written in them are listed once, and finding the type variables in use reads
+through the same list, where it was a reading with five methods.
+
+Undoing is by place and not by keeping the earlier value. The undo puts one part back, and a change made elsewhere since
+then stays.
+
+With this one the ten proofs are done, apart from the timings that wait for a quiet machine.
 
 #### Batch 3: make nomos see it
 

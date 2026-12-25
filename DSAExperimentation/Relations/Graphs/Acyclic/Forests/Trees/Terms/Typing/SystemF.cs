@@ -1,4 +1,5 @@
 using System.Collections.Immutable;
+using DSAExperimentation.Products.Places;
 
 namespace DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Typing;
 
@@ -59,7 +60,12 @@ public sealed record PolyTypeApp(PolyTerm Term, PolyType TypeArgument) : PolyTer
 /// <summary>Type checking for System F with explicit type abstraction and application.</summary>
 public static class SystemF
 {
-    private static readonly TypeNamesReading TypeNames = new();
+    // Where a node of a term has a type written in it. Whatever is done with the types in a term goes through these.
+    private static readonly ImmutableArray<OptionalPlace<PolyTerm, PolyType>> WrittenTypes =
+    [
+        PolyTerm.Places.PolyAbs.Case.Then(PolyTerm.Places.PolyAbs.ParameterType),
+        PolyTerm.Places.PolyTypeApp.Case.Then(PolyTerm.Places.PolyTypeApp.TypeArgument),
+    ];
 
     /// <summary>Checks a term and returns its type.</summary>
     /// <param name="environment">The term-variable typing environment.</param>
@@ -95,7 +101,7 @@ public static class SystemF
 
         if (inScope.Contains(binder))
         {
-            var fresh = TermNames.Fresh(binder, new HashSet<string>([.. inScope, .. body.Fold(TypeNames)], StringComparer.Ordinal));
+            var fresh = TermNames.Fresh(binder, new HashSet<string>([.. inScope, .. TypeVariablesOf(body)], StringComparer.Ordinal));
             (binder, body) = (fresh, Renamed(body, binder, fresh));
         }
 
@@ -107,15 +113,34 @@ public static class SystemF
     private static PolyTerm Renamed(PolyTerm term, string variable, string name)
     {
         var renamed = new PolyVariable(name);
-        return TermRecursion.Unfold<PolyTerm, PolyTerm>(term, node => node switch
+        return TermRecursion.Unfold<PolyTerm, PolyTerm>(term, node =>
+            node is PolyTypeAbs abstraction && abstraction.TypeVariable == variable
+                ? TermRecursion.Finished(node)
+                : TermRecursion.Open(WrittenTypes.Aggregate(
+                    node, (changed, place) => place.Change(changed, type => type.Substitute(variable, renamed)))));
+    }
+
+    // Every type variable that a term names, bound or free.
+    private static IEnumerable<string> TypeVariablesOf(PolyTerm term)
+    {
+        foreach (var position in TermPosition<PolyTerm>.In(term))
         {
-            PolyAbs abstraction => TermRecursion.Open<PolyTerm>(
-                abstraction with { ParameterType = abstraction.ParameterType.Substitute(variable, renamed) }),
-            PolyTypeApp application => TermRecursion.Open<PolyTerm>(
-                application with { TypeArgument = application.TypeArgument.Substitute(variable, renamed) }),
-            PolyTypeAbs abstraction when abstraction.TypeVariable == variable => TermRecursion.Finished(node),
-            _ => TermRecursion.Open(node),
-        });
+            if (position.Node is PolyTypeAbs abstraction)
+            {
+                yield return abstraction.TypeVariable;
+            }
+
+            foreach (var place in WrittenTypes)
+            {
+                if (place.TryRead(position.Node, out var type))
+                {
+                    foreach (var name in type.FreeNames())
+                    {
+                        yield return name;
+                    }
+                }
+            }
+        }
     }
 
     private static PolyType Apply(PolyApp application, IReadOnlyDictionary<string, PolyType> environment)
@@ -149,22 +174,5 @@ public static class SystemF
             [name] = type,
         };
         return extended;
-    }
-
-    // Every type variable that a term names, bound or free.
-    private sealed class TypeNamesReading : PolyTerm.IReading<ImmutableHashSet<string>>
-    {
-        public ImmutableHashSet<string> PolyVar(string name) => [];
-
-        public ImmutableHashSet<string> PolyAbs(string parameter, PolyType parameterType, ImmutableHashSet<string> body) =>
-            body.Union(parameterType.FreeNames());
-
-        public ImmutableHashSet<string> PolyApp(ImmutableHashSet<string> function, ImmutableHashSet<string> argument) =>
-            function.Union(argument);
-
-        public ImmutableHashSet<string> PolyTypeAbs(string typeVariable, ImmutableHashSet<string> body) => body.Add(typeVariable);
-
-        public ImmutableHashSet<string> PolyTypeApp(ImmutableHashSet<string> term, PolyType typeArgument) =>
-            term.Union(typeArgument.FreeNames());
     }
 }

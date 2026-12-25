@@ -88,6 +88,18 @@ public sealed class SystemFTests
         Assert.Equal(new PolyArrow(first, new PolyArrow(second, first)), type);
     }
 
+    // ΛX. identity @X, where a variable in scope has a type that mentions another X. The X that identity is applied to
+    // belongs to the binder, so it is renamed with it.
+    [Fact]
+    public void Infer_ARenamedTypeAbstraction_RenamesTheTypeArgumentsInside()
+    {
+        var integer = new PolyConstant("Int");
+        var environment = new Dictionary<string, PolyType> { ["x"] = new PolyVariable("X"), ["identity"] = IdentityType("A") };
+        var term = new PolyTypeAbs("X", new PolyTypeApp(new PolyVar("identity"), new PolyVariable("X")));
+
+        Assert.Equal(new PolyArrow(integer, integer), SystemF.Infer(environment, new PolyTypeApp(term, integer)));
+    }
+
     [Fact]
     public void Infer_AnArgumentTypeThatDiffersOnlyInItsBoundName_IsAccepted()
     {

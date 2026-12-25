@@ -32,9 +32,11 @@ public sealed class ExactLawClaimTests
     [
         typeof(ArithmeticFunctionRing<,>),
         typeof(DirectProduct<,,,>),
+        typeof(FieldArithmetic<,>),
         typeof(Fraction<,>),
         typeof(GaussianExtension<,>),
         typeof(GrothendieckGroup<,>),
+        typeof(IntegerArithmetic<,>),
         typeof(MultiplicativeCommutativeMonoid<,>),
         typeof(MultiplicativeGroup<,>),
         typeof(MultiplicativeMonoid<,>),

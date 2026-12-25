@@ -1,5 +1,8 @@
 using DSAExperimentation.Domain.Computing.Circuits;
+using DSAExperimentation.Operations.Semirings.Rings.Residues;
 using DSAExperimentation.Relations.Graphs.Acyclic.Circuits;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Arithmetic;
+using DSAExperimentation.Tests.Relations.Graphs.Acyclic.Forests.Trees.Terms.Arithmetic;
 using DSAExperimentation.Values.Numbers.ComplexNumbers;
 
 namespace DSAExperimentation.Tests.Relations.Graphs.Acyclic.Circuits;
@@ -50,6 +53,8 @@ public sealed class CircuitTests
         { Number(-1) * Z, (_, _, z) => -z },
         { X - X, (_, _, _) => 0 },
         { (Number(0) * X) + Number(6), (_, _, _) => 6 },
+        { X / Number(3), (x, _, _) => Signed(x) / 3 },
+        { (X * Y) / Number(-2), (x, y, _) => Signed(x * y) / -2 },
     };
 
     // The circuit has to compute what the description says on every input, here for all words of four bits.
@@ -67,6 +72,24 @@ public sealed class CircuitTests
 
             Assert.Equal(meaning(assignment & 15, (assignment >> 4) & 15, assignment >> 8) & 15, output);
         }
+    }
+
+    // The same formula evaluated and turned into gates, for every formula of one operation over words of four bits and of
+    // two over words of three, on every input. Where the evaluation divides by 0 it has no value to compare.
+    [Fact]
+    public void HighLevelSynthesis_AgreesWithTheEvaluationOnEveryInput()
+    {
+        AssertAgrees<FourBits>(ArithmeticFormulas.WithOperations(1, X, Y, Number(-3)));
+        AssertAgrees<ThreeBits>(ArithmeticFormulas.WithOperations(2, X, Y, Number(-3)));
+    }
+
+    // −1 for a dividend that is not negative and 1 for one that is.
+    [Fact]
+    public void HighLevelSynthesis_AQuotientByZero_HasTheOutputThatIsDocumented()
+    {
+        var circuit = HighLevelSynthesis.Lower(X / Number(0), 4);
+
+        Assert.All(Enumerable.Range(-8, 16), x => Assert.Equal(x < 0 ? 1 : -1, Signed(Output(circuit, x & 15))));
     }
 
     // Multiplying by four only moves the wires, and the two empty places share one gate that gives zero. A product
@@ -149,4 +172,43 @@ public sealed class CircuitTests
     }
 
     private static ArithmeticExpression Number(long value) => new ArithmeticExpression.Constant(value);
+
+    private static void AssertAgrees<TWidth>(IReadOnlyList<ArithmeticExpression> formulas)
+        where TWidth : struct, IWordWidth
+    {
+        foreach (var formula in formulas.Where(formula => formula.FreeNames().Count > 0))
+        {
+            var circuit = HighLevelSynthesis.Lower(formula, TWidth.Bits);
+            for (var assignment = 0; assignment < 1 << (2 * TWidth.Bits); assignment++)
+            {
+                long[] inputs = [WrappedInteger<TWidth>.FromInteger(assignment), WrappedInteger<TWidth>.FromInteger(assignment >> TWidth.Bits)];
+                try
+                {
+                    var value = formula.Fold(new Evaluation<WrappedInteger<TWidth>, long>(inputs));
+                    Assert.Equal(value, WrappedInteger<TWidth>.FromInteger(Output(circuit, assignment)));
+                }
+                catch (DivideByZeroException)
+                {
+                }
+            }
+        }
+    }
+
+    // The output word of a circuit whose input words are the bits of one number.
+    private static int Output(BooleanCircuit circuit, int assignment) => circuit
+        .Evaluate([.. Enumerable.Range(0, circuit.InputCount).Select(bit => ((assignment >> bit) & 1) != 0)])
+        .Select((bit, index) => bit ? 1 << index : 0).Sum();
+
+    // The number that a word of four bits stands for.
+    private static int Signed(int word) => (int)WrappedInteger<FourBits>.FromInteger(word);
+
+    private readonly struct ThreeBits : IWordWidth
+    {
+        public static int Bits => 3;
+    }
+
+    private readonly struct FourBits : IWordWidth
+    {
+        public static int Bits => 4;
+    }
 }

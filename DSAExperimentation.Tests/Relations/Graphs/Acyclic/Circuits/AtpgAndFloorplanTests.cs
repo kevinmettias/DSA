@@ -1,4 +1,5 @@
 using DSAExperimentation.Relations.Graphs.Acyclic.Circuits;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Arithmetic;
 using DSAExperimentation.Relations.Spaces.Packings;
 
 namespace DSAExperimentation.Tests.Relations.Graphs.Acyclic.Circuits;

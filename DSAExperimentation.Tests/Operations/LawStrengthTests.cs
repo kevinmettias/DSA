@@ -10,6 +10,7 @@ using DSAExperimentation.Products.Sequences.Scans;
 using DSAExperimentation.Relations.Graphs;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Fenwick;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Binary.Segment;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Arithmetic;
 using DSAExperimentation.Relations.Graphs.Automata;
 using DSAExperimentation.Relations.Graphs.Paths;
 using DSAExperimentation.Tests.Operations.Fixtures;
@@ -81,6 +82,12 @@ public sealed partial class LawStrengthTests
         [$"{nameof(TropicalPolynomial)}.{nameof(TropicalPolynomial.EvaluatePolynomial)}"] = Strength.Rounded,
         [typeof(SemiringOrder<,>).Name] = Strength.Rounded,
         [typeof(LexicographicProduct<,,,>).Name] = Strength.Rounded,
+
+        // A rewriter asks its numbers how nearly each law holds and refuses the rules that do not hold nearly enough.
+        [typeof(ArithmeticRewriter<,>).Name] = Strength.Rounded,
+        [$"{nameof(ArithmeticRules)}.{nameof(ArithmeticRules.KeptBy)}"] = Strength.Rounded,
+        [typeof(Evaluation<,>).Name] = Strength.Operations,
+        [$"{nameof(StackProgram)}.{nameof(StackProgram.Run)}"] = Strength.Operations,
 
         [typeof(UnitEdges<,,>).Name] = Strength.Operations,
         [typeof(UnitWeights<,,,>).Name] = Strength.Operations,

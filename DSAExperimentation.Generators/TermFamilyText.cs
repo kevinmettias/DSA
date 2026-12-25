@@ -13,6 +13,7 @@ internal static class TermFamilyText
 {
     private const string Terms = "global::" + TermFamilyMarks.Terms;
     private const string Folding = "global::DSAExperimentation.Relations.Graphs.Folding";
+    private const string PlacesInside = "global::DSAExperimentation.Products.Places";
 
     private static readonly SymbolDisplayFormat Qualified = SymbolDisplayFormat.FullyQualifiedFormat
         .AddMiscellaneousOptions(SymbolDisplayMiscellaneousOptions.IncludeNullableReferenceTypeModifier);
@@ -52,6 +53,7 @@ internal static class TermFamilyText
             AppendNames(text, family, self, names);
         }
 
+        AppendPlaces(text, family, self);
         AppendFold(text, family, self);
         return text.Append("}\n").ToString().Replace("\r\n", "\n");
     }
@@ -176,6 +178,41 @@ internal static class TermFamilyText
                     {{Terms}}.TermNames.Substitute<{{self}}, {{names}}>(this, replacements);
 
             """);
+    }
+
+    private static void AppendPlaces(StringBuilder text, TermFamily family, string self) => text.Append($$"""
+
+            /// <summary>The places inside a term: for each case, the term as a node of that case, and each parameter of it.</summary>
+            public static class Places
+            {
+        {{string.Join("\n\n", family.Cases.Select(one => PlacesOf(one, self)))}}
+            }
+
+
+        """);
+
+    private static string PlacesOf(TermCase one, string self)
+    {
+        var node = Name(one.Symbol);
+        var parameters = one.Parameters.Select(target => $$"""
+
+
+                    /// <summary>The parameter {{target.Property}}.</summary>
+                    public static {{PlacesInside}}.Place<{{node}}, {{Name(target.Type)}}> {{target.Property}} { get; } = new(
+                        node => node.{{target.Property}},
+                        (node, part) => {{Construct(one, parameter => parameter == target ? "part" : $"node.{parameter.Property}", null)}});
+        """);
+
+        return $$"""
+                /// <summary>The places of the case {{one.Symbol.Name}}.</summary>
+                public static class {{one.Symbol.Name}}
+                {
+                    /// <summary>The term itself, when it is of this case.</summary>
+                    public static {{PlacesInside}}.OptionalPlace<{{self}}, {{node}}> Case { get; } = new(
+                        ({{self}} whole, [global::System.Diagnostics.CodeAnalysis.MaybeNullWhen(false)] out {{node}} part) => (part = whole as {{node}}) is not null,
+                        (_, part) => part);{{string.Concat(parameters)}}
+                }
+        """;
     }
 
     private static void AppendFold(StringBuilder text, TermFamily family, string self)

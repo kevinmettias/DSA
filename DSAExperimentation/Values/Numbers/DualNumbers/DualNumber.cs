@@ -16,7 +16,7 @@ namespace DSAExperimentation.Values.Numbers.DualNumbers;
 /// <summary>The dual-number ring R[ε]/(ε²), where ε is a nonzero nilpotent.</summary>
 /// <param name="Real">The real part.</param>
 /// <param name="Infinitesimal">The coefficient of ε.</param>
-public readonly record struct DualNumber(double Real, double Infinitesimal) : IRoundedSemiring<DualNumber>
+public readonly record struct DualNumber(double Real, double Infinitesimal) : IRoundedSemiring<DualNumber>, IArithmetic<DualNumber>
 {
     // A coefficient of a product is rounded as a product and again as a sum.
     private const int ProductRoundings = 2;
@@ -45,4 +45,22 @@ public readonly record struct DualNumber(double Real, double Infinitesimal) : IR
         new(
             left.Real * right.Real,
             (left.Real * right.Infinitesimal) + (left.Infinitesimal * right.Real));
+
+    /// <inheritdoc/>
+    public static DualNumber FromInteger(long value) => new(value, 0.0);
+
+    /// <inheritdoc/>
+    public static DualNumber Subtract(DualNumber left, DualNumber right) =>
+        new(left.Real - right.Real, left.Infinitesimal - right.Infinitesimal);
+
+    // The number q + rε with (q + rε)(c + dε) = a + bε has qc = a and rc + qd = b.
+    /// <summary>Divides one dual number by another.</summary>
+    /// <param name="dividend">The number to divide.</param>
+    /// <param name="divisor">The number to divide by. ε has no inverse, so its real part must not be 0.</param>
+    /// <returns>The number whose product with the divisor is the dividend, up to rounding.</returns>
+    public static DualNumber Divide(DualNumber dividend, DualNumber divisor)
+    {
+        var real = dividend.Real / divisor.Real;
+        return new(real, (dividend.Infinitesimal - (real * divisor.Infinitesimal)) / divisor.Real);
+    }
 }

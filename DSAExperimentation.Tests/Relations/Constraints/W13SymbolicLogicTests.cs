@@ -47,10 +47,10 @@ public sealed class W13SymbolicLogicTests
         var x = Term.Variable("x");
         var y = Term.Variable("y");
         var zero = Term.Constant("0");
-        var system = new RewriteSystem(
+        var system = new RewriteSystem<Term, string>(
         [
-            new RewriteRule(Term.Function("plus", zero, x), x),
-            new RewriteRule(Term.Function("plus", Term.Function("s", x), y), Term.Function("s", Term.Function("plus", x, y))),
+            new RewriteRule<Term>(Term.Function("plus", zero, x), x),
+            new RewriteRule<Term>(Term.Function("plus", Term.Function("s", x), y), Term.Function("s", Term.Function("plus", x, y))),
         ]);
         var term = Term.Function("plus", Term.Function("s", zero), Term.Function("s", zero));
 

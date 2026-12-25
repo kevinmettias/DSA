@@ -2015,10 +2015,10 @@
           "id": "r148",
           "sourceText": "(2) HLS is the lowering from a declared description (\"add these N-bit numbers\") to the structural realization, with the law that the realization computes the declared function.",
           "status": "covered",
-          "notes": "Any expression in +, - and x over n-bit words is lowered to gates, and the circuit is checked against the expression on every input of four bits.",
+          "notes": "Any formula in the four operations over n-bit words is lowered to gates, and the circuit is checked against evaluating the formula on every input of three and four bits.",
           "evidence": [
             "DSAExperimentation/Relations/Graphs/Acyclic/Circuits/HighLevelSynthesis.cs",
-            "DSAExperimentation/Relations/Graphs/Acyclic/Circuits/ArithmeticExpression.cs"
+            "DSAExperimentation/Relations/Graphs/Acyclic/Forests/Trees/Terms/Arithmetic/ArithmeticExpression.cs"
           ],
           "symbol": "HighLevelSynthesis",
           "tests": [

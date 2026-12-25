@@ -14,7 +14,7 @@ public sealed class RewriteSystemTests
     [Fact]
     public void NormalizeOutermost_ReturnsToTheRootAfterAnArgumentChanges()
     {
-        var system = new RewriteSystem([new RewriteRule(Term.Function("f", B), C), new RewriteRule(A, B)]);
+        var system = new RewriteSystem<Term, string>([new RewriteRule<Term>(Term.Function("f", B), C), new RewriteRule<Term>(A, B)]);
 
         Assert.Equal(C, system.NormalizeOutermost(Term.Function("f", A)));
         Assert.Equal(C, system.NormalizeInnermost(Term.Function("f", A)));
@@ -26,8 +26,8 @@ public sealed class RewriteSystemTests
     public void NormalizeOutermost_FindsTheNormalFormPastAnEndlessArgument()
     {
         var loop = Term.Constant("loop");
-        var system = new RewriteSystem(
-            [new RewriteRule(Term.Function("k", X, Y), X), new RewriteRule(loop, loop)]);
+        var system = new RewriteSystem<Term, string>(
+            [new RewriteRule<Term>(Term.Function("k", X, Y), X), new RewriteRule<Term>(loop, loop)]);
 
         Assert.Equal(A, system.NormalizeOutermost(Term.Function("k", A, loop)));
         Assert.True(system.IsConfluentOn(Term.Function("k", A, loop)));
@@ -37,10 +37,10 @@ public sealed class RewriteSystemTests
     [Fact]
     public void Rules_DoNotShareVariablesWithTheTerm()
     {
-        var system = new RewriteSystem(
+        var system = new RewriteSystem<Term, string>(
         [
-            new RewriteRule(Term.Function("f", X), Term.Function("g", X)),
-            new RewriteRule(Term.Function("swap", X, Y), Term.Function("pair", Y, X)),
+            new RewriteRule<Term>(Term.Function("f", X), Term.Function("g", X)),
+            new RewriteRule<Term>(Term.Function("swap", X, Y), Term.Function("pair", Y, X)),
         ]);
 
         Assert.Equal(Term.Function("g", X), system.NormalizeInnermost(Term.Function("f", X)));
@@ -54,7 +54,7 @@ public sealed class RewriteSystemTests
     [Fact]
     public void IsConfluentOn_SeesTheRulesThatNormalizationPassesOver()
     {
-        var system = new RewriteSystem([new RewriteRule(A, B), new RewriteRule(A, C)]);
+        var system = new RewriteSystem<Term, string>([new RewriteRule<Term>(A, B), new RewriteRule<Term>(A, C)]);
 
         Assert.Equal(system.NormalizeInnermost(A), system.NormalizeOutermost(A));
         Assert.False(system.IsConfluentOn(A));
@@ -64,7 +64,7 @@ public sealed class RewriteSystemTests
     [Fact]
     public void IsConfluentOn_RefusesATermWithTooManyReducts()
     {
-        var system = new RewriteSystem([new RewriteRule(A, Term.Function("s", A))]);
+        var system = new RewriteSystem<Term, string>([new RewriteRule<Term>(A, Term.Function("s", A))]);
 
         Assert.Throws<InvalidOperationException>(() => system.IsConfluentOn(A, 100));
     }
@@ -72,8 +72,8 @@ public sealed class RewriteSystemTests
     [Fact]
     public void Constructor_RefusesRulesThatAreNotRewriteRules()
     {
-        Assert.Throws<ArgumentException>(() => new RewriteSystem([new RewriteRule(X, A)]));
-        Assert.Throws<ArgumentException>(() => new RewriteSystem([new RewriteRule(A, Term.Function("f", X))]));
+        Assert.Throws<ArgumentException>(() => new RewriteSystem<Term, string>([new RewriteRule<Term>(X, A)]));
+        Assert.Throws<ArgumentException>(() => new RewriteSystem<Term, string>([new RewriteRule<Term>(A, Term.Function("f", X))]));
     }
 
     // Rules between constants are the edges of a graph, so confluence is that every two vertices reachable from the
@@ -88,7 +88,7 @@ public sealed class RewriteSystemTests
         {
             const int Count = 6;
             var reaches = new bool[Count, Count];
-            var rules = new List<RewriteRule>();
+            var rules = new List<RewriteRule<Term>>();
             for (var vertex = 0; vertex < Count; vertex++)
             {
                 reaches[vertex, vertex] = true;
@@ -98,7 +98,7 @@ public sealed class RewriteSystemTests
             {
                 var (from, to) = (random.Next(Count), random.Next(Count));
                 reaches[from, to] = true;
-                rules.Add(new RewriteRule(Term.Constant($"v{from}"), Term.Constant($"v{to}")));
+                rules.Add(new RewriteRule<Term>(Term.Constant($"v{from}"), Term.Constant($"v{to}")));
             }
 
             for (var middle = 0; middle < Count; middle++)
@@ -114,7 +114,7 @@ public sealed class RewriteSystemTests
                 Enumerable.Range(0, Count).Any(common => reaches[first, common] && reaches[second, common])));
             confluent += expected ? 1 : 0;
 
-            Assert.Equal(expected, new RewriteSystem(rules).IsConfluentOn(Term.Constant("v0")));
+            Assert.Equal(expected, new RewriteSystem<Term, string>(rules).IsConfluentOn(Term.Constant("v0")));
         }
 
         Assert.InRange(confluent, 100, 450);

@@ -1,7 +1,9 @@
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms;
+using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Arithmetic;
 using DSAExperimentation.Relations.Graphs.Acyclic.Forests.Trees.Terms.Typing;
 using DSAExperimentation.Relations.Graphs.Frames;
 using DSAExperimentation.Relations.Structures;
+using DSAExperimentation.Tests.Relations.Graphs.Acyclic.Forests.Trees.Terms.Arithmetic;
 using Xunit.Sdk;
 
 namespace DSAExperimentation.Tests.Relations.Graphs.Acyclic.Forests.Trees.Terms;
@@ -55,6 +57,10 @@ public sealed class TermLawsTests
             new ExistsConcept("r", concept), new ForallConcept("r", top),
         ]);
     }
+
+    [Fact]
+    public void Arithmetic_KeepsTheLaws() => TermLaws.AssertAll<ArithmeticExpression>(
+        [ArithmeticFormulas.X, ArithmeticFormulas.Number(2), .. ArithmeticFormulas.WithOperations(1, ArithmeticFormulas.X, ArithmeticFormulas.Number(2))]);
 
     // A description that hands out the parts the wrong way round, and puts them back the wrong way round, so that it agrees
     // with itself.

@@ -1094,3 +1094,76 @@ function. `Term`, whose nodes hold a run of arguments and a symbol, states the c
 five nodes for the lambda terms and System F's types and up to four for the dependent terms, with
 replacements that would be captured. `TermLawsTests` checks each family's parts against the record's own
 constructor, read by reflection, and a planted family that hands its parts out in the wrong order fails.
+
+### 13.15 One formula, several readings: what a formula means is said by the numbers and by the rules they keep
+
+Active rule: [ARCHITECTURE.md](ARCHITECTURE.md#1315-one-formula-several-readings-what-a-formula-means-is-said-by-the-numbers-and-by-the-rules-they-keep).
+
+The library had two types for arithmetic formulas, one that was turned into gates and one that was
+evaluated and compiled. `ArithmeticExpression` takes the place of both (Program Y, proofs H and I). It is
+a family of terms (§13.14) with inputs, integers and the four operations, and says nothing of what they
+are done on.
+
+**A meaning is a reading.** `Evaluation` runs a formula, `StackProgram` compiles it, `Differentiation`
+gives the formula of its derivative, `Pricing` adds up prices, and `HighLevelSynthesis` builds the gates.
+No reading names another, which `ReadingIndependenceTests` reads from the source, and the formula names
+none of them, so a new one changes no file.
+
+**The numbers are a type parameter.** `IArithmetic<Element>` is the four operations and a number for each
+integer. `IntegerArithmetic` takes it from a ring that divides with a remainder, `FieldArithmetic` from a
+field, `FloatingPlusTimes` from the type itself, and `WrappedInteger` is a machine word of any width,
+which is what the gates compute. The gates and the evaluation are compared on every input of small words.
+
+**Numbers say which laws they keep.** `ILawfulArithmetic<Element>` answers for each `ArithmeticLaw` with
+0 when it is exact, with a bound on the error when it holds up to rounding, and with nothing when it does
+not hold. Doubles regroup a sum up to a stated error; words that go around do not undo a product by
+dividing; integers have no exact quotient.
+
+**A rule names its law and is proved when it is made.** `ArithmeticRule` refuses two sides that are not
+one fraction. `ArithmeticIdentity` decides that by evaluating both on a grid with one point more in each
+input than the degree of the difference, over fractions that are not reduced, which is a proof and not a
+sample. It also refuses a right side that divides by something the left one does not, since that would
+have no value at some point where the left one has. That a rule follows from the law it names is not
+proved: fractions keep every law and cannot tell. The tests hold each rule to its law over words and
+integers, which break some.
+
+**Rewriting is for one kind of numbers.** `ArithmeticRewriter<TArithmetic, Element>` refuses a rule whose
+law the numbers do not keep, or keep less exactly than the caller accepts. `Cheapest` compares every
+formula that the rules reach, up to a limit, by an `IFormulaCost` that names its measurement, and gives
+the steps to its choice and whether the limit cut the search short. `GateCost` counts the gates of the
+circuit, so it is measured and the same on every machine.
+
+Rewriting itself is not about arithmetic. `RewriteSystem<TTerm, TName>` works on any family of terms, by
+`TermMatching`, a match against a pattern whose names are holes, and `TermPosition`, a node of one term
+with the way back up.
+
+Open: the search keeps each formula by itself, and the ways to write a sum of n terms grow faster than
+n!. Sharing the parts that formulas have in common would reach further.
+
+### 13.16 Places: a part of a nested value is described once and read, replaced and undone from that
+
+Active rule: [ARCHITECTURE.md](ARCHITECTURE.md#1316-places-a-part-of-a-nested-value-is-described-once-and-read-replaced-and-undone-from-that).
+
+A record's `with` changes one part. A part deeper down takes one `with` for each level, and the way there
+is written once for reading and again for changing. A `Place<TWhole, TPart>` says the way once, by how one
+level is read and how it is replaced, and `Then` puts two places together (Program Y, proof J).
+
+**A place that may be absent has another type.** A term that is one of several cases has the parts of its
+own case only. `OptionalPlace` has no `Read`, only `TryRead`, and replacing where the place is absent
+gives an equal value back. A place followed by an optional one is optional.
+
+**Three laws**, which `PlaceLaws` checks on every value given to it: what was put is what is read, putting
+back what was read changes nothing, and of two puts the second is all that counts. Undoing follows from
+them. `Replace` can hand out its undo, which puts the earlier part back into any later value, so a change
+made elsewhere in the meantime stays.
+
+**A family's places are generated.** Each family of terms (§13.14) has a static class `Places` with a class
+for each case. Its `Case` is the term as a node of that case, optional, and there is a place for every
+parameter. `SystemF` uses them: the two cases with a type written in them are listed once, and both
+renaming a type variable and finding the ones in use go through that list.
+
+A place is not a `TermPosition`. A position belongs to one term and knows the nodes around it, and a place
+is a way into any value of a type.
+
+**Cost.** A place holds two delegates, and a change through d levels calls about 2d of them and makes d new
+records. For one level, `with` is shorter and faster and stays the right choice.

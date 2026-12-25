@@ -1351,10 +1351,10 @@
       "id": "expression_evaluation_strategies",
       "status": "implemented",
       "evidence": [
-        "DSAExperimentation/Relations/Graphs/Acyclic/Forests/Trees/Terms/ExpressionEvaluator.cs",
-        "DSAExperimentation.Tests/Relations/Graphs/Acyclic/Forests/Trees/Terms/ExpressionEvaluatorTests.cs"
+        "DSAExperimentation/Relations/Graphs/Acyclic/Forests/Trees/Terms/Arithmetic/StackProgram.cs",
+        "DSAExperimentation.Tests/Relations/Graphs/Acyclic/Forests/Trees/Terms/Arithmetic/StackProgramTests.cs"
       ],
-      "notes": "Tree-walk evaluator and compiled stack-machine bytecode agreeing on shared trees."
+      "notes": "One formula evaluated by a fold and by a compiled stack program, agreeing over whole numbers and doubles."
     },
     {
       "id": "content_addressed_storage",
